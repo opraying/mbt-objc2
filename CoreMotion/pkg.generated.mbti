@@ -1,0 +1,2913 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/CoreMotion"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Objc2Runtime",
+}
+
+// Values
+pub const CMAuthorizationStatusAuthorized : Int64 = 3
+
+pub const CMAuthorizationStatusDenied : Int64 = 2
+
+pub const CMAuthorizationStatusNotDetermined : Int64 = 0
+
+pub const CMAuthorizationStatusRestricted : Int64 = 1
+
+pub const CMDeviceMotionSensorLocationDefault : Int64 = 0
+
+pub const CMDeviceMotionSensorLocationHeadphoneLeft : Int64 = 1
+
+pub const CMDeviceMotionSensorLocationHeadphoneRight : Int64 = 2
+
+pub const CMErrorDeviceRequiresMovement : UInt32 = 101
+
+pub const CMErrorInvalidAction : UInt32 = 108
+
+pub const CMErrorInvalidParameter : UInt32 = 107
+
+pub const CMErrorMotionActivityNotAuthorized : UInt32 = 105
+
+pub const CMErrorMotionActivityNotAvailable : UInt32 = 104
+
+pub const CMErrorMotionActivityNotEntitled : UInt32 = 106
+
+pub const CMErrorNULL : UInt32 = 100
+
+pub const CMErrorNilData : UInt32 = 112
+
+pub const CMErrorNotAuthorized : UInt32 = 111
+
+pub const CMErrorNotAvailable : UInt32 = 109
+
+pub const CMErrorNotEntitled : UInt32 = 110
+
+pub const CMErrorSize : UInt32 = 113
+
+pub const CMErrorTrueNorthNotAvailable : UInt32 = 102
+
+pub const CMErrorUnknown : UInt32 = 103
+
+pub const CMFallDetectionEventUserResolutionConfirmed : Int64 = 0
+
+pub const CMFallDetectionEventUserResolutionDismissed : Int64 = 1
+
+pub const CMFallDetectionEventUserResolutionRejected : Int64 = 2
+
+pub const CMFallDetectionEventUserResolutionUnresponsive : Int64 = 3
+
+pub const CMHeadphoneActivityStatusConnected : Int64 = 1
+
+pub const CMHeadphoneActivityStatusDisconnected : Int64 = 0
+
+pub const CMHighFrequencyHeartRateDataConfidenceHigh : Int64 = 2
+
+pub const CMHighFrequencyHeartRateDataConfidenceHighest : Int64 = 3
+
+pub const CMHighFrequencyHeartRateDataConfidenceLow : Int64 = 0
+
+pub const CMHighFrequencyHeartRateDataConfidenceMedium : Int64 = 1
+
+pub const CMMagneticFieldCalibrationAccuracyHigh : Int32 = 2
+
+pub const CMMagneticFieldCalibrationAccuracyLow : Int32 = 0
+
+pub const CMMagneticFieldCalibrationAccuracyMedium : Int32 = 1
+
+pub const CMMagneticFieldCalibrationAccuracyUncalibrated : Int32 = -1
+
+pub const CMMotionActivityConfidenceHigh : Int64 = 2
+
+pub const CMMotionActivityConfidenceLow : Int64 = 0
+
+pub const CMMotionActivityConfidenceMedium : Int64 = 1
+
+pub const CMOdometerOriginDeviceLocal : Int64 = 1
+
+pub const CMOdometerOriginDeviceRemote : Int64 = 2
+
+pub const CMOdometerOriginDeviceUnknown : Int64 = 0
+
+pub const CMPedometerEventTypePause : Int64 = 0
+
+pub const CMPedometerEventTypeResume : Int64 = 1
+
+pub const CMWaterSubmersionDepthStateApproachingMaxDepth : Int64 = 400
+
+pub const CMWaterSubmersionDepthStateNotSubmerged : Int64 = 100
+
+pub const CMWaterSubmersionDepthStatePastMaxDepth : Int64 = 500
+
+pub const CMWaterSubmersionDepthStateSensorDepthError : Int64 = 600
+
+pub const CMWaterSubmersionDepthStateSubmergedDeep : Int64 = 300
+
+pub const CMWaterSubmersionDepthStateSubmergedShallow : Int64 = 200
+
+pub const CMWaterSubmersionDepthStateUnknown : Int64 = 0
+
+pub const CMWaterSubmersionStateNotSubmerged : Int64 = 1
+
+pub const CMWaterSubmersionStateSubmerged : Int64 = 2
+
+pub const CMWaterSubmersionStateUnknown : Int64 = 0
+
+pub fn cm_error_domain() -> String?
+
+// Errors
+
+// Types and methods
+pub struct CMAbsoluteAltitudeData(@Objc2Runtime.Object)
+pub fn CMAbsoluteAltitudeData::access_instance_variables_directly() -> Bool
+pub fn CMAbsoluteAltitudeData::accuracy(Self) -> Double
+pub fn CMAbsoluteAltitudeData::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CMAbsoluteAltitudeData::alloc() -> Self
+pub fn CMAbsoluteAltitudeData::altitude(Self) -> Double
+pub fn CMAbsoluteAltitudeData::as_cmabsolutealtitudedata(Self) -> Self
+pub fn CMAbsoluteAltitudeData::as_cmlogitem(Self) -> CMLogItem
+pub fn CMAbsoluteAltitudeData::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CMAbsoluteAltitudeData::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CMAbsoluteAltitudeData::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CMAbsoluteAltitudeData::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CMAbsoluteAltitudeData::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CMAbsoluteAltitudeData::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CMAbsoluteAltitudeData::cast(S) -> Self?
+pub fn CMAbsoluteAltitudeData::class() -> @Objc2Runtime.Class
+pub fn CMAbsoluteAltitudeData::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CMAbsoluteAltitudeData::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CMAbsoluteAltitudeData::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CMAbsoluteAltitudeData::debug_description() -> String?
+pub fn CMAbsoluteAltitudeData::description() -> String?
+pub fn CMAbsoluteAltitudeData::equal(Self, Self) -> Bool
+pub fn CMAbsoluteAltitudeData::from_object(@Objc2Runtime.Object) -> Self
+pub fn CMAbsoluteAltitudeData::hash() -> UInt64
+pub fn CMAbsoluteAltitudeData::hash_combine(Self, Hasher) -> Unit
+pub fn CMAbsoluteAltitudeData::init(Self) -> Self
+pub fn CMAbsoluteAltitudeData::initialize() -> Unit
+pub fn CMAbsoluteAltitudeData::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CMAbsoluteAltitudeData::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CMAbsoluteAltitudeData::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CMAbsoluteAltitudeData::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CMAbsoluteAltitudeData::load() -> Unit
+pub fn CMAbsoluteAltitudeData::new() -> Self
+pub fn CMAbsoluteAltitudeData::not_equal(Self, Self) -> Bool
+pub fn CMAbsoluteAltitudeData::output(Self, &Logger) -> Unit
+pub fn CMAbsoluteAltitudeData::precision(Self) -> Double
+pub fn CMAbsoluteAltitudeData::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CMAbsoluteAltitudeData::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CMAbsoluteAltitudeData::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CMAbsoluteAltitudeData::set_version(Int64) -> Unit
+pub fn CMAbsoluteAltitudeData::static_class() -> @Objc2Runtime.Class?
+pub fn CMAbsoluteAltitudeData::superclass() -> @Objc2Runtime.Class
+pub fn CMAbsoluteAltitudeData::supports_secure_coding() -> Bool
+pub fn CMAbsoluteAltitudeData::tap(Self, (Self) -> Unit) -> Self
+pub fn CMAbsoluteAltitudeData::to_string(Self) -> String
+pub fn CMAbsoluteAltitudeData::use_stored_accessor() -> Bool
+pub fn CMAbsoluteAltitudeData::version() -> Int64
+pub impl Eq for CMAbsoluteAltitudeData
+pub impl Hash for CMAbsoluteAltitudeData
+pub impl Show for CMAbsoluteAltitudeData
+pub impl IsCMAbsoluteAltitudeData for CMAbsoluteAltitudeData
+pub impl IsCMLogItem for CMAbsoluteAltitudeData
+pub impl @Foundation.IsNSObject for CMAbsoluteAltitudeData
+pub impl @Objc2Runtime.ObjCObject for CMAbsoluteAltitudeData
+
+pub struct CMAccelerometerData(@Objc2Runtime.Object)
+pub fn CMAccelerometerData::acceleration(Self) -> (Double, Double, Double)
+pub fn CMAccelerometerData::access_instance_variables_directly() -> Bool
+pub fn CMAccelerometerData::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CMAccelerometerData::alloc() -> Self
+pub fn CMAccelerometerData::as_cmaccelerometerdata(Self) -> Self
+pub fn CMAccelerometerData::as_cmlogitem(Self) -> CMLogItem
+pub fn CMAccelerometerData::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CMAccelerometerData::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CMAccelerometerData::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CMAccelerometerData::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CMAccelerometerData::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CMAccelerometerData::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CMAccelerometerData::cast(S) -> Self?
+pub fn CMAccelerometerData::class() -> @Objc2Runtime.Class
+pub fn CMAccelerometerData::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CMAccelerometerData::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CMAccelerometerData::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CMAccelerometerData::debug_description() -> String?
+pub fn CMAccelerometerData::description() -> String?
+pub fn CMAccelerometerData::equal(Self, Self) -> Bool
+pub fn CMAccelerometerData::from_object(@Objc2Runtime.Object) -> Self
+pub fn CMAccelerometerData::hash() -> UInt64
+pub fn CMAccelerometerData::hash_combine(Self, Hasher) -> Unit
+pub fn CMAccelerometerData::init(Self) -> Self
+pub fn CMAccelerometerData::initialize() -> Unit
+pub fn CMAccelerometerData::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CMAccelerometerData::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CMAccelerometerData::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CMAccelerometerData::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CMAccelerometerData::load() -> Unit
+pub fn CMAccelerometerData::new() -> Self
+pub fn CMAccelerometerData::not_equal(Self, Self) -> Bool
+pub fn CMAccelerometerData::output(Self, &Logger) -> Unit
+pub fn CMAccelerometerData::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CMAccelerometerData::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CMAccelerometerData::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CMAccelerometerData::set_version(Int64) -> Unit
+pub fn CMAccelerometerData::static_class() -> @Objc2Runtime.Class?
+pub fn CMAccelerometerData::superclass() -> @Objc2Runtime.Class
+pub fn CMAccelerometerData::supports_secure_coding() -> Bool
+pub fn CMAccelerometerData::tap(Self, (Self) -> Unit) -> Self
+pub fn CMAccelerometerData::to_string(Self) -> String
+pub fn CMAccelerometerData::use_stored_accessor() -> Bool
+pub fn CMAccelerometerData::version() -> Int64
+pub impl Eq for CMAccelerometerData
+pub impl Hash for CMAccelerometerData
+pub impl Show for CMAccelerometerData
+pub impl IsCMAccelerometerData for CMAccelerometerData
+pub impl IsCMLogItem for CMAccelerometerData
+pub impl @Foundation.IsNSObject for CMAccelerometerData
+pub impl @Objc2Runtime.ObjCObject for CMAccelerometerData
+
+pub struct CMAltimeter(@Objc2Runtime.Object)
+pub fn CMAltimeter::access_instance_variables_directly() -> Bool
+pub fn CMAltimeter::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CMAltimeter::alloc() -> Self
+pub fn CMAltimeter::as_cmaltimeter(Self) -> Self
+pub fn CMAltimeter::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CMAltimeter::as_object(Self) -> @Objc2Runtime.Object
+pub fn CMAltimeter::authorization_status() -> CMAuthorizationStatus
+pub fn[S : @Foundation.ToNSString] CMAltimeter::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CMAltimeter::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CMAltimeter::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CMAltimeter::cast(S) -> Self?
+pub fn CMAltimeter::class() -> @Objc2Runtime.Class
+pub fn CMAltimeter::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CMAltimeter::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CMAltimeter::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CMAltimeter::debug_description() -> String?
+pub fn CMAltimeter::description() -> String?
+pub fn CMAltimeter::equal(Self, Self) -> Bool
+pub fn CMAltimeter::from_object(@Objc2Runtime.Object) -> Self
+pub fn CMAltimeter::hash() -> UInt64
+pub fn CMAltimeter::hash_combine(Self, Hasher) -> Unit
+pub fn CMAltimeter::init(Self) -> Self
+pub fn CMAltimeter::initialize() -> Unit
+pub fn CMAltimeter::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CMAltimeter::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CMAltimeter::is_absolute_altitude_available() -> Bool
+pub fn CMAltimeter::is_relative_altitude_available() -> Bool
+pub fn CMAltimeter::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CMAltimeter::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CMAltimeter::load() -> Unit
+pub fn CMAltimeter::new() -> Self
+pub fn CMAltimeter::not_equal(Self, Self) -> Bool
+pub fn CMAltimeter::output(Self, &Logger) -> Unit
+pub fn CMAltimeter::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CMAltimeter::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CMAltimeter::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CMAltimeter::set_version(Int64) -> Unit
+pub fn CMAltimeter::start_absolute_altitude_updates_to_queue(Self, @Foundation.NSOperationQueue, with_handler~ : (CMAbsoluteAltitudeData?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub fn CMAltimeter::start_absolute_altitude_updates_to_queue_raw(Self, @Foundation.NSOperationQueue, with_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn CMAltimeter::start_relative_altitude_updates_to_queue(Self, @Foundation.NSOperationQueue, with_handler~ : (CMAltitudeData?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub fn CMAltimeter::start_relative_altitude_updates_to_queue_raw(Self, @Foundation.NSOperationQueue, with_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn CMAltimeter::static_class() -> @Objc2Runtime.Class?
+pub fn CMAltimeter::stop_absolute_altitude_updates(Self) -> Unit
+pub fn CMAltimeter::stop_relative_altitude_updates(Self) -> Unit
+pub fn CMAltimeter::superclass() -> @Objc2Runtime.Class
+pub fn CMAltimeter::tap(Self, (Self) -> Unit) -> Self
+pub fn CMAltimeter::to_string(Self) -> String
+pub fn CMAltimeter::use_stored_accessor() -> Bool
+pub fn CMAltimeter::version() -> Int64
+pub impl Eq for CMAltimeter
+pub impl Hash for CMAltimeter
+pub impl Show for CMAltimeter
+pub impl IsCMAltimeter for CMAltimeter
+pub impl @Foundation.IsNSObject for CMAltimeter
+pub impl @Objc2Runtime.ObjCObject for CMAltimeter
+
+pub struct CMAltitudeData(@Objc2Runtime.Object)
+pub fn CMAltitudeData::access_instance_variables_directly() -> Bool
+pub fn CMAltitudeData::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CMAltitudeData::alloc() -> Self
+pub fn CMAltitudeData::as_cmaltitudedata(Self) -> Self
+pub fn CMAltitudeData::as_cmlogitem(Self) -> CMLogItem
+pub fn CMAltitudeData::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CMAltitudeData::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CMAltitudeData::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CMAltitudeData::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CMAltitudeData::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CMAltitudeData::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CMAltitudeData::cast(S) -> Self?
+pub fn CMAltitudeData::class() -> @Objc2Runtime.Class
+pub fn CMAltitudeData::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CMAltitudeData::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CMAltitudeData::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CMAltitudeData::debug_description() -> String?
+pub fn CMAltitudeData::description() -> String?
+pub fn CMAltitudeData::equal(Self, Self) -> Bool
+pub fn CMAltitudeData::from_object(@Objc2Runtime.Object) -> Self
+pub fn CMAltitudeData::hash() -> UInt64
+pub fn CMAltitudeData::hash_combine(Self, Hasher) -> Unit
+pub fn CMAltitudeData::init(Self) -> Self
+pub fn CMAltitudeData::initialize() -> Unit
+pub fn CMAltitudeData::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CMAltitudeData::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CMAltitudeData::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CMAltitudeData::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CMAltitudeData::load() -> Unit
+pub fn CMAltitudeData::new() -> Self
+pub fn CMAltitudeData::not_equal(Self, Self) -> Bool
+pub fn CMAltitudeData::output(Self, &Logger) -> Unit
+pub fn CMAltitudeData::pressure(Self) -> @Foundation.NSNumber
+pub fn CMAltitudeData::relative_altitude(Self) -> @Foundation.NSNumber
+pub fn CMAltitudeData::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CMAltitudeData::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CMAltitudeData::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CMAltitudeData::set_version(Int64) -> Unit
+pub fn CMAltitudeData::static_class() -> @Objc2Runtime.Class?
+pub fn CMAltitudeData::superclass() -> @Objc2Runtime.Class
+pub fn CMAltitudeData::supports_secure_coding() -> Bool
+pub fn CMAltitudeData::tap(Self, (Self) -> Unit) -> Self
+pub fn CMAltitudeData::to_string(Self) -> String
+pub fn CMAltitudeData::use_stored_accessor() -> Bool
+pub fn CMAltitudeData::version() -> Int64
+pub impl Eq for CMAltitudeData
+pub impl Hash for CMAltitudeData
+pub impl Show for CMAltitudeData
+pub impl IsCMAltitudeData for CMAltitudeData
+pub impl IsCMLogItem for CMAltitudeData
+pub impl @Foundation.IsNSObject for CMAltitudeData
+pub impl @Objc2Runtime.ObjCObject for CMAltitudeData
+
+pub struct CMAmbientPressureData(@Objc2Runtime.Object)
+pub fn CMAmbientPressureData::access_instance_variables_directly() -> Bool
+pub fn CMAmbientPressureData::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CMAmbientPressureData::alloc() -> Self
+pub fn CMAmbientPressureData::as_cmambientpressuredata(Self) -> Self
+pub fn CMAmbientPressureData::as_cmlogitem(Self) -> CMLogItem
+pub fn CMAmbientPressureData::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CMAmbientPressureData::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CMAmbientPressureData::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CMAmbientPressureData::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CMAmbientPressureData::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CMAmbientPressureData::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CMAmbientPressureData::cast(S) -> Self?
+pub fn CMAmbientPressureData::class() -> @Objc2Runtime.Class
+pub fn CMAmbientPressureData::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CMAmbientPressureData::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CMAmbientPressureData::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CMAmbientPressureData::debug_description() -> String?
+pub fn CMAmbientPressureData::description() -> String?
+pub fn CMAmbientPressureData::equal(Self, Self) -> Bool
+pub fn CMAmbientPressureData::from_object(@Objc2Runtime.Object) -> Self
+pub fn CMAmbientPressureData::hash() -> UInt64
+pub fn CMAmbientPressureData::hash_combine(Self, Hasher) -> Unit
+pub fn CMAmbientPressureData::init(Self) -> Self
+pub fn CMAmbientPressureData::initialize() -> Unit
+pub fn CMAmbientPressureData::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CMAmbientPressureData::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CMAmbientPressureData::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CMAmbientPressureData::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CMAmbientPressureData::load() -> Unit
+pub fn CMAmbientPressureData::new() -> Self
+pub fn CMAmbientPressureData::not_equal(Self, Self) -> Bool
+pub fn CMAmbientPressureData::output(Self, &Logger) -> Unit
+pub fn CMAmbientPressureData::pressure(Self) -> @Foundation.NSMeasurement
+pub fn CMAmbientPressureData::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CMAmbientPressureData::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CMAmbientPressureData::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CMAmbientPressureData::set_version(Int64) -> Unit
+pub fn CMAmbientPressureData::static_class() -> @Objc2Runtime.Class?
+pub fn CMAmbientPressureData::superclass() -> @Objc2Runtime.Class
+pub fn CMAmbientPressureData::supports_secure_coding() -> Bool
+pub fn CMAmbientPressureData::tap(Self, (Self) -> Unit) -> Self
+pub fn CMAmbientPressureData::temperature(Self) -> @Foundation.NSMeasurement
+pub fn CMAmbientPressureData::to_string(Self) -> String
+pub fn CMAmbientPressureData::use_stored_accessor() -> Bool
+pub fn CMAmbientPressureData::version() -> Int64
+pub impl Eq for CMAmbientPressureData
+pub impl Hash for CMAmbientPressureData
+pub impl Show for CMAmbientPressureData
+pub impl IsCMAmbientPressureData for CMAmbientPressureData
+pub impl IsCMLogItem for CMAmbientPressureData
+pub impl @Foundation.IsNSObject for CMAmbientPressureData
+pub impl @Objc2Runtime.ObjCObject for CMAmbientPressureData
+
+pub struct CMAttitude(@Objc2Runtime.Object)
+pub fn CMAttitude::access_instance_variables_directly() -> Bool
+pub fn CMAttitude::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CMAttitude::alloc() -> Self
+pub fn CMAttitude::as_cmattitude(Self) -> Self
+pub fn CMAttitude::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CMAttitude::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CMAttitude::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CMAttitude::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CMAttitude::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CMAttitude::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CMAttitude::cast(S) -> Self?
+pub fn CMAttitude::class() -> @Objc2Runtime.Class
+pub fn CMAttitude::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CMAttitude::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CMAttitude::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CMAttitude::debug_description() -> String?
+pub fn CMAttitude::description() -> String?
+pub fn CMAttitude::equal(Self, Self) -> Bool
+pub fn CMAttitude::from_object(@Objc2Runtime.Object) -> Self
+pub fn CMAttitude::hash() -> UInt64
+pub fn CMAttitude::hash_combine(Self, Hasher) -> Unit
+pub fn CMAttitude::init(Self) -> Self
+pub fn CMAttitude::initialize() -> Unit
+pub fn CMAttitude::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CMAttitude::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CMAttitude::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CMAttitude::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CMAttitude::load() -> Unit
+pub fn CMAttitude::multiply_by_inverse_of_attitude(Self, Self) -> Unit
+pub fn CMAttitude::new() -> Self
+pub fn CMAttitude::not_equal(Self, Self) -> Bool
+pub fn CMAttitude::output(Self, &Logger) -> Unit
+pub fn CMAttitude::pitch(Self) -> Double
+pub fn CMAttitude::quaternion(Self) -> (Double, Double, Double, Double)
+pub fn CMAttitude::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CMAttitude::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn CMAttitude::roll(Self) -> Double
+pub fn CMAttitude::rotation_matrix(Self) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double)
+pub fn[S : @Foundation.ToNSString] CMAttitude::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CMAttitude::set_version(Int64) -> Unit
+pub fn CMAttitude::static_class() -> @Objc2Runtime.Class?
+pub fn CMAttitude::superclass() -> @Objc2Runtime.Class
+pub fn CMAttitude::supports_secure_coding() -> Bool
+pub fn CMAttitude::tap(Self, (Self) -> Unit) -> Self
+pub fn CMAttitude::to_string(Self) -> String
+pub fn CMAttitude::use_stored_accessor() -> Bool
+pub fn CMAttitude::version() -> Int64
+pub fn CMAttitude::yaw(Self) -> Double
+pub impl Eq for CMAttitude
+pub impl Hash for CMAttitude
+pub impl Show for CMAttitude
+pub impl IsCMAttitude for CMAttitude
+pub impl @Foundation.IsNSObject for CMAttitude
+pub impl @Objc2Runtime.ObjCObject for CMAttitude
+
+pub enum CMAttitudeReferenceFrame {
+}
+pub fn CMAttitudeReferenceFrame::x_arbitrary_corrected_z_vertical() -> @Objc2Runtime.Bitflags[Self]
+pub fn CMAttitudeReferenceFrame::x_arbitrary_z_vertical() -> @Objc2Runtime.Bitflags[Self]
+pub fn CMAttitudeReferenceFrame::x_magnetic_north_z_vertical() -> @Objc2Runtime.Bitflags[Self]
+pub fn CMAttitudeReferenceFrame::x_true_north_z_vertical() -> @Objc2Runtime.Bitflags[Self]
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CMAuthorizationStatus(Int64)
+pub fn CMAuthorizationStatus::authorized() -> Self
+pub fn CMAuthorizationStatus::compare(Self, Self) -> Int32
+pub fn CMAuthorizationStatus::denied() -> Self
+pub fn CMAuthorizationStatus::equal(Self, Self) -> Bool
+pub fn CMAuthorizationStatus::from_raw(Int64) -> Self
+pub fn CMAuthorizationStatus::hash(Self) -> Int32
+pub fn CMAuthorizationStatus::hash_combine(Self, Hasher) -> Unit
+pub fn CMAuthorizationStatus::not_determined() -> Self
+pub fn CMAuthorizationStatus::not_equal(Self, Self) -> Bool
+pub fn CMAuthorizationStatus::op_ge(Self, Self) -> Bool
+pub fn CMAuthorizationStatus::op_gt(Self, Self) -> Bool
+pub fn CMAuthorizationStatus::op_le(Self, Self) -> Bool
+pub fn CMAuthorizationStatus::op_lt(Self, Self) -> Bool
+pub fn CMAuthorizationStatus::output(Self, &Logger) -> Unit
+pub fn CMAuthorizationStatus::restricted() -> Self
+pub fn CMAuthorizationStatus::to_raw(Self) -> Int64
+pub fn CMAuthorizationStatus::to_repr(Self) -> @debug.Repr
+pub fn CMAuthorizationStatus::to_string(Self) -> String
+pub impl Show for CMAuthorizationStatus
+pub impl @Objc2Runtime.CEnum for CMAuthorizationStatus
+
+pub struct CMBatchedSensorManager(@Objc2Runtime.Object)
+pub fn CMBatchedSensorManager::accelerometer_batch(Self) -> @Foundation.NSArrayOf[CMAccelerometerData]?
+pub fn CMBatchedSensorManager::accelerometer_data_frequency(Self) -> Int64
+pub fn CMBatchedSensorManager::access_instance_variables_directly() -> Bool
+pub fn CMBatchedSensorManager::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CMBatchedSensorManager::alloc() -> Self
+pub fn CMBatchedSensorManager::as_cmbatchedsensormanager(Self) -> Self
+pub fn CMBatchedSensorManager::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CMBatchedSensorManager::as_object(Self) -> @Objc2Runtime.Object
+pub fn CMBatchedSensorManager::authorization_status() -> CMAuthorizationStatus
+pub fn[S : @Foundation.ToNSString] CMBatchedSensorManager::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CMBatchedSensorManager::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CMBatchedSensorManager::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CMBatchedSensorManager::cast(S) -> Self?
+pub fn CMBatchedSensorManager::class() -> @Objc2Runtime.Class
+pub fn CMBatchedSensorManager::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CMBatchedSensorManager::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CMBatchedSensorManager::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CMBatchedSensorManager::debug_description() -> String?
+pub fn CMBatchedSensorManager::description() -> String?
+pub fn CMBatchedSensorManager::device_motion_batch(Self) -> @Foundation.NSArrayOf[CMDeviceMotion]?
+pub fn CMBatchedSensorManager::device_motion_data_frequency(Self) -> Int64
+pub fn CMBatchedSensorManager::equal(Self, Self) -> Bool
+pub fn CMBatchedSensorManager::from_object(@Objc2Runtime.Object) -> Self
+pub fn CMBatchedSensorManager::hash() -> UInt64
+pub fn CMBatchedSensorManager::hash_combine(Self, Hasher) -> Unit
+pub fn CMBatchedSensorManager::init(Self) -> Self
+pub fn CMBatchedSensorManager::initialize() -> Unit
+pub fn CMBatchedSensorManager::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CMBatchedSensorManager::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CMBatchedSensorManager::is_accelerometer_active(Self) -> Bool
+pub fn CMBatchedSensorManager::is_accelerometer_supported() -> Bool
+pub fn CMBatchedSensorManager::is_device_motion_active(Self) -> Bool
+pub fn CMBatchedSensorManager::is_device_motion_supported() -> Bool
+pub fn CMBatchedSensorManager::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CMBatchedSensorManager::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CMBatchedSensorManager::load() -> Unit
+pub fn CMBatchedSensorManager::new() -> Self
+pub fn CMBatchedSensorManager::not_equal(Self, Self) -> Bool
+pub fn CMBatchedSensorManager::output(Self, &Logger) -> Unit
+pub fn CMBatchedSensorManager::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CMBatchedSensorManager::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CMBatchedSensorManager::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CMBatchedSensorManager::set_version(Int64) -> Unit
+pub fn CMBatchedSensorManager::start_accelerometer_updates(Self) -> Unit
+pub fn CMBatchedSensorManager::start_accelerometer_updates_with_handler(Self, (@Foundation.NSArray?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub fn CMBatchedSensorManager::start_accelerometer_updates_with_handler_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn CMBatchedSensorManager::start_device_motion_updates(Self) -> Unit
+pub fn CMBatchedSensorManager::start_device_motion_updates_with_handler(Self, (@Foundation.NSArray?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub fn CMBatchedSensorManager::start_device_motion_updates_with_handler_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn CMBatchedSensorManager::static_class() -> @Objc2Runtime.Class?
+pub fn CMBatchedSensorManager::stop_accelerometer_updates(Self) -> Unit
+pub fn CMBatchedSensorManager::stop_device_motion_updates(Self) -> Unit
+pub fn CMBatchedSensorManager::superclass() -> @Objc2Runtime.Class
+pub fn CMBatchedSensorManager::tap(Self, (Self) -> Unit) -> Self
+pub fn CMBatchedSensorManager::to_string(Self) -> String
+pub fn CMBatchedSensorManager::use_stored_accessor() -> Bool
+pub fn CMBatchedSensorManager::version() -> Int64
+pub impl Eq for CMBatchedSensorManager
+pub impl Hash for CMBatchedSensorManager
+pub impl Show for CMBatchedSensorManager
+pub impl IsCMBatchedSensorManager for CMBatchedSensorManager
+pub impl @Foundation.IsNSObject for CMBatchedSensorManager
+pub impl @Objc2Runtime.ObjCObject for CMBatchedSensorManager
+
+pub struct CMDeviceMotion(@Objc2Runtime.Object)
+pub fn CMDeviceMotion::access_instance_variables_directly() -> Bool
+pub fn CMDeviceMotion::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CMDeviceMotion::alloc() -> Self
+pub fn CMDeviceMotion::as_cmdevicemotion(Self) -> Self
+pub fn CMDeviceMotion::as_cmlogitem(Self) -> CMLogItem
+pub fn CMDeviceMotion::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CMDeviceMotion::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CMDeviceMotion::as_object(Self) -> @Objc2Runtime.Object
+pub fn CMDeviceMotion::attitude(Self) -> CMAttitude
+pub fn[S : @Foundation.ToNSString] CMDeviceMotion::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CMDeviceMotion::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CMDeviceMotion::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CMDeviceMotion::cast(S) -> Self?
+pub fn CMDeviceMotion::class() -> @Objc2Runtime.Class
+pub fn CMDeviceMotion::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CMDeviceMotion::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CMDeviceMotion::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CMDeviceMotion::debug_description() -> String?
+pub fn CMDeviceMotion::description() -> String?
+pub fn CMDeviceMotion::equal(Self, Self) -> Bool
+pub fn CMDeviceMotion::from_object(@Objc2Runtime.Object) -> Self
+pub fn CMDeviceMotion::gravity(Self) -> (Double, Double, Double)
+pub fn CMDeviceMotion::hash() -> UInt64
+pub fn CMDeviceMotion::hash_combine(Self, Hasher) -> Unit
+pub fn CMDeviceMotion::heading(Self) -> Double
+pub fn CMDeviceMotion::heading_accuracy(Self) -> Double raise @Objc2Runtime.CocoaError
+pub fn CMDeviceMotion::heading_accuracy_available() -> Bool
+pub fn CMDeviceMotion::init(Self) -> Self
+pub fn CMDeviceMotion::initialize() -> Unit
+pub fn CMDeviceMotion::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CMDeviceMotion::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CMDeviceMotion::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CMDeviceMotion::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CMDeviceMotion::load() -> Unit
+pub fn CMDeviceMotion::magnetic_field(Self) -> (Double, Double, Double, CMMagneticFieldCalibrationAccuracy)
+pub fn CMDeviceMotion::new() -> Self
+pub fn CMDeviceMotion::not_equal(Self, Self) -> Bool
+pub fn CMDeviceMotion::output(Self, &Logger) -> Unit
+pub fn CMDeviceMotion::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CMDeviceMotion::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn CMDeviceMotion::rotation_rate(Self) -> (Double, Double, Double)
+pub fn CMDeviceMotion::sensor_location(Self) -> CMDeviceMotionSensorLocation
+pub fn[S : @Foundation.ToNSString] CMDeviceMotion::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CMDeviceMotion::set_version(Int64) -> Unit
+pub fn CMDeviceMotion::static_class() -> @Objc2Runtime.Class?
+pub fn CMDeviceMotion::superclass() -> @Objc2Runtime.Class
+pub fn CMDeviceMotion::supports_secure_coding() -> Bool
+pub fn CMDeviceMotion::tap(Self, (Self) -> Unit) -> Self
+pub fn CMDeviceMotion::to_string(Self) -> String
+pub fn CMDeviceMotion::use_stored_accessor() -> Bool
+pub fn CMDeviceMotion::user_acceleration(Self) -> (Double, Double, Double)
+pub fn CMDeviceMotion::version() -> Int64
+pub impl Eq for CMDeviceMotion
+pub impl Hash for CMDeviceMotion
+pub impl Show for CMDeviceMotion
+pub impl IsCMDeviceMotion for CMDeviceMotion
+pub impl IsCMLogItem for CMDeviceMotion
+pub impl @Foundation.IsNSObject for CMDeviceMotion
+pub impl @Objc2Runtime.ObjCObject for CMDeviceMotion
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CMDeviceMotionSensorLocation(Int64)
+pub fn CMDeviceMotionSensorLocation::compare(Self, Self) -> Int32
+pub fn CMDeviceMotionSensorLocation::default() -> Self
+pub fn CMDeviceMotionSensorLocation::equal(Self, Self) -> Bool
+pub fn CMDeviceMotionSensorLocation::from_raw(Int64) -> Self
+pub fn CMDeviceMotionSensorLocation::hash(Self) -> Int32
+pub fn CMDeviceMotionSensorLocation::hash_combine(Self, Hasher) -> Unit
+pub fn CMDeviceMotionSensorLocation::headphone_left() -> Self
+pub fn CMDeviceMotionSensorLocation::headphone_right() -> Self
+pub fn CMDeviceMotionSensorLocation::not_equal(Self, Self) -> Bool
+pub fn CMDeviceMotionSensorLocation::op_ge(Self, Self) -> Bool
+pub fn CMDeviceMotionSensorLocation::op_gt(Self, Self) -> Bool
+pub fn CMDeviceMotionSensorLocation::op_le(Self, Self) -> Bool
+pub fn CMDeviceMotionSensorLocation::op_lt(Self, Self) -> Bool
+pub fn CMDeviceMotionSensorLocation::output(Self, &Logger) -> Unit
+pub fn CMDeviceMotionSensorLocation::to_raw(Self) -> Int64
+pub fn CMDeviceMotionSensorLocation::to_repr(Self) -> @debug.Repr
+pub fn CMDeviceMotionSensorLocation::to_string(Self) -> String
+pub impl Show for CMDeviceMotionSensorLocation
+pub impl @Objc2Runtime.CEnum for CMDeviceMotionSensorLocation
+
+pub struct CMDyskineticSymptomResult(@Objc2Runtime.Object)
+pub fn CMDyskineticSymptomResult::access_instance_variables_directly() -> Bool
+pub fn CMDyskineticSymptomResult::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CMDyskineticSymptomResult::alloc() -> Self
+pub fn CMDyskineticSymptomResult::as_cmdyskineticsymptomresult(Self) -> Self
+pub fn CMDyskineticSymptomResult::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CMDyskineticSymptomResult::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CMDyskineticSymptomResult::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CMDyskineticSymptomResult::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CMDyskineticSymptomResult::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CMDyskineticSymptomResult::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CMDyskineticSymptomResult::cast(S) -> Self?
+pub fn CMDyskineticSymptomResult::class() -> @Objc2Runtime.Class
+pub fn CMDyskineticSymptomResult::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CMDyskineticSymptomResult::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CMDyskineticSymptomResult::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CMDyskineticSymptomResult::debug_description() -> String?
+pub fn CMDyskineticSymptomResult::description() -> String?
+pub fn CMDyskineticSymptomResult::end_date(Self) -> @Foundation.NSDate
+pub fn CMDyskineticSymptomResult::equal(Self, Self) -> Bool
+pub fn CMDyskineticSymptomResult::from_object(@Objc2Runtime.Object) -> Self
+pub fn CMDyskineticSymptomResult::hash() -> UInt64
+pub fn CMDyskineticSymptomResult::hash_combine(Self, Hasher) -> Unit
+pub fn CMDyskineticSymptomResult::init(Self) -> Self
+pub fn CMDyskineticSymptomResult::initialize() -> Unit
+pub fn CMDyskineticSymptomResult::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CMDyskineticSymptomResult::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CMDyskineticSymptomResult::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CMDyskineticSymptomResult::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CMDyskineticSymptomResult::load() -> Unit
+pub fn CMDyskineticSymptomResult::new() -> Self
+pub fn CMDyskineticSymptomResult::not_equal(Self, Self) -> Bool
+pub fn CMDyskineticSymptomResult::output(Self, &Logger) -> Unit
+pub fn CMDyskineticSymptomResult::percent_likely(Self) -> Double
+pub fn CMDyskineticSymptomResult::percent_unlikely(Self) -> Double
+pub fn CMDyskineticSymptomResult::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CMDyskineticSymptomResult::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CMDyskineticSymptomResult::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CMDyskineticSymptomResult::set_version(Int64) -> Unit
+pub fn CMDyskineticSymptomResult::start_date(Self) -> @Foundation.NSDate
+pub fn CMDyskineticSymptomResult::static_class() -> @Objc2Runtime.Class?
+pub fn CMDyskineticSymptomResult::superclass() -> @Objc2Runtime.Class
+pub fn CMDyskineticSymptomResult::supports_secure_coding() -> Bool
+pub fn CMDyskineticSymptomResult::tap(Self, (Self) -> Unit) -> Self
+pub fn CMDyskineticSymptomResult::to_string(Self) -> String
+pub fn CMDyskineticSymptomResult::use_stored_accessor() -> Bool
+pub fn CMDyskineticSymptomResult::version() -> Int64
+pub impl Eq for CMDyskineticSymptomResult
+pub impl Hash for CMDyskineticSymptomResult
+pub impl Show for CMDyskineticSymptomResult
+pub impl IsCMDyskineticSymptomResult for CMDyskineticSymptomResult
+pub impl @Foundation.IsNSObject for CMDyskineticSymptomResult
+pub impl @Objc2Runtime.ObjCObject for CMDyskineticSymptomResult
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CMError(UInt32)
+pub fn CMError::compare(Self, Self) -> Int32
+pub fn CMError::device_requires_movement() -> Self
+pub fn CMError::equal(Self, Self) -> Bool
+pub fn CMError::from_raw(Int64) -> Self
+pub fn CMError::hash(Self) -> Int32
+pub fn CMError::hash_combine(Self, Hasher) -> Unit
+pub fn CMError::invalid_action() -> Self
+pub fn CMError::invalid_parameter() -> Self
+pub fn CMError::motion_activity_not_authorized() -> Self
+pub fn CMError::motion_activity_not_available() -> Self
+pub fn CMError::motion_activity_not_entitled() -> Self
+pub fn CMError::nil_data() -> Self
+pub fn CMError::not_authorized() -> Self
+pub fn CMError::not_available() -> Self
+pub fn CMError::not_entitled() -> Self
+pub fn CMError::not_equal(Self, Self) -> Bool
+pub fn CMError::null() -> Self
+pub fn CMError::op_ge(Self, Self) -> Bool
+pub fn CMError::op_gt(Self, Self) -> Bool
+pub fn CMError::op_le(Self, Self) -> Bool
+pub fn CMError::op_lt(Self, Self) -> Bool
+pub fn CMError::output(Self, &Logger) -> Unit
+pub fn CMError::size() -> Self
+pub fn CMError::to_raw(Self) -> Int64
+pub fn CMError::to_repr(Self) -> @debug.Repr
+pub fn CMError::to_string(Self) -> String
+pub fn CMError::true_north_not_available() -> Self
+pub fn CMError::unknown() -> Self
+pub impl Show for CMError
+pub impl @Objc2Runtime.CEnum for CMError
+
+pub struct CMFallDetectionDelegate(@Objc2Runtime.Object)
+pub fn CMFallDetectionDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CMFallDetectionDelegate::as_cmfalldetectiondelegate(Self) -> Self
+pub fn CMFallDetectionDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] CMFallDetectionDelegate::cast(S) -> Self?
+pub fn CMFallDetectionDelegate::equal(Self, Self) -> Bool
+pub fn CMFallDetectionDelegate::fall_detection_manager(Self, CMFallDetectionManager, did_detect_event~ : CMFallDetectionEvent, completion_handler~ : () -> Unit) -> Unit
+pub async fn CMFallDetectionDelegate::fall_detection_manager_async(Self, CMFallDetectionManager, did_detect_event~ : CMFallDetectionEvent) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CMFallDetectionDelegate::fall_detection_manager_did_change_authorization(Self, CMFallDetectionManager) -> Unit
+pub fn CMFallDetectionDelegate::fall_detection_manager_raw(Self, CMFallDetectionManager, did_detect_event~ : CMFallDetectionEvent, completion_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn CMFallDetectionDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn CMFallDetectionDelegate::hash(Self) -> Int32
+pub fn CMFallDetectionDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn CMFallDetectionDelegate::not_equal(Self, Self) -> Bool
+pub fn CMFallDetectionDelegate::on_did_detect_event(@Objc2Runtime.ClassDecl, (Self, CMFallDetectionManager, CMFallDetectionEvent, () -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CMFallDetectionDelegate::on_fall_detection_manager_did_change_authorization(@Objc2Runtime.ClassDecl, (Self, CMFallDetectionManager) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CMFallDetectionDelegate::output(Self, &Logger) -> Unit
+pub fn CMFallDetectionDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn CMFallDetectionDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn CMFallDetectionDelegate::to_string(Self) -> String
+pub impl Eq for CMFallDetectionDelegate
+pub impl Hash for CMFallDetectionDelegate
+pub impl Show for CMFallDetectionDelegate
+pub impl IsCMFallDetectionDelegate for CMFallDetectionDelegate
+pub impl @Objc2Runtime.ObjCObject for CMFallDetectionDelegate
+
+pub struct CMFallDetectionEvent(@Objc2Runtime.Object)
+pub fn CMFallDetectionEvent::access_instance_variables_directly() -> Bool
+pub fn CMFallDetectionEvent::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CMFallDetectionEvent::alloc() -> Self
+pub fn CMFallDetectionEvent::as_cmfalldetectionevent(Self) -> Self
+pub fn CMFallDetectionEvent::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CMFallDetectionEvent::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CMFallDetectionEvent::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CMFallDetectionEvent::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CMFallDetectionEvent::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CMFallDetectionEvent::cast(S) -> Self?
+pub fn CMFallDetectionEvent::class() -> @Objc2Runtime.Class
+pub fn CMFallDetectionEvent::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CMFallDetectionEvent::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CMFallDetectionEvent::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CMFallDetectionEvent::date(Self) -> @Foundation.NSDate
+pub fn CMFallDetectionEvent::debug_description() -> String?
+pub fn CMFallDetectionEvent::description() -> String?
+pub fn CMFallDetectionEvent::equal(Self, Self) -> Bool
+pub fn CMFallDetectionEvent::from_object(@Objc2Runtime.Object) -> Self
+pub fn CMFallDetectionEvent::hash() -> UInt64
+pub fn CMFallDetectionEvent::hash_combine(Self, Hasher) -> Unit
+pub fn CMFallDetectionEvent::initialize() -> Unit
+pub fn CMFallDetectionEvent::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CMFallDetectionEvent::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CMFallDetectionEvent::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CMFallDetectionEvent::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CMFallDetectionEvent::load() -> Unit
+pub fn CMFallDetectionEvent::new() -> Self
+pub fn CMFallDetectionEvent::not_equal(Self, Self) -> Bool
+pub fn CMFallDetectionEvent::output(Self, &Logger) -> Unit
+pub fn CMFallDetectionEvent::resolution(Self) -> CMFallDetectionEventUserResolution
+pub fn CMFallDetectionEvent::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CMFallDetectionEvent::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CMFallDetectionEvent::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CMFallDetectionEvent::set_version(Int64) -> Unit
+pub fn CMFallDetectionEvent::static_class() -> @Objc2Runtime.Class?
+pub fn CMFallDetectionEvent::superclass() -> @Objc2Runtime.Class
+pub fn CMFallDetectionEvent::tap(Self, (Self) -> Unit) -> Self
+pub fn CMFallDetectionEvent::to_string(Self) -> String
+pub fn CMFallDetectionEvent::use_stored_accessor() -> Bool
+pub fn CMFallDetectionEvent::version() -> Int64
+pub impl Eq for CMFallDetectionEvent
+pub impl Hash for CMFallDetectionEvent
+pub impl Show for CMFallDetectionEvent
+pub impl IsCMFallDetectionEvent for CMFallDetectionEvent
+pub impl @Foundation.IsNSObject for CMFallDetectionEvent
+pub impl @Objc2Runtime.ObjCObject for CMFallDetectionEvent
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CMFallDetectionEventUserResolution(Int64)
+pub fn CMFallDetectionEventUserResolution::compare(Self, Self) -> Int32
+pub fn CMFallDetectionEventUserResolution::confirmed() -> Self
+pub fn CMFallDetectionEventUserResolution::dismissed() -> Self
+pub fn CMFallDetectionEventUserResolution::equal(Self, Self) -> Bool
+pub fn CMFallDetectionEventUserResolution::from_raw(Int64) -> Self
+pub fn CMFallDetectionEventUserResolution::hash(Self) -> Int32
+pub fn CMFallDetectionEventUserResolution::hash_combine(Self, Hasher) -> Unit
+pub fn CMFallDetectionEventUserResolution::not_equal(Self, Self) -> Bool
+pub fn CMFallDetectionEventUserResolution::op_ge(Self, Self) -> Bool
+pub fn CMFallDetectionEventUserResolution::op_gt(Self, Self) -> Bool
+pub fn CMFallDetectionEventUserResolution::op_le(Self, Self) -> Bool
+pub fn CMFallDetectionEventUserResolution::op_lt(Self, Self) -> Bool
+pub fn CMFallDetectionEventUserResolution::output(Self, &Logger) -> Unit
+pub fn CMFallDetectionEventUserResolution::rejected() -> Self
+pub fn CMFallDetectionEventUserResolution::to_raw(Self) -> Int64
+pub fn CMFallDetectionEventUserResolution::to_repr(Self) -> @debug.Repr
+pub fn CMFallDetectionEventUserResolution::to_string(Self) -> String
+pub fn CMFallDetectionEventUserResolution::unresponsive() -> Self
+pub impl Show for CMFallDetectionEventUserResolution
+pub impl @Objc2Runtime.CEnum for CMFallDetectionEventUserResolution
+
+pub struct CMFallDetectionManager(@Objc2Runtime.Object)
+pub fn CMFallDetectionManager::access_instance_variables_directly() -> Bool
+pub fn CMFallDetectionManager::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CMFallDetectionManager::alloc() -> Self
+pub fn CMFallDetectionManager::as_cmfalldetectionmanager(Self) -> Self
+pub fn CMFallDetectionManager::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CMFallDetectionManager::as_object(Self) -> @Objc2Runtime.Object
+pub fn CMFallDetectionManager::authorization_status(Self) -> CMAuthorizationStatus
+pub fn[S : @Foundation.ToNSString] CMFallDetectionManager::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CMFallDetectionManager::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CMFallDetectionManager::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CMFallDetectionManager::cast(S) -> Self?
+pub fn CMFallDetectionManager::class() -> @Objc2Runtime.Class
+pub fn CMFallDetectionManager::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CMFallDetectionManager::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CMFallDetectionManager::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CMFallDetectionManager::debug_description() -> String?
+pub fn CMFallDetectionManager::delegate(Self) -> CMFallDetectionDelegate?
+pub fn CMFallDetectionManager::description() -> String?
+pub fn CMFallDetectionManager::equal(Self, Self) -> Bool
+pub fn CMFallDetectionManager::from_object(@Objc2Runtime.Object) -> Self
+pub fn CMFallDetectionManager::hash() -> UInt64
+pub fn CMFallDetectionManager::hash_combine(Self, Hasher) -> Unit
+pub fn CMFallDetectionManager::init(Self) -> Self
+pub fn CMFallDetectionManager::initialize() -> Unit
+pub fn CMFallDetectionManager::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CMFallDetectionManager::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CMFallDetectionManager::is_available() -> Bool
+pub fn CMFallDetectionManager::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CMFallDetectionManager::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CMFallDetectionManager::load() -> Unit
+pub fn CMFallDetectionManager::new() -> Self
+pub fn CMFallDetectionManager::not_equal(Self, Self) -> Bool
+pub fn CMFallDetectionManager::output(Self, &Logger) -> Unit
+pub fn CMFallDetectionManager::request_authorization_with_handler(Self, (CMAuthorizationStatus) -> Unit) -> Unit
+pub fn CMFallDetectionManager::request_authorization_with_handler_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn CMFallDetectionManager::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CMFallDetectionManager::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn CMFallDetectionManager::set_delegate(Self, CMFallDetectionDelegate?) -> Unit
+pub fn[S : @Foundation.ToNSString] CMFallDetectionManager::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CMFallDetectionManager::set_version(Int64) -> Unit
+pub fn CMFallDetectionManager::static_class() -> @Objc2Runtime.Class?
+pub fn CMFallDetectionManager::superclass() -> @Objc2Runtime.Class
+pub fn CMFallDetectionManager::tap(Self, (Self) -> Unit) -> Self
+pub fn CMFallDetectionManager::to_string(Self) -> String
+pub fn CMFallDetectionManager::use_stored_accessor() -> Bool
+pub fn CMFallDetectionManager::version() -> Int64
+pub impl Eq for CMFallDetectionManager
+pub impl Hash for CMFallDetectionManager
+pub impl Show for CMFallDetectionManager
+pub impl IsCMFallDetectionManager for CMFallDetectionManager
+pub impl @Foundation.IsNSObject for CMFallDetectionManager
+pub impl @Objc2Runtime.ObjCObject for CMFallDetectionManager
+
+pub struct CMGyroData(@Objc2Runtime.Object)
+pub fn CMGyroData::access_instance_variables_directly() -> Bool
+pub fn CMGyroData::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CMGyroData::alloc() -> Self
+pub fn CMGyroData::as_cmgyrodata(Self) -> Self
+pub fn CMGyroData::as_cmlogitem(Self) -> CMLogItem
+pub fn CMGyroData::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CMGyroData::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CMGyroData::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CMGyroData::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CMGyroData::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CMGyroData::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CMGyroData::cast(S) -> Self?
+pub fn CMGyroData::class() -> @Objc2Runtime.Class
+pub fn CMGyroData::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CMGyroData::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CMGyroData::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CMGyroData::debug_description() -> String?
+pub fn CMGyroData::description() -> String?
+pub fn CMGyroData::equal(Self, Self) -> Bool
+pub fn CMGyroData::from_object(@Objc2Runtime.Object) -> Self
+pub fn CMGyroData::hash() -> UInt64
+pub fn CMGyroData::hash_combine(Self, Hasher) -> Unit
+pub fn CMGyroData::init(Self) -> Self
+pub fn CMGyroData::initialize() -> Unit
+pub fn CMGyroData::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CMGyroData::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CMGyroData::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CMGyroData::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CMGyroData::load() -> Unit
+pub fn CMGyroData::new() -> Self
+pub fn CMGyroData::not_equal(Self, Self) -> Bool
+pub fn CMGyroData::output(Self, &Logger) -> Unit
+pub fn CMGyroData::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CMGyroData::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn CMGyroData::rotation_rate(Self) -> (Double, Double, Double)
+pub fn[S : @Foundation.ToNSString] CMGyroData::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CMGyroData::set_version(Int64) -> Unit
+pub fn CMGyroData::static_class() -> @Objc2Runtime.Class?
+pub fn CMGyroData::superclass() -> @Objc2Runtime.Class
+pub fn CMGyroData::supports_secure_coding() -> Bool
+pub fn CMGyroData::tap(Self, (Self) -> Unit) -> Self
+pub fn CMGyroData::to_string(Self) -> String
+pub fn CMGyroData::use_stored_accessor() -> Bool
+pub fn CMGyroData::version() -> Int64
+pub impl Eq for CMGyroData
+pub impl Hash for CMGyroData
+pub impl Show for CMGyroData
+pub impl IsCMGyroData for CMGyroData
+pub impl IsCMLogItem for CMGyroData
+pub impl @Foundation.IsNSObject for CMGyroData
+pub impl @Objc2Runtime.ObjCObject for CMGyroData
+
+pub struct CMHeadphoneActivityManager(@Objc2Runtime.Object)
+pub fn CMHeadphoneActivityManager::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn CMHeadphoneActivityManager::access_instance_variables_directly_available() -> Bool
+pub fn CMHeadphoneActivityManager::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CMHeadphoneActivityManager::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn CMHeadphoneActivityManager::alloc_available() -> Bool
+pub fn CMHeadphoneActivityManager::as_cmheadphoneactivitymanager(Self) -> Self
+pub fn CMHeadphoneActivityManager::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CMHeadphoneActivityManager::as_object(Self) -> @Objc2Runtime.Object
+pub fn CMHeadphoneActivityManager::authorization_status() -> CMAuthorizationStatus raise @Objc2Runtime.CocoaError
+pub fn CMHeadphoneActivityManager::authorization_status_available() -> Bool
+pub fn[S : @Foundation.ToNSString] CMHeadphoneActivityManager::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CMHeadphoneActivityManager::automatically_notifies_observers_for_key_available() -> Bool
+pub fn CMHeadphoneActivityManager::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CMHeadphoneActivityManager::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn CMHeadphoneActivityManager::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CMHeadphoneActivityManager::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] CMHeadphoneActivityManager::cast(S) -> Self?
+pub fn CMHeadphoneActivityManager::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn CMHeadphoneActivityManager::class_available() -> Bool
+pub fn CMHeadphoneActivityManager::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn CMHeadphoneActivityManager::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn CMHeadphoneActivityManager::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn CMHeadphoneActivityManager::class_for_keyed_unarchiver_available() -> Bool
+pub fn CMHeadphoneActivityManager::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CMHeadphoneActivityManager::conforms_to_protocol_available() -> Bool
+pub fn CMHeadphoneActivityManager::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn CMHeadphoneActivityManager::debug_description_available() -> Bool
+pub fn CMHeadphoneActivityManager::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn CMHeadphoneActivityManager::description_available() -> Bool
+pub fn CMHeadphoneActivityManager::equal(Self, Self) -> Bool
+pub fn CMHeadphoneActivityManager::from_object(@Objc2Runtime.Object) -> Self
+pub fn CMHeadphoneActivityManager::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn CMHeadphoneActivityManager::hash_available() -> Bool
+pub fn CMHeadphoneActivityManager::hash_combine(Self, Hasher) -> Unit
+pub fn CMHeadphoneActivityManager::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn CMHeadphoneActivityManager::init_available() -> Bool
+pub fn CMHeadphoneActivityManager::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn CMHeadphoneActivityManager::initialize_available() -> Bool
+pub fn CMHeadphoneActivityManager::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn CMHeadphoneActivityManager::instance_method_signature_for_selector_available() -> Bool
+pub fn CMHeadphoneActivityManager::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CMHeadphoneActivityManager::instances_respond_to_selector_available() -> Bool
+pub fn CMHeadphoneActivityManager::is_activity_active(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CMHeadphoneActivityManager::is_activity_active_available() -> Bool
+pub fn CMHeadphoneActivityManager::is_activity_available(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CMHeadphoneActivityManager::is_activity_available_available() -> Bool
+pub fn CMHeadphoneActivityManager::is_status_active(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CMHeadphoneActivityManager::is_status_active_available() -> Bool
+pub fn CMHeadphoneActivityManager::is_status_available(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CMHeadphoneActivityManager::is_status_available_available() -> Bool
+pub fn CMHeadphoneActivityManager::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CMHeadphoneActivityManager::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] CMHeadphoneActivityManager::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn CMHeadphoneActivityManager::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn CMHeadphoneActivityManager::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn CMHeadphoneActivityManager::load_available() -> Bool
+pub fn CMHeadphoneActivityManager::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn CMHeadphoneActivityManager::new_available() -> Bool
+pub fn CMHeadphoneActivityManager::not_equal(Self, Self) -> Bool
+pub fn CMHeadphoneActivityManager::output(Self, &Logger) -> Unit
+pub fn CMHeadphoneActivityManager::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CMHeadphoneActivityManager::resolve_class_method_available() -> Bool
+pub fn CMHeadphoneActivityManager::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CMHeadphoneActivityManager::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] CMHeadphoneActivityManager::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CMHeadphoneActivityManager::set_keys_available() -> Bool
+pub fn CMHeadphoneActivityManager::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CMHeadphoneActivityManager::set_version_available() -> Bool
+pub fn CMHeadphoneActivityManager::start_activity_updates_to_queue(Self, @Foundation.NSOperationQueue, with_handler~ : (CMMotionActivity?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CMHeadphoneActivityManager::start_activity_updates_to_queue_raw(Self, @Foundation.NSOperationQueue, with_handler~ : @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CMHeadphoneActivityManager::start_activity_updates_to_queue_raw_available() -> Bool
+pub fn CMHeadphoneActivityManager::start_status_updates_to_queue(Self, @Foundation.NSOperationQueue, with_handler~ : (CMHeadphoneActivityStatus, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CMHeadphoneActivityManager::start_status_updates_to_queue_raw(Self, @Foundation.NSOperationQueue, with_handler~ : @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CMHeadphoneActivityManager::start_status_updates_to_queue_raw_available() -> Bool
+pub fn CMHeadphoneActivityManager::static_class() -> @Objc2Runtime.Class?
+pub fn CMHeadphoneActivityManager::stop_activity_updates(Self) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CMHeadphoneActivityManager::stop_activity_updates_available() -> Bool
+pub fn CMHeadphoneActivityManager::stop_status_updates(Self) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CMHeadphoneActivityManager::stop_status_updates_available() -> Bool
+pub fn CMHeadphoneActivityManager::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn CMHeadphoneActivityManager::superclass_available() -> Bool
+pub fn CMHeadphoneActivityManager::tap(Self, (Self) -> Unit) -> Self
+pub fn CMHeadphoneActivityManager::to_string(Self) -> String
+pub fn CMHeadphoneActivityManager::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn CMHeadphoneActivityManager::use_stored_accessor_available() -> Bool
+pub fn CMHeadphoneActivityManager::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn CMHeadphoneActivityManager::version_available() -> Bool
+pub impl Eq for CMHeadphoneActivityManager
+pub impl Hash for CMHeadphoneActivityManager
+pub impl Show for CMHeadphoneActivityManager
+pub impl IsCMHeadphoneActivityManager for CMHeadphoneActivityManager
+pub impl @Foundation.IsNSObject for CMHeadphoneActivityManager
+pub impl @Objc2Runtime.ObjCObject for CMHeadphoneActivityManager
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CMHeadphoneActivityStatus(Int64)
+pub fn CMHeadphoneActivityStatus::compare(Self, Self) -> Int32
+pub fn CMHeadphoneActivityStatus::connected() -> Self
+pub fn CMHeadphoneActivityStatus::disconnected() -> Self
+pub fn CMHeadphoneActivityStatus::equal(Self, Self) -> Bool
+pub fn CMHeadphoneActivityStatus::from_raw(Int64) -> Self
+pub fn CMHeadphoneActivityStatus::hash(Self) -> Int32
+pub fn CMHeadphoneActivityStatus::hash_combine(Self, Hasher) -> Unit
+pub fn CMHeadphoneActivityStatus::not_equal(Self, Self) -> Bool
+pub fn CMHeadphoneActivityStatus::op_ge(Self, Self) -> Bool
+pub fn CMHeadphoneActivityStatus::op_gt(Self, Self) -> Bool
+pub fn CMHeadphoneActivityStatus::op_le(Self, Self) -> Bool
+pub fn CMHeadphoneActivityStatus::op_lt(Self, Self) -> Bool
+pub fn CMHeadphoneActivityStatus::output(Self, &Logger) -> Unit
+pub fn CMHeadphoneActivityStatus::to_raw(Self) -> Int64
+pub fn CMHeadphoneActivityStatus::to_repr(Self) -> @debug.Repr
+pub fn CMHeadphoneActivityStatus::to_string(Self) -> String
+pub impl Show for CMHeadphoneActivityStatus
+pub impl @Objc2Runtime.CEnum for CMHeadphoneActivityStatus
+
+pub struct CMHeadphoneMotionManager(@Objc2Runtime.Object)
+pub fn CMHeadphoneMotionManager::access_instance_variables_directly() -> Bool
+pub fn CMHeadphoneMotionManager::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CMHeadphoneMotionManager::alloc() -> Self
+pub fn CMHeadphoneMotionManager::as_cmheadphonemotionmanager(Self) -> Self
+pub fn CMHeadphoneMotionManager::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CMHeadphoneMotionManager::as_object(Self) -> @Objc2Runtime.Object
+pub fn CMHeadphoneMotionManager::authorization_status() -> CMAuthorizationStatus
+pub fn[S : @Foundation.ToNSString] CMHeadphoneMotionManager::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CMHeadphoneMotionManager::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CMHeadphoneMotionManager::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CMHeadphoneMotionManager::cast(S) -> Self?
+pub fn CMHeadphoneMotionManager::class() -> @Objc2Runtime.Class
+pub fn CMHeadphoneMotionManager::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CMHeadphoneMotionManager::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CMHeadphoneMotionManager::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CMHeadphoneMotionManager::debug_description() -> String?
+pub fn CMHeadphoneMotionManager::delegate(Self) -> CMHeadphoneMotionManagerDelegate?
+pub fn CMHeadphoneMotionManager::description() -> String?
+pub fn CMHeadphoneMotionManager::device_motion(Self) -> CMDeviceMotion?
+pub fn CMHeadphoneMotionManager::equal(Self, Self) -> Bool
+pub fn CMHeadphoneMotionManager::from_object(@Objc2Runtime.Object) -> Self
+pub fn CMHeadphoneMotionManager::hash() -> UInt64
+pub fn CMHeadphoneMotionManager::hash_combine(Self, Hasher) -> Unit
+pub fn CMHeadphoneMotionManager::init(Self) -> Self
+pub fn CMHeadphoneMotionManager::initialize() -> Unit
+pub fn CMHeadphoneMotionManager::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CMHeadphoneMotionManager::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CMHeadphoneMotionManager::is_connection_status_active(Self) -> Bool
+pub fn CMHeadphoneMotionManager::is_device_motion_active(Self) -> Bool
+pub fn CMHeadphoneMotionManager::is_device_motion_available(Self) -> Bool
+pub fn CMHeadphoneMotionManager::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CMHeadphoneMotionManager::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CMHeadphoneMotionManager::load() -> Unit
+pub fn CMHeadphoneMotionManager::new() -> Self
+pub fn CMHeadphoneMotionManager::not_equal(Self, Self) -> Bool
+pub fn CMHeadphoneMotionManager::output(Self, &Logger) -> Unit
+pub fn CMHeadphoneMotionManager::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CMHeadphoneMotionManager::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn CMHeadphoneMotionManager::set_delegate(Self, CMHeadphoneMotionManagerDelegate?) -> Unit
+pub fn[S : @Foundation.ToNSString] CMHeadphoneMotionManager::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CMHeadphoneMotionManager::set_version(Int64) -> Unit
+pub fn CMHeadphoneMotionManager::start_connection_status_updates(Self) -> Unit
+pub fn CMHeadphoneMotionManager::start_device_motion_updates(Self) -> Unit
+pub fn CMHeadphoneMotionManager::start_device_motion_updates_to_queue(Self, @Foundation.NSOperationQueue, with_handler~ : (CMDeviceMotion?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub fn CMHeadphoneMotionManager::start_device_motion_updates_to_queue_raw(Self, @Foundation.NSOperationQueue, with_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn CMHeadphoneMotionManager::static_class() -> @Objc2Runtime.Class?
+pub fn CMHeadphoneMotionManager::stop_connection_status_updates(Self) -> Unit
+pub fn CMHeadphoneMotionManager::stop_device_motion_updates(Self) -> Unit
+pub fn CMHeadphoneMotionManager::superclass() -> @Objc2Runtime.Class
+pub fn CMHeadphoneMotionManager::tap(Self, (Self) -> Unit) -> Self
+pub fn CMHeadphoneMotionManager::to_string(Self) -> String
+pub fn CMHeadphoneMotionManager::use_stored_accessor() -> Bool
+pub fn CMHeadphoneMotionManager::version() -> Int64
+pub impl Eq for CMHeadphoneMotionManager
+pub impl Hash for CMHeadphoneMotionManager
+pub impl Show for CMHeadphoneMotionManager
+pub impl IsCMHeadphoneMotionManager for CMHeadphoneMotionManager
+pub impl @Foundation.IsNSObject for CMHeadphoneMotionManager
+pub impl @Objc2Runtime.ObjCObject for CMHeadphoneMotionManager
+
+pub struct CMHeadphoneMotionManagerDelegate(@Objc2Runtime.Object)
+pub fn CMHeadphoneMotionManagerDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CMHeadphoneMotionManagerDelegate::as_cmheadphonemotionmanagerdelegate(Self) -> Self
+pub fn CMHeadphoneMotionManagerDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] CMHeadphoneMotionManagerDelegate::cast(S) -> Self?
+pub fn CMHeadphoneMotionManagerDelegate::equal(Self, Self) -> Bool
+pub fn CMHeadphoneMotionManagerDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn CMHeadphoneMotionManagerDelegate::hash(Self) -> Int32
+pub fn CMHeadphoneMotionManagerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn CMHeadphoneMotionManagerDelegate::headphone_motion_manager_did_connect(Self, CMHeadphoneMotionManager) -> Unit
+pub fn CMHeadphoneMotionManagerDelegate::headphone_motion_manager_did_disconnect(Self, CMHeadphoneMotionManager) -> Unit
+pub fn CMHeadphoneMotionManagerDelegate::not_equal(Self, Self) -> Bool
+pub fn CMHeadphoneMotionManagerDelegate::on_headphone_motion_manager_did_connect(@Objc2Runtime.ClassDecl, (Self, CMHeadphoneMotionManager) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CMHeadphoneMotionManagerDelegate::on_headphone_motion_manager_did_disconnect(@Objc2Runtime.ClassDecl, (Self, CMHeadphoneMotionManager) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CMHeadphoneMotionManagerDelegate::output(Self, &Logger) -> Unit
+pub fn CMHeadphoneMotionManagerDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn CMHeadphoneMotionManagerDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn CMHeadphoneMotionManagerDelegate::to_string(Self) -> String
+pub impl Eq for CMHeadphoneMotionManagerDelegate
+pub impl Hash for CMHeadphoneMotionManagerDelegate
+pub impl Show for CMHeadphoneMotionManagerDelegate
+pub impl IsCMHeadphoneMotionManagerDelegate for CMHeadphoneMotionManagerDelegate
+pub impl @Objc2Runtime.ObjCObject for CMHeadphoneMotionManagerDelegate
+
+pub struct CMHighFrequencyHeartRateData(@Objc2Runtime.Object)
+pub fn CMHighFrequencyHeartRateData::access_instance_variables_directly() -> Bool
+pub fn CMHighFrequencyHeartRateData::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CMHighFrequencyHeartRateData::alloc() -> Self
+pub fn CMHighFrequencyHeartRateData::as_cmhighfrequencyheartratedata(Self) -> Self
+pub fn CMHighFrequencyHeartRateData::as_cmlogitem(Self) -> CMLogItem
+pub fn CMHighFrequencyHeartRateData::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CMHighFrequencyHeartRateData::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CMHighFrequencyHeartRateData::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CMHighFrequencyHeartRateData::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CMHighFrequencyHeartRateData::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CMHighFrequencyHeartRateData::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CMHighFrequencyHeartRateData::cast(S) -> Self?
+pub fn CMHighFrequencyHeartRateData::class() -> @Objc2Runtime.Class
+pub fn CMHighFrequencyHeartRateData::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CMHighFrequencyHeartRateData::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CMHighFrequencyHeartRateData::confidence(Self) -> CMHighFrequencyHeartRateDataConfidence
+pub fn CMHighFrequencyHeartRateData::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CMHighFrequencyHeartRateData::date(Self) -> @Foundation.NSDate?
+pub fn CMHighFrequencyHeartRateData::debug_description() -> String?
+pub fn CMHighFrequencyHeartRateData::description() -> String?
+pub fn CMHighFrequencyHeartRateData::equal(Self, Self) -> Bool
+pub fn CMHighFrequencyHeartRateData::from_object(@Objc2Runtime.Object) -> Self
+pub fn CMHighFrequencyHeartRateData::hash() -> UInt64
+pub fn CMHighFrequencyHeartRateData::hash_combine(Self, Hasher) -> Unit
+pub fn CMHighFrequencyHeartRateData::heart_rate(Self) -> Double
+pub fn CMHighFrequencyHeartRateData::init(Self) -> Self
+pub fn CMHighFrequencyHeartRateData::initialize() -> Unit
+pub fn CMHighFrequencyHeartRateData::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CMHighFrequencyHeartRateData::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CMHighFrequencyHeartRateData::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CMHighFrequencyHeartRateData::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CMHighFrequencyHeartRateData::load() -> Unit
+pub fn CMHighFrequencyHeartRateData::new() -> Self
+pub fn CMHighFrequencyHeartRateData::not_equal(Self, Self) -> Bool
+pub fn CMHighFrequencyHeartRateData::output(Self, &Logger) -> Unit
+pub fn CMHighFrequencyHeartRateData::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CMHighFrequencyHeartRateData::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CMHighFrequencyHeartRateData::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CMHighFrequencyHeartRateData::set_version(Int64) -> Unit
+pub fn CMHighFrequencyHeartRateData::static_class() -> @Objc2Runtime.Class?
+pub fn CMHighFrequencyHeartRateData::superclass() -> @Objc2Runtime.Class
+pub fn CMHighFrequencyHeartRateData::supports_secure_coding() -> Bool
+pub fn CMHighFrequencyHeartRateData::tap(Self, (Self) -> Unit) -> Self
+pub fn CMHighFrequencyHeartRateData::to_string(Self) -> String
+pub fn CMHighFrequencyHeartRateData::use_stored_accessor() -> Bool
+pub fn CMHighFrequencyHeartRateData::version() -> Int64
+pub impl Eq for CMHighFrequencyHeartRateData
+pub impl Hash for CMHighFrequencyHeartRateData
+pub impl Show for CMHighFrequencyHeartRateData
+pub impl IsCMHighFrequencyHeartRateData for CMHighFrequencyHeartRateData
+pub impl IsCMLogItem for CMHighFrequencyHeartRateData
+pub impl @Foundation.IsNSObject for CMHighFrequencyHeartRateData
+pub impl @Objc2Runtime.ObjCObject for CMHighFrequencyHeartRateData
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CMHighFrequencyHeartRateDataConfidence(Int64)
+pub fn CMHighFrequencyHeartRateDataConfidence::compare(Self, Self) -> Int32
+pub fn CMHighFrequencyHeartRateDataConfidence::equal(Self, Self) -> Bool
+pub fn CMHighFrequencyHeartRateDataConfidence::from_raw(Int64) -> Self
+pub fn CMHighFrequencyHeartRateDataConfidence::hash(Self) -> Int32
+pub fn CMHighFrequencyHeartRateDataConfidence::hash_combine(Self, Hasher) -> Unit
+pub fn CMHighFrequencyHeartRateDataConfidence::high() -> Self
+pub fn CMHighFrequencyHeartRateDataConfidence::highest() -> Self
+pub fn CMHighFrequencyHeartRateDataConfidence::low() -> Self
+pub fn CMHighFrequencyHeartRateDataConfidence::medium() -> Self
+pub fn CMHighFrequencyHeartRateDataConfidence::not_equal(Self, Self) -> Bool
+pub fn CMHighFrequencyHeartRateDataConfidence::op_ge(Self, Self) -> Bool
+pub fn CMHighFrequencyHeartRateDataConfidence::op_gt(Self, Self) -> Bool
+pub fn CMHighFrequencyHeartRateDataConfidence::op_le(Self, Self) -> Bool
+pub fn CMHighFrequencyHeartRateDataConfidence::op_lt(Self, Self) -> Bool
+pub fn CMHighFrequencyHeartRateDataConfidence::output(Self, &Logger) -> Unit
+pub fn CMHighFrequencyHeartRateDataConfidence::to_raw(Self) -> Int64
+pub fn CMHighFrequencyHeartRateDataConfidence::to_repr(Self) -> @debug.Repr
+pub fn CMHighFrequencyHeartRateDataConfidence::to_string(Self) -> String
+pub impl Show for CMHighFrequencyHeartRateDataConfidence
+pub impl @Objc2Runtime.CEnum for CMHighFrequencyHeartRateDataConfidence
+
+pub struct CMLogItem(@Objc2Runtime.Object)
+pub fn CMLogItem::access_instance_variables_directly() -> Bool
+pub fn CMLogItem::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CMLogItem::alloc() -> Self
+pub fn CMLogItem::as_cmlogitem(Self) -> Self
+pub fn CMLogItem::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CMLogItem::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CMLogItem::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CMLogItem::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CMLogItem::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CMLogItem::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CMLogItem::cast(S) -> Self?
+pub fn CMLogItem::class() -> @Objc2Runtime.Class
+pub fn CMLogItem::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CMLogItem::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CMLogItem::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CMLogItem::debug_description() -> String?
+pub fn CMLogItem::description() -> String?
+pub fn CMLogItem::equal(Self, Self) -> Bool
+pub fn CMLogItem::from_object(@Objc2Runtime.Object) -> Self
+pub fn CMLogItem::hash() -> UInt64
+pub fn CMLogItem::hash_combine(Self, Hasher) -> Unit
+pub fn CMLogItem::init(Self) -> Self
+pub fn CMLogItem::initialize() -> Unit
+pub fn CMLogItem::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CMLogItem::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CMLogItem::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CMLogItem::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CMLogItem::load() -> Unit
+pub fn CMLogItem::new() -> Self
+pub fn CMLogItem::not_equal(Self, Self) -> Bool
+pub fn CMLogItem::output(Self, &Logger) -> Unit
+pub fn CMLogItem::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CMLogItem::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CMLogItem::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CMLogItem::set_version(Int64) -> Unit
+pub fn CMLogItem::static_class() -> @Objc2Runtime.Class?
+pub fn CMLogItem::superclass() -> @Objc2Runtime.Class
+pub fn CMLogItem::supports_secure_coding() -> Bool
+pub fn CMLogItem::tap(Self, (Self) -> Unit) -> Self
+pub fn CMLogItem::timestamp(Self) -> Double
+pub fn CMLogItem::to_string(Self) -> String
+pub fn CMLogItem::use_stored_accessor() -> Bool
+pub fn CMLogItem::version() -> Int64
+pub impl Eq for CMLogItem
+pub impl Hash for CMLogItem
+pub impl Show for CMLogItem
+pub impl IsCMLogItem for CMLogItem
+pub impl @Foundation.IsNSObject for CMLogItem
+pub impl @Objc2Runtime.ObjCObject for CMLogItem
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CMMagneticFieldCalibrationAccuracy(Int32)
+pub fn CMMagneticFieldCalibrationAccuracy::compare(Self, Self) -> Int32
+pub fn CMMagneticFieldCalibrationAccuracy::equal(Self, Self) -> Bool
+pub fn CMMagneticFieldCalibrationAccuracy::from_raw(Int64) -> Self
+pub fn CMMagneticFieldCalibrationAccuracy::hash(Self) -> Int32
+pub fn CMMagneticFieldCalibrationAccuracy::hash_combine(Self, Hasher) -> Unit
+pub fn CMMagneticFieldCalibrationAccuracy::high() -> Self
+pub fn CMMagneticFieldCalibrationAccuracy::low() -> Self
+pub fn CMMagneticFieldCalibrationAccuracy::medium() -> Self
+pub fn CMMagneticFieldCalibrationAccuracy::not_equal(Self, Self) -> Bool
+pub fn CMMagneticFieldCalibrationAccuracy::op_ge(Self, Self) -> Bool
+pub fn CMMagneticFieldCalibrationAccuracy::op_gt(Self, Self) -> Bool
+pub fn CMMagneticFieldCalibrationAccuracy::op_le(Self, Self) -> Bool
+pub fn CMMagneticFieldCalibrationAccuracy::op_lt(Self, Self) -> Bool
+pub fn CMMagneticFieldCalibrationAccuracy::output(Self, &Logger) -> Unit
+pub fn CMMagneticFieldCalibrationAccuracy::to_raw(Self) -> Int64
+pub fn CMMagneticFieldCalibrationAccuracy::to_repr(Self) -> @debug.Repr
+pub fn CMMagneticFieldCalibrationAccuracy::to_string(Self) -> String
+pub fn CMMagneticFieldCalibrationAccuracy::uncalibrated() -> Self
+pub impl Show for CMMagneticFieldCalibrationAccuracy
+pub impl @Objc2Runtime.CEnum for CMMagneticFieldCalibrationAccuracy
+
+pub struct CMMagnetometerData(@Objc2Runtime.Object)
+pub fn CMMagnetometerData::access_instance_variables_directly() -> Bool
+pub fn CMMagnetometerData::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CMMagnetometerData::alloc() -> Self
+pub fn CMMagnetometerData::as_cmlogitem(Self) -> CMLogItem
+pub fn CMMagnetometerData::as_cmmagnetometerdata(Self) -> Self
+pub fn CMMagnetometerData::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CMMagnetometerData::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CMMagnetometerData::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CMMagnetometerData::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CMMagnetometerData::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CMMagnetometerData::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CMMagnetometerData::cast(S) -> Self?
+pub fn CMMagnetometerData::class() -> @Objc2Runtime.Class
+pub fn CMMagnetometerData::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CMMagnetometerData::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CMMagnetometerData::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CMMagnetometerData::debug_description() -> String?
+pub fn CMMagnetometerData::description() -> String?
+pub fn CMMagnetometerData::equal(Self, Self) -> Bool
+pub fn CMMagnetometerData::from_object(@Objc2Runtime.Object) -> Self
+pub fn CMMagnetometerData::hash() -> UInt64
+pub fn CMMagnetometerData::hash_combine(Self, Hasher) -> Unit
+pub fn CMMagnetometerData::init(Self) -> Self
+pub fn CMMagnetometerData::initialize() -> Unit
+pub fn CMMagnetometerData::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CMMagnetometerData::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CMMagnetometerData::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CMMagnetometerData::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CMMagnetometerData::load() -> Unit
+pub fn CMMagnetometerData::magnetic_field(Self) -> (Double, Double, Double)
+pub fn CMMagnetometerData::new() -> Self
+pub fn CMMagnetometerData::not_equal(Self, Self) -> Bool
+pub fn CMMagnetometerData::output(Self, &Logger) -> Unit
+pub fn CMMagnetometerData::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CMMagnetometerData::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CMMagnetometerData::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CMMagnetometerData::set_version(Int64) -> Unit
+pub fn CMMagnetometerData::static_class() -> @Objc2Runtime.Class?
+pub fn CMMagnetometerData::superclass() -> @Objc2Runtime.Class
+pub fn CMMagnetometerData::supports_secure_coding() -> Bool
+pub fn CMMagnetometerData::tap(Self, (Self) -> Unit) -> Self
+pub fn CMMagnetometerData::to_string(Self) -> String
+pub fn CMMagnetometerData::use_stored_accessor() -> Bool
+pub fn CMMagnetometerData::version() -> Int64
+pub impl Eq for CMMagnetometerData
+pub impl Hash for CMMagnetometerData
+pub impl Show for CMMagnetometerData
+pub impl IsCMLogItem for CMMagnetometerData
+pub impl IsCMMagnetometerData for CMMagnetometerData
+pub impl @Foundation.IsNSObject for CMMagnetometerData
+pub impl @Objc2Runtime.ObjCObject for CMMagnetometerData
+
+pub struct CMMotionActivity(@Objc2Runtime.Object)
+pub fn CMMotionActivity::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn CMMotionActivity::access_instance_variables_directly_available() -> Bool
+pub fn CMMotionActivity::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CMMotionActivity::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn CMMotionActivity::alloc_available() -> Bool
+pub fn CMMotionActivity::as_cmlogitem(Self) -> CMLogItem
+pub fn CMMotionActivity::as_cmmotionactivity(Self) -> Self
+pub fn CMMotionActivity::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CMMotionActivity::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CMMotionActivity::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CMMotionActivity::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CMMotionActivity::automatically_notifies_observers_for_key_available() -> Bool
+pub fn CMMotionActivity::automotive(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CMMotionActivity::automotive_available() -> Bool
+pub fn CMMotionActivity::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CMMotionActivity::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn CMMotionActivity::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CMMotionActivity::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] CMMotionActivity::cast(S) -> Self?
+pub fn CMMotionActivity::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn CMMotionActivity::class_available() -> Bool
+pub fn CMMotionActivity::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn CMMotionActivity::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn CMMotionActivity::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn CMMotionActivity::class_for_keyed_unarchiver_available() -> Bool
+pub fn CMMotionActivity::confidence(Self) -> CMMotionActivityConfidence raise @Objc2Runtime.CocoaError
+pub fn CMMotionActivity::confidence_available() -> Bool
+pub fn CMMotionActivity::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CMMotionActivity::conforms_to_protocol_available() -> Bool
+pub fn CMMotionActivity::cycling(Self) -> Bool
+pub fn CMMotionActivity::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn CMMotionActivity::debug_description_available() -> Bool
+pub fn CMMotionActivity::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn CMMotionActivity::description_available() -> Bool
+pub fn CMMotionActivity::equal(Self, Self) -> Bool
+pub fn CMMotionActivity::from_object(@Objc2Runtime.Object) -> Self
+pub fn CMMotionActivity::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn CMMotionActivity::hash_available() -> Bool
+pub fn CMMotionActivity::hash_combine(Self, Hasher) -> Unit
+pub fn CMMotionActivity::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn CMMotionActivity::init_available() -> Bool
+pub fn CMMotionActivity::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn CMMotionActivity::initialize_available() -> Bool
+pub fn CMMotionActivity::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn CMMotionActivity::instance_method_signature_for_selector_available() -> Bool
+pub fn CMMotionActivity::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CMMotionActivity::instances_respond_to_selector_available() -> Bool
+pub fn CMMotionActivity::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CMMotionActivity::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] CMMotionActivity::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn CMMotionActivity::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn CMMotionActivity::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn CMMotionActivity::load_available() -> Bool
+pub fn CMMotionActivity::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn CMMotionActivity::new_available() -> Bool
+pub fn CMMotionActivity::not_equal(Self, Self) -> Bool
+pub fn CMMotionActivity::output(Self, &Logger) -> Unit
+pub fn CMMotionActivity::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CMMotionActivity::resolve_class_method_available() -> Bool
+pub fn CMMotionActivity::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CMMotionActivity::resolve_instance_method_available() -> Bool
+pub fn CMMotionActivity::running(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CMMotionActivity::running_available() -> Bool
+pub fn[S : @Foundation.ToNSString] CMMotionActivity::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CMMotionActivity::set_keys_available() -> Bool
+pub fn CMMotionActivity::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CMMotionActivity::set_version_available() -> Bool
+pub fn CMMotionActivity::start_date(Self) -> @Foundation.NSDate raise @Objc2Runtime.CocoaError
+pub fn CMMotionActivity::start_date_available() -> Bool
+pub fn CMMotionActivity::static_class() -> @Objc2Runtime.Class?
+pub fn CMMotionActivity::stationary(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CMMotionActivity::stationary_available() -> Bool
+pub fn CMMotionActivity::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn CMMotionActivity::superclass_available() -> Bool
+pub fn CMMotionActivity::supports_secure_coding() -> Bool raise @Objc2Runtime.CocoaError
+pub fn CMMotionActivity::supports_secure_coding_available() -> Bool
+pub fn CMMotionActivity::tap(Self, (Self) -> Unit) -> Self
+pub fn CMMotionActivity::to_string(Self) -> String
+pub fn CMMotionActivity::unknown(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CMMotionActivity::unknown_available() -> Bool
+pub fn CMMotionActivity::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn CMMotionActivity::use_stored_accessor_available() -> Bool
+pub fn CMMotionActivity::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn CMMotionActivity::version_available() -> Bool
+pub fn CMMotionActivity::walking(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CMMotionActivity::walking_available() -> Bool
+pub impl Eq for CMMotionActivity
+pub impl Hash for CMMotionActivity
+pub impl Show for CMMotionActivity
+pub impl IsCMLogItem for CMMotionActivity
+pub impl IsCMMotionActivity for CMMotionActivity
+pub impl @Foundation.IsNSObject for CMMotionActivity
+pub impl @Objc2Runtime.ObjCObject for CMMotionActivity
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CMMotionActivityConfidence(Int64)
+pub fn CMMotionActivityConfidence::compare(Self, Self) -> Int32
+pub fn CMMotionActivityConfidence::equal(Self, Self) -> Bool
+pub fn CMMotionActivityConfidence::from_raw(Int64) -> Self
+pub fn CMMotionActivityConfidence::hash(Self) -> Int32
+pub fn CMMotionActivityConfidence::hash_combine(Self, Hasher) -> Unit
+pub fn CMMotionActivityConfidence::high() -> Self
+pub fn CMMotionActivityConfidence::low() -> Self
+pub fn CMMotionActivityConfidence::medium() -> Self
+pub fn CMMotionActivityConfidence::not_equal(Self, Self) -> Bool
+pub fn CMMotionActivityConfidence::op_ge(Self, Self) -> Bool
+pub fn CMMotionActivityConfidence::op_gt(Self, Self) -> Bool
+pub fn CMMotionActivityConfidence::op_le(Self, Self) -> Bool
+pub fn CMMotionActivityConfidence::op_lt(Self, Self) -> Bool
+pub fn CMMotionActivityConfidence::output(Self, &Logger) -> Unit
+pub fn CMMotionActivityConfidence::to_raw(Self) -> Int64
+pub fn CMMotionActivityConfidence::to_repr(Self) -> @debug.Repr
+pub fn CMMotionActivityConfidence::to_string(Self) -> String
+pub impl Show for CMMotionActivityConfidence
+pub impl @Objc2Runtime.CEnum for CMMotionActivityConfidence
+
+pub struct CMMotionActivityManager(@Objc2Runtime.Object)
+pub fn CMMotionActivityManager::access_instance_variables_directly() -> Bool
+pub fn CMMotionActivityManager::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CMMotionActivityManager::alloc() -> Self
+pub fn CMMotionActivityManager::as_cmmotionactivitymanager(Self) -> Self
+pub fn CMMotionActivityManager::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CMMotionActivityManager::as_object(Self) -> @Objc2Runtime.Object
+pub fn CMMotionActivityManager::authorization_status() -> CMAuthorizationStatus
+pub fn[S : @Foundation.ToNSString] CMMotionActivityManager::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CMMotionActivityManager::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CMMotionActivityManager::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CMMotionActivityManager::cast(S) -> Self?
+pub fn CMMotionActivityManager::class() -> @Objc2Runtime.Class
+pub fn CMMotionActivityManager::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CMMotionActivityManager::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CMMotionActivityManager::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CMMotionActivityManager::debug_description() -> String?
+pub fn CMMotionActivityManager::description() -> String?
+pub fn CMMotionActivityManager::equal(Self, Self) -> Bool
+pub fn CMMotionActivityManager::from_object(@Objc2Runtime.Object) -> Self
+pub fn CMMotionActivityManager::hash() -> UInt64
+pub fn CMMotionActivityManager::hash_combine(Self, Hasher) -> Unit
+pub fn CMMotionActivityManager::init(Self) -> Self
+pub fn CMMotionActivityManager::initialize() -> Unit
+pub fn CMMotionActivityManager::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CMMotionActivityManager::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CMMotionActivityManager::is_activity_available() -> Bool
+pub fn CMMotionActivityManager::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CMMotionActivityManager::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CMMotionActivityManager::load() -> Unit
+pub fn CMMotionActivityManager::new() -> Self
+pub fn CMMotionActivityManager::not_equal(Self, Self) -> Bool
+pub fn CMMotionActivityManager::output(Self, &Logger) -> Unit
+pub fn CMMotionActivityManager::query_activity_starting_from_date(Self, @Foundation.NSDate, to_date~ : @Foundation.NSDate, to_queue~ : @Foundation.NSOperationQueue, with_handler~ : (@Foundation.NSArray?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub fn CMMotionActivityManager::query_activity_starting_from_date_raw(Self, @Foundation.NSDate, to_date~ : @Foundation.NSDate, to_queue~ : @Foundation.NSOperationQueue, with_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn CMMotionActivityManager::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CMMotionActivityManager::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CMMotionActivityManager::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CMMotionActivityManager::set_version(Int64) -> Unit
+pub fn CMMotionActivityManager::start_activity_updates_to_queue(Self, @Foundation.NSOperationQueue, with_handler~ : (CMMotionActivity?) -> Unit) -> Unit
+pub fn CMMotionActivityManager::start_activity_updates_to_queue_raw(Self, @Foundation.NSOperationQueue, with_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn CMMotionActivityManager::static_class() -> @Objc2Runtime.Class?
+pub fn CMMotionActivityManager::stop_activity_updates(Self) -> Unit
+pub fn CMMotionActivityManager::superclass() -> @Objc2Runtime.Class
+pub fn CMMotionActivityManager::tap(Self, (Self) -> Unit) -> Self
+pub fn CMMotionActivityManager::to_string(Self) -> String
+pub fn CMMotionActivityManager::use_stored_accessor() -> Bool
+pub fn CMMotionActivityManager::version() -> Int64
+pub impl Eq for CMMotionActivityManager
+pub impl Hash for CMMotionActivityManager
+pub impl Show for CMMotionActivityManager
+pub impl IsCMMotionActivityManager for CMMotionActivityManager
+pub impl @Foundation.IsNSObject for CMMotionActivityManager
+pub impl @Objc2Runtime.ObjCObject for CMMotionActivityManager
+
+pub struct CMMotionManager(@Objc2Runtime.Object)
+pub fn CMMotionManager::accelerometer_data(Self) -> CMAccelerometerData?
+pub fn CMMotionManager::accelerometer_update_interval(Self) -> Double
+pub fn CMMotionManager::access_instance_variables_directly() -> Bool
+pub fn CMMotionManager::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CMMotionManager::alloc() -> Self
+pub fn CMMotionManager::as_cmmotionmanager(Self) -> Self
+pub fn CMMotionManager::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CMMotionManager::as_object(Self) -> @Objc2Runtime.Object
+pub fn CMMotionManager::attitude_reference_frame(Self) -> @Objc2Runtime.Bitflags[CMAttitudeReferenceFrame]
+pub fn CMMotionManager::authorization_status() -> CMAuthorizationStatus raise @Objc2Runtime.CocoaError
+pub fn CMMotionManager::authorization_status_available() -> Bool
+pub fn[S : @Foundation.ToNSString] CMMotionManager::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CMMotionManager::available_attitude_reference_frames() -> @Objc2Runtime.Bitflags[CMAttitudeReferenceFrame]
+pub fn CMMotionManager::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CMMotionManager::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CMMotionManager::cast(S) -> Self?
+pub fn CMMotionManager::class() -> @Objc2Runtime.Class
+pub fn CMMotionManager::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CMMotionManager::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CMMotionManager::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CMMotionManager::debug_description() -> String?
+pub fn CMMotionManager::description() -> String?
+pub fn CMMotionManager::device_motion(Self) -> CMDeviceMotion?
+pub fn CMMotionManager::device_motion_body(Self) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError
+pub fn CMMotionManager::device_motion_body_available() -> Bool
+pub fn CMMotionManager::device_motion_update_interval(Self) -> Double
+pub fn CMMotionManager::equal(Self, Self) -> Bool
+pub fn CMMotionManager::from_object(@Objc2Runtime.Object) -> Self
+pub fn CMMotionManager::gyro_data(Self) -> CMGyroData?
+pub fn CMMotionManager::gyro_update_interval(Self) -> Double
+pub fn CMMotionManager::hash() -> UInt64
+pub fn CMMotionManager::hash_combine(Self, Hasher) -> Unit
+pub fn CMMotionManager::init(Self) -> Self
+pub fn CMMotionManager::initialize() -> Unit
+pub fn CMMotionManager::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CMMotionManager::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CMMotionManager::is_accelerometer_active(Self) -> Bool
+pub fn CMMotionManager::is_accelerometer_available(Self) -> Bool
+pub fn CMMotionManager::is_device_motion_active(Self) -> Bool
+pub fn CMMotionManager::is_device_motion_available(Self) -> Bool
+pub fn CMMotionManager::is_gyro_active(Self) -> Bool
+pub fn CMMotionManager::is_gyro_available(Self) -> Bool
+pub fn CMMotionManager::is_magnetometer_active(Self) -> Bool
+pub fn CMMotionManager::is_magnetometer_available(Self) -> Bool
+pub fn CMMotionManager::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CMMotionManager::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CMMotionManager::load() -> Unit
+pub fn CMMotionManager::magnetometer_data(Self) -> CMMagnetometerData?
+pub fn CMMotionManager::magnetometer_update_interval(Self) -> Double
+pub fn CMMotionManager::new() -> Self
+pub fn CMMotionManager::not_equal(Self, Self) -> Bool
+pub fn CMMotionManager::output(Self, &Logger) -> Unit
+pub fn CMMotionManager::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CMMotionManager::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn CMMotionManager::set_accelerometer_update_interval(Self, Double) -> Unit
+pub fn CMMotionManager::set_device_motion_body(Self, @Foundation.NSObject?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CMMotionManager::set_device_motion_body_available() -> Bool
+pub fn CMMotionManager::set_device_motion_update_interval(Self, Double) -> Unit
+pub fn CMMotionManager::set_gyro_update_interval(Self, Double) -> Unit
+pub fn[S : @Foundation.ToNSString] CMMotionManager::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CMMotionManager::set_magnetometer_update_interval(Self, Double) -> Unit
+pub fn CMMotionManager::set_shows_device_movement_display(Self, Bool) -> Unit
+pub fn CMMotionManager::set_version(Int64) -> Unit
+pub fn CMMotionManager::shows_device_movement_display(Self) -> Bool
+pub fn CMMotionManager::start_accelerometer_updates(Self) -> Unit
+pub fn CMMotionManager::start_accelerometer_updates_to_queue(Self, @Foundation.NSOperationQueue, with_handler~ : (CMAccelerometerData?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub fn CMMotionManager::start_accelerometer_updates_to_queue_raw(Self, @Foundation.NSOperationQueue, with_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn CMMotionManager::start_device_motion_updates(Self) -> Unit
+pub fn CMMotionManager::start_device_motion_updates_to_queue(Self, @Foundation.NSOperationQueue, with_handler~ : (CMDeviceMotion?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub fn CMMotionManager::start_device_motion_updates_to_queue_raw(Self, @Foundation.NSOperationQueue, with_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn CMMotionManager::start_device_motion_updates_using_reference_frame(Self, @Objc2Runtime.Bitflags[CMAttitudeReferenceFrame]) -> Unit
+pub fn CMMotionManager::start_device_motion_updates_using_reference_frame_to_queue(Self, @Objc2Runtime.Bitflags[CMAttitudeReferenceFrame], @Foundation.NSOperationQueue, with_handler~ : (CMDeviceMotion?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub fn CMMotionManager::start_device_motion_updates_using_reference_frame_to_queue_with_handler_raw(Self, @Objc2Runtime.Bitflags[CMAttitudeReferenceFrame], @Foundation.NSOperationQueue, @Objc2Runtime.Block) -> Unit
+pub fn CMMotionManager::start_gyro_updates(Self) -> Unit
+pub fn CMMotionManager::start_gyro_updates_to_queue(Self, @Foundation.NSOperationQueue, with_handler~ : (CMGyroData?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub fn CMMotionManager::start_gyro_updates_to_queue_raw(Self, @Foundation.NSOperationQueue, with_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn CMMotionManager::start_magnetometer_updates(Self) -> Unit
+pub fn CMMotionManager::start_magnetometer_updates_to_queue(Self, @Foundation.NSOperationQueue, with_handler~ : (CMMagnetometerData?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub fn CMMotionManager::start_magnetometer_updates_to_queue_raw(Self, @Foundation.NSOperationQueue, with_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn CMMotionManager::static_class() -> @Objc2Runtime.Class?
+pub fn CMMotionManager::stop_accelerometer_updates(Self) -> Unit
+pub fn CMMotionManager::stop_device_motion_updates(Self) -> Unit
+pub fn CMMotionManager::stop_gyro_updates(Self) -> Unit
+pub fn CMMotionManager::stop_magnetometer_updates(Self) -> Unit
+pub fn CMMotionManager::superclass() -> @Objc2Runtime.Class
+pub fn CMMotionManager::tap(Self, (Self) -> Unit) -> Self
+pub fn CMMotionManager::to_string(Self) -> String
+pub fn CMMotionManager::use_stored_accessor() -> Bool
+pub fn CMMotionManager::version() -> Int64
+pub impl Eq for CMMotionManager
+pub impl Hash for CMMotionManager
+pub impl Show for CMMotionManager
+pub impl IsCMMotionManager for CMMotionManager
+pub impl @Foundation.IsNSObject for CMMotionManager
+pub impl @Objc2Runtime.ObjCObject for CMMotionManager
+
+pub struct CMMovementDisorderManager(@Objc2Runtime.Object)
+pub fn CMMovementDisorderManager::access_instance_variables_directly() -> Bool
+pub fn CMMovementDisorderManager::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CMMovementDisorderManager::alloc() -> Self
+pub fn CMMovementDisorderManager::as_cmmovementdisordermanager(Self) -> Self
+pub fn CMMovementDisorderManager::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CMMovementDisorderManager::as_object(Self) -> @Objc2Runtime.Object
+pub fn CMMovementDisorderManager::authorization_status() -> CMAuthorizationStatus
+pub fn[S : @Foundation.ToNSString] CMMovementDisorderManager::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CMMovementDisorderManager::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CMMovementDisorderManager::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CMMovementDisorderManager::cast(S) -> Self?
+pub fn CMMovementDisorderManager::class() -> @Objc2Runtime.Class
+pub fn CMMovementDisorderManager::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CMMovementDisorderManager::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CMMovementDisorderManager::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CMMovementDisorderManager::debug_description() -> String?
+pub fn CMMovementDisorderManager::description() -> String?
+pub fn CMMovementDisorderManager::equal(Self, Self) -> Bool
+pub fn CMMovementDisorderManager::from_object(@Objc2Runtime.Object) -> Self
+pub fn CMMovementDisorderManager::hash() -> UInt64
+pub fn CMMovementDisorderManager::hash_combine(Self, Hasher) -> Unit
+pub fn CMMovementDisorderManager::init(Self) -> Self
+pub fn CMMovementDisorderManager::initialize() -> Unit
+pub fn CMMovementDisorderManager::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CMMovementDisorderManager::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CMMovementDisorderManager::is_available() -> Bool
+pub fn CMMovementDisorderManager::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CMMovementDisorderManager::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CMMovementDisorderManager::last_processed_date(Self) -> @Foundation.NSDate?
+pub fn CMMovementDisorderManager::load() -> Unit
+pub fn CMMovementDisorderManager::monitor_kinesias_expiration_date(Self) -> @Foundation.NSDate?
+pub fn CMMovementDisorderManager::monitor_kinesias_for_duration(Self, Double) -> Unit
+pub fn CMMovementDisorderManager::new() -> Self
+pub fn CMMovementDisorderManager::not_equal(Self, Self) -> Bool
+pub fn CMMovementDisorderManager::output(Self, &Logger) -> Unit
+pub fn CMMovementDisorderManager::query_dyskinetic_symptom_from_date(Self, @Foundation.NSDate, to_date~ : @Foundation.NSDate, with_handler~ : (@Foundation.NSArray, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub fn CMMovementDisorderManager::query_dyskinetic_symptom_from_date_raw(Self, @Foundation.NSDate, to_date~ : @Foundation.NSDate, with_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn CMMovementDisorderManager::query_tremor_from_date(Self, @Foundation.NSDate, to_date~ : @Foundation.NSDate, with_handler~ : (@Foundation.NSArray, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub fn CMMovementDisorderManager::query_tremor_from_date_raw(Self, @Foundation.NSDate, to_date~ : @Foundation.NSDate, with_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn CMMovementDisorderManager::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CMMovementDisorderManager::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CMMovementDisorderManager::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CMMovementDisorderManager::set_version(Int64) -> Unit
+pub fn CMMovementDisorderManager::static_class() -> @Objc2Runtime.Class?
+pub fn CMMovementDisorderManager::superclass() -> @Objc2Runtime.Class
+pub fn CMMovementDisorderManager::tap(Self, (Self) -> Unit) -> Self
+pub fn CMMovementDisorderManager::to_string(Self) -> String
+pub fn CMMovementDisorderManager::use_stored_accessor() -> Bool
+pub fn CMMovementDisorderManager::version() -> String?
+pub impl Eq for CMMovementDisorderManager
+pub impl Hash for CMMovementDisorderManager
+pub impl Show for CMMovementDisorderManager
+pub impl IsCMMovementDisorderManager for CMMovementDisorderManager
+pub impl @Foundation.IsNSObject for CMMovementDisorderManager
+pub impl @Objc2Runtime.ObjCObject for CMMovementDisorderManager
+
+pub struct CMOdometerData(@Objc2Runtime.Object)
+pub fn CMOdometerData::access_instance_variables_directly() -> Bool
+pub fn CMOdometerData::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CMOdometerData::alloc() -> Self
+pub fn CMOdometerData::as_cmodometerdata(Self) -> Self
+pub fn CMOdometerData::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CMOdometerData::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CMOdometerData::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CMOdometerData::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CMOdometerData::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CMOdometerData::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CMOdometerData::cast(S) -> Self?
+pub fn CMOdometerData::class() -> @Objc2Runtime.Class
+pub fn CMOdometerData::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CMOdometerData::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CMOdometerData::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CMOdometerData::debug_description() -> String?
+pub fn CMOdometerData::delta_altitude(Self) -> Double
+pub fn CMOdometerData::delta_distance(Self) -> Double
+pub fn CMOdometerData::delta_distance_accuracy(Self) -> Double
+pub fn CMOdometerData::description() -> String?
+pub fn CMOdometerData::end_date(Self) -> @Foundation.NSDate
+pub fn CMOdometerData::equal(Self, Self) -> Bool
+pub fn CMOdometerData::from_object(@Objc2Runtime.Object) -> Self
+pub fn CMOdometerData::gps_date(Self) -> @Foundation.NSDate
+pub fn CMOdometerData::hash() -> UInt64
+pub fn CMOdometerData::hash_combine(Self, Hasher) -> Unit
+pub fn CMOdometerData::init(Self) -> Self
+pub fn CMOdometerData::initialize() -> Unit
+pub fn CMOdometerData::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CMOdometerData::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CMOdometerData::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CMOdometerData::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CMOdometerData::load() -> Unit
+pub fn CMOdometerData::max_abs_slope(Self) -> @Foundation.NSNumber?
+pub fn CMOdometerData::new() -> Self
+pub fn CMOdometerData::not_equal(Self, Self) -> Bool
+pub fn CMOdometerData::origin_device(Self) -> CMOdometerOriginDevice
+pub fn CMOdometerData::output(Self, &Logger) -> Unit
+pub fn CMOdometerData::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CMOdometerData::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CMOdometerData::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CMOdometerData::set_version(Int64) -> Unit
+pub fn CMOdometerData::slope(Self) -> @Foundation.NSNumber?
+pub fn CMOdometerData::speed(Self) -> Double
+pub fn CMOdometerData::speed_accuracy(Self) -> Double
+pub fn CMOdometerData::start_date(Self) -> @Foundation.NSDate
+pub fn CMOdometerData::static_class() -> @Objc2Runtime.Class?
+pub fn CMOdometerData::superclass() -> @Objc2Runtime.Class
+pub fn CMOdometerData::supports_secure_coding() -> Bool
+pub fn CMOdometerData::tap(Self, (Self) -> Unit) -> Self
+pub fn CMOdometerData::to_string(Self) -> String
+pub fn CMOdometerData::use_stored_accessor() -> Bool
+pub fn CMOdometerData::version() -> Int64
+pub fn CMOdometerData::vertical_accuracy(Self) -> Double
+pub impl Eq for CMOdometerData
+pub impl Hash for CMOdometerData
+pub impl Show for CMOdometerData
+pub impl IsCMOdometerData for CMOdometerData
+pub impl @Foundation.IsNSObject for CMOdometerData
+pub impl @Objc2Runtime.ObjCObject for CMOdometerData
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CMOdometerOriginDevice(Int64)
+pub fn CMOdometerOriginDevice::compare(Self, Self) -> Int32
+pub fn CMOdometerOriginDevice::equal(Self, Self) -> Bool
+pub fn CMOdometerOriginDevice::from_raw(Int64) -> Self
+pub fn CMOdometerOriginDevice::hash(Self) -> Int32
+pub fn CMOdometerOriginDevice::hash_combine(Self, Hasher) -> Unit
+pub fn CMOdometerOriginDevice::local_() -> Self
+pub fn CMOdometerOriginDevice::not_equal(Self, Self) -> Bool
+pub fn CMOdometerOriginDevice::op_ge(Self, Self) -> Bool
+pub fn CMOdometerOriginDevice::op_gt(Self, Self) -> Bool
+pub fn CMOdometerOriginDevice::op_le(Self, Self) -> Bool
+pub fn CMOdometerOriginDevice::op_lt(Self, Self) -> Bool
+pub fn CMOdometerOriginDevice::output(Self, &Logger) -> Unit
+pub fn CMOdometerOriginDevice::remote() -> Self
+pub fn CMOdometerOriginDevice::to_raw(Self) -> Int64
+pub fn CMOdometerOriginDevice::to_repr(Self) -> @debug.Repr
+pub fn CMOdometerOriginDevice::to_string(Self) -> String
+pub fn CMOdometerOriginDevice::unknown() -> Self
+pub impl Show for CMOdometerOriginDevice
+pub impl @Objc2Runtime.CEnum for CMOdometerOriginDevice
+
+pub struct CMPedometer(@Objc2Runtime.Object)
+pub fn CMPedometer::access_instance_variables_directly() -> Bool
+pub fn CMPedometer::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CMPedometer::alloc() -> Self
+pub fn CMPedometer::as_cmpedometer(Self) -> Self
+pub fn CMPedometer::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CMPedometer::as_object(Self) -> @Objc2Runtime.Object
+pub fn CMPedometer::authorization_status() -> CMAuthorizationStatus
+pub fn[S : @Foundation.ToNSString] CMPedometer::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CMPedometer::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CMPedometer::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CMPedometer::cast(S) -> Self?
+pub fn CMPedometer::class() -> @Objc2Runtime.Class
+pub fn CMPedometer::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CMPedometer::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CMPedometer::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CMPedometer::debug_description() -> String?
+pub fn CMPedometer::description() -> String?
+pub fn CMPedometer::equal(Self, Self) -> Bool
+pub fn CMPedometer::from_object(@Objc2Runtime.Object) -> Self
+pub fn CMPedometer::hash() -> UInt64
+pub fn CMPedometer::hash_combine(Self, Hasher) -> Unit
+pub fn CMPedometer::init(Self) -> Self
+pub fn CMPedometer::initialize() -> Unit
+pub fn CMPedometer::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CMPedometer::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CMPedometer::is_cadence_available() -> Bool
+pub fn CMPedometer::is_distance_available() -> Bool
+pub fn CMPedometer::is_floor_counting_available() -> Bool
+pub fn CMPedometer::is_pace_available() -> Bool
+pub fn CMPedometer::is_pedometer_event_tracking_available() -> Bool
+pub fn CMPedometer::is_step_counting_available() -> Bool
+pub fn CMPedometer::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CMPedometer::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CMPedometer::load() -> Unit
+pub fn CMPedometer::new() -> Self
+pub fn CMPedometer::not_equal(Self, Self) -> Bool
+pub fn CMPedometer::output(Self, &Logger) -> Unit
+pub fn CMPedometer::query_pedometer_data_from_date(Self, @Foundation.NSDate, to_date~ : @Foundation.NSDate, with_handler~ : (CMPedometerData?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub fn CMPedometer::query_pedometer_data_from_date_raw(Self, @Foundation.NSDate, to_date~ : @Foundation.NSDate, with_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn CMPedometer::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CMPedometer::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CMPedometer::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CMPedometer::set_version(Int64) -> Unit
+pub fn CMPedometer::start_pedometer_event_updates_with_handler(Self, (CMPedometerEvent?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub fn CMPedometer::start_pedometer_event_updates_with_handler_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn CMPedometer::start_pedometer_updates_from_date(Self, @Foundation.NSDate, with_handler~ : (CMPedometerData?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub fn CMPedometer::start_pedometer_updates_from_date_raw(Self, @Foundation.NSDate, with_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn CMPedometer::static_class() -> @Objc2Runtime.Class?
+pub fn CMPedometer::stop_pedometer_event_updates(Self) -> Unit
+pub fn CMPedometer::stop_pedometer_updates(Self) -> Unit
+pub fn CMPedometer::superclass() -> @Objc2Runtime.Class
+pub fn CMPedometer::tap(Self, (Self) -> Unit) -> Self
+pub fn CMPedometer::to_string(Self) -> String
+pub fn CMPedometer::use_stored_accessor() -> Bool
+pub fn CMPedometer::version() -> Int64
+pub impl Eq for CMPedometer
+pub impl Hash for CMPedometer
+pub impl Show for CMPedometer
+pub impl IsCMPedometer for CMPedometer
+pub impl @Foundation.IsNSObject for CMPedometer
+pub impl @Objc2Runtime.ObjCObject for CMPedometer
+
+pub struct CMPedometerData(@Objc2Runtime.Object)
+pub fn CMPedometerData::access_instance_variables_directly() -> Bool
+pub fn CMPedometerData::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CMPedometerData::alloc() -> Self
+pub fn CMPedometerData::as_cmpedometerdata(Self) -> Self
+pub fn CMPedometerData::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CMPedometerData::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CMPedometerData::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CMPedometerData::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CMPedometerData::average_active_pace(Self) -> @Foundation.NSNumber?
+pub fn CMPedometerData::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CMPedometerData::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CMPedometerData::cast(S) -> Self?
+pub fn CMPedometerData::class() -> @Objc2Runtime.Class
+pub fn CMPedometerData::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CMPedometerData::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CMPedometerData::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CMPedometerData::current_cadence(Self) -> @Foundation.NSNumber?
+pub fn CMPedometerData::current_pace(Self) -> @Foundation.NSNumber?
+pub fn CMPedometerData::debug_description() -> String?
+pub fn CMPedometerData::description() -> String?
+pub fn CMPedometerData::distance(Self) -> @Foundation.NSNumber?
+pub fn CMPedometerData::end_date(Self) -> @Foundation.NSDate
+pub fn CMPedometerData::equal(Self, Self) -> Bool
+pub fn CMPedometerData::floors_ascended(Self) -> @Foundation.NSNumber?
+pub fn CMPedometerData::floors_descended(Self) -> @Foundation.NSNumber?
+pub fn CMPedometerData::from_object(@Objc2Runtime.Object) -> Self
+pub fn CMPedometerData::hash() -> UInt64
+pub fn CMPedometerData::hash_combine(Self, Hasher) -> Unit
+pub fn CMPedometerData::init(Self) -> Self
+pub fn CMPedometerData::initialize() -> Unit
+pub fn CMPedometerData::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CMPedometerData::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CMPedometerData::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CMPedometerData::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CMPedometerData::load() -> Unit
+pub fn CMPedometerData::new() -> Self
+pub fn CMPedometerData::not_equal(Self, Self) -> Bool
+pub fn CMPedometerData::number_of_steps(Self) -> @Foundation.NSNumber
+pub fn CMPedometerData::output(Self, &Logger) -> Unit
+pub fn CMPedometerData::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CMPedometerData::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CMPedometerData::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CMPedometerData::set_version(Int64) -> Unit
+pub fn CMPedometerData::start_date(Self) -> @Foundation.NSDate
+pub fn CMPedometerData::static_class() -> @Objc2Runtime.Class?
+pub fn CMPedometerData::superclass() -> @Objc2Runtime.Class
+pub fn CMPedometerData::supports_secure_coding() -> Bool
+pub fn CMPedometerData::tap(Self, (Self) -> Unit) -> Self
+pub fn CMPedometerData::to_string(Self) -> String
+pub fn CMPedometerData::use_stored_accessor() -> Bool
+pub fn CMPedometerData::version() -> Int64
+pub impl Eq for CMPedometerData
+pub impl Hash for CMPedometerData
+pub impl Show for CMPedometerData
+pub impl IsCMPedometerData for CMPedometerData
+pub impl @Foundation.IsNSObject for CMPedometerData
+pub impl @Objc2Runtime.ObjCObject for CMPedometerData
+
+pub struct CMPedometerEvent(@Objc2Runtime.Object)
+pub fn CMPedometerEvent::access_instance_variables_directly() -> Bool
+pub fn CMPedometerEvent::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CMPedometerEvent::alloc() -> Self
+pub fn CMPedometerEvent::as_cmpedometerevent(Self) -> Self
+pub fn CMPedometerEvent::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CMPedometerEvent::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CMPedometerEvent::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CMPedometerEvent::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CMPedometerEvent::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CMPedometerEvent::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CMPedometerEvent::cast(S) -> Self?
+pub fn CMPedometerEvent::class() -> @Objc2Runtime.Class
+pub fn CMPedometerEvent::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CMPedometerEvent::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CMPedometerEvent::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CMPedometerEvent::date(Self) -> @Foundation.NSDate
+pub fn CMPedometerEvent::debug_description() -> String?
+pub fn CMPedometerEvent::description() -> String?
+pub fn CMPedometerEvent::equal(Self, Self) -> Bool
+pub fn CMPedometerEvent::from_object(@Objc2Runtime.Object) -> Self
+pub fn CMPedometerEvent::hash() -> UInt64
+pub fn CMPedometerEvent::hash_combine(Self, Hasher) -> Unit
+pub fn CMPedometerEvent::init(Self) -> Self
+pub fn CMPedometerEvent::initialize() -> Unit
+pub fn CMPedometerEvent::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CMPedometerEvent::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CMPedometerEvent::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CMPedometerEvent::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CMPedometerEvent::load() -> Unit
+pub fn CMPedometerEvent::new() -> Self
+pub fn CMPedometerEvent::not_equal(Self, Self) -> Bool
+pub fn CMPedometerEvent::output(Self, &Logger) -> Unit
+pub fn CMPedometerEvent::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CMPedometerEvent::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CMPedometerEvent::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CMPedometerEvent::set_version(Int64) -> Unit
+pub fn CMPedometerEvent::static_class() -> @Objc2Runtime.Class?
+pub fn CMPedometerEvent::superclass() -> @Objc2Runtime.Class
+pub fn CMPedometerEvent::supports_secure_coding() -> Bool
+pub fn CMPedometerEvent::tap(Self, (Self) -> Unit) -> Self
+pub fn CMPedometerEvent::to_string(Self) -> String
+pub fn CMPedometerEvent::type_(Self) -> CMPedometerEventType
+pub fn CMPedometerEvent::use_stored_accessor() -> Bool
+pub fn CMPedometerEvent::version() -> Int64
+pub impl Eq for CMPedometerEvent
+pub impl Hash for CMPedometerEvent
+pub impl Show for CMPedometerEvent
+pub impl IsCMPedometerEvent for CMPedometerEvent
+pub impl @Foundation.IsNSObject for CMPedometerEvent
+pub impl @Objc2Runtime.ObjCObject for CMPedometerEvent
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CMPedometerEventType(Int64)
+pub fn CMPedometerEventType::compare(Self, Self) -> Int32
+pub fn CMPedometerEventType::equal(Self, Self) -> Bool
+pub fn CMPedometerEventType::from_raw(Int64) -> Self
+pub fn CMPedometerEventType::hash(Self) -> Int32
+pub fn CMPedometerEventType::hash_combine(Self, Hasher) -> Unit
+pub fn CMPedometerEventType::not_equal(Self, Self) -> Bool
+pub fn CMPedometerEventType::op_ge(Self, Self) -> Bool
+pub fn CMPedometerEventType::op_gt(Self, Self) -> Bool
+pub fn CMPedometerEventType::op_le(Self, Self) -> Bool
+pub fn CMPedometerEventType::op_lt(Self, Self) -> Bool
+pub fn CMPedometerEventType::output(Self, &Logger) -> Unit
+pub fn CMPedometerEventType::pause() -> Self
+pub fn CMPedometerEventType::resume_() -> Self
+pub fn CMPedometerEventType::to_raw(Self) -> Int64
+pub fn CMPedometerEventType::to_repr(Self) -> @debug.Repr
+pub fn CMPedometerEventType::to_string(Self) -> String
+pub impl Show for CMPedometerEventType
+pub impl @Objc2Runtime.CEnum for CMPedometerEventType
+
+pub struct CMRecordedAccelerometerData(@Objc2Runtime.Object)
+pub fn CMRecordedAccelerometerData::access_instance_variables_directly() -> Bool
+pub fn CMRecordedAccelerometerData::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CMRecordedAccelerometerData::alloc() -> Self
+pub fn CMRecordedAccelerometerData::as_cmaccelerometerdata(Self) -> CMAccelerometerData
+pub fn CMRecordedAccelerometerData::as_cmlogitem(Self) -> CMLogItem
+pub fn CMRecordedAccelerometerData::as_cmrecordedaccelerometerdata(Self) -> Self
+pub fn CMRecordedAccelerometerData::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CMRecordedAccelerometerData::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CMRecordedAccelerometerData::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CMRecordedAccelerometerData::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CMRecordedAccelerometerData::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CMRecordedAccelerometerData::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CMRecordedAccelerometerData::cast(S) -> Self?
+pub fn CMRecordedAccelerometerData::class() -> @Objc2Runtime.Class
+pub fn CMRecordedAccelerometerData::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CMRecordedAccelerometerData::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CMRecordedAccelerometerData::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CMRecordedAccelerometerData::debug_description() -> String?
+pub fn CMRecordedAccelerometerData::description() -> String?
+pub fn CMRecordedAccelerometerData::equal(Self, Self) -> Bool
+pub fn CMRecordedAccelerometerData::from_object(@Objc2Runtime.Object) -> Self
+pub fn CMRecordedAccelerometerData::hash() -> UInt64
+pub fn CMRecordedAccelerometerData::hash_combine(Self, Hasher) -> Unit
+pub fn CMRecordedAccelerometerData::identifier(Self) -> UInt64
+pub fn CMRecordedAccelerometerData::init(Self) -> Self
+pub fn CMRecordedAccelerometerData::initialize() -> Unit
+pub fn CMRecordedAccelerometerData::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CMRecordedAccelerometerData::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CMRecordedAccelerometerData::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CMRecordedAccelerometerData::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CMRecordedAccelerometerData::load() -> Unit
+pub fn CMRecordedAccelerometerData::new() -> Self
+pub fn CMRecordedAccelerometerData::not_equal(Self, Self) -> Bool
+pub fn CMRecordedAccelerometerData::output(Self, &Logger) -> Unit
+pub fn CMRecordedAccelerometerData::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CMRecordedAccelerometerData::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CMRecordedAccelerometerData::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CMRecordedAccelerometerData::set_version(Int64) -> Unit
+pub fn CMRecordedAccelerometerData::start_date(Self) -> @Foundation.NSDate
+pub fn CMRecordedAccelerometerData::static_class() -> @Objc2Runtime.Class?
+pub fn CMRecordedAccelerometerData::superclass() -> @Objc2Runtime.Class
+pub fn CMRecordedAccelerometerData::supports_secure_coding() -> Bool
+pub fn CMRecordedAccelerometerData::tap(Self, (Self) -> Unit) -> Self
+pub fn CMRecordedAccelerometerData::to_string(Self) -> String
+pub fn CMRecordedAccelerometerData::use_stored_accessor() -> Bool
+pub fn CMRecordedAccelerometerData::version() -> Int64
+pub impl Eq for CMRecordedAccelerometerData
+pub impl Hash for CMRecordedAccelerometerData
+pub impl Show for CMRecordedAccelerometerData
+pub impl IsCMAccelerometerData for CMRecordedAccelerometerData
+pub impl IsCMLogItem for CMRecordedAccelerometerData
+pub impl IsCMRecordedAccelerometerData for CMRecordedAccelerometerData
+pub impl @Foundation.IsNSObject for CMRecordedAccelerometerData
+pub impl @Objc2Runtime.ObjCObject for CMRecordedAccelerometerData
+
+pub struct CMRecordedDeviceMotion(@Objc2Runtime.Object)
+pub fn CMRecordedDeviceMotion::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn CMRecordedDeviceMotion::access_instance_variables_directly_available() -> Bool
+pub fn CMRecordedDeviceMotion::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CMRecordedDeviceMotion::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn CMRecordedDeviceMotion::alloc_available() -> Bool
+pub fn CMRecordedDeviceMotion::as_cmdevicemotion(Self) -> CMDeviceMotion
+pub fn CMRecordedDeviceMotion::as_cmlogitem(Self) -> CMLogItem
+pub fn CMRecordedDeviceMotion::as_cmrecordeddevicemotion(Self) -> Self
+pub fn CMRecordedDeviceMotion::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CMRecordedDeviceMotion::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CMRecordedDeviceMotion::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CMRecordedDeviceMotion::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CMRecordedDeviceMotion::automatically_notifies_observers_for_key_available() -> Bool
+pub fn CMRecordedDeviceMotion::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CMRecordedDeviceMotion::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn CMRecordedDeviceMotion::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CMRecordedDeviceMotion::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] CMRecordedDeviceMotion::cast(S) -> Self?
+pub fn CMRecordedDeviceMotion::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn CMRecordedDeviceMotion::class_available() -> Bool
+pub fn CMRecordedDeviceMotion::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn CMRecordedDeviceMotion::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn CMRecordedDeviceMotion::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn CMRecordedDeviceMotion::class_for_keyed_unarchiver_available() -> Bool
+pub fn CMRecordedDeviceMotion::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CMRecordedDeviceMotion::conforms_to_protocol_available() -> Bool
+pub fn CMRecordedDeviceMotion::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn CMRecordedDeviceMotion::debug_description_available() -> Bool
+pub fn CMRecordedDeviceMotion::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn CMRecordedDeviceMotion::description_available() -> Bool
+pub fn CMRecordedDeviceMotion::equal(Self, Self) -> Bool
+pub fn CMRecordedDeviceMotion::from_object(@Objc2Runtime.Object) -> Self
+pub fn CMRecordedDeviceMotion::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn CMRecordedDeviceMotion::hash_available() -> Bool
+pub fn CMRecordedDeviceMotion::hash_combine(Self, Hasher) -> Unit
+pub fn CMRecordedDeviceMotion::identifier(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn CMRecordedDeviceMotion::identifier_available() -> Bool
+pub fn CMRecordedDeviceMotion::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn CMRecordedDeviceMotion::init_available() -> Bool
+pub fn CMRecordedDeviceMotion::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn CMRecordedDeviceMotion::initialize_available() -> Bool
+pub fn CMRecordedDeviceMotion::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn CMRecordedDeviceMotion::instance_method_signature_for_selector_available() -> Bool
+pub fn CMRecordedDeviceMotion::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CMRecordedDeviceMotion::instances_respond_to_selector_available() -> Bool
+pub fn CMRecordedDeviceMotion::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CMRecordedDeviceMotion::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] CMRecordedDeviceMotion::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn CMRecordedDeviceMotion::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn CMRecordedDeviceMotion::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn CMRecordedDeviceMotion::load_available() -> Bool
+pub fn CMRecordedDeviceMotion::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn CMRecordedDeviceMotion::new_available() -> Bool
+pub fn CMRecordedDeviceMotion::not_equal(Self, Self) -> Bool
+pub fn CMRecordedDeviceMotion::output(Self, &Logger) -> Unit
+pub fn CMRecordedDeviceMotion::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CMRecordedDeviceMotion::resolve_class_method_available() -> Bool
+pub fn CMRecordedDeviceMotion::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CMRecordedDeviceMotion::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] CMRecordedDeviceMotion::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CMRecordedDeviceMotion::set_keys_available() -> Bool
+pub fn CMRecordedDeviceMotion::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CMRecordedDeviceMotion::set_version_available() -> Bool
+pub fn CMRecordedDeviceMotion::start_date(Self) -> @Foundation.NSDate raise @Objc2Runtime.CocoaError
+pub fn CMRecordedDeviceMotion::start_date_available() -> Bool
+pub fn CMRecordedDeviceMotion::static_class() -> @Objc2Runtime.Class?
+pub fn CMRecordedDeviceMotion::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn CMRecordedDeviceMotion::superclass_available() -> Bool
+pub fn CMRecordedDeviceMotion::supports_secure_coding() -> Bool raise @Objc2Runtime.CocoaError
+pub fn CMRecordedDeviceMotion::supports_secure_coding_available() -> Bool
+pub fn CMRecordedDeviceMotion::tap(Self, (Self) -> Unit) -> Self
+pub fn CMRecordedDeviceMotion::to_string(Self) -> String
+pub fn CMRecordedDeviceMotion::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn CMRecordedDeviceMotion::use_stored_accessor_available() -> Bool
+pub fn CMRecordedDeviceMotion::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn CMRecordedDeviceMotion::version_available() -> Bool
+pub impl Eq for CMRecordedDeviceMotion
+pub impl Hash for CMRecordedDeviceMotion
+pub impl Show for CMRecordedDeviceMotion
+pub impl IsCMDeviceMotion for CMRecordedDeviceMotion
+pub impl IsCMLogItem for CMRecordedDeviceMotion
+pub impl IsCMRecordedDeviceMotion for CMRecordedDeviceMotion
+pub impl @Foundation.IsNSObject for CMRecordedDeviceMotion
+pub impl @Objc2Runtime.ObjCObject for CMRecordedDeviceMotion
+
+pub struct CMRecordedPressureData(@Objc2Runtime.Object)
+pub fn CMRecordedPressureData::access_instance_variables_directly() -> Bool
+pub fn CMRecordedPressureData::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CMRecordedPressureData::alloc() -> Self
+pub fn CMRecordedPressureData::as_cmambientpressuredata(Self) -> CMAmbientPressureData
+pub fn CMRecordedPressureData::as_cmlogitem(Self) -> CMLogItem
+pub fn CMRecordedPressureData::as_cmrecordedpressuredata(Self) -> Self
+pub fn CMRecordedPressureData::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CMRecordedPressureData::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CMRecordedPressureData::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CMRecordedPressureData::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CMRecordedPressureData::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CMRecordedPressureData::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CMRecordedPressureData::cast(S) -> Self?
+pub fn CMRecordedPressureData::class() -> @Objc2Runtime.Class
+pub fn CMRecordedPressureData::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CMRecordedPressureData::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CMRecordedPressureData::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CMRecordedPressureData::debug_description() -> String?
+pub fn CMRecordedPressureData::description() -> String?
+pub fn CMRecordedPressureData::equal(Self, Self) -> Bool
+pub fn CMRecordedPressureData::from_object(@Objc2Runtime.Object) -> Self
+pub fn CMRecordedPressureData::hash() -> UInt64
+pub fn CMRecordedPressureData::hash_combine(Self, Hasher) -> Unit
+pub fn CMRecordedPressureData::identifier(Self) -> UInt64
+pub fn CMRecordedPressureData::init(Self) -> Self
+pub fn CMRecordedPressureData::initialize() -> Unit
+pub fn CMRecordedPressureData::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CMRecordedPressureData::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CMRecordedPressureData::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CMRecordedPressureData::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CMRecordedPressureData::load() -> Unit
+pub fn CMRecordedPressureData::new() -> Self
+pub fn CMRecordedPressureData::not_equal(Self, Self) -> Bool
+pub fn CMRecordedPressureData::output(Self, &Logger) -> Unit
+pub fn CMRecordedPressureData::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CMRecordedPressureData::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CMRecordedPressureData::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CMRecordedPressureData::set_version(Int64) -> Unit
+pub fn CMRecordedPressureData::start_date(Self) -> @Foundation.NSDate
+pub fn CMRecordedPressureData::static_class() -> @Objc2Runtime.Class?
+pub fn CMRecordedPressureData::superclass() -> @Objc2Runtime.Class
+pub fn CMRecordedPressureData::supports_secure_coding() -> Bool
+pub fn CMRecordedPressureData::tap(Self, (Self) -> Unit) -> Self
+pub fn CMRecordedPressureData::to_string(Self) -> String
+pub fn CMRecordedPressureData::use_stored_accessor() -> Bool
+pub fn CMRecordedPressureData::version() -> Int64
+pub impl Eq for CMRecordedPressureData
+pub impl Hash for CMRecordedPressureData
+pub impl Show for CMRecordedPressureData
+pub impl IsCMAmbientPressureData for CMRecordedPressureData
+pub impl IsCMLogItem for CMRecordedPressureData
+pub impl IsCMRecordedPressureData for CMRecordedPressureData
+pub impl @Foundation.IsNSObject for CMRecordedPressureData
+pub impl @Objc2Runtime.ObjCObject for CMRecordedPressureData
+
+pub struct CMRecordedRotationRateData(@Objc2Runtime.Object)
+pub fn CMRecordedRotationRateData::access_instance_variables_directly() -> Bool
+pub fn CMRecordedRotationRateData::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CMRecordedRotationRateData::alloc() -> Self
+pub fn CMRecordedRotationRateData::as_cmlogitem(Self) -> CMLogItem
+pub fn CMRecordedRotationRateData::as_cmrecordedrotationratedata(Self) -> Self
+pub fn CMRecordedRotationRateData::as_cmrotationratedata(Self) -> CMRotationRateData
+pub fn CMRecordedRotationRateData::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CMRecordedRotationRateData::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CMRecordedRotationRateData::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CMRecordedRotationRateData::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CMRecordedRotationRateData::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CMRecordedRotationRateData::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CMRecordedRotationRateData::cast(S) -> Self?
+pub fn CMRecordedRotationRateData::class() -> @Objc2Runtime.Class
+pub fn CMRecordedRotationRateData::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CMRecordedRotationRateData::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CMRecordedRotationRateData::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CMRecordedRotationRateData::debug_description() -> String?
+pub fn CMRecordedRotationRateData::description() -> String?
+pub fn CMRecordedRotationRateData::equal(Self, Self) -> Bool
+pub fn CMRecordedRotationRateData::from_object(@Objc2Runtime.Object) -> Self
+pub fn CMRecordedRotationRateData::hash() -> UInt64
+pub fn CMRecordedRotationRateData::hash_combine(Self, Hasher) -> Unit
+pub fn CMRecordedRotationRateData::init(Self) -> Self
+pub fn CMRecordedRotationRateData::initialize() -> Unit
+pub fn CMRecordedRotationRateData::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CMRecordedRotationRateData::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CMRecordedRotationRateData::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CMRecordedRotationRateData::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CMRecordedRotationRateData::load() -> Unit
+pub fn CMRecordedRotationRateData::new() -> Self
+pub fn CMRecordedRotationRateData::not_equal(Self, Self) -> Bool
+pub fn CMRecordedRotationRateData::output(Self, &Logger) -> Unit
+pub fn CMRecordedRotationRateData::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CMRecordedRotationRateData::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CMRecordedRotationRateData::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CMRecordedRotationRateData::set_version(Int64) -> Unit
+pub fn CMRecordedRotationRateData::start_date(Self) -> @Foundation.NSDate
+pub fn CMRecordedRotationRateData::static_class() -> @Objc2Runtime.Class?
+pub fn CMRecordedRotationRateData::superclass() -> @Objc2Runtime.Class
+pub fn CMRecordedRotationRateData::supports_secure_coding() -> Bool
+pub fn CMRecordedRotationRateData::tap(Self, (Self) -> Unit) -> Self
+pub fn CMRecordedRotationRateData::to_string(Self) -> String
+pub fn CMRecordedRotationRateData::use_stored_accessor() -> Bool
+pub fn CMRecordedRotationRateData::version() -> Int64
+pub impl Eq for CMRecordedRotationRateData
+pub impl Hash for CMRecordedRotationRateData
+pub impl Show for CMRecordedRotationRateData
+pub impl IsCMLogItem for CMRecordedRotationRateData
+pub impl IsCMRecordedRotationRateData for CMRecordedRotationRateData
+pub impl IsCMRotationRateData for CMRecordedRotationRateData
+pub impl @Foundation.IsNSObject for CMRecordedRotationRateData
+pub impl @Objc2Runtime.ObjCObject for CMRecordedRotationRateData
+
+pub struct CMRotationRateData(@Objc2Runtime.Object)
+pub fn CMRotationRateData::access_instance_variables_directly() -> Bool
+pub fn CMRotationRateData::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CMRotationRateData::alloc() -> Self
+pub fn CMRotationRateData::as_cmlogitem(Self) -> CMLogItem
+pub fn CMRotationRateData::as_cmrotationratedata(Self) -> Self
+pub fn CMRotationRateData::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CMRotationRateData::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CMRotationRateData::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CMRotationRateData::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CMRotationRateData::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CMRotationRateData::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CMRotationRateData::cast(S) -> Self?
+pub fn CMRotationRateData::class() -> @Objc2Runtime.Class
+pub fn CMRotationRateData::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CMRotationRateData::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CMRotationRateData::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CMRotationRateData::debug_description() -> String?
+pub fn CMRotationRateData::description() -> String?
+pub fn CMRotationRateData::equal(Self, Self) -> Bool
+pub fn CMRotationRateData::from_object(@Objc2Runtime.Object) -> Self
+pub fn CMRotationRateData::hash() -> UInt64
+pub fn CMRotationRateData::hash_combine(Self, Hasher) -> Unit
+pub fn CMRotationRateData::init(Self) -> Self
+pub fn CMRotationRateData::initialize() -> Unit
+pub fn CMRotationRateData::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CMRotationRateData::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CMRotationRateData::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CMRotationRateData::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CMRotationRateData::load() -> Unit
+pub fn CMRotationRateData::new() -> Self
+pub fn CMRotationRateData::not_equal(Self, Self) -> Bool
+pub fn CMRotationRateData::output(Self, &Logger) -> Unit
+pub fn CMRotationRateData::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CMRotationRateData::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn CMRotationRateData::rotation_rate(Self) -> (Double, Double, Double)
+pub fn[S : @Foundation.ToNSString] CMRotationRateData::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CMRotationRateData::set_version(Int64) -> Unit
+pub fn CMRotationRateData::static_class() -> @Objc2Runtime.Class?
+pub fn CMRotationRateData::superclass() -> @Objc2Runtime.Class
+pub fn CMRotationRateData::supports_secure_coding() -> Bool
+pub fn CMRotationRateData::tap(Self, (Self) -> Unit) -> Self
+pub fn CMRotationRateData::to_string(Self) -> String
+pub fn CMRotationRateData::use_stored_accessor() -> Bool
+pub fn CMRotationRateData::version() -> Int64
+pub impl Eq for CMRotationRateData
+pub impl Hash for CMRotationRateData
+pub impl Show for CMRotationRateData
+pub impl IsCMLogItem for CMRotationRateData
+pub impl IsCMRotationRateData for CMRotationRateData
+pub impl @Foundation.IsNSObject for CMRotationRateData
+pub impl @Objc2Runtime.ObjCObject for CMRotationRateData
+
+pub struct CMSensorDataList(@Objc2Runtime.Object)
+pub fn CMSensorDataList::access_instance_variables_directly() -> Bool
+pub fn CMSensorDataList::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CMSensorDataList::alloc() -> Self
+pub fn CMSensorDataList::as_cmsensordatalist(Self) -> Self
+pub fn CMSensorDataList::as_nsfastenumeration(Self) -> @Foundation.NSFastEnumeration
+pub fn CMSensorDataList::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CMSensorDataList::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CMSensorDataList::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CMSensorDataList::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CMSensorDataList::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CMSensorDataList::cast(S) -> Self?
+pub fn CMSensorDataList::class() -> @Objc2Runtime.Class
+pub fn CMSensorDataList::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CMSensorDataList::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CMSensorDataList::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CMSensorDataList::debug_description() -> String?
+pub fn CMSensorDataList::description() -> String?
+pub fn CMSensorDataList::equal(Self, Self) -> Bool
+pub fn CMSensorDataList::from_object(@Objc2Runtime.Object) -> Self
+pub fn CMSensorDataList::hash() -> UInt64
+pub fn CMSensorDataList::hash_combine(Self, Hasher) -> Unit
+pub fn CMSensorDataList::init(Self) -> Self
+pub fn CMSensorDataList::initialize() -> Unit
+pub fn CMSensorDataList::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CMSensorDataList::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CMSensorDataList::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CMSensorDataList::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CMSensorDataList::load() -> Unit
+pub fn CMSensorDataList::new() -> Self
+pub fn CMSensorDataList::not_equal(Self, Self) -> Bool
+pub fn CMSensorDataList::output(Self, &Logger) -> Unit
+pub fn CMSensorDataList::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CMSensorDataList::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CMSensorDataList::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CMSensorDataList::set_version(Int64) -> Unit
+pub fn CMSensorDataList::static_class() -> @Objc2Runtime.Class?
+pub fn CMSensorDataList::superclass() -> @Objc2Runtime.Class
+pub fn CMSensorDataList::tap(Self, (Self) -> Unit) -> Self
+pub fn CMSensorDataList::to_string(Self) -> String
+pub fn CMSensorDataList::use_stored_accessor() -> Bool
+pub fn CMSensorDataList::version() -> Int64
+pub impl Eq for CMSensorDataList
+pub impl Hash for CMSensorDataList
+pub impl Show for CMSensorDataList
+pub impl IsCMSensorDataList for CMSensorDataList
+pub impl @Foundation.IsNSObject for CMSensorDataList
+pub impl @Objc2Runtime.ObjCObject for CMSensorDataList
+
+pub struct CMSensorRecorder(@Objc2Runtime.Object)
+pub fn CMSensorRecorder::accelerometer_data_from_date(Self, @Foundation.NSDate, to_date~ : @Foundation.NSDate) -> CMSensorDataList?
+pub fn CMSensorRecorder::access_instance_variables_directly() -> Bool
+pub fn CMSensorRecorder::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CMSensorRecorder::alloc() -> Self
+pub fn CMSensorRecorder::as_cmsensorrecorder(Self) -> Self
+pub fn CMSensorRecorder::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CMSensorRecorder::as_object(Self) -> @Objc2Runtime.Object
+pub fn CMSensorRecorder::authorization_status() -> CMAuthorizationStatus
+pub fn[S : @Foundation.ToNSString] CMSensorRecorder::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CMSensorRecorder::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CMSensorRecorder::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CMSensorRecorder::cast(S) -> Self?
+pub fn CMSensorRecorder::class() -> @Objc2Runtime.Class
+pub fn CMSensorRecorder::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CMSensorRecorder::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CMSensorRecorder::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CMSensorRecorder::debug_description() -> String?
+pub fn CMSensorRecorder::description() -> String?
+pub fn CMSensorRecorder::equal(Self, Self) -> Bool
+pub fn CMSensorRecorder::from_object(@Objc2Runtime.Object) -> Self
+pub fn CMSensorRecorder::hash() -> UInt64
+pub fn CMSensorRecorder::hash_combine(Self, Hasher) -> Unit
+pub fn CMSensorRecorder::init(Self) -> Self
+pub fn CMSensorRecorder::initialize() -> Unit
+pub fn CMSensorRecorder::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CMSensorRecorder::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CMSensorRecorder::is_accelerometer_recording_available() -> Bool
+pub fn CMSensorRecorder::is_authorized_for_recording() -> Bool
+pub fn CMSensorRecorder::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CMSensorRecorder::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CMSensorRecorder::load() -> Unit
+pub fn CMSensorRecorder::new() -> Self
+pub fn CMSensorRecorder::not_equal(Self, Self) -> Bool
+pub fn CMSensorRecorder::output(Self, &Logger) -> Unit
+pub fn CMSensorRecorder::record_accelerometer_for_duration(Self, Double) -> Unit
+pub fn CMSensorRecorder::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CMSensorRecorder::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CMSensorRecorder::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CMSensorRecorder::set_version(Int64) -> Unit
+pub fn CMSensorRecorder::static_class() -> @Objc2Runtime.Class?
+pub fn CMSensorRecorder::superclass() -> @Objc2Runtime.Class
+pub fn CMSensorRecorder::tap(Self, (Self) -> Unit) -> Self
+pub fn CMSensorRecorder::to_string(Self) -> String
+pub fn CMSensorRecorder::use_stored_accessor() -> Bool
+pub fn CMSensorRecorder::version() -> Int64
+pub impl Eq for CMSensorRecorder
+pub impl Hash for CMSensorRecorder
+pub impl Show for CMSensorRecorder
+pub impl IsCMSensorRecorder for CMSensorRecorder
+pub impl @Foundation.IsNSObject for CMSensorRecorder
+pub impl @Objc2Runtime.ObjCObject for CMSensorRecorder
+
+pub struct CMStepCounter(@Objc2Runtime.Object)
+pub fn CMStepCounter::access_instance_variables_directly() -> Bool
+pub fn CMStepCounter::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CMStepCounter::alloc() -> Self
+pub fn CMStepCounter::as_cmstepcounter(Self) -> Self
+pub fn CMStepCounter::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CMStepCounter::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CMStepCounter::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CMStepCounter::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CMStepCounter::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CMStepCounter::cast(S) -> Self?
+pub fn CMStepCounter::class() -> @Objc2Runtime.Class
+pub fn CMStepCounter::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CMStepCounter::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CMStepCounter::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CMStepCounter::debug_description() -> String?
+pub fn CMStepCounter::description() -> String?
+pub fn CMStepCounter::equal(Self, Self) -> Bool
+pub fn CMStepCounter::from_object(@Objc2Runtime.Object) -> Self
+pub fn CMStepCounter::hash() -> UInt64
+pub fn CMStepCounter::hash_combine(Self, Hasher) -> Unit
+pub fn CMStepCounter::init(Self) -> Self
+pub fn CMStepCounter::initialize() -> Unit
+pub fn CMStepCounter::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CMStepCounter::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CMStepCounter::is_step_counting_available() -> Bool
+pub fn CMStepCounter::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CMStepCounter::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CMStepCounter::load() -> Unit
+pub fn CMStepCounter::new() -> Self
+pub fn CMStepCounter::not_equal(Self, Self) -> Bool
+pub fn CMStepCounter::output(Self, &Logger) -> Unit
+pub fn CMStepCounter::query_step_count_starting_from(Self, @Foundation.NSDate, to~ : @Foundation.NSDate, to_queue~ : @Foundation.NSOperationQueue, with_handler~ : (Int64, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub fn CMStepCounter::query_step_count_starting_from_raw(Self, @Foundation.NSDate, to~ : @Foundation.NSDate, to_queue~ : @Foundation.NSOperationQueue, with_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn CMStepCounter::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CMStepCounter::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CMStepCounter::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CMStepCounter::set_version(Int64) -> Unit
+pub fn CMStepCounter::start_step_counting_updates_to_queue(Self, @Foundation.NSOperationQueue, update_on~ : Int64, with_handler~ : (Int64, @Foundation.NSDate, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub fn CMStepCounter::start_step_counting_updates_to_queue_raw(Self, @Foundation.NSOperationQueue, update_on~ : Int64, with_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn CMStepCounter::static_class() -> @Objc2Runtime.Class?
+pub fn CMStepCounter::stop_step_counting_updates(Self) -> Unit
+pub fn CMStepCounter::superclass() -> @Objc2Runtime.Class
+pub fn CMStepCounter::tap(Self, (Self) -> Unit) -> Self
+pub fn CMStepCounter::to_string(Self) -> String
+pub fn CMStepCounter::use_stored_accessor() -> Bool
+pub fn CMStepCounter::version() -> Int64
+pub impl Eq for CMStepCounter
+pub impl Hash for CMStepCounter
+pub impl Show for CMStepCounter
+pub impl IsCMStepCounter for CMStepCounter
+pub impl @Foundation.IsNSObject for CMStepCounter
+pub impl @Objc2Runtime.ObjCObject for CMStepCounter
+
+pub struct CMTremorResult(@Objc2Runtime.Object)
+pub fn CMTremorResult::access_instance_variables_directly() -> Bool
+pub fn CMTremorResult::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CMTremorResult::alloc() -> Self
+pub fn CMTremorResult::as_cmtremorresult(Self) -> Self
+pub fn CMTremorResult::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CMTremorResult::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CMTremorResult::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CMTremorResult::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CMTremorResult::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CMTremorResult::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CMTremorResult::cast(S) -> Self?
+pub fn CMTremorResult::class() -> @Objc2Runtime.Class
+pub fn CMTremorResult::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CMTremorResult::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CMTremorResult::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CMTremorResult::debug_description() -> String?
+pub fn CMTremorResult::description() -> String?
+pub fn CMTremorResult::end_date(Self) -> @Foundation.NSDate
+pub fn CMTremorResult::equal(Self, Self) -> Bool
+pub fn CMTremorResult::from_object(@Objc2Runtime.Object) -> Self
+pub fn CMTremorResult::hash() -> UInt64
+pub fn CMTremorResult::hash_combine(Self, Hasher) -> Unit
+pub fn CMTremorResult::init(Self) -> Self
+pub fn CMTremorResult::initialize() -> Unit
+pub fn CMTremorResult::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CMTremorResult::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CMTremorResult::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CMTremorResult::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CMTremorResult::load() -> Unit
+pub fn CMTremorResult::new() -> Self
+pub fn CMTremorResult::not_equal(Self, Self) -> Bool
+pub fn CMTremorResult::output(Self, &Logger) -> Unit
+pub fn CMTremorResult::percent_mild(Self) -> Double
+pub fn CMTremorResult::percent_moderate(Self) -> Double
+pub fn CMTremorResult::percent_none(Self) -> Double
+pub fn CMTremorResult::percent_slight(Self) -> Double
+pub fn CMTremorResult::percent_strong(Self) -> Double
+pub fn CMTremorResult::percent_unknown(Self) -> Double
+pub fn CMTremorResult::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CMTremorResult::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CMTremorResult::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CMTremorResult::set_version(Int64) -> Unit
+pub fn CMTremorResult::start_date(Self) -> @Foundation.NSDate
+pub fn CMTremorResult::static_class() -> @Objc2Runtime.Class?
+pub fn CMTremorResult::superclass() -> @Objc2Runtime.Class
+pub fn CMTremorResult::supports_secure_coding() -> Bool
+pub fn CMTremorResult::tap(Self, (Self) -> Unit) -> Self
+pub fn CMTremorResult::to_string(Self) -> String
+pub fn CMTremorResult::use_stored_accessor() -> Bool
+pub fn CMTremorResult::version() -> Int64
+pub impl Eq for CMTremorResult
+pub impl Hash for CMTremorResult
+pub impl Show for CMTremorResult
+pub impl IsCMTremorResult for CMTremorResult
+pub impl @Foundation.IsNSObject for CMTremorResult
+pub impl @Objc2Runtime.ObjCObject for CMTremorResult
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CMWaterSubmersionDepthState(Int64)
+pub fn CMWaterSubmersionDepthState::approaching_max_depth() -> Self
+pub fn CMWaterSubmersionDepthState::compare(Self, Self) -> Int32
+pub fn CMWaterSubmersionDepthState::equal(Self, Self) -> Bool
+pub fn CMWaterSubmersionDepthState::from_raw(Int64) -> Self
+pub fn CMWaterSubmersionDepthState::hash(Self) -> Int32
+pub fn CMWaterSubmersionDepthState::hash_combine(Self, Hasher) -> Unit
+pub fn CMWaterSubmersionDepthState::not_equal(Self, Self) -> Bool
+pub fn CMWaterSubmersionDepthState::not_submerged() -> Self
+pub fn CMWaterSubmersionDepthState::op_ge(Self, Self) -> Bool
+pub fn CMWaterSubmersionDepthState::op_gt(Self, Self) -> Bool
+pub fn CMWaterSubmersionDepthState::op_le(Self, Self) -> Bool
+pub fn CMWaterSubmersionDepthState::op_lt(Self, Self) -> Bool
+pub fn CMWaterSubmersionDepthState::output(Self, &Logger) -> Unit
+pub fn CMWaterSubmersionDepthState::past_max_depth() -> Self
+pub fn CMWaterSubmersionDepthState::sensor_depth_error() -> Self
+pub fn CMWaterSubmersionDepthState::submerged_deep() -> Self
+pub fn CMWaterSubmersionDepthState::submerged_shallow() -> Self
+pub fn CMWaterSubmersionDepthState::to_raw(Self) -> Int64
+pub fn CMWaterSubmersionDepthState::to_repr(Self) -> @debug.Repr
+pub fn CMWaterSubmersionDepthState::to_string(Self) -> String
+pub fn CMWaterSubmersionDepthState::unknown() -> Self
+pub impl Show for CMWaterSubmersionDepthState
+pub impl @Objc2Runtime.CEnum for CMWaterSubmersionDepthState
+
+pub struct CMWaterSubmersionEvent(@Objc2Runtime.Object)
+pub fn CMWaterSubmersionEvent::access_instance_variables_directly() -> Bool
+pub fn CMWaterSubmersionEvent::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CMWaterSubmersionEvent::alloc() -> Self
+pub fn CMWaterSubmersionEvent::as_cmwatersubmersionevent(Self) -> Self
+pub fn CMWaterSubmersionEvent::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CMWaterSubmersionEvent::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CMWaterSubmersionEvent::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CMWaterSubmersionEvent::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CMWaterSubmersionEvent::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CMWaterSubmersionEvent::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CMWaterSubmersionEvent::cast(S) -> Self?
+pub fn CMWaterSubmersionEvent::class() -> @Objc2Runtime.Class
+pub fn CMWaterSubmersionEvent::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CMWaterSubmersionEvent::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CMWaterSubmersionEvent::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CMWaterSubmersionEvent::date(Self) -> @Foundation.NSDate
+pub fn CMWaterSubmersionEvent::debug_description() -> String?
+pub fn CMWaterSubmersionEvent::description() -> String?
+pub fn CMWaterSubmersionEvent::equal(Self, Self) -> Bool
+pub fn CMWaterSubmersionEvent::from_object(@Objc2Runtime.Object) -> Self
+pub fn CMWaterSubmersionEvent::hash() -> UInt64
+pub fn CMWaterSubmersionEvent::hash_combine(Self, Hasher) -> Unit
+pub fn CMWaterSubmersionEvent::init(Self) -> Self
+pub fn CMWaterSubmersionEvent::initialize() -> Unit
+pub fn CMWaterSubmersionEvent::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CMWaterSubmersionEvent::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CMWaterSubmersionEvent::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CMWaterSubmersionEvent::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CMWaterSubmersionEvent::load() -> Unit
+pub fn CMWaterSubmersionEvent::new() -> Self
+pub fn CMWaterSubmersionEvent::not_equal(Self, Self) -> Bool
+pub fn CMWaterSubmersionEvent::output(Self, &Logger) -> Unit
+pub fn CMWaterSubmersionEvent::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CMWaterSubmersionEvent::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CMWaterSubmersionEvent::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CMWaterSubmersionEvent::set_version(Int64) -> Unit
+pub fn CMWaterSubmersionEvent::state(Self) -> CMWaterSubmersionState
+pub fn CMWaterSubmersionEvent::static_class() -> @Objc2Runtime.Class?
+pub fn CMWaterSubmersionEvent::superclass() -> @Objc2Runtime.Class
+pub fn CMWaterSubmersionEvent::supports_secure_coding() -> Bool
+pub fn CMWaterSubmersionEvent::tap(Self, (Self) -> Unit) -> Self
+pub fn CMWaterSubmersionEvent::to_string(Self) -> String
+pub fn CMWaterSubmersionEvent::use_stored_accessor() -> Bool
+pub fn CMWaterSubmersionEvent::version() -> Int64
+pub impl Eq for CMWaterSubmersionEvent
+pub impl Hash for CMWaterSubmersionEvent
+pub impl Show for CMWaterSubmersionEvent
+pub impl IsCMWaterSubmersionEvent for CMWaterSubmersionEvent
+pub impl @Foundation.IsNSObject for CMWaterSubmersionEvent
+pub impl @Objc2Runtime.ObjCObject for CMWaterSubmersionEvent
+
+pub struct CMWaterSubmersionManager(@Objc2Runtime.Object)
+pub fn CMWaterSubmersionManager::access_instance_variables_directly() -> Bool
+pub fn CMWaterSubmersionManager::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CMWaterSubmersionManager::alloc() -> Self
+pub fn CMWaterSubmersionManager::as_cmwatersubmersionmanager(Self) -> Self
+pub fn CMWaterSubmersionManager::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CMWaterSubmersionManager::as_object(Self) -> @Objc2Runtime.Object
+pub fn CMWaterSubmersionManager::authorization_status() -> CMAuthorizationStatus
+pub fn[S : @Foundation.ToNSString] CMWaterSubmersionManager::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CMWaterSubmersionManager::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CMWaterSubmersionManager::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CMWaterSubmersionManager::cast(S) -> Self?
+pub fn CMWaterSubmersionManager::class() -> @Objc2Runtime.Class
+pub fn CMWaterSubmersionManager::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CMWaterSubmersionManager::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CMWaterSubmersionManager::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CMWaterSubmersionManager::debug_description() -> String?
+pub fn CMWaterSubmersionManager::delegate(Self) -> CMWaterSubmersionManagerDelegate?
+pub fn CMWaterSubmersionManager::description() -> String?
+pub fn CMWaterSubmersionManager::equal(Self, Self) -> Bool
+pub fn CMWaterSubmersionManager::from_object(@Objc2Runtime.Object) -> Self
+pub fn CMWaterSubmersionManager::hash() -> UInt64
+pub fn CMWaterSubmersionManager::hash_combine(Self, Hasher) -> Unit
+pub fn CMWaterSubmersionManager::init(Self) -> Self
+pub fn CMWaterSubmersionManager::initialize() -> Unit
+pub fn CMWaterSubmersionManager::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CMWaterSubmersionManager::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CMWaterSubmersionManager::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CMWaterSubmersionManager::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CMWaterSubmersionManager::load() -> Unit
+pub fn CMWaterSubmersionManager::maximum_depth(Self) -> @Foundation.NSMeasurement?
+pub fn CMWaterSubmersionManager::new() -> Self
+pub fn CMWaterSubmersionManager::not_equal(Self, Self) -> Bool
+pub fn CMWaterSubmersionManager::output(Self, &Logger) -> Unit
+pub fn CMWaterSubmersionManager::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CMWaterSubmersionManager::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn CMWaterSubmersionManager::set_delegate(Self, CMWaterSubmersionManagerDelegate?) -> Unit
+pub fn[S : @Foundation.ToNSString] CMWaterSubmersionManager::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CMWaterSubmersionManager::set_version(Int64) -> Unit
+pub fn CMWaterSubmersionManager::static_class() -> @Objc2Runtime.Class?
+pub fn CMWaterSubmersionManager::superclass() -> @Objc2Runtime.Class
+pub fn CMWaterSubmersionManager::tap(Self, (Self) -> Unit) -> Self
+pub fn CMWaterSubmersionManager::to_string(Self) -> String
+pub fn CMWaterSubmersionManager::use_stored_accessor() -> Bool
+pub fn CMWaterSubmersionManager::version() -> Int64
+pub fn CMWaterSubmersionManager::water_submersion_available() -> Bool
+pub impl Eq for CMWaterSubmersionManager
+pub impl Hash for CMWaterSubmersionManager
+pub impl Show for CMWaterSubmersionManager
+pub impl IsCMWaterSubmersionManager for CMWaterSubmersionManager
+pub impl @Foundation.IsNSObject for CMWaterSubmersionManager
+pub impl @Objc2Runtime.ObjCObject for CMWaterSubmersionManager
+
+pub struct CMWaterSubmersionManagerDelegate(@Objc2Runtime.Object)
+pub fn CMWaterSubmersionManagerDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CMWaterSubmersionManagerDelegate::as_cmwatersubmersionmanagerdelegate(Self) -> Self
+pub fn CMWaterSubmersionManagerDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] CMWaterSubmersionManagerDelegate::cast(S) -> Self?
+pub fn CMWaterSubmersionManagerDelegate::equal(Self, Self) -> Bool
+pub fn CMWaterSubmersionManagerDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn CMWaterSubmersionManagerDelegate::hash(Self) -> Int32
+pub fn CMWaterSubmersionManagerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn CMWaterSubmersionManagerDelegate::manager_did_update_event(Self, CMWaterSubmersionManager, CMWaterSubmersionEvent) -> Unit
+pub fn CMWaterSubmersionManagerDelegate::manager_did_update_measurement(Self, CMWaterSubmersionManager, CMWaterSubmersionMeasurement) -> Unit
+pub fn CMWaterSubmersionManagerDelegate::manager_did_update_temperature(Self, CMWaterSubmersionManager, CMWaterTemperature) -> Unit
+pub fn CMWaterSubmersionManagerDelegate::manager_error_occurred(Self, CMWaterSubmersionManager, @Foundation.NSError) -> Unit
+pub fn CMWaterSubmersionManagerDelegate::not_equal(Self, Self) -> Bool
+pub fn CMWaterSubmersionManagerDelegate::on_did_update_event(@Objc2Runtime.ClassDecl, (Self, CMWaterSubmersionManager, CMWaterSubmersionEvent) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CMWaterSubmersionManagerDelegate::on_did_update_measurement(@Objc2Runtime.ClassDecl, (Self, CMWaterSubmersionManager, CMWaterSubmersionMeasurement) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CMWaterSubmersionManagerDelegate::on_did_update_temperature(@Objc2Runtime.ClassDecl, (Self, CMWaterSubmersionManager, CMWaterTemperature) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CMWaterSubmersionManagerDelegate::on_error_occurred(@Objc2Runtime.ClassDecl, (Self, CMWaterSubmersionManager, @Foundation.NSError) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CMWaterSubmersionManagerDelegate::output(Self, &Logger) -> Unit
+pub fn CMWaterSubmersionManagerDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn CMWaterSubmersionManagerDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn CMWaterSubmersionManagerDelegate::to_string(Self) -> String
+pub impl Eq for CMWaterSubmersionManagerDelegate
+pub impl Hash for CMWaterSubmersionManagerDelegate
+pub impl Show for CMWaterSubmersionManagerDelegate
+pub impl IsCMWaterSubmersionManagerDelegate for CMWaterSubmersionManagerDelegate
+pub impl @Objc2Runtime.ObjCObject for CMWaterSubmersionManagerDelegate
+
+pub struct CMWaterSubmersionMeasurement(@Objc2Runtime.Object)
+pub fn CMWaterSubmersionMeasurement::access_instance_variables_directly() -> Bool
+pub fn CMWaterSubmersionMeasurement::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CMWaterSubmersionMeasurement::alloc() -> Self
+pub fn CMWaterSubmersionMeasurement::as_cmwatersubmersionmeasurement(Self) -> Self
+pub fn CMWaterSubmersionMeasurement::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CMWaterSubmersionMeasurement::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CMWaterSubmersionMeasurement::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CMWaterSubmersionMeasurement::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CMWaterSubmersionMeasurement::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CMWaterSubmersionMeasurement::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CMWaterSubmersionMeasurement::cast(S) -> Self?
+pub fn CMWaterSubmersionMeasurement::class() -> @Objc2Runtime.Class
+pub fn CMWaterSubmersionMeasurement::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CMWaterSubmersionMeasurement::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CMWaterSubmersionMeasurement::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CMWaterSubmersionMeasurement::date(Self) -> @Foundation.NSDate
+pub fn CMWaterSubmersionMeasurement::debug_description() -> String?
+pub fn CMWaterSubmersionMeasurement::depth(Self) -> @Foundation.NSMeasurement?
+pub fn CMWaterSubmersionMeasurement::description() -> String?
+pub fn CMWaterSubmersionMeasurement::equal(Self, Self) -> Bool
+pub fn CMWaterSubmersionMeasurement::from_object(@Objc2Runtime.Object) -> Self
+pub fn CMWaterSubmersionMeasurement::hash() -> UInt64
+pub fn CMWaterSubmersionMeasurement::hash_combine(Self, Hasher) -> Unit
+pub fn CMWaterSubmersionMeasurement::init(Self) -> Self
+pub fn CMWaterSubmersionMeasurement::initialize() -> Unit
+pub fn CMWaterSubmersionMeasurement::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CMWaterSubmersionMeasurement::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CMWaterSubmersionMeasurement::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CMWaterSubmersionMeasurement::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CMWaterSubmersionMeasurement::load() -> Unit
+pub fn CMWaterSubmersionMeasurement::new() -> Self
+pub fn CMWaterSubmersionMeasurement::not_equal(Self, Self) -> Bool
+pub fn CMWaterSubmersionMeasurement::output(Self, &Logger) -> Unit
+pub fn CMWaterSubmersionMeasurement::pressure(Self) -> @Foundation.NSMeasurement?
+pub fn CMWaterSubmersionMeasurement::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CMWaterSubmersionMeasurement::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CMWaterSubmersionMeasurement::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CMWaterSubmersionMeasurement::set_version(Int64) -> Unit
+pub fn CMWaterSubmersionMeasurement::static_class() -> @Objc2Runtime.Class?
+pub fn CMWaterSubmersionMeasurement::submersion_state(Self) -> CMWaterSubmersionDepthState
+pub fn CMWaterSubmersionMeasurement::superclass() -> @Objc2Runtime.Class
+pub fn CMWaterSubmersionMeasurement::supports_secure_coding() -> Bool
+pub fn CMWaterSubmersionMeasurement::surface_pressure(Self) -> @Foundation.NSMeasurement
+pub fn CMWaterSubmersionMeasurement::tap(Self, (Self) -> Unit) -> Self
+pub fn CMWaterSubmersionMeasurement::to_string(Self) -> String
+pub fn CMWaterSubmersionMeasurement::use_stored_accessor() -> Bool
+pub fn CMWaterSubmersionMeasurement::version() -> Int64
+pub impl Eq for CMWaterSubmersionMeasurement
+pub impl Hash for CMWaterSubmersionMeasurement
+pub impl Show for CMWaterSubmersionMeasurement
+pub impl IsCMWaterSubmersionMeasurement for CMWaterSubmersionMeasurement
+pub impl @Foundation.IsNSObject for CMWaterSubmersionMeasurement
+pub impl @Objc2Runtime.ObjCObject for CMWaterSubmersionMeasurement
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CMWaterSubmersionState(Int64)
+pub fn CMWaterSubmersionState::compare(Self, Self) -> Int32
+pub fn CMWaterSubmersionState::equal(Self, Self) -> Bool
+pub fn CMWaterSubmersionState::from_raw(Int64) -> Self
+pub fn CMWaterSubmersionState::hash(Self) -> Int32
+pub fn CMWaterSubmersionState::hash_combine(Self, Hasher) -> Unit
+pub fn CMWaterSubmersionState::not_equal(Self, Self) -> Bool
+pub fn CMWaterSubmersionState::not_submerged() -> Self
+pub fn CMWaterSubmersionState::op_ge(Self, Self) -> Bool
+pub fn CMWaterSubmersionState::op_gt(Self, Self) -> Bool
+pub fn CMWaterSubmersionState::op_le(Self, Self) -> Bool
+pub fn CMWaterSubmersionState::op_lt(Self, Self) -> Bool
+pub fn CMWaterSubmersionState::output(Self, &Logger) -> Unit
+pub fn CMWaterSubmersionState::submerged() -> Self
+pub fn CMWaterSubmersionState::to_raw(Self) -> Int64
+pub fn CMWaterSubmersionState::to_repr(Self) -> @debug.Repr
+pub fn CMWaterSubmersionState::to_string(Self) -> String
+pub fn CMWaterSubmersionState::unknown() -> Self
+pub impl Show for CMWaterSubmersionState
+pub impl @Objc2Runtime.CEnum for CMWaterSubmersionState
+
+pub struct CMWaterTemperature(@Objc2Runtime.Object)
+pub fn CMWaterTemperature::access_instance_variables_directly() -> Bool
+pub fn CMWaterTemperature::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CMWaterTemperature::alloc() -> Self
+pub fn CMWaterTemperature::as_cmwatertemperature(Self) -> Self
+pub fn CMWaterTemperature::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CMWaterTemperature::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CMWaterTemperature::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CMWaterTemperature::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CMWaterTemperature::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CMWaterTemperature::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CMWaterTemperature::cast(S) -> Self?
+pub fn CMWaterTemperature::class() -> @Objc2Runtime.Class
+pub fn CMWaterTemperature::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CMWaterTemperature::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CMWaterTemperature::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CMWaterTemperature::date(Self) -> @Foundation.NSDate
+pub fn CMWaterTemperature::debug_description() -> String?
+pub fn CMWaterTemperature::description() -> String?
+pub fn CMWaterTemperature::equal(Self, Self) -> Bool
+pub fn CMWaterTemperature::from_object(@Objc2Runtime.Object) -> Self
+pub fn CMWaterTemperature::hash() -> UInt64
+pub fn CMWaterTemperature::hash_combine(Self, Hasher) -> Unit
+pub fn CMWaterTemperature::init(Self) -> Self
+pub fn CMWaterTemperature::initialize() -> Unit
+pub fn CMWaterTemperature::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CMWaterTemperature::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CMWaterTemperature::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CMWaterTemperature::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CMWaterTemperature::load() -> Unit
+pub fn CMWaterTemperature::new() -> Self
+pub fn CMWaterTemperature::not_equal(Self, Self) -> Bool
+pub fn CMWaterTemperature::output(Self, &Logger) -> Unit
+pub fn CMWaterTemperature::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CMWaterTemperature::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CMWaterTemperature::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CMWaterTemperature::set_version(Int64) -> Unit
+pub fn CMWaterTemperature::static_class() -> @Objc2Runtime.Class?
+pub fn CMWaterTemperature::superclass() -> @Objc2Runtime.Class
+pub fn CMWaterTemperature::supports_secure_coding() -> Bool
+pub fn CMWaterTemperature::tap(Self, (Self) -> Unit) -> Self
+pub fn CMWaterTemperature::temperature(Self) -> @Foundation.NSMeasurement
+pub fn CMWaterTemperature::temperature_uncertainty(Self) -> @Foundation.NSMeasurement
+pub fn CMWaterTemperature::to_string(Self) -> String
+pub fn CMWaterTemperature::use_stored_accessor() -> Bool
+pub fn CMWaterTemperature::version() -> Int64
+pub impl Eq for CMWaterTemperature
+pub impl Hash for CMWaterTemperature
+pub impl Show for CMWaterTemperature
+pub impl IsCMWaterTemperature for CMWaterTemperature
+pub impl @Foundation.IsNSObject for CMWaterTemperature
+pub impl @Objc2Runtime.ObjCObject for CMWaterTemperature
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsCMAbsoluteAltitudeData {
+  fn as_cmabsolutealtitudedata(Self) -> CMAbsoluteAltitudeData
+}
+
+pub(open) trait IsCMAccelerometerData {
+  fn as_cmaccelerometerdata(Self) -> CMAccelerometerData
+}
+
+pub(open) trait IsCMAltimeter {
+  fn as_cmaltimeter(Self) -> CMAltimeter
+}
+
+pub(open) trait IsCMAltitudeData {
+  fn as_cmaltitudedata(Self) -> CMAltitudeData
+}
+
+pub(open) trait IsCMAmbientPressureData {
+  fn as_cmambientpressuredata(Self) -> CMAmbientPressureData
+}
+
+pub(open) trait IsCMAttitude {
+  fn as_cmattitude(Self) -> CMAttitude
+}
+
+pub(open) trait IsCMBatchedSensorManager {
+  fn as_cmbatchedsensormanager(Self) -> CMBatchedSensorManager
+}
+
+pub(open) trait IsCMDeviceMotion {
+  fn as_cmdevicemotion(Self) -> CMDeviceMotion
+}
+
+pub(open) trait IsCMDyskineticSymptomResult {
+  fn as_cmdyskineticsymptomresult(Self) -> CMDyskineticSymptomResult
+}
+
+pub(open) trait IsCMFallDetectionDelegate {
+  fn as_cmfalldetectiondelegate(Self) -> CMFallDetectionDelegate
+}
+
+pub(open) trait IsCMFallDetectionEvent {
+  fn as_cmfalldetectionevent(Self) -> CMFallDetectionEvent
+}
+
+pub(open) trait IsCMFallDetectionManager {
+  fn as_cmfalldetectionmanager(Self) -> CMFallDetectionManager
+}
+
+pub(open) trait IsCMGyroData {
+  fn as_cmgyrodata(Self) -> CMGyroData
+}
+
+pub(open) trait IsCMHeadphoneActivityManager {
+  fn as_cmheadphoneactivitymanager(Self) -> CMHeadphoneActivityManager
+}
+
+pub(open) trait IsCMHeadphoneMotionManager {
+  fn as_cmheadphonemotionmanager(Self) -> CMHeadphoneMotionManager
+}
+
+pub(open) trait IsCMHeadphoneMotionManagerDelegate {
+  fn as_cmheadphonemotionmanagerdelegate(Self) -> CMHeadphoneMotionManagerDelegate
+}
+
+pub(open) trait IsCMHighFrequencyHeartRateData {
+  fn as_cmhighfrequencyheartratedata(Self) -> CMHighFrequencyHeartRateData
+}
+
+pub(open) trait IsCMLogItem {
+  fn as_cmlogitem(Self) -> CMLogItem
+}
+
+pub(open) trait IsCMMagnetometerData {
+  fn as_cmmagnetometerdata(Self) -> CMMagnetometerData
+}
+
+pub(open) trait IsCMMotionActivity {
+  fn as_cmmotionactivity(Self) -> CMMotionActivity
+}
+
+pub(open) trait IsCMMotionActivityManager {
+  fn as_cmmotionactivitymanager(Self) -> CMMotionActivityManager
+}
+
+pub(open) trait IsCMMotionManager {
+  fn as_cmmotionmanager(Self) -> CMMotionManager
+}
+
+pub(open) trait IsCMMovementDisorderManager {
+  fn as_cmmovementdisordermanager(Self) -> CMMovementDisorderManager
+}
+
+pub(open) trait IsCMOdometerData {
+  fn as_cmodometerdata(Self) -> CMOdometerData
+}
+
+pub(open) trait IsCMPedometer {
+  fn as_cmpedometer(Self) -> CMPedometer
+}
+
+pub(open) trait IsCMPedometerData {
+  fn as_cmpedometerdata(Self) -> CMPedometerData
+}
+
+pub(open) trait IsCMPedometerEvent {
+  fn as_cmpedometerevent(Self) -> CMPedometerEvent
+}
+
+pub(open) trait IsCMRecordedAccelerometerData {
+  fn as_cmrecordedaccelerometerdata(Self) -> CMRecordedAccelerometerData
+}
+
+pub(open) trait IsCMRecordedDeviceMotion {
+  fn as_cmrecordeddevicemotion(Self) -> CMRecordedDeviceMotion
+}
+
+pub(open) trait IsCMRecordedPressureData {
+  fn as_cmrecordedpressuredata(Self) -> CMRecordedPressureData
+}
+
+pub(open) trait IsCMRecordedRotationRateData {
+  fn as_cmrecordedrotationratedata(Self) -> CMRecordedRotationRateData
+}
+
+pub(open) trait IsCMRotationRateData {
+  fn as_cmrotationratedata(Self) -> CMRotationRateData
+}
+
+pub(open) trait IsCMSensorDataList {
+  fn as_cmsensordatalist(Self) -> CMSensorDataList
+}
+
+pub(open) trait IsCMSensorRecorder {
+  fn as_cmsensorrecorder(Self) -> CMSensorRecorder
+}
+
+pub(open) trait IsCMStepCounter {
+  fn as_cmstepcounter(Self) -> CMStepCounter
+}
+
+pub(open) trait IsCMTremorResult {
+  fn as_cmtremorresult(Self) -> CMTremorResult
+}
+
+pub(open) trait IsCMWaterSubmersionEvent {
+  fn as_cmwatersubmersionevent(Self) -> CMWaterSubmersionEvent
+}
+
+pub(open) trait IsCMWaterSubmersionManager {
+  fn as_cmwatersubmersionmanager(Self) -> CMWaterSubmersionManager
+}
+
+pub(open) trait IsCMWaterSubmersionManagerDelegate {
+  fn as_cmwatersubmersionmanagerdelegate(Self) -> CMWaterSubmersionManagerDelegate
+}
+
+pub(open) trait IsCMWaterSubmersionMeasurement {
+  fn as_cmwatersubmersionmeasurement(Self) -> CMWaterSubmersionMeasurement
+}
+
+pub(open) trait IsCMWaterTemperature {
+  fn as_cmwatertemperature(Self) -> CMWaterTemperature
+}

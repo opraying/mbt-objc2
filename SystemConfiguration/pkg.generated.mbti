@@ -1,0 +1,1693 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/SystemConfiguration"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/ref",
+  "opraying/objc2/CoreFoundation",
+  "opraying/objc2/Dispatch",
+  "opraying/objc2/Objc2Runtime",
+  "opraying/objc2/Security",
+}
+
+// Values
+pub fn adopt_scbondinterface(SCBondInterface) -> SCBondInterface?
+
+pub fn adopt_scbondinterface_retained(SCBondInterface) -> @Objc2Runtime.CFRetained[SCBondInterface]?
+
+pub fn adopt_scbondstatus(SCBondStatus) -> SCBondStatus?
+
+pub fn adopt_scbondstatus_retained(SCBondStatus) -> @Objc2Runtime.CFRetained[SCBondStatus]?
+
+pub fn adopt_scdynamicstore(SCDynamicStore) -> SCDynamicStore?
+
+pub fn adopt_scdynamicstore_retained(SCDynamicStore) -> @Objc2Runtime.CFRetained[SCDynamicStore]?
+
+pub fn adopt_scnetworkconnection(SCNetworkConnection) -> SCNetworkConnection?
+
+pub fn adopt_scnetworkconnection_retained(SCNetworkConnection) -> @Objc2Runtime.CFRetained[SCNetworkConnection]?
+
+pub fn adopt_scnetworkinterface(SCNetworkInterface) -> SCNetworkInterface?
+
+pub fn adopt_scnetworkinterface_retained(SCNetworkInterface) -> @Objc2Runtime.CFRetained[SCNetworkInterface]?
+
+pub fn adopt_scnetworkprotocol(SCNetworkProtocol) -> SCNetworkProtocol?
+
+pub fn adopt_scnetworkprotocol_retained(SCNetworkProtocol) -> @Objc2Runtime.CFRetained[SCNetworkProtocol]?
+
+pub fn adopt_scnetworkreachability(SCNetworkReachability) -> SCNetworkReachability?
+
+pub fn adopt_scnetworkreachability_retained(SCNetworkReachability) -> @Objc2Runtime.CFRetained[SCNetworkReachability]?
+
+pub fn adopt_scnetworkservice(SCNetworkService) -> SCNetworkService?
+
+pub fn adopt_scnetworkservice_retained(SCNetworkService) -> @Objc2Runtime.CFRetained[SCNetworkService]?
+
+pub fn adopt_scnetworkset(SCNetworkSet) -> SCNetworkSet?
+
+pub fn adopt_scnetworkset_retained(SCNetworkSet) -> @Objc2Runtime.CFRetained[SCNetworkSet]?
+
+pub fn adopt_scpreferences(SCPreferences) -> SCPreferences?
+
+pub fn adopt_scpreferences_retained(SCPreferences) -> @Objc2Runtime.CFRetained[SCPreferences]?
+
+pub fn adopt_scvlaninterface(SCVLANInterface) -> SCVLANInterface?
+
+pub fn adopt_scvlaninterface_retained(SCVLANInterface) -> @Objc2Runtime.CFRetained[SCVLANInterface]?
+
+pub let kSCBondStatusLinkInvalid : UInt32
+
+pub let kSCBondStatusNoPartner : UInt32
+
+pub let kSCBondStatusNotInActiveGroup : UInt32
+
+pub let kSCBondStatusOK : UInt32
+
+pub let kSCBondStatusUnknown : UInt32
+
+pub let kSCNetworkConnectionConnected : Int32
+
+pub let kSCNetworkConnectionConnecting : Int32
+
+pub let kSCNetworkConnectionDisconnected : Int32
+
+pub let kSCNetworkConnectionDisconnecting : Int32
+
+pub let kSCNetworkConnectionInvalid : Int32
+
+pub let kSCNetworkConnectionPPPAuthenticating : Int32
+
+pub let kSCNetworkConnectionPPPConnected : Int32
+
+pub let kSCNetworkConnectionPPPConnectingLink : Int32
+
+pub let kSCNetworkConnectionPPPDialOnTraffic : Int32
+
+pub let kSCNetworkConnectionPPPDisconnected : Int32
+
+pub let kSCNetworkConnectionPPPDisconnectingLink : Int32
+
+pub let kSCNetworkConnectionPPPHoldingLinkOff : Int32
+
+pub let kSCNetworkConnectionPPPInitializing : Int32
+
+pub let kSCNetworkConnectionPPPNegotiatingLink : Int32
+
+pub let kSCNetworkConnectionPPPNegotiatingNetwork : Int32
+
+pub let kSCNetworkConnectionPPPSuspended : Int32
+
+pub let kSCNetworkConnectionPPPTerminating : Int32
+
+pub let kSCNetworkConnectionPPPWaitingForCallBack : Int32
+
+pub let kSCNetworkConnectionPPPWaitingForRedial : Int32
+
+pub let kSCNetworkFlagsConnectionAutomatic : UInt32
+
+pub let kSCNetworkFlagsConnectionRequired : UInt32
+
+pub let kSCNetworkFlagsInterventionRequired : UInt32
+
+pub let kSCNetworkFlagsIsDirect : UInt32
+
+pub let kSCNetworkFlagsIsLocalAddress : UInt32
+
+pub let kSCNetworkFlagsReachable : UInt32
+
+pub let kSCNetworkFlagsTransientConnection : UInt32
+
+pub let kSCStatusAccessError : UInt32
+
+pub let kSCStatusConnectionIgnore : UInt32
+
+pub let kSCStatusConnectionNoService : UInt32
+
+pub let kSCStatusFailed : UInt32
+
+pub let kSCStatusInvalidArgument : UInt32
+
+pub let kSCStatusKeyExists : UInt32
+
+pub let kSCStatusLocked : UInt32
+
+pub let kSCStatusMaxLink : UInt32
+
+pub let kSCStatusNeedLock : UInt32
+
+pub let kSCStatusNoConfigFile : UInt32
+
+pub let kSCStatusNoKey : UInt32
+
+pub let kSCStatusNoLink : UInt32
+
+pub let kSCStatusNoPrefsSession : UInt32
+
+pub let kSCStatusNoStoreServer : UInt32
+
+pub let kSCStatusNoStoreSession : UInt32
+
+pub let kSCStatusNotifierActive : UInt32
+
+pub let kSCStatusOK : UInt32
+
+pub let kSCStatusPrefsBusy : UInt32
+
+pub let kSCStatusReachabilityUnknown : UInt32
+
+pub let kSCStatusStale : UInt32
+
+pub fn k_cf_error_domain_system_configuration() -> @CoreFoundation.CFString?
+
+pub fn k_sc_bond_status_device_aggregation_status() -> @CoreFoundation.CFString?
+
+pub fn k_sc_bond_status_device_collecting() -> @CoreFoundation.CFString?
+
+pub fn k_sc_bond_status_device_distributing() -> @CoreFoundation.CFString?
+
+pub fn k_sc_comp_any_regex() -> @CoreFoundation.CFString?
+
+pub fn k_sc_comp_global() -> @CoreFoundation.CFString?
+
+pub fn k_sc_comp_host_names() -> @CoreFoundation.CFString?
+
+pub fn k_sc_comp_interface() -> @CoreFoundation.CFString?
+
+pub fn k_sc_comp_network() -> @CoreFoundation.CFString?
+
+pub fn k_sc_comp_service() -> @CoreFoundation.CFString?
+
+pub fn k_sc_comp_system() -> @CoreFoundation.CFString?
+
+pub fn k_sc_comp_users() -> @CoreFoundation.CFString?
+
+pub fn k_sc_dynamic_store_domain_file() -> @CoreFoundation.CFString?
+
+pub fn k_sc_dynamic_store_domain_plugin() -> @CoreFoundation.CFString?
+
+pub fn k_sc_dynamic_store_domain_prefs() -> @CoreFoundation.CFString?
+
+pub fn k_sc_dynamic_store_domain_setup() -> @CoreFoundation.CFString?
+
+pub fn k_sc_dynamic_store_domain_state() -> @CoreFoundation.CFString?
+
+pub fn k_sc_dynamic_store_prop_net_interfaces() -> @CoreFoundation.CFString?
+
+pub fn k_sc_dynamic_store_prop_net_primary_interface() -> @CoreFoundation.CFString?
+
+pub fn k_sc_dynamic_store_prop_net_primary_service() -> @CoreFoundation.CFString?
+
+pub fn k_sc_dynamic_store_prop_net_service_ids() -> @CoreFoundation.CFString?
+
+pub fn k_sc_dynamic_store_prop_setup_current_set() -> @CoreFoundation.CFString?
+
+pub fn k_sc_dynamic_store_prop_setup_last_updated() -> @CoreFoundation.CFString?
+
+pub fn k_sc_dynamic_store_use_session_keys() -> @CoreFoundation.CFString?
+
+pub fn k_sc_ent_net6to4() -> @CoreFoundation.CFString?
+
+pub fn k_sc_ent_net_air_port() -> @CoreFoundation.CFString?
+
+pub fn k_sc_ent_net_dhcp() -> @CoreFoundation.CFString?
+
+pub fn k_sc_ent_net_dns() -> @CoreFoundation.CFString?
+
+pub fn k_sc_ent_net_ethernet() -> @CoreFoundation.CFString?
+
+pub fn k_sc_ent_net_fire_wire() -> @CoreFoundation.CFString?
+
+pub fn k_sc_ent_net_i_pv4() -> @CoreFoundation.CFString?
+
+pub fn k_sc_ent_net_i_pv6() -> @CoreFoundation.CFString?
+
+pub fn k_sc_ent_net_interface() -> @CoreFoundation.CFString?
+
+pub fn k_sc_ent_net_ip_sec() -> @CoreFoundation.CFString?
+
+pub fn k_sc_ent_net_l2_tp() -> @CoreFoundation.CFString?
+
+pub fn k_sc_ent_net_link() -> @CoreFoundation.CFString?
+
+pub fn k_sc_ent_net_modem() -> @CoreFoundation.CFString?
+
+pub fn k_sc_ent_net_pp_po_e() -> @CoreFoundation.CFString?
+
+pub fn k_sc_ent_net_ppp() -> @CoreFoundation.CFString?
+
+pub fn k_sc_ent_net_ppp_serial() -> @CoreFoundation.CFString?
+
+pub fn k_sc_ent_net_pptp() -> @CoreFoundation.CFString?
+
+pub fn k_sc_ent_net_proxies() -> @CoreFoundation.CFString?
+
+pub fn k_sc_ent_net_smb() -> @CoreFoundation.CFString?
+
+pub fn k_sc_ent_users_console_user() -> @CoreFoundation.CFString?
+
+pub fn k_sc_network_interface_i_pv4() -> SCNetworkInterface?
+
+pub fn k_sc_network_interface_type6to4() -> @CoreFoundation.CFString?
+
+pub fn k_sc_network_interface_type_bluetooth() -> @CoreFoundation.CFString?
+
+pub fn k_sc_network_interface_type_bond() -> @CoreFoundation.CFString?
+
+pub fn k_sc_network_interface_type_ethernet() -> @CoreFoundation.CFString?
+
+pub fn k_sc_network_interface_type_fire_wire() -> @CoreFoundation.CFString?
+
+pub fn k_sc_network_interface_type_i_pv4() -> @CoreFoundation.CFString?
+
+pub fn k_sc_network_interface_type_ieee80211() -> @CoreFoundation.CFString?
+
+pub fn k_sc_network_interface_type_ip_sec() -> @CoreFoundation.CFString?
+
+pub fn k_sc_network_interface_type_ir_da() -> @CoreFoundation.CFString?
+
+pub fn k_sc_network_interface_type_l2_tp() -> @CoreFoundation.CFString?
+
+pub fn k_sc_network_interface_type_modem() -> @CoreFoundation.CFString?
+
+pub fn k_sc_network_interface_type_ppp() -> @CoreFoundation.CFString?
+
+pub fn k_sc_network_interface_type_pptp() -> @CoreFoundation.CFString?
+
+pub fn k_sc_network_interface_type_serial() -> @CoreFoundation.CFString?
+
+pub fn k_sc_network_interface_type_vlan() -> @CoreFoundation.CFString?
+
+pub fn k_sc_network_interface_type_wwan() -> @CoreFoundation.CFString?
+
+pub fn k_sc_network_protocol_type_dns() -> @CoreFoundation.CFString?
+
+pub fn k_sc_network_protocol_type_i_pv4() -> @CoreFoundation.CFString?
+
+pub fn k_sc_network_protocol_type_i_pv6() -> @CoreFoundation.CFString?
+
+pub fn k_sc_network_protocol_type_proxies() -> @CoreFoundation.CFString?
+
+pub fn k_sc_network_protocol_type_smb() -> @CoreFoundation.CFString?
+
+pub fn k_sc_pref_current_set() -> @CoreFoundation.CFString?
+
+pub fn k_sc_pref_network_services() -> @CoreFoundation.CFString?
+
+pub fn k_sc_pref_sets() -> @CoreFoundation.CFString?
+
+pub fn k_sc_pref_system() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_interface_name() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_mac_address() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net6to4_relay() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_air_port_allow_net_creation() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_air_port_auth_password() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_air_port_auth_password_encryption() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_air_port_join_mode() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_air_port_power_enabled() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_air_port_preferred_network() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_air_port_save_passwords() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_dns_domain_name() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_dns_options() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_dns_search_domains() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_dns_search_order() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_dns_server_addresses() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_dns_server_port() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_dns_server_timeout() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_dns_sort_list() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_dns_supplemental_match_domains() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_dns_supplemental_match_orders() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_ethernet_media_options() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_ethernet_media_sub_type() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_ethernet_mtu() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_i_pv4_addresses() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_i_pv4_broadcast_addresses() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_i_pv4_config_method() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_i_pv4_dest_addresses() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_i_pv4_dhcp_client_id() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_i_pv4_router() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_i_pv4_subnet_masks() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_i_pv6_addresses() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_i_pv6_config_method() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_i_pv6_dest_addresses() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_i_pv6_flags() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_i_pv6_prefix_length() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_i_pv6_router() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_interface_device_name() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_interface_hardware() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_interface_sub_type() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_interface_supports_modem_on_hold() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_interface_type() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_interfaces() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_ip_sec_authentication_method() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_ip_sec_connect_time() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_ip_sec_local_certificate() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_ip_sec_local_identifier() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_ip_sec_local_identifier_type() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_ip_sec_remote_address() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_ip_sec_shared_secret() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_ip_sec_shared_secret_encryption() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_ip_sec_status() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_ip_sec_x_auth_enabled() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_ip_sec_x_auth_name() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_ip_sec_x_auth_password() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_ip_sec_x_auth_password_encryption() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_l2_tp_transport() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_l2_tpip_sec_shared_secret() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_l2_tpip_sec_shared_secret_encryption() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_link_active() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_link_detaching() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_local_host_name() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_modem_access_point_name() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_modem_connect_speed() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_modem_connection_personality() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_modem_connection_script() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_modem_data_compression() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_modem_device_context_id() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_modem_device_model() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_modem_device_vendor() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_modem_dial_mode() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_modem_error_correction() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_modem_hold_call_waiting_audible_alert() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_modem_hold_disconnect_on_answer() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_modem_hold_enabled() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_modem_hold_reminder() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_modem_hold_reminder_time() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_modem_note() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_modem_pulse_dial() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_modem_speaker() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_modem_speed() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_override_primary() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_ppp_auth_eap_plugins() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_ppp_auth_name() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_ppp_auth_password() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_ppp_auth_password_encryption() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_ppp_auth_prompt() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_ppp_auth_protocol() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_ppp_comm_alternate_remote_address() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_ppp_comm_connect_delay() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_ppp_comm_display_terminal_window() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_ppp_comm_redial_count() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_ppp_comm_redial_enabled() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_ppp_comm_redial_interval() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_ppp_comm_remote_address() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_ppp_comm_terminal_script() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_ppp_comm_use_terminal_script() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_ppp_connect_time() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_ppp_device_last_cause() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_ppp_dial_on_demand() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_ppp_disconnect_on_fast_user_switch() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_ppp_disconnect_on_idle() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_ppp_disconnect_on_idle_timer() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_ppp_disconnect_on_logout() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_ppp_disconnect_on_sleep() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_ppp_disconnect_time() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_ppp_idle_reminder() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_ppp_idle_reminder_timer() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_ppp_last_cause() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_ppp_logfile() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_ppp_override_primary() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_ppp_plugins() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_ppp_retry_connect_time() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_ppp_session_timer() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_ppp_status() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_ppp_use_session_timer() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_ppp_verbose_logging() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_pppacsp_enabled() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_pppccp_enabled() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_pppccpmppe128_enabled() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_pppccpmppe40_enabled() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_pppipcp_compression_vj() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_pppipcp_use_peer_dns() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_ppplcp_compression_ac_field() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_ppplcp_compression_p_field() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_ppplcp_echo_enabled() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_ppplcp_echo_failure() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_ppplcp_echo_interval() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_ppplcp_receive_accm() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_ppplcp_transmit_accm() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_ppplcpmru() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_ppplcpmtu() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_proxies_exceptions_list() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_proxies_exclude_simple_hostnames() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_proxies_ftp_enable() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_proxies_ftp_passive() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_proxies_ftp_port() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_proxies_ftp_proxy() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_proxies_ftp_user() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_proxies_gopher_enable() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_proxies_gopher_port() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_proxies_gopher_proxy() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_proxies_gopher_user() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_proxies_http_enable() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_proxies_http_port() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_proxies_http_proxy() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_proxies_http_user() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_proxies_https_enable() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_proxies_https_port() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_proxies_https_proxy() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_proxies_https_user() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_proxies_proxy_auto_config_enable() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_proxies_proxy_auto_config_java_script() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_proxies_proxy_auto_config_url_string() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_proxies_proxy_auto_discovery_enable() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_proxies_rtsp_enable() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_proxies_rtsp_port() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_proxies_rtsp_proxy() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_proxies_rtsp_user() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_proxies_socks_enable() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_proxies_socks_port() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_proxies_socks_proxy() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_proxies_socks_user() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_service_order() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_smb_net_bios_name() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_smb_net_bios_node_type() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_smb_net_bios_scope() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_smb_workgroup() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_net_smbwins_addresses() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_system_computer_name() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_system_computer_name_encoding() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_user_defined_name() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_users_console_user_gid() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_users_console_user_name() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_users_console_user_uid() -> @CoreFoundation.CFString?
+
+pub fn k_sc_prop_version() -> @CoreFoundation.CFString?
+
+pub fn k_sc_resv_inactive() -> @CoreFoundation.CFString?
+
+pub fn k_sc_resv_link() -> @CoreFoundation.CFString?
+
+pub fn k_sc_val_net_air_port_auth_password_encryption_keychain() -> @CoreFoundation.CFString?
+
+pub fn k_sc_val_net_air_port_join_mode_automatic() -> @CoreFoundation.CFString?
+
+pub fn k_sc_val_net_air_port_join_mode_preferred() -> @CoreFoundation.CFString?
+
+pub fn k_sc_val_net_air_port_join_mode_ranked() -> @CoreFoundation.CFString?
+
+pub fn k_sc_val_net_air_port_join_mode_recent() -> @CoreFoundation.CFString?
+
+pub fn k_sc_val_net_air_port_join_mode_strongest() -> @CoreFoundation.CFString?
+
+pub fn k_sc_val_net_i_pv4_config_method_automatic() -> @CoreFoundation.CFString?
+
+pub fn k_sc_val_net_i_pv4_config_method_bootp() -> @CoreFoundation.CFString?
+
+pub fn k_sc_val_net_i_pv4_config_method_dhcp() -> @CoreFoundation.CFString?
+
+pub fn k_sc_val_net_i_pv4_config_method_inform() -> @CoreFoundation.CFString?
+
+pub fn k_sc_val_net_i_pv4_config_method_link_local() -> @CoreFoundation.CFString?
+
+pub fn k_sc_val_net_i_pv4_config_method_manual() -> @CoreFoundation.CFString?
+
+pub fn k_sc_val_net_i_pv4_config_method_ppp() -> @CoreFoundation.CFString?
+
+pub fn k_sc_val_net_i_pv6_config_method6to4() -> @CoreFoundation.CFString?
+
+pub fn k_sc_val_net_i_pv6_config_method_automatic() -> @CoreFoundation.CFString?
+
+pub fn k_sc_val_net_i_pv6_config_method_link_local() -> @CoreFoundation.CFString?
+
+pub fn k_sc_val_net_i_pv6_config_method_manual() -> @CoreFoundation.CFString?
+
+pub fn k_sc_val_net_i_pv6_config_method_router_advertisement() -> @CoreFoundation.CFString?
+
+pub fn k_sc_val_net_interface_sub_type_l2_tp() -> @CoreFoundation.CFString?
+
+pub fn k_sc_val_net_interface_sub_type_pp_po_e() -> @CoreFoundation.CFString?
+
+pub fn k_sc_val_net_interface_sub_type_ppp_serial() -> @CoreFoundation.CFString?
+
+pub fn k_sc_val_net_interface_sub_type_pptp() -> @CoreFoundation.CFString?
+
+pub fn k_sc_val_net_interface_type6to4() -> @CoreFoundation.CFString?
+
+pub fn k_sc_val_net_interface_type_ethernet() -> @CoreFoundation.CFString?
+
+pub fn k_sc_val_net_interface_type_fire_wire() -> @CoreFoundation.CFString?
+
+pub fn k_sc_val_net_interface_type_ip_sec() -> @CoreFoundation.CFString?
+
+pub fn k_sc_val_net_interface_type_ppp() -> @CoreFoundation.CFString?
+
+pub fn k_sc_val_net_ip_sec_authentication_method_certificate() -> @CoreFoundation.CFString?
+
+pub fn k_sc_val_net_ip_sec_authentication_method_hybrid() -> @CoreFoundation.CFString?
+
+pub fn k_sc_val_net_ip_sec_authentication_method_shared_secret() -> @CoreFoundation.CFString?
+
+pub fn k_sc_val_net_ip_sec_local_identifier_type_key_id() -> @CoreFoundation.CFString?
+
+pub fn k_sc_val_net_ip_sec_shared_secret_encryption_keychain() -> @CoreFoundation.CFString?
+
+pub fn k_sc_val_net_ip_sec_x_auth_password_encryption_keychain() -> @CoreFoundation.CFString?
+
+pub fn k_sc_val_net_ip_sec_x_auth_password_encryption_prompt() -> @CoreFoundation.CFString?
+
+pub fn k_sc_val_net_l2_tp_transport_ip() -> @CoreFoundation.CFString?
+
+pub fn k_sc_val_net_l2_tp_transport_ip_sec() -> @CoreFoundation.CFString?
+
+pub fn k_sc_val_net_l2_tpip_sec_shared_secret_encryption_keychain() -> @CoreFoundation.CFString?
+
+pub fn k_sc_val_net_modem_dial_mode_ignore_dial_tone() -> @CoreFoundation.CFString?
+
+pub fn k_sc_val_net_modem_dial_mode_manual() -> @CoreFoundation.CFString?
+
+pub fn k_sc_val_net_modem_dial_mode_wait_for_dial_tone() -> @CoreFoundation.CFString?
+
+pub fn k_sc_val_net_ppp_auth_password_encryption_keychain() -> @CoreFoundation.CFString?
+
+pub fn k_sc_val_net_ppp_auth_password_encryption_token() -> @CoreFoundation.CFString?
+
+pub fn k_sc_val_net_ppp_auth_prompt_after() -> @CoreFoundation.CFString?
+
+pub fn k_sc_val_net_ppp_auth_prompt_before() -> @CoreFoundation.CFString?
+
+pub fn k_sc_val_net_ppp_auth_protocol_chap() -> @CoreFoundation.CFString?
+
+pub fn k_sc_val_net_ppp_auth_protocol_eap() -> @CoreFoundation.CFString?
+
+pub fn k_sc_val_net_ppp_auth_protocol_mschap1() -> @CoreFoundation.CFString?
+
+pub fn k_sc_val_net_ppp_auth_protocol_mschap2() -> @CoreFoundation.CFString?
+
+pub fn k_sc_val_net_ppp_auth_protocol_pap() -> @CoreFoundation.CFString?
+
+pub fn k_sc_val_net_smb_net_bios_node_type_broadcast() -> @CoreFoundation.CFString?
+
+pub fn k_sc_val_net_smb_net_bios_node_type_hybrid() -> @CoreFoundation.CFString?
+
+pub fn k_sc_val_net_smb_net_bios_node_type_mixed() -> @CoreFoundation.CFString?
+
+pub fn k_sc_val_net_smb_net_bios_node_type_peer() -> @CoreFoundation.CFString?
+
+pub fn null_scbondinterface() -> SCBondInterface
+
+pub fn null_scbondstatus() -> SCBondStatus
+
+pub fn null_scdynamicstore() -> SCDynamicStore
+
+pub fn null_scnetworkconnection() -> SCNetworkConnection
+
+pub fn null_scnetworkinterface() -> SCNetworkInterface
+
+pub fn null_scnetworkprotocol() -> SCNetworkProtocol
+
+pub fn null_scnetworkreachability() -> SCNetworkReachability
+
+pub fn null_scnetworkservice() -> SCNetworkService
+
+pub fn null_scnetworkset() -> SCNetworkSet
+
+pub fn null_scpreferences() -> SCPreferences
+
+pub fn null_scvlaninterface() -> SCVLANInterface
+
+pub fn retain_scbondinterface(SCBondInterface) -> @Objc2Runtime.CFRetained[SCBondInterface]?
+
+pub fn retain_scbondstatus(SCBondStatus) -> @Objc2Runtime.CFRetained[SCBondStatus]?
+
+pub fn retain_scdynamicstore(SCDynamicStore) -> @Objc2Runtime.CFRetained[SCDynamicStore]?
+
+pub fn retain_scnetworkconnection(SCNetworkConnection) -> @Objc2Runtime.CFRetained[SCNetworkConnection]?
+
+pub fn retain_scnetworkinterface(SCNetworkInterface) -> @Objc2Runtime.CFRetained[SCNetworkInterface]?
+
+pub fn retain_scnetworkprotocol(SCNetworkProtocol) -> @Objc2Runtime.CFRetained[SCNetworkProtocol]?
+
+pub fn retain_scnetworkreachability(SCNetworkReachability) -> @Objc2Runtime.CFRetained[SCNetworkReachability]?
+
+pub fn retain_scnetworkservice(SCNetworkService) -> @Objc2Runtime.CFRetained[SCNetworkService]?
+
+pub fn retain_scnetworkset(SCNetworkSet) -> @Objc2Runtime.CFRetained[SCNetworkSet]?
+
+pub fn retain_scpreferences(SCPreferences) -> @Objc2Runtime.CFRetained[SCPreferences]?
+
+pub fn retain_scvlaninterface(SCVLANInterface) -> @Objc2Runtime.CFRetained[SCVLANInterface]?
+
+pub fn sc_bond_interface_copy_all(SCPreferences) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError
+
+pub fn sc_bond_interface_copy_all_available() -> Bool
+
+pub fn sc_bond_interface_copy_available_member_interfaces(SCPreferences) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError
+
+pub fn sc_bond_interface_copy_available_member_interfaces_available() -> Bool
+
+pub fn sc_bond_interface_copy_status(SCBondInterface) -> @Objc2Runtime.CFRetained[SCBondStatus]? raise @Objc2Runtime.CocoaError
+
+pub fn sc_bond_interface_copy_status_available() -> Bool
+
+pub fn sc_bond_interface_create(SCPreferences) -> @Objc2Runtime.CFRetained[SCBondInterface]? raise @Objc2Runtime.CocoaError
+
+pub fn sc_bond_interface_create_available() -> Bool
+
+pub fn sc_bond_interface_get_member_interfaces(SCBondInterface) -> @CoreFoundation.CFArray? raise @Objc2Runtime.CocoaError
+
+pub fn sc_bond_interface_get_member_interfaces_available() -> Bool
+
+pub fn sc_bond_interface_get_options(SCBondInterface) -> @CoreFoundation.CFDictionary? raise @Objc2Runtime.CocoaError
+
+pub fn sc_bond_interface_get_options_available() -> Bool
+
+pub fn sc_bond_interface_remove(SCBondInterface) -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] sc_bond_interface_set_localized_display_name(SCBondInterface, S) -> Bool
+
+pub fn[S : @CoreFoundation.AsCFArray] sc_bond_interface_set_member_interfaces(SCBondInterface, S) -> Bool
+
+pub fn[S : @CoreFoundation.AsCFDictionary] sc_bond_interface_set_options(SCBondInterface, S) -> Bool
+
+pub fn sc_bond_status_get_interface_status(SCBondStatus, SCNetworkInterface?) -> @CoreFoundation.CFDictionary? raise @Objc2Runtime.CocoaError
+
+pub fn sc_bond_status_get_interface_status_available() -> Bool
+
+pub fn sc_bond_status_get_member_interfaces(SCBondStatus) -> @CoreFoundation.CFArray? raise @Objc2Runtime.CocoaError
+
+pub fn sc_bond_status_get_member_interfaces_available() -> Bool
+
+pub fn sc_bond_status_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError
+
+pub fn sc_bond_status_get_type_id_available() -> Bool
+
+pub fn sc_copy_last_error() -> @Objc2Runtime.CFRetained[@CoreFoundation.CFError]?
+
+pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] sc_dynamic_store_add_temporary_value(SCDynamicStore, S, S2) -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] sc_dynamic_store_add_value(SCDynamicStore?, S, S2) -> Bool raise @Objc2Runtime.CocoaError
+
+pub fn sc_dynamic_store_add_value_available() -> Bool
+
+pub fn sc_dynamic_store_copy_computer_name(SCDynamicStore?, @ref.Ref[UInt32]?) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError
+
+pub fn sc_dynamic_store_copy_computer_name_available() -> Bool
+
+pub fn sc_dynamic_store_copy_console_user(SCDynamicStore?) -> (@CoreFoundation.CFString, UInt32, UInt32) raise @Objc2Runtime.CocoaError
+
+pub fn sc_dynamic_store_copy_console_user_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] sc_dynamic_store_copy_key_list(SCDynamicStore?, S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError
+
+pub fn sc_dynamic_store_copy_key_list_available() -> Bool
+
+pub fn sc_dynamic_store_copy_local_host_name(SCDynamicStore?) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError
+
+pub fn sc_dynamic_store_copy_local_host_name_available() -> Bool
+
+pub fn sc_dynamic_store_copy_location(SCDynamicStore?) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError
+
+pub fn sc_dynamic_store_copy_location_available() -> Bool
+
+pub fn sc_dynamic_store_copy_multiple(SCDynamicStore?, @CoreFoundation.CFArray?, @CoreFoundation.CFArray?) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError
+
+pub fn sc_dynamic_store_copy_multiple_available() -> Bool
+
+pub fn sc_dynamic_store_copy_notified_keys(SCDynamicStore) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError
+
+pub fn sc_dynamic_store_copy_notified_keys_available() -> Bool
+
+pub fn sc_dynamic_store_copy_proxies(SCDynamicStore?) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError
+
+pub fn sc_dynamic_store_copy_proxies_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] sc_dynamic_store_copy_value(SCDynamicStore?, S) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]? raise @Objc2Runtime.CocoaError
+
+pub fn sc_dynamic_store_copy_value_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString] sc_dynamic_store_create(S, S2, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[SCDynamicStore]? raise @Objc2Runtime.CocoaError
+
+pub fn sc_dynamic_store_create_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType] sc_dynamic_store_create_run_loop_source(S, SCDynamicStore, Int64) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFRunLoopSource]? raise @Objc2Runtime.CocoaError
+
+pub fn sc_dynamic_store_create_run_loop_source_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString] sc_dynamic_store_create_with_options(S, S2, @CoreFoundation.CFDictionary?, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[SCDynamicStore]? raise @Objc2Runtime.CocoaError
+
+pub fn sc_dynamic_store_create_with_options_available() -> Bool
+
+pub fn sc_dynamic_store_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError
+
+pub fn sc_dynamic_store_get_type_id_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType] sc_dynamic_store_key_create_computer_name(S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError
+
+pub fn sc_dynamic_store_key_create_computer_name_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType] sc_dynamic_store_key_create_console_user(S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError
+
+pub fn sc_dynamic_store_key_create_console_user_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType] sc_dynamic_store_key_create_host_names(S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError
+
+pub fn sc_dynamic_store_key_create_host_names_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType] sc_dynamic_store_key_create_location(S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError
+
+pub fn sc_dynamic_store_key_create_location_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString, S3 : @CoreFoundation.AsCFString] sc_dynamic_store_key_create_network_global_entity(S, S2, S3) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError
+
+pub fn sc_dynamic_store_key_create_network_global_entity_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString] sc_dynamic_store_key_create_network_interface(S, S2) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError
+
+pub fn sc_dynamic_store_key_create_network_interface_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString, S3 : @CoreFoundation.AsCFString] sc_dynamic_store_key_create_network_interface_entity(S, S2, S3, @CoreFoundation.CFString?) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError
+
+pub fn sc_dynamic_store_key_create_network_interface_entity_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString, S3 : @CoreFoundation.AsCFString] sc_dynamic_store_key_create_network_service_entity(S, S2, S3, @CoreFoundation.CFString?) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError
+
+pub fn sc_dynamic_store_key_create_network_service_entity_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType] sc_dynamic_store_key_create_proxies(S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError
+
+pub fn sc_dynamic_store_key_create_proxies_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] sc_dynamic_store_notify_value(SCDynamicStore?, S) -> Bool raise @Objc2Runtime.CocoaError
+
+pub fn sc_dynamic_store_notify_value_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] sc_dynamic_store_remove_value(SCDynamicStore?, S) -> Bool raise @Objc2Runtime.CocoaError
+
+pub fn sc_dynamic_store_remove_value_available() -> Bool
+
+pub fn sc_dynamic_store_set_dispatch_queue(SCDynamicStore, @Dispatch.DispatchQueue?) -> Bool raise @Objc2Runtime.CocoaError
+
+pub fn sc_dynamic_store_set_dispatch_queue_available() -> Bool
+
+pub fn sc_dynamic_store_set_multiple(SCDynamicStore?, @CoreFoundation.CFDictionary?, @CoreFoundation.CFArray?, @CoreFoundation.CFArray?) -> Bool raise @Objc2Runtime.CocoaError
+
+pub fn sc_dynamic_store_set_multiple_available() -> Bool
+
+pub fn sc_dynamic_store_set_notification_keys(SCDynamicStore, @CoreFoundation.CFArray?, @CoreFoundation.CFArray?) -> Bool raise @Objc2Runtime.CocoaError
+
+pub fn sc_dynamic_store_set_notification_keys_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] sc_dynamic_store_set_value(SCDynamicStore?, S, S2) -> Bool raise @Objc2Runtime.CocoaError
+
+pub fn sc_dynamic_store_set_value_available() -> Bool
+
+pub fn sc_error() -> Int32
+
+pub fn sc_error_string(Int32) -> Bytes
+
+pub fn sc_network_check_reachability_by_address((Byte, Byte, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32), UInt32, Bytes) -> Bool raise @Objc2Runtime.CocoaError
+
+pub fn sc_network_check_reachability_by_address_available() -> Bool
+
+pub fn sc_network_check_reachability_by_name(String, Bytes) -> Bool raise @Objc2Runtime.CocoaError
+
+pub fn sc_network_check_reachability_by_name_available() -> Bool
+
+pub fn sc_network_connection_copy_extended_status(SCNetworkConnection) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError
+
+pub fn sc_network_connection_copy_extended_status_available() -> Bool
+
+pub fn sc_network_connection_copy_service_id(SCNetworkConnection) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError
+
+pub fn sc_network_connection_copy_service_id_available() -> Bool
+
+pub fn sc_network_connection_copy_statistics(SCNetworkConnection) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError
+
+pub fn sc_network_connection_copy_statistics_available() -> Bool
+
+pub fn sc_network_connection_copy_user_options(SCNetworkConnection) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError
+
+pub fn sc_network_connection_copy_user_options_available() -> Bool
+
+pub fn sc_network_connection_copy_user_preferences(@CoreFoundation.CFDictionary?) -> (@Objc2Runtime.CFRetained[@CoreFoundation.CFString]?, @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]?) raise @Objc2Runtime.CocoaError
+
+pub fn sc_network_connection_copy_user_preferences_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString] sc_network_connection_create_with_service_id(S, S2, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[SCNetworkConnection]? raise @Objc2Runtime.CocoaError
+
+pub fn sc_network_connection_create_with_service_id_available() -> Bool
+
+pub fn sc_network_connection_get_status(SCNetworkConnection) -> SCNetworkConnectionStatus raise @Objc2Runtime.CocoaError
+
+pub fn sc_network_connection_get_status_available() -> Bool
+
+pub fn sc_network_connection_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError
+
+pub fn sc_network_connection_get_type_id_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] sc_network_connection_schedule_with_run_loop(SCNetworkConnection, @CoreFoundation.CFRunLoop, S) -> Bool
+
+pub fn sc_network_connection_set_dispatch_queue(SCNetworkConnection, @Dispatch.DispatchQueue?) -> Bool raise @Objc2Runtime.CocoaError
+
+pub fn sc_network_connection_set_dispatch_queue_available() -> Bool
+
+pub fn sc_network_connection_start(SCNetworkConnection, @CoreFoundation.CFDictionary?, Bool) -> Bool raise @Objc2Runtime.CocoaError
+
+pub fn sc_network_connection_start_available() -> Bool
+
+pub fn sc_network_connection_stop(SCNetworkConnection, Bool) -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] sc_network_connection_unschedule_from_run_loop(SCNetworkConnection, @CoreFoundation.CFRunLoop, S) -> Bool
+
+pub fn sc_network_interface_copy_all() -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError
+
+pub fn sc_network_interface_copy_all_available() -> Bool
+
+pub fn sc_network_interface_copy_media_options(SCNetworkInterface, Bool) -> (@Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]?, @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]?, @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]?) raise @Objc2Runtime.CocoaError
+
+pub fn sc_network_interface_copy_media_options_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFArray, S2 : @CoreFoundation.AsCFString] sc_network_interface_copy_media_sub_type_options(S, S2) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError
+
+pub fn sc_network_interface_copy_media_sub_type_options_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFArray] sc_network_interface_copy_media_sub_types(S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError
+
+pub fn sc_network_interface_copy_media_sub_types_available() -> Bool
+
+pub fn sc_network_interface_copy_mtu(SCNetworkInterface) -> (Bool, Int32, Int32, Int32) raise @Objc2Runtime.CocoaError
+
+pub fn sc_network_interface_copy_mtu_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] sc_network_interface_create_with_interface(SCNetworkInterface, S) -> @Objc2Runtime.CFRetained[SCNetworkInterface]? raise @Objc2Runtime.CocoaError
+
+pub fn sc_network_interface_create_with_interface_available() -> Bool
+
+pub fn sc_network_interface_force_configuration_refresh(SCNetworkInterface) -> Bool
+
+pub fn sc_network_interface_get_bsd_name(SCNetworkInterface) -> @CoreFoundation.CFString? raise @Objc2Runtime.CocoaError
+
+pub fn sc_network_interface_get_bsd_name_available() -> Bool
+
+pub fn sc_network_interface_get_configuration(SCNetworkInterface) -> @CoreFoundation.CFDictionary? raise @Objc2Runtime.CocoaError
+
+pub fn sc_network_interface_get_configuration_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] sc_network_interface_get_extended_configuration(SCNetworkInterface, S) -> @CoreFoundation.CFDictionary? raise @Objc2Runtime.CocoaError
+
+pub fn sc_network_interface_get_extended_configuration_available() -> Bool
+
+pub fn sc_network_interface_get_hardware_address_string(SCNetworkInterface) -> @CoreFoundation.CFString? raise @Objc2Runtime.CocoaError
+
+pub fn sc_network_interface_get_hardware_address_string_available() -> Bool
+
+pub fn sc_network_interface_get_interface(SCNetworkInterface) -> SCNetworkInterface
+
+pub fn sc_network_interface_get_interface_type(SCNetworkInterface) -> @CoreFoundation.CFString? raise @Objc2Runtime.CocoaError
+
+pub fn sc_network_interface_get_interface_type_available() -> Bool
+
+pub fn sc_network_interface_get_localized_display_name(SCNetworkInterface) -> @CoreFoundation.CFString? raise @Objc2Runtime.CocoaError
+
+pub fn sc_network_interface_get_localized_display_name_available() -> Bool
+
+pub fn sc_network_interface_get_supported_interface_types(SCNetworkInterface) -> @CoreFoundation.CFArray? raise @Objc2Runtime.CocoaError
+
+pub fn sc_network_interface_get_supported_interface_types_available() -> Bool
+
+pub fn sc_network_interface_get_supported_protocol_types(SCNetworkInterface) -> @CoreFoundation.CFArray? raise @Objc2Runtime.CocoaError
+
+pub fn sc_network_interface_get_supported_protocol_types_available() -> Bool
+
+pub fn sc_network_interface_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError
+
+pub fn sc_network_interface_get_type_id_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] sc_network_interface_refresh_configuration(S) -> Bool
+
+pub fn sc_network_interface_set_configuration(SCNetworkInterface, @CoreFoundation.CFDictionary?) -> Bool raise @Objc2Runtime.CocoaError
+
+pub fn sc_network_interface_set_configuration_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] sc_network_interface_set_extended_configuration(SCNetworkInterface, S, @CoreFoundation.CFDictionary?) -> Bool raise @Objc2Runtime.CocoaError
+
+pub fn sc_network_interface_set_extended_configuration_available() -> Bool
+
+pub fn sc_network_interface_set_media_options(SCNetworkInterface, @CoreFoundation.CFString?, @CoreFoundation.CFArray?) -> Bool raise @Objc2Runtime.CocoaError
+
+pub fn sc_network_interface_set_media_options_available() -> Bool
+
+pub fn sc_network_interface_set_mtu(SCNetworkInterface, Int32) -> Bool
+
+pub fn sc_network_protocol_get_configuration(SCNetworkProtocol) -> @CoreFoundation.CFDictionary? raise @Objc2Runtime.CocoaError
+
+pub fn sc_network_protocol_get_configuration_available() -> Bool
+
+pub fn sc_network_protocol_get_enabled(SCNetworkProtocol) -> Bool
+
+pub fn sc_network_protocol_get_protocol_type(SCNetworkProtocol) -> @CoreFoundation.CFString? raise @Objc2Runtime.CocoaError
+
+pub fn sc_network_protocol_get_protocol_type_available() -> Bool
+
+pub fn sc_network_protocol_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError
+
+pub fn sc_network_protocol_get_type_id_available() -> Bool
+
+pub fn sc_network_protocol_set_configuration(SCNetworkProtocol, @CoreFoundation.CFDictionary?) -> Bool raise @Objc2Runtime.CocoaError
+
+pub fn sc_network_protocol_set_configuration_available() -> Bool
+
+pub fn sc_network_protocol_set_enabled(SCNetworkProtocol, Bool) -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType] sc_network_reachability_create_with_address(S, (Byte, Byte, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32)) -> @Objc2Runtime.CFRetained[SCNetworkReachability]?
+
+pub fn[S : @Objc2Runtime.IsCFType] sc_network_reachability_create_with_address_pair(S, (Byte, Byte, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32)?, (Byte, Byte, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32)?) -> @Objc2Runtime.CFRetained[SCNetworkReachability]?
+
+pub fn[S : @Objc2Runtime.IsCFType] sc_network_reachability_create_with_name(S, String) -> @Objc2Runtime.CFRetained[SCNetworkReachability]?
+
+pub fn sc_network_reachability_get_flags(SCNetworkReachability, Bytes) -> Bool
+
+pub fn sc_network_reachability_get_type_id() -> UInt64
+
+pub fn[S : @CoreFoundation.AsCFString] sc_network_reachability_schedule_with_run_loop(SCNetworkReachability, @CoreFoundation.CFRunLoop, S) -> Bool
+
+pub fn sc_network_reachability_set_callback(SCNetworkReachability, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Bool
+
+pub fn sc_network_reachability_set_dispatch_queue(SCNetworkReachability, @Dispatch.DispatchQueue?) -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] sc_network_reachability_unschedule_from_run_loop(SCNetworkReachability, @CoreFoundation.CFRunLoop, S) -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] sc_network_service_add_protocol_type(SCNetworkService, S) -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] sc_network_service_copy(SCPreferences, S) -> @Objc2Runtime.CFRetained[SCNetworkService]? raise @Objc2Runtime.CocoaError
+
+pub fn sc_network_service_copy_all(SCPreferences) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError
+
+pub fn sc_network_service_copy_all_available() -> Bool
+
+pub fn sc_network_service_copy_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] sc_network_service_copy_protocol(SCNetworkService, S) -> @Objc2Runtime.CFRetained[SCNetworkProtocol]? raise @Objc2Runtime.CocoaError
+
+pub fn sc_network_service_copy_protocol_available() -> Bool
+
+pub fn sc_network_service_copy_protocols(SCNetworkService) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError
+
+pub fn sc_network_service_copy_protocols_available() -> Bool
+
+pub fn sc_network_service_create(SCPreferences, SCNetworkInterface) -> @Objc2Runtime.CFRetained[SCNetworkService]? raise @Objc2Runtime.CocoaError
+
+pub fn sc_network_service_create_available() -> Bool
+
+pub fn sc_network_service_establish_default_configuration(SCNetworkService) -> Bool
+
+pub fn sc_network_service_get_enabled(SCNetworkService) -> Bool
+
+pub fn sc_network_service_get_interface(SCNetworkService) -> SCNetworkInterface
+
+pub fn sc_network_service_get_name(SCNetworkService) -> @CoreFoundation.CFString? raise @Objc2Runtime.CocoaError
+
+pub fn sc_network_service_get_name_available() -> Bool
+
+pub fn sc_network_service_get_service_id(SCNetworkService) -> @CoreFoundation.CFString? raise @Objc2Runtime.CocoaError
+
+pub fn sc_network_service_get_service_id_available() -> Bool
+
+pub fn sc_network_service_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError
+
+pub fn sc_network_service_get_type_id_available() -> Bool
+
+pub fn sc_network_service_remove(SCNetworkService) -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] sc_network_service_remove_protocol_type(SCNetworkService, S) -> Bool
+
+pub fn sc_network_service_set_enabled(SCNetworkService, Bool) -> Bool
+
+pub fn sc_network_service_set_name(SCNetworkService, @CoreFoundation.CFString?) -> Bool raise @Objc2Runtime.CocoaError
+
+pub fn sc_network_service_set_name_available() -> Bool
+
+pub fn sc_network_set_add_service(SCNetworkSet, SCNetworkService) -> Bool
+
+pub fn sc_network_set_contains_interface(SCNetworkSet, SCNetworkInterface) -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] sc_network_set_copy(SCPreferences, S) -> @Objc2Runtime.CFRetained[SCNetworkSet]? raise @Objc2Runtime.CocoaError
+
+pub fn sc_network_set_copy_all(SCPreferences) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError
+
+pub fn sc_network_set_copy_all_available() -> Bool
+
+pub fn sc_network_set_copy_available() -> Bool
+
+pub fn sc_network_set_copy_current(SCPreferences) -> @Objc2Runtime.CFRetained[SCNetworkSet]? raise @Objc2Runtime.CocoaError
+
+pub fn sc_network_set_copy_current_available() -> Bool
+
+pub fn sc_network_set_copy_services(SCNetworkSet) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError
+
+pub fn sc_network_set_copy_services_available() -> Bool
+
+pub fn sc_network_set_create(SCPreferences) -> @Objc2Runtime.CFRetained[SCNetworkSet]? raise @Objc2Runtime.CocoaError
+
+pub fn sc_network_set_create_available() -> Bool
+
+pub fn sc_network_set_get_name(SCNetworkSet) -> @CoreFoundation.CFString? raise @Objc2Runtime.CocoaError
+
+pub fn sc_network_set_get_name_available() -> Bool
+
+pub fn sc_network_set_get_service_order(SCNetworkSet) -> @CoreFoundation.CFArray? raise @Objc2Runtime.CocoaError
+
+pub fn sc_network_set_get_service_order_available() -> Bool
+
+pub fn sc_network_set_get_set_id(SCNetworkSet) -> @CoreFoundation.CFString? raise @Objc2Runtime.CocoaError
+
+pub fn sc_network_set_get_set_id_available() -> Bool
+
+pub fn sc_network_set_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError
+
+pub fn sc_network_set_get_type_id_available() -> Bool
+
+pub fn sc_network_set_remove(SCNetworkSet) -> Bool
+
+pub fn sc_network_set_remove_service(SCNetworkSet, SCNetworkService) -> Bool
+
+pub fn sc_network_set_set_current(SCNetworkSet) -> Bool
+
+pub fn sc_network_set_set_name(SCNetworkSet, @CoreFoundation.CFString?) -> Bool raise @Objc2Runtime.CocoaError
+
+pub fn sc_network_set_set_name_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFArray] sc_network_set_set_service_order(SCNetworkSet, S) -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] sc_preferences_add_value(SCPreferences, S, S2) -> Bool
+
+pub fn sc_preferences_apply_changes(SCPreferences) -> Bool
+
+pub fn sc_preferences_commit_changes(SCPreferences) -> Bool
+
+pub fn sc_preferences_copy_key_list(SCPreferences) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError
+
+pub fn sc_preferences_copy_key_list_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString] sc_preferences_create(S, S2, @CoreFoundation.CFString?) -> @Objc2Runtime.CFRetained[SCPreferences]? raise @Objc2Runtime.CocoaError
+
+pub fn sc_preferences_create_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString] sc_preferences_create_with_authorization(S, S2, @CoreFoundation.CFString?, @Security.Authorization?) -> @Objc2Runtime.CFRetained[SCPreferences]? raise @Objc2Runtime.CocoaError
+
+pub fn sc_preferences_create_with_authorization_available() -> Bool
+
+pub fn sc_preferences_get_signature(SCPreferences) -> @CoreFoundation.CFData? raise @Objc2Runtime.CocoaError
+
+pub fn sc_preferences_get_signature_available() -> Bool
+
+pub fn sc_preferences_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError
+
+pub fn sc_preferences_get_type_id_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] sc_preferences_get_value(SCPreferences, S) -> @Objc2Runtime.CFType? raise @Objc2Runtime.CocoaError
+
+pub fn sc_preferences_get_value_available() -> Bool
+
+pub fn sc_preferences_lock(SCPreferences, Bool) -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] sc_preferences_path_create_unique_child(SCPreferences, S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError
+
+pub fn sc_preferences_path_create_unique_child_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] sc_preferences_path_get_link(SCPreferences, S) -> @CoreFoundation.CFString? raise @Objc2Runtime.CocoaError
+
+pub fn sc_preferences_path_get_link_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] sc_preferences_path_get_value(SCPreferences, S) -> @CoreFoundation.CFDictionary? raise @Objc2Runtime.CocoaError
+
+pub fn sc_preferences_path_get_value_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] sc_preferences_path_remove_value(SCPreferences, S) -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] sc_preferences_path_set_link(SCPreferences, S, S2) -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFDictionary] sc_preferences_path_set_value(SCPreferences, S, S2) -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] sc_preferences_remove_value(SCPreferences, S) -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] sc_preferences_schedule_with_run_loop(SCPreferences, @CoreFoundation.CFRunLoop, S) -> Bool
+
+pub fn sc_preferences_set_callback(SCPreferences, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Bool
+
+pub fn sc_preferences_set_computer_name(SCPreferences, @CoreFoundation.CFString?, UInt32) -> Bool raise @Objc2Runtime.CocoaError
+
+pub fn sc_preferences_set_computer_name_available() -> Bool
+
+pub fn sc_preferences_set_dispatch_queue(SCPreferences, @Dispatch.DispatchQueue?) -> Bool raise @Objc2Runtime.CocoaError
+
+pub fn sc_preferences_set_dispatch_queue_available() -> Bool
+
+pub fn sc_preferences_set_local_host_name(SCPreferences, @CoreFoundation.CFString?) -> Bool raise @Objc2Runtime.CocoaError
+
+pub fn sc_preferences_set_local_host_name_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] sc_preferences_set_value(SCPreferences, S, S2) -> Bool
+
+pub fn sc_preferences_synchronize(SCPreferences) -> Unit
+
+pub fn sc_preferences_unlock(SCPreferences) -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] sc_preferences_unschedule_from_run_loop(SCPreferences, @CoreFoundation.CFRunLoop, S) -> Bool
+
+pub fn scnetworkreachability_as_cftype(SCNetworkReachability) -> @Objc2Runtime.CFType
+
+pub fn scvlan_interface_copy_all(SCPreferences) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError
+
+pub fn scvlan_interface_copy_all_available() -> Bool
+
+pub fn scvlan_interface_copy_available_physical_interfaces() -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError
+
+pub fn scvlan_interface_copy_available_physical_interfaces_available() -> Bool
+
+pub fn scvlan_interface_create(SCPreferences, SCNetworkInterface, @CoreFoundation.CFNumber) -> @Objc2Runtime.CFRetained[SCVLANInterface]? raise @Objc2Runtime.CocoaError
+
+pub fn scvlan_interface_create_available() -> Bool
+
+pub fn scvlan_interface_get_options(SCVLANInterface) -> @CoreFoundation.CFDictionary? raise @Objc2Runtime.CocoaError
+
+pub fn scvlan_interface_get_options_available() -> Bool
+
+pub fn scvlan_interface_get_physical_interface(SCVLANInterface) -> SCNetworkInterface
+
+pub fn scvlan_interface_get_tag(SCVLANInterface) -> @CoreFoundation.CFNumber? raise @Objc2Runtime.CocoaError
+
+pub fn scvlan_interface_get_tag_available() -> Bool
+
+pub fn scvlan_interface_remove(SCVLANInterface) -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] scvlan_interface_set_localized_display_name(SCVLANInterface, S) -> Bool
+
+pub fn[S : @CoreFoundation.AsCFDictionary] scvlan_interface_set_options(SCVLANInterface, S) -> Bool
+
+pub fn scvlan_interface_set_physical_interface_and_tag(SCVLANInterface, SCNetworkInterface, @CoreFoundation.CFNumber) -> Bool
+
+// Errors
+
+// Types and methods
+#external
+pub type SCBondInterface
+pub fn SCBondInterface::as_cftype(Self) -> @Objc2Runtime.CFType
+pub fn SCBondInterface::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn SCBondInterface::as_scnetworkinterface(Self) -> SCNetworkInterface
+pub fn SCBondInterface::copy_status(Self) -> @Objc2Runtime.CFRetained[SCBondStatus]? raise @Objc2Runtime.CocoaError
+pub fn SCBondInterface::equal(Self, Self) -> Bool
+pub fn SCBondInterface::from_cftype(@Objc2Runtime.CFType) -> Self
+pub fn SCBondInterface::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn SCBondInterface::member_interfaces(Self) -> @CoreFoundation.CFArray? raise @Objc2Runtime.CocoaError
+pub fn SCBondInterface::not_equal(Self, Self) -> Bool
+pub fn SCBondInterface::options(Self) -> @CoreFoundation.CFDictionary? raise @Objc2Runtime.CocoaError
+pub fn SCBondInterface::remove(Self) -> Bool
+pub fn[S : @CoreFoundation.AsCFString] SCBondInterface::set_localized_display_name(Self, S) -> Bool
+pub fn[S : @CoreFoundation.AsCFArray] SCBondInterface::set_member_interfaces(Self, S) -> Bool
+pub fn[S : @CoreFoundation.AsCFDictionary] SCBondInterface::set_options(Self, S) -> Bool
+pub fn SCBondInterface::try_from_cftype(@Objc2Runtime.CFType) -> Self?
+pub impl Eq for SCBondInterface
+pub impl @Objc2Runtime.IsCFType for SCBondInterface
+
+#external
+pub type SCBondStatus
+pub fn SCBondStatus::as_cftype(Self) -> @Objc2Runtime.CFType
+pub fn SCBondStatus::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn SCBondStatus::equal(Self, Self) -> Bool
+pub fn SCBondStatus::from_cftype(@Objc2Runtime.CFType) -> Self
+pub fn SCBondStatus::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn SCBondStatus::interface_status(Self, SCNetworkInterface?) -> @CoreFoundation.CFDictionary? raise @Objc2Runtime.CocoaError
+pub fn SCBondStatus::member_interfaces(Self) -> @CoreFoundation.CFArray? raise @Objc2Runtime.CocoaError
+pub fn SCBondStatus::not_equal(Self, Self) -> Bool
+pub fn SCBondStatus::try_from_cftype(@Objc2Runtime.CFType) -> Self?
+pub impl Eq for SCBondStatus
+pub impl @Objc2Runtime.IsCFType for SCBondStatus
+
+#external
+pub type SCDynamicStore
+pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] SCDynamicStore::add_temporary_value(Self, S, S2) -> Bool
+pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] SCDynamicStore::add_value(Self, S, S2) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCDynamicStore::as_cftype(Self) -> @Objc2Runtime.CFType
+pub fn SCDynamicStore::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn SCDynamicStore::copy_computer_name(Self, @ref.Ref[UInt32]?) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError
+pub fn SCDynamicStore::copy_console_user(Self) -> (@CoreFoundation.CFString, UInt32, UInt32) raise @Objc2Runtime.CocoaError
+pub fn[S : @CoreFoundation.AsCFString] SCDynamicStore::copy_key_list(Self, S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError
+pub fn SCDynamicStore::copy_local_host_name(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError
+pub fn SCDynamicStore::copy_location(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError
+pub fn SCDynamicStore::copy_multiple(Self, @CoreFoundation.CFArray?, @CoreFoundation.CFArray?) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError
+pub fn SCDynamicStore::copy_notified_keys(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError
+pub fn SCDynamicStore::copy_proxies(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError
+pub fn[S : @CoreFoundation.AsCFString] SCDynamicStore::copy_value(Self, S) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]? raise @Objc2Runtime.CocoaError
+pub fn SCDynamicStore::equal(Self, Self) -> Bool
+pub fn SCDynamicStore::from_cftype(@Objc2Runtime.CFType) -> Self
+pub fn SCDynamicStore::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn SCDynamicStore::not_equal(Self, Self) -> Bool
+pub fn[S : @CoreFoundation.AsCFString] SCDynamicStore::notify_value(Self, S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn[S : @CoreFoundation.AsCFString] SCDynamicStore::remove_value(Self, S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCDynamicStore::set_dispatch_queue(Self, @Dispatch.DispatchQueue?) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCDynamicStore::set_multiple(Self, @CoreFoundation.CFDictionary?, @CoreFoundation.CFArray?, @CoreFoundation.CFArray?) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCDynamicStore::set_notification_keys(Self, @CoreFoundation.CFArray?, @CoreFoundation.CFArray?) -> Bool raise @Objc2Runtime.CocoaError
+pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] SCDynamicStore::set_value(Self, S, S2) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCDynamicStore::try_from_cftype(@Objc2Runtime.CFType) -> Self?
+pub impl Eq for SCDynamicStore
+pub impl @Objc2Runtime.IsCFType for SCDynamicStore
+
+#external
+pub type SCNetworkConnection
+pub fn SCNetworkConnection::as_cftype(Self) -> @Objc2Runtime.CFType
+pub fn SCNetworkConnection::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn SCNetworkConnection::copy_extended_status(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError
+pub fn SCNetworkConnection::copy_service_id(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError
+pub fn SCNetworkConnection::copy_statistics(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError
+pub fn SCNetworkConnection::copy_user_options(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError
+pub fn SCNetworkConnection::equal(Self, Self) -> Bool
+pub fn SCNetworkConnection::from_cftype(@Objc2Runtime.CFType) -> Self
+pub fn SCNetworkConnection::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn SCNetworkConnection::not_equal(Self, Self) -> Bool
+pub fn[S : @CoreFoundation.AsCFString] SCNetworkConnection::schedule_with_run_loop(Self, @CoreFoundation.CFRunLoop, S) -> Bool
+pub fn SCNetworkConnection::set_dispatch_queue(Self, @Dispatch.DispatchQueue?) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCNetworkConnection::start(Self, @CoreFoundation.CFDictionary?, Bool) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCNetworkConnection::status(Self) -> SCNetworkConnectionStatus raise @Objc2Runtime.CocoaError
+pub fn SCNetworkConnection::stop(Self, Bool) -> Bool
+pub fn SCNetworkConnection::try_from_cftype(@Objc2Runtime.CFType) -> Self?
+pub fn[S : @CoreFoundation.AsCFString] SCNetworkConnection::unschedule_from_run_loop(Self, @CoreFoundation.CFRunLoop, S) -> Bool
+pub impl Eq for SCNetworkConnection
+pub impl @Objc2Runtime.IsCFType for SCNetworkConnection
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct SCNetworkConnectionPPPStatus(Int32)
+pub fn SCNetworkConnectionPPPStatus::authenticating() -> Self
+pub fn SCNetworkConnectionPPPStatus::compare(Self, Self) -> Int32
+pub fn SCNetworkConnectionPPPStatus::connected() -> Self
+pub fn SCNetworkConnectionPPPStatus::connecting_link() -> Self
+pub fn SCNetworkConnectionPPPStatus::dial_on_traffic() -> Self
+pub fn SCNetworkConnectionPPPStatus::disconnected() -> Self
+pub fn SCNetworkConnectionPPPStatus::disconnecting_link() -> Self
+pub fn SCNetworkConnectionPPPStatus::equal(Self, Self) -> Bool
+pub fn SCNetworkConnectionPPPStatus::from_raw(Int64) -> Self
+pub fn SCNetworkConnectionPPPStatus::hash(Self) -> Int32
+pub fn SCNetworkConnectionPPPStatus::hash_combine(Self, Hasher) -> Unit
+pub fn SCNetworkConnectionPPPStatus::holding_link_off() -> Self
+pub fn SCNetworkConnectionPPPStatus::initializing() -> Self
+pub fn SCNetworkConnectionPPPStatus::negotiating_link() -> Self
+pub fn SCNetworkConnectionPPPStatus::negotiating_network() -> Self
+pub fn SCNetworkConnectionPPPStatus::not_equal(Self, Self) -> Bool
+pub fn SCNetworkConnectionPPPStatus::op_ge(Self, Self) -> Bool
+pub fn SCNetworkConnectionPPPStatus::op_gt(Self, Self) -> Bool
+pub fn SCNetworkConnectionPPPStatus::op_le(Self, Self) -> Bool
+pub fn SCNetworkConnectionPPPStatus::op_lt(Self, Self) -> Bool
+pub fn SCNetworkConnectionPPPStatus::output(Self, &Logger) -> Unit
+pub fn SCNetworkConnectionPPPStatus::suspended() -> Self
+pub fn SCNetworkConnectionPPPStatus::terminating() -> Self
+pub fn SCNetworkConnectionPPPStatus::to_raw(Self) -> Int64
+pub fn SCNetworkConnectionPPPStatus::to_repr(Self) -> @debug.Repr
+pub fn SCNetworkConnectionPPPStatus::to_string(Self) -> String
+pub fn SCNetworkConnectionPPPStatus::waiting_for_call_back() -> Self
+pub fn SCNetworkConnectionPPPStatus::waiting_for_redial() -> Self
+pub impl Show for SCNetworkConnectionPPPStatus
+pub impl @Objc2Runtime.CEnum for SCNetworkConnectionPPPStatus
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct SCNetworkConnectionStatus(Int32)
+pub fn SCNetworkConnectionStatus::compare(Self, Self) -> Int32
+pub fn SCNetworkConnectionStatus::connected() -> Self
+pub fn SCNetworkConnectionStatus::connecting() -> Self
+pub fn SCNetworkConnectionStatus::disconnected() -> Self
+pub fn SCNetworkConnectionStatus::disconnecting() -> Self
+pub fn SCNetworkConnectionStatus::equal(Self, Self) -> Bool
+pub fn SCNetworkConnectionStatus::from_raw(Int64) -> Self
+pub fn SCNetworkConnectionStatus::hash(Self) -> Int32
+pub fn SCNetworkConnectionStatus::hash_combine(Self, Hasher) -> Unit
+pub fn SCNetworkConnectionStatus::invalid() -> Self
+pub fn SCNetworkConnectionStatus::not_equal(Self, Self) -> Bool
+pub fn SCNetworkConnectionStatus::op_ge(Self, Self) -> Bool
+pub fn SCNetworkConnectionStatus::op_gt(Self, Self) -> Bool
+pub fn SCNetworkConnectionStatus::op_le(Self, Self) -> Bool
+pub fn SCNetworkConnectionStatus::op_lt(Self, Self) -> Bool
+pub fn SCNetworkConnectionStatus::output(Self, &Logger) -> Unit
+pub fn SCNetworkConnectionStatus::to_raw(Self) -> Int64
+pub fn SCNetworkConnectionStatus::to_repr(Self) -> @debug.Repr
+pub fn SCNetworkConnectionStatus::to_string(Self) -> String
+pub impl Show for SCNetworkConnectionStatus
+pub impl @Objc2Runtime.CEnum for SCNetworkConnectionStatus
+
+#external
+pub type SCNetworkInterface
+pub fn SCNetworkInterface::as_cftype(Self) -> @Objc2Runtime.CFType
+pub fn SCNetworkInterface::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn SCNetworkInterface::bsd_name(Self) -> @CoreFoundation.CFString? raise @Objc2Runtime.CocoaError
+pub fn SCNetworkInterface::configuration(Self) -> @CoreFoundation.CFDictionary? raise @Objc2Runtime.CocoaError
+pub fn SCNetworkInterface::copy_media_options(Self, Bool) -> (@Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]?, @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]?, @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]?) raise @Objc2Runtime.CocoaError
+pub fn SCNetworkInterface::copy_mtu(Self) -> (Bool, Int32, Int32, Int32) raise @Objc2Runtime.CocoaError
+pub fn[S : @CoreFoundation.AsCFString] SCNetworkInterface::create_with_interface(Self, S) -> @Objc2Runtime.CFRetained[Self]? raise @Objc2Runtime.CocoaError
+pub fn SCNetworkInterface::equal(Self, Self) -> Bool
+pub fn[S : @CoreFoundation.AsCFString] SCNetworkInterface::extended_configuration(Self, S) -> @CoreFoundation.CFDictionary? raise @Objc2Runtime.CocoaError
+pub fn SCNetworkInterface::force_configuration_refresh(Self) -> Bool
+pub fn SCNetworkInterface::from_cftype(@Objc2Runtime.CFType) -> Self
+pub fn SCNetworkInterface::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn SCNetworkInterface::hardware_address_string(Self) -> @CoreFoundation.CFString? raise @Objc2Runtime.CocoaError
+pub fn SCNetworkInterface::interface(Self) -> Self
+pub fn SCNetworkInterface::interface_type(Self) -> @CoreFoundation.CFString? raise @Objc2Runtime.CocoaError
+pub fn SCNetworkInterface::localized_display_name(Self) -> @CoreFoundation.CFString? raise @Objc2Runtime.CocoaError
+pub fn SCNetworkInterface::not_equal(Self, Self) -> Bool
+pub fn SCNetworkInterface::set_configuration(Self, @CoreFoundation.CFDictionary?) -> Bool raise @Objc2Runtime.CocoaError
+pub fn[S : @CoreFoundation.AsCFString] SCNetworkInterface::set_extended_configuration(Self, S, @CoreFoundation.CFDictionary?) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCNetworkInterface::set_media_options(Self, @CoreFoundation.CFString?, @CoreFoundation.CFArray?) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCNetworkInterface::set_mtu(Self, Int32) -> Bool
+pub fn SCNetworkInterface::supported_interface_types(Self) -> @CoreFoundation.CFArray? raise @Objc2Runtime.CocoaError
+pub fn SCNetworkInterface::supported_protocol_types(Self) -> @CoreFoundation.CFArray? raise @Objc2Runtime.CocoaError
+pub fn SCNetworkInterface::try_from_cftype(@Objc2Runtime.CFType) -> Self?
+pub impl Eq for SCNetworkInterface
+pub impl @Objc2Runtime.IsCFType for SCNetworkInterface
+
+#external
+pub type SCNetworkProtocol
+pub fn SCNetworkProtocol::as_cftype(Self) -> @Objc2Runtime.CFType
+pub fn SCNetworkProtocol::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn SCNetworkProtocol::configuration(Self) -> @CoreFoundation.CFDictionary? raise @Objc2Runtime.CocoaError
+pub fn SCNetworkProtocol::enabled(Self) -> Bool
+pub fn SCNetworkProtocol::equal(Self, Self) -> Bool
+pub fn SCNetworkProtocol::from_cftype(@Objc2Runtime.CFType) -> Self
+pub fn SCNetworkProtocol::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn SCNetworkProtocol::not_equal(Self, Self) -> Bool
+pub fn SCNetworkProtocol::protocol_type(Self) -> @CoreFoundation.CFString? raise @Objc2Runtime.CocoaError
+pub fn SCNetworkProtocol::set_configuration(Self, @CoreFoundation.CFDictionary?) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCNetworkProtocol::set_enabled(Self, Bool) -> Bool
+pub fn SCNetworkProtocol::try_from_cftype(@Objc2Runtime.CFType) -> Self?
+pub impl Eq for SCNetworkProtocol
+pub impl @Objc2Runtime.IsCFType for SCNetworkProtocol
+
+#external
+pub type SCNetworkReachability
+pub fn SCNetworkReachability::as_cftype(Self) -> @Objc2Runtime.CFType
+pub fn SCNetworkReachability::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn SCNetworkReachability::equal(Self, Self) -> Bool
+pub fn SCNetworkReachability::flags(Self, Bytes) -> Bool
+pub fn SCNetworkReachability::from_cftype(@Objc2Runtime.CFType) -> Self
+pub fn SCNetworkReachability::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn SCNetworkReachability::not_equal(Self, Self) -> Bool
+pub fn[S : @CoreFoundation.AsCFString] SCNetworkReachability::schedule_with_run_loop(Self, @CoreFoundation.CFRunLoop, S) -> Bool
+pub fn SCNetworkReachability::set_callback(Self, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Bool
+pub fn SCNetworkReachability::set_dispatch_queue(Self, @Dispatch.DispatchQueue?) -> Bool
+pub fn SCNetworkReachability::try_from_cftype(@Objc2Runtime.CFType) -> Self?
+pub fn[S : @CoreFoundation.AsCFString] SCNetworkReachability::unschedule_from_run_loop(Self, @CoreFoundation.CFRunLoop, S) -> Bool
+pub impl Eq for SCNetworkReachability
+pub impl @Objc2Runtime.IsCFType for SCNetworkReachability
+
+pub enum SCNetworkReachabilityFlags {
+}
+pub fn SCNetworkReachabilityFlags::connection_automatic() -> @Objc2Runtime.Bitflags[Self]
+pub fn SCNetworkReachabilityFlags::connection_on_demand() -> @Objc2Runtime.Bitflags[Self]
+pub fn SCNetworkReachabilityFlags::connection_on_traffic() -> @Objc2Runtime.Bitflags[Self]
+pub fn SCNetworkReachabilityFlags::connection_required() -> @Objc2Runtime.Bitflags[Self]
+pub fn SCNetworkReachabilityFlags::intervention_required() -> @Objc2Runtime.Bitflags[Self]
+pub fn SCNetworkReachabilityFlags::is_direct() -> @Objc2Runtime.Bitflags[Self]
+pub fn SCNetworkReachabilityFlags::is_local_address() -> @Objc2Runtime.Bitflags[Self]
+pub fn SCNetworkReachabilityFlags::is_wwan() -> @Objc2Runtime.Bitflags[Self]
+pub fn SCNetworkReachabilityFlags::reachable() -> @Objc2Runtime.Bitflags[Self]
+pub fn SCNetworkReachabilityFlags::transient_connection() -> @Objc2Runtime.Bitflags[Self]
+
+#external
+pub type SCNetworkService
+pub fn[S : @CoreFoundation.AsCFString] SCNetworkService::add_protocol_type(Self, S) -> Bool
+pub fn SCNetworkService::as_cftype(Self) -> @Objc2Runtime.CFType
+pub fn SCNetworkService::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn[S : @CoreFoundation.AsCFString] SCNetworkService::copy_protocol(Self, S) -> @Objc2Runtime.CFRetained[SCNetworkProtocol]? raise @Objc2Runtime.CocoaError
+pub fn SCNetworkService::copy_protocols(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError
+pub fn SCNetworkService::enabled(Self) -> Bool
+pub fn SCNetworkService::equal(Self, Self) -> Bool
+pub fn SCNetworkService::establish_default_configuration(Self) -> Bool
+pub fn SCNetworkService::from_cftype(@Objc2Runtime.CFType) -> Self
+pub fn SCNetworkService::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn SCNetworkService::interface(Self) -> SCNetworkInterface
+pub fn SCNetworkService::name(Self) -> @CoreFoundation.CFString? raise @Objc2Runtime.CocoaError
+pub fn SCNetworkService::not_equal(Self, Self) -> Bool
+pub fn SCNetworkService::remove(Self) -> Bool
+pub fn[S : @CoreFoundation.AsCFString] SCNetworkService::remove_protocol_type(Self, S) -> Bool
+pub fn SCNetworkService::service_id(Self) -> @CoreFoundation.CFString? raise @Objc2Runtime.CocoaError
+pub fn SCNetworkService::set_enabled(Self, Bool) -> Bool
+pub fn SCNetworkService::set_name(Self, @CoreFoundation.CFString?) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCNetworkService::try_from_cftype(@Objc2Runtime.CFType) -> Self?
+pub impl Eq for SCNetworkService
+pub impl @Objc2Runtime.IsCFType for SCNetworkService
+
+#external
+pub type SCNetworkSet
+pub fn SCNetworkSet::add_service(Self, SCNetworkService) -> Bool
+pub fn SCNetworkSet::as_cftype(Self) -> @Objc2Runtime.CFType
+pub fn SCNetworkSet::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn SCNetworkSet::contains_interface(Self, SCNetworkInterface) -> Bool
+pub fn SCNetworkSet::copy_services(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError
+pub fn SCNetworkSet::equal(Self, Self) -> Bool
+pub fn SCNetworkSet::from_cftype(@Objc2Runtime.CFType) -> Self
+pub fn SCNetworkSet::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn SCNetworkSet::name(Self) -> @CoreFoundation.CFString? raise @Objc2Runtime.CocoaError
+pub fn SCNetworkSet::not_equal(Self, Self) -> Bool
+pub fn SCNetworkSet::remove(Self) -> Bool
+pub fn SCNetworkSet::remove_service(Self, SCNetworkService) -> Bool
+pub fn SCNetworkSet::service_order(Self) -> @CoreFoundation.CFArray? raise @Objc2Runtime.CocoaError
+pub fn SCNetworkSet::set_current(Self) -> Bool
+pub fn SCNetworkSet::set_id(Self) -> @CoreFoundation.CFString? raise @Objc2Runtime.CocoaError
+pub fn SCNetworkSet::set_name(Self, @CoreFoundation.CFString?) -> Bool raise @Objc2Runtime.CocoaError
+pub fn[S : @CoreFoundation.AsCFArray] SCNetworkSet::set_service_order(Self, S) -> Bool
+pub fn SCNetworkSet::try_from_cftype(@Objc2Runtime.CFType) -> Self?
+pub impl Eq for SCNetworkSet
+pub impl @Objc2Runtime.IsCFType for SCNetworkSet
+
+#external
+pub type SCPreferences
+pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] SCPreferences::add_value(Self, S, S2) -> Bool
+pub fn SCPreferences::apply_changes(Self) -> Bool
+pub fn SCPreferences::as_cftype(Self) -> @Objc2Runtime.CFType
+pub fn SCPreferences::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn SCPreferences::commit_changes(Self) -> Bool
+pub fn SCPreferences::copy_key_list(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError
+pub fn SCPreferences::equal(Self, Self) -> Bool
+pub fn SCPreferences::from_cftype(@Objc2Runtime.CFType) -> Self
+pub fn SCPreferences::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn SCPreferences::lock(Self, Bool) -> Bool
+pub fn SCPreferences::not_equal(Self, Self) -> Bool
+pub fn[S : @CoreFoundation.AsCFString] SCPreferences::path_create_unique_child(Self, S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError
+pub fn[S : @CoreFoundation.AsCFString] SCPreferences::path_get_link(Self, S) -> @CoreFoundation.CFString? raise @Objc2Runtime.CocoaError
+pub fn[S : @CoreFoundation.AsCFString] SCPreferences::path_get_value(Self, S) -> @CoreFoundation.CFDictionary? raise @Objc2Runtime.CocoaError
+pub fn[S : @CoreFoundation.AsCFString] SCPreferences::path_remove_value(Self, S) -> Bool
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] SCPreferences::path_set_link(Self, S, S2) -> Bool
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFDictionary] SCPreferences::path_set_value(Self, S, S2) -> Bool
+pub fn[S : @CoreFoundation.AsCFString] SCPreferences::remove_value(Self, S) -> Bool
+pub fn[S : @CoreFoundation.AsCFString] SCPreferences::schedule_with_run_loop(Self, @CoreFoundation.CFRunLoop, S) -> Bool
+pub fn SCPreferences::set_callback(Self, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Bool
+pub fn SCPreferences::set_computer_name(Self, @CoreFoundation.CFString?, UInt32) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCPreferences::set_dispatch_queue(Self, @Dispatch.DispatchQueue?) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCPreferences::set_local_host_name(Self, @CoreFoundation.CFString?) -> Bool raise @Objc2Runtime.CocoaError
+pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] SCPreferences::set_value(Self, S, S2) -> Bool
+pub fn SCPreferences::signature(Self) -> @CoreFoundation.CFData? raise @Objc2Runtime.CocoaError
+pub fn SCPreferences::synchronize(Self) -> Unit
+pub fn SCPreferences::try_from_cftype(@Objc2Runtime.CFType) -> Self?
+pub fn SCPreferences::unlock(Self) -> Bool
+pub fn[S : @CoreFoundation.AsCFString] SCPreferences::unschedule_from_run_loop(Self, @CoreFoundation.CFRunLoop, S) -> Bool
+pub fn[S : @CoreFoundation.AsCFString] SCPreferences::value(Self, S) -> @Objc2Runtime.CFType? raise @Objc2Runtime.CocoaError
+pub impl Eq for SCPreferences
+pub impl @Objc2Runtime.IsCFType for SCPreferences
+
+pub enum SCPreferencesNotification {
+}
+pub fn SCPreferencesNotification::apply() -> @Objc2Runtime.Bitflags[Self]
+pub fn SCPreferencesNotification::commit() -> @Objc2Runtime.Bitflags[Self]
+
+#external
+pub type SCVLANInterface
+pub fn SCVLANInterface::as_cftype(Self) -> @Objc2Runtime.CFType
+pub fn SCVLANInterface::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn SCVLANInterface::as_scnetworkinterface(Self) -> SCNetworkInterface
+pub fn SCVLANInterface::equal(Self, Self) -> Bool
+pub fn SCVLANInterface::from_cftype(@Objc2Runtime.CFType) -> Self
+pub fn SCVLANInterface::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn SCVLANInterface::not_equal(Self, Self) -> Bool
+pub fn SCVLANInterface::options(Self) -> @CoreFoundation.CFDictionary? raise @Objc2Runtime.CocoaError
+pub fn SCVLANInterface::physical_interface(Self) -> SCNetworkInterface
+pub fn SCVLANInterface::remove(Self) -> Bool
+pub fn[S : @CoreFoundation.AsCFString] SCVLANInterface::set_localized_display_name(Self, S) -> Bool
+pub fn[S : @CoreFoundation.AsCFDictionary] SCVLANInterface::set_options(Self, S) -> Bool
+pub fn SCVLANInterface::set_physical_interface_and_tag(Self, SCNetworkInterface, @CoreFoundation.CFNumber) -> Bool
+pub fn SCVLANInterface::tag(Self) -> @CoreFoundation.CFNumber? raise @Objc2Runtime.CocoaError
+pub fn SCVLANInterface::try_from_cftype(@Objc2Runtime.CFType) -> Self?
+pub impl Eq for SCVLANInterface
+pub impl @Objc2Runtime.IsCFType for SCVLANInterface
+
+// Type aliases
+pub using @Objc2Runtime {type CFType}
+
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits

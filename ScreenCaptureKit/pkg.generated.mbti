@@ -1,0 +1,2488 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/ScreenCaptureKit"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/objc2/AVFoundation",
+  "opraying/objc2/AppKit",
+  "opraying/objc2/CoreFoundation",
+  "opraying/objc2/CoreGraphics",
+  "opraying/objc2/CoreMedia",
+  "opraying/objc2/Dispatch",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Objc2Runtime",
+  "opraying/objc2/UniformTypeIdentifiers",
+}
+
+// Values
+pub const SCCaptureDynamicRangeHDRCanonicalDisplay : Int64 = 2
+
+pub const SCCaptureDynamicRangeHDRLocalDisplay : Int64 = 1
+
+pub const SCCaptureDynamicRangeSDR : Int64 = 0
+
+pub const SCCaptureResolutionAutomatic : Int64 = 0
+
+pub const SCCaptureResolutionBest : Int64 = 1
+
+pub const SCCaptureResolutionNominal : Int64 = 2
+
+pub const SCFrameStatusBlank : Int64 = 2
+
+pub const SCFrameStatusComplete : Int64 = 0
+
+pub const SCFrameStatusIdle : Int64 = 1
+
+pub const SCFrameStatusStarted : Int64 = 4
+
+pub const SCFrameStatusStopped : Int64 = 5
+
+pub const SCFrameStatusSuspended : Int64 = 3
+
+pub const SCPresenterOverlayAlertSettingAlways : Int64 = 2
+
+pub const SCPresenterOverlayAlertSettingNever : Int64 = 1
+
+pub const SCPresenterOverlayAlertSettingSystem : Int64 = 0
+
+pub const SCRecordingEditorModePreview : Int64 = 0
+
+pub const SCRecordingEditorModeShare : Int64 = 1
+
+pub const SCScreenshotDisplayIntentCanonical : Int64 = 0
+
+pub const SCScreenshotDisplayIntentLocal : Int64 = 1
+
+pub const SCScreenshotDynamicRangeHDR : Int64 = 1
+
+pub const SCScreenshotDynamicRangeSDR : Int64 = 0
+
+pub const SCScreenshotDynamicRangeSDRAndHDR : Int64 = 2
+
+pub const SCShareableContentStyleApplication : Int64 = 3
+
+pub const SCShareableContentStyleDisplay : Int64 = 2
+
+pub const SCShareableContentStyleNone : Int64 = 0
+
+pub const SCShareableContentStyleWindow : Int64 = 1
+
+pub const SCStreamConfigurationPresetCaptureHDRRecordingPreservedSDRHDR10 : Int64 = 4
+
+pub const SCStreamConfigurationPresetCaptureHDRScreenshotCanonicalDisplay : Int64 = 3
+
+pub const SCStreamConfigurationPresetCaptureHDRScreenshotLocalDisplay : Int64 = 2
+
+pub const SCStreamConfigurationPresetCaptureHDRStreamCanonicalDisplay : Int64 = 1
+
+pub const SCStreamConfigurationPresetCaptureHDRStreamLocalDisplay : Int64 = 0
+
+pub const SCStreamErrorAttemptToConfigState : Int64 = -3810
+
+pub const SCStreamErrorAttemptToStartStreamState : Int64 = -3807
+
+pub const SCStreamErrorAttemptToStopStreamState : Int64 = -3808
+
+pub const SCStreamErrorAttemptToUpdateFilterState : Int64 = -3809
+
+pub const SCStreamErrorFailedApplicationConnectionInterrupted : Int64 = -3805
+
+pub const SCStreamErrorFailedApplicationConnectionInvalid : Int64 = -3804
+
+pub const SCStreamErrorFailedNoMatchingApplicationContext : Int64 = -3806
+
+pub const SCStreamErrorFailedToStart : Int64 = -3802
+
+pub const SCStreamErrorFailedToStartAudioCapture : Int64 = -3818
+
+pub const SCStreamErrorFailedToStartMicrophoneCapture : Int64 = -3820
+
+pub const SCStreamErrorFailedToStopAudioCapture : Int64 = -3819
+
+pub const SCStreamErrorInsufficientStorage : Int64 = -3822
+
+pub const SCStreamErrorInternalError : Int64 = -3811
+
+pub const SCStreamErrorInvalidParameter : Int64 = -3812
+
+pub const SCStreamErrorMissingBackgroundMode : Int64 = -3824
+
+pub const SCStreamErrorMissingEntitlements : Int64 = -3803
+
+pub const SCStreamErrorNoCaptureSource : Int64 = -3815
+
+pub const SCStreamErrorNoDisplayList : Int64 = -3814
+
+pub const SCStreamErrorNoWindowList : Int64 = -3813
+
+pub const SCStreamErrorNotSupported : Int64 = -3823
+
+pub const SCStreamErrorRemovingStream : Int64 = -3816
+
+pub const SCStreamErrorSystemStoppedStream : Int64 = -3821
+
+pub const SCStreamErrorUserDeclined : Int64 = -3801
+
+pub const SCStreamErrorUserStopped : Int64 = -3817
+
+pub const SCStreamOutputTypeAudio : Int64 = 1
+
+pub const SCStreamOutputTypeMicrophone : Int64 = 2
+
+pub const SCStreamOutputTypeScreen : Int64 = 0
+
+pub const SCStreamTypeDisplay : Int64 = 1
+
+pub const SCStreamTypeWindow : Int64 = 0
+
+pub fn sc_stream_error_domain() -> String?
+
+pub fn sc_stream_frame_info_bounding_rect() -> String?
+
+pub fn sc_stream_frame_info_content_rect() -> String?
+
+pub fn sc_stream_frame_info_content_scale() -> String?
+
+pub fn sc_stream_frame_info_dirty_rects() -> String?
+
+pub fn sc_stream_frame_info_display_time() -> String?
+
+pub fn sc_stream_frame_info_presenter_overlay_content_rect() -> String?
+
+pub fn sc_stream_frame_info_scale_factor() -> String?
+
+pub fn sc_stream_frame_info_screen_rect() -> String?
+
+pub fn sc_stream_frame_info_status() -> String?
+
+pub fn sc_stream_frame_info_video_orientation() -> String?
+
+// Errors
+
+// Types and methods
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct SCCaptureDynamicRange(Int64)
+pub fn SCCaptureDynamicRange::compare(Self, Self) -> Int32
+pub fn SCCaptureDynamicRange::equal(Self, Self) -> Bool
+pub fn SCCaptureDynamicRange::from_raw(Int64) -> Self
+pub fn SCCaptureDynamicRange::hash(Self) -> Int32
+pub fn SCCaptureDynamicRange::hash_combine(Self, Hasher) -> Unit
+pub fn SCCaptureDynamicRange::hdr_canonical_display() -> Self
+pub fn SCCaptureDynamicRange::hdr_local_display() -> Self
+pub fn SCCaptureDynamicRange::not_equal(Self, Self) -> Bool
+pub fn SCCaptureDynamicRange::op_ge(Self, Self) -> Bool
+pub fn SCCaptureDynamicRange::op_gt(Self, Self) -> Bool
+pub fn SCCaptureDynamicRange::op_le(Self, Self) -> Bool
+pub fn SCCaptureDynamicRange::op_lt(Self, Self) -> Bool
+pub fn SCCaptureDynamicRange::output(Self, &Logger) -> Unit
+pub fn SCCaptureDynamicRange::sdr() -> Self
+pub fn SCCaptureDynamicRange::to_raw(Self) -> Int64
+pub fn SCCaptureDynamicRange::to_repr(Self) -> @debug.Repr
+pub fn SCCaptureDynamicRange::to_string(Self) -> String
+pub impl Show for SCCaptureDynamicRange
+pub impl @Objc2Runtime.CEnum for SCCaptureDynamicRange
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct SCCaptureResolutionType(Int64)
+pub fn SCCaptureResolutionType::automatic() -> Self
+pub fn SCCaptureResolutionType::best() -> Self
+pub fn SCCaptureResolutionType::compare(Self, Self) -> Int32
+pub fn SCCaptureResolutionType::equal(Self, Self) -> Bool
+pub fn SCCaptureResolutionType::from_raw(Int64) -> Self
+pub fn SCCaptureResolutionType::hash(Self) -> Int32
+pub fn SCCaptureResolutionType::hash_combine(Self, Hasher) -> Unit
+pub fn SCCaptureResolutionType::nominal() -> Self
+pub fn SCCaptureResolutionType::not_equal(Self, Self) -> Bool
+pub fn SCCaptureResolutionType::op_ge(Self, Self) -> Bool
+pub fn SCCaptureResolutionType::op_gt(Self, Self) -> Bool
+pub fn SCCaptureResolutionType::op_le(Self, Self) -> Bool
+pub fn SCCaptureResolutionType::op_lt(Self, Self) -> Bool
+pub fn SCCaptureResolutionType::output(Self, &Logger) -> Unit
+pub fn SCCaptureResolutionType::to_raw(Self) -> Int64
+pub fn SCCaptureResolutionType::to_repr(Self) -> @debug.Repr
+pub fn SCCaptureResolutionType::to_string(Self) -> String
+pub impl Show for SCCaptureResolutionType
+pub impl @Objc2Runtime.CEnum for SCCaptureResolutionType
+
+pub struct SCClipBufferingOutput(@Objc2Runtime.Object)
+pub fn SCClipBufferingOutput::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCClipBufferingOutput::access_instance_variables_directly_available() -> Bool
+pub fn SCClipBufferingOutput::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SCClipBufferingOutput::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn SCClipBufferingOutput::alloc_available() -> Bool
+pub fn SCClipBufferingOutput::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SCClipBufferingOutput::as_object(Self) -> @Objc2Runtime.Object
+pub fn SCClipBufferingOutput::as_scclipbufferingoutput(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SCClipBufferingOutput::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCClipBufferingOutput::automatically_notifies_observers_for_key_available() -> Bool
+pub fn SCClipBufferingOutput::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCClipBufferingOutput::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn SCClipBufferingOutput::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCClipBufferingOutput::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] SCClipBufferingOutput::cast(S) -> Self?
+pub fn SCClipBufferingOutput::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SCClipBufferingOutput::class_available() -> Bool
+pub fn SCClipBufferingOutput::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn SCClipBufferingOutput::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn SCClipBufferingOutput::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SCClipBufferingOutput::class_for_keyed_unarchiver_available() -> Bool
+pub fn SCClipBufferingOutput::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCClipBufferingOutput::conforms_to_protocol_available() -> Bool
+pub fn SCClipBufferingOutput::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn SCClipBufferingOutput::debug_description_available() -> Bool
+pub fn SCClipBufferingOutput::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn SCClipBufferingOutput::description_available() -> Bool
+pub fn SCClipBufferingOutput::equal(Self, Self) -> Bool
+pub fn SCClipBufferingOutput::export_clip_to_url(Self, @Foundation.NSURL, duration~ : Double, completion_handler~ : (@Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn SCClipBufferingOutput::export_clip_to_url_async(Self, @Foundation.NSURL, duration~ : Double) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCClipBufferingOutput::export_clip_to_url_async_available() -> Bool
+pub fn SCClipBufferingOutput::export_clip_to_url_raw(Self, @Foundation.NSURL, duration~ : Double, completion_handler~ : @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCClipBufferingOutput::export_clip_to_url_raw_available() -> Bool
+pub fn SCClipBufferingOutput::from_object(@Objc2Runtime.Object) -> Self
+pub fn SCClipBufferingOutput::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn SCClipBufferingOutput::hash_available() -> Bool
+pub fn SCClipBufferingOutput::hash_combine(Self, Hasher) -> Unit
+pub fn SCClipBufferingOutput::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn SCClipBufferingOutput::init_available() -> Bool
+pub fn SCClipBufferingOutput::init_with_delegate(Self, SCClipBufferingOutputDelegate?) -> Self raise @Objc2Runtime.CocoaError
+pub fn SCClipBufferingOutput::init_with_delegate_available() -> Bool
+pub fn SCClipBufferingOutput::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCClipBufferingOutput::initialize_available() -> Bool
+pub fn SCClipBufferingOutput::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn SCClipBufferingOutput::instance_method_signature_for_selector_available() -> Bool
+pub fn SCClipBufferingOutput::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCClipBufferingOutput::instances_respond_to_selector_available() -> Bool
+pub fn SCClipBufferingOutput::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCClipBufferingOutput::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] SCClipBufferingOutput::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn SCClipBufferingOutput::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn SCClipBufferingOutput::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCClipBufferingOutput::load_available() -> Bool
+pub fn SCClipBufferingOutput::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn SCClipBufferingOutput::new_available() -> Bool
+pub fn SCClipBufferingOutput::not_equal(Self, Self) -> Bool
+pub fn SCClipBufferingOutput::output(Self, &Logger) -> Unit
+pub fn SCClipBufferingOutput::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCClipBufferingOutput::resolve_class_method_available() -> Bool
+pub fn SCClipBufferingOutput::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCClipBufferingOutput::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] SCClipBufferingOutput::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCClipBufferingOutput::set_keys_available() -> Bool
+pub fn SCClipBufferingOutput::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCClipBufferingOutput::set_version_available() -> Bool
+pub fn SCClipBufferingOutput::static_class() -> @Objc2Runtime.Class?
+pub fn SCClipBufferingOutput::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SCClipBufferingOutput::superclass_available() -> Bool
+pub fn SCClipBufferingOutput::tap(Self, (Self) -> Unit) -> Self
+pub fn SCClipBufferingOutput::to_string(Self) -> String
+pub fn SCClipBufferingOutput::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCClipBufferingOutput::use_stored_accessor_available() -> Bool
+pub fn SCClipBufferingOutput::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn SCClipBufferingOutput::version_available() -> Bool
+pub impl Eq for SCClipBufferingOutput
+pub impl Hash for SCClipBufferingOutput
+pub impl Show for SCClipBufferingOutput
+pub impl @Foundation.IsNSObject for SCClipBufferingOutput
+pub impl @Objc2Runtime.ObjCObject for SCClipBufferingOutput
+pub impl IsSCClipBufferingOutput for SCClipBufferingOutput
+
+pub struct SCClipBufferingOutputDelegate(@Objc2Runtime.Object)
+pub fn SCClipBufferingOutputDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SCClipBufferingOutputDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn SCClipBufferingOutputDelegate::as_scclipbufferingoutputdelegate(Self) -> Self
+pub fn[S : @Objc2Runtime.ObjCObject] SCClipBufferingOutputDelegate::cast(S) -> Self?
+pub fn SCClipBufferingOutputDelegate::clip_buffering_output(Self, SCClipBufferingOutput, did_fail_with_error~ : @Foundation.NSError) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCClipBufferingOutputDelegate::clip_buffering_output_available() -> Bool
+pub fn SCClipBufferingOutputDelegate::clip_buffering_output_did_start_buffering(Self, SCClipBufferingOutput) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCClipBufferingOutputDelegate::clip_buffering_output_did_start_buffering_available() -> Bool
+pub fn SCClipBufferingOutputDelegate::clip_buffering_output_did_stop_buffering(Self, SCClipBufferingOutput) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCClipBufferingOutputDelegate::clip_buffering_output_did_stop_buffering_available() -> Bool
+pub fn SCClipBufferingOutputDelegate::equal(Self, Self) -> Bool
+pub fn SCClipBufferingOutputDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn SCClipBufferingOutputDelegate::hash(Self) -> Int32
+pub fn SCClipBufferingOutputDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn SCClipBufferingOutputDelegate::not_equal(Self, Self) -> Bool
+pub fn SCClipBufferingOutputDelegate::on_clip_buffering_output_did_start_buffering(@Objc2Runtime.ClassDecl, (Self, SCClipBufferingOutput) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn SCClipBufferingOutputDelegate::on_clip_buffering_output_did_stop_buffering(@Objc2Runtime.ClassDecl, (Self, SCClipBufferingOutput) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn SCClipBufferingOutputDelegate::on_did_fail_with_error(@Objc2Runtime.ClassDecl, (Self, SCClipBufferingOutput, @Foundation.NSError) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn SCClipBufferingOutputDelegate::output(Self, &Logger) -> Unit
+pub fn SCClipBufferingOutputDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn SCClipBufferingOutputDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn SCClipBufferingOutputDelegate::to_string(Self) -> String
+pub impl Eq for SCClipBufferingOutputDelegate
+pub impl Hash for SCClipBufferingOutputDelegate
+pub impl Show for SCClipBufferingOutputDelegate
+pub impl @Objc2Runtime.ObjCObject for SCClipBufferingOutputDelegate
+pub impl IsSCClipBufferingOutputDelegate for SCClipBufferingOutputDelegate
+
+pub struct SCContentFilter(@Objc2Runtime.Object)
+pub fn SCContentFilter::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCContentFilter::access_instance_variables_directly_available() -> Bool
+pub fn SCContentFilter::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SCContentFilter::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn SCContentFilter::alloc_available() -> Bool
+pub fn SCContentFilter::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SCContentFilter::as_object(Self) -> @Objc2Runtime.Object
+pub fn SCContentFilter::as_sccontentfilter(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SCContentFilter::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCContentFilter::automatically_notifies_observers_for_key_available() -> Bool
+pub fn SCContentFilter::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCContentFilter::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn SCContentFilter::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCContentFilter::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] SCContentFilter::cast(S) -> Self?
+pub fn SCContentFilter::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SCContentFilter::class_available() -> Bool
+pub fn SCContentFilter::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn SCContentFilter::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn SCContentFilter::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SCContentFilter::class_for_keyed_unarchiver_available() -> Bool
+pub fn SCContentFilter::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCContentFilter::conforms_to_protocol_available() -> Bool
+pub fn SCContentFilter::content_rect(Self) -> @CoreFoundation.CGRect raise @Objc2Runtime.CocoaError
+pub fn SCContentFilter::content_rect_available() -> Bool
+pub fn SCContentFilter::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn SCContentFilter::debug_description_available() -> Bool
+pub fn SCContentFilter::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn SCContentFilter::description_available() -> Bool
+pub fn SCContentFilter::equal(Self, Self) -> Bool
+pub fn SCContentFilter::from_object(@Objc2Runtime.Object) -> Self
+pub fn SCContentFilter::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn SCContentFilter::hash_available() -> Bool
+pub fn SCContentFilter::hash_combine(Self, Hasher) -> Unit
+pub fn SCContentFilter::include_menu_bar(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCContentFilter::include_menu_bar_available() -> Bool
+pub fn SCContentFilter::included_applications(Self) -> @Foundation.NSArrayOf[SCRunningApplication] raise @Objc2Runtime.CocoaError
+pub fn SCContentFilter::included_applications_available() -> Bool
+pub fn SCContentFilter::included_displays(Self) -> @Foundation.NSArrayOf[SCDisplay] raise @Objc2Runtime.CocoaError
+pub fn SCContentFilter::included_displays_available() -> Bool
+pub fn SCContentFilter::included_windows(Self) -> @Foundation.NSArrayOf[SCWindow] raise @Objc2Runtime.CocoaError
+pub fn SCContentFilter::included_windows_available() -> Bool
+pub fn SCContentFilter::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn SCContentFilter::init_available() -> Bool
+pub fn SCContentFilter::init_with_desktop_independent_window(Self, SCWindow) -> Self raise @Objc2Runtime.CocoaError
+pub fn SCContentFilter::init_with_desktop_independent_window_available() -> Bool
+pub fn SCContentFilter::init_with_display_excluding_applications(Self, SCDisplay, @Foundation.NSArrayOf[SCRunningApplication], excepting_windows~ : @Foundation.NSArrayOf[SCWindow]) -> Self raise @Objc2Runtime.CocoaError
+pub fn SCContentFilter::init_with_display_excluding_applications_available() -> Bool
+pub fn SCContentFilter::init_with_display_excluding_windows(Self, SCDisplay, @Foundation.NSArrayOf[SCWindow]) -> Self raise @Objc2Runtime.CocoaError
+pub fn SCContentFilter::init_with_display_excluding_windows_available() -> Bool
+pub fn SCContentFilter::init_with_display_including_applications(Self, SCDisplay, @Foundation.NSArrayOf[SCRunningApplication], excepting_windows~ : @Foundation.NSArrayOf[SCWindow]) -> Self raise @Objc2Runtime.CocoaError
+pub fn SCContentFilter::init_with_display_including_applications_available() -> Bool
+pub fn SCContentFilter::init_with_display_including_windows(Self, SCDisplay, @Foundation.NSArrayOf[SCWindow]) -> Self raise @Objc2Runtime.CocoaError
+pub fn SCContentFilter::init_with_display_including_windows_available() -> Bool
+pub fn SCContentFilter::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCContentFilter::initialize_available() -> Bool
+pub fn SCContentFilter::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn SCContentFilter::instance_method_signature_for_selector_available() -> Bool
+pub fn SCContentFilter::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCContentFilter::instances_respond_to_selector_available() -> Bool
+pub fn SCContentFilter::is_microphone_enabled(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCContentFilter::is_microphone_enabled_available() -> Bool
+pub fn SCContentFilter::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCContentFilter::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] SCContentFilter::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn SCContentFilter::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn SCContentFilter::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCContentFilter::load_available() -> Bool
+pub fn SCContentFilter::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn SCContentFilter::new_available() -> Bool
+pub fn SCContentFilter::not_equal(Self, Self) -> Bool
+pub fn SCContentFilter::output(Self, &Logger) -> Unit
+pub fn SCContentFilter::point_pixel_scale(Self) -> Double raise @Objc2Runtime.CocoaError
+pub fn SCContentFilter::point_pixel_scale_available() -> Bool
+pub fn SCContentFilter::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCContentFilter::resolve_class_method_available() -> Bool
+pub fn SCContentFilter::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCContentFilter::resolve_instance_method_available() -> Bool
+pub fn SCContentFilter::set_include_menu_bar(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCContentFilter::set_include_menu_bar_available() -> Bool
+pub fn[S : @Foundation.ToNSString] SCContentFilter::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCContentFilter::set_keys_available() -> Bool
+pub fn SCContentFilter::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCContentFilter::set_version_available() -> Bool
+pub fn SCContentFilter::static_class() -> @Objc2Runtime.Class?
+pub fn SCContentFilter::stream_type(Self) -> SCStreamType raise @Objc2Runtime.CocoaError
+pub fn SCContentFilter::stream_type_available() -> Bool
+pub fn SCContentFilter::style(Self) -> SCShareableContentStyle raise @Objc2Runtime.CocoaError
+pub fn SCContentFilter::style_available() -> Bool
+pub fn SCContentFilter::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SCContentFilter::superclass_available() -> Bool
+pub fn SCContentFilter::tap(Self, (Self) -> Unit) -> Self
+pub fn SCContentFilter::to_string(Self) -> String
+pub fn SCContentFilter::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCContentFilter::use_stored_accessor_available() -> Bool
+pub fn SCContentFilter::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn SCContentFilter::version_available() -> Bool
+pub impl Eq for SCContentFilter
+pub impl Hash for SCContentFilter
+pub impl Show for SCContentFilter
+pub impl @Foundation.IsNSObject for SCContentFilter
+pub impl @Objc2Runtime.ObjCObject for SCContentFilter
+pub impl IsSCContentFilter for SCContentFilter
+
+pub struct SCContentSharingPicker(@Objc2Runtime.Object)
+pub fn SCContentSharingPicker::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCContentSharingPicker::access_instance_variables_directly_available() -> Bool
+pub fn SCContentSharingPicker::add_observer(Self, SCContentSharingPickerObserver) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCContentSharingPicker::add_observer_available() -> Bool
+pub fn SCContentSharingPicker::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SCContentSharingPicker::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn SCContentSharingPicker::alloc_available() -> Bool
+pub fn SCContentSharingPicker::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SCContentSharingPicker::as_object(Self) -> @Objc2Runtime.Object
+pub fn SCContentSharingPicker::as_sccontentsharingpicker(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SCContentSharingPicker::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCContentSharingPicker::automatically_notifies_observers_for_key_available() -> Bool
+pub fn SCContentSharingPicker::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCContentSharingPicker::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn SCContentSharingPicker::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCContentSharingPicker::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] SCContentSharingPicker::cast(S) -> Self?
+pub fn SCContentSharingPicker::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SCContentSharingPicker::class_available() -> Bool
+pub fn SCContentSharingPicker::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn SCContentSharingPicker::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn SCContentSharingPicker::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SCContentSharingPicker::class_for_keyed_unarchiver_available() -> Bool
+pub fn SCContentSharingPicker::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCContentSharingPicker::conforms_to_protocol_available() -> Bool
+pub fn SCContentSharingPicker::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn SCContentSharingPicker::debug_description_available() -> Bool
+pub fn SCContentSharingPicker::default_configuration(Self) -> SCContentSharingPickerConfiguration raise @Objc2Runtime.CocoaError
+pub fn SCContentSharingPicker::default_configuration_available() -> Bool
+pub fn SCContentSharingPicker::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn SCContentSharingPicker::description_available() -> Bool
+pub fn SCContentSharingPicker::equal(Self, Self) -> Bool
+pub fn SCContentSharingPicker::from_object(@Objc2Runtime.Object) -> Self
+pub fn SCContentSharingPicker::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn SCContentSharingPicker::hash_available() -> Bool
+pub fn SCContentSharingPicker::hash_combine(Self, Hasher) -> Unit
+pub fn SCContentSharingPicker::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCContentSharingPicker::initialize_available() -> Bool
+pub fn SCContentSharingPicker::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn SCContentSharingPicker::instance_method_signature_for_selector_available() -> Bool
+pub fn SCContentSharingPicker::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCContentSharingPicker::instances_respond_to_selector_available() -> Bool
+pub fn SCContentSharingPicker::is_active(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCContentSharingPicker::is_active_available() -> Bool
+pub fn SCContentSharingPicker::is_available(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCContentSharingPicker::is_available_available() -> Bool
+pub fn SCContentSharingPicker::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCContentSharingPicker::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] SCContentSharingPicker::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn SCContentSharingPicker::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn SCContentSharingPicker::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCContentSharingPicker::load_available() -> Bool
+pub fn SCContentSharingPicker::maximum_stream_count(Self) -> @Foundation.NSNumber? raise @Objc2Runtime.CocoaError
+pub fn SCContentSharingPicker::maximum_stream_count_available() -> Bool
+pub fn SCContentSharingPicker::not_equal(Self, Self) -> Bool
+pub fn SCContentSharingPicker::output(Self, &Logger) -> Unit
+pub fn SCContentSharingPicker::present(Self) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCContentSharingPicker::present_available() -> Bool
+pub fn SCContentSharingPicker::present_picker_for_stream(Self, SCStream) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCContentSharingPicker::present_picker_for_stream_available() -> Bool
+pub fn SCContentSharingPicker::present_picker_for_stream_using_content_style(Self, SCStream, SCShareableContentStyle) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCContentSharingPicker::present_picker_for_stream_using_content_style_available() -> Bool
+pub fn SCContentSharingPicker::present_picker_using_content_style(Self, SCShareableContentStyle) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCContentSharingPicker::present_picker_using_content_style_available() -> Bool
+pub fn SCContentSharingPicker::remove_observer(Self, SCContentSharingPickerObserver) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCContentSharingPicker::remove_observer_available() -> Bool
+pub fn SCContentSharingPicker::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCContentSharingPicker::resolve_class_method_available() -> Bool
+pub fn SCContentSharingPicker::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCContentSharingPicker::resolve_instance_method_available() -> Bool
+pub fn SCContentSharingPicker::set_active(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCContentSharingPicker::set_active_available() -> Bool
+pub fn SCContentSharingPicker::set_configuration(Self, SCContentSharingPickerConfiguration?, for_stream~ : SCStream) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCContentSharingPicker::set_configuration_available() -> Bool
+pub fn SCContentSharingPicker::set_default_configuration(Self, SCContentSharingPickerConfiguration) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCContentSharingPicker::set_default_configuration_available() -> Bool
+pub fn[S : @Foundation.ToNSString] SCContentSharingPicker::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCContentSharingPicker::set_keys_available() -> Bool
+pub fn SCContentSharingPicker::set_maximum_stream_count(Self, @Foundation.NSNumber?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCContentSharingPicker::set_maximum_stream_count_available() -> Bool
+pub fn SCContentSharingPicker::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCContentSharingPicker::set_version_available() -> Bool
+pub fn SCContentSharingPicker::shared_picker() -> Self raise @Objc2Runtime.CocoaError
+pub fn SCContentSharingPicker::shared_picker_available() -> Bool
+pub fn SCContentSharingPicker::static_class() -> @Objc2Runtime.Class?
+pub fn SCContentSharingPicker::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SCContentSharingPicker::superclass_available() -> Bool
+pub fn SCContentSharingPicker::tap(Self, (Self) -> Unit) -> Self
+pub fn SCContentSharingPicker::to_string(Self) -> String
+pub fn SCContentSharingPicker::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCContentSharingPicker::use_stored_accessor_available() -> Bool
+pub fn SCContentSharingPicker::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn SCContentSharingPicker::version_available() -> Bool
+pub impl Eq for SCContentSharingPicker
+pub impl Hash for SCContentSharingPicker
+pub impl Show for SCContentSharingPicker
+pub impl @Foundation.IsNSObject for SCContentSharingPicker
+pub impl @Objc2Runtime.ObjCObject for SCContentSharingPicker
+pub impl IsSCContentSharingPicker for SCContentSharingPicker
+
+pub struct SCContentSharingPickerConfiguration(@Objc2Runtime.Object)
+pub fn SCContentSharingPickerConfiguration::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCContentSharingPickerConfiguration::access_instance_variables_directly_available() -> Bool
+pub fn SCContentSharingPickerConfiguration::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SCContentSharingPickerConfiguration::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn SCContentSharingPickerConfiguration::alloc_available() -> Bool
+pub fn SCContentSharingPickerConfiguration::allowed_picker_modes(Self) -> @Objc2Runtime.Bitflags[SCContentSharingPickerMode] raise @Objc2Runtime.CocoaError
+pub fn SCContentSharingPickerConfiguration::allowed_picker_modes_available() -> Bool
+pub fn SCContentSharingPickerConfiguration::allows_changing_selected_content(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCContentSharingPickerConfiguration::allows_changing_selected_content_available() -> Bool
+pub fn SCContentSharingPickerConfiguration::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SCContentSharingPickerConfiguration::as_object(Self) -> @Objc2Runtime.Object
+pub fn SCContentSharingPickerConfiguration::as_sccontentsharingpickerconfiguration(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SCContentSharingPickerConfiguration::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCContentSharingPickerConfiguration::automatically_notifies_observers_for_key_available() -> Bool
+pub fn SCContentSharingPickerConfiguration::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCContentSharingPickerConfiguration::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn SCContentSharingPickerConfiguration::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCContentSharingPickerConfiguration::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] SCContentSharingPickerConfiguration::cast(S) -> Self?
+pub fn SCContentSharingPickerConfiguration::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SCContentSharingPickerConfiguration::class_available() -> Bool
+pub fn SCContentSharingPickerConfiguration::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn SCContentSharingPickerConfiguration::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn SCContentSharingPickerConfiguration::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SCContentSharingPickerConfiguration::class_for_keyed_unarchiver_available() -> Bool
+pub fn SCContentSharingPickerConfiguration::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCContentSharingPickerConfiguration::conforms_to_protocol_available() -> Bool
+pub fn SCContentSharingPickerConfiguration::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn SCContentSharingPickerConfiguration::debug_description_available() -> Bool
+pub fn SCContentSharingPickerConfiguration::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn SCContentSharingPickerConfiguration::description_available() -> Bool
+pub fn SCContentSharingPickerConfiguration::equal(Self, Self) -> Bool
+pub fn SCContentSharingPickerConfiguration::excluded_bundle_ids(Self) -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn SCContentSharingPickerConfiguration::excluded_bundle_ids_available() -> Bool
+pub fn SCContentSharingPickerConfiguration::excluded_window_ids(Self) -> @Foundation.NSArrayOf[@Foundation.NSNumber] raise @Objc2Runtime.CocoaError
+pub fn SCContentSharingPickerConfiguration::excluded_window_ids_available() -> Bool
+pub fn SCContentSharingPickerConfiguration::from_object(@Objc2Runtime.Object) -> Self
+pub fn SCContentSharingPickerConfiguration::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn SCContentSharingPickerConfiguration::hash_available() -> Bool
+pub fn SCContentSharingPickerConfiguration::hash_combine(Self, Hasher) -> Unit
+pub fn SCContentSharingPickerConfiguration::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn SCContentSharingPickerConfiguration::init_available() -> Bool
+pub fn SCContentSharingPickerConfiguration::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCContentSharingPickerConfiguration::initialize_available() -> Bool
+pub fn SCContentSharingPickerConfiguration::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn SCContentSharingPickerConfiguration::instance_method_signature_for_selector_available() -> Bool
+pub fn SCContentSharingPickerConfiguration::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCContentSharingPickerConfiguration::instances_respond_to_selector_available() -> Bool
+pub fn SCContentSharingPickerConfiguration::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCContentSharingPickerConfiguration::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] SCContentSharingPickerConfiguration::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn SCContentSharingPickerConfiguration::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn SCContentSharingPickerConfiguration::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCContentSharingPickerConfiguration::load_available() -> Bool
+pub fn SCContentSharingPickerConfiguration::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn SCContentSharingPickerConfiguration::new_available() -> Bool
+pub fn SCContentSharingPickerConfiguration::not_equal(Self, Self) -> Bool
+pub fn SCContentSharingPickerConfiguration::output(Self, &Logger) -> Unit
+pub fn SCContentSharingPickerConfiguration::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCContentSharingPickerConfiguration::resolve_class_method_available() -> Bool
+pub fn SCContentSharingPickerConfiguration::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCContentSharingPickerConfiguration::resolve_instance_method_available() -> Bool
+pub fn SCContentSharingPickerConfiguration::set_allowed_picker_modes(Self, @Objc2Runtime.Bitflags[SCContentSharingPickerMode]) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCContentSharingPickerConfiguration::set_allowed_picker_modes_available() -> Bool
+pub fn SCContentSharingPickerConfiguration::set_allows_changing_selected_content(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCContentSharingPickerConfiguration::set_allows_changing_selected_content_available() -> Bool
+pub fn SCContentSharingPickerConfiguration::set_excluded_bundle_ids(Self, @Foundation.NSArrayOf[@Foundation.NSString]) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCContentSharingPickerConfiguration::set_excluded_bundle_ids_available() -> Bool
+pub fn SCContentSharingPickerConfiguration::set_excluded_window_ids(Self, @Foundation.NSArrayOf[@Foundation.NSNumber]) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCContentSharingPickerConfiguration::set_excluded_window_ids_available() -> Bool
+pub fn[S : @Foundation.ToNSString] SCContentSharingPickerConfiguration::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCContentSharingPickerConfiguration::set_keys_available() -> Bool
+pub fn SCContentSharingPickerConfiguration::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCContentSharingPickerConfiguration::set_version_available() -> Bool
+pub fn SCContentSharingPickerConfiguration::static_class() -> @Objc2Runtime.Class?
+pub fn SCContentSharingPickerConfiguration::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SCContentSharingPickerConfiguration::superclass_available() -> Bool
+pub fn SCContentSharingPickerConfiguration::tap(Self, (Self) -> Unit) -> Self
+pub fn SCContentSharingPickerConfiguration::to_string(Self) -> String
+pub fn SCContentSharingPickerConfiguration::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCContentSharingPickerConfiguration::use_stored_accessor_available() -> Bool
+pub fn SCContentSharingPickerConfiguration::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn SCContentSharingPickerConfiguration::version_available() -> Bool
+pub impl Eq for SCContentSharingPickerConfiguration
+pub impl Hash for SCContentSharingPickerConfiguration
+pub impl Show for SCContentSharingPickerConfiguration
+pub impl @Foundation.IsNSObject for SCContentSharingPickerConfiguration
+pub impl @Objc2Runtime.ObjCObject for SCContentSharingPickerConfiguration
+pub impl IsSCContentSharingPickerConfiguration for SCContentSharingPickerConfiguration
+
+pub enum SCContentSharingPickerMode {
+}
+pub fn SCContentSharingPickerMode::multiple_applications() -> @Objc2Runtime.Bitflags[Self]
+pub fn SCContentSharingPickerMode::multiple_windows() -> @Objc2Runtime.Bitflags[Self]
+pub fn SCContentSharingPickerMode::single_application() -> @Objc2Runtime.Bitflags[Self]
+pub fn SCContentSharingPickerMode::single_display() -> @Objc2Runtime.Bitflags[Self]
+pub fn SCContentSharingPickerMode::single_window() -> @Objc2Runtime.Bitflags[Self]
+
+pub struct SCContentSharingPickerObserver(@Objc2Runtime.Object)
+pub fn SCContentSharingPickerObserver::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SCContentSharingPickerObserver::as_object(Self) -> @Objc2Runtime.Object
+pub fn SCContentSharingPickerObserver::as_sccontentsharingpickerobserver(Self) -> Self
+pub fn[S : @Objc2Runtime.ObjCObject] SCContentSharingPickerObserver::cast(S) -> Self?
+pub fn SCContentSharingPickerObserver::content_sharing_picker(Self, SCContentSharingPicker, did_cancel_for_stream? : SCStream) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCContentSharingPickerObserver::content_sharing_picker_available() -> Bool
+pub fn SCContentSharingPickerObserver::content_sharing_picker_did_update_with_filter(Self, SCContentSharingPicker, SCContentFilter, for_stream? : SCStream) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCContentSharingPickerObserver::content_sharing_picker_did_update_with_filter_available() -> Bool
+pub fn SCContentSharingPickerObserver::content_sharing_picker_start_did_fail_with_error(Self, @Foundation.NSError) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCContentSharingPickerObserver::content_sharing_picker_start_did_fail_with_error_available() -> Bool
+pub fn SCContentSharingPickerObserver::equal(Self, Self) -> Bool
+pub fn SCContentSharingPickerObserver::from_object(@Objc2Runtime.Object) -> Self
+pub fn SCContentSharingPickerObserver::hash(Self) -> Int32
+pub fn SCContentSharingPickerObserver::hash_combine(Self, Hasher) -> Unit
+pub fn SCContentSharingPickerObserver::not_equal(Self, Self) -> Bool
+pub fn SCContentSharingPickerObserver::on_content_sharing_picker_start_did_fail_with_error(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSError) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn SCContentSharingPickerObserver::on_did_cancel_for_stream(@Objc2Runtime.ClassDecl, (Self, SCContentSharingPicker, SCStream?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn SCContentSharingPickerObserver::on_did_update_with_filter(@Objc2Runtime.ClassDecl, (Self, SCContentSharingPicker, SCContentFilter, SCStream?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn SCContentSharingPickerObserver::output(Self, &Logger) -> Unit
+pub fn SCContentSharingPickerObserver::static_class() -> @Objc2Runtime.Class?
+pub fn SCContentSharingPickerObserver::tap(Self, (Self) -> Unit) -> Self
+pub fn SCContentSharingPickerObserver::to_string(Self) -> String
+pub impl Eq for SCContentSharingPickerObserver
+pub impl Hash for SCContentSharingPickerObserver
+pub impl Show for SCContentSharingPickerObserver
+pub impl @Objc2Runtime.ObjCObject for SCContentSharingPickerObserver
+pub impl IsSCContentSharingPickerObserver for SCContentSharingPickerObserver
+
+pub struct SCDisplay(@Objc2Runtime.Object)
+pub fn SCDisplay::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCDisplay::access_instance_variables_directly_available() -> Bool
+pub fn SCDisplay::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SCDisplay::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn SCDisplay::alloc_available() -> Bool
+pub fn SCDisplay::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SCDisplay::as_object(Self) -> @Objc2Runtime.Object
+pub fn SCDisplay::as_scdisplay(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SCDisplay::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCDisplay::automatically_notifies_observers_for_key_available() -> Bool
+pub fn SCDisplay::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCDisplay::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn SCDisplay::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCDisplay::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] SCDisplay::cast(S) -> Self?
+pub fn SCDisplay::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SCDisplay::class_available() -> Bool
+pub fn SCDisplay::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn SCDisplay::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn SCDisplay::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SCDisplay::class_for_keyed_unarchiver_available() -> Bool
+pub fn SCDisplay::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCDisplay::conforms_to_protocol_available() -> Bool
+pub fn SCDisplay::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn SCDisplay::debug_description_available() -> Bool
+pub fn SCDisplay::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn SCDisplay::description_available() -> Bool
+pub fn SCDisplay::display_id(Self) -> UInt32 raise @Objc2Runtime.CocoaError
+pub fn SCDisplay::display_id_available() -> Bool
+pub fn SCDisplay::equal(Self, Self) -> Bool
+pub fn SCDisplay::frame(Self) -> @CoreFoundation.CGRect raise @Objc2Runtime.CocoaError
+pub fn SCDisplay::frame_available() -> Bool
+pub fn SCDisplay::from_object(@Objc2Runtime.Object) -> Self
+pub fn SCDisplay::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn SCDisplay::hash_available() -> Bool
+pub fn SCDisplay::hash_combine(Self, Hasher) -> Unit
+pub fn SCDisplay::height(Self) -> Int64 raise @Objc2Runtime.CocoaError
+pub fn SCDisplay::height_available() -> Bool
+pub fn SCDisplay::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCDisplay::initialize_available() -> Bool
+pub fn SCDisplay::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn SCDisplay::instance_method_signature_for_selector_available() -> Bool
+pub fn SCDisplay::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCDisplay::instances_respond_to_selector_available() -> Bool
+pub fn SCDisplay::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCDisplay::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] SCDisplay::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn SCDisplay::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn SCDisplay::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCDisplay::load_available() -> Bool
+pub fn SCDisplay::not_equal(Self, Self) -> Bool
+pub fn SCDisplay::output(Self, &Logger) -> Unit
+pub fn SCDisplay::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCDisplay::resolve_class_method_available() -> Bool
+pub fn SCDisplay::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCDisplay::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] SCDisplay::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCDisplay::set_keys_available() -> Bool
+pub fn SCDisplay::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCDisplay::set_version_available() -> Bool
+pub fn SCDisplay::static_class() -> @Objc2Runtime.Class?
+pub fn SCDisplay::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SCDisplay::superclass_available() -> Bool
+pub fn SCDisplay::tap(Self, (Self) -> Unit) -> Self
+pub fn SCDisplay::to_string(Self) -> String
+pub fn SCDisplay::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCDisplay::use_stored_accessor_available() -> Bool
+pub fn SCDisplay::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn SCDisplay::version_available() -> Bool
+pub fn SCDisplay::width(Self) -> Int64 raise @Objc2Runtime.CocoaError
+pub fn SCDisplay::width_available() -> Bool
+pub impl Eq for SCDisplay
+pub impl Hash for SCDisplay
+pub impl Show for SCDisplay
+pub impl @Foundation.IsNSObject for SCDisplay
+pub impl @Objc2Runtime.ObjCObject for SCDisplay
+pub impl IsSCDisplay for SCDisplay
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct SCFrameStatus(Int64)
+pub fn SCFrameStatus::blank() -> Self
+pub fn SCFrameStatus::compare(Self, Self) -> Int32
+pub fn SCFrameStatus::complete() -> Self
+pub fn SCFrameStatus::equal(Self, Self) -> Bool
+pub fn SCFrameStatus::from_raw(Int64) -> Self
+pub fn SCFrameStatus::hash(Self) -> Int32
+pub fn SCFrameStatus::hash_combine(Self, Hasher) -> Unit
+pub fn SCFrameStatus::idle() -> Self
+pub fn SCFrameStatus::not_equal(Self, Self) -> Bool
+pub fn SCFrameStatus::op_ge(Self, Self) -> Bool
+pub fn SCFrameStatus::op_gt(Self, Self) -> Bool
+pub fn SCFrameStatus::op_le(Self, Self) -> Bool
+pub fn SCFrameStatus::op_lt(Self, Self) -> Bool
+pub fn SCFrameStatus::output(Self, &Logger) -> Unit
+pub fn SCFrameStatus::started() -> Self
+pub fn SCFrameStatus::stopped() -> Self
+pub fn SCFrameStatus::suspended() -> Self
+pub fn SCFrameStatus::to_raw(Self) -> Int64
+pub fn SCFrameStatus::to_repr(Self) -> @debug.Repr
+pub fn SCFrameStatus::to_string(Self) -> String
+pub impl Show for SCFrameStatus
+pub impl @Objc2Runtime.CEnum for SCFrameStatus
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct SCPresenterOverlayAlertSetting(Int64)
+pub fn SCPresenterOverlayAlertSetting::always() -> Self
+pub fn SCPresenterOverlayAlertSetting::compare(Self, Self) -> Int32
+pub fn SCPresenterOverlayAlertSetting::equal(Self, Self) -> Bool
+pub fn SCPresenterOverlayAlertSetting::from_raw(Int64) -> Self
+pub fn SCPresenterOverlayAlertSetting::hash(Self) -> Int32
+pub fn SCPresenterOverlayAlertSetting::hash_combine(Self, Hasher) -> Unit
+pub fn SCPresenterOverlayAlertSetting::never() -> Self
+pub fn SCPresenterOverlayAlertSetting::not_equal(Self, Self) -> Bool
+pub fn SCPresenterOverlayAlertSetting::op_ge(Self, Self) -> Bool
+pub fn SCPresenterOverlayAlertSetting::op_gt(Self, Self) -> Bool
+pub fn SCPresenterOverlayAlertSetting::op_le(Self, Self) -> Bool
+pub fn SCPresenterOverlayAlertSetting::op_lt(Self, Self) -> Bool
+pub fn SCPresenterOverlayAlertSetting::output(Self, &Logger) -> Unit
+pub fn SCPresenterOverlayAlertSetting::system() -> Self
+pub fn SCPresenterOverlayAlertSetting::to_raw(Self) -> Int64
+pub fn SCPresenterOverlayAlertSetting::to_repr(Self) -> @debug.Repr
+pub fn SCPresenterOverlayAlertSetting::to_string(Self) -> String
+pub impl Show for SCPresenterOverlayAlertSetting
+pub impl @Objc2Runtime.CEnum for SCPresenterOverlayAlertSetting
+
+pub struct SCRecordingEditor(@Objc2Runtime.Object)
+pub fn SCRecordingEditor::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCRecordingEditor::access_instance_variables_directly_available() -> Bool
+pub fn SCRecordingEditor::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SCRecordingEditor::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn SCRecordingEditor::alloc_available() -> Bool
+pub fn SCRecordingEditor::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SCRecordingEditor::as_object(Self) -> @Objc2Runtime.Object
+pub fn SCRecordingEditor::as_screcordingeditor(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SCRecordingEditor::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCRecordingEditor::automatically_notifies_observers_for_key_available() -> Bool
+pub fn SCRecordingEditor::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCRecordingEditor::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn SCRecordingEditor::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCRecordingEditor::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] SCRecordingEditor::cast(S) -> Self?
+pub fn SCRecordingEditor::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SCRecordingEditor::class_available() -> Bool
+pub fn SCRecordingEditor::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn SCRecordingEditor::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn SCRecordingEditor::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SCRecordingEditor::class_for_keyed_unarchiver_available() -> Bool
+pub fn SCRecordingEditor::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCRecordingEditor::conforms_to_protocol_available() -> Bool
+pub fn SCRecordingEditor::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn SCRecordingEditor::debug_description_available() -> Bool
+pub fn SCRecordingEditor::delegate(Self) -> SCRecordingEditorDelegate? raise @Objc2Runtime.CocoaError
+pub fn SCRecordingEditor::delegate_available() -> Bool
+pub fn SCRecordingEditor::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn SCRecordingEditor::description_available() -> Bool
+pub fn SCRecordingEditor::equal(Self, Self) -> Bool
+pub fn SCRecordingEditor::from_object(@Objc2Runtime.Object) -> Self
+pub fn SCRecordingEditor::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn SCRecordingEditor::hash_available() -> Bool
+pub fn SCRecordingEditor::hash_combine(Self, Hasher) -> Unit
+pub fn SCRecordingEditor::init_with_url(Self, @Foundation.NSURL) -> Self raise @Objc2Runtime.CocoaError
+pub fn SCRecordingEditor::init_with_url_available() -> Bool
+pub fn SCRecordingEditor::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCRecordingEditor::initialize_available() -> Bool
+pub fn SCRecordingEditor::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn SCRecordingEditor::instance_method_signature_for_selector_available() -> Bool
+pub fn SCRecordingEditor::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCRecordingEditor::instances_respond_to_selector_available() -> Bool
+pub fn SCRecordingEditor::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCRecordingEditor::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] SCRecordingEditor::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn SCRecordingEditor::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn SCRecordingEditor::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCRecordingEditor::load_available() -> Bool
+pub fn SCRecordingEditor::not_equal(Self, Self) -> Bool
+pub fn SCRecordingEditor::output(Self, &Logger) -> Unit
+pub fn SCRecordingEditor::present_from_window(Self, @AppKit.NSWindow, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn SCRecordingEditor::present_from_window_async(Self, @AppKit.NSWindow) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCRecordingEditor::present_from_window_async_available() -> Bool
+pub fn SCRecordingEditor::present_from_window_raw(Self, @AppKit.NSWindow, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCRecordingEditor::present_from_window_raw_available() -> Bool
+pub fn SCRecordingEditor::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCRecordingEditor::resolve_class_method_available() -> Bool
+pub fn SCRecordingEditor::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCRecordingEditor::resolve_instance_method_available() -> Bool
+pub fn SCRecordingEditor::set_delegate(Self, SCRecordingEditorDelegate?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCRecordingEditor::set_delegate_available() -> Bool
+pub fn[S : @Foundation.ToNSString] SCRecordingEditor::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCRecordingEditor::set_keys_available() -> Bool
+pub fn SCRecordingEditor::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCRecordingEditor::set_version_available() -> Bool
+pub fn SCRecordingEditor::static_class() -> @Objc2Runtime.Class?
+pub fn SCRecordingEditor::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SCRecordingEditor::superclass_available() -> Bool
+pub fn SCRecordingEditor::tap(Self, (Self) -> Unit) -> Self
+pub fn SCRecordingEditor::to_string(Self) -> String
+pub fn SCRecordingEditor::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCRecordingEditor::use_stored_accessor_available() -> Bool
+pub fn SCRecordingEditor::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn SCRecordingEditor::version_available() -> Bool
+pub impl Eq for SCRecordingEditor
+pub impl Hash for SCRecordingEditor
+pub impl Show for SCRecordingEditor
+pub impl @Foundation.IsNSObject for SCRecordingEditor
+pub impl @Objc2Runtime.ObjCObject for SCRecordingEditor
+pub impl IsSCRecordingEditor for SCRecordingEditor
+
+pub struct SCRecordingEditorDelegate(@Objc2Runtime.Object)
+pub fn SCRecordingEditorDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SCRecordingEditorDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn SCRecordingEditorDelegate::as_screcordingeditordelegate(Self) -> Self
+pub fn[S : @Objc2Runtime.ObjCObject] SCRecordingEditorDelegate::cast(S) -> Self?
+pub fn SCRecordingEditorDelegate::equal(Self, Self) -> Bool
+pub fn SCRecordingEditorDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn SCRecordingEditorDelegate::hash(Self) -> Int32
+pub fn SCRecordingEditorDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn SCRecordingEditorDelegate::not_equal(Self, Self) -> Bool
+pub fn SCRecordingEditorDelegate::on_did_fail_with_error(@Objc2Runtime.ClassDecl, (Self, SCRecordingEditor, @Foundation.NSError) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn SCRecordingEditorDelegate::on_recording_editor_did_dismiss(@Objc2Runtime.ClassDecl, (Self, SCRecordingEditor) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn SCRecordingEditorDelegate::output(Self, &Logger) -> Unit
+pub fn SCRecordingEditorDelegate::recording_editor(Self, SCRecordingEditor, did_fail_with_error~ : @Foundation.NSError) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCRecordingEditorDelegate::recording_editor_available() -> Bool
+pub fn SCRecordingEditorDelegate::recording_editor_did_dismiss(Self, SCRecordingEditor) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCRecordingEditorDelegate::recording_editor_did_dismiss_available() -> Bool
+pub fn SCRecordingEditorDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn SCRecordingEditorDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn SCRecordingEditorDelegate::to_string(Self) -> String
+pub impl Eq for SCRecordingEditorDelegate
+pub impl Hash for SCRecordingEditorDelegate
+pub impl Show for SCRecordingEditorDelegate
+pub impl @Objc2Runtime.ObjCObject for SCRecordingEditorDelegate
+pub impl IsSCRecordingEditorDelegate for SCRecordingEditorDelegate
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct SCRecordingEditorMode(Int64)
+pub fn SCRecordingEditorMode::compare(Self, Self) -> Int32
+pub fn SCRecordingEditorMode::equal(Self, Self) -> Bool
+pub fn SCRecordingEditorMode::from_raw(Int64) -> Self
+pub fn SCRecordingEditorMode::hash(Self) -> Int32
+pub fn SCRecordingEditorMode::hash_combine(Self, Hasher) -> Unit
+pub fn SCRecordingEditorMode::not_equal(Self, Self) -> Bool
+pub fn SCRecordingEditorMode::op_ge(Self, Self) -> Bool
+pub fn SCRecordingEditorMode::op_gt(Self, Self) -> Bool
+pub fn SCRecordingEditorMode::op_le(Self, Self) -> Bool
+pub fn SCRecordingEditorMode::op_lt(Self, Self) -> Bool
+pub fn SCRecordingEditorMode::output(Self, &Logger) -> Unit
+pub fn SCRecordingEditorMode::preview() -> Self
+pub fn SCRecordingEditorMode::share() -> Self
+pub fn SCRecordingEditorMode::to_raw(Self) -> Int64
+pub fn SCRecordingEditorMode::to_repr(Self) -> @debug.Repr
+pub fn SCRecordingEditorMode::to_string(Self) -> String
+pub impl Show for SCRecordingEditorMode
+pub impl @Objc2Runtime.CEnum for SCRecordingEditorMode
+
+pub struct SCRecordingOutput(@Objc2Runtime.Object)
+pub fn SCRecordingOutput::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCRecordingOutput::access_instance_variables_directly_available() -> Bool
+pub fn SCRecordingOutput::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SCRecordingOutput::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn SCRecordingOutput::alloc_available() -> Bool
+pub fn SCRecordingOutput::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SCRecordingOutput::as_object(Self) -> @Objc2Runtime.Object
+pub fn SCRecordingOutput::as_screcordingoutput(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SCRecordingOutput::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCRecordingOutput::automatically_notifies_observers_for_key_available() -> Bool
+pub fn SCRecordingOutput::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCRecordingOutput::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn SCRecordingOutput::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCRecordingOutput::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] SCRecordingOutput::cast(S) -> Self?
+pub fn SCRecordingOutput::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SCRecordingOutput::class_available() -> Bool
+pub fn SCRecordingOutput::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn SCRecordingOutput::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn SCRecordingOutput::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SCRecordingOutput::class_for_keyed_unarchiver_available() -> Bool
+pub fn SCRecordingOutput::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCRecordingOutput::conforms_to_protocol_available() -> Bool
+pub fn SCRecordingOutput::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn SCRecordingOutput::debug_description_available() -> Bool
+pub fn SCRecordingOutput::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn SCRecordingOutput::description_available() -> Bool
+pub fn SCRecordingOutput::equal(Self, Self) -> Bool
+pub fn SCRecordingOutput::from_object(@Objc2Runtime.Object) -> Self
+pub fn SCRecordingOutput::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn SCRecordingOutput::hash_available() -> Bool
+pub fn SCRecordingOutput::hash_combine(Self, Hasher) -> Unit
+pub fn SCRecordingOutput::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn SCRecordingOutput::init_available() -> Bool
+pub fn SCRecordingOutput::init_with_configuration(Self, SCRecordingOutputConfiguration, delegate~ : SCRecordingOutputDelegate) -> Self raise @Objc2Runtime.CocoaError
+pub fn SCRecordingOutput::init_with_configuration_available() -> Bool
+pub fn SCRecordingOutput::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCRecordingOutput::initialize_available() -> Bool
+pub fn SCRecordingOutput::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn SCRecordingOutput::instance_method_signature_for_selector_available() -> Bool
+pub fn SCRecordingOutput::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCRecordingOutput::instances_respond_to_selector_available() -> Bool
+pub fn SCRecordingOutput::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCRecordingOutput::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] SCRecordingOutput::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn SCRecordingOutput::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn SCRecordingOutput::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCRecordingOutput::load_available() -> Bool
+pub fn SCRecordingOutput::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn SCRecordingOutput::new_available() -> Bool
+pub fn SCRecordingOutput::not_equal(Self, Self) -> Bool
+pub fn SCRecordingOutput::output(Self, &Logger) -> Unit
+pub fn SCRecordingOutput::recorded_duration(Self) -> @CoreMedia.CMTime raise @Objc2Runtime.CocoaError
+pub fn SCRecordingOutput::recorded_duration_available() -> Bool
+pub fn SCRecordingOutput::recorded_file_size(Self) -> Int64 raise @Objc2Runtime.CocoaError
+pub fn SCRecordingOutput::recorded_file_size_available() -> Bool
+pub fn SCRecordingOutput::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCRecordingOutput::resolve_class_method_available() -> Bool
+pub fn SCRecordingOutput::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCRecordingOutput::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] SCRecordingOutput::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCRecordingOutput::set_keys_available() -> Bool
+pub fn SCRecordingOutput::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCRecordingOutput::set_version_available() -> Bool
+pub fn SCRecordingOutput::static_class() -> @Objc2Runtime.Class?
+pub fn SCRecordingOutput::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SCRecordingOutput::superclass_available() -> Bool
+pub fn SCRecordingOutput::tap(Self, (Self) -> Unit) -> Self
+pub fn SCRecordingOutput::to_string(Self) -> String
+pub fn SCRecordingOutput::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCRecordingOutput::use_stored_accessor_available() -> Bool
+pub fn SCRecordingOutput::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn SCRecordingOutput::version_available() -> Bool
+pub impl Eq for SCRecordingOutput
+pub impl Hash for SCRecordingOutput
+pub impl Show for SCRecordingOutput
+pub impl @Foundation.IsNSObject for SCRecordingOutput
+pub impl @Objc2Runtime.ObjCObject for SCRecordingOutput
+pub impl IsSCRecordingOutput for SCRecordingOutput
+
+pub struct SCRecordingOutputConfiguration(@Objc2Runtime.Object)
+pub fn SCRecordingOutputConfiguration::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCRecordingOutputConfiguration::access_instance_variables_directly_available() -> Bool
+pub fn SCRecordingOutputConfiguration::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SCRecordingOutputConfiguration::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn SCRecordingOutputConfiguration::alloc_available() -> Bool
+pub fn SCRecordingOutputConfiguration::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SCRecordingOutputConfiguration::as_object(Self) -> @Objc2Runtime.Object
+pub fn SCRecordingOutputConfiguration::as_screcordingoutputconfiguration(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SCRecordingOutputConfiguration::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCRecordingOutputConfiguration::automatically_notifies_observers_for_key_available() -> Bool
+pub fn SCRecordingOutputConfiguration::available_output_file_types(Self) -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn SCRecordingOutputConfiguration::available_output_file_types_available() -> Bool
+pub fn SCRecordingOutputConfiguration::available_video_codec_types(Self) -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn SCRecordingOutputConfiguration::available_video_codec_types_available() -> Bool
+pub fn SCRecordingOutputConfiguration::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCRecordingOutputConfiguration::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn SCRecordingOutputConfiguration::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCRecordingOutputConfiguration::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] SCRecordingOutputConfiguration::cast(S) -> Self?
+pub fn SCRecordingOutputConfiguration::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SCRecordingOutputConfiguration::class_available() -> Bool
+pub fn SCRecordingOutputConfiguration::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn SCRecordingOutputConfiguration::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn SCRecordingOutputConfiguration::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SCRecordingOutputConfiguration::class_for_keyed_unarchiver_available() -> Bool
+pub fn SCRecordingOutputConfiguration::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCRecordingOutputConfiguration::conforms_to_protocol_available() -> Bool
+pub fn SCRecordingOutputConfiguration::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn SCRecordingOutputConfiguration::debug_description_available() -> Bool
+pub fn SCRecordingOutputConfiguration::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn SCRecordingOutputConfiguration::description_available() -> Bool
+pub fn SCRecordingOutputConfiguration::equal(Self, Self) -> Bool
+pub fn SCRecordingOutputConfiguration::from_object(@Objc2Runtime.Object) -> Self
+pub fn SCRecordingOutputConfiguration::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn SCRecordingOutputConfiguration::hash_available() -> Bool
+pub fn SCRecordingOutputConfiguration::hash_combine(Self, Hasher) -> Unit
+pub fn SCRecordingOutputConfiguration::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn SCRecordingOutputConfiguration::init_available() -> Bool
+pub fn SCRecordingOutputConfiguration::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCRecordingOutputConfiguration::initialize_available() -> Bool
+pub fn SCRecordingOutputConfiguration::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn SCRecordingOutputConfiguration::instance_method_signature_for_selector_available() -> Bool
+pub fn SCRecordingOutputConfiguration::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCRecordingOutputConfiguration::instances_respond_to_selector_available() -> Bool
+pub fn SCRecordingOutputConfiguration::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCRecordingOutputConfiguration::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] SCRecordingOutputConfiguration::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn SCRecordingOutputConfiguration::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn SCRecordingOutputConfiguration::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCRecordingOutputConfiguration::load_available() -> Bool
+pub fn SCRecordingOutputConfiguration::mixes_audio_with_microphone(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCRecordingOutputConfiguration::mixes_audio_with_microphone_available() -> Bool
+pub fn SCRecordingOutputConfiguration::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn SCRecordingOutputConfiguration::new_available() -> Bool
+pub fn SCRecordingOutputConfiguration::not_equal(Self, Self) -> Bool
+pub fn SCRecordingOutputConfiguration::output(Self, &Logger) -> Unit
+pub fn SCRecordingOutputConfiguration::output_file_type(Self) -> String raise @Objc2Runtime.CocoaError
+pub fn SCRecordingOutputConfiguration::output_file_type_available() -> Bool
+pub fn SCRecordingOutputConfiguration::output_url(Self) -> @Foundation.NSURL raise @Objc2Runtime.CocoaError
+pub fn SCRecordingOutputConfiguration::output_url_available() -> Bool
+pub fn SCRecordingOutputConfiguration::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCRecordingOutputConfiguration::resolve_class_method_available() -> Bool
+pub fn SCRecordingOutputConfiguration::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCRecordingOutputConfiguration::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] SCRecordingOutputConfiguration::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCRecordingOutputConfiguration::set_keys_available() -> Bool
+pub fn SCRecordingOutputConfiguration::set_mixes_audio_with_microphone(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCRecordingOutputConfiguration::set_mixes_audio_with_microphone_available() -> Bool
+pub fn[S : @Foundation.ToNSString] SCRecordingOutputConfiguration::set_output_file_type(Self, S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCRecordingOutputConfiguration::set_output_file_type_available() -> Bool
+pub fn SCRecordingOutputConfiguration::set_output_url(Self, @Foundation.NSURL) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCRecordingOutputConfiguration::set_output_url_available() -> Bool
+pub fn SCRecordingOutputConfiguration::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCRecordingOutputConfiguration::set_version_available() -> Bool
+pub fn[S : @Foundation.ToNSString] SCRecordingOutputConfiguration::set_video_codec_type(Self, S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCRecordingOutputConfiguration::set_video_codec_type_available() -> Bool
+pub fn SCRecordingOutputConfiguration::static_class() -> @Objc2Runtime.Class?
+pub fn SCRecordingOutputConfiguration::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SCRecordingOutputConfiguration::superclass_available() -> Bool
+pub fn SCRecordingOutputConfiguration::tap(Self, (Self) -> Unit) -> Self
+pub fn SCRecordingOutputConfiguration::to_string(Self) -> String
+pub fn SCRecordingOutputConfiguration::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCRecordingOutputConfiguration::use_stored_accessor_available() -> Bool
+pub fn SCRecordingOutputConfiguration::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn SCRecordingOutputConfiguration::version_available() -> Bool
+pub fn SCRecordingOutputConfiguration::video_codec_type(Self) -> String raise @Objc2Runtime.CocoaError
+pub fn SCRecordingOutputConfiguration::video_codec_type_available() -> Bool
+pub impl Eq for SCRecordingOutputConfiguration
+pub impl Hash for SCRecordingOutputConfiguration
+pub impl Show for SCRecordingOutputConfiguration
+pub impl @Foundation.IsNSObject for SCRecordingOutputConfiguration
+pub impl @Objc2Runtime.ObjCObject for SCRecordingOutputConfiguration
+pub impl IsSCRecordingOutputConfiguration for SCRecordingOutputConfiguration
+
+pub struct SCRecordingOutputDelegate(@Objc2Runtime.Object)
+pub fn SCRecordingOutputDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SCRecordingOutputDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn SCRecordingOutputDelegate::as_screcordingoutputdelegate(Self) -> Self
+pub fn[S : @Objc2Runtime.ObjCObject] SCRecordingOutputDelegate::cast(S) -> Self?
+pub fn SCRecordingOutputDelegate::equal(Self, Self) -> Bool
+pub fn SCRecordingOutputDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn SCRecordingOutputDelegate::hash(Self) -> Int32
+pub fn SCRecordingOutputDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn SCRecordingOutputDelegate::not_equal(Self, Self) -> Bool
+pub fn SCRecordingOutputDelegate::on_did_fail_with_error(@Objc2Runtime.ClassDecl, (Self, SCRecordingOutput, @Foundation.NSError) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn SCRecordingOutputDelegate::on_recording_output_did_finish_recording(@Objc2Runtime.ClassDecl, (Self, SCRecordingOutput) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn SCRecordingOutputDelegate::on_recording_output_did_start_recording(@Objc2Runtime.ClassDecl, (Self, SCRecordingOutput) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn SCRecordingOutputDelegate::output(Self, &Logger) -> Unit
+pub fn SCRecordingOutputDelegate::recording_output(Self, SCRecordingOutput, did_fail_with_error~ : @Foundation.NSError) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCRecordingOutputDelegate::recording_output_available() -> Bool
+pub fn SCRecordingOutputDelegate::recording_output_did_finish_recording(Self, SCRecordingOutput) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCRecordingOutputDelegate::recording_output_did_finish_recording_available() -> Bool
+pub fn SCRecordingOutputDelegate::recording_output_did_start_recording(Self, SCRecordingOutput) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCRecordingOutputDelegate::recording_output_did_start_recording_available() -> Bool
+pub fn SCRecordingOutputDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn SCRecordingOutputDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn SCRecordingOutputDelegate::to_string(Self) -> String
+pub impl Eq for SCRecordingOutputDelegate
+pub impl Hash for SCRecordingOutputDelegate
+pub impl Show for SCRecordingOutputDelegate
+pub impl @Objc2Runtime.ObjCObject for SCRecordingOutputDelegate
+pub impl IsSCRecordingOutputDelegate for SCRecordingOutputDelegate
+
+pub struct SCRunningApplication(@Objc2Runtime.Object)
+pub fn SCRunningApplication::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCRunningApplication::access_instance_variables_directly_available() -> Bool
+pub fn SCRunningApplication::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SCRunningApplication::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn SCRunningApplication::alloc_available() -> Bool
+pub fn SCRunningApplication::application_name(Self) -> String raise @Objc2Runtime.CocoaError
+pub fn SCRunningApplication::application_name_available() -> Bool
+pub fn SCRunningApplication::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SCRunningApplication::as_object(Self) -> @Objc2Runtime.Object
+pub fn SCRunningApplication::as_scrunningapplication(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SCRunningApplication::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCRunningApplication::automatically_notifies_observers_for_key_available() -> Bool
+pub fn SCRunningApplication::bundle_identifier(Self) -> String raise @Objc2Runtime.CocoaError
+pub fn SCRunningApplication::bundle_identifier_available() -> Bool
+pub fn SCRunningApplication::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCRunningApplication::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn SCRunningApplication::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCRunningApplication::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] SCRunningApplication::cast(S) -> Self?
+pub fn SCRunningApplication::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SCRunningApplication::class_available() -> Bool
+pub fn SCRunningApplication::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn SCRunningApplication::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn SCRunningApplication::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SCRunningApplication::class_for_keyed_unarchiver_available() -> Bool
+pub fn SCRunningApplication::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCRunningApplication::conforms_to_protocol_available() -> Bool
+pub fn SCRunningApplication::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn SCRunningApplication::debug_description_available() -> Bool
+pub fn SCRunningApplication::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn SCRunningApplication::description_available() -> Bool
+pub fn SCRunningApplication::equal(Self, Self) -> Bool
+pub fn SCRunningApplication::from_object(@Objc2Runtime.Object) -> Self
+pub fn SCRunningApplication::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn SCRunningApplication::hash_available() -> Bool
+pub fn SCRunningApplication::hash_combine(Self, Hasher) -> Unit
+pub fn SCRunningApplication::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCRunningApplication::initialize_available() -> Bool
+pub fn SCRunningApplication::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn SCRunningApplication::instance_method_signature_for_selector_available() -> Bool
+pub fn SCRunningApplication::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCRunningApplication::instances_respond_to_selector_available() -> Bool
+pub fn SCRunningApplication::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCRunningApplication::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] SCRunningApplication::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn SCRunningApplication::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn SCRunningApplication::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCRunningApplication::load_available() -> Bool
+pub fn SCRunningApplication::not_equal(Self, Self) -> Bool
+pub fn SCRunningApplication::output(Self, &Logger) -> Unit
+pub fn SCRunningApplication::process_id(Self) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn SCRunningApplication::process_id_available() -> Bool
+pub fn SCRunningApplication::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCRunningApplication::resolve_class_method_available() -> Bool
+pub fn SCRunningApplication::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCRunningApplication::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] SCRunningApplication::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCRunningApplication::set_keys_available() -> Bool
+pub fn SCRunningApplication::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCRunningApplication::set_version_available() -> Bool
+pub fn SCRunningApplication::static_class() -> @Objc2Runtime.Class?
+pub fn SCRunningApplication::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SCRunningApplication::superclass_available() -> Bool
+pub fn SCRunningApplication::tap(Self, (Self) -> Unit) -> Self
+pub fn SCRunningApplication::to_string(Self) -> String
+pub fn SCRunningApplication::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCRunningApplication::use_stored_accessor_available() -> Bool
+pub fn SCRunningApplication::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn SCRunningApplication::version_available() -> Bool
+pub impl Eq for SCRunningApplication
+pub impl Hash for SCRunningApplication
+pub impl Show for SCRunningApplication
+pub impl @Foundation.IsNSObject for SCRunningApplication
+pub impl @Objc2Runtime.ObjCObject for SCRunningApplication
+pub impl IsSCRunningApplication for SCRunningApplication
+
+pub struct SCScreenshotConfiguration(@Objc2Runtime.Object)
+pub fn SCScreenshotConfiguration::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotConfiguration::access_instance_variables_directly_available() -> Bool
+pub fn SCScreenshotConfiguration::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SCScreenshotConfiguration::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotConfiguration::alloc_available() -> Bool
+pub fn SCScreenshotConfiguration::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SCScreenshotConfiguration::as_object(Self) -> @Objc2Runtime.Object
+pub fn SCScreenshotConfiguration::as_scscreenshotconfiguration(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SCScreenshotConfiguration::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotConfiguration::automatically_notifies_observers_for_key_available() -> Bool
+pub fn SCScreenshotConfiguration::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotConfiguration::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn SCScreenshotConfiguration::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotConfiguration::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] SCScreenshotConfiguration::cast(S) -> Self?
+pub fn SCScreenshotConfiguration::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotConfiguration::class_available() -> Bool
+pub fn SCScreenshotConfiguration::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotConfiguration::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn SCScreenshotConfiguration::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotConfiguration::class_for_keyed_unarchiver_available() -> Bool
+pub fn SCScreenshotConfiguration::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotConfiguration::conforms_to_protocol_available() -> Bool
+pub fn SCScreenshotConfiguration::content_type(Self) -> @UniformTypeIdentifiers.UTType raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotConfiguration::content_type_available() -> Bool
+pub fn SCScreenshotConfiguration::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotConfiguration::debug_description_available() -> Bool
+pub fn SCScreenshotConfiguration::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotConfiguration::description_available() -> Bool
+pub fn SCScreenshotConfiguration::destination_rect(Self) -> @CoreFoundation.CGRect raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotConfiguration::destination_rect_available() -> Bool
+pub fn SCScreenshotConfiguration::display_intent(Self) -> SCScreenshotDisplayIntent raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotConfiguration::display_intent_available() -> Bool
+pub fn SCScreenshotConfiguration::dynamic_range(Self) -> SCScreenshotDynamicRange raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotConfiguration::dynamic_range_available() -> Bool
+pub fn SCScreenshotConfiguration::equal(Self, Self) -> Bool
+pub fn SCScreenshotConfiguration::file_url(Self) -> @Foundation.NSURL? raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotConfiguration::file_url_available() -> Bool
+pub fn SCScreenshotConfiguration::from_object(@Objc2Runtime.Object) -> Self
+pub fn SCScreenshotConfiguration::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotConfiguration::hash_available() -> Bool
+pub fn SCScreenshotConfiguration::hash_combine(Self, Hasher) -> Unit
+pub fn SCScreenshotConfiguration::height(Self) -> Int64 raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotConfiguration::height_available() -> Bool
+pub fn SCScreenshotConfiguration::ignore_clipping(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotConfiguration::ignore_clipping_available() -> Bool
+pub fn SCScreenshotConfiguration::ignore_shadows(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotConfiguration::ignore_shadows_available() -> Bool
+pub fn SCScreenshotConfiguration::include_child_windows(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotConfiguration::include_child_windows_available() -> Bool
+pub fn SCScreenshotConfiguration::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotConfiguration::init_available() -> Bool
+pub fn SCScreenshotConfiguration::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotConfiguration::initialize_available() -> Bool
+pub fn SCScreenshotConfiguration::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotConfiguration::instance_method_signature_for_selector_available() -> Bool
+pub fn SCScreenshotConfiguration::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotConfiguration::instances_respond_to_selector_available() -> Bool
+pub fn SCScreenshotConfiguration::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotConfiguration::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] SCScreenshotConfiguration::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotConfiguration::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn SCScreenshotConfiguration::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotConfiguration::load_available() -> Bool
+pub fn SCScreenshotConfiguration::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotConfiguration::new_available() -> Bool
+pub fn SCScreenshotConfiguration::not_equal(Self, Self) -> Bool
+pub fn SCScreenshotConfiguration::output(Self, &Logger) -> Unit
+pub fn SCScreenshotConfiguration::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotConfiguration::resolve_class_method_available() -> Bool
+pub fn SCScreenshotConfiguration::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotConfiguration::resolve_instance_method_available() -> Bool
+pub fn SCScreenshotConfiguration::set_content_type(Self, @UniformTypeIdentifiers.UTType) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotConfiguration::set_content_type_available() -> Bool
+pub fn SCScreenshotConfiguration::set_destination_rect(Self, @CoreFoundation.CGRect) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotConfiguration::set_destination_rect_available() -> Bool
+pub fn SCScreenshotConfiguration::set_display_intent(Self, SCScreenshotDisplayIntent) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotConfiguration::set_display_intent_available() -> Bool
+pub fn SCScreenshotConfiguration::set_dynamic_range(Self, SCScreenshotDynamicRange) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotConfiguration::set_dynamic_range_available() -> Bool
+pub fn SCScreenshotConfiguration::set_file_url(Self, @Foundation.NSURL?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotConfiguration::set_file_url_available() -> Bool
+pub fn SCScreenshotConfiguration::set_height(Self, Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotConfiguration::set_height_available() -> Bool
+pub fn SCScreenshotConfiguration::set_ignore_clipping(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotConfiguration::set_ignore_clipping_available() -> Bool
+pub fn SCScreenshotConfiguration::set_ignore_shadows(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotConfiguration::set_ignore_shadows_available() -> Bool
+pub fn SCScreenshotConfiguration::set_include_child_windows(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotConfiguration::set_include_child_windows_available() -> Bool
+pub fn[S : @Foundation.ToNSString] SCScreenshotConfiguration::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotConfiguration::set_keys_available() -> Bool
+pub fn SCScreenshotConfiguration::set_shows_cursor(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotConfiguration::set_shows_cursor_available() -> Bool
+pub fn SCScreenshotConfiguration::set_source_rect(Self, @CoreFoundation.CGRect) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotConfiguration::set_source_rect_available() -> Bool
+pub fn SCScreenshotConfiguration::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotConfiguration::set_version_available() -> Bool
+pub fn SCScreenshotConfiguration::set_width(Self, Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotConfiguration::set_width_available() -> Bool
+pub fn SCScreenshotConfiguration::shows_cursor(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotConfiguration::shows_cursor_available() -> Bool
+pub fn SCScreenshotConfiguration::source_rect(Self) -> @CoreFoundation.CGRect raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotConfiguration::source_rect_available() -> Bool
+pub fn SCScreenshotConfiguration::static_class() -> @Objc2Runtime.Class?
+pub fn SCScreenshotConfiguration::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotConfiguration::superclass_available() -> Bool
+pub fn SCScreenshotConfiguration::supported_content_types() -> @Foundation.NSArrayOf[@UniformTypeIdentifiers.UTType] raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotConfiguration::supported_content_types_available() -> Bool
+pub fn SCScreenshotConfiguration::tap(Self, (Self) -> Unit) -> Self
+pub fn SCScreenshotConfiguration::to_string(Self) -> String
+pub fn SCScreenshotConfiguration::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotConfiguration::use_stored_accessor_available() -> Bool
+pub fn SCScreenshotConfiguration::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotConfiguration::version_available() -> Bool
+pub fn SCScreenshotConfiguration::width(Self) -> Int64 raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotConfiguration::width_available() -> Bool
+pub impl Eq for SCScreenshotConfiguration
+pub impl Hash for SCScreenshotConfiguration
+pub impl Show for SCScreenshotConfiguration
+pub impl @Foundation.IsNSObject for SCScreenshotConfiguration
+pub impl @Objc2Runtime.ObjCObject for SCScreenshotConfiguration
+pub impl IsSCScreenshotConfiguration for SCScreenshotConfiguration
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct SCScreenshotDisplayIntent(Int64)
+pub fn SCScreenshotDisplayIntent::canonical() -> Self
+pub fn SCScreenshotDisplayIntent::compare(Self, Self) -> Int32
+pub fn SCScreenshotDisplayIntent::equal(Self, Self) -> Bool
+pub fn SCScreenshotDisplayIntent::from_raw(Int64) -> Self
+pub fn SCScreenshotDisplayIntent::hash(Self) -> Int32
+pub fn SCScreenshotDisplayIntent::hash_combine(Self, Hasher) -> Unit
+pub fn SCScreenshotDisplayIntent::local_() -> Self
+pub fn SCScreenshotDisplayIntent::not_equal(Self, Self) -> Bool
+pub fn SCScreenshotDisplayIntent::op_ge(Self, Self) -> Bool
+pub fn SCScreenshotDisplayIntent::op_gt(Self, Self) -> Bool
+pub fn SCScreenshotDisplayIntent::op_le(Self, Self) -> Bool
+pub fn SCScreenshotDisplayIntent::op_lt(Self, Self) -> Bool
+pub fn SCScreenshotDisplayIntent::output(Self, &Logger) -> Unit
+pub fn SCScreenshotDisplayIntent::to_raw(Self) -> Int64
+pub fn SCScreenshotDisplayIntent::to_repr(Self) -> @debug.Repr
+pub fn SCScreenshotDisplayIntent::to_string(Self) -> String
+pub impl Show for SCScreenshotDisplayIntent
+pub impl @Objc2Runtime.CEnum for SCScreenshotDisplayIntent
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct SCScreenshotDynamicRange(Int64)
+pub fn SCScreenshotDynamicRange::compare(Self, Self) -> Int32
+pub fn SCScreenshotDynamicRange::equal(Self, Self) -> Bool
+pub fn SCScreenshotDynamicRange::from_raw(Int64) -> Self
+pub fn SCScreenshotDynamicRange::hash(Self) -> Int32
+pub fn SCScreenshotDynamicRange::hash_combine(Self, Hasher) -> Unit
+pub fn SCScreenshotDynamicRange::hdr() -> Self
+pub fn SCScreenshotDynamicRange::not_equal(Self, Self) -> Bool
+pub fn SCScreenshotDynamicRange::op_ge(Self, Self) -> Bool
+pub fn SCScreenshotDynamicRange::op_gt(Self, Self) -> Bool
+pub fn SCScreenshotDynamicRange::op_le(Self, Self) -> Bool
+pub fn SCScreenshotDynamicRange::op_lt(Self, Self) -> Bool
+pub fn SCScreenshotDynamicRange::output(Self, &Logger) -> Unit
+pub fn SCScreenshotDynamicRange::sdr() -> Self
+pub fn SCScreenshotDynamicRange::sdr_and_hdr() -> Self
+pub fn SCScreenshotDynamicRange::to_raw(Self) -> Int64
+pub fn SCScreenshotDynamicRange::to_repr(Self) -> @debug.Repr
+pub fn SCScreenshotDynamicRange::to_string(Self) -> String
+pub impl Show for SCScreenshotDynamicRange
+pub impl @Objc2Runtime.CEnum for SCScreenshotDynamicRange
+
+pub struct SCScreenshotManager(@Objc2Runtime.Object)
+pub fn SCScreenshotManager::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotManager::access_instance_variables_directly_available() -> Bool
+pub fn SCScreenshotManager::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SCScreenshotManager::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotManager::alloc_available() -> Bool
+pub fn SCScreenshotManager::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SCScreenshotManager::as_object(Self) -> @Objc2Runtime.Object
+pub fn SCScreenshotManager::as_scscreenshotmanager(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SCScreenshotManager::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotManager::automatically_notifies_observers_for_key_available() -> Bool
+pub fn SCScreenshotManager::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotManager::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn SCScreenshotManager::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotManager::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn SCScreenshotManager::capture_image_in_rect(@CoreFoundation.CGRect, (@CoreGraphics.CGImage, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotManager::capture_image_in_rect_raw(@CoreFoundation.CGRect, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotManager::capture_image_in_rect_raw_available() -> Bool
+pub fn SCScreenshotManager::capture_image_with_filter(SCContentFilter, configuration~ : SCStreamConfiguration, completion_handler~ : (@CoreGraphics.CGImage, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotManager::capture_image_with_filter_raw(SCContentFilter, configuration~ : SCStreamConfiguration, completion_handler~ : @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotManager::capture_image_with_filter_raw_available() -> Bool
+pub fn SCScreenshotManager::capture_sample_buffer_with_filter(SCContentFilter, configuration~ : SCStreamConfiguration, completion_handler~ : (@CoreMedia.CMSampleBuffer, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotManager::capture_sample_buffer_with_filter_raw(SCContentFilter, configuration~ : SCStreamConfiguration, completion_handler~ : @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotManager::capture_sample_buffer_with_filter_raw_available() -> Bool
+pub fn SCScreenshotManager::capture_screenshot_with_filter(SCContentFilter, configuration~ : SCScreenshotConfiguration, completion_handler~ : (SCScreenshotOutput?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn SCScreenshotManager::capture_screenshot_with_filter_async(SCContentFilter, configuration~ : SCScreenshotConfiguration) -> SCScreenshotOutput? raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotManager::capture_screenshot_with_filter_async_available() -> Bool
+pub fn SCScreenshotManager::capture_screenshot_with_filter_raw(SCContentFilter, configuration~ : SCScreenshotConfiguration, completion_handler~ : @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotManager::capture_screenshot_with_filter_raw_available() -> Bool
+pub fn SCScreenshotManager::capture_screenshot_with_rect(@CoreFoundation.CGRect, configuration~ : SCScreenshotConfiguration, completion_handler~ : (SCScreenshotOutput?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn SCScreenshotManager::capture_screenshot_with_rect_async(@CoreFoundation.CGRect, configuration~ : SCScreenshotConfiguration) -> SCScreenshotOutput? raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotManager::capture_screenshot_with_rect_async_available() -> Bool
+pub fn SCScreenshotManager::capture_screenshot_with_rect_raw(@CoreFoundation.CGRect, configuration~ : SCScreenshotConfiguration, completion_handler~ : @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotManager::capture_screenshot_with_rect_raw_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] SCScreenshotManager::cast(S) -> Self?
+pub fn SCScreenshotManager::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotManager::class_available() -> Bool
+pub fn SCScreenshotManager::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotManager::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn SCScreenshotManager::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotManager::class_for_keyed_unarchiver_available() -> Bool
+pub fn SCScreenshotManager::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotManager::conforms_to_protocol_available() -> Bool
+pub fn SCScreenshotManager::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotManager::debug_description_available() -> Bool
+pub fn SCScreenshotManager::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotManager::description_available() -> Bool
+pub fn SCScreenshotManager::equal(Self, Self) -> Bool
+pub fn SCScreenshotManager::from_object(@Objc2Runtime.Object) -> Self
+pub fn SCScreenshotManager::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotManager::hash_available() -> Bool
+pub fn SCScreenshotManager::hash_combine(Self, Hasher) -> Unit
+pub fn SCScreenshotManager::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotManager::initialize_available() -> Bool
+pub fn SCScreenshotManager::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotManager::instance_method_signature_for_selector_available() -> Bool
+pub fn SCScreenshotManager::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotManager::instances_respond_to_selector_available() -> Bool
+pub fn SCScreenshotManager::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotManager::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] SCScreenshotManager::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotManager::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn SCScreenshotManager::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotManager::load_available() -> Bool
+pub fn SCScreenshotManager::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotManager::new_available() -> Bool
+pub fn SCScreenshotManager::not_equal(Self, Self) -> Bool
+pub fn SCScreenshotManager::output(Self, &Logger) -> Unit
+pub fn SCScreenshotManager::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotManager::resolve_class_method_available() -> Bool
+pub fn SCScreenshotManager::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotManager::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] SCScreenshotManager::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotManager::set_keys_available() -> Bool
+pub fn SCScreenshotManager::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotManager::set_version_available() -> Bool
+pub fn SCScreenshotManager::static_class() -> @Objc2Runtime.Class?
+pub fn SCScreenshotManager::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotManager::superclass_available() -> Bool
+pub fn SCScreenshotManager::tap(Self, (Self) -> Unit) -> Self
+pub fn SCScreenshotManager::to_string(Self) -> String
+pub fn SCScreenshotManager::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotManager::use_stored_accessor_available() -> Bool
+pub fn SCScreenshotManager::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotManager::version_available() -> Bool
+pub impl Eq for SCScreenshotManager
+pub impl Hash for SCScreenshotManager
+pub impl Show for SCScreenshotManager
+pub impl @Foundation.IsNSObject for SCScreenshotManager
+pub impl @Objc2Runtime.ObjCObject for SCScreenshotManager
+pub impl IsSCScreenshotManager for SCScreenshotManager
+
+pub struct SCScreenshotOutput(@Objc2Runtime.Object)
+pub fn SCScreenshotOutput::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotOutput::access_instance_variables_directly_available() -> Bool
+pub fn SCScreenshotOutput::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SCScreenshotOutput::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotOutput::alloc_available() -> Bool
+pub fn SCScreenshotOutput::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SCScreenshotOutput::as_object(Self) -> @Objc2Runtime.Object
+pub fn SCScreenshotOutput::as_scscreenshotoutput(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SCScreenshotOutput::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotOutput::automatically_notifies_observers_for_key_available() -> Bool
+pub fn SCScreenshotOutput::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotOutput::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn SCScreenshotOutput::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotOutput::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] SCScreenshotOutput::cast(S) -> Self?
+pub fn SCScreenshotOutput::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotOutput::class_available() -> Bool
+pub fn SCScreenshotOutput::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotOutput::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn SCScreenshotOutput::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotOutput::class_for_keyed_unarchiver_available() -> Bool
+pub fn SCScreenshotOutput::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotOutput::conforms_to_protocol_available() -> Bool
+pub fn SCScreenshotOutput::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotOutput::debug_description_available() -> Bool
+pub fn SCScreenshotOutput::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotOutput::description_available() -> Bool
+pub fn SCScreenshotOutput::equal(Self, Self) -> Bool
+pub fn SCScreenshotOutput::file_url(Self) -> @Foundation.NSURL? raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotOutput::file_url_available() -> Bool
+pub fn SCScreenshotOutput::from_object(@Objc2Runtime.Object) -> Self
+pub fn SCScreenshotOutput::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotOutput::hash_available() -> Bool
+pub fn SCScreenshotOutput::hash_combine(Self, Hasher) -> Unit
+pub fn SCScreenshotOutput::hdr_image(Self) -> @CoreGraphics.CGImage raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotOutput::hdr_image_available() -> Bool
+pub fn SCScreenshotOutput::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotOutput::init_available() -> Bool
+pub fn SCScreenshotOutput::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotOutput::initialize_available() -> Bool
+pub fn SCScreenshotOutput::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotOutput::instance_method_signature_for_selector_available() -> Bool
+pub fn SCScreenshotOutput::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotOutput::instances_respond_to_selector_available() -> Bool
+pub fn SCScreenshotOutput::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotOutput::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] SCScreenshotOutput::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotOutput::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn SCScreenshotOutput::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotOutput::load_available() -> Bool
+pub fn SCScreenshotOutput::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotOutput::new_available() -> Bool
+pub fn SCScreenshotOutput::not_equal(Self, Self) -> Bool
+pub fn SCScreenshotOutput::output(Self, &Logger) -> Unit
+pub fn SCScreenshotOutput::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotOutput::resolve_class_method_available() -> Bool
+pub fn SCScreenshotOutput::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotOutput::resolve_instance_method_available() -> Bool
+pub fn SCScreenshotOutput::sdr_image(Self) -> @CoreGraphics.CGImage raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotOutput::sdr_image_available() -> Bool
+pub fn SCScreenshotOutput::set_file_url(Self, @Foundation.NSURL?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotOutput::set_file_url_available() -> Bool
+pub fn SCScreenshotOutput::set_hdr_image(Self, @CoreGraphics.CGImage?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotOutput::set_hdr_image_available() -> Bool
+pub fn[S : @Foundation.ToNSString] SCScreenshotOutput::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotOutput::set_keys_available() -> Bool
+pub fn SCScreenshotOutput::set_sdr_image(Self, @CoreGraphics.CGImage?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotOutput::set_sdr_image_available() -> Bool
+pub fn SCScreenshotOutput::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotOutput::set_version_available() -> Bool
+pub fn SCScreenshotOutput::static_class() -> @Objc2Runtime.Class?
+pub fn SCScreenshotOutput::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotOutput::superclass_available() -> Bool
+pub fn SCScreenshotOutput::tap(Self, (Self) -> Unit) -> Self
+pub fn SCScreenshotOutput::to_string(Self) -> String
+pub fn SCScreenshotOutput::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotOutput::use_stored_accessor_available() -> Bool
+pub fn SCScreenshotOutput::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn SCScreenshotOutput::version_available() -> Bool
+pub impl Eq for SCScreenshotOutput
+pub impl Hash for SCScreenshotOutput
+pub impl Show for SCScreenshotOutput
+pub impl @Foundation.IsNSObject for SCScreenshotOutput
+pub impl @Objc2Runtime.ObjCObject for SCScreenshotOutput
+pub impl IsSCScreenshotOutput for SCScreenshotOutput
+
+pub struct SCShareableContent(@Objc2Runtime.Object)
+pub fn SCShareableContent::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCShareableContent::access_instance_variables_directly_available() -> Bool
+pub fn SCShareableContent::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SCShareableContent::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn SCShareableContent::alloc_available() -> Bool
+pub fn SCShareableContent::applications(Self) -> @Foundation.NSArrayOf[SCRunningApplication] raise @Objc2Runtime.CocoaError
+pub fn SCShareableContent::applications_available() -> Bool
+pub fn SCShareableContent::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SCShareableContent::as_object(Self) -> @Objc2Runtime.Object
+pub fn SCShareableContent::as_scshareablecontent(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SCShareableContent::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCShareableContent::automatically_notifies_observers_for_key_available() -> Bool
+pub fn SCShareableContent::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCShareableContent::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn SCShareableContent::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCShareableContent::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] SCShareableContent::cast(S) -> Self?
+pub fn SCShareableContent::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SCShareableContent::class_available() -> Bool
+pub fn SCShareableContent::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn SCShareableContent::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn SCShareableContent::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SCShareableContent::class_for_keyed_unarchiver_available() -> Bool
+pub fn SCShareableContent::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCShareableContent::conforms_to_protocol_available() -> Bool
+pub fn SCShareableContent::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn SCShareableContent::debug_description_available() -> Bool
+pub fn SCShareableContent::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn SCShareableContent::description_available() -> Bool
+pub fn SCShareableContent::displays(Self) -> @Foundation.NSArrayOf[SCDisplay] raise @Objc2Runtime.CocoaError
+pub fn SCShareableContent::displays_available() -> Bool
+pub fn SCShareableContent::equal(Self, Self) -> Bool
+pub fn SCShareableContent::from_object(@Objc2Runtime.Object) -> Self
+pub fn SCShareableContent::get_current_process_shareable_content((Self?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn SCShareableContent::get_current_process_shareable_content_async() -> Self? raise @Objc2Runtime.CocoaError
+pub fn SCShareableContent::get_current_process_shareable_content_async_available() -> Bool
+pub fn SCShareableContent::get_current_process_shareable_content_raw(@Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCShareableContent::get_current_process_shareable_content_raw_available() -> Bool
+pub fn SCShareableContent::get_shareable_content((Self?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn SCShareableContent::get_shareable_content_async() -> Self? raise @Objc2Runtime.CocoaError
+pub fn SCShareableContent::get_shareable_content_async_available() -> Bool
+pub fn SCShareableContent::get_shareable_content_excluding_desktop_windows_on_screen_windows_only(Bool, Bool, (Self?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCShareableContent::get_shareable_content_excluding_desktop_windows_on_screen_windows_only_above_window(Bool, SCWindow, (Self?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn SCShareableContent::get_shareable_content_excluding_desktop_windows_on_screen_windows_only_above_window_async(Bool, SCWindow) -> Self? raise @Objc2Runtime.CocoaError
+pub fn SCShareableContent::get_shareable_content_excluding_desktop_windows_on_screen_windows_only_above_window_async_available() -> Bool
+pub fn SCShareableContent::get_shareable_content_excluding_desktop_windows_on_screen_windows_only_above_window_raw(Bool, SCWindow, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCShareableContent::get_shareable_content_excluding_desktop_windows_on_screen_windows_only_above_window_raw_available() -> Bool
+pub async fn SCShareableContent::get_shareable_content_excluding_desktop_windows_on_screen_windows_only_async(Bool, Bool) -> Self? raise @Objc2Runtime.CocoaError
+pub fn SCShareableContent::get_shareable_content_excluding_desktop_windows_on_screen_windows_only_async_available() -> Bool
+pub fn SCShareableContent::get_shareable_content_excluding_desktop_windows_on_screen_windows_only_below_window(Bool, SCWindow, (Self?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn SCShareableContent::get_shareable_content_excluding_desktop_windows_on_screen_windows_only_below_window_async(Bool, SCWindow) -> Self? raise @Objc2Runtime.CocoaError
+pub fn SCShareableContent::get_shareable_content_excluding_desktop_windows_on_screen_windows_only_below_window_async_available() -> Bool
+pub fn SCShareableContent::get_shareable_content_excluding_desktop_windows_on_screen_windows_only_below_window_raw(Bool, SCWindow, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCShareableContent::get_shareable_content_excluding_desktop_windows_on_screen_windows_only_below_window_raw_available() -> Bool
+pub fn SCShareableContent::get_shareable_content_excluding_desktop_windows_on_screen_windows_only_raw(Bool, Bool, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCShareableContent::get_shareable_content_excluding_desktop_windows_on_screen_windows_only_raw_available() -> Bool
+pub fn SCShareableContent::get_shareable_content_raw(@Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCShareableContent::get_shareable_content_raw_available() -> Bool
+pub fn SCShareableContent::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn SCShareableContent::hash_available() -> Bool
+pub fn SCShareableContent::hash_combine(Self, Hasher) -> Unit
+pub fn SCShareableContent::info_for_filter(SCContentFilter) -> SCShareableContentInfo raise @Objc2Runtime.CocoaError
+pub fn SCShareableContent::info_for_filter_available() -> Bool
+pub fn SCShareableContent::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCShareableContent::initialize_available() -> Bool
+pub fn SCShareableContent::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn SCShareableContent::instance_method_signature_for_selector_available() -> Bool
+pub fn SCShareableContent::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCShareableContent::instances_respond_to_selector_available() -> Bool
+pub fn SCShareableContent::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCShareableContent::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] SCShareableContent::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn SCShareableContent::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn SCShareableContent::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCShareableContent::load_available() -> Bool
+pub fn SCShareableContent::not_equal(Self, Self) -> Bool
+pub fn SCShareableContent::output(Self, &Logger) -> Unit
+pub fn SCShareableContent::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCShareableContent::resolve_class_method_available() -> Bool
+pub fn SCShareableContent::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCShareableContent::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] SCShareableContent::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCShareableContent::set_keys_available() -> Bool
+pub fn SCShareableContent::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCShareableContent::set_version_available() -> Bool
+pub fn SCShareableContent::static_class() -> @Objc2Runtime.Class?
+pub fn SCShareableContent::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SCShareableContent::superclass_available() -> Bool
+pub fn SCShareableContent::tap(Self, (Self) -> Unit) -> Self
+pub fn SCShareableContent::to_string(Self) -> String
+pub fn SCShareableContent::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCShareableContent::use_stored_accessor_available() -> Bool
+pub fn SCShareableContent::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn SCShareableContent::version_available() -> Bool
+pub fn SCShareableContent::windows(Self) -> @Foundation.NSArrayOf[SCWindow] raise @Objc2Runtime.CocoaError
+pub fn SCShareableContent::windows_available() -> Bool
+pub impl Eq for SCShareableContent
+pub impl Hash for SCShareableContent
+pub impl Show for SCShareableContent
+pub impl @Foundation.IsNSObject for SCShareableContent
+pub impl @Objc2Runtime.ObjCObject for SCShareableContent
+pub impl IsSCShareableContent for SCShareableContent
+
+pub struct SCShareableContentInfo(@Objc2Runtime.Object)
+pub fn SCShareableContentInfo::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCShareableContentInfo::access_instance_variables_directly_available() -> Bool
+pub fn SCShareableContentInfo::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SCShareableContentInfo::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn SCShareableContentInfo::alloc_available() -> Bool
+pub fn SCShareableContentInfo::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SCShareableContentInfo::as_object(Self) -> @Objc2Runtime.Object
+pub fn SCShareableContentInfo::as_scshareablecontentinfo(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SCShareableContentInfo::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCShareableContentInfo::automatically_notifies_observers_for_key_available() -> Bool
+pub fn SCShareableContentInfo::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCShareableContentInfo::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn SCShareableContentInfo::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCShareableContentInfo::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] SCShareableContentInfo::cast(S) -> Self?
+pub fn SCShareableContentInfo::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SCShareableContentInfo::class_available() -> Bool
+pub fn SCShareableContentInfo::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn SCShareableContentInfo::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn SCShareableContentInfo::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SCShareableContentInfo::class_for_keyed_unarchiver_available() -> Bool
+pub fn SCShareableContentInfo::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCShareableContentInfo::conforms_to_protocol_available() -> Bool
+pub fn SCShareableContentInfo::content_rect(Self) -> @CoreFoundation.CGRect raise @Objc2Runtime.CocoaError
+pub fn SCShareableContentInfo::content_rect_available() -> Bool
+pub fn SCShareableContentInfo::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn SCShareableContentInfo::debug_description_available() -> Bool
+pub fn SCShareableContentInfo::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn SCShareableContentInfo::description_available() -> Bool
+pub fn SCShareableContentInfo::equal(Self, Self) -> Bool
+pub fn SCShareableContentInfo::from_object(@Objc2Runtime.Object) -> Self
+pub fn SCShareableContentInfo::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn SCShareableContentInfo::hash_available() -> Bool
+pub fn SCShareableContentInfo::hash_combine(Self, Hasher) -> Unit
+pub fn SCShareableContentInfo::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn SCShareableContentInfo::init_available() -> Bool
+pub fn SCShareableContentInfo::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCShareableContentInfo::initialize_available() -> Bool
+pub fn SCShareableContentInfo::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn SCShareableContentInfo::instance_method_signature_for_selector_available() -> Bool
+pub fn SCShareableContentInfo::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCShareableContentInfo::instances_respond_to_selector_available() -> Bool
+pub fn SCShareableContentInfo::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCShareableContentInfo::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] SCShareableContentInfo::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn SCShareableContentInfo::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn SCShareableContentInfo::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCShareableContentInfo::load_available() -> Bool
+pub fn SCShareableContentInfo::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn SCShareableContentInfo::new_available() -> Bool
+pub fn SCShareableContentInfo::not_equal(Self, Self) -> Bool
+pub fn SCShareableContentInfo::output(Self, &Logger) -> Unit
+pub fn SCShareableContentInfo::point_pixel_scale(Self) -> Double raise @Objc2Runtime.CocoaError
+pub fn SCShareableContentInfo::point_pixel_scale_available() -> Bool
+pub fn SCShareableContentInfo::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCShareableContentInfo::resolve_class_method_available() -> Bool
+pub fn SCShareableContentInfo::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCShareableContentInfo::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] SCShareableContentInfo::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCShareableContentInfo::set_keys_available() -> Bool
+pub fn SCShareableContentInfo::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCShareableContentInfo::set_version_available() -> Bool
+pub fn SCShareableContentInfo::static_class() -> @Objc2Runtime.Class?
+pub fn SCShareableContentInfo::style(Self) -> SCShareableContentStyle raise @Objc2Runtime.CocoaError
+pub fn SCShareableContentInfo::style_available() -> Bool
+pub fn SCShareableContentInfo::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SCShareableContentInfo::superclass_available() -> Bool
+pub fn SCShareableContentInfo::tap(Self, (Self) -> Unit) -> Self
+pub fn SCShareableContentInfo::to_string(Self) -> String
+pub fn SCShareableContentInfo::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCShareableContentInfo::use_stored_accessor_available() -> Bool
+pub fn SCShareableContentInfo::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn SCShareableContentInfo::version_available() -> Bool
+pub impl Eq for SCShareableContentInfo
+pub impl Hash for SCShareableContentInfo
+pub impl Show for SCShareableContentInfo
+pub impl @Foundation.IsNSObject for SCShareableContentInfo
+pub impl @Objc2Runtime.ObjCObject for SCShareableContentInfo
+pub impl IsSCShareableContentInfo for SCShareableContentInfo
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct SCShareableContentStyle(Int64)
+pub fn SCShareableContentStyle::application() -> Self
+pub fn SCShareableContentStyle::compare(Self, Self) -> Int32
+pub fn SCShareableContentStyle::display() -> Self
+pub fn SCShareableContentStyle::equal(Self, Self) -> Bool
+pub fn SCShareableContentStyle::from_raw(Int64) -> Self
+pub fn SCShareableContentStyle::hash(Self) -> Int32
+pub fn SCShareableContentStyle::hash_combine(Self, Hasher) -> Unit
+pub fn SCShareableContentStyle::none() -> Self
+pub fn SCShareableContentStyle::not_equal(Self, Self) -> Bool
+pub fn SCShareableContentStyle::op_ge(Self, Self) -> Bool
+pub fn SCShareableContentStyle::op_gt(Self, Self) -> Bool
+pub fn SCShareableContentStyle::op_le(Self, Self) -> Bool
+pub fn SCShareableContentStyle::op_lt(Self, Self) -> Bool
+pub fn SCShareableContentStyle::output(Self, &Logger) -> Unit
+pub fn SCShareableContentStyle::to_raw(Self) -> Int64
+pub fn SCShareableContentStyle::to_repr(Self) -> @debug.Repr
+pub fn SCShareableContentStyle::to_string(Self) -> String
+pub fn SCShareableContentStyle::window() -> Self
+pub impl Show for SCShareableContentStyle
+pub impl @Objc2Runtime.CEnum for SCShareableContentStyle
+
+pub struct SCStream(@Objc2Runtime.Object)
+pub fn SCStream::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCStream::access_instance_variables_directly_available() -> Bool
+pub fn SCStream::add_clip_buffering_output(Self, SCClipBufferingOutput) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCStream::add_clip_buffering_output_available() -> Bool
+pub fn SCStream::add_recording_output(Self, SCRecordingOutput) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCStream::add_recording_output_available() -> Bool
+pub fn SCStream::add_stream_output(Self, SCStreamOutput, type_~ : SCStreamOutputType, sample_handler_queue? : @Dispatch.DispatchQueue) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCStream::add_stream_output_available() -> Bool
+pub fn SCStream::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SCStream::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn SCStream::alloc_available() -> Bool
+pub fn SCStream::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SCStream::as_object(Self) -> @Objc2Runtime.Object
+pub fn SCStream::as_scstream(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SCStream::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCStream::automatically_notifies_observers_for_key_available() -> Bool
+pub fn SCStream::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCStream::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn SCStream::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCStream::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] SCStream::cast(S) -> Self?
+pub fn SCStream::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SCStream::class_available() -> Bool
+pub fn SCStream::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn SCStream::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn SCStream::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SCStream::class_for_keyed_unarchiver_available() -> Bool
+pub fn SCStream::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCStream::conforms_to_protocol_available() -> Bool
+pub fn SCStream::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn SCStream::debug_description_available() -> Bool
+pub fn SCStream::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn SCStream::description_available() -> Bool
+pub fn SCStream::equal(Self, Self) -> Bool
+pub fn SCStream::from_object(@Objc2Runtime.Object) -> Self
+pub fn SCStream::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn SCStream::hash_available() -> Bool
+pub fn SCStream::hash_combine(Self, Hasher) -> Unit
+pub fn SCStream::init_with_filter(Self, SCContentFilter, configuration~ : SCStreamConfiguration, delegate? : SCStreamDelegate) -> Self raise @Objc2Runtime.CocoaError
+pub fn SCStream::init_with_filter_available() -> Bool
+pub fn SCStream::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCStream::initialize_available() -> Bool
+pub fn SCStream::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn SCStream::instance_method_signature_for_selector_available() -> Bool
+pub fn SCStream::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCStream::instances_respond_to_selector_available() -> Bool
+pub fn SCStream::is_capturing(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCStream::is_capturing_available() -> Bool
+pub fn SCStream::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCStream::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] SCStream::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn SCStream::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn SCStream::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCStream::load_available() -> Bool
+pub fn SCStream::not_equal(Self, Self) -> Bool
+pub fn SCStream::output(Self, &Logger) -> Unit
+pub fn SCStream::remove_clip_buffering_output(Self, SCClipBufferingOutput) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCStream::remove_clip_buffering_output_available() -> Bool
+pub fn SCStream::remove_recording_output(Self, SCRecordingOutput) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCStream::remove_recording_output_available() -> Bool
+pub fn SCStream::remove_stream_output(Self, SCStreamOutput, type_~ : SCStreamOutputType) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCStream::remove_stream_output_available() -> Bool
+pub fn SCStream::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCStream::resolve_class_method_available() -> Bool
+pub fn SCStream::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCStream::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] SCStream::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCStream::set_keys_available() -> Bool
+pub fn SCStream::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCStream::set_version_available() -> Bool
+pub fn SCStream::start_capture(Self, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn SCStream::start_capture_async(Self) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCStream::start_capture_async_available() -> Bool
+pub fn SCStream::start_capture_raw(Self, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCStream::start_capture_raw_available() -> Bool
+pub fn SCStream::static_class() -> @Objc2Runtime.Class?
+pub fn SCStream::stop_capture(Self, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn SCStream::stop_capture_async(Self) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCStream::stop_capture_async_available() -> Bool
+pub fn SCStream::stop_capture_raw(Self, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCStream::stop_capture_raw_available() -> Bool
+pub fn SCStream::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SCStream::superclass_available() -> Bool
+pub fn SCStream::synchronization_clock(Self) -> @CoreMedia.CMClock raise @Objc2Runtime.CocoaError
+pub fn SCStream::synchronization_clock_available() -> Bool
+pub fn SCStream::tap(Self, (Self) -> Unit) -> Self
+pub fn SCStream::to_string(Self) -> String
+pub fn SCStream::update_configuration(Self, SCStreamConfiguration, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn SCStream::update_configuration_async(Self, SCStreamConfiguration) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCStream::update_configuration_async_available() -> Bool
+pub fn SCStream::update_configuration_raw(Self, SCStreamConfiguration, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCStream::update_configuration_raw_available() -> Bool
+pub fn SCStream::update_content_filter(Self, SCContentFilter, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn SCStream::update_content_filter_async(Self, SCContentFilter) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCStream::update_content_filter_async_available() -> Bool
+pub fn SCStream::update_content_filter_raw(Self, SCContentFilter, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCStream::update_content_filter_raw_available() -> Bool
+pub fn SCStream::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCStream::use_stored_accessor_available() -> Bool
+pub fn SCStream::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn SCStream::version_available() -> Bool
+pub impl Eq for SCStream
+pub impl Hash for SCStream
+pub impl Show for SCStream
+pub impl @Foundation.IsNSObject for SCStream
+pub impl @Objc2Runtime.ObjCObject for SCStream
+pub impl IsSCStream for SCStream
+
+pub struct SCStreamConfiguration(@Objc2Runtime.Object)
+pub fn SCStreamConfiguration::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::access_instance_variables_directly_available() -> Bool
+pub fn SCStreamConfiguration::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SCStreamConfiguration::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::alloc_available() -> Bool
+pub fn SCStreamConfiguration::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SCStreamConfiguration::as_object(Self) -> @Objc2Runtime.Object
+pub fn SCStreamConfiguration::as_scstreamconfiguration(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SCStreamConfiguration::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::automatically_notifies_observers_for_key_available() -> Bool
+pub fn SCStreamConfiguration::background_color(Self) -> @CoreGraphics.CGColor raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::background_color_available() -> Bool
+pub fn SCStreamConfiguration::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn SCStreamConfiguration::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn SCStreamConfiguration::capture_dynamic_range(Self) -> SCCaptureDynamicRange raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::capture_dynamic_range_available() -> Bool
+pub fn SCStreamConfiguration::capture_microphone(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::capture_microphone_available() -> Bool
+pub fn SCStreamConfiguration::capture_resolution(Self) -> SCCaptureResolutionType raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::capture_resolution_available() -> Bool
+pub fn SCStreamConfiguration::captures_audio(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::captures_audio_available() -> Bool
+pub fn SCStreamConfiguration::captures_shadows_only(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::captures_shadows_only_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] SCStreamConfiguration::cast(S) -> Self?
+pub fn SCStreamConfiguration::channel_count(Self) -> Int64 raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::channel_count_available() -> Bool
+pub fn SCStreamConfiguration::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::class_available() -> Bool
+pub fn SCStreamConfiguration::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn SCStreamConfiguration::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::class_for_keyed_unarchiver_available() -> Bool
+pub fn SCStreamConfiguration::color_matrix(Self) -> @CoreFoundation.CFString raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::color_matrix_available() -> Bool
+pub fn SCStreamConfiguration::color_space_name(Self) -> @CoreFoundation.CFString raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::color_space_name_available() -> Bool
+pub fn SCStreamConfiguration::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::conforms_to_protocol_available() -> Bool
+pub fn SCStreamConfiguration::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::debug_description_available() -> Bool
+pub fn SCStreamConfiguration::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::description_available() -> Bool
+pub fn SCStreamConfiguration::destination_rect(Self) -> @CoreFoundation.CGRect raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::destination_rect_available() -> Bool
+pub fn SCStreamConfiguration::equal(Self, Self) -> Bool
+pub fn SCStreamConfiguration::excludes_current_process_audio(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::excludes_current_process_audio_available() -> Bool
+pub fn SCStreamConfiguration::from_object(@Objc2Runtime.Object) -> Self
+pub fn SCStreamConfiguration::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::hash_available() -> Bool
+pub fn SCStreamConfiguration::hash_combine(Self, Hasher) -> Unit
+pub fn SCStreamConfiguration::height(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::height_available() -> Bool
+pub fn SCStreamConfiguration::ignore_global_clip_display(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::ignore_global_clip_display_available() -> Bool
+pub fn SCStreamConfiguration::ignore_global_clip_single_window(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::ignore_global_clip_single_window_available() -> Bool
+pub fn SCStreamConfiguration::ignore_shadows_display(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::ignore_shadows_display_available() -> Bool
+pub fn SCStreamConfiguration::ignore_shadows_single_window(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::ignore_shadows_single_window_available() -> Bool
+pub fn SCStreamConfiguration::include_child_windows(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::include_child_windows_available() -> Bool
+pub fn SCStreamConfiguration::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::init_available() -> Bool
+pub fn SCStreamConfiguration::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::initialize_available() -> Bool
+pub fn SCStreamConfiguration::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::instance_method_signature_for_selector_available() -> Bool
+pub fn SCStreamConfiguration::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::instances_respond_to_selector_available() -> Bool
+pub fn SCStreamConfiguration::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] SCStreamConfiguration::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn SCStreamConfiguration::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::load_available() -> Bool
+pub fn SCStreamConfiguration::microphone_capture_device_id(Self) -> String? raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::microphone_capture_device_id_available() -> Bool
+pub fn SCStreamConfiguration::minimum_frame_interval(Self) -> @CoreMedia.CMTime raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::minimum_frame_interval_available() -> Bool
+pub fn SCStreamConfiguration::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::new_available() -> Bool
+pub fn SCStreamConfiguration::not_equal(Self, Self) -> Bool
+pub fn SCStreamConfiguration::output(Self, &Logger) -> Unit
+pub fn SCStreamConfiguration::pixel_format(Self) -> UInt32 raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::pixel_format_available() -> Bool
+pub fn SCStreamConfiguration::presenter_overlay_privacy_alert_setting(Self) -> SCPresenterOverlayAlertSetting raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::presenter_overlay_privacy_alert_setting_available() -> Bool
+pub fn SCStreamConfiguration::preserves_aspect_ratio(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::preserves_aspect_ratio_available() -> Bool
+pub fn SCStreamConfiguration::queue_depth(Self) -> Int64 raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::queue_depth_available() -> Bool
+pub fn SCStreamConfiguration::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::resolve_class_method_available() -> Bool
+pub fn SCStreamConfiguration::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::resolve_instance_method_available() -> Bool
+pub fn SCStreamConfiguration::sample_rate(Self) -> Int64 raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::sample_rate_available() -> Bool
+pub fn SCStreamConfiguration::scales_to_fit(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::scales_to_fit_available() -> Bool
+pub fn SCStreamConfiguration::set_background_color(Self, @CoreGraphics.CGColor) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::set_background_color_available() -> Bool
+pub fn SCStreamConfiguration::set_capture_dynamic_range(Self, SCCaptureDynamicRange) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::set_capture_dynamic_range_available() -> Bool
+pub fn SCStreamConfiguration::set_capture_microphone(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::set_capture_microphone_available() -> Bool
+pub fn SCStreamConfiguration::set_capture_resolution(Self, SCCaptureResolutionType) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::set_capture_resolution_available() -> Bool
+pub fn SCStreamConfiguration::set_captures_audio(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::set_captures_audio_available() -> Bool
+pub fn SCStreamConfiguration::set_captures_shadows_only(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::set_captures_shadows_only_available() -> Bool
+pub fn SCStreamConfiguration::set_channel_count(Self, Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::set_channel_count_available() -> Bool
+pub fn[S : @CoreFoundation.AsCFString] SCStreamConfiguration::set_color_matrix(Self, S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::set_color_matrix_available() -> Bool
+pub fn[S : @CoreFoundation.AsCFString] SCStreamConfiguration::set_color_space_name(Self, S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::set_color_space_name_available() -> Bool
+pub fn SCStreamConfiguration::set_destination_rect(Self, @CoreFoundation.CGRect) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::set_destination_rect_available() -> Bool
+pub fn SCStreamConfiguration::set_excludes_current_process_audio(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::set_excludes_current_process_audio_available() -> Bool
+pub fn SCStreamConfiguration::set_height(Self, UInt64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::set_height_available() -> Bool
+pub fn SCStreamConfiguration::set_ignore_global_clip_display(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::set_ignore_global_clip_display_available() -> Bool
+pub fn SCStreamConfiguration::set_ignore_global_clip_single_window(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::set_ignore_global_clip_single_window_available() -> Bool
+pub fn SCStreamConfiguration::set_ignore_shadows_display(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::set_ignore_shadows_display_available() -> Bool
+pub fn SCStreamConfiguration::set_ignore_shadows_single_window(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::set_ignore_shadows_single_window_available() -> Bool
+pub fn SCStreamConfiguration::set_include_child_windows(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::set_include_child_windows_available() -> Bool
+pub fn[S : @Foundation.ToNSString] SCStreamConfiguration::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::set_keys_available() -> Bool
+pub fn SCStreamConfiguration::set_microphone_capture_device_id(Self, @Foundation.NSString?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::set_microphone_capture_device_id_available() -> Bool
+pub fn SCStreamConfiguration::set_minimum_frame_interval(Self, @CoreMedia.CMTime) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::set_minimum_frame_interval_available() -> Bool
+pub fn SCStreamConfiguration::set_pixel_format(Self, UInt32) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::set_pixel_format_available() -> Bool
+pub fn SCStreamConfiguration::set_presenter_overlay_privacy_alert_setting(Self, SCPresenterOverlayAlertSetting) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::set_presenter_overlay_privacy_alert_setting_available() -> Bool
+pub fn SCStreamConfiguration::set_preserves_aspect_ratio(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::set_preserves_aspect_ratio_available() -> Bool
+pub fn SCStreamConfiguration::set_queue_depth(Self, Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::set_queue_depth_available() -> Bool
+pub fn SCStreamConfiguration::set_sample_rate(Self, Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::set_sample_rate_available() -> Bool
+pub fn SCStreamConfiguration::set_scales_to_fit(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::set_scales_to_fit_available() -> Bool
+pub fn SCStreamConfiguration::set_should_be_opaque(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::set_should_be_opaque_available() -> Bool
+pub fn SCStreamConfiguration::set_show_mouse_clicks(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::set_show_mouse_clicks_available() -> Bool
+pub fn SCStreamConfiguration::set_shows_cursor(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::set_shows_cursor_available() -> Bool
+pub fn SCStreamConfiguration::set_source_rect(Self, @CoreFoundation.CGRect) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::set_source_rect_available() -> Bool
+pub fn SCStreamConfiguration::set_stream_name(Self, @Foundation.NSString?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::set_stream_name_available() -> Bool
+pub fn SCStreamConfiguration::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::set_version_available() -> Bool
+pub fn SCStreamConfiguration::set_width(Self, UInt64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::set_width_available() -> Bool
+pub fn SCStreamConfiguration::should_be_opaque(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::should_be_opaque_available() -> Bool
+pub fn SCStreamConfiguration::show_mouse_clicks(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::show_mouse_clicks_available() -> Bool
+pub fn SCStreamConfiguration::shows_cursor(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::shows_cursor_available() -> Bool
+pub fn SCStreamConfiguration::source_rect(Self) -> @CoreFoundation.CGRect raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::source_rect_available() -> Bool
+pub fn SCStreamConfiguration::static_class() -> @Objc2Runtime.Class?
+pub fn SCStreamConfiguration::stream_configuration_with_preset(SCStreamConfigurationPreset) -> Self raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::stream_configuration_with_preset_available() -> Bool
+pub fn SCStreamConfiguration::stream_name(Self) -> String? raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::stream_name_available() -> Bool
+pub fn SCStreamConfiguration::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::superclass_available() -> Bool
+pub fn SCStreamConfiguration::tap(Self, (Self) -> Unit) -> Self
+pub fn SCStreamConfiguration::to_string(Self) -> String
+pub fn SCStreamConfiguration::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::use_stored_accessor_available() -> Bool
+pub fn SCStreamConfiguration::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::version_available() -> Bool
+pub fn SCStreamConfiguration::width(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn SCStreamConfiguration::width_available() -> Bool
+pub impl Eq for SCStreamConfiguration
+pub impl Hash for SCStreamConfiguration
+pub impl Show for SCStreamConfiguration
+pub impl @Foundation.IsNSObject for SCStreamConfiguration
+pub impl @Objc2Runtime.ObjCObject for SCStreamConfiguration
+pub impl IsSCStreamConfiguration for SCStreamConfiguration
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct SCStreamConfigurationPreset(Int64)
+pub fn SCStreamConfigurationPreset::capture_hdr_recording_preserved_sdrhdr10() -> Self
+pub fn SCStreamConfigurationPreset::capture_hdr_screenshot_canonical_display() -> Self
+pub fn SCStreamConfigurationPreset::capture_hdr_screenshot_local_display() -> Self
+pub fn SCStreamConfigurationPreset::capture_hdr_stream_canonical_display() -> Self
+pub fn SCStreamConfigurationPreset::capture_hdr_stream_local_display() -> Self
+pub fn SCStreamConfigurationPreset::compare(Self, Self) -> Int32
+pub fn SCStreamConfigurationPreset::equal(Self, Self) -> Bool
+pub fn SCStreamConfigurationPreset::from_raw(Int64) -> Self
+pub fn SCStreamConfigurationPreset::hash(Self) -> Int32
+pub fn SCStreamConfigurationPreset::hash_combine(Self, Hasher) -> Unit
+pub fn SCStreamConfigurationPreset::not_equal(Self, Self) -> Bool
+pub fn SCStreamConfigurationPreset::op_ge(Self, Self) -> Bool
+pub fn SCStreamConfigurationPreset::op_gt(Self, Self) -> Bool
+pub fn SCStreamConfigurationPreset::op_le(Self, Self) -> Bool
+pub fn SCStreamConfigurationPreset::op_lt(Self, Self) -> Bool
+pub fn SCStreamConfigurationPreset::output(Self, &Logger) -> Unit
+pub fn SCStreamConfigurationPreset::to_raw(Self) -> Int64
+pub fn SCStreamConfigurationPreset::to_repr(Self) -> @debug.Repr
+pub fn SCStreamConfigurationPreset::to_string(Self) -> String
+pub impl Show for SCStreamConfigurationPreset
+pub impl @Objc2Runtime.CEnum for SCStreamConfigurationPreset
+
+pub struct SCStreamDelegate(@Objc2Runtime.Object)
+pub fn SCStreamDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SCStreamDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn SCStreamDelegate::as_scstreamdelegate(Self) -> Self
+pub fn[S : @Objc2Runtime.ObjCObject] SCStreamDelegate::cast(S) -> Self?
+pub fn SCStreamDelegate::equal(Self, Self) -> Bool
+pub fn SCStreamDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn SCStreamDelegate::hash(Self) -> Int32
+pub fn SCStreamDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn SCStreamDelegate::not_equal(Self, Self) -> Bool
+pub fn SCStreamDelegate::on_did_stop_with_error(@Objc2Runtime.ClassDecl, (Self, SCStream, @Foundation.NSError) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn SCStreamDelegate::on_output_video_effect_did_start_for_stream(@Objc2Runtime.ClassDecl, (Self, SCStream) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn SCStreamDelegate::on_output_video_effect_did_stop_for_stream(@Objc2Runtime.ClassDecl, (Self, SCStream) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn SCStreamDelegate::on_stream_did_become_active(@Objc2Runtime.ClassDecl, (Self, SCStream) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn SCStreamDelegate::on_stream_did_become_inactive(@Objc2Runtime.ClassDecl, (Self, SCStream) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn SCStreamDelegate::output(Self, &Logger) -> Unit
+pub fn SCStreamDelegate::output_video_effect_did_start_for_stream(Self, SCStream) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCStreamDelegate::output_video_effect_did_start_for_stream_available() -> Bool
+pub fn SCStreamDelegate::output_video_effect_did_stop_for_stream(Self, SCStream) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCStreamDelegate::output_video_effect_did_stop_for_stream_available() -> Bool
+pub fn SCStreamDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn SCStreamDelegate::stream(Self, SCStream, did_stop_with_error~ : @Foundation.NSError) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCStreamDelegate::stream_available() -> Bool
+pub fn SCStreamDelegate::stream_did_become_active(Self, SCStream) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCStreamDelegate::stream_did_become_active_available() -> Bool
+pub fn SCStreamDelegate::stream_did_become_inactive(Self, SCStream) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCStreamDelegate::stream_did_become_inactive_available() -> Bool
+pub fn SCStreamDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn SCStreamDelegate::to_string(Self) -> String
+pub impl Eq for SCStreamDelegate
+pub impl Hash for SCStreamDelegate
+pub impl Show for SCStreamDelegate
+pub impl @Objc2Runtime.ObjCObject for SCStreamDelegate
+pub impl IsSCStreamDelegate for SCStreamDelegate
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct SCStreamErrorCode(Int64)
+pub fn SCStreamErrorCode::attempt_to_config_state() -> Self
+pub fn SCStreamErrorCode::attempt_to_start_stream_state() -> Self
+pub fn SCStreamErrorCode::attempt_to_stop_stream_state() -> Self
+pub fn SCStreamErrorCode::attempt_to_update_filter_state() -> Self
+pub fn SCStreamErrorCode::compare(Self, Self) -> Int32
+pub fn SCStreamErrorCode::equal(Self, Self) -> Bool
+pub fn SCStreamErrorCode::failed_application_connection_interrupted() -> Self
+pub fn SCStreamErrorCode::failed_application_connection_invalid() -> Self
+pub fn SCStreamErrorCode::failed_no_matching_application_context() -> Self
+pub fn SCStreamErrorCode::failed_to_start() -> Self
+pub fn SCStreamErrorCode::failed_to_start_audio_capture() -> Self
+pub fn SCStreamErrorCode::failed_to_start_microphone_capture() -> Self
+pub fn SCStreamErrorCode::failed_to_stop_audio_capture() -> Self
+pub fn SCStreamErrorCode::from_raw(Int64) -> Self
+pub fn SCStreamErrorCode::hash(Self) -> Int32
+pub fn SCStreamErrorCode::hash_combine(Self, Hasher) -> Unit
+pub fn SCStreamErrorCode::insufficient_storage() -> Self
+pub fn SCStreamErrorCode::internal_error() -> Self
+pub fn SCStreamErrorCode::invalid_parameter() -> Self
+pub fn SCStreamErrorCode::missing_background_mode() -> Self
+pub fn SCStreamErrorCode::missing_entitlements() -> Self
+pub fn SCStreamErrorCode::no_capture_source() -> Self
+pub fn SCStreamErrorCode::no_display_list() -> Self
+pub fn SCStreamErrorCode::no_window_list() -> Self
+pub fn SCStreamErrorCode::not_equal(Self, Self) -> Bool
+pub fn SCStreamErrorCode::not_supported() -> Self
+pub fn SCStreamErrorCode::op_ge(Self, Self) -> Bool
+pub fn SCStreamErrorCode::op_gt(Self, Self) -> Bool
+pub fn SCStreamErrorCode::op_le(Self, Self) -> Bool
+pub fn SCStreamErrorCode::op_lt(Self, Self) -> Bool
+pub fn SCStreamErrorCode::output(Self, &Logger) -> Unit
+pub fn SCStreamErrorCode::removing_stream() -> Self
+pub fn SCStreamErrorCode::system_stopped_stream() -> Self
+pub fn SCStreamErrorCode::to_raw(Self) -> Int64
+pub fn SCStreamErrorCode::to_repr(Self) -> @debug.Repr
+pub fn SCStreamErrorCode::to_string(Self) -> String
+pub fn SCStreamErrorCode::user_declined() -> Self
+pub fn SCStreamErrorCode::user_stopped() -> Self
+pub impl Show for SCStreamErrorCode
+pub impl @Objc2Runtime.CEnum for SCStreamErrorCode
+
+pub struct SCStreamOutput(@Objc2Runtime.Object)
+pub fn SCStreamOutput::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SCStreamOutput::as_object(Self) -> @Objc2Runtime.Object
+pub fn SCStreamOutput::as_scstreamoutput(Self) -> Self
+pub fn[S : @Objc2Runtime.ObjCObject] SCStreamOutput::cast(S) -> Self?
+pub fn SCStreamOutput::equal(Self, Self) -> Bool
+pub fn SCStreamOutput::from_object(@Objc2Runtime.Object) -> Self
+pub fn SCStreamOutput::hash(Self) -> Int32
+pub fn SCStreamOutput::hash_combine(Self, Hasher) -> Unit
+pub fn SCStreamOutput::not_equal(Self, Self) -> Bool
+pub fn SCStreamOutput::on_did_output_sample_buffer(@Objc2Runtime.ClassDecl, (Self, SCStream, @CoreMedia.CMSampleBuffer, SCStreamOutputType) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn SCStreamOutput::output(Self, &Logger) -> Unit
+pub fn SCStreamOutput::static_class() -> @Objc2Runtime.Class?
+pub fn SCStreamOutput::stream(Self, SCStream, did_output_sample_buffer~ : @CoreMedia.CMSampleBuffer, of_type~ : SCStreamOutputType) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCStreamOutput::stream_available() -> Bool
+pub fn SCStreamOutput::tap(Self, (Self) -> Unit) -> Self
+pub fn SCStreamOutput::to_string(Self) -> String
+pub impl Eq for SCStreamOutput
+pub impl Hash for SCStreamOutput
+pub impl Show for SCStreamOutput
+pub impl @Objc2Runtime.ObjCObject for SCStreamOutput
+pub impl IsSCStreamOutput for SCStreamOutput
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct SCStreamOutputType(Int64)
+pub fn SCStreamOutputType::audio() -> Self
+pub fn SCStreamOutputType::compare(Self, Self) -> Int32
+pub fn SCStreamOutputType::equal(Self, Self) -> Bool
+pub fn SCStreamOutputType::from_raw(Int64) -> Self
+pub fn SCStreamOutputType::hash(Self) -> Int32
+pub fn SCStreamOutputType::hash_combine(Self, Hasher) -> Unit
+pub fn SCStreamOutputType::microphone() -> Self
+pub fn SCStreamOutputType::not_equal(Self, Self) -> Bool
+pub fn SCStreamOutputType::op_ge(Self, Self) -> Bool
+pub fn SCStreamOutputType::op_gt(Self, Self) -> Bool
+pub fn SCStreamOutputType::op_le(Self, Self) -> Bool
+pub fn SCStreamOutputType::op_lt(Self, Self) -> Bool
+pub fn SCStreamOutputType::output(Self, &Logger) -> Unit
+pub fn SCStreamOutputType::screen() -> Self
+pub fn SCStreamOutputType::to_raw(Self) -> Int64
+pub fn SCStreamOutputType::to_repr(Self) -> @debug.Repr
+pub fn SCStreamOutputType::to_string(Self) -> String
+pub impl Show for SCStreamOutputType
+pub impl @Objc2Runtime.CEnum for SCStreamOutputType
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct SCStreamType(Int64)
+pub fn SCStreamType::compare(Self, Self) -> Int32
+pub fn SCStreamType::display() -> Self
+pub fn SCStreamType::equal(Self, Self) -> Bool
+pub fn SCStreamType::from_raw(Int64) -> Self
+pub fn SCStreamType::hash(Self) -> Int32
+pub fn SCStreamType::hash_combine(Self, Hasher) -> Unit
+pub fn SCStreamType::not_equal(Self, Self) -> Bool
+pub fn SCStreamType::op_ge(Self, Self) -> Bool
+pub fn SCStreamType::op_gt(Self, Self) -> Bool
+pub fn SCStreamType::op_le(Self, Self) -> Bool
+pub fn SCStreamType::op_lt(Self, Self) -> Bool
+pub fn SCStreamType::output(Self, &Logger) -> Unit
+pub fn SCStreamType::to_raw(Self) -> Int64
+pub fn SCStreamType::to_repr(Self) -> @debug.Repr
+pub fn SCStreamType::to_string(Self) -> String
+pub fn SCStreamType::window() -> Self
+pub impl Show for SCStreamType
+pub impl @Objc2Runtime.CEnum for SCStreamType
+
+pub struct SCVideoEffectOutput(@Objc2Runtime.Object)
+pub fn SCVideoEffectOutput::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCVideoEffectOutput::access_instance_variables_directly_available() -> Bool
+pub fn SCVideoEffectOutput::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SCVideoEffectOutput::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn SCVideoEffectOutput::alloc_available() -> Bool
+pub fn SCVideoEffectOutput::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SCVideoEffectOutput::as_object(Self) -> @Objc2Runtime.Object
+pub fn SCVideoEffectOutput::as_scvideoeffectoutput(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SCVideoEffectOutput::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCVideoEffectOutput::automatically_notifies_observers_for_key_available() -> Bool
+pub fn SCVideoEffectOutput::camera_device(Self) -> @AVFoundation.AVCaptureDevice raise @Objc2Runtime.CocoaError
+pub fn SCVideoEffectOutput::camera_device_available() -> Bool
+pub fn SCVideoEffectOutput::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCVideoEffectOutput::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn SCVideoEffectOutput::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCVideoEffectOutput::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] SCVideoEffectOutput::cast(S) -> Self?
+pub fn SCVideoEffectOutput::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SCVideoEffectOutput::class_available() -> Bool
+pub fn SCVideoEffectOutput::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn SCVideoEffectOutput::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn SCVideoEffectOutput::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SCVideoEffectOutput::class_for_keyed_unarchiver_available() -> Bool
+pub fn SCVideoEffectOutput::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCVideoEffectOutput::conforms_to_protocol_available() -> Bool
+pub fn SCVideoEffectOutput::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn SCVideoEffectOutput::debug_description_available() -> Bool
+pub fn SCVideoEffectOutput::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn SCVideoEffectOutput::description_available() -> Bool
+pub fn SCVideoEffectOutput::equal(Self, Self) -> Bool
+pub fn SCVideoEffectOutput::from_object(@Objc2Runtime.Object) -> Self
+pub fn SCVideoEffectOutput::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn SCVideoEffectOutput::hash_available() -> Bool
+pub fn SCVideoEffectOutput::hash_combine(Self, Hasher) -> Unit
+pub fn SCVideoEffectOutput::init_with_camera_device(Self, @AVFoundation.AVCaptureDevice) -> Self raise @Objc2Runtime.CocoaError
+pub fn SCVideoEffectOutput::init_with_camera_device_available() -> Bool
+pub fn SCVideoEffectOutput::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCVideoEffectOutput::initialize_available() -> Bool
+pub fn SCVideoEffectOutput::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn SCVideoEffectOutput::instance_method_signature_for_selector_available() -> Bool
+pub fn SCVideoEffectOutput::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCVideoEffectOutput::instances_respond_to_selector_available() -> Bool
+pub fn SCVideoEffectOutput::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCVideoEffectOutput::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] SCVideoEffectOutput::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn SCVideoEffectOutput::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn SCVideoEffectOutput::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCVideoEffectOutput::load_available() -> Bool
+pub fn SCVideoEffectOutput::not_equal(Self, Self) -> Bool
+pub fn SCVideoEffectOutput::output(Self, &Logger) -> Unit
+pub fn SCVideoEffectOutput::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCVideoEffectOutput::resolve_class_method_available() -> Bool
+pub fn SCVideoEffectOutput::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCVideoEffectOutput::resolve_instance_method_available() -> Bool
+pub fn SCVideoEffectOutput::set_camera_device(Self, @AVFoundation.AVCaptureDevice) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCVideoEffectOutput::set_camera_device_available() -> Bool
+pub fn[S : @Foundation.ToNSString] SCVideoEffectOutput::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCVideoEffectOutput::set_keys_available() -> Bool
+pub fn SCVideoEffectOutput::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCVideoEffectOutput::set_version_available() -> Bool
+pub fn SCVideoEffectOutput::static_class() -> @Objc2Runtime.Class?
+pub fn SCVideoEffectOutput::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SCVideoEffectOutput::superclass_available() -> Bool
+pub fn SCVideoEffectOutput::tap(Self, (Self) -> Unit) -> Self
+pub fn SCVideoEffectOutput::to_string(Self) -> String
+pub fn SCVideoEffectOutput::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCVideoEffectOutput::use_stored_accessor_available() -> Bool
+pub fn SCVideoEffectOutput::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn SCVideoEffectOutput::version_available() -> Bool
+pub impl Eq for SCVideoEffectOutput
+pub impl Hash for SCVideoEffectOutput
+pub impl Show for SCVideoEffectOutput
+pub impl @Foundation.IsNSObject for SCVideoEffectOutput
+pub impl @Objc2Runtime.ObjCObject for SCVideoEffectOutput
+pub impl IsSCVideoEffectOutput for SCVideoEffectOutput
+
+pub struct SCWindow(@Objc2Runtime.Object)
+pub fn SCWindow::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCWindow::access_instance_variables_directly_available() -> Bool
+pub fn SCWindow::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SCWindow::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn SCWindow::alloc_available() -> Bool
+pub fn SCWindow::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SCWindow::as_object(Self) -> @Objc2Runtime.Object
+pub fn SCWindow::as_scwindow(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SCWindow::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCWindow::automatically_notifies_observers_for_key_available() -> Bool
+pub fn SCWindow::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCWindow::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn SCWindow::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCWindow::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] SCWindow::cast(S) -> Self?
+pub fn SCWindow::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SCWindow::class_available() -> Bool
+pub fn SCWindow::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn SCWindow::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn SCWindow::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SCWindow::class_for_keyed_unarchiver_available() -> Bool
+pub fn SCWindow::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCWindow::conforms_to_protocol_available() -> Bool
+pub fn SCWindow::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn SCWindow::debug_description_available() -> Bool
+pub fn SCWindow::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn SCWindow::description_available() -> Bool
+pub fn SCWindow::equal(Self, Self) -> Bool
+pub fn SCWindow::frame(Self) -> @CoreFoundation.CGRect raise @Objc2Runtime.CocoaError
+pub fn SCWindow::frame_available() -> Bool
+pub fn SCWindow::from_object(@Objc2Runtime.Object) -> Self
+pub fn SCWindow::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn SCWindow::hash_available() -> Bool
+pub fn SCWindow::hash_combine(Self, Hasher) -> Unit
+pub fn SCWindow::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCWindow::initialize_available() -> Bool
+pub fn SCWindow::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn SCWindow::instance_method_signature_for_selector_available() -> Bool
+pub fn SCWindow::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCWindow::instances_respond_to_selector_available() -> Bool
+pub fn SCWindow::is_active(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCWindow::is_active_available() -> Bool
+pub fn SCWindow::is_on_screen(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCWindow::is_on_screen_available() -> Bool
+pub fn SCWindow::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCWindow::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] SCWindow::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn SCWindow::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn SCWindow::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCWindow::load_available() -> Bool
+pub fn SCWindow::not_equal(Self, Self) -> Bool
+pub fn SCWindow::output(Self, &Logger) -> Unit
+pub fn SCWindow::owning_application(Self) -> SCRunningApplication? raise @Objc2Runtime.CocoaError
+pub fn SCWindow::owning_application_available() -> Bool
+pub fn SCWindow::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCWindow::resolve_class_method_available() -> Bool
+pub fn SCWindow::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCWindow::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] SCWindow::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCWindow::set_keys_available() -> Bool
+pub fn SCWindow::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCWindow::set_version_available() -> Bool
+pub fn SCWindow::static_class() -> @Objc2Runtime.Class?
+pub fn SCWindow::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SCWindow::superclass_available() -> Bool
+pub fn SCWindow::tap(Self, (Self) -> Unit) -> Self
+pub fn SCWindow::title(Self) -> String? raise @Objc2Runtime.CocoaError
+pub fn SCWindow::title_available() -> Bool
+pub fn SCWindow::to_string(Self) -> String
+pub fn SCWindow::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCWindow::use_stored_accessor_available() -> Bool
+pub fn SCWindow::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn SCWindow::version_available() -> Bool
+pub fn SCWindow::window_id(Self) -> UInt32 raise @Objc2Runtime.CocoaError
+pub fn SCWindow::window_id_available() -> Bool
+pub fn SCWindow::window_layer(Self) -> Int64 raise @Objc2Runtime.CocoaError
+pub fn SCWindow::window_layer_available() -> Bool
+pub impl Eq for SCWindow
+pub impl Hash for SCWindow
+pub impl Show for SCWindow
+pub impl @Foundation.IsNSObject for SCWindow
+pub impl @Objc2Runtime.ObjCObject for SCWindow
+pub impl IsSCWindow for SCWindow
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsSCClipBufferingOutput {
+  fn as_scclipbufferingoutput(Self) -> SCClipBufferingOutput
+}
+
+pub(open) trait IsSCClipBufferingOutputDelegate {
+  fn as_scclipbufferingoutputdelegate(Self) -> SCClipBufferingOutputDelegate
+}
+
+pub(open) trait IsSCContentFilter {
+  fn as_sccontentfilter(Self) -> SCContentFilter
+}
+
+pub(open) trait IsSCContentSharingPicker {
+  fn as_sccontentsharingpicker(Self) -> SCContentSharingPicker
+}
+
+pub(open) trait IsSCContentSharingPickerConfiguration {
+  fn as_sccontentsharingpickerconfiguration(Self) -> SCContentSharingPickerConfiguration
+}
+
+pub(open) trait IsSCContentSharingPickerObserver {
+  fn as_sccontentsharingpickerobserver(Self) -> SCContentSharingPickerObserver
+}
+
+pub(open) trait IsSCDisplay {
+  fn as_scdisplay(Self) -> SCDisplay
+}
+
+pub(open) trait IsSCRecordingEditor {
+  fn as_screcordingeditor(Self) -> SCRecordingEditor
+}
+
+pub(open) trait IsSCRecordingEditorDelegate {
+  fn as_screcordingeditordelegate(Self) -> SCRecordingEditorDelegate
+}
+
+pub(open) trait IsSCRecordingOutput {
+  fn as_screcordingoutput(Self) -> SCRecordingOutput
+}
+
+pub(open) trait IsSCRecordingOutputConfiguration {
+  fn as_screcordingoutputconfiguration(Self) -> SCRecordingOutputConfiguration
+}
+
+pub(open) trait IsSCRecordingOutputDelegate {
+  fn as_screcordingoutputdelegate(Self) -> SCRecordingOutputDelegate
+}
+
+pub(open) trait IsSCRunningApplication {
+  fn as_scrunningapplication(Self) -> SCRunningApplication
+}
+
+pub(open) trait IsSCScreenshotConfiguration {
+  fn as_scscreenshotconfiguration(Self) -> SCScreenshotConfiguration
+}
+
+pub(open) trait IsSCScreenshotManager {
+  fn as_scscreenshotmanager(Self) -> SCScreenshotManager
+}
+
+pub(open) trait IsSCScreenshotOutput {
+  fn as_scscreenshotoutput(Self) -> SCScreenshotOutput
+}
+
+pub(open) trait IsSCShareableContent {
+  fn as_scshareablecontent(Self) -> SCShareableContent
+}
+
+pub(open) trait IsSCShareableContentInfo {
+  fn as_scshareablecontentinfo(Self) -> SCShareableContentInfo
+}
+
+pub(open) trait IsSCStream {
+  fn as_scstream(Self) -> SCStream
+}
+
+pub(open) trait IsSCStreamConfiguration {
+  fn as_scstreamconfiguration(Self) -> SCStreamConfiguration
+}
+
+pub(open) trait IsSCStreamDelegate {
+  fn as_scstreamdelegate(Self) -> SCStreamDelegate
+}
+
+pub(open) trait IsSCStreamOutput {
+  fn as_scstreamoutput(Self) -> SCStreamOutput
+}
+
+pub(open) trait IsSCVideoEffectOutput {
+  fn as_scvideoeffectoutput(Self) -> SCVideoEffectOutput
+}
+
+pub(open) trait IsSCWindow {
+  fn as_scwindow(Self) -> SCWindow
+}

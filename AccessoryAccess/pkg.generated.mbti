@@ -1,0 +1,372 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/AccessoryAccess"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/objc2/Dispatch",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/IOUSBHost",
+  "opraying/objc2/Objc2Runtime",
+}
+
+// Values
+pub const AAErrorCodeAccessoryListenerAlreadyRegistered : Int64 = 2
+
+pub const AAErrorCodeAccessoryNotAccessible : Int64 = 3
+
+pub const AAErrorCodeInternal : Int64 = 1
+
+pub const AAErrorCodeInvalidAccessoryState : Int64 = 4
+
+pub const AAUSBAccessoryMatchingCriteriaInterfaceMatchingOptionMatchAll : Int64 = 0
+
+pub const AAUSBAccessoryMatchingCriteriaInterfaceMatchingOptionMatchAny : Int64 = 1
+
+pub fn aa_error_domain() -> String?
+
+// Errors
+
+// Types and methods
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct AAErrorCode(Int64)
+pub fn AAErrorCode::accessory_listener_already_registered() -> Self
+pub fn AAErrorCode::accessory_not_accessible() -> Self
+pub fn AAErrorCode::compare(Self, Self) -> Int32
+pub fn AAErrorCode::equal(Self, Self) -> Bool
+pub fn AAErrorCode::from_raw(Int64) -> Self
+pub fn AAErrorCode::hash(Self) -> Int32
+pub fn AAErrorCode::hash_combine(Self, Hasher) -> Unit
+pub fn AAErrorCode::internal() -> Self
+pub fn AAErrorCode::invalid_accessory_state() -> Self
+pub fn AAErrorCode::not_equal(Self, Self) -> Bool
+pub fn AAErrorCode::op_ge(Self, Self) -> Bool
+pub fn AAErrorCode::op_gt(Self, Self) -> Bool
+pub fn AAErrorCode::op_le(Self, Self) -> Bool
+pub fn AAErrorCode::op_lt(Self, Self) -> Bool
+pub fn AAErrorCode::output(Self, &Logger) -> Unit
+pub fn AAErrorCode::to_raw(Self) -> Int64
+pub fn AAErrorCode::to_repr(Self) -> @debug.Repr
+pub fn AAErrorCode::to_string(Self) -> String
+pub impl Show for AAErrorCode
+pub impl @Objc2Runtime.CEnum for AAErrorCode
+
+pub struct AAUSBAccessory(@Objc2Runtime.Object)
+pub fn AAUSBAccessory::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessory::access_instance_variables_directly_available() -> Bool
+pub fn AAUSBAccessory::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn AAUSBAccessory::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessory::alloc_available() -> Bool
+pub fn AAUSBAccessory::as_aausbaccessory(Self) -> Self
+pub fn AAUSBAccessory::as_nsobject(Self) -> @Foundation.NSObject
+pub fn AAUSBAccessory::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn AAUSBAccessory::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] AAUSBAccessory::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessory::automatically_notifies_observers_for_key_available() -> Bool
+pub fn AAUSBAccessory::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessory::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn AAUSBAccessory::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessory::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] AAUSBAccessory::cast(S) -> Self?
+pub fn AAUSBAccessory::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessory::class_available() -> Bool
+pub fn AAUSBAccessory::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessory::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn AAUSBAccessory::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessory::class_for_keyed_unarchiver_available() -> Bool
+pub fn AAUSBAccessory::close(Self, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn AAUSBAccessory::close_async(Self) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessory::close_async_available() -> Bool
+pub fn AAUSBAccessory::close_raw(Self, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessory::close_raw_available() -> Bool
+pub fn AAUSBAccessory::configuration_descriptor_data(Self) -> @Foundation.NSData? raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessory::configuration_descriptor_data_available() -> Bool
+pub fn AAUSBAccessory::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessory::conforms_to_protocol_available() -> Bool
+pub fn AAUSBAccessory::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessory::debug_description_available() -> Bool
+pub fn AAUSBAccessory::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessory::description_available() -> Bool
+pub fn AAUSBAccessory::device_descriptor_data(Self) -> @Foundation.NSData raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessory::device_descriptor_data_available() -> Bool
+pub fn AAUSBAccessory::equal(Self, Self) -> Bool
+pub fn AAUSBAccessory::from_object(@Objc2Runtime.Object) -> Self
+pub fn AAUSBAccessory::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessory::hash_available() -> Bool
+pub fn AAUSBAccessory::hash_combine(Self, Hasher) -> Unit
+pub fn AAUSBAccessory::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessory::initialize_available() -> Bool
+pub fn AAUSBAccessory::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessory::instance_method_signature_for_selector_available() -> Bool
+pub fn AAUSBAccessory::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessory::instances_respond_to_selector_available() -> Bool
+pub fn AAUSBAccessory::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessory::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] AAUSBAccessory::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessory::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn AAUSBAccessory::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessory::load_available() -> Bool
+pub fn AAUSBAccessory::not_equal(Self, Self) -> Bool
+pub fn AAUSBAccessory::open_with_service_queue(Self, @Dispatch.DispatchQueue?, (@IOUSBHost.IOUSBHostDevice, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn AAUSBAccessory::open_with_service_queue_async(Self, @Dispatch.DispatchQueue?) -> @IOUSBHost.IOUSBHostDevice? raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessory::open_with_service_queue_async_available() -> Bool
+pub fn AAUSBAccessory::open_with_service_queue_raw(Self, @Dispatch.DispatchQueue?, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessory::open_with_service_queue_raw_available() -> Bool
+pub fn AAUSBAccessory::output(Self, &Logger) -> Unit
+pub fn AAUSBAccessory::registry_id(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessory::registry_id_available() -> Bool
+pub fn AAUSBAccessory::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessory::resolve_class_method_available() -> Bool
+pub fn AAUSBAccessory::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessory::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] AAUSBAccessory::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessory::set_keys_available() -> Bool
+pub fn AAUSBAccessory::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessory::set_version_available() -> Bool
+pub fn AAUSBAccessory::static_class() -> @Objc2Runtime.Class?
+pub fn AAUSBAccessory::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessory::superclass_available() -> Bool
+pub fn AAUSBAccessory::supports_secure_coding() -> Bool raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessory::supports_secure_coding_available() -> Bool
+pub fn AAUSBAccessory::tap(Self, (Self) -> Unit) -> Self
+pub fn AAUSBAccessory::to_string(Self) -> String
+pub fn AAUSBAccessory::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessory::use_stored_accessor_available() -> Bool
+pub fn AAUSBAccessory::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessory::version_available() -> Bool
+pub impl Eq for AAUSBAccessory
+pub impl Hash for AAUSBAccessory
+pub impl Show for AAUSBAccessory
+pub impl IsAAUSBAccessory for AAUSBAccessory
+pub impl @Foundation.IsNSObject for AAUSBAccessory
+pub impl @Objc2Runtime.ObjCObject for AAUSBAccessory
+
+pub struct AAUSBAccessoryListener(@Objc2Runtime.Object)
+pub fn AAUSBAccessoryListener::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn AAUSBAccessoryListener::as_aausbaccessorylistener(Self) -> Self
+pub fn AAUSBAccessoryListener::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] AAUSBAccessoryListener::cast(S) -> Self?
+pub fn AAUSBAccessoryListener::equal(Self, Self) -> Bool
+pub fn AAUSBAccessoryListener::from_object(@Objc2Runtime.Object) -> Self
+pub fn AAUSBAccessoryListener::hash(Self) -> Int32
+pub fn AAUSBAccessoryListener::hash_combine(Self, Hasher) -> Unit
+pub fn AAUSBAccessoryListener::not_equal(Self, Self) -> Bool
+pub fn AAUSBAccessoryListener::on_usb_accessory_did_connect(@Objc2Runtime.ClassDecl, (Self, AAUSBAccessory) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn AAUSBAccessoryListener::on_usb_accessory_did_disconnect(@Objc2Runtime.ClassDecl, (Self, AAUSBAccessory) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn AAUSBAccessoryListener::output(Self, &Logger) -> Unit
+pub fn AAUSBAccessoryListener::static_class() -> @Objc2Runtime.Class?
+pub fn AAUSBAccessoryListener::tap(Self, (Self) -> Unit) -> Self
+pub fn AAUSBAccessoryListener::to_string(Self) -> String
+pub fn AAUSBAccessoryListener::usb_accessory_did_connect(Self, AAUSBAccessory) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessoryListener::usb_accessory_did_connect_available() -> Bool
+pub fn AAUSBAccessoryListener::usb_accessory_did_disconnect(Self, AAUSBAccessory) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessoryListener::usb_accessory_did_disconnect_available() -> Bool
+pub impl Eq for AAUSBAccessoryListener
+pub impl Hash for AAUSBAccessoryListener
+pub impl Show for AAUSBAccessoryListener
+pub impl IsAAUSBAccessoryListener for AAUSBAccessoryListener
+pub impl @Objc2Runtime.ObjCObject for AAUSBAccessoryListener
+
+pub struct AAUSBAccessoryManager(@Objc2Runtime.Object)
+pub fn AAUSBAccessoryManager::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessoryManager::access_instance_variables_directly_available() -> Bool
+pub fn AAUSBAccessoryManager::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn AAUSBAccessoryManager::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessoryManager::alloc_available() -> Bool
+pub fn AAUSBAccessoryManager::as_aausbaccessorymanager(Self) -> Self
+pub fn AAUSBAccessoryManager::as_nsobject(Self) -> @Foundation.NSObject
+pub fn AAUSBAccessoryManager::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] AAUSBAccessoryManager::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessoryManager::automatically_notifies_observers_for_key_available() -> Bool
+pub fn AAUSBAccessoryManager::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessoryManager::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn AAUSBAccessoryManager::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessoryManager::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] AAUSBAccessoryManager::cast(S) -> Self?
+pub fn AAUSBAccessoryManager::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessoryManager::class_available() -> Bool
+pub fn AAUSBAccessoryManager::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessoryManager::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn AAUSBAccessoryManager::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessoryManager::class_for_keyed_unarchiver_available() -> Bool
+pub fn AAUSBAccessoryManager::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessoryManager::conforms_to_protocol_available() -> Bool
+pub fn AAUSBAccessoryManager::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessoryManager::debug_description_available() -> Bool
+pub fn AAUSBAccessoryManager::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessoryManager::description_available() -> Bool
+pub fn AAUSBAccessoryManager::equal(Self, Self) -> Bool
+pub fn AAUSBAccessoryManager::from_object(@Objc2Runtime.Object) -> Self
+pub fn AAUSBAccessoryManager::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessoryManager::hash_available() -> Bool
+pub fn AAUSBAccessoryManager::hash_combine(Self, Hasher) -> Unit
+pub fn AAUSBAccessoryManager::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessoryManager::initialize_available() -> Bool
+pub fn AAUSBAccessoryManager::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessoryManager::instance_method_signature_for_selector_available() -> Bool
+pub fn AAUSBAccessoryManager::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessoryManager::instances_respond_to_selector_available() -> Bool
+pub fn AAUSBAccessoryManager::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessoryManager::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] AAUSBAccessoryManager::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessoryManager::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn AAUSBAccessoryManager::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessoryManager::load_available() -> Bool
+pub fn AAUSBAccessoryManager::not_equal(Self, Self) -> Bool
+pub fn AAUSBAccessoryManager::output(Self, &Logger) -> Unit
+pub fn AAUSBAccessoryManager::register_listener(Self, AAUSBAccessoryListener, with_matching_criteria~ : @Foundation.NSArrayOf[AAUSBAccessoryMatchingCriteria], completion_handler~ : (@Foundation.NSArray, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn AAUSBAccessoryManager::register_listener_async(Self, AAUSBAccessoryListener, with_matching_criteria~ : @Foundation.NSArrayOf[AAUSBAccessoryMatchingCriteria]) -> @Foundation.NSArray? raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessoryManager::register_listener_async_available() -> Bool
+pub fn AAUSBAccessoryManager::register_listener_raw(Self, AAUSBAccessoryListener, with_matching_criteria~ : @Foundation.NSArrayOf[AAUSBAccessoryMatchingCriteria], completion_handler~ : @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessoryManager::register_listener_raw_available() -> Bool
+pub fn AAUSBAccessoryManager::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessoryManager::resolve_class_method_available() -> Bool
+pub fn AAUSBAccessoryManager::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessoryManager::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] AAUSBAccessoryManager::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessoryManager::set_keys_available() -> Bool
+pub fn AAUSBAccessoryManager::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessoryManager::set_version_available() -> Bool
+pub fn AAUSBAccessoryManager::shared_manager() -> Self raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessoryManager::shared_manager_available() -> Bool
+pub fn AAUSBAccessoryManager::static_class() -> @Objc2Runtime.Class?
+pub fn AAUSBAccessoryManager::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessoryManager::superclass_available() -> Bool
+pub fn AAUSBAccessoryManager::tap(Self, (Self) -> Unit) -> Self
+pub fn AAUSBAccessoryManager::to_string(Self) -> String
+pub fn AAUSBAccessoryManager::unregister_listener(Self, AAUSBAccessoryListener, () -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn AAUSBAccessoryManager::unregister_listener_async(Self, AAUSBAccessoryListener) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessoryManager::unregister_listener_async_available() -> Bool
+pub fn AAUSBAccessoryManager::unregister_listener_raw(Self, AAUSBAccessoryListener, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessoryManager::unregister_listener_raw_available() -> Bool
+pub fn AAUSBAccessoryManager::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessoryManager::use_stored_accessor_available() -> Bool
+pub fn AAUSBAccessoryManager::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessoryManager::version_available() -> Bool
+pub impl Eq for AAUSBAccessoryManager
+pub impl Hash for AAUSBAccessoryManager
+pub impl Show for AAUSBAccessoryManager
+pub impl IsAAUSBAccessoryManager for AAUSBAccessoryManager
+pub impl @Foundation.IsNSObject for AAUSBAccessoryManager
+pub impl @Objc2Runtime.ObjCObject for AAUSBAccessoryManager
+
+pub struct AAUSBAccessoryMatchingCriteria(@Objc2Runtime.Object)
+pub fn AAUSBAccessoryMatchingCriteria::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessoryMatchingCriteria::access_instance_variables_directly_available() -> Bool
+pub fn AAUSBAccessoryMatchingCriteria::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn AAUSBAccessoryMatchingCriteria::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessoryMatchingCriteria::alloc_available() -> Bool
+pub fn AAUSBAccessoryMatchingCriteria::as_aausbaccessorymatchingcriteria(Self) -> Self
+pub fn AAUSBAccessoryMatchingCriteria::as_nsobject(Self) -> @Foundation.NSObject
+pub fn AAUSBAccessoryMatchingCriteria::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] AAUSBAccessoryMatchingCriteria::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessoryMatchingCriteria::automatically_notifies_observers_for_key_available() -> Bool
+pub fn AAUSBAccessoryMatchingCriteria::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessoryMatchingCriteria::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn AAUSBAccessoryMatchingCriteria::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessoryMatchingCriteria::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] AAUSBAccessoryMatchingCriteria::cast(S) -> Self?
+pub fn AAUSBAccessoryMatchingCriteria::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessoryMatchingCriteria::class_available() -> Bool
+pub fn AAUSBAccessoryMatchingCriteria::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessoryMatchingCriteria::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn AAUSBAccessoryMatchingCriteria::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessoryMatchingCriteria::class_for_keyed_unarchiver_available() -> Bool
+pub fn AAUSBAccessoryMatchingCriteria::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessoryMatchingCriteria::conforms_to_protocol_available() -> Bool
+pub fn AAUSBAccessoryMatchingCriteria::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessoryMatchingCriteria::debug_description_available() -> Bool
+pub fn AAUSBAccessoryMatchingCriteria::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessoryMatchingCriteria::description_available() -> Bool
+pub fn AAUSBAccessoryMatchingCriteria::equal(Self, Self) -> Bool
+pub fn AAUSBAccessoryMatchingCriteria::from_object(@Objc2Runtime.Object) -> Self
+pub fn AAUSBAccessoryMatchingCriteria::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessoryMatchingCriteria::hash_available() -> Bool
+pub fn AAUSBAccessoryMatchingCriteria::hash_combine(Self, Hasher) -> Unit
+pub fn AAUSBAccessoryMatchingCriteria::init_with_device_matching_dictionary(Self, @Foundation.NSDictionary) -> Self? raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessoryMatchingCriteria::init_with_device_matching_dictionary_available() -> Bool
+pub fn AAUSBAccessoryMatchingCriteria::init_with_device_matching_dictionary_interface_matching_dictionaries(Self, @Foundation.NSDictionary?, @Foundation.NSArray, interface_matching_option~ : AAUSBAccessoryMatchingCriteriaInterfaceMatchingOption) -> Self? raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessoryMatchingCriteria::init_with_device_matching_dictionary_interface_matching_dictionaries_available() -> Bool
+pub fn AAUSBAccessoryMatchingCriteria::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessoryMatchingCriteria::initialize_available() -> Bool
+pub fn AAUSBAccessoryMatchingCriteria::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessoryMatchingCriteria::instance_method_signature_for_selector_available() -> Bool
+pub fn AAUSBAccessoryMatchingCriteria::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessoryMatchingCriteria::instances_respond_to_selector_available() -> Bool
+pub fn AAUSBAccessoryMatchingCriteria::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessoryMatchingCriteria::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] AAUSBAccessoryMatchingCriteria::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessoryMatchingCriteria::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn AAUSBAccessoryMatchingCriteria::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessoryMatchingCriteria::load_available() -> Bool
+pub fn AAUSBAccessoryMatchingCriteria::not_equal(Self, Self) -> Bool
+pub fn AAUSBAccessoryMatchingCriteria::output(Self, &Logger) -> Unit
+pub fn AAUSBAccessoryMatchingCriteria::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessoryMatchingCriteria::resolve_class_method_available() -> Bool
+pub fn AAUSBAccessoryMatchingCriteria::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessoryMatchingCriteria::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] AAUSBAccessoryMatchingCriteria::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessoryMatchingCriteria::set_keys_available() -> Bool
+pub fn AAUSBAccessoryMatchingCriteria::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessoryMatchingCriteria::set_version_available() -> Bool
+pub fn AAUSBAccessoryMatchingCriteria::static_class() -> @Objc2Runtime.Class?
+pub fn AAUSBAccessoryMatchingCriteria::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessoryMatchingCriteria::superclass_available() -> Bool
+pub fn AAUSBAccessoryMatchingCriteria::tap(Self, (Self) -> Unit) -> Self
+pub fn AAUSBAccessoryMatchingCriteria::to_string(Self) -> String
+pub fn AAUSBAccessoryMatchingCriteria::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessoryMatchingCriteria::use_stored_accessor_available() -> Bool
+pub fn AAUSBAccessoryMatchingCriteria::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn AAUSBAccessoryMatchingCriteria::version_available() -> Bool
+pub impl Eq for AAUSBAccessoryMatchingCriteria
+pub impl Hash for AAUSBAccessoryMatchingCriteria
+pub impl Show for AAUSBAccessoryMatchingCriteria
+pub impl IsAAUSBAccessoryMatchingCriteria for AAUSBAccessoryMatchingCriteria
+pub impl @Foundation.IsNSObject for AAUSBAccessoryMatchingCriteria
+pub impl @Objc2Runtime.ObjCObject for AAUSBAccessoryMatchingCriteria
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct AAUSBAccessoryMatchingCriteriaInterfaceMatchingOption(Int64)
+pub fn AAUSBAccessoryMatchingCriteriaInterfaceMatchingOption::compare(Self, Self) -> Int32
+pub fn AAUSBAccessoryMatchingCriteriaInterfaceMatchingOption::equal(Self, Self) -> Bool
+pub fn AAUSBAccessoryMatchingCriteriaInterfaceMatchingOption::from_raw(Int64) -> Self
+pub fn AAUSBAccessoryMatchingCriteriaInterfaceMatchingOption::hash(Self) -> Int32
+pub fn AAUSBAccessoryMatchingCriteriaInterfaceMatchingOption::hash_combine(Self, Hasher) -> Unit
+pub fn AAUSBAccessoryMatchingCriteriaInterfaceMatchingOption::match_all() -> Self
+pub fn AAUSBAccessoryMatchingCriteriaInterfaceMatchingOption::match_any() -> Self
+pub fn AAUSBAccessoryMatchingCriteriaInterfaceMatchingOption::not_equal(Self, Self) -> Bool
+pub fn AAUSBAccessoryMatchingCriteriaInterfaceMatchingOption::op_ge(Self, Self) -> Bool
+pub fn AAUSBAccessoryMatchingCriteriaInterfaceMatchingOption::op_gt(Self, Self) -> Bool
+pub fn AAUSBAccessoryMatchingCriteriaInterfaceMatchingOption::op_le(Self, Self) -> Bool
+pub fn AAUSBAccessoryMatchingCriteriaInterfaceMatchingOption::op_lt(Self, Self) -> Bool
+pub fn AAUSBAccessoryMatchingCriteriaInterfaceMatchingOption::output(Self, &Logger) -> Unit
+pub fn AAUSBAccessoryMatchingCriteriaInterfaceMatchingOption::to_raw(Self) -> Int64
+pub fn AAUSBAccessoryMatchingCriteriaInterfaceMatchingOption::to_repr(Self) -> @debug.Repr
+pub fn AAUSBAccessoryMatchingCriteriaInterfaceMatchingOption::to_string(Self) -> String
+pub impl Show for AAUSBAccessoryMatchingCriteriaInterfaceMatchingOption
+pub impl @Objc2Runtime.CEnum for AAUSBAccessoryMatchingCriteriaInterfaceMatchingOption
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsAAUSBAccessory {
+  fn as_aausbaccessory(Self) -> AAUSBAccessory
+}
+
+pub(open) trait IsAAUSBAccessoryListener {
+  fn as_aausbaccessorylistener(Self) -> AAUSBAccessoryListener
+}
+
+pub(open) trait IsAAUSBAccessoryManager {
+  fn as_aausbaccessorymanager(Self) -> AAUSBAccessoryManager
+}
+
+pub(open) trait IsAAUSBAccessoryMatchingCriteria {
+  fn as_aausbaccessorymatchingcriteria(Self) -> AAUSBAccessoryMatchingCriteria
+}

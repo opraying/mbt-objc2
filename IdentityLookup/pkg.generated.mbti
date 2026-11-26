@@ -1,0 +1,1023 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/IdentityLookup"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Objc2Runtime",
+}
+
+// Values
+pub const ILClassificationActionNone : Int64 = 0
+
+pub const ILClassificationActionReportJunk : Int64 = 2
+
+pub const ILClassificationActionReportJunkAndBlockSender : Int64 = 3
+
+pub const ILClassificationActionReportNotJunk : Int64 = 1
+
+pub const ILMessageFilterActionAllow : Int64 = 1
+
+pub const ILMessageFilterActionFilter : Int64 = 2
+
+pub const ILMessageFilterActionJunk : Int64 = 2
+
+pub const ILMessageFilterActionNone : Int64 = 0
+
+pub const ILMessageFilterActionPromotion : Int64 = 3
+
+pub const ILMessageFilterActionTransaction : Int64 = 4
+
+pub const ILMessageFilterErrorInvalidNetworkURL : Int64 = 2
+
+pub const ILMessageFilterErrorNetworkRequestFailed : Int64 = 4
+
+pub const ILMessageFilterErrorNetworkURLUnauthorized : Int64 = 3
+
+pub const ILMessageFilterErrorRedundantNetworkDeferral : Int64 = 5
+
+pub const ILMessageFilterErrorSystem : Int64 = 1
+
+pub const ILMessageFilterSubActionNone : Int64 = 0
+
+pub const ILMessageFilterSubActionPromotionalCoupons : Int64 = 20002
+
+pub const ILMessageFilterSubActionPromotionalOffers : Int64 = 20001
+
+pub const ILMessageFilterSubActionPromotionalOthers : Int64 = 20000
+
+pub const ILMessageFilterSubActionTransactionalCarrier : Int64 = 10006
+
+pub const ILMessageFilterSubActionTransactionalFinance : Int64 = 10001
+
+pub const ILMessageFilterSubActionTransactionalHealth : Int64 = 10004
+
+pub const ILMessageFilterSubActionTransactionalOrders : Int64 = 10002
+
+pub const ILMessageFilterSubActionTransactionalOthers : Int64 = 10000
+
+pub const ILMessageFilterSubActionTransactionalPublicServices : Int64 = 10008
+
+pub const ILMessageFilterSubActionTransactionalReminders : Int64 = 10003
+
+pub const ILMessageFilterSubActionTransactionalRewards : Int64 = 10007
+
+pub const ILMessageFilterSubActionTransactionalWeather : Int64 = 10005
+
+pub fn il_message_filter_error_domain() -> String?
+
+// Errors
+
+// Types and methods
+pub struct ILCallClassificationRequest(@Objc2Runtime.Object)
+pub fn ILCallClassificationRequest::access_instance_variables_directly() -> Bool
+pub fn ILCallClassificationRequest::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn ILCallClassificationRequest::alloc() -> Self
+pub fn ILCallClassificationRequest::as_ilcallclassificationrequest(Self) -> Self
+pub fn ILCallClassificationRequest::as_ilclassificationrequest(Self) -> ILClassificationRequest
+pub fn ILCallClassificationRequest::as_nsobject(Self) -> @Foundation.NSObject
+pub fn ILCallClassificationRequest::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn ILCallClassificationRequest::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] ILCallClassificationRequest::automatically_notifies_observers_for_key(S) -> Bool
+pub fn ILCallClassificationRequest::call_communications(Self) -> @Foundation.NSArrayOf[ILCallCommunication]
+pub fn ILCallClassificationRequest::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn ILCallClassificationRequest::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] ILCallClassificationRequest::cast(S) -> Self?
+pub fn ILCallClassificationRequest::class() -> @Objc2Runtime.Class
+pub fn ILCallClassificationRequest::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn ILCallClassificationRequest::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn ILCallClassificationRequest::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn ILCallClassificationRequest::debug_description() -> String?
+pub fn ILCallClassificationRequest::description() -> String?
+pub fn ILCallClassificationRequest::equal(Self, Self) -> Bool
+pub fn ILCallClassificationRequest::from_object(@Objc2Runtime.Object) -> Self
+pub fn ILCallClassificationRequest::hash() -> UInt64
+pub fn ILCallClassificationRequest::hash_combine(Self, Hasher) -> Unit
+pub fn ILCallClassificationRequest::initialize() -> Unit
+pub fn ILCallClassificationRequest::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn ILCallClassificationRequest::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn ILCallClassificationRequest::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] ILCallClassificationRequest::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn ILCallClassificationRequest::load() -> Unit
+pub fn ILCallClassificationRequest::new() -> Self
+pub fn ILCallClassificationRequest::not_equal(Self, Self) -> Bool
+pub fn ILCallClassificationRequest::output(Self, &Logger) -> Unit
+pub fn ILCallClassificationRequest::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn ILCallClassificationRequest::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] ILCallClassificationRequest::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn ILCallClassificationRequest::set_version(Int64) -> Unit
+pub fn ILCallClassificationRequest::static_class() -> @Objc2Runtime.Class?
+pub fn ILCallClassificationRequest::superclass() -> @Objc2Runtime.Class
+pub fn ILCallClassificationRequest::supports_secure_coding() -> Bool
+pub fn ILCallClassificationRequest::tap(Self, (Self) -> Unit) -> Self
+pub fn ILCallClassificationRequest::to_string(Self) -> String
+pub fn ILCallClassificationRequest::use_stored_accessor() -> Bool
+pub fn ILCallClassificationRequest::version() -> Int64
+pub impl Eq for ILCallClassificationRequest
+pub impl Hash for ILCallClassificationRequest
+pub impl Show for ILCallClassificationRequest
+pub impl @Foundation.IsNSObject for ILCallClassificationRequest
+pub impl IsILCallClassificationRequest for ILCallClassificationRequest
+pub impl IsILClassificationRequest for ILCallClassificationRequest
+pub impl @Objc2Runtime.ObjCObject for ILCallClassificationRequest
+
+pub struct ILCallCommunication(@Objc2Runtime.Object)
+pub fn ILCallCommunication::access_instance_variables_directly() -> Bool
+pub fn ILCallCommunication::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn ILCallCommunication::alloc() -> Self
+pub fn ILCallCommunication::as_ilcallcommunication(Self) -> Self
+pub fn ILCallCommunication::as_ilcommunication(Self) -> ILCommunication
+pub fn ILCallCommunication::as_nsobject(Self) -> @Foundation.NSObject
+pub fn ILCallCommunication::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn ILCallCommunication::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] ILCallCommunication::automatically_notifies_observers_for_key(S) -> Bool
+pub fn ILCallCommunication::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn ILCallCommunication::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] ILCallCommunication::cast(S) -> Self?
+pub fn ILCallCommunication::class() -> @Objc2Runtime.Class
+pub fn ILCallCommunication::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn ILCallCommunication::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn ILCallCommunication::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn ILCallCommunication::debug_description() -> String?
+pub fn ILCallCommunication::description() -> String?
+pub fn ILCallCommunication::equal(Self, Self) -> Bool
+pub fn ILCallCommunication::from_object(@Objc2Runtime.Object) -> Self
+pub fn ILCallCommunication::hash() -> UInt64
+pub fn ILCallCommunication::hash_combine(Self, Hasher) -> Unit
+pub fn ILCallCommunication::initialize() -> Unit
+pub fn ILCallCommunication::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn ILCallCommunication::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn ILCallCommunication::is_equal_to_call_communication(Self, Self) -> Bool
+pub fn ILCallCommunication::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] ILCallCommunication::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn ILCallCommunication::load() -> Unit
+pub fn ILCallCommunication::new() -> Self
+pub fn ILCallCommunication::not_equal(Self, Self) -> Bool
+pub fn ILCallCommunication::output(Self, &Logger) -> Unit
+pub fn ILCallCommunication::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn ILCallCommunication::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] ILCallCommunication::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn ILCallCommunication::set_version(Int64) -> Unit
+pub fn ILCallCommunication::static_class() -> @Objc2Runtime.Class?
+pub fn ILCallCommunication::superclass() -> @Objc2Runtime.Class
+pub fn ILCallCommunication::supports_secure_coding() -> Bool
+pub fn ILCallCommunication::tap(Self, (Self) -> Unit) -> Self
+pub fn ILCallCommunication::to_string(Self) -> String
+pub fn ILCallCommunication::use_stored_accessor() -> Bool
+pub fn ILCallCommunication::version() -> Int64
+pub impl Eq for ILCallCommunication
+pub impl Hash for ILCallCommunication
+pub impl Show for ILCallCommunication
+pub impl @Foundation.IsNSObject for ILCallCommunication
+pub impl IsILCallCommunication for ILCallCommunication
+pub impl IsILCommunication for ILCallCommunication
+pub impl @Objc2Runtime.ObjCObject for ILCallCommunication
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct ILClassificationAction(Int64)
+pub fn ILClassificationAction::compare(Self, Self) -> Int32
+pub fn ILClassificationAction::equal(Self, Self) -> Bool
+pub fn ILClassificationAction::from_raw(Int64) -> Self
+pub fn ILClassificationAction::hash(Self) -> Int32
+pub fn ILClassificationAction::hash_combine(Self, Hasher) -> Unit
+pub fn ILClassificationAction::none() -> Self
+pub fn ILClassificationAction::not_equal(Self, Self) -> Bool
+pub fn ILClassificationAction::op_ge(Self, Self) -> Bool
+pub fn ILClassificationAction::op_gt(Self, Self) -> Bool
+pub fn ILClassificationAction::op_le(Self, Self) -> Bool
+pub fn ILClassificationAction::op_lt(Self, Self) -> Bool
+pub fn ILClassificationAction::output(Self, &Logger) -> Unit
+pub fn ILClassificationAction::report_junk() -> Self
+pub fn ILClassificationAction::report_junk_and_block_sender() -> Self
+pub fn ILClassificationAction::report_not_junk() -> Self
+pub fn ILClassificationAction::to_raw(Self) -> Int64
+pub fn ILClassificationAction::to_repr(Self) -> @debug.Repr
+pub fn ILClassificationAction::to_string(Self) -> String
+pub impl Show for ILClassificationAction
+pub impl @Objc2Runtime.CEnum for ILClassificationAction
+
+pub struct ILClassificationRequest(@Objc2Runtime.Object)
+pub fn ILClassificationRequest::access_instance_variables_directly() -> Bool
+pub fn ILClassificationRequest::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn ILClassificationRequest::alloc() -> Self
+pub fn ILClassificationRequest::as_ilclassificationrequest(Self) -> Self
+pub fn ILClassificationRequest::as_nsobject(Self) -> @Foundation.NSObject
+pub fn ILClassificationRequest::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn ILClassificationRequest::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] ILClassificationRequest::automatically_notifies_observers_for_key(S) -> Bool
+pub fn ILClassificationRequest::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn ILClassificationRequest::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] ILClassificationRequest::cast(S) -> Self?
+pub fn ILClassificationRequest::class() -> @Objc2Runtime.Class
+pub fn ILClassificationRequest::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn ILClassificationRequest::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn ILClassificationRequest::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn ILClassificationRequest::debug_description() -> String?
+pub fn ILClassificationRequest::description() -> String?
+pub fn ILClassificationRequest::equal(Self, Self) -> Bool
+pub fn ILClassificationRequest::from_object(@Objc2Runtime.Object) -> Self
+pub fn ILClassificationRequest::hash() -> UInt64
+pub fn ILClassificationRequest::hash_combine(Self, Hasher) -> Unit
+pub fn ILClassificationRequest::init(Self) -> Self
+pub fn ILClassificationRequest::initialize() -> Unit
+pub fn ILClassificationRequest::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn ILClassificationRequest::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn ILClassificationRequest::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] ILClassificationRequest::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn ILClassificationRequest::load() -> Unit
+pub fn ILClassificationRequest::new() -> Self
+pub fn ILClassificationRequest::not_equal(Self, Self) -> Bool
+pub fn ILClassificationRequest::output(Self, &Logger) -> Unit
+pub fn ILClassificationRequest::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn ILClassificationRequest::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] ILClassificationRequest::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn ILClassificationRequest::set_version(Int64) -> Unit
+pub fn ILClassificationRequest::static_class() -> @Objc2Runtime.Class?
+pub fn ILClassificationRequest::superclass() -> @Objc2Runtime.Class
+pub fn ILClassificationRequest::supports_secure_coding() -> Bool
+pub fn ILClassificationRequest::tap(Self, (Self) -> Unit) -> Self
+pub fn ILClassificationRequest::to_string(Self) -> String
+pub fn ILClassificationRequest::use_stored_accessor() -> Bool
+pub fn ILClassificationRequest::version() -> Int64
+pub impl Eq for ILClassificationRequest
+pub impl Hash for ILClassificationRequest
+pub impl Show for ILClassificationRequest
+pub impl @Foundation.IsNSObject for ILClassificationRequest
+pub impl IsILClassificationRequest for ILClassificationRequest
+pub impl @Objc2Runtime.ObjCObject for ILClassificationRequest
+
+pub struct ILClassificationResponse(@Objc2Runtime.Object)
+pub fn ILClassificationResponse::access_instance_variables_directly() -> Bool
+pub fn ILClassificationResponse::action(Self) -> ILClassificationAction
+pub fn ILClassificationResponse::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn ILClassificationResponse::alloc() -> Self
+pub fn ILClassificationResponse::as_ilclassificationresponse(Self) -> Self
+pub fn ILClassificationResponse::as_nsobject(Self) -> @Foundation.NSObject
+pub fn ILClassificationResponse::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn ILClassificationResponse::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] ILClassificationResponse::automatically_notifies_observers_for_key(S) -> Bool
+pub fn ILClassificationResponse::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn ILClassificationResponse::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] ILClassificationResponse::cast(S) -> Self?
+pub fn ILClassificationResponse::class() -> @Objc2Runtime.Class
+pub fn ILClassificationResponse::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn ILClassificationResponse::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn ILClassificationResponse::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn ILClassificationResponse::debug_description() -> String?
+pub fn ILClassificationResponse::description() -> String?
+pub fn ILClassificationResponse::equal(Self, Self) -> Bool
+pub fn ILClassificationResponse::from_object(@Objc2Runtime.Object) -> Self
+pub fn ILClassificationResponse::hash() -> UInt64
+pub fn ILClassificationResponse::hash_combine(Self, Hasher) -> Unit
+pub fn ILClassificationResponse::init_with_classification_action(Self, ILClassificationAction) -> Self
+pub fn ILClassificationResponse::initialize() -> Unit
+pub fn ILClassificationResponse::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn ILClassificationResponse::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn ILClassificationResponse::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] ILClassificationResponse::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn ILClassificationResponse::load() -> Unit
+pub fn ILClassificationResponse::new() -> Self
+pub fn ILClassificationResponse::new_with_classification_action(ILClassificationAction) -> Self
+pub fn ILClassificationResponse::not_equal(Self, Self) -> Bool
+pub fn ILClassificationResponse::output(Self, &Logger) -> Unit
+pub fn ILClassificationResponse::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn ILClassificationResponse::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] ILClassificationResponse::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn ILClassificationResponse::set_user_info(Self, @Foundation.NSDictionary?) -> Unit
+pub fn ILClassificationResponse::set_user_string(Self, @Foundation.NSString?) -> Unit
+pub fn ILClassificationResponse::set_version(Int64) -> Unit
+pub fn ILClassificationResponse::static_class() -> @Objc2Runtime.Class?
+pub fn ILClassificationResponse::superclass() -> @Objc2Runtime.Class
+pub fn ILClassificationResponse::supports_secure_coding() -> Bool
+pub fn ILClassificationResponse::tap(Self, (Self) -> Unit) -> Self
+pub fn ILClassificationResponse::to_string(Self) -> String
+pub fn ILClassificationResponse::use_stored_accessor() -> Bool
+pub fn ILClassificationResponse::user_info(Self) -> @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSObject]?
+pub fn ILClassificationResponse::user_string(Self) -> String?
+pub fn ILClassificationResponse::version() -> Int64
+pub impl Eq for ILClassificationResponse
+pub impl Hash for ILClassificationResponse
+pub impl Show for ILClassificationResponse
+pub impl @Foundation.IsNSObject for ILClassificationResponse
+pub impl IsILClassificationResponse for ILClassificationResponse
+pub impl @Objc2Runtime.ObjCObject for ILClassificationResponse
+
+pub struct ILCommunication(@Objc2Runtime.Object)
+pub fn ILCommunication::access_instance_variables_directly() -> Bool
+pub fn ILCommunication::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn ILCommunication::alloc() -> Self
+pub fn ILCommunication::as_ilcommunication(Self) -> Self
+pub fn ILCommunication::as_nsobject(Self) -> @Foundation.NSObject
+pub fn ILCommunication::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn ILCommunication::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] ILCommunication::automatically_notifies_observers_for_key(S) -> Bool
+pub fn ILCommunication::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn ILCommunication::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] ILCommunication::cast(S) -> Self?
+pub fn ILCommunication::class() -> @Objc2Runtime.Class
+pub fn ILCommunication::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn ILCommunication::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn ILCommunication::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn ILCommunication::date_received(Self) -> @Foundation.NSDate
+pub fn ILCommunication::debug_description() -> String?
+pub fn ILCommunication::description() -> String?
+pub fn ILCommunication::equal(Self, Self) -> Bool
+pub fn ILCommunication::from_object(@Objc2Runtime.Object) -> Self
+pub fn ILCommunication::hash() -> UInt64
+pub fn ILCommunication::hash_combine(Self, Hasher) -> Unit
+pub fn ILCommunication::initialize() -> Unit
+pub fn ILCommunication::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn ILCommunication::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn ILCommunication::is_equal_to_communication(Self, Self) -> Bool
+pub fn ILCommunication::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] ILCommunication::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn ILCommunication::load() -> Unit
+pub fn ILCommunication::new() -> Self
+pub fn ILCommunication::not_equal(Self, Self) -> Bool
+pub fn ILCommunication::output(Self, &Logger) -> Unit
+pub fn ILCommunication::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn ILCommunication::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn ILCommunication::sender(Self) -> String?
+pub fn[S : @Foundation.ToNSString] ILCommunication::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn ILCommunication::set_version(Int64) -> Unit
+pub fn ILCommunication::static_class() -> @Objc2Runtime.Class?
+pub fn ILCommunication::superclass() -> @Objc2Runtime.Class
+pub fn ILCommunication::supports_secure_coding() -> Bool
+pub fn ILCommunication::tap(Self, (Self) -> Unit) -> Self
+pub fn ILCommunication::to_string(Self) -> String
+pub fn ILCommunication::use_stored_accessor() -> Bool
+pub fn ILCommunication::version() -> Int64
+pub impl Eq for ILCommunication
+pub impl Hash for ILCommunication
+pub impl Show for ILCommunication
+pub impl @Foundation.IsNSObject for ILCommunication
+pub impl IsILCommunication for ILCommunication
+pub impl @Objc2Runtime.ObjCObject for ILCommunication
+
+pub struct ILMessageClassificationRequest(@Objc2Runtime.Object)
+pub fn ILMessageClassificationRequest::access_instance_variables_directly() -> Bool
+pub fn ILMessageClassificationRequest::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn ILMessageClassificationRequest::alloc() -> Self
+pub fn ILMessageClassificationRequest::as_ilclassificationrequest(Self) -> ILClassificationRequest
+pub fn ILMessageClassificationRequest::as_ilmessageclassificationrequest(Self) -> Self
+pub fn ILMessageClassificationRequest::as_nsobject(Self) -> @Foundation.NSObject
+pub fn ILMessageClassificationRequest::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn ILMessageClassificationRequest::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] ILMessageClassificationRequest::automatically_notifies_observers_for_key(S) -> Bool
+pub fn ILMessageClassificationRequest::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn ILMessageClassificationRequest::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] ILMessageClassificationRequest::cast(S) -> Self?
+pub fn ILMessageClassificationRequest::class() -> @Objc2Runtime.Class
+pub fn ILMessageClassificationRequest::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn ILMessageClassificationRequest::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn ILMessageClassificationRequest::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn ILMessageClassificationRequest::debug_description() -> String?
+pub fn ILMessageClassificationRequest::description() -> String?
+pub fn ILMessageClassificationRequest::equal(Self, Self) -> Bool
+pub fn ILMessageClassificationRequest::from_object(@Objc2Runtime.Object) -> Self
+pub fn ILMessageClassificationRequest::hash() -> UInt64
+pub fn ILMessageClassificationRequest::hash_combine(Self, Hasher) -> Unit
+pub fn ILMessageClassificationRequest::initialize() -> Unit
+pub fn ILMessageClassificationRequest::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn ILMessageClassificationRequest::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn ILMessageClassificationRequest::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] ILMessageClassificationRequest::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn ILMessageClassificationRequest::load() -> Unit
+pub fn ILMessageClassificationRequest::message_communications(Self) -> @Foundation.NSArrayOf[ILMessageCommunication]
+pub fn ILMessageClassificationRequest::new() -> Self
+pub fn ILMessageClassificationRequest::not_equal(Self, Self) -> Bool
+pub fn ILMessageClassificationRequest::output(Self, &Logger) -> Unit
+pub fn ILMessageClassificationRequest::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn ILMessageClassificationRequest::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] ILMessageClassificationRequest::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn ILMessageClassificationRequest::set_version(Int64) -> Unit
+pub fn ILMessageClassificationRequest::static_class() -> @Objc2Runtime.Class?
+pub fn ILMessageClassificationRequest::superclass() -> @Objc2Runtime.Class
+pub fn ILMessageClassificationRequest::supports_secure_coding() -> Bool
+pub fn ILMessageClassificationRequest::tap(Self, (Self) -> Unit) -> Self
+pub fn ILMessageClassificationRequest::to_string(Self) -> String
+pub fn ILMessageClassificationRequest::use_stored_accessor() -> Bool
+pub fn ILMessageClassificationRequest::version() -> Int64
+pub impl Eq for ILMessageClassificationRequest
+pub impl Hash for ILMessageClassificationRequest
+pub impl Show for ILMessageClassificationRequest
+pub impl @Foundation.IsNSObject for ILMessageClassificationRequest
+pub impl IsILClassificationRequest for ILMessageClassificationRequest
+pub impl IsILMessageClassificationRequest for ILMessageClassificationRequest
+pub impl @Objc2Runtime.ObjCObject for ILMessageClassificationRequest
+
+pub struct ILMessageCommunication(@Objc2Runtime.Object)
+pub fn ILMessageCommunication::access_instance_variables_directly() -> Bool
+pub fn ILMessageCommunication::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn ILMessageCommunication::alloc() -> Self
+pub fn ILMessageCommunication::as_ilcommunication(Self) -> ILCommunication
+pub fn ILMessageCommunication::as_ilmessagecommunication(Self) -> Self
+pub fn ILMessageCommunication::as_nsobject(Self) -> @Foundation.NSObject
+pub fn ILMessageCommunication::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn ILMessageCommunication::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] ILMessageCommunication::automatically_notifies_observers_for_key(S) -> Bool
+pub fn ILMessageCommunication::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn ILMessageCommunication::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] ILMessageCommunication::cast(S) -> Self?
+pub fn ILMessageCommunication::class() -> @Objc2Runtime.Class
+pub fn ILMessageCommunication::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn ILMessageCommunication::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn ILMessageCommunication::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn ILMessageCommunication::debug_description() -> String?
+pub fn ILMessageCommunication::description() -> String?
+pub fn ILMessageCommunication::equal(Self, Self) -> Bool
+pub fn ILMessageCommunication::from_object(@Objc2Runtime.Object) -> Self
+pub fn ILMessageCommunication::hash() -> UInt64
+pub fn ILMessageCommunication::hash_combine(Self, Hasher) -> Unit
+pub fn ILMessageCommunication::initialize() -> Unit
+pub fn ILMessageCommunication::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn ILMessageCommunication::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn ILMessageCommunication::is_equal_to_message_communication(Self, Self) -> Bool
+pub fn ILMessageCommunication::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] ILMessageCommunication::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn ILMessageCommunication::load() -> Unit
+pub fn ILMessageCommunication::message_body(Self) -> String?
+pub fn ILMessageCommunication::new() -> Self
+pub fn ILMessageCommunication::not_equal(Self, Self) -> Bool
+pub fn ILMessageCommunication::output(Self, &Logger) -> Unit
+pub fn ILMessageCommunication::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn ILMessageCommunication::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] ILMessageCommunication::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn ILMessageCommunication::set_version(Int64) -> Unit
+pub fn ILMessageCommunication::static_class() -> @Objc2Runtime.Class?
+pub fn ILMessageCommunication::superclass() -> @Objc2Runtime.Class
+pub fn ILMessageCommunication::supports_secure_coding() -> Bool
+pub fn ILMessageCommunication::tap(Self, (Self) -> Unit) -> Self
+pub fn ILMessageCommunication::to_string(Self) -> String
+pub fn ILMessageCommunication::use_stored_accessor() -> Bool
+pub fn ILMessageCommunication::version() -> Int64
+pub impl Eq for ILMessageCommunication
+pub impl Hash for ILMessageCommunication
+pub impl Show for ILMessageCommunication
+pub impl @Foundation.IsNSObject for ILMessageCommunication
+pub impl IsILCommunication for ILMessageCommunication
+pub impl IsILMessageCommunication for ILMessageCommunication
+pub impl @Objc2Runtime.ObjCObject for ILMessageCommunication
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct ILMessageFilterAction(Int64)
+pub fn ILMessageFilterAction::allow() -> Self
+pub fn ILMessageFilterAction::compare(Self, Self) -> Int32
+pub fn ILMessageFilterAction::equal(Self, Self) -> Bool
+pub fn ILMessageFilterAction::filter() -> Self
+pub fn ILMessageFilterAction::from_raw(Int64) -> Self
+pub fn ILMessageFilterAction::hash(Self) -> Int32
+pub fn ILMessageFilterAction::hash_combine(Self, Hasher) -> Unit
+pub fn ILMessageFilterAction::junk() -> Self
+pub fn ILMessageFilterAction::none() -> Self
+pub fn ILMessageFilterAction::not_equal(Self, Self) -> Bool
+pub fn ILMessageFilterAction::op_ge(Self, Self) -> Bool
+pub fn ILMessageFilterAction::op_gt(Self, Self) -> Bool
+pub fn ILMessageFilterAction::op_le(Self, Self) -> Bool
+pub fn ILMessageFilterAction::op_lt(Self, Self) -> Bool
+pub fn ILMessageFilterAction::output(Self, &Logger) -> Unit
+pub fn ILMessageFilterAction::promotion() -> Self
+pub fn ILMessageFilterAction::to_raw(Self) -> Int64
+pub fn ILMessageFilterAction::to_repr(Self) -> @debug.Repr
+pub fn ILMessageFilterAction::to_string(Self) -> String
+pub fn ILMessageFilterAction::transaction() -> Self
+pub impl Show for ILMessageFilterAction
+pub impl @Objc2Runtime.CEnum for ILMessageFilterAction
+
+pub struct ILMessageFilterCapabilitiesQueryHandling(@Objc2Runtime.Object)
+pub fn ILMessageFilterCapabilitiesQueryHandling::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn ILMessageFilterCapabilitiesQueryHandling::as_ilmessagefiltercapabilitiesqueryhandling(Self) -> Self
+pub fn ILMessageFilterCapabilitiesQueryHandling::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] ILMessageFilterCapabilitiesQueryHandling::cast(S) -> Self?
+pub fn ILMessageFilterCapabilitiesQueryHandling::equal(Self, Self) -> Bool
+pub fn ILMessageFilterCapabilitiesQueryHandling::from_object(@Objc2Runtime.Object) -> Self
+pub fn ILMessageFilterCapabilitiesQueryHandling::handle_capabilities_query_request(Self, ILMessageFilterCapabilitiesQueryRequest, context~ : ILMessageFilterExtensionContext, completion~ : (ILMessageFilterCapabilitiesQueryResponse) -> Unit) -> Unit
+pub async fn ILMessageFilterCapabilitiesQueryHandling::handle_capabilities_query_request_async(Self, ILMessageFilterCapabilitiesQueryRequest, context~ : ILMessageFilterExtensionContext) -> ILMessageFilterCapabilitiesQueryResponse? raise @Objc2Runtime.CocoaError
+pub fn ILMessageFilterCapabilitiesQueryHandling::handle_capabilities_query_request_raw(Self, ILMessageFilterCapabilitiesQueryRequest, context~ : ILMessageFilterExtensionContext, completion~ : @Objc2Runtime.Block) -> Unit
+pub fn ILMessageFilterCapabilitiesQueryHandling::hash(Self) -> Int32
+pub fn ILMessageFilterCapabilitiesQueryHandling::hash_combine(Self, Hasher) -> Unit
+pub fn ILMessageFilterCapabilitiesQueryHandling::not_equal(Self, Self) -> Bool
+pub fn ILMessageFilterCapabilitiesQueryHandling::on_handle_capabilities_query_request(@Objc2Runtime.ClassDecl, (Self, ILMessageFilterCapabilitiesQueryRequest, ILMessageFilterExtensionContext, (ILMessageFilterCapabilitiesQueryResponse?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn ILMessageFilterCapabilitiesQueryHandling::output(Self, &Logger) -> Unit
+pub fn ILMessageFilterCapabilitiesQueryHandling::static_class() -> @Objc2Runtime.Class?
+pub fn ILMessageFilterCapabilitiesQueryHandling::tap(Self, (Self) -> Unit) -> Self
+pub fn ILMessageFilterCapabilitiesQueryHandling::to_string(Self) -> String
+pub impl Eq for ILMessageFilterCapabilitiesQueryHandling
+pub impl Hash for ILMessageFilterCapabilitiesQueryHandling
+pub impl Show for ILMessageFilterCapabilitiesQueryHandling
+pub impl IsILMessageFilterCapabilitiesQueryHandling for ILMessageFilterCapabilitiesQueryHandling
+pub impl @Objc2Runtime.ObjCObject for ILMessageFilterCapabilitiesQueryHandling
+
+pub struct ILMessageFilterCapabilitiesQueryRequest(@Objc2Runtime.Object)
+pub fn ILMessageFilterCapabilitiesQueryRequest::access_instance_variables_directly() -> Bool
+pub fn ILMessageFilterCapabilitiesQueryRequest::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn ILMessageFilterCapabilitiesQueryRequest::alloc() -> Self
+pub fn ILMessageFilterCapabilitiesQueryRequest::as_ilmessagefiltercapabilitiesqueryrequest(Self) -> Self
+pub fn ILMessageFilterCapabilitiesQueryRequest::as_nsobject(Self) -> @Foundation.NSObject
+pub fn ILMessageFilterCapabilitiesQueryRequest::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn ILMessageFilterCapabilitiesQueryRequest::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] ILMessageFilterCapabilitiesQueryRequest::automatically_notifies_observers_for_key(S) -> Bool
+pub fn ILMessageFilterCapabilitiesQueryRequest::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn ILMessageFilterCapabilitiesQueryRequest::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] ILMessageFilterCapabilitiesQueryRequest::cast(S) -> Self?
+pub fn ILMessageFilterCapabilitiesQueryRequest::class() -> @Objc2Runtime.Class
+pub fn ILMessageFilterCapabilitiesQueryRequest::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn ILMessageFilterCapabilitiesQueryRequest::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn ILMessageFilterCapabilitiesQueryRequest::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn ILMessageFilterCapabilitiesQueryRequest::debug_description() -> String?
+pub fn ILMessageFilterCapabilitiesQueryRequest::description() -> String?
+pub fn ILMessageFilterCapabilitiesQueryRequest::equal(Self, Self) -> Bool
+pub fn ILMessageFilterCapabilitiesQueryRequest::from_object(@Objc2Runtime.Object) -> Self
+pub fn ILMessageFilterCapabilitiesQueryRequest::hash() -> UInt64
+pub fn ILMessageFilterCapabilitiesQueryRequest::hash_combine(Self, Hasher) -> Unit
+pub fn ILMessageFilterCapabilitiesQueryRequest::initialize() -> Unit
+pub fn ILMessageFilterCapabilitiesQueryRequest::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn ILMessageFilterCapabilitiesQueryRequest::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn ILMessageFilterCapabilitiesQueryRequest::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] ILMessageFilterCapabilitiesQueryRequest::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn ILMessageFilterCapabilitiesQueryRequest::load() -> Unit
+pub fn ILMessageFilterCapabilitiesQueryRequest::new() -> Self
+pub fn ILMessageFilterCapabilitiesQueryRequest::not_equal(Self, Self) -> Bool
+pub fn ILMessageFilterCapabilitiesQueryRequest::output(Self, &Logger) -> Unit
+pub fn ILMessageFilterCapabilitiesQueryRequest::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn ILMessageFilterCapabilitiesQueryRequest::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] ILMessageFilterCapabilitiesQueryRequest::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn ILMessageFilterCapabilitiesQueryRequest::set_version(Int64) -> Unit
+pub fn ILMessageFilterCapabilitiesQueryRequest::static_class() -> @Objc2Runtime.Class?
+pub fn ILMessageFilterCapabilitiesQueryRequest::superclass() -> @Objc2Runtime.Class
+pub fn ILMessageFilterCapabilitiesQueryRequest::supports_secure_coding() -> Bool
+pub fn ILMessageFilterCapabilitiesQueryRequest::tap(Self, (Self) -> Unit) -> Self
+pub fn ILMessageFilterCapabilitiesQueryRequest::to_string(Self) -> String
+pub fn ILMessageFilterCapabilitiesQueryRequest::use_stored_accessor() -> Bool
+pub fn ILMessageFilterCapabilitiesQueryRequest::version() -> Int64
+pub impl Eq for ILMessageFilterCapabilitiesQueryRequest
+pub impl Hash for ILMessageFilterCapabilitiesQueryRequest
+pub impl Show for ILMessageFilterCapabilitiesQueryRequest
+pub impl @Foundation.IsNSObject for ILMessageFilterCapabilitiesQueryRequest
+pub impl IsILMessageFilterCapabilitiesQueryRequest for ILMessageFilterCapabilitiesQueryRequest
+pub impl @Objc2Runtime.ObjCObject for ILMessageFilterCapabilitiesQueryRequest
+
+pub struct ILMessageFilterCapabilitiesQueryResponse(@Objc2Runtime.Object)
+pub fn ILMessageFilterCapabilitiesQueryResponse::access_instance_variables_directly() -> Bool
+pub fn ILMessageFilterCapabilitiesQueryResponse::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn ILMessageFilterCapabilitiesQueryResponse::alloc() -> Self
+pub fn ILMessageFilterCapabilitiesQueryResponse::as_ilmessagefiltercapabilitiesqueryresponse(Self) -> Self
+pub fn ILMessageFilterCapabilitiesQueryResponse::as_nsobject(Self) -> @Foundation.NSObject
+pub fn ILMessageFilterCapabilitiesQueryResponse::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn ILMessageFilterCapabilitiesQueryResponse::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] ILMessageFilterCapabilitiesQueryResponse::automatically_notifies_observers_for_key(S) -> Bool
+pub fn ILMessageFilterCapabilitiesQueryResponse::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn ILMessageFilterCapabilitiesQueryResponse::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] ILMessageFilterCapabilitiesQueryResponse::cast(S) -> Self?
+pub fn ILMessageFilterCapabilitiesQueryResponse::class() -> @Objc2Runtime.Class
+pub fn ILMessageFilterCapabilitiesQueryResponse::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn ILMessageFilterCapabilitiesQueryResponse::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn ILMessageFilterCapabilitiesQueryResponse::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn ILMessageFilterCapabilitiesQueryResponse::debug_description() -> String?
+pub fn ILMessageFilterCapabilitiesQueryResponse::description() -> String?
+pub fn ILMessageFilterCapabilitiesQueryResponse::equal(Self, Self) -> Bool
+pub fn ILMessageFilterCapabilitiesQueryResponse::from_object(@Objc2Runtime.Object) -> Self
+pub fn ILMessageFilterCapabilitiesQueryResponse::hash() -> UInt64
+pub fn ILMessageFilterCapabilitiesQueryResponse::hash_combine(Self, Hasher) -> Unit
+pub fn ILMessageFilterCapabilitiesQueryResponse::init(Self) -> Self
+pub fn ILMessageFilterCapabilitiesQueryResponse::initialize() -> Unit
+pub fn ILMessageFilterCapabilitiesQueryResponse::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn ILMessageFilterCapabilitiesQueryResponse::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn ILMessageFilterCapabilitiesQueryResponse::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] ILMessageFilterCapabilitiesQueryResponse::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn ILMessageFilterCapabilitiesQueryResponse::load() -> Unit
+pub fn ILMessageFilterCapabilitiesQueryResponse::new() -> Self
+pub fn ILMessageFilterCapabilitiesQueryResponse::not_equal(Self, Self) -> Bool
+pub fn ILMessageFilterCapabilitiesQueryResponse::output(Self, &Logger) -> Unit
+pub fn ILMessageFilterCapabilitiesQueryResponse::promotional_sub_actions(Self) -> @Foundation.NSArrayOf[@Foundation.NSNumber]
+pub fn ILMessageFilterCapabilitiesQueryResponse::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn ILMessageFilterCapabilitiesQueryResponse::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] ILMessageFilterCapabilitiesQueryResponse::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn ILMessageFilterCapabilitiesQueryResponse::set_promotional_sub_actions(Self, @Foundation.NSArrayOf[@Foundation.NSNumber]) -> Unit
+pub fn ILMessageFilterCapabilitiesQueryResponse::set_transactional_sub_actions(Self, @Foundation.NSArrayOf[@Foundation.NSNumber]) -> Unit
+pub fn ILMessageFilterCapabilitiesQueryResponse::set_version(Int64) -> Unit
+pub fn ILMessageFilterCapabilitiesQueryResponse::static_class() -> @Objc2Runtime.Class?
+pub fn ILMessageFilterCapabilitiesQueryResponse::superclass() -> @Objc2Runtime.Class
+pub fn ILMessageFilterCapabilitiesQueryResponse::supports_secure_coding() -> Bool
+pub fn ILMessageFilterCapabilitiesQueryResponse::tap(Self, (Self) -> Unit) -> Self
+pub fn ILMessageFilterCapabilitiesQueryResponse::to_string(Self) -> String
+pub fn ILMessageFilterCapabilitiesQueryResponse::transactional_sub_actions(Self) -> @Foundation.NSArrayOf[@Foundation.NSNumber]
+pub fn ILMessageFilterCapabilitiesQueryResponse::use_stored_accessor() -> Bool
+pub fn ILMessageFilterCapabilitiesQueryResponse::version() -> Int64
+pub impl Eq for ILMessageFilterCapabilitiesQueryResponse
+pub impl Hash for ILMessageFilterCapabilitiesQueryResponse
+pub impl Show for ILMessageFilterCapabilitiesQueryResponse
+pub impl @Foundation.IsNSObject for ILMessageFilterCapabilitiesQueryResponse
+pub impl IsILMessageFilterCapabilitiesQueryResponse for ILMessageFilterCapabilitiesQueryResponse
+pub impl @Objc2Runtime.ObjCObject for ILMessageFilterCapabilitiesQueryResponse
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct ILMessageFilterError(Int64)
+pub fn ILMessageFilterError::compare(Self, Self) -> Int32
+pub fn ILMessageFilterError::equal(Self, Self) -> Bool
+pub fn ILMessageFilterError::from_raw(Int64) -> Self
+pub fn ILMessageFilterError::hash(Self) -> Int32
+pub fn ILMessageFilterError::hash_combine(Self, Hasher) -> Unit
+pub fn ILMessageFilterError::invalid_network_url() -> Self
+pub fn ILMessageFilterError::network_request_failed() -> Self
+pub fn ILMessageFilterError::network_url_unauthorized() -> Self
+pub fn ILMessageFilterError::not_equal(Self, Self) -> Bool
+pub fn ILMessageFilterError::op_ge(Self, Self) -> Bool
+pub fn ILMessageFilterError::op_gt(Self, Self) -> Bool
+pub fn ILMessageFilterError::op_le(Self, Self) -> Bool
+pub fn ILMessageFilterError::op_lt(Self, Self) -> Bool
+pub fn ILMessageFilterError::output(Self, &Logger) -> Unit
+pub fn ILMessageFilterError::redundant_network_deferral() -> Self
+pub fn ILMessageFilterError::system() -> Self
+pub fn ILMessageFilterError::to_raw(Self) -> Int64
+pub fn ILMessageFilterError::to_repr(Self) -> @debug.Repr
+pub fn ILMessageFilterError::to_string(Self) -> String
+pub impl Show for ILMessageFilterError
+pub impl @Objc2Runtime.CEnum for ILMessageFilterError
+
+pub struct ILMessageFilterExtension(@Objc2Runtime.Object)
+pub fn ILMessageFilterExtension::access_instance_variables_directly() -> Bool
+pub fn ILMessageFilterExtension::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn ILMessageFilterExtension::alloc() -> Self
+pub fn ILMessageFilterExtension::as_ilmessagefilterextension(Self) -> Self
+pub fn ILMessageFilterExtension::as_nsobject(Self) -> @Foundation.NSObject
+pub fn ILMessageFilterExtension::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] ILMessageFilterExtension::automatically_notifies_observers_for_key(S) -> Bool
+pub fn ILMessageFilterExtension::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn ILMessageFilterExtension::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] ILMessageFilterExtension::cast(S) -> Self?
+pub fn ILMessageFilterExtension::class() -> @Objc2Runtime.Class
+pub fn ILMessageFilterExtension::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn ILMessageFilterExtension::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn ILMessageFilterExtension::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn ILMessageFilterExtension::debug_description() -> String?
+pub fn ILMessageFilterExtension::description() -> String?
+pub fn ILMessageFilterExtension::equal(Self, Self) -> Bool
+pub fn ILMessageFilterExtension::from_object(@Objc2Runtime.Object) -> Self
+pub fn ILMessageFilterExtension::hash() -> UInt64
+pub fn ILMessageFilterExtension::hash_combine(Self, Hasher) -> Unit
+pub fn ILMessageFilterExtension::init(Self) -> Self
+pub fn ILMessageFilterExtension::initialize() -> Unit
+pub fn ILMessageFilterExtension::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn ILMessageFilterExtension::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn ILMessageFilterExtension::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] ILMessageFilterExtension::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn ILMessageFilterExtension::load() -> Unit
+pub fn ILMessageFilterExtension::new() -> Self
+pub fn ILMessageFilterExtension::not_equal(Self, Self) -> Bool
+pub fn ILMessageFilterExtension::output(Self, &Logger) -> Unit
+pub fn ILMessageFilterExtension::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn ILMessageFilterExtension::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] ILMessageFilterExtension::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn ILMessageFilterExtension::set_version(Int64) -> Unit
+pub fn ILMessageFilterExtension::static_class() -> @Objc2Runtime.Class?
+pub fn ILMessageFilterExtension::superclass() -> @Objc2Runtime.Class
+pub fn ILMessageFilterExtension::tap(Self, (Self) -> Unit) -> Self
+pub fn ILMessageFilterExtension::to_string(Self) -> String
+pub fn ILMessageFilterExtension::use_stored_accessor() -> Bool
+pub fn ILMessageFilterExtension::version() -> Int64
+pub impl Eq for ILMessageFilterExtension
+pub impl Hash for ILMessageFilterExtension
+pub impl Show for ILMessageFilterExtension
+pub impl @Foundation.IsNSObject for ILMessageFilterExtension
+pub impl IsILMessageFilterExtension for ILMessageFilterExtension
+pub impl @Objc2Runtime.ObjCObject for ILMessageFilterExtension
+
+pub struct ILMessageFilterExtensionContext(@Objc2Runtime.Object)
+pub fn ILMessageFilterExtensionContext::access_instance_variables_directly() -> Bool
+pub fn ILMessageFilterExtensionContext::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn ILMessageFilterExtensionContext::alloc() -> Self
+pub fn ILMessageFilterExtensionContext::as_ilmessagefilterextensioncontext(Self) -> Self
+pub fn ILMessageFilterExtensionContext::as_nsextensioncontext(Self) -> @Foundation.NSExtensionContext
+pub fn ILMessageFilterExtensionContext::as_nsobject(Self) -> @Foundation.NSObject
+pub fn ILMessageFilterExtensionContext::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] ILMessageFilterExtensionContext::automatically_notifies_observers_for_key(S) -> Bool
+pub fn ILMessageFilterExtensionContext::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn ILMessageFilterExtensionContext::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] ILMessageFilterExtensionContext::cast(S) -> Self?
+pub fn ILMessageFilterExtensionContext::class() -> @Objc2Runtime.Class
+pub fn ILMessageFilterExtensionContext::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn ILMessageFilterExtensionContext::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn ILMessageFilterExtensionContext::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn ILMessageFilterExtensionContext::debug_description() -> String?
+pub fn ILMessageFilterExtensionContext::defer_query_request_to_network(Self, (ILNetworkResponse?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn ILMessageFilterExtensionContext::defer_query_request_to_network_async(Self) -> ILNetworkResponse? raise @Objc2Runtime.CocoaError
+pub fn ILMessageFilterExtensionContext::defer_query_request_to_network_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn ILMessageFilterExtensionContext::description() -> String?
+pub fn ILMessageFilterExtensionContext::equal(Self, Self) -> Bool
+pub fn ILMessageFilterExtensionContext::from_object(@Objc2Runtime.Object) -> Self
+pub fn ILMessageFilterExtensionContext::hash() -> UInt64
+pub fn ILMessageFilterExtensionContext::hash_combine(Self, Hasher) -> Unit
+pub fn ILMessageFilterExtensionContext::init(Self) -> Self
+pub fn ILMessageFilterExtensionContext::initialize() -> Unit
+pub fn ILMessageFilterExtensionContext::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn ILMessageFilterExtensionContext::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn ILMessageFilterExtensionContext::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] ILMessageFilterExtensionContext::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn ILMessageFilterExtensionContext::load() -> Unit
+pub fn ILMessageFilterExtensionContext::new() -> Self
+pub fn ILMessageFilterExtensionContext::not_equal(Self, Self) -> Bool
+pub fn ILMessageFilterExtensionContext::output(Self, &Logger) -> Unit
+pub fn ILMessageFilterExtensionContext::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn ILMessageFilterExtensionContext::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] ILMessageFilterExtensionContext::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn ILMessageFilterExtensionContext::set_version(Int64) -> Unit
+pub fn ILMessageFilterExtensionContext::static_class() -> @Objc2Runtime.Class?
+pub fn ILMessageFilterExtensionContext::superclass() -> @Objc2Runtime.Class
+pub fn ILMessageFilterExtensionContext::tap(Self, (Self) -> Unit) -> Self
+pub fn ILMessageFilterExtensionContext::to_string(Self) -> String
+pub fn ILMessageFilterExtensionContext::use_stored_accessor() -> Bool
+pub fn ILMessageFilterExtensionContext::version() -> Int64
+pub impl Eq for ILMessageFilterExtensionContext
+pub impl Hash for ILMessageFilterExtensionContext
+pub impl Show for ILMessageFilterExtensionContext
+pub impl @Foundation.IsNSExtensionContext for ILMessageFilterExtensionContext
+pub impl @Foundation.IsNSObject for ILMessageFilterExtensionContext
+pub impl IsILMessageFilterExtensionContext for ILMessageFilterExtensionContext
+pub impl @Objc2Runtime.ObjCObject for ILMessageFilterExtensionContext
+
+pub struct ILMessageFilterQueryHandling(@Objc2Runtime.Object)
+pub fn ILMessageFilterQueryHandling::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn ILMessageFilterQueryHandling::as_ilmessagefilterqueryhandling(Self) -> Self
+pub fn ILMessageFilterQueryHandling::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] ILMessageFilterQueryHandling::cast(S) -> Self?
+pub fn ILMessageFilterQueryHandling::equal(Self, Self) -> Bool
+pub fn ILMessageFilterQueryHandling::from_object(@Objc2Runtime.Object) -> Self
+pub fn ILMessageFilterQueryHandling::handle_query_request(Self, ILMessageFilterQueryRequest, context~ : ILMessageFilterExtensionContext, completion~ : (ILMessageFilterQueryResponse) -> Unit) -> Unit
+pub async fn ILMessageFilterQueryHandling::handle_query_request_async(Self, ILMessageFilterQueryRequest, context~ : ILMessageFilterExtensionContext) -> ILMessageFilterQueryResponse? raise @Objc2Runtime.CocoaError
+pub fn ILMessageFilterQueryHandling::handle_query_request_raw(Self, ILMessageFilterQueryRequest, context~ : ILMessageFilterExtensionContext, completion~ : @Objc2Runtime.Block) -> Unit
+pub fn ILMessageFilterQueryHandling::hash(Self) -> Int32
+pub fn ILMessageFilterQueryHandling::hash_combine(Self, Hasher) -> Unit
+pub fn ILMessageFilterQueryHandling::not_equal(Self, Self) -> Bool
+pub fn ILMessageFilterQueryHandling::on_handle_query_request(@Objc2Runtime.ClassDecl, (Self, ILMessageFilterQueryRequest, ILMessageFilterExtensionContext, (ILMessageFilterQueryResponse?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn ILMessageFilterQueryHandling::output(Self, &Logger) -> Unit
+pub fn ILMessageFilterQueryHandling::static_class() -> @Objc2Runtime.Class?
+pub fn ILMessageFilterQueryHandling::tap(Self, (Self) -> Unit) -> Self
+pub fn ILMessageFilterQueryHandling::to_string(Self) -> String
+pub impl Eq for ILMessageFilterQueryHandling
+pub impl Hash for ILMessageFilterQueryHandling
+pub impl Show for ILMessageFilterQueryHandling
+pub impl IsILMessageFilterQueryHandling for ILMessageFilterQueryHandling
+pub impl @Objc2Runtime.ObjCObject for ILMessageFilterQueryHandling
+
+pub struct ILMessageFilterQueryRequest(@Objc2Runtime.Object)
+pub fn ILMessageFilterQueryRequest::access_instance_variables_directly() -> Bool
+pub fn ILMessageFilterQueryRequest::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn ILMessageFilterQueryRequest::alloc() -> Self
+pub fn ILMessageFilterQueryRequest::as_ilmessagefilterqueryrequest(Self) -> Self
+pub fn ILMessageFilterQueryRequest::as_nsobject(Self) -> @Foundation.NSObject
+pub fn ILMessageFilterQueryRequest::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn ILMessageFilterQueryRequest::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] ILMessageFilterQueryRequest::automatically_notifies_observers_for_key(S) -> Bool
+pub fn ILMessageFilterQueryRequest::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn ILMessageFilterQueryRequest::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] ILMessageFilterQueryRequest::cast(S) -> Self?
+pub fn ILMessageFilterQueryRequest::class() -> @Objc2Runtime.Class
+pub fn ILMessageFilterQueryRequest::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn ILMessageFilterQueryRequest::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn ILMessageFilterQueryRequest::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn ILMessageFilterQueryRequest::debug_description() -> String?
+pub fn ILMessageFilterQueryRequest::description() -> String?
+pub fn ILMessageFilterQueryRequest::equal(Self, Self) -> Bool
+pub fn ILMessageFilterQueryRequest::from_object(@Objc2Runtime.Object) -> Self
+pub fn ILMessageFilterQueryRequest::hash() -> UInt64
+pub fn ILMessageFilterQueryRequest::hash_combine(Self, Hasher) -> Unit
+pub fn ILMessageFilterQueryRequest::initialize() -> Unit
+pub fn ILMessageFilterQueryRequest::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn ILMessageFilterQueryRequest::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn ILMessageFilterQueryRequest::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] ILMessageFilterQueryRequest::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn ILMessageFilterQueryRequest::load() -> Unit
+pub fn ILMessageFilterQueryRequest::message_body(Self) -> String?
+pub fn ILMessageFilterQueryRequest::not_equal(Self, Self) -> Bool
+pub fn ILMessageFilterQueryRequest::output(Self, &Logger) -> Unit
+pub fn ILMessageFilterQueryRequest::receiver_iso_country_code(Self) -> String?
+pub fn ILMessageFilterQueryRequest::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn ILMessageFilterQueryRequest::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn ILMessageFilterQueryRequest::sender(Self) -> String?
+pub fn[S : @Foundation.ToNSString] ILMessageFilterQueryRequest::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn ILMessageFilterQueryRequest::set_version(Int64) -> Unit
+pub fn ILMessageFilterQueryRequest::static_class() -> @Objc2Runtime.Class?
+pub fn ILMessageFilterQueryRequest::superclass() -> @Objc2Runtime.Class
+pub fn ILMessageFilterQueryRequest::supports_secure_coding() -> Bool
+pub fn ILMessageFilterQueryRequest::tap(Self, (Self) -> Unit) -> Self
+pub fn ILMessageFilterQueryRequest::to_string(Self) -> String
+pub fn ILMessageFilterQueryRequest::use_stored_accessor() -> Bool
+pub fn ILMessageFilterQueryRequest::version() -> Int64
+pub impl Eq for ILMessageFilterQueryRequest
+pub impl Hash for ILMessageFilterQueryRequest
+pub impl Show for ILMessageFilterQueryRequest
+pub impl @Foundation.IsNSObject for ILMessageFilterQueryRequest
+pub impl IsILMessageFilterQueryRequest for ILMessageFilterQueryRequest
+pub impl @Objc2Runtime.ObjCObject for ILMessageFilterQueryRequest
+
+pub struct ILMessageFilterQueryResponse(@Objc2Runtime.Object)
+pub fn ILMessageFilterQueryResponse::access_instance_variables_directly() -> Bool
+pub fn ILMessageFilterQueryResponse::action(Self) -> ILMessageFilterAction
+pub fn ILMessageFilterQueryResponse::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn ILMessageFilterQueryResponse::alloc() -> Self
+pub fn ILMessageFilterQueryResponse::as_ilmessagefilterqueryresponse(Self) -> Self
+pub fn ILMessageFilterQueryResponse::as_nsobject(Self) -> @Foundation.NSObject
+pub fn ILMessageFilterQueryResponse::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn ILMessageFilterQueryResponse::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] ILMessageFilterQueryResponse::automatically_notifies_observers_for_key(S) -> Bool
+pub fn ILMessageFilterQueryResponse::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn ILMessageFilterQueryResponse::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] ILMessageFilterQueryResponse::cast(S) -> Self?
+pub fn ILMessageFilterQueryResponse::class() -> @Objc2Runtime.Class
+pub fn ILMessageFilterQueryResponse::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn ILMessageFilterQueryResponse::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn ILMessageFilterQueryResponse::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn ILMessageFilterQueryResponse::debug_description() -> String?
+pub fn ILMessageFilterQueryResponse::description() -> String?
+pub fn ILMessageFilterQueryResponse::equal(Self, Self) -> Bool
+pub fn ILMessageFilterQueryResponse::from_object(@Objc2Runtime.Object) -> Self
+pub fn ILMessageFilterQueryResponse::hash() -> UInt64
+pub fn ILMessageFilterQueryResponse::hash_combine(Self, Hasher) -> Unit
+pub fn ILMessageFilterQueryResponse::init(Self) -> Self
+pub fn ILMessageFilterQueryResponse::initialize() -> Unit
+pub fn ILMessageFilterQueryResponse::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn ILMessageFilterQueryResponse::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn ILMessageFilterQueryResponse::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] ILMessageFilterQueryResponse::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn ILMessageFilterQueryResponse::load() -> Unit
+pub fn ILMessageFilterQueryResponse::new() -> Self
+pub fn ILMessageFilterQueryResponse::not_equal(Self, Self) -> Bool
+pub fn ILMessageFilterQueryResponse::output(Self, &Logger) -> Unit
+pub fn ILMessageFilterQueryResponse::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn ILMessageFilterQueryResponse::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn ILMessageFilterQueryResponse::set_action(Self, ILMessageFilterAction) -> Unit
+pub fn[S : @Foundation.ToNSString] ILMessageFilterQueryResponse::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn ILMessageFilterQueryResponse::set_sub_action(Self, ILMessageFilterSubAction) -> Unit
+pub fn ILMessageFilterQueryResponse::set_version(Int64) -> Unit
+pub fn ILMessageFilterQueryResponse::static_class() -> @Objc2Runtime.Class?
+pub fn ILMessageFilterQueryResponse::sub_action(Self) -> ILMessageFilterSubAction
+pub fn ILMessageFilterQueryResponse::superclass() -> @Objc2Runtime.Class
+pub fn ILMessageFilterQueryResponse::supports_secure_coding() -> Bool
+pub fn ILMessageFilterQueryResponse::tap(Self, (Self) -> Unit) -> Self
+pub fn ILMessageFilterQueryResponse::to_string(Self) -> String
+pub fn ILMessageFilterQueryResponse::use_stored_accessor() -> Bool
+pub fn ILMessageFilterQueryResponse::version() -> Int64
+pub impl Eq for ILMessageFilterQueryResponse
+pub impl Hash for ILMessageFilterQueryResponse
+pub impl Show for ILMessageFilterQueryResponse
+pub impl @Foundation.IsNSObject for ILMessageFilterQueryResponse
+pub impl IsILMessageFilterQueryResponse for ILMessageFilterQueryResponse
+pub impl @Objc2Runtime.ObjCObject for ILMessageFilterQueryResponse
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct ILMessageFilterSubAction(Int64)
+pub fn ILMessageFilterSubAction::compare(Self, Self) -> Int32
+pub fn ILMessageFilterSubAction::equal(Self, Self) -> Bool
+pub fn ILMessageFilterSubAction::from_raw(Int64) -> Self
+pub fn ILMessageFilterSubAction::hash(Self) -> Int32
+pub fn ILMessageFilterSubAction::hash_combine(Self, Hasher) -> Unit
+pub fn ILMessageFilterSubAction::none() -> Self
+pub fn ILMessageFilterSubAction::not_equal(Self, Self) -> Bool
+pub fn ILMessageFilterSubAction::op_ge(Self, Self) -> Bool
+pub fn ILMessageFilterSubAction::op_gt(Self, Self) -> Bool
+pub fn ILMessageFilterSubAction::op_le(Self, Self) -> Bool
+pub fn ILMessageFilterSubAction::op_lt(Self, Self) -> Bool
+pub fn ILMessageFilterSubAction::output(Self, &Logger) -> Unit
+pub fn ILMessageFilterSubAction::promotional_coupons() -> Self
+pub fn ILMessageFilterSubAction::promotional_offers() -> Self
+pub fn ILMessageFilterSubAction::promotional_others() -> Self
+pub fn ILMessageFilterSubAction::to_raw(Self) -> Int64
+pub fn ILMessageFilterSubAction::to_repr(Self) -> @debug.Repr
+pub fn ILMessageFilterSubAction::to_string(Self) -> String
+pub fn ILMessageFilterSubAction::transactional_carrier() -> Self
+pub fn ILMessageFilterSubAction::transactional_finance() -> Self
+pub fn ILMessageFilterSubAction::transactional_health() -> Self
+pub fn ILMessageFilterSubAction::transactional_orders() -> Self
+pub fn ILMessageFilterSubAction::transactional_others() -> Self
+pub fn ILMessageFilterSubAction::transactional_public_services() -> Self
+pub fn ILMessageFilterSubAction::transactional_reminders() -> Self
+pub fn ILMessageFilterSubAction::transactional_rewards() -> Self
+pub fn ILMessageFilterSubAction::transactional_weather() -> Self
+pub impl Show for ILMessageFilterSubAction
+pub impl @Objc2Runtime.CEnum for ILMessageFilterSubAction
+
+pub struct ILNetworkResponse(@Objc2Runtime.Object)
+pub fn ILNetworkResponse::access_instance_variables_directly() -> Bool
+pub fn ILNetworkResponse::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn ILNetworkResponse::alloc() -> Self
+pub fn ILNetworkResponse::as_ilnetworkresponse(Self) -> Self
+pub fn ILNetworkResponse::as_nsobject(Self) -> @Foundation.NSObject
+pub fn ILNetworkResponse::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn ILNetworkResponse::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] ILNetworkResponse::automatically_notifies_observers_for_key(S) -> Bool
+pub fn ILNetworkResponse::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn ILNetworkResponse::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] ILNetworkResponse::cast(S) -> Self?
+pub fn ILNetworkResponse::class() -> @Objc2Runtime.Class
+pub fn ILNetworkResponse::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn ILNetworkResponse::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn ILNetworkResponse::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn ILNetworkResponse::data(Self) -> @Foundation.NSData
+pub fn ILNetworkResponse::debug_description() -> String?
+pub fn ILNetworkResponse::description() -> String?
+pub fn ILNetworkResponse::equal(Self, Self) -> Bool
+pub fn ILNetworkResponse::from_object(@Objc2Runtime.Object) -> Self
+pub fn ILNetworkResponse::hash() -> UInt64
+pub fn ILNetworkResponse::hash_combine(Self, Hasher) -> Unit
+pub fn ILNetworkResponse::initialize() -> Unit
+pub fn ILNetworkResponse::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn ILNetworkResponse::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn ILNetworkResponse::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] ILNetworkResponse::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn ILNetworkResponse::load() -> Unit
+pub fn ILNetworkResponse::new() -> Self
+pub fn ILNetworkResponse::not_equal(Self, Self) -> Bool
+pub fn ILNetworkResponse::output(Self, &Logger) -> Unit
+pub fn ILNetworkResponse::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn ILNetworkResponse::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] ILNetworkResponse::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn ILNetworkResponse::set_version(Int64) -> Unit
+pub fn ILNetworkResponse::static_class() -> @Objc2Runtime.Class?
+pub fn ILNetworkResponse::superclass() -> @Objc2Runtime.Class
+pub fn ILNetworkResponse::supports_secure_coding() -> Bool
+pub fn ILNetworkResponse::tap(Self, (Self) -> Unit) -> Self
+pub fn ILNetworkResponse::to_string(Self) -> String
+pub fn ILNetworkResponse::url_response(Self) -> @Foundation.NSHTTPURLResponse
+pub fn ILNetworkResponse::use_stored_accessor() -> Bool
+pub fn ILNetworkResponse::version() -> Int64
+pub impl Eq for ILNetworkResponse
+pub impl Hash for ILNetworkResponse
+pub impl Show for ILNetworkResponse
+pub impl @Foundation.IsNSObject for ILNetworkResponse
+pub impl IsILNetworkResponse for ILNetworkResponse
+pub impl @Objc2Runtime.ObjCObject for ILNetworkResponse
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsILCallClassificationRequest {
+  fn as_ilcallclassificationrequest(Self) -> ILCallClassificationRequest
+}
+
+pub(open) trait IsILCallCommunication {
+  fn as_ilcallcommunication(Self) -> ILCallCommunication
+}
+
+pub(open) trait IsILClassificationRequest {
+  fn as_ilclassificationrequest(Self) -> ILClassificationRequest
+}
+
+pub(open) trait IsILClassificationResponse {
+  fn as_ilclassificationresponse(Self) -> ILClassificationResponse
+}
+
+pub(open) trait IsILCommunication {
+  fn as_ilcommunication(Self) -> ILCommunication
+}
+
+pub(open) trait IsILMessageClassificationRequest {
+  fn as_ilmessageclassificationrequest(Self) -> ILMessageClassificationRequest
+}
+
+pub(open) trait IsILMessageCommunication {
+  fn as_ilmessagecommunication(Self) -> ILMessageCommunication
+}
+
+pub(open) trait IsILMessageFilterCapabilitiesQueryHandling {
+  fn as_ilmessagefiltercapabilitiesqueryhandling(Self) -> ILMessageFilterCapabilitiesQueryHandling
+}
+
+pub(open) trait IsILMessageFilterCapabilitiesQueryRequest {
+  fn as_ilmessagefiltercapabilitiesqueryrequest(Self) -> ILMessageFilterCapabilitiesQueryRequest
+}
+
+pub(open) trait IsILMessageFilterCapabilitiesQueryResponse {
+  fn as_ilmessagefiltercapabilitiesqueryresponse(Self) -> ILMessageFilterCapabilitiesQueryResponse
+}
+
+pub(open) trait IsILMessageFilterExtension {
+  fn as_ilmessagefilterextension(Self) -> ILMessageFilterExtension
+}
+
+pub(open) trait IsILMessageFilterExtensionContext {
+  fn as_ilmessagefilterextensioncontext(Self) -> ILMessageFilterExtensionContext
+}
+
+pub(open) trait IsILMessageFilterQueryHandling {
+  fn as_ilmessagefilterqueryhandling(Self) -> ILMessageFilterQueryHandling
+}
+
+pub(open) trait IsILMessageFilterQueryRequest {
+  fn as_ilmessagefilterqueryrequest(Self) -> ILMessageFilterQueryRequest
+}
+
+pub(open) trait IsILMessageFilterQueryResponse {
+  fn as_ilmessagefilterqueryresponse(Self) -> ILMessageFilterQueryResponse
+}
+
+pub(open) trait IsILNetworkResponse {
+  fn as_ilnetworkresponse(Self) -> ILNetworkResponse
+}

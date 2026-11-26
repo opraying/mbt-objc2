@@ -1,0 +1,229 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/OpenGLES"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Objc2Runtime",
+}
+
+// Values
+pub const EAGL_MAJOR_VERSION : Int64 = 1
+
+pub const EAGL_MINOR_VERSION : Int64 = 0
+
+pub fn adopt_glsync(GLsync) -> GLsync?
+
+pub fn eagl_get_version() -> (UInt32, UInt32) raise @Objc2Runtime.CocoaError
+
+pub fn eagl_get_version_available() -> Bool
+
+pub let kEAGLRenderingAPIOpenGLES1 : UInt64
+
+pub let kEAGLRenderingAPIOpenGLES2 : UInt64
+
+pub let kEAGLRenderingAPIOpenGLES3 : UInt64
+
+pub fn k_eagl_color_format_rgb565() -> String?
+
+pub fn k_eagl_color_format_rgba8() -> String?
+
+pub fn k_eagl_color_format_srgba8() -> String?
+
+pub fn k_eagl_drawable_property_color_format() -> String?
+
+pub fn k_eagl_drawable_property_retained_backing() -> String?
+
+pub fn null_glsync() -> GLsync
+
+// Errors
+
+// Types and methods
+pub struct EAGLContext(@Objc2Runtime.Object)
+pub fn EAGLContext::access_instance_variables_directly() -> Bool
+pub fn EAGLContext::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn EAGLContext::alloc() -> Self
+pub fn EAGLContext::api(Self) -> EAGLRenderingAPI
+pub fn EAGLContext::as_eaglcontext(Self) -> Self
+pub fn EAGLContext::as_nsobject(Self) -> @Foundation.NSObject
+pub fn EAGLContext::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] EAGLContext::automatically_notifies_observers_for_key(S) -> Bool
+pub fn EAGLContext::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn EAGLContext::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] EAGLContext::cast(S) -> Self?
+pub fn EAGLContext::class() -> @Objc2Runtime.Class
+pub fn EAGLContext::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn EAGLContext::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn EAGLContext::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn EAGLContext::current_context() -> Self?
+pub fn EAGLContext::debug_description() -> String?
+pub fn EAGLContext::debug_label(Self) -> String?
+pub fn EAGLContext::description() -> String?
+pub fn EAGLContext::equal(Self, Self) -> Bool
+pub fn EAGLContext::from_object(@Objc2Runtime.Object) -> Self
+pub fn EAGLContext::hash() -> UInt64
+pub fn EAGLContext::hash_combine(Self, Hasher) -> Unit
+pub fn EAGLContext::init_with_api(Self, EAGLRenderingAPI) -> Self?
+pub fn EAGLContext::init_with_api_sharegroup(Self, EAGLRenderingAPI, EAGLSharegroup) -> Self?
+pub fn EAGLContext::initialize() -> Unit
+pub fn EAGLContext::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn EAGLContext::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn EAGLContext::is_multi_threaded(Self) -> Bool
+pub fn EAGLContext::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] EAGLContext::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn EAGLContext::load() -> Unit
+pub fn EAGLContext::new() -> Self
+pub fn EAGLContext::new_with_api(EAGLRenderingAPI) -> Self?
+pub fn EAGLContext::new_with_api_sharegroup(EAGLRenderingAPI, EAGLSharegroup) -> Self?
+pub fn EAGLContext::not_equal(Self, Self) -> Bool
+pub fn EAGLContext::output(Self, &Logger) -> Unit
+pub fn EAGLContext::present_renderbuffer(Self, UInt64) -> Bool
+pub fn EAGLContext::present_renderbuffer_after_minimum_duration(Self, UInt64, Double) -> Bool
+pub fn EAGLContext::present_renderbuffer_at_time(Self, UInt64, Double) -> Bool
+pub fn EAGLContext::renderbuffer_storage(Self, UInt64, from_drawable? : EAGLDrawable) -> Bool
+pub fn EAGLContext::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn EAGLContext::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn EAGLContext::set_current_context(Self?) -> Bool
+pub fn EAGLContext::set_debug_label(Self, @Foundation.NSString?) -> Unit
+pub fn EAGLContext::set_multi_threaded(Self, Bool) -> Unit
+pub fn EAGLContext::set_version(Int64) -> Unit
+pub fn EAGLContext::sharegroup(Self) -> EAGLSharegroup
+pub fn EAGLContext::static_class() -> @Objc2Runtime.Class?
+pub fn EAGLContext::superclass() -> @Objc2Runtime.Class
+pub fn EAGLContext::tap(Self, (Self) -> Unit) -> Self
+pub fn EAGLContext::to_string(Self) -> String
+pub fn EAGLContext::use_stored_accessor() -> Bool
+pub fn EAGLContext::version() -> Int64
+pub impl Eq for EAGLContext
+pub impl Hash for EAGLContext
+pub impl Show for EAGLContext
+pub impl @Foundation.IsNSObject for EAGLContext
+pub impl @Objc2Runtime.ObjCObject for EAGLContext
+pub impl IsEAGLContext for EAGLContext
+
+pub struct EAGLDrawable(@Objc2Runtime.Object)
+pub fn EAGLDrawable::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn EAGLDrawable::as_eagldrawable(Self) -> Self
+pub fn EAGLDrawable::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] EAGLDrawable::cast(S) -> Self?
+pub fn EAGLDrawable::drawable_properties(Self) -> @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSObject]?
+pub fn EAGLDrawable::equal(Self, Self) -> Bool
+pub fn EAGLDrawable::from_object(@Objc2Runtime.Object) -> Self
+pub fn EAGLDrawable::hash(Self) -> Int32
+pub fn EAGLDrawable::hash_combine(Self, Hasher) -> Unit
+pub fn EAGLDrawable::not_equal(Self, Self) -> Bool
+pub fn EAGLDrawable::on_drawable_properties(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSDictionary?) -> @Objc2Runtime.ClassDecl
+pub fn EAGLDrawable::on_set_drawable_properties(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSDictionary?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn EAGLDrawable::output(Self, &Logger) -> Unit
+pub fn EAGLDrawable::set_drawable_properties(Self, @Foundation.NSDictionary?) -> Unit
+pub fn EAGLDrawable::static_class() -> @Objc2Runtime.Class?
+pub fn EAGLDrawable::tap(Self, (Self) -> Unit) -> Self
+pub fn EAGLDrawable::to_string(Self) -> String
+pub impl Eq for EAGLDrawable
+pub impl Hash for EAGLDrawable
+pub impl Show for EAGLDrawable
+pub impl @Objc2Runtime.ObjCObject for EAGLDrawable
+pub impl IsEAGLDrawable for EAGLDrawable
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct EAGLRenderingAPI(UInt64)
+pub fn EAGLRenderingAPI::compare(Self, Self) -> Int32
+pub fn EAGLRenderingAPI::equal(Self, Self) -> Bool
+pub fn EAGLRenderingAPI::from_raw(Int64) -> Self
+pub fn EAGLRenderingAPI::hash(Self) -> Int32
+pub fn EAGLRenderingAPI::hash_combine(Self, Hasher) -> Unit
+pub fn EAGLRenderingAPI::not_equal(Self, Self) -> Bool
+pub fn EAGLRenderingAPI::op_ge(Self, Self) -> Bool
+pub fn EAGLRenderingAPI::op_gt(Self, Self) -> Bool
+pub fn EAGLRenderingAPI::op_le(Self, Self) -> Bool
+pub fn EAGLRenderingAPI::op_lt(Self, Self) -> Bool
+pub fn EAGLRenderingAPI::open_gles1() -> Self
+pub fn EAGLRenderingAPI::open_gles2() -> Self
+pub fn EAGLRenderingAPI::open_gles3() -> Self
+pub fn EAGLRenderingAPI::output(Self, &Logger) -> Unit
+pub fn EAGLRenderingAPI::to_raw(Self) -> Int64
+pub fn EAGLRenderingAPI::to_repr(Self) -> @debug.Repr
+pub fn EAGLRenderingAPI::to_string(Self) -> String
+pub impl Show for EAGLRenderingAPI
+pub impl @Objc2Runtime.CEnum for EAGLRenderingAPI
+
+pub struct EAGLSharegroup(@Objc2Runtime.Object)
+pub fn EAGLSharegroup::access_instance_variables_directly() -> Bool
+pub fn EAGLSharegroup::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn EAGLSharegroup::alloc() -> Self
+pub fn EAGLSharegroup::as_eaglsharegroup(Self) -> Self
+pub fn EAGLSharegroup::as_nsobject(Self) -> @Foundation.NSObject
+pub fn EAGLSharegroup::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] EAGLSharegroup::automatically_notifies_observers_for_key(S) -> Bool
+pub fn EAGLSharegroup::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn EAGLSharegroup::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] EAGLSharegroup::cast(S) -> Self?
+pub fn EAGLSharegroup::class() -> @Objc2Runtime.Class
+pub fn EAGLSharegroup::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn EAGLSharegroup::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn EAGLSharegroup::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn EAGLSharegroup::debug_description() -> String?
+pub fn EAGLSharegroup::debug_label(Self) -> String?
+pub fn EAGLSharegroup::description() -> String?
+pub fn EAGLSharegroup::equal(Self, Self) -> Bool
+pub fn EAGLSharegroup::from_object(@Objc2Runtime.Object) -> Self
+pub fn EAGLSharegroup::hash() -> UInt64
+pub fn EAGLSharegroup::hash_combine(Self, Hasher) -> Unit
+pub fn EAGLSharegroup::init(Self) -> Self
+pub fn EAGLSharegroup::initialize() -> Unit
+pub fn EAGLSharegroup::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn EAGLSharegroup::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn EAGLSharegroup::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] EAGLSharegroup::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn EAGLSharegroup::load() -> Unit
+pub fn EAGLSharegroup::new() -> Self
+pub fn EAGLSharegroup::not_equal(Self, Self) -> Bool
+pub fn EAGLSharegroup::output(Self, &Logger) -> Unit
+pub fn EAGLSharegroup::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn EAGLSharegroup::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn EAGLSharegroup::set_debug_label(Self, @Foundation.NSString?) -> Unit
+pub fn EAGLSharegroup::set_version(Int64) -> Unit
+pub fn EAGLSharegroup::static_class() -> @Objc2Runtime.Class?
+pub fn EAGLSharegroup::superclass() -> @Objc2Runtime.Class
+pub fn EAGLSharegroup::tap(Self, (Self) -> Unit) -> Self
+pub fn EAGLSharegroup::to_string(Self) -> String
+pub fn EAGLSharegroup::use_stored_accessor() -> Bool
+pub fn EAGLSharegroup::version() -> Int64
+pub impl Eq for EAGLSharegroup
+pub impl Hash for EAGLSharegroup
+pub impl Show for EAGLSharegroup
+pub impl @Foundation.IsNSObject for EAGLSharegroup
+pub impl @Objc2Runtime.ObjCObject for EAGLSharegroup
+pub impl IsEAGLSharegroup for EAGLSharegroup
+
+#external
+pub type GLsync
+pub fn GLsync::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn GLsync::equal(Self, Self) -> Bool
+pub fn GLsync::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn GLsync::not_equal(Self, Self) -> Bool
+pub impl Eq for GLsync
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Foundation {type NSObject}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsEAGLContext {
+  fn as_eaglcontext(Self) -> EAGLContext
+}
+
+pub(open) trait IsEAGLDrawable {
+  fn as_eagldrawable(Self) -> EAGLDrawable
+}
+
+pub(open) trait IsEAGLSharegroup {
+  fn as_eaglsharegroup(Self) -> EAGLSharegroup
+}

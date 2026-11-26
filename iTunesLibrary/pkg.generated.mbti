@@ -1,0 +1,1087 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/iTunesLibrary"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/objc2/AppKit",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Objc2Runtime",
+}
+
+// Values
+pub const ITLibArtworkFormatBMP : UInt64 = 6
+
+pub const ITLibArtworkFormatBitmap : UInt64 = 1
+
+pub const ITLibArtworkFormatGIF : UInt64 = 4
+
+pub const ITLibArtworkFormatJPEG : UInt64 = 2
+
+pub const ITLibArtworkFormatJPEG2000 : UInt64 = 3
+
+pub const ITLibArtworkFormatNone : UInt64 = 0
+
+pub const ITLibArtworkFormatPICT : UInt64 = 8
+
+pub const ITLibArtworkFormatPNG : UInt64 = 5
+
+pub const ITLibArtworkFormatTIFF : UInt64 = 7
+
+pub const ITLibDistinguishedPlaylistKind90sMusic : UInt64 = 42
+
+pub const ITLibDistinguishedPlaylistKindApplications : UInt64 = 51
+
+pub const ITLibDistinguishedPlaylistKindAudiobooks : UInt64 = 4
+
+pub const ITLibDistinguishedPlaylistKindBooks : UInt64 = 4
+
+pub const ITLibDistinguishedPlaylistKindClassicalMusic : UInt64 = 48
+
+pub const ITLibDistinguishedPlaylistKindHomeVideos : UInt64 = 50
+
+pub const ITLibDistinguishedPlaylistKindLibraryMusicVideos : UInt64 = 49
+
+pub const ITLibDistinguishedPlaylistKindLovedSongs : UInt64 = 52
+
+pub const ITLibDistinguishedPlaylistKindMovies : UInt64 = 1
+
+pub const ITLibDistinguishedPlaylistKindMusic : UInt64 = 3
+
+pub const ITLibDistinguishedPlaylistKindMusicShowsAndMovies : UInt64 = 53
+
+pub const ITLibDistinguishedPlaylistKindMusicVideos : UInt64 = 47
+
+pub const ITLibDistinguishedPlaylistKindMyTopRated : UInt64 = 43
+
+pub const ITLibDistinguishedPlaylistKindNone : UInt64 = 0
+
+pub const ITLibDistinguishedPlaylistKindPodcasts : UInt64 = 7
+
+pub const ITLibDistinguishedPlaylistKindPurchases : UInt64 = 16
+
+pub const ITLibDistinguishedPlaylistKindRecentlyAdded : UInt64 = 46
+
+pub const ITLibDistinguishedPlaylistKindRecentlyPlayed : UInt64 = 45
+
+pub const ITLibDistinguishedPlaylistKindRingtones : UInt64 = 5
+
+pub const ITLibDistinguishedPlaylistKindTVShows : UInt64 = 2
+
+pub const ITLibDistinguishedPlaylistKindTop25MostPlayed : UInt64 = 44
+
+pub const ITLibDistinguishedPlaylistKindVoiceMemos : UInt64 = 14
+
+pub const ITLibDistinguishedPlaylistKindiTunesU : UInt64 = 26
+
+pub const ITLibExportFeatureNone : UInt64 = 0
+
+pub const ITLibInitOptionLazyLoadData : UInt64 = 1
+
+pub const ITLibInitOptionNone : UInt64 = 0
+
+pub const ITLibMediaItemLocationTypeFile : UInt64 = 1
+
+pub const ITLibMediaItemLocationTypeRemote : UInt64 = 3
+
+pub const ITLibMediaItemLocationTypeURL : UInt64 = 2
+
+pub const ITLibMediaItemLocationTypeUnknown : UInt64 = 0
+
+pub const ITLibMediaItemLyricsContentRatingClean : UInt64 = 2
+
+pub const ITLibMediaItemLyricsContentRatingExplicit : UInt64 = 1
+
+pub const ITLibMediaItemLyricsContentRatingNone : UInt64 = 0
+
+pub const ITLibMediaItemMediaKindAlertTone : UInt64 = 21
+
+pub const ITLibMediaItemMediaKindAudiobook : UInt64 = 5
+
+pub const ITLibMediaItemMediaKindBook : UInt64 = 19
+
+pub const ITLibMediaItemMediaKindDigitalBooklet : UInt64 = 15
+
+pub const ITLibMediaItemMediaKindHomeVideo : UInt64 = 12
+
+pub const ITLibMediaItemMediaKindIOSApplication : UInt64 = 16
+
+pub const ITLibMediaItemMediaKindInteractiveBooklet : UInt64 = 9
+
+pub const ITLibMediaItemMediaKindMovie : UInt64 = 3
+
+pub const ITLibMediaItemMediaKindMusicVideo : UInt64 = 7
+
+pub const ITLibMediaItemMediaKindPDFBook : UInt64 = 20
+
+pub const ITLibMediaItemMediaKindPDFBooklet : UInt64 = 6
+
+pub const ITLibMediaItemMediaKindPodcast : UInt64 = 4
+
+pub const ITLibMediaItemMediaKindRingtone : UInt64 = 14
+
+pub const ITLibMediaItemMediaKindSong : UInt64 = 2
+
+pub const ITLibMediaItemMediaKindTVShow : UInt64 = 8
+
+pub const ITLibMediaItemMediaKindUnknown : UInt64 = 1
+
+pub const ITLibMediaItemMediaKindVoiceMemo : UInt64 = 17
+
+pub const ITLibMediaItemMediaKindiTunesU : UInt64 = 18
+
+pub const ITLibMediaItemPlayStatusNone : UInt64 = 0
+
+pub const ITLibMediaItemPlayStatusPartiallyPlayed : UInt64 = 1
+
+pub const ITLibMediaItemPlayStatusUnplayed : UInt64 = 2
+
+pub const ITLibPlaylistKindFolder : UInt64 = 3
+
+pub const ITLibPlaylistKindGenius : UInt64 = 2
+
+pub const ITLibPlaylistKindGeniusMix : UInt64 = 4
+
+pub const ITLibPlaylistKindRegular : UInt64 = 0
+
+pub const ITLibPlaylistKindSmart : UInt64 = 1
+
+pub fn it_lib_media_entity_property_persistent_id() -> String?
+
+pub fn it_lib_media_item_property_added_date() -> String?
+
+pub fn it_lib_media_item_property_album_artist() -> String?
+
+pub fn it_lib_media_item_property_album_disc_count() -> String?
+
+pub fn it_lib_media_item_property_album_disc_number() -> String?
+
+pub fn it_lib_media_item_property_album_is_compilation() -> String?
+
+pub fn it_lib_media_item_property_album_is_gapless() -> String?
+
+pub fn it_lib_media_item_property_album_rating() -> String?
+
+pub fn it_lib_media_item_property_album_rating_computed() -> String?
+
+pub fn it_lib_media_item_property_album_title() -> String?
+
+pub fn it_lib_media_item_property_album_track_count() -> String?
+
+pub fn it_lib_media_item_property_artist_name() -> String?
+
+pub fn it_lib_media_item_property_artwork() -> String?
+
+pub fn it_lib_media_item_property_beats_per_minute() -> String?
+
+pub fn it_lib_media_item_property_bit_rate() -> String?
+
+pub fn it_lib_media_item_property_category() -> String?
+
+pub fn it_lib_media_item_property_comments() -> String?
+
+pub fn it_lib_media_item_property_composer() -> String?
+
+pub fn it_lib_media_item_property_content_rating() -> String?
+
+pub fn it_lib_media_item_property_description() -> String?
+
+pub fn it_lib_media_item_property_file_size() -> String?
+
+pub fn it_lib_media_item_property_file_type() -> String?
+
+pub fn it_lib_media_item_property_genre() -> String?
+
+pub fn it_lib_media_item_property_grouping() -> String?
+
+pub fn it_lib_media_item_property_has_artwork() -> String?
+
+pub fn it_lib_media_item_property_is_drm_protected() -> String?
+
+pub fn it_lib_media_item_property_is_purchased() -> String?
+
+pub fn it_lib_media_item_property_is_user_disabled() -> String?
+
+pub fn it_lib_media_item_property_is_video() -> String?
+
+pub fn it_lib_media_item_property_kind() -> String?
+
+pub fn it_lib_media_item_property_last_play_date() -> String?
+
+pub fn it_lib_media_item_property_location() -> String?
+
+pub fn it_lib_media_item_property_location_type() -> String?
+
+pub fn it_lib_media_item_property_lyrics_content_rating() -> String?
+
+pub fn it_lib_media_item_property_media_kind() -> String?
+
+pub fn it_lib_media_item_property_modified_date() -> String?
+
+pub fn it_lib_media_item_property_movement_count() -> String?
+
+pub fn it_lib_media_item_property_movement_name() -> String?
+
+pub fn it_lib_media_item_property_movement_number() -> String?
+
+pub fn it_lib_media_item_property_play_count() -> String?
+
+pub fn it_lib_media_item_property_play_status() -> String?
+
+pub fn it_lib_media_item_property_rating() -> String?
+
+pub fn it_lib_media_item_property_rating_computed() -> String?
+
+pub fn it_lib_media_item_property_release_date() -> String?
+
+pub fn it_lib_media_item_property_sample_rate() -> String?
+
+pub fn it_lib_media_item_property_size() -> String?
+
+pub fn it_lib_media_item_property_skip_date() -> String?
+
+pub fn it_lib_media_item_property_sort_album_artist() -> String?
+
+pub fn it_lib_media_item_property_sort_album_title() -> String?
+
+pub fn it_lib_media_item_property_sort_artist_name() -> String?
+
+pub fn it_lib_media_item_property_sort_composer() -> String?
+
+pub fn it_lib_media_item_property_sort_title() -> String?
+
+pub fn it_lib_media_item_property_start_time() -> String?
+
+pub fn it_lib_media_item_property_stop_time() -> String?
+
+pub fn it_lib_media_item_property_title() -> String?
+
+pub fn it_lib_media_item_property_total_time() -> String?
+
+pub fn it_lib_media_item_property_track_number() -> String?
+
+pub fn it_lib_media_item_property_user_skip_count() -> String?
+
+pub fn it_lib_media_item_property_video_episode() -> String?
+
+pub fn it_lib_media_item_property_video_episode_order() -> String?
+
+pub fn it_lib_media_item_property_video_height() -> String?
+
+pub fn it_lib_media_item_property_video_is_hd() -> String?
+
+pub fn it_lib_media_item_property_video_season() -> String?
+
+pub fn it_lib_media_item_property_video_series() -> String?
+
+pub fn it_lib_media_item_property_video_sort_series() -> String?
+
+pub fn it_lib_media_item_property_video_width() -> String?
+
+pub fn it_lib_media_item_property_voice_over_language() -> String?
+
+pub fn it_lib_media_item_property_volume_adjustment() -> String?
+
+pub fn it_lib_media_item_property_volume_normalization_energy() -> String?
+
+pub fn it_lib_media_item_property_work() -> String?
+
+pub fn it_lib_media_item_property_year() -> String?
+
+pub fn it_lib_playlist_property_all_items_playlist() -> String?
+
+pub fn it_lib_playlist_property_distinguised_kind() -> String?
+
+pub fn it_lib_playlist_property_items() -> String?
+
+pub fn it_lib_playlist_property_kind() -> String?
+
+pub fn it_lib_playlist_property_master() -> String?
+
+pub fn it_lib_playlist_property_name() -> String?
+
+pub fn it_lib_playlist_property_parent_persistent_id() -> String?
+
+pub fn it_lib_playlist_property_primary() -> String?
+
+pub fn it_lib_playlist_property_visible() -> String?
+
+pub fn it_library_did_change_notification() -> String?
+
+// Errors
+
+// Types and methods
+pub struct ITLibAlbum(@Objc2Runtime.Object)
+pub fn ITLibAlbum::access_instance_variables_directly() -> Bool
+pub fn ITLibAlbum::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn ITLibAlbum::album_artist(Self) -> String?
+pub fn ITLibAlbum::alloc() -> Self
+pub fn ITLibAlbum::artist(Self) -> ITLibArtist?
+pub fn ITLibAlbum::as_itlibalbum(Self) -> Self
+pub fn ITLibAlbum::as_nsobject(Self) -> @Foundation.NSObject
+pub fn ITLibAlbum::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] ITLibAlbum::automatically_notifies_observers_for_key(S) -> Bool
+pub fn ITLibAlbum::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn ITLibAlbum::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] ITLibAlbum::cast(S) -> Self?
+pub fn ITLibAlbum::class() -> @Objc2Runtime.Class
+pub fn ITLibAlbum::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn ITLibAlbum::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn ITLibAlbum::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn ITLibAlbum::debug_description() -> String?
+pub fn ITLibAlbum::description() -> String?
+pub fn ITLibAlbum::disc_count(Self) -> UInt64
+pub fn ITLibAlbum::disc_number(Self) -> UInt64
+pub fn ITLibAlbum::equal(Self, Self) -> Bool
+pub fn ITLibAlbum::from_object(@Objc2Runtime.Object) -> Self
+pub fn ITLibAlbum::hash() -> UInt64
+pub fn ITLibAlbum::hash_combine(Self, Hasher) -> Unit
+pub fn ITLibAlbum::init(Self) -> Self
+pub fn ITLibAlbum::initialize() -> Unit
+pub fn ITLibAlbum::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn ITLibAlbum::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn ITLibAlbum::is_compilation(Self) -> Bool
+pub fn ITLibAlbum::is_gapless(Self) -> Bool
+pub fn ITLibAlbum::is_rating_computed(Self) -> Bool
+pub fn ITLibAlbum::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] ITLibAlbum::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn ITLibAlbum::load() -> Unit
+pub fn ITLibAlbum::new() -> Self
+pub fn ITLibAlbum::not_equal(Self, Self) -> Bool
+pub fn ITLibAlbum::output(Self, &Logger) -> Unit
+pub fn ITLibAlbum::persistent_id(Self) -> @Foundation.NSNumber?
+pub fn ITLibAlbum::rating(Self) -> Int64
+pub fn ITLibAlbum::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn ITLibAlbum::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] ITLibAlbum::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn ITLibAlbum::set_version(Int64) -> Unit
+pub fn ITLibAlbum::sort_album_artist(Self) -> String?
+pub fn ITLibAlbum::sort_title(Self) -> String?
+pub fn ITLibAlbum::static_class() -> @Objc2Runtime.Class?
+pub fn ITLibAlbum::superclass() -> @Objc2Runtime.Class
+pub fn ITLibAlbum::tap(Self, (Self) -> Unit) -> Self
+pub fn ITLibAlbum::title(Self) -> String?
+pub fn ITLibAlbum::to_string(Self) -> String
+pub fn ITLibAlbum::track_count(Self) -> UInt64
+pub fn ITLibAlbum::use_stored_accessor() -> Bool
+pub fn ITLibAlbum::version() -> Int64
+pub impl Eq for ITLibAlbum
+pub impl Hash for ITLibAlbum
+pub impl Show for ITLibAlbum
+pub impl @Foundation.IsNSObject for ITLibAlbum
+pub impl @Objc2Runtime.ObjCObject for ITLibAlbum
+pub impl IsITLibAlbum for ITLibAlbum
+
+pub struct ITLibArtist(@Objc2Runtime.Object)
+pub fn ITLibArtist::access_instance_variables_directly() -> Bool
+pub fn ITLibArtist::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn ITLibArtist::alloc() -> Self
+pub fn ITLibArtist::as_itlibartist(Self) -> Self
+pub fn ITLibArtist::as_nsobject(Self) -> @Foundation.NSObject
+pub fn ITLibArtist::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] ITLibArtist::automatically_notifies_observers_for_key(S) -> Bool
+pub fn ITLibArtist::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn ITLibArtist::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] ITLibArtist::cast(S) -> Self?
+pub fn ITLibArtist::class() -> @Objc2Runtime.Class
+pub fn ITLibArtist::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn ITLibArtist::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn ITLibArtist::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn ITLibArtist::debug_description() -> String?
+pub fn ITLibArtist::description() -> String?
+pub fn ITLibArtist::equal(Self, Self) -> Bool
+pub fn ITLibArtist::from_object(@Objc2Runtime.Object) -> Self
+pub fn ITLibArtist::hash() -> UInt64
+pub fn ITLibArtist::hash_combine(Self, Hasher) -> Unit
+pub fn ITLibArtist::init(Self) -> Self
+pub fn ITLibArtist::initialize() -> Unit
+pub fn ITLibArtist::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn ITLibArtist::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn ITLibArtist::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] ITLibArtist::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn ITLibArtist::load() -> Unit
+pub fn ITLibArtist::name(Self) -> String?
+pub fn ITLibArtist::new() -> Self
+pub fn ITLibArtist::not_equal(Self, Self) -> Bool
+pub fn ITLibArtist::output(Self, &Logger) -> Unit
+pub fn ITLibArtist::persistent_id(Self) -> @Foundation.NSNumber?
+pub fn ITLibArtist::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn ITLibArtist::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] ITLibArtist::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn ITLibArtist::set_version(Int64) -> Unit
+pub fn ITLibArtist::sort_name(Self) -> String?
+pub fn ITLibArtist::static_class() -> @Objc2Runtime.Class?
+pub fn ITLibArtist::superclass() -> @Objc2Runtime.Class
+pub fn ITLibArtist::tap(Self, (Self) -> Unit) -> Self
+pub fn ITLibArtist::to_string(Self) -> String
+pub fn ITLibArtist::use_stored_accessor() -> Bool
+pub fn ITLibArtist::version() -> Int64
+pub impl Eq for ITLibArtist
+pub impl Hash for ITLibArtist
+pub impl Show for ITLibArtist
+pub impl @Foundation.IsNSObject for ITLibArtist
+pub impl @Objc2Runtime.ObjCObject for ITLibArtist
+pub impl IsITLibArtist for ITLibArtist
+
+pub struct ITLibArtwork(@Objc2Runtime.Object)
+pub fn ITLibArtwork::access_instance_variables_directly() -> Bool
+pub fn ITLibArtwork::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn ITLibArtwork::alloc() -> Self
+pub fn ITLibArtwork::as_itlibartwork(Self) -> Self
+pub fn ITLibArtwork::as_nsobject(Self) -> @Foundation.NSObject
+pub fn ITLibArtwork::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] ITLibArtwork::automatically_notifies_observers_for_key(S) -> Bool
+pub fn ITLibArtwork::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn ITLibArtwork::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] ITLibArtwork::cast(S) -> Self?
+pub fn ITLibArtwork::class() -> @Objc2Runtime.Class
+pub fn ITLibArtwork::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn ITLibArtwork::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn ITLibArtwork::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn ITLibArtwork::debug_description() -> String?
+pub fn ITLibArtwork::description() -> String?
+pub fn ITLibArtwork::equal(Self, Self) -> Bool
+pub fn ITLibArtwork::from_object(@Objc2Runtime.Object) -> Self
+pub fn ITLibArtwork::hash() -> UInt64
+pub fn ITLibArtwork::hash_combine(Self, Hasher) -> Unit
+pub fn ITLibArtwork::image(Self) -> @AppKit.NSImage?
+pub fn ITLibArtwork::image_data(Self) -> @Foundation.NSData?
+pub fn ITLibArtwork::image_data_format(Self) -> ITLibArtworkFormat
+pub fn ITLibArtwork::init(Self) -> Self
+pub fn ITLibArtwork::initialize() -> Unit
+pub fn ITLibArtwork::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn ITLibArtwork::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn ITLibArtwork::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] ITLibArtwork::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn ITLibArtwork::load() -> Unit
+pub fn ITLibArtwork::new() -> Self
+pub fn ITLibArtwork::not_equal(Self, Self) -> Bool
+pub fn ITLibArtwork::output(Self, &Logger) -> Unit
+pub fn ITLibArtwork::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn ITLibArtwork::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] ITLibArtwork::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn ITLibArtwork::set_version(Int64) -> Unit
+pub fn ITLibArtwork::static_class() -> @Objc2Runtime.Class?
+pub fn ITLibArtwork::superclass() -> @Objc2Runtime.Class
+pub fn ITLibArtwork::tap(Self, (Self) -> Unit) -> Self
+pub fn ITLibArtwork::to_string(Self) -> String
+pub fn ITLibArtwork::use_stored_accessor() -> Bool
+pub fn ITLibArtwork::version() -> Int64
+pub impl Eq for ITLibArtwork
+pub impl Hash for ITLibArtwork
+pub impl Show for ITLibArtwork
+pub impl @Foundation.IsNSObject for ITLibArtwork
+pub impl @Objc2Runtime.ObjCObject for ITLibArtwork
+pub impl IsITLibArtwork for ITLibArtwork
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct ITLibArtworkFormat(UInt64)
+pub fn ITLibArtworkFormat::bitmap() -> Self
+pub fn ITLibArtworkFormat::bmp() -> Self
+pub fn ITLibArtworkFormat::compare(Self, Self) -> Int32
+pub fn ITLibArtworkFormat::equal(Self, Self) -> Bool
+pub fn ITLibArtworkFormat::from_raw(Int64) -> Self
+pub fn ITLibArtworkFormat::gif() -> Self
+pub fn ITLibArtworkFormat::hash(Self) -> Int32
+pub fn ITLibArtworkFormat::hash_combine(Self, Hasher) -> Unit
+pub fn ITLibArtworkFormat::jpeg() -> Self
+pub fn ITLibArtworkFormat::jpeg2000() -> Self
+pub fn ITLibArtworkFormat::none() -> Self
+pub fn ITLibArtworkFormat::not_equal(Self, Self) -> Bool
+pub fn ITLibArtworkFormat::op_ge(Self, Self) -> Bool
+pub fn ITLibArtworkFormat::op_gt(Self, Self) -> Bool
+pub fn ITLibArtworkFormat::op_le(Self, Self) -> Bool
+pub fn ITLibArtworkFormat::op_lt(Self, Self) -> Bool
+pub fn ITLibArtworkFormat::output(Self, &Logger) -> Unit
+pub fn ITLibArtworkFormat::pict() -> Self
+pub fn ITLibArtworkFormat::png() -> Self
+pub fn ITLibArtworkFormat::tiff() -> Self
+pub fn ITLibArtworkFormat::to_raw(Self) -> Int64
+pub fn ITLibArtworkFormat::to_repr(Self) -> @debug.Repr
+pub fn ITLibArtworkFormat::to_string(Self) -> String
+pub impl Show for ITLibArtworkFormat
+pub impl @Objc2Runtime.CEnum for ITLibArtworkFormat
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct ITLibDistinguishedPlaylistKind(UInt64)
+pub fn ITLibDistinguishedPlaylistKind::applications() -> Self
+pub fn ITLibDistinguishedPlaylistKind::audiobooks() -> Self
+pub fn ITLibDistinguishedPlaylistKind::books() -> Self
+pub fn ITLibDistinguishedPlaylistKind::classical_music() -> Self
+pub fn ITLibDistinguishedPlaylistKind::compare(Self, Self) -> Int32
+pub fn ITLibDistinguishedPlaylistKind::equal(Self, Self) -> Bool
+pub fn ITLibDistinguishedPlaylistKind::from_raw(Int64) -> Self
+pub fn ITLibDistinguishedPlaylistKind::hash(Self) -> Int32
+pub fn ITLibDistinguishedPlaylistKind::hash_combine(Self, Hasher) -> Unit
+pub fn ITLibDistinguishedPlaylistKind::home_videos() -> Self
+pub fn ITLibDistinguishedPlaylistKind::kind90s_music() -> Self
+pub fn ITLibDistinguishedPlaylistKind::kindi_tunes_u() -> Self
+pub fn ITLibDistinguishedPlaylistKind::library_music_videos() -> Self
+pub fn ITLibDistinguishedPlaylistKind::loved_songs() -> Self
+pub fn ITLibDistinguishedPlaylistKind::movies() -> Self
+pub fn ITLibDistinguishedPlaylistKind::music() -> Self
+pub fn ITLibDistinguishedPlaylistKind::music_shows_and_movies() -> Self
+pub fn ITLibDistinguishedPlaylistKind::music_videos() -> Self
+pub fn ITLibDistinguishedPlaylistKind::my_top_rated() -> Self
+pub fn ITLibDistinguishedPlaylistKind::none() -> Self
+pub fn ITLibDistinguishedPlaylistKind::not_equal(Self, Self) -> Bool
+pub fn ITLibDistinguishedPlaylistKind::op_ge(Self, Self) -> Bool
+pub fn ITLibDistinguishedPlaylistKind::op_gt(Self, Self) -> Bool
+pub fn ITLibDistinguishedPlaylistKind::op_le(Self, Self) -> Bool
+pub fn ITLibDistinguishedPlaylistKind::op_lt(Self, Self) -> Bool
+pub fn ITLibDistinguishedPlaylistKind::output(Self, &Logger) -> Unit
+pub fn ITLibDistinguishedPlaylistKind::podcasts() -> Self
+pub fn ITLibDistinguishedPlaylistKind::purchases() -> Self
+pub fn ITLibDistinguishedPlaylistKind::recently_added() -> Self
+pub fn ITLibDistinguishedPlaylistKind::recently_played() -> Self
+pub fn ITLibDistinguishedPlaylistKind::ringtones() -> Self
+pub fn ITLibDistinguishedPlaylistKind::to_raw(Self) -> Int64
+pub fn ITLibDistinguishedPlaylistKind::to_repr(Self) -> @debug.Repr
+pub fn ITLibDistinguishedPlaylistKind::to_string(Self) -> String
+pub fn ITLibDistinguishedPlaylistKind::top25_most_played() -> Self
+pub fn ITLibDistinguishedPlaylistKind::tv_shows() -> Self
+pub fn ITLibDistinguishedPlaylistKind::voice_memos() -> Self
+pub impl Show for ITLibDistinguishedPlaylistKind
+pub impl @Objc2Runtime.CEnum for ITLibDistinguishedPlaylistKind
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct ITLibExportFeature(UInt64)
+pub fn ITLibExportFeature::compare(Self, Self) -> Int32
+pub fn ITLibExportFeature::equal(Self, Self) -> Bool
+pub fn ITLibExportFeature::from_raw(Int64) -> Self
+pub fn ITLibExportFeature::hash(Self) -> Int32
+pub fn ITLibExportFeature::hash_combine(Self, Hasher) -> Unit
+pub fn ITLibExportFeature::none() -> Self
+pub fn ITLibExportFeature::not_equal(Self, Self) -> Bool
+pub fn ITLibExportFeature::op_ge(Self, Self) -> Bool
+pub fn ITLibExportFeature::op_gt(Self, Self) -> Bool
+pub fn ITLibExportFeature::op_le(Self, Self) -> Bool
+pub fn ITLibExportFeature::op_lt(Self, Self) -> Bool
+pub fn ITLibExportFeature::output(Self, &Logger) -> Unit
+pub fn ITLibExportFeature::to_raw(Self) -> Int64
+pub fn ITLibExportFeature::to_repr(Self) -> @debug.Repr
+pub fn ITLibExportFeature::to_string(Self) -> String
+pub impl Show for ITLibExportFeature
+pub impl @Objc2Runtime.CEnum for ITLibExportFeature
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct ITLibInitOptions(UInt64)
+pub fn ITLibInitOptions::compare(Self, Self) -> Int32
+pub fn ITLibInitOptions::equal(Self, Self) -> Bool
+pub fn ITLibInitOptions::from_raw(Int64) -> Self
+pub fn ITLibInitOptions::hash(Self) -> Int32
+pub fn ITLibInitOptions::hash_combine(Self, Hasher) -> Unit
+pub fn ITLibInitOptions::lazy_load_data() -> Self
+pub fn ITLibInitOptions::none() -> Self
+pub fn ITLibInitOptions::not_equal(Self, Self) -> Bool
+pub fn ITLibInitOptions::op_ge(Self, Self) -> Bool
+pub fn ITLibInitOptions::op_gt(Self, Self) -> Bool
+pub fn ITLibInitOptions::op_le(Self, Self) -> Bool
+pub fn ITLibInitOptions::op_lt(Self, Self) -> Bool
+pub fn ITLibInitOptions::output(Self, &Logger) -> Unit
+pub fn ITLibInitOptions::to_raw(Self) -> Int64
+pub fn ITLibInitOptions::to_repr(Self) -> @debug.Repr
+pub fn ITLibInitOptions::to_string(Self) -> String
+pub impl Show for ITLibInitOptions
+pub impl @Objc2Runtime.CEnum for ITLibInitOptions
+
+pub struct ITLibMediaEntity(@Objc2Runtime.Object)
+pub fn ITLibMediaEntity::access_instance_variables_directly() -> Bool
+pub fn ITLibMediaEntity::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn ITLibMediaEntity::alloc() -> Self
+pub fn ITLibMediaEntity::as_itlibmediaentity(Self) -> Self
+pub fn ITLibMediaEntity::as_nsobject(Self) -> @Foundation.NSObject
+pub fn ITLibMediaEntity::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] ITLibMediaEntity::automatically_notifies_observers_for_key(S) -> Bool
+pub fn ITLibMediaEntity::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn ITLibMediaEntity::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] ITLibMediaEntity::cast(S) -> Self?
+pub fn ITLibMediaEntity::class() -> @Objc2Runtime.Class
+pub fn ITLibMediaEntity::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn ITLibMediaEntity::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn ITLibMediaEntity::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn ITLibMediaEntity::debug_description() -> String?
+pub fn ITLibMediaEntity::description() -> String?
+pub fn ITLibMediaEntity::enumerate_values_except_for_properties(Self, @Foundation.NSSetOf[@Foundation.NSString]?, using_block~ : (@Foundation.NSString, @Objc2Runtime.Object) -> Bool) -> Unit
+pub fn ITLibMediaEntity::enumerate_values_except_for_properties_raw(Self, @Foundation.NSSetOf[@Foundation.NSString]?, using_block~ : @Objc2Runtime.Block) -> Unit
+pub fn ITLibMediaEntity::enumerate_values_for_properties(Self, @Foundation.NSSetOf[@Foundation.NSString]?, using_block~ : (@Foundation.NSString, @Objc2Runtime.Object) -> Bool) -> Unit
+pub fn ITLibMediaEntity::enumerate_values_for_properties_raw(Self, @Foundation.NSSetOf[@Foundation.NSString]?, using_block~ : @Objc2Runtime.Block) -> Unit
+pub fn ITLibMediaEntity::equal(Self, Self) -> Bool
+pub fn ITLibMediaEntity::from_object(@Objc2Runtime.Object) -> Self
+pub fn ITLibMediaEntity::hash() -> UInt64
+pub fn ITLibMediaEntity::hash_combine(Self, Hasher) -> Unit
+pub fn ITLibMediaEntity::init(Self) -> Self
+pub fn ITLibMediaEntity::initialize() -> Unit
+pub fn ITLibMediaEntity::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn ITLibMediaEntity::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn ITLibMediaEntity::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] ITLibMediaEntity::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn ITLibMediaEntity::load() -> Unit
+pub fn ITLibMediaEntity::new() -> Self
+pub fn ITLibMediaEntity::not_equal(Self, Self) -> Bool
+pub fn ITLibMediaEntity::output(Self, &Logger) -> Unit
+pub fn ITLibMediaEntity::persistent_id(Self) -> @Foundation.NSNumber
+pub fn ITLibMediaEntity::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn ITLibMediaEntity::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] ITLibMediaEntity::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn ITLibMediaEntity::set_version(Int64) -> Unit
+pub fn ITLibMediaEntity::static_class() -> @Objc2Runtime.Class?
+pub fn ITLibMediaEntity::superclass() -> @Objc2Runtime.Class
+pub fn ITLibMediaEntity::tap(Self, (Self) -> Unit) -> Self
+pub fn ITLibMediaEntity::to_string(Self) -> String
+pub fn ITLibMediaEntity::use_stored_accessor() -> Bool
+pub fn[S : @Foundation.ToNSString] ITLibMediaEntity::value_for_property(Self, S) -> @Foundation.NSObject?
+pub fn ITLibMediaEntity::version() -> Int64
+pub impl Eq for ITLibMediaEntity
+pub impl Hash for ITLibMediaEntity
+pub impl Show for ITLibMediaEntity
+pub impl @Foundation.IsNSObject for ITLibMediaEntity
+pub impl @Objc2Runtime.ObjCObject for ITLibMediaEntity
+pub impl IsITLibMediaEntity for ITLibMediaEntity
+
+pub struct ITLibMediaItem(@Objc2Runtime.Object)
+pub fn ITLibMediaItem::access_instance_variables_directly() -> Bool
+pub fn ITLibMediaItem::added_date(Self) -> @Foundation.NSDate?
+pub fn ITLibMediaItem::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn ITLibMediaItem::album(Self) -> ITLibAlbum
+pub fn ITLibMediaItem::alloc() -> Self
+pub fn ITLibMediaItem::artist(Self) -> ITLibArtist?
+pub fn ITLibMediaItem::artwork(Self) -> ITLibArtwork?
+pub fn ITLibMediaItem::as_itlibmediaentity(Self) -> ITLibMediaEntity
+pub fn ITLibMediaItem::as_itlibmediaitem(Self) -> Self
+pub fn ITLibMediaItem::as_nsobject(Self) -> @Foundation.NSObject
+pub fn ITLibMediaItem::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] ITLibMediaItem::automatically_notifies_observers_for_key(S) -> Bool
+pub fn ITLibMediaItem::beats_per_minute(Self) -> UInt64
+pub fn ITLibMediaItem::bitrate(Self) -> UInt64
+pub fn ITLibMediaItem::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn ITLibMediaItem::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] ITLibMediaItem::cast(S) -> Self?
+pub fn ITLibMediaItem::category(Self) -> String?
+pub fn ITLibMediaItem::class() -> @Objc2Runtime.Class
+pub fn ITLibMediaItem::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn ITLibMediaItem::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn ITLibMediaItem::comments(Self) -> String?
+pub fn ITLibMediaItem::composer(Self) -> String
+pub fn ITLibMediaItem::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn ITLibMediaItem::content_rating(Self) -> String?
+pub fn ITLibMediaItem::debug_description() -> String?
+pub fn ITLibMediaItem::description(Self) -> String?
+pub fn ITLibMediaItem::equal(Self, Self) -> Bool
+pub fn ITLibMediaItem::file_size(Self) -> UInt64
+pub fn ITLibMediaItem::file_type(Self) -> UInt64
+pub fn ITLibMediaItem::from_object(@Objc2Runtime.Object) -> Self
+pub fn ITLibMediaItem::genre(Self) -> String
+pub fn ITLibMediaItem::grouping(Self) -> String?
+pub fn ITLibMediaItem::has_artwork_available(Self) -> Bool
+pub fn ITLibMediaItem::hash() -> UInt64
+pub fn ITLibMediaItem::hash_combine(Self, Hasher) -> Unit
+pub fn ITLibMediaItem::init(Self) -> Self
+pub fn ITLibMediaItem::initialize() -> Unit
+pub fn ITLibMediaItem::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn ITLibMediaItem::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn ITLibMediaItem::is_cloud(Self) -> Bool
+pub fn ITLibMediaItem::is_drm_protected(Self) -> Bool
+pub fn ITLibMediaItem::is_purchased(Self) -> Bool
+pub fn ITLibMediaItem::is_rating_computed(Self) -> Bool
+pub fn ITLibMediaItem::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn ITLibMediaItem::is_user_disabled(Self) -> Bool
+pub fn ITLibMediaItem::is_video(Self) -> Bool
+pub fn[S : @Foundation.ToNSString] ITLibMediaItem::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn ITLibMediaItem::kind(Self) -> String?
+pub fn ITLibMediaItem::last_played_date(Self) -> @Foundation.NSDate?
+pub fn ITLibMediaItem::load() -> Unit
+pub fn ITLibMediaItem::location(Self) -> @Foundation.NSURL?
+pub fn ITLibMediaItem::location_type(Self) -> ITLibMediaItemLocationType
+pub fn ITLibMediaItem::lyrics_content_rating(Self) -> ITLibMediaItemLyricsContentRating
+pub fn ITLibMediaItem::media_kind(Self) -> ITLibMediaItemMediaKind
+pub fn ITLibMediaItem::modified_date(Self) -> @Foundation.NSDate?
+pub fn ITLibMediaItem::new() -> Self
+pub fn ITLibMediaItem::not_equal(Self, Self) -> Bool
+pub fn ITLibMediaItem::output(Self, &Logger) -> Unit
+pub fn ITLibMediaItem::play_count(Self) -> UInt64
+pub fn ITLibMediaItem::play_status(Self) -> ITLibMediaItemPlayStatus
+pub fn ITLibMediaItem::rating(Self) -> Int64
+pub fn ITLibMediaItem::release_date(Self) -> @Foundation.NSDate?
+pub fn ITLibMediaItem::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn ITLibMediaItem::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn ITLibMediaItem::sample_rate(Self) -> UInt64
+pub fn[S : @Foundation.ToNSString] ITLibMediaItem::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn ITLibMediaItem::set_version(Int64) -> Unit
+pub fn ITLibMediaItem::size(Self) -> UInt64
+pub fn ITLibMediaItem::skip_count(Self) -> UInt64
+pub fn ITLibMediaItem::skip_date(Self) -> @Foundation.NSDate?
+pub fn ITLibMediaItem::sort_composer(Self) -> String?
+pub fn ITLibMediaItem::sort_title(Self) -> String?
+pub fn ITLibMediaItem::start_time(Self) -> UInt64
+pub fn ITLibMediaItem::static_class() -> @Objc2Runtime.Class?
+pub fn ITLibMediaItem::stop_time(Self) -> UInt64
+pub fn ITLibMediaItem::superclass() -> @Objc2Runtime.Class
+pub fn ITLibMediaItem::tap(Self, (Self) -> Unit) -> Self
+pub fn ITLibMediaItem::title(Self) -> String
+pub fn ITLibMediaItem::to_string(Self) -> String
+pub fn ITLibMediaItem::total_time(Self) -> UInt64
+pub fn ITLibMediaItem::track_number(Self) -> UInt64
+pub fn ITLibMediaItem::use_stored_accessor() -> Bool
+pub fn ITLibMediaItem::version() -> Int64
+pub fn ITLibMediaItem::video_info(Self) -> ITLibMediaItemVideoInfo?
+pub fn ITLibMediaItem::voice_over_language(Self) -> String?
+pub fn ITLibMediaItem::volume_adjustment(Self) -> Int64
+pub fn ITLibMediaItem::volume_normalization_energy(Self) -> UInt64
+pub fn ITLibMediaItem::year(Self) -> UInt64
+pub impl Eq for ITLibMediaItem
+pub impl Hash for ITLibMediaItem
+pub impl Show for ITLibMediaItem
+pub impl @Foundation.IsNSObject for ITLibMediaItem
+pub impl @Objc2Runtime.ObjCObject for ITLibMediaItem
+pub impl IsITLibMediaEntity for ITLibMediaItem
+pub impl IsITLibMediaItem for ITLibMediaItem
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct ITLibMediaItemLocationType(UInt64)
+pub fn ITLibMediaItemLocationType::compare(Self, Self) -> Int32
+pub fn ITLibMediaItemLocationType::equal(Self, Self) -> Bool
+pub fn ITLibMediaItemLocationType::file() -> Self
+pub fn ITLibMediaItemLocationType::from_raw(Int64) -> Self
+pub fn ITLibMediaItemLocationType::hash(Self) -> Int32
+pub fn ITLibMediaItemLocationType::hash_combine(Self, Hasher) -> Unit
+pub fn ITLibMediaItemLocationType::not_equal(Self, Self) -> Bool
+pub fn ITLibMediaItemLocationType::op_ge(Self, Self) -> Bool
+pub fn ITLibMediaItemLocationType::op_gt(Self, Self) -> Bool
+pub fn ITLibMediaItemLocationType::op_le(Self, Self) -> Bool
+pub fn ITLibMediaItemLocationType::op_lt(Self, Self) -> Bool
+pub fn ITLibMediaItemLocationType::output(Self, &Logger) -> Unit
+pub fn ITLibMediaItemLocationType::remote() -> Self
+pub fn ITLibMediaItemLocationType::to_raw(Self) -> Int64
+pub fn ITLibMediaItemLocationType::to_repr(Self) -> @debug.Repr
+pub fn ITLibMediaItemLocationType::to_string(Self) -> String
+pub fn ITLibMediaItemLocationType::unknown() -> Self
+pub fn ITLibMediaItemLocationType::url() -> Self
+pub impl Show for ITLibMediaItemLocationType
+pub impl @Objc2Runtime.CEnum for ITLibMediaItemLocationType
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct ITLibMediaItemLyricsContentRating(UInt64)
+pub fn ITLibMediaItemLyricsContentRating::clean() -> Self
+pub fn ITLibMediaItemLyricsContentRating::compare(Self, Self) -> Int32
+pub fn ITLibMediaItemLyricsContentRating::equal(Self, Self) -> Bool
+pub fn ITLibMediaItemLyricsContentRating::explicit() -> Self
+pub fn ITLibMediaItemLyricsContentRating::from_raw(Int64) -> Self
+pub fn ITLibMediaItemLyricsContentRating::hash(Self) -> Int32
+pub fn ITLibMediaItemLyricsContentRating::hash_combine(Self, Hasher) -> Unit
+pub fn ITLibMediaItemLyricsContentRating::none() -> Self
+pub fn ITLibMediaItemLyricsContentRating::not_equal(Self, Self) -> Bool
+pub fn ITLibMediaItemLyricsContentRating::op_ge(Self, Self) -> Bool
+pub fn ITLibMediaItemLyricsContentRating::op_gt(Self, Self) -> Bool
+pub fn ITLibMediaItemLyricsContentRating::op_le(Self, Self) -> Bool
+pub fn ITLibMediaItemLyricsContentRating::op_lt(Self, Self) -> Bool
+pub fn ITLibMediaItemLyricsContentRating::output(Self, &Logger) -> Unit
+pub fn ITLibMediaItemLyricsContentRating::to_raw(Self) -> Int64
+pub fn ITLibMediaItemLyricsContentRating::to_repr(Self) -> @debug.Repr
+pub fn ITLibMediaItemLyricsContentRating::to_string(Self) -> String
+pub impl Show for ITLibMediaItemLyricsContentRating
+pub impl @Objc2Runtime.CEnum for ITLibMediaItemLyricsContentRating
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct ITLibMediaItemMediaKind(UInt64)
+pub fn ITLibMediaItemMediaKind::alert_tone() -> Self
+pub fn ITLibMediaItemMediaKind::audiobook() -> Self
+pub fn ITLibMediaItemMediaKind::book() -> Self
+pub fn ITLibMediaItemMediaKind::compare(Self, Self) -> Int32
+pub fn ITLibMediaItemMediaKind::digital_booklet() -> Self
+pub fn ITLibMediaItemMediaKind::equal(Self, Self) -> Bool
+pub fn ITLibMediaItemMediaKind::from_raw(Int64) -> Self
+pub fn ITLibMediaItemMediaKind::hash(Self) -> Int32
+pub fn ITLibMediaItemMediaKind::hash_combine(Self, Hasher) -> Unit
+pub fn ITLibMediaItemMediaKind::home_video() -> Self
+pub fn ITLibMediaItemMediaKind::interactive_booklet() -> Self
+pub fn ITLibMediaItemMediaKind::ios_application() -> Self
+pub fn ITLibMediaItemMediaKind::kindi_tunes_u() -> Self
+pub fn ITLibMediaItemMediaKind::movie() -> Self
+pub fn ITLibMediaItemMediaKind::music_video() -> Self
+pub fn ITLibMediaItemMediaKind::not_equal(Self, Self) -> Bool
+pub fn ITLibMediaItemMediaKind::op_ge(Self, Self) -> Bool
+pub fn ITLibMediaItemMediaKind::op_gt(Self, Self) -> Bool
+pub fn ITLibMediaItemMediaKind::op_le(Self, Self) -> Bool
+pub fn ITLibMediaItemMediaKind::op_lt(Self, Self) -> Bool
+pub fn ITLibMediaItemMediaKind::output(Self, &Logger) -> Unit
+pub fn ITLibMediaItemMediaKind::pdf_book() -> Self
+pub fn ITLibMediaItemMediaKind::pdf_booklet() -> Self
+pub fn ITLibMediaItemMediaKind::podcast() -> Self
+pub fn ITLibMediaItemMediaKind::ringtone() -> Self
+pub fn ITLibMediaItemMediaKind::song() -> Self
+pub fn ITLibMediaItemMediaKind::to_raw(Self) -> Int64
+pub fn ITLibMediaItemMediaKind::to_repr(Self) -> @debug.Repr
+pub fn ITLibMediaItemMediaKind::to_string(Self) -> String
+pub fn ITLibMediaItemMediaKind::tv_show() -> Self
+pub fn ITLibMediaItemMediaKind::unknown() -> Self
+pub fn ITLibMediaItemMediaKind::voice_memo() -> Self
+pub impl Show for ITLibMediaItemMediaKind
+pub impl @Objc2Runtime.CEnum for ITLibMediaItemMediaKind
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct ITLibMediaItemPlayStatus(UInt64)
+pub fn ITLibMediaItemPlayStatus::compare(Self, Self) -> Int32
+pub fn ITLibMediaItemPlayStatus::equal(Self, Self) -> Bool
+pub fn ITLibMediaItemPlayStatus::from_raw(Int64) -> Self
+pub fn ITLibMediaItemPlayStatus::hash(Self) -> Int32
+pub fn ITLibMediaItemPlayStatus::hash_combine(Self, Hasher) -> Unit
+pub fn ITLibMediaItemPlayStatus::none() -> Self
+pub fn ITLibMediaItemPlayStatus::not_equal(Self, Self) -> Bool
+pub fn ITLibMediaItemPlayStatus::op_ge(Self, Self) -> Bool
+pub fn ITLibMediaItemPlayStatus::op_gt(Self, Self) -> Bool
+pub fn ITLibMediaItemPlayStatus::op_le(Self, Self) -> Bool
+pub fn ITLibMediaItemPlayStatus::op_lt(Self, Self) -> Bool
+pub fn ITLibMediaItemPlayStatus::output(Self, &Logger) -> Unit
+pub fn ITLibMediaItemPlayStatus::partially_played() -> Self
+pub fn ITLibMediaItemPlayStatus::to_raw(Self) -> Int64
+pub fn ITLibMediaItemPlayStatus::to_repr(Self) -> @debug.Repr
+pub fn ITLibMediaItemPlayStatus::to_string(Self) -> String
+pub fn ITLibMediaItemPlayStatus::unplayed() -> Self
+pub impl Show for ITLibMediaItemPlayStatus
+pub impl @Objc2Runtime.CEnum for ITLibMediaItemPlayStatus
+
+pub struct ITLibMediaItemVideoInfo(@Objc2Runtime.Object)
+pub fn ITLibMediaItemVideoInfo::access_instance_variables_directly() -> Bool
+pub fn ITLibMediaItemVideoInfo::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn ITLibMediaItemVideoInfo::alloc() -> Self
+pub fn ITLibMediaItemVideoInfo::as_itlibmediaitemvideoinfo(Self) -> Self
+pub fn ITLibMediaItemVideoInfo::as_nsobject(Self) -> @Foundation.NSObject
+pub fn ITLibMediaItemVideoInfo::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] ITLibMediaItemVideoInfo::automatically_notifies_observers_for_key(S) -> Bool
+pub fn ITLibMediaItemVideoInfo::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn ITLibMediaItemVideoInfo::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] ITLibMediaItemVideoInfo::cast(S) -> Self?
+pub fn ITLibMediaItemVideoInfo::class() -> @Objc2Runtime.Class
+pub fn ITLibMediaItemVideoInfo::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn ITLibMediaItemVideoInfo::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn ITLibMediaItemVideoInfo::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn ITLibMediaItemVideoInfo::debug_description() -> String?
+pub fn ITLibMediaItemVideoInfo::description() -> String?
+pub fn ITLibMediaItemVideoInfo::episode(Self) -> String?
+pub fn ITLibMediaItemVideoInfo::episode_order(Self) -> Int64
+pub fn ITLibMediaItemVideoInfo::equal(Self, Self) -> Bool
+pub fn ITLibMediaItemVideoInfo::from_object(@Objc2Runtime.Object) -> Self
+pub fn ITLibMediaItemVideoInfo::hash() -> UInt64
+pub fn ITLibMediaItemVideoInfo::hash_combine(Self, Hasher) -> Unit
+pub fn ITLibMediaItemVideoInfo::init(Self) -> Self
+pub fn ITLibMediaItemVideoInfo::initialize() -> Unit
+pub fn ITLibMediaItemVideoInfo::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn ITLibMediaItemVideoInfo::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn ITLibMediaItemVideoInfo::is_hd(Self) -> Bool
+pub fn ITLibMediaItemVideoInfo::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] ITLibMediaItemVideoInfo::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn ITLibMediaItemVideoInfo::load() -> Unit
+pub fn ITLibMediaItemVideoInfo::new() -> Self
+pub fn ITLibMediaItemVideoInfo::not_equal(Self, Self) -> Bool
+pub fn ITLibMediaItemVideoInfo::output(Self, &Logger) -> Unit
+pub fn ITLibMediaItemVideoInfo::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn ITLibMediaItemVideoInfo::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn ITLibMediaItemVideoInfo::season(Self) -> UInt64
+pub fn ITLibMediaItemVideoInfo::series(Self) -> String?
+pub fn[S : @Foundation.ToNSString] ITLibMediaItemVideoInfo::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn ITLibMediaItemVideoInfo::set_version(Int64) -> Unit
+pub fn ITLibMediaItemVideoInfo::sort_series(Self) -> String?
+pub fn ITLibMediaItemVideoInfo::static_class() -> @Objc2Runtime.Class?
+pub fn ITLibMediaItemVideoInfo::superclass() -> @Objc2Runtime.Class
+pub fn ITLibMediaItemVideoInfo::tap(Self, (Self) -> Unit) -> Self
+pub fn ITLibMediaItemVideoInfo::to_string(Self) -> String
+pub fn ITLibMediaItemVideoInfo::use_stored_accessor() -> Bool
+pub fn ITLibMediaItemVideoInfo::version() -> Int64
+pub fn ITLibMediaItemVideoInfo::video_height(Self) -> UInt64
+pub fn ITLibMediaItemVideoInfo::video_width(Self) -> UInt64
+pub impl Eq for ITLibMediaItemVideoInfo
+pub impl Hash for ITLibMediaItemVideoInfo
+pub impl Show for ITLibMediaItemVideoInfo
+pub impl @Foundation.IsNSObject for ITLibMediaItemVideoInfo
+pub impl @Objc2Runtime.ObjCObject for ITLibMediaItemVideoInfo
+pub impl IsITLibMediaItemVideoInfo for ITLibMediaItemVideoInfo
+
+pub struct ITLibPlaylist(@Objc2Runtime.Object)
+pub fn ITLibPlaylist::access_instance_variables_directly() -> Bool
+pub fn ITLibPlaylist::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn ITLibPlaylist::alloc() -> Self
+pub fn ITLibPlaylist::as_itlibmediaentity(Self) -> ITLibMediaEntity
+pub fn ITLibPlaylist::as_itlibplaylist(Self) -> Self
+pub fn ITLibPlaylist::as_nsobject(Self) -> @Foundation.NSObject
+pub fn ITLibPlaylist::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] ITLibPlaylist::automatically_notifies_observers_for_key(S) -> Bool
+pub fn ITLibPlaylist::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn ITLibPlaylist::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] ITLibPlaylist::cast(S) -> Self?
+pub fn ITLibPlaylist::class() -> @Objc2Runtime.Class
+pub fn ITLibPlaylist::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn ITLibPlaylist::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn ITLibPlaylist::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn ITLibPlaylist::debug_description() -> String?
+pub fn ITLibPlaylist::description() -> String?
+pub fn ITLibPlaylist::distinguished_kind(Self) -> ITLibDistinguishedPlaylistKind
+pub fn ITLibPlaylist::equal(Self, Self) -> Bool
+pub fn ITLibPlaylist::from_object(@Objc2Runtime.Object) -> Self
+pub fn ITLibPlaylist::hash() -> UInt64
+pub fn ITLibPlaylist::hash_combine(Self, Hasher) -> Unit
+pub fn ITLibPlaylist::init(Self) -> Self
+pub fn ITLibPlaylist::initialize() -> Unit
+pub fn ITLibPlaylist::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn ITLibPlaylist::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn ITLibPlaylist::is_all_items_playlist(Self) -> Bool
+pub fn ITLibPlaylist::is_master(Self) -> Bool
+pub fn ITLibPlaylist::is_primary(Self) -> Bool
+pub fn ITLibPlaylist::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn ITLibPlaylist::is_visible(Self) -> Bool
+pub fn ITLibPlaylist::items(Self) -> @Foundation.NSArrayOf[ITLibMediaItem]
+pub fn[S : @Foundation.ToNSString] ITLibPlaylist::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn ITLibPlaylist::kind(Self) -> ITLibPlaylistKind
+pub fn ITLibPlaylist::load() -> Unit
+pub fn ITLibPlaylist::name(Self) -> String
+pub fn ITLibPlaylist::new() -> Self
+pub fn ITLibPlaylist::not_equal(Self, Self) -> Bool
+pub fn ITLibPlaylist::output(Self, &Logger) -> Unit
+pub fn ITLibPlaylist::parent_id(Self) -> @Foundation.NSNumber?
+pub fn ITLibPlaylist::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn ITLibPlaylist::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] ITLibPlaylist::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn ITLibPlaylist::set_version(Int64) -> Unit
+pub fn ITLibPlaylist::static_class() -> @Objc2Runtime.Class?
+pub fn ITLibPlaylist::superclass() -> @Objc2Runtime.Class
+pub fn ITLibPlaylist::tap(Self, (Self) -> Unit) -> Self
+pub fn ITLibPlaylist::to_string(Self) -> String
+pub fn ITLibPlaylist::use_stored_accessor() -> Bool
+pub fn ITLibPlaylist::version() -> Int64
+pub impl Eq for ITLibPlaylist
+pub impl Hash for ITLibPlaylist
+pub impl Show for ITLibPlaylist
+pub impl @Foundation.IsNSObject for ITLibPlaylist
+pub impl @Objc2Runtime.ObjCObject for ITLibPlaylist
+pub impl IsITLibMediaEntity for ITLibPlaylist
+pub impl IsITLibPlaylist for ITLibPlaylist
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct ITLibPlaylistKind(UInt64)
+pub fn ITLibPlaylistKind::compare(Self, Self) -> Int32
+pub fn ITLibPlaylistKind::equal(Self, Self) -> Bool
+pub fn ITLibPlaylistKind::folder() -> Self
+pub fn ITLibPlaylistKind::from_raw(Int64) -> Self
+pub fn ITLibPlaylistKind::genius() -> Self
+pub fn ITLibPlaylistKind::genius_mix() -> Self
+pub fn ITLibPlaylistKind::hash(Self) -> Int32
+pub fn ITLibPlaylistKind::hash_combine(Self, Hasher) -> Unit
+pub fn ITLibPlaylistKind::not_equal(Self, Self) -> Bool
+pub fn ITLibPlaylistKind::op_ge(Self, Self) -> Bool
+pub fn ITLibPlaylistKind::op_gt(Self, Self) -> Bool
+pub fn ITLibPlaylistKind::op_le(Self, Self) -> Bool
+pub fn ITLibPlaylistKind::op_lt(Self, Self) -> Bool
+pub fn ITLibPlaylistKind::output(Self, &Logger) -> Unit
+pub fn ITLibPlaylistKind::regular() -> Self
+pub fn ITLibPlaylistKind::smart() -> Self
+pub fn ITLibPlaylistKind::to_raw(Self) -> Int64
+pub fn ITLibPlaylistKind::to_repr(Self) -> @debug.Repr
+pub fn ITLibPlaylistKind::to_string(Self) -> String
+pub impl Show for ITLibPlaylistKind
+pub impl @Objc2Runtime.CEnum for ITLibPlaylistKind
+
+pub struct ITLibrary(@Objc2Runtime.Object)
+pub fn ITLibrary::access_instance_variables_directly() -> Bool
+pub fn ITLibrary::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn ITLibrary::all_media_items(Self) -> @Foundation.NSArrayOf[ITLibMediaItem]
+pub fn ITLibrary::all_playlists(Self) -> @Foundation.NSArrayOf[ITLibPlaylist]
+pub fn ITLibrary::alloc() -> Self
+pub fn ITLibrary::api_major_version(Self) -> UInt64
+pub fn ITLibrary::api_minor_version(Self) -> UInt64
+pub fn ITLibrary::application_version(Self) -> String
+pub fn ITLibrary::artwork_for_media_file(Self, @Foundation.NSURL) -> ITLibArtwork?
+pub fn ITLibrary::as_itlibrary(Self) -> Self
+pub fn ITLibrary::as_nsobject(Self) -> @Foundation.NSObject
+pub fn ITLibrary::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] ITLibrary::automatically_notifies_observers_for_key(S) -> Bool
+pub fn ITLibrary::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn ITLibrary::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] ITLibrary::cast(S) -> Self?
+pub fn ITLibrary::class() -> @Objc2Runtime.Class
+pub fn ITLibrary::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn ITLibrary::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn ITLibrary::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn ITLibrary::debug_description() -> String?
+pub fn ITLibrary::description() -> String?
+pub fn ITLibrary::equal(Self, Self) -> Bool
+pub fn ITLibrary::features(Self) -> ITLibExportFeature
+pub fn ITLibrary::from_object(@Objc2Runtime.Object) -> Self
+pub fn ITLibrary::hash() -> UInt64
+pub fn ITLibrary::hash_combine(Self, Hasher) -> Unit
+pub fn[S : @Foundation.ToNSString] ITLibrary::init_with_api_version(Self, S) -> Self raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] ITLibrary::init_with_api_version_options(Self, S, ITLibInitOptions) -> Self raise @Objc2Runtime.CocoaError
+pub fn ITLibrary::initialize() -> Unit
+pub fn ITLibrary::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn ITLibrary::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn ITLibrary::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] ITLibrary::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn[S : @Foundation.ToNSString] ITLibrary::library_with_api_version(S) -> Self raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] ITLibrary::library_with_api_version_options(S, ITLibInitOptions) -> Self raise @Objc2Runtime.CocoaError
+pub fn ITLibrary::load() -> Unit
+pub fn ITLibrary::media_folder_location(Self) -> @Foundation.NSURL?
+pub fn ITLibrary::music_folder_location(Self) -> @Foundation.NSURL?
+pub fn ITLibrary::new() -> Self
+pub fn[S : @Foundation.ToNSString] ITLibrary::new_with_api_version(S) -> Self raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] ITLibrary::new_with_api_version_options(S, ITLibInitOptions) -> Self raise @Objc2Runtime.CocoaError
+pub fn ITLibrary::not_equal(Self, Self) -> Bool
+pub fn ITLibrary::output(Self, &Logger) -> Unit
+pub fn ITLibrary::reload_data(Self) -> Bool
+pub fn ITLibrary::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn ITLibrary::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] ITLibrary::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn ITLibrary::set_version(Int64) -> Unit
+pub fn ITLibrary::should_show_content_rating(Self) -> Bool
+pub fn ITLibrary::static_class() -> @Objc2Runtime.Class?
+pub fn ITLibrary::superclass() -> @Objc2Runtime.Class
+pub fn ITLibrary::tap(Self, (Self) -> Unit) -> Self
+pub fn ITLibrary::to_string(Self) -> String
+pub fn ITLibrary::unload_data(Self) -> Unit
+pub fn ITLibrary::use_stored_accessor() -> Bool
+pub fn ITLibrary::version() -> Int64
+pub impl Eq for ITLibrary
+pub impl Hash for ITLibrary
+pub impl Show for ITLibrary
+pub impl @Foundation.IsNSObject for ITLibrary
+pub impl @Objc2Runtime.ObjCObject for ITLibrary
+pub impl IsITLibrary for ITLibrary
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsITLibAlbum {
+  fn as_itlibalbum(Self) -> ITLibAlbum
+}
+
+pub(open) trait IsITLibArtist {
+  fn as_itlibartist(Self) -> ITLibArtist
+}
+
+pub(open) trait IsITLibArtwork {
+  fn as_itlibartwork(Self) -> ITLibArtwork
+}
+
+pub(open) trait IsITLibMediaEntity {
+  fn as_itlibmediaentity(Self) -> ITLibMediaEntity
+}
+
+pub(open) trait IsITLibMediaItem {
+  fn as_itlibmediaitem(Self) -> ITLibMediaItem
+}
+
+pub(open) trait IsITLibMediaItemVideoInfo {
+  fn as_itlibmediaitemvideoinfo(Self) -> ITLibMediaItemVideoInfo
+}
+
+pub(open) trait IsITLibPlaylist {
+  fn as_itlibplaylist(Self) -> ITLibPlaylist
+}
+
+pub(open) trait IsITLibrary {
+  fn as_itlibrary(Self) -> ITLibrary
+}

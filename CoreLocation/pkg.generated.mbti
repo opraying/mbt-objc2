@@ -1,0 +1,2282 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/CoreLocation"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/objc2/Contacts",
+  "opraying/objc2/Dispatch",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Objc2Runtime",
+}
+
+// Values
+pub const CLAccuracyAuthorizationFullAccuracy : Int64 = 0
+
+pub const CLAccuracyAuthorizationReducedAccuracy : Int64 = 1
+
+pub const CLActivityTypeAirborne : Int64 = 5
+
+pub const CLActivityTypeAutomotiveNavigation : Int64 = 2
+
+pub const CLActivityTypeFitness : Int64 = 3
+
+pub const CLActivityTypeMaritime : Int64 = 6
+
+pub const CLActivityTypeOther : Int64 = 1
+
+pub const CLActivityTypeOtherNavigation : Int64 = 4
+
+pub const CLDeviceOrientationFaceDown : Int32 = 6
+
+pub const CLDeviceOrientationFaceUp : Int32 = 5
+
+pub const CLDeviceOrientationLandscapeLeft : Int32 = 3
+
+pub const CLDeviceOrientationLandscapeRight : Int32 = 4
+
+pub const CLDeviceOrientationPortrait : Int32 = 1
+
+pub const CLDeviceOrientationPortraitUpsideDown : Int32 = 2
+
+pub const CLDeviceOrientationUnknown : Int32 = 0
+
+pub const CLLiveUpdateConfigurationAirborne : Int64 = 4
+
+pub const CLLiveUpdateConfigurationAutomotiveNavigation : Int64 = 1
+
+pub const CLLiveUpdateConfigurationDefault : Int64 = 0
+
+pub const CLLiveUpdateConfigurationFitness : Int64 = 3
+
+pub const CLLiveUpdateConfigurationMaritime : Int64 = 5
+
+pub const CLLiveUpdateConfigurationOtherNavigation : Int64 = 2
+
+pub const CLLocationPushServiceErrorMissingEntitlement : Int64 = 3
+
+pub const CLLocationPushServiceErrorMissingPushExtension : Int64 = 1
+
+pub const CLLocationPushServiceErrorMissingPushServerEnvironment : Int64 = 2
+
+pub const CLLocationPushServiceErrorUnknown : Int64 = 0
+
+pub const CLLocationPushServiceErrorUnsupportedPlatform : Int64 = 4
+
+pub const CLMonitoringStateSatisfied : UInt64 = 1
+
+pub const CLMonitoringStateUnknown : UInt64 = 0
+
+pub const CLMonitoringStateUnmonitored : UInt64 = 3
+
+pub const CLMonitoringStateUnsatisfied : UInt64 = 2
+
+pub const CLProximityFar : Int64 = 3
+
+pub const CLProximityImmediate : Int64 = 1
+
+pub const CLProximityNear : Int64 = 2
+
+pub const CLProximityUnknown : Int64 = 0
+
+pub const CLRegionStateInside : Int64 = 1
+
+pub const CLRegionStateOutside : Int64 = 2
+
+pub const CLRegionStateUnknown : Int64 = 0
+
+pub const CLServiceSessionAuthorizationRequirementAlways : Int64 = 2
+
+pub const CLServiceSessionAuthorizationRequirementNone : Int64 = 0
+
+pub const CLServiceSessionAuthorizationRequirementWhenInUse : Int64 = 1
+
+pub const CL_TARGET_SUPPORTS_CONDITIONS : Int64 = 1
+
+pub fn cl_location_coordinate2d_is_valid(CLLocationCoordinate2D) -> Bool
+
+pub fn cl_location_coordinate2d_make(Double, Double) -> CLLocationCoordinate2D
+
+pub fn cl_location_distance_max() -> Double
+
+pub fn cl_location_push_service_error_domain() -> String?
+
+pub fn cl_time_interval_max() -> Double
+
+pub let kCLAuthorizationStatusAuthorized : Int32
+
+pub let kCLAuthorizationStatusAuthorizedAlways : Int32
+
+pub let kCLAuthorizationStatusAuthorizedWhenInUse : Int32
+
+pub let kCLAuthorizationStatusDenied : Int32
+
+pub let kCLAuthorizationStatusNotDetermined : Int32
+
+pub let kCLAuthorizationStatusRestricted : Int32
+
+pub let kCLErrorDeferredAccuracyTooLow : Int64
+
+pub let kCLErrorDeferredCanceled : Int64
+
+pub let kCLErrorDeferredDistanceFiltered : Int64
+
+pub let kCLErrorDeferredFailed : Int64
+
+pub let kCLErrorDeferredNotUpdatingLocation : Int64
+
+pub let kCLErrorDenied : Int64
+
+pub let kCLErrorGeocodeCanceled : Int64
+
+pub let kCLErrorGeocodeFoundNoResult : Int64
+
+pub let kCLErrorGeocodeFoundPartialResult : Int64
+
+pub let kCLErrorHeadingFailure : Int64
+
+pub let kCLErrorHistoricalLocationError : Int64
+
+pub let kCLErrorLocationUnknown : Int64
+
+pub let kCLErrorNetwork : Int64
+
+pub let kCLErrorPromptDeclined : Int64
+
+pub let kCLErrorRangingFailure : Int64
+
+pub let kCLErrorRangingUnavailable : Int64
+
+pub let kCLErrorRegionMonitoringDenied : Int64
+
+pub let kCLErrorRegionMonitoringFailure : Int64
+
+pub let kCLErrorRegionMonitoringResponseDelayed : Int64
+
+pub let kCLErrorRegionMonitoringSetupDelayed : Int64
+
+pub fn k_cl_distance_filter_none() -> Double
+
+pub fn k_cl_error_domain() -> String?
+
+pub fn k_cl_error_user_info_alternate_region_key() -> String?
+
+pub fn k_cl_heading_filter_none() -> Double
+
+pub fn k_cl_location_accuracy_best() -> Double
+
+pub fn k_cl_location_accuracy_best_for_navigation() -> Double
+
+pub fn k_cl_location_accuracy_hundred_meters() -> Double
+
+pub fn k_cl_location_accuracy_kilometer() -> Double
+
+pub fn k_cl_location_accuracy_nearest_ten_meters() -> Double
+
+pub fn k_cl_location_accuracy_reduced() -> Double
+
+pub fn k_cl_location_accuracy_three_kilometers() -> Double
+
+pub fn k_cl_location_coordinate2d_invalid() -> CLLocationCoordinate2D
+
+// Errors
+
+// Types and methods
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CLAccuracyAuthorization(Int64)
+pub fn CLAccuracyAuthorization::compare(Self, Self) -> Int32
+pub fn CLAccuracyAuthorization::equal(Self, Self) -> Bool
+pub fn CLAccuracyAuthorization::from_raw(Int64) -> Self
+pub fn CLAccuracyAuthorization::full_accuracy() -> Self
+pub fn CLAccuracyAuthorization::hash(Self) -> Int32
+pub fn CLAccuracyAuthorization::hash_combine(Self, Hasher) -> Unit
+pub fn CLAccuracyAuthorization::not_equal(Self, Self) -> Bool
+pub fn CLAccuracyAuthorization::op_ge(Self, Self) -> Bool
+pub fn CLAccuracyAuthorization::op_gt(Self, Self) -> Bool
+pub fn CLAccuracyAuthorization::op_le(Self, Self) -> Bool
+pub fn CLAccuracyAuthorization::op_lt(Self, Self) -> Bool
+pub fn CLAccuracyAuthorization::output(Self, &Logger) -> Unit
+pub fn CLAccuracyAuthorization::reduced_accuracy() -> Self
+pub fn CLAccuracyAuthorization::to_raw(Self) -> Int64
+pub fn CLAccuracyAuthorization::to_repr(Self) -> @debug.Repr
+pub fn CLAccuracyAuthorization::to_string(Self) -> String
+pub impl Show for CLAccuracyAuthorization
+pub impl @Objc2Runtime.CEnum for CLAccuracyAuthorization
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CLActivityType(Int64)
+pub fn CLActivityType::airborne() -> Self
+pub fn CLActivityType::automotive_navigation() -> Self
+pub fn CLActivityType::compare(Self, Self) -> Int32
+pub fn CLActivityType::equal(Self, Self) -> Bool
+pub fn CLActivityType::fitness() -> Self
+pub fn CLActivityType::from_raw(Int64) -> Self
+pub fn CLActivityType::hash(Self) -> Int32
+pub fn CLActivityType::hash_combine(Self, Hasher) -> Unit
+pub fn CLActivityType::maritime() -> Self
+pub fn CLActivityType::not_equal(Self, Self) -> Bool
+pub fn CLActivityType::op_ge(Self, Self) -> Bool
+pub fn CLActivityType::op_gt(Self, Self) -> Bool
+pub fn CLActivityType::op_le(Self, Self) -> Bool
+pub fn CLActivityType::op_lt(Self, Self) -> Bool
+pub fn CLActivityType::other() -> Self
+pub fn CLActivityType::other_navigation() -> Self
+pub fn CLActivityType::output(Self, &Logger) -> Unit
+pub fn CLActivityType::to_raw(Self) -> Int64
+pub fn CLActivityType::to_repr(Self) -> @debug.Repr
+pub fn CLActivityType::to_string(Self) -> String
+pub impl Show for CLActivityType
+pub impl @Objc2Runtime.CEnum for CLActivityType
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CLAuthorizationStatus(Int32)
+pub fn CLAuthorizationStatus::authorized() -> Self
+pub fn CLAuthorizationStatus::authorized_always() -> Self
+pub fn CLAuthorizationStatus::authorized_when_in_use() -> Self
+pub fn CLAuthorizationStatus::compare(Self, Self) -> Int32
+pub fn CLAuthorizationStatus::denied() -> Self
+pub fn CLAuthorizationStatus::equal(Self, Self) -> Bool
+pub fn CLAuthorizationStatus::from_raw(Int64) -> Self
+pub fn CLAuthorizationStatus::hash(Self) -> Int32
+pub fn CLAuthorizationStatus::hash_combine(Self, Hasher) -> Unit
+pub fn CLAuthorizationStatus::not_determined() -> Self
+pub fn CLAuthorizationStatus::not_equal(Self, Self) -> Bool
+pub fn CLAuthorizationStatus::op_ge(Self, Self) -> Bool
+pub fn CLAuthorizationStatus::op_gt(Self, Self) -> Bool
+pub fn CLAuthorizationStatus::op_le(Self, Self) -> Bool
+pub fn CLAuthorizationStatus::op_lt(Self, Self) -> Bool
+pub fn CLAuthorizationStatus::output(Self, &Logger) -> Unit
+pub fn CLAuthorizationStatus::restricted() -> Self
+pub fn CLAuthorizationStatus::to_raw(Self) -> Int64
+pub fn CLAuthorizationStatus::to_repr(Self) -> @debug.Repr
+pub fn CLAuthorizationStatus::to_string(Self) -> String
+pub impl Show for CLAuthorizationStatus
+pub impl @Objc2Runtime.CEnum for CLAuthorizationStatus
+
+pub struct CLBackgroundActivitySession(@Objc2Runtime.Object)
+pub fn CLBackgroundActivitySession::access_instance_variables_directly() -> Bool
+pub fn CLBackgroundActivitySession::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CLBackgroundActivitySession::alloc() -> Self
+pub fn CLBackgroundActivitySession::as_clbackgroundactivitysession(Self) -> Self
+pub fn CLBackgroundActivitySession::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CLBackgroundActivitySession::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CLBackgroundActivitySession::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CLBackgroundActivitySession::background_activity_session() -> Self
+pub fn CLBackgroundActivitySession::background_activity_session_with_queue(@Dispatch.DispatchQueue, handler~ : (CLBackgroundActivitySessionDiagnostic) -> Unit) -> Self raise @Objc2Runtime.CocoaError
+pub fn CLBackgroundActivitySession::background_activity_session_with_queue_raw(@Dispatch.DispatchQueue, handler~ : @Objc2Runtime.Block) -> Self raise @Objc2Runtime.CocoaError
+pub fn CLBackgroundActivitySession::background_activity_session_with_queue_raw_available() -> Bool
+pub fn CLBackgroundActivitySession::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CLBackgroundActivitySession::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CLBackgroundActivitySession::cast(S) -> Self?
+pub fn CLBackgroundActivitySession::class() -> @Objc2Runtime.Class
+pub fn CLBackgroundActivitySession::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CLBackgroundActivitySession::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CLBackgroundActivitySession::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CLBackgroundActivitySession::debug_description() -> String?
+pub fn CLBackgroundActivitySession::description() -> String?
+pub fn CLBackgroundActivitySession::equal(Self, Self) -> Bool
+pub fn CLBackgroundActivitySession::from_object(@Objc2Runtime.Object) -> Self
+pub fn CLBackgroundActivitySession::hash() -> UInt64
+pub fn CLBackgroundActivitySession::hash_combine(Self, Hasher) -> Unit
+pub fn CLBackgroundActivitySession::initialize() -> Unit
+pub fn CLBackgroundActivitySession::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CLBackgroundActivitySession::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CLBackgroundActivitySession::invalidate(Self) -> Unit
+pub fn CLBackgroundActivitySession::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CLBackgroundActivitySession::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CLBackgroundActivitySession::load() -> Unit
+pub fn CLBackgroundActivitySession::not_equal(Self, Self) -> Bool
+pub fn CLBackgroundActivitySession::output(Self, &Logger) -> Unit
+pub fn CLBackgroundActivitySession::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CLBackgroundActivitySession::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CLBackgroundActivitySession::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CLBackgroundActivitySession::set_version(Int64) -> Unit
+pub fn CLBackgroundActivitySession::static_class() -> @Objc2Runtime.Class?
+pub fn CLBackgroundActivitySession::superclass() -> @Objc2Runtime.Class
+pub fn CLBackgroundActivitySession::tap(Self, (Self) -> Unit) -> Self
+pub fn CLBackgroundActivitySession::to_string(Self) -> String
+pub fn CLBackgroundActivitySession::use_stored_accessor() -> Bool
+pub fn CLBackgroundActivitySession::version() -> Int64
+pub impl Eq for CLBackgroundActivitySession
+pub impl Hash for CLBackgroundActivitySession
+pub impl Show for CLBackgroundActivitySession
+pub impl IsCLBackgroundActivitySession for CLBackgroundActivitySession
+pub impl @Foundation.IsNSObject for CLBackgroundActivitySession
+pub impl @Objc2Runtime.ObjCObject for CLBackgroundActivitySession
+
+pub struct CLBackgroundActivitySessionDiagnostic(@Objc2Runtime.Object)
+pub fn CLBackgroundActivitySessionDiagnostic::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn CLBackgroundActivitySessionDiagnostic::access_instance_variables_directly_available() -> Bool
+pub fn CLBackgroundActivitySessionDiagnostic::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CLBackgroundActivitySessionDiagnostic::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn CLBackgroundActivitySessionDiagnostic::alloc_available() -> Bool
+pub fn CLBackgroundActivitySessionDiagnostic::as_clbackgroundactivitysessiondiagnostic(Self) -> Self
+pub fn CLBackgroundActivitySessionDiagnostic::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CLBackgroundActivitySessionDiagnostic::as_object(Self) -> @Objc2Runtime.Object
+pub fn CLBackgroundActivitySessionDiagnostic::authorization_denied(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CLBackgroundActivitySessionDiagnostic::authorization_denied_available() -> Bool
+pub fn CLBackgroundActivitySessionDiagnostic::authorization_denied_globally(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CLBackgroundActivitySessionDiagnostic::authorization_denied_globally_available() -> Bool
+pub fn CLBackgroundActivitySessionDiagnostic::authorization_request_in_progress(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CLBackgroundActivitySessionDiagnostic::authorization_request_in_progress_available() -> Bool
+pub fn CLBackgroundActivitySessionDiagnostic::authorization_restricted(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CLBackgroundActivitySessionDiagnostic::authorization_restricted_available() -> Bool
+pub fn[S : @Foundation.ToNSString] CLBackgroundActivitySessionDiagnostic::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CLBackgroundActivitySessionDiagnostic::automatically_notifies_observers_for_key_available() -> Bool
+pub fn CLBackgroundActivitySessionDiagnostic::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CLBackgroundActivitySessionDiagnostic::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn CLBackgroundActivitySessionDiagnostic::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CLBackgroundActivitySessionDiagnostic::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] CLBackgroundActivitySessionDiagnostic::cast(S) -> Self?
+pub fn CLBackgroundActivitySessionDiagnostic::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn CLBackgroundActivitySessionDiagnostic::class_available() -> Bool
+pub fn CLBackgroundActivitySessionDiagnostic::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn CLBackgroundActivitySessionDiagnostic::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn CLBackgroundActivitySessionDiagnostic::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn CLBackgroundActivitySessionDiagnostic::class_for_keyed_unarchiver_available() -> Bool
+pub fn CLBackgroundActivitySessionDiagnostic::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CLBackgroundActivitySessionDiagnostic::conforms_to_protocol_available() -> Bool
+pub fn CLBackgroundActivitySessionDiagnostic::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn CLBackgroundActivitySessionDiagnostic::debug_description_available() -> Bool
+pub fn CLBackgroundActivitySessionDiagnostic::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn CLBackgroundActivitySessionDiagnostic::description_available() -> Bool
+pub fn CLBackgroundActivitySessionDiagnostic::equal(Self, Self) -> Bool
+pub fn CLBackgroundActivitySessionDiagnostic::from_object(@Objc2Runtime.Object) -> Self
+pub fn CLBackgroundActivitySessionDiagnostic::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn CLBackgroundActivitySessionDiagnostic::hash_available() -> Bool
+pub fn CLBackgroundActivitySessionDiagnostic::hash_combine(Self, Hasher) -> Unit
+pub fn CLBackgroundActivitySessionDiagnostic::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn CLBackgroundActivitySessionDiagnostic::init_available() -> Bool
+pub fn CLBackgroundActivitySessionDiagnostic::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn CLBackgroundActivitySessionDiagnostic::initialize_available() -> Bool
+pub fn CLBackgroundActivitySessionDiagnostic::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn CLBackgroundActivitySessionDiagnostic::instance_method_signature_for_selector_available() -> Bool
+pub fn CLBackgroundActivitySessionDiagnostic::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CLBackgroundActivitySessionDiagnostic::instances_respond_to_selector_available() -> Bool
+pub fn CLBackgroundActivitySessionDiagnostic::insufficiently_in_use(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CLBackgroundActivitySessionDiagnostic::insufficiently_in_use_available() -> Bool
+pub fn CLBackgroundActivitySessionDiagnostic::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CLBackgroundActivitySessionDiagnostic::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] CLBackgroundActivitySessionDiagnostic::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn CLBackgroundActivitySessionDiagnostic::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn CLBackgroundActivitySessionDiagnostic::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn CLBackgroundActivitySessionDiagnostic::load_available() -> Bool
+pub fn CLBackgroundActivitySessionDiagnostic::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn CLBackgroundActivitySessionDiagnostic::new_available() -> Bool
+pub fn CLBackgroundActivitySessionDiagnostic::not_equal(Self, Self) -> Bool
+pub fn CLBackgroundActivitySessionDiagnostic::output(Self, &Logger) -> Unit
+pub fn CLBackgroundActivitySessionDiagnostic::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CLBackgroundActivitySessionDiagnostic::resolve_class_method_available() -> Bool
+pub fn CLBackgroundActivitySessionDiagnostic::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CLBackgroundActivitySessionDiagnostic::resolve_instance_method_available() -> Bool
+pub fn CLBackgroundActivitySessionDiagnostic::service_session_required(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CLBackgroundActivitySessionDiagnostic::service_session_required_available() -> Bool
+pub fn[S : @Foundation.ToNSString] CLBackgroundActivitySessionDiagnostic::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CLBackgroundActivitySessionDiagnostic::set_keys_available() -> Bool
+pub fn CLBackgroundActivitySessionDiagnostic::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CLBackgroundActivitySessionDiagnostic::set_version_available() -> Bool
+pub fn CLBackgroundActivitySessionDiagnostic::static_class() -> @Objc2Runtime.Class?
+pub fn CLBackgroundActivitySessionDiagnostic::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn CLBackgroundActivitySessionDiagnostic::superclass_available() -> Bool
+pub fn CLBackgroundActivitySessionDiagnostic::tap(Self, (Self) -> Unit) -> Self
+pub fn CLBackgroundActivitySessionDiagnostic::to_string(Self) -> String
+pub fn CLBackgroundActivitySessionDiagnostic::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn CLBackgroundActivitySessionDiagnostic::use_stored_accessor_available() -> Bool
+pub fn CLBackgroundActivitySessionDiagnostic::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn CLBackgroundActivitySessionDiagnostic::version_available() -> Bool
+pub impl Eq for CLBackgroundActivitySessionDiagnostic
+pub impl Hash for CLBackgroundActivitySessionDiagnostic
+pub impl Show for CLBackgroundActivitySessionDiagnostic
+pub impl IsCLBackgroundActivitySessionDiagnostic for CLBackgroundActivitySessionDiagnostic
+pub impl @Foundation.IsNSObject for CLBackgroundActivitySessionDiagnostic
+pub impl @Objc2Runtime.ObjCObject for CLBackgroundActivitySessionDiagnostic
+
+pub struct CLBeacon(@Objc2Runtime.Object)
+pub fn CLBeacon::access_instance_variables_directly() -> Bool
+pub fn CLBeacon::accuracy(Self) -> Double
+pub fn CLBeacon::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CLBeacon::alloc() -> Self
+pub fn CLBeacon::as_clbeacon(Self) -> Self
+pub fn CLBeacon::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CLBeacon::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CLBeacon::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CLBeacon::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CLBeacon::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CLBeacon::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CLBeacon::cast(S) -> Self?
+pub fn CLBeacon::class() -> @Objc2Runtime.Class
+pub fn CLBeacon::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CLBeacon::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CLBeacon::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CLBeacon::debug_description() -> String?
+pub fn CLBeacon::description() -> String?
+pub fn CLBeacon::equal(Self, Self) -> Bool
+pub fn CLBeacon::from_object(@Objc2Runtime.Object) -> Self
+pub fn CLBeacon::hash() -> UInt64
+pub fn CLBeacon::hash_combine(Self, Hasher) -> Unit
+pub fn CLBeacon::init(Self) -> Self
+pub fn CLBeacon::initialize() -> Unit
+pub fn CLBeacon::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CLBeacon::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CLBeacon::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CLBeacon::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CLBeacon::load() -> Unit
+pub fn CLBeacon::major(Self) -> @Foundation.NSNumber
+pub fn CLBeacon::minor(Self) -> @Foundation.NSNumber
+pub fn CLBeacon::new() -> Self
+pub fn CLBeacon::not_equal(Self, Self) -> Bool
+pub fn CLBeacon::output(Self, &Logger) -> Unit
+pub fn CLBeacon::proximity(Self) -> CLProximity
+pub fn CLBeacon::proximity_uuid(Self) -> @Foundation.NSUUID
+pub fn CLBeacon::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CLBeacon::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn CLBeacon::rssi(Self) -> Int64
+pub fn[S : @Foundation.ToNSString] CLBeacon::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CLBeacon::set_version(Int64) -> Unit
+pub fn CLBeacon::static_class() -> @Objc2Runtime.Class?
+pub fn CLBeacon::superclass() -> @Objc2Runtime.Class
+pub fn CLBeacon::supports_secure_coding() -> Bool
+pub fn CLBeacon::tap(Self, (Self) -> Unit) -> Self
+pub fn CLBeacon::timestamp(Self) -> @Foundation.NSDate
+pub fn CLBeacon::to_string(Self) -> String
+pub fn CLBeacon::use_stored_accessor() -> Bool
+pub fn CLBeacon::uuid(Self) -> @Foundation.NSUUID
+pub fn CLBeacon::version() -> Int64
+pub impl Eq for CLBeacon
+pub impl Hash for CLBeacon
+pub impl Show for CLBeacon
+pub impl IsCLBeacon for CLBeacon
+pub impl @Foundation.IsNSObject for CLBeacon
+pub impl @Objc2Runtime.ObjCObject for CLBeacon
+
+pub struct CLBeaconIdentityCondition(@Objc2Runtime.Object)
+pub fn CLBeaconIdentityCondition::access_instance_variables_directly() -> Bool
+pub fn CLBeaconIdentityCondition::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CLBeaconIdentityCondition::alloc() -> Self
+pub fn CLBeaconIdentityCondition::as_clbeaconidentitycondition(Self) -> Self
+pub fn CLBeaconIdentityCondition::as_clcondition(Self) -> CLCondition
+pub fn CLBeaconIdentityCondition::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CLBeaconIdentityCondition::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CLBeaconIdentityCondition::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CLBeaconIdentityCondition::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CLBeaconIdentityCondition::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CLBeaconIdentityCondition::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CLBeaconIdentityCondition::cast(S) -> Self?
+pub fn CLBeaconIdentityCondition::class() -> @Objc2Runtime.Class
+pub fn CLBeaconIdentityCondition::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CLBeaconIdentityCondition::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CLBeaconIdentityCondition::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CLBeaconIdentityCondition::debug_description() -> String?
+pub fn CLBeaconIdentityCondition::description() -> String?
+pub fn CLBeaconIdentityCondition::equal(Self, Self) -> Bool
+pub fn CLBeaconIdentityCondition::from_object(@Objc2Runtime.Object) -> Self
+pub fn CLBeaconIdentityCondition::hash() -> UInt64
+pub fn CLBeaconIdentityCondition::hash_combine(Self, Hasher) -> Unit
+pub fn CLBeaconIdentityCondition::init(Self) -> Self
+pub fn CLBeaconIdentityCondition::init_with_uuid(Self, @Foundation.NSUUID) -> Self
+pub fn CLBeaconIdentityCondition::init_with_uuid_major(Self, @Foundation.NSUUID, UInt16) -> Self
+pub fn CLBeaconIdentityCondition::init_with_uuid_major_minor(Self, @Foundation.NSUUID, UInt16, UInt16) -> Self
+pub fn CLBeaconIdentityCondition::initialize() -> Unit
+pub fn CLBeaconIdentityCondition::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CLBeaconIdentityCondition::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CLBeaconIdentityCondition::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CLBeaconIdentityCondition::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CLBeaconIdentityCondition::load() -> Unit
+pub fn CLBeaconIdentityCondition::major(Self) -> @Foundation.NSNumber?
+pub fn CLBeaconIdentityCondition::minor(Self) -> @Foundation.NSNumber?
+pub fn CLBeaconIdentityCondition::new() -> Self
+pub fn CLBeaconIdentityCondition::new_with_uuid(@Foundation.NSUUID) -> Self
+pub fn CLBeaconIdentityCondition::new_with_uuid_major(@Foundation.NSUUID, UInt16) -> Self
+pub fn CLBeaconIdentityCondition::new_with_uuid_major_minor(@Foundation.NSUUID, UInt16, UInt16) -> Self
+pub fn CLBeaconIdentityCondition::not_equal(Self, Self) -> Bool
+pub fn CLBeaconIdentityCondition::output(Self, &Logger) -> Unit
+pub fn CLBeaconIdentityCondition::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CLBeaconIdentityCondition::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CLBeaconIdentityCondition::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CLBeaconIdentityCondition::set_version(Int64) -> Unit
+pub fn CLBeaconIdentityCondition::static_class() -> @Objc2Runtime.Class?
+pub fn CLBeaconIdentityCondition::superclass() -> @Objc2Runtime.Class
+pub fn CLBeaconIdentityCondition::supports_secure_coding() -> Bool
+pub fn CLBeaconIdentityCondition::tap(Self, (Self) -> Unit) -> Self
+pub fn CLBeaconIdentityCondition::to_string(Self) -> String
+pub fn CLBeaconIdentityCondition::use_stored_accessor() -> Bool
+pub fn CLBeaconIdentityCondition::uuid(Self) -> @Foundation.NSUUID
+pub fn CLBeaconIdentityCondition::version() -> Int64
+pub impl Eq for CLBeaconIdentityCondition
+pub impl Hash for CLBeaconIdentityCondition
+pub impl Show for CLBeaconIdentityCondition
+pub impl IsCLBeaconIdentityCondition for CLBeaconIdentityCondition
+pub impl IsCLCondition for CLBeaconIdentityCondition
+pub impl @Foundation.IsNSObject for CLBeaconIdentityCondition
+pub impl @Objc2Runtime.ObjCObject for CLBeaconIdentityCondition
+
+pub struct CLBeaconIdentityConstraint(@Objc2Runtime.Object)
+pub fn CLBeaconIdentityConstraint::access_instance_variables_directly() -> Bool
+pub fn CLBeaconIdentityConstraint::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CLBeaconIdentityConstraint::alloc() -> Self
+pub fn CLBeaconIdentityConstraint::as_clbeaconidentitycondition(Self) -> CLBeaconIdentityCondition
+pub fn CLBeaconIdentityConstraint::as_clbeaconidentityconstraint(Self) -> Self
+pub fn CLBeaconIdentityConstraint::as_clcondition(Self) -> CLCondition
+pub fn CLBeaconIdentityConstraint::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CLBeaconIdentityConstraint::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CLBeaconIdentityConstraint::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CLBeaconIdentityConstraint::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CLBeaconIdentityConstraint::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CLBeaconIdentityConstraint::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CLBeaconIdentityConstraint::cast(S) -> Self?
+pub fn CLBeaconIdentityConstraint::class() -> @Objc2Runtime.Class
+pub fn CLBeaconIdentityConstraint::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CLBeaconIdentityConstraint::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CLBeaconIdentityConstraint::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CLBeaconIdentityConstraint::debug_description() -> String?
+pub fn CLBeaconIdentityConstraint::description() -> String?
+pub fn CLBeaconIdentityConstraint::equal(Self, Self) -> Bool
+pub fn CLBeaconIdentityConstraint::from_object(@Objc2Runtime.Object) -> Self
+pub fn CLBeaconIdentityConstraint::hash() -> UInt64
+pub fn CLBeaconIdentityConstraint::hash_combine(Self, Hasher) -> Unit
+pub fn CLBeaconIdentityConstraint::init(Self) -> Self
+pub fn CLBeaconIdentityConstraint::init_with_uuid(Self, @Foundation.NSUUID) -> Self
+pub fn CLBeaconIdentityConstraint::init_with_uuid_major(Self, @Foundation.NSUUID, UInt16) -> Self
+pub fn CLBeaconIdentityConstraint::init_with_uuid_major_minor(Self, @Foundation.NSUUID, UInt16, UInt16) -> Self
+pub fn CLBeaconIdentityConstraint::initialize() -> Unit
+pub fn CLBeaconIdentityConstraint::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CLBeaconIdentityConstraint::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CLBeaconIdentityConstraint::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CLBeaconIdentityConstraint::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CLBeaconIdentityConstraint::load() -> Unit
+pub fn CLBeaconIdentityConstraint::new() -> Self
+pub fn CLBeaconIdentityConstraint::new_with_uuid(@Foundation.NSUUID) -> Self
+pub fn CLBeaconIdentityConstraint::new_with_uuid_major(@Foundation.NSUUID, UInt16) -> Self
+pub fn CLBeaconIdentityConstraint::new_with_uuid_major_minor(@Foundation.NSUUID, UInt16, UInt16) -> Self
+pub fn CLBeaconIdentityConstraint::not_equal(Self, Self) -> Bool
+pub fn CLBeaconIdentityConstraint::output(Self, &Logger) -> Unit
+pub fn CLBeaconIdentityConstraint::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CLBeaconIdentityConstraint::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CLBeaconIdentityConstraint::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CLBeaconIdentityConstraint::set_version(Int64) -> Unit
+pub fn CLBeaconIdentityConstraint::static_class() -> @Objc2Runtime.Class?
+pub fn CLBeaconIdentityConstraint::superclass() -> @Objc2Runtime.Class
+pub fn CLBeaconIdentityConstraint::supports_secure_coding() -> Bool
+pub fn CLBeaconIdentityConstraint::tap(Self, (Self) -> Unit) -> Self
+pub fn CLBeaconIdentityConstraint::to_string(Self) -> String
+pub fn CLBeaconIdentityConstraint::use_stored_accessor() -> Bool
+pub fn CLBeaconIdentityConstraint::version() -> Int64
+pub impl Eq for CLBeaconIdentityConstraint
+pub impl Hash for CLBeaconIdentityConstraint
+pub impl Show for CLBeaconIdentityConstraint
+pub impl IsCLBeaconIdentityCondition for CLBeaconIdentityConstraint
+pub impl IsCLBeaconIdentityConstraint for CLBeaconIdentityConstraint
+pub impl IsCLCondition for CLBeaconIdentityConstraint
+pub impl @Foundation.IsNSObject for CLBeaconIdentityConstraint
+pub impl @Objc2Runtime.ObjCObject for CLBeaconIdentityConstraint
+
+pub struct CLBeaconRegion(@Objc2Runtime.Object)
+pub fn CLBeaconRegion::access_instance_variables_directly() -> Bool
+pub fn CLBeaconRegion::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CLBeaconRegion::alloc() -> Self
+pub fn CLBeaconRegion::as_clbeaconregion(Self) -> Self
+pub fn CLBeaconRegion::as_clregion(Self) -> CLRegion
+pub fn CLBeaconRegion::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CLBeaconRegion::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CLBeaconRegion::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CLBeaconRegion::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CLBeaconRegion::beacon_identity_constraint(Self) -> CLBeaconIdentityConstraint
+pub fn CLBeaconRegion::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CLBeaconRegion::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CLBeaconRegion::cast(S) -> Self?
+pub fn CLBeaconRegion::class() -> @Objc2Runtime.Class
+pub fn CLBeaconRegion::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CLBeaconRegion::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CLBeaconRegion::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CLBeaconRegion::debug_description() -> String?
+pub fn CLBeaconRegion::description() -> String?
+pub fn CLBeaconRegion::equal(Self, Self) -> Bool
+pub fn CLBeaconRegion::from_object(@Objc2Runtime.Object) -> Self
+pub fn CLBeaconRegion::hash() -> UInt64
+pub fn CLBeaconRegion::hash_combine(Self, Hasher) -> Unit
+pub fn CLBeaconRegion::init(Self) -> Self
+pub fn[S : @Foundation.ToNSString] CLBeaconRegion::init_circular_region_with_center(Self, CLLocationCoordinate2D, radius~ : Double, identifier~ : S) -> Self
+pub fn[S : @Foundation.ToNSString] CLBeaconRegion::init_with_beacon_identity_constraint(Self, CLBeaconIdentityConstraint, identifier~ : S) -> Self
+pub fn[S : @Foundation.ToNSString] CLBeaconRegion::init_with_proximity_uuid(Self, @Foundation.NSUUID, identifier~ : S) -> Self
+pub fn[S : @Foundation.ToNSString] CLBeaconRegion::init_with_proximity_uuid_major(Self, @Foundation.NSUUID, UInt16, identifier~ : S) -> Self
+pub fn[S : @Foundation.ToNSString] CLBeaconRegion::init_with_proximity_uuid_major_minor(Self, @Foundation.NSUUID, UInt16, UInt16, identifier~ : S) -> Self
+pub fn[S : @Foundation.ToNSString] CLBeaconRegion::init_with_uuid(Self, @Foundation.NSUUID, identifier~ : S) -> Self
+pub fn[S : @Foundation.ToNSString] CLBeaconRegion::init_with_uuid_major(Self, @Foundation.NSUUID, UInt16, identifier~ : S) -> Self
+pub fn[S : @Foundation.ToNSString] CLBeaconRegion::init_with_uuid_major_minor(Self, @Foundation.NSUUID, UInt16, UInt16, identifier~ : S) -> Self
+pub fn CLBeaconRegion::initialize() -> Unit
+pub fn CLBeaconRegion::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CLBeaconRegion::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CLBeaconRegion::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CLBeaconRegion::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CLBeaconRegion::load() -> Unit
+pub fn CLBeaconRegion::major(Self) -> @Foundation.NSNumber?
+pub fn CLBeaconRegion::minor(Self) -> @Foundation.NSNumber?
+pub fn CLBeaconRegion::new() -> Self
+pub fn[S : @Foundation.ToNSString] CLBeaconRegion::new_circular_region_with_center_radius_identifier(CLLocationCoordinate2D, Double, S) -> Self
+pub fn[S : @Foundation.ToNSString] CLBeaconRegion::new_with_beacon_identity_constraint(CLBeaconIdentityConstraint, identifier~ : S) -> Self
+pub fn[S : @Foundation.ToNSString] CLBeaconRegion::new_with_proximity_uuid(@Foundation.NSUUID, identifier~ : S) -> Self
+pub fn[S : @Foundation.ToNSString] CLBeaconRegion::new_with_proximity_uuid_major(@Foundation.NSUUID, UInt16, identifier~ : S) -> Self
+pub fn[S : @Foundation.ToNSString] CLBeaconRegion::new_with_proximity_uuid_major_minor(@Foundation.NSUUID, UInt16, UInt16, identifier~ : S) -> Self
+pub fn[S : @Foundation.ToNSString] CLBeaconRegion::new_with_uuid(@Foundation.NSUUID, identifier~ : S) -> Self
+pub fn[S : @Foundation.ToNSString] CLBeaconRegion::new_with_uuid_major(@Foundation.NSUUID, UInt16, identifier~ : S) -> Self
+pub fn[S : @Foundation.ToNSString] CLBeaconRegion::new_with_uuid_major_minor(@Foundation.NSUUID, UInt16, UInt16, identifier~ : S) -> Self
+pub fn CLBeaconRegion::not_equal(Self, Self) -> Bool
+pub fn CLBeaconRegion::notify_entry_state_on_display(Self) -> Bool
+pub fn CLBeaconRegion::output(Self, &Logger) -> Unit
+pub fn CLBeaconRegion::peripheral_data_with_measured_power(Self, @Foundation.NSNumber?) -> @Foundation.NSMutableDictionaryOf[@Foundation.NSString, @Foundation.NSObject]
+pub fn CLBeaconRegion::proximity_uuid(Self) -> @Foundation.NSUUID
+pub fn CLBeaconRegion::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CLBeaconRegion::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CLBeaconRegion::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CLBeaconRegion::set_notify_entry_state_on_display(Self, Bool) -> Unit
+pub fn CLBeaconRegion::set_version(Int64) -> Unit
+pub fn CLBeaconRegion::static_class() -> @Objc2Runtime.Class?
+pub fn CLBeaconRegion::superclass() -> @Objc2Runtime.Class
+pub fn CLBeaconRegion::supports_secure_coding() -> Bool
+pub fn CLBeaconRegion::tap(Self, (Self) -> Unit) -> Self
+pub fn CLBeaconRegion::to_string(Self) -> String
+pub fn CLBeaconRegion::use_stored_accessor() -> Bool
+pub fn CLBeaconRegion::uuid(Self) -> @Foundation.NSUUID
+pub fn CLBeaconRegion::version() -> Int64
+pub impl Eq for CLBeaconRegion
+pub impl Hash for CLBeaconRegion
+pub impl Show for CLBeaconRegion
+pub impl IsCLBeaconRegion for CLBeaconRegion
+pub impl IsCLRegion for CLBeaconRegion
+pub impl @Foundation.IsNSObject for CLBeaconRegion
+pub impl @Objc2Runtime.ObjCObject for CLBeaconRegion
+
+pub struct CLCircularGeographicCondition(@Objc2Runtime.Object)
+pub fn CLCircularGeographicCondition::access_instance_variables_directly() -> Bool
+pub fn CLCircularGeographicCondition::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CLCircularGeographicCondition::alloc() -> Self
+pub fn CLCircularGeographicCondition::as_clcirculargeographiccondition(Self) -> Self
+pub fn CLCircularGeographicCondition::as_clcondition(Self) -> CLCondition
+pub fn CLCircularGeographicCondition::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CLCircularGeographicCondition::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CLCircularGeographicCondition::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CLCircularGeographicCondition::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CLCircularGeographicCondition::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CLCircularGeographicCondition::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CLCircularGeographicCondition::cast(S) -> Self?
+pub fn CLCircularGeographicCondition::center(Self) -> CLLocationCoordinate2D
+pub fn CLCircularGeographicCondition::class() -> @Objc2Runtime.Class
+pub fn CLCircularGeographicCondition::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CLCircularGeographicCondition::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CLCircularGeographicCondition::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CLCircularGeographicCondition::debug_description() -> String?
+pub fn CLCircularGeographicCondition::description() -> String?
+pub fn CLCircularGeographicCondition::equal(Self, Self) -> Bool
+pub fn CLCircularGeographicCondition::from_object(@Objc2Runtime.Object) -> Self
+pub fn CLCircularGeographicCondition::hash() -> UInt64
+pub fn CLCircularGeographicCondition::hash_combine(Self, Hasher) -> Unit
+pub fn CLCircularGeographicCondition::init(Self) -> Self
+pub fn CLCircularGeographicCondition::init_with_center(Self, CLLocationCoordinate2D, radius~ : Double) -> Self
+pub fn CLCircularGeographicCondition::initialize() -> Unit
+pub fn CLCircularGeographicCondition::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CLCircularGeographicCondition::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CLCircularGeographicCondition::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CLCircularGeographicCondition::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CLCircularGeographicCondition::load() -> Unit
+pub fn CLCircularGeographicCondition::new() -> Self
+pub fn CLCircularGeographicCondition::new_with_center(CLLocationCoordinate2D, radius~ : Double) -> Self
+pub fn CLCircularGeographicCondition::not_equal(Self, Self) -> Bool
+pub fn CLCircularGeographicCondition::output(Self, &Logger) -> Unit
+pub fn CLCircularGeographicCondition::radius(Self) -> Double
+pub fn CLCircularGeographicCondition::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CLCircularGeographicCondition::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CLCircularGeographicCondition::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CLCircularGeographicCondition::set_version(Int64) -> Unit
+pub fn CLCircularGeographicCondition::static_class() -> @Objc2Runtime.Class?
+pub fn CLCircularGeographicCondition::superclass() -> @Objc2Runtime.Class
+pub fn CLCircularGeographicCondition::supports_secure_coding() -> Bool
+pub fn CLCircularGeographicCondition::tap(Self, (Self) -> Unit) -> Self
+pub fn CLCircularGeographicCondition::to_string(Self) -> String
+pub fn CLCircularGeographicCondition::use_stored_accessor() -> Bool
+pub fn CLCircularGeographicCondition::version() -> Int64
+pub impl Eq for CLCircularGeographicCondition
+pub impl Hash for CLCircularGeographicCondition
+pub impl Show for CLCircularGeographicCondition
+pub impl IsCLCircularGeographicCondition for CLCircularGeographicCondition
+pub impl IsCLCondition for CLCircularGeographicCondition
+pub impl @Foundation.IsNSObject for CLCircularGeographicCondition
+pub impl @Objc2Runtime.ObjCObject for CLCircularGeographicCondition
+
+pub struct CLCircularRegion(@Objc2Runtime.Object)
+pub fn CLCircularRegion::access_instance_variables_directly() -> Bool
+pub fn CLCircularRegion::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CLCircularRegion::alloc() -> Self
+pub fn CLCircularRegion::as_clcircularregion(Self) -> Self
+pub fn CLCircularRegion::as_clregion(Self) -> CLRegion
+pub fn CLCircularRegion::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CLCircularRegion::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CLCircularRegion::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CLCircularRegion::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CLCircularRegion::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CLCircularRegion::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CLCircularRegion::cast(S) -> Self?
+pub fn CLCircularRegion::center(Self) -> CLLocationCoordinate2D
+pub fn CLCircularRegion::class() -> @Objc2Runtime.Class
+pub fn CLCircularRegion::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CLCircularRegion::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CLCircularRegion::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CLCircularRegion::contains_coordinate(Self, CLLocationCoordinate2D) -> Bool
+pub fn CLCircularRegion::debug_description() -> String?
+pub fn CLCircularRegion::description() -> String?
+pub fn CLCircularRegion::equal(Self, Self) -> Bool
+pub fn CLCircularRegion::from_center(CLLocationCoordinate2D, Double, String) -> Self
+pub fn CLCircularRegion::from_object(@Objc2Runtime.Object) -> Self
+pub fn CLCircularRegion::hash() -> UInt64
+pub fn CLCircularRegion::hash_combine(Self, Hasher) -> Unit
+pub fn CLCircularRegion::init(Self) -> Self
+pub fn[S : @Foundation.ToNSString] CLCircularRegion::init_circular_region_with_center(Self, CLLocationCoordinate2D, radius~ : Double, identifier~ : S) -> Self
+pub fn[S : @Foundation.ToNSString] CLCircularRegion::init_with_center(Self, CLLocationCoordinate2D, radius~ : Double, identifier~ : S) -> Self
+pub fn CLCircularRegion::initialize() -> Unit
+pub fn CLCircularRegion::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CLCircularRegion::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CLCircularRegion::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CLCircularRegion::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CLCircularRegion::load() -> Unit
+pub fn CLCircularRegion::new() -> Self
+pub fn[S : @Foundation.ToNSString] CLCircularRegion::new_circular_region_with_center_radius_identifier(CLLocationCoordinate2D, Double, S) -> Self
+pub fn[S : @Foundation.ToNSString] CLCircularRegion::new_with_center(CLLocationCoordinate2D, radius~ : Double, identifier~ : S) -> Self
+pub fn CLCircularRegion::not_equal(Self, Self) -> Bool
+pub fn CLCircularRegion::output(Self, &Logger) -> Unit
+pub fn CLCircularRegion::radius(Self) -> Double
+pub fn CLCircularRegion::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CLCircularRegion::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CLCircularRegion::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CLCircularRegion::set_version(Int64) -> Unit
+pub fn CLCircularRegion::static_class() -> @Objc2Runtime.Class?
+pub fn CLCircularRegion::superclass() -> @Objc2Runtime.Class
+pub fn CLCircularRegion::supports_secure_coding() -> Bool
+pub fn CLCircularRegion::tap(Self, (Self) -> Unit) -> Self
+pub fn CLCircularRegion::to_string(Self) -> String
+pub fn CLCircularRegion::use_stored_accessor() -> Bool
+pub fn CLCircularRegion::version() -> Int64
+pub impl Eq for CLCircularRegion
+pub impl Hash for CLCircularRegion
+pub impl Show for CLCircularRegion
+pub impl IsCLCircularRegion for CLCircularRegion
+pub impl IsCLRegion for CLCircularRegion
+pub impl @Foundation.IsNSObject for CLCircularRegion
+pub impl @Objc2Runtime.ObjCObject for CLCircularRegion
+
+pub struct CLCondition(@Objc2Runtime.Object)
+pub fn CLCondition::access_instance_variables_directly() -> Bool
+pub fn CLCondition::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CLCondition::alloc() -> Self
+pub fn CLCondition::as_clcondition(Self) -> Self
+pub fn CLCondition::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CLCondition::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CLCondition::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CLCondition::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CLCondition::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CLCondition::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CLCondition::cast(S) -> Self?
+pub fn CLCondition::class() -> @Objc2Runtime.Class
+pub fn CLCondition::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CLCondition::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CLCondition::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CLCondition::debug_description() -> String?
+pub fn CLCondition::description() -> String?
+pub fn CLCondition::equal(Self, Self) -> Bool
+pub fn CLCondition::from_object(@Objc2Runtime.Object) -> Self
+pub fn CLCondition::hash() -> UInt64
+pub fn CLCondition::hash_combine(Self, Hasher) -> Unit
+pub fn CLCondition::initialize() -> Unit
+pub fn CLCondition::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CLCondition::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CLCondition::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CLCondition::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CLCondition::load() -> Unit
+pub fn CLCondition::not_equal(Self, Self) -> Bool
+pub fn CLCondition::output(Self, &Logger) -> Unit
+pub fn CLCondition::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CLCondition::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CLCondition::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CLCondition::set_version(Int64) -> Unit
+pub fn CLCondition::static_class() -> @Objc2Runtime.Class?
+pub fn CLCondition::superclass() -> @Objc2Runtime.Class
+pub fn CLCondition::supports_secure_coding() -> Bool
+pub fn CLCondition::tap(Self, (Self) -> Unit) -> Self
+pub fn CLCondition::to_string(Self) -> String
+pub fn CLCondition::use_stored_accessor() -> Bool
+pub fn CLCondition::version() -> Int64
+pub impl Eq for CLCondition
+pub impl Hash for CLCondition
+pub impl Show for CLCondition
+pub impl IsCLCondition for CLCondition
+pub impl @Foundation.IsNSObject for CLCondition
+pub impl @Objc2Runtime.ObjCObject for CLCondition
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CLDeviceOrientation(Int32)
+pub fn CLDeviceOrientation::compare(Self, Self) -> Int32
+pub fn CLDeviceOrientation::equal(Self, Self) -> Bool
+pub fn CLDeviceOrientation::face_down() -> Self
+pub fn CLDeviceOrientation::face_up() -> Self
+pub fn CLDeviceOrientation::from_raw(Int64) -> Self
+pub fn CLDeviceOrientation::hash(Self) -> Int32
+pub fn CLDeviceOrientation::hash_combine(Self, Hasher) -> Unit
+pub fn CLDeviceOrientation::landscape_left() -> Self
+pub fn CLDeviceOrientation::landscape_right() -> Self
+pub fn CLDeviceOrientation::not_equal(Self, Self) -> Bool
+pub fn CLDeviceOrientation::op_ge(Self, Self) -> Bool
+pub fn CLDeviceOrientation::op_gt(Self, Self) -> Bool
+pub fn CLDeviceOrientation::op_le(Self, Self) -> Bool
+pub fn CLDeviceOrientation::op_lt(Self, Self) -> Bool
+pub fn CLDeviceOrientation::output(Self, &Logger) -> Unit
+pub fn CLDeviceOrientation::portrait() -> Self
+pub fn CLDeviceOrientation::portrait_upside_down() -> Self
+pub fn CLDeviceOrientation::to_raw(Self) -> Int64
+pub fn CLDeviceOrientation::to_repr(Self) -> @debug.Repr
+pub fn CLDeviceOrientation::to_string(Self) -> String
+pub fn CLDeviceOrientation::unknown() -> Self
+pub impl Show for CLDeviceOrientation
+pub impl @Objc2Runtime.CEnum for CLDeviceOrientation
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CLError(Int64)
+pub fn CLError::compare(Self, Self) -> Int32
+pub fn CLError::deferred_accuracy_too_low() -> Self
+pub fn CLError::deferred_canceled() -> Self
+pub fn CLError::deferred_distance_filtered() -> Self
+pub fn CLError::deferred_failed() -> Self
+pub fn CLError::deferred_not_updating_location() -> Self
+pub fn CLError::denied() -> Self
+pub fn CLError::equal(Self, Self) -> Bool
+pub fn CLError::from_raw(Int64) -> Self
+pub fn CLError::geocode_canceled() -> Self
+pub fn CLError::geocode_found_no_result() -> Self
+pub fn CLError::geocode_found_partial_result() -> Self
+pub fn CLError::hash(Self) -> Int32
+pub fn CLError::hash_combine(Self, Hasher) -> Unit
+pub fn CLError::heading_failure() -> Self
+pub fn CLError::historical_location_error() -> Self
+pub fn CLError::location_unknown() -> Self
+pub fn CLError::network() -> Self
+pub fn CLError::not_equal(Self, Self) -> Bool
+pub fn CLError::op_ge(Self, Self) -> Bool
+pub fn CLError::op_gt(Self, Self) -> Bool
+pub fn CLError::op_le(Self, Self) -> Bool
+pub fn CLError::op_lt(Self, Self) -> Bool
+pub fn CLError::output(Self, &Logger) -> Unit
+pub fn CLError::prompt_declined() -> Self
+pub fn CLError::ranging_failure() -> Self
+pub fn CLError::ranging_unavailable() -> Self
+pub fn CLError::region_monitoring_denied() -> Self
+pub fn CLError::region_monitoring_failure() -> Self
+pub fn CLError::region_monitoring_response_delayed() -> Self
+pub fn CLError::region_monitoring_setup_delayed() -> Self
+pub fn CLError::to_raw(Self) -> Int64
+pub fn CLError::to_repr(Self) -> @debug.Repr
+pub fn CLError::to_string(Self) -> String
+pub impl Show for CLError
+pub impl @Objc2Runtime.CEnum for CLError
+
+pub struct CLFloor(@Objc2Runtime.Object)
+pub fn CLFloor::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CLFloor::alloc() -> Self?
+pub fn CLFloor::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CLFloor::as_object(Self) -> @Objc2Runtime.Object
+pub fn CLFloor::equal(Self, Self) -> Bool
+pub fn CLFloor::from_object(@Objc2Runtime.Object) -> Self
+pub fn CLFloor::hash(Self) -> Int32
+pub fn CLFloor::hash_combine(Self, Hasher) -> Unit
+pub fn CLFloor::init(Self) -> Self?
+pub fn CLFloor::level(Self) -> Int64
+pub fn CLFloor::new() -> Self?
+pub fn CLFloor::not_equal(Self, Self) -> Bool
+pub fn CLFloor::output(Self, &Logger) -> Unit
+pub fn CLFloor::static_class() -> @Objc2Runtime.Class?
+pub fn CLFloor::tap(Self, (Self) -> Unit) -> Self
+pub fn CLFloor::to_string(Self) -> String
+pub impl Eq for CLFloor
+pub impl Hash for CLFloor
+pub impl Show for CLFloor
+pub impl @Objc2Runtime.ObjCObject for CLFloor
+
+pub struct CLGeocoder(@Objc2Runtime.Object)
+pub fn CLGeocoder::access_instance_variables_directly() -> Bool
+pub fn CLGeocoder::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CLGeocoder::alloc() -> Self
+pub fn CLGeocoder::as_clgeocoder(Self) -> Self
+pub fn CLGeocoder::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CLGeocoder::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CLGeocoder::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CLGeocoder::cancel_geocode(Self) -> Unit
+pub fn CLGeocoder::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CLGeocoder::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CLGeocoder::cast(S) -> Self?
+pub fn CLGeocoder::class() -> @Objc2Runtime.Class
+pub fn CLGeocoder::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CLGeocoder::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CLGeocoder::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CLGeocoder::debug_description() -> String?
+pub fn CLGeocoder::description() -> String?
+pub fn CLGeocoder::equal(Self, Self) -> Bool
+pub fn CLGeocoder::from_object(@Objc2Runtime.Object) -> Self
+pub fn CLGeocoder::geocode_address_dictionary(Self, @Foundation.NSDictionary, (@Foundation.NSArray?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn CLGeocoder::geocode_address_dictionary_async(Self, @Foundation.NSDictionary) -> @Foundation.NSArray? raise @Objc2Runtime.CocoaError
+pub fn CLGeocoder::geocode_address_dictionary_raw(Self, @Foundation.NSDictionary, @Objc2Runtime.Block) -> Unit
+pub fn[S : @Foundation.ToNSString] CLGeocoder::geocode_address_string(Self, S, (@Foundation.NSArray?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn[S : @Foundation.ToNSString] CLGeocoder::geocode_address_string_async(Self, S) -> @Foundation.NSArray? raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] CLGeocoder::geocode_address_string_in_region(Self, S, CLRegion?, (@Foundation.NSArray?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn[S : @Foundation.ToNSString] CLGeocoder::geocode_address_string_in_region_async(Self, S, region? : CLRegion) -> @Foundation.NSArray? raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] CLGeocoder::geocode_address_string_in_region_centered_at(Self, S, CLLocationCoordinate2D, in_region_radius~ : Double, preferred_locale~ : @Foundation.NSLocale?, completion_handler~ : (@Foundation.NSArray?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn[S : @Foundation.ToNSString] CLGeocoder::geocode_address_string_in_region_centered_at_async(Self, S, CLLocationCoordinate2D, in_region_radius~ : Double, preferred_locale? : @Foundation.NSLocale) -> @Foundation.NSArray? raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] CLGeocoder::geocode_address_string_in_region_centered_at_raw(Self, S, CLLocationCoordinate2D, in_region_radius~ : Double, preferred_locale~ : @Foundation.NSLocale?, completion_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn[S : @Foundation.ToNSString] CLGeocoder::geocode_address_string_in_region_preferred_locale(Self, S, CLRegion?, @Foundation.NSLocale?, (@Foundation.NSArray?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn[S : @Foundation.ToNSString] CLGeocoder::geocode_address_string_in_region_preferred_locale_async(Self, S, region? : CLRegion, locale? : @Foundation.NSLocale) -> @Foundation.NSArray? raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] CLGeocoder::geocode_address_string_in_region_preferred_locale_raw(Self, S, CLRegion?, @Foundation.NSLocale?, @Objc2Runtime.Block) -> Unit
+pub fn[S : @Foundation.ToNSString] CLGeocoder::geocode_address_string_in_region_raw(Self, S, CLRegion?, @Objc2Runtime.Block) -> Unit
+pub fn[S : @Foundation.ToNSString] CLGeocoder::geocode_address_string_raw(Self, S, @Objc2Runtime.Block) -> Unit
+pub fn CLGeocoder::geocode_postal_address(Self, @Contacts.CNPostalAddress, (@Foundation.NSArray?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn CLGeocoder::geocode_postal_address_async(Self, @Contacts.CNPostalAddress) -> @Foundation.NSArray? raise @Objc2Runtime.CocoaError
+pub fn CLGeocoder::geocode_postal_address_preferred_locale(Self, @Contacts.CNPostalAddress, @Foundation.NSLocale?, (@Foundation.NSArray?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn CLGeocoder::geocode_postal_address_preferred_locale_async(Self, @Contacts.CNPostalAddress, locale? : @Foundation.NSLocale) -> @Foundation.NSArray? raise @Objc2Runtime.CocoaError
+pub fn CLGeocoder::geocode_postal_address_preferred_locale_raw(Self, @Contacts.CNPostalAddress, @Foundation.NSLocale?, @Objc2Runtime.Block) -> Unit
+pub fn CLGeocoder::geocode_postal_address_raw(Self, @Contacts.CNPostalAddress, @Objc2Runtime.Block) -> Unit
+pub fn CLGeocoder::hash() -> UInt64
+pub fn CLGeocoder::hash_combine(Self, Hasher) -> Unit
+pub fn CLGeocoder::init(Self) -> Self
+pub fn CLGeocoder::initialize() -> Unit
+pub fn CLGeocoder::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CLGeocoder::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CLGeocoder::is_geocoding(Self) -> Bool
+pub fn CLGeocoder::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CLGeocoder::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CLGeocoder::load() -> Unit
+pub fn CLGeocoder::new() -> Self
+pub fn CLGeocoder::not_equal(Self, Self) -> Bool
+pub fn CLGeocoder::output(Self, &Logger) -> Unit
+pub fn CLGeocoder::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CLGeocoder::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn CLGeocoder::reverse_geocode_location(Self, @Foundation.NSObject, (@Foundation.NSArray?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn CLGeocoder::reverse_geocode_location_async(Self, @Foundation.NSObject) -> @Foundation.NSArray? raise @Objc2Runtime.CocoaError
+pub fn CLGeocoder::reverse_geocode_location_preferred_locale(Self, @Foundation.NSObject, @Foundation.NSLocale?, (@Foundation.NSArray?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn CLGeocoder::reverse_geocode_location_preferred_locale_async(Self, @Foundation.NSObject, locale? : @Foundation.NSLocale) -> @Foundation.NSArray? raise @Objc2Runtime.CocoaError
+pub fn CLGeocoder::reverse_geocode_location_preferred_locale_raw(Self, @Foundation.NSObject, @Foundation.NSLocale?, @Objc2Runtime.Block) -> Unit
+pub fn CLGeocoder::reverse_geocode_location_raw(Self, @Foundation.NSObject, @Objc2Runtime.Block) -> Unit
+pub fn[S : @Foundation.ToNSString] CLGeocoder::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CLGeocoder::set_version(Int64) -> Unit
+pub fn CLGeocoder::static_class() -> @Objc2Runtime.Class?
+pub fn CLGeocoder::superclass() -> @Objc2Runtime.Class
+pub fn CLGeocoder::tap(Self, (Self) -> Unit) -> Self
+pub fn CLGeocoder::to_string(Self) -> String
+pub fn CLGeocoder::use_stored_accessor() -> Bool
+pub fn CLGeocoder::version() -> Int64
+pub impl Eq for CLGeocoder
+pub impl Hash for CLGeocoder
+pub impl Show for CLGeocoder
+pub impl IsCLGeocoder for CLGeocoder
+pub impl @Foundation.IsNSObject for CLGeocoder
+pub impl @Objc2Runtime.ObjCObject for CLGeocoder
+
+pub struct CLHeading(@Objc2Runtime.Object)
+pub fn CLHeading::access_instance_variables_directly() -> Bool
+pub fn CLHeading::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CLHeading::alloc() -> Self
+pub fn CLHeading::as_clheading(Self) -> Self
+pub fn CLHeading::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CLHeading::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CLHeading::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CLHeading::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CLHeading::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CLHeading::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CLHeading::cast(S) -> Self?
+pub fn CLHeading::class() -> @Objc2Runtime.Class
+pub fn CLHeading::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CLHeading::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CLHeading::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CLHeading::debug_description() -> String?
+pub fn CLHeading::description() -> String?
+pub fn CLHeading::equal(Self, Self) -> Bool
+pub fn CLHeading::from_object(@Objc2Runtime.Object) -> Self
+pub fn CLHeading::hash() -> UInt64
+pub fn CLHeading::hash_combine(Self, Hasher) -> Unit
+pub fn CLHeading::heading_accuracy(Self) -> Double
+pub fn CLHeading::init(Self) -> Self
+pub fn CLHeading::initialize() -> Unit
+pub fn CLHeading::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CLHeading::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CLHeading::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CLHeading::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CLHeading::load() -> Unit
+pub fn CLHeading::magnetic_heading(Self) -> Double
+pub fn CLHeading::new() -> Self
+pub fn CLHeading::not_equal(Self, Self) -> Bool
+pub fn CLHeading::output(Self, &Logger) -> Unit
+pub fn CLHeading::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CLHeading::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CLHeading::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CLHeading::set_version(Int64) -> Unit
+pub fn CLHeading::static_class() -> @Objc2Runtime.Class?
+pub fn CLHeading::superclass() -> @Objc2Runtime.Class
+pub fn CLHeading::supports_secure_coding() -> Bool
+pub fn CLHeading::tap(Self, (Self) -> Unit) -> Self
+pub fn CLHeading::timestamp(Self) -> @Foundation.NSDate
+pub fn CLHeading::to_string(Self) -> String
+pub fn CLHeading::true_heading(Self) -> Double
+pub fn CLHeading::use_stored_accessor() -> Bool
+pub fn CLHeading::version() -> Int64
+pub fn CLHeading::x(Self) -> Double
+pub fn CLHeading::y(Self) -> Double
+pub fn CLHeading::z(Self) -> Double
+pub impl Eq for CLHeading
+pub impl Hash for CLHeading
+pub impl Show for CLHeading
+pub impl IsCLHeading for CLHeading
+pub impl @Foundation.IsNSObject for CLHeading
+pub impl @Objc2Runtime.ObjCObject for CLHeading
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CLLiveUpdateConfiguration(Int64)
+pub fn CLLiveUpdateConfiguration::airborne() -> Self
+pub fn CLLiveUpdateConfiguration::automotive_navigation() -> Self
+pub fn CLLiveUpdateConfiguration::compare(Self, Self) -> Int32
+pub fn CLLiveUpdateConfiguration::default() -> Self
+pub fn CLLiveUpdateConfiguration::equal(Self, Self) -> Bool
+pub fn CLLiveUpdateConfiguration::fitness() -> Self
+pub fn CLLiveUpdateConfiguration::from_raw(Int64) -> Self
+pub fn CLLiveUpdateConfiguration::hash(Self) -> Int32
+pub fn CLLiveUpdateConfiguration::hash_combine(Self, Hasher) -> Unit
+pub fn CLLiveUpdateConfiguration::maritime() -> Self
+pub fn CLLiveUpdateConfiguration::not_equal(Self, Self) -> Bool
+pub fn CLLiveUpdateConfiguration::op_ge(Self, Self) -> Bool
+pub fn CLLiveUpdateConfiguration::op_gt(Self, Self) -> Bool
+pub fn CLLiveUpdateConfiguration::op_le(Self, Self) -> Bool
+pub fn CLLiveUpdateConfiguration::op_lt(Self, Self) -> Bool
+pub fn CLLiveUpdateConfiguration::other_navigation() -> Self
+pub fn CLLiveUpdateConfiguration::output(Self, &Logger) -> Unit
+pub fn CLLiveUpdateConfiguration::to_raw(Self) -> Int64
+pub fn CLLiveUpdateConfiguration::to_repr(Self) -> @debug.Repr
+pub fn CLLiveUpdateConfiguration::to_string(Self) -> String
+pub impl Show for CLLiveUpdateConfiguration
+pub impl @Objc2Runtime.CEnum for CLLiveUpdateConfiguration
+
+pub struct CLLocation(@Objc2Runtime.Object)
+pub fn CLLocation::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CLLocation::alloc() -> Self?
+pub fn CLLocation::altitude(Self) -> Double
+pub fn CLLocation::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CLLocation::as_object(Self) -> @Objc2Runtime.Object
+pub fn CLLocation::coordinate(Self) -> CLLocationCoordinate2D
+pub fn CLLocation::course(Self) -> Double
+pub fn CLLocation::course_accuracy(Self) -> Double
+pub fn CLLocation::distance_from_location(Self, Self) -> Double
+pub fn CLLocation::ellipsoidal_altitude(Self) -> Double
+pub fn CLLocation::equal(Self, Self) -> Bool
+pub fn CLLocation::floor(Self) -> CLFloor?
+pub fn CLLocation::from_coordinate(CLLocationCoordinate2D, Double, Double, Double, @Foundation.NSDate) -> Self?
+pub fn CLLocation::from_lat_lon(Double, Double) -> Self?
+pub fn CLLocation::from_object(@Objc2Runtime.Object) -> Self
+pub fn CLLocation::get_distance_from(Self, Self) -> Double
+pub fn CLLocation::hash(Self) -> Int32
+pub fn CLLocation::hash_combine(Self, Hasher) -> Unit
+pub fn CLLocation::horizontal_accuracy(Self) -> Double
+pub fn CLLocation::init(Self) -> Self?
+pub fn CLLocation::init_with_coordinate_altitude_horizontal_accuracy_vertical_accuracy_course_course_accuracy_speed_speed_accuracy_timestamp(Self, CLLocationCoordinate2D, Double, Double, Double, Double, Double, Double, Double, @Foundation.NSDate) -> Self?
+pub fn CLLocation::init_with_coordinate_altitude_horizontal_accuracy_vertical_accuracy_course_course_accuracy_speed_speed_accuracy_timestamp_source_info(Self, CLLocationCoordinate2D, Double, Double, Double, Double, Double, Double, Double, @Foundation.NSDate, CLLocationSourceInformation) -> Self?
+pub fn CLLocation::init_with_coordinate_altitude_horizontal_accuracy_vertical_accuracy_course_speed_timestamp(Self, CLLocationCoordinate2D, Double, Double, Double, Double, Double, @Foundation.NSDate) -> Self?
+pub fn CLLocation::init_with_coordinate_altitude_horizontal_accuracy_vertical_accuracy_timestamp(Self, CLLocationCoordinate2D, Double, Double, Double, @Foundation.NSDate) -> Self?
+pub fn CLLocation::init_with_latitude_longitude(Self, Double, Double) -> Self?
+pub fn CLLocation::new() -> Self?
+pub fn CLLocation::not_equal(Self, Self) -> Bool
+pub fn CLLocation::output(Self, &Logger) -> Unit
+pub fn CLLocation::source_information(Self) -> CLLocationSourceInformation?
+pub fn CLLocation::speed(Self) -> Double
+pub fn CLLocation::speed_accuracy(Self) -> Double
+pub fn CLLocation::static_class() -> @Objc2Runtime.Class?
+pub fn CLLocation::tap(Self, (Self) -> Unit) -> Self
+pub fn CLLocation::timestamp(Self) -> @Foundation.NSDate?
+pub fn CLLocation::to_string(Self) -> String
+pub fn CLLocation::vertical_accuracy(Self) -> Double
+pub impl Eq for CLLocation
+pub impl Hash for CLLocation
+pub impl Show for CLLocation
+pub impl @Objc2Runtime.ObjCObject for CLLocation
+
+#derive(Default, Eq, @debug.Debug)
+pub(all) struct CLLocationCoordinate2D {
+  latitude : Double
+  longitude : Double
+}
+pub fn CLLocationCoordinate2D::default() -> Self
+pub fn CLLocationCoordinate2D::equal(Self, Self) -> Bool
+pub fn CLLocationCoordinate2D::is_valid(Self) -> Bool
+pub fn CLLocationCoordinate2D::new(Double, Double) -> Self
+pub fn CLLocationCoordinate2D::not_equal(Self, Self) -> Bool
+pub fn CLLocationCoordinate2D::output(Self, &Logger) -> Unit
+pub fn CLLocationCoordinate2D::to_repr(Self) -> @debug.Repr
+pub fn CLLocationCoordinate2D::to_string(Self) -> String
+pub impl Show for CLLocationCoordinate2D
+
+pub struct CLLocationManager(@Objc2Runtime.Object)
+pub fn CLLocationManager::access_instance_variables_directly() -> Bool
+pub fn CLLocationManager::accuracy_authorization(Self) -> CLAccuracyAuthorization
+pub fn CLLocationManager::activity_type(Self) -> CLActivityType
+pub fn CLLocationManager::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CLLocationManager::alloc() -> Self
+pub fn CLLocationManager::allow_deferred_location_updates_until_traveled(Self, Double, timeout~ : Double) -> Unit
+pub fn CLLocationManager::allows_background_location_updates(Self) -> Bool
+pub fn CLLocationManager::as_cllocationmanager(Self) -> Self
+pub fn CLLocationManager::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CLLocationManager::as_object(Self) -> @Objc2Runtime.Object
+pub fn CLLocationManager::authorization_status(Self) -> CLAuthorizationStatus
+pub fn CLLocationManager::authorization_status_cls() -> CLAuthorizationStatus
+pub fn[S : @Foundation.ToNSString] CLLocationManager::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CLLocationManager::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CLLocationManager::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CLLocationManager::cast(S) -> Self?
+pub fn CLLocationManager::class() -> @Objc2Runtime.Class
+pub fn CLLocationManager::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CLLocationManager::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CLLocationManager::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CLLocationManager::debug_description() -> String?
+pub fn CLLocationManager::deferred_location_updates_available() -> Bool
+pub fn CLLocationManager::delegate(Self) -> CLLocationManagerDelegate?
+pub fn CLLocationManager::description() -> String?
+pub fn CLLocationManager::desired_accuracy(Self) -> Double
+pub fn CLLocationManager::disallow_deferred_location_updates(Self) -> Unit
+pub fn CLLocationManager::dismiss_heading_calibration_display(Self) -> Unit
+pub fn CLLocationManager::distance_filter(Self) -> Double
+pub fn CLLocationManager::equal(Self, Self) -> Bool
+pub fn CLLocationManager::from_object(@Objc2Runtime.Object) -> Self
+pub fn CLLocationManager::hash() -> UInt64
+pub fn CLLocationManager::hash_combine(Self, Hasher) -> Unit
+pub fn CLLocationManager::heading(Self) -> CLHeading?
+pub fn CLLocationManager::heading_available(Self) -> Bool
+pub fn CLLocationManager::heading_available_cls() -> Bool
+pub fn CLLocationManager::heading_body(Self) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError
+pub fn CLLocationManager::heading_body_available() -> Bool
+pub fn CLLocationManager::heading_filter(Self) -> Double
+pub fn CLLocationManager::heading_orientation(Self) -> CLDeviceOrientation
+pub fn CLLocationManager::init(Self) -> Self
+pub fn CLLocationManager::initialize() -> Unit
+pub fn CLLocationManager::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CLLocationManager::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CLLocationManager::is_authorized_for_widget_updates(Self) -> Bool
+pub fn CLLocationManager::is_monitoring_available_for_class(@Objc2Runtime.Class) -> Bool
+pub fn CLLocationManager::is_ranging_available() -> Bool
+pub fn CLLocationManager::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CLLocationManager::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CLLocationManager::load() -> Unit
+pub fn CLLocationManager::location(Self) -> @Foundation.NSObject?
+pub fn CLLocationManager::location_services_enabled(Self) -> Bool
+pub fn CLLocationManager::location_services_enabled_cls() -> Bool
+pub fn CLLocationManager::maximum_region_monitoring_distance(Self) -> Double
+pub fn CLLocationManager::monitored_regions(Self) -> @Foundation.NSSetOf[CLRegion]
+pub fn CLLocationManager::new() -> Self
+pub fn CLLocationManager::not_equal(Self, Self) -> Bool
+pub fn CLLocationManager::output(Self, &Logger) -> Unit
+pub fn CLLocationManager::pauses_location_updates_automatically(Self) -> Bool
+pub fn CLLocationManager::purpose(Self) -> String?
+pub fn CLLocationManager::ranged_beacon_constraints(Self) -> @Foundation.NSSetOf[CLBeaconIdentityConstraint]
+pub fn CLLocationManager::ranged_regions(Self) -> @Foundation.NSSetOf[CLRegion]
+pub fn CLLocationManager::region_monitoring_available() -> Bool
+pub fn CLLocationManager::region_monitoring_enabled() -> Bool
+pub fn CLLocationManager::request_always_authorization(Self) -> Unit
+pub fn[S : @Foundation.ToNSString] CLLocationManager::request_historical_locations_with_purpose_key(Self, S, sample_count~ : Int64, completion_handler~ : (@Foundation.NSArray, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn[S : @Foundation.ToNSString] CLLocationManager::request_historical_locations_with_purpose_key_async(Self, S, sample_count~ : Int64) -> @Foundation.NSArray? raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] CLLocationManager::request_historical_locations_with_purpose_key_raw(Self, S, sample_count~ : Int64, completion_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn CLLocationManager::request_location(Self) -> Unit
+pub fn CLLocationManager::request_state_for_region(Self, CLRegion) -> Unit
+pub fn[S : @Foundation.ToNSString] CLLocationManager::request_temporary_full_accuracy_authorization_with_purpose_key(Self, S) -> Unit
+pub async fn[S : @Foundation.ToNSString] CLLocationManager::request_temporary_full_accuracy_authorization_with_purpose_key_async(Self, S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] CLLocationManager::request_temporary_full_accuracy_authorization_with_purpose_key_completion(Self, S, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub fn[S : @Foundation.ToNSString] CLLocationManager::request_temporary_full_accuracy_authorization_with_purpose_key_completion_raw(Self, S, @Objc2Runtime.Block) -> Unit
+pub fn CLLocationManager::request_when_in_use_authorization(Self) -> Unit
+pub fn CLLocationManager::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CLLocationManager::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn CLLocationManager::set_activity_type(Self, CLActivityType) -> Unit
+pub fn CLLocationManager::set_allows_background_location_updates(Self, Bool) -> Unit
+pub fn CLLocationManager::set_delegate(Self, CLLocationManagerDelegate?) -> Unit
+pub fn CLLocationManager::set_desired_accuracy(Self, Double) -> Unit
+pub fn CLLocationManager::set_distance_filter(Self, Double) -> Unit
+pub fn CLLocationManager::set_heading_body(Self, @Foundation.NSObject?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CLLocationManager::set_heading_body_available() -> Bool
+pub fn CLLocationManager::set_heading_filter(Self, Double) -> Unit
+pub fn CLLocationManager::set_heading_orientation(Self, CLDeviceOrientation) -> Unit
+pub fn[S : @Foundation.ToNSString] CLLocationManager::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CLLocationManager::set_pauses_location_updates_automatically(Self, Bool) -> Unit
+pub fn CLLocationManager::set_purpose(Self, @Foundation.NSString?) -> Unit
+pub fn CLLocationManager::set_shows_background_location_indicator(Self, Bool) -> Unit
+pub fn CLLocationManager::set_version(Int64) -> Unit
+pub fn CLLocationManager::shows_background_location_indicator(Self) -> Bool
+pub fn CLLocationManager::significant_location_change_monitoring_available() -> Bool
+pub fn CLLocationManager::start_monitoring_for_region(Self, CLRegion) -> Unit
+pub fn CLLocationManager::start_monitoring_for_region_desired_accuracy(Self, CLRegion, Double) -> Unit
+pub fn CLLocationManager::start_monitoring_location_pushes(Self, (@Foundation.NSData?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn CLLocationManager::start_monitoring_location_pushes_async(Self) -> @Foundation.NSData? raise @Objc2Runtime.CocoaError
+pub fn CLLocationManager::start_monitoring_location_pushes_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn CLLocationManager::start_monitoring_significant_location_changes(Self) -> Unit
+pub fn CLLocationManager::start_monitoring_visits(Self) -> Unit
+pub fn CLLocationManager::start_ranging_beacons_in_region(Self, CLBeaconRegion) -> Unit
+pub fn CLLocationManager::start_ranging_beacons_satisfying_constraint(Self, CLBeaconIdentityConstraint) -> Unit
+pub fn CLLocationManager::start_updating_heading(Self) -> Unit
+pub fn CLLocationManager::start_updating_location(Self) -> Unit
+pub fn CLLocationManager::static_class() -> @Objc2Runtime.Class?
+pub fn CLLocationManager::stop_monitoring_for_region(Self, CLRegion) -> Unit
+pub fn CLLocationManager::stop_monitoring_location_pushes(Self) -> Unit
+pub fn CLLocationManager::stop_monitoring_significant_location_changes(Self) -> Unit
+pub fn CLLocationManager::stop_monitoring_visits(Self) -> Unit
+pub fn CLLocationManager::stop_ranging_beacons_in_region(Self, CLBeaconRegion) -> Unit
+pub fn CLLocationManager::stop_ranging_beacons_satisfying_constraint(Self, CLBeaconIdentityConstraint) -> Unit
+pub fn CLLocationManager::stop_updating_heading(Self) -> Unit
+pub fn CLLocationManager::stop_updating_location(Self) -> Unit
+pub fn CLLocationManager::superclass() -> @Objc2Runtime.Class
+pub fn CLLocationManager::tap(Self, (Self) -> Unit) -> Self
+pub fn CLLocationManager::to_string(Self) -> String
+pub fn CLLocationManager::use_stored_accessor() -> Bool
+pub fn CLLocationManager::version() -> Int64
+pub impl Eq for CLLocationManager
+pub impl Hash for CLLocationManager
+pub impl Show for CLLocationManager
+pub impl IsCLLocationManager for CLLocationManager
+pub impl @Foundation.IsNSObject for CLLocationManager
+pub impl @Objc2Runtime.ObjCObject for CLLocationManager
+
+pub struct CLLocationManagerDelegate(@Objc2Runtime.Object)
+pub fn CLLocationManagerDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CLLocationManagerDelegate::as_cllocationmanagerdelegate(Self) -> Self
+pub fn CLLocationManagerDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] CLLocationManagerDelegate::cast(S) -> Self?
+pub fn CLLocationManagerDelegate::equal(Self, Self) -> Bool
+pub fn CLLocationManagerDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn CLLocationManagerDelegate::hash(Self) -> Int32
+pub fn CLLocationManagerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn CLLocationManagerDelegate::location_manager_did_change_authorization(Self, CLLocationManager) -> Unit
+pub fn CLLocationManagerDelegate::location_manager_did_change_authorization_status(Self, CLLocationManager, CLAuthorizationStatus) -> Unit
+pub fn CLLocationManagerDelegate::location_manager_did_determine_state(Self, CLLocationManager, CLRegionState, for_region~ : CLRegion) -> Unit
+pub fn CLLocationManagerDelegate::location_manager_did_enter_region(Self, CLLocationManager, CLRegion) -> Unit
+pub fn CLLocationManagerDelegate::location_manager_did_exit_region(Self, CLLocationManager, CLRegion) -> Unit
+pub fn CLLocationManagerDelegate::location_manager_did_fail_ranging_beacons_for_constraint(Self, CLLocationManager, CLBeaconIdentityConstraint, error~ : @Foundation.NSError) -> Unit
+pub fn CLLocationManagerDelegate::location_manager_did_fail_with_error(Self, CLLocationManager, @Foundation.NSError) -> Unit
+pub fn CLLocationManagerDelegate::location_manager_did_finish_deferred_updates_with_error(Self, CLLocationManager, error? : @Foundation.NSError) -> Unit
+pub fn CLLocationManagerDelegate::location_manager_did_pause_location_updates(Self, CLLocationManager) -> Unit
+pub fn CLLocationManagerDelegate::location_manager_did_range_beacons_in_region(Self, CLLocationManager, @Foundation.NSArrayOf[CLBeacon], CLBeaconRegion) -> Unit
+pub fn CLLocationManagerDelegate::location_manager_did_range_beacons_satisfying_constraint(Self, CLLocationManager, @Foundation.NSArrayOf[CLBeacon], CLBeaconIdentityConstraint) -> Unit
+pub fn CLLocationManagerDelegate::location_manager_did_resume_location_updates(Self, CLLocationManager) -> Unit
+pub fn CLLocationManagerDelegate::location_manager_did_start_monitoring_for_region(Self, CLLocationManager, CLRegion) -> Unit
+pub fn CLLocationManagerDelegate::location_manager_did_update_heading(Self, CLLocationManager, CLHeading) -> Unit
+pub fn CLLocationManagerDelegate::location_manager_did_update_locations(Self, CLLocationManager, @Foundation.NSArray) -> Unit
+pub fn CLLocationManagerDelegate::location_manager_did_update_to_location(Self, CLLocationManager, @Foundation.NSObject, from_location~ : @Foundation.NSObject) -> Unit
+pub fn CLLocationManagerDelegate::location_manager_did_visit(Self, CLLocationManager, CLVisit) -> Unit
+pub fn CLLocationManagerDelegate::location_manager_monitoring_did_fail_for_region(Self, CLLocationManager, CLRegion?, with_error~ : @Foundation.NSError) -> Unit
+pub fn CLLocationManagerDelegate::location_manager_ranging_beacons_did_fail_for_region(Self, CLLocationManager, CLBeaconRegion, with_error~ : @Foundation.NSError) -> Unit
+pub fn CLLocationManagerDelegate::location_manager_should_display_heading_calibration(Self, CLLocationManager) -> Bool
+pub fn CLLocationManagerDelegate::not_equal(Self, Self) -> Bool
+pub fn CLLocationManagerDelegate::on_did_change_authorization_status(@Objc2Runtime.ClassDecl, (Self, CLLocationManager, CLAuthorizationStatus) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CLLocationManagerDelegate::on_did_determine_state(@Objc2Runtime.ClassDecl, (Self, CLLocationManager, CLRegionState, CLRegion) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CLLocationManagerDelegate::on_did_enter_region(@Objc2Runtime.ClassDecl, (Self, CLLocationManager, CLRegion) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CLLocationManagerDelegate::on_did_exit_region(@Objc2Runtime.ClassDecl, (Self, CLLocationManager, CLRegion) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CLLocationManagerDelegate::on_did_fail_ranging_beacons_for_constraint(@Objc2Runtime.ClassDecl, (Self, CLLocationManager, CLBeaconIdentityConstraint, @Foundation.NSError) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CLLocationManagerDelegate::on_did_fail_with_error(@Objc2Runtime.ClassDecl, (Self, CLLocationManager, @Foundation.NSError) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CLLocationManagerDelegate::on_did_finish_deferred_updates_with_error(@Objc2Runtime.ClassDecl, (Self, CLLocationManager, @Foundation.NSError?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CLLocationManagerDelegate::on_did_range_beacons_in_region(@Objc2Runtime.ClassDecl, (Self, CLLocationManager, @Foundation.NSArray, CLBeaconRegion) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CLLocationManagerDelegate::on_did_range_beacons_satisfying_constraint(@Objc2Runtime.ClassDecl, (Self, CLLocationManager, @Foundation.NSArray, CLBeaconIdentityConstraint) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CLLocationManagerDelegate::on_did_start_monitoring_for_region(@Objc2Runtime.ClassDecl, (Self, CLLocationManager, CLRegion) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CLLocationManagerDelegate::on_did_update_heading(@Objc2Runtime.ClassDecl, (Self, CLLocationManager, CLHeading) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CLLocationManagerDelegate::on_did_update_locations(@Objc2Runtime.ClassDecl, (Self, CLLocationManager, @Foundation.NSArray) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CLLocationManagerDelegate::on_did_update_to_location(@Objc2Runtime.ClassDecl, (Self, CLLocationManager, @Foundation.NSObject, @Foundation.NSObject) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CLLocationManagerDelegate::on_did_visit(@Objc2Runtime.ClassDecl, (Self, CLLocationManager, CLVisit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CLLocationManagerDelegate::on_location_manager_did_change_authorization(@Objc2Runtime.ClassDecl, (Self, CLLocationManager) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CLLocationManagerDelegate::on_location_manager_did_pause_location_updates(@Objc2Runtime.ClassDecl, (Self, CLLocationManager) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CLLocationManagerDelegate::on_location_manager_did_resume_location_updates(@Objc2Runtime.ClassDecl, (Self, CLLocationManager) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CLLocationManagerDelegate::on_location_manager_should_display_heading_calibration(@Objc2Runtime.ClassDecl, (Self, CLLocationManager) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn CLLocationManagerDelegate::on_monitoring_did_fail_for_region(@Objc2Runtime.ClassDecl, (Self, CLLocationManager, CLRegion?, @Foundation.NSError) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CLLocationManagerDelegate::on_ranging_beacons_did_fail_for_region(@Objc2Runtime.ClassDecl, (Self, CLLocationManager, CLBeaconRegion, @Foundation.NSError) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CLLocationManagerDelegate::output(Self, &Logger) -> Unit
+pub fn CLLocationManagerDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn CLLocationManagerDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn CLLocationManagerDelegate::to_string(Self) -> String
+pub impl Eq for CLLocationManagerDelegate
+pub impl Hash for CLLocationManagerDelegate
+pub impl Show for CLLocationManagerDelegate
+pub impl IsCLLocationManagerDelegate for CLLocationManagerDelegate
+pub impl @Objc2Runtime.ObjCObject for CLLocationManagerDelegate
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CLLocationPushServiceError(Int64)
+pub fn CLLocationPushServiceError::compare(Self, Self) -> Int32
+pub fn CLLocationPushServiceError::equal(Self, Self) -> Bool
+pub fn CLLocationPushServiceError::from_raw(Int64) -> Self
+pub fn CLLocationPushServiceError::hash(Self) -> Int32
+pub fn CLLocationPushServiceError::hash_combine(Self, Hasher) -> Unit
+pub fn CLLocationPushServiceError::missing_entitlement() -> Self
+pub fn CLLocationPushServiceError::missing_push_extension() -> Self
+pub fn CLLocationPushServiceError::missing_push_server_environment() -> Self
+pub fn CLLocationPushServiceError::not_equal(Self, Self) -> Bool
+pub fn CLLocationPushServiceError::op_ge(Self, Self) -> Bool
+pub fn CLLocationPushServiceError::op_gt(Self, Self) -> Bool
+pub fn CLLocationPushServiceError::op_le(Self, Self) -> Bool
+pub fn CLLocationPushServiceError::op_lt(Self, Self) -> Bool
+pub fn CLLocationPushServiceError::output(Self, &Logger) -> Unit
+pub fn CLLocationPushServiceError::to_raw(Self) -> Int64
+pub fn CLLocationPushServiceError::to_repr(Self) -> @debug.Repr
+pub fn CLLocationPushServiceError::to_string(Self) -> String
+pub fn CLLocationPushServiceError::unknown() -> Self
+pub fn CLLocationPushServiceError::unsupported_platform() -> Self
+pub impl Show for CLLocationPushServiceError
+pub impl @Objc2Runtime.CEnum for CLLocationPushServiceError
+
+pub struct CLLocationPushServiceExtension(@Objc2Runtime.Object)
+pub fn CLLocationPushServiceExtension::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CLLocationPushServiceExtension::as_cllocationpushserviceextension(Self) -> Self
+pub fn CLLocationPushServiceExtension::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] CLLocationPushServiceExtension::cast(S) -> Self?
+pub fn CLLocationPushServiceExtension::did_receive_location_push_payload(Self, @Foundation.NSDictionary, () -> Unit) -> Unit
+pub async fn CLLocationPushServiceExtension::did_receive_location_push_payload_async(Self, @Foundation.NSDictionary) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CLLocationPushServiceExtension::did_receive_location_push_payload_raw(Self, @Foundation.NSDictionary, @Objc2Runtime.Block) -> Unit
+pub fn CLLocationPushServiceExtension::equal(Self, Self) -> Bool
+pub fn CLLocationPushServiceExtension::from_object(@Objc2Runtime.Object) -> Self
+pub fn CLLocationPushServiceExtension::hash(Self) -> Int32
+pub fn CLLocationPushServiceExtension::hash_combine(Self, Hasher) -> Unit
+pub fn CLLocationPushServiceExtension::not_equal(Self, Self) -> Bool
+pub fn CLLocationPushServiceExtension::on_did_receive_location_push_payload(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSDictionary, () -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CLLocationPushServiceExtension::on_service_extension_will_terminate(@Objc2Runtime.ClassDecl, (Self) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CLLocationPushServiceExtension::output(Self, &Logger) -> Unit
+pub fn CLLocationPushServiceExtension::service_extension_will_terminate(Self) -> Unit
+pub fn CLLocationPushServiceExtension::static_class() -> @Objc2Runtime.Class?
+pub fn CLLocationPushServiceExtension::tap(Self, (Self) -> Unit) -> Self
+pub fn CLLocationPushServiceExtension::to_string(Self) -> String
+pub impl Eq for CLLocationPushServiceExtension
+pub impl Hash for CLLocationPushServiceExtension
+pub impl Show for CLLocationPushServiceExtension
+pub impl IsCLLocationPushServiceExtension for CLLocationPushServiceExtension
+pub impl @Objc2Runtime.ObjCObject for CLLocationPushServiceExtension
+
+pub struct CLLocationSourceInformation(@Objc2Runtime.Object)
+pub fn CLLocationSourceInformation::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CLLocationSourceInformation::alloc() -> Self?
+pub fn CLLocationSourceInformation::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CLLocationSourceInformation::as_object(Self) -> @Objc2Runtime.Object
+pub fn CLLocationSourceInformation::equal(Self, Self) -> Bool
+pub fn CLLocationSourceInformation::from_object(@Objc2Runtime.Object) -> Self
+pub fn CLLocationSourceInformation::from_states(Bool, Bool) -> Self?
+pub fn CLLocationSourceInformation::hash(Self) -> Int32
+pub fn CLLocationSourceInformation::hash_combine(Self, Hasher) -> Unit
+pub fn CLLocationSourceInformation::init(Self) -> Self?
+pub fn CLLocationSourceInformation::init_with_software_simulation_state_and_external_accessory_state(Self, Bool, Bool) -> Self?
+pub fn CLLocationSourceInformation::is_produced_by_accessory(Self) -> Bool
+pub fn CLLocationSourceInformation::is_simulated_by_software(Self) -> Bool
+pub fn CLLocationSourceInformation::new() -> Self?
+pub fn CLLocationSourceInformation::not_equal(Self, Self) -> Bool
+pub fn CLLocationSourceInformation::output(Self, &Logger) -> Unit
+pub fn CLLocationSourceInformation::static_class() -> @Objc2Runtime.Class?
+pub fn CLLocationSourceInformation::tap(Self, (Self) -> Unit) -> Self
+pub fn CLLocationSourceInformation::to_string(Self) -> String
+pub impl Eq for CLLocationSourceInformation
+pub impl Hash for CLLocationSourceInformation
+pub impl Show for CLLocationSourceInformation
+pub impl @Objc2Runtime.ObjCObject for CLLocationSourceInformation
+
+pub struct CLLocationUpdater(@Objc2Runtime.Object)
+pub fn CLLocationUpdater::access_instance_variables_directly() -> Bool
+pub fn CLLocationUpdater::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CLLocationUpdater::alloc() -> Self
+pub fn CLLocationUpdater::as_cllocationupdater(Self) -> Self
+pub fn CLLocationUpdater::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CLLocationUpdater::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CLLocationUpdater::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CLLocationUpdater::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CLLocationUpdater::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CLLocationUpdater::cast(S) -> Self?
+pub fn CLLocationUpdater::class() -> @Objc2Runtime.Class
+pub fn CLLocationUpdater::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CLLocationUpdater::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CLLocationUpdater::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CLLocationUpdater::debug_description() -> String?
+pub fn CLLocationUpdater::description() -> String?
+pub fn CLLocationUpdater::equal(Self, Self) -> Bool
+pub fn CLLocationUpdater::from_object(@Objc2Runtime.Object) -> Self
+pub fn CLLocationUpdater::hash() -> UInt64
+pub fn CLLocationUpdater::hash_combine(Self, Hasher) -> Unit
+pub fn CLLocationUpdater::initialize() -> Unit
+pub fn CLLocationUpdater::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CLLocationUpdater::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CLLocationUpdater::invalidate(Self) -> Unit
+pub fn CLLocationUpdater::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CLLocationUpdater::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CLLocationUpdater::live_updater_with_configuration(CLLiveUpdateConfiguration, queue~ : @Dispatch.DispatchQueue, handler~ : (CLUpdate?) -> Unit) -> Self?
+pub fn CLLocationUpdater::live_updater_with_configuration_raw(CLLiveUpdateConfiguration, queue~ : @Dispatch.DispatchQueue, handler~ : @Objc2Runtime.Block) -> Self?
+pub fn CLLocationUpdater::live_updater_with_queue(@Dispatch.DispatchQueue, handler~ : (CLUpdate?) -> Unit) -> Self?
+pub fn CLLocationUpdater::live_updater_with_queue_raw(@Dispatch.DispatchQueue, handler~ : @Objc2Runtime.Block) -> Self?
+pub fn CLLocationUpdater::load() -> Unit
+pub fn CLLocationUpdater::not_equal(Self, Self) -> Bool
+pub fn CLLocationUpdater::output(Self, &Logger) -> Unit
+pub fn CLLocationUpdater::pause(Self) -> Unit
+pub fn CLLocationUpdater::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CLLocationUpdater::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn CLLocationUpdater::resume_(Self) -> Unit
+pub fn[S : @Foundation.ToNSString] CLLocationUpdater::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CLLocationUpdater::set_version(Int64) -> Unit
+pub fn CLLocationUpdater::static_class() -> @Objc2Runtime.Class?
+pub fn CLLocationUpdater::superclass() -> @Objc2Runtime.Class
+pub fn CLLocationUpdater::tap(Self, (Self) -> Unit) -> Self
+pub fn CLLocationUpdater::to_string(Self) -> String
+pub fn CLLocationUpdater::use_stored_accessor() -> Bool
+pub fn CLLocationUpdater::version() -> Int64
+pub impl Eq for CLLocationUpdater
+pub impl Hash for CLLocationUpdater
+pub impl Show for CLLocationUpdater
+pub impl IsCLLocationUpdater for CLLocationUpdater
+pub impl @Foundation.IsNSObject for CLLocationUpdater
+pub impl @Objc2Runtime.ObjCObject for CLLocationUpdater
+
+pub struct CLMonitor(@Objc2Runtime.Object)
+pub fn CLMonitor::access_instance_variables_directly() -> Bool
+pub fn[S : @Foundation.ToNSString] CLMonitor::add_condition_for_monitoring(Self, CLCondition, identifier~ : S) -> Unit
+pub fn[S : @Foundation.ToNSString] CLMonitor::add_condition_for_monitoring_identifier_assumed_state(Self, CLCondition, S, CLMonitoringState) -> Unit
+pub fn CLMonitor::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CLMonitor::alloc() -> Self
+pub fn CLMonitor::as_clmonitor(Self) -> Self
+pub fn CLMonitor::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CLMonitor::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CLMonitor::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CLMonitor::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CLMonitor::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CLMonitor::cast(S) -> Self?
+pub fn CLMonitor::class() -> @Objc2Runtime.Class
+pub fn CLMonitor::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CLMonitor::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CLMonitor::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CLMonitor::debug_description() -> String?
+pub fn CLMonitor::description() -> String?
+pub fn CLMonitor::equal(Self, Self) -> Bool
+pub fn CLMonitor::from_object(@Objc2Runtime.Object) -> Self
+pub fn CLMonitor::hash() -> UInt64
+pub fn CLMonitor::hash_combine(Self, Hasher) -> Unit
+pub fn CLMonitor::initialize() -> Unit
+pub fn CLMonitor::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CLMonitor::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CLMonitor::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CLMonitor::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CLMonitor::load() -> Unit
+pub fn CLMonitor::monitored_identifiers(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn[S : @Foundation.ToNSString] CLMonitor::monitoring_record_for_identifier(Self, S) -> CLMonitoringRecord?
+pub fn CLMonitor::name(Self) -> String
+pub fn CLMonitor::not_equal(Self, Self) -> Bool
+pub fn CLMonitor::output(Self, &Logger) -> Unit
+pub fn[S : @Foundation.ToNSString] CLMonitor::remove_condition_from_monitoring_with_identifier(Self, S) -> Unit
+pub fn CLMonitor::request_monitor_with_configuration(CLMonitorConfiguration, (Self) -> Unit) -> Unit
+pub async fn CLMonitor::request_monitor_with_configuration_async(CLMonitorConfiguration) -> Self? raise @Objc2Runtime.CocoaError
+pub fn CLMonitor::request_monitor_with_configuration_raw(CLMonitorConfiguration, @Objc2Runtime.Block) -> Unit
+pub fn CLMonitor::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CLMonitor::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CLMonitor::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CLMonitor::set_version(Int64) -> Unit
+pub fn CLMonitor::static_class() -> @Objc2Runtime.Class?
+pub fn CLMonitor::superclass() -> @Objc2Runtime.Class
+pub fn CLMonitor::tap(Self, (Self) -> Unit) -> Self
+pub fn CLMonitor::to_string(Self) -> String
+pub fn CLMonitor::use_stored_accessor() -> Bool
+pub fn CLMonitor::version() -> Int64
+pub impl Eq for CLMonitor
+pub impl Hash for CLMonitor
+pub impl Show for CLMonitor
+pub impl IsCLMonitor for CLMonitor
+pub impl @Foundation.IsNSObject for CLMonitor
+pub impl @Objc2Runtime.ObjCObject for CLMonitor
+
+pub struct CLMonitorConfiguration(@Objc2Runtime.Object)
+pub fn CLMonitorConfiguration::access_instance_variables_directly() -> Bool
+pub fn CLMonitorConfiguration::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CLMonitorConfiguration::alloc() -> Self
+pub fn CLMonitorConfiguration::as_clmonitorconfiguration(Self) -> Self
+pub fn CLMonitorConfiguration::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CLMonitorConfiguration::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CLMonitorConfiguration::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CLMonitorConfiguration::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CLMonitorConfiguration::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CLMonitorConfiguration::cast(S) -> Self?
+pub fn CLMonitorConfiguration::class() -> @Objc2Runtime.Class
+pub fn CLMonitorConfiguration::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CLMonitorConfiguration::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn[S : @Foundation.ToNSString] CLMonitorConfiguration::config_with_monitor_name(S, queue~ : @Dispatch.DispatchQueue, event_handler~ : (CLMonitor, CLMonitoringEvent) -> Unit) -> Self
+pub fn[S : @Foundation.ToNSString] CLMonitorConfiguration::config_with_monitor_name_raw(S, queue~ : @Dispatch.DispatchQueue, event_handler~ : @Objc2Runtime.Block) -> Self
+pub fn CLMonitorConfiguration::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CLMonitorConfiguration::debug_description() -> String?
+pub fn CLMonitorConfiguration::description() -> String?
+pub fn CLMonitorConfiguration::equal(Self, Self) -> Bool
+pub fn CLMonitorConfiguration::event_handler(Self) -> @Objc2Runtime.Block?
+pub fn CLMonitorConfiguration::from_object(@Objc2Runtime.Object) -> Self
+pub fn CLMonitorConfiguration::hash() -> UInt64
+pub fn CLMonitorConfiguration::hash_combine(Self, Hasher) -> Unit
+pub fn CLMonitorConfiguration::init(Self) -> Self
+pub fn CLMonitorConfiguration::initialize() -> Unit
+pub fn CLMonitorConfiguration::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CLMonitorConfiguration::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CLMonitorConfiguration::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CLMonitorConfiguration::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CLMonitorConfiguration::load() -> Unit
+pub fn CLMonitorConfiguration::name(Self) -> String
+pub fn CLMonitorConfiguration::new() -> Self
+pub fn CLMonitorConfiguration::not_equal(Self, Self) -> Bool
+pub fn CLMonitorConfiguration::output(Self, &Logger) -> Unit
+pub fn CLMonitorConfiguration::queue(Self) -> @Dispatch.DispatchQueue
+pub fn CLMonitorConfiguration::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CLMonitorConfiguration::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CLMonitorConfiguration::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CLMonitorConfiguration::set_version(Int64) -> Unit
+pub fn CLMonitorConfiguration::static_class() -> @Objc2Runtime.Class?
+pub fn CLMonitorConfiguration::superclass() -> @Objc2Runtime.Class
+pub fn CLMonitorConfiguration::tap(Self, (Self) -> Unit) -> Self
+pub fn CLMonitorConfiguration::to_string(Self) -> String
+pub fn CLMonitorConfiguration::use_stored_accessor() -> Bool
+pub fn CLMonitorConfiguration::version() -> Int64
+pub impl Eq for CLMonitorConfiguration
+pub impl Hash for CLMonitorConfiguration
+pub impl Show for CLMonitorConfiguration
+pub impl IsCLMonitorConfiguration for CLMonitorConfiguration
+pub impl @Foundation.IsNSObject for CLMonitorConfiguration
+pub impl @Objc2Runtime.ObjCObject for CLMonitorConfiguration
+
+pub struct CLMonitoringEvent(@Objc2Runtime.Object)
+pub fn CLMonitoringEvent::access_instance_variables_directly() -> Bool
+pub fn CLMonitoringEvent::accuracy_limited(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CLMonitoringEvent::accuracy_limited_available() -> Bool
+pub fn CLMonitoringEvent::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CLMonitoringEvent::alloc() -> Self
+pub fn CLMonitoringEvent::as_clmonitoringevent(Self) -> Self
+pub fn CLMonitoringEvent::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CLMonitoringEvent::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CLMonitoringEvent::as_object(Self) -> @Objc2Runtime.Object
+pub fn CLMonitoringEvent::authorization_denied(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CLMonitoringEvent::authorization_denied_available() -> Bool
+pub fn CLMonitoringEvent::authorization_denied_globally(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CLMonitoringEvent::authorization_denied_globally_available() -> Bool
+pub fn CLMonitoringEvent::authorization_request_in_progress(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CLMonitoringEvent::authorization_request_in_progress_available() -> Bool
+pub fn CLMonitoringEvent::authorization_restricted(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CLMonitoringEvent::authorization_restricted_available() -> Bool
+pub fn[S : @Foundation.ToNSString] CLMonitoringEvent::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CLMonitoringEvent::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CLMonitoringEvent::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CLMonitoringEvent::cast(S) -> Self?
+pub fn CLMonitoringEvent::class() -> @Objc2Runtime.Class
+pub fn CLMonitoringEvent::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CLMonitoringEvent::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CLMonitoringEvent::condition_limit_exceeded(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CLMonitoringEvent::condition_limit_exceeded_available() -> Bool
+pub fn CLMonitoringEvent::condition_unsupported(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CLMonitoringEvent::condition_unsupported_available() -> Bool
+pub fn CLMonitoringEvent::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CLMonitoringEvent::date(Self) -> @Foundation.NSDate
+pub fn CLMonitoringEvent::debug_description() -> String?
+pub fn CLMonitoringEvent::description() -> String?
+pub fn CLMonitoringEvent::equal(Self, Self) -> Bool
+pub fn CLMonitoringEvent::from_object(@Objc2Runtime.Object) -> Self
+pub fn CLMonitoringEvent::hash() -> UInt64
+pub fn CLMonitoringEvent::hash_combine(Self, Hasher) -> Unit
+pub fn CLMonitoringEvent::identifier(Self) -> String
+pub fn CLMonitoringEvent::initialize() -> Unit
+pub fn CLMonitoringEvent::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CLMonitoringEvent::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CLMonitoringEvent::insufficiently_in_use(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CLMonitoringEvent::insufficiently_in_use_available() -> Bool
+pub fn CLMonitoringEvent::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CLMonitoringEvent::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CLMonitoringEvent::load() -> Unit
+pub fn CLMonitoringEvent::not_equal(Self, Self) -> Bool
+pub fn CLMonitoringEvent::output(Self, &Logger) -> Unit
+pub fn CLMonitoringEvent::persistence_unavailable(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CLMonitoringEvent::persistence_unavailable_available() -> Bool
+pub fn CLMonitoringEvent::refinement(Self) -> CLCondition?
+pub fn CLMonitoringEvent::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CLMonitoringEvent::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn CLMonitoringEvent::service_session_required(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CLMonitoringEvent::service_session_required_available() -> Bool
+pub fn[S : @Foundation.ToNSString] CLMonitoringEvent::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CLMonitoringEvent::set_version(Int64) -> Unit
+pub fn CLMonitoringEvent::state(Self) -> CLMonitoringState
+pub fn CLMonitoringEvent::static_class() -> @Objc2Runtime.Class?
+pub fn CLMonitoringEvent::superclass() -> @Objc2Runtime.Class
+pub fn CLMonitoringEvent::supports_secure_coding() -> Bool
+pub fn CLMonitoringEvent::tap(Self, (Self) -> Unit) -> Self
+pub fn CLMonitoringEvent::to_string(Self) -> String
+pub fn CLMonitoringEvent::use_stored_accessor() -> Bool
+pub fn CLMonitoringEvent::version() -> Int64
+pub impl Eq for CLMonitoringEvent
+pub impl Hash for CLMonitoringEvent
+pub impl Show for CLMonitoringEvent
+pub impl IsCLMonitoringEvent for CLMonitoringEvent
+pub impl @Foundation.IsNSObject for CLMonitoringEvent
+pub impl @Objc2Runtime.ObjCObject for CLMonitoringEvent
+
+pub struct CLMonitoringRecord(@Objc2Runtime.Object)
+pub fn CLMonitoringRecord::access_instance_variables_directly() -> Bool
+pub fn CLMonitoringRecord::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CLMonitoringRecord::alloc() -> Self
+pub fn CLMonitoringRecord::as_clmonitoringrecord(Self) -> Self
+pub fn CLMonitoringRecord::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CLMonitoringRecord::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CLMonitoringRecord::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CLMonitoringRecord::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CLMonitoringRecord::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CLMonitoringRecord::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CLMonitoringRecord::cast(S) -> Self?
+pub fn CLMonitoringRecord::class() -> @Objc2Runtime.Class
+pub fn CLMonitoringRecord::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CLMonitoringRecord::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CLMonitoringRecord::condition(Self) -> CLCondition
+pub fn CLMonitoringRecord::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CLMonitoringRecord::debug_description() -> String?
+pub fn CLMonitoringRecord::description() -> String?
+pub fn CLMonitoringRecord::equal(Self, Self) -> Bool
+pub fn CLMonitoringRecord::from_object(@Objc2Runtime.Object) -> Self
+pub fn CLMonitoringRecord::hash() -> UInt64
+pub fn CLMonitoringRecord::hash_combine(Self, Hasher) -> Unit
+pub fn CLMonitoringRecord::initialize() -> Unit
+pub fn CLMonitoringRecord::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CLMonitoringRecord::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CLMonitoringRecord::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CLMonitoringRecord::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CLMonitoringRecord::last_event(Self) -> CLMonitoringEvent
+pub fn CLMonitoringRecord::load() -> Unit
+pub fn CLMonitoringRecord::not_equal(Self, Self) -> Bool
+pub fn CLMonitoringRecord::output(Self, &Logger) -> Unit
+pub fn CLMonitoringRecord::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CLMonitoringRecord::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CLMonitoringRecord::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CLMonitoringRecord::set_version(Int64) -> Unit
+pub fn CLMonitoringRecord::static_class() -> @Objc2Runtime.Class?
+pub fn CLMonitoringRecord::superclass() -> @Objc2Runtime.Class
+pub fn CLMonitoringRecord::supports_secure_coding() -> Bool
+pub fn CLMonitoringRecord::tap(Self, (Self) -> Unit) -> Self
+pub fn CLMonitoringRecord::to_string(Self) -> String
+pub fn CLMonitoringRecord::use_stored_accessor() -> Bool
+pub fn CLMonitoringRecord::version() -> Int64
+pub impl Eq for CLMonitoringRecord
+pub impl Hash for CLMonitoringRecord
+pub impl Show for CLMonitoringRecord
+pub impl IsCLMonitoringRecord for CLMonitoringRecord
+pub impl @Foundation.IsNSObject for CLMonitoringRecord
+pub impl @Objc2Runtime.ObjCObject for CLMonitoringRecord
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CLMonitoringState(UInt64)
+pub fn CLMonitoringState::compare(Self, Self) -> Int32
+pub fn CLMonitoringState::equal(Self, Self) -> Bool
+pub fn CLMonitoringState::from_raw(Int64) -> Self
+pub fn CLMonitoringState::hash(Self) -> Int32
+pub fn CLMonitoringState::hash_combine(Self, Hasher) -> Unit
+pub fn CLMonitoringState::not_equal(Self, Self) -> Bool
+pub fn CLMonitoringState::op_ge(Self, Self) -> Bool
+pub fn CLMonitoringState::op_gt(Self, Self) -> Bool
+pub fn CLMonitoringState::op_le(Self, Self) -> Bool
+pub fn CLMonitoringState::op_lt(Self, Self) -> Bool
+pub fn CLMonitoringState::output(Self, &Logger) -> Unit
+pub fn CLMonitoringState::satisfied() -> Self
+pub fn CLMonitoringState::to_raw(Self) -> Int64
+pub fn CLMonitoringState::to_repr(Self) -> @debug.Repr
+pub fn CLMonitoringState::to_string(Self) -> String
+pub fn CLMonitoringState::unknown() -> Self
+pub fn CLMonitoringState::unmonitored() -> Self
+pub fn CLMonitoringState::unsatisfied() -> Self
+pub impl Show for CLMonitoringState
+pub impl @Objc2Runtime.CEnum for CLMonitoringState
+
+pub struct CLPlacemark(@Objc2Runtime.Object)
+pub fn CLPlacemark::access_instance_variables_directly() -> Bool
+pub fn CLPlacemark::address_dictionary(Self) -> @Foundation.NSDictionary?
+pub fn CLPlacemark::administrative_area(Self) -> String?
+pub fn CLPlacemark::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CLPlacemark::alloc() -> Self
+pub fn CLPlacemark::areas_of_interest(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]?
+pub fn CLPlacemark::as_clplacemark(Self) -> Self
+pub fn CLPlacemark::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CLPlacemark::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CLPlacemark::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CLPlacemark::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CLPlacemark::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CLPlacemark::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CLPlacemark::cast(S) -> Self?
+pub fn CLPlacemark::class() -> @Objc2Runtime.Class
+pub fn CLPlacemark::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CLPlacemark::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CLPlacemark::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CLPlacemark::country(Self) -> String?
+pub fn CLPlacemark::debug_description() -> String?
+pub fn CLPlacemark::description() -> String?
+pub fn CLPlacemark::equal(Self, Self) -> Bool
+pub fn CLPlacemark::from_object(@Objc2Runtime.Object) -> Self
+pub fn CLPlacemark::hash() -> UInt64
+pub fn CLPlacemark::hash_combine(Self, Hasher) -> Unit
+pub fn CLPlacemark::init(Self) -> Self
+pub fn CLPlacemark::init_with_placemark(Self, Self) -> Self
+pub fn CLPlacemark::initialize() -> Unit
+pub fn CLPlacemark::inland_water(Self) -> String?
+pub fn CLPlacemark::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CLPlacemark::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CLPlacemark::is_ocountry_code(Self) -> String?
+pub fn CLPlacemark::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CLPlacemark::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CLPlacemark::load() -> Unit
+pub fn CLPlacemark::locality(Self) -> String?
+pub fn CLPlacemark::location(Self) -> @Foundation.NSObject?
+pub fn CLPlacemark::name(Self) -> String?
+pub fn CLPlacemark::new() -> Self
+pub fn CLPlacemark::new_with_placemark(Self) -> Self
+pub fn CLPlacemark::not_equal(Self, Self) -> Bool
+pub fn CLPlacemark::ocean(Self) -> String?
+pub fn CLPlacemark::output(Self, &Logger) -> Unit
+pub fn CLPlacemark::postal_address(Self) -> @Contacts.CNPostalAddress?
+pub fn CLPlacemark::postal_code(Self) -> String?
+pub fn CLPlacemark::region(Self) -> CLRegion?
+pub fn CLPlacemark::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CLPlacemark::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CLPlacemark::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CLPlacemark::set_version(Int64) -> Unit
+pub fn CLPlacemark::static_class() -> @Objc2Runtime.Class?
+pub fn CLPlacemark::sub_administrative_area(Self) -> String?
+pub fn CLPlacemark::sub_locality(Self) -> String?
+pub fn CLPlacemark::sub_thoroughfare(Self) -> String?
+pub fn CLPlacemark::superclass() -> @Objc2Runtime.Class
+pub fn CLPlacemark::supports_secure_coding() -> Bool
+pub fn CLPlacemark::tap(Self, (Self) -> Unit) -> Self
+pub fn CLPlacemark::thoroughfare(Self) -> String?
+pub fn CLPlacemark::time_zone(Self) -> @Foundation.NSTimeZone?
+pub fn CLPlacemark::to_string(Self) -> String
+pub fn CLPlacemark::use_stored_accessor() -> Bool
+pub fn CLPlacemark::version() -> Int64
+pub impl Eq for CLPlacemark
+pub impl Hash for CLPlacemark
+pub impl Show for CLPlacemark
+pub impl IsCLPlacemark for CLPlacemark
+pub impl @Foundation.IsNSObject for CLPlacemark
+pub impl @Objc2Runtime.ObjCObject for CLPlacemark
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CLProximity(Int64)
+pub fn CLProximity::compare(Self, Self) -> Int32
+pub fn CLProximity::equal(Self, Self) -> Bool
+pub fn CLProximity::far() -> Self
+pub fn CLProximity::from_raw(Int64) -> Self
+pub fn CLProximity::hash(Self) -> Int32
+pub fn CLProximity::hash_combine(Self, Hasher) -> Unit
+pub fn CLProximity::immediate() -> Self
+pub fn CLProximity::near() -> Self
+pub fn CLProximity::not_equal(Self, Self) -> Bool
+pub fn CLProximity::op_ge(Self, Self) -> Bool
+pub fn CLProximity::op_gt(Self, Self) -> Bool
+pub fn CLProximity::op_le(Self, Self) -> Bool
+pub fn CLProximity::op_lt(Self, Self) -> Bool
+pub fn CLProximity::output(Self, &Logger) -> Unit
+pub fn CLProximity::to_raw(Self) -> Int64
+pub fn CLProximity::to_repr(Self) -> @debug.Repr
+pub fn CLProximity::to_string(Self) -> String
+pub fn CLProximity::unknown() -> Self
+pub impl Show for CLProximity
+pub impl @Objc2Runtime.CEnum for CLProximity
+
+pub struct CLRegion(@Objc2Runtime.Object)
+pub fn CLRegion::access_instance_variables_directly() -> Bool
+pub fn CLRegion::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CLRegion::alloc() -> Self
+pub fn CLRegion::as_clregion(Self) -> Self
+pub fn CLRegion::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CLRegion::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CLRegion::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CLRegion::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CLRegion::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CLRegion::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CLRegion::cast(S) -> Self?
+pub fn CLRegion::center(Self) -> CLLocationCoordinate2D
+pub fn CLRegion::class() -> @Objc2Runtime.Class
+pub fn CLRegion::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CLRegion::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CLRegion::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CLRegion::contains_coordinate(Self, CLLocationCoordinate2D) -> Bool
+pub fn CLRegion::debug_description() -> String?
+pub fn CLRegion::description() -> String?
+pub fn CLRegion::equal(Self, Self) -> Bool
+pub fn CLRegion::from_object(@Objc2Runtime.Object) -> Self
+pub fn CLRegion::hash() -> UInt64
+pub fn CLRegion::hash_combine(Self, Hasher) -> Unit
+pub fn CLRegion::identifier(Self) -> String
+pub fn CLRegion::init(Self) -> Self
+pub fn[S : @Foundation.ToNSString] CLRegion::init_circular_region_with_center(Self, CLLocationCoordinate2D, radius~ : Double, identifier~ : S) -> Self
+pub fn CLRegion::initialize() -> Unit
+pub fn CLRegion::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CLRegion::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CLRegion::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CLRegion::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CLRegion::load() -> Unit
+pub fn CLRegion::new() -> Self
+pub fn[S : @Foundation.ToNSString] CLRegion::new_circular_region_with_center_radius_identifier(CLLocationCoordinate2D, Double, S) -> Self
+pub fn CLRegion::not_equal(Self, Self) -> Bool
+pub fn CLRegion::notify_on_entry(Self) -> Bool
+pub fn CLRegion::notify_on_exit(Self) -> Bool
+pub fn CLRegion::output(Self, &Logger) -> Unit
+pub fn CLRegion::radius(Self) -> Double
+pub fn CLRegion::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CLRegion::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CLRegion::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CLRegion::set_notify_on_entry(Self, Bool) -> Unit
+pub fn CLRegion::set_notify_on_exit(Self, Bool) -> Unit
+pub fn CLRegion::set_version(Int64) -> Unit
+pub fn CLRegion::static_class() -> @Objc2Runtime.Class?
+pub fn CLRegion::superclass() -> @Objc2Runtime.Class
+pub fn CLRegion::supports_secure_coding() -> Bool
+pub fn CLRegion::tap(Self, (Self) -> Unit) -> Self
+pub fn CLRegion::to_string(Self) -> String
+pub fn CLRegion::use_stored_accessor() -> Bool
+pub fn CLRegion::version() -> Int64
+pub impl Eq for CLRegion
+pub impl Hash for CLRegion
+pub impl Show for CLRegion
+pub impl IsCLRegion for CLRegion
+pub impl @Foundation.IsNSObject for CLRegion
+pub impl @Objc2Runtime.ObjCObject for CLRegion
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CLRegionState(Int64)
+pub fn CLRegionState::compare(Self, Self) -> Int32
+pub fn CLRegionState::equal(Self, Self) -> Bool
+pub fn CLRegionState::from_raw(Int64) -> Self
+pub fn CLRegionState::hash(Self) -> Int32
+pub fn CLRegionState::hash_combine(Self, Hasher) -> Unit
+pub fn CLRegionState::inside() -> Self
+pub fn CLRegionState::not_equal(Self, Self) -> Bool
+pub fn CLRegionState::op_ge(Self, Self) -> Bool
+pub fn CLRegionState::op_gt(Self, Self) -> Bool
+pub fn CLRegionState::op_le(Self, Self) -> Bool
+pub fn CLRegionState::op_lt(Self, Self) -> Bool
+pub fn CLRegionState::output(Self, &Logger) -> Unit
+pub fn CLRegionState::outside() -> Self
+pub fn CLRegionState::to_raw(Self) -> Int64
+pub fn CLRegionState::to_repr(Self) -> @debug.Repr
+pub fn CLRegionState::to_string(Self) -> String
+pub fn CLRegionState::unknown() -> Self
+pub impl Show for CLRegionState
+pub impl @Objc2Runtime.CEnum for CLRegionState
+
+pub struct CLServiceSession(@Objc2Runtime.Object)
+pub fn CLServiceSession::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn CLServiceSession::access_instance_variables_directly_available() -> Bool
+pub fn CLServiceSession::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CLServiceSession::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn CLServiceSession::alloc_available() -> Bool
+pub fn CLServiceSession::as_clservicesession(Self) -> Self
+pub fn CLServiceSession::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CLServiceSession::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CLServiceSession::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CLServiceSession::automatically_notifies_observers_for_key_available() -> Bool
+pub fn CLServiceSession::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CLServiceSession::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn CLServiceSession::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CLServiceSession::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] CLServiceSession::cast(S) -> Self?
+pub fn CLServiceSession::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn CLServiceSession::class_available() -> Bool
+pub fn CLServiceSession::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn CLServiceSession::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn CLServiceSession::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn CLServiceSession::class_for_keyed_unarchiver_available() -> Bool
+pub fn CLServiceSession::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CLServiceSession::conforms_to_protocol_available() -> Bool
+pub fn CLServiceSession::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn CLServiceSession::debug_description_available() -> Bool
+pub fn CLServiceSession::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn CLServiceSession::description_available() -> Bool
+pub fn CLServiceSession::equal(Self, Self) -> Bool
+pub fn CLServiceSession::from_object(@Objc2Runtime.Object) -> Self
+pub fn CLServiceSession::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn CLServiceSession::hash_available() -> Bool
+pub fn CLServiceSession::hash_combine(Self, Hasher) -> Unit
+pub fn CLServiceSession::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn CLServiceSession::initialize_available() -> Bool
+pub fn CLServiceSession::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn CLServiceSession::instance_method_signature_for_selector_available() -> Bool
+pub fn CLServiceSession::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CLServiceSession::instances_respond_to_selector_available() -> Bool
+pub fn CLServiceSession::invalidate(Self) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CLServiceSession::invalidate_available() -> Bool
+pub fn CLServiceSession::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CLServiceSession::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] CLServiceSession::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn CLServiceSession::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn CLServiceSession::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn CLServiceSession::load_available() -> Bool
+pub fn CLServiceSession::not_equal(Self, Self) -> Bool
+pub fn CLServiceSession::output(Self, &Logger) -> Unit
+pub fn CLServiceSession::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CLServiceSession::resolve_class_method_available() -> Bool
+pub fn CLServiceSession::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CLServiceSession::resolve_instance_method_available() -> Bool
+pub fn CLServiceSession::session_requiring_authorization(CLServiceSessionAuthorizationRequirement) -> Self raise @Objc2Runtime.CocoaError
+pub fn CLServiceSession::session_requiring_authorization_available() -> Bool
+pub fn[S : @Foundation.ToNSString] CLServiceSession::session_requiring_authorization_full_accuracy_purpose_key(CLServiceSessionAuthorizationRequirement, S) -> Self raise @Objc2Runtime.CocoaError
+pub fn CLServiceSession::session_requiring_authorization_full_accuracy_purpose_key_available() -> Bool
+pub fn[S : @Foundation.ToNSString] CLServiceSession::session_requiring_authorization_full_accuracy_purpose_key_queue(CLServiceSessionAuthorizationRequirement, S, @Dispatch.DispatchQueue, handler~ : (CLServiceSessionDiagnostic) -> Unit) -> Self raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] CLServiceSession::session_requiring_authorization_full_accuracy_purpose_key_queue_handler_raw(CLServiceSessionAuthorizationRequirement, S, @Dispatch.DispatchQueue, @Objc2Runtime.Block) -> Self raise @Objc2Runtime.CocoaError
+pub fn CLServiceSession::session_requiring_authorization_full_accuracy_purpose_key_queue_handler_raw_available() -> Bool
+pub fn CLServiceSession::session_requiring_authorization_queue(CLServiceSessionAuthorizationRequirement, @Dispatch.DispatchQueue, handler~ : (CLServiceSessionDiagnostic) -> Unit) -> Self raise @Objc2Runtime.CocoaError
+pub fn CLServiceSession::session_requiring_authorization_queue_handler_raw(CLServiceSessionAuthorizationRequirement, @Dispatch.DispatchQueue, @Objc2Runtime.Block) -> Self raise @Objc2Runtime.CocoaError
+pub fn CLServiceSession::session_requiring_authorization_queue_handler_raw_available() -> Bool
+pub fn[S : @Foundation.ToNSString] CLServiceSession::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CLServiceSession::set_keys_available() -> Bool
+pub fn CLServiceSession::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CLServiceSession::set_version_available() -> Bool
+pub fn CLServiceSession::static_class() -> @Objc2Runtime.Class?
+pub fn CLServiceSession::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn CLServiceSession::superclass_available() -> Bool
+pub fn CLServiceSession::tap(Self, (Self) -> Unit) -> Self
+pub fn CLServiceSession::to_string(Self) -> String
+pub fn CLServiceSession::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn CLServiceSession::use_stored_accessor_available() -> Bool
+pub fn CLServiceSession::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn CLServiceSession::version_available() -> Bool
+pub impl Eq for CLServiceSession
+pub impl Hash for CLServiceSession
+pub impl Show for CLServiceSession
+pub impl IsCLServiceSession for CLServiceSession
+pub impl @Foundation.IsNSObject for CLServiceSession
+pub impl @Objc2Runtime.ObjCObject for CLServiceSession
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CLServiceSessionAuthorizationRequirement(Int64)
+pub fn CLServiceSessionAuthorizationRequirement::always() -> Self
+pub fn CLServiceSessionAuthorizationRequirement::compare(Self, Self) -> Int32
+pub fn CLServiceSessionAuthorizationRequirement::equal(Self, Self) -> Bool
+pub fn CLServiceSessionAuthorizationRequirement::from_raw(Int64) -> Self
+pub fn CLServiceSessionAuthorizationRequirement::hash(Self) -> Int32
+pub fn CLServiceSessionAuthorizationRequirement::hash_combine(Self, Hasher) -> Unit
+pub fn CLServiceSessionAuthorizationRequirement::none() -> Self
+pub fn CLServiceSessionAuthorizationRequirement::not_equal(Self, Self) -> Bool
+pub fn CLServiceSessionAuthorizationRequirement::op_ge(Self, Self) -> Bool
+pub fn CLServiceSessionAuthorizationRequirement::op_gt(Self, Self) -> Bool
+pub fn CLServiceSessionAuthorizationRequirement::op_le(Self, Self) -> Bool
+pub fn CLServiceSessionAuthorizationRequirement::op_lt(Self, Self) -> Bool
+pub fn CLServiceSessionAuthorizationRequirement::output(Self, &Logger) -> Unit
+pub fn CLServiceSessionAuthorizationRequirement::to_raw(Self) -> Int64
+pub fn CLServiceSessionAuthorizationRequirement::to_repr(Self) -> @debug.Repr
+pub fn CLServiceSessionAuthorizationRequirement::to_string(Self) -> String
+pub fn CLServiceSessionAuthorizationRequirement::when_in_use() -> Self
+pub impl Show for CLServiceSessionAuthorizationRequirement
+pub impl @Objc2Runtime.CEnum for CLServiceSessionAuthorizationRequirement
+
+pub struct CLServiceSessionDiagnostic(@Objc2Runtime.Object)
+pub fn CLServiceSessionDiagnostic::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn CLServiceSessionDiagnostic::access_instance_variables_directly_available() -> Bool
+pub fn CLServiceSessionDiagnostic::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CLServiceSessionDiagnostic::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn CLServiceSessionDiagnostic::alloc_available() -> Bool
+pub fn CLServiceSessionDiagnostic::always_authorization_denied(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CLServiceSessionDiagnostic::always_authorization_denied_available() -> Bool
+pub fn CLServiceSessionDiagnostic::as_clservicesessiondiagnostic(Self) -> Self
+pub fn CLServiceSessionDiagnostic::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CLServiceSessionDiagnostic::as_object(Self) -> @Objc2Runtime.Object
+pub fn CLServiceSessionDiagnostic::authorization_denied(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CLServiceSessionDiagnostic::authorization_denied_available() -> Bool
+pub fn CLServiceSessionDiagnostic::authorization_denied_globally(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CLServiceSessionDiagnostic::authorization_denied_globally_available() -> Bool
+pub fn CLServiceSessionDiagnostic::authorization_request_in_progress(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CLServiceSessionDiagnostic::authorization_request_in_progress_available() -> Bool
+pub fn CLServiceSessionDiagnostic::authorization_restricted(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CLServiceSessionDiagnostic::authorization_restricted_available() -> Bool
+pub fn[S : @Foundation.ToNSString] CLServiceSessionDiagnostic::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CLServiceSessionDiagnostic::automatically_notifies_observers_for_key_available() -> Bool
+pub fn CLServiceSessionDiagnostic::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CLServiceSessionDiagnostic::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn CLServiceSessionDiagnostic::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CLServiceSessionDiagnostic::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] CLServiceSessionDiagnostic::cast(S) -> Self?
+pub fn CLServiceSessionDiagnostic::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn CLServiceSessionDiagnostic::class_available() -> Bool
+pub fn CLServiceSessionDiagnostic::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn CLServiceSessionDiagnostic::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn CLServiceSessionDiagnostic::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn CLServiceSessionDiagnostic::class_for_keyed_unarchiver_available() -> Bool
+pub fn CLServiceSessionDiagnostic::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CLServiceSessionDiagnostic::conforms_to_protocol_available() -> Bool
+pub fn CLServiceSessionDiagnostic::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn CLServiceSessionDiagnostic::debug_description_available() -> Bool
+pub fn CLServiceSessionDiagnostic::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn CLServiceSessionDiagnostic::description_available() -> Bool
+pub fn CLServiceSessionDiagnostic::equal(Self, Self) -> Bool
+pub fn CLServiceSessionDiagnostic::from_object(@Objc2Runtime.Object) -> Self
+pub fn CLServiceSessionDiagnostic::full_accuracy_denied(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CLServiceSessionDiagnostic::full_accuracy_denied_available() -> Bool
+pub fn CLServiceSessionDiagnostic::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn CLServiceSessionDiagnostic::hash_available() -> Bool
+pub fn CLServiceSessionDiagnostic::hash_combine(Self, Hasher) -> Unit
+pub fn CLServiceSessionDiagnostic::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn CLServiceSessionDiagnostic::init_available() -> Bool
+pub fn CLServiceSessionDiagnostic::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn CLServiceSessionDiagnostic::initialize_available() -> Bool
+pub fn CLServiceSessionDiagnostic::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn CLServiceSessionDiagnostic::instance_method_signature_for_selector_available() -> Bool
+pub fn CLServiceSessionDiagnostic::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CLServiceSessionDiagnostic::instances_respond_to_selector_available() -> Bool
+pub fn CLServiceSessionDiagnostic::insufficiently_in_use(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CLServiceSessionDiagnostic::insufficiently_in_use_available() -> Bool
+pub fn CLServiceSessionDiagnostic::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CLServiceSessionDiagnostic::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] CLServiceSessionDiagnostic::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn CLServiceSessionDiagnostic::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn CLServiceSessionDiagnostic::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn CLServiceSessionDiagnostic::load_available() -> Bool
+pub fn CLServiceSessionDiagnostic::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn CLServiceSessionDiagnostic::new_available() -> Bool
+pub fn CLServiceSessionDiagnostic::not_equal(Self, Self) -> Bool
+pub fn CLServiceSessionDiagnostic::output(Self, &Logger) -> Unit
+pub fn CLServiceSessionDiagnostic::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CLServiceSessionDiagnostic::resolve_class_method_available() -> Bool
+pub fn CLServiceSessionDiagnostic::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CLServiceSessionDiagnostic::resolve_instance_method_available() -> Bool
+pub fn CLServiceSessionDiagnostic::service_session_required(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CLServiceSessionDiagnostic::service_session_required_available() -> Bool
+pub fn[S : @Foundation.ToNSString] CLServiceSessionDiagnostic::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CLServiceSessionDiagnostic::set_keys_available() -> Bool
+pub fn CLServiceSessionDiagnostic::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CLServiceSessionDiagnostic::set_version_available() -> Bool
+pub fn CLServiceSessionDiagnostic::static_class() -> @Objc2Runtime.Class?
+pub fn CLServiceSessionDiagnostic::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn CLServiceSessionDiagnostic::superclass_available() -> Bool
+pub fn CLServiceSessionDiagnostic::tap(Self, (Self) -> Unit) -> Self
+pub fn CLServiceSessionDiagnostic::to_string(Self) -> String
+pub fn CLServiceSessionDiagnostic::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn CLServiceSessionDiagnostic::use_stored_accessor_available() -> Bool
+pub fn CLServiceSessionDiagnostic::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn CLServiceSessionDiagnostic::version_available() -> Bool
+pub impl Eq for CLServiceSessionDiagnostic
+pub impl Hash for CLServiceSessionDiagnostic
+pub impl Show for CLServiceSessionDiagnostic
+pub impl IsCLServiceSessionDiagnostic for CLServiceSessionDiagnostic
+pub impl @Foundation.IsNSObject for CLServiceSessionDiagnostic
+pub impl @Objc2Runtime.ObjCObject for CLServiceSessionDiagnostic
+
+pub struct CLUpdate(@Objc2Runtime.Object)
+pub fn CLUpdate::access_instance_variables_directly() -> Bool
+pub fn CLUpdate::accuracy_limited(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CLUpdate::accuracy_limited_available() -> Bool
+pub fn CLUpdate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CLUpdate::alloc() -> Self
+pub fn CLUpdate::as_clupdate(Self) -> Self
+pub fn CLUpdate::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CLUpdate::as_object(Self) -> @Objc2Runtime.Object
+pub fn CLUpdate::authorization_denied(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CLUpdate::authorization_denied_available() -> Bool
+pub fn CLUpdate::authorization_denied_globally(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CLUpdate::authorization_denied_globally_available() -> Bool
+pub fn CLUpdate::authorization_request_in_progress(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CLUpdate::authorization_request_in_progress_available() -> Bool
+pub fn CLUpdate::authorization_restricted(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CLUpdate::authorization_restricted_available() -> Bool
+pub fn[S : @Foundation.ToNSString] CLUpdate::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CLUpdate::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CLUpdate::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CLUpdate::cast(S) -> Self?
+pub fn CLUpdate::class() -> @Objc2Runtime.Class
+pub fn CLUpdate::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CLUpdate::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CLUpdate::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CLUpdate::debug_description() -> String?
+pub fn CLUpdate::description() -> String?
+pub fn CLUpdate::equal(Self, Self) -> Bool
+pub fn CLUpdate::from_object(@Objc2Runtime.Object) -> Self
+pub fn CLUpdate::hash() -> UInt64
+pub fn CLUpdate::hash_combine(Self, Hasher) -> Unit
+pub fn CLUpdate::init(Self) -> Self
+pub fn CLUpdate::initialize() -> Unit
+pub fn CLUpdate::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CLUpdate::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CLUpdate::insufficiently_in_use(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CLUpdate::insufficiently_in_use_available() -> Bool
+pub fn CLUpdate::is_stationary(Self) -> Bool
+pub fn CLUpdate::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CLUpdate::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CLUpdate::load() -> Unit
+pub fn CLUpdate::location(Self) -> @Foundation.NSObject?
+pub fn CLUpdate::location_unavailable(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CLUpdate::location_unavailable_available() -> Bool
+pub fn CLUpdate::new() -> Self
+pub fn CLUpdate::not_equal(Self, Self) -> Bool
+pub fn CLUpdate::output(Self, &Logger) -> Unit
+pub fn CLUpdate::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CLUpdate::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn CLUpdate::service_session_required(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CLUpdate::service_session_required_available() -> Bool
+pub fn[S : @Foundation.ToNSString] CLUpdate::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CLUpdate::set_version(Int64) -> Unit
+pub fn CLUpdate::static_class() -> @Objc2Runtime.Class?
+pub fn CLUpdate::stationary(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CLUpdate::stationary_available() -> Bool
+pub fn CLUpdate::superclass() -> @Objc2Runtime.Class
+pub fn CLUpdate::tap(Self, (Self) -> Unit) -> Self
+pub fn CLUpdate::to_string(Self) -> String
+pub fn CLUpdate::use_stored_accessor() -> Bool
+pub fn CLUpdate::version() -> Int64
+pub impl Eq for CLUpdate
+pub impl Hash for CLUpdate
+pub impl Show for CLUpdate
+pub impl IsCLUpdate for CLUpdate
+pub impl @Foundation.IsNSObject for CLUpdate
+pub impl @Objc2Runtime.ObjCObject for CLUpdate
+
+pub struct CLVisit(@Objc2Runtime.Object)
+pub fn CLVisit::access_instance_variables_directly() -> Bool
+pub fn CLVisit::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CLVisit::alloc() -> Self
+pub fn CLVisit::arrival_date(Self) -> @Foundation.NSDate
+pub fn CLVisit::as_clvisit(Self) -> Self
+pub fn CLVisit::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CLVisit::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CLVisit::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CLVisit::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CLVisit::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CLVisit::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CLVisit::cast(S) -> Self?
+pub fn CLVisit::class() -> @Objc2Runtime.Class
+pub fn CLVisit::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CLVisit::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CLVisit::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CLVisit::coordinate(Self) -> CLLocationCoordinate2D
+pub fn CLVisit::debug_description() -> String?
+pub fn CLVisit::departure_date(Self) -> @Foundation.NSDate
+pub fn CLVisit::description() -> String?
+pub fn CLVisit::equal(Self, Self) -> Bool
+pub fn CLVisit::from_object(@Objc2Runtime.Object) -> Self
+pub fn CLVisit::hash() -> UInt64
+pub fn CLVisit::hash_combine(Self, Hasher) -> Unit
+pub fn CLVisit::horizontal_accuracy(Self) -> Double
+pub fn CLVisit::init(Self) -> Self
+pub fn CLVisit::initialize() -> Unit
+pub fn CLVisit::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CLVisit::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CLVisit::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CLVisit::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CLVisit::load() -> Unit
+pub fn CLVisit::new() -> Self
+pub fn CLVisit::not_equal(Self, Self) -> Bool
+pub fn CLVisit::output(Self, &Logger) -> Unit
+pub fn CLVisit::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CLVisit::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CLVisit::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CLVisit::set_version(Int64) -> Unit
+pub fn CLVisit::static_class() -> @Objc2Runtime.Class?
+pub fn CLVisit::superclass() -> @Objc2Runtime.Class
+pub fn CLVisit::supports_secure_coding() -> Bool
+pub fn CLVisit::tap(Self, (Self) -> Unit) -> Self
+pub fn CLVisit::to_string(Self) -> String
+pub fn CLVisit::use_stored_accessor() -> Bool
+pub fn CLVisit::version() -> Int64
+pub impl Eq for CLVisit
+pub impl Hash for CLVisit
+pub impl Show for CLVisit
+pub impl IsCLVisit for CLVisit
+pub impl @Foundation.IsNSObject for CLVisit
+pub impl @Objc2Runtime.ObjCObject for CLVisit
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsCLBackgroundActivitySession {
+  fn as_clbackgroundactivitysession(Self) -> CLBackgroundActivitySession
+}
+
+pub(open) trait IsCLBackgroundActivitySessionDiagnostic {
+  fn as_clbackgroundactivitysessiondiagnostic(Self) -> CLBackgroundActivitySessionDiagnostic
+}
+
+pub(open) trait IsCLBeacon {
+  fn as_clbeacon(Self) -> CLBeacon
+}
+
+pub(open) trait IsCLBeaconIdentityCondition {
+  fn as_clbeaconidentitycondition(Self) -> CLBeaconIdentityCondition
+}
+
+pub(open) trait IsCLBeaconIdentityConstraint {
+  fn as_clbeaconidentityconstraint(Self) -> CLBeaconIdentityConstraint
+}
+
+pub(open) trait IsCLBeaconRegion {
+  fn as_clbeaconregion(Self) -> CLBeaconRegion
+}
+
+pub(open) trait IsCLCircularGeographicCondition {
+  fn as_clcirculargeographiccondition(Self) -> CLCircularGeographicCondition
+}
+
+pub(open) trait IsCLCircularRegion {
+  fn as_clcircularregion(Self) -> CLCircularRegion
+}
+
+pub(open) trait IsCLCondition {
+  fn as_clcondition(Self) -> CLCondition
+}
+
+pub(open) trait IsCLGeocoder {
+  fn as_clgeocoder(Self) -> CLGeocoder
+}
+
+pub(open) trait IsCLHeading {
+  fn as_clheading(Self) -> CLHeading
+}
+
+pub(open) trait IsCLLocationManager {
+  fn as_cllocationmanager(Self) -> CLLocationManager
+}
+
+pub(open) trait IsCLLocationManagerDelegate {
+  fn as_cllocationmanagerdelegate(Self) -> CLLocationManagerDelegate
+}
+
+pub(open) trait IsCLLocationPushServiceExtension {
+  fn as_cllocationpushserviceextension(Self) -> CLLocationPushServiceExtension
+}
+
+pub(open) trait IsCLLocationUpdater {
+  fn as_cllocationupdater(Self) -> CLLocationUpdater
+}
+
+pub(open) trait IsCLMonitor {
+  fn as_clmonitor(Self) -> CLMonitor
+}
+
+pub(open) trait IsCLMonitorConfiguration {
+  fn as_clmonitorconfiguration(Self) -> CLMonitorConfiguration
+}
+
+pub(open) trait IsCLMonitoringEvent {
+  fn as_clmonitoringevent(Self) -> CLMonitoringEvent
+}
+
+pub(open) trait IsCLMonitoringRecord {
+  fn as_clmonitoringrecord(Self) -> CLMonitoringRecord
+}
+
+pub(open) trait IsCLPlacemark {
+  fn as_clplacemark(Self) -> CLPlacemark
+}
+
+pub(open) trait IsCLRegion {
+  fn as_clregion(Self) -> CLRegion
+}
+
+pub(open) trait IsCLServiceSession {
+  fn as_clservicesession(Self) -> CLServiceSession
+}
+
+pub(open) trait IsCLServiceSessionDiagnostic {
+  fn as_clservicesessiondiagnostic(Self) -> CLServiceSessionDiagnostic
+}
+
+pub(open) trait IsCLUpdate {
+  fn as_clupdate(Self) -> CLUpdate
+}
+
+pub(open) trait IsCLVisit {
+  fn as_clvisit(Self) -> CLVisit
+}

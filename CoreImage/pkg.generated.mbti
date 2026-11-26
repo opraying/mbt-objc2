@@ -1,0 +1,3113 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/CoreImage"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/objc2/CoreFoundation",
+  "opraying/objc2/CoreGraphics",
+  "opraying/objc2/CoreVideo",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/IOSurface",
+  "opraying/objc2/ImageIO",
+  "opraying/objc2/Metal",
+  "opraying/objc2/Objc2Runtime",
+  "opraying/objc2/OpenGL",
+  "opraying/objc2/OpenGLES",
+}
+
+// Values
+pub const CIDataMatrixCodeECCVersion000 : Int64 = 0
+
+pub const CIDataMatrixCodeECCVersion050 : Int64 = 50
+
+pub const CIDataMatrixCodeECCVersion080 : Int64 = 80
+
+pub const CIDataMatrixCodeECCVersion100 : Int64 = 100
+
+pub const CIDataMatrixCodeECCVersion140 : Int64 = 140
+
+pub const CIDataMatrixCodeECCVersion200 : Int64 = 200
+
+pub const CIQRCodeErrorCorrectionLevelH : Int64 = 72
+
+pub const CIQRCodeErrorCorrectionLevelL : Int64 = 76
+
+pub const CIQRCodeErrorCorrectionLevelM : Int64 = 77
+
+pub const CIQRCodeErrorCorrectionLevelQ : Int64 = 81
+
+pub const CIRenderDestinationAlphaNone : UInt64 = 0
+
+pub const CIRenderDestinationAlphaPremultiplied : UInt64 = 1
+
+pub const CIRenderDestinationAlphaUnpremultiplied : UInt64 = 2
+
+pub const COREIMAGE_SUPPORTS_IOSURFACE : Int64 = 1
+
+pub const UNIFIED_CORE_IMAGE : Int64 = 1
+
+pub fn ci_detector_accuracy() -> String?
+
+pub fn ci_detector_accuracy_high() -> String?
+
+pub fn ci_detector_accuracy_low() -> String?
+
+pub fn ci_detector_aspect_ratio() -> String?
+
+pub fn ci_detector_eye_blink() -> String?
+
+pub fn ci_detector_focal_length() -> String?
+
+pub fn ci_detector_image_orientation() -> String?
+
+pub fn ci_detector_max_feature_count() -> String?
+
+pub fn ci_detector_min_feature_size() -> String?
+
+pub fn ci_detector_number_of_angles() -> String?
+
+pub fn ci_detector_return_sub_features() -> String?
+
+pub fn ci_detector_smile() -> String?
+
+pub fn ci_detector_tracking() -> String?
+
+pub fn ci_detector_type_face() -> String?
+
+pub fn ci_detector_type_qr_code() -> String?
+
+pub fn ci_detector_type_rectangle() -> String?
+
+pub fn ci_detector_type_text() -> String?
+
+pub fn ci_feature_type_face() -> String?
+
+pub fn ci_feature_type_qr_code() -> String?
+
+pub fn ci_feature_type_rectangle() -> String?
+
+pub fn ci_feature_type_text() -> String?
+
+pub fn ciraw_decoder_version6() -> String?
+
+pub fn ciraw_decoder_version6_dng() -> String?
+
+pub fn ciraw_decoder_version7() -> String?
+
+pub fn ciraw_decoder_version7_dng() -> String?
+
+pub fn ciraw_decoder_version8() -> String?
+
+pub fn ciraw_decoder_version8_dng() -> String?
+
+pub fn ciraw_decoder_version9() -> String?
+
+pub fn ciraw_decoder_version9_dng() -> String?
+
+pub fn ciraw_decoder_version_none() -> String?
+
+pub fn k_ci_active_keys() -> String?
+
+pub fn k_ci_apply_option_color_space() -> String?
+
+pub fn k_ci_apply_option_definition() -> String?
+
+pub fn k_ci_apply_option_extent() -> String?
+
+pub fn k_ci_apply_option_user_info() -> String?
+
+pub fn k_ci_attribute_class() -> String?
+
+pub fn k_ci_attribute_default() -> String?
+
+pub fn k_ci_attribute_description() -> String?
+
+pub fn k_ci_attribute_display_name() -> String?
+
+pub fn k_ci_attribute_filter_available_i_os() -> String?
+
+pub fn k_ci_attribute_filter_available_mac() -> String?
+
+pub fn k_ci_attribute_filter_categories() -> String?
+
+pub fn k_ci_attribute_filter_display_name() -> String?
+
+pub fn k_ci_attribute_filter_name() -> String?
+
+pub fn k_ci_attribute_identity() -> String?
+
+pub fn k_ci_attribute_max() -> String?
+
+pub fn k_ci_attribute_min() -> String?
+
+pub fn k_ci_attribute_name() -> String?
+
+pub fn k_ci_attribute_reference_documentation() -> String?
+
+pub fn k_ci_attribute_slider_max() -> String?
+
+pub fn k_ci_attribute_slider_min() -> String?
+
+pub fn k_ci_attribute_type() -> String?
+
+pub fn k_ci_attribute_type_angle() -> String?
+
+pub fn k_ci_attribute_type_boolean() -> String?
+
+pub fn k_ci_attribute_type_color() -> String?
+
+pub fn k_ci_attribute_type_count() -> String?
+
+pub fn k_ci_attribute_type_distance() -> String?
+
+pub fn k_ci_attribute_type_gradient() -> String?
+
+pub fn k_ci_attribute_type_image() -> String?
+
+pub fn k_ci_attribute_type_integer() -> String?
+
+pub fn k_ci_attribute_type_offset() -> String?
+
+pub fn k_ci_attribute_type_opaque_color() -> String?
+
+pub fn k_ci_attribute_type_position() -> String?
+
+pub fn k_ci_attribute_type_position3() -> String?
+
+pub fn k_ci_attribute_type_rectangle() -> String?
+
+pub fn k_ci_attribute_type_scalar() -> String?
+
+pub fn k_ci_attribute_type_time() -> String?
+
+pub fn k_ci_attribute_type_transform() -> String?
+
+pub fn k_ci_category_blur() -> String?
+
+pub fn k_ci_category_built_in() -> String?
+
+pub fn k_ci_category_color_adjustment() -> String?
+
+pub fn k_ci_category_color_effect() -> String?
+
+pub fn k_ci_category_composite_operation() -> String?
+
+pub fn k_ci_category_distortion_effect() -> String?
+
+pub fn k_ci_category_filter_generator() -> String?
+
+pub fn k_ci_category_generator() -> String?
+
+pub fn k_ci_category_geometry_adjustment() -> String?
+
+pub fn k_ci_category_gradient() -> String?
+
+pub fn k_ci_category_halftone_effect() -> String?
+
+pub fn k_ci_category_high_dynamic_range() -> String?
+
+pub fn k_ci_category_interlaced() -> String?
+
+pub fn k_ci_category_non_square_pixels() -> String?
+
+pub fn k_ci_category_reduction() -> String?
+
+pub fn k_ci_category_sharpen() -> String?
+
+pub fn k_ci_category_still_image() -> String?
+
+pub fn k_ci_category_stylize() -> String?
+
+pub fn k_ci_category_tile_effect() -> String?
+
+pub fn k_ci_category_transition() -> String?
+
+pub fn k_ci_category_video() -> String?
+
+pub fn k_ci_context_allow_low_power() -> String?
+
+pub fn k_ci_context_cache_intermediates() -> String?
+
+pub fn k_ci_context_cv_metal_texture_cache() -> String?
+
+pub fn k_ci_context_high_quality_downsample() -> String?
+
+pub fn k_ci_context_memory_limit() -> String?
+
+pub fn k_ci_context_name() -> String?
+
+pub fn k_ci_context_output_color_space() -> String?
+
+pub fn k_ci_context_output_premultiplied() -> String?
+
+pub fn k_ci_context_priority_request_low() -> String?
+
+pub fn k_ci_context_use_software_renderer() -> String?
+
+pub fn k_ci_context_working_color_space() -> String?
+
+pub fn k_ci_context_working_format() -> String?
+
+pub fn k_ci_dynamic_range_constrained_high() -> String?
+
+pub fn k_ci_dynamic_range_high() -> String?
+
+pub fn k_ci_dynamic_range_standard() -> String?
+
+pub fn k_ci_filter_generator_exported_key() -> String?
+
+pub fn k_ci_filter_generator_exported_key_name() -> String?
+
+pub fn k_ci_filter_generator_exported_key_target_object() -> String?
+
+pub fn k_ci_format_a16() -> Int32
+
+pub fn k_ci_format_a8() -> Int32
+
+pub fn k_ci_format_abgr8() -> Int32
+
+pub fn k_ci_format_af() -> Int32
+
+pub fn k_ci_format_ah() -> Int32
+
+pub fn k_ci_format_argb8() -> Int32
+
+pub fn k_ci_format_bgra8() -> Int32
+
+pub fn k_ci_format_l16() -> Int32
+
+pub fn k_ci_format_l8() -> Int32
+
+pub fn k_ci_format_l_af() -> Int32
+
+pub fn k_ci_format_l_ah() -> Int32
+
+pub fn k_ci_format_la16() -> Int32
+
+pub fn k_ci_format_la8() -> Int32
+
+pub fn k_ci_format_lf() -> Int32
+
+pub fn k_ci_format_lh() -> Int32
+
+pub fn k_ci_format_r16() -> Int32
+
+pub fn k_ci_format_r8() -> Int32
+
+pub fn k_ci_format_r_gf() -> Int32
+
+pub fn k_ci_format_r_gh() -> Int32
+
+pub fn k_ci_format_rf() -> Int32
+
+pub fn k_ci_format_rg16() -> Int32
+
+pub fn k_ci_format_rg8() -> Int32
+
+pub fn k_ci_format_rgb10() -> Int32
+
+pub fn k_ci_format_rgb_af() -> Int32
+
+pub fn k_ci_format_rgb_ah() -> Int32
+
+pub fn k_ci_format_rgb_xf() -> Int32
+
+pub fn k_ci_format_rgb_xh() -> Int32
+
+pub fn k_ci_format_rgba16() -> Int32
+
+pub fn k_ci_format_rgba8() -> Int32
+
+pub fn k_ci_format_rgbx16() -> Int32
+
+pub fn k_ci_format_rgbx8() -> Int32
+
+pub fn k_ci_format_rh() -> Int32
+
+pub fn k_ci_image_apply_clean_aperture() -> String?
+
+pub fn k_ci_image_apply_orientation_property() -> String?
+
+pub fn k_ci_image_auto_adjust_crop() -> String?
+
+pub fn k_ci_image_auto_adjust_enhance() -> String?
+
+pub fn k_ci_image_auto_adjust_features() -> String?
+
+pub fn k_ci_image_auto_adjust_level() -> String?
+
+pub fn k_ci_image_auto_adjust_red_eye() -> String?
+
+pub fn k_ci_image_auxiliary_depth() -> String?
+
+pub fn k_ci_image_auxiliary_disparity() -> String?
+
+pub fn k_ci_image_auxiliary_hdr_gain_map() -> String?
+
+pub fn k_ci_image_auxiliary_portrait_effects_matte() -> String?
+
+pub fn k_ci_image_auxiliary_semantic_segmentation_glasses_matte() -> String?
+
+pub fn k_ci_image_auxiliary_semantic_segmentation_hair_matte() -> String?
+
+pub fn k_ci_image_auxiliary_semantic_segmentation_skin_matte() -> String?
+
+pub fn k_ci_image_auxiliary_semantic_segmentation_sky_matte() -> String?
+
+pub fn k_ci_image_auxiliary_semantic_segmentation_teeth_matte() -> String?
+
+pub fn k_ci_image_cache_immediately() -> String?
+
+pub fn k_ci_image_color_space() -> String?
+
+pub fn k_ci_image_content_average_light_level() -> String?
+
+pub fn k_ci_image_content_headroom() -> String?
+
+pub fn k_ci_image_expand_to_hdr() -> String?
+
+pub fn k_ci_image_nearest_sampling() -> String?
+
+pub fn k_ci_image_properties() -> String?
+
+pub fn k_ci_image_provider_tile_size() -> String?
+
+pub fn k_ci_image_provider_user_info() -> String?
+
+pub fn k_ci_image_representation_av_depth_data() -> String?
+
+pub fn k_ci_image_representation_av_portrait_effects_matte() -> String?
+
+pub fn k_ci_image_representation_av_semantic_segmentation_mattes() -> String?
+
+pub fn k_ci_image_representation_depth_image() -> String?
+
+pub fn k_ci_image_representation_disparity_image() -> String?
+
+pub fn k_ci_image_representation_hdr_gain_map_as_rgb() -> String?
+
+pub fn k_ci_image_representation_hdr_gain_map_image() -> String?
+
+pub fn k_ci_image_representation_hdr_image() -> String?
+
+pub fn k_ci_image_representation_portrait_effects_matte_image() -> String?
+
+pub fn k_ci_image_representation_semantic_segmentation_glasses_matte_image() -> String?
+
+pub fn k_ci_image_representation_semantic_segmentation_hair_matte_image() -> String?
+
+pub fn k_ci_image_representation_semantic_segmentation_skin_matte_image() -> String?
+
+pub fn k_ci_image_representation_semantic_segmentation_sky_matte_image() -> String?
+
+pub fn k_ci_image_representation_semantic_segmentation_teeth_matte_image() -> String?
+
+pub fn k_ci_image_subsample_factor() -> String?
+
+pub fn k_ci_image_texture_format() -> String?
+
+pub fn k_ci_image_texture_target() -> String?
+
+pub fn k_ci_image_tone_map_hd_rto_sdr() -> String?
+
+pub fn k_ci_image_type_identifier_hint() -> String?
+
+pub fn k_ci_image_use_hardware_acceleration() -> String?
+
+pub fn k_ci_input_allow_draft_mode_key() -> String?
+
+pub fn k_ci_input_amount_key() -> String?
+
+pub fn k_ci_input_angle_key() -> String?
+
+pub fn k_ci_input_aspect_ratio_key() -> String?
+
+pub fn k_ci_input_background_image_key() -> String?
+
+pub fn k_ci_input_backside_image_key() -> String?
+
+pub fn k_ci_input_baseline_exposure_key() -> String?
+
+pub fn k_ci_input_bias_key() -> String?
+
+pub fn k_ci_input_bias_vector_key() -> String?
+
+pub fn k_ci_input_boost_key() -> String?
+
+pub fn k_ci_input_boost_shadow_amount_key() -> String?
+
+pub fn k_ci_input_brightness_key() -> String?
+
+pub fn k_ci_input_center_key() -> String?
+
+pub fn k_ci_input_color0_key() -> String?
+
+pub fn k_ci_input_color1_key() -> String?
+
+pub fn k_ci_input_color_key() -> String?
+
+pub fn k_ci_input_color_noise_reduction_amount_key() -> String?
+
+pub fn k_ci_input_color_space_key() -> String?
+
+pub fn k_ci_input_contrast_key() -> String?
+
+pub fn k_ci_input_count_key() -> String?
+
+pub fn k_ci_input_decoder_version_key() -> String?
+
+pub fn k_ci_input_depth_image_key() -> String?
+
+pub fn k_ci_input_disable_gamut_map_key() -> String?
+
+pub fn k_ci_input_disparity_image_key() -> String?
+
+pub fn k_ci_input_enable_chromatic_noise_tracking_key() -> String?
+
+pub fn k_ci_input_enable_edr_mode_key() -> String?
+
+pub fn k_ci_input_enable_sharpening_key() -> String?
+
+pub fn k_ci_input_enable_vendor_lens_correction_key() -> String?
+
+pub fn k_ci_input_ev_key() -> String?
+
+pub fn k_ci_input_extent_key() -> String?
+
+pub fn k_ci_input_extrapolate_key() -> String?
+
+pub fn k_ci_input_gradient_image_key() -> String?
+
+pub fn k_ci_input_ignore_image_orientation_key() -> String?
+
+pub fn k_ci_input_image_key() -> String?
+
+pub fn k_ci_input_image_orientation_key() -> String?
+
+pub fn k_ci_input_intensity_key() -> String?
+
+pub fn k_ci_input_linear_space_filter() -> String?
+
+pub fn k_ci_input_local_tone_map_amount_key() -> String?
+
+pub fn k_ci_input_luminance_noise_reduction_amount_key() -> String?
+
+pub fn k_ci_input_mask_image_key() -> String?
+
+pub fn k_ci_input_matte_image_key() -> String?
+
+pub fn k_ci_input_moire_amount_key() -> String?
+
+pub fn k_ci_input_neutral_chromaticity_x_key() -> String?
+
+pub fn k_ci_input_neutral_chromaticity_y_key() -> String?
+
+pub fn k_ci_input_neutral_location_key() -> String?
+
+pub fn k_ci_input_neutral_temperature_key() -> String?
+
+pub fn k_ci_input_neutral_tint_key() -> String?
+
+pub fn k_ci_input_noise_reduction_amount_key() -> String?
+
+pub fn k_ci_input_noise_reduction_contrast_amount_key() -> String?
+
+pub fn k_ci_input_noise_reduction_detail_amount_key() -> String?
+
+pub fn k_ci_input_noise_reduction_sharpness_amount_key() -> String?
+
+pub fn k_ci_input_palette_image_key() -> String?
+
+pub fn k_ci_input_perceptual_key() -> String?
+
+pub fn k_ci_input_point0_key() -> String?
+
+pub fn k_ci_input_point1_key() -> String?
+
+pub fn k_ci_input_radius0_key() -> String?
+
+pub fn k_ci_input_radius1_key() -> String?
+
+pub fn k_ci_input_radius_key() -> String?
+
+pub fn k_ci_input_refraction_key() -> String?
+
+pub fn k_ci_input_saturation_key() -> String?
+
+pub fn k_ci_input_scale_factor_key() -> String?
+
+pub fn k_ci_input_scale_key() -> String?
+
+pub fn k_ci_input_shading_image_key() -> String?
+
+pub fn k_ci_input_sharpness_key() -> String?
+
+pub fn k_ci_input_target_image_key() -> String?
+
+pub fn k_ci_input_threshold_key() -> String?
+
+pub fn k_ci_input_time_key() -> String?
+
+pub fn k_ci_input_transform_key() -> String?
+
+pub fn k_ci_input_version_key() -> String?
+
+pub fn k_ci_input_weights_key() -> String?
+
+pub fn k_ci_input_width_key() -> String?
+
+pub fn k_ci_output_image_key() -> String?
+
+pub fn k_ci_output_native_size_key() -> String?
+
+pub fn k_ci_properties_key() -> String?
+
+pub fn k_ci_sampler_affine_matrix() -> String?
+
+pub fn k_ci_sampler_color_space() -> String?
+
+pub fn k_ci_sampler_filter_linear() -> String?
+
+pub fn k_ci_sampler_filter_mode() -> String?
+
+pub fn k_ci_sampler_filter_nearest() -> String?
+
+pub fn k_ci_sampler_wrap_black() -> String?
+
+pub fn k_ci_sampler_wrap_clamp() -> String?
+
+pub fn k_ci_sampler_wrap_mode() -> String?
+
+pub fn k_ci_supported_decoder_versions_key() -> String?
+
+pub fn k_ciui_parameter_set() -> String?
+
+pub fn k_ciui_set_advanced() -> String?
+
+pub fn k_ciui_set_basic() -> String?
+
+pub fn k_ciui_set_development() -> String?
+
+pub fn k_ciui_set_intermediate() -> String?
+
+pub fn ns_object_provide_image_data_bytes_per_row_origin__size__user_info(@Foundation.NSObject, Bytes, UInt64, UInt64, UInt64, UInt64, UInt64, @Foundation.NSObject?) -> Unit
+
+pub fn ns_object_provide_image_to_mtl_texture_command_buffer_originx_originy_width_height_user_info(@Foundation.NSObject, @Metal.MTLTexture, @Metal.MTLCommandBuffer, UInt64, UInt64, UInt64, UInt64, @Foundation.NSObject?) -> Unit raise @Objc2Runtime.CocoaError
+
+pub fn ns_object_provide_image_to_mtl_texture_command_buffer_originx_originy_width_height_user_info_available() -> Bool
+
+pub fn ns_user_activity_detected_barcode_descriptor(@Foundation.NSUserActivity) -> CIBarcodeDescriptor?
+
+// Errors
+
+// Types and methods
+pub struct CIAztecCodeDescriptor(@Objc2Runtime.Object)
+pub fn CIAztecCodeDescriptor::access_instance_variables_directly() -> Bool
+pub fn CIAztecCodeDescriptor::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CIAztecCodeDescriptor::alloc() -> Self
+pub fn CIAztecCodeDescriptor::as_ciazteccodedescriptor(Self) -> Self
+pub fn CIAztecCodeDescriptor::as_cibarcodedescriptor(Self) -> CIBarcodeDescriptor
+pub fn CIAztecCodeDescriptor::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CIAztecCodeDescriptor::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CIAztecCodeDescriptor::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CIAztecCodeDescriptor::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CIAztecCodeDescriptor::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CIAztecCodeDescriptor::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CIAztecCodeDescriptor::cast(S) -> Self?
+pub fn CIAztecCodeDescriptor::class() -> @Objc2Runtime.Class
+pub fn CIAztecCodeDescriptor::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CIAztecCodeDescriptor::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CIAztecCodeDescriptor::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CIAztecCodeDescriptor::data_codeword_count(Self) -> Int64
+pub fn CIAztecCodeDescriptor::debug_description() -> String?
+pub fn CIAztecCodeDescriptor::description() -> String?
+pub fn CIAztecCodeDescriptor::descriptor_with_payload(@Foundation.NSData, is_compact~ : Bool, layer_count~ : Int64, data_codeword_count~ : Int64) -> Self?
+pub fn CIAztecCodeDescriptor::equal(Self, Self) -> Bool
+pub fn CIAztecCodeDescriptor::error_corrected_payload(Self) -> @Foundation.NSData
+pub fn CIAztecCodeDescriptor::from_object(@Objc2Runtime.Object) -> Self
+pub fn CIAztecCodeDescriptor::hash() -> UInt64
+pub fn CIAztecCodeDescriptor::hash_combine(Self, Hasher) -> Unit
+pub fn CIAztecCodeDescriptor::init(Self) -> Self
+pub fn CIAztecCodeDescriptor::init_with_payload(Self, @Foundation.NSData, is_compact~ : Bool, layer_count~ : Int64, data_codeword_count~ : Int64) -> Self?
+pub fn CIAztecCodeDescriptor::initialize() -> Unit
+pub fn CIAztecCodeDescriptor::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CIAztecCodeDescriptor::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CIAztecCodeDescriptor::is_compact(Self) -> Bool
+pub fn CIAztecCodeDescriptor::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CIAztecCodeDescriptor::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CIAztecCodeDescriptor::layer_count(Self) -> Int64
+pub fn CIAztecCodeDescriptor::load() -> Unit
+pub fn CIAztecCodeDescriptor::new() -> Self
+pub fn CIAztecCodeDescriptor::new_with_payload(@Foundation.NSData, is_compact~ : Bool, layer_count~ : Int64, data_codeword_count~ : Int64) -> Self?
+pub fn CIAztecCodeDescriptor::not_equal(Self, Self) -> Bool
+pub fn CIAztecCodeDescriptor::output(Self, &Logger) -> Unit
+pub fn CIAztecCodeDescriptor::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CIAztecCodeDescriptor::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CIAztecCodeDescriptor::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CIAztecCodeDescriptor::set_version(Int64) -> Unit
+pub fn CIAztecCodeDescriptor::static_class() -> @Objc2Runtime.Class?
+pub fn CIAztecCodeDescriptor::superclass() -> @Objc2Runtime.Class
+pub fn CIAztecCodeDescriptor::supports_secure_coding() -> Bool
+pub fn CIAztecCodeDescriptor::tap(Self, (Self) -> Unit) -> Self
+pub fn CIAztecCodeDescriptor::to_string(Self) -> String
+pub fn CIAztecCodeDescriptor::use_stored_accessor() -> Bool
+pub fn CIAztecCodeDescriptor::version() -> Int64
+pub impl Eq for CIAztecCodeDescriptor
+pub impl Hash for CIAztecCodeDescriptor
+pub impl Show for CIAztecCodeDescriptor
+pub impl IsCIAztecCodeDescriptor for CIAztecCodeDescriptor
+pub impl IsCIBarcodeDescriptor for CIAztecCodeDescriptor
+pub impl @Foundation.IsNSObject for CIAztecCodeDescriptor
+pub impl @Objc2Runtime.ObjCObject for CIAztecCodeDescriptor
+
+pub struct CIBarcodeDescriptor(@Objc2Runtime.Object)
+pub fn CIBarcodeDescriptor::access_instance_variables_directly() -> Bool
+pub fn CIBarcodeDescriptor::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CIBarcodeDescriptor::alloc() -> Self
+pub fn CIBarcodeDescriptor::as_cibarcodedescriptor(Self) -> Self
+pub fn CIBarcodeDescriptor::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CIBarcodeDescriptor::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CIBarcodeDescriptor::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CIBarcodeDescriptor::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CIBarcodeDescriptor::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CIBarcodeDescriptor::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CIBarcodeDescriptor::cast(S) -> Self?
+pub fn CIBarcodeDescriptor::class() -> @Objc2Runtime.Class
+pub fn CIBarcodeDescriptor::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CIBarcodeDescriptor::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CIBarcodeDescriptor::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CIBarcodeDescriptor::debug_description() -> String?
+pub fn CIBarcodeDescriptor::description() -> String?
+pub fn CIBarcodeDescriptor::equal(Self, Self) -> Bool
+pub fn CIBarcodeDescriptor::from_object(@Objc2Runtime.Object) -> Self
+pub fn CIBarcodeDescriptor::hash() -> UInt64
+pub fn CIBarcodeDescriptor::hash_combine(Self, Hasher) -> Unit
+pub fn CIBarcodeDescriptor::init(Self) -> Self
+pub fn CIBarcodeDescriptor::initialize() -> Unit
+pub fn CIBarcodeDescriptor::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CIBarcodeDescriptor::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CIBarcodeDescriptor::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CIBarcodeDescriptor::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CIBarcodeDescriptor::load() -> Unit
+pub fn CIBarcodeDescriptor::new() -> Self
+pub fn CIBarcodeDescriptor::not_equal(Self, Self) -> Bool
+pub fn CIBarcodeDescriptor::output(Self, &Logger) -> Unit
+pub fn CIBarcodeDescriptor::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CIBarcodeDescriptor::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CIBarcodeDescriptor::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CIBarcodeDescriptor::set_version(Int64) -> Unit
+pub fn CIBarcodeDescriptor::static_class() -> @Objc2Runtime.Class?
+pub fn CIBarcodeDescriptor::superclass() -> @Objc2Runtime.Class
+pub fn CIBarcodeDescriptor::supports_secure_coding() -> Bool
+pub fn CIBarcodeDescriptor::tap(Self, (Self) -> Unit) -> Self
+pub fn CIBarcodeDescriptor::to_string(Self) -> String
+pub fn CIBarcodeDescriptor::use_stored_accessor() -> Bool
+pub fn CIBarcodeDescriptor::version() -> Int64
+pub impl Eq for CIBarcodeDescriptor
+pub impl Hash for CIBarcodeDescriptor
+pub impl Show for CIBarcodeDescriptor
+pub impl IsCIBarcodeDescriptor for CIBarcodeDescriptor
+pub impl @Foundation.IsNSObject for CIBarcodeDescriptor
+pub impl @Objc2Runtime.ObjCObject for CIBarcodeDescriptor
+
+pub struct CIBlendKernel(@Objc2Runtime.Object)
+pub fn CIBlendKernel::access_instance_variables_directly() -> Bool
+pub fn CIBlendKernel::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CIBlendKernel::alloc() -> Self
+pub fn CIBlendKernel::apply_with_foreground(Self, CIImage, background~ : CIImage) -> CIImage?
+pub fn CIBlendKernel::apply_with_foreground_background_color_space(Self, CIImage, CIImage, @CoreGraphics.CGColorSpace) -> CIImage?
+pub fn CIBlendKernel::as_ciblendkernel(Self) -> Self
+pub fn CIBlendKernel::as_cicolorkernel(Self) -> CIColorKernel
+pub fn CIBlendKernel::as_cikernel(Self) -> CIKernel
+pub fn CIBlendKernel::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CIBlendKernel::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CIBlendKernel::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CIBlendKernel::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CIBlendKernel::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CIBlendKernel::cast(S) -> Self?
+pub fn CIBlendKernel::class() -> @Objc2Runtime.Class
+pub fn CIBlendKernel::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CIBlendKernel::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CIBlendKernel::clear() -> Self
+pub fn CIBlendKernel::color() -> Self
+pub fn CIBlendKernel::color_burn() -> Self
+pub fn CIBlendKernel::color_dodge() -> Self
+pub fn CIBlendKernel::component_add() -> Self
+pub fn CIBlendKernel::component_max() -> Self
+pub fn CIBlendKernel::component_min() -> Self
+pub fn CIBlendKernel::component_multiply() -> Self
+pub fn CIBlendKernel::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CIBlendKernel::darken() -> Self
+pub fn CIBlendKernel::darker_color() -> Self
+pub fn CIBlendKernel::debug_description() -> String?
+pub fn CIBlendKernel::description() -> String?
+pub fn CIBlendKernel::destination() -> Self
+pub fn CIBlendKernel::destination_atop() -> Self
+pub fn CIBlendKernel::destination_in() -> Self
+pub fn CIBlendKernel::destination_out() -> Self
+pub fn CIBlendKernel::destination_over() -> Self
+pub fn CIBlendKernel::difference() -> Self
+pub fn CIBlendKernel::divide() -> Self
+pub fn CIBlendKernel::equal(Self, Self) -> Bool
+pub fn CIBlendKernel::exclusion() -> Self
+pub fn CIBlendKernel::exclusive_or() -> Self
+pub fn CIBlendKernel::from_object(@Objc2Runtime.Object) -> Self
+pub fn CIBlendKernel::hard_light() -> Self
+pub fn CIBlendKernel::hard_mix() -> Self
+pub fn CIBlendKernel::hash() -> UInt64
+pub fn CIBlendKernel::hash_combine(Self, Hasher) -> Unit
+pub fn CIBlendKernel::hue() -> Self
+pub fn CIBlendKernel::init(Self) -> Self
+pub fn CIBlendKernel::initialize() -> Unit
+pub fn CIBlendKernel::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CIBlendKernel::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CIBlendKernel::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn CIBlendKernel::kernel_names_from_metal_library_data(@Foundation.NSData) -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn[S : @Foundation.ToNSString] CIBlendKernel::kernel_with_function_name(S, from_metal_library_data~ : @Foundation.NSData) -> Self raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] CIBlendKernel::kernel_with_function_name_from_metal_library_data_output_pixel_format(S, @Foundation.NSData, Int32) -> Self raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] CIBlendKernel::kernel_with_string(S) -> Self?
+pub fn[S : @Foundation.ToNSString] CIBlendKernel::kernels_with_metal_string(S) -> @Foundation.NSArrayOf[CIKernel] raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] CIBlendKernel::kernels_with_string(S) -> @Foundation.NSArrayOf[CIKernel]?
+pub fn[S : @Foundation.ToNSString] CIBlendKernel::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CIBlendKernel::lighten() -> Self
+pub fn CIBlendKernel::lighter_color() -> Self
+pub fn CIBlendKernel::linear_burn() -> Self
+pub fn CIBlendKernel::linear_dodge() -> Self
+pub fn CIBlendKernel::linear_light() -> Self
+pub fn CIBlendKernel::load() -> Unit
+pub fn CIBlendKernel::luminosity() -> Self
+pub fn CIBlendKernel::multiply() -> Self
+pub fn CIBlendKernel::new() -> Self
+pub fn CIBlendKernel::not_equal(Self, Self) -> Bool
+pub fn CIBlendKernel::output(Self, &Logger) -> Unit
+pub fn CIBlendKernel::overlay() -> Self
+pub fn CIBlendKernel::pin_light() -> Self
+pub fn CIBlendKernel::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CIBlendKernel::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn CIBlendKernel::saturation() -> Self
+pub fn CIBlendKernel::screen() -> Self
+pub fn[S : @Foundation.ToNSString] CIBlendKernel::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CIBlendKernel::set_version(Int64) -> Unit
+pub fn CIBlendKernel::soft_light() -> Self
+pub fn CIBlendKernel::source() -> Self
+pub fn CIBlendKernel::source_atop() -> Self
+pub fn CIBlendKernel::source_in() -> Self
+pub fn CIBlendKernel::source_out() -> Self
+pub fn CIBlendKernel::source_over() -> Self
+pub fn CIBlendKernel::static_class() -> @Objc2Runtime.Class?
+pub fn CIBlendKernel::subtract() -> Self
+pub fn CIBlendKernel::superclass() -> @Objc2Runtime.Class
+pub fn CIBlendKernel::tap(Self, (Self) -> Unit) -> Self
+pub fn CIBlendKernel::to_string(Self) -> String
+pub fn CIBlendKernel::use_stored_accessor() -> Bool
+pub fn CIBlendKernel::version() -> Int64
+pub fn CIBlendKernel::vivid_light() -> Self
+pub impl Eq for CIBlendKernel
+pub impl Hash for CIBlendKernel
+pub impl Show for CIBlendKernel
+pub impl IsCIBlendKernel for CIBlendKernel
+pub impl IsCIColorKernel for CIBlendKernel
+pub impl IsCIKernel for CIBlendKernel
+pub impl @Foundation.IsNSObject for CIBlendKernel
+pub impl @Objc2Runtime.ObjCObject for CIBlendKernel
+
+pub struct CIColor(@Objc2Runtime.Object)
+pub fn CIColor::access_instance_variables_directly() -> Bool
+pub fn CIColor::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CIColor::alloc() -> Self
+pub fn CIColor::alpha(Self) -> Double
+pub fn CIColor::as_cicolor(Self) -> Self
+pub fn CIColor::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CIColor::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CIColor::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CIColor::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CIColor::black_color() -> Self
+pub fn CIColor::blue(Self) -> Double
+pub fn CIColor::blue_color() -> Self
+pub fn CIColor::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CIColor::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CIColor::cast(S) -> Self?
+pub fn CIColor::class() -> @Objc2Runtime.Class
+pub fn CIColor::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CIColor::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CIColor::clear_color() -> Self
+pub fn CIColor::color_space(Self) -> @CoreGraphics.CGColorSpace
+pub fn CIColor::color_with_cg_color(@CoreGraphics.CGColor) -> Self
+pub fn CIColor::color_with_red(Double, green~ : Double, blue~ : Double) -> Self
+pub fn CIColor::color_with_red_green_blue_alpha(Double, Double, Double, Double) -> Self
+pub fn CIColor::color_with_red_green_blue_alpha_color_space(Double, Double, Double, Double, @CoreGraphics.CGColorSpace) -> Self?
+pub fn CIColor::color_with_red_green_blue_color_space(Double, Double, Double, @CoreGraphics.CGColorSpace) -> Self?
+pub fn[S : @Foundation.ToNSString] CIColor::color_with_string(S) -> Self
+pub fn CIColor::components(Self) -> @Objc2Runtime.Ptr
+pub fn CIColor::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CIColor::cyan_color() -> Self
+pub fn CIColor::debug_description() -> String?
+pub fn CIColor::description() -> String?
+pub fn CIColor::equal(Self, Self) -> Bool
+pub fn CIColor::from_object(@Objc2Runtime.Object) -> Self
+pub fn CIColor::gray_color() -> Self
+pub fn CIColor::green(Self) -> Double
+pub fn CIColor::green_color() -> Self
+pub fn CIColor::hash() -> UInt64
+pub fn CIColor::hash_combine(Self, Hasher) -> Unit
+pub fn CIColor::init(Self) -> Self
+pub fn CIColor::init_with_cg_color(Self, @CoreGraphics.CGColor) -> Self
+pub fn CIColor::init_with_red(Self, Double, green~ : Double, blue~ : Double) -> Self
+pub fn CIColor::init_with_red_green_blue_alpha(Self, Double, Double, Double, Double) -> Self
+pub fn CIColor::init_with_red_green_blue_alpha_color_space(Self, Double, Double, Double, Double, @CoreGraphics.CGColorSpace) -> Self?
+pub fn CIColor::init_with_red_green_blue_color_space(Self, Double, Double, Double, @CoreGraphics.CGColorSpace) -> Self?
+pub fn CIColor::initialize() -> Unit
+pub fn CIColor::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CIColor::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CIColor::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CIColor::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CIColor::load() -> Unit
+pub fn CIColor::magenta_color() -> Self
+pub fn CIColor::new() -> Self
+pub fn CIColor::new_with_cg_color(@CoreGraphics.CGColor) -> Self
+pub fn CIColor::new_with_red(Double, green~ : Double, blue~ : Double) -> Self
+pub fn CIColor::new_with_red_green_blue_alpha(Double, Double, Double, Double) -> Self
+pub fn CIColor::new_with_red_green_blue_alpha_color_space(Double, Double, Double, Double, @CoreGraphics.CGColorSpace) -> Self?
+pub fn CIColor::new_with_red_green_blue_color_space(Double, Double, Double, @CoreGraphics.CGColorSpace) -> Self?
+pub fn CIColor::not_equal(Self, Self) -> Bool
+pub fn CIColor::number_of_components(Self) -> UInt64
+pub fn CIColor::output(Self, &Logger) -> Unit
+pub fn CIColor::red(Self) -> Double
+pub fn CIColor::red_color() -> Self
+pub fn CIColor::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CIColor::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CIColor::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CIColor::set_version(Int64) -> Unit
+pub fn CIColor::static_class() -> @Objc2Runtime.Class?
+pub fn CIColor::string_representation(Self) -> String
+pub fn CIColor::superclass() -> @Objc2Runtime.Class
+pub fn CIColor::supports_secure_coding() -> Bool
+pub fn CIColor::tap(Self, (Self) -> Unit) -> Self
+pub fn CIColor::to_string(Self) -> String
+pub fn CIColor::use_stored_accessor() -> Bool
+pub fn CIColor::version() -> Int64
+pub fn CIColor::white_color() -> Self
+pub fn CIColor::yellow_color() -> Self
+pub impl Eq for CIColor
+pub impl Hash for CIColor
+pub impl Show for CIColor
+pub impl IsCIColor for CIColor
+pub impl @Foundation.IsNSObject for CIColor
+pub impl @Objc2Runtime.ObjCObject for CIColor
+
+pub struct CIColorKernel(@Objc2Runtime.Object)
+pub fn CIColorKernel::access_instance_variables_directly() -> Bool
+pub fn CIColorKernel::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CIColorKernel::alloc() -> Self
+pub fn CIColorKernel::apply_with_extent(Self, @CoreFoundation.CGRect, arguments? : @Foundation.NSArray) -> CIImage?
+pub fn CIColorKernel::as_cicolorkernel(Self) -> Self
+pub fn CIColorKernel::as_cikernel(Self) -> CIKernel
+pub fn CIColorKernel::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CIColorKernel::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CIColorKernel::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CIColorKernel::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CIColorKernel::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CIColorKernel::cast(S) -> Self?
+pub fn CIColorKernel::class() -> @Objc2Runtime.Class
+pub fn CIColorKernel::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CIColorKernel::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CIColorKernel::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CIColorKernel::debug_description() -> String?
+pub fn CIColorKernel::description() -> String?
+pub fn CIColorKernel::equal(Self, Self) -> Bool
+pub fn CIColorKernel::from_object(@Objc2Runtime.Object) -> Self
+pub fn CIColorKernel::hash() -> UInt64
+pub fn CIColorKernel::hash_combine(Self, Hasher) -> Unit
+pub fn CIColorKernel::init(Self) -> Self
+pub fn CIColorKernel::initialize() -> Unit
+pub fn CIColorKernel::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CIColorKernel::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CIColorKernel::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn CIColorKernel::kernel_names_from_metal_library_data(@Foundation.NSData) -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn[S : @Foundation.ToNSString] CIColorKernel::kernel_with_function_name(S, from_metal_library_data~ : @Foundation.NSData) -> Self raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] CIColorKernel::kernel_with_function_name_from_metal_library_data_output_pixel_format(S, @Foundation.NSData, Int32) -> Self raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] CIColorKernel::kernel_with_string(S) -> Self?
+pub fn[S : @Foundation.ToNSString] CIColorKernel::kernels_with_metal_string(S) -> @Foundation.NSArrayOf[CIKernel] raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] CIColorKernel::kernels_with_string(S) -> @Foundation.NSArrayOf[CIKernel]?
+pub fn[S : @Foundation.ToNSString] CIColorKernel::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CIColorKernel::load() -> Unit
+pub fn CIColorKernel::new() -> Self
+pub fn CIColorKernel::not_equal(Self, Self) -> Bool
+pub fn CIColorKernel::output(Self, &Logger) -> Unit
+pub fn CIColorKernel::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CIColorKernel::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CIColorKernel::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CIColorKernel::set_version(Int64) -> Unit
+pub fn CIColorKernel::static_class() -> @Objc2Runtime.Class?
+pub fn CIColorKernel::superclass() -> @Objc2Runtime.Class
+pub fn CIColorKernel::tap(Self, (Self) -> Unit) -> Self
+pub fn CIColorKernel::to_string(Self) -> String
+pub fn CIColorKernel::use_stored_accessor() -> Bool
+pub fn CIColorKernel::version() -> Int64
+pub impl Eq for CIColorKernel
+pub impl Hash for CIColorKernel
+pub impl Show for CIColorKernel
+pub impl IsCIColorKernel for CIColorKernel
+pub impl IsCIKernel for CIColorKernel
+pub impl @Foundation.IsNSObject for CIColorKernel
+pub impl @Objc2Runtime.ObjCObject for CIColorKernel
+
+pub struct CIContext(@Objc2Runtime.Object)
+pub fn CIContext::access_instance_variables_directly() -> Bool
+pub fn CIContext::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CIContext::alloc() -> Self
+pub fn CIContext::as_cicontext(Self) -> Self
+pub fn CIContext::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CIContext::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CIContext::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CIContext::calculate_hdr_stats_for_cg_image(Self, @CoreGraphics.CGImage) -> @CoreGraphics.CGImage raise @Objc2Runtime.CocoaError
+pub fn CIContext::calculate_hdr_stats_for_cg_image_available() -> Bool
+pub fn CIContext::calculate_hdr_stats_for_cv_pixel_buffer(Self, @CoreVideo.CVPixelBuffer) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CIContext::calculate_hdr_stats_for_cv_pixel_buffer_available() -> Bool
+pub fn CIContext::calculate_hdr_stats_for_image(Self, CIImage) -> CIImage? raise @Objc2Runtime.CocoaError
+pub fn CIContext::calculate_hdr_stats_for_image_available() -> Bool
+pub fn CIContext::calculate_hdr_stats_for_io_surface(Self, @IOSurface.IOSurface) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CIContext::calculate_hdr_stats_for_io_surface_available() -> Bool
+pub fn CIContext::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CIContext::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CIContext::cast(S) -> Self?
+pub fn CIContext::class() -> @Objc2Runtime.Class
+pub fn CIContext::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CIContext::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CIContext::clear_caches(Self) -> Unit
+pub fn CIContext::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CIContext::context() -> Self
+pub fn CIContext::context_for_offline_gpu_at_index(UInt32) -> Self?
+pub fn CIContext::context_for_offline_gpu_at_index_color_space(UInt32, color_space? : @CoreGraphics.CGColorSpace, options? : @Foundation.NSDictionary, shared_context? : @OpenGL.CGLContextObj) -> Self?
+pub fn CIContext::context_with_cg_context(@CoreGraphics.CGContext, options? : @Foundation.NSDictionary) -> Self
+pub fn CIContext::context_with_cgl_context(@OpenGL.CGLContextObj, pixel_format? : @OpenGL.CGLPixelFormatObj, options? : @Foundation.NSDictionary) -> Self
+pub fn CIContext::context_with_cgl_context_pixel_format(@OpenGL.CGLContextObj, pixel_format? : @OpenGL.CGLPixelFormatObj, color_space? : @CoreGraphics.CGColorSpace, options? : @Foundation.NSDictionary) -> Self
+pub fn CIContext::context_with_eagl_context(@OpenGLES.EAGLContext) -> Self
+pub fn CIContext::context_with_eagl_context_options(@OpenGLES.EAGLContext, options? : @Foundation.NSDictionary) -> Self
+pub fn CIContext::context_with_mtl_command_queue(@Metal.MTLCommandQueue) -> Self
+pub fn CIContext::context_with_mtl_command_queue_options(@Metal.MTLCommandQueue, options? : @Foundation.NSDictionary) -> Self
+pub fn CIContext::context_with_mtl_device(@Metal.MTLDevice) -> Self
+pub fn CIContext::context_with_mtl_device_options(@Metal.MTLDevice, options? : @Foundation.NSDictionary) -> Self
+pub fn CIContext::context_with_options(@Foundation.NSDictionary?) -> Self
+pub fn CIContext::create_cg_image(Self, CIImage, from_rect~ : @CoreFoundation.CGRect) -> @CoreGraphics.CGImage
+pub fn CIContext::create_cg_image_from_rect_format(Self, CIImage, @CoreFoundation.CGRect, Int32, color_space? : @CoreGraphics.CGColorSpace) -> @CoreGraphics.CGImage
+pub fn CIContext::create_cg_image_from_rect_format_color_space_deferred(Self, CIImage, @CoreFoundation.CGRect, Int32, @CoreGraphics.CGColorSpace?, Bool) -> @CoreGraphics.CGImage
+pub fn CIContext::create_cg_image_from_rect_format_color_space_deferred_calculate_hdr_stats(Self, CIImage, @CoreFoundation.CGRect, Int32, @CoreGraphics.CGColorSpace?, Bool, Bool) -> @CoreGraphics.CGImage raise @Objc2Runtime.CocoaError
+pub fn CIContext::create_cg_image_from_rect_format_color_space_deferred_calculate_hdr_stats_available() -> Bool
+pub fn CIContext::create_cg_image_retained(Self, CIImage, @CoreFoundation.CGRect) -> @Objc2Runtime.CFRetained[@CoreGraphics.CGImage]?
+pub fn CIContext::create_cg_layer_with_size(Self, @CoreFoundation.CGSize, info? : @CoreFoundation.CFDictionary) -> @CoreGraphics.CGLayer
+pub fn CIContext::debug_description() -> String?
+pub fn CIContext::depth_blur_effect_filter_for_image(Self, CIImage, disparity_image~ : CIImage, portrait_effects_matte~ : CIImage?, orientation~ : @ImageIO.CGImagePropertyOrientation, options? : @Foundation.NSDictionary) -> CIFilter?
+pub fn CIContext::depth_blur_effect_filter_for_image_data(Self, @Foundation.NSData, options? : @Foundation.NSDictionary) -> CIFilter?
+pub fn CIContext::depth_blur_effect_filter_for_image_disparity_image(Self, CIImage, CIImage, portrait_effects_matte~ : CIImage?, hair_semantic_segmentation~ : CIImage?, orientation~ : @ImageIO.CGImagePropertyOrientation, options? : @Foundation.NSDictionary) -> CIFilter?
+pub fn CIContext::depth_blur_effect_filter_for_image_disparity_image_portrait_effects_matte(Self, CIImage, CIImage, CIImage?, hair_semantic_segmentation~ : CIImage?, glasses_matte~ : CIImage?, gain_map~ : CIImage?, orientation~ : @ImageIO.CGImagePropertyOrientation, options? : @Foundation.NSDictionary) -> CIFilter?
+pub fn CIContext::depth_blur_effect_filter_for_image_url(Self, @Foundation.NSURL, options? : @Foundation.NSDictionary) -> CIFilter?
+pub fn CIContext::description() -> String?
+pub fn CIContext::draw_image_at_point(Self, CIImage, @CoreFoundation.CGPoint, from_rect~ : @CoreFoundation.CGRect) -> Unit
+pub fn CIContext::draw_image_in_rect(Self, CIImage, @CoreFoundation.CGRect, from_rect~ : @CoreFoundation.CGRect) -> Unit
+pub fn CIContext::equal(Self, Self) -> Bool
+pub fn CIContext::estimate_render(Self, CIImage, from_rect~ : @CoreFoundation.CGRect, to_destination~ : CIRenderDestination, at_point~ : @CoreFoundation.CGPoint) -> CIRenderTask raise @Objc2Runtime.CocoaError
+pub fn CIContext::estimate_render_available() -> Bool
+pub fn CIContext::from_object(@Objc2Runtime.Object) -> Self
+pub fn CIContext::hash() -> UInt64
+pub fn CIContext::hash_combine(Self, Hasher) -> Unit
+pub fn CIContext::heif10_representation_of_image(Self, CIImage, color_space~ : @CoreGraphics.CGColorSpace, options~ : @Foundation.NSDictionary) -> @Foundation.NSData raise @Objc2Runtime.CocoaError
+pub fn CIContext::heif_representation_of_image(Self, CIImage, format~ : Int32, color_space~ : @CoreGraphics.CGColorSpace, options~ : @Foundation.NSDictionary) -> @Foundation.NSData?
+pub fn CIContext::init(Self) -> Self
+pub fn CIContext::init_with_options(Self, @Foundation.NSDictionary?) -> Self
+pub fn CIContext::initialize() -> Unit
+pub fn CIContext::input_image_maximum_size(Self) -> @CoreFoundation.CGSize
+pub fn CIContext::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CIContext::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CIContext::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn CIContext::jpeg_representation_of_image(Self, CIImage, color_space~ : @CoreGraphics.CGColorSpace, options~ : @Foundation.NSDictionary) -> @Foundation.NSData?
+pub fn[S : @Foundation.ToNSString] CIContext::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CIContext::load() -> Unit
+pub fn CIContext::new() -> Self
+pub fn CIContext::new_with_options(@Foundation.NSDictionary?) -> Self
+pub fn CIContext::not_equal(Self, Self) -> Bool
+pub fn CIContext::offline_gpu_count() -> UInt32
+pub fn CIContext::open_exr_representation_of_image(Self, CIImage, options~ : @Foundation.NSDictionary) -> @Foundation.NSData raise @Objc2Runtime.CocoaError
+pub fn CIContext::output(Self, &Logger) -> Unit
+pub fn CIContext::output_image_maximum_size(Self) -> @CoreFoundation.CGSize
+pub fn CIContext::png_representation_of_image(Self, CIImage, format~ : Int32, color_space~ : @CoreGraphics.CGColorSpace, options~ : @Foundation.NSDictionary) -> @Foundation.NSData?
+pub fn CIContext::prepare_render(Self, CIImage, from_rect~ : @CoreFoundation.CGRect, to_destination~ : CIRenderDestination, at_point~ : @CoreFoundation.CGPoint) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CIContext::reclaim_resources(Self) -> Unit
+pub fn CIContext::render(Self, CIImage, to_cv_pixel_buffer~ : @CoreVideo.CVPixelBuffer) -> Unit
+pub fn CIContext::render_to_bitmap(Self, CIImage, Bytes, row_bytes~ : Int64, bounds~ : @CoreFoundation.CGRect, format~ : Int32, color_space? : @CoreGraphics.CGColorSpace) -> Unit
+pub fn CIContext::render_to_cv_pixel_buffer_bounds(Self, CIImage, @CoreVideo.CVPixelBuffer, @CoreFoundation.CGRect, color_space? : @CoreGraphics.CGColorSpace) -> Unit
+pub fn CIContext::render_to_io_surface(Self, CIImage, @IOSurface.IOSurface, bounds~ : @CoreFoundation.CGRect, color_space? : @CoreGraphics.CGColorSpace) -> Unit
+pub fn CIContext::render_to_mtl_texture(Self, CIImage, @Metal.MTLTexture, command_buffer~ : @Metal.MTLCommandBuffer?, bounds~ : @CoreFoundation.CGRect, color_space~ : @CoreGraphics.CGColorSpace) -> Unit
+pub fn CIContext::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CIContext::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CIContext::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CIContext::set_version(Int64) -> Unit
+pub fn CIContext::start_task_to_clear(Self, CIRenderDestination) -> CIRenderTask raise @Objc2Runtime.CocoaError
+pub fn CIContext::start_task_to_render(Self, CIImage, to_destination~ : CIRenderDestination) -> CIRenderTask raise @Objc2Runtime.CocoaError
+pub fn CIContext::start_task_to_render_from_rect(Self, CIImage, @CoreFoundation.CGRect, to_destination~ : CIRenderDestination, at_point~ : @CoreFoundation.CGPoint) -> CIRenderTask raise @Objc2Runtime.CocoaError
+pub fn CIContext::static_class() -> @Objc2Runtime.Class?
+pub fn CIContext::superclass() -> @Objc2Runtime.Class
+pub fn CIContext::tap(Self, (Self) -> Unit) -> Self
+pub fn CIContext::tiff_representation_of_image(Self, CIImage, format~ : Int32, color_space~ : @CoreGraphics.CGColorSpace, options~ : @Foundation.NSDictionary) -> @Foundation.NSData?
+pub fn CIContext::to_string(Self) -> String
+pub fn CIContext::use_stored_accessor() -> Bool
+pub fn CIContext::version() -> Int64
+pub fn CIContext::working_color_space(Self) -> @CoreGraphics.CGColorSpace
+pub fn CIContext::working_format(Self) -> Int32
+pub fn CIContext::write_heif10_representation_of_image(Self, CIImage, to_url~ : @Foundation.NSURL, color_space~ : @CoreGraphics.CGColorSpace, options~ : @Foundation.NSDictionary) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CIContext::write_heif_representation_of_image(Self, CIImage, to_url~ : @Foundation.NSURL, format~ : Int32, color_space~ : @CoreGraphics.CGColorSpace, options~ : @Foundation.NSDictionary) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CIContext::write_jpeg_representation_of_image(Self, CIImage, to_url~ : @Foundation.NSURL, color_space~ : @CoreGraphics.CGColorSpace, options~ : @Foundation.NSDictionary) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CIContext::write_open_exr_representation_of_image(Self, CIImage, to_url~ : @Foundation.NSURL, options~ : @Foundation.NSDictionary) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CIContext::write_png_representation_of_image(Self, CIImage, to_url~ : @Foundation.NSURL, format~ : Int32, color_space~ : @CoreGraphics.CGColorSpace, options~ : @Foundation.NSDictionary) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CIContext::write_tiff_representation_of_image(Self, CIImage, to_url~ : @Foundation.NSURL, format~ : Int32, color_space~ : @CoreGraphics.CGColorSpace, options~ : @Foundation.NSDictionary) -> Unit raise @Objc2Runtime.CocoaError
+pub impl Eq for CIContext
+pub impl Hash for CIContext
+pub impl Show for CIContext
+pub impl IsCIContext for CIContext
+pub impl @Foundation.IsNSObject for CIContext
+pub impl @Objc2Runtime.ObjCObject for CIContext
+
+pub struct CIDataMatrixCodeDescriptor(@Objc2Runtime.Object)
+pub fn CIDataMatrixCodeDescriptor::access_instance_variables_directly() -> Bool
+pub fn CIDataMatrixCodeDescriptor::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CIDataMatrixCodeDescriptor::alloc() -> Self
+pub fn CIDataMatrixCodeDescriptor::as_cibarcodedescriptor(Self) -> CIBarcodeDescriptor
+pub fn CIDataMatrixCodeDescriptor::as_cidatamatrixcodedescriptor(Self) -> Self
+pub fn CIDataMatrixCodeDescriptor::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CIDataMatrixCodeDescriptor::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CIDataMatrixCodeDescriptor::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CIDataMatrixCodeDescriptor::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CIDataMatrixCodeDescriptor::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CIDataMatrixCodeDescriptor::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CIDataMatrixCodeDescriptor::cast(S) -> Self?
+pub fn CIDataMatrixCodeDescriptor::class() -> @Objc2Runtime.Class
+pub fn CIDataMatrixCodeDescriptor::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CIDataMatrixCodeDescriptor::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CIDataMatrixCodeDescriptor::column_count(Self) -> Int64
+pub fn CIDataMatrixCodeDescriptor::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CIDataMatrixCodeDescriptor::debug_description() -> String?
+pub fn CIDataMatrixCodeDescriptor::description() -> String?
+pub fn CIDataMatrixCodeDescriptor::descriptor_with_payload(@Foundation.NSData, row_count~ : Int64, column_count~ : Int64, ecc_version~ : CIDataMatrixCodeECCVersion) -> Self?
+pub fn CIDataMatrixCodeDescriptor::ecc_version(Self) -> CIDataMatrixCodeECCVersion
+pub fn CIDataMatrixCodeDescriptor::equal(Self, Self) -> Bool
+pub fn CIDataMatrixCodeDescriptor::error_corrected_payload(Self) -> @Foundation.NSData
+pub fn CIDataMatrixCodeDescriptor::from_object(@Objc2Runtime.Object) -> Self
+pub fn CIDataMatrixCodeDescriptor::hash() -> UInt64
+pub fn CIDataMatrixCodeDescriptor::hash_combine(Self, Hasher) -> Unit
+pub fn CIDataMatrixCodeDescriptor::init(Self) -> Self
+pub fn CIDataMatrixCodeDescriptor::init_with_payload(Self, @Foundation.NSData, row_count~ : Int64, column_count~ : Int64, ecc_version~ : CIDataMatrixCodeECCVersion) -> Self?
+pub fn CIDataMatrixCodeDescriptor::initialize() -> Unit
+pub fn CIDataMatrixCodeDescriptor::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CIDataMatrixCodeDescriptor::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CIDataMatrixCodeDescriptor::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CIDataMatrixCodeDescriptor::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CIDataMatrixCodeDescriptor::load() -> Unit
+pub fn CIDataMatrixCodeDescriptor::new() -> Self
+pub fn CIDataMatrixCodeDescriptor::new_with_payload(@Foundation.NSData, row_count~ : Int64, column_count~ : Int64, ecc_version~ : CIDataMatrixCodeECCVersion) -> Self?
+pub fn CIDataMatrixCodeDescriptor::not_equal(Self, Self) -> Bool
+pub fn CIDataMatrixCodeDescriptor::output(Self, &Logger) -> Unit
+pub fn CIDataMatrixCodeDescriptor::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CIDataMatrixCodeDescriptor::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn CIDataMatrixCodeDescriptor::row_count(Self) -> Int64
+pub fn[S : @Foundation.ToNSString] CIDataMatrixCodeDescriptor::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CIDataMatrixCodeDescriptor::set_version(Int64) -> Unit
+pub fn CIDataMatrixCodeDescriptor::static_class() -> @Objc2Runtime.Class?
+pub fn CIDataMatrixCodeDescriptor::superclass() -> @Objc2Runtime.Class
+pub fn CIDataMatrixCodeDescriptor::supports_secure_coding() -> Bool
+pub fn CIDataMatrixCodeDescriptor::tap(Self, (Self) -> Unit) -> Self
+pub fn CIDataMatrixCodeDescriptor::to_string(Self) -> String
+pub fn CIDataMatrixCodeDescriptor::use_stored_accessor() -> Bool
+pub fn CIDataMatrixCodeDescriptor::version() -> Int64
+pub impl Eq for CIDataMatrixCodeDescriptor
+pub impl Hash for CIDataMatrixCodeDescriptor
+pub impl Show for CIDataMatrixCodeDescriptor
+pub impl IsCIBarcodeDescriptor for CIDataMatrixCodeDescriptor
+pub impl IsCIDataMatrixCodeDescriptor for CIDataMatrixCodeDescriptor
+pub impl @Foundation.IsNSObject for CIDataMatrixCodeDescriptor
+pub impl @Objc2Runtime.ObjCObject for CIDataMatrixCodeDescriptor
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CIDataMatrixCodeECCVersion(Int64)
+pub fn CIDataMatrixCodeECCVersion::compare(Self, Self) -> Int32
+pub fn CIDataMatrixCodeECCVersion::equal(Self, Self) -> Bool
+pub fn CIDataMatrixCodeECCVersion::from_raw(Int64) -> Self
+pub fn CIDataMatrixCodeECCVersion::hash(Self) -> Int32
+pub fn CIDataMatrixCodeECCVersion::hash_combine(Self, Hasher) -> Unit
+pub fn CIDataMatrixCodeECCVersion::not_equal(Self, Self) -> Bool
+pub fn CIDataMatrixCodeECCVersion::op_ge(Self, Self) -> Bool
+pub fn CIDataMatrixCodeECCVersion::op_gt(Self, Self) -> Bool
+pub fn CIDataMatrixCodeECCVersion::op_le(Self, Self) -> Bool
+pub fn CIDataMatrixCodeECCVersion::op_lt(Self, Self) -> Bool
+pub fn CIDataMatrixCodeECCVersion::output(Self, &Logger) -> Unit
+pub fn CIDataMatrixCodeECCVersion::to_raw(Self) -> Int64
+pub fn CIDataMatrixCodeECCVersion::to_repr(Self) -> @debug.Repr
+pub fn CIDataMatrixCodeECCVersion::to_string(Self) -> String
+pub fn CIDataMatrixCodeECCVersion::version000() -> Self
+pub fn CIDataMatrixCodeECCVersion::version050() -> Self
+pub fn CIDataMatrixCodeECCVersion::version080() -> Self
+pub fn CIDataMatrixCodeECCVersion::version100() -> Self
+pub fn CIDataMatrixCodeECCVersion::version140() -> Self
+pub fn CIDataMatrixCodeECCVersion::version200() -> Self
+pub impl Show for CIDataMatrixCodeECCVersion
+pub impl @Objc2Runtime.CEnum for CIDataMatrixCodeECCVersion
+
+pub struct CIDetector(@Objc2Runtime.Object)
+pub fn CIDetector::access_instance_variables_directly() -> Bool
+pub fn CIDetector::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CIDetector::alloc() -> Self
+pub fn CIDetector::as_cidetector(Self) -> Self
+pub fn CIDetector::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CIDetector::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CIDetector::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CIDetector::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CIDetector::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CIDetector::cast(S) -> Self?
+pub fn CIDetector::class() -> @Objc2Runtime.Class
+pub fn CIDetector::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CIDetector::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CIDetector::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CIDetector::debug_description() -> String?
+pub fn CIDetector::description() -> String?
+pub fn[S : @Foundation.ToNSString] CIDetector::detector_of_type(S, context? : CIContext, options? : @Foundation.NSDictionary) -> Self?
+pub fn CIDetector::equal(Self, Self) -> Bool
+pub fn CIDetector::features_in_image(Self, CIImage) -> @Foundation.NSArrayOf[CIFeature]
+pub fn CIDetector::features_in_image_options(Self, CIImage, options? : @Foundation.NSDictionary) -> @Foundation.NSArrayOf[CIFeature]
+pub fn CIDetector::from_object(@Objc2Runtime.Object) -> Self
+pub fn CIDetector::hash() -> UInt64
+pub fn CIDetector::hash_combine(Self, Hasher) -> Unit
+pub fn CIDetector::init(Self) -> Self
+pub fn CIDetector::initialize() -> Unit
+pub fn CIDetector::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CIDetector::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CIDetector::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CIDetector::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CIDetector::load() -> Unit
+pub fn CIDetector::new() -> Self
+pub fn CIDetector::not_equal(Self, Self) -> Bool
+pub fn CIDetector::output(Self, &Logger) -> Unit
+pub fn CIDetector::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CIDetector::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CIDetector::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CIDetector::set_version(Int64) -> Unit
+pub fn CIDetector::static_class() -> @Objc2Runtime.Class?
+pub fn CIDetector::superclass() -> @Objc2Runtime.Class
+pub fn CIDetector::tap(Self, (Self) -> Unit) -> Self
+pub fn CIDetector::to_string(Self) -> String
+pub fn CIDetector::use_stored_accessor() -> Bool
+pub fn CIDetector::version() -> Int64
+pub impl Eq for CIDetector
+pub impl Hash for CIDetector
+pub impl Show for CIDetector
+pub impl IsCIDetector for CIDetector
+pub impl @Foundation.IsNSObject for CIDetector
+pub impl @Objc2Runtime.ObjCObject for CIDetector
+
+pub struct CIFaceFeature(@Objc2Runtime.Object)
+pub fn CIFaceFeature::access_instance_variables_directly() -> Bool
+pub fn CIFaceFeature::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CIFaceFeature::alloc() -> Self
+pub fn CIFaceFeature::as_cifacefeature(Self) -> Self
+pub fn CIFaceFeature::as_cifeature(Self) -> CIFeature
+pub fn CIFaceFeature::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CIFaceFeature::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CIFaceFeature::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CIFaceFeature::bounds(Self) -> @CoreFoundation.CGRect
+pub fn CIFaceFeature::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CIFaceFeature::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CIFaceFeature::cast(S) -> Self?
+pub fn CIFaceFeature::class() -> @Objc2Runtime.Class
+pub fn CIFaceFeature::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CIFaceFeature::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CIFaceFeature::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CIFaceFeature::debug_description() -> String?
+pub fn CIFaceFeature::description() -> String?
+pub fn CIFaceFeature::equal(Self, Self) -> Bool
+pub fn CIFaceFeature::face_angle(Self) -> Double
+pub fn CIFaceFeature::from_object(@Objc2Runtime.Object) -> Self
+pub fn CIFaceFeature::has_face_angle(Self) -> Bool
+pub fn CIFaceFeature::has_left_eye_position(Self) -> Bool
+pub fn CIFaceFeature::has_mouth_position(Self) -> Bool
+pub fn CIFaceFeature::has_right_eye_position(Self) -> Bool
+pub fn CIFaceFeature::has_smile(Self) -> Bool
+pub fn CIFaceFeature::has_tracking_frame_count(Self) -> Bool
+pub fn CIFaceFeature::has_tracking_id(Self) -> Bool
+pub fn CIFaceFeature::hash() -> UInt64
+pub fn CIFaceFeature::hash_combine(Self, Hasher) -> Unit
+pub fn CIFaceFeature::init(Self) -> Self
+pub fn CIFaceFeature::initialize() -> Unit
+pub fn CIFaceFeature::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CIFaceFeature::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CIFaceFeature::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CIFaceFeature::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CIFaceFeature::left_eye_closed(Self) -> Bool
+pub fn CIFaceFeature::left_eye_position(Self) -> @CoreFoundation.CGPoint
+pub fn CIFaceFeature::load() -> Unit
+pub fn CIFaceFeature::mouth_position(Self) -> @CoreFoundation.CGPoint
+pub fn CIFaceFeature::new() -> Self
+pub fn CIFaceFeature::not_equal(Self, Self) -> Bool
+pub fn CIFaceFeature::output(Self, &Logger) -> Unit
+pub fn CIFaceFeature::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CIFaceFeature::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn CIFaceFeature::right_eye_closed(Self) -> Bool
+pub fn CIFaceFeature::right_eye_position(Self) -> @CoreFoundation.CGPoint
+pub fn[S : @Foundation.ToNSString] CIFaceFeature::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CIFaceFeature::set_version(Int64) -> Unit
+pub fn CIFaceFeature::static_class() -> @Objc2Runtime.Class?
+pub fn CIFaceFeature::superclass() -> @Objc2Runtime.Class
+pub fn CIFaceFeature::tap(Self, (Self) -> Unit) -> Self
+pub fn CIFaceFeature::to_string(Self) -> String
+pub fn CIFaceFeature::tracking_frame_count(Self) -> Int32
+pub fn CIFaceFeature::tracking_id(Self) -> Int32
+pub fn CIFaceFeature::use_stored_accessor() -> Bool
+pub fn CIFaceFeature::version() -> Int64
+pub impl Eq for CIFaceFeature
+pub impl Hash for CIFaceFeature
+pub impl Show for CIFaceFeature
+pub impl IsCIFaceFeature for CIFaceFeature
+pub impl IsCIFeature for CIFaceFeature
+pub impl @Foundation.IsNSObject for CIFaceFeature
+pub impl @Objc2Runtime.ObjCObject for CIFaceFeature
+
+pub struct CIFeature(@Objc2Runtime.Object)
+pub fn CIFeature::access_instance_variables_directly() -> Bool
+pub fn CIFeature::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CIFeature::alloc() -> Self
+pub fn CIFeature::as_cifeature(Self) -> Self
+pub fn CIFeature::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CIFeature::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CIFeature::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CIFeature::bounds(Self) -> @CoreFoundation.CGRect
+pub fn CIFeature::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CIFeature::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CIFeature::cast(S) -> Self?
+pub fn CIFeature::class() -> @Objc2Runtime.Class
+pub fn CIFeature::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CIFeature::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CIFeature::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CIFeature::debug_description() -> String?
+pub fn CIFeature::description() -> String?
+pub fn CIFeature::equal(Self, Self) -> Bool
+pub fn CIFeature::from_object(@Objc2Runtime.Object) -> Self
+pub fn CIFeature::hash() -> UInt64
+pub fn CIFeature::hash_combine(Self, Hasher) -> Unit
+pub fn CIFeature::init(Self) -> Self
+pub fn CIFeature::initialize() -> Unit
+pub fn CIFeature::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CIFeature::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CIFeature::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CIFeature::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CIFeature::load() -> Unit
+pub fn CIFeature::new() -> Self
+pub fn CIFeature::not_equal(Self, Self) -> Bool
+pub fn CIFeature::output(Self, &Logger) -> Unit
+pub fn CIFeature::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CIFeature::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CIFeature::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CIFeature::set_version(Int64) -> Unit
+pub fn CIFeature::static_class() -> @Objc2Runtime.Class?
+pub fn CIFeature::superclass() -> @Objc2Runtime.Class
+pub fn CIFeature::tap(Self, (Self) -> Unit) -> Self
+pub fn CIFeature::to_string(Self) -> String
+pub fn CIFeature::type_(Self) -> String
+pub fn CIFeature::use_stored_accessor() -> Bool
+pub fn CIFeature::version() -> Int64
+pub impl Eq for CIFeature
+pub impl Hash for CIFeature
+pub impl Show for CIFeature
+pub impl IsCIFeature for CIFeature
+pub impl @Foundation.IsNSObject for CIFeature
+pub impl @Objc2Runtime.ObjCObject for CIFeature
+
+pub struct CIFilter(@Objc2Runtime.Object)
+pub fn CIFilter::access_instance_variables_directly() -> Bool
+pub fn CIFilter::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CIFilter::alloc() -> Self
+pub fn CIFilter::apply(Self, CIKernel, arguments? : @Foundation.NSArray, options? : @Foundation.NSDictionary) -> CIImage?
+pub fn CIFilter::as_cifilter(Self) -> Self
+pub fn CIFilter::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CIFilter::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CIFilter::as_object(Self) -> @Objc2Runtime.Object
+pub fn CIFilter::attributes(Self) -> @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSObject]
+pub fn[S : @Foundation.ToNSString] CIFilter::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CIFilter::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CIFilter::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CIFilter::cast(S) -> Self?
+pub fn CIFilter::class() -> @Objc2Runtime.Class
+pub fn CIFilter::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CIFilter::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CIFilter::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CIFilter::custom_attributes() -> @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSObject]?
+pub fn CIFilter::debug_description() -> String?
+pub fn CIFilter::description() -> String?
+pub fn CIFilter::equal(Self, Self) -> Bool
+pub fn CIFilter::filter_array_from_serialized_xmp(@Foundation.NSData, input_image_extent~ : @CoreFoundation.CGRect) -> @Foundation.NSArrayOf[Self] raise @Objc2Runtime.CocoaError
+pub fn CIFilter::filter_names_in_categories(@Foundation.NSArrayOf[@Foundation.NSString]?) -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CIFilter::filter_names_in_category(@Foundation.NSString?) -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CIFilter::filter_with_cv_pixel_buffer(@CoreVideo.CVPixelBuffer, properties~ : @Foundation.NSDictionary, options~ : @Foundation.NSDictionary) -> Self?
+pub fn CIFilter::filter_with_image_data(@Foundation.NSData, options~ : @Foundation.NSDictionary) -> Self?
+pub fn CIFilter::filter_with_image_url(@Foundation.NSURL, options~ : @Foundation.NSDictionary) -> Self?
+pub fn[S : @Foundation.ToNSString] CIFilter::filter_with_name(S) -> Self?
+pub fn[S : @Foundation.ToNSString] CIFilter::filter_with_name_with_input_parameters(S, params? : @Foundation.NSDictionary) -> Self?
+pub fn CIFilter::from_object(@Objc2Runtime.Object) -> Self
+pub fn CIFilter::hash() -> UInt64
+pub fn CIFilter::hash_combine(Self, Hasher) -> Unit
+pub fn CIFilter::init(Self) -> Self
+pub fn CIFilter::initialize() -> Unit
+pub fn CIFilter::input_keys(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CIFilter::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CIFilter::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CIFilter::is_enabled(Self) -> Bool
+pub fn CIFilter::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CIFilter::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CIFilter::load() -> Unit
+pub fn[S : @Foundation.ToNSString] CIFilter::localized_description_for_filter_name(S) -> String?
+pub fn[S : @Foundation.ToNSString] CIFilter::localized_name_for_category(S) -> String
+pub fn[S : @Foundation.ToNSString] CIFilter::localized_name_for_filter_name(S) -> String?
+pub fn[S : @Foundation.ToNSString] CIFilter::localized_reference_documentation_for_filter_name(S) -> @Foundation.NSURL?
+pub fn CIFilter::name(Self) -> String
+pub fn CIFilter::named(String) -> Self?
+pub fn CIFilter::new() -> Self
+pub fn CIFilter::not_equal(Self, Self) -> Bool
+pub fn CIFilter::output(Self, &Logger) -> Unit
+pub fn CIFilter::output_image(Self) -> CIImage?
+pub fn CIFilter::output_keys(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn[S : @Foundation.ToNSString] CIFilter::register_filter_name(S, constructor_~ : CIFilterConstructor, class_attributes~ : @Foundation.NSDictionary) -> Unit
+pub fn CIFilter::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CIFilter::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn CIFilter::serialized_xmp_from_filters(@Foundation.NSArrayOf[Self], input_image_extent~ : @CoreFoundation.CGRect) -> @Foundation.NSData?
+pub fn CIFilter::set_defaults(Self) -> Unit
+pub fn CIFilter::set_enabled(Self, Bool) -> Unit
+pub fn[T : @Objc2Runtime.ObjCObject] CIFilter::set_input(Self, String, T) -> Unit
+pub fn[S : @Foundation.ToNSString] CIFilter::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn[S : @Foundation.ToNSString] CIFilter::set_name(Self, S) -> Unit
+pub fn CIFilter::set_version(Int64) -> Unit
+pub fn CIFilter::static_class() -> @Objc2Runtime.Class?
+pub fn CIFilter::superclass() -> @Objc2Runtime.Class
+pub fn CIFilter::supported_raw_camera_models() -> @Foundation.NSArrayOf[@Foundation.NSString]?
+pub fn CIFilter::supports_secure_coding() -> Bool
+pub fn CIFilter::tap(Self, (Self) -> Unit) -> Self
+pub fn CIFilter::to_string(Self) -> String
+pub fn CIFilter::use_stored_accessor() -> Bool
+pub fn CIFilter::version() -> Int64
+pub impl Eq for CIFilter
+pub impl Hash for CIFilter
+pub impl Show for CIFilter
+pub impl IsCIFilter for CIFilter
+pub impl @Foundation.IsNSObject for CIFilter
+pub impl @Objc2Runtime.ObjCObject for CIFilter
+
+pub struct CIFilterConstructor(@Objc2Runtime.Object)
+pub fn CIFilterConstructor::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CIFilterConstructor::as_cifilterconstructor(Self) -> Self
+pub fn CIFilterConstructor::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] CIFilterConstructor::cast(S) -> Self?
+pub fn CIFilterConstructor::equal(Self, Self) -> Bool
+pub fn[S : @Foundation.ToNSString] CIFilterConstructor::filter_with_name(Self, S) -> CIFilter?
+pub fn CIFilterConstructor::from_object(@Objc2Runtime.Object) -> Self
+pub fn CIFilterConstructor::hash(Self) -> Int32
+pub fn CIFilterConstructor::hash_combine(Self, Hasher) -> Unit
+pub fn CIFilterConstructor::not_equal(Self, Self) -> Bool
+pub fn CIFilterConstructor::on_filter_with_name(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSString) -> CIFilter?) -> @Objc2Runtime.ClassDecl
+pub fn CIFilterConstructor::output(Self, &Logger) -> Unit
+pub fn CIFilterConstructor::static_class() -> @Objc2Runtime.Class?
+pub fn CIFilterConstructor::tap(Self, (Self) -> Unit) -> Self
+pub fn CIFilterConstructor::to_string(Self) -> String
+pub impl Eq for CIFilterConstructor
+pub impl Hash for CIFilterConstructor
+pub impl Show for CIFilterConstructor
+pub impl IsCIFilterConstructor for CIFilterConstructor
+pub impl @Objc2Runtime.ObjCObject for CIFilterConstructor
+
+pub struct CIFilterGenerator(@Objc2Runtime.Object)
+pub fn CIFilterGenerator::access_instance_variables_directly() -> Bool
+pub fn CIFilterGenerator::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CIFilterGenerator::alloc() -> Self
+pub fn CIFilterGenerator::as_cifilterconstructor(Self) -> CIFilterConstructor
+pub fn CIFilterGenerator::as_cifiltergenerator(Self) -> Self
+pub fn CIFilterGenerator::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CIFilterGenerator::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CIFilterGenerator::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CIFilterGenerator::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CIFilterGenerator::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CIFilterGenerator::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CIFilterGenerator::cast(S) -> Self?
+pub fn CIFilterGenerator::class() -> @Objc2Runtime.Class
+pub fn CIFilterGenerator::class_attributes(Self) -> @Foundation.NSDictionary
+pub fn CIFilterGenerator::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CIFilterGenerator::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CIFilterGenerator::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn[S : @Foundation.ToNSString] CIFilterGenerator::connect_object_with_key(Self, @Foundation.NSObject, @Foundation.NSString?, to_object~ : @Foundation.NSObject, with_key~ : S) -> Unit
+pub fn CIFilterGenerator::debug_description() -> String?
+pub fn CIFilterGenerator::description() -> String?
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] CIFilterGenerator::disconnect_object_with_key(Self, @Foundation.NSObject, S, to_object~ : @Foundation.NSObject, with_key~ : S2) -> Unit
+pub fn CIFilterGenerator::equal(Self, Self) -> Bool
+pub fn[S : @Foundation.ToNSString] CIFilterGenerator::export_key(Self, S, from_object~ : @Foundation.NSObject, with_name? : @Foundation.NSString) -> Unit
+pub fn CIFilterGenerator::exported_keys(Self) -> @Foundation.NSDictionary
+pub fn CIFilterGenerator::filter(Self) -> CIFilter
+pub fn CIFilterGenerator::filter_generator() -> Self
+pub fn CIFilterGenerator::filter_generator_with_contents_of_url(@Foundation.NSURL) -> Self?
+pub fn CIFilterGenerator::from_object(@Objc2Runtime.Object) -> Self
+pub fn CIFilterGenerator::hash() -> UInt64
+pub fn CIFilterGenerator::hash_combine(Self, Hasher) -> Unit
+pub fn CIFilterGenerator::init(Self) -> Self
+pub fn CIFilterGenerator::init_with_contents_of_url(Self, @Foundation.NSURL) -> Self?
+pub fn CIFilterGenerator::initialize() -> Unit
+pub fn CIFilterGenerator::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CIFilterGenerator::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CIFilterGenerator::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CIFilterGenerator::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CIFilterGenerator::load() -> Unit
+pub fn CIFilterGenerator::new() -> Self
+pub fn CIFilterGenerator::new_with_contents_of_url(@Foundation.NSURL) -> Self?
+pub fn CIFilterGenerator::not_equal(Self, Self) -> Bool
+pub fn CIFilterGenerator::output(Self, &Logger) -> Unit
+pub fn[S : @Foundation.ToNSString] CIFilterGenerator::register_filter_name(Self, S) -> Unit
+pub fn[S : @Foundation.ToNSString] CIFilterGenerator::remove_exported_key(Self, S) -> Unit
+pub fn CIFilterGenerator::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CIFilterGenerator::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CIFilterGenerator::set_attributes(Self, @Foundation.NSDictionary, for_exported_key~ : S) -> Unit
+pub fn CIFilterGenerator::set_class_attributes(Self, @Foundation.NSDictionary) -> Unit
+pub fn[S : @Foundation.ToNSString] CIFilterGenerator::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CIFilterGenerator::set_version(Int64) -> Unit
+pub fn CIFilterGenerator::static_class() -> @Objc2Runtime.Class?
+pub fn CIFilterGenerator::superclass() -> @Objc2Runtime.Class
+pub fn CIFilterGenerator::supports_secure_coding() -> Bool
+pub fn CIFilterGenerator::tap(Self, (Self) -> Unit) -> Self
+pub fn CIFilterGenerator::to_string(Self) -> String
+pub fn CIFilterGenerator::use_stored_accessor() -> Bool
+pub fn CIFilterGenerator::version() -> Int64
+pub fn CIFilterGenerator::write_to_url(Self, @Foundation.NSURL, atomically~ : Bool) -> Bool
+pub impl Eq for CIFilterGenerator
+pub impl Hash for CIFilterGenerator
+pub impl Show for CIFilterGenerator
+pub impl IsCIFilterGenerator for CIFilterGenerator
+pub impl @Foundation.IsNSObject for CIFilterGenerator
+pub impl @Objc2Runtime.ObjCObject for CIFilterGenerator
+
+pub struct CIFilterShape(@Objc2Runtime.Object)
+pub fn CIFilterShape::access_instance_variables_directly() -> Bool
+pub fn CIFilterShape::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CIFilterShape::alloc() -> Self
+pub fn CIFilterShape::as_cifiltershape(Self) -> Self
+pub fn CIFilterShape::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CIFilterShape::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CIFilterShape::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CIFilterShape::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CIFilterShape::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CIFilterShape::cast(S) -> Self?
+pub fn CIFilterShape::class() -> @Objc2Runtime.Class
+pub fn CIFilterShape::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CIFilterShape::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CIFilterShape::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CIFilterShape::debug_description() -> String?
+pub fn CIFilterShape::description() -> String?
+pub fn CIFilterShape::equal(Self, Self) -> Bool
+pub fn CIFilterShape::extent(Self) -> @CoreFoundation.CGRect
+pub fn CIFilterShape::from_object(@Objc2Runtime.Object) -> Self
+pub fn CIFilterShape::hash() -> UInt64
+pub fn CIFilterShape::hash_combine(Self, Hasher) -> Unit
+pub fn CIFilterShape::init(Self) -> Self
+pub fn CIFilterShape::init_with_rect(Self, @CoreFoundation.CGRect) -> Self
+pub fn CIFilterShape::initialize() -> Unit
+pub fn CIFilterShape::inset_by_x(Self, Int32, y~ : Int32) -> Self
+pub fn CIFilterShape::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CIFilterShape::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CIFilterShape::intersect_with(Self, Self) -> Self
+pub fn CIFilterShape::intersect_with_rect(Self, @CoreFoundation.CGRect) -> Self
+pub fn CIFilterShape::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CIFilterShape::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CIFilterShape::load() -> Unit
+pub fn CIFilterShape::new() -> Self
+pub fn CIFilterShape::new_with_rect(@CoreFoundation.CGRect) -> Self
+pub fn CIFilterShape::not_equal(Self, Self) -> Bool
+pub fn CIFilterShape::output(Self, &Logger) -> Unit
+pub fn CIFilterShape::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CIFilterShape::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CIFilterShape::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CIFilterShape::set_version(Int64) -> Unit
+pub fn CIFilterShape::shape_with_rect(@CoreFoundation.CGRect) -> Self
+pub fn CIFilterShape::static_class() -> @Objc2Runtime.Class?
+pub fn CIFilterShape::superclass() -> @Objc2Runtime.Class
+pub fn CIFilterShape::tap(Self, (Self) -> Unit) -> Self
+pub fn CIFilterShape::to_string(Self) -> String
+pub fn CIFilterShape::transform_by(Self, @CoreFoundation.CGAffineTransform, interior~ : Bool) -> Self
+pub fn CIFilterShape::union_with(Self, Self) -> Self
+pub fn CIFilterShape::union_with_rect(Self, @CoreFoundation.CGRect) -> Self
+pub fn CIFilterShape::use_stored_accessor() -> Bool
+pub fn CIFilterShape::version() -> Int64
+pub impl Eq for CIFilterShape
+pub impl Hash for CIFilterShape
+pub impl Show for CIFilterShape
+pub impl IsCIFilterShape for CIFilterShape
+pub impl @Foundation.IsNSObject for CIFilterShape
+pub impl @Objc2Runtime.ObjCObject for CIFilterShape
+
+pub struct CIImage(@Objc2Runtime.Object)
+pub fn CIImage::access_instance_variables_directly() -> Bool
+pub fn CIImage::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CIImage::alloc() -> Self
+pub fn CIImage::as_ciimage(Self) -> Self
+pub fn CIImage::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CIImage::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CIImage::as_object(Self) -> @Objc2Runtime.Object
+pub fn CIImage::auto_adjustment_filters(Self) -> @Foundation.NSArrayOf[CIFilter]
+pub fn CIImage::auto_adjustment_filters_with_options(Self, @Foundation.NSDictionary?) -> @Foundation.NSArrayOf[CIFilter]
+pub fn[S : @Foundation.ToNSString] CIImage::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CIImage::black_image() -> Self
+pub fn CIImage::blue_image() -> Self
+pub fn CIImage::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CIImage::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CIImage::cast(S) -> Self?
+pub fn CIImage::cg_image(Self) -> @CoreGraphics.CGImage
+pub fn CIImage::class() -> @Objc2Runtime.Class
+pub fn CIImage::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CIImage::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CIImage::clear_image() -> Self
+pub fn CIImage::color_space(Self) -> @CoreGraphics.CGColorSpace
+pub fn CIImage::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CIImage::content_average_light_level(Self) -> Double raise @Objc2Runtime.CocoaError
+pub fn CIImage::content_average_light_level_available() -> Bool
+pub fn CIImage::content_headroom(Self) -> Double raise @Objc2Runtime.CocoaError
+pub fn CIImage::content_headroom_available() -> Bool
+pub fn CIImage::cyan_image() -> Self
+pub fn CIImage::debug_description() -> String?
+pub fn CIImage::definition(Self) -> CIFilterShape
+pub fn CIImage::depth_data(Self) -> @Foundation.NSObject?
+pub fn CIImage::description() -> String?
+pub fn CIImage::empty_image() -> Self
+pub fn CIImage::equal(Self, Self) -> Bool
+pub fn CIImage::extent(Self) -> @CoreFoundation.CGRect
+pub fn CIImage::from_object(@Objc2Runtime.Object) -> Self
+pub fn CIImage::gray_image() -> Self
+pub fn CIImage::green_image() -> Self
+pub fn CIImage::hash() -> UInt64
+pub fn CIImage::hash_combine(Self, Hasher) -> Unit
+pub fn CIImage::image_by_applying_cg_orientation(Self, @ImageIO.CGImagePropertyOrientation) -> Self
+pub fn[S : @Foundation.ToNSString] CIImage::image_by_applying_filter(Self, S) -> Self
+pub fn[S : @Foundation.ToNSString] CIImage::image_by_applying_filter_with_input_parameters(Self, S, params? : @Foundation.NSDictionary) -> Self
+pub fn CIImage::image_by_applying_gain_map(Self, Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn CIImage::image_by_applying_gain_map_available() -> Bool
+pub fn CIImage::image_by_applying_gain_map_headroom(Self, Self, Double) -> Self raise @Objc2Runtime.CocoaError
+pub fn CIImage::image_by_applying_gain_map_headroom_available() -> Bool
+pub fn CIImage::image_by_applying_gaussian_blur_with_sigma(Self, Double) -> Self
+pub fn CIImage::image_by_applying_orientation(Self, Int32) -> Self
+pub fn CIImage::image_by_applying_transform(Self, @CoreFoundation.CGAffineTransform) -> Self
+pub fn CIImage::image_by_applying_transform_high_quality_downsample(Self, @CoreFoundation.CGAffineTransform, Bool) -> Self
+pub fn CIImage::image_by_clamping_to_extent(Self) -> Self
+pub fn CIImage::image_by_clamping_to_rect(Self, @CoreFoundation.CGRect) -> Self
+pub fn CIImage::image_by_color_matching_color_space_to_working_space(Self, @CoreGraphics.CGColorSpace) -> Self?
+pub fn CIImage::image_by_color_matching_working_space_to_color_space(Self, @CoreGraphics.CGColorSpace) -> Self?
+pub fn CIImage::image_by_compositing_over_image(Self, Self) -> Self
+pub fn CIImage::image_by_converting_lab_to_working_space(Self) -> Self
+pub fn CIImage::image_by_converting_working_space_to_lab(Self) -> Self
+pub fn CIImage::image_by_cropping_to_rect(Self, @CoreFoundation.CGRect) -> Self
+pub fn CIImage::image_by_inserting_intermediate(Self) -> Self
+pub fn CIImage::image_by_inserting_intermediate_2(Self, Bool) -> Self
+pub fn CIImage::image_by_inserting_tiled_intermediate(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn CIImage::image_by_inserting_tiled_intermediate_available() -> Bool
+pub fn CIImage::image_by_premultiplying_alpha(Self) -> Self
+pub fn CIImage::image_by_sampling_linear(Self) -> Self
+pub fn CIImage::image_by_sampling_nearest(Self) -> Self
+pub fn CIImage::image_by_setting_alpha_one_in_extent(Self, @CoreFoundation.CGRect) -> Self
+pub fn CIImage::image_by_setting_content_average_light_level(Self, Double) -> Self raise @Objc2Runtime.CocoaError
+pub fn CIImage::image_by_setting_content_average_light_level_available() -> Bool
+pub fn CIImage::image_by_setting_content_headroom(Self, Double) -> Self raise @Objc2Runtime.CocoaError
+pub fn CIImage::image_by_setting_content_headroom_available() -> Bool
+pub fn CIImage::image_by_setting_properties(Self, @Foundation.NSDictionary) -> Self
+pub fn CIImage::image_by_unpremultiplying_alpha(Self) -> Self
+pub fn CIImage::image_transform_for_cg_orientation(Self, @ImageIO.CGImagePropertyOrientation) -> @CoreFoundation.CGAffineTransform
+pub fn CIImage::image_transform_for_orientation(Self, Int32) -> @CoreFoundation.CGAffineTransform
+pub fn CIImage::image_with_bitmap_data(@Foundation.NSData, bytes_per_row~ : UInt64, size~ : @CoreFoundation.CGSize, format~ : Int32, color_space? : @CoreGraphics.CGColorSpace) -> Self
+pub fn CIImage::image_with_cg_image(@CoreGraphics.CGImage) -> Self
+pub fn CIImage::image_with_cg_image_options(@CoreGraphics.CGImage, options? : @Foundation.NSDictionary) -> Self
+pub fn CIImage::image_with_cg_image_source(@ImageIO.CGImageSource, index~ : UInt64, options? : @Foundation.NSDictionary) -> Self
+pub fn CIImage::image_with_cg_layer(@CoreGraphics.CGLayer) -> Self
+pub fn CIImage::image_with_cg_layer_options(@CoreGraphics.CGLayer, options? : @Foundation.NSDictionary) -> Self
+pub fn CIImage::image_with_color(CIColor) -> Self
+pub fn CIImage::image_with_contents_of_url(@Foundation.NSURL) -> Self?
+pub fn CIImage::image_with_contents_of_url_options(@Foundation.NSURL, options? : @Foundation.NSDictionary) -> Self?
+pub fn CIImage::image_with_cv_image_buffer(@CoreVideo.CVImageBuffer) -> Self
+pub fn CIImage::image_with_cv_image_buffer_options(@CoreVideo.CVImageBuffer, options? : @Foundation.NSDictionary) -> Self
+pub fn CIImage::image_with_cv_pixel_buffer(@CoreVideo.CVPixelBuffer) -> Self
+pub fn CIImage::image_with_cv_pixel_buffer_options(@CoreVideo.CVPixelBuffer, options? : @Foundation.NSDictionary) -> Self
+pub fn CIImage::image_with_data(@Foundation.NSData) -> Self?
+pub fn CIImage::image_with_data_options(@Foundation.NSData, options? : @Foundation.NSDictionary) -> Self?
+pub fn CIImage::image_with_depth_data(@Foundation.NSObject) -> Self?
+pub fn CIImage::image_with_depth_data_options(@Foundation.NSObject, options? : @Foundation.NSDictionary) -> Self?
+pub fn CIImage::image_with_image_provider_size__format_color_space_options(@Foundation.NSObject, UInt64, UInt64, Int32, color_space? : @CoreGraphics.CGColorSpace, options? : @Foundation.NSDictionary) -> Self
+pub fn CIImage::image_with_io_surface(@IOSurface.IOSurface) -> Self
+pub fn CIImage::image_with_io_surface_options(@IOSurface.IOSurface, options? : @Foundation.NSDictionary) -> Self
+pub fn CIImage::image_with_mtl_texture(@Metal.MTLTexture, options? : @Foundation.NSDictionary) -> Self?
+pub fn CIImage::image_with_portait_effects_matte(@Foundation.NSObject) -> Self?
+pub fn CIImage::image_with_portait_effects_matte_options(@Foundation.NSObject, options? : @Foundation.NSDictionary) -> Self?
+pub fn CIImage::image_with_semantic_segmentation_matte(@Foundation.NSObject) -> Self?
+pub fn CIImage::image_with_semantic_segmentation_matte_options(@Foundation.NSObject, options? : @Foundation.NSDictionary) -> Self?
+pub fn CIImage::image_with_texture_size_flipped_color_space(UInt32, @CoreFoundation.CGSize, Bool, color_space? : @CoreGraphics.CGColorSpace) -> Self
+pub fn CIImage::image_with_texture_size_flipped_options(UInt32, @CoreFoundation.CGSize, Bool, options? : @Foundation.NSDictionary) -> Self
+pub fn CIImage::init(Self) -> Self
+pub fn CIImage::init_with_bitmap_data(Self, @Foundation.NSData, bytes_per_row~ : UInt64, size~ : @CoreFoundation.CGSize, format~ : Int32, color_space? : @CoreGraphics.CGColorSpace) -> Self
+pub fn CIImage::init_with_cg_image(Self, @CoreGraphics.CGImage) -> Self
+pub fn CIImage::init_with_cg_image_options(Self, @CoreGraphics.CGImage, options? : @Foundation.NSDictionary) -> Self
+pub fn CIImage::init_with_cg_image_source(Self, @ImageIO.CGImageSource, index~ : UInt64, options? : @Foundation.NSDictionary) -> Self
+pub fn CIImage::init_with_cg_layer(Self, @CoreGraphics.CGLayer) -> Self
+pub fn CIImage::init_with_cg_layer_options(Self, @CoreGraphics.CGLayer, options? : @Foundation.NSDictionary) -> Self
+pub fn CIImage::init_with_color(Self, CIColor) -> Self
+pub fn CIImage::init_with_contents_of_url(Self, @Foundation.NSURL) -> Self?
+pub fn CIImage::init_with_contents_of_url_options(Self, @Foundation.NSURL, options? : @Foundation.NSDictionary) -> Self?
+pub fn CIImage::init_with_cv_image_buffer(Self, @CoreVideo.CVImageBuffer) -> Self
+pub fn CIImage::init_with_cv_image_buffer_options(Self, @CoreVideo.CVImageBuffer, options? : @Foundation.NSDictionary) -> Self
+pub fn CIImage::init_with_cv_pixel_buffer(Self, @CoreVideo.CVPixelBuffer) -> Self
+pub fn CIImage::init_with_cv_pixel_buffer_options(Self, @CoreVideo.CVPixelBuffer, options? : @Foundation.NSDictionary) -> Self
+pub fn CIImage::init_with_data(Self, @Foundation.NSData) -> Self?
+pub fn CIImage::init_with_data_options(Self, @Foundation.NSData, options? : @Foundation.NSDictionary) -> Self?
+pub fn CIImage::init_with_depth_data(Self, @Foundation.NSObject) -> Self?
+pub fn CIImage::init_with_depth_data_options(Self, @Foundation.NSObject, options? : @Foundation.NSDictionary) -> Self?
+pub fn CIImage::init_with_image_provider_size__format_color_space_options(Self, @Foundation.NSObject, UInt64, UInt64, Int32, color_space? : @CoreGraphics.CGColorSpace, options? : @Foundation.NSDictionary) -> Self
+pub fn CIImage::init_with_io_surface(Self, @IOSurface.IOSurface) -> Self
+pub fn CIImage::init_with_io_surface_options(Self, @IOSurface.IOSurface, options? : @Foundation.NSDictionary) -> Self
+pub fn CIImage::init_with_io_surface_plane(Self, @IOSurface.IOSurface, UInt64, format~ : Int32, options? : @Foundation.NSDictionary) -> Self
+pub fn CIImage::init_with_mtl_texture(Self, @Metal.MTLTexture, options? : @Foundation.NSDictionary) -> Self?
+pub fn CIImage::init_with_portait_effects_matte(Self, @Foundation.NSObject) -> Self?
+pub fn CIImage::init_with_portait_effects_matte_options(Self, @Foundation.NSObject, options? : @Foundation.NSDictionary) -> Self?
+pub fn CIImage::init_with_semantic_segmentation_matte(Self, @Foundation.NSObject) -> Self?
+pub fn CIImage::init_with_semantic_segmentation_matte_options(Self, @Foundation.NSObject, options? : @Foundation.NSDictionary) -> Self?
+pub fn CIImage::init_with_texture_size_flipped_color_space(Self, UInt32, @CoreFoundation.CGSize, Bool, color_space? : @CoreGraphics.CGColorSpace) -> Self
+pub fn CIImage::init_with_texture_size_flipped_options(Self, UInt32, @CoreFoundation.CGSize, Bool, options? : @Foundation.NSDictionary) -> Self
+pub fn CIImage::initialize() -> Unit
+pub fn CIImage::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CIImage::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CIImage::is_opaque(Self) -> Bool
+pub fn CIImage::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CIImage::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CIImage::load() -> Unit
+pub fn CIImage::magenta_image() -> Self
+pub fn CIImage::metal_texture(Self) -> @Metal.MTLTexture? raise @Objc2Runtime.CocoaError
+pub fn CIImage::metal_texture_available() -> Bool
+pub fn CIImage::new() -> Self
+pub fn CIImage::new_with_bitmap_data(@Foundation.NSData, bytes_per_row~ : UInt64, size~ : @CoreFoundation.CGSize, format~ : Int32, color_space? : @CoreGraphics.CGColorSpace) -> Self
+pub fn CIImage::new_with_cg_image(@CoreGraphics.CGImage) -> Self
+pub fn CIImage::new_with_cg_image_options(@CoreGraphics.CGImage, options? : @Foundation.NSDictionary) -> Self
+pub fn CIImage::new_with_cg_image_source(@ImageIO.CGImageSource, index~ : UInt64, options? : @Foundation.NSDictionary) -> Self
+pub fn CIImage::new_with_cg_layer(@CoreGraphics.CGLayer) -> Self
+pub fn CIImage::new_with_cg_layer_options(@CoreGraphics.CGLayer, options? : @Foundation.NSDictionary) -> Self
+pub fn CIImage::new_with_color(CIColor) -> Self
+pub fn CIImage::new_with_contents_of_url(@Foundation.NSURL) -> Self?
+pub fn CIImage::new_with_contents_of_url_options(@Foundation.NSURL, options? : @Foundation.NSDictionary) -> Self?
+pub fn CIImage::new_with_cv_image_buffer(@CoreVideo.CVImageBuffer) -> Self
+pub fn CIImage::new_with_cv_image_buffer_options(@CoreVideo.CVImageBuffer, options? : @Foundation.NSDictionary) -> Self
+pub fn CIImage::new_with_cv_pixel_buffer(@CoreVideo.CVPixelBuffer) -> Self
+pub fn CIImage::new_with_cv_pixel_buffer_options(@CoreVideo.CVPixelBuffer, options? : @Foundation.NSDictionary) -> Self
+pub fn CIImage::new_with_data(@Foundation.NSData) -> Self?
+pub fn CIImage::new_with_data_options(@Foundation.NSData, options? : @Foundation.NSDictionary) -> Self?
+pub fn CIImage::new_with_depth_data(@Foundation.NSObject) -> Self?
+pub fn CIImage::new_with_depth_data_options(@Foundation.NSObject, options? : @Foundation.NSDictionary) -> Self?
+pub fn CIImage::new_with_image_provider_size__format_color_space_options(@Foundation.NSObject, UInt64, UInt64, Int32, color_space? : @CoreGraphics.CGColorSpace, options? : @Foundation.NSDictionary) -> Self
+pub fn CIImage::new_with_io_surface(@IOSurface.IOSurface) -> Self
+pub fn CIImage::new_with_io_surface_options(@IOSurface.IOSurface, options? : @Foundation.NSDictionary) -> Self
+pub fn CIImage::new_with_io_surface_plane(@IOSurface.IOSurface, UInt64, format~ : Int32, options? : @Foundation.NSDictionary) -> Self
+pub fn CIImage::new_with_mtl_texture(@Metal.MTLTexture, options? : @Foundation.NSDictionary) -> Self?
+pub fn CIImage::new_with_portait_effects_matte(@Foundation.NSObject) -> Self?
+pub fn CIImage::new_with_portait_effects_matte_options(@Foundation.NSObject, options? : @Foundation.NSDictionary) -> Self?
+pub fn CIImage::new_with_semantic_segmentation_matte(@Foundation.NSObject) -> Self?
+pub fn CIImage::new_with_semantic_segmentation_matte_options(@Foundation.NSObject, options? : @Foundation.NSDictionary) -> Self?
+pub fn CIImage::new_with_texture_size_flipped_color_space(UInt32, @CoreFoundation.CGSize, Bool, color_space? : @CoreGraphics.CGColorSpace) -> Self
+pub fn CIImage::new_with_texture_size_flipped_options(UInt32, @CoreFoundation.CGSize, Bool, options? : @Foundation.NSDictionary) -> Self
+pub fn CIImage::not_equal(Self, Self) -> Bool
+pub fn CIImage::output(Self, &Logger) -> Unit
+pub fn CIImage::pixel_buffer(Self) -> @CoreVideo.CVPixelBuffer
+pub fn CIImage::portrait_effects_matte(Self) -> @Foundation.NSObject?
+pub fn CIImage::properties(Self) -> @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSObject]
+pub fn CIImage::red_image() -> Self
+pub fn CIImage::region_of_interest_for_image(Self, Self, in_rect~ : @CoreFoundation.CGRect) -> @CoreFoundation.CGRect
+pub fn CIImage::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CIImage::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn CIImage::semantic_segmentation_matte(Self) -> @Foundation.NSObject?
+pub fn[S : @Foundation.ToNSString] CIImage::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CIImage::set_version(Int64) -> Unit
+pub fn CIImage::static_class() -> @Objc2Runtime.Class?
+pub fn CIImage::superclass() -> @Objc2Runtime.Class
+pub fn CIImage::supports_secure_coding() -> Bool
+pub fn CIImage::tap(Self, (Self) -> Unit) -> Self
+pub fn CIImage::to_string(Self) -> String
+pub fn CIImage::url(Self) -> @Foundation.NSURL?
+pub fn CIImage::use_stored_accessor() -> Bool
+pub fn CIImage::version() -> Int64
+pub fn CIImage::white_image() -> Self
+pub fn CIImage::yellow_image() -> Self
+pub impl Eq for CIImage
+pub impl Hash for CIImage
+pub impl Show for CIImage
+pub impl IsCIImage for CIImage
+pub impl @Foundation.IsNSObject for CIImage
+pub impl @Objc2Runtime.ObjCObject for CIImage
+
+pub struct CIImageAccumulator(@Objc2Runtime.Object)
+pub fn CIImageAccumulator::access_instance_variables_directly() -> Bool
+pub fn CIImageAccumulator::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CIImageAccumulator::alloc() -> Self
+pub fn CIImageAccumulator::as_ciimageaccumulator(Self) -> Self
+pub fn CIImageAccumulator::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CIImageAccumulator::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CIImageAccumulator::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CIImageAccumulator::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CIImageAccumulator::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CIImageAccumulator::cast(S) -> Self?
+pub fn CIImageAccumulator::class() -> @Objc2Runtime.Class
+pub fn CIImageAccumulator::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CIImageAccumulator::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CIImageAccumulator::clear(Self) -> Unit
+pub fn CIImageAccumulator::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CIImageAccumulator::debug_description() -> String?
+pub fn CIImageAccumulator::description() -> String?
+pub fn CIImageAccumulator::equal(Self, Self) -> Bool
+pub fn CIImageAccumulator::extent(Self) -> @CoreFoundation.CGRect
+pub fn CIImageAccumulator::format(Self) -> Int32
+pub fn CIImageAccumulator::from_object(@Objc2Runtime.Object) -> Self
+pub fn CIImageAccumulator::hash() -> UInt64
+pub fn CIImageAccumulator::hash_combine(Self, Hasher) -> Unit
+pub fn CIImageAccumulator::image(Self) -> CIImage
+pub fn CIImageAccumulator::image_accumulator_with_extent(@CoreFoundation.CGRect, format~ : Int32) -> Self?
+pub fn CIImageAccumulator::image_accumulator_with_extent_format_color_space(@CoreFoundation.CGRect, Int32, @CoreGraphics.CGColorSpace) -> Self?
+pub fn CIImageAccumulator::init(Self) -> Self
+pub fn CIImageAccumulator::init_with_extent(Self, @CoreFoundation.CGRect, format~ : Int32) -> Self?
+pub fn CIImageAccumulator::init_with_extent_format_color_space(Self, @CoreFoundation.CGRect, Int32, @CoreGraphics.CGColorSpace) -> Self?
+pub fn CIImageAccumulator::initialize() -> Unit
+pub fn CIImageAccumulator::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CIImageAccumulator::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CIImageAccumulator::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CIImageAccumulator::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CIImageAccumulator::load() -> Unit
+pub fn CIImageAccumulator::new() -> Self
+pub fn CIImageAccumulator::new_with_extent(@CoreFoundation.CGRect, format~ : Int32) -> Self?
+pub fn CIImageAccumulator::new_with_extent_format_color_space(@CoreFoundation.CGRect, Int32, @CoreGraphics.CGColorSpace) -> Self?
+pub fn CIImageAccumulator::not_equal(Self, Self) -> Bool
+pub fn CIImageAccumulator::output(Self, &Logger) -> Unit
+pub fn CIImageAccumulator::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CIImageAccumulator::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn CIImageAccumulator::set_image(Self, CIImage) -> Unit
+pub fn CIImageAccumulator::set_image_dirty_rect(Self, CIImage, @CoreFoundation.CGRect) -> Unit
+pub fn[S : @Foundation.ToNSString] CIImageAccumulator::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CIImageAccumulator::set_version(Int64) -> Unit
+pub fn CIImageAccumulator::static_class() -> @Objc2Runtime.Class?
+pub fn CIImageAccumulator::superclass() -> @Objc2Runtime.Class
+pub fn CIImageAccumulator::tap(Self, (Self) -> Unit) -> Self
+pub fn CIImageAccumulator::to_string(Self) -> String
+pub fn CIImageAccumulator::use_stored_accessor() -> Bool
+pub fn CIImageAccumulator::version() -> Int64
+pub impl Eq for CIImageAccumulator
+pub impl Hash for CIImageAccumulator
+pub impl Show for CIImageAccumulator
+pub impl IsCIImageAccumulator for CIImageAccumulator
+pub impl @Foundation.IsNSObject for CIImageAccumulator
+pub impl @Objc2Runtime.ObjCObject for CIImageAccumulator
+
+pub struct CIImageProcessorInput(@Objc2Runtime.Object)
+pub fn CIImageProcessorInput::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CIImageProcessorInput::as_ciimageprocessorinput(Self) -> Self
+pub fn CIImageProcessorInput::as_object(Self) -> @Objc2Runtime.Object
+pub fn CIImageProcessorInput::base_address(Self) -> @Objc2Runtime.Ptr
+pub fn CIImageProcessorInput::bytes_per_row(Self) -> UInt64
+pub fn[S : @Objc2Runtime.ObjCObject] CIImageProcessorInput::cast(S) -> Self?
+pub fn CIImageProcessorInput::digest(Self) -> UInt64
+pub fn CIImageProcessorInput::equal(Self, Self) -> Bool
+pub fn CIImageProcessorInput::format(Self) -> Int32
+pub fn CIImageProcessorInput::from_object(@Objc2Runtime.Object) -> Self
+pub fn CIImageProcessorInput::hash(Self) -> Int32
+pub fn CIImageProcessorInput::hash_combine(Self, Hasher) -> Unit
+pub fn CIImageProcessorInput::metal_texture(Self) -> @Metal.MTLTexture?
+pub fn CIImageProcessorInput::not_equal(Self, Self) -> Bool
+pub fn CIImageProcessorInput::on_base_address(@Objc2Runtime.ClassDecl, (Self) -> @Objc2Runtime.Ptr) -> @Objc2Runtime.ClassDecl
+pub fn CIImageProcessorInput::on_bytes_per_row(@Objc2Runtime.ClassDecl, (Self) -> UInt64) -> @Objc2Runtime.ClassDecl
+pub fn CIImageProcessorInput::on_digest(@Objc2Runtime.ClassDecl, (Self) -> UInt64) -> @Objc2Runtime.ClassDecl
+pub fn CIImageProcessorInput::on_format(@Objc2Runtime.ClassDecl, (Self) -> Int32) -> @Objc2Runtime.ClassDecl
+pub fn CIImageProcessorInput::on_metal_texture(@Objc2Runtime.ClassDecl, (Self) -> @Metal.MTLTexture?) -> @Objc2Runtime.ClassDecl
+pub fn CIImageProcessorInput::on_pixel_buffer(@Objc2Runtime.ClassDecl, (Self) -> @CoreVideo.CVPixelBuffer?) -> @Objc2Runtime.ClassDecl
+pub fn CIImageProcessorInput::on_region(@Objc2Runtime.ClassDecl, (Self) -> @CoreFoundation.CGRect) -> @Objc2Runtime.ClassDecl
+pub fn CIImageProcessorInput::on_roi_tile_count(@Objc2Runtime.ClassDecl, (Self) -> UInt64) -> @Objc2Runtime.ClassDecl
+pub fn CIImageProcessorInput::on_roi_tile_index(@Objc2Runtime.ClassDecl, (Self) -> UInt64) -> @Objc2Runtime.ClassDecl
+pub fn CIImageProcessorInput::on_surface(@Objc2Runtime.ClassDecl, (Self) -> @IOSurface.IOSurface) -> @Objc2Runtime.ClassDecl
+pub fn CIImageProcessorInput::output(Self, &Logger) -> Unit
+pub fn CIImageProcessorInput::pixel_buffer(Self) -> @CoreVideo.CVPixelBuffer
+pub fn CIImageProcessorInput::region(Self) -> @CoreFoundation.CGRect
+pub fn CIImageProcessorInput::roi_tile_count(Self) -> UInt64
+pub fn CIImageProcessorInput::roi_tile_index(Self) -> UInt64
+pub fn CIImageProcessorInput::static_class() -> @Objc2Runtime.Class?
+pub fn CIImageProcessorInput::surface(Self) -> @IOSurface.IOSurface
+pub fn CIImageProcessorInput::tap(Self, (Self) -> Unit) -> Self
+pub fn CIImageProcessorInput::to_string(Self) -> String
+pub impl Eq for CIImageProcessorInput
+pub impl Hash for CIImageProcessorInput
+pub impl Show for CIImageProcessorInput
+pub impl IsCIImageProcessorInput for CIImageProcessorInput
+pub impl @Objc2Runtime.ObjCObject for CIImageProcessorInput
+
+pub struct CIImageProcessorKernel(@Objc2Runtime.Object)
+pub fn CIImageProcessorKernel::access_instance_variables_directly() -> Bool
+pub fn CIImageProcessorKernel::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CIImageProcessorKernel::alloc() -> Self
+pub fn CIImageProcessorKernel::apply_with_extent(@CoreFoundation.CGRect, inputs? : @Foundation.NSArrayOf[CIImage], arguments? : @Foundation.NSDictionary) -> CIImage raise @Objc2Runtime.CocoaError
+pub fn CIImageProcessorKernel::apply_with_extents(@Foundation.NSArrayOf[CIVector], inputs? : @Foundation.NSArrayOf[CIImage], arguments? : @Foundation.NSDictionary) -> @Foundation.NSArrayOf[CIImage] raise @Objc2Runtime.CocoaError
+pub fn CIImageProcessorKernel::apply_with_extents_available() -> Bool
+pub fn CIImageProcessorKernel::apply_with_tiled_extent(@Foundation.NSArrayOf[CIVector], inputs? : @Foundation.NSArrayOf[CIImage], arguments? : @Foundation.NSDictionary) -> CIImage raise @Objc2Runtime.CocoaError
+pub fn CIImageProcessorKernel::apply_with_tiled_extent_available() -> Bool
+pub fn CIImageProcessorKernel::as_ciimageprocessorkernel(Self) -> Self
+pub fn CIImageProcessorKernel::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CIImageProcessorKernel::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CIImageProcessorKernel::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CIImageProcessorKernel::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CIImageProcessorKernel::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CIImageProcessorKernel::cast(S) -> Self?
+pub fn CIImageProcessorKernel::class() -> @Objc2Runtime.Class
+pub fn CIImageProcessorKernel::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CIImageProcessorKernel::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CIImageProcessorKernel::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CIImageProcessorKernel::debug_description() -> String?
+pub fn CIImageProcessorKernel::description() -> String?
+pub fn CIImageProcessorKernel::equal(Self, Self) -> Bool
+pub fn CIImageProcessorKernel::format_for_input_at_index(Int32) -> Int32
+pub fn CIImageProcessorKernel::from_object(@Objc2Runtime.Object) -> Self
+pub fn CIImageProcessorKernel::hash() -> UInt64
+pub fn CIImageProcessorKernel::hash_combine(Self, Hasher) -> Unit
+pub fn CIImageProcessorKernel::init(Self) -> Self
+pub fn CIImageProcessorKernel::initialize() -> Unit
+pub fn CIImageProcessorKernel::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CIImageProcessorKernel::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CIImageProcessorKernel::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CIImageProcessorKernel::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CIImageProcessorKernel::load() -> Unit
+pub fn CIImageProcessorKernel::new() -> Self
+pub fn CIImageProcessorKernel::not_equal(Self, Self) -> Bool
+pub fn CIImageProcessorKernel::output(Self, &Logger) -> Unit
+pub fn CIImageProcessorKernel::output_format() -> Int32
+pub fn CIImageProcessorKernel::output_format_at_index(Int32, arguments? : @Foundation.NSDictionary) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn CIImageProcessorKernel::output_format_at_index_available() -> Bool
+pub fn CIImageProcessorKernel::output_is_opaque() -> Bool
+pub fn CIImageProcessorKernel::process_with_inputs_arguments_output(@Foundation.NSArrayOf[CIImageProcessorInput]?, @Foundation.NSDictionary?, CIImageProcessorOutput) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CIImageProcessorKernel::process_with_inputs_arguments_outputs(@Foundation.NSArrayOf[CIImageProcessorInput]?, @Foundation.NSDictionary?, @Foundation.NSArrayOf[CIImageProcessorOutput]) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CIImageProcessorKernel::process_with_inputs_arguments_outputs_available() -> Bool
+pub fn CIImageProcessorKernel::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CIImageProcessorKernel::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn CIImageProcessorKernel::roi_for_input(Int32, arguments~ : @Foundation.NSDictionary?, output_rect~ : @CoreFoundation.CGRect) -> @CoreFoundation.CGRect
+pub fn CIImageProcessorKernel::roi_tile_array_for_input(Int32, arguments~ : @Foundation.NSDictionary?, output_rect~ : @CoreFoundation.CGRect) -> @Foundation.NSArrayOf[CIVector]
+pub fn[S : @Foundation.ToNSString] CIImageProcessorKernel::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CIImageProcessorKernel::set_version(Int64) -> Unit
+pub fn CIImageProcessorKernel::static_class() -> @Objc2Runtime.Class?
+pub fn CIImageProcessorKernel::superclass() -> @Objc2Runtime.Class
+pub fn CIImageProcessorKernel::synchronize_inputs() -> Bool
+pub fn CIImageProcessorKernel::tap(Self, (Self) -> Unit) -> Self
+pub fn CIImageProcessorKernel::to_string(Self) -> String
+pub fn CIImageProcessorKernel::use_stored_accessor() -> Bool
+pub fn CIImageProcessorKernel::version() -> Int64
+pub impl Eq for CIImageProcessorKernel
+pub impl Hash for CIImageProcessorKernel
+pub impl Show for CIImageProcessorKernel
+pub impl IsCIImageProcessorKernel for CIImageProcessorKernel
+pub impl @Foundation.IsNSObject for CIImageProcessorKernel
+pub impl @Objc2Runtime.ObjCObject for CIImageProcessorKernel
+
+pub struct CIImageProcessorOutput(@Objc2Runtime.Object)
+pub fn CIImageProcessorOutput::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CIImageProcessorOutput::as_ciimageprocessoroutput(Self) -> Self
+pub fn CIImageProcessorOutput::as_object(Self) -> @Objc2Runtime.Object
+pub fn CIImageProcessorOutput::base_address(Self) -> @Objc2Runtime.Ptr
+pub fn CIImageProcessorOutput::bytes_per_row(Self) -> UInt64
+pub fn[S : @Objc2Runtime.ObjCObject] CIImageProcessorOutput::cast(S) -> Self?
+pub fn CIImageProcessorOutput::digest(Self) -> UInt64
+pub fn CIImageProcessorOutput::equal(Self, Self) -> Bool
+pub fn CIImageProcessorOutput::format(Self) -> Int32
+pub fn CIImageProcessorOutput::from_object(@Objc2Runtime.Object) -> Self
+pub fn CIImageProcessorOutput::hash(Self) -> Int32
+pub fn CIImageProcessorOutput::hash_combine(Self, Hasher) -> Unit
+pub fn CIImageProcessorOutput::metal_command_buffer(Self) -> @Metal.MTLCommandBuffer?
+pub fn CIImageProcessorOutput::metal_texture(Self) -> @Metal.MTLTexture?
+pub fn CIImageProcessorOutput::not_equal(Self, Self) -> Bool
+pub fn CIImageProcessorOutput::on_base_address(@Objc2Runtime.ClassDecl, (Self) -> @Objc2Runtime.Ptr) -> @Objc2Runtime.ClassDecl
+pub fn CIImageProcessorOutput::on_bytes_per_row(@Objc2Runtime.ClassDecl, (Self) -> UInt64) -> @Objc2Runtime.ClassDecl
+pub fn CIImageProcessorOutput::on_digest(@Objc2Runtime.ClassDecl, (Self) -> UInt64) -> @Objc2Runtime.ClassDecl
+pub fn CIImageProcessorOutput::on_format(@Objc2Runtime.ClassDecl, (Self) -> Int32) -> @Objc2Runtime.ClassDecl
+pub fn CIImageProcessorOutput::on_metal_command_buffer(@Objc2Runtime.ClassDecl, (Self) -> @Metal.MTLCommandBuffer?) -> @Objc2Runtime.ClassDecl
+pub fn CIImageProcessorOutput::on_metal_texture(@Objc2Runtime.ClassDecl, (Self) -> @Metal.MTLTexture?) -> @Objc2Runtime.ClassDecl
+pub fn CIImageProcessorOutput::on_pixel_buffer(@Objc2Runtime.ClassDecl, (Self) -> @CoreVideo.CVPixelBuffer?) -> @Objc2Runtime.ClassDecl
+pub fn CIImageProcessorOutput::on_region(@Objc2Runtime.ClassDecl, (Self) -> @CoreFoundation.CGRect) -> @Objc2Runtime.ClassDecl
+pub fn CIImageProcessorOutput::on_surface(@Objc2Runtime.ClassDecl, (Self) -> @IOSurface.IOSurface) -> @Objc2Runtime.ClassDecl
+pub fn CIImageProcessorOutput::on_temporary_pixel_buffer_with_identifier(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSString, UInt32, UInt64, UInt64, @Foundation.NSDictionary?) -> @CoreVideo.CVPixelBuffer?) -> @Objc2Runtime.ClassDecl
+pub fn CIImageProcessorOutput::on_temporary_surface_with_identifier(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSString, UInt32, UInt64, UInt64) -> @Foundation.NSObject?) -> @Objc2Runtime.ClassDecl
+pub fn CIImageProcessorOutput::output(Self, &Logger) -> Unit
+pub fn CIImageProcessorOutput::pixel_buffer(Self) -> @CoreVideo.CVPixelBuffer
+pub fn CIImageProcessorOutput::region(Self) -> @CoreFoundation.CGRect
+pub fn CIImageProcessorOutput::static_class() -> @Objc2Runtime.Class?
+pub fn CIImageProcessorOutput::surface(Self) -> @IOSurface.IOSurface
+pub fn CIImageProcessorOutput::tap(Self, (Self) -> Unit) -> Self
+pub fn[S : @Foundation.ToNSString] CIImageProcessorOutput::temporary_pixel_buffer_with_identifier(Self, S, format~ : UInt32, width~ : UInt64, height~ : UInt64, attributes? : @Foundation.NSDictionary) -> @CoreVideo.CVPixelBuffer raise @Objc2Runtime.CocoaError
+pub fn CIImageProcessorOutput::temporary_pixel_buffer_with_identifier_available() -> Bool
+pub fn[S : @Foundation.ToNSString] CIImageProcessorOutput::temporary_surface_with_identifier(Self, S, format~ : UInt32, width~ : UInt64, height~ : UInt64) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError
+pub fn CIImageProcessorOutput::temporary_surface_with_identifier_available() -> Bool
+pub fn CIImageProcessorOutput::to_string(Self) -> String
+pub impl Eq for CIImageProcessorOutput
+pub impl Hash for CIImageProcessorOutput
+pub impl Show for CIImageProcessorOutput
+pub impl IsCIImageProcessorOutput for CIImageProcessorOutput
+pub impl @Objc2Runtime.ObjCObject for CIImageProcessorOutput
+
+pub struct CIKernel(@Objc2Runtime.Object)
+pub fn CIKernel::access_instance_variables_directly() -> Bool
+pub fn CIKernel::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CIKernel::alloc() -> Self
+pub fn CIKernel::apply_with_extent(Self, @CoreFoundation.CGRect, roi_callback~ : (Int32, @CoreFoundation.CGRect) -> @CoreFoundation.CGRect, arguments? : @Foundation.NSArray) -> CIImage?
+pub fn CIKernel::apply_with_extent_raw(Self, @CoreFoundation.CGRect, roi_callback~ : @Objc2Runtime.Block, arguments? : @Foundation.NSArray) -> CIImage?
+pub fn CIKernel::as_cikernel(Self) -> Self
+pub fn CIKernel::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CIKernel::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CIKernel::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CIKernel::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CIKernel::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CIKernel::cast(S) -> Self?
+pub fn CIKernel::class() -> @Objc2Runtime.Class
+pub fn CIKernel::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CIKernel::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CIKernel::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CIKernel::debug_description() -> String?
+pub fn CIKernel::description() -> String?
+pub fn CIKernel::equal(Self, Self) -> Bool
+pub fn CIKernel::from_object(@Objc2Runtime.Object) -> Self
+pub fn CIKernel::hash() -> UInt64
+pub fn CIKernel::hash_combine(Self, Hasher) -> Unit
+pub fn CIKernel::init(Self) -> Self
+pub fn CIKernel::initialize() -> Unit
+pub fn CIKernel::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CIKernel::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CIKernel::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn CIKernel::kernel_names_from_metal_library_data(@Foundation.NSData) -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn[S : @Foundation.ToNSString] CIKernel::kernel_with_function_name(S, from_metal_library_data~ : @Foundation.NSData) -> Self raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] CIKernel::kernel_with_function_name_from_metal_library_data_output_pixel_format(S, @Foundation.NSData, Int32) -> Self raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] CIKernel::kernel_with_string(S) -> Self?
+pub fn[S : @Foundation.ToNSString] CIKernel::kernels_with_metal_string(S) -> @Foundation.NSArrayOf[Self] raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] CIKernel::kernels_with_string(S) -> @Foundation.NSArrayOf[Self]?
+pub fn[S : @Foundation.ToNSString] CIKernel::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CIKernel::load() -> Unit
+pub fn CIKernel::name(Self) -> String
+pub fn CIKernel::new() -> Self
+pub fn CIKernel::not_equal(Self, Self) -> Bool
+pub fn CIKernel::output(Self, &Logger) -> Unit
+pub fn CIKernel::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CIKernel::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CIKernel::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CIKernel::set_roi_selector(Self, @Objc2Runtime.Sel) -> Unit
+pub fn CIKernel::set_version(Int64) -> Unit
+pub fn CIKernel::static_class() -> @Objc2Runtime.Class?
+pub fn CIKernel::superclass() -> @Objc2Runtime.Class
+pub fn CIKernel::tap(Self, (Self) -> Unit) -> Self
+pub fn CIKernel::to_string(Self) -> String
+pub fn CIKernel::use_stored_accessor() -> Bool
+pub fn CIKernel::version() -> Int64
+pub impl Eq for CIKernel
+pub impl Hash for CIKernel
+pub impl Show for CIKernel
+pub impl IsCIKernel for CIKernel
+pub impl @Foundation.IsNSObject for CIKernel
+pub impl @Objc2Runtime.ObjCObject for CIKernel
+
+pub struct CIPDF417CodeDescriptor(@Objc2Runtime.Object)
+pub fn CIPDF417CodeDescriptor::access_instance_variables_directly() -> Bool
+pub fn CIPDF417CodeDescriptor::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CIPDF417CodeDescriptor::alloc() -> Self
+pub fn CIPDF417CodeDescriptor::as_cibarcodedescriptor(Self) -> CIBarcodeDescriptor
+pub fn CIPDF417CodeDescriptor::as_cipdf417codedescriptor(Self) -> Self
+pub fn CIPDF417CodeDescriptor::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CIPDF417CodeDescriptor::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CIPDF417CodeDescriptor::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CIPDF417CodeDescriptor::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CIPDF417CodeDescriptor::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CIPDF417CodeDescriptor::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CIPDF417CodeDescriptor::cast(S) -> Self?
+pub fn CIPDF417CodeDescriptor::class() -> @Objc2Runtime.Class
+pub fn CIPDF417CodeDescriptor::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CIPDF417CodeDescriptor::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CIPDF417CodeDescriptor::column_count(Self) -> Int64
+pub fn CIPDF417CodeDescriptor::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CIPDF417CodeDescriptor::debug_description() -> String?
+pub fn CIPDF417CodeDescriptor::description() -> String?
+pub fn CIPDF417CodeDescriptor::descriptor_with_payload(@Foundation.NSData, is_compact~ : Bool, row_count~ : Int64, column_count~ : Int64) -> Self?
+pub fn CIPDF417CodeDescriptor::equal(Self, Self) -> Bool
+pub fn CIPDF417CodeDescriptor::error_corrected_payload(Self) -> @Foundation.NSData
+pub fn CIPDF417CodeDescriptor::from_object(@Objc2Runtime.Object) -> Self
+pub fn CIPDF417CodeDescriptor::hash() -> UInt64
+pub fn CIPDF417CodeDescriptor::hash_combine(Self, Hasher) -> Unit
+pub fn CIPDF417CodeDescriptor::init(Self) -> Self
+pub fn CIPDF417CodeDescriptor::init_with_payload(Self, @Foundation.NSData, is_compact~ : Bool, row_count~ : Int64, column_count~ : Int64) -> Self?
+pub fn CIPDF417CodeDescriptor::initialize() -> Unit
+pub fn CIPDF417CodeDescriptor::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CIPDF417CodeDescriptor::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CIPDF417CodeDescriptor::is_compact(Self) -> Bool
+pub fn CIPDF417CodeDescriptor::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CIPDF417CodeDescriptor::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CIPDF417CodeDescriptor::load() -> Unit
+pub fn CIPDF417CodeDescriptor::new() -> Self
+pub fn CIPDF417CodeDescriptor::new_with_payload(@Foundation.NSData, is_compact~ : Bool, row_count~ : Int64, column_count~ : Int64) -> Self?
+pub fn CIPDF417CodeDescriptor::not_equal(Self, Self) -> Bool
+pub fn CIPDF417CodeDescriptor::output(Self, &Logger) -> Unit
+pub fn CIPDF417CodeDescriptor::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CIPDF417CodeDescriptor::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn CIPDF417CodeDescriptor::row_count(Self) -> Int64
+pub fn[S : @Foundation.ToNSString] CIPDF417CodeDescriptor::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CIPDF417CodeDescriptor::set_version(Int64) -> Unit
+pub fn CIPDF417CodeDescriptor::static_class() -> @Objc2Runtime.Class?
+pub fn CIPDF417CodeDescriptor::superclass() -> @Objc2Runtime.Class
+pub fn CIPDF417CodeDescriptor::supports_secure_coding() -> Bool
+pub fn CIPDF417CodeDescriptor::tap(Self, (Self) -> Unit) -> Self
+pub fn CIPDF417CodeDescriptor::to_string(Self) -> String
+pub fn CIPDF417CodeDescriptor::use_stored_accessor() -> Bool
+pub fn CIPDF417CodeDescriptor::version() -> Int64
+pub impl Eq for CIPDF417CodeDescriptor
+pub impl Hash for CIPDF417CodeDescriptor
+pub impl Show for CIPDF417CodeDescriptor
+pub impl IsCIBarcodeDescriptor for CIPDF417CodeDescriptor
+pub impl IsCIPDF417CodeDescriptor for CIPDF417CodeDescriptor
+pub impl @Foundation.IsNSObject for CIPDF417CodeDescriptor
+pub impl @Objc2Runtime.ObjCObject for CIPDF417CodeDescriptor
+
+pub struct CIPlugIn(@Objc2Runtime.Object)
+pub fn CIPlugIn::access_instance_variables_directly() -> Bool
+pub fn CIPlugIn::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CIPlugIn::alloc() -> Self
+pub fn CIPlugIn::as_ciplugin(Self) -> Self
+pub fn CIPlugIn::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CIPlugIn::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CIPlugIn::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CIPlugIn::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CIPlugIn::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CIPlugIn::cast(S) -> Self?
+pub fn CIPlugIn::class() -> @Objc2Runtime.Class
+pub fn CIPlugIn::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CIPlugIn::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CIPlugIn::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CIPlugIn::debug_description() -> String?
+pub fn CIPlugIn::description() -> String?
+pub fn CIPlugIn::equal(Self, Self) -> Bool
+pub fn CIPlugIn::from_object(@Objc2Runtime.Object) -> Self
+pub fn CIPlugIn::hash() -> UInt64
+pub fn CIPlugIn::hash_combine(Self, Hasher) -> Unit
+pub fn CIPlugIn::init(Self) -> Self
+pub fn CIPlugIn::initialize() -> Unit
+pub fn CIPlugIn::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CIPlugIn::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CIPlugIn::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CIPlugIn::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CIPlugIn::load() -> Unit
+pub fn CIPlugIn::load_all_plug_ins() -> Unit
+pub fn CIPlugIn::load_non_executable_plug_in(@Foundation.NSURL) -> Unit
+pub fn CIPlugIn::load_non_executable_plug_ins() -> Unit
+pub fn CIPlugIn::load_plug_in_allow_executable_code(@Foundation.NSURL, Bool) -> Unit
+pub fn CIPlugIn::load_plug_in_allow_non_executable(@Foundation.NSURL, Bool) -> Unit
+pub fn CIPlugIn::new() -> Self
+pub fn CIPlugIn::not_equal(Self, Self) -> Bool
+pub fn CIPlugIn::output(Self, &Logger) -> Unit
+pub fn CIPlugIn::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CIPlugIn::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CIPlugIn::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CIPlugIn::set_version(Int64) -> Unit
+pub fn CIPlugIn::static_class() -> @Objc2Runtime.Class?
+pub fn CIPlugIn::superclass() -> @Objc2Runtime.Class
+pub fn CIPlugIn::tap(Self, (Self) -> Unit) -> Self
+pub fn CIPlugIn::to_string(Self) -> String
+pub fn CIPlugIn::use_stored_accessor() -> Bool
+pub fn CIPlugIn::version() -> Int64
+pub impl Eq for CIPlugIn
+pub impl Hash for CIPlugIn
+pub impl Show for CIPlugIn
+pub impl IsCIPlugIn for CIPlugIn
+pub impl @Foundation.IsNSObject for CIPlugIn
+pub impl @Objc2Runtime.ObjCObject for CIPlugIn
+
+pub struct CIPlugInRegistration(@Objc2Runtime.Object)
+pub fn CIPlugInRegistration::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CIPlugInRegistration::as_cipluginregistration(Self) -> Self
+pub fn CIPlugInRegistration::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] CIPlugInRegistration::cast(S) -> Self?
+pub fn CIPlugInRegistration::equal(Self, Self) -> Bool
+pub fn CIPlugInRegistration::from_object(@Objc2Runtime.Object) -> Self
+pub fn CIPlugInRegistration::hash(Self) -> Int32
+pub fn CIPlugInRegistration::hash_combine(Self, Hasher) -> Unit
+pub fn CIPlugInRegistration::load(Self, Bytes) -> Bool
+pub fn CIPlugInRegistration::not_equal(Self, Self) -> Bool
+pub fn CIPlugInRegistration::on_load(@Objc2Runtime.ClassDecl, (Self, @Objc2Runtime.Ptr) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn CIPlugInRegistration::output(Self, &Logger) -> Unit
+pub fn CIPlugInRegistration::static_class() -> @Objc2Runtime.Class?
+pub fn CIPlugInRegistration::tap(Self, (Self) -> Unit) -> Self
+pub fn CIPlugInRegistration::to_string(Self) -> String
+pub impl Eq for CIPlugInRegistration
+pub impl Hash for CIPlugInRegistration
+pub impl Show for CIPlugInRegistration
+pub impl IsCIPlugInRegistration for CIPlugInRegistration
+pub impl @Objc2Runtime.ObjCObject for CIPlugInRegistration
+
+pub struct CIQRCodeDescriptor(@Objc2Runtime.Object)
+pub fn CIQRCodeDescriptor::access_instance_variables_directly() -> Bool
+pub fn CIQRCodeDescriptor::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CIQRCodeDescriptor::alloc() -> Self
+pub fn CIQRCodeDescriptor::as_cibarcodedescriptor(Self) -> CIBarcodeDescriptor
+pub fn CIQRCodeDescriptor::as_ciqrcodedescriptor(Self) -> Self
+pub fn CIQRCodeDescriptor::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CIQRCodeDescriptor::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CIQRCodeDescriptor::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CIQRCodeDescriptor::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CIQRCodeDescriptor::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CIQRCodeDescriptor::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CIQRCodeDescriptor::cast(S) -> Self?
+pub fn CIQRCodeDescriptor::class() -> @Objc2Runtime.Class
+pub fn CIQRCodeDescriptor::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CIQRCodeDescriptor::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CIQRCodeDescriptor::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CIQRCodeDescriptor::debug_description() -> String?
+pub fn CIQRCodeDescriptor::description() -> String?
+pub fn CIQRCodeDescriptor::descriptor_with_payload(@Foundation.NSData, symbol_version~ : Int64, mask_pattern~ : Int32, error_correction_level~ : CIQRCodeErrorCorrectionLevel) -> Self?
+pub fn CIQRCodeDescriptor::equal(Self, Self) -> Bool
+pub fn CIQRCodeDescriptor::error_corrected_payload(Self) -> @Foundation.NSData
+pub fn CIQRCodeDescriptor::error_correction_level(Self) -> CIQRCodeErrorCorrectionLevel
+pub fn CIQRCodeDescriptor::from_object(@Objc2Runtime.Object) -> Self
+pub fn CIQRCodeDescriptor::hash() -> UInt64
+pub fn CIQRCodeDescriptor::hash_combine(Self, Hasher) -> Unit
+pub fn CIQRCodeDescriptor::init(Self) -> Self
+pub fn CIQRCodeDescriptor::init_with_payload(Self, @Foundation.NSData, symbol_version~ : Int64, mask_pattern~ : Int32, error_correction_level~ : CIQRCodeErrorCorrectionLevel) -> Self?
+pub fn CIQRCodeDescriptor::initialize() -> Unit
+pub fn CIQRCodeDescriptor::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CIQRCodeDescriptor::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CIQRCodeDescriptor::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CIQRCodeDescriptor::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CIQRCodeDescriptor::load() -> Unit
+pub fn CIQRCodeDescriptor::mask_pattern(Self) -> Int32
+pub fn CIQRCodeDescriptor::new() -> Self
+pub fn CIQRCodeDescriptor::new_with_payload(@Foundation.NSData, symbol_version~ : Int64, mask_pattern~ : Int32, error_correction_level~ : CIQRCodeErrorCorrectionLevel) -> Self?
+pub fn CIQRCodeDescriptor::not_equal(Self, Self) -> Bool
+pub fn CIQRCodeDescriptor::output(Self, &Logger) -> Unit
+pub fn CIQRCodeDescriptor::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CIQRCodeDescriptor::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CIQRCodeDescriptor::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CIQRCodeDescriptor::set_version(Int64) -> Unit
+pub fn CIQRCodeDescriptor::static_class() -> @Objc2Runtime.Class?
+pub fn CIQRCodeDescriptor::superclass() -> @Objc2Runtime.Class
+pub fn CIQRCodeDescriptor::supports_secure_coding() -> Bool
+pub fn CIQRCodeDescriptor::symbol_version(Self) -> Int64
+pub fn CIQRCodeDescriptor::tap(Self, (Self) -> Unit) -> Self
+pub fn CIQRCodeDescriptor::to_string(Self) -> String
+pub fn CIQRCodeDescriptor::use_stored_accessor() -> Bool
+pub fn CIQRCodeDescriptor::version() -> Int64
+pub impl Eq for CIQRCodeDescriptor
+pub impl Hash for CIQRCodeDescriptor
+pub impl Show for CIQRCodeDescriptor
+pub impl IsCIBarcodeDescriptor for CIQRCodeDescriptor
+pub impl IsCIQRCodeDescriptor for CIQRCodeDescriptor
+pub impl @Foundation.IsNSObject for CIQRCodeDescriptor
+pub impl @Objc2Runtime.ObjCObject for CIQRCodeDescriptor
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CIQRCodeErrorCorrectionLevel(Int64)
+pub fn CIQRCodeErrorCorrectionLevel::compare(Self, Self) -> Int32
+pub fn CIQRCodeErrorCorrectionLevel::equal(Self, Self) -> Bool
+pub fn CIQRCodeErrorCorrectionLevel::from_raw(Int64) -> Self
+pub fn CIQRCodeErrorCorrectionLevel::h() -> Self
+pub fn CIQRCodeErrorCorrectionLevel::hash(Self) -> Int32
+pub fn CIQRCodeErrorCorrectionLevel::hash_combine(Self, Hasher) -> Unit
+pub fn CIQRCodeErrorCorrectionLevel::l() -> Self
+pub fn CIQRCodeErrorCorrectionLevel::m() -> Self
+pub fn CIQRCodeErrorCorrectionLevel::not_equal(Self, Self) -> Bool
+pub fn CIQRCodeErrorCorrectionLevel::op_ge(Self, Self) -> Bool
+pub fn CIQRCodeErrorCorrectionLevel::op_gt(Self, Self) -> Bool
+pub fn CIQRCodeErrorCorrectionLevel::op_le(Self, Self) -> Bool
+pub fn CIQRCodeErrorCorrectionLevel::op_lt(Self, Self) -> Bool
+pub fn CIQRCodeErrorCorrectionLevel::output(Self, &Logger) -> Unit
+pub fn CIQRCodeErrorCorrectionLevel::q() -> Self
+pub fn CIQRCodeErrorCorrectionLevel::to_raw(Self) -> Int64
+pub fn CIQRCodeErrorCorrectionLevel::to_repr(Self) -> @debug.Repr
+pub fn CIQRCodeErrorCorrectionLevel::to_string(Self) -> String
+pub impl Show for CIQRCodeErrorCorrectionLevel
+pub impl @Objc2Runtime.CEnum for CIQRCodeErrorCorrectionLevel
+
+pub struct CIQRCodeFeature(@Objc2Runtime.Object)
+pub fn CIQRCodeFeature::access_instance_variables_directly() -> Bool
+pub fn CIQRCodeFeature::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CIQRCodeFeature::alloc() -> Self
+pub fn CIQRCodeFeature::as_cifeature(Self) -> CIFeature
+pub fn CIQRCodeFeature::as_ciqrcodefeature(Self) -> Self
+pub fn CIQRCodeFeature::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CIQRCodeFeature::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CIQRCodeFeature::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CIQRCodeFeature::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CIQRCodeFeature::bottom_left(Self) -> @CoreFoundation.CGPoint
+pub fn CIQRCodeFeature::bottom_right(Self) -> @CoreFoundation.CGPoint
+pub fn CIQRCodeFeature::bounds(Self) -> @CoreFoundation.CGRect
+pub fn CIQRCodeFeature::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CIQRCodeFeature::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CIQRCodeFeature::cast(S) -> Self?
+pub fn CIQRCodeFeature::class() -> @Objc2Runtime.Class
+pub fn CIQRCodeFeature::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CIQRCodeFeature::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CIQRCodeFeature::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CIQRCodeFeature::debug_description() -> String?
+pub fn CIQRCodeFeature::description() -> String?
+pub fn CIQRCodeFeature::equal(Self, Self) -> Bool
+pub fn CIQRCodeFeature::from_object(@Objc2Runtime.Object) -> Self
+pub fn CIQRCodeFeature::hash() -> UInt64
+pub fn CIQRCodeFeature::hash_combine(Self, Hasher) -> Unit
+pub fn CIQRCodeFeature::init(Self) -> Self
+pub fn CIQRCodeFeature::initialize() -> Unit
+pub fn CIQRCodeFeature::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CIQRCodeFeature::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CIQRCodeFeature::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CIQRCodeFeature::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CIQRCodeFeature::load() -> Unit
+pub fn CIQRCodeFeature::message_string(Self) -> String?
+pub fn CIQRCodeFeature::new() -> Self
+pub fn CIQRCodeFeature::not_equal(Self, Self) -> Bool
+pub fn CIQRCodeFeature::output(Self, &Logger) -> Unit
+pub fn CIQRCodeFeature::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CIQRCodeFeature::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CIQRCodeFeature::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CIQRCodeFeature::set_version(Int64) -> Unit
+pub fn CIQRCodeFeature::static_class() -> @Objc2Runtime.Class?
+pub fn CIQRCodeFeature::superclass() -> @Objc2Runtime.Class
+pub fn CIQRCodeFeature::supports_secure_coding() -> Bool
+pub fn CIQRCodeFeature::symbol_descriptor(Self) -> CIQRCodeDescriptor?
+pub fn CIQRCodeFeature::tap(Self, (Self) -> Unit) -> Self
+pub fn CIQRCodeFeature::to_string(Self) -> String
+pub fn CIQRCodeFeature::top_left(Self) -> @CoreFoundation.CGPoint
+pub fn CIQRCodeFeature::top_right(Self) -> @CoreFoundation.CGPoint
+pub fn CIQRCodeFeature::use_stored_accessor() -> Bool
+pub fn CIQRCodeFeature::version() -> Int64
+pub impl Eq for CIQRCodeFeature
+pub impl Hash for CIQRCodeFeature
+pub impl Show for CIQRCodeFeature
+pub impl IsCIFeature for CIQRCodeFeature
+pub impl IsCIQRCodeFeature for CIQRCodeFeature
+pub impl @Foundation.IsNSObject for CIQRCodeFeature
+pub impl @Objc2Runtime.ObjCObject for CIQRCodeFeature
+
+pub struct CIRAWFilter(@Objc2Runtime.Object)
+pub fn CIRAWFilter::access_instance_variables_directly() -> Bool
+pub fn CIRAWFilter::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CIRAWFilter::alloc() -> Self
+pub fn CIRAWFilter::as_cifilter(Self) -> CIFilter
+pub fn CIRAWFilter::as_cirawfilter(Self) -> Self
+pub fn CIRAWFilter::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CIRAWFilter::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CIRAWFilter::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CIRAWFilter::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CIRAWFilter::baseline_exposure(Self) -> Double
+pub fn CIRAWFilter::boost_amount(Self) -> Double
+pub fn CIRAWFilter::boost_shadow_amount(Self) -> Double
+pub fn CIRAWFilter::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CIRAWFilter::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CIRAWFilter::cast(S) -> Self?
+pub fn CIRAWFilter::class() -> @Objc2Runtime.Class
+pub fn CIRAWFilter::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CIRAWFilter::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CIRAWFilter::color_noise_reduction_amount(Self) -> Double
+pub fn CIRAWFilter::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CIRAWFilter::contrast_amount(Self) -> Double
+pub fn CIRAWFilter::custom_attributes() -> @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSObject]?
+pub fn CIRAWFilter::debug_description() -> String?
+pub fn CIRAWFilter::decoder_version(Self) -> String
+pub fn CIRAWFilter::description() -> String?
+pub fn CIRAWFilter::despeckle_amount(Self) -> Double
+pub fn CIRAWFilter::detail_amount(Self) -> Double
+pub fn CIRAWFilter::download_all_resources_with_timeout(Double, (@Objc2Runtime.CocoaError?) -> Unit) -> @Foundation.NSProgress raise @Objc2Runtime.CocoaError
+pub async fn CIRAWFilter::download_all_resources_with_timeout_async(Double) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CIRAWFilter::download_all_resources_with_timeout_async_available() -> Bool
+pub fn CIRAWFilter::download_all_resources_with_timeout_raw(Double, @Objc2Runtime.Block) -> @Foundation.NSProgress raise @Objc2Runtime.CocoaError
+pub fn CIRAWFilter::download_all_resources_with_timeout_raw_available() -> Bool
+pub fn CIRAWFilter::download_resources_with_timeout(Self, Double, (@Objc2Runtime.CocoaError?) -> Unit) -> @Foundation.NSProgress raise @Objc2Runtime.CocoaError
+pub async fn CIRAWFilter::download_resources_with_timeout_async(Self, Double) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CIRAWFilter::download_resources_with_timeout_async_available() -> Bool
+pub fn CIRAWFilter::download_resources_with_timeout_raw(Self, Double, @Objc2Runtime.Block) -> @Foundation.NSProgress raise @Objc2Runtime.CocoaError
+pub fn CIRAWFilter::download_resources_with_timeout_raw_available() -> Bool
+pub fn CIRAWFilter::equal(Self, Self) -> Bool
+pub fn CIRAWFilter::exposure(Self) -> Double
+pub fn CIRAWFilter::extended_dynamic_range_amount(Self) -> Double
+pub fn CIRAWFilter::filter_array_from_serialized_xmp(@Foundation.NSData, input_image_extent~ : @CoreFoundation.CGRect) -> @Foundation.NSArrayOf[CIFilter] raise @Objc2Runtime.CocoaError
+pub fn CIRAWFilter::filter_names_in_categories(@Foundation.NSArrayOf[@Foundation.NSString]?) -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CIRAWFilter::filter_names_in_category(@Foundation.NSString?) -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CIRAWFilter::filter_with_cv_pixel_buffer(@CoreVideo.CVPixelBuffer, properties~ : @Foundation.NSDictionary) -> Self?
+pub fn CIRAWFilter::filter_with_cv_pixel_buffer_properties_options(@CoreVideo.CVPixelBuffer, @Foundation.NSDictionary, @Foundation.NSDictionary) -> CIFilter?
+pub fn CIRAWFilter::filter_with_image_data_identifier_hint(@Foundation.NSData, identifier_hint? : @Foundation.NSString) -> Self?
+pub fn CIRAWFilter::filter_with_image_data_options(@Foundation.NSData, @Foundation.NSDictionary) -> CIFilter?
+pub fn CIRAWFilter::filter_with_image_url(@Foundation.NSURL) -> Self?
+pub fn CIRAWFilter::filter_with_image_url_options(@Foundation.NSURL, @Foundation.NSDictionary) -> CIFilter?
+pub fn[S : @Foundation.ToNSString] CIRAWFilter::filter_with_name(S) -> CIFilter?
+pub fn[S : @Foundation.ToNSString] CIRAWFilter::filter_with_name_with_input_parameters(S, params? : @Foundation.NSDictionary) -> CIFilter?
+pub fn CIRAWFilter::from_object(@Objc2Runtime.Object) -> Self
+pub fn CIRAWFilter::hash() -> UInt64
+pub fn CIRAWFilter::hash_combine(Self, Hasher) -> Unit
+pub fn CIRAWFilter::init(Self) -> Self
+pub fn CIRAWFilter::initialize() -> Unit
+pub fn CIRAWFilter::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CIRAWFilter::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CIRAWFilter::is_color_noise_reduction_supported(Self) -> Bool
+pub fn CIRAWFilter::is_contrast_supported(Self) -> Bool
+pub fn CIRAWFilter::is_despeckle_supported(Self) -> Bool
+pub fn CIRAWFilter::is_detail_supported(Self) -> Bool
+pub fn CIRAWFilter::is_draft_mode_enabled(Self) -> Bool
+pub fn CIRAWFilter::is_gamut_mapping_enabled(Self) -> Bool
+pub fn CIRAWFilter::is_highlight_recovery_enabled(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CIRAWFilter::is_highlight_recovery_enabled_available() -> Bool
+pub fn CIRAWFilter::is_highlight_recovery_supported(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CIRAWFilter::is_highlight_recovery_supported_available() -> Bool
+pub fn CIRAWFilter::is_lens_correction_enabled(Self) -> Bool
+pub fn CIRAWFilter::is_lens_correction_supported(Self) -> Bool
+pub fn CIRAWFilter::is_local_tone_map_supported(Self) -> Bool
+pub fn CIRAWFilter::is_luminance_noise_reduction_supported(Self) -> Bool
+pub fn CIRAWFilter::is_moire_reduction_supported(Self) -> Bool
+pub fn CIRAWFilter::is_sharpness_supported(Self) -> Bool
+pub fn CIRAWFilter::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CIRAWFilter::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CIRAWFilter::linear_space_filter(Self) -> CIFilter?
+pub fn CIRAWFilter::load() -> Unit
+pub fn CIRAWFilter::local_tone_map_amount(Self) -> Double
+pub fn[S : @Foundation.ToNSString] CIRAWFilter::localized_description_for_filter_name(S) -> String?
+pub fn[S : @Foundation.ToNSString] CIRAWFilter::localized_name_for_category(S) -> String
+pub fn[S : @Foundation.ToNSString] CIRAWFilter::localized_name_for_filter_name(S) -> String?
+pub fn[S : @Foundation.ToNSString] CIRAWFilter::localized_reference_documentation_for_filter_name(S) -> @Foundation.NSURL?
+pub fn CIRAWFilter::luminance_noise_reduction_amount(Self) -> Double
+pub fn CIRAWFilter::moire_reduction_amount(Self) -> Double
+pub fn CIRAWFilter::native_size(Self) -> @CoreFoundation.CGSize
+pub fn CIRAWFilter::neutral_chromaticity(Self) -> @CoreFoundation.CGPoint
+pub fn CIRAWFilter::neutral_location(Self) -> @CoreFoundation.CGPoint
+pub fn CIRAWFilter::neutral_temperature(Self) -> Double
+pub fn CIRAWFilter::neutral_tint(Self) -> Double
+pub fn CIRAWFilter::new() -> Self
+pub fn CIRAWFilter::not_equal(Self, Self) -> Bool
+pub fn CIRAWFilter::orientation(Self) -> @ImageIO.CGImagePropertyOrientation
+pub fn CIRAWFilter::output(Self, &Logger) -> Unit
+pub fn CIRAWFilter::portrait_effects_matte(Self) -> CIImage?
+pub fn CIRAWFilter::preview_image(Self) -> CIImage?
+pub fn CIRAWFilter::properties(Self) -> @Foundation.NSDictionary
+pub fn[S : @Foundation.ToNSString] CIRAWFilter::register_filter_name(S, constructor_~ : CIFilterConstructor, class_attributes~ : @Foundation.NSDictionary) -> Unit
+pub fn CIRAWFilter::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CIRAWFilter::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn CIRAWFilter::scale_factor(Self) -> Double
+pub fn CIRAWFilter::semantic_segmentation_glasses_matte(Self) -> CIImage?
+pub fn CIRAWFilter::semantic_segmentation_hair_matte(Self) -> CIImage?
+pub fn CIRAWFilter::semantic_segmentation_skin_matte(Self) -> CIImage?
+pub fn CIRAWFilter::semantic_segmentation_sky_matte(Self) -> CIImage?
+pub fn CIRAWFilter::semantic_segmentation_teeth_matte(Self) -> CIImage?
+pub fn CIRAWFilter::serialized_xmp_from_filters(@Foundation.NSArrayOf[CIFilter], input_image_extent~ : @CoreFoundation.CGRect) -> @Foundation.NSData?
+pub fn CIRAWFilter::set_baseline_exposure(Self, Double) -> Unit
+pub fn CIRAWFilter::set_boost_amount(Self, Double) -> Unit
+pub fn CIRAWFilter::set_boost_shadow_amount(Self, Double) -> Unit
+pub fn CIRAWFilter::set_color_noise_reduction_amount(Self, Double) -> Unit
+pub fn CIRAWFilter::set_contrast_amount(Self, Double) -> Unit
+pub fn[S : @Foundation.ToNSString] CIRAWFilter::set_decoder_version(Self, S) -> Unit
+pub fn CIRAWFilter::set_despeckle_amount(Self, Double) -> Unit
+pub fn CIRAWFilter::set_detail_amount(Self, Double) -> Unit
+pub fn CIRAWFilter::set_draft_mode_enabled(Self, Bool) -> Unit
+pub fn CIRAWFilter::set_exposure(Self, Double) -> Unit
+pub fn CIRAWFilter::set_extended_dynamic_range_amount(Self, Double) -> Unit
+pub fn CIRAWFilter::set_gamut_mapping_enabled(Self, Bool) -> Unit
+pub fn CIRAWFilter::set_highlight_recovery_enabled(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CIRAWFilter::set_highlight_recovery_enabled_available() -> Bool
+pub fn[S : @Foundation.ToNSString] CIRAWFilter::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CIRAWFilter::set_lens_correction_enabled(Self, Bool) -> Unit
+pub fn CIRAWFilter::set_linear_space_filter(Self, CIFilter?) -> Unit
+pub fn CIRAWFilter::set_local_tone_map_amount(Self, Double) -> Unit
+pub fn CIRAWFilter::set_luminance_noise_reduction_amount(Self, Double) -> Unit
+pub fn CIRAWFilter::set_moire_reduction_amount(Self, Double) -> Unit
+pub fn CIRAWFilter::set_neutral_chromaticity(Self, @CoreFoundation.CGPoint) -> Unit
+pub fn CIRAWFilter::set_neutral_location(Self, @CoreFoundation.CGPoint) -> Unit
+pub fn CIRAWFilter::set_neutral_temperature(Self, Double) -> Unit
+pub fn CIRAWFilter::set_neutral_tint(Self, Double) -> Unit
+pub fn CIRAWFilter::set_orientation(Self, @ImageIO.CGImagePropertyOrientation) -> Unit
+pub fn CIRAWFilter::set_scale_factor(Self, Double) -> Unit
+pub fn CIRAWFilter::set_shadow_bias(Self, Double) -> Unit
+pub fn CIRAWFilter::set_sharpness_amount(Self, Double) -> Unit
+pub fn CIRAWFilter::set_version(Int64) -> Unit
+pub fn CIRAWFilter::shadow_bias(Self) -> Double
+pub fn CIRAWFilter::sharpness_amount(Self) -> Double
+pub fn CIRAWFilter::static_class() -> @Objc2Runtime.Class?
+pub fn CIRAWFilter::superclass() -> @Objc2Runtime.Class
+pub fn CIRAWFilter::supported_camera_models() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn[S : @Foundation.ToNSString] CIRAWFilter::supported_camera_models_with_version(S) -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn CIRAWFilter::supported_camera_models_with_version_available() -> Bool
+pub fn CIRAWFilter::supported_decoder_versions(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CIRAWFilter::supported_raw_camera_models() -> @Foundation.NSArrayOf[@Foundation.NSString]?
+pub fn CIRAWFilter::supports_secure_coding() -> Bool
+pub fn CIRAWFilter::tap(Self, (Self) -> Unit) -> Self
+pub fn CIRAWFilter::to_string(Self) -> String
+pub fn CIRAWFilter::use_stored_accessor() -> Bool
+pub fn CIRAWFilter::version() -> Int64
+pub impl Eq for CIRAWFilter
+pub impl Hash for CIRAWFilter
+pub impl Show for CIRAWFilter
+pub impl IsCIFilter for CIRAWFilter
+pub impl IsCIRAWFilter for CIRAWFilter
+pub impl @Foundation.IsNSObject for CIRAWFilter
+pub impl @Objc2Runtime.ObjCObject for CIRAWFilter
+
+pub struct CIRectangleFeature(@Objc2Runtime.Object)
+pub fn CIRectangleFeature::access_instance_variables_directly() -> Bool
+pub fn CIRectangleFeature::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CIRectangleFeature::alloc() -> Self
+pub fn CIRectangleFeature::as_cifeature(Self) -> CIFeature
+pub fn CIRectangleFeature::as_cirectanglefeature(Self) -> Self
+pub fn CIRectangleFeature::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CIRectangleFeature::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CIRectangleFeature::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CIRectangleFeature::bottom_left(Self) -> @CoreFoundation.CGPoint
+pub fn CIRectangleFeature::bottom_right(Self) -> @CoreFoundation.CGPoint
+pub fn CIRectangleFeature::bounds(Self) -> @CoreFoundation.CGRect
+pub fn CIRectangleFeature::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CIRectangleFeature::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CIRectangleFeature::cast(S) -> Self?
+pub fn CIRectangleFeature::class() -> @Objc2Runtime.Class
+pub fn CIRectangleFeature::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CIRectangleFeature::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CIRectangleFeature::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CIRectangleFeature::debug_description() -> String?
+pub fn CIRectangleFeature::description() -> String?
+pub fn CIRectangleFeature::equal(Self, Self) -> Bool
+pub fn CIRectangleFeature::from_object(@Objc2Runtime.Object) -> Self
+pub fn CIRectangleFeature::hash() -> UInt64
+pub fn CIRectangleFeature::hash_combine(Self, Hasher) -> Unit
+pub fn CIRectangleFeature::init(Self) -> Self
+pub fn CIRectangleFeature::initialize() -> Unit
+pub fn CIRectangleFeature::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CIRectangleFeature::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CIRectangleFeature::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CIRectangleFeature::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CIRectangleFeature::load() -> Unit
+pub fn CIRectangleFeature::new() -> Self
+pub fn CIRectangleFeature::not_equal(Self, Self) -> Bool
+pub fn CIRectangleFeature::output(Self, &Logger) -> Unit
+pub fn CIRectangleFeature::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CIRectangleFeature::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CIRectangleFeature::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CIRectangleFeature::set_version(Int64) -> Unit
+pub fn CIRectangleFeature::static_class() -> @Objc2Runtime.Class?
+pub fn CIRectangleFeature::superclass() -> @Objc2Runtime.Class
+pub fn CIRectangleFeature::tap(Self, (Self) -> Unit) -> Self
+pub fn CIRectangleFeature::to_string(Self) -> String
+pub fn CIRectangleFeature::top_left(Self) -> @CoreFoundation.CGPoint
+pub fn CIRectangleFeature::top_right(Self) -> @CoreFoundation.CGPoint
+pub fn CIRectangleFeature::use_stored_accessor() -> Bool
+pub fn CIRectangleFeature::version() -> Int64
+pub impl Eq for CIRectangleFeature
+pub impl Hash for CIRectangleFeature
+pub impl Show for CIRectangleFeature
+pub impl IsCIFeature for CIRectangleFeature
+pub impl IsCIRectangleFeature for CIRectangleFeature
+pub impl @Foundation.IsNSObject for CIRectangleFeature
+pub impl @Objc2Runtime.ObjCObject for CIRectangleFeature
+
+pub struct CIRenderDestination(@Objc2Runtime.Object)
+pub fn CIRenderDestination::access_instance_variables_directly() -> Bool
+pub fn CIRenderDestination::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CIRenderDestination::alloc() -> Self
+pub fn CIRenderDestination::alpha_mode(Self) -> CIRenderDestinationAlphaMode
+pub fn CIRenderDestination::as_cirenderdestination(Self) -> Self
+pub fn CIRenderDestination::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CIRenderDestination::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CIRenderDestination::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CIRenderDestination::blend_kernel(Self) -> CIBlendKernel?
+pub fn CIRenderDestination::blends_in_destination_color_space(Self) -> Bool
+pub fn CIRenderDestination::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CIRenderDestination::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn CIRenderDestination::capture_trace_url(Self) -> @Foundation.NSURL? raise @Objc2Runtime.CocoaError
+pub fn CIRenderDestination::capture_trace_url_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] CIRenderDestination::cast(S) -> Self?
+pub fn CIRenderDestination::class() -> @Objc2Runtime.Class
+pub fn CIRenderDestination::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CIRenderDestination::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CIRenderDestination::color_space(Self) -> @CoreGraphics.CGColorSpace
+pub fn CIRenderDestination::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CIRenderDestination::debug_description() -> String?
+pub fn CIRenderDestination::description() -> String?
+pub fn CIRenderDestination::equal(Self, Self) -> Bool
+pub fn CIRenderDestination::from_object(@Objc2Runtime.Object) -> Self
+pub fn CIRenderDestination::hash() -> UInt64
+pub fn CIRenderDestination::hash_combine(Self, Hasher) -> Unit
+pub fn CIRenderDestination::height(Self) -> UInt64
+pub fn CIRenderDestination::init(Self) -> Self
+pub fn CIRenderDestination::init_with_bitmap_data(Self, Bytes, width~ : UInt64, height~ : UInt64, bytes_per_row~ : UInt64, format~ : Int32) -> Self
+pub fn CIRenderDestination::init_with_gl_texture(Self, UInt32, target~ : UInt32, width~ : UInt64, height~ : UInt64) -> Self
+pub fn CIRenderDestination::init_with_io_surface(Self, @Foundation.NSObject) -> Self
+pub fn CIRenderDestination::init_with_mtl_texture(Self, @Metal.MTLTexture, command_buffer? : @Metal.MTLCommandBuffer) -> Self
+pub fn CIRenderDestination::init_with_pixel_buffer(Self, @CoreVideo.CVPixelBuffer) -> Self
+pub fn CIRenderDestination::init_with_width(Self, UInt64, height~ : UInt64, pixel_format~ : @Metal.MTLPixelFormat, command_buffer~ : @Metal.MTLCommandBuffer?, mtl_texture_provider~ : () -> @Metal.MTLTexture) -> Self
+pub fn CIRenderDestination::init_with_width_raw(Self, UInt64, height~ : UInt64, pixel_format~ : @Metal.MTLPixelFormat, command_buffer~ : @Metal.MTLCommandBuffer?, mtl_texture_provider~ : @Objc2Runtime.Block) -> Self
+pub fn CIRenderDestination::initialize() -> Unit
+pub fn CIRenderDestination::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CIRenderDestination::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CIRenderDestination::is_clamped(Self) -> Bool
+pub fn CIRenderDestination::is_dithered(Self) -> Bool
+pub fn CIRenderDestination::is_flipped(Self) -> Bool
+pub fn CIRenderDestination::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CIRenderDestination::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CIRenderDestination::load() -> Unit
+pub fn CIRenderDestination::new() -> Self
+pub fn CIRenderDestination::new_with_bitmap_data(Bytes, width~ : UInt64, height~ : UInt64, bytes_per_row~ : UInt64, format~ : Int32) -> Self
+pub fn CIRenderDestination::new_with_gl_texture(UInt32, target~ : UInt32, width~ : UInt64, height~ : UInt64) -> Self
+pub fn CIRenderDestination::new_with_io_surface(@Foundation.NSObject) -> Self
+pub fn CIRenderDestination::new_with_mtl_texture(@Metal.MTLTexture, command_buffer? : @Metal.MTLCommandBuffer) -> Self
+pub fn CIRenderDestination::new_with_pixel_buffer(@CoreVideo.CVPixelBuffer) -> Self
+pub fn CIRenderDestination::new_with_width(UInt64, height~ : UInt64, pixel_format~ : @Metal.MTLPixelFormat, command_buffer~ : @Metal.MTLCommandBuffer?, mtl_texture_provider~ : () -> @Metal.MTLTexture) -> Self
+pub fn CIRenderDestination::new_with_width_height_pixel_format_command_buffer_mtl_texture_provider_raw(UInt64, UInt64, @Metal.MTLPixelFormat, @Metal.MTLCommandBuffer?, @Objc2Runtime.Block) -> Self
+pub fn CIRenderDestination::not_equal(Self, Self) -> Bool
+pub fn CIRenderDestination::output(Self, &Logger) -> Unit
+pub fn CIRenderDestination::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CIRenderDestination::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn CIRenderDestination::set_alpha_mode(Self, CIRenderDestinationAlphaMode) -> Unit
+pub fn CIRenderDestination::set_blend_kernel(Self, CIBlendKernel?) -> Unit
+pub fn CIRenderDestination::set_blends_in_destination_color_space(Self, Bool) -> Unit
+pub fn CIRenderDestination::set_capture_trace_url(Self, @Foundation.NSURL?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CIRenderDestination::set_capture_trace_url_available() -> Bool
+pub fn CIRenderDestination::set_clamped(Self, Bool) -> Unit
+pub fn CIRenderDestination::set_color_space(Self, @CoreGraphics.CGColorSpace?) -> Unit
+pub fn CIRenderDestination::set_dithered(Self, Bool) -> Unit
+pub fn CIRenderDestination::set_flipped(Self, Bool) -> Unit
+pub fn[S : @Foundation.ToNSString] CIRenderDestination::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CIRenderDestination::set_version(Int64) -> Unit
+pub fn CIRenderDestination::static_class() -> @Objc2Runtime.Class?
+pub fn CIRenderDestination::superclass() -> @Objc2Runtime.Class
+pub fn CIRenderDestination::tap(Self, (Self) -> Unit) -> Self
+pub fn CIRenderDestination::to_string(Self) -> String
+pub fn CIRenderDestination::use_stored_accessor() -> Bool
+pub fn CIRenderDestination::version() -> Int64
+pub fn CIRenderDestination::width(Self) -> UInt64
+pub impl Eq for CIRenderDestination
+pub impl Hash for CIRenderDestination
+pub impl Show for CIRenderDestination
+pub impl IsCIRenderDestination for CIRenderDestination
+pub impl @Foundation.IsNSObject for CIRenderDestination
+pub impl @Objc2Runtime.ObjCObject for CIRenderDestination
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CIRenderDestinationAlphaMode(UInt64)
+pub fn CIRenderDestinationAlphaMode::compare(Self, Self) -> Int32
+pub fn CIRenderDestinationAlphaMode::equal(Self, Self) -> Bool
+pub fn CIRenderDestinationAlphaMode::from_raw(Int64) -> Self
+pub fn CIRenderDestinationAlphaMode::hash(Self) -> Int32
+pub fn CIRenderDestinationAlphaMode::hash_combine(Self, Hasher) -> Unit
+pub fn CIRenderDestinationAlphaMode::none() -> Self
+pub fn CIRenderDestinationAlphaMode::not_equal(Self, Self) -> Bool
+pub fn CIRenderDestinationAlphaMode::op_ge(Self, Self) -> Bool
+pub fn CIRenderDestinationAlphaMode::op_gt(Self, Self) -> Bool
+pub fn CIRenderDestinationAlphaMode::op_le(Self, Self) -> Bool
+pub fn CIRenderDestinationAlphaMode::op_lt(Self, Self) -> Bool
+pub fn CIRenderDestinationAlphaMode::output(Self, &Logger) -> Unit
+pub fn CIRenderDestinationAlphaMode::premultiplied() -> Self
+pub fn CIRenderDestinationAlphaMode::to_raw(Self) -> Int64
+pub fn CIRenderDestinationAlphaMode::to_repr(Self) -> @debug.Repr
+pub fn CIRenderDestinationAlphaMode::to_string(Self) -> String
+pub fn CIRenderDestinationAlphaMode::unpremultiplied() -> Self
+pub impl Show for CIRenderDestinationAlphaMode
+pub impl @Objc2Runtime.CEnum for CIRenderDestinationAlphaMode
+
+pub struct CIRenderInfo(@Objc2Runtime.Object)
+pub fn CIRenderInfo::access_instance_variables_directly() -> Bool
+pub fn CIRenderInfo::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CIRenderInfo::alloc() -> Self
+pub fn CIRenderInfo::as_cirenderinfo(Self) -> Self
+pub fn CIRenderInfo::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CIRenderInfo::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CIRenderInfo::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CIRenderInfo::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CIRenderInfo::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CIRenderInfo::cast(S) -> Self?
+pub fn CIRenderInfo::class() -> @Objc2Runtime.Class
+pub fn CIRenderInfo::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CIRenderInfo::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CIRenderInfo::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CIRenderInfo::debug_description() -> String?
+pub fn CIRenderInfo::description() -> String?
+pub fn CIRenderInfo::equal(Self, Self) -> Bool
+pub fn CIRenderInfo::from_object(@Objc2Runtime.Object) -> Self
+pub fn CIRenderInfo::hash() -> UInt64
+pub fn CIRenderInfo::hash_combine(Self, Hasher) -> Unit
+pub fn CIRenderInfo::init(Self) -> Self
+pub fn CIRenderInfo::initialize() -> Unit
+pub fn CIRenderInfo::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CIRenderInfo::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CIRenderInfo::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn CIRenderInfo::kernel_compile_time(Self) -> Double
+pub fn CIRenderInfo::kernel_execution_time(Self) -> Double
+pub fn[S : @Foundation.ToNSString] CIRenderInfo::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CIRenderInfo::load() -> Unit
+pub fn CIRenderInfo::new() -> Self
+pub fn CIRenderInfo::not_equal(Self, Self) -> Bool
+pub fn CIRenderInfo::output(Self, &Logger) -> Unit
+pub fn CIRenderInfo::pass_count(Self) -> Int64
+pub fn CIRenderInfo::pixels_processed(Self) -> Int64
+pub fn CIRenderInfo::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CIRenderInfo::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CIRenderInfo::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CIRenderInfo::set_version(Int64) -> Unit
+pub fn CIRenderInfo::static_class() -> @Objc2Runtime.Class?
+pub fn CIRenderInfo::superclass() -> @Objc2Runtime.Class
+pub fn CIRenderInfo::tap(Self, (Self) -> Unit) -> Self
+pub fn CIRenderInfo::to_string(Self) -> String
+pub fn CIRenderInfo::use_stored_accessor() -> Bool
+pub fn CIRenderInfo::version() -> Int64
+pub impl Eq for CIRenderInfo
+pub impl Hash for CIRenderInfo
+pub impl Show for CIRenderInfo
+pub impl IsCIRenderInfo for CIRenderInfo
+pub impl @Foundation.IsNSObject for CIRenderInfo
+pub impl @Objc2Runtime.ObjCObject for CIRenderInfo
+
+pub struct CIRenderTask(@Objc2Runtime.Object)
+pub fn CIRenderTask::access_instance_variables_directly() -> Bool
+pub fn CIRenderTask::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CIRenderTask::alloc() -> Self
+pub fn CIRenderTask::as_cirendertask(Self) -> Self
+pub fn CIRenderTask::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CIRenderTask::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CIRenderTask::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CIRenderTask::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CIRenderTask::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CIRenderTask::cast(S) -> Self?
+pub fn CIRenderTask::class() -> @Objc2Runtime.Class
+pub fn CIRenderTask::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CIRenderTask::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CIRenderTask::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CIRenderTask::debug_description() -> String?
+pub fn CIRenderTask::description() -> String?
+pub fn CIRenderTask::equal(Self, Self) -> Bool
+pub fn CIRenderTask::from_object(@Objc2Runtime.Object) -> Self
+pub fn CIRenderTask::hash() -> UInt64
+pub fn CIRenderTask::hash_combine(Self, Hasher) -> Unit
+pub fn CIRenderTask::init(Self) -> Self
+pub fn CIRenderTask::initialize() -> Unit
+pub fn CIRenderTask::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CIRenderTask::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CIRenderTask::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CIRenderTask::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CIRenderTask::load() -> Unit
+pub fn CIRenderTask::new() -> Self
+pub fn CIRenderTask::not_equal(Self, Self) -> Bool
+pub fn CIRenderTask::output(Self, &Logger) -> Unit
+pub fn CIRenderTask::planned_pass_count(Self) -> Int64 raise @Objc2Runtime.CocoaError
+pub fn CIRenderTask::planned_pass_count_available() -> Bool
+pub fn CIRenderTask::planned_peak_memory(Self) -> Int64 raise @Objc2Runtime.CocoaError
+pub fn CIRenderTask::planned_peak_memory_available() -> Bool
+pub fn CIRenderTask::planned_pixels_overdrawn(Self) -> Int64 raise @Objc2Runtime.CocoaError
+pub fn CIRenderTask::planned_pixels_overdrawn_available() -> Bool
+pub fn CIRenderTask::planned_pixels_processed(Self) -> Int64 raise @Objc2Runtime.CocoaError
+pub fn CIRenderTask::planned_pixels_processed_available() -> Bool
+pub fn CIRenderTask::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CIRenderTask::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CIRenderTask::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CIRenderTask::set_version(Int64) -> Unit
+pub fn CIRenderTask::static_class() -> @Objc2Runtime.Class?
+pub fn CIRenderTask::superclass() -> @Objc2Runtime.Class
+pub fn CIRenderTask::tap(Self, (Self) -> Unit) -> Self
+pub fn CIRenderTask::to_string(Self) -> String
+pub fn CIRenderTask::use_stored_accessor() -> Bool
+pub fn CIRenderTask::version() -> Int64
+pub fn CIRenderTask::wait_until_completed(Self) -> CIRenderInfo raise @Objc2Runtime.CocoaError
+pub impl Eq for CIRenderTask
+pub impl Hash for CIRenderTask
+pub impl Show for CIRenderTask
+pub impl IsCIRenderTask for CIRenderTask
+pub impl @Foundation.IsNSObject for CIRenderTask
+pub impl @Objc2Runtime.ObjCObject for CIRenderTask
+
+pub struct CISampler(@Objc2Runtime.Object)
+pub fn CISampler::access_instance_variables_directly() -> Bool
+pub fn CISampler::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CISampler::alloc() -> Self
+pub fn CISampler::as_cisampler(Self) -> Self
+pub fn CISampler::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CISampler::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CISampler::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CISampler::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CISampler::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CISampler::cast(S) -> Self?
+pub fn CISampler::class() -> @Objc2Runtime.Class
+pub fn CISampler::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CISampler::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CISampler::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CISampler::debug_description() -> String?
+pub fn CISampler::definition(Self) -> CIFilterShape
+pub fn CISampler::description() -> String?
+pub fn CISampler::equal(Self, Self) -> Bool
+pub fn CISampler::extent(Self) -> @CoreFoundation.CGRect
+pub fn CISampler::from_object(@Objc2Runtime.Object) -> Self
+pub fn CISampler::hash() -> UInt64
+pub fn CISampler::hash_combine(Self, Hasher) -> Unit
+pub fn CISampler::init(Self) -> Self
+pub fn CISampler::init_with_image(Self, CIImage) -> Self
+pub fn CISampler::init_with_image_options(Self, CIImage, dict? : @Foundation.NSDictionary) -> Self
+pub fn CISampler::initialize() -> Unit
+pub fn CISampler::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CISampler::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CISampler::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CISampler::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CISampler::load() -> Unit
+pub fn CISampler::new() -> Self
+pub fn CISampler::new_with_image(CIImage) -> Self
+pub fn CISampler::new_with_image_options(CIImage, dict? : @Foundation.NSDictionary) -> Self
+pub fn CISampler::not_equal(Self, Self) -> Bool
+pub fn CISampler::output(Self, &Logger) -> Unit
+pub fn CISampler::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CISampler::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn CISampler::sampler_with_image(CIImage) -> Self
+pub fn CISampler::sampler_with_image_options(CIImage, dict? : @Foundation.NSDictionary) -> Self
+pub fn[S : @Foundation.ToNSString] CISampler::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CISampler::set_version(Int64) -> Unit
+pub fn CISampler::static_class() -> @Objc2Runtime.Class?
+pub fn CISampler::superclass() -> @Objc2Runtime.Class
+pub fn CISampler::tap(Self, (Self) -> Unit) -> Self
+pub fn CISampler::to_string(Self) -> String
+pub fn CISampler::use_stored_accessor() -> Bool
+pub fn CISampler::version() -> Int64
+pub impl Eq for CISampler
+pub impl Hash for CISampler
+pub impl Show for CISampler
+pub impl IsCISampler for CISampler
+pub impl @Foundation.IsNSObject for CISampler
+pub impl @Objc2Runtime.ObjCObject for CISampler
+
+pub struct CITextFeature(@Objc2Runtime.Object)
+pub fn CITextFeature::access_instance_variables_directly() -> Bool
+pub fn CITextFeature::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CITextFeature::alloc() -> Self
+pub fn CITextFeature::as_cifeature(Self) -> CIFeature
+pub fn CITextFeature::as_citextfeature(Self) -> Self
+pub fn CITextFeature::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CITextFeature::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CITextFeature::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CITextFeature::bottom_left(Self) -> @CoreFoundation.CGPoint
+pub fn CITextFeature::bottom_right(Self) -> @CoreFoundation.CGPoint
+pub fn CITextFeature::bounds(Self) -> @CoreFoundation.CGRect
+pub fn CITextFeature::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CITextFeature::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CITextFeature::cast(S) -> Self?
+pub fn CITextFeature::class() -> @Objc2Runtime.Class
+pub fn CITextFeature::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CITextFeature::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CITextFeature::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CITextFeature::debug_description() -> String?
+pub fn CITextFeature::description() -> String?
+pub fn CITextFeature::equal(Self, Self) -> Bool
+pub fn CITextFeature::from_object(@Objc2Runtime.Object) -> Self
+pub fn CITextFeature::hash() -> UInt64
+pub fn CITextFeature::hash_combine(Self, Hasher) -> Unit
+pub fn CITextFeature::init(Self) -> Self
+pub fn CITextFeature::initialize() -> Unit
+pub fn CITextFeature::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CITextFeature::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CITextFeature::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CITextFeature::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CITextFeature::load() -> Unit
+pub fn CITextFeature::new() -> Self
+pub fn CITextFeature::not_equal(Self, Self) -> Bool
+pub fn CITextFeature::output(Self, &Logger) -> Unit
+pub fn CITextFeature::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CITextFeature::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CITextFeature::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CITextFeature::set_version(Int64) -> Unit
+pub fn CITextFeature::static_class() -> @Objc2Runtime.Class?
+pub fn CITextFeature::sub_features(Self) -> @Foundation.NSArray?
+pub fn CITextFeature::superclass() -> @Objc2Runtime.Class
+pub fn CITextFeature::tap(Self, (Self) -> Unit) -> Self
+pub fn CITextFeature::to_string(Self) -> String
+pub fn CITextFeature::top_left(Self) -> @CoreFoundation.CGPoint
+pub fn CITextFeature::top_right(Self) -> @CoreFoundation.CGPoint
+pub fn CITextFeature::use_stored_accessor() -> Bool
+pub fn CITextFeature::version() -> Int64
+pub impl Eq for CITextFeature
+pub impl Hash for CITextFeature
+pub impl Show for CITextFeature
+pub impl IsCIFeature for CITextFeature
+pub impl IsCITextFeature for CITextFeature
+pub impl @Foundation.IsNSObject for CITextFeature
+pub impl @Objc2Runtime.ObjCObject for CITextFeature
+
+pub struct CIVector(@Objc2Runtime.Object)
+pub fn CIVector::access_instance_variables_directly() -> Bool
+pub fn CIVector::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CIVector::alloc() -> Self
+pub fn CIVector::as_civector(Self) -> Self
+pub fn CIVector::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CIVector::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CIVector::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CIVector::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CIVector::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CIVector::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CIVector::cast(S) -> Self?
+pub fn CIVector::cg_affine_transform_value(Self) -> @CoreFoundation.CGAffineTransform
+pub fn CIVector::cg_point_value(Self) -> @CoreFoundation.CGPoint
+pub fn CIVector::cg_rect_value(Self) -> @CoreFoundation.CGRect
+pub fn CIVector::class() -> @Objc2Runtime.Class
+pub fn CIVector::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CIVector::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CIVector::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CIVector::count(Self) -> UInt64
+pub fn CIVector::debug_description() -> String?
+pub fn CIVector::description() -> String?
+pub fn CIVector::equal(Self, Self) -> Bool
+pub fn CIVector::from_object(@Objc2Runtime.Object) -> Self
+pub fn CIVector::hash() -> UInt64
+pub fn CIVector::hash_combine(Self, Hasher) -> Unit
+pub fn CIVector::init(Self) -> Self
+pub fn CIVector::init_with_cg_affine_transform(Self, @CoreFoundation.CGAffineTransform) -> Self
+pub fn CIVector::init_with_cg_point(Self, @CoreFoundation.CGPoint) -> Self
+pub fn CIVector::init_with_cg_rect(Self, @CoreFoundation.CGRect) -> Self
+pub fn[S : @Foundation.ToNSString] CIVector::init_with_string(Self, S) -> Self
+pub fn CIVector::init_with_values_count(Self, ArrayView[Double]) -> Self
+pub fn CIVector::init_with_x(Self, Double) -> Self
+pub fn CIVector::init_with_x_y(Self, Double, Double) -> Self
+pub fn CIVector::init_with_x_y_z(Self, Double, Double, Double) -> Self
+pub fn CIVector::init_with_x_y_z_w(Self, Double, Double, Double, Double) -> Self
+pub fn CIVector::initialize() -> Unit
+pub fn CIVector::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CIVector::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CIVector::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CIVector::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CIVector::load() -> Unit
+pub fn CIVector::new() -> Self
+pub fn CIVector::new_with_cg_affine_transform(@CoreFoundation.CGAffineTransform) -> Self
+pub fn CIVector::new_with_cg_point(@CoreFoundation.CGPoint) -> Self
+pub fn CIVector::new_with_cg_rect(@CoreFoundation.CGRect) -> Self
+pub fn[S : @Foundation.ToNSString] CIVector::new_with_string(S) -> Self
+pub fn CIVector::new_with_values_count(ArrayView[Double]) -> Self
+pub fn CIVector::new_with_x(Double) -> Self
+pub fn CIVector::new_with_x_y(Double, Double) -> Self
+pub fn CIVector::new_with_x_y_z(Double, Double, Double) -> Self
+pub fn CIVector::new_with_x_y_z_w(Double, Double, Double, Double) -> Self
+pub fn CIVector::not_equal(Self, Self) -> Bool
+pub fn CIVector::output(Self, &Logger) -> Unit
+pub fn CIVector::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CIVector::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CIVector::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CIVector::set_version(Int64) -> Unit
+pub fn CIVector::static_class() -> @Objc2Runtime.Class?
+pub fn CIVector::string_representation(Self) -> String
+pub fn CIVector::superclass() -> @Objc2Runtime.Class
+pub fn CIVector::supports_secure_coding() -> Bool
+pub fn CIVector::tap(Self, (Self) -> Unit) -> Self
+pub fn CIVector::to_string(Self) -> String
+pub fn CIVector::use_stored_accessor() -> Bool
+pub fn CIVector::value_at_index(Self, UInt64) -> Double
+pub fn CIVector::vector_with_cg_affine_transform(@CoreFoundation.CGAffineTransform) -> Self
+pub fn CIVector::vector_with_cg_point(@CoreFoundation.CGPoint) -> Self
+pub fn CIVector::vector_with_cg_rect(@CoreFoundation.CGRect) -> Self
+pub fn[S : @Foundation.ToNSString] CIVector::vector_with_string(S) -> Self
+pub fn CIVector::vector_with_values(Bytes, count~ : UInt64) -> Self
+pub fn CIVector::vector_with_x(Double) -> Self
+pub fn CIVector::vector_with_x_y(Double, Double) -> Self
+pub fn CIVector::vector_with_x_y_z(Double, Double, Double) -> Self
+pub fn CIVector::vector_with_x_y_z_w(Double, Double, Double, Double) -> Self
+pub fn CIVector::version() -> Int64
+pub fn CIVector::w(Self) -> Double
+pub fn CIVector::x(Self) -> Double
+pub fn CIVector::y(Self) -> Double
+pub fn CIVector::z(Self) -> Double
+pub impl Eq for CIVector
+pub impl Hash for CIVector
+pub impl Show for CIVector
+pub impl IsCIVector for CIVector
+pub impl @Foundation.IsNSObject for CIVector
+pub impl @Objc2Runtime.ObjCObject for CIVector
+
+pub struct CIWarpKernel(@Objc2Runtime.Object)
+pub fn CIWarpKernel::access_instance_variables_directly() -> Bool
+pub fn CIWarpKernel::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CIWarpKernel::alloc() -> Self
+pub fn CIWarpKernel::apply_with_extent(Self, @CoreFoundation.CGRect, roi_callback~ : (Int32, @CoreFoundation.CGRect) -> @CoreFoundation.CGRect, input_image~ : CIImage, arguments? : @Foundation.NSArray) -> CIImage?
+pub fn CIWarpKernel::apply_with_extent_raw(Self, @CoreFoundation.CGRect, roi_callback~ : @Objc2Runtime.Block, input_image~ : CIImage, arguments? : @Foundation.NSArray) -> CIImage?
+pub fn CIWarpKernel::as_cikernel(Self) -> CIKernel
+pub fn CIWarpKernel::as_ciwarpkernel(Self) -> Self
+pub fn CIWarpKernel::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CIWarpKernel::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CIWarpKernel::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CIWarpKernel::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CIWarpKernel::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CIWarpKernel::cast(S) -> Self?
+pub fn CIWarpKernel::class() -> @Objc2Runtime.Class
+pub fn CIWarpKernel::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CIWarpKernel::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CIWarpKernel::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CIWarpKernel::debug_description() -> String?
+pub fn CIWarpKernel::description() -> String?
+pub fn CIWarpKernel::equal(Self, Self) -> Bool
+pub fn CIWarpKernel::from_object(@Objc2Runtime.Object) -> Self
+pub fn CIWarpKernel::hash() -> UInt64
+pub fn CIWarpKernel::hash_combine(Self, Hasher) -> Unit
+pub fn CIWarpKernel::init(Self) -> Self
+pub fn CIWarpKernel::initialize() -> Unit
+pub fn CIWarpKernel::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CIWarpKernel::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CIWarpKernel::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn CIWarpKernel::kernel_names_from_metal_library_data(@Foundation.NSData) -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn[S : @Foundation.ToNSString] CIWarpKernel::kernel_with_function_name(S, from_metal_library_data~ : @Foundation.NSData) -> Self raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] CIWarpKernel::kernel_with_function_name_from_metal_library_data_output_pixel_format(S, @Foundation.NSData, Int32) -> Self raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] CIWarpKernel::kernel_with_string(S) -> Self?
+pub fn[S : @Foundation.ToNSString] CIWarpKernel::kernels_with_metal_string(S) -> @Foundation.NSArrayOf[CIKernel] raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] CIWarpKernel::kernels_with_string(S) -> @Foundation.NSArrayOf[CIKernel]?
+pub fn[S : @Foundation.ToNSString] CIWarpKernel::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CIWarpKernel::load() -> Unit
+pub fn CIWarpKernel::new() -> Self
+pub fn CIWarpKernel::not_equal(Self, Self) -> Bool
+pub fn CIWarpKernel::output(Self, &Logger) -> Unit
+pub fn CIWarpKernel::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CIWarpKernel::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CIWarpKernel::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CIWarpKernel::set_version(Int64) -> Unit
+pub fn CIWarpKernel::static_class() -> @Objc2Runtime.Class?
+pub fn CIWarpKernel::superclass() -> @Objc2Runtime.Class
+pub fn CIWarpKernel::tap(Self, (Self) -> Unit) -> Self
+pub fn CIWarpKernel::to_string(Self) -> String
+pub fn CIWarpKernel::use_stored_accessor() -> Bool
+pub fn CIWarpKernel::version() -> Int64
+pub impl Eq for CIWarpKernel
+pub impl Hash for CIWarpKernel
+pub impl Show for CIWarpKernel
+pub impl IsCIKernel for CIWarpKernel
+pub impl IsCIWarpKernel for CIWarpKernel
+pub impl @Foundation.IsNSObject for CIWarpKernel
+pub impl @Objc2Runtime.ObjCObject for CIWarpKernel
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsCIAztecCodeDescriptor {
+  fn as_ciazteccodedescriptor(Self) -> CIAztecCodeDescriptor
+}
+
+pub(open) trait IsCIBarcodeDescriptor {
+  fn as_cibarcodedescriptor(Self) -> CIBarcodeDescriptor
+}
+
+pub(open) trait IsCIBlendKernel {
+  fn as_ciblendkernel(Self) -> CIBlendKernel
+}
+
+pub(open) trait IsCIColor {
+  fn as_cicolor(Self) -> CIColor
+}
+
+pub(open) trait IsCIColorKernel {
+  fn as_cicolorkernel(Self) -> CIColorKernel
+}
+
+pub(open) trait IsCIContext {
+  fn as_cicontext(Self) -> CIContext
+}
+
+pub(open) trait IsCIDataMatrixCodeDescriptor {
+  fn as_cidatamatrixcodedescriptor(Self) -> CIDataMatrixCodeDescriptor
+}
+
+pub(open) trait IsCIDetector {
+  fn as_cidetector(Self) -> CIDetector
+}
+
+pub(open) trait IsCIFaceFeature {
+  fn as_cifacefeature(Self) -> CIFaceFeature
+}
+
+pub(open) trait IsCIFeature {
+  fn as_cifeature(Self) -> CIFeature
+}
+
+pub(open) trait IsCIFilter {
+  fn as_cifilter(Self) -> CIFilter
+}
+
+pub(open) trait IsCIFilterConstructor {
+  fn as_cifilterconstructor(Self) -> CIFilterConstructor
+}
+
+pub(open) trait IsCIFilterGenerator {
+  fn as_cifiltergenerator(Self) -> CIFilterGenerator
+}
+
+pub(open) trait IsCIFilterShape {
+  fn as_cifiltershape(Self) -> CIFilterShape
+}
+
+pub(open) trait IsCIImage {
+  fn as_ciimage(Self) -> CIImage
+}
+
+pub(open) trait IsCIImageAccumulator {
+  fn as_ciimageaccumulator(Self) -> CIImageAccumulator
+}
+
+pub(open) trait IsCIImageProcessorInput {
+  fn as_ciimageprocessorinput(Self) -> CIImageProcessorInput
+}
+
+pub(open) trait IsCIImageProcessorKernel {
+  fn as_ciimageprocessorkernel(Self) -> CIImageProcessorKernel
+}
+
+pub(open) trait IsCIImageProcessorOutput {
+  fn as_ciimageprocessoroutput(Self) -> CIImageProcessorOutput
+}
+
+pub(open) trait IsCIKernel {
+  fn as_cikernel(Self) -> CIKernel
+}
+
+pub(open) trait IsCIPDF417CodeDescriptor {
+  fn as_cipdf417codedescriptor(Self) -> CIPDF417CodeDescriptor
+}
+
+pub(open) trait IsCIPlugIn {
+  fn as_ciplugin(Self) -> CIPlugIn
+}
+
+pub(open) trait IsCIPlugInRegistration {
+  fn as_cipluginregistration(Self) -> CIPlugInRegistration
+}
+
+pub(open) trait IsCIQRCodeDescriptor {
+  fn as_ciqrcodedescriptor(Self) -> CIQRCodeDescriptor
+}
+
+pub(open) trait IsCIQRCodeFeature {
+  fn as_ciqrcodefeature(Self) -> CIQRCodeFeature
+}
+
+pub(open) trait IsCIRAWFilter {
+  fn as_cirawfilter(Self) -> CIRAWFilter
+}
+
+pub(open) trait IsCIRectangleFeature {
+  fn as_cirectanglefeature(Self) -> CIRectangleFeature
+}
+
+pub(open) trait IsCIRenderDestination {
+  fn as_cirenderdestination(Self) -> CIRenderDestination
+}
+
+pub(open) trait IsCIRenderInfo {
+  fn as_cirenderinfo(Self) -> CIRenderInfo
+}
+
+pub(open) trait IsCIRenderTask {
+  fn as_cirendertask(Self) -> CIRenderTask
+}
+
+pub(open) trait IsCISampler {
+  fn as_cisampler(Self) -> CISampler
+}
+
+pub(open) trait IsCITextFeature {
+  fn as_citextfeature(Self) -> CITextFeature
+}
+
+pub(open) trait IsCIVector {
+  fn as_civector(Self) -> CIVector
+}
+
+pub(open) trait IsCIWarpKernel {
+  fn as_ciwarpkernel(Self) -> CIWarpKernel
+}

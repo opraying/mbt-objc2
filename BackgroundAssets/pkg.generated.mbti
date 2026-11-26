@@ -1,0 +1,1071 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/BackgroundAssets"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Objc2Runtime",
+}
+
+// Values
+pub const BAContentRequestInstall : Int64 = 1
+
+pub const BAContentRequestLanguageChange : Int64 = 4
+
+pub const BAContentRequestPeriodic : Int64 = 3
+
+pub const BAContentRequestUpdate : Int64 = 2
+
+pub const BADownloadStateCreated : Int64 = 0
+
+pub const BADownloadStateDownloading : Int64 = 2
+
+pub const BADownloadStateFailed : Int64 = -1
+
+pub const BADownloadStateFinished : Int64 = 3
+
+pub const BADownloadStateWaiting : Int64 = 1
+
+pub const BAErrorCodeCallFromExtensionNotAllowed : Int64 = 50
+
+pub const BAErrorCodeCallFromInactiveProcessNotAllowed : Int64 = 51
+
+pub const BAErrorCodeCallerConnectionInvalid : Int64 = 56
+
+pub const BAErrorCodeCallerConnectionNotAccepted : Int64 = 55
+
+pub const BAErrorCodeDownloadAlreadyFailed : Int64 = 103
+
+pub const BAErrorCodeDownloadAlreadyScheduled : Int64 = 100
+
+pub const BAErrorCodeDownloadBackgroundActivityProhibited : Int64 = 111
+
+pub const BAErrorCodeDownloadDoesNotExist : Int64 = 113
+
+pub const BAErrorCodeDownloadEssentialDownloadNotPermitted : Int64 = 109
+
+pub const BAErrorCodeDownloadFailedToStart : Int64 = 102
+
+pub const BAErrorCodeDownloadInvalid : Int64 = 0
+
+pub const BAErrorCodeDownloadNotScheduled : Int64 = 101
+
+pub const BAErrorCodeDownloadWouldExceedAllowance : Int64 = 112
+
+pub const BAErrorCodeSessionDownloadAllowanceExceeded : Int64 = 204
+
+pub const BAErrorCodeSessionDownloadDisallowedByAllowance : Int64 = 203
+
+pub const BAErrorCodeSessionDownloadDisallowedByDomain : Int64 = 202
+
+pub const BAErrorCodeSessionDownloadNotPermittedBeforeAppLaunch : Int64 = 206
+
+pub const BAManagedErrorCodeAssetPackNotFound : Int64 = 0
+
+pub const BAManagedErrorCodeFileNotFound : Int64 = 1
+
+pub const BAManagedErrorCodeLocalAvailabilityFailure : Int64 = 2
+
+pub fn ba_asset_pack_identifier_error_key() -> String?
+
+pub fn ba_downloader_priority_default() -> Int64
+
+pub fn ba_downloader_priority_max() -> Int64
+
+pub fn ba_downloader_priority_min() -> Int64
+
+pub fn ba_error_domain() -> String?
+
+pub fn ba_failures_error_key() -> String?
+
+pub fn ba_managed_error_domain() -> String?
+
+pub fn ba_successes_error_key() -> String?
+
+// Errors
+
+// Types and methods
+pub struct BAAppExtensionInfo(@Objc2Runtime.Object)
+pub fn BAAppExtensionInfo::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn BAAppExtensionInfo::access_instance_variables_directly_available() -> Bool
+pub fn BAAppExtensionInfo::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn BAAppExtensionInfo::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn BAAppExtensionInfo::alloc_available() -> Bool
+pub fn BAAppExtensionInfo::as_baappextensioninfo(Self) -> Self
+pub fn BAAppExtensionInfo::as_nsobject(Self) -> @Foundation.NSObject
+pub fn BAAppExtensionInfo::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn BAAppExtensionInfo::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] BAAppExtensionInfo::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BAAppExtensionInfo::automatically_notifies_observers_for_key_available() -> Bool
+pub fn BAAppExtensionInfo::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BAAppExtensionInfo::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn BAAppExtensionInfo::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BAAppExtensionInfo::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] BAAppExtensionInfo::cast(S) -> Self?
+pub fn BAAppExtensionInfo::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn BAAppExtensionInfo::class_available() -> Bool
+pub fn BAAppExtensionInfo::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn BAAppExtensionInfo::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn BAAppExtensionInfo::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn BAAppExtensionInfo::class_for_keyed_unarchiver_available() -> Bool
+pub fn BAAppExtensionInfo::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BAAppExtensionInfo::conforms_to_protocol_available() -> Bool
+pub fn BAAppExtensionInfo::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn BAAppExtensionInfo::debug_description_available() -> Bool
+pub fn BAAppExtensionInfo::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn BAAppExtensionInfo::description_available() -> Bool
+pub fn BAAppExtensionInfo::equal(Self, Self) -> Bool
+pub fn BAAppExtensionInfo::from_object(@Objc2Runtime.Object) -> Self
+pub fn BAAppExtensionInfo::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn BAAppExtensionInfo::hash_available() -> Bool
+pub fn BAAppExtensionInfo::hash_combine(Self, Hasher) -> Unit
+pub fn BAAppExtensionInfo::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn BAAppExtensionInfo::initialize_available() -> Bool
+pub fn BAAppExtensionInfo::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn BAAppExtensionInfo::instance_method_signature_for_selector_available() -> Bool
+pub fn BAAppExtensionInfo::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BAAppExtensionInfo::instances_respond_to_selector_available() -> Bool
+pub fn BAAppExtensionInfo::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BAAppExtensionInfo::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] BAAppExtensionInfo::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn BAAppExtensionInfo::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn BAAppExtensionInfo::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn BAAppExtensionInfo::load_available() -> Bool
+pub fn BAAppExtensionInfo::not_equal(Self, Self) -> Bool
+pub fn BAAppExtensionInfo::output(Self, &Logger) -> Unit
+pub fn BAAppExtensionInfo::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BAAppExtensionInfo::resolve_class_method_available() -> Bool
+pub fn BAAppExtensionInfo::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BAAppExtensionInfo::resolve_instance_method_available() -> Bool
+pub fn BAAppExtensionInfo::restricted_download_size_remaining(Self) -> @Foundation.NSNumber? raise @Objc2Runtime.CocoaError
+pub fn BAAppExtensionInfo::restricted_download_size_remaining_available() -> Bool
+pub fn BAAppExtensionInfo::restricted_essential_download_size_remaining(Self) -> @Foundation.NSNumber? raise @Objc2Runtime.CocoaError
+pub fn BAAppExtensionInfo::restricted_essential_download_size_remaining_available() -> Bool
+pub fn[S : @Foundation.ToNSString] BAAppExtensionInfo::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BAAppExtensionInfo::set_keys_available() -> Bool
+pub fn BAAppExtensionInfo::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BAAppExtensionInfo::set_version_available() -> Bool
+pub fn BAAppExtensionInfo::static_class() -> @Objc2Runtime.Class?
+pub fn BAAppExtensionInfo::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn BAAppExtensionInfo::superclass_available() -> Bool
+pub fn BAAppExtensionInfo::supports_secure_coding() -> Bool raise @Objc2Runtime.CocoaError
+pub fn BAAppExtensionInfo::supports_secure_coding_available() -> Bool
+pub fn BAAppExtensionInfo::tap(Self, (Self) -> Unit) -> Self
+pub fn BAAppExtensionInfo::to_string(Self) -> String
+pub fn BAAppExtensionInfo::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn BAAppExtensionInfo::use_stored_accessor_available() -> Bool
+pub fn BAAppExtensionInfo::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn BAAppExtensionInfo::version_available() -> Bool
+pub impl Eq for BAAppExtensionInfo
+pub impl Hash for BAAppExtensionInfo
+pub impl Show for BAAppExtensionInfo
+pub impl IsBAAppExtensionInfo for BAAppExtensionInfo
+pub impl @Foundation.IsNSObject for BAAppExtensionInfo
+pub impl @Objc2Runtime.ObjCObject for BAAppExtensionInfo
+
+pub struct BAAssetPack(@Objc2Runtime.Object)
+pub fn BAAssetPack::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn BAAssetPack::access_instance_variables_directly_available() -> Bool
+pub fn BAAssetPack::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn BAAssetPack::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn BAAssetPack::alloc_available() -> Bool
+pub fn BAAssetPack::as_baassetpack(Self) -> Self
+pub fn BAAssetPack::as_nsobject(Self) -> @Foundation.NSObject
+pub fn BAAssetPack::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] BAAssetPack::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BAAssetPack::automatically_notifies_observers_for_key_available() -> Bool
+pub fn BAAssetPack::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BAAssetPack::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn BAAssetPack::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BAAssetPack::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] BAAssetPack::cast(S) -> Self?
+pub fn BAAssetPack::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn BAAssetPack::class_available() -> Bool
+pub fn BAAssetPack::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn BAAssetPack::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn BAAssetPack::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn BAAssetPack::class_for_keyed_unarchiver_available() -> Bool
+pub fn BAAssetPack::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BAAssetPack::conforms_to_protocol_available() -> Bool
+pub fn BAAssetPack::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn BAAssetPack::debug_description_available() -> Bool
+pub fn BAAssetPack::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn BAAssetPack::description_available() -> Bool
+pub fn BAAssetPack::download(Self) -> BADownload raise @Objc2Runtime.CocoaError
+pub fn BAAssetPack::download_available() -> Bool
+pub fn BAAssetPack::download_for_content_request(Self, BAContentRequest) -> BADownload raise @Objc2Runtime.CocoaError
+pub fn BAAssetPack::download_for_content_request_available() -> Bool
+pub fn BAAssetPack::download_size(Self) -> Int64 raise @Objc2Runtime.CocoaError
+pub fn BAAssetPack::download_size_available() -> Bool
+pub fn BAAssetPack::equal(Self, Self) -> Bool
+pub fn BAAssetPack::from_object(@Objc2Runtime.Object) -> Self
+pub fn BAAssetPack::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn BAAssetPack::hash_available() -> Bool
+pub fn BAAssetPack::hash_combine(Self, Hasher) -> Unit
+pub fn BAAssetPack::identifier(Self) -> String raise @Objc2Runtime.CocoaError
+pub fn BAAssetPack::identifier_available() -> Bool
+pub fn BAAssetPack::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn BAAssetPack::initialize_available() -> Bool
+pub fn BAAssetPack::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn BAAssetPack::instance_method_signature_for_selector_available() -> Bool
+pub fn BAAssetPack::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BAAssetPack::instances_respond_to_selector_available() -> Bool
+pub fn BAAssetPack::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BAAssetPack::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] BAAssetPack::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn BAAssetPack::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn BAAssetPack::language(Self) -> String? raise @Objc2Runtime.CocoaError
+pub fn BAAssetPack::language_available() -> Bool
+pub fn BAAssetPack::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn BAAssetPack::load_available() -> Bool
+pub fn BAAssetPack::not_equal(Self, Self) -> Bool
+pub fn BAAssetPack::output(Self, &Logger) -> Unit
+pub fn BAAssetPack::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BAAssetPack::resolve_class_method_available() -> Bool
+pub fn BAAssetPack::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BAAssetPack::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] BAAssetPack::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BAAssetPack::set_keys_available() -> Bool
+pub fn BAAssetPack::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BAAssetPack::set_version_available() -> Bool
+pub fn BAAssetPack::static_class() -> @Objc2Runtime.Class?
+pub fn BAAssetPack::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn BAAssetPack::superclass_available() -> Bool
+pub fn BAAssetPack::tap(Self, (Self) -> Unit) -> Self
+pub fn BAAssetPack::to_string(Self) -> String
+pub fn BAAssetPack::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn BAAssetPack::use_stored_accessor_available() -> Bool
+pub fn BAAssetPack::user_info(Self) -> @Foundation.NSData? raise @Objc2Runtime.CocoaError
+pub fn BAAssetPack::user_info_available() -> Bool
+pub fn BAAssetPack::version(Self) -> Int64 raise @Objc2Runtime.CocoaError
+pub fn BAAssetPack::version_available() -> Bool
+pub impl Eq for BAAssetPack
+pub impl Hash for BAAssetPack
+pub impl Show for BAAssetPack
+pub impl IsBAAssetPack for BAAssetPack
+pub impl @Foundation.IsNSObject for BAAssetPack
+pub impl @Objc2Runtime.ObjCObject for BAAssetPack
+
+pub struct BAAssetPackManager(@Objc2Runtime.Object)
+pub fn BAAssetPackManager::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManager::access_instance_variables_directly_available() -> Bool
+pub fn BAAssetPackManager::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn BAAssetPackManager::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManager::alloc_available() -> Bool
+pub fn BAAssetPackManager::as_baassetpackmanager(Self) -> Self
+pub fn BAAssetPackManager::as_nsobject(Self) -> @Foundation.NSObject
+pub fn BAAssetPackManager::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] BAAssetPackManager::asset_pack_is_available_locally_with_identifier(Self, S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManager::asset_pack_is_available_locally_with_identifier_available() -> Bool
+pub fn[S : @Foundation.ToNSString] BAAssetPackManager::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManager::automatically_notifies_observers_for_key_available() -> Bool
+pub fn BAAssetPackManager::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManager::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn BAAssetPackManager::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManager::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] BAAssetPackManager::cast(S) -> Self?
+pub fn BAAssetPackManager::check_for_updates(Self, (@Foundation.NSSet?, @Foundation.NSSet?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn BAAssetPackManager::check_for_updates_async(Self) -> (@Foundation.NSSet?, @Foundation.NSSet?) raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManager::check_for_updates_async_available() -> Bool
+pub fn BAAssetPackManager::check_for_updates_raw(Self, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManager::check_for_updates_raw_available() -> Bool
+pub fn BAAssetPackManager::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManager::class_available() -> Bool
+pub fn BAAssetPackManager::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManager::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn BAAssetPackManager::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManager::class_for_keyed_unarchiver_available() -> Bool
+pub fn BAAssetPackManager::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManager::conforms_to_protocol_available() -> Bool
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] BAAssetPackManager::contents_at_path_as_localized_for_language(Self, S, S2, options? : @Objc2Runtime.Bitflags[@Foundation.NSDataReadingOptions]) -> @Foundation.NSData raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManager::contents_at_path_as_localized_for_language_available() -> Bool
+pub fn[S : @Foundation.ToNSString] BAAssetPackManager::contents_at_path_searching_in_asset_pack_with_identifier(Self, S, asset_pack_identifier? : @Foundation.NSString, options? : @Objc2Runtime.Bitflags[@Foundation.NSDataReadingOptions]) -> @Foundation.NSData raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManager::contents_at_path_searching_in_asset_pack_with_identifier_available() -> Bool
+pub fn BAAssetPackManager::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManager::debug_description_available() -> Bool
+pub fn BAAssetPackManager::delegate(Self) -> BAManagedAssetPackDownloadDelegate? raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManager::delegate_available() -> Bool
+pub fn BAAssetPackManager::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManager::description_available() -> Bool
+pub fn BAAssetPackManager::ensure_local_availability_of_asset_pack(Self, BAAssetPack, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn BAAssetPackManager::ensure_local_availability_of_asset_pack_async(Self, BAAssetPack) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManager::ensure_local_availability_of_asset_pack_async_available() -> Bool
+pub fn BAAssetPackManager::ensure_local_availability_of_asset_pack_raw(Self, BAAssetPack, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManager::ensure_local_availability_of_asset_pack_raw_available() -> Bool
+pub fn BAAssetPackManager::ensure_local_availability_of_asset_pack_require_latest_version(Self, BAAssetPack, Bool, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn BAAssetPackManager::ensure_local_availability_of_asset_pack_require_latest_version_async(Self, BAAssetPack, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManager::ensure_local_availability_of_asset_pack_require_latest_version_async_available() -> Bool
+pub fn BAAssetPackManager::ensure_local_availability_of_asset_pack_require_latest_version_raw(Self, BAAssetPack, Bool, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManager::ensure_local_availability_of_asset_pack_require_latest_version_raw_available() -> Bool
+pub fn BAAssetPackManager::ensure_local_availability_of_asset_packs(Self, @Foundation.NSSetOf[BAAssetPack], (@Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn BAAssetPackManager::ensure_local_availability_of_asset_packs_async(Self, @Foundation.NSSetOf[BAAssetPack]) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManager::ensure_local_availability_of_asset_packs_async_available() -> Bool
+pub fn BAAssetPackManager::ensure_local_availability_of_asset_packs_raw(Self, @Foundation.NSSetOf[BAAssetPack], @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManager::ensure_local_availability_of_asset_packs_raw_available() -> Bool
+pub fn BAAssetPackManager::ensure_local_availability_of_asset_packs_require_latest_versions(Self, @Foundation.NSSetOf[BAAssetPack], Bool, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn BAAssetPackManager::ensure_local_availability_of_asset_packs_require_latest_versions_async(Self, @Foundation.NSSetOf[BAAssetPack], Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManager::ensure_local_availability_of_asset_packs_require_latest_versions_async_available() -> Bool
+pub fn BAAssetPackManager::ensure_local_availability_of_asset_packs_require_latest_versions_raw(Self, @Foundation.NSSetOf[BAAssetPack], Bool, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManager::ensure_local_availability_of_asset_packs_require_latest_versions_raw_available() -> Bool
+pub fn BAAssetPackManager::equal(Self, Self) -> Bool
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] BAAssetPackManager::file_descriptor_for_path(Self, S, as_localized_for_language~ : S2) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManager::file_descriptor_for_path_available() -> Bool
+pub fn BAAssetPackManager::from_object(@Objc2Runtime.Object) -> Self
+pub fn BAAssetPackManager::get_all_asset_packs(Self, (@Foundation.NSSet?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn BAAssetPackManager::get_all_asset_packs_async(Self) -> @Foundation.NSSet? raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManager::get_all_asset_packs_async_available() -> Bool
+pub fn BAAssetPackManager::get_all_asset_packs_raw(Self, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManager::get_all_asset_packs_raw_available() -> Bool
+pub fn[S : @Foundation.ToNSString] BAAssetPackManager::get_asset_pack_with_identifier(Self, S, (BAAssetPack?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn[S : @Foundation.ToNSString] BAAssetPackManager::get_asset_pack_with_identifier_async(Self, S) -> BAAssetPack? raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManager::get_asset_pack_with_identifier_async_available() -> Bool
+pub fn[S : @Foundation.ToNSString] BAAssetPackManager::get_asset_pack_with_identifier_raw(Self, S, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManager::get_asset_pack_with_identifier_raw_available() -> Bool
+pub fn[S : @Foundation.ToNSString] BAAssetPackManager::get_local_status_of_asset_pack_with_identifier(Self, S, (@Objc2Runtime.Bitflags[BAAssetPackStatus]) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn[S : @Foundation.ToNSString] BAAssetPackManager::get_local_status_of_asset_pack_with_identifier_async(Self, S) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManager::get_local_status_of_asset_pack_with_identifier_async_available() -> Bool
+pub fn[S : @Foundation.ToNSString] BAAssetPackManager::get_local_status_of_asset_pack_with_identifier_raw(Self, S, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManager::get_local_status_of_asset_pack_with_identifier_raw_available() -> Bool
+pub fn BAAssetPackManager::get_locally_available_languages(Self, (@Foundation.NSArray) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn BAAssetPackManager::get_locally_available_languages_async(Self) -> @Foundation.NSArray? raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManager::get_locally_available_languages_async_available() -> Bool
+pub fn BAAssetPackManager::get_locally_available_languages_raw(Self, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManager::get_locally_available_languages_raw_available() -> Bool
+pub fn BAAssetPackManager::get_manifest(Self, (BAAssetPackManifest?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn BAAssetPackManager::get_manifest_async(Self) -> BAAssetPackManifest? raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManager::get_manifest_async_available() -> Bool
+pub fn BAAssetPackManager::get_manifest_raw(Self, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManager::get_manifest_raw_available() -> Bool
+pub fn[S : @Foundation.ToNSString] BAAssetPackManager::get_status_of_asset_pack_with_identifier(Self, S, (@Objc2Runtime.Bitflags[BAAssetPackStatus], @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn[S : @Foundation.ToNSString] BAAssetPackManager::get_status_of_asset_pack_with_identifier_async(Self, S) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManager::get_status_of_asset_pack_with_identifier_async_available() -> Bool
+pub fn[S : @Foundation.ToNSString] BAAssetPackManager::get_status_of_asset_pack_with_identifier_raw(Self, S, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManager::get_status_of_asset_pack_with_identifier_raw_available() -> Bool
+pub fn BAAssetPackManager::get_status_relative_to_asset_pack(Self, BAAssetPack, (@Objc2Runtime.Bitflags[BAAssetPackStatus], @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn BAAssetPackManager::get_status_relative_to_asset_pack_async(Self, BAAssetPack) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManager::get_status_relative_to_asset_pack_async_available() -> Bool
+pub fn BAAssetPackManager::get_status_relative_to_asset_pack_raw(Self, BAAssetPack, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManager::get_status_relative_to_asset_pack_raw_available() -> Bool
+pub fn BAAssetPackManager::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManager::hash_available() -> Bool
+pub fn BAAssetPackManager::hash_combine(Self, Hasher) -> Unit
+pub fn BAAssetPackManager::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManager::initialize_available() -> Bool
+pub fn BAAssetPackManager::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManager::instance_method_signature_for_selector_available() -> Bool
+pub fn BAAssetPackManager::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManager::instances_respond_to_selector_available() -> Bool
+pub fn BAAssetPackManager::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManager::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] BAAssetPackManager::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManager::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn BAAssetPackManager::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManager::load_available() -> Bool
+pub fn BAAssetPackManager::not_equal(Self, Self) -> Bool
+pub fn BAAssetPackManager::output(Self, &Logger) -> Unit
+pub fn BAAssetPackManager::reconcile_preferred_languages(Self, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn BAAssetPackManager::reconcile_preferred_languages_async(Self) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManager::reconcile_preferred_languages_async_available() -> Bool
+pub fn BAAssetPackManager::reconcile_preferred_languages_raw(Self, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManager::reconcile_preferred_languages_raw_available() -> Bool
+pub fn[S : @Foundation.ToNSString] BAAssetPackManager::remove_asset_pack_with_identifier(Self, S, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn[S : @Foundation.ToNSString] BAAssetPackManager::remove_asset_pack_with_identifier_async(Self, S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManager::remove_asset_pack_with_identifier_async_available() -> Bool
+pub fn[S : @Foundation.ToNSString] BAAssetPackManager::remove_asset_pack_with_identifier_raw(Self, S, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManager::remove_asset_pack_with_identifier_raw_available() -> Bool
+pub fn BAAssetPackManager::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManager::resolve_class_method_available() -> Bool
+pub fn BAAssetPackManager::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManager::resolve_instance_method_available() -> Bool
+pub fn BAAssetPackManager::resolved_language(Self) -> String? raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManager::resolved_language_available() -> Bool
+pub fn BAAssetPackManager::set_delegate(Self, BAManagedAssetPackDownloadDelegate?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManager::set_delegate_available() -> Bool
+pub fn[S : @Foundation.ToNSString] BAAssetPackManager::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManager::set_keys_available() -> Bool
+pub fn BAAssetPackManager::set_resolved_language(Self, @Foundation.NSString?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManager::set_resolved_language_available() -> Bool
+pub fn BAAssetPackManager::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManager::set_version_available() -> Bool
+pub fn BAAssetPackManager::shared_manager() -> Self raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManager::shared_manager_available() -> Bool
+pub fn BAAssetPackManager::static_class() -> @Objc2Runtime.Class?
+pub fn BAAssetPackManager::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManager::superclass_available() -> Bool
+pub fn BAAssetPackManager::tap(Self, (Self) -> Unit) -> Self
+pub fn BAAssetPackManager::to_string(Self) -> String
+pub fn[S : @Foundation.ToNSString] BAAssetPackManager::url_for_path(Self, S) -> @Foundation.NSURL raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] BAAssetPackManager::url_for_path_as_localized_for_language(Self, S, S2) -> @Foundation.NSURL raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManager::url_for_path_as_localized_for_language_available() -> Bool
+pub fn BAAssetPackManager::url_for_path_available() -> Bool
+pub fn BAAssetPackManager::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManager::use_stored_accessor_available() -> Bool
+pub fn BAAssetPackManager::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManager::version_available() -> Bool
+pub impl Eq for BAAssetPackManager
+pub impl Hash for BAAssetPackManager
+pub impl Show for BAAssetPackManager
+pub impl IsBAAssetPackManager for BAAssetPackManager
+pub impl @Foundation.IsNSObject for BAAssetPackManager
+pub impl @Objc2Runtime.ObjCObject for BAAssetPackManager
+
+pub struct BAAssetPackManifest(@Objc2Runtime.Object)
+pub fn BAAssetPackManifest::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManifest::access_instance_variables_directly_available() -> Bool
+pub fn BAAssetPackManifest::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn BAAssetPackManifest::all_downloads(Self) -> @Foundation.NSSetOf[BADownload] raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManifest::all_downloads_available() -> Bool
+pub fn BAAssetPackManifest::all_downloads_for_content_request(Self, BAContentRequest) -> @Foundation.NSSetOf[BADownload] raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManifest::all_downloads_for_content_request_available() -> Bool
+pub fn BAAssetPackManifest::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManifest::alloc_available() -> Bool
+pub fn BAAssetPackManifest::as_baassetpackmanifest(Self) -> Self
+pub fn BAAssetPackManifest::as_nsobject(Self) -> @Foundation.NSObject
+pub fn BAAssetPackManifest::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] BAAssetPackManifest::asset_pack_with_identifier(Self, S) -> BAAssetPack? raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManifest::asset_pack_with_identifier_available() -> Bool
+pub fn BAAssetPackManifest::asset_packs(Self) -> @Foundation.NSSetOf[BAAssetPack] raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManifest::asset_packs_available() -> Bool
+pub fn[S : @Foundation.ToNSString] BAAssetPackManifest::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManifest::automatically_notifies_observers_for_key_available() -> Bool
+pub fn BAAssetPackManifest::available_languages(Self) -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManifest::available_languages_available() -> Bool
+pub fn BAAssetPackManifest::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManifest::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn BAAssetPackManifest::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManifest::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] BAAssetPackManifest::cast(S) -> Self?
+pub fn BAAssetPackManifest::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManifest::class_available() -> Bool
+pub fn BAAssetPackManifest::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManifest::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn BAAssetPackManifest::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManifest::class_for_keyed_unarchiver_available() -> Bool
+pub fn BAAssetPackManifest::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManifest::conforms_to_protocol_available() -> Bool
+pub fn BAAssetPackManifest::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManifest::debug_description_available() -> Bool
+pub fn BAAssetPackManifest::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManifest::description_available() -> Bool
+pub fn BAAssetPackManifest::equal(Self, Self) -> Bool
+pub fn BAAssetPackManifest::from_object(@Objc2Runtime.Object) -> Self
+pub fn BAAssetPackManifest::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManifest::hash_available() -> Bool
+pub fn BAAssetPackManifest::hash_combine(Self, Hasher) -> Unit
+pub fn[S : @Foundation.ToNSString] BAAssetPackManifest::init_from_data(Self, @Foundation.NSData, application_group_identifier~ : S) -> Self raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManifest::init_from_data_available() -> Bool
+pub fn[S : @Foundation.ToNSString] BAAssetPackManifest::init_with_contents_of_url(Self, @Foundation.NSURL, application_group_identifier~ : S) -> Self raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManifest::init_with_contents_of_url_available() -> Bool
+pub fn BAAssetPackManifest::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManifest::initialize_available() -> Bool
+pub fn BAAssetPackManifest::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManifest::instance_method_signature_for_selector_available() -> Bool
+pub fn BAAssetPackManifest::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManifest::instances_respond_to_selector_available() -> Bool
+pub fn BAAssetPackManifest::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManifest::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] BAAssetPackManifest::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManifest::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn BAAssetPackManifest::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManifest::load_available() -> Bool
+pub fn BAAssetPackManifest::localized_asset_packs(Self) -> @Foundation.NSSetOf[BAAssetPack] raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManifest::localized_asset_packs_available() -> Bool
+pub fn[S : @Foundation.ToNSString] BAAssetPackManifest::localized_asset_packs_for_language(Self, S) -> @Foundation.NSSetOf[BAAssetPack] raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManifest::localized_asset_packs_for_language_available() -> Bool
+pub fn BAAssetPackManifest::not_equal(Self, Self) -> Bool
+pub fn BAAssetPackManifest::output(Self, &Logger) -> Unit
+pub fn BAAssetPackManifest::primary_language(Self) -> String? raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManifest::primary_language_available() -> Bool
+pub fn BAAssetPackManifest::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManifest::resolve_class_method_available() -> Bool
+pub fn BAAssetPackManifest::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManifest::resolve_instance_method_available() -> Bool
+pub fn BAAssetPackManifest::resolved_language(Self) -> String? raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManifest::resolved_language_available() -> Bool
+pub fn[S : @Foundation.ToNSString] BAAssetPackManifest::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManifest::set_keys_available() -> Bool
+pub fn BAAssetPackManifest::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManifest::set_version_available() -> Bool
+pub fn BAAssetPackManifest::static_class() -> @Objc2Runtime.Class?
+pub fn BAAssetPackManifest::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManifest::superclass_available() -> Bool
+pub fn BAAssetPackManifest::tap(Self, (Self) -> Unit) -> Self
+pub fn BAAssetPackManifest::to_string(Self) -> String
+pub fn BAAssetPackManifest::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManifest::use_stored_accessor_available() -> Bool
+pub fn BAAssetPackManifest::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn BAAssetPackManifest::version_available() -> Bool
+pub impl Eq for BAAssetPackManifest
+pub impl Hash for BAAssetPackManifest
+pub impl Show for BAAssetPackManifest
+pub impl IsBAAssetPackManifest for BAAssetPackManifest
+pub impl @Foundation.IsNSObject for BAAssetPackManifest
+pub impl @Objc2Runtime.ObjCObject for BAAssetPackManifest
+
+pub enum BAAssetPackStatus {
+}
+pub fn BAAssetPackStatus::download_available() -> @Objc2Runtime.Bitflags[Self]
+pub fn BAAssetPackStatus::downloaded() -> @Objc2Runtime.Bitflags[Self]
+pub fn BAAssetPackStatus::downloading() -> @Objc2Runtime.Bitflags[Self]
+pub fn BAAssetPackStatus::obsolete() -> @Objc2Runtime.Bitflags[Self]
+pub fn BAAssetPackStatus::out_of_date() -> @Objc2Runtime.Bitflags[Self]
+pub fn BAAssetPackStatus::up_to_date() -> @Objc2Runtime.Bitflags[Self]
+pub fn BAAssetPackStatus::update_available() -> @Objc2Runtime.Bitflags[Self]
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct BAContentRequest(Int64)
+pub fn BAContentRequest::compare(Self, Self) -> Int32
+pub fn BAContentRequest::equal(Self, Self) -> Bool
+pub fn BAContentRequest::from_raw(Int64) -> Self
+pub fn BAContentRequest::hash(Self) -> Int32
+pub fn BAContentRequest::hash_combine(Self, Hasher) -> Unit
+pub fn BAContentRequest::install() -> Self
+pub fn BAContentRequest::language_change() -> Self
+pub fn BAContentRequest::not_equal(Self, Self) -> Bool
+pub fn BAContentRequest::op_ge(Self, Self) -> Bool
+pub fn BAContentRequest::op_gt(Self, Self) -> Bool
+pub fn BAContentRequest::op_le(Self, Self) -> Bool
+pub fn BAContentRequest::op_lt(Self, Self) -> Bool
+pub fn BAContentRequest::output(Self, &Logger) -> Unit
+pub fn BAContentRequest::periodic() -> Self
+pub fn BAContentRequest::to_raw(Self) -> Int64
+pub fn BAContentRequest::to_repr(Self) -> @debug.Repr
+pub fn BAContentRequest::to_string(Self) -> String
+pub fn BAContentRequest::update() -> Self
+pub impl Show for BAContentRequest
+pub impl @Objc2Runtime.CEnum for BAContentRequest
+
+pub struct BADownload(@Objc2Runtime.Object)
+pub fn BADownload::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn BADownload::access_instance_variables_directly_available() -> Bool
+pub fn BADownload::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn BADownload::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn BADownload::alloc_available() -> Bool
+pub fn BADownload::as_badownload(Self) -> Self
+pub fn BADownload::as_nscoding(Self) -> @Foundation.NSCoding
+pub fn BADownload::as_nsobject(Self) -> @Foundation.NSObject
+pub fn BADownload::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn BADownload::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] BADownload::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BADownload::automatically_notifies_observers_for_key_available() -> Bool
+pub fn BADownload::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BADownload::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn BADownload::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BADownload::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] BADownload::cast(S) -> Self?
+pub fn BADownload::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn BADownload::class_available() -> Bool
+pub fn BADownload::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn BADownload::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn BADownload::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn BADownload::class_for_keyed_unarchiver_available() -> Bool
+pub fn BADownload::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BADownload::conforms_to_protocol_available() -> Bool
+pub fn BADownload::copy_as_non_essential(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn BADownload::copy_as_non_essential_available() -> Bool
+pub fn BADownload::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn BADownload::debug_description_available() -> Bool
+pub fn BADownload::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn BADownload::description_available() -> Bool
+pub fn BADownload::equal(Self, Self) -> Bool
+pub fn BADownload::from_object(@Objc2Runtime.Object) -> Self
+pub fn BADownload::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn BADownload::hash_available() -> Bool
+pub fn BADownload::hash_combine(Self, Hasher) -> Unit
+pub fn BADownload::identifier(Self) -> String raise @Objc2Runtime.CocoaError
+pub fn BADownload::identifier_available() -> Bool
+pub fn BADownload::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn BADownload::initialize_available() -> Bool
+pub fn BADownload::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn BADownload::instance_method_signature_for_selector_available() -> Bool
+pub fn BADownload::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BADownload::instances_respond_to_selector_available() -> Bool
+pub fn BADownload::is_essential(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BADownload::is_essential_available() -> Bool
+pub fn BADownload::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BADownload::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] BADownload::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn BADownload::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn BADownload::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn BADownload::load_available() -> Bool
+pub fn BADownload::not_equal(Self, Self) -> Bool
+pub fn BADownload::output(Self, &Logger) -> Unit
+pub fn BADownload::priority(Self) -> Int64 raise @Objc2Runtime.CocoaError
+pub fn BADownload::priority_available() -> Bool
+pub fn BADownload::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BADownload::resolve_class_method_available() -> Bool
+pub fn BADownload::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BADownload::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] BADownload::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BADownload::set_keys_available() -> Bool
+pub fn BADownload::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BADownload::set_version_available() -> Bool
+pub fn BADownload::state(Self) -> BADownloadState raise @Objc2Runtime.CocoaError
+pub fn BADownload::state_available() -> Bool
+pub fn BADownload::static_class() -> @Objc2Runtime.Class?
+pub fn BADownload::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn BADownload::superclass_available() -> Bool
+pub fn BADownload::supports_secure_coding() -> Bool raise @Objc2Runtime.CocoaError
+pub fn BADownload::supports_secure_coding_available() -> Bool
+pub fn BADownload::tap(Self, (Self) -> Unit) -> Self
+pub fn BADownload::to_string(Self) -> String
+pub fn BADownload::unique_identifier(Self) -> String raise @Objc2Runtime.CocoaError
+pub fn BADownload::unique_identifier_available() -> Bool
+pub fn BADownload::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn BADownload::use_stored_accessor_available() -> Bool
+pub fn BADownload::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn BADownload::version_available() -> Bool
+pub impl Eq for BADownload
+pub impl Hash for BADownload
+pub impl Show for BADownload
+pub impl IsBADownload for BADownload
+pub impl @Foundation.IsNSObject for BADownload
+pub impl @Objc2Runtime.ObjCObject for BADownload
+
+pub struct BADownloadManager(@Objc2Runtime.Object)
+pub fn BADownloadManager::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn BADownloadManager::access_instance_variables_directly_available() -> Bool
+pub fn BADownloadManager::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn BADownloadManager::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn BADownloadManager::alloc_available() -> Bool
+pub fn BADownloadManager::as_badownloadmanager(Self) -> Self
+pub fn BADownloadManager::as_nsobject(Self) -> @Foundation.NSObject
+pub fn BADownloadManager::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] BADownloadManager::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BADownloadManager::automatically_notifies_observers_for_key_available() -> Bool
+pub fn BADownloadManager::cancel_download(Self, BADownload) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BADownloadManager::cancel_download_available() -> Bool
+pub fn BADownloadManager::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BADownloadManager::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn BADownloadManager::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BADownloadManager::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] BADownloadManager::cast(S) -> Self?
+pub fn BADownloadManager::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn BADownloadManager::class_available() -> Bool
+pub fn BADownloadManager::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn BADownloadManager::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn BADownloadManager::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn BADownloadManager::class_for_keyed_unarchiver_available() -> Bool
+pub fn BADownloadManager::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BADownloadManager::conforms_to_protocol_available() -> Bool
+pub fn BADownloadManager::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn BADownloadManager::debug_description_available() -> Bool
+pub fn BADownloadManager::delegate(Self) -> BADownloadManagerDelegate? raise @Objc2Runtime.CocoaError
+pub fn BADownloadManager::delegate_available() -> Bool
+pub fn BADownloadManager::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn BADownloadManager::description_available() -> Bool
+pub fn BADownloadManager::equal(Self, Self) -> Bool
+pub fn BADownloadManager::fetch_current_downloads(Self) -> @Foundation.NSArrayOf[BADownload] raise @Objc2Runtime.CocoaError
+pub async fn BADownloadManager::fetch_current_downloads_async(Self) -> @Foundation.NSArray? raise @Objc2Runtime.CocoaError
+pub fn BADownloadManager::fetch_current_downloads_async_available() -> Bool
+pub fn BADownloadManager::fetch_current_downloads_available() -> Bool
+pub fn BADownloadManager::fetch_current_downloads_with_completion_handler(Self, (@Foundation.NSArray, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BADownloadManager::fetch_current_downloads_with_completion_handler_raw(Self, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BADownloadManager::fetch_current_downloads_with_completion_handler_raw_available() -> Bool
+pub fn BADownloadManager::from_object(@Objc2Runtime.Object) -> Self
+pub fn BADownloadManager::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn BADownloadManager::hash_available() -> Bool
+pub fn BADownloadManager::hash_combine(Self, Hasher) -> Unit
+pub fn BADownloadManager::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn BADownloadManager::initialize_available() -> Bool
+pub fn BADownloadManager::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn BADownloadManager::instance_method_signature_for_selector_available() -> Bool
+pub fn BADownloadManager::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BADownloadManager::instances_respond_to_selector_available() -> Bool
+pub fn BADownloadManager::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BADownloadManager::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] BADownloadManager::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn BADownloadManager::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn BADownloadManager::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn BADownloadManager::load_available() -> Bool
+pub fn BADownloadManager::not_equal(Self, Self) -> Bool
+pub fn BADownloadManager::output(Self, &Logger) -> Unit
+pub fn BADownloadManager::perform_with_exclusive_control(Self, (Bool, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BADownloadManager::perform_with_exclusive_control_before_date(Self, @Foundation.NSDate, perform_handler~ : (Bool, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BADownloadManager::perform_with_exclusive_control_before_date_raw(Self, @Foundation.NSDate, perform_handler~ : @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BADownloadManager::perform_with_exclusive_control_before_date_raw_available() -> Bool
+pub fn BADownloadManager::perform_with_exclusive_control_raw(Self, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BADownloadManager::perform_with_exclusive_control_raw_available() -> Bool
+pub fn BADownloadManager::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BADownloadManager::resolve_class_method_available() -> Bool
+pub fn BADownloadManager::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BADownloadManager::resolve_instance_method_available() -> Bool
+pub fn BADownloadManager::schedule_download(Self, BADownload) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BADownloadManager::schedule_download_available() -> Bool
+pub fn BADownloadManager::set_delegate(Self, BADownloadManagerDelegate?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BADownloadManager::set_delegate_available() -> Bool
+pub fn[S : @Foundation.ToNSString] BADownloadManager::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BADownloadManager::set_keys_available() -> Bool
+pub fn BADownloadManager::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BADownloadManager::set_version_available() -> Bool
+pub fn BADownloadManager::shared_manager() -> Self raise @Objc2Runtime.CocoaError
+pub fn BADownloadManager::shared_manager_available() -> Bool
+pub fn BADownloadManager::start_foreground_download(Self, BADownload) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BADownloadManager::start_foreground_download_available() -> Bool
+pub fn BADownloadManager::static_class() -> @Objc2Runtime.Class?
+pub fn BADownloadManager::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn BADownloadManager::superclass_available() -> Bool
+pub fn BADownloadManager::tap(Self, (Self) -> Unit) -> Self
+pub fn BADownloadManager::to_string(Self) -> String
+pub fn BADownloadManager::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn BADownloadManager::use_stored_accessor_available() -> Bool
+pub fn BADownloadManager::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn BADownloadManager::version_available() -> Bool
+pub impl Eq for BADownloadManager
+pub impl Hash for BADownloadManager
+pub impl Show for BADownloadManager
+pub impl IsBADownloadManager for BADownloadManager
+pub impl @Foundation.IsNSObject for BADownloadManager
+pub impl @Objc2Runtime.ObjCObject for BADownloadManager
+
+pub struct BADownloadManagerDelegate(@Objc2Runtime.Object)
+pub fn BADownloadManagerDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn BADownloadManagerDelegate::as_badownloadmanagerdelegate(Self) -> Self
+pub fn BADownloadManagerDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] BADownloadManagerDelegate::cast(S) -> Self?
+pub fn BADownloadManagerDelegate::download_did_begin(Self, BADownload) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BADownloadManagerDelegate::download_did_begin_available() -> Bool
+pub fn BADownloadManagerDelegate::download_did_pause(Self, BADownload) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BADownloadManagerDelegate::download_did_pause_available() -> Bool
+pub fn BADownloadManagerDelegate::download_did_receive_challenge(Self, BADownload, @Foundation.NSURLAuthenticationChallenge, (@Foundation.NSURLSessionAuthChallengeDisposition, @Foundation.NSURLCredential?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BADownloadManagerDelegate::download_did_receive_challenge_raw(Self, BADownload, @Foundation.NSURLAuthenticationChallenge, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BADownloadManagerDelegate::download_did_receive_challenge_raw_available() -> Bool
+pub fn BADownloadManagerDelegate::download_did_write_bytes(Self, BADownload, Int64, total_bytes_written~ : Int64, total_bytes_expected_to_write~ : Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BADownloadManagerDelegate::download_did_write_bytes_available() -> Bool
+pub fn BADownloadManagerDelegate::download_failed_with_error(Self, BADownload, @Foundation.NSError) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BADownloadManagerDelegate::download_failed_with_error_available() -> Bool
+pub fn BADownloadManagerDelegate::download_finished_with_file_url(Self, BADownload, @Foundation.NSURL) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BADownloadManagerDelegate::download_finished_with_file_url_available() -> Bool
+pub fn BADownloadManagerDelegate::equal(Self, Self) -> Bool
+pub fn BADownloadManagerDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn BADownloadManagerDelegate::hash(Self) -> Int32
+pub fn BADownloadManagerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn BADownloadManagerDelegate::not_equal(Self, Self) -> Bool
+pub fn BADownloadManagerDelegate::on_did_receive_challenge(@Objc2Runtime.ClassDecl, (Self, BADownload, @Foundation.NSURLAuthenticationChallenge, (@Foundation.NSURLSessionAuthChallengeDisposition, @Foundation.NSURLCredential?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn BADownloadManagerDelegate::on_did_write_bytes(@Objc2Runtime.ClassDecl, (Self, BADownload, Int64, Int64, Int64) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn BADownloadManagerDelegate::on_download_did_begin(@Objc2Runtime.ClassDecl, (Self, BADownload) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn BADownloadManagerDelegate::on_download_did_pause(@Objc2Runtime.ClassDecl, (Self, BADownload) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn BADownloadManagerDelegate::on_failed_with_error(@Objc2Runtime.ClassDecl, (Self, BADownload, @Foundation.NSError) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn BADownloadManagerDelegate::on_finished_with_file_url(@Objc2Runtime.ClassDecl, (Self, BADownload, @Foundation.NSURL) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn BADownloadManagerDelegate::output(Self, &Logger) -> Unit
+pub fn BADownloadManagerDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn BADownloadManagerDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn BADownloadManagerDelegate::to_string(Self) -> String
+pub impl Eq for BADownloadManagerDelegate
+pub impl Hash for BADownloadManagerDelegate
+pub impl Show for BADownloadManagerDelegate
+pub impl IsBADownloadManagerDelegate for BADownloadManagerDelegate
+pub impl @Objc2Runtime.ObjCObject for BADownloadManagerDelegate
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct BADownloadState(Int64)
+pub fn BADownloadState::compare(Self, Self) -> Int32
+pub fn BADownloadState::created() -> Self
+pub fn BADownloadState::downloading() -> Self
+pub fn BADownloadState::equal(Self, Self) -> Bool
+pub fn BADownloadState::failed() -> Self
+pub fn BADownloadState::finished() -> Self
+pub fn BADownloadState::from_raw(Int64) -> Self
+pub fn BADownloadState::hash(Self) -> Int32
+pub fn BADownloadState::hash_combine(Self, Hasher) -> Unit
+pub fn BADownloadState::not_equal(Self, Self) -> Bool
+pub fn BADownloadState::op_ge(Self, Self) -> Bool
+pub fn BADownloadState::op_gt(Self, Self) -> Bool
+pub fn BADownloadState::op_le(Self, Self) -> Bool
+pub fn BADownloadState::op_lt(Self, Self) -> Bool
+pub fn BADownloadState::output(Self, &Logger) -> Unit
+pub fn BADownloadState::to_raw(Self) -> Int64
+pub fn BADownloadState::to_repr(Self) -> @debug.Repr
+pub fn BADownloadState::to_string(Self) -> String
+pub fn BADownloadState::waiting() -> Self
+pub impl Show for BADownloadState
+pub impl @Objc2Runtime.CEnum for BADownloadState
+
+pub struct BADownloaderExtension(@Objc2Runtime.Object)
+pub fn BADownloaderExtension::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn BADownloaderExtension::as_badownloaderextension(Self) -> Self
+pub fn BADownloaderExtension::as_object(Self) -> @Objc2Runtime.Object
+pub fn BADownloaderExtension::background_download_did_receive_challenge(Self, BADownload, @Foundation.NSURLAuthenticationChallenge, (@Foundation.NSURLSessionAuthChallengeDisposition, @Foundation.NSURLCredential?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BADownloaderExtension::background_download_did_receive_challenge_raw(Self, BADownload, @Foundation.NSURLAuthenticationChallenge, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BADownloaderExtension::background_download_did_receive_challenge_raw_available() -> Bool
+pub fn BADownloaderExtension::background_download_failed_with_error(Self, BADownload, @Foundation.NSError) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BADownloaderExtension::background_download_failed_with_error_available() -> Bool
+pub fn BADownloaderExtension::background_download_finished_with_file_url(Self, BADownload, @Foundation.NSURL) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BADownloaderExtension::background_download_finished_with_file_url_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] BADownloaderExtension::cast(S) -> Self?
+pub fn BADownloaderExtension::downloads_for_request(Self, BAContentRequest, manifest_url~ : @Foundation.NSURL, extension_info~ : BAAppExtensionInfo) -> @Foundation.NSSetOf[BADownload] raise @Objc2Runtime.CocoaError
+pub fn BADownloaderExtension::downloads_for_request_available() -> Bool
+pub fn BADownloaderExtension::equal(Self, Self) -> Bool
+pub fn BADownloaderExtension::extension_will_terminate(Self) -> Unit
+pub fn BADownloaderExtension::from_object(@Objc2Runtime.Object) -> Self
+pub fn BADownloaderExtension::hash(Self) -> Int32
+pub fn BADownloaderExtension::hash_combine(Self, Hasher) -> Unit
+pub fn BADownloaderExtension::not_equal(Self, Self) -> Bool
+pub fn BADownloaderExtension::on_background_download_did_receive_challenge(@Objc2Runtime.ClassDecl, (Self, BADownload, @Foundation.NSURLAuthenticationChallenge, (@Foundation.NSURLSessionAuthChallengeDisposition, @Foundation.NSURLCredential?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn BADownloaderExtension::on_background_download_failed_with_error(@Objc2Runtime.ClassDecl, (Self, BADownload, @Foundation.NSError) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn BADownloaderExtension::on_background_download_finished_with_file_url(@Objc2Runtime.ClassDecl, (Self, BADownload, @Foundation.NSURL) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn BADownloaderExtension::on_downloads_for_request(@Objc2Runtime.ClassDecl, (Self, BAContentRequest, @Foundation.NSURL, BAAppExtensionInfo) -> @Foundation.NSSet?) -> @Objc2Runtime.ClassDecl
+pub fn BADownloaderExtension::on_extension_will_terminate(@Objc2Runtime.ClassDecl, (Self) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn BADownloaderExtension::output(Self, &Logger) -> Unit
+pub fn BADownloaderExtension::static_class() -> @Objc2Runtime.Class?
+pub fn BADownloaderExtension::tap(Self, (Self) -> Unit) -> Self
+pub fn BADownloaderExtension::to_string(Self) -> String
+pub impl Eq for BADownloaderExtension
+pub impl Hash for BADownloaderExtension
+pub impl Show for BADownloaderExtension
+pub impl IsBADownloaderExtension for BADownloaderExtension
+pub impl @Objc2Runtime.ObjCObject for BADownloaderExtension
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct BAErrorCode(Int64)
+pub fn BAErrorCode::call_from_extension_not_allowed() -> Self
+pub fn BAErrorCode::call_from_inactive_process_not_allowed() -> Self
+pub fn BAErrorCode::caller_connection_invalid() -> Self
+pub fn BAErrorCode::caller_connection_not_accepted() -> Self
+pub fn BAErrorCode::compare(Self, Self) -> Int32
+pub fn BAErrorCode::download_already_failed() -> Self
+pub fn BAErrorCode::download_already_scheduled() -> Self
+pub fn BAErrorCode::download_background_activity_prohibited() -> Self
+pub fn BAErrorCode::download_does_not_exist() -> Self
+pub fn BAErrorCode::download_essential_download_not_permitted() -> Self
+pub fn BAErrorCode::download_failed_to_start() -> Self
+pub fn BAErrorCode::download_invalid() -> Self
+pub fn BAErrorCode::download_not_scheduled() -> Self
+pub fn BAErrorCode::download_would_exceed_allowance() -> Self
+pub fn BAErrorCode::equal(Self, Self) -> Bool
+pub fn BAErrorCode::from_raw(Int64) -> Self
+pub fn BAErrorCode::hash(Self) -> Int32
+pub fn BAErrorCode::hash_combine(Self, Hasher) -> Unit
+pub fn BAErrorCode::not_equal(Self, Self) -> Bool
+pub fn BAErrorCode::op_ge(Self, Self) -> Bool
+pub fn BAErrorCode::op_gt(Self, Self) -> Bool
+pub fn BAErrorCode::op_le(Self, Self) -> Bool
+pub fn BAErrorCode::op_lt(Self, Self) -> Bool
+pub fn BAErrorCode::output(Self, &Logger) -> Unit
+pub fn BAErrorCode::session_download_allowance_exceeded() -> Self
+pub fn BAErrorCode::session_download_disallowed_by_allowance() -> Self
+pub fn BAErrorCode::session_download_disallowed_by_domain() -> Self
+pub fn BAErrorCode::session_download_not_permitted_before_app_launch() -> Self
+pub fn BAErrorCode::to_raw(Self) -> Int64
+pub fn BAErrorCode::to_repr(Self) -> @debug.Repr
+pub fn BAErrorCode::to_string(Self) -> String
+pub impl Show for BAErrorCode
+pub impl @Objc2Runtime.CEnum for BAErrorCode
+
+pub struct BAManagedAssetPackDownloadDelegate(@Objc2Runtime.Object)
+pub fn BAManagedAssetPackDownloadDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn BAManagedAssetPackDownloadDelegate::as_bamanagedassetpackdownloaddelegate(Self) -> Self
+pub fn BAManagedAssetPackDownloadDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] BAManagedAssetPackDownloadDelegate::cast(S) -> Self?
+pub fn BAManagedAssetPackDownloadDelegate::download_of_asset_pack_began(Self, BAAssetPack) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BAManagedAssetPackDownloadDelegate::download_of_asset_pack_began_available() -> Bool
+pub fn BAManagedAssetPackDownloadDelegate::download_of_asset_pack_failed_with_error(Self, BAAssetPack, @Foundation.NSError) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BAManagedAssetPackDownloadDelegate::download_of_asset_pack_failed_with_error_available() -> Bool
+pub fn BAManagedAssetPackDownloadDelegate::download_of_asset_pack_finished(Self, BAAssetPack) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BAManagedAssetPackDownloadDelegate::download_of_asset_pack_finished_available() -> Bool
+pub fn BAManagedAssetPackDownloadDelegate::download_of_asset_pack_has_progress(Self, BAAssetPack, @Foundation.NSProgress) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BAManagedAssetPackDownloadDelegate::download_of_asset_pack_has_progress_available() -> Bool
+pub fn BAManagedAssetPackDownloadDelegate::download_of_asset_pack_paused(Self, BAAssetPack) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BAManagedAssetPackDownloadDelegate::download_of_asset_pack_paused_available() -> Bool
+pub fn BAManagedAssetPackDownloadDelegate::equal(Self, Self) -> Bool
+pub fn BAManagedAssetPackDownloadDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn BAManagedAssetPackDownloadDelegate::hash(Self) -> Int32
+pub fn BAManagedAssetPackDownloadDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn BAManagedAssetPackDownloadDelegate::not_equal(Self, Self) -> Bool
+pub fn BAManagedAssetPackDownloadDelegate::on_download_of_asset_pack_began(@Objc2Runtime.ClassDecl, (Self, BAAssetPack) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn BAManagedAssetPackDownloadDelegate::on_download_of_asset_pack_failed_with_error(@Objc2Runtime.ClassDecl, (Self, BAAssetPack, @Foundation.NSError) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn BAManagedAssetPackDownloadDelegate::on_download_of_asset_pack_finished(@Objc2Runtime.ClassDecl, (Self, BAAssetPack) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn BAManagedAssetPackDownloadDelegate::on_download_of_asset_pack_has_progress(@Objc2Runtime.ClassDecl, (Self, BAAssetPack, @Foundation.NSProgress) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn BAManagedAssetPackDownloadDelegate::on_download_of_asset_pack_paused(@Objc2Runtime.ClassDecl, (Self, BAAssetPack) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn BAManagedAssetPackDownloadDelegate::output(Self, &Logger) -> Unit
+pub fn BAManagedAssetPackDownloadDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn BAManagedAssetPackDownloadDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn BAManagedAssetPackDownloadDelegate::to_string(Self) -> String
+pub impl Eq for BAManagedAssetPackDownloadDelegate
+pub impl Hash for BAManagedAssetPackDownloadDelegate
+pub impl Show for BAManagedAssetPackDownloadDelegate
+pub impl IsBAManagedAssetPackDownloadDelegate for BAManagedAssetPackDownloadDelegate
+pub impl @Objc2Runtime.ObjCObject for BAManagedAssetPackDownloadDelegate
+
+pub struct BAManagedDownloaderExtension(@Objc2Runtime.Object)
+pub fn BAManagedDownloaderExtension::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn BAManagedDownloaderExtension::as_badownloaderextension(Self) -> BADownloaderExtension
+pub fn BAManagedDownloaderExtension::as_bamanageddownloaderextension(Self) -> Self
+pub fn BAManagedDownloaderExtension::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] BAManagedDownloaderExtension::cast(S) -> Self?
+pub fn BAManagedDownloaderExtension::equal(Self, Self) -> Bool
+pub fn BAManagedDownloaderExtension::from_object(@Objc2Runtime.Object) -> Self
+pub fn BAManagedDownloaderExtension::hash(Self) -> Int32
+pub fn BAManagedDownloaderExtension::hash_combine(Self, Hasher) -> Unit
+pub fn BAManagedDownloaderExtension::not_equal(Self, Self) -> Bool
+pub fn BAManagedDownloaderExtension::on_should_download_asset_pack(@Objc2Runtime.ClassDecl, (Self, BAAssetPack) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn BAManagedDownloaderExtension::output(Self, &Logger) -> Unit
+pub fn BAManagedDownloaderExtension::should_download_asset_pack(Self, BAAssetPack) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BAManagedDownloaderExtension::should_download_asset_pack_available() -> Bool
+pub fn BAManagedDownloaderExtension::static_class() -> @Objc2Runtime.Class?
+pub fn BAManagedDownloaderExtension::tap(Self, (Self) -> Unit) -> Self
+pub fn BAManagedDownloaderExtension::to_string(Self) -> String
+pub impl Eq for BAManagedDownloaderExtension
+pub impl Hash for BAManagedDownloaderExtension
+pub impl Show for BAManagedDownloaderExtension
+pub impl IsBAManagedDownloaderExtension for BAManagedDownloaderExtension
+pub impl @Objc2Runtime.ObjCObject for BAManagedDownloaderExtension
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct BAManagedErrorCode(Int64)
+pub fn BAManagedErrorCode::asset_pack_not_found() -> Self
+pub fn BAManagedErrorCode::compare(Self, Self) -> Int32
+pub fn BAManagedErrorCode::equal(Self, Self) -> Bool
+pub fn BAManagedErrorCode::file_not_found() -> Self
+pub fn BAManagedErrorCode::from_raw(Int64) -> Self
+pub fn BAManagedErrorCode::hash(Self) -> Int32
+pub fn BAManagedErrorCode::hash_combine(Self, Hasher) -> Unit
+pub fn BAManagedErrorCode::local_availability_failure() -> Self
+pub fn BAManagedErrorCode::not_equal(Self, Self) -> Bool
+pub fn BAManagedErrorCode::op_ge(Self, Self) -> Bool
+pub fn BAManagedErrorCode::op_gt(Self, Self) -> Bool
+pub fn BAManagedErrorCode::op_le(Self, Self) -> Bool
+pub fn BAManagedErrorCode::op_lt(Self, Self) -> Bool
+pub fn BAManagedErrorCode::output(Self, &Logger) -> Unit
+pub fn BAManagedErrorCode::to_raw(Self) -> Int64
+pub fn BAManagedErrorCode::to_repr(Self) -> @debug.Repr
+pub fn BAManagedErrorCode::to_string(Self) -> String
+pub impl Show for BAManagedErrorCode
+pub impl @Objc2Runtime.CEnum for BAManagedErrorCode
+
+pub struct BAURLDownload(@Objc2Runtime.Object)
+pub fn BAURLDownload::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn BAURLDownload::access_instance_variables_directly_available() -> Bool
+pub fn BAURLDownload::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn BAURLDownload::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn BAURLDownload::alloc_available() -> Bool
+pub fn BAURLDownload::as_badownload(Self) -> BADownload
+pub fn BAURLDownload::as_baurldownload(Self) -> Self
+pub fn BAURLDownload::as_nscoding(Self) -> @Foundation.NSCoding
+pub fn BAURLDownload::as_nsobject(Self) -> @Foundation.NSObject
+pub fn BAURLDownload::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn BAURLDownload::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] BAURLDownload::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BAURLDownload::automatically_notifies_observers_for_key_available() -> Bool
+pub fn BAURLDownload::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BAURLDownload::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn BAURLDownload::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BAURLDownload::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] BAURLDownload::cast(S) -> Self?
+pub fn BAURLDownload::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn BAURLDownload::class_available() -> Bool
+pub fn BAURLDownload::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn BAURLDownload::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn BAURLDownload::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn BAURLDownload::class_for_keyed_unarchiver_available() -> Bool
+pub fn BAURLDownload::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BAURLDownload::conforms_to_protocol_available() -> Bool
+pub fn BAURLDownload::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn BAURLDownload::debug_description_available() -> Bool
+pub fn BAURLDownload::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn BAURLDownload::description_available() -> Bool
+pub fn BAURLDownload::equal(Self, Self) -> Bool
+pub fn BAURLDownload::from_object(@Objc2Runtime.Object) -> Self
+pub fn BAURLDownload::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn BAURLDownload::hash_available() -> Bool
+pub fn BAURLDownload::hash_combine(Self, Hasher) -> Unit
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] BAURLDownload::init_with_identifier(Self, S, request~ : @Foundation.NSURLRequest, application_group_identifier~ : S2) -> Self?
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] BAURLDownload::init_with_identifier_request_application_group_identifier_priority(Self, S, @Foundation.NSURLRequest, S2, Int64) -> Self?
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] BAURLDownload::init_with_identifier_request_essential(Self, S, @Foundation.NSURLRequest, Bool, file_size~ : UInt64, application_group_identifier~ : S2, priority~ : Int64) -> Self? raise @Objc2Runtime.CocoaError
+pub fn BAURLDownload::init_with_identifier_request_essential_available() -> Bool
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] BAURLDownload::init_with_identifier_request_file_size(Self, S, @Foundation.NSURLRequest, UInt64, application_group_identifier~ : S2) -> Self? raise @Objc2Runtime.CocoaError
+pub fn BAURLDownload::init_with_identifier_request_file_size_available() -> Bool
+pub fn BAURLDownload::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn BAURLDownload::initialize_available() -> Bool
+pub fn BAURLDownload::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn BAURLDownload::instance_method_signature_for_selector_available() -> Bool
+pub fn BAURLDownload::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BAURLDownload::instances_respond_to_selector_available() -> Bool
+pub fn BAURLDownload::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BAURLDownload::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] BAURLDownload::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn BAURLDownload::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn BAURLDownload::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn BAURLDownload::load_available() -> Bool
+pub fn BAURLDownload::not_equal(Self, Self) -> Bool
+pub fn BAURLDownload::output(Self, &Logger) -> Unit
+pub fn BAURLDownload::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BAURLDownload::resolve_class_method_available() -> Bool
+pub fn BAURLDownload::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BAURLDownload::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] BAURLDownload::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BAURLDownload::set_keys_available() -> Bool
+pub fn BAURLDownload::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BAURLDownload::set_version_available() -> Bool
+pub fn BAURLDownload::static_class() -> @Objc2Runtime.Class?
+pub fn BAURLDownload::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn BAURLDownload::superclass_available() -> Bool
+pub fn BAURLDownload::supports_secure_coding() -> Bool raise @Objc2Runtime.CocoaError
+pub fn BAURLDownload::supports_secure_coding_available() -> Bool
+pub fn BAURLDownload::tap(Self, (Self) -> Unit) -> Self
+pub fn BAURLDownload::to_string(Self) -> String
+pub fn BAURLDownload::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn BAURLDownload::use_stored_accessor_available() -> Bool
+pub fn BAURLDownload::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn BAURLDownload::version_available() -> Bool
+pub impl Eq for BAURLDownload
+pub impl Hash for BAURLDownload
+pub impl Show for BAURLDownload
+pub impl IsBADownload for BAURLDownload
+pub impl IsBAURLDownload for BAURLDownload
+pub impl @Foundation.IsNSObject for BAURLDownload
+pub impl @Objc2Runtime.ObjCObject for BAURLDownload
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsBAAppExtensionInfo {
+  fn as_baappextensioninfo(Self) -> BAAppExtensionInfo
+}
+
+pub(open) trait IsBAAssetPack {
+  fn as_baassetpack(Self) -> BAAssetPack
+}
+
+pub(open) trait IsBAAssetPackManager {
+  fn as_baassetpackmanager(Self) -> BAAssetPackManager
+}
+
+pub(open) trait IsBAAssetPackManifest {
+  fn as_baassetpackmanifest(Self) -> BAAssetPackManifest
+}
+
+pub(open) trait IsBADownload {
+  fn as_badownload(Self) -> BADownload
+}
+
+pub(open) trait IsBADownloadManager {
+  fn as_badownloadmanager(Self) -> BADownloadManager
+}
+
+pub(open) trait IsBADownloadManagerDelegate {
+  fn as_badownloadmanagerdelegate(Self) -> BADownloadManagerDelegate
+}
+
+pub(open) trait IsBADownloaderExtension {
+  fn as_badownloaderextension(Self) -> BADownloaderExtension
+}
+
+pub(open) trait IsBAManagedAssetPackDownloadDelegate {
+  fn as_bamanagedassetpackdownloaddelegate(Self) -> BAManagedAssetPackDownloadDelegate
+}
+
+pub(open) trait IsBAManagedDownloaderExtension {
+  fn as_bamanageddownloaderextension(Self) -> BAManagedDownloaderExtension
+}
+
+pub(open) trait IsBAURLDownload {
+  fn as_baurldownload(Self) -> BAURLDownload
+}

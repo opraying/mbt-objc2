@@ -1,0 +1,227 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/CoreLocationUI"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/objc2/CoreFoundation",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Objc2Runtime",
+  "opraying/objc2/UIKit",
+}
+
+// Values
+pub const CLLocationButtonIconArrowFilled : Int64 = 1
+
+pub const CLLocationButtonIconArrowOutline : Int64 = 2
+
+pub const CLLocationButtonIconNone : Int64 = 0
+
+pub const CLLocationButtonLabelCurrentLocation : Int64 = 1
+
+pub const CLLocationButtonLabelNone : Int64 = 0
+
+pub const CLLocationButtonLabelSendCurrentLocation : Int64 = 2
+
+pub const CLLocationButtonLabelSendMyCurrentLocation : Int64 = 3
+
+pub const CLLocationButtonLabelShareCurrentLocation : Int64 = 4
+
+pub const CLLocationButtonLabelShareMyCurrentLocation : Int64 = 5
+
+pub fn core_location_ui_version_number() -> Double
+
+pub fn core_location_ui_version_string() -> Bytes
+
+// Errors
+
+// Types and methods
+pub struct CLLocationButton(@Objc2Runtime.Object)
+pub fn CLLocationButton::access_instance_variables_directly() -> Bool
+pub fn CLLocationButton::add_keyframe_with_relative_start_time(Double, relative_duration~ : Double, animations~ : () -> Unit) -> Unit
+pub fn CLLocationButton::add_keyframe_with_relative_start_time_raw(Double, relative_duration~ : Double, animations~ : @Objc2Runtime.Block) -> Unit
+pub fn CLLocationButton::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CLLocationButton::alloc() -> Self
+pub fn CLLocationButton::alloc_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn CLLocationButton::animate_keyframes_with_duration(Double, delay~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewKeyframeAnimationOptions], animations~ : () -> Unit, completion~ : (Bool) -> Unit) -> Unit
+pub async fn CLLocationButton::animate_keyframes_with_duration_async(Double, delay~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewKeyframeAnimationOptions], animations~ : () -> Unit) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CLLocationButton::animate_keyframes_with_duration_raw(Double, delay~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewKeyframeAnimationOptions], animations~ : @Objc2Runtime.Block, completion~ : @Objc2Runtime.Block) -> Unit
+pub fn CLLocationButton::animate_with_duration(Double, animations~ : () -> Unit) -> Unit
+pub async fn CLLocationButton::animate_with_duration_animations_async(Double, () -> Unit) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CLLocationButton::animate_with_duration_animations_completion(Double, () -> Unit, (Bool) -> Unit) -> Unit
+pub fn CLLocationButton::animate_with_duration_animations_completion_raw(Double, @Objc2Runtime.Block, @Objc2Runtime.Block) -> Unit
+pub fn CLLocationButton::animate_with_duration_delay(Double, Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : () -> Unit, completion~ : (Bool) -> Unit) -> Unit
+pub async fn CLLocationButton::animate_with_duration_delay_options_animations_async(Double, Double, @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], () -> Unit) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CLLocationButton::animate_with_duration_delay_raw(Double, Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : @Objc2Runtime.Block, completion~ : @Objc2Runtime.Block) -> Unit
+pub fn CLLocationButton::animate_with_duration_delay_using_spring_with_damping(Double, Double, Double, initial_spring_velocity~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : () -> Unit, completion~ : (Bool) -> Unit) -> Unit
+pub async fn CLLocationButton::animate_with_duration_delay_using_spring_with_damping_initial_spring_velocity_options_animations_async(Double, Double, Double, Double, @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], () -> Unit) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CLLocationButton::animate_with_duration_delay_using_spring_with_damping_raw(Double, Double, Double, initial_spring_velocity~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : @Objc2Runtime.Block, completion~ : @Objc2Runtime.Block) -> Unit
+pub fn CLLocationButton::animate_with_duration_raw(Double, animations~ : @Objc2Runtime.Block) -> Unit
+pub fn CLLocationButton::animate_with_spring_duration(Double, bounce~ : Double, initial_spring_velocity~ : Double, delay~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : () -> Unit, completion~ : (Bool) -> Unit) -> Unit
+pub async fn CLLocationButton::animate_with_spring_duration_async(Double, bounce~ : Double, initial_spring_velocity~ : Double, delay~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : () -> Unit) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CLLocationButton::animate_with_spring_duration_raw(Double, bounce~ : Double, initial_spring_velocity~ : Double, delay~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : @Objc2Runtime.Block, completion~ : @Objc2Runtime.Block) -> Unit
+pub fn CLLocationButton::appearance() -> Self
+pub fn CLLocationButton::appearance_for_trait_collection(@UIKit.UITraitCollection) -> Self
+pub fn CLLocationButton::appearance_for_trait_collection_when_contained_in_instances_of_classes(@UIKit.UITraitCollection, @Foundation.NSArray) -> Self
+pub fn CLLocationButton::appearance_when_contained_in_instances_of_classes(@Foundation.NSArray) -> Self
+pub fn CLLocationButton::are_animations_enabled() -> Bool
+pub fn CLLocationButton::as_cllocationbutton(Self) -> Self
+pub fn CLLocationButton::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CLLocationButton::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CLLocationButton::as_object(Self) -> @Objc2Runtime.Object
+pub fn CLLocationButton::as_uicontrol(Self) -> @UIKit.UIControl
+pub fn CLLocationButton::as_uiresponder(Self) -> @UIKit.UIResponder
+pub fn CLLocationButton::as_uiview(Self) -> @UIKit.UIView
+pub fn[S : @Foundation.ToNSString] CLLocationButton::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CLLocationButton::begin_animations(@Foundation.NSString?, context~ : Bytes) -> Unit
+pub fn CLLocationButton::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CLLocationButton::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CLLocationButton::cast(S) -> Self?
+pub fn CLLocationButton::class() -> @Objc2Runtime.Class
+pub fn CLLocationButton::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CLLocationButton::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn[S : @Foundation.ToNSString] CLLocationButton::clear_text_input_context_identifier(S) -> Unit
+pub fn CLLocationButton::commit_animations() -> Unit
+pub fn CLLocationButton::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CLLocationButton::corner_radius(Self) -> Double
+pub fn CLLocationButton::debug_description() -> String?
+pub fn CLLocationButton::description() -> String?
+pub fn CLLocationButton::equal(Self, Self) -> Bool
+pub fn CLLocationButton::font_size(Self) -> Double
+pub fn CLLocationButton::from_object(@Objc2Runtime.Object) -> Self
+pub fn CLLocationButton::hash() -> UInt64
+pub fn CLLocationButton::hash_combine(Self, Hasher) -> Unit
+pub fn CLLocationButton::icon(Self) -> CLLocationButtonIcon
+pub fn CLLocationButton::inherited_animation_duration() -> Double
+pub fn CLLocationButton::init(Self) -> Self
+pub fn CLLocationButton::init_with_coder(Self, @Foundation.NSCoder) -> Self?
+pub fn CLLocationButton::init_with_frame(Self, @CoreFoundation.CGRect) -> Self
+pub fn CLLocationButton::init_with_frame_primary_action(Self, @CoreFoundation.CGRect, primary_action? : @UIKit.UIAction) -> Self
+pub fn CLLocationButton::initialize() -> Unit
+pub fn CLLocationButton::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CLLocationButton::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CLLocationButton::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CLLocationButton::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CLLocationButton::label(Self) -> CLLocationButtonLabel
+pub fn CLLocationButton::layer_class() -> @Objc2Runtime.Class
+pub fn CLLocationButton::load() -> Unit
+pub fn CLLocationButton::modify_animations_with_repeat_count(Double, autoreverses~ : Bool, animations~ : () -> Unit) -> Unit
+pub fn CLLocationButton::modify_animations_with_repeat_count_raw(Double, autoreverses~ : Bool, animations~ : @Objc2Runtime.Block) -> Unit
+pub fn CLLocationButton::mtm(Self) -> @Objc2Runtime.MainThreadMarker
+pub fn CLLocationButton::new() -> Self
+pub fn CLLocationButton::new_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn CLLocationButton::new_with_coder(@Foundation.NSCoder) -> Self?
+pub fn CLLocationButton::new_with_frame(@CoreFoundation.CGRect) -> Self
+pub fn CLLocationButton::new_with_frame_primary_action(@CoreFoundation.CGRect, primary_action? : @UIKit.UIAction) -> Self
+pub fn CLLocationButton::not_equal(Self, Self) -> Bool
+pub fn CLLocationButton::output(Self, &Logger) -> Unit
+pub fn CLLocationButton::perform_system_animation(@UIKit.UISystemAnimation, on_views~ : @Foundation.NSArrayOf[@UIKit.UIView], options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : () -> Unit, completion~ : (Bool) -> Unit) -> Unit
+pub async fn CLLocationButton::perform_system_animation_async(@UIKit.UISystemAnimation, on_views~ : @Foundation.NSArrayOf[@UIKit.UIView], options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : () -> Unit) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CLLocationButton::perform_system_animation_raw(@UIKit.UISystemAnimation, on_views~ : @Foundation.NSArrayOf[@UIKit.UIView], options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : @Objc2Runtime.Block, completion~ : @Objc2Runtime.Block) -> Unit
+pub fn CLLocationButton::perform_without_animation(() -> Unit) -> Unit
+pub fn CLLocationButton::perform_without_animation_raw(@Objc2Runtime.Block) -> Unit
+pub fn CLLocationButton::requires_constraint_based_layout() -> Bool
+pub fn CLLocationButton::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CLLocationButton::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn CLLocationButton::set_animation_begins_from_current_state(Bool) -> Unit
+pub fn CLLocationButton::set_animation_curve(@UIKit.UIViewAnimationCurve) -> Unit
+pub fn CLLocationButton::set_animation_delay(Double) -> Unit
+pub fn CLLocationButton::set_animation_delegate(@Foundation.NSObject?) -> Unit
+pub fn CLLocationButton::set_animation_did_stop_selector(@Objc2Runtime.Sel?) -> Unit
+pub fn CLLocationButton::set_animation_duration(Double) -> Unit
+pub fn CLLocationButton::set_animation_repeat_autoreverses(Bool) -> Unit
+pub fn CLLocationButton::set_animation_repeat_count(Double) -> Unit
+pub fn CLLocationButton::set_animation_start_date(@Foundation.NSDate) -> Unit
+pub fn CLLocationButton::set_animation_transition(@UIKit.UIViewAnimationTransition, for_view~ : @UIKit.UIView, cache~ : Bool) -> Unit
+pub fn CLLocationButton::set_animation_will_start_selector(@Objc2Runtime.Sel?) -> Unit
+pub fn CLLocationButton::set_animations_enabled(Bool) -> Unit
+pub fn CLLocationButton::set_corner_radius(Self, Double) -> Unit
+pub fn CLLocationButton::set_font_size(Self, Double) -> Unit
+pub fn CLLocationButton::set_icon(Self, CLLocationButtonIcon) -> Unit
+pub fn CLLocationButton::set_label(Self, CLLocationButtonLabel) -> Unit
+pub fn CLLocationButton::set_version(Int64) -> Unit
+pub fn CLLocationButton::static_class() -> @Objc2Runtime.Class?
+pub fn CLLocationButton::superclass() -> @Objc2Runtime.Class
+pub fn CLLocationButton::supports_secure_coding() -> Bool
+pub fn CLLocationButton::tap(Self, (Self) -> Unit) -> Self
+pub fn CLLocationButton::to_string(Self) -> String
+pub fn CLLocationButton::transition_from_view(@UIKit.UIView, to_view~ : @UIKit.UIView, duration~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], completion~ : (Bool) -> Unit) -> Unit
+pub async fn CLLocationButton::transition_from_view_async(@UIKit.UIView, to_view~ : @UIKit.UIView, duration~ : Double, options? : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions]) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CLLocationButton::transition_from_view_raw(@UIKit.UIView, to_view~ : @UIKit.UIView, duration~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], completion~ : @Objc2Runtime.Block) -> Unit
+pub fn CLLocationButton::transition_with_view(@UIKit.UIView, duration~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : () -> Unit, completion~ : (Bool) -> Unit) -> Unit
+pub async fn CLLocationButton::transition_with_view_async(@UIKit.UIView, duration~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : () -> Unit) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CLLocationButton::transition_with_view_raw(@UIKit.UIView, duration~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : @Objc2Runtime.Block, completion~ : @Objc2Runtime.Block) -> Unit
+pub fn CLLocationButton::use_stored_accessor() -> Bool
+pub fn CLLocationButton::user_interface_layout_direction_for_semantic_content_attribute(@UIKit.UISemanticContentAttribute) -> @UIKit.UIUserInterfaceLayoutDirection
+pub fn CLLocationButton::user_interface_layout_direction_for_semantic_content_attribute_relative_to_layout_direction(@UIKit.UISemanticContentAttribute, @UIKit.UIUserInterfaceLayoutDirection) -> @UIKit.UIUserInterfaceLayoutDirection
+pub fn CLLocationButton::version() -> Int64
+pub impl Eq for CLLocationButton
+pub impl Hash for CLLocationButton
+pub impl Show for CLLocationButton
+pub impl IsCLLocationButton for CLLocationButton
+pub impl @Foundation.IsNSObject for CLLocationButton
+pub impl @Objc2Runtime.MainThreadOnly for CLLocationButton
+pub impl @Objc2Runtime.ObjCObject for CLLocationButton
+pub impl @UIKit.IsUIControl for CLLocationButton
+pub impl @UIKit.IsUIResponder for CLLocationButton
+pub impl @UIKit.IsUIView for CLLocationButton
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CLLocationButtonIcon(Int64)
+pub fn CLLocationButtonIcon::arrow_filled() -> Self
+pub fn CLLocationButtonIcon::arrow_outline() -> Self
+pub fn CLLocationButtonIcon::compare(Self, Self) -> Int32
+pub fn CLLocationButtonIcon::equal(Self, Self) -> Bool
+pub fn CLLocationButtonIcon::from_raw(Int64) -> Self
+pub fn CLLocationButtonIcon::hash(Self) -> Int32
+pub fn CLLocationButtonIcon::hash_combine(Self, Hasher) -> Unit
+pub fn CLLocationButtonIcon::none() -> Self
+pub fn CLLocationButtonIcon::not_equal(Self, Self) -> Bool
+pub fn CLLocationButtonIcon::op_ge(Self, Self) -> Bool
+pub fn CLLocationButtonIcon::op_gt(Self, Self) -> Bool
+pub fn CLLocationButtonIcon::op_le(Self, Self) -> Bool
+pub fn CLLocationButtonIcon::op_lt(Self, Self) -> Bool
+pub fn CLLocationButtonIcon::output(Self, &Logger) -> Unit
+pub fn CLLocationButtonIcon::to_raw(Self) -> Int64
+pub fn CLLocationButtonIcon::to_repr(Self) -> @debug.Repr
+pub fn CLLocationButtonIcon::to_string(Self) -> String
+pub impl Show for CLLocationButtonIcon
+pub impl @Objc2Runtime.CEnum for CLLocationButtonIcon
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CLLocationButtonLabel(Int64)
+pub fn CLLocationButtonLabel::compare(Self, Self) -> Int32
+pub fn CLLocationButtonLabel::current_location() -> Self
+pub fn CLLocationButtonLabel::equal(Self, Self) -> Bool
+pub fn CLLocationButtonLabel::from_raw(Int64) -> Self
+pub fn CLLocationButtonLabel::hash(Self) -> Int32
+pub fn CLLocationButtonLabel::hash_combine(Self, Hasher) -> Unit
+pub fn CLLocationButtonLabel::none() -> Self
+pub fn CLLocationButtonLabel::not_equal(Self, Self) -> Bool
+pub fn CLLocationButtonLabel::op_ge(Self, Self) -> Bool
+pub fn CLLocationButtonLabel::op_gt(Self, Self) -> Bool
+pub fn CLLocationButtonLabel::op_le(Self, Self) -> Bool
+pub fn CLLocationButtonLabel::op_lt(Self, Self) -> Bool
+pub fn CLLocationButtonLabel::output(Self, &Logger) -> Unit
+pub fn CLLocationButtonLabel::send_current_location() -> Self
+pub fn CLLocationButtonLabel::send_my_current_location() -> Self
+pub fn CLLocationButtonLabel::share_current_location() -> Self
+pub fn CLLocationButtonLabel::share_my_current_location() -> Self
+pub fn CLLocationButtonLabel::to_raw(Self) -> Int64
+pub fn CLLocationButtonLabel::to_repr(Self) -> @debug.Repr
+pub fn CLLocationButtonLabel::to_string(Self) -> String
+pub impl Show for CLLocationButtonLabel
+pub impl @Objc2Runtime.CEnum for CLLocationButtonLabel
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsCLLocationButton {
+  fn as_cllocationbutton(Self) -> CLLocationButton
+}

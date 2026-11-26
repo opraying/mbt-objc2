@@ -1,0 +1,1032 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/CoreAudioKit"
+
+import {
+  "opraying/objc2/AppKit",
+  "opraying/objc2/AudioToolbox",
+  "opraying/objc2/CoreFoundation",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Objc2Runtime",
+  "opraying/objc2/UIKit",
+}
+
+// Values
+pub async fn au_audio_unit_request_view_controller_async(@AudioToolbox.AUAudioUnit) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError
+
+pub fn au_audio_unit_request_view_controller_with_completion_handler(@AudioToolbox.AUAudioUnit, (@Objc2Runtime.Object?) -> Unit) -> Unit
+
+pub fn au_audio_unit_request_view_controller_with_completion_handler_raw(@AudioToolbox.AUAudioUnit, @Objc2Runtime.Block) -> Unit
+
+pub fn au_audio_unit_select_view_configuration(@AudioToolbox.AUAudioUnit, AUAudioUnitViewConfiguration) -> Unit
+
+pub fn au_audio_unit_supported_view_configurations(@AudioToolbox.AUAudioUnit, @Foundation.NSArrayOf[AUAudioUnitViewConfiguration]) -> @Foundation.NSIndexSet
+
+// Errors
+
+// Types and methods
+pub struct AUAudioUnitViewConfiguration(@Objc2Runtime.Object)
+pub fn AUAudioUnitViewConfiguration::access_instance_variables_directly() -> Bool
+pub fn AUAudioUnitViewConfiguration::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn AUAudioUnitViewConfiguration::alloc() -> Self
+pub fn AUAudioUnitViewConfiguration::as_auaudiounitviewconfiguration(Self) -> Self
+pub fn AUAudioUnitViewConfiguration::as_nsobject(Self) -> @Foundation.NSObject
+pub fn AUAudioUnitViewConfiguration::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn AUAudioUnitViewConfiguration::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] AUAudioUnitViewConfiguration::automatically_notifies_observers_for_key(S) -> Bool
+pub fn AUAudioUnitViewConfiguration::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn AUAudioUnitViewConfiguration::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] AUAudioUnitViewConfiguration::cast(S) -> Self?
+pub fn AUAudioUnitViewConfiguration::class() -> @Objc2Runtime.Class
+pub fn AUAudioUnitViewConfiguration::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn AUAudioUnitViewConfiguration::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn AUAudioUnitViewConfiguration::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn AUAudioUnitViewConfiguration::debug_description() -> String?
+pub fn AUAudioUnitViewConfiguration::description() -> String?
+pub fn AUAudioUnitViewConfiguration::equal(Self, Self) -> Bool
+pub fn AUAudioUnitViewConfiguration::from_object(@Objc2Runtime.Object) -> Self
+pub fn AUAudioUnitViewConfiguration::hash() -> UInt64
+pub fn AUAudioUnitViewConfiguration::hash_combine(Self, Hasher) -> Unit
+pub fn AUAudioUnitViewConfiguration::height(Self) -> Double
+pub fn AUAudioUnitViewConfiguration::host_has_controller(Self) -> Bool
+pub fn AUAudioUnitViewConfiguration::init(Self) -> Self
+pub fn AUAudioUnitViewConfiguration::init_with_width(Self, Double, height~ : Double, host_has_controller~ : Bool) -> Self
+pub fn AUAudioUnitViewConfiguration::initialize() -> Unit
+pub fn AUAudioUnitViewConfiguration::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn AUAudioUnitViewConfiguration::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn AUAudioUnitViewConfiguration::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] AUAudioUnitViewConfiguration::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn AUAudioUnitViewConfiguration::load() -> Unit
+pub fn AUAudioUnitViewConfiguration::new() -> Self
+pub fn AUAudioUnitViewConfiguration::new_with_width(Double, height~ : Double, host_has_controller~ : Bool) -> Self
+pub fn AUAudioUnitViewConfiguration::not_equal(Self, Self) -> Bool
+pub fn AUAudioUnitViewConfiguration::output(Self, &Logger) -> Unit
+pub fn AUAudioUnitViewConfiguration::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn AUAudioUnitViewConfiguration::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] AUAudioUnitViewConfiguration::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn AUAudioUnitViewConfiguration::set_version(Int64) -> Unit
+pub fn AUAudioUnitViewConfiguration::static_class() -> @Objc2Runtime.Class?
+pub fn AUAudioUnitViewConfiguration::superclass() -> @Objc2Runtime.Class
+pub fn AUAudioUnitViewConfiguration::supports_secure_coding() -> Bool
+pub fn AUAudioUnitViewConfiguration::tap(Self, (Self) -> Unit) -> Self
+pub fn AUAudioUnitViewConfiguration::to_string(Self) -> String
+pub fn AUAudioUnitViewConfiguration::use_stored_accessor() -> Bool
+pub fn AUAudioUnitViewConfiguration::version() -> Int64
+pub fn AUAudioUnitViewConfiguration::width(Self) -> Double
+pub impl Eq for AUAudioUnitViewConfiguration
+pub impl Hash for AUAudioUnitViewConfiguration
+pub impl Show for AUAudioUnitViewConfiguration
+pub impl IsAUAudioUnitViewConfiguration for AUAudioUnitViewConfiguration
+pub impl @Foundation.IsNSObject for AUAudioUnitViewConfiguration
+pub impl @Objc2Runtime.ObjCObject for AUAudioUnitViewConfiguration
+
+pub struct AUCustomViewPersistentData(@Objc2Runtime.Object)
+pub fn AUCustomViewPersistentData::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn AUCustomViewPersistentData::as_aucustomviewpersistentdata(Self) -> Self
+pub fn AUCustomViewPersistentData::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] AUCustomViewPersistentData::cast(S) -> Self?
+pub fn AUCustomViewPersistentData::custom_view_persistent_data(Self) -> @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSObject]?
+pub fn AUCustomViewPersistentData::equal(Self, Self) -> Bool
+pub fn AUCustomViewPersistentData::from_object(@Objc2Runtime.Object) -> Self
+pub fn AUCustomViewPersistentData::hash(Self) -> Int32
+pub fn AUCustomViewPersistentData::hash_combine(Self, Hasher) -> Unit
+pub fn AUCustomViewPersistentData::not_equal(Self, Self) -> Bool
+pub fn AUCustomViewPersistentData::on_custom_view_persistent_data(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSDictionary?) -> @Objc2Runtime.ClassDecl
+pub fn AUCustomViewPersistentData::on_set_custom_view_persistent_data(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSDictionary?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn AUCustomViewPersistentData::output(Self, &Logger) -> Unit
+pub fn AUCustomViewPersistentData::set_custom_view_persistent_data(Self, @Foundation.NSDictionary?) -> Unit
+pub fn AUCustomViewPersistentData::static_class() -> @Objc2Runtime.Class?
+pub fn AUCustomViewPersistentData::tap(Self, (Self) -> Unit) -> Self
+pub fn AUCustomViewPersistentData::to_string(Self) -> String
+pub impl Eq for AUCustomViewPersistentData
+pub impl Hash for AUCustomViewPersistentData
+pub impl Show for AUCustomViewPersistentData
+pub impl IsAUCustomViewPersistentData for AUCustomViewPersistentData
+pub impl @Objc2Runtime.ObjCObject for AUCustomViewPersistentData
+
+pub struct AUGenericView(@Objc2Runtime.Object)
+pub fn AUGenericView::access_instance_variables_directly() -> Bool
+pub fn AUGenericView::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn AUGenericView::alloc() -> Self
+pub fn AUGenericView::alloc_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn[S : @Foundation.ToNSString] AUGenericView::allowed_classes_for_restorable_state_key_path(S) -> @Foundation.NSArray
+pub fn AUGenericView::as_aucustomviewpersistentdata(Self) -> AUCustomViewPersistentData
+pub fn AUGenericView::as_augenericview(Self) -> Self
+pub fn AUGenericView::as_nsobject(Self) -> @Foundation.NSObject
+pub fn AUGenericView::as_nsresponder(Self) -> @AppKit.NSResponder
+pub fn AUGenericView::as_nsview(Self) -> @AppKit.NSView
+pub fn AUGenericView::as_object(Self) -> @Objc2Runtime.Object
+pub fn AUGenericView::audio_unit(Self) -> @Objc2Runtime.Ptr
+pub fn[S : @Foundation.ToNSString] AUGenericView::automatically_notifies_observers_for_key(S) -> Bool
+pub fn AUGenericView::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn AUGenericView::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] AUGenericView::cast(S) -> Self?
+pub fn AUGenericView::class() -> @Objc2Runtime.Class
+pub fn AUGenericView::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn AUGenericView::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn AUGenericView::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn AUGenericView::debug_description() -> String?
+pub fn[S : @Foundation.ToNSString] AUGenericView::default_animation_for_key(S) -> @Foundation.NSObject?
+pub fn AUGenericView::default_focus_ring_type() -> @AppKit.NSFocusRingType
+pub fn AUGenericView::default_menu() -> @AppKit.NSMenu?
+pub fn AUGenericView::description() -> String?
+pub fn AUGenericView::equal(Self, Self) -> Bool
+pub fn AUGenericView::focus_view() -> @AppKit.NSView?
+pub fn AUGenericView::from_object(@Objc2Runtime.Object) -> Self
+pub fn AUGenericView::hash() -> UInt64
+pub fn AUGenericView::hash_combine(Self, Hasher) -> Unit
+pub fn AUGenericView::init(Self) -> Self
+pub fn AUGenericView::init_with_audio_unit(Self, @Objc2Runtime.Ptr) -> Self
+pub fn AUGenericView::init_with_audio_unit_display_flags(Self, @Objc2Runtime.Ptr, in_flags? : @Objc2Runtime.Bitflags[AUGenericViewDisplayFlags]) -> Self
+pub fn AUGenericView::init_with_coder(Self, @Foundation.NSCoder) -> Self?
+pub fn AUGenericView::init_with_frame(Self, @CoreFoundation.CGRect) -> Self
+pub fn AUGenericView::initialize() -> Unit
+pub fn AUGenericView::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn AUGenericView::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn AUGenericView::is_compatible_with_responsive_scrolling() -> Bool
+pub fn AUGenericView::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] AUGenericView::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn AUGenericView::load() -> Unit
+pub fn AUGenericView::mtm(Self) -> @Objc2Runtime.MainThreadMarker
+pub fn AUGenericView::new() -> Self
+pub fn AUGenericView::new_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn AUGenericView::new_with_audio_unit(@Objc2Runtime.Ptr) -> Self
+pub fn AUGenericView::new_with_audio_unit_display_flags(@Objc2Runtime.Ptr, in_flags? : @Objc2Runtime.Bitflags[AUGenericViewDisplayFlags]) -> Self
+pub fn AUGenericView::new_with_coder(@Foundation.NSCoder) -> Self?
+pub fn AUGenericView::new_with_frame(@CoreFoundation.CGRect) -> Self
+pub fn AUGenericView::not_equal(Self, Self) -> Bool
+pub fn AUGenericView::output(Self, &Logger) -> Unit
+pub fn AUGenericView::requires_constraint_based_layout() -> Bool
+pub fn AUGenericView::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn AUGenericView::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn AUGenericView::restorable_state_key_paths() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn[S : @Foundation.ToNSString] AUGenericView::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn AUGenericView::set_shows_expert_parameters(Self, Bool) -> Unit
+pub fn AUGenericView::set_version(Int64) -> Unit
+pub fn AUGenericView::shows_expert_parameters(Self) -> Bool
+pub fn AUGenericView::static_class() -> @Objc2Runtime.Class?
+pub fn AUGenericView::superclass() -> @Objc2Runtime.Class
+pub fn AUGenericView::tap(Self, (Self) -> Unit) -> Self
+pub fn AUGenericView::to_string(Self) -> String
+pub fn AUGenericView::use_stored_accessor() -> Bool
+pub fn AUGenericView::version() -> Int64
+pub impl Eq for AUGenericView
+pub impl Hash for AUGenericView
+pub impl Show for AUGenericView
+pub impl @AppKit.IsNSResponder for AUGenericView
+pub impl @AppKit.IsNSView for AUGenericView
+pub impl IsAUGenericView for AUGenericView
+pub impl @Foundation.IsNSObject for AUGenericView
+pub impl @Objc2Runtime.MainThreadOnly for AUGenericView
+pub impl @Objc2Runtime.ObjCObject for AUGenericView
+
+pub struct AUGenericViewController(@Objc2Runtime.Object)
+pub fn AUGenericViewController::access_instance_variables_directly() -> Bool
+pub fn AUGenericViewController::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn AUGenericViewController::alloc() -> Self
+pub fn AUGenericViewController::alloc_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn[S : @Foundation.ToNSString] AUGenericViewController::allowed_classes_for_restorable_state_key_path(S) -> @Foundation.NSArray
+pub fn AUGenericViewController::as_augenericviewcontroller(Self) -> Self
+pub fn AUGenericViewController::as_nsobject(Self) -> @Foundation.NSObject
+pub fn AUGenericViewController::as_nsresponder(Self) -> @AppKit.NSResponder
+pub fn AUGenericViewController::as_nsviewcontroller(Self) -> @AppKit.NSViewController
+pub fn AUGenericViewController::as_object(Self) -> @Objc2Runtime.Object
+pub fn AUGenericViewController::as_uiresponder(Self) -> @UIKit.UIResponder
+pub fn AUGenericViewController::as_uiviewcontroller(Self) -> @UIKit.UIViewController
+pub fn AUGenericViewController::au_audio_unit(Self) -> @AudioToolbox.AUAudioUnit?
+pub fn[S : @Foundation.ToNSString] AUGenericViewController::automatically_notifies_observers_for_key(S) -> Bool
+pub fn AUGenericViewController::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn AUGenericViewController::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] AUGenericViewController::cast(S) -> Self?
+pub fn AUGenericViewController::class() -> @Objc2Runtime.Class
+pub fn AUGenericViewController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn AUGenericViewController::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn AUGenericViewController::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn AUGenericViewController::debug_description() -> String?
+pub fn AUGenericViewController::description() -> String?
+pub fn AUGenericViewController::equal(Self, Self) -> Bool
+pub fn AUGenericViewController::from_object(@Objc2Runtime.Object) -> Self
+pub fn AUGenericViewController::hash() -> UInt64
+pub fn AUGenericViewController::hash_combine(Self, Hasher) -> Unit
+pub fn AUGenericViewController::init(Self) -> Self
+pub fn AUGenericViewController::init_with_coder(Self, @Foundation.NSCoder) -> Self?
+pub fn AUGenericViewController::init_with_nib_name(Self, nib_name_or_nil? : @Foundation.NSString, bundle? : @Foundation.NSBundle) -> Self
+pub fn AUGenericViewController::initialize() -> Unit
+pub fn AUGenericViewController::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn AUGenericViewController::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn AUGenericViewController::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] AUGenericViewController::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn AUGenericViewController::load() -> Unit
+pub fn AUGenericViewController::mtm(Self) -> @Objc2Runtime.MainThreadMarker
+pub fn AUGenericViewController::new() -> Self
+pub fn AUGenericViewController::new_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn AUGenericViewController::new_with_coder(@Foundation.NSCoder) -> Self?
+pub fn AUGenericViewController::new_with_nib_name(nib_name_or_nil? : @Foundation.NSString, bundle? : @Foundation.NSBundle) -> Self
+pub fn AUGenericViewController::not_equal(Self, Self) -> Bool
+pub fn AUGenericViewController::output(Self, &Logger) -> Unit
+pub fn AUGenericViewController::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn AUGenericViewController::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn AUGenericViewController::restorable_state_key_paths() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn AUGenericViewController::set_au_audio_unit(Self, @AudioToolbox.AUAudioUnit?) -> Unit
+pub fn[S : @Foundation.ToNSString] AUGenericViewController::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn AUGenericViewController::set_version(Int64) -> Unit
+pub fn AUGenericViewController::static_class() -> @Objc2Runtime.Class?
+pub fn AUGenericViewController::superclass() -> @Objc2Runtime.Class
+pub fn AUGenericViewController::tap(Self, (Self) -> Unit) -> Self
+pub fn AUGenericViewController::to_string(Self) -> String
+pub fn AUGenericViewController::use_stored_accessor() -> Bool
+pub fn AUGenericViewController::version() -> Int64
+pub impl Eq for AUGenericViewController
+pub impl Hash for AUGenericViewController
+pub impl Show for AUGenericViewController
+pub impl @AppKit.IsNSResponder for AUGenericViewController
+pub impl @AppKit.IsNSViewController for AUGenericViewController
+pub impl IsAUGenericViewController for AUGenericViewController
+pub impl @Foundation.IsNSObject for AUGenericViewController
+pub impl @Objc2Runtime.MainThreadOnly for AUGenericViewController
+pub impl @Objc2Runtime.ObjCObject for AUGenericViewController
+
+pub enum AUGenericViewDisplayFlags {
+}
+pub fn AUGenericViewDisplayFlags::view_parameters_display_flag() -> @Objc2Runtime.Bitflags[Self]
+pub fn AUGenericViewDisplayFlags::view_properties_display_flag() -> @Objc2Runtime.Bitflags[Self]
+pub fn AUGenericViewDisplayFlags::view_title_display_flag() -> @Objc2Runtime.Bitflags[Self]
+
+pub struct AUPannerView(@Objc2Runtime.Object)
+pub fn AUPannerView::access_instance_variables_directly() -> Bool
+pub fn AUPannerView::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn AUPannerView::alloc() -> Self
+pub fn AUPannerView::alloc_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn[S : @Foundation.ToNSString] AUPannerView::allowed_classes_for_restorable_state_key_path(S) -> @Foundation.NSArray
+pub fn AUPannerView::as_aupannerview(Self) -> Self
+pub fn AUPannerView::as_nsobject(Self) -> @Foundation.NSObject
+pub fn AUPannerView::as_nsresponder(Self) -> @AppKit.NSResponder
+pub fn AUPannerView::as_nsview(Self) -> @AppKit.NSView
+pub fn AUPannerView::as_object(Self) -> @Objc2Runtime.Object
+pub fn AUPannerView::au_panner_view_with_audio_unit(@Objc2Runtime.Ptr) -> Self
+pub fn AUPannerView::audio_unit(Self) -> @Objc2Runtime.Ptr
+pub fn[S : @Foundation.ToNSString] AUPannerView::automatically_notifies_observers_for_key(S) -> Bool
+pub fn AUPannerView::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn AUPannerView::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] AUPannerView::cast(S) -> Self?
+pub fn AUPannerView::class() -> @Objc2Runtime.Class
+pub fn AUPannerView::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn AUPannerView::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn AUPannerView::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn AUPannerView::debug_description() -> String?
+pub fn[S : @Foundation.ToNSString] AUPannerView::default_animation_for_key(S) -> @Foundation.NSObject?
+pub fn AUPannerView::default_focus_ring_type() -> @AppKit.NSFocusRingType
+pub fn AUPannerView::default_menu() -> @AppKit.NSMenu?
+pub fn AUPannerView::description() -> String?
+pub fn AUPannerView::equal(Self, Self) -> Bool
+pub fn AUPannerView::focus_view() -> @AppKit.NSView?
+pub fn AUPannerView::from_object(@Objc2Runtime.Object) -> Self
+pub fn AUPannerView::hash() -> UInt64
+pub fn AUPannerView::hash_combine(Self, Hasher) -> Unit
+pub fn AUPannerView::init(Self) -> Self
+pub fn AUPannerView::init_with_coder(Self, @Foundation.NSCoder) -> Self?
+pub fn AUPannerView::init_with_frame(Self, @CoreFoundation.CGRect) -> Self
+pub fn AUPannerView::initialize() -> Unit
+pub fn AUPannerView::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn AUPannerView::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn AUPannerView::is_compatible_with_responsive_scrolling() -> Bool
+pub fn AUPannerView::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] AUPannerView::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn AUPannerView::load() -> Unit
+pub fn AUPannerView::mtm(Self) -> @Objc2Runtime.MainThreadMarker
+pub fn AUPannerView::new() -> Self
+pub fn AUPannerView::new_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn AUPannerView::new_with_coder(@Foundation.NSCoder) -> Self?
+pub fn AUPannerView::new_with_frame(@CoreFoundation.CGRect) -> Self
+pub fn AUPannerView::not_equal(Self, Self) -> Bool
+pub fn AUPannerView::output(Self, &Logger) -> Unit
+pub fn AUPannerView::requires_constraint_based_layout() -> Bool
+pub fn AUPannerView::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn AUPannerView::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn AUPannerView::restorable_state_key_paths() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn[S : @Foundation.ToNSString] AUPannerView::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn AUPannerView::set_version(Int64) -> Unit
+pub fn AUPannerView::static_class() -> @Objc2Runtime.Class?
+pub fn AUPannerView::superclass() -> @Objc2Runtime.Class
+pub fn AUPannerView::tap(Self, (Self) -> Unit) -> Self
+pub fn AUPannerView::to_string(Self) -> String
+pub fn AUPannerView::use_stored_accessor() -> Bool
+pub fn AUPannerView::version() -> Int64
+pub impl Eq for AUPannerView
+pub impl Hash for AUPannerView
+pub impl Show for AUPannerView
+pub impl @AppKit.IsNSResponder for AUPannerView
+pub impl @AppKit.IsNSView for AUPannerView
+pub impl IsAUPannerView for AUPannerView
+pub impl @Foundation.IsNSObject for AUPannerView
+pub impl @Objc2Runtime.MainThreadOnly for AUPannerView
+pub impl @Objc2Runtime.ObjCObject for AUPannerView
+
+pub struct AUViewController(@Objc2Runtime.Object)
+pub fn AUViewController::access_instance_variables_directly() -> Bool
+pub fn AUViewController::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn AUViewController::alloc() -> Self
+pub fn AUViewController::alloc_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn[S : @Foundation.ToNSString] AUViewController::allowed_classes_for_restorable_state_key_path(S) -> @Foundation.NSArray
+pub fn AUViewController::as_auviewcontroller(Self) -> Self
+pub fn AUViewController::as_nsextensionrequesthandling(Self) -> @Foundation.NSExtensionRequestHandling
+pub fn AUViewController::as_nsobject(Self) -> @Foundation.NSObject
+pub fn AUViewController::as_nsresponder(Self) -> @AppKit.NSResponder
+pub fn AUViewController::as_nsviewcontroller(Self) -> @AppKit.NSViewController
+pub fn AUViewController::as_object(Self) -> @Objc2Runtime.Object
+pub fn AUViewController::as_uiresponder(Self) -> @UIKit.UIResponder
+pub fn AUViewController::as_uiviewcontroller(Self) -> @UIKit.UIViewController
+pub fn[S : @Foundation.ToNSString] AUViewController::automatically_notifies_observers_for_key(S) -> Bool
+pub fn AUViewController::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn AUViewController::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] AUViewController::cast(S) -> Self?
+pub fn AUViewController::class() -> @Objc2Runtime.Class
+pub fn AUViewController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn AUViewController::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn AUViewController::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn AUViewController::debug_description() -> String?
+pub fn AUViewController::description() -> String?
+pub fn AUViewController::equal(Self, Self) -> Bool
+pub fn AUViewController::from_object(@Objc2Runtime.Object) -> Self
+pub fn AUViewController::hash() -> UInt64
+pub fn AUViewController::hash_combine(Self, Hasher) -> Unit
+pub fn AUViewController::init(Self) -> Self
+pub fn AUViewController::init_with_coder(Self, @Foundation.NSCoder) -> Self?
+pub fn AUViewController::init_with_nib_name(Self, nib_name_or_nil? : @Foundation.NSString, bundle? : @Foundation.NSBundle) -> Self
+pub fn AUViewController::initialize() -> Unit
+pub fn AUViewController::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn AUViewController::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn AUViewController::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] AUViewController::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn AUViewController::load() -> Unit
+pub fn AUViewController::mtm(Self) -> @Objc2Runtime.MainThreadMarker
+pub fn AUViewController::new() -> Self
+pub fn AUViewController::new_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn AUViewController::new_with_coder(@Foundation.NSCoder) -> Self?
+pub fn AUViewController::new_with_nib_name(nib_name_or_nil? : @Foundation.NSString, bundle? : @Foundation.NSBundle) -> Self
+pub fn AUViewController::not_equal(Self, Self) -> Bool
+pub fn AUViewController::output(Self, &Logger) -> Unit
+pub fn AUViewController::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn AUViewController::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn AUViewController::restorable_state_key_paths() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn[S : @Foundation.ToNSString] AUViewController::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn AUViewController::set_version(Int64) -> Unit
+pub fn AUViewController::static_class() -> @Objc2Runtime.Class?
+pub fn AUViewController::superclass() -> @Objc2Runtime.Class
+pub fn AUViewController::tap(Self, (Self) -> Unit) -> Self
+pub fn AUViewController::to_string(Self) -> String
+pub fn AUViewController::use_stored_accessor() -> Bool
+pub fn AUViewController::version() -> Int64
+pub impl Eq for AUViewController
+pub impl Hash for AUViewController
+pub impl Show for AUViewController
+pub impl @AppKit.IsNSResponder for AUViewController
+pub impl @AppKit.IsNSViewController for AUViewController
+pub impl IsAUViewController for AUViewController
+pub impl @Foundation.IsNSObject for AUViewController
+pub impl @Objc2Runtime.MainThreadOnly for AUViewController
+pub impl @Objc2Runtime.ObjCObject for AUViewController
+
+pub struct CABTLEMIDIWindowController(@Objc2Runtime.Object)
+pub fn CABTLEMIDIWindowController::access_instance_variables_directly() -> Bool
+pub fn CABTLEMIDIWindowController::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CABTLEMIDIWindowController::alloc() -> Self
+pub fn CABTLEMIDIWindowController::alloc_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn[S : @Foundation.ToNSString] CABTLEMIDIWindowController::allowed_classes_for_restorable_state_key_path(S) -> @Foundation.NSArray
+pub fn CABTLEMIDIWindowController::as_cabtlemidiwindowcontroller(Self) -> Self
+pub fn CABTLEMIDIWindowController::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CABTLEMIDIWindowController::as_nsresponder(Self) -> @AppKit.NSResponder
+pub fn CABTLEMIDIWindowController::as_nswindowcontroller(Self) -> @AppKit.NSWindowController
+pub fn CABTLEMIDIWindowController::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CABTLEMIDIWindowController::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CABTLEMIDIWindowController::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CABTLEMIDIWindowController::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CABTLEMIDIWindowController::cast(S) -> Self?
+pub fn CABTLEMIDIWindowController::class() -> @Objc2Runtime.Class
+pub fn CABTLEMIDIWindowController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CABTLEMIDIWindowController::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CABTLEMIDIWindowController::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CABTLEMIDIWindowController::debug_description() -> String?
+pub fn CABTLEMIDIWindowController::description() -> String?
+pub fn CABTLEMIDIWindowController::equal(Self, Self) -> Bool
+pub fn CABTLEMIDIWindowController::from_object(@Objc2Runtime.Object) -> Self
+pub fn CABTLEMIDIWindowController::hash() -> UInt64
+pub fn CABTLEMIDIWindowController::hash_combine(Self, Hasher) -> Unit
+pub fn CABTLEMIDIWindowController::init(Self) -> Self
+pub fn CABTLEMIDIWindowController::init_with_coder(Self, @Foundation.NSCoder) -> Self?
+pub fn CABTLEMIDIWindowController::init_with_window(Self, @AppKit.NSWindow?) -> Self
+pub fn[S : @Foundation.ToNSString] CABTLEMIDIWindowController::init_with_window_nib_name(Self, S) -> Self
+pub fn[S : @Foundation.ToNSString] CABTLEMIDIWindowController::init_with_window_nib_name_owner(Self, S, @Foundation.NSObject) -> Self
+pub fn[S : @Foundation.ToNSString] CABTLEMIDIWindowController::init_with_window_nib_path(Self, S, owner~ : @Foundation.NSObject) -> Self
+pub fn CABTLEMIDIWindowController::initialize() -> Unit
+pub fn CABTLEMIDIWindowController::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CABTLEMIDIWindowController::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CABTLEMIDIWindowController::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CABTLEMIDIWindowController::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CABTLEMIDIWindowController::load() -> Unit
+pub fn CABTLEMIDIWindowController::mtm(Self) -> @Objc2Runtime.MainThreadMarker
+pub fn CABTLEMIDIWindowController::new() -> Self
+pub fn CABTLEMIDIWindowController::new_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn CABTLEMIDIWindowController::new_with_coder(@Foundation.NSCoder) -> Self?
+pub fn CABTLEMIDIWindowController::new_with_window(@AppKit.NSWindow?) -> Self
+pub fn[S : @Foundation.ToNSString] CABTLEMIDIWindowController::new_with_window_nib_name(S) -> Self
+pub fn[S : @Foundation.ToNSString] CABTLEMIDIWindowController::new_with_window_nib_name_owner(S, @Foundation.NSObject) -> Self
+pub fn[S : @Foundation.ToNSString] CABTLEMIDIWindowController::new_with_window_nib_path(S, owner~ : @Foundation.NSObject) -> Self
+pub fn CABTLEMIDIWindowController::not_equal(Self, Self) -> Bool
+pub fn CABTLEMIDIWindowController::output(Self, &Logger) -> Unit
+pub fn CABTLEMIDIWindowController::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CABTLEMIDIWindowController::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn CABTLEMIDIWindowController::restorable_state_key_paths() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn[S : @Foundation.ToNSString] CABTLEMIDIWindowController::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CABTLEMIDIWindowController::set_version(Int64) -> Unit
+pub fn CABTLEMIDIWindowController::static_class() -> @Objc2Runtime.Class?
+pub fn CABTLEMIDIWindowController::superclass() -> @Objc2Runtime.Class
+pub fn CABTLEMIDIWindowController::tap(Self, (Self) -> Unit) -> Self
+pub fn CABTLEMIDIWindowController::to_string(Self) -> String
+pub fn CABTLEMIDIWindowController::use_stored_accessor() -> Bool
+pub fn CABTLEMIDIWindowController::version() -> Int64
+pub impl Eq for CABTLEMIDIWindowController
+pub impl Hash for CABTLEMIDIWindowController
+pub impl Show for CABTLEMIDIWindowController
+pub impl @AppKit.IsNSResponder for CABTLEMIDIWindowController
+pub impl @AppKit.IsNSWindowController for CABTLEMIDIWindowController
+pub impl IsCABTLEMIDIWindowController for CABTLEMIDIWindowController
+pub impl @Foundation.IsNSObject for CABTLEMIDIWindowController
+pub impl @Objc2Runtime.MainThreadOnly for CABTLEMIDIWindowController
+pub impl @Objc2Runtime.ObjCObject for CABTLEMIDIWindowController
+
+pub struct CABTMIDICentralViewController(@Objc2Runtime.Object)
+pub fn CABTMIDICentralViewController::access_instance_variables_directly() -> Bool
+pub fn CABTMIDICentralViewController::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CABTMIDICentralViewController::alloc() -> Self
+pub fn CABTMIDICentralViewController::alloc_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn CABTMIDICentralViewController::as_cabtmidicentralviewcontroller(Self) -> Self
+pub fn CABTMIDICentralViewController::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CABTMIDICentralViewController::as_object(Self) -> @Objc2Runtime.Object
+pub fn CABTMIDICentralViewController::as_uiresponder(Self) -> @UIKit.UIResponder
+pub fn CABTMIDICentralViewController::as_uitableviewcontroller(Self) -> @UIKit.UITableViewController
+pub fn CABTMIDICentralViewController::as_uiviewcontroller(Self) -> @UIKit.UIViewController
+pub fn CABTMIDICentralViewController::attempt_rotation_to_device_orientation() -> Unit
+pub fn[S : @Foundation.ToNSString] CABTMIDICentralViewController::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CABTMIDICentralViewController::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CABTMIDICentralViewController::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CABTMIDICentralViewController::cast(S) -> Self?
+pub fn CABTMIDICentralViewController::class() -> @Objc2Runtime.Class
+pub fn CABTMIDICentralViewController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CABTMIDICentralViewController::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn[S : @Foundation.ToNSString] CABTMIDICentralViewController::clear_text_input_context_identifier(S) -> Unit
+pub fn CABTMIDICentralViewController::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CABTMIDICentralViewController::debug_description() -> String?
+pub fn CABTMIDICentralViewController::description() -> String?
+pub fn CABTMIDICentralViewController::equal(Self, Self) -> Bool
+pub fn CABTMIDICentralViewController::from_object(@Objc2Runtime.Object) -> Self
+pub fn CABTMIDICentralViewController::hash() -> UInt64
+pub fn CABTMIDICentralViewController::hash_combine(Self, Hasher) -> Unit
+pub fn CABTMIDICentralViewController::init(Self) -> Self
+pub fn CABTMIDICentralViewController::init_with_coder(Self, @Foundation.NSCoder) -> Self?
+pub fn CABTMIDICentralViewController::init_with_nib_name(Self, nib_name_or_nil? : @Foundation.NSString, bundle? : @Foundation.NSBundle) -> Self
+pub fn CABTMIDICentralViewController::init_with_style(Self, @UIKit.UITableViewStyle) -> Self
+pub fn CABTMIDICentralViewController::initialize() -> Unit
+pub fn CABTMIDICentralViewController::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CABTMIDICentralViewController::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CABTMIDICentralViewController::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CABTMIDICentralViewController::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CABTMIDICentralViewController::load() -> Unit
+pub fn CABTMIDICentralViewController::mtm(Self) -> @Objc2Runtime.MainThreadMarker
+pub fn CABTMIDICentralViewController::new() -> Self
+pub fn CABTMIDICentralViewController::new_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn CABTMIDICentralViewController::new_with_coder(@Foundation.NSCoder) -> Self?
+pub fn CABTMIDICentralViewController::new_with_nib_name(nib_name_or_nil? : @Foundation.NSString, bundle? : @Foundation.NSBundle) -> Self
+pub fn CABTMIDICentralViewController::new_with_style(@UIKit.UITableViewStyle) -> Self
+pub fn CABTMIDICentralViewController::not_equal(Self, Self) -> Bool
+pub fn CABTMIDICentralViewController::output(Self, &Logger) -> Unit
+pub fn CABTMIDICentralViewController::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CABTMIDICentralViewController::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CABTMIDICentralViewController::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CABTMIDICentralViewController::set_version(Int64) -> Unit
+pub fn CABTMIDICentralViewController::static_class() -> @Objc2Runtime.Class?
+pub fn CABTMIDICentralViewController::superclass() -> @Objc2Runtime.Class
+pub fn CABTMIDICentralViewController::tap(Self, (Self) -> Unit) -> Self
+pub fn CABTMIDICentralViewController::to_string(Self) -> String
+pub fn CABTMIDICentralViewController::use_stored_accessor() -> Bool
+pub fn CABTMIDICentralViewController::version() -> Int64
+pub impl Eq for CABTMIDICentralViewController
+pub impl Hash for CABTMIDICentralViewController
+pub impl Show for CABTMIDICentralViewController
+pub impl IsCABTMIDICentralViewController for CABTMIDICentralViewController
+pub impl @Foundation.IsNSObject for CABTMIDICentralViewController
+pub impl @Objc2Runtime.MainThreadOnly for CABTMIDICentralViewController
+pub impl @Objc2Runtime.ObjCObject for CABTMIDICentralViewController
+pub impl @UIKit.IsUIResponder for CABTMIDICentralViewController
+pub impl @UIKit.IsUITableViewController for CABTMIDICentralViewController
+pub impl @UIKit.IsUIViewController for CABTMIDICentralViewController
+
+pub struct CABTMIDILocalPeripheralViewController(@Objc2Runtime.Object)
+pub fn CABTMIDILocalPeripheralViewController::access_instance_variables_directly() -> Bool
+pub fn CABTMIDILocalPeripheralViewController::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CABTMIDILocalPeripheralViewController::alloc() -> Self
+pub fn CABTMIDILocalPeripheralViewController::alloc_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn CABTMIDILocalPeripheralViewController::as_cabtmidilocalperipheralviewcontroller(Self) -> Self
+pub fn CABTMIDILocalPeripheralViewController::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CABTMIDILocalPeripheralViewController::as_object(Self) -> @Objc2Runtime.Object
+pub fn CABTMIDILocalPeripheralViewController::as_uiresponder(Self) -> @UIKit.UIResponder
+pub fn CABTMIDILocalPeripheralViewController::as_uiviewcontroller(Self) -> @UIKit.UIViewController
+pub fn CABTMIDILocalPeripheralViewController::attempt_rotation_to_device_orientation() -> Unit
+pub fn[S : @Foundation.ToNSString] CABTMIDILocalPeripheralViewController::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CABTMIDILocalPeripheralViewController::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CABTMIDILocalPeripheralViewController::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CABTMIDILocalPeripheralViewController::cast(S) -> Self?
+pub fn CABTMIDILocalPeripheralViewController::class() -> @Objc2Runtime.Class
+pub fn CABTMIDILocalPeripheralViewController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CABTMIDILocalPeripheralViewController::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn[S : @Foundation.ToNSString] CABTMIDILocalPeripheralViewController::clear_text_input_context_identifier(S) -> Unit
+pub fn CABTMIDILocalPeripheralViewController::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CABTMIDILocalPeripheralViewController::debug_description() -> String?
+pub fn CABTMIDILocalPeripheralViewController::description() -> String?
+pub fn CABTMIDILocalPeripheralViewController::equal(Self, Self) -> Bool
+pub fn CABTMIDILocalPeripheralViewController::from_object(@Objc2Runtime.Object) -> Self
+pub fn CABTMIDILocalPeripheralViewController::hash() -> UInt64
+pub fn CABTMIDILocalPeripheralViewController::hash_combine(Self, Hasher) -> Unit
+pub fn CABTMIDILocalPeripheralViewController::init(Self) -> Self
+pub fn CABTMIDILocalPeripheralViewController::init_with_coder(Self, @Foundation.NSCoder) -> Self?
+pub fn CABTMIDILocalPeripheralViewController::init_with_nib_name(Self, nib_name_or_nil? : @Foundation.NSString, bundle? : @Foundation.NSBundle) -> Self
+pub fn CABTMIDILocalPeripheralViewController::initialize() -> Unit
+pub fn CABTMIDILocalPeripheralViewController::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CABTMIDILocalPeripheralViewController::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CABTMIDILocalPeripheralViewController::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CABTMIDILocalPeripheralViewController::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CABTMIDILocalPeripheralViewController::load() -> Unit
+pub fn CABTMIDILocalPeripheralViewController::mtm(Self) -> @Objc2Runtime.MainThreadMarker
+pub fn CABTMIDILocalPeripheralViewController::new() -> Self
+pub fn CABTMIDILocalPeripheralViewController::new_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn CABTMIDILocalPeripheralViewController::new_with_coder(@Foundation.NSCoder) -> Self?
+pub fn CABTMIDILocalPeripheralViewController::new_with_nib_name(nib_name_or_nil? : @Foundation.NSString, bundle? : @Foundation.NSBundle) -> Self
+pub fn CABTMIDILocalPeripheralViewController::not_equal(Self, Self) -> Bool
+pub fn CABTMIDILocalPeripheralViewController::output(Self, &Logger) -> Unit
+pub fn CABTMIDILocalPeripheralViewController::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CABTMIDILocalPeripheralViewController::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CABTMIDILocalPeripheralViewController::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CABTMIDILocalPeripheralViewController::set_version(Int64) -> Unit
+pub fn CABTMIDILocalPeripheralViewController::static_class() -> @Objc2Runtime.Class?
+pub fn CABTMIDILocalPeripheralViewController::superclass() -> @Objc2Runtime.Class
+pub fn CABTMIDILocalPeripheralViewController::tap(Self, (Self) -> Unit) -> Self
+pub fn CABTMIDILocalPeripheralViewController::to_string(Self) -> String
+pub fn CABTMIDILocalPeripheralViewController::use_stored_accessor() -> Bool
+pub fn CABTMIDILocalPeripheralViewController::version() -> Int64
+pub impl Eq for CABTMIDILocalPeripheralViewController
+pub impl Hash for CABTMIDILocalPeripheralViewController
+pub impl Show for CABTMIDILocalPeripheralViewController
+pub impl IsCABTMIDILocalPeripheralViewController for CABTMIDILocalPeripheralViewController
+pub impl @Foundation.IsNSObject for CABTMIDILocalPeripheralViewController
+pub impl @Objc2Runtime.MainThreadOnly for CABTMIDILocalPeripheralViewController
+pub impl @Objc2Runtime.ObjCObject for CABTMIDILocalPeripheralViewController
+pub impl @UIKit.IsUIResponder for CABTMIDILocalPeripheralViewController
+pub impl @UIKit.IsUIViewController for CABTMIDILocalPeripheralViewController
+
+pub struct CAInterAppAudioSwitcherView(@Objc2Runtime.Object)
+pub fn CAInterAppAudioSwitcherView::access_instance_variables_directly() -> Bool
+pub fn CAInterAppAudioSwitcherView::add_keyframe_with_relative_start_time(Double, relative_duration~ : Double, animations~ : () -> Unit) -> Unit
+pub fn CAInterAppAudioSwitcherView::add_keyframe_with_relative_start_time_raw(Double, relative_duration~ : Double, animations~ : @Objc2Runtime.Block) -> Unit
+pub fn CAInterAppAudioSwitcherView::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CAInterAppAudioSwitcherView::alloc() -> Self
+pub fn CAInterAppAudioSwitcherView::alloc_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn CAInterAppAudioSwitcherView::animate_keyframes_with_duration(Double, delay~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewKeyframeAnimationOptions], animations~ : () -> Unit, completion~ : (Bool) -> Unit) -> Unit
+pub async fn CAInterAppAudioSwitcherView::animate_keyframes_with_duration_async(Double, delay~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewKeyframeAnimationOptions], animations~ : () -> Unit) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CAInterAppAudioSwitcherView::animate_keyframes_with_duration_raw(Double, delay~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewKeyframeAnimationOptions], animations~ : @Objc2Runtime.Block, completion~ : @Objc2Runtime.Block) -> Unit
+pub fn CAInterAppAudioSwitcherView::animate_with_duration(Double, animations~ : () -> Unit) -> Unit
+pub async fn CAInterAppAudioSwitcherView::animate_with_duration_animations_async(Double, () -> Unit) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CAInterAppAudioSwitcherView::animate_with_duration_animations_completion(Double, () -> Unit, (Bool) -> Unit) -> Unit
+pub fn CAInterAppAudioSwitcherView::animate_with_duration_animations_completion_raw(Double, @Objc2Runtime.Block, @Objc2Runtime.Block) -> Unit
+pub fn CAInterAppAudioSwitcherView::animate_with_duration_delay(Double, Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : () -> Unit, completion~ : (Bool) -> Unit) -> Unit
+pub async fn CAInterAppAudioSwitcherView::animate_with_duration_delay_options_animations_async(Double, Double, @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], () -> Unit) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CAInterAppAudioSwitcherView::animate_with_duration_delay_raw(Double, Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : @Objc2Runtime.Block, completion~ : @Objc2Runtime.Block) -> Unit
+pub fn CAInterAppAudioSwitcherView::animate_with_duration_delay_using_spring_with_damping(Double, Double, Double, initial_spring_velocity~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : () -> Unit, completion~ : (Bool) -> Unit) -> Unit
+pub async fn CAInterAppAudioSwitcherView::animate_with_duration_delay_using_spring_with_damping_initial_spring_velocity_options_animations_async(Double, Double, Double, Double, @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], () -> Unit) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CAInterAppAudioSwitcherView::animate_with_duration_delay_using_spring_with_damping_raw(Double, Double, Double, initial_spring_velocity~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : @Objc2Runtime.Block, completion~ : @Objc2Runtime.Block) -> Unit
+pub fn CAInterAppAudioSwitcherView::animate_with_duration_raw(Double, animations~ : @Objc2Runtime.Block) -> Unit
+pub fn CAInterAppAudioSwitcherView::animate_with_spring_duration(Double, bounce~ : Double, initial_spring_velocity~ : Double, delay~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : () -> Unit, completion~ : (Bool) -> Unit) -> Unit
+pub async fn CAInterAppAudioSwitcherView::animate_with_spring_duration_async(Double, bounce~ : Double, initial_spring_velocity~ : Double, delay~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : () -> Unit) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CAInterAppAudioSwitcherView::animate_with_spring_duration_raw(Double, bounce~ : Double, initial_spring_velocity~ : Double, delay~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : @Objc2Runtime.Block, completion~ : @Objc2Runtime.Block) -> Unit
+pub fn CAInterAppAudioSwitcherView::appearance() -> Self
+pub fn CAInterAppAudioSwitcherView::appearance_for_trait_collection(@UIKit.UITraitCollection) -> Self
+pub fn CAInterAppAudioSwitcherView::appearance_for_trait_collection_when_contained_in_instances_of_classes(@UIKit.UITraitCollection, @Foundation.NSArray) -> Self
+pub fn CAInterAppAudioSwitcherView::appearance_when_contained_in_instances_of_classes(@Foundation.NSArray) -> Self
+pub fn CAInterAppAudioSwitcherView::are_animations_enabled() -> Bool
+pub fn CAInterAppAudioSwitcherView::as_cainterappaudioswitcherview(Self) -> Self
+pub fn CAInterAppAudioSwitcherView::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CAInterAppAudioSwitcherView::as_object(Self) -> @Objc2Runtime.Object
+pub fn CAInterAppAudioSwitcherView::as_uiresponder(Self) -> @UIKit.UIResponder
+pub fn CAInterAppAudioSwitcherView::as_uiview(Self) -> @UIKit.UIView
+pub fn[S : @Foundation.ToNSString] CAInterAppAudioSwitcherView::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CAInterAppAudioSwitcherView::begin_animations(@Foundation.NSString?, context~ : Bytes) -> Unit
+pub fn CAInterAppAudioSwitcherView::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CAInterAppAudioSwitcherView::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CAInterAppAudioSwitcherView::cast(S) -> Self?
+pub fn CAInterAppAudioSwitcherView::class() -> @Objc2Runtime.Class
+pub fn CAInterAppAudioSwitcherView::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CAInterAppAudioSwitcherView::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn[S : @Foundation.ToNSString] CAInterAppAudioSwitcherView::clear_text_input_context_identifier(S) -> Unit
+pub fn CAInterAppAudioSwitcherView::commit_animations() -> Unit
+pub fn CAInterAppAudioSwitcherView::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CAInterAppAudioSwitcherView::content_width(Self) -> Double
+pub fn CAInterAppAudioSwitcherView::debug_description() -> String?
+pub fn CAInterAppAudioSwitcherView::description() -> String?
+pub fn CAInterAppAudioSwitcherView::equal(Self, Self) -> Bool
+pub fn CAInterAppAudioSwitcherView::from_object(@Objc2Runtime.Object) -> Self
+pub fn CAInterAppAudioSwitcherView::hash() -> UInt64
+pub fn CAInterAppAudioSwitcherView::hash_combine(Self, Hasher) -> Unit
+pub fn CAInterAppAudioSwitcherView::inherited_animation_duration() -> Double
+pub fn CAInterAppAudioSwitcherView::init(Self) -> Self
+pub fn CAInterAppAudioSwitcherView::init_with_coder(Self, @Foundation.NSCoder) -> Self?
+pub fn CAInterAppAudioSwitcherView::init_with_frame(Self, @CoreFoundation.CGRect) -> Self
+pub fn CAInterAppAudioSwitcherView::initialize() -> Unit
+pub fn CAInterAppAudioSwitcherView::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CAInterAppAudioSwitcherView::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CAInterAppAudioSwitcherView::is_showing_app_names(Self) -> Bool
+pub fn CAInterAppAudioSwitcherView::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CAInterAppAudioSwitcherView::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CAInterAppAudioSwitcherView::layer_class() -> @Objc2Runtime.Class
+pub fn CAInterAppAudioSwitcherView::load() -> Unit
+pub fn CAInterAppAudioSwitcherView::modify_animations_with_repeat_count(Double, autoreverses~ : Bool, animations~ : () -> Unit) -> Unit
+pub fn CAInterAppAudioSwitcherView::modify_animations_with_repeat_count_raw(Double, autoreverses~ : Bool, animations~ : @Objc2Runtime.Block) -> Unit
+pub fn CAInterAppAudioSwitcherView::mtm(Self) -> @Objc2Runtime.MainThreadMarker
+pub fn CAInterAppAudioSwitcherView::new() -> Self
+pub fn CAInterAppAudioSwitcherView::new_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn CAInterAppAudioSwitcherView::new_with_coder(@Foundation.NSCoder) -> Self?
+pub fn CAInterAppAudioSwitcherView::new_with_frame(@CoreFoundation.CGRect) -> Self
+pub fn CAInterAppAudioSwitcherView::not_equal(Self, Self) -> Bool
+pub fn CAInterAppAudioSwitcherView::output(Self, &Logger) -> Unit
+pub fn CAInterAppAudioSwitcherView::perform_system_animation(@UIKit.UISystemAnimation, on_views~ : @Foundation.NSArrayOf[@UIKit.UIView], options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : () -> Unit, completion~ : (Bool) -> Unit) -> Unit
+pub async fn CAInterAppAudioSwitcherView::perform_system_animation_async(@UIKit.UISystemAnimation, on_views~ : @Foundation.NSArrayOf[@UIKit.UIView], options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : () -> Unit) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CAInterAppAudioSwitcherView::perform_system_animation_raw(@UIKit.UISystemAnimation, on_views~ : @Foundation.NSArrayOf[@UIKit.UIView], options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : @Objc2Runtime.Block, completion~ : @Objc2Runtime.Block) -> Unit
+pub fn CAInterAppAudioSwitcherView::perform_without_animation(() -> Unit) -> Unit
+pub fn CAInterAppAudioSwitcherView::perform_without_animation_raw(@Objc2Runtime.Block) -> Unit
+pub fn CAInterAppAudioSwitcherView::requires_constraint_based_layout() -> Bool
+pub fn CAInterAppAudioSwitcherView::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CAInterAppAudioSwitcherView::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn CAInterAppAudioSwitcherView::set_animation_begins_from_current_state(Bool) -> Unit
+pub fn CAInterAppAudioSwitcherView::set_animation_curve(@UIKit.UIViewAnimationCurve) -> Unit
+pub fn CAInterAppAudioSwitcherView::set_animation_delay(Double) -> Unit
+pub fn CAInterAppAudioSwitcherView::set_animation_delegate(@Foundation.NSObject?) -> Unit
+pub fn CAInterAppAudioSwitcherView::set_animation_did_stop_selector(@Objc2Runtime.Sel?) -> Unit
+pub fn CAInterAppAudioSwitcherView::set_animation_duration(Double) -> Unit
+pub fn CAInterAppAudioSwitcherView::set_animation_repeat_autoreverses(Bool) -> Unit
+pub fn CAInterAppAudioSwitcherView::set_animation_repeat_count(Double) -> Unit
+pub fn CAInterAppAudioSwitcherView::set_animation_start_date(@Foundation.NSDate) -> Unit
+pub fn CAInterAppAudioSwitcherView::set_animation_transition(@UIKit.UIViewAnimationTransition, for_view~ : @UIKit.UIView, cache~ : Bool) -> Unit
+pub fn CAInterAppAudioSwitcherView::set_animation_will_start_selector(@Objc2Runtime.Sel?) -> Unit
+pub fn CAInterAppAudioSwitcherView::set_animations_enabled(Bool) -> Unit
+pub fn[S : @Foundation.ToNSString] CAInterAppAudioSwitcherView::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CAInterAppAudioSwitcherView::set_output_audio_unit(Self, @AudioToolbox.AudioUnit?) -> Unit
+pub fn CAInterAppAudioSwitcherView::set_showing_app_names(Self, Bool) -> Unit
+pub fn CAInterAppAudioSwitcherView::set_version(Int64) -> Unit
+pub fn CAInterAppAudioSwitcherView::static_class() -> @Objc2Runtime.Class?
+pub fn CAInterAppAudioSwitcherView::superclass() -> @Objc2Runtime.Class
+pub fn CAInterAppAudioSwitcherView::tap(Self, (Self) -> Unit) -> Self
+pub fn CAInterAppAudioSwitcherView::to_string(Self) -> String
+pub fn CAInterAppAudioSwitcherView::transition_from_view(@UIKit.UIView, to_view~ : @UIKit.UIView, duration~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], completion~ : (Bool) -> Unit) -> Unit
+pub async fn CAInterAppAudioSwitcherView::transition_from_view_async(@UIKit.UIView, to_view~ : @UIKit.UIView, duration~ : Double, options? : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions]) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CAInterAppAudioSwitcherView::transition_from_view_raw(@UIKit.UIView, to_view~ : @UIKit.UIView, duration~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], completion~ : @Objc2Runtime.Block) -> Unit
+pub fn CAInterAppAudioSwitcherView::transition_with_view(@UIKit.UIView, duration~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : () -> Unit, completion~ : (Bool) -> Unit) -> Unit
+pub async fn CAInterAppAudioSwitcherView::transition_with_view_async(@UIKit.UIView, duration~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : () -> Unit) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CAInterAppAudioSwitcherView::transition_with_view_raw(@UIKit.UIView, duration~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : @Objc2Runtime.Block, completion~ : @Objc2Runtime.Block) -> Unit
+pub fn CAInterAppAudioSwitcherView::use_stored_accessor() -> Bool
+pub fn CAInterAppAudioSwitcherView::user_interface_layout_direction_for_semantic_content_attribute(@UIKit.UISemanticContentAttribute) -> @UIKit.UIUserInterfaceLayoutDirection
+pub fn CAInterAppAudioSwitcherView::user_interface_layout_direction_for_semantic_content_attribute_relative_to_layout_direction(@UIKit.UISemanticContentAttribute, @UIKit.UIUserInterfaceLayoutDirection) -> @UIKit.UIUserInterfaceLayoutDirection
+pub fn CAInterAppAudioSwitcherView::version() -> Int64
+pub impl Eq for CAInterAppAudioSwitcherView
+pub impl Hash for CAInterAppAudioSwitcherView
+pub impl Show for CAInterAppAudioSwitcherView
+pub impl IsCAInterAppAudioSwitcherView for CAInterAppAudioSwitcherView
+pub impl @Foundation.IsNSObject for CAInterAppAudioSwitcherView
+pub impl @Objc2Runtime.MainThreadOnly for CAInterAppAudioSwitcherView
+pub impl @Objc2Runtime.ObjCObject for CAInterAppAudioSwitcherView
+pub impl @UIKit.IsUIResponder for CAInterAppAudioSwitcherView
+pub impl @UIKit.IsUIView for CAInterAppAudioSwitcherView
+
+pub struct CAInterAppAudioTransportView(@Objc2Runtime.Object)
+pub fn CAInterAppAudioTransportView::access_instance_variables_directly() -> Bool
+pub fn CAInterAppAudioTransportView::add_keyframe_with_relative_start_time(Double, relative_duration~ : Double, animations~ : () -> Unit) -> Unit
+pub fn CAInterAppAudioTransportView::add_keyframe_with_relative_start_time_raw(Double, relative_duration~ : Double, animations~ : @Objc2Runtime.Block) -> Unit
+pub fn CAInterAppAudioTransportView::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CAInterAppAudioTransportView::alloc() -> Self
+pub fn CAInterAppAudioTransportView::alloc_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn CAInterAppAudioTransportView::animate_keyframes_with_duration(Double, delay~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewKeyframeAnimationOptions], animations~ : () -> Unit, completion~ : (Bool) -> Unit) -> Unit
+pub async fn CAInterAppAudioTransportView::animate_keyframes_with_duration_async(Double, delay~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewKeyframeAnimationOptions], animations~ : () -> Unit) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CAInterAppAudioTransportView::animate_keyframes_with_duration_raw(Double, delay~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewKeyframeAnimationOptions], animations~ : @Objc2Runtime.Block, completion~ : @Objc2Runtime.Block) -> Unit
+pub fn CAInterAppAudioTransportView::animate_with_duration(Double, animations~ : () -> Unit) -> Unit
+pub async fn CAInterAppAudioTransportView::animate_with_duration_animations_async(Double, () -> Unit) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CAInterAppAudioTransportView::animate_with_duration_animations_completion(Double, () -> Unit, (Bool) -> Unit) -> Unit
+pub fn CAInterAppAudioTransportView::animate_with_duration_animations_completion_raw(Double, @Objc2Runtime.Block, @Objc2Runtime.Block) -> Unit
+pub fn CAInterAppAudioTransportView::animate_with_duration_delay(Double, Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : () -> Unit, completion~ : (Bool) -> Unit) -> Unit
+pub async fn CAInterAppAudioTransportView::animate_with_duration_delay_options_animations_async(Double, Double, @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], () -> Unit) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CAInterAppAudioTransportView::animate_with_duration_delay_raw(Double, Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : @Objc2Runtime.Block, completion~ : @Objc2Runtime.Block) -> Unit
+pub fn CAInterAppAudioTransportView::animate_with_duration_delay_using_spring_with_damping(Double, Double, Double, initial_spring_velocity~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : () -> Unit, completion~ : (Bool) -> Unit) -> Unit
+pub async fn CAInterAppAudioTransportView::animate_with_duration_delay_using_spring_with_damping_initial_spring_velocity_options_animations_async(Double, Double, Double, Double, @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], () -> Unit) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CAInterAppAudioTransportView::animate_with_duration_delay_using_spring_with_damping_raw(Double, Double, Double, initial_spring_velocity~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : @Objc2Runtime.Block, completion~ : @Objc2Runtime.Block) -> Unit
+pub fn CAInterAppAudioTransportView::animate_with_duration_raw(Double, animations~ : @Objc2Runtime.Block) -> Unit
+pub fn CAInterAppAudioTransportView::animate_with_spring_duration(Double, bounce~ : Double, initial_spring_velocity~ : Double, delay~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : () -> Unit, completion~ : (Bool) -> Unit) -> Unit
+pub async fn CAInterAppAudioTransportView::animate_with_spring_duration_async(Double, bounce~ : Double, initial_spring_velocity~ : Double, delay~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : () -> Unit) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CAInterAppAudioTransportView::animate_with_spring_duration_raw(Double, bounce~ : Double, initial_spring_velocity~ : Double, delay~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : @Objc2Runtime.Block, completion~ : @Objc2Runtime.Block) -> Unit
+pub fn CAInterAppAudioTransportView::appearance() -> Self
+pub fn CAInterAppAudioTransportView::appearance_for_trait_collection(@UIKit.UITraitCollection) -> Self
+pub fn CAInterAppAudioTransportView::appearance_for_trait_collection_when_contained_in_instances_of_classes(@UIKit.UITraitCollection, @Foundation.NSArray) -> Self
+pub fn CAInterAppAudioTransportView::appearance_when_contained_in_instances_of_classes(@Foundation.NSArray) -> Self
+pub fn CAInterAppAudioTransportView::are_animations_enabled() -> Bool
+pub fn CAInterAppAudioTransportView::as_cainterappaudiotransportview(Self) -> Self
+pub fn CAInterAppAudioTransportView::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CAInterAppAudioTransportView::as_object(Self) -> @Objc2Runtime.Object
+pub fn CAInterAppAudioTransportView::as_uiresponder(Self) -> @UIKit.UIResponder
+pub fn CAInterAppAudioTransportView::as_uiview(Self) -> @UIKit.UIView
+pub fn[S : @Foundation.ToNSString] CAInterAppAudioTransportView::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CAInterAppAudioTransportView::begin_animations(@Foundation.NSString?, context~ : Bytes) -> Unit
+pub fn CAInterAppAudioTransportView::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CAInterAppAudioTransportView::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CAInterAppAudioTransportView::cast(S) -> Self?
+pub fn CAInterAppAudioTransportView::class() -> @Objc2Runtime.Class
+pub fn CAInterAppAudioTransportView::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CAInterAppAudioTransportView::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn[S : @Foundation.ToNSString] CAInterAppAudioTransportView::clear_text_input_context_identifier(S) -> Unit
+pub fn CAInterAppAudioTransportView::commit_animations() -> Unit
+pub fn CAInterAppAudioTransportView::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CAInterAppAudioTransportView::current_time_label_font(Self) -> @UIKit.UIFont
+pub fn CAInterAppAudioTransportView::debug_description() -> String?
+pub fn CAInterAppAudioTransportView::description() -> String?
+pub fn CAInterAppAudioTransportView::equal(Self, Self) -> Bool
+pub fn CAInterAppAudioTransportView::from_object(@Objc2Runtime.Object) -> Self
+pub fn CAInterAppAudioTransportView::hash() -> UInt64
+pub fn CAInterAppAudioTransportView::hash_combine(Self, Hasher) -> Unit
+pub fn CAInterAppAudioTransportView::inherited_animation_duration() -> Double
+pub fn CAInterAppAudioTransportView::init(Self) -> Self
+pub fn CAInterAppAudioTransportView::init_with_coder(Self, @Foundation.NSCoder) -> Self?
+pub fn CAInterAppAudioTransportView::init_with_frame(Self, @CoreFoundation.CGRect) -> Self
+pub fn CAInterAppAudioTransportView::initialize() -> Unit
+pub fn CAInterAppAudioTransportView::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CAInterAppAudioTransportView::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CAInterAppAudioTransportView::is_connected(Self) -> Bool
+pub fn CAInterAppAudioTransportView::is_enabled(Self) -> Bool
+pub fn CAInterAppAudioTransportView::is_playing(Self) -> Bool
+pub fn CAInterAppAudioTransportView::is_recording(Self) -> Bool
+pub fn CAInterAppAudioTransportView::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CAInterAppAudioTransportView::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CAInterAppAudioTransportView::label_color(Self) -> @UIKit.UIColor
+pub fn CAInterAppAudioTransportView::layer_class() -> @Objc2Runtime.Class
+pub fn CAInterAppAudioTransportView::load() -> Unit
+pub fn CAInterAppAudioTransportView::modify_animations_with_repeat_count(Double, autoreverses~ : Bool, animations~ : () -> Unit) -> Unit
+pub fn CAInterAppAudioTransportView::modify_animations_with_repeat_count_raw(Double, autoreverses~ : Bool, animations~ : @Objc2Runtime.Block) -> Unit
+pub fn CAInterAppAudioTransportView::mtm(Self) -> @Objc2Runtime.MainThreadMarker
+pub fn CAInterAppAudioTransportView::new() -> Self
+pub fn CAInterAppAudioTransportView::new_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn CAInterAppAudioTransportView::new_with_coder(@Foundation.NSCoder) -> Self?
+pub fn CAInterAppAudioTransportView::new_with_frame(@CoreFoundation.CGRect) -> Self
+pub fn CAInterAppAudioTransportView::not_equal(Self, Self) -> Bool
+pub fn CAInterAppAudioTransportView::output(Self, &Logger) -> Unit
+pub fn CAInterAppAudioTransportView::pause_button_color(Self) -> @UIKit.UIColor
+pub fn CAInterAppAudioTransportView::perform_system_animation(@UIKit.UISystemAnimation, on_views~ : @Foundation.NSArrayOf[@UIKit.UIView], options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : () -> Unit, completion~ : (Bool) -> Unit) -> Unit
+pub async fn CAInterAppAudioTransportView::perform_system_animation_async(@UIKit.UISystemAnimation, on_views~ : @Foundation.NSArrayOf[@UIKit.UIView], options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : () -> Unit) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CAInterAppAudioTransportView::perform_system_animation_raw(@UIKit.UISystemAnimation, on_views~ : @Foundation.NSArrayOf[@UIKit.UIView], options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : @Objc2Runtime.Block, completion~ : @Objc2Runtime.Block) -> Unit
+pub fn CAInterAppAudioTransportView::perform_without_animation(() -> Unit) -> Unit
+pub fn CAInterAppAudioTransportView::perform_without_animation_raw(@Objc2Runtime.Block) -> Unit
+pub fn CAInterAppAudioTransportView::play_button_color(Self) -> @UIKit.UIColor
+pub fn CAInterAppAudioTransportView::record_button_color(Self) -> @UIKit.UIColor
+pub fn CAInterAppAudioTransportView::requires_constraint_based_layout() -> Bool
+pub fn CAInterAppAudioTransportView::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CAInterAppAudioTransportView::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn CAInterAppAudioTransportView::rewind_button_color(Self) -> @UIKit.UIColor
+pub fn CAInterAppAudioTransportView::set_animation_begins_from_current_state(Bool) -> Unit
+pub fn CAInterAppAudioTransportView::set_animation_curve(@UIKit.UIViewAnimationCurve) -> Unit
+pub fn CAInterAppAudioTransportView::set_animation_delay(Double) -> Unit
+pub fn CAInterAppAudioTransportView::set_animation_delegate(@Foundation.NSObject?) -> Unit
+pub fn CAInterAppAudioTransportView::set_animation_did_stop_selector(@Objc2Runtime.Sel?) -> Unit
+pub fn CAInterAppAudioTransportView::set_animation_duration(Double) -> Unit
+pub fn CAInterAppAudioTransportView::set_animation_repeat_autoreverses(Bool) -> Unit
+pub fn CAInterAppAudioTransportView::set_animation_repeat_count(Double) -> Unit
+pub fn CAInterAppAudioTransportView::set_animation_start_date(@Foundation.NSDate) -> Unit
+pub fn CAInterAppAudioTransportView::set_animation_transition(@UIKit.UIViewAnimationTransition, for_view~ : @UIKit.UIView, cache~ : Bool) -> Unit
+pub fn CAInterAppAudioTransportView::set_animation_will_start_selector(@Objc2Runtime.Sel?) -> Unit
+pub fn CAInterAppAudioTransportView::set_animations_enabled(Bool) -> Unit
+pub fn CAInterAppAudioTransportView::set_current_time_label_font(Self, @UIKit.UIFont) -> Unit
+pub fn CAInterAppAudioTransportView::set_enabled(Self, Bool) -> Unit
+pub fn[S : @Foundation.ToNSString] CAInterAppAudioTransportView::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CAInterAppAudioTransportView::set_label_color(Self, @UIKit.UIColor) -> Unit
+pub fn CAInterAppAudioTransportView::set_output_audio_unit(Self, @AudioToolbox.AudioUnit) -> Unit
+pub fn CAInterAppAudioTransportView::set_pause_button_color(Self, @UIKit.UIColor) -> Unit
+pub fn CAInterAppAudioTransportView::set_play_button_color(Self, @UIKit.UIColor) -> Unit
+pub fn CAInterAppAudioTransportView::set_record_button_color(Self, @UIKit.UIColor) -> Unit
+pub fn CAInterAppAudioTransportView::set_rewind_button_color(Self, @UIKit.UIColor) -> Unit
+pub fn CAInterAppAudioTransportView::set_version(Int64) -> Unit
+pub fn CAInterAppAudioTransportView::static_class() -> @Objc2Runtime.Class?
+pub fn CAInterAppAudioTransportView::superclass() -> @Objc2Runtime.Class
+pub fn CAInterAppAudioTransportView::tap(Self, (Self) -> Unit) -> Self
+pub fn CAInterAppAudioTransportView::to_string(Self) -> String
+pub fn CAInterAppAudioTransportView::transition_from_view(@UIKit.UIView, to_view~ : @UIKit.UIView, duration~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], completion~ : (Bool) -> Unit) -> Unit
+pub async fn CAInterAppAudioTransportView::transition_from_view_async(@UIKit.UIView, to_view~ : @UIKit.UIView, duration~ : Double, options? : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions]) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CAInterAppAudioTransportView::transition_from_view_raw(@UIKit.UIView, to_view~ : @UIKit.UIView, duration~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], completion~ : @Objc2Runtime.Block) -> Unit
+pub fn CAInterAppAudioTransportView::transition_with_view(@UIKit.UIView, duration~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : () -> Unit, completion~ : (Bool) -> Unit) -> Unit
+pub async fn CAInterAppAudioTransportView::transition_with_view_async(@UIKit.UIView, duration~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : () -> Unit) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CAInterAppAudioTransportView::transition_with_view_raw(@UIKit.UIView, duration~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : @Objc2Runtime.Block, completion~ : @Objc2Runtime.Block) -> Unit
+pub fn CAInterAppAudioTransportView::use_stored_accessor() -> Bool
+pub fn CAInterAppAudioTransportView::user_interface_layout_direction_for_semantic_content_attribute(@UIKit.UISemanticContentAttribute) -> @UIKit.UIUserInterfaceLayoutDirection
+pub fn CAInterAppAudioTransportView::user_interface_layout_direction_for_semantic_content_attribute_relative_to_layout_direction(@UIKit.UISemanticContentAttribute, @UIKit.UIUserInterfaceLayoutDirection) -> @UIKit.UIUserInterfaceLayoutDirection
+pub fn CAInterAppAudioTransportView::version() -> Int64
+pub impl Eq for CAInterAppAudioTransportView
+pub impl Hash for CAInterAppAudioTransportView
+pub impl Show for CAInterAppAudioTransportView
+pub impl IsCAInterAppAudioTransportView for CAInterAppAudioTransportView
+pub impl @Foundation.IsNSObject for CAInterAppAudioTransportView
+pub impl @Objc2Runtime.MainThreadOnly for CAInterAppAudioTransportView
+pub impl @Objc2Runtime.ObjCObject for CAInterAppAudioTransportView
+pub impl @UIKit.IsUIResponder for CAInterAppAudioTransportView
+pub impl @UIKit.IsUIView for CAInterAppAudioTransportView
+
+pub struct CAInterDeviceAudioViewController(@Objc2Runtime.Object)
+pub fn CAInterDeviceAudioViewController::access_instance_variables_directly() -> Bool
+pub fn CAInterDeviceAudioViewController::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CAInterDeviceAudioViewController::alloc() -> Self
+pub fn CAInterDeviceAudioViewController::alloc_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn[S : @Foundation.ToNSString] CAInterDeviceAudioViewController::allowed_classes_for_restorable_state_key_path(S) -> @Foundation.NSArray
+pub fn CAInterDeviceAudioViewController::as_cainterdeviceaudioviewcontroller(Self) -> Self
+pub fn CAInterDeviceAudioViewController::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CAInterDeviceAudioViewController::as_nsresponder(Self) -> @AppKit.NSResponder
+pub fn CAInterDeviceAudioViewController::as_nsviewcontroller(Self) -> @AppKit.NSViewController
+pub fn CAInterDeviceAudioViewController::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CAInterDeviceAudioViewController::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CAInterDeviceAudioViewController::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CAInterDeviceAudioViewController::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CAInterDeviceAudioViewController::cast(S) -> Self?
+pub fn CAInterDeviceAudioViewController::class() -> @Objc2Runtime.Class
+pub fn CAInterDeviceAudioViewController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CAInterDeviceAudioViewController::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CAInterDeviceAudioViewController::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CAInterDeviceAudioViewController::debug_description() -> String?
+pub fn CAInterDeviceAudioViewController::description() -> String?
+pub fn CAInterDeviceAudioViewController::equal(Self, Self) -> Bool
+pub fn CAInterDeviceAudioViewController::from_object(@Objc2Runtime.Object) -> Self
+pub fn CAInterDeviceAudioViewController::hash() -> UInt64
+pub fn CAInterDeviceAudioViewController::hash_combine(Self, Hasher) -> Unit
+pub fn CAInterDeviceAudioViewController::init(Self) -> Self
+pub fn CAInterDeviceAudioViewController::init_with_coder(Self, @Foundation.NSCoder) -> Self?
+pub fn CAInterDeviceAudioViewController::init_with_nib_name(Self, nib_name_or_nil? : @Foundation.NSString, bundle? : @Foundation.NSBundle) -> Self
+pub fn CAInterDeviceAudioViewController::initialize() -> Unit
+pub fn CAInterDeviceAudioViewController::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CAInterDeviceAudioViewController::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CAInterDeviceAudioViewController::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CAInterDeviceAudioViewController::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CAInterDeviceAudioViewController::load() -> Unit
+pub fn CAInterDeviceAudioViewController::mtm(Self) -> @Objc2Runtime.MainThreadMarker
+pub fn CAInterDeviceAudioViewController::new() -> Self
+pub fn CAInterDeviceAudioViewController::new_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn CAInterDeviceAudioViewController::new_with_coder(@Foundation.NSCoder) -> Self?
+pub fn CAInterDeviceAudioViewController::new_with_nib_name(nib_name_or_nil? : @Foundation.NSString, bundle? : @Foundation.NSBundle) -> Self
+pub fn CAInterDeviceAudioViewController::not_equal(Self, Self) -> Bool
+pub fn CAInterDeviceAudioViewController::output(Self, &Logger) -> Unit
+pub fn CAInterDeviceAudioViewController::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CAInterDeviceAudioViewController::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn CAInterDeviceAudioViewController::restorable_state_key_paths() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn[S : @Foundation.ToNSString] CAInterDeviceAudioViewController::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CAInterDeviceAudioViewController::set_version(Int64) -> Unit
+pub fn CAInterDeviceAudioViewController::static_class() -> @Objc2Runtime.Class?
+pub fn CAInterDeviceAudioViewController::superclass() -> @Objc2Runtime.Class
+pub fn CAInterDeviceAudioViewController::tap(Self, (Self) -> Unit) -> Self
+pub fn CAInterDeviceAudioViewController::to_string(Self) -> String
+pub fn CAInterDeviceAudioViewController::use_stored_accessor() -> Bool
+pub fn CAInterDeviceAudioViewController::version() -> Int64
+pub impl Eq for CAInterDeviceAudioViewController
+pub impl Hash for CAInterDeviceAudioViewController
+pub impl Show for CAInterDeviceAudioViewController
+pub impl @AppKit.IsNSResponder for CAInterDeviceAudioViewController
+pub impl @AppKit.IsNSViewController for CAInterDeviceAudioViewController
+pub impl IsCAInterDeviceAudioViewController for CAInterDeviceAudioViewController
+pub impl @Foundation.IsNSObject for CAInterDeviceAudioViewController
+pub impl @Objc2Runtime.MainThreadOnly for CAInterDeviceAudioViewController
+pub impl @Objc2Runtime.ObjCObject for CAInterDeviceAudioViewController
+
+pub struct CANetworkBrowserWindowController(@Objc2Runtime.Object)
+pub fn CANetworkBrowserWindowController::access_instance_variables_directly() -> Bool
+pub fn CANetworkBrowserWindowController::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CANetworkBrowserWindowController::alloc() -> Self
+pub fn CANetworkBrowserWindowController::alloc_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn[S : @Foundation.ToNSString] CANetworkBrowserWindowController::allowed_classes_for_restorable_state_key_path(S) -> @Foundation.NSArray
+pub fn CANetworkBrowserWindowController::as_canetworkbrowserwindowcontroller(Self) -> Self
+pub fn CANetworkBrowserWindowController::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CANetworkBrowserWindowController::as_nsresponder(Self) -> @AppKit.NSResponder
+pub fn CANetworkBrowserWindowController::as_nswindowcontroller(Self) -> @AppKit.NSWindowController
+pub fn CANetworkBrowserWindowController::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CANetworkBrowserWindowController::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CANetworkBrowserWindowController::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CANetworkBrowserWindowController::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CANetworkBrowserWindowController::cast(S) -> Self?
+pub fn CANetworkBrowserWindowController::class() -> @Objc2Runtime.Class
+pub fn CANetworkBrowserWindowController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CANetworkBrowserWindowController::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CANetworkBrowserWindowController::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CANetworkBrowserWindowController::debug_description() -> String?
+pub fn CANetworkBrowserWindowController::description() -> String?
+pub fn CANetworkBrowserWindowController::equal(Self, Self) -> Bool
+pub fn CANetworkBrowserWindowController::from_object(@Objc2Runtime.Object) -> Self
+pub fn CANetworkBrowserWindowController::hash() -> UInt64
+pub fn CANetworkBrowserWindowController::hash_combine(Self, Hasher) -> Unit
+pub fn CANetworkBrowserWindowController::init(Self) -> Self
+pub fn CANetworkBrowserWindowController::init_with_coder(Self, @Foundation.NSCoder) -> Self?
+pub fn CANetworkBrowserWindowController::init_with_window(Self, @AppKit.NSWindow?) -> Self
+pub fn[S : @Foundation.ToNSString] CANetworkBrowserWindowController::init_with_window_nib_name(Self, S) -> Self
+pub fn[S : @Foundation.ToNSString] CANetworkBrowserWindowController::init_with_window_nib_name_owner(Self, S, @Foundation.NSObject) -> Self
+pub fn[S : @Foundation.ToNSString] CANetworkBrowserWindowController::init_with_window_nib_path(Self, S, owner~ : @Foundation.NSObject) -> Self
+pub fn CANetworkBrowserWindowController::initialize() -> Unit
+pub fn CANetworkBrowserWindowController::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CANetworkBrowserWindowController::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CANetworkBrowserWindowController::is_avb_supported() -> Bool
+pub fn CANetworkBrowserWindowController::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CANetworkBrowserWindowController::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CANetworkBrowserWindowController::load() -> Unit
+pub fn CANetworkBrowserWindowController::mtm(Self) -> @Objc2Runtime.MainThreadMarker
+pub fn CANetworkBrowserWindowController::new() -> Self
+pub fn CANetworkBrowserWindowController::new_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn CANetworkBrowserWindowController::new_with_coder(@Foundation.NSCoder) -> Self?
+pub fn CANetworkBrowserWindowController::new_with_window(@AppKit.NSWindow?) -> Self
+pub fn[S : @Foundation.ToNSString] CANetworkBrowserWindowController::new_with_window_nib_name(S) -> Self
+pub fn[S : @Foundation.ToNSString] CANetworkBrowserWindowController::new_with_window_nib_name_owner(S, @Foundation.NSObject) -> Self
+pub fn[S : @Foundation.ToNSString] CANetworkBrowserWindowController::new_with_window_nib_path(S, owner~ : @Foundation.NSObject) -> Self
+pub fn CANetworkBrowserWindowController::not_equal(Self, Self) -> Bool
+pub fn CANetworkBrowserWindowController::output(Self, &Logger) -> Unit
+pub fn CANetworkBrowserWindowController::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CANetworkBrowserWindowController::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn CANetworkBrowserWindowController::restorable_state_key_paths() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn[S : @Foundation.ToNSString] CANetworkBrowserWindowController::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CANetworkBrowserWindowController::set_version(Int64) -> Unit
+pub fn CANetworkBrowserWindowController::static_class() -> @Objc2Runtime.Class?
+pub fn CANetworkBrowserWindowController::superclass() -> @Objc2Runtime.Class
+pub fn CANetworkBrowserWindowController::tap(Self, (Self) -> Unit) -> Self
+pub fn CANetworkBrowserWindowController::to_string(Self) -> String
+pub fn CANetworkBrowserWindowController::use_stored_accessor() -> Bool
+pub fn CANetworkBrowserWindowController::version() -> Int64
+pub impl Eq for CANetworkBrowserWindowController
+pub impl Hash for CANetworkBrowserWindowController
+pub impl Show for CANetworkBrowserWindowController
+pub impl @AppKit.IsNSResponder for CANetworkBrowserWindowController
+pub impl @AppKit.IsNSWindowController for CANetworkBrowserWindowController
+pub impl IsCANetworkBrowserWindowController for CANetworkBrowserWindowController
+pub impl @Foundation.IsNSObject for CANetworkBrowserWindowController
+pub impl @Objc2Runtime.MainThreadOnly for CANetworkBrowserWindowController
+pub impl @Objc2Runtime.ObjCObject for CANetworkBrowserWindowController
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsAUAudioUnitViewConfiguration {
+  fn as_auaudiounitviewconfiguration(Self) -> AUAudioUnitViewConfiguration
+}
+
+pub(open) trait IsAUCustomViewPersistentData {
+  fn as_aucustomviewpersistentdata(Self) -> AUCustomViewPersistentData
+}
+
+pub(open) trait IsAUGenericView {
+  fn as_augenericview(Self) -> AUGenericView
+}
+
+pub(open) trait IsAUGenericViewController {
+  fn as_augenericviewcontroller(Self) -> AUGenericViewController
+}
+
+pub(open) trait IsAUPannerView {
+  fn as_aupannerview(Self) -> AUPannerView
+}
+
+pub(open) trait IsAUViewController {
+  fn as_auviewcontroller(Self) -> AUViewController
+}
+
+pub(open) trait IsCABTLEMIDIWindowController {
+  fn as_cabtlemidiwindowcontroller(Self) -> CABTLEMIDIWindowController
+}
+
+pub(open) trait IsCABTMIDICentralViewController {
+  fn as_cabtmidicentralviewcontroller(Self) -> CABTMIDICentralViewController
+}
+
+pub(open) trait IsCABTMIDILocalPeripheralViewController {
+  fn as_cabtmidilocalperipheralviewcontroller(Self) -> CABTMIDILocalPeripheralViewController
+}
+
+pub(open) trait IsCAInterAppAudioSwitcherView {
+  fn as_cainterappaudioswitcherview(Self) -> CAInterAppAudioSwitcherView
+}
+
+pub(open) trait IsCAInterAppAudioTransportView {
+  fn as_cainterappaudiotransportview(Self) -> CAInterAppAudioTransportView
+}
+
+pub(open) trait IsCAInterDeviceAudioViewController {
+  fn as_cainterdeviceaudioviewcontroller(Self) -> CAInterDeviceAudioViewController
+}
+
+pub(open) trait IsCANetworkBrowserWindowController {
+  fn as_canetworkbrowserwindowcontroller(Self) -> CANetworkBrowserWindowController
+}

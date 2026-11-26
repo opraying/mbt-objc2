@@ -1,0 +1,88 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/SecurityFoundation"
+
+import {
+  "moonbitlang/core/ref",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Objc2Runtime",
+  "opraying/objc2/Security",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct SFAuthorization(@Objc2Runtime.Object)
+pub fn SFAuthorization::access_instance_variables_directly() -> Bool
+pub fn SFAuthorization::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SFAuthorization::alloc() -> Self
+pub fn SFAuthorization::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SFAuthorization::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn SFAuthorization::as_object(Self) -> @Objc2Runtime.Object
+pub fn SFAuthorization::as_sfauthorization(Self) -> Self
+pub fn SFAuthorization::authorization() -> @Foundation.NSObject?
+pub fn SFAuthorization::authorization_ref(Self) -> @Security.Authorization
+pub fn SFAuthorization::authorization_with_flags(@Objc2Runtime.Bitflags[@Security.AuthorizationFlags], rights~ : @Objc2Runtime.Ptr, environment~ : @Objc2Runtime.Ptr) -> @Foundation.NSObject?
+pub fn[S : @Foundation.ToNSString] SFAuthorization::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SFAuthorization::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SFAuthorization::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SFAuthorization::cast(S) -> Self?
+pub fn SFAuthorization::class() -> @Objc2Runtime.Class
+pub fn SFAuthorization::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SFAuthorization::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SFAuthorization::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SFAuthorization::debug_description() -> String?
+pub fn SFAuthorization::description() -> String?
+pub fn SFAuthorization::equal(Self, Self) -> Bool
+pub fn SFAuthorization::from_object(@Objc2Runtime.Object) -> Self
+pub fn SFAuthorization::hash() -> UInt64
+pub fn SFAuthorization::hash_combine(Self, Hasher) -> Unit
+pub fn SFAuthorization::init(Self) -> Self
+pub fn SFAuthorization::init_with_flags(Self, @Objc2Runtime.Bitflags[@Security.AuthorizationFlags], rights~ : @Objc2Runtime.Ptr, environment~ : @Objc2Runtime.Ptr) -> Self
+pub fn SFAuthorization::initialize() -> Unit
+pub fn SFAuthorization::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SFAuthorization::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SFAuthorization::invalidate_credentials(Self) -> Unit
+pub fn SFAuthorization::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SFAuthorization::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SFAuthorization::load() -> Unit
+pub fn SFAuthorization::new() -> Self
+pub fn SFAuthorization::new_with_flags(@Objc2Runtime.Bitflags[@Security.AuthorizationFlags], rights~ : @Objc2Runtime.Ptr, environment~ : @Objc2Runtime.Ptr) -> Self
+pub fn SFAuthorization::not_equal(Self, Self) -> Bool
+pub fn SFAuthorization::obtain_with_right(Self, Bytes, flags? : @Objc2Runtime.Bitflags[@Security.AuthorizationFlags]) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SFAuthorization::obtain_with_rights(Self, @Objc2Runtime.Ptr, flags~ : @Objc2Runtime.Bitflags[@Security.AuthorizationFlags], environment~ : @Objc2Runtime.Ptr, authorized_rights~ : @ref.Ref[@Objc2Runtime.Ptr]) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SFAuthorization::output(Self, &Logger) -> Unit
+pub fn SFAuthorization::permit_with_right(Self, Bytes, flags? : @Objc2Runtime.Bitflags[@Security.AuthorizationFlags]) -> Int32
+pub fn SFAuthorization::permit_with_rights(Self, @Objc2Runtime.Ptr, flags~ : @Objc2Runtime.Bitflags[@Security.AuthorizationFlags], environment~ : @Objc2Runtime.Ptr, authorized_rights~ : @Objc2Runtime.Ptr) -> Int32
+pub fn SFAuthorization::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SFAuthorization::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] SFAuthorization::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SFAuthorization::set_version(Int64) -> Unit
+pub fn SFAuthorization::static_class() -> @Objc2Runtime.Class?
+pub fn SFAuthorization::superclass() -> @Objc2Runtime.Class
+pub fn SFAuthorization::supports_secure_coding() -> Bool
+pub fn SFAuthorization::tap(Self, (Self) -> Unit) -> Self
+pub fn SFAuthorization::to_string(Self) -> String
+pub fn SFAuthorization::use_stored_accessor() -> Bool
+pub fn SFAuthorization::version() -> Int64
+pub impl Eq for SFAuthorization
+pub impl Hash for SFAuthorization
+pub impl Show for SFAuthorization
+pub impl @Foundation.IsNSObject for SFAuthorization
+pub impl @Objc2Runtime.ObjCObject for SFAuthorization
+pub impl IsSFAuthorization for SFAuthorization
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsSFAuthorization {
+  fn as_sfauthorization(Self) -> SFAuthorization
+}

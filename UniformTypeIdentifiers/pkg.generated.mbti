@@ -1,0 +1,422 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/UniformTypeIdentifiers"
+
+import {
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Objc2Runtime",
+}
+
+// Values
+pub fn ns_item_provider_init_with_contents_of_url_content_type_open_in_place_coordinated_visibility(@Foundation.NSItemProvider, @Foundation.NSURL, UTType?, Bool, Bool, @Foundation.NSItemProviderRepresentationVisibility) -> @Foundation.NSItemProvider
+
+pub async fn ns_item_provider_load_data_representation_for_content_type_async(@Foundation.NSItemProvider, UTType) -> @Foundation.NSData? raise @Objc2Runtime.CocoaError
+
+pub fn ns_item_provider_load_data_representation_for_content_type_completion_handler(@Foundation.NSItemProvider, UTType, (@Foundation.NSData?, @Objc2Runtime.CocoaError?) -> Unit) -> @Foundation.NSProgress
+
+pub fn ns_item_provider_load_data_representation_for_content_type_completion_handler_raw(@Foundation.NSItemProvider, UTType, @Objc2Runtime.Block) -> @Foundation.NSProgress
+
+pub fn ns_item_provider_load_file_representation_for_content_type_open_in_place_completion_handler(@Foundation.NSItemProvider, UTType, Bool, (@Foundation.NSURL?, Bool, @Objc2Runtime.CocoaError?) -> Unit) -> @Foundation.NSProgress
+
+pub fn ns_item_provider_load_file_representation_for_content_type_open_in_place_completion_handler_raw(@Foundation.NSItemProvider, UTType, Bool, @Objc2Runtime.Block) -> @Foundation.NSProgress
+
+pub fn ns_item_provider_register_data_representation_for_content_type_visibility_load_handler(@Foundation.NSItemProvider, UTType, @Foundation.NSItemProviderRepresentationVisibility, @Objc2Runtime.Block) -> Unit
+
+pub fn ns_item_provider_register_file_representation_for_content_type_visibility_open_in_place_load_handler(@Foundation.NSItemProvider, UTType, @Foundation.NSItemProviderRepresentationVisibility, Bool, @Objc2Runtime.Block) -> Unit
+
+pub fn ns_item_provider_registered_content_types(@Foundation.NSItemProvider) -> @Foundation.NSArrayOf[UTType]
+
+pub fn ns_item_provider_registered_content_types_conforming_to_content_type(@Foundation.NSItemProvider, UTType) -> @Foundation.NSArrayOf[UTType]
+
+pub fn ns_item_provider_registered_content_types_for_open_in_place(@Foundation.NSItemProvider) -> @Foundation.NSArrayOf[UTType]
+
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] ns_string_string_by_appending_path_component_conforming_to_type(S, S2, UTType) -> String
+
+pub fn[S : @Foundation.ToNSString] ns_string_string_by_appending_path_extension_for_type(S, UTType) -> String
+
+pub fn[S : @Foundation.ToNSString] nsurl_url_by_appending_path_component_conforming_to_type(@Foundation.NSURL, S, UTType) -> @Foundation.NSURL
+
+pub fn nsurl_url_by_appending_path_extension_for_type(@Foundation.NSURL, UTType) -> @Foundation.NSURL
+
+pub fn ut_tag_class_filename_extension() -> String?
+
+pub fn ut_tag_class_mime_type() -> String?
+
+pub fn ut_type3_d_content() -> UTType?
+
+pub fn ut_type_ahap() -> UTType?
+
+pub fn ut_type_aiff() -> UTType?
+
+pub fn ut_type_alias_file() -> UTType?
+
+pub fn ut_type_apple_archive() -> UTType?
+
+pub fn ut_type_apple_protected_mpeg4_audio() -> UTType?
+
+pub fn ut_type_apple_protected_mpeg4_video() -> UTType?
+
+pub fn ut_type_apple_script() -> UTType?
+
+pub fn ut_type_application() -> UTType?
+
+pub fn ut_type_application_bundle() -> UTType?
+
+pub fn ut_type_application_extension() -> UTType?
+
+pub fn ut_type_ar_reference_object() -> UTType?
+
+pub fn ut_type_archive() -> UTType?
+
+pub fn ut_type_assembly_language_source() -> UTType?
+
+pub fn ut_type_audio() -> UTType?
+
+pub fn ut_type_audiovisual_content() -> UTType?
+
+pub fn ut_type_avi() -> UTType?
+
+pub fn ut_type_binary_property_list() -> UTType?
+
+pub fn ut_type_bmp() -> UTType?
+
+pub fn ut_type_bookmark() -> UTType?
+
+pub fn ut_type_bundle() -> UTType?
+
+pub fn ut_type_bz2() -> UTType?
+
+pub fn ut_type_c_header() -> UTType?
+
+pub fn ut_type_c_plus_plus_header() -> UTType?
+
+pub fn ut_type_c_plus_plus_source() -> UTType?
+
+pub fn ut_type_c_source() -> UTType?
+
+pub fn ut_type_calendar_event() -> UTType?
+
+pub fn ut_type_comma_separated_text() -> UTType?
+
+pub fn ut_type_composite_content() -> UTType?
+
+pub fn ut_type_contact() -> UTType?
+
+pub fn ut_type_content() -> UTType?
+
+pub fn ut_type_css() -> UTType?
+
+pub fn ut_type_data() -> UTType?
+
+pub fn ut_type_database() -> UTType?
+
+pub fn ut_type_delimited_text() -> UTType?
+
+pub fn ut_type_directory() -> UTType?
+
+pub fn ut_type_disk_image() -> UTType?
+
+pub fn ut_type_dng() -> UTType?
+
+pub fn ut_type_email_message() -> UTType?
+
+pub fn ut_type_epub() -> UTType?
+
+pub fn ut_type_exe() -> UTType?
+
+pub fn ut_type_executable() -> UTType?
+
+pub fn ut_type_exr() -> UTType?
+
+pub fn ut_type_file_url() -> UTType?
+
+pub fn ut_type_flat_rtfd() -> UTType?
+
+pub fn ut_type_folder() -> UTType?
+
+pub fn ut_type_font() -> UTType?
+
+pub fn ut_type_framework() -> UTType?
+
+pub fn ut_type_geo_json() -> UTType?
+
+pub fn ut_type_gif() -> UTType?
+
+pub fn ut_type_gzip() -> UTType?
+
+pub fn ut_type_heic() -> UTType?
+
+pub fn ut_type_heics() -> UTType?
+
+pub fn ut_type_heif() -> UTType?
+
+pub fn ut_type_html() -> UTType?
+
+pub fn ut_type_icns() -> UTType?
+
+pub fn ut_type_ico() -> UTType?
+
+pub fn ut_type_image() -> UTType?
+
+pub fn ut_type_internet_location() -> UTType?
+
+pub fn ut_type_internet_shortcut() -> UTType?
+
+pub fn ut_type_item() -> UTType?
+
+pub fn ut_type_java_script() -> UTType?
+
+pub fn ut_type_jpeg() -> UTType?
+
+pub fn ut_type_jpegxl() -> UTType?
+
+pub fn ut_type_json() -> UTType?
+
+pub fn ut_type_link_presentation_metadata() -> UTType?
+
+pub fn ut_type_live_photo() -> UTType?
+
+pub fn ut_type_log() -> UTType?
+
+pub fn ut_type_m3_u_playlist() -> UTType?
+
+pub fn ut_type_makefile() -> UTType?
+
+pub fn ut_type_markdown() -> UTType?
+
+pub fn ut_type_message() -> UTType?
+
+pub fn ut_type_midi() -> UTType?
+
+pub fn ut_type_mount_point() -> UTType?
+
+pub fn ut_type_movie() -> UTType?
+
+pub fn ut_type_mp3() -> UTType?
+
+pub fn ut_type_mpeg() -> UTType?
+
+pub fn ut_type_mpeg2_transport_stream() -> UTType?
+
+pub fn ut_type_mpeg2_video() -> UTType?
+
+pub fn ut_type_mpeg4_audio() -> UTType?
+
+pub fn ut_type_mpeg4_movie() -> UTType?
+
+pub fn ut_type_objective_c_plus_plus_source() -> UTType?
+
+pub fn ut_type_objective_c_source() -> UTType?
+
+pub fn ut_type_osa_script() -> UTType?
+
+pub fn ut_type_osa_script_bundle() -> UTType?
+
+pub fn ut_type_package() -> UTType?
+
+pub fn ut_type_pdf() -> UTType?
+
+pub fn ut_type_perl_script() -> UTType?
+
+pub fn ut_type_php_script() -> UTType?
+
+pub fn ut_type_pkcs12() -> UTType?
+
+pub fn ut_type_plain_text() -> UTType?
+
+pub fn ut_type_playlist() -> UTType?
+
+pub fn ut_type_plugin_bundle() -> UTType?
+
+pub fn ut_type_png() -> UTType?
+
+pub fn ut_type_presentation() -> UTType?
+
+pub fn ut_type_property_list() -> UTType?
+
+pub fn ut_type_python_script() -> UTType?
+
+pub fn ut_type_quick_look_generator() -> UTType?
+
+pub fn ut_type_quick_time_movie() -> UTType?
+
+pub fn ut_type_raw_image() -> UTType?
+
+pub fn ut_type_reality_file() -> UTType?
+
+pub fn ut_type_resolvable() -> UTType?
+
+pub fn ut_type_rtf() -> UTType?
+
+pub fn ut_type_rtfd() -> UTType?
+
+pub fn ut_type_ruby_script() -> UTType?
+
+pub fn ut_type_scene_kit_scene() -> UTType?
+
+pub fn ut_type_script() -> UTType?
+
+pub fn ut_type_shell_script() -> UTType?
+
+pub fn ut_type_source_code() -> UTType?
+
+pub fn ut_type_spotlight_importer() -> UTType?
+
+pub fn ut_type_spreadsheet() -> UTType?
+
+pub fn ut_type_svg() -> UTType?
+
+pub fn ut_type_swift_source() -> UTType?
+
+pub fn ut_type_symbolic_link() -> UTType?
+
+pub fn ut_type_system_preferences_pane() -> UTType?
+
+pub fn ut_type_tab_separated_text() -> UTType?
+
+pub fn ut_type_tar_archive() -> UTType?
+
+pub fn ut_type_text() -> UTType?
+
+pub fn ut_type_tiff() -> UTType?
+
+pub fn ut_type_to_do_item() -> UTType?
+
+pub fn ut_type_unix_executable() -> UTType?
+
+pub fn ut_type_url() -> UTType?
+
+pub fn ut_type_url_bookmark_data() -> UTType?
+
+pub fn ut_type_usd() -> UTType?
+
+pub fn ut_type_usdz() -> UTType?
+
+pub fn ut_type_utf16_external_plain_text() -> UTType?
+
+pub fn ut_type_utf16_plain_text() -> UTType?
+
+pub fn ut_type_utf8_plain_text() -> UTType?
+
+pub fn ut_type_utf8_tab_separated_text() -> UTType?
+
+pub fn ut_type_v_card() -> UTType?
+
+pub fn ut_type_video() -> UTType?
+
+pub fn ut_type_volume() -> UTType?
+
+pub fn ut_type_wav() -> UTType?
+
+pub fn ut_type_web_archive() -> UTType?
+
+pub fn ut_type_web_p() -> UTType?
+
+pub fn ut_type_x509_certificate() -> UTType?
+
+pub fn ut_type_xml() -> UTType?
+
+pub fn ut_type_xml_property_list() -> UTType?
+
+pub fn ut_type_xpc_service() -> UTType?
+
+pub fn ut_type_yaml() -> UTType?
+
+pub fn ut_type_zip() -> UTType?
+
+// Errors
+
+// Types and methods
+pub struct UTType(@Objc2Runtime.Object)
+pub fn UTType::access_instance_variables_directly() -> Bool
+pub fn UTType::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn UTType::alloc() -> Self
+pub fn UTType::as_nsobject(Self) -> @Foundation.NSObject
+pub fn UTType::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn UTType::as_object(Self) -> @Objc2Runtime.Object
+pub fn UTType::as_uttype(Self) -> Self
+pub fn[S : @Foundation.ToNSString] UTType::automatically_notifies_observers_for_key(S) -> Bool
+pub fn UTType::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn UTType::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] UTType::cast(S) -> Self?
+pub fn UTType::class() -> @Objc2Runtime.Class
+pub fn UTType::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn UTType::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn UTType::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn UTType::conforms_to_type(Self, Self) -> Bool
+pub fn UTType::debug_description() -> String?
+pub fn UTType::description() -> String?
+pub fn UTType::equal(Self, Self) -> Bool
+pub fn[S : @Foundation.ToNSString] UTType::exported_type_with_identifier(S) -> Self
+pub fn[S : @Foundation.ToNSString] UTType::exported_type_with_identifier_conforming_to_type(S, Self) -> Self
+pub fn UTType::from_extension(String) -> Self?
+pub fn UTType::from_identifier(String) -> Self?
+pub fn UTType::from_mime_type(String) -> Self?
+pub fn UTType::from_object(@Objc2Runtime.Object) -> Self
+pub fn UTType::hash() -> UInt64
+pub fn UTType::hash_combine(Self, Hasher) -> Unit
+pub fn UTType::identifier(Self) -> String
+pub fn UTType::identifier_str(Self) -> String
+pub fn[S : @Foundation.ToNSString] UTType::imported_type_with_identifier(S) -> Self
+pub fn[S : @Foundation.ToNSString] UTType::imported_type_with_identifier_conforming_to_type(S, Self) -> Self
+pub fn UTType::initialize() -> Unit
+pub fn UTType::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn UTType::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn UTType::is_declared(Self) -> Bool
+pub fn UTType::is_dynamic(Self) -> Bool
+pub fn UTType::is_public_type(Self) -> Bool
+pub fn UTType::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn UTType::is_subtype_of_type(Self, Self) -> Bool
+pub fn UTType::is_supertype_of_type(Self, Self) -> Bool
+pub fn[S : @Foundation.ToNSString] UTType::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn UTType::load() -> Unit
+pub fn UTType::localized_description(Self) -> String?
+pub fn UTType::localized_description_str(Self) -> String?
+pub fn UTType::not_equal(Self, Self) -> Bool
+pub fn UTType::output(Self, &Logger) -> Unit
+pub fn UTType::preferred_filename_extension(Self) -> String?
+pub fn UTType::preferred_filename_extension_str(Self) -> String?
+pub fn UTType::preferred_mime_type(Self) -> String?
+pub fn UTType::preferred_mime_type_str(Self) -> String?
+pub fn UTType::reference_url(Self) -> @Foundation.NSURL?
+pub fn UTType::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn UTType::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] UTType::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn UTType::set_version(Int64) -> Unit
+pub fn UTType::static_class() -> @Objc2Runtime.Class?
+pub fn UTType::superclass() -> @Objc2Runtime.Class
+pub fn UTType::supertypes(Self) -> @Foundation.NSSetOf[Self]
+pub fn UTType::supports_secure_coding() -> Bool
+pub fn UTType::tags(Self) -> @Foundation.NSDictionary
+pub fn UTType::tap(Self, (Self) -> Unit) -> Self
+pub fn UTType::to_string(Self) -> String
+pub fn[S : @Foundation.ToNSString] UTType::type_with_filename_extension(S) -> Self?
+pub fn[S : @Foundation.ToNSString] UTType::type_with_filename_extension_conforming_to_type(S, Self) -> Self?
+pub fn[S : @Foundation.ToNSString] UTType::type_with_identifier(S) -> Self?
+pub fn[S : @Foundation.ToNSString] UTType::type_with_identifier_allow_undeclared(S, Bool) -> Self? raise @Objc2Runtime.CocoaError
+pub fn UTType::type_with_identifier_allow_undeclared_available() -> Bool
+pub fn[S : @Foundation.ToNSString] UTType::type_with_mime_type(S) -> Self?
+pub fn[S : @Foundation.ToNSString] UTType::type_with_mime_type_conforming_to_type(S, Self) -> Self?
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] UTType::type_with_tag(S, tag_class~ : S2, conforming_to_type? : Self) -> Self?
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] UTType::types_with_tag(S, tag_class~ : S2, conforming_to_type? : Self) -> @Foundation.NSArrayOf[Self]
+pub fn UTType::use_stored_accessor() -> Bool
+pub fn UTType::version(Self) -> @Foundation.NSNumber?
+pub impl Eq for UTType
+pub impl Hash for UTType
+pub impl Show for UTType
+pub impl @Foundation.IsNSObject for UTType
+pub impl @Objc2Runtime.ObjCObject for UTType
+pub impl IsUTType for UTType
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsUTType {
+  fn as_uttype(Self) -> UTType
+}

@@ -1,0 +1,857 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/CoreHaptics"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/objc2/AVFAudio",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Objc2Runtime",
+}
+
+// Values
+pub const CHHapticEngineFinishedActionLeaveEngineRunning : Int64 = 2
+
+pub const CHHapticEngineFinishedActionStopEngine : Int64 = 1
+
+pub const CHHapticEngineStoppedReasonApplicationSuspended : Int64 = 2
+
+pub const CHHapticEngineStoppedReasonAudioSessionInterrupt : Int64 = 1
+
+pub const CHHapticEngineStoppedReasonEngineDestroyed : Int64 = 5
+
+pub const CHHapticEngineStoppedReasonGameControllerDisconnect : Int64 = 6
+
+pub const CHHapticEngineStoppedReasonIdleTimeout : Int64 = 3
+
+pub const CHHapticEngineStoppedReasonNotifyWhenFinished : Int64 = 4
+
+pub const CHHapticEngineStoppedReasonSystemError : Int64 = -1
+
+pub const CHHapticErrorCodeBadEventEntry : Int64 = -4830
+
+pub const CHHapticErrorCodeBadParameterEntry : Int64 = -4831
+
+pub const CHHapticErrorCodeEngineNotRunning : Int64 = -4805
+
+pub const CHHapticErrorCodeEngineStartTimeout : Int64 = -4808
+
+pub const CHHapticErrorCodeFileNotFound : Int64 = -4851
+
+pub const CHHapticErrorCodeInsufficientPower : Int64 = -4897
+
+pub const CHHapticErrorCodeInvalidAudioResource : Int64 = -4824
+
+pub const CHHapticErrorCodeInvalidAudioSession : Int64 = -4815
+
+pub const CHHapticErrorCodeInvalidEngineParameter : Int64 = -4816
+
+pub const CHHapticErrorCodeInvalidEventDuration : Int64 = -4823
+
+pub const CHHapticErrorCodeInvalidEventTime : Int64 = -4822
+
+pub const CHHapticErrorCodeInvalidEventType : Int64 = -4821
+
+pub const CHHapticErrorCodeInvalidParameterType : Int64 = -4820
+
+pub const CHHapticErrorCodeInvalidPatternData : Int64 = -4813
+
+pub const CHHapticErrorCodeInvalidPatternDictionary : Int64 = -4814
+
+pub const CHHapticErrorCodeInvalidPatternPlayer : Int64 = -4812
+
+pub const CHHapticErrorCodeInvalidTime : Int64 = -4840
+
+pub const CHHapticErrorCodeMemoryError : Int64 = -4899
+
+pub const CHHapticErrorCodeNotSupported : Int64 = -4809
+
+pub const CHHapticErrorCodeOperationNotPermitted : Int64 = -4806
+
+pub const CHHapticErrorCodeResourceNotAvailable : Int64 = -4825
+
+pub const CHHapticErrorCodeServerInitFailed : Int64 = -4810
+
+pub const CHHapticErrorCodeServerInterrupted : Int64 = -4811
+
+pub const CHHapticErrorCodeUnknownError : Int64 = -4898
+
+pub fn ch_haptic_audio_resource_key_loop_enabled() -> String?
+
+pub fn ch_haptic_audio_resource_key_use_volume_envelope() -> String?
+
+pub fn ch_haptic_dynamic_parameter_id_audio_attack_time_control() -> String?
+
+pub fn ch_haptic_dynamic_parameter_id_audio_brightness_control() -> String?
+
+pub fn ch_haptic_dynamic_parameter_id_audio_decay_time_control() -> String?
+
+pub fn ch_haptic_dynamic_parameter_id_audio_pan_control() -> String?
+
+pub fn ch_haptic_dynamic_parameter_id_audio_pitch_control() -> String?
+
+pub fn ch_haptic_dynamic_parameter_id_audio_release_time_control() -> String?
+
+pub fn ch_haptic_dynamic_parameter_id_audio_volume_control() -> String?
+
+pub fn ch_haptic_dynamic_parameter_id_haptic_attack_time_control() -> String?
+
+pub fn ch_haptic_dynamic_parameter_id_haptic_decay_time_control() -> String?
+
+pub fn ch_haptic_dynamic_parameter_id_haptic_intensity_control() -> String?
+
+pub fn ch_haptic_dynamic_parameter_id_haptic_release_time_control() -> String?
+
+pub fn ch_haptic_dynamic_parameter_id_haptic_sharpness_control() -> String?
+
+pub fn ch_haptic_event_parameter_id_attack_time() -> String?
+
+pub fn ch_haptic_event_parameter_id_audio_brightness() -> String?
+
+pub fn ch_haptic_event_parameter_id_audio_pan() -> String?
+
+pub fn ch_haptic_event_parameter_id_audio_pitch() -> String?
+
+pub fn ch_haptic_event_parameter_id_audio_volume() -> String?
+
+pub fn ch_haptic_event_parameter_id_decay_time() -> String?
+
+pub fn ch_haptic_event_parameter_id_haptic_intensity() -> String?
+
+pub fn ch_haptic_event_parameter_id_haptic_sharpness() -> String?
+
+pub fn ch_haptic_event_parameter_id_release_time() -> String?
+
+pub fn ch_haptic_event_parameter_id_sustained() -> String?
+
+pub fn ch_haptic_event_type_audio_continuous() -> String?
+
+pub fn ch_haptic_event_type_audio_custom() -> String?
+
+pub fn ch_haptic_event_type_haptic_continuous() -> String?
+
+pub fn ch_haptic_event_type_haptic_transient() -> String?
+
+pub fn ch_haptic_pattern_key_event() -> String?
+
+pub fn ch_haptic_pattern_key_event_duration() -> String?
+
+pub fn ch_haptic_pattern_key_event_parameters() -> String?
+
+pub fn ch_haptic_pattern_key_event_type() -> String?
+
+pub fn ch_haptic_pattern_key_event_waveform_loop_enabled() -> String?
+
+pub fn ch_haptic_pattern_key_event_waveform_path() -> String?
+
+pub fn ch_haptic_pattern_key_event_waveform_use_volume_envelope() -> String?
+
+pub fn ch_haptic_pattern_key_parameter() -> String?
+
+pub fn ch_haptic_pattern_key_parameter_curve() -> String?
+
+pub fn ch_haptic_pattern_key_parameter_curve_control_points() -> String?
+
+pub fn ch_haptic_pattern_key_parameter_id() -> String?
+
+pub fn ch_haptic_pattern_key_parameter_value() -> String?
+
+pub fn ch_haptic_pattern_key_pattern() -> String?
+
+pub fn ch_haptic_pattern_key_time() -> String?
+
+pub fn ch_haptic_pattern_key_version() -> String?
+
+// Errors
+
+// Types and methods
+pub struct CHHapticAdvancedPatternPlayer(@Objc2Runtime.Object)
+pub fn CHHapticAdvancedPatternPlayer::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CHHapticAdvancedPatternPlayer::as_chhapticadvancedpatternplayer(Self) -> Self
+pub fn CHHapticAdvancedPatternPlayer::as_chhapticpatternplayer(Self) -> CHHapticPatternPlayer
+pub fn CHHapticAdvancedPatternPlayer::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] CHHapticAdvancedPatternPlayer::cast(S) -> Self?
+pub fn CHHapticAdvancedPatternPlayer::completion_handler(Self) -> @Objc2Runtime.Block?
+pub fn CHHapticAdvancedPatternPlayer::equal(Self, Self) -> Bool
+pub fn CHHapticAdvancedPatternPlayer::from_object(@Objc2Runtime.Object) -> Self
+pub fn CHHapticAdvancedPatternPlayer::hash(Self) -> Int32
+pub fn CHHapticAdvancedPatternPlayer::hash_combine(Self, Hasher) -> Unit
+pub fn CHHapticAdvancedPatternPlayer::is_muted(Self) -> Bool
+pub fn CHHapticAdvancedPatternPlayer::loop_enabled(Self) -> Bool
+pub fn CHHapticAdvancedPatternPlayer::loop_end(Self) -> Double
+pub fn CHHapticAdvancedPatternPlayer::not_equal(Self, Self) -> Bool
+pub fn CHHapticAdvancedPatternPlayer::on_is_muted(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn CHHapticAdvancedPatternPlayer::on_loop_enabled(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn CHHapticAdvancedPatternPlayer::on_loop_end(@Objc2Runtime.ClassDecl, (Self) -> Double) -> @Objc2Runtime.ClassDecl
+pub fn CHHapticAdvancedPatternPlayer::on_pause_at_time(@Objc2Runtime.ClassDecl, (Self, Double, @Objc2Runtime.Ptr) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn CHHapticAdvancedPatternPlayer::on_playback_rate(@Objc2Runtime.ClassDecl, (Self) -> Float) -> @Objc2Runtime.ClassDecl
+pub fn CHHapticAdvancedPatternPlayer::on_resume_at_time(@Objc2Runtime.ClassDecl, (Self, Double, @Objc2Runtime.Ptr) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn CHHapticAdvancedPatternPlayer::on_seek_to_offset(@Objc2Runtime.ClassDecl, (Self, Double, @Objc2Runtime.Ptr) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn CHHapticAdvancedPatternPlayer::on_set(@Objc2Runtime.ClassDecl, (Self, (@Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CHHapticAdvancedPatternPlayer::on_set_is_muted(@Objc2Runtime.ClassDecl, (Self, Bool) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CHHapticAdvancedPatternPlayer::on_set_loop_enabled(@Objc2Runtime.ClassDecl, (Self, Bool) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CHHapticAdvancedPatternPlayer::on_set_loop_end(@Objc2Runtime.ClassDecl, (Self, Double) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CHHapticAdvancedPatternPlayer::on_set_playback_rate(@Objc2Runtime.ClassDecl, (Self, Float) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CHHapticAdvancedPatternPlayer::output(Self, &Logger) -> Unit
+pub fn CHHapticAdvancedPatternPlayer::pause_at_time(Self, Double) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CHHapticAdvancedPatternPlayer::playback_rate(Self) -> Double
+pub fn CHHapticAdvancedPatternPlayer::resume_at_time(Self, Double) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CHHapticAdvancedPatternPlayer::seek_to_offset(Self, Double) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CHHapticAdvancedPatternPlayer::set(Self, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub fn CHHapticAdvancedPatternPlayer::set_is_muted(Self, Bool) -> Unit
+pub fn CHHapticAdvancedPatternPlayer::set_loop_enabled(Self, Bool) -> Unit
+pub fn CHHapticAdvancedPatternPlayer::set_loop_end(Self, Double) -> Unit
+pub fn CHHapticAdvancedPatternPlayer::set_playback_rate(Self, Double) -> Unit
+pub fn CHHapticAdvancedPatternPlayer::set_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn CHHapticAdvancedPatternPlayer::static_class() -> @Objc2Runtime.Class?
+pub fn CHHapticAdvancedPatternPlayer::tap(Self, (Self) -> Unit) -> Self
+pub fn CHHapticAdvancedPatternPlayer::to_string(Self) -> String
+pub impl Eq for CHHapticAdvancedPatternPlayer
+pub impl Hash for CHHapticAdvancedPatternPlayer
+pub impl Show for CHHapticAdvancedPatternPlayer
+pub impl IsCHHapticAdvancedPatternPlayer for CHHapticAdvancedPatternPlayer
+pub impl @Objc2Runtime.ObjCObject for CHHapticAdvancedPatternPlayer
+
+pub struct CHHapticDeviceCapability(@Objc2Runtime.Object)
+pub fn CHHapticDeviceCapability::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CHHapticDeviceCapability::as_chhapticdevicecapability(Self) -> Self
+pub fn CHHapticDeviceCapability::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CHHapticDeviceCapability::attributes_for_dynamic_parameter(Self, S) -> CHHapticParameterAttributes raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] CHHapticDeviceCapability::attributes_for_event_parameter(Self, S, event_type~ : S2) -> CHHapticParameterAttributes raise @Objc2Runtime.CocoaError
+pub fn[S : @Objc2Runtime.ObjCObject] CHHapticDeviceCapability::cast(S) -> Self?
+pub fn CHHapticDeviceCapability::equal(Self, Self) -> Bool
+pub fn CHHapticDeviceCapability::from_object(@Objc2Runtime.Object) -> Self
+pub fn CHHapticDeviceCapability::hash(Self) -> Int32
+pub fn CHHapticDeviceCapability::hash_combine(Self, Hasher) -> Unit
+pub fn CHHapticDeviceCapability::not_equal(Self, Self) -> Bool
+pub fn CHHapticDeviceCapability::on_attributes_for_dynamic_parameter(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSString, @Objc2Runtime.Ptr) -> CHHapticParameterAttributes?) -> @Objc2Runtime.ClassDecl
+pub fn CHHapticDeviceCapability::on_attributes_for_event_parameter(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSString, @Foundation.NSString, @Objc2Runtime.Ptr) -> CHHapticParameterAttributes?) -> @Objc2Runtime.ClassDecl
+pub fn CHHapticDeviceCapability::on_supports_audio(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn CHHapticDeviceCapability::on_supports_haptics(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn CHHapticDeviceCapability::output(Self, &Logger) -> Unit
+pub fn CHHapticDeviceCapability::static_class() -> @Objc2Runtime.Class?
+pub fn CHHapticDeviceCapability::supports_audio(Self) -> Bool
+pub fn CHHapticDeviceCapability::supports_haptics(Self) -> Bool
+pub fn CHHapticDeviceCapability::tap(Self, (Self) -> Unit) -> Self
+pub fn CHHapticDeviceCapability::to_string(Self) -> String
+pub impl Eq for CHHapticDeviceCapability
+pub impl Hash for CHHapticDeviceCapability
+pub impl Show for CHHapticDeviceCapability
+pub impl IsCHHapticDeviceCapability for CHHapticDeviceCapability
+pub impl @Objc2Runtime.ObjCObject for CHHapticDeviceCapability
+
+pub struct CHHapticDynamicParameter(@Objc2Runtime.Object)
+pub fn CHHapticDynamicParameter::access_instance_variables_directly() -> Bool
+pub fn CHHapticDynamicParameter::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CHHapticDynamicParameter::alloc() -> Self
+pub fn CHHapticDynamicParameter::as_chhapticdynamicparameter(Self) -> Self
+pub fn CHHapticDynamicParameter::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CHHapticDynamicParameter::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CHHapticDynamicParameter::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CHHapticDynamicParameter::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CHHapticDynamicParameter::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CHHapticDynamicParameter::cast(S) -> Self?
+pub fn CHHapticDynamicParameter::class() -> @Objc2Runtime.Class
+pub fn CHHapticDynamicParameter::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CHHapticDynamicParameter::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CHHapticDynamicParameter::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CHHapticDynamicParameter::debug_description() -> String?
+pub fn CHHapticDynamicParameter::description() -> String?
+pub fn CHHapticDynamicParameter::equal(Self, Self) -> Bool
+pub fn CHHapticDynamicParameter::from_object(@Objc2Runtime.Object) -> Self
+pub fn CHHapticDynamicParameter::hash() -> UInt64
+pub fn CHHapticDynamicParameter::hash_combine(Self, Hasher) -> Unit
+pub fn[S : @Foundation.ToNSString] CHHapticDynamicParameter::init_with_parameter_id(Self, S, value~ : Double, relative_time~ : Double) -> Self
+pub fn CHHapticDynamicParameter::initialize() -> Unit
+pub fn CHHapticDynamicParameter::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CHHapticDynamicParameter::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CHHapticDynamicParameter::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CHHapticDynamicParameter::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CHHapticDynamicParameter::load() -> Unit
+pub fn CHHapticDynamicParameter::new() -> Self
+pub fn[S : @Foundation.ToNSString] CHHapticDynamicParameter::new_with_parameter_id(S, value~ : Double, relative_time~ : Double) -> Self
+pub fn CHHapticDynamicParameter::not_equal(Self, Self) -> Bool
+pub fn CHHapticDynamicParameter::output(Self, &Logger) -> Unit
+pub fn CHHapticDynamicParameter::parameter_id(Self) -> String
+pub fn CHHapticDynamicParameter::relative_time(Self) -> Double
+pub fn CHHapticDynamicParameter::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CHHapticDynamicParameter::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CHHapticDynamicParameter::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CHHapticDynamicParameter::set_relative_time(Self, Double) -> Unit
+pub fn CHHapticDynamicParameter::set_value(Self, Double) -> Unit
+pub fn CHHapticDynamicParameter::set_version(Int64) -> Unit
+pub fn CHHapticDynamicParameter::static_class() -> @Objc2Runtime.Class?
+pub fn CHHapticDynamicParameter::superclass() -> @Objc2Runtime.Class
+pub fn CHHapticDynamicParameter::tap(Self, (Self) -> Unit) -> Self
+pub fn CHHapticDynamicParameter::to_string(Self) -> String
+pub fn CHHapticDynamicParameter::use_stored_accessor() -> Bool
+pub fn CHHapticDynamicParameter::value(Self) -> Double
+pub fn CHHapticDynamicParameter::version() -> Int64
+pub impl Eq for CHHapticDynamicParameter
+pub impl Hash for CHHapticDynamicParameter
+pub impl Show for CHHapticDynamicParameter
+pub impl IsCHHapticDynamicParameter for CHHapticDynamicParameter
+pub impl @Foundation.IsNSObject for CHHapticDynamicParameter
+pub impl @Objc2Runtime.ObjCObject for CHHapticDynamicParameter
+
+pub struct CHHapticEngine(@Objc2Runtime.Object)
+pub fn CHHapticEngine::access_instance_variables_directly() -> Bool
+pub fn CHHapticEngine::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CHHapticEngine::alloc() -> Self
+pub fn CHHapticEngine::as_chhapticengine(Self) -> Self
+pub fn CHHapticEngine::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CHHapticEngine::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CHHapticEngine::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CHHapticEngine::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CHHapticEngine::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn CHHapticEngine::capabilities_for_hardware() -> CHHapticDeviceCapability
+pub fn[S : @Objc2Runtime.ObjCObject] CHHapticEngine::cast(S) -> Self?
+pub fn CHHapticEngine::class() -> @Objc2Runtime.Class
+pub fn CHHapticEngine::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CHHapticEngine::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CHHapticEngine::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CHHapticEngine::create_advanced_player_with_pattern(Self, CHHapticPattern) -> CHHapticAdvancedPatternPlayer raise @Objc2Runtime.CocoaError
+pub fn CHHapticEngine::create_player_with_pattern(Self, CHHapticPattern) -> CHHapticPatternPlayer raise @Objc2Runtime.CocoaError
+pub fn CHHapticEngine::current_time(Self) -> Double
+pub fn CHHapticEngine::debug_description() -> String?
+pub fn CHHapticEngine::description() -> String?
+pub fn CHHapticEngine::equal(Self, Self) -> Bool
+pub fn CHHapticEngine::from_object(@Objc2Runtime.Object) -> Self
+pub fn CHHapticEngine::hash() -> UInt64
+pub fn CHHapticEngine::hash_combine(Self, Hasher) -> Unit
+pub fn CHHapticEngine::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn CHHapticEngine::init_with_audio_session(Self, @AVFAudio.AVAudioSession?) -> Self raise @Objc2Runtime.CocoaError
+pub fn CHHapticEngine::initialize() -> Unit
+pub fn CHHapticEngine::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CHHapticEngine::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CHHapticEngine::is_auto_shutdown_enabled(Self) -> Bool
+pub fn CHHapticEngine::is_muted_for_audio(Self) -> Bool
+pub fn CHHapticEngine::is_muted_for_haptics(Self) -> Bool
+pub fn CHHapticEngine::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CHHapticEngine::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CHHapticEngine::load() -> Unit
+pub fn CHHapticEngine::new() -> Self
+pub fn CHHapticEngine::new_and_return_error() -> Self raise @Objc2Runtime.CocoaError
+pub fn CHHapticEngine::new_with_audio_session(@AVFAudio.AVAudioSession?) -> Self raise @Objc2Runtime.CocoaError
+pub fn CHHapticEngine::not_equal(Self, Self) -> Bool
+pub fn CHHapticEngine::notify_when_players_finished(Self, (@Objc2Runtime.CocoaError?) -> CHHapticEngineFinishedAction) -> Unit
+pub fn CHHapticEngine::notify_when_players_finished_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn CHHapticEngine::output(Self, &Logger) -> Unit
+pub fn CHHapticEngine::play_pattern_from_data(Self, @Foundation.NSData) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CHHapticEngine::play_pattern_from_url(Self, @Foundation.NSURL) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CHHapticEngine::plays_audio_only(Self) -> Bool
+pub fn CHHapticEngine::plays_haptics_only(Self) -> Bool
+pub fn CHHapticEngine::reset_handler(Self) -> @Objc2Runtime.Block?
+pub fn CHHapticEngine::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CHHapticEngine::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn CHHapticEngine::set_auto_shutdown_enabled(Self, Bool) -> Unit
+pub fn CHHapticEngine::set_is_muted_for_audio(Self, Bool) -> Unit
+pub fn CHHapticEngine::set_is_muted_for_haptics(Self, Bool) -> Unit
+pub fn[S : @Foundation.ToNSString] CHHapticEngine::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CHHapticEngine::set_plays_audio_only(Self, Bool) -> Unit
+pub fn CHHapticEngine::set_plays_haptics_only(Self, Bool) -> Unit
+pub fn CHHapticEngine::set_reset_handler(Self, () -> Unit) -> Unit
+pub fn CHHapticEngine::set_reset_handler_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn CHHapticEngine::set_stopped_handler(Self, (CHHapticEngineStoppedReason) -> Unit) -> Unit
+pub fn CHHapticEngine::set_stopped_handler_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn CHHapticEngine::set_version(Int64) -> Unit
+pub fn CHHapticEngine::start(Self) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn CHHapticEngine::start_async(Self) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CHHapticEngine::start_with_completion_handler(Self, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub fn CHHapticEngine::start_with_completion_handler_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn CHHapticEngine::static_class() -> @Objc2Runtime.Class?
+pub fn CHHapticEngine::stop(Self, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn CHHapticEngine::stop_async(Self) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CHHapticEngine::stop_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn CHHapticEngine::stopped_handler(Self) -> @Objc2Runtime.Block?
+pub fn CHHapticEngine::superclass() -> @Objc2Runtime.Class
+pub fn CHHapticEngine::tap(Self, (Self) -> Unit) -> Self
+pub fn CHHapticEngine::to_string(Self) -> String
+pub fn CHHapticEngine::unregister_audio_resource(Self, UInt64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CHHapticEngine::use_stored_accessor() -> Bool
+pub fn CHHapticEngine::version() -> Int64
+pub impl Eq for CHHapticEngine
+pub impl Hash for CHHapticEngine
+pub impl Show for CHHapticEngine
+pub impl IsCHHapticEngine for CHHapticEngine
+pub impl @Foundation.IsNSObject for CHHapticEngine
+pub impl @Objc2Runtime.ObjCObject for CHHapticEngine
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CHHapticEngineFinishedAction(Int64)
+pub fn CHHapticEngineFinishedAction::compare(Self, Self) -> Int32
+pub fn CHHapticEngineFinishedAction::equal(Self, Self) -> Bool
+pub fn CHHapticEngineFinishedAction::from_raw(Int64) -> Self
+pub fn CHHapticEngineFinishedAction::hash(Self) -> Int32
+pub fn CHHapticEngineFinishedAction::hash_combine(Self, Hasher) -> Unit
+pub fn CHHapticEngineFinishedAction::leave_engine_running() -> Self
+pub fn CHHapticEngineFinishedAction::not_equal(Self, Self) -> Bool
+pub fn CHHapticEngineFinishedAction::op_ge(Self, Self) -> Bool
+pub fn CHHapticEngineFinishedAction::op_gt(Self, Self) -> Bool
+pub fn CHHapticEngineFinishedAction::op_le(Self, Self) -> Bool
+pub fn CHHapticEngineFinishedAction::op_lt(Self, Self) -> Bool
+pub fn CHHapticEngineFinishedAction::output(Self, &Logger) -> Unit
+pub fn CHHapticEngineFinishedAction::stop_engine() -> Self
+pub fn CHHapticEngineFinishedAction::to_raw(Self) -> Int64
+pub fn CHHapticEngineFinishedAction::to_repr(Self) -> @debug.Repr
+pub fn CHHapticEngineFinishedAction::to_string(Self) -> String
+pub impl Show for CHHapticEngineFinishedAction
+pub impl @Objc2Runtime.CEnum for CHHapticEngineFinishedAction
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CHHapticEngineStoppedReason(Int64)
+pub fn CHHapticEngineStoppedReason::application_suspended() -> Self
+pub fn CHHapticEngineStoppedReason::audio_session_interrupt() -> Self
+pub fn CHHapticEngineStoppedReason::compare(Self, Self) -> Int32
+pub fn CHHapticEngineStoppedReason::engine_destroyed() -> Self
+pub fn CHHapticEngineStoppedReason::equal(Self, Self) -> Bool
+pub fn CHHapticEngineStoppedReason::from_raw(Int64) -> Self
+pub fn CHHapticEngineStoppedReason::game_controller_disconnect() -> Self
+pub fn CHHapticEngineStoppedReason::hash(Self) -> Int32
+pub fn CHHapticEngineStoppedReason::hash_combine(Self, Hasher) -> Unit
+pub fn CHHapticEngineStoppedReason::idle_timeout() -> Self
+pub fn CHHapticEngineStoppedReason::not_equal(Self, Self) -> Bool
+pub fn CHHapticEngineStoppedReason::notify_when_finished() -> Self
+pub fn CHHapticEngineStoppedReason::op_ge(Self, Self) -> Bool
+pub fn CHHapticEngineStoppedReason::op_gt(Self, Self) -> Bool
+pub fn CHHapticEngineStoppedReason::op_le(Self, Self) -> Bool
+pub fn CHHapticEngineStoppedReason::op_lt(Self, Self) -> Bool
+pub fn CHHapticEngineStoppedReason::output(Self, &Logger) -> Unit
+pub fn CHHapticEngineStoppedReason::system_error() -> Self
+pub fn CHHapticEngineStoppedReason::to_raw(Self) -> Int64
+pub fn CHHapticEngineStoppedReason::to_repr(Self) -> @debug.Repr
+pub fn CHHapticEngineStoppedReason::to_string(Self) -> String
+pub impl Show for CHHapticEngineStoppedReason
+pub impl @Objc2Runtime.CEnum for CHHapticEngineStoppedReason
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CHHapticErrorCode(Int64)
+pub fn CHHapticErrorCode::bad_event_entry() -> Self
+pub fn CHHapticErrorCode::bad_parameter_entry() -> Self
+pub fn CHHapticErrorCode::compare(Self, Self) -> Int32
+pub fn CHHapticErrorCode::engine_not_running() -> Self
+pub fn CHHapticErrorCode::engine_start_timeout() -> Self
+pub fn CHHapticErrorCode::equal(Self, Self) -> Bool
+pub fn CHHapticErrorCode::file_not_found() -> Self
+pub fn CHHapticErrorCode::from_raw(Int64) -> Self
+pub fn CHHapticErrorCode::hash(Self) -> Int32
+pub fn CHHapticErrorCode::hash_combine(Self, Hasher) -> Unit
+pub fn CHHapticErrorCode::insufficient_power() -> Self
+pub fn CHHapticErrorCode::invalid_audio_resource() -> Self
+pub fn CHHapticErrorCode::invalid_audio_session() -> Self
+pub fn CHHapticErrorCode::invalid_engine_parameter() -> Self
+pub fn CHHapticErrorCode::invalid_event_duration() -> Self
+pub fn CHHapticErrorCode::invalid_event_time() -> Self
+pub fn CHHapticErrorCode::invalid_event_type() -> Self
+pub fn CHHapticErrorCode::invalid_parameter_type() -> Self
+pub fn CHHapticErrorCode::invalid_pattern_data() -> Self
+pub fn CHHapticErrorCode::invalid_pattern_dictionary() -> Self
+pub fn CHHapticErrorCode::invalid_pattern_player() -> Self
+pub fn CHHapticErrorCode::invalid_time() -> Self
+pub fn CHHapticErrorCode::memory_error() -> Self
+pub fn CHHapticErrorCode::not_equal(Self, Self) -> Bool
+pub fn CHHapticErrorCode::not_supported() -> Self
+pub fn CHHapticErrorCode::op_ge(Self, Self) -> Bool
+pub fn CHHapticErrorCode::op_gt(Self, Self) -> Bool
+pub fn CHHapticErrorCode::op_le(Self, Self) -> Bool
+pub fn CHHapticErrorCode::op_lt(Self, Self) -> Bool
+pub fn CHHapticErrorCode::operation_not_permitted() -> Self
+pub fn CHHapticErrorCode::output(Self, &Logger) -> Unit
+pub fn CHHapticErrorCode::resource_not_available() -> Self
+pub fn CHHapticErrorCode::server_init_failed() -> Self
+pub fn CHHapticErrorCode::server_interrupted() -> Self
+pub fn CHHapticErrorCode::to_raw(Self) -> Int64
+pub fn CHHapticErrorCode::to_repr(Self) -> @debug.Repr
+pub fn CHHapticErrorCode::to_string(Self) -> String
+pub fn CHHapticErrorCode::unknown_error() -> Self
+pub impl Show for CHHapticErrorCode
+pub impl @Objc2Runtime.CEnum for CHHapticErrorCode
+
+pub struct CHHapticEvent(@Objc2Runtime.Object)
+pub fn CHHapticEvent::access_instance_variables_directly() -> Bool
+pub fn CHHapticEvent::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CHHapticEvent::alloc() -> Self
+pub fn CHHapticEvent::as_chhapticevent(Self) -> Self
+pub fn CHHapticEvent::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CHHapticEvent::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CHHapticEvent::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CHHapticEvent::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CHHapticEvent::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CHHapticEvent::cast(S) -> Self?
+pub fn CHHapticEvent::class() -> @Objc2Runtime.Class
+pub fn CHHapticEvent::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CHHapticEvent::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CHHapticEvent::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CHHapticEvent::debug_description() -> String?
+pub fn CHHapticEvent::description() -> String?
+pub fn CHHapticEvent::duration(Self) -> Double
+pub fn CHHapticEvent::equal(Self, Self) -> Bool
+pub fn CHHapticEvent::event_parameters(Self) -> @Foundation.NSArrayOf[CHHapticEventParameter]
+pub fn CHHapticEvent::from_object(@Objc2Runtime.Object) -> Self
+pub fn CHHapticEvent::hash() -> UInt64
+pub fn CHHapticEvent::hash_combine(Self, Hasher) -> Unit
+pub fn CHHapticEvent::init_with_audio_resource_id(Self, UInt64, parameters~ : @Foundation.NSArrayOf[CHHapticEventParameter], relative_time~ : Double) -> Self
+pub fn CHHapticEvent::init_with_audio_resource_id_parameters(Self, UInt64, @Foundation.NSArrayOf[CHHapticEventParameter], relative_time~ : Double, duration~ : Double) -> Self
+pub fn[S : @Foundation.ToNSString] CHHapticEvent::init_with_event_type(Self, S, parameters~ : @Foundation.NSArrayOf[CHHapticEventParameter], relative_time~ : Double) -> Self
+pub fn[S : @Foundation.ToNSString] CHHapticEvent::init_with_event_type_parameters(Self, S, @Foundation.NSArrayOf[CHHapticEventParameter], relative_time~ : Double, duration~ : Double) -> Self
+pub fn CHHapticEvent::initialize() -> Unit
+pub fn CHHapticEvent::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CHHapticEvent::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CHHapticEvent::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CHHapticEvent::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CHHapticEvent::load() -> Unit
+pub fn CHHapticEvent::new() -> Self
+pub fn CHHapticEvent::new_with_audio_resource_id(UInt64, parameters~ : @Foundation.NSArrayOf[CHHapticEventParameter], relative_time~ : Double) -> Self
+pub fn CHHapticEvent::new_with_audio_resource_id_parameters(UInt64, @Foundation.NSArrayOf[CHHapticEventParameter], relative_time~ : Double, duration~ : Double) -> Self
+pub fn[S : @Foundation.ToNSString] CHHapticEvent::new_with_event_type(S, parameters~ : @Foundation.NSArrayOf[CHHapticEventParameter], relative_time~ : Double) -> Self
+pub fn[S : @Foundation.ToNSString] CHHapticEvent::new_with_event_type_parameters(S, @Foundation.NSArrayOf[CHHapticEventParameter], relative_time~ : Double, duration~ : Double) -> Self
+pub fn CHHapticEvent::not_equal(Self, Self) -> Bool
+pub fn CHHapticEvent::output(Self, &Logger) -> Unit
+pub fn CHHapticEvent::relative_time(Self) -> Double
+pub fn CHHapticEvent::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CHHapticEvent::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn CHHapticEvent::set_duration(Self, Double) -> Unit
+pub fn[S : @Foundation.ToNSString] CHHapticEvent::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CHHapticEvent::set_relative_time(Self, Double) -> Unit
+pub fn CHHapticEvent::set_version(Int64) -> Unit
+pub fn CHHapticEvent::static_class() -> @Objc2Runtime.Class?
+pub fn CHHapticEvent::superclass() -> @Objc2Runtime.Class
+pub fn CHHapticEvent::tap(Self, (Self) -> Unit) -> Self
+pub fn CHHapticEvent::to_string(Self) -> String
+pub fn CHHapticEvent::type_(Self) -> String
+pub fn CHHapticEvent::use_stored_accessor() -> Bool
+pub fn CHHapticEvent::version() -> Int64
+pub impl Eq for CHHapticEvent
+pub impl Hash for CHHapticEvent
+pub impl Show for CHHapticEvent
+pub impl IsCHHapticEvent for CHHapticEvent
+pub impl @Foundation.IsNSObject for CHHapticEvent
+pub impl @Objc2Runtime.ObjCObject for CHHapticEvent
+
+pub struct CHHapticEventParameter(@Objc2Runtime.Object)
+pub fn CHHapticEventParameter::access_instance_variables_directly() -> Bool
+pub fn CHHapticEventParameter::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CHHapticEventParameter::alloc() -> Self
+pub fn CHHapticEventParameter::as_chhapticeventparameter(Self) -> Self
+pub fn CHHapticEventParameter::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CHHapticEventParameter::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CHHapticEventParameter::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CHHapticEventParameter::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CHHapticEventParameter::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CHHapticEventParameter::cast(S) -> Self?
+pub fn CHHapticEventParameter::class() -> @Objc2Runtime.Class
+pub fn CHHapticEventParameter::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CHHapticEventParameter::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CHHapticEventParameter::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CHHapticEventParameter::debug_description() -> String?
+pub fn CHHapticEventParameter::description() -> String?
+pub fn CHHapticEventParameter::equal(Self, Self) -> Bool
+pub fn CHHapticEventParameter::from_object(@Objc2Runtime.Object) -> Self
+pub fn CHHapticEventParameter::hash() -> UInt64
+pub fn CHHapticEventParameter::hash_combine(Self, Hasher) -> Unit
+pub fn[S : @Foundation.ToNSString] CHHapticEventParameter::init_with_parameter_id(Self, S, value~ : Double) -> Self
+pub fn CHHapticEventParameter::initialize() -> Unit
+pub fn CHHapticEventParameter::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CHHapticEventParameter::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CHHapticEventParameter::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CHHapticEventParameter::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CHHapticEventParameter::load() -> Unit
+pub fn CHHapticEventParameter::new() -> Self
+pub fn[S : @Foundation.ToNSString] CHHapticEventParameter::new_with_parameter_id(S, value~ : Double) -> Self
+pub fn CHHapticEventParameter::not_equal(Self, Self) -> Bool
+pub fn CHHapticEventParameter::output(Self, &Logger) -> Unit
+pub fn CHHapticEventParameter::parameter_id(Self) -> String
+pub fn CHHapticEventParameter::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CHHapticEventParameter::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CHHapticEventParameter::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CHHapticEventParameter::set_value(Self, Double) -> Unit
+pub fn CHHapticEventParameter::set_version(Int64) -> Unit
+pub fn CHHapticEventParameter::static_class() -> @Objc2Runtime.Class?
+pub fn CHHapticEventParameter::superclass() -> @Objc2Runtime.Class
+pub fn CHHapticEventParameter::tap(Self, (Self) -> Unit) -> Self
+pub fn CHHapticEventParameter::to_string(Self) -> String
+pub fn CHHapticEventParameter::use_stored_accessor() -> Bool
+pub fn CHHapticEventParameter::value(Self) -> Double
+pub fn CHHapticEventParameter::version() -> Int64
+pub impl Eq for CHHapticEventParameter
+pub impl Hash for CHHapticEventParameter
+pub impl Show for CHHapticEventParameter
+pub impl IsCHHapticEventParameter for CHHapticEventParameter
+pub impl @Foundation.IsNSObject for CHHapticEventParameter
+pub impl @Objc2Runtime.ObjCObject for CHHapticEventParameter
+
+pub struct CHHapticParameterAttributes(@Objc2Runtime.Object)
+pub fn CHHapticParameterAttributes::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CHHapticParameterAttributes::as_chhapticparameterattributes(Self) -> Self
+pub fn CHHapticParameterAttributes::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] CHHapticParameterAttributes::cast(S) -> Self?
+pub fn CHHapticParameterAttributes::default_value(Self) -> Double
+pub fn CHHapticParameterAttributes::equal(Self, Self) -> Bool
+pub fn CHHapticParameterAttributes::from_object(@Objc2Runtime.Object) -> Self
+pub fn CHHapticParameterAttributes::hash(Self) -> Int32
+pub fn CHHapticParameterAttributes::hash_combine(Self, Hasher) -> Unit
+pub fn CHHapticParameterAttributes::max_value(Self) -> Double
+pub fn CHHapticParameterAttributes::min_value(Self) -> Double
+pub fn CHHapticParameterAttributes::not_equal(Self, Self) -> Bool
+pub fn CHHapticParameterAttributes::on_default_value(@Objc2Runtime.ClassDecl, (Self) -> Float) -> @Objc2Runtime.ClassDecl
+pub fn CHHapticParameterAttributes::on_max_value(@Objc2Runtime.ClassDecl, (Self) -> Float) -> @Objc2Runtime.ClassDecl
+pub fn CHHapticParameterAttributes::on_min_value(@Objc2Runtime.ClassDecl, (Self) -> Float) -> @Objc2Runtime.ClassDecl
+pub fn CHHapticParameterAttributes::output(Self, &Logger) -> Unit
+pub fn CHHapticParameterAttributes::static_class() -> @Objc2Runtime.Class?
+pub fn CHHapticParameterAttributes::tap(Self, (Self) -> Unit) -> Self
+pub fn CHHapticParameterAttributes::to_string(Self) -> String
+pub impl Eq for CHHapticParameterAttributes
+pub impl Hash for CHHapticParameterAttributes
+pub impl Show for CHHapticParameterAttributes
+pub impl IsCHHapticParameterAttributes for CHHapticParameterAttributes
+pub impl @Objc2Runtime.ObjCObject for CHHapticParameterAttributes
+
+pub struct CHHapticParameterCurve(@Objc2Runtime.Object)
+pub fn CHHapticParameterCurve::access_instance_variables_directly() -> Bool
+pub fn CHHapticParameterCurve::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CHHapticParameterCurve::alloc() -> Self
+pub fn CHHapticParameterCurve::as_chhapticparametercurve(Self) -> Self
+pub fn CHHapticParameterCurve::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CHHapticParameterCurve::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CHHapticParameterCurve::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CHHapticParameterCurve::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CHHapticParameterCurve::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CHHapticParameterCurve::cast(S) -> Self?
+pub fn CHHapticParameterCurve::class() -> @Objc2Runtime.Class
+pub fn CHHapticParameterCurve::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CHHapticParameterCurve::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CHHapticParameterCurve::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CHHapticParameterCurve::control_points(Self) -> @Foundation.NSArrayOf[CHHapticParameterCurveControlPoint]
+pub fn CHHapticParameterCurve::debug_description() -> String?
+pub fn CHHapticParameterCurve::description() -> String?
+pub fn CHHapticParameterCurve::equal(Self, Self) -> Bool
+pub fn CHHapticParameterCurve::from_object(@Objc2Runtime.Object) -> Self
+pub fn CHHapticParameterCurve::hash() -> UInt64
+pub fn CHHapticParameterCurve::hash_combine(Self, Hasher) -> Unit
+pub fn[S : @Foundation.ToNSString] CHHapticParameterCurve::init_with_parameter_id(Self, S, control_points~ : @Foundation.NSArrayOf[CHHapticParameterCurveControlPoint], relative_time~ : Double) -> Self
+pub fn CHHapticParameterCurve::initialize() -> Unit
+pub fn CHHapticParameterCurve::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CHHapticParameterCurve::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CHHapticParameterCurve::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CHHapticParameterCurve::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CHHapticParameterCurve::load() -> Unit
+pub fn CHHapticParameterCurve::new() -> Self
+pub fn[S : @Foundation.ToNSString] CHHapticParameterCurve::new_with_parameter_id(S, control_points~ : @Foundation.NSArrayOf[CHHapticParameterCurveControlPoint], relative_time~ : Double) -> Self
+pub fn CHHapticParameterCurve::not_equal(Self, Self) -> Bool
+pub fn CHHapticParameterCurve::output(Self, &Logger) -> Unit
+pub fn CHHapticParameterCurve::parameter_id(Self) -> String
+pub fn CHHapticParameterCurve::relative_time(Self) -> Double
+pub fn CHHapticParameterCurve::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CHHapticParameterCurve::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CHHapticParameterCurve::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CHHapticParameterCurve::set_relative_time(Self, Double) -> Unit
+pub fn CHHapticParameterCurve::set_version(Int64) -> Unit
+pub fn CHHapticParameterCurve::static_class() -> @Objc2Runtime.Class?
+pub fn CHHapticParameterCurve::superclass() -> @Objc2Runtime.Class
+pub fn CHHapticParameterCurve::tap(Self, (Self) -> Unit) -> Self
+pub fn CHHapticParameterCurve::to_string(Self) -> String
+pub fn CHHapticParameterCurve::use_stored_accessor() -> Bool
+pub fn CHHapticParameterCurve::version() -> Int64
+pub impl Eq for CHHapticParameterCurve
+pub impl Hash for CHHapticParameterCurve
+pub impl Show for CHHapticParameterCurve
+pub impl IsCHHapticParameterCurve for CHHapticParameterCurve
+pub impl @Foundation.IsNSObject for CHHapticParameterCurve
+pub impl @Objc2Runtime.ObjCObject for CHHapticParameterCurve
+
+pub struct CHHapticParameterCurveControlPoint(@Objc2Runtime.Object)
+pub fn CHHapticParameterCurveControlPoint::access_instance_variables_directly() -> Bool
+pub fn CHHapticParameterCurveControlPoint::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CHHapticParameterCurveControlPoint::alloc() -> Self
+pub fn CHHapticParameterCurveControlPoint::as_chhapticparametercurvecontrolpoint(Self) -> Self
+pub fn CHHapticParameterCurveControlPoint::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CHHapticParameterCurveControlPoint::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CHHapticParameterCurveControlPoint::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CHHapticParameterCurveControlPoint::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CHHapticParameterCurveControlPoint::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CHHapticParameterCurveControlPoint::cast(S) -> Self?
+pub fn CHHapticParameterCurveControlPoint::class() -> @Objc2Runtime.Class
+pub fn CHHapticParameterCurveControlPoint::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CHHapticParameterCurveControlPoint::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CHHapticParameterCurveControlPoint::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CHHapticParameterCurveControlPoint::debug_description() -> String?
+pub fn CHHapticParameterCurveControlPoint::description() -> String?
+pub fn CHHapticParameterCurveControlPoint::equal(Self, Self) -> Bool
+pub fn CHHapticParameterCurveControlPoint::from_object(@Objc2Runtime.Object) -> Self
+pub fn CHHapticParameterCurveControlPoint::hash() -> UInt64
+pub fn CHHapticParameterCurveControlPoint::hash_combine(Self, Hasher) -> Unit
+pub fn CHHapticParameterCurveControlPoint::init_with_relative_time(Self, Double, value~ : Double) -> Self
+pub fn CHHapticParameterCurveControlPoint::initialize() -> Unit
+pub fn CHHapticParameterCurveControlPoint::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CHHapticParameterCurveControlPoint::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CHHapticParameterCurveControlPoint::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CHHapticParameterCurveControlPoint::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CHHapticParameterCurveControlPoint::load() -> Unit
+pub fn CHHapticParameterCurveControlPoint::new() -> Self
+pub fn CHHapticParameterCurveControlPoint::new_with_relative_time(Double, value~ : Double) -> Self
+pub fn CHHapticParameterCurveControlPoint::not_equal(Self, Self) -> Bool
+pub fn CHHapticParameterCurveControlPoint::output(Self, &Logger) -> Unit
+pub fn CHHapticParameterCurveControlPoint::relative_time(Self) -> Double
+pub fn CHHapticParameterCurveControlPoint::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CHHapticParameterCurveControlPoint::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CHHapticParameterCurveControlPoint::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CHHapticParameterCurveControlPoint::set_relative_time(Self, Double) -> Unit
+pub fn CHHapticParameterCurveControlPoint::set_value(Self, Double) -> Unit
+pub fn CHHapticParameterCurveControlPoint::set_version(Int64) -> Unit
+pub fn CHHapticParameterCurveControlPoint::static_class() -> @Objc2Runtime.Class?
+pub fn CHHapticParameterCurveControlPoint::superclass() -> @Objc2Runtime.Class
+pub fn CHHapticParameterCurveControlPoint::tap(Self, (Self) -> Unit) -> Self
+pub fn CHHapticParameterCurveControlPoint::to_string(Self) -> String
+pub fn CHHapticParameterCurveControlPoint::use_stored_accessor() -> Bool
+pub fn CHHapticParameterCurveControlPoint::value(Self) -> Double
+pub fn CHHapticParameterCurveControlPoint::version() -> Int64
+pub impl Eq for CHHapticParameterCurveControlPoint
+pub impl Hash for CHHapticParameterCurveControlPoint
+pub impl Show for CHHapticParameterCurveControlPoint
+pub impl IsCHHapticParameterCurveControlPoint for CHHapticParameterCurveControlPoint
+pub impl @Foundation.IsNSObject for CHHapticParameterCurveControlPoint
+pub impl @Objc2Runtime.ObjCObject for CHHapticParameterCurveControlPoint
+
+pub struct CHHapticPattern(@Objc2Runtime.Object)
+pub fn CHHapticPattern::access_instance_variables_directly() -> Bool
+pub fn CHHapticPattern::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CHHapticPattern::alloc() -> Self
+pub fn CHHapticPattern::as_chhapticpattern(Self) -> Self
+pub fn CHHapticPattern::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CHHapticPattern::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CHHapticPattern::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CHHapticPattern::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CHHapticPattern::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CHHapticPattern::cast(S) -> Self?
+pub fn CHHapticPattern::class() -> @Objc2Runtime.Class
+pub fn CHHapticPattern::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CHHapticPattern::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CHHapticPattern::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CHHapticPattern::debug_description() -> String?
+pub fn CHHapticPattern::description() -> String?
+pub fn CHHapticPattern::duration(Self) -> Double
+pub fn CHHapticPattern::equal(Self, Self) -> Bool
+pub fn CHHapticPattern::export_dictionary(Self) -> @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSObject] raise @Objc2Runtime.CocoaError
+pub fn CHHapticPattern::from_object(@Objc2Runtime.Object) -> Self
+pub fn CHHapticPattern::hash() -> UInt64
+pub fn CHHapticPattern::hash_combine(Self, Hasher) -> Unit
+pub fn CHHapticPattern::init_with_contents_of_url(Self, @Foundation.NSURL) -> Self raise @Objc2Runtime.CocoaError
+pub fn CHHapticPattern::init_with_dictionary(Self, @Foundation.NSDictionary) -> Self raise @Objc2Runtime.CocoaError
+pub fn CHHapticPattern::init_with_events_parameter_curves(Self, @Foundation.NSArrayOf[CHHapticEvent], @Foundation.NSArrayOf[CHHapticParameterCurve]) -> Self raise @Objc2Runtime.CocoaError
+pub fn CHHapticPattern::init_with_events_parameters(Self, @Foundation.NSArrayOf[CHHapticEvent], @Foundation.NSArrayOf[CHHapticDynamicParameter]) -> Self raise @Objc2Runtime.CocoaError
+pub fn CHHapticPattern::initialize() -> Unit
+pub fn CHHapticPattern::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CHHapticPattern::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CHHapticPattern::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CHHapticPattern::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CHHapticPattern::load() -> Unit
+pub fn CHHapticPattern::new() -> Self
+pub fn CHHapticPattern::new_with_contents_of_url(@Foundation.NSURL) -> Self raise @Objc2Runtime.CocoaError
+pub fn CHHapticPattern::new_with_dictionary(@Foundation.NSDictionary) -> Self raise @Objc2Runtime.CocoaError
+pub fn CHHapticPattern::new_with_events_parameter_curves(@Foundation.NSArrayOf[CHHapticEvent], @Foundation.NSArrayOf[CHHapticParameterCurve]) -> Self raise @Objc2Runtime.CocoaError
+pub fn CHHapticPattern::new_with_events_parameters(@Foundation.NSArrayOf[CHHapticEvent], @Foundation.NSArrayOf[CHHapticDynamicParameter]) -> Self raise @Objc2Runtime.CocoaError
+pub fn CHHapticPattern::not_equal(Self, Self) -> Bool
+pub fn CHHapticPattern::output(Self, &Logger) -> Unit
+pub fn CHHapticPattern::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CHHapticPattern::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CHHapticPattern::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CHHapticPattern::set_version(Int64) -> Unit
+pub fn CHHapticPattern::static_class() -> @Objc2Runtime.Class?
+pub fn CHHapticPattern::superclass() -> @Objc2Runtime.Class
+pub fn CHHapticPattern::tap(Self, (Self) -> Unit) -> Self
+pub fn CHHapticPattern::to_string(Self) -> String
+pub fn CHHapticPattern::use_stored_accessor() -> Bool
+pub fn CHHapticPattern::version() -> Int64
+pub impl Eq for CHHapticPattern
+pub impl Hash for CHHapticPattern
+pub impl Show for CHHapticPattern
+pub impl IsCHHapticPattern for CHHapticPattern
+pub impl @Foundation.IsNSObject for CHHapticPattern
+pub impl @Objc2Runtime.ObjCObject for CHHapticPattern
+
+pub struct CHHapticPatternPlayer(@Objc2Runtime.Object)
+pub fn CHHapticPatternPlayer::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CHHapticPatternPlayer::as_chhapticpatternplayer(Self) -> Self
+pub fn CHHapticPatternPlayer::as_object(Self) -> @Objc2Runtime.Object
+pub fn CHHapticPatternPlayer::cancel(Self) -> Unit raise @Objc2Runtime.CocoaError
+pub fn[S : @Objc2Runtime.ObjCObject] CHHapticPatternPlayer::cast(S) -> Self?
+pub fn CHHapticPatternPlayer::equal(Self, Self) -> Bool
+pub fn CHHapticPatternPlayer::from_object(@Objc2Runtime.Object) -> Self
+pub fn CHHapticPatternPlayer::hash(Self) -> Int32
+pub fn CHHapticPatternPlayer::hash_combine(Self, Hasher) -> Unit
+pub fn CHHapticPatternPlayer::is_muted(Self) -> Bool
+pub fn CHHapticPatternPlayer::not_equal(Self, Self) -> Bool
+pub fn CHHapticPatternPlayer::on_cancel_and_return_error(@Objc2Runtime.ClassDecl, (Self, @Objc2Runtime.Ptr) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn CHHapticPatternPlayer::on_is_muted(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn CHHapticPatternPlayer::on_schedule_parameter_curve(@Objc2Runtime.ClassDecl, (Self, CHHapticParameterCurve, Double, @Objc2Runtime.Ptr) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn CHHapticPatternPlayer::on_send_parameters(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSArray, Double, @Objc2Runtime.Ptr) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn CHHapticPatternPlayer::on_set_is_muted(@Objc2Runtime.ClassDecl, (Self, Bool) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CHHapticPatternPlayer::on_start_at_time(@Objc2Runtime.ClassDecl, (Self, Double, @Objc2Runtime.Ptr) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn CHHapticPatternPlayer::on_stop_at_time(@Objc2Runtime.ClassDecl, (Self, Double, @Objc2Runtime.Ptr) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn CHHapticPatternPlayer::output(Self, &Logger) -> Unit
+pub fn CHHapticPatternPlayer::schedule_parameter_curve(Self, CHHapticParameterCurve, at_time~ : Double) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CHHapticPatternPlayer::send_parameters(Self, @Foundation.NSArrayOf[CHHapticDynamicParameter], at_time~ : Double) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CHHapticPatternPlayer::set_is_muted(Self, Bool) -> Unit
+pub fn CHHapticPatternPlayer::start_at_time(Self, Double) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CHHapticPatternPlayer::static_class() -> @Objc2Runtime.Class?
+pub fn CHHapticPatternPlayer::stop_at_time(Self, Double) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CHHapticPatternPlayer::tap(Self, (Self) -> Unit) -> Self
+pub fn CHHapticPatternPlayer::to_string(Self) -> String
+pub impl Eq for CHHapticPatternPlayer
+pub impl Hash for CHHapticPatternPlayer
+pub impl Show for CHHapticPatternPlayer
+pub impl IsCHHapticPatternPlayer for CHHapticPatternPlayer
+pub impl @Objc2Runtime.ObjCObject for CHHapticPatternPlayer
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsCHHapticAdvancedPatternPlayer {
+  fn as_chhapticadvancedpatternplayer(Self) -> CHHapticAdvancedPatternPlayer
+}
+
+pub(open) trait IsCHHapticDeviceCapability {
+  fn as_chhapticdevicecapability(Self) -> CHHapticDeviceCapability
+}
+
+pub(open) trait IsCHHapticDynamicParameter {
+  fn as_chhapticdynamicparameter(Self) -> CHHapticDynamicParameter
+}
+
+pub(open) trait IsCHHapticEngine {
+  fn as_chhapticengine(Self) -> CHHapticEngine
+}
+
+pub(open) trait IsCHHapticEvent {
+  fn as_chhapticevent(Self) -> CHHapticEvent
+}
+
+pub(open) trait IsCHHapticEventParameter {
+  fn as_chhapticeventparameter(Self) -> CHHapticEventParameter
+}
+
+pub(open) trait IsCHHapticParameterAttributes {
+  fn as_chhapticparameterattributes(Self) -> CHHapticParameterAttributes
+}
+
+pub(open) trait IsCHHapticParameterCurve {
+  fn as_chhapticparametercurve(Self) -> CHHapticParameterCurve
+}
+
+pub(open) trait IsCHHapticParameterCurveControlPoint {
+  fn as_chhapticparametercurvecontrolpoint(Self) -> CHHapticParameterCurveControlPoint
+}
+
+pub(open) trait IsCHHapticPattern {
+  fn as_chhapticpattern(Self) -> CHHapticPattern
+}
+
+pub(open) trait IsCHHapticPatternPlayer {
+  fn as_chhapticpatternplayer(Self) -> CHHapticPatternPlayer
+}

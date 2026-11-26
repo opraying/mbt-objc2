@@ -1,0 +1,564 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/MetalKit"
+
+import {
+  "opraying/objc2/AppKit",
+  "opraying/objc2/CoreFoundation",
+  "opraying/objc2/CoreGraphics",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Metal",
+  "opraying/objc2/ModelIO",
+  "opraying/objc2/Objc2Runtime",
+  "opraying/objc2/QuartzCore",
+  "opraying/objc2/UIKit",
+}
+
+// Values
+pub const MDLMeshBufferTypeCustom : UInt64 = 3
+
+pub const MDLMeshBufferTypeIndex : UInt64 = 2
+
+pub const MDLMeshBufferTypeVertex : UInt64 = 1
+
+pub fn mtk_metal_vertex_descriptor_from_model_io(@ModelIO.MDLVertexDescriptor) -> @Metal.MTLVertexDescriptor?
+
+pub fn mtk_metal_vertex_descriptor_from_model_io_with_error(@ModelIO.MDLVertexDescriptor, @Objc2Runtime.Ptr) -> @Metal.MTLVertexDescriptor?
+
+pub fn mtk_metal_vertex_format_from_model_io(@ModelIO.MDLVertexFormat) -> @Metal.MTLVertexFormat
+
+pub fn mtk_model_error_domain() -> String?
+
+pub fn mtk_model_error_key() -> String?
+
+pub fn mtk_model_io_vertex_descriptor_from_metal(@Metal.MTLVertexDescriptor) -> @ModelIO.MDLVertexDescriptor
+
+pub fn mtk_model_io_vertex_descriptor_from_metal_with_error(@Metal.MTLVertexDescriptor, @Objc2Runtime.Ptr) -> @ModelIO.MDLVertexDescriptor
+
+pub fn mtk_model_io_vertex_format_from_metal(@Metal.MTLVertexFormat) -> @ModelIO.MDLVertexFormat
+
+pub fn mtk_texture_loader_cube_layout_vertical() -> String?
+
+pub fn mtk_texture_loader_error_domain() -> String?
+
+pub fn mtk_texture_loader_error_key() -> String?
+
+pub fn mtk_texture_loader_option_allocate_mipmaps() -> String?
+
+pub fn mtk_texture_loader_option_cube_layout() -> String?
+
+pub fn mtk_texture_loader_option_generate_mipmaps() -> String?
+
+pub fn mtk_texture_loader_option_load_as_array() -> String?
+
+pub fn mtk_texture_loader_option_origin() -> String?
+
+pub fn mtk_texture_loader_option_srgb() -> String?
+
+pub fn mtk_texture_loader_option_texture_cpu_cache_mode() -> String?
+
+pub fn mtk_texture_loader_option_texture_storage_mode() -> String?
+
+pub fn mtk_texture_loader_option_texture_usage() -> String?
+
+pub fn mtk_texture_loader_origin_bottom_left() -> String?
+
+pub fn mtk_texture_loader_origin_flipped_vertically() -> String?
+
+pub fn mtk_texture_loader_origin_top_left() -> String?
+
+// Errors
+
+// Types and methods
+pub struct MTKMesh(@Objc2Runtime.Object)
+pub fn MTKMesh::access_instance_variables_directly() -> Bool
+pub fn MTKMesh::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MTKMesh::alloc() -> Self
+pub fn MTKMesh::as_mtkmesh(Self) -> Self
+pub fn MTKMesh::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MTKMesh::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MTKMesh::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MTKMesh::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MTKMesh::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MTKMesh::cast(S) -> Self?
+pub fn MTKMesh::class() -> @Objc2Runtime.Class
+pub fn MTKMesh::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MTKMesh::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MTKMesh::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MTKMesh::debug_description() -> String?
+pub fn MTKMesh::description() -> String?
+pub fn MTKMesh::equal(Self, Self) -> Bool
+pub fn MTKMesh::from_object(@Objc2Runtime.Object) -> Self
+pub fn MTKMesh::hash() -> UInt64
+pub fn MTKMesh::hash_combine(Self, Hasher) -> Unit
+pub fn MTKMesh::init_with_mesh(Self, @ModelIO.MDLMesh, device~ : @Metal.MTLDevice) -> Self raise @Objc2Runtime.CocoaError
+pub fn MTKMesh::initialize() -> Unit
+pub fn MTKMesh::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MTKMesh::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MTKMesh::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MTKMesh::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MTKMesh::load() -> Unit
+pub fn MTKMesh::name(Self) -> String
+pub fn MTKMesh::new() -> Self
+pub fn MTKMesh::new_meshes_from_asset(@ModelIO.MDLAsset, device~ : @Metal.MTLDevice, source_meshes~ : @Objc2Runtime.Out[@Foundation.NSArray]) -> @Foundation.NSArrayOf[Self] raise @Objc2Runtime.CocoaError
+pub fn MTKMesh::new_with_mesh(@ModelIO.MDLMesh, device~ : @Metal.MTLDevice) -> Self raise @Objc2Runtime.CocoaError
+pub fn MTKMesh::not_equal(Self, Self) -> Bool
+pub fn MTKMesh::output(Self, &Logger) -> Unit
+pub fn MTKMesh::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MTKMesh::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] MTKMesh::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn[S : @Foundation.ToNSString] MTKMesh::set_name(Self, S) -> Unit
+pub fn MTKMesh::set_version(Int64) -> Unit
+pub fn MTKMesh::static_class() -> @Objc2Runtime.Class?
+pub fn MTKMesh::submeshes(Self) -> @Foundation.NSArrayOf[MTKSubmesh]
+pub fn MTKMesh::superclass() -> @Objc2Runtime.Class
+pub fn MTKMesh::tap(Self, (Self) -> Unit) -> Self
+pub fn MTKMesh::to_string(Self) -> String
+pub fn MTKMesh::use_stored_accessor() -> Bool
+pub fn MTKMesh::version() -> Int64
+pub fn MTKMesh::vertex_buffers(Self) -> @Foundation.NSArrayOf[MTKMeshBuffer]
+pub fn MTKMesh::vertex_count(Self) -> UInt64
+pub fn MTKMesh::vertex_descriptor(Self) -> @ModelIO.MDLVertexDescriptor
+pub impl Eq for MTKMesh
+pub impl Hash for MTKMesh
+pub impl Show for MTKMesh
+pub impl @Foundation.IsNSObject for MTKMesh
+pub impl IsMTKMesh for MTKMesh
+pub impl @Objc2Runtime.ObjCObject for MTKMesh
+
+pub struct MTKMeshBuffer(@Objc2Runtime.Object)
+pub fn MTKMeshBuffer::access_instance_variables_directly() -> Bool
+pub fn MTKMeshBuffer::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MTKMeshBuffer::alloc() -> Self
+pub fn MTKMeshBuffer::allocator(Self) -> MTKMeshBufferAllocator
+pub fn MTKMeshBuffer::as_mdlmeshbuffer(Self) -> @ModelIO.MDLMeshBuffer
+pub fn MTKMeshBuffer::as_mdlnamed(Self) -> @ModelIO.MDLNamed
+pub fn MTKMeshBuffer::as_mtkmeshbuffer(Self) -> Self
+pub fn MTKMeshBuffer::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MTKMeshBuffer::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MTKMeshBuffer::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MTKMeshBuffer::buffer(Self) -> @Metal.MTLBuffer
+pub fn MTKMeshBuffer::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MTKMeshBuffer::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MTKMeshBuffer::cast(S) -> Self?
+pub fn MTKMeshBuffer::class() -> @Objc2Runtime.Class
+pub fn MTKMeshBuffer::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MTKMeshBuffer::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MTKMeshBuffer::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MTKMeshBuffer::debug_description() -> String?
+pub fn MTKMeshBuffer::description() -> String?
+pub fn MTKMeshBuffer::equal(Self, Self) -> Bool
+pub fn MTKMeshBuffer::from_object(@Objc2Runtime.Object) -> Self
+pub fn MTKMeshBuffer::hash() -> UInt64
+pub fn MTKMeshBuffer::hash_combine(Self, Hasher) -> Unit
+pub fn MTKMeshBuffer::initialize() -> Unit
+pub fn MTKMeshBuffer::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MTKMeshBuffer::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MTKMeshBuffer::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MTKMeshBuffer::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MTKMeshBuffer::length(Self) -> UInt64
+pub fn MTKMeshBuffer::load() -> Unit
+pub fn MTKMeshBuffer::new() -> Self
+pub fn MTKMeshBuffer::not_equal(Self, Self) -> Bool
+pub fn MTKMeshBuffer::offset(Self) -> UInt64
+pub fn MTKMeshBuffer::output(Self, &Logger) -> Unit
+pub fn MTKMeshBuffer::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MTKMeshBuffer::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] MTKMeshBuffer::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MTKMeshBuffer::set_version(Int64) -> Unit
+pub fn MTKMeshBuffer::static_class() -> @Objc2Runtime.Class?
+pub fn MTKMeshBuffer::superclass() -> @Objc2Runtime.Class
+pub fn MTKMeshBuffer::tap(Self, (Self) -> Unit) -> Self
+pub fn MTKMeshBuffer::to_string(Self) -> String
+pub fn MTKMeshBuffer::type_(Self) -> @ModelIO.MDLMeshBufferType
+pub fn MTKMeshBuffer::use_stored_accessor() -> Bool
+pub fn MTKMeshBuffer::version() -> Int64
+pub fn MTKMeshBuffer::zone(Self) -> @ModelIO.MDLMeshBufferZone?
+pub impl Eq for MTKMeshBuffer
+pub impl Hash for MTKMeshBuffer
+pub impl Show for MTKMeshBuffer
+pub impl @Foundation.IsNSObject for MTKMeshBuffer
+pub impl IsMTKMeshBuffer for MTKMeshBuffer
+pub impl @Objc2Runtime.ObjCObject for MTKMeshBuffer
+
+pub struct MTKMeshBufferAllocator(@Objc2Runtime.Object)
+pub fn MTKMeshBufferAllocator::access_instance_variables_directly() -> Bool
+pub fn MTKMeshBufferAllocator::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MTKMeshBufferAllocator::alloc() -> Self
+pub fn MTKMeshBufferAllocator::as_mdlmeshbufferallocator(Self) -> @ModelIO.MDLMeshBufferAllocator
+pub fn MTKMeshBufferAllocator::as_mtkmeshbufferallocator(Self) -> Self
+pub fn MTKMeshBufferAllocator::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MTKMeshBufferAllocator::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MTKMeshBufferAllocator::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MTKMeshBufferAllocator::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MTKMeshBufferAllocator::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MTKMeshBufferAllocator::cast(S) -> Self?
+pub fn MTKMeshBufferAllocator::class() -> @Objc2Runtime.Class
+pub fn MTKMeshBufferAllocator::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MTKMeshBufferAllocator::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MTKMeshBufferAllocator::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MTKMeshBufferAllocator::debug_description() -> String?
+pub fn MTKMeshBufferAllocator::description() -> String?
+pub fn MTKMeshBufferAllocator::device(Self) -> @Metal.MTLDevice
+pub fn MTKMeshBufferAllocator::equal(Self, Self) -> Bool
+pub fn MTKMeshBufferAllocator::from_object(@Objc2Runtime.Object) -> Self
+pub fn MTKMeshBufferAllocator::hash() -> UInt64
+pub fn MTKMeshBufferAllocator::hash_combine(Self, Hasher) -> Unit
+pub fn MTKMeshBufferAllocator::init_with_device(Self, @Metal.MTLDevice) -> Self
+pub fn MTKMeshBufferAllocator::initialize() -> Unit
+pub fn MTKMeshBufferAllocator::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MTKMeshBufferAllocator::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MTKMeshBufferAllocator::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MTKMeshBufferAllocator::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MTKMeshBufferAllocator::load() -> Unit
+pub fn MTKMeshBufferAllocator::new() -> Self
+pub fn MTKMeshBufferAllocator::new_buffer_with_data_type(Self, @Foundation.NSData, UInt64) -> MTKMeshBuffer?
+pub fn MTKMeshBufferAllocator::new_buffer_with_length_type(Self, UInt64, UInt64) -> MTKMeshBuffer?
+pub fn MTKMeshBufferAllocator::new_with_device(@Metal.MTLDevice) -> Self
+pub fn MTKMeshBufferAllocator::not_equal(Self, Self) -> Bool
+pub fn MTKMeshBufferAllocator::output(Self, &Logger) -> Unit
+pub fn MTKMeshBufferAllocator::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MTKMeshBufferAllocator::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] MTKMeshBufferAllocator::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MTKMeshBufferAllocator::set_version(Int64) -> Unit
+pub fn MTKMeshBufferAllocator::static_class() -> @Objc2Runtime.Class?
+pub fn MTKMeshBufferAllocator::superclass() -> @Objc2Runtime.Class
+pub fn MTKMeshBufferAllocator::tap(Self, (Self) -> Unit) -> Self
+pub fn MTKMeshBufferAllocator::to_string(Self) -> String
+pub fn MTKMeshBufferAllocator::use_stored_accessor() -> Bool
+pub fn MTKMeshBufferAllocator::version() -> Int64
+pub fn MTKMeshBufferAllocator::with_device(@Objc2Runtime.Object) -> Self?
+pub impl Eq for MTKMeshBufferAllocator
+pub impl Hash for MTKMeshBufferAllocator
+pub impl Show for MTKMeshBufferAllocator
+pub impl @Foundation.IsNSObject for MTKMeshBufferAllocator
+pub impl IsMTKMeshBufferAllocator for MTKMeshBufferAllocator
+pub impl @Objc2Runtime.ObjCObject for MTKMeshBufferAllocator
+
+pub struct MTKSubmesh(@Objc2Runtime.Object)
+pub fn MTKSubmesh::access_instance_variables_directly() -> Bool
+pub fn MTKSubmesh::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MTKSubmesh::alloc() -> Self
+pub fn MTKSubmesh::as_mtksubmesh(Self) -> Self
+pub fn MTKSubmesh::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MTKSubmesh::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MTKSubmesh::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MTKSubmesh::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MTKSubmesh::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MTKSubmesh::cast(S) -> Self?
+pub fn MTKSubmesh::class() -> @Objc2Runtime.Class
+pub fn MTKSubmesh::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MTKSubmesh::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MTKSubmesh::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MTKSubmesh::debug_description() -> String?
+pub fn MTKSubmesh::description() -> String?
+pub fn MTKSubmesh::equal(Self, Self) -> Bool
+pub fn MTKSubmesh::from_object(@Objc2Runtime.Object) -> Self
+pub fn MTKSubmesh::hash() -> UInt64
+pub fn MTKSubmesh::hash_combine(Self, Hasher) -> Unit
+pub fn MTKSubmesh::index_buffer(Self) -> MTKMeshBuffer
+pub fn MTKSubmesh::index_count(Self) -> UInt64
+pub fn MTKSubmesh::index_type(Self) -> @Metal.MTLIndexType
+pub fn MTKSubmesh::initialize() -> Unit
+pub fn MTKSubmesh::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MTKSubmesh::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MTKSubmesh::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MTKSubmesh::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MTKSubmesh::load() -> Unit
+pub fn MTKSubmesh::mesh(Self) -> MTKMesh?
+pub fn MTKSubmesh::name(Self) -> String
+pub fn MTKSubmesh::new() -> Self
+pub fn MTKSubmesh::not_equal(Self, Self) -> Bool
+pub fn MTKSubmesh::output(Self, &Logger) -> Unit
+pub fn MTKSubmesh::primitive_type(Self) -> @Metal.MTLPrimitiveType
+pub fn MTKSubmesh::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MTKSubmesh::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] MTKSubmesh::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn[S : @Foundation.ToNSString] MTKSubmesh::set_name(Self, S) -> Unit
+pub fn MTKSubmesh::set_version(Int64) -> Unit
+pub fn MTKSubmesh::static_class() -> @Objc2Runtime.Class?
+pub fn MTKSubmesh::superclass() -> @Objc2Runtime.Class
+pub fn MTKSubmesh::tap(Self, (Self) -> Unit) -> Self
+pub fn MTKSubmesh::to_string(Self) -> String
+pub fn MTKSubmesh::use_stored_accessor() -> Bool
+pub fn MTKSubmesh::version() -> Int64
+pub impl Eq for MTKSubmesh
+pub impl Hash for MTKSubmesh
+pub impl Show for MTKSubmesh
+pub impl @Foundation.IsNSObject for MTKSubmesh
+pub impl IsMTKSubmesh for MTKSubmesh
+pub impl @Objc2Runtime.ObjCObject for MTKSubmesh
+
+pub struct MTKTextureLoader(@Objc2Runtime.Object)
+pub fn MTKTextureLoader::access_instance_variables_directly() -> Bool
+pub fn MTKTextureLoader::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MTKTextureLoader::alloc() -> Self
+pub fn MTKTextureLoader::as_mtktextureloader(Self) -> Self
+pub fn MTKTextureLoader::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MTKTextureLoader::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MTKTextureLoader::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MTKTextureLoader::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MTKTextureLoader::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MTKTextureLoader::cast(S) -> Self?
+pub fn MTKTextureLoader::class() -> @Objc2Runtime.Class
+pub fn MTKTextureLoader::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MTKTextureLoader::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MTKTextureLoader::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MTKTextureLoader::debug_description() -> String?
+pub fn MTKTextureLoader::description() -> String?
+pub fn MTKTextureLoader::device(Self) -> @Metal.MTLDevice
+pub fn MTKTextureLoader::equal(Self, Self) -> Bool
+pub fn MTKTextureLoader::from_object(@Objc2Runtime.Object) -> Self
+pub fn MTKTextureLoader::hash() -> UInt64
+pub fn MTKTextureLoader::hash_combine(Self, Hasher) -> Unit
+pub fn MTKTextureLoader::init_with_device(Self, @Metal.MTLDevice) -> Self
+pub fn MTKTextureLoader::initialize() -> Unit
+pub fn MTKTextureLoader::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MTKTextureLoader::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MTKTextureLoader::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MTKTextureLoader::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MTKTextureLoader::load() -> Unit
+pub fn MTKTextureLoader::new() -> Self
+pub fn MTKTextureLoader::new_texture_with_cg_image(Self, @CoreGraphics.CGImage, options? : @Foundation.NSDictionary) -> @Metal.MTLTexture raise @Objc2Runtime.CocoaError
+pub async fn MTKTextureLoader::new_texture_with_cg_image_async(Self, @CoreGraphics.CGImage, options? : @Foundation.NSDictionary) -> @Metal.MTLTexture? raise @Objc2Runtime.CocoaError
+pub fn MTKTextureLoader::new_texture_with_cg_image_options_completion_handler(Self, @CoreGraphics.CGImage, @Foundation.NSDictionary?, (@Metal.MTLTexture?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub fn MTKTextureLoader::new_texture_with_cg_image_options_completion_handler_raw(Self, @CoreGraphics.CGImage, @Foundation.NSDictionary?, @Objc2Runtime.Block) -> Unit
+pub fn MTKTextureLoader::new_texture_with_contents_of_url(Self, @Foundation.NSURL, options? : @Foundation.NSDictionary) -> @Metal.MTLTexture raise @Objc2Runtime.CocoaError
+pub async fn MTKTextureLoader::new_texture_with_contents_of_url_async(Self, @Foundation.NSURL, options? : @Foundation.NSDictionary) -> @Metal.MTLTexture? raise @Objc2Runtime.CocoaError
+pub fn MTKTextureLoader::new_texture_with_contents_of_url_options_completion_handler(Self, @Foundation.NSURL, @Foundation.NSDictionary?, (@Metal.MTLTexture?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub fn MTKTextureLoader::new_texture_with_contents_of_url_options_completion_handler_raw(Self, @Foundation.NSURL, @Foundation.NSDictionary?, @Objc2Runtime.Block) -> Unit
+pub fn MTKTextureLoader::new_texture_with_data(Self, @Foundation.NSData, options? : @Foundation.NSDictionary) -> @Metal.MTLTexture raise @Objc2Runtime.CocoaError
+pub async fn MTKTextureLoader::new_texture_with_data_async(Self, @Foundation.NSData, options? : @Foundation.NSDictionary) -> @Metal.MTLTexture? raise @Objc2Runtime.CocoaError
+pub fn MTKTextureLoader::new_texture_with_data_options_completion_handler(Self, @Foundation.NSData, @Foundation.NSDictionary?, (@Metal.MTLTexture?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub fn MTKTextureLoader::new_texture_with_data_options_completion_handler_raw(Self, @Foundation.NSData, @Foundation.NSDictionary?, @Objc2Runtime.Block) -> Unit
+pub fn MTKTextureLoader::new_texture_with_mdl_texture(Self, @ModelIO.MDLTexture, options? : @Foundation.NSDictionary) -> @Metal.MTLTexture raise @Objc2Runtime.CocoaError
+pub async fn MTKTextureLoader::new_texture_with_mdl_texture_async(Self, @ModelIO.MDLTexture, options? : @Foundation.NSDictionary) -> @Metal.MTLTexture? raise @Objc2Runtime.CocoaError
+pub fn MTKTextureLoader::new_texture_with_mdl_texture_options_completion_handler(Self, @ModelIO.MDLTexture, @Foundation.NSDictionary?, (@Metal.MTLTexture?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub fn MTKTextureLoader::new_texture_with_mdl_texture_options_completion_handler_raw(Self, @ModelIO.MDLTexture, @Foundation.NSDictionary?, @Objc2Runtime.Block) -> Unit
+pub fn[S : @Foundation.ToNSString] MTKTextureLoader::new_texture_with_name(Self, S, scale_factor~ : Double, bundle? : @Foundation.NSBundle, options? : @Foundation.NSDictionary) -> @Metal.MTLTexture raise @Objc2Runtime.CocoaError
+pub async fn[S : @Foundation.ToNSString] MTKTextureLoader::new_texture_with_name_async(Self, S, scale_factor~ : Double, bundle? : @Foundation.NSBundle, options? : @Foundation.NSDictionary) -> @Metal.MTLTexture? raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] MTKTextureLoader::new_texture_with_name_scale_factor_bundle(Self, S, Double, @Foundation.NSBundle?, options~ : @Foundation.NSDictionary?, completion_handler~ : (@Metal.MTLTexture?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub fn[S : @Foundation.ToNSString] MTKTextureLoader::new_texture_with_name_scale_factor_bundle_options_completion_handler_raw(Self, S, Double, @Foundation.NSBundle?, @Foundation.NSDictionary?, @Objc2Runtime.Block) -> Unit
+pub fn[S : @Foundation.ToNSString] MTKTextureLoader::new_texture_with_name_scale_factor_display_gamut(Self, S, Double, @AppKit.NSDisplayGamut, bundle? : @Foundation.NSBundle, options? : @Foundation.NSDictionary) -> @Metal.MTLTexture raise @Objc2Runtime.CocoaError
+pub async fn[S : @Foundation.ToNSString] MTKTextureLoader::new_texture_with_name_scale_factor_display_gamut_bundle_options_async(Self, S, Double, @AppKit.NSDisplayGamut, bundle? : @Foundation.NSBundle, options? : @Foundation.NSDictionary) -> @Metal.MTLTexture? raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] MTKTextureLoader::new_texture_with_name_scale_factor_display_gamut_bundle_options_completion_handler(Self, S, Double, @AppKit.NSDisplayGamut, @Foundation.NSBundle?, @Foundation.NSDictionary?, (@Metal.MTLTexture?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub fn[S : @Foundation.ToNSString] MTKTextureLoader::new_texture_with_name_scale_factor_display_gamut_bundle_options_completion_handler_raw(Self, S, Double, @AppKit.NSDisplayGamut, @Foundation.NSBundle?, @Foundation.NSDictionary?, @Objc2Runtime.Block) -> Unit
+pub fn MTKTextureLoader::new_textures_with_contents_of_urls(Self, @Foundation.NSArrayOf[@Foundation.NSURL], options? : @Foundation.NSDictionary) -> @Foundation.NSArrayOf[@Metal.MTLTexture] raise @Objc2Runtime.CocoaError
+pub async fn MTKTextureLoader::new_textures_with_contents_of_urls_async(Self, @Foundation.NSArrayOf[@Foundation.NSURL], options? : @Foundation.NSDictionary) -> @Foundation.NSArray? raise @Objc2Runtime.CocoaError
+pub fn MTKTextureLoader::new_textures_with_contents_of_urls_options_completion_handler(Self, @Foundation.NSArrayOf[@Foundation.NSURL], @Foundation.NSDictionary?, (@Foundation.NSArray, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub fn MTKTextureLoader::new_textures_with_contents_of_urls_options_completion_handler_raw(Self, @Foundation.NSArrayOf[@Foundation.NSURL], @Foundation.NSDictionary?, @Objc2Runtime.Block) -> Unit
+pub fn MTKTextureLoader::new_textures_with_names(Self, @Foundation.NSArrayOf[@Foundation.NSString], scale_factor~ : Double, bundle~ : @Foundation.NSBundle?, options~ : @Foundation.NSDictionary?, completion_handler~ : (@Foundation.NSArray, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn MTKTextureLoader::new_textures_with_names_async(Self, @Foundation.NSArrayOf[@Foundation.NSString], scale_factor~ : Double, bundle? : @Foundation.NSBundle, options? : @Foundation.NSDictionary) -> @Foundation.NSArray? raise @Objc2Runtime.CocoaError
+pub fn MTKTextureLoader::new_textures_with_names_raw(Self, @Foundation.NSArrayOf[@Foundation.NSString], scale_factor~ : Double, bundle~ : @Foundation.NSBundle?, options~ : @Foundation.NSDictionary?, completion_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn MTKTextureLoader::new_textures_with_names_scale_factor(Self, @Foundation.NSArrayOf[@Foundation.NSString], Double, display_gamut~ : @AppKit.NSDisplayGamut, bundle~ : @Foundation.NSBundle?, options~ : @Foundation.NSDictionary?, completion_handler~ : (@Foundation.NSArray, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn MTKTextureLoader::new_textures_with_names_scale_factor_async(Self, @Foundation.NSArrayOf[@Foundation.NSString], Double, display_gamut~ : @AppKit.NSDisplayGamut, bundle? : @Foundation.NSBundle, options? : @Foundation.NSDictionary) -> @Foundation.NSArray? raise @Objc2Runtime.CocoaError
+pub fn MTKTextureLoader::new_textures_with_names_scale_factor_raw(Self, @Foundation.NSArrayOf[@Foundation.NSString], Double, display_gamut~ : @AppKit.NSDisplayGamut, bundle~ : @Foundation.NSBundle?, options~ : @Foundation.NSDictionary?, completion_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn MTKTextureLoader::new_with_device(@Metal.MTLDevice) -> Self
+pub fn MTKTextureLoader::not_equal(Self, Self) -> Bool
+pub fn MTKTextureLoader::output(Self, &Logger) -> Unit
+pub fn MTKTextureLoader::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MTKTextureLoader::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] MTKTextureLoader::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MTKTextureLoader::set_version(Int64) -> Unit
+pub fn MTKTextureLoader::static_class() -> @Objc2Runtime.Class?
+pub fn MTKTextureLoader::superclass() -> @Objc2Runtime.Class
+pub fn MTKTextureLoader::tap(Self, (Self) -> Unit) -> Self
+pub fn MTKTextureLoader::to_string(Self) -> String
+pub fn MTKTextureLoader::use_stored_accessor() -> Bool
+pub fn MTKTextureLoader::version() -> Int64
+pub impl Eq for MTKTextureLoader
+pub impl Hash for MTKTextureLoader
+pub impl Show for MTKTextureLoader
+pub impl @Foundation.IsNSObject for MTKTextureLoader
+pub impl IsMTKTextureLoader for MTKTextureLoader
+pub impl @Objc2Runtime.ObjCObject for MTKTextureLoader
+
+pub struct MTKView(@Objc2Runtime.Object)
+pub fn MTKView::access_instance_variables_directly() -> Bool
+pub fn MTKView::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MTKView::alloc() -> Self
+pub fn MTKView::alloc_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn[S : @Foundation.ToNSString] MTKView::allowed_classes_for_restorable_state_key_path(S) -> @Foundation.NSArray
+pub fn MTKView::as_calayerdelegate(Self) -> @QuartzCore.CALayerDelegate
+pub fn MTKView::as_mtkview(Self) -> Self
+pub fn MTKView::as_nscoding(Self) -> @Foundation.NSCoding
+pub fn MTKView::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MTKView::as_nsresponder(Self) -> @AppKit.NSResponder
+pub fn MTKView::as_nsview(Self) -> @AppKit.NSView
+pub fn MTKView::as_object(Self) -> @Objc2Runtime.Object
+pub fn MTKView::as_uiresponder(Self) -> @UIKit.UIResponder
+pub fn MTKView::as_uiview(Self) -> @UIKit.UIView
+pub fn MTKView::auto_resize_drawable(Self) -> Bool
+pub fn[S : @Foundation.ToNSString] MTKView::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MTKView::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MTKView::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MTKView::cast(S) -> Self?
+pub fn MTKView::class() -> @Objc2Runtime.Class
+pub fn MTKView::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MTKView::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MTKView::clear_color(Self) -> (Double, Double, Double, Double)
+pub fn MTKView::clear_depth(Self) -> Double
+pub fn MTKView::clear_stencil(Self) -> UInt32
+pub fn MTKView::color_pixel_format(Self) -> @Metal.MTLPixelFormat
+pub fn MTKView::colorspace(Self) -> @CoreGraphics.CGColorSpace
+pub fn MTKView::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MTKView::current_drawable(Self) -> @QuartzCore.CAMetalDrawable?
+pub fn MTKView::current_mtl4_render_pass_descriptor(Self) -> @Metal.MTL4RenderPassDescriptor? raise @Objc2Runtime.CocoaError
+pub fn MTKView::current_mtl4_render_pass_descriptor_available() -> Bool
+pub fn MTKView::current_render_pass_descriptor(Self) -> @Metal.MTLRenderPassDescriptor?
+pub fn MTKView::debug_description() -> String?
+pub fn[S : @Foundation.ToNSString] MTKView::default_animation_for_key(S) -> @Foundation.NSObject?
+pub fn MTKView::default_focus_ring_type() -> @AppKit.NSFocusRingType
+pub fn MTKView::default_menu() -> @AppKit.NSMenu?
+pub fn MTKView::delegate(Self) -> MTKViewDelegate?
+pub fn MTKView::depth_stencil_attachment_texture_usage(Self) -> @Objc2Runtime.Bitflags[@Metal.MTLTextureUsage]
+pub fn MTKView::depth_stencil_pixel_format(Self) -> @Metal.MTLPixelFormat
+pub fn MTKView::depth_stencil_storage_mode(Self) -> @Metal.MTLStorageMode
+pub fn MTKView::depth_stencil_texture(Self) -> @Metal.MTLTexture?
+pub fn MTKView::description() -> String?
+pub fn MTKView::device(Self) -> @Metal.MTLDevice?
+pub fn MTKView::draw(Self) -> Unit
+pub fn MTKView::drawable_size(Self) -> @CoreFoundation.CGSize
+pub fn MTKView::enable_set_needs_display(Self) -> Bool
+pub fn MTKView::equal(Self, Self) -> Bool
+pub fn MTKView::focus_view() -> @AppKit.NSView?
+pub fn MTKView::framebuffer_only(Self) -> Bool
+pub fn MTKView::from_object(@Objc2Runtime.Object) -> Self
+pub fn MTKView::hash() -> UInt64
+pub fn MTKView::hash_combine(Self, Hasher) -> Unit
+pub fn MTKView::init(Self) -> Self
+pub fn MTKView::init_with_coder(Self, @Foundation.NSCoder) -> Self
+pub fn MTKView::init_with_frame(Self, @CoreFoundation.CGRect) -> Self
+pub fn MTKView::init_with_frame_device(Self, @CoreFoundation.CGRect, device? : @Metal.MTLDevice) -> Self
+pub fn MTKView::initialize() -> Unit
+pub fn MTKView::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MTKView::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MTKView::is_compatible_with_responsive_scrolling() -> Bool
+pub fn MTKView::is_paused(Self) -> Bool
+pub fn MTKView::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MTKView::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MTKView::load() -> Unit
+pub fn MTKView::mtm(Self) -> @Objc2Runtime.MainThreadMarker
+pub fn MTKView::multisample_color_attachment_texture_usage(Self) -> @Objc2Runtime.Bitflags[@Metal.MTLTextureUsage]
+pub fn MTKView::multisample_color_texture(Self) -> @Metal.MTLTexture?
+pub fn MTKView::new() -> Self
+pub fn MTKView::new_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn MTKView::new_with_coder(@Foundation.NSCoder) -> Self
+pub fn MTKView::new_with_frame(@CoreFoundation.CGRect) -> Self
+pub fn MTKView::new_with_frame_device(@CoreFoundation.CGRect, device? : @Metal.MTLDevice) -> Self
+pub fn MTKView::not_equal(Self, Self) -> Bool
+pub fn MTKView::output(Self, &Logger) -> Unit
+pub fn MTKView::preferred_device(Self) -> @Metal.MTLDevice?
+pub fn MTKView::preferred_drawable_size(Self) -> @CoreFoundation.CGSize
+pub fn MTKView::preferred_frames_per_second(Self) -> Int64
+pub fn MTKView::presents_with_transaction(Self) -> Bool
+pub fn MTKView::release_drawables(Self) -> Unit
+pub fn MTKView::requires_constraint_based_layout() -> Bool
+pub fn MTKView::residency_set(Self) -> @Metal.MTLResidencySet raise @Objc2Runtime.CocoaError
+pub fn MTKView::residency_set_available() -> Bool
+pub fn MTKView::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MTKView::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn MTKView::restorable_state_key_paths() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MTKView::sample_count(Self) -> UInt64
+pub fn MTKView::set_auto_resize_drawable(Self, Bool) -> Unit
+pub fn MTKView::set_clear_color(Self, (Double, Double, Double, Double)) -> Unit
+pub fn MTKView::set_clear_depth(Self, Double) -> Unit
+pub fn MTKView::set_clear_stencil(Self, UInt32) -> Unit
+pub fn MTKView::set_color_pixel_format(Self, @Metal.MTLPixelFormat) -> Unit
+pub fn MTKView::set_colorspace(Self, @CoreGraphics.CGColorSpace?) -> Unit
+pub fn MTKView::set_delegate(Self, MTKViewDelegate?) -> Unit
+pub fn MTKView::set_depth_stencil_attachment_texture_usage(Self, @Objc2Runtime.Bitflags[@Metal.MTLTextureUsage]) -> Unit
+pub fn MTKView::set_depth_stencil_pixel_format(Self, @Metal.MTLPixelFormat) -> Unit
+pub fn MTKView::set_depth_stencil_storage_mode(Self, @Metal.MTLStorageMode) -> Unit
+pub fn MTKView::set_device(Self, @Metal.MTLDevice?) -> Unit
+pub fn MTKView::set_drawable_size(Self, @CoreFoundation.CGSize) -> Unit
+pub fn MTKView::set_enable_set_needs_display(Self, Bool) -> Unit
+pub fn MTKView::set_framebuffer_only(Self, Bool) -> Unit
+pub fn[S : @Foundation.ToNSString] MTKView::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MTKView::set_multisample_color_attachment_texture_usage(Self, @Objc2Runtime.Bitflags[@Metal.MTLTextureUsage]) -> Unit
+pub fn MTKView::set_paused(Self, Bool) -> Unit
+pub fn MTKView::set_preferred_frames_per_second(Self, Int64) -> Unit
+pub fn MTKView::set_presents_with_transaction(Self, Bool) -> Unit
+pub fn MTKView::set_sample_count(Self, UInt64) -> Unit
+pub fn MTKView::set_version(Int64) -> Unit
+pub fn MTKView::static_class() -> @Objc2Runtime.Class?
+pub fn MTKView::superclass() -> @Objc2Runtime.Class
+pub fn MTKView::tap(Self, (Self) -> Unit) -> Self
+pub fn MTKView::to_string(Self) -> String
+pub fn MTKView::use_stored_accessor() -> Bool
+pub fn MTKView::version() -> Int64
+pub fn MTKView::with_frame_device(@CoreFoundation.CGRect, @Objc2Runtime.Object) -> Self?
+pub impl Eq for MTKView
+pub impl Hash for MTKView
+pub impl Show for MTKView
+pub impl @AppKit.IsNSResponder for MTKView
+pub impl @AppKit.IsNSView for MTKView
+pub impl @Foundation.IsNSObject for MTKView
+pub impl IsMTKView for MTKView
+pub impl @Objc2Runtime.MainThreadOnly for MTKView
+pub impl @Objc2Runtime.ObjCObject for MTKView
+
+pub struct MTKViewDelegate(@Objc2Runtime.Object)
+pub fn MTKViewDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MTKViewDelegate::as_mtkviewdelegate(Self) -> Self
+pub fn MTKViewDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] MTKViewDelegate::cast(S) -> Self?
+pub fn MTKViewDelegate::draw_in_mtk_view(Self, MTKView) -> Unit
+pub fn MTKViewDelegate::equal(Self, Self) -> Bool
+pub fn MTKViewDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn MTKViewDelegate::hash(Self) -> Int32
+pub fn MTKViewDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn MTKViewDelegate::mtk_view(Self, MTKView, drawable_size_will_change~ : @CoreFoundation.CGSize) -> Unit
+pub fn MTKViewDelegate::not_equal(Self, Self) -> Bool
+pub fn MTKViewDelegate::on_draw_in_mtk_view(@Objc2Runtime.ClassDecl, (Self, MTKView) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTKViewDelegate::on_drawable_size_will_change(@Objc2Runtime.ClassDecl, (Self, MTKView, @CoreFoundation.CGSize) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTKViewDelegate::output(Self, &Logger) -> Unit
+pub fn MTKViewDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn MTKViewDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn MTKViewDelegate::to_string(Self) -> String
+pub impl Eq for MTKViewDelegate
+pub impl Hash for MTKViewDelegate
+pub impl Show for MTKViewDelegate
+pub impl IsMTKViewDelegate for MTKViewDelegate
+pub impl @Objc2Runtime.ObjCObject for MTKViewDelegate
+
+// Type aliases
+pub using @Objc2Runtime {type CFType}
+
+pub using @Objc2Runtime {type Class}
+
+pub using @Metal {type MTLDevice}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsMTKMesh {
+  fn as_mtkmesh(Self) -> MTKMesh
+}
+
+pub(open) trait IsMTKMeshBuffer {
+  fn as_mtkmeshbuffer(Self) -> MTKMeshBuffer
+}
+
+pub(open) trait IsMTKMeshBufferAllocator {
+  fn as_mtkmeshbufferallocator(Self) -> MTKMeshBufferAllocator
+}
+
+pub(open) trait IsMTKSubmesh {
+  fn as_mtksubmesh(Self) -> MTKSubmesh
+}
+
+pub(open) trait IsMTKTextureLoader {
+  fn as_mtktextureloader(Self) -> MTKTextureLoader
+}
+
+pub(open) trait IsMTKView {
+  fn as_mtkview(Self) -> MTKView
+}
+
+pub(open) trait IsMTKViewDelegate {
+  fn as_mtkviewdelegate(Self) -> MTKViewDelegate
+}

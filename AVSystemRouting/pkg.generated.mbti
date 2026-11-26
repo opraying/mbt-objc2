@@ -1,0 +1,637 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/AVSystemRouting"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Objc2Runtime",
+  "opraying/objc2/UniformTypeIdentifiers",
+}
+
+// Values
+pub const AVSystemRouteEventReasonActivate : Int64 = 0
+
+pub const AVSystemRouteEventReasonDeactivate : Int64 = 1
+
+pub const AVSystemRouteLaunchModeApplication : Int64 = 0
+
+pub const AVSystemRouteLaunchModePlayer : Int64 = 1
+
+pub const AVSystemRoutingErrorConnectionFailed : Int64 = -73985
+
+pub fn av_system_routing_error_domain() -> String?
+
+// Errors
+
+// Types and methods
+pub struct AVSystemRoute(@Objc2Runtime.Object)
+pub fn AVSystemRoute::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn AVSystemRoute::access_instance_variables_directly_available() -> Bool
+pub fn AVSystemRoute::add_session(Self, AVSystemRouteSession) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AVSystemRoute::add_session_available() -> Bool
+pub fn AVSystemRoute::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn AVSystemRoute::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn AVSystemRoute::alloc_available() -> Bool
+pub fn AVSystemRoute::as_avsystemroute(Self) -> Self
+pub fn AVSystemRoute::as_nsobject(Self) -> @Foundation.NSObject
+pub fn AVSystemRoute::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] AVSystemRoute::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AVSystemRoute::automatically_notifies_observers_for_key_available() -> Bool
+pub fn AVSystemRoute::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AVSystemRoute::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn AVSystemRoute::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AVSystemRoute::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] AVSystemRoute::cast(S) -> Self?
+pub fn AVSystemRoute::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn AVSystemRoute::class_available() -> Bool
+pub fn AVSystemRoute::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn AVSystemRoute::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn AVSystemRoute::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn AVSystemRoute::class_for_keyed_unarchiver_available() -> Bool
+pub fn AVSystemRoute::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AVSystemRoute::conforms_to_protocol_available() -> Bool
+pub fn AVSystemRoute::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn AVSystemRoute::debug_description_available() -> Bool
+pub fn AVSystemRoute::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn AVSystemRoute::description_available() -> Bool
+pub fn AVSystemRoute::equal(Self, Self) -> Bool
+pub fn AVSystemRoute::from_object(@Objc2Runtime.Object) -> Self
+pub fn AVSystemRoute::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn AVSystemRoute::hash_available() -> Bool
+pub fn AVSystemRoute::hash_combine(Self, Hasher) -> Unit
+pub fn AVSystemRoute::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn AVSystemRoute::initialize_available() -> Bool
+pub fn AVSystemRoute::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn AVSystemRoute::instance_method_signature_for_selector_available() -> Bool
+pub fn AVSystemRoute::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AVSystemRoute::instances_respond_to_selector_available() -> Bool
+pub fn AVSystemRoute::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AVSystemRoute::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] AVSystemRoute::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn AVSystemRoute::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn AVSystemRoute::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn AVSystemRoute::load_available() -> Bool
+pub fn AVSystemRoute::not_equal(Self, Self) -> Bool
+pub fn AVSystemRoute::output(Self, &Logger) -> Unit
+pub fn AVSystemRoute::protocol_type(Self) -> @UniformTypeIdentifiers.UTType raise @Objc2Runtime.CocoaError
+pub fn AVSystemRoute::protocol_type_available() -> Bool
+pub fn AVSystemRoute::remove_session(Self, AVSystemRouteSession) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AVSystemRoute::remove_session_available() -> Bool
+pub fn AVSystemRoute::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AVSystemRoute::resolve_class_method_available() -> Bool
+pub fn AVSystemRoute::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AVSystemRoute::resolve_instance_method_available() -> Bool
+pub fn AVSystemRoute::route_data_channel(Self) -> AVSystemRouteDataChannel raise @Objc2Runtime.CocoaError
+pub fn AVSystemRoute::route_data_channel_available() -> Bool
+pub fn AVSystemRoute::route_display_name(Self) -> String raise @Objc2Runtime.CocoaError
+pub fn AVSystemRoute::route_display_name_available() -> Bool
+pub fn AVSystemRoute::route_symbol_name(Self) -> String raise @Objc2Runtime.CocoaError
+pub fn AVSystemRoute::route_symbol_name_available() -> Bool
+pub fn AVSystemRoute::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AVSystemRoute::set_version_available() -> Bool
+pub fn AVSystemRoute::static_class() -> @Objc2Runtime.Class?
+pub fn AVSystemRoute::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn AVSystemRoute::superclass_available() -> Bool
+pub fn AVSystemRoute::tap(Self, (Self) -> Unit) -> Self
+pub fn AVSystemRoute::to_string(Self) -> String
+pub fn AVSystemRoute::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn AVSystemRoute::use_stored_accessor_available() -> Bool
+pub fn AVSystemRoute::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn AVSystemRoute::version_available() -> Bool
+pub impl Eq for AVSystemRoute
+pub impl Hash for AVSystemRoute
+pub impl Show for AVSystemRoute
+pub impl IsAVSystemRoute for AVSystemRoute
+pub impl @Foundation.IsNSObject for AVSystemRoute
+pub impl @Objc2Runtime.ObjCObject for AVSystemRoute
+
+pub struct AVSystemRouteController(@Objc2Runtime.Object)
+pub fn AVSystemRouteController::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteController::access_instance_variables_directly_available() -> Bool
+pub fn AVSystemRouteController::add_observer(Self, AVSystemRouteControllerObserver) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteController::add_observer_available() -> Bool
+pub fn AVSystemRouteController::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn AVSystemRouteController::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteController::alloc_available() -> Bool
+pub fn AVSystemRouteController::as_avsystemroutecontroller(Self) -> Self
+pub fn AVSystemRouteController::as_nsobject(Self) -> @Foundation.NSObject
+pub fn AVSystemRouteController::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] AVSystemRouteController::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteController::automatically_notifies_observers_for_key_available() -> Bool
+pub fn AVSystemRouteController::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteController::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn AVSystemRouteController::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteController::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] AVSystemRouteController::cast(S) -> Self?
+pub fn AVSystemRouteController::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteController::class_available() -> Bool
+pub fn AVSystemRouteController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteController::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn AVSystemRouteController::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteController::class_for_keyed_unarchiver_available() -> Bool
+pub fn AVSystemRouteController::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteController::conforms_to_protocol_available() -> Bool
+pub fn AVSystemRouteController::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteController::debug_description_available() -> Bool
+pub fn AVSystemRouteController::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteController::description_available() -> Bool
+pub fn AVSystemRouteController::equal(Self, Self) -> Bool
+pub fn AVSystemRouteController::from_object(@Objc2Runtime.Object) -> Self
+pub fn AVSystemRouteController::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteController::hash_available() -> Bool
+pub fn AVSystemRouteController::hash_combine(Self, Hasher) -> Unit
+pub fn AVSystemRouteController::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteController::initialize_available() -> Bool
+pub fn AVSystemRouteController::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteController::instance_method_signature_for_selector_available() -> Bool
+pub fn AVSystemRouteController::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteController::instances_respond_to_selector_available() -> Bool
+pub fn AVSystemRouteController::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteController::is_subclass_of_class_available() -> Bool
+pub fn AVSystemRouteController::is_supported_extension_available() -> Bool raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteController::is_supported_extension_available_available() -> Bool
+pub fn[S : @Foundation.ToNSString] AVSystemRouteController::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteController::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn AVSystemRouteController::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteController::load_available() -> Bool
+pub fn AVSystemRouteController::not_equal(Self, Self) -> Bool
+pub fn AVSystemRouteController::output(Self, &Logger) -> Unit
+pub fn AVSystemRouteController::remove_observer(Self, AVSystemRouteControllerObserver) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteController::remove_observer_available() -> Bool
+pub fn AVSystemRouteController::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteController::resolve_class_method_available() -> Bool
+pub fn AVSystemRouteController::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteController::resolve_instance_method_available() -> Bool
+pub fn AVSystemRouteController::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteController::set_version_available() -> Bool
+pub fn AVSystemRouteController::shared_controller() -> Self raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteController::shared_controller_available() -> Bool
+pub fn AVSystemRouteController::static_class() -> @Objc2Runtime.Class?
+pub fn AVSystemRouteController::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteController::superclass_available() -> Bool
+pub fn AVSystemRouteController::tap(Self, (Self) -> Unit) -> Self
+pub fn AVSystemRouteController::to_string(Self) -> String
+pub fn AVSystemRouteController::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteController::use_stored_accessor_available() -> Bool
+pub fn AVSystemRouteController::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteController::version_available() -> Bool
+pub impl Eq for AVSystemRouteController
+pub impl Hash for AVSystemRouteController
+pub impl Show for AVSystemRouteController
+pub impl IsAVSystemRouteController for AVSystemRouteController
+pub impl @Foundation.IsNSObject for AVSystemRouteController
+pub impl @Objc2Runtime.ObjCObject for AVSystemRouteController
+
+pub struct AVSystemRouteControllerObserver(@Objc2Runtime.Object)
+pub fn AVSystemRouteControllerObserver::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn AVSystemRouteControllerObserver::as_avsystemroutecontrollerobserver(Self) -> Self
+pub fn AVSystemRouteControllerObserver::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] AVSystemRouteControllerObserver::cast(S) -> Self?
+pub fn AVSystemRouteControllerObserver::equal(Self, Self) -> Bool
+pub fn AVSystemRouteControllerObserver::from_object(@Objc2Runtime.Object) -> Self
+pub fn AVSystemRouteControllerObserver::hash(Self) -> Int32
+pub fn AVSystemRouteControllerObserver::hash_combine(Self, Hasher) -> Unit
+pub fn AVSystemRouteControllerObserver::not_equal(Self, Self) -> Bool
+pub fn AVSystemRouteControllerObserver::on_handle_event(@Objc2Runtime.ClassDecl, (Self, AVSystemRouteController, AVSystemRouteEvent, (Bool) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn AVSystemRouteControllerObserver::output(Self, &Logger) -> Unit
+pub fn AVSystemRouteControllerObserver::static_class() -> @Objc2Runtime.Class?
+pub fn AVSystemRouteControllerObserver::system_route_controller(Self, AVSystemRouteController, handle_event~ : AVSystemRouteEvent, completion_handler~ : (Bool) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn AVSystemRouteControllerObserver::system_route_controller_async(Self, AVSystemRouteController, handle_event~ : AVSystemRouteEvent) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteControllerObserver::system_route_controller_async_available() -> Bool
+pub fn AVSystemRouteControllerObserver::system_route_controller_raw(Self, AVSystemRouteController, handle_event~ : AVSystemRouteEvent, completion_handler~ : @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteControllerObserver::system_route_controller_raw_available() -> Bool
+pub fn AVSystemRouteControllerObserver::tap(Self, (Self) -> Unit) -> Self
+pub fn AVSystemRouteControllerObserver::to_string(Self) -> String
+pub impl Eq for AVSystemRouteControllerObserver
+pub impl Hash for AVSystemRouteControllerObserver
+pub impl Show for AVSystemRouteControllerObserver
+pub impl IsAVSystemRouteControllerObserver for AVSystemRouteControllerObserver
+pub impl @Objc2Runtime.ObjCObject for AVSystemRouteControllerObserver
+
+pub struct AVSystemRouteDataChannel(@Objc2Runtime.Object)
+pub fn AVSystemRouteDataChannel::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteDataChannel::access_instance_variables_directly_available() -> Bool
+pub fn AVSystemRouteDataChannel::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn AVSystemRouteDataChannel::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteDataChannel::alloc_available() -> Bool
+pub fn AVSystemRouteDataChannel::as_avsystemroutedatachannel(Self) -> Self
+pub fn AVSystemRouteDataChannel::as_nsobject(Self) -> @Foundation.NSObject
+pub fn AVSystemRouteDataChannel::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] AVSystemRouteDataChannel::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteDataChannel::automatically_notifies_observers_for_key_available() -> Bool
+pub fn AVSystemRouteDataChannel::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteDataChannel::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn AVSystemRouteDataChannel::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteDataChannel::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] AVSystemRouteDataChannel::cast(S) -> Self?
+pub fn AVSystemRouteDataChannel::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteDataChannel::class_available() -> Bool
+pub fn AVSystemRouteDataChannel::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteDataChannel::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn AVSystemRouteDataChannel::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteDataChannel::class_for_keyed_unarchiver_available() -> Bool
+pub fn AVSystemRouteDataChannel::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteDataChannel::conforms_to_protocol_available() -> Bool
+pub fn AVSystemRouteDataChannel::data_delegate(Self) -> AVSystemRouteDataDelegate? raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteDataChannel::data_delegate_available() -> Bool
+pub fn AVSystemRouteDataChannel::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteDataChannel::debug_description_available() -> Bool
+pub fn AVSystemRouteDataChannel::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteDataChannel::description_available() -> Bool
+pub fn AVSystemRouteDataChannel::equal(Self, Self) -> Bool
+pub fn AVSystemRouteDataChannel::from_object(@Objc2Runtime.Object) -> Self
+pub fn AVSystemRouteDataChannel::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteDataChannel::hash_available() -> Bool
+pub fn AVSystemRouteDataChannel::hash_combine(Self, Hasher) -> Unit
+pub fn AVSystemRouteDataChannel::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteDataChannel::initialize_available() -> Bool
+pub fn AVSystemRouteDataChannel::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteDataChannel::instance_method_signature_for_selector_available() -> Bool
+pub fn AVSystemRouteDataChannel::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteDataChannel::instances_respond_to_selector_available() -> Bool
+pub fn AVSystemRouteDataChannel::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteDataChannel::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] AVSystemRouteDataChannel::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteDataChannel::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn AVSystemRouteDataChannel::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteDataChannel::load_available() -> Bool
+pub fn AVSystemRouteDataChannel::not_equal(Self, Self) -> Bool
+pub fn AVSystemRouteDataChannel::output(Self, &Logger) -> Unit
+pub fn AVSystemRouteDataChannel::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteDataChannel::resolve_class_method_available() -> Bool
+pub fn AVSystemRouteDataChannel::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteDataChannel::resolve_instance_method_available() -> Bool
+pub fn AVSystemRouteDataChannel::send_data(Self, @Foundation.NSData, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn AVSystemRouteDataChannel::send_data_async(Self, @Foundation.NSData) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteDataChannel::send_data_async_available() -> Bool
+pub fn AVSystemRouteDataChannel::send_data_raw(Self, @Foundation.NSData, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteDataChannel::send_data_raw_available() -> Bool
+pub fn AVSystemRouteDataChannel::set_data_delegate(Self, AVSystemRouteDataDelegate?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteDataChannel::set_data_delegate_available() -> Bool
+pub fn AVSystemRouteDataChannel::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteDataChannel::set_version_available() -> Bool
+pub fn AVSystemRouteDataChannel::static_class() -> @Objc2Runtime.Class?
+pub fn AVSystemRouteDataChannel::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteDataChannel::superclass_available() -> Bool
+pub fn AVSystemRouteDataChannel::tap(Self, (Self) -> Unit) -> Self
+pub fn AVSystemRouteDataChannel::to_string(Self) -> String
+pub fn AVSystemRouteDataChannel::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteDataChannel::use_stored_accessor_available() -> Bool
+pub fn AVSystemRouteDataChannel::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteDataChannel::version_available() -> Bool
+pub impl Eq for AVSystemRouteDataChannel
+pub impl Hash for AVSystemRouteDataChannel
+pub impl Show for AVSystemRouteDataChannel
+pub impl IsAVSystemRouteDataChannel for AVSystemRouteDataChannel
+pub impl @Foundation.IsNSObject for AVSystemRouteDataChannel
+pub impl @Objc2Runtime.ObjCObject for AVSystemRouteDataChannel
+
+pub struct AVSystemRouteDataDelegate(@Objc2Runtime.Object)
+pub fn AVSystemRouteDataDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn AVSystemRouteDataDelegate::as_avsystemroutedatadelegate(Self) -> Self
+pub fn AVSystemRouteDataDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] AVSystemRouteDataDelegate::cast(S) -> Self?
+pub fn AVSystemRouteDataDelegate::equal(Self, Self) -> Bool
+pub fn AVSystemRouteDataDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn AVSystemRouteDataDelegate::hash(Self) -> Int32
+pub fn AVSystemRouteDataDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn AVSystemRouteDataDelegate::not_equal(Self, Self) -> Bool
+pub fn AVSystemRouteDataDelegate::on_receive_data(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSData, (@Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn AVSystemRouteDataDelegate::output(Self, &Logger) -> Unit
+pub fn AVSystemRouteDataDelegate::receive_data(Self, @Foundation.NSData, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn AVSystemRouteDataDelegate::receive_data_async(Self, @Foundation.NSData) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteDataDelegate::receive_data_async_available() -> Bool
+pub fn AVSystemRouteDataDelegate::receive_data_raw(Self, @Foundation.NSData, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteDataDelegate::receive_data_raw_available() -> Bool
+pub fn AVSystemRouteDataDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn AVSystemRouteDataDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn AVSystemRouteDataDelegate::to_string(Self) -> String
+pub impl Eq for AVSystemRouteDataDelegate
+pub impl Hash for AVSystemRouteDataDelegate
+pub impl Show for AVSystemRouteDataDelegate
+pub impl IsAVSystemRouteDataDelegate for AVSystemRouteDataDelegate
+pub impl @Objc2Runtime.ObjCObject for AVSystemRouteDataDelegate
+
+pub struct AVSystemRouteEvent(@Objc2Runtime.Object)
+pub fn AVSystemRouteEvent::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteEvent::access_instance_variables_directly_available() -> Bool
+pub fn AVSystemRouteEvent::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn AVSystemRouteEvent::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteEvent::alloc_available() -> Bool
+pub fn AVSystemRouteEvent::as_avsystemrouteevent(Self) -> Self
+pub fn AVSystemRouteEvent::as_nsobject(Self) -> @Foundation.NSObject
+pub fn AVSystemRouteEvent::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] AVSystemRouteEvent::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteEvent::automatically_notifies_observers_for_key_available() -> Bool
+pub fn AVSystemRouteEvent::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteEvent::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn AVSystemRouteEvent::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteEvent::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] AVSystemRouteEvent::cast(S) -> Self?
+pub fn AVSystemRouteEvent::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteEvent::class_available() -> Bool
+pub fn AVSystemRouteEvent::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteEvent::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn AVSystemRouteEvent::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteEvent::class_for_keyed_unarchiver_available() -> Bool
+pub fn AVSystemRouteEvent::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteEvent::conforms_to_protocol_available() -> Bool
+pub fn AVSystemRouteEvent::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteEvent::debug_description_available() -> Bool
+pub fn AVSystemRouteEvent::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteEvent::description_available() -> Bool
+pub fn AVSystemRouteEvent::equal(Self, Self) -> Bool
+pub fn AVSystemRouteEvent::from_object(@Objc2Runtime.Object) -> Self
+pub fn AVSystemRouteEvent::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteEvent::hash_available() -> Bool
+pub fn AVSystemRouteEvent::hash_combine(Self, Hasher) -> Unit
+pub fn AVSystemRouteEvent::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteEvent::initialize_available() -> Bool
+pub fn AVSystemRouteEvent::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteEvent::instance_method_signature_for_selector_available() -> Bool
+pub fn AVSystemRouteEvent::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteEvent::instances_respond_to_selector_available() -> Bool
+pub fn AVSystemRouteEvent::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteEvent::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] AVSystemRouteEvent::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteEvent::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn AVSystemRouteEvent::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteEvent::load_available() -> Bool
+pub fn AVSystemRouteEvent::not_equal(Self, Self) -> Bool
+pub fn AVSystemRouteEvent::output(Self, &Logger) -> Unit
+pub fn AVSystemRouteEvent::reason(Self) -> AVSystemRouteEventReason raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteEvent::reason_available() -> Bool
+pub fn AVSystemRouteEvent::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteEvent::resolve_class_method_available() -> Bool
+pub fn AVSystemRouteEvent::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteEvent::resolve_instance_method_available() -> Bool
+pub fn AVSystemRouteEvent::route(Self) -> AVSystemRoute raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteEvent::route_available() -> Bool
+pub fn AVSystemRouteEvent::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteEvent::set_version_available() -> Bool
+pub fn AVSystemRouteEvent::static_class() -> @Objc2Runtime.Class?
+pub fn AVSystemRouteEvent::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteEvent::superclass_available() -> Bool
+pub fn AVSystemRouteEvent::tap(Self, (Self) -> Unit) -> Self
+pub fn AVSystemRouteEvent::to_string(Self) -> String
+pub fn AVSystemRouteEvent::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteEvent::use_stored_accessor_available() -> Bool
+pub fn AVSystemRouteEvent::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteEvent::version_available() -> Bool
+pub impl Eq for AVSystemRouteEvent
+pub impl Hash for AVSystemRouteEvent
+pub impl Show for AVSystemRouteEvent
+pub impl IsAVSystemRouteEvent for AVSystemRouteEvent
+pub impl @Foundation.IsNSObject for AVSystemRouteEvent
+pub impl @Objc2Runtime.ObjCObject for AVSystemRouteEvent
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct AVSystemRouteEventReason(Int64)
+pub fn AVSystemRouteEventReason::activate() -> Self
+pub fn AVSystemRouteEventReason::compare(Self, Self) -> Int32
+pub fn AVSystemRouteEventReason::deactivate() -> Self
+pub fn AVSystemRouteEventReason::equal(Self, Self) -> Bool
+pub fn AVSystemRouteEventReason::from_raw(Int64) -> Self
+pub fn AVSystemRouteEventReason::hash(Self) -> Int32
+pub fn AVSystemRouteEventReason::hash_combine(Self, Hasher) -> Unit
+pub fn AVSystemRouteEventReason::not_equal(Self, Self) -> Bool
+pub fn AVSystemRouteEventReason::op_ge(Self, Self) -> Bool
+pub fn AVSystemRouteEventReason::op_gt(Self, Self) -> Bool
+pub fn AVSystemRouteEventReason::op_le(Self, Self) -> Bool
+pub fn AVSystemRouteEventReason::op_lt(Self, Self) -> Bool
+pub fn AVSystemRouteEventReason::output(Self, &Logger) -> Unit
+pub fn AVSystemRouteEventReason::to_raw(Self) -> Int64
+pub fn AVSystemRouteEventReason::to_repr(Self) -> @debug.Repr
+pub fn AVSystemRouteEventReason::to_string(Self) -> String
+pub impl Show for AVSystemRouteEventReason
+pub impl @Objc2Runtime.CEnum for AVSystemRouteEventReason
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct AVSystemRouteLaunchMode(Int64)
+pub fn AVSystemRouteLaunchMode::application() -> Self
+pub fn AVSystemRouteLaunchMode::compare(Self, Self) -> Int32
+pub fn AVSystemRouteLaunchMode::equal(Self, Self) -> Bool
+pub fn AVSystemRouteLaunchMode::from_raw(Int64) -> Self
+pub fn AVSystemRouteLaunchMode::hash(Self) -> Int32
+pub fn AVSystemRouteLaunchMode::hash_combine(Self, Hasher) -> Unit
+pub fn AVSystemRouteLaunchMode::not_equal(Self, Self) -> Bool
+pub fn AVSystemRouteLaunchMode::op_ge(Self, Self) -> Bool
+pub fn AVSystemRouteLaunchMode::op_gt(Self, Self) -> Bool
+pub fn AVSystemRouteLaunchMode::op_le(Self, Self) -> Bool
+pub fn AVSystemRouteLaunchMode::op_lt(Self, Self) -> Bool
+pub fn AVSystemRouteLaunchMode::output(Self, &Logger) -> Unit
+pub fn AVSystemRouteLaunchMode::player() -> Self
+pub fn AVSystemRouteLaunchMode::to_raw(Self) -> Int64
+pub fn AVSystemRouteLaunchMode::to_repr(Self) -> @debug.Repr
+pub fn AVSystemRouteLaunchMode::to_string(Self) -> String
+pub impl Show for AVSystemRouteLaunchMode
+pub impl @Objc2Runtime.CEnum for AVSystemRouteLaunchMode
+
+pub struct AVSystemRouteMediaSession(@Objc2Runtime.Object)
+pub fn AVSystemRouteMediaSession::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteMediaSession::access_instance_variables_directly_available() -> Bool
+pub fn AVSystemRouteMediaSession::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn AVSystemRouteMediaSession::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteMediaSession::alloc_available() -> Bool
+pub fn AVSystemRouteMediaSession::as_avsystemroutemediasession(Self) -> Self
+pub fn AVSystemRouteMediaSession::as_nsobject(Self) -> @Foundation.NSObject
+pub fn AVSystemRouteMediaSession::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] AVSystemRouteMediaSession::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteMediaSession::automatically_notifies_observers_for_key_available() -> Bool
+pub fn AVSystemRouteMediaSession::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteMediaSession::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn AVSystemRouteMediaSession::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteMediaSession::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] AVSystemRouteMediaSession::cast(S) -> Self?
+pub fn AVSystemRouteMediaSession::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteMediaSession::class_available() -> Bool
+pub fn AVSystemRouteMediaSession::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteMediaSession::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn AVSystemRouteMediaSession::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteMediaSession::class_for_keyed_unarchiver_available() -> Bool
+pub fn AVSystemRouteMediaSession::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteMediaSession::conforms_to_protocol_available() -> Bool
+pub fn AVSystemRouteMediaSession::data_channel(Self) -> AVSystemRouteDataChannel? raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteMediaSession::data_channel_available() -> Bool
+pub fn AVSystemRouteMediaSession::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteMediaSession::debug_description_available() -> Bool
+pub fn AVSystemRouteMediaSession::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteMediaSession::description_available() -> Bool
+pub fn AVSystemRouteMediaSession::equal(Self, Self) -> Bool
+pub fn AVSystemRouteMediaSession::from_object(@Objc2Runtime.Object) -> Self
+pub fn AVSystemRouteMediaSession::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteMediaSession::hash_available() -> Bool
+pub fn AVSystemRouteMediaSession::hash_combine(Self, Hasher) -> Unit
+pub fn AVSystemRouteMediaSession::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteMediaSession::initialize_available() -> Bool
+pub fn AVSystemRouteMediaSession::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteMediaSession::instance_method_signature_for_selector_available() -> Bool
+pub fn AVSystemRouteMediaSession::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteMediaSession::instances_respond_to_selector_available() -> Bool
+pub fn AVSystemRouteMediaSession::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteMediaSession::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] AVSystemRouteMediaSession::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteMediaSession::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn AVSystemRouteMediaSession::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteMediaSession::load_available() -> Bool
+pub fn AVSystemRouteMediaSession::not_equal(Self, Self) -> Bool
+pub fn AVSystemRouteMediaSession::output(Self, &Logger) -> Unit
+pub fn AVSystemRouteMediaSession::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteMediaSession::resolve_class_method_available() -> Bool
+pub fn AVSystemRouteMediaSession::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteMediaSession::resolve_instance_method_available() -> Bool
+pub fn AVSystemRouteMediaSession::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteMediaSession::set_version_available() -> Bool
+pub fn AVSystemRouteMediaSession::static_class() -> @Objc2Runtime.Class?
+pub fn AVSystemRouteMediaSession::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteMediaSession::superclass_available() -> Bool
+pub fn AVSystemRouteMediaSession::tap(Self, (Self) -> Unit) -> Self
+pub fn AVSystemRouteMediaSession::to_string(Self) -> String
+pub fn AVSystemRouteMediaSession::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteMediaSession::use_stored_accessor_available() -> Bool
+pub fn AVSystemRouteMediaSession::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteMediaSession::version_available() -> Bool
+pub impl Eq for AVSystemRouteMediaSession
+pub impl Hash for AVSystemRouteMediaSession
+pub impl Show for AVSystemRouteMediaSession
+pub impl IsAVSystemRouteMediaSession for AVSystemRouteMediaSession
+pub impl @Foundation.IsNSObject for AVSystemRouteMediaSession
+pub impl @Objc2Runtime.ObjCObject for AVSystemRouteMediaSession
+
+pub struct AVSystemRouteSession(@Objc2Runtime.Object)
+pub fn AVSystemRouteSession::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteSession::access_instance_variables_directly_available() -> Bool
+pub fn AVSystemRouteSession::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn AVSystemRouteSession::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteSession::alloc_available() -> Bool
+pub fn AVSystemRouteSession::as_avsystemroutesession(Self) -> Self
+pub fn AVSystemRouteSession::as_nsobject(Self) -> @Foundation.NSObject
+pub fn AVSystemRouteSession::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] AVSystemRouteSession::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteSession::automatically_notifies_observers_for_key_available() -> Bool
+pub fn AVSystemRouteSession::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteSession::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn AVSystemRouteSession::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteSession::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] AVSystemRouteSession::cast(S) -> Self?
+pub fn AVSystemRouteSession::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteSession::class_available() -> Bool
+pub fn AVSystemRouteSession::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteSession::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn AVSystemRouteSession::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteSession::class_for_keyed_unarchiver_available() -> Bool
+pub fn AVSystemRouteSession::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteSession::conforms_to_protocol_available() -> Bool
+pub fn AVSystemRouteSession::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteSession::debug_description_available() -> Bool
+pub fn AVSystemRouteSession::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteSession::description_available() -> Bool
+pub fn AVSystemRouteSession::equal(Self, Self) -> Bool
+pub fn AVSystemRouteSession::from_object(@Objc2Runtime.Object) -> Self
+pub fn AVSystemRouteSession::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteSession::hash_available() -> Bool
+pub fn AVSystemRouteSession::hash_combine(Self, Hasher) -> Unit
+pub fn AVSystemRouteSession::init_with_url(Self, @Foundation.NSURL, mode~ : AVSystemRouteLaunchMode) -> Self raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteSession::init_with_url_available() -> Bool
+pub fn AVSystemRouteSession::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteSession::initialize_available() -> Bool
+pub fn AVSystemRouteSession::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteSession::instance_method_signature_for_selector_available() -> Bool
+pub fn AVSystemRouteSession::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteSession::instances_respond_to_selector_available() -> Bool
+pub fn AVSystemRouteSession::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteSession::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] AVSystemRouteSession::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteSession::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn AVSystemRouteSession::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteSession::load_available() -> Bool
+pub fn AVSystemRouteSession::not_equal(Self, Self) -> Bool
+pub fn AVSystemRouteSession::output(Self, &Logger) -> Unit
+pub fn AVSystemRouteSession::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteSession::resolve_class_method_available() -> Bool
+pub fn AVSystemRouteSession::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteSession::resolve_instance_method_available() -> Bool
+pub fn AVSystemRouteSession::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteSession::set_version_available() -> Bool
+pub fn AVSystemRouteSession::start(Self, (@Objc2Runtime.CocoaError?, AVSystemRouteMediaSession?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteSession::start_raw(Self, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteSession::start_raw_available() -> Bool
+pub fn AVSystemRouteSession::static_class() -> @Objc2Runtime.Class?
+pub fn AVSystemRouteSession::stop(Self) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteSession::stop_available() -> Bool
+pub fn AVSystemRouteSession::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteSession::superclass_available() -> Bool
+pub fn AVSystemRouteSession::tap(Self, (Self) -> Unit) -> Self
+pub fn AVSystemRouteSession::to_string(Self) -> String
+pub fn AVSystemRouteSession::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteSession::use_stored_accessor_available() -> Bool
+pub fn AVSystemRouteSession::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn AVSystemRouteSession::version_available() -> Bool
+pub impl Eq for AVSystemRouteSession
+pub impl Hash for AVSystemRouteSession
+pub impl Show for AVSystemRouteSession
+pub impl IsAVSystemRouteSession for AVSystemRouteSession
+pub impl @Foundation.IsNSObject for AVSystemRouteSession
+pub impl @Objc2Runtime.ObjCObject for AVSystemRouteSession
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct AVSystemRoutingError(Int64)
+pub fn AVSystemRoutingError::compare(Self, Self) -> Int32
+pub fn AVSystemRoutingError::connection_failed() -> Self
+pub fn AVSystemRoutingError::equal(Self, Self) -> Bool
+pub fn AVSystemRoutingError::from_raw(Int64) -> Self
+pub fn AVSystemRoutingError::hash(Self) -> Int32
+pub fn AVSystemRoutingError::hash_combine(Self, Hasher) -> Unit
+pub fn AVSystemRoutingError::not_equal(Self, Self) -> Bool
+pub fn AVSystemRoutingError::op_ge(Self, Self) -> Bool
+pub fn AVSystemRoutingError::op_gt(Self, Self) -> Bool
+pub fn AVSystemRoutingError::op_le(Self, Self) -> Bool
+pub fn AVSystemRoutingError::op_lt(Self, Self) -> Bool
+pub fn AVSystemRoutingError::output(Self, &Logger) -> Unit
+pub fn AVSystemRoutingError::to_raw(Self) -> Int64
+pub fn AVSystemRoutingError::to_repr(Self) -> @debug.Repr
+pub fn AVSystemRoutingError::to_string(Self) -> String
+pub impl Show for AVSystemRoutingError
+pub impl @Objc2Runtime.CEnum for AVSystemRoutingError
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsAVSystemRoute {
+  fn as_avsystemroute(Self) -> AVSystemRoute
+}
+
+pub(open) trait IsAVSystemRouteController {
+  fn as_avsystemroutecontroller(Self) -> AVSystemRouteController
+}
+
+pub(open) trait IsAVSystemRouteControllerObserver {
+  fn as_avsystemroutecontrollerobserver(Self) -> AVSystemRouteControllerObserver
+}
+
+pub(open) trait IsAVSystemRouteDataChannel {
+  fn as_avsystemroutedatachannel(Self) -> AVSystemRouteDataChannel
+}
+
+pub(open) trait IsAVSystemRouteDataDelegate {
+  fn as_avsystemroutedatadelegate(Self) -> AVSystemRouteDataDelegate
+}
+
+pub(open) trait IsAVSystemRouteEvent {
+  fn as_avsystemrouteevent(Self) -> AVSystemRouteEvent
+}
+
+pub(open) trait IsAVSystemRouteMediaSession {
+  fn as_avsystemroutemediasession(Self) -> AVSystemRouteMediaSession
+}
+
+pub(open) trait IsAVSystemRouteSession {
+  fn as_avsystemroutesession(Self) -> AVSystemRouteSession
+}

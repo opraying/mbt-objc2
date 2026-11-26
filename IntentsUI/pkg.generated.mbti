@@ -1,0 +1,522 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/IntentsUI"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/objc2/AppKit",
+  "opraying/objc2/CoreFoundation",
+  "opraying/objc2/CoreGraphics",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Intents",
+  "opraying/objc2/Objc2Runtime",
+  "opraying/objc2/UIKit",
+}
+
+// Values
+pub const INUIAddVoiceShortcutButtonStyleAutomatic : UInt64 = 4
+
+pub const INUIAddVoiceShortcutButtonStyleAutomaticOutline : UInt64 = 5
+
+pub const INUIAddVoiceShortcutButtonStyleBlack : UInt64 = 2
+
+pub const INUIAddVoiceShortcutButtonStyleBlackOutline : UInt64 = 3
+
+pub const INUIAddVoiceShortcutButtonStyleWhite : UInt64 = 0
+
+pub const INUIAddVoiceShortcutButtonStyleWhiteOutline : UInt64 = 1
+
+pub const INUIHostedViewContextMapsCard : UInt64 = 1
+
+pub const INUIHostedViewContextSiriSnippet : UInt64 = 0
+
+pub const INUIInteractiveBehaviorGenericAction : UInt64 = 3
+
+pub const INUIInteractiveBehaviorLaunch : UInt64 = 2
+
+pub const INUIInteractiveBehaviorNextView : UInt64 = 1
+
+pub const INUIInteractiveBehaviorNone : UInt64 = 0
+
+pub async fn in_image_fetch_ui_image_async(@Intents.INImage) -> @UIKit.UIImage? raise @Objc2Runtime.CocoaError
+
+pub fn in_image_fetch_ui_image_with_completion(@Intents.INImage, (@UIKit.UIImage?) -> Unit) -> Unit
+
+pub fn in_image_fetch_ui_image_with_completion_raw(@Intents.INImage, @Objc2Runtime.Block) -> Unit
+
+pub fn in_image_image_size_for_intent_response(@Intents.INIntentResponse) -> @CoreFoundation.CGSize
+
+pub fn in_image_image_with_cg_image(@CoreGraphics.CGImage) -> @Intents.INImage
+
+pub fn in_image_image_with_ns_image(@AppKit.NSImage) -> @Intents.INImage
+
+pub fn in_image_image_with_ui_image(@UIKit.UIImage) -> @Intents.INImage
+
+pub fn intents_ui_version_number() -> Double
+
+pub fn intents_ui_version_string() -> Bytes
+
+pub fn ns_extension_context_hosted_view_maximum_allowed_size(@Foundation.NSExtensionContext) -> @CoreFoundation.CGSize
+
+pub fn ns_extension_context_hosted_view_minimum_allowed_size(@Foundation.NSExtensionContext) -> @CoreFoundation.CGSize
+
+pub fn ns_extension_context_interface_parameters_description(@Foundation.NSExtensionContext) -> String
+
+// Errors
+
+// Types and methods
+pub struct INUIAddVoiceShortcutButton(@Objc2Runtime.Object)
+pub fn INUIAddVoiceShortcutButton::access_instance_variables_directly() -> Bool
+pub fn INUIAddVoiceShortcutButton::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn INUIAddVoiceShortcutButton::alloc() -> Self
+pub fn INUIAddVoiceShortcutButton::alloc_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn[S : @Foundation.ToNSString] INUIAddVoiceShortcutButton::allowed_classes_for_restorable_state_key_path(S) -> @Foundation.NSArray
+pub fn INUIAddVoiceShortcutButton::as_inuiaddvoiceshortcutbutton(Self) -> Self
+pub fn INUIAddVoiceShortcutButton::as_nsbutton(Self) -> @AppKit.NSButton
+pub fn INUIAddVoiceShortcutButton::as_nscontrol(Self) -> @AppKit.NSControl
+pub fn INUIAddVoiceShortcutButton::as_nsobject(Self) -> @Foundation.NSObject
+pub fn INUIAddVoiceShortcutButton::as_nsresponder(Self) -> @AppKit.NSResponder
+pub fn INUIAddVoiceShortcutButton::as_nsview(Self) -> @AppKit.NSView
+pub fn INUIAddVoiceShortcutButton::as_object(Self) -> @Objc2Runtime.Object
+pub fn INUIAddVoiceShortcutButton::as_uibutton(Self) -> @UIKit.UIButton
+pub fn INUIAddVoiceShortcutButton::as_uicontrol(Self) -> @UIKit.UIControl
+pub fn INUIAddVoiceShortcutButton::as_uiresponder(Self) -> @UIKit.UIResponder
+pub fn INUIAddVoiceShortcutButton::as_uiview(Self) -> @UIKit.UIView
+pub fn[S : @Foundation.ToNSString] INUIAddVoiceShortcutButton::automatically_notifies_observers_for_key(S) -> Bool
+pub fn INUIAddVoiceShortcutButton::button_with_image(@AppKit.NSImage, target? : @Foundation.NSObject, action? : @Objc2Runtime.Sel) -> Self
+pub fn[S : @Foundation.ToNSString] INUIAddVoiceShortcutButton::button_with_title(S, target? : @Foundation.NSObject, action? : @Objc2Runtime.Sel) -> Self
+pub fn[S : @Foundation.ToNSString] INUIAddVoiceShortcutButton::button_with_title_image(S, @AppKit.NSImage, target? : @Foundation.NSObject, action? : @Objc2Runtime.Sel) -> Self
+pub fn INUIAddVoiceShortcutButton::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn INUIAddVoiceShortcutButton::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] INUIAddVoiceShortcutButton::cast(S) -> Self?
+pub fn INUIAddVoiceShortcutButton::cell_class() -> @Objc2Runtime.Class
+pub fn[S : @Foundation.ToNSString] INUIAddVoiceShortcutButton::checkbox_with_title(S, target? : @Foundation.NSObject, action? : @Objc2Runtime.Sel) -> Self
+pub fn INUIAddVoiceShortcutButton::class() -> @Objc2Runtime.Class
+pub fn INUIAddVoiceShortcutButton::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn INUIAddVoiceShortcutButton::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn INUIAddVoiceShortcutButton::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn INUIAddVoiceShortcutButton::corner_radius(Self) -> Double
+pub fn INUIAddVoiceShortcutButton::debug_description() -> String?
+pub fn[S : @Foundation.ToNSString] INUIAddVoiceShortcutButton::default_animation_for_key(S) -> @Foundation.NSObject?
+pub fn INUIAddVoiceShortcutButton::default_focus_ring_type() -> @AppKit.NSFocusRingType
+pub fn INUIAddVoiceShortcutButton::default_menu() -> @AppKit.NSMenu?
+pub fn INUIAddVoiceShortcutButton::delegate(Self) -> INUIAddVoiceShortcutButtonDelegate?
+pub fn INUIAddVoiceShortcutButton::description() -> String?
+pub fn INUIAddVoiceShortcutButton::equal(Self, Self) -> Bool
+pub fn INUIAddVoiceShortcutButton::focus_view() -> @AppKit.NSView?
+pub fn INUIAddVoiceShortcutButton::from_object(@Objc2Runtime.Object) -> Self
+pub fn INUIAddVoiceShortcutButton::hash() -> UInt64
+pub fn INUIAddVoiceShortcutButton::hash_combine(Self, Hasher) -> Unit
+pub fn INUIAddVoiceShortcutButton::init_with_coder(Self, @Foundation.NSCoder) -> Self?
+pub fn INUIAddVoiceShortcutButton::init_with_style(Self, INUIAddVoiceShortcutButtonStyle) -> Self
+pub fn INUIAddVoiceShortcutButton::initialize() -> Unit
+pub fn INUIAddVoiceShortcutButton::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn INUIAddVoiceShortcutButton::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn INUIAddVoiceShortcutButton::is_compatible_with_responsive_scrolling() -> Bool
+pub fn INUIAddVoiceShortcutButton::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] INUIAddVoiceShortcutButton::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn INUIAddVoiceShortcutButton::load() -> Unit
+pub fn INUIAddVoiceShortcutButton::mtm(Self) -> @Objc2Runtime.MainThreadMarker
+pub fn INUIAddVoiceShortcutButton::new() -> Self
+pub fn INUIAddVoiceShortcutButton::new_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn INUIAddVoiceShortcutButton::new_with_coder(@Foundation.NSCoder) -> Self?
+pub fn INUIAddVoiceShortcutButton::new_with_style(INUIAddVoiceShortcutButtonStyle) -> Self
+pub fn INUIAddVoiceShortcutButton::not_equal(Self, Self) -> Bool
+pub fn INUIAddVoiceShortcutButton::output(Self, &Logger) -> Unit
+pub fn[S : @Foundation.ToNSString] INUIAddVoiceShortcutButton::radio_button_with_title(S, target? : @Foundation.NSObject, action? : @Objc2Runtime.Sel) -> Self
+pub fn INUIAddVoiceShortcutButton::requires_constraint_based_layout() -> Bool
+pub fn INUIAddVoiceShortcutButton::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn INUIAddVoiceShortcutButton::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn INUIAddVoiceShortcutButton::restorable_state_key_paths() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn INUIAddVoiceShortcutButton::set_cell_class(@Objc2Runtime.Class) -> Unit
+pub fn INUIAddVoiceShortcutButton::set_corner_radius(Self, Double) -> Unit
+pub fn INUIAddVoiceShortcutButton::set_delegate(Self, INUIAddVoiceShortcutButtonDelegate?) -> Unit
+pub fn[S : @Foundation.ToNSString] INUIAddVoiceShortcutButton::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn INUIAddVoiceShortcutButton::set_shortcut(Self, @Intents.INShortcut?) -> Unit
+pub fn INUIAddVoiceShortcutButton::set_style(Self, INUIAddVoiceShortcutButtonStyle) -> Unit
+pub fn INUIAddVoiceShortcutButton::set_version(Int64) -> Unit
+pub fn INUIAddVoiceShortcutButton::shortcut(Self) -> @Intents.INShortcut?
+pub fn INUIAddVoiceShortcutButton::static_class() -> @Objc2Runtime.Class?
+pub fn INUIAddVoiceShortcutButton::style(Self) -> INUIAddVoiceShortcutButtonStyle
+pub fn INUIAddVoiceShortcutButton::superclass() -> @Objc2Runtime.Class
+pub fn INUIAddVoiceShortcutButton::tap(Self, (Self) -> Unit) -> Self
+pub fn INUIAddVoiceShortcutButton::to_string(Self) -> String
+pub fn INUIAddVoiceShortcutButton::use_stored_accessor() -> Bool
+pub fn INUIAddVoiceShortcutButton::version() -> Int64
+pub impl Eq for INUIAddVoiceShortcutButton
+pub impl Hash for INUIAddVoiceShortcutButton
+pub impl Show for INUIAddVoiceShortcutButton
+pub impl @AppKit.IsNSButton for INUIAddVoiceShortcutButton
+pub impl @AppKit.IsNSControl for INUIAddVoiceShortcutButton
+pub impl @AppKit.IsNSResponder for INUIAddVoiceShortcutButton
+pub impl @AppKit.IsNSView for INUIAddVoiceShortcutButton
+pub impl @Foundation.IsNSObject for INUIAddVoiceShortcutButton
+pub impl IsINUIAddVoiceShortcutButton for INUIAddVoiceShortcutButton
+pub impl @Objc2Runtime.MainThreadOnly for INUIAddVoiceShortcutButton
+pub impl @Objc2Runtime.ObjCObject for INUIAddVoiceShortcutButton
+
+pub struct INUIAddVoiceShortcutButtonDelegate(@Objc2Runtime.Object)
+pub fn INUIAddVoiceShortcutButtonDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn INUIAddVoiceShortcutButtonDelegate::as_inuiaddvoiceshortcutbuttondelegate(Self) -> Self
+pub fn INUIAddVoiceShortcutButtonDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] INUIAddVoiceShortcutButtonDelegate::cast(S) -> Self?
+pub fn INUIAddVoiceShortcutButtonDelegate::equal(Self, Self) -> Bool
+pub fn INUIAddVoiceShortcutButtonDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn INUIAddVoiceShortcutButtonDelegate::hash(Self) -> Int32
+pub fn INUIAddVoiceShortcutButtonDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn INUIAddVoiceShortcutButtonDelegate::not_equal(Self, Self) -> Bool
+pub fn INUIAddVoiceShortcutButtonDelegate::on_present_add_voice_shortcut_view_controller(@Objc2Runtime.ClassDecl, (Self, INUIAddVoiceShortcutViewController, INUIAddVoiceShortcutButton) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn INUIAddVoiceShortcutButtonDelegate::on_present_edit_voice_shortcut_view_controller(@Objc2Runtime.ClassDecl, (Self, INUIEditVoiceShortcutViewController, INUIAddVoiceShortcutButton) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn INUIAddVoiceShortcutButtonDelegate::output(Self, &Logger) -> Unit
+pub fn INUIAddVoiceShortcutButtonDelegate::present_add_voice_shortcut_view_controller(Self, INUIAddVoiceShortcutViewController, for_add_voice_shortcut_button~ : INUIAddVoiceShortcutButton) -> Unit
+pub fn INUIAddVoiceShortcutButtonDelegate::present_edit_voice_shortcut_view_controller(Self, INUIEditVoiceShortcutViewController, for_add_voice_shortcut_button~ : INUIAddVoiceShortcutButton) -> Unit
+pub fn INUIAddVoiceShortcutButtonDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn INUIAddVoiceShortcutButtonDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn INUIAddVoiceShortcutButtonDelegate::to_string(Self) -> String
+pub impl Eq for INUIAddVoiceShortcutButtonDelegate
+pub impl Hash for INUIAddVoiceShortcutButtonDelegate
+pub impl Show for INUIAddVoiceShortcutButtonDelegate
+pub impl IsINUIAddVoiceShortcutButtonDelegate for INUIAddVoiceShortcutButtonDelegate
+pub impl @Objc2Runtime.ObjCObject for INUIAddVoiceShortcutButtonDelegate
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct INUIAddVoiceShortcutButtonStyle(UInt64)
+pub fn INUIAddVoiceShortcutButtonStyle::automatic() -> Self
+pub fn INUIAddVoiceShortcutButtonStyle::automatic_outline() -> Self
+pub fn INUIAddVoiceShortcutButtonStyle::black() -> Self
+pub fn INUIAddVoiceShortcutButtonStyle::black_outline() -> Self
+pub fn INUIAddVoiceShortcutButtonStyle::compare(Self, Self) -> Int32
+pub fn INUIAddVoiceShortcutButtonStyle::equal(Self, Self) -> Bool
+pub fn INUIAddVoiceShortcutButtonStyle::from_raw(Int64) -> Self
+pub fn INUIAddVoiceShortcutButtonStyle::hash(Self) -> Int32
+pub fn INUIAddVoiceShortcutButtonStyle::hash_combine(Self, Hasher) -> Unit
+pub fn INUIAddVoiceShortcutButtonStyle::not_equal(Self, Self) -> Bool
+pub fn INUIAddVoiceShortcutButtonStyle::op_ge(Self, Self) -> Bool
+pub fn INUIAddVoiceShortcutButtonStyle::op_gt(Self, Self) -> Bool
+pub fn INUIAddVoiceShortcutButtonStyle::op_le(Self, Self) -> Bool
+pub fn INUIAddVoiceShortcutButtonStyle::op_lt(Self, Self) -> Bool
+pub fn INUIAddVoiceShortcutButtonStyle::output(Self, &Logger) -> Unit
+pub fn INUIAddVoiceShortcutButtonStyle::to_raw(Self) -> Int64
+pub fn INUIAddVoiceShortcutButtonStyle::to_repr(Self) -> @debug.Repr
+pub fn INUIAddVoiceShortcutButtonStyle::to_string(Self) -> String
+pub fn INUIAddVoiceShortcutButtonStyle::white() -> Self
+pub fn INUIAddVoiceShortcutButtonStyle::white_outline() -> Self
+pub impl Show for INUIAddVoiceShortcutButtonStyle
+pub impl @Objc2Runtime.CEnum for INUIAddVoiceShortcutButtonStyle
+
+pub struct INUIAddVoiceShortcutViewController(@Objc2Runtime.Object)
+pub fn INUIAddVoiceShortcutViewController::access_instance_variables_directly() -> Bool
+pub fn INUIAddVoiceShortcutViewController::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn INUIAddVoiceShortcutViewController::alloc() -> Self
+pub fn INUIAddVoiceShortcutViewController::alloc_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn[S : @Foundation.ToNSString] INUIAddVoiceShortcutViewController::allowed_classes_for_restorable_state_key_path(S) -> @Foundation.NSArray
+pub fn INUIAddVoiceShortcutViewController::as_inuiaddvoiceshortcutviewcontroller(Self) -> Self
+pub fn INUIAddVoiceShortcutViewController::as_nsobject(Self) -> @Foundation.NSObject
+pub fn INUIAddVoiceShortcutViewController::as_nsresponder(Self) -> @AppKit.NSResponder
+pub fn INUIAddVoiceShortcutViewController::as_nsviewcontroller(Self) -> @AppKit.NSViewController
+pub fn INUIAddVoiceShortcutViewController::as_object(Self) -> @Objc2Runtime.Object
+pub fn INUIAddVoiceShortcutViewController::as_uiresponder(Self) -> @UIKit.UIResponder
+pub fn INUIAddVoiceShortcutViewController::as_uiviewcontroller(Self) -> @UIKit.UIViewController
+pub fn[S : @Foundation.ToNSString] INUIAddVoiceShortcutViewController::automatically_notifies_observers_for_key(S) -> Bool
+pub fn INUIAddVoiceShortcutViewController::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn INUIAddVoiceShortcutViewController::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] INUIAddVoiceShortcutViewController::cast(S) -> Self?
+pub fn INUIAddVoiceShortcutViewController::class() -> @Objc2Runtime.Class
+pub fn INUIAddVoiceShortcutViewController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn INUIAddVoiceShortcutViewController::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn INUIAddVoiceShortcutViewController::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn INUIAddVoiceShortcutViewController::debug_description() -> String?
+pub fn INUIAddVoiceShortcutViewController::delegate(Self) -> INUIAddVoiceShortcutViewControllerDelegate?
+pub fn INUIAddVoiceShortcutViewController::description() -> String?
+pub fn INUIAddVoiceShortcutViewController::equal(Self, Self) -> Bool
+pub fn INUIAddVoiceShortcutViewController::from_object(@Objc2Runtime.Object) -> Self
+pub fn INUIAddVoiceShortcutViewController::hash() -> UInt64
+pub fn INUIAddVoiceShortcutViewController::hash_combine(Self, Hasher) -> Unit
+pub fn INUIAddVoiceShortcutViewController::init_with_coder(Self, @Foundation.NSCoder) -> Self?
+pub fn INUIAddVoiceShortcutViewController::init_with_shortcut(Self, @Intents.INShortcut) -> Self
+pub fn INUIAddVoiceShortcutViewController::initialize() -> Unit
+pub fn INUIAddVoiceShortcutViewController::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn INUIAddVoiceShortcutViewController::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn INUIAddVoiceShortcutViewController::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] INUIAddVoiceShortcutViewController::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn INUIAddVoiceShortcutViewController::load() -> Unit
+pub fn INUIAddVoiceShortcutViewController::mtm(Self) -> @Objc2Runtime.MainThreadMarker
+pub fn INUIAddVoiceShortcutViewController::new() -> Self
+pub fn INUIAddVoiceShortcutViewController::new_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn INUIAddVoiceShortcutViewController::new_with_coder(@Foundation.NSCoder) -> Self?
+pub fn INUIAddVoiceShortcutViewController::new_with_shortcut(@Intents.INShortcut) -> Self
+pub fn INUIAddVoiceShortcutViewController::not_equal(Self, Self) -> Bool
+pub fn INUIAddVoiceShortcutViewController::output(Self, &Logger) -> Unit
+pub fn INUIAddVoiceShortcutViewController::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn INUIAddVoiceShortcutViewController::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn INUIAddVoiceShortcutViewController::restorable_state_key_paths() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn INUIAddVoiceShortcutViewController::set_delegate(Self, INUIAddVoiceShortcutViewControllerDelegate?) -> Unit
+pub fn[S : @Foundation.ToNSString] INUIAddVoiceShortcutViewController::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn INUIAddVoiceShortcutViewController::set_version(Int64) -> Unit
+pub fn INUIAddVoiceShortcutViewController::static_class() -> @Objc2Runtime.Class?
+pub fn INUIAddVoiceShortcutViewController::superclass() -> @Objc2Runtime.Class
+pub fn INUIAddVoiceShortcutViewController::tap(Self, (Self) -> Unit) -> Self
+pub fn INUIAddVoiceShortcutViewController::to_string(Self) -> String
+pub fn INUIAddVoiceShortcutViewController::use_stored_accessor() -> Bool
+pub fn INUIAddVoiceShortcutViewController::version() -> Int64
+pub impl Eq for INUIAddVoiceShortcutViewController
+pub impl Hash for INUIAddVoiceShortcutViewController
+pub impl Show for INUIAddVoiceShortcutViewController
+pub impl @AppKit.IsNSResponder for INUIAddVoiceShortcutViewController
+pub impl @AppKit.IsNSViewController for INUIAddVoiceShortcutViewController
+pub impl @Foundation.IsNSObject for INUIAddVoiceShortcutViewController
+pub impl IsINUIAddVoiceShortcutViewController for INUIAddVoiceShortcutViewController
+pub impl @Objc2Runtime.MainThreadOnly for INUIAddVoiceShortcutViewController
+pub impl @Objc2Runtime.ObjCObject for INUIAddVoiceShortcutViewController
+
+pub struct INUIAddVoiceShortcutViewControllerDelegate(@Objc2Runtime.Object)
+pub fn INUIAddVoiceShortcutViewControllerDelegate::add_voice_shortcut_view_controller(Self, INUIAddVoiceShortcutViewController, did_finish_with_voice_shortcut? : @Intents.INVoiceShortcut, error? : @Foundation.NSError) -> Unit
+pub fn INUIAddVoiceShortcutViewControllerDelegate::add_voice_shortcut_view_controller_did_cancel(Self, INUIAddVoiceShortcutViewController) -> Unit
+pub fn INUIAddVoiceShortcutViewControllerDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn INUIAddVoiceShortcutViewControllerDelegate::as_inuiaddvoiceshortcutviewcontrollerdelegate(Self) -> Self
+pub fn INUIAddVoiceShortcutViewControllerDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] INUIAddVoiceShortcutViewControllerDelegate::cast(S) -> Self?
+pub fn INUIAddVoiceShortcutViewControllerDelegate::equal(Self, Self) -> Bool
+pub fn INUIAddVoiceShortcutViewControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn INUIAddVoiceShortcutViewControllerDelegate::hash(Self) -> Int32
+pub fn INUIAddVoiceShortcutViewControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn INUIAddVoiceShortcutViewControllerDelegate::not_equal(Self, Self) -> Bool
+pub fn INUIAddVoiceShortcutViewControllerDelegate::on_add_voice_shortcut_view_controller_did_cancel(@Objc2Runtime.ClassDecl, (Self, INUIAddVoiceShortcutViewController) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn INUIAddVoiceShortcutViewControllerDelegate::on_did_finish_with_voice_shortcut(@Objc2Runtime.ClassDecl, (Self, INUIAddVoiceShortcutViewController, @Intents.INVoiceShortcut?, @Foundation.NSError?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn INUIAddVoiceShortcutViewControllerDelegate::output(Self, &Logger) -> Unit
+pub fn INUIAddVoiceShortcutViewControllerDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn INUIAddVoiceShortcutViewControllerDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn INUIAddVoiceShortcutViewControllerDelegate::to_string(Self) -> String
+pub impl Eq for INUIAddVoiceShortcutViewControllerDelegate
+pub impl Hash for INUIAddVoiceShortcutViewControllerDelegate
+pub impl Show for INUIAddVoiceShortcutViewControllerDelegate
+pub impl IsINUIAddVoiceShortcutViewControllerDelegate for INUIAddVoiceShortcutViewControllerDelegate
+pub impl @Objc2Runtime.ObjCObject for INUIAddVoiceShortcutViewControllerDelegate
+
+pub struct INUIEditVoiceShortcutViewController(@Objc2Runtime.Object)
+pub fn INUIEditVoiceShortcutViewController::access_instance_variables_directly() -> Bool
+pub fn INUIEditVoiceShortcutViewController::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn INUIEditVoiceShortcutViewController::alloc() -> Self
+pub fn INUIEditVoiceShortcutViewController::alloc_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn[S : @Foundation.ToNSString] INUIEditVoiceShortcutViewController::allowed_classes_for_restorable_state_key_path(S) -> @Foundation.NSArray
+pub fn INUIEditVoiceShortcutViewController::as_inuieditvoiceshortcutviewcontroller(Self) -> Self
+pub fn INUIEditVoiceShortcutViewController::as_nsobject(Self) -> @Foundation.NSObject
+pub fn INUIEditVoiceShortcutViewController::as_nsresponder(Self) -> @AppKit.NSResponder
+pub fn INUIEditVoiceShortcutViewController::as_nsviewcontroller(Self) -> @AppKit.NSViewController
+pub fn INUIEditVoiceShortcutViewController::as_object(Self) -> @Objc2Runtime.Object
+pub fn INUIEditVoiceShortcutViewController::as_uiresponder(Self) -> @UIKit.UIResponder
+pub fn INUIEditVoiceShortcutViewController::as_uiviewcontroller(Self) -> @UIKit.UIViewController
+pub fn[S : @Foundation.ToNSString] INUIEditVoiceShortcutViewController::automatically_notifies_observers_for_key(S) -> Bool
+pub fn INUIEditVoiceShortcutViewController::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn INUIEditVoiceShortcutViewController::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] INUIEditVoiceShortcutViewController::cast(S) -> Self?
+pub fn INUIEditVoiceShortcutViewController::class() -> @Objc2Runtime.Class
+pub fn INUIEditVoiceShortcutViewController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn INUIEditVoiceShortcutViewController::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn INUIEditVoiceShortcutViewController::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn INUIEditVoiceShortcutViewController::debug_description() -> String?
+pub fn INUIEditVoiceShortcutViewController::delegate(Self) -> INUIEditVoiceShortcutViewControllerDelegate?
+pub fn INUIEditVoiceShortcutViewController::description() -> String?
+pub fn INUIEditVoiceShortcutViewController::equal(Self, Self) -> Bool
+pub fn INUIEditVoiceShortcutViewController::from_object(@Objc2Runtime.Object) -> Self
+pub fn INUIEditVoiceShortcutViewController::hash() -> UInt64
+pub fn INUIEditVoiceShortcutViewController::hash_combine(Self, Hasher) -> Unit
+pub fn INUIEditVoiceShortcutViewController::init_with_coder(Self, @Foundation.NSCoder) -> Self?
+pub fn INUIEditVoiceShortcutViewController::init_with_voice_shortcut(Self, @Intents.INVoiceShortcut) -> Self
+pub fn INUIEditVoiceShortcutViewController::initialize() -> Unit
+pub fn INUIEditVoiceShortcutViewController::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn INUIEditVoiceShortcutViewController::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn INUIEditVoiceShortcutViewController::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] INUIEditVoiceShortcutViewController::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn INUIEditVoiceShortcutViewController::load() -> Unit
+pub fn INUIEditVoiceShortcutViewController::mtm(Self) -> @Objc2Runtime.MainThreadMarker
+pub fn INUIEditVoiceShortcutViewController::new() -> Self
+pub fn INUIEditVoiceShortcutViewController::new_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn INUIEditVoiceShortcutViewController::new_with_coder(@Foundation.NSCoder) -> Self?
+pub fn INUIEditVoiceShortcutViewController::new_with_voice_shortcut(@Intents.INVoiceShortcut) -> Self
+pub fn INUIEditVoiceShortcutViewController::not_equal(Self, Self) -> Bool
+pub fn INUIEditVoiceShortcutViewController::output(Self, &Logger) -> Unit
+pub fn INUIEditVoiceShortcutViewController::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn INUIEditVoiceShortcutViewController::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn INUIEditVoiceShortcutViewController::restorable_state_key_paths() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn INUIEditVoiceShortcutViewController::set_delegate(Self, INUIEditVoiceShortcutViewControllerDelegate?) -> Unit
+pub fn[S : @Foundation.ToNSString] INUIEditVoiceShortcutViewController::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn INUIEditVoiceShortcutViewController::set_version(Int64) -> Unit
+pub fn INUIEditVoiceShortcutViewController::static_class() -> @Objc2Runtime.Class?
+pub fn INUIEditVoiceShortcutViewController::superclass() -> @Objc2Runtime.Class
+pub fn INUIEditVoiceShortcutViewController::tap(Self, (Self) -> Unit) -> Self
+pub fn INUIEditVoiceShortcutViewController::to_string(Self) -> String
+pub fn INUIEditVoiceShortcutViewController::use_stored_accessor() -> Bool
+pub fn INUIEditVoiceShortcutViewController::version() -> Int64
+pub impl Eq for INUIEditVoiceShortcutViewController
+pub impl Hash for INUIEditVoiceShortcutViewController
+pub impl Show for INUIEditVoiceShortcutViewController
+pub impl @AppKit.IsNSResponder for INUIEditVoiceShortcutViewController
+pub impl @AppKit.IsNSViewController for INUIEditVoiceShortcutViewController
+pub impl @Foundation.IsNSObject for INUIEditVoiceShortcutViewController
+pub impl IsINUIEditVoiceShortcutViewController for INUIEditVoiceShortcutViewController
+pub impl @Objc2Runtime.MainThreadOnly for INUIEditVoiceShortcutViewController
+pub impl @Objc2Runtime.ObjCObject for INUIEditVoiceShortcutViewController
+
+pub struct INUIEditVoiceShortcutViewControllerDelegate(@Objc2Runtime.Object)
+pub fn INUIEditVoiceShortcutViewControllerDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn INUIEditVoiceShortcutViewControllerDelegate::as_inuieditvoiceshortcutviewcontrollerdelegate(Self) -> Self
+pub fn INUIEditVoiceShortcutViewControllerDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] INUIEditVoiceShortcutViewControllerDelegate::cast(S) -> Self?
+pub fn INUIEditVoiceShortcutViewControllerDelegate::edit_voice_shortcut_view_controller(Self, INUIEditVoiceShortcutViewController, did_delete_voice_shortcut_with_identifier~ : @Foundation.NSUUID) -> Unit
+pub fn INUIEditVoiceShortcutViewControllerDelegate::edit_voice_shortcut_view_controller_did_cancel(Self, INUIEditVoiceShortcutViewController) -> Unit
+pub fn INUIEditVoiceShortcutViewControllerDelegate::edit_voice_shortcut_view_controller_did_update_voice_shortcut(Self, INUIEditVoiceShortcutViewController, voice_shortcut? : @Intents.INVoiceShortcut, error? : @Foundation.NSError) -> Unit
+pub fn INUIEditVoiceShortcutViewControllerDelegate::equal(Self, Self) -> Bool
+pub fn INUIEditVoiceShortcutViewControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn INUIEditVoiceShortcutViewControllerDelegate::hash(Self) -> Int32
+pub fn INUIEditVoiceShortcutViewControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn INUIEditVoiceShortcutViewControllerDelegate::not_equal(Self, Self) -> Bool
+pub fn INUIEditVoiceShortcutViewControllerDelegate::on_did_delete_voice_shortcut_with_identifier(@Objc2Runtime.ClassDecl, (Self, INUIEditVoiceShortcutViewController, @Foundation.NSUUID) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn INUIEditVoiceShortcutViewControllerDelegate::on_did_update_voice_shortcut(@Objc2Runtime.ClassDecl, (Self, INUIEditVoiceShortcutViewController, @Intents.INVoiceShortcut?, @Foundation.NSError?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn INUIEditVoiceShortcutViewControllerDelegate::on_edit_voice_shortcut_view_controller_did_cancel(@Objc2Runtime.ClassDecl, (Self, INUIEditVoiceShortcutViewController) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn INUIEditVoiceShortcutViewControllerDelegate::output(Self, &Logger) -> Unit
+pub fn INUIEditVoiceShortcutViewControllerDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn INUIEditVoiceShortcutViewControllerDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn INUIEditVoiceShortcutViewControllerDelegate::to_string(Self) -> String
+pub impl Eq for INUIEditVoiceShortcutViewControllerDelegate
+pub impl Hash for INUIEditVoiceShortcutViewControllerDelegate
+pub impl Show for INUIEditVoiceShortcutViewControllerDelegate
+pub impl IsINUIEditVoiceShortcutViewControllerDelegate for INUIEditVoiceShortcutViewControllerDelegate
+pub impl @Objc2Runtime.ObjCObject for INUIEditVoiceShortcutViewControllerDelegate
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct INUIHostedViewContext(UInt64)
+pub fn INUIHostedViewContext::compare(Self, Self) -> Int32
+pub fn INUIHostedViewContext::equal(Self, Self) -> Bool
+pub fn INUIHostedViewContext::from_raw(Int64) -> Self
+pub fn INUIHostedViewContext::hash(Self) -> Int32
+pub fn INUIHostedViewContext::hash_combine(Self, Hasher) -> Unit
+pub fn INUIHostedViewContext::maps_card() -> Self
+pub fn INUIHostedViewContext::not_equal(Self, Self) -> Bool
+pub fn INUIHostedViewContext::op_ge(Self, Self) -> Bool
+pub fn INUIHostedViewContext::op_gt(Self, Self) -> Bool
+pub fn INUIHostedViewContext::op_le(Self, Self) -> Bool
+pub fn INUIHostedViewContext::op_lt(Self, Self) -> Bool
+pub fn INUIHostedViewContext::output(Self, &Logger) -> Unit
+pub fn INUIHostedViewContext::siri_snippet() -> Self
+pub fn INUIHostedViewContext::to_raw(Self) -> Int64
+pub fn INUIHostedViewContext::to_repr(Self) -> @debug.Repr
+pub fn INUIHostedViewContext::to_string(Self) -> String
+pub impl Show for INUIHostedViewContext
+pub impl @Objc2Runtime.CEnum for INUIHostedViewContext
+
+pub struct INUIHostedViewControlling(@Objc2Runtime.Object)
+pub fn INUIHostedViewControlling::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn INUIHostedViewControlling::as_inuihostedviewcontrolling(Self) -> Self
+pub fn INUIHostedViewControlling::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] INUIHostedViewControlling::cast(S) -> Self?
+pub fn INUIHostedViewControlling::configure_view_for_parameters(Self, @Foundation.NSSetOf[@Intents.INParameter], of_interaction~ : @Intents.INInteraction, interactive_behavior~ : INUIInteractiveBehavior, context~ : INUIHostedViewContext, completion~ : (Bool, @Foundation.NSSet, @CoreFoundation.CGSize) -> Unit) -> Unit
+pub fn INUIHostedViewControlling::configure_view_for_parameters_raw(Self, @Foundation.NSSetOf[@Intents.INParameter], of_interaction~ : @Intents.INInteraction, interactive_behavior~ : INUIInteractiveBehavior, context~ : INUIHostedViewContext, completion~ : @Objc2Runtime.Block) -> Unit
+pub fn INUIHostedViewControlling::configure_with_interaction(Self, @Intents.INInteraction, context~ : INUIHostedViewContext, completion~ : (@CoreFoundation.CGSize) -> Unit) -> Unit
+pub fn INUIHostedViewControlling::configure_with_interaction_raw(Self, @Intents.INInteraction, context~ : INUIHostedViewContext, completion~ : @Objc2Runtime.Block) -> Unit
+pub fn INUIHostedViewControlling::equal(Self, Self) -> Bool
+pub fn INUIHostedViewControlling::from_object(@Objc2Runtime.Object) -> Self
+pub fn INUIHostedViewControlling::hash(Self) -> Int32
+pub fn INUIHostedViewControlling::hash_combine(Self, Hasher) -> Unit
+pub fn INUIHostedViewControlling::not_equal(Self, Self) -> Bool
+pub fn INUIHostedViewControlling::on_configure_view_for_parameters(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSSet, @Intents.INInteraction, INUIInteractiveBehavior, INUIHostedViewContext, @Objc2Runtime.Block) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn INUIHostedViewControlling::on_configure_with_interaction(@Objc2Runtime.ClassDecl, (Self, @Intents.INInteraction, INUIHostedViewContext, @Objc2Runtime.Block) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn INUIHostedViewControlling::output(Self, &Logger) -> Unit
+pub fn INUIHostedViewControlling::static_class() -> @Objc2Runtime.Class?
+pub fn INUIHostedViewControlling::tap(Self, (Self) -> Unit) -> Self
+pub fn INUIHostedViewControlling::to_string(Self) -> String
+pub impl Eq for INUIHostedViewControlling
+pub impl Hash for INUIHostedViewControlling
+pub impl Show for INUIHostedViewControlling
+pub impl IsINUIHostedViewControlling for INUIHostedViewControlling
+pub impl @Objc2Runtime.ObjCObject for INUIHostedViewControlling
+
+pub struct INUIHostedViewSiriProviding(@Objc2Runtime.Object)
+pub fn INUIHostedViewSiriProviding::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn INUIHostedViewSiriProviding::as_inuihostedviewsiriproviding(Self) -> Self
+pub fn INUIHostedViewSiriProviding::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] INUIHostedViewSiriProviding::cast(S) -> Self?
+pub fn INUIHostedViewSiriProviding::displays_map(Self) -> Bool
+pub fn INUIHostedViewSiriProviding::displays_message(Self) -> Bool
+pub fn INUIHostedViewSiriProviding::displays_payment_transaction(Self) -> Bool
+pub fn INUIHostedViewSiriProviding::equal(Self, Self) -> Bool
+pub fn INUIHostedViewSiriProviding::from_object(@Objc2Runtime.Object) -> Self
+pub fn INUIHostedViewSiriProviding::hash(Self) -> Int32
+pub fn INUIHostedViewSiriProviding::hash_combine(Self, Hasher) -> Unit
+pub fn INUIHostedViewSiriProviding::not_equal(Self, Self) -> Bool
+pub fn INUIHostedViewSiriProviding::on_displays_map(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn INUIHostedViewSiriProviding::on_displays_message(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn INUIHostedViewSiriProviding::on_displays_payment_transaction(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn INUIHostedViewSiriProviding::output(Self, &Logger) -> Unit
+pub fn INUIHostedViewSiriProviding::static_class() -> @Objc2Runtime.Class?
+pub fn INUIHostedViewSiriProviding::tap(Self, (Self) -> Unit) -> Self
+pub fn INUIHostedViewSiriProviding::to_string(Self) -> String
+pub impl Eq for INUIHostedViewSiriProviding
+pub impl Hash for INUIHostedViewSiriProviding
+pub impl Show for INUIHostedViewSiriProviding
+pub impl IsINUIHostedViewSiriProviding for INUIHostedViewSiriProviding
+pub impl @Objc2Runtime.ObjCObject for INUIHostedViewSiriProviding
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct INUIInteractiveBehavior(UInt64)
+pub fn INUIInteractiveBehavior::compare(Self, Self) -> Int32
+pub fn INUIInteractiveBehavior::equal(Self, Self) -> Bool
+pub fn INUIInteractiveBehavior::from_raw(Int64) -> Self
+pub fn INUIInteractiveBehavior::generic_action() -> Self
+pub fn INUIInteractiveBehavior::hash(Self) -> Int32
+pub fn INUIInteractiveBehavior::hash_combine(Self, Hasher) -> Unit
+pub fn INUIInteractiveBehavior::launch() -> Self
+pub fn INUIInteractiveBehavior::next_view() -> Self
+pub fn INUIInteractiveBehavior::none() -> Self
+pub fn INUIInteractiveBehavior::not_equal(Self, Self) -> Bool
+pub fn INUIInteractiveBehavior::op_ge(Self, Self) -> Bool
+pub fn INUIInteractiveBehavior::op_gt(Self, Self) -> Bool
+pub fn INUIInteractiveBehavior::op_le(Self, Self) -> Bool
+pub fn INUIInteractiveBehavior::op_lt(Self, Self) -> Bool
+pub fn INUIInteractiveBehavior::output(Self, &Logger) -> Unit
+pub fn INUIInteractiveBehavior::to_raw(Self) -> Int64
+pub fn INUIInteractiveBehavior::to_repr(Self) -> @debug.Repr
+pub fn INUIInteractiveBehavior::to_string(Self) -> String
+pub impl Show for INUIInteractiveBehavior
+pub impl @Objc2Runtime.CEnum for INUIInteractiveBehavior
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsINUIAddVoiceShortcutButton {
+  fn as_inuiaddvoiceshortcutbutton(Self) -> INUIAddVoiceShortcutButton
+}
+
+pub(open) trait IsINUIAddVoiceShortcutButtonDelegate {
+  fn as_inuiaddvoiceshortcutbuttondelegate(Self) -> INUIAddVoiceShortcutButtonDelegate
+}
+
+pub(open) trait IsINUIAddVoiceShortcutViewController {
+  fn as_inuiaddvoiceshortcutviewcontroller(Self) -> INUIAddVoiceShortcutViewController
+}
+
+pub(open) trait IsINUIAddVoiceShortcutViewControllerDelegate {
+  fn as_inuiaddvoiceshortcutviewcontrollerdelegate(Self) -> INUIAddVoiceShortcutViewControllerDelegate
+}
+
+pub(open) trait IsINUIEditVoiceShortcutViewController {
+  fn as_inuieditvoiceshortcutviewcontroller(Self) -> INUIEditVoiceShortcutViewController
+}
+
+pub(open) trait IsINUIEditVoiceShortcutViewControllerDelegate {
+  fn as_inuieditvoiceshortcutviewcontrollerdelegate(Self) -> INUIEditVoiceShortcutViewControllerDelegate
+}
+
+pub(open) trait IsINUIHostedViewControlling {
+  fn as_inuihostedviewcontrolling(Self) -> INUIHostedViewControlling
+}
+
+pub(open) trait IsINUIHostedViewSiriProviding {
+  fn as_inuihostedviewsiriproviding(Self) -> INUIHostedViewSiriProviding
+}

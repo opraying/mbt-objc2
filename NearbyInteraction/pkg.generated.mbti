@@ -1,0 +1,1047 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/NearbyInteraction"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/objc2/ARKit",
+  "opraying/objc2/Dispatch",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Objc2Runtime",
+}
+
+// Values
+pub const NIAlgorithmConvergenceStatusConverged : Int64 = 2
+
+pub const NIAlgorithmConvergenceStatusNotConverged : Int64 = 1
+
+pub const NIAlgorithmConvergenceStatusUnknown : Int64 = 0
+
+pub const NIDLTDOACoordinatesTypeGeodetic : Int64 = 0
+
+pub const NIDLTDOACoordinatesTypeRelative : Int64 = 1
+
+pub const NIDLTDOADiscoveryMethodBluetoothLowEnergy : Int64 = 1
+
+pub const NIDLTDOADiscoveryMethodWiFi : Int64 = 0
+
+pub const NIDLTDOAMeasurementTypeFinal : Int64 = 2
+
+pub const NIDLTDOAMeasurementTypePoll : Int64 = 0
+
+pub const NIDLTDOAMeasurementTypeResponse : Int64 = 1
+
+pub const NIErrorCodeAccessoryPeerDeviceUnavailable : Int64 = -5882
+
+pub const NIErrorCodeActiveExtendedDistanceSessionsLimitExceeded : Int64 = -5880
+
+pub const NIErrorCodeActiveSessionsLimitExceeded : Int64 = -5885
+
+pub const NIErrorCodeIncompatiblePeerDevice : Int64 = -5881
+
+pub const NIErrorCodeInvalidARConfiguration : Int64 = -5883
+
+pub const NIErrorCodeInvalidConfiguration : Int64 = -5888
+
+pub const NIErrorCodeResourceUsageTimeout : Int64 = -5886
+
+pub const NIErrorCodeSessionFailed : Int64 = -5887
+
+pub const NIErrorCodeUnsupportedPlatform : Int64 = -5889
+
+pub const NIErrorCodeUserDidNotAllow : Int64 = -5884
+
+pub const NIMotionActivityStateMoving : Int64 = 2
+
+pub const NIMotionActivityStateStationary : Int64 = 1
+
+pub const NIMotionActivityStateUnknown : Int64 = 0
+
+pub const NINearbyObjectRemovalReasonPeerEnded : Int64 = 1
+
+pub const NINearbyObjectRemovalReasonTimeout : Int64 = 0
+
+pub const NINearbyObjectVerticalDirectionEstimateAbove : Int64 = 2
+
+pub const NINearbyObjectVerticalDirectionEstimateAboveOrBelow : Int64 = 4
+
+pub const NINearbyObjectVerticalDirectionEstimateBelow : Int64 = 3
+
+pub const NINearbyObjectVerticalDirectionEstimateSame : Int64 = 1
+
+pub const NINearbyObjectVerticalDirectionEstimateUnknown : Int64 = 0
+
+pub fn[S : @Foundation.ToNSString] ni_algorithm_convergence_status_reason_description(S) -> String
+
+pub fn ni_algorithm_convergence_status_reason_insufficient_horizontal_sweep() -> String?
+
+pub fn ni_algorithm_convergence_status_reason_insufficient_lighting() -> String?
+
+pub fn ni_algorithm_convergence_status_reason_insufficient_movement() -> String?
+
+pub fn ni_algorithm_convergence_status_reason_insufficient_vertical_sweep() -> String?
+
+pub fn ni_error_domain() -> String?
+
+pub fn ni_nearby_object_angle_not_available() -> Double
+
+pub fn ni_nearby_object_distance_not_available() -> Double
+
+// Errors
+
+// Types and methods
+pub struct NIAlgorithmConvergence(@Objc2Runtime.Object)
+pub fn NIAlgorithmConvergence::access_instance_variables_directly() -> Bool
+pub fn NIAlgorithmConvergence::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NIAlgorithmConvergence::alloc() -> Self
+pub fn NIAlgorithmConvergence::as_nialgorithmconvergence(Self) -> Self
+pub fn NIAlgorithmConvergence::as_nsobject(Self) -> @Foundation.NSObject
+pub fn NIAlgorithmConvergence::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn NIAlgorithmConvergence::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] NIAlgorithmConvergence::automatically_notifies_observers_for_key(S) -> Bool
+pub fn NIAlgorithmConvergence::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn NIAlgorithmConvergence::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] NIAlgorithmConvergence::cast(S) -> Self?
+pub fn NIAlgorithmConvergence::class() -> @Objc2Runtime.Class
+pub fn NIAlgorithmConvergence::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn NIAlgorithmConvergence::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn NIAlgorithmConvergence::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn NIAlgorithmConvergence::debug_description() -> String?
+pub fn NIAlgorithmConvergence::description() -> String?
+pub fn NIAlgorithmConvergence::equal(Self, Self) -> Bool
+pub fn NIAlgorithmConvergence::from_object(@Objc2Runtime.Object) -> Self
+pub fn NIAlgorithmConvergence::hash() -> UInt64
+pub fn NIAlgorithmConvergence::hash_combine(Self, Hasher) -> Unit
+pub fn NIAlgorithmConvergence::initialize() -> Unit
+pub fn NIAlgorithmConvergence::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn NIAlgorithmConvergence::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn NIAlgorithmConvergence::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] NIAlgorithmConvergence::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn NIAlgorithmConvergence::load() -> Unit
+pub fn NIAlgorithmConvergence::not_equal(Self, Self) -> Bool
+pub fn NIAlgorithmConvergence::output(Self, &Logger) -> Unit
+pub fn NIAlgorithmConvergence::reasons(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn NIAlgorithmConvergence::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn NIAlgorithmConvergence::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] NIAlgorithmConvergence::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn NIAlgorithmConvergence::set_version(Int64) -> Unit
+pub fn NIAlgorithmConvergence::static_class() -> @Objc2Runtime.Class?
+pub fn NIAlgorithmConvergence::status(Self) -> NIAlgorithmConvergenceStatus
+pub fn NIAlgorithmConvergence::superclass() -> @Objc2Runtime.Class
+pub fn NIAlgorithmConvergence::supports_secure_coding() -> Bool
+pub fn NIAlgorithmConvergence::tap(Self, (Self) -> Unit) -> Self
+pub fn NIAlgorithmConvergence::to_string(Self) -> String
+pub fn NIAlgorithmConvergence::use_stored_accessor() -> Bool
+pub fn NIAlgorithmConvergence::version() -> Int64
+pub impl Eq for NIAlgorithmConvergence
+pub impl Hash for NIAlgorithmConvergence
+pub impl Show for NIAlgorithmConvergence
+pub impl @Foundation.IsNSObject for NIAlgorithmConvergence
+pub impl IsNIAlgorithmConvergence for NIAlgorithmConvergence
+pub impl @Objc2Runtime.ObjCObject for NIAlgorithmConvergence
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct NIAlgorithmConvergenceStatus(Int64)
+pub fn NIAlgorithmConvergenceStatus::compare(Self, Self) -> Int32
+pub fn NIAlgorithmConvergenceStatus::converged() -> Self
+pub fn NIAlgorithmConvergenceStatus::equal(Self, Self) -> Bool
+pub fn NIAlgorithmConvergenceStatus::from_raw(Int64) -> Self
+pub fn NIAlgorithmConvergenceStatus::hash(Self) -> Int32
+pub fn NIAlgorithmConvergenceStatus::hash_combine(Self, Hasher) -> Unit
+pub fn NIAlgorithmConvergenceStatus::not_converged() -> Self
+pub fn NIAlgorithmConvergenceStatus::not_equal(Self, Self) -> Bool
+pub fn NIAlgorithmConvergenceStatus::op_ge(Self, Self) -> Bool
+pub fn NIAlgorithmConvergenceStatus::op_gt(Self, Self) -> Bool
+pub fn NIAlgorithmConvergenceStatus::op_le(Self, Self) -> Bool
+pub fn NIAlgorithmConvergenceStatus::op_lt(Self, Self) -> Bool
+pub fn NIAlgorithmConvergenceStatus::output(Self, &Logger) -> Unit
+pub fn NIAlgorithmConvergenceStatus::to_raw(Self) -> Int64
+pub fn NIAlgorithmConvergenceStatus::to_repr(Self) -> @debug.Repr
+pub fn NIAlgorithmConvergenceStatus::to_string(Self) -> String
+pub fn NIAlgorithmConvergenceStatus::unknown() -> Self
+pub impl Show for NIAlgorithmConvergenceStatus
+pub impl @Objc2Runtime.CEnum for NIAlgorithmConvergenceStatus
+
+pub struct NIConfiguration(@Objc2Runtime.Object)
+pub fn NIConfiguration::access_instance_variables_directly() -> Bool
+pub fn NIConfiguration::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NIConfiguration::alloc() -> Self
+pub fn NIConfiguration::as_niconfiguration(Self) -> Self
+pub fn NIConfiguration::as_nsobject(Self) -> @Foundation.NSObject
+pub fn NIConfiguration::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn NIConfiguration::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] NIConfiguration::automatically_notifies_observers_for_key(S) -> Bool
+pub fn NIConfiguration::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn NIConfiguration::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] NIConfiguration::cast(S) -> Self?
+pub fn NIConfiguration::class() -> @Objc2Runtime.Class
+pub fn NIConfiguration::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn NIConfiguration::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn NIConfiguration::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn NIConfiguration::debug_description() -> String?
+pub fn NIConfiguration::description() -> String?
+pub fn NIConfiguration::equal(Self, Self) -> Bool
+pub fn NIConfiguration::from_object(@Objc2Runtime.Object) -> Self
+pub fn NIConfiguration::hash() -> UInt64
+pub fn NIConfiguration::hash_combine(Self, Hasher) -> Unit
+pub fn NIConfiguration::initialize() -> Unit
+pub fn NIConfiguration::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn NIConfiguration::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn NIConfiguration::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] NIConfiguration::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn NIConfiguration::load() -> Unit
+pub fn NIConfiguration::not_equal(Self, Self) -> Bool
+pub fn NIConfiguration::output(Self, &Logger) -> Unit
+pub fn NIConfiguration::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn NIConfiguration::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] NIConfiguration::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn NIConfiguration::set_version(Int64) -> Unit
+pub fn NIConfiguration::static_class() -> @Objc2Runtime.Class?
+pub fn NIConfiguration::superclass() -> @Objc2Runtime.Class
+pub fn NIConfiguration::supports_secure_coding() -> Bool
+pub fn NIConfiguration::tap(Self, (Self) -> Unit) -> Self
+pub fn NIConfiguration::to_string(Self) -> String
+pub fn NIConfiguration::use_stored_accessor() -> Bool
+pub fn NIConfiguration::version() -> Int64
+pub impl Eq for NIConfiguration
+pub impl Hash for NIConfiguration
+pub impl Show for NIConfiguration
+pub impl @Foundation.IsNSObject for NIConfiguration
+pub impl IsNIConfiguration for NIConfiguration
+pub impl @Objc2Runtime.ObjCObject for NIConfiguration
+
+pub struct NIDLTDOAConfiguration(@Objc2Runtime.Object)
+pub fn NIDLTDOAConfiguration::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAConfiguration::access_instance_variables_directly_available() -> Bool
+pub fn NIDLTDOAConfiguration::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NIDLTDOAConfiguration::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAConfiguration::alloc_available() -> Bool
+pub fn NIDLTDOAConfiguration::as_niconfiguration(Self) -> NIConfiguration
+pub fn NIDLTDOAConfiguration::as_nidltdoaconfiguration(Self) -> Self
+pub fn NIDLTDOAConfiguration::as_nsobject(Self) -> @Foundation.NSObject
+pub fn NIDLTDOAConfiguration::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn NIDLTDOAConfiguration::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] NIDLTDOAConfiguration::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAConfiguration::automatically_notifies_observers_for_key_available() -> Bool
+pub fn NIDLTDOAConfiguration::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAConfiguration::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn NIDLTDOAConfiguration::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAConfiguration::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] NIDLTDOAConfiguration::cast(S) -> Self?
+pub fn NIDLTDOAConfiguration::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAConfiguration::class_available() -> Bool
+pub fn NIDLTDOAConfiguration::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAConfiguration::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn NIDLTDOAConfiguration::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAConfiguration::class_for_keyed_unarchiver_available() -> Bool
+pub fn NIDLTDOAConfiguration::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAConfiguration::conforms_to_protocol_available() -> Bool
+pub fn NIDLTDOAConfiguration::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAConfiguration::debug_description_available() -> Bool
+pub fn NIDLTDOAConfiguration::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAConfiguration::description_available() -> Bool
+pub fn NIDLTDOAConfiguration::discovery_method(Self) -> NIDLTDOADiscoveryMethod raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAConfiguration::discovery_method_available() -> Bool
+pub fn NIDLTDOAConfiguration::equal(Self, Self) -> Bool
+pub fn NIDLTDOAConfiguration::from_object(@Objc2Runtime.Object) -> Self
+pub fn NIDLTDOAConfiguration::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAConfiguration::hash_available() -> Bool
+pub fn NIDLTDOAConfiguration::hash_combine(Self, Hasher) -> Unit
+pub fn NIDLTDOAConfiguration::init_with_network_identifier(Self, Int64) -> Self raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAConfiguration::init_with_network_identifier_available() -> Bool
+pub fn NIDLTDOAConfiguration::init_with_network_identifier_discovery_method(Self, Int64, NIDLTDOADiscoveryMethod) -> Self raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAConfiguration::init_with_network_identifier_discovery_method_available() -> Bool
+pub fn NIDLTDOAConfiguration::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAConfiguration::initialize_available() -> Bool
+pub fn NIDLTDOAConfiguration::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAConfiguration::instance_method_signature_for_selector_available() -> Bool
+pub fn NIDLTDOAConfiguration::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAConfiguration::instances_respond_to_selector_available() -> Bool
+pub fn NIDLTDOAConfiguration::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAConfiguration::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] NIDLTDOAConfiguration::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAConfiguration::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn NIDLTDOAConfiguration::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAConfiguration::load_available() -> Bool
+pub fn NIDLTDOAConfiguration::network_identifier(Self) -> Int64 raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAConfiguration::network_identifier_available() -> Bool
+pub fn NIDLTDOAConfiguration::not_equal(Self, Self) -> Bool
+pub fn NIDLTDOAConfiguration::output(Self, &Logger) -> Unit
+pub fn NIDLTDOAConfiguration::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAConfiguration::resolve_class_method_available() -> Bool
+pub fn NIDLTDOAConfiguration::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAConfiguration::resolve_instance_method_available() -> Bool
+pub fn NIDLTDOAConfiguration::set_discovery_method(Self, NIDLTDOADiscoveryMethod) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAConfiguration::set_discovery_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] NIDLTDOAConfiguration::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAConfiguration::set_keys_available() -> Bool
+pub fn NIDLTDOAConfiguration::set_network_identifier(Self, Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAConfiguration::set_network_identifier_available() -> Bool
+pub fn NIDLTDOAConfiguration::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAConfiguration::set_version_available() -> Bool
+pub fn NIDLTDOAConfiguration::static_class() -> @Objc2Runtime.Class?
+pub fn NIDLTDOAConfiguration::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAConfiguration::superclass_available() -> Bool
+pub fn NIDLTDOAConfiguration::supports_secure_coding() -> Bool raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAConfiguration::supports_secure_coding_available() -> Bool
+pub fn NIDLTDOAConfiguration::tap(Self, (Self) -> Unit) -> Self
+pub fn NIDLTDOAConfiguration::to_string(Self) -> String
+pub fn NIDLTDOAConfiguration::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAConfiguration::use_stored_accessor_available() -> Bool
+pub fn NIDLTDOAConfiguration::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAConfiguration::version_available() -> Bool
+pub impl Eq for NIDLTDOAConfiguration
+pub impl Hash for NIDLTDOAConfiguration
+pub impl Show for NIDLTDOAConfiguration
+pub impl @Foundation.IsNSObject for NIDLTDOAConfiguration
+pub impl IsNIConfiguration for NIDLTDOAConfiguration
+pub impl IsNIDLTDOAConfiguration for NIDLTDOAConfiguration
+pub impl @Objc2Runtime.ObjCObject for NIDLTDOAConfiguration
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct NIDLTDOACoordinatesType(Int64)
+pub fn NIDLTDOACoordinatesType::compare(Self, Self) -> Int32
+pub fn NIDLTDOACoordinatesType::equal(Self, Self) -> Bool
+pub fn NIDLTDOACoordinatesType::from_raw(Int64) -> Self
+pub fn NIDLTDOACoordinatesType::geodetic() -> Self
+pub fn NIDLTDOACoordinatesType::hash(Self) -> Int32
+pub fn NIDLTDOACoordinatesType::hash_combine(Self, Hasher) -> Unit
+pub fn NIDLTDOACoordinatesType::not_equal(Self, Self) -> Bool
+pub fn NIDLTDOACoordinatesType::op_ge(Self, Self) -> Bool
+pub fn NIDLTDOACoordinatesType::op_gt(Self, Self) -> Bool
+pub fn NIDLTDOACoordinatesType::op_le(Self, Self) -> Bool
+pub fn NIDLTDOACoordinatesType::op_lt(Self, Self) -> Bool
+pub fn NIDLTDOACoordinatesType::output(Self, &Logger) -> Unit
+pub fn NIDLTDOACoordinatesType::relative() -> Self
+pub fn NIDLTDOACoordinatesType::to_raw(Self) -> Int64
+pub fn NIDLTDOACoordinatesType::to_repr(Self) -> @debug.Repr
+pub fn NIDLTDOACoordinatesType::to_string(Self) -> String
+pub impl Show for NIDLTDOACoordinatesType
+pub impl @Objc2Runtime.CEnum for NIDLTDOACoordinatesType
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct NIDLTDOADiscoveryMethod(Int64)
+pub fn NIDLTDOADiscoveryMethod::bluetooth_low_energy() -> Self
+pub fn NIDLTDOADiscoveryMethod::compare(Self, Self) -> Int32
+pub fn NIDLTDOADiscoveryMethod::equal(Self, Self) -> Bool
+pub fn NIDLTDOADiscoveryMethod::from_raw(Int64) -> Self
+pub fn NIDLTDOADiscoveryMethod::hash(Self) -> Int32
+pub fn NIDLTDOADiscoveryMethod::hash_combine(Self, Hasher) -> Unit
+pub fn NIDLTDOADiscoveryMethod::not_equal(Self, Self) -> Bool
+pub fn NIDLTDOADiscoveryMethod::op_ge(Self, Self) -> Bool
+pub fn NIDLTDOADiscoveryMethod::op_gt(Self, Self) -> Bool
+pub fn NIDLTDOADiscoveryMethod::op_le(Self, Self) -> Bool
+pub fn NIDLTDOADiscoveryMethod::op_lt(Self, Self) -> Bool
+pub fn NIDLTDOADiscoveryMethod::output(Self, &Logger) -> Unit
+pub fn NIDLTDOADiscoveryMethod::to_raw(Self) -> Int64
+pub fn NIDLTDOADiscoveryMethod::to_repr(Self) -> @debug.Repr
+pub fn NIDLTDOADiscoveryMethod::to_string(Self) -> String
+pub fn NIDLTDOADiscoveryMethod::wi_fi() -> Self
+pub impl Show for NIDLTDOADiscoveryMethod
+pub impl @Objc2Runtime.CEnum for NIDLTDOADiscoveryMethod
+
+pub struct NIDLTDOAMeasurement(@Objc2Runtime.Object)
+pub fn NIDLTDOAMeasurement::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAMeasurement::access_instance_variables_directly_available() -> Bool
+pub fn NIDLTDOAMeasurement::address(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAMeasurement::address_available() -> Bool
+pub fn NIDLTDOAMeasurement::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NIDLTDOAMeasurement::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAMeasurement::alloc_available() -> Bool
+pub fn NIDLTDOAMeasurement::as_nidltdoameasurement(Self) -> Self
+pub fn NIDLTDOAMeasurement::as_nsobject(Self) -> @Foundation.NSObject
+pub fn NIDLTDOAMeasurement::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn NIDLTDOAMeasurement::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] NIDLTDOAMeasurement::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAMeasurement::automatically_notifies_observers_for_key_available() -> Bool
+pub fn NIDLTDOAMeasurement::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAMeasurement::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn NIDLTDOAMeasurement::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAMeasurement::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn NIDLTDOAMeasurement::carrier_frequency_offset(Self) -> Double raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAMeasurement::carrier_frequency_offset_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] NIDLTDOAMeasurement::cast(S) -> Self?
+pub fn NIDLTDOAMeasurement::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAMeasurement::class_available() -> Bool
+pub fn NIDLTDOAMeasurement::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAMeasurement::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn NIDLTDOAMeasurement::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAMeasurement::class_for_keyed_unarchiver_available() -> Bool
+pub fn NIDLTDOAMeasurement::cluster_initiator_address(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAMeasurement::cluster_initiator_address_available() -> Bool
+pub fn NIDLTDOAMeasurement::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAMeasurement::conforms_to_protocol_available() -> Bool
+pub fn NIDLTDOAMeasurement::coordinates(Self) -> (Double, Double, Double) raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAMeasurement::coordinates_available() -> Bool
+pub fn NIDLTDOAMeasurement::coordinates_type(Self) -> NIDLTDOACoordinatesType raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAMeasurement::coordinates_type_available() -> Bool
+pub fn NIDLTDOAMeasurement::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAMeasurement::debug_description_available() -> Bool
+pub fn NIDLTDOAMeasurement::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAMeasurement::description_available() -> Bool
+pub fn NIDLTDOAMeasurement::equal(Self, Self) -> Bool
+pub fn NIDLTDOAMeasurement::floor_elevation(Self) -> NIDLTDOAMeasurementFloorElevation? raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAMeasurement::floor_elevation_available() -> Bool
+pub fn NIDLTDOAMeasurement::from_object(@Objc2Runtime.Object) -> Self
+pub fn NIDLTDOAMeasurement::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAMeasurement::hash_available() -> Bool
+pub fn NIDLTDOAMeasurement::hash_combine(Self, Hasher) -> Unit
+pub fn NIDLTDOAMeasurement::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAMeasurement::initialize_available() -> Bool
+pub fn NIDLTDOAMeasurement::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAMeasurement::instance_method_signature_for_selector_available() -> Bool
+pub fn NIDLTDOAMeasurement::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAMeasurement::instances_respond_to_selector_available() -> Bool
+pub fn NIDLTDOAMeasurement::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAMeasurement::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] NIDLTDOAMeasurement::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAMeasurement::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn NIDLTDOAMeasurement::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAMeasurement::load_available() -> Bool
+pub fn NIDLTDOAMeasurement::measurement_type(Self) -> NIDLTDOAMeasurementType raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAMeasurement::measurement_type_available() -> Bool
+pub fn NIDLTDOAMeasurement::not_equal(Self, Self) -> Bool
+pub fn NIDLTDOAMeasurement::output(Self, &Logger) -> Unit
+pub fn NIDLTDOAMeasurement::raw_receive_time(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAMeasurement::raw_receive_time_available() -> Bool
+pub fn NIDLTDOAMeasurement::raw_transmit_time(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAMeasurement::raw_transmit_time_available() -> Bool
+pub fn NIDLTDOAMeasurement::receive_time(Self) -> Double raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAMeasurement::receive_time_available() -> Bool
+pub fn NIDLTDOAMeasurement::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAMeasurement::resolve_class_method_available() -> Bool
+pub fn NIDLTDOAMeasurement::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAMeasurement::resolve_instance_method_available() -> Bool
+pub fn NIDLTDOAMeasurement::responder_clock_frequency_offset(Self) -> @Foundation.NSNumber? raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAMeasurement::responder_clock_frequency_offset_available() -> Bool
+pub fn[S : @Foundation.ToNSString] NIDLTDOAMeasurement::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAMeasurement::set_keys_available() -> Bool
+pub fn NIDLTDOAMeasurement::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAMeasurement::set_version_available() -> Bool
+pub fn NIDLTDOAMeasurement::signal_strength(Self) -> Double raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAMeasurement::signal_strength_available() -> Bool
+pub fn NIDLTDOAMeasurement::static_class() -> @Objc2Runtime.Class?
+pub fn NIDLTDOAMeasurement::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAMeasurement::superclass_available() -> Bool
+pub fn NIDLTDOAMeasurement::supports_secure_coding() -> Bool raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAMeasurement::supports_secure_coding_available() -> Bool
+pub fn NIDLTDOAMeasurement::tap(Self, (Self) -> Unit) -> Self
+pub fn NIDLTDOAMeasurement::to_string(Self) -> String
+pub fn NIDLTDOAMeasurement::transmit_time(Self) -> Double raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAMeasurement::transmit_time_available() -> Bool
+pub fn NIDLTDOAMeasurement::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAMeasurement::use_stored_accessor_available() -> Bool
+pub fn NIDLTDOAMeasurement::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAMeasurement::version_available() -> Bool
+pub impl Eq for NIDLTDOAMeasurement
+pub impl Hash for NIDLTDOAMeasurement
+pub impl Show for NIDLTDOAMeasurement
+pub impl @Foundation.IsNSObject for NIDLTDOAMeasurement
+pub impl IsNIDLTDOAMeasurement for NIDLTDOAMeasurement
+pub impl @Objc2Runtime.ObjCObject for NIDLTDOAMeasurement
+
+pub struct NIDLTDOAMeasurementFloorElevation(@Objc2Runtime.Object)
+pub fn NIDLTDOAMeasurementFloorElevation::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAMeasurementFloorElevation::access_instance_variables_directly_available() -> Bool
+pub fn NIDLTDOAMeasurementFloorElevation::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NIDLTDOAMeasurementFloorElevation::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAMeasurementFloorElevation::alloc_available() -> Bool
+pub fn NIDLTDOAMeasurementFloorElevation::as_nidltdoameasurementfloorelevation(Self) -> Self
+pub fn NIDLTDOAMeasurementFloorElevation::as_nsobject(Self) -> @Foundation.NSObject
+pub fn NIDLTDOAMeasurementFloorElevation::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] NIDLTDOAMeasurementFloorElevation::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAMeasurementFloorElevation::automatically_notifies_observers_for_key_available() -> Bool
+pub fn NIDLTDOAMeasurementFloorElevation::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAMeasurementFloorElevation::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn NIDLTDOAMeasurementFloorElevation::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAMeasurementFloorElevation::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] NIDLTDOAMeasurementFloorElevation::cast(S) -> Self?
+pub fn NIDLTDOAMeasurementFloorElevation::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAMeasurementFloorElevation::class_available() -> Bool
+pub fn NIDLTDOAMeasurementFloorElevation::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAMeasurementFloorElevation::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn NIDLTDOAMeasurementFloorElevation::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAMeasurementFloorElevation::class_for_keyed_unarchiver_available() -> Bool
+pub fn NIDLTDOAMeasurementFloorElevation::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAMeasurementFloorElevation::conforms_to_protocol_available() -> Bool
+pub fn NIDLTDOAMeasurementFloorElevation::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAMeasurementFloorElevation::debug_description_available() -> Bool
+pub fn NIDLTDOAMeasurementFloorElevation::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAMeasurementFloorElevation::description_available() -> Bool
+pub fn NIDLTDOAMeasurementFloorElevation::equal(Self, Self) -> Bool
+pub fn NIDLTDOAMeasurementFloorElevation::floor_number(Self) -> Int64 raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAMeasurementFloorElevation::floor_number_available() -> Bool
+pub fn NIDLTDOAMeasurementFloorElevation::from_object(@Objc2Runtime.Object) -> Self
+pub fn NIDLTDOAMeasurementFloorElevation::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAMeasurementFloorElevation::hash_available() -> Bool
+pub fn NIDLTDOAMeasurementFloorElevation::hash_combine(Self, Hasher) -> Unit
+pub fn NIDLTDOAMeasurementFloorElevation::height(Self) -> Double raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAMeasurementFloorElevation::height_available() -> Bool
+pub fn NIDLTDOAMeasurementFloorElevation::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAMeasurementFloorElevation::initialize_available() -> Bool
+pub fn NIDLTDOAMeasurementFloorElevation::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAMeasurementFloorElevation::instance_method_signature_for_selector_available() -> Bool
+pub fn NIDLTDOAMeasurementFloorElevation::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAMeasurementFloorElevation::instances_respond_to_selector_available() -> Bool
+pub fn NIDLTDOAMeasurementFloorElevation::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAMeasurementFloorElevation::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] NIDLTDOAMeasurementFloorElevation::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAMeasurementFloorElevation::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn NIDLTDOAMeasurementFloorElevation::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAMeasurementFloorElevation::load_available() -> Bool
+pub fn NIDLTDOAMeasurementFloorElevation::not_equal(Self, Self) -> Bool
+pub fn NIDLTDOAMeasurementFloorElevation::output(Self, &Logger) -> Unit
+pub fn NIDLTDOAMeasurementFloorElevation::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAMeasurementFloorElevation::resolve_class_method_available() -> Bool
+pub fn NIDLTDOAMeasurementFloorElevation::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAMeasurementFloorElevation::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] NIDLTDOAMeasurementFloorElevation::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAMeasurementFloorElevation::set_keys_available() -> Bool
+pub fn NIDLTDOAMeasurementFloorElevation::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAMeasurementFloorElevation::set_version_available() -> Bool
+pub fn NIDLTDOAMeasurementFloorElevation::static_class() -> @Objc2Runtime.Class?
+pub fn NIDLTDOAMeasurementFloorElevation::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAMeasurementFloorElevation::superclass_available() -> Bool
+pub fn NIDLTDOAMeasurementFloorElevation::tap(Self, (Self) -> Unit) -> Self
+pub fn NIDLTDOAMeasurementFloorElevation::to_string(Self) -> String
+pub fn NIDLTDOAMeasurementFloorElevation::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAMeasurementFloorElevation::use_stored_accessor_available() -> Bool
+pub fn NIDLTDOAMeasurementFloorElevation::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn NIDLTDOAMeasurementFloorElevation::version_available() -> Bool
+pub impl Eq for NIDLTDOAMeasurementFloorElevation
+pub impl Hash for NIDLTDOAMeasurementFloorElevation
+pub impl Show for NIDLTDOAMeasurementFloorElevation
+pub impl @Foundation.IsNSObject for NIDLTDOAMeasurementFloorElevation
+pub impl IsNIDLTDOAMeasurementFloorElevation for NIDLTDOAMeasurementFloorElevation
+pub impl @Objc2Runtime.ObjCObject for NIDLTDOAMeasurementFloorElevation
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct NIDLTDOAMeasurementType(Int64)
+pub fn NIDLTDOAMeasurementType::compare(Self, Self) -> Int32
+pub fn NIDLTDOAMeasurementType::equal(Self, Self) -> Bool
+pub fn NIDLTDOAMeasurementType::final_() -> Self
+pub fn NIDLTDOAMeasurementType::from_raw(Int64) -> Self
+pub fn NIDLTDOAMeasurementType::hash(Self) -> Int32
+pub fn NIDLTDOAMeasurementType::hash_combine(Self, Hasher) -> Unit
+pub fn NIDLTDOAMeasurementType::not_equal(Self, Self) -> Bool
+pub fn NIDLTDOAMeasurementType::op_ge(Self, Self) -> Bool
+pub fn NIDLTDOAMeasurementType::op_gt(Self, Self) -> Bool
+pub fn NIDLTDOAMeasurementType::op_le(Self, Self) -> Bool
+pub fn NIDLTDOAMeasurementType::op_lt(Self, Self) -> Bool
+pub fn NIDLTDOAMeasurementType::output(Self, &Logger) -> Unit
+pub fn NIDLTDOAMeasurementType::poll() -> Self
+pub fn NIDLTDOAMeasurementType::response() -> Self
+pub fn NIDLTDOAMeasurementType::to_raw(Self) -> Int64
+pub fn NIDLTDOAMeasurementType::to_repr(Self) -> @debug.Repr
+pub fn NIDLTDOAMeasurementType::to_string(Self) -> String
+pub impl Show for NIDLTDOAMeasurementType
+pub impl @Objc2Runtime.CEnum for NIDLTDOAMeasurementType
+
+pub struct NIDeviceCapability(@Objc2Runtime.Object)
+pub fn NIDeviceCapability::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NIDeviceCapability::as_nidevicecapability(Self) -> Self
+pub fn NIDeviceCapability::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] NIDeviceCapability::cast(S) -> Self?
+pub fn NIDeviceCapability::equal(Self, Self) -> Bool
+pub fn NIDeviceCapability::from_object(@Objc2Runtime.Object) -> Self
+pub fn NIDeviceCapability::hash(Self) -> Int32
+pub fn NIDeviceCapability::hash_combine(Self, Hasher) -> Unit
+pub fn NIDeviceCapability::not_equal(Self, Self) -> Bool
+pub fn NIDeviceCapability::on_supports_bluetooth_channel_sounding(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn NIDeviceCapability::on_supports_camera_assistance(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn NIDeviceCapability::on_supports_direction_measurement(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn NIDeviceCapability::on_supports_dltdoa_measurement(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn NIDeviceCapability::on_supports_extended_distance_measurement(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn NIDeviceCapability::on_supports_precise_distance_measurement(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn NIDeviceCapability::output(Self, &Logger) -> Unit
+pub fn NIDeviceCapability::static_class() -> @Objc2Runtime.Class?
+pub fn NIDeviceCapability::supports_bluetooth_channel_sounding(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn NIDeviceCapability::supports_bluetooth_channel_sounding_available() -> Bool
+pub fn NIDeviceCapability::supports_camera_assistance(Self) -> Bool
+pub fn NIDeviceCapability::supports_direction_measurement(Self) -> Bool
+pub fn NIDeviceCapability::supports_dltdoa_measurement(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn NIDeviceCapability::supports_dltdoa_measurement_available() -> Bool
+pub fn NIDeviceCapability::supports_extended_distance_measurement(Self) -> Bool
+pub fn NIDeviceCapability::supports_precise_distance_measurement(Self) -> Bool
+pub fn NIDeviceCapability::tap(Self, (Self) -> Unit) -> Self
+pub fn NIDeviceCapability::to_string(Self) -> String
+pub impl Eq for NIDeviceCapability
+pub impl Hash for NIDeviceCapability
+pub impl Show for NIDeviceCapability
+pub impl IsNIDeviceCapability for NIDeviceCapability
+pub impl @Objc2Runtime.ObjCObject for NIDeviceCapability
+
+pub struct NIDiscoveryToken(@Objc2Runtime.Object)
+pub fn NIDiscoveryToken::access_instance_variables_directly() -> Bool
+pub fn NIDiscoveryToken::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NIDiscoveryToken::alloc() -> Self
+pub fn NIDiscoveryToken::as_nidiscoverytoken(Self) -> Self
+pub fn NIDiscoveryToken::as_nsobject(Self) -> @Foundation.NSObject
+pub fn NIDiscoveryToken::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn NIDiscoveryToken::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] NIDiscoveryToken::automatically_notifies_observers_for_key(S) -> Bool
+pub fn NIDiscoveryToken::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn NIDiscoveryToken::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] NIDiscoveryToken::cast(S) -> Self?
+pub fn NIDiscoveryToken::class() -> @Objc2Runtime.Class
+pub fn NIDiscoveryToken::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn NIDiscoveryToken::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn NIDiscoveryToken::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn NIDiscoveryToken::debug_description() -> String?
+pub fn NIDiscoveryToken::description() -> String?
+pub fn NIDiscoveryToken::device_capabilities(Self) -> NIDeviceCapability
+pub fn NIDiscoveryToken::equal(Self, Self) -> Bool
+pub fn NIDiscoveryToken::from_object(@Objc2Runtime.Object) -> Self
+pub fn NIDiscoveryToken::hash() -> UInt64
+pub fn NIDiscoveryToken::hash_combine(Self, Hasher) -> Unit
+pub fn NIDiscoveryToken::initialize() -> Unit
+pub fn NIDiscoveryToken::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn NIDiscoveryToken::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn NIDiscoveryToken::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] NIDiscoveryToken::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn NIDiscoveryToken::load() -> Unit
+pub fn NIDiscoveryToken::not_equal(Self, Self) -> Bool
+pub fn NIDiscoveryToken::output(Self, &Logger) -> Unit
+pub fn NIDiscoveryToken::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn NIDiscoveryToken::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] NIDiscoveryToken::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn NIDiscoveryToken::set_version(Int64) -> Unit
+pub fn NIDiscoveryToken::static_class() -> @Objc2Runtime.Class?
+pub fn NIDiscoveryToken::superclass() -> @Objc2Runtime.Class
+pub fn NIDiscoveryToken::supports_secure_coding() -> Bool
+pub fn NIDiscoveryToken::tap(Self, (Self) -> Unit) -> Self
+pub fn NIDiscoveryToken::to_string(Self) -> String
+pub fn NIDiscoveryToken::use_stored_accessor() -> Bool
+pub fn NIDiscoveryToken::version() -> Int64
+pub impl Eq for NIDiscoveryToken
+pub impl Hash for NIDiscoveryToken
+pub impl Show for NIDiscoveryToken
+pub impl @Foundation.IsNSObject for NIDiscoveryToken
+pub impl IsNIDiscoveryToken for NIDiscoveryToken
+pub impl @Objc2Runtime.ObjCObject for NIDiscoveryToken
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct NIErrorCode(Int64)
+pub fn NIErrorCode::accessory_peer_device_unavailable() -> Self
+pub fn NIErrorCode::active_extended_distance_sessions_limit_exceeded() -> Self
+pub fn NIErrorCode::active_sessions_limit_exceeded() -> Self
+pub fn NIErrorCode::compare(Self, Self) -> Int32
+pub fn NIErrorCode::equal(Self, Self) -> Bool
+pub fn NIErrorCode::from_raw(Int64) -> Self
+pub fn NIErrorCode::hash(Self) -> Int32
+pub fn NIErrorCode::hash_combine(Self, Hasher) -> Unit
+pub fn NIErrorCode::incompatible_peer_device() -> Self
+pub fn NIErrorCode::invalid_ar_configuration() -> Self
+pub fn NIErrorCode::invalid_configuration() -> Self
+pub fn NIErrorCode::not_equal(Self, Self) -> Bool
+pub fn NIErrorCode::op_ge(Self, Self) -> Bool
+pub fn NIErrorCode::op_gt(Self, Self) -> Bool
+pub fn NIErrorCode::op_le(Self, Self) -> Bool
+pub fn NIErrorCode::op_lt(Self, Self) -> Bool
+pub fn NIErrorCode::output(Self, &Logger) -> Unit
+pub fn NIErrorCode::resource_usage_timeout() -> Self
+pub fn NIErrorCode::session_failed() -> Self
+pub fn NIErrorCode::to_raw(Self) -> Int64
+pub fn NIErrorCode::to_repr(Self) -> @debug.Repr
+pub fn NIErrorCode::to_string(Self) -> String
+pub fn NIErrorCode::unsupported_platform() -> Self
+pub fn NIErrorCode::user_did_not_allow() -> Self
+pub impl Show for NIErrorCode
+pub impl @Objc2Runtime.CEnum for NIErrorCode
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct NIMotionActivityState(Int64)
+pub fn NIMotionActivityState::compare(Self, Self) -> Int32
+pub fn NIMotionActivityState::equal(Self, Self) -> Bool
+pub fn NIMotionActivityState::from_raw(Int64) -> Self
+pub fn NIMotionActivityState::hash(Self) -> Int32
+pub fn NIMotionActivityState::hash_combine(Self, Hasher) -> Unit
+pub fn NIMotionActivityState::moving() -> Self
+pub fn NIMotionActivityState::not_equal(Self, Self) -> Bool
+pub fn NIMotionActivityState::op_ge(Self, Self) -> Bool
+pub fn NIMotionActivityState::op_gt(Self, Self) -> Bool
+pub fn NIMotionActivityState::op_le(Self, Self) -> Bool
+pub fn NIMotionActivityState::op_lt(Self, Self) -> Bool
+pub fn NIMotionActivityState::output(Self, &Logger) -> Unit
+pub fn NIMotionActivityState::stationary() -> Self
+pub fn NIMotionActivityState::to_raw(Self) -> Int64
+pub fn NIMotionActivityState::to_repr(Self) -> @debug.Repr
+pub fn NIMotionActivityState::to_string(Self) -> String
+pub fn NIMotionActivityState::unknown() -> Self
+pub impl Show for NIMotionActivityState
+pub impl @Objc2Runtime.CEnum for NIMotionActivityState
+
+pub struct NINearbyAccessoryConfiguration(@Objc2Runtime.Object)
+pub fn NINearbyAccessoryConfiguration::access_instance_variables_directly() -> Bool
+pub fn NINearbyAccessoryConfiguration::accessory_discovery_token(Self) -> NIDiscoveryToken
+pub fn NINearbyAccessoryConfiguration::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NINearbyAccessoryConfiguration::alloc() -> Self
+pub fn NINearbyAccessoryConfiguration::as_niconfiguration(Self) -> NIConfiguration
+pub fn NINearbyAccessoryConfiguration::as_ninearbyaccessoryconfiguration(Self) -> Self
+pub fn NINearbyAccessoryConfiguration::as_nsobject(Self) -> @Foundation.NSObject
+pub fn NINearbyAccessoryConfiguration::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn NINearbyAccessoryConfiguration::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] NINearbyAccessoryConfiguration::automatically_notifies_observers_for_key(S) -> Bool
+pub fn NINearbyAccessoryConfiguration::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn NINearbyAccessoryConfiguration::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] NINearbyAccessoryConfiguration::cast(S) -> Self?
+pub fn NINearbyAccessoryConfiguration::class() -> @Objc2Runtime.Class
+pub fn NINearbyAccessoryConfiguration::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn NINearbyAccessoryConfiguration::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn NINearbyAccessoryConfiguration::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn NINearbyAccessoryConfiguration::debug_description() -> String?
+pub fn NINearbyAccessoryConfiguration::description() -> String?
+pub fn NINearbyAccessoryConfiguration::equal(Self, Self) -> Bool
+pub fn NINearbyAccessoryConfiguration::from_object(@Objc2Runtime.Object) -> Self
+pub fn NINearbyAccessoryConfiguration::hash() -> UInt64
+pub fn NINearbyAccessoryConfiguration::hash_combine(Self, Hasher) -> Unit
+pub fn NINearbyAccessoryConfiguration::init_with_accessory_data(Self, @Foundation.NSData, bluetooth_peer_identifier~ : @Foundation.NSUUID) -> Self raise @Objc2Runtime.CocoaError
+pub fn NINearbyAccessoryConfiguration::init_with_bluetooth_channel_sounding_identifier(Self, @Foundation.NSUUID, previous_bluetooth_identifier? : @Foundation.NSUUID) -> Self raise @Objc2Runtime.CocoaError
+pub fn NINearbyAccessoryConfiguration::init_with_bluetooth_channel_sounding_identifier_available() -> Bool
+pub fn NINearbyAccessoryConfiguration::init_with_data(Self, @Foundation.NSData) -> Self raise @Objc2Runtime.CocoaError
+pub fn NINearbyAccessoryConfiguration::initialize() -> Unit
+pub fn NINearbyAccessoryConfiguration::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn NINearbyAccessoryConfiguration::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn NINearbyAccessoryConfiguration::is_camera_assistance_enabled(Self) -> Bool
+pub fn NINearbyAccessoryConfiguration::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] NINearbyAccessoryConfiguration::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn NINearbyAccessoryConfiguration::load() -> Unit
+pub fn NINearbyAccessoryConfiguration::new_with_accessory_data(@Foundation.NSData, bluetooth_peer_identifier~ : @Foundation.NSUUID) -> Self raise @Objc2Runtime.CocoaError
+pub fn NINearbyAccessoryConfiguration::new_with_bluetooth_channel_sounding_identifier(@Foundation.NSUUID, previous_bluetooth_identifier? : @Foundation.NSUUID) -> Self raise @Objc2Runtime.CocoaError
+pub fn NINearbyAccessoryConfiguration::new_with_bluetooth_channel_sounding_identifier_available() -> Bool
+pub fn NINearbyAccessoryConfiguration::new_with_data(@Foundation.NSData) -> Self raise @Objc2Runtime.CocoaError
+pub fn NINearbyAccessoryConfiguration::not_equal(Self, Self) -> Bool
+pub fn NINearbyAccessoryConfiguration::output(Self, &Logger) -> Unit
+pub fn NINearbyAccessoryConfiguration::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn NINearbyAccessoryConfiguration::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn NINearbyAccessoryConfiguration::set_camera_assistance_enabled(Self, Bool) -> Unit
+pub fn[S : @Foundation.ToNSString] NINearbyAccessoryConfiguration::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn NINearbyAccessoryConfiguration::set_version(Int64) -> Unit
+pub fn NINearbyAccessoryConfiguration::static_class() -> @Objc2Runtime.Class?
+pub fn NINearbyAccessoryConfiguration::superclass() -> @Objc2Runtime.Class
+pub fn NINearbyAccessoryConfiguration::supports_secure_coding() -> Bool
+pub fn NINearbyAccessoryConfiguration::tap(Self, (Self) -> Unit) -> Self
+pub fn NINearbyAccessoryConfiguration::to_string(Self) -> String
+pub fn NINearbyAccessoryConfiguration::use_stored_accessor() -> Bool
+pub fn NINearbyAccessoryConfiguration::version() -> Int64
+pub impl Eq for NINearbyAccessoryConfiguration
+pub impl Hash for NINearbyAccessoryConfiguration
+pub impl Show for NINearbyAccessoryConfiguration
+pub impl @Foundation.IsNSObject for NINearbyAccessoryConfiguration
+pub impl IsNIConfiguration for NINearbyAccessoryConfiguration
+pub impl IsNINearbyAccessoryConfiguration for NINearbyAccessoryConfiguration
+pub impl @Objc2Runtime.ObjCObject for NINearbyAccessoryConfiguration
+
+pub struct NINearbyObject(@Objc2Runtime.Object)
+pub fn NINearbyObject::access_instance_variables_directly() -> Bool
+pub fn NINearbyObject::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NINearbyObject::alloc() -> Self
+pub fn NINearbyObject::as_ninearbyobject(Self) -> Self
+pub fn NINearbyObject::as_nsobject(Self) -> @Foundation.NSObject
+pub fn NINearbyObject::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn NINearbyObject::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] NINearbyObject::automatically_notifies_observers_for_key(S) -> Bool
+pub fn NINearbyObject::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn NINearbyObject::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] NINearbyObject::cast(S) -> Self?
+pub fn NINearbyObject::class() -> @Objc2Runtime.Class
+pub fn NINearbyObject::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn NINearbyObject::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn NINearbyObject::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn NINearbyObject::debug_description() -> String?
+pub fn NINearbyObject::description() -> String?
+pub fn NINearbyObject::direction(Self) -> (Double, Double, Double)
+pub fn NINearbyObject::discovery_token(Self) -> NIDiscoveryToken
+pub fn NINearbyObject::distance(Self) -> Double
+pub fn NINearbyObject::equal(Self, Self) -> Bool
+pub fn NINearbyObject::from_object(@Objc2Runtime.Object) -> Self
+pub fn NINearbyObject::hash() -> UInt64
+pub fn NINearbyObject::hash_combine(Self, Hasher) -> Unit
+pub fn NINearbyObject::horizontal_angle(Self) -> Double
+pub fn NINearbyObject::initialize() -> Unit
+pub fn NINearbyObject::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn NINearbyObject::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn NINearbyObject::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] NINearbyObject::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn NINearbyObject::load() -> Unit
+pub fn NINearbyObject::not_equal(Self, Self) -> Bool
+pub fn NINearbyObject::output(Self, &Logger) -> Unit
+pub fn NINearbyObject::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn NINearbyObject::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] NINearbyObject::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn NINearbyObject::set_version(Int64) -> Unit
+pub fn NINearbyObject::static_class() -> @Objc2Runtime.Class?
+pub fn NINearbyObject::superclass() -> @Objc2Runtime.Class
+pub fn NINearbyObject::supports_secure_coding() -> Bool
+pub fn NINearbyObject::tap(Self, (Self) -> Unit) -> Self
+pub fn NINearbyObject::to_string(Self) -> String
+pub fn NINearbyObject::use_stored_accessor() -> Bool
+pub fn NINearbyObject::version() -> Int64
+pub fn NINearbyObject::vertical_direction_estimate(Self) -> NINearbyObjectVerticalDirectionEstimate
+pub impl Eq for NINearbyObject
+pub impl Hash for NINearbyObject
+pub impl Show for NINearbyObject
+pub impl @Foundation.IsNSObject for NINearbyObject
+pub impl IsNINearbyObject for NINearbyObject
+pub impl @Objc2Runtime.ObjCObject for NINearbyObject
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct NINearbyObjectRemovalReason(Int64)
+pub fn NINearbyObjectRemovalReason::compare(Self, Self) -> Int32
+pub fn NINearbyObjectRemovalReason::equal(Self, Self) -> Bool
+pub fn NINearbyObjectRemovalReason::from_raw(Int64) -> Self
+pub fn NINearbyObjectRemovalReason::hash(Self) -> Int32
+pub fn NINearbyObjectRemovalReason::hash_combine(Self, Hasher) -> Unit
+pub fn NINearbyObjectRemovalReason::not_equal(Self, Self) -> Bool
+pub fn NINearbyObjectRemovalReason::op_ge(Self, Self) -> Bool
+pub fn NINearbyObjectRemovalReason::op_gt(Self, Self) -> Bool
+pub fn NINearbyObjectRemovalReason::op_le(Self, Self) -> Bool
+pub fn NINearbyObjectRemovalReason::op_lt(Self, Self) -> Bool
+pub fn NINearbyObjectRemovalReason::output(Self, &Logger) -> Unit
+pub fn NINearbyObjectRemovalReason::peer_ended() -> Self
+pub fn NINearbyObjectRemovalReason::timeout() -> Self
+pub fn NINearbyObjectRemovalReason::to_raw(Self) -> Int64
+pub fn NINearbyObjectRemovalReason::to_repr(Self) -> @debug.Repr
+pub fn NINearbyObjectRemovalReason::to_string(Self) -> String
+pub impl Show for NINearbyObjectRemovalReason
+pub impl @Objc2Runtime.CEnum for NINearbyObjectRemovalReason
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct NINearbyObjectVerticalDirectionEstimate(Int64)
+pub fn NINearbyObjectVerticalDirectionEstimate::above() -> Self
+pub fn NINearbyObjectVerticalDirectionEstimate::above_or_below() -> Self
+pub fn NINearbyObjectVerticalDirectionEstimate::below() -> Self
+pub fn NINearbyObjectVerticalDirectionEstimate::compare(Self, Self) -> Int32
+pub fn NINearbyObjectVerticalDirectionEstimate::equal(Self, Self) -> Bool
+pub fn NINearbyObjectVerticalDirectionEstimate::from_raw(Int64) -> Self
+pub fn NINearbyObjectVerticalDirectionEstimate::hash(Self) -> Int32
+pub fn NINearbyObjectVerticalDirectionEstimate::hash_combine(Self, Hasher) -> Unit
+pub fn NINearbyObjectVerticalDirectionEstimate::not_equal(Self, Self) -> Bool
+pub fn NINearbyObjectVerticalDirectionEstimate::op_ge(Self, Self) -> Bool
+pub fn NINearbyObjectVerticalDirectionEstimate::op_gt(Self, Self) -> Bool
+pub fn NINearbyObjectVerticalDirectionEstimate::op_le(Self, Self) -> Bool
+pub fn NINearbyObjectVerticalDirectionEstimate::op_lt(Self, Self) -> Bool
+pub fn NINearbyObjectVerticalDirectionEstimate::output(Self, &Logger) -> Unit
+pub fn NINearbyObjectVerticalDirectionEstimate::same() -> Self
+pub fn NINearbyObjectVerticalDirectionEstimate::to_raw(Self) -> Int64
+pub fn NINearbyObjectVerticalDirectionEstimate::to_repr(Self) -> @debug.Repr
+pub fn NINearbyObjectVerticalDirectionEstimate::to_string(Self) -> String
+pub fn NINearbyObjectVerticalDirectionEstimate::unknown() -> Self
+pub impl Show for NINearbyObjectVerticalDirectionEstimate
+pub impl @Objc2Runtime.CEnum for NINearbyObjectVerticalDirectionEstimate
+
+pub struct NINearbyPeerConfiguration(@Objc2Runtime.Object)
+pub fn NINearbyPeerConfiguration::access_instance_variables_directly() -> Bool
+pub fn NINearbyPeerConfiguration::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NINearbyPeerConfiguration::alloc() -> Self
+pub fn NINearbyPeerConfiguration::as_niconfiguration(Self) -> NIConfiguration
+pub fn NINearbyPeerConfiguration::as_ninearbypeerconfiguration(Self) -> Self
+pub fn NINearbyPeerConfiguration::as_nsobject(Self) -> @Foundation.NSObject
+pub fn NINearbyPeerConfiguration::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn NINearbyPeerConfiguration::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] NINearbyPeerConfiguration::automatically_notifies_observers_for_key(S) -> Bool
+pub fn NINearbyPeerConfiguration::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn NINearbyPeerConfiguration::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] NINearbyPeerConfiguration::cast(S) -> Self?
+pub fn NINearbyPeerConfiguration::class() -> @Objc2Runtime.Class
+pub fn NINearbyPeerConfiguration::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn NINearbyPeerConfiguration::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn NINearbyPeerConfiguration::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn NINearbyPeerConfiguration::debug_description() -> String?
+pub fn NINearbyPeerConfiguration::description() -> String?
+pub fn NINearbyPeerConfiguration::equal(Self, Self) -> Bool
+pub fn NINearbyPeerConfiguration::from_object(@Objc2Runtime.Object) -> Self
+pub fn NINearbyPeerConfiguration::hash() -> UInt64
+pub fn NINearbyPeerConfiguration::hash_combine(Self, Hasher) -> Unit
+pub fn NINearbyPeerConfiguration::init_with_peer_token(Self, NIDiscoveryToken) -> Self
+pub fn NINearbyPeerConfiguration::initialize() -> Unit
+pub fn NINearbyPeerConfiguration::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn NINearbyPeerConfiguration::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn NINearbyPeerConfiguration::is_camera_assistance_enabled(Self) -> Bool
+pub fn NINearbyPeerConfiguration::is_extended_distance_measurement_enabled(Self) -> Bool
+pub fn NINearbyPeerConfiguration::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] NINearbyPeerConfiguration::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn NINearbyPeerConfiguration::load() -> Unit
+pub fn NINearbyPeerConfiguration::new_with_peer_token(NIDiscoveryToken) -> Self
+pub fn NINearbyPeerConfiguration::not_equal(Self, Self) -> Bool
+pub fn NINearbyPeerConfiguration::output(Self, &Logger) -> Unit
+pub fn NINearbyPeerConfiguration::peer_discovery_token(Self) -> NIDiscoveryToken
+pub fn NINearbyPeerConfiguration::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn NINearbyPeerConfiguration::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn NINearbyPeerConfiguration::set_camera_assistance_enabled(Self, Bool) -> Unit
+pub fn NINearbyPeerConfiguration::set_extended_distance_measurement_enabled(Self, Bool) -> Unit
+pub fn[S : @Foundation.ToNSString] NINearbyPeerConfiguration::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn NINearbyPeerConfiguration::set_version(Int64) -> Unit
+pub fn NINearbyPeerConfiguration::static_class() -> @Objc2Runtime.Class?
+pub fn NINearbyPeerConfiguration::superclass() -> @Objc2Runtime.Class
+pub fn NINearbyPeerConfiguration::supports_secure_coding() -> Bool
+pub fn NINearbyPeerConfiguration::tap(Self, (Self) -> Unit) -> Self
+pub fn NINearbyPeerConfiguration::to_string(Self) -> String
+pub fn NINearbyPeerConfiguration::use_stored_accessor() -> Bool
+pub fn NINearbyPeerConfiguration::version() -> Int64
+pub impl Eq for NINearbyPeerConfiguration
+pub impl Hash for NINearbyPeerConfiguration
+pub impl Show for NINearbyPeerConfiguration
+pub impl @Foundation.IsNSObject for NINearbyPeerConfiguration
+pub impl IsNIConfiguration for NINearbyPeerConfiguration
+pub impl IsNINearbyPeerConfiguration for NINearbyPeerConfiguration
+pub impl @Objc2Runtime.ObjCObject for NINearbyPeerConfiguration
+
+pub struct NISession(@Objc2Runtime.Object)
+pub fn NISession::access_instance_variables_directly() -> Bool
+pub fn NISession::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NISession::alloc() -> Self
+pub fn NISession::as_nisession(Self) -> Self
+pub fn NISession::as_nsobject(Self) -> @Foundation.NSObject
+pub fn NISession::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] NISession::automatically_notifies_observers_for_key(S) -> Bool
+pub fn NISession::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn NISession::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] NISession::cast(S) -> Self?
+pub fn NISession::class() -> @Objc2Runtime.Class
+pub fn NISession::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn NISession::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn NISession::configuration(Self) -> NIConfiguration?
+pub fn NISession::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn NISession::debug_description() -> String?
+pub fn NISession::delegate(Self) -> NISessionDelegate?
+pub fn NISession::delegate_queue(Self) -> @Dispatch.DispatchQueue?
+pub fn NISession::description() -> String?
+pub fn NISession::device_capabilities() -> NIDeviceCapability
+pub fn NISession::discovery_token(Self) -> NIDiscoveryToken?
+pub fn NISession::equal(Self, Self) -> Bool
+pub fn NISession::from_object(@Objc2Runtime.Object) -> Self
+pub fn NISession::hash() -> UInt64
+pub fn NISession::hash_combine(Self, Hasher) -> Unit
+pub fn NISession::init(Self) -> Self
+pub fn NISession::initialize() -> Unit
+pub fn NISession::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn NISession::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn NISession::invalidate(Self) -> Unit
+pub fn NISession::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn NISession::is_supported() -> Bool
+pub fn[S : @Foundation.ToNSString] NISession::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn NISession::load() -> Unit
+pub fn NISession::new() -> Self
+pub fn NISession::not_equal(Self, Self) -> Bool
+pub fn NISession::output(Self, &Logger) -> Unit
+pub fn NISession::pause(Self) -> Unit
+pub fn NISession::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn NISession::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn NISession::run_with_configuration(Self, NIConfiguration) -> Unit
+pub fn NISession::set_ar_session(Self, @ARKit.ARSession) -> Unit
+pub fn NISession::set_delegate(Self, NISessionDelegate?) -> Unit
+pub fn NISession::set_delegate_queue(Self, @Dispatch.DispatchQueue?) -> Unit
+pub fn[S : @Foundation.ToNSString] NISession::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn NISession::set_version(Int64) -> Unit
+pub fn NISession::static_class() -> @Objc2Runtime.Class?
+pub fn NISession::superclass() -> @Objc2Runtime.Class
+pub fn NISession::tap(Self, (Self) -> Unit) -> Self
+pub fn NISession::to_string(Self) -> String
+pub fn NISession::update_motion_state(Self, NIMotionActivityState, for_object_with_token~ : NIDiscoveryToken) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NISession::update_motion_state_available() -> Bool
+pub fn NISession::use_stored_accessor() -> Bool
+pub fn NISession::version() -> Int64
+pub fn NISession::world_transform_for_object(Self, NINearbyObject) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double)
+pub impl Eq for NISession
+pub impl Hash for NISession
+pub impl Show for NISession
+pub impl @Foundation.IsNSObject for NISession
+pub impl IsNISession for NISession
+pub impl @Objc2Runtime.ObjCObject for NISession
+
+pub struct NISessionDelegate(@Objc2Runtime.Object)
+pub fn NISessionDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NISessionDelegate::as_nisessiondelegate(Self) -> Self
+pub fn NISessionDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] NISessionDelegate::cast(S) -> Self?
+pub fn NISessionDelegate::equal(Self, Self) -> Bool
+pub fn NISessionDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn NISessionDelegate::hash(Self) -> Int32
+pub fn NISessionDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn NISessionDelegate::not_equal(Self, Self) -> Bool
+pub fn NISessionDelegate::on_did_generate_shareable_configuration_data(@Objc2Runtime.ClassDecl, (Self, NISession, @Foundation.NSData, NINearbyObject) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NISessionDelegate::on_did_invalidate_with_error(@Objc2Runtime.ClassDecl, (Self, NISession, @Foundation.NSError) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NISessionDelegate::on_did_remove_nearby_objects(@Objc2Runtime.ClassDecl, (Self, NISession, @Foundation.NSArray, NINearbyObjectRemovalReason) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NISessionDelegate::on_did_update_algorithm_convergence(@Objc2Runtime.ClassDecl, (Self, NISession, NIAlgorithmConvergence, NINearbyObject?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NISessionDelegate::on_did_update_dltdoa_measurements(@Objc2Runtime.ClassDecl, (Self, NISession, @Foundation.NSArray) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NISessionDelegate::on_did_update_nearby_objects(@Objc2Runtime.ClassDecl, (Self, NISession, @Foundation.NSArray) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NISessionDelegate::on_session_did_start_running(@Objc2Runtime.ClassDecl, (Self, NISession) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NISessionDelegate::on_session_suspension_ended(@Objc2Runtime.ClassDecl, (Self, NISession) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NISessionDelegate::on_session_was_suspended(@Objc2Runtime.ClassDecl, (Self, NISession) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NISessionDelegate::output(Self, &Logger) -> Unit
+pub fn NISessionDelegate::session_did_generate_shareable_configuration_data(Self, NISession, @Foundation.NSData, for_object~ : NINearbyObject) -> Unit
+pub fn NISessionDelegate::session_did_invalidate_with_error(Self, NISession, @Foundation.NSError) -> Unit
+pub fn NISessionDelegate::session_did_remove_nearby_objects(Self, NISession, @Foundation.NSArrayOf[NINearbyObject], with_reason~ : NINearbyObjectRemovalReason) -> Unit
+pub fn NISessionDelegate::session_did_start_running(Self, NISession) -> Unit
+pub fn NISessionDelegate::session_did_update_algorithm_convergence(Self, NISession, NIAlgorithmConvergence, for_object? : NINearbyObject) -> Unit
+pub fn NISessionDelegate::session_did_update_dltdoa_measurements(Self, NISession, @Foundation.NSArrayOf[NIDLTDOAMeasurement]) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NISessionDelegate::session_did_update_dltdoa_measurements_available() -> Bool
+pub fn NISessionDelegate::session_did_update_nearby_objects(Self, NISession, @Foundation.NSArrayOf[NINearbyObject]) -> Unit
+pub fn NISessionDelegate::session_suspension_ended(Self, NISession) -> Unit
+pub fn NISessionDelegate::session_was_suspended(Self, NISession) -> Unit
+pub fn NISessionDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn NISessionDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn NISessionDelegate::to_string(Self) -> String
+pub impl Eq for NISessionDelegate
+pub impl Hash for NISessionDelegate
+pub impl Show for NISessionDelegate
+pub impl IsNISessionDelegate for NISessionDelegate
+pub impl @Objc2Runtime.ObjCObject for NISessionDelegate
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsNIAlgorithmConvergence {
+  fn as_nialgorithmconvergence(Self) -> NIAlgorithmConvergence
+}
+
+pub(open) trait IsNIConfiguration {
+  fn as_niconfiguration(Self) -> NIConfiguration
+}
+
+pub(open) trait IsNIDLTDOAConfiguration {
+  fn as_nidltdoaconfiguration(Self) -> NIDLTDOAConfiguration
+}
+
+pub(open) trait IsNIDLTDOAMeasurement {
+  fn as_nidltdoameasurement(Self) -> NIDLTDOAMeasurement
+}
+
+pub(open) trait IsNIDLTDOAMeasurementFloorElevation {
+  fn as_nidltdoameasurementfloorelevation(Self) -> NIDLTDOAMeasurementFloorElevation
+}
+
+pub(open) trait IsNIDeviceCapability {
+  fn as_nidevicecapability(Self) -> NIDeviceCapability
+}
+
+pub(open) trait IsNIDiscoveryToken {
+  fn as_nidiscoverytoken(Self) -> NIDiscoveryToken
+}
+
+pub(open) trait IsNINearbyAccessoryConfiguration {
+  fn as_ninearbyaccessoryconfiguration(Self) -> NINearbyAccessoryConfiguration
+}
+
+pub(open) trait IsNINearbyObject {
+  fn as_ninearbyobject(Self) -> NINearbyObject
+}
+
+pub(open) trait IsNINearbyPeerConfiguration {
+  fn as_ninearbypeerconfiguration(Self) -> NINearbyPeerConfiguration
+}
+
+pub(open) trait IsNISession {
+  fn as_nisession(Self) -> NISession
+}
+
+pub(open) trait IsNISessionDelegate {
+  fn as_nisessiondelegate(Self) -> NISessionDelegate
+}

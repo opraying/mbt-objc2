@@ -1,0 +1,369 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/InputMethodKit"
+
+import {
+  "moonbitlang/core/ref",
+  "opraying/objc2/AppKit",
+  "opraying/objc2/CoreFoundation",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Objc2Runtime",
+}
+
+// Values
+pub fn imk_candidates_opacity_attribute_name() -> String?
+
+pub fn imk_candidates_send_server_key_event_first() -> String?
+
+pub fn imk_controller_class() -> String?
+
+pub fn imk_delegate_class() -> String?
+
+pub fn imk_mode_dictionary() -> String?
+
+pub let kIMKAnnotation : UInt32
+
+pub let kIMKLocateCandidatesAboveHint : UInt32
+
+pub let kIMKLocateCandidatesBelowHint : UInt32
+
+pub let kIMKLocateCandidatesLeftHint : UInt32
+
+pub let kIMKLocateCandidatesRightHint : UInt32
+
+pub let kIMKMain : UInt32
+
+pub let kIMKScrollingGridCandidatePanel : UInt32
+
+pub let kIMKSingleColumnScrollingCandidatePanel : UInt32
+
+pub let kIMKSingleRowSteppingCandidatePanel : UInt32
+
+pub let kIMKSubList : UInt32
+
+pub fn k_imk_command_client_name() -> String?
+
+pub fn k_imk_command_menu_item_name() -> String?
+
+pub fn ns_object_candidates(@Foundation.NSObject, @Foundation.NSObject) -> @Foundation.NSArray?
+
+pub fn ns_object_commit_composition(@Foundation.NSObject, @Foundation.NSObject) -> Unit
+
+pub fn ns_object_composed_string(@Foundation.NSObject, @Foundation.NSObject) -> @Foundation.NSObject?
+
+pub fn ns_object_did_command_by_selector_client(@Foundation.NSObject, @Objc2Runtime.Sel, @Foundation.NSObject) -> Bool
+
+pub fn ns_object_handle_event_client(@Foundation.NSObject, @AppKit.NSEvent, @Foundation.NSObject) -> Bool
+
+pub fn[S : @Foundation.ToNSString] ns_object_input_text_client(@Foundation.NSObject, S, @Foundation.NSObject) -> Bool
+
+pub fn[S : @Foundation.ToNSString] ns_object_input_text_key_modifiers_client(@Foundation.NSObject, S, Int64, UInt64, @Foundation.NSObject) -> Bool
+
+pub fn ns_object_original_string(@Foundation.NSObject, @Foundation.NSObject) -> @Foundation.NSAttributedString?
+
+// Errors
+
+// Types and methods
+pub struct IMKCandidates(@Objc2Runtime.Object)
+pub fn IMKCandidates::access_instance_variables_directly() -> Bool
+pub fn IMKCandidates::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn IMKCandidates::alloc() -> Self
+pub fn IMKCandidates::alloc_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn[S : @Foundation.ToNSString] IMKCandidates::allowed_classes_for_restorable_state_key_path(S) -> @Foundation.NSArray
+pub fn IMKCandidates::as_imkcandidates(Self) -> Self
+pub fn IMKCandidates::as_nsobject(Self) -> @Foundation.NSObject
+pub fn IMKCandidates::as_nsresponder(Self) -> @AppKit.NSResponder
+pub fn IMKCandidates::as_object(Self) -> @Objc2Runtime.Object
+pub fn IMKCandidates::attach_child(Self, Self, to_candidate~ : Int64, type_~ : UInt64) -> Unit
+pub fn IMKCandidates::attributes(Self) -> @Foundation.NSDictionary?
+pub fn[S : @Foundation.ToNSString] IMKCandidates::automatically_notifies_observers_for_key(S) -> Bool
+pub fn IMKCandidates::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn IMKCandidates::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn IMKCandidates::candidate_frame(Self) -> @CoreFoundation.CGRect
+pub fn IMKCandidates::candidate_identifier_at_line_number(Self, Int64) -> Int64
+pub fn IMKCandidates::candidate_string_identifier(Self, @Foundation.NSObject) -> Int64
+pub fn[S : @Objc2Runtime.ObjCObject] IMKCandidates::cast(S) -> Self?
+pub fn IMKCandidates::class() -> @Objc2Runtime.Class
+pub fn IMKCandidates::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn IMKCandidates::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn IMKCandidates::clear_selection(Self) -> Unit
+pub fn IMKCandidates::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn IMKCandidates::debug_description() -> String?
+pub fn IMKCandidates::description() -> String?
+pub fn IMKCandidates::detach_child(Self, Int64) -> Unit
+pub fn IMKCandidates::dismisses_automatically(Self) -> Bool
+pub fn IMKCandidates::equal(Self, Self) -> Bool
+pub fn IMKCandidates::from_object(@Objc2Runtime.Object) -> Self
+pub fn IMKCandidates::hash() -> UInt64
+pub fn IMKCandidates::hash_combine(Self, Hasher) -> Unit
+pub fn IMKCandidates::hide(Self) -> Unit
+pub fn IMKCandidates::hide_child(Self) -> Unit
+pub fn IMKCandidates::init(Self) -> Self
+pub fn IMKCandidates::init_with_coder(Self, @Foundation.NSCoder) -> Self?
+pub fn IMKCandidates::init_with_server(Self, IMKServer, panel_type~ : UInt64) -> Self
+pub fn IMKCandidates::init_with_server_panel_type_style_type(Self, IMKServer, UInt64, UInt64) -> Self
+pub fn IMKCandidates::initialize() -> Unit
+pub fn IMKCandidates::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn IMKCandidates::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn IMKCandidates::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn IMKCandidates::is_visible(Self) -> Bool
+pub fn[S : @Foundation.ToNSString] IMKCandidates::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn IMKCandidates::line_number_for_candidate_with_identifier(Self, Int64) -> Int64
+pub fn IMKCandidates::load() -> Unit
+pub fn IMKCandidates::mtm(Self) -> @Objc2Runtime.MainThreadMarker
+pub fn IMKCandidates::new() -> Self
+pub fn IMKCandidates::new_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn IMKCandidates::new_with_coder(@Foundation.NSCoder) -> Self?
+pub fn IMKCandidates::new_with_server(IMKServer, panel_type~ : UInt64) -> Self
+pub fn IMKCandidates::new_with_server_panel_type_style_type(IMKServer, UInt64, UInt64) -> Self
+pub fn IMKCandidates::not_equal(Self, Self) -> Bool
+pub fn IMKCandidates::output(Self, &Logger) -> Unit
+pub fn IMKCandidates::panel_type(Self) -> UInt64
+pub fn IMKCandidates::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn IMKCandidates::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn IMKCandidates::restorable_state_key_paths() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn IMKCandidates::select_candidate(Self, Int64) -> Unit
+pub fn IMKCandidates::select_candidate_with_identifier(Self, Int64) -> Bool
+pub fn IMKCandidates::selected_candidate(Self) -> Int64
+pub fn IMKCandidates::selected_candidate_string(Self) -> @Foundation.NSAttributedString?
+pub fn IMKCandidates::selection_keys(Self) -> @Foundation.NSArray?
+pub fn IMKCandidates::set_attributes(Self, @Foundation.NSDictionary) -> Unit
+pub fn IMKCandidates::set_candidate_data(Self, @Foundation.NSArray) -> Unit
+pub fn IMKCandidates::set_candidate_frame_top_left(Self, @CoreFoundation.CGPoint) -> Unit
+pub fn IMKCandidates::set_dismisses_automatically(Self, Bool) -> Unit
+pub fn[S : @Foundation.ToNSString] IMKCandidates::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn IMKCandidates::set_panel_type(Self, UInt64) -> Unit
+pub fn IMKCandidates::set_selection_keys(Self, @Foundation.NSArray) -> Unit
+pub fn IMKCandidates::set_version(Int64) -> Unit
+pub fn IMKCandidates::show(Self, UInt64) -> Unit
+pub fn IMKCandidates::show_annotation(Self, @Foundation.NSAttributedString) -> Unit
+pub fn IMKCandidates::show_candidates(Self) -> Unit
+pub fn IMKCandidates::show_child(Self) -> Unit
+pub fn IMKCandidates::show_sublist(Self, @Foundation.NSArray, sub_list_delegate~ : @Foundation.NSObject) -> Unit
+pub fn IMKCandidates::static_class() -> @Objc2Runtime.Class?
+pub fn IMKCandidates::superclass() -> @Objc2Runtime.Class
+pub fn IMKCandidates::tap(Self, (Self) -> Unit) -> Self
+pub fn IMKCandidates::to_string(Self) -> String
+pub fn IMKCandidates::update_candidates(Self) -> Unit
+pub fn IMKCandidates::use_stored_accessor() -> Bool
+pub fn IMKCandidates::version() -> Int64
+pub impl Eq for IMKCandidates
+pub impl Hash for IMKCandidates
+pub impl Show for IMKCandidates
+pub impl @AppKit.IsNSResponder for IMKCandidates
+pub impl @Foundation.IsNSObject for IMKCandidates
+pub impl IsIMKCandidates for IMKCandidates
+pub impl @Objc2Runtime.MainThreadOnly for IMKCandidates
+pub impl @Objc2Runtime.ObjCObject for IMKCandidates
+
+pub struct IMKInputController(@Objc2Runtime.Object)
+pub fn IMKInputController::access_instance_variables_directly() -> Bool
+pub fn IMKInputController::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn IMKInputController::alloc() -> Self
+pub fn IMKInputController::annotation_selected(Self, @Foundation.NSAttributedString, for_candidate~ : @Foundation.NSAttributedString) -> Unit
+pub fn IMKInputController::as_imkinputcontroller(Self) -> Self
+pub fn IMKInputController::as_imkmousehandling(Self) -> IMKMouseHandling
+pub fn IMKInputController::as_imkstatesetting(Self) -> IMKStateSetting
+pub fn IMKInputController::as_nsobject(Self) -> @Foundation.NSObject
+pub fn IMKInputController::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] IMKInputController::automatically_notifies_observers_for_key(S) -> Bool
+pub fn IMKInputController::cancel_composition(Self) -> Unit
+pub fn IMKInputController::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn IMKInputController::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn IMKInputController::candidate_selected(Self, @Foundation.NSAttributedString) -> Unit
+pub fn IMKInputController::candidate_selection_changed(Self, @Foundation.NSAttributedString) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] IMKInputController::cast(S) -> Self?
+pub fn IMKInputController::class() -> @Objc2Runtime.Class
+pub fn IMKInputController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn IMKInputController::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn IMKInputController::composition_attributes_at_range(Self, @Foundation.NSRange) -> @Foundation.NSMutableDictionary?
+pub fn IMKInputController::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn IMKInputController::debug_description() -> String?
+pub fn IMKInputController::delegate(Self) -> @Foundation.NSObject?
+pub fn IMKInputController::description() -> String?
+pub fn IMKInputController::do_command_by_selector(Self, @Objc2Runtime.Sel, command_dictionary~ : @Foundation.NSDictionary) -> Unit
+pub fn IMKInputController::equal(Self, Self) -> Bool
+pub fn IMKInputController::from_object(@Objc2Runtime.Object) -> Self
+pub fn IMKInputController::hash() -> UInt64
+pub fn IMKInputController::hash_combine(Self, Hasher) -> Unit
+pub fn IMKInputController::hide_palettes(Self) -> Unit
+pub fn IMKInputController::init(Self) -> Self
+pub fn IMKInputController::init_with_server(Self, IMKServer, delegate~ : @Foundation.NSObject, client~ : @Foundation.NSObject) -> Self
+pub fn IMKInputController::initialize() -> Unit
+pub fn IMKInputController::input_controller_will_close(Self) -> Unit
+pub fn IMKInputController::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn IMKInputController::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn IMKInputController::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] IMKInputController::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn IMKInputController::load() -> Unit
+pub fn IMKInputController::mark_for_style(Self, Int64, at_range~ : @Foundation.NSRange) -> @Foundation.NSDictionary?
+pub fn IMKInputController::menu(Self) -> @AppKit.NSMenu?
+pub fn IMKInputController::new() -> Self
+pub fn IMKInputController::new_with_server(IMKServer, delegate~ : @Foundation.NSObject, client~ : @Foundation.NSObject) -> Self
+pub fn IMKInputController::not_equal(Self, Self) -> Bool
+pub fn IMKInputController::output(Self, &Logger) -> Unit
+pub fn IMKInputController::replacement_range(Self) -> @Foundation.NSRange
+pub fn IMKInputController::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn IMKInputController::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn IMKInputController::selection_range(Self) -> @Foundation.NSRange
+pub fn IMKInputController::server(Self) -> IMKServer?
+pub fn IMKInputController::set_delegate(Self, @Foundation.NSObject) -> Unit
+pub fn[S : @Foundation.ToNSString] IMKInputController::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn IMKInputController::set_version(Int64) -> Unit
+pub fn IMKInputController::static_class() -> @Objc2Runtime.Class?
+pub fn IMKInputController::superclass() -> @Objc2Runtime.Class
+pub fn IMKInputController::tap(Self, (Self) -> Unit) -> Self
+pub fn IMKInputController::to_string(Self) -> String
+pub fn IMKInputController::update_composition(Self) -> Unit
+pub fn IMKInputController::use_stored_accessor() -> Bool
+pub fn IMKInputController::version() -> Int64
+pub impl Eq for IMKInputController
+pub impl Hash for IMKInputController
+pub impl Show for IMKInputController
+pub impl @Foundation.IsNSObject for IMKInputController
+pub impl IsIMKInputController for IMKInputController
+pub impl @Objc2Runtime.ObjCObject for IMKInputController
+
+pub struct IMKMouseHandling(@Objc2Runtime.Object)
+pub fn IMKMouseHandling::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn IMKMouseHandling::as_imkmousehandling(Self) -> Self
+pub fn IMKMouseHandling::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] IMKMouseHandling::cast(S) -> Self?
+pub fn IMKMouseHandling::equal(Self, Self) -> Bool
+pub fn IMKMouseHandling::from_object(@Objc2Runtime.Object) -> Self
+pub fn IMKMouseHandling::hash(Self) -> Int32
+pub fn IMKMouseHandling::hash_combine(Self, Hasher) -> Unit
+pub fn IMKMouseHandling::mouse_down_on_character_index(Self, UInt64, coordinate~ : @CoreFoundation.CGPoint, with_modifier~ : UInt64, continue_tracking~ : @ref.Ref[Bool], client~ : @Foundation.NSObject) -> Bool
+pub fn IMKMouseHandling::mouse_moved_on_character_index(Self, UInt64, coordinate~ : @CoreFoundation.CGPoint, with_modifier~ : UInt64, client~ : @Foundation.NSObject) -> Bool
+pub fn IMKMouseHandling::mouse_up_on_character_index(Self, UInt64, coordinate~ : @CoreFoundation.CGPoint, with_modifier~ : UInt64, client~ : @Foundation.NSObject) -> Bool
+pub fn IMKMouseHandling::not_equal(Self, Self) -> Bool
+pub fn IMKMouseHandling::on_mouse_down_on_character_index(@Objc2Runtime.ClassDecl, (Self, UInt64, @CoreFoundation.CGPoint, UInt64, @Objc2Runtime.Ptr, @Foundation.NSObject) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn IMKMouseHandling::on_mouse_moved_on_character_index(@Objc2Runtime.ClassDecl, (Self, UInt64, @CoreFoundation.CGPoint, UInt64, @Foundation.NSObject) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn IMKMouseHandling::on_mouse_up_on_character_index(@Objc2Runtime.ClassDecl, (Self, UInt64, @CoreFoundation.CGPoint, UInt64, @Foundation.NSObject) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn IMKMouseHandling::output(Self, &Logger) -> Unit
+pub fn IMKMouseHandling::static_class() -> @Objc2Runtime.Class?
+pub fn IMKMouseHandling::tap(Self, (Self) -> Unit) -> Self
+pub fn IMKMouseHandling::to_string(Self) -> String
+pub impl Eq for IMKMouseHandling
+pub impl Hash for IMKMouseHandling
+pub impl Show for IMKMouseHandling
+pub impl IsIMKMouseHandling for IMKMouseHandling
+pub impl @Objc2Runtime.ObjCObject for IMKMouseHandling
+
+pub struct IMKServer(@Objc2Runtime.Object)
+pub fn IMKServer::access_instance_variables_directly() -> Bool
+pub fn IMKServer::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn IMKServer::alloc() -> Self
+pub fn IMKServer::as_imkserver(Self) -> Self
+pub fn IMKServer::as_nsobject(Self) -> @Foundation.NSObject
+pub fn IMKServer::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] IMKServer::automatically_notifies_observers_for_key(S) -> Bool
+pub fn IMKServer::bundle(Self) -> @Foundation.NSBundle?
+pub fn IMKServer::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn IMKServer::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] IMKServer::cast(S) -> Self?
+pub fn IMKServer::class() -> @Objc2Runtime.Class
+pub fn IMKServer::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn IMKServer::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn IMKServer::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn IMKServer::debug_description() -> String?
+pub fn IMKServer::description() -> String?
+pub fn IMKServer::equal(Self, Self) -> Bool
+pub fn IMKServer::from_object(@Objc2Runtime.Object) -> Self
+pub fn IMKServer::hash() -> UInt64
+pub fn IMKServer::hash_combine(Self, Hasher) -> Unit
+pub fn IMKServer::init(Self) -> Self
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] IMKServer::init_with_name(Self, S, bundle_identifier~ : S2) -> Self
+pub fn[S : @Foundation.ToNSString] IMKServer::init_with_name_controller_class(Self, S, @Objc2Runtime.Class, delegate_class~ : @Objc2Runtime.Class) -> Self
+pub fn IMKServer::initialize() -> Unit
+pub fn IMKServer::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn IMKServer::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn IMKServer::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] IMKServer::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn IMKServer::last_key_event_was_dead_key(Self) -> Bool
+pub fn IMKServer::load() -> Unit
+pub fn IMKServer::new() -> Self
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] IMKServer::new_with_name(S, bundle_identifier~ : S2) -> Self
+pub fn[S : @Foundation.ToNSString] IMKServer::new_with_name_controller_class(S, @Objc2Runtime.Class, delegate_class~ : @Objc2Runtime.Class) -> Self
+pub fn IMKServer::not_equal(Self, Self) -> Bool
+pub fn IMKServer::output(Self, &Logger) -> Unit
+pub fn IMKServer::palette_will_terminate(Self) -> Bool
+pub fn IMKServer::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn IMKServer::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] IMKServer::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn IMKServer::set_version(Int64) -> Unit
+pub fn IMKServer::static_class() -> @Objc2Runtime.Class?
+pub fn IMKServer::superclass() -> @Objc2Runtime.Class
+pub fn IMKServer::tap(Self, (Self) -> Unit) -> Self
+pub fn IMKServer::to_string(Self) -> String
+pub fn IMKServer::use_stored_accessor() -> Bool
+pub fn IMKServer::version() -> Int64
+pub impl Eq for IMKServer
+pub impl Hash for IMKServer
+pub impl Show for IMKServer
+pub impl @Foundation.IsNSObject for IMKServer
+pub impl IsIMKServer for IMKServer
+pub impl @Objc2Runtime.ObjCObject for IMKServer
+
+pub struct IMKStateSetting(@Objc2Runtime.Object)
+pub fn IMKStateSetting::activate_server(Self, @Foundation.NSObject) -> Unit
+pub fn IMKStateSetting::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn IMKStateSetting::as_imkstatesetting(Self) -> Self
+pub fn IMKStateSetting::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] IMKStateSetting::cast(S) -> Self?
+pub fn IMKStateSetting::deactivate_server(Self, @Foundation.NSObject) -> Unit
+pub fn IMKStateSetting::equal(Self, Self) -> Bool
+pub fn IMKStateSetting::from_object(@Objc2Runtime.Object) -> Self
+pub fn IMKStateSetting::hash(Self) -> Int32
+pub fn IMKStateSetting::hash_combine(Self, Hasher) -> Unit
+pub fn IMKStateSetting::modes(Self, @Foundation.NSObject) -> @Foundation.NSDictionary?
+pub fn IMKStateSetting::not_equal(Self, Self) -> Bool
+pub fn IMKStateSetting::on_activate_server(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSObject) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn IMKStateSetting::on_deactivate_server(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSObject) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn IMKStateSetting::on_modes(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSObject) -> @Foundation.NSDictionary?) -> @Objc2Runtime.ClassDecl
+pub fn IMKStateSetting::on_recognized_events(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSObject) -> UInt64) -> @Objc2Runtime.ClassDecl
+pub fn IMKStateSetting::on_set_value(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSObject, Int64, @Foundation.NSObject) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn IMKStateSetting::on_show_preferences(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSObject) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn IMKStateSetting::on_value_for_tag(@Objc2Runtime.ClassDecl, (Self, Int64, @Foundation.NSObject) -> @Foundation.NSObject?) -> @Objc2Runtime.ClassDecl
+pub fn IMKStateSetting::output(Self, &Logger) -> Unit
+pub fn IMKStateSetting::recognized_events(Self, @Foundation.NSObject) -> UInt64
+pub fn IMKStateSetting::set_value(Self, @Foundation.NSObject, for_tag~ : Int64, client~ : @Foundation.NSObject) -> Unit
+pub fn IMKStateSetting::show_preferences(Self, @Foundation.NSObject) -> Unit
+pub fn IMKStateSetting::static_class() -> @Objc2Runtime.Class?
+pub fn IMKStateSetting::tap(Self, (Self) -> Unit) -> Self
+pub fn IMKStateSetting::to_string(Self) -> String
+pub fn IMKStateSetting::value_for_tag(Self, Int64, client~ : @Foundation.NSObject) -> @Foundation.NSObject?
+pub impl Eq for IMKStateSetting
+pub impl Hash for IMKStateSetting
+pub impl Show for IMKStateSetting
+pub impl IsIMKStateSetting for IMKStateSetting
+pub impl @Objc2Runtime.ObjCObject for IMKStateSetting
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsIMKCandidates {
+  fn as_imkcandidates(Self) -> IMKCandidates
+}
+
+pub(open) trait IsIMKInputController {
+  fn as_imkinputcontroller(Self) -> IMKInputController
+}
+
+pub(open) trait IsIMKMouseHandling {
+  fn as_imkmousehandling(Self) -> IMKMouseHandling
+}
+
+pub(open) trait IsIMKServer {
+  fn as_imkserver(Self) -> IMKServer
+}
+
+pub(open) trait IsIMKStateSetting {
+  fn as_imkstatesetting(Self) -> IMKStateSetting
+}

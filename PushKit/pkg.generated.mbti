@@ -1,0 +1,315 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/PushKit"
+
+import {
+  "opraying/objc2/Dispatch",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Objc2Runtime",
+}
+
+// Values
+pub fn pk_push_type_complication() -> String?
+
+pub fn pk_push_type_file_provider() -> String?
+
+pub fn pk_push_type_vo_ip() -> String?
+
+// Errors
+
+// Types and methods
+pub struct PKPushCredentials(@Objc2Runtime.Object)
+pub fn PKPushCredentials::access_instance_variables_directly() -> Bool
+pub fn PKPushCredentials::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PKPushCredentials::alloc() -> Self
+pub fn PKPushCredentials::as_nsobject(Self) -> @Foundation.NSObject
+pub fn PKPushCredentials::as_object(Self) -> @Objc2Runtime.Object
+pub fn PKPushCredentials::as_pkpushcredentials(Self) -> Self
+pub fn[S : @Foundation.ToNSString] PKPushCredentials::automatically_notifies_observers_for_key(S) -> Bool
+pub fn PKPushCredentials::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn PKPushCredentials::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] PKPushCredentials::cast(S) -> Self?
+pub fn PKPushCredentials::class() -> @Objc2Runtime.Class
+pub fn PKPushCredentials::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn PKPushCredentials::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn PKPushCredentials::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn PKPushCredentials::debug_description() -> String?
+pub fn PKPushCredentials::description() -> String?
+pub fn PKPushCredentials::equal(Self, Self) -> Bool
+pub fn PKPushCredentials::from_object(@Objc2Runtime.Object) -> Self
+pub fn PKPushCredentials::hash() -> UInt64
+pub fn PKPushCredentials::hash_combine(Self, Hasher) -> Unit
+pub fn PKPushCredentials::init(Self) -> Self
+pub fn PKPushCredentials::initialize() -> Unit
+pub fn PKPushCredentials::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn PKPushCredentials::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn PKPushCredentials::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] PKPushCredentials::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn PKPushCredentials::load() -> Unit
+pub fn PKPushCredentials::new() -> Self
+pub fn PKPushCredentials::not_equal(Self, Self) -> Bool
+pub fn PKPushCredentials::output(Self, &Logger) -> Unit
+pub fn PKPushCredentials::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn PKPushCredentials::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] PKPushCredentials::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn PKPushCredentials::set_version(Int64) -> Unit
+pub fn PKPushCredentials::static_class() -> @Objc2Runtime.Class?
+pub fn PKPushCredentials::superclass() -> @Objc2Runtime.Class
+pub fn PKPushCredentials::tap(Self, (Self) -> Unit) -> Self
+pub fn PKPushCredentials::to_string(Self) -> String
+pub fn PKPushCredentials::token(Self) -> @Foundation.NSData
+pub fn PKPushCredentials::type_(Self) -> String
+pub fn PKPushCredentials::use_stored_accessor() -> Bool
+pub fn PKPushCredentials::version() -> Int64
+pub impl Eq for PKPushCredentials
+pub impl Hash for PKPushCredentials
+pub impl Show for PKPushCredentials
+pub impl @Foundation.IsNSObject for PKPushCredentials
+pub impl @Objc2Runtime.ObjCObject for PKPushCredentials
+pub impl IsPKPushCredentials for PKPushCredentials
+
+pub struct PKPushPayload(@Objc2Runtime.Object)
+pub fn PKPushPayload::access_instance_variables_directly() -> Bool
+pub fn PKPushPayload::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PKPushPayload::alloc() -> Self
+pub fn PKPushPayload::as_nsobject(Self) -> @Foundation.NSObject
+pub fn PKPushPayload::as_object(Self) -> @Objc2Runtime.Object
+pub fn PKPushPayload::as_pkpushpayload(Self) -> Self
+pub fn[S : @Foundation.ToNSString] PKPushPayload::automatically_notifies_observers_for_key(S) -> Bool
+pub fn PKPushPayload::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn PKPushPayload::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] PKPushPayload::cast(S) -> Self?
+pub fn PKPushPayload::class() -> @Objc2Runtime.Class
+pub fn PKPushPayload::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn PKPushPayload::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn PKPushPayload::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn PKPushPayload::debug_description() -> String?
+pub fn PKPushPayload::description() -> String?
+pub fn PKPushPayload::dictionary_payload(Self) -> @Foundation.NSDictionary
+pub fn PKPushPayload::equal(Self, Self) -> Bool
+pub fn PKPushPayload::from_object(@Objc2Runtime.Object) -> Self
+pub fn PKPushPayload::hash() -> UInt64
+pub fn PKPushPayload::hash_combine(Self, Hasher) -> Unit
+pub fn PKPushPayload::init(Self) -> Self
+pub fn PKPushPayload::initialize() -> Unit
+pub fn PKPushPayload::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn PKPushPayload::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn PKPushPayload::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] PKPushPayload::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn PKPushPayload::load() -> Unit
+pub fn PKPushPayload::new() -> Self
+pub fn PKPushPayload::not_equal(Self, Self) -> Bool
+pub fn PKPushPayload::output(Self, &Logger) -> Unit
+pub fn PKPushPayload::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn PKPushPayload::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] PKPushPayload::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn PKPushPayload::set_version(Int64) -> Unit
+pub fn PKPushPayload::static_class() -> @Objc2Runtime.Class?
+pub fn PKPushPayload::superclass() -> @Objc2Runtime.Class
+pub fn PKPushPayload::tap(Self, (Self) -> Unit) -> Self
+pub fn PKPushPayload::to_string(Self) -> String
+pub fn PKPushPayload::type_(Self) -> String
+pub fn PKPushPayload::use_stored_accessor() -> Bool
+pub fn PKPushPayload::version() -> Int64
+pub impl Eq for PKPushPayload
+pub impl Hash for PKPushPayload
+pub impl Show for PKPushPayload
+pub impl @Foundation.IsNSObject for PKPushPayload
+pub impl @Objc2Runtime.ObjCObject for PKPushPayload
+pub impl IsPKPushPayload for PKPushPayload
+
+pub struct PKPushRegistry(@Objc2Runtime.Object)
+pub fn PKPushRegistry::access_instance_variables_directly() -> Bool
+pub fn PKPushRegistry::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PKPushRegistry::alloc() -> Self
+pub fn PKPushRegistry::as_nsobject(Self) -> @Foundation.NSObject
+pub fn PKPushRegistry::as_object(Self) -> @Objc2Runtime.Object
+pub fn PKPushRegistry::as_pkpushregistry(Self) -> Self
+pub fn[S : @Foundation.ToNSString] PKPushRegistry::automatically_notifies_observers_for_key(S) -> Bool
+pub fn PKPushRegistry::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn PKPushRegistry::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] PKPushRegistry::cast(S) -> Self?
+pub fn PKPushRegistry::class() -> @Objc2Runtime.Class
+pub fn PKPushRegistry::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn PKPushRegistry::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn PKPushRegistry::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn PKPushRegistry::debug_description() -> String?
+pub fn PKPushRegistry::delegate(Self) -> PKPushRegistryDelegate?
+pub fn PKPushRegistry::description() -> String?
+pub fn PKPushRegistry::desired_push_types(Self) -> @Foundation.NSSetOf[@Foundation.NSString]?
+pub fn PKPushRegistry::equal(Self, Self) -> Bool
+pub fn PKPushRegistry::from_object(@Objc2Runtime.Object) -> Self
+pub fn PKPushRegistry::hash() -> UInt64
+pub fn PKPushRegistry::hash_combine(Self, Hasher) -> Unit
+pub fn PKPushRegistry::init_with_queue(Self, @Dispatch.DispatchQueue?) -> Self
+pub fn PKPushRegistry::initialize() -> Unit
+pub fn PKPushRegistry::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn PKPushRegistry::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn PKPushRegistry::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] PKPushRegistry::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn PKPushRegistry::load() -> Unit
+pub fn PKPushRegistry::new() -> Self
+pub fn PKPushRegistry::new_with_queue(@Dispatch.DispatchQueue?) -> Self
+pub fn PKPushRegistry::not_equal(Self, Self) -> Bool
+pub fn PKPushRegistry::output(Self, &Logger) -> Unit
+pub fn[S : @Foundation.ToNSString] PKPushRegistry::push_token_for_type(Self, S) -> @Foundation.NSData?
+pub fn PKPushRegistry::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn PKPushRegistry::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn PKPushRegistry::set_delegate(Self, PKPushRegistryDelegate?) -> Unit
+pub fn PKPushRegistry::set_desired_push_types(Self, @Foundation.NSSetOf[@Foundation.NSString]?) -> Unit
+pub fn[S : @Foundation.ToNSString] PKPushRegistry::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn PKPushRegistry::set_version(Int64) -> Unit
+pub fn PKPushRegistry::static_class() -> @Objc2Runtime.Class?
+pub fn PKPushRegistry::superclass() -> @Objc2Runtime.Class
+pub fn PKPushRegistry::tap(Self, (Self) -> Unit) -> Self
+pub fn PKPushRegistry::to_string(Self) -> String
+pub fn PKPushRegistry::use_stored_accessor() -> Bool
+pub fn PKPushRegistry::version() -> Int64
+pub impl Eq for PKPushRegistry
+pub impl Hash for PKPushRegistry
+pub impl Show for PKPushRegistry
+pub impl @Foundation.IsNSObject for PKPushRegistry
+pub impl @Objc2Runtime.ObjCObject for PKPushRegistry
+pub impl IsPKPushRegistry for PKPushRegistry
+
+pub struct PKPushRegistryDelegate(@Objc2Runtime.Object)
+pub fn PKPushRegistryDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PKPushRegistryDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn PKPushRegistryDelegate::as_pkpushregistrydelegate(Self) -> Self
+pub fn[S : @Objc2Runtime.ObjCObject] PKPushRegistryDelegate::cast(S) -> Self?
+pub fn PKPushRegistryDelegate::equal(Self, Self) -> Bool
+pub fn PKPushRegistryDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn PKPushRegistryDelegate::hash(Self) -> Int32
+pub fn PKPushRegistryDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn PKPushRegistryDelegate::not_equal(Self, Self) -> Bool
+pub fn PKPushRegistryDelegate::on_did_invalidate_push_token_for_type(@Objc2Runtime.ClassDecl, (Self, PKPushRegistry, @Foundation.NSString) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn PKPushRegistryDelegate::on_did_receive_incoming_push_with_payload_for_type(@Objc2Runtime.ClassDecl, (Self, PKPushRegistry, PKPushPayload, @Foundation.NSString) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn PKPushRegistryDelegate::on_did_receive_incoming_push_with_payload_for_type_with(@Objc2Runtime.ClassDecl, (Self, PKPushRegistry, PKPushPayload, @Foundation.NSString, () -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn PKPushRegistryDelegate::on_did_receive_incoming_vo_ip_push_with_payload(@Objc2Runtime.ClassDecl, (Self, PKPushRegistry, PKPushPayload, PKVoIPPushMetadata, () -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn PKPushRegistryDelegate::on_did_update_push_credentials(@Objc2Runtime.ClassDecl, (Self, PKPushRegistry, PKPushCredentials, @Foundation.NSString) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn PKPushRegistryDelegate::output(Self, &Logger) -> Unit
+pub fn[S : @Foundation.ToNSString] PKPushRegistryDelegate::push_registry(Self, PKPushRegistry, did_invalidate_push_token_for_type~ : S) -> Unit
+pub fn[S : @Foundation.ToNSString] PKPushRegistryDelegate::push_registry_did_receive_incoming_push_with_payload(Self, PKPushRegistry, PKPushPayload, for_type~ : S) -> Unit
+pub async fn[S : @Foundation.ToNSString] PKPushRegistryDelegate::push_registry_did_receive_incoming_push_with_payload_for_type_async(Self, PKPushRegistry, PKPushPayload, S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] PKPushRegistryDelegate::push_registry_did_receive_incoming_push_with_payload_for_type_with_completion_handler(Self, PKPushRegistry, PKPushPayload, S, () -> Unit) -> Unit
+pub fn[S : @Foundation.ToNSString] PKPushRegistryDelegate::push_registry_did_receive_incoming_push_with_payload_for_type_with_completion_handler_raw(Self, PKPushRegistry, PKPushPayload, S, @Objc2Runtime.Block) -> Unit
+pub fn PKPushRegistryDelegate::push_registry_did_receive_incoming_vo_ip_push_with_payload(Self, PKPushRegistry, PKPushPayload, metadata~ : PKVoIPPushMetadata, with_completion_handler~ : () -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn PKPushRegistryDelegate::push_registry_did_receive_incoming_vo_ip_push_with_payload_metadata_async(Self, PKPushRegistry, PKPushPayload, PKVoIPPushMetadata) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKPushRegistryDelegate::push_registry_did_receive_incoming_vo_ip_push_with_payload_metadata_async_available() -> Bool
+pub fn PKPushRegistryDelegate::push_registry_did_receive_incoming_vo_ip_push_with_payload_raw(Self, PKPushRegistry, PKPushPayload, metadata~ : PKVoIPPushMetadata, with_completion_handler~ : @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKPushRegistryDelegate::push_registry_did_receive_incoming_vo_ip_push_with_payload_raw_available() -> Bool
+pub fn[S : @Foundation.ToNSString] PKPushRegistryDelegate::push_registry_did_update_push_credentials(Self, PKPushRegistry, PKPushCredentials, for_type~ : S) -> Unit
+pub fn PKPushRegistryDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn PKPushRegistryDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn PKPushRegistryDelegate::to_string(Self) -> String
+pub impl Eq for PKPushRegistryDelegate
+pub impl Hash for PKPushRegistryDelegate
+pub impl Show for PKPushRegistryDelegate
+pub impl @Objc2Runtime.ObjCObject for PKPushRegistryDelegate
+pub impl IsPKPushRegistryDelegate for PKPushRegistryDelegate
+
+pub struct PKVoIPPushMetadata(@Objc2Runtime.Object)
+pub fn PKVoIPPushMetadata::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKVoIPPushMetadata::access_instance_variables_directly_available() -> Bool
+pub fn PKVoIPPushMetadata::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PKVoIPPushMetadata::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn PKVoIPPushMetadata::alloc_available() -> Bool
+pub fn PKVoIPPushMetadata::as_nsobject(Self) -> @Foundation.NSObject
+pub fn PKVoIPPushMetadata::as_object(Self) -> @Objc2Runtime.Object
+pub fn PKVoIPPushMetadata::as_pkvoippushmetadata(Self) -> Self
+pub fn[S : @Foundation.ToNSString] PKVoIPPushMetadata::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKVoIPPushMetadata::automatically_notifies_observers_for_key_available() -> Bool
+pub fn PKVoIPPushMetadata::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKVoIPPushMetadata::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn PKVoIPPushMetadata::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKVoIPPushMetadata::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] PKVoIPPushMetadata::cast(S) -> Self?
+pub fn PKVoIPPushMetadata::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn PKVoIPPushMetadata::class_available() -> Bool
+pub fn PKVoIPPushMetadata::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn PKVoIPPushMetadata::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn PKVoIPPushMetadata::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn PKVoIPPushMetadata::class_for_keyed_unarchiver_available() -> Bool
+pub fn PKVoIPPushMetadata::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKVoIPPushMetadata::conforms_to_protocol_available() -> Bool
+pub fn PKVoIPPushMetadata::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn PKVoIPPushMetadata::debug_description_available() -> Bool
+pub fn PKVoIPPushMetadata::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn PKVoIPPushMetadata::description_available() -> Bool
+pub fn PKVoIPPushMetadata::equal(Self, Self) -> Bool
+pub fn PKVoIPPushMetadata::from_object(@Objc2Runtime.Object) -> Self
+pub fn PKVoIPPushMetadata::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn PKVoIPPushMetadata::hash_available() -> Bool
+pub fn PKVoIPPushMetadata::hash_combine(Self, Hasher) -> Unit
+pub fn PKVoIPPushMetadata::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn PKVoIPPushMetadata::init_available() -> Bool
+pub fn PKVoIPPushMetadata::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKVoIPPushMetadata::initialize_available() -> Bool
+pub fn PKVoIPPushMetadata::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn PKVoIPPushMetadata::instance_method_signature_for_selector_available() -> Bool
+pub fn PKVoIPPushMetadata::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKVoIPPushMetadata::instances_respond_to_selector_available() -> Bool
+pub fn PKVoIPPushMetadata::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKVoIPPushMetadata::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] PKVoIPPushMetadata::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn PKVoIPPushMetadata::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn PKVoIPPushMetadata::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKVoIPPushMetadata::load_available() -> Bool
+pub fn PKVoIPPushMetadata::must_report(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKVoIPPushMetadata::must_report_available() -> Bool
+pub fn PKVoIPPushMetadata::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn PKVoIPPushMetadata::new_available() -> Bool
+pub fn PKVoIPPushMetadata::not_equal(Self, Self) -> Bool
+pub fn PKVoIPPushMetadata::output(Self, &Logger) -> Unit
+pub fn PKVoIPPushMetadata::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKVoIPPushMetadata::resolve_class_method_available() -> Bool
+pub fn PKVoIPPushMetadata::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKVoIPPushMetadata::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] PKVoIPPushMetadata::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKVoIPPushMetadata::set_keys_available() -> Bool
+pub fn PKVoIPPushMetadata::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKVoIPPushMetadata::set_version_available() -> Bool
+pub fn PKVoIPPushMetadata::static_class() -> @Objc2Runtime.Class?
+pub fn PKVoIPPushMetadata::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn PKVoIPPushMetadata::superclass_available() -> Bool
+pub fn PKVoIPPushMetadata::tap(Self, (Self) -> Unit) -> Self
+pub fn PKVoIPPushMetadata::to_string(Self) -> String
+pub fn PKVoIPPushMetadata::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKVoIPPushMetadata::use_stored_accessor_available() -> Bool
+pub fn PKVoIPPushMetadata::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn PKVoIPPushMetadata::version_available() -> Bool
+pub impl Eq for PKVoIPPushMetadata
+pub impl Hash for PKVoIPPushMetadata
+pub impl Show for PKVoIPPushMetadata
+pub impl @Foundation.IsNSObject for PKVoIPPushMetadata
+pub impl @Objc2Runtime.ObjCObject for PKVoIPPushMetadata
+pub impl IsPKVoIPPushMetadata for PKVoIPPushMetadata
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsPKPushCredentials {
+  fn as_pkpushcredentials(Self) -> PKPushCredentials
+}
+
+pub(open) trait IsPKPushPayload {
+  fn as_pkpushpayload(Self) -> PKPushPayload
+}
+
+pub(open) trait IsPKPushRegistry {
+  fn as_pkpushregistry(Self) -> PKPushRegistry
+}
+
+pub(open) trait IsPKPushRegistryDelegate {
+  fn as_pkpushregistrydelegate(Self) -> PKPushRegistryDelegate
+}
+
+pub(open) trait IsPKVoIPPushMetadata {
+  fn as_pkvoippushmetadata(Self) -> PKVoIPPushMetadata
+}

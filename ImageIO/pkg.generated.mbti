@@ -1,0 +1,2056 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/ImageIO"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/objc2/CoreFoundation",
+  "opraying/objc2/CoreGraphics",
+  "opraying/objc2/Objc2Runtime",
+}
+
+// Values
+pub const IIO_HAS_IOSURFACE : Int64 = 1
+
+pub const IMAGEIO_PNG_FILTER_AVG : Int64 = 64
+
+pub const IMAGEIO_PNG_FILTER_NONE : Int64 = 8
+
+pub const IMAGEIO_PNG_FILTER_PAETH : Int64 = 128
+
+pub const IMAGEIO_PNG_FILTER_SUB : Int64 = 16
+
+pub const IMAGEIO_PNG_FILTER_UP : Int64 = 32
+
+pub const IMAGEIO_PNG_NO_FILTERS : Int64 = 0
+
+pub fn adopt_cgimagedestination(CGImageDestination) -> CGImageDestination?
+
+pub fn adopt_cgimagedestination_retained(CGImageDestination) -> @Objc2Runtime.CFRetained[CGImageDestination]?
+
+pub fn adopt_cgimagemetadata(CGImageMetadata) -> CGImageMetadata?
+
+pub fn adopt_cgimagemetadata_retained(CGImageMetadata) -> @Objc2Runtime.CFRetained[CGImageMetadata]?
+
+pub fn adopt_cgimagemetadatatag(CGImageMetadataTag) -> CGImageMetadataTag?
+
+pub fn adopt_cgimagemetadatatag_retained(CGImageMetadataTag) -> @Objc2Runtime.CFRetained[CGImageMetadataTag]?
+
+pub fn adopt_cgimagesource(CGImageSource) -> CGImageSource?
+
+pub fn adopt_cgimagesource_retained(CGImageSource) -> @Objc2Runtime.CFRetained[CGImageSource]?
+
+pub fn adopt_cgmutableimagemetadata(CGMutableImageMetadata) -> CGMutableImageMetadata?
+
+pub fn adopt_cgmutableimagemetadata_retained(CGMutableImageMetadata) -> @Objc2Runtime.CFRetained[CGMutableImageMetadata]?
+
+pub fn cg_animate_image_at_url_with_block(@CoreFoundation.CFURL, @CoreFoundation.CFDictionary?, (UInt64, @CoreGraphics.CGImage) -> Bool) -> Unit raise @Objc2Runtime.StatusError
+
+pub fn cg_animate_image_at_url_with_block_raw(@CoreFoundation.CFURL, @CoreFoundation.CFDictionary?, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.StatusError
+
+pub fn cg_animate_image_at_url_with_block_raw_status(@CoreFoundation.CFURL, @CoreFoundation.CFDictionary?, @Objc2Runtime.Block) -> Int32
+
+pub fn[S : @CoreFoundation.AsCFData] cg_animate_image_data_with_block(S, @CoreFoundation.CFDictionary?, (UInt64, @CoreGraphics.CGImage) -> Bool) -> Unit raise @Objc2Runtime.StatusError
+
+pub fn[S : @CoreFoundation.AsCFData] cg_animate_image_data_with_block_raw(S, @CoreFoundation.CFDictionary?, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.StatusError
+
+pub fn[S : @CoreFoundation.AsCFData] cg_animate_image_data_with_block_raw_status(S, @CoreFoundation.CFDictionary?, @Objc2Runtime.Block) -> Int32
+
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFDictionary] cg_image_destination_add_auxiliary_data_info(CGImageDestination, S, S2) -> Unit
+
+pub fn cg_image_destination_add_image(CGImageDestination, @CoreGraphics.CGImage, @CoreFoundation.CFDictionary?) -> Unit
+
+pub fn cg_image_destination_add_image_and_metadata(CGImageDestination, @CoreGraphics.CGImage, CGImageMetadata?, @CoreFoundation.CFDictionary?) -> Unit
+
+pub fn cg_image_destination_add_image_from_source(CGImageDestination, CGImageSource, UInt64, @CoreFoundation.CFDictionary?) -> Unit
+
+pub fn cg_image_destination_copy_image_source(CGImageDestination, CGImageSource, @CoreFoundation.CFDictionary?) -> Bool raise @Objc2Runtime.CocoaError
+
+pub fn cg_image_destination_copy_type_identifiers() -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]?
+
+pub fn[S : @CoreFoundation.AsCFString] cg_image_destination_create_with_data(@CoreFoundation.CFMutableData, S, UInt64, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CGImageDestination]?
+
+pub fn[S : @CoreFoundation.AsCFString] cg_image_destination_create_with_data_consumer(@CoreGraphics.CGDataConsumer, S, UInt64, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CGImageDestination]?
+
+pub fn[S : @CoreFoundation.AsCFString] cg_image_destination_create_with_url(@CoreFoundation.CFURL, S, UInt64, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CGImageDestination]?
+
+pub fn cg_image_destination_finalize(CGImageDestination) -> Bool
+
+pub fn cg_image_destination_get_type_id() -> UInt64
+
+pub fn cg_image_destination_set_properties(CGImageDestination, @CoreFoundation.CFDictionary?) -> Unit
+
+pub fn cg_image_encode_to_bytes(@CoreGraphics.CGImage, String) -> Bytes?
+
+pub fn[S : @CoreFoundation.AsCFString] cg_image_metadata_copy_string_value_with_path(CGImageMetadata, CGImageMetadataTag?, S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]?
+
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] cg_image_metadata_copy_tag_matching_image_property(CGImageMetadata, S, S2) -> @Objc2Runtime.CFRetained[CGImageMetadataTag]?
+
+pub fn[S : @CoreFoundation.AsCFString] cg_image_metadata_copy_tag_with_path(CGImageMetadata, CGImageMetadataTag?, S) -> @Objc2Runtime.CFRetained[CGImageMetadataTag]?
+
+pub fn cg_image_metadata_copy_tags(CGImageMetadata) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]?
+
+pub fn[S : @CoreFoundation.AsCFData] cg_image_metadata_create_from_xmp_data(S) -> @Objc2Runtime.CFRetained[CGImageMetadata]?
+
+pub fn cg_image_metadata_create_mutable() -> @Objc2Runtime.CFRetained[CGMutableImageMetadata]?
+
+pub fn cg_image_metadata_create_mutable_copy(CGImageMetadata) -> @Objc2Runtime.CFRetained[CGMutableImageMetadata]?
+
+pub fn cg_image_metadata_create_xmp_data(CGImageMetadata, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]?
+
+pub fn cg_image_metadata_enumerate_tags_using_block(CGImageMetadata, @CoreFoundation.CFString?, @CoreFoundation.CFDictionary?, (@CoreFoundation.CFString, CGImageMetadataTag) -> Bool) -> Unit
+
+pub fn cg_image_metadata_enumerate_tags_using_block_raw(CGImageMetadata, @CoreFoundation.CFString?, @CoreFoundation.CFDictionary?, @Objc2Runtime.Block) -> Unit
+
+pub fn cg_image_metadata_get_type_id() -> UInt64
+
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] cg_image_metadata_register_namespace_for_prefix(CGMutableImageMetadata, S, S2) -> Bool raise @Objc2Runtime.CocoaError
+
+pub fn[S : @CoreFoundation.AsCFString] cg_image_metadata_remove_tag_with_path(CGMutableImageMetadata, CGImageMetadataTag?, S) -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] cg_image_metadata_set_tag_with_path(CGMutableImageMetadata, CGImageMetadataTag?, S, CGImageMetadataTag) -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString, S3 : @Objc2Runtime.IsCFType] cg_image_metadata_set_value_matching_image_property(CGMutableImageMetadata, S, S2, S3) -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] cg_image_metadata_set_value_with_path(CGMutableImageMetadata, CGImageMetadataTag?, S, S2) -> Bool
+
+pub fn cg_image_metadata_tag_copy_name(CGImageMetadataTag) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]?
+
+pub fn cg_image_metadata_tag_copy_namespace(CGImageMetadataTag) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]?
+
+pub fn cg_image_metadata_tag_copy_prefix(CGImageMetadataTag) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]?
+
+pub fn cg_image_metadata_tag_copy_qualifiers(CGImageMetadataTag) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]?
+
+pub fn cg_image_metadata_tag_copy_value(CGImageMetadataTag) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?
+
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString, S3 : @Objc2Runtime.IsCFType] cg_image_metadata_tag_create(S, @CoreFoundation.CFString?, S2, CGImageMetadataType, S3) -> @Objc2Runtime.CFRetained[CGImageMetadataTag]?
+
+pub fn cg_image_metadata_tag_get_type(CGImageMetadataTag) -> CGImageMetadataType
+
+pub fn cg_image_metadata_tag_get_type_id() -> UInt64
+
+pub fn[S : @CoreFoundation.AsCFString] cg_image_source_copy_auxiliary_data_info_at_index(CGImageSource, UInt64, S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]?
+
+pub fn cg_image_source_copy_metadata_at_index(CGImageSource, UInt64, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CGImageMetadata]?
+
+pub fn cg_image_source_copy_properties(CGImageSource, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]?
+
+pub fn cg_image_source_copy_properties_at_index(CGImageSource, UInt64, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]?
+
+pub fn cg_image_source_copy_type_identifiers() -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]?
+
+pub fn cg_image_source_create_image_at_index(CGImageSource, UInt64, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[@CoreGraphics.CGImage]?
+
+pub fn cg_image_source_create_incremental(@CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CGImageSource]?
+
+pub fn cg_image_source_create_thumbnail(CGImageSource, UInt64, Int32, transform? : Bool, cache_immediately? : Bool) -> @Objc2Runtime.CFRetained[@CoreGraphics.CGImage]?
+
+pub fn cg_image_source_create_thumbnail_at_index(CGImageSource, UInt64, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[@CoreGraphics.CGImage]?
+
+pub fn[S : @CoreFoundation.AsCFData] cg_image_source_create_with_data(S, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CGImageSource]?
+
+pub fn cg_image_source_create_with_data_provider(@CoreGraphics.CGDataProvider, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CGImageSource]?
+
+pub fn cg_image_source_create_with_url(@CoreFoundation.CFURL, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CGImageSource]?
+
+pub fn cg_image_source_decode_rgba(Bytes, max_side? : Int32, premultiplied? : Bool, srgb? : Bool) -> (Int32, Int32, Bytes)?
+
+pub fn cg_image_source_frame_delay_ms_at(CGImageSource, UInt64) -> Int32
+
+pub fn cg_image_source_from_bytes(Bytes) -> @Objc2Runtime.CFRetained[CGImageSource]?
+
+pub fn[D : @CoreFoundation.AsCFData] cg_image_source_from_data(D) -> @Objc2Runtime.CFRetained[CGImageSource]?
+
+pub fn cg_image_source_get_count(CGImageSource) -> UInt64
+
+pub fn cg_image_source_get_primary_image_index(CGImageSource) -> UInt64
+
+pub fn cg_image_source_get_status(CGImageSource) -> CGImageSourceStatus
+
+pub fn cg_image_source_get_status_at_index(CGImageSource, UInt64) -> CGImageSourceStatus
+
+pub fn cg_image_source_get_type(CGImageSource) -> @CoreFoundation.CFString?
+
+pub fn cg_image_source_get_type_id() -> UInt64
+
+pub fn cg_image_source_image_at(CGImageSource, UInt64) -> @Objc2Runtime.CFRetained[@CoreGraphics.CGImage]?
+
+pub fn cg_image_source_orientation_at(CGImageSource, UInt64) -> Int32
+
+pub fn cg_image_source_oriented_dimensions_at(CGImageSource, UInt64) -> (Int64, Int64)?
+
+pub fn cg_image_source_pixel_dimensions_at(CGImageSource, UInt64) -> (Int64, Int64)?
+
+pub fn cg_image_source_properties_at(CGImageSource, UInt64) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]?
+
+pub fn cg_image_source_remove_cache_at_index(CGImageSource, UInt64) -> Unit
+
+pub fn[S : @CoreFoundation.AsCFArray] cg_image_source_set_allowable_types(S) -> Unit raise
+
+pub fn cg_image_source_set_allowable_types_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFArray] cg_image_source_set_allowable_types_status(S) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn cg_image_source_set_allowable_types_status_available() -> Bool
+
+pub fn cg_image_source_type_str(CGImageSource) -> String?
+
+pub fn[S : @CoreFoundation.AsCFData] cg_image_source_update_data(CGImageSource, S, Bool) -> Unit
+
+pub fn cg_image_source_update_data_provider(CGImageSource, @CoreGraphics.CGDataProvider, Bool) -> Unit
+
+pub let kCGImageAnimationStatus_AllocationFailure : Int32
+
+pub let kCGImageAnimationStatus_CorruptInputImage : Int32
+
+pub let kCGImageAnimationStatus_IncompleteInputImage : Int32
+
+pub let kCGImageAnimationStatus_ParameterError : Int32
+
+pub let kCGImageAnimationStatus_UnsupportedFormat : Int32
+
+pub let kCGImageMetadataErrorBadArgument : Int32
+
+pub let kCGImageMetadataErrorConflictingArguments : Int32
+
+pub let kCGImageMetadataErrorPrefixConflict : Int32
+
+pub let kCGImageMetadataErrorUnknown : Int32
+
+pub let kCGImageMetadataErrorUnsupportedFormat : Int32
+
+pub let kCGImageMetadataTypeAlternateArray : Int32
+
+pub let kCGImageMetadataTypeAlternateText : Int32
+
+pub let kCGImageMetadataTypeArrayOrdered : Int32
+
+pub let kCGImageMetadataTypeArrayUnordered : Int32
+
+pub let kCGImageMetadataTypeDefault : Int32
+
+pub let kCGImageMetadataTypeInvalid : Int32
+
+pub let kCGImageMetadataTypeString : Int32
+
+pub let kCGImageMetadataTypeStructure : Int32
+
+pub let kCGImagePropertyOrientationDown : UInt32
+
+pub let kCGImagePropertyOrientationDownMirrored : UInt32
+
+pub let kCGImagePropertyOrientationLeft : UInt32
+
+pub let kCGImagePropertyOrientationLeftMirrored : UInt32
+
+pub let kCGImagePropertyOrientationRight : UInt32
+
+pub let kCGImagePropertyOrientationRightMirrored : UInt32
+
+pub let kCGImagePropertyOrientationUp : UInt32
+
+pub let kCGImagePropertyOrientationUpMirrored : UInt32
+
+pub let kCGImageStatusComplete : Int32
+
+pub let kCGImageStatusIncomplete : Int32
+
+pub let kCGImageStatusInvalidData : Int32
+
+pub let kCGImageStatusReadingHeader : Int32
+
+pub let kCGImageStatusUnexpectedEOF : Int32
+
+pub let kCGImageStatusUnknownType : Int32
+
+pub let kCGImageTGACompressionNone : UInt32
+
+pub let kCGImageTGACompressionRLE : UInt32
+
+pub fn k_cf_error_domain_cg_image_metadata() -> @CoreFoundation.CFString?
+
+pub fn k_cg_compute_hdr_stats() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_animation_delay_time() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_animation_loop_count() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_animation_start_index() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_auxiliary_data_info_color_space() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_auxiliary_data_info_data() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_auxiliary_data_info_data_description() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_auxiliary_data_info_metadata() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_auxiliary_data_type_depth() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_auxiliary_data_type_disparity() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_auxiliary_data_type_hdr_gain_map() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_auxiliary_data_type_iso_gain_map() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_auxiliary_data_type_portrait_effects_matte() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_auxiliary_data_type_semantic_segmentation_glasses_matte() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_auxiliary_data_type_semantic_segmentation_hair_matte() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_auxiliary_data_type_semantic_segmentation_skin_matte() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_auxiliary_data_type_semantic_segmentation_sky_matte() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_auxiliary_data_type_semantic_segmentation_teeth_matte() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_destination_background_color() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_destination_date_time() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_destination_embed_thumbnail() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_destination_encode_alternate_color_space() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_destination_encode_base_color_space() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_destination_encode_base_is_sdr() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_destination_encode_base_pixel_format_request() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_destination_encode_gain_map_pixel_format_request() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_destination_encode_gain_map_subsample_factor() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_destination_encode_generate_gain_map_with_base_image() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_destination_encode_is_base_image() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_destination_encode_request() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_destination_encode_request_options() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_destination_encode_to_iso_gainmap() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_destination_encode_to_isohdr() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_destination_encode_to_sdr() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_destination_encode_tonemap_mode() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_destination_image_max_pixel_size() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_destination_lossy_compression_quality() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_destination_merge_metadata() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_destination_metadata() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_destination_optimize_color_for_sharing() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_destination_orientation() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_destination_preserve_gain_map() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_metadata_enumerate_recursively() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_metadata_namespace_dublin_core() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_metadata_namespace_exif() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_metadata_namespace_exif_aux() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_metadata_namespace_exif_ex() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_metadata_namespace_iptc_core() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_metadata_namespace_iptc_extension() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_metadata_namespace_photoshop() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_metadata_namespace_tiff() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_metadata_namespace_xmp_basic() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_metadata_namespace_xmp_rights() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_metadata_prefix_dublin_core() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_metadata_prefix_exif() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_metadata_prefix_exif_aux() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_metadata_prefix_exif_ex() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_metadata_prefix_iptc_core() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_metadata_prefix_iptc_extension() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_metadata_prefix_photoshop() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_metadata_prefix_tiff() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_metadata_prefix_xmp_basic() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_metadata_prefix_xmp_rights() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_metadata_should_exclude_gps() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_metadata_should_exclude_xmp() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property8_bim_dictionary() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property8_bim_layer_names() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property8_bim_version() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_apng_canvas_pixel_height() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_apng_canvas_pixel_width() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_apng_delay_time() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_apng_frame_info_array() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_apng_loop_count() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_apng_unclamped_delay_time() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_astc_block_size() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_astc_block_size4x4() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_astc_block_size8x8() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_astc_encoder() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_auxiliary_data() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_auxiliary_data_type() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_avis_dictionary() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_bc_encoder() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_bc_format() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_bytes_per_row() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_ciff_camera_serial_number() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_ciff_continuous_drive() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_ciff_description() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_ciff_dictionary() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_ciff_firmware() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_ciff_flash_exposure_comp() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_ciff_focus_mode() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_ciff_image_file_name() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_ciff_image_name() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_ciff_image_serial_number() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_ciff_lens_max_mm() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_ciff_lens_min_mm() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_ciff_lens_model() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_ciff_measured_ev() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_ciff_metering_mode() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_ciff_owner_name() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_ciff_record_id() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_ciff_release_method() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_ciff_release_timing() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_ciff_self_timing_time() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_ciff_shooting_mode() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_ciff_white_balance_index() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_color_model() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_color_model_cmyk() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_color_model_gray() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_color_model_lab() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_color_model_rgb() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_depth() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_active_area() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_analog_balance() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_anti_alias_strength() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_as_shot_icc_profile() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_as_shot_neutral() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_as_shot_pre_profile_matrix() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_as_shot_profile_name() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_as_shot_white_xy() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_backward_version() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_baseline_exposure() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_baseline_exposure_offset() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_baseline_noise() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_baseline_sharpness() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_bayer_green_split() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_best_quality_scale() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_black_level() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_black_level_delta_h() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_black_level_delta_v() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_black_level_repeat_dim() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_calibration_illuminant1() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_calibration_illuminant2() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_camera_calibration1() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_camera_calibration2() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_camera_calibration_signature() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_camera_serial_number() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_chroma_blur_radius() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_color_matrix1() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_color_matrix2() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_colorimetric_reference() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_current_icc_profile() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_current_pre_profile_matrix() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_default_black_render() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_default_crop_origin() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_default_crop_size() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_default_scale() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_default_user_crop() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_dictionary() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_extra_camera_profiles() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_fix_vignette_radial() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_forward_matrix1() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_forward_matrix2() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_lens_info() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_linear_response_limit() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_linearization_table() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_localized_camera_model() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_maker_note_safety() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_masked_areas() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_new_raw_image_digest() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_noise_profile() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_noise_reduction_applied() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_opcode_list1() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_opcode_list2() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_opcode_list3() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_original_best_quality_final_size() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_original_default_crop_size() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_original_default_final_size() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_original_raw_file_data() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_original_raw_file_digest() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_original_raw_file_name() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_preview_application_name() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_preview_application_version() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_preview_color_space() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_preview_date_time() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_preview_settings_digest() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_preview_settings_name() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_private_data() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_profile_calibration_signature() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_profile_copyright() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_profile_embed_policy() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_profile_hue_sat_map_data1() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_profile_hue_sat_map_data2() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_profile_hue_sat_map_dims() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_profile_hue_sat_map_encoding() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_profile_look_table_data() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_profile_look_table_dims() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_profile_look_table_encoding() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_profile_name() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_profile_tone_curve() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_raw_data_unique_id() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_raw_image_digest() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_raw_to_preview_gain() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_reduction_matrix1() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_reduction_matrix2() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_row_interleave_factor() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_shadow_scale() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_sub_tile_block_size() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_unique_camera_model() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_version() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_warp_fisheye() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_warp_rectilinear() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dng_white_level() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dngcfa_layout() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dngcfa_plane_color() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dpi_height() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_dpi_width() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_encoder() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_aperture_value() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_aux_dictionary() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_aux_firmware() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_aux_flash_compensation() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_aux_image_number() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_aux_lens_id() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_aux_lens_info() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_aux_lens_model() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_aux_lens_serial_number() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_aux_owner_name() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_aux_serial_number() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_body_serial_number() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_brightness_value() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_camera_owner_name() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_cfa_pattern() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_color_space() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_components_configuration() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_composite_image() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_compressed_bits_per_pixel() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_contrast() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_custom_rendered() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_date_time_digitized() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_date_time_original() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_device_setting_description() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_dictionary() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_digital_zoom_ratio() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_exposure_bias_value() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_exposure_index() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_exposure_mode() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_exposure_program() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_exposure_time() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_f_number() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_file_source() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_flash() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_flash_energy() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_flash_pix_version() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_focal_len_in35mm_film() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_focal_length() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_focal_plane_resolution_unit() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_focal_plane_x_resolution() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_focal_plane_y_resolution() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_gain_control() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_gamma() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_image_unique_id() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_iso_speed() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_iso_speed_latitudeyyy() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_iso_speed_latitudezzz() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_iso_speed_ratings() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_lens_make() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_lens_model() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_lens_serial_number() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_lens_specification() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_light_source() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_maker_note() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_max_aperture_value() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_metering_mode() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_oecf() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_offset_time() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_offset_time_digitized() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_offset_time_original() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_pixel_x_dimension() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_pixel_y_dimension() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_recommended_exposure_index() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_related_sound_file() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_saturation() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_scene_capture_type() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_scene_type() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_sensing_method() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_sensitivity_type() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_sharpness() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_shutter_speed_value() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_source_exposure_times_of_composite_image() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_source_image_number_of_composite_image() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_spatial_frequency_response() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_spectral_sensitivity() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_standard_output_sensitivity() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_subject_area() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_subject_dist_range() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_subject_distance() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_subject_location() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_subsec_time() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_subsec_time_digitized() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_subsec_time_orginal() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_subsec_time_original() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_user_comment() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_version() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_exif_white_balance() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_file_contents_dictionary() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_file_size() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_gif_canvas_pixel_height() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_gif_canvas_pixel_width() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_gif_delay_time() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_gif_dictionary() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_gif_frame_info_array() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_gif_has_global_color_map() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_gif_image_color_map() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_gif_loop_count() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_gif_unclamped_delay_time() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_gps_altitude() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_gps_altitude_ref() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_gps_area_information() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_gps_date_stamp() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_gps_dest_bearing() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_gps_dest_bearing_ref() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_gps_dest_distance() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_gps_dest_distance_ref() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_gps_dest_latitude() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_gps_dest_latitude_ref() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_gps_dest_longitude() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_gps_dest_longitude_ref() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_gps_dictionary() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_gps_differental() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_gps_img_direction() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_gps_img_direction_ref() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_gps_latitude() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_gps_latitude_ref() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_gps_longitude() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_gps_longitude_ref() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_gps_map_datum() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_gps_measure_mode() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_gps_processing_method() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_gps_satellites() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_gps_speed() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_gps_speed_ref() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_gps_status() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_gps_time_stamp() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_gps_track() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_gps_track_ref() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_gps_version() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_gpsdop() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_gpsh_positioning_error() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_group_image_baseline() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_group_image_disparity_adjustment() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_group_image_index_left() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_group_image_index_monoscopic() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_group_image_index_right() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_group_image_is_alternate_image() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_group_image_is_left_image() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_group_image_is_monoscopic_image() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_group_image_is_right_image() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_group_image_stereo_aggressors() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_group_images_alternate() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_group_index() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_group_monoscopic_image_location() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_group_type() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_group_type_alternate() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_group_type_stereo_pair() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_groups() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_has_alpha() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_heics_canvas_pixel_height() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_heics_canvas_pixel_width() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_heics_delay_time() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_heics_dictionary() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_heics_frame_info_array() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_heics_loop_count() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_heics_unclamped_delay_time() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_heif_dictionary() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_height() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_image_count() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_image_index() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_images() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_action_advised() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_byline() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_byline_title() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_caption_abstract() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_category() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_city() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_contact() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_contact_info_address() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_contact_info_city() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_contact_info_country() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_contact_info_emails() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_contact_info_phones() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_contact_info_postal_code() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_contact_info_state_province() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_contact_info_web_urls() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_content_location_code() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_content_location_name() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_copyright_notice() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_country_primary_location_code() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_country_primary_location_name() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_creator_contact_info() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_credit() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_date_created() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_dictionary() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_digital_creation_date() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_digital_creation_time() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_edit_status() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_editorial_update() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_expiration_date() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_expiration_time() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_about_cv_term() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_about_cv_term_cv_id() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_about_cv_term_id() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_about_cv_term_name() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_about_cv_term_refined_about() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_addl_model_info() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_artwork_circa_date_created() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_artwork_content_description() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_artwork_contribution_description() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_artwork_copyright_notice() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_artwork_copyright_owner_id() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_artwork_copyright_owner_name() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_artwork_creator() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_artwork_creator_id() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_artwork_date_created() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_artwork_licensor_id() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_artwork_licensor_name() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_artwork_or_object() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_artwork_physical_description() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_artwork_source() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_artwork_source_inv_url() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_artwork_source_inventory_no() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_artwork_style_period() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_artwork_title() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_audio_bitrate() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_audio_bitrate_mode() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_audio_channel_count() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_circa_date_created() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_container_format() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_container_format_identifier() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_container_format_name() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_contributor() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_contributor_identifier() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_contributor_name() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_contributor_role() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_controlled_vocabulary_term() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_copyright_year() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_creator() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_creator_identifier() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_creator_name() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_creator_role() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_data_on_screen() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_data_on_screen_region() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_data_on_screen_region_d() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_data_on_screen_region_h() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_data_on_screen_region_text() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_data_on_screen_region_unit() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_data_on_screen_region_w() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_data_on_screen_region_x() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_data_on_screen_region_y() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_digital_image_guid() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_digital_source_file_type() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_digital_source_type() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_dopesheet() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_dopesheet_link() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_dopesheet_link_link() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_dopesheet_link_link_qualifier() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_embd_enc_rights_expr() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_embedded_encoded_rights_expr() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_embedded_encoded_rights_expr_lang_id() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_embedded_encoded_rights_expr_type() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_episode() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_episode_identifier() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_episode_name() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_episode_number() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_event() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_external_metadata_link() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_feed_identifier() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_genre() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_genre_cv_id() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_genre_cv_term_id() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_genre_cv_term_name() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_genre_cv_term_refined_about() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_headline() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_iptc_last_edited() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_linked_enc_rights_expr() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_linked_encoded_rights_expr() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_linked_encoded_rights_expr_lang_id() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_linked_encoded_rights_expr_type() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_location_city() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_location_country_code() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_location_country_name() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_location_created() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_location_gps_altitude() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_location_gps_latitude() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_location_gps_longitude() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_location_identifier() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_location_location_id() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_location_location_name() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_location_province_state() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_location_shown() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_location_sublocation() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_location_world_region() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_max_avail_height() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_max_avail_width() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_model_age() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_organisation_in_image_code() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_organisation_in_image_name() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_person_heard() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_person_heard_identifier() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_person_heard_name() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_person_in_image() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_person_in_image_characteristic() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_person_in_image_cv_term_cv_id() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_person_in_image_cv_term_id() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_person_in_image_cv_term_name() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_person_in_image_cv_term_refined_about() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_person_in_image_description() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_person_in_image_id() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_person_in_image_name() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_person_in_image_w_details() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_product_in_image() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_product_in_image_description() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_product_in_image_gtin() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_product_in_image_name() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_publication_event() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_publication_event_date() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_publication_event_identifier() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_publication_event_name() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_rating() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_rating_rating_region() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_rating_region_city() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_rating_region_country_code() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_rating_region_country_name() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_rating_region_gps_altitude() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_rating_region_gps_latitude() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_rating_region_gps_longitude() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_rating_region_identifier() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_rating_region_location_id() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_rating_region_location_name() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_rating_region_province_state() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_rating_region_sublocation() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_rating_region_world_region() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_rating_scale_max_value() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_rating_scale_min_value() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_rating_source_link() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_rating_value() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_rating_value_logo_link() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_registry_entry_role() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_registry_id() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_registry_item_id() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_registry_organisation_id() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_release_ready() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_season() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_season_identifier() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_season_name() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_season_number() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_series() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_series_identifier() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_series_name() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_shown_event() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_shown_event_identifier() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_shown_event_name() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_storyline_identifier() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_stream_ready() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_style_period() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_supply_chain_source() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_supply_chain_source_identifier() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_supply_chain_source_name() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_temporal_coverage() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_temporal_coverage_from() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_temporal_coverage_to() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_transcript() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_transcript_link() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_transcript_link_link() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_transcript_link_link_qualifier() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_video_bitrate() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_video_bitrate_mode() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_video_display_aspect_ratio() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_video_encoding_profile() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_video_shot_type() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_video_shot_type_identifier() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_video_shot_type_name() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_video_streams_count() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_visual_color() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_workflow_tag() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_workflow_tag_cv_id() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_workflow_tag_cv_term_id() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_workflow_tag_cv_term_name() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_ext_workflow_tag_cv_term_refined_about() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_fixture_identifier() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_headline() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_image_orientation() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_image_type() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_keywords() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_language_identifier() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_object_attribute_reference() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_object_cycle() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_object_name() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_object_type_reference() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_original_transmission_reference() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_originating_program() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_program_version() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_province_state() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_reference_date() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_reference_number() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_reference_service() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_release_date() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_release_time() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_rights_usage_terms() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_scene() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_source() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_special_instructions() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_star_rating() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_sub_location() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_subject_reference() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_supplemental_category() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_time_created() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_urgency() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_iptc_writer_editor() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_is_float() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_is_indexed() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_jfif_density_unit() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_jfif_dictionary() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_jfif_is_progressive() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_jfif_version() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_jfifx_density() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_jfify_density() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_maker_apple_dictionary() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_maker_canon_aspect_ratio_info() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_maker_canon_camera_serial_number() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_maker_canon_continuous_drive() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_maker_canon_dictionary() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_maker_canon_firmware() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_maker_canon_flash_exposure_comp() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_maker_canon_image_serial_number() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_maker_canon_lens_model() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_maker_canon_owner_name() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_maker_fuji_dictionary() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_maker_minolta_dictionary() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_maker_nikon_camera_serial_number() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_maker_nikon_color_mode() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_maker_nikon_dictionary() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_maker_nikon_digital_zoom() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_maker_nikon_flash_exposure_comp() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_maker_nikon_flash_setting() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_maker_nikon_focus_distance() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_maker_nikon_focus_mode() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_maker_nikon_image_adjustment() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_maker_nikon_iso_selection() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_maker_nikon_iso_setting() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_maker_nikon_lens_adapter() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_maker_nikon_lens_info() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_maker_nikon_lens_type() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_maker_nikon_quality() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_maker_nikon_sharpen_mode() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_maker_nikon_shooting_mode() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_maker_nikon_shutter_count() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_maker_nikon_white_balance_mode() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_maker_olympus_dictionary() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_maker_pentax_dictionary() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_named_color_space() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_open_exr_aspect_ratio() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_open_exr_compression() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_open_exr_dictionary() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_orientation() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_pixel_format() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_pixel_height() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_pixel_width() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_png_author() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_png_chromaticities() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_png_comment() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_png_compression_filter() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_png_copyright() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_png_creation_time() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_png_description() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_png_dictionary() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_png_disclaimer() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_png_gamma() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_png_interlace_type() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_png_modification_time() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_png_pixels_aspect_ratio() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_png_software() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_png_source() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_png_title() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_png_transparency() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_png_warning() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_pngs_rgb_intent() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_pngx_pixels_per_meter() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_pngy_pixels_per_meter() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_primary_image() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_profile_name() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_pvr_encoder() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_raw_dictionary() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_tga_compression() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_tga_dictionary() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_thumbnail_images() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_tiff_artist() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_tiff_compression() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_tiff_copyright() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_tiff_date_time() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_tiff_dictionary() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_tiff_document_name() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_tiff_host_computer() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_tiff_image_description() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_tiff_make() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_tiff_model() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_tiff_orientation() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_tiff_photometric_interpretation() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_tiff_primary_chromaticities() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_tiff_resolution_unit() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_tiff_software() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_tiff_tile_length() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_tiff_tile_width() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_tiff_transfer_function() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_tiff_white_point() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_tiffx_position() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_tiffx_resolution() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_tiffy_position() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_tiffy_resolution() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_web_p_canvas_pixel_height() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_web_p_canvas_pixel_width() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_web_p_delay_time() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_web_p_dictionary() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_web_p_frame_info_array() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_web_p_loop_count() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_web_p_unclamped_delay_time() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_property_width() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_provider_preferred_tile_height() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_provider_preferred_tile_width() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_source_allowable_types() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_source_create_thumbnail_from_image_always() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_source_create_thumbnail_from_image_if_absent() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_source_create_thumbnail_with_transform() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_source_decode_request() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_source_decode_request_options() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_source_decode_to_hdr() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_source_decode_to_sdr() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_source_generate_image_specific_luma_scaling() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_source_prioritize_quality() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_source_should_allow_float() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_source_should_cache() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_source_should_cache_immediately() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_source_subsample_factor() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_source_thumbnail_max_pixel_size() -> @CoreFoundation.CFString?
+
+pub fn k_cg_image_source_type_identifier_hint() -> @CoreFoundation.CFString?
+
+pub fn k_iio_camera_extrinsics_coordinate_system_id() -> @CoreFoundation.CFString?
+
+pub fn k_iio_camera_extrinsics_position() -> @CoreFoundation.CFString?
+
+pub fn k_iio_camera_extrinsics_rotation() -> @CoreFoundation.CFString?
+
+pub fn k_iio_camera_model_intrinsics() -> @CoreFoundation.CFString?
+
+pub fn k_iio_camera_model_model_type() -> @CoreFoundation.CFString?
+
+pub fn k_iio_camera_model_type_generic_pinhole() -> @CoreFoundation.CFString?
+
+pub fn k_iio_camera_model_type_simplified_pinhole() -> @CoreFoundation.CFString?
+
+pub fn k_iio_metadata_camera_extrinsics_key() -> @CoreFoundation.CFString?
+
+pub fn k_iio_metadata_camera_model_key() -> @CoreFoundation.CFString?
+
+pub fn k_iio_monoscopic_image_location_center() -> @CoreFoundation.CFString?
+
+pub fn k_iio_monoscopic_image_location_left() -> @CoreFoundation.CFString?
+
+pub fn k_iio_monoscopic_image_location_right() -> @CoreFoundation.CFString?
+
+pub fn k_iio_monoscopic_image_location_unspecified() -> @CoreFoundation.CFString?
+
+pub fn k_iio_stereo_aggressors_severity() -> @CoreFoundation.CFString?
+
+pub fn k_iio_stereo_aggressors_sub_type_uri() -> @CoreFoundation.CFString?
+
+pub fn k_iio_stereo_aggressors_type() -> @CoreFoundation.CFString?
+
+pub fn null_cgimagedestination() -> CGImageDestination
+
+pub fn null_cgimagemetadata() -> CGImageMetadata
+
+pub fn null_cgimagemetadatatag() -> CGImageMetadataTag
+
+pub fn null_cgimagesource() -> CGImageSource
+
+pub fn null_cgmutableimagemetadata() -> CGMutableImageMetadata
+
+pub fn retain_cgimagedestination(CGImageDestination) -> @Objc2Runtime.CFRetained[CGImageDestination]?
+
+pub fn retain_cgimagemetadata(CGImageMetadata) -> @Objc2Runtime.CFRetained[CGImageMetadata]?
+
+pub fn retain_cgimagemetadatatag(CGImageMetadataTag) -> @Objc2Runtime.CFRetained[CGImageMetadataTag]?
+
+pub fn retain_cgimagesource(CGImageSource) -> @Objc2Runtime.CFRetained[CGImageSource]?
+
+pub fn retain_cgmutableimagemetadata(CGMutableImageMetadata) -> @Objc2Runtime.CFRetained[CGMutableImageMetadata]?
+
+// Errors
+
+// Types and methods
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CGImageAnimationStatus(Int32)
+pub fn CGImageAnimationStatus::allocation_failure() -> Self
+pub fn CGImageAnimationStatus::compare(Self, Self) -> Int32
+pub fn CGImageAnimationStatus::corrupt_input_image() -> Self
+pub fn CGImageAnimationStatus::equal(Self, Self) -> Bool
+pub fn CGImageAnimationStatus::from_raw(Int64) -> Self
+pub fn CGImageAnimationStatus::hash(Self) -> Int32
+pub fn CGImageAnimationStatus::hash_combine(Self, Hasher) -> Unit
+pub fn CGImageAnimationStatus::incomplete_input_image() -> Self
+pub fn CGImageAnimationStatus::not_equal(Self, Self) -> Bool
+pub fn CGImageAnimationStatus::op_ge(Self, Self) -> Bool
+pub fn CGImageAnimationStatus::op_gt(Self, Self) -> Bool
+pub fn CGImageAnimationStatus::op_le(Self, Self) -> Bool
+pub fn CGImageAnimationStatus::op_lt(Self, Self) -> Bool
+pub fn CGImageAnimationStatus::output(Self, &Logger) -> Unit
+pub fn CGImageAnimationStatus::parameter_error() -> Self
+pub fn CGImageAnimationStatus::to_raw(Self) -> Int64
+pub fn CGImageAnimationStatus::to_repr(Self) -> @debug.Repr
+pub fn CGImageAnimationStatus::to_string(Self) -> String
+pub fn CGImageAnimationStatus::unsupported_format() -> Self
+pub impl Show for CGImageAnimationStatus
+pub impl @Objc2Runtime.CEnum for CGImageAnimationStatus
+
+#external
+pub type CGImageDestination
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFDictionary] CGImageDestination::add_auxiliary_data_info(Self, S, S2) -> Unit
+pub fn CGImageDestination::add_image(Self, @CoreGraphics.CGImage, @CoreFoundation.CFDictionary?) -> Unit
+pub fn CGImageDestination::add_image_and_metadata(Self, @CoreGraphics.CGImage, CGImageMetadata?, @CoreFoundation.CFDictionary?) -> Unit
+pub fn CGImageDestination::add_image_from_source(Self, CGImageSource, UInt64, @CoreFoundation.CFDictionary?) -> Unit
+pub fn CGImageDestination::as_cftype(Self) -> @Objc2Runtime.CFType
+pub fn CGImageDestination::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn CGImageDestination::copy_image_source(Self, CGImageSource, @CoreFoundation.CFDictionary?) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CGImageDestination::equal(Self, Self) -> Bool
+pub fn CGImageDestination::finalize(Self) -> Bool
+pub fn CGImageDestination::from_cftype(@Objc2Runtime.CFType) -> Self
+pub fn CGImageDestination::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn CGImageDestination::not_equal(Self, Self) -> Bool
+pub fn CGImageDestination::set_properties(Self, @CoreFoundation.CFDictionary?) -> Unit
+pub fn CGImageDestination::try_from_cftype(@Objc2Runtime.CFType) -> Self?
+pub impl Eq for CGImageDestination
+pub impl @Objc2Runtime.IsCFType for CGImageDestination
+
+#external
+pub type CGImageMetadata
+pub fn CGImageMetadata::as_cftype(Self) -> @Objc2Runtime.CFType
+pub fn CGImageMetadata::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn[S : @CoreFoundation.AsCFString] CGImageMetadata::copy_string_value_with_path(Self, CGImageMetadataTag?, S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]?
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] CGImageMetadata::copy_tag_matching_image_property(Self, S, S2) -> @Objc2Runtime.CFRetained[CGImageMetadataTag]?
+pub fn[S : @CoreFoundation.AsCFString] CGImageMetadata::copy_tag_with_path(Self, CGImageMetadataTag?, S) -> @Objc2Runtime.CFRetained[CGImageMetadataTag]?
+pub fn CGImageMetadata::copy_tags(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]?
+pub fn CGImageMetadata::create_mutable_copy(Self) -> @Objc2Runtime.CFRetained[CGMutableImageMetadata]?
+pub fn CGImageMetadata::create_xmp_data(Self, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]?
+pub fn CGImageMetadata::enumerate_tags_using_block(Self, @CoreFoundation.CFString?, @CoreFoundation.CFDictionary?, (@CoreFoundation.CFString, CGImageMetadataTag) -> Bool) -> Unit
+pub fn CGImageMetadata::enumerate_tags_using_block_raw(Self, @CoreFoundation.CFString?, @CoreFoundation.CFDictionary?, @Objc2Runtime.Block) -> Unit
+pub fn CGImageMetadata::equal(Self, Self) -> Bool
+pub fn CGImageMetadata::from_cftype(@Objc2Runtime.CFType) -> Self
+pub fn CGImageMetadata::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn CGImageMetadata::not_equal(Self, Self) -> Bool
+pub fn CGImageMetadata::try_from_cftype(@Objc2Runtime.CFType) -> Self?
+pub impl Eq for CGImageMetadata
+pub impl @Objc2Runtime.IsCFType for CGImageMetadata
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CGImageMetadataErrors(Int32)
+pub fn CGImageMetadataErrors::bad_argument() -> Self
+pub fn CGImageMetadataErrors::compare(Self, Self) -> Int32
+pub fn CGImageMetadataErrors::conflicting_arguments() -> Self
+pub fn CGImageMetadataErrors::equal(Self, Self) -> Bool
+pub fn CGImageMetadataErrors::from_raw(Int64) -> Self
+pub fn CGImageMetadataErrors::hash(Self) -> Int32
+pub fn CGImageMetadataErrors::hash_combine(Self, Hasher) -> Unit
+pub fn CGImageMetadataErrors::not_equal(Self, Self) -> Bool
+pub fn CGImageMetadataErrors::op_ge(Self, Self) -> Bool
+pub fn CGImageMetadataErrors::op_gt(Self, Self) -> Bool
+pub fn CGImageMetadataErrors::op_le(Self, Self) -> Bool
+pub fn CGImageMetadataErrors::op_lt(Self, Self) -> Bool
+pub fn CGImageMetadataErrors::output(Self, &Logger) -> Unit
+pub fn CGImageMetadataErrors::prefix_conflict() -> Self
+pub fn CGImageMetadataErrors::to_raw(Self) -> Int64
+pub fn CGImageMetadataErrors::to_repr(Self) -> @debug.Repr
+pub fn CGImageMetadataErrors::to_string(Self) -> String
+pub fn CGImageMetadataErrors::unknown() -> Self
+pub fn CGImageMetadataErrors::unsupported_format() -> Self
+pub impl Show for CGImageMetadataErrors
+pub impl @Objc2Runtime.CEnum for CGImageMetadataErrors
+
+#external
+pub type CGImageMetadataTag
+pub fn CGImageMetadataTag::as_cftype(Self) -> @Objc2Runtime.CFType
+pub fn CGImageMetadataTag::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn CGImageMetadataTag::copy_name(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]?
+pub fn CGImageMetadataTag::copy_namespace(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]?
+pub fn CGImageMetadataTag::copy_prefix(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]?
+pub fn CGImageMetadataTag::copy_qualifiers(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]?
+pub fn CGImageMetadataTag::copy_value(Self) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?
+pub fn CGImageMetadataTag::equal(Self, Self) -> Bool
+pub fn CGImageMetadataTag::from_cftype(@Objc2Runtime.CFType) -> Self
+pub fn CGImageMetadataTag::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn CGImageMetadataTag::get_type(Self) -> CGImageMetadataType
+pub fn CGImageMetadataTag::not_equal(Self, Self) -> Bool
+pub fn CGImageMetadataTag::try_from_cftype(@Objc2Runtime.CFType) -> Self?
+pub impl Eq for CGImageMetadataTag
+pub impl @Objc2Runtime.IsCFType for CGImageMetadataTag
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CGImageMetadataType(Int32)
+pub fn CGImageMetadataType::alternate_array() -> Self
+pub fn CGImageMetadataType::alternate_text() -> Self
+pub fn CGImageMetadataType::array_ordered() -> Self
+pub fn CGImageMetadataType::array_unordered() -> Self
+pub fn CGImageMetadataType::compare(Self, Self) -> Int32
+pub fn CGImageMetadataType::default() -> Self
+pub fn CGImageMetadataType::equal(Self, Self) -> Bool
+pub fn CGImageMetadataType::from_raw(Int64) -> Self
+pub fn CGImageMetadataType::hash(Self) -> Int32
+pub fn CGImageMetadataType::hash_combine(Self, Hasher) -> Unit
+pub fn CGImageMetadataType::invalid() -> Self
+pub fn CGImageMetadataType::not_equal(Self, Self) -> Bool
+pub fn CGImageMetadataType::op_ge(Self, Self) -> Bool
+pub fn CGImageMetadataType::op_gt(Self, Self) -> Bool
+pub fn CGImageMetadataType::op_le(Self, Self) -> Bool
+pub fn CGImageMetadataType::op_lt(Self, Self) -> Bool
+pub fn CGImageMetadataType::output(Self, &Logger) -> Unit
+pub fn CGImageMetadataType::string() -> Self
+pub fn CGImageMetadataType::structure() -> Self
+pub fn CGImageMetadataType::to_raw(Self) -> Int64
+pub fn CGImageMetadataType::to_repr(Self) -> @debug.Repr
+pub fn CGImageMetadataType::to_string(Self) -> String
+pub impl Show for CGImageMetadataType
+pub impl @Objc2Runtime.CEnum for CGImageMetadataType
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CGImagePropertyOrientation(UInt32)
+pub fn CGImagePropertyOrientation::compare(Self, Self) -> Int32
+pub fn CGImagePropertyOrientation::down() -> Self
+pub fn CGImagePropertyOrientation::down_mirrored() -> Self
+pub fn CGImagePropertyOrientation::equal(Self, Self) -> Bool
+pub fn CGImagePropertyOrientation::from_raw(Int64) -> Self
+pub fn CGImagePropertyOrientation::hash(Self) -> Int32
+pub fn CGImagePropertyOrientation::hash_combine(Self, Hasher) -> Unit
+pub fn CGImagePropertyOrientation::left() -> Self
+pub fn CGImagePropertyOrientation::left_mirrored() -> Self
+pub fn CGImagePropertyOrientation::not_equal(Self, Self) -> Bool
+pub fn CGImagePropertyOrientation::op_ge(Self, Self) -> Bool
+pub fn CGImagePropertyOrientation::op_gt(Self, Self) -> Bool
+pub fn CGImagePropertyOrientation::op_le(Self, Self) -> Bool
+pub fn CGImagePropertyOrientation::op_lt(Self, Self) -> Bool
+pub fn CGImagePropertyOrientation::output(Self, &Logger) -> Unit
+pub fn CGImagePropertyOrientation::right() -> Self
+pub fn CGImagePropertyOrientation::right_mirrored() -> Self
+pub fn CGImagePropertyOrientation::to_raw(Self) -> Int64
+pub fn CGImagePropertyOrientation::to_repr(Self) -> @debug.Repr
+pub fn CGImagePropertyOrientation::to_string(Self) -> String
+pub fn CGImagePropertyOrientation::up() -> Self
+pub fn CGImagePropertyOrientation::up_mirrored() -> Self
+pub impl Show for CGImagePropertyOrientation
+pub impl @Objc2Runtime.CEnum for CGImagePropertyOrientation
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CGImagePropertyTGACompression(UInt32)
+pub fn CGImagePropertyTGACompression::compare(Self, Self) -> Int32
+pub fn CGImagePropertyTGACompression::equal(Self, Self) -> Bool
+pub fn CGImagePropertyTGACompression::from_raw(Int64) -> Self
+pub fn CGImagePropertyTGACompression::hash(Self) -> Int32
+pub fn CGImagePropertyTGACompression::hash_combine(Self, Hasher) -> Unit
+pub fn CGImagePropertyTGACompression::not_equal(Self, Self) -> Bool
+pub fn CGImagePropertyTGACompression::op_ge(Self, Self) -> Bool
+pub fn CGImagePropertyTGACompression::op_gt(Self, Self) -> Bool
+pub fn CGImagePropertyTGACompression::op_le(Self, Self) -> Bool
+pub fn CGImagePropertyTGACompression::op_lt(Self, Self) -> Bool
+pub fn CGImagePropertyTGACompression::output(Self, &Logger) -> Unit
+pub fn CGImagePropertyTGACompression::tga_compression_none() -> Self
+pub fn CGImagePropertyTGACompression::tga_compression_rle() -> Self
+pub fn CGImagePropertyTGACompression::to_raw(Self) -> Int64
+pub fn CGImagePropertyTGACompression::to_repr(Self) -> @debug.Repr
+pub fn CGImagePropertyTGACompression::to_string(Self) -> String
+pub impl Show for CGImagePropertyTGACompression
+pub impl @Objc2Runtime.CEnum for CGImagePropertyTGACompression
+
+#external
+pub type CGImageSource
+pub fn CGImageSource::as_cftype(Self) -> @Objc2Runtime.CFType
+pub fn CGImageSource::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn[S : @CoreFoundation.AsCFString] CGImageSource::copy_auxiliary_data_info_at_index(Self, UInt64, S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]?
+pub fn CGImageSource::copy_metadata_at_index(Self, UInt64, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CGImageMetadata]?
+pub fn CGImageSource::copy_properties(Self, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]?
+pub fn CGImageSource::copy_properties_at_index(Self, UInt64, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]?
+pub fn CGImageSource::count(Self) -> UInt64
+pub fn CGImageSource::create_image_at_index(Self, UInt64, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[@CoreGraphics.CGImage]?
+pub fn CGImageSource::create_thumbnail_at_index(Self, UInt64, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[@CoreGraphics.CGImage]?
+pub fn CGImageSource::equal(Self, Self) -> Bool
+pub fn CGImageSource::from_cftype(@Objc2Runtime.CFType) -> Self
+pub fn CGImageSource::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn CGImageSource::get_type(Self) -> @CoreFoundation.CFString?
+pub fn CGImageSource::not_equal(Self, Self) -> Bool
+pub fn CGImageSource::primary_image_index(Self) -> UInt64
+pub fn CGImageSource::remove_cache_at_index(Self, UInt64) -> Unit
+pub fn CGImageSource::status(Self) -> CGImageSourceStatus
+pub fn CGImageSource::status_at_index(Self, UInt64) -> CGImageSourceStatus
+pub fn CGImageSource::try_from_cftype(@Objc2Runtime.CFType) -> Self?
+pub fn[S : @CoreFoundation.AsCFData] CGImageSource::update_data(Self, S, Bool) -> Unit
+pub fn CGImageSource::update_data_provider(Self, @CoreGraphics.CGDataProvider, Bool) -> Unit
+pub impl Eq for CGImageSource
+pub impl @Objc2Runtime.IsCFType for CGImageSource
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CGImageSourceStatus(Int32)
+pub fn CGImageSourceStatus::compare(Self, Self) -> Int32
+pub fn CGImageSourceStatus::equal(Self, Self) -> Bool
+pub fn CGImageSourceStatus::from_raw(Int64) -> Self
+pub fn CGImageSourceStatus::hash(Self) -> Int32
+pub fn CGImageSourceStatus::hash_combine(Self, Hasher) -> Unit
+pub fn CGImageSourceStatus::not_equal(Self, Self) -> Bool
+pub fn CGImageSourceStatus::op_ge(Self, Self) -> Bool
+pub fn CGImageSourceStatus::op_gt(Self, Self) -> Bool
+pub fn CGImageSourceStatus::op_le(Self, Self) -> Bool
+pub fn CGImageSourceStatus::op_lt(Self, Self) -> Bool
+pub fn CGImageSourceStatus::output(Self, &Logger) -> Unit
+pub fn CGImageSourceStatus::status_complete() -> Self
+pub fn CGImageSourceStatus::status_incomplete() -> Self
+pub fn CGImageSourceStatus::status_invalid_data() -> Self
+pub fn CGImageSourceStatus::status_reading_header() -> Self
+pub fn CGImageSourceStatus::status_unexpected_eof() -> Self
+pub fn CGImageSourceStatus::status_unknown_type() -> Self
+pub fn CGImageSourceStatus::to_raw(Self) -> Int64
+pub fn CGImageSourceStatus::to_repr(Self) -> @debug.Repr
+pub fn CGImageSourceStatus::to_string(Self) -> String
+pub impl Show for CGImageSourceStatus
+pub impl @Objc2Runtime.CEnum for CGImageSourceStatus
+
+#external
+pub type CGMutableImageMetadata
+pub fn CGMutableImageMetadata::as_cftype(Self) -> @Objc2Runtime.CFType
+pub fn CGMutableImageMetadata::as_cgimagemetadata(Self) -> CGImageMetadata
+pub fn CGMutableImageMetadata::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn CGMutableImageMetadata::equal(Self, Self) -> Bool
+pub fn CGMutableImageMetadata::from_cftype(@Objc2Runtime.CFType) -> Self
+pub fn CGMutableImageMetadata::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn CGMutableImageMetadata::not_equal(Self, Self) -> Bool
+pub fn CGMutableImageMetadata::try_from_cftype(@Objc2Runtime.CFType) -> Self?
+pub impl Eq for CGMutableImageMetadata
+pub impl @Objc2Runtime.IsCFType for CGMutableImageMetadata
+
+// Type aliases
+pub using @Objc2Runtime {type CFRetained}
+
+pub using @Objc2Runtime {type CFType}
+
+pub using @CoreGraphics {type CGImage}
+
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits

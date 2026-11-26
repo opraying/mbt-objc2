@@ -1,0 +1,527 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/DataDetection"
+
+import {
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Objc2Runtime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct DDMatch(@Objc2Runtime.Object)
+pub fn DDMatch::access_instance_variables_directly() -> Bool
+pub fn DDMatch::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn DDMatch::alloc() -> Self
+pub fn DDMatch::as_ddmatch(Self) -> Self
+pub fn DDMatch::as_nsobject(Self) -> @Foundation.NSObject
+pub fn DDMatch::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] DDMatch::automatically_notifies_observers_for_key(S) -> Bool
+pub fn DDMatch::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn DDMatch::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] DDMatch::cast(S) -> Self?
+pub fn DDMatch::class() -> @Objc2Runtime.Class
+pub fn DDMatch::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn DDMatch::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn DDMatch::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn DDMatch::debug_description() -> String?
+pub fn DDMatch::description() -> String?
+pub fn DDMatch::equal(Self, Self) -> Bool
+pub fn DDMatch::from_object(@Objc2Runtime.Object) -> Self
+pub fn DDMatch::hash() -> UInt64
+pub fn DDMatch::hash_combine(Self, Hasher) -> Unit
+pub fn DDMatch::initialize() -> Unit
+pub fn DDMatch::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn DDMatch::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn DDMatch::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] DDMatch::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn DDMatch::load() -> Unit
+pub fn DDMatch::matched_string(Self) -> String
+pub fn DDMatch::new() -> Self
+pub fn DDMatch::not_equal(Self, Self) -> Bool
+pub fn DDMatch::output(Self, &Logger) -> Unit
+pub fn DDMatch::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn DDMatch::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] DDMatch::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn DDMatch::set_version(Int64) -> Unit
+pub fn DDMatch::static_class() -> @Objc2Runtime.Class?
+pub fn DDMatch::superclass() -> @Objc2Runtime.Class
+pub fn DDMatch::tap(Self, (Self) -> Unit) -> Self
+pub fn DDMatch::to_string(Self) -> String
+pub fn DDMatch::use_stored_accessor() -> Bool
+pub fn DDMatch::version() -> Int64
+pub impl Eq for DDMatch
+pub impl Hash for DDMatch
+pub impl Show for DDMatch
+pub impl IsDDMatch for DDMatch
+pub impl @Foundation.IsNSObject for DDMatch
+pub impl @Objc2Runtime.ObjCObject for DDMatch
+
+pub struct DDMatchCalendarEvent(@Objc2Runtime.Object)
+pub fn DDMatchCalendarEvent::access_instance_variables_directly() -> Bool
+pub fn DDMatchCalendarEvent::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn DDMatchCalendarEvent::alloc() -> Self
+pub fn DDMatchCalendarEvent::as_ddmatch(Self) -> DDMatch
+pub fn DDMatchCalendarEvent::as_ddmatchcalendarevent(Self) -> Self
+pub fn DDMatchCalendarEvent::as_nsobject(Self) -> @Foundation.NSObject
+pub fn DDMatchCalendarEvent::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] DDMatchCalendarEvent::automatically_notifies_observers_for_key(S) -> Bool
+pub fn DDMatchCalendarEvent::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn DDMatchCalendarEvent::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] DDMatchCalendarEvent::cast(S) -> Self?
+pub fn DDMatchCalendarEvent::class() -> @Objc2Runtime.Class
+pub fn DDMatchCalendarEvent::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn DDMatchCalendarEvent::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn DDMatchCalendarEvent::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn DDMatchCalendarEvent::debug_description() -> String?
+pub fn DDMatchCalendarEvent::description() -> String?
+pub fn DDMatchCalendarEvent::end_date(Self) -> @Foundation.NSDate?
+pub fn DDMatchCalendarEvent::end_time_zone(Self) -> @Foundation.NSTimeZone?
+pub fn DDMatchCalendarEvent::equal(Self, Self) -> Bool
+pub fn DDMatchCalendarEvent::from_object(@Objc2Runtime.Object) -> Self
+pub fn DDMatchCalendarEvent::hash() -> UInt64
+pub fn DDMatchCalendarEvent::hash_combine(Self, Hasher) -> Unit
+pub fn DDMatchCalendarEvent::init(Self) -> Self
+pub fn DDMatchCalendarEvent::initialize() -> Unit
+pub fn DDMatchCalendarEvent::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn DDMatchCalendarEvent::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn DDMatchCalendarEvent::is_all_day(Self) -> Bool
+pub fn DDMatchCalendarEvent::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] DDMatchCalendarEvent::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn DDMatchCalendarEvent::load() -> Unit
+pub fn DDMatchCalendarEvent::new() -> Self
+pub fn DDMatchCalendarEvent::not_equal(Self, Self) -> Bool
+pub fn DDMatchCalendarEvent::output(Self, &Logger) -> Unit
+pub fn DDMatchCalendarEvent::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn DDMatchCalendarEvent::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] DDMatchCalendarEvent::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn DDMatchCalendarEvent::set_version(Int64) -> Unit
+pub fn DDMatchCalendarEvent::start_date(Self) -> @Foundation.NSDate?
+pub fn DDMatchCalendarEvent::start_time_zone(Self) -> @Foundation.NSTimeZone?
+pub fn DDMatchCalendarEvent::static_class() -> @Objc2Runtime.Class?
+pub fn DDMatchCalendarEvent::superclass() -> @Objc2Runtime.Class
+pub fn DDMatchCalendarEvent::tap(Self, (Self) -> Unit) -> Self
+pub fn DDMatchCalendarEvent::to_string(Self) -> String
+pub fn DDMatchCalendarEvent::use_stored_accessor() -> Bool
+pub fn DDMatchCalendarEvent::version() -> Int64
+pub impl Eq for DDMatchCalendarEvent
+pub impl Hash for DDMatchCalendarEvent
+pub impl Show for DDMatchCalendarEvent
+pub impl IsDDMatch for DDMatchCalendarEvent
+pub impl IsDDMatchCalendarEvent for DDMatchCalendarEvent
+pub impl @Foundation.IsNSObject for DDMatchCalendarEvent
+pub impl @Objc2Runtime.ObjCObject for DDMatchCalendarEvent
+
+pub struct DDMatchEmailAddress(@Objc2Runtime.Object)
+pub fn DDMatchEmailAddress::access_instance_variables_directly() -> Bool
+pub fn DDMatchEmailAddress::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn DDMatchEmailAddress::alloc() -> Self
+pub fn DDMatchEmailAddress::as_ddmatch(Self) -> DDMatch
+pub fn DDMatchEmailAddress::as_ddmatchemailaddress(Self) -> Self
+pub fn DDMatchEmailAddress::as_nsobject(Self) -> @Foundation.NSObject
+pub fn DDMatchEmailAddress::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] DDMatchEmailAddress::automatically_notifies_observers_for_key(S) -> Bool
+pub fn DDMatchEmailAddress::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn DDMatchEmailAddress::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] DDMatchEmailAddress::cast(S) -> Self?
+pub fn DDMatchEmailAddress::class() -> @Objc2Runtime.Class
+pub fn DDMatchEmailAddress::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn DDMatchEmailAddress::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn DDMatchEmailAddress::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn DDMatchEmailAddress::debug_description() -> String?
+pub fn DDMatchEmailAddress::description() -> String?
+pub fn DDMatchEmailAddress::email_address(Self) -> String
+pub fn DDMatchEmailAddress::equal(Self, Self) -> Bool
+pub fn DDMatchEmailAddress::from_object(@Objc2Runtime.Object) -> Self
+pub fn DDMatchEmailAddress::hash() -> UInt64
+pub fn DDMatchEmailAddress::hash_combine(Self, Hasher) -> Unit
+pub fn DDMatchEmailAddress::init(Self) -> Self
+pub fn DDMatchEmailAddress::initialize() -> Unit
+pub fn DDMatchEmailAddress::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn DDMatchEmailAddress::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn DDMatchEmailAddress::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] DDMatchEmailAddress::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn DDMatchEmailAddress::label(Self) -> String?
+pub fn DDMatchEmailAddress::load() -> Unit
+pub fn DDMatchEmailAddress::new() -> Self
+pub fn DDMatchEmailAddress::not_equal(Self, Self) -> Bool
+pub fn DDMatchEmailAddress::output(Self, &Logger) -> Unit
+pub fn DDMatchEmailAddress::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn DDMatchEmailAddress::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] DDMatchEmailAddress::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn DDMatchEmailAddress::set_version(Int64) -> Unit
+pub fn DDMatchEmailAddress::static_class() -> @Objc2Runtime.Class?
+pub fn DDMatchEmailAddress::superclass() -> @Objc2Runtime.Class
+pub fn DDMatchEmailAddress::tap(Self, (Self) -> Unit) -> Self
+pub fn DDMatchEmailAddress::to_string(Self) -> String
+pub fn DDMatchEmailAddress::use_stored_accessor() -> Bool
+pub fn DDMatchEmailAddress::version() -> Int64
+pub impl Eq for DDMatchEmailAddress
+pub impl Hash for DDMatchEmailAddress
+pub impl Show for DDMatchEmailAddress
+pub impl IsDDMatch for DDMatchEmailAddress
+pub impl IsDDMatchEmailAddress for DDMatchEmailAddress
+pub impl @Foundation.IsNSObject for DDMatchEmailAddress
+pub impl @Objc2Runtime.ObjCObject for DDMatchEmailAddress
+
+pub struct DDMatchFlightNumber(@Objc2Runtime.Object)
+pub fn DDMatchFlightNumber::access_instance_variables_directly() -> Bool
+pub fn DDMatchFlightNumber::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn DDMatchFlightNumber::airline(Self) -> String
+pub fn DDMatchFlightNumber::alloc() -> Self
+pub fn DDMatchFlightNumber::as_ddmatch(Self) -> DDMatch
+pub fn DDMatchFlightNumber::as_ddmatchflightnumber(Self) -> Self
+pub fn DDMatchFlightNumber::as_nsobject(Self) -> @Foundation.NSObject
+pub fn DDMatchFlightNumber::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] DDMatchFlightNumber::automatically_notifies_observers_for_key(S) -> Bool
+pub fn DDMatchFlightNumber::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn DDMatchFlightNumber::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] DDMatchFlightNumber::cast(S) -> Self?
+pub fn DDMatchFlightNumber::class() -> @Objc2Runtime.Class
+pub fn DDMatchFlightNumber::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn DDMatchFlightNumber::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn DDMatchFlightNumber::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn DDMatchFlightNumber::debug_description() -> String?
+pub fn DDMatchFlightNumber::description() -> String?
+pub fn DDMatchFlightNumber::equal(Self, Self) -> Bool
+pub fn DDMatchFlightNumber::flight_number(Self) -> String
+pub fn DDMatchFlightNumber::from_object(@Objc2Runtime.Object) -> Self
+pub fn DDMatchFlightNumber::hash() -> UInt64
+pub fn DDMatchFlightNumber::hash_combine(Self, Hasher) -> Unit
+pub fn DDMatchFlightNumber::init(Self) -> Self
+pub fn DDMatchFlightNumber::initialize() -> Unit
+pub fn DDMatchFlightNumber::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn DDMatchFlightNumber::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn DDMatchFlightNumber::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] DDMatchFlightNumber::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn DDMatchFlightNumber::load() -> Unit
+pub fn DDMatchFlightNumber::new() -> Self
+pub fn DDMatchFlightNumber::not_equal(Self, Self) -> Bool
+pub fn DDMatchFlightNumber::output(Self, &Logger) -> Unit
+pub fn DDMatchFlightNumber::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn DDMatchFlightNumber::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] DDMatchFlightNumber::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn DDMatchFlightNumber::set_version(Int64) -> Unit
+pub fn DDMatchFlightNumber::static_class() -> @Objc2Runtime.Class?
+pub fn DDMatchFlightNumber::superclass() -> @Objc2Runtime.Class
+pub fn DDMatchFlightNumber::tap(Self, (Self) -> Unit) -> Self
+pub fn DDMatchFlightNumber::to_string(Self) -> String
+pub fn DDMatchFlightNumber::use_stored_accessor() -> Bool
+pub fn DDMatchFlightNumber::version() -> Int64
+pub impl Eq for DDMatchFlightNumber
+pub impl Hash for DDMatchFlightNumber
+pub impl Show for DDMatchFlightNumber
+pub impl IsDDMatch for DDMatchFlightNumber
+pub impl IsDDMatchFlightNumber for DDMatchFlightNumber
+pub impl @Foundation.IsNSObject for DDMatchFlightNumber
+pub impl @Objc2Runtime.ObjCObject for DDMatchFlightNumber
+
+pub struct DDMatchLink(@Objc2Runtime.Object)
+pub fn DDMatchLink::access_instance_variables_directly() -> Bool
+pub fn DDMatchLink::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn DDMatchLink::alloc() -> Self
+pub fn DDMatchLink::as_ddmatch(Self) -> DDMatch
+pub fn DDMatchLink::as_ddmatchlink(Self) -> Self
+pub fn DDMatchLink::as_nsobject(Self) -> @Foundation.NSObject
+pub fn DDMatchLink::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] DDMatchLink::automatically_notifies_observers_for_key(S) -> Bool
+pub fn DDMatchLink::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn DDMatchLink::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] DDMatchLink::cast(S) -> Self?
+pub fn DDMatchLink::class() -> @Objc2Runtime.Class
+pub fn DDMatchLink::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn DDMatchLink::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn DDMatchLink::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn DDMatchLink::debug_description() -> String?
+pub fn DDMatchLink::description() -> String?
+pub fn DDMatchLink::equal(Self, Self) -> Bool
+pub fn DDMatchLink::from_object(@Objc2Runtime.Object) -> Self
+pub fn DDMatchLink::hash() -> UInt64
+pub fn DDMatchLink::hash_combine(Self, Hasher) -> Unit
+pub fn DDMatchLink::init(Self) -> Self
+pub fn DDMatchLink::initialize() -> Unit
+pub fn DDMatchLink::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn DDMatchLink::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn DDMatchLink::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] DDMatchLink::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn DDMatchLink::load() -> Unit
+pub fn DDMatchLink::new() -> Self
+pub fn DDMatchLink::not_equal(Self, Self) -> Bool
+pub fn DDMatchLink::output(Self, &Logger) -> Unit
+pub fn DDMatchLink::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn DDMatchLink::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] DDMatchLink::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn DDMatchLink::set_version(Int64) -> Unit
+pub fn DDMatchLink::static_class() -> @Objc2Runtime.Class?
+pub fn DDMatchLink::superclass() -> @Objc2Runtime.Class
+pub fn DDMatchLink::tap(Self, (Self) -> Unit) -> Self
+pub fn DDMatchLink::to_string(Self) -> String
+pub fn DDMatchLink::url(Self) -> @Foundation.NSURL
+pub fn DDMatchLink::use_stored_accessor() -> Bool
+pub fn DDMatchLink::version() -> Int64
+pub impl Eq for DDMatchLink
+pub impl Hash for DDMatchLink
+pub impl Show for DDMatchLink
+pub impl IsDDMatch for DDMatchLink
+pub impl IsDDMatchLink for DDMatchLink
+pub impl @Foundation.IsNSObject for DDMatchLink
+pub impl @Objc2Runtime.ObjCObject for DDMatchLink
+
+pub struct DDMatchMoneyAmount(@Objc2Runtime.Object)
+pub fn DDMatchMoneyAmount::access_instance_variables_directly() -> Bool
+pub fn DDMatchMoneyAmount::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn DDMatchMoneyAmount::alloc() -> Self
+pub fn DDMatchMoneyAmount::amount(Self) -> Double
+pub fn DDMatchMoneyAmount::as_ddmatch(Self) -> DDMatch
+pub fn DDMatchMoneyAmount::as_ddmatchmoneyamount(Self) -> Self
+pub fn DDMatchMoneyAmount::as_nsobject(Self) -> @Foundation.NSObject
+pub fn DDMatchMoneyAmount::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] DDMatchMoneyAmount::automatically_notifies_observers_for_key(S) -> Bool
+pub fn DDMatchMoneyAmount::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn DDMatchMoneyAmount::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] DDMatchMoneyAmount::cast(S) -> Self?
+pub fn DDMatchMoneyAmount::class() -> @Objc2Runtime.Class
+pub fn DDMatchMoneyAmount::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn DDMatchMoneyAmount::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn DDMatchMoneyAmount::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn DDMatchMoneyAmount::currency(Self) -> String
+pub fn DDMatchMoneyAmount::debug_description() -> String?
+pub fn DDMatchMoneyAmount::description() -> String?
+pub fn DDMatchMoneyAmount::equal(Self, Self) -> Bool
+pub fn DDMatchMoneyAmount::from_object(@Objc2Runtime.Object) -> Self
+pub fn DDMatchMoneyAmount::hash() -> UInt64
+pub fn DDMatchMoneyAmount::hash_combine(Self, Hasher) -> Unit
+pub fn DDMatchMoneyAmount::init(Self) -> Self
+pub fn DDMatchMoneyAmount::initialize() -> Unit
+pub fn DDMatchMoneyAmount::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn DDMatchMoneyAmount::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn DDMatchMoneyAmount::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] DDMatchMoneyAmount::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn DDMatchMoneyAmount::load() -> Unit
+pub fn DDMatchMoneyAmount::new() -> Self
+pub fn DDMatchMoneyAmount::not_equal(Self, Self) -> Bool
+pub fn DDMatchMoneyAmount::output(Self, &Logger) -> Unit
+pub fn DDMatchMoneyAmount::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn DDMatchMoneyAmount::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] DDMatchMoneyAmount::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn DDMatchMoneyAmount::set_version(Int64) -> Unit
+pub fn DDMatchMoneyAmount::static_class() -> @Objc2Runtime.Class?
+pub fn DDMatchMoneyAmount::superclass() -> @Objc2Runtime.Class
+pub fn DDMatchMoneyAmount::tap(Self, (Self) -> Unit) -> Self
+pub fn DDMatchMoneyAmount::to_string(Self) -> String
+pub fn DDMatchMoneyAmount::use_stored_accessor() -> Bool
+pub fn DDMatchMoneyAmount::version() -> Int64
+pub impl Eq for DDMatchMoneyAmount
+pub impl Hash for DDMatchMoneyAmount
+pub impl Show for DDMatchMoneyAmount
+pub impl IsDDMatch for DDMatchMoneyAmount
+pub impl IsDDMatchMoneyAmount for DDMatchMoneyAmount
+pub impl @Foundation.IsNSObject for DDMatchMoneyAmount
+pub impl @Objc2Runtime.ObjCObject for DDMatchMoneyAmount
+
+pub struct DDMatchPhoneNumber(@Objc2Runtime.Object)
+pub fn DDMatchPhoneNumber::access_instance_variables_directly() -> Bool
+pub fn DDMatchPhoneNumber::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn DDMatchPhoneNumber::alloc() -> Self
+pub fn DDMatchPhoneNumber::as_ddmatch(Self) -> DDMatch
+pub fn DDMatchPhoneNumber::as_ddmatchphonenumber(Self) -> Self
+pub fn DDMatchPhoneNumber::as_nsobject(Self) -> @Foundation.NSObject
+pub fn DDMatchPhoneNumber::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] DDMatchPhoneNumber::automatically_notifies_observers_for_key(S) -> Bool
+pub fn DDMatchPhoneNumber::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn DDMatchPhoneNumber::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] DDMatchPhoneNumber::cast(S) -> Self?
+pub fn DDMatchPhoneNumber::class() -> @Objc2Runtime.Class
+pub fn DDMatchPhoneNumber::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn DDMatchPhoneNumber::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn DDMatchPhoneNumber::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn DDMatchPhoneNumber::debug_description() -> String?
+pub fn DDMatchPhoneNumber::description() -> String?
+pub fn DDMatchPhoneNumber::equal(Self, Self) -> Bool
+pub fn DDMatchPhoneNumber::from_object(@Objc2Runtime.Object) -> Self
+pub fn DDMatchPhoneNumber::hash() -> UInt64
+pub fn DDMatchPhoneNumber::hash_combine(Self, Hasher) -> Unit
+pub fn DDMatchPhoneNumber::init(Self) -> Self
+pub fn DDMatchPhoneNumber::initialize() -> Unit
+pub fn DDMatchPhoneNumber::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn DDMatchPhoneNumber::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn DDMatchPhoneNumber::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] DDMatchPhoneNumber::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn DDMatchPhoneNumber::label(Self) -> String?
+pub fn DDMatchPhoneNumber::load() -> Unit
+pub fn DDMatchPhoneNumber::new() -> Self
+pub fn DDMatchPhoneNumber::not_equal(Self, Self) -> Bool
+pub fn DDMatchPhoneNumber::output(Self, &Logger) -> Unit
+pub fn DDMatchPhoneNumber::phone_number(Self) -> String
+pub fn DDMatchPhoneNumber::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn DDMatchPhoneNumber::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] DDMatchPhoneNumber::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn DDMatchPhoneNumber::set_version(Int64) -> Unit
+pub fn DDMatchPhoneNumber::static_class() -> @Objc2Runtime.Class?
+pub fn DDMatchPhoneNumber::superclass() -> @Objc2Runtime.Class
+pub fn DDMatchPhoneNumber::tap(Self, (Self) -> Unit) -> Self
+pub fn DDMatchPhoneNumber::to_string(Self) -> String
+pub fn DDMatchPhoneNumber::use_stored_accessor() -> Bool
+pub fn DDMatchPhoneNumber::version() -> Int64
+pub impl Eq for DDMatchPhoneNumber
+pub impl Hash for DDMatchPhoneNumber
+pub impl Show for DDMatchPhoneNumber
+pub impl IsDDMatch for DDMatchPhoneNumber
+pub impl IsDDMatchPhoneNumber for DDMatchPhoneNumber
+pub impl @Foundation.IsNSObject for DDMatchPhoneNumber
+pub impl @Objc2Runtime.ObjCObject for DDMatchPhoneNumber
+
+pub struct DDMatchPostalAddress(@Objc2Runtime.Object)
+pub fn DDMatchPostalAddress::access_instance_variables_directly() -> Bool
+pub fn DDMatchPostalAddress::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn DDMatchPostalAddress::alloc() -> Self
+pub fn DDMatchPostalAddress::as_ddmatch(Self) -> DDMatch
+pub fn DDMatchPostalAddress::as_ddmatchpostaladdress(Self) -> Self
+pub fn DDMatchPostalAddress::as_nsobject(Self) -> @Foundation.NSObject
+pub fn DDMatchPostalAddress::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] DDMatchPostalAddress::automatically_notifies_observers_for_key(S) -> Bool
+pub fn DDMatchPostalAddress::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn DDMatchPostalAddress::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] DDMatchPostalAddress::cast(S) -> Self?
+pub fn DDMatchPostalAddress::city(Self) -> String?
+pub fn DDMatchPostalAddress::class() -> @Objc2Runtime.Class
+pub fn DDMatchPostalAddress::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn DDMatchPostalAddress::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn DDMatchPostalAddress::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn DDMatchPostalAddress::country(Self) -> String?
+pub fn DDMatchPostalAddress::debug_description() -> String?
+pub fn DDMatchPostalAddress::description() -> String?
+pub fn DDMatchPostalAddress::equal(Self, Self) -> Bool
+pub fn DDMatchPostalAddress::from_object(@Objc2Runtime.Object) -> Self
+pub fn DDMatchPostalAddress::hash() -> UInt64
+pub fn DDMatchPostalAddress::hash_combine(Self, Hasher) -> Unit
+pub fn DDMatchPostalAddress::init(Self) -> Self
+pub fn DDMatchPostalAddress::initialize() -> Unit
+pub fn DDMatchPostalAddress::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn DDMatchPostalAddress::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn DDMatchPostalAddress::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] DDMatchPostalAddress::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn DDMatchPostalAddress::load() -> Unit
+pub fn DDMatchPostalAddress::new() -> Self
+pub fn DDMatchPostalAddress::not_equal(Self, Self) -> Bool
+pub fn DDMatchPostalAddress::output(Self, &Logger) -> Unit
+pub fn DDMatchPostalAddress::postal_code(Self) -> String?
+pub fn DDMatchPostalAddress::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn DDMatchPostalAddress::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] DDMatchPostalAddress::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn DDMatchPostalAddress::set_version(Int64) -> Unit
+pub fn DDMatchPostalAddress::state(Self) -> String?
+pub fn DDMatchPostalAddress::static_class() -> @Objc2Runtime.Class?
+pub fn DDMatchPostalAddress::street(Self) -> String?
+pub fn DDMatchPostalAddress::superclass() -> @Objc2Runtime.Class
+pub fn DDMatchPostalAddress::tap(Self, (Self) -> Unit) -> Self
+pub fn DDMatchPostalAddress::to_string(Self) -> String
+pub fn DDMatchPostalAddress::use_stored_accessor() -> Bool
+pub fn DDMatchPostalAddress::version() -> Int64
+pub impl Eq for DDMatchPostalAddress
+pub impl Hash for DDMatchPostalAddress
+pub impl Show for DDMatchPostalAddress
+pub impl IsDDMatch for DDMatchPostalAddress
+pub impl IsDDMatchPostalAddress for DDMatchPostalAddress
+pub impl @Foundation.IsNSObject for DDMatchPostalAddress
+pub impl @Objc2Runtime.ObjCObject for DDMatchPostalAddress
+
+pub struct DDMatchShipmentTrackingNumber(@Objc2Runtime.Object)
+pub fn DDMatchShipmentTrackingNumber::access_instance_variables_directly() -> Bool
+pub fn DDMatchShipmentTrackingNumber::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn DDMatchShipmentTrackingNumber::alloc() -> Self
+pub fn DDMatchShipmentTrackingNumber::as_ddmatch(Self) -> DDMatch
+pub fn DDMatchShipmentTrackingNumber::as_ddmatchshipmenttrackingnumber(Self) -> Self
+pub fn DDMatchShipmentTrackingNumber::as_nsobject(Self) -> @Foundation.NSObject
+pub fn DDMatchShipmentTrackingNumber::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] DDMatchShipmentTrackingNumber::automatically_notifies_observers_for_key(S) -> Bool
+pub fn DDMatchShipmentTrackingNumber::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn DDMatchShipmentTrackingNumber::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn DDMatchShipmentTrackingNumber::carrier(Self) -> String
+pub fn[S : @Objc2Runtime.ObjCObject] DDMatchShipmentTrackingNumber::cast(S) -> Self?
+pub fn DDMatchShipmentTrackingNumber::class() -> @Objc2Runtime.Class
+pub fn DDMatchShipmentTrackingNumber::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn DDMatchShipmentTrackingNumber::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn DDMatchShipmentTrackingNumber::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn DDMatchShipmentTrackingNumber::debug_description() -> String?
+pub fn DDMatchShipmentTrackingNumber::description() -> String?
+pub fn DDMatchShipmentTrackingNumber::equal(Self, Self) -> Bool
+pub fn DDMatchShipmentTrackingNumber::from_object(@Objc2Runtime.Object) -> Self
+pub fn DDMatchShipmentTrackingNumber::hash() -> UInt64
+pub fn DDMatchShipmentTrackingNumber::hash_combine(Self, Hasher) -> Unit
+pub fn DDMatchShipmentTrackingNumber::init(Self) -> Self
+pub fn DDMatchShipmentTrackingNumber::initialize() -> Unit
+pub fn DDMatchShipmentTrackingNumber::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn DDMatchShipmentTrackingNumber::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn DDMatchShipmentTrackingNumber::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] DDMatchShipmentTrackingNumber::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn DDMatchShipmentTrackingNumber::load() -> Unit
+pub fn DDMatchShipmentTrackingNumber::new() -> Self
+pub fn DDMatchShipmentTrackingNumber::not_equal(Self, Self) -> Bool
+pub fn DDMatchShipmentTrackingNumber::output(Self, &Logger) -> Unit
+pub fn DDMatchShipmentTrackingNumber::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn DDMatchShipmentTrackingNumber::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] DDMatchShipmentTrackingNumber::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn DDMatchShipmentTrackingNumber::set_version(Int64) -> Unit
+pub fn DDMatchShipmentTrackingNumber::static_class() -> @Objc2Runtime.Class?
+pub fn DDMatchShipmentTrackingNumber::superclass() -> @Objc2Runtime.Class
+pub fn DDMatchShipmentTrackingNumber::tap(Self, (Self) -> Unit) -> Self
+pub fn DDMatchShipmentTrackingNumber::to_string(Self) -> String
+pub fn DDMatchShipmentTrackingNumber::tracking_number(Self) -> String
+pub fn DDMatchShipmentTrackingNumber::use_stored_accessor() -> Bool
+pub fn DDMatchShipmentTrackingNumber::version() -> Int64
+pub impl Eq for DDMatchShipmentTrackingNumber
+pub impl Hash for DDMatchShipmentTrackingNumber
+pub impl Show for DDMatchShipmentTrackingNumber
+pub impl IsDDMatch for DDMatchShipmentTrackingNumber
+pub impl IsDDMatchShipmentTrackingNumber for DDMatchShipmentTrackingNumber
+pub impl @Foundation.IsNSObject for DDMatchShipmentTrackingNumber
+pub impl @Objc2Runtime.ObjCObject for DDMatchShipmentTrackingNumber
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsDDMatch {
+  fn as_ddmatch(Self) -> DDMatch
+}
+
+pub(open) trait IsDDMatchCalendarEvent {
+  fn as_ddmatchcalendarevent(Self) -> DDMatchCalendarEvent
+}
+
+pub(open) trait IsDDMatchEmailAddress {
+  fn as_ddmatchemailaddress(Self) -> DDMatchEmailAddress
+}
+
+pub(open) trait IsDDMatchFlightNumber {
+  fn as_ddmatchflightnumber(Self) -> DDMatchFlightNumber
+}
+
+pub(open) trait IsDDMatchLink {
+  fn as_ddmatchlink(Self) -> DDMatchLink
+}
+
+pub(open) trait IsDDMatchMoneyAmount {
+  fn as_ddmatchmoneyamount(Self) -> DDMatchMoneyAmount
+}
+
+pub(open) trait IsDDMatchPhoneNumber {
+  fn as_ddmatchphonenumber(Self) -> DDMatchPhoneNumber
+}
+
+pub(open) trait IsDDMatchPostalAddress {
+  fn as_ddmatchpostaladdress(Self) -> DDMatchPostalAddress
+}
+
+pub(open) trait IsDDMatchShipmentTrackingNumber {
+  fn as_ddmatchshipmenttrackingnumber(Self) -> DDMatchShipmentTrackingNumber
+}

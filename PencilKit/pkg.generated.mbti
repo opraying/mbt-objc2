@@ -1,0 +1,2172 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/PencilKit"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/objc2/CoreFoundation",
+  "opraying/objc2/CoreGraphics",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Objc2Runtime",
+  "opraying/objc2/UIKit",
+}
+
+// Values
+pub const PKCanvasViewDrawingPolicyAnyInput : UInt64 = 1
+
+pub const PKCanvasViewDrawingPolicyDefault : UInt64 = 0
+
+pub const PKCanvasViewDrawingPolicyPencilOnly : UInt64 = 2
+
+pub const PKContentVersion1 : Int64 = 1
+
+pub const PKContentVersion2 : Int64 = 2
+
+pub const PKContentVersion3 : Int64 = 3
+
+pub const PKContentVersion4 : Int64 = 4
+
+pub const PKContentVersion5 : Int64 = 5
+
+pub const PKContentVersionLatest : Int64 = 5
+
+pub const PKEraserTypeBitmap : Int64 = 1
+
+pub const PKEraserTypeFixedWidthBitmap : Int64 = 2
+
+pub const PKEraserTypeVector : Int64 = 0
+
+pub const PKToolPickerVisibilityHidden : Int64 = 2
+
+pub const PKToolPickerVisibilityInactive : Int64 = 1
+
+pub const PKToolPickerVisibilityInherited : Int64 = 0
+
+pub const PKToolPickerVisibilityVisible : Int64 = 3
+
+pub fn pk_apple_drawing_type_identifier() -> @CoreFoundation.CFString?
+
+pub fn pk_ink_type_crayon() -> String?
+
+pub fn pk_ink_type_fountain_pen() -> String?
+
+pub fn pk_ink_type_marker() -> String?
+
+pub fn pk_ink_type_monoline() -> String?
+
+pub fn pk_ink_type_pen() -> String?
+
+pub fn pk_ink_type_pencil() -> String?
+
+pub fn pk_ink_type_reed() -> String?
+
+pub fn pk_ink_type_watercolor() -> String?
+
+pub fn ui_responder_pencil_kit_responder_state(@UIKit.UIResponder) -> PKResponderState raise @Objc2Runtime.CocoaError
+
+pub fn ui_responder_pencil_kit_responder_state_available() -> Bool
+
+// Errors
+
+// Types and methods
+pub struct PKCanvasView(@Objc2Runtime.Object)
+pub fn PKCanvasView::access_instance_variables_directly() -> Bool
+pub fn PKCanvasView::add_keyframe_with_relative_start_time(Double, relative_duration~ : Double, animations~ : () -> Unit) -> Unit
+pub fn PKCanvasView::add_keyframe_with_relative_start_time_raw(Double, relative_duration~ : Double, animations~ : @Objc2Runtime.Block) -> Unit
+pub fn PKCanvasView::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PKCanvasView::alloc() -> Self
+pub fn PKCanvasView::alloc_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn PKCanvasView::allows_finger_drawing(Self) -> Bool
+pub fn PKCanvasView::animate_keyframes_with_duration(Double, delay~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewKeyframeAnimationOptions], animations~ : () -> Unit, completion~ : (Bool) -> Unit) -> Unit
+pub async fn PKCanvasView::animate_keyframes_with_duration_async(Double, delay~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewKeyframeAnimationOptions], animations~ : () -> Unit) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKCanvasView::animate_keyframes_with_duration_raw(Double, delay~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewKeyframeAnimationOptions], animations~ : @Objc2Runtime.Block, completion~ : @Objc2Runtime.Block) -> Unit
+pub fn PKCanvasView::animate_with_duration(Double, animations~ : () -> Unit) -> Unit
+pub async fn PKCanvasView::animate_with_duration_animations_async(Double, () -> Unit) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKCanvasView::animate_with_duration_animations_completion(Double, () -> Unit, (Bool) -> Unit) -> Unit
+pub fn PKCanvasView::animate_with_duration_animations_completion_raw(Double, @Objc2Runtime.Block, @Objc2Runtime.Block) -> Unit
+pub fn PKCanvasView::animate_with_duration_delay(Double, Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : () -> Unit, completion~ : (Bool) -> Unit) -> Unit
+pub async fn PKCanvasView::animate_with_duration_delay_options_animations_async(Double, Double, @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], () -> Unit) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKCanvasView::animate_with_duration_delay_raw(Double, Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : @Objc2Runtime.Block, completion~ : @Objc2Runtime.Block) -> Unit
+pub fn PKCanvasView::animate_with_duration_delay_using_spring_with_damping(Double, Double, Double, initial_spring_velocity~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : () -> Unit, completion~ : (Bool) -> Unit) -> Unit
+pub async fn PKCanvasView::animate_with_duration_delay_using_spring_with_damping_initial_spring_velocity_options_animations_async(Double, Double, Double, Double, @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], () -> Unit) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKCanvasView::animate_with_duration_delay_using_spring_with_damping_raw(Double, Double, Double, initial_spring_velocity~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : @Objc2Runtime.Block, completion~ : @Objc2Runtime.Block) -> Unit
+pub fn PKCanvasView::animate_with_duration_raw(Double, animations~ : @Objc2Runtime.Block) -> Unit
+pub fn PKCanvasView::animate_with_spring_duration(Double, bounce~ : Double, initial_spring_velocity~ : Double, delay~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : () -> Unit, completion~ : (Bool) -> Unit) -> Unit
+pub async fn PKCanvasView::animate_with_spring_duration_async(Double, bounce~ : Double, initial_spring_velocity~ : Double, delay~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : () -> Unit) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKCanvasView::animate_with_spring_duration_raw(Double, bounce~ : Double, initial_spring_velocity~ : Double, delay~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : @Objc2Runtime.Block, completion~ : @Objc2Runtime.Block) -> Unit
+pub fn PKCanvasView::appearance() -> Self
+pub fn PKCanvasView::appearance_for_trait_collection(@UIKit.UITraitCollection) -> Self
+pub fn PKCanvasView::appearance_for_trait_collection_when_contained_in_instances_of_classes(@UIKit.UITraitCollection, @Foundation.NSArray) -> Self
+pub fn PKCanvasView::appearance_when_contained_in_instances_of_classes(@Foundation.NSArray) -> Self
+pub fn PKCanvasView::are_animations_enabled() -> Bool
+pub fn PKCanvasView::as_nsobject(Self) -> @Foundation.NSObject
+pub fn PKCanvasView::as_object(Self) -> @Objc2Runtime.Object
+pub fn PKCanvasView::as_pkcanvasview(Self) -> Self
+pub fn PKCanvasView::as_pktoolpickerobserver(Self) -> PKToolPickerObserver
+pub fn PKCanvasView::as_uiresponder(Self) -> @UIKit.UIResponder
+pub fn PKCanvasView::as_uiscrollview(Self) -> @UIKit.UIScrollView
+pub fn PKCanvasView::as_uiview(Self) -> @UIKit.UIView
+pub fn[S : @Foundation.ToNSString] PKCanvasView::automatically_notifies_observers_for_key(S) -> Bool
+pub fn PKCanvasView::begin_animations(@Foundation.NSString?, context~ : Bytes) -> Unit
+pub fn PKCanvasView::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn PKCanvasView::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] PKCanvasView::cast(S) -> Self?
+pub fn PKCanvasView::class() -> @Objc2Runtime.Class
+pub fn PKCanvasView::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn PKCanvasView::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn[S : @Foundation.ToNSString] PKCanvasView::clear_text_input_context_identifier(S) -> Unit
+pub fn PKCanvasView::commit_animations() -> Unit
+pub fn PKCanvasView::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn PKCanvasView::debug_description() -> String?
+pub fn PKCanvasView::delegate(Self) -> PKCanvasViewDelegate?
+pub fn PKCanvasView::description() -> String?
+pub fn PKCanvasView::drawing(Self) -> PKDrawing
+pub fn PKCanvasView::drawing_gesture_recognizer(Self) -> @UIKit.UIGestureRecognizer
+pub fn PKCanvasView::drawing_policy(Self) -> PKCanvasViewDrawingPolicy
+pub fn PKCanvasView::equal(Self, Self) -> Bool
+pub fn PKCanvasView::from_object(@Objc2Runtime.Object) -> Self
+pub fn PKCanvasView::hash() -> UInt64
+pub fn PKCanvasView::hash_combine(Self, Hasher) -> Unit
+pub fn PKCanvasView::inherited_animation_duration() -> Double
+pub fn PKCanvasView::init(Self) -> Self
+pub fn PKCanvasView::init_with_coder(Self, @Foundation.NSCoder) -> Self?
+pub fn PKCanvasView::init_with_frame(Self, @CoreFoundation.CGRect) -> Self
+pub fn PKCanvasView::initialize() -> Unit
+pub fn PKCanvasView::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn PKCanvasView::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn PKCanvasView::is_drawing_enabled(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKCanvasView::is_drawing_enabled_available() -> Bool
+pub fn PKCanvasView::is_ruler_active(Self) -> Bool
+pub fn PKCanvasView::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] PKCanvasView::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn PKCanvasView::layer_class() -> @Objc2Runtime.Class
+pub fn PKCanvasView::load() -> Unit
+pub fn PKCanvasView::maximum_supported_content_version(Self) -> PKContentVersion
+pub fn PKCanvasView::modify_animations_with_repeat_count(Double, autoreverses~ : Bool, animations~ : () -> Unit) -> Unit
+pub fn PKCanvasView::modify_animations_with_repeat_count_raw(Double, autoreverses~ : Bool, animations~ : @Objc2Runtime.Block) -> Unit
+pub fn PKCanvasView::mtm(Self) -> @Objc2Runtime.MainThreadMarker
+pub fn PKCanvasView::new() -> Self
+pub fn PKCanvasView::new_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn PKCanvasView::new_with_coder(@Foundation.NSCoder) -> Self?
+pub fn PKCanvasView::new_with_frame(@CoreFoundation.CGRect) -> Self
+pub fn PKCanvasView::not_equal(Self, Self) -> Bool
+pub fn PKCanvasView::output(Self, &Logger) -> Unit
+pub fn PKCanvasView::perform_system_animation(@UIKit.UISystemAnimation, on_views~ : @Foundation.NSArrayOf[@UIKit.UIView], options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : () -> Unit, completion~ : (Bool) -> Unit) -> Unit
+pub async fn PKCanvasView::perform_system_animation_async(@UIKit.UISystemAnimation, on_views~ : @Foundation.NSArrayOf[@UIKit.UIView], options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : () -> Unit) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKCanvasView::perform_system_animation_raw(@UIKit.UISystemAnimation, on_views~ : @Foundation.NSArrayOf[@UIKit.UIView], options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : @Objc2Runtime.Block, completion~ : @Objc2Runtime.Block) -> Unit
+pub fn PKCanvasView::perform_without_animation(() -> Unit) -> Unit
+pub fn PKCanvasView::perform_without_animation_raw(@Objc2Runtime.Block) -> Unit
+pub fn PKCanvasView::requires_constraint_based_layout() -> Bool
+pub fn PKCanvasView::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn PKCanvasView::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn PKCanvasView::selected_stroke_ids(Self) -> @Foundation.NSSetOf[@Foundation.NSUUID] raise @Objc2Runtime.CocoaError
+pub fn PKCanvasView::selected_stroke_ids_available() -> Bool
+pub fn PKCanvasView::set_allows_finger_drawing(Self, Bool) -> Unit
+pub fn PKCanvasView::set_animation_begins_from_current_state(Bool) -> Unit
+pub fn PKCanvasView::set_animation_curve(@UIKit.UIViewAnimationCurve) -> Unit
+pub fn PKCanvasView::set_animation_delay(Double) -> Unit
+pub fn PKCanvasView::set_animation_delegate(@Foundation.NSObject?) -> Unit
+pub fn PKCanvasView::set_animation_did_stop_selector(@Objc2Runtime.Sel?) -> Unit
+pub fn PKCanvasView::set_animation_duration(Double) -> Unit
+pub fn PKCanvasView::set_animation_repeat_autoreverses(Bool) -> Unit
+pub fn PKCanvasView::set_animation_repeat_count(Double) -> Unit
+pub fn PKCanvasView::set_animation_start_date(@Foundation.NSDate) -> Unit
+pub fn PKCanvasView::set_animation_transition(@UIKit.UIViewAnimationTransition, for_view~ : @UIKit.UIView, cache~ : Bool) -> Unit
+pub fn PKCanvasView::set_animation_will_start_selector(@Objc2Runtime.Sel?) -> Unit
+pub fn PKCanvasView::set_animations_enabled(Bool) -> Unit
+pub fn PKCanvasView::set_delegate(Self, PKCanvasViewDelegate?) -> Unit
+pub fn PKCanvasView::set_drawing(Self, PKDrawing) -> Unit
+pub fn PKCanvasView::set_drawing_enabled(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKCanvasView::set_drawing_enabled_available() -> Bool
+pub fn PKCanvasView::set_drawing_policy(Self, PKCanvasViewDrawingPolicy) -> Unit
+pub fn[S : @Foundation.ToNSString] PKCanvasView::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn PKCanvasView::set_maximum_supported_content_version(Self, PKContentVersion) -> Unit
+pub fn PKCanvasView::set_ruler_active(Self, Bool) -> Unit
+pub fn PKCanvasView::set_selected_stroke_ids(Self, @Foundation.NSSetOf[@Foundation.NSUUID]) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKCanvasView::set_selected_stroke_ids_available() -> Bool
+pub fn PKCanvasView::set_tool(Self, PKTool) -> Unit
+pub fn PKCanvasView::set_version(Int64) -> Unit
+pub fn PKCanvasView::static_class() -> @Objc2Runtime.Class?
+pub fn PKCanvasView::superclass() -> @Objc2Runtime.Class
+pub fn PKCanvasView::tap(Self, (Self) -> Unit) -> Self
+pub fn PKCanvasView::to_string(Self) -> String
+pub fn PKCanvasView::tool(Self) -> PKTool
+pub fn PKCanvasView::transition_from_view(@UIKit.UIView, to_view~ : @UIKit.UIView, duration~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], completion~ : (Bool) -> Unit) -> Unit
+pub async fn PKCanvasView::transition_from_view_async(@UIKit.UIView, to_view~ : @UIKit.UIView, duration~ : Double, options? : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions]) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKCanvasView::transition_from_view_raw(@UIKit.UIView, to_view~ : @UIKit.UIView, duration~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], completion~ : @Objc2Runtime.Block) -> Unit
+pub fn PKCanvasView::transition_with_view(@UIKit.UIView, duration~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : () -> Unit, completion~ : (Bool) -> Unit) -> Unit
+pub async fn PKCanvasView::transition_with_view_async(@UIKit.UIView, duration~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : () -> Unit) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKCanvasView::transition_with_view_raw(@UIKit.UIView, duration~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : @Objc2Runtime.Block, completion~ : @Objc2Runtime.Block) -> Unit
+pub fn PKCanvasView::use_stored_accessor() -> Bool
+pub fn PKCanvasView::user_interface_layout_direction_for_semantic_content_attribute(@UIKit.UISemanticContentAttribute) -> @UIKit.UIUserInterfaceLayoutDirection
+pub fn PKCanvasView::user_interface_layout_direction_for_semantic_content_attribute_relative_to_layout_direction(@UIKit.UISemanticContentAttribute, @UIKit.UIUserInterfaceLayoutDirection) -> @UIKit.UIUserInterfaceLayoutDirection
+pub fn PKCanvasView::version() -> Int64
+pub impl Eq for PKCanvasView
+pub impl Hash for PKCanvasView
+pub impl Show for PKCanvasView
+pub impl @Foundation.IsNSObject for PKCanvasView
+pub impl @Objc2Runtime.MainThreadOnly for PKCanvasView
+pub impl @Objc2Runtime.ObjCObject for PKCanvasView
+pub impl IsPKCanvasView for PKCanvasView
+pub impl @UIKit.IsUIResponder for PKCanvasView
+pub impl @UIKit.IsUIScrollView for PKCanvasView
+pub impl @UIKit.IsUIView for PKCanvasView
+
+pub struct PKCanvasViewDelegate(@Objc2Runtime.Object)
+pub fn PKCanvasViewDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PKCanvasViewDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn PKCanvasViewDelegate::as_pkcanvasviewdelegate(Self) -> Self
+pub fn PKCanvasViewDelegate::as_uiscrollviewdelegate(Self) -> @UIKit.UIScrollViewDelegate
+pub fn PKCanvasViewDelegate::canvas_view_did_begin_using_tool(Self, PKCanvasView) -> Unit
+pub fn PKCanvasViewDelegate::canvas_view_did_end_using_tool(Self, PKCanvasView) -> Unit
+pub fn PKCanvasViewDelegate::canvas_view_did_finish_rendering(Self, PKCanvasView) -> Unit
+pub fn PKCanvasViewDelegate::canvas_view_drawing_did_change(Self, PKCanvasView) -> Unit
+pub fn PKCanvasViewDelegate::canvas_view_selection_did_change(Self, PKCanvasView) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] PKCanvasViewDelegate::cast(S) -> Self?
+pub fn PKCanvasViewDelegate::equal(Self, Self) -> Bool
+pub fn PKCanvasViewDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn PKCanvasViewDelegate::hash(Self) -> Int32
+pub fn PKCanvasViewDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn PKCanvasViewDelegate::not_equal(Self, Self) -> Bool
+pub fn PKCanvasViewDelegate::on_canvas_view_did_begin_using_tool(@Objc2Runtime.ClassDecl, (Self, PKCanvasView) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn PKCanvasViewDelegate::on_canvas_view_did_end_using_tool(@Objc2Runtime.ClassDecl, (Self, PKCanvasView) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn PKCanvasViewDelegate::on_canvas_view_did_finish_rendering(@Objc2Runtime.ClassDecl, (Self, PKCanvasView) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn PKCanvasViewDelegate::on_canvas_view_drawing_did_change(@Objc2Runtime.ClassDecl, (Self, PKCanvasView) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn PKCanvasViewDelegate::on_canvas_view_selection_did_change(@Objc2Runtime.ClassDecl, (Self, PKCanvasView) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn PKCanvasViewDelegate::output(Self, &Logger) -> Unit
+pub fn PKCanvasViewDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn PKCanvasViewDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn PKCanvasViewDelegate::to_string(Self) -> String
+pub impl Eq for PKCanvasViewDelegate
+pub impl Hash for PKCanvasViewDelegate
+pub impl Show for PKCanvasViewDelegate
+pub impl @Objc2Runtime.ObjCObject for PKCanvasViewDelegate
+pub impl IsPKCanvasViewDelegate for PKCanvasViewDelegate
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct PKCanvasViewDrawingPolicy(UInt64)
+pub fn PKCanvasViewDrawingPolicy::any_input() -> Self
+pub fn PKCanvasViewDrawingPolicy::compare(Self, Self) -> Int32
+pub fn PKCanvasViewDrawingPolicy::default() -> Self
+pub fn PKCanvasViewDrawingPolicy::equal(Self, Self) -> Bool
+pub fn PKCanvasViewDrawingPolicy::from_raw(Int64) -> Self
+pub fn PKCanvasViewDrawingPolicy::hash(Self) -> Int32
+pub fn PKCanvasViewDrawingPolicy::hash_combine(Self, Hasher) -> Unit
+pub fn PKCanvasViewDrawingPolicy::not_equal(Self, Self) -> Bool
+pub fn PKCanvasViewDrawingPolicy::op_ge(Self, Self) -> Bool
+pub fn PKCanvasViewDrawingPolicy::op_gt(Self, Self) -> Bool
+pub fn PKCanvasViewDrawingPolicy::op_le(Self, Self) -> Bool
+pub fn PKCanvasViewDrawingPolicy::op_lt(Self, Self) -> Bool
+pub fn PKCanvasViewDrawingPolicy::output(Self, &Logger) -> Unit
+pub fn PKCanvasViewDrawingPolicy::pencil_only() -> Self
+pub fn PKCanvasViewDrawingPolicy::to_raw(Self) -> Int64
+pub fn PKCanvasViewDrawingPolicy::to_repr(Self) -> @debug.Repr
+pub fn PKCanvasViewDrawingPolicy::to_string(Self) -> String
+pub impl Show for PKCanvasViewDrawingPolicy
+pub impl @Objc2Runtime.CEnum for PKCanvasViewDrawingPolicy
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct PKContentVersion(Int64)
+pub fn PKContentVersion::compare(Self, Self) -> Int32
+pub fn PKContentVersion::equal(Self, Self) -> Bool
+pub fn PKContentVersion::from_raw(Int64) -> Self
+pub fn PKContentVersion::hash(Self) -> Int32
+pub fn PKContentVersion::hash_combine(Self, Hasher) -> Unit
+pub fn PKContentVersion::latest() -> Self
+pub fn PKContentVersion::not_equal(Self, Self) -> Bool
+pub fn PKContentVersion::op_ge(Self, Self) -> Bool
+pub fn PKContentVersion::op_gt(Self, Self) -> Bool
+pub fn PKContentVersion::op_le(Self, Self) -> Bool
+pub fn PKContentVersion::op_lt(Self, Self) -> Bool
+pub fn PKContentVersion::output(Self, &Logger) -> Unit
+pub fn PKContentVersion::to_raw(Self) -> Int64
+pub fn PKContentVersion::to_repr(Self) -> @debug.Repr
+pub fn PKContentVersion::to_string(Self) -> String
+pub fn PKContentVersion::version1() -> Self
+pub fn PKContentVersion::version2() -> Self
+pub fn PKContentVersion::version3() -> Self
+pub fn PKContentVersion::version4() -> Self
+pub fn PKContentVersion::version5() -> Self
+pub impl Show for PKContentVersion
+pub impl @Objc2Runtime.CEnum for PKContentVersion
+
+pub struct PKConvertedBezierPoint(@Objc2Runtime.Object)
+pub fn PKConvertedBezierPoint::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKConvertedBezierPoint::access_instance_variables_directly_available() -> Bool
+pub fn PKConvertedBezierPoint::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PKConvertedBezierPoint::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn PKConvertedBezierPoint::alloc_available() -> Bool
+pub fn PKConvertedBezierPoint::as_nsobject(Self) -> @Foundation.NSObject
+pub fn PKConvertedBezierPoint::as_object(Self) -> @Objc2Runtime.Object
+pub fn PKConvertedBezierPoint::as_pkconvertedbezierpoint(Self) -> Self
+pub fn[S : @Foundation.ToNSString] PKConvertedBezierPoint::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKConvertedBezierPoint::automatically_notifies_observers_for_key_available() -> Bool
+pub fn PKConvertedBezierPoint::bezier_segment_index(Self) -> Int64 raise @Objc2Runtime.CocoaError
+pub fn PKConvertedBezierPoint::bezier_segment_index_available() -> Bool
+pub fn PKConvertedBezierPoint::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKConvertedBezierPoint::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn PKConvertedBezierPoint::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKConvertedBezierPoint::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] PKConvertedBezierPoint::cast(S) -> Self?
+pub fn PKConvertedBezierPoint::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn PKConvertedBezierPoint::class_available() -> Bool
+pub fn PKConvertedBezierPoint::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn PKConvertedBezierPoint::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn PKConvertedBezierPoint::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn PKConvertedBezierPoint::class_for_keyed_unarchiver_available() -> Bool
+pub fn PKConvertedBezierPoint::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKConvertedBezierPoint::conforms_to_protocol_available() -> Bool
+pub fn PKConvertedBezierPoint::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn PKConvertedBezierPoint::debug_description_available() -> Bool
+pub fn PKConvertedBezierPoint::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn PKConvertedBezierPoint::description_available() -> Bool
+pub fn PKConvertedBezierPoint::equal(Self, Self) -> Bool
+pub fn PKConvertedBezierPoint::from_object(@Objc2Runtime.Object) -> Self
+pub fn PKConvertedBezierPoint::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn PKConvertedBezierPoint::hash_available() -> Bool
+pub fn PKConvertedBezierPoint::hash_combine(Self, Hasher) -> Unit
+pub fn PKConvertedBezierPoint::index(Self) -> Int64 raise @Objc2Runtime.CocoaError
+pub fn PKConvertedBezierPoint::index_available() -> Bool
+pub fn PKConvertedBezierPoint::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKConvertedBezierPoint::initialize_available() -> Bool
+pub fn PKConvertedBezierPoint::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn PKConvertedBezierPoint::instance_method_signature_for_selector_available() -> Bool
+pub fn PKConvertedBezierPoint::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKConvertedBezierPoint::instances_respond_to_selector_available() -> Bool
+pub fn PKConvertedBezierPoint::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKConvertedBezierPoint::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] PKConvertedBezierPoint::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn PKConvertedBezierPoint::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn PKConvertedBezierPoint::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKConvertedBezierPoint::load_available() -> Bool
+pub fn PKConvertedBezierPoint::location(Self) -> @CoreFoundation.CGPoint raise @Objc2Runtime.CocoaError
+pub fn PKConvertedBezierPoint::location_available() -> Bool
+pub fn PKConvertedBezierPoint::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn PKConvertedBezierPoint::new_available() -> Bool
+pub fn PKConvertedBezierPoint::not_equal(Self, Self) -> Bool
+pub fn PKConvertedBezierPoint::output(Self, &Logger) -> Unit
+pub fn PKConvertedBezierPoint::point_count(Self) -> Int64 raise @Objc2Runtime.CocoaError
+pub fn PKConvertedBezierPoint::point_count_available() -> Bool
+pub fn PKConvertedBezierPoint::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKConvertedBezierPoint::resolve_class_method_available() -> Bool
+pub fn PKConvertedBezierPoint::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKConvertedBezierPoint::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] PKConvertedBezierPoint::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKConvertedBezierPoint::set_keys_available() -> Bool
+pub fn PKConvertedBezierPoint::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKConvertedBezierPoint::set_version_available() -> Bool
+pub fn PKConvertedBezierPoint::static_class() -> @Objc2Runtime.Class?
+pub fn PKConvertedBezierPoint::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn PKConvertedBezierPoint::superclass_available() -> Bool
+pub fn PKConvertedBezierPoint::tap(Self, (Self) -> Unit) -> Self
+pub fn PKConvertedBezierPoint::to_string(Self) -> String
+pub fn PKConvertedBezierPoint::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKConvertedBezierPoint::use_stored_accessor_available() -> Bool
+pub fn PKConvertedBezierPoint::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn PKConvertedBezierPoint::version_available() -> Bool
+pub impl Eq for PKConvertedBezierPoint
+pub impl Hash for PKConvertedBezierPoint
+pub impl Show for PKConvertedBezierPoint
+pub impl @Foundation.IsNSObject for PKConvertedBezierPoint
+pub impl @Objc2Runtime.ObjCObject for PKConvertedBezierPoint
+pub impl IsPKConvertedBezierPoint for PKConvertedBezierPoint
+
+pub struct PKDrawing(@Objc2Runtime.Object)
+pub fn PKDrawing::access_instance_variables_directly() -> Bool
+pub fn PKDrawing::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PKDrawing::alloc() -> Self
+pub fn PKDrawing::as_nsobject(Self) -> @Foundation.NSObject
+pub fn PKDrawing::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn PKDrawing::as_object(Self) -> @Objc2Runtime.Object
+pub fn PKDrawing::as_pkdrawing(Self) -> Self
+pub fn[S : @Foundation.ToNSString] PKDrawing::automatically_notifies_observers_for_key(S) -> Bool
+pub fn PKDrawing::bounds(Self) -> @CoreFoundation.CGRect
+pub fn PKDrawing::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn PKDrawing::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] PKDrawing::cast(S) -> Self?
+pub fn PKDrawing::class() -> @Objc2Runtime.Class
+pub fn PKDrawing::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn PKDrawing::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn PKDrawing::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn PKDrawing::data_representation(Self) -> @Foundation.NSData
+pub fn PKDrawing::debug_description() -> String?
+pub fn PKDrawing::description() -> String?
+pub fn PKDrawing::drawing_by_appending_drawing(Self, Self) -> Self
+pub fn PKDrawing::drawing_by_appending_strokes(Self, @Foundation.NSArrayOf[PKStroke]) -> Self
+pub fn PKDrawing::drawing_by_applying_transform(Self, @CoreFoundation.CGAffineTransform) -> Self
+pub fn PKDrawing::drawing_by_erasing_stroke_path(Self, PKStrokePath, mask~ : @Foundation.NSObject?, transform~ : @CoreFoundation.CGAffineTransform) -> Self raise @Objc2Runtime.CocoaError
+pub fn PKDrawing::drawing_by_erasing_stroke_path_available() -> Bool
+pub fn PKDrawing::equal(Self, Self) -> Bool
+pub fn PKDrawing::from_object(@Objc2Runtime.Object) -> Self
+pub fn PKDrawing::hash() -> UInt64
+pub fn PKDrawing::hash_combine(Self, Hasher) -> Unit
+pub fn PKDrawing::image_from_rect(Self, @CoreFoundation.CGRect, scale~ : Double) -> @Foundation.NSObject
+pub fn PKDrawing::init(Self) -> Self
+pub fn PKDrawing::init_with_data(Self, @Foundation.NSData) -> Self raise @Objc2Runtime.CocoaError
+pub fn PKDrawing::init_with_strokes(Self, @Foundation.NSArrayOf[PKStroke]) -> Self
+pub fn PKDrawing::initialize() -> Unit
+pub fn PKDrawing::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn PKDrawing::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn PKDrawing::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] PKDrawing::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn PKDrawing::load() -> Unit
+pub fn PKDrawing::new() -> Self
+pub fn PKDrawing::new_with_data(@Foundation.NSData) -> Self raise @Objc2Runtime.CocoaError
+pub fn PKDrawing::new_with_strokes(@Foundation.NSArrayOf[PKStroke]) -> Self
+pub fn PKDrawing::not_equal(Self, Self) -> Bool
+pub fn PKDrawing::output(Self, &Logger) -> Unit
+pub fn PKDrawing::required_content_version(Self) -> PKContentVersion
+pub fn PKDrawing::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn PKDrawing::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] PKDrawing::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn PKDrawing::set_version(Int64) -> Unit
+pub fn PKDrawing::static_class() -> @Objc2Runtime.Class?
+pub fn PKDrawing::strokes(Self) -> @Foundation.NSArrayOf[PKStroke]
+pub fn PKDrawing::superclass() -> @Objc2Runtime.Class
+pub fn PKDrawing::supports_secure_coding() -> Bool
+pub fn PKDrawing::tap(Self, (Self) -> Unit) -> Self
+pub fn PKDrawing::to_string(Self) -> String
+pub fn PKDrawing::use_stored_accessor() -> Bool
+pub fn PKDrawing::version() -> Int64
+pub impl Eq for PKDrawing
+pub impl Hash for PKDrawing
+pub impl Show for PKDrawing
+pub impl @Foundation.IsNSObject for PKDrawing
+pub impl @Objc2Runtime.ObjCObject for PKDrawing
+pub impl IsPKDrawing for PKDrawing
+
+pub struct PKEraserTool(@Objc2Runtime.Object)
+pub fn PKEraserTool::access_instance_variables_directly() -> Bool
+pub fn PKEraserTool::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PKEraserTool::alloc() -> Self
+pub fn PKEraserTool::as_nsobject(Self) -> @Foundation.NSObject
+pub fn PKEraserTool::as_object(Self) -> @Objc2Runtime.Object
+pub fn PKEraserTool::as_pkerasertool(Self) -> Self
+pub fn PKEraserTool::as_pktool(Self) -> PKTool
+pub fn[S : @Foundation.ToNSString] PKEraserTool::automatically_notifies_observers_for_key(S) -> Bool
+pub fn PKEraserTool::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn PKEraserTool::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] PKEraserTool::cast(S) -> Self?
+pub fn PKEraserTool::class() -> @Objc2Runtime.Class
+pub fn PKEraserTool::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn PKEraserTool::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn PKEraserTool::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn PKEraserTool::debug_description() -> String?
+pub fn PKEraserTool::default_width_for_eraser_type(PKEraserType) -> Double
+pub fn PKEraserTool::description() -> String?
+pub fn PKEraserTool::equal(Self, Self) -> Bool
+pub fn PKEraserTool::eraser_type(Self) -> PKEraserType
+pub fn PKEraserTool::from_object(@Objc2Runtime.Object) -> Self
+pub fn PKEraserTool::hash() -> UInt64
+pub fn PKEraserTool::hash_combine(Self, Hasher) -> Unit
+pub fn PKEraserTool::init(Self) -> Self
+pub fn PKEraserTool::init_with_eraser_type(Self, PKEraserType) -> Self
+pub fn PKEraserTool::init_with_eraser_type_width(Self, PKEraserType, Double) -> Self
+pub fn PKEraserTool::initialize() -> Unit
+pub fn PKEraserTool::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn PKEraserTool::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn PKEraserTool::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] PKEraserTool::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn PKEraserTool::load() -> Unit
+pub fn PKEraserTool::maximum_width_for_eraser_type(PKEraserType) -> Double
+pub fn PKEraserTool::minimum_width_for_eraser_type(PKEraserType) -> Double
+pub fn PKEraserTool::new() -> Self
+pub fn PKEraserTool::new_with_eraser_type(PKEraserType) -> Self
+pub fn PKEraserTool::new_with_eraser_type_width(PKEraserType, Double) -> Self
+pub fn PKEraserTool::not_equal(Self, Self) -> Bool
+pub fn PKEraserTool::output(Self, &Logger) -> Unit
+pub fn PKEraserTool::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn PKEraserTool::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] PKEraserTool::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn PKEraserTool::set_version(Int64) -> Unit
+pub fn PKEraserTool::static_class() -> @Objc2Runtime.Class?
+pub fn PKEraserTool::superclass() -> @Objc2Runtime.Class
+pub fn PKEraserTool::tap(Self, (Self) -> Unit) -> Self
+pub fn PKEraserTool::to_string(Self) -> String
+pub fn PKEraserTool::use_stored_accessor() -> Bool
+pub fn PKEraserTool::version() -> Int64
+pub fn PKEraserTool::width(Self) -> Double
+pub impl Eq for PKEraserTool
+pub impl Hash for PKEraserTool
+pub impl Show for PKEraserTool
+pub impl @Foundation.IsNSObject for PKEraserTool
+pub impl @Objc2Runtime.ObjCObject for PKEraserTool
+pub impl IsPKEraserTool for PKEraserTool
+pub impl IsPKTool for PKEraserTool
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct PKEraserType(Int64)
+pub fn PKEraserType::bitmap() -> Self
+pub fn PKEraserType::compare(Self, Self) -> Int32
+pub fn PKEraserType::equal(Self, Self) -> Bool
+pub fn PKEraserType::fixed_width_bitmap() -> Self
+pub fn PKEraserType::from_raw(Int64) -> Self
+pub fn PKEraserType::hash(Self) -> Int32
+pub fn PKEraserType::hash_combine(Self, Hasher) -> Unit
+pub fn PKEraserType::not_equal(Self, Self) -> Bool
+pub fn PKEraserType::op_ge(Self, Self) -> Bool
+pub fn PKEraserType::op_gt(Self, Self) -> Bool
+pub fn PKEraserType::op_le(Self, Self) -> Bool
+pub fn PKEraserType::op_lt(Self, Self) -> Bool
+pub fn PKEraserType::output(Self, &Logger) -> Unit
+pub fn PKEraserType::to_raw(Self) -> Int64
+pub fn PKEraserType::to_repr(Self) -> @debug.Repr
+pub fn PKEraserType::to_string(Self) -> String
+pub fn PKEraserType::vector() -> Self
+pub impl Show for PKEraserType
+pub impl @Objc2Runtime.CEnum for PKEraserType
+
+pub struct PKFloatRange(@Objc2Runtime.Object)
+pub fn PKFloatRange::access_instance_variables_directly() -> Bool
+pub fn PKFloatRange::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PKFloatRange::alloc() -> Self
+pub fn PKFloatRange::as_nsobject(Self) -> @Foundation.NSObject
+pub fn PKFloatRange::as_object(Self) -> @Objc2Runtime.Object
+pub fn PKFloatRange::as_pkfloatrange(Self) -> Self
+pub fn[S : @Foundation.ToNSString] PKFloatRange::automatically_notifies_observers_for_key(S) -> Bool
+pub fn PKFloatRange::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn PKFloatRange::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] PKFloatRange::cast(S) -> Self?
+pub fn PKFloatRange::class() -> @Objc2Runtime.Class
+pub fn PKFloatRange::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn PKFloatRange::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn PKFloatRange::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn PKFloatRange::debug_description() -> String?
+pub fn PKFloatRange::description() -> String?
+pub fn PKFloatRange::equal(Self, Self) -> Bool
+pub fn PKFloatRange::from_object(@Objc2Runtime.Object) -> Self
+pub fn PKFloatRange::hash() -> UInt64
+pub fn PKFloatRange::hash_combine(Self, Hasher) -> Unit
+pub fn PKFloatRange::init(Self) -> Self
+pub fn PKFloatRange::init_with_lower_bound(Self, Double, upper_bound~ : Double) -> Self
+pub fn PKFloatRange::initialize() -> Unit
+pub fn PKFloatRange::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn PKFloatRange::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn PKFloatRange::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] PKFloatRange::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn PKFloatRange::load() -> Unit
+pub fn PKFloatRange::lower_bound(Self) -> Double
+pub fn PKFloatRange::new() -> Self
+pub fn PKFloatRange::new_with_lower_bound(Double, upper_bound~ : Double) -> Self
+pub fn PKFloatRange::not_equal(Self, Self) -> Bool
+pub fn PKFloatRange::output(Self, &Logger) -> Unit
+pub fn PKFloatRange::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn PKFloatRange::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] PKFloatRange::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn PKFloatRange::set_version(Int64) -> Unit
+pub fn PKFloatRange::static_class() -> @Objc2Runtime.Class?
+pub fn PKFloatRange::superclass() -> @Objc2Runtime.Class
+pub fn PKFloatRange::tap(Self, (Self) -> Unit) -> Self
+pub fn PKFloatRange::to_string(Self) -> String
+pub fn PKFloatRange::upper_bound(Self) -> Double
+pub fn PKFloatRange::use_stored_accessor() -> Bool
+pub fn PKFloatRange::version() -> Int64
+pub impl Eq for PKFloatRange
+pub impl Hash for PKFloatRange
+pub impl Show for PKFloatRange
+pub impl @Foundation.IsNSObject for PKFloatRange
+pub impl @Objc2Runtime.ObjCObject for PKFloatRange
+pub impl IsPKFloatRange for PKFloatRange
+
+pub struct PKInk(@Objc2Runtime.Object)
+pub fn PKInk::access_instance_variables_directly() -> Bool
+pub fn PKInk::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PKInk::alloc() -> Self
+pub fn PKInk::as_nsobject(Self) -> @Foundation.NSObject
+pub fn PKInk::as_object(Self) -> @Objc2Runtime.Object
+pub fn PKInk::as_pkink(Self) -> Self
+pub fn[S : @Foundation.ToNSString] PKInk::automatically_notifies_observers_for_key(S) -> Bool
+pub fn PKInk::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn PKInk::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] PKInk::cast(S) -> Self?
+pub fn PKInk::class() -> @Objc2Runtime.Class
+pub fn PKInk::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn PKInk::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn PKInk::color(Self) -> @Foundation.NSObject
+pub fn PKInk::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn PKInk::debug_description() -> String?
+pub fn PKInk::description() -> String?
+pub fn PKInk::equal(Self, Self) -> Bool
+pub fn PKInk::from_object(@Objc2Runtime.Object) -> Self
+pub fn PKInk::hash() -> UInt64
+pub fn PKInk::hash_combine(Self, Hasher) -> Unit
+pub fn PKInk::init(Self) -> Self
+pub fn[S : @Foundation.ToNSString] PKInk::init_with_ink_type(Self, S, color~ : @Foundation.NSObject) -> Self
+pub fn PKInk::initialize() -> Unit
+pub fn PKInk::ink_type(Self) -> String
+pub fn PKInk::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn PKInk::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn PKInk::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] PKInk::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn PKInk::load() -> Unit
+pub fn PKInk::new() -> Self
+pub fn[S : @Foundation.ToNSString] PKInk::new_with_ink_type(S, color~ : @Foundation.NSObject) -> Self
+pub fn PKInk::not_equal(Self, Self) -> Bool
+pub fn PKInk::output(Self, &Logger) -> Unit
+pub fn PKInk::required_content_version(Self) -> PKContentVersion
+pub fn PKInk::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn PKInk::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] PKInk::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn PKInk::set_version(Int64) -> Unit
+pub fn PKInk::static_class() -> @Objc2Runtime.Class?
+pub fn PKInk::superclass() -> @Objc2Runtime.Class
+pub fn PKInk::tap(Self, (Self) -> Unit) -> Self
+pub fn PKInk::to_string(Self) -> String
+pub fn PKInk::use_stored_accessor() -> Bool
+pub fn PKInk::version() -> Int64
+pub impl Eq for PKInk
+pub impl Hash for PKInk
+pub impl Show for PKInk
+pub impl @Foundation.IsNSObject for PKInk
+pub impl @Objc2Runtime.ObjCObject for PKInk
+pub impl IsPKInk for PKInk
+
+pub struct PKInkingTool(@Objc2Runtime.Object)
+pub fn PKInkingTool::access_instance_variables_directly() -> Bool
+pub fn PKInkingTool::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PKInkingTool::alloc() -> Self
+pub fn PKInkingTool::as_nsobject(Self) -> @Foundation.NSObject
+pub fn PKInkingTool::as_object(Self) -> @Objc2Runtime.Object
+pub fn PKInkingTool::as_pkinkingtool(Self) -> Self
+pub fn PKInkingTool::as_pktool(Self) -> PKTool
+pub fn[S : @Foundation.ToNSString] PKInkingTool::automatically_notifies_observers_for_key(S) -> Bool
+pub fn PKInkingTool::azimuth(Self) -> Double raise @Objc2Runtime.CocoaError
+pub fn PKInkingTool::azimuth_available() -> Bool
+pub fn PKInkingTool::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn PKInkingTool::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] PKInkingTool::cast(S) -> Self?
+pub fn PKInkingTool::class() -> @Objc2Runtime.Class
+pub fn PKInkingTool::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn PKInkingTool::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn PKInkingTool::color(Self) -> @Foundation.NSObject
+pub fn PKInkingTool::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn PKInkingTool::convert_color(@UIKit.UIColor, from_user_interface_style~ : @UIKit.UIUserInterfaceStyle, to~ : @UIKit.UIUserInterfaceStyle) -> @UIKit.UIColor
+pub fn PKInkingTool::debug_description() -> String?
+pub fn[S : @Foundation.ToNSString] PKInkingTool::default_width_for_ink_type(S) -> Double
+pub fn PKInkingTool::description() -> String?
+pub fn PKInkingTool::equal(Self, Self) -> Bool
+pub fn PKInkingTool::from_object(@Objc2Runtime.Object) -> Self
+pub fn PKInkingTool::hash() -> UInt64
+pub fn PKInkingTool::hash_combine(Self, Hasher) -> Unit
+pub fn PKInkingTool::init(Self) -> Self
+pub fn PKInkingTool::init_with_ink(Self, PKInk, width~ : Double) -> Self
+pub fn[S : @Foundation.ToNSString] PKInkingTool::init_with_ink_type(Self, S, color~ : @Foundation.NSObject) -> Self
+pub fn[S : @Foundation.ToNSString] PKInkingTool::init_with_ink_type_color_width(Self, S, @Foundation.NSObject, Double) -> Self
+pub fn[S : @Foundation.ToNSString] PKInkingTool::init_with_ink_type_color_width_azimuth(Self, S, @Foundation.NSObject, Double, Double) -> Self raise @Objc2Runtime.CocoaError
+pub fn PKInkingTool::init_with_ink_type_color_width_azimuth_available() -> Bool
+pub fn PKInkingTool::initialize() -> Unit
+pub fn PKInkingTool::ink(Self) -> PKInk
+pub fn PKInkingTool::ink_type(Self) -> String
+pub fn PKInkingTool::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn PKInkingTool::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn PKInkingTool::invert_color(@CoreGraphics.CGColor) -> @CoreGraphics.CGColor raise @Objc2Runtime.CocoaError
+pub fn PKInkingTool::invert_color_available() -> Bool
+pub fn PKInkingTool::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] PKInkingTool::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn PKInkingTool::load() -> Unit
+pub fn[S : @Foundation.ToNSString] PKInkingTool::maximum_width_for_ink_type(S) -> Double
+pub fn[S : @Foundation.ToNSString] PKInkingTool::minimum_width_for_ink_type(S) -> Double
+pub fn PKInkingTool::new() -> Self
+pub fn PKInkingTool::new_with_ink(PKInk, width~ : Double) -> Self
+pub fn[S : @Foundation.ToNSString] PKInkingTool::new_with_ink_type(S, color~ : @Foundation.NSObject) -> Self
+pub fn[S : @Foundation.ToNSString] PKInkingTool::new_with_ink_type_color_width(S, @Foundation.NSObject, Double) -> Self
+pub fn[S : @Foundation.ToNSString] PKInkingTool::new_with_ink_type_color_width_azimuth(S, @Foundation.NSObject, Double, Double) -> Self raise @Objc2Runtime.CocoaError
+pub fn PKInkingTool::new_with_ink_type_color_width_azimuth_available() -> Bool
+pub fn PKInkingTool::not_equal(Self, Self) -> Bool
+pub fn PKInkingTool::output(Self, &Logger) -> Unit
+pub fn PKInkingTool::required_content_version(Self) -> PKContentVersion
+pub fn PKInkingTool::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn PKInkingTool::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] PKInkingTool::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn PKInkingTool::set_version(Int64) -> Unit
+pub fn PKInkingTool::static_class() -> @Objc2Runtime.Class?
+pub fn PKInkingTool::superclass() -> @Objc2Runtime.Class
+pub fn PKInkingTool::tap(Self, (Self) -> Unit) -> Self
+pub fn PKInkingTool::to_string(Self) -> String
+pub fn PKInkingTool::use_stored_accessor() -> Bool
+pub fn PKInkingTool::version() -> Int64
+pub fn PKInkingTool::width(Self) -> Double
+pub impl Eq for PKInkingTool
+pub impl Hash for PKInkingTool
+pub impl Show for PKInkingTool
+pub impl @Foundation.IsNSObject for PKInkingTool
+pub impl @Objc2Runtime.ObjCObject for PKInkingTool
+pub impl IsPKInkingTool for PKInkingTool
+pub impl IsPKTool for PKInkingTool
+
+pub struct PKLassoTool(@Objc2Runtime.Object)
+pub fn PKLassoTool::access_instance_variables_directly() -> Bool
+pub fn PKLassoTool::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PKLassoTool::alloc() -> Self
+pub fn PKLassoTool::as_nsobject(Self) -> @Foundation.NSObject
+pub fn PKLassoTool::as_object(Self) -> @Objc2Runtime.Object
+pub fn PKLassoTool::as_pklassotool(Self) -> Self
+pub fn PKLassoTool::as_pktool(Self) -> PKTool
+pub fn[S : @Foundation.ToNSString] PKLassoTool::automatically_notifies_observers_for_key(S) -> Bool
+pub fn PKLassoTool::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn PKLassoTool::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] PKLassoTool::cast(S) -> Self?
+pub fn PKLassoTool::class() -> @Objc2Runtime.Class
+pub fn PKLassoTool::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn PKLassoTool::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn PKLassoTool::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn PKLassoTool::debug_description() -> String?
+pub fn PKLassoTool::description() -> String?
+pub fn PKLassoTool::equal(Self, Self) -> Bool
+pub fn PKLassoTool::from_object(@Objc2Runtime.Object) -> Self
+pub fn PKLassoTool::hash() -> UInt64
+pub fn PKLassoTool::hash_combine(Self, Hasher) -> Unit
+pub fn PKLassoTool::init(Self) -> Self
+pub fn PKLassoTool::initialize() -> Unit
+pub fn PKLassoTool::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn PKLassoTool::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn PKLassoTool::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] PKLassoTool::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn PKLassoTool::load() -> Unit
+pub fn PKLassoTool::new() -> Self
+pub fn PKLassoTool::not_equal(Self, Self) -> Bool
+pub fn PKLassoTool::output(Self, &Logger) -> Unit
+pub fn PKLassoTool::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn PKLassoTool::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] PKLassoTool::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn PKLassoTool::set_version(Int64) -> Unit
+pub fn PKLassoTool::static_class() -> @Objc2Runtime.Class?
+pub fn PKLassoTool::superclass() -> @Objc2Runtime.Class
+pub fn PKLassoTool::tap(Self, (Self) -> Unit) -> Self
+pub fn PKLassoTool::to_string(Self) -> String
+pub fn PKLassoTool::use_stored_accessor() -> Bool
+pub fn PKLassoTool::version() -> Int64
+pub impl Eq for PKLassoTool
+pub impl Hash for PKLassoTool
+pub impl Show for PKLassoTool
+pub impl @Foundation.IsNSObject for PKLassoTool
+pub impl @Objc2Runtime.ObjCObject for PKLassoTool
+pub impl IsPKLassoTool for PKLassoTool
+pub impl IsPKTool for PKLassoTool
+
+pub struct PKResponderState(@Objc2Runtime.Object)
+pub fn PKResponderState::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKResponderState::access_instance_variables_directly_available() -> Bool
+pub fn PKResponderState::active_tool_picker(Self) -> PKToolPicker? raise @Objc2Runtime.CocoaError
+pub fn PKResponderState::active_tool_picker_available() -> Bool
+pub fn PKResponderState::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PKResponderState::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn PKResponderState::alloc_available() -> Bool
+pub fn PKResponderState::as_nsobject(Self) -> @Foundation.NSObject
+pub fn PKResponderState::as_object(Self) -> @Objc2Runtime.Object
+pub fn PKResponderState::as_pkresponderstate(Self) -> Self
+pub fn[S : @Foundation.ToNSString] PKResponderState::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKResponderState::automatically_notifies_observers_for_key_available() -> Bool
+pub fn PKResponderState::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKResponderState::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn PKResponderState::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKResponderState::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] PKResponderState::cast(S) -> Self?
+pub fn PKResponderState::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn PKResponderState::class_available() -> Bool
+pub fn PKResponderState::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn PKResponderState::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn PKResponderState::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn PKResponderState::class_for_keyed_unarchiver_available() -> Bool
+pub fn PKResponderState::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKResponderState::conforms_to_protocol_available() -> Bool
+pub fn PKResponderState::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn PKResponderState::debug_description_available() -> Bool
+pub fn PKResponderState::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn PKResponderState::description_available() -> Bool
+pub fn PKResponderState::equal(Self, Self) -> Bool
+pub fn PKResponderState::from_object(@Objc2Runtime.Object) -> Self
+pub fn PKResponderState::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn PKResponderState::hash_available() -> Bool
+pub fn PKResponderState::hash_combine(Self, Hasher) -> Unit
+pub fn PKResponderState::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn PKResponderState::init_available() -> Bool
+pub fn PKResponderState::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKResponderState::initialize_available() -> Bool
+pub fn PKResponderState::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn PKResponderState::instance_method_signature_for_selector_available() -> Bool
+pub fn PKResponderState::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKResponderState::instances_respond_to_selector_available() -> Bool
+pub fn PKResponderState::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKResponderState::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] PKResponderState::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn PKResponderState::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn PKResponderState::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKResponderState::load_available() -> Bool
+pub fn PKResponderState::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn PKResponderState::new_available() -> Bool
+pub fn PKResponderState::not_equal(Self, Self) -> Bool
+pub fn PKResponderState::output(Self, &Logger) -> Unit
+pub fn PKResponderState::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKResponderState::resolve_class_method_available() -> Bool
+pub fn PKResponderState::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKResponderState::resolve_instance_method_available() -> Bool
+pub fn PKResponderState::set_active_tool_picker(Self, PKToolPicker?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKResponderState::set_active_tool_picker_available() -> Bool
+pub fn[S : @Foundation.ToNSString] PKResponderState::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKResponderState::set_keys_available() -> Bool
+pub fn PKResponderState::set_tool_picker_visibility(Self, PKToolPickerVisibility) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKResponderState::set_tool_picker_visibility_available() -> Bool
+pub fn PKResponderState::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKResponderState::set_version_available() -> Bool
+pub fn PKResponderState::static_class() -> @Objc2Runtime.Class?
+pub fn PKResponderState::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn PKResponderState::superclass_available() -> Bool
+pub fn PKResponderState::tap(Self, (Self) -> Unit) -> Self
+pub fn PKResponderState::to_string(Self) -> String
+pub fn PKResponderState::tool_picker_visibility(Self) -> PKToolPickerVisibility raise @Objc2Runtime.CocoaError
+pub fn PKResponderState::tool_picker_visibility_available() -> Bool
+pub fn PKResponderState::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKResponderState::use_stored_accessor_available() -> Bool
+pub fn PKResponderState::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn PKResponderState::version_available() -> Bool
+pub impl Eq for PKResponderState
+pub impl Hash for PKResponderState
+pub impl Show for PKResponderState
+pub impl @Foundation.IsNSObject for PKResponderState
+pub impl @Objc2Runtime.ObjCObject for PKResponderState
+pub impl IsPKResponderState for PKResponderState
+
+pub struct PKStroke(@Objc2Runtime.Object)
+pub fn PKStroke::access_instance_variables_directly() -> Bool
+pub fn PKStroke::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PKStroke::alloc() -> Self
+pub fn PKStroke::as_nsobject(Self) -> @Foundation.NSObject
+pub fn PKStroke::as_object(Self) -> @Objc2Runtime.Object
+pub fn PKStroke::as_pkstroke(Self) -> Self
+pub fn[S : @Foundation.ToNSString] PKStroke::automatically_notifies_observers_for_key(S) -> Bool
+pub fn PKStroke::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn PKStroke::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] PKStroke::cast(S) -> Self?
+pub fn PKStroke::class() -> @Objc2Runtime.Class
+pub fn PKStroke::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn PKStroke::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn PKStroke::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn PKStroke::debug_description() -> String?
+pub fn PKStroke::description() -> String?
+pub fn PKStroke::equal(Self, Self) -> Bool
+pub fn PKStroke::from_object(@Objc2Runtime.Object) -> Self
+pub fn PKStroke::hash() -> UInt64
+pub fn PKStroke::hash_combine(Self, Hasher) -> Unit
+pub fn PKStroke::init(Self) -> Self
+pub fn PKStroke::init_with_ink(Self, PKInk, stroke_path~ : PKStrokePath, transform~ : @CoreFoundation.CGAffineTransform, mask? : @Foundation.NSObject) -> Self
+pub fn PKStroke::init_with_ink_stroke_path(Self, PKInk, PKStrokePath, transform~ : @CoreFoundation.CGAffineTransform, mask~ : @Foundation.NSObject?, random_seed~ : UInt32) -> Self
+pub fn PKStroke::init_with_ink_stroke_path_transform(Self, PKInk, PKStrokePath, @CoreFoundation.CGAffineTransform, mask~ : @Foundation.NSObject?, random_seed~ : UInt32, stroke_id~ : @Foundation.NSUUID, render_group_id? : @Foundation.NSUUID, render_state? : PKStrokeRenderState) -> Self raise @Objc2Runtime.CocoaError
+pub fn PKStroke::init_with_ink_stroke_path_transform_available() -> Bool
+pub fn PKStroke::initialize() -> Unit
+pub fn PKStroke::ink(Self) -> PKInk
+pub fn PKStroke::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn PKStroke::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn PKStroke::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] PKStroke::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn PKStroke::load() -> Unit
+pub fn PKStroke::mask(Self) -> @Foundation.NSObject?
+pub fn PKStroke::masked_path_ranges(Self) -> @Foundation.NSArrayOf[PKFloatRange]
+pub fn PKStroke::new() -> Self
+pub fn PKStroke::new_with_ink(PKInk, stroke_path~ : PKStrokePath, transform~ : @CoreFoundation.CGAffineTransform, mask? : @Foundation.NSObject) -> Self
+pub fn PKStroke::new_with_ink_stroke_path(PKInk, PKStrokePath, transform~ : @CoreFoundation.CGAffineTransform, mask~ : @Foundation.NSObject?, random_seed~ : UInt32) -> Self
+pub fn PKStroke::new_with_ink_stroke_path_transform(PKInk, PKStrokePath, @CoreFoundation.CGAffineTransform, mask~ : @Foundation.NSObject?, random_seed~ : UInt32, stroke_id~ : @Foundation.NSUUID, render_group_id? : @Foundation.NSUUID, render_state? : PKStrokeRenderState) -> Self raise @Objc2Runtime.CocoaError
+pub fn PKStroke::new_with_ink_stroke_path_transform_available() -> Bool
+pub fn PKStroke::not_equal(Self, Self) -> Bool
+pub fn PKStroke::output(Self, &Logger) -> Unit
+pub fn PKStroke::path(Self) -> PKStrokePath
+pub fn PKStroke::random_seed(Self) -> UInt32
+pub fn PKStroke::render_bounds(Self) -> @CoreFoundation.CGRect
+pub fn PKStroke::render_group_id(Self) -> @Foundation.NSUUID? raise @Objc2Runtime.CocoaError
+pub fn PKStroke::render_group_id_available() -> Bool
+pub fn PKStroke::render_state(Self) -> PKStrokeRenderState? raise @Objc2Runtime.CocoaError
+pub fn PKStroke::render_state_available() -> Bool
+pub fn PKStroke::required_content_version(Self) -> PKContentVersion
+pub fn PKStroke::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn PKStroke::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] PKStroke::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn PKStroke::set_version(Int64) -> Unit
+pub fn PKStroke::static_class() -> @Objc2Runtime.Class?
+pub fn PKStroke::stroke_id(Self) -> @Foundation.NSUUID raise @Objc2Runtime.CocoaError
+pub fn PKStroke::stroke_id_available() -> Bool
+pub fn PKStroke::substroke_with_range(Self, PKFloatRange) -> Self raise @Objc2Runtime.CocoaError
+pub fn PKStroke::substroke_with_range_available() -> Bool
+pub fn PKStroke::superclass() -> @Objc2Runtime.Class
+pub fn PKStroke::tap(Self, (Self) -> Unit) -> Self
+pub fn PKStroke::to_string(Self) -> String
+pub fn PKStroke::transform(Self) -> @CoreFoundation.CGAffineTransform
+pub fn PKStroke::use_stored_accessor() -> Bool
+pub fn PKStroke::version() -> Int64
+pub impl Eq for PKStroke
+pub impl Hash for PKStroke
+pub impl Show for PKStroke
+pub impl @Foundation.IsNSObject for PKStroke
+pub impl @Objc2Runtime.ObjCObject for PKStroke
+pub impl IsPKStroke for PKStroke
+
+pub struct PKStrokePath(@Objc2Runtime.Object)
+pub fn PKStrokePath::access_instance_variables_directly() -> Bool
+pub fn PKStrokePath::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PKStrokePath::alloc() -> Self
+pub fn PKStrokePath::as_nsobject(Self) -> @Foundation.NSObject
+pub fn PKStrokePath::as_object(Self) -> @Objc2Runtime.Object
+pub fn PKStrokePath::as_pkstrokepath(Self) -> Self
+pub fn[S : @Foundation.ToNSString] PKStrokePath::automatically_notifies_observers_for_key(S) -> Bool
+pub fn PKStrokePath::bezier_representation(Self) -> @CoreGraphics.CGPath raise @Objc2Runtime.CocoaError
+pub fn PKStrokePath::bezier_representation_available() -> Bool
+pub fn PKStrokePath::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn PKStrokePath::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] PKStrokePath::cast(S) -> Self?
+pub fn PKStrokePath::class() -> @Objc2Runtime.Class
+pub fn PKStrokePath::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn PKStrokePath::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn PKStrokePath::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn PKStrokePath::count(Self) -> UInt64
+pub fn PKStrokePath::creation_date(Self) -> @Foundation.NSDate
+pub fn PKStrokePath::debug_description() -> String?
+pub fn PKStrokePath::description() -> String?
+pub fn PKStrokePath::enumerate_interpolated_points_in_range_stride_by_distance(Self, PKFloatRange, Double, using_block~ : (PKStrokePoint) -> Bool) -> Unit
+pub fn PKStrokePath::enumerate_interpolated_points_in_range_stride_by_distance_raw(Self, PKFloatRange, Double, using_block~ : @Objc2Runtime.Block) -> Unit
+pub fn PKStrokePath::enumerate_interpolated_points_in_range_stride_by_parametric_step(Self, PKFloatRange, Double, using_block~ : (PKStrokePoint) -> Bool) -> Unit
+pub fn PKStrokePath::enumerate_interpolated_points_in_range_stride_by_parametric_step_raw(Self, PKFloatRange, Double, using_block~ : @Objc2Runtime.Block) -> Unit
+pub fn PKStrokePath::enumerate_interpolated_points_in_range_stride_by_time(Self, PKFloatRange, Double, using_block~ : (PKStrokePoint) -> Bool) -> Unit
+pub fn PKStrokePath::enumerate_interpolated_points_in_range_stride_by_time_raw(Self, PKFloatRange, Double, using_block~ : @Objc2Runtime.Block) -> Unit
+pub fn PKStrokePath::equal(Self, Self) -> Bool
+pub fn PKStrokePath::from_object(@Objc2Runtime.Object) -> Self
+pub fn PKStrokePath::hash() -> UInt64
+pub fn PKStrokePath::hash_combine(Self, Hasher) -> Unit
+pub fn PKStrokePath::init(Self) -> Self
+pub fn PKStrokePath::init_with_bezier_path(Self, @CoreGraphics.CGPath, creation_date~ : @Foundation.NSDate, point_provider~ : (PKConvertedBezierPoint) -> PKStrokePoint) -> Self raise @Objc2Runtime.CocoaError
+pub fn PKStrokePath::init_with_bezier_path_raw(Self, @CoreGraphics.CGPath, creation_date~ : @Foundation.NSDate, point_provider~ : @Objc2Runtime.Block) -> Self raise @Objc2Runtime.CocoaError
+pub fn PKStrokePath::init_with_bezier_path_raw_available() -> Bool
+pub fn PKStrokePath::init_with_control_points(Self, @Foundation.NSArrayOf[PKStrokePoint], creation_date~ : @Foundation.NSDate) -> Self
+pub fn PKStrokePath::init_with_control_points_creation_date_stroke_path_id(Self, @Foundation.NSArrayOf[PKStrokePoint], @Foundation.NSDate, @Foundation.NSUUID) -> Self raise @Objc2Runtime.CocoaError
+pub fn PKStrokePath::init_with_control_points_creation_date_stroke_path_id_available() -> Bool
+pub fn PKStrokePath::initialize() -> Unit
+pub fn PKStrokePath::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn PKStrokePath::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn PKStrokePath::interpolated_location_at(Self, Double) -> @CoreFoundation.CGPoint
+pub fn PKStrokePath::interpolated_point_at(Self, Double) -> PKStrokePoint
+pub fn PKStrokePath::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] PKStrokePath::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn PKStrokePath::load() -> Unit
+pub fn PKStrokePath::new() -> Self
+pub fn PKStrokePath::new_with_bezier_path(@CoreGraphics.CGPath, creation_date~ : @Foundation.NSDate, point_provider~ : (PKConvertedBezierPoint) -> PKStrokePoint) -> Self raise @Objc2Runtime.CocoaError
+pub fn PKStrokePath::new_with_bezier_path_creation_date_point_provider_raw(@CoreGraphics.CGPath, @Foundation.NSDate, @Objc2Runtime.Block) -> Self raise @Objc2Runtime.CocoaError
+pub fn PKStrokePath::new_with_bezier_path_creation_date_point_provider_raw_available() -> Bool
+pub fn PKStrokePath::new_with_control_points(@Foundation.NSArrayOf[PKStrokePoint], creation_date~ : @Foundation.NSDate) -> Self
+pub fn PKStrokePath::new_with_control_points_creation_date_stroke_path_id(@Foundation.NSArrayOf[PKStrokePoint], @Foundation.NSDate, @Foundation.NSUUID) -> Self raise @Objc2Runtime.CocoaError
+pub fn PKStrokePath::new_with_control_points_creation_date_stroke_path_id_available() -> Bool
+pub fn PKStrokePath::not_equal(Self, Self) -> Bool
+pub fn PKStrokePath::object_at_indexed_subscript(Self, UInt64) -> PKStrokePoint
+pub fn PKStrokePath::output(Self, &Logger) -> Unit
+pub fn PKStrokePath::parametric_value_offset_by_distance(Self, Double, Double) -> Double
+pub fn PKStrokePath::parametric_value_offset_by_time(Self, Double, Double) -> Double
+pub fn PKStrokePath::point_at_index(Self, UInt64) -> PKStrokePoint
+pub fn PKStrokePath::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn PKStrokePath::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] PKStrokePath::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn PKStrokePath::set_version(Int64) -> Unit
+pub fn PKStrokePath::static_class() -> @Objc2Runtime.Class?
+pub fn PKStrokePath::stroke_path_id(Self) -> @Foundation.NSUUID raise @Objc2Runtime.CocoaError
+pub fn PKStrokePath::stroke_path_id_available() -> Bool
+pub fn PKStrokePath::subpath_with_range(Self, PKFloatRange) -> Self raise @Objc2Runtime.CocoaError
+pub fn PKStrokePath::subpath_with_range_available() -> Bool
+pub fn PKStrokePath::superclass() -> @Objc2Runtime.Class
+pub fn PKStrokePath::tap(Self, (Self) -> Unit) -> Self
+pub fn PKStrokePath::to_string(Self) -> String
+pub fn PKStrokePath::use_stored_accessor() -> Bool
+pub fn PKStrokePath::version() -> Int64
+pub impl Eq for PKStrokePath
+pub impl Hash for PKStrokePath
+pub impl Show for PKStrokePath
+pub impl @Foundation.IsNSObject for PKStrokePath
+pub impl @Objc2Runtime.ObjCObject for PKStrokePath
+pub impl IsPKStrokePath for PKStrokePath
+
+pub struct PKStrokePoint(@Objc2Runtime.Object)
+pub fn PKStrokePoint::access_instance_variables_directly() -> Bool
+pub fn PKStrokePoint::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PKStrokePoint::alloc() -> Self
+pub fn PKStrokePoint::altitude(Self) -> Double
+pub fn PKStrokePoint::as_nsobject(Self) -> @Foundation.NSObject
+pub fn PKStrokePoint::as_object(Self) -> @Objc2Runtime.Object
+pub fn PKStrokePoint::as_pkstrokepoint(Self) -> Self
+pub fn[S : @Foundation.ToNSString] PKStrokePoint::automatically_notifies_observers_for_key(S) -> Bool
+pub fn PKStrokePoint::azimuth(Self) -> Double
+pub fn PKStrokePoint::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn PKStrokePoint::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] PKStrokePoint::cast(S) -> Self?
+pub fn PKStrokePoint::class() -> @Objc2Runtime.Class
+pub fn PKStrokePoint::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn PKStrokePoint::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn PKStrokePoint::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn PKStrokePoint::debug_description() -> String?
+pub fn PKStrokePoint::description() -> String?
+pub fn PKStrokePoint::equal(Self, Self) -> Bool
+pub fn PKStrokePoint::force(Self) -> Double
+pub fn PKStrokePoint::from_object(@Objc2Runtime.Object) -> Self
+pub fn PKStrokePoint::hash() -> UInt64
+pub fn PKStrokePoint::hash_combine(Self, Hasher) -> Unit
+pub fn PKStrokePoint::init_with_location(Self, @CoreFoundation.CGPoint, time_offset~ : Double, size~ : @CoreFoundation.CGSize, opacity~ : Double, force~ : Double, azimuth~ : Double, altitude~ : Double) -> Self
+pub fn PKStrokePoint::init_with_location_time_offset(Self, @CoreFoundation.CGPoint, Double, size~ : @CoreFoundation.CGSize, opacity~ : Double, force~ : Double, azimuth~ : Double, altitude~ : Double, secondary_scale~ : Double) -> Self
+pub fn PKStrokePoint::init_with_location_time_offset_size(Self, @CoreFoundation.CGPoint, Double, @CoreFoundation.CGSize, opacity~ : Double, force~ : Double, azimuth~ : Double, altitude~ : Double, secondary_scale~ : Double, threshold~ : Double) -> Self raise @Objc2Runtime.CocoaError
+pub fn PKStrokePoint::init_with_location_time_offset_size_available() -> Bool
+pub fn PKStrokePoint::init_with_location_time_offset_size_opacity_force_azimuth_altitude_secondary_scale_threshold_lateral_jitter(Self, @CoreFoundation.CGPoint, Double, @CoreFoundation.CGSize, Double, Double, Double, Double, Double, Double, Double) -> Self raise @Objc2Runtime.CocoaError
+pub fn PKStrokePoint::init_with_location_time_offset_size_opacity_force_azimuth_altitude_secondary_scale_threshold_lateral_jitter_available() -> Bool
+pub fn PKStrokePoint::initialize() -> Unit
+pub fn PKStrokePoint::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn PKStrokePoint::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn PKStrokePoint::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] PKStrokePoint::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn PKStrokePoint::lateral_jitter(Self) -> Double raise @Objc2Runtime.CocoaError
+pub fn PKStrokePoint::lateral_jitter_available() -> Bool
+pub fn PKStrokePoint::load() -> Unit
+pub fn PKStrokePoint::location(Self) -> @CoreFoundation.CGPoint
+pub fn PKStrokePoint::new() -> Self
+pub fn PKStrokePoint::new_with_location(@CoreFoundation.CGPoint, time_offset~ : Double, size~ : @CoreFoundation.CGSize, opacity~ : Double, force~ : Double, azimuth~ : Double, altitude~ : Double) -> Self
+pub fn PKStrokePoint::new_with_location_time_offset(@CoreFoundation.CGPoint, Double, size~ : @CoreFoundation.CGSize, opacity~ : Double, force~ : Double, azimuth~ : Double, altitude~ : Double, secondary_scale~ : Double) -> Self
+pub fn PKStrokePoint::new_with_location_time_offset_size(@CoreFoundation.CGPoint, Double, @CoreFoundation.CGSize, opacity~ : Double, force~ : Double, azimuth~ : Double, altitude~ : Double, secondary_scale~ : Double, threshold~ : Double) -> Self raise @Objc2Runtime.CocoaError
+pub fn PKStrokePoint::new_with_location_time_offset_size_available() -> Bool
+pub fn PKStrokePoint::new_with_location_time_offset_size_opacity_force_azimuth_altitude_secondary_scale_threshold_lateral_jitter(@CoreFoundation.CGPoint, Double, @CoreFoundation.CGSize, Double, Double, Double, Double, Double, Double, Double) -> Self raise @Objc2Runtime.CocoaError
+pub fn PKStrokePoint::new_with_location_time_offset_size_opacity_force_azimuth_altitude_secondary_scale_threshold_lateral_jitter_available() -> Bool
+pub fn PKStrokePoint::not_equal(Self, Self) -> Bool
+pub fn PKStrokePoint::opacity(Self) -> Double
+pub fn PKStrokePoint::output(Self, &Logger) -> Unit
+pub fn PKStrokePoint::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn PKStrokePoint::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn PKStrokePoint::secondary_scale(Self) -> Double
+pub fn[S : @Foundation.ToNSString] PKStrokePoint::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn PKStrokePoint::set_version(Int64) -> Unit
+pub fn PKStrokePoint::size(Self) -> @CoreFoundation.CGSize
+pub fn PKStrokePoint::static_class() -> @Objc2Runtime.Class?
+pub fn PKStrokePoint::superclass() -> @Objc2Runtime.Class
+pub fn PKStrokePoint::tap(Self, (Self) -> Unit) -> Self
+pub fn PKStrokePoint::threshold(Self) -> Double raise @Objc2Runtime.CocoaError
+pub fn PKStrokePoint::threshold_available() -> Bool
+pub fn PKStrokePoint::time_offset(Self) -> Double
+pub fn PKStrokePoint::to_string(Self) -> String
+pub fn PKStrokePoint::use_stored_accessor() -> Bool
+pub fn PKStrokePoint::version() -> Int64
+pub impl Eq for PKStrokePoint
+pub impl Hash for PKStrokePoint
+pub impl Show for PKStrokePoint
+pub impl @Foundation.IsNSObject for PKStrokePoint
+pub impl @Objc2Runtime.ObjCObject for PKStrokePoint
+pub impl IsPKStrokePoint for PKStrokePoint
+
+pub struct PKStrokeRenderState(@Objc2Runtime.Object)
+pub fn PKStrokeRenderState::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKStrokeRenderState::access_instance_variables_directly_available() -> Bool
+pub fn PKStrokeRenderState::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PKStrokeRenderState::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn PKStrokeRenderState::alloc_available() -> Bool
+pub fn PKStrokeRenderState::as_nsobject(Self) -> @Foundation.NSObject
+pub fn PKStrokeRenderState::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn PKStrokeRenderState::as_object(Self) -> @Objc2Runtime.Object
+pub fn PKStrokeRenderState::as_pkstrokerenderstate(Self) -> Self
+pub fn[S : @Foundation.ToNSString] PKStrokeRenderState::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKStrokeRenderState::automatically_notifies_observers_for_key_available() -> Bool
+pub fn PKStrokeRenderState::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKStrokeRenderState::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn PKStrokeRenderState::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKStrokeRenderState::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] PKStrokeRenderState::cast(S) -> Self?
+pub fn PKStrokeRenderState::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn PKStrokeRenderState::class_available() -> Bool
+pub fn PKStrokeRenderState::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn PKStrokeRenderState::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn PKStrokeRenderState::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn PKStrokeRenderState::class_for_keyed_unarchiver_available() -> Bool
+pub fn PKStrokeRenderState::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKStrokeRenderState::conforms_to_protocol_available() -> Bool
+pub fn PKStrokeRenderState::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn PKStrokeRenderState::debug_description_available() -> Bool
+pub fn PKStrokeRenderState::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn PKStrokeRenderState::description_available() -> Bool
+pub fn PKStrokeRenderState::equal(Self, Self) -> Bool
+pub fn PKStrokeRenderState::from_object(@Objc2Runtime.Object) -> Self
+pub fn PKStrokeRenderState::grain_offset(Self) -> @CoreFoundation.CGPoint raise @Objc2Runtime.CocoaError
+pub fn PKStrokeRenderState::grain_offset_available() -> Bool
+pub fn PKStrokeRenderState::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn PKStrokeRenderState::hash_available() -> Bool
+pub fn PKStrokeRenderState::hash_combine(Self, Hasher) -> Unit
+pub fn PKStrokeRenderState::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn PKStrokeRenderState::init_available() -> Bool
+pub fn PKStrokeRenderState::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKStrokeRenderState::initialize_available() -> Bool
+pub fn PKStrokeRenderState::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn PKStrokeRenderState::instance_method_signature_for_selector_available() -> Bool
+pub fn PKStrokeRenderState::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKStrokeRenderState::instances_respond_to_selector_available() -> Bool
+pub fn PKStrokeRenderState::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKStrokeRenderState::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] PKStrokeRenderState::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn PKStrokeRenderState::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn PKStrokeRenderState::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKStrokeRenderState::load_available() -> Bool
+pub fn PKStrokeRenderState::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn PKStrokeRenderState::new_available() -> Bool
+pub fn PKStrokeRenderState::not_equal(Self, Self) -> Bool
+pub fn PKStrokeRenderState::output(Self, &Logger) -> Unit
+pub fn PKStrokeRenderState::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKStrokeRenderState::resolve_class_method_available() -> Bool
+pub fn PKStrokeRenderState::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKStrokeRenderState::resolve_instance_method_available() -> Bool
+pub fn PKStrokeRenderState::set_grain_offset(Self, @CoreFoundation.CGPoint) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKStrokeRenderState::set_grain_offset_available() -> Bool
+pub fn[S : @Foundation.ToNSString] PKStrokeRenderState::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKStrokeRenderState::set_keys_available() -> Bool
+pub fn PKStrokeRenderState::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKStrokeRenderState::set_version_available() -> Bool
+pub fn PKStrokeRenderState::static_class() -> @Objc2Runtime.Class?
+pub fn PKStrokeRenderState::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn PKStrokeRenderState::superclass_available() -> Bool
+pub fn PKStrokeRenderState::supports_secure_coding() -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKStrokeRenderState::supports_secure_coding_available() -> Bool
+pub fn PKStrokeRenderState::tap(Self, (Self) -> Unit) -> Self
+pub fn PKStrokeRenderState::to_string(Self) -> String
+pub fn PKStrokeRenderState::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKStrokeRenderState::use_stored_accessor_available() -> Bool
+pub fn PKStrokeRenderState::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn PKStrokeRenderState::version_available() -> Bool
+pub impl Eq for PKStrokeRenderState
+pub impl Hash for PKStrokeRenderState
+pub impl Show for PKStrokeRenderState
+pub impl @Foundation.IsNSObject for PKStrokeRenderState
+pub impl @Objc2Runtime.ObjCObject for PKStrokeRenderState
+pub impl IsPKStrokeRenderState for PKStrokeRenderState
+
+pub struct PKTool(@Objc2Runtime.Object)
+pub fn PKTool::access_instance_variables_directly() -> Bool
+pub fn PKTool::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PKTool::alloc() -> Self
+pub fn PKTool::as_nsobject(Self) -> @Foundation.NSObject
+pub fn PKTool::as_object(Self) -> @Objc2Runtime.Object
+pub fn PKTool::as_pktool(Self) -> Self
+pub fn[S : @Foundation.ToNSString] PKTool::automatically_notifies_observers_for_key(S) -> Bool
+pub fn PKTool::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn PKTool::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] PKTool::cast(S) -> Self?
+pub fn PKTool::class() -> @Objc2Runtime.Class
+pub fn PKTool::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn PKTool::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn PKTool::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn PKTool::debug_description() -> String?
+pub fn PKTool::description() -> String?
+pub fn PKTool::equal(Self, Self) -> Bool
+pub fn PKTool::from_object(@Objc2Runtime.Object) -> Self
+pub fn PKTool::hash() -> UInt64
+pub fn PKTool::hash_combine(Self, Hasher) -> Unit
+pub fn PKTool::initialize() -> Unit
+pub fn PKTool::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn PKTool::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn PKTool::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] PKTool::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn PKTool::load() -> Unit
+pub fn PKTool::new() -> Self
+pub fn PKTool::not_equal(Self, Self) -> Bool
+pub fn PKTool::output(Self, &Logger) -> Unit
+pub fn PKTool::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn PKTool::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] PKTool::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn PKTool::set_version(Int64) -> Unit
+pub fn PKTool::static_class() -> @Objc2Runtime.Class?
+pub fn PKTool::superclass() -> @Objc2Runtime.Class
+pub fn PKTool::tap(Self, (Self) -> Unit) -> Self
+pub fn PKTool::to_string(Self) -> String
+pub fn PKTool::use_stored_accessor() -> Bool
+pub fn PKTool::version() -> Int64
+pub impl Eq for PKTool
+pub impl Hash for PKTool
+pub impl Show for PKTool
+pub impl @Foundation.IsNSObject for PKTool
+pub impl @Objc2Runtime.ObjCObject for PKTool
+pub impl IsPKTool for PKTool
+
+pub struct PKToolPicker(@Objc2Runtime.Object)
+pub fn PKToolPicker::access_instance_variables_directly() -> Bool
+pub fn PKToolPicker::accessory_item(Self) -> @UIKit.UIBarButtonItem? raise @Objc2Runtime.CocoaError
+pub fn PKToolPicker::accessory_item_available() -> Bool
+pub fn PKToolPicker::add_observer(Self, PKToolPickerObserver) -> Unit
+pub fn PKToolPicker::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PKToolPicker::alloc() -> Self
+pub fn PKToolPicker::as_nsobject(Self) -> @Foundation.NSObject
+pub fn PKToolPicker::as_object(Self) -> @Objc2Runtime.Object
+pub fn PKToolPicker::as_pktoolpicker(Self) -> Self
+pub fn[S : @Foundation.ToNSString] PKToolPicker::automatically_notifies_observers_for_key(S) -> Bool
+pub fn PKToolPicker::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn PKToolPicker::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] PKToolPicker::cast(S) -> Self?
+pub fn PKToolPicker::class() -> @Objc2Runtime.Class
+pub fn PKToolPicker::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn PKToolPicker::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn PKToolPicker::color_maximum_linear_exposure(Self) -> Double raise @Objc2Runtime.CocoaError
+pub fn PKToolPicker::color_maximum_linear_exposure_available() -> Bool
+pub fn PKToolPicker::color_user_interface_style(Self) -> @UIKit.UIUserInterfaceStyle
+pub fn PKToolPicker::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn PKToolPicker::debug_description() -> String?
+pub fn PKToolPicker::default_tool_items() -> @Foundation.NSArrayOf[PKToolPickerItem] raise @Objc2Runtime.CocoaError
+pub fn PKToolPicker::default_tool_items_available() -> Bool
+pub fn PKToolPicker::delegate(Self) -> PKToolPickerDelegate? raise @Objc2Runtime.CocoaError
+pub fn PKToolPicker::delegate_available() -> Bool
+pub fn PKToolPicker::description() -> String?
+pub fn PKToolPicker::equal(Self, Self) -> Bool
+pub fn PKToolPicker::frame_obscured_in_view(Self, @UIKit.UIView) -> @CoreFoundation.CGRect
+pub fn PKToolPicker::from_object(@Objc2Runtime.Object) -> Self
+pub fn PKToolPicker::hash() -> UInt64
+pub fn PKToolPicker::hash_combine(Self, Hasher) -> Unit
+pub fn PKToolPicker::init(Self) -> Self
+pub fn PKToolPicker::init_with_tool_items(Self, @Foundation.NSArrayOf[PKToolPickerItem]) -> Self raise @Objc2Runtime.CocoaError
+pub fn PKToolPicker::init_with_tool_items_available() -> Bool
+pub fn PKToolPicker::initialize() -> Unit
+pub fn PKToolPicker::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn PKToolPicker::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn PKToolPicker::is_ruler_active(Self) -> Bool
+pub fn PKToolPicker::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn PKToolPicker::is_visible(Self) -> Bool
+pub fn[S : @Foundation.ToNSString] PKToolPicker::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn PKToolPicker::load() -> Unit
+pub fn PKToolPicker::maximum_supported_content_version(Self) -> PKContentVersion
+pub fn PKToolPicker::new() -> Self
+pub fn PKToolPicker::new_with_tool_items(@Foundation.NSArrayOf[PKToolPickerItem]) -> Self raise @Objc2Runtime.CocoaError
+pub fn PKToolPicker::new_with_tool_items_available() -> Bool
+pub fn PKToolPicker::not_equal(Self, Self) -> Bool
+pub fn PKToolPicker::output(Self, &Logger) -> Unit
+pub fn PKToolPicker::override_user_interface_style(Self) -> @UIKit.UIUserInterfaceStyle
+pub fn PKToolPicker::prefers_dismiss_control_visible(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKToolPicker::prefers_dismiss_control_visible_available() -> Bool
+pub fn PKToolPicker::remove_observer(Self, PKToolPickerObserver) -> Unit
+pub fn PKToolPicker::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn PKToolPicker::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn PKToolPicker::selected_tool(Self) -> PKTool
+pub fn PKToolPicker::selected_tool_item(Self) -> PKToolPickerItem raise @Objc2Runtime.CocoaError
+pub fn PKToolPicker::selected_tool_item_available() -> Bool
+pub fn PKToolPicker::selected_tool_item_identifier(Self) -> String raise @Objc2Runtime.CocoaError
+pub fn PKToolPicker::selected_tool_item_identifier_available() -> Bool
+pub fn PKToolPicker::set_accessory_item(Self, @UIKit.UIBarButtonItem?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKToolPicker::set_accessory_item_available() -> Bool
+pub fn PKToolPicker::set_color_maximum_linear_exposure(Self, Double) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKToolPicker::set_color_maximum_linear_exposure_available() -> Bool
+pub fn PKToolPicker::set_color_user_interface_style(Self, @UIKit.UIUserInterfaceStyle) -> Unit
+pub fn PKToolPicker::set_delegate(Self, PKToolPickerDelegate?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKToolPicker::set_delegate_available() -> Bool
+pub fn[S : @Foundation.ToNSString] PKToolPicker::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn PKToolPicker::set_maximum_supported_content_version(Self, PKContentVersion) -> Unit
+pub fn PKToolPicker::set_override_user_interface_style(Self, @UIKit.UIUserInterfaceStyle) -> Unit
+pub fn PKToolPicker::set_prefers_dismiss_control_visible(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKToolPicker::set_prefers_dismiss_control_visible_available() -> Bool
+pub fn PKToolPicker::set_ruler_active(Self, Bool) -> Unit
+pub fn PKToolPicker::set_selected_tool(Self, PKTool) -> Unit
+pub fn PKToolPicker::set_selected_tool_item(Self, PKToolPickerItem) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKToolPicker::set_selected_tool_item_available() -> Bool
+pub fn[S : @Foundation.ToNSString] PKToolPicker::set_selected_tool_item_identifier(Self, S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKToolPicker::set_selected_tool_item_identifier_available() -> Bool
+pub fn PKToolPicker::set_shows_drawing_policy_controls(Self, Bool) -> Unit
+pub fn PKToolPicker::set_state_autosave_name(Self, @Foundation.NSString?) -> Unit
+pub fn PKToolPicker::set_version(Int64) -> Unit
+pub fn PKToolPicker::set_visible(Self, Bool, for_first_responder~ : @UIKit.UIResponder) -> Unit
+pub fn PKToolPicker::shared_tool_picker_for_window(@UIKit.UIWindow) -> Self?
+pub fn PKToolPicker::shows_drawing_policy_controls(Self) -> Bool
+pub fn PKToolPicker::state_autosave_name(Self) -> String?
+pub fn PKToolPicker::static_class() -> @Objc2Runtime.Class?
+pub fn PKToolPicker::superclass() -> @Objc2Runtime.Class
+pub fn PKToolPicker::tap(Self, (Self) -> Unit) -> Self
+pub fn PKToolPicker::to_string(Self) -> String
+pub fn PKToolPicker::tool_items(Self) -> @Foundation.NSArrayOf[PKToolPickerItem] raise @Objc2Runtime.CocoaError
+pub fn PKToolPicker::tool_items_available() -> Bool
+pub fn PKToolPicker::use_stored_accessor() -> Bool
+pub fn PKToolPicker::version() -> Int64
+pub impl Eq for PKToolPicker
+pub impl Hash for PKToolPicker
+pub impl Show for PKToolPicker
+pub impl @Foundation.IsNSObject for PKToolPicker
+pub impl @Objc2Runtime.ObjCObject for PKToolPicker
+pub impl IsPKToolPicker for PKToolPicker
+
+pub struct PKToolPickerCustomItem(@Objc2Runtime.Object)
+pub fn PKToolPickerCustomItem::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItem::access_instance_variables_directly_available() -> Bool
+pub fn PKToolPickerCustomItem::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PKToolPickerCustomItem::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItem::alloc_available() -> Bool
+pub fn PKToolPickerCustomItem::allows_color_selection(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItem::allows_color_selection_available() -> Bool
+pub fn PKToolPickerCustomItem::as_nsobject(Self) -> @Foundation.NSObject
+pub fn PKToolPickerCustomItem::as_object(Self) -> @Objc2Runtime.Object
+pub fn PKToolPickerCustomItem::as_pktoolpickercustomitem(Self) -> Self
+pub fn PKToolPickerCustomItem::as_pktoolpickeritem(Self) -> PKToolPickerItem
+pub fn[S : @Foundation.ToNSString] PKToolPickerCustomItem::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItem::automatically_notifies_observers_for_key_available() -> Bool
+pub fn PKToolPickerCustomItem::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItem::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn PKToolPickerCustomItem::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItem::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] PKToolPickerCustomItem::cast(S) -> Self?
+pub fn PKToolPickerCustomItem::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItem::class_available() -> Bool
+pub fn PKToolPickerCustomItem::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItem::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn PKToolPickerCustomItem::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItem::class_for_keyed_unarchiver_available() -> Bool
+pub fn PKToolPickerCustomItem::color(Self) -> @UIKit.UIColor raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItem::color_available() -> Bool
+pub fn PKToolPickerCustomItem::configuration(Self) -> PKToolPickerCustomItemConfiguration raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItem::configuration_available() -> Bool
+pub fn PKToolPickerCustomItem::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItem::conforms_to_protocol_available() -> Bool
+pub fn PKToolPickerCustomItem::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItem::debug_description_available() -> Bool
+pub fn PKToolPickerCustomItem::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItem::description_available() -> Bool
+pub fn PKToolPickerCustomItem::equal(Self, Self) -> Bool
+pub fn PKToolPickerCustomItem::from_object(@Objc2Runtime.Object) -> Self
+pub fn PKToolPickerCustomItem::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItem::hash_available() -> Bool
+pub fn PKToolPickerCustomItem::hash_combine(Self, Hasher) -> Unit
+pub fn PKToolPickerCustomItem::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItem::init_available() -> Bool
+pub fn PKToolPickerCustomItem::init_with_configuration(Self, PKToolPickerCustomItemConfiguration) -> Self raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItem::init_with_configuration_available() -> Bool
+pub fn PKToolPickerCustomItem::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItem::initialize_available() -> Bool
+pub fn PKToolPickerCustomItem::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItem::instance_method_signature_for_selector_available() -> Bool
+pub fn PKToolPickerCustomItem::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItem::instances_respond_to_selector_available() -> Bool
+pub fn PKToolPickerCustomItem::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItem::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] PKToolPickerCustomItem::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItem::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn PKToolPickerCustomItem::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItem::load_available() -> Bool
+pub fn PKToolPickerCustomItem::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItem::new_available() -> Bool
+pub fn PKToolPickerCustomItem::not_equal(Self, Self) -> Bool
+pub fn PKToolPickerCustomItem::output(Self, &Logger) -> Unit
+pub fn PKToolPickerCustomItem::reload_image(Self) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItem::reload_image_available() -> Bool
+pub fn PKToolPickerCustomItem::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItem::resolve_class_method_available() -> Bool
+pub fn PKToolPickerCustomItem::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItem::resolve_instance_method_available() -> Bool
+pub fn PKToolPickerCustomItem::set_allows_color_selection(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItem::set_allows_color_selection_available() -> Bool
+pub fn PKToolPickerCustomItem::set_color(Self, @UIKit.UIColor) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItem::set_color_available() -> Bool
+pub fn[S : @Foundation.ToNSString] PKToolPickerCustomItem::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItem::set_keys_available() -> Bool
+pub fn PKToolPickerCustomItem::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItem::set_version_available() -> Bool
+pub fn PKToolPickerCustomItem::set_width(Self, Double) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItem::set_width_available() -> Bool
+pub fn PKToolPickerCustomItem::static_class() -> @Objc2Runtime.Class?
+pub fn PKToolPickerCustomItem::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItem::superclass_available() -> Bool
+pub fn PKToolPickerCustomItem::tap(Self, (Self) -> Unit) -> Self
+pub fn PKToolPickerCustomItem::to_string(Self) -> String
+pub fn PKToolPickerCustomItem::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItem::use_stored_accessor_available() -> Bool
+pub fn PKToolPickerCustomItem::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItem::version_available() -> Bool
+pub fn PKToolPickerCustomItem::width(Self) -> Double raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItem::width_available() -> Bool
+pub impl Eq for PKToolPickerCustomItem
+pub impl Hash for PKToolPickerCustomItem
+pub impl Show for PKToolPickerCustomItem
+pub impl @Foundation.IsNSObject for PKToolPickerCustomItem
+pub impl @Objc2Runtime.ObjCObject for PKToolPickerCustomItem
+pub impl IsPKToolPickerCustomItem for PKToolPickerCustomItem
+pub impl IsPKToolPickerItem for PKToolPickerCustomItem
+
+pub struct PKToolPickerCustomItemConfiguration(@Objc2Runtime.Object)
+pub fn PKToolPickerCustomItemConfiguration::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItemConfiguration::access_instance_variables_directly_available() -> Bool
+pub fn PKToolPickerCustomItemConfiguration::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PKToolPickerCustomItemConfiguration::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItemConfiguration::alloc_available() -> Bool
+pub fn PKToolPickerCustomItemConfiguration::allows_color_selection(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItemConfiguration::allows_color_selection_available() -> Bool
+pub fn PKToolPickerCustomItemConfiguration::as_nsobject(Self) -> @Foundation.NSObject
+pub fn PKToolPickerCustomItemConfiguration::as_object(Self) -> @Objc2Runtime.Object
+pub fn PKToolPickerCustomItemConfiguration::as_pktoolpickercustomitemconfiguration(Self) -> Self
+pub fn[S : @Foundation.ToNSString] PKToolPickerCustomItemConfiguration::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItemConfiguration::automatically_notifies_observers_for_key_available() -> Bool
+pub fn PKToolPickerCustomItemConfiguration::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItemConfiguration::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn PKToolPickerCustomItemConfiguration::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItemConfiguration::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] PKToolPickerCustomItemConfiguration::cast(S) -> Self?
+pub fn PKToolPickerCustomItemConfiguration::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItemConfiguration::class_available() -> Bool
+pub fn PKToolPickerCustomItemConfiguration::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItemConfiguration::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn PKToolPickerCustomItemConfiguration::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItemConfiguration::class_for_keyed_unarchiver_available() -> Bool
+pub fn PKToolPickerCustomItemConfiguration::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItemConfiguration::conforms_to_protocol_available() -> Bool
+pub fn PKToolPickerCustomItemConfiguration::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItemConfiguration::debug_description_available() -> Bool
+pub fn PKToolPickerCustomItemConfiguration::default_color(Self) -> @UIKit.UIColor raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItemConfiguration::default_color_available() -> Bool
+pub fn PKToolPickerCustomItemConfiguration::default_width(Self) -> Double raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItemConfiguration::default_width_available() -> Bool
+pub fn PKToolPickerCustomItemConfiguration::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItemConfiguration::description_available() -> Bool
+pub fn PKToolPickerCustomItemConfiguration::equal(Self, Self) -> Bool
+pub fn PKToolPickerCustomItemConfiguration::from_object(@Objc2Runtime.Object) -> Self
+pub fn PKToolPickerCustomItemConfiguration::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItemConfiguration::hash_available() -> Bool
+pub fn PKToolPickerCustomItemConfiguration::hash_combine(Self, Hasher) -> Unit
+pub fn PKToolPickerCustomItemConfiguration::identifier(Self) -> String raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItemConfiguration::identifier_available() -> Bool
+pub fn PKToolPickerCustomItemConfiguration::image_provider(Self) -> @Objc2Runtime.Block? raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItemConfiguration::image_provider_available() -> Bool
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] PKToolPickerCustomItemConfiguration::init_with_identifier(Self, S, name~ : S2) -> Self raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItemConfiguration::init_with_identifier_available() -> Bool
+pub fn PKToolPickerCustomItemConfiguration::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItemConfiguration::initialize_available() -> Bool
+pub fn PKToolPickerCustomItemConfiguration::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItemConfiguration::instance_method_signature_for_selector_available() -> Bool
+pub fn PKToolPickerCustomItemConfiguration::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItemConfiguration::instances_respond_to_selector_available() -> Bool
+pub fn PKToolPickerCustomItemConfiguration::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItemConfiguration::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] PKToolPickerCustomItemConfiguration::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItemConfiguration::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn PKToolPickerCustomItemConfiguration::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItemConfiguration::load_available() -> Bool
+pub fn PKToolPickerCustomItemConfiguration::name(Self) -> String raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItemConfiguration::name_available() -> Bool
+pub fn PKToolPickerCustomItemConfiguration::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItemConfiguration::new_available() -> Bool
+pub fn PKToolPickerCustomItemConfiguration::not_equal(Self, Self) -> Bool
+pub fn PKToolPickerCustomItemConfiguration::output(Self, &Logger) -> Unit
+pub fn PKToolPickerCustomItemConfiguration::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItemConfiguration::resolve_class_method_available() -> Bool
+pub fn PKToolPickerCustomItemConfiguration::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItemConfiguration::resolve_instance_method_available() -> Bool
+pub fn PKToolPickerCustomItemConfiguration::set_allows_color_selection(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItemConfiguration::set_allows_color_selection_available() -> Bool
+pub fn PKToolPickerCustomItemConfiguration::set_default_color(Self, @UIKit.UIColor) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItemConfiguration::set_default_color_available() -> Bool
+pub fn PKToolPickerCustomItemConfiguration::set_default_width(Self, Double) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItemConfiguration::set_default_width_available() -> Bool
+pub fn[S : @Foundation.ToNSString] PKToolPickerCustomItemConfiguration::set_identifier(Self, S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItemConfiguration::set_identifier_available() -> Bool
+pub fn PKToolPickerCustomItemConfiguration::set_image_provider(Self, (PKToolPickerCustomItem) -> @UIKit.UIImage) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItemConfiguration::set_image_provider_raw(Self, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItemConfiguration::set_image_provider_raw_available() -> Bool
+pub fn[S : @Foundation.ToNSString] PKToolPickerCustomItemConfiguration::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItemConfiguration::set_keys_available() -> Bool
+pub fn[S : @Foundation.ToNSString] PKToolPickerCustomItemConfiguration::set_name(Self, S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItemConfiguration::set_name_available() -> Bool
+pub fn PKToolPickerCustomItemConfiguration::set_tool_attribute_controls(Self, @Objc2Runtime.Bitflags[PKToolPickerCustomItemControlOptions]) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItemConfiguration::set_tool_attribute_controls_available() -> Bool
+pub fn PKToolPickerCustomItemConfiguration::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItemConfiguration::set_version_available() -> Bool
+pub fn PKToolPickerCustomItemConfiguration::set_view_controller_provider(Self, (PKToolPickerCustomItem) -> @UIKit.UIViewController) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItemConfiguration::set_view_controller_provider_raw(Self, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItemConfiguration::set_view_controller_provider_raw_available() -> Bool
+pub fn PKToolPickerCustomItemConfiguration::set_width_variants(Self, @Foundation.NSDictionaryOf[@Foundation.NSNumber, @UIKit.UIImage]) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItemConfiguration::set_width_variants_available() -> Bool
+pub fn PKToolPickerCustomItemConfiguration::static_class() -> @Objc2Runtime.Class?
+pub fn PKToolPickerCustomItemConfiguration::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItemConfiguration::superclass_available() -> Bool
+pub fn PKToolPickerCustomItemConfiguration::tap(Self, (Self) -> Unit) -> Self
+pub fn PKToolPickerCustomItemConfiguration::to_string(Self) -> String
+pub fn PKToolPickerCustomItemConfiguration::tool_attribute_controls(Self) -> @Objc2Runtime.Bitflags[PKToolPickerCustomItemControlOptions] raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItemConfiguration::tool_attribute_controls_available() -> Bool
+pub fn PKToolPickerCustomItemConfiguration::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItemConfiguration::use_stored_accessor_available() -> Bool
+pub fn PKToolPickerCustomItemConfiguration::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItemConfiguration::version_available() -> Bool
+pub fn PKToolPickerCustomItemConfiguration::view_controller_provider(Self) -> @Objc2Runtime.Block? raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItemConfiguration::view_controller_provider_available() -> Bool
+pub fn PKToolPickerCustomItemConfiguration::width_variants(Self) -> @Foundation.NSDictionaryOf[@Foundation.NSNumber, @UIKit.UIImage] raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerCustomItemConfiguration::width_variants_available() -> Bool
+pub impl Eq for PKToolPickerCustomItemConfiguration
+pub impl Hash for PKToolPickerCustomItemConfiguration
+pub impl Show for PKToolPickerCustomItemConfiguration
+pub impl @Foundation.IsNSObject for PKToolPickerCustomItemConfiguration
+pub impl @Objc2Runtime.ObjCObject for PKToolPickerCustomItemConfiguration
+pub impl IsPKToolPickerCustomItemConfiguration for PKToolPickerCustomItemConfiguration
+
+pub enum PKToolPickerCustomItemControlOptions {
+}
+pub fn PKToolPickerCustomItemControlOptions::none() -> @Objc2Runtime.Bitflags[Self]
+pub fn PKToolPickerCustomItemControlOptions::opacity() -> @Objc2Runtime.Bitflags[Self]
+pub fn PKToolPickerCustomItemControlOptions::width() -> @Objc2Runtime.Bitflags[Self]
+
+pub struct PKToolPickerDelegate(@Objc2Runtime.Object)
+pub fn PKToolPickerDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PKToolPickerDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn PKToolPickerDelegate::as_pktoolpickerdelegate(Self) -> Self
+pub fn[S : @Objc2Runtime.ObjCObject] PKToolPickerDelegate::cast(S) -> Self?
+pub fn PKToolPickerDelegate::equal(Self, Self) -> Bool
+pub fn PKToolPickerDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn PKToolPickerDelegate::hash(Self) -> Int32
+pub fn PKToolPickerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn PKToolPickerDelegate::not_equal(Self, Self) -> Bool
+pub fn PKToolPickerDelegate::on_tool_picker_will_dismiss(@Objc2Runtime.ClassDecl, (Self, PKToolPicker) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn PKToolPickerDelegate::output(Self, &Logger) -> Unit
+pub fn PKToolPickerDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn PKToolPickerDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn PKToolPickerDelegate::to_string(Self) -> String
+pub fn PKToolPickerDelegate::tool_picker_will_dismiss(Self, PKToolPicker) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerDelegate::tool_picker_will_dismiss_available() -> Bool
+pub impl Eq for PKToolPickerDelegate
+pub impl Hash for PKToolPickerDelegate
+pub impl Show for PKToolPickerDelegate
+pub impl @Objc2Runtime.ObjCObject for PKToolPickerDelegate
+pub impl IsPKToolPickerDelegate for PKToolPickerDelegate
+
+pub struct PKToolPickerEraserItem(@Objc2Runtime.Object)
+pub fn PKToolPickerEraserItem::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerEraserItem::access_instance_variables_directly_available() -> Bool
+pub fn PKToolPickerEraserItem::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PKToolPickerEraserItem::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerEraserItem::alloc_available() -> Bool
+pub fn PKToolPickerEraserItem::as_nsobject(Self) -> @Foundation.NSObject
+pub fn PKToolPickerEraserItem::as_object(Self) -> @Objc2Runtime.Object
+pub fn PKToolPickerEraserItem::as_pktoolpickereraseritem(Self) -> Self
+pub fn PKToolPickerEraserItem::as_pktoolpickeritem(Self) -> PKToolPickerItem
+pub fn[S : @Foundation.ToNSString] PKToolPickerEraserItem::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerEraserItem::automatically_notifies_observers_for_key_available() -> Bool
+pub fn PKToolPickerEraserItem::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerEraserItem::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn PKToolPickerEraserItem::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerEraserItem::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] PKToolPickerEraserItem::cast(S) -> Self?
+pub fn PKToolPickerEraserItem::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerEraserItem::class_available() -> Bool
+pub fn PKToolPickerEraserItem::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerEraserItem::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn PKToolPickerEraserItem::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerEraserItem::class_for_keyed_unarchiver_available() -> Bool
+pub fn PKToolPickerEraserItem::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerEraserItem::conforms_to_protocol_available() -> Bool
+pub fn PKToolPickerEraserItem::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerEraserItem::debug_description_available() -> Bool
+pub fn PKToolPickerEraserItem::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerEraserItem::description_available() -> Bool
+pub fn PKToolPickerEraserItem::equal(Self, Self) -> Bool
+pub fn PKToolPickerEraserItem::eraser_tool(Self) -> PKEraserTool raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerEraserItem::eraser_tool_available() -> Bool
+pub fn PKToolPickerEraserItem::from_object(@Objc2Runtime.Object) -> Self
+pub fn PKToolPickerEraserItem::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerEraserItem::hash_available() -> Bool
+pub fn PKToolPickerEraserItem::hash_combine(Self, Hasher) -> Unit
+pub fn PKToolPickerEraserItem::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerEraserItem::init_available() -> Bool
+pub fn PKToolPickerEraserItem::init_with_eraser_type(Self, PKEraserType) -> Self raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerEraserItem::init_with_eraser_type_available() -> Bool
+pub fn PKToolPickerEraserItem::init_with_eraser_type_width(Self, PKEraserType, Double) -> Self raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerEraserItem::init_with_eraser_type_width_available() -> Bool
+pub fn PKToolPickerEraserItem::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerEraserItem::initialize_available() -> Bool
+pub fn PKToolPickerEraserItem::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerEraserItem::instance_method_signature_for_selector_available() -> Bool
+pub fn PKToolPickerEraserItem::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerEraserItem::instances_respond_to_selector_available() -> Bool
+pub fn PKToolPickerEraserItem::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerEraserItem::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] PKToolPickerEraserItem::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerEraserItem::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn PKToolPickerEraserItem::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerEraserItem::load_available() -> Bool
+pub fn PKToolPickerEraserItem::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerEraserItem::new_available() -> Bool
+pub fn PKToolPickerEraserItem::not_equal(Self, Self) -> Bool
+pub fn PKToolPickerEraserItem::output(Self, &Logger) -> Unit
+pub fn PKToolPickerEraserItem::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerEraserItem::resolve_class_method_available() -> Bool
+pub fn PKToolPickerEraserItem::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerEraserItem::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] PKToolPickerEraserItem::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerEraserItem::set_keys_available() -> Bool
+pub fn PKToolPickerEraserItem::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerEraserItem::set_version_available() -> Bool
+pub fn PKToolPickerEraserItem::static_class() -> @Objc2Runtime.Class?
+pub fn PKToolPickerEraserItem::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerEraserItem::superclass_available() -> Bool
+pub fn PKToolPickerEraserItem::tap(Self, (Self) -> Unit) -> Self
+pub fn PKToolPickerEraserItem::to_string(Self) -> String
+pub fn PKToolPickerEraserItem::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerEraserItem::use_stored_accessor_available() -> Bool
+pub fn PKToolPickerEraserItem::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerEraserItem::version_available() -> Bool
+pub impl Eq for PKToolPickerEraserItem
+pub impl Hash for PKToolPickerEraserItem
+pub impl Show for PKToolPickerEraserItem
+pub impl @Foundation.IsNSObject for PKToolPickerEraserItem
+pub impl @Objc2Runtime.ObjCObject for PKToolPickerEraserItem
+pub impl IsPKToolPickerEraserItem for PKToolPickerEraserItem
+pub impl IsPKToolPickerItem for PKToolPickerEraserItem
+
+pub struct PKToolPickerInkingItem(@Objc2Runtime.Object)
+pub fn PKToolPickerInkingItem::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerInkingItem::access_instance_variables_directly_available() -> Bool
+pub fn PKToolPickerInkingItem::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PKToolPickerInkingItem::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerInkingItem::alloc_available() -> Bool
+pub fn PKToolPickerInkingItem::allows_color_selection(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerInkingItem::allows_color_selection_available() -> Bool
+pub fn PKToolPickerInkingItem::as_nsobject(Self) -> @Foundation.NSObject
+pub fn PKToolPickerInkingItem::as_object(Self) -> @Objc2Runtime.Object
+pub fn PKToolPickerInkingItem::as_pktoolpickerinkingitem(Self) -> Self
+pub fn PKToolPickerInkingItem::as_pktoolpickeritem(Self) -> PKToolPickerItem
+pub fn[S : @Foundation.ToNSString] PKToolPickerInkingItem::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerInkingItem::automatically_notifies_observers_for_key_available() -> Bool
+pub fn PKToolPickerInkingItem::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerInkingItem::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn PKToolPickerInkingItem::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerInkingItem::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] PKToolPickerInkingItem::cast(S) -> Self?
+pub fn PKToolPickerInkingItem::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerInkingItem::class_available() -> Bool
+pub fn PKToolPickerInkingItem::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerInkingItem::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn PKToolPickerInkingItem::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerInkingItem::class_for_keyed_unarchiver_available() -> Bool
+pub fn PKToolPickerInkingItem::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerInkingItem::conforms_to_protocol_available() -> Bool
+pub fn PKToolPickerInkingItem::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerInkingItem::debug_description_available() -> Bool
+pub fn PKToolPickerInkingItem::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerInkingItem::description_available() -> Bool
+pub fn PKToolPickerInkingItem::equal(Self, Self) -> Bool
+pub fn PKToolPickerInkingItem::from_object(@Objc2Runtime.Object) -> Self
+pub fn PKToolPickerInkingItem::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerInkingItem::hash_available() -> Bool
+pub fn PKToolPickerInkingItem::hash_combine(Self, Hasher) -> Unit
+pub fn PKToolPickerInkingItem::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerInkingItem::init_available() -> Bool
+pub fn[S : @Foundation.ToNSString] PKToolPickerInkingItem::init_with_ink_type(Self, S) -> Self raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerInkingItem::init_with_ink_type_available() -> Bool
+pub fn[S : @Foundation.ToNSString] PKToolPickerInkingItem::init_with_ink_type_color(Self, S, @Foundation.NSObject) -> Self raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerInkingItem::init_with_ink_type_color_available() -> Bool
+pub fn[S : @Foundation.ToNSString] PKToolPickerInkingItem::init_with_ink_type_color_width(Self, S, @Foundation.NSObject, Double) -> Self raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerInkingItem::init_with_ink_type_color_width_available() -> Bool
+pub fn[S : @Foundation.ToNSString] PKToolPickerInkingItem::init_with_ink_type_color_width_azimuth_identifier(Self, S, @Foundation.NSObject, Double, Double, identifier? : @Foundation.NSString) -> Self raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerInkingItem::init_with_ink_type_color_width_azimuth_identifier_available() -> Bool
+pub fn[S : @Foundation.ToNSString] PKToolPickerInkingItem::init_with_ink_type_color_width_identifier(Self, S, @Foundation.NSObject, Double, identifier? : @Foundation.NSString) -> Self raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerInkingItem::init_with_ink_type_color_width_identifier_available() -> Bool
+pub fn[S : @Foundation.ToNSString] PKToolPickerInkingItem::init_with_ink_type_width(Self, S, Double) -> Self raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerInkingItem::init_with_ink_type_width_available() -> Bool
+pub fn PKToolPickerInkingItem::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerInkingItem::initialize_available() -> Bool
+pub fn PKToolPickerInkingItem::inking_tool(Self) -> PKInkingTool raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerInkingItem::inking_tool_available() -> Bool
+pub fn PKToolPickerInkingItem::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerInkingItem::instance_method_signature_for_selector_available() -> Bool
+pub fn PKToolPickerInkingItem::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerInkingItem::instances_respond_to_selector_available() -> Bool
+pub fn PKToolPickerInkingItem::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerInkingItem::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] PKToolPickerInkingItem::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerInkingItem::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn PKToolPickerInkingItem::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerInkingItem::load_available() -> Bool
+pub fn PKToolPickerInkingItem::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerInkingItem::new_available() -> Bool
+pub fn PKToolPickerInkingItem::not_equal(Self, Self) -> Bool
+pub fn PKToolPickerInkingItem::output(Self, &Logger) -> Unit
+pub fn PKToolPickerInkingItem::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerInkingItem::resolve_class_method_available() -> Bool
+pub fn PKToolPickerInkingItem::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerInkingItem::resolve_instance_method_available() -> Bool
+pub fn PKToolPickerInkingItem::set_allows_color_selection(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerInkingItem::set_allows_color_selection_available() -> Bool
+pub fn[S : @Foundation.ToNSString] PKToolPickerInkingItem::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerInkingItem::set_keys_available() -> Bool
+pub fn PKToolPickerInkingItem::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerInkingItem::set_version_available() -> Bool
+pub fn PKToolPickerInkingItem::static_class() -> @Objc2Runtime.Class?
+pub fn PKToolPickerInkingItem::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerInkingItem::superclass_available() -> Bool
+pub fn PKToolPickerInkingItem::tap(Self, (Self) -> Unit) -> Self
+pub fn PKToolPickerInkingItem::to_string(Self) -> String
+pub fn PKToolPickerInkingItem::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerInkingItem::use_stored_accessor_available() -> Bool
+pub fn PKToolPickerInkingItem::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerInkingItem::version_available() -> Bool
+pub impl Eq for PKToolPickerInkingItem
+pub impl Hash for PKToolPickerInkingItem
+pub impl Show for PKToolPickerInkingItem
+pub impl @Foundation.IsNSObject for PKToolPickerInkingItem
+pub impl @Objc2Runtime.ObjCObject for PKToolPickerInkingItem
+pub impl IsPKToolPickerInkingItem for PKToolPickerInkingItem
+pub impl IsPKToolPickerItem for PKToolPickerInkingItem
+
+pub struct PKToolPickerItem(@Objc2Runtime.Object)
+pub fn PKToolPickerItem::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerItem::access_instance_variables_directly_available() -> Bool
+pub fn PKToolPickerItem::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PKToolPickerItem::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerItem::alloc_available() -> Bool
+pub fn PKToolPickerItem::as_nsobject(Self) -> @Foundation.NSObject
+pub fn PKToolPickerItem::as_object(Self) -> @Objc2Runtime.Object
+pub fn PKToolPickerItem::as_pktoolpickeritem(Self) -> Self
+pub fn[S : @Foundation.ToNSString] PKToolPickerItem::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerItem::automatically_notifies_observers_for_key_available() -> Bool
+pub fn PKToolPickerItem::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerItem::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn PKToolPickerItem::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerItem::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] PKToolPickerItem::cast(S) -> Self?
+pub fn PKToolPickerItem::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerItem::class_available() -> Bool
+pub fn PKToolPickerItem::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerItem::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn PKToolPickerItem::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerItem::class_for_keyed_unarchiver_available() -> Bool
+pub fn PKToolPickerItem::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerItem::conforms_to_protocol_available() -> Bool
+pub fn PKToolPickerItem::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerItem::debug_description_available() -> Bool
+pub fn PKToolPickerItem::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerItem::description_available() -> Bool
+pub fn PKToolPickerItem::equal(Self, Self) -> Bool
+pub fn PKToolPickerItem::from_object(@Objc2Runtime.Object) -> Self
+pub fn PKToolPickerItem::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerItem::hash_available() -> Bool
+pub fn PKToolPickerItem::hash_combine(Self, Hasher) -> Unit
+pub fn PKToolPickerItem::identifier(Self) -> String raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerItem::identifier_available() -> Bool
+pub fn PKToolPickerItem::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerItem::initialize_available() -> Bool
+pub fn PKToolPickerItem::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerItem::instance_method_signature_for_selector_available() -> Bool
+pub fn PKToolPickerItem::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerItem::instances_respond_to_selector_available() -> Bool
+pub fn PKToolPickerItem::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerItem::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] PKToolPickerItem::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerItem::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn PKToolPickerItem::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerItem::load_available() -> Bool
+pub fn PKToolPickerItem::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerItem::new_available() -> Bool
+pub fn PKToolPickerItem::not_equal(Self, Self) -> Bool
+pub fn PKToolPickerItem::output(Self, &Logger) -> Unit
+pub fn PKToolPickerItem::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerItem::resolve_class_method_available() -> Bool
+pub fn PKToolPickerItem::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerItem::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] PKToolPickerItem::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerItem::set_keys_available() -> Bool
+pub fn PKToolPickerItem::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerItem::set_version_available() -> Bool
+pub fn PKToolPickerItem::static_class() -> @Objc2Runtime.Class?
+pub fn PKToolPickerItem::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerItem::superclass_available() -> Bool
+pub fn PKToolPickerItem::tap(Self, (Self) -> Unit) -> Self
+pub fn PKToolPickerItem::to_string(Self) -> String
+pub fn PKToolPickerItem::tool(Self) -> PKTool? raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerItem::tool_available() -> Bool
+pub fn PKToolPickerItem::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerItem::use_stored_accessor_available() -> Bool
+pub fn PKToolPickerItem::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerItem::version_available() -> Bool
+pub impl Eq for PKToolPickerItem
+pub impl Hash for PKToolPickerItem
+pub impl Show for PKToolPickerItem
+pub impl @Foundation.IsNSObject for PKToolPickerItem
+pub impl @Objc2Runtime.ObjCObject for PKToolPickerItem
+pub impl IsPKToolPickerItem for PKToolPickerItem
+
+pub struct PKToolPickerLassoItem(@Objc2Runtime.Object)
+pub fn PKToolPickerLassoItem::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerLassoItem::access_instance_variables_directly_available() -> Bool
+pub fn PKToolPickerLassoItem::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PKToolPickerLassoItem::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerLassoItem::alloc_available() -> Bool
+pub fn PKToolPickerLassoItem::as_nsobject(Self) -> @Foundation.NSObject
+pub fn PKToolPickerLassoItem::as_object(Self) -> @Objc2Runtime.Object
+pub fn PKToolPickerLassoItem::as_pktoolpickeritem(Self) -> PKToolPickerItem
+pub fn PKToolPickerLassoItem::as_pktoolpickerlassoitem(Self) -> Self
+pub fn[S : @Foundation.ToNSString] PKToolPickerLassoItem::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerLassoItem::automatically_notifies_observers_for_key_available() -> Bool
+pub fn PKToolPickerLassoItem::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerLassoItem::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn PKToolPickerLassoItem::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerLassoItem::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] PKToolPickerLassoItem::cast(S) -> Self?
+pub fn PKToolPickerLassoItem::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerLassoItem::class_available() -> Bool
+pub fn PKToolPickerLassoItem::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerLassoItem::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn PKToolPickerLassoItem::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerLassoItem::class_for_keyed_unarchiver_available() -> Bool
+pub fn PKToolPickerLassoItem::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerLassoItem::conforms_to_protocol_available() -> Bool
+pub fn PKToolPickerLassoItem::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerLassoItem::debug_description_available() -> Bool
+pub fn PKToolPickerLassoItem::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerLassoItem::description_available() -> Bool
+pub fn PKToolPickerLassoItem::equal(Self, Self) -> Bool
+pub fn PKToolPickerLassoItem::from_object(@Objc2Runtime.Object) -> Self
+pub fn PKToolPickerLassoItem::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerLassoItem::hash_available() -> Bool
+pub fn PKToolPickerLassoItem::hash_combine(Self, Hasher) -> Unit
+pub fn PKToolPickerLassoItem::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerLassoItem::init_available() -> Bool
+pub fn PKToolPickerLassoItem::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerLassoItem::initialize_available() -> Bool
+pub fn PKToolPickerLassoItem::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerLassoItem::instance_method_signature_for_selector_available() -> Bool
+pub fn PKToolPickerLassoItem::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerLassoItem::instances_respond_to_selector_available() -> Bool
+pub fn PKToolPickerLassoItem::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerLassoItem::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] PKToolPickerLassoItem::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerLassoItem::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn PKToolPickerLassoItem::lasso_tool(Self) -> PKLassoTool raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerLassoItem::lasso_tool_available() -> Bool
+pub fn PKToolPickerLassoItem::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerLassoItem::load_available() -> Bool
+pub fn PKToolPickerLassoItem::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerLassoItem::new_available() -> Bool
+pub fn PKToolPickerLassoItem::not_equal(Self, Self) -> Bool
+pub fn PKToolPickerLassoItem::output(Self, &Logger) -> Unit
+pub fn PKToolPickerLassoItem::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerLassoItem::resolve_class_method_available() -> Bool
+pub fn PKToolPickerLassoItem::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerLassoItem::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] PKToolPickerLassoItem::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerLassoItem::set_keys_available() -> Bool
+pub fn PKToolPickerLassoItem::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerLassoItem::set_version_available() -> Bool
+pub fn PKToolPickerLassoItem::static_class() -> @Objc2Runtime.Class?
+pub fn PKToolPickerLassoItem::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerLassoItem::superclass_available() -> Bool
+pub fn PKToolPickerLassoItem::tap(Self, (Self) -> Unit) -> Self
+pub fn PKToolPickerLassoItem::to_string(Self) -> String
+pub fn PKToolPickerLassoItem::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerLassoItem::use_stored_accessor_available() -> Bool
+pub fn PKToolPickerLassoItem::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerLassoItem::version_available() -> Bool
+pub impl Eq for PKToolPickerLassoItem
+pub impl Hash for PKToolPickerLassoItem
+pub impl Show for PKToolPickerLassoItem
+pub impl @Foundation.IsNSObject for PKToolPickerLassoItem
+pub impl @Objc2Runtime.ObjCObject for PKToolPickerLassoItem
+pub impl IsPKToolPickerItem for PKToolPickerLassoItem
+pub impl IsPKToolPickerLassoItem for PKToolPickerLassoItem
+
+pub struct PKToolPickerObserver(@Objc2Runtime.Object)
+pub fn PKToolPickerObserver::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PKToolPickerObserver::as_object(Self) -> @Objc2Runtime.Object
+pub fn PKToolPickerObserver::as_pktoolpickerobserver(Self) -> Self
+pub fn[S : @Objc2Runtime.ObjCObject] PKToolPickerObserver::cast(S) -> Self?
+pub fn PKToolPickerObserver::equal(Self, Self) -> Bool
+pub fn PKToolPickerObserver::from_object(@Objc2Runtime.Object) -> Self
+pub fn PKToolPickerObserver::hash(Self) -> Int32
+pub fn PKToolPickerObserver::hash_combine(Self, Hasher) -> Unit
+pub fn PKToolPickerObserver::not_equal(Self, Self) -> Bool
+pub fn PKToolPickerObserver::on_tool_picker_frames_obscured_did_change(@Objc2Runtime.ClassDecl, (Self, PKToolPicker) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn PKToolPickerObserver::on_tool_picker_is_ruler_active_did_change(@Objc2Runtime.ClassDecl, (Self, PKToolPicker) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn PKToolPickerObserver::on_tool_picker_selected_tool_did_change(@Objc2Runtime.ClassDecl, (Self, PKToolPicker) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn PKToolPickerObserver::on_tool_picker_selected_tool_item_did_change(@Objc2Runtime.ClassDecl, (Self, PKToolPicker) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn PKToolPickerObserver::on_tool_picker_visibility_did_change(@Objc2Runtime.ClassDecl, (Self, PKToolPicker) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn PKToolPickerObserver::output(Self, &Logger) -> Unit
+pub fn PKToolPickerObserver::static_class() -> @Objc2Runtime.Class?
+pub fn PKToolPickerObserver::tap(Self, (Self) -> Unit) -> Self
+pub fn PKToolPickerObserver::to_string(Self) -> String
+pub fn PKToolPickerObserver::tool_picker_frames_obscured_did_change(Self, PKToolPicker) -> Unit
+pub fn PKToolPickerObserver::tool_picker_is_ruler_active_did_change(Self, PKToolPicker) -> Unit
+pub fn PKToolPickerObserver::tool_picker_selected_tool_did_change(Self, PKToolPicker) -> Unit
+pub fn PKToolPickerObserver::tool_picker_selected_tool_item_did_change(Self, PKToolPicker) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerObserver::tool_picker_selected_tool_item_did_change_available() -> Bool
+pub fn PKToolPickerObserver::tool_picker_visibility_did_change(Self, PKToolPicker) -> Unit
+pub impl Eq for PKToolPickerObserver
+pub impl Hash for PKToolPickerObserver
+pub impl Show for PKToolPickerObserver
+pub impl @Objc2Runtime.ObjCObject for PKToolPickerObserver
+pub impl IsPKToolPickerObserver for PKToolPickerObserver
+
+pub struct PKToolPickerRulerItem(@Objc2Runtime.Object)
+pub fn PKToolPickerRulerItem::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerRulerItem::access_instance_variables_directly_available() -> Bool
+pub fn PKToolPickerRulerItem::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PKToolPickerRulerItem::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerRulerItem::alloc_available() -> Bool
+pub fn PKToolPickerRulerItem::as_nsobject(Self) -> @Foundation.NSObject
+pub fn PKToolPickerRulerItem::as_object(Self) -> @Objc2Runtime.Object
+pub fn PKToolPickerRulerItem::as_pktoolpickeritem(Self) -> PKToolPickerItem
+pub fn PKToolPickerRulerItem::as_pktoolpickerruleritem(Self) -> Self
+pub fn[S : @Foundation.ToNSString] PKToolPickerRulerItem::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerRulerItem::automatically_notifies_observers_for_key_available() -> Bool
+pub fn PKToolPickerRulerItem::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerRulerItem::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn PKToolPickerRulerItem::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerRulerItem::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] PKToolPickerRulerItem::cast(S) -> Self?
+pub fn PKToolPickerRulerItem::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerRulerItem::class_available() -> Bool
+pub fn PKToolPickerRulerItem::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerRulerItem::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn PKToolPickerRulerItem::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerRulerItem::class_for_keyed_unarchiver_available() -> Bool
+pub fn PKToolPickerRulerItem::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerRulerItem::conforms_to_protocol_available() -> Bool
+pub fn PKToolPickerRulerItem::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerRulerItem::debug_description_available() -> Bool
+pub fn PKToolPickerRulerItem::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerRulerItem::description_available() -> Bool
+pub fn PKToolPickerRulerItem::equal(Self, Self) -> Bool
+pub fn PKToolPickerRulerItem::from_object(@Objc2Runtime.Object) -> Self
+pub fn PKToolPickerRulerItem::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerRulerItem::hash_available() -> Bool
+pub fn PKToolPickerRulerItem::hash_combine(Self, Hasher) -> Unit
+pub fn PKToolPickerRulerItem::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerRulerItem::init_available() -> Bool
+pub fn PKToolPickerRulerItem::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerRulerItem::initialize_available() -> Bool
+pub fn PKToolPickerRulerItem::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerRulerItem::instance_method_signature_for_selector_available() -> Bool
+pub fn PKToolPickerRulerItem::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerRulerItem::instances_respond_to_selector_available() -> Bool
+pub fn PKToolPickerRulerItem::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerRulerItem::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] PKToolPickerRulerItem::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerRulerItem::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn PKToolPickerRulerItem::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerRulerItem::load_available() -> Bool
+pub fn PKToolPickerRulerItem::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerRulerItem::new_available() -> Bool
+pub fn PKToolPickerRulerItem::not_equal(Self, Self) -> Bool
+pub fn PKToolPickerRulerItem::output(Self, &Logger) -> Unit
+pub fn PKToolPickerRulerItem::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerRulerItem::resolve_class_method_available() -> Bool
+pub fn PKToolPickerRulerItem::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerRulerItem::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] PKToolPickerRulerItem::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerRulerItem::set_keys_available() -> Bool
+pub fn PKToolPickerRulerItem::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerRulerItem::set_version_available() -> Bool
+pub fn PKToolPickerRulerItem::static_class() -> @Objc2Runtime.Class?
+pub fn PKToolPickerRulerItem::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerRulerItem::superclass_available() -> Bool
+pub fn PKToolPickerRulerItem::tap(Self, (Self) -> Unit) -> Self
+pub fn PKToolPickerRulerItem::to_string(Self) -> String
+pub fn PKToolPickerRulerItem::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerRulerItem::use_stored_accessor_available() -> Bool
+pub fn PKToolPickerRulerItem::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerRulerItem::version_available() -> Bool
+pub impl Eq for PKToolPickerRulerItem
+pub impl Hash for PKToolPickerRulerItem
+pub impl Show for PKToolPickerRulerItem
+pub impl @Foundation.IsNSObject for PKToolPickerRulerItem
+pub impl @Objc2Runtime.ObjCObject for PKToolPickerRulerItem
+pub impl IsPKToolPickerItem for PKToolPickerRulerItem
+pub impl IsPKToolPickerRulerItem for PKToolPickerRulerItem
+
+pub struct PKToolPickerScribbleItem(@Objc2Runtime.Object)
+pub fn PKToolPickerScribbleItem::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerScribbleItem::access_instance_variables_directly_available() -> Bool
+pub fn PKToolPickerScribbleItem::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PKToolPickerScribbleItem::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerScribbleItem::alloc_available() -> Bool
+pub fn PKToolPickerScribbleItem::as_nsobject(Self) -> @Foundation.NSObject
+pub fn PKToolPickerScribbleItem::as_object(Self) -> @Objc2Runtime.Object
+pub fn PKToolPickerScribbleItem::as_pktoolpickeritem(Self) -> PKToolPickerItem
+pub fn PKToolPickerScribbleItem::as_pktoolpickerscribbleitem(Self) -> Self
+pub fn[S : @Foundation.ToNSString] PKToolPickerScribbleItem::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerScribbleItem::automatically_notifies_observers_for_key_available() -> Bool
+pub fn PKToolPickerScribbleItem::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerScribbleItem::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn PKToolPickerScribbleItem::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerScribbleItem::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] PKToolPickerScribbleItem::cast(S) -> Self?
+pub fn PKToolPickerScribbleItem::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerScribbleItem::class_available() -> Bool
+pub fn PKToolPickerScribbleItem::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerScribbleItem::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn PKToolPickerScribbleItem::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerScribbleItem::class_for_keyed_unarchiver_available() -> Bool
+pub fn PKToolPickerScribbleItem::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerScribbleItem::conforms_to_protocol_available() -> Bool
+pub fn PKToolPickerScribbleItem::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerScribbleItem::debug_description_available() -> Bool
+pub fn PKToolPickerScribbleItem::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerScribbleItem::description_available() -> Bool
+pub fn PKToolPickerScribbleItem::equal(Self, Self) -> Bool
+pub fn PKToolPickerScribbleItem::from_object(@Objc2Runtime.Object) -> Self
+pub fn PKToolPickerScribbleItem::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerScribbleItem::hash_available() -> Bool
+pub fn PKToolPickerScribbleItem::hash_combine(Self, Hasher) -> Unit
+pub fn PKToolPickerScribbleItem::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerScribbleItem::init_available() -> Bool
+pub fn PKToolPickerScribbleItem::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerScribbleItem::initialize_available() -> Bool
+pub fn PKToolPickerScribbleItem::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerScribbleItem::instance_method_signature_for_selector_available() -> Bool
+pub fn PKToolPickerScribbleItem::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerScribbleItem::instances_respond_to_selector_available() -> Bool
+pub fn PKToolPickerScribbleItem::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerScribbleItem::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] PKToolPickerScribbleItem::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerScribbleItem::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn PKToolPickerScribbleItem::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerScribbleItem::load_available() -> Bool
+pub fn PKToolPickerScribbleItem::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerScribbleItem::new_available() -> Bool
+pub fn PKToolPickerScribbleItem::not_equal(Self, Self) -> Bool
+pub fn PKToolPickerScribbleItem::output(Self, &Logger) -> Unit
+pub fn PKToolPickerScribbleItem::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerScribbleItem::resolve_class_method_available() -> Bool
+pub fn PKToolPickerScribbleItem::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerScribbleItem::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] PKToolPickerScribbleItem::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerScribbleItem::set_keys_available() -> Bool
+pub fn PKToolPickerScribbleItem::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerScribbleItem::set_version_available() -> Bool
+pub fn PKToolPickerScribbleItem::static_class() -> @Objc2Runtime.Class?
+pub fn PKToolPickerScribbleItem::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerScribbleItem::superclass_available() -> Bool
+pub fn PKToolPickerScribbleItem::tap(Self, (Self) -> Unit) -> Self
+pub fn PKToolPickerScribbleItem::to_string(Self) -> String
+pub fn PKToolPickerScribbleItem::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerScribbleItem::use_stored_accessor_available() -> Bool
+pub fn PKToolPickerScribbleItem::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn PKToolPickerScribbleItem::version_available() -> Bool
+pub impl Eq for PKToolPickerScribbleItem
+pub impl Hash for PKToolPickerScribbleItem
+pub impl Show for PKToolPickerScribbleItem
+pub impl @Foundation.IsNSObject for PKToolPickerScribbleItem
+pub impl @Objc2Runtime.ObjCObject for PKToolPickerScribbleItem
+pub impl IsPKToolPickerItem for PKToolPickerScribbleItem
+pub impl IsPKToolPickerScribbleItem for PKToolPickerScribbleItem
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct PKToolPickerVisibility(Int64)
+pub fn PKToolPickerVisibility::compare(Self, Self) -> Int32
+pub fn PKToolPickerVisibility::equal(Self, Self) -> Bool
+pub fn PKToolPickerVisibility::from_raw(Int64) -> Self
+pub fn PKToolPickerVisibility::hash(Self) -> Int32
+pub fn PKToolPickerVisibility::hash_combine(Self, Hasher) -> Unit
+pub fn PKToolPickerVisibility::hidden() -> Self
+pub fn PKToolPickerVisibility::inactive() -> Self
+pub fn PKToolPickerVisibility::inherited() -> Self
+pub fn PKToolPickerVisibility::not_equal(Self, Self) -> Bool
+pub fn PKToolPickerVisibility::op_ge(Self, Self) -> Bool
+pub fn PKToolPickerVisibility::op_gt(Self, Self) -> Bool
+pub fn PKToolPickerVisibility::op_le(Self, Self) -> Bool
+pub fn PKToolPickerVisibility::op_lt(Self, Self) -> Bool
+pub fn PKToolPickerVisibility::output(Self, &Logger) -> Unit
+pub fn PKToolPickerVisibility::to_raw(Self) -> Int64
+pub fn PKToolPickerVisibility::to_repr(Self) -> @debug.Repr
+pub fn PKToolPickerVisibility::to_string(Self) -> String
+pub fn PKToolPickerVisibility::visible() -> Self
+pub impl Show for PKToolPickerVisibility
+pub impl @Objc2Runtime.CEnum for PKToolPickerVisibility
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsPKCanvasView {
+  fn as_pkcanvasview(Self) -> PKCanvasView
+}
+
+pub(open) trait IsPKCanvasViewDelegate {
+  fn as_pkcanvasviewdelegate(Self) -> PKCanvasViewDelegate
+}
+
+pub(open) trait IsPKConvertedBezierPoint {
+  fn as_pkconvertedbezierpoint(Self) -> PKConvertedBezierPoint
+}
+
+pub(open) trait IsPKDrawing {
+  fn as_pkdrawing(Self) -> PKDrawing
+}
+
+pub(open) trait IsPKEraserTool {
+  fn as_pkerasertool(Self) -> PKEraserTool
+}
+
+pub(open) trait IsPKFloatRange {
+  fn as_pkfloatrange(Self) -> PKFloatRange
+}
+
+pub(open) trait IsPKInk {
+  fn as_pkink(Self) -> PKInk
+}
+
+pub(open) trait IsPKInkingTool {
+  fn as_pkinkingtool(Self) -> PKInkingTool
+}
+
+pub(open) trait IsPKLassoTool {
+  fn as_pklassotool(Self) -> PKLassoTool
+}
+
+pub(open) trait IsPKResponderState {
+  fn as_pkresponderstate(Self) -> PKResponderState
+}
+
+pub(open) trait IsPKStroke {
+  fn as_pkstroke(Self) -> PKStroke
+}
+
+pub(open) trait IsPKStrokePath {
+  fn as_pkstrokepath(Self) -> PKStrokePath
+}
+
+pub(open) trait IsPKStrokePoint {
+  fn as_pkstrokepoint(Self) -> PKStrokePoint
+}
+
+pub(open) trait IsPKStrokeRenderState {
+  fn as_pkstrokerenderstate(Self) -> PKStrokeRenderState
+}
+
+pub(open) trait IsPKTool {
+  fn as_pktool(Self) -> PKTool
+}
+
+pub(open) trait IsPKToolPicker {
+  fn as_pktoolpicker(Self) -> PKToolPicker
+}
+
+pub(open) trait IsPKToolPickerCustomItem {
+  fn as_pktoolpickercustomitem(Self) -> PKToolPickerCustomItem
+}
+
+pub(open) trait IsPKToolPickerCustomItemConfiguration {
+  fn as_pktoolpickercustomitemconfiguration(Self) -> PKToolPickerCustomItemConfiguration
+}
+
+pub(open) trait IsPKToolPickerDelegate {
+  fn as_pktoolpickerdelegate(Self) -> PKToolPickerDelegate
+}
+
+pub(open) trait IsPKToolPickerEraserItem {
+  fn as_pktoolpickereraseritem(Self) -> PKToolPickerEraserItem
+}
+
+pub(open) trait IsPKToolPickerInkingItem {
+  fn as_pktoolpickerinkingitem(Self) -> PKToolPickerInkingItem
+}
+
+pub(open) trait IsPKToolPickerItem {
+  fn as_pktoolpickeritem(Self) -> PKToolPickerItem
+}
+
+pub(open) trait IsPKToolPickerLassoItem {
+  fn as_pktoolpickerlassoitem(Self) -> PKToolPickerLassoItem
+}
+
+pub(open) trait IsPKToolPickerObserver {
+  fn as_pktoolpickerobserver(Self) -> PKToolPickerObserver
+}
+
+pub(open) trait IsPKToolPickerRulerItem {
+  fn as_pktoolpickerruleritem(Self) -> PKToolPickerRulerItem
+}
+
+pub(open) trait IsPKToolPickerScribbleItem {
+  fn as_pktoolpickerscribbleitem(Self) -> PKToolPickerScribbleItem
+}

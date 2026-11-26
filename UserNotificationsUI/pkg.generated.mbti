@@ -1,0 +1,134 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/UserNotificationsUI"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/objc2/CoreFoundation",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Objc2Runtime",
+  "opraying/objc2/UserNotifications",
+}
+
+// Values
+pub const UNNotificationContentExtensionMediaPlayPauseButtonTypeDefault : UInt64 = 1
+
+pub const UNNotificationContentExtensionMediaPlayPauseButtonTypeNone : UInt64 = 0
+
+pub const UNNotificationContentExtensionMediaPlayPauseButtonTypeOverlay : UInt64 = 2
+
+pub const UNNotificationContentExtensionResponseOptionDismiss : UInt64 = 1
+
+pub const UNNotificationContentExtensionResponseOptionDismissAndForwardAction : UInt64 = 2
+
+pub const UNNotificationContentExtensionResponseOptionDoNotDismiss : UInt64 = 0
+
+pub fn ns_extension_context_dismiss_notification_content_extension(@Foundation.NSExtensionContext) -> Unit
+
+pub fn ns_extension_context_media_playing_paused(@Foundation.NSExtensionContext) -> Unit
+
+pub fn ns_extension_context_media_playing_started(@Foundation.NSExtensionContext) -> Unit
+
+pub fn ns_extension_context_notification_actions(@Foundation.NSExtensionContext) -> @Foundation.NSArrayOf[@UserNotifications.UNNotificationAction]
+
+pub fn ns_extension_context_perform_notification_default_action(@Foundation.NSExtensionContext) -> Unit
+
+pub fn ns_extension_context_set_notification_actions(@Foundation.NSExtensionContext, @Foundation.NSArrayOf[@UserNotifications.UNNotificationAction]) -> Unit
+
+// Errors
+
+// Types and methods
+pub struct UNNotificationContentExtension(@Objc2Runtime.Object)
+pub fn UNNotificationContentExtension::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn UNNotificationContentExtension::as_object(Self) -> @Objc2Runtime.Object
+pub fn UNNotificationContentExtension::as_unnotificationcontentextension(Self) -> Self
+pub fn[S : @Objc2Runtime.ObjCObject] UNNotificationContentExtension::cast(S) -> Self?
+pub fn UNNotificationContentExtension::did_receive_notification(Self, @UserNotifications.UNNotification) -> Unit
+pub fn UNNotificationContentExtension::did_receive_notification_response(Self, @UserNotifications.UNNotificationResponse, (UNNotificationContentExtensionResponseOption) -> Unit) -> Unit
+pub async fn UNNotificationContentExtension::did_receive_notification_response_async(Self, @UserNotifications.UNNotificationResponse) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn UNNotificationContentExtension::did_receive_notification_response_raw(Self, @UserNotifications.UNNotificationResponse, @Objc2Runtime.Block) -> Unit
+pub fn UNNotificationContentExtension::equal(Self, Self) -> Bool
+pub fn UNNotificationContentExtension::from_object(@Objc2Runtime.Object) -> Self
+pub fn UNNotificationContentExtension::hash(Self) -> Int32
+pub fn UNNotificationContentExtension::hash_combine(Self, Hasher) -> Unit
+pub fn UNNotificationContentExtension::media_pause(Self) -> Unit
+pub fn UNNotificationContentExtension::media_play(Self) -> Unit
+pub fn UNNotificationContentExtension::media_play_pause_button_frame(Self) -> @CoreFoundation.CGRect
+pub fn UNNotificationContentExtension::media_play_pause_button_tint_color(Self) -> @Foundation.NSObject
+pub fn UNNotificationContentExtension::media_play_pause_button_type(Self) -> UNNotificationContentExtensionMediaPlayPauseButtonType
+pub fn UNNotificationContentExtension::not_equal(Self, Self) -> Bool
+pub fn UNNotificationContentExtension::on_did_receive_notification(@Objc2Runtime.ClassDecl, (Self, @UserNotifications.UNNotification) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn UNNotificationContentExtension::on_did_receive_notification_response(@Objc2Runtime.ClassDecl, (Self, @UserNotifications.UNNotificationResponse, (UNNotificationContentExtensionResponseOption) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn UNNotificationContentExtension::on_media_pause(@Objc2Runtime.ClassDecl, (Self) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn UNNotificationContentExtension::on_media_play(@Objc2Runtime.ClassDecl, (Self) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn UNNotificationContentExtension::on_media_play_pause_button_frame(@Objc2Runtime.ClassDecl, (Self) -> @CoreFoundation.CGRect) -> @Objc2Runtime.ClassDecl
+pub fn UNNotificationContentExtension::on_media_play_pause_button_tint_color(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSObject?) -> @Objc2Runtime.ClassDecl
+pub fn UNNotificationContentExtension::on_media_play_pause_button_type(@Objc2Runtime.ClassDecl, (Self) -> UNNotificationContentExtensionMediaPlayPauseButtonType) -> @Objc2Runtime.ClassDecl
+pub fn UNNotificationContentExtension::output(Self, &Logger) -> Unit
+pub fn UNNotificationContentExtension::static_class() -> @Objc2Runtime.Class?
+pub fn UNNotificationContentExtension::tap(Self, (Self) -> Unit) -> Self
+pub fn UNNotificationContentExtension::to_string(Self) -> String
+pub impl Eq for UNNotificationContentExtension
+pub impl Hash for UNNotificationContentExtension
+pub impl Show for UNNotificationContentExtension
+pub impl @Objc2Runtime.ObjCObject for UNNotificationContentExtension
+pub impl IsUNNotificationContentExtension for UNNotificationContentExtension
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct UNNotificationContentExtensionMediaPlayPauseButtonType(UInt64)
+pub fn UNNotificationContentExtensionMediaPlayPauseButtonType::compare(Self, Self) -> Int32
+pub fn UNNotificationContentExtensionMediaPlayPauseButtonType::default() -> Self
+pub fn UNNotificationContentExtensionMediaPlayPauseButtonType::equal(Self, Self) -> Bool
+pub fn UNNotificationContentExtensionMediaPlayPauseButtonType::from_raw(Int64) -> Self
+pub fn UNNotificationContentExtensionMediaPlayPauseButtonType::hash(Self) -> Int32
+pub fn UNNotificationContentExtensionMediaPlayPauseButtonType::hash_combine(Self, Hasher) -> Unit
+pub fn UNNotificationContentExtensionMediaPlayPauseButtonType::none() -> Self
+pub fn UNNotificationContentExtensionMediaPlayPauseButtonType::not_equal(Self, Self) -> Bool
+pub fn UNNotificationContentExtensionMediaPlayPauseButtonType::op_ge(Self, Self) -> Bool
+pub fn UNNotificationContentExtensionMediaPlayPauseButtonType::op_gt(Self, Self) -> Bool
+pub fn UNNotificationContentExtensionMediaPlayPauseButtonType::op_le(Self, Self) -> Bool
+pub fn UNNotificationContentExtensionMediaPlayPauseButtonType::op_lt(Self, Self) -> Bool
+pub fn UNNotificationContentExtensionMediaPlayPauseButtonType::output(Self, &Logger) -> Unit
+pub fn UNNotificationContentExtensionMediaPlayPauseButtonType::overlay() -> Self
+pub fn UNNotificationContentExtensionMediaPlayPauseButtonType::to_raw(Self) -> Int64
+pub fn UNNotificationContentExtensionMediaPlayPauseButtonType::to_repr(Self) -> @debug.Repr
+pub fn UNNotificationContentExtensionMediaPlayPauseButtonType::to_string(Self) -> String
+pub impl Show for UNNotificationContentExtensionMediaPlayPauseButtonType
+pub impl @Objc2Runtime.CEnum for UNNotificationContentExtensionMediaPlayPauseButtonType
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct UNNotificationContentExtensionResponseOption(UInt64)
+pub fn UNNotificationContentExtensionResponseOption::compare(Self, Self) -> Int32
+pub fn UNNotificationContentExtensionResponseOption::dismiss() -> Self
+pub fn UNNotificationContentExtensionResponseOption::dismiss_and_forward_action() -> Self
+pub fn UNNotificationContentExtensionResponseOption::do_not_dismiss() -> Self
+pub fn UNNotificationContentExtensionResponseOption::equal(Self, Self) -> Bool
+pub fn UNNotificationContentExtensionResponseOption::from_raw(Int64) -> Self
+pub fn UNNotificationContentExtensionResponseOption::hash(Self) -> Int32
+pub fn UNNotificationContentExtensionResponseOption::hash_combine(Self, Hasher) -> Unit
+pub fn UNNotificationContentExtensionResponseOption::not_equal(Self, Self) -> Bool
+pub fn UNNotificationContentExtensionResponseOption::op_ge(Self, Self) -> Bool
+pub fn UNNotificationContentExtensionResponseOption::op_gt(Self, Self) -> Bool
+pub fn UNNotificationContentExtensionResponseOption::op_le(Self, Self) -> Bool
+pub fn UNNotificationContentExtensionResponseOption::op_lt(Self, Self) -> Bool
+pub fn UNNotificationContentExtensionResponseOption::output(Self, &Logger) -> Unit
+pub fn UNNotificationContentExtensionResponseOption::to_raw(Self) -> Int64
+pub fn UNNotificationContentExtensionResponseOption::to_repr(Self) -> @debug.Repr
+pub fn UNNotificationContentExtensionResponseOption::to_string(Self) -> String
+pub impl Show for UNNotificationContentExtensionResponseOption
+pub impl @Objc2Runtime.CEnum for UNNotificationContentExtensionResponseOption
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Foundation {type NSObject}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsUNNotificationContentExtension {
+  fn as_unnotificationcontentextension(Self) -> UNNotificationContentExtension
+}

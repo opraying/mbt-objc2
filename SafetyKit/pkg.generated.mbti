@@ -1,0 +1,457 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/SafetyKit"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Objc2Runtime",
+}
+
+// Values
+pub const SAAuthorizationStatusAuthorized : Int64 = 2
+
+pub const SAAuthorizationStatusDenied : Int64 = 1
+
+pub const SAAuthorizationStatusNotDetermined : Int64 = 0
+
+pub const SACrashDetectionEventResponseAttempted : Int64 = 0
+
+pub const SACrashDetectionEventResponseDisabled : Int64 = 1
+
+pub const SAEmergencyResponseManagerVoiceCallStatusActive : Int64 = 1
+
+pub const SAEmergencyResponseManagerVoiceCallStatusDialing : Int64 = 0
+
+pub const SAEmergencyResponseManagerVoiceCallStatusDisconnected : Int64 = 2
+
+pub const SAEmergencyResponseManagerVoiceCallStatusFailed : Int64 = 3
+
+pub const SAErrorInvalidArgument : Int64 = 3
+
+pub const SAErrorNotAllowed : Int64 = 2
+
+pub const SAErrorNotAuthorized : Int64 = 1
+
+pub const SAErrorOperationFailed : Int64 = 4
+
+pub fn sa_error_domain() -> String?
+
+// Errors
+
+// Types and methods
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct SAAuthorizationStatus(Int64)
+pub fn SAAuthorizationStatus::authorized() -> Self
+pub fn SAAuthorizationStatus::compare(Self, Self) -> Int32
+pub fn SAAuthorizationStatus::denied() -> Self
+pub fn SAAuthorizationStatus::equal(Self, Self) -> Bool
+pub fn SAAuthorizationStatus::from_raw(Int64) -> Self
+pub fn SAAuthorizationStatus::hash(Self) -> Int32
+pub fn SAAuthorizationStatus::hash_combine(Self, Hasher) -> Unit
+pub fn SAAuthorizationStatus::not_determined() -> Self
+pub fn SAAuthorizationStatus::not_equal(Self, Self) -> Bool
+pub fn SAAuthorizationStatus::op_ge(Self, Self) -> Bool
+pub fn SAAuthorizationStatus::op_gt(Self, Self) -> Bool
+pub fn SAAuthorizationStatus::op_le(Self, Self) -> Bool
+pub fn SAAuthorizationStatus::op_lt(Self, Self) -> Bool
+pub fn SAAuthorizationStatus::output(Self, &Logger) -> Unit
+pub fn SAAuthorizationStatus::to_raw(Self) -> Int64
+pub fn SAAuthorizationStatus::to_repr(Self) -> @debug.Repr
+pub fn SAAuthorizationStatus::to_string(Self) -> String
+pub impl Show for SAAuthorizationStatus
+pub impl @Objc2Runtime.CEnum for SAAuthorizationStatus
+
+pub struct SACrashDetectionDelegate(@Objc2Runtime.Object)
+pub fn SACrashDetectionDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SACrashDetectionDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn SACrashDetectionDelegate::as_sacrashdetectiondelegate(Self) -> Self
+pub fn[S : @Objc2Runtime.ObjCObject] SACrashDetectionDelegate::cast(S) -> Self?
+pub fn SACrashDetectionDelegate::crash_detection_manager(Self, SACrashDetectionManager, did_detect_event~ : SACrashDetectionEvent) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SACrashDetectionDelegate::crash_detection_manager_available() -> Bool
+pub fn SACrashDetectionDelegate::equal(Self, Self) -> Bool
+pub fn SACrashDetectionDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn SACrashDetectionDelegate::hash(Self) -> Int32
+pub fn SACrashDetectionDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn SACrashDetectionDelegate::not_equal(Self, Self) -> Bool
+pub fn SACrashDetectionDelegate::on_did_detect_event(@Objc2Runtime.ClassDecl, (Self, SACrashDetectionManager, SACrashDetectionEvent) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn SACrashDetectionDelegate::output(Self, &Logger) -> Unit
+pub fn SACrashDetectionDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn SACrashDetectionDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn SACrashDetectionDelegate::to_string(Self) -> String
+pub impl Eq for SACrashDetectionDelegate
+pub impl Hash for SACrashDetectionDelegate
+pub impl Show for SACrashDetectionDelegate
+pub impl @Objc2Runtime.ObjCObject for SACrashDetectionDelegate
+pub impl IsSACrashDetectionDelegate for SACrashDetectionDelegate
+
+pub struct SACrashDetectionEvent(@Objc2Runtime.Object)
+pub fn SACrashDetectionEvent::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn SACrashDetectionEvent::access_instance_variables_directly_available() -> Bool
+pub fn SACrashDetectionEvent::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SACrashDetectionEvent::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn SACrashDetectionEvent::alloc_available() -> Bool
+pub fn SACrashDetectionEvent::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SACrashDetectionEvent::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn SACrashDetectionEvent::as_object(Self) -> @Objc2Runtime.Object
+pub fn SACrashDetectionEvent::as_sacrashdetectionevent(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SACrashDetectionEvent::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SACrashDetectionEvent::automatically_notifies_observers_for_key_available() -> Bool
+pub fn SACrashDetectionEvent::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SACrashDetectionEvent::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn SACrashDetectionEvent::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SACrashDetectionEvent::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] SACrashDetectionEvent::cast(S) -> Self?
+pub fn SACrashDetectionEvent::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SACrashDetectionEvent::class_available() -> Bool
+pub fn SACrashDetectionEvent::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn SACrashDetectionEvent::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn SACrashDetectionEvent::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SACrashDetectionEvent::class_for_keyed_unarchiver_available() -> Bool
+pub fn SACrashDetectionEvent::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SACrashDetectionEvent::conforms_to_protocol_available() -> Bool
+pub fn SACrashDetectionEvent::date(Self) -> @Foundation.NSDate raise @Objc2Runtime.CocoaError
+pub fn SACrashDetectionEvent::date_available() -> Bool
+pub fn SACrashDetectionEvent::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn SACrashDetectionEvent::debug_description_available() -> Bool
+pub fn SACrashDetectionEvent::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn SACrashDetectionEvent::description_available() -> Bool
+pub fn SACrashDetectionEvent::equal(Self, Self) -> Bool
+pub fn SACrashDetectionEvent::from_object(@Objc2Runtime.Object) -> Self
+pub fn SACrashDetectionEvent::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn SACrashDetectionEvent::hash_available() -> Bool
+pub fn SACrashDetectionEvent::hash_combine(Self, Hasher) -> Unit
+pub fn SACrashDetectionEvent::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn SACrashDetectionEvent::initialize_available() -> Bool
+pub fn SACrashDetectionEvent::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn SACrashDetectionEvent::instance_method_signature_for_selector_available() -> Bool
+pub fn SACrashDetectionEvent::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SACrashDetectionEvent::instances_respond_to_selector_available() -> Bool
+pub fn SACrashDetectionEvent::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SACrashDetectionEvent::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] SACrashDetectionEvent::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn SACrashDetectionEvent::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn SACrashDetectionEvent::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn SACrashDetectionEvent::load_available() -> Bool
+pub fn SACrashDetectionEvent::location(Self) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError
+pub fn SACrashDetectionEvent::location_available() -> Bool
+pub fn SACrashDetectionEvent::not_equal(Self, Self) -> Bool
+pub fn SACrashDetectionEvent::output(Self, &Logger) -> Unit
+pub fn SACrashDetectionEvent::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SACrashDetectionEvent::resolve_class_method_available() -> Bool
+pub fn SACrashDetectionEvent::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SACrashDetectionEvent::resolve_instance_method_available() -> Bool
+pub fn SACrashDetectionEvent::response(Self) -> SACrashDetectionEventResponse raise @Objc2Runtime.CocoaError
+pub fn SACrashDetectionEvent::response_available() -> Bool
+pub fn[S : @Foundation.ToNSString] SACrashDetectionEvent::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SACrashDetectionEvent::set_keys_available() -> Bool
+pub fn SACrashDetectionEvent::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SACrashDetectionEvent::set_version_available() -> Bool
+pub fn SACrashDetectionEvent::static_class() -> @Objc2Runtime.Class?
+pub fn SACrashDetectionEvent::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SACrashDetectionEvent::superclass_available() -> Bool
+pub fn SACrashDetectionEvent::supports_secure_coding() -> Bool raise @Objc2Runtime.CocoaError
+pub fn SACrashDetectionEvent::supports_secure_coding_available() -> Bool
+pub fn SACrashDetectionEvent::tap(Self, (Self) -> Unit) -> Self
+pub fn SACrashDetectionEvent::to_string(Self) -> String
+pub fn SACrashDetectionEvent::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn SACrashDetectionEvent::use_stored_accessor_available() -> Bool
+pub fn SACrashDetectionEvent::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn SACrashDetectionEvent::version_available() -> Bool
+pub impl Eq for SACrashDetectionEvent
+pub impl Hash for SACrashDetectionEvent
+pub impl Show for SACrashDetectionEvent
+pub impl @Foundation.IsNSObject for SACrashDetectionEvent
+pub impl @Objc2Runtime.ObjCObject for SACrashDetectionEvent
+pub impl IsSACrashDetectionEvent for SACrashDetectionEvent
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct SACrashDetectionEventResponse(Int64)
+pub fn SACrashDetectionEventResponse::attempted() -> Self
+pub fn SACrashDetectionEventResponse::compare(Self, Self) -> Int32
+pub fn SACrashDetectionEventResponse::disabled() -> Self
+pub fn SACrashDetectionEventResponse::equal(Self, Self) -> Bool
+pub fn SACrashDetectionEventResponse::from_raw(Int64) -> Self
+pub fn SACrashDetectionEventResponse::hash(Self) -> Int32
+pub fn SACrashDetectionEventResponse::hash_combine(Self, Hasher) -> Unit
+pub fn SACrashDetectionEventResponse::not_equal(Self, Self) -> Bool
+pub fn SACrashDetectionEventResponse::op_ge(Self, Self) -> Bool
+pub fn SACrashDetectionEventResponse::op_gt(Self, Self) -> Bool
+pub fn SACrashDetectionEventResponse::op_le(Self, Self) -> Bool
+pub fn SACrashDetectionEventResponse::op_lt(Self, Self) -> Bool
+pub fn SACrashDetectionEventResponse::output(Self, &Logger) -> Unit
+pub fn SACrashDetectionEventResponse::to_raw(Self) -> Int64
+pub fn SACrashDetectionEventResponse::to_repr(Self) -> @debug.Repr
+pub fn SACrashDetectionEventResponse::to_string(Self) -> String
+pub impl Show for SACrashDetectionEventResponse
+pub impl @Objc2Runtime.CEnum for SACrashDetectionEventResponse
+
+pub struct SACrashDetectionManager(@Objc2Runtime.Object)
+pub fn SACrashDetectionManager::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn SACrashDetectionManager::access_instance_variables_directly_available() -> Bool
+pub fn SACrashDetectionManager::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SACrashDetectionManager::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn SACrashDetectionManager::alloc_available() -> Bool
+pub fn SACrashDetectionManager::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SACrashDetectionManager::as_object(Self) -> @Objc2Runtime.Object
+pub fn SACrashDetectionManager::as_sacrashdetectionmanager(Self) -> Self
+pub fn SACrashDetectionManager::authorization_status(Self) -> SAAuthorizationStatus raise @Objc2Runtime.CocoaError
+pub fn SACrashDetectionManager::authorization_status_available() -> Bool
+pub fn[S : @Foundation.ToNSString] SACrashDetectionManager::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SACrashDetectionManager::automatically_notifies_observers_for_key_available() -> Bool
+pub fn SACrashDetectionManager::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SACrashDetectionManager::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn SACrashDetectionManager::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SACrashDetectionManager::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] SACrashDetectionManager::cast(S) -> Self?
+pub fn SACrashDetectionManager::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SACrashDetectionManager::class_available() -> Bool
+pub fn SACrashDetectionManager::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn SACrashDetectionManager::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn SACrashDetectionManager::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SACrashDetectionManager::class_for_keyed_unarchiver_available() -> Bool
+pub fn SACrashDetectionManager::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SACrashDetectionManager::conforms_to_protocol_available() -> Bool
+pub fn SACrashDetectionManager::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn SACrashDetectionManager::debug_description_available() -> Bool
+pub fn SACrashDetectionManager::delegate(Self) -> SACrashDetectionDelegate? raise @Objc2Runtime.CocoaError
+pub fn SACrashDetectionManager::delegate_available() -> Bool
+pub fn SACrashDetectionManager::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn SACrashDetectionManager::description_available() -> Bool
+pub fn SACrashDetectionManager::equal(Self, Self) -> Bool
+pub fn SACrashDetectionManager::from_object(@Objc2Runtime.Object) -> Self
+pub fn SACrashDetectionManager::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn SACrashDetectionManager::hash_available() -> Bool
+pub fn SACrashDetectionManager::hash_combine(Self, Hasher) -> Unit
+pub fn SACrashDetectionManager::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn SACrashDetectionManager::init_available() -> Bool
+pub fn SACrashDetectionManager::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn SACrashDetectionManager::initialize_available() -> Bool
+pub fn SACrashDetectionManager::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn SACrashDetectionManager::instance_method_signature_for_selector_available() -> Bool
+pub fn SACrashDetectionManager::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SACrashDetectionManager::instances_respond_to_selector_available() -> Bool
+pub fn SACrashDetectionManager::is_available() -> Bool raise @Objc2Runtime.CocoaError
+pub fn SACrashDetectionManager::is_available_available() -> Bool
+pub fn SACrashDetectionManager::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SACrashDetectionManager::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] SACrashDetectionManager::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn SACrashDetectionManager::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn SACrashDetectionManager::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn SACrashDetectionManager::load_available() -> Bool
+pub fn SACrashDetectionManager::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn SACrashDetectionManager::new_available() -> Bool
+pub fn SACrashDetectionManager::not_equal(Self, Self) -> Bool
+pub fn SACrashDetectionManager::output(Self, &Logger) -> Unit
+pub fn SACrashDetectionManager::request_authorization(Self, (SAAuthorizationStatus, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn SACrashDetectionManager::request_authorization_async(Self) -> Int64 raise @Objc2Runtime.CocoaError
+pub fn SACrashDetectionManager::request_authorization_async_available() -> Bool
+pub fn SACrashDetectionManager::request_authorization_raw(Self, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SACrashDetectionManager::request_authorization_raw_available() -> Bool
+pub fn SACrashDetectionManager::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SACrashDetectionManager::resolve_class_method_available() -> Bool
+pub fn SACrashDetectionManager::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SACrashDetectionManager::resolve_instance_method_available() -> Bool
+pub fn SACrashDetectionManager::set_delegate(Self, SACrashDetectionDelegate?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SACrashDetectionManager::set_delegate_available() -> Bool
+pub fn[S : @Foundation.ToNSString] SACrashDetectionManager::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SACrashDetectionManager::set_keys_available() -> Bool
+pub fn SACrashDetectionManager::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SACrashDetectionManager::set_version_available() -> Bool
+pub fn SACrashDetectionManager::static_class() -> @Objc2Runtime.Class?
+pub fn SACrashDetectionManager::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SACrashDetectionManager::superclass_available() -> Bool
+pub fn SACrashDetectionManager::tap(Self, (Self) -> Unit) -> Self
+pub fn SACrashDetectionManager::to_string(Self) -> String
+pub fn SACrashDetectionManager::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn SACrashDetectionManager::use_stored_accessor_available() -> Bool
+pub fn SACrashDetectionManager::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn SACrashDetectionManager::version_available() -> Bool
+pub impl Eq for SACrashDetectionManager
+pub impl Hash for SACrashDetectionManager
+pub impl Show for SACrashDetectionManager
+pub impl @Foundation.IsNSObject for SACrashDetectionManager
+pub impl @Objc2Runtime.ObjCObject for SACrashDetectionManager
+pub impl IsSACrashDetectionManager for SACrashDetectionManager
+
+pub struct SAEmergencyResponseDelegate(@Objc2Runtime.Object)
+pub fn SAEmergencyResponseDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SAEmergencyResponseDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn SAEmergencyResponseDelegate::as_saemergencyresponsedelegate(Self) -> Self
+pub fn[S : @Objc2Runtime.ObjCObject] SAEmergencyResponseDelegate::cast(S) -> Self?
+pub fn SAEmergencyResponseDelegate::emergency_response_manager(Self, SAEmergencyResponseManager, did_update_voice_call_status~ : SAEmergencyResponseManagerVoiceCallStatus) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SAEmergencyResponseDelegate::emergency_response_manager_available() -> Bool
+pub fn SAEmergencyResponseDelegate::equal(Self, Self) -> Bool
+pub fn SAEmergencyResponseDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn SAEmergencyResponseDelegate::hash(Self) -> Int32
+pub fn SAEmergencyResponseDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn SAEmergencyResponseDelegate::not_equal(Self, Self) -> Bool
+pub fn SAEmergencyResponseDelegate::on_did_update_voice_call_status(@Objc2Runtime.ClassDecl, (Self, SAEmergencyResponseManager, SAEmergencyResponseManagerVoiceCallStatus) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn SAEmergencyResponseDelegate::output(Self, &Logger) -> Unit
+pub fn SAEmergencyResponseDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn SAEmergencyResponseDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn SAEmergencyResponseDelegate::to_string(Self) -> String
+pub impl Eq for SAEmergencyResponseDelegate
+pub impl Hash for SAEmergencyResponseDelegate
+pub impl Show for SAEmergencyResponseDelegate
+pub impl @Objc2Runtime.ObjCObject for SAEmergencyResponseDelegate
+pub impl IsSAEmergencyResponseDelegate for SAEmergencyResponseDelegate
+
+pub struct SAEmergencyResponseManager(@Objc2Runtime.Object)
+pub fn SAEmergencyResponseManager::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn SAEmergencyResponseManager::access_instance_variables_directly_available() -> Bool
+pub fn SAEmergencyResponseManager::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SAEmergencyResponseManager::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn SAEmergencyResponseManager::alloc_available() -> Bool
+pub fn SAEmergencyResponseManager::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SAEmergencyResponseManager::as_object(Self) -> @Objc2Runtime.Object
+pub fn SAEmergencyResponseManager::as_saemergencyresponsemanager(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SAEmergencyResponseManager::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SAEmergencyResponseManager::automatically_notifies_observers_for_key_available() -> Bool
+pub fn SAEmergencyResponseManager::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SAEmergencyResponseManager::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn SAEmergencyResponseManager::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SAEmergencyResponseManager::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] SAEmergencyResponseManager::cast(S) -> Self?
+pub fn SAEmergencyResponseManager::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SAEmergencyResponseManager::class_available() -> Bool
+pub fn SAEmergencyResponseManager::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn SAEmergencyResponseManager::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn SAEmergencyResponseManager::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SAEmergencyResponseManager::class_for_keyed_unarchiver_available() -> Bool
+pub fn SAEmergencyResponseManager::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SAEmergencyResponseManager::conforms_to_protocol_available() -> Bool
+pub fn SAEmergencyResponseManager::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn SAEmergencyResponseManager::debug_description_available() -> Bool
+pub fn SAEmergencyResponseManager::delegate(Self) -> SAEmergencyResponseDelegate? raise @Objc2Runtime.CocoaError
+pub fn SAEmergencyResponseManager::delegate_available() -> Bool
+pub fn SAEmergencyResponseManager::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn SAEmergencyResponseManager::description_available() -> Bool
+pub fn[S : @Foundation.ToNSString] SAEmergencyResponseManager::dial_voice_call_to_phone_number(Self, S, (Bool, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn[S : @Foundation.ToNSString] SAEmergencyResponseManager::dial_voice_call_to_phone_number_async(Self, S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SAEmergencyResponseManager::dial_voice_call_to_phone_number_async_available() -> Bool
+pub fn[S : @Foundation.ToNSString] SAEmergencyResponseManager::dial_voice_call_to_phone_number_raw(Self, S, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SAEmergencyResponseManager::dial_voice_call_to_phone_number_raw_available() -> Bool
+pub fn SAEmergencyResponseManager::equal(Self, Self) -> Bool
+pub fn SAEmergencyResponseManager::from_object(@Objc2Runtime.Object) -> Self
+pub fn SAEmergencyResponseManager::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn SAEmergencyResponseManager::hash_available() -> Bool
+pub fn SAEmergencyResponseManager::hash_combine(Self, Hasher) -> Unit
+pub fn SAEmergencyResponseManager::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn SAEmergencyResponseManager::init_available() -> Bool
+pub fn SAEmergencyResponseManager::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn SAEmergencyResponseManager::initialize_available() -> Bool
+pub fn SAEmergencyResponseManager::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn SAEmergencyResponseManager::instance_method_signature_for_selector_available() -> Bool
+pub fn SAEmergencyResponseManager::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SAEmergencyResponseManager::instances_respond_to_selector_available() -> Bool
+pub fn SAEmergencyResponseManager::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SAEmergencyResponseManager::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] SAEmergencyResponseManager::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn SAEmergencyResponseManager::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn SAEmergencyResponseManager::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn SAEmergencyResponseManager::load_available() -> Bool
+pub fn SAEmergencyResponseManager::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn SAEmergencyResponseManager::new_available() -> Bool
+pub fn SAEmergencyResponseManager::not_equal(Self, Self) -> Bool
+pub fn SAEmergencyResponseManager::output(Self, &Logger) -> Unit
+pub fn SAEmergencyResponseManager::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SAEmergencyResponseManager::resolve_class_method_available() -> Bool
+pub fn SAEmergencyResponseManager::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SAEmergencyResponseManager::resolve_instance_method_available() -> Bool
+pub fn SAEmergencyResponseManager::set_delegate(Self, SAEmergencyResponseDelegate?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SAEmergencyResponseManager::set_delegate_available() -> Bool
+pub fn[S : @Foundation.ToNSString] SAEmergencyResponseManager::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SAEmergencyResponseManager::set_keys_available() -> Bool
+pub fn SAEmergencyResponseManager::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SAEmergencyResponseManager::set_version_available() -> Bool
+pub fn SAEmergencyResponseManager::static_class() -> @Objc2Runtime.Class?
+pub fn SAEmergencyResponseManager::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SAEmergencyResponseManager::superclass_available() -> Bool
+pub fn SAEmergencyResponseManager::tap(Self, (Self) -> Unit) -> Self
+pub fn SAEmergencyResponseManager::to_string(Self) -> String
+pub fn SAEmergencyResponseManager::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn SAEmergencyResponseManager::use_stored_accessor_available() -> Bool
+pub fn SAEmergencyResponseManager::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn SAEmergencyResponseManager::version_available() -> Bool
+pub impl Eq for SAEmergencyResponseManager
+pub impl Hash for SAEmergencyResponseManager
+pub impl Show for SAEmergencyResponseManager
+pub impl @Foundation.IsNSObject for SAEmergencyResponseManager
+pub impl @Objc2Runtime.ObjCObject for SAEmergencyResponseManager
+pub impl IsSAEmergencyResponseManager for SAEmergencyResponseManager
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct SAEmergencyResponseManagerVoiceCallStatus(Int64)
+pub fn SAEmergencyResponseManagerVoiceCallStatus::active() -> Self
+pub fn SAEmergencyResponseManagerVoiceCallStatus::compare(Self, Self) -> Int32
+pub fn SAEmergencyResponseManagerVoiceCallStatus::dialing() -> Self
+pub fn SAEmergencyResponseManagerVoiceCallStatus::disconnected() -> Self
+pub fn SAEmergencyResponseManagerVoiceCallStatus::equal(Self, Self) -> Bool
+pub fn SAEmergencyResponseManagerVoiceCallStatus::failed() -> Self
+pub fn SAEmergencyResponseManagerVoiceCallStatus::from_raw(Int64) -> Self
+pub fn SAEmergencyResponseManagerVoiceCallStatus::hash(Self) -> Int32
+pub fn SAEmergencyResponseManagerVoiceCallStatus::hash_combine(Self, Hasher) -> Unit
+pub fn SAEmergencyResponseManagerVoiceCallStatus::not_equal(Self, Self) -> Bool
+pub fn SAEmergencyResponseManagerVoiceCallStatus::op_ge(Self, Self) -> Bool
+pub fn SAEmergencyResponseManagerVoiceCallStatus::op_gt(Self, Self) -> Bool
+pub fn SAEmergencyResponseManagerVoiceCallStatus::op_le(Self, Self) -> Bool
+pub fn SAEmergencyResponseManagerVoiceCallStatus::op_lt(Self, Self) -> Bool
+pub fn SAEmergencyResponseManagerVoiceCallStatus::output(Self, &Logger) -> Unit
+pub fn SAEmergencyResponseManagerVoiceCallStatus::to_raw(Self) -> Int64
+pub fn SAEmergencyResponseManagerVoiceCallStatus::to_repr(Self) -> @debug.Repr
+pub fn SAEmergencyResponseManagerVoiceCallStatus::to_string(Self) -> String
+pub impl Show for SAEmergencyResponseManagerVoiceCallStatus
+pub impl @Objc2Runtime.CEnum for SAEmergencyResponseManagerVoiceCallStatus
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct SAErrorCode(Int64)
+pub fn SAErrorCode::compare(Self, Self) -> Int32
+pub fn SAErrorCode::equal(Self, Self) -> Bool
+pub fn SAErrorCode::from_raw(Int64) -> Self
+pub fn SAErrorCode::hash(Self) -> Int32
+pub fn SAErrorCode::hash_combine(Self, Hasher) -> Unit
+pub fn SAErrorCode::invalid_argument() -> Self
+pub fn SAErrorCode::not_allowed() -> Self
+pub fn SAErrorCode::not_authorized() -> Self
+pub fn SAErrorCode::not_equal(Self, Self) -> Bool
+pub fn SAErrorCode::op_ge(Self, Self) -> Bool
+pub fn SAErrorCode::op_gt(Self, Self) -> Bool
+pub fn SAErrorCode::op_le(Self, Self) -> Bool
+pub fn SAErrorCode::op_lt(Self, Self) -> Bool
+pub fn SAErrorCode::operation_failed() -> Self
+pub fn SAErrorCode::output(Self, &Logger) -> Unit
+pub fn SAErrorCode::to_raw(Self) -> Int64
+pub fn SAErrorCode::to_repr(Self) -> @debug.Repr
+pub fn SAErrorCode::to_string(Self) -> String
+pub impl Show for SAErrorCode
+pub impl @Objc2Runtime.CEnum for SAErrorCode
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsSACrashDetectionDelegate {
+  fn as_sacrashdetectiondelegate(Self) -> SACrashDetectionDelegate
+}
+
+pub(open) trait IsSACrashDetectionEvent {
+  fn as_sacrashdetectionevent(Self) -> SACrashDetectionEvent
+}
+
+pub(open) trait IsSACrashDetectionManager {
+  fn as_sacrashdetectionmanager(Self) -> SACrashDetectionManager
+}
+
+pub(open) trait IsSAEmergencyResponseDelegate {
+  fn as_saemergencyresponsedelegate(Self) -> SAEmergencyResponseDelegate
+}
+
+pub(open) trait IsSAEmergencyResponseManager {
+  fn as_saemergencyresponsemanager(Self) -> SAEmergencyResponseManager
+}

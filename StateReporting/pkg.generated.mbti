@@ -1,0 +1,107 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/StateReporting"
+
+import {
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Objc2Runtime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct SRStateReporter(@Objc2Runtime.Object)
+pub fn SRStateReporter::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn SRStateReporter::access_instance_variables_directly_available() -> Bool
+pub fn SRStateReporter::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SRStateReporter::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn SRStateReporter::alloc_available() -> Bool
+pub fn SRStateReporter::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SRStateReporter::as_object(Self) -> @Objc2Runtime.Object
+pub fn SRStateReporter::as_srstatereporter(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SRStateReporter::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SRStateReporter::automatically_notifies_observers_for_key_available() -> Bool
+pub fn SRStateReporter::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SRStateReporter::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn SRStateReporter::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SRStateReporter::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] SRStateReporter::cast(S) -> Self?
+pub fn SRStateReporter::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SRStateReporter::class_available() -> Bool
+pub fn SRStateReporter::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn SRStateReporter::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn SRStateReporter::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SRStateReporter::class_for_keyed_unarchiver_available() -> Bool
+pub fn SRStateReporter::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SRStateReporter::conforms_to_protocol_available() -> Bool
+pub fn SRStateReporter::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn SRStateReporter::debug_description_available() -> Bool
+pub fn SRStateReporter::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn SRStateReporter::description_available() -> Bool
+pub fn SRStateReporter::domain(Self) -> String raise @Objc2Runtime.CocoaError
+pub fn SRStateReporter::domain_available() -> Bool
+pub fn SRStateReporter::equal(Self, Self) -> Bool
+pub fn SRStateReporter::from_object(@Objc2Runtime.Object) -> Self
+pub fn SRStateReporter::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn SRStateReporter::hash_available() -> Bool
+pub fn SRStateReporter::hash_combine(Self, Hasher) -> Unit
+pub fn SRStateReporter::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn SRStateReporter::initialize_available() -> Bool
+pub fn SRStateReporter::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn SRStateReporter::instance_method_signature_for_selector_available() -> Bool
+pub fn SRStateReporter::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SRStateReporter::instances_respond_to_selector_available() -> Bool
+pub fn SRStateReporter::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SRStateReporter::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] SRStateReporter::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn SRStateReporter::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn SRStateReporter::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn SRStateReporter::load_available() -> Bool
+pub fn SRStateReporter::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn SRStateReporter::new_available() -> Bool
+pub fn SRStateReporter::not_equal(Self, Self) -> Bool
+pub fn SRStateReporter::output(Self, &Logger) -> Unit
+pub fn SRStateReporter::report_transition_to_state_label(Self, state_label? : @Foundation.NSString, stable_metadata? : @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSObject], volatile_metadata? : @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSObject]) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SRStateReporter::report_transition_to_state_label_available() -> Bool
+pub fn SRStateReporter::report_volatile_metadata_update(Self, updated_metadata? : @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSObject]) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SRStateReporter::report_volatile_metadata_update_available() -> Bool
+pub fn[S : @Foundation.ToNSString] SRStateReporter::reporter_for_domain(S) -> Self raise @Objc2Runtime.CocoaError
+pub fn SRStateReporter::reporter_for_domain_available() -> Bool
+pub fn SRStateReporter::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SRStateReporter::resolve_class_method_available() -> Bool
+pub fn SRStateReporter::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SRStateReporter::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] SRStateReporter::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SRStateReporter::set_keys_available() -> Bool
+pub fn SRStateReporter::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SRStateReporter::set_version_available() -> Bool
+pub fn SRStateReporter::static_class() -> @Objc2Runtime.Class?
+pub fn SRStateReporter::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SRStateReporter::superclass_available() -> Bool
+pub fn SRStateReporter::tap(Self, (Self) -> Unit) -> Self
+pub fn SRStateReporter::to_string(Self) -> String
+pub fn SRStateReporter::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn SRStateReporter::use_stored_accessor_available() -> Bool
+pub fn SRStateReporter::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn SRStateReporter::version_available() -> Bool
+pub impl Eq for SRStateReporter
+pub impl Hash for SRStateReporter
+pub impl Show for SRStateReporter
+pub impl @Foundation.IsNSObject for SRStateReporter
+pub impl @Objc2Runtime.ObjCObject for SRStateReporter
+pub impl IsSRStateReporter for SRStateReporter
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsSRStateReporter {
+  fn as_srstatereporter(Self) -> SRStateReporter
+}

@@ -1,0 +1,2465 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/Objc2Runtime"
+
+import {
+  "moonbitlang/core/async/external_loop_integration",
+  "moonbitlang/core/debug",
+  "moonbitlang/core/ref",
+}
+
+// Values
+pub fn adopt_abaddressbook(ABAddressBook) -> ABAddressBook?
+
+pub fn adopt_abrecord(ABRecord) -> ABRecord?
+
+pub fn adopt_acl(Acl) -> Acl?
+
+pub fn adopt_aclentry(AclEntry) -> AclEntry?
+
+pub fn adopt_aclflagset(AclFlagset) -> AclFlagset?
+
+pub fn adopt_aclpermset(AclPermset) -> AclPermset?
+
+pub fn adopt_audioserverplugindriver(AudioServerPlugInDriver) -> AudioServerPlugInDriver?
+
+pub fn adopt_block(NullableObject) -> Block?
+
+pub fn adopt_cfpropertylist(CFPropertyList) -> CFPropertyList?
+
+pub fn adopt_cftype(CFType) -> CFType?
+
+pub fn adopt_class(Class) -> Class?
+
+pub fn adopt_componentinstance(ComponentInstance) -> ComponentInstance?
+
+pub fn adopt_cssmaclentryinfoptr(CSSMACLENTRYINFOPTR) -> CSSMACLENTRYINFOPTR?
+
+pub fn adopt_cssmaclownerprototypeptr(CSSMACLOWNERPROTOTYPEPTR) -> CSSMACLOWNERPROTOTYPEPTR?
+
+pub fn adopt_cssmcertgroupptr(CSSMCERTGROUPPTR) -> CSSMCERTGROUPPTR?
+
+pub fn adopt_cssmcontextattributeptr(CSSMCONTEXTATTRIBUTEPTR) -> CSSMCONTEXTATTRIBUTEPTR?
+
+pub fn adopt_cssmcontextptr(CSSMCONTEXTPTR) -> CSSMCONTEXTPTR?
+
+pub fn adopt_cssmdataptr(CSSMDATAPTR) -> CSSMDATAPTR?
+
+pub fn adopt_cssmdbuniquerecordptr(CSSMDBUNIQUERECORDPTR) -> CSSMDBUNIQUERECORDPTR?
+
+pub fn adopt_cssmfieldptr(CSSMFIELDPTR) -> CSSMFIELDPTR?
+
+pub fn adopt_cssmkeyptr(CSSMKEYPTR) -> CSSMKEYPTR?
+
+pub fn adopt_cssmnamelistptr(CSSMNAMELISTPTR) -> CSSMNAMELISTPTR?
+
+pub fn adopt_cssmoidptr(CSSMOIDPTR) -> CSSMOIDPTR?
+
+pub fn adopt_cssmtpconfirmresponseptr(CSSMTPCONFIRMRESPONSEPTR) -> CSSMTPCONFIRMRESPONSEPTR?
+
+pub fn adopt_cssmtpresultsetptr(CSSMTPRESULTSETPTR) -> CSSMTPRESULTSETPTR?
+
+pub fn adopt_cssmtpverifycontextresultptr(CSSMTPVERIFYCONTEXTRESULTPTR) -> CSSMTPVERIFYCONTEXTRESULTPTR?
+
+pub fn adopt_cssmtuplegroupptr(CSSMTUPLEGROUPPTR) -> CSSMTUPLEGROUPPTR?
+
+pub fn adopt_dispatchsourcetype(DispatchSourceType) -> DispatchSourceType?
+
+pub fn adopt_dnsrecord(DNSRecord) -> DNSRecord?
+
+pub fn adopt_dnsservice(DNSService) -> DNSService?
+
+pub fn adopt_dnsserviceattribute(DNSServiceAttribute) -> DNSServiceAttribute?
+
+pub fn adopt_dyldkernelimageinfoarray(DyldKernelImageInfoArray) -> DyldKernelImageInfoArray?
+
+pub fn adopt_exception(NullableObject) -> Exception?
+
+pub fn adopt_filesec(Filesec) -> Filesec?
+
+pub fn adopt_hashinfobucketarray(HashInfoBucketArray) -> HashInfoBucketArray?
+
+pub fn adopt_interfaceref(InterfaceRef) -> InterfaceRef?
+
+pub fn adopt_ipcinfonamearray(IpcInfoNameArray) -> IpcInfoNameArray?
+
+pub fn adopt_ipcinfotreenamearray(IpcInfoTreeNameArray) -> IpcInfoTreeNameArray?
+
+pub fn adopt_launchdata(LaunchData) -> LaunchData?
+
+pub fn adopt_lockgroupinfoarray(LockgroupInfoArray) -> LockgroupInfoArray?
+
+pub fn adopt_machmemoryinfoarray(MachMemoryInfoArray) -> MachMemoryInfoArray?
+
+pub fn adopt_machzoneinfoarray(MachZoneInfoArray) -> MachZoneInfoArray?
+
+pub fn adopt_machzonenamearray(MachZoneNameArray) -> MachZoneNameArray?
+
+pub fn adopt_mididriver(MIDIDriver) -> MIDIDriver?
+
+pub fn adopt_nsappleeventmanagersuspension(NSAppleEventManagerSuspension) -> NSAppleEventManagerSuspension?
+
+pub fn adopt_nserror(NullableObject) -> NSError?
+
+pub fn adopt_object(NullableObject) -> Object?
+
+pub fn adopt_osworkgroupmptattr(OsWorkgroupMptAttr) -> OsWorkgroupMptAttr?
+
+pub fn adopt_speechchannel(SpeechChannel) -> SpeechChannel?
+
+pub fn adopt_string(NullableString) -> String?
+
+pub fn adopt_taskzoneinfoarray(TaskZoneInfoArray) -> TaskZoneInfoArray?
+
+pub fn adopt_txtrecord(TXTRecord) -> TXTRecord?
+
+pub fn adopt_vminfoobjectarray(VmInfoObjectArray) -> VmInfoObjectArray?
+
+pub fn adopt_vmnetnetworkconfigurationref(VmnetNetworkConfigurationRef) -> VmnetNetworkConfigurationRef?
+
+pub fn adopt_vmnetnetworkref(VmnetNetworkRef) -> VmnetNetworkRef?
+
+pub fn adopt_vouchermachmsgstate(VoucherMachMsgState) -> VoucherMachMsgState?
+
+pub fn adopt_xpctype(XpcType) -> XpcType?
+
+pub async fn[X] all_async(ArrayView[async () -> X], max_concurrent? : Int32) -> Array[X]
+
+pub async fn[X] any_async(ArrayView[async () -> X], max_concurrent? : Int32, allow_failure? : Bool) -> X
+
+pub fn[R] autoreleasepool(() -> R raise?) -> R raise?
+
+pub fn block_as_object(Block) -> Object
+
+pub fn block_bool((Bool) -> Unit) -> Block?
+
+pub fn block_bool_id((Bool, Object?) -> Unit) -> Block?
+
+pub fn block_call_bool(Block, Bool) -> Unit
+
+pub fn block_call_bool_id(Block, Bool, Object?) -> Unit
+
+pub fn block_call_comparator(Block, Object?, Object?) -> Int64
+
+pub fn block_call_f64(Block, Double) -> Unit
+
+pub fn block_call_f64_ret_f64(Block, Double) -> Double
+
+pub fn block_call_f64_ret_id(Block, Double) -> Object?
+
+pub fn block_call_i32(Block, Int32) -> Unit
+
+pub fn block_call_i64(Block, Int64) -> Unit
+
+pub fn block_call_i64_id(Block, Int64, Object?) -> Unit
+
+pub fn block_call_i64_ret_id(Block, Int64) -> Object?
+
+pub fn block_call_id(Block, Object?) -> Unit
+
+pub fn block_call_id_bool(Block, Object?, Bool) -> Unit
+
+pub fn block_call_id_f64(Block, Object?, Double) -> Unit
+
+pub fn block_call_id_id(Block, Object?, Object?) -> Unit
+
+pub fn block_call_id_id_id(Block, Object?, Object?, Object?) -> Unit
+
+pub fn block_call_id_id_stop(Block, Object?, Object?) -> Bool
+
+pub fn block_call_id_ret_f64(Block, Object?) -> Double
+
+pub fn block_call_id_ret_i64(Block, Object?) -> Int64
+
+pub fn block_call_id_ret_id(Block, Object?) -> Object?
+
+pub fn block_call_predicate(Block, Object?) -> Bool
+
+pub fn block_call_ret_bool(Block) -> Bool
+
+pub fn block_call_ret_f64(Block) -> Double
+
+pub fn block_call_ret_i64(Block) -> Int64
+
+pub fn block_call_ret_id(Block) -> Object?
+
+pub fn block_call_u32(Block, UInt32) -> Unit
+
+pub fn block_call_void(Block) -> Unit
+
+pub fn block_comparator((Object?, Object?) -> Int64) -> Block?
+
+pub fn block_copy(Block) -> Block?
+
+pub fn block_error_out(CocoaError) -> Unit
+
+pub fn block_f64((Double) -> Unit) -> Block?
+
+pub fn block_f64_ret_f64((Double) -> Double) -> Block?
+
+pub fn block_f64_ret_id((Double) -> Object?) -> Block?
+
+pub fn block_i32((Int32) -> Unit) -> Block?
+
+pub fn block_i64((Int64) -> Unit) -> Block?
+
+pub fn block_i64_id((Int64, Object?) -> Unit) -> Block?
+
+pub fn block_i64_ret_id((Int64) -> Object?) -> Block?
+
+pub fn block_id((Object?) -> Unit) -> Block?
+
+pub fn block_id_bool((Object?, Bool) -> Unit) -> Block?
+
+pub fn block_id_f64((Object?, Double) -> Unit) -> Block?
+
+pub fn block_id_id((Object?, Object?) -> Unit) -> Block?
+
+pub fn block_id_id_id((Object?, Object?, Object?) -> Unit) -> Block?
+
+pub fn block_id_id_stop((Object?, Object?) -> Bool) -> Block?
+
+pub fn block_id_idx_stop((Object?, UInt64) -> Bool) -> Block?
+
+pub fn block_id_ret_f64((Object?) -> Double) -> Block?
+
+pub fn block_id_ret_i64((Object?) -> Int64) -> Block?
+
+pub fn block_id_ret_id((Object?) -> Object?) -> Block?
+
+pub fn block_main_bool((Bool) -> Unit) -> Block?
+
+pub fn block_main_bool_id((Bool, Object?) -> Unit) -> Block?
+
+pub fn block_main_i64((Int64) -> Unit) -> Block?
+
+pub fn block_main_i64_id((Int64, Object?) -> Unit) -> Block?
+
+pub fn block_main_id((Object?) -> Unit) -> Block?
+
+pub fn block_main_id_bool((Object?, Bool) -> Unit) -> Block?
+
+pub fn block_main_id_id((Object?, Object?) -> Unit) -> Block?
+
+pub fn block_main_id_id_id((Object?, Object?, Object?) -> Unit) -> Block?
+
+pub fn block_main_void(() -> Unit) -> Block?
+
+pub fn block_predicate((Object?) -> Bool) -> Block?
+
+pub fn block_ret_bool(() -> Bool) -> Block?
+
+pub fn block_ret_f64(() -> Double) -> Block?
+
+pub fn block_ret_i64(() -> Int64) -> Block?
+
+pub fn block_ret_id(() -> Object?) -> Block?
+
+pub fn block_signature(Block) -> Bytes
+
+pub fn block_signature_nargs(Block) -> Int32
+
+pub fn block_u32((UInt32) -> Unit) -> Block?
+
+pub fn block_u64((UInt64) -> Unit) -> Block?
+
+pub fn block_void(() -> Unit) -> Block?
+
+pub fn[C : IsCFType, T : ObjCObject] bridge_from_cf(C) -> T?
+
+pub fn[T : ObjCObject] bridge_to_cf(T) -> CFRetained[CFType]
+
+pub fn[From : ObjCObject, To : ObjCObject] cast(From) -> To?
+
+pub fn[C : IsCFType] cf_description(C) -> String
+
+pub fn[C : IsCFType, C2 : IsCFType] cf_equal(C, C2) -> Bool
+
+pub fn[C : IsCFType] cf_hash(C) -> UInt64
+
+pub fn[C : IsCFType] cf_is_type(C, Bytes) -> Bool
+
+pub fn cf_raw_release(CFType) -> Unit
+
+pub fn[C : IsCFType] cf_retain_count(C) -> Int64
+
+pub fn cfstring_from_string(String) -> CFRetained[CFType]?
+
+pub fn cfstring_symbol(String) -> Object?
+
+pub fn cfstring_to_string(CFType) -> String
+
+pub fn[C : IsCFType] cftype_as_ptr(C) -> Ptr
+
+pub fn cftype_from_ptr(Ptr) -> CFType
+
+pub fn[C : IsCFType] cftype_is_null(C) -> Bool
+
+pub fn check_cferror() -> Unit raise CocoaError
+
+pub fn check_nserror() -> Unit raise CocoaError
+
+pub fn check_status(StatusKind, Int32) -> Unit raise StatusError
+
+pub fn class_add_imp(Class, String, ImpSig) -> Bool
+
+pub fn class_add_method(Class, Sel, Bytes) -> Bool
+
+pub fn class_add_protocol(Class, Protocol) -> Bool
+
+pub fn class_conforms_to_protocol(Class, Protocol) -> Bool
+
+pub fn class_create_instance(Class) -> Object?
+
+pub fn class_get(Bytes) -> Class
+
+pub fn class_get_str(String) -> Class
+
+pub fn class_host((Sel) -> Unit, (Sel) -> Object?, (Sel) -> Bool) -> ClassHost
+
+pub fn class_name(Class) -> Bytes
+
+pub fn class_new(Class, ClassHost) -> Object?
+
+pub fn clear_exception() -> Unit
+
+pub fn cstring(String) -> Bytes
+
+pub fn define_class(Bytes, Class) -> Class?
+
+pub fn define_root_class(Bytes) -> Class?
+
+pub async fn dispatch_bg_bool_id_error_async(Object, Sel, Object) -> Unit raise CocoaError
+
+pub fn dispatch_main(() -> Unit) -> Unit
+
+pub fn dlclose(Ptr) -> Bool
+
+pub fn dlopen(String) -> Ptr?
+
+pub fn dlsym(Ptr, String) -> Ptr?
+
+pub fn[T : CEnum] enum_from_i32(Int32) -> T
+
+pub fn[T : CEnum] enum_from_i64(Int64) -> T
+
+pub fn[T : CEnum] enum_to_i32(T) -> Int32
+
+pub fn[T : CEnum] enum_to_i64(T) -> Int64
+
+pub fn exception_code(Exception) -> Int32
+
+pub fn exception_message(Exception) -> Bytes
+
+pub fn exit_process(Int32) -> Unit
+
+pub fn fast_enumerate(Object) -> Iter[Object]
+
+pub fn[T : ObjCObject] get_associated_object(T, Ptr) -> Object?
+
+pub fn gil_source_count() -> Int64
+
+pub fn image_id() -> UInt64
+
+pub fn install_cfrunloop_driver() -> Unit
+
+pub fn is_main_thread() -> Bool
+
+pub fn keep_alive_bytes(Bytes) -> Unit
+
+pub fn lane_bool(Int32) -> Bool
+
+pub fn lane_f64(Int32) -> Double
+
+pub fn lane_i32(Int32) -> Int32
+
+pub fn lane_i64(Int32) -> Int64
+
+pub fn last_status() -> Int32
+
+pub fn load_framework(String) -> Bool
+
+pub fn msg_send_block(Object, Sel) -> Block?
+
+pub fn msg_send_block_class(Class, Sel) -> Block?
+
+pub fn msg_send_bool(Object, Sel) -> Bool
+
+pub fn msg_send_bool_bool_error(Object, Sel, Bool) -> Bool
+
+pub fn msg_send_bool_bool_id_id_error(Object, Sel, Bool, Object, Object) -> Bool
+
+pub fn msg_send_bool_bytes_class(Class, Sel, Bytes) -> Bool
+
+pub fn msg_send_bool_class(Class, Sel) -> Bool
+
+pub fn msg_send_bool_cls(Object, Sel, Class) -> Bool
+
+pub fn msg_send_bool_cls_class(Class, Sel, Class) -> Bool
+
+pub fn msg_send_bool_d2(Object, Sel, Double, Double) -> Bool
+
+pub fn msg_send_bool_d4(Object, Sel, Double, Double, Double, Double) -> Bool
+
+pub fn msg_send_bool_error(Object, Sel) -> Bool
+
+pub fn msg_send_bool_error_class(Class, Sel) -> Bool
+
+pub fn msg_send_bool_i32_id_class(Class, Sel, Int32, Object) -> Bool
+
+pub fn msg_send_bool_i64(Object, Sel, Int64) -> Bool
+
+pub fn msg_send_bool_i64_error(Object, Sel, Int64) -> Bool
+
+pub fn msg_send_bool_id(Object, Sel, Object) -> Bool
+
+pub fn msg_send_bool_id_bool(Object, Sel, Object, Bool) -> Bool
+
+pub fn msg_send_bool_id_bool_error(Object, Sel, Object, Bool) -> Bool
+
+pub fn msg_send_bool_id_bool_i64_error(Object, Sel, Object, Bool, Int64) -> Bool
+
+pub fn msg_send_bool_id_bool_id_error(Object, Sel, Object, Bool, Object) -> Bool
+
+pub fn msg_send_bool_id_class(Class, Sel, Object) -> Bool
+
+pub fn msg_send_bool_id_error(Object, Sel, Object) -> Bool
+
+pub fn msg_send_bool_id_error_class(Class, Sel, Object) -> Bool
+
+pub fn msg_send_bool_id_i64(Object, Sel, Object, Int64) -> Bool
+
+pub fn msg_send_bool_id_i64_error(Object, Sel, Object, Int64) -> Bool
+
+pub fn msg_send_bool_id_i64_id_error(Object, Sel, Object, Int64, Object) -> Bool
+
+pub fn msg_send_bool_id_id(Object, Sel, Object, Object) -> Bool
+
+pub fn msg_send_bool_id_id_error(Object, Sel, Object, Object) -> Bool
+
+pub fn msg_send_bool_id_id_error_class(Class, Sel, Object, Object) -> Bool
+
+pub fn msg_send_bool_id_id_i64(Object, Sel, Object, Object, Int64) -> Bool
+
+pub fn msg_send_bool_id_id_i64_error(Object, Sel, Object, Object, Int64) -> Bool
+
+pub fn msg_send_bool_id_id_i64_error_class(Class, Sel, Object, Object, Int64) -> Bool
+
+pub fn msg_send_bool_id_id_id(Object, Sel, Object, Object, Object) -> Bool
+
+pub fn msg_send_bool_id_id_id_error(Object, Sel, Object, Object, Object) -> Bool
+
+pub fn msg_send_bool_id_id_id_id(Object, Sel, Object, Object, Object, Object) -> Bool
+
+pub fn msg_send_bool_sel(Object, Sel, Sel) -> Bool
+
+pub fn msg_send_bool_sel_class(Class, Sel, Sel) -> Bool
+
+pub fn msg_send_class(Object, Sel) -> Class
+
+pub fn msg_send_cls_class(Class, Sel) -> Class
+
+pub fn msg_send_cls_id_class(Class, Sel, Object) -> Class
+
+pub fn msg_send_cstr(Object, Sel) -> Bytes
+
+pub fn msg_send_d2_field(Object, Sel, Int32) -> Double
+
+pub fn msg_send_d2_tuple(Object, Sel) -> (Double, Double)
+
+pub fn msg_send_d3_field(Object, Sel, Int32) -> Double
+
+pub fn msg_send_d3_tuple(Object, Sel) -> (Double, Double, Double)
+
+pub fn msg_send_d4_field(Object, Sel, Int32) -> Double
+
+pub fn msg_send_d4_tuple(Object, Sel) -> (Double, Double, Double, Double)
+
+pub fn msg_send_d6_field(Object, Sel, Int32) -> Double
+
+pub fn msg_send_d6_tuple(Object, Sel) -> (Double, Double, Double, Double, Double, Double)
+
+pub fn msg_send_f32(Object, Sel) -> Double
+
+pub fn msg_send_f32_class(Class, Sel) -> Double
+
+pub fn msg_send_f64(Object, Sel) -> Double
+
+pub fn msg_send_f64_class(Class, Sel) -> Double
+
+pub fn msg_send_f64_f64(Object, Sel, Double) -> Double
+
+pub fn msg_send_f64_i64(Object, Sel, Int64) -> Double
+
+pub fn msg_send_f64_id(Object, Sel, Object) -> Double
+
+pub fn msg_send_f64_id_class(Class, Sel, Object) -> Double
+
+pub fn msg_send_f64_id_i64_class(Class, Sel, Object, Int64) -> Double
+
+pub fn msg_send_i32(Object, Sel) -> Int32
+
+pub fn msg_send_i32_class(Class, Sel) -> Int32
+
+pub fn msg_send_i32_d2(Object, Sel, Double, Double) -> Int32
+
+pub fn msg_send_i32_i32(Object, Sel, Int32) -> Int32
+
+pub fn msg_send_i32_i64(Object, Sel, Int64) -> Int32
+
+pub fn msg_send_i32_id(Object, Sel, Object) -> Int32
+
+pub fn msg_send_i64(Object, Sel) -> Int64
+
+pub fn msg_send_i64_class(Class, Sel) -> Int64
+
+pub fn msg_send_i64_d2(Object, Sel, Double, Double) -> Int64
+
+pub fn msg_send_i64_i64(Object, Sel, Int64) -> Int64
+
+pub fn msg_send_i64_id(Object, Sel, Object) -> Int64
+
+pub fn msg_send_i64_id_class(Class, Sel, Object) -> Int64
+
+pub fn msg_send_i64_id_id(Object, Sel, Object, Object) -> Int64
+
+pub fn msg_send_id(Class, Sel, RetainFamily) -> Object?
+
+pub fn msg_send_id_bool(Object, Sel, Bool, RetainFamily) -> Object?
+
+pub fn msg_send_id_bool_class(Class, Sel, Bool, RetainFamily) -> Object?
+
+pub fn msg_send_id_cls(Object, Sel, Class, RetainFamily) -> Object?
+
+pub fn msg_send_id_cls_cls_id_error_class(Class, Sel, Class, Class, Object, RetainFamily) -> Object?
+
+pub fn msg_send_id_cls_id_error(Object, Sel, Class, Object, RetainFamily) -> Object?
+
+pub fn msg_send_id_cls_id_error_class(Class, Sel, Class, Object, RetainFamily) -> Object?
+
+pub fn msg_send_id_cstr(Class, Sel, Bytes, RetainFamily) -> Object?
+
+pub fn msg_send_id_cstr_i64_class(Class, Sel, Bytes, Int64, RetainFamily) -> Object?
+
+pub fn msg_send_id_d2(Object, Sel, Double, Double, RetainFamily) -> Object?
+
+pub fn msg_send_id_d2_class(Class, Sel, Double, Double, RetainFamily) -> Object?
+
+pub fn msg_send_id_d2_id_class(Class, Sel, Double, Double, Object, RetainFamily) -> Object?
+
+pub fn msg_send_id_d4(Object, Sel, Double, Double, Double, Double, RetainFamily) -> Object?
+
+pub fn msg_send_id_d4_class(Class, Sel, Double, Double, Double, Double, RetainFamily) -> Object?
+
+pub fn msg_send_id_d4_f64(Object, Sel, Double, Double, Double, Double, Double, RetainFamily) -> Object?
+
+pub fn msg_send_id_d4_id(Object, Sel, Double, Double, Double, Double, Object, RetainFamily) -> Object?
+
+pub fn msg_send_id_d4_id_class(Class, Sel, Double, Double, Double, Double, Object, RetainFamily) -> Object?
+
+pub fn msg_send_id_error(Object, Sel, RetainFamily) -> Object? raise CocoaError
+
+pub fn msg_send_id_f32(Object, Sel, Double, RetainFamily) -> Object?
+
+pub fn msg_send_id_f32_class(Class, Sel, Double, RetainFamily) -> Object?
+
+pub fn msg_send_id_f64(Object, Sel, Double, RetainFamily) -> Object?
+
+pub fn msg_send_id_f64_class(Class, Sel, Double, RetainFamily) -> Object?
+
+pub fn msg_send_id_f64_f64(Object, Sel, Double, Double, RetainFamily) -> Object?
+
+pub fn msg_send_id_f64_f64_class(Class, Sel, Double, Double, RetainFamily) -> Object?
+
+pub fn msg_send_id_f64_f64_f64_class(Class, Sel, Double, Double, Double, RetainFamily) -> Object?
+
+pub fn msg_send_id_f64_f64_f64_f64_class(Class, Sel, Double, Double, Double, Double, RetainFamily) -> Object?
+
+pub fn msg_send_id_f64_i64_class(Class, Sel, Double, Int64, RetainFamily) -> Object?
+
+pub fn msg_send_id_i32(Object, Sel, Int32, RetainFamily) -> Object?
+
+pub fn msg_send_id_i32_class(Class, Sel, Int32, RetainFamily) -> Object?
+
+pub fn msg_send_id_i32_i32(Object, Sel, Int32, Int32, RetainFamily) -> Object?
+
+pub fn msg_send_id_i32_id_class(Class, Sel, Int32, Object, RetainFamily) -> Object?
+
+pub fn msg_send_id_i64_class(Class, Sel, Int64, RetainFamily) -> Object?
+
+pub fn msg_send_id_i64_error(Object, Sel, Int64, RetainFamily) -> Object?
+
+pub fn msg_send_id_i64_error_class(Class, Sel, Int64, RetainFamily) -> Object?
+
+pub fn msg_send_id_i64_f64_class(Class, Sel, Int64, Double, RetainFamily) -> Object?
+
+pub fn msg_send_id_i64_f64_error(Object, Sel, Int64, Double, RetainFamily) -> Object?
+
+pub fn msg_send_id_i64_i64(Object, Sel, Int64, Int64, RetainFamily) -> Object?
+
+pub fn msg_send_id_i64_i64_class(Class, Sel, Int64, Int64, RetainFamily) -> Object?
+
+pub fn msg_send_id_i64_i64_i64(Object, Sel, Int64, Int64, Int64, RetainFamily) -> Object?
+
+pub fn msg_send_id_i64_i64_i64_i64_class(Class, Sel, Int64, Int64, Int64, Int64, RetainFamily) -> Object?
+
+pub fn msg_send_id_i64_i64_id_bool_error(Object, Sel, Int64, Int64, Object, Bool, RetainFamily) -> Object?
+
+pub fn msg_send_id_i64_i64_id_class(Class, Sel, Int64, Int64, Object, RetainFamily) -> Object?
+
+pub fn msg_send_id_i64_id(Object, Sel, Int64, Object, RetainFamily) -> Object?
+
+pub fn msg_send_id_i64_id_class(Class, Sel, Int64, Object, RetainFamily) -> Object?
+
+pub fn msg_send_id_i64_id_id(Object, Sel, Int64, Object, Object, RetainFamily) -> Object?
+
+pub fn msg_send_id_i64_id_id_class(Class, Sel, Int64, Object, Object, RetainFamily) -> Object?
+
+pub fn msg_send_id_i64_id_id_error(Object, Sel, Int64, Object, Object, RetainFamily) -> Object?
+
+pub fn msg_send_id_id(Object, Sel, Object, RetainFamily) -> Object?
+
+pub fn msg_send_id_id_bool(Object, Sel, Object, Bool, RetainFamily) -> Object?
+
+pub fn msg_send_id_id_bool_class(Class, Sel, Object, Bool, RetainFamily) -> Object?
+
+pub fn msg_send_id_id_bool_error_class(Class, Sel, Object, Bool, RetainFamily) -> Object?
+
+pub fn msg_send_id_id_class(Class, Sel, Object, RetainFamily) -> Object?
+
+pub fn msg_send_id_id_error(Object, Sel, Object, RetainFamily) -> Object?
+
+pub fn msg_send_id_id_error_class(Class, Sel, Object, RetainFamily) -> Object?
+
+pub fn msg_send_id_id_f64(Object, Sel, Object, Double, RetainFamily) -> Object?
+
+pub fn msg_send_id_id_f64_class(Class, Sel, Object, Double, RetainFamily) -> Object?
+
+pub fn msg_send_id_id_i32_class(Class, Sel, Object, Int32, RetainFamily) -> Object?
+
+pub fn msg_send_id_id_i32_id(Object, Sel, Object, Int32, Object, RetainFamily) -> Object?
+
+pub fn msg_send_id_id_i64(Object, Sel, Object, Int64, RetainFamily) -> Object?
+
+pub fn msg_send_id_id_i64_class(Class, Sel, Object, Int64, RetainFamily) -> Object?
+
+pub fn msg_send_id_id_i64_error(Object, Sel, Object, Int64, RetainFamily) -> Object?
+
+pub fn msg_send_id_id_i64_error_class(Class, Sel, Object, Int64, RetainFamily) -> Object?
+
+pub fn msg_send_id_id_i64_i64(Object, Sel, Object, Int64, Int64, RetainFamily) -> Object?
+
+pub fn msg_send_id_id_i64_i64_class(Class, Sel, Object, Int64, Int64, RetainFamily) -> Object?
+
+pub fn msg_send_id_id_i64_i64_error_class(Class, Sel, Object, Int64, Int64, RetainFamily) -> Object?
+
+pub fn msg_send_id_id_i64_i64_i64(Object, Sel, Object, Int64, Int64, Int64, RetainFamily) -> Object?
+
+pub fn msg_send_id_id_i64_i64_i64_i64(Object, Sel, Object, Int64, Int64, Int64, Int64, RetainFamily) -> Object?
+
+pub fn msg_send_id_id_i64_id(Object, Sel, Object, Int64, Object, RetainFamily) -> Object?
+
+pub fn msg_send_id_id_i64_id_class(Class, Sel, Object, Int64, Object, RetainFamily) -> Object?
+
+pub fn msg_send_id_id_id(Object, Sel, Object, Object, RetainFamily) -> Object?
+
+pub fn msg_send_id_id_id_bool(Object, Sel, Object, Object, Bool, RetainFamily) -> Object?
+
+pub fn msg_send_id_id_id_class(Class, Sel, Object, Object, RetainFamily) -> Object?
+
+pub fn msg_send_id_id_id_error(Object, Sel, Object, Object, RetainFamily) -> Object?
+
+pub fn msg_send_id_id_id_error_class(Class, Sel, Object, Object, RetainFamily) -> Object?
+
+pub fn msg_send_id_id_id_i64(Object, Sel, Object, Object, Int64, RetainFamily) -> Object?
+
+pub fn msg_send_id_id_id_i64_class(Class, Sel, Object, Object, Int64, RetainFamily) -> Object?
+
+pub fn msg_send_id_id_id_i64_error(Object, Sel, Object, Object, Int64, RetainFamily) -> Object?
+
+pub fn msg_send_id_id_id_i64_error_class(Class, Sel, Object, Object, Int64, RetainFamily) -> Object?
+
+pub fn msg_send_id_id_id_i64_i64_id(Object, Sel, Object, Object, Int64, Int64, Object, RetainFamily) -> Object?
+
+pub fn msg_send_id_id_id_i64_id(Object, Sel, Object, Object, Int64, Object, RetainFamily) -> Object?
+
+pub fn msg_send_id_id_id_id(Object, Sel, Object, Object, Object, RetainFamily) -> Object?
+
+pub fn msg_send_id_id_id_id_class(Class, Sel, Object, Object, Object, RetainFamily) -> Object?
+
+pub fn msg_send_id_id_id_id_error(Object, Sel, Object, Object, Object, RetainFamily) -> Object?
+
+pub fn msg_send_id_id_id_id_error_class(Class, Sel, Object, Object, Object, RetainFamily) -> Object?
+
+pub fn msg_send_id_id_id_id_i64(Object, Sel, Object, Object, Object, Int64, RetainFamily) -> Object?
+
+pub fn msg_send_id_id_id_id_i64_i64_id(Object, Sel, Object, Object, Object, Int64, Int64, Object, RetainFamily) -> Object?
+
+pub fn msg_send_id_id_id_id_id(Object, Sel, Object, Object, Object, Object, RetainFamily) -> Object?
+
+pub fn msg_send_id_id_id_id_id_class(Class, Sel, Object, Object, Object, Object, RetainFamily) -> Object?
+
+pub fn msg_send_id_id_id_id_id_i64_id(Object, Sel, Object, Object, Object, Object, Int64, Object, RetainFamily) -> Object?
+
+pub fn msg_send_id_id_id_id_id_id(Object, Sel, Object, Object, Object, Object, Object, RetainFamily) -> Object?
+
+pub fn msg_send_id_id_id_id_id_id_class(Class, Sel, Object, Object, Object, Object, Object, RetainFamily) -> Object?
+
+pub fn msg_send_id_id_id_id_id_id_id(Object, Sel, Object, Object, Object, Object, Object, Object, RetainFamily) -> Object?
+
+pub fn msg_send_id_id_id_id_sel_class(Class, Sel, Object, Object, Object, Sel, RetainFamily) -> Object?
+
+pub fn msg_send_id_id_id_sel_class(Class, Sel, Object, Object, Sel, RetainFamily) -> Object?
+
+pub fn msg_send_id_object(Object, Sel, RetainFamily) -> Object?
+
+pub fn msg_send_id_object_error(Object, Sel, RetainFamily) -> Object?
+
+pub fn msg_send_id_object_error_class(Class, Sel, RetainFamily) -> Object?
+
+pub fn msg_send_id_ptr_u64(Class, Sel, Bytes, Int64, RetainFamily) -> Object?
+
+pub fn msg_send_id_q2(Object, Sel, Int64, Int64, RetainFamily) -> Object?
+
+pub fn msg_send_id_q2_class(Class, Sel, Int64, Int64, RetainFamily) -> Object?
+
+pub fn msg_send_id_q2_id_class(Class, Sel, Int64, Int64, Object, RetainFamily) -> Object?
+
+pub fn msg_send_id_sel(Object, Sel, Sel, RetainFamily) -> Object?
+
+pub fn msg_send_id_sel_class(Class, Sel, Sel, RetainFamily) -> Object?
+
+pub fn msg_send_id_sel_id(Object, Sel, Sel, Object, RetainFamily) -> Object?
+
+pub fn msg_send_id_sel_id_id(Object, Sel, Sel, Object, Object, RetainFamily) -> Object?
+
+pub fn msg_send_id_u64(Object, Sel, Int64, RetainFamily) -> Object?
+
+pub fn msg_send_ptr(Object, Sel) -> Ptr
+
+pub fn msg_send_q2_field(Object, Sel, Int32) -> Int64
+
+pub fn msg_send_q2_tuple(Object, Sel) -> (Int64, Int64)
+
+pub fn msg_send_q3_field(Object, Sel, Int32) -> Int64
+
+pub fn msg_send_q3_tuple(Object, Sel) -> (Int64, Int64, Int64)
+
+pub fn msg_send_sel(Object, Sel) -> Sel
+
+pub fn msg_send_str(Object, Sel, RetainFamily) -> String?
+
+pub fn msg_send_str_nonnull(Object, Sel, RetainFamily, String) -> String
+
+pub fn msg_send_super_bool(Object, Class, Sel) -> Bool
+
+pub fn msg_send_super_bool_d2_id(Object, Class, Sel, Double, Double, Object) -> Bool
+
+pub fn msg_send_super_bool_i64(Object, Class, Sel, Int64) -> Bool
+
+pub fn msg_send_super_bool_id(Object, Class, Sel, Object) -> Bool
+
+pub fn msg_send_super_bool_id_id(Object, Class, Sel, Object, Object) -> Bool
+
+pub fn msg_send_super_bool_sel(Object, Class, Sel, Sel) -> Bool
+
+pub fn msg_send_super_bool_sel_id(Object, Class, Sel, Sel, Object) -> Bool
+
+pub fn msg_send_super_d2_id_tuple(Object, Class, Sel, Object) -> (Double, Double)
+
+pub fn msg_send_super_d2_tuple(Object, Class, Sel) -> (Double, Double)
+
+pub fn msg_send_super_d4_d4_tuple(Object, Class, Sel, Double, Double, Double, Double) -> (Double, Double, Double, Double)
+
+pub fn msg_send_super_d4_id_tuple(Object, Class, Sel, Object) -> (Double, Double, Double, Double)
+
+pub fn msg_send_super_d4_tuple(Object, Class, Sel) -> (Double, Double, Double, Double)
+
+pub fn msg_send_super_f64(Object, Class, Sel) -> Double
+
+pub fn msg_send_super_f64_id(Object, Class, Sel, Object) -> Double
+
+pub fn msg_send_super_i64(Object, Class, Sel) -> Int64
+
+pub fn msg_send_super_i64_id(Object, Class, Sel, Object) -> Int64
+
+pub fn msg_send_super_id(Object, Class, Sel, RetainFamily) -> Object?
+
+pub fn msg_send_super_id_d2(Object, Class, Sel, Double, Double, RetainFamily) -> Object?
+
+pub fn msg_send_super_id_d2_id(Object, Class, Sel, Double, Double, Object, RetainFamily) -> Object?
+
+pub fn msg_send_super_id_d4(Object, Class, Sel, Double, Double, Double, Double, RetainFamily) -> Object?
+
+pub fn msg_send_super_id_i64(Object, Class, Sel, Int64, RetainFamily) -> Object?
+
+pub fn msg_send_super_id_id(Object, Class, Sel, Object, RetainFamily) -> Object?
+
+pub fn msg_send_super_id_id_id(Object, Class, Sel, Object, Object, RetainFamily) -> Object?
+
+pub fn msg_send_super_id_id_sel(Object, Class, Sel, Object, Sel, RetainFamily) -> Object?
+
+pub fn msg_send_super_q2_id_tuple(Object, Class, Sel, Object) -> (Int64, Int64)
+
+pub fn msg_send_super_q2_tuple(Object, Class, Sel) -> (Int64, Int64)
+
+pub fn msg_send_super_void(Object, Class, Sel) -> Unit
+
+pub fn msg_send_super_void_bool(Object, Class, Sel, Bool) -> Unit
+
+pub fn msg_send_super_void_d2(Object, Class, Sel, Double, Double) -> Unit
+
+pub fn msg_send_super_void_d4(Object, Class, Sel, Double, Double, Double, Double) -> Unit
+
+pub fn msg_send_super_void_d4_id(Object, Class, Sel, Double, Double, Double, Double, Object) -> Unit
+
+pub fn msg_send_super_void_f64(Object, Class, Sel, Double) -> Unit
+
+pub fn msg_send_super_void_i64(Object, Class, Sel, Int64) -> Unit
+
+pub fn msg_send_super_void_id(Object, Class, Sel, Object) -> Unit
+
+pub fn msg_send_super_void_id_bool(Object, Class, Sel, Object, Bool) -> Unit
+
+pub fn msg_send_super_void_id_id(Object, Class, Sel, Object, Object) -> Unit
+
+pub fn msg_send_void(Object, Sel) -> Unit
+
+pub fn msg_send_void_block(Object, Sel, Block) -> Unit
+
+pub fn msg_send_void_bool(Object, Sel, Bool) -> Unit
+
+pub fn msg_send_void_bool_class(Class, Sel, Bool) -> Unit
+
+pub fn msg_send_void_bool_i64(Object, Sel, Bool, Int64) -> Unit
+
+pub fn msg_send_void_bool_id(Object, Sel, Bool, Object) -> Unit
+
+pub fn msg_send_void_class(Class, Sel) -> Unit
+
+pub fn msg_send_void_cls(Object, Sel, Class) -> Unit
+
+pub fn msg_send_void_cls_class(Class, Sel, Class) -> Unit
+
+pub fn msg_send_void_d2(Object, Sel, Double, Double) -> Unit
+
+pub fn msg_send_void_d2_id(Object, Sel, Double, Double, Object) -> Unit
+
+pub fn msg_send_void_d3(Object, Sel, Double, Double, Double) -> Unit
+
+pub fn msg_send_void_d4(Object, Sel, Double, Double, Double, Double) -> Unit
+
+pub fn msg_send_void_d4_class(Class, Sel, Double, Double, Double, Double) -> Unit
+
+pub fn msg_send_void_d6(Object, Sel, Double, Double, Double, Double, Double, Double) -> Unit
+
+pub fn msg_send_void_f32(Object, Sel, Double) -> Unit
+
+pub fn msg_send_void_f64(Object, Sel, Double) -> Unit
+
+pub fn msg_send_void_f64_d2(Object, Sel, Double, Double, Double) -> Unit
+
+pub fn msg_send_void_f64_f64(Object, Sel, Double, Double) -> Unit
+
+pub fn msg_send_void_f64_i64(Object, Sel, Double, Int64) -> Unit
+
+pub fn msg_send_void_f64_id(Object, Sel, Double, Object) -> Unit
+
+pub fn msg_send_void_i32(Object, Sel, Int32) -> Unit
+
+pub fn msg_send_void_i32_id(Object, Sel, Int32, Object) -> Unit
+
+pub fn msg_send_void_i64(Object, Sel, Int64) -> Unit
+
+pub fn msg_send_void_i64_bool(Object, Sel, Int64, Bool) -> Unit
+
+pub fn msg_send_void_i64_class(Class, Sel, Int64) -> Unit
+
+pub fn msg_send_void_i64_i64(Object, Sel, Int64, Int64) -> Unit
+
+pub fn msg_send_void_i64_i64_i64(Object, Sel, Int64, Int64, Int64) -> Unit
+
+pub fn msg_send_void_i64_id(Object, Sel, Int64, Object) -> Unit
+
+pub fn msg_send_void_i64_id_id(Object, Sel, Int64, Object, Object) -> Unit
+
+pub fn msg_send_void_id(Object, Sel, Object) -> Unit
+
+pub fn msg_send_void_id_bool(Object, Sel, Object, Bool) -> Unit
+
+pub fn msg_send_void_id_class(Class, Sel, Object) -> Unit
+
+pub fn msg_send_void_id_d2(Object, Sel, Object, Double, Double) -> Unit
+
+pub fn msg_send_void_id_d4(Object, Sel, Object, Double, Double, Double, Double) -> Unit
+
+pub fn msg_send_void_id_f64(Object, Sel, Object, Double) -> Unit
+
+pub fn msg_send_void_id_i32(Object, Sel, Object, Int32) -> Unit
+
+pub fn msg_send_void_id_i64(Object, Sel, Object, Int64) -> Unit
+
+pub fn msg_send_void_id_i64_i64(Object, Sel, Object, Int64, Int64) -> Unit
+
+pub fn msg_send_void_id_i64_id(Object, Sel, Object, Int64, Object) -> Unit
+
+pub fn msg_send_void_id_id(Object, Sel, Object, Object) -> Unit
+
+pub fn msg_send_void_id_id_bool(Object, Sel, Object, Object, Bool) -> Unit
+
+pub fn msg_send_void_id_id_class(Class, Sel, Object, Object) -> Unit
+
+pub fn msg_send_void_id_id_i64(Object, Sel, Object, Object, Int64) -> Unit
+
+pub fn msg_send_void_id_id_id(Object, Sel, Object, Object, Object) -> Unit
+
+pub fn msg_send_void_id_id_id_class(Class, Sel, Object, Object, Object) -> Unit
+
+pub fn msg_send_void_id_id_id_id(Object, Sel, Object, Object, Object, Object) -> Unit
+
+pub fn msg_send_void_id_id_id_id_id(Object, Sel, Object, Object, Object, Object, Object) -> Unit
+
+pub fn msg_send_void_id_id_id_id_id_id(Object, Sel, Object, Object, Object, Object, Object, Object) -> Unit
+
+pub fn msg_send_void_id_id_id_sel_ptr(Object, Sel, Object, Object, Object, Sel, Bytes) -> Unit
+
+pub fn msg_send_void_id_id_sel_ptr(Object, Sel, Object, Object, Sel, Bytes) -> Unit
+
+pub fn msg_send_void_id_q2(Object, Sel, Object, Int64, Int64) -> Unit
+
+pub fn msg_send_void_id_sel_id_class(Class, Sel, Object, Sel, Object) -> Unit
+
+pub fn msg_send_void_id_sel_ptr(Object, Sel, Object, Sel, Bytes) -> Unit
+
+pub fn msg_send_void_ptr(Object, Sel, Bytes) -> Unit
+
+pub fn msg_send_void_ptr_i64(Object, Sel, Bytes, Int64) -> Unit
+
+pub fn msg_send_void_ptr_i64_i64(Object, Sel, Bytes, Int64, Int64) -> Unit
+
+pub fn msg_send_void_q2(Object, Sel, Int64, Int64) -> Unit
+
+pub fn msg_send_void_q2_id(Object, Sel, Int64, Int64, Object) -> Unit
+
+pub fn msg_send_void_q3(Object, Sel, Int64, Int64, Int64) -> Unit
+
+pub fn msg_send_void_sel(Object, Sel, Sel) -> Unit
+
+pub fn[T] nil_result(T?) -> T raise CocoaError
+
+pub fn nonnull_object(NullableObject, String) -> Object
+
+pub fn[T] nonnull_result(T?, String) -> T
+
+pub fn nonnull_string(NullableString, String) -> String
+
+pub fn nsdata_from_bytes_slice(Bytes, Int32, Int32) -> Object
+
+pub fn nserror_code(NSError) -> Int32
+
+pub fn nserror_domain(NSError) -> Bytes
+
+pub fn nserror_message(NSError) -> Bytes
+
+pub fn nsmutabledata_append_bytes_slice(Object, Bytes, Int32, Int32) -> Unit
+
+pub fn nsstring_from_string(String) -> Object
+
+pub fn nsstring_from_utf8(Bytes) -> Object
+
+pub fn nsstring_length(Object) -> Int32
+
+pub fn nsstring_to_string(Object) -> String
+
+pub fn null_abaddressbook() -> ABAddressBook
+
+pub fn null_abrecord() -> ABRecord
+
+pub fn null_acl() -> Acl
+
+pub fn null_aclentry() -> AclEntry
+
+pub fn null_aclflagset() -> AclFlagset
+
+pub fn null_aclpermset() -> AclPermset
+
+pub fn null_audioserverplugindriver() -> AudioServerPlugInDriver
+
+pub fn null_cfpropertylist() -> CFPropertyList
+
+pub fn null_cftype() -> CFType
+
+pub fn null_componentinstance() -> ComponentInstance
+
+pub fn null_cssmaclentryinfoptr() -> CSSMACLENTRYINFOPTR
+
+pub fn null_cssmaclownerprototypeptr() -> CSSMACLOWNERPROTOTYPEPTR
+
+pub fn null_cssmcertgroupptr() -> CSSMCERTGROUPPTR
+
+pub fn null_cssmcontextattributeptr() -> CSSMCONTEXTATTRIBUTEPTR
+
+pub fn null_cssmcontextptr() -> CSSMCONTEXTPTR
+
+pub fn null_cssmdataptr() -> CSSMDATAPTR
+
+pub fn null_cssmdbuniquerecordptr() -> CSSMDBUNIQUERECORDPTR
+
+pub fn null_cssmfieldptr() -> CSSMFIELDPTR
+
+pub fn null_cssmkeyptr() -> CSSMKEYPTR
+
+pub fn null_cssmnamelistptr() -> CSSMNAMELISTPTR
+
+pub fn null_cssmoidptr() -> CSSMOIDPTR
+
+pub fn null_cssmtpconfirmresponseptr() -> CSSMTPCONFIRMRESPONSEPTR
+
+pub fn null_cssmtpresultsetptr() -> CSSMTPRESULTSETPTR
+
+pub fn null_cssmtpverifycontextresultptr() -> CSSMTPVERIFYCONTEXTRESULTPTR
+
+pub fn null_cssmtuplegroupptr() -> CSSMTUPLEGROUPPTR
+
+pub fn null_dispatchsourcetype() -> DispatchSourceType
+
+pub fn null_dnsrecord() -> DNSRecord
+
+pub fn null_dnsservice() -> DNSService
+
+pub fn null_dnsserviceattribute() -> DNSServiceAttribute
+
+pub fn null_dyldkernelimageinfoarray() -> DyldKernelImageInfoArray
+
+pub fn null_filesec() -> Filesec
+
+pub fn null_hashinfobucketarray() -> HashInfoBucketArray
+
+pub fn null_interfaceref() -> InterfaceRef
+
+pub fn null_ipcinfonamearray() -> IpcInfoNameArray
+
+pub fn null_ipcinfotreenamearray() -> IpcInfoTreeNameArray
+
+pub fn null_launchdata() -> LaunchData
+
+pub fn null_lockgroupinfoarray() -> LockgroupInfoArray
+
+pub fn null_machmemoryinfoarray() -> MachMemoryInfoArray
+
+pub fn null_machzoneinfoarray() -> MachZoneInfoArray
+
+pub fn null_machzonenamearray() -> MachZoneNameArray
+
+pub fn null_mididriver() -> MIDIDriver
+
+pub fn null_nsappleeventmanagersuspension() -> NSAppleEventManagerSuspension
+
+pub fn null_object() -> NullableObject
+
+pub fn null_osworkgroupmptattr() -> OsWorkgroupMptAttr
+
+pub fn null_ptr() -> Ptr
+
+pub fn null_speechchannel() -> SpeechChannel
+
+pub fn null_taskzoneinfoarray() -> TaskZoneInfoArray
+
+pub fn null_txtrecord() -> TXTRecord
+
+pub fn null_vminfoobjectarray() -> VmInfoObjectArray
+
+pub fn null_vmnetnetworkconfigurationref() -> VmnetNetworkConfigurationRef
+
+pub fn null_vmnetnetworkref() -> VmnetNetworkRef
+
+pub fn null_vouchermachmsgstate() -> VoucherMachMsgState
+
+pub fn null_xpctype() -> XpcType
+
+pub fn object_description_string(Object) -> String
+
+pub fn object_hash(Object) -> Int32
+
+pub fn object_is_equal(Object, Object) -> Bool
+
+pub fn object_is_kind_of(Object, Class) -> Bool
+
+pub fn object_or_none(Object?) -> Object
+
+pub fn object_set_class(Object, Class) -> Class?
+
+pub fn on_dealloc(Object, () -> Unit) -> Subscription
+
+pub fn on_timeout(Int32, () -> Unit, once? : Bool) -> Subscription
+
+pub fn os_available(Int32, Int32, Int32, Int32, Int32, Int32) -> Bool
+
+pub fn os_version() -> Int32
+
+pub fn protocol_get(Bytes) -> Protocol?
+
+pub fn protocol_get_str(String) -> Protocol?
+
+pub fn protocol_instance_encoding(Protocol, String) -> Bytes?
+
+pub fn ptr_addr(Ptr) -> Int64
+
+pub fn ptr_from_addr(Int64) -> Ptr
+
+pub fn ptr_is_null(Ptr) -> Bool
+
+pub fn ptr_offset(Ptr, Int64) -> Ptr
+
+pub fn ptr_read_bytes(Ptr, Int32) -> Bytes
+
+pub fn ptr_read_ptr(Ptr, Int64) -> Ptr
+
+pub fn ptr_write_bytes(Ptr, Bytes) -> Unit
+
+pub fn pump_main_run_loop_ms(Int32) -> Unit
+
+pub fn ref_bool_back(Bytes, @ref.Ref[Bool]) -> Unit
+
+pub fn ref_bool_buf(@ref.Ref[Bool]) -> Bytes
+
+pub fn ref_f32_back(Bytes, @ref.Ref[Double]) -> Unit
+
+pub fn ref_f32_buf(@ref.Ref[Double]) -> Bytes
+
+pub fn ref_f64_back(Bytes, @ref.Ref[Double]) -> Unit
+
+pub fn ref_f64_buf(@ref.Ref[Double]) -> Bytes
+
+pub fn ref_i16_back(Bytes, @ref.Ref[Int32]) -> Unit
+
+pub fn ref_i16_buf(@ref.Ref[Int32]) -> Bytes
+
+pub fn ref_i32_back(Bytes, @ref.Ref[Int32]) -> Unit
+
+pub fn ref_i32_buf(@ref.Ref[Int32]) -> Bytes
+
+pub fn ref_i64_back(Bytes, @ref.Ref[Int64]) -> Unit
+
+pub fn ref_i64_buf(@ref.Ref[Int64]) -> Bytes
+
+pub fn ref_opt_bool_back(Bytes, @ref.Ref[Bool]?) -> Unit
+
+pub fn ref_opt_bool_buf(@ref.Ref[Bool]?) -> Bytes
+
+pub fn ref_opt_f32_back(Bytes, @ref.Ref[Double]?) -> Unit
+
+pub fn ref_opt_f32_buf(@ref.Ref[Double]?) -> Bytes
+
+pub fn ref_opt_f64_back(Bytes, @ref.Ref[Double]?) -> Unit
+
+pub fn ref_opt_f64_buf(@ref.Ref[Double]?) -> Bytes
+
+pub fn ref_opt_i16_back(Bytes, @ref.Ref[Int32]?) -> Unit
+
+pub fn ref_opt_i16_buf(@ref.Ref[Int32]?) -> Bytes
+
+pub fn ref_opt_i32_back(Bytes, @ref.Ref[Int32]?) -> Unit
+
+pub fn ref_opt_i32_buf(@ref.Ref[Int32]?) -> Bytes
+
+pub fn ref_opt_i64_back(Bytes, @ref.Ref[Int64]?) -> Unit
+
+pub fn ref_opt_i64_buf(@ref.Ref[Int64]?) -> Bytes
+
+pub fn ref_opt_u16_back(Bytes, @ref.Ref[UInt16]?) -> Unit
+
+pub fn ref_opt_u16_buf(@ref.Ref[UInt16]?) -> Bytes
+
+pub fn ref_opt_u32_back(Bytes, @ref.Ref[UInt32]?) -> Unit
+
+pub fn ref_opt_u32_buf(@ref.Ref[UInt32]?) -> Bytes
+
+pub fn ref_opt_u64_back(Bytes, @ref.Ref[UInt64]?) -> Unit
+
+pub fn ref_opt_u64_buf(@ref.Ref[UInt64]?) -> Bytes
+
+pub fn ref_ptr_back(Bytes, @ref.Ref[Ptr]) -> Unit
+
+pub fn ref_ptr_buf(@ref.Ref[Ptr]) -> Bytes
+
+pub fn ref_u16_back(Bytes, @ref.Ref[UInt16]) -> Unit
+
+pub fn ref_u16_buf(@ref.Ref[UInt16]) -> Bytes
+
+pub fn ref_u32_back(Bytes, @ref.Ref[UInt32]) -> Unit
+
+pub fn ref_u32_buf(@ref.Ref[UInt32]) -> Bytes
+
+pub fn ref_u64_back(Bytes, @ref.Ref[UInt64]) -> Unit
+
+pub fn ref_u64_buf(@ref.Ref[UInt64]) -> Bytes
+
+pub fn register_class_pair(Class) -> Unit
+
+pub fn[T : ObjCObject] remove_associated_objects(T) -> Unit
+
+pub fn require_os(String, Int32, Int32, Int32, Int32, Int32, Int32) -> Unit raise CocoaError
+
+pub fn require_symbol(String, Bytes) -> Unit raise CocoaError
+
+pub fn[T : ObjCObject] retain_count(T) -> Int64
+
+pub fn root_class_add_method(Class, Sel, RootImp) -> Bool
+
+pub fn rss_bytes() -> UInt64
+
+pub fn run_async(async () -> Unit) -> Unit
+
+pub fn run_async_with_runloop(async () -> Unit) -> Unit
+
+pub fn sel_from_string(String) -> Sel
+
+pub fn sel_is_null(Sel) -> Bool
+
+pub fn sel_name(Sel) -> Bytes
+
+pub fn sel_name_str(Sel) -> String
+
+pub fn sel_null() -> Sel
+
+pub fn sel_register(Bytes) -> Sel
+
+pub fn[T : ObjCObject] set_associated_object(T, Ptr, Object?, AssociationPolicy) -> Unit
+
+pub fn set_lane_f64(Int32, Double) -> Unit
+
+pub fn set_lane_i64(Int32, Int64) -> Unit
+
+pub async fn sleep_ms(Int32) -> Unit noraise
+
+pub fn stash_nserror_failed(Object?, Bool) -> Unit
+
+pub fn stress_dispatch_start(Block, Int32, Int32) -> Ptr
+
+pub fn stress_dispatch_wait(Ptr) -> Unit
+
+pub fn symbol_available(Bytes) -> Bool
+
+pub fn symbol_cf(Bytes) -> CFType
+
+pub fn symbol_cstr(Bytes) -> Bytes
+
+pub fn symbol_cstr_ptr(Bytes) -> Bytes
+
+pub fn symbol_f32(Bytes) -> Double
+
+pub fn symbol_f64(Bytes) -> Double
+
+pub fn symbol_id(Bytes) -> Object?
+
+pub fn symbol_id_raw(Bytes) -> NullableObject
+
+pub fn symbol_int(Bytes, Int32) -> Int64
+
+pub fn take_cferror() -> NSError?
+
+pub fn take_exception() -> Exception?
+
+pub fn take_nserror() -> NSError?
+
+pub fn take_out_id(Int32) -> NullableObject
+
+pub fn target_os() -> TargetOs
+
+pub fn target_simulator() -> Bool
+
+pub fn try_msg_send_id_object(Object, Sel, RetainFamily) -> Object? raise CocoaError
+
+pub fn try_msg_send_void(Object, Sel) -> Exception?
+
+pub async fn with_async_scope(async (AsyncScope) -> Unit) -> Unit
+
+pub fn[R] with_c_argv(Array[String], (Int32, Ptr) -> R raise?) -> R raise?
+
+pub fn[R] with_gil_acquired(() -> R raise?) -> R raise?
+
+pub fn[R] with_gil_released(() -> R raise?) -> R raise?
+
+pub async fn[X] with_timeout(Int32, async () -> X raise CocoaError) -> X raise CocoaError
+
+pub async fn[X] with_timeout_ms(Int32, async () -> X) -> X?
+
+pub async fn yield_now() -> Unit noraise
+
+// Errors
+pub(all) suberror CocoaError {
+  Failed(NSError)
+  Thrown(Exception)
+}
+pub fn CocoaError::code(Self) -> Int64
+pub fn CocoaError::domain(Self) -> String
+pub fn CocoaError::exception(Self) -> Exception?
+pub fn CocoaError::failure_reason(Self) -> String?
+pub fn CocoaError::from_error(Error) -> Self?
+pub fn CocoaError::from_object(Object?) -> Self?
+pub fn CocoaError::help_anchor(Self) -> String?
+pub fn CocoaError::is_cancelled(Self) -> Bool
+pub fn CocoaError::is_timeout(Self) -> Bool
+pub fn CocoaError::is_unavailable(Self) -> Bool
+pub fn CocoaError::message(Self) -> String
+pub fn CocoaError::ns_error(Self) -> NSError?
+pub fn CocoaError::output(Self, &Logger) -> Unit
+pub fn CocoaError::recovery_suggestion(Self) -> String?
+pub fn CocoaError::to_string(Self) -> String
+pub fn CocoaError::underlying_error(Self) -> Self?
+pub fn CocoaError::user_info(Self) -> Object?
+pub fn CocoaError::user_info_string(Self, String) -> String?
+pub impl Show for CocoaError
+
+pub suberror FastEnumerationError {
+  MutationDetected
+  ItemsPtrNull
+  Raised(Exception)
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) suberror PtyError {
+  PtyError(errno~ : Int32, message~ : String)
+}
+pub fn PtyError::output(Self, &Logger) -> Unit
+pub fn PtyError::to_string(Self) -> String
+pub impl Show for PtyError
+
+#derive(Eq)
+pub(all) suberror StatusError {
+  StatusError(StatusKind, Int32)
+}
+pub fn StatusError::code(Self) -> Int32
+pub fn StatusError::equal(Self, Self) -> Bool
+pub fn StatusError::kind(Self) -> StatusKind
+pub fn StatusError::message(Self) -> String
+pub fn StatusError::not_equal(Self, Self) -> Bool
+pub fn StatusError::output(Self, &Logger) -> Unit
+pub fn StatusError::to_string(Self) -> String
+pub impl Show for StatusError
+
+// Types and methods
+#external
+pub type ABAddressBook
+pub fn ABAddressBook::as_ptr(Self) -> Ptr
+pub fn ABAddressBook::equal(Self, Self) -> Bool
+pub fn ABAddressBook::from_ptr(Ptr) -> Self
+pub fn ABAddressBook::not_equal(Self, Self) -> Bool
+pub impl Eq for ABAddressBook
+
+#external
+pub type ABRecord
+pub fn ABRecord::as_ptr(Self) -> Ptr
+pub fn ABRecord::equal(Self, Self) -> Bool
+pub fn ABRecord::from_ptr(Ptr) -> Self
+pub fn ABRecord::not_equal(Self, Self) -> Bool
+pub impl Eq for ABRecord
+
+#external
+pub type Acl
+pub fn Acl::as_ptr(Self) -> Ptr
+pub fn Acl::equal(Self, Self) -> Bool
+pub fn Acl::from_ptr(Ptr) -> Self
+pub fn Acl::not_equal(Self, Self) -> Bool
+pub impl Eq for Acl
+
+#external
+pub type AclEntry
+pub fn AclEntry::as_ptr(Self) -> Ptr
+pub fn AclEntry::equal(Self, Self) -> Bool
+pub fn AclEntry::from_ptr(Ptr) -> Self
+pub fn AclEntry::not_equal(Self, Self) -> Bool
+pub impl Eq for AclEntry
+
+#external
+pub type AclFlagset
+pub fn AclFlagset::as_ptr(Self) -> Ptr
+pub fn AclFlagset::equal(Self, Self) -> Bool
+pub fn AclFlagset::from_ptr(Ptr) -> Self
+pub fn AclFlagset::not_equal(Self, Self) -> Bool
+pub impl Eq for AclFlagset
+
+#external
+pub type AclPermset
+pub fn AclPermset::as_ptr(Self) -> Ptr
+pub fn AclPermset::equal(Self, Self) -> Bool
+pub fn AclPermset::from_ptr(Ptr) -> Self
+pub fn AclPermset::not_equal(Self, Self) -> Bool
+pub impl Eq for AclPermset
+
+pub(all) enum AssociationPolicy {
+  Assign
+  RetainNonatomic
+  CopyNonatomic
+  Retain
+  Copy
+}
+
+pub type AsyncBox
+pub fn AsyncBox::block_av_cgimage(Self) -> Block
+pub fn AsyncBox::block_bool(Self) -> Block
+pub fn AsyncBox::block_bool_error(Self) -> Block
+pub fn AsyncBox::block_error(Self) -> Block
+pub fn AsyncBox::block_i32(Self) -> Block
+pub fn AsyncBox::block_i64(Self) -> Block
+pub fn AsyncBox::block_i64_error(Self) -> Block
+pub fn AsyncBox::block_id(Self) -> Block
+pub fn AsyncBox::block_id_bool(Self) -> Block
+pub fn AsyncBox::block_id_error(Self) -> Block
+pub fn AsyncBox::block_id_id(Self) -> Block
+pub fn AsyncBox::block_id_id_error(Self) -> Block
+pub fn AsyncBox::block_void(Self) -> Block
+pub fn AsyncBox::cancel_with(Self, Object) -> Unit
+pub fn AsyncBox::is_ready(Self) -> Bool
+pub fn AsyncBox::new() -> Self
+pub fn AsyncBox::raise_if_thrown(Self) -> Unit raise CocoaError
+pub async fn AsyncBox::wait_bool(Self) -> Bool noraise
+pub async fn AsyncBox::wait_bool_error(Self) -> Bool raise CocoaError
+pub async fn AsyncBox::wait_cf_i64_i32_error(Self) -> (CFType, Int64, Int32) raise CocoaError
+pub async fn AsyncBox::wait_error(Self) -> Unit raise CocoaError
+pub async fn AsyncBox::wait_i32(Self) -> Int32 noraise
+pub async fn AsyncBox::wait_i64(Self) -> Int64 noraise
+pub async fn AsyncBox::wait_i64_error(Self) -> Int64 raise CocoaError
+pub async fn AsyncBox::wait_id(Self) -> Object? noraise
+pub async fn AsyncBox::wait_id_bool(Self) -> (Object?, Bool) noraise
+pub async fn AsyncBox::wait_id_error(Self) -> Object? raise CocoaError
+pub async fn AsyncBox::wait_id_id(Self) -> (Object?, Object?) noraise
+pub async fn AsyncBox::wait_id_id_error(Self) -> (Object?, Object?) raise CocoaError
+pub async fn AsyncBox::wait_runloop_bool(Self) -> Bool noraise
+pub async fn AsyncBox::wait_runloop_bool_error(Self) -> Bool raise CocoaError
+pub async fn AsyncBox::wait_runloop_error(Self) -> Unit raise CocoaError
+pub async fn AsyncBox::wait_runloop_i32(Self) -> Int32 noraise
+pub async fn AsyncBox::wait_runloop_i64(Self) -> Int64 noraise
+pub async fn AsyncBox::wait_runloop_i64_error(Self) -> Int64 raise CocoaError
+pub async fn AsyncBox::wait_runloop_id(Self) -> Object? noraise
+pub async fn AsyncBox::wait_runloop_id_bool(Self) -> (Object?, Bool) noraise
+pub async fn AsyncBox::wait_runloop_id_error(Self) -> Object? raise CocoaError
+pub async fn AsyncBox::wait_runloop_id_id(Self) -> (Object?, Object?) noraise
+pub async fn AsyncBox::wait_runloop_id_id_error(Self) -> (Object?, Object?) raise CocoaError
+pub async fn AsyncBox::wait_runloop_void(Self) -> Unit noraise
+pub async fn AsyncBox::wait_void(Self) -> Unit noraise
+
+pub struct AsyncQueue[X] {
+  // private fields
+}
+pub fn[X] AsyncQueue::bounded(Int32) -> Self[X]
+pub fn[X] AsyncQueue::close(Self[X], clear? : Bool) -> Unit
+pub fn[X] AsyncQueue::discard_latest(Int32) -> Self[X]
+pub fn[X] AsyncQueue::discard_oldest(Int32) -> Self[X]
+pub async fn[X] AsyncQueue::get(Self[X]) -> X
+pub async fn[X] AsyncQueue::put(Self[X], X) -> Unit
+pub fn[X] AsyncQueue::try_get(Self[X]) -> X? raise
+pub fn[X] AsyncQueue::try_put(Self[X], X) -> Bool raise
+pub fn[X] AsyncQueue::unbounded() -> Self[X]
+
+pub struct AsyncScope {
+  // private fields
+}
+pub fn AsyncScope::add_defer(Self, async () -> Unit nocancel) -> Unit
+pub async fn AsyncScope::return_immediately(Self) -> Unit noraise
+#callsite(autofill(loc))
+pub fn[X] AsyncScope::spawn(Self, async () -> X, no_wait? : Bool, allow_failure? : Bool, loc~ : SourceLoc) -> AsyncTask[X]
+#callsite(autofill(loc))
+pub fn AsyncScope::spawn_bg(Self, async () -> Unit, no_wait? : Bool, allow_failure? : Bool, loc~ : SourceLoc) -> Unit
+
+pub type AsyncStream
+pub fn AsyncStream::block_i64(Self) -> Block
+pub fn AsyncStream::block_id(Self) -> Block
+pub fn AsyncStream::block_id_id(Self) -> Block
+pub fn AsyncStream::block_void(Self) -> Block
+pub fn AsyncStream::close(Self) -> Unit
+pub fn AsyncStream::dropped(Self) -> Int64
+pub fn AsyncStream::is_closed(Self) -> Bool
+pub fn AsyncStream::new(capacity? : Int32, drop_newest? : Bool) -> Self
+pub async fn AsyncStream::next_i64(Self) -> Int64? noraise
+pub async fn AsyncStream::next_id(Self) -> Object?? noraise
+pub async fn AsyncStream::next_id_id(Self) -> (Object?, Object?)? noraise
+pub async fn AsyncStream::next_item(Self) -> (Int64, Int64, Object?, Object?, NSError?)? noraise
+pub async fn AsyncStream::next_void(Self) -> Unit? noraise
+pub fn AsyncStream::pending(Self) -> Int32
+
+pub struct AsyncTask[X] {
+  // private fields
+}
+pub fn[X] AsyncTask::cancel(Self[X]) -> Unit
+pub fn[X] AsyncTask::try_wait(Self[X]) -> X? raise
+pub async fn[X] AsyncTask::wait(Self[X]) -> X
+
+#external
+pub type AudioServerPlugInDriver
+pub fn AudioServerPlugInDriver::as_ptr(Self) -> Ptr
+pub fn AudioServerPlugInDriver::equal(Self, Self) -> Bool
+pub fn AudioServerPlugInDriver::from_ptr(Ptr) -> Self
+pub fn AudioServerPlugInDriver::not_equal(Self, Self) -> Bool
+pub impl Eq for AudioServerPlugInDriver
+
+pub struct Bitflags[T] {
+  val : Int64
+}
+pub fn[T] Bitflags::bits(Self[T]) -> Int64
+pub fn[T] Bitflags::contains(Self[T], Self[T]) -> Bool
+pub fn[T] Bitflags::contains_bits(Self[T], Int64) -> Bool
+pub fn[T] Bitflags::default() -> Self[T]
+pub fn[T] Bitflags::empty() -> Self[T]
+pub fn[T] Bitflags::equal(Self[T], Self[T]) -> Bool
+pub fn[T] Bitflags::from_array(Array[Int64]) -> Self[T]
+pub fn[T] Bitflags::from_bits(Int64) -> Self[T]
+pub fn[T] Bitflags::hash(Self[T]) -> Int32
+pub fn[T] Bitflags::hash_combine(Self[T], Hasher) -> Unit
+pub fn[T] Bitflags::insert(Self[T], Self[T]) -> Self[T]
+pub fn[T] Bitflags::insert_bits(Self[T], Int64) -> Self[T]
+pub fn[T] Bitflags::intersects(Self[T], Self[T]) -> Bool
+pub fn[T] Bitflags::is_empty(Self[T]) -> Bool
+pub fn[T] Bitflags::land(Self[T], Self[T]) -> Self[T]
+pub fn[T] Bitflags::lor(Self[T], Self[T]) -> Self[T]
+pub fn[T] Bitflags::lxor(Self[T], Self[T]) -> Self[T]
+pub fn[T] Bitflags::new(Int64) -> Self[T]
+pub fn[T] Bitflags::not_equal(Self[T], Self[T]) -> Bool
+pub fn[T] Bitflags::output(Self[T], &Logger) -> Unit
+pub fn[T] Bitflags::remove(Self[T], Self[T]) -> Self[T]
+pub fn[T] Bitflags::remove_bits(Self[T], Int64) -> Self[T]
+pub fn[T] Bitflags::sub(Self[T], Self[T]) -> Self[T]
+pub fn[T] Bitflags::to_repr(Self[T]) -> @debug.Repr
+pub fn[T] Bitflags::to_string(Self[T]) -> String
+pub fn[T] Bitflags::toggle(Self[T], Self[T]) -> Self[T]
+pub fn[T] Bitflags::without(Self[T], Self[T]) -> Self[T]
+pub impl[T] BitAnd for Bitflags[T]
+pub impl[T] BitOr for Bitflags[T]
+pub impl[T] BitXOr for Bitflags[T]
+pub impl[T] Default for Bitflags[T]
+pub impl[T] Eq for Bitflags[T]
+pub impl[T] Hash for Bitflags[T]
+pub impl[T] Show for Bitflags[T]
+pub impl[T] Sub for Bitflags[T]
+pub impl[T] @debug.Debug for Bitflags[T]
+
+pub type Block
+
+pub type CFBox
+
+#external
+pub type CFPropertyList
+pub fn CFPropertyList::as_ptr(Self) -> Ptr
+pub fn CFPropertyList::equal(Self, Self) -> Bool
+pub fn CFPropertyList::from_ptr(Ptr) -> Self
+pub fn CFPropertyList::not_equal(Self, Self) -> Bool
+pub impl Eq for CFPropertyList
+
+pub struct CFRetained[T] {
+  // private fields
+}
+pub fn[T : IsCFType] CFRetained::adopt(T) -> Self[T]?
+pub fn[T] CFRetained::as_cftype(Self[T]) -> CFType
+pub fn[T, U : IsCFType] CFRetained::cast_unchecked(Self[T]) -> Self[U]
+pub fn[T] CFRetained::equal(Self[T], Self[T]) -> Bool
+pub fn[T] CFRetained::hash(Self[T]) -> Int32
+pub fn[T] CFRetained::hash_combine(Self[T], Hasher) -> Unit
+pub fn[T : IsCFType] CFRetained::into_raw(Self[T]) -> T
+pub fn[T] CFRetained::is_released(Self[T]) -> Bool
+pub fn[T] CFRetained::not_equal(Self[T], Self[T]) -> Bool
+pub fn[T] CFRetained::output(Self[T], &Logger) -> Unit
+pub fn[T : IsCFType] CFRetained::raw(Self[T]) -> T
+pub fn[T] CFRetained::release(Self[T]) -> Unit
+#deprecated
+pub fn[T] CFRetained::release_now(Self[T]) -> Unit
+pub fn[T : IsCFType] CFRetained::retain(T) -> Self[T]?
+pub fn[T] CFRetained::to_string(Self[T]) -> String
+pub fn[T : IsCFType, R] CFRetained::with_raw(Self[T], (T) -> R raise?) -> R raise?
+pub impl[T] Eq for CFRetained[T]
+pub impl[T] Hash for CFRetained[T]
+pub impl[T] Show for CFRetained[T]
+
+pub struct CFRunLoopDriver {
+  // private fields
+}
+pub fn CFRunLoopDriver::get_wakeup_callback_for_foreign_thread(Self) -> FuncRef[() -> Unit]
+pub fn CFRunLoopDriver::new() -> Self
+pub fn CFRunLoopDriver::poll(Self, timeout? : Int32) -> Unit raise
+pub fn CFRunLoopDriver::terminate(Self) -> Unit raise
+pub impl @external_loop_integration.ExternalEventLoop for CFRunLoopDriver
+
+#external
+pub type CFType
+pub fn CFType::as_cftype(Self) -> Self
+pub fn CFType::as_ptr(Self) -> Ptr
+pub fn CFType::equal(Self, Self) -> Bool
+pub fn CFType::from_cftype(Self) -> Self
+pub fn CFType::from_ptr(Ptr) -> Self
+pub fn CFType::not_equal(Self, Self) -> Bool
+pub impl Eq for CFType
+pub impl IsCFType for CFType
+
+#external
+pub type CSSMACLENTRYINFOPTR
+pub fn CSSMACLENTRYINFOPTR::as_ptr(Self) -> Ptr
+pub fn CSSMACLENTRYINFOPTR::equal(Self, Self) -> Bool
+pub fn CSSMACLENTRYINFOPTR::from_ptr(Ptr) -> Self
+pub fn CSSMACLENTRYINFOPTR::not_equal(Self, Self) -> Bool
+pub impl Eq for CSSMACLENTRYINFOPTR
+
+#external
+pub type CSSMACLOWNERPROTOTYPEPTR
+pub fn CSSMACLOWNERPROTOTYPEPTR::as_ptr(Self) -> Ptr
+pub fn CSSMACLOWNERPROTOTYPEPTR::equal(Self, Self) -> Bool
+pub fn CSSMACLOWNERPROTOTYPEPTR::from_ptr(Ptr) -> Self
+pub fn CSSMACLOWNERPROTOTYPEPTR::not_equal(Self, Self) -> Bool
+pub impl Eq for CSSMACLOWNERPROTOTYPEPTR
+
+#external
+pub type CSSMCERTGROUPPTR
+pub fn CSSMCERTGROUPPTR::as_ptr(Self) -> Ptr
+pub fn CSSMCERTGROUPPTR::equal(Self, Self) -> Bool
+pub fn CSSMCERTGROUPPTR::from_ptr(Ptr) -> Self
+pub fn CSSMCERTGROUPPTR::not_equal(Self, Self) -> Bool
+pub impl Eq for CSSMCERTGROUPPTR
+
+#external
+pub type CSSMCONTEXTATTRIBUTEPTR
+pub fn CSSMCONTEXTATTRIBUTEPTR::as_ptr(Self) -> Ptr
+pub fn CSSMCONTEXTATTRIBUTEPTR::equal(Self, Self) -> Bool
+pub fn CSSMCONTEXTATTRIBUTEPTR::from_ptr(Ptr) -> Self
+pub fn CSSMCONTEXTATTRIBUTEPTR::not_equal(Self, Self) -> Bool
+pub impl Eq for CSSMCONTEXTATTRIBUTEPTR
+
+#external
+pub type CSSMCONTEXTPTR
+pub fn CSSMCONTEXTPTR::as_ptr(Self) -> Ptr
+pub fn CSSMCONTEXTPTR::equal(Self, Self) -> Bool
+pub fn CSSMCONTEXTPTR::from_ptr(Ptr) -> Self
+pub fn CSSMCONTEXTPTR::not_equal(Self, Self) -> Bool
+pub impl Eq for CSSMCONTEXTPTR
+
+#external
+pub type CSSMDATAPTR
+pub fn CSSMDATAPTR::as_ptr(Self) -> Ptr
+pub fn CSSMDATAPTR::equal(Self, Self) -> Bool
+pub fn CSSMDATAPTR::from_ptr(Ptr) -> Self
+pub fn CSSMDATAPTR::not_equal(Self, Self) -> Bool
+pub impl Eq for CSSMDATAPTR
+
+#external
+pub type CSSMDBUNIQUERECORDPTR
+pub fn CSSMDBUNIQUERECORDPTR::as_ptr(Self) -> Ptr
+pub fn CSSMDBUNIQUERECORDPTR::equal(Self, Self) -> Bool
+pub fn CSSMDBUNIQUERECORDPTR::from_ptr(Ptr) -> Self
+pub fn CSSMDBUNIQUERECORDPTR::not_equal(Self, Self) -> Bool
+pub impl Eq for CSSMDBUNIQUERECORDPTR
+
+#external
+pub type CSSMFIELDPTR
+pub fn CSSMFIELDPTR::as_ptr(Self) -> Ptr
+pub fn CSSMFIELDPTR::equal(Self, Self) -> Bool
+pub fn CSSMFIELDPTR::from_ptr(Ptr) -> Self
+pub fn CSSMFIELDPTR::not_equal(Self, Self) -> Bool
+pub impl Eq for CSSMFIELDPTR
+
+#external
+pub type CSSMKEYPTR
+pub fn CSSMKEYPTR::as_ptr(Self) -> Ptr
+pub fn CSSMKEYPTR::equal(Self, Self) -> Bool
+pub fn CSSMKEYPTR::from_ptr(Ptr) -> Self
+pub fn CSSMKEYPTR::not_equal(Self, Self) -> Bool
+pub impl Eq for CSSMKEYPTR
+
+#external
+pub type CSSMNAMELISTPTR
+pub fn CSSMNAMELISTPTR::as_ptr(Self) -> Ptr
+pub fn CSSMNAMELISTPTR::equal(Self, Self) -> Bool
+pub fn CSSMNAMELISTPTR::from_ptr(Ptr) -> Self
+pub fn CSSMNAMELISTPTR::not_equal(Self, Self) -> Bool
+pub impl Eq for CSSMNAMELISTPTR
+
+#external
+pub type CSSMOIDPTR
+pub fn CSSMOIDPTR::as_ptr(Self) -> Ptr
+pub fn CSSMOIDPTR::equal(Self, Self) -> Bool
+pub fn CSSMOIDPTR::from_ptr(Ptr) -> Self
+pub fn CSSMOIDPTR::not_equal(Self, Self) -> Bool
+pub impl Eq for CSSMOIDPTR
+
+#external
+pub type CSSMTPCONFIRMRESPONSEPTR
+pub fn CSSMTPCONFIRMRESPONSEPTR::as_ptr(Self) -> Ptr
+pub fn CSSMTPCONFIRMRESPONSEPTR::equal(Self, Self) -> Bool
+pub fn CSSMTPCONFIRMRESPONSEPTR::from_ptr(Ptr) -> Self
+pub fn CSSMTPCONFIRMRESPONSEPTR::not_equal(Self, Self) -> Bool
+pub impl Eq for CSSMTPCONFIRMRESPONSEPTR
+
+#external
+pub type CSSMTPRESULTSETPTR
+pub fn CSSMTPRESULTSETPTR::as_ptr(Self) -> Ptr
+pub fn CSSMTPRESULTSETPTR::equal(Self, Self) -> Bool
+pub fn CSSMTPRESULTSETPTR::from_ptr(Ptr) -> Self
+pub fn CSSMTPRESULTSETPTR::not_equal(Self, Self) -> Bool
+pub impl Eq for CSSMTPRESULTSETPTR
+
+#external
+pub type CSSMTPVERIFYCONTEXTRESULTPTR
+pub fn CSSMTPVERIFYCONTEXTRESULTPTR::as_ptr(Self) -> Ptr
+pub fn CSSMTPVERIFYCONTEXTRESULTPTR::equal(Self, Self) -> Bool
+pub fn CSSMTPVERIFYCONTEXTRESULTPTR::from_ptr(Ptr) -> Self
+pub fn CSSMTPVERIFYCONTEXTRESULTPTR::not_equal(Self, Self) -> Bool
+pub impl Eq for CSSMTPVERIFYCONTEXTRESULTPTR
+
+#external
+pub type CSSMTUPLEGROUPPTR
+pub fn CSSMTUPLEGROUPPTR::as_ptr(Self) -> Ptr
+pub fn CSSMTUPLEGROUPPTR::equal(Self, Self) -> Bool
+pub fn CSSMTUPLEGROUPPTR::from_ptr(Ptr) -> Self
+pub fn CSSMTUPLEGROUPPTR::not_equal(Self, Self) -> Bool
+pub impl Eq for CSSMTUPLEGROUPPTR
+
+#external
+pub type Class
+pub fn Class::equal(Self, Self) -> Bool
+pub fn Class::lookup(Bytes) -> Self?
+pub fn Class::lookup_str(String) -> Self?
+pub fn Class::name(Self) -> Bytes
+pub fn Class::name_str(Self) -> String
+pub fn Class::not_equal(Self, Self) -> Bool
+pub impl Eq for Class
+
+pub struct ClassDecl {
+  // private fields
+}
+pub fn ClassDecl::action(Self, String, (Object, Object?) -> Unit) -> Self
+pub fn ClassDecl::call_super(Self, Object, String) -> Unit
+pub fn ClassDecl::call_super_bool(Self, Object, String) -> Bool
+pub fn ClassDecl::call_super_bool_d2_id(Self, Object, String, Double, Double, Object?) -> Bool
+pub fn ClassDecl::call_super_bool_i64(Self, Object, String, Int64) -> Bool
+pub fn ClassDecl::call_super_bool_id(Self, Object, String, Object?) -> Bool
+pub fn ClassDecl::call_super_bool_id_id(Self, Object, String, Object?, Object?) -> Bool
+pub fn ClassDecl::call_super_bool_sel(Self, Object, String, Sel) -> Bool
+pub fn ClassDecl::call_super_bool_sel_id(Self, Object, String, Sel, Object?) -> Bool
+pub fn ClassDecl::call_super_d2(Self, Object, String) -> (Double, Double)
+pub fn ClassDecl::call_super_d2_id(Self, Object, String, Object?) -> (Double, Double)
+pub fn ClassDecl::call_super_d4(Self, Object, String) -> (Double, Double, Double, Double)
+pub fn ClassDecl::call_super_d4_d4(Self, Object, String, Double, Double, Double, Double) -> (Double, Double, Double, Double)
+pub fn ClassDecl::call_super_d4_id(Self, Object, String, Object?) -> (Double, Double, Double, Double)
+pub fn ClassDecl::call_super_f64(Self, Object, String) -> Double
+pub fn ClassDecl::call_super_f64_id(Self, Object, String, Object?) -> Double
+pub fn ClassDecl::call_super_i64(Self, Object, String) -> Int64
+pub fn ClassDecl::call_super_i64_id(Self, Object, String, Object?) -> Int64
+pub fn ClassDecl::call_super_id(Self, Object, String, family? : RetainFamily) -> Object?
+pub fn ClassDecl::call_super_id_d2(Self, Object, String, Double, Double, family? : RetainFamily) -> Object?
+pub fn ClassDecl::call_super_id_d2_id(Self, Object, String, Double, Double, Object?, family? : RetainFamily) -> Object?
+pub fn ClassDecl::call_super_id_d4(Self, Object, String, Double, Double, Double, Double, family? : RetainFamily) -> Object?
+pub fn ClassDecl::call_super_id_i64(Self, Object, String, Int64, family? : RetainFamily) -> Object?
+pub fn ClassDecl::call_super_id_id(Self, Object, String, Object?, family? : RetainFamily) -> Object?
+pub fn ClassDecl::call_super_id_id_id(Self, Object, String, Object?, Object?, family? : RetainFamily) -> Object?
+pub fn ClassDecl::call_super_id_id_sel(Self, Object, String, Object?, Sel, family? : RetainFamily) -> Object?
+pub fn ClassDecl::call_super_q2(Self, Object, String) -> (Int64, Int64)
+pub fn ClassDecl::call_super_q2_id(Self, Object, String, Object?) -> (Int64, Int64)
+pub fn ClassDecl::call_super_void_bool(Self, Object, String, Bool) -> Unit
+pub fn ClassDecl::call_super_void_d2(Self, Object, String, Double, Double) -> Unit
+pub fn ClassDecl::call_super_void_d4(Self, Object, String, Double, Double, Double, Double) -> Unit
+pub fn ClassDecl::call_super_void_d4_id(Self, Object, String, Double, Double, Double, Double, Object?) -> Unit
+pub fn ClassDecl::call_super_void_f64(Self, Object, String, Double) -> Unit
+pub fn ClassDecl::call_super_void_i64(Self, Object, String, Int64) -> Unit
+pub fn ClassDecl::call_super_void_id(Self, Object, String, Object?) -> Unit
+pub fn ClassDecl::call_super_void_id_bool(Self, Object, String, Object?, Bool) -> Unit
+pub fn ClassDecl::call_super_void_id_id(Self, Object, String, Object?, Object?) -> Unit
+pub fn ClassDecl::conform(Self, String) -> Self
+pub fn ClassDecl::deriving(String, Class?) -> Self
+pub fn ClassDecl::instance(Self) -> Object?
+pub fn ClassDecl::instance_with(Self, (Object) -> Object?) -> Object?
+pub fn ClassDecl::methods(Self) -> Methods
+pub fn ClassDecl::name(Self) -> String
+pub fn ClassDecl::new(String, superclass? : Class) -> Self
+pub fn ClassDecl::register(Self) -> Class?
+pub fn ClassDecl::register_default(Self) -> Class?
+pub fn ClassDecl::superclass(Self) -> Class
+pub fn ClassDecl::with_factory(Self, (Object) -> Methods) -> Self
+pub fn ClassDecl::with_methods(Self, (Methods) -> Methods) -> Self
+
+pub(all) struct ClassHost {
+  handle_void : (Sel) -> Unit
+  handle_id : (Sel) -> Object?
+  handle_bool : (Sel) -> Bool
+  handle_void_self : ((Object, Sel) -> Unit)?
+  handle_void_id : (Object, Sel, Object?) -> Unit
+  handle_void_id_id : (Object, Sel, Object?, Object?) -> Unit
+  handle_void_id_id_id : (Object, Sel, Object?, Object?, Object?) -> Unit
+  handle_void_id_i64 : (Object, Sel, Object?, Int64) -> Unit
+  handle_void_id_id_i64 : (Object, Sel, Object?, Object?, Int64) -> Unit
+  handle_void_id_id_id_i64 : (Object, Sel, Object?, Object?, Object?, Int64) -> Unit
+  handle_void_id_f64 : (Object, Sel, Object?, Double) -> Unit
+  handle_void_d4 : (Object, Sel, Double, Double, Double, Double) -> Unit
+  handle_void_id_d4 : (Object, Sel, Object?, Double, Double, Double, Double) -> Unit
+  handle_void_d2 : (Object, Sel, Double, Double) -> Unit
+  handle_void_id_d2 : (Object, Sel, Object?, Double, Double) -> Unit
+  handle_id_self : ((Object, Sel) -> Object?)?
+  handle_id_id : (Object, Sel, Object?) -> Object?
+  handle_id_id_id : (Object, Sel, Object?, Object?) -> Object?
+  handle_id_id_i64 : (Object, Sel, Object?, Int64) -> Object?
+  handle_id_id_id_i64 : (Object, Sel, Object?, Object?, Int64) -> Object?
+  handle_bool_self : ((Object, Sel) -> Bool)?
+  handle_bool_id : (Object, Sel, Object?) -> Bool
+  handle_bool_id_id : (Object, Sel, Object?, Object?) -> Bool
+  handle_i64 : (Object, Sel) -> Int64
+  handle_i64_id : (Object, Sel, Object?) -> Int64
+  handle_i64_id_i64 : (Object, Sel, Object?, Int64) -> Int64
+  handle_f64_id_i64 : (Object, Sel, Object?, Int64) -> Double
+}
+pub fn ClassHost::empty() -> Self
+pub fn ClassHost::on_bool_id(Self, (Object, Sel, Object?) -> Bool) -> Self
+pub fn ClassHost::on_bool_id_id(Self, (Object, Sel, Object?, Object?) -> Bool) -> Self
+pub fn ClassHost::on_bool_self(Self, (Object, Sel) -> Bool) -> Self
+pub fn ClassHost::on_f64_id_i64(Self, (Object, Sel, Object?, Int64) -> Double) -> Self
+pub fn ClassHost::on_i64(Self, (Object, Sel) -> Int64) -> Self
+pub fn ClassHost::on_i64_id(Self, (Object, Sel, Object?) -> Int64) -> Self
+pub fn ClassHost::on_i64_id_i64(Self, (Object, Sel, Object?, Int64) -> Int64) -> Self
+pub fn ClassHost::on_id_id(Self, (Object, Sel, Object?) -> Object?) -> Self
+pub fn ClassHost::on_id_id_i64(Self, (Object, Sel, Object?, Int64) -> Object?) -> Self
+pub fn ClassHost::on_id_id_id(Self, (Object, Sel, Object?, Object?) -> Object?) -> Self
+pub fn ClassHost::on_id_id_id_i64(Self, (Object, Sel, Object?, Object?, Int64) -> Object?) -> Self
+pub fn ClassHost::on_id_self(Self, (Object, Sel) -> Object?) -> Self
+pub fn ClassHost::on_void_d2(Self, (Object, Sel, Double, Double) -> Unit) -> Self
+pub fn ClassHost::on_void_d4(Self, (Object, Sel, Double, Double, Double, Double) -> Unit) -> Self
+pub fn ClassHost::on_void_id(Self, (Object, Sel, Object?) -> Unit) -> Self
+pub fn ClassHost::on_void_id_d2(Self, (Object, Sel, Object?, Double, Double) -> Unit) -> Self
+pub fn ClassHost::on_void_id_d4(Self, (Object, Sel, Object?, Double, Double, Double, Double) -> Unit) -> Self
+pub fn ClassHost::on_void_id_f64(Self, (Object, Sel, Object?, Double) -> Unit) -> Self
+pub fn ClassHost::on_void_id_i64(Self, (Object, Sel, Object?, Int64) -> Unit) -> Self
+pub fn ClassHost::on_void_id_id(Self, (Object, Sel, Object?, Object?) -> Unit) -> Self
+pub fn ClassHost::on_void_id_id_i64(Self, (Object, Sel, Object?, Object?, Int64) -> Unit) -> Self
+pub fn ClassHost::on_void_id_id_id(Self, (Object, Sel, Object?, Object?, Object?) -> Unit) -> Self
+pub fn ClassHost::on_void_id_id_id_i64(Self, (Object, Sel, Object?, Object?, Object?, Int64) -> Unit) -> Self
+pub fn ClassHost::on_void_self(Self, (Object, Sel) -> Unit) -> Self
+
+#external
+pub type ComponentInstance
+pub fn ComponentInstance::as_ptr(Self) -> Ptr
+pub fn ComponentInstance::equal(Self, Self) -> Bool
+pub fn ComponentInstance::from_ptr(Ptr) -> Self
+pub fn ComponentInstance::not_equal(Self, Self) -> Bool
+pub impl Eq for ComponentInstance
+
+#external
+pub type DNSRecord
+pub fn DNSRecord::as_ptr(Self) -> Ptr
+pub fn DNSRecord::equal(Self, Self) -> Bool
+pub fn DNSRecord::from_ptr(Ptr) -> Self
+pub fn DNSRecord::not_equal(Self, Self) -> Bool
+pub impl Eq for DNSRecord
+
+#external
+pub type DNSService
+pub fn DNSService::as_ptr(Self) -> Ptr
+pub fn DNSService::equal(Self, Self) -> Bool
+pub fn DNSService::from_ptr(Ptr) -> Self
+pub fn DNSService::not_equal(Self, Self) -> Bool
+pub impl Eq for DNSService
+
+#external
+pub type DNSServiceAttribute
+pub fn DNSServiceAttribute::as_ptr(Self) -> Ptr
+pub fn DNSServiceAttribute::equal(Self, Self) -> Bool
+pub fn DNSServiceAttribute::from_ptr(Ptr) -> Self
+pub fn DNSServiceAttribute::not_equal(Self, Self) -> Bool
+pub impl Eq for DNSServiceAttribute
+
+#external
+pub type DispatchSourceType
+pub fn DispatchSourceType::as_ptr(Self) -> Ptr
+pub fn DispatchSourceType::equal(Self, Self) -> Bool
+pub fn DispatchSourceType::from_ptr(Ptr) -> Self
+pub fn DispatchSourceType::not_equal(Self, Self) -> Bool
+pub impl Eq for DispatchSourceType
+
+#external
+pub type DyldKernelImageInfoArray
+pub fn DyldKernelImageInfoArray::as_ptr(Self) -> Ptr
+pub fn DyldKernelImageInfoArray::equal(Self, Self) -> Bool
+pub fn DyldKernelImageInfoArray::from_ptr(Ptr) -> Self
+pub fn DyldKernelImageInfoArray::not_equal(Self, Self) -> Bool
+pub impl Eq for DyldKernelImageInfoArray
+
+pub type Exception
+pub fn Exception::as_object(Self) -> Object
+pub fn Exception::equal(Self, Self) -> Bool
+pub fn Exception::not_equal(Self, Self) -> Bool
+pub fn Exception::output(Self, &Logger) -> Unit
+pub fn Exception::to_string(Self) -> String
+pub impl Eq for Exception
+pub impl Show for Exception
+
+pub type FastEnumerator
+pub fn FastEnumerator::iter(Self) -> Iter[Object]
+pub fn FastEnumerator::new(Object) -> Self
+pub fn FastEnumerator::next(Self) -> Object?
+pub fn FastEnumerator::try_next(Self) -> Object? raise FastEnumerationError
+
+#external
+pub type Filesec
+pub fn Filesec::as_ptr(Self) -> Ptr
+pub fn Filesec::equal(Self, Self) -> Bool
+pub fn Filesec::from_ptr(Ptr) -> Self
+pub fn Filesec::not_equal(Self, Self) -> Bool
+pub impl Eq for Filesec
+
+pub struct GilReleaseToken {
+  // private fields
+}
+pub fn GilReleaseToken::is_active(Self) -> Bool
+pub fn GilReleaseToken::none() -> Self
+pub fn GilReleaseToken::release() -> Self
+pub fn GilReleaseToken::restore(Self) -> Unit
+
+#external
+pub type HashInfoBucketArray
+pub fn HashInfoBucketArray::as_ptr(Self) -> Ptr
+pub fn HashInfoBucketArray::equal(Self, Self) -> Bool
+pub fn HashInfoBucketArray::from_ptr(Ptr) -> Self
+pub fn HashInfoBucketArray::not_equal(Self, Self) -> Bool
+pub impl Eq for HashInfoBucketArray
+
+#derive(Eq)
+pub(all) enum ImpSig {
+  Void
+  VoidId
+  VoidIdId
+  VoidIdIdId
+  VoidIdI64
+  VoidIdIdI64
+  VoidIdIdIdI64
+  VoidIdF64
+  VoidRect
+  VoidIdRect
+  Bool
+  BoolId
+  BoolIdId
+  Id
+  IdZone
+  IdId
+  IdIdId
+  IdIdI64
+  IdIdIdI64
+  I64
+  I64Id
+  I64IdI64
+  F64IdI64
+  VoidSize
+  VoidIdSize
+}
+pub fn ImpSig::encoding(Self) -> Bytes
+pub fn ImpSig::equal(Self, Self) -> Bool
+pub fn ImpSig::from_encoding(Bytes) -> Self?
+pub fn ImpSig::from_tag(Int32) -> Self?
+pub fn ImpSig::label(Self) -> String
+pub fn ImpSig::not_equal(Self, Self) -> Bool
+
+#external
+pub type InterfaceRef
+pub fn InterfaceRef::as_ptr(Self) -> Ptr
+pub fn InterfaceRef::equal(Self, Self) -> Bool
+pub fn InterfaceRef::from_ptr(Ptr) -> Self
+pub fn InterfaceRef::not_equal(Self, Self) -> Bool
+pub impl Eq for InterfaceRef
+
+pub struct Invocation(Object)
+pub fn Invocation::arg_block(Self, Int32) -> Block?
+pub fn Invocation::arg_bool(Self, Int32) -> Bool
+pub fn Invocation::arg_count(Self) -> Int32
+pub fn Invocation::arg_double(Self, Int32) -> Double
+pub fn Invocation::arg_doubles(Self, Int32, Int32) -> FixedArray[Double]
+pub fn Invocation::arg_int(Self, Int32) -> Int64
+pub fn Invocation::arg_object(Self, Int32) -> Object?
+pub fn Invocation::arg_ptr(Self, Int32) -> Ptr
+pub fn Invocation::arg_sel(Self, Int32) -> Sel
+pub fn Invocation::arg_u64s(Self, Int32, Int32) -> FixedArray[Int64]
+pub fn Invocation::arg_uint(Self, Int32) -> UInt64
+pub fn Invocation::as_object(Self) -> Object
+pub fn Invocation::from_object(Object) -> Self
+pub fn Invocation::selector(Self) -> Sel
+pub fn Invocation::set_return_bool(Self, Bool) -> Unit
+pub fn Invocation::set_return_double(Self, Double) -> Unit
+pub fn Invocation::set_return_doubles(Self, FixedArray[Double]) -> Unit
+pub fn Invocation::set_return_int(Self, Int64) -> Unit
+pub fn Invocation::set_return_object(Self, Object?) -> Unit
+pub fn Invocation::set_return_ptr(Self, Ptr) -> Unit
+pub fn Invocation::set_return_u64s(Self, FixedArray[Int64]) -> Unit
+
+#external
+pub type IpcInfoNameArray
+pub fn IpcInfoNameArray::as_ptr(Self) -> Ptr
+pub fn IpcInfoNameArray::equal(Self, Self) -> Bool
+pub fn IpcInfoNameArray::from_ptr(Ptr) -> Self
+pub fn IpcInfoNameArray::not_equal(Self, Self) -> Bool
+pub impl Eq for IpcInfoNameArray
+
+#external
+pub type IpcInfoTreeNameArray
+pub fn IpcInfoTreeNameArray::as_ptr(Self) -> Ptr
+pub fn IpcInfoTreeNameArray::equal(Self, Self) -> Bool
+pub fn IpcInfoTreeNameArray::from_ptr(Ptr) -> Self
+pub fn IpcInfoTreeNameArray::not_equal(Self, Self) -> Bool
+pub impl Eq for IpcInfoTreeNameArray
+
+#external
+pub type LaunchData
+pub fn LaunchData::as_ptr(Self) -> Ptr
+pub fn LaunchData::equal(Self, Self) -> Bool
+pub fn LaunchData::from_ptr(Ptr) -> Self
+pub fn LaunchData::not_equal(Self, Self) -> Bool
+pub impl Eq for LaunchData
+
+#external
+pub type LockgroupInfoArray
+pub fn LockgroupInfoArray::as_ptr(Self) -> Ptr
+pub fn LockgroupInfoArray::equal(Self, Self) -> Bool
+pub fn LockgroupInfoArray::from_ptr(Ptr) -> Self
+pub fn LockgroupInfoArray::not_equal(Self, Self) -> Bool
+pub impl Eq for LockgroupInfoArray
+
+#external
+pub type MIDIDriver
+pub fn MIDIDriver::as_ptr(Self) -> Ptr
+pub fn MIDIDriver::equal(Self, Self) -> Bool
+pub fn MIDIDriver::from_ptr(Ptr) -> Self
+pub fn MIDIDriver::not_equal(Self, Self) -> Bool
+pub impl Eq for MIDIDriver
+
+#external
+pub type MachMemoryInfoArray
+pub fn MachMemoryInfoArray::as_ptr(Self) -> Ptr
+pub fn MachMemoryInfoArray::equal(Self, Self) -> Bool
+pub fn MachMemoryInfoArray::from_ptr(Ptr) -> Self
+pub fn MachMemoryInfoArray::not_equal(Self, Self) -> Bool
+pub impl Eq for MachMemoryInfoArray
+
+#external
+pub type MachZoneInfoArray
+pub fn MachZoneInfoArray::as_ptr(Self) -> Ptr
+pub fn MachZoneInfoArray::equal(Self, Self) -> Bool
+pub fn MachZoneInfoArray::from_ptr(Ptr) -> Self
+pub fn MachZoneInfoArray::not_equal(Self, Self) -> Bool
+pub impl Eq for MachZoneInfoArray
+
+#external
+pub type MachZoneNameArray
+pub fn MachZoneNameArray::as_ptr(Self) -> Ptr
+pub fn MachZoneNameArray::equal(Self, Self) -> Bool
+pub fn MachZoneNameArray::from_ptr(Ptr) -> Self
+pub fn MachZoneNameArray::not_equal(Self, Self) -> Bool
+pub impl Eq for MachZoneNameArray
+
+pub type MainLoopWaker
+pub fn MainLoopWaker::close(Self) -> Unit
+pub fn MainLoopWaker::is_active(Self) -> Bool
+pub fn MainLoopWaker::new(() -> Unit) -> Self
+pub fn MainLoopWaker::to_subscription(Self) -> Subscription
+pub fn MainLoopWaker::wake(Self) -> Unit
+
+pub struct MainThreadMarker {
+  // private fields
+}
+pub fn[T : MainThreadOnly] MainThreadMarker::alloc(Self) -> T?
+pub fn MainThreadMarker::assert_main() -> Self
+pub fn[T : MainThreadOnly] MainThreadMarker::new_instance(Self) -> T?
+pub fn MainThreadMarker::obtain() -> Self?
+pub fn[X] MainThreadMarker::run_on_main((Self) -> X raise?) -> X raise?
+pub async fn[X] MainThreadMarker::run_on_main_async(async (Self) -> X) -> X
+
+pub struct Methods {
+  v0 : Array[SlotUnit]
+  v_id : Array[SlotVoidId]
+  v_id_id : Array[SlotVoidIdId]
+  v_id_id_id : Array[SlotVoidIdIdId]
+  v_id_i64 : Array[SlotVoidIdI64]
+  v_id_id_i64 : Array[SlotVoidIdIdI64]
+  v_id_id_id_i64 : Array[SlotVoidIdIdIdI64]
+  v_id_f64 : Array[SlotVoidIdF64]
+  v_rect : Array[SlotVoidRect]
+  v_id_rect : Array[SlotVoidIdRect]
+  b0 : Array[SlotBool]
+  b_id : Array[SlotBoolId]
+  b_id_id : Array[SlotBoolIdId]
+  i0 : Array[SlotId]
+  i_id : Array[SlotIdId]
+  i_id_id : Array[SlotIdIdId]
+  i_id_i64 : Array[SlotIdIdI64]
+  i_id_id_i64 : Array[SlotIdIdIdI64]
+  n0 : Array[SlotI64]
+  n_id : Array[SlotI64Id]
+  n_id_i64 : Array[SlotI64IdI64]
+  d_id_i64 : Array[SlotF64IdI64]
+  v_size : Array[SlotVoidSize]
+  v_id_size : Array[SlotVoidIdSize]
+  inv : Array[SlotInvocation]
+}
+pub fn Methods::add_bool(Self, String, (Object) -> Bool) -> Self
+pub fn Methods::add_bool_id(Self, String, (Object, Object?) -> Bool) -> Self
+pub fn Methods::add_bool_id_id(Self, String, (Object, Object?, Object?) -> Bool) -> Self
+pub fn Methods::add_f64_id_i64(Self, String, (Object, Object?, Int64) -> Double) -> Self
+pub fn Methods::add_i64(Self, String, (Object) -> Int64) -> Self
+pub fn Methods::add_i64_id(Self, String, (Object, Object?) -> Int64) -> Self
+pub fn Methods::add_i64_id_i64(Self, String, (Object, Object?, Int64) -> Int64) -> Self
+pub fn Methods::add_id(Self, String, (Object) -> Object?) -> Self
+pub fn Methods::add_id_id(Self, String, (Object, Object?) -> Object?) -> Self
+pub fn Methods::add_id_id_i64(Self, String, (Object, Object?, Int64) -> Object?) -> Self
+pub fn Methods::add_id_id_id(Self, String, (Object, Object?, Object?) -> Object?) -> Self
+pub fn Methods::add_id_id_id_i64(Self, String, (Object, Object?, Object?, Int64) -> Object?) -> Self
+pub fn Methods::add_id_zone(Self, String, (Object) -> Object?) -> Self
+pub fn Methods::add_invocation(Self, String, Bytes, (Object, Invocation) -> Unit) -> Self
+pub fn Methods::add_protocol_bool_id(Self, Protocol, String, (Object, Object?) -> Bool) -> Result[Self, String]
+pub fn Methods::add_protocol_bool_id_exn(Self, Protocol, String, (Object, Object?) -> Bool) -> Self
+pub fn Methods::add_protocol_i64(Self, Protocol, String, (Object) -> Int64) -> Result[Self, String]
+pub fn Methods::add_protocol_i64_exn(Self, Protocol, String, (Object) -> Int64) -> Self
+pub fn Methods::add_protocol_i64_id(Self, Protocol, String, (Object, Object?) -> Int64) -> Result[Self, String]
+pub fn Methods::add_protocol_i64_id_exn(Self, Protocol, String, (Object, Object?) -> Int64) -> Self
+pub fn Methods::add_protocol_id_id_id_i64(Self, Protocol, String, (Object, Object?, Object?, Int64) -> Object?) -> Result[Self, String]
+pub fn Methods::add_protocol_id_id_id_i64_exn(Self, Protocol, String, (Object, Object?, Object?, Int64) -> Object?) -> Self
+pub fn Methods::add_protocol_void(Self, Protocol, String, (Object) -> Unit) -> Result[Self, String]
+pub fn Methods::add_protocol_void_exn(Self, Protocol, String, (Object) -> Unit) -> Self
+pub fn Methods::add_protocol_void_id(Self, Protocol, String, (Object, Object?) -> Unit) -> Result[Self, String]
+pub fn Methods::add_protocol_void_id_exn(Self, Protocol, String, (Object, Object?) -> Unit) -> Self
+pub fn Methods::add_protocol_void_id_size(Self, Protocol, String, (Object, Object?, Double, Double) -> Unit) -> Result[Self, String]
+pub fn Methods::add_protocol_void_id_size_exn(Self, Protocol, String, (Object, Object?, Double, Double) -> Unit) -> Self
+pub fn Methods::add_void(Self, String, (Object) -> Unit) -> Self
+pub fn Methods::add_void_id(Self, String, (Object, Object?) -> Unit) -> Self
+pub fn Methods::add_void_id_f64(Self, String, (Object, Object?, Double) -> Unit) -> Self
+pub fn Methods::add_void_id_i64(Self, String, (Object, Object?, Int64) -> Unit) -> Self
+pub fn Methods::add_void_id_id(Self, String, (Object, Object?, Object?) -> Unit) -> Self
+pub fn Methods::add_void_id_id_i64(Self, String, (Object, Object?, Object?, Int64) -> Unit) -> Self
+pub fn Methods::add_void_id_id_id(Self, String, (Object, Object?, Object?, Object?) -> Unit) -> Self
+pub fn Methods::add_void_id_id_id_i64(Self, String, (Object, Object?, Object?, Object?, Int64) -> Unit) -> Self
+pub fn Methods::add_void_id_rect(Self, String, (Object, Object?, Double, Double, Double, Double) -> Unit) -> Self
+pub fn Methods::add_void_id_size(Self, String, (Object, Object?, Double, Double) -> Unit) -> Self
+pub fn Methods::add_void_rect(Self, String, (Object, Double, Double, Double, Double) -> Unit) -> Self
+pub fn Methods::add_void_size(Self, String, (Object, Double, Double) -> Unit) -> Self
+pub fn Methods::host(Self) -> ClassHost
+pub fn Methods::install(Self, Class) -> Bool
+pub fn Methods::new() -> Self
+pub fn Methods::protocol_types(Self, Protocol, String, ImpSig) -> Result[Bytes, String]
+
+#external
+pub type NSAppleEventManagerSuspension
+pub fn NSAppleEventManagerSuspension::as_ptr(Self) -> Ptr
+pub fn NSAppleEventManagerSuspension::equal(Self, Self) -> Bool
+pub fn NSAppleEventManagerSuspension::from_ptr(Ptr) -> Self
+pub fn NSAppleEventManagerSuspension::not_equal(Self, Self) -> Bool
+pub impl Eq for NSAppleEventManagerSuspension
+
+pub type NSError
+pub fn NSError::as_object(Self) -> Object
+pub fn NSError::equal(Self, Self) -> Bool
+pub fn NSError::not_equal(Self, Self) -> Bool
+pub fn NSError::output(Self, &Logger) -> Unit
+pub fn NSError::to_string(Self) -> String
+pub impl Eq for NSError
+pub impl Show for NSError
+
+#external
+pub type NullableCFBox
+
+#external
+pub type NullableObject
+
+#external
+pub type NullableString
+
+pub type Object
+pub fn Object::as_object(Self) -> Self
+pub fn Object::equal(Self, Self) -> Bool
+pub fn Object::from_object(Self) -> Self
+pub fn Object::hash(Self) -> Int32
+pub fn Object::hash_combine(Self, Hasher) -> Unit
+pub fn Object::not_equal(Self, Self) -> Bool
+pub fn Object::output(Self, &Logger) -> Unit
+pub fn Object::static_class() -> Class?
+pub fn Object::tap(Self, (Self) -> Unit) -> Self
+pub fn Object::to_string(Self) -> String
+pub impl Eq for Object
+pub impl Hash for Object
+pub impl Show for Object
+pub impl ObjCObject for Object
+
+#external
+pub type OsWorkgroupMptAttr
+pub fn OsWorkgroupMptAttr::as_ptr(Self) -> Ptr
+pub fn OsWorkgroupMptAttr::equal(Self, Self) -> Bool
+pub fn OsWorkgroupMptAttr::from_ptr(Ptr) -> Self
+pub fn OsWorkgroupMptAttr::not_equal(Self, Self) -> Bool
+pub impl Eq for OsWorkgroupMptAttr
+
+pub(all) struct Out[T] {
+  mut val : T?
+}
+pub fn[T] Out::new() -> Self[T]
+pub fn[T] Out::with_value(T) -> Self[T]
+
+#external
+pub type Protocol
+pub fn Protocol::equal(Self, Self) -> Bool
+pub fn Protocol::lookup_str(String) -> Self?
+pub fn Protocol::not_equal(Self, Self) -> Bool
+pub impl Eq for Protocol
+
+#external
+pub type Ptr
+pub fn Ptr::addr(Self) -> Int64
+pub fn Ptr::copy_bytes_from(Self, Bytes, len? : Int32, offset? : Int64) -> Unit
+pub fn Ptr::copy_from(Self, Self, Int32) -> Unit
+pub fn Ptr::equal(Self, Self) -> Bool
+pub fn Ptr::fill(Self, Byte, Int32) -> Unit
+pub fn Ptr::from_addr(Int64) -> Self
+pub fn Ptr::is_null(Self) -> Bool
+pub fn Ptr::not_equal(Self, Self) -> Bool
+pub fn Ptr::null() -> Self
+pub fn Ptr::offset(Self, Int64) -> Self
+pub fn Ptr::read_bytes(Self, Int32) -> Bytes
+pub fn Ptr::read_f16(Self, offset? : Int64) -> Float
+pub fn Ptr::read_f32(Self, offset? : Int64) -> Float
+pub fn Ptr::read_f64(Self, offset? : Int64) -> Double
+pub fn Ptr::read_i16(Self, offset? : Int64) -> Int32
+pub fn Ptr::read_i32(Self, offset? : Int64) -> Int32
+pub fn Ptr::read_i64(Self, offset? : Int64) -> Int64
+pub fn Ptr::read_i8(Self, offset? : Int64) -> Int32
+pub fn Ptr::read_ptr(Self, Int64) -> Self
+pub fn Ptr::read_u16(Self, offset? : Int64) -> UInt16
+pub fn Ptr::read_u32(Self, offset? : Int64) -> UInt32
+pub fn Ptr::read_u64(Self, offset? : Int64) -> UInt64
+pub fn Ptr::read_u8(Self, offset? : Int64) -> Byte
+pub fn Ptr::write_bytes(Self, Bytes) -> Unit
+pub fn Ptr::write_f16(Self, Float, offset? : Int64) -> Unit
+pub fn Ptr::write_f32(Self, Float, offset? : Int64) -> Unit
+pub fn Ptr::write_f64(Self, Double, offset? : Int64) -> Unit
+pub fn Ptr::write_i16(Self, Int32, offset? : Int64) -> Unit
+pub fn Ptr::write_i32(Self, Int32, offset? : Int64) -> Unit
+pub fn Ptr::write_i64(Self, Int64, offset? : Int64) -> Unit
+pub fn Ptr::write_i8(Self, Int32, offset? : Int64) -> Unit
+pub fn Ptr::write_u16(Self, UInt16, offset? : Int64) -> Unit
+pub fn Ptr::write_u32(Self, UInt32, offset? : Int64) -> Unit
+pub fn Ptr::write_u64(Self, UInt64, offset? : Int64) -> Unit
+pub fn Ptr::write_u8(Self, Byte, offset? : Int64) -> Unit
+pub impl Eq for Ptr
+
+pub struct PtyMaster {
+  // private fields
+}
+pub fn PtyMaster::close(Self) -> Unit
+pub fn PtyMaster::fd(Self) -> Int32
+pub fn PtyMaster::open() -> Self raise PtyError
+pub fn PtyMaster::pts_name(Self) -> String
+pub fn PtyMaster::read(Self, FixedArray[Byte]) -> Int32 raise PtyError
+pub fn PtyMaster::set_winsize(Self, cols~ : Int32, rows~ : Int32) -> Unit raise PtyError
+pub fn PtyMaster::write(Self, BytesView) -> Int32 raise PtyError
+
+pub(all) enum RetainFamily {
+  Alloc
+  New
+  Copy
+  MutableCopy
+  Init
+  Other
+}
+
+pub(all) enum RootImp {
+  ClassNew
+  DoesNotRecognizeSelector
+  ForwardInvocation
+  ReleaseDisposes
+  RetainSelf
+  IdentityHash
+  IdentityIsEqual
+  CopyCreateInstance
+  CopySendNew
+}
+
+#external
+pub type Sel
+pub fn Sel::equal(Self, Self) -> Bool
+pub fn Sel::from_string(String) -> Self
+pub fn Sel::is_null(Self) -> Bool
+pub fn Sel::name(Self) -> Bytes
+pub fn Sel::not_equal(Self, Self) -> Bool
+pub fn Sel::null() -> Self
+pub fn Sel::output(Self, &Logger) -> Unit
+pub fn Sel::register(Bytes) -> Self
+pub fn Sel::to_string(Self) -> String
+pub impl Eq for Sel
+pub impl Show for Sel
+
+type SlotBool
+
+type SlotBoolId
+
+type SlotBoolIdId
+
+type SlotF64IdI64
+
+type SlotI64
+
+type SlotI64Id
+
+type SlotI64IdI64
+
+type SlotId
+
+type SlotIdId
+
+type SlotIdIdI64
+
+type SlotIdIdId
+
+type SlotIdIdIdI64
+
+type SlotInvocation
+
+type SlotUnit
+
+type SlotVoidId
+
+type SlotVoidIdF64
+
+type SlotVoidIdI64
+
+type SlotVoidIdId
+
+type SlotVoidIdIdI64
+
+type SlotVoidIdIdId
+
+type SlotVoidIdIdIdI64
+
+type SlotVoidIdRect
+
+type SlotVoidIdSize
+
+type SlotVoidRect
+
+type SlotVoidSize
+
+#external
+pub type SpeechChannel
+pub fn SpeechChannel::as_ptr(Self) -> Ptr
+pub fn SpeechChannel::equal(Self, Self) -> Bool
+pub fn SpeechChannel::from_ptr(Ptr) -> Self
+pub fn SpeechChannel::not_equal(Self, Self) -> Bool
+pub impl Eq for SpeechChannel
+
+#derive(Eq, Hash, @debug.Debug)
+pub(all) enum StatusKind {
+  OSStatus
+  CVReturn
+  IOReturn
+  KernReturn
+  CGError
+  CGLError
+}
+pub fn StatusKind::equal(Self, Self) -> Bool
+pub fn StatusKind::hash(Self) -> Int32
+pub fn StatusKind::hash_combine(Self, Hasher) -> Unit
+pub fn StatusKind::not_equal(Self, Self) -> Bool
+pub fn StatusKind::output(Self, &Logger) -> Unit
+pub fn StatusKind::to_repr(Self) -> @debug.Repr
+pub fn StatusKind::to_string(Self) -> String
+pub impl Show for StatusKind
+
+pub struct Subscription {
+  // private fields
+}
+pub fn Subscription::cancel(Self) -> Unit
+pub fn Subscription::combine(Array[Self]) -> Self
+pub fn Subscription::empty() -> Self
+pub fn Subscription::is_active(Self) -> Bool
+pub fn Subscription::new(() -> Unit) -> Self
+pub fn Subscription::with_active(() -> Unit, () -> Bool) -> Self
+
+#external
+pub type TXTRecord
+pub fn TXTRecord::as_ptr(Self) -> Ptr
+pub fn TXTRecord::equal(Self, Self) -> Bool
+pub fn TXTRecord::from_ptr(Ptr) -> Self
+pub fn TXTRecord::not_equal(Self, Self) -> Bool
+pub impl Eq for TXTRecord
+
+pub(all) enum TargetOs {
+  MacOS
+  IOS
+  TvOS
+  WatchOS
+  VisionOS
+  MacCatalyst
+}
+
+#external
+pub type TaskZoneInfoArray
+pub fn TaskZoneInfoArray::as_ptr(Self) -> Ptr
+pub fn TaskZoneInfoArray::equal(Self, Self) -> Bool
+pub fn TaskZoneInfoArray::from_ptr(Ptr) -> Self
+pub fn TaskZoneInfoArray::not_equal(Self, Self) -> Bool
+pub impl Eq for TaskZoneInfoArray
+
+#external
+pub type VmInfoObjectArray
+pub fn VmInfoObjectArray::as_ptr(Self) -> Ptr
+pub fn VmInfoObjectArray::equal(Self, Self) -> Bool
+pub fn VmInfoObjectArray::from_ptr(Ptr) -> Self
+pub fn VmInfoObjectArray::not_equal(Self, Self) -> Bool
+pub impl Eq for VmInfoObjectArray
+
+#external
+pub type VmnetNetworkConfigurationRef
+pub fn VmnetNetworkConfigurationRef::as_ptr(Self) -> Ptr
+pub fn VmnetNetworkConfigurationRef::equal(Self, Self) -> Bool
+pub fn VmnetNetworkConfigurationRef::from_ptr(Ptr) -> Self
+pub fn VmnetNetworkConfigurationRef::not_equal(Self, Self) -> Bool
+pub impl Eq for VmnetNetworkConfigurationRef
+
+#external
+pub type VmnetNetworkRef
+pub fn VmnetNetworkRef::as_ptr(Self) -> Ptr
+pub fn VmnetNetworkRef::equal(Self, Self) -> Bool
+pub fn VmnetNetworkRef::from_ptr(Ptr) -> Self
+pub fn VmnetNetworkRef::not_equal(Self, Self) -> Bool
+pub impl Eq for VmnetNetworkRef
+
+#external
+pub type VoucherMachMsgState
+pub fn VoucherMachMsgState::as_ptr(Self) -> Ptr
+pub fn VoucherMachMsgState::equal(Self, Self) -> Bool
+pub fn VoucherMachMsgState::from_ptr(Ptr) -> Self
+pub fn VoucherMachMsgState::not_equal(Self, Self) -> Bool
+pub impl Eq for VoucherMachMsgState
+
+pub struct WeakRef[T] {
+  // private fields
+}
+pub fn[T : ObjCObject] WeakRef::get(Self[T]) -> T?
+pub fn[T : ObjCObject] WeakRef::new(T) -> Self[T]
+
+type WeakStorage
+
+#external
+pub type XpcType
+pub fn XpcType::as_ptr(Self) -> Ptr
+pub fn XpcType::equal(Self, Self) -> Bool
+pub fn XpcType::from_ptr(Ptr) -> Self
+pub fn XpcType::not_equal(Self, Self) -> Bool
+pub impl Eq for XpcType
+
+// Type aliases
+
+// Traits
+pub(open) trait CEnum {
+  fn to_raw(Self) -> Int64
+  fn from_raw(Int64) -> Self
+}
+
+pub(open) trait IsCFType {
+  fn as_cftype(Self) -> CFType
+  fn from_cftype(CFType) -> Self
+}
+
+pub(open) trait MainThreadOnly : ObjCObject {
+  fn mtm(Self) -> MainThreadMarker
+}
+
+pub(open) trait ObjCObject {
+  fn as_object(Self) -> Object
+  fn from_object(Object) -> Self
+  fn static_class() -> Class?
+  fn tap(Self, (Self) -> Unit) -> Self = _
+}

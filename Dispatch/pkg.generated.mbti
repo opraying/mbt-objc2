@@ -1,0 +1,228 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/Dispatch"
+
+import {
+  "opraying/objc2/Objc2Runtime",
+}
+
+// Values
+pub const DISPATCH_VNODE_ATTRIB : UInt64 = 0x8
+
+pub const DISPATCH_VNODE_DELETE : UInt64 = 0x1
+
+pub const DISPATCH_VNODE_EXTEND : UInt64 = 0x4
+
+pub const DISPATCH_VNODE_FUNLOCK : UInt64 = 0x100
+
+pub const DISPATCH_VNODE_LINK : UInt64 = 0x10
+
+pub const DISPATCH_VNODE_RENAME : UInt64 = 0x20
+
+pub const DISPATCH_VNODE_REVOKE : UInt64 = 0x40
+
+pub const DISPATCH_VNODE_WRITE : UInt64 = 0x2
+
+pub fn dispatch_read(Int32, Int64, DispatchQueue, (DispatchData?, Int32) -> Unit) -> Unit
+
+pub fn dispatch_write(Int32, DispatchData, DispatchQueue, (DispatchData?, Int32) -> Unit) -> Unit
+
+// Errors
+
+// Types and methods
+pub struct DispatchData(@Objc2Runtime.Object)
+pub fn DispatchData::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn DispatchData::as_object(Self) -> @Objc2Runtime.Object
+pub fn DispatchData::concat(Self, Self) -> Self
+pub fn DispatchData::empty() -> Self
+pub fn DispatchData::equal(Self, Self) -> Bool
+pub fn DispatchData::from_bytes_view(BytesView) -> Self
+pub fn DispatchData::from_object(@Objc2Runtime.Object) -> Self
+pub fn DispatchData::hash(Self) -> Int32
+pub fn DispatchData::hash_combine(Self, Hasher) -> Unit
+pub fn DispatchData::not_equal(Self, Self) -> Bool
+pub fn DispatchData::of_bytes(Bytes) -> Self
+pub fn DispatchData::output(Self, &Logger) -> Unit
+pub fn DispatchData::size(Self) -> Int64
+pub fn DispatchData::static_class() -> @Objc2Runtime.Class?
+pub fn DispatchData::subrange(Self, Int64, Int64) -> Self
+pub fn DispatchData::tap(Self, (Self) -> Unit) -> Self
+pub fn DispatchData::to_bytes(Self) -> Bytes
+pub fn DispatchData::to_string(Self) -> String
+pub impl Eq for DispatchData
+pub impl Hash for DispatchData
+pub impl Show for DispatchData
+pub impl @Objc2Runtime.ObjCObject for DispatchData
+
+pub struct DispatchGroup(@Objc2Runtime.Object)
+pub fn DispatchGroup::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn DispatchGroup::as_object(Self) -> @Objc2Runtime.Object
+pub fn DispatchGroup::async_block(Self, DispatchQueue, @Objc2Runtime.Block) -> Unit
+pub fn DispatchGroup::enter(Self) -> Unit
+pub fn DispatchGroup::equal(Self, Self) -> Bool
+pub fn DispatchGroup::exec_async(Self, DispatchQueue, () -> Unit) -> Unit
+pub fn DispatchGroup::from_object(@Objc2Runtime.Object) -> Self
+pub fn DispatchGroup::hash(Self) -> Int32
+pub fn DispatchGroup::hash_combine(Self, Hasher) -> Unit
+pub fn DispatchGroup::leave(Self) -> Unit
+pub fn DispatchGroup::new() -> Self
+pub fn DispatchGroup::not_equal(Self, Self) -> Bool
+pub fn DispatchGroup::notify(Self, DispatchQueue, () -> Unit) -> Unit
+pub fn DispatchGroup::notify_block(Self, DispatchQueue, @Objc2Runtime.Block) -> Unit
+pub fn DispatchGroup::output(Self, &Logger) -> Unit
+pub fn DispatchGroup::static_class() -> @Objc2Runtime.Class?
+pub fn DispatchGroup::tap(Self, (Self) -> Unit) -> Self
+pub fn DispatchGroup::to_string(Self) -> String
+pub async fn DispatchGroup::wait_async(Self, queue? : DispatchQueue) -> Unit
+pub impl Eq for DispatchGroup
+pub impl Hash for DispatchGroup
+pub impl Show for DispatchGroup
+pub impl @Objc2Runtime.ObjCObject for DispatchGroup
+
+pub struct DispatchIO(@Objc2Runtime.Object)
+pub fn DispatchIO::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn DispatchIO::as_object(Self) -> @Objc2Runtime.Object
+pub fn DispatchIO::close(Self, stop? : Bool) -> Unit
+pub fn DispatchIO::descriptor(Self) -> Int32
+pub fn DispatchIO::equal(Self, Self) -> Bool
+pub fn DispatchIO::from_object(@Objc2Runtime.Object) -> Self
+pub fn DispatchIO::hash(Self) -> Int32
+pub fn DispatchIO::hash_combine(Self, Hasher) -> Unit
+pub fn DispatchIO::not_equal(Self, Self) -> Bool
+pub fn DispatchIO::output(Self, &Logger) -> Unit
+pub fn DispatchIO::read(Self, Int64, Int64, DispatchQueue, (Bool, DispatchData?, Int32) -> Unit) -> Unit
+pub fn DispatchIO::set_high_water(Self, Int64) -> Unit
+pub fn DispatchIO::set_low_water(Self, Int64) -> Unit
+pub fn DispatchIO::static_class() -> @Objc2Runtime.Class?
+pub fn DispatchIO::stream(Int32, DispatchQueue, kind? : DispatchIOType, cleanup? : (Int32) -> Unit) -> Self?
+pub fn DispatchIO::tap(Self, (Self) -> Unit) -> Self
+pub fn DispatchIO::to_string(Self) -> String
+pub fn DispatchIO::with_path(String, Int32, DispatchQueue, mode? : Int32, kind? : DispatchIOType, cleanup? : (Int32) -> Unit) -> Self?
+pub fn DispatchIO::write(Self, Int64, DispatchData, DispatchQueue, (Bool, DispatchData?, Int32) -> Unit) -> Unit
+pub impl Eq for DispatchIO
+pub impl Hash for DispatchIO
+pub impl Show for DispatchIO
+pub impl @Objc2Runtime.ObjCObject for DispatchIO
+
+#derive(Eq)
+pub(all) enum DispatchIOType {
+  Stream
+  Random
+}
+pub fn DispatchIOType::equal(Self, Self) -> Bool
+pub fn DispatchIOType::not_equal(Self, Self) -> Bool
+
+pub(all) enum DispatchQoS {
+  UserInteractive
+  UserInitiated
+  Default
+  Utility
+  Background
+}
+pub fn DispatchQoS::equal(Self, Self) -> Bool
+pub fn DispatchQoS::not_equal(Self, Self) -> Bool
+pub fn DispatchQoS::output(Self, &Logger) -> Unit
+pub fn DispatchQoS::to_string(Self) -> String
+pub impl Eq for DispatchQoS
+pub impl Show for DispatchQoS
+
+pub struct DispatchQueue(@Objc2Runtime.Object)
+pub fn DispatchQueue::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub async fn DispatchQueue::after_ms_async(Self, Int64) -> Unit
+pub fn DispatchQueue::after_ms_main(Int64, () -> Unit) -> Unit
+pub fn DispatchQueue::after_ns_block(Self, Int64, @Objc2Runtime.Block) -> Unit
+pub fn DispatchQueue::apply(Self, Int32, (Int32) -> Unit raise?) -> Unit raise?
+pub fn DispatchQueue::apply_auto(Int32, (Int32) -> Unit raise?) -> Unit raise?
+pub fn DispatchQueue::as_object(Self) -> @Objc2Runtime.Object
+pub fn DispatchQueue::async_background(() -> Unit) -> Unit
+pub fn DispatchQueue::async_block(Self, @Objc2Runtime.Block) -> Unit
+pub fn DispatchQueue::async_global(qos? : DispatchQoS, () -> Unit) -> Unit
+pub fn DispatchQueue::async_main(() -> Unit) -> Unit
+pub async fn DispatchQueue::barrier_async(Self) -> Unit
+pub fn DispatchQueue::barrier_async_block(Self, @Objc2Runtime.Block) -> Unit
+pub fn DispatchQueue::barrier_sync_block(Self, @Objc2Runtime.Block) -> Unit
+pub fn DispatchQueue::concurrent(String, qos? : DispatchQoS) -> Self
+pub fn DispatchQueue::equal(Self, Self) -> Bool
+pub fn DispatchQueue::exec_after_ms(Self, Int64, () -> Unit) -> Unit
+pub fn DispatchQueue::exec_async(Self, () -> Unit) -> Unit
+pub fn DispatchQueue::exec_barrier_async(Self, () -> Unit) -> Unit
+pub fn[T] DispatchQueue::exec_barrier_sync(Self, () -> T raise?) -> T raise?
+pub fn[T, E : Error] DispatchQueue::exec_barrier_sync_try(Self, () -> T raise E) -> T raise E
+pub fn[T] DispatchQueue::exec_sync(Self, () -> T raise?) -> T raise?
+pub fn[T] DispatchQueue::exec_sync_global(qos? : DispatchQoS, () -> T raise?) -> T raise?
+pub fn[T, E : Error] DispatchQueue::exec_sync_try(Self, () -> T raise E) -> T raise E
+pub fn DispatchQueue::from_object(@Objc2Runtime.Object) -> Self
+pub fn DispatchQueue::global(qos? : DispatchQoS) -> Self
+pub fn DispatchQueue::hash(Self) -> Int32
+pub fn DispatchQueue::hash_combine(Self, Hasher) -> Unit
+pub fn DispatchQueue::label(Self) -> String
+pub fn DispatchQueue::main() -> Self
+pub fn[T, U] DispatchQueue::map_batch(Self, Array[T], (T) -> U raise?) -> Array[U] raise?
+pub fn DispatchQueue::not_equal(Self, Self) -> Bool
+pub fn DispatchQueue::output(Self, &Logger) -> Unit
+pub fn DispatchQueue::serial(String, qos? : DispatchQoS) -> Self
+pub fn DispatchQueue::static_class() -> @Objc2Runtime.Class?
+pub async fn[T] DispatchQueue::submit_async(Self, () -> T) -> T
+pub fn[R] DispatchQueue::sync(Self, () -> R raise?) -> R raise?
+pub fn DispatchQueue::sync_block(Self, @Objc2Runtime.Block) -> Unit
+pub fn[T] DispatchQueue::sync_main(() -> T raise?) -> T raise?
+pub fn[T, E : Error] DispatchQueue::sync_main_try(() -> T raise E) -> T raise E
+pub fn DispatchQueue::tap(Self, (Self) -> Unit) -> Self
+pub fn DispatchQueue::to_string(Self) -> String
+pub impl Eq for DispatchQueue
+pub impl Hash for DispatchQueue
+pub impl Show for DispatchQueue
+pub impl @Objc2Runtime.ObjCObject for DispatchQueue
+
+pub struct DispatchSemaphore(@Objc2Runtime.Object)
+pub fn DispatchSemaphore::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn DispatchSemaphore::as_object(Self) -> @Objc2Runtime.Object
+pub fn DispatchSemaphore::equal(Self, Self) -> Bool
+pub fn DispatchSemaphore::from_object(@Objc2Runtime.Object) -> Self
+pub fn DispatchSemaphore::hash(Self) -> Int32
+pub fn DispatchSemaphore::hash_combine(Self, Hasher) -> Unit
+pub fn DispatchSemaphore::new(value? : Int64) -> Self
+pub fn DispatchSemaphore::not_equal(Self, Self) -> Bool
+pub fn DispatchSemaphore::output(Self, &Logger) -> Unit
+pub fn DispatchSemaphore::signal(Self) -> Bool
+pub fn DispatchSemaphore::static_class() -> @Objc2Runtime.Class?
+pub fn DispatchSemaphore::tap(Self, (Self) -> Unit) -> Self
+pub fn DispatchSemaphore::to_string(Self) -> String
+pub fn DispatchSemaphore::wait(Self) -> Unit
+pub fn DispatchSemaphore::wait_ms(Self, Int64) -> Bool
+pub impl Eq for DispatchSemaphore
+pub impl Hash for DispatchSemaphore
+pub impl Show for DispatchSemaphore
+pub impl @Objc2Runtime.ObjCObject for DispatchSemaphore
+
+pub struct DispatchSource {
+  // private fields
+}
+pub fn DispatchSource::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn DispatchSource::as_object(Self) -> @Objc2Runtime.Object
+pub fn DispatchSource::cancel(Self) -> Unit
+pub fn DispatchSource::data(Self) -> UInt64
+pub fn DispatchSource::equal(Self, Self) -> Bool
+pub fn DispatchSource::from_object(@Objc2Runtime.Object) -> Self
+pub fn DispatchSource::hash(Self) -> Int32
+pub fn DispatchSource::hash_combine(Self, Hasher) -> Unit
+pub fn DispatchSource::is_cancelled(Self) -> Bool
+pub fn DispatchSource::not_equal(Self, Self) -> Bool
+pub fn DispatchSource::output(Self, &Logger) -> Unit
+pub fn DispatchSource::resume_(Self) -> Unit
+pub fn DispatchSource::set_cancel_handler(Self, () -> Unit) -> Unit
+pub fn DispatchSource::set_event_handler(Self, () -> Unit) -> Unit
+pub fn DispatchSource::static_class() -> @Objc2Runtime.Class?
+pub fn DispatchSource::suspend(Self) -> Unit
+pub fn DispatchSource::tap(Self, (Self) -> Unit) -> Self
+pub fn DispatchSource::timer(DispatchQueue, Int64, Int64, () -> Unit) -> Self
+pub fn DispatchSource::to_string(Self) -> String
+pub fn DispatchSource::vnode(Int32, UInt64, DispatchQueue, (UInt64) -> Unit) -> Self?
+pub fn DispatchSource::watch_path(String, UInt64, DispatchQueue, (UInt64) -> Unit) -> Self?
+pub impl Eq for DispatchSource
+pub impl Hash for DispatchSource
+pub impl Show for DispatchSource
+pub impl @Objc2Runtime.ObjCObject for DispatchSource
+
+// Type aliases
+
+// Traits

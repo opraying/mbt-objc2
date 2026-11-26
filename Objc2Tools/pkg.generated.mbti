@@ -1,0 +1,489 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/Objc2Tools"
+
+// Values
+pub const CFTYPE_USING : String = "\n///|\n/// Generated code uses `CFType` (see Objc2Tools `needs_cftype_using`).\npub using @Objc2Runtime { type CFType }\n"
+
+pub const CORE_FOUNDATION_SDK_SRC : String = "#import <CoreFoundation/CoreFoundation.h>\n"
+
+pub const CORE_VIDEO_SDK_SRC : String = "#import <CoreVideo/CVMetalTextureCache.h>\n"
+
+pub const DOC_LINKS_PATH : String = "Objc2Tools/doc-links.tsv"
+
+pub const EMIT_SCHEMA : String = "142"
+
+pub const FOUNDATION_SDK_SRC : String = "#import <Foundation/Foundation.h>\n"
+
+pub const IO_SURFACE_SDK_SRC : String = "#import <IOSurface/IOSurfaceRef.h>\n"
+
+pub const IR_CACHE_SCHEMA : String = "hir27"
+
+pub const METAL_SDK_SRC : String = "#import <Metal/Metal.h>\n"
+
+pub const OPAQUE_OWNERS_PATH : String = "Objc2Tools/opaque-owners.tsv"
+
+pub const QUARTZ_CORE_SDK_SRC : String = "#import <QuartzCore/CAMetalLayer.h>\n"
+
+pub const README_HAND_MARKER : String = "<!-- hand-written: kept by the generator -->"
+
+pub fn add_available_twins(String, String) -> String
+
+pub fn add_cf_receiver_methods(String, String, String) -> String
+
+pub fn add_dispatch_externals(TranslationConfig, String) -> Unit
+
+pub fn add_labelled_forms(String, String) -> String
+
+pub fn add_object_handles(String, String, Map[String, String]) -> String
+
+pub fn clean_doc(String) -> Array[String]
+
+pub fn common_ancestor(String, Map[String, String], String, Map[String, String]) -> String?
+
+pub fn compute_opaque_table(Map[String, Bool], (String) -> Bool, (String, String) -> Bool, taken? : (String, String) -> Bool) -> (Map[String, String], Map[String, String], Map[String, String], Map[String, String])
+
+pub fn compute_pkg_imports(String, TranslationConfig, String, String, Map[String, TranslationConfig], PlatformTarget) -> Array[String]
+
+pub fn crate_package(String) -> String
+
+pub fn current_doc_links_digest() -> String
+
+pub fn current_opaque_table_text() -> String
+
+pub fn default_union_targets() -> Array[PlatformTarget]
+
+pub fn dep_closure(String, Map[String, TranslationConfig]) -> Map[String, Bool]
+
+pub fn emit(HeaderIr, String) -> Result[Emitted, String]
+
+pub fn emit_classes_sidecar_load(String, Map[String, String]) -> Bool
+
+pub fn emit_classes_sidecar_store(String, Array[String]) -> Unit
+
+pub fn emit_opaques_sidecar_load(String, Map[String, Bool]) -> Bool
+
+pub fn emit_opaques_sidecar_store(String, Map[String, Bool], Map[String, String]) -> Unit
+
+pub fn emit_stamp_digest(String) -> String
+
+pub fn emit_stamp_material(TranslateUnit, Array[Slice], TranslationConfig, String, String) -> String
+
+pub fn emit_stamp_reset_stats() -> Unit
+
+pub fn emit_stamp_skip_count() -> Int32
+
+pub fn emit_stamp_store(TranslateUnit, Array[Slice], TranslationConfig) -> Unit
+
+pub fn emit_stamp_try_skip(TranslateUnit, Array[Slice], TranslationConfig, Map[String, String]) -> Bool
+
+pub fn emit_union(UnionResult, String, TranslationConfig, PlatformTarget) -> Result[(HeaderIr, Emitted, Array[String]), String]
+
+pub fn emit_with_config(HeaderIr, String, TranslationConfig) -> Result[Emitted, String]
+
+pub fn ensure_doc_links_loaded() -> Unit
+
+pub fn file_exists_nonempty(String) -> Bool
+
+pub fn fill_known_from_generated(Map[String, String]) -> Unit
+
+pub fn foundation_nsgeometry_ios_c() -> String
+
+pub fn foundation_nsgeometry_ios_mbt() -> String
+
+pub fn gen_json_phase_ms() -> (UInt64, UInt64, UInt64)
+
+pub fn gen_phase_add_emit_ms(UInt64) -> Unit
+
+pub fn gen_phase_add_json_build_ms(UInt64) -> Unit
+
+pub fn gen_phase_add_json_parse_ms(UInt64) -> Unit
+
+pub fn gen_phase_add_json_read_ms(UInt64) -> Unit
+
+pub fn gen_phase_add_parse_ms(UInt64) -> Unit
+
+pub fn gen_phase_add_write_ms(UInt64) -> Unit
+
+pub fn gen_phase_ms() -> (UInt64, UInt64, UInt64)
+
+pub fn gen_timing_enabled() -> Bool
+
+pub fn generated_owned_classes(String) -> Array[String]
+
+pub fn host_arch() -> String
+
+pub fn implicit_foundation(String, Map[String, TranslationConfig]) -> Bool
+
+pub fn ir_cache_load_hir(String) -> Bytes?
+
+pub fn ir_cache_log(String) -> Unit
+
+pub fn ir_cache_note_hit(String) -> Unit
+
+pub fn ir_cache_note_miss(String) -> Unit
+
+pub fn ir_cache_path(String, String, String, String, Bool, String) -> String
+
+pub fn ir_cache_reset_stats() -> Unit
+
+pub fn ir_cache_stats() -> (Int32, Int32)
+
+pub fn ir_cache_store_hir(String, HeaderIr) -> Unit
+
+pub fn ir_json(String, String) -> String
+
+pub fn known_add(Map[String, String], String, String) -> Unit
+
+pub fn known_base(String) -> String
+
+pub fn known_owners_for(Map[String, String], Map[String, Bool], (String) -> Bool) -> Map[String, String]
+
+pub fn list_translation_configs() -> Array[String]
+
+pub fn load_config_file(String) -> Result[TranslationConfig, String]
+
+pub fn load_doc_links() -> Unit
+
+pub fn load_known_file(String, Map[String, String]) -> Unit
+
+pub fn load_opaque_table() -> Unit
+
+pub fn localize_pkg_refs(String, String) -> String
+
+pub fn merge_slices(Array[SliceIr], String) -> (HeaderIr, Array[String])
+
+pub fn merge_union(Array[SliceIr], String) -> UnionResult
+
+pub fn needs_cftype_using(String, String, String) -> Bool
+
+pub fn note_opaque_decl_fw(String, String) -> Unit
+
+pub fn note_opaque_refs(String, Array[HeaderIr]) -> Unit
+
+pub fn note_opaque_users_from_text(String, String) -> Unit
+
+pub fn only_closure(Array[String], Bool, Map[String, TranslationConfig]) -> Map[String, Bool]
+
+pub fn opaque_decl_pkg(String) -> String?
+
+pub fn opaque_ident(String) -> String
+
+pub fn opaque_pkg(String) -> String
+
+pub fn opaque_raw(String) -> String
+
+pub fn opaque_ref(String, String) -> String
+
+pub fn opaque_typedef_frameworks(Array[HeaderIr]) -> Map[String, String]
+
+pub fn opaques_path(String) -> String
+
+pub fn package_readme(String) -> String
+
+pub fn parse_cli_only(Array[String]) -> (Array[String], Bool)
+
+pub fn parse_cli_slices(Array[String]) -> Result[Array[PlatformTarget], String]
+
+pub fn parse_cli_target(Array[String], String?) -> Result[PlatformTarget, String]
+
+pub fn parse_config(String) -> Result[TranslationConfig, String]
+
+pub fn parse_doc_links(String) -> (Map[String, String], String)
+
+pub fn parse_header(String, String) -> Result[HeaderIr, String]
+
+pub fn parse_header_file(String) -> Result[HeaderIr, String]
+
+pub fn parse_header_with_target(String, String, String, String, Bool, Array[String]) -> Result[HeaderIr, String]
+
+pub fn parse_opaque_table(String) -> (Map[String, String], Map[String, String], Map[String, String])
+
+pub fn partial_functions(Array[SliceIr], Array[PlatformTarget]) -> Array[String]
+
+pub fn pkg_has_moon_pkg(String) -> Bool
+
+pub fn pkg_has_test_mbt(String) -> Bool
+
+pub fn platform_branch_c(String, String, PlatformTarget) -> String
+
+pub fn qualified_opaque(String) -> (String, String)?
+
+pub fn read_bytes_file(String) -> Bytes?
+
+pub fn read_pkg_handwritten_mbt(String) -> String
+
+pub fn read_utf8_file(String) -> Result[String, String]
+
+pub fn rename_method_tokens(String, Map[String, String]) -> String
+
+pub fn render_opaque_table(Map[String, String], Map[String, String], blocked? : Map[String, String], rename? : Map[String, String]) -> String
+
+pub fn render_target_moon_pkg(String, String, String, Array[String], lib_refs? : Array[String], debug? : Bool) -> String
+
+pub fn reset_method_selectors() -> Unit
+
+pub fn retain_family(String) -> RetainFamily
+
+pub fn rewrite_cftype_params(String) -> String
+
+pub fn rewrite_completion_names(String, String) -> String
+
+pub fn rewrite_error_methods(String, String) -> String
+
+pub fn rewrite_nsstring_params(String) -> String
+
+pub fn rewrite_nsstring_returns(String, TranslationConfig) -> String
+
+pub fn rewrite_trailing_optionals(String) -> String
+
+pub fn run_stamp_digest(Array[Slice], Array[TranslateUnit]) -> String?
+
+pub fn run_stamp_store(Array[Slice], Array[TranslateUnit]) -> Unit
+
+pub fn run_stamp_try_skip(Array[Slice], Array[TranslateUnit]) -> Bool
+
+pub fn scan_mbt_pkg_refs(String, String, Map[String, Bool]) -> Array[String]
+
+pub fn sdk_dev_frameworks_dir(String) -> String?
+
+pub fn sdk_framework_headers(String, String, Bool) -> Array[String]
+
+pub fn sdk_framework_link_kind(String, String, Bool) -> Int32
+
+pub fn sdk_root() -> String?
+
+pub fn sdk_root_for(String) -> String?
+
+pub fn set_doc_links(Map[String, String], String) -> Unit
+
+pub fn set_opaque_renames(Map[String, String]) -> Unit
+
+pub fn set_opaque_table(Map[String, String], Map[String, String]) -> Unit
+
+pub fn toml_external_packages(String, Map[String, TranslationConfig]) -> Array[String]
+
+pub fn topo_pkg_waves() -> Array[Array[String]]
+
+pub fn topo_sdk_waves(Array[TranslateUnit]) -> Array[Array[TranslateUnit]]
+
+pub fn translate_units() -> Array[TranslateUnit]
+
+pub fn uikit_unsupported_stub_mbt() -> String
+
+pub fn unit_slice_source(TranslateUnit, TranslationConfig, String, String, Bool) -> String
+
+pub fn widen_type(TypeIr, Map[String, String], TypeIr, Map[String, String]) -> TypeIr?
+
+pub fn write_bytes_file(String, Bytes) -> Result[Unit, String]
+
+pub fn write_known_file(String, Map[String, String]) -> Unit
+
+pub fn write_package_readmes() -> Int32
+
+pub fn write_utf8_file(String, String) -> Result[Unit, String]
+
+// Errors
+
+// Types and methods
+#derive(Eq)
+pub struct ArgIr {
+  name : String
+  ty : TypeIr
+}
+pub fn ArgIr::equal(Self, Self) -> Bool
+pub fn ArgIr::not_equal(Self, Self) -> Bool
+
+type AvailEntry
+
+type AvailReq
+
+#derive(Eq)
+pub struct ClassIr {
+  name : String
+  super_name : String?
+  framework : String
+  methods : Array[MethodIr]
+}
+pub fn ClassIr::equal(Self, Self) -> Bool
+pub fn ClassIr::not_equal(Self, Self) -> Bool
+
+#derive(Eq)
+pub struct ConstIr {
+  name : String
+  value : Int64
+  framework : String
+  encode : String
+  group : String
+  options : Bool
+  text : String
+}
+pub fn ConstIr::equal(Self, Self) -> Bool
+pub fn ConstIr::not_equal(Self, Self) -> Bool
+
+#derive(Eq)
+pub struct Emitted {
+  c : String
+  mbt : String
+  native_stub : String
+  skips : Array[String]
+}
+pub fn Emitted::equal(Self, Self) -> Bool
+pub fn Emitted::not_equal(Self, Self) -> Bool
+
+type EmittedSyncMeth
+
+#derive(Eq)
+pub struct FnIr {
+  name : String
+  framework : String
+  return_ty : TypeIr
+  args : Array[ArgIr]
+}
+pub fn FnIr::equal(Self, Self) -> Bool
+pub fn FnIr::not_equal(Self, Self) -> Bool
+
+#derive(Eq)
+pub struct HeaderIr {
+  classes : Array[ClassIr]
+  functions : Array[FnIr]
+  constants : Array[ConstIr]
+  docs : Map[String, String]
+}
+pub fn HeaderIr::class(Self, String) -> ClassIr?
+pub fn HeaderIr::constant(Self, String) -> ConstIr?
+pub fn HeaderIr::emit(Self, String) -> Result[Emitted, String]
+pub fn HeaderIr::emit_with_config(Self, String, TranslationConfig) -> Result[Emitted, String]
+pub fn HeaderIr::equal(Self, Self) -> Bool
+pub fn HeaderIr::from_hir_bytes(Bytes) -> Result[Self, String]
+pub fn HeaderIr::from_json_text(String) -> Result[Self, String]
+pub fn HeaderIr::function(Self, String) -> FnIr?
+pub fn HeaderIr::not_equal(Self, Self) -> Bool
+pub fn HeaderIr::to_hir_bytes(Self) -> Bytes
+
+type HirBuf
+
+type HirReader
+
+#derive(Eq)
+pub struct MethodIr {
+  class_method : Bool
+  selector : String
+  return_ty : TypeIr
+  args : Array[ArgIr]
+}
+pub fn MethodIr::equal(Self, Self) -> Bool
+pub fn MethodIr::not_equal(Self, Self) -> Bool
+
+#derive(Eq)
+pub(all) enum PlatformTarget {
+  MacOS
+  IOS
+  IOSSim
+  VisionOS
+  VisionOSSim
+  TvOS
+  TvOSSim
+  WatchOS
+  WatchOSSim
+  MacCatalyst
+}
+pub fn PlatformTarget::clang_target(Self, String) -> String
+pub fn PlatformTarget::config_key(Self) -> String
+pub fn PlatformTarget::equal(Self, Self) -> Bool
+pub fn PlatformTarget::is_catalyst(Self) -> Bool
+pub fn PlatformTarget::name(Self) -> String
+pub fn PlatformTarget::not_equal(Self, Self) -> Bool
+pub fn PlatformTarget::parse(String) -> Result[Self, String]
+pub fn PlatformTarget::sdk_name(Self) -> String
+
+pub(all) enum RetainFamily {
+  Alloc
+  New
+  Copy
+  MutableCopy
+  Init
+  Other
+}
+
+type SendTrampoline
+
+type Slice
+
+pub struct SliceIr {
+  target : PlatformTarget
+  ir : HeaderIr
+}
+
+pub(all) struct TranslateUnit {
+  sdk : Bool
+  header : String
+  source : String
+  config : String
+  stub : String
+  c_out : String
+  mbt_out : String
+  snippet_out : String
+}
+
+pub struct TranslationConfig {
+  allowlist : Map[String, Bool]
+  class_skipped : Map[String, Bool]
+  method_skipped : Map[String, Bool]
+  fn_skipped : Map[String, Bool]
+  module_skipped : Map[String, Bool]
+  method_renamed : Map[String, String]
+  typedef_renamed : Map[String, String]
+  method_unsafe : Map[String, Bool]
+  class_subclassable : Map[String, Bool]
+  return_nullability : Map[String, String]
+  arg_nullability : Map[String, String]
+  root_class : Map[String, String]
+  struct_fields : Map[String, Array[String]]
+  unit : Map[String, String]
+  platforms : Map[String, String]
+  clang_flags : Array[String]
+  required_crates : Array[String]
+  cargo_crates : Array[String]
+  toml_external : Map[String, String]
+  external_class : Map[String, String]
+  main_thread_only : Map[String, Bool]
+  handwritten_methods : Map[String, Bool]
+  long_tail : Map[String, Bool]
+  weak_fns : Map[String, Bool]
+  mut emit_mbt : Bool
+  mut doc_links : Bool
+  mut strings_bridged : Bool
+  strings_skip : Map[String, Bool]
+}
+pub fn TranslationConfig::add_external(Self, String, String) -> Unit
+pub fn TranslationConfig::apply(Self, HeaderIr) -> HeaderIr
+pub fn TranslationConfig::dep_packages(Self) -> Array[String]
+pub fn TranslationConfig::empty() -> Self
+pub fn TranslationConfig::header_defines(Self) -> Array[String]
+pub fn TranslationConfig::is_external(Self, String) -> Bool
+pub fn TranslationConfig::note_cargo_toml(Self, String) -> Unit
+pub fn TranslationConfig::note_handwritten_mbt(Self, String) -> Unit
+pub fn TranslationConfig::own_emitted_classes(Self, HeaderIr) -> Array[String]
+pub fn TranslationConfig::qualify(Self, String) -> String
+pub fn TranslationConfig::required_packages(Self) -> Array[String]
+pub fn TranslationConfig::supports_target(Self, PlatformTarget) -> Bool
+
+#derive(Eq)
+pub struct TypeIr {
+  spelling : String
+  encode : String
+  nullability : String?
+}
+pub fn TypeIr::equal(Self, Self) -> Bool
+pub fn TypeIr::not_equal(Self, Self) -> Bool
+
+pub struct UnionResult {
+  ir : HeaderIr
+  alt : HeaderIr
+  long_tail : Array[String]
+  notes : Array[String]
+}
+
+// Type aliases
+
+// Traits

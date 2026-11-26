@@ -1,0 +1,492 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/DeviceDiscoveryExtension"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Objc2Runtime",
+  "opraying/objc2/UniformTypeIdentifiers",
+}
+
+// Values
+pub const DDDeviceCategoryAccessorySetup : Int64 = 6
+
+pub const DDDeviceCategoryDesktopComputer : Int64 = 5
+
+pub const DDDeviceCategoryHiFiSpeaker : Int64 = 0
+
+pub const DDDeviceCategoryHiFiSpeakerMultiple : Int64 = 1
+
+pub const DDDeviceCategoryLaptopComputer : Int64 = 4
+
+pub const DDDeviceCategoryTV : Int64 = 3
+
+pub const DDDeviceCategoryTVWithMediaBox : Int64 = 2
+
+pub const DDDeviceMediaPlaybackStateNoContent : Int64 = 0
+
+pub const DDDeviceMediaPlaybackStatePaused : Int64 = 1
+
+pub const DDDeviceMediaPlaybackStatePlaying : Int64 = 2
+
+pub const DDDeviceProtocolDIAL : Int64 = 1
+
+pub const DDDeviceProtocolInvalid : Int64 = 0
+
+pub const DDDeviceStateActivated : Int64 = 20
+
+pub const DDDeviceStateActivating : Int64 = 10
+
+pub const DDDeviceStateAuthorized : Int64 = 25
+
+pub const DDDeviceStateInvalid : Int64 = 0
+
+pub const DDDeviceStateInvalidating : Int64 = 30
+
+pub const DDDeviceWiFiAwareServiceRolePublisher : Int64 = 20
+
+pub const DDDeviceWiFiAwareServiceRoleSubscriber : Int64 = 10
+
+pub const DDErrorCodeBadParameter : Int64 = 350001
+
+pub const DDErrorCodeInternal : Int64 = 350004
+
+pub const DDErrorCodeMissingEntitlement : Int64 = 350005
+
+pub const DDErrorCodeNext : Int64 = 350007
+
+pub const DDErrorCodePermission : Int64 = 350006
+
+pub const DDErrorCodeSuccess : Int64 = 0
+
+pub const DDErrorCodeTimeout : Int64 = 350003
+
+pub const DDErrorCodeUnknown : Int64 = 350000
+
+pub const DDErrorCodeUnsupported : Int64 = 350002
+
+pub const DDEventTypeDeviceChanged : Int64 = 42
+
+pub const DDEventTypeDeviceFound : Int64 = 40
+
+pub const DDEventTypeDeviceLost : Int64 = 41
+
+pub const DDEventTypeUnknown : Int64 = 0
+
+pub fn dd_device_category_to_string(DDDeviceCategory) -> String
+
+pub fn dd_device_media_playback_state_to_string(DDDeviceMediaPlaybackState) -> String
+
+pub fn dd_device_protocol_string_dial() -> String?
+
+pub fn dd_device_protocol_string_invalid() -> String?
+
+pub fn dd_device_protocol_to_string(DDDeviceProtocol) -> String
+
+pub fn dd_device_state_to_string(DDDeviceState) -> String
+
+pub fn dd_error_domain() -> String?
+
+pub fn dd_event_type_to_string(DDEventType) -> String
+
+// Errors
+
+// Types and methods
+pub struct DDDevice(@Objc2Runtime.Object)
+pub fn DDDevice::access_instance_variables_directly() -> Bool
+pub fn DDDevice::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn DDDevice::alloc() -> Self
+pub fn DDDevice::as_dddevice(Self) -> Self
+pub fn DDDevice::as_nsobject(Self) -> @Foundation.NSObject
+pub fn DDDevice::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] DDDevice::automatically_notifies_observers_for_key(S) -> Bool
+pub fn DDDevice::bluetooth_identifier(Self) -> @Foundation.NSUUID?
+pub fn DDDevice::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn DDDevice::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] DDDevice::cast(S) -> Self?
+pub fn DDDevice::category(Self) -> DDDeviceCategory
+pub fn DDDevice::class() -> @Objc2Runtime.Class
+pub fn DDDevice::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn DDDevice::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn DDDevice::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn DDDevice::debug_description() -> String?
+pub fn DDDevice::description() -> String?
+pub fn DDDevice::device_supports(Self) -> @Objc2Runtime.Bitflags[DDDeviceSupports] raise @Objc2Runtime.CocoaError
+pub fn DDDevice::device_supports_available() -> Bool
+pub fn DDDevice::display_image_name(Self) -> String? raise @Objc2Runtime.CocoaError
+pub fn DDDevice::display_image_name_available() -> Bool
+pub fn DDDevice::display_name(Self) -> String
+pub fn DDDevice::equal(Self, Self) -> Bool
+pub fn DDDevice::from_object(@Objc2Runtime.Object) -> Self
+pub fn DDDevice::hash() -> UInt64
+pub fn DDDevice::hash_combine(Self, Hasher) -> Unit
+pub fn DDDevice::identifier(Self) -> String
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] DDDevice::init_with_display_name(Self, S, category~ : DDDeviceCategory, protocol_type~ : @UniformTypeIdentifiers.UTType, identifier~ : S2) -> Self
+pub fn DDDevice::initialize() -> Unit
+pub fn DDDevice::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn DDDevice::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn DDDevice::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] DDDevice::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn DDDevice::load() -> Unit
+pub fn DDDevice::media_content_subtitle(Self) -> String?
+pub fn DDDevice::media_content_title(Self) -> String?
+pub fn DDDevice::media_playback_state(Self) -> DDDeviceMediaPlaybackState
+pub fn DDDevice::network_endpoint(Self) -> @Foundation.NSObject?
+pub fn DDDevice::new() -> Self
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] DDDevice::new_with_display_name(S, category~ : DDDeviceCategory, protocol_type~ : @UniformTypeIdentifiers.UTType, identifier~ : S2) -> Self
+pub fn DDDevice::not_equal(Self, Self) -> Bool
+pub fn DDDevice::output(Self, &Logger) -> Unit
+pub fn DDDevice::protocol(Self) -> DDDeviceProtocol
+pub fn DDDevice::protocol_type(Self) -> @UniformTypeIdentifiers.UTType
+pub fn DDDevice::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn DDDevice::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn DDDevice::set_bluetooth_identifier(Self, @Foundation.NSUUID?) -> Unit
+pub fn DDDevice::set_category(Self, DDDeviceCategory) -> Unit
+pub fn DDDevice::set_device_supports(Self, @Objc2Runtime.Bitflags[DDDeviceSupports]) -> Unit raise @Objc2Runtime.CocoaError
+pub fn DDDevice::set_device_supports_available() -> Bool
+pub fn DDDevice::set_display_image_name(Self, @Foundation.NSString?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn DDDevice::set_display_image_name_available() -> Bool
+pub fn[S : @Foundation.ToNSString] DDDevice::set_display_name(Self, S) -> Unit
+pub fn[S : @Foundation.ToNSString] DDDevice::set_identifier(Self, S) -> Unit
+pub fn[S : @Foundation.ToNSString] DDDevice::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn DDDevice::set_media_content_subtitle(Self, @Foundation.NSString?) -> Unit
+pub fn DDDevice::set_media_content_title(Self, @Foundation.NSString?) -> Unit
+pub fn DDDevice::set_media_playback_state(Self, DDDeviceMediaPlaybackState) -> Unit
+pub fn DDDevice::set_network_endpoint(Self, @Foundation.NSObject?) -> Unit
+pub fn DDDevice::set_protocol(Self, DDDeviceProtocol) -> Unit
+pub fn DDDevice::set_protocol_type(Self, @UniformTypeIdentifiers.UTType) -> Unit
+pub fn DDDevice::set_ssid(Self, @Foundation.NSString?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn DDDevice::set_ssid_available() -> Bool
+pub fn DDDevice::set_state(Self, DDDeviceState) -> Unit
+pub fn DDDevice::set_supports_grouping(Self, Bool) -> Unit
+pub fn DDDevice::set_txt_record_data(Self, @Foundation.NSData?) -> Unit
+pub fn DDDevice::set_url(Self, @Foundation.NSURL) -> Unit
+pub fn DDDevice::set_version(Int64) -> Unit
+pub fn DDDevice::set_wifi_aware_model_name(Self, @Foundation.NSString?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn DDDevice::set_wifi_aware_model_name_available() -> Bool
+pub fn DDDevice::set_wifi_aware_service_name(Self, @Foundation.NSString?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn DDDevice::set_wifi_aware_service_name_available() -> Bool
+pub fn DDDevice::set_wifi_aware_service_role(Self, DDDeviceWiFiAwareServiceRole) -> Unit raise @Objc2Runtime.CocoaError
+pub fn DDDevice::set_wifi_aware_service_role_available() -> Bool
+pub fn DDDevice::set_wifi_aware_vendor_name(Self, @Foundation.NSString?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn DDDevice::set_wifi_aware_vendor_name_available() -> Bool
+pub fn DDDevice::ssid(Self) -> String? raise @Objc2Runtime.CocoaError
+pub fn DDDevice::ssid_available() -> Bool
+pub fn DDDevice::state(Self) -> DDDeviceState
+pub fn DDDevice::static_class() -> @Objc2Runtime.Class?
+pub fn DDDevice::superclass() -> @Objc2Runtime.Class
+pub fn DDDevice::supports_grouping(Self) -> Bool
+pub fn DDDevice::tap(Self, (Self) -> Unit) -> Self
+pub fn DDDevice::to_string(Self) -> String
+pub fn DDDevice::txt_record_data(Self) -> @Foundation.NSData?
+pub fn DDDevice::url(Self) -> @Foundation.NSURL
+pub fn DDDevice::use_stored_accessor() -> Bool
+pub fn DDDevice::version() -> Int64
+pub fn DDDevice::wifi_aware_model_name(Self) -> String? raise @Objc2Runtime.CocoaError
+pub fn DDDevice::wifi_aware_model_name_available() -> Bool
+pub fn DDDevice::wifi_aware_service_name(Self) -> String? raise @Objc2Runtime.CocoaError
+pub fn DDDevice::wifi_aware_service_name_available() -> Bool
+pub fn DDDevice::wifi_aware_service_role(Self) -> DDDeviceWiFiAwareServiceRole raise @Objc2Runtime.CocoaError
+pub fn DDDevice::wifi_aware_service_role_available() -> Bool
+pub fn DDDevice::wifi_aware_vendor_name(Self) -> String? raise @Objc2Runtime.CocoaError
+pub fn DDDevice::wifi_aware_vendor_name_available() -> Bool
+pub impl Eq for DDDevice
+pub impl Hash for DDDevice
+pub impl Show for DDDevice
+pub impl IsDDDevice for DDDevice
+pub impl @Foundation.IsNSObject for DDDevice
+pub impl @Objc2Runtime.ObjCObject for DDDevice
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct DDDeviceCategory(Int64)
+pub fn DDDeviceCategory::accessory_setup() -> Self
+pub fn DDDeviceCategory::compare(Self, Self) -> Int32
+pub fn DDDeviceCategory::desktop_computer() -> Self
+pub fn DDDeviceCategory::equal(Self, Self) -> Bool
+pub fn DDDeviceCategory::from_raw(Int64) -> Self
+pub fn DDDeviceCategory::hash(Self) -> Int32
+pub fn DDDeviceCategory::hash_combine(Self, Hasher) -> Unit
+pub fn DDDeviceCategory::hi_fi_speaker() -> Self
+pub fn DDDeviceCategory::hi_fi_speaker_multiple() -> Self
+pub fn DDDeviceCategory::laptop_computer() -> Self
+pub fn DDDeviceCategory::not_equal(Self, Self) -> Bool
+pub fn DDDeviceCategory::op_ge(Self, Self) -> Bool
+pub fn DDDeviceCategory::op_gt(Self, Self) -> Bool
+pub fn DDDeviceCategory::op_le(Self, Self) -> Bool
+pub fn DDDeviceCategory::op_lt(Self, Self) -> Bool
+pub fn DDDeviceCategory::output(Self, &Logger) -> Unit
+pub fn DDDeviceCategory::to_raw(Self) -> Int64
+pub fn DDDeviceCategory::to_repr(Self) -> @debug.Repr
+pub fn DDDeviceCategory::to_string(Self) -> String
+pub fn DDDeviceCategory::tv() -> Self
+pub fn DDDeviceCategory::tv_with_media_box() -> Self
+pub impl Show for DDDeviceCategory
+pub impl @Objc2Runtime.CEnum for DDDeviceCategory
+
+pub struct DDDeviceEvent(@Objc2Runtime.Object)
+pub fn DDDeviceEvent::access_instance_variables_directly() -> Bool
+pub fn DDDeviceEvent::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn DDDeviceEvent::alloc() -> Self
+pub fn DDDeviceEvent::as_dddeviceevent(Self) -> Self
+pub fn DDDeviceEvent::as_nsobject(Self) -> @Foundation.NSObject
+pub fn DDDeviceEvent::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] DDDeviceEvent::automatically_notifies_observers_for_key(S) -> Bool
+pub fn DDDeviceEvent::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn DDDeviceEvent::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] DDDeviceEvent::cast(S) -> Self?
+pub fn DDDeviceEvent::class() -> @Objc2Runtime.Class
+pub fn DDDeviceEvent::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn DDDeviceEvent::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn DDDeviceEvent::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn DDDeviceEvent::debug_description() -> String?
+pub fn DDDeviceEvent::description() -> String?
+pub fn DDDeviceEvent::device(Self) -> DDDevice
+pub fn DDDeviceEvent::equal(Self, Self) -> Bool
+pub fn DDDeviceEvent::event_type(Self) -> DDEventType
+pub fn DDDeviceEvent::from_object(@Objc2Runtime.Object) -> Self
+pub fn DDDeviceEvent::hash() -> UInt64
+pub fn DDDeviceEvent::hash_combine(Self, Hasher) -> Unit
+pub fn DDDeviceEvent::init(Self) -> Self
+pub fn DDDeviceEvent::init_with_event_type(Self, DDEventType, device~ : DDDevice) -> Self
+pub fn DDDeviceEvent::initialize() -> Unit
+pub fn DDDeviceEvent::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn DDDeviceEvent::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn DDDeviceEvent::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] DDDeviceEvent::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn DDDeviceEvent::load() -> Unit
+pub fn DDDeviceEvent::new() -> Self
+pub fn DDDeviceEvent::new_with_event_type(DDEventType, device~ : DDDevice) -> Self
+pub fn DDDeviceEvent::not_equal(Self, Self) -> Bool
+pub fn DDDeviceEvent::output(Self, &Logger) -> Unit
+pub fn DDDeviceEvent::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn DDDeviceEvent::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] DDDeviceEvent::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn DDDeviceEvent::set_version(Int64) -> Unit
+pub fn DDDeviceEvent::static_class() -> @Objc2Runtime.Class?
+pub fn DDDeviceEvent::superclass() -> @Objc2Runtime.Class
+pub fn DDDeviceEvent::tap(Self, (Self) -> Unit) -> Self
+pub fn DDDeviceEvent::to_string(Self) -> String
+pub fn DDDeviceEvent::use_stored_accessor() -> Bool
+pub fn DDDeviceEvent::version() -> Int64
+pub impl Eq for DDDeviceEvent
+pub impl Hash for DDDeviceEvent
+pub impl Show for DDDeviceEvent
+pub impl IsDDDeviceEvent for DDDeviceEvent
+pub impl @Foundation.IsNSObject for DDDeviceEvent
+pub impl @Objc2Runtime.ObjCObject for DDDeviceEvent
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct DDDeviceMediaPlaybackState(Int64)
+pub fn DDDeviceMediaPlaybackState::compare(Self, Self) -> Int32
+pub fn DDDeviceMediaPlaybackState::equal(Self, Self) -> Bool
+pub fn DDDeviceMediaPlaybackState::from_raw(Int64) -> Self
+pub fn DDDeviceMediaPlaybackState::hash(Self) -> Int32
+pub fn DDDeviceMediaPlaybackState::hash_combine(Self, Hasher) -> Unit
+pub fn DDDeviceMediaPlaybackState::no_content() -> Self
+pub fn DDDeviceMediaPlaybackState::not_equal(Self, Self) -> Bool
+pub fn DDDeviceMediaPlaybackState::op_ge(Self, Self) -> Bool
+pub fn DDDeviceMediaPlaybackState::op_gt(Self, Self) -> Bool
+pub fn DDDeviceMediaPlaybackState::op_le(Self, Self) -> Bool
+pub fn DDDeviceMediaPlaybackState::op_lt(Self, Self) -> Bool
+pub fn DDDeviceMediaPlaybackState::output(Self, &Logger) -> Unit
+pub fn DDDeviceMediaPlaybackState::paused() -> Self
+pub fn DDDeviceMediaPlaybackState::playing() -> Self
+pub fn DDDeviceMediaPlaybackState::to_raw(Self) -> Int64
+pub fn DDDeviceMediaPlaybackState::to_repr(Self) -> @debug.Repr
+pub fn DDDeviceMediaPlaybackState::to_string(Self) -> String
+pub impl Show for DDDeviceMediaPlaybackState
+pub impl @Objc2Runtime.CEnum for DDDeviceMediaPlaybackState
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct DDDeviceProtocol(Int64)
+pub fn DDDeviceProtocol::compare(Self, Self) -> Int32
+pub fn DDDeviceProtocol::dial() -> Self
+pub fn DDDeviceProtocol::equal(Self, Self) -> Bool
+pub fn DDDeviceProtocol::from_raw(Int64) -> Self
+pub fn DDDeviceProtocol::hash(Self) -> Int32
+pub fn DDDeviceProtocol::hash_combine(Self, Hasher) -> Unit
+pub fn DDDeviceProtocol::invalid() -> Self
+pub fn DDDeviceProtocol::not_equal(Self, Self) -> Bool
+pub fn DDDeviceProtocol::op_ge(Self, Self) -> Bool
+pub fn DDDeviceProtocol::op_gt(Self, Self) -> Bool
+pub fn DDDeviceProtocol::op_le(Self, Self) -> Bool
+pub fn DDDeviceProtocol::op_lt(Self, Self) -> Bool
+pub fn DDDeviceProtocol::output(Self, &Logger) -> Unit
+pub fn DDDeviceProtocol::to_raw(Self) -> Int64
+pub fn DDDeviceProtocol::to_repr(Self) -> @debug.Repr
+pub fn DDDeviceProtocol::to_string(Self) -> String
+pub impl Show for DDDeviceProtocol
+pub impl @Objc2Runtime.CEnum for DDDeviceProtocol
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct DDDeviceState(Int64)
+pub fn DDDeviceState::activated() -> Self
+pub fn DDDeviceState::activating() -> Self
+pub fn DDDeviceState::authorized() -> Self
+pub fn DDDeviceState::compare(Self, Self) -> Int32
+pub fn DDDeviceState::equal(Self, Self) -> Bool
+pub fn DDDeviceState::from_raw(Int64) -> Self
+pub fn DDDeviceState::hash(Self) -> Int32
+pub fn DDDeviceState::hash_combine(Self, Hasher) -> Unit
+pub fn DDDeviceState::invalid() -> Self
+pub fn DDDeviceState::invalidating() -> Self
+pub fn DDDeviceState::not_equal(Self, Self) -> Bool
+pub fn DDDeviceState::op_ge(Self, Self) -> Bool
+pub fn DDDeviceState::op_gt(Self, Self) -> Bool
+pub fn DDDeviceState::op_le(Self, Self) -> Bool
+pub fn DDDeviceState::op_lt(Self, Self) -> Bool
+pub fn DDDeviceState::output(Self, &Logger) -> Unit
+pub fn DDDeviceState::to_raw(Self) -> Int64
+pub fn DDDeviceState::to_repr(Self) -> @debug.Repr
+pub fn DDDeviceState::to_string(Self) -> String
+pub impl Show for DDDeviceState
+pub impl @Objc2Runtime.CEnum for DDDeviceState
+
+pub enum DDDeviceSupports {
+}
+pub fn DDDeviceSupports::bluetooth_hid() -> @Objc2Runtime.Bitflags[Self]
+pub fn DDDeviceSupports::bluetooth_pairing_le() -> @Objc2Runtime.Bitflags[Self]
+pub fn DDDeviceSupports::bluetooth_transport_bridging() -> @Objc2Runtime.Bitflags[Self]
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct DDDeviceWiFiAwareServiceRole(Int64)
+pub fn DDDeviceWiFiAwareServiceRole::compare(Self, Self) -> Int32
+pub fn DDDeviceWiFiAwareServiceRole::equal(Self, Self) -> Bool
+pub fn DDDeviceWiFiAwareServiceRole::from_raw(Int64) -> Self
+pub fn DDDeviceWiFiAwareServiceRole::hash(Self) -> Int32
+pub fn DDDeviceWiFiAwareServiceRole::hash_combine(Self, Hasher) -> Unit
+pub fn DDDeviceWiFiAwareServiceRole::not_equal(Self, Self) -> Bool
+pub fn DDDeviceWiFiAwareServiceRole::op_ge(Self, Self) -> Bool
+pub fn DDDeviceWiFiAwareServiceRole::op_gt(Self, Self) -> Bool
+pub fn DDDeviceWiFiAwareServiceRole::op_le(Self, Self) -> Bool
+pub fn DDDeviceWiFiAwareServiceRole::op_lt(Self, Self) -> Bool
+pub fn DDDeviceWiFiAwareServiceRole::output(Self, &Logger) -> Unit
+pub fn DDDeviceWiFiAwareServiceRole::publisher() -> Self
+pub fn DDDeviceWiFiAwareServiceRole::subscriber() -> Self
+pub fn DDDeviceWiFiAwareServiceRole::to_raw(Self) -> Int64
+pub fn DDDeviceWiFiAwareServiceRole::to_repr(Self) -> @debug.Repr
+pub fn DDDeviceWiFiAwareServiceRole::to_string(Self) -> String
+pub impl Show for DDDeviceWiFiAwareServiceRole
+pub impl @Objc2Runtime.CEnum for DDDeviceWiFiAwareServiceRole
+
+pub struct DDDiscoverySession(@Objc2Runtime.Object)
+pub fn DDDiscoverySession::access_instance_variables_directly() -> Bool
+pub fn DDDiscoverySession::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn DDDiscoverySession::alloc() -> Self
+pub fn DDDiscoverySession::as_dddiscoverysession(Self) -> Self
+pub fn DDDiscoverySession::as_nsobject(Self) -> @Foundation.NSObject
+pub fn DDDiscoverySession::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] DDDiscoverySession::automatically_notifies_observers_for_key(S) -> Bool
+pub fn DDDiscoverySession::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn DDDiscoverySession::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] DDDiscoverySession::cast(S) -> Self?
+pub fn DDDiscoverySession::class() -> @Objc2Runtime.Class
+pub fn DDDiscoverySession::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn DDDiscoverySession::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn DDDiscoverySession::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn DDDiscoverySession::debug_description() -> String?
+pub fn DDDiscoverySession::description() -> String?
+pub fn DDDiscoverySession::equal(Self, Self) -> Bool
+pub fn DDDiscoverySession::from_object(@Objc2Runtime.Object) -> Self
+pub fn DDDiscoverySession::hash() -> UInt64
+pub fn DDDiscoverySession::hash_combine(Self, Hasher) -> Unit
+pub fn DDDiscoverySession::init(Self) -> Self
+pub fn DDDiscoverySession::initialize() -> Unit
+pub fn DDDiscoverySession::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn DDDiscoverySession::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn DDDiscoverySession::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] DDDiscoverySession::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn DDDiscoverySession::load() -> Unit
+pub fn DDDiscoverySession::new() -> Self
+pub fn DDDiscoverySession::not_equal(Self, Self) -> Bool
+pub fn DDDiscoverySession::output(Self, &Logger) -> Unit
+pub fn DDDiscoverySession::report_event(Self, DDDeviceEvent) -> Unit
+pub fn DDDiscoverySession::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn DDDiscoverySession::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] DDDiscoverySession::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn DDDiscoverySession::set_version(Int64) -> Unit
+pub fn DDDiscoverySession::static_class() -> @Objc2Runtime.Class?
+pub fn DDDiscoverySession::superclass() -> @Objc2Runtime.Class
+pub fn DDDiscoverySession::tap(Self, (Self) -> Unit) -> Self
+pub fn DDDiscoverySession::to_string(Self) -> String
+pub fn DDDiscoverySession::use_stored_accessor() -> Bool
+pub fn DDDiscoverySession::version() -> Int64
+pub impl Eq for DDDiscoverySession
+pub impl Hash for DDDiscoverySession
+pub impl Show for DDDiscoverySession
+pub impl IsDDDiscoverySession for DDDiscoverySession
+pub impl @Foundation.IsNSObject for DDDiscoverySession
+pub impl @Objc2Runtime.ObjCObject for DDDiscoverySession
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct DDErrorCode(Int64)
+pub fn DDErrorCode::bad_parameter() -> Self
+pub fn DDErrorCode::compare(Self, Self) -> Int32
+pub fn DDErrorCode::equal(Self, Self) -> Bool
+pub fn DDErrorCode::from_raw(Int64) -> Self
+pub fn DDErrorCode::hash(Self) -> Int32
+pub fn DDErrorCode::hash_combine(Self, Hasher) -> Unit
+pub fn DDErrorCode::internal() -> Self
+pub fn DDErrorCode::missing_entitlement() -> Self
+pub fn DDErrorCode::next() -> Self
+pub fn DDErrorCode::not_equal(Self, Self) -> Bool
+pub fn DDErrorCode::op_ge(Self, Self) -> Bool
+pub fn DDErrorCode::op_gt(Self, Self) -> Bool
+pub fn DDErrorCode::op_le(Self, Self) -> Bool
+pub fn DDErrorCode::op_lt(Self, Self) -> Bool
+pub fn DDErrorCode::output(Self, &Logger) -> Unit
+pub fn DDErrorCode::permission() -> Self
+pub fn DDErrorCode::success() -> Self
+pub fn DDErrorCode::timeout() -> Self
+pub fn DDErrorCode::to_raw(Self) -> Int64
+pub fn DDErrorCode::to_repr(Self) -> @debug.Repr
+pub fn DDErrorCode::to_string(Self) -> String
+pub fn DDErrorCode::unknown() -> Self
+pub fn DDErrorCode::unsupported() -> Self
+pub impl Show for DDErrorCode
+pub impl @Objc2Runtime.CEnum for DDErrorCode
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct DDEventType(Int64)
+pub fn DDEventType::compare(Self, Self) -> Int32
+pub fn DDEventType::device_changed() -> Self
+pub fn DDEventType::device_found() -> Self
+pub fn DDEventType::device_lost() -> Self
+pub fn DDEventType::equal(Self, Self) -> Bool
+pub fn DDEventType::from_raw(Int64) -> Self
+pub fn DDEventType::hash(Self) -> Int32
+pub fn DDEventType::hash_combine(Self, Hasher) -> Unit
+pub fn DDEventType::not_equal(Self, Self) -> Bool
+pub fn DDEventType::op_ge(Self, Self) -> Bool
+pub fn DDEventType::op_gt(Self, Self) -> Bool
+pub fn DDEventType::op_le(Self, Self) -> Bool
+pub fn DDEventType::op_lt(Self, Self) -> Bool
+pub fn DDEventType::output(Self, &Logger) -> Unit
+pub fn DDEventType::to_raw(Self) -> Int64
+pub fn DDEventType::to_repr(Self) -> @debug.Repr
+pub fn DDEventType::to_string(Self) -> String
+pub fn DDEventType::unknown() -> Self
+pub impl Show for DDEventType
+pub impl @Objc2Runtime.CEnum for DDEventType
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsDDDevice {
+  fn as_dddevice(Self) -> DDDevice
+}
+
+pub(open) trait IsDDDeviceEvent {
+  fn as_dddeviceevent(Self) -> DDDeviceEvent
+}
+
+pub(open) trait IsDDDiscoverySession {
+  fn as_dddiscoverysession(Self) -> DDDiscoverySession
+}

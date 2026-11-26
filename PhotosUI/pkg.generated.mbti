@@ -1,0 +1,2250 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/PhotosUI"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/objc2/AppKit",
+  "opraying/objc2/CoreFoundation",
+  "opraying/objc2/CoreLocation",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/MapKit",
+  "opraying/objc2/Objc2Runtime",
+  "opraying/objc2/Photos",
+  "opraying/objc2/UIKit",
+}
+
+// Values
+pub const PHLivePhotoViewContentModeAspectFill : Int64 = 1
+
+pub const PHLivePhotoViewContentModeAspectFit : Int64 = 0
+
+pub const PHLivePhotoViewPlaybackStyleFull : Int64 = 1
+
+pub const PHLivePhotoViewPlaybackStyleHint : Int64 = 2
+
+pub const PHLivePhotoViewPlaybackStyleUndefined : Int64 = 0
+
+pub const PHPickerConfigurationAssetRepresentationModeAutomatic : Int64 = 0
+
+pub const PHPickerConfigurationAssetRepresentationModeCompatible : Int64 = 2
+
+pub const PHPickerConfigurationAssetRepresentationModeCurrent : Int64 = 1
+
+pub const PHPickerConfigurationSelectionContinuous : Int64 = 2
+
+pub const PHPickerConfigurationSelectionContinuousAndOrdered : Int64 = 3
+
+pub const PHPickerConfigurationSelectionDefault : Int64 = 0
+
+pub const PHPickerConfigurationSelectionOrdered : Int64 = 1
+
+pub const PHPickerModeCompact : Int64 = 1
+
+pub const PHPickerModeDefault : Int64 = 0
+
+pub const PHProjectCreationSourceAlbum : Int64 = 2
+
+pub const PHProjectCreationSourceMemory : Int64 = 3
+
+pub const PHProjectCreationSourceMoment : Int64 = 4
+
+pub const PHProjectCreationSourceProject : Int64 = 20
+
+pub const PHProjectCreationSourceProjectBook : Int64 = 21
+
+pub const PHProjectCreationSourceProjectCalendar : Int64 = 22
+
+pub const PHProjectCreationSourceProjectCard : Int64 = 23
+
+pub const PHProjectCreationSourceProjectExtension : Int64 = 26
+
+pub const PHProjectCreationSourceProjectPrintOrder : Int64 = 24
+
+pub const PHProjectCreationSourceProjectSlideshow : Int64 = 25
+
+pub const PHProjectCreationSourceUndefined : Int64 = 0
+
+pub const PHProjectCreationSourceUserSelection : Int64 = 1
+
+pub const PHProjectSectionTypeAuxiliary : Int64 = 3
+
+pub const PHProjectSectionTypeContent : Int64 = 2
+
+pub const PHProjectSectionTypeCover : Int64 = 1
+
+pub const PHProjectSectionTypeUndefined : Int64 = 0
+
+pub const PHProjectTextElementTypeBody : Int64 = 0
+
+pub const PHProjectTextElementTypeSubtitle : Int64 = 2
+
+pub const PHProjectTextElementTypeTitle : Int64 = 1
+
+pub const PHSharedAlbumCreationSharingPolicyPrivate : Int64 = 0
+
+pub const PHSharedAlbumCreationSharingPolicyPublic : Int64 = 1
+
+pub fn ph_photo_library_present_limited_library_picker_from_view_controller(@Photos.PHPhotoLibrary, @UIKit.UIViewController) -> Unit
+
+pub async fn ph_photo_library_present_limited_library_picker_from_view_controller_async(@Photos.PHPhotoLibrary, @UIKit.UIViewController) -> @Foundation.NSArray? raise @Objc2Runtime.CocoaError
+
+pub fn ph_photo_library_present_limited_library_picker_from_view_controller_completion_handler(@Photos.PHPhotoLibrary, @UIKit.UIViewController, (@Foundation.NSArray) -> Unit) -> Unit
+
+pub fn ph_photo_library_present_limited_library_picker_from_view_controller_completion_handler_raw(@Photos.PHPhotoLibrary, @UIKit.UIViewController, @Objc2Runtime.Block) -> Unit
+
+pub fn ph_project_category_book() -> String?
+
+pub fn ph_project_category_calendar() -> String?
+
+pub fn ph_project_category_card() -> String?
+
+pub fn ph_project_category_other() -> String?
+
+pub fn ph_project_category_prints() -> String?
+
+pub fn ph_project_category_slideshow() -> String?
+
+pub fn ph_project_category_undefined() -> String?
+
+pub fn ph_project_category_wall_decor() -> String?
+
+pub fn ph_project_type_undefined() -> String?
+
+// Errors
+
+// Types and methods
+pub struct PHContentEditingController(@Objc2Runtime.Object)
+pub fn PHContentEditingController::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PHContentEditingController::as_object(Self) -> @Objc2Runtime.Object
+pub fn PHContentEditingController::as_phcontenteditingcontroller(Self) -> Self
+pub fn PHContentEditingController::can_handle_adjustment_data(Self, @Photos.PHAdjustmentData) -> Bool
+pub fn PHContentEditingController::cancel_content_editing(Self) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] PHContentEditingController::cast(S) -> Self?
+pub fn PHContentEditingController::equal(Self, Self) -> Bool
+pub fn PHContentEditingController::finish_content_editing(Self, (@Photos.PHContentEditingOutput?) -> Unit) -> Unit
+pub async fn PHContentEditingController::finish_content_editing_async(Self) -> @Photos.PHContentEditingOutput? raise @Objc2Runtime.CocoaError
+pub fn PHContentEditingController::finish_content_editing_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn PHContentEditingController::from_object(@Objc2Runtime.Object) -> Self
+pub fn PHContentEditingController::hash(Self) -> Int32
+pub fn PHContentEditingController::hash_combine(Self, Hasher) -> Unit
+pub fn PHContentEditingController::not_equal(Self, Self) -> Bool
+pub fn PHContentEditingController::on_can_handle_adjustment_data(@Objc2Runtime.ClassDecl, (Self, @Photos.PHAdjustmentData) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn PHContentEditingController::on_cancel_content_editing(@Objc2Runtime.ClassDecl, (Self) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn PHContentEditingController::on_finish_content_editing_with(@Objc2Runtime.ClassDecl, (Self, (@Photos.PHContentEditingOutput?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn PHContentEditingController::on_should_show_cancel_confirmation(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn PHContentEditingController::on_start_content_editing_with_input(@Objc2Runtime.ClassDecl, (Self, @Photos.PHContentEditingInput, @Foundation.NSObject) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn PHContentEditingController::output(Self, &Logger) -> Unit
+pub fn PHContentEditingController::should_show_cancel_confirmation(Self) -> Bool
+pub fn PHContentEditingController::start_content_editing_with_input(Self, @Photos.PHContentEditingInput, placeholder_image~ : @Foundation.NSObject) -> Unit
+pub fn PHContentEditingController::static_class() -> @Objc2Runtime.Class?
+pub fn PHContentEditingController::tap(Self, (Self) -> Unit) -> Self
+pub fn PHContentEditingController::to_string(Self) -> String
+pub impl Eq for PHContentEditingController
+pub impl Hash for PHContentEditingController
+pub impl Show for PHContentEditingController
+pub impl @Objc2Runtime.ObjCObject for PHContentEditingController
+pub impl IsPHContentEditingController for PHContentEditingController
+
+pub enum PHLivePhotoBadgeOptions {
+}
+pub fn PHLivePhotoBadgeOptions::live_off() -> @Objc2Runtime.Bitflags[Self]
+pub fn PHLivePhotoBadgeOptions::over_content() -> @Objc2Runtime.Bitflags[Self]
+
+pub struct PHLivePhotoView(@Objc2Runtime.Object)
+pub fn PHLivePhotoView::access_instance_variables_directly() -> Bool
+pub fn PHLivePhotoView::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PHLivePhotoView::alloc() -> Self
+pub fn PHLivePhotoView::alloc_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn[S : @Foundation.ToNSString] PHLivePhotoView::allowed_classes_for_restorable_state_key_path(S) -> @Foundation.NSArray
+pub fn PHLivePhotoView::as_nsobject(Self) -> @Foundation.NSObject
+pub fn PHLivePhotoView::as_nsresponder(Self) -> @AppKit.NSResponder
+pub fn PHLivePhotoView::as_nsview(Self) -> @AppKit.NSView
+pub fn PHLivePhotoView::as_object(Self) -> @Objc2Runtime.Object
+pub fn PHLivePhotoView::as_phlivephotoview(Self) -> Self
+pub fn PHLivePhotoView::as_uiresponder(Self) -> @UIKit.UIResponder
+pub fn PHLivePhotoView::as_uiview(Self) -> @UIKit.UIView
+pub fn PHLivePhotoView::audio_volume(Self) -> Double
+pub fn[S : @Foundation.ToNSString] PHLivePhotoView::automatically_notifies_observers_for_key(S) -> Bool
+pub fn PHLivePhotoView::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn PHLivePhotoView::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] PHLivePhotoView::cast(S) -> Self?
+pub fn PHLivePhotoView::class() -> @Objc2Runtime.Class
+pub fn PHLivePhotoView::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn PHLivePhotoView::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn PHLivePhotoView::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn PHLivePhotoView::content_mode(Self) -> PHLivePhotoViewContentMode
+pub fn PHLivePhotoView::contents_rect(Self) -> @CoreFoundation.CGRect
+pub fn PHLivePhotoView::debug_description() -> String?
+pub fn[S : @Foundation.ToNSString] PHLivePhotoView::default_animation_for_key(S) -> @Foundation.NSObject?
+pub fn PHLivePhotoView::default_focus_ring_type() -> @AppKit.NSFocusRingType
+pub fn PHLivePhotoView::default_menu() -> @AppKit.NSMenu?
+pub fn PHLivePhotoView::delegate(Self) -> PHLivePhotoViewDelegate?
+pub fn PHLivePhotoView::description() -> String?
+pub fn PHLivePhotoView::equal(Self, Self) -> Bool
+pub fn PHLivePhotoView::focus_view() -> @AppKit.NSView?
+pub fn PHLivePhotoView::from_object(@Objc2Runtime.Object) -> Self
+pub fn PHLivePhotoView::hash() -> UInt64
+pub fn PHLivePhotoView::hash_combine(Self, Hasher) -> Unit
+pub fn PHLivePhotoView::init(Self) -> Self
+pub fn PHLivePhotoView::init_with_coder(Self, @Foundation.NSCoder) -> Self?
+pub fn PHLivePhotoView::init_with_frame(Self, @CoreFoundation.CGRect) -> Self
+pub fn PHLivePhotoView::initialize() -> Unit
+pub fn PHLivePhotoView::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn PHLivePhotoView::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn PHLivePhotoView::is_compatible_with_responsive_scrolling() -> Bool
+pub fn PHLivePhotoView::is_muted(Self) -> Bool
+pub fn PHLivePhotoView::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] PHLivePhotoView::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn PHLivePhotoView::live_photo(Self) -> @Photos.PHLivePhoto?
+pub fn PHLivePhotoView::live_photo_badge_image_with_options(@Objc2Runtime.Bitflags[PHLivePhotoBadgeOptions]) -> @UIKit.UIImage
+pub fn PHLivePhotoView::live_photo_badge_view(Self) -> @AppKit.NSView?
+pub fn PHLivePhotoView::load() -> Unit
+pub fn PHLivePhotoView::mtm(Self) -> @Objc2Runtime.MainThreadMarker
+pub fn PHLivePhotoView::new() -> Self
+pub fn PHLivePhotoView::new_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn PHLivePhotoView::new_with_coder(@Foundation.NSCoder) -> Self?
+pub fn PHLivePhotoView::new_with_frame(@CoreFoundation.CGRect) -> Self
+pub fn PHLivePhotoView::not_equal(Self, Self) -> Bool
+pub fn PHLivePhotoView::output(Self, &Logger) -> Unit
+pub fn PHLivePhotoView::playback_gesture_recognizer(Self) -> @UIKit.UIGestureRecognizer
+pub fn PHLivePhotoView::requires_constraint_based_layout() -> Bool
+pub fn PHLivePhotoView::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn PHLivePhotoView::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn PHLivePhotoView::restorable_state_key_paths() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn PHLivePhotoView::set_audio_volume(Self, Double) -> Unit
+pub fn PHLivePhotoView::set_content_mode(Self, PHLivePhotoViewContentMode) -> Unit
+pub fn PHLivePhotoView::set_contents_rect(Self, @CoreFoundation.CGRect) -> Unit
+pub fn PHLivePhotoView::set_delegate(Self, PHLivePhotoViewDelegate?) -> Unit
+pub fn[S : @Foundation.ToNSString] PHLivePhotoView::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn PHLivePhotoView::set_live_photo(Self, @Photos.PHLivePhoto?) -> Unit
+pub fn PHLivePhotoView::set_muted(Self, Bool) -> Unit
+pub fn PHLivePhotoView::set_version(Int64) -> Unit
+pub fn PHLivePhotoView::start_playback_with_style(Self, PHLivePhotoViewPlaybackStyle) -> Unit
+pub fn PHLivePhotoView::static_class() -> @Objc2Runtime.Class?
+pub fn PHLivePhotoView::stop_playback(Self) -> Unit
+pub fn PHLivePhotoView::stop_playback_animated(Self, Bool) -> Unit
+pub fn PHLivePhotoView::superclass() -> @Objc2Runtime.Class
+pub fn PHLivePhotoView::tap(Self, (Self) -> Unit) -> Self
+pub fn PHLivePhotoView::to_string(Self) -> String
+pub fn PHLivePhotoView::use_stored_accessor() -> Bool
+pub fn PHLivePhotoView::version() -> Int64
+pub impl Eq for PHLivePhotoView
+pub impl Hash for PHLivePhotoView
+pub impl Show for PHLivePhotoView
+pub impl @AppKit.IsNSResponder for PHLivePhotoView
+pub impl @AppKit.IsNSView for PHLivePhotoView
+pub impl @Foundation.IsNSObject for PHLivePhotoView
+pub impl @Objc2Runtime.MainThreadOnly for PHLivePhotoView
+pub impl @Objc2Runtime.ObjCObject for PHLivePhotoView
+pub impl IsPHLivePhotoView for PHLivePhotoView
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct PHLivePhotoViewContentMode(Int64)
+pub fn PHLivePhotoViewContentMode::aspect_fill() -> Self
+pub fn PHLivePhotoViewContentMode::aspect_fit() -> Self
+pub fn PHLivePhotoViewContentMode::compare(Self, Self) -> Int32
+pub fn PHLivePhotoViewContentMode::equal(Self, Self) -> Bool
+pub fn PHLivePhotoViewContentMode::from_raw(Int64) -> Self
+pub fn PHLivePhotoViewContentMode::hash(Self) -> Int32
+pub fn PHLivePhotoViewContentMode::hash_combine(Self, Hasher) -> Unit
+pub fn PHLivePhotoViewContentMode::not_equal(Self, Self) -> Bool
+pub fn PHLivePhotoViewContentMode::op_ge(Self, Self) -> Bool
+pub fn PHLivePhotoViewContentMode::op_gt(Self, Self) -> Bool
+pub fn PHLivePhotoViewContentMode::op_le(Self, Self) -> Bool
+pub fn PHLivePhotoViewContentMode::op_lt(Self, Self) -> Bool
+pub fn PHLivePhotoViewContentMode::output(Self, &Logger) -> Unit
+pub fn PHLivePhotoViewContentMode::to_raw(Self) -> Int64
+pub fn PHLivePhotoViewContentMode::to_repr(Self) -> @debug.Repr
+pub fn PHLivePhotoViewContentMode::to_string(Self) -> String
+pub impl Show for PHLivePhotoViewContentMode
+pub impl @Objc2Runtime.CEnum for PHLivePhotoViewContentMode
+
+pub struct PHLivePhotoViewDelegate(@Objc2Runtime.Object)
+pub fn PHLivePhotoViewDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PHLivePhotoViewDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn PHLivePhotoViewDelegate::as_phlivephotoviewdelegate(Self) -> Self
+pub fn[S : @Objc2Runtime.ObjCObject] PHLivePhotoViewDelegate::cast(S) -> Self?
+pub fn PHLivePhotoViewDelegate::equal(Self, Self) -> Bool
+pub fn PHLivePhotoViewDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn PHLivePhotoViewDelegate::hash(Self) -> Int32
+pub fn PHLivePhotoViewDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn PHLivePhotoViewDelegate::live_photo_view_can_begin_playback_with_style(Self, PHLivePhotoView, PHLivePhotoViewPlaybackStyle) -> Bool
+pub fn PHLivePhotoViewDelegate::live_photo_view_did_end_playback_with_style(Self, PHLivePhotoView, PHLivePhotoViewPlaybackStyle) -> Unit
+pub fn PHLivePhotoViewDelegate::live_photo_view_extra_minimum_touch_duration_for_touch(Self, PHLivePhotoView, @UIKit.UITouch, with_style~ : PHLivePhotoViewPlaybackStyle) -> Double
+pub fn PHLivePhotoViewDelegate::live_photo_view_will_begin_playback_with_style(Self, PHLivePhotoView, PHLivePhotoViewPlaybackStyle) -> Unit
+pub fn PHLivePhotoViewDelegate::not_equal(Self, Self) -> Bool
+pub fn PHLivePhotoViewDelegate::on_can_begin_playback_with_style(@Objc2Runtime.ClassDecl, (Self, PHLivePhotoView, PHLivePhotoViewPlaybackStyle) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn PHLivePhotoViewDelegate::on_did_end_playback_with_style(@Objc2Runtime.ClassDecl, (Self, PHLivePhotoView, PHLivePhotoViewPlaybackStyle) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn PHLivePhotoViewDelegate::on_extra_minimum_touch_duration_for_touch(@Objc2Runtime.ClassDecl, (Self, PHLivePhotoView, @UIKit.UITouch, PHLivePhotoViewPlaybackStyle) -> Double) -> @Objc2Runtime.ClassDecl
+pub fn PHLivePhotoViewDelegate::on_will_begin_playback_with_style(@Objc2Runtime.ClassDecl, (Self, PHLivePhotoView, PHLivePhotoViewPlaybackStyle) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn PHLivePhotoViewDelegate::output(Self, &Logger) -> Unit
+pub fn PHLivePhotoViewDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn PHLivePhotoViewDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn PHLivePhotoViewDelegate::to_string(Self) -> String
+pub impl Eq for PHLivePhotoViewDelegate
+pub impl Hash for PHLivePhotoViewDelegate
+pub impl Show for PHLivePhotoViewDelegate
+pub impl @Objc2Runtime.ObjCObject for PHLivePhotoViewDelegate
+pub impl IsPHLivePhotoViewDelegate for PHLivePhotoViewDelegate
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct PHLivePhotoViewPlaybackStyle(Int64)
+pub fn PHLivePhotoViewPlaybackStyle::compare(Self, Self) -> Int32
+pub fn PHLivePhotoViewPlaybackStyle::equal(Self, Self) -> Bool
+pub fn PHLivePhotoViewPlaybackStyle::from_raw(Int64) -> Self
+pub fn PHLivePhotoViewPlaybackStyle::full() -> Self
+pub fn PHLivePhotoViewPlaybackStyle::hash(Self) -> Int32
+pub fn PHLivePhotoViewPlaybackStyle::hash_combine(Self, Hasher) -> Unit
+pub fn PHLivePhotoViewPlaybackStyle::hint() -> Self
+pub fn PHLivePhotoViewPlaybackStyle::not_equal(Self, Self) -> Bool
+pub fn PHLivePhotoViewPlaybackStyle::op_ge(Self, Self) -> Bool
+pub fn PHLivePhotoViewPlaybackStyle::op_gt(Self, Self) -> Bool
+pub fn PHLivePhotoViewPlaybackStyle::op_le(Self, Self) -> Bool
+pub fn PHLivePhotoViewPlaybackStyle::op_lt(Self, Self) -> Bool
+pub fn PHLivePhotoViewPlaybackStyle::output(Self, &Logger) -> Unit
+pub fn PHLivePhotoViewPlaybackStyle::to_raw(Self) -> Int64
+pub fn PHLivePhotoViewPlaybackStyle::to_repr(Self) -> @debug.Repr
+pub fn PHLivePhotoViewPlaybackStyle::to_string(Self) -> String
+pub fn PHLivePhotoViewPlaybackStyle::undefined() -> Self
+pub impl Show for PHLivePhotoViewPlaybackStyle
+pub impl @Objc2Runtime.CEnum for PHLivePhotoViewPlaybackStyle
+
+pub enum PHPickerCapabilities {
+}
+pub fn PHPickerCapabilities::collection_navigation() -> @Objc2Runtime.Bitflags[Self]
+pub fn PHPickerCapabilities::none() -> @Objc2Runtime.Bitflags[Self]
+pub fn PHPickerCapabilities::search() -> @Objc2Runtime.Bitflags[Self]
+pub fn PHPickerCapabilities::selection_actions() -> @Objc2Runtime.Bitflags[Self]
+pub fn PHPickerCapabilities::sensitivity_analysis_intervention() -> @Objc2Runtime.Bitflags[Self]
+pub fn PHPickerCapabilities::staging_area() -> @Objc2Runtime.Bitflags[Self]
+
+pub struct PHPickerConfiguration(@Objc2Runtime.Object)
+pub fn PHPickerConfiguration::access_instance_variables_directly() -> Bool
+pub fn PHPickerConfiguration::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PHPickerConfiguration::alloc() -> Self
+pub fn PHPickerConfiguration::as_nsobject(Self) -> @Foundation.NSObject
+pub fn PHPickerConfiguration::as_object(Self) -> @Objc2Runtime.Object
+pub fn PHPickerConfiguration::as_phpickerconfiguration(Self) -> Self
+pub fn[S : @Foundation.ToNSString] PHPickerConfiguration::automatically_notifies_observers_for_key(S) -> Bool
+pub fn PHPickerConfiguration::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn PHPickerConfiguration::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] PHPickerConfiguration::cast(S) -> Self?
+pub fn PHPickerConfiguration::class() -> @Objc2Runtime.Class
+pub fn PHPickerConfiguration::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn PHPickerConfiguration::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn PHPickerConfiguration::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn PHPickerConfiguration::debug_description() -> String?
+pub fn PHPickerConfiguration::description() -> String?
+pub fn PHPickerConfiguration::disabled_capabilities(Self) -> @Objc2Runtime.Bitflags[PHPickerCapabilities]
+pub fn PHPickerConfiguration::edges_without_content_margins(Self) -> @Objc2Runtime.Bitflags[@AppKit.NSDirectionalRectEdge]
+pub fn PHPickerConfiguration::equal(Self, Self) -> Bool
+pub fn PHPickerConfiguration::filter(Self) -> PHPickerFilter?
+pub fn PHPickerConfiguration::from_object(@Objc2Runtime.Object) -> Self
+pub fn PHPickerConfiguration::hash() -> UInt64
+pub fn PHPickerConfiguration::hash_combine(Self, Hasher) -> Unit
+pub fn PHPickerConfiguration::init(Self) -> Self
+pub fn PHPickerConfiguration::init_with_photo_library(Self, @Photos.PHPhotoLibrary) -> Self
+pub fn PHPickerConfiguration::initialize() -> Unit
+pub fn PHPickerConfiguration::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn PHPickerConfiguration::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn PHPickerConfiguration::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] PHPickerConfiguration::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn PHPickerConfiguration::load() -> Unit
+pub fn PHPickerConfiguration::metadata_options(Self) -> @Objc2Runtime.Bitflags[PHPickerMetadataOptions] raise @Objc2Runtime.CocoaError
+pub fn PHPickerConfiguration::metadata_options_available() -> Bool
+pub fn PHPickerConfiguration::mode(Self) -> PHPickerMode
+pub fn PHPickerConfiguration::new() -> Self
+pub fn PHPickerConfiguration::new_with_photo_library(@Photos.PHPhotoLibrary) -> Self
+pub fn PHPickerConfiguration::not_equal(Self, Self) -> Bool
+pub fn PHPickerConfiguration::output(Self, &Logger) -> Unit
+pub fn PHPickerConfiguration::preferred_asset_representation_mode(Self) -> PHPickerConfigurationAssetRepresentationMode
+pub fn PHPickerConfiguration::preselected_asset_identifiers(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn PHPickerConfiguration::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn PHPickerConfiguration::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn PHPickerConfiguration::search_text(Self) -> PHPickerSearchText? raise @Objc2Runtime.CocoaError
+pub fn PHPickerConfiguration::search_text_available() -> Bool
+pub fn PHPickerConfiguration::selection(Self) -> PHPickerConfigurationSelection
+pub fn PHPickerConfiguration::selection_limit(Self) -> Int64
+pub fn PHPickerConfiguration::set_disabled_capabilities(Self, @Objc2Runtime.Bitflags[PHPickerCapabilities]) -> Unit
+pub fn PHPickerConfiguration::set_edges_without_content_margins(Self, @Objc2Runtime.Bitflags[@AppKit.NSDirectionalRectEdge]) -> Unit
+pub fn PHPickerConfiguration::set_filter(Self, PHPickerFilter?) -> Unit
+pub fn[S : @Foundation.ToNSString] PHPickerConfiguration::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn PHPickerConfiguration::set_metadata_options(Self, @Objc2Runtime.Bitflags[PHPickerMetadataOptions]) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PHPickerConfiguration::set_metadata_options_available() -> Bool
+pub fn PHPickerConfiguration::set_mode(Self, PHPickerMode) -> Unit
+pub fn PHPickerConfiguration::set_preferred_asset_representation_mode(Self, PHPickerConfigurationAssetRepresentationMode) -> Unit
+pub fn PHPickerConfiguration::set_preselected_asset_identifiers(Self, @Foundation.NSArrayOf[@Foundation.NSString]) -> Unit
+pub fn PHPickerConfiguration::set_search_text(Self, PHPickerSearchText?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PHPickerConfiguration::set_search_text_available() -> Bool
+pub fn PHPickerConfiguration::set_selection(Self, PHPickerConfigurationSelection) -> Unit
+pub fn PHPickerConfiguration::set_selection_limit(Self, Int64) -> Unit
+pub fn PHPickerConfiguration::set_version(Int64) -> Unit
+pub fn PHPickerConfiguration::static_class() -> @Objc2Runtime.Class?
+pub fn PHPickerConfiguration::superclass() -> @Objc2Runtime.Class
+pub fn PHPickerConfiguration::tap(Self, (Self) -> Unit) -> Self
+pub fn PHPickerConfiguration::to_string(Self) -> String
+pub fn PHPickerConfiguration::use_stored_accessor() -> Bool
+pub fn PHPickerConfiguration::version() -> Int64
+pub impl Eq for PHPickerConfiguration
+pub impl Hash for PHPickerConfiguration
+pub impl Show for PHPickerConfiguration
+pub impl @Foundation.IsNSObject for PHPickerConfiguration
+pub impl @Objc2Runtime.ObjCObject for PHPickerConfiguration
+pub impl IsPHPickerConfiguration for PHPickerConfiguration
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct PHPickerConfigurationAssetRepresentationMode(Int64)
+pub fn PHPickerConfigurationAssetRepresentationMode::automatic() -> Self
+pub fn PHPickerConfigurationAssetRepresentationMode::compare(Self, Self) -> Int32
+pub fn PHPickerConfigurationAssetRepresentationMode::compatible() -> Self
+pub fn PHPickerConfigurationAssetRepresentationMode::current() -> Self
+pub fn PHPickerConfigurationAssetRepresentationMode::equal(Self, Self) -> Bool
+pub fn PHPickerConfigurationAssetRepresentationMode::from_raw(Int64) -> Self
+pub fn PHPickerConfigurationAssetRepresentationMode::hash(Self) -> Int32
+pub fn PHPickerConfigurationAssetRepresentationMode::hash_combine(Self, Hasher) -> Unit
+pub fn PHPickerConfigurationAssetRepresentationMode::not_equal(Self, Self) -> Bool
+pub fn PHPickerConfigurationAssetRepresentationMode::op_ge(Self, Self) -> Bool
+pub fn PHPickerConfigurationAssetRepresentationMode::op_gt(Self, Self) -> Bool
+pub fn PHPickerConfigurationAssetRepresentationMode::op_le(Self, Self) -> Bool
+pub fn PHPickerConfigurationAssetRepresentationMode::op_lt(Self, Self) -> Bool
+pub fn PHPickerConfigurationAssetRepresentationMode::output(Self, &Logger) -> Unit
+pub fn PHPickerConfigurationAssetRepresentationMode::to_raw(Self) -> Int64
+pub fn PHPickerConfigurationAssetRepresentationMode::to_repr(Self) -> @debug.Repr
+pub fn PHPickerConfigurationAssetRepresentationMode::to_string(Self) -> String
+pub impl Show for PHPickerConfigurationAssetRepresentationMode
+pub impl @Objc2Runtime.CEnum for PHPickerConfigurationAssetRepresentationMode
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct PHPickerConfigurationSelection(Int64)
+pub fn PHPickerConfigurationSelection::compare(Self, Self) -> Int32
+pub fn PHPickerConfigurationSelection::continuous() -> Self
+pub fn PHPickerConfigurationSelection::continuous_and_ordered() -> Self
+pub fn PHPickerConfigurationSelection::default() -> Self
+pub fn PHPickerConfigurationSelection::equal(Self, Self) -> Bool
+pub fn PHPickerConfigurationSelection::from_raw(Int64) -> Self
+pub fn PHPickerConfigurationSelection::hash(Self) -> Int32
+pub fn PHPickerConfigurationSelection::hash_combine(Self, Hasher) -> Unit
+pub fn PHPickerConfigurationSelection::not_equal(Self, Self) -> Bool
+pub fn PHPickerConfigurationSelection::op_ge(Self, Self) -> Bool
+pub fn PHPickerConfigurationSelection::op_gt(Self, Self) -> Bool
+pub fn PHPickerConfigurationSelection::op_le(Self, Self) -> Bool
+pub fn PHPickerConfigurationSelection::op_lt(Self, Self) -> Bool
+pub fn PHPickerConfigurationSelection::ordered() -> Self
+pub fn PHPickerConfigurationSelection::output(Self, &Logger) -> Unit
+pub fn PHPickerConfigurationSelection::to_raw(Self) -> Int64
+pub fn PHPickerConfigurationSelection::to_repr(Self) -> @debug.Repr
+pub fn PHPickerConfigurationSelection::to_string(Self) -> String
+pub impl Show for PHPickerConfigurationSelection
+pub impl @Objc2Runtime.CEnum for PHPickerConfigurationSelection
+
+pub struct PHPickerFilter(@Objc2Runtime.Object)
+pub fn PHPickerFilter::access_instance_variables_directly() -> Bool
+pub fn PHPickerFilter::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PHPickerFilter::all_filter_matching_subfilters(@Foundation.NSArrayOf[Self]) -> Self
+pub fn PHPickerFilter::alloc() -> Self
+pub fn PHPickerFilter::any_filter_matching_subfilters(@Foundation.NSArrayOf[Self]) -> Self
+pub fn PHPickerFilter::as_nsobject(Self) -> @Foundation.NSObject
+pub fn PHPickerFilter::as_object(Self) -> @Objc2Runtime.Object
+pub fn PHPickerFilter::as_phpickerfilter(Self) -> Self
+pub fn[S : @Foundation.ToNSString] PHPickerFilter::automatically_notifies_observers_for_key(S) -> Bool
+pub fn PHPickerFilter::bursts_filter() -> Self
+pub fn PHPickerFilter::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn PHPickerFilter::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] PHPickerFilter::cast(S) -> Self?
+pub fn PHPickerFilter::cinematic_videos_filter() -> Self
+pub fn PHPickerFilter::class() -> @Objc2Runtime.Class
+pub fn PHPickerFilter::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn PHPickerFilter::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn PHPickerFilter::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn PHPickerFilter::debug_description() -> String?
+pub fn PHPickerFilter::depth_effect_photos_filter() -> Self
+pub fn PHPickerFilter::description() -> String?
+pub fn PHPickerFilter::equal(Self, Self) -> Bool
+pub fn PHPickerFilter::from_object(@Objc2Runtime.Object) -> Self
+pub fn PHPickerFilter::hash() -> UInt64
+pub fn PHPickerFilter::hash_combine(Self, Hasher) -> Unit
+pub fn PHPickerFilter::images_filter() -> Self
+pub fn PHPickerFilter::initialize() -> Unit
+pub fn PHPickerFilter::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn PHPickerFilter::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn PHPickerFilter::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] PHPickerFilter::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn PHPickerFilter::live_photos_filter() -> Self
+pub fn PHPickerFilter::load() -> Unit
+pub fn PHPickerFilter::new() -> Self
+pub fn PHPickerFilter::not_equal(Self, Self) -> Bool
+pub fn PHPickerFilter::not_filter_of_subfilter(Self) -> Self
+pub fn PHPickerFilter::output(Self, &Logger) -> Unit
+pub fn PHPickerFilter::panoramas_filter() -> Self
+pub fn PHPickerFilter::playback_style_filter(@Photos.PHAssetPlaybackStyle) -> Self
+pub fn PHPickerFilter::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn PHPickerFilter::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn PHPickerFilter::screen_recordings_filter() -> Self
+pub fn PHPickerFilter::screenshots_filter() -> Self
+pub fn[S : @Foundation.ToNSString] PHPickerFilter::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn PHPickerFilter::set_version(Int64) -> Unit
+pub fn PHPickerFilter::slomo_videos_filter() -> Self
+pub fn PHPickerFilter::spatial_media_filter() -> Self raise @Objc2Runtime.CocoaError
+pub fn PHPickerFilter::spatial_media_filter_available() -> Bool
+pub fn PHPickerFilter::static_class() -> @Objc2Runtime.Class?
+pub fn PHPickerFilter::superclass() -> @Objc2Runtime.Class
+pub fn PHPickerFilter::tap(Self, (Self) -> Unit) -> Self
+pub fn PHPickerFilter::timelapse_videos_filter() -> Self
+pub fn PHPickerFilter::to_string(Self) -> String
+pub fn PHPickerFilter::use_stored_accessor() -> Bool
+pub fn PHPickerFilter::version() -> Int64
+pub fn PHPickerFilter::videos_filter() -> Self
+pub impl Eq for PHPickerFilter
+pub impl Hash for PHPickerFilter
+pub impl Show for PHPickerFilter
+pub impl @Foundation.IsNSObject for PHPickerFilter
+pub impl @Objc2Runtime.ObjCObject for PHPickerFilter
+pub impl IsPHPickerFilter for PHPickerFilter
+
+pub enum PHPickerMetadataOptions {
+}
+pub fn PHPickerMetadataOptions::none() -> @Objc2Runtime.Bitflags[Self]
+pub fn PHPickerMetadataOptions::remove_captions() -> @Objc2Runtime.Bitflags[Self]
+pub fn PHPickerMetadataOptions::remove_location() -> @Objc2Runtime.Bitflags[Self]
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct PHPickerMode(Int64)
+pub fn PHPickerMode::compact() -> Self
+pub fn PHPickerMode::compare(Self, Self) -> Int32
+pub fn PHPickerMode::default() -> Self
+pub fn PHPickerMode::equal(Self, Self) -> Bool
+pub fn PHPickerMode::from_raw(Int64) -> Self
+pub fn PHPickerMode::hash(Self) -> Int32
+pub fn PHPickerMode::hash_combine(Self, Hasher) -> Unit
+pub fn PHPickerMode::not_equal(Self, Self) -> Bool
+pub fn PHPickerMode::op_ge(Self, Self) -> Bool
+pub fn PHPickerMode::op_gt(Self, Self) -> Bool
+pub fn PHPickerMode::op_le(Self, Self) -> Bool
+pub fn PHPickerMode::op_lt(Self, Self) -> Bool
+pub fn PHPickerMode::output(Self, &Logger) -> Unit
+pub fn PHPickerMode::to_raw(Self) -> Int64
+pub fn PHPickerMode::to_repr(Self) -> @debug.Repr
+pub fn PHPickerMode::to_string(Self) -> String
+pub impl Show for PHPickerMode
+pub impl @Objc2Runtime.CEnum for PHPickerMode
+
+pub struct PHPickerResult(@Objc2Runtime.Object)
+pub fn PHPickerResult::access_instance_variables_directly() -> Bool
+pub fn PHPickerResult::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PHPickerResult::alloc() -> Self
+pub fn PHPickerResult::as_nsobject(Self) -> @Foundation.NSObject
+pub fn PHPickerResult::as_object(Self) -> @Objc2Runtime.Object
+pub fn PHPickerResult::as_phpickerresult(Self) -> Self
+pub fn PHPickerResult::asset_identifier(Self) -> String?
+pub fn[S : @Foundation.ToNSString] PHPickerResult::automatically_notifies_observers_for_key(S) -> Bool
+pub fn PHPickerResult::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn PHPickerResult::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] PHPickerResult::cast(S) -> Self?
+pub fn PHPickerResult::class() -> @Objc2Runtime.Class
+pub fn PHPickerResult::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn PHPickerResult::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn PHPickerResult::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn PHPickerResult::debug_description() -> String?
+pub fn PHPickerResult::description() -> String?
+pub fn PHPickerResult::equal(Self, Self) -> Bool
+pub fn PHPickerResult::from_object(@Objc2Runtime.Object) -> Self
+pub fn PHPickerResult::hash() -> UInt64
+pub fn PHPickerResult::hash_combine(Self, Hasher) -> Unit
+pub fn PHPickerResult::initialize() -> Unit
+pub fn PHPickerResult::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn PHPickerResult::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn PHPickerResult::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn PHPickerResult::item_provider(Self) -> @Foundation.NSItemProvider
+pub fn[S : @Foundation.ToNSString] PHPickerResult::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn PHPickerResult::load() -> Unit
+pub fn PHPickerResult::new() -> Self
+pub fn PHPickerResult::not_equal(Self, Self) -> Bool
+pub fn PHPickerResult::output(Self, &Logger) -> Unit
+pub fn PHPickerResult::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn PHPickerResult::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] PHPickerResult::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn PHPickerResult::set_version(Int64) -> Unit
+pub fn PHPickerResult::static_class() -> @Objc2Runtime.Class?
+pub fn PHPickerResult::superclass() -> @Objc2Runtime.Class
+pub fn PHPickerResult::tap(Self, (Self) -> Unit) -> Self
+pub fn PHPickerResult::to_string(Self) -> String
+pub fn PHPickerResult::use_stored_accessor() -> Bool
+pub fn PHPickerResult::version() -> Int64
+pub impl Eq for PHPickerResult
+pub impl Hash for PHPickerResult
+pub impl Show for PHPickerResult
+pub impl @Foundation.IsNSObject for PHPickerResult
+pub impl @Objc2Runtime.ObjCObject for PHPickerResult
+pub impl IsPHPickerResult for PHPickerResult
+
+pub struct PHPickerSearchText(@Objc2Runtime.Object)
+pub fn PHPickerSearchText::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn PHPickerSearchText::access_instance_variables_directly_available() -> Bool
+pub fn PHPickerSearchText::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PHPickerSearchText::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn PHPickerSearchText::alloc_available() -> Bool
+pub fn PHPickerSearchText::as_nsobject(Self) -> @Foundation.NSObject
+pub fn PHPickerSearchText::as_object(Self) -> @Objc2Runtime.Object
+pub fn PHPickerSearchText::as_phpickersearchtext(Self) -> Self
+pub fn[S : @Foundation.ToNSString] PHPickerSearchText::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PHPickerSearchText::automatically_notifies_observers_for_key_available() -> Bool
+pub fn PHPickerSearchText::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PHPickerSearchText::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn PHPickerSearchText::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PHPickerSearchText::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] PHPickerSearchText::cast(S) -> Self?
+pub fn PHPickerSearchText::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn PHPickerSearchText::class_available() -> Bool
+pub fn PHPickerSearchText::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn PHPickerSearchText::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn PHPickerSearchText::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn PHPickerSearchText::class_for_keyed_unarchiver_available() -> Bool
+pub fn PHPickerSearchText::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PHPickerSearchText::conforms_to_protocol_available() -> Bool
+pub fn PHPickerSearchText::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn PHPickerSearchText::debug_description_available() -> Bool
+pub fn PHPickerSearchText::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn PHPickerSearchText::description_available() -> Bool
+pub fn PHPickerSearchText::equal(Self, Self) -> Bool
+pub fn PHPickerSearchText::from_object(@Objc2Runtime.Object) -> Self
+pub fn PHPickerSearchText::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn PHPickerSearchText::hash_available() -> Bool
+pub fn PHPickerSearchText::hash_combine(Self, Hasher) -> Unit
+pub fn PHPickerSearchText::init_with_photo_search_suggestion(Self, @UIKit.UIPhotoSearchSuggestion) -> Self raise @Objc2Runtime.CocoaError
+pub fn PHPickerSearchText::init_with_photo_search_suggestion_available() -> Bool
+pub fn[S : @Foundation.ToNSString] PHPickerSearchText::init_with_string(Self, S) -> Self raise @Objc2Runtime.CocoaError
+pub fn PHPickerSearchText::init_with_string_available() -> Bool
+pub fn PHPickerSearchText::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn PHPickerSearchText::initialize_available() -> Bool
+pub fn PHPickerSearchText::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn PHPickerSearchText::instance_method_signature_for_selector_available() -> Bool
+pub fn PHPickerSearchText::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PHPickerSearchText::instances_respond_to_selector_available() -> Bool
+pub fn PHPickerSearchText::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PHPickerSearchText::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] PHPickerSearchText::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn PHPickerSearchText::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn PHPickerSearchText::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn PHPickerSearchText::load_available() -> Bool
+pub fn PHPickerSearchText::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn PHPickerSearchText::new_available() -> Bool
+pub fn PHPickerSearchText::not_equal(Self, Self) -> Bool
+pub fn PHPickerSearchText::output(Self, &Logger) -> Unit
+pub fn PHPickerSearchText::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PHPickerSearchText::resolve_class_method_available() -> Bool
+pub fn PHPickerSearchText::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PHPickerSearchText::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] PHPickerSearchText::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PHPickerSearchText::set_keys_available() -> Bool
+pub fn PHPickerSearchText::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PHPickerSearchText::set_version_available() -> Bool
+pub fn PHPickerSearchText::static_class() -> @Objc2Runtime.Class?
+pub fn PHPickerSearchText::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn PHPickerSearchText::superclass_available() -> Bool
+pub fn PHPickerSearchText::tap(Self, (Self) -> Unit) -> Self
+pub fn PHPickerSearchText::to_string(Self) -> String
+pub fn PHPickerSearchText::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn PHPickerSearchText::use_stored_accessor_available() -> Bool
+pub fn PHPickerSearchText::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn PHPickerSearchText::version_available() -> Bool
+pub impl Eq for PHPickerSearchText
+pub impl Hash for PHPickerSearchText
+pub impl Show for PHPickerSearchText
+pub impl @Foundation.IsNSObject for PHPickerSearchText
+pub impl @Objc2Runtime.ObjCObject for PHPickerSearchText
+pub impl IsPHPickerSearchText for PHPickerSearchText
+
+pub struct PHPickerUpdateConfiguration(@Objc2Runtime.Object)
+pub fn PHPickerUpdateConfiguration::access_instance_variables_directly() -> Bool
+pub fn PHPickerUpdateConfiguration::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PHPickerUpdateConfiguration::alloc() -> Self
+pub fn PHPickerUpdateConfiguration::as_nsobject(Self) -> @Foundation.NSObject
+pub fn PHPickerUpdateConfiguration::as_object(Self) -> @Objc2Runtime.Object
+pub fn PHPickerUpdateConfiguration::as_phpickerupdateconfiguration(Self) -> Self
+pub fn[S : @Foundation.ToNSString] PHPickerUpdateConfiguration::automatically_notifies_observers_for_key(S) -> Bool
+pub fn PHPickerUpdateConfiguration::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn PHPickerUpdateConfiguration::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] PHPickerUpdateConfiguration::cast(S) -> Self?
+pub fn PHPickerUpdateConfiguration::class() -> @Objc2Runtime.Class
+pub fn PHPickerUpdateConfiguration::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn PHPickerUpdateConfiguration::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn PHPickerUpdateConfiguration::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn PHPickerUpdateConfiguration::debug_description() -> String?
+pub fn PHPickerUpdateConfiguration::description() -> String?
+pub fn PHPickerUpdateConfiguration::edges_without_content_margins(Self) -> @Objc2Runtime.Bitflags[@AppKit.NSDirectionalRectEdge]
+pub fn PHPickerUpdateConfiguration::equal(Self, Self) -> Bool
+pub fn PHPickerUpdateConfiguration::from_object(@Objc2Runtime.Object) -> Self
+pub fn PHPickerUpdateConfiguration::hash() -> UInt64
+pub fn PHPickerUpdateConfiguration::hash_combine(Self, Hasher) -> Unit
+pub fn PHPickerUpdateConfiguration::init(Self) -> Self
+pub fn PHPickerUpdateConfiguration::initialize() -> Unit
+pub fn PHPickerUpdateConfiguration::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn PHPickerUpdateConfiguration::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn PHPickerUpdateConfiguration::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] PHPickerUpdateConfiguration::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn PHPickerUpdateConfiguration::load() -> Unit
+pub fn PHPickerUpdateConfiguration::new() -> Self
+pub fn PHPickerUpdateConfiguration::not_equal(Self, Self) -> Bool
+pub fn PHPickerUpdateConfiguration::output(Self, &Logger) -> Unit
+pub fn PHPickerUpdateConfiguration::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn PHPickerUpdateConfiguration::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn PHPickerUpdateConfiguration::search_text(Self) -> PHPickerSearchText? raise @Objc2Runtime.CocoaError
+pub fn PHPickerUpdateConfiguration::search_text_available() -> Bool
+pub fn PHPickerUpdateConfiguration::selection_limit(Self) -> Int64
+pub fn PHPickerUpdateConfiguration::set_edges_without_content_margins(Self, @Objc2Runtime.Bitflags[@AppKit.NSDirectionalRectEdge]) -> Unit
+pub fn[S : @Foundation.ToNSString] PHPickerUpdateConfiguration::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn PHPickerUpdateConfiguration::set_search_text(Self, PHPickerSearchText?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PHPickerUpdateConfiguration::set_search_text_available() -> Bool
+pub fn PHPickerUpdateConfiguration::set_selection_limit(Self, Int64) -> Unit
+pub fn PHPickerUpdateConfiguration::set_version(Int64) -> Unit
+pub fn PHPickerUpdateConfiguration::static_class() -> @Objc2Runtime.Class?
+pub fn PHPickerUpdateConfiguration::superclass() -> @Objc2Runtime.Class
+pub fn PHPickerUpdateConfiguration::tap(Self, (Self) -> Unit) -> Self
+pub fn PHPickerUpdateConfiguration::to_string(Self) -> String
+pub fn PHPickerUpdateConfiguration::use_stored_accessor() -> Bool
+pub fn PHPickerUpdateConfiguration::version() -> Int64
+pub impl Eq for PHPickerUpdateConfiguration
+pub impl Hash for PHPickerUpdateConfiguration
+pub impl Show for PHPickerUpdateConfiguration
+pub impl @Foundation.IsNSObject for PHPickerUpdateConfiguration
+pub impl @Objc2Runtime.ObjCObject for PHPickerUpdateConfiguration
+pub impl IsPHPickerUpdateConfiguration for PHPickerUpdateConfiguration
+
+pub struct PHPickerViewController(@Objc2Runtime.Object)
+pub fn PHPickerViewController::access_instance_variables_directly() -> Bool
+pub fn PHPickerViewController::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PHPickerViewController::alloc() -> Self
+pub fn PHPickerViewController::alloc_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn[S : @Foundation.ToNSString] PHPickerViewController::allowed_classes_for_restorable_state_key_path(S) -> @Foundation.NSArray
+pub fn PHPickerViewController::as_nsobject(Self) -> @Foundation.NSObject
+pub fn PHPickerViewController::as_nsresponder(Self) -> @AppKit.NSResponder
+pub fn PHPickerViewController::as_nsviewcontroller(Self) -> @AppKit.NSViewController
+pub fn PHPickerViewController::as_object(Self) -> @Objc2Runtime.Object
+pub fn PHPickerViewController::as_phpickerviewcontroller(Self) -> Self
+pub fn PHPickerViewController::as_uiresponder(Self) -> @UIKit.UIResponder
+pub fn PHPickerViewController::as_uiviewcontroller(Self) -> @UIKit.UIViewController
+pub fn[S : @Foundation.ToNSString] PHPickerViewController::automatically_notifies_observers_for_key(S) -> Bool
+pub fn PHPickerViewController::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn PHPickerViewController::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] PHPickerViewController::cast(S) -> Self?
+pub fn PHPickerViewController::class() -> @Objc2Runtime.Class
+pub fn PHPickerViewController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn PHPickerViewController::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn PHPickerViewController::configuration(Self) -> PHPickerConfiguration
+pub fn PHPickerViewController::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn PHPickerViewController::debug_description() -> String?
+pub fn PHPickerViewController::delegate(Self) -> PHPickerViewControllerDelegate?
+pub fn PHPickerViewController::description() -> String?
+pub fn PHPickerViewController::deselect_assets_with_identifiers(Self, @Foundation.NSArrayOf[@Foundation.NSString]) -> Unit
+pub fn PHPickerViewController::equal(Self, Self) -> Bool
+pub fn PHPickerViewController::from_object(@Objc2Runtime.Object) -> Self
+pub fn PHPickerViewController::hash() -> UInt64
+pub fn PHPickerViewController::hash_combine(Self, Hasher) -> Unit
+pub fn PHPickerViewController::init_with_configuration(Self, PHPickerConfiguration) -> Self
+pub fn PHPickerViewController::initialize() -> Unit
+pub fn PHPickerViewController::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn PHPickerViewController::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn PHPickerViewController::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] PHPickerViewController::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn PHPickerViewController::load() -> Unit
+pub fn[S : @Foundation.ToNSString] PHPickerViewController::move_asset_with_identifier(Self, S, after_asset_with_identifier? : @Foundation.NSString) -> Unit
+pub fn PHPickerViewController::mtm(Self) -> @Objc2Runtime.MainThreadMarker
+pub fn PHPickerViewController::new() -> Self
+pub fn PHPickerViewController::new_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn PHPickerViewController::new_with_configuration(PHPickerConfiguration) -> Self
+pub fn PHPickerViewController::not_equal(Self, Self) -> Bool
+pub fn PHPickerViewController::output(Self, &Logger) -> Unit
+pub fn PHPickerViewController::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn PHPickerViewController::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn PHPickerViewController::restorable_state_key_paths() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn PHPickerViewController::scroll_to_initial_position(Self) -> Unit
+pub fn PHPickerViewController::set_delegate(Self, PHPickerViewControllerDelegate?) -> Unit
+pub fn[S : @Foundation.ToNSString] PHPickerViewController::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn PHPickerViewController::set_version(Int64) -> Unit
+pub fn PHPickerViewController::static_class() -> @Objc2Runtime.Class?
+pub fn PHPickerViewController::superclass() -> @Objc2Runtime.Class
+pub fn PHPickerViewController::tap(Self, (Self) -> Unit) -> Self
+pub fn PHPickerViewController::to_string(Self) -> String
+pub fn PHPickerViewController::update_picker_using_configuration(Self, PHPickerUpdateConfiguration) -> Unit
+pub fn PHPickerViewController::use_stored_accessor() -> Bool
+pub fn PHPickerViewController::version() -> Int64
+pub fn PHPickerViewController::zoom_in(Self) -> Unit
+pub fn PHPickerViewController::zoom_out(Self) -> Unit
+pub impl Eq for PHPickerViewController
+pub impl Hash for PHPickerViewController
+pub impl Show for PHPickerViewController
+pub impl @AppKit.IsNSResponder for PHPickerViewController
+pub impl @AppKit.IsNSViewController for PHPickerViewController
+pub impl @Foundation.IsNSObject for PHPickerViewController
+pub impl @Objc2Runtime.MainThreadOnly for PHPickerViewController
+pub impl @Objc2Runtime.ObjCObject for PHPickerViewController
+pub impl IsPHPickerViewController for PHPickerViewController
+
+pub struct PHPickerViewControllerDelegate(@Objc2Runtime.Object)
+pub fn PHPickerViewControllerDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PHPickerViewControllerDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn PHPickerViewControllerDelegate::as_phpickerviewcontrollerdelegate(Self) -> Self
+pub fn[S : @Objc2Runtime.ObjCObject] PHPickerViewControllerDelegate::cast(S) -> Self?
+pub fn PHPickerViewControllerDelegate::equal(Self, Self) -> Bool
+pub fn PHPickerViewControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn PHPickerViewControllerDelegate::hash(Self) -> Int32
+pub fn PHPickerViewControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn PHPickerViewControllerDelegate::not_equal(Self, Self) -> Bool
+pub fn PHPickerViewControllerDelegate::on_picker(@Objc2Runtime.ClassDecl, (Self, PHPickerViewController, @Foundation.NSArray) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn PHPickerViewControllerDelegate::output(Self, &Logger) -> Unit
+pub fn PHPickerViewControllerDelegate::picker(Self, PHPickerViewController, did_finish_picking~ : @Foundation.NSArrayOf[PHPickerResult]) -> Unit
+pub fn PHPickerViewControllerDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn PHPickerViewControllerDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn PHPickerViewControllerDelegate::to_string(Self) -> String
+pub impl Eq for PHPickerViewControllerDelegate
+pub impl Hash for PHPickerViewControllerDelegate
+pub impl Show for PHPickerViewControllerDelegate
+pub impl @Objc2Runtime.ObjCObject for PHPickerViewControllerDelegate
+pub impl IsPHPickerViewControllerDelegate for PHPickerViewControllerDelegate
+
+pub struct PHProjectAssetElement(@Objc2Runtime.Object)
+pub fn PHProjectAssetElement::access_instance_variables_directly() -> Bool
+pub fn PHProjectAssetElement::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PHProjectAssetElement::alloc() -> Self
+pub fn PHProjectAssetElement::annotation(Self) -> String
+pub fn PHProjectAssetElement::as_nsobject(Self) -> @Foundation.NSObject
+pub fn PHProjectAssetElement::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn PHProjectAssetElement::as_object(Self) -> @Objc2Runtime.Object
+pub fn PHProjectAssetElement::as_phprojectassetelement(Self) -> Self
+pub fn PHProjectAssetElement::as_phprojectelement(Self) -> PHProjectElement
+pub fn[S : @Foundation.ToNSString] PHProjectAssetElement::automatically_notifies_observers_for_key(S) -> Bool
+pub fn PHProjectAssetElement::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn PHProjectAssetElement::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] PHProjectAssetElement::cast(S) -> Self?
+pub fn PHProjectAssetElement::class() -> @Objc2Runtime.Class
+pub fn PHProjectAssetElement::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn PHProjectAssetElement::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn PHProjectAssetElement::cloud_asset_identifier(Self) -> @Photos.PHCloudIdentifier
+pub fn PHProjectAssetElement::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn PHProjectAssetElement::crop_rect(Self) -> @CoreFoundation.CGRect
+pub fn PHProjectAssetElement::debug_description() -> String?
+pub fn PHProjectAssetElement::description() -> String?
+pub fn PHProjectAssetElement::equal(Self, Self) -> Bool
+pub fn PHProjectAssetElement::from_object(@Objc2Runtime.Object) -> Self
+pub fn PHProjectAssetElement::hash() -> UInt64
+pub fn PHProjectAssetElement::hash_combine(Self, Hasher) -> Unit
+pub fn PHProjectAssetElement::horizontally_flipped(Self) -> Bool
+pub fn PHProjectAssetElement::init(Self) -> Self
+pub fn PHProjectAssetElement::initialize() -> Unit
+pub fn PHProjectAssetElement::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn PHProjectAssetElement::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn PHProjectAssetElement::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] PHProjectAssetElement::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn PHProjectAssetElement::load() -> Unit
+pub fn PHProjectAssetElement::new() -> Self
+pub fn PHProjectAssetElement::not_equal(Self, Self) -> Bool
+pub fn PHProjectAssetElement::output(Self, &Logger) -> Unit
+pub fn PHProjectAssetElement::regions_of_interest(Self) -> @Foundation.NSArrayOf[PHProjectRegionOfInterest]
+pub fn PHProjectAssetElement::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn PHProjectAssetElement::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] PHProjectAssetElement::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn PHProjectAssetElement::set_version(Int64) -> Unit
+pub fn PHProjectAssetElement::static_class() -> @Objc2Runtime.Class?
+pub fn PHProjectAssetElement::superclass() -> @Objc2Runtime.Class
+pub fn PHProjectAssetElement::supports_secure_coding() -> Bool
+pub fn PHProjectAssetElement::tap(Self, (Self) -> Unit) -> Self
+pub fn PHProjectAssetElement::to_string(Self) -> String
+pub fn PHProjectAssetElement::use_stored_accessor() -> Bool
+pub fn PHProjectAssetElement::version() -> Int64
+pub fn PHProjectAssetElement::vertically_flipped(Self) -> Bool
+pub impl Eq for PHProjectAssetElement
+pub impl Hash for PHProjectAssetElement
+pub impl Show for PHProjectAssetElement
+pub impl @Foundation.IsNSObject for PHProjectAssetElement
+pub impl @Objc2Runtime.ObjCObject for PHProjectAssetElement
+pub impl IsPHProjectAssetElement for PHProjectAssetElement
+pub impl IsPHProjectElement for PHProjectAssetElement
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct PHProjectCreationSource(Int64)
+pub fn PHProjectCreationSource::album() -> Self
+pub fn PHProjectCreationSource::compare(Self, Self) -> Int32
+pub fn PHProjectCreationSource::equal(Self, Self) -> Bool
+pub fn PHProjectCreationSource::from_raw(Int64) -> Self
+pub fn PHProjectCreationSource::hash(Self) -> Int32
+pub fn PHProjectCreationSource::hash_combine(Self, Hasher) -> Unit
+pub fn PHProjectCreationSource::memory() -> Self
+pub fn PHProjectCreationSource::moment() -> Self
+pub fn PHProjectCreationSource::not_equal(Self, Self) -> Bool
+pub fn PHProjectCreationSource::op_ge(Self, Self) -> Bool
+pub fn PHProjectCreationSource::op_gt(Self, Self) -> Bool
+pub fn PHProjectCreationSource::op_le(Self, Self) -> Bool
+pub fn PHProjectCreationSource::op_lt(Self, Self) -> Bool
+pub fn PHProjectCreationSource::output(Self, &Logger) -> Unit
+pub fn PHProjectCreationSource::project() -> Self
+pub fn PHProjectCreationSource::project_book() -> Self
+pub fn PHProjectCreationSource::project_calendar() -> Self
+pub fn PHProjectCreationSource::project_card() -> Self
+pub fn PHProjectCreationSource::project_extension() -> Self
+pub fn PHProjectCreationSource::project_print_order() -> Self
+pub fn PHProjectCreationSource::project_slideshow() -> Self
+pub fn PHProjectCreationSource::to_raw(Self) -> Int64
+pub fn PHProjectCreationSource::to_repr(Self) -> @debug.Repr
+pub fn PHProjectCreationSource::to_string(Self) -> String
+pub fn PHProjectCreationSource::undefined() -> Self
+pub fn PHProjectCreationSource::user_selection() -> Self
+pub impl Show for PHProjectCreationSource
+pub impl @Objc2Runtime.CEnum for PHProjectCreationSource
+
+pub struct PHProjectElement(@Objc2Runtime.Object)
+pub fn PHProjectElement::access_instance_variables_directly() -> Bool
+pub fn PHProjectElement::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PHProjectElement::alloc() -> Self
+pub fn PHProjectElement::as_nsobject(Self) -> @Foundation.NSObject
+pub fn PHProjectElement::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn PHProjectElement::as_object(Self) -> @Objc2Runtime.Object
+pub fn PHProjectElement::as_phprojectelement(Self) -> Self
+pub fn[S : @Foundation.ToNSString] PHProjectElement::automatically_notifies_observers_for_key(S) -> Bool
+pub fn PHProjectElement::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn PHProjectElement::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] PHProjectElement::cast(S) -> Self?
+pub fn PHProjectElement::class() -> @Objc2Runtime.Class
+pub fn PHProjectElement::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn PHProjectElement::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn PHProjectElement::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn PHProjectElement::debug_description() -> String?
+pub fn PHProjectElement::description() -> String?
+pub fn PHProjectElement::equal(Self, Self) -> Bool
+pub fn PHProjectElement::from_object(@Objc2Runtime.Object) -> Self
+pub fn PHProjectElement::hash() -> UInt64
+pub fn PHProjectElement::hash_combine(Self, Hasher) -> Unit
+pub fn PHProjectElement::initialize() -> Unit
+pub fn PHProjectElement::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn PHProjectElement::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn PHProjectElement::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] PHProjectElement::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn PHProjectElement::load() -> Unit
+pub fn PHProjectElement::not_equal(Self, Self) -> Bool
+pub fn PHProjectElement::output(Self, &Logger) -> Unit
+pub fn PHProjectElement::placement(Self) -> @CoreFoundation.CGRect
+pub fn PHProjectElement::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn PHProjectElement::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] PHProjectElement::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn PHProjectElement::set_version(Int64) -> Unit
+pub fn PHProjectElement::static_class() -> @Objc2Runtime.Class?
+pub fn PHProjectElement::superclass() -> @Objc2Runtime.Class
+pub fn PHProjectElement::supports_secure_coding() -> Bool
+pub fn PHProjectElement::tap(Self, (Self) -> Unit) -> Self
+pub fn PHProjectElement::to_string(Self) -> String
+pub fn PHProjectElement::use_stored_accessor() -> Bool
+pub fn PHProjectElement::version() -> Int64
+pub fn PHProjectElement::weight(Self) -> Double
+pub impl Eq for PHProjectElement
+pub impl Hash for PHProjectElement
+pub impl Show for PHProjectElement
+pub impl @Foundation.IsNSObject for PHProjectElement
+pub impl @Objc2Runtime.ObjCObject for PHProjectElement
+pub impl IsPHProjectElement for PHProjectElement
+
+pub struct PHProjectExtensionContext(@Objc2Runtime.Object)
+pub fn PHProjectExtensionContext::access_instance_variables_directly() -> Bool
+pub fn PHProjectExtensionContext::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PHProjectExtensionContext::alloc() -> Self
+pub fn PHProjectExtensionContext::as_nsextensioncontext(Self) -> @Foundation.NSExtensionContext
+pub fn PHProjectExtensionContext::as_nsobject(Self) -> @Foundation.NSObject
+pub fn PHProjectExtensionContext::as_object(Self) -> @Objc2Runtime.Object
+pub fn PHProjectExtensionContext::as_phprojectextensioncontext(Self) -> Self
+pub fn[S : @Foundation.ToNSString] PHProjectExtensionContext::automatically_notifies_observers_for_key(S) -> Bool
+pub fn PHProjectExtensionContext::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn PHProjectExtensionContext::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] PHProjectExtensionContext::cast(S) -> Self?
+pub fn PHProjectExtensionContext::class() -> @Objc2Runtime.Class
+pub fn PHProjectExtensionContext::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn PHProjectExtensionContext::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn PHProjectExtensionContext::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn PHProjectExtensionContext::debug_description() -> String?
+pub fn PHProjectExtensionContext::description() -> String?
+pub fn PHProjectExtensionContext::equal(Self, Self) -> Bool
+pub fn PHProjectExtensionContext::from_object(@Objc2Runtime.Object) -> Self
+pub fn PHProjectExtensionContext::hash() -> UInt64
+pub fn PHProjectExtensionContext::hash_combine(Self, Hasher) -> Unit
+pub fn PHProjectExtensionContext::init(Self) -> Self
+pub fn PHProjectExtensionContext::initialize() -> Unit
+pub fn PHProjectExtensionContext::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn PHProjectExtensionContext::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn PHProjectExtensionContext::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] PHProjectExtensionContext::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn PHProjectExtensionContext::load() -> Unit
+pub fn PHProjectExtensionContext::new() -> Self
+pub fn PHProjectExtensionContext::not_equal(Self, Self) -> Bool
+pub fn PHProjectExtensionContext::output(Self, &Logger) -> Unit
+pub fn PHProjectExtensionContext::photo_library(Self) -> @Photos.PHPhotoLibrary
+pub fn PHProjectExtensionContext::project(Self) -> @Photos.PHProject
+pub fn PHProjectExtensionContext::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn PHProjectExtensionContext::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] PHProjectExtensionContext::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn PHProjectExtensionContext::set_version(Int64) -> Unit
+pub fn PHProjectExtensionContext::show_editor_for_asset(Self, @Photos.PHAsset) -> Unit
+pub fn PHProjectExtensionContext::static_class() -> @Objc2Runtime.Class?
+pub fn PHProjectExtensionContext::superclass() -> @Objc2Runtime.Class
+pub fn PHProjectExtensionContext::tap(Self, (Self) -> Unit) -> Self
+pub fn PHProjectExtensionContext::to_string(Self) -> String
+pub fn PHProjectExtensionContext::updated_project_info_from_project_info(Self, PHProjectInfo?, (PHProjectInfo?) -> Unit) -> @Foundation.NSProgress
+pub async fn PHProjectExtensionContext::updated_project_info_from_project_info_async(Self, existing_project_info? : PHProjectInfo) -> PHProjectInfo? raise @Objc2Runtime.CocoaError
+pub fn PHProjectExtensionContext::updated_project_info_from_project_info_raw(Self, PHProjectInfo?, @Objc2Runtime.Block) -> @Foundation.NSProgress
+pub fn PHProjectExtensionContext::use_stored_accessor() -> Bool
+pub fn PHProjectExtensionContext::version() -> Int64
+pub impl Eq for PHProjectExtensionContext
+pub impl Hash for PHProjectExtensionContext
+pub impl Show for PHProjectExtensionContext
+pub impl @Foundation.IsNSExtensionContext for PHProjectExtensionContext
+pub impl @Foundation.IsNSObject for PHProjectExtensionContext
+pub impl @Objc2Runtime.ObjCObject for PHProjectExtensionContext
+pub impl IsPHProjectExtensionContext for PHProjectExtensionContext
+
+pub struct PHProjectExtensionController(@Objc2Runtime.Object)
+pub fn PHProjectExtensionController::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PHProjectExtensionController::as_object(Self) -> @Objc2Runtime.Object
+pub fn PHProjectExtensionController::as_phprojectextensioncontroller(Self) -> Self
+pub fn PHProjectExtensionController::begin_project_with_extension_context(Self, PHProjectExtensionContext, project_info~ : PHProjectInfo, completion~ : (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn PHProjectExtensionController::begin_project_with_extension_context_async(Self, PHProjectExtensionContext, project_info~ : PHProjectInfo) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PHProjectExtensionController::begin_project_with_extension_context_raw(Self, PHProjectExtensionContext, project_info~ : PHProjectInfo, completion~ : @Objc2Runtime.Block) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] PHProjectExtensionController::cast(S) -> Self?
+pub fn PHProjectExtensionController::equal(Self, Self) -> Bool
+pub fn PHProjectExtensionController::finish_project(Self, () -> Unit) -> Unit
+pub async fn PHProjectExtensionController::finish_project_async(Self) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PHProjectExtensionController::finish_project_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn PHProjectExtensionController::from_object(@Objc2Runtime.Object) -> Self
+pub fn PHProjectExtensionController::hash(Self) -> Int32
+pub fn PHProjectExtensionController::hash_combine(Self, Hasher) -> Unit
+pub fn PHProjectExtensionController::not_equal(Self, Self) -> Bool
+pub fn PHProjectExtensionController::on_begin_project_with_extension_context(@Objc2Runtime.ClassDecl, (Self, PHProjectExtensionContext, PHProjectInfo, (@Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn PHProjectExtensionController::on_finish_project_with(@Objc2Runtime.ClassDecl, (Self, () -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn PHProjectExtensionController::on_resume_project_with_extension_context(@Objc2Runtime.ClassDecl, (Self, PHProjectExtensionContext, (@Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn PHProjectExtensionController::on_supported_project_types(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSArray?) -> @Objc2Runtime.ClassDecl
+pub fn PHProjectExtensionController::on_type_description_data_source_for_category(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSString, PHProjectTypeDescriptionInvalidator) -> PHProjectTypeDescriptionDataSource?) -> @Objc2Runtime.ClassDecl
+pub fn PHProjectExtensionController::output(Self, &Logger) -> Unit
+pub fn PHProjectExtensionController::resume_project_with_extension_context(Self, PHProjectExtensionContext, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn PHProjectExtensionController::resume_project_with_extension_context_async(Self, PHProjectExtensionContext) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PHProjectExtensionController::resume_project_with_extension_context_raw(Self, PHProjectExtensionContext, @Objc2Runtime.Block) -> Unit
+pub fn PHProjectExtensionController::static_class() -> @Objc2Runtime.Class?
+pub fn PHProjectExtensionController::supported_project_types(Self) -> @Foundation.NSArrayOf[PHProjectTypeDescription]
+pub fn PHProjectExtensionController::tap(Self, (Self) -> Unit) -> Self
+pub fn PHProjectExtensionController::to_string(Self) -> String
+pub fn[S : @Foundation.ToNSString] PHProjectExtensionController::type_description_data_source_for_category(Self, S, invalidator~ : PHProjectTypeDescriptionInvalidator) -> PHProjectTypeDescriptionDataSource
+pub impl Eq for PHProjectExtensionController
+pub impl Hash for PHProjectExtensionController
+pub impl Show for PHProjectExtensionController
+pub impl @Objc2Runtime.ObjCObject for PHProjectExtensionController
+pub impl IsPHProjectExtensionController for PHProjectExtensionController
+
+pub struct PHProjectInfo(@Objc2Runtime.Object)
+pub fn PHProjectInfo::access_instance_variables_directly() -> Bool
+pub fn PHProjectInfo::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PHProjectInfo::alloc() -> Self
+pub fn PHProjectInfo::as_nsobject(Self) -> @Foundation.NSObject
+pub fn PHProjectInfo::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn PHProjectInfo::as_object(Self) -> @Objc2Runtime.Object
+pub fn PHProjectInfo::as_phprojectinfo(Self) -> Self
+pub fn[S : @Foundation.ToNSString] PHProjectInfo::automatically_notifies_observers_for_key(S) -> Bool
+pub fn PHProjectInfo::branding_enabled(Self) -> Bool
+pub fn PHProjectInfo::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn PHProjectInfo::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] PHProjectInfo::cast(S) -> Self?
+pub fn PHProjectInfo::class() -> @Objc2Runtime.Class
+pub fn PHProjectInfo::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn PHProjectInfo::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn PHProjectInfo::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn PHProjectInfo::creation_source(Self) -> PHProjectCreationSource
+pub fn PHProjectInfo::debug_description() -> String?
+pub fn PHProjectInfo::description() -> String?
+pub fn PHProjectInfo::equal(Self, Self) -> Bool
+pub fn PHProjectInfo::from_object(@Objc2Runtime.Object) -> Self
+pub fn PHProjectInfo::hash() -> UInt64
+pub fn PHProjectInfo::hash_combine(Self, Hasher) -> Unit
+pub fn PHProjectInfo::initialize() -> Unit
+pub fn PHProjectInfo::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn PHProjectInfo::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn PHProjectInfo::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] PHProjectInfo::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn PHProjectInfo::load() -> Unit
+pub fn PHProjectInfo::not_equal(Self, Self) -> Bool
+pub fn PHProjectInfo::output(Self, &Logger) -> Unit
+pub fn PHProjectInfo::page_numbers_enabled(Self) -> Bool
+pub fn PHProjectInfo::product_identifier(Self) -> String?
+pub fn PHProjectInfo::project_type(Self) -> String
+pub fn PHProjectInfo::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn PHProjectInfo::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn PHProjectInfo::sections(Self) -> @Foundation.NSArrayOf[PHProjectSection]
+pub fn[S : @Foundation.ToNSString] PHProjectInfo::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn PHProjectInfo::set_version(Int64) -> Unit
+pub fn PHProjectInfo::static_class() -> @Objc2Runtime.Class?
+pub fn PHProjectInfo::superclass() -> @Objc2Runtime.Class
+pub fn PHProjectInfo::supports_secure_coding() -> Bool
+pub fn PHProjectInfo::tap(Self, (Self) -> Unit) -> Self
+pub fn PHProjectInfo::theme_identifier(Self) -> String?
+pub fn PHProjectInfo::to_string(Self) -> String
+pub fn PHProjectInfo::use_stored_accessor() -> Bool
+pub fn PHProjectInfo::version() -> Int64
+pub impl Eq for PHProjectInfo
+pub impl Hash for PHProjectInfo
+pub impl Show for PHProjectInfo
+pub impl @Foundation.IsNSObject for PHProjectInfo
+pub impl @Objc2Runtime.ObjCObject for PHProjectInfo
+pub impl IsPHProjectInfo for PHProjectInfo
+
+pub struct PHProjectJournalEntryElement(@Objc2Runtime.Object)
+pub fn PHProjectJournalEntryElement::access_instance_variables_directly() -> Bool
+pub fn PHProjectJournalEntryElement::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PHProjectJournalEntryElement::alloc() -> Self
+pub fn PHProjectJournalEntryElement::as_nsobject(Self) -> @Foundation.NSObject
+pub fn PHProjectJournalEntryElement::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn PHProjectJournalEntryElement::as_object(Self) -> @Objc2Runtime.Object
+pub fn PHProjectJournalEntryElement::as_phprojectelement(Self) -> PHProjectElement
+pub fn PHProjectJournalEntryElement::as_phprojectjournalentryelement(Self) -> Self
+pub fn PHProjectJournalEntryElement::asset_element(Self) -> PHProjectAssetElement?
+pub fn[S : @Foundation.ToNSString] PHProjectJournalEntryElement::automatically_notifies_observers_for_key(S) -> Bool
+pub fn PHProjectJournalEntryElement::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn PHProjectJournalEntryElement::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] PHProjectJournalEntryElement::cast(S) -> Self?
+pub fn PHProjectJournalEntryElement::class() -> @Objc2Runtime.Class
+pub fn PHProjectJournalEntryElement::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn PHProjectJournalEntryElement::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn PHProjectJournalEntryElement::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn PHProjectJournalEntryElement::date(Self) -> @Foundation.NSDate
+pub fn PHProjectJournalEntryElement::debug_description() -> String?
+pub fn PHProjectJournalEntryElement::description() -> String?
+pub fn PHProjectJournalEntryElement::equal(Self, Self) -> Bool
+pub fn PHProjectJournalEntryElement::from_object(@Objc2Runtime.Object) -> Self
+pub fn PHProjectJournalEntryElement::hash() -> UInt64
+pub fn PHProjectJournalEntryElement::hash_combine(Self, Hasher) -> Unit
+pub fn PHProjectJournalEntryElement::init(Self) -> Self
+pub fn PHProjectJournalEntryElement::initialize() -> Unit
+pub fn PHProjectJournalEntryElement::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn PHProjectJournalEntryElement::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn PHProjectJournalEntryElement::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] PHProjectJournalEntryElement::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn PHProjectJournalEntryElement::load() -> Unit
+pub fn PHProjectJournalEntryElement::new() -> Self
+pub fn PHProjectJournalEntryElement::not_equal(Self, Self) -> Bool
+pub fn PHProjectJournalEntryElement::output(Self, &Logger) -> Unit
+pub fn PHProjectJournalEntryElement::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn PHProjectJournalEntryElement::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] PHProjectJournalEntryElement::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn PHProjectJournalEntryElement::set_version(Int64) -> Unit
+pub fn PHProjectJournalEntryElement::static_class() -> @Objc2Runtime.Class?
+pub fn PHProjectJournalEntryElement::superclass() -> @Objc2Runtime.Class
+pub fn PHProjectJournalEntryElement::supports_secure_coding() -> Bool
+pub fn PHProjectJournalEntryElement::tap(Self, (Self) -> Unit) -> Self
+pub fn PHProjectJournalEntryElement::text_element(Self) -> PHProjectTextElement?
+pub fn PHProjectJournalEntryElement::to_string(Self) -> String
+pub fn PHProjectJournalEntryElement::use_stored_accessor() -> Bool
+pub fn PHProjectJournalEntryElement::version() -> Int64
+pub impl Eq for PHProjectJournalEntryElement
+pub impl Hash for PHProjectJournalEntryElement
+pub impl Show for PHProjectJournalEntryElement
+pub impl @Foundation.IsNSObject for PHProjectJournalEntryElement
+pub impl @Objc2Runtime.ObjCObject for PHProjectJournalEntryElement
+pub impl IsPHProjectElement for PHProjectJournalEntryElement
+pub impl IsPHProjectJournalEntryElement for PHProjectJournalEntryElement
+
+pub struct PHProjectMapElement(@Objc2Runtime.Object)
+pub fn PHProjectMapElement::access_instance_variables_directly() -> Bool
+pub fn PHProjectMapElement::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PHProjectMapElement::alloc() -> Self
+pub fn PHProjectMapElement::altitude(Self) -> Double
+pub fn PHProjectMapElement::annotations(Self) -> @Foundation.NSArrayOf[@MapKit.MKAnnotation]
+pub fn PHProjectMapElement::as_nsobject(Self) -> @Foundation.NSObject
+pub fn PHProjectMapElement::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn PHProjectMapElement::as_object(Self) -> @Objc2Runtime.Object
+pub fn PHProjectMapElement::as_phprojectelement(Self) -> PHProjectElement
+pub fn PHProjectMapElement::as_phprojectmapelement(Self) -> Self
+pub fn[S : @Foundation.ToNSString] PHProjectMapElement::automatically_notifies_observers_for_key(S) -> Bool
+pub fn PHProjectMapElement::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn PHProjectMapElement::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] PHProjectMapElement::cast(S) -> Self?
+pub fn PHProjectMapElement::center_coordinate(Self) -> @CoreLocation.CLLocationCoordinate2D
+pub fn PHProjectMapElement::class() -> @Objc2Runtime.Class
+pub fn PHProjectMapElement::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn PHProjectMapElement::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn PHProjectMapElement::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn PHProjectMapElement::debug_description() -> String?
+pub fn PHProjectMapElement::description() -> String?
+pub fn PHProjectMapElement::equal(Self, Self) -> Bool
+pub fn PHProjectMapElement::from_object(@Objc2Runtime.Object) -> Self
+pub fn PHProjectMapElement::hash() -> UInt64
+pub fn PHProjectMapElement::hash_combine(Self, Hasher) -> Unit
+pub fn PHProjectMapElement::heading(Self) -> Double
+pub fn PHProjectMapElement::init(Self) -> Self
+pub fn PHProjectMapElement::initialize() -> Unit
+pub fn PHProjectMapElement::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn PHProjectMapElement::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn PHProjectMapElement::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] PHProjectMapElement::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn PHProjectMapElement::load() -> Unit
+pub fn PHProjectMapElement::map_type(Self) -> @MapKit.MKMapType
+pub fn PHProjectMapElement::new() -> Self
+pub fn PHProjectMapElement::not_equal(Self, Self) -> Bool
+pub fn PHProjectMapElement::output(Self, &Logger) -> Unit
+pub fn PHProjectMapElement::pitch(Self) -> Double
+pub fn PHProjectMapElement::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn PHProjectMapElement::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] PHProjectMapElement::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn PHProjectMapElement::set_version(Int64) -> Unit
+pub fn PHProjectMapElement::static_class() -> @Objc2Runtime.Class?
+pub fn PHProjectMapElement::superclass() -> @Objc2Runtime.Class
+pub fn PHProjectMapElement::supports_secure_coding() -> Bool
+pub fn PHProjectMapElement::tap(Self, (Self) -> Unit) -> Self
+pub fn PHProjectMapElement::to_string(Self) -> String
+pub fn PHProjectMapElement::use_stored_accessor() -> Bool
+pub fn PHProjectMapElement::version() -> Int64
+pub impl Eq for PHProjectMapElement
+pub impl Hash for PHProjectMapElement
+pub impl Show for PHProjectMapElement
+pub impl @Foundation.IsNSObject for PHProjectMapElement
+pub impl @Objc2Runtime.ObjCObject for PHProjectMapElement
+pub impl IsPHProjectElement for PHProjectMapElement
+pub impl IsPHProjectMapElement for PHProjectMapElement
+
+pub struct PHProjectRegionOfInterest(@Objc2Runtime.Object)
+pub fn PHProjectRegionOfInterest::access_instance_variables_directly() -> Bool
+pub fn PHProjectRegionOfInterest::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PHProjectRegionOfInterest::alloc() -> Self
+pub fn PHProjectRegionOfInterest::as_nsobject(Self) -> @Foundation.NSObject
+pub fn PHProjectRegionOfInterest::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn PHProjectRegionOfInterest::as_object(Self) -> @Objc2Runtime.Object
+pub fn PHProjectRegionOfInterest::as_phprojectregionofinterest(Self) -> Self
+pub fn[S : @Foundation.ToNSString] PHProjectRegionOfInterest::automatically_notifies_observers_for_key(S) -> Bool
+pub fn PHProjectRegionOfInterest::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn PHProjectRegionOfInterest::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] PHProjectRegionOfInterest::cast(S) -> Self?
+pub fn PHProjectRegionOfInterest::class() -> @Objc2Runtime.Class
+pub fn PHProjectRegionOfInterest::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn PHProjectRegionOfInterest::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn PHProjectRegionOfInterest::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn PHProjectRegionOfInterest::debug_description() -> String?
+pub fn PHProjectRegionOfInterest::description() -> String?
+pub fn PHProjectRegionOfInterest::equal(Self, Self) -> Bool
+pub fn PHProjectRegionOfInterest::from_object(@Objc2Runtime.Object) -> Self
+pub fn PHProjectRegionOfInterest::hash() -> UInt64
+pub fn PHProjectRegionOfInterest::hash_combine(Self, Hasher) -> Unit
+pub fn PHProjectRegionOfInterest::identifier(Self) -> String
+pub fn PHProjectRegionOfInterest::initialize() -> Unit
+pub fn PHProjectRegionOfInterest::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn PHProjectRegionOfInterest::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn PHProjectRegionOfInterest::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] PHProjectRegionOfInterest::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn PHProjectRegionOfInterest::load() -> Unit
+pub fn PHProjectRegionOfInterest::not_equal(Self, Self) -> Bool
+pub fn PHProjectRegionOfInterest::output(Self, &Logger) -> Unit
+pub fn PHProjectRegionOfInterest::quality(Self) -> Double
+pub fn PHProjectRegionOfInterest::rect(Self) -> @CoreFoundation.CGRect
+pub fn PHProjectRegionOfInterest::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn PHProjectRegionOfInterest::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] PHProjectRegionOfInterest::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn PHProjectRegionOfInterest::set_version(Int64) -> Unit
+pub fn PHProjectRegionOfInterest::static_class() -> @Objc2Runtime.Class?
+pub fn PHProjectRegionOfInterest::superclass() -> @Objc2Runtime.Class
+pub fn PHProjectRegionOfInterest::supports_secure_coding() -> Bool
+pub fn PHProjectRegionOfInterest::tap(Self, (Self) -> Unit) -> Self
+pub fn PHProjectRegionOfInterest::to_string(Self) -> String
+pub fn PHProjectRegionOfInterest::use_stored_accessor() -> Bool
+pub fn PHProjectRegionOfInterest::version() -> Int64
+pub fn PHProjectRegionOfInterest::weight(Self) -> Double
+pub impl Eq for PHProjectRegionOfInterest
+pub impl Hash for PHProjectRegionOfInterest
+pub impl Show for PHProjectRegionOfInterest
+pub impl @Foundation.IsNSObject for PHProjectRegionOfInterest
+pub impl @Objc2Runtime.ObjCObject for PHProjectRegionOfInterest
+pub impl IsPHProjectRegionOfInterest for PHProjectRegionOfInterest
+
+pub struct PHProjectSection(@Objc2Runtime.Object)
+pub fn PHProjectSection::access_instance_variables_directly() -> Bool
+pub fn PHProjectSection::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PHProjectSection::alloc() -> Self
+pub fn PHProjectSection::as_nsobject(Self) -> @Foundation.NSObject
+pub fn PHProjectSection::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn PHProjectSection::as_object(Self) -> @Objc2Runtime.Object
+pub fn PHProjectSection::as_phprojectsection(Self) -> Self
+pub fn[S : @Foundation.ToNSString] PHProjectSection::automatically_notifies_observers_for_key(S) -> Bool
+pub fn PHProjectSection::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn PHProjectSection::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] PHProjectSection::cast(S) -> Self?
+pub fn PHProjectSection::class() -> @Objc2Runtime.Class
+pub fn PHProjectSection::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn PHProjectSection::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn PHProjectSection::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn PHProjectSection::debug_description() -> String?
+pub fn PHProjectSection::description() -> String?
+pub fn PHProjectSection::equal(Self, Self) -> Bool
+pub fn PHProjectSection::from_object(@Objc2Runtime.Object) -> Self
+pub fn PHProjectSection::hash() -> UInt64
+pub fn PHProjectSection::hash_combine(Self, Hasher) -> Unit
+pub fn PHProjectSection::initialize() -> Unit
+pub fn PHProjectSection::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn PHProjectSection::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn PHProjectSection::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] PHProjectSection::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn PHProjectSection::load() -> Unit
+pub fn PHProjectSection::not_equal(Self, Self) -> Bool
+pub fn PHProjectSection::output(Self, &Logger) -> Unit
+pub fn PHProjectSection::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn PHProjectSection::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn PHProjectSection::section_contents(Self) -> @Foundation.NSArrayOf[PHProjectSectionContent]
+pub fn PHProjectSection::section_type(Self) -> PHProjectSectionType
+pub fn[S : @Foundation.ToNSString] PHProjectSection::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn PHProjectSection::set_version(Int64) -> Unit
+pub fn PHProjectSection::static_class() -> @Objc2Runtime.Class?
+pub fn PHProjectSection::superclass() -> @Objc2Runtime.Class
+pub fn PHProjectSection::supports_secure_coding() -> Bool
+pub fn PHProjectSection::tap(Self, (Self) -> Unit) -> Self
+pub fn PHProjectSection::title(Self) -> String
+pub fn PHProjectSection::to_string(Self) -> String
+pub fn PHProjectSection::use_stored_accessor() -> Bool
+pub fn PHProjectSection::version() -> Int64
+pub impl Eq for PHProjectSection
+pub impl Hash for PHProjectSection
+pub impl Show for PHProjectSection
+pub impl @Foundation.IsNSObject for PHProjectSection
+pub impl @Objc2Runtime.ObjCObject for PHProjectSection
+pub impl IsPHProjectSection for PHProjectSection
+
+pub struct PHProjectSectionContent(@Objc2Runtime.Object)
+pub fn PHProjectSectionContent::access_instance_variables_directly() -> Bool
+pub fn PHProjectSectionContent::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PHProjectSectionContent::alloc() -> Self
+pub fn PHProjectSectionContent::as_nsobject(Self) -> @Foundation.NSObject
+pub fn PHProjectSectionContent::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn PHProjectSectionContent::as_object(Self) -> @Objc2Runtime.Object
+pub fn PHProjectSectionContent::as_phprojectsectioncontent(Self) -> Self
+pub fn PHProjectSectionContent::aspect_ratio(Self) -> Double
+pub fn[S : @Foundation.ToNSString] PHProjectSectionContent::automatically_notifies_observers_for_key(S) -> Bool
+pub fn PHProjectSectionContent::background_color(Self) -> @AppKit.NSColor?
+pub fn PHProjectSectionContent::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn PHProjectSectionContent::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] PHProjectSectionContent::cast(S) -> Self?
+pub fn PHProjectSectionContent::class() -> @Objc2Runtime.Class
+pub fn PHProjectSectionContent::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn PHProjectSectionContent::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn PHProjectSectionContent::cloud_asset_identifiers(Self) -> @Foundation.NSArrayOf[@Photos.PHCloudIdentifier]
+pub fn PHProjectSectionContent::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn PHProjectSectionContent::debug_description() -> String?
+pub fn PHProjectSectionContent::description() -> String?
+pub fn PHProjectSectionContent::elements(Self) -> @Foundation.NSArrayOf[PHProjectElement]
+pub fn PHProjectSectionContent::equal(Self, Self) -> Bool
+pub fn PHProjectSectionContent::from_object(@Objc2Runtime.Object) -> Self
+pub fn PHProjectSectionContent::hash() -> UInt64
+pub fn PHProjectSectionContent::hash_combine(Self, Hasher) -> Unit
+pub fn PHProjectSectionContent::initialize() -> Unit
+pub fn PHProjectSectionContent::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn PHProjectSectionContent::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn PHProjectSectionContent::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] PHProjectSectionContent::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn PHProjectSectionContent::load() -> Unit
+pub fn PHProjectSectionContent::not_equal(Self, Self) -> Bool
+pub fn PHProjectSectionContent::number_of_columns(Self) -> Int64
+pub fn PHProjectSectionContent::output(Self, &Logger) -> Unit
+pub fn PHProjectSectionContent::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn PHProjectSectionContent::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] PHProjectSectionContent::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn PHProjectSectionContent::set_version(Int64) -> Unit
+pub fn PHProjectSectionContent::static_class() -> @Objc2Runtime.Class?
+pub fn PHProjectSectionContent::superclass() -> @Objc2Runtime.Class
+pub fn PHProjectSectionContent::supports_secure_coding() -> Bool
+pub fn PHProjectSectionContent::tap(Self, (Self) -> Unit) -> Self
+pub fn PHProjectSectionContent::to_string(Self) -> String
+pub fn PHProjectSectionContent::use_stored_accessor() -> Bool
+pub fn PHProjectSectionContent::version() -> Int64
+pub impl Eq for PHProjectSectionContent
+pub impl Hash for PHProjectSectionContent
+pub impl Show for PHProjectSectionContent
+pub impl @Foundation.IsNSObject for PHProjectSectionContent
+pub impl @Objc2Runtime.ObjCObject for PHProjectSectionContent
+pub impl IsPHProjectSectionContent for PHProjectSectionContent
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct PHProjectSectionType(Int64)
+pub fn PHProjectSectionType::auxiliary() -> Self
+pub fn PHProjectSectionType::compare(Self, Self) -> Int32
+pub fn PHProjectSectionType::content() -> Self
+pub fn PHProjectSectionType::cover() -> Self
+pub fn PHProjectSectionType::equal(Self, Self) -> Bool
+pub fn PHProjectSectionType::from_raw(Int64) -> Self
+pub fn PHProjectSectionType::hash(Self) -> Int32
+pub fn PHProjectSectionType::hash_combine(Self, Hasher) -> Unit
+pub fn PHProjectSectionType::not_equal(Self, Self) -> Bool
+pub fn PHProjectSectionType::op_ge(Self, Self) -> Bool
+pub fn PHProjectSectionType::op_gt(Self, Self) -> Bool
+pub fn PHProjectSectionType::op_le(Self, Self) -> Bool
+pub fn PHProjectSectionType::op_lt(Self, Self) -> Bool
+pub fn PHProjectSectionType::output(Self, &Logger) -> Unit
+pub fn PHProjectSectionType::to_raw(Self) -> Int64
+pub fn PHProjectSectionType::to_repr(Self) -> @debug.Repr
+pub fn PHProjectSectionType::to_string(Self) -> String
+pub fn PHProjectSectionType::undefined() -> Self
+pub impl Show for PHProjectSectionType
+pub impl @Objc2Runtime.CEnum for PHProjectSectionType
+
+pub struct PHProjectTextElement(@Objc2Runtime.Object)
+pub fn PHProjectTextElement::access_instance_variables_directly() -> Bool
+pub fn PHProjectTextElement::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PHProjectTextElement::alloc() -> Self
+pub fn PHProjectTextElement::as_nsobject(Self) -> @Foundation.NSObject
+pub fn PHProjectTextElement::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn PHProjectTextElement::as_object(Self) -> @Objc2Runtime.Object
+pub fn PHProjectTextElement::as_phprojectelement(Self) -> PHProjectElement
+pub fn PHProjectTextElement::as_phprojecttextelement(Self) -> Self
+pub fn PHProjectTextElement::attributed_text(Self) -> @Foundation.NSAttributedString?
+pub fn[S : @Foundation.ToNSString] PHProjectTextElement::automatically_notifies_observers_for_key(S) -> Bool
+pub fn PHProjectTextElement::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn PHProjectTextElement::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] PHProjectTextElement::cast(S) -> Self?
+pub fn PHProjectTextElement::class() -> @Objc2Runtime.Class
+pub fn PHProjectTextElement::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn PHProjectTextElement::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn PHProjectTextElement::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn PHProjectTextElement::debug_description() -> String?
+pub fn PHProjectTextElement::description() -> String?
+pub fn PHProjectTextElement::equal(Self, Self) -> Bool
+pub fn PHProjectTextElement::from_object(@Objc2Runtime.Object) -> Self
+pub fn PHProjectTextElement::hash() -> UInt64
+pub fn PHProjectTextElement::hash_combine(Self, Hasher) -> Unit
+pub fn PHProjectTextElement::init(Self) -> Self
+pub fn PHProjectTextElement::initialize() -> Unit
+pub fn PHProjectTextElement::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn PHProjectTextElement::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn PHProjectTextElement::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] PHProjectTextElement::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn PHProjectTextElement::load() -> Unit
+pub fn PHProjectTextElement::new() -> Self
+pub fn PHProjectTextElement::not_equal(Self, Self) -> Bool
+pub fn PHProjectTextElement::output(Self, &Logger) -> Unit
+pub fn PHProjectTextElement::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn PHProjectTextElement::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] PHProjectTextElement::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn PHProjectTextElement::set_version(Int64) -> Unit
+pub fn PHProjectTextElement::static_class() -> @Objc2Runtime.Class?
+pub fn PHProjectTextElement::superclass() -> @Objc2Runtime.Class
+pub fn PHProjectTextElement::supports_secure_coding() -> Bool
+pub fn PHProjectTextElement::tap(Self, (Self) -> Unit) -> Self
+pub fn PHProjectTextElement::text(Self) -> String
+pub fn PHProjectTextElement::text_element_type(Self) -> PHProjectTextElementType
+pub fn PHProjectTextElement::to_string(Self) -> String
+pub fn PHProjectTextElement::use_stored_accessor() -> Bool
+pub fn PHProjectTextElement::version() -> Int64
+pub impl Eq for PHProjectTextElement
+pub impl Hash for PHProjectTextElement
+pub impl Show for PHProjectTextElement
+pub impl @Foundation.IsNSObject for PHProjectTextElement
+pub impl @Objc2Runtime.ObjCObject for PHProjectTextElement
+pub impl IsPHProjectElement for PHProjectTextElement
+pub impl IsPHProjectTextElement for PHProjectTextElement
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct PHProjectTextElementType(Int64)
+pub fn PHProjectTextElementType::body() -> Self
+pub fn PHProjectTextElementType::compare(Self, Self) -> Int32
+pub fn PHProjectTextElementType::equal(Self, Self) -> Bool
+pub fn PHProjectTextElementType::from_raw(Int64) -> Self
+pub fn PHProjectTextElementType::hash(Self) -> Int32
+pub fn PHProjectTextElementType::hash_combine(Self, Hasher) -> Unit
+pub fn PHProjectTextElementType::not_equal(Self, Self) -> Bool
+pub fn PHProjectTextElementType::op_ge(Self, Self) -> Bool
+pub fn PHProjectTextElementType::op_gt(Self, Self) -> Bool
+pub fn PHProjectTextElementType::op_le(Self, Self) -> Bool
+pub fn PHProjectTextElementType::op_lt(Self, Self) -> Bool
+pub fn PHProjectTextElementType::output(Self, &Logger) -> Unit
+pub fn PHProjectTextElementType::subtitle() -> Self
+pub fn PHProjectTextElementType::title() -> Self
+pub fn PHProjectTextElementType::to_raw(Self) -> Int64
+pub fn PHProjectTextElementType::to_repr(Self) -> @debug.Repr
+pub fn PHProjectTextElementType::to_string(Self) -> String
+pub impl Show for PHProjectTextElementType
+pub impl @Objc2Runtime.CEnum for PHProjectTextElementType
+
+pub struct PHProjectTypeDescription(@Objc2Runtime.Object)
+pub fn PHProjectTypeDescription::access_instance_variables_directly() -> Bool
+pub fn PHProjectTypeDescription::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PHProjectTypeDescription::alloc() -> Self
+pub fn PHProjectTypeDescription::as_nsobject(Self) -> @Foundation.NSObject
+pub fn PHProjectTypeDescription::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn PHProjectTypeDescription::as_object(Self) -> @Objc2Runtime.Object
+pub fn PHProjectTypeDescription::as_phprojecttypedescription(Self) -> Self
+pub fn[S : @Foundation.ToNSString] PHProjectTypeDescription::automatically_notifies_observers_for_key(S) -> Bool
+pub fn PHProjectTypeDescription::can_provide_subtypes(Self) -> Bool
+pub fn PHProjectTypeDescription::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn PHProjectTypeDescription::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] PHProjectTypeDescription::cast(S) -> Self?
+pub fn PHProjectTypeDescription::class() -> @Objc2Runtime.Class
+pub fn PHProjectTypeDescription::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn PHProjectTypeDescription::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn PHProjectTypeDescription::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn PHProjectTypeDescription::debug_description() -> String?
+pub fn PHProjectTypeDescription::description() -> String?
+pub fn PHProjectTypeDescription::equal(Self, Self) -> Bool
+pub fn PHProjectTypeDescription::from_object(@Objc2Runtime.Object) -> Self
+pub fn PHProjectTypeDescription::hash() -> UInt64
+pub fn PHProjectTypeDescription::hash_combine(Self, Hasher) -> Unit
+pub fn PHProjectTypeDescription::image(Self) -> @AppKit.NSImage?
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] PHProjectTypeDescription::init_with_project_type(Self, S, title~ : S2, description? : @Foundation.NSString, image? : @AppKit.NSImage) -> Self
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] PHProjectTypeDescription::init_with_project_type_title_attributed_description_image_can_provide_subtypes(Self, S, S2, @Foundation.NSAttributedString?, @AppKit.NSImage?, Bool) -> Self
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] PHProjectTypeDescription::init_with_project_type_title_attributed_description_image_subtype_descriptions(Self, S, S2, @Foundation.NSAttributedString?, @AppKit.NSImage?, @Foundation.NSArrayOf[Self]) -> Self
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] PHProjectTypeDescription::init_with_project_type_title_description_image_can_provide_subtypes(Self, S, S2, @Foundation.NSString?, @AppKit.NSImage?, Bool) -> Self
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] PHProjectTypeDescription::init_with_project_type_title_description_image_subtype_descriptions(Self, S, S2, @Foundation.NSString?, @AppKit.NSImage?, @Foundation.NSArrayOf[Self]) -> Self
+pub fn PHProjectTypeDescription::initialize() -> Unit
+pub fn PHProjectTypeDescription::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn PHProjectTypeDescription::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn PHProjectTypeDescription::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] PHProjectTypeDescription::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn PHProjectTypeDescription::load() -> Unit
+pub fn PHProjectTypeDescription::localized_attributed_description(Self) -> @Foundation.NSAttributedString?
+pub fn PHProjectTypeDescription::localized_description(Self) -> String?
+pub fn PHProjectTypeDescription::localized_title(Self) -> String
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] PHProjectTypeDescription::new_with_project_type(S, title~ : S2, description? : @Foundation.NSString, image? : @AppKit.NSImage) -> Self
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] PHProjectTypeDescription::new_with_project_type_title_attributed_description_image_can_provide_subtypes(S, S2, @Foundation.NSAttributedString?, @AppKit.NSImage?, Bool) -> Self
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] PHProjectTypeDescription::new_with_project_type_title_attributed_description_image_subtype_descriptions(S, S2, @Foundation.NSAttributedString?, @AppKit.NSImage?, @Foundation.NSArrayOf[Self]) -> Self
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] PHProjectTypeDescription::new_with_project_type_title_description_image_can_provide_subtypes(S, S2, @Foundation.NSString?, @AppKit.NSImage?, Bool) -> Self
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] PHProjectTypeDescription::new_with_project_type_title_description_image_subtype_descriptions(S, S2, @Foundation.NSString?, @AppKit.NSImage?, @Foundation.NSArrayOf[Self]) -> Self
+pub fn PHProjectTypeDescription::not_equal(Self, Self) -> Bool
+pub fn PHProjectTypeDescription::output(Self, &Logger) -> Unit
+pub fn PHProjectTypeDescription::project_type(Self) -> String
+pub fn PHProjectTypeDescription::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn PHProjectTypeDescription::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] PHProjectTypeDescription::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn PHProjectTypeDescription::set_version(Int64) -> Unit
+pub fn PHProjectTypeDescription::static_class() -> @Objc2Runtime.Class?
+pub fn PHProjectTypeDescription::subtype_descriptions(Self) -> @Foundation.NSArrayOf[Self]
+pub fn PHProjectTypeDescription::superclass() -> @Objc2Runtime.Class
+pub fn PHProjectTypeDescription::supports_secure_coding() -> Bool
+pub fn PHProjectTypeDescription::tap(Self, (Self) -> Unit) -> Self
+pub fn PHProjectTypeDescription::to_string(Self) -> String
+pub fn PHProjectTypeDescription::use_stored_accessor() -> Bool
+pub fn PHProjectTypeDescription::version() -> Int64
+pub impl Eq for PHProjectTypeDescription
+pub impl Hash for PHProjectTypeDescription
+pub impl Show for PHProjectTypeDescription
+pub impl @Foundation.IsNSObject for PHProjectTypeDescription
+pub impl @Objc2Runtime.ObjCObject for PHProjectTypeDescription
+pub impl IsPHProjectTypeDescription for PHProjectTypeDescription
+
+pub struct PHProjectTypeDescriptionDataSource(@Objc2Runtime.Object)
+pub fn PHProjectTypeDescriptionDataSource::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PHProjectTypeDescriptionDataSource::as_object(Self) -> @Objc2Runtime.Object
+pub fn PHProjectTypeDescriptionDataSource::as_phprojecttypedescriptiondatasource(Self) -> Self
+pub fn[S : @Objc2Runtime.ObjCObject] PHProjectTypeDescriptionDataSource::cast(S) -> Self?
+pub fn PHProjectTypeDescriptionDataSource::equal(Self, Self) -> Bool
+pub fn PHProjectTypeDescriptionDataSource::extension_will_discard_data_source(Self) -> Unit
+pub fn[S : @Foundation.ToNSString] PHProjectTypeDescriptionDataSource::footer_text_for_subtypes_of_project_type(Self, S) -> @Foundation.NSAttributedString?
+pub fn PHProjectTypeDescriptionDataSource::from_object(@Objc2Runtime.Object) -> Self
+pub fn PHProjectTypeDescriptionDataSource::hash(Self) -> Int32
+pub fn PHProjectTypeDescriptionDataSource::hash_combine(Self, Hasher) -> Unit
+pub fn PHProjectTypeDescriptionDataSource::not_equal(Self, Self) -> Bool
+pub fn PHProjectTypeDescriptionDataSource::on_extension_will_discard_data_source(@Objc2Runtime.ClassDecl, (Self) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn PHProjectTypeDescriptionDataSource::on_footer_text_for_subtypes_of_project_type(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSString) -> @Foundation.NSAttributedString?) -> @Objc2Runtime.ClassDecl
+pub fn PHProjectTypeDescriptionDataSource::on_subtypes_for_project_type(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSString) -> @Foundation.NSArray?) -> @Objc2Runtime.ClassDecl
+pub fn PHProjectTypeDescriptionDataSource::on_type_description_for_project_type(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSString) -> PHProjectTypeDescription?) -> @Objc2Runtime.ClassDecl
+pub fn PHProjectTypeDescriptionDataSource::output(Self, &Logger) -> Unit
+pub fn PHProjectTypeDescriptionDataSource::static_class() -> @Objc2Runtime.Class?
+pub fn[S : @Foundation.ToNSString] PHProjectTypeDescriptionDataSource::subtypes_for_project_type(Self, S) -> @Foundation.NSArrayOf[PHProjectTypeDescription]
+pub fn PHProjectTypeDescriptionDataSource::tap(Self, (Self) -> Unit) -> Self
+pub fn PHProjectTypeDescriptionDataSource::to_string(Self) -> String
+pub fn[S : @Foundation.ToNSString] PHProjectTypeDescriptionDataSource::type_description_for_project_type(Self, S) -> PHProjectTypeDescription?
+pub impl Eq for PHProjectTypeDescriptionDataSource
+pub impl Hash for PHProjectTypeDescriptionDataSource
+pub impl Show for PHProjectTypeDescriptionDataSource
+pub impl @Objc2Runtime.ObjCObject for PHProjectTypeDescriptionDataSource
+pub impl IsPHProjectTypeDescriptionDataSource for PHProjectTypeDescriptionDataSource
+
+pub struct PHProjectTypeDescriptionInvalidator(@Objc2Runtime.Object)
+pub fn PHProjectTypeDescriptionInvalidator::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PHProjectTypeDescriptionInvalidator::as_object(Self) -> @Objc2Runtime.Object
+pub fn PHProjectTypeDescriptionInvalidator::as_phprojecttypedescriptioninvalidator(Self) -> Self
+pub fn[S : @Objc2Runtime.ObjCObject] PHProjectTypeDescriptionInvalidator::cast(S) -> Self?
+pub fn PHProjectTypeDescriptionInvalidator::equal(Self, Self) -> Bool
+pub fn PHProjectTypeDescriptionInvalidator::from_object(@Objc2Runtime.Object) -> Self
+pub fn PHProjectTypeDescriptionInvalidator::hash(Self) -> Int32
+pub fn PHProjectTypeDescriptionInvalidator::hash_combine(Self, Hasher) -> Unit
+pub fn[S : @Foundation.ToNSString] PHProjectTypeDescriptionInvalidator::invalidate_footer_text_for_subtypes_of_project_type(Self, S) -> Unit
+pub fn[S : @Foundation.ToNSString] PHProjectTypeDescriptionInvalidator::invalidate_type_description_for_project_type(Self, S) -> Unit
+pub fn PHProjectTypeDescriptionInvalidator::not_equal(Self, Self) -> Bool
+pub fn PHProjectTypeDescriptionInvalidator::on_invalidate_footer_text_for_subtypes_of_project_type(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSString) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn PHProjectTypeDescriptionInvalidator::on_invalidate_type_description_for_project_type(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSString) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn PHProjectTypeDescriptionInvalidator::output(Self, &Logger) -> Unit
+pub fn PHProjectTypeDescriptionInvalidator::static_class() -> @Objc2Runtime.Class?
+pub fn PHProjectTypeDescriptionInvalidator::tap(Self, (Self) -> Unit) -> Self
+pub fn PHProjectTypeDescriptionInvalidator::to_string(Self) -> String
+pub impl Eq for PHProjectTypeDescriptionInvalidator
+pub impl Hash for PHProjectTypeDescriptionInvalidator
+pub impl Show for PHProjectTypeDescriptionInvalidator
+pub impl @Objc2Runtime.ObjCObject for PHProjectTypeDescriptionInvalidator
+pub impl IsPHProjectTypeDescriptionInvalidator for PHProjectTypeDescriptionInvalidator
+
+pub struct PHSharedAlbumCreationConfiguration(@Objc2Runtime.Object)
+pub fn PHSharedAlbumCreationConfiguration::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationConfiguration::access_instance_variables_directly_available() -> Bool
+pub fn PHSharedAlbumCreationConfiguration::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PHSharedAlbumCreationConfiguration::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationConfiguration::alloc_available() -> Bool
+pub fn PHSharedAlbumCreationConfiguration::as_nsobject(Self) -> @Foundation.NSObject
+pub fn PHSharedAlbumCreationConfiguration::as_object(Self) -> @Objc2Runtime.Object
+pub fn PHSharedAlbumCreationConfiguration::as_phsharedalbumcreationconfiguration(Self) -> Self
+pub fn[S : @Foundation.ToNSString] PHSharedAlbumCreationConfiguration::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationConfiguration::automatically_notifies_observers_for_key_available() -> Bool
+pub fn PHSharedAlbumCreationConfiguration::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationConfiguration::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn PHSharedAlbumCreationConfiguration::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationConfiguration::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] PHSharedAlbumCreationConfiguration::cast(S) -> Self?
+pub fn PHSharedAlbumCreationConfiguration::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationConfiguration::class_available() -> Bool
+pub fn PHSharedAlbumCreationConfiguration::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationConfiguration::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn PHSharedAlbumCreationConfiguration::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationConfiguration::class_for_keyed_unarchiver_available() -> Bool
+pub fn PHSharedAlbumCreationConfiguration::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationConfiguration::conforms_to_protocol_available() -> Bool
+pub fn PHSharedAlbumCreationConfiguration::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationConfiguration::debug_description_available() -> Bool
+pub fn PHSharedAlbumCreationConfiguration::default_policy(Self) -> PHSharedAlbumCreationSharingPolicy raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationConfiguration::default_policy_available() -> Bool
+pub fn PHSharedAlbumCreationConfiguration::default_title(Self) -> String? raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationConfiguration::default_title_available() -> Bool
+pub fn PHSharedAlbumCreationConfiguration::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationConfiguration::description_available() -> Bool
+pub fn PHSharedAlbumCreationConfiguration::equal(Self, Self) -> Bool
+pub fn PHSharedAlbumCreationConfiguration::from_object(@Objc2Runtime.Object) -> Self
+pub fn PHSharedAlbumCreationConfiguration::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationConfiguration::hash_available() -> Bool
+pub fn PHSharedAlbumCreationConfiguration::hash_combine(Self, Hasher) -> Unit
+pub fn PHSharedAlbumCreationConfiguration::init_with_photo_library(Self, @Photos.PHPhotoLibrary) -> Self raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationConfiguration::init_with_photo_library_available() -> Bool
+pub fn PHSharedAlbumCreationConfiguration::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationConfiguration::initialize_available() -> Bool
+pub fn PHSharedAlbumCreationConfiguration::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationConfiguration::instance_method_signature_for_selector_available() -> Bool
+pub fn PHSharedAlbumCreationConfiguration::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationConfiguration::instances_respond_to_selector_available() -> Bool
+pub fn PHSharedAlbumCreationConfiguration::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationConfiguration::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] PHSharedAlbumCreationConfiguration::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationConfiguration::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn PHSharedAlbumCreationConfiguration::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationConfiguration::load_available() -> Bool
+pub fn PHSharedAlbumCreationConfiguration::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationConfiguration::new_available() -> Bool
+pub fn PHSharedAlbumCreationConfiguration::not_equal(Self, Self) -> Bool
+pub fn PHSharedAlbumCreationConfiguration::output(Self, &Logger) -> Unit
+pub fn PHSharedAlbumCreationConfiguration::photo_library(Self) -> @Photos.PHPhotoLibrary raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationConfiguration::photo_library_available() -> Bool
+pub fn PHSharedAlbumCreationConfiguration::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationConfiguration::resolve_class_method_available() -> Bool
+pub fn PHSharedAlbumCreationConfiguration::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationConfiguration::resolve_instance_method_available() -> Bool
+pub fn PHSharedAlbumCreationConfiguration::set_default_policy(Self, PHSharedAlbumCreationSharingPolicy) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationConfiguration::set_default_policy_available() -> Bool
+pub fn PHSharedAlbumCreationConfiguration::set_default_title(Self, @Foundation.NSString?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationConfiguration::set_default_title_available() -> Bool
+pub fn[S : @Foundation.ToNSString] PHSharedAlbumCreationConfiguration::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationConfiguration::set_keys_available() -> Bool
+pub fn PHSharedAlbumCreationConfiguration::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationConfiguration::set_version_available() -> Bool
+pub fn PHSharedAlbumCreationConfiguration::static_class() -> @Objc2Runtime.Class?
+pub fn PHSharedAlbumCreationConfiguration::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationConfiguration::superclass_available() -> Bool
+pub fn PHSharedAlbumCreationConfiguration::tap(Self, (Self) -> Unit) -> Self
+pub fn PHSharedAlbumCreationConfiguration::to_string(Self) -> String
+pub fn PHSharedAlbumCreationConfiguration::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationConfiguration::use_stored_accessor_available() -> Bool
+pub fn PHSharedAlbumCreationConfiguration::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationConfiguration::version_available() -> Bool
+pub impl Eq for PHSharedAlbumCreationConfiguration
+pub impl Hash for PHSharedAlbumCreationConfiguration
+pub impl Show for PHSharedAlbumCreationConfiguration
+pub impl @Foundation.IsNSObject for PHSharedAlbumCreationConfiguration
+pub impl @Objc2Runtime.ObjCObject for PHSharedAlbumCreationConfiguration
+pub impl IsPHSharedAlbumCreationConfiguration for PHSharedAlbumCreationConfiguration
+
+pub struct PHSharedAlbumCreationResult(@Objc2Runtime.Object)
+pub fn PHSharedAlbumCreationResult::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationResult::access_instance_variables_directly_available() -> Bool
+pub fn PHSharedAlbumCreationResult::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PHSharedAlbumCreationResult::album_identifier(Self) -> String raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationResult::album_identifier_available() -> Bool
+pub fn PHSharedAlbumCreationResult::album_url(Self) -> @Foundation.NSURL raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationResult::album_url_available() -> Bool
+pub fn PHSharedAlbumCreationResult::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationResult::alloc_available() -> Bool
+pub fn PHSharedAlbumCreationResult::as_nsobject(Self) -> @Foundation.NSObject
+pub fn PHSharedAlbumCreationResult::as_object(Self) -> @Objc2Runtime.Object
+pub fn PHSharedAlbumCreationResult::as_phsharedalbumcreationresult(Self) -> Self
+pub fn[S : @Foundation.ToNSString] PHSharedAlbumCreationResult::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationResult::automatically_notifies_observers_for_key_available() -> Bool
+pub fn PHSharedAlbumCreationResult::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationResult::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn PHSharedAlbumCreationResult::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationResult::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] PHSharedAlbumCreationResult::cast(S) -> Self?
+pub fn PHSharedAlbumCreationResult::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationResult::class_available() -> Bool
+pub fn PHSharedAlbumCreationResult::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationResult::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn PHSharedAlbumCreationResult::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationResult::class_for_keyed_unarchiver_available() -> Bool
+pub fn PHSharedAlbumCreationResult::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationResult::conforms_to_protocol_available() -> Bool
+pub fn PHSharedAlbumCreationResult::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationResult::debug_description_available() -> Bool
+pub fn PHSharedAlbumCreationResult::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationResult::description_available() -> Bool
+pub fn PHSharedAlbumCreationResult::equal(Self, Self) -> Bool
+pub fn PHSharedAlbumCreationResult::from_object(@Objc2Runtime.Object) -> Self
+pub fn PHSharedAlbumCreationResult::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationResult::hash_available() -> Bool
+pub fn PHSharedAlbumCreationResult::hash_combine(Self, Hasher) -> Unit
+pub fn PHSharedAlbumCreationResult::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationResult::initialize_available() -> Bool
+pub fn PHSharedAlbumCreationResult::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationResult::instance_method_signature_for_selector_available() -> Bool
+pub fn PHSharedAlbumCreationResult::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationResult::instances_respond_to_selector_available() -> Bool
+pub fn PHSharedAlbumCreationResult::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationResult::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] PHSharedAlbumCreationResult::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationResult::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn PHSharedAlbumCreationResult::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationResult::load_available() -> Bool
+pub fn PHSharedAlbumCreationResult::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationResult::new_available() -> Bool
+pub fn PHSharedAlbumCreationResult::not_equal(Self, Self) -> Bool
+pub fn PHSharedAlbumCreationResult::output(Self, &Logger) -> Unit
+pub fn PHSharedAlbumCreationResult::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationResult::resolve_class_method_available() -> Bool
+pub fn PHSharedAlbumCreationResult::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationResult::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] PHSharedAlbumCreationResult::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationResult::set_keys_available() -> Bool
+pub fn PHSharedAlbumCreationResult::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationResult::set_version_available() -> Bool
+pub fn PHSharedAlbumCreationResult::static_class() -> @Objc2Runtime.Class?
+pub fn PHSharedAlbumCreationResult::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationResult::superclass_available() -> Bool
+pub fn PHSharedAlbumCreationResult::tap(Self, (Self) -> Unit) -> Self
+pub fn PHSharedAlbumCreationResult::to_string(Self) -> String
+pub fn PHSharedAlbumCreationResult::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationResult::use_stored_accessor_available() -> Bool
+pub fn PHSharedAlbumCreationResult::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationResult::version_available() -> Bool
+pub impl Eq for PHSharedAlbumCreationResult
+pub impl Hash for PHSharedAlbumCreationResult
+pub impl Show for PHSharedAlbumCreationResult
+pub impl @Foundation.IsNSObject for PHSharedAlbumCreationResult
+pub impl @Objc2Runtime.ObjCObject for PHSharedAlbumCreationResult
+pub impl IsPHSharedAlbumCreationResult for PHSharedAlbumCreationResult
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct PHSharedAlbumCreationSharingPolicy(Int64)
+pub fn PHSharedAlbumCreationSharingPolicy::compare(Self, Self) -> Int32
+pub fn PHSharedAlbumCreationSharingPolicy::equal(Self, Self) -> Bool
+pub fn PHSharedAlbumCreationSharingPolicy::from_raw(Int64) -> Self
+pub fn PHSharedAlbumCreationSharingPolicy::hash(Self) -> Int32
+pub fn PHSharedAlbumCreationSharingPolicy::hash_combine(Self, Hasher) -> Unit
+pub fn PHSharedAlbumCreationSharingPolicy::not_equal(Self, Self) -> Bool
+pub fn PHSharedAlbumCreationSharingPolicy::op_ge(Self, Self) -> Bool
+pub fn PHSharedAlbumCreationSharingPolicy::op_gt(Self, Self) -> Bool
+pub fn PHSharedAlbumCreationSharingPolicy::op_le(Self, Self) -> Bool
+pub fn PHSharedAlbumCreationSharingPolicy::op_lt(Self, Self) -> Bool
+pub fn PHSharedAlbumCreationSharingPolicy::output(Self, &Logger) -> Unit
+pub fn PHSharedAlbumCreationSharingPolicy::private() -> Self
+pub fn PHSharedAlbumCreationSharingPolicy::public() -> Self
+pub fn PHSharedAlbumCreationSharingPolicy::to_raw(Self) -> Int64
+pub fn PHSharedAlbumCreationSharingPolicy::to_repr(Self) -> @debug.Repr
+pub fn PHSharedAlbumCreationSharingPolicy::to_string(Self) -> String
+pub impl Show for PHSharedAlbumCreationSharingPolicy
+pub impl @Objc2Runtime.CEnum for PHSharedAlbumCreationSharingPolicy
+
+pub struct PHSharedAlbumCreationViewController(@Objc2Runtime.Object)
+pub fn PHSharedAlbumCreationViewController::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationViewController::access_instance_variables_directly_available() -> Bool
+pub fn PHSharedAlbumCreationViewController::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PHSharedAlbumCreationViewController::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationViewController::alloc_available() -> Bool
+pub fn PHSharedAlbumCreationViewController::alloc_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn[S : @Foundation.ToNSString] PHSharedAlbumCreationViewController::allowed_classes_for_restorable_state_key_path(S) -> @Foundation.NSArray raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationViewController::allowed_classes_for_restorable_state_key_path_available() -> Bool
+pub fn PHSharedAlbumCreationViewController::as_nsobject(Self) -> @Foundation.NSObject
+pub fn PHSharedAlbumCreationViewController::as_nsresponder(Self) -> @AppKit.NSResponder
+pub fn PHSharedAlbumCreationViewController::as_nsviewcontroller(Self) -> @AppKit.NSViewController
+pub fn PHSharedAlbumCreationViewController::as_object(Self) -> @Objc2Runtime.Object
+pub fn PHSharedAlbumCreationViewController::as_phsharedalbumcreationviewcontroller(Self) -> Self
+pub fn PHSharedAlbumCreationViewController::as_uiresponder(Self) -> @UIKit.UIResponder
+pub fn PHSharedAlbumCreationViewController::as_uiviewcontroller(Self) -> @UIKit.UIViewController
+pub fn[S : @Foundation.ToNSString] PHSharedAlbumCreationViewController::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationViewController::automatically_notifies_observers_for_key_available() -> Bool
+pub fn PHSharedAlbumCreationViewController::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationViewController::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn PHSharedAlbumCreationViewController::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationViewController::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] PHSharedAlbumCreationViewController::cast(S) -> Self?
+pub fn PHSharedAlbumCreationViewController::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationViewController::class_available() -> Bool
+pub fn PHSharedAlbumCreationViewController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationViewController::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn PHSharedAlbumCreationViewController::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationViewController::class_for_keyed_unarchiver_available() -> Bool
+pub fn PHSharedAlbumCreationViewController::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationViewController::conforms_to_protocol_available() -> Bool
+pub fn PHSharedAlbumCreationViewController::creation_result(Self) -> PHSharedAlbumCreationResult? raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationViewController::creation_result_available() -> Bool
+pub fn PHSharedAlbumCreationViewController::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationViewController::debug_description_available() -> Bool
+pub fn PHSharedAlbumCreationViewController::delegate(Self) -> PHSharedAlbumCreationViewControllerDelegate? raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationViewController::delegate_available() -> Bool
+pub fn PHSharedAlbumCreationViewController::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationViewController::description_available() -> Bool
+pub fn PHSharedAlbumCreationViewController::equal(Self, Self) -> Bool
+pub fn PHSharedAlbumCreationViewController::from_object(@Objc2Runtime.Object) -> Self
+pub fn PHSharedAlbumCreationViewController::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationViewController::hash_available() -> Bool
+pub fn PHSharedAlbumCreationViewController::hash_combine(Self, Hasher) -> Unit
+pub fn PHSharedAlbumCreationViewController::init_with_configuration(Self, PHSharedAlbumCreationConfiguration) -> Self raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationViewController::init_with_configuration_available() -> Bool
+pub fn PHSharedAlbumCreationViewController::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationViewController::initialize_available() -> Bool
+pub fn PHSharedAlbumCreationViewController::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationViewController::instance_method_signature_for_selector_available() -> Bool
+pub fn PHSharedAlbumCreationViewController::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationViewController::instances_respond_to_selector_available() -> Bool
+pub fn PHSharedAlbumCreationViewController::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationViewController::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] PHSharedAlbumCreationViewController::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationViewController::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn PHSharedAlbumCreationViewController::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationViewController::load_available() -> Bool
+pub fn PHSharedAlbumCreationViewController::mtm(Self) -> @Objc2Runtime.MainThreadMarker
+pub fn PHSharedAlbumCreationViewController::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationViewController::new_available() -> Bool
+pub fn PHSharedAlbumCreationViewController::new_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn PHSharedAlbumCreationViewController::not_equal(Self, Self) -> Bool
+pub fn PHSharedAlbumCreationViewController::output(Self, &Logger) -> Unit
+pub fn PHSharedAlbumCreationViewController::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationViewController::resolve_class_method_available() -> Bool
+pub fn PHSharedAlbumCreationViewController::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationViewController::resolve_instance_method_available() -> Bool
+pub fn PHSharedAlbumCreationViewController::restorable_state_key_paths() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationViewController::restorable_state_key_paths_available() -> Bool
+pub fn PHSharedAlbumCreationViewController::set_delegate(Self, PHSharedAlbumCreationViewControllerDelegate?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationViewController::set_delegate_available() -> Bool
+pub fn[S : @Foundation.ToNSString] PHSharedAlbumCreationViewController::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationViewController::set_keys_available() -> Bool
+pub fn PHSharedAlbumCreationViewController::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationViewController::set_version_available() -> Bool
+pub fn PHSharedAlbumCreationViewController::static_class() -> @Objc2Runtime.Class?
+pub fn PHSharedAlbumCreationViewController::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationViewController::superclass_available() -> Bool
+pub fn PHSharedAlbumCreationViewController::tap(Self, (Self) -> Unit) -> Self
+pub fn PHSharedAlbumCreationViewController::to_string(Self) -> String
+pub fn PHSharedAlbumCreationViewController::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationViewController::use_stored_accessor_available() -> Bool
+pub fn PHSharedAlbumCreationViewController::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationViewController::version_available() -> Bool
+pub impl Eq for PHSharedAlbumCreationViewController
+pub impl Hash for PHSharedAlbumCreationViewController
+pub impl Show for PHSharedAlbumCreationViewController
+pub impl @AppKit.IsNSResponder for PHSharedAlbumCreationViewController
+pub impl @AppKit.IsNSViewController for PHSharedAlbumCreationViewController
+pub impl @Foundation.IsNSObject for PHSharedAlbumCreationViewController
+pub impl @Objc2Runtime.MainThreadOnly for PHSharedAlbumCreationViewController
+pub impl @Objc2Runtime.ObjCObject for PHSharedAlbumCreationViewController
+pub impl IsPHSharedAlbumCreationViewController for PHSharedAlbumCreationViewController
+
+pub struct PHSharedAlbumCreationViewControllerDelegate(@Objc2Runtime.Object)
+pub fn PHSharedAlbumCreationViewControllerDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PHSharedAlbumCreationViewControllerDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn PHSharedAlbumCreationViewControllerDelegate::as_phsharedalbumcreationviewcontrollerdelegate(Self) -> Self
+pub fn[S : @Objc2Runtime.ObjCObject] PHSharedAlbumCreationViewControllerDelegate::cast(S) -> Self?
+pub fn PHSharedAlbumCreationViewControllerDelegate::equal(Self, Self) -> Bool
+pub fn PHSharedAlbumCreationViewControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn PHSharedAlbumCreationViewControllerDelegate::hash(Self) -> Int32
+pub fn PHSharedAlbumCreationViewControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn PHSharedAlbumCreationViewControllerDelegate::not_equal(Self, Self) -> Bool
+pub fn PHSharedAlbumCreationViewControllerDelegate::on_did_complete_with_error(@Objc2Runtime.ClassDecl, (Self, PHSharedAlbumCreationViewController, @Foundation.NSError?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn PHSharedAlbumCreationViewControllerDelegate::output(Self, &Logger) -> Unit
+pub fn PHSharedAlbumCreationViewControllerDelegate::shared_album_creation_view_controller(Self, PHSharedAlbumCreationViewController, did_complete_with_error? : @Foundation.NSError) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCreationViewControllerDelegate::shared_album_creation_view_controller_available() -> Bool
+pub fn PHSharedAlbumCreationViewControllerDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn PHSharedAlbumCreationViewControllerDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn PHSharedAlbumCreationViewControllerDelegate::to_string(Self) -> String
+pub impl Eq for PHSharedAlbumCreationViewControllerDelegate
+pub impl Hash for PHSharedAlbumCreationViewControllerDelegate
+pub impl Show for PHSharedAlbumCreationViewControllerDelegate
+pub impl @Objc2Runtime.ObjCObject for PHSharedAlbumCreationViewControllerDelegate
+pub impl IsPHSharedAlbumCreationViewControllerDelegate for PHSharedAlbumCreationViewControllerDelegate
+
+pub struct PHSharedAlbumCustomizationViewController(@Objc2Runtime.Object)
+pub fn PHSharedAlbumCustomizationViewController::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCustomizationViewController::access_instance_variables_directly_available() -> Bool
+pub fn PHSharedAlbumCustomizationViewController::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PHSharedAlbumCustomizationViewController::album_identifier(Self) -> String raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCustomizationViewController::album_identifier_available() -> Bool
+pub fn PHSharedAlbumCustomizationViewController::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCustomizationViewController::alloc_available() -> Bool
+pub fn PHSharedAlbumCustomizationViewController::alloc_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn[S : @Foundation.ToNSString] PHSharedAlbumCustomizationViewController::allowed_classes_for_restorable_state_key_path(S) -> @Foundation.NSArray raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCustomizationViewController::allowed_classes_for_restorable_state_key_path_available() -> Bool
+pub fn PHSharedAlbumCustomizationViewController::as_nsobject(Self) -> @Foundation.NSObject
+pub fn PHSharedAlbumCustomizationViewController::as_nsresponder(Self) -> @AppKit.NSResponder
+pub fn PHSharedAlbumCustomizationViewController::as_nsviewcontroller(Self) -> @AppKit.NSViewController
+pub fn PHSharedAlbumCustomizationViewController::as_object(Self) -> @Objc2Runtime.Object
+pub fn PHSharedAlbumCustomizationViewController::as_phsharedalbumcustomizationviewcontroller(Self) -> Self
+pub fn PHSharedAlbumCustomizationViewController::as_uiresponder(Self) -> @UIKit.UIResponder
+pub fn PHSharedAlbumCustomizationViewController::as_uiviewcontroller(Self) -> @UIKit.UIViewController
+pub fn[S : @Foundation.ToNSString] PHSharedAlbumCustomizationViewController::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCustomizationViewController::automatically_notifies_observers_for_key_available() -> Bool
+pub fn PHSharedAlbumCustomizationViewController::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCustomizationViewController::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn PHSharedAlbumCustomizationViewController::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCustomizationViewController::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] PHSharedAlbumCustomizationViewController::cast(S) -> Self?
+pub fn PHSharedAlbumCustomizationViewController::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCustomizationViewController::class_available() -> Bool
+pub fn PHSharedAlbumCustomizationViewController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCustomizationViewController::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn PHSharedAlbumCustomizationViewController::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCustomizationViewController::class_for_keyed_unarchiver_available() -> Bool
+pub fn PHSharedAlbumCustomizationViewController::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCustomizationViewController::conforms_to_protocol_available() -> Bool
+pub fn PHSharedAlbumCustomizationViewController::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCustomizationViewController::debug_description_available() -> Bool
+pub fn PHSharedAlbumCustomizationViewController::delegate(Self) -> PHSharedAlbumCustomizationViewControllerDelegate? raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCustomizationViewController::delegate_available() -> Bool
+pub fn PHSharedAlbumCustomizationViewController::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCustomizationViewController::description_available() -> Bool
+pub fn PHSharedAlbumCustomizationViewController::equal(Self, Self) -> Bool
+pub fn PHSharedAlbumCustomizationViewController::from_object(@Objc2Runtime.Object) -> Self
+pub fn PHSharedAlbumCustomizationViewController::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCustomizationViewController::hash_available() -> Bool
+pub fn PHSharedAlbumCustomizationViewController::hash_combine(Self, Hasher) -> Unit
+pub fn[S : @Foundation.ToNSString] PHSharedAlbumCustomizationViewController::init_with_album_identifier(Self, S, photo_library~ : @Photos.PHPhotoLibrary) -> Self raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCustomizationViewController::init_with_album_identifier_available() -> Bool
+pub fn PHSharedAlbumCustomizationViewController::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCustomizationViewController::initialize_available() -> Bool
+pub fn PHSharedAlbumCustomizationViewController::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCustomizationViewController::instance_method_signature_for_selector_available() -> Bool
+pub fn PHSharedAlbumCustomizationViewController::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCustomizationViewController::instances_respond_to_selector_available() -> Bool
+pub fn PHSharedAlbumCustomizationViewController::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCustomizationViewController::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] PHSharedAlbumCustomizationViewController::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCustomizationViewController::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn PHSharedAlbumCustomizationViewController::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCustomizationViewController::load_available() -> Bool
+pub fn PHSharedAlbumCustomizationViewController::mtm(Self) -> @Objc2Runtime.MainThreadMarker
+pub fn PHSharedAlbumCustomizationViewController::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCustomizationViewController::new_available() -> Bool
+pub fn PHSharedAlbumCustomizationViewController::new_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn PHSharedAlbumCustomizationViewController::not_equal(Self, Self) -> Bool
+pub fn PHSharedAlbumCustomizationViewController::output(Self, &Logger) -> Unit
+pub fn PHSharedAlbumCustomizationViewController::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCustomizationViewController::resolve_class_method_available() -> Bool
+pub fn PHSharedAlbumCustomizationViewController::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCustomizationViewController::resolve_instance_method_available() -> Bool
+pub fn PHSharedAlbumCustomizationViewController::restorable_state_key_paths() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCustomizationViewController::restorable_state_key_paths_available() -> Bool
+pub fn PHSharedAlbumCustomizationViewController::set_delegate(Self, PHSharedAlbumCustomizationViewControllerDelegate?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCustomizationViewController::set_delegate_available() -> Bool
+pub fn[S : @Foundation.ToNSString] PHSharedAlbumCustomizationViewController::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCustomizationViewController::set_keys_available() -> Bool
+pub fn PHSharedAlbumCustomizationViewController::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCustomizationViewController::set_version_available() -> Bool
+pub fn PHSharedAlbumCustomizationViewController::static_class() -> @Objc2Runtime.Class?
+pub fn PHSharedAlbumCustomizationViewController::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCustomizationViewController::superclass_available() -> Bool
+pub fn PHSharedAlbumCustomizationViewController::tap(Self, (Self) -> Unit) -> Self
+pub fn PHSharedAlbumCustomizationViewController::to_string(Self) -> String
+pub fn PHSharedAlbumCustomizationViewController::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCustomizationViewController::use_stored_accessor_available() -> Bool
+pub fn PHSharedAlbumCustomizationViewController::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCustomizationViewController::version_available() -> Bool
+pub impl Eq for PHSharedAlbumCustomizationViewController
+pub impl Hash for PHSharedAlbumCustomizationViewController
+pub impl Show for PHSharedAlbumCustomizationViewController
+pub impl @AppKit.IsNSResponder for PHSharedAlbumCustomizationViewController
+pub impl @AppKit.IsNSViewController for PHSharedAlbumCustomizationViewController
+pub impl @Foundation.IsNSObject for PHSharedAlbumCustomizationViewController
+pub impl @Objc2Runtime.MainThreadOnly for PHSharedAlbumCustomizationViewController
+pub impl @Objc2Runtime.ObjCObject for PHSharedAlbumCustomizationViewController
+pub impl IsPHSharedAlbumCustomizationViewController for PHSharedAlbumCustomizationViewController
+
+pub struct PHSharedAlbumCustomizationViewControllerDelegate(@Objc2Runtime.Object)
+pub fn PHSharedAlbumCustomizationViewControllerDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PHSharedAlbumCustomizationViewControllerDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn PHSharedAlbumCustomizationViewControllerDelegate::as_phsharedalbumcustomizationviewcontrollerdelegate(Self) -> Self
+pub fn[S : @Objc2Runtime.ObjCObject] PHSharedAlbumCustomizationViewControllerDelegate::cast(S) -> Self?
+pub fn PHSharedAlbumCustomizationViewControllerDelegate::equal(Self, Self) -> Bool
+pub fn PHSharedAlbumCustomizationViewControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn PHSharedAlbumCustomizationViewControllerDelegate::hash(Self) -> Int32
+pub fn PHSharedAlbumCustomizationViewControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn PHSharedAlbumCustomizationViewControllerDelegate::not_equal(Self, Self) -> Bool
+pub fn PHSharedAlbumCustomizationViewControllerDelegate::on_did_complete_with_error(@Objc2Runtime.ClassDecl, (Self, PHSharedAlbumCustomizationViewController, @Foundation.NSError?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn PHSharedAlbumCustomizationViewControllerDelegate::output(Self, &Logger) -> Unit
+pub fn PHSharedAlbumCustomizationViewControllerDelegate::shared_album_customization_view_controller(Self, PHSharedAlbumCustomizationViewController, did_complete_with_error? : @Foundation.NSError) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumCustomizationViewControllerDelegate::shared_album_customization_view_controller_available() -> Bool
+pub fn PHSharedAlbumCustomizationViewControllerDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn PHSharedAlbumCustomizationViewControllerDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn PHSharedAlbumCustomizationViewControllerDelegate::to_string(Self) -> String
+pub impl Eq for PHSharedAlbumCustomizationViewControllerDelegate
+pub impl Hash for PHSharedAlbumCustomizationViewControllerDelegate
+pub impl Show for PHSharedAlbumCustomizationViewControllerDelegate
+pub impl @Objc2Runtime.ObjCObject for PHSharedAlbumCustomizationViewControllerDelegate
+pub impl IsPHSharedAlbumCustomizationViewControllerDelegate for PHSharedAlbumCustomizationViewControllerDelegate
+
+pub struct PHSharedAlbumPostingViewController(@Objc2Runtime.Object)
+pub fn PHSharedAlbumPostingViewController::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumPostingViewController::access_instance_variables_directly_available() -> Bool
+pub fn PHSharedAlbumPostingViewController::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PHSharedAlbumPostingViewController::album_identifier(Self) -> String? raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumPostingViewController::album_identifier_available() -> Bool
+pub fn PHSharedAlbumPostingViewController::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumPostingViewController::alloc_available() -> Bool
+pub fn PHSharedAlbumPostingViewController::alloc_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn[S : @Foundation.ToNSString] PHSharedAlbumPostingViewController::allowed_classes_for_restorable_state_key_path(S) -> @Foundation.NSArray raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumPostingViewController::allowed_classes_for_restorable_state_key_path_available() -> Bool
+pub fn PHSharedAlbumPostingViewController::as_nsobject(Self) -> @Foundation.NSObject
+pub fn PHSharedAlbumPostingViewController::as_nsresponder(Self) -> @AppKit.NSResponder
+pub fn PHSharedAlbumPostingViewController::as_nsviewcontroller(Self) -> @AppKit.NSViewController
+pub fn PHSharedAlbumPostingViewController::as_object(Self) -> @Objc2Runtime.Object
+pub fn PHSharedAlbumPostingViewController::as_phsharedalbumpostingviewcontroller(Self) -> Self
+pub fn PHSharedAlbumPostingViewController::as_uiresponder(Self) -> @UIKit.UIResponder
+pub fn PHSharedAlbumPostingViewController::as_uiviewcontroller(Self) -> @UIKit.UIViewController
+pub fn[S : @Foundation.ToNSString] PHSharedAlbumPostingViewController::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumPostingViewController::automatically_notifies_observers_for_key_available() -> Bool
+pub fn PHSharedAlbumPostingViewController::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumPostingViewController::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn PHSharedAlbumPostingViewController::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumPostingViewController::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] PHSharedAlbumPostingViewController::cast(S) -> Self?
+pub fn PHSharedAlbumPostingViewController::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumPostingViewController::class_available() -> Bool
+pub fn PHSharedAlbumPostingViewController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumPostingViewController::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn PHSharedAlbumPostingViewController::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumPostingViewController::class_for_keyed_unarchiver_available() -> Bool
+pub fn PHSharedAlbumPostingViewController::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumPostingViewController::conforms_to_protocol_available() -> Bool
+pub fn PHSharedAlbumPostingViewController::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumPostingViewController::debug_description_available() -> Bool
+pub fn PHSharedAlbumPostingViewController::delegate(Self) -> PHSharedAlbumPostingViewControllerDelegate? raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumPostingViewController::delegate_available() -> Bool
+pub fn PHSharedAlbumPostingViewController::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumPostingViewController::description_available() -> Bool
+pub fn PHSharedAlbumPostingViewController::equal(Self, Self) -> Bool
+pub fn PHSharedAlbumPostingViewController::from_object(@Objc2Runtime.Object) -> Self
+pub fn PHSharedAlbumPostingViewController::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumPostingViewController::hash_available() -> Bool
+pub fn PHSharedAlbumPostingViewController::hash_combine(Self, Hasher) -> Unit
+pub fn PHSharedAlbumPostingViewController::init_with_items(Self, @Foundation.NSArrayOf[PHPickerResult], default_album_identifier~ : @Foundation.NSString?, photo_library~ : @Photos.PHPhotoLibrary) -> Self raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumPostingViewController::init_with_items_available() -> Bool
+pub fn PHSharedAlbumPostingViewController::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumPostingViewController::initialize_available() -> Bool
+pub fn PHSharedAlbumPostingViewController::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumPostingViewController::instance_method_signature_for_selector_available() -> Bool
+pub fn PHSharedAlbumPostingViewController::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumPostingViewController::instances_respond_to_selector_available() -> Bool
+pub fn PHSharedAlbumPostingViewController::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumPostingViewController::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] PHSharedAlbumPostingViewController::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumPostingViewController::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn PHSharedAlbumPostingViewController::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumPostingViewController::load_available() -> Bool
+pub fn PHSharedAlbumPostingViewController::mtm(Self) -> @Objc2Runtime.MainThreadMarker
+pub fn PHSharedAlbumPostingViewController::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumPostingViewController::new_available() -> Bool
+pub fn PHSharedAlbumPostingViewController::new_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn PHSharedAlbumPostingViewController::not_equal(Self, Self) -> Bool
+pub fn PHSharedAlbumPostingViewController::output(Self, &Logger) -> Unit
+pub fn PHSharedAlbumPostingViewController::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumPostingViewController::resolve_class_method_available() -> Bool
+pub fn PHSharedAlbumPostingViewController::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumPostingViewController::resolve_instance_method_available() -> Bool
+pub fn PHSharedAlbumPostingViewController::restorable_state_key_paths() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumPostingViewController::restorable_state_key_paths_available() -> Bool
+pub fn PHSharedAlbumPostingViewController::set_delegate(Self, PHSharedAlbumPostingViewControllerDelegate?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumPostingViewController::set_delegate_available() -> Bool
+pub fn[S : @Foundation.ToNSString] PHSharedAlbumPostingViewController::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumPostingViewController::set_keys_available() -> Bool
+pub fn PHSharedAlbumPostingViewController::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumPostingViewController::set_version_available() -> Bool
+pub fn PHSharedAlbumPostingViewController::static_class() -> @Objc2Runtime.Class?
+pub fn PHSharedAlbumPostingViewController::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumPostingViewController::superclass_available() -> Bool
+pub fn PHSharedAlbumPostingViewController::tap(Self, (Self) -> Unit) -> Self
+pub fn PHSharedAlbumPostingViewController::to_string(Self) -> String
+pub fn PHSharedAlbumPostingViewController::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumPostingViewController::use_stored_accessor_available() -> Bool
+pub fn PHSharedAlbumPostingViewController::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumPostingViewController::version_available() -> Bool
+pub impl Eq for PHSharedAlbumPostingViewController
+pub impl Hash for PHSharedAlbumPostingViewController
+pub impl Show for PHSharedAlbumPostingViewController
+pub impl @AppKit.IsNSResponder for PHSharedAlbumPostingViewController
+pub impl @AppKit.IsNSViewController for PHSharedAlbumPostingViewController
+pub impl @Foundation.IsNSObject for PHSharedAlbumPostingViewController
+pub impl @Objc2Runtime.MainThreadOnly for PHSharedAlbumPostingViewController
+pub impl @Objc2Runtime.ObjCObject for PHSharedAlbumPostingViewController
+pub impl IsPHSharedAlbumPostingViewController for PHSharedAlbumPostingViewController
+
+pub struct PHSharedAlbumPostingViewControllerDelegate(@Objc2Runtime.Object)
+pub fn PHSharedAlbumPostingViewControllerDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PHSharedAlbumPostingViewControllerDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn PHSharedAlbumPostingViewControllerDelegate::as_phsharedalbumpostingviewcontrollerdelegate(Self) -> Self
+pub fn[S : @Objc2Runtime.ObjCObject] PHSharedAlbumPostingViewControllerDelegate::cast(S) -> Self?
+pub fn PHSharedAlbumPostingViewControllerDelegate::equal(Self, Self) -> Bool
+pub fn PHSharedAlbumPostingViewControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn PHSharedAlbumPostingViewControllerDelegate::hash(Self) -> Int32
+pub fn PHSharedAlbumPostingViewControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn PHSharedAlbumPostingViewControllerDelegate::not_equal(Self, Self) -> Bool
+pub fn PHSharedAlbumPostingViewControllerDelegate::on_did_complete_with_error(@Objc2Runtime.ClassDecl, (Self, PHSharedAlbumPostingViewController, @Foundation.NSError?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn PHSharedAlbumPostingViewControllerDelegate::output(Self, &Logger) -> Unit
+pub fn PHSharedAlbumPostingViewControllerDelegate::shared_album_posting_view_controller(Self, PHSharedAlbumPostingViewController, did_complete_with_error? : @Foundation.NSError) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PHSharedAlbumPostingViewControllerDelegate::shared_album_posting_view_controller_available() -> Bool
+pub fn PHSharedAlbumPostingViewControllerDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn PHSharedAlbumPostingViewControllerDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn PHSharedAlbumPostingViewControllerDelegate::to_string(Self) -> String
+pub impl Eq for PHSharedAlbumPostingViewControllerDelegate
+pub impl Hash for PHSharedAlbumPostingViewControllerDelegate
+pub impl Show for PHSharedAlbumPostingViewControllerDelegate
+pub impl @Objc2Runtime.ObjCObject for PHSharedAlbumPostingViewControllerDelegate
+pub impl IsPHSharedAlbumPostingViewControllerDelegate for PHSharedAlbumPostingViewControllerDelegate
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsPHContentEditingController {
+  fn as_phcontenteditingcontroller(Self) -> PHContentEditingController
+}
+
+pub(open) trait IsPHLivePhotoView {
+  fn as_phlivephotoview(Self) -> PHLivePhotoView
+}
+
+pub(open) trait IsPHLivePhotoViewDelegate {
+  fn as_phlivephotoviewdelegate(Self) -> PHLivePhotoViewDelegate
+}
+
+pub(open) trait IsPHPickerConfiguration {
+  fn as_phpickerconfiguration(Self) -> PHPickerConfiguration
+}
+
+pub(open) trait IsPHPickerFilter {
+  fn as_phpickerfilter(Self) -> PHPickerFilter
+}
+
+pub(open) trait IsPHPickerResult {
+  fn as_phpickerresult(Self) -> PHPickerResult
+}
+
+pub(open) trait IsPHPickerSearchText {
+  fn as_phpickersearchtext(Self) -> PHPickerSearchText
+}
+
+pub(open) trait IsPHPickerUpdateConfiguration {
+  fn as_phpickerupdateconfiguration(Self) -> PHPickerUpdateConfiguration
+}
+
+pub(open) trait IsPHPickerViewController {
+  fn as_phpickerviewcontroller(Self) -> PHPickerViewController
+}
+
+pub(open) trait IsPHPickerViewControllerDelegate {
+  fn as_phpickerviewcontrollerdelegate(Self) -> PHPickerViewControllerDelegate
+}
+
+pub(open) trait IsPHProjectAssetElement {
+  fn as_phprojectassetelement(Self) -> PHProjectAssetElement
+}
+
+pub(open) trait IsPHProjectElement {
+  fn as_phprojectelement(Self) -> PHProjectElement
+}
+
+pub(open) trait IsPHProjectExtensionContext {
+  fn as_phprojectextensioncontext(Self) -> PHProjectExtensionContext
+}
+
+pub(open) trait IsPHProjectExtensionController {
+  fn as_phprojectextensioncontroller(Self) -> PHProjectExtensionController
+}
+
+pub(open) trait IsPHProjectInfo {
+  fn as_phprojectinfo(Self) -> PHProjectInfo
+}
+
+pub(open) trait IsPHProjectJournalEntryElement {
+  fn as_phprojectjournalentryelement(Self) -> PHProjectJournalEntryElement
+}
+
+pub(open) trait IsPHProjectMapElement {
+  fn as_phprojectmapelement(Self) -> PHProjectMapElement
+}
+
+pub(open) trait IsPHProjectRegionOfInterest {
+  fn as_phprojectregionofinterest(Self) -> PHProjectRegionOfInterest
+}
+
+pub(open) trait IsPHProjectSection {
+  fn as_phprojectsection(Self) -> PHProjectSection
+}
+
+pub(open) trait IsPHProjectSectionContent {
+  fn as_phprojectsectioncontent(Self) -> PHProjectSectionContent
+}
+
+pub(open) trait IsPHProjectTextElement {
+  fn as_phprojecttextelement(Self) -> PHProjectTextElement
+}
+
+pub(open) trait IsPHProjectTypeDescription {
+  fn as_phprojecttypedescription(Self) -> PHProjectTypeDescription
+}
+
+pub(open) trait IsPHProjectTypeDescriptionDataSource {
+  fn as_phprojecttypedescriptiondatasource(Self) -> PHProjectTypeDescriptionDataSource
+}
+
+pub(open) trait IsPHProjectTypeDescriptionInvalidator {
+  fn as_phprojecttypedescriptioninvalidator(Self) -> PHProjectTypeDescriptionInvalidator
+}
+
+pub(open) trait IsPHSharedAlbumCreationConfiguration {
+  fn as_phsharedalbumcreationconfiguration(Self) -> PHSharedAlbumCreationConfiguration
+}
+
+pub(open) trait IsPHSharedAlbumCreationResult {
+  fn as_phsharedalbumcreationresult(Self) -> PHSharedAlbumCreationResult
+}
+
+pub(open) trait IsPHSharedAlbumCreationViewController {
+  fn as_phsharedalbumcreationviewcontroller(Self) -> PHSharedAlbumCreationViewController
+}
+
+pub(open) trait IsPHSharedAlbumCreationViewControllerDelegate {
+  fn as_phsharedalbumcreationviewcontrollerdelegate(Self) -> PHSharedAlbumCreationViewControllerDelegate
+}
+
+pub(open) trait IsPHSharedAlbumCustomizationViewController {
+  fn as_phsharedalbumcustomizationviewcontroller(Self) -> PHSharedAlbumCustomizationViewController
+}
+
+pub(open) trait IsPHSharedAlbumCustomizationViewControllerDelegate {
+  fn as_phsharedalbumcustomizationviewcontrollerdelegate(Self) -> PHSharedAlbumCustomizationViewControllerDelegate
+}
+
+pub(open) trait IsPHSharedAlbumPostingViewController {
+  fn as_phsharedalbumpostingviewcontroller(Self) -> PHSharedAlbumPostingViewController
+}
+
+pub(open) trait IsPHSharedAlbumPostingViewControllerDelegate {
+  fn as_phsharedalbumpostingviewcontrollerdelegate(Self) -> PHSharedAlbumPostingViewControllerDelegate
+}

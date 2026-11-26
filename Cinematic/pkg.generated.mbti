@@ -1,0 +1,1622 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/Cinematic"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/objc2/AVFoundation",
+  "opraying/objc2/CoreFoundation",
+  "opraying/objc2/CoreMedia",
+  "opraying/objc2/CoreVideo",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Metal",
+  "opraying/objc2/Objc2Runtime",
+}
+
+// Values
+pub const CNCinematicCapabilityNeedsPreprocessing : Int64 = 2
+
+pub const CNCinematicCapabilityNone : Int64 = 0
+
+pub const CNCinematicCapabilityRenderable : Int64 = 1
+
+pub const CNCinematicErrorCodeCancelled : Int64 = 7
+
+pub const CNCinematicErrorCodeDownloadFailed : Int64 = 8
+
+pub const CNCinematicErrorCodeIncompatible : Int64 = 6
+
+pub const CNCinematicErrorCodeIncomplete : Int64 = 3
+
+pub const CNCinematicErrorCodeMalformed : Int64 = 4
+
+pub const CNCinematicErrorCodeUnknown : Int64 = 1
+
+pub const CNCinematicErrorCodeUnreadable : Int64 = 2
+
+pub const CNCinematicErrorCodeUnsupported : Int64 = 5
+
+pub const CNCinematicResourceVersion1 : Int64 = 1
+
+pub const CNDetectionTypeAutoFocus : Int64 = 100
+
+pub const CNDetectionTypeCatBody : Int64 = 4
+
+pub const CNDetectionTypeCatHead : Int64 = 9
+
+pub const CNDetectionTypeCustom : Int64 = 102
+
+pub const CNDetectionTypeDogBody : Int64 = 5
+
+pub const CNDetectionTypeDogHead : Int64 = 10
+
+pub const CNDetectionTypeFixedFocus : Int64 = 101
+
+pub const CNDetectionTypeHumanFace : Int64 = 1
+
+pub const CNDetectionTypeHumanHead : Int64 = 2
+
+pub const CNDetectionTypeHumanTorso : Int64 = 3
+
+pub const CNDetectionTypeSportsBall : Int64 = 11
+
+pub const CNDetectionTypeUnknown : Int64 = 0
+
+pub const CNRenderingQualityExport : Int64 = 2
+
+pub const CNRenderingQualityExportHigh : Int64 = 3
+
+pub const CNRenderingQualityPreview : Int64 = 1
+
+pub const CNRenderingQualityThumbnail : Int64 = 0
+
+pub const CNResourceStatusNeedsDownloading : Int64 = 1
+
+pub const CNResourceStatusReady : Int64 = 0
+
+pub const CNResourceStatusUnsupportedAsset : Int64 = 3
+
+pub const CNResourceStatusUnsupportedDevice : Int64 = 2
+
+pub const CNSpatialAudioContentTypeSpatial : Int64 = 1
+
+pub const CNSpatialAudioContentTypeStereo : Int64 = 0
+
+pub const CNSpatialAudioRenderingStyleCinematic : Int64 = 0
+
+pub const CNSpatialAudioRenderingStyleCinematicBackgroundStem : Int64 = 3
+
+pub const CNSpatialAudioRenderingStyleCinematicForegroundStem : Int64 = 4
+
+pub const CNSpatialAudioRenderingStyleInFrame : Int64 = 2
+
+pub const CNSpatialAudioRenderingStyleInFrameBackgroundStem : Int64 = 9
+
+pub const CNSpatialAudioRenderingStyleInFrameForegroundStem : Int64 = 6
+
+pub const CNSpatialAudioRenderingStyleStandard : Int64 = 7
+
+pub const CNSpatialAudioRenderingStyleStudio : Int64 = 1
+
+pub const CNSpatialAudioRenderingStyleStudioBackgroundStem : Int64 = 8
+
+pub const CNSpatialAudioRenderingStyleStudioForegroundStem : Int64 = 5
+
+pub fn av_mutable_composition_add_tracks_for_cinematic_asset_info_preferred_starting_track_id(@AVFoundation.AVMutableComposition, CNAssetInfo, Int32) -> CNCompositionInfo
+
+pub fn cn_cinematic_error_domain() -> String?
+
+// Errors
+
+// Types and methods
+pub struct CNAssetInfo(@Objc2Runtime.Object)
+pub fn CNAssetInfo::access_instance_variables_directly() -> Bool
+pub fn CNAssetInfo::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CNAssetInfo::all_cinematic_tracks(Self) -> @Foundation.NSArrayOf[@AVFoundation.AVAssetTrack]
+pub fn CNAssetInfo::alloc() -> Self
+pub fn CNAssetInfo::as_cnassetinfo(Self) -> Self
+pub fn CNAssetInfo::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CNAssetInfo::as_object(Self) -> @Objc2Runtime.Object
+pub fn CNAssetInfo::asset(Self) -> @AVFoundation.AVAsset
+pub fn[S : @Foundation.ToNSString] CNAssetInfo::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CNAssetInfo::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CNAssetInfo::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CNAssetInfo::cast(S) -> Self?
+pub fn CNAssetInfo::check_cinematic_capability_for_asset(@AVFoundation.AVAsset, (CNCinematicCapability) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn CNAssetInfo::check_cinematic_capability_for_asset_async(@AVFoundation.AVAsset) -> Int64 raise @Objc2Runtime.CocoaError
+pub fn CNAssetInfo::check_cinematic_capability_for_asset_async_available() -> Bool
+pub fn CNAssetInfo::check_cinematic_capability_for_asset_raw(@AVFoundation.AVAsset, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CNAssetInfo::check_cinematic_capability_for_asset_raw_available() -> Bool
+pub fn CNAssetInfo::check_if_cinematic(@AVFoundation.AVAsset, (Bool) -> Unit) -> Unit
+pub async fn CNAssetInfo::check_if_cinematic_async(@AVFoundation.AVAsset) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CNAssetInfo::check_if_cinematic_raw(@AVFoundation.AVAsset, @Objc2Runtime.Block) -> Unit
+pub fn CNAssetInfo::cinematic_capability(Self) -> CNCinematicCapability raise @Objc2Runtime.CocoaError
+pub fn CNAssetInfo::cinematic_capability_available() -> Bool
+pub fn CNAssetInfo::cinematic_disparity_track(Self) -> @AVFoundation.AVAssetTrack
+pub fn CNAssetInfo::cinematic_metadata_track(Self) -> @AVFoundation.AVAssetTrack
+pub fn CNAssetInfo::cinematic_video_track(Self) -> @AVFoundation.AVAssetTrack
+pub fn CNAssetInfo::class() -> @Objc2Runtime.Class
+pub fn CNAssetInfo::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CNAssetInfo::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CNAssetInfo::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CNAssetInfo::debug_description() -> String?
+pub fn CNAssetInfo::default_resource_download_timeout() -> Double raise @Objc2Runtime.CocoaError
+pub fn CNAssetInfo::default_resource_download_timeout_available() -> Bool
+pub fn CNAssetInfo::description() -> String?
+pub fn CNAssetInfo::download_resources_for_versions(@Foundation.NSSetOf[@Foundation.NSNumber], timeout~ : Double, completion_handler~ : (@Objc2Runtime.CocoaError?) -> Unit) -> @Foundation.NSProgress raise @Objc2Runtime.CocoaError
+pub async fn CNAssetInfo::download_resources_for_versions_async(@Foundation.NSSetOf[@Foundation.NSNumber], timeout~ : Double) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CNAssetInfo::download_resources_for_versions_async_available() -> Bool
+pub fn CNAssetInfo::download_resources_for_versions_raw(@Foundation.NSSetOf[@Foundation.NSNumber], timeout~ : Double, completion_handler~ : @Objc2Runtime.Block) -> @Foundation.NSProgress raise @Objc2Runtime.CocoaError
+pub fn CNAssetInfo::download_resources_for_versions_raw_available() -> Bool
+pub fn CNAssetInfo::download_resources_with_timeout(Self, Double, (Self?, @Objc2Runtime.CocoaError?) -> Unit) -> @Foundation.NSProgress raise @Objc2Runtime.CocoaError
+pub async fn CNAssetInfo::download_resources_with_timeout_async(Self, Double) -> Self? raise @Objc2Runtime.CocoaError
+pub fn CNAssetInfo::download_resources_with_timeout_async_available() -> Bool
+pub fn CNAssetInfo::download_resources_with_timeout_raw(Self, Double, @Objc2Runtime.Block) -> @Foundation.NSProgress raise @Objc2Runtime.CocoaError
+pub fn CNAssetInfo::download_resources_with_timeout_raw_available() -> Bool
+pub fn CNAssetInfo::equal(Self, Self) -> Bool
+pub fn CNAssetInfo::frame_timing_track(Self) -> @AVFoundation.AVAssetTrack
+pub fn CNAssetInfo::from_object(@Objc2Runtime.Object) -> Self
+pub fn CNAssetInfo::hash() -> UInt64
+pub fn CNAssetInfo::hash_combine(Self, Hasher) -> Unit
+pub fn CNAssetInfo::initialize() -> Unit
+pub fn CNAssetInfo::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CNAssetInfo::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CNAssetInfo::is_preprocessed(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CNAssetInfo::is_preprocessed_available() -> Bool
+pub fn CNAssetInfo::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CNAssetInfo::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CNAssetInfo::load() -> Unit
+pub fn CNAssetInfo::load_from_asset(@AVFoundation.AVAsset, (Self?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn CNAssetInfo::load_from_asset_async(@AVFoundation.AVAsset) -> Self? raise @Objc2Runtime.CocoaError
+pub fn CNAssetInfo::load_from_asset_raw(@AVFoundation.AVAsset, @Objc2Runtime.Block) -> Unit
+pub fn CNAssetInfo::natural_size(Self) -> @CoreFoundation.CGSize
+pub fn CNAssetInfo::not_equal(Self, Self) -> Bool
+pub fn CNAssetInfo::output(Self, &Logger) -> Unit
+pub fn CNAssetInfo::preferred_size(Self) -> @CoreFoundation.CGSize
+pub fn CNAssetInfo::preferred_transform(Self) -> @CoreFoundation.CGAffineTransform
+pub fn CNAssetInfo::preprocess_asset_with_configuration(Self, CNAssetPreprocessConfiguration, (Self?, @Objc2Runtime.CocoaError?) -> Unit) -> @Foundation.NSProgress raise @Objc2Runtime.CocoaError
+pub async fn CNAssetInfo::preprocess_asset_with_configuration_async(Self, CNAssetPreprocessConfiguration) -> Self? raise @Objc2Runtime.CocoaError
+pub fn CNAssetInfo::preprocess_asset_with_configuration_async_available() -> Bool
+pub fn CNAssetInfo::preprocess_asset_with_configuration_raw(Self, CNAssetPreprocessConfiguration, @Objc2Runtime.Block) -> @Foundation.NSProgress raise @Objc2Runtime.CocoaError
+pub fn CNAssetInfo::preprocess_asset_with_configuration_raw_available() -> Bool
+pub fn CNAssetInfo::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CNAssetInfo::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn CNAssetInfo::resource_status(Self) -> CNResourceStatus raise @Objc2Runtime.CocoaError
+pub fn CNAssetInfo::resource_status_available() -> Bool
+pub fn CNAssetInfo::resource_status_for_versions(@Foundation.NSSetOf[@Foundation.NSNumber]) -> CNResourceStatus raise @Objc2Runtime.CocoaError
+pub fn CNAssetInfo::resource_status_for_versions_available() -> Bool
+pub fn CNAssetInfo::sample_data_track_ids(Self) -> @Foundation.NSArrayOf[@Foundation.NSNumber]
+pub fn[S : @Foundation.ToNSString] CNAssetInfo::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CNAssetInfo::set_version(Int64) -> Unit
+pub fn CNAssetInfo::static_class() -> @Objc2Runtime.Class?
+pub fn CNAssetInfo::superclass() -> @Objc2Runtime.Class
+pub fn CNAssetInfo::tap(Self, (Self) -> Unit) -> Self
+pub fn CNAssetInfo::time_range(Self) -> @CoreMedia.CMTimeRange
+pub fn CNAssetInfo::to_string(Self) -> String
+pub fn CNAssetInfo::use_stored_accessor() -> Bool
+pub fn CNAssetInfo::version() -> Int64
+pub fn CNAssetInfo::video_composition_track_ids(Self) -> @Foundation.NSArrayOf[@Foundation.NSNumber]
+pub fn CNAssetInfo::video_composition_tracks(Self) -> @Foundation.NSArrayOf[@AVFoundation.AVAssetTrack]
+pub impl Eq for CNAssetInfo
+pub impl Hash for CNAssetInfo
+pub impl Show for CNAssetInfo
+pub impl IsCNAssetInfo for CNAssetInfo
+pub impl @Foundation.IsNSObject for CNAssetInfo
+pub impl @Objc2Runtime.ObjCObject for CNAssetInfo
+
+pub struct CNAssetPreprocessConfiguration(@Objc2Runtime.Object)
+pub fn CNAssetPreprocessConfiguration::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn CNAssetPreprocessConfiguration::access_instance_variables_directly_available() -> Bool
+pub fn CNAssetPreprocessConfiguration::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CNAssetPreprocessConfiguration::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn CNAssetPreprocessConfiguration::alloc_available() -> Bool
+pub fn CNAssetPreprocessConfiguration::as_cnassetpreprocessconfiguration(Self) -> Self
+pub fn CNAssetPreprocessConfiguration::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CNAssetPreprocessConfiguration::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CNAssetPreprocessConfiguration::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CNAssetPreprocessConfiguration::automatically_notifies_observers_for_key_available() -> Bool
+pub fn CNAssetPreprocessConfiguration::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CNAssetPreprocessConfiguration::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn CNAssetPreprocessConfiguration::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CNAssetPreprocessConfiguration::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] CNAssetPreprocessConfiguration::cast(S) -> Self?
+pub fn CNAssetPreprocessConfiguration::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn CNAssetPreprocessConfiguration::class_available() -> Bool
+pub fn CNAssetPreprocessConfiguration::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn CNAssetPreprocessConfiguration::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn CNAssetPreprocessConfiguration::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn CNAssetPreprocessConfiguration::class_for_keyed_unarchiver_available() -> Bool
+pub fn CNAssetPreprocessConfiguration::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CNAssetPreprocessConfiguration::conforms_to_protocol_available() -> Bool
+pub fn CNAssetPreprocessConfiguration::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn CNAssetPreprocessConfiguration::debug_description_available() -> Bool
+pub fn CNAssetPreprocessConfiguration::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn CNAssetPreprocessConfiguration::description_available() -> Bool
+pub fn CNAssetPreprocessConfiguration::destination_asset_url(Self) -> @Foundation.NSURL raise @Objc2Runtime.CocoaError
+pub fn CNAssetPreprocessConfiguration::destination_asset_url_available() -> Bool
+pub fn CNAssetPreprocessConfiguration::equal(Self, Self) -> Bool
+pub fn CNAssetPreprocessConfiguration::from_object(@Objc2Runtime.Object) -> Self
+pub fn CNAssetPreprocessConfiguration::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn CNAssetPreprocessConfiguration::hash_available() -> Bool
+pub fn CNAssetPreprocessConfiguration::hash_combine(Self, Hasher) -> Unit
+pub fn CNAssetPreprocessConfiguration::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn CNAssetPreprocessConfiguration::init_available() -> Bool
+pub fn CNAssetPreprocessConfiguration::init_with_destination_asset_url(Self, @Foundation.NSURL) -> Self raise @Objc2Runtime.CocoaError
+pub fn CNAssetPreprocessConfiguration::init_with_destination_asset_url_available() -> Bool
+pub fn CNAssetPreprocessConfiguration::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn CNAssetPreprocessConfiguration::initialize_available() -> Bool
+pub fn CNAssetPreprocessConfiguration::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn CNAssetPreprocessConfiguration::instance_method_signature_for_selector_available() -> Bool
+pub fn CNAssetPreprocessConfiguration::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CNAssetPreprocessConfiguration::instances_respond_to_selector_available() -> Bool
+pub fn CNAssetPreprocessConfiguration::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CNAssetPreprocessConfiguration::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] CNAssetPreprocessConfiguration::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn CNAssetPreprocessConfiguration::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn CNAssetPreprocessConfiguration::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn CNAssetPreprocessConfiguration::load_available() -> Bool
+pub fn CNAssetPreprocessConfiguration::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn CNAssetPreprocessConfiguration::new_available() -> Bool
+pub fn CNAssetPreprocessConfiguration::not_equal(Self, Self) -> Bool
+pub fn CNAssetPreprocessConfiguration::output(Self, &Logger) -> Unit
+pub fn CNAssetPreprocessConfiguration::reference_source_asset_tracks(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CNAssetPreprocessConfiguration::reference_source_asset_tracks_available() -> Bool
+pub fn CNAssetPreprocessConfiguration::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CNAssetPreprocessConfiguration::resolve_class_method_available() -> Bool
+pub fn CNAssetPreprocessConfiguration::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CNAssetPreprocessConfiguration::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] CNAssetPreprocessConfiguration::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CNAssetPreprocessConfiguration::set_keys_available() -> Bool
+pub fn CNAssetPreprocessConfiguration::set_reference_source_asset_tracks(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CNAssetPreprocessConfiguration::set_reference_source_asset_tracks_available() -> Bool
+pub fn CNAssetPreprocessConfiguration::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CNAssetPreprocessConfiguration::set_version_available() -> Bool
+pub fn CNAssetPreprocessConfiguration::static_class() -> @Objc2Runtime.Class?
+pub fn CNAssetPreprocessConfiguration::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn CNAssetPreprocessConfiguration::superclass_available() -> Bool
+pub fn CNAssetPreprocessConfiguration::tap(Self, (Self) -> Unit) -> Self
+pub fn CNAssetPreprocessConfiguration::to_string(Self) -> String
+pub fn CNAssetPreprocessConfiguration::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn CNAssetPreprocessConfiguration::use_stored_accessor_available() -> Bool
+pub fn CNAssetPreprocessConfiguration::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn CNAssetPreprocessConfiguration::version_available() -> Bool
+pub impl Eq for CNAssetPreprocessConfiguration
+pub impl Hash for CNAssetPreprocessConfiguration
+pub impl Show for CNAssetPreprocessConfiguration
+pub impl IsCNAssetPreprocessConfiguration for CNAssetPreprocessConfiguration
+pub impl @Foundation.IsNSObject for CNAssetPreprocessConfiguration
+pub impl @Objc2Runtime.ObjCObject for CNAssetPreprocessConfiguration
+
+pub struct CNAssetSpatialAudioInfo(@Objc2Runtime.Object)
+pub fn CNAssetSpatialAudioInfo::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn CNAssetSpatialAudioInfo::access_instance_variables_directly_available() -> Bool
+pub fn CNAssetSpatialAudioInfo::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CNAssetSpatialAudioInfo::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn CNAssetSpatialAudioInfo::alloc_available() -> Bool
+pub fn CNAssetSpatialAudioInfo::as_cnassetspatialaudioinfo(Self) -> Self
+pub fn CNAssetSpatialAudioInfo::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CNAssetSpatialAudioInfo::as_object(Self) -> @Objc2Runtime.Object
+pub fn CNAssetSpatialAudioInfo::asset_reader_output_settings_for_content_type(Self, CNSpatialAudioContentType) -> @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSObject] raise @Objc2Runtime.CocoaError
+pub fn CNAssetSpatialAudioInfo::asset_reader_output_settings_for_content_type_available() -> Bool
+pub fn CNAssetSpatialAudioInfo::asset_writer_input_settings_for_content_type(Self, CNSpatialAudioContentType) -> @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSObject] raise @Objc2Runtime.CocoaError
+pub fn CNAssetSpatialAudioInfo::asset_writer_input_settings_for_content_type_available() -> Bool
+pub fn CNAssetSpatialAudioInfo::audio_mix_with_effect_intensity(Self, Double, rendering_style~ : CNSpatialAudioRenderingStyle) -> @AVFoundation.AVAudioMix raise @Objc2Runtime.CocoaError
+pub fn CNAssetSpatialAudioInfo::audio_mix_with_effect_intensity_available() -> Bool
+pub fn[S : @Foundation.ToNSString] CNAssetSpatialAudioInfo::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CNAssetSpatialAudioInfo::automatically_notifies_observers_for_key_available() -> Bool
+pub fn CNAssetSpatialAudioInfo::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CNAssetSpatialAudioInfo::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn CNAssetSpatialAudioInfo::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CNAssetSpatialAudioInfo::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] CNAssetSpatialAudioInfo::cast(S) -> Self?
+pub fn CNAssetSpatialAudioInfo::check_if_contains_spatial_audio(@AVFoundation.AVAsset, (Bool) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn CNAssetSpatialAudioInfo::check_if_contains_spatial_audio_async(@AVFoundation.AVAsset) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CNAssetSpatialAudioInfo::check_if_contains_spatial_audio_async_available() -> Bool
+pub fn CNAssetSpatialAudioInfo::check_if_contains_spatial_audio_raw(@AVFoundation.AVAsset, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CNAssetSpatialAudioInfo::check_if_contains_spatial_audio_raw_available() -> Bool
+pub fn CNAssetSpatialAudioInfo::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn CNAssetSpatialAudioInfo::class_available() -> Bool
+pub fn CNAssetSpatialAudioInfo::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn CNAssetSpatialAudioInfo::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn CNAssetSpatialAudioInfo::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn CNAssetSpatialAudioInfo::class_for_keyed_unarchiver_available() -> Bool
+pub fn CNAssetSpatialAudioInfo::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CNAssetSpatialAudioInfo::conforms_to_protocol_available() -> Bool
+pub fn CNAssetSpatialAudioInfo::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn CNAssetSpatialAudioInfo::debug_description_available() -> Bool
+pub fn CNAssetSpatialAudioInfo::default_effect_intensity(Self) -> Double raise @Objc2Runtime.CocoaError
+pub fn CNAssetSpatialAudioInfo::default_effect_intensity_available() -> Bool
+pub fn CNAssetSpatialAudioInfo::default_rendering_style(Self) -> CNSpatialAudioRenderingStyle raise @Objc2Runtime.CocoaError
+pub fn CNAssetSpatialAudioInfo::default_rendering_style_available() -> Bool
+pub fn CNAssetSpatialAudioInfo::default_spatial_audio_track(Self) -> @AVFoundation.AVAssetTrack raise @Objc2Runtime.CocoaError
+pub fn CNAssetSpatialAudioInfo::default_spatial_audio_track_available() -> Bool
+pub fn CNAssetSpatialAudioInfo::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn CNAssetSpatialAudioInfo::description_available() -> Bool
+pub fn CNAssetSpatialAudioInfo::equal(Self, Self) -> Bool
+pub fn CNAssetSpatialAudioInfo::from_object(@Objc2Runtime.Object) -> Self
+pub fn CNAssetSpatialAudioInfo::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn CNAssetSpatialAudioInfo::hash_available() -> Bool
+pub fn CNAssetSpatialAudioInfo::hash_combine(Self, Hasher) -> Unit
+pub fn CNAssetSpatialAudioInfo::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn CNAssetSpatialAudioInfo::initialize_available() -> Bool
+pub fn CNAssetSpatialAudioInfo::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn CNAssetSpatialAudioInfo::instance_method_signature_for_selector_available() -> Bool
+pub fn CNAssetSpatialAudioInfo::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CNAssetSpatialAudioInfo::instances_respond_to_selector_available() -> Bool
+pub fn CNAssetSpatialAudioInfo::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CNAssetSpatialAudioInfo::is_subclass_of_class_available() -> Bool
+pub fn CNAssetSpatialAudioInfo::is_supported() -> Bool raise @Objc2Runtime.CocoaError
+pub fn CNAssetSpatialAudioInfo::is_supported_available() -> Bool
+pub fn[S : @Foundation.ToNSString] CNAssetSpatialAudioInfo::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn CNAssetSpatialAudioInfo::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn CNAssetSpatialAudioInfo::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn CNAssetSpatialAudioInfo::load_available() -> Bool
+pub fn CNAssetSpatialAudioInfo::load_from_asset(@AVFoundation.AVAsset, (Self?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn CNAssetSpatialAudioInfo::load_from_asset_async(@AVFoundation.AVAsset) -> Self? raise @Objc2Runtime.CocoaError
+pub fn CNAssetSpatialAudioInfo::load_from_asset_async_available() -> Bool
+pub fn CNAssetSpatialAudioInfo::load_from_asset_raw(@AVFoundation.AVAsset, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CNAssetSpatialAudioInfo::load_from_asset_raw_available() -> Bool
+pub fn CNAssetSpatialAudioInfo::not_equal(Self, Self) -> Bool
+pub fn CNAssetSpatialAudioInfo::output(Self, &Logger) -> Unit
+pub fn CNAssetSpatialAudioInfo::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CNAssetSpatialAudioInfo::resolve_class_method_available() -> Bool
+pub fn CNAssetSpatialAudioInfo::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CNAssetSpatialAudioInfo::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] CNAssetSpatialAudioInfo::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CNAssetSpatialAudioInfo::set_keys_available() -> Bool
+pub fn CNAssetSpatialAudioInfo::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CNAssetSpatialAudioInfo::set_version_available() -> Bool
+pub fn CNAssetSpatialAudioInfo::spatial_audio_mix_metadata(Self) -> @Foundation.NSData raise @Objc2Runtime.CocoaError
+pub fn CNAssetSpatialAudioInfo::spatial_audio_mix_metadata_available() -> Bool
+pub fn CNAssetSpatialAudioInfo::static_class() -> @Objc2Runtime.Class?
+pub fn CNAssetSpatialAudioInfo::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn CNAssetSpatialAudioInfo::superclass_available() -> Bool
+pub fn CNAssetSpatialAudioInfo::tap(Self, (Self) -> Unit) -> Self
+pub fn CNAssetSpatialAudioInfo::to_string(Self) -> String
+pub fn CNAssetSpatialAudioInfo::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn CNAssetSpatialAudioInfo::use_stored_accessor_available() -> Bool
+pub fn CNAssetSpatialAudioInfo::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn CNAssetSpatialAudioInfo::version_available() -> Bool
+pub impl Eq for CNAssetSpatialAudioInfo
+pub impl Hash for CNAssetSpatialAudioInfo
+pub impl Show for CNAssetSpatialAudioInfo
+pub impl IsCNAssetSpatialAudioInfo for CNAssetSpatialAudioInfo
+pub impl @Foundation.IsNSObject for CNAssetSpatialAudioInfo
+pub impl @Objc2Runtime.ObjCObject for CNAssetSpatialAudioInfo
+
+pub struct CNBoundsPrediction(@Objc2Runtime.Object)
+pub fn CNBoundsPrediction::access_instance_variables_directly() -> Bool
+pub fn CNBoundsPrediction::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CNBoundsPrediction::alloc() -> Self
+pub fn CNBoundsPrediction::as_cnboundsprediction(Self) -> Self
+pub fn CNBoundsPrediction::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CNBoundsPrediction::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CNBoundsPrediction::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CNBoundsPrediction::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CNBoundsPrediction::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CNBoundsPrediction::cast(S) -> Self?
+pub fn CNBoundsPrediction::class() -> @Objc2Runtime.Class
+pub fn CNBoundsPrediction::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CNBoundsPrediction::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CNBoundsPrediction::confidence(Self) -> Double
+pub fn CNBoundsPrediction::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CNBoundsPrediction::debug_description() -> String?
+pub fn CNBoundsPrediction::description() -> String?
+pub fn CNBoundsPrediction::equal(Self, Self) -> Bool
+pub fn CNBoundsPrediction::from_object(@Objc2Runtime.Object) -> Self
+pub fn CNBoundsPrediction::hash() -> UInt64
+pub fn CNBoundsPrediction::hash_combine(Self, Hasher) -> Unit
+pub fn CNBoundsPrediction::init(Self) -> Self
+pub fn CNBoundsPrediction::initialize() -> Unit
+pub fn CNBoundsPrediction::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CNBoundsPrediction::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CNBoundsPrediction::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CNBoundsPrediction::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CNBoundsPrediction::load() -> Unit
+pub fn CNBoundsPrediction::new() -> Self
+pub fn CNBoundsPrediction::normalized_bounds(Self) -> @CoreFoundation.CGRect
+pub fn CNBoundsPrediction::not_equal(Self, Self) -> Bool
+pub fn CNBoundsPrediction::output(Self, &Logger) -> Unit
+pub fn CNBoundsPrediction::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CNBoundsPrediction::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn CNBoundsPrediction::set_confidence(Self, Double) -> Unit
+pub fn[S : @Foundation.ToNSString] CNBoundsPrediction::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CNBoundsPrediction::set_normalized_bounds(Self, @CoreFoundation.CGRect) -> Unit
+pub fn CNBoundsPrediction::set_version(Int64) -> Unit
+pub fn CNBoundsPrediction::static_class() -> @Objc2Runtime.Class?
+pub fn CNBoundsPrediction::superclass() -> @Objc2Runtime.Class
+pub fn CNBoundsPrediction::tap(Self, (Self) -> Unit) -> Self
+pub fn CNBoundsPrediction::to_string(Self) -> String
+pub fn CNBoundsPrediction::use_stored_accessor() -> Bool
+pub fn CNBoundsPrediction::version() -> Int64
+pub impl Eq for CNBoundsPrediction
+pub impl Hash for CNBoundsPrediction
+pub impl Show for CNBoundsPrediction
+pub impl IsCNBoundsPrediction for CNBoundsPrediction
+pub impl @Foundation.IsNSObject for CNBoundsPrediction
+pub impl @Objc2Runtime.ObjCObject for CNBoundsPrediction
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CNCinematicCapability(Int64)
+pub fn CNCinematicCapability::compare(Self, Self) -> Int32
+pub fn CNCinematicCapability::equal(Self, Self) -> Bool
+pub fn CNCinematicCapability::from_raw(Int64) -> Self
+pub fn CNCinematicCapability::hash(Self) -> Int32
+pub fn CNCinematicCapability::hash_combine(Self, Hasher) -> Unit
+pub fn CNCinematicCapability::needs_preprocessing() -> Self
+pub fn CNCinematicCapability::none() -> Self
+pub fn CNCinematicCapability::not_equal(Self, Self) -> Bool
+pub fn CNCinematicCapability::op_ge(Self, Self) -> Bool
+pub fn CNCinematicCapability::op_gt(Self, Self) -> Bool
+pub fn CNCinematicCapability::op_le(Self, Self) -> Bool
+pub fn CNCinematicCapability::op_lt(Self, Self) -> Bool
+pub fn CNCinematicCapability::output(Self, &Logger) -> Unit
+pub fn CNCinematicCapability::renderable() -> Self
+pub fn CNCinematicCapability::to_raw(Self) -> Int64
+pub fn CNCinematicCapability::to_repr(Self) -> @debug.Repr
+pub fn CNCinematicCapability::to_string(Self) -> String
+pub impl Show for CNCinematicCapability
+pub impl @Objc2Runtime.CEnum for CNCinematicCapability
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CNCinematicErrorCode(Int64)
+pub fn CNCinematicErrorCode::cancelled() -> Self
+pub fn CNCinematicErrorCode::compare(Self, Self) -> Int32
+pub fn CNCinematicErrorCode::download_failed() -> Self
+pub fn CNCinematicErrorCode::equal(Self, Self) -> Bool
+pub fn CNCinematicErrorCode::from_raw(Int64) -> Self
+pub fn CNCinematicErrorCode::hash(Self) -> Int32
+pub fn CNCinematicErrorCode::hash_combine(Self, Hasher) -> Unit
+pub fn CNCinematicErrorCode::incompatible() -> Self
+pub fn CNCinematicErrorCode::incomplete() -> Self
+pub fn CNCinematicErrorCode::malformed() -> Self
+pub fn CNCinematicErrorCode::not_equal(Self, Self) -> Bool
+pub fn CNCinematicErrorCode::op_ge(Self, Self) -> Bool
+pub fn CNCinematicErrorCode::op_gt(Self, Self) -> Bool
+pub fn CNCinematicErrorCode::op_le(Self, Self) -> Bool
+pub fn CNCinematicErrorCode::op_lt(Self, Self) -> Bool
+pub fn CNCinematicErrorCode::output(Self, &Logger) -> Unit
+pub fn CNCinematicErrorCode::to_raw(Self) -> Int64
+pub fn CNCinematicErrorCode::to_repr(Self) -> @debug.Repr
+pub fn CNCinematicErrorCode::to_string(Self) -> String
+pub fn CNCinematicErrorCode::unknown() -> Self
+pub fn CNCinematicErrorCode::unreadable() -> Self
+pub fn CNCinematicErrorCode::unsupported() -> Self
+pub impl Show for CNCinematicErrorCode
+pub impl @Objc2Runtime.CEnum for CNCinematicErrorCode
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CNCinematicResourceVersion(Int64)
+pub fn CNCinematicResourceVersion::compare(Self, Self) -> Int32
+pub fn CNCinematicResourceVersion::equal(Self, Self) -> Bool
+pub fn CNCinematicResourceVersion::from_raw(Int64) -> Self
+pub fn CNCinematicResourceVersion::hash(Self) -> Int32
+pub fn CNCinematicResourceVersion::hash_combine(Self, Hasher) -> Unit
+pub fn CNCinematicResourceVersion::not_equal(Self, Self) -> Bool
+pub fn CNCinematicResourceVersion::op_ge(Self, Self) -> Bool
+pub fn CNCinematicResourceVersion::op_gt(Self, Self) -> Bool
+pub fn CNCinematicResourceVersion::op_le(Self, Self) -> Bool
+pub fn CNCinematicResourceVersion::op_lt(Self, Self) -> Bool
+pub fn CNCinematicResourceVersion::output(Self, &Logger) -> Unit
+pub fn CNCinematicResourceVersion::to_raw(Self) -> Int64
+pub fn CNCinematicResourceVersion::to_repr(Self) -> @debug.Repr
+pub fn CNCinematicResourceVersion::to_string(Self) -> String
+pub fn CNCinematicResourceVersion::version1() -> Self
+pub impl Show for CNCinematicResourceVersion
+pub impl @Objc2Runtime.CEnum for CNCinematicResourceVersion
+
+pub struct CNCompositionInfo(@Objc2Runtime.Object)
+pub fn CNCompositionInfo::access_instance_variables_directly() -> Bool
+pub fn CNCompositionInfo::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CNCompositionInfo::alloc() -> Self
+pub fn CNCompositionInfo::as_cnassetinfo(Self) -> CNAssetInfo
+pub fn CNCompositionInfo::as_cncompositioninfo(Self) -> Self
+pub fn CNCompositionInfo::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CNCompositionInfo::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CNCompositionInfo::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CNCompositionInfo::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CNCompositionInfo::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CNCompositionInfo::cast(S) -> Self?
+pub fn CNCompositionInfo::check_cinematic_capability_for_asset(@AVFoundation.AVAsset, (CNCinematicCapability) -> Unit) -> Unit
+pub async fn CNCompositionInfo::check_cinematic_capability_for_asset_async(@AVFoundation.AVAsset) -> Int64 raise @Objc2Runtime.CocoaError
+pub fn CNCompositionInfo::check_cinematic_capability_for_asset_raw(@AVFoundation.AVAsset, @Objc2Runtime.Block) -> Unit
+pub fn CNCompositionInfo::check_if_cinematic(@AVFoundation.AVAsset, (Bool) -> Unit) -> Unit
+pub async fn CNCompositionInfo::check_if_cinematic_async(@AVFoundation.AVAsset) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CNCompositionInfo::check_if_cinematic_raw(@AVFoundation.AVAsset, @Objc2Runtime.Block) -> Unit
+pub fn CNCompositionInfo::class() -> @Objc2Runtime.Class
+pub fn CNCompositionInfo::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CNCompositionInfo::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CNCompositionInfo::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CNCompositionInfo::debug_description() -> String?
+pub fn CNCompositionInfo::default_resource_download_timeout() -> Double
+pub fn CNCompositionInfo::description() -> String?
+pub fn CNCompositionInfo::download_resources_for_versions(@Foundation.NSSetOf[@Foundation.NSNumber], timeout~ : Double, completion_handler~ : (@Objc2Runtime.CocoaError?) -> Unit) -> @Foundation.NSProgress
+pub async fn CNCompositionInfo::download_resources_for_versions_async(@Foundation.NSSetOf[@Foundation.NSNumber], timeout~ : Double) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CNCompositionInfo::download_resources_for_versions_raw(@Foundation.NSSetOf[@Foundation.NSNumber], timeout~ : Double, completion_handler~ : @Objc2Runtime.Block) -> @Foundation.NSProgress
+pub fn CNCompositionInfo::equal(Self, Self) -> Bool
+pub fn CNCompositionInfo::from_object(@Objc2Runtime.Object) -> Self
+pub fn CNCompositionInfo::hash() -> UInt64
+pub fn CNCompositionInfo::hash_combine(Self, Hasher) -> Unit
+pub fn CNCompositionInfo::init(Self) -> Self
+pub fn CNCompositionInfo::initialize() -> Unit
+pub fn CNCompositionInfo::insert_time_range(Self, @CoreMedia.CMTimeRange, of_cinematic_asset_info~ : CNAssetInfo, at_time~ : @CoreMedia.CMTime) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CNCompositionInfo::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CNCompositionInfo::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CNCompositionInfo::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CNCompositionInfo::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CNCompositionInfo::load() -> Unit
+pub fn CNCompositionInfo::load_from_asset(@AVFoundation.AVAsset, (CNAssetInfo?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn CNCompositionInfo::load_from_asset_async(@AVFoundation.AVAsset) -> CNAssetInfo? raise @Objc2Runtime.CocoaError
+pub fn CNCompositionInfo::load_from_asset_raw(@AVFoundation.AVAsset, @Objc2Runtime.Block) -> Unit
+pub fn CNCompositionInfo::new() -> Self
+pub fn CNCompositionInfo::not_equal(Self, Self) -> Bool
+pub fn CNCompositionInfo::output(Self, &Logger) -> Unit
+pub fn CNCompositionInfo::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CNCompositionInfo::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn CNCompositionInfo::resource_status_for_versions(@Foundation.NSSetOf[@Foundation.NSNumber]) -> CNResourceStatus
+pub fn[S : @Foundation.ToNSString] CNCompositionInfo::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CNCompositionInfo::set_version(Int64) -> Unit
+pub fn CNCompositionInfo::static_class() -> @Objc2Runtime.Class?
+pub fn CNCompositionInfo::superclass() -> @Objc2Runtime.Class
+pub fn CNCompositionInfo::tap(Self, (Self) -> Unit) -> Self
+pub fn CNCompositionInfo::to_string(Self) -> String
+pub fn CNCompositionInfo::use_stored_accessor() -> Bool
+pub fn CNCompositionInfo::version() -> Int64
+pub impl Eq for CNCompositionInfo
+pub impl Hash for CNCompositionInfo
+pub impl Show for CNCompositionInfo
+pub impl IsCNAssetInfo for CNCompositionInfo
+pub impl IsCNCompositionInfo for CNCompositionInfo
+pub impl @Foundation.IsNSObject for CNCompositionInfo
+pub impl @Objc2Runtime.ObjCObject for CNCompositionInfo
+
+pub struct CNCustomDetectionTrack(@Objc2Runtime.Object)
+pub fn CNCustomDetectionTrack::access_instance_variables_directly() -> Bool
+pub fn CNCustomDetectionTrack::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CNCustomDetectionTrack::all_detections(Self) -> @Foundation.NSArrayOf[CNDetection]
+pub fn CNCustomDetectionTrack::alloc() -> Self
+pub fn CNCustomDetectionTrack::as_cncustomdetectiontrack(Self) -> Self
+pub fn CNCustomDetectionTrack::as_cndetectiontrack(Self) -> CNDetectionTrack
+pub fn CNCustomDetectionTrack::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CNCustomDetectionTrack::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CNCustomDetectionTrack::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CNCustomDetectionTrack::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CNCustomDetectionTrack::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CNCustomDetectionTrack::cast(S) -> Self?
+pub fn CNCustomDetectionTrack::class() -> @Objc2Runtime.Class
+pub fn CNCustomDetectionTrack::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CNCustomDetectionTrack::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CNCustomDetectionTrack::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CNCustomDetectionTrack::debug_description() -> String?
+pub fn CNCustomDetectionTrack::description() -> String?
+pub fn CNCustomDetectionTrack::equal(Self, Self) -> Bool
+pub fn CNCustomDetectionTrack::from_object(@Objc2Runtime.Object) -> Self
+pub fn CNCustomDetectionTrack::hash() -> UInt64
+pub fn CNCustomDetectionTrack::hash_combine(Self, Hasher) -> Unit
+pub fn CNCustomDetectionTrack::init(Self) -> Self
+pub fn CNCustomDetectionTrack::init_with_detections(Self, @Foundation.NSArrayOf[CNDetection], smooth~ : Bool) -> Self
+pub fn CNCustomDetectionTrack::initialize() -> Unit
+pub fn CNCustomDetectionTrack::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CNCustomDetectionTrack::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CNCustomDetectionTrack::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CNCustomDetectionTrack::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CNCustomDetectionTrack::load() -> Unit
+pub fn CNCustomDetectionTrack::new() -> Self
+pub fn CNCustomDetectionTrack::new_with_detections(@Foundation.NSArrayOf[CNDetection], smooth~ : Bool) -> Self
+pub fn CNCustomDetectionTrack::not_equal(Self, Self) -> Bool
+pub fn CNCustomDetectionTrack::output(Self, &Logger) -> Unit
+pub fn CNCustomDetectionTrack::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CNCustomDetectionTrack::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CNCustomDetectionTrack::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CNCustomDetectionTrack::set_version(Int64) -> Unit
+pub fn CNCustomDetectionTrack::static_class() -> @Objc2Runtime.Class?
+pub fn CNCustomDetectionTrack::superclass() -> @Objc2Runtime.Class
+pub fn CNCustomDetectionTrack::tap(Self, (Self) -> Unit) -> Self
+pub fn CNCustomDetectionTrack::to_string(Self) -> String
+pub fn CNCustomDetectionTrack::use_stored_accessor() -> Bool
+pub fn CNCustomDetectionTrack::version() -> Int64
+pub impl Eq for CNCustomDetectionTrack
+pub impl Hash for CNCustomDetectionTrack
+pub impl Show for CNCustomDetectionTrack
+pub impl IsCNCustomDetectionTrack for CNCustomDetectionTrack
+pub impl IsCNDetectionTrack for CNCustomDetectionTrack
+pub impl @Foundation.IsNSObject for CNCustomDetectionTrack
+pub impl @Objc2Runtime.ObjCObject for CNCustomDetectionTrack
+
+pub struct CNDecision(@Objc2Runtime.Object)
+pub fn CNDecision::access_instance_variables_directly() -> Bool
+pub fn CNDecision::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CNDecision::alloc() -> Self
+pub fn CNDecision::as_cndecision(Self) -> Self
+pub fn CNDecision::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CNDecision::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CNDecision::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CNDecision::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CNDecision::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CNDecision::cast(S) -> Self?
+pub fn CNDecision::class() -> @Objc2Runtime.Class
+pub fn CNDecision::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CNDecision::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CNDecision::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CNDecision::debug_description() -> String?
+pub fn CNDecision::description() -> String?
+pub fn CNDecision::detection_group_id(Self) -> Int64
+pub fn CNDecision::detection_id(Self) -> Int64
+pub fn CNDecision::equal(Self, Self) -> Bool
+pub fn CNDecision::from_object(@Objc2Runtime.Object) -> Self
+pub fn CNDecision::hash() -> UInt64
+pub fn CNDecision::hash_combine(Self, Hasher) -> Unit
+pub fn CNDecision::init_with_time_detection_group_id(Self, @CoreMedia.CMTime, Int64, strong~ : Bool) -> Self
+pub fn CNDecision::init_with_time_detection_id(Self, @CoreMedia.CMTime, Int64, strong~ : Bool) -> Self
+pub fn CNDecision::initialize() -> Unit
+pub fn CNDecision::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CNDecision::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CNDecision::is_group_decision(Self) -> Bool
+pub fn CNDecision::is_strong_decision(Self) -> Bool
+pub fn CNDecision::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn CNDecision::is_user_decision(Self) -> Bool
+pub fn[S : @Foundation.ToNSString] CNDecision::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CNDecision::load() -> Unit
+pub fn CNDecision::new_with_time_detection_group_id(@CoreMedia.CMTime, Int64, strong~ : Bool) -> Self
+pub fn CNDecision::new_with_time_detection_id(@CoreMedia.CMTime, Int64, strong~ : Bool) -> Self
+pub fn CNDecision::not_equal(Self, Self) -> Bool
+pub fn CNDecision::output(Self, &Logger) -> Unit
+pub fn CNDecision::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CNDecision::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CNDecision::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CNDecision::set_version(Int64) -> Unit
+pub fn CNDecision::static_class() -> @Objc2Runtime.Class?
+pub fn CNDecision::superclass() -> @Objc2Runtime.Class
+pub fn CNDecision::tap(Self, (Self) -> Unit) -> Self
+pub fn CNDecision::time(Self) -> @CoreMedia.CMTime
+pub fn CNDecision::to_string(Self) -> String
+pub fn CNDecision::use_stored_accessor() -> Bool
+pub fn CNDecision::version() -> Int64
+pub impl Eq for CNDecision
+pub impl Hash for CNDecision
+pub impl Show for CNDecision
+pub impl IsCNDecision for CNDecision
+pub impl @Foundation.IsNSObject for CNDecision
+pub impl @Objc2Runtime.ObjCObject for CNDecision
+
+pub struct CNDetection(@Objc2Runtime.Object)
+pub fn CNDetection::access_instance_variables_directly() -> Bool
+pub fn CNDetection::accessibility_label_for_detection_type(CNDetectionType) -> String
+pub fn CNDetection::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CNDetection::alloc() -> Self
+pub fn CNDetection::as_cndetection(Self) -> Self
+pub fn CNDetection::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CNDetection::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CNDetection::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CNDetection::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CNDetection::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CNDetection::cast(S) -> Self?
+pub fn CNDetection::class() -> @Objc2Runtime.Class
+pub fn CNDetection::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CNDetection::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CNDetection::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CNDetection::debug_description() -> String?
+pub fn CNDetection::description() -> String?
+pub fn CNDetection::detection_group_id(Self) -> Int64
+pub fn CNDetection::detection_id(Self) -> Int64
+pub fn CNDetection::detection_type(Self) -> CNDetectionType
+pub fn CNDetection::disparity_in_normalized_rect(@CoreFoundation.CGRect, source_disparity~ : @CoreVideo.CVPixelBuffer, detection_type~ : CNDetectionType, prior_disparity~ : Double) -> Double
+pub fn CNDetection::equal(Self, Self) -> Bool
+pub fn CNDetection::focus_disparity(Self) -> Double
+pub fn CNDetection::from_object(@Objc2Runtime.Object) -> Self
+pub fn CNDetection::hash() -> UInt64
+pub fn CNDetection::hash_combine(Self, Hasher) -> Unit
+pub fn CNDetection::init_with_time(Self, @CoreMedia.CMTime, detection_type~ : CNDetectionType, normalized_rect~ : @CoreFoundation.CGRect, focus_disparity~ : Double) -> Self
+pub fn CNDetection::initialize() -> Unit
+pub fn CNDetection::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CNDetection::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CNDetection::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn CNDetection::is_valid_detection_group_id(Int64) -> Bool
+pub fn CNDetection::is_valid_detection_id(Int64) -> Bool
+pub fn[S : @Foundation.ToNSString] CNDetection::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CNDetection::load() -> Unit
+pub fn CNDetection::new_with_time(@CoreMedia.CMTime, detection_type~ : CNDetectionType, normalized_rect~ : @CoreFoundation.CGRect, focus_disparity~ : Double) -> Self
+pub fn CNDetection::normalized_rect(Self) -> @CoreFoundation.CGRect
+pub fn CNDetection::not_equal(Self, Self) -> Bool
+pub fn CNDetection::output(Self, &Logger) -> Unit
+pub fn CNDetection::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CNDetection::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CNDetection::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CNDetection::set_version(Int64) -> Unit
+pub fn CNDetection::static_class() -> @Objc2Runtime.Class?
+pub fn CNDetection::superclass() -> @Objc2Runtime.Class
+pub fn CNDetection::tap(Self, (Self) -> Unit) -> Self
+pub fn CNDetection::time(Self) -> @CoreMedia.CMTime
+pub fn CNDetection::to_string(Self) -> String
+pub fn CNDetection::use_stored_accessor() -> Bool
+pub fn CNDetection::version() -> Int64
+pub impl Eq for CNDetection
+pub impl Hash for CNDetection
+pub impl Show for CNDetection
+pub impl IsCNDetection for CNDetection
+pub impl @Foundation.IsNSObject for CNDetection
+pub impl @Objc2Runtime.ObjCObject for CNDetection
+
+pub struct CNDetectionTrack(@Objc2Runtime.Object)
+pub fn CNDetectionTrack::access_instance_variables_directly() -> Bool
+pub fn CNDetectionTrack::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CNDetectionTrack::alloc() -> Self
+pub fn CNDetectionTrack::as_cndetectiontrack(Self) -> Self
+pub fn CNDetectionTrack::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CNDetectionTrack::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CNDetectionTrack::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CNDetectionTrack::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CNDetectionTrack::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CNDetectionTrack::cast(S) -> Self?
+pub fn CNDetectionTrack::class() -> @Objc2Runtime.Class
+pub fn CNDetectionTrack::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CNDetectionTrack::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CNDetectionTrack::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CNDetectionTrack::debug_description() -> String?
+pub fn CNDetectionTrack::description() -> String?
+pub fn CNDetectionTrack::detection_at_or_before_time(Self, @CoreMedia.CMTime) -> CNDetection?
+pub fn CNDetectionTrack::detection_group_id(Self) -> Int64
+pub fn CNDetectionTrack::detection_id(Self) -> Int64
+pub fn CNDetectionTrack::detection_nearest_time(Self, @CoreMedia.CMTime) -> CNDetection?
+pub fn CNDetectionTrack::detection_type(Self) -> CNDetectionType
+pub fn CNDetectionTrack::detections_in_time_range(Self, @CoreMedia.CMTimeRange) -> @Foundation.NSArrayOf[CNDetection]
+pub fn CNDetectionTrack::equal(Self, Self) -> Bool
+pub fn CNDetectionTrack::from_object(@Objc2Runtime.Object) -> Self
+pub fn CNDetectionTrack::hash() -> UInt64
+pub fn CNDetectionTrack::hash_combine(Self, Hasher) -> Unit
+pub fn CNDetectionTrack::initialize() -> Unit
+pub fn CNDetectionTrack::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CNDetectionTrack::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CNDetectionTrack::is_discrete(Self) -> Bool
+pub fn CNDetectionTrack::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn CNDetectionTrack::is_user_created(Self) -> Bool
+pub fn[S : @Foundation.ToNSString] CNDetectionTrack::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CNDetectionTrack::load() -> Unit
+pub fn CNDetectionTrack::not_equal(Self, Self) -> Bool
+pub fn CNDetectionTrack::output(Self, &Logger) -> Unit
+pub fn CNDetectionTrack::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CNDetectionTrack::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CNDetectionTrack::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CNDetectionTrack::set_version(Int64) -> Unit
+pub fn CNDetectionTrack::static_class() -> @Objc2Runtime.Class?
+pub fn CNDetectionTrack::superclass() -> @Objc2Runtime.Class
+pub fn CNDetectionTrack::tap(Self, (Self) -> Unit) -> Self
+pub fn CNDetectionTrack::to_string(Self) -> String
+pub fn CNDetectionTrack::use_stored_accessor() -> Bool
+pub fn CNDetectionTrack::version() -> Int64
+pub impl Eq for CNDetectionTrack
+pub impl Hash for CNDetectionTrack
+pub impl Show for CNDetectionTrack
+pub impl IsCNDetectionTrack for CNDetectionTrack
+pub impl @Foundation.IsNSObject for CNDetectionTrack
+pub impl @Objc2Runtime.ObjCObject for CNDetectionTrack
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CNDetectionType(Int64)
+pub fn CNDetectionType::auto_focus() -> Self
+pub fn CNDetectionType::cat_body() -> Self
+pub fn CNDetectionType::cat_head() -> Self
+pub fn CNDetectionType::compare(Self, Self) -> Int32
+pub fn CNDetectionType::custom() -> Self
+pub fn CNDetectionType::dog_body() -> Self
+pub fn CNDetectionType::dog_head() -> Self
+pub fn CNDetectionType::equal(Self, Self) -> Bool
+pub fn CNDetectionType::fixed_focus() -> Self
+pub fn CNDetectionType::from_raw(Int64) -> Self
+pub fn CNDetectionType::hash(Self) -> Int32
+pub fn CNDetectionType::hash_combine(Self, Hasher) -> Unit
+pub fn CNDetectionType::human_face() -> Self
+pub fn CNDetectionType::human_head() -> Self
+pub fn CNDetectionType::human_torso() -> Self
+pub fn CNDetectionType::not_equal(Self, Self) -> Bool
+pub fn CNDetectionType::op_ge(Self, Self) -> Bool
+pub fn CNDetectionType::op_gt(Self, Self) -> Bool
+pub fn CNDetectionType::op_le(Self, Self) -> Bool
+pub fn CNDetectionType::op_lt(Self, Self) -> Bool
+pub fn CNDetectionType::output(Self, &Logger) -> Unit
+pub fn CNDetectionType::sports_ball() -> Self
+pub fn CNDetectionType::to_raw(Self) -> Int64
+pub fn CNDetectionType::to_repr(Self) -> @debug.Repr
+pub fn CNDetectionType::to_string(Self) -> String
+pub fn CNDetectionType::unknown() -> Self
+pub impl Show for CNDetectionType
+pub impl @Objc2Runtime.CEnum for CNDetectionType
+
+pub struct CNFixedDetectionTrack(@Objc2Runtime.Object)
+pub fn CNFixedDetectionTrack::access_instance_variables_directly() -> Bool
+pub fn CNFixedDetectionTrack::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CNFixedDetectionTrack::alloc() -> Self
+pub fn CNFixedDetectionTrack::as_cndetectiontrack(Self) -> CNDetectionTrack
+pub fn CNFixedDetectionTrack::as_cnfixeddetectiontrack(Self) -> Self
+pub fn CNFixedDetectionTrack::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CNFixedDetectionTrack::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CNFixedDetectionTrack::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CNFixedDetectionTrack::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CNFixedDetectionTrack::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CNFixedDetectionTrack::cast(S) -> Self?
+pub fn CNFixedDetectionTrack::class() -> @Objc2Runtime.Class
+pub fn CNFixedDetectionTrack::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CNFixedDetectionTrack::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CNFixedDetectionTrack::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CNFixedDetectionTrack::debug_description() -> String?
+pub fn CNFixedDetectionTrack::description() -> String?
+pub fn CNFixedDetectionTrack::equal(Self, Self) -> Bool
+pub fn CNFixedDetectionTrack::focus_disparity(Self) -> Double
+pub fn CNFixedDetectionTrack::from_object(@Objc2Runtime.Object) -> Self
+pub fn CNFixedDetectionTrack::hash() -> UInt64
+pub fn CNFixedDetectionTrack::hash_combine(Self, Hasher) -> Unit
+pub fn CNFixedDetectionTrack::init(Self) -> Self
+pub fn CNFixedDetectionTrack::init_with_focus_disparity(Self, Double) -> Self
+pub fn CNFixedDetectionTrack::init_with_original_detection(Self, CNDetection) -> Self
+pub fn CNFixedDetectionTrack::initialize() -> Unit
+pub fn CNFixedDetectionTrack::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CNFixedDetectionTrack::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CNFixedDetectionTrack::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CNFixedDetectionTrack::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CNFixedDetectionTrack::load() -> Unit
+pub fn CNFixedDetectionTrack::new() -> Self
+pub fn CNFixedDetectionTrack::new_with_focus_disparity(Double) -> Self
+pub fn CNFixedDetectionTrack::new_with_original_detection(CNDetection) -> Self
+pub fn CNFixedDetectionTrack::not_equal(Self, Self) -> Bool
+pub fn CNFixedDetectionTrack::original_detection(Self) -> CNDetection?
+pub fn CNFixedDetectionTrack::output(Self, &Logger) -> Unit
+pub fn CNFixedDetectionTrack::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CNFixedDetectionTrack::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CNFixedDetectionTrack::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CNFixedDetectionTrack::set_version(Int64) -> Unit
+pub fn CNFixedDetectionTrack::static_class() -> @Objc2Runtime.Class?
+pub fn CNFixedDetectionTrack::superclass() -> @Objc2Runtime.Class
+pub fn CNFixedDetectionTrack::tap(Self, (Self) -> Unit) -> Self
+pub fn CNFixedDetectionTrack::to_string(Self) -> String
+pub fn CNFixedDetectionTrack::use_stored_accessor() -> Bool
+pub fn CNFixedDetectionTrack::version() -> Int64
+pub impl Eq for CNFixedDetectionTrack
+pub impl Hash for CNFixedDetectionTrack
+pub impl Show for CNFixedDetectionTrack
+pub impl IsCNDetectionTrack for CNFixedDetectionTrack
+pub impl IsCNFixedDetectionTrack for CNFixedDetectionTrack
+pub impl @Foundation.IsNSObject for CNFixedDetectionTrack
+pub impl @Objc2Runtime.ObjCObject for CNFixedDetectionTrack
+
+pub struct CNImageRenderingSession(@Objc2Runtime.Object)
+pub fn CNImageRenderingSession::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn CNImageRenderingSession::access_instance_variables_directly_available() -> Bool
+pub fn CNImageRenderingSession::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CNImageRenderingSession::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn CNImageRenderingSession::alloc_available() -> Bool
+pub fn CNImageRenderingSession::as_cnimagerenderingsession(Self) -> Self
+pub fn CNImageRenderingSession::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CNImageRenderingSession::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CNImageRenderingSession::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CNImageRenderingSession::automatically_notifies_observers_for_key_available() -> Bool
+pub fn CNImageRenderingSession::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CNImageRenderingSession::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn CNImageRenderingSession::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CNImageRenderingSession::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] CNImageRenderingSession::cast(S) -> Self?
+pub fn CNImageRenderingSession::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn CNImageRenderingSession::class_available() -> Bool
+pub fn CNImageRenderingSession::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn CNImageRenderingSession::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn CNImageRenderingSession::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn CNImageRenderingSession::class_for_keyed_unarchiver_available() -> Bool
+pub fn CNImageRenderingSession::configuration(Self) -> CNImageRenderingSessionConfiguration raise @Objc2Runtime.CocoaError
+pub fn CNImageRenderingSession::configuration_available() -> Bool
+pub fn CNImageRenderingSession::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CNImageRenderingSession::conforms_to_protocol_available() -> Bool
+pub fn CNImageRenderingSession::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn CNImageRenderingSession::debug_description_available() -> Bool
+pub fn CNImageRenderingSession::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn CNImageRenderingSession::description_available() -> Bool
+pub fn CNImageRenderingSession::encode_render_to_command_buffer(Self, @Metal.MTLCommandBuffer, source_rgba~ : @Metal.MTLTexture, source_disparity~ : @Metal.MTLTexture, destination_rgba~ : @Metal.MTLTexture, f_number~ : Double, focus_disparity~ : Double) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CNImageRenderingSession::encode_render_to_command_buffer_available() -> Bool
+pub fn CNImageRenderingSession::encode_tile_render_to_command_buffer(Self, @Metal.MTLCommandBuffer, source_tile_rgba~ : @Metal.MTLTexture, source_disparity~ : @Metal.MTLTexture, destination_tile_rgba~ : @Metal.MTLTexture, f_number~ : Double, focus_disparity~ : Double, source_rgba_size~ : @CoreFoundation.CGSize, tile_offset~ : @CoreFoundation.CGPoint, tile_extend_offset~ : @CoreFoundation.CGPoint) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CNImageRenderingSession::encode_tile_render_to_command_buffer_available() -> Bool
+pub fn CNImageRenderingSession::equal(Self, Self) -> Bool
+pub fn CNImageRenderingSession::from_object(@Objc2Runtime.Object) -> Self
+pub fn CNImageRenderingSession::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn CNImageRenderingSession::hash_available() -> Bool
+pub fn CNImageRenderingSession::hash_combine(Self, Hasher) -> Unit
+pub fn CNImageRenderingSession::init_with_configuration(Self, CNImageRenderingSessionConfiguration) -> Self raise @Objc2Runtime.CocoaError
+pub fn CNImageRenderingSession::init_with_configuration_available() -> Bool
+pub fn CNImageRenderingSession::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn CNImageRenderingSession::initialize_available() -> Bool
+pub fn CNImageRenderingSession::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn CNImageRenderingSession::instance_method_signature_for_selector_available() -> Bool
+pub fn CNImageRenderingSession::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CNImageRenderingSession::instances_respond_to_selector_available() -> Bool
+pub fn CNImageRenderingSession::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CNImageRenderingSession::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] CNImageRenderingSession::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn CNImageRenderingSession::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn CNImageRenderingSession::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn CNImageRenderingSession::load_available() -> Bool
+pub fn CNImageRenderingSession::minimum_tile_extend_rect_for_tile_rect(@CoreFoundation.CGRect, source_rgba_size~ : @CoreFoundation.CGSize) -> @CoreFoundation.CGRect raise @Objc2Runtime.CocoaError
+pub fn CNImageRenderingSession::minimum_tile_extend_rect_for_tile_rect_available() -> Bool
+pub fn CNImageRenderingSession::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn CNImageRenderingSession::new_available() -> Bool
+pub fn CNImageRenderingSession::not_equal(Self, Self) -> Bool
+pub fn CNImageRenderingSession::output(Self, &Logger) -> Unit
+pub fn CNImageRenderingSession::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CNImageRenderingSession::resolve_class_method_available() -> Bool
+pub fn CNImageRenderingSession::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CNImageRenderingSession::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] CNImageRenderingSession::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CNImageRenderingSession::set_keys_available() -> Bool
+pub fn CNImageRenderingSession::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CNImageRenderingSession::set_version_available() -> Bool
+pub fn CNImageRenderingSession::static_class() -> @Objc2Runtime.Class?
+pub fn CNImageRenderingSession::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn CNImageRenderingSession::superclass_available() -> Bool
+pub fn CNImageRenderingSession::tap(Self, (Self) -> Unit) -> Self
+pub fn CNImageRenderingSession::to_string(Self) -> String
+pub fn CNImageRenderingSession::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn CNImageRenderingSession::use_stored_accessor_available() -> Bool
+pub fn CNImageRenderingSession::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn CNImageRenderingSession::version_available() -> Bool
+pub impl Eq for CNImageRenderingSession
+pub impl Hash for CNImageRenderingSession
+pub impl Show for CNImageRenderingSession
+pub impl IsCNImageRenderingSession for CNImageRenderingSession
+pub impl @Foundation.IsNSObject for CNImageRenderingSession
+pub impl @Objc2Runtime.ObjCObject for CNImageRenderingSession
+
+pub struct CNImageRenderingSessionConfiguration(@Objc2Runtime.Object)
+pub fn CNImageRenderingSessionConfiguration::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn CNImageRenderingSessionConfiguration::access_instance_variables_directly_available() -> Bool
+pub fn CNImageRenderingSessionConfiguration::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CNImageRenderingSessionConfiguration::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn CNImageRenderingSessionConfiguration::alloc_available() -> Bool
+pub fn CNImageRenderingSessionConfiguration::as_cnimagerenderingsessionconfiguration(Self) -> Self
+pub fn CNImageRenderingSessionConfiguration::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CNImageRenderingSessionConfiguration::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CNImageRenderingSessionConfiguration::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CNImageRenderingSessionConfiguration::automatically_notifies_observers_for_key_available() -> Bool
+pub fn CNImageRenderingSessionConfiguration::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CNImageRenderingSessionConfiguration::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn CNImageRenderingSessionConfiguration::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CNImageRenderingSessionConfiguration::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] CNImageRenderingSessionConfiguration::cast(S) -> Self?
+pub fn CNImageRenderingSessionConfiguration::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn CNImageRenderingSessionConfiguration::class_available() -> Bool
+pub fn CNImageRenderingSessionConfiguration::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn CNImageRenderingSessionConfiguration::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn CNImageRenderingSessionConfiguration::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn CNImageRenderingSessionConfiguration::class_for_keyed_unarchiver_available() -> Bool
+pub fn CNImageRenderingSessionConfiguration::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CNImageRenderingSessionConfiguration::conforms_to_protocol_available() -> Bool
+pub fn CNImageRenderingSessionConfiguration::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn CNImageRenderingSessionConfiguration::debug_description_available() -> Bool
+pub fn CNImageRenderingSessionConfiguration::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn CNImageRenderingSessionConfiguration::description_available() -> Bool
+pub fn CNImageRenderingSessionConfiguration::equal(Self, Self) -> Bool
+pub fn CNImageRenderingSessionConfiguration::from_object(@Objc2Runtime.Object) -> Self
+pub fn CNImageRenderingSessionConfiguration::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn CNImageRenderingSessionConfiguration::hash_available() -> Bool
+pub fn CNImageRenderingSessionConfiguration::hash_combine(Self, Hasher) -> Unit
+pub fn CNImageRenderingSessionConfiguration::init_with_quality(Self, CNRenderingQuality) -> Self raise @Objc2Runtime.CocoaError
+pub fn CNImageRenderingSessionConfiguration::init_with_quality_available() -> Bool
+pub fn CNImageRenderingSessionConfiguration::init_with_quality_rendering_version(Self, CNRenderingQuality, Int64) -> Self? raise @Objc2Runtime.CocoaError
+pub fn CNImageRenderingSessionConfiguration::init_with_quality_rendering_version_available() -> Bool
+pub fn CNImageRenderingSessionConfiguration::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn CNImageRenderingSessionConfiguration::initialize_available() -> Bool
+pub fn CNImageRenderingSessionConfiguration::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn CNImageRenderingSessionConfiguration::instance_method_signature_for_selector_available() -> Bool
+pub fn CNImageRenderingSessionConfiguration::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CNImageRenderingSessionConfiguration::instances_respond_to_selector_available() -> Bool
+pub fn CNImageRenderingSessionConfiguration::is_rendering_version_supported(Int64) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CNImageRenderingSessionConfiguration::is_rendering_version_supported_available() -> Bool
+pub fn CNImageRenderingSessionConfiguration::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CNImageRenderingSessionConfiguration::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] CNImageRenderingSessionConfiguration::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn CNImageRenderingSessionConfiguration::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn CNImageRenderingSessionConfiguration::latest_rendering_version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn CNImageRenderingSessionConfiguration::latest_rendering_version_available() -> Bool
+pub fn CNImageRenderingSessionConfiguration::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn CNImageRenderingSessionConfiguration::load_available() -> Bool
+pub fn CNImageRenderingSessionConfiguration::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn CNImageRenderingSessionConfiguration::new_available() -> Bool
+pub fn CNImageRenderingSessionConfiguration::not_equal(Self, Self) -> Bool
+pub fn CNImageRenderingSessionConfiguration::output(Self, &Logger) -> Unit
+pub fn CNImageRenderingSessionConfiguration::quality(Self) -> CNRenderingQuality raise @Objc2Runtime.CocoaError
+pub fn CNImageRenderingSessionConfiguration::quality_available() -> Bool
+pub fn CNImageRenderingSessionConfiguration::rendering_version(Self) -> Int64 raise @Objc2Runtime.CocoaError
+pub fn CNImageRenderingSessionConfiguration::rendering_version_available() -> Bool
+pub fn CNImageRenderingSessionConfiguration::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CNImageRenderingSessionConfiguration::resolve_class_method_available() -> Bool
+pub fn CNImageRenderingSessionConfiguration::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CNImageRenderingSessionConfiguration::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] CNImageRenderingSessionConfiguration::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CNImageRenderingSessionConfiguration::set_keys_available() -> Bool
+pub fn CNImageRenderingSessionConfiguration::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CNImageRenderingSessionConfiguration::set_version_available() -> Bool
+pub fn CNImageRenderingSessionConfiguration::static_class() -> @Objc2Runtime.Class?
+pub fn CNImageRenderingSessionConfiguration::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn CNImageRenderingSessionConfiguration::superclass_available() -> Bool
+pub fn CNImageRenderingSessionConfiguration::tap(Self, (Self) -> Unit) -> Self
+pub fn CNImageRenderingSessionConfiguration::to_string(Self) -> String
+pub fn CNImageRenderingSessionConfiguration::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn CNImageRenderingSessionConfiguration::use_stored_accessor_available() -> Bool
+pub fn CNImageRenderingSessionConfiguration::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn CNImageRenderingSessionConfiguration::version_available() -> Bool
+pub impl Eq for CNImageRenderingSessionConfiguration
+pub impl Hash for CNImageRenderingSessionConfiguration
+pub impl Show for CNImageRenderingSessionConfiguration
+pub impl IsCNImageRenderingSessionConfiguration for CNImageRenderingSessionConfiguration
+pub impl @Foundation.IsNSObject for CNImageRenderingSessionConfiguration
+pub impl @Objc2Runtime.ObjCObject for CNImageRenderingSessionConfiguration
+
+pub struct CNObjectTracker(@Objc2Runtime.Object)
+pub fn CNObjectTracker::access_instance_variables_directly() -> Bool
+pub fn CNObjectTracker::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CNObjectTracker::alloc() -> Self
+pub fn CNObjectTracker::as_cnobjecttracker(Self) -> Self
+pub fn CNObjectTracker::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CNObjectTracker::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CNObjectTracker::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CNObjectTracker::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CNObjectTracker::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CNObjectTracker::cast(S) -> Self?
+pub fn CNObjectTracker::class() -> @Objc2Runtime.Class
+pub fn CNObjectTracker::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CNObjectTracker::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CNObjectTracker::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CNObjectTracker::continue_tracking_at(Self, @CoreMedia.CMTime, source_image~ : @CoreVideo.CVPixelBuffer, source_disparity~ : @CoreVideo.CVPixelBuffer) -> CNBoundsPrediction?
+pub fn CNObjectTracker::debug_description() -> String?
+pub fn CNObjectTracker::description() -> String?
+pub fn CNObjectTracker::equal(Self, Self) -> Bool
+pub fn CNObjectTracker::find_object_at_point(Self, @CoreFoundation.CGPoint, source_image~ : @CoreVideo.CVPixelBuffer) -> CNBoundsPrediction?
+pub fn CNObjectTracker::finish_detection_track(Self) -> CNDetectionTrack
+pub fn CNObjectTracker::from_object(@Objc2Runtime.Object) -> Self
+pub fn CNObjectTracker::hash() -> UInt64
+pub fn CNObjectTracker::hash_combine(Self, Hasher) -> Unit
+pub fn CNObjectTracker::init_with_command_queue(Self, @Metal.MTLCommandQueue) -> Self
+pub fn CNObjectTracker::initialize() -> Unit
+pub fn CNObjectTracker::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CNObjectTracker::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CNObjectTracker::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn CNObjectTracker::is_supported() -> Bool
+pub fn[S : @Foundation.ToNSString] CNObjectTracker::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CNObjectTracker::load() -> Unit
+pub fn CNObjectTracker::new_with_command_queue(@Metal.MTLCommandQueue) -> Self
+pub fn CNObjectTracker::not_equal(Self, Self) -> Bool
+pub fn CNObjectTracker::output(Self, &Logger) -> Unit
+pub fn CNObjectTracker::reset_detection_track(Self) -> Unit
+pub fn CNObjectTracker::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CNObjectTracker::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CNObjectTracker::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CNObjectTracker::set_version(Int64) -> Unit
+pub fn CNObjectTracker::start_tracking_at(Self, @CoreMedia.CMTime, within~ : @CoreFoundation.CGRect, source_image~ : @CoreVideo.CVPixelBuffer, source_disparity~ : @CoreVideo.CVPixelBuffer) -> Bool
+pub fn CNObjectTracker::static_class() -> @Objc2Runtime.Class?
+pub fn CNObjectTracker::superclass() -> @Objc2Runtime.Class
+pub fn CNObjectTracker::tap(Self, (Self) -> Unit) -> Self
+pub fn CNObjectTracker::to_string(Self) -> String
+pub fn CNObjectTracker::use_stored_accessor() -> Bool
+pub fn CNObjectTracker::version() -> Int64
+pub impl Eq for CNObjectTracker
+pub impl Hash for CNObjectTracker
+pub impl Show for CNObjectTracker
+pub impl IsCNObjectTracker for CNObjectTracker
+pub impl @Foundation.IsNSObject for CNObjectTracker
+pub impl @Objc2Runtime.ObjCObject for CNObjectTracker
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CNRenderingQuality(Int64)
+pub fn CNRenderingQuality::compare(Self, Self) -> Int32
+pub fn CNRenderingQuality::equal(Self, Self) -> Bool
+pub fn CNRenderingQuality::export_() -> Self
+pub fn CNRenderingQuality::export_high() -> Self
+pub fn CNRenderingQuality::from_raw(Int64) -> Self
+pub fn CNRenderingQuality::hash(Self) -> Int32
+pub fn CNRenderingQuality::hash_combine(Self, Hasher) -> Unit
+pub fn CNRenderingQuality::not_equal(Self, Self) -> Bool
+pub fn CNRenderingQuality::op_ge(Self, Self) -> Bool
+pub fn CNRenderingQuality::op_gt(Self, Self) -> Bool
+pub fn CNRenderingQuality::op_le(Self, Self) -> Bool
+pub fn CNRenderingQuality::op_lt(Self, Self) -> Bool
+pub fn CNRenderingQuality::output(Self, &Logger) -> Unit
+pub fn CNRenderingQuality::preview() -> Self
+pub fn CNRenderingQuality::thumbnail() -> Self
+pub fn CNRenderingQuality::to_raw(Self) -> Int64
+pub fn CNRenderingQuality::to_repr(Self) -> @debug.Repr
+pub fn CNRenderingQuality::to_string(Self) -> String
+pub impl Show for CNRenderingQuality
+pub impl @Objc2Runtime.CEnum for CNRenderingQuality
+
+pub struct CNRenderingSession(@Objc2Runtime.Object)
+pub fn CNRenderingSession::access_instance_variables_directly() -> Bool
+pub fn CNRenderingSession::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CNRenderingSession::alloc() -> Self
+pub fn CNRenderingSession::as_cnrenderingsession(Self) -> Self
+pub fn CNRenderingSession::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CNRenderingSession::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CNRenderingSession::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CNRenderingSession::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CNRenderingSession::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CNRenderingSession::cast(S) -> Self?
+pub fn CNRenderingSession::class() -> @Objc2Runtime.Class
+pub fn CNRenderingSession::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CNRenderingSession::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CNRenderingSession::command_queue(Self) -> @Metal.MTLCommandQueue
+pub fn CNRenderingSession::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CNRenderingSession::debug_description() -> String?
+pub fn CNRenderingSession::description() -> String?
+pub fn CNRenderingSession::destination_pixel_format_types() -> @Foundation.NSArrayOf[@Foundation.NSNumber]
+pub fn CNRenderingSession::encode_render_to_command_buffer_frame_attributes_source_image_source_disparity_destination_image(Self, @Metal.MTLCommandBuffer, CNRenderingSessionFrameAttributes, @CoreVideo.CVPixelBuffer, @CoreVideo.CVPixelBuffer?, @CoreVideo.CVPixelBuffer) -> Bool
+pub fn CNRenderingSession::encode_render_to_command_buffer_frame_attributes_source_image_source_disparity_destination_luma_destination_chroma(Self, @Metal.MTLCommandBuffer, CNRenderingSessionFrameAttributes, @CoreVideo.CVPixelBuffer, @CoreVideo.CVPixelBuffer?, @Metal.MTLTexture, @Metal.MTLTexture) -> Bool
+pub fn CNRenderingSession::encode_render_to_command_buffer_frame_attributes_source_image_source_disparity_destination_rgba(Self, @Metal.MTLCommandBuffer, CNRenderingSessionFrameAttributes, @CoreVideo.CVPixelBuffer, @CoreVideo.CVPixelBuffer?, @Metal.MTLTexture) -> Bool
+pub fn CNRenderingSession::equal(Self, Self) -> Bool
+pub fn CNRenderingSession::from_object(@Objc2Runtime.Object) -> Self
+pub fn CNRenderingSession::hash() -> UInt64
+pub fn CNRenderingSession::hash_combine(Self, Hasher) -> Unit
+pub fn CNRenderingSession::init_with_command_queue(Self, @Metal.MTLCommandQueue, session_attributes~ : CNRenderingSessionAttributes, preferred_transform~ : @CoreFoundation.CGAffineTransform, quality~ : CNRenderingQuality) -> Self
+pub fn CNRenderingSession::initialize() -> Unit
+pub fn CNRenderingSession::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CNRenderingSession::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CNRenderingSession::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CNRenderingSession::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CNRenderingSession::load() -> Unit
+pub fn CNRenderingSession::new_with_command_queue(@Metal.MTLCommandQueue, session_attributes~ : CNRenderingSessionAttributes, preferred_transform~ : @CoreFoundation.CGAffineTransform, quality~ : CNRenderingQuality) -> Self
+pub fn CNRenderingSession::not_equal(Self, Self) -> Bool
+pub fn CNRenderingSession::output(Self, &Logger) -> Unit
+pub fn CNRenderingSession::preferred_transform(Self) -> @CoreFoundation.CGAffineTransform
+pub fn CNRenderingSession::quality(Self) -> CNRenderingQuality
+pub fn CNRenderingSession::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CNRenderingSession::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn CNRenderingSession::session_attributes(Self) -> CNRenderingSessionAttributes
+pub fn[S : @Foundation.ToNSString] CNRenderingSession::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CNRenderingSession::set_version(Int64) -> Unit
+pub fn CNRenderingSession::source_pixel_format_types() -> @Foundation.NSArrayOf[@Foundation.NSNumber]
+pub fn CNRenderingSession::static_class() -> @Objc2Runtime.Class?
+pub fn CNRenderingSession::superclass() -> @Objc2Runtime.Class
+pub fn CNRenderingSession::tap(Self, (Self) -> Unit) -> Self
+pub fn CNRenderingSession::to_string(Self) -> String
+pub fn CNRenderingSession::use_stored_accessor() -> Bool
+pub fn CNRenderingSession::version() -> Int64
+pub impl Eq for CNRenderingSession
+pub impl Hash for CNRenderingSession
+pub impl Show for CNRenderingSession
+pub impl IsCNRenderingSession for CNRenderingSession
+pub impl @Foundation.IsNSObject for CNRenderingSession
+pub impl @Objc2Runtime.ObjCObject for CNRenderingSession
+
+pub struct CNRenderingSessionAttributes(@Objc2Runtime.Object)
+pub fn CNRenderingSessionAttributes::access_instance_variables_directly() -> Bool
+pub fn CNRenderingSessionAttributes::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CNRenderingSessionAttributes::alloc() -> Self
+pub fn CNRenderingSessionAttributes::as_cnrenderingsessionattributes(Self) -> Self
+pub fn CNRenderingSessionAttributes::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CNRenderingSessionAttributes::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CNRenderingSessionAttributes::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CNRenderingSessionAttributes::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CNRenderingSessionAttributes::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CNRenderingSessionAttributes::cast(S) -> Self?
+pub fn CNRenderingSessionAttributes::class() -> @Objc2Runtime.Class
+pub fn CNRenderingSessionAttributes::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CNRenderingSessionAttributes::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CNRenderingSessionAttributes::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CNRenderingSessionAttributes::debug_description() -> String?
+pub fn CNRenderingSessionAttributes::description() -> String?
+pub fn CNRenderingSessionAttributes::equal(Self, Self) -> Bool
+pub fn CNRenderingSessionAttributes::from_object(@Objc2Runtime.Object) -> Self
+pub fn CNRenderingSessionAttributes::hash() -> UInt64
+pub fn CNRenderingSessionAttributes::hash_combine(Self, Hasher) -> Unit
+pub fn CNRenderingSessionAttributes::initialize() -> Unit
+pub fn CNRenderingSessionAttributes::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CNRenderingSessionAttributes::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CNRenderingSessionAttributes::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CNRenderingSessionAttributes::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CNRenderingSessionAttributes::load() -> Unit
+pub fn CNRenderingSessionAttributes::load_from_asset(@AVFoundation.AVAsset, (Self?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn CNRenderingSessionAttributes::load_from_asset_async(@AVFoundation.AVAsset) -> Self? raise @Objc2Runtime.CocoaError
+pub fn CNRenderingSessionAttributes::load_from_asset_raw(@AVFoundation.AVAsset, @Objc2Runtime.Block) -> Unit
+pub fn CNRenderingSessionAttributes::not_equal(Self, Self) -> Bool
+pub fn CNRenderingSessionAttributes::output(Self, &Logger) -> Unit
+pub fn CNRenderingSessionAttributes::rendering_version(Self) -> Int64
+pub fn CNRenderingSessionAttributes::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CNRenderingSessionAttributes::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CNRenderingSessionAttributes::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CNRenderingSessionAttributes::set_version(Int64) -> Unit
+pub fn CNRenderingSessionAttributes::static_class() -> @Objc2Runtime.Class?
+pub fn CNRenderingSessionAttributes::superclass() -> @Objc2Runtime.Class
+pub fn CNRenderingSessionAttributes::tap(Self, (Self) -> Unit) -> Self
+pub fn CNRenderingSessionAttributes::to_string(Self) -> String
+pub fn CNRenderingSessionAttributes::use_stored_accessor() -> Bool
+pub fn CNRenderingSessionAttributes::version() -> Int64
+pub impl Eq for CNRenderingSessionAttributes
+pub impl Hash for CNRenderingSessionAttributes
+pub impl Show for CNRenderingSessionAttributes
+pub impl IsCNRenderingSessionAttributes for CNRenderingSessionAttributes
+pub impl @Foundation.IsNSObject for CNRenderingSessionAttributes
+pub impl @Objc2Runtime.ObjCObject for CNRenderingSessionAttributes
+
+pub struct CNRenderingSessionFrameAttributes(@Objc2Runtime.Object)
+pub fn CNRenderingSessionFrameAttributes::access_instance_variables_directly() -> Bool
+pub fn CNRenderingSessionFrameAttributes::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CNRenderingSessionFrameAttributes::alloc() -> Self
+pub fn CNRenderingSessionFrameAttributes::as_cnrenderingsessionframeattributes(Self) -> Self
+pub fn CNRenderingSessionFrameAttributes::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CNRenderingSessionFrameAttributes::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CNRenderingSessionFrameAttributes::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CNRenderingSessionFrameAttributes::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CNRenderingSessionFrameAttributes::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CNRenderingSessionFrameAttributes::cast(S) -> Self?
+pub fn CNRenderingSessionFrameAttributes::class() -> @Objc2Runtime.Class
+pub fn CNRenderingSessionFrameAttributes::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CNRenderingSessionFrameAttributes::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CNRenderingSessionFrameAttributes::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CNRenderingSessionFrameAttributes::debug_description() -> String?
+pub fn CNRenderingSessionFrameAttributes::description() -> String?
+pub fn CNRenderingSessionFrameAttributes::equal(Self, Self) -> Bool
+pub fn CNRenderingSessionFrameAttributes::f_number(Self) -> Double
+pub fn CNRenderingSessionFrameAttributes::focus_disparity(Self) -> Double
+pub fn CNRenderingSessionFrameAttributes::from_object(@Objc2Runtime.Object) -> Self
+pub fn CNRenderingSessionFrameAttributes::hash() -> UInt64
+pub fn CNRenderingSessionFrameAttributes::hash_combine(Self, Hasher) -> Unit
+pub fn CNRenderingSessionFrameAttributes::init_with_sample_buffer(Self, @CoreMedia.CMSampleBuffer, session_attributes~ : CNRenderingSessionAttributes) -> Self?
+pub fn CNRenderingSessionFrameAttributes::init_with_timed_metadata_group(Self, @AVFoundation.AVTimedMetadataGroup, session_attributes~ : CNRenderingSessionAttributes) -> Self?
+pub fn CNRenderingSessionFrameAttributes::initialize() -> Unit
+pub fn CNRenderingSessionFrameAttributes::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CNRenderingSessionFrameAttributes::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CNRenderingSessionFrameAttributes::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CNRenderingSessionFrameAttributes::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CNRenderingSessionFrameAttributes::load() -> Unit
+pub fn CNRenderingSessionFrameAttributes::new_with_sample_buffer(@CoreMedia.CMSampleBuffer, session_attributes~ : CNRenderingSessionAttributes) -> Self?
+pub fn CNRenderingSessionFrameAttributes::new_with_timed_metadata_group(@AVFoundation.AVTimedMetadataGroup, session_attributes~ : CNRenderingSessionAttributes) -> Self?
+pub fn CNRenderingSessionFrameAttributes::not_equal(Self, Self) -> Bool
+pub fn CNRenderingSessionFrameAttributes::output(Self, &Logger) -> Unit
+pub fn CNRenderingSessionFrameAttributes::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CNRenderingSessionFrameAttributes::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn CNRenderingSessionFrameAttributes::set_f_number(Self, Double) -> Unit
+pub fn CNRenderingSessionFrameAttributes::set_focus_disparity(Self, Double) -> Unit
+pub fn[S : @Foundation.ToNSString] CNRenderingSessionFrameAttributes::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CNRenderingSessionFrameAttributes::set_version(Int64) -> Unit
+pub fn CNRenderingSessionFrameAttributes::static_class() -> @Objc2Runtime.Class?
+pub fn CNRenderingSessionFrameAttributes::superclass() -> @Objc2Runtime.Class
+pub fn CNRenderingSessionFrameAttributes::tap(Self, (Self) -> Unit) -> Self
+pub fn CNRenderingSessionFrameAttributes::to_string(Self) -> String
+pub fn CNRenderingSessionFrameAttributes::use_stored_accessor() -> Bool
+pub fn CNRenderingSessionFrameAttributes::version() -> Int64
+pub impl Eq for CNRenderingSessionFrameAttributes
+pub impl Hash for CNRenderingSessionFrameAttributes
+pub impl Show for CNRenderingSessionFrameAttributes
+pub impl IsCNRenderingSessionFrameAttributes for CNRenderingSessionFrameAttributes
+pub impl @Foundation.IsNSObject for CNRenderingSessionFrameAttributes
+pub impl @Objc2Runtime.ObjCObject for CNRenderingSessionFrameAttributes
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CNResourceStatus(Int64)
+pub fn CNResourceStatus::compare(Self, Self) -> Int32
+pub fn CNResourceStatus::equal(Self, Self) -> Bool
+pub fn CNResourceStatus::from_raw(Int64) -> Self
+pub fn CNResourceStatus::hash(Self) -> Int32
+pub fn CNResourceStatus::hash_combine(Self, Hasher) -> Unit
+pub fn CNResourceStatus::needs_downloading() -> Self
+pub fn CNResourceStatus::not_equal(Self, Self) -> Bool
+pub fn CNResourceStatus::op_ge(Self, Self) -> Bool
+pub fn CNResourceStatus::op_gt(Self, Self) -> Bool
+pub fn CNResourceStatus::op_le(Self, Self) -> Bool
+pub fn CNResourceStatus::op_lt(Self, Self) -> Bool
+pub fn CNResourceStatus::output(Self, &Logger) -> Unit
+pub fn CNResourceStatus::ready() -> Self
+pub fn CNResourceStatus::to_raw(Self) -> Int64
+pub fn CNResourceStatus::to_repr(Self) -> @debug.Repr
+pub fn CNResourceStatus::to_string(Self) -> String
+pub fn CNResourceStatus::unsupported_asset() -> Self
+pub fn CNResourceStatus::unsupported_device() -> Self
+pub impl Show for CNResourceStatus
+pub impl @Objc2Runtime.CEnum for CNResourceStatus
+
+pub struct CNScript(@Objc2Runtime.Object)
+pub fn CNScript::access_instance_variables_directly() -> Bool
+pub fn CNScript::add_detection_track(Self, CNDetectionTrack) -> Int64
+pub fn CNScript::add_user_decision(Self, CNDecision) -> Bool
+pub fn CNScript::added_detection_tracks(Self) -> @Foundation.NSArrayOf[CNDetectionTrack]
+pub fn CNScript::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CNScript::alloc() -> Self
+pub fn CNScript::as_cnscript(Self) -> Self
+pub fn CNScript::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CNScript::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CNScript::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CNScript::base_decisions_in_time_range(Self, @CoreMedia.CMTimeRange) -> @Foundation.NSArrayOf[CNDecision]
+pub fn CNScript::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CNScript::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CNScript::cast(S) -> Self?
+pub fn CNScript::changes(Self) -> CNScriptChanges
+pub fn CNScript::changes_trimmed_by_time_range(Self, @CoreMedia.CMTimeRange) -> CNScriptChanges
+pub fn CNScript::class() -> @Objc2Runtime.Class
+pub fn CNScript::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CNScript::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CNScript::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CNScript::debug_description() -> String?
+pub fn CNScript::decision_after_time(Self, @CoreMedia.CMTime) -> CNDecision?
+pub fn CNScript::decision_at_time(Self, @CoreMedia.CMTime, tolerance~ : @CoreMedia.CMTime) -> CNDecision?
+pub fn CNScript::decision_before_time(Self, @CoreMedia.CMTime) -> CNDecision?
+pub fn CNScript::decisions_in_time_range(Self, @CoreMedia.CMTimeRange) -> @Foundation.NSArrayOf[CNDecision]
+pub fn CNScript::description() -> String?
+pub fn CNScript::detection_track_for_decision(Self, CNDecision) -> CNDetectionTrack?
+pub fn CNScript::detection_track_for_id(Self, Int64) -> CNDetectionTrack?
+pub fn CNScript::equal(Self, Self) -> Bool
+pub fn CNScript::f_number(Self) -> Double
+pub fn CNScript::frame_at_time(Self, @CoreMedia.CMTime, tolerance~ : @CoreMedia.CMTime) -> CNScriptFrame?
+pub fn CNScript::frames_in_time_range(Self, @CoreMedia.CMTimeRange) -> @Foundation.NSArrayOf[CNScriptFrame]
+pub fn CNScript::from_object(@Objc2Runtime.Object) -> Self
+pub fn CNScript::hash() -> UInt64
+pub fn CNScript::hash_combine(Self, Hasher) -> Unit
+pub fn CNScript::initialize() -> Unit
+pub fn CNScript::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CNScript::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CNScript::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CNScript::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CNScript::load() -> Unit
+pub fn CNScript::load_from_asset(@AVFoundation.AVAsset, changes~ : CNScriptChanges?, progress~ : @Foundation.NSProgress?, completion_handler~ : (Self?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn CNScript::load_from_asset_async(@AVFoundation.AVAsset, changes? : CNScriptChanges, progress? : @Foundation.NSProgress) -> Self? raise @Objc2Runtime.CocoaError
+pub fn CNScript::load_from_asset_raw(@AVFoundation.AVAsset, changes~ : CNScriptChanges?, progress~ : @Foundation.NSProgress?, completion_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn CNScript::not_equal(Self, Self) -> Bool
+pub fn CNScript::output(Self, &Logger) -> Unit
+pub fn CNScript::primary_decision_at_time(Self, @CoreMedia.CMTime) -> CNDecision?
+pub fn CNScript::reload_with_changes(Self, CNScriptChanges?) -> Unit
+pub fn CNScript::remove_all_user_decisions(Self) -> Unit
+pub fn CNScript::remove_detection_track(Self, CNDetectionTrack) -> Bool
+pub fn CNScript::remove_user_decision(Self, CNDecision) -> Bool
+pub fn CNScript::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CNScript::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn CNScript::secondary_decision_at_time(Self, @CoreMedia.CMTime) -> CNDecision?
+pub fn CNScript::set_f_number(Self, Double) -> Unit
+pub fn[S : @Foundation.ToNSString] CNScript::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CNScript::set_version(Int64) -> Unit
+pub fn CNScript::static_class() -> @Objc2Runtime.Class?
+pub fn CNScript::superclass() -> @Objc2Runtime.Class
+pub fn CNScript::tap(Self, (Self) -> Unit) -> Self
+pub fn CNScript::time_range(Self) -> @CoreMedia.CMTimeRange
+pub fn CNScript::time_range_of_transition_after_decision(Self, CNDecision) -> @CoreMedia.CMTimeRange
+pub fn CNScript::time_range_of_transition_before_decision(Self, CNDecision) -> @CoreMedia.CMTimeRange
+pub fn CNScript::to_string(Self) -> String
+pub fn CNScript::use_stored_accessor() -> Bool
+pub fn CNScript::user_decisions_in_time_range(Self, @CoreMedia.CMTimeRange) -> @Foundation.NSArrayOf[CNDecision]
+pub fn CNScript::version() -> Int64
+pub impl Eq for CNScript
+pub impl Hash for CNScript
+pub impl Show for CNScript
+pub impl IsCNScript for CNScript
+pub impl @Foundation.IsNSObject for CNScript
+pub impl @Objc2Runtime.ObjCObject for CNScript
+
+pub struct CNScriptChanges(@Objc2Runtime.Object)
+pub fn CNScriptChanges::access_instance_variables_directly() -> Bool
+pub fn CNScriptChanges::added_detection_tracks(Self) -> @Foundation.NSArrayOf[CNDetectionTrack]
+pub fn CNScriptChanges::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CNScriptChanges::alloc() -> Self
+pub fn CNScriptChanges::as_cnscriptchanges(Self) -> Self
+pub fn CNScriptChanges::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CNScriptChanges::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CNScriptChanges::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CNScriptChanges::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CNScriptChanges::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CNScriptChanges::cast(S) -> Self?
+pub fn CNScriptChanges::class() -> @Objc2Runtime.Class
+pub fn CNScriptChanges::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CNScriptChanges::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CNScriptChanges::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CNScriptChanges::data_representation(Self) -> @Foundation.NSData
+pub fn CNScriptChanges::debug_description() -> String?
+pub fn CNScriptChanges::description() -> String?
+pub fn CNScriptChanges::equal(Self, Self) -> Bool
+pub fn CNScriptChanges::f_number(Self) -> Double
+pub fn CNScriptChanges::from_object(@Objc2Runtime.Object) -> Self
+pub fn CNScriptChanges::hash() -> UInt64
+pub fn CNScriptChanges::hash_combine(Self, Hasher) -> Unit
+pub fn CNScriptChanges::init_with_data_representation(Self, @Foundation.NSData) -> Self?
+pub fn CNScriptChanges::initialize() -> Unit
+pub fn CNScriptChanges::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CNScriptChanges::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CNScriptChanges::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CNScriptChanges::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CNScriptChanges::load() -> Unit
+pub fn CNScriptChanges::new_with_data_representation(@Foundation.NSData) -> Self?
+pub fn CNScriptChanges::not_equal(Self, Self) -> Bool
+pub fn CNScriptChanges::output(Self, &Logger) -> Unit
+pub fn CNScriptChanges::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CNScriptChanges::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CNScriptChanges::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CNScriptChanges::set_version(Int64) -> Unit
+pub fn CNScriptChanges::static_class() -> @Objc2Runtime.Class?
+pub fn CNScriptChanges::superclass() -> @Objc2Runtime.Class
+pub fn CNScriptChanges::tap(Self, (Self) -> Unit) -> Self
+pub fn CNScriptChanges::to_string(Self) -> String
+pub fn CNScriptChanges::use_stored_accessor() -> Bool
+pub fn CNScriptChanges::user_decisions(Self) -> @Foundation.NSArrayOf[CNDecision]
+pub fn CNScriptChanges::version() -> Int64
+pub impl Eq for CNScriptChanges
+pub impl Hash for CNScriptChanges
+pub impl Show for CNScriptChanges
+pub impl IsCNScriptChanges for CNScriptChanges
+pub impl @Foundation.IsNSObject for CNScriptChanges
+pub impl @Objc2Runtime.ObjCObject for CNScriptChanges
+
+pub struct CNScriptFrame(@Objc2Runtime.Object)
+pub fn CNScriptFrame::access_instance_variables_directly() -> Bool
+pub fn CNScriptFrame::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CNScriptFrame::all_detections(Self) -> @Foundation.NSArrayOf[CNDetection]
+pub fn CNScriptFrame::alloc() -> Self
+pub fn CNScriptFrame::as_cnscriptframe(Self) -> Self
+pub fn CNScriptFrame::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CNScriptFrame::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CNScriptFrame::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CNScriptFrame::best_detection_for_group_id(Self, Int64) -> CNDetection?
+pub fn CNScriptFrame::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CNScriptFrame::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CNScriptFrame::cast(S) -> Self?
+pub fn CNScriptFrame::class() -> @Objc2Runtime.Class
+pub fn CNScriptFrame::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CNScriptFrame::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CNScriptFrame::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CNScriptFrame::debug_description() -> String?
+pub fn CNScriptFrame::description() -> String?
+pub fn CNScriptFrame::detection_for_id(Self, Int64) -> CNDetection?
+pub fn CNScriptFrame::equal(Self, Self) -> Bool
+pub fn CNScriptFrame::focus_detection(Self) -> CNDetection
+pub fn CNScriptFrame::focus_disparity(Self) -> Double
+pub fn CNScriptFrame::from_object(@Objc2Runtime.Object) -> Self
+pub fn CNScriptFrame::hash() -> UInt64
+pub fn CNScriptFrame::hash_combine(Self, Hasher) -> Unit
+pub fn CNScriptFrame::initialize() -> Unit
+pub fn CNScriptFrame::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CNScriptFrame::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CNScriptFrame::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CNScriptFrame::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CNScriptFrame::load() -> Unit
+pub fn CNScriptFrame::not_equal(Self, Self) -> Bool
+pub fn CNScriptFrame::output(Self, &Logger) -> Unit
+pub fn CNScriptFrame::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CNScriptFrame::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CNScriptFrame::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CNScriptFrame::set_version(Int64) -> Unit
+pub fn CNScriptFrame::static_class() -> @Objc2Runtime.Class?
+pub fn CNScriptFrame::superclass() -> @Objc2Runtime.Class
+pub fn CNScriptFrame::tap(Self, (Self) -> Unit) -> Self
+pub fn CNScriptFrame::time(Self) -> @CoreMedia.CMTime
+pub fn CNScriptFrame::to_string(Self) -> String
+pub fn CNScriptFrame::use_stored_accessor() -> Bool
+pub fn CNScriptFrame::version() -> Int64
+pub impl Eq for CNScriptFrame
+pub impl Hash for CNScriptFrame
+pub impl Show for CNScriptFrame
+pub impl IsCNScriptFrame for CNScriptFrame
+pub impl @Foundation.IsNSObject for CNScriptFrame
+pub impl @Objc2Runtime.ObjCObject for CNScriptFrame
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CNSpatialAudioContentType(Int64)
+pub fn CNSpatialAudioContentType::compare(Self, Self) -> Int32
+pub fn CNSpatialAudioContentType::equal(Self, Self) -> Bool
+pub fn CNSpatialAudioContentType::from_raw(Int64) -> Self
+pub fn CNSpatialAudioContentType::hash(Self) -> Int32
+pub fn CNSpatialAudioContentType::hash_combine(Self, Hasher) -> Unit
+pub fn CNSpatialAudioContentType::not_equal(Self, Self) -> Bool
+pub fn CNSpatialAudioContentType::op_ge(Self, Self) -> Bool
+pub fn CNSpatialAudioContentType::op_gt(Self, Self) -> Bool
+pub fn CNSpatialAudioContentType::op_le(Self, Self) -> Bool
+pub fn CNSpatialAudioContentType::op_lt(Self, Self) -> Bool
+pub fn CNSpatialAudioContentType::output(Self, &Logger) -> Unit
+pub fn CNSpatialAudioContentType::spatial() -> Self
+pub fn CNSpatialAudioContentType::stereo() -> Self
+pub fn CNSpatialAudioContentType::to_raw(Self) -> Int64
+pub fn CNSpatialAudioContentType::to_repr(Self) -> @debug.Repr
+pub fn CNSpatialAudioContentType::to_string(Self) -> String
+pub impl Show for CNSpatialAudioContentType
+pub impl @Objc2Runtime.CEnum for CNSpatialAudioContentType
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CNSpatialAudioRenderingStyle(Int64)
+pub fn CNSpatialAudioRenderingStyle::cinematic() -> Self
+pub fn CNSpatialAudioRenderingStyle::cinematic_background_stem() -> Self
+pub fn CNSpatialAudioRenderingStyle::cinematic_foreground_stem() -> Self
+pub fn CNSpatialAudioRenderingStyle::compare(Self, Self) -> Int32
+pub fn CNSpatialAudioRenderingStyle::equal(Self, Self) -> Bool
+pub fn CNSpatialAudioRenderingStyle::from_raw(Int64) -> Self
+pub fn CNSpatialAudioRenderingStyle::hash(Self) -> Int32
+pub fn CNSpatialAudioRenderingStyle::hash_combine(Self, Hasher) -> Unit
+pub fn CNSpatialAudioRenderingStyle::in_frame() -> Self
+pub fn CNSpatialAudioRenderingStyle::in_frame_background_stem() -> Self
+pub fn CNSpatialAudioRenderingStyle::in_frame_foreground_stem() -> Self
+pub fn CNSpatialAudioRenderingStyle::not_equal(Self, Self) -> Bool
+pub fn CNSpatialAudioRenderingStyle::op_ge(Self, Self) -> Bool
+pub fn CNSpatialAudioRenderingStyle::op_gt(Self, Self) -> Bool
+pub fn CNSpatialAudioRenderingStyle::op_le(Self, Self) -> Bool
+pub fn CNSpatialAudioRenderingStyle::op_lt(Self, Self) -> Bool
+pub fn CNSpatialAudioRenderingStyle::output(Self, &Logger) -> Unit
+pub fn CNSpatialAudioRenderingStyle::standard() -> Self
+pub fn CNSpatialAudioRenderingStyle::studio() -> Self
+pub fn CNSpatialAudioRenderingStyle::studio_background_stem() -> Self
+pub fn CNSpatialAudioRenderingStyle::studio_foreground_stem() -> Self
+pub fn CNSpatialAudioRenderingStyle::to_raw(Self) -> Int64
+pub fn CNSpatialAudioRenderingStyle::to_repr(Self) -> @debug.Repr
+pub fn CNSpatialAudioRenderingStyle::to_string(Self) -> String
+pub impl Show for CNSpatialAudioRenderingStyle
+pub impl @Objc2Runtime.CEnum for CNSpatialAudioRenderingStyle
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsCNAssetInfo {
+  fn as_cnassetinfo(Self) -> CNAssetInfo
+}
+
+pub(open) trait IsCNAssetPreprocessConfiguration {
+  fn as_cnassetpreprocessconfiguration(Self) -> CNAssetPreprocessConfiguration
+}
+
+pub(open) trait IsCNAssetSpatialAudioInfo {
+  fn as_cnassetspatialaudioinfo(Self) -> CNAssetSpatialAudioInfo
+}
+
+pub(open) trait IsCNBoundsPrediction {
+  fn as_cnboundsprediction(Self) -> CNBoundsPrediction
+}
+
+pub(open) trait IsCNCompositionInfo {
+  fn as_cncompositioninfo(Self) -> CNCompositionInfo
+}
+
+pub(open) trait IsCNCustomDetectionTrack {
+  fn as_cncustomdetectiontrack(Self) -> CNCustomDetectionTrack
+}
+
+pub(open) trait IsCNDecision {
+  fn as_cndecision(Self) -> CNDecision
+}
+
+pub(open) trait IsCNDetection {
+  fn as_cndetection(Self) -> CNDetection
+}
+
+pub(open) trait IsCNDetectionTrack {
+  fn as_cndetectiontrack(Self) -> CNDetectionTrack
+}
+
+pub(open) trait IsCNFixedDetectionTrack {
+  fn as_cnfixeddetectiontrack(Self) -> CNFixedDetectionTrack
+}
+
+pub(open) trait IsCNImageRenderingSession {
+  fn as_cnimagerenderingsession(Self) -> CNImageRenderingSession
+}
+
+pub(open) trait IsCNImageRenderingSessionConfiguration {
+  fn as_cnimagerenderingsessionconfiguration(Self) -> CNImageRenderingSessionConfiguration
+}
+
+pub(open) trait IsCNObjectTracker {
+  fn as_cnobjecttracker(Self) -> CNObjectTracker
+}
+
+pub(open) trait IsCNRenderingSession {
+  fn as_cnrenderingsession(Self) -> CNRenderingSession
+}
+
+pub(open) trait IsCNRenderingSessionAttributes {
+  fn as_cnrenderingsessionattributes(Self) -> CNRenderingSessionAttributes
+}
+
+pub(open) trait IsCNRenderingSessionFrameAttributes {
+  fn as_cnrenderingsessionframeattributes(Self) -> CNRenderingSessionFrameAttributes
+}
+
+pub(open) trait IsCNScript {
+  fn as_cnscript(Self) -> CNScript
+}
+
+pub(open) trait IsCNScriptChanges {
+  fn as_cnscriptchanges(Self) -> CNScriptChanges
+}
+
+pub(open) trait IsCNScriptFrame {
+  fn as_cnscriptframe(Self) -> CNScriptFrame
+}

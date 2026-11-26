@@ -1,0 +1,1813 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/MediaExtension"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/objc2/CoreFoundation",
+  "opraying/objc2/CoreMedia",
+  "opraying/objc2/CoreVideo",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Objc2Runtime",
+  "opraying/objc2/UniformTypeIdentifiers",
+}
+
+// Values
+pub const MEErrorAllocationFailure : Int64 = -19321
+
+pub const MEErrorEndOfStream : Int64 = -19329
+
+pub const MEErrorInternalFailure : Int64 = -19324
+
+pub const MEErrorInvalidParameter : Int64 = -19322
+
+pub const MEErrorLocationNotAvailable : Int64 = -19328
+
+pub const MEErrorNoSamples : Int64 = -19327
+
+pub const MEErrorNoSuchEdit : Int64 = -19326
+
+pub const MEErrorParsingFailure : Int64 = -19323
+
+pub const MEErrorPermissionDenied : Int64 = -19330
+
+pub const MEErrorPropertyNotSupported : Int64 = -19325
+
+pub const MEErrorReferenceMissing : Int64 = -19331
+
+pub const MEErrorUnsupportedFeature : Int64 = -19320
+
+pub const MEFileInfoContainsFragments : Int64 = 1
+
+pub const MEFileInfoCouldContainButDoesNotContainFragments : Int64 = 2
+
+pub const MEFileInfoCouldNotContainFragments : Int64 = 0
+
+pub fn me_video_decoder_ready_for_more_media_data_did_change_notification() -> String?
+
+pub fn media_extension_error_domain() -> String?
+
+pub fn meraw_processor_ready_for_more_media_data_did_change_notification() -> String?
+
+pub fn meraw_processor_values_did_change_notification() -> String?
+
+// Errors
+
+// Types and methods
+pub struct MEByteSource(@Objc2Runtime.Object)
+pub fn MEByteSource::access_instance_variables_directly() -> Bool
+pub fn MEByteSource::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MEByteSource::alloc() -> Self
+pub fn MEByteSource::as_mebytesource(Self) -> Self
+pub fn MEByteSource::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MEByteSource::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MEByteSource::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MEByteSource::available_length_at_offset(Self, Int64) -> Int64
+pub fn[S : @Foundation.ToNSString] MEByteSource::byte_source_for_related_file_name(Self, S) -> Self raise @Objc2Runtime.CocoaError
+pub fn MEByteSource::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MEByteSource::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MEByteSource::cast(S) -> Self?
+pub fn MEByteSource::class() -> @Objc2Runtime.Class
+pub fn MEByteSource::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MEByteSource::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MEByteSource::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MEByteSource::content_type(Self) -> @UniformTypeIdentifiers.UTType?
+pub fn MEByteSource::debug_description() -> String?
+pub fn MEByteSource::description() -> String?
+pub fn MEByteSource::equal(Self, Self) -> Bool
+pub fn MEByteSource::file_length(Self) -> Int64
+pub fn MEByteSource::file_name(Self) -> String
+pub fn MEByteSource::from_object(@Objc2Runtime.Object) -> Self
+pub fn MEByteSource::hash() -> UInt64
+pub fn MEByteSource::hash_combine(Self, Hasher) -> Unit
+pub fn MEByteSource::initialize() -> Unit
+pub fn MEByteSource::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MEByteSource::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MEByteSource::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MEByteSource::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MEByteSource::load() -> Unit
+pub fn MEByteSource::not_equal(Self, Self) -> Bool
+pub fn MEByteSource::output(Self, &Logger) -> Unit
+pub fn MEByteSource::read_data_of_length(Self, UInt64, from_offset~ : Int64, completion_handler~ : (@Foundation.NSData?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn MEByteSource::read_data_of_length_async(Self, UInt64, from_offset~ : Int64) -> @Foundation.NSData? raise @Objc2Runtime.CocoaError
+pub fn MEByteSource::read_data_of_length_from_offset_to_destination(Self, UInt64, Int64, Bytes, (UInt64, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn MEByteSource::read_data_of_length_from_offset_to_destination_async(Self, UInt64, Int64, Bytes) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn MEByteSource::read_data_of_length_from_offset_to_destination_bytes_read(Self, UInt64, Int64, Bytes, Bytes) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MEByteSource::read_data_of_length_from_offset_to_destination_raw(Self, UInt64, Int64, Bytes, @Objc2Runtime.Block) -> Unit
+pub fn MEByteSource::read_data_of_length_raw(Self, UInt64, from_offset~ : Int64, completion_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn MEByteSource::related_file_names_in_same_directory(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MEByteSource::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MEByteSource::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] MEByteSource::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MEByteSource::set_version(Int64) -> Unit
+pub fn MEByteSource::static_class() -> @Objc2Runtime.Class?
+pub fn MEByteSource::superclass() -> @Objc2Runtime.Class
+pub fn MEByteSource::tap(Self, (Self) -> Unit) -> Self
+pub fn MEByteSource::to_string(Self) -> String
+pub fn MEByteSource::use_stored_accessor() -> Bool
+pub fn MEByteSource::version() -> Int64
+pub impl Eq for MEByteSource
+pub impl Hash for MEByteSource
+pub impl Show for MEByteSource
+pub impl @Foundation.IsNSObject for MEByteSource
+pub impl IsMEByteSource for MEByteSource
+pub impl @Objc2Runtime.ObjCObject for MEByteSource
+
+pub struct MEDecodeFrameOptions(@Objc2Runtime.Object)
+pub fn MEDecodeFrameOptions::access_instance_variables_directly() -> Bool
+pub fn MEDecodeFrameOptions::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MEDecodeFrameOptions::alloc() -> Self
+pub fn MEDecodeFrameOptions::as_medecodeframeoptions(Self) -> Self
+pub fn MEDecodeFrameOptions::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MEDecodeFrameOptions::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MEDecodeFrameOptions::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MEDecodeFrameOptions::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MEDecodeFrameOptions::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MEDecodeFrameOptions::cast(S) -> Self?
+pub fn MEDecodeFrameOptions::class() -> @Objc2Runtime.Class
+pub fn MEDecodeFrameOptions::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MEDecodeFrameOptions::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MEDecodeFrameOptions::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MEDecodeFrameOptions::debug_description() -> String?
+pub fn MEDecodeFrameOptions::description() -> String?
+pub fn MEDecodeFrameOptions::do_not_output_frame(Self) -> Bool
+pub fn MEDecodeFrameOptions::equal(Self, Self) -> Bool
+pub fn MEDecodeFrameOptions::from_object(@Objc2Runtime.Object) -> Self
+pub fn MEDecodeFrameOptions::hash() -> UInt64
+pub fn MEDecodeFrameOptions::hash_combine(Self, Hasher) -> Unit
+pub fn MEDecodeFrameOptions::init(Self) -> Self
+pub fn MEDecodeFrameOptions::initialize() -> Unit
+pub fn MEDecodeFrameOptions::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MEDecodeFrameOptions::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MEDecodeFrameOptions::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MEDecodeFrameOptions::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MEDecodeFrameOptions::load() -> Unit
+pub fn MEDecodeFrameOptions::new() -> Self
+pub fn MEDecodeFrameOptions::not_equal(Self, Self) -> Bool
+pub fn MEDecodeFrameOptions::output(Self, &Logger) -> Unit
+pub fn MEDecodeFrameOptions::real_time_playback(Self) -> Bool
+pub fn MEDecodeFrameOptions::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MEDecodeFrameOptions::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn MEDecodeFrameOptions::set_do_not_output_frame(Self, Bool) -> Unit
+pub fn[S : @Foundation.ToNSString] MEDecodeFrameOptions::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MEDecodeFrameOptions::set_real_time_playback(Self, Bool) -> Unit
+pub fn MEDecodeFrameOptions::set_version(Int64) -> Unit
+pub fn MEDecodeFrameOptions::static_class() -> @Objc2Runtime.Class?
+pub fn MEDecodeFrameOptions::superclass() -> @Objc2Runtime.Class
+pub fn MEDecodeFrameOptions::tap(Self, (Self) -> Unit) -> Self
+pub fn MEDecodeFrameOptions::to_string(Self) -> String
+pub fn MEDecodeFrameOptions::use_stored_accessor() -> Bool
+pub fn MEDecodeFrameOptions::version() -> Int64
+pub impl Eq for MEDecodeFrameOptions
+pub impl Hash for MEDecodeFrameOptions
+pub impl Show for MEDecodeFrameOptions
+pub impl @Foundation.IsNSObject for MEDecodeFrameOptions
+pub impl IsMEDecodeFrameOptions for MEDecodeFrameOptions
+pub impl @Objc2Runtime.ObjCObject for MEDecodeFrameOptions
+
+pub enum MEDecodeFrameStatus {
+}
+pub fn MEDecodeFrameStatus::frame_dropped() -> @Objc2Runtime.Bitflags[Self]
+pub fn MEDecodeFrameStatus::no_status() -> @Objc2Runtime.Bitflags[Self]
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct MEError(Int64)
+pub fn MEError::allocation_failure() -> Self
+pub fn MEError::compare(Self, Self) -> Int32
+pub fn MEError::end_of_stream() -> Self
+pub fn MEError::equal(Self, Self) -> Bool
+pub fn MEError::from_raw(Int64) -> Self
+pub fn MEError::hash(Self) -> Int32
+pub fn MEError::hash_combine(Self, Hasher) -> Unit
+pub fn MEError::internal_failure() -> Self
+pub fn MEError::invalid_parameter() -> Self
+pub fn MEError::location_not_available() -> Self
+pub fn MEError::no_samples() -> Self
+pub fn MEError::no_such_edit() -> Self
+pub fn MEError::not_equal(Self, Self) -> Bool
+pub fn MEError::op_ge(Self, Self) -> Bool
+pub fn MEError::op_gt(Self, Self) -> Bool
+pub fn MEError::op_le(Self, Self) -> Bool
+pub fn MEError::op_lt(Self, Self) -> Bool
+pub fn MEError::output(Self, &Logger) -> Unit
+pub fn MEError::parsing_failure() -> Self
+pub fn MEError::permission_denied() -> Self
+pub fn MEError::property_not_supported() -> Self
+pub fn MEError::reference_missing() -> Self
+pub fn MEError::to_raw(Self) -> Int64
+pub fn MEError::to_repr(Self) -> @debug.Repr
+pub fn MEError::to_string(Self) -> String
+pub fn MEError::unsupported_feature() -> Self
+pub impl Show for MEError
+pub impl @Objc2Runtime.CEnum for MEError
+
+pub struct MEEstimatedSampleLocation(@Objc2Runtime.Object)
+pub fn MEEstimatedSampleLocation::access_instance_variables_directly() -> Bool
+pub fn MEEstimatedSampleLocation::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MEEstimatedSampleLocation::alloc() -> Self
+pub fn MEEstimatedSampleLocation::as_meestimatedsamplelocation(Self) -> Self
+pub fn MEEstimatedSampleLocation::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MEEstimatedSampleLocation::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MEEstimatedSampleLocation::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MEEstimatedSampleLocation::byte_source(Self) -> MEByteSource
+pub fn MEEstimatedSampleLocation::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MEEstimatedSampleLocation::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MEEstimatedSampleLocation::cast(S) -> Self?
+pub fn MEEstimatedSampleLocation::class() -> @Objc2Runtime.Class
+pub fn MEEstimatedSampleLocation::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MEEstimatedSampleLocation::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MEEstimatedSampleLocation::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MEEstimatedSampleLocation::debug_description() -> String?
+pub fn MEEstimatedSampleLocation::description() -> String?
+pub fn MEEstimatedSampleLocation::equal(Self, Self) -> Bool
+pub fn MEEstimatedSampleLocation::estimated_sample_location(Self) -> (Int64, Int64)
+pub fn MEEstimatedSampleLocation::from_object(@Objc2Runtime.Object) -> Self
+pub fn MEEstimatedSampleLocation::hash() -> UInt64
+pub fn MEEstimatedSampleLocation::hash_combine(Self, Hasher) -> Unit
+pub fn MEEstimatedSampleLocation::init_with_byte_source(Self, MEByteSource, estimated_sample_location~ : (Int64, Int64), refinement_data_location~ : (Int64, Int64)) -> Self
+pub fn MEEstimatedSampleLocation::initialize() -> Unit
+pub fn MEEstimatedSampleLocation::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MEEstimatedSampleLocation::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MEEstimatedSampleLocation::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MEEstimatedSampleLocation::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MEEstimatedSampleLocation::load() -> Unit
+pub fn MEEstimatedSampleLocation::new_with_byte_source(MEByteSource, estimated_sample_location~ : (Int64, Int64), refinement_data_location~ : (Int64, Int64)) -> Self
+pub fn MEEstimatedSampleLocation::not_equal(Self, Self) -> Bool
+pub fn MEEstimatedSampleLocation::output(Self, &Logger) -> Unit
+pub fn MEEstimatedSampleLocation::refinement_data_location(Self) -> (Int64, Int64)
+pub fn MEEstimatedSampleLocation::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MEEstimatedSampleLocation::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] MEEstimatedSampleLocation::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MEEstimatedSampleLocation::set_version(Int64) -> Unit
+pub fn MEEstimatedSampleLocation::static_class() -> @Objc2Runtime.Class?
+pub fn MEEstimatedSampleLocation::superclass() -> @Objc2Runtime.Class
+pub fn MEEstimatedSampleLocation::tap(Self, (Self) -> Unit) -> Self
+pub fn MEEstimatedSampleLocation::to_string(Self) -> String
+pub fn MEEstimatedSampleLocation::use_stored_accessor() -> Bool
+pub fn MEEstimatedSampleLocation::version() -> Int64
+pub impl Eq for MEEstimatedSampleLocation
+pub impl Hash for MEEstimatedSampleLocation
+pub impl Show for MEEstimatedSampleLocation
+pub impl @Foundation.IsNSObject for MEEstimatedSampleLocation
+pub impl IsMEEstimatedSampleLocation for MEEstimatedSampleLocation
+pub impl @Objc2Runtime.ObjCObject for MEEstimatedSampleLocation
+
+pub struct MEFileInfo(@Objc2Runtime.Object)
+pub fn MEFileInfo::access_instance_variables_directly() -> Bool
+pub fn MEFileInfo::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MEFileInfo::alloc() -> Self
+pub fn MEFileInfo::as_mefileinfo(Self) -> Self
+pub fn MEFileInfo::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MEFileInfo::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MEFileInfo::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MEFileInfo::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MEFileInfo::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MEFileInfo::cast(S) -> Self?
+pub fn MEFileInfo::class() -> @Objc2Runtime.Class
+pub fn MEFileInfo::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MEFileInfo::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MEFileInfo::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MEFileInfo::constituent_file_names(Self) -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn MEFileInfo::constituent_file_names_available() -> Bool
+pub fn MEFileInfo::debug_description() -> String?
+pub fn MEFileInfo::description() -> String?
+pub fn MEFileInfo::duration(Self) -> @CoreMedia.CMTime
+pub fn MEFileInfo::equal(Self, Self) -> Bool
+pub fn MEFileInfo::fragments_status(Self) -> MEFileInfoFragmentsStatus
+pub fn MEFileInfo::from_object(@Objc2Runtime.Object) -> Self
+pub fn MEFileInfo::hash() -> UInt64
+pub fn MEFileInfo::hash_combine(Self, Hasher) -> Unit
+pub fn MEFileInfo::init(Self) -> Self
+pub fn MEFileInfo::initialize() -> Unit
+pub fn MEFileInfo::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MEFileInfo::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MEFileInfo::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MEFileInfo::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MEFileInfo::load() -> Unit
+pub fn MEFileInfo::new() -> Self
+pub fn MEFileInfo::not_equal(Self, Self) -> Bool
+pub fn MEFileInfo::output(Self, &Logger) -> Unit
+pub fn MEFileInfo::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MEFileInfo::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn MEFileInfo::set_constituent_file_names(Self, @Foundation.NSArrayOf[@Foundation.NSString]) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MEFileInfo::set_constituent_file_names_available() -> Bool
+pub fn MEFileInfo::set_duration(Self, @CoreMedia.CMTime) -> Unit
+pub fn MEFileInfo::set_fragments_status(Self, MEFileInfoFragmentsStatus) -> Unit
+pub fn[S : @Foundation.ToNSString] MEFileInfo::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MEFileInfo::set_sidecar_file_name(Self, @Foundation.NSString?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MEFileInfo::set_sidecar_file_name_available() -> Bool
+pub fn MEFileInfo::set_version(Int64) -> Unit
+pub fn MEFileInfo::sidecar_file_name(Self) -> String? raise @Objc2Runtime.CocoaError
+pub fn MEFileInfo::sidecar_file_name_available() -> Bool
+pub fn MEFileInfo::static_class() -> @Objc2Runtime.Class?
+pub fn MEFileInfo::superclass() -> @Objc2Runtime.Class
+pub fn MEFileInfo::tap(Self, (Self) -> Unit) -> Self
+pub fn MEFileInfo::to_string(Self) -> String
+pub fn MEFileInfo::use_stored_accessor() -> Bool
+pub fn MEFileInfo::version() -> Int64
+pub impl Eq for MEFileInfo
+pub impl Hash for MEFileInfo
+pub impl Show for MEFileInfo
+pub impl @Foundation.IsNSObject for MEFileInfo
+pub impl IsMEFileInfo for MEFileInfo
+pub impl @Objc2Runtime.ObjCObject for MEFileInfo
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct MEFileInfoFragmentsStatus(Int64)
+pub fn MEFileInfoFragmentsStatus::compare(Self, Self) -> Int32
+pub fn MEFileInfoFragmentsStatus::contains_fragments() -> Self
+pub fn MEFileInfoFragmentsStatus::could_contain_but_does_not_contain_fragments() -> Self
+pub fn MEFileInfoFragmentsStatus::could_not_contain_fragments() -> Self
+pub fn MEFileInfoFragmentsStatus::equal(Self, Self) -> Bool
+pub fn MEFileInfoFragmentsStatus::from_raw(Int64) -> Self
+pub fn MEFileInfoFragmentsStatus::hash(Self) -> Int32
+pub fn MEFileInfoFragmentsStatus::hash_combine(Self, Hasher) -> Unit
+pub fn MEFileInfoFragmentsStatus::not_equal(Self, Self) -> Bool
+pub fn MEFileInfoFragmentsStatus::op_ge(Self, Self) -> Bool
+pub fn MEFileInfoFragmentsStatus::op_gt(Self, Self) -> Bool
+pub fn MEFileInfoFragmentsStatus::op_le(Self, Self) -> Bool
+pub fn MEFileInfoFragmentsStatus::op_lt(Self, Self) -> Bool
+pub fn MEFileInfoFragmentsStatus::output(Self, &Logger) -> Unit
+pub fn MEFileInfoFragmentsStatus::to_raw(Self) -> Int64
+pub fn MEFileInfoFragmentsStatus::to_repr(Self) -> @debug.Repr
+pub fn MEFileInfoFragmentsStatus::to_string(Self) -> String
+pub impl Show for MEFileInfoFragmentsStatus
+pub impl @Objc2Runtime.CEnum for MEFileInfoFragmentsStatus
+
+pub struct MEFormatReader(@Objc2Runtime.Object)
+pub fn MEFormatReader::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MEFormatReader::as_meformatreader(Self) -> Self
+pub fn MEFormatReader::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] MEFormatReader::cast(S) -> Self?
+pub fn MEFormatReader::equal(Self, Self) -> Bool
+pub fn MEFormatReader::from_object(@Objc2Runtime.Object) -> Self
+pub fn MEFormatReader::hash(Self) -> Int32
+pub fn MEFormatReader::hash_combine(Self, Hasher) -> Unit
+pub fn MEFormatReader::load_file_info(Self, (MEFileInfo?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn MEFormatReader::load_file_info_async(Self) -> MEFileInfo? raise @Objc2Runtime.CocoaError
+pub fn MEFormatReader::load_file_info_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn MEFormatReader::load_metadata(Self, (@Foundation.NSArray?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn MEFormatReader::load_metadata_async(Self) -> @Foundation.NSArray? raise @Objc2Runtime.CocoaError
+pub fn MEFormatReader::load_metadata_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn MEFormatReader::load_track_readers(Self, (@Foundation.NSArray?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn MEFormatReader::load_track_readers_async(Self) -> @Foundation.NSArray? raise @Objc2Runtime.CocoaError
+pub fn MEFormatReader::load_track_readers_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn MEFormatReader::not_equal(Self, Self) -> Bool
+pub fn MEFormatReader::on_load_file_info_with(@Objc2Runtime.ClassDecl, (Self, (MEFileInfo?, @Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MEFormatReader::on_load_metadata_with(@Objc2Runtime.ClassDecl, (Self, (@Foundation.NSArray?, @Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MEFormatReader::on_load_track_readers_with(@Objc2Runtime.ClassDecl, (Self, (@Foundation.NSArray?, @Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MEFormatReader::on_parse_additional_fragments_with(@Objc2Runtime.ClassDecl, (Self, (@Objc2Runtime.Bitflags[MEFormatReaderParseAdditionalFragmentsStatus], @Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MEFormatReader::output(Self, &Logger) -> Unit
+pub fn MEFormatReader::parse_additional_fragments(Self, (@Objc2Runtime.Bitflags[MEFormatReaderParseAdditionalFragmentsStatus], @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn MEFormatReader::parse_additional_fragments_async(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn MEFormatReader::parse_additional_fragments_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn MEFormatReader::static_class() -> @Objc2Runtime.Class?
+pub fn MEFormatReader::tap(Self, (Self) -> Unit) -> Self
+pub fn MEFormatReader::to_string(Self) -> String
+pub impl Eq for MEFormatReader
+pub impl Hash for MEFormatReader
+pub impl Show for MEFormatReader
+pub impl IsMEFormatReader for MEFormatReader
+pub impl @Objc2Runtime.ObjCObject for MEFormatReader
+
+pub struct MEFormatReaderExtension(@Objc2Runtime.Object)
+pub fn MEFormatReaderExtension::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MEFormatReaderExtension::as_meformatreaderextension(Self) -> Self
+pub fn MEFormatReaderExtension::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] MEFormatReaderExtension::cast(S) -> Self?
+pub fn MEFormatReaderExtension::equal(Self, Self) -> Bool
+pub fn MEFormatReaderExtension::format_reader_with_byte_source(Self, MEByteSource, options? : MEFormatReaderInstantiationOptions) -> MEFormatReader raise @Objc2Runtime.CocoaError
+pub fn MEFormatReaderExtension::from_object(@Objc2Runtime.Object) -> Self
+pub fn MEFormatReaderExtension::hash(Self) -> Int32
+pub fn MEFormatReaderExtension::hash_combine(Self, Hasher) -> Unit
+pub fn MEFormatReaderExtension::init(Self) -> Self
+pub fn MEFormatReaderExtension::not_equal(Self, Self) -> Bool
+pub fn MEFormatReaderExtension::on_format_reader_with_byte_source(@Objc2Runtime.ClassDecl, (Self, MEByteSource, MEFormatReaderInstantiationOptions?, @Objc2Runtime.Ptr) -> MEFormatReader?) -> @Objc2Runtime.ClassDecl
+pub fn MEFormatReaderExtension::output(Self, &Logger) -> Unit
+pub fn MEFormatReaderExtension::static_class() -> @Objc2Runtime.Class?
+pub fn MEFormatReaderExtension::tap(Self, (Self) -> Unit) -> Self
+pub fn MEFormatReaderExtension::to_string(Self) -> String
+pub impl Eq for MEFormatReaderExtension
+pub impl Hash for MEFormatReaderExtension
+pub impl Show for MEFormatReaderExtension
+pub impl IsMEFormatReaderExtension for MEFormatReaderExtension
+pub impl @Objc2Runtime.ObjCObject for MEFormatReaderExtension
+
+pub struct MEFormatReaderInstantiationOptions(@Objc2Runtime.Object)
+pub fn MEFormatReaderInstantiationOptions::access_instance_variables_directly() -> Bool
+pub fn MEFormatReaderInstantiationOptions::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MEFormatReaderInstantiationOptions::alloc() -> Self
+pub fn MEFormatReaderInstantiationOptions::allow_incremental_fragment_parsing(Self) -> Bool
+pub fn MEFormatReaderInstantiationOptions::as_meformatreaderinstantiationoptions(Self) -> Self
+pub fn MEFormatReaderInstantiationOptions::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MEFormatReaderInstantiationOptions::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MEFormatReaderInstantiationOptions::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MEFormatReaderInstantiationOptions::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MEFormatReaderInstantiationOptions::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MEFormatReaderInstantiationOptions::cast(S) -> Self?
+pub fn MEFormatReaderInstantiationOptions::class() -> @Objc2Runtime.Class
+pub fn MEFormatReaderInstantiationOptions::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MEFormatReaderInstantiationOptions::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MEFormatReaderInstantiationOptions::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MEFormatReaderInstantiationOptions::debug_description() -> String?
+pub fn MEFormatReaderInstantiationOptions::description() -> String?
+pub fn MEFormatReaderInstantiationOptions::equal(Self, Self) -> Bool
+pub fn MEFormatReaderInstantiationOptions::from_object(@Objc2Runtime.Object) -> Self
+pub fn MEFormatReaderInstantiationOptions::hash() -> UInt64
+pub fn MEFormatReaderInstantiationOptions::hash_combine(Self, Hasher) -> Unit
+pub fn MEFormatReaderInstantiationOptions::init(Self) -> Self
+pub fn MEFormatReaderInstantiationOptions::initialize() -> Unit
+pub fn MEFormatReaderInstantiationOptions::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MEFormatReaderInstantiationOptions::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MEFormatReaderInstantiationOptions::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MEFormatReaderInstantiationOptions::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MEFormatReaderInstantiationOptions::load() -> Unit
+pub fn MEFormatReaderInstantiationOptions::new() -> Self
+pub fn MEFormatReaderInstantiationOptions::not_equal(Self, Self) -> Bool
+pub fn MEFormatReaderInstantiationOptions::output(Self, &Logger) -> Unit
+pub fn MEFormatReaderInstantiationOptions::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MEFormatReaderInstantiationOptions::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] MEFormatReaderInstantiationOptions::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MEFormatReaderInstantiationOptions::set_version(Int64) -> Unit
+pub fn MEFormatReaderInstantiationOptions::static_class() -> @Objc2Runtime.Class?
+pub fn MEFormatReaderInstantiationOptions::superclass() -> @Objc2Runtime.Class
+pub fn MEFormatReaderInstantiationOptions::tap(Self, (Self) -> Unit) -> Self
+pub fn MEFormatReaderInstantiationOptions::to_string(Self) -> String
+pub fn MEFormatReaderInstantiationOptions::use_stored_accessor() -> Bool
+pub fn MEFormatReaderInstantiationOptions::version() -> Int64
+pub impl Eq for MEFormatReaderInstantiationOptions
+pub impl Hash for MEFormatReaderInstantiationOptions
+pub impl Show for MEFormatReaderInstantiationOptions
+pub impl @Foundation.IsNSObject for MEFormatReaderInstantiationOptions
+pub impl IsMEFormatReaderInstantiationOptions for MEFormatReaderInstantiationOptions
+pub impl @Objc2Runtime.ObjCObject for MEFormatReaderInstantiationOptions
+
+pub enum MEFormatReaderParseAdditionalFragmentsStatus {
+}
+pub fn MEFormatReaderParseAdditionalFragmentsStatus::fragment_added() -> @Objc2Runtime.Bitflags[Self]
+pub fn MEFormatReaderParseAdditionalFragmentsStatus::fragments_complete() -> @Objc2Runtime.Bitflags[Self]
+pub fn MEFormatReaderParseAdditionalFragmentsStatus::size_increased() -> @Objc2Runtime.Bitflags[Self]
+
+pub struct MEHEVCDependencyInfo(@Objc2Runtime.Object)
+pub fn MEHEVCDependencyInfo::access_instance_variables_directly() -> Bool
+pub fn MEHEVCDependencyInfo::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MEHEVCDependencyInfo::alloc() -> Self
+pub fn MEHEVCDependencyInfo::as_mehevcdependencyinfo(Self) -> Self
+pub fn MEHEVCDependencyInfo::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MEHEVCDependencyInfo::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MEHEVCDependencyInfo::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MEHEVCDependencyInfo::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MEHEVCDependencyInfo::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MEHEVCDependencyInfo::cast(S) -> Self?
+pub fn MEHEVCDependencyInfo::class() -> @Objc2Runtime.Class
+pub fn MEHEVCDependencyInfo::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MEHEVCDependencyInfo::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MEHEVCDependencyInfo::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MEHEVCDependencyInfo::constraint_indicator_flags(Self) -> @Foundation.NSData?
+pub fn MEHEVCDependencyInfo::debug_description() -> String?
+pub fn MEHEVCDependencyInfo::description() -> String?
+pub fn MEHEVCDependencyInfo::equal(Self, Self) -> Bool
+pub fn MEHEVCDependencyInfo::from_object(@Objc2Runtime.Object) -> Self
+pub fn MEHEVCDependencyInfo::has_stepwise_temporal_sub_layer_access(Self) -> Bool
+pub fn MEHEVCDependencyInfo::has_temporal_sub_layer_access(Self) -> Bool
+pub fn MEHEVCDependencyInfo::hash() -> UInt64
+pub fn MEHEVCDependencyInfo::hash_combine(Self, Hasher) -> Unit
+pub fn MEHEVCDependencyInfo::init(Self) -> Self
+pub fn MEHEVCDependencyInfo::initialize() -> Unit
+pub fn MEHEVCDependencyInfo::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MEHEVCDependencyInfo::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MEHEVCDependencyInfo::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MEHEVCDependencyInfo::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MEHEVCDependencyInfo::level_index(Self) -> Int32
+pub fn MEHEVCDependencyInfo::load() -> Unit
+pub fn MEHEVCDependencyInfo::new() -> Self
+pub fn MEHEVCDependencyInfo::not_equal(Self, Self) -> Bool
+pub fn MEHEVCDependencyInfo::output(Self, &Logger) -> Unit
+pub fn MEHEVCDependencyInfo::profile_compatibility_flags(Self) -> @Foundation.NSData?
+pub fn MEHEVCDependencyInfo::profile_index(Self) -> Int32
+pub fn MEHEVCDependencyInfo::profile_space(Self) -> Int32
+pub fn MEHEVCDependencyInfo::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MEHEVCDependencyInfo::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn MEHEVCDependencyInfo::set_constraint_indicator_flags(Self, @Foundation.NSData?) -> Unit
+pub fn[S : @Foundation.ToNSString] MEHEVCDependencyInfo::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MEHEVCDependencyInfo::set_level_index(Self, Int32) -> Unit
+pub fn MEHEVCDependencyInfo::set_profile_compatibility_flags(Self, @Foundation.NSData?) -> Unit
+pub fn MEHEVCDependencyInfo::set_profile_index(Self, Int32) -> Unit
+pub fn MEHEVCDependencyInfo::set_profile_space(Self, Int32) -> Unit
+pub fn MEHEVCDependencyInfo::set_stepwise_temporal_sub_layer_access(Self, Bool) -> Unit
+pub fn MEHEVCDependencyInfo::set_sync_sample_nal_unit_type(Self, Int32) -> Unit
+pub fn MEHEVCDependencyInfo::set_temporal_level(Self, Int32) -> Unit
+pub fn MEHEVCDependencyInfo::set_temporal_sub_layer_access(Self, Bool) -> Unit
+pub fn MEHEVCDependencyInfo::set_tier_flag(Self, Int32) -> Unit
+pub fn MEHEVCDependencyInfo::set_version(Int64) -> Unit
+pub fn MEHEVCDependencyInfo::static_class() -> @Objc2Runtime.Class?
+pub fn MEHEVCDependencyInfo::superclass() -> @Objc2Runtime.Class
+pub fn MEHEVCDependencyInfo::sync_sample_nal_unit_type(Self) -> Int32
+pub fn MEHEVCDependencyInfo::tap(Self, (Self) -> Unit) -> Self
+pub fn MEHEVCDependencyInfo::temporal_level(Self) -> Int32
+pub fn MEHEVCDependencyInfo::tier_flag(Self) -> Int32
+pub fn MEHEVCDependencyInfo::to_string(Self) -> String
+pub fn MEHEVCDependencyInfo::use_stored_accessor() -> Bool
+pub fn MEHEVCDependencyInfo::version() -> Int64
+pub impl Eq for MEHEVCDependencyInfo
+pub impl Hash for MEHEVCDependencyInfo
+pub impl Show for MEHEVCDependencyInfo
+pub impl @Foundation.IsNSObject for MEHEVCDependencyInfo
+pub impl IsMEHEVCDependencyInfo for MEHEVCDependencyInfo
+pub impl @Objc2Runtime.ObjCObject for MEHEVCDependencyInfo
+
+pub struct MERAWProcessingBooleanParameter(@Objc2Runtime.Object)
+pub fn MERAWProcessingBooleanParameter::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingBooleanParameter::access_instance_variables_directly_available() -> Bool
+pub fn MERAWProcessingBooleanParameter::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MERAWProcessingBooleanParameter::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingBooleanParameter::alloc_available() -> Bool
+pub fn MERAWProcessingBooleanParameter::as_merawprocessingbooleanparameter(Self) -> Self
+pub fn MERAWProcessingBooleanParameter::as_merawprocessingparameter(Self) -> MERAWProcessingParameter
+pub fn MERAWProcessingBooleanParameter::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MERAWProcessingBooleanParameter::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MERAWProcessingBooleanParameter::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingBooleanParameter::automatically_notifies_observers_for_key_available() -> Bool
+pub fn MERAWProcessingBooleanParameter::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingBooleanParameter::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn MERAWProcessingBooleanParameter::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingBooleanParameter::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] MERAWProcessingBooleanParameter::cast(S) -> Self?
+pub fn MERAWProcessingBooleanParameter::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingBooleanParameter::class_available() -> Bool
+pub fn MERAWProcessingBooleanParameter::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingBooleanParameter::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn MERAWProcessingBooleanParameter::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingBooleanParameter::class_for_keyed_unarchiver_available() -> Bool
+pub fn MERAWProcessingBooleanParameter::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingBooleanParameter::conforms_to_protocol_available() -> Bool
+pub fn MERAWProcessingBooleanParameter::current_value(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingBooleanParameter::current_value_available() -> Bool
+pub fn MERAWProcessingBooleanParameter::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingBooleanParameter::debug_description_available() -> Bool
+pub fn MERAWProcessingBooleanParameter::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingBooleanParameter::description_available() -> Bool
+pub fn MERAWProcessingBooleanParameter::equal(Self, Self) -> Bool
+pub fn MERAWProcessingBooleanParameter::from_object(@Objc2Runtime.Object) -> Self
+pub fn MERAWProcessingBooleanParameter::has_camera_value(Self) -> (Bool, Bool) raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingBooleanParameter::has_camera_value_available() -> Bool
+pub fn MERAWProcessingBooleanParameter::has_neutral_value(Self) -> (Bool, Bool) raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingBooleanParameter::has_neutral_value_available() -> Bool
+pub fn MERAWProcessingBooleanParameter::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingBooleanParameter::hash_available() -> Bool
+pub fn MERAWProcessingBooleanParameter::hash_combine(Self, Hasher) -> Unit
+pub fn MERAWProcessingBooleanParameter::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingBooleanParameter::init_available() -> Bool
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString, S3 : @Foundation.ToNSString] MERAWProcessingBooleanParameter::init_with_name(Self, S, key~ : S2, description~ : S3, initial_value~ : Bool) -> Self raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingBooleanParameter::init_with_name_available() -> Bool
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString, S3 : @Foundation.ToNSString] MERAWProcessingBooleanParameter::init_with_name_key_description_initial_value_camera_value(Self, S, S2, S3, Bool, Bool) -> Self raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingBooleanParameter::init_with_name_key_description_initial_value_camera_value_available() -> Bool
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString, S3 : @Foundation.ToNSString] MERAWProcessingBooleanParameter::init_with_name_key_description_initial_value_neutral_value(Self, S, S2, S3, Bool, Bool) -> Self raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingBooleanParameter::init_with_name_key_description_initial_value_neutral_value_available() -> Bool
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString, S3 : @Foundation.ToNSString] MERAWProcessingBooleanParameter::init_with_name_key_description_initial_value_neutral_value_camera_value(Self, S, S2, S3, Bool, Bool, Bool) -> Self raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingBooleanParameter::init_with_name_key_description_initial_value_neutral_value_camera_value_available() -> Bool
+pub fn MERAWProcessingBooleanParameter::initial_value(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingBooleanParameter::initial_value_available() -> Bool
+pub fn MERAWProcessingBooleanParameter::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingBooleanParameter::initialize_available() -> Bool
+pub fn MERAWProcessingBooleanParameter::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingBooleanParameter::instance_method_signature_for_selector_available() -> Bool
+pub fn MERAWProcessingBooleanParameter::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingBooleanParameter::instances_respond_to_selector_available() -> Bool
+pub fn MERAWProcessingBooleanParameter::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingBooleanParameter::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] MERAWProcessingBooleanParameter::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingBooleanParameter::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn MERAWProcessingBooleanParameter::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingBooleanParameter::load_available() -> Bool
+pub fn MERAWProcessingBooleanParameter::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingBooleanParameter::new_available() -> Bool
+pub fn MERAWProcessingBooleanParameter::not_equal(Self, Self) -> Bool
+pub fn MERAWProcessingBooleanParameter::output(Self, &Logger) -> Unit
+pub fn MERAWProcessingBooleanParameter::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingBooleanParameter::resolve_class_method_available() -> Bool
+pub fn MERAWProcessingBooleanParameter::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingBooleanParameter::resolve_instance_method_available() -> Bool
+pub fn MERAWProcessingBooleanParameter::set_current_value(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingBooleanParameter::set_current_value_available() -> Bool
+pub fn[S : @Foundation.ToNSString] MERAWProcessingBooleanParameter::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingBooleanParameter::set_keys_available() -> Bool
+pub fn MERAWProcessingBooleanParameter::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingBooleanParameter::set_version_available() -> Bool
+pub fn MERAWProcessingBooleanParameter::static_class() -> @Objc2Runtime.Class?
+pub fn MERAWProcessingBooleanParameter::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingBooleanParameter::superclass_available() -> Bool
+pub fn MERAWProcessingBooleanParameter::tap(Self, (Self) -> Unit) -> Self
+pub fn MERAWProcessingBooleanParameter::to_string(Self) -> String
+pub fn MERAWProcessingBooleanParameter::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingBooleanParameter::use_stored_accessor_available() -> Bool
+pub fn MERAWProcessingBooleanParameter::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingBooleanParameter::version_available() -> Bool
+pub impl Eq for MERAWProcessingBooleanParameter
+pub impl Hash for MERAWProcessingBooleanParameter
+pub impl Show for MERAWProcessingBooleanParameter
+pub impl @Foundation.IsNSObject for MERAWProcessingBooleanParameter
+pub impl IsMERAWProcessingBooleanParameter for MERAWProcessingBooleanParameter
+pub impl IsMERAWProcessingParameter for MERAWProcessingBooleanParameter
+pub impl @Objc2Runtime.ObjCObject for MERAWProcessingBooleanParameter
+
+pub struct MERAWProcessingFloatParameter(@Objc2Runtime.Object)
+pub fn MERAWProcessingFloatParameter::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingFloatParameter::access_instance_variables_directly_available() -> Bool
+pub fn MERAWProcessingFloatParameter::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MERAWProcessingFloatParameter::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingFloatParameter::alloc_available() -> Bool
+pub fn MERAWProcessingFloatParameter::as_merawprocessingfloatparameter(Self) -> Self
+pub fn MERAWProcessingFloatParameter::as_merawprocessingparameter(Self) -> MERAWProcessingParameter
+pub fn MERAWProcessingFloatParameter::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MERAWProcessingFloatParameter::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MERAWProcessingFloatParameter::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingFloatParameter::automatically_notifies_observers_for_key_available() -> Bool
+pub fn MERAWProcessingFloatParameter::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingFloatParameter::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn MERAWProcessingFloatParameter::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingFloatParameter::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] MERAWProcessingFloatParameter::cast(S) -> Self?
+pub fn MERAWProcessingFloatParameter::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingFloatParameter::class_available() -> Bool
+pub fn MERAWProcessingFloatParameter::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingFloatParameter::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn MERAWProcessingFloatParameter::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingFloatParameter::class_for_keyed_unarchiver_available() -> Bool
+pub fn MERAWProcessingFloatParameter::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingFloatParameter::conforms_to_protocol_available() -> Bool
+pub fn MERAWProcessingFloatParameter::current_value(Self) -> Double raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingFloatParameter::current_value_available() -> Bool
+pub fn MERAWProcessingFloatParameter::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingFloatParameter::debug_description_available() -> Bool
+pub fn MERAWProcessingFloatParameter::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingFloatParameter::description_available() -> Bool
+pub fn MERAWProcessingFloatParameter::equal(Self, Self) -> Bool
+pub fn MERAWProcessingFloatParameter::from_object(@Objc2Runtime.Object) -> Self
+pub fn MERAWProcessingFloatParameter::has_camera_value(Self) -> (Bool, Double) raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingFloatParameter::has_camera_value_available() -> Bool
+pub fn MERAWProcessingFloatParameter::has_neutral_value(Self) -> (Bool, Double) raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingFloatParameter::has_neutral_value_available() -> Bool
+pub fn MERAWProcessingFloatParameter::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingFloatParameter::hash_available() -> Bool
+pub fn MERAWProcessingFloatParameter::hash_combine(Self, Hasher) -> Unit
+pub fn MERAWProcessingFloatParameter::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingFloatParameter::init_available() -> Bool
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString, S3 : @Foundation.ToNSString] MERAWProcessingFloatParameter::init_with_name(Self, S, key~ : S2, description~ : S3, initial_value~ : Double, maximum~ : Double, minimum~ : Double) -> Self raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingFloatParameter::init_with_name_available() -> Bool
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString, S3 : @Foundation.ToNSString] MERAWProcessingFloatParameter::init_with_name_key_description_initial_value_maximum_minimum_camera_value(Self, S, S2, S3, Double, Double, Double, Double) -> Self raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingFloatParameter::init_with_name_key_description_initial_value_maximum_minimum_camera_value_available() -> Bool
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString, S3 : @Foundation.ToNSString] MERAWProcessingFloatParameter::init_with_name_key_description_initial_value_maximum_minimum_neutral_value(Self, S, S2, S3, Double, Double, Double, Double) -> Self raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingFloatParameter::init_with_name_key_description_initial_value_maximum_minimum_neutral_value_available() -> Bool
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString, S3 : @Foundation.ToNSString] MERAWProcessingFloatParameter::init_with_name_key_description_initial_value_maximum_minimum_neutral_value_camera_value(Self, S, S2, S3, Double, Double, Double, Double, Double) -> Self raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingFloatParameter::init_with_name_key_description_initial_value_maximum_minimum_neutral_value_camera_value_available() -> Bool
+pub fn MERAWProcessingFloatParameter::initial_value(Self) -> Double raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingFloatParameter::initial_value_available() -> Bool
+pub fn MERAWProcessingFloatParameter::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingFloatParameter::initialize_available() -> Bool
+pub fn MERAWProcessingFloatParameter::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingFloatParameter::instance_method_signature_for_selector_available() -> Bool
+pub fn MERAWProcessingFloatParameter::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingFloatParameter::instances_respond_to_selector_available() -> Bool
+pub fn MERAWProcessingFloatParameter::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingFloatParameter::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] MERAWProcessingFloatParameter::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingFloatParameter::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn MERAWProcessingFloatParameter::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingFloatParameter::load_available() -> Bool
+pub fn MERAWProcessingFloatParameter::maximum_value(Self) -> Double raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingFloatParameter::maximum_value_available() -> Bool
+pub fn MERAWProcessingFloatParameter::minimum_value(Self) -> Double raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingFloatParameter::minimum_value_available() -> Bool
+pub fn MERAWProcessingFloatParameter::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingFloatParameter::new_available() -> Bool
+pub fn MERAWProcessingFloatParameter::not_equal(Self, Self) -> Bool
+pub fn MERAWProcessingFloatParameter::output(Self, &Logger) -> Unit
+pub fn MERAWProcessingFloatParameter::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingFloatParameter::resolve_class_method_available() -> Bool
+pub fn MERAWProcessingFloatParameter::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingFloatParameter::resolve_instance_method_available() -> Bool
+pub fn MERAWProcessingFloatParameter::set_current_value(Self, Double) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingFloatParameter::set_current_value_available() -> Bool
+pub fn[S : @Foundation.ToNSString] MERAWProcessingFloatParameter::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingFloatParameter::set_keys_available() -> Bool
+pub fn MERAWProcessingFloatParameter::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingFloatParameter::set_version_available() -> Bool
+pub fn MERAWProcessingFloatParameter::static_class() -> @Objc2Runtime.Class?
+pub fn MERAWProcessingFloatParameter::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingFloatParameter::superclass_available() -> Bool
+pub fn MERAWProcessingFloatParameter::tap(Self, (Self) -> Unit) -> Self
+pub fn MERAWProcessingFloatParameter::to_string(Self) -> String
+pub fn MERAWProcessingFloatParameter::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingFloatParameter::use_stored_accessor_available() -> Bool
+pub fn MERAWProcessingFloatParameter::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingFloatParameter::version_available() -> Bool
+pub impl Eq for MERAWProcessingFloatParameter
+pub impl Hash for MERAWProcessingFloatParameter
+pub impl Show for MERAWProcessingFloatParameter
+pub impl @Foundation.IsNSObject for MERAWProcessingFloatParameter
+pub impl IsMERAWProcessingFloatParameter for MERAWProcessingFloatParameter
+pub impl IsMERAWProcessingParameter for MERAWProcessingFloatParameter
+pub impl @Objc2Runtime.ObjCObject for MERAWProcessingFloatParameter
+
+pub struct MERAWProcessingIntegerParameter(@Objc2Runtime.Object)
+pub fn MERAWProcessingIntegerParameter::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingIntegerParameter::access_instance_variables_directly_available() -> Bool
+pub fn MERAWProcessingIntegerParameter::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MERAWProcessingIntegerParameter::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingIntegerParameter::alloc_available() -> Bool
+pub fn MERAWProcessingIntegerParameter::as_merawprocessingintegerparameter(Self) -> Self
+pub fn MERAWProcessingIntegerParameter::as_merawprocessingparameter(Self) -> MERAWProcessingParameter
+pub fn MERAWProcessingIntegerParameter::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MERAWProcessingIntegerParameter::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MERAWProcessingIntegerParameter::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingIntegerParameter::automatically_notifies_observers_for_key_available() -> Bool
+pub fn MERAWProcessingIntegerParameter::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingIntegerParameter::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn MERAWProcessingIntegerParameter::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingIntegerParameter::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] MERAWProcessingIntegerParameter::cast(S) -> Self?
+pub fn MERAWProcessingIntegerParameter::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingIntegerParameter::class_available() -> Bool
+pub fn MERAWProcessingIntegerParameter::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingIntegerParameter::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn MERAWProcessingIntegerParameter::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingIntegerParameter::class_for_keyed_unarchiver_available() -> Bool
+pub fn MERAWProcessingIntegerParameter::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingIntegerParameter::conforms_to_protocol_available() -> Bool
+pub fn MERAWProcessingIntegerParameter::current_value(Self) -> Int64 raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingIntegerParameter::current_value_available() -> Bool
+pub fn MERAWProcessingIntegerParameter::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingIntegerParameter::debug_description_available() -> Bool
+pub fn MERAWProcessingIntegerParameter::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingIntegerParameter::description_available() -> Bool
+pub fn MERAWProcessingIntegerParameter::equal(Self, Self) -> Bool
+pub fn MERAWProcessingIntegerParameter::from_object(@Objc2Runtime.Object) -> Self
+pub fn MERAWProcessingIntegerParameter::has_camera_value(Self) -> (Bool, Int64) raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingIntegerParameter::has_camera_value_available() -> Bool
+pub fn MERAWProcessingIntegerParameter::has_neutral_value(Self) -> (Bool, Int64) raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingIntegerParameter::has_neutral_value_available() -> Bool
+pub fn MERAWProcessingIntegerParameter::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingIntegerParameter::hash_available() -> Bool
+pub fn MERAWProcessingIntegerParameter::hash_combine(Self, Hasher) -> Unit
+pub fn MERAWProcessingIntegerParameter::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingIntegerParameter::init_available() -> Bool
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString, S3 : @Foundation.ToNSString] MERAWProcessingIntegerParameter::init_with_name(Self, S, key~ : S2, description~ : S3, initial_value~ : Int64, maximum~ : Int64, minimum~ : Int64) -> Self raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingIntegerParameter::init_with_name_available() -> Bool
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString, S3 : @Foundation.ToNSString] MERAWProcessingIntegerParameter::init_with_name_key_description_initial_value_maximum_minimum_camera_value(Self, S, S2, S3, Int64, Int64, Int64, Int64) -> Self raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingIntegerParameter::init_with_name_key_description_initial_value_maximum_minimum_camera_value_available() -> Bool
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString, S3 : @Foundation.ToNSString] MERAWProcessingIntegerParameter::init_with_name_key_description_initial_value_maximum_minimum_neutral_value(Self, S, S2, S3, Int64, Int64, Int64, Int64) -> Self raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingIntegerParameter::init_with_name_key_description_initial_value_maximum_minimum_neutral_value_available() -> Bool
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString, S3 : @Foundation.ToNSString] MERAWProcessingIntegerParameter::init_with_name_key_description_initial_value_maximum_minimum_neutral_value_camera_value(Self, S, S2, S3, Int64, Int64, Int64, Int64, Int64) -> Self raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingIntegerParameter::init_with_name_key_description_initial_value_maximum_minimum_neutral_value_camera_value_available() -> Bool
+pub fn MERAWProcessingIntegerParameter::initial_value(Self) -> Int64 raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingIntegerParameter::initial_value_available() -> Bool
+pub fn MERAWProcessingIntegerParameter::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingIntegerParameter::initialize_available() -> Bool
+pub fn MERAWProcessingIntegerParameter::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingIntegerParameter::instance_method_signature_for_selector_available() -> Bool
+pub fn MERAWProcessingIntegerParameter::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingIntegerParameter::instances_respond_to_selector_available() -> Bool
+pub fn MERAWProcessingIntegerParameter::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingIntegerParameter::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] MERAWProcessingIntegerParameter::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingIntegerParameter::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn MERAWProcessingIntegerParameter::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingIntegerParameter::load_available() -> Bool
+pub fn MERAWProcessingIntegerParameter::maximum_value(Self) -> Int64 raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingIntegerParameter::maximum_value_available() -> Bool
+pub fn MERAWProcessingIntegerParameter::minimum_value(Self) -> Int64 raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingIntegerParameter::minimum_value_available() -> Bool
+pub fn MERAWProcessingIntegerParameter::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingIntegerParameter::new_available() -> Bool
+pub fn MERAWProcessingIntegerParameter::not_equal(Self, Self) -> Bool
+pub fn MERAWProcessingIntegerParameter::output(Self, &Logger) -> Unit
+pub fn MERAWProcessingIntegerParameter::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingIntegerParameter::resolve_class_method_available() -> Bool
+pub fn MERAWProcessingIntegerParameter::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingIntegerParameter::resolve_instance_method_available() -> Bool
+pub fn MERAWProcessingIntegerParameter::set_current_value(Self, Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingIntegerParameter::set_current_value_available() -> Bool
+pub fn[S : @Foundation.ToNSString] MERAWProcessingIntegerParameter::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingIntegerParameter::set_keys_available() -> Bool
+pub fn MERAWProcessingIntegerParameter::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingIntegerParameter::set_version_available() -> Bool
+pub fn MERAWProcessingIntegerParameter::static_class() -> @Objc2Runtime.Class?
+pub fn MERAWProcessingIntegerParameter::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingIntegerParameter::superclass_available() -> Bool
+pub fn MERAWProcessingIntegerParameter::tap(Self, (Self) -> Unit) -> Self
+pub fn MERAWProcessingIntegerParameter::to_string(Self) -> String
+pub fn MERAWProcessingIntegerParameter::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingIntegerParameter::use_stored_accessor_available() -> Bool
+pub fn MERAWProcessingIntegerParameter::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingIntegerParameter::version_available() -> Bool
+pub impl Eq for MERAWProcessingIntegerParameter
+pub impl Hash for MERAWProcessingIntegerParameter
+pub impl Show for MERAWProcessingIntegerParameter
+pub impl @Foundation.IsNSObject for MERAWProcessingIntegerParameter
+pub impl IsMERAWProcessingIntegerParameter for MERAWProcessingIntegerParameter
+pub impl IsMERAWProcessingParameter for MERAWProcessingIntegerParameter
+pub impl @Objc2Runtime.ObjCObject for MERAWProcessingIntegerParameter
+
+pub struct MERAWProcessingListElementParameter(@Objc2Runtime.Object)
+pub fn MERAWProcessingListElementParameter::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingListElementParameter::access_instance_variables_directly_available() -> Bool
+pub fn MERAWProcessingListElementParameter::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MERAWProcessingListElementParameter::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingListElementParameter::alloc_available() -> Bool
+pub fn MERAWProcessingListElementParameter::as_merawprocessinglistelementparameter(Self) -> Self
+pub fn MERAWProcessingListElementParameter::as_merawprocessingparameter(Self) -> MERAWProcessingParameter
+pub fn MERAWProcessingListElementParameter::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MERAWProcessingListElementParameter::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MERAWProcessingListElementParameter::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingListElementParameter::automatically_notifies_observers_for_key_available() -> Bool
+pub fn MERAWProcessingListElementParameter::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingListElementParameter::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn MERAWProcessingListElementParameter::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingListElementParameter::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] MERAWProcessingListElementParameter::cast(S) -> Self?
+pub fn MERAWProcessingListElementParameter::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingListElementParameter::class_available() -> Bool
+pub fn MERAWProcessingListElementParameter::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingListElementParameter::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn MERAWProcessingListElementParameter::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingListElementParameter::class_for_keyed_unarchiver_available() -> Bool
+pub fn MERAWProcessingListElementParameter::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingListElementParameter::conforms_to_protocol_available() -> Bool
+pub fn MERAWProcessingListElementParameter::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingListElementParameter::debug_description_available() -> Bool
+pub fn MERAWProcessingListElementParameter::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingListElementParameter::description_available() -> Bool
+pub fn MERAWProcessingListElementParameter::equal(Self, Self) -> Bool
+pub fn MERAWProcessingListElementParameter::from_object(@Objc2Runtime.Object) -> Self
+pub fn MERAWProcessingListElementParameter::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingListElementParameter::hash_available() -> Bool
+pub fn MERAWProcessingListElementParameter::hash_combine(Self, Hasher) -> Unit
+pub fn MERAWProcessingListElementParameter::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingListElementParameter::init_available() -> Bool
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] MERAWProcessingListElementParameter::init_with_name(Self, S, description~ : S2, element_id~ : Int64) -> Self raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingListElementParameter::init_with_name_available() -> Bool
+pub fn MERAWProcessingListElementParameter::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingListElementParameter::initialize_available() -> Bool
+pub fn MERAWProcessingListElementParameter::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingListElementParameter::instance_method_signature_for_selector_available() -> Bool
+pub fn MERAWProcessingListElementParameter::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingListElementParameter::instances_respond_to_selector_available() -> Bool
+pub fn MERAWProcessingListElementParameter::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingListElementParameter::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] MERAWProcessingListElementParameter::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingListElementParameter::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn MERAWProcessingListElementParameter::list_element_id(Self) -> Int64 raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingListElementParameter::list_element_id_available() -> Bool
+pub fn MERAWProcessingListElementParameter::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingListElementParameter::load_available() -> Bool
+pub fn MERAWProcessingListElementParameter::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingListElementParameter::new_available() -> Bool
+pub fn MERAWProcessingListElementParameter::not_equal(Self, Self) -> Bool
+pub fn MERAWProcessingListElementParameter::output(Self, &Logger) -> Unit
+pub fn MERAWProcessingListElementParameter::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingListElementParameter::resolve_class_method_available() -> Bool
+pub fn MERAWProcessingListElementParameter::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingListElementParameter::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] MERAWProcessingListElementParameter::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingListElementParameter::set_keys_available() -> Bool
+pub fn MERAWProcessingListElementParameter::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingListElementParameter::set_version_available() -> Bool
+pub fn MERAWProcessingListElementParameter::static_class() -> @Objc2Runtime.Class?
+pub fn MERAWProcessingListElementParameter::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingListElementParameter::superclass_available() -> Bool
+pub fn MERAWProcessingListElementParameter::tap(Self, (Self) -> Unit) -> Self
+pub fn MERAWProcessingListElementParameter::to_string(Self) -> String
+pub fn MERAWProcessingListElementParameter::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingListElementParameter::use_stored_accessor_available() -> Bool
+pub fn MERAWProcessingListElementParameter::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingListElementParameter::version_available() -> Bool
+pub impl Eq for MERAWProcessingListElementParameter
+pub impl Hash for MERAWProcessingListElementParameter
+pub impl Show for MERAWProcessingListElementParameter
+pub impl @Foundation.IsNSObject for MERAWProcessingListElementParameter
+pub impl IsMERAWProcessingListElementParameter for MERAWProcessingListElementParameter
+pub impl IsMERAWProcessingParameter for MERAWProcessingListElementParameter
+pub impl @Objc2Runtime.ObjCObject for MERAWProcessingListElementParameter
+
+pub struct MERAWProcessingListParameter(@Objc2Runtime.Object)
+pub fn MERAWProcessingListParameter::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingListParameter::access_instance_variables_directly_available() -> Bool
+pub fn MERAWProcessingListParameter::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MERAWProcessingListParameter::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingListParameter::alloc_available() -> Bool
+pub fn MERAWProcessingListParameter::as_merawprocessinglistparameter(Self) -> Self
+pub fn MERAWProcessingListParameter::as_merawprocessingparameter(Self) -> MERAWProcessingParameter
+pub fn MERAWProcessingListParameter::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MERAWProcessingListParameter::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MERAWProcessingListParameter::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingListParameter::automatically_notifies_observers_for_key_available() -> Bool
+pub fn MERAWProcessingListParameter::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingListParameter::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn MERAWProcessingListParameter::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingListParameter::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] MERAWProcessingListParameter::cast(S) -> Self?
+pub fn MERAWProcessingListParameter::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingListParameter::class_available() -> Bool
+pub fn MERAWProcessingListParameter::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingListParameter::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn MERAWProcessingListParameter::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingListParameter::class_for_keyed_unarchiver_available() -> Bool
+pub fn MERAWProcessingListParameter::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingListParameter::conforms_to_protocol_available() -> Bool
+pub fn MERAWProcessingListParameter::current_value(Self) -> Int64 raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingListParameter::current_value_available() -> Bool
+pub fn MERAWProcessingListParameter::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingListParameter::debug_description_available() -> Bool
+pub fn MERAWProcessingListParameter::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingListParameter::description_available() -> Bool
+pub fn MERAWProcessingListParameter::equal(Self, Self) -> Bool
+pub fn MERAWProcessingListParameter::from_object(@Objc2Runtime.Object) -> Self
+pub fn MERAWProcessingListParameter::has_camera_value(Self) -> (Bool, Int64) raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingListParameter::has_camera_value_available() -> Bool
+pub fn MERAWProcessingListParameter::has_neutral_value(Self) -> (Bool, Int64) raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingListParameter::has_neutral_value_available() -> Bool
+pub fn MERAWProcessingListParameter::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingListParameter::hash_available() -> Bool
+pub fn MERAWProcessingListParameter::hash_combine(Self, Hasher) -> Unit
+pub fn MERAWProcessingListParameter::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingListParameter::init_available() -> Bool
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString, S3 : @Foundation.ToNSString] MERAWProcessingListParameter::init_with_name(Self, S, key~ : S2, description~ : S3, list~ : @Foundation.NSArrayOf[MERAWProcessingListElementParameter], initial_value~ : Int64) -> Self raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingListParameter::init_with_name_available() -> Bool
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString, S3 : @Foundation.ToNSString] MERAWProcessingListParameter::init_with_name_key_description_list_initial_value_camera_value(Self, S, S2, S3, @Foundation.NSArrayOf[MERAWProcessingListElementParameter], Int64, Int64) -> Self raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingListParameter::init_with_name_key_description_list_initial_value_camera_value_available() -> Bool
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString, S3 : @Foundation.ToNSString] MERAWProcessingListParameter::init_with_name_key_description_list_initial_value_neutral_value(Self, S, S2, S3, @Foundation.NSArrayOf[MERAWProcessingListElementParameter], Int64, Int64) -> Self raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingListParameter::init_with_name_key_description_list_initial_value_neutral_value_available() -> Bool
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString, S3 : @Foundation.ToNSString] MERAWProcessingListParameter::init_with_name_key_description_list_initial_value_neutral_value_camera_value(Self, S, S2, S3, @Foundation.NSArrayOf[MERAWProcessingListElementParameter], Int64, Int64, Int64) -> Self raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingListParameter::init_with_name_key_description_list_initial_value_neutral_value_camera_value_available() -> Bool
+pub fn MERAWProcessingListParameter::initial_value(Self) -> Int64 raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingListParameter::initial_value_available() -> Bool
+pub fn MERAWProcessingListParameter::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingListParameter::initialize_available() -> Bool
+pub fn MERAWProcessingListParameter::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingListParameter::instance_method_signature_for_selector_available() -> Bool
+pub fn MERAWProcessingListParameter::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingListParameter::instances_respond_to_selector_available() -> Bool
+pub fn MERAWProcessingListParameter::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingListParameter::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] MERAWProcessingListParameter::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingListParameter::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn MERAWProcessingListParameter::list_elements(Self) -> @Foundation.NSArrayOf[MERAWProcessingListElementParameter] raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingListParameter::list_elements_available() -> Bool
+pub fn MERAWProcessingListParameter::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingListParameter::load_available() -> Bool
+pub fn MERAWProcessingListParameter::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingListParameter::new_available() -> Bool
+pub fn MERAWProcessingListParameter::not_equal(Self, Self) -> Bool
+pub fn MERAWProcessingListParameter::output(Self, &Logger) -> Unit
+pub fn MERAWProcessingListParameter::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingListParameter::resolve_class_method_available() -> Bool
+pub fn MERAWProcessingListParameter::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingListParameter::resolve_instance_method_available() -> Bool
+pub fn MERAWProcessingListParameter::set_current_value(Self, Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingListParameter::set_current_value_available() -> Bool
+pub fn[S : @Foundation.ToNSString] MERAWProcessingListParameter::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingListParameter::set_keys_available() -> Bool
+pub fn MERAWProcessingListParameter::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingListParameter::set_version_available() -> Bool
+pub fn MERAWProcessingListParameter::static_class() -> @Objc2Runtime.Class?
+pub fn MERAWProcessingListParameter::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingListParameter::superclass_available() -> Bool
+pub fn MERAWProcessingListParameter::tap(Self, (Self) -> Unit) -> Self
+pub fn MERAWProcessingListParameter::to_string(Self) -> String
+pub fn MERAWProcessingListParameter::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingListParameter::use_stored_accessor_available() -> Bool
+pub fn MERAWProcessingListParameter::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingListParameter::version_available() -> Bool
+pub impl Eq for MERAWProcessingListParameter
+pub impl Hash for MERAWProcessingListParameter
+pub impl Show for MERAWProcessingListParameter
+pub impl @Foundation.IsNSObject for MERAWProcessingListParameter
+pub impl IsMERAWProcessingListParameter for MERAWProcessingListParameter
+pub impl IsMERAWProcessingParameter for MERAWProcessingListParameter
+pub impl @Objc2Runtime.ObjCObject for MERAWProcessingListParameter
+
+pub struct MERAWProcessingParameter(@Objc2Runtime.Object)
+pub fn MERAWProcessingParameter::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingParameter::access_instance_variables_directly_available() -> Bool
+pub fn MERAWProcessingParameter::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MERAWProcessingParameter::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingParameter::alloc_available() -> Bool
+pub fn MERAWProcessingParameter::as_merawprocessingparameter(Self) -> Self
+pub fn MERAWProcessingParameter::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MERAWProcessingParameter::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MERAWProcessingParameter::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingParameter::automatically_notifies_observers_for_key_available() -> Bool
+pub fn MERAWProcessingParameter::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingParameter::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn MERAWProcessingParameter::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingParameter::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] MERAWProcessingParameter::cast(S) -> Self?
+pub fn MERAWProcessingParameter::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingParameter::class_available() -> Bool
+pub fn MERAWProcessingParameter::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingParameter::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn MERAWProcessingParameter::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingParameter::class_for_keyed_unarchiver_available() -> Bool
+pub fn MERAWProcessingParameter::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingParameter::conforms_to_protocol_available() -> Bool
+pub fn MERAWProcessingParameter::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingParameter::debug_description_available() -> Bool
+pub fn MERAWProcessingParameter::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingParameter::description_available() -> Bool
+pub fn MERAWProcessingParameter::enabled(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingParameter::enabled_available() -> Bool
+pub fn MERAWProcessingParameter::equal(Self, Self) -> Bool
+pub fn MERAWProcessingParameter::from_object(@Objc2Runtime.Object) -> Self
+pub fn MERAWProcessingParameter::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingParameter::hash_available() -> Bool
+pub fn MERAWProcessingParameter::hash_combine(Self, Hasher) -> Unit
+pub fn MERAWProcessingParameter::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingParameter::init_available() -> Bool
+pub fn MERAWProcessingParameter::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingParameter::initialize_available() -> Bool
+pub fn MERAWProcessingParameter::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingParameter::instance_method_signature_for_selector_available() -> Bool
+pub fn MERAWProcessingParameter::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingParameter::instances_respond_to_selector_available() -> Bool
+pub fn MERAWProcessingParameter::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingParameter::is_subclass_of_class_available() -> Bool
+pub fn MERAWProcessingParameter::key(Self) -> String raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingParameter::key_available() -> Bool
+pub fn[S : @Foundation.ToNSString] MERAWProcessingParameter::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingParameter::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn MERAWProcessingParameter::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingParameter::load_available() -> Bool
+pub fn MERAWProcessingParameter::long_description(Self) -> String raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingParameter::long_description_available() -> Bool
+pub fn MERAWProcessingParameter::name(Self) -> String raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingParameter::name_available() -> Bool
+pub fn MERAWProcessingParameter::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingParameter::new_available() -> Bool
+pub fn MERAWProcessingParameter::not_equal(Self, Self) -> Bool
+pub fn MERAWProcessingParameter::output(Self, &Logger) -> Unit
+pub fn MERAWProcessingParameter::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingParameter::resolve_class_method_available() -> Bool
+pub fn MERAWProcessingParameter::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingParameter::resolve_instance_method_available() -> Bool
+pub fn MERAWProcessingParameter::set_enabled(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingParameter::set_enabled_available() -> Bool
+pub fn[S : @Foundation.ToNSString] MERAWProcessingParameter::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingParameter::set_keys_available() -> Bool
+pub fn MERAWProcessingParameter::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingParameter::set_version_available() -> Bool
+pub fn MERAWProcessingParameter::static_class() -> @Objc2Runtime.Class?
+pub fn MERAWProcessingParameter::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingParameter::superclass_available() -> Bool
+pub fn MERAWProcessingParameter::tap(Self, (Self) -> Unit) -> Self
+pub fn MERAWProcessingParameter::to_string(Self) -> String
+pub fn MERAWProcessingParameter::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingParameter::use_stored_accessor_available() -> Bool
+pub fn MERAWProcessingParameter::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingParameter::version_available() -> Bool
+pub impl Eq for MERAWProcessingParameter
+pub impl Hash for MERAWProcessingParameter
+pub impl Show for MERAWProcessingParameter
+pub impl @Foundation.IsNSObject for MERAWProcessingParameter
+pub impl IsMERAWProcessingParameter for MERAWProcessingParameter
+pub impl @Objc2Runtime.ObjCObject for MERAWProcessingParameter
+
+pub struct MERAWProcessingSubGroupParameter(@Objc2Runtime.Object)
+pub fn MERAWProcessingSubGroupParameter::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingSubGroupParameter::access_instance_variables_directly_available() -> Bool
+pub fn MERAWProcessingSubGroupParameter::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MERAWProcessingSubGroupParameter::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingSubGroupParameter::alloc_available() -> Bool
+pub fn MERAWProcessingSubGroupParameter::as_merawprocessingparameter(Self) -> MERAWProcessingParameter
+pub fn MERAWProcessingSubGroupParameter::as_merawprocessingsubgroupparameter(Self) -> Self
+pub fn MERAWProcessingSubGroupParameter::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MERAWProcessingSubGroupParameter::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MERAWProcessingSubGroupParameter::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingSubGroupParameter::automatically_notifies_observers_for_key_available() -> Bool
+pub fn MERAWProcessingSubGroupParameter::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingSubGroupParameter::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn MERAWProcessingSubGroupParameter::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingSubGroupParameter::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] MERAWProcessingSubGroupParameter::cast(S) -> Self?
+pub fn MERAWProcessingSubGroupParameter::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingSubGroupParameter::class_available() -> Bool
+pub fn MERAWProcessingSubGroupParameter::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingSubGroupParameter::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn MERAWProcessingSubGroupParameter::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingSubGroupParameter::class_for_keyed_unarchiver_available() -> Bool
+pub fn MERAWProcessingSubGroupParameter::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingSubGroupParameter::conforms_to_protocol_available() -> Bool
+pub fn MERAWProcessingSubGroupParameter::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingSubGroupParameter::debug_description_available() -> Bool
+pub fn MERAWProcessingSubGroupParameter::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingSubGroupParameter::description_available() -> Bool
+pub fn MERAWProcessingSubGroupParameter::equal(Self, Self) -> Bool
+pub fn MERAWProcessingSubGroupParameter::from_object(@Objc2Runtime.Object) -> Self
+pub fn MERAWProcessingSubGroupParameter::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingSubGroupParameter::hash_available() -> Bool
+pub fn MERAWProcessingSubGroupParameter::hash_combine(Self, Hasher) -> Unit
+pub fn MERAWProcessingSubGroupParameter::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingSubGroupParameter::init_available() -> Bool
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] MERAWProcessingSubGroupParameter::init_with_name(Self, S, description~ : S2, parameters~ : @Foundation.NSArrayOf[MERAWProcessingParameter]) -> Self raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingSubGroupParameter::init_with_name_available() -> Bool
+pub fn MERAWProcessingSubGroupParameter::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingSubGroupParameter::initialize_available() -> Bool
+pub fn MERAWProcessingSubGroupParameter::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingSubGroupParameter::instance_method_signature_for_selector_available() -> Bool
+pub fn MERAWProcessingSubGroupParameter::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingSubGroupParameter::instances_respond_to_selector_available() -> Bool
+pub fn MERAWProcessingSubGroupParameter::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingSubGroupParameter::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] MERAWProcessingSubGroupParameter::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingSubGroupParameter::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn MERAWProcessingSubGroupParameter::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingSubGroupParameter::load_available() -> Bool
+pub fn MERAWProcessingSubGroupParameter::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingSubGroupParameter::new_available() -> Bool
+pub fn MERAWProcessingSubGroupParameter::not_equal(Self, Self) -> Bool
+pub fn MERAWProcessingSubGroupParameter::output(Self, &Logger) -> Unit
+pub fn MERAWProcessingSubGroupParameter::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingSubGroupParameter::resolve_class_method_available() -> Bool
+pub fn MERAWProcessingSubGroupParameter::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingSubGroupParameter::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] MERAWProcessingSubGroupParameter::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingSubGroupParameter::set_keys_available() -> Bool
+pub fn MERAWProcessingSubGroupParameter::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingSubGroupParameter::set_version_available() -> Bool
+pub fn MERAWProcessingSubGroupParameter::static_class() -> @Objc2Runtime.Class?
+pub fn MERAWProcessingSubGroupParameter::sub_group_parameters(Self) -> @Foundation.NSArrayOf[MERAWProcessingParameter] raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingSubGroupParameter::sub_group_parameters_available() -> Bool
+pub fn MERAWProcessingSubGroupParameter::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingSubGroupParameter::superclass_available() -> Bool
+pub fn MERAWProcessingSubGroupParameter::tap(Self, (Self) -> Unit) -> Self
+pub fn MERAWProcessingSubGroupParameter::to_string(Self) -> String
+pub fn MERAWProcessingSubGroupParameter::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingSubGroupParameter::use_stored_accessor_available() -> Bool
+pub fn MERAWProcessingSubGroupParameter::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessingSubGroupParameter::version_available() -> Bool
+pub impl Eq for MERAWProcessingSubGroupParameter
+pub impl Hash for MERAWProcessingSubGroupParameter
+pub impl Show for MERAWProcessingSubGroupParameter
+pub impl @Foundation.IsNSObject for MERAWProcessingSubGroupParameter
+pub impl IsMERAWProcessingParameter for MERAWProcessingSubGroupParameter
+pub impl IsMERAWProcessingSubGroupParameter for MERAWProcessingSubGroupParameter
+pub impl @Objc2Runtime.ObjCObject for MERAWProcessingSubGroupParameter
+
+pub struct MERAWProcessor(@Objc2Runtime.Object)
+pub fn MERAWProcessor::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MERAWProcessor::as_merawprocessor(Self) -> Self
+pub fn MERAWProcessor::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] MERAWProcessor::cast(S) -> Self?
+pub fn MERAWProcessor::equal(Self, Self) -> Bool
+pub fn MERAWProcessor::from_object(@Objc2Runtime.Object) -> Self
+pub fn MERAWProcessor::hash(Self) -> Int32
+pub fn MERAWProcessor::hash_combine(Self, Hasher) -> Unit
+pub fn MERAWProcessor::is_ready_for_more_media_data(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessor::is_ready_for_more_media_data_available() -> Bool
+pub fn MERAWProcessor::metadata_for_sidecar_file(Self) -> @Foundation.NSData raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessor::metadata_for_sidecar_file_available() -> Bool
+pub fn MERAWProcessor::metal_device_registry_id(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessor::metal_device_registry_id_available() -> Bool
+pub fn MERAWProcessor::not_equal(Self, Self) -> Bool
+pub fn MERAWProcessor::on_is_ready_for_more_media_data(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn MERAWProcessor::on_metadata_for_sidecar_file(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSData?) -> @Objc2Runtime.ClassDecl
+pub fn MERAWProcessor::on_metal_device_registry_id(@Objc2Runtime.ClassDecl, (Self) -> UInt64) -> @Objc2Runtime.ClassDecl
+pub fn MERAWProcessor::on_output_color_attachments(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSDictionary?) -> @Objc2Runtime.ClassDecl
+pub fn MERAWProcessor::on_process_frame_from_image_buffer(@Objc2Runtime.ClassDecl, (Self, @CoreVideo.CVPixelBuffer, @Objc2Runtime.Block) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MERAWProcessor::on_processing_parameters(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSArray?) -> @Objc2Runtime.ClassDecl
+pub fn MERAWProcessor::on_set_metal_device_registry_id(@Objc2Runtime.ClassDecl, (Self, UInt64) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MERAWProcessor::output(Self, &Logger) -> Unit
+pub fn MERAWProcessor::output_color_attachments(Self) -> @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSObject] raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessor::output_color_attachments_available() -> Bool
+pub fn MERAWProcessor::process_frame_from_image_buffer(Self, @CoreVideo.CVPixelBuffer, (@CoreVideo.CVPixelBuffer, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessor::process_frame_from_image_buffer_raw(Self, @CoreVideo.CVPixelBuffer, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessor::process_frame_from_image_buffer_raw_available() -> Bool
+pub fn MERAWProcessor::processing_parameters(Self) -> @Foundation.NSArrayOf[MERAWProcessingParameter] raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessor::processing_parameters_available() -> Bool
+pub fn MERAWProcessor::set_metal_device_registry_id(Self, UInt64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessor::set_metal_device_registry_id_available() -> Bool
+pub fn MERAWProcessor::static_class() -> @Objc2Runtime.Class?
+pub fn MERAWProcessor::tap(Self, (Self) -> Unit) -> Self
+pub fn MERAWProcessor::to_string(Self) -> String
+pub impl Eq for MERAWProcessor
+pub impl Hash for MERAWProcessor
+pub impl Show for MERAWProcessor
+pub impl IsMERAWProcessor for MERAWProcessor
+pub impl @Objc2Runtime.ObjCObject for MERAWProcessor
+
+pub struct MERAWProcessorExtension(@Objc2Runtime.Object)
+pub fn MERAWProcessorExtension::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MERAWProcessorExtension::as_merawprocessorextension(Self) -> Self
+pub fn MERAWProcessorExtension::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] MERAWProcessorExtension::cast(S) -> Self?
+pub fn MERAWProcessorExtension::equal(Self, Self) -> Bool
+pub fn MERAWProcessorExtension::from_object(@Objc2Runtime.Object) -> Self
+pub fn MERAWProcessorExtension::hash(Self) -> Int32
+pub fn MERAWProcessorExtension::hash_combine(Self, Hasher) -> Unit
+pub fn MERAWProcessorExtension::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessorExtension::init_available() -> Bool
+pub fn MERAWProcessorExtension::not_equal(Self, Self) -> Bool
+pub fn MERAWProcessorExtension::on_processor_with_format_description(@Objc2Runtime.ClassDecl, (Self, @CoreMedia.CMVideoFormatDescription, MERAWProcessorPixelBufferManager, @Objc2Runtime.Ptr) -> MERAWProcessor?) -> @Objc2Runtime.ClassDecl
+pub fn MERAWProcessorExtension::output(Self, &Logger) -> Unit
+pub fn MERAWProcessorExtension::processor_with_format_description(Self, @CoreMedia.CMVideoFormatDescription, extension_pixel_buffer_manager~ : MERAWProcessorPixelBufferManager) -> MERAWProcessor raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessorExtension::processor_with_format_description_available() -> Bool
+pub fn MERAWProcessorExtension::static_class() -> @Objc2Runtime.Class?
+pub fn MERAWProcessorExtension::tap(Self, (Self) -> Unit) -> Self
+pub fn MERAWProcessorExtension::to_string(Self) -> String
+pub impl Eq for MERAWProcessorExtension
+pub impl Hash for MERAWProcessorExtension
+pub impl Show for MERAWProcessorExtension
+pub impl IsMERAWProcessorExtension for MERAWProcessorExtension
+pub impl @Objc2Runtime.ObjCObject for MERAWProcessorExtension
+
+pub struct MERAWProcessorPixelBufferManager(@Objc2Runtime.Object)
+pub fn MERAWProcessorPixelBufferManager::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessorPixelBufferManager::access_instance_variables_directly_available() -> Bool
+pub fn MERAWProcessorPixelBufferManager::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MERAWProcessorPixelBufferManager::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessorPixelBufferManager::alloc_available() -> Bool
+pub fn MERAWProcessorPixelBufferManager::as_merawprocessorpixelbuffermanager(Self) -> Self
+pub fn MERAWProcessorPixelBufferManager::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MERAWProcessorPixelBufferManager::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MERAWProcessorPixelBufferManager::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessorPixelBufferManager::automatically_notifies_observers_for_key_available() -> Bool
+pub fn MERAWProcessorPixelBufferManager::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessorPixelBufferManager::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn MERAWProcessorPixelBufferManager::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessorPixelBufferManager::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] MERAWProcessorPixelBufferManager::cast(S) -> Self?
+pub fn MERAWProcessorPixelBufferManager::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessorPixelBufferManager::class_available() -> Bool
+pub fn MERAWProcessorPixelBufferManager::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessorPixelBufferManager::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn MERAWProcessorPixelBufferManager::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessorPixelBufferManager::class_for_keyed_unarchiver_available() -> Bool
+pub fn MERAWProcessorPixelBufferManager::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessorPixelBufferManager::conforms_to_protocol_available() -> Bool
+pub fn MERAWProcessorPixelBufferManager::create_pixel_buffer(Self) -> @CoreVideo.CVPixelBuffer raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessorPixelBufferManager::create_pixel_buffer_available() -> Bool
+pub fn MERAWProcessorPixelBufferManager::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessorPixelBufferManager::debug_description_available() -> Bool
+pub fn MERAWProcessorPixelBufferManager::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessorPixelBufferManager::description_available() -> Bool
+pub fn MERAWProcessorPixelBufferManager::equal(Self, Self) -> Bool
+pub fn MERAWProcessorPixelBufferManager::from_object(@Objc2Runtime.Object) -> Self
+pub fn MERAWProcessorPixelBufferManager::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessorPixelBufferManager::hash_available() -> Bool
+pub fn MERAWProcessorPixelBufferManager::hash_combine(Self, Hasher) -> Unit
+pub fn MERAWProcessorPixelBufferManager::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessorPixelBufferManager::init_available() -> Bool
+pub fn MERAWProcessorPixelBufferManager::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessorPixelBufferManager::initialize_available() -> Bool
+pub fn MERAWProcessorPixelBufferManager::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessorPixelBufferManager::instance_method_signature_for_selector_available() -> Bool
+pub fn MERAWProcessorPixelBufferManager::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessorPixelBufferManager::instances_respond_to_selector_available() -> Bool
+pub fn MERAWProcessorPixelBufferManager::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessorPixelBufferManager::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] MERAWProcessorPixelBufferManager::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessorPixelBufferManager::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn MERAWProcessorPixelBufferManager::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessorPixelBufferManager::load_available() -> Bool
+pub fn MERAWProcessorPixelBufferManager::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessorPixelBufferManager::new_available() -> Bool
+pub fn MERAWProcessorPixelBufferManager::not_equal(Self, Self) -> Bool
+pub fn MERAWProcessorPixelBufferManager::output(Self, &Logger) -> Unit
+pub fn MERAWProcessorPixelBufferManager::pixel_buffer_attributes(Self) -> @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSObject] raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessorPixelBufferManager::pixel_buffer_attributes_available() -> Bool
+pub fn MERAWProcessorPixelBufferManager::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessorPixelBufferManager::resolve_class_method_available() -> Bool
+pub fn MERAWProcessorPixelBufferManager::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessorPixelBufferManager::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] MERAWProcessorPixelBufferManager::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessorPixelBufferManager::set_keys_available() -> Bool
+pub fn MERAWProcessorPixelBufferManager::set_pixel_buffer_attributes(Self, @Foundation.NSDictionary) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessorPixelBufferManager::set_pixel_buffer_attributes_available() -> Bool
+pub fn MERAWProcessorPixelBufferManager::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessorPixelBufferManager::set_version_available() -> Bool
+pub fn MERAWProcessorPixelBufferManager::static_class() -> @Objc2Runtime.Class?
+pub fn MERAWProcessorPixelBufferManager::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessorPixelBufferManager::superclass_available() -> Bool
+pub fn MERAWProcessorPixelBufferManager::tap(Self, (Self) -> Unit) -> Self
+pub fn MERAWProcessorPixelBufferManager::to_string(Self) -> String
+pub fn MERAWProcessorPixelBufferManager::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessorPixelBufferManager::use_stored_accessor_available() -> Bool
+pub fn MERAWProcessorPixelBufferManager::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn MERAWProcessorPixelBufferManager::version_available() -> Bool
+pub impl Eq for MERAWProcessorPixelBufferManager
+pub impl Hash for MERAWProcessorPixelBufferManager
+pub impl Show for MERAWProcessorPixelBufferManager
+pub impl @Foundation.IsNSObject for MERAWProcessorPixelBufferManager
+pub impl IsMERAWProcessorPixelBufferManager for MERAWProcessorPixelBufferManager
+pub impl @Objc2Runtime.ObjCObject for MERAWProcessorPixelBufferManager
+
+pub struct MESampleCursor(@Objc2Runtime.Object)
+pub fn MESampleCursor::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MESampleCursor::as_mesamplecursor(Self) -> Self
+pub fn MESampleCursor::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] MESampleCursor::cast(S) -> Self?
+pub fn MESampleCursor::chunk_details_returning(Self) -> MESampleCursorChunk raise @Objc2Runtime.CocoaError
+pub fn MESampleCursor::current_sample_duration(Self) -> @CoreMedia.CMTime
+pub fn MESampleCursor::current_sample_format_description(Self) -> @CoreMedia.CMFormatDescription
+pub fn MESampleCursor::decode_time_of_last_sample_reachable_by_forward_stepping_that_is_already_loaded_by_byte_source(Self) -> @CoreMedia.CMTime
+pub fn MESampleCursor::decode_time_stamp(Self) -> @CoreMedia.CMTime
+pub fn MESampleCursor::dependency_info(Self) -> (Bool, Bool, Bool, Bool, Bool, Bool)
+pub fn MESampleCursor::equal(Self, Self) -> Bool
+pub fn MESampleCursor::estimated_sample_location_returning(Self) -> MEEstimatedSampleLocation raise @Objc2Runtime.CocoaError
+pub fn MESampleCursor::from_object(@Objc2Runtime.Object) -> Self
+pub fn MESampleCursor::hash(Self) -> Int32
+pub fn MESampleCursor::hash_combine(Self, Hasher) -> Unit
+pub fn MESampleCursor::hevc_dependency_info(Self) -> MEHEVCDependencyInfo
+pub fn MESampleCursor::load_post_decode_processing_metadata(Self, (@Foundation.NSDictionary?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn MESampleCursor::load_post_decode_processing_metadata_async(Self) -> @Foundation.NSDictionary? raise @Objc2Runtime.CocoaError
+pub fn MESampleCursor::load_post_decode_processing_metadata_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn MESampleCursor::load_sample_buffer_containing_samples_to_end_cursor(Self, Self?, (@CoreMedia.CMSampleBuffer, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub fn MESampleCursor::load_sample_buffer_containing_samples_to_end_cursor_raw(Self, Self?, @Objc2Runtime.Block) -> Unit
+pub fn MESampleCursor::not_equal(Self, Self) -> Bool
+pub fn MESampleCursor::on_chunk_details_returning_error(@Objc2Runtime.ClassDecl, (Self, @Objc2Runtime.Ptr) -> MESampleCursorChunk?) -> @Objc2Runtime.ClassDecl
+pub fn MESampleCursor::on_current_sample_format_description(@Objc2Runtime.ClassDecl, (Self) -> @CoreMedia.CMFormatDescription?) -> @Objc2Runtime.ClassDecl
+pub fn MESampleCursor::on_estimated_sample_location_returning_error(@Objc2Runtime.ClassDecl, (Self, @Objc2Runtime.Ptr) -> MEEstimatedSampleLocation?) -> @Objc2Runtime.ClassDecl
+pub fn MESampleCursor::on_hevc_dependency_info(@Objc2Runtime.ClassDecl, (Self) -> MEHEVCDependencyInfo?) -> @Objc2Runtime.ClassDecl
+pub fn MESampleCursor::on_load_post_decode_processing_metadata_with(@Objc2Runtime.ClassDecl, (Self, (@Foundation.NSDictionary?, @Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MESampleCursor::on_load_sample_buffer_containing_samples_to_end_cursor(@Objc2Runtime.ClassDecl, (Self, Self?, @Objc2Runtime.Block) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MESampleCursor::on_sample_location_returning_error(@Objc2Runtime.ClassDecl, (Self, @Objc2Runtime.Ptr) -> MESampleLocation?) -> @Objc2Runtime.ClassDecl
+pub fn MESampleCursor::on_samples_with_earlier_dtss_may_have_later_ptss_than_cursor(@Objc2Runtime.ClassDecl, (Self, Self) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn MESampleCursor::on_samples_with_later_dtss_may_have_earlier_ptss_than_cursor(@Objc2Runtime.ClassDecl, (Self, Self) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn MESampleCursor::on_step_in_decode_order_by_count(@Objc2Runtime.ClassDecl, (Self, Int64, (Int64, @Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MESampleCursor::on_step_in_presentation_order_by_count(@Objc2Runtime.ClassDecl, (Self, Int64, (Int64, @Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MESampleCursor::output(Self, &Logger) -> Unit
+pub fn MESampleCursor::presentation_time_stamp(Self) -> @CoreMedia.CMTime
+pub fn MESampleCursor::refine_sample_location_refinement_data_refinement_data_length_refined_location(Self, (Int64, Int64), Bytes, UInt64) -> (Int64, Int64) raise @Objc2Runtime.CocoaError
+pub fn MESampleCursor::sample_location_returning(Self) -> MESampleLocation raise @Objc2Runtime.CocoaError
+pub fn MESampleCursor::samples_with_earlier_dtss_may_have_later_ptss_than_cursor(Self, Self) -> Bool
+pub fn MESampleCursor::samples_with_later_dtss_may_have_earlier_ptss_than_cursor(Self, Self) -> Bool
+pub fn MESampleCursor::static_class() -> @Objc2Runtime.Class?
+pub fn MESampleCursor::step_by_decode_time(Self, @CoreMedia.CMTime, (@CoreMedia.CMTime, Bool, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub fn MESampleCursor::step_by_decode_time_raw(Self, @CoreMedia.CMTime, @Objc2Runtime.Block) -> Unit
+pub fn MESampleCursor::step_by_presentation_time(Self, @CoreMedia.CMTime, (@CoreMedia.CMTime, Bool, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub fn MESampleCursor::step_by_presentation_time_raw(Self, @CoreMedia.CMTime, @Objc2Runtime.Block) -> Unit
+pub fn MESampleCursor::step_in_decode_order_by_count(Self, Int64, (Int64, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn MESampleCursor::step_in_decode_order_by_count_async(Self, Int64) -> Int64 raise @Objc2Runtime.CocoaError
+pub fn MESampleCursor::step_in_decode_order_by_count_raw(Self, Int64, @Objc2Runtime.Block) -> Unit
+pub fn MESampleCursor::step_in_presentation_order_by_count(Self, Int64, (Int64, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn MESampleCursor::step_in_presentation_order_by_count_async(Self, Int64) -> Int64 raise @Objc2Runtime.CocoaError
+pub fn MESampleCursor::step_in_presentation_order_by_count_raw(Self, Int64, @Objc2Runtime.Block) -> Unit
+pub fn MESampleCursor::sync_info(Self) -> (Bool, Bool, Bool)
+pub fn MESampleCursor::tap(Self, (Self) -> Unit) -> Self
+pub fn MESampleCursor::to_string(Self) -> String
+pub impl Eq for MESampleCursor
+pub impl Hash for MESampleCursor
+pub impl Show for MESampleCursor
+pub impl IsMESampleCursor for MESampleCursor
+pub impl @Objc2Runtime.ObjCObject for MESampleCursor
+
+pub struct MESampleCursorChunk(@Objc2Runtime.Object)
+pub fn MESampleCursorChunk::access_instance_variables_directly() -> Bool
+pub fn MESampleCursorChunk::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MESampleCursorChunk::alloc() -> Self
+pub fn MESampleCursorChunk::as_mesamplecursorchunk(Self) -> Self
+pub fn MESampleCursorChunk::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MESampleCursorChunk::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MESampleCursorChunk::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MESampleCursorChunk::byte_source(Self) -> MEByteSource
+pub fn MESampleCursorChunk::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MESampleCursorChunk::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MESampleCursorChunk::cast(S) -> Self?
+pub fn MESampleCursorChunk::chunk_info(Self) -> (Int64, Bool, Bool, Bool)
+pub fn MESampleCursorChunk::chunk_storage_range(Self) -> (Int64, Int64)
+pub fn MESampleCursorChunk::class() -> @Objc2Runtime.Class
+pub fn MESampleCursorChunk::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MESampleCursorChunk::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MESampleCursorChunk::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MESampleCursorChunk::debug_description() -> String?
+pub fn MESampleCursorChunk::description() -> String?
+pub fn MESampleCursorChunk::equal(Self, Self) -> Bool
+pub fn MESampleCursorChunk::from_object(@Objc2Runtime.Object) -> Self
+pub fn MESampleCursorChunk::hash() -> UInt64
+pub fn MESampleCursorChunk::hash_combine(Self, Hasher) -> Unit
+pub fn MESampleCursorChunk::init_with_byte_source(Self, MEByteSource, chunk_storage_range~ : (Int64, Int64), chunk_info~ : (Int64, Bool, Bool, Bool), sample_index_within_chunk~ : Int64) -> Self
+pub fn MESampleCursorChunk::initialize() -> Unit
+pub fn MESampleCursorChunk::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MESampleCursorChunk::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MESampleCursorChunk::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MESampleCursorChunk::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MESampleCursorChunk::load() -> Unit
+pub fn MESampleCursorChunk::new_with_byte_source(MEByteSource, chunk_storage_range~ : (Int64, Int64), chunk_info~ : (Int64, Bool, Bool, Bool), sample_index_within_chunk~ : Int64) -> Self
+pub fn MESampleCursorChunk::not_equal(Self, Self) -> Bool
+pub fn MESampleCursorChunk::output(Self, &Logger) -> Unit
+pub fn MESampleCursorChunk::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MESampleCursorChunk::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn MESampleCursorChunk::sample_index_within_chunk(Self) -> Int64
+pub fn[S : @Foundation.ToNSString] MESampleCursorChunk::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MESampleCursorChunk::set_version(Int64) -> Unit
+pub fn MESampleCursorChunk::static_class() -> @Objc2Runtime.Class?
+pub fn MESampleCursorChunk::superclass() -> @Objc2Runtime.Class
+pub fn MESampleCursorChunk::tap(Self, (Self) -> Unit) -> Self
+pub fn MESampleCursorChunk::to_string(Self) -> String
+pub fn MESampleCursorChunk::use_stored_accessor() -> Bool
+pub fn MESampleCursorChunk::version() -> Int64
+pub impl Eq for MESampleCursorChunk
+pub impl Hash for MESampleCursorChunk
+pub impl Show for MESampleCursorChunk
+pub impl @Foundation.IsNSObject for MESampleCursorChunk
+pub impl IsMESampleCursorChunk for MESampleCursorChunk
+pub impl @Objc2Runtime.ObjCObject for MESampleCursorChunk
+
+pub struct MESampleLocation(@Objc2Runtime.Object)
+pub fn MESampleLocation::access_instance_variables_directly() -> Bool
+pub fn MESampleLocation::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MESampleLocation::alloc() -> Self
+pub fn MESampleLocation::as_mesamplelocation(Self) -> Self
+pub fn MESampleLocation::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MESampleLocation::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MESampleLocation::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MESampleLocation::byte_source(Self) -> MEByteSource
+pub fn MESampleLocation::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MESampleLocation::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MESampleLocation::cast(S) -> Self?
+pub fn MESampleLocation::class() -> @Objc2Runtime.Class
+pub fn MESampleLocation::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MESampleLocation::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MESampleLocation::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MESampleLocation::debug_description() -> String?
+pub fn MESampleLocation::description() -> String?
+pub fn MESampleLocation::equal(Self, Self) -> Bool
+pub fn MESampleLocation::from_object(@Objc2Runtime.Object) -> Self
+pub fn MESampleLocation::hash() -> UInt64
+pub fn MESampleLocation::hash_combine(Self, Hasher) -> Unit
+pub fn MESampleLocation::init_with_byte_source(Self, MEByteSource, sample_location~ : (Int64, Int64)) -> Self
+pub fn MESampleLocation::initialize() -> Unit
+pub fn MESampleLocation::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MESampleLocation::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MESampleLocation::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MESampleLocation::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MESampleLocation::load() -> Unit
+pub fn MESampleLocation::new_with_byte_source(MEByteSource, sample_location~ : (Int64, Int64)) -> Self
+pub fn MESampleLocation::not_equal(Self, Self) -> Bool
+pub fn MESampleLocation::output(Self, &Logger) -> Unit
+pub fn MESampleLocation::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MESampleLocation::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn MESampleLocation::sample_location(Self) -> (Int64, Int64)
+pub fn[S : @Foundation.ToNSString] MESampleLocation::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MESampleLocation::set_version(Int64) -> Unit
+pub fn MESampleLocation::static_class() -> @Objc2Runtime.Class?
+pub fn MESampleLocation::superclass() -> @Objc2Runtime.Class
+pub fn MESampleLocation::tap(Self, (Self) -> Unit) -> Self
+pub fn MESampleLocation::to_string(Self) -> String
+pub fn MESampleLocation::use_stored_accessor() -> Bool
+pub fn MESampleLocation::version() -> Int64
+pub impl Eq for MESampleLocation
+pub impl Hash for MESampleLocation
+pub impl Show for MESampleLocation
+pub impl @Foundation.IsNSObject for MESampleLocation
+pub impl IsMESampleLocation for MESampleLocation
+pub impl @Objc2Runtime.ObjCObject for MESampleLocation
+
+pub struct METrackInfo(@Objc2Runtime.Object)
+pub fn METrackInfo::access_instance_variables_directly() -> Bool
+pub fn METrackInfo::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn METrackInfo::alloc() -> Self
+pub fn METrackInfo::as_metrackinfo(Self) -> Self
+pub fn METrackInfo::as_nsobject(Self) -> @Foundation.NSObject
+pub fn METrackInfo::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] METrackInfo::automatically_notifies_observers_for_key(S) -> Bool
+pub fn METrackInfo::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn METrackInfo::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] METrackInfo::cast(S) -> Self?
+pub fn METrackInfo::class() -> @Objc2Runtime.Class
+pub fn METrackInfo::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn METrackInfo::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn METrackInfo::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn METrackInfo::debug_description() -> String?
+pub fn METrackInfo::description() -> String?
+pub fn METrackInfo::equal(Self, Self) -> Bool
+pub fn METrackInfo::extended_language_tag(Self) -> String?
+pub fn METrackInfo::format_descriptions(Self) -> @Foundation.NSArray
+pub fn METrackInfo::from_object(@Objc2Runtime.Object) -> Self
+pub fn METrackInfo::hash() -> UInt64
+pub fn METrackInfo::hash_combine(Self, Hasher) -> Unit
+pub fn METrackInfo::init_with_media_type(Self, @CoreMedia.CMMediaType, track_id~ : Int32, format_descriptions~ : @Foundation.NSArray) -> Self?
+pub fn METrackInfo::initialize() -> Unit
+pub fn METrackInfo::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn METrackInfo::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn METrackInfo::is_enabled(Self) -> Bool
+pub fn METrackInfo::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] METrackInfo::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn METrackInfo::load() -> Unit
+pub fn METrackInfo::media_type(Self) -> @CoreMedia.CMMediaType
+pub fn METrackInfo::natural_size(Self) -> @CoreFoundation.CGSize
+pub fn METrackInfo::natural_timescale(Self) -> Int32
+pub fn METrackInfo::new_with_media_type(@CoreMedia.CMMediaType, track_id~ : Int32, format_descriptions~ : @Foundation.NSArray) -> Self?
+pub fn METrackInfo::nominal_frame_rate(Self) -> Double
+pub fn METrackInfo::not_equal(Self, Self) -> Bool
+pub fn METrackInfo::output(Self, &Logger) -> Unit
+pub fn METrackInfo::preferred_transform(Self) -> @CoreFoundation.CGAffineTransform
+pub fn METrackInfo::requires_frame_reordering(Self) -> Bool
+pub fn METrackInfo::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn METrackInfo::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn METrackInfo::set_enabled(Self, Bool) -> Unit
+pub fn METrackInfo::set_extended_language_tag(Self, @Foundation.NSString?) -> Unit
+pub fn[S : @Foundation.ToNSString] METrackInfo::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn METrackInfo::set_natural_size(Self, @CoreFoundation.CGSize) -> Unit
+pub fn METrackInfo::set_natural_timescale(Self, Int32) -> Unit
+pub fn METrackInfo::set_nominal_frame_rate(Self, Double) -> Unit
+pub fn METrackInfo::set_preferred_transform(Self, @CoreFoundation.CGAffineTransform) -> Unit
+pub fn METrackInfo::set_requires_frame_reordering(Self, Bool) -> Unit
+pub fn METrackInfo::set_track_edits(Self, @Foundation.NSArrayOf[@Foundation.NSValue]?) -> Unit
+pub fn METrackInfo::set_version(Int64) -> Unit
+pub fn METrackInfo::static_class() -> @Objc2Runtime.Class?
+pub fn METrackInfo::superclass() -> @Objc2Runtime.Class
+pub fn METrackInfo::tap(Self, (Self) -> Unit) -> Self
+pub fn METrackInfo::to_string(Self) -> String
+pub fn METrackInfo::track_edits(Self) -> @Foundation.NSArrayOf[@Foundation.NSValue]?
+pub fn METrackInfo::track_id(Self) -> Int32
+pub fn METrackInfo::use_stored_accessor() -> Bool
+pub fn METrackInfo::version() -> Int64
+pub impl Eq for METrackInfo
+pub impl Hash for METrackInfo
+pub impl Show for METrackInfo
+pub impl @Foundation.IsNSObject for METrackInfo
+pub impl IsMETrackInfo for METrackInfo
+pub impl @Objc2Runtime.ObjCObject for METrackInfo
+
+pub struct METrackReader(@Objc2Runtime.Object)
+pub fn METrackReader::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn METrackReader::as_metrackreader(Self) -> Self
+pub fn METrackReader::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] METrackReader::cast(S) -> Self?
+pub fn METrackReader::equal(Self, Self) -> Bool
+pub fn METrackReader::from_object(@Objc2Runtime.Object) -> Self
+pub fn METrackReader::generate_sample_cursor_at_first_sample_in_decode_order(Self, (MESampleCursor?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn METrackReader::generate_sample_cursor_at_first_sample_in_decode_order_async(Self) -> MESampleCursor? raise @Objc2Runtime.CocoaError
+pub fn METrackReader::generate_sample_cursor_at_first_sample_in_decode_order_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn METrackReader::generate_sample_cursor_at_last_sample_in_decode_order(Self, (MESampleCursor?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn METrackReader::generate_sample_cursor_at_last_sample_in_decode_order_async(Self) -> MESampleCursor? raise @Objc2Runtime.CocoaError
+pub fn METrackReader::generate_sample_cursor_at_last_sample_in_decode_order_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn METrackReader::generate_sample_cursor_at_presentation_time_stamp(Self, @CoreMedia.CMTime, (MESampleCursor?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn METrackReader::generate_sample_cursor_at_presentation_time_stamp_async(Self, @CoreMedia.CMTime) -> MESampleCursor? raise @Objc2Runtime.CocoaError
+pub fn METrackReader::generate_sample_cursor_at_presentation_time_stamp_raw(Self, @CoreMedia.CMTime, @Objc2Runtime.Block) -> Unit
+pub fn METrackReader::hash(Self) -> Int32
+pub fn METrackReader::hash_combine(Self, Hasher) -> Unit
+pub fn METrackReader::load_estimated_data_rate(Self, (Double, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub fn METrackReader::load_estimated_data_rate_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn METrackReader::load_metadata(Self, (@Foundation.NSArray?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn METrackReader::load_metadata_async(Self) -> @Foundation.NSArray? raise @Objc2Runtime.CocoaError
+pub fn METrackReader::load_metadata_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn METrackReader::load_total_sample_data_length(Self, (Int64, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn METrackReader::load_total_sample_data_length_async(Self) -> Int64 raise @Objc2Runtime.CocoaError
+pub fn METrackReader::load_total_sample_data_length_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn METrackReader::load_track_info(Self, (METrackInfo?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn METrackReader::load_track_info_async(Self) -> METrackInfo? raise @Objc2Runtime.CocoaError
+pub fn METrackReader::load_track_info_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn METrackReader::load_unedited_duration(Self, (@CoreMedia.CMTime, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub fn METrackReader::load_unedited_duration_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn METrackReader::not_equal(Self, Self) -> Bool
+pub fn METrackReader::on_generate_sample_cursor_at_first_sample_in_decode_order_with(@Objc2Runtime.ClassDecl, (Self, (MESampleCursor?, @Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn METrackReader::on_generate_sample_cursor_at_last_sample_in_decode_order_with(@Objc2Runtime.ClassDecl, (Self, (MESampleCursor?, @Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn METrackReader::on_load_estimated_data_rate_with(@Objc2Runtime.ClassDecl, (Self, @Objc2Runtime.Block) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn METrackReader::on_load_metadata_with(@Objc2Runtime.ClassDecl, (Self, (@Foundation.NSArray?, @Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn METrackReader::on_load_total_sample_data_length_with(@Objc2Runtime.ClassDecl, (Self, (Int64, @Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn METrackReader::on_load_track_info_with(@Objc2Runtime.ClassDecl, (Self, (METrackInfo?, @Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn METrackReader::on_load_unedited_duration_with(@Objc2Runtime.ClassDecl, (Self, @Objc2Runtime.Block) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn METrackReader::output(Self, &Logger) -> Unit
+pub fn METrackReader::static_class() -> @Objc2Runtime.Class?
+pub fn METrackReader::tap(Self, (Self) -> Unit) -> Self
+pub fn METrackReader::to_string(Self) -> String
+pub impl Eq for METrackReader
+pub impl Hash for METrackReader
+pub impl Show for METrackReader
+pub impl IsMETrackReader for METrackReader
+pub impl @Objc2Runtime.ObjCObject for METrackReader
+
+pub struct MEVideoDecoder(@Objc2Runtime.Object)
+pub fn MEVideoDecoder::actual_thread_count(Self) -> Int64
+pub fn MEVideoDecoder::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MEVideoDecoder::as_mevideodecoder(Self) -> Self
+pub fn MEVideoDecoder::as_object(Self) -> @Objc2Runtime.Object
+pub fn MEVideoDecoder::can_accept_format_description(Self, @CoreMedia.CMFormatDescription) -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] MEVideoDecoder::cast(S) -> Self?
+pub fn MEVideoDecoder::content_has_interframe_dependencies(Self) -> Bool
+pub fn MEVideoDecoder::decode_frame_from_sample_buffer(Self, @CoreMedia.CMSampleBuffer, options~ : MEDecodeFrameOptions, completion_handler~ : (@CoreVideo.CVImageBuffer, @Objc2Runtime.Bitflags[MEDecodeFrameStatus], @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub fn MEVideoDecoder::decode_frame_from_sample_buffer_raw(Self, @CoreMedia.CMSampleBuffer, options~ : MEDecodeFrameOptions, completion_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn MEVideoDecoder::equal(Self, Self) -> Bool
+pub fn MEVideoDecoder::from_object(@Objc2Runtime.Object) -> Self
+pub fn MEVideoDecoder::hash(Self) -> Int32
+pub fn MEVideoDecoder::hash_combine(Self, Hasher) -> Unit
+pub fn MEVideoDecoder::is_ready_for_more_media_data(Self) -> Bool
+pub fn MEVideoDecoder::not_equal(Self, Self) -> Bool
+pub fn MEVideoDecoder::on_actual_thread_count(@Objc2Runtime.ClassDecl, (Self) -> Int64) -> @Objc2Runtime.ClassDecl
+pub fn MEVideoDecoder::on_can_accept_format_description(@Objc2Runtime.ClassDecl, (Self, @CoreMedia.CMFormatDescription) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn MEVideoDecoder::on_content_has_interframe_dependencies(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn MEVideoDecoder::on_decode_frame_from_sample_buffer(@Objc2Runtime.ClassDecl, (Self, @CoreMedia.CMSampleBuffer, MEDecodeFrameOptions, @Objc2Runtime.Block) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MEVideoDecoder::on_is_ready_for_more_media_data(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn MEVideoDecoder::on_pixel_formats_with_reduced_resolution_decode_support(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSArray?) -> @Objc2Runtime.ClassDecl
+pub fn MEVideoDecoder::on_produces_raw_output(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn MEVideoDecoder::on_recommended_thread_count(@Objc2Runtime.ClassDecl, (Self) -> Int64) -> @Objc2Runtime.ClassDecl
+pub fn MEVideoDecoder::on_reduced_resolution(@Objc2Runtime.ClassDecl, (Self) -> @CoreFoundation.CGSize) -> @Objc2Runtime.ClassDecl
+pub fn MEVideoDecoder::on_set_recommended_thread_count(@Objc2Runtime.ClassDecl, (Self, Int64) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MEVideoDecoder::on_set_reduced_resolution(@Objc2Runtime.ClassDecl, (Self, @CoreFoundation.CGSize) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MEVideoDecoder::on_supported_pixel_formats_ordered_by_quality(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSArray?) -> @Objc2Runtime.ClassDecl
+pub fn MEVideoDecoder::output(Self, &Logger) -> Unit
+pub fn MEVideoDecoder::pixel_formats_with_reduced_resolution_decode_support(Self) -> @Foundation.NSArrayOf[@Foundation.NSNumber]
+pub fn MEVideoDecoder::produces_raw_output(Self) -> Bool
+pub fn MEVideoDecoder::recommended_thread_count(Self) -> Int64
+pub fn MEVideoDecoder::reduced_resolution(Self) -> @CoreFoundation.CGSize
+pub fn MEVideoDecoder::set_recommended_thread_count(Self, Int64) -> Unit
+pub fn MEVideoDecoder::set_reduced_resolution(Self, @CoreFoundation.CGSize) -> Unit
+pub fn MEVideoDecoder::static_class() -> @Objc2Runtime.Class?
+pub fn MEVideoDecoder::supported_pixel_formats_ordered_by_quality(Self) -> @Foundation.NSArrayOf[@Foundation.NSNumber]
+pub fn MEVideoDecoder::tap(Self, (Self) -> Unit) -> Self
+pub fn MEVideoDecoder::to_string(Self) -> String
+pub impl Eq for MEVideoDecoder
+pub impl Hash for MEVideoDecoder
+pub impl Show for MEVideoDecoder
+pub impl IsMEVideoDecoder for MEVideoDecoder
+pub impl @Objc2Runtime.ObjCObject for MEVideoDecoder
+
+pub struct MEVideoDecoderExtension(@Objc2Runtime.Object)
+pub fn MEVideoDecoderExtension::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MEVideoDecoderExtension::as_mevideodecoderextension(Self) -> Self
+pub fn MEVideoDecoderExtension::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] MEVideoDecoderExtension::cast(S) -> Self?
+pub fn MEVideoDecoderExtension::equal(Self, Self) -> Bool
+pub fn MEVideoDecoderExtension::from_object(@Objc2Runtime.Object) -> Self
+pub fn MEVideoDecoderExtension::hash(Self) -> Int32
+pub fn MEVideoDecoderExtension::hash_combine(Self, Hasher) -> Unit
+pub fn MEVideoDecoderExtension::init(Self) -> Self
+pub fn MEVideoDecoderExtension::not_equal(Self, Self) -> Bool
+pub fn MEVideoDecoderExtension::on_video_decoder_with_codec_type(@Objc2Runtime.ClassDecl, (Self, @CoreMedia.CMVideoCodecType, @CoreMedia.CMVideoFormatDescription, @Foundation.NSDictionary, MEVideoDecoderPixelBufferManager, @Objc2Runtime.Ptr) -> MEVideoDecoder?) -> @Objc2Runtime.ClassDecl
+pub fn MEVideoDecoderExtension::output(Self, &Logger) -> Unit
+pub fn MEVideoDecoderExtension::static_class() -> @Objc2Runtime.Class?
+pub fn MEVideoDecoderExtension::tap(Self, (Self) -> Unit) -> Self
+pub fn MEVideoDecoderExtension::to_string(Self) -> String
+pub fn MEVideoDecoderExtension::video_decoder_with_codec_type(Self, @CoreMedia.CMVideoCodecType, video_format_description~ : @CoreMedia.CMVideoFormatDescription, video_decoder_specifications~ : @Foundation.NSDictionary, extension_decoder_pixel_buffer_manager~ : MEVideoDecoderPixelBufferManager) -> MEVideoDecoder raise @Objc2Runtime.CocoaError
+pub impl Eq for MEVideoDecoderExtension
+pub impl Hash for MEVideoDecoderExtension
+pub impl Show for MEVideoDecoderExtension
+pub impl IsMEVideoDecoderExtension for MEVideoDecoderExtension
+pub impl @Objc2Runtime.ObjCObject for MEVideoDecoderExtension
+
+pub struct MEVideoDecoderPixelBufferManager(@Objc2Runtime.Object)
+pub fn MEVideoDecoderPixelBufferManager::access_instance_variables_directly() -> Bool
+pub fn MEVideoDecoderPixelBufferManager::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MEVideoDecoderPixelBufferManager::alloc() -> Self
+pub fn MEVideoDecoderPixelBufferManager::as_mevideodecoderpixelbuffermanager(Self) -> Self
+pub fn MEVideoDecoderPixelBufferManager::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MEVideoDecoderPixelBufferManager::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MEVideoDecoderPixelBufferManager::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MEVideoDecoderPixelBufferManager::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MEVideoDecoderPixelBufferManager::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MEVideoDecoderPixelBufferManager::cast(S) -> Self?
+pub fn MEVideoDecoderPixelBufferManager::class() -> @Objc2Runtime.Class
+pub fn MEVideoDecoderPixelBufferManager::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MEVideoDecoderPixelBufferManager::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MEVideoDecoderPixelBufferManager::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MEVideoDecoderPixelBufferManager::create_pixel_buffer(Self) -> @CoreVideo.CVPixelBuffer raise @Objc2Runtime.CocoaError
+pub fn MEVideoDecoderPixelBufferManager::debug_description() -> String?
+pub fn MEVideoDecoderPixelBufferManager::description() -> String?
+pub fn MEVideoDecoderPixelBufferManager::equal(Self, Self) -> Bool
+pub fn MEVideoDecoderPixelBufferManager::from_object(@Objc2Runtime.Object) -> Self
+pub fn MEVideoDecoderPixelBufferManager::hash() -> UInt64
+pub fn MEVideoDecoderPixelBufferManager::hash_combine(Self, Hasher) -> Unit
+pub fn MEVideoDecoderPixelBufferManager::init(Self) -> Self
+pub fn MEVideoDecoderPixelBufferManager::initialize() -> Unit
+pub fn MEVideoDecoderPixelBufferManager::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MEVideoDecoderPixelBufferManager::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MEVideoDecoderPixelBufferManager::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MEVideoDecoderPixelBufferManager::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MEVideoDecoderPixelBufferManager::load() -> Unit
+pub fn MEVideoDecoderPixelBufferManager::new() -> Self
+pub fn MEVideoDecoderPixelBufferManager::not_equal(Self, Self) -> Bool
+pub fn MEVideoDecoderPixelBufferManager::output(Self, &Logger) -> Unit
+pub fn MEVideoDecoderPixelBufferManager::pixel_buffer_attributes(Self) -> @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSObject]
+pub fn MEVideoDecoderPixelBufferManager::register_custom_pixel_format(Self, @Foundation.NSDictionary) -> Unit
+pub fn MEVideoDecoderPixelBufferManager::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MEVideoDecoderPixelBufferManager::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] MEVideoDecoderPixelBufferManager::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MEVideoDecoderPixelBufferManager::set_pixel_buffer_attributes(Self, @Foundation.NSDictionary) -> Unit
+pub fn MEVideoDecoderPixelBufferManager::set_version(Int64) -> Unit
+pub fn MEVideoDecoderPixelBufferManager::static_class() -> @Objc2Runtime.Class?
+pub fn MEVideoDecoderPixelBufferManager::superclass() -> @Objc2Runtime.Class
+pub fn MEVideoDecoderPixelBufferManager::tap(Self, (Self) -> Unit) -> Self
+pub fn MEVideoDecoderPixelBufferManager::to_string(Self) -> String
+pub fn MEVideoDecoderPixelBufferManager::use_stored_accessor() -> Bool
+pub fn MEVideoDecoderPixelBufferManager::version() -> Int64
+pub impl Eq for MEVideoDecoderPixelBufferManager
+pub impl Hash for MEVideoDecoderPixelBufferManager
+pub impl Show for MEVideoDecoderPixelBufferManager
+pub impl @Foundation.IsNSObject for MEVideoDecoderPixelBufferManager
+pub impl IsMEVideoDecoderPixelBufferManager for MEVideoDecoderPixelBufferManager
+pub impl @Objc2Runtime.ObjCObject for MEVideoDecoderPixelBufferManager
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsMEByteSource {
+  fn as_mebytesource(Self) -> MEByteSource
+}
+
+pub(open) trait IsMEDecodeFrameOptions {
+  fn as_medecodeframeoptions(Self) -> MEDecodeFrameOptions
+}
+
+pub(open) trait IsMEEstimatedSampleLocation {
+  fn as_meestimatedsamplelocation(Self) -> MEEstimatedSampleLocation
+}
+
+pub(open) trait IsMEFileInfo {
+  fn as_mefileinfo(Self) -> MEFileInfo
+}
+
+pub(open) trait IsMEFormatReader {
+  fn as_meformatreader(Self) -> MEFormatReader
+}
+
+pub(open) trait IsMEFormatReaderExtension {
+  fn as_meformatreaderextension(Self) -> MEFormatReaderExtension
+}
+
+pub(open) trait IsMEFormatReaderInstantiationOptions {
+  fn as_meformatreaderinstantiationoptions(Self) -> MEFormatReaderInstantiationOptions
+}
+
+pub(open) trait IsMEHEVCDependencyInfo {
+  fn as_mehevcdependencyinfo(Self) -> MEHEVCDependencyInfo
+}
+
+pub(open) trait IsMERAWProcessingBooleanParameter {
+  fn as_merawprocessingbooleanparameter(Self) -> MERAWProcessingBooleanParameter
+}
+
+pub(open) trait IsMERAWProcessingFloatParameter {
+  fn as_merawprocessingfloatparameter(Self) -> MERAWProcessingFloatParameter
+}
+
+pub(open) trait IsMERAWProcessingIntegerParameter {
+  fn as_merawprocessingintegerparameter(Self) -> MERAWProcessingIntegerParameter
+}
+
+pub(open) trait IsMERAWProcessingListElementParameter {
+  fn as_merawprocessinglistelementparameter(Self) -> MERAWProcessingListElementParameter
+}
+
+pub(open) trait IsMERAWProcessingListParameter {
+  fn as_merawprocessinglistparameter(Self) -> MERAWProcessingListParameter
+}
+
+pub(open) trait IsMERAWProcessingParameter {
+  fn as_merawprocessingparameter(Self) -> MERAWProcessingParameter
+}
+
+pub(open) trait IsMERAWProcessingSubGroupParameter {
+  fn as_merawprocessingsubgroupparameter(Self) -> MERAWProcessingSubGroupParameter
+}
+
+pub(open) trait IsMERAWProcessor {
+  fn as_merawprocessor(Self) -> MERAWProcessor
+}
+
+pub(open) trait IsMERAWProcessorExtension {
+  fn as_merawprocessorextension(Self) -> MERAWProcessorExtension
+}
+
+pub(open) trait IsMERAWProcessorPixelBufferManager {
+  fn as_merawprocessorpixelbuffermanager(Self) -> MERAWProcessorPixelBufferManager
+}
+
+pub(open) trait IsMESampleCursor {
+  fn as_mesamplecursor(Self) -> MESampleCursor
+}
+
+pub(open) trait IsMESampleCursorChunk {
+  fn as_mesamplecursorchunk(Self) -> MESampleCursorChunk
+}
+
+pub(open) trait IsMESampleLocation {
+  fn as_mesamplelocation(Self) -> MESampleLocation
+}
+
+pub(open) trait IsMETrackInfo {
+  fn as_metrackinfo(Self) -> METrackInfo
+}
+
+pub(open) trait IsMETrackReader {
+  fn as_metrackreader(Self) -> METrackReader
+}
+
+pub(open) trait IsMEVideoDecoder {
+  fn as_mevideodecoder(Self) -> MEVideoDecoder
+}
+
+pub(open) trait IsMEVideoDecoderExtension {
+  fn as_mevideodecoderextension(Self) -> MEVideoDecoderExtension
+}
+
+pub(open) trait IsMEVideoDecoderPixelBufferManager {
+  fn as_mevideodecoderpixelbuffermanager(Self) -> MEVideoDecoderPixelBufferManager
+}

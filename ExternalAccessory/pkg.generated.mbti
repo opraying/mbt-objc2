@@ -1,0 +1,487 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/ExternalAccessory"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/objc2/Dispatch",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Objc2Runtime",
+}
+
+// Values
+pub const EABluetoothAccessoryPickerAlreadyConnected : Int64 = 0
+
+pub const EABluetoothAccessoryPickerResultCancelled : Int64 = 2
+
+pub const EABluetoothAccessoryPickerResultFailed : Int64 = 3
+
+pub const EABluetoothAccessoryPickerResultNotFound : Int64 = 1
+
+pub const EAConnectionIDNone : UInt32 = 0
+
+pub const EAWiFiUnconfiguredAccessoryBrowserStateConfiguring : Int64 = 3
+
+pub const EAWiFiUnconfiguredAccessoryBrowserStateSearching : Int64 = 2
+
+pub const EAWiFiUnconfiguredAccessoryBrowserStateStopped : Int64 = 1
+
+pub const EAWiFiUnconfiguredAccessoryBrowserStateWiFiUnavailable : Int64 = 0
+
+pub const EAWiFiUnconfiguredAccessoryConfigurationStatusFailed : Int64 = 2
+
+pub const EAWiFiUnconfiguredAccessoryConfigurationStatusSuccess : Int64 = 0
+
+pub const EAWiFiUnconfiguredAccessoryConfigurationStatusUserCancelledConfiguration : Int64 = 1
+
+pub fn ea_accessory_did_connect_notification() -> String?
+
+pub fn ea_accessory_did_disconnect_notification() -> String?
+
+pub fn ea_accessory_key() -> String?
+
+pub fn ea_accessory_selected_key() -> String?
+
+pub fn ea_bluetooth_accessory_picker_error_domain() -> String?
+
+// Errors
+
+// Types and methods
+pub struct EAAccessory(@Objc2Runtime.Object)
+pub fn EAAccessory::access_instance_variables_directly() -> Bool
+pub fn EAAccessory::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn EAAccessory::alloc() -> Self
+pub fn EAAccessory::as_eaaccessory(Self) -> Self
+pub fn EAAccessory::as_nsobject(Self) -> @Foundation.NSObject
+pub fn EAAccessory::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] EAAccessory::automatically_notifies_observers_for_key(S) -> Bool
+pub fn EAAccessory::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn EAAccessory::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] EAAccessory::cast(S) -> Self?
+pub fn EAAccessory::class() -> @Objc2Runtime.Class
+pub fn EAAccessory::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn EAAccessory::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn EAAccessory::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn EAAccessory::connection_id(Self) -> UInt64
+pub fn EAAccessory::debug_description() -> String?
+pub fn EAAccessory::delegate(Self) -> EAAccessoryDelegate?
+pub fn EAAccessory::description() -> String?
+pub fn EAAccessory::dock_type(Self) -> String
+pub fn EAAccessory::equal(Self, Self) -> Bool
+pub fn EAAccessory::firmware_revision(Self) -> String
+pub fn EAAccessory::from_object(@Objc2Runtime.Object) -> Self
+pub fn EAAccessory::hardware_revision(Self) -> String
+pub fn EAAccessory::hash() -> UInt64
+pub fn EAAccessory::hash_combine(Self, Hasher) -> Unit
+pub fn EAAccessory::init(Self) -> Self
+pub fn EAAccessory::initialize() -> Unit
+pub fn EAAccessory::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn EAAccessory::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn EAAccessory::is_connected(Self) -> Bool
+pub fn EAAccessory::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] EAAccessory::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn EAAccessory::load() -> Unit
+pub fn EAAccessory::manufacturer(Self) -> String
+pub fn EAAccessory::model_number(Self) -> String
+pub fn EAAccessory::name(Self) -> String
+pub fn EAAccessory::new() -> Self
+pub fn EAAccessory::not_equal(Self, Self) -> Bool
+pub fn EAAccessory::output(Self, &Logger) -> Unit
+pub fn EAAccessory::protocol_strings(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn EAAccessory::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn EAAccessory::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn EAAccessory::serial_number(Self) -> String
+pub fn EAAccessory::set_delegate(Self, EAAccessoryDelegate?) -> Unit
+pub fn[S : @Foundation.ToNSString] EAAccessory::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn EAAccessory::set_version(Int64) -> Unit
+pub fn EAAccessory::static_class() -> @Objc2Runtime.Class?
+pub fn EAAccessory::superclass() -> @Objc2Runtime.Class
+pub fn EAAccessory::tap(Self, (Self) -> Unit) -> Self
+pub fn EAAccessory::to_string(Self) -> String
+pub fn EAAccessory::use_stored_accessor() -> Bool
+pub fn EAAccessory::version() -> Int64
+pub impl Eq for EAAccessory
+pub impl Hash for EAAccessory
+pub impl Show for EAAccessory
+pub impl IsEAAccessory for EAAccessory
+pub impl @Foundation.IsNSObject for EAAccessory
+pub impl @Objc2Runtime.ObjCObject for EAAccessory
+
+pub struct EAAccessoryDelegate(@Objc2Runtime.Object)
+pub fn EAAccessoryDelegate::accessory_did_disconnect(Self, EAAccessory) -> Unit
+pub fn EAAccessoryDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn EAAccessoryDelegate::as_eaaccessorydelegate(Self) -> Self
+pub fn EAAccessoryDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] EAAccessoryDelegate::cast(S) -> Self?
+pub fn EAAccessoryDelegate::equal(Self, Self) -> Bool
+pub fn EAAccessoryDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn EAAccessoryDelegate::hash(Self) -> Int32
+pub fn EAAccessoryDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn EAAccessoryDelegate::not_equal(Self, Self) -> Bool
+pub fn EAAccessoryDelegate::on_accessory_did_disconnect(@Objc2Runtime.ClassDecl, (Self, EAAccessory) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn EAAccessoryDelegate::output(Self, &Logger) -> Unit
+pub fn EAAccessoryDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn EAAccessoryDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn EAAccessoryDelegate::to_string(Self) -> String
+pub impl Eq for EAAccessoryDelegate
+pub impl Hash for EAAccessoryDelegate
+pub impl Show for EAAccessoryDelegate
+pub impl IsEAAccessoryDelegate for EAAccessoryDelegate
+pub impl @Objc2Runtime.ObjCObject for EAAccessoryDelegate
+
+pub struct EAAccessoryManager(@Objc2Runtime.Object)
+pub fn EAAccessoryManager::access_instance_variables_directly() -> Bool
+pub fn EAAccessoryManager::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn EAAccessoryManager::alloc() -> Self
+pub fn EAAccessoryManager::as_eaaccessorymanager(Self) -> Self
+pub fn EAAccessoryManager::as_nsobject(Self) -> @Foundation.NSObject
+pub fn EAAccessoryManager::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] EAAccessoryManager::automatically_notifies_observers_for_key(S) -> Bool
+pub fn EAAccessoryManager::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn EAAccessoryManager::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] EAAccessoryManager::cast(S) -> Self?
+pub fn EAAccessoryManager::class() -> @Objc2Runtime.Class
+pub fn EAAccessoryManager::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn EAAccessoryManager::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn EAAccessoryManager::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn EAAccessoryManager::connected_accessories(Self) -> @Foundation.NSArrayOf[EAAccessory]
+pub fn EAAccessoryManager::debug_description() -> String?
+pub fn EAAccessoryManager::description() -> String?
+pub fn EAAccessoryManager::equal(Self, Self) -> Bool
+pub fn EAAccessoryManager::from_object(@Objc2Runtime.Object) -> Self
+pub fn EAAccessoryManager::hash() -> UInt64
+pub fn EAAccessoryManager::hash_combine(Self, Hasher) -> Unit
+pub fn EAAccessoryManager::init(Self) -> Self
+pub fn EAAccessoryManager::initialize() -> Unit
+pub fn EAAccessoryManager::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn EAAccessoryManager::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn EAAccessoryManager::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] EAAccessoryManager::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn EAAccessoryManager::load() -> Unit
+pub fn EAAccessoryManager::new() -> Self
+pub fn EAAccessoryManager::not_equal(Self, Self) -> Bool
+pub fn EAAccessoryManager::output(Self, &Logger) -> Unit
+pub fn EAAccessoryManager::register_for_local_notifications(Self) -> Unit
+pub fn EAAccessoryManager::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn EAAccessoryManager::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] EAAccessoryManager::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn EAAccessoryManager::set_version(Int64) -> Unit
+pub fn EAAccessoryManager::shared_accessory_manager() -> Self
+pub fn EAAccessoryManager::show_bluetooth_accessory_picker_with_name_filter(Self, @Foundation.NSPredicate?, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn EAAccessoryManager::show_bluetooth_accessory_picker_with_name_filter_async(Self, predicate? : @Foundation.NSPredicate) -> Unit raise @Objc2Runtime.CocoaError
+pub fn EAAccessoryManager::show_bluetooth_accessory_picker_with_name_filter_raw(Self, @Foundation.NSPredicate?, @Objc2Runtime.Block) -> Unit
+pub fn EAAccessoryManager::static_class() -> @Objc2Runtime.Class?
+pub fn EAAccessoryManager::superclass() -> @Objc2Runtime.Class
+pub fn EAAccessoryManager::tap(Self, (Self) -> Unit) -> Self
+pub fn EAAccessoryManager::to_string(Self) -> String
+pub fn EAAccessoryManager::unregister_for_local_notifications(Self) -> Unit
+pub fn EAAccessoryManager::use_stored_accessor() -> Bool
+pub fn EAAccessoryManager::version() -> Int64
+pub impl Eq for EAAccessoryManager
+pub impl Hash for EAAccessoryManager
+pub impl Show for EAAccessoryManager
+pub impl IsEAAccessoryManager for EAAccessoryManager
+pub impl @Foundation.IsNSObject for EAAccessoryManager
+pub impl @Objc2Runtime.ObjCObject for EAAccessoryManager
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct EABluetoothAccessoryPickerErrorCode(Int64)
+pub fn EABluetoothAccessoryPickerErrorCode::already_connected() -> Self
+pub fn EABluetoothAccessoryPickerErrorCode::compare(Self, Self) -> Int32
+pub fn EABluetoothAccessoryPickerErrorCode::equal(Self, Self) -> Bool
+pub fn EABluetoothAccessoryPickerErrorCode::from_raw(Int64) -> Self
+pub fn EABluetoothAccessoryPickerErrorCode::hash(Self) -> Int32
+pub fn EABluetoothAccessoryPickerErrorCode::hash_combine(Self, Hasher) -> Unit
+pub fn EABluetoothAccessoryPickerErrorCode::not_equal(Self, Self) -> Bool
+pub fn EABluetoothAccessoryPickerErrorCode::op_ge(Self, Self) -> Bool
+pub fn EABluetoothAccessoryPickerErrorCode::op_gt(Self, Self) -> Bool
+pub fn EABluetoothAccessoryPickerErrorCode::op_le(Self, Self) -> Bool
+pub fn EABluetoothAccessoryPickerErrorCode::op_lt(Self, Self) -> Bool
+pub fn EABluetoothAccessoryPickerErrorCode::output(Self, &Logger) -> Unit
+pub fn EABluetoothAccessoryPickerErrorCode::result_cancelled() -> Self
+pub fn EABluetoothAccessoryPickerErrorCode::result_failed() -> Self
+pub fn EABluetoothAccessoryPickerErrorCode::result_not_found() -> Self
+pub fn EABluetoothAccessoryPickerErrorCode::to_raw(Self) -> Int64
+pub fn EABluetoothAccessoryPickerErrorCode::to_repr(Self) -> @debug.Repr
+pub fn EABluetoothAccessoryPickerErrorCode::to_string(Self) -> String
+pub impl Show for EABluetoothAccessoryPickerErrorCode
+pub impl @Objc2Runtime.CEnum for EABluetoothAccessoryPickerErrorCode
+
+pub struct EASession(@Objc2Runtime.Object)
+pub fn EASession::access_instance_variables_directly() -> Bool
+pub fn EASession::accessory(Self) -> EAAccessory?
+pub fn EASession::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn EASession::alloc() -> Self
+pub fn EASession::as_easession(Self) -> Self
+pub fn EASession::as_nsobject(Self) -> @Foundation.NSObject
+pub fn EASession::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] EASession::automatically_notifies_observers_for_key(S) -> Bool
+pub fn EASession::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn EASession::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] EASession::cast(S) -> Self?
+pub fn EASession::class() -> @Objc2Runtime.Class
+pub fn EASession::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn EASession::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn EASession::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn EASession::debug_description() -> String?
+pub fn EASession::description() -> String?
+pub fn EASession::equal(Self, Self) -> Bool
+pub fn EASession::from_object(@Objc2Runtime.Object) -> Self
+pub fn EASession::hash() -> UInt64
+pub fn EASession::hash_combine(Self, Hasher) -> Unit
+pub fn EASession::init(Self) -> Self
+pub fn[S : @Foundation.ToNSString] EASession::init_with_accessory(Self, EAAccessory, for_protocol~ : S) -> Self?
+pub fn EASession::initialize() -> Unit
+pub fn EASession::input_stream(Self) -> @Foundation.NSInputStream?
+pub fn EASession::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn EASession::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn EASession::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] EASession::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn EASession::load() -> Unit
+pub fn EASession::new() -> Self
+pub fn[S : @Foundation.ToNSString] EASession::new_with_accessory(EAAccessory, for_protocol~ : S) -> Self?
+pub fn EASession::not_equal(Self, Self) -> Bool
+pub fn EASession::output(Self, &Logger) -> Unit
+pub fn EASession::output_stream(Self) -> @Foundation.NSOutputStream?
+pub fn EASession::protocol_string(Self) -> String?
+pub fn EASession::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn EASession::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] EASession::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn EASession::set_version(Int64) -> Unit
+pub fn EASession::static_class() -> @Objc2Runtime.Class?
+pub fn EASession::superclass() -> @Objc2Runtime.Class
+pub fn EASession::tap(Self, (Self) -> Unit) -> Self
+pub fn EASession::to_string(Self) -> String
+pub fn EASession::use_stored_accessor() -> Bool
+pub fn EASession::version() -> Int64
+pub impl Eq for EASession
+pub impl Hash for EASession
+pub impl Show for EASession
+pub impl IsEASession for EASession
+pub impl @Foundation.IsNSObject for EASession
+pub impl @Objc2Runtime.ObjCObject for EASession
+
+pub struct EAWiFiUnconfiguredAccessory(@Objc2Runtime.Object)
+pub fn EAWiFiUnconfiguredAccessory::access_instance_variables_directly() -> Bool
+pub fn EAWiFiUnconfiguredAccessory::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn EAWiFiUnconfiguredAccessory::alloc() -> Self
+pub fn EAWiFiUnconfiguredAccessory::as_eawifiunconfiguredaccessory(Self) -> Self
+pub fn EAWiFiUnconfiguredAccessory::as_nsobject(Self) -> @Foundation.NSObject
+pub fn EAWiFiUnconfiguredAccessory::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] EAWiFiUnconfiguredAccessory::automatically_notifies_observers_for_key(S) -> Bool
+pub fn EAWiFiUnconfiguredAccessory::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn EAWiFiUnconfiguredAccessory::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] EAWiFiUnconfiguredAccessory::cast(S) -> Self?
+pub fn EAWiFiUnconfiguredAccessory::class() -> @Objc2Runtime.Class
+pub fn EAWiFiUnconfiguredAccessory::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn EAWiFiUnconfiguredAccessory::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn EAWiFiUnconfiguredAccessory::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn EAWiFiUnconfiguredAccessory::debug_description() -> String?
+pub fn EAWiFiUnconfiguredAccessory::description() -> String?
+pub fn EAWiFiUnconfiguredAccessory::equal(Self, Self) -> Bool
+pub fn EAWiFiUnconfiguredAccessory::from_object(@Objc2Runtime.Object) -> Self
+pub fn EAWiFiUnconfiguredAccessory::hash() -> UInt64
+pub fn EAWiFiUnconfiguredAccessory::hash_combine(Self, Hasher) -> Unit
+pub fn EAWiFiUnconfiguredAccessory::init(Self) -> Self
+pub fn EAWiFiUnconfiguredAccessory::initialize() -> Unit
+pub fn EAWiFiUnconfiguredAccessory::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn EAWiFiUnconfiguredAccessory::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn EAWiFiUnconfiguredAccessory::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] EAWiFiUnconfiguredAccessory::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn EAWiFiUnconfiguredAccessory::load() -> Unit
+pub fn EAWiFiUnconfiguredAccessory::mac_address(Self) -> String
+pub fn EAWiFiUnconfiguredAccessory::manufacturer(Self) -> String
+pub fn EAWiFiUnconfiguredAccessory::model(Self) -> String
+pub fn EAWiFiUnconfiguredAccessory::name(Self) -> String
+pub fn EAWiFiUnconfiguredAccessory::new() -> Self
+pub fn EAWiFiUnconfiguredAccessory::not_equal(Self, Self) -> Bool
+pub fn EAWiFiUnconfiguredAccessory::output(Self, &Logger) -> Unit
+pub fn EAWiFiUnconfiguredAccessory::properties(Self) -> @Objc2Runtime.Bitflags[EAWiFiUnconfiguredAccessoryProperties]
+pub fn EAWiFiUnconfiguredAccessory::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn EAWiFiUnconfiguredAccessory::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] EAWiFiUnconfiguredAccessory::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn EAWiFiUnconfiguredAccessory::set_version(Int64) -> Unit
+pub fn EAWiFiUnconfiguredAccessory::ssid(Self) -> String
+pub fn EAWiFiUnconfiguredAccessory::static_class() -> @Objc2Runtime.Class?
+pub fn EAWiFiUnconfiguredAccessory::superclass() -> @Objc2Runtime.Class
+pub fn EAWiFiUnconfiguredAccessory::tap(Self, (Self) -> Unit) -> Self
+pub fn EAWiFiUnconfiguredAccessory::to_string(Self) -> String
+pub fn EAWiFiUnconfiguredAccessory::use_stored_accessor() -> Bool
+pub fn EAWiFiUnconfiguredAccessory::version() -> Int64
+pub impl Eq for EAWiFiUnconfiguredAccessory
+pub impl Hash for EAWiFiUnconfiguredAccessory
+pub impl Show for EAWiFiUnconfiguredAccessory
+pub impl IsEAWiFiUnconfiguredAccessory for EAWiFiUnconfiguredAccessory
+pub impl @Foundation.IsNSObject for EAWiFiUnconfiguredAccessory
+pub impl @Objc2Runtime.ObjCObject for EAWiFiUnconfiguredAccessory
+
+pub struct EAWiFiUnconfiguredAccessoryBrowser(@Objc2Runtime.Object)
+pub fn EAWiFiUnconfiguredAccessoryBrowser::access_instance_variables_directly() -> Bool
+pub fn EAWiFiUnconfiguredAccessoryBrowser::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn EAWiFiUnconfiguredAccessoryBrowser::alloc() -> Self
+pub fn EAWiFiUnconfiguredAccessoryBrowser::as_eawifiunconfiguredaccessorybrowser(Self) -> Self
+pub fn EAWiFiUnconfiguredAccessoryBrowser::as_nsobject(Self) -> @Foundation.NSObject
+pub fn EAWiFiUnconfiguredAccessoryBrowser::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] EAWiFiUnconfiguredAccessoryBrowser::automatically_notifies_observers_for_key(S) -> Bool
+pub fn EAWiFiUnconfiguredAccessoryBrowser::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn EAWiFiUnconfiguredAccessoryBrowser::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] EAWiFiUnconfiguredAccessoryBrowser::cast(S) -> Self?
+pub fn EAWiFiUnconfiguredAccessoryBrowser::class() -> @Objc2Runtime.Class
+pub fn EAWiFiUnconfiguredAccessoryBrowser::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn EAWiFiUnconfiguredAccessoryBrowser::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn EAWiFiUnconfiguredAccessoryBrowser::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn EAWiFiUnconfiguredAccessoryBrowser::debug_description() -> String?
+pub fn EAWiFiUnconfiguredAccessoryBrowser::delegate(Self) -> EAWiFiUnconfiguredAccessoryBrowserDelegate?
+pub fn EAWiFiUnconfiguredAccessoryBrowser::description() -> String?
+pub fn EAWiFiUnconfiguredAccessoryBrowser::equal(Self, Self) -> Bool
+pub fn EAWiFiUnconfiguredAccessoryBrowser::from_object(@Objc2Runtime.Object) -> Self
+pub fn EAWiFiUnconfiguredAccessoryBrowser::hash() -> UInt64
+pub fn EAWiFiUnconfiguredAccessoryBrowser::hash_combine(Self, Hasher) -> Unit
+pub fn EAWiFiUnconfiguredAccessoryBrowser::init(Self) -> Self
+pub fn EAWiFiUnconfiguredAccessoryBrowser::init_with_delegate(Self, delegate? : EAWiFiUnconfiguredAccessoryBrowserDelegate, queue? : @Dispatch.DispatchQueue) -> Self
+pub fn EAWiFiUnconfiguredAccessoryBrowser::initialize() -> Unit
+pub fn EAWiFiUnconfiguredAccessoryBrowser::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn EAWiFiUnconfiguredAccessoryBrowser::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn EAWiFiUnconfiguredAccessoryBrowser::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] EAWiFiUnconfiguredAccessoryBrowser::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn EAWiFiUnconfiguredAccessoryBrowser::load() -> Unit
+pub fn EAWiFiUnconfiguredAccessoryBrowser::new() -> Self
+pub fn EAWiFiUnconfiguredAccessoryBrowser::new_with_delegate(delegate? : EAWiFiUnconfiguredAccessoryBrowserDelegate, queue? : @Dispatch.DispatchQueue) -> Self
+pub fn EAWiFiUnconfiguredAccessoryBrowser::not_equal(Self, Self) -> Bool
+pub fn EAWiFiUnconfiguredAccessoryBrowser::output(Self, &Logger) -> Unit
+pub fn EAWiFiUnconfiguredAccessoryBrowser::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn EAWiFiUnconfiguredAccessoryBrowser::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn EAWiFiUnconfiguredAccessoryBrowser::set_delegate(Self, EAWiFiUnconfiguredAccessoryBrowserDelegate?) -> Unit
+pub fn[S : @Foundation.ToNSString] EAWiFiUnconfiguredAccessoryBrowser::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn EAWiFiUnconfiguredAccessoryBrowser::set_version(Int64) -> Unit
+pub fn EAWiFiUnconfiguredAccessoryBrowser::start_searching_for_unconfigured_accessories_matching_predicate(Self, @Foundation.NSPredicate?) -> Unit
+pub fn EAWiFiUnconfiguredAccessoryBrowser::static_class() -> @Objc2Runtime.Class?
+pub fn EAWiFiUnconfiguredAccessoryBrowser::stop_searching_for_unconfigured_accessories(Self) -> Unit
+pub fn EAWiFiUnconfiguredAccessoryBrowser::superclass() -> @Objc2Runtime.Class
+pub fn EAWiFiUnconfiguredAccessoryBrowser::tap(Self, (Self) -> Unit) -> Self
+pub fn EAWiFiUnconfiguredAccessoryBrowser::to_string(Self) -> String
+pub fn EAWiFiUnconfiguredAccessoryBrowser::unconfigured_accessories(Self) -> @Foundation.NSSetOf[EAWiFiUnconfiguredAccessory]
+pub fn EAWiFiUnconfiguredAccessoryBrowser::use_stored_accessor() -> Bool
+pub fn EAWiFiUnconfiguredAccessoryBrowser::version() -> Int64
+pub impl Eq for EAWiFiUnconfiguredAccessoryBrowser
+pub impl Hash for EAWiFiUnconfiguredAccessoryBrowser
+pub impl Show for EAWiFiUnconfiguredAccessoryBrowser
+pub impl IsEAWiFiUnconfiguredAccessoryBrowser for EAWiFiUnconfiguredAccessoryBrowser
+pub impl @Foundation.IsNSObject for EAWiFiUnconfiguredAccessoryBrowser
+pub impl @Objc2Runtime.ObjCObject for EAWiFiUnconfiguredAccessoryBrowser
+
+pub struct EAWiFiUnconfiguredAccessoryBrowserDelegate(@Objc2Runtime.Object)
+pub fn EAWiFiUnconfiguredAccessoryBrowserDelegate::accessory_browser_did_find_unconfigured_accessories(Self, EAWiFiUnconfiguredAccessoryBrowser, @Foundation.NSSetOf[EAWiFiUnconfiguredAccessory]) -> Unit
+pub fn EAWiFiUnconfiguredAccessoryBrowserDelegate::accessory_browser_did_finish_configuring_accessory(Self, EAWiFiUnconfiguredAccessoryBrowser, EAWiFiUnconfiguredAccessory, with_status~ : EAWiFiUnconfiguredAccessoryConfigurationStatus) -> Unit
+pub fn EAWiFiUnconfiguredAccessoryBrowserDelegate::accessory_browser_did_remove_unconfigured_accessories(Self, EAWiFiUnconfiguredAccessoryBrowser, @Foundation.NSSetOf[EAWiFiUnconfiguredAccessory]) -> Unit
+pub fn EAWiFiUnconfiguredAccessoryBrowserDelegate::accessory_browser_did_update_state(Self, EAWiFiUnconfiguredAccessoryBrowser, EAWiFiUnconfiguredAccessoryBrowserState) -> Unit
+pub fn EAWiFiUnconfiguredAccessoryBrowserDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn EAWiFiUnconfiguredAccessoryBrowserDelegate::as_eawifiunconfiguredaccessorybrowserdelegate(Self) -> Self
+pub fn EAWiFiUnconfiguredAccessoryBrowserDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] EAWiFiUnconfiguredAccessoryBrowserDelegate::cast(S) -> Self?
+pub fn EAWiFiUnconfiguredAccessoryBrowserDelegate::equal(Self, Self) -> Bool
+pub fn EAWiFiUnconfiguredAccessoryBrowserDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn EAWiFiUnconfiguredAccessoryBrowserDelegate::hash(Self) -> Int32
+pub fn EAWiFiUnconfiguredAccessoryBrowserDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn EAWiFiUnconfiguredAccessoryBrowserDelegate::not_equal(Self, Self) -> Bool
+pub fn EAWiFiUnconfiguredAccessoryBrowserDelegate::on_did_find_unconfigured_accessories(@Objc2Runtime.ClassDecl, (Self, EAWiFiUnconfiguredAccessoryBrowser, @Foundation.NSSet) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn EAWiFiUnconfiguredAccessoryBrowserDelegate::on_did_finish_configuring_accessory(@Objc2Runtime.ClassDecl, (Self, EAWiFiUnconfiguredAccessoryBrowser, EAWiFiUnconfiguredAccessory, EAWiFiUnconfiguredAccessoryConfigurationStatus) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn EAWiFiUnconfiguredAccessoryBrowserDelegate::on_did_remove_unconfigured_accessories(@Objc2Runtime.ClassDecl, (Self, EAWiFiUnconfiguredAccessoryBrowser, @Foundation.NSSet) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn EAWiFiUnconfiguredAccessoryBrowserDelegate::on_did_update_state(@Objc2Runtime.ClassDecl, (Self, EAWiFiUnconfiguredAccessoryBrowser, EAWiFiUnconfiguredAccessoryBrowserState) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn EAWiFiUnconfiguredAccessoryBrowserDelegate::output(Self, &Logger) -> Unit
+pub fn EAWiFiUnconfiguredAccessoryBrowserDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn EAWiFiUnconfiguredAccessoryBrowserDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn EAWiFiUnconfiguredAccessoryBrowserDelegate::to_string(Self) -> String
+pub impl Eq for EAWiFiUnconfiguredAccessoryBrowserDelegate
+pub impl Hash for EAWiFiUnconfiguredAccessoryBrowserDelegate
+pub impl Show for EAWiFiUnconfiguredAccessoryBrowserDelegate
+pub impl IsEAWiFiUnconfiguredAccessoryBrowserDelegate for EAWiFiUnconfiguredAccessoryBrowserDelegate
+pub impl @Objc2Runtime.ObjCObject for EAWiFiUnconfiguredAccessoryBrowserDelegate
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct EAWiFiUnconfiguredAccessoryBrowserState(Int64)
+pub fn EAWiFiUnconfiguredAccessoryBrowserState::compare(Self, Self) -> Int32
+pub fn EAWiFiUnconfiguredAccessoryBrowserState::configuring() -> Self
+pub fn EAWiFiUnconfiguredAccessoryBrowserState::equal(Self, Self) -> Bool
+pub fn EAWiFiUnconfiguredAccessoryBrowserState::from_raw(Int64) -> Self
+pub fn EAWiFiUnconfiguredAccessoryBrowserState::hash(Self) -> Int32
+pub fn EAWiFiUnconfiguredAccessoryBrowserState::hash_combine(Self, Hasher) -> Unit
+pub fn EAWiFiUnconfiguredAccessoryBrowserState::not_equal(Self, Self) -> Bool
+pub fn EAWiFiUnconfiguredAccessoryBrowserState::op_ge(Self, Self) -> Bool
+pub fn EAWiFiUnconfiguredAccessoryBrowserState::op_gt(Self, Self) -> Bool
+pub fn EAWiFiUnconfiguredAccessoryBrowserState::op_le(Self, Self) -> Bool
+pub fn EAWiFiUnconfiguredAccessoryBrowserState::op_lt(Self, Self) -> Bool
+pub fn EAWiFiUnconfiguredAccessoryBrowserState::output(Self, &Logger) -> Unit
+pub fn EAWiFiUnconfiguredAccessoryBrowserState::searching() -> Self
+pub fn EAWiFiUnconfiguredAccessoryBrowserState::stopped() -> Self
+pub fn EAWiFiUnconfiguredAccessoryBrowserState::to_raw(Self) -> Int64
+pub fn EAWiFiUnconfiguredAccessoryBrowserState::to_repr(Self) -> @debug.Repr
+pub fn EAWiFiUnconfiguredAccessoryBrowserState::to_string(Self) -> String
+pub fn EAWiFiUnconfiguredAccessoryBrowserState::wi_fi_unavailable() -> Self
+pub impl Show for EAWiFiUnconfiguredAccessoryBrowserState
+pub impl @Objc2Runtime.CEnum for EAWiFiUnconfiguredAccessoryBrowserState
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct EAWiFiUnconfiguredAccessoryConfigurationStatus(Int64)
+pub fn EAWiFiUnconfiguredAccessoryConfigurationStatus::compare(Self, Self) -> Int32
+pub fn EAWiFiUnconfiguredAccessoryConfigurationStatus::equal(Self, Self) -> Bool
+pub fn EAWiFiUnconfiguredAccessoryConfigurationStatus::failed() -> Self
+pub fn EAWiFiUnconfiguredAccessoryConfigurationStatus::from_raw(Int64) -> Self
+pub fn EAWiFiUnconfiguredAccessoryConfigurationStatus::hash(Self) -> Int32
+pub fn EAWiFiUnconfiguredAccessoryConfigurationStatus::hash_combine(Self, Hasher) -> Unit
+pub fn EAWiFiUnconfiguredAccessoryConfigurationStatus::not_equal(Self, Self) -> Bool
+pub fn EAWiFiUnconfiguredAccessoryConfigurationStatus::op_ge(Self, Self) -> Bool
+pub fn EAWiFiUnconfiguredAccessoryConfigurationStatus::op_gt(Self, Self) -> Bool
+pub fn EAWiFiUnconfiguredAccessoryConfigurationStatus::op_le(Self, Self) -> Bool
+pub fn EAWiFiUnconfiguredAccessoryConfigurationStatus::op_lt(Self, Self) -> Bool
+pub fn EAWiFiUnconfiguredAccessoryConfigurationStatus::output(Self, &Logger) -> Unit
+pub fn EAWiFiUnconfiguredAccessoryConfigurationStatus::success() -> Self
+pub fn EAWiFiUnconfiguredAccessoryConfigurationStatus::to_raw(Self) -> Int64
+pub fn EAWiFiUnconfiguredAccessoryConfigurationStatus::to_repr(Self) -> @debug.Repr
+pub fn EAWiFiUnconfiguredAccessoryConfigurationStatus::to_string(Self) -> String
+pub fn EAWiFiUnconfiguredAccessoryConfigurationStatus::user_cancelled_configuration() -> Self
+pub impl Show for EAWiFiUnconfiguredAccessoryConfigurationStatus
+pub impl @Objc2Runtime.CEnum for EAWiFiUnconfiguredAccessoryConfigurationStatus
+
+pub enum EAWiFiUnconfiguredAccessoryProperties {
+}
+pub fn EAWiFiUnconfiguredAccessoryProperties::supports_air_play() -> @Objc2Runtime.Bitflags[Self]
+pub fn EAWiFiUnconfiguredAccessoryProperties::supports_air_print() -> @Objc2Runtime.Bitflags[Self]
+pub fn EAWiFiUnconfiguredAccessoryProperties::supports_home_kit() -> @Objc2Runtime.Bitflags[Self]
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsEAAccessory {
+  fn as_eaaccessory(Self) -> EAAccessory
+}
+
+pub(open) trait IsEAAccessoryDelegate {
+  fn as_eaaccessorydelegate(Self) -> EAAccessoryDelegate
+}
+
+pub(open) trait IsEAAccessoryManager {
+  fn as_eaaccessorymanager(Self) -> EAAccessoryManager
+}
+
+pub(open) trait IsEASession {
+  fn as_easession(Self) -> EASession
+}
+
+pub(open) trait IsEAWiFiUnconfiguredAccessory {
+  fn as_eawifiunconfiguredaccessory(Self) -> EAWiFiUnconfiguredAccessory
+}
+
+pub(open) trait IsEAWiFiUnconfiguredAccessoryBrowser {
+  fn as_eawifiunconfiguredaccessorybrowser(Self) -> EAWiFiUnconfiguredAccessoryBrowser
+}
+
+pub(open) trait IsEAWiFiUnconfiguredAccessoryBrowserDelegate {
+  fn as_eawifiunconfiguredaccessorybrowserdelegate(Self) -> EAWiFiUnconfiguredAccessoryBrowserDelegate
+}

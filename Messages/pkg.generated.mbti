@@ -1,0 +1,1158 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/Messages"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/objc2/CoreFoundation",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Objc2Runtime",
+  "opraying/objc2/UIKit",
+}
+
+// Values
+pub const MSMessageErrorCodeAPIUnavailableInPresentationContext : Int64 = 11
+
+pub const MSMessageErrorCodeFileNotFound : Int64 = 1
+
+pub const MSMessageErrorCodeFileUnreadable : Int64 = 2
+
+pub const MSMessageErrorCodeImproperFileType : Int64 = 3
+
+pub const MSMessageErrorCodeImproperFileURL : Int64 = 4
+
+pub const MSMessageErrorCodeSendWhileNotVisible : Int64 = 10
+
+pub const MSMessageErrorCodeSendWithoutRecentInteraction : Int64 = 9
+
+pub const MSMessageErrorCodeStickerFileImproperFileAttributes : Int64 = 5
+
+pub const MSMessageErrorCodeStickerFileImproperFileFormat : Int64 = 7
+
+pub const MSMessageErrorCodeStickerFileImproperFileSize : Int64 = 6
+
+pub const MSMessageErrorCodeURLExceedsMaxSize : Int64 = 8
+
+pub const MSMessageErrorCodeUnknown : Int64 = -1
+
+pub const MSMessagesAppPresentationContextMedia : UInt64 = 1
+
+pub const MSMessagesAppPresentationContextMessages : UInt64 = 0
+
+pub const MSMessagesAppPresentationStyleCompact : UInt64 = 0
+
+pub const MSMessagesAppPresentationStyleExpanded : UInt64 = 1
+
+pub const MSMessagesAppPresentationStyleTranscript : UInt64 = 2
+
+pub const MSStickerSizeLarge : Int64 = 2
+
+pub const MSStickerSizeRegular : Int64 = 1
+
+pub const MSStickerSizeSmall : Int64 = 0
+
+pub fn ms_messages_error_domain() -> String?
+
+pub fn ms_stickers_error_domain() -> String?
+
+// Errors
+
+// Types and methods
+pub struct MSConversation(@Objc2Runtime.Object)
+pub fn MSConversation::access_instance_variables_directly() -> Bool
+pub fn MSConversation::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MSConversation::alloc() -> Self
+pub fn MSConversation::as_msconversation(Self) -> Self
+pub fn MSConversation::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MSConversation::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MSConversation::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MSConversation::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MSConversation::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MSConversation::cast(S) -> Self?
+pub fn MSConversation::class() -> @Objc2Runtime.Class
+pub fn MSConversation::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MSConversation::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MSConversation::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MSConversation::debug_description() -> String?
+pub fn MSConversation::description() -> String?
+pub fn MSConversation::equal(Self, Self) -> Bool
+pub fn MSConversation::from_object(@Objc2Runtime.Object) -> Self
+pub fn MSConversation::hash() -> UInt64
+pub fn MSConversation::hash_combine(Self, Hasher) -> Unit
+pub fn MSConversation::init(Self) -> Self
+pub fn MSConversation::initialize() -> Unit
+pub fn MSConversation::insert_attachment(Self, @Foundation.NSURL, with_alternate_filename~ : @Foundation.NSString?, completion_handler~ : (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn MSConversation::insert_attachment_async(Self, @Foundation.NSURL, with_alternate_filename? : @Foundation.NSString) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MSConversation::insert_attachment_raw(Self, @Foundation.NSURL, with_alternate_filename~ : @Foundation.NSString?, completion_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn MSConversation::insert_message(Self, MSMessage, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn MSConversation::insert_message_async(Self, MSMessage) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MSConversation::insert_message_raw(Self, MSMessage, @Objc2Runtime.Block) -> Unit
+pub fn MSConversation::insert_sticker(Self, MSSticker, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn MSConversation::insert_sticker_async(Self, MSSticker) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MSConversation::insert_sticker_raw(Self, MSSticker, @Objc2Runtime.Block) -> Unit
+pub fn[S : @Foundation.ToNSString] MSConversation::insert_text(Self, S, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn[S : @Foundation.ToNSString] MSConversation::insert_text_async(Self, S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] MSConversation::insert_text_raw(Self, S, @Objc2Runtime.Block) -> Unit
+pub fn MSConversation::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MSConversation::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MSConversation::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MSConversation::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MSConversation::load() -> Unit
+pub fn MSConversation::local_participant_identifier(Self) -> @Foundation.NSUUID
+pub fn MSConversation::new() -> Self
+pub fn MSConversation::not_equal(Self, Self) -> Bool
+pub fn MSConversation::output(Self, &Logger) -> Unit
+pub fn MSConversation::remote_participant_identifiers(Self) -> @Foundation.NSArrayOf[@Foundation.NSUUID]
+pub fn MSConversation::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MSConversation::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn MSConversation::selected_message(Self) -> MSMessage?
+pub fn MSConversation::send_attachment(Self, @Foundation.NSURL, with_alternate_filename~ : @Foundation.NSString?, completion_handler~ : (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn MSConversation::send_attachment_async(Self, @Foundation.NSURL, with_alternate_filename? : @Foundation.NSString) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MSConversation::send_attachment_raw(Self, @Foundation.NSURL, with_alternate_filename~ : @Foundation.NSString?, completion_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn MSConversation::send_message(Self, MSMessage, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn MSConversation::send_message_async(Self, MSMessage) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MSConversation::send_message_raw(Self, MSMessage, @Objc2Runtime.Block) -> Unit
+pub fn MSConversation::send_sticker(Self, MSSticker, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn MSConversation::send_sticker_async(Self, MSSticker) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MSConversation::send_sticker_raw(Self, MSSticker, @Objc2Runtime.Block) -> Unit
+pub fn[S : @Foundation.ToNSString] MSConversation::send_text(Self, S, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn[S : @Foundation.ToNSString] MSConversation::send_text_async(Self, S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] MSConversation::send_text_raw(Self, S, @Objc2Runtime.Block) -> Unit
+pub fn MSConversation::set_version(Int64) -> Unit
+pub fn MSConversation::static_class() -> @Objc2Runtime.Class?
+pub fn MSConversation::superclass() -> @Objc2Runtime.Class
+pub fn MSConversation::tap(Self, (Self) -> Unit) -> Self
+pub fn MSConversation::to_string(Self) -> String
+pub fn MSConversation::use_stored_accessor() -> Bool
+pub fn MSConversation::version() -> Int64
+pub impl Eq for MSConversation
+pub impl Hash for MSConversation
+pub impl Show for MSConversation
+pub impl @Foundation.IsNSObject for MSConversation
+pub impl IsMSConversation for MSConversation
+pub impl @Objc2Runtime.ObjCObject for MSConversation
+
+pub struct MSMessage(@Objc2Runtime.Object)
+pub fn MSMessage::access_instance_variables_directly() -> Bool
+pub fn MSMessage::accessibility_label(Self) -> String?
+pub fn MSMessage::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MSMessage::alloc() -> Self
+pub fn MSMessage::as_msmessage(Self) -> Self
+pub fn MSMessage::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MSMessage::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn MSMessage::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MSMessage::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MSMessage::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MSMessage::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MSMessage::cast(S) -> Self?
+pub fn MSMessage::class() -> @Objc2Runtime.Class
+pub fn MSMessage::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MSMessage::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MSMessage::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MSMessage::debug_description() -> String?
+pub fn MSMessage::description() -> String?
+pub fn MSMessage::equal(Self, Self) -> Bool
+pub fn MSMessage::error(Self) -> @Foundation.NSError?
+pub fn MSMessage::from_object(@Objc2Runtime.Object) -> Self
+pub fn MSMessage::hash() -> UInt64
+pub fn MSMessage::hash_combine(Self, Hasher) -> Unit
+pub fn MSMessage::init(Self) -> Self
+pub fn MSMessage::init_with_session(Self, MSSession) -> Self
+pub fn MSMessage::initialize() -> Unit
+pub fn MSMessage::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MSMessage::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MSMessage::is_pending(Self) -> Bool
+pub fn MSMessage::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MSMessage::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MSMessage::layout(Self) -> MSMessageLayout?
+pub fn MSMessage::load() -> Unit
+pub fn MSMessage::new() -> Self
+pub fn MSMessage::new_with_session(MSSession) -> Self
+pub fn MSMessage::not_equal(Self, Self) -> Bool
+pub fn MSMessage::output(Self, &Logger) -> Unit
+pub fn MSMessage::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MSMessage::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn MSMessage::sender_participant_identifier(Self) -> @Foundation.NSUUID
+pub fn MSMessage::session(Self) -> MSSession?
+pub fn MSMessage::set_accessibility_label(Self, @Foundation.NSString?) -> Unit
+pub fn MSMessage::set_error(Self, @Foundation.NSError?) -> Unit
+pub fn MSMessage::set_layout(Self, MSMessageLayout?) -> Unit
+pub fn MSMessage::set_should_expire(Self, Bool) -> Unit
+pub fn MSMessage::set_summary_text(Self, @Foundation.NSString?) -> Unit
+pub fn MSMessage::set_url(Self, @Foundation.NSURL?) -> Unit
+pub fn MSMessage::set_version(Int64) -> Unit
+pub fn MSMessage::should_expire(Self) -> Bool
+pub fn MSMessage::static_class() -> @Objc2Runtime.Class?
+pub fn MSMessage::summary_text(Self) -> String?
+pub fn MSMessage::superclass() -> @Objc2Runtime.Class
+pub fn MSMessage::supports_secure_coding() -> Bool
+pub fn MSMessage::tap(Self, (Self) -> Unit) -> Self
+pub fn MSMessage::to_string(Self) -> String
+pub fn MSMessage::url(Self) -> @Foundation.NSURL?
+pub fn MSMessage::use_stored_accessor() -> Bool
+pub fn MSMessage::version() -> Int64
+pub impl Eq for MSMessage
+pub impl Hash for MSMessage
+pub impl Show for MSMessage
+pub impl @Foundation.IsNSObject for MSMessage
+pub impl IsMSMessage for MSMessage
+pub impl @Objc2Runtime.ObjCObject for MSMessage
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct MSMessageErrorCode(Int64)
+pub fn MSMessageErrorCode::api_unavailable_in_presentation_context() -> Self
+pub fn MSMessageErrorCode::compare(Self, Self) -> Int32
+pub fn MSMessageErrorCode::equal(Self, Self) -> Bool
+pub fn MSMessageErrorCode::file_not_found() -> Self
+pub fn MSMessageErrorCode::file_unreadable() -> Self
+pub fn MSMessageErrorCode::from_raw(Int64) -> Self
+pub fn MSMessageErrorCode::hash(Self) -> Int32
+pub fn MSMessageErrorCode::hash_combine(Self, Hasher) -> Unit
+pub fn MSMessageErrorCode::improper_file_type() -> Self
+pub fn MSMessageErrorCode::improper_file_url() -> Self
+pub fn MSMessageErrorCode::not_equal(Self, Self) -> Bool
+pub fn MSMessageErrorCode::op_ge(Self, Self) -> Bool
+pub fn MSMessageErrorCode::op_gt(Self, Self) -> Bool
+pub fn MSMessageErrorCode::op_le(Self, Self) -> Bool
+pub fn MSMessageErrorCode::op_lt(Self, Self) -> Bool
+pub fn MSMessageErrorCode::output(Self, &Logger) -> Unit
+pub fn MSMessageErrorCode::send_while_not_visible() -> Self
+pub fn MSMessageErrorCode::send_without_recent_interaction() -> Self
+pub fn MSMessageErrorCode::sticker_file_improper_file_attributes() -> Self
+pub fn MSMessageErrorCode::sticker_file_improper_file_format() -> Self
+pub fn MSMessageErrorCode::sticker_file_improper_file_size() -> Self
+pub fn MSMessageErrorCode::to_raw(Self) -> Int64
+pub fn MSMessageErrorCode::to_repr(Self) -> @debug.Repr
+pub fn MSMessageErrorCode::to_string(Self) -> String
+pub fn MSMessageErrorCode::unknown() -> Self
+pub fn MSMessageErrorCode::url_exceeds_max_size() -> Self
+pub impl Show for MSMessageErrorCode
+pub impl @Objc2Runtime.CEnum for MSMessageErrorCode
+
+pub struct MSMessageLayout(@Objc2Runtime.Object)
+pub fn MSMessageLayout::access_instance_variables_directly() -> Bool
+pub fn MSMessageLayout::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MSMessageLayout::alloc() -> Self
+pub fn MSMessageLayout::as_msmessagelayout(Self) -> Self
+pub fn MSMessageLayout::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MSMessageLayout::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MSMessageLayout::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MSMessageLayout::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MSMessageLayout::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MSMessageLayout::cast(S) -> Self?
+pub fn MSMessageLayout::class() -> @Objc2Runtime.Class
+pub fn MSMessageLayout::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MSMessageLayout::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MSMessageLayout::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MSMessageLayout::debug_description() -> String?
+pub fn MSMessageLayout::description() -> String?
+pub fn MSMessageLayout::equal(Self, Self) -> Bool
+pub fn MSMessageLayout::from_object(@Objc2Runtime.Object) -> Self
+pub fn MSMessageLayout::hash() -> UInt64
+pub fn MSMessageLayout::hash_combine(Self, Hasher) -> Unit
+pub fn MSMessageLayout::init(Self) -> Self
+pub fn MSMessageLayout::initialize() -> Unit
+pub fn MSMessageLayout::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MSMessageLayout::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MSMessageLayout::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MSMessageLayout::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MSMessageLayout::load() -> Unit
+pub fn MSMessageLayout::new() -> Self
+pub fn MSMessageLayout::not_equal(Self, Self) -> Bool
+pub fn MSMessageLayout::output(Self, &Logger) -> Unit
+pub fn MSMessageLayout::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MSMessageLayout::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn MSMessageLayout::set_version(Int64) -> Unit
+pub fn MSMessageLayout::static_class() -> @Objc2Runtime.Class?
+pub fn MSMessageLayout::superclass() -> @Objc2Runtime.Class
+pub fn MSMessageLayout::tap(Self, (Self) -> Unit) -> Self
+pub fn MSMessageLayout::to_string(Self) -> String
+pub fn MSMessageLayout::use_stored_accessor() -> Bool
+pub fn MSMessageLayout::version() -> Int64
+pub impl Eq for MSMessageLayout
+pub impl Hash for MSMessageLayout
+pub impl Show for MSMessageLayout
+pub impl @Foundation.IsNSObject for MSMessageLayout
+pub impl IsMSMessageLayout for MSMessageLayout
+pub impl @Objc2Runtime.ObjCObject for MSMessageLayout
+
+pub struct MSMessageLiveLayout(@Objc2Runtime.Object)
+pub fn MSMessageLiveLayout::access_instance_variables_directly() -> Bool
+pub fn MSMessageLiveLayout::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MSMessageLiveLayout::alloc() -> Self
+pub fn MSMessageLiveLayout::alternate_layout(Self) -> MSMessageTemplateLayout
+pub fn MSMessageLiveLayout::as_msmessagelayout(Self) -> MSMessageLayout
+pub fn MSMessageLiveLayout::as_msmessagelivelayout(Self) -> Self
+pub fn MSMessageLiveLayout::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MSMessageLiveLayout::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MSMessageLiveLayout::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MSMessageLiveLayout::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MSMessageLiveLayout::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MSMessageLiveLayout::cast(S) -> Self?
+pub fn MSMessageLiveLayout::class() -> @Objc2Runtime.Class
+pub fn MSMessageLiveLayout::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MSMessageLiveLayout::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MSMessageLiveLayout::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MSMessageLiveLayout::debug_description() -> String?
+pub fn MSMessageLiveLayout::description() -> String?
+pub fn MSMessageLiveLayout::equal(Self, Self) -> Bool
+pub fn MSMessageLiveLayout::from_object(@Objc2Runtime.Object) -> Self
+pub fn MSMessageLiveLayout::hash() -> UInt64
+pub fn MSMessageLiveLayout::hash_combine(Self, Hasher) -> Unit
+pub fn MSMessageLiveLayout::init_with_alternate_layout(Self, MSMessageTemplateLayout) -> Self
+pub fn MSMessageLiveLayout::initialize() -> Unit
+pub fn MSMessageLiveLayout::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MSMessageLiveLayout::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MSMessageLiveLayout::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MSMessageLiveLayout::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MSMessageLiveLayout::load() -> Unit
+pub fn MSMessageLiveLayout::new() -> Self
+pub fn MSMessageLiveLayout::new_with_alternate_layout(MSMessageTemplateLayout) -> Self
+pub fn MSMessageLiveLayout::not_equal(Self, Self) -> Bool
+pub fn MSMessageLiveLayout::output(Self, &Logger) -> Unit
+pub fn MSMessageLiveLayout::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MSMessageLiveLayout::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn MSMessageLiveLayout::set_version(Int64) -> Unit
+pub fn MSMessageLiveLayout::static_class() -> @Objc2Runtime.Class?
+pub fn MSMessageLiveLayout::superclass() -> @Objc2Runtime.Class
+pub fn MSMessageLiveLayout::tap(Self, (Self) -> Unit) -> Self
+pub fn MSMessageLiveLayout::to_string(Self) -> String
+pub fn MSMessageLiveLayout::use_stored_accessor() -> Bool
+pub fn MSMessageLiveLayout::version() -> Int64
+pub impl Eq for MSMessageLiveLayout
+pub impl Hash for MSMessageLiveLayout
+pub impl Show for MSMessageLiveLayout
+pub impl @Foundation.IsNSObject for MSMessageLiveLayout
+pub impl IsMSMessageLayout for MSMessageLiveLayout
+pub impl IsMSMessageLiveLayout for MSMessageLiveLayout
+pub impl @Objc2Runtime.ObjCObject for MSMessageLiveLayout
+
+pub struct MSMessageTemplateLayout(@Objc2Runtime.Object)
+pub fn MSMessageTemplateLayout::access_instance_variables_directly() -> Bool
+pub fn MSMessageTemplateLayout::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MSMessageTemplateLayout::alloc() -> Self
+pub fn MSMessageTemplateLayout::as_msmessagelayout(Self) -> MSMessageLayout
+pub fn MSMessageTemplateLayout::as_msmessagetemplatelayout(Self) -> Self
+pub fn MSMessageTemplateLayout::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MSMessageTemplateLayout::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MSMessageTemplateLayout::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MSMessageTemplateLayout::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MSMessageTemplateLayout::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn MSMessageTemplateLayout::caption(Self) -> String?
+pub fn[S : @Objc2Runtime.ObjCObject] MSMessageTemplateLayout::cast(S) -> Self?
+pub fn MSMessageTemplateLayout::class() -> @Objc2Runtime.Class
+pub fn MSMessageTemplateLayout::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MSMessageTemplateLayout::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MSMessageTemplateLayout::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MSMessageTemplateLayout::debug_description() -> String?
+pub fn MSMessageTemplateLayout::description() -> String?
+pub fn MSMessageTemplateLayout::equal(Self, Self) -> Bool
+pub fn MSMessageTemplateLayout::from_object(@Objc2Runtime.Object) -> Self
+pub fn MSMessageTemplateLayout::hash() -> UInt64
+pub fn MSMessageTemplateLayout::hash_combine(Self, Hasher) -> Unit
+pub fn MSMessageTemplateLayout::image(Self) -> @UIKit.UIImage?
+pub fn MSMessageTemplateLayout::image_subtitle(Self) -> String?
+pub fn MSMessageTemplateLayout::image_title(Self) -> String?
+pub fn MSMessageTemplateLayout::init(Self) -> Self
+pub fn MSMessageTemplateLayout::initialize() -> Unit
+pub fn MSMessageTemplateLayout::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MSMessageTemplateLayout::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MSMessageTemplateLayout::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MSMessageTemplateLayout::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MSMessageTemplateLayout::load() -> Unit
+pub fn MSMessageTemplateLayout::media_file_url(Self) -> @Foundation.NSURL?
+pub fn MSMessageTemplateLayout::new() -> Self
+pub fn MSMessageTemplateLayout::not_equal(Self, Self) -> Bool
+pub fn MSMessageTemplateLayout::output(Self, &Logger) -> Unit
+pub fn MSMessageTemplateLayout::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MSMessageTemplateLayout::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn MSMessageTemplateLayout::set_caption(Self, @Foundation.NSString?) -> Unit
+pub fn MSMessageTemplateLayout::set_image(Self, @UIKit.UIImage?) -> Unit
+pub fn MSMessageTemplateLayout::set_image_subtitle(Self, @Foundation.NSString?) -> Unit
+pub fn MSMessageTemplateLayout::set_image_title(Self, @Foundation.NSString?) -> Unit
+pub fn MSMessageTemplateLayout::set_media_file_url(Self, @Foundation.NSURL?) -> Unit
+pub fn MSMessageTemplateLayout::set_subcaption(Self, @Foundation.NSString?) -> Unit
+pub fn MSMessageTemplateLayout::set_trailing_caption(Self, @Foundation.NSString?) -> Unit
+pub fn MSMessageTemplateLayout::set_trailing_subcaption(Self, @Foundation.NSString?) -> Unit
+pub fn MSMessageTemplateLayout::set_version(Int64) -> Unit
+pub fn MSMessageTemplateLayout::static_class() -> @Objc2Runtime.Class?
+pub fn MSMessageTemplateLayout::subcaption(Self) -> String?
+pub fn MSMessageTemplateLayout::superclass() -> @Objc2Runtime.Class
+pub fn MSMessageTemplateLayout::tap(Self, (Self) -> Unit) -> Self
+pub fn MSMessageTemplateLayout::to_string(Self) -> String
+pub fn MSMessageTemplateLayout::trailing_caption(Self) -> String?
+pub fn MSMessageTemplateLayout::trailing_subcaption(Self) -> String?
+pub fn MSMessageTemplateLayout::use_stored_accessor() -> Bool
+pub fn MSMessageTemplateLayout::version() -> Int64
+pub impl Eq for MSMessageTemplateLayout
+pub impl Hash for MSMessageTemplateLayout
+pub impl Show for MSMessageTemplateLayout
+pub impl @Foundation.IsNSObject for MSMessageTemplateLayout
+pub impl IsMSMessageLayout for MSMessageTemplateLayout
+pub impl IsMSMessageTemplateLayout for MSMessageTemplateLayout
+pub impl @Objc2Runtime.ObjCObject for MSMessageTemplateLayout
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct MSMessagesAppPresentationContext(UInt64)
+pub fn MSMessagesAppPresentationContext::compare(Self, Self) -> Int32
+pub fn MSMessagesAppPresentationContext::equal(Self, Self) -> Bool
+pub fn MSMessagesAppPresentationContext::from_raw(Int64) -> Self
+pub fn MSMessagesAppPresentationContext::hash(Self) -> Int32
+pub fn MSMessagesAppPresentationContext::hash_combine(Self, Hasher) -> Unit
+pub fn MSMessagesAppPresentationContext::media() -> Self
+pub fn MSMessagesAppPresentationContext::messages() -> Self
+pub fn MSMessagesAppPresentationContext::not_equal(Self, Self) -> Bool
+pub fn MSMessagesAppPresentationContext::op_ge(Self, Self) -> Bool
+pub fn MSMessagesAppPresentationContext::op_gt(Self, Self) -> Bool
+pub fn MSMessagesAppPresentationContext::op_le(Self, Self) -> Bool
+pub fn MSMessagesAppPresentationContext::op_lt(Self, Self) -> Bool
+pub fn MSMessagesAppPresentationContext::output(Self, &Logger) -> Unit
+pub fn MSMessagesAppPresentationContext::to_raw(Self) -> Int64
+pub fn MSMessagesAppPresentationContext::to_repr(Self) -> @debug.Repr
+pub fn MSMessagesAppPresentationContext::to_string(Self) -> String
+pub impl Show for MSMessagesAppPresentationContext
+pub impl @Objc2Runtime.CEnum for MSMessagesAppPresentationContext
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct MSMessagesAppPresentationStyle(UInt64)
+pub fn MSMessagesAppPresentationStyle::compact() -> Self
+pub fn MSMessagesAppPresentationStyle::compare(Self, Self) -> Int32
+pub fn MSMessagesAppPresentationStyle::equal(Self, Self) -> Bool
+pub fn MSMessagesAppPresentationStyle::expanded() -> Self
+pub fn MSMessagesAppPresentationStyle::from_raw(Int64) -> Self
+pub fn MSMessagesAppPresentationStyle::hash(Self) -> Int32
+pub fn MSMessagesAppPresentationStyle::hash_combine(Self, Hasher) -> Unit
+pub fn MSMessagesAppPresentationStyle::not_equal(Self, Self) -> Bool
+pub fn MSMessagesAppPresentationStyle::op_ge(Self, Self) -> Bool
+pub fn MSMessagesAppPresentationStyle::op_gt(Self, Self) -> Bool
+pub fn MSMessagesAppPresentationStyle::op_le(Self, Self) -> Bool
+pub fn MSMessagesAppPresentationStyle::op_lt(Self, Self) -> Bool
+pub fn MSMessagesAppPresentationStyle::output(Self, &Logger) -> Unit
+pub fn MSMessagesAppPresentationStyle::to_raw(Self) -> Int64
+pub fn MSMessagesAppPresentationStyle::to_repr(Self) -> @debug.Repr
+pub fn MSMessagesAppPresentationStyle::to_string(Self) -> String
+pub fn MSMessagesAppPresentationStyle::transcript() -> Self
+pub impl Show for MSMessagesAppPresentationStyle
+pub impl @Objc2Runtime.CEnum for MSMessagesAppPresentationStyle
+
+pub struct MSMessagesAppTranscriptPresentation(@Objc2Runtime.Object)
+pub fn MSMessagesAppTranscriptPresentation::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MSMessagesAppTranscriptPresentation::as_msmessagesapptranscriptpresentation(Self) -> Self
+pub fn MSMessagesAppTranscriptPresentation::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] MSMessagesAppTranscriptPresentation::cast(S) -> Self?
+pub fn MSMessagesAppTranscriptPresentation::content_size_that_fits(Self, @CoreFoundation.CGSize) -> @CoreFoundation.CGSize
+pub fn MSMessagesAppTranscriptPresentation::equal(Self, Self) -> Bool
+pub fn MSMessagesAppTranscriptPresentation::from_object(@Objc2Runtime.Object) -> Self
+pub fn MSMessagesAppTranscriptPresentation::hash(Self) -> Int32
+pub fn MSMessagesAppTranscriptPresentation::hash_combine(Self, Hasher) -> Unit
+pub fn MSMessagesAppTranscriptPresentation::invalidate_message_tint_color(Self) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MSMessagesAppTranscriptPresentation::invalidate_message_tint_color_available() -> Bool
+pub fn MSMessagesAppTranscriptPresentation::message_corner_radius(Self) -> Double raise @Objc2Runtime.CocoaError
+pub fn MSMessagesAppTranscriptPresentation::message_corner_radius_available() -> Bool
+pub fn MSMessagesAppTranscriptPresentation::message_tint_color(Self) -> @UIKit.UIColor? raise @Objc2Runtime.CocoaError
+pub fn MSMessagesAppTranscriptPresentation::message_tint_color_available() -> Bool
+pub fn MSMessagesAppTranscriptPresentation::not_equal(Self, Self) -> Bool
+pub fn MSMessagesAppTranscriptPresentation::on_content_size_that_fits(@Objc2Runtime.ClassDecl, (Self, @CoreFoundation.CGSize) -> @CoreFoundation.CGSize) -> @Objc2Runtime.ClassDecl
+pub fn MSMessagesAppTranscriptPresentation::on_invalidate_message_tint_color(@Objc2Runtime.ClassDecl, (Self) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MSMessagesAppTranscriptPresentation::on_message_corner_radius(@Objc2Runtime.ClassDecl, (Self) -> Double) -> @Objc2Runtime.ClassDecl
+pub fn MSMessagesAppTranscriptPresentation::on_message_tint_color(@Objc2Runtime.ClassDecl, (Self) -> @UIKit.UIColor?) -> @Objc2Runtime.ClassDecl
+pub fn MSMessagesAppTranscriptPresentation::output(Self, &Logger) -> Unit
+pub fn MSMessagesAppTranscriptPresentation::static_class() -> @Objc2Runtime.Class?
+pub fn MSMessagesAppTranscriptPresentation::tap(Self, (Self) -> Unit) -> Self
+pub fn MSMessagesAppTranscriptPresentation::to_string(Self) -> String
+pub impl Eq for MSMessagesAppTranscriptPresentation
+pub impl Hash for MSMessagesAppTranscriptPresentation
+pub impl Show for MSMessagesAppTranscriptPresentation
+pub impl IsMSMessagesAppTranscriptPresentation for MSMessagesAppTranscriptPresentation
+pub impl @Objc2Runtime.ObjCObject for MSMessagesAppTranscriptPresentation
+
+pub struct MSMessagesAppViewController(@Objc2Runtime.Object)
+pub fn MSMessagesAppViewController::access_instance_variables_directly() -> Bool
+pub fn MSMessagesAppViewController::active_conversation(Self) -> MSConversation?
+pub fn MSMessagesAppViewController::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MSMessagesAppViewController::alloc() -> Self
+pub fn MSMessagesAppViewController::alloc_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn MSMessagesAppViewController::as_msmessagesapptranscriptpresentation(Self) -> MSMessagesAppTranscriptPresentation
+pub fn MSMessagesAppViewController::as_msmessagesappviewcontroller(Self) -> Self
+pub fn MSMessagesAppViewController::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MSMessagesAppViewController::as_object(Self) -> @Objc2Runtime.Object
+pub fn MSMessagesAppViewController::as_uiresponder(Self) -> @UIKit.UIResponder
+pub fn MSMessagesAppViewController::as_uiviewcontroller(Self) -> @UIKit.UIViewController
+pub fn MSMessagesAppViewController::attempt_rotation_to_device_orientation() -> Unit
+pub fn[S : @Foundation.ToNSString] MSMessagesAppViewController::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MSMessagesAppViewController::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MSMessagesAppViewController::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MSMessagesAppViewController::cast(S) -> Self?
+pub fn MSMessagesAppViewController::class() -> @Objc2Runtime.Class
+pub fn MSMessagesAppViewController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MSMessagesAppViewController::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn[S : @Foundation.ToNSString] MSMessagesAppViewController::clear_text_input_context_identifier(S) -> Unit
+pub fn MSMessagesAppViewController::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MSMessagesAppViewController::debug_description() -> String?
+pub fn MSMessagesAppViewController::description() -> String?
+pub fn MSMessagesAppViewController::did_become_active_with_conversation(Self, MSConversation) -> Unit
+pub fn MSMessagesAppViewController::did_cancel_sending_message(Self, MSMessage, conversation~ : MSConversation) -> Unit
+pub fn MSMessagesAppViewController::did_receive_message(Self, MSMessage, conversation~ : MSConversation) -> Unit
+pub fn MSMessagesAppViewController::did_resign_active_with_conversation(Self, MSConversation) -> Unit
+pub fn MSMessagesAppViewController::did_select_message(Self, MSMessage, conversation~ : MSConversation) -> Unit
+pub fn MSMessagesAppViewController::did_start_sending_message(Self, MSMessage, conversation~ : MSConversation) -> Unit
+pub fn MSMessagesAppViewController::did_transition_to_presentation_style(Self, MSMessagesAppPresentationStyle) -> Unit
+pub fn MSMessagesAppViewController::dismiss(Self) -> Unit
+pub fn MSMessagesAppViewController::equal(Self, Self) -> Bool
+pub fn MSMessagesAppViewController::from_object(@Objc2Runtime.Object) -> Self
+pub fn MSMessagesAppViewController::hash() -> UInt64
+pub fn MSMessagesAppViewController::hash_combine(Self, Hasher) -> Unit
+pub fn MSMessagesAppViewController::init(Self) -> Self
+pub fn MSMessagesAppViewController::init_with_coder(Self, @Foundation.NSCoder) -> Self?
+pub fn MSMessagesAppViewController::init_with_nib_name(Self, nib_name_or_nil? : @Foundation.NSString, bundle? : @Foundation.NSBundle) -> Self
+pub fn MSMessagesAppViewController::initialize() -> Unit
+pub fn MSMessagesAppViewController::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MSMessagesAppViewController::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MSMessagesAppViewController::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MSMessagesAppViewController::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MSMessagesAppViewController::load() -> Unit
+pub fn MSMessagesAppViewController::mtm(Self) -> @Objc2Runtime.MainThreadMarker
+pub fn MSMessagesAppViewController::new() -> Self
+pub fn MSMessagesAppViewController::new_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn MSMessagesAppViewController::new_with_coder(@Foundation.NSCoder) -> Self?
+pub fn MSMessagesAppViewController::new_with_nib_name(nib_name_or_nil? : @Foundation.NSString, bundle? : @Foundation.NSBundle) -> Self
+pub fn MSMessagesAppViewController::not_equal(Self, Self) -> Bool
+pub fn MSMessagesAppViewController::output(Self, &Logger) -> Unit
+pub fn MSMessagesAppViewController::presentation_context(Self) -> MSMessagesAppPresentationContext
+pub fn MSMessagesAppViewController::presentation_style(Self) -> MSMessagesAppPresentationStyle
+pub fn MSMessagesAppViewController::request_presentation_style(Self, MSMessagesAppPresentationStyle) -> Unit
+pub fn MSMessagesAppViewController::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MSMessagesAppViewController::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn MSMessagesAppViewController::set_version(Int64) -> Unit
+pub fn MSMessagesAppViewController::static_class() -> @Objc2Runtime.Class?
+pub fn MSMessagesAppViewController::superclass() -> @Objc2Runtime.Class
+pub fn MSMessagesAppViewController::tap(Self, (Self) -> Unit) -> Self
+pub fn MSMessagesAppViewController::to_string(Self) -> String
+pub fn MSMessagesAppViewController::use_stored_accessor() -> Bool
+pub fn MSMessagesAppViewController::version() -> Int64
+pub fn MSMessagesAppViewController::will_become_active_with_conversation(Self, MSConversation) -> Unit
+pub fn MSMessagesAppViewController::will_resign_active_with_conversation(Self, MSConversation) -> Unit
+pub fn MSMessagesAppViewController::will_select_message(Self, MSMessage, conversation~ : MSConversation) -> Unit
+pub fn MSMessagesAppViewController::will_transition_to_presentation_style(Self, MSMessagesAppPresentationStyle) -> Unit
+pub impl Eq for MSMessagesAppViewController
+pub impl Hash for MSMessagesAppViewController
+pub impl Show for MSMessagesAppViewController
+pub impl @Foundation.IsNSObject for MSMessagesAppViewController
+pub impl IsMSMessagesAppViewController for MSMessagesAppViewController
+pub impl @Objc2Runtime.MainThreadOnly for MSMessagesAppViewController
+pub impl @Objc2Runtime.ObjCObject for MSMessagesAppViewController
+pub impl @UIKit.IsUIResponder for MSMessagesAppViewController
+pub impl @UIKit.IsUIViewController for MSMessagesAppViewController
+
+pub struct MSSession(@Objc2Runtime.Object)
+pub fn MSSession::access_instance_variables_directly() -> Bool
+pub fn MSSession::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MSSession::alloc() -> Self
+pub fn MSSession::as_mssession(Self) -> Self
+pub fn MSSession::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MSSession::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn MSSession::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MSSession::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MSSession::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MSSession::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MSSession::cast(S) -> Self?
+pub fn MSSession::class() -> @Objc2Runtime.Class
+pub fn MSSession::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MSSession::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MSSession::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MSSession::debug_description() -> String?
+pub fn MSSession::description() -> String?
+pub fn MSSession::equal(Self, Self) -> Bool
+pub fn MSSession::from_object(@Objc2Runtime.Object) -> Self
+pub fn MSSession::hash() -> UInt64
+pub fn MSSession::hash_combine(Self, Hasher) -> Unit
+pub fn MSSession::init(Self) -> Self
+pub fn MSSession::initialize() -> Unit
+pub fn MSSession::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MSSession::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MSSession::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MSSession::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MSSession::load() -> Unit
+pub fn MSSession::new() -> Self
+pub fn MSSession::not_equal(Self, Self) -> Bool
+pub fn MSSession::output(Self, &Logger) -> Unit
+pub fn MSSession::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MSSession::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn MSSession::set_version(Int64) -> Unit
+pub fn MSSession::static_class() -> @Objc2Runtime.Class?
+pub fn MSSession::superclass() -> @Objc2Runtime.Class
+pub fn MSSession::supports_secure_coding() -> Bool
+pub fn MSSession::tap(Self, (Self) -> Unit) -> Self
+pub fn MSSession::to_string(Self) -> String
+pub fn MSSession::use_stored_accessor() -> Bool
+pub fn MSSession::version() -> Int64
+pub impl Eq for MSSession
+pub impl Hash for MSSession
+pub impl Show for MSSession
+pub impl @Foundation.IsNSObject for MSSession
+pub impl IsMSSession for MSSession
+pub impl @Objc2Runtime.ObjCObject for MSSession
+
+pub struct MSSticker(@Objc2Runtime.Object)
+pub fn MSSticker::access_instance_variables_directly() -> Bool
+pub fn MSSticker::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MSSticker::alloc() -> Self
+pub fn MSSticker::as_mssticker(Self) -> Self
+pub fn MSSticker::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MSSticker::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MSSticker::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MSSticker::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MSSticker::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MSSticker::cast(S) -> Self?
+pub fn MSSticker::class() -> @Objc2Runtime.Class
+pub fn MSSticker::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MSSticker::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MSSticker::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MSSticker::debug_description() -> String?
+pub fn MSSticker::description() -> String?
+pub fn MSSticker::equal(Self, Self) -> Bool
+pub fn MSSticker::from_object(@Objc2Runtime.Object) -> Self
+pub fn MSSticker::hash() -> UInt64
+pub fn MSSticker::hash_combine(Self, Hasher) -> Unit
+pub fn MSSticker::image_file_url(Self) -> @Foundation.NSURL
+pub fn[S : @Foundation.ToNSString] MSSticker::init_with_contents_of_file_url(Self, @Foundation.NSURL, localized_description~ : S) -> Self raise @Objc2Runtime.CocoaError
+pub fn MSSticker::initialize() -> Unit
+pub fn MSSticker::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MSSticker::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MSSticker::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MSSticker::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MSSticker::load() -> Unit
+pub fn MSSticker::localized_description(Self) -> String
+pub fn MSSticker::new() -> Self
+pub fn[S : @Foundation.ToNSString] MSSticker::new_with_contents_of_file_url(@Foundation.NSURL, localized_description~ : S) -> Self raise @Objc2Runtime.CocoaError
+pub fn MSSticker::not_equal(Self, Self) -> Bool
+pub fn MSSticker::output(Self, &Logger) -> Unit
+pub fn MSSticker::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MSSticker::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn MSSticker::set_version(Int64) -> Unit
+pub fn MSSticker::static_class() -> @Objc2Runtime.Class?
+pub fn MSSticker::superclass() -> @Objc2Runtime.Class
+pub fn MSSticker::tap(Self, (Self) -> Unit) -> Self
+pub fn MSSticker::to_string(Self) -> String
+pub fn MSSticker::use_stored_accessor() -> Bool
+pub fn MSSticker::version() -> Int64
+pub impl Eq for MSSticker
+pub impl Hash for MSSticker
+pub impl Show for MSSticker
+pub impl @Foundation.IsNSObject for MSSticker
+pub impl IsMSSticker for MSSticker
+pub impl @Objc2Runtime.ObjCObject for MSSticker
+
+pub struct MSStickerBrowserView(@Objc2Runtime.Object)
+pub fn MSStickerBrowserView::access_instance_variables_directly() -> Bool
+pub fn MSStickerBrowserView::add_keyframe_with_relative_start_time(Double, relative_duration~ : Double, animations~ : () -> Unit) -> Unit
+pub fn MSStickerBrowserView::add_keyframe_with_relative_start_time_raw(Double, relative_duration~ : Double, animations~ : @Objc2Runtime.Block) -> Unit
+pub fn MSStickerBrowserView::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MSStickerBrowserView::alloc() -> Self
+pub fn MSStickerBrowserView::alloc_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn MSStickerBrowserView::animate_keyframes_with_duration(Double, delay~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewKeyframeAnimationOptions], animations~ : () -> Unit, completion~ : (Bool) -> Unit) -> Unit
+pub async fn MSStickerBrowserView::animate_keyframes_with_duration_async(Double, delay~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewKeyframeAnimationOptions], animations~ : () -> Unit) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MSStickerBrowserView::animate_keyframes_with_duration_raw(Double, delay~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewKeyframeAnimationOptions], animations~ : @Objc2Runtime.Block, completion~ : @Objc2Runtime.Block) -> Unit
+pub fn MSStickerBrowserView::animate_with_duration(Double, animations~ : () -> Unit) -> Unit
+pub async fn MSStickerBrowserView::animate_with_duration_animations_async(Double, () -> Unit) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MSStickerBrowserView::animate_with_duration_animations_completion(Double, () -> Unit, (Bool) -> Unit) -> Unit
+pub fn MSStickerBrowserView::animate_with_duration_animations_completion_raw(Double, @Objc2Runtime.Block, @Objc2Runtime.Block) -> Unit
+pub fn MSStickerBrowserView::animate_with_duration_delay(Double, Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : () -> Unit, completion~ : (Bool) -> Unit) -> Unit
+pub async fn MSStickerBrowserView::animate_with_duration_delay_options_animations_async(Double, Double, @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], () -> Unit) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MSStickerBrowserView::animate_with_duration_delay_raw(Double, Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : @Objc2Runtime.Block, completion~ : @Objc2Runtime.Block) -> Unit
+pub fn MSStickerBrowserView::animate_with_duration_delay_using_spring_with_damping(Double, Double, Double, initial_spring_velocity~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : () -> Unit, completion~ : (Bool) -> Unit) -> Unit
+pub async fn MSStickerBrowserView::animate_with_duration_delay_using_spring_with_damping_initial_spring_velocity_options_animations_async(Double, Double, Double, Double, @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], () -> Unit) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MSStickerBrowserView::animate_with_duration_delay_using_spring_with_damping_raw(Double, Double, Double, initial_spring_velocity~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : @Objc2Runtime.Block, completion~ : @Objc2Runtime.Block) -> Unit
+pub fn MSStickerBrowserView::animate_with_duration_raw(Double, animations~ : @Objc2Runtime.Block) -> Unit
+pub fn MSStickerBrowserView::animate_with_spring_duration(Double, bounce~ : Double, initial_spring_velocity~ : Double, delay~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : () -> Unit, completion~ : (Bool) -> Unit) -> Unit
+pub async fn MSStickerBrowserView::animate_with_spring_duration_async(Double, bounce~ : Double, initial_spring_velocity~ : Double, delay~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : () -> Unit) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MSStickerBrowserView::animate_with_spring_duration_raw(Double, bounce~ : Double, initial_spring_velocity~ : Double, delay~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : @Objc2Runtime.Block, completion~ : @Objc2Runtime.Block) -> Unit
+pub fn MSStickerBrowserView::appearance() -> Self
+pub fn MSStickerBrowserView::appearance_for_trait_collection(@UIKit.UITraitCollection) -> Self
+pub fn MSStickerBrowserView::appearance_for_trait_collection_when_contained_in_instances_of_classes(@UIKit.UITraitCollection, @Foundation.NSArray) -> Self
+pub fn MSStickerBrowserView::appearance_when_contained_in_instances_of_classes(@Foundation.NSArray) -> Self
+pub fn MSStickerBrowserView::are_animations_enabled() -> Bool
+pub fn MSStickerBrowserView::as_msstickerbrowserview(Self) -> Self
+pub fn MSStickerBrowserView::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MSStickerBrowserView::as_object(Self) -> @Objc2Runtime.Object
+pub fn MSStickerBrowserView::as_uiresponder(Self) -> @UIKit.UIResponder
+pub fn MSStickerBrowserView::as_uiview(Self) -> @UIKit.UIView
+pub fn[S : @Foundation.ToNSString] MSStickerBrowserView::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MSStickerBrowserView::begin_animations(@Foundation.NSString?, context~ : Bytes) -> Unit
+pub fn MSStickerBrowserView::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MSStickerBrowserView::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MSStickerBrowserView::cast(S) -> Self?
+pub fn MSStickerBrowserView::class() -> @Objc2Runtime.Class
+pub fn MSStickerBrowserView::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MSStickerBrowserView::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn[S : @Foundation.ToNSString] MSStickerBrowserView::clear_text_input_context_identifier(S) -> Unit
+pub fn MSStickerBrowserView::commit_animations() -> Unit
+pub fn MSStickerBrowserView::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MSStickerBrowserView::content_inset(Self) -> @UIKit.UIEdgeInsets
+pub fn MSStickerBrowserView::content_offset(Self) -> @CoreFoundation.CGPoint
+pub fn MSStickerBrowserView::data_source(Self) -> MSStickerBrowserViewDataSource?
+pub fn MSStickerBrowserView::debug_description() -> String?
+pub fn MSStickerBrowserView::description() -> String?
+pub fn MSStickerBrowserView::equal(Self, Self) -> Bool
+pub fn MSStickerBrowserView::from_object(@Objc2Runtime.Object) -> Self
+pub fn MSStickerBrowserView::hash() -> UInt64
+pub fn MSStickerBrowserView::hash_combine(Self, Hasher) -> Unit
+pub fn MSStickerBrowserView::inherited_animation_duration() -> Double
+pub fn MSStickerBrowserView::init(Self) -> Self
+pub fn MSStickerBrowserView::init_with_coder(Self, @Foundation.NSCoder) -> Self?
+pub fn MSStickerBrowserView::init_with_frame(Self, @CoreFoundation.CGRect) -> Self
+pub fn MSStickerBrowserView::init_with_frame_sticker_size(Self, @CoreFoundation.CGRect, MSStickerSize) -> Self
+pub fn MSStickerBrowserView::initialize() -> Unit
+pub fn MSStickerBrowserView::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MSStickerBrowserView::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MSStickerBrowserView::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MSStickerBrowserView::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MSStickerBrowserView::layer_class() -> @Objc2Runtime.Class
+pub fn MSStickerBrowserView::load() -> Unit
+pub fn MSStickerBrowserView::modify_animations_with_repeat_count(Double, autoreverses~ : Bool, animations~ : () -> Unit) -> Unit
+pub fn MSStickerBrowserView::modify_animations_with_repeat_count_raw(Double, autoreverses~ : Bool, animations~ : @Objc2Runtime.Block) -> Unit
+pub fn MSStickerBrowserView::mtm(Self) -> @Objc2Runtime.MainThreadMarker
+pub fn MSStickerBrowserView::new() -> Self
+pub fn MSStickerBrowserView::new_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn MSStickerBrowserView::new_with_coder(@Foundation.NSCoder) -> Self?
+pub fn MSStickerBrowserView::new_with_frame(@CoreFoundation.CGRect) -> Self
+pub fn MSStickerBrowserView::new_with_frame_sticker_size(@CoreFoundation.CGRect, MSStickerSize) -> Self
+pub fn MSStickerBrowserView::not_equal(Self, Self) -> Bool
+pub fn MSStickerBrowserView::output(Self, &Logger) -> Unit
+pub fn MSStickerBrowserView::perform_system_animation(@UIKit.UISystemAnimation, on_views~ : @Foundation.NSArrayOf[@UIKit.UIView], options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : () -> Unit, completion~ : (Bool) -> Unit) -> Unit
+pub async fn MSStickerBrowserView::perform_system_animation_async(@UIKit.UISystemAnimation, on_views~ : @Foundation.NSArrayOf[@UIKit.UIView], options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : () -> Unit) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MSStickerBrowserView::perform_system_animation_raw(@UIKit.UISystemAnimation, on_views~ : @Foundation.NSArrayOf[@UIKit.UIView], options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : @Objc2Runtime.Block, completion~ : @Objc2Runtime.Block) -> Unit
+pub fn MSStickerBrowserView::perform_without_animation(() -> Unit) -> Unit
+pub fn MSStickerBrowserView::perform_without_animation_raw(@Objc2Runtime.Block) -> Unit
+pub fn MSStickerBrowserView::reload_data(Self) -> Unit
+pub fn MSStickerBrowserView::requires_constraint_based_layout() -> Bool
+pub fn MSStickerBrowserView::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MSStickerBrowserView::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn MSStickerBrowserView::set_animation_begins_from_current_state(Bool) -> Unit
+pub fn MSStickerBrowserView::set_animation_curve(@UIKit.UIViewAnimationCurve) -> Unit
+pub fn MSStickerBrowserView::set_animation_delay(Double) -> Unit
+pub fn MSStickerBrowserView::set_animation_delegate(@Foundation.NSObject?) -> Unit
+pub fn MSStickerBrowserView::set_animation_did_stop_selector(@Objc2Runtime.Sel?) -> Unit
+pub fn MSStickerBrowserView::set_animation_duration(Double) -> Unit
+pub fn MSStickerBrowserView::set_animation_repeat_autoreverses(Bool) -> Unit
+pub fn MSStickerBrowserView::set_animation_repeat_count(Double) -> Unit
+pub fn MSStickerBrowserView::set_animation_start_date(@Foundation.NSDate) -> Unit
+pub fn MSStickerBrowserView::set_animation_transition(@UIKit.UIViewAnimationTransition, for_view~ : @UIKit.UIView, cache~ : Bool) -> Unit
+pub fn MSStickerBrowserView::set_animation_will_start_selector(@Objc2Runtime.Sel?) -> Unit
+pub fn MSStickerBrowserView::set_animations_enabled(Bool) -> Unit
+pub fn MSStickerBrowserView::set_content_inset(Self, @UIKit.UIEdgeInsets) -> Unit
+pub fn MSStickerBrowserView::set_content_offset(Self, @CoreFoundation.CGPoint) -> Unit
+pub fn MSStickerBrowserView::set_content_offset_animated(Self, @CoreFoundation.CGPoint, Bool) -> Unit
+pub fn MSStickerBrowserView::set_data_source(Self, MSStickerBrowserViewDataSource?) -> Unit
+pub fn MSStickerBrowserView::set_version(Int64) -> Unit
+pub fn MSStickerBrowserView::static_class() -> @Objc2Runtime.Class?
+pub fn MSStickerBrowserView::sticker_size(Self) -> MSStickerSize
+pub fn MSStickerBrowserView::superclass() -> @Objc2Runtime.Class
+pub fn MSStickerBrowserView::tap(Self, (Self) -> Unit) -> Self
+pub fn MSStickerBrowserView::to_string(Self) -> String
+pub fn MSStickerBrowserView::transition_from_view(@UIKit.UIView, to_view~ : @UIKit.UIView, duration~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], completion~ : (Bool) -> Unit) -> Unit
+pub async fn MSStickerBrowserView::transition_from_view_async(@UIKit.UIView, to_view~ : @UIKit.UIView, duration~ : Double, options? : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions]) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MSStickerBrowserView::transition_from_view_raw(@UIKit.UIView, to_view~ : @UIKit.UIView, duration~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], completion~ : @Objc2Runtime.Block) -> Unit
+pub fn MSStickerBrowserView::transition_with_view(@UIKit.UIView, duration~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : () -> Unit, completion~ : (Bool) -> Unit) -> Unit
+pub async fn MSStickerBrowserView::transition_with_view_async(@UIKit.UIView, duration~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : () -> Unit) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MSStickerBrowserView::transition_with_view_raw(@UIKit.UIView, duration~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : @Objc2Runtime.Block, completion~ : @Objc2Runtime.Block) -> Unit
+pub fn MSStickerBrowserView::use_stored_accessor() -> Bool
+pub fn MSStickerBrowserView::user_interface_layout_direction_for_semantic_content_attribute(@UIKit.UISemanticContentAttribute) -> @UIKit.UIUserInterfaceLayoutDirection
+pub fn MSStickerBrowserView::user_interface_layout_direction_for_semantic_content_attribute_relative_to_layout_direction(@UIKit.UISemanticContentAttribute, @UIKit.UIUserInterfaceLayoutDirection) -> @UIKit.UIUserInterfaceLayoutDirection
+pub fn MSStickerBrowserView::version() -> Int64
+pub impl Eq for MSStickerBrowserView
+pub impl Hash for MSStickerBrowserView
+pub impl Show for MSStickerBrowserView
+pub impl @Foundation.IsNSObject for MSStickerBrowserView
+pub impl IsMSStickerBrowserView for MSStickerBrowserView
+pub impl @Objc2Runtime.MainThreadOnly for MSStickerBrowserView
+pub impl @Objc2Runtime.ObjCObject for MSStickerBrowserView
+pub impl @UIKit.IsUIResponder for MSStickerBrowserView
+pub impl @UIKit.IsUIView for MSStickerBrowserView
+
+pub struct MSStickerBrowserViewController(@Objc2Runtime.Object)
+pub fn MSStickerBrowserViewController::access_instance_variables_directly() -> Bool
+pub fn MSStickerBrowserViewController::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MSStickerBrowserViewController::alloc() -> Self
+pub fn MSStickerBrowserViewController::alloc_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn MSStickerBrowserViewController::as_msstickerbrowserviewcontroller(Self) -> Self
+pub fn MSStickerBrowserViewController::as_msstickerbrowserviewdatasource(Self) -> MSStickerBrowserViewDataSource
+pub fn MSStickerBrowserViewController::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MSStickerBrowserViewController::as_object(Self) -> @Objc2Runtime.Object
+pub fn MSStickerBrowserViewController::as_uiresponder(Self) -> @UIKit.UIResponder
+pub fn MSStickerBrowserViewController::as_uiviewcontroller(Self) -> @UIKit.UIViewController
+pub fn MSStickerBrowserViewController::attempt_rotation_to_device_orientation() -> Unit
+pub fn[S : @Foundation.ToNSString] MSStickerBrowserViewController::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MSStickerBrowserViewController::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MSStickerBrowserViewController::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MSStickerBrowserViewController::cast(S) -> Self?
+pub fn MSStickerBrowserViewController::class() -> @Objc2Runtime.Class
+pub fn MSStickerBrowserViewController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MSStickerBrowserViewController::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn[S : @Foundation.ToNSString] MSStickerBrowserViewController::clear_text_input_context_identifier(S) -> Unit
+pub fn MSStickerBrowserViewController::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MSStickerBrowserViewController::debug_description() -> String?
+pub fn MSStickerBrowserViewController::description() -> String?
+pub fn MSStickerBrowserViewController::equal(Self, Self) -> Bool
+pub fn MSStickerBrowserViewController::from_object(@Objc2Runtime.Object) -> Self
+pub fn MSStickerBrowserViewController::hash() -> UInt64
+pub fn MSStickerBrowserViewController::hash_combine(Self, Hasher) -> Unit
+pub fn MSStickerBrowserViewController::init(Self) -> Self
+pub fn MSStickerBrowserViewController::init_with_coder(Self, @Foundation.NSCoder) -> Self?
+pub fn MSStickerBrowserViewController::init_with_nib_name(Self, nib_name_or_nil? : @Foundation.NSString, bundle? : @Foundation.NSBundle) -> Self
+pub fn MSStickerBrowserViewController::init_with_sticker_size(Self, MSStickerSize) -> Self
+pub fn MSStickerBrowserViewController::initialize() -> Unit
+pub fn MSStickerBrowserViewController::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MSStickerBrowserViewController::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MSStickerBrowserViewController::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MSStickerBrowserViewController::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MSStickerBrowserViewController::load() -> Unit
+pub fn MSStickerBrowserViewController::mtm(Self) -> @Objc2Runtime.MainThreadMarker
+pub fn MSStickerBrowserViewController::new() -> Self
+pub fn MSStickerBrowserViewController::new_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn MSStickerBrowserViewController::new_with_coder(@Foundation.NSCoder) -> Self?
+pub fn MSStickerBrowserViewController::new_with_nib_name(nib_name_or_nil? : @Foundation.NSString, bundle? : @Foundation.NSBundle) -> Self
+pub fn MSStickerBrowserViewController::new_with_sticker_size(MSStickerSize) -> Self
+pub fn MSStickerBrowserViewController::not_equal(Self, Self) -> Bool
+pub fn MSStickerBrowserViewController::output(Self, &Logger) -> Unit
+pub fn MSStickerBrowserViewController::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MSStickerBrowserViewController::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn MSStickerBrowserViewController::set_version(Int64) -> Unit
+pub fn MSStickerBrowserViewController::static_class() -> @Objc2Runtime.Class?
+pub fn MSStickerBrowserViewController::sticker_browser_view(Self) -> MSStickerBrowserView
+pub fn MSStickerBrowserViewController::sticker_size(Self) -> MSStickerSize
+pub fn MSStickerBrowserViewController::superclass() -> @Objc2Runtime.Class
+pub fn MSStickerBrowserViewController::tap(Self, (Self) -> Unit) -> Self
+pub fn MSStickerBrowserViewController::to_string(Self) -> String
+pub fn MSStickerBrowserViewController::use_stored_accessor() -> Bool
+pub fn MSStickerBrowserViewController::version() -> Int64
+pub impl Eq for MSStickerBrowserViewController
+pub impl Hash for MSStickerBrowserViewController
+pub impl Show for MSStickerBrowserViewController
+pub impl @Foundation.IsNSObject for MSStickerBrowserViewController
+pub impl IsMSStickerBrowserViewController for MSStickerBrowserViewController
+pub impl @Objc2Runtime.MainThreadOnly for MSStickerBrowserViewController
+pub impl @Objc2Runtime.ObjCObject for MSStickerBrowserViewController
+pub impl @UIKit.IsUIResponder for MSStickerBrowserViewController
+pub impl @UIKit.IsUIViewController for MSStickerBrowserViewController
+
+pub struct MSStickerBrowserViewDataSource(@Objc2Runtime.Object)
+pub fn MSStickerBrowserViewDataSource::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MSStickerBrowserViewDataSource::as_msstickerbrowserviewdatasource(Self) -> Self
+pub fn MSStickerBrowserViewDataSource::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] MSStickerBrowserViewDataSource::cast(S) -> Self?
+pub fn MSStickerBrowserViewDataSource::equal(Self, Self) -> Bool
+pub fn MSStickerBrowserViewDataSource::from_object(@Objc2Runtime.Object) -> Self
+pub fn MSStickerBrowserViewDataSource::hash(Self) -> Int32
+pub fn MSStickerBrowserViewDataSource::hash_combine(Self, Hasher) -> Unit
+pub fn MSStickerBrowserViewDataSource::not_equal(Self, Self) -> Bool
+pub fn MSStickerBrowserViewDataSource::number_of_stickers_in_sticker_browser_view(Self, MSStickerBrowserView) -> Int64
+pub fn MSStickerBrowserViewDataSource::on_number_of_stickers_in_sticker_browser_view(@Objc2Runtime.ClassDecl, (Self, MSStickerBrowserView) -> Int64) -> @Objc2Runtime.ClassDecl
+pub fn MSStickerBrowserViewDataSource::on_sticker_at_index(@Objc2Runtime.ClassDecl, (Self, MSStickerBrowserView, Int64) -> MSSticker?) -> @Objc2Runtime.ClassDecl
+pub fn MSStickerBrowserViewDataSource::output(Self, &Logger) -> Unit
+pub fn MSStickerBrowserViewDataSource::static_class() -> @Objc2Runtime.Class?
+pub fn MSStickerBrowserViewDataSource::sticker_browser_view(Self, MSStickerBrowserView, sticker_at_index~ : Int64) -> MSSticker
+pub fn MSStickerBrowserViewDataSource::tap(Self, (Self) -> Unit) -> Self
+pub fn MSStickerBrowserViewDataSource::to_string(Self) -> String
+pub impl Eq for MSStickerBrowserViewDataSource
+pub impl Hash for MSStickerBrowserViewDataSource
+pub impl Show for MSStickerBrowserViewDataSource
+pub impl IsMSStickerBrowserViewDataSource for MSStickerBrowserViewDataSource
+pub impl @Objc2Runtime.ObjCObject for MSStickerBrowserViewDataSource
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct MSStickerSize(Int64)
+pub fn MSStickerSize::compare(Self, Self) -> Int32
+pub fn MSStickerSize::equal(Self, Self) -> Bool
+pub fn MSStickerSize::from_raw(Int64) -> Self
+pub fn MSStickerSize::hash(Self) -> Int32
+pub fn MSStickerSize::hash_combine(Self, Hasher) -> Unit
+pub fn MSStickerSize::large() -> Self
+pub fn MSStickerSize::not_equal(Self, Self) -> Bool
+pub fn MSStickerSize::op_ge(Self, Self) -> Bool
+pub fn MSStickerSize::op_gt(Self, Self) -> Bool
+pub fn MSStickerSize::op_le(Self, Self) -> Bool
+pub fn MSStickerSize::op_lt(Self, Self) -> Bool
+pub fn MSStickerSize::output(Self, &Logger) -> Unit
+pub fn MSStickerSize::regular() -> Self
+pub fn MSStickerSize::small() -> Self
+pub fn MSStickerSize::to_raw(Self) -> Int64
+pub fn MSStickerSize::to_repr(Self) -> @debug.Repr
+pub fn MSStickerSize::to_string(Self) -> String
+pub impl Show for MSStickerSize
+pub impl @Objc2Runtime.CEnum for MSStickerSize
+
+pub struct MSStickerView(@Objc2Runtime.Object)
+pub fn MSStickerView::access_instance_variables_directly() -> Bool
+pub fn MSStickerView::add_keyframe_with_relative_start_time(Double, relative_duration~ : Double, animations~ : () -> Unit) -> Unit
+pub fn MSStickerView::add_keyframe_with_relative_start_time_raw(Double, relative_duration~ : Double, animations~ : @Objc2Runtime.Block) -> Unit
+pub fn MSStickerView::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MSStickerView::alloc() -> Self
+pub fn MSStickerView::alloc_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn MSStickerView::animate_keyframes_with_duration(Double, delay~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewKeyframeAnimationOptions], animations~ : () -> Unit, completion~ : (Bool) -> Unit) -> Unit
+pub async fn MSStickerView::animate_keyframes_with_duration_async(Double, delay~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewKeyframeAnimationOptions], animations~ : () -> Unit) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MSStickerView::animate_keyframes_with_duration_raw(Double, delay~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewKeyframeAnimationOptions], animations~ : @Objc2Runtime.Block, completion~ : @Objc2Runtime.Block) -> Unit
+pub fn MSStickerView::animate_with_duration(Double, animations~ : () -> Unit) -> Unit
+pub async fn MSStickerView::animate_with_duration_animations_async(Double, () -> Unit) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MSStickerView::animate_with_duration_animations_completion(Double, () -> Unit, (Bool) -> Unit) -> Unit
+pub fn MSStickerView::animate_with_duration_animations_completion_raw(Double, @Objc2Runtime.Block, @Objc2Runtime.Block) -> Unit
+pub fn MSStickerView::animate_with_duration_delay(Double, Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : () -> Unit, completion~ : (Bool) -> Unit) -> Unit
+pub async fn MSStickerView::animate_with_duration_delay_options_animations_async(Double, Double, @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], () -> Unit) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MSStickerView::animate_with_duration_delay_raw(Double, Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : @Objc2Runtime.Block, completion~ : @Objc2Runtime.Block) -> Unit
+pub fn MSStickerView::animate_with_duration_delay_using_spring_with_damping(Double, Double, Double, initial_spring_velocity~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : () -> Unit, completion~ : (Bool) -> Unit) -> Unit
+pub async fn MSStickerView::animate_with_duration_delay_using_spring_with_damping_initial_spring_velocity_options_animations_async(Double, Double, Double, Double, @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], () -> Unit) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MSStickerView::animate_with_duration_delay_using_spring_with_damping_raw(Double, Double, Double, initial_spring_velocity~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : @Objc2Runtime.Block, completion~ : @Objc2Runtime.Block) -> Unit
+pub fn MSStickerView::animate_with_duration_raw(Double, animations~ : @Objc2Runtime.Block) -> Unit
+pub fn MSStickerView::animate_with_spring_duration(Double, bounce~ : Double, initial_spring_velocity~ : Double, delay~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : () -> Unit, completion~ : (Bool) -> Unit) -> Unit
+pub async fn MSStickerView::animate_with_spring_duration_async(Double, bounce~ : Double, initial_spring_velocity~ : Double, delay~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : () -> Unit) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MSStickerView::animate_with_spring_duration_raw(Double, bounce~ : Double, initial_spring_velocity~ : Double, delay~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : @Objc2Runtime.Block, completion~ : @Objc2Runtime.Block) -> Unit
+pub fn MSStickerView::animation_duration(Self) -> Double
+pub fn MSStickerView::appearance() -> Self
+pub fn MSStickerView::appearance_for_trait_collection(@UIKit.UITraitCollection) -> Self
+pub fn MSStickerView::appearance_for_trait_collection_when_contained_in_instances_of_classes(@UIKit.UITraitCollection, @Foundation.NSArray) -> Self
+pub fn MSStickerView::appearance_when_contained_in_instances_of_classes(@Foundation.NSArray) -> Self
+pub fn MSStickerView::are_animations_enabled() -> Bool
+pub fn MSStickerView::as_msstickerview(Self) -> Self
+pub fn MSStickerView::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MSStickerView::as_object(Self) -> @Objc2Runtime.Object
+pub fn MSStickerView::as_uiresponder(Self) -> @UIKit.UIResponder
+pub fn MSStickerView::as_uiview(Self) -> @UIKit.UIView
+pub fn[S : @Foundation.ToNSString] MSStickerView::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MSStickerView::begin_animations(@Foundation.NSString?, context~ : Bytes) -> Unit
+pub fn MSStickerView::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MSStickerView::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MSStickerView::cast(S) -> Self?
+pub fn MSStickerView::class() -> @Objc2Runtime.Class
+pub fn MSStickerView::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MSStickerView::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn[S : @Foundation.ToNSString] MSStickerView::clear_text_input_context_identifier(S) -> Unit
+pub fn MSStickerView::commit_animations() -> Unit
+pub fn MSStickerView::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MSStickerView::debug_description() -> String?
+pub fn MSStickerView::description() -> String?
+pub fn MSStickerView::equal(Self, Self) -> Bool
+pub fn MSStickerView::from_object(@Objc2Runtime.Object) -> Self
+pub fn MSStickerView::hash() -> UInt64
+pub fn MSStickerView::hash_combine(Self, Hasher) -> Unit
+pub fn MSStickerView::inherited_animation_duration() -> Double
+pub fn MSStickerView::init(Self) -> Self
+pub fn MSStickerView::init_with_coder(Self, @Foundation.NSCoder) -> Self?
+pub fn MSStickerView::init_with_frame(Self, @CoreFoundation.CGRect) -> Self
+pub fn MSStickerView::init_with_frame_sticker(Self, @CoreFoundation.CGRect, sticker? : MSSticker) -> Self
+pub fn MSStickerView::initialize() -> Unit
+pub fn MSStickerView::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MSStickerView::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MSStickerView::is_animating(Self) -> Bool
+pub fn MSStickerView::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MSStickerView::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MSStickerView::layer_class() -> @Objc2Runtime.Class
+pub fn MSStickerView::load() -> Unit
+pub fn MSStickerView::modify_animations_with_repeat_count(Double, autoreverses~ : Bool, animations~ : () -> Unit) -> Unit
+pub fn MSStickerView::modify_animations_with_repeat_count_raw(Double, autoreverses~ : Bool, animations~ : @Objc2Runtime.Block) -> Unit
+pub fn MSStickerView::mtm(Self) -> @Objc2Runtime.MainThreadMarker
+pub fn MSStickerView::new() -> Self
+pub fn MSStickerView::new_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn MSStickerView::new_with_coder(@Foundation.NSCoder) -> Self?
+pub fn MSStickerView::new_with_frame(@CoreFoundation.CGRect) -> Self
+pub fn MSStickerView::new_with_frame_sticker(@CoreFoundation.CGRect, sticker? : MSSticker) -> Self
+pub fn MSStickerView::not_equal(Self, Self) -> Bool
+pub fn MSStickerView::output(Self, &Logger) -> Unit
+pub fn MSStickerView::perform_system_animation(@UIKit.UISystemAnimation, on_views~ : @Foundation.NSArrayOf[@UIKit.UIView], options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : () -> Unit, completion~ : (Bool) -> Unit) -> Unit
+pub async fn MSStickerView::perform_system_animation_async(@UIKit.UISystemAnimation, on_views~ : @Foundation.NSArrayOf[@UIKit.UIView], options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : () -> Unit) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MSStickerView::perform_system_animation_raw(@UIKit.UISystemAnimation, on_views~ : @Foundation.NSArrayOf[@UIKit.UIView], options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : @Objc2Runtime.Block, completion~ : @Objc2Runtime.Block) -> Unit
+pub fn MSStickerView::perform_without_animation(() -> Unit) -> Unit
+pub fn MSStickerView::perform_without_animation_raw(@Objc2Runtime.Block) -> Unit
+pub fn MSStickerView::requires_constraint_based_layout() -> Bool
+pub fn MSStickerView::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MSStickerView::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn MSStickerView::set_animation_begins_from_current_state(Bool) -> Unit
+pub fn MSStickerView::set_animation_curve(@UIKit.UIViewAnimationCurve) -> Unit
+pub fn MSStickerView::set_animation_delay(Double) -> Unit
+pub fn MSStickerView::set_animation_delegate(@Foundation.NSObject?) -> Unit
+pub fn MSStickerView::set_animation_did_stop_selector(@Objc2Runtime.Sel?) -> Unit
+pub fn MSStickerView::set_animation_duration(Double) -> Unit
+pub fn MSStickerView::set_animation_repeat_autoreverses(Bool) -> Unit
+pub fn MSStickerView::set_animation_repeat_count(Double) -> Unit
+pub fn MSStickerView::set_animation_start_date(@Foundation.NSDate) -> Unit
+pub fn MSStickerView::set_animation_transition(@UIKit.UIViewAnimationTransition, for_view~ : @UIKit.UIView, cache~ : Bool) -> Unit
+pub fn MSStickerView::set_animation_will_start_selector(@Objc2Runtime.Sel?) -> Unit
+pub fn MSStickerView::set_animations_enabled(Bool) -> Unit
+pub fn MSStickerView::set_sticker(Self, MSSticker?) -> Unit
+pub fn MSStickerView::set_version(Int64) -> Unit
+pub fn MSStickerView::start_animating(Self) -> Unit
+pub fn MSStickerView::static_class() -> @Objc2Runtime.Class?
+pub fn MSStickerView::sticker(Self) -> MSSticker?
+pub fn MSStickerView::stop_animating(Self) -> Unit
+pub fn MSStickerView::superclass() -> @Objc2Runtime.Class
+pub fn MSStickerView::tap(Self, (Self) -> Unit) -> Self
+pub fn MSStickerView::to_string(Self) -> String
+pub fn MSStickerView::transition_from_view(@UIKit.UIView, to_view~ : @UIKit.UIView, duration~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], completion~ : (Bool) -> Unit) -> Unit
+pub async fn MSStickerView::transition_from_view_async(@UIKit.UIView, to_view~ : @UIKit.UIView, duration~ : Double, options? : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions]) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MSStickerView::transition_from_view_raw(@UIKit.UIView, to_view~ : @UIKit.UIView, duration~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], completion~ : @Objc2Runtime.Block) -> Unit
+pub fn MSStickerView::transition_with_view(@UIKit.UIView, duration~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : () -> Unit, completion~ : (Bool) -> Unit) -> Unit
+pub async fn MSStickerView::transition_with_view_async(@UIKit.UIView, duration~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : () -> Unit) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MSStickerView::transition_with_view_raw(@UIKit.UIView, duration~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : @Objc2Runtime.Block, completion~ : @Objc2Runtime.Block) -> Unit
+pub fn MSStickerView::use_stored_accessor() -> Bool
+pub fn MSStickerView::user_interface_layout_direction_for_semantic_content_attribute(@UIKit.UISemanticContentAttribute) -> @UIKit.UIUserInterfaceLayoutDirection
+pub fn MSStickerView::user_interface_layout_direction_for_semantic_content_attribute_relative_to_layout_direction(@UIKit.UISemanticContentAttribute, @UIKit.UIUserInterfaceLayoutDirection) -> @UIKit.UIUserInterfaceLayoutDirection
+pub fn MSStickerView::version() -> Int64
+pub impl Eq for MSStickerView
+pub impl Hash for MSStickerView
+pub impl Show for MSStickerView
+pub impl @Foundation.IsNSObject for MSStickerView
+pub impl IsMSStickerView for MSStickerView
+pub impl @Objc2Runtime.MainThreadOnly for MSStickerView
+pub impl @Objc2Runtime.ObjCObject for MSStickerView
+pub impl @UIKit.IsUIResponder for MSStickerView
+pub impl @UIKit.IsUIView for MSStickerView
+
+pub struct MSUPIRequest(@Objc2Runtime.Object)
+pub fn MSUPIRequest::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn MSUPIRequest::access_instance_variables_directly_available() -> Bool
+pub fn MSUPIRequest::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MSUPIRequest::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn MSUPIRequest::alloc_available() -> Bool
+pub fn MSUPIRequest::as_msupirequest(Self) -> Self
+pub fn MSUPIRequest::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MSUPIRequest::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MSUPIRequest::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MSUPIRequest::automatically_notifies_observers_for_key_available() -> Bool
+pub fn MSUPIRequest::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MSUPIRequest::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn MSUPIRequest::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MSUPIRequest::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] MSUPIRequest::cast(S) -> Self?
+pub fn MSUPIRequest::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn MSUPIRequest::class_available() -> Bool
+pub fn MSUPIRequest::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn MSUPIRequest::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn MSUPIRequest::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn MSUPIRequest::class_for_keyed_unarchiver_available() -> Bool
+pub fn MSUPIRequest::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MSUPIRequest::conforms_to_protocol_available() -> Bool
+pub fn MSUPIRequest::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn MSUPIRequest::debug_description_available() -> Bool
+pub fn MSUPIRequest::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn MSUPIRequest::description_available() -> Bool
+pub fn MSUPIRequest::equal(Self, Self) -> Bool
+pub fn MSUPIRequest::from_object(@Objc2Runtime.Object) -> Self
+pub fn MSUPIRequest::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn MSUPIRequest::hash_available() -> Bool
+pub fn MSUPIRequest::hash_combine(Self, Hasher) -> Unit
+pub fn MSUPIRequest::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn MSUPIRequest::init_available() -> Bool
+pub fn[S : @Foundation.ToNSString] MSUPIRequest::init_with_validation_token(Self, S, recipients~ : @Foundation.NSArrayOf[@Foundation.NSString]) -> Self raise @Objc2Runtime.CocoaError
+pub fn MSUPIRequest::init_with_validation_token_available() -> Bool
+pub fn MSUPIRequest::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn MSUPIRequest::initialize_available() -> Bool
+pub fn MSUPIRequest::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn MSUPIRequest::instance_method_signature_for_selector_available() -> Bool
+pub fn MSUPIRequest::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MSUPIRequest::instances_respond_to_selector_available() -> Bool
+pub fn MSUPIRequest::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MSUPIRequest::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] MSUPIRequest::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn MSUPIRequest::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn MSUPIRequest::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn MSUPIRequest::load_available() -> Bool
+pub fn MSUPIRequest::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn MSUPIRequest::new_available() -> Bool
+pub fn MSUPIRequest::not_equal(Self, Self) -> Bool
+pub fn MSUPIRequest::output(Self, &Logger) -> Unit
+pub fn MSUPIRequest::recipients(Self) -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn MSUPIRequest::recipients_available() -> Bool
+pub fn MSUPIRequest::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MSUPIRequest::resolve_class_method_available() -> Bool
+pub fn MSUPIRequest::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MSUPIRequest::resolve_instance_method_available() -> Bool
+pub fn MSUPIRequest::send(Self, (Bool) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn MSUPIRequest::send_async(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MSUPIRequest::send_async_available() -> Bool
+pub fn MSUPIRequest::send_raw(Self, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MSUPIRequest::send_raw_available() -> Bool
+pub fn MSUPIRequest::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MSUPIRequest::set_version_available() -> Bool
+pub fn MSUPIRequest::static_class() -> @Objc2Runtime.Class?
+pub fn MSUPIRequest::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn MSUPIRequest::superclass_available() -> Bool
+pub fn MSUPIRequest::tap(Self, (Self) -> Unit) -> Self
+pub fn MSUPIRequest::to_string(Self) -> String
+pub fn MSUPIRequest::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn MSUPIRequest::use_stored_accessor_available() -> Bool
+pub fn MSUPIRequest::validation_token(Self) -> String raise @Objc2Runtime.CocoaError
+pub fn MSUPIRequest::validation_token_available() -> Bool
+pub fn MSUPIRequest::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn MSUPIRequest::version_available() -> Bool
+pub impl Eq for MSUPIRequest
+pub impl Hash for MSUPIRequest
+pub impl Show for MSUPIRequest
+pub impl @Foundation.IsNSObject for MSUPIRequest
+pub impl IsMSUPIRequest for MSUPIRequest
+pub impl @Objc2Runtime.ObjCObject for MSUPIRequest
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Foundation {type NSObject}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsMSConversation {
+  fn as_msconversation(Self) -> MSConversation
+}
+
+pub(open) trait IsMSMessage {
+  fn as_msmessage(Self) -> MSMessage
+}
+
+pub(open) trait IsMSMessageLayout {
+  fn as_msmessagelayout(Self) -> MSMessageLayout
+}
+
+pub(open) trait IsMSMessageLiveLayout {
+  fn as_msmessagelivelayout(Self) -> MSMessageLiveLayout
+}
+
+pub(open) trait IsMSMessageTemplateLayout {
+  fn as_msmessagetemplatelayout(Self) -> MSMessageTemplateLayout
+}
+
+pub(open) trait IsMSMessagesAppTranscriptPresentation {
+  fn as_msmessagesapptranscriptpresentation(Self) -> MSMessagesAppTranscriptPresentation
+}
+
+pub(open) trait IsMSMessagesAppViewController {
+  fn as_msmessagesappviewcontroller(Self) -> MSMessagesAppViewController
+}
+
+pub(open) trait IsMSSession {
+  fn as_mssession(Self) -> MSSession
+}
+
+pub(open) trait IsMSSticker {
+  fn as_mssticker(Self) -> MSSticker
+}
+
+pub(open) trait IsMSStickerBrowserView {
+  fn as_msstickerbrowserview(Self) -> MSStickerBrowserView
+}
+
+pub(open) trait IsMSStickerBrowserViewController {
+  fn as_msstickerbrowserviewcontroller(Self) -> MSStickerBrowserViewController
+}
+
+pub(open) trait IsMSStickerBrowserViewDataSource {
+  fn as_msstickerbrowserviewdatasource(Self) -> MSStickerBrowserViewDataSource
+}
+
+pub(open) trait IsMSStickerView {
+  fn as_msstickerview(Self) -> MSStickerView
+}
+
+pub(open) trait IsMSUPIRequest {
+  fn as_msupirequest(Self) -> MSUPIRequest
+}

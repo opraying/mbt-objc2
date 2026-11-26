@@ -1,0 +1,2536 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/CryptoTokenKit"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/ref",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Objc2Runtime",
+  "opraying/objc2/Security",
+}
+
+// Values
+pub const TKErrorAuthenticationFailed : Int64 = -5
+
+pub const TKErrorCodeAuthenticationFailed : Int64 = -5
+
+pub const TKErrorCodeAuthenticationNeeded : Int64 = -9
+
+pub const TKErrorCodeBadParameter : Int64 = -8
+
+pub const TKErrorCodeCanceledByUser : Int64 = -4
+
+pub const TKErrorCodeCommunicationError : Int64 = -2
+
+pub const TKErrorCodeCorruptedData : Int64 = -3
+
+pub const TKErrorCodeInvalidatedDeviceKey : Int64 = -10
+
+pub const TKErrorCodeNotImplemented : Int64 = -1
+
+pub const TKErrorCodeObjectNotFound : Int64 = -6
+
+pub const TKErrorCodeTokenNotFound : Int64 = -7
+
+pub const TKErrorObjectNotFound : Int64 = -6
+
+pub const TKErrorTokenNotFound : Int64 = -7
+
+pub const TKSmartCardPINCharsetAlphanumeric : Int64 = 1
+
+pub const TKSmartCardPINCharsetNumeric : Int64 = 0
+
+pub const TKSmartCardPINCharsetUpperAlphanumeric : Int64 = 2
+
+pub const TKSmartCardPINEncodingASCII : Int64 = 1
+
+pub const TKSmartCardPINEncodingBCD : Int64 = 2
+
+pub const TKSmartCardPINEncodingBinary : Int64 = 0
+
+pub const TKSmartCardPINJustificationLeft : Int64 = 0
+
+pub const TKSmartCardPINJustificationRight : Int64 = 1
+
+pub const TKSmartCardSlotStateEmpty : Int64 = 1
+
+pub const TKSmartCardSlotStateMissing : Int64 = 0
+
+pub const TKSmartCardSlotStateMuteCard : Int64 = 3
+
+pub const TKSmartCardSlotStateProbing : Int64 = 2
+
+pub const TKSmartCardSlotStateValidCard : Int64 = 4
+
+pub const TKTokenOperationDecryptData : Int64 = 3
+
+pub const TKTokenOperationNone : Int64 = 0
+
+pub const TKTokenOperationPerformKeyExchange : Int64 = 4
+
+pub const TKTokenOperationReadData : Int64 = 1
+
+pub const TKTokenOperationSignData : Int64 = 2
+
+pub fn tk_error_domain() -> String?
+
+// Errors
+
+// Types and methods
+pub struct TKBERTLVRecord(@Objc2Runtime.Object)
+pub fn TKBERTLVRecord::access_instance_variables_directly() -> Bool
+pub fn TKBERTLVRecord::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn TKBERTLVRecord::alloc() -> Self
+pub fn TKBERTLVRecord::as_nsobject(Self) -> @Foundation.NSObject
+pub fn TKBERTLVRecord::as_object(Self) -> @Objc2Runtime.Object
+pub fn TKBERTLVRecord::as_tkbertlvrecord(Self) -> Self
+pub fn TKBERTLVRecord::as_tktlvrecord(Self) -> TKTLVRecord
+pub fn[S : @Foundation.ToNSString] TKBERTLVRecord::automatically_notifies_observers_for_key(S) -> Bool
+pub fn TKBERTLVRecord::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn TKBERTLVRecord::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] TKBERTLVRecord::cast(S) -> Self?
+pub fn TKBERTLVRecord::class() -> @Objc2Runtime.Class
+pub fn TKBERTLVRecord::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn TKBERTLVRecord::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn TKBERTLVRecord::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn TKBERTLVRecord::data_for_tag(UInt64) -> @Foundation.NSData
+pub fn TKBERTLVRecord::debug_description() -> String?
+pub fn TKBERTLVRecord::description() -> String?
+pub fn TKBERTLVRecord::equal(Self, Self) -> Bool
+pub fn TKBERTLVRecord::from_object(@Objc2Runtime.Object) -> Self
+pub fn TKBERTLVRecord::hash() -> UInt64
+pub fn TKBERTLVRecord::hash_combine(Self, Hasher) -> Unit
+pub fn TKBERTLVRecord::init(Self) -> Self
+pub fn TKBERTLVRecord::init_with_tag_records(Self, UInt64, @Foundation.NSArrayOf[TKTLVRecord]) -> Self
+pub fn TKBERTLVRecord::init_with_tag_value(Self, UInt64, @Foundation.NSData) -> Self
+pub fn TKBERTLVRecord::initialize() -> Unit
+pub fn TKBERTLVRecord::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn TKBERTLVRecord::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn TKBERTLVRecord::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] TKBERTLVRecord::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn TKBERTLVRecord::load() -> Unit
+pub fn TKBERTLVRecord::new() -> Self
+pub fn TKBERTLVRecord::new_with_tag_records(UInt64, @Foundation.NSArrayOf[TKTLVRecord]) -> Self
+pub fn TKBERTLVRecord::new_with_tag_value(UInt64, @Foundation.NSData) -> Self
+pub fn TKBERTLVRecord::not_equal(Self, Self) -> Bool
+pub fn TKBERTLVRecord::output(Self, &Logger) -> Unit
+pub fn TKBERTLVRecord::record_from_data(@Foundation.NSData) -> Self?
+pub fn TKBERTLVRecord::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn TKBERTLVRecord::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn TKBERTLVRecord::sequence_of_records_from_data(@Foundation.NSData) -> @Foundation.NSArrayOf[TKTLVRecord]?
+pub fn[S : @Foundation.ToNSString] TKBERTLVRecord::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn TKBERTLVRecord::set_version(Int64) -> Unit
+pub fn TKBERTLVRecord::static_class() -> @Objc2Runtime.Class?
+pub fn TKBERTLVRecord::superclass() -> @Objc2Runtime.Class
+pub fn TKBERTLVRecord::tap(Self, (Self) -> Unit) -> Self
+pub fn TKBERTLVRecord::to_string(Self) -> String
+pub fn TKBERTLVRecord::use_stored_accessor() -> Bool
+pub fn TKBERTLVRecord::version() -> Int64
+pub impl Eq for TKBERTLVRecord
+pub impl Hash for TKBERTLVRecord
+pub impl Show for TKBERTLVRecord
+pub impl IsTKBERTLVRecord for TKBERTLVRecord
+pub impl IsTKTLVRecord for TKBERTLVRecord
+pub impl @Foundation.IsNSObject for TKBERTLVRecord
+pub impl @Objc2Runtime.ObjCObject for TKBERTLVRecord
+
+pub struct TKCompactTLVRecord(@Objc2Runtime.Object)
+pub fn TKCompactTLVRecord::access_instance_variables_directly() -> Bool
+pub fn TKCompactTLVRecord::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn TKCompactTLVRecord::alloc() -> Self
+pub fn TKCompactTLVRecord::as_nsobject(Self) -> @Foundation.NSObject
+pub fn TKCompactTLVRecord::as_object(Self) -> @Objc2Runtime.Object
+pub fn TKCompactTLVRecord::as_tkcompacttlvrecord(Self) -> Self
+pub fn TKCompactTLVRecord::as_tktlvrecord(Self) -> TKTLVRecord
+pub fn[S : @Foundation.ToNSString] TKCompactTLVRecord::automatically_notifies_observers_for_key(S) -> Bool
+pub fn TKCompactTLVRecord::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn TKCompactTLVRecord::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] TKCompactTLVRecord::cast(S) -> Self?
+pub fn TKCompactTLVRecord::class() -> @Objc2Runtime.Class
+pub fn TKCompactTLVRecord::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn TKCompactTLVRecord::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn TKCompactTLVRecord::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn TKCompactTLVRecord::debug_description() -> String?
+pub fn TKCompactTLVRecord::description() -> String?
+pub fn TKCompactTLVRecord::equal(Self, Self) -> Bool
+pub fn TKCompactTLVRecord::from_object(@Objc2Runtime.Object) -> Self
+pub fn TKCompactTLVRecord::hash() -> UInt64
+pub fn TKCompactTLVRecord::hash_combine(Self, Hasher) -> Unit
+pub fn TKCompactTLVRecord::init(Self) -> Self
+pub fn TKCompactTLVRecord::init_with_tag(Self, Int32, value~ : @Foundation.NSData) -> Self
+pub fn TKCompactTLVRecord::initialize() -> Unit
+pub fn TKCompactTLVRecord::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn TKCompactTLVRecord::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn TKCompactTLVRecord::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] TKCompactTLVRecord::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn TKCompactTLVRecord::load() -> Unit
+pub fn TKCompactTLVRecord::new() -> Self
+pub fn TKCompactTLVRecord::new_with_tag(Int32, value~ : @Foundation.NSData) -> Self
+pub fn TKCompactTLVRecord::not_equal(Self, Self) -> Bool
+pub fn TKCompactTLVRecord::output(Self, &Logger) -> Unit
+pub fn TKCompactTLVRecord::record_from_data(@Foundation.NSData) -> Self?
+pub fn TKCompactTLVRecord::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn TKCompactTLVRecord::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn TKCompactTLVRecord::sequence_of_records_from_data(@Foundation.NSData) -> @Foundation.NSArrayOf[TKTLVRecord]?
+pub fn[S : @Foundation.ToNSString] TKCompactTLVRecord::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn TKCompactTLVRecord::set_version(Int64) -> Unit
+pub fn TKCompactTLVRecord::static_class() -> @Objc2Runtime.Class?
+pub fn TKCompactTLVRecord::superclass() -> @Objc2Runtime.Class
+pub fn TKCompactTLVRecord::tap(Self, (Self) -> Unit) -> Self
+pub fn TKCompactTLVRecord::to_string(Self) -> String
+pub fn TKCompactTLVRecord::use_stored_accessor() -> Bool
+pub fn TKCompactTLVRecord::version() -> Int64
+pub impl Eq for TKCompactTLVRecord
+pub impl Hash for TKCompactTLVRecord
+pub impl Show for TKCompactTLVRecord
+pub impl IsTKCompactTLVRecord for TKCompactTLVRecord
+pub impl IsTKTLVRecord for TKCompactTLVRecord
+pub impl @Foundation.IsNSObject for TKCompactTLVRecord
+pub impl @Objc2Runtime.ObjCObject for TKCompactTLVRecord
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct TKErrorCode(Int64)
+pub fn TKErrorCode::authentication_failed() -> Self
+pub fn TKErrorCode::authentication_failed_2() -> Self
+pub fn TKErrorCode::authentication_needed() -> Self
+pub fn TKErrorCode::bad_parameter() -> Self
+pub fn TKErrorCode::canceled_by_user() -> Self
+pub fn TKErrorCode::communication_error() -> Self
+pub fn TKErrorCode::compare(Self, Self) -> Int32
+pub fn TKErrorCode::corrupted_data() -> Self
+pub fn TKErrorCode::equal(Self, Self) -> Bool
+pub fn TKErrorCode::from_raw(Int64) -> Self
+pub fn TKErrorCode::hash(Self) -> Int32
+pub fn TKErrorCode::hash_combine(Self, Hasher) -> Unit
+pub fn TKErrorCode::invalidated_device_key() -> Self
+pub fn TKErrorCode::not_equal(Self, Self) -> Bool
+pub fn TKErrorCode::not_implemented() -> Self
+pub fn TKErrorCode::object_not_found() -> Self
+pub fn TKErrorCode::object_not_found_2() -> Self
+pub fn TKErrorCode::op_ge(Self, Self) -> Bool
+pub fn TKErrorCode::op_gt(Self, Self) -> Bool
+pub fn TKErrorCode::op_le(Self, Self) -> Bool
+pub fn TKErrorCode::op_lt(Self, Self) -> Bool
+pub fn TKErrorCode::output(Self, &Logger) -> Unit
+pub fn TKErrorCode::to_raw(Self) -> Int64
+pub fn TKErrorCode::to_repr(Self) -> @debug.Repr
+pub fn TKErrorCode::to_string(Self) -> String
+pub fn TKErrorCode::token_not_found() -> Self
+pub fn TKErrorCode::token_not_found_2() -> Self
+pub impl Show for TKErrorCode
+pub impl @Objc2Runtime.CEnum for TKErrorCode
+
+pub struct TKSimpleTLVRecord(@Objc2Runtime.Object)
+pub fn TKSimpleTLVRecord::access_instance_variables_directly() -> Bool
+pub fn TKSimpleTLVRecord::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn TKSimpleTLVRecord::alloc() -> Self
+pub fn TKSimpleTLVRecord::as_nsobject(Self) -> @Foundation.NSObject
+pub fn TKSimpleTLVRecord::as_object(Self) -> @Objc2Runtime.Object
+pub fn TKSimpleTLVRecord::as_tksimpletlvrecord(Self) -> Self
+pub fn TKSimpleTLVRecord::as_tktlvrecord(Self) -> TKTLVRecord
+pub fn[S : @Foundation.ToNSString] TKSimpleTLVRecord::automatically_notifies_observers_for_key(S) -> Bool
+pub fn TKSimpleTLVRecord::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn TKSimpleTLVRecord::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] TKSimpleTLVRecord::cast(S) -> Self?
+pub fn TKSimpleTLVRecord::class() -> @Objc2Runtime.Class
+pub fn TKSimpleTLVRecord::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn TKSimpleTLVRecord::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn TKSimpleTLVRecord::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn TKSimpleTLVRecord::debug_description() -> String?
+pub fn TKSimpleTLVRecord::description() -> String?
+pub fn TKSimpleTLVRecord::equal(Self, Self) -> Bool
+pub fn TKSimpleTLVRecord::from_object(@Objc2Runtime.Object) -> Self
+pub fn TKSimpleTLVRecord::hash() -> UInt64
+pub fn TKSimpleTLVRecord::hash_combine(Self, Hasher) -> Unit
+pub fn TKSimpleTLVRecord::init(Self) -> Self
+pub fn TKSimpleTLVRecord::init_with_tag(Self, Int32, value~ : @Foundation.NSData) -> Self
+pub fn TKSimpleTLVRecord::initialize() -> Unit
+pub fn TKSimpleTLVRecord::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn TKSimpleTLVRecord::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn TKSimpleTLVRecord::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] TKSimpleTLVRecord::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn TKSimpleTLVRecord::load() -> Unit
+pub fn TKSimpleTLVRecord::new() -> Self
+pub fn TKSimpleTLVRecord::new_with_tag(Int32, value~ : @Foundation.NSData) -> Self
+pub fn TKSimpleTLVRecord::not_equal(Self, Self) -> Bool
+pub fn TKSimpleTLVRecord::output(Self, &Logger) -> Unit
+pub fn TKSimpleTLVRecord::record_from_data(@Foundation.NSData) -> Self?
+pub fn TKSimpleTLVRecord::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn TKSimpleTLVRecord::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn TKSimpleTLVRecord::sequence_of_records_from_data(@Foundation.NSData) -> @Foundation.NSArrayOf[TKTLVRecord]?
+pub fn[S : @Foundation.ToNSString] TKSimpleTLVRecord::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn TKSimpleTLVRecord::set_version(Int64) -> Unit
+pub fn TKSimpleTLVRecord::static_class() -> @Objc2Runtime.Class?
+pub fn TKSimpleTLVRecord::superclass() -> @Objc2Runtime.Class
+pub fn TKSimpleTLVRecord::tap(Self, (Self) -> Unit) -> Self
+pub fn TKSimpleTLVRecord::to_string(Self) -> String
+pub fn TKSimpleTLVRecord::use_stored_accessor() -> Bool
+pub fn TKSimpleTLVRecord::version() -> Int64
+pub impl Eq for TKSimpleTLVRecord
+pub impl Hash for TKSimpleTLVRecord
+pub impl Show for TKSimpleTLVRecord
+pub impl IsTKSimpleTLVRecord for TKSimpleTLVRecord
+pub impl IsTKTLVRecord for TKSimpleTLVRecord
+pub impl @Foundation.IsNSObject for TKSimpleTLVRecord
+pub impl @Objc2Runtime.ObjCObject for TKSimpleTLVRecord
+
+pub struct TKSmartCard(@Objc2Runtime.Object)
+pub fn TKSmartCard::access_instance_variables_directly() -> Bool
+pub fn TKSmartCard::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn TKSmartCard::alloc() -> Self
+pub fn TKSmartCard::allowed_protocols(Self) -> @Objc2Runtime.Bitflags[TKSmartCardProtocol]
+pub fn TKSmartCard::as_nsobject(Self) -> @Foundation.NSObject
+pub fn TKSmartCard::as_object(Self) -> @Objc2Runtime.Object
+pub fn TKSmartCard::as_tksmartcard(Self) -> Self
+pub fn[S : @Foundation.ToNSString] TKSmartCard::automatically_notifies_observers_for_key(S) -> Bool
+pub fn TKSmartCard::begin_session(Self, (Bool, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn TKSmartCard::begin_session_async(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TKSmartCard::begin_session_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn TKSmartCard::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn TKSmartCard::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] TKSmartCard::cast(S) -> Self?
+pub fn TKSmartCard::cla(Self) -> Int32
+pub fn TKSmartCard::class() -> @Objc2Runtime.Class
+pub fn TKSmartCard::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn TKSmartCard::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn TKSmartCard::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn TKSmartCard::context(Self) -> @Foundation.NSObject?
+pub fn TKSmartCard::current_protocol(Self) -> @Objc2Runtime.Bitflags[TKSmartCardProtocol]
+pub fn TKSmartCard::debug_description() -> String?
+pub fn TKSmartCard::description() -> String?
+pub fn TKSmartCard::end_session(Self) -> Unit
+pub fn TKSmartCard::equal(Self, Self) -> Bool
+pub fn TKSmartCard::from_object(@Objc2Runtime.Object) -> Self
+pub fn TKSmartCard::hash() -> UInt64
+pub fn TKSmartCard::hash_combine(Self, Hasher) -> Unit
+pub fn TKSmartCard::in_session_with_error_execute_block(Self, () -> Bool raise @Objc2Runtime.CocoaError) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TKSmartCard::in_session_with_error_execute_block_raw(Self, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TKSmartCard::init(Self) -> Self
+pub fn TKSmartCard::initialize() -> Unit
+pub fn TKSmartCard::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn TKSmartCard::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn TKSmartCard::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] TKSmartCard::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn TKSmartCard::load() -> Unit
+pub fn TKSmartCard::new() -> Self
+pub fn TKSmartCard::not_equal(Self, Self) -> Bool
+pub fn TKSmartCard::output(Self, &Logger) -> Unit
+pub fn TKSmartCard::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn TKSmartCard::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn TKSmartCard::send_ins_p1_p2_data_le(Self, Int32, Int32, Int32, @Foundation.NSData?, @Foundation.NSNumber?, (@Foundation.NSData?, UInt16, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub fn TKSmartCard::send_ins_p1_p2_data_le_raw(Self, Int32, Int32, Int32, @Foundation.NSData?, @Foundation.NSNumber?, @Objc2Runtime.Block) -> Unit
+pub fn TKSmartCard::send_ins_p1_p2_data_le_sw(Self, Int32, Int32, Int32, @Foundation.NSData?, @Foundation.NSNumber?, @ref.Ref[UInt16]) -> @Foundation.NSData raise @Objc2Runtime.CocoaError
+pub fn TKSmartCard::sensitive(Self) -> Bool
+pub fn TKSmartCard::set_allowed_protocols(Self, @Objc2Runtime.Bitflags[TKSmartCardProtocol]) -> Unit
+pub fn TKSmartCard::set_cla(Self, Int32) -> Unit
+pub fn TKSmartCard::set_context(Self, @Foundation.NSObject?) -> Unit
+pub fn[S : @Foundation.ToNSString] TKSmartCard::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn TKSmartCard::set_sensitive(Self, Bool) -> Unit
+pub fn TKSmartCard::set_use_command_chaining(Self, Bool) -> Unit
+pub fn TKSmartCard::set_use_extended_length(Self, Bool) -> Unit
+pub fn TKSmartCard::set_version(Int64) -> Unit
+pub fn TKSmartCard::slot(Self) -> TKSmartCardSlot
+pub fn TKSmartCard::static_class() -> @Objc2Runtime.Class?
+pub fn TKSmartCard::superclass() -> @Objc2Runtime.Class
+pub fn TKSmartCard::tap(Self, (Self) -> Unit) -> Self
+pub fn TKSmartCard::to_string(Self) -> String
+pub fn TKSmartCard::transmit_request(Self, @Foundation.NSData, (@Foundation.NSData?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn TKSmartCard::transmit_request_async(Self, @Foundation.NSData) -> @Foundation.NSData? raise @Objc2Runtime.CocoaError
+pub fn TKSmartCard::transmit_request_raw(Self, @Foundation.NSData, @Objc2Runtime.Block) -> Unit
+pub fn TKSmartCard::use_command_chaining(Self) -> Bool
+pub fn TKSmartCard::use_extended_length(Self) -> Bool
+pub fn TKSmartCard::use_stored_accessor() -> Bool
+pub fn TKSmartCard::user_interaction_for_secure_pin_change_with_pin_format(Self, TKSmartCardPINFormat, apdu~ : @Foundation.NSData, current_pin_byte_offset~ : Int64, new_pin_byte_offset~ : Int64) -> TKSmartCardUserInteractionForSecurePINChange?
+pub fn TKSmartCard::user_interaction_for_secure_pin_verification_with_pin_format(Self, TKSmartCardPINFormat, apdu~ : @Foundation.NSData, pin_byte_offset~ : Int64) -> TKSmartCardUserInteractionForSecurePINVerification?
+pub fn TKSmartCard::valid(Self) -> Bool
+pub fn TKSmartCard::version() -> Int64
+pub impl Eq for TKSmartCard
+pub impl Hash for TKSmartCard
+pub impl Show for TKSmartCard
+pub impl IsTKSmartCard for TKSmartCard
+pub impl @Foundation.IsNSObject for TKSmartCard
+pub impl @Objc2Runtime.ObjCObject for TKSmartCard
+
+pub struct TKSmartCardATR(@Objc2Runtime.Object)
+pub fn TKSmartCardATR::access_instance_variables_directly() -> Bool
+pub fn TKSmartCardATR::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn TKSmartCardATR::alloc() -> Self
+pub fn TKSmartCardATR::as_nsobject(Self) -> @Foundation.NSObject
+pub fn TKSmartCardATR::as_object(Self) -> @Objc2Runtime.Object
+pub fn TKSmartCardATR::as_tksmartcardatr(Self) -> Self
+pub fn[S : @Foundation.ToNSString] TKSmartCardATR::automatically_notifies_observers_for_key(S) -> Bool
+pub fn TKSmartCardATR::bytes(Self) -> @Foundation.NSData
+pub fn TKSmartCardATR::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn TKSmartCardATR::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] TKSmartCardATR::cast(S) -> Self?
+pub fn TKSmartCardATR::class() -> @Objc2Runtime.Class
+pub fn TKSmartCardATR::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn TKSmartCardATR::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn TKSmartCardATR::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn TKSmartCardATR::debug_description() -> String?
+pub fn TKSmartCardATR::description() -> String?
+pub fn TKSmartCardATR::equal(Self, Self) -> Bool
+pub fn TKSmartCardATR::from_object(@Objc2Runtime.Object) -> Self
+pub fn TKSmartCardATR::hash() -> UInt64
+pub fn TKSmartCardATR::hash_combine(Self, Hasher) -> Unit
+pub fn TKSmartCardATR::historical_bytes(Self) -> @Foundation.NSData
+pub fn TKSmartCardATR::historical_records(Self) -> @Foundation.NSArrayOf[TKCompactTLVRecord]?
+pub fn TKSmartCardATR::init(Self) -> Self
+pub fn TKSmartCardATR::init_with_bytes(Self, @Foundation.NSData) -> Self?
+pub fn TKSmartCardATR::init_with_source(Self, () -> Int32) -> Self?
+pub fn TKSmartCardATR::init_with_source_raw(Self, @Objc2Runtime.Block) -> Self?
+pub fn TKSmartCardATR::initialize() -> Unit
+pub fn TKSmartCardATR::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn TKSmartCardATR::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn TKSmartCardATR::interface_group_at_index(Self, Int64) -> TKSmartCardATRInterfaceGroup?
+pub fn TKSmartCardATR::interface_group_for_protocol(Self, @Objc2Runtime.Bitflags[TKSmartCardProtocol]) -> TKSmartCardATRInterfaceGroup?
+pub fn TKSmartCardATR::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] TKSmartCardATR::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn TKSmartCardATR::load() -> Unit
+pub fn TKSmartCardATR::new() -> Self
+pub fn TKSmartCardATR::new_with_bytes(@Foundation.NSData) -> Self?
+pub fn TKSmartCardATR::new_with_source(() -> Int32) -> Self?
+pub fn TKSmartCardATR::new_with_source_raw(@Objc2Runtime.Block) -> Self?
+pub fn TKSmartCardATR::not_equal(Self, Self) -> Bool
+pub fn TKSmartCardATR::output(Self, &Logger) -> Unit
+pub fn TKSmartCardATR::protocols(Self) -> @Foundation.NSArrayOf[@Foundation.NSNumber]
+pub fn TKSmartCardATR::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn TKSmartCardATR::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] TKSmartCardATR::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn TKSmartCardATR::set_version(Int64) -> Unit
+pub fn TKSmartCardATR::static_class() -> @Objc2Runtime.Class?
+pub fn TKSmartCardATR::superclass() -> @Objc2Runtime.Class
+pub fn TKSmartCardATR::tap(Self, (Self) -> Unit) -> Self
+pub fn TKSmartCardATR::to_string(Self) -> String
+pub fn TKSmartCardATR::use_stored_accessor() -> Bool
+pub fn TKSmartCardATR::version() -> Int64
+pub impl Eq for TKSmartCardATR
+pub impl Hash for TKSmartCardATR
+pub impl Show for TKSmartCardATR
+pub impl IsTKSmartCardATR for TKSmartCardATR
+pub impl @Foundation.IsNSObject for TKSmartCardATR
+pub impl @Objc2Runtime.ObjCObject for TKSmartCardATR
+
+pub struct TKSmartCardATRInterfaceGroup(@Objc2Runtime.Object)
+pub fn TKSmartCardATRInterfaceGroup::access_instance_variables_directly() -> Bool
+pub fn TKSmartCardATRInterfaceGroup::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn TKSmartCardATRInterfaceGroup::alloc() -> Self
+pub fn TKSmartCardATRInterfaceGroup::as_nsobject(Self) -> @Foundation.NSObject
+pub fn TKSmartCardATRInterfaceGroup::as_object(Self) -> @Objc2Runtime.Object
+pub fn TKSmartCardATRInterfaceGroup::as_tksmartcardatrinterfacegroup(Self) -> Self
+pub fn[S : @Foundation.ToNSString] TKSmartCardATRInterfaceGroup::automatically_notifies_observers_for_key(S) -> Bool
+pub fn TKSmartCardATRInterfaceGroup::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn TKSmartCardATRInterfaceGroup::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] TKSmartCardATRInterfaceGroup::cast(S) -> Self?
+pub fn TKSmartCardATRInterfaceGroup::class() -> @Objc2Runtime.Class
+pub fn TKSmartCardATRInterfaceGroup::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn TKSmartCardATRInterfaceGroup::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn TKSmartCardATRInterfaceGroup::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn TKSmartCardATRInterfaceGroup::debug_description() -> String?
+pub fn TKSmartCardATRInterfaceGroup::description() -> String?
+pub fn TKSmartCardATRInterfaceGroup::equal(Self, Self) -> Bool
+pub fn TKSmartCardATRInterfaceGroup::from_object(@Objc2Runtime.Object) -> Self
+pub fn TKSmartCardATRInterfaceGroup::hash() -> UInt64
+pub fn TKSmartCardATRInterfaceGroup::hash_combine(Self, Hasher) -> Unit
+pub fn TKSmartCardATRInterfaceGroup::init(Self) -> Self
+pub fn TKSmartCardATRInterfaceGroup::initialize() -> Unit
+pub fn TKSmartCardATRInterfaceGroup::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn TKSmartCardATRInterfaceGroup::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn TKSmartCardATRInterfaceGroup::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] TKSmartCardATRInterfaceGroup::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn TKSmartCardATRInterfaceGroup::load() -> Unit
+pub fn TKSmartCardATRInterfaceGroup::new() -> Self
+pub fn TKSmartCardATRInterfaceGroup::not_equal(Self, Self) -> Bool
+pub fn TKSmartCardATRInterfaceGroup::output(Self, &Logger) -> Unit
+pub fn TKSmartCardATRInterfaceGroup::protocol(Self) -> @Foundation.NSNumber?
+pub fn TKSmartCardATRInterfaceGroup::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn TKSmartCardATRInterfaceGroup::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] TKSmartCardATRInterfaceGroup::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn TKSmartCardATRInterfaceGroup::set_version(Int64) -> Unit
+pub fn TKSmartCardATRInterfaceGroup::static_class() -> @Objc2Runtime.Class?
+pub fn TKSmartCardATRInterfaceGroup::superclass() -> @Objc2Runtime.Class
+pub fn TKSmartCardATRInterfaceGroup::ta(Self) -> @Foundation.NSNumber?
+pub fn TKSmartCardATRInterfaceGroup::tap(Self, (Self) -> Unit) -> Self
+pub fn TKSmartCardATRInterfaceGroup::tb(Self) -> @Foundation.NSNumber?
+pub fn TKSmartCardATRInterfaceGroup::tc(Self) -> @Foundation.NSNumber?
+pub fn TKSmartCardATRInterfaceGroup::to_string(Self) -> String
+pub fn TKSmartCardATRInterfaceGroup::use_stored_accessor() -> Bool
+pub fn TKSmartCardATRInterfaceGroup::version() -> Int64
+pub impl Eq for TKSmartCardATRInterfaceGroup
+pub impl Hash for TKSmartCardATRInterfaceGroup
+pub impl Show for TKSmartCardATRInterfaceGroup
+pub impl IsTKSmartCardATRInterfaceGroup for TKSmartCardATRInterfaceGroup
+pub impl @Foundation.IsNSObject for TKSmartCardATRInterfaceGroup
+pub impl @Objc2Runtime.ObjCObject for TKSmartCardATRInterfaceGroup
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct TKSmartCardPINCharset(Int64)
+pub fn TKSmartCardPINCharset::alphanumeric() -> Self
+pub fn TKSmartCardPINCharset::compare(Self, Self) -> Int32
+pub fn TKSmartCardPINCharset::equal(Self, Self) -> Bool
+pub fn TKSmartCardPINCharset::from_raw(Int64) -> Self
+pub fn TKSmartCardPINCharset::hash(Self) -> Int32
+pub fn TKSmartCardPINCharset::hash_combine(Self, Hasher) -> Unit
+pub fn TKSmartCardPINCharset::not_equal(Self, Self) -> Bool
+pub fn TKSmartCardPINCharset::numeric() -> Self
+pub fn TKSmartCardPINCharset::op_ge(Self, Self) -> Bool
+pub fn TKSmartCardPINCharset::op_gt(Self, Self) -> Bool
+pub fn TKSmartCardPINCharset::op_le(Self, Self) -> Bool
+pub fn TKSmartCardPINCharset::op_lt(Self, Self) -> Bool
+pub fn TKSmartCardPINCharset::output(Self, &Logger) -> Unit
+pub fn TKSmartCardPINCharset::to_raw(Self) -> Int64
+pub fn TKSmartCardPINCharset::to_repr(Self) -> @debug.Repr
+pub fn TKSmartCardPINCharset::to_string(Self) -> String
+pub fn TKSmartCardPINCharset::upper_alphanumeric() -> Self
+pub impl Show for TKSmartCardPINCharset
+pub impl @Objc2Runtime.CEnum for TKSmartCardPINCharset
+
+pub enum TKSmartCardPINCompletion {
+}
+pub fn TKSmartCardPINCompletion::key() -> @Objc2Runtime.Bitflags[Self]
+pub fn TKSmartCardPINCompletion::max_length() -> @Objc2Runtime.Bitflags[Self]
+pub fn TKSmartCardPINCompletion::timeout() -> @Objc2Runtime.Bitflags[Self]
+
+pub enum TKSmartCardPINConfirmation {
+}
+pub fn TKSmartCardPINConfirmation::current() -> @Objc2Runtime.Bitflags[Self]
+pub fn TKSmartCardPINConfirmation::new() -> @Objc2Runtime.Bitflags[Self]
+pub fn TKSmartCardPINConfirmation::none() -> @Objc2Runtime.Bitflags[Self]
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct TKSmartCardPINEncoding(Int64)
+pub fn TKSmartCardPINEncoding::ascii() -> Self
+pub fn TKSmartCardPINEncoding::bcd() -> Self
+pub fn TKSmartCardPINEncoding::binary() -> Self
+pub fn TKSmartCardPINEncoding::compare(Self, Self) -> Int32
+pub fn TKSmartCardPINEncoding::equal(Self, Self) -> Bool
+pub fn TKSmartCardPINEncoding::from_raw(Int64) -> Self
+pub fn TKSmartCardPINEncoding::hash(Self) -> Int32
+pub fn TKSmartCardPINEncoding::hash_combine(Self, Hasher) -> Unit
+pub fn TKSmartCardPINEncoding::not_equal(Self, Self) -> Bool
+pub fn TKSmartCardPINEncoding::op_ge(Self, Self) -> Bool
+pub fn TKSmartCardPINEncoding::op_gt(Self, Self) -> Bool
+pub fn TKSmartCardPINEncoding::op_le(Self, Self) -> Bool
+pub fn TKSmartCardPINEncoding::op_lt(Self, Self) -> Bool
+pub fn TKSmartCardPINEncoding::output(Self, &Logger) -> Unit
+pub fn TKSmartCardPINEncoding::to_raw(Self) -> Int64
+pub fn TKSmartCardPINEncoding::to_repr(Self) -> @debug.Repr
+pub fn TKSmartCardPINEncoding::to_string(Self) -> String
+pub impl Show for TKSmartCardPINEncoding
+pub impl @Objc2Runtime.CEnum for TKSmartCardPINEncoding
+
+pub struct TKSmartCardPINFormat(@Objc2Runtime.Object)
+pub fn TKSmartCardPINFormat::access_instance_variables_directly() -> Bool
+pub fn TKSmartCardPINFormat::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn TKSmartCardPINFormat::alloc() -> Self
+pub fn TKSmartCardPINFormat::as_nsobject(Self) -> @Foundation.NSObject
+pub fn TKSmartCardPINFormat::as_object(Self) -> @Objc2Runtime.Object
+pub fn TKSmartCardPINFormat::as_tksmartcardpinformat(Self) -> Self
+pub fn[S : @Foundation.ToNSString] TKSmartCardPINFormat::automatically_notifies_observers_for_key(S) -> Bool
+pub fn TKSmartCardPINFormat::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn TKSmartCardPINFormat::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] TKSmartCardPINFormat::cast(S) -> Self?
+pub fn TKSmartCardPINFormat::charset(Self) -> TKSmartCardPINCharset
+pub fn TKSmartCardPINFormat::class() -> @Objc2Runtime.Class
+pub fn TKSmartCardPINFormat::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn TKSmartCardPINFormat::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn TKSmartCardPINFormat::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn TKSmartCardPINFormat::debug_description() -> String?
+pub fn TKSmartCardPINFormat::description() -> String?
+pub fn TKSmartCardPINFormat::encoding(Self) -> TKSmartCardPINEncoding
+pub fn TKSmartCardPINFormat::equal(Self, Self) -> Bool
+pub fn TKSmartCardPINFormat::from_object(@Objc2Runtime.Object) -> Self
+pub fn TKSmartCardPINFormat::hash() -> UInt64
+pub fn TKSmartCardPINFormat::hash_combine(Self, Hasher) -> Unit
+pub fn TKSmartCardPINFormat::init(Self) -> Self
+pub fn TKSmartCardPINFormat::initialize() -> Unit
+pub fn TKSmartCardPINFormat::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn TKSmartCardPINFormat::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn TKSmartCardPINFormat::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] TKSmartCardPINFormat::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn TKSmartCardPINFormat::load() -> Unit
+pub fn TKSmartCardPINFormat::max_pin_length(Self) -> Int64
+pub fn TKSmartCardPINFormat::min_pin_length(Self) -> Int64
+pub fn TKSmartCardPINFormat::new() -> Self
+pub fn TKSmartCardPINFormat::not_equal(Self, Self) -> Bool
+pub fn TKSmartCardPINFormat::output(Self, &Logger) -> Unit
+pub fn TKSmartCardPINFormat::pin_bit_offset(Self) -> Int64
+pub fn TKSmartCardPINFormat::pin_block_byte_length(Self) -> Int64
+pub fn TKSmartCardPINFormat::pin_justification(Self) -> TKSmartCardPINJustification
+pub fn TKSmartCardPINFormat::pin_length_bit_offset(Self) -> Int64
+pub fn TKSmartCardPINFormat::pin_length_bit_size(Self) -> Int64
+pub fn TKSmartCardPINFormat::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn TKSmartCardPINFormat::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn TKSmartCardPINFormat::set_charset(Self, TKSmartCardPINCharset) -> Unit
+pub fn TKSmartCardPINFormat::set_encoding(Self, TKSmartCardPINEncoding) -> Unit
+pub fn[S : @Foundation.ToNSString] TKSmartCardPINFormat::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn TKSmartCardPINFormat::set_max_pin_length(Self, Int64) -> Unit
+pub fn TKSmartCardPINFormat::set_min_pin_length(Self, Int64) -> Unit
+pub fn TKSmartCardPINFormat::set_pin_bit_offset(Self, Int64) -> Unit
+pub fn TKSmartCardPINFormat::set_pin_block_byte_length(Self, Int64) -> Unit
+pub fn TKSmartCardPINFormat::set_pin_justification(Self, TKSmartCardPINJustification) -> Unit
+pub fn TKSmartCardPINFormat::set_pin_length_bit_offset(Self, Int64) -> Unit
+pub fn TKSmartCardPINFormat::set_pin_length_bit_size(Self, Int64) -> Unit
+pub fn TKSmartCardPINFormat::set_version(Int64) -> Unit
+pub fn TKSmartCardPINFormat::static_class() -> @Objc2Runtime.Class?
+pub fn TKSmartCardPINFormat::superclass() -> @Objc2Runtime.Class
+pub fn TKSmartCardPINFormat::tap(Self, (Self) -> Unit) -> Self
+pub fn TKSmartCardPINFormat::to_string(Self) -> String
+pub fn TKSmartCardPINFormat::use_stored_accessor() -> Bool
+pub fn TKSmartCardPINFormat::version() -> Int64
+pub impl Eq for TKSmartCardPINFormat
+pub impl Hash for TKSmartCardPINFormat
+pub impl Show for TKSmartCardPINFormat
+pub impl IsTKSmartCardPINFormat for TKSmartCardPINFormat
+pub impl @Foundation.IsNSObject for TKSmartCardPINFormat
+pub impl @Objc2Runtime.ObjCObject for TKSmartCardPINFormat
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct TKSmartCardPINJustification(Int64)
+pub fn TKSmartCardPINJustification::compare(Self, Self) -> Int32
+pub fn TKSmartCardPINJustification::equal(Self, Self) -> Bool
+pub fn TKSmartCardPINJustification::from_raw(Int64) -> Self
+pub fn TKSmartCardPINJustification::hash(Self) -> Int32
+pub fn TKSmartCardPINJustification::hash_combine(Self, Hasher) -> Unit
+pub fn TKSmartCardPINJustification::left() -> Self
+pub fn TKSmartCardPINJustification::not_equal(Self, Self) -> Bool
+pub fn TKSmartCardPINJustification::op_ge(Self, Self) -> Bool
+pub fn TKSmartCardPINJustification::op_gt(Self, Self) -> Bool
+pub fn TKSmartCardPINJustification::op_le(Self, Self) -> Bool
+pub fn TKSmartCardPINJustification::op_lt(Self, Self) -> Bool
+pub fn TKSmartCardPINJustification::output(Self, &Logger) -> Unit
+pub fn TKSmartCardPINJustification::right() -> Self
+pub fn TKSmartCardPINJustification::to_raw(Self) -> Int64
+pub fn TKSmartCardPINJustification::to_repr(Self) -> @debug.Repr
+pub fn TKSmartCardPINJustification::to_string(Self) -> String
+pub impl Show for TKSmartCardPINJustification
+pub impl @Objc2Runtime.CEnum for TKSmartCardPINJustification
+
+pub enum TKSmartCardProtocol {
+}
+pub fn TKSmartCardProtocol::any() -> @Objc2Runtime.Bitflags[Self]
+pub fn TKSmartCardProtocol::none() -> @Objc2Runtime.Bitflags[Self]
+pub fn TKSmartCardProtocol::t0() -> @Objc2Runtime.Bitflags[Self]
+pub fn TKSmartCardProtocol::t1() -> @Objc2Runtime.Bitflags[Self]
+pub fn TKSmartCardProtocol::t15() -> @Objc2Runtime.Bitflags[Self]
+
+pub struct TKSmartCardSlot(@Objc2Runtime.Object)
+pub fn TKSmartCardSlot::access_instance_variables_directly() -> Bool
+pub fn TKSmartCardSlot::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn TKSmartCardSlot::alloc() -> Self
+pub fn TKSmartCardSlot::as_nsobject(Self) -> @Foundation.NSObject
+pub fn TKSmartCardSlot::as_object(Self) -> @Objc2Runtime.Object
+pub fn TKSmartCardSlot::as_tksmartcardslot(Self) -> Self
+pub fn TKSmartCardSlot::atr(Self) -> TKSmartCardATR?
+pub fn[S : @Foundation.ToNSString] TKSmartCardSlot::automatically_notifies_observers_for_key(S) -> Bool
+pub fn TKSmartCardSlot::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn TKSmartCardSlot::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] TKSmartCardSlot::cast(S) -> Self?
+pub fn TKSmartCardSlot::class() -> @Objc2Runtime.Class
+pub fn TKSmartCardSlot::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn TKSmartCardSlot::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn TKSmartCardSlot::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn TKSmartCardSlot::debug_description() -> String?
+pub fn TKSmartCardSlot::description() -> String?
+pub fn TKSmartCardSlot::equal(Self, Self) -> Bool
+pub fn TKSmartCardSlot::from_object(@Objc2Runtime.Object) -> Self
+pub fn TKSmartCardSlot::hash() -> UInt64
+pub fn TKSmartCardSlot::hash_combine(Self, Hasher) -> Unit
+pub fn TKSmartCardSlot::init(Self) -> Self
+pub fn TKSmartCardSlot::initialize() -> Unit
+pub fn TKSmartCardSlot::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn TKSmartCardSlot::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn TKSmartCardSlot::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] TKSmartCardSlot::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn TKSmartCardSlot::load() -> Unit
+pub fn TKSmartCardSlot::make_smart_card(Self) -> TKSmartCard?
+pub fn TKSmartCardSlot::max_input_length(Self) -> Int64
+pub fn TKSmartCardSlot::max_output_length(Self) -> Int64
+pub fn TKSmartCardSlot::name(Self) -> String
+pub fn TKSmartCardSlot::new() -> Self
+pub fn TKSmartCardSlot::not_equal(Self, Self) -> Bool
+pub fn TKSmartCardSlot::output(Self, &Logger) -> Unit
+pub fn TKSmartCardSlot::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn TKSmartCardSlot::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] TKSmartCardSlot::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn TKSmartCardSlot::set_version(Int64) -> Unit
+pub fn TKSmartCardSlot::state(Self) -> TKSmartCardSlotState
+pub fn TKSmartCardSlot::static_class() -> @Objc2Runtime.Class?
+pub fn TKSmartCardSlot::superclass() -> @Objc2Runtime.Class
+pub fn TKSmartCardSlot::tap(Self, (Self) -> Unit) -> Self
+pub fn TKSmartCardSlot::to_string(Self) -> String
+pub fn TKSmartCardSlot::use_stored_accessor() -> Bool
+pub fn TKSmartCardSlot::version() -> Int64
+pub impl Eq for TKSmartCardSlot
+pub impl Hash for TKSmartCardSlot
+pub impl Show for TKSmartCardSlot
+pub impl IsTKSmartCardSlot for TKSmartCardSlot
+pub impl @Foundation.IsNSObject for TKSmartCardSlot
+pub impl @Objc2Runtime.ObjCObject for TKSmartCardSlot
+
+pub struct TKSmartCardSlotManager(@Objc2Runtime.Object)
+pub fn TKSmartCardSlotManager::access_instance_variables_directly() -> Bool
+pub fn TKSmartCardSlotManager::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn TKSmartCardSlotManager::alloc() -> Self
+pub fn TKSmartCardSlotManager::as_nsobject(Self) -> @Foundation.NSObject
+pub fn TKSmartCardSlotManager::as_object(Self) -> @Objc2Runtime.Object
+pub fn TKSmartCardSlotManager::as_tksmartcardslotmanager(Self) -> Self
+pub fn[S : @Foundation.ToNSString] TKSmartCardSlotManager::automatically_notifies_observers_for_key(S) -> Bool
+pub fn TKSmartCardSlotManager::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn TKSmartCardSlotManager::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] TKSmartCardSlotManager::cast(S) -> Self?
+pub fn TKSmartCardSlotManager::class() -> @Objc2Runtime.Class
+pub fn TKSmartCardSlotManager::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn TKSmartCardSlotManager::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn TKSmartCardSlotManager::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn TKSmartCardSlotManager::create_nfc_slot_with_message(Self, @Foundation.NSString?, (TKSmartCardSlotNFCSession?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn TKSmartCardSlotManager::create_nfc_slot_with_message_async(Self, @Foundation.NSString?) -> TKSmartCardSlotNFCSession? raise @Objc2Runtime.CocoaError
+pub fn TKSmartCardSlotManager::create_nfc_slot_with_message_async_available() -> Bool
+pub fn TKSmartCardSlotManager::create_nfc_slot_with_message_raw(Self, @Foundation.NSString?, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TKSmartCardSlotManager::create_nfc_slot_with_message_raw_available() -> Bool
+pub fn TKSmartCardSlotManager::debug_description() -> String?
+pub fn TKSmartCardSlotManager::default_manager() -> Self?
+pub fn TKSmartCardSlotManager::description() -> String?
+pub fn TKSmartCardSlotManager::equal(Self, Self) -> Bool
+pub fn TKSmartCardSlotManager::from_object(@Objc2Runtime.Object) -> Self
+pub fn[S : @Foundation.ToNSString] TKSmartCardSlotManager::get_slot_with_name(Self, S, (TKSmartCardSlot?) -> Unit) -> Unit
+pub async fn[S : @Foundation.ToNSString] TKSmartCardSlotManager::get_slot_with_name_async(Self, S) -> TKSmartCardSlot? raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] TKSmartCardSlotManager::get_slot_with_name_raw(Self, S, @Objc2Runtime.Block) -> Unit
+pub fn TKSmartCardSlotManager::hash() -> UInt64
+pub fn TKSmartCardSlotManager::hash_combine(Self, Hasher) -> Unit
+pub fn TKSmartCardSlotManager::init(Self) -> Self
+pub fn TKSmartCardSlotManager::initialize() -> Unit
+pub fn TKSmartCardSlotManager::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn TKSmartCardSlotManager::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn TKSmartCardSlotManager::is_nfc_supported(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TKSmartCardSlotManager::is_nfc_supported_available() -> Bool
+pub fn TKSmartCardSlotManager::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] TKSmartCardSlotManager::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn TKSmartCardSlotManager::load() -> Unit
+pub fn TKSmartCardSlotManager::new() -> Self
+pub fn TKSmartCardSlotManager::not_equal(Self, Self) -> Bool
+pub fn TKSmartCardSlotManager::output(Self, &Logger) -> Unit
+pub fn TKSmartCardSlotManager::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn TKSmartCardSlotManager::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] TKSmartCardSlotManager::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn TKSmartCardSlotManager::set_version(Int64) -> Unit
+pub fn[S : @Foundation.ToNSString] TKSmartCardSlotManager::slot_named(Self, S) -> TKSmartCardSlot?
+pub fn TKSmartCardSlotManager::slot_names(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn TKSmartCardSlotManager::static_class() -> @Objc2Runtime.Class?
+pub fn TKSmartCardSlotManager::superclass() -> @Objc2Runtime.Class
+pub fn TKSmartCardSlotManager::tap(Self, (Self) -> Unit) -> Self
+pub fn TKSmartCardSlotManager::to_string(Self) -> String
+pub fn TKSmartCardSlotManager::use_stored_accessor() -> Bool
+pub fn TKSmartCardSlotManager::version() -> Int64
+pub impl Eq for TKSmartCardSlotManager
+pub impl Hash for TKSmartCardSlotManager
+pub impl Show for TKSmartCardSlotManager
+pub impl IsTKSmartCardSlotManager for TKSmartCardSlotManager
+pub impl @Foundation.IsNSObject for TKSmartCardSlotManager
+pub impl @Objc2Runtime.ObjCObject for TKSmartCardSlotManager
+
+pub struct TKSmartCardSlotNFCSession(@Objc2Runtime.Object)
+pub fn TKSmartCardSlotNFCSession::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn TKSmartCardSlotNFCSession::access_instance_variables_directly_available() -> Bool
+pub fn TKSmartCardSlotNFCSession::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn TKSmartCardSlotNFCSession::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn TKSmartCardSlotNFCSession::alloc_available() -> Bool
+pub fn TKSmartCardSlotNFCSession::as_nsobject(Self) -> @Foundation.NSObject
+pub fn TKSmartCardSlotNFCSession::as_object(Self) -> @Objc2Runtime.Object
+pub fn TKSmartCardSlotNFCSession::as_tksmartcardslotnfcsession(Self) -> Self
+pub fn[S : @Foundation.ToNSString] TKSmartCardSlotNFCSession::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TKSmartCardSlotNFCSession::automatically_notifies_observers_for_key_available() -> Bool
+pub fn TKSmartCardSlotNFCSession::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TKSmartCardSlotNFCSession::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn TKSmartCardSlotNFCSession::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TKSmartCardSlotNFCSession::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] TKSmartCardSlotNFCSession::cast(S) -> Self?
+pub fn TKSmartCardSlotNFCSession::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn TKSmartCardSlotNFCSession::class_available() -> Bool
+pub fn TKSmartCardSlotNFCSession::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn TKSmartCardSlotNFCSession::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn TKSmartCardSlotNFCSession::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn TKSmartCardSlotNFCSession::class_for_keyed_unarchiver_available() -> Bool
+pub fn TKSmartCardSlotNFCSession::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TKSmartCardSlotNFCSession::conforms_to_protocol_available() -> Bool
+pub fn TKSmartCardSlotNFCSession::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn TKSmartCardSlotNFCSession::debug_description_available() -> Bool
+pub fn TKSmartCardSlotNFCSession::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn TKSmartCardSlotNFCSession::description_available() -> Bool
+pub fn TKSmartCardSlotNFCSession::end_session(Self) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TKSmartCardSlotNFCSession::end_session_available() -> Bool
+pub fn TKSmartCardSlotNFCSession::equal(Self, Self) -> Bool
+pub fn TKSmartCardSlotNFCSession::from_object(@Objc2Runtime.Object) -> Self
+pub fn TKSmartCardSlotNFCSession::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn TKSmartCardSlotNFCSession::hash_available() -> Bool
+pub fn TKSmartCardSlotNFCSession::hash_combine(Self, Hasher) -> Unit
+pub fn TKSmartCardSlotNFCSession::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn TKSmartCardSlotNFCSession::initialize_available() -> Bool
+pub fn TKSmartCardSlotNFCSession::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn TKSmartCardSlotNFCSession::instance_method_signature_for_selector_available() -> Bool
+pub fn TKSmartCardSlotNFCSession::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TKSmartCardSlotNFCSession::instances_respond_to_selector_available() -> Bool
+pub fn TKSmartCardSlotNFCSession::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TKSmartCardSlotNFCSession::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] TKSmartCardSlotNFCSession::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn TKSmartCardSlotNFCSession::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn TKSmartCardSlotNFCSession::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn TKSmartCardSlotNFCSession::load_available() -> Bool
+pub fn TKSmartCardSlotNFCSession::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn TKSmartCardSlotNFCSession::new_available() -> Bool
+pub fn TKSmartCardSlotNFCSession::not_equal(Self, Self) -> Bool
+pub fn TKSmartCardSlotNFCSession::output(Self, &Logger) -> Unit
+pub fn TKSmartCardSlotNFCSession::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TKSmartCardSlotNFCSession::resolve_class_method_available() -> Bool
+pub fn TKSmartCardSlotNFCSession::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TKSmartCardSlotNFCSession::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] TKSmartCardSlotNFCSession::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TKSmartCardSlotNFCSession::set_keys_available() -> Bool
+pub fn TKSmartCardSlotNFCSession::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TKSmartCardSlotNFCSession::set_version_available() -> Bool
+pub fn TKSmartCardSlotNFCSession::slot_name(Self) -> String? raise @Objc2Runtime.CocoaError
+pub fn TKSmartCardSlotNFCSession::slot_name_available() -> Bool
+pub fn TKSmartCardSlotNFCSession::static_class() -> @Objc2Runtime.Class?
+pub fn TKSmartCardSlotNFCSession::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn TKSmartCardSlotNFCSession::superclass_available() -> Bool
+pub fn TKSmartCardSlotNFCSession::tap(Self, (Self) -> Unit) -> Self
+pub fn TKSmartCardSlotNFCSession::to_string(Self) -> String
+pub fn[S : @Foundation.ToNSString] TKSmartCardSlotNFCSession::update_with_message(Self, S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TKSmartCardSlotNFCSession::update_with_message_available() -> Bool
+pub fn TKSmartCardSlotNFCSession::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn TKSmartCardSlotNFCSession::use_stored_accessor_available() -> Bool
+pub fn TKSmartCardSlotNFCSession::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn TKSmartCardSlotNFCSession::version_available() -> Bool
+pub impl Eq for TKSmartCardSlotNFCSession
+pub impl Hash for TKSmartCardSlotNFCSession
+pub impl Show for TKSmartCardSlotNFCSession
+pub impl IsTKSmartCardSlotNFCSession for TKSmartCardSlotNFCSession
+pub impl @Foundation.IsNSObject for TKSmartCardSlotNFCSession
+pub impl @Objc2Runtime.ObjCObject for TKSmartCardSlotNFCSession
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct TKSmartCardSlotState(Int64)
+pub fn TKSmartCardSlotState::compare(Self, Self) -> Int32
+pub fn TKSmartCardSlotState::empty() -> Self
+pub fn TKSmartCardSlotState::equal(Self, Self) -> Bool
+pub fn TKSmartCardSlotState::from_raw(Int64) -> Self
+pub fn TKSmartCardSlotState::hash(Self) -> Int32
+pub fn TKSmartCardSlotState::hash_combine(Self, Hasher) -> Unit
+pub fn TKSmartCardSlotState::missing() -> Self
+pub fn TKSmartCardSlotState::mute_card() -> Self
+pub fn TKSmartCardSlotState::not_equal(Self, Self) -> Bool
+pub fn TKSmartCardSlotState::op_ge(Self, Self) -> Bool
+pub fn TKSmartCardSlotState::op_gt(Self, Self) -> Bool
+pub fn TKSmartCardSlotState::op_le(Self, Self) -> Bool
+pub fn TKSmartCardSlotState::op_lt(Self, Self) -> Bool
+pub fn TKSmartCardSlotState::output(Self, &Logger) -> Unit
+pub fn TKSmartCardSlotState::probing() -> Self
+pub fn TKSmartCardSlotState::to_raw(Self) -> Int64
+pub fn TKSmartCardSlotState::to_repr(Self) -> @debug.Repr
+pub fn TKSmartCardSlotState::to_string(Self) -> String
+pub fn TKSmartCardSlotState::valid_card() -> Self
+pub impl Show for TKSmartCardSlotState
+pub impl @Objc2Runtime.CEnum for TKSmartCardSlotState
+
+pub struct TKSmartCardToken(@Objc2Runtime.Object)
+pub fn TKSmartCardToken::access_instance_variables_directly() -> Bool
+pub fn TKSmartCardToken::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn TKSmartCardToken::aid(Self) -> @Foundation.NSData?
+pub fn TKSmartCardToken::alloc() -> Self
+pub fn TKSmartCardToken::as_nsobject(Self) -> @Foundation.NSObject
+pub fn TKSmartCardToken::as_object(Self) -> @Objc2Runtime.Object
+pub fn TKSmartCardToken::as_tksmartcardtoken(Self) -> Self
+pub fn TKSmartCardToken::as_tktoken(Self) -> TKToken
+pub fn[S : @Foundation.ToNSString] TKSmartCardToken::automatically_notifies_observers_for_key(S) -> Bool
+pub fn TKSmartCardToken::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn TKSmartCardToken::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] TKSmartCardToken::cast(S) -> Self?
+pub fn TKSmartCardToken::class() -> @Objc2Runtime.Class
+pub fn TKSmartCardToken::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn TKSmartCardToken::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn TKSmartCardToken::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn TKSmartCardToken::debug_description() -> String?
+pub fn TKSmartCardToken::description() -> String?
+pub fn TKSmartCardToken::equal(Self, Self) -> Bool
+pub fn TKSmartCardToken::from_object(@Objc2Runtime.Object) -> Self
+pub fn TKSmartCardToken::hash() -> UInt64
+pub fn TKSmartCardToken::hash_combine(Self, Hasher) -> Unit
+pub fn TKSmartCardToken::init(Self) -> Self
+pub fn[S : @Foundation.ToNSString] TKSmartCardToken::init_with_smart_card(Self, TKSmartCard, aid~ : @Foundation.NSData?, instance_id~ : S, token_driver~ : TKSmartCardTokenDriver) -> Self
+pub fn TKSmartCardToken::initialize() -> Unit
+pub fn TKSmartCardToken::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn TKSmartCardToken::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn TKSmartCardToken::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] TKSmartCardToken::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn TKSmartCardToken::load() -> Unit
+pub fn TKSmartCardToken::new() -> Self
+pub fn[S : @Foundation.ToNSString] TKSmartCardToken::new_with_smart_card(TKSmartCard, aid~ : @Foundation.NSData?, instance_id~ : S, token_driver~ : TKSmartCardTokenDriver) -> Self
+pub fn TKSmartCardToken::not_equal(Self, Self) -> Bool
+pub fn TKSmartCardToken::output(Self, &Logger) -> Unit
+pub fn TKSmartCardToken::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn TKSmartCardToken::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] TKSmartCardToken::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn TKSmartCardToken::set_version(Int64) -> Unit
+pub fn TKSmartCardToken::static_class() -> @Objc2Runtime.Class?
+pub fn TKSmartCardToken::superclass() -> @Objc2Runtime.Class
+pub fn TKSmartCardToken::tap(Self, (Self) -> Unit) -> Self
+pub fn TKSmartCardToken::to_string(Self) -> String
+pub fn TKSmartCardToken::use_stored_accessor() -> Bool
+pub fn TKSmartCardToken::version() -> Int64
+pub impl Eq for TKSmartCardToken
+pub impl Hash for TKSmartCardToken
+pub impl Show for TKSmartCardToken
+pub impl IsTKSmartCardToken for TKSmartCardToken
+pub impl IsTKToken for TKSmartCardToken
+pub impl @Foundation.IsNSObject for TKSmartCardToken
+pub impl @Objc2Runtime.ObjCObject for TKSmartCardToken
+
+pub struct TKSmartCardTokenDriver(@Objc2Runtime.Object)
+pub fn TKSmartCardTokenDriver::access_instance_variables_directly() -> Bool
+pub fn TKSmartCardTokenDriver::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn TKSmartCardTokenDriver::alloc() -> Self
+pub fn TKSmartCardTokenDriver::as_nsobject(Self) -> @Foundation.NSObject
+pub fn TKSmartCardTokenDriver::as_object(Self) -> @Objc2Runtime.Object
+pub fn TKSmartCardTokenDriver::as_tksmartcardtokendriver(Self) -> Self
+pub fn TKSmartCardTokenDriver::as_tktokendriver(Self) -> TKTokenDriver
+pub fn[S : @Foundation.ToNSString] TKSmartCardTokenDriver::automatically_notifies_observers_for_key(S) -> Bool
+pub fn TKSmartCardTokenDriver::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn TKSmartCardTokenDriver::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] TKSmartCardTokenDriver::cast(S) -> Self?
+pub fn TKSmartCardTokenDriver::class() -> @Objc2Runtime.Class
+pub fn TKSmartCardTokenDriver::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn TKSmartCardTokenDriver::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn TKSmartCardTokenDriver::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn TKSmartCardTokenDriver::debug_description() -> String?
+pub fn TKSmartCardTokenDriver::description() -> String?
+pub fn TKSmartCardTokenDriver::equal(Self, Self) -> Bool
+pub fn TKSmartCardTokenDriver::from_object(@Objc2Runtime.Object) -> Self
+pub fn TKSmartCardTokenDriver::hash() -> UInt64
+pub fn TKSmartCardTokenDriver::hash_combine(Self, Hasher) -> Unit
+pub fn TKSmartCardTokenDriver::init(Self) -> Self
+pub fn TKSmartCardTokenDriver::initialize() -> Unit
+pub fn TKSmartCardTokenDriver::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn TKSmartCardTokenDriver::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn TKSmartCardTokenDriver::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] TKSmartCardTokenDriver::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn TKSmartCardTokenDriver::load() -> Unit
+pub fn TKSmartCardTokenDriver::new() -> Self
+pub fn TKSmartCardTokenDriver::not_equal(Self, Self) -> Bool
+pub fn TKSmartCardTokenDriver::output(Self, &Logger) -> Unit
+pub fn TKSmartCardTokenDriver::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn TKSmartCardTokenDriver::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] TKSmartCardTokenDriver::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn TKSmartCardTokenDriver::set_version(Int64) -> Unit
+pub fn TKSmartCardTokenDriver::static_class() -> @Objc2Runtime.Class?
+pub fn TKSmartCardTokenDriver::superclass() -> @Objc2Runtime.Class
+pub fn TKSmartCardTokenDriver::tap(Self, (Self) -> Unit) -> Self
+pub fn TKSmartCardTokenDriver::to_string(Self) -> String
+pub fn TKSmartCardTokenDriver::use_stored_accessor() -> Bool
+pub fn TKSmartCardTokenDriver::version() -> Int64
+pub impl Eq for TKSmartCardTokenDriver
+pub impl Hash for TKSmartCardTokenDriver
+pub impl Show for TKSmartCardTokenDriver
+pub impl IsTKSmartCardTokenDriver for TKSmartCardTokenDriver
+pub impl IsTKTokenDriver for TKSmartCardTokenDriver
+pub impl @Foundation.IsNSObject for TKSmartCardTokenDriver
+pub impl @Objc2Runtime.ObjCObject for TKSmartCardTokenDriver
+
+pub struct TKSmartCardTokenDriverDelegate(@Objc2Runtime.Object)
+pub fn TKSmartCardTokenDriverDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn TKSmartCardTokenDriverDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn TKSmartCardTokenDriverDelegate::as_tksmartcardtokendriverdelegate(Self) -> Self
+pub fn TKSmartCardTokenDriverDelegate::as_tktokendriverdelegate(Self) -> TKTokenDriverDelegate
+pub fn[S : @Objc2Runtime.ObjCObject] TKSmartCardTokenDriverDelegate::cast(S) -> Self?
+pub fn TKSmartCardTokenDriverDelegate::equal(Self, Self) -> Bool
+pub fn TKSmartCardTokenDriverDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn TKSmartCardTokenDriverDelegate::hash(Self) -> Int32
+pub fn TKSmartCardTokenDriverDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn TKSmartCardTokenDriverDelegate::not_equal(Self, Self) -> Bool
+pub fn TKSmartCardTokenDriverDelegate::on_create_token_for_smart_card(@Objc2Runtime.ClassDecl, (Self, TKSmartCardTokenDriver, TKSmartCard, @Foundation.NSData?, @Objc2Runtime.Ptr) -> TKSmartCardToken?) -> @Objc2Runtime.ClassDecl
+pub fn TKSmartCardTokenDriverDelegate::output(Self, &Logger) -> Unit
+pub fn TKSmartCardTokenDriverDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn TKSmartCardTokenDriverDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn TKSmartCardTokenDriverDelegate::to_string(Self) -> String
+pub fn TKSmartCardTokenDriverDelegate::token_driver(Self, TKSmartCardTokenDriver, create_token_for_smart_card~ : TKSmartCard, aid? : @Foundation.NSData) -> TKSmartCardToken raise @Objc2Runtime.CocoaError
+pub impl Eq for TKSmartCardTokenDriverDelegate
+pub impl Hash for TKSmartCardTokenDriverDelegate
+pub impl Show for TKSmartCardTokenDriverDelegate
+pub impl IsTKSmartCardTokenDriverDelegate for TKSmartCardTokenDriverDelegate
+pub impl @Objc2Runtime.ObjCObject for TKSmartCardTokenDriverDelegate
+
+pub struct TKSmartCardTokenRegistrationManager(@Objc2Runtime.Object)
+pub fn TKSmartCardTokenRegistrationManager::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn TKSmartCardTokenRegistrationManager::access_instance_variables_directly_available() -> Bool
+pub fn TKSmartCardTokenRegistrationManager::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn TKSmartCardTokenRegistrationManager::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn TKSmartCardTokenRegistrationManager::alloc_available() -> Bool
+pub fn TKSmartCardTokenRegistrationManager::as_nsobject(Self) -> @Foundation.NSObject
+pub fn TKSmartCardTokenRegistrationManager::as_object(Self) -> @Objc2Runtime.Object
+pub fn TKSmartCardTokenRegistrationManager::as_tksmartcardtokenregistrationmanager(Self) -> Self
+pub fn[S : @Foundation.ToNSString] TKSmartCardTokenRegistrationManager::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TKSmartCardTokenRegistrationManager::automatically_notifies_observers_for_key_available() -> Bool
+pub fn TKSmartCardTokenRegistrationManager::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TKSmartCardTokenRegistrationManager::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn TKSmartCardTokenRegistrationManager::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TKSmartCardTokenRegistrationManager::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] TKSmartCardTokenRegistrationManager::cast(S) -> Self?
+pub fn TKSmartCardTokenRegistrationManager::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn TKSmartCardTokenRegistrationManager::class_available() -> Bool
+pub fn TKSmartCardTokenRegistrationManager::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn TKSmartCardTokenRegistrationManager::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn TKSmartCardTokenRegistrationManager::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn TKSmartCardTokenRegistrationManager::class_for_keyed_unarchiver_available() -> Bool
+pub fn TKSmartCardTokenRegistrationManager::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TKSmartCardTokenRegistrationManager::conforms_to_protocol_available() -> Bool
+pub fn TKSmartCardTokenRegistrationManager::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn TKSmartCardTokenRegistrationManager::debug_description_available() -> Bool
+pub fn TKSmartCardTokenRegistrationManager::default_manager() -> Self raise @Objc2Runtime.CocoaError
+pub fn TKSmartCardTokenRegistrationManager::default_manager_available() -> Bool
+pub fn TKSmartCardTokenRegistrationManager::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn TKSmartCardTokenRegistrationManager::description_available() -> Bool
+pub fn TKSmartCardTokenRegistrationManager::equal(Self, Self) -> Bool
+pub fn TKSmartCardTokenRegistrationManager::from_object(@Objc2Runtime.Object) -> Self
+pub fn TKSmartCardTokenRegistrationManager::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn TKSmartCardTokenRegistrationManager::hash_available() -> Bool
+pub fn TKSmartCardTokenRegistrationManager::hash_combine(Self, Hasher) -> Unit
+pub fn TKSmartCardTokenRegistrationManager::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn TKSmartCardTokenRegistrationManager::initialize_available() -> Bool
+pub fn TKSmartCardTokenRegistrationManager::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn TKSmartCardTokenRegistrationManager::instance_method_signature_for_selector_available() -> Bool
+pub fn TKSmartCardTokenRegistrationManager::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TKSmartCardTokenRegistrationManager::instances_respond_to_selector_available() -> Bool
+pub fn TKSmartCardTokenRegistrationManager::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TKSmartCardTokenRegistrationManager::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] TKSmartCardTokenRegistrationManager::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn TKSmartCardTokenRegistrationManager::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn TKSmartCardTokenRegistrationManager::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn TKSmartCardTokenRegistrationManager::load_available() -> Bool
+pub fn TKSmartCardTokenRegistrationManager::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn TKSmartCardTokenRegistrationManager::new_available() -> Bool
+pub fn TKSmartCardTokenRegistrationManager::not_equal(Self, Self) -> Bool
+pub fn TKSmartCardTokenRegistrationManager::output(Self, &Logger) -> Unit
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] TKSmartCardTokenRegistrationManager::register_smart_card_with_token_id(Self, S, prompt_message~ : S2) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TKSmartCardTokenRegistrationManager::register_smart_card_with_token_id_available() -> Bool
+pub fn TKSmartCardTokenRegistrationManager::registered_smart_card_tokens(Self) -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn TKSmartCardTokenRegistrationManager::registered_smart_card_tokens_available() -> Bool
+pub fn TKSmartCardTokenRegistrationManager::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TKSmartCardTokenRegistrationManager::resolve_class_method_available() -> Bool
+pub fn TKSmartCardTokenRegistrationManager::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TKSmartCardTokenRegistrationManager::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] TKSmartCardTokenRegistrationManager::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TKSmartCardTokenRegistrationManager::set_keys_available() -> Bool
+pub fn TKSmartCardTokenRegistrationManager::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TKSmartCardTokenRegistrationManager::set_version_available() -> Bool
+pub fn TKSmartCardTokenRegistrationManager::static_class() -> @Objc2Runtime.Class?
+pub fn TKSmartCardTokenRegistrationManager::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn TKSmartCardTokenRegistrationManager::superclass_available() -> Bool
+pub fn TKSmartCardTokenRegistrationManager::tap(Self, (Self) -> Unit) -> Self
+pub fn TKSmartCardTokenRegistrationManager::to_string(Self) -> String
+pub fn[S : @Foundation.ToNSString] TKSmartCardTokenRegistrationManager::unregister_smart_card_with_token_id(Self, S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TKSmartCardTokenRegistrationManager::unregister_smart_card_with_token_id_available() -> Bool
+pub fn TKSmartCardTokenRegistrationManager::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn TKSmartCardTokenRegistrationManager::use_stored_accessor_available() -> Bool
+pub fn TKSmartCardTokenRegistrationManager::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn TKSmartCardTokenRegistrationManager::version_available() -> Bool
+pub impl Eq for TKSmartCardTokenRegistrationManager
+pub impl Hash for TKSmartCardTokenRegistrationManager
+pub impl Show for TKSmartCardTokenRegistrationManager
+pub impl IsTKSmartCardTokenRegistrationManager for TKSmartCardTokenRegistrationManager
+pub impl @Foundation.IsNSObject for TKSmartCardTokenRegistrationManager
+pub impl @Objc2Runtime.ObjCObject for TKSmartCardTokenRegistrationManager
+
+pub struct TKSmartCardTokenSession(@Objc2Runtime.Object)
+pub fn TKSmartCardTokenSession::access_instance_variables_directly() -> Bool
+pub fn TKSmartCardTokenSession::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn TKSmartCardTokenSession::alloc() -> Self
+pub fn TKSmartCardTokenSession::as_nsobject(Self) -> @Foundation.NSObject
+pub fn TKSmartCardTokenSession::as_object(Self) -> @Objc2Runtime.Object
+pub fn TKSmartCardTokenSession::as_tksmartcardtokensession(Self) -> Self
+pub fn TKSmartCardTokenSession::as_tktokensession(Self) -> TKTokenSession
+pub fn[S : @Foundation.ToNSString] TKSmartCardTokenSession::automatically_notifies_observers_for_key(S) -> Bool
+pub fn TKSmartCardTokenSession::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn TKSmartCardTokenSession::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] TKSmartCardTokenSession::cast(S) -> Self?
+pub fn TKSmartCardTokenSession::class() -> @Objc2Runtime.Class
+pub fn TKSmartCardTokenSession::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn TKSmartCardTokenSession::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn TKSmartCardTokenSession::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn TKSmartCardTokenSession::debug_description() -> String?
+pub fn TKSmartCardTokenSession::description() -> String?
+pub fn TKSmartCardTokenSession::equal(Self, Self) -> Bool
+pub fn TKSmartCardTokenSession::from_object(@Objc2Runtime.Object) -> Self
+pub fn TKSmartCardTokenSession::get_smart_card_with(Self) -> TKSmartCard raise @Objc2Runtime.CocoaError
+pub fn TKSmartCardTokenSession::get_smart_card_with_available() -> Bool
+pub fn TKSmartCardTokenSession::hash() -> UInt64
+pub fn TKSmartCardTokenSession::hash_combine(Self, Hasher) -> Unit
+pub fn TKSmartCardTokenSession::init(Self) -> Self
+pub fn TKSmartCardTokenSession::init_with_token(Self, TKToken) -> Self
+pub fn TKSmartCardTokenSession::initialize() -> Unit
+pub fn TKSmartCardTokenSession::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn TKSmartCardTokenSession::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn TKSmartCardTokenSession::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] TKSmartCardTokenSession::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn TKSmartCardTokenSession::load() -> Unit
+pub fn TKSmartCardTokenSession::new() -> Self
+pub fn TKSmartCardTokenSession::new_with_token(TKToken) -> Self
+pub fn TKSmartCardTokenSession::not_equal(Self, Self) -> Bool
+pub fn TKSmartCardTokenSession::output(Self, &Logger) -> Unit
+pub fn TKSmartCardTokenSession::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn TKSmartCardTokenSession::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] TKSmartCardTokenSession::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn TKSmartCardTokenSession::set_version(Int64) -> Unit
+pub fn TKSmartCardTokenSession::smart_card(Self) -> TKSmartCard
+pub fn TKSmartCardTokenSession::static_class() -> @Objc2Runtime.Class?
+pub fn TKSmartCardTokenSession::superclass() -> @Objc2Runtime.Class
+pub fn TKSmartCardTokenSession::tap(Self, (Self) -> Unit) -> Self
+pub fn TKSmartCardTokenSession::to_string(Self) -> String
+pub fn TKSmartCardTokenSession::use_stored_accessor() -> Bool
+pub fn TKSmartCardTokenSession::version() -> Int64
+pub impl Eq for TKSmartCardTokenSession
+pub impl Hash for TKSmartCardTokenSession
+pub impl Show for TKSmartCardTokenSession
+pub impl IsTKSmartCardTokenSession for TKSmartCardTokenSession
+pub impl IsTKTokenSession for TKSmartCardTokenSession
+pub impl @Foundation.IsNSObject for TKSmartCardTokenSession
+pub impl @Objc2Runtime.ObjCObject for TKSmartCardTokenSession
+
+pub struct TKSmartCardUserInteraction(@Objc2Runtime.Object)
+pub fn TKSmartCardUserInteraction::access_instance_variables_directly() -> Bool
+pub fn TKSmartCardUserInteraction::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn TKSmartCardUserInteraction::alloc() -> Self
+pub fn TKSmartCardUserInteraction::as_nsobject(Self) -> @Foundation.NSObject
+pub fn TKSmartCardUserInteraction::as_object(Self) -> @Objc2Runtime.Object
+pub fn TKSmartCardUserInteraction::as_tksmartcarduserinteraction(Self) -> Self
+pub fn[S : @Foundation.ToNSString] TKSmartCardUserInteraction::automatically_notifies_observers_for_key(S) -> Bool
+pub fn TKSmartCardUserInteraction::cancel(Self) -> Bool
+pub fn TKSmartCardUserInteraction::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn TKSmartCardUserInteraction::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] TKSmartCardUserInteraction::cast(S) -> Self?
+pub fn TKSmartCardUserInteraction::class() -> @Objc2Runtime.Class
+pub fn TKSmartCardUserInteraction::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn TKSmartCardUserInteraction::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn TKSmartCardUserInteraction::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn TKSmartCardUserInteraction::debug_description() -> String?
+pub fn TKSmartCardUserInteraction::delegate(Self) -> TKSmartCardUserInteractionDelegate?
+pub fn TKSmartCardUserInteraction::description() -> String?
+pub fn TKSmartCardUserInteraction::equal(Self, Self) -> Bool
+pub fn TKSmartCardUserInteraction::from_object(@Objc2Runtime.Object) -> Self
+pub fn TKSmartCardUserInteraction::hash() -> UInt64
+pub fn TKSmartCardUserInteraction::hash_combine(Self, Hasher) -> Unit
+pub fn TKSmartCardUserInteraction::init(Self) -> Self
+pub fn TKSmartCardUserInteraction::initial_timeout(Self) -> Double
+pub fn TKSmartCardUserInteraction::initialize() -> Unit
+pub fn TKSmartCardUserInteraction::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn TKSmartCardUserInteraction::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn TKSmartCardUserInteraction::interaction_timeout(Self) -> Double
+pub fn TKSmartCardUserInteraction::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] TKSmartCardUserInteraction::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn TKSmartCardUserInteraction::load() -> Unit
+pub fn TKSmartCardUserInteraction::new() -> Self
+pub fn TKSmartCardUserInteraction::not_equal(Self, Self) -> Bool
+pub fn TKSmartCardUserInteraction::output(Self, &Logger) -> Unit
+pub fn TKSmartCardUserInteraction::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn TKSmartCardUserInteraction::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn TKSmartCardUserInteraction::run(Self, (Bool, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn TKSmartCardUserInteraction::run_async(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TKSmartCardUserInteraction::run_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn TKSmartCardUserInteraction::set_delegate(Self, TKSmartCardUserInteractionDelegate?) -> Unit
+pub fn TKSmartCardUserInteraction::set_initial_timeout(Self, Double) -> Unit
+pub fn TKSmartCardUserInteraction::set_interaction_timeout(Self, Double) -> Unit
+pub fn[S : @Foundation.ToNSString] TKSmartCardUserInteraction::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn TKSmartCardUserInteraction::set_version(Int64) -> Unit
+pub fn TKSmartCardUserInteraction::static_class() -> @Objc2Runtime.Class?
+pub fn TKSmartCardUserInteraction::superclass() -> @Objc2Runtime.Class
+pub fn TKSmartCardUserInteraction::tap(Self, (Self) -> Unit) -> Self
+pub fn TKSmartCardUserInteraction::to_string(Self) -> String
+pub fn TKSmartCardUserInteraction::use_stored_accessor() -> Bool
+pub fn TKSmartCardUserInteraction::version() -> Int64
+pub impl Eq for TKSmartCardUserInteraction
+pub impl Hash for TKSmartCardUserInteraction
+pub impl Show for TKSmartCardUserInteraction
+pub impl IsTKSmartCardUserInteraction for TKSmartCardUserInteraction
+pub impl @Foundation.IsNSObject for TKSmartCardUserInteraction
+pub impl @Objc2Runtime.ObjCObject for TKSmartCardUserInteraction
+
+pub struct TKSmartCardUserInteractionDelegate(@Objc2Runtime.Object)
+pub fn TKSmartCardUserInteractionDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn TKSmartCardUserInteractionDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn TKSmartCardUserInteractionDelegate::as_tksmartcarduserinteractiondelegate(Self) -> Self
+pub fn[S : @Objc2Runtime.ObjCObject] TKSmartCardUserInteractionDelegate::cast(S) -> Self?
+pub fn TKSmartCardUserInteractionDelegate::character_entered_in_user_interaction(Self, TKSmartCardUserInteraction) -> Unit
+pub fn TKSmartCardUserInteractionDelegate::correction_key_pressed_in_user_interaction(Self, TKSmartCardUserInteraction) -> Unit
+pub fn TKSmartCardUserInteractionDelegate::equal(Self, Self) -> Bool
+pub fn TKSmartCardUserInteractionDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn TKSmartCardUserInteractionDelegate::hash(Self) -> Int32
+pub fn TKSmartCardUserInteractionDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn TKSmartCardUserInteractionDelegate::invalid_character_entered_in_user_interaction(Self, TKSmartCardUserInteraction) -> Unit
+pub fn TKSmartCardUserInteractionDelegate::new_pin_confirmation_requested_in_user_interaction(Self, TKSmartCardUserInteraction) -> Unit
+pub fn TKSmartCardUserInteractionDelegate::new_pin_requested_in_user_interaction(Self, TKSmartCardUserInteraction) -> Unit
+pub fn TKSmartCardUserInteractionDelegate::not_equal(Self, Self) -> Bool
+pub fn TKSmartCardUserInteractionDelegate::old_pin_requested_in_user_interaction(Self, TKSmartCardUserInteraction) -> Unit
+pub fn TKSmartCardUserInteractionDelegate::on_character_entered_in_user_interaction(@Objc2Runtime.ClassDecl, (Self, TKSmartCardUserInteraction) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn TKSmartCardUserInteractionDelegate::on_correction_key_pressed_in_user_interaction(@Objc2Runtime.ClassDecl, (Self, TKSmartCardUserInteraction) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn TKSmartCardUserInteractionDelegate::on_invalid_character_entered_in_user_interaction(@Objc2Runtime.ClassDecl, (Self, TKSmartCardUserInteraction) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn TKSmartCardUserInteractionDelegate::on_old_pin_requested_in_user_interaction(@Objc2Runtime.ClassDecl, (Self, TKSmartCardUserInteraction) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn TKSmartCardUserInteractionDelegate::on_validation_key_pressed_in_user_interaction(@Objc2Runtime.ClassDecl, (Self, TKSmartCardUserInteraction) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn TKSmartCardUserInteractionDelegate::output(Self, &Logger) -> Unit
+pub fn TKSmartCardUserInteractionDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn TKSmartCardUserInteractionDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn TKSmartCardUserInteractionDelegate::to_string(Self) -> String
+pub fn TKSmartCardUserInteractionDelegate::validation_key_pressed_in_user_interaction(Self, TKSmartCardUserInteraction) -> Unit
+pub impl Eq for TKSmartCardUserInteractionDelegate
+pub impl Hash for TKSmartCardUserInteractionDelegate
+pub impl Show for TKSmartCardUserInteractionDelegate
+pub impl IsTKSmartCardUserInteractionDelegate for TKSmartCardUserInteractionDelegate
+pub impl @Objc2Runtime.ObjCObject for TKSmartCardUserInteractionDelegate
+
+pub struct TKSmartCardUserInteractionForPINOperation(@Objc2Runtime.Object)
+pub fn TKSmartCardUserInteractionForPINOperation::access_instance_variables_directly() -> Bool
+pub fn TKSmartCardUserInteractionForPINOperation::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn TKSmartCardUserInteractionForPINOperation::alloc() -> Self
+pub fn TKSmartCardUserInteractionForPINOperation::as_nsobject(Self) -> @Foundation.NSObject
+pub fn TKSmartCardUserInteractionForPINOperation::as_object(Self) -> @Objc2Runtime.Object
+pub fn TKSmartCardUserInteractionForPINOperation::as_tksmartcarduserinteraction(Self) -> TKSmartCardUserInteraction
+pub fn TKSmartCardUserInteractionForPINOperation::as_tksmartcarduserinteractionforpinoperation(Self) -> Self
+pub fn[S : @Foundation.ToNSString] TKSmartCardUserInteractionForPINOperation::automatically_notifies_observers_for_key(S) -> Bool
+pub fn TKSmartCardUserInteractionForPINOperation::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn TKSmartCardUserInteractionForPINOperation::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] TKSmartCardUserInteractionForPINOperation::cast(S) -> Self?
+pub fn TKSmartCardUserInteractionForPINOperation::class() -> @Objc2Runtime.Class
+pub fn TKSmartCardUserInteractionForPINOperation::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn TKSmartCardUserInteractionForPINOperation::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn TKSmartCardUserInteractionForPINOperation::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn TKSmartCardUserInteractionForPINOperation::debug_description() -> String?
+pub fn TKSmartCardUserInteractionForPINOperation::description() -> String?
+pub fn TKSmartCardUserInteractionForPINOperation::equal(Self, Self) -> Bool
+pub fn TKSmartCardUserInteractionForPINOperation::from_object(@Objc2Runtime.Object) -> Self
+pub fn TKSmartCardUserInteractionForPINOperation::hash() -> UInt64
+pub fn TKSmartCardUserInteractionForPINOperation::hash_combine(Self, Hasher) -> Unit
+pub fn TKSmartCardUserInteractionForPINOperation::init(Self) -> Self
+pub fn TKSmartCardUserInteractionForPINOperation::initialize() -> Unit
+pub fn TKSmartCardUserInteractionForPINOperation::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn TKSmartCardUserInteractionForPINOperation::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn TKSmartCardUserInteractionForPINOperation::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] TKSmartCardUserInteractionForPINOperation::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn TKSmartCardUserInteractionForPINOperation::load() -> Unit
+pub fn TKSmartCardUserInteractionForPINOperation::locale(Self) -> @Foundation.NSLocale?
+pub fn TKSmartCardUserInteractionForPINOperation::new() -> Self
+pub fn TKSmartCardUserInteractionForPINOperation::not_equal(Self, Self) -> Bool
+pub fn TKSmartCardUserInteractionForPINOperation::output(Self, &Logger) -> Unit
+pub fn TKSmartCardUserInteractionForPINOperation::pin_completion(Self) -> @Objc2Runtime.Bitflags[TKSmartCardPINCompletion]
+pub fn TKSmartCardUserInteractionForPINOperation::pin_message_indices(Self) -> @Foundation.NSArrayOf[@Foundation.NSNumber]?
+pub fn TKSmartCardUserInteractionForPINOperation::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn TKSmartCardUserInteractionForPINOperation::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn TKSmartCardUserInteractionForPINOperation::result_data(Self) -> @Foundation.NSData?
+pub fn TKSmartCardUserInteractionForPINOperation::result_sw(Self) -> UInt16
+pub fn[S : @Foundation.ToNSString] TKSmartCardUserInteractionForPINOperation::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn TKSmartCardUserInteractionForPINOperation::set_locale(Self, @Foundation.NSLocale) -> Unit
+pub fn TKSmartCardUserInteractionForPINOperation::set_pin_completion(Self, @Objc2Runtime.Bitflags[TKSmartCardPINCompletion]) -> Unit
+pub fn TKSmartCardUserInteractionForPINOperation::set_pin_message_indices(Self, @Foundation.NSArrayOf[@Foundation.NSNumber]?) -> Unit
+pub fn TKSmartCardUserInteractionForPINOperation::set_result_data(Self, @Foundation.NSData?) -> Unit
+pub fn TKSmartCardUserInteractionForPINOperation::set_result_sw(Self, UInt16) -> Unit
+pub fn TKSmartCardUserInteractionForPINOperation::set_version(Int64) -> Unit
+pub fn TKSmartCardUserInteractionForPINOperation::static_class() -> @Objc2Runtime.Class?
+pub fn TKSmartCardUserInteractionForPINOperation::superclass() -> @Objc2Runtime.Class
+pub fn TKSmartCardUserInteractionForPINOperation::tap(Self, (Self) -> Unit) -> Self
+pub fn TKSmartCardUserInteractionForPINOperation::to_string(Self) -> String
+pub fn TKSmartCardUserInteractionForPINOperation::use_stored_accessor() -> Bool
+pub fn TKSmartCardUserInteractionForPINOperation::version() -> Int64
+pub impl Eq for TKSmartCardUserInteractionForPINOperation
+pub impl Hash for TKSmartCardUserInteractionForPINOperation
+pub impl Show for TKSmartCardUserInteractionForPINOperation
+pub impl IsTKSmartCardUserInteraction for TKSmartCardUserInteractionForPINOperation
+pub impl IsTKSmartCardUserInteractionForPINOperation for TKSmartCardUserInteractionForPINOperation
+pub impl @Foundation.IsNSObject for TKSmartCardUserInteractionForPINOperation
+pub impl @Objc2Runtime.ObjCObject for TKSmartCardUserInteractionForPINOperation
+
+pub struct TKSmartCardUserInteractionForSecurePINChange(@Objc2Runtime.Object)
+pub fn TKSmartCardUserInteractionForSecurePINChange::access_instance_variables_directly() -> Bool
+pub fn TKSmartCardUserInteractionForSecurePINChange::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn TKSmartCardUserInteractionForSecurePINChange::alloc() -> Self
+pub fn TKSmartCardUserInteractionForSecurePINChange::as_nsobject(Self) -> @Foundation.NSObject
+pub fn TKSmartCardUserInteractionForSecurePINChange::as_object(Self) -> @Objc2Runtime.Object
+pub fn TKSmartCardUserInteractionForSecurePINChange::as_tksmartcarduserinteraction(Self) -> TKSmartCardUserInteraction
+pub fn TKSmartCardUserInteractionForSecurePINChange::as_tksmartcarduserinteractionforpinoperation(Self) -> TKSmartCardUserInteractionForPINOperation
+pub fn TKSmartCardUserInteractionForSecurePINChange::as_tksmartcarduserinteractionforsecurepinchange(Self) -> Self
+pub fn[S : @Foundation.ToNSString] TKSmartCardUserInteractionForSecurePINChange::automatically_notifies_observers_for_key(S) -> Bool
+pub fn TKSmartCardUserInteractionForSecurePINChange::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn TKSmartCardUserInteractionForSecurePINChange::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] TKSmartCardUserInteractionForSecurePINChange::cast(S) -> Self?
+pub fn TKSmartCardUserInteractionForSecurePINChange::class() -> @Objc2Runtime.Class
+pub fn TKSmartCardUserInteractionForSecurePINChange::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn TKSmartCardUserInteractionForSecurePINChange::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn TKSmartCardUserInteractionForSecurePINChange::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn TKSmartCardUserInteractionForSecurePINChange::debug_description() -> String?
+pub fn TKSmartCardUserInteractionForSecurePINChange::description() -> String?
+pub fn TKSmartCardUserInteractionForSecurePINChange::equal(Self, Self) -> Bool
+pub fn TKSmartCardUserInteractionForSecurePINChange::from_object(@Objc2Runtime.Object) -> Self
+pub fn TKSmartCardUserInteractionForSecurePINChange::hash() -> UInt64
+pub fn TKSmartCardUserInteractionForSecurePINChange::hash_combine(Self, Hasher) -> Unit
+pub fn TKSmartCardUserInteractionForSecurePINChange::init(Self) -> Self
+pub fn TKSmartCardUserInteractionForSecurePINChange::initialize() -> Unit
+pub fn TKSmartCardUserInteractionForSecurePINChange::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn TKSmartCardUserInteractionForSecurePINChange::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn TKSmartCardUserInteractionForSecurePINChange::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] TKSmartCardUserInteractionForSecurePINChange::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn TKSmartCardUserInteractionForSecurePINChange::load() -> Unit
+pub fn TKSmartCardUserInteractionForSecurePINChange::new() -> Self
+pub fn TKSmartCardUserInteractionForSecurePINChange::not_equal(Self, Self) -> Bool
+pub fn TKSmartCardUserInteractionForSecurePINChange::output(Self, &Logger) -> Unit
+pub fn TKSmartCardUserInteractionForSecurePINChange::pin_confirmation(Self) -> @Objc2Runtime.Bitflags[TKSmartCardPINConfirmation]
+pub fn TKSmartCardUserInteractionForSecurePINChange::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn TKSmartCardUserInteractionForSecurePINChange::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] TKSmartCardUserInteractionForSecurePINChange::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn TKSmartCardUserInteractionForSecurePINChange::set_pin_confirmation(Self, @Objc2Runtime.Bitflags[TKSmartCardPINConfirmation]) -> Unit
+pub fn TKSmartCardUserInteractionForSecurePINChange::set_version(Int64) -> Unit
+pub fn TKSmartCardUserInteractionForSecurePINChange::static_class() -> @Objc2Runtime.Class?
+pub fn TKSmartCardUserInteractionForSecurePINChange::superclass() -> @Objc2Runtime.Class
+pub fn TKSmartCardUserInteractionForSecurePINChange::tap(Self, (Self) -> Unit) -> Self
+pub fn TKSmartCardUserInteractionForSecurePINChange::to_string(Self) -> String
+pub fn TKSmartCardUserInteractionForSecurePINChange::use_stored_accessor() -> Bool
+pub fn TKSmartCardUserInteractionForSecurePINChange::version() -> Int64
+pub impl Eq for TKSmartCardUserInteractionForSecurePINChange
+pub impl Hash for TKSmartCardUserInteractionForSecurePINChange
+pub impl Show for TKSmartCardUserInteractionForSecurePINChange
+pub impl IsTKSmartCardUserInteraction for TKSmartCardUserInteractionForSecurePINChange
+pub impl IsTKSmartCardUserInteractionForPINOperation for TKSmartCardUserInteractionForSecurePINChange
+pub impl IsTKSmartCardUserInteractionForSecurePINChange for TKSmartCardUserInteractionForSecurePINChange
+pub impl @Foundation.IsNSObject for TKSmartCardUserInteractionForSecurePINChange
+pub impl @Objc2Runtime.ObjCObject for TKSmartCardUserInteractionForSecurePINChange
+
+pub struct TKSmartCardUserInteractionForSecurePINVerification(@Objc2Runtime.Object)
+pub fn TKSmartCardUserInteractionForSecurePINVerification::access_instance_variables_directly() -> Bool
+pub fn TKSmartCardUserInteractionForSecurePINVerification::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn TKSmartCardUserInteractionForSecurePINVerification::alloc() -> Self
+pub fn TKSmartCardUserInteractionForSecurePINVerification::as_nsobject(Self) -> @Foundation.NSObject
+pub fn TKSmartCardUserInteractionForSecurePINVerification::as_object(Self) -> @Objc2Runtime.Object
+pub fn TKSmartCardUserInteractionForSecurePINVerification::as_tksmartcarduserinteraction(Self) -> TKSmartCardUserInteraction
+pub fn TKSmartCardUserInteractionForSecurePINVerification::as_tksmartcarduserinteractionforpinoperation(Self) -> TKSmartCardUserInteractionForPINOperation
+pub fn TKSmartCardUserInteractionForSecurePINVerification::as_tksmartcarduserinteractionforsecurepinverification(Self) -> Self
+pub fn[S : @Foundation.ToNSString] TKSmartCardUserInteractionForSecurePINVerification::automatically_notifies_observers_for_key(S) -> Bool
+pub fn TKSmartCardUserInteractionForSecurePINVerification::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn TKSmartCardUserInteractionForSecurePINVerification::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] TKSmartCardUserInteractionForSecurePINVerification::cast(S) -> Self?
+pub fn TKSmartCardUserInteractionForSecurePINVerification::class() -> @Objc2Runtime.Class
+pub fn TKSmartCardUserInteractionForSecurePINVerification::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn TKSmartCardUserInteractionForSecurePINVerification::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn TKSmartCardUserInteractionForSecurePINVerification::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn TKSmartCardUserInteractionForSecurePINVerification::debug_description() -> String?
+pub fn TKSmartCardUserInteractionForSecurePINVerification::description() -> String?
+pub fn TKSmartCardUserInteractionForSecurePINVerification::equal(Self, Self) -> Bool
+pub fn TKSmartCardUserInteractionForSecurePINVerification::from_object(@Objc2Runtime.Object) -> Self
+pub fn TKSmartCardUserInteractionForSecurePINVerification::hash() -> UInt64
+pub fn TKSmartCardUserInteractionForSecurePINVerification::hash_combine(Self, Hasher) -> Unit
+pub fn TKSmartCardUserInteractionForSecurePINVerification::init(Self) -> Self
+pub fn TKSmartCardUserInteractionForSecurePINVerification::initialize() -> Unit
+pub fn TKSmartCardUserInteractionForSecurePINVerification::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn TKSmartCardUserInteractionForSecurePINVerification::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn TKSmartCardUserInteractionForSecurePINVerification::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] TKSmartCardUserInteractionForSecurePINVerification::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn TKSmartCardUserInteractionForSecurePINVerification::load() -> Unit
+pub fn TKSmartCardUserInteractionForSecurePINVerification::new() -> Self
+pub fn TKSmartCardUserInteractionForSecurePINVerification::not_equal(Self, Self) -> Bool
+pub fn TKSmartCardUserInteractionForSecurePINVerification::output(Self, &Logger) -> Unit
+pub fn TKSmartCardUserInteractionForSecurePINVerification::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn TKSmartCardUserInteractionForSecurePINVerification::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] TKSmartCardUserInteractionForSecurePINVerification::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn TKSmartCardUserInteractionForSecurePINVerification::set_version(Int64) -> Unit
+pub fn TKSmartCardUserInteractionForSecurePINVerification::static_class() -> @Objc2Runtime.Class?
+pub fn TKSmartCardUserInteractionForSecurePINVerification::superclass() -> @Objc2Runtime.Class
+pub fn TKSmartCardUserInteractionForSecurePINVerification::tap(Self, (Self) -> Unit) -> Self
+pub fn TKSmartCardUserInteractionForSecurePINVerification::to_string(Self) -> String
+pub fn TKSmartCardUserInteractionForSecurePINVerification::use_stored_accessor() -> Bool
+pub fn TKSmartCardUserInteractionForSecurePINVerification::version() -> Int64
+pub impl Eq for TKSmartCardUserInteractionForSecurePINVerification
+pub impl Hash for TKSmartCardUserInteractionForSecurePINVerification
+pub impl Show for TKSmartCardUserInteractionForSecurePINVerification
+pub impl IsTKSmartCardUserInteraction for TKSmartCardUserInteractionForSecurePINVerification
+pub impl IsTKSmartCardUserInteractionForPINOperation for TKSmartCardUserInteractionForSecurePINVerification
+pub impl IsTKSmartCardUserInteractionForSecurePINVerification for TKSmartCardUserInteractionForSecurePINVerification
+pub impl @Foundation.IsNSObject for TKSmartCardUserInteractionForSecurePINVerification
+pub impl @Objc2Runtime.ObjCObject for TKSmartCardUserInteractionForSecurePINVerification
+
+pub struct TKTLVRecord(@Objc2Runtime.Object)
+pub fn TKTLVRecord::access_instance_variables_directly() -> Bool
+pub fn TKTLVRecord::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn TKTLVRecord::alloc() -> Self
+pub fn TKTLVRecord::as_nsobject(Self) -> @Foundation.NSObject
+pub fn TKTLVRecord::as_object(Self) -> @Objc2Runtime.Object
+pub fn TKTLVRecord::as_tktlvrecord(Self) -> Self
+pub fn[S : @Foundation.ToNSString] TKTLVRecord::automatically_notifies_observers_for_key(S) -> Bool
+pub fn TKTLVRecord::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn TKTLVRecord::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] TKTLVRecord::cast(S) -> Self?
+pub fn TKTLVRecord::class() -> @Objc2Runtime.Class
+pub fn TKTLVRecord::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn TKTLVRecord::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn TKTLVRecord::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn TKTLVRecord::data(Self) -> @Foundation.NSData
+pub fn TKTLVRecord::debug_description() -> String?
+pub fn TKTLVRecord::description() -> String?
+pub fn TKTLVRecord::equal(Self, Self) -> Bool
+pub fn TKTLVRecord::from_object(@Objc2Runtime.Object) -> Self
+pub fn TKTLVRecord::hash() -> UInt64
+pub fn TKTLVRecord::hash_combine(Self, Hasher) -> Unit
+pub fn TKTLVRecord::initialize() -> Unit
+pub fn TKTLVRecord::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn TKTLVRecord::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn TKTLVRecord::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] TKTLVRecord::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn TKTLVRecord::load() -> Unit
+pub fn TKTLVRecord::new() -> Self
+pub fn TKTLVRecord::not_equal(Self, Self) -> Bool
+pub fn TKTLVRecord::output(Self, &Logger) -> Unit
+pub fn TKTLVRecord::record_from_data(@Foundation.NSData) -> Self?
+pub fn TKTLVRecord::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn TKTLVRecord::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn TKTLVRecord::sequence_of_records_from_data(@Foundation.NSData) -> @Foundation.NSArrayOf[Self]?
+pub fn[S : @Foundation.ToNSString] TKTLVRecord::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn TKTLVRecord::set_version(Int64) -> Unit
+pub fn TKTLVRecord::static_class() -> @Objc2Runtime.Class?
+pub fn TKTLVRecord::superclass() -> @Objc2Runtime.Class
+pub fn TKTLVRecord::tag(Self) -> UInt64
+pub fn TKTLVRecord::tap(Self, (Self) -> Unit) -> Self
+pub fn TKTLVRecord::to_string(Self) -> String
+pub fn TKTLVRecord::use_stored_accessor() -> Bool
+pub fn TKTLVRecord::value(Self) -> @Foundation.NSData
+pub fn TKTLVRecord::version() -> Int64
+pub impl Eq for TKTLVRecord
+pub impl Hash for TKTLVRecord
+pub impl Show for TKTLVRecord
+pub impl IsTKTLVRecord for TKTLVRecord
+pub impl @Foundation.IsNSObject for TKTLVRecord
+pub impl @Objc2Runtime.ObjCObject for TKTLVRecord
+
+pub struct TKToken(@Objc2Runtime.Object)
+pub fn TKToken::access_instance_variables_directly() -> Bool
+pub fn TKToken::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn TKToken::alloc() -> Self
+pub fn TKToken::as_nsobject(Self) -> @Foundation.NSObject
+pub fn TKToken::as_object(Self) -> @Objc2Runtime.Object
+pub fn TKToken::as_tktoken(Self) -> Self
+pub fn[S : @Foundation.ToNSString] TKToken::automatically_notifies_observers_for_key(S) -> Bool
+pub fn TKToken::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn TKToken::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] TKToken::cast(S) -> Self?
+pub fn TKToken::class() -> @Objc2Runtime.Class
+pub fn TKToken::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn TKToken::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn TKToken::configuration(Self) -> TKTokenConfiguration
+pub fn TKToken::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn TKToken::debug_description() -> String?
+pub fn TKToken::delegate(Self) -> TKTokenDelegate?
+pub fn TKToken::description() -> String?
+pub fn TKToken::equal(Self, Self) -> Bool
+pub fn TKToken::from_object(@Objc2Runtime.Object) -> Self
+pub fn TKToken::hash() -> UInt64
+pub fn TKToken::hash_combine(Self, Hasher) -> Unit
+pub fn[S : @Foundation.ToNSString] TKToken::init_with_token_driver(Self, TKTokenDriver, instance_id~ : S) -> Self
+pub fn TKToken::initialize() -> Unit
+pub fn TKToken::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn TKToken::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn TKToken::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] TKToken::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn TKToken::keychain_contents(Self) -> TKTokenKeychainContents?
+pub fn TKToken::load() -> Unit
+pub fn TKToken::new() -> Self
+pub fn[S : @Foundation.ToNSString] TKToken::new_with_token_driver(TKTokenDriver, instance_id~ : S) -> Self
+pub fn TKToken::not_equal(Self, Self) -> Bool
+pub fn TKToken::output(Self, &Logger) -> Unit
+pub fn TKToken::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn TKToken::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn TKToken::set_delegate(Self, TKTokenDelegate?) -> Unit
+pub fn[S : @Foundation.ToNSString] TKToken::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn TKToken::set_version(Int64) -> Unit
+pub fn TKToken::static_class() -> @Objc2Runtime.Class?
+pub fn TKToken::superclass() -> @Objc2Runtime.Class
+pub fn TKToken::tap(Self, (Self) -> Unit) -> Self
+pub fn TKToken::to_string(Self) -> String
+pub fn TKToken::token_driver(Self) -> TKTokenDriver
+pub fn TKToken::use_stored_accessor() -> Bool
+pub fn TKToken::version() -> Int64
+pub impl Eq for TKToken
+pub impl Hash for TKToken
+pub impl Show for TKToken
+pub impl IsTKToken for TKToken
+pub impl @Foundation.IsNSObject for TKToken
+pub impl @Objc2Runtime.ObjCObject for TKToken
+
+pub struct TKTokenAuthOperation(@Objc2Runtime.Object)
+pub fn TKTokenAuthOperation::access_instance_variables_directly() -> Bool
+pub fn TKTokenAuthOperation::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn TKTokenAuthOperation::alloc() -> Self
+pub fn TKTokenAuthOperation::as_nsobject(Self) -> @Foundation.NSObject
+pub fn TKTokenAuthOperation::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn TKTokenAuthOperation::as_object(Self) -> @Objc2Runtime.Object
+pub fn TKTokenAuthOperation::as_tktokenauthoperation(Self) -> Self
+pub fn[S : @Foundation.ToNSString] TKTokenAuthOperation::automatically_notifies_observers_for_key(S) -> Bool
+pub fn TKTokenAuthOperation::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn TKTokenAuthOperation::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] TKTokenAuthOperation::cast(S) -> Self?
+pub fn TKTokenAuthOperation::class() -> @Objc2Runtime.Class
+pub fn TKTokenAuthOperation::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn TKTokenAuthOperation::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn TKTokenAuthOperation::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn TKTokenAuthOperation::debug_description() -> String?
+pub fn TKTokenAuthOperation::description() -> String?
+pub fn TKTokenAuthOperation::equal(Self, Self) -> Bool
+pub fn TKTokenAuthOperation::finish_with(Self) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TKTokenAuthOperation::from_object(@Objc2Runtime.Object) -> Self
+pub fn TKTokenAuthOperation::hash() -> UInt64
+pub fn TKTokenAuthOperation::hash_combine(Self, Hasher) -> Unit
+pub fn TKTokenAuthOperation::init(Self) -> Self
+pub fn TKTokenAuthOperation::initialize() -> Unit
+pub fn TKTokenAuthOperation::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn TKTokenAuthOperation::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn TKTokenAuthOperation::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] TKTokenAuthOperation::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn TKTokenAuthOperation::load() -> Unit
+pub fn TKTokenAuthOperation::new() -> Self
+pub fn TKTokenAuthOperation::not_equal(Self, Self) -> Bool
+pub fn TKTokenAuthOperation::output(Self, &Logger) -> Unit
+pub fn TKTokenAuthOperation::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn TKTokenAuthOperation::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] TKTokenAuthOperation::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn TKTokenAuthOperation::set_version(Int64) -> Unit
+pub fn TKTokenAuthOperation::static_class() -> @Objc2Runtime.Class?
+pub fn TKTokenAuthOperation::superclass() -> @Objc2Runtime.Class
+pub fn TKTokenAuthOperation::supports_secure_coding() -> Bool
+pub fn TKTokenAuthOperation::tap(Self, (Self) -> Unit) -> Self
+pub fn TKTokenAuthOperation::to_string(Self) -> String
+pub fn TKTokenAuthOperation::use_stored_accessor() -> Bool
+pub fn TKTokenAuthOperation::version() -> Int64
+pub impl Eq for TKTokenAuthOperation
+pub impl Hash for TKTokenAuthOperation
+pub impl Show for TKTokenAuthOperation
+pub impl IsTKTokenAuthOperation for TKTokenAuthOperation
+pub impl @Foundation.IsNSObject for TKTokenAuthOperation
+pub impl @Objc2Runtime.ObjCObject for TKTokenAuthOperation
+
+pub struct TKTokenConfiguration(@Objc2Runtime.Object)
+pub fn TKTokenConfiguration::access_instance_variables_directly() -> Bool
+pub fn TKTokenConfiguration::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn TKTokenConfiguration::alloc() -> Self
+pub fn TKTokenConfiguration::as_nsobject(Self) -> @Foundation.NSObject
+pub fn TKTokenConfiguration::as_object(Self) -> @Objc2Runtime.Object
+pub fn TKTokenConfiguration::as_tktokenconfiguration(Self) -> Self
+pub fn[S : @Foundation.ToNSString] TKTokenConfiguration::automatically_notifies_observers_for_key(S) -> Bool
+pub fn TKTokenConfiguration::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn TKTokenConfiguration::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] TKTokenConfiguration::cast(S) -> Self?
+pub fn TKTokenConfiguration::certificate_for_object_id(Self, @Foundation.NSObject) -> TKTokenKeychainCertificate raise @Objc2Runtime.CocoaError
+pub fn TKTokenConfiguration::class() -> @Objc2Runtime.Class
+pub fn TKTokenConfiguration::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn TKTokenConfiguration::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn TKTokenConfiguration::configuration_data(Self) -> @Foundation.NSData?
+pub fn TKTokenConfiguration::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn TKTokenConfiguration::debug_description() -> String?
+pub fn TKTokenConfiguration::description() -> String?
+pub fn TKTokenConfiguration::equal(Self, Self) -> Bool
+pub fn TKTokenConfiguration::from_object(@Objc2Runtime.Object) -> Self
+pub fn TKTokenConfiguration::hash() -> UInt64
+pub fn TKTokenConfiguration::hash_combine(Self, Hasher) -> Unit
+pub fn TKTokenConfiguration::initialize() -> Unit
+pub fn TKTokenConfiguration::instance_id(Self) -> String
+pub fn TKTokenConfiguration::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn TKTokenConfiguration::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn TKTokenConfiguration::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn TKTokenConfiguration::key_for_object_id(Self, @Foundation.NSObject) -> TKTokenKeychainKey raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] TKTokenConfiguration::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn TKTokenConfiguration::keychain_items(Self) -> @Foundation.NSArrayOf[TKTokenKeychainItem]
+pub fn TKTokenConfiguration::load() -> Unit
+pub fn TKTokenConfiguration::not_equal(Self, Self) -> Bool
+pub fn TKTokenConfiguration::output(Self, &Logger) -> Unit
+pub fn TKTokenConfiguration::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn TKTokenConfiguration::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn TKTokenConfiguration::set_configuration_data(Self, @Foundation.NSData?) -> Unit
+pub fn TKTokenConfiguration::set_keychain_items(Self, @Foundation.NSArrayOf[TKTokenKeychainItem]) -> Unit
+pub fn[S : @Foundation.ToNSString] TKTokenConfiguration::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn TKTokenConfiguration::set_version(Int64) -> Unit
+pub fn TKTokenConfiguration::static_class() -> @Objc2Runtime.Class?
+pub fn TKTokenConfiguration::superclass() -> @Objc2Runtime.Class
+pub fn TKTokenConfiguration::tap(Self, (Self) -> Unit) -> Self
+pub fn TKTokenConfiguration::to_string(Self) -> String
+pub fn TKTokenConfiguration::use_stored_accessor() -> Bool
+pub fn TKTokenConfiguration::version() -> Int64
+pub impl Eq for TKTokenConfiguration
+pub impl Hash for TKTokenConfiguration
+pub impl Show for TKTokenConfiguration
+pub impl IsTKTokenConfiguration for TKTokenConfiguration
+pub impl @Foundation.IsNSObject for TKTokenConfiguration
+pub impl @Objc2Runtime.ObjCObject for TKTokenConfiguration
+
+pub struct TKTokenDelegate(@Objc2Runtime.Object)
+pub fn TKTokenDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn TKTokenDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn TKTokenDelegate::as_tktokendelegate(Self) -> Self
+pub fn[S : @Objc2Runtime.ObjCObject] TKTokenDelegate::cast(S) -> Self?
+pub fn TKTokenDelegate::equal(Self, Self) -> Bool
+pub fn TKTokenDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn TKTokenDelegate::hash(Self) -> Int32
+pub fn TKTokenDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn TKTokenDelegate::not_equal(Self, Self) -> Bool
+pub fn TKTokenDelegate::on_create_session_with_error(@Objc2Runtime.ClassDecl, (Self, TKToken, @Objc2Runtime.Ptr) -> TKTokenSession?) -> @Objc2Runtime.ClassDecl
+pub fn TKTokenDelegate::on_terminate_session(@Objc2Runtime.ClassDecl, (Self, TKToken, TKTokenSession) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn TKTokenDelegate::output(Self, &Logger) -> Unit
+pub fn TKTokenDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn TKTokenDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn TKTokenDelegate::to_string(Self) -> String
+pub fn TKTokenDelegate::token(Self, TKToken, terminate_session~ : TKTokenSession) -> Unit
+pub fn TKTokenDelegate::token_create_session_with(Self, TKToken) -> TKTokenSession raise @Objc2Runtime.CocoaError
+pub impl Eq for TKTokenDelegate
+pub impl Hash for TKTokenDelegate
+pub impl Show for TKTokenDelegate
+pub impl IsTKTokenDelegate for TKTokenDelegate
+pub impl @Objc2Runtime.ObjCObject for TKTokenDelegate
+
+pub struct TKTokenDriver(@Objc2Runtime.Object)
+pub fn TKTokenDriver::access_instance_variables_directly() -> Bool
+pub fn TKTokenDriver::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn TKTokenDriver::alloc() -> Self
+pub fn TKTokenDriver::as_nsobject(Self) -> @Foundation.NSObject
+pub fn TKTokenDriver::as_object(Self) -> @Objc2Runtime.Object
+pub fn TKTokenDriver::as_tktokendriver(Self) -> Self
+pub fn[S : @Foundation.ToNSString] TKTokenDriver::automatically_notifies_observers_for_key(S) -> Bool
+pub fn TKTokenDriver::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn TKTokenDriver::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] TKTokenDriver::cast(S) -> Self?
+pub fn TKTokenDriver::class() -> @Objc2Runtime.Class
+pub fn TKTokenDriver::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn TKTokenDriver::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn TKTokenDriver::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn TKTokenDriver::debug_description() -> String?
+pub fn TKTokenDriver::delegate(Self) -> TKTokenDriverDelegate?
+pub fn TKTokenDriver::description() -> String?
+pub fn TKTokenDriver::equal(Self, Self) -> Bool
+pub fn TKTokenDriver::from_object(@Objc2Runtime.Object) -> Self
+pub fn TKTokenDriver::hash() -> UInt64
+pub fn TKTokenDriver::hash_combine(Self, Hasher) -> Unit
+pub fn TKTokenDriver::init(Self) -> Self
+pub fn TKTokenDriver::initialize() -> Unit
+pub fn TKTokenDriver::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn TKTokenDriver::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn TKTokenDriver::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] TKTokenDriver::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn TKTokenDriver::load() -> Unit
+pub fn TKTokenDriver::new() -> Self
+pub fn TKTokenDriver::not_equal(Self, Self) -> Bool
+pub fn TKTokenDriver::output(Self, &Logger) -> Unit
+pub fn TKTokenDriver::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn TKTokenDriver::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn TKTokenDriver::set_delegate(Self, TKTokenDriverDelegate?) -> Unit
+pub fn[S : @Foundation.ToNSString] TKTokenDriver::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn TKTokenDriver::set_version(Int64) -> Unit
+pub fn TKTokenDriver::static_class() -> @Objc2Runtime.Class?
+pub fn TKTokenDriver::superclass() -> @Objc2Runtime.Class
+pub fn TKTokenDriver::tap(Self, (Self) -> Unit) -> Self
+pub fn TKTokenDriver::to_string(Self) -> String
+pub fn TKTokenDriver::use_stored_accessor() -> Bool
+pub fn TKTokenDriver::version() -> Int64
+pub impl Eq for TKTokenDriver
+pub impl Hash for TKTokenDriver
+pub impl Show for TKTokenDriver
+pub impl IsTKTokenDriver for TKTokenDriver
+pub impl @Foundation.IsNSObject for TKTokenDriver
+pub impl @Objc2Runtime.ObjCObject for TKTokenDriver
+
+pub struct TKTokenDriverConfiguration(@Objc2Runtime.Object)
+pub fn TKTokenDriverConfiguration::access_instance_variables_directly() -> Bool
+pub fn[S : @Foundation.ToNSString] TKTokenDriverConfiguration::add_token_configuration_for_token_instance_id(Self, S) -> TKTokenConfiguration
+pub fn TKTokenDriverConfiguration::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn TKTokenDriverConfiguration::alloc() -> Self
+pub fn TKTokenDriverConfiguration::as_nsobject(Self) -> @Foundation.NSObject
+pub fn TKTokenDriverConfiguration::as_object(Self) -> @Objc2Runtime.Object
+pub fn TKTokenDriverConfiguration::as_tktokendriverconfiguration(Self) -> Self
+pub fn[S : @Foundation.ToNSString] TKTokenDriverConfiguration::automatically_notifies_observers_for_key(S) -> Bool
+pub fn TKTokenDriverConfiguration::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn TKTokenDriverConfiguration::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] TKTokenDriverConfiguration::cast(S) -> Self?
+pub fn TKTokenDriverConfiguration::class() -> @Objc2Runtime.Class
+pub fn TKTokenDriverConfiguration::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn TKTokenDriverConfiguration::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn TKTokenDriverConfiguration::class_id(Self) -> String
+pub fn TKTokenDriverConfiguration::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn TKTokenDriverConfiguration::debug_description() -> String?
+pub fn TKTokenDriverConfiguration::description() -> String?
+pub fn TKTokenDriverConfiguration::driver_configurations() -> @Foundation.NSDictionaryOf[@Foundation.NSString, Self]
+pub fn TKTokenDriverConfiguration::equal(Self, Self) -> Bool
+pub fn TKTokenDriverConfiguration::from_object(@Objc2Runtime.Object) -> Self
+pub fn TKTokenDriverConfiguration::hash() -> UInt64
+pub fn TKTokenDriverConfiguration::hash_combine(Self, Hasher) -> Unit
+pub fn TKTokenDriverConfiguration::initialize() -> Unit
+pub fn TKTokenDriverConfiguration::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn TKTokenDriverConfiguration::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn TKTokenDriverConfiguration::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] TKTokenDriverConfiguration::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn TKTokenDriverConfiguration::load() -> Unit
+pub fn TKTokenDriverConfiguration::not_equal(Self, Self) -> Bool
+pub fn TKTokenDriverConfiguration::output(Self, &Logger) -> Unit
+pub fn[S : @Foundation.ToNSString] TKTokenDriverConfiguration::remove_token_configuration_for_token_instance_id(Self, S) -> Unit
+pub fn TKTokenDriverConfiguration::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn TKTokenDriverConfiguration::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] TKTokenDriverConfiguration::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn TKTokenDriverConfiguration::set_version(Int64) -> Unit
+pub fn TKTokenDriverConfiguration::static_class() -> @Objc2Runtime.Class?
+pub fn TKTokenDriverConfiguration::superclass() -> @Objc2Runtime.Class
+pub fn TKTokenDriverConfiguration::tap(Self, (Self) -> Unit) -> Self
+pub fn TKTokenDriverConfiguration::to_string(Self) -> String
+pub fn TKTokenDriverConfiguration::token_configurations(Self) -> @Foundation.NSDictionaryOf[@Foundation.NSString, TKTokenConfiguration]
+pub fn TKTokenDriverConfiguration::use_stored_accessor() -> Bool
+pub fn TKTokenDriverConfiguration::version() -> Int64
+pub impl Eq for TKTokenDriverConfiguration
+pub impl Hash for TKTokenDriverConfiguration
+pub impl Show for TKTokenDriverConfiguration
+pub impl IsTKTokenDriverConfiguration for TKTokenDriverConfiguration
+pub impl @Foundation.IsNSObject for TKTokenDriverConfiguration
+pub impl @Objc2Runtime.ObjCObject for TKTokenDriverConfiguration
+
+pub struct TKTokenDriverDelegate(@Objc2Runtime.Object)
+pub fn TKTokenDriverDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn TKTokenDriverDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn TKTokenDriverDelegate::as_tktokendriverdelegate(Self) -> Self
+pub fn[S : @Objc2Runtime.ObjCObject] TKTokenDriverDelegate::cast(S) -> Self?
+pub fn TKTokenDriverDelegate::equal(Self, Self) -> Bool
+pub fn TKTokenDriverDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn TKTokenDriverDelegate::hash(Self) -> Int32
+pub fn TKTokenDriverDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn TKTokenDriverDelegate::not_equal(Self, Self) -> Bool
+pub fn TKTokenDriverDelegate::on_terminate_token(@Objc2Runtime.ClassDecl, (Self, TKTokenDriver, TKToken) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn TKTokenDriverDelegate::on_token_for_configuration(@Objc2Runtime.ClassDecl, (Self, TKTokenDriver, TKTokenConfiguration, @Objc2Runtime.Ptr) -> TKToken?) -> @Objc2Runtime.ClassDecl
+pub fn TKTokenDriverDelegate::output(Self, &Logger) -> Unit
+pub fn TKTokenDriverDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn TKTokenDriverDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn TKTokenDriverDelegate::to_string(Self) -> String
+pub fn TKTokenDriverDelegate::token_driver_terminate_token(Self, TKTokenDriver, TKToken) -> Unit
+pub fn TKTokenDriverDelegate::token_driver_token_for_configuration(Self, TKTokenDriver, TKTokenConfiguration) -> TKToken raise @Objc2Runtime.CocoaError
+pub impl Eq for TKTokenDriverDelegate
+pub impl Hash for TKTokenDriverDelegate
+pub impl Show for TKTokenDriverDelegate
+pub impl IsTKTokenDriverDelegate for TKTokenDriverDelegate
+pub impl @Objc2Runtime.ObjCObject for TKTokenDriverDelegate
+
+pub struct TKTokenKeyAlgorithm(@Objc2Runtime.Object)
+pub fn TKTokenKeyAlgorithm::access_instance_variables_directly() -> Bool
+pub fn TKTokenKeyAlgorithm::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn TKTokenKeyAlgorithm::alloc() -> Self
+pub fn TKTokenKeyAlgorithm::as_nsobject(Self) -> @Foundation.NSObject
+pub fn TKTokenKeyAlgorithm::as_object(Self) -> @Objc2Runtime.Object
+pub fn TKTokenKeyAlgorithm::as_tktokenkeyalgorithm(Self) -> Self
+pub fn[S : @Foundation.ToNSString] TKTokenKeyAlgorithm::automatically_notifies_observers_for_key(S) -> Bool
+pub fn TKTokenKeyAlgorithm::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn TKTokenKeyAlgorithm::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] TKTokenKeyAlgorithm::cast(S) -> Self?
+pub fn TKTokenKeyAlgorithm::class() -> @Objc2Runtime.Class
+pub fn TKTokenKeyAlgorithm::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn TKTokenKeyAlgorithm::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn TKTokenKeyAlgorithm::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn TKTokenKeyAlgorithm::debug_description() -> String?
+pub fn TKTokenKeyAlgorithm::description() -> String?
+pub fn TKTokenKeyAlgorithm::equal(Self, Self) -> Bool
+pub fn TKTokenKeyAlgorithm::from_object(@Objc2Runtime.Object) -> Self
+pub fn TKTokenKeyAlgorithm::hash() -> UInt64
+pub fn TKTokenKeyAlgorithm::hash_combine(Self, Hasher) -> Unit
+pub fn TKTokenKeyAlgorithm::initialize() -> Unit
+pub fn TKTokenKeyAlgorithm::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn TKTokenKeyAlgorithm::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn TKTokenKeyAlgorithm::is_algorithm(Self, @Security.SecKeyAlgorithm) -> Bool
+pub fn TKTokenKeyAlgorithm::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] TKTokenKeyAlgorithm::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn TKTokenKeyAlgorithm::load() -> Unit
+pub fn TKTokenKeyAlgorithm::new() -> Self
+pub fn TKTokenKeyAlgorithm::not_equal(Self, Self) -> Bool
+pub fn TKTokenKeyAlgorithm::output(Self, &Logger) -> Unit
+pub fn TKTokenKeyAlgorithm::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn TKTokenKeyAlgorithm::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] TKTokenKeyAlgorithm::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn TKTokenKeyAlgorithm::set_version(Int64) -> Unit
+pub fn TKTokenKeyAlgorithm::static_class() -> @Objc2Runtime.Class?
+pub fn TKTokenKeyAlgorithm::superclass() -> @Objc2Runtime.Class
+pub fn TKTokenKeyAlgorithm::supports_algorithm(Self, @Security.SecKeyAlgorithm) -> Bool
+pub fn TKTokenKeyAlgorithm::tap(Self, (Self) -> Unit) -> Self
+pub fn TKTokenKeyAlgorithm::to_string(Self) -> String
+pub fn TKTokenKeyAlgorithm::use_stored_accessor() -> Bool
+pub fn TKTokenKeyAlgorithm::version() -> Int64
+pub impl Eq for TKTokenKeyAlgorithm
+pub impl Hash for TKTokenKeyAlgorithm
+pub impl Show for TKTokenKeyAlgorithm
+pub impl IsTKTokenKeyAlgorithm for TKTokenKeyAlgorithm
+pub impl @Foundation.IsNSObject for TKTokenKeyAlgorithm
+pub impl @Objc2Runtime.ObjCObject for TKTokenKeyAlgorithm
+
+pub struct TKTokenKeyExchangeParameters(@Objc2Runtime.Object)
+pub fn TKTokenKeyExchangeParameters::access_instance_variables_directly() -> Bool
+pub fn TKTokenKeyExchangeParameters::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn TKTokenKeyExchangeParameters::alloc() -> Self
+pub fn TKTokenKeyExchangeParameters::as_nsobject(Self) -> @Foundation.NSObject
+pub fn TKTokenKeyExchangeParameters::as_object(Self) -> @Objc2Runtime.Object
+pub fn TKTokenKeyExchangeParameters::as_tktokenkeyexchangeparameters(Self) -> Self
+pub fn[S : @Foundation.ToNSString] TKTokenKeyExchangeParameters::automatically_notifies_observers_for_key(S) -> Bool
+pub fn TKTokenKeyExchangeParameters::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn TKTokenKeyExchangeParameters::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] TKTokenKeyExchangeParameters::cast(S) -> Self?
+pub fn TKTokenKeyExchangeParameters::class() -> @Objc2Runtime.Class
+pub fn TKTokenKeyExchangeParameters::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn TKTokenKeyExchangeParameters::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn TKTokenKeyExchangeParameters::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn TKTokenKeyExchangeParameters::debug_description() -> String?
+pub fn TKTokenKeyExchangeParameters::description() -> String?
+pub fn TKTokenKeyExchangeParameters::equal(Self, Self) -> Bool
+pub fn TKTokenKeyExchangeParameters::from_object(@Objc2Runtime.Object) -> Self
+pub fn TKTokenKeyExchangeParameters::hash() -> UInt64
+pub fn TKTokenKeyExchangeParameters::hash_combine(Self, Hasher) -> Unit
+pub fn TKTokenKeyExchangeParameters::init(Self) -> Self
+pub fn TKTokenKeyExchangeParameters::initialize() -> Unit
+pub fn TKTokenKeyExchangeParameters::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn TKTokenKeyExchangeParameters::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn TKTokenKeyExchangeParameters::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] TKTokenKeyExchangeParameters::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn TKTokenKeyExchangeParameters::load() -> Unit
+pub fn TKTokenKeyExchangeParameters::new() -> Self
+pub fn TKTokenKeyExchangeParameters::not_equal(Self, Self) -> Bool
+pub fn TKTokenKeyExchangeParameters::output(Self, &Logger) -> Unit
+pub fn TKTokenKeyExchangeParameters::requested_size(Self) -> Int64
+pub fn TKTokenKeyExchangeParameters::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn TKTokenKeyExchangeParameters::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] TKTokenKeyExchangeParameters::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn TKTokenKeyExchangeParameters::set_version(Int64) -> Unit
+pub fn TKTokenKeyExchangeParameters::shared_info(Self) -> @Foundation.NSData?
+pub fn TKTokenKeyExchangeParameters::static_class() -> @Objc2Runtime.Class?
+pub fn TKTokenKeyExchangeParameters::superclass() -> @Objc2Runtime.Class
+pub fn TKTokenKeyExchangeParameters::tap(Self, (Self) -> Unit) -> Self
+pub fn TKTokenKeyExchangeParameters::to_string(Self) -> String
+pub fn TKTokenKeyExchangeParameters::use_stored_accessor() -> Bool
+pub fn TKTokenKeyExchangeParameters::version() -> Int64
+pub impl Eq for TKTokenKeyExchangeParameters
+pub impl Hash for TKTokenKeyExchangeParameters
+pub impl Show for TKTokenKeyExchangeParameters
+pub impl IsTKTokenKeyExchangeParameters for TKTokenKeyExchangeParameters
+pub impl @Foundation.IsNSObject for TKTokenKeyExchangeParameters
+pub impl @Objc2Runtime.ObjCObject for TKTokenKeyExchangeParameters
+
+pub struct TKTokenKeychainCertificate(@Objc2Runtime.Object)
+pub fn TKTokenKeychainCertificate::access_instance_variables_directly() -> Bool
+pub fn TKTokenKeychainCertificate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn TKTokenKeychainCertificate::alloc() -> Self
+pub fn TKTokenKeychainCertificate::as_nsobject(Self) -> @Foundation.NSObject
+pub fn TKTokenKeychainCertificate::as_object(Self) -> @Objc2Runtime.Object
+pub fn TKTokenKeychainCertificate::as_tktokenkeychaincertificate(Self) -> Self
+pub fn TKTokenKeychainCertificate::as_tktokenkeychainitem(Self) -> TKTokenKeychainItem
+pub fn[S : @Foundation.ToNSString] TKTokenKeychainCertificate::automatically_notifies_observers_for_key(S) -> Bool
+pub fn TKTokenKeychainCertificate::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn TKTokenKeychainCertificate::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] TKTokenKeychainCertificate::cast(S) -> Self?
+pub fn TKTokenKeychainCertificate::class() -> @Objc2Runtime.Class
+pub fn TKTokenKeychainCertificate::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn TKTokenKeychainCertificate::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn TKTokenKeychainCertificate::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn TKTokenKeychainCertificate::data(Self) -> @Foundation.NSData
+pub fn TKTokenKeychainCertificate::debug_description() -> String?
+pub fn TKTokenKeychainCertificate::description() -> String?
+pub fn TKTokenKeychainCertificate::equal(Self, Self) -> Bool
+pub fn TKTokenKeychainCertificate::from_object(@Objc2Runtime.Object) -> Self
+pub fn TKTokenKeychainCertificate::hash() -> UInt64
+pub fn TKTokenKeychainCertificate::hash_combine(Self, Hasher) -> Unit
+pub fn TKTokenKeychainCertificate::init(Self) -> Self
+pub fn TKTokenKeychainCertificate::init_with_certificate(Self, @Security.SecCertificate, object_id~ : @Foundation.NSObject) -> Self?
+pub fn TKTokenKeychainCertificate::initialize() -> Unit
+pub fn TKTokenKeychainCertificate::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn TKTokenKeychainCertificate::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn TKTokenKeychainCertificate::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] TKTokenKeychainCertificate::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn TKTokenKeychainCertificate::load() -> Unit
+pub fn TKTokenKeychainCertificate::new() -> Self
+pub fn TKTokenKeychainCertificate::new_with_certificate(@Security.SecCertificate, object_id~ : @Foundation.NSObject) -> Self?
+pub fn TKTokenKeychainCertificate::not_equal(Self, Self) -> Bool
+pub fn TKTokenKeychainCertificate::output(Self, &Logger) -> Unit
+pub fn TKTokenKeychainCertificate::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn TKTokenKeychainCertificate::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] TKTokenKeychainCertificate::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn TKTokenKeychainCertificate::set_version(Int64) -> Unit
+pub fn TKTokenKeychainCertificate::static_class() -> @Objc2Runtime.Class?
+pub fn TKTokenKeychainCertificate::superclass() -> @Objc2Runtime.Class
+pub fn TKTokenKeychainCertificate::tap(Self, (Self) -> Unit) -> Self
+pub fn TKTokenKeychainCertificate::to_string(Self) -> String
+pub fn TKTokenKeychainCertificate::use_stored_accessor() -> Bool
+pub fn TKTokenKeychainCertificate::version() -> Int64
+pub impl Eq for TKTokenKeychainCertificate
+pub impl Hash for TKTokenKeychainCertificate
+pub impl Show for TKTokenKeychainCertificate
+pub impl IsTKTokenKeychainCertificate for TKTokenKeychainCertificate
+pub impl IsTKTokenKeychainItem for TKTokenKeychainCertificate
+pub impl @Foundation.IsNSObject for TKTokenKeychainCertificate
+pub impl @Objc2Runtime.ObjCObject for TKTokenKeychainCertificate
+
+pub struct TKTokenKeychainContents(@Objc2Runtime.Object)
+pub fn TKTokenKeychainContents::access_instance_variables_directly() -> Bool
+pub fn TKTokenKeychainContents::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn TKTokenKeychainContents::alloc() -> Self
+pub fn TKTokenKeychainContents::as_nsobject(Self) -> @Foundation.NSObject
+pub fn TKTokenKeychainContents::as_object(Self) -> @Objc2Runtime.Object
+pub fn TKTokenKeychainContents::as_tktokenkeychaincontents(Self) -> Self
+pub fn[S : @Foundation.ToNSString] TKTokenKeychainContents::automatically_notifies_observers_for_key(S) -> Bool
+pub fn TKTokenKeychainContents::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn TKTokenKeychainContents::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] TKTokenKeychainContents::cast(S) -> Self?
+pub fn TKTokenKeychainContents::certificate_for_object_id(Self, @Foundation.NSObject) -> TKTokenKeychainCertificate raise @Objc2Runtime.CocoaError
+pub fn TKTokenKeychainContents::class() -> @Objc2Runtime.Class
+pub fn TKTokenKeychainContents::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn TKTokenKeychainContents::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn TKTokenKeychainContents::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn TKTokenKeychainContents::debug_description() -> String?
+pub fn TKTokenKeychainContents::description() -> String?
+pub fn TKTokenKeychainContents::equal(Self, Self) -> Bool
+pub fn TKTokenKeychainContents::fill_with_items(Self, @Foundation.NSArrayOf[TKTokenKeychainItem]) -> Unit
+pub fn TKTokenKeychainContents::from_object(@Objc2Runtime.Object) -> Self
+pub fn TKTokenKeychainContents::hash() -> UInt64
+pub fn TKTokenKeychainContents::hash_combine(Self, Hasher) -> Unit
+pub fn TKTokenKeychainContents::initialize() -> Unit
+pub fn TKTokenKeychainContents::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn TKTokenKeychainContents::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn TKTokenKeychainContents::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn TKTokenKeychainContents::items(Self) -> @Foundation.NSArrayOf[TKTokenKeychainItem]
+pub fn TKTokenKeychainContents::key_for_object_id(Self, @Foundation.NSObject) -> TKTokenKeychainKey raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] TKTokenKeychainContents::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn TKTokenKeychainContents::load() -> Unit
+pub fn TKTokenKeychainContents::new() -> Self
+pub fn TKTokenKeychainContents::not_equal(Self, Self) -> Bool
+pub fn TKTokenKeychainContents::output(Self, &Logger) -> Unit
+pub fn TKTokenKeychainContents::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn TKTokenKeychainContents::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] TKTokenKeychainContents::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn TKTokenKeychainContents::set_version(Int64) -> Unit
+pub fn TKTokenKeychainContents::static_class() -> @Objc2Runtime.Class?
+pub fn TKTokenKeychainContents::superclass() -> @Objc2Runtime.Class
+pub fn TKTokenKeychainContents::tap(Self, (Self) -> Unit) -> Self
+pub fn TKTokenKeychainContents::to_string(Self) -> String
+pub fn TKTokenKeychainContents::use_stored_accessor() -> Bool
+pub fn TKTokenKeychainContents::version() -> Int64
+pub impl Eq for TKTokenKeychainContents
+pub impl Hash for TKTokenKeychainContents
+pub impl Show for TKTokenKeychainContents
+pub impl IsTKTokenKeychainContents for TKTokenKeychainContents
+pub impl @Foundation.IsNSObject for TKTokenKeychainContents
+pub impl @Objc2Runtime.ObjCObject for TKTokenKeychainContents
+
+pub struct TKTokenKeychainItem(@Objc2Runtime.Object)
+pub fn TKTokenKeychainItem::access_instance_variables_directly() -> Bool
+pub fn TKTokenKeychainItem::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn TKTokenKeychainItem::alloc() -> Self
+pub fn TKTokenKeychainItem::as_nsobject(Self) -> @Foundation.NSObject
+pub fn TKTokenKeychainItem::as_object(Self) -> @Objc2Runtime.Object
+pub fn TKTokenKeychainItem::as_tktokenkeychainitem(Self) -> Self
+pub fn[S : @Foundation.ToNSString] TKTokenKeychainItem::automatically_notifies_observers_for_key(S) -> Bool
+pub fn TKTokenKeychainItem::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn TKTokenKeychainItem::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] TKTokenKeychainItem::cast(S) -> Self?
+pub fn TKTokenKeychainItem::class() -> @Objc2Runtime.Class
+pub fn TKTokenKeychainItem::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn TKTokenKeychainItem::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn TKTokenKeychainItem::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn TKTokenKeychainItem::constraints(Self) -> @Foundation.NSDictionaryOf[@Foundation.NSNumber, @Foundation.NSObject]?
+pub fn TKTokenKeychainItem::debug_description() -> String?
+pub fn TKTokenKeychainItem::description() -> String?
+pub fn TKTokenKeychainItem::equal(Self, Self) -> Bool
+pub fn TKTokenKeychainItem::from_object(@Objc2Runtime.Object) -> Self
+pub fn TKTokenKeychainItem::hash() -> UInt64
+pub fn TKTokenKeychainItem::hash_combine(Self, Hasher) -> Unit
+pub fn TKTokenKeychainItem::init_with_object_id(Self, @Foundation.NSObject) -> Self
+pub fn TKTokenKeychainItem::initialize() -> Unit
+pub fn TKTokenKeychainItem::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn TKTokenKeychainItem::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn TKTokenKeychainItem::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] TKTokenKeychainItem::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn TKTokenKeychainItem::label(Self) -> String?
+pub fn TKTokenKeychainItem::load() -> Unit
+pub fn TKTokenKeychainItem::new() -> Self
+pub fn TKTokenKeychainItem::new_with_object_id(@Foundation.NSObject) -> Self
+pub fn TKTokenKeychainItem::not_equal(Self, Self) -> Bool
+pub fn TKTokenKeychainItem::object_id(Self) -> @Foundation.NSObject
+pub fn TKTokenKeychainItem::output(Self, &Logger) -> Unit
+pub fn TKTokenKeychainItem::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn TKTokenKeychainItem::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn TKTokenKeychainItem::set_constraints(Self, @Foundation.NSDictionary?) -> Unit
+pub fn[S : @Foundation.ToNSString] TKTokenKeychainItem::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn TKTokenKeychainItem::set_label(Self, @Foundation.NSString?) -> Unit
+pub fn TKTokenKeychainItem::set_version(Int64) -> Unit
+pub fn TKTokenKeychainItem::static_class() -> @Objc2Runtime.Class?
+pub fn TKTokenKeychainItem::superclass() -> @Objc2Runtime.Class
+pub fn TKTokenKeychainItem::tap(Self, (Self) -> Unit) -> Self
+pub fn TKTokenKeychainItem::to_string(Self) -> String
+pub fn TKTokenKeychainItem::use_stored_accessor() -> Bool
+pub fn TKTokenKeychainItem::version() -> Int64
+pub impl Eq for TKTokenKeychainItem
+pub impl Hash for TKTokenKeychainItem
+pub impl Show for TKTokenKeychainItem
+pub impl IsTKTokenKeychainItem for TKTokenKeychainItem
+pub impl @Foundation.IsNSObject for TKTokenKeychainItem
+pub impl @Objc2Runtime.ObjCObject for TKTokenKeychainItem
+
+pub struct TKTokenKeychainKey(@Objc2Runtime.Object)
+pub fn TKTokenKeychainKey::access_instance_variables_directly() -> Bool
+pub fn TKTokenKeychainKey::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn TKTokenKeychainKey::alloc() -> Self
+pub fn TKTokenKeychainKey::application_tag(Self) -> @Foundation.NSData?
+pub fn TKTokenKeychainKey::as_nsobject(Self) -> @Foundation.NSObject
+pub fn TKTokenKeychainKey::as_object(Self) -> @Objc2Runtime.Object
+pub fn TKTokenKeychainKey::as_tktokenkeychainitem(Self) -> TKTokenKeychainItem
+pub fn TKTokenKeychainKey::as_tktokenkeychainkey(Self) -> Self
+pub fn[S : @Foundation.ToNSString] TKTokenKeychainKey::automatically_notifies_observers_for_key(S) -> Bool
+pub fn TKTokenKeychainKey::can_decrypt(Self) -> Bool
+pub fn TKTokenKeychainKey::can_perform_key_exchange(Self) -> Bool
+pub fn TKTokenKeychainKey::can_sign(Self) -> Bool
+pub fn TKTokenKeychainKey::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn TKTokenKeychainKey::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] TKTokenKeychainKey::cast(S) -> Self?
+pub fn TKTokenKeychainKey::class() -> @Objc2Runtime.Class
+pub fn TKTokenKeychainKey::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn TKTokenKeychainKey::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn TKTokenKeychainKey::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn TKTokenKeychainKey::debug_description() -> String?
+pub fn TKTokenKeychainKey::description() -> String?
+pub fn TKTokenKeychainKey::equal(Self, Self) -> Bool
+pub fn TKTokenKeychainKey::from_object(@Objc2Runtime.Object) -> Self
+pub fn TKTokenKeychainKey::hash() -> UInt64
+pub fn TKTokenKeychainKey::hash_combine(Self, Hasher) -> Unit
+pub fn TKTokenKeychainKey::init(Self) -> Self
+pub fn TKTokenKeychainKey::init_with_certificate(Self, @Security.SecCertificate?, object_id~ : @Foundation.NSObject) -> Self?
+pub fn TKTokenKeychainKey::initialize() -> Unit
+pub fn TKTokenKeychainKey::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn TKTokenKeychainKey::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn TKTokenKeychainKey::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn TKTokenKeychainKey::is_suitable_for_login(Self) -> Bool
+pub fn[S : @Foundation.ToNSString] TKTokenKeychainKey::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn TKTokenKeychainKey::key_size_in_bits(Self) -> Int64
+pub fn TKTokenKeychainKey::key_type(Self) -> String
+pub fn TKTokenKeychainKey::load() -> Unit
+pub fn TKTokenKeychainKey::new() -> Self
+pub fn TKTokenKeychainKey::new_with_certificate(@Security.SecCertificate?, object_id~ : @Foundation.NSObject) -> Self?
+pub fn TKTokenKeychainKey::not_equal(Self, Self) -> Bool
+pub fn TKTokenKeychainKey::output(Self, &Logger) -> Unit
+pub fn TKTokenKeychainKey::public_key_data(Self) -> @Foundation.NSData?
+pub fn TKTokenKeychainKey::public_key_hash(Self) -> @Foundation.NSData?
+pub fn TKTokenKeychainKey::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn TKTokenKeychainKey::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn TKTokenKeychainKey::set_application_tag(Self, @Foundation.NSData?) -> Unit
+pub fn TKTokenKeychainKey::set_can_decrypt(Self, Bool) -> Unit
+pub fn TKTokenKeychainKey::set_can_perform_key_exchange(Self, Bool) -> Unit
+pub fn TKTokenKeychainKey::set_can_sign(Self, Bool) -> Unit
+pub fn TKTokenKeychainKey::set_key_size_in_bits(Self, Int64) -> Unit
+pub fn[S : @Foundation.ToNSString] TKTokenKeychainKey::set_key_type(Self, S) -> Unit
+pub fn[S : @Foundation.ToNSString] TKTokenKeychainKey::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn TKTokenKeychainKey::set_public_key_data(Self, @Foundation.NSData?) -> Unit
+pub fn TKTokenKeychainKey::set_public_key_hash(Self, @Foundation.NSData?) -> Unit
+pub fn TKTokenKeychainKey::set_suitable_for_login(Self, Bool) -> Unit
+pub fn TKTokenKeychainKey::set_version(Int64) -> Unit
+pub fn TKTokenKeychainKey::static_class() -> @Objc2Runtime.Class?
+pub fn TKTokenKeychainKey::superclass() -> @Objc2Runtime.Class
+pub fn TKTokenKeychainKey::tap(Self, (Self) -> Unit) -> Self
+pub fn TKTokenKeychainKey::to_string(Self) -> String
+pub fn TKTokenKeychainKey::use_stored_accessor() -> Bool
+pub fn TKTokenKeychainKey::version() -> Int64
+pub impl Eq for TKTokenKeychainKey
+pub impl Hash for TKTokenKeychainKey
+pub impl Show for TKTokenKeychainKey
+pub impl IsTKTokenKeychainItem for TKTokenKeychainKey
+pub impl IsTKTokenKeychainKey for TKTokenKeychainKey
+pub impl @Foundation.IsNSObject for TKTokenKeychainKey
+pub impl @Objc2Runtime.ObjCObject for TKTokenKeychainKey
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct TKTokenOperation(Int64)
+pub fn TKTokenOperation::compare(Self, Self) -> Int32
+pub fn TKTokenOperation::decrypt_data() -> Self
+pub fn TKTokenOperation::equal(Self, Self) -> Bool
+pub fn TKTokenOperation::from_raw(Int64) -> Self
+pub fn TKTokenOperation::hash(Self) -> Int32
+pub fn TKTokenOperation::hash_combine(Self, Hasher) -> Unit
+pub fn TKTokenOperation::none() -> Self
+pub fn TKTokenOperation::not_equal(Self, Self) -> Bool
+pub fn TKTokenOperation::op_ge(Self, Self) -> Bool
+pub fn TKTokenOperation::op_gt(Self, Self) -> Bool
+pub fn TKTokenOperation::op_le(Self, Self) -> Bool
+pub fn TKTokenOperation::op_lt(Self, Self) -> Bool
+pub fn TKTokenOperation::output(Self, &Logger) -> Unit
+pub fn TKTokenOperation::perform_key_exchange() -> Self
+pub fn TKTokenOperation::read_data() -> Self
+pub fn TKTokenOperation::sign_data() -> Self
+pub fn TKTokenOperation::to_raw(Self) -> Int64
+pub fn TKTokenOperation::to_repr(Self) -> @debug.Repr
+pub fn TKTokenOperation::to_string(Self) -> String
+pub impl Show for TKTokenOperation
+pub impl @Objc2Runtime.CEnum for TKTokenOperation
+
+pub struct TKTokenPasswordAuthOperation(@Objc2Runtime.Object)
+pub fn TKTokenPasswordAuthOperation::access_instance_variables_directly() -> Bool
+pub fn TKTokenPasswordAuthOperation::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn TKTokenPasswordAuthOperation::alloc() -> Self
+pub fn TKTokenPasswordAuthOperation::as_nsobject(Self) -> @Foundation.NSObject
+pub fn TKTokenPasswordAuthOperation::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn TKTokenPasswordAuthOperation::as_object(Self) -> @Objc2Runtime.Object
+pub fn TKTokenPasswordAuthOperation::as_tktokenauthoperation(Self) -> TKTokenAuthOperation
+pub fn TKTokenPasswordAuthOperation::as_tktokenpasswordauthoperation(Self) -> Self
+pub fn[S : @Foundation.ToNSString] TKTokenPasswordAuthOperation::automatically_notifies_observers_for_key(S) -> Bool
+pub fn TKTokenPasswordAuthOperation::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn TKTokenPasswordAuthOperation::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] TKTokenPasswordAuthOperation::cast(S) -> Self?
+pub fn TKTokenPasswordAuthOperation::class() -> @Objc2Runtime.Class
+pub fn TKTokenPasswordAuthOperation::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn TKTokenPasswordAuthOperation::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn TKTokenPasswordAuthOperation::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn TKTokenPasswordAuthOperation::debug_description() -> String?
+pub fn TKTokenPasswordAuthOperation::description() -> String?
+pub fn TKTokenPasswordAuthOperation::equal(Self, Self) -> Bool
+pub fn TKTokenPasswordAuthOperation::from_object(@Objc2Runtime.Object) -> Self
+pub fn TKTokenPasswordAuthOperation::hash() -> UInt64
+pub fn TKTokenPasswordAuthOperation::hash_combine(Self, Hasher) -> Unit
+pub fn TKTokenPasswordAuthOperation::init(Self) -> Self
+pub fn TKTokenPasswordAuthOperation::initialize() -> Unit
+pub fn TKTokenPasswordAuthOperation::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn TKTokenPasswordAuthOperation::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn TKTokenPasswordAuthOperation::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] TKTokenPasswordAuthOperation::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn TKTokenPasswordAuthOperation::load() -> Unit
+pub fn TKTokenPasswordAuthOperation::new() -> Self
+pub fn TKTokenPasswordAuthOperation::not_equal(Self, Self) -> Bool
+pub fn TKTokenPasswordAuthOperation::output(Self, &Logger) -> Unit
+pub fn TKTokenPasswordAuthOperation::password(Self) -> String?
+pub fn TKTokenPasswordAuthOperation::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn TKTokenPasswordAuthOperation::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] TKTokenPasswordAuthOperation::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn TKTokenPasswordAuthOperation::set_password(Self, @Foundation.NSString?) -> Unit
+pub fn TKTokenPasswordAuthOperation::set_version(Int64) -> Unit
+pub fn TKTokenPasswordAuthOperation::static_class() -> @Objc2Runtime.Class?
+pub fn TKTokenPasswordAuthOperation::superclass() -> @Objc2Runtime.Class
+pub fn TKTokenPasswordAuthOperation::supports_secure_coding() -> Bool
+pub fn TKTokenPasswordAuthOperation::tap(Self, (Self) -> Unit) -> Self
+pub fn TKTokenPasswordAuthOperation::to_string(Self) -> String
+pub fn TKTokenPasswordAuthOperation::use_stored_accessor() -> Bool
+pub fn TKTokenPasswordAuthOperation::version() -> Int64
+pub impl Eq for TKTokenPasswordAuthOperation
+pub impl Hash for TKTokenPasswordAuthOperation
+pub impl Show for TKTokenPasswordAuthOperation
+pub impl IsTKTokenAuthOperation for TKTokenPasswordAuthOperation
+pub impl IsTKTokenPasswordAuthOperation for TKTokenPasswordAuthOperation
+pub impl @Foundation.IsNSObject for TKTokenPasswordAuthOperation
+pub impl @Objc2Runtime.ObjCObject for TKTokenPasswordAuthOperation
+
+pub struct TKTokenSession(@Objc2Runtime.Object)
+pub fn TKTokenSession::access_instance_variables_directly() -> Bool
+pub fn TKTokenSession::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn TKTokenSession::alloc() -> Self
+pub fn TKTokenSession::as_nsobject(Self) -> @Foundation.NSObject
+pub fn TKTokenSession::as_object(Self) -> @Objc2Runtime.Object
+pub fn TKTokenSession::as_tktokensession(Self) -> Self
+pub fn[S : @Foundation.ToNSString] TKTokenSession::automatically_notifies_observers_for_key(S) -> Bool
+pub fn TKTokenSession::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn TKTokenSession::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] TKTokenSession::cast(S) -> Self?
+pub fn TKTokenSession::class() -> @Objc2Runtime.Class
+pub fn TKTokenSession::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn TKTokenSession::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn TKTokenSession::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn TKTokenSession::debug_description() -> String?
+pub fn TKTokenSession::delegate(Self) -> TKTokenSessionDelegate?
+pub fn TKTokenSession::description() -> String?
+pub fn TKTokenSession::equal(Self, Self) -> Bool
+pub fn TKTokenSession::from_object(@Objc2Runtime.Object) -> Self
+pub fn TKTokenSession::hash() -> UInt64
+pub fn TKTokenSession::hash_combine(Self, Hasher) -> Unit
+pub fn TKTokenSession::init_with_token(Self, TKToken) -> Self
+pub fn TKTokenSession::initialize() -> Unit
+pub fn TKTokenSession::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn TKTokenSession::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn TKTokenSession::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] TKTokenSession::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn TKTokenSession::load() -> Unit
+pub fn TKTokenSession::new() -> Self
+pub fn TKTokenSession::new_with_token(TKToken) -> Self
+pub fn TKTokenSession::not_equal(Self, Self) -> Bool
+pub fn TKTokenSession::output(Self, &Logger) -> Unit
+pub fn TKTokenSession::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn TKTokenSession::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn TKTokenSession::set_delegate(Self, TKTokenSessionDelegate?) -> Unit
+pub fn[S : @Foundation.ToNSString] TKTokenSession::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn TKTokenSession::set_version(Int64) -> Unit
+pub fn TKTokenSession::static_class() -> @Objc2Runtime.Class?
+pub fn TKTokenSession::superclass() -> @Objc2Runtime.Class
+pub fn TKTokenSession::tap(Self, (Self) -> Unit) -> Self
+pub fn TKTokenSession::to_string(Self) -> String
+pub fn TKTokenSession::token(Self) -> TKToken
+pub fn TKTokenSession::use_stored_accessor() -> Bool
+pub fn TKTokenSession::version() -> Int64
+pub impl Eq for TKTokenSession
+pub impl Hash for TKTokenSession
+pub impl Show for TKTokenSession
+pub impl IsTKTokenSession for TKTokenSession
+pub impl @Foundation.IsNSObject for TKTokenSession
+pub impl @Objc2Runtime.ObjCObject for TKTokenSession
+
+pub struct TKTokenSessionDelegate(@Objc2Runtime.Object)
+pub fn TKTokenSessionDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn TKTokenSessionDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn TKTokenSessionDelegate::as_tktokensessiondelegate(Self) -> Self
+pub fn[S : @Objc2Runtime.ObjCObject] TKTokenSessionDelegate::cast(S) -> Self?
+pub fn TKTokenSessionDelegate::equal(Self, Self) -> Bool
+pub fn TKTokenSessionDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn TKTokenSessionDelegate::hash(Self) -> Int32
+pub fn TKTokenSessionDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn TKTokenSessionDelegate::not_equal(Self, Self) -> Bool
+pub fn TKTokenSessionDelegate::on_begin_auth_for_operation(@Objc2Runtime.ClassDecl, (Self, TKTokenSession, TKTokenOperation, @Foundation.NSObject, @Objc2Runtime.Ptr) -> TKTokenAuthOperation?) -> @Objc2Runtime.ClassDecl
+pub fn TKTokenSessionDelegate::on_decrypt_data(@Objc2Runtime.ClassDecl, (Self, TKTokenSession, @Foundation.NSData, @Foundation.NSObject, TKTokenKeyAlgorithm, @Objc2Runtime.Ptr) -> @Foundation.NSData?) -> @Objc2Runtime.ClassDecl
+pub fn TKTokenSessionDelegate::on_perform_key_exchange_with_public_key(@Objc2Runtime.ClassDecl, (Self, TKTokenSession, @Foundation.NSData, @Foundation.NSObject, TKTokenKeyAlgorithm, TKTokenKeyExchangeParameters, @Objc2Runtime.Ptr) -> @Foundation.NSData?) -> @Objc2Runtime.ClassDecl
+pub fn TKTokenSessionDelegate::on_sign_data(@Objc2Runtime.ClassDecl, (Self, TKTokenSession, @Foundation.NSData, @Foundation.NSObject, TKTokenKeyAlgorithm, @Objc2Runtime.Ptr) -> @Foundation.NSData?) -> @Objc2Runtime.ClassDecl
+pub fn TKTokenSessionDelegate::on_supports_operation(@Objc2Runtime.ClassDecl, (Self, TKTokenSession, TKTokenOperation, @Foundation.NSObject, TKTokenKeyAlgorithm) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn TKTokenSessionDelegate::output(Self, &Logger) -> Unit
+pub fn TKTokenSessionDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn TKTokenSessionDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn TKTokenSessionDelegate::to_string(Self) -> String
+pub fn TKTokenSessionDelegate::token_session(Self, TKTokenSession, begin_auth_for_operation~ : TKTokenOperation, constraint~ : @Foundation.NSObject) -> TKTokenAuthOperation raise @Objc2Runtime.CocoaError
+pub fn TKTokenSessionDelegate::token_session_decrypt_data(Self, TKTokenSession, @Foundation.NSData, using_key~ : @Foundation.NSObject, algorithm~ : TKTokenKeyAlgorithm) -> @Foundation.NSData raise @Objc2Runtime.CocoaError
+pub fn TKTokenSessionDelegate::token_session_perform_key_exchange_with_public_key(Self, TKTokenSession, @Foundation.NSData, using_key~ : @Foundation.NSObject, algorithm~ : TKTokenKeyAlgorithm, parameters~ : TKTokenKeyExchangeParameters) -> @Foundation.NSData raise @Objc2Runtime.CocoaError
+pub fn TKTokenSessionDelegate::token_session_sign_data(Self, TKTokenSession, @Foundation.NSData, using_key~ : @Foundation.NSObject, algorithm~ : TKTokenKeyAlgorithm) -> @Foundation.NSData raise @Objc2Runtime.CocoaError
+pub fn TKTokenSessionDelegate::token_session_supports_operation(Self, TKTokenSession, TKTokenOperation, using_key~ : @Foundation.NSObject, algorithm~ : TKTokenKeyAlgorithm) -> Bool
+pub impl Eq for TKTokenSessionDelegate
+pub impl Hash for TKTokenSessionDelegate
+pub impl Show for TKTokenSessionDelegate
+pub impl IsTKTokenSessionDelegate for TKTokenSessionDelegate
+pub impl @Objc2Runtime.ObjCObject for TKTokenSessionDelegate
+
+pub struct TKTokenSmartCardPINAuthOperation(@Objc2Runtime.Object)
+pub fn TKTokenSmartCardPINAuthOperation::access_instance_variables_directly() -> Bool
+pub fn TKTokenSmartCardPINAuthOperation::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn TKTokenSmartCardPINAuthOperation::alloc() -> Self
+pub fn TKTokenSmartCardPINAuthOperation::apdu_template(Self) -> @Foundation.NSData?
+pub fn TKTokenSmartCardPINAuthOperation::as_nsobject(Self) -> @Foundation.NSObject
+pub fn TKTokenSmartCardPINAuthOperation::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn TKTokenSmartCardPINAuthOperation::as_object(Self) -> @Objc2Runtime.Object
+pub fn TKTokenSmartCardPINAuthOperation::as_tktokenauthoperation(Self) -> TKTokenAuthOperation
+pub fn TKTokenSmartCardPINAuthOperation::as_tktokensmartcardpinauthoperation(Self) -> Self
+pub fn[S : @Foundation.ToNSString] TKTokenSmartCardPINAuthOperation::automatically_notifies_observers_for_key(S) -> Bool
+pub fn TKTokenSmartCardPINAuthOperation::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn TKTokenSmartCardPINAuthOperation::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] TKTokenSmartCardPINAuthOperation::cast(S) -> Self?
+pub fn TKTokenSmartCardPINAuthOperation::class() -> @Objc2Runtime.Class
+pub fn TKTokenSmartCardPINAuthOperation::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn TKTokenSmartCardPINAuthOperation::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn TKTokenSmartCardPINAuthOperation::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn TKTokenSmartCardPINAuthOperation::debug_description() -> String?
+pub fn TKTokenSmartCardPINAuthOperation::description() -> String?
+pub fn TKTokenSmartCardPINAuthOperation::equal(Self, Self) -> Bool
+pub fn TKTokenSmartCardPINAuthOperation::from_object(@Objc2Runtime.Object) -> Self
+pub fn TKTokenSmartCardPINAuthOperation::hash() -> UInt64
+pub fn TKTokenSmartCardPINAuthOperation::hash_combine(Self, Hasher) -> Unit
+pub fn TKTokenSmartCardPINAuthOperation::init(Self) -> Self
+pub fn TKTokenSmartCardPINAuthOperation::initialize() -> Unit
+pub fn TKTokenSmartCardPINAuthOperation::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn TKTokenSmartCardPINAuthOperation::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn TKTokenSmartCardPINAuthOperation::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] TKTokenSmartCardPINAuthOperation::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn TKTokenSmartCardPINAuthOperation::load() -> Unit
+pub fn TKTokenSmartCardPINAuthOperation::new() -> Self
+pub fn TKTokenSmartCardPINAuthOperation::not_equal(Self, Self) -> Bool
+pub fn TKTokenSmartCardPINAuthOperation::output(Self, &Logger) -> Unit
+pub fn TKTokenSmartCardPINAuthOperation::pin(Self) -> String?
+pub fn TKTokenSmartCardPINAuthOperation::pin_byte_offset(Self) -> Int64
+pub fn TKTokenSmartCardPINAuthOperation::pin_format(Self) -> TKSmartCardPINFormat
+pub fn TKTokenSmartCardPINAuthOperation::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn TKTokenSmartCardPINAuthOperation::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn TKTokenSmartCardPINAuthOperation::set_apdu_template(Self, @Foundation.NSData?) -> Unit
+pub fn[S : @Foundation.ToNSString] TKTokenSmartCardPINAuthOperation::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn TKTokenSmartCardPINAuthOperation::set_pin(Self, @Foundation.NSString?) -> Unit
+pub fn TKTokenSmartCardPINAuthOperation::set_pin_byte_offset(Self, Int64) -> Unit
+pub fn TKTokenSmartCardPINAuthOperation::set_pin_format(Self, TKSmartCardPINFormat) -> Unit
+pub fn TKTokenSmartCardPINAuthOperation::set_smart_card(Self, TKSmartCard?) -> Unit
+pub fn TKTokenSmartCardPINAuthOperation::set_version(Int64) -> Unit
+pub fn TKTokenSmartCardPINAuthOperation::smart_card(Self) -> TKSmartCard?
+pub fn TKTokenSmartCardPINAuthOperation::static_class() -> @Objc2Runtime.Class?
+pub fn TKTokenSmartCardPINAuthOperation::superclass() -> @Objc2Runtime.Class
+pub fn TKTokenSmartCardPINAuthOperation::supports_secure_coding() -> Bool
+pub fn TKTokenSmartCardPINAuthOperation::tap(Self, (Self) -> Unit) -> Self
+pub fn TKTokenSmartCardPINAuthOperation::to_string(Self) -> String
+pub fn TKTokenSmartCardPINAuthOperation::use_stored_accessor() -> Bool
+pub fn TKTokenSmartCardPINAuthOperation::version() -> Int64
+pub impl Eq for TKTokenSmartCardPINAuthOperation
+pub impl Hash for TKTokenSmartCardPINAuthOperation
+pub impl Show for TKTokenSmartCardPINAuthOperation
+pub impl IsTKTokenAuthOperation for TKTokenSmartCardPINAuthOperation
+pub impl IsTKTokenSmartCardPINAuthOperation for TKTokenSmartCardPINAuthOperation
+pub impl @Foundation.IsNSObject for TKTokenSmartCardPINAuthOperation
+pub impl @Objc2Runtime.ObjCObject for TKTokenSmartCardPINAuthOperation
+
+pub struct TKTokenWatcher(@Objc2Runtime.Object)
+pub fn TKTokenWatcher::access_instance_variables_directly() -> Bool
+pub fn[S : @Foundation.ToNSString] TKTokenWatcher::add_removal_handler(Self, (@Foundation.NSString) -> Unit, for_token_id~ : S) -> Unit
+pub fn[S : @Foundation.ToNSString] TKTokenWatcher::add_removal_handler_raw(Self, @Objc2Runtime.Block, for_token_id~ : S) -> Unit
+pub fn TKTokenWatcher::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn TKTokenWatcher::alloc() -> Self
+pub fn TKTokenWatcher::as_nsobject(Self) -> @Foundation.NSObject
+pub fn TKTokenWatcher::as_object(Self) -> @Objc2Runtime.Object
+pub fn TKTokenWatcher::as_tktokenwatcher(Self) -> Self
+pub fn[S : @Foundation.ToNSString] TKTokenWatcher::automatically_notifies_observers_for_key(S) -> Bool
+pub fn TKTokenWatcher::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn TKTokenWatcher::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] TKTokenWatcher::cast(S) -> Self?
+pub fn TKTokenWatcher::class() -> @Objc2Runtime.Class
+pub fn TKTokenWatcher::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn TKTokenWatcher::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn TKTokenWatcher::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn TKTokenWatcher::debug_description() -> String?
+pub fn TKTokenWatcher::description() -> String?
+pub fn TKTokenWatcher::equal(Self, Self) -> Bool
+pub fn TKTokenWatcher::from_object(@Objc2Runtime.Object) -> Self
+pub fn TKTokenWatcher::hash() -> UInt64
+pub fn TKTokenWatcher::hash_combine(Self, Hasher) -> Unit
+pub fn TKTokenWatcher::init(Self) -> Self
+pub fn TKTokenWatcher::init_with_insertion_handler(Self, (@Foundation.NSString) -> Unit) -> Self
+pub fn TKTokenWatcher::init_with_insertion_handler_raw(Self, @Objc2Runtime.Block) -> Self
+pub fn TKTokenWatcher::initialize() -> Unit
+pub fn TKTokenWatcher::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn TKTokenWatcher::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn TKTokenWatcher::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] TKTokenWatcher::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn TKTokenWatcher::load() -> Unit
+pub fn TKTokenWatcher::new() -> Self
+pub fn TKTokenWatcher::new_with_insertion_handler((@Foundation.NSString) -> Unit) -> Self
+pub fn TKTokenWatcher::new_with_insertion_handler_raw(@Objc2Runtime.Block) -> Self
+pub fn TKTokenWatcher::not_equal(Self, Self) -> Bool
+pub fn TKTokenWatcher::output(Self, &Logger) -> Unit
+pub fn TKTokenWatcher::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn TKTokenWatcher::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn TKTokenWatcher::set_insertion_handler(Self, (@Foundation.NSString) -> Unit) -> Unit
+pub fn TKTokenWatcher::set_insertion_handler_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn[S : @Foundation.ToNSString] TKTokenWatcher::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn TKTokenWatcher::set_version(Int64) -> Unit
+pub fn TKTokenWatcher::static_class() -> @Objc2Runtime.Class?
+pub fn TKTokenWatcher::superclass() -> @Objc2Runtime.Class
+pub fn TKTokenWatcher::tap(Self, (Self) -> Unit) -> Self
+pub fn TKTokenWatcher::to_string(Self) -> String
+pub fn TKTokenWatcher::token_ids(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn[S : @Foundation.ToNSString] TKTokenWatcher::token_info_for_token_id(Self, S) -> TKTokenWatcherTokenInfo?
+pub fn TKTokenWatcher::use_stored_accessor() -> Bool
+pub fn TKTokenWatcher::version() -> Int64
+pub impl Eq for TKTokenWatcher
+pub impl Hash for TKTokenWatcher
+pub impl Show for TKTokenWatcher
+pub impl IsTKTokenWatcher for TKTokenWatcher
+pub impl @Foundation.IsNSObject for TKTokenWatcher
+pub impl @Objc2Runtime.ObjCObject for TKTokenWatcher
+
+pub struct TKTokenWatcherTokenInfo(@Objc2Runtime.Object)
+pub fn TKTokenWatcherTokenInfo::access_instance_variables_directly() -> Bool
+pub fn TKTokenWatcherTokenInfo::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn TKTokenWatcherTokenInfo::alloc() -> Self
+pub fn TKTokenWatcherTokenInfo::as_nsobject(Self) -> @Foundation.NSObject
+pub fn TKTokenWatcherTokenInfo::as_object(Self) -> @Objc2Runtime.Object
+pub fn TKTokenWatcherTokenInfo::as_tktokenwatchertokeninfo(Self) -> Self
+pub fn[S : @Foundation.ToNSString] TKTokenWatcherTokenInfo::automatically_notifies_observers_for_key(S) -> Bool
+pub fn TKTokenWatcherTokenInfo::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn TKTokenWatcherTokenInfo::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] TKTokenWatcherTokenInfo::cast(S) -> Self?
+pub fn TKTokenWatcherTokenInfo::class() -> @Objc2Runtime.Class
+pub fn TKTokenWatcherTokenInfo::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn TKTokenWatcherTokenInfo::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn TKTokenWatcherTokenInfo::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn TKTokenWatcherTokenInfo::debug_description() -> String?
+pub fn TKTokenWatcherTokenInfo::description() -> String?
+pub fn TKTokenWatcherTokenInfo::driver_name(Self) -> String?
+pub fn TKTokenWatcherTokenInfo::equal(Self, Self) -> Bool
+pub fn TKTokenWatcherTokenInfo::from_object(@Objc2Runtime.Object) -> Self
+pub fn TKTokenWatcherTokenInfo::hash() -> UInt64
+pub fn TKTokenWatcherTokenInfo::hash_combine(Self, Hasher) -> Unit
+pub fn TKTokenWatcherTokenInfo::initialize() -> Unit
+pub fn TKTokenWatcherTokenInfo::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn TKTokenWatcherTokenInfo::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn TKTokenWatcherTokenInfo::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] TKTokenWatcherTokenInfo::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn TKTokenWatcherTokenInfo::load() -> Unit
+pub fn TKTokenWatcherTokenInfo::not_equal(Self, Self) -> Bool
+pub fn TKTokenWatcherTokenInfo::output(Self, &Logger) -> Unit
+pub fn TKTokenWatcherTokenInfo::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn TKTokenWatcherTokenInfo::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] TKTokenWatcherTokenInfo::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn TKTokenWatcherTokenInfo::set_version(Int64) -> Unit
+pub fn TKTokenWatcherTokenInfo::slot_name(Self) -> String?
+pub fn TKTokenWatcherTokenInfo::static_class() -> @Objc2Runtime.Class?
+pub fn TKTokenWatcherTokenInfo::superclass() -> @Objc2Runtime.Class
+pub fn TKTokenWatcherTokenInfo::tap(Self, (Self) -> Unit) -> Self
+pub fn TKTokenWatcherTokenInfo::to_string(Self) -> String
+pub fn TKTokenWatcherTokenInfo::token_id(Self) -> String
+pub fn TKTokenWatcherTokenInfo::use_stored_accessor() -> Bool
+pub fn TKTokenWatcherTokenInfo::version() -> Int64
+pub impl Eq for TKTokenWatcherTokenInfo
+pub impl Hash for TKTokenWatcherTokenInfo
+pub impl Show for TKTokenWatcherTokenInfo
+pub impl IsTKTokenWatcherTokenInfo for TKTokenWatcherTokenInfo
+pub impl @Foundation.IsNSObject for TKTokenWatcherTokenInfo
+pub impl @Objc2Runtime.ObjCObject for TKTokenWatcherTokenInfo
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsTKBERTLVRecord {
+  fn as_tkbertlvrecord(Self) -> TKBERTLVRecord
+}
+
+pub(open) trait IsTKCompactTLVRecord {
+  fn as_tkcompacttlvrecord(Self) -> TKCompactTLVRecord
+}
+
+pub(open) trait IsTKSimpleTLVRecord {
+  fn as_tksimpletlvrecord(Self) -> TKSimpleTLVRecord
+}
+
+pub(open) trait IsTKSmartCard {
+  fn as_tksmartcard(Self) -> TKSmartCard
+}
+
+pub(open) trait IsTKSmartCardATR {
+  fn as_tksmartcardatr(Self) -> TKSmartCardATR
+}
+
+pub(open) trait IsTKSmartCardATRInterfaceGroup {
+  fn as_tksmartcardatrinterfacegroup(Self) -> TKSmartCardATRInterfaceGroup
+}
+
+pub(open) trait IsTKSmartCardPINFormat {
+  fn as_tksmartcardpinformat(Self) -> TKSmartCardPINFormat
+}
+
+pub(open) trait IsTKSmartCardSlot {
+  fn as_tksmartcardslot(Self) -> TKSmartCardSlot
+}
+
+pub(open) trait IsTKSmartCardSlotManager {
+  fn as_tksmartcardslotmanager(Self) -> TKSmartCardSlotManager
+}
+
+pub(open) trait IsTKSmartCardSlotNFCSession {
+  fn as_tksmartcardslotnfcsession(Self) -> TKSmartCardSlotNFCSession
+}
+
+pub(open) trait IsTKSmartCardToken {
+  fn as_tksmartcardtoken(Self) -> TKSmartCardToken
+}
+
+pub(open) trait IsTKSmartCardTokenDriver {
+  fn as_tksmartcardtokendriver(Self) -> TKSmartCardTokenDriver
+}
+
+pub(open) trait IsTKSmartCardTokenDriverDelegate {
+  fn as_tksmartcardtokendriverdelegate(Self) -> TKSmartCardTokenDriverDelegate
+}
+
+pub(open) trait IsTKSmartCardTokenRegistrationManager {
+  fn as_tksmartcardtokenregistrationmanager(Self) -> TKSmartCardTokenRegistrationManager
+}
+
+pub(open) trait IsTKSmartCardTokenSession {
+  fn as_tksmartcardtokensession(Self) -> TKSmartCardTokenSession
+}
+
+pub(open) trait IsTKSmartCardUserInteraction {
+  fn as_tksmartcarduserinteraction(Self) -> TKSmartCardUserInteraction
+}
+
+pub(open) trait IsTKSmartCardUserInteractionDelegate {
+  fn as_tksmartcarduserinteractiondelegate(Self) -> TKSmartCardUserInteractionDelegate
+}
+
+pub(open) trait IsTKSmartCardUserInteractionForPINOperation {
+  fn as_tksmartcarduserinteractionforpinoperation(Self) -> TKSmartCardUserInteractionForPINOperation
+}
+
+pub(open) trait IsTKSmartCardUserInteractionForSecurePINChange {
+  fn as_tksmartcarduserinteractionforsecurepinchange(Self) -> TKSmartCardUserInteractionForSecurePINChange
+}
+
+pub(open) trait IsTKSmartCardUserInteractionForSecurePINVerification {
+  fn as_tksmartcarduserinteractionforsecurepinverification(Self) -> TKSmartCardUserInteractionForSecurePINVerification
+}
+
+pub(open) trait IsTKTLVRecord {
+  fn as_tktlvrecord(Self) -> TKTLVRecord
+}
+
+pub(open) trait IsTKToken {
+  fn as_tktoken(Self) -> TKToken
+}
+
+pub(open) trait IsTKTokenAuthOperation {
+  fn as_tktokenauthoperation(Self) -> TKTokenAuthOperation
+}
+
+pub(open) trait IsTKTokenConfiguration {
+  fn as_tktokenconfiguration(Self) -> TKTokenConfiguration
+}
+
+pub(open) trait IsTKTokenDelegate {
+  fn as_tktokendelegate(Self) -> TKTokenDelegate
+}
+
+pub(open) trait IsTKTokenDriver {
+  fn as_tktokendriver(Self) -> TKTokenDriver
+}
+
+pub(open) trait IsTKTokenDriverConfiguration {
+  fn as_tktokendriverconfiguration(Self) -> TKTokenDriverConfiguration
+}
+
+pub(open) trait IsTKTokenDriverDelegate {
+  fn as_tktokendriverdelegate(Self) -> TKTokenDriverDelegate
+}
+
+pub(open) trait IsTKTokenKeyAlgorithm {
+  fn as_tktokenkeyalgorithm(Self) -> TKTokenKeyAlgorithm
+}
+
+pub(open) trait IsTKTokenKeyExchangeParameters {
+  fn as_tktokenkeyexchangeparameters(Self) -> TKTokenKeyExchangeParameters
+}
+
+pub(open) trait IsTKTokenKeychainCertificate {
+  fn as_tktokenkeychaincertificate(Self) -> TKTokenKeychainCertificate
+}
+
+pub(open) trait IsTKTokenKeychainContents {
+  fn as_tktokenkeychaincontents(Self) -> TKTokenKeychainContents
+}
+
+pub(open) trait IsTKTokenKeychainItem {
+  fn as_tktokenkeychainitem(Self) -> TKTokenKeychainItem
+}
+
+pub(open) trait IsTKTokenKeychainKey {
+  fn as_tktokenkeychainkey(Self) -> TKTokenKeychainKey
+}
+
+pub(open) trait IsTKTokenPasswordAuthOperation {
+  fn as_tktokenpasswordauthoperation(Self) -> TKTokenPasswordAuthOperation
+}
+
+pub(open) trait IsTKTokenSession {
+  fn as_tktokensession(Self) -> TKTokenSession
+}
+
+pub(open) trait IsTKTokenSessionDelegate {
+  fn as_tktokensessiondelegate(Self) -> TKTokenSessionDelegate
+}
+
+pub(open) trait IsTKTokenSmartCardPINAuthOperation {
+  fn as_tktokensmartcardpinauthoperation(Self) -> TKTokenSmartCardPINAuthOperation
+}
+
+pub(open) trait IsTKTokenWatcher {
+  fn as_tktokenwatcher(Self) -> TKTokenWatcher
+}
+
+pub(open) trait IsTKTokenWatcherTokenInfo {
+  fn as_tktokenwatchertokeninfo(Self) -> TKTokenWatcherTokenInfo
+}

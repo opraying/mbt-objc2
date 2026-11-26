@@ -1,0 +1,1311 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/CFNetwork"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/objc2/CoreFoundation",
+  "opraying/objc2/Objc2Runtime",
+}
+
+// Values
+pub fn adopt_cfhost(CFHost) -> CFHost?
+
+pub fn adopt_cfhost_retained(CFHost) -> @Objc2Runtime.CFRetained[CFHost]?
+
+pub fn adopt_cfhttpauthentication(CFHTTPAuthentication) -> CFHTTPAuthentication?
+
+pub fn adopt_cfhttpauthentication_retained(CFHTTPAuthentication) -> @Objc2Runtime.CFRetained[CFHTTPAuthentication]?
+
+pub fn adopt_cfhttpmessage(CFHTTPMessage) -> CFHTTPMessage?
+
+pub fn adopt_cfhttpmessage_retained(CFHTTPMessage) -> @Objc2Runtime.CFRetained[CFHTTPMessage]?
+
+pub fn adopt_cfnetdiagnostic(CFNetDiagnostic) -> CFNetDiagnostic?
+
+pub fn adopt_cfnetdiagnostic_retained(CFNetDiagnostic) -> @Objc2Runtime.CFRetained[CFNetDiagnostic]?
+
+pub fn adopt_cfnetservice(CFNetService) -> CFNetService?
+
+pub fn adopt_cfnetservice_retained(CFNetService) -> @Objc2Runtime.CFRetained[CFNetService]?
+
+pub fn adopt_cfnetservicebrowser(CFNetServiceBrowser) -> CFNetServiceBrowser?
+
+pub fn adopt_cfnetservicebrowser_retained(CFNetServiceBrowser) -> @Objc2Runtime.CFRetained[CFNetServiceBrowser]?
+
+pub fn adopt_cfnetservicemonitor(CFNetServiceMonitor) -> CFNetServiceMonitor?
+
+pub fn adopt_cfnetservicemonitor_retained(CFNetServiceMonitor) -> @Objc2Runtime.CFRetained[CFNetServiceMonitor]?
+
+pub fn cf_host_cancel_info_resolution(CFHost, CFHostInfoType) -> Unit raise @Objc2Runtime.CocoaError
+
+pub fn cf_host_cancel_info_resolution_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType] cf_host_create_copy(S, CFHost) -> @Objc2Runtime.CFRetained[CFHost]? raise @Objc2Runtime.CocoaError
+
+pub fn cf_host_create_copy_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFData] cf_host_create_with_address(S, S2) -> @Objc2Runtime.CFRetained[CFHost]? raise @Objc2Runtime.CocoaError
+
+pub fn cf_host_create_with_address_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString] cf_host_create_with_name(S, S2) -> @Objc2Runtime.CFRetained[CFHost]? raise @Objc2Runtime.CocoaError
+
+pub fn cf_host_create_with_name_available() -> Bool
+
+pub fn cf_host_get_addressing(CFHost) -> (@CoreFoundation.CFArray, Bool) raise @Objc2Runtime.CocoaError
+
+pub fn cf_host_get_addressing_available() -> Bool
+
+pub fn cf_host_get_names(CFHost) -> (@CoreFoundation.CFArray, Bool) raise @Objc2Runtime.CocoaError
+
+pub fn cf_host_get_names_available() -> Bool
+
+pub fn cf_host_get_reachability(CFHost) -> (@CoreFoundation.CFData, Bool) raise @Objc2Runtime.CocoaError
+
+pub fn cf_host_get_reachability_available() -> Bool
+
+pub fn cf_host_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError
+
+pub fn cf_host_get_type_id_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] cf_host_schedule_with_run_loop(CFHost, @CoreFoundation.CFRunLoop, S) -> Unit
+
+pub fn cf_host_set_client(CFHost, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Bool
+
+pub fn cf_host_start_info_resolution(CFHost, CFHostInfoType) -> (Bool, (Int64, Int32)) raise @Objc2Runtime.CocoaError
+
+pub fn cf_host_start_info_resolution_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] cf_host_unschedule_from_run_loop(CFHost, @CoreFoundation.CFRunLoop, S) -> Unit
+
+pub fn cf_net_diagnostic_copy_network_status_passively(CFNetDiagnostic) -> Int64
+
+pub fn[S : @Objc2Runtime.IsCFType] cf_net_diagnostic_create_with_streams(S, @CoreFoundation.CFReadStream?, @CoreFoundation.CFWriteStream?) -> @Objc2Runtime.CFRetained[CFNetDiagnostic]? raise @Objc2Runtime.CocoaError
+
+pub fn cf_net_diagnostic_create_with_streams_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType] cf_net_diagnostic_create_with_url(S, @CoreFoundation.CFURL) -> @Objc2Runtime.CFRetained[CFNetDiagnostic]? raise @Objc2Runtime.CocoaError
+
+pub fn cf_net_diagnostic_create_with_url_available() -> Bool
+
+pub fn cf_net_diagnostic_diagnose_problem_interactively(CFNetDiagnostic) -> Int64
+
+pub fn[S : @CoreFoundation.AsCFString] cf_net_diagnostic_set_name(CFNetDiagnostic, S) -> Unit
+
+pub fn[S : @Objc2Runtime.IsCFType] cf_net_service_browser_create(S, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[CFNetServiceBrowser]? raise @Objc2Runtime.CocoaError
+
+pub fn cf_net_service_browser_create_available() -> Bool
+
+pub fn cf_net_service_browser_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError
+
+pub fn cf_net_service_browser_get_type_id_available() -> Bool
+
+pub fn cf_net_service_browser_invalidate(CFNetServiceBrowser) -> Unit
+
+pub fn[S : @CoreFoundation.AsCFString] cf_net_service_browser_schedule_with_run_loop(CFNetServiceBrowser, @CoreFoundation.CFRunLoop, S) -> Unit
+
+pub fn cf_net_service_browser_search_for_domains(CFNetServiceBrowser, Bool) -> (Bool, (Int64, Int32)) raise @Objc2Runtime.CocoaError
+
+pub fn cf_net_service_browser_search_for_domains_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] cf_net_service_browser_search_for_services(CFNetServiceBrowser, S, S2) -> (Bool, (Int64, Int32)) raise @Objc2Runtime.CocoaError
+
+pub fn cf_net_service_browser_search_for_services_available() -> Bool
+
+pub fn cf_net_service_browser_stop_search(CFNetServiceBrowser) -> (Int64, Int32) raise @Objc2Runtime.CocoaError
+
+pub fn cf_net_service_browser_stop_search_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] cf_net_service_browser_unschedule_from_run_loop(CFNetServiceBrowser, @CoreFoundation.CFRunLoop, S) -> Unit
+
+pub fn cf_net_service_cancel(CFNetService) -> Unit
+
+pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString, S3 : @CoreFoundation.AsCFString, S4 : @CoreFoundation.AsCFString] cf_net_service_create(S, S2, S3, S4, Int32) -> @Objc2Runtime.CFRetained[CFNetService]? raise @Objc2Runtime.CocoaError
+
+pub fn cf_net_service_create_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType] cf_net_service_create_copy(S, CFNetService) -> @Objc2Runtime.CFRetained[CFNetService]? raise @Objc2Runtime.CocoaError
+
+pub fn cf_net_service_create_copy_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFData] cf_net_service_create_dictionary_with_txt_data(S, S2) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError
+
+pub fn cf_net_service_create_dictionary_with_txt_data_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFDictionary] cf_net_service_create_txt_data_with_dictionary(S, S2) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise @Objc2Runtime.CocoaError
+
+pub fn cf_net_service_create_txt_data_with_dictionary_available() -> Bool
+
+pub fn cf_net_service_get_addressing(CFNetService) -> @CoreFoundation.CFArray? raise @Objc2Runtime.CocoaError
+
+pub fn cf_net_service_get_addressing_available() -> Bool
+
+pub fn cf_net_service_get_domain(CFNetService) -> @CoreFoundation.CFString
+
+pub fn cf_net_service_get_name(CFNetService) -> @CoreFoundation.CFString
+
+pub fn cf_net_service_get_port_number(CFNetService) -> Int32
+
+pub fn cf_net_service_get_target_host(CFNetService) -> @CoreFoundation.CFString? raise @Objc2Runtime.CocoaError
+
+pub fn cf_net_service_get_target_host_available() -> Bool
+
+pub fn cf_net_service_get_txt_data(CFNetService) -> @CoreFoundation.CFData? raise @Objc2Runtime.CocoaError
+
+pub fn cf_net_service_get_txt_data_available() -> Bool
+
+pub fn cf_net_service_get_type(CFNetService) -> @CoreFoundation.CFString
+
+pub fn cf_net_service_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError
+
+pub fn cf_net_service_get_type_id_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType] cf_net_service_monitor_create(S, CFNetService, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[CFNetServiceMonitor]? raise @Objc2Runtime.CocoaError
+
+pub fn cf_net_service_monitor_create_available() -> Bool
+
+pub fn cf_net_service_monitor_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError
+
+pub fn cf_net_service_monitor_get_type_id_available() -> Bool
+
+pub fn cf_net_service_monitor_invalidate(CFNetServiceMonitor) -> Unit
+
+pub fn[S : @CoreFoundation.AsCFString] cf_net_service_monitor_schedule_with_run_loop(CFNetServiceMonitor, @CoreFoundation.CFRunLoop, S) -> Unit
+
+pub fn cf_net_service_monitor_start(CFNetServiceMonitor, CFNetServiceMonitorType) -> (Bool, (Int64, Int32)) raise @Objc2Runtime.CocoaError
+
+pub fn cf_net_service_monitor_start_available() -> Bool
+
+pub fn cf_net_service_monitor_stop(CFNetServiceMonitor) -> (Int64, Int32) raise @Objc2Runtime.CocoaError
+
+pub fn cf_net_service_monitor_stop_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] cf_net_service_monitor_unschedule_from_run_loop(CFNetServiceMonitor, @CoreFoundation.CFRunLoop, S) -> Unit
+
+pub fn cf_net_service_register(CFNetService) -> (Bool, (Int64, Int32)) raise @Objc2Runtime.CocoaError
+
+pub fn cf_net_service_register_available() -> Bool
+
+pub fn cf_net_service_register_with_options(CFNetService, UInt64) -> (Bool, (Int64, Int32)) raise @Objc2Runtime.CocoaError
+
+pub fn cf_net_service_register_with_options_available() -> Bool
+
+pub fn cf_net_service_resolve(CFNetService) -> (Bool, (Int64, Int32)) raise @Objc2Runtime.CocoaError
+
+pub fn cf_net_service_resolve_available() -> Bool
+
+pub fn cf_net_service_resolve_with_timeout(CFNetService, Double) -> (Bool, (Int64, Int32)) raise @Objc2Runtime.CocoaError
+
+pub fn cf_net_service_resolve_with_timeout_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] cf_net_service_schedule_with_run_loop(CFNetService, @CoreFoundation.CFRunLoop, S) -> Unit
+
+pub fn cf_net_service_set_client(CFNetService, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Bool
+
+pub fn[S : @CoreFoundation.AsCFData] cf_net_service_set_txt_data(CFNetService, S) -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] cf_net_service_unschedule_from_run_loop(CFNetService, @CoreFoundation.CFRunLoop, S) -> Unit
+
+pub fn[S : @CoreFoundation.AsCFString] cf_network_copy_proxies_for_auto_configuration_script(S, @CoreFoundation.CFURL) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError
+
+pub fn cf_network_copy_proxies_for_auto_configuration_script_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFDictionary] cf_network_copy_proxies_for_url(@CoreFoundation.CFURL, S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError
+
+pub fn cf_network_copy_proxies_for_url_available() -> Bool
+
+pub fn cf_network_copy_system_proxy_settings() -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError
+
+pub fn cf_network_copy_system_proxy_settings_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] cf_network_execute_proxy_auto_configuration_script(S, @CoreFoundation.CFURL, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> @CoreFoundation.CFRunLoopSource
+
+pub fn cf_network_execute_proxy_auto_configuration_url(@CoreFoundation.CFURL, @CoreFoundation.CFURL, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> @CoreFoundation.CFRunLoopSource
+
+pub fn[S : @Objc2Runtime.IsCFType] cf_read_stream_create_for_http_request(S, CFHTTPMessage) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFReadStream]? raise @Objc2Runtime.CocoaError
+
+pub fn cf_read_stream_create_for_http_request_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType] cf_read_stream_create_for_streamed_http_request(S, CFHTTPMessage, @CoreFoundation.CFReadStream) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFReadStream]? raise @Objc2Runtime.CocoaError
+
+pub fn cf_read_stream_create_for_streamed_http_request_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType] cf_read_stream_create_with_ftpurl(S, @CoreFoundation.CFURL) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFReadStream]? raise @Objc2Runtime.CocoaError
+
+pub fn cf_read_stream_create_with_ftpurl_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType] cf_stream_create_pair_with_socket_to_cf_host(S, CFHost, Int32) -> (@Objc2Runtime.CFRetained[@CoreFoundation.CFReadStream]?, @Objc2Runtime.CFRetained[@CoreFoundation.CFWriteStream]?) raise @Objc2Runtime.CocoaError
+
+pub fn cf_stream_create_pair_with_socket_to_cf_host_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType] cf_stream_create_pair_with_socket_to_net_service(S, CFNetService) -> (@Objc2Runtime.CFRetained[@CoreFoundation.CFReadStream]?, @Objc2Runtime.CFRetained[@CoreFoundation.CFWriteStream]?) raise @Objc2Runtime.CocoaError
+
+pub fn cf_stream_create_pair_with_socket_to_net_service_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType] cf_write_stream_create_with_ftpurl(S, @CoreFoundation.CFURL) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFWriteStream]? raise @Objc2Runtime.CocoaError
+
+pub fn cf_write_stream_create_with_ftpurl_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType] cfftp_create_parsed_resource_listing(S, Bytes, Int64) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError
+
+pub fn cfftp_create_parsed_resource_listing_available() -> Bool
+
+pub fn cfhttp_authentication_applies_to_request(CFHTTPAuthentication, CFHTTPMessage) -> Bool
+
+pub fn cfhttp_authentication_copy_domains(CFHTTPAuthentication) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError
+
+pub fn cfhttp_authentication_copy_domains_available() -> Bool
+
+pub fn cfhttp_authentication_copy_method(CFHTTPAuthentication) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError
+
+pub fn cfhttp_authentication_copy_method_available() -> Bool
+
+pub fn cfhttp_authentication_copy_realm(CFHTTPAuthentication) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError
+
+pub fn cfhttp_authentication_copy_realm_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType] cfhttp_authentication_create_from_response(S, CFHTTPMessage) -> @Objc2Runtime.CFRetained[CFHTTPAuthentication]? raise @Objc2Runtime.CocoaError
+
+pub fn cfhttp_authentication_create_from_response_available() -> Bool
+
+pub fn cfhttp_authentication_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError
+
+pub fn cfhttp_authentication_get_type_id_available() -> Bool
+
+pub fn cfhttp_authentication_is_valid(CFHTTPAuthentication) -> (Bool, (Int64, Int32)) raise @Objc2Runtime.CocoaError
+
+pub fn cfhttp_authentication_is_valid_available() -> Bool
+
+pub fn cfhttp_authentication_requires_account_domain(CFHTTPAuthentication) -> Bool
+
+pub fn cfhttp_authentication_requires_ordered_requests(CFHTTPAuthentication) -> Bool
+
+pub fn cfhttp_authentication_requires_user_name_and_password(CFHTTPAuthentication) -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] cfhttp_message_add_authentication(CFHTTPMessage, CFHTTPMessage?, S, S2, @CoreFoundation.CFString?, Bool) -> Bool raise @Objc2Runtime.CocoaError
+
+pub fn cfhttp_message_add_authentication_available() -> Bool
+
+pub fn cfhttp_message_append_bytes(CFHTTPMessage, Bytes, Int64) -> Bool
+
+pub fn[S : @CoreFoundation.AsCFDictionary] cfhttp_message_apply_credential_dictionary(CFHTTPMessage, CFHTTPAuthentication, S) -> (Bool, (Int64, Int32)) raise @Objc2Runtime.CocoaError
+
+pub fn cfhttp_message_apply_credential_dictionary_available() -> Bool
+
+pub fn cfhttp_message_apply_credentials(CFHTTPMessage, CFHTTPAuthentication, @CoreFoundation.CFString?, @CoreFoundation.CFString?) -> (Bool, (Int64, Int32)) raise @Objc2Runtime.CocoaError
+
+pub fn cfhttp_message_apply_credentials_available() -> Bool
+
+pub fn cfhttp_message_copy_all_header_fields(CFHTTPMessage) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError
+
+pub fn cfhttp_message_copy_all_header_fields_available() -> Bool
+
+pub fn cfhttp_message_copy_body(CFHTTPMessage) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise @Objc2Runtime.CocoaError
+
+pub fn cfhttp_message_copy_body_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] cfhttp_message_copy_header_field_value(CFHTTPMessage, S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError
+
+pub fn cfhttp_message_copy_header_field_value_available() -> Bool
+
+pub fn cfhttp_message_copy_request_method(CFHTTPMessage) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError
+
+pub fn cfhttp_message_copy_request_method_available() -> Bool
+
+pub fn cfhttp_message_copy_request_url(CFHTTPMessage) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFURL]? raise @Objc2Runtime.CocoaError
+
+pub fn cfhttp_message_copy_request_url_available() -> Bool
+
+pub fn cfhttp_message_copy_response_status_line(CFHTTPMessage) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError
+
+pub fn cfhttp_message_copy_response_status_line_available() -> Bool
+
+pub fn cfhttp_message_copy_serialized_message(CFHTTPMessage) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise @Objc2Runtime.CocoaError
+
+pub fn cfhttp_message_copy_serialized_message_available() -> Bool
+
+pub fn cfhttp_message_copy_version(CFHTTPMessage) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError
+
+pub fn cfhttp_message_copy_version_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType] cfhttp_message_create_copy(S, CFHTTPMessage) -> @Objc2Runtime.CFRetained[CFHTTPMessage]? raise @Objc2Runtime.CocoaError
+
+pub fn cfhttp_message_create_copy_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType] cfhttp_message_create_empty(S, Bool) -> @Objc2Runtime.CFRetained[CFHTTPMessage]? raise @Objc2Runtime.CocoaError
+
+pub fn cfhttp_message_create_empty_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString, S3 : @CoreFoundation.AsCFString] cfhttp_message_create_request(S, S2, @CoreFoundation.CFURL, S3) -> @Objc2Runtime.CFRetained[CFHTTPMessage]? raise @Objc2Runtime.CocoaError
+
+pub fn cfhttp_message_create_request_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString] cfhttp_message_create_response(S, Int64, @CoreFoundation.CFString?, S2) -> @Objc2Runtime.CFRetained[CFHTTPMessage]? raise @Objc2Runtime.CocoaError
+
+pub fn cfhttp_message_create_response_available() -> Bool
+
+pub fn cfhttp_message_get_response_status_code(CFHTTPMessage) -> Int64
+
+pub fn cfhttp_message_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError
+
+pub fn cfhttp_message_get_type_id_available() -> Bool
+
+pub fn cfhttp_message_is_header_complete(CFHTTPMessage) -> Bool
+
+pub fn cfhttp_message_is_request(CFHTTPMessage) -> Bool
+
+pub fn[S : @CoreFoundation.AsCFData] cfhttp_message_set_body(CFHTTPMessage, S) -> Unit
+
+pub fn[S : @CoreFoundation.AsCFString] cfhttp_message_set_header_field_value(CFHTTPMessage, S, @CoreFoundation.CFString?) -> Unit raise @Objc2Runtime.CocoaError
+
+pub fn cfhttp_message_set_header_field_value_available() -> Bool
+
+pub let kCFErrorHTTPAuthenticationTypeUnsupported : Int32
+
+pub let kCFErrorHTTPBadCredentials : Int32
+
+pub let kCFErrorHTTPBadProxyCredentials : Int32
+
+pub let kCFErrorHTTPBadURL : Int32
+
+pub let kCFErrorHTTPConnectionLost : Int32
+
+pub let kCFErrorHTTPParseFailure : Int32
+
+pub let kCFErrorHTTPProxyConnectionFailure : Int32
+
+pub let kCFErrorHTTPRedirectionLoopDetected : Int32
+
+pub let kCFErrorHTTPSProxyConnectionFailure : Int32
+
+pub let kCFErrorPACFileAuth : Int32
+
+pub let kCFErrorPACFileError : Int32
+
+pub let kCFFTPErrorUnexpectedStatusCode : Int32
+
+pub let kCFHTTPCookieCannotParseCookieFile : Int32
+
+pub let kCFHostAddresses : Int32
+
+pub let kCFHostErrorHostNotFound : Int32
+
+pub let kCFHostErrorUnknown : Int32
+
+pub let kCFHostNames : Int32
+
+pub let kCFHostReachability : Int32
+
+pub let kCFNetDiagnosticConnectionDown : Int32
+
+pub let kCFNetDiagnosticConnectionIndeterminate : Int32
+
+pub let kCFNetDiagnosticConnectionUp : Int32
+
+pub let kCFNetDiagnosticErr : Int32
+
+pub let kCFNetDiagnosticNoErr : Int32
+
+pub let kCFNetServiceErrorBadArgument : Int32
+
+pub let kCFNetServiceErrorCancel : Int32
+
+pub let kCFNetServiceErrorCollision : Int32
+
+pub let kCFNetServiceErrorDNSServiceFailure : Int32
+
+pub let kCFNetServiceErrorInProgress : Int32
+
+pub let kCFNetServiceErrorInvalid : Int32
+
+pub let kCFNetServiceErrorNotFound : Int32
+
+pub let kCFNetServiceErrorTimeout : Int32
+
+pub let kCFNetServiceErrorUnknown : Int32
+
+pub let kCFNetServiceMonitorTXT : Int32
+
+pub let kCFNetServicesErrorBadArgument : Int32
+
+pub let kCFNetServicesErrorCancel : Int32
+
+pub let kCFNetServicesErrorCollision : Int32
+
+pub let kCFNetServicesErrorInProgress : Int32
+
+pub let kCFNetServicesErrorInvalid : Int32
+
+pub let kCFNetServicesErrorMissingRequiredConfiguration : Int32
+
+pub let kCFNetServicesErrorNotFound : Int32
+
+pub let kCFNetServicesErrorTimeout : Int32
+
+pub let kCFNetServicesErrorUnknown : Int32
+
+pub let kCFSOCKS4ErrorIdConflict : Int32
+
+pub let kCFSOCKS4ErrorIdentdFailed : Int32
+
+pub let kCFSOCKS4ErrorRequestFailed : Int32
+
+pub let kCFSOCKS4ErrorUnknownStatusCode : Int32
+
+pub let kCFSOCKS5ErrorBadCredentials : Int32
+
+pub let kCFSOCKS5ErrorBadResponseAddr : Int32
+
+pub let kCFSOCKS5ErrorBadState : Int32
+
+pub let kCFSOCKS5ErrorNoAcceptableMethod : Int32
+
+pub let kCFSOCKS5ErrorUnsupportedNegotiationMethod : Int32
+
+pub let kCFSOCKSErrorUnknownClientVersion : Int32
+
+pub let kCFSOCKSErrorUnsupportedServerVersion : Int32
+
+pub let kCFStreamErrorHTTPAuthenticationBadPassword : Int32
+
+pub let kCFStreamErrorHTTPAuthenticationBadUserName : Int32
+
+pub let kCFStreamErrorHTTPAuthenticationTypeUnsupported : Int32
+
+pub let kCFStreamErrorHTTPBadURL : Int32
+
+pub let kCFStreamErrorHTTPParseFailure : Int32
+
+pub let kCFStreamErrorHTTPRedirectionLoop : Int32
+
+pub let kCFStreamErrorHTTPSProxyFailureUnexpectedResponseToCONNECTMethod : Int32
+
+pub let kCFStreamErrorSOCKS4IdConflict : UInt32
+
+pub let kCFStreamErrorSOCKS4IdentdFailed : UInt32
+
+pub let kCFStreamErrorSOCKS4RequestFailed : UInt32
+
+pub let kCFStreamErrorSOCKS4SubDomainResponse : UInt32
+
+pub let kCFStreamErrorSOCKS5BadResponseAddr : UInt32
+
+pub let kCFStreamErrorSOCKS5BadState : UInt32
+
+pub let kCFStreamErrorSOCKS5SubDomainMethod : UInt32
+
+pub let kCFStreamErrorSOCKS5SubDomainResponse : UInt32
+
+pub let kCFStreamErrorSOCKS5SubDomainUserPass : UInt32
+
+pub let kCFStreamErrorSOCKSSubDomainNone : UInt32
+
+pub let kCFStreamErrorSOCKSSubDomainVersionCode : UInt32
+
+pub let kCFStreamErrorSOCKSUnknownClientVersion : UInt32
+
+pub let kCFURLErrorAppTransportSecurityRequiresSecureConnection : Int32
+
+pub let kCFURLErrorBackgroundSessionInUseByAnotherProcess : Int32
+
+pub let kCFURLErrorBackgroundSessionWasDisconnected : Int32
+
+pub let kCFURLErrorBadServerResponse : Int32
+
+pub let kCFURLErrorBadURL : Int32
+
+pub let kCFURLErrorCallIsActive : Int32
+
+pub let kCFURLErrorCancelled : Int32
+
+pub let kCFURLErrorCannotCloseFile : Int32
+
+pub let kCFURLErrorCannotConnectToHost : Int32
+
+pub let kCFURLErrorCannotCreateFile : Int32
+
+pub let kCFURLErrorCannotDecodeContentData : Int32
+
+pub let kCFURLErrorCannotDecodeRawData : Int32
+
+pub let kCFURLErrorCannotFindHost : Int32
+
+pub let kCFURLErrorCannotLoadFromNetwork : Int32
+
+pub let kCFURLErrorCannotMoveFile : Int32
+
+pub let kCFURLErrorCannotOpenFile : Int32
+
+pub let kCFURLErrorCannotParseResponse : Int32
+
+pub let kCFURLErrorCannotRemoveFile : Int32
+
+pub let kCFURLErrorCannotWriteToFile : Int32
+
+pub let kCFURLErrorClientCertificateRejected : Int32
+
+pub let kCFURLErrorClientCertificateRequired : Int32
+
+pub let kCFURLErrorDNSLookupFailed : Int32
+
+pub let kCFURLErrorDataLengthExceedsMaximum : Int32
+
+pub let kCFURLErrorDataNotAllowed : Int32
+
+pub let kCFURLErrorDownloadDecodingFailedMidStream : Int32
+
+pub let kCFURLErrorDownloadDecodingFailedToComplete : Int32
+
+pub let kCFURLErrorFileDoesNotExist : Int32
+
+pub let kCFURLErrorFileIsDirectory : Int32
+
+pub let kCFURLErrorFileOutsideSafeArea : Int32
+
+pub let kCFURLErrorHTTPTooManyRedirects : Int32
+
+pub let kCFURLErrorInternationalRoamingOff : Int32
+
+pub let kCFURLErrorNetworkConnectionLost : Int32
+
+pub let kCFURLErrorNoPermissionsToReadFile : Int32
+
+pub let kCFURLErrorNotConnectedToInternet : Int32
+
+pub let kCFURLErrorRedirectToNonExistentLocation : Int32
+
+pub let kCFURLErrorRequestBodyStreamExhausted : Int32
+
+pub let kCFURLErrorResourceUnavailable : Int32
+
+pub let kCFURLErrorSecureConnectionFailed : Int32
+
+pub let kCFURLErrorServerCertificateHasBadDate : Int32
+
+pub let kCFURLErrorServerCertificateHasUnknownRoot : Int32
+
+pub let kCFURLErrorServerCertificateNotYetValid : Int32
+
+pub let kCFURLErrorServerCertificateUntrusted : Int32
+
+pub let kCFURLErrorTimedOut : Int32
+
+pub let kCFURLErrorUnknown : Int32
+
+pub let kCFURLErrorUnsupportedURL : Int32
+
+pub let kCFURLErrorUserAuthenticationRequired : Int32
+
+pub let kCFURLErrorUserCancelledAuthentication : Int32
+
+pub let kCFURLErrorZeroByteResource : Int32
+
+pub let kSOCKS5NoAcceptableMethod : UInt32
+
+pub fn k_cf_error_domain_cf_network() -> @CoreFoundation.CFString?
+
+pub fn k_cf_error_domain_win_sock() -> @CoreFoundation.CFString?
+
+pub fn k_cf_get_addr_info_failure_key() -> @CoreFoundation.CFString?
+
+pub fn k_cf_network_proxies_exceptions_list() -> @CoreFoundation.CFString?
+
+pub fn k_cf_network_proxies_exclude_simple_hostnames() -> @CoreFoundation.CFString?
+
+pub fn k_cf_network_proxies_ftp_enable() -> @CoreFoundation.CFString?
+
+pub fn k_cf_network_proxies_ftp_passive() -> @CoreFoundation.CFString?
+
+pub fn k_cf_network_proxies_ftp_port() -> @CoreFoundation.CFString?
+
+pub fn k_cf_network_proxies_ftp_proxy() -> @CoreFoundation.CFString?
+
+pub fn k_cf_network_proxies_gopher_enable() -> @CoreFoundation.CFString?
+
+pub fn k_cf_network_proxies_gopher_port() -> @CoreFoundation.CFString?
+
+pub fn k_cf_network_proxies_gopher_proxy() -> @CoreFoundation.CFString?
+
+pub fn k_cf_network_proxies_http_enable() -> @CoreFoundation.CFString?
+
+pub fn k_cf_network_proxies_http_port() -> @CoreFoundation.CFString?
+
+pub fn k_cf_network_proxies_http_proxy() -> @CoreFoundation.CFString?
+
+pub fn k_cf_network_proxies_https_enable() -> @CoreFoundation.CFString?
+
+pub fn k_cf_network_proxies_https_port() -> @CoreFoundation.CFString?
+
+pub fn k_cf_network_proxies_https_proxy() -> @CoreFoundation.CFString?
+
+pub fn k_cf_network_proxies_proxy_auto_config_enable() -> @CoreFoundation.CFString?
+
+pub fn k_cf_network_proxies_proxy_auto_config_java_script() -> @CoreFoundation.CFString?
+
+pub fn k_cf_network_proxies_proxy_auto_config_url_string() -> @CoreFoundation.CFString?
+
+pub fn k_cf_network_proxies_proxy_auto_discovery_enable() -> @CoreFoundation.CFString?
+
+pub fn k_cf_network_proxies_rtsp_enable() -> @CoreFoundation.CFString?
+
+pub fn k_cf_network_proxies_rtsp_port() -> @CoreFoundation.CFString?
+
+pub fn k_cf_network_proxies_rtsp_proxy() -> @CoreFoundation.CFString?
+
+pub fn k_cf_network_proxies_socks_enable() -> @CoreFoundation.CFString?
+
+pub fn k_cf_network_proxies_socks_port() -> @CoreFoundation.CFString?
+
+pub fn k_cf_network_proxies_socks_proxy() -> @CoreFoundation.CFString?
+
+pub fn k_cf_proxy_auto_configuration_http_response_key() -> @CoreFoundation.CFString?
+
+pub fn k_cf_proxy_auto_configuration_java_script_key() -> @CoreFoundation.CFString?
+
+pub fn k_cf_proxy_auto_configuration_url_key() -> @CoreFoundation.CFString?
+
+pub fn k_cf_proxy_host_name_key() -> @CoreFoundation.CFString?
+
+pub fn k_cf_proxy_password_key() -> @CoreFoundation.CFString?
+
+pub fn k_cf_proxy_port_number_key() -> @CoreFoundation.CFString?
+
+pub fn k_cf_proxy_type_auto_configuration_java_script() -> @CoreFoundation.CFString?
+
+pub fn k_cf_proxy_type_auto_configuration_url() -> @CoreFoundation.CFString?
+
+pub fn k_cf_proxy_type_ftp() -> @CoreFoundation.CFString?
+
+pub fn k_cf_proxy_type_http() -> @CoreFoundation.CFString?
+
+pub fn k_cf_proxy_type_https() -> @CoreFoundation.CFString?
+
+pub fn k_cf_proxy_type_key() -> @CoreFoundation.CFString?
+
+pub fn k_cf_proxy_type_none() -> @CoreFoundation.CFString?
+
+pub fn k_cf_proxy_type_socks() -> @CoreFoundation.CFString?
+
+pub fn k_cf_proxy_username_key() -> @CoreFoundation.CFString?
+
+pub fn k_cf_stream_error_domain_ftp() -> Int32
+
+pub fn k_cf_stream_error_domain_http() -> Int32
+
+pub fn k_cf_stream_error_domain_mach() -> Int32
+
+pub fn k_cf_stream_error_domain_net_db() -> Int32
+
+pub fn k_cf_stream_error_domain_net_services() -> Int32
+
+pub fn k_cf_stream_error_domain_system_configuration() -> Int32
+
+pub fn k_cf_stream_error_domain_win_sock() -> Int64
+
+pub fn k_cf_stream_network_service_type() -> @CoreFoundation.CFString?
+
+pub fn k_cf_stream_network_service_type_av_streaming() -> @CoreFoundation.CFString?
+
+pub fn k_cf_stream_network_service_type_background() -> @CoreFoundation.CFString?
+
+pub fn k_cf_stream_network_service_type_call_signaling() -> @CoreFoundation.CFString?
+
+pub fn k_cf_stream_network_service_type_responsive_av() -> @CoreFoundation.CFString?
+
+pub fn k_cf_stream_network_service_type_responsive_data() -> @CoreFoundation.CFString?
+
+pub fn k_cf_stream_network_service_type_video() -> @CoreFoundation.CFString?
+
+pub fn k_cf_stream_network_service_type_vo_ip() -> @CoreFoundation.CFString?
+
+pub fn k_cf_stream_network_service_type_voice() -> @CoreFoundation.CFString?
+
+pub fn k_cf_stream_property_allow_constrained_network_access() -> @CoreFoundation.CFString?
+
+pub fn k_cf_stream_property_allow_expensive_network_access() -> @CoreFoundation.CFString?
+
+pub fn k_cf_stream_property_connection_is_cellular() -> @CoreFoundation.CFString?
+
+pub fn k_cf_stream_property_connection_is_expensive() -> @CoreFoundation.CFString?
+
+pub fn k_cf_stream_property_ftp_attempt_persistent_connection() -> @CoreFoundation.CFString?
+
+pub fn k_cf_stream_property_ftp_fetch_resource_info() -> @CoreFoundation.CFString?
+
+pub fn k_cf_stream_property_ftp_file_transfer_offset() -> @CoreFoundation.CFString?
+
+pub fn k_cf_stream_property_ftp_password() -> @CoreFoundation.CFString?
+
+pub fn k_cf_stream_property_ftp_proxy() -> @CoreFoundation.CFString?
+
+pub fn k_cf_stream_property_ftp_proxy_host() -> @CoreFoundation.CFString?
+
+pub fn k_cf_stream_property_ftp_proxy_password() -> @CoreFoundation.CFString?
+
+pub fn k_cf_stream_property_ftp_proxy_port() -> @CoreFoundation.CFString?
+
+pub fn k_cf_stream_property_ftp_proxy_user() -> @CoreFoundation.CFString?
+
+pub fn k_cf_stream_property_ftp_resource_size() -> @CoreFoundation.CFString?
+
+pub fn k_cf_stream_property_ftp_use_passive_mode() -> @CoreFoundation.CFString?
+
+pub fn k_cf_stream_property_ftp_user_name() -> @CoreFoundation.CFString?
+
+pub fn k_cf_stream_property_http_attempt_persistent_connection() -> @CoreFoundation.CFString?
+
+pub fn k_cf_stream_property_http_final_request() -> @CoreFoundation.CFString?
+
+pub fn k_cf_stream_property_http_final_url() -> @CoreFoundation.CFString?
+
+pub fn k_cf_stream_property_http_proxy() -> @CoreFoundation.CFString?
+
+pub fn k_cf_stream_property_http_proxy_host() -> @CoreFoundation.CFString?
+
+pub fn k_cf_stream_property_http_proxy_port() -> @CoreFoundation.CFString?
+
+pub fn k_cf_stream_property_http_request_bytes_written_count() -> @CoreFoundation.CFString?
+
+pub fn k_cf_stream_property_http_response_header() -> @CoreFoundation.CFString?
+
+pub fn k_cf_stream_property_http_should_autoredirect() -> @CoreFoundation.CFString?
+
+pub fn k_cf_stream_property_https_proxy_host() -> @CoreFoundation.CFString?
+
+pub fn k_cf_stream_property_https_proxy_port() -> @CoreFoundation.CFString?
+
+pub fn k_cf_stream_property_no_cellular() -> @CoreFoundation.CFString?
+
+pub fn k_cf_stream_property_proxy_local_bypass() -> @CoreFoundation.CFString?
+
+pub fn k_cf_stream_property_socket_extended_background_idle_mode() -> @CoreFoundation.CFString?
+
+pub fn k_cf_stream_property_socket_remote_host() -> @CoreFoundation.CFString?
+
+pub fn k_cf_stream_property_socket_remote_net_service() -> @CoreFoundation.CFString?
+
+pub fn k_cf_stream_property_ssl_context() -> @CoreFoundation.CFString?
+
+pub fn k_cf_stream_property_ssl_peer_certificates() -> @CoreFoundation.CFString?
+
+pub fn k_cf_stream_property_ssl_peer_trust() -> @CoreFoundation.CFString?
+
+pub fn k_cf_stream_property_ssl_settings() -> @CoreFoundation.CFString?
+
+pub fn k_cf_stream_ssl_allows_any_root() -> @CoreFoundation.CFString?
+
+pub fn k_cf_stream_ssl_allows_expired_certificates() -> @CoreFoundation.CFString?
+
+pub fn k_cf_stream_ssl_allows_expired_roots() -> @CoreFoundation.CFString?
+
+pub fn k_cf_stream_ssl_certificates() -> @CoreFoundation.CFString?
+
+pub fn k_cf_stream_ssl_is_server() -> @CoreFoundation.CFString?
+
+pub fn k_cf_stream_ssl_level() -> @CoreFoundation.CFString?
+
+pub fn k_cf_stream_ssl_peer_name() -> @CoreFoundation.CFString?
+
+pub fn k_cf_stream_ssl_validates_certificate_chain() -> @CoreFoundation.CFString?
+
+pub fn k_cfdns_service_failure_key() -> @CoreFoundation.CFString?
+
+pub fn k_cfftp_resource_group() -> @CoreFoundation.CFString?
+
+pub fn k_cfftp_resource_link() -> @CoreFoundation.CFString?
+
+pub fn k_cfftp_resource_mod_date() -> @CoreFoundation.CFString?
+
+pub fn k_cfftp_resource_mode() -> @CoreFoundation.CFString?
+
+pub fn k_cfftp_resource_name() -> @CoreFoundation.CFString?
+
+pub fn k_cfftp_resource_owner() -> @CoreFoundation.CFString?
+
+pub fn k_cfftp_resource_size() -> @CoreFoundation.CFString?
+
+pub fn k_cfftp_resource_type() -> @CoreFoundation.CFString?
+
+pub fn k_cfftp_status_code_key() -> @CoreFoundation.CFString?
+
+pub fn k_cfhttp_authentication_account_domain() -> @CoreFoundation.CFString?
+
+pub fn k_cfhttp_authentication_password() -> @CoreFoundation.CFString?
+
+pub fn k_cfhttp_authentication_scheme_basic() -> @CoreFoundation.CFString?
+
+pub fn k_cfhttp_authentication_scheme_digest() -> @CoreFoundation.CFString?
+
+pub fn k_cfhttp_authentication_scheme_kerberos() -> @CoreFoundation.CFString?
+
+pub fn k_cfhttp_authentication_scheme_negotiate() -> @CoreFoundation.CFString?
+
+pub fn k_cfhttp_authentication_scheme_negotiate2() -> @CoreFoundation.CFString?
+
+pub fn k_cfhttp_authentication_scheme_ntlm() -> @CoreFoundation.CFString?
+
+pub fn k_cfhttp_authentication_scheme_x_mobile_me_auth_token() -> @CoreFoundation.CFString?
+
+pub fn k_cfhttp_authentication_username() -> @CoreFoundation.CFString?
+
+pub fn k_cfhttp_version1_0() -> @CoreFoundation.CFString?
+
+pub fn k_cfhttp_version1_1() -> @CoreFoundation.CFString?
+
+pub fn k_cfhttp_version2_0() -> @CoreFoundation.CFString?
+
+pub fn k_cfhttp_version3_0() -> @CoreFoundation.CFString?
+
+pub fn k_cfsocks_negotiation_method_key() -> @CoreFoundation.CFString?
+
+pub fn k_cfsocks_status_code_key() -> @CoreFoundation.CFString?
+
+pub fn k_cfsocks_version_key() -> @CoreFoundation.CFString?
+
+pub fn k_cfurl_error_failing_url_error_key() -> @CoreFoundation.CFString?
+
+pub fn k_cfurl_error_failing_url_string_error_key() -> @CoreFoundation.CFString?
+
+pub fn null_cfhost() -> CFHost
+
+pub fn null_cfhttpauthentication() -> CFHTTPAuthentication
+
+pub fn null_cfhttpmessage() -> CFHTTPMessage
+
+pub fn null_cfnetdiagnostic() -> CFNetDiagnostic
+
+pub fn null_cfnetservice() -> CFNetService
+
+pub fn null_cfnetservicebrowser() -> CFNetServiceBrowser
+
+pub fn null_cfnetservicemonitor() -> CFNetServiceMonitor
+
+pub fn retain_cfhost(CFHost) -> @Objc2Runtime.CFRetained[CFHost]?
+
+pub fn retain_cfhttpauthentication(CFHTTPAuthentication) -> @Objc2Runtime.CFRetained[CFHTTPAuthentication]?
+
+pub fn retain_cfhttpmessage(CFHTTPMessage) -> @Objc2Runtime.CFRetained[CFHTTPMessage]?
+
+pub fn retain_cfnetdiagnostic(CFNetDiagnostic) -> @Objc2Runtime.CFRetained[CFNetDiagnostic]?
+
+pub fn retain_cfnetservice(CFNetService) -> @Objc2Runtime.CFRetained[CFNetService]?
+
+pub fn retain_cfnetservicebrowser(CFNetServiceBrowser) -> @Objc2Runtime.CFRetained[CFNetServiceBrowser]?
+
+pub fn retain_cfnetservicemonitor(CFNetServiceMonitor) -> @Objc2Runtime.CFRetained[CFNetServiceMonitor]?
+
+// Errors
+
+// Types and methods
+#external
+pub type CFHTTPAuthentication
+pub fn CFHTTPAuthentication::applies_to_request(Self, CFHTTPMessage) -> Bool
+pub fn CFHTTPAuthentication::as_cftype(Self) -> @Objc2Runtime.CFType
+pub fn CFHTTPAuthentication::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn CFHTTPAuthentication::copy_domains(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError
+pub fn CFHTTPAuthentication::copy_method(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError
+pub fn CFHTTPAuthentication::copy_realm(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError
+pub fn CFHTTPAuthentication::equal(Self, Self) -> Bool
+pub fn CFHTTPAuthentication::from_cftype(@Objc2Runtime.CFType) -> Self
+pub fn CFHTTPAuthentication::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn CFHTTPAuthentication::is_valid(Self) -> (Bool, (Int64, Int32)) raise @Objc2Runtime.CocoaError
+pub fn CFHTTPAuthentication::not_equal(Self, Self) -> Bool
+pub fn CFHTTPAuthentication::requires_account_domain(Self) -> Bool
+pub fn CFHTTPAuthentication::requires_ordered_requests(Self) -> Bool
+pub fn CFHTTPAuthentication::requires_user_name_and_password(Self) -> Bool
+pub fn CFHTTPAuthentication::try_from_cftype(@Objc2Runtime.CFType) -> Self?
+pub impl Eq for CFHTTPAuthentication
+pub impl @Objc2Runtime.IsCFType for CFHTTPAuthentication
+
+#external
+pub type CFHTTPMessage
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] CFHTTPMessage::add_authentication(Self, Self?, S, S2, @CoreFoundation.CFString?, Bool) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CFHTTPMessage::append_bytes(Self, Bytes, Int64) -> Bool
+pub fn[S : @CoreFoundation.AsCFDictionary] CFHTTPMessage::apply_credential_dictionary(Self, CFHTTPAuthentication, S) -> (Bool, (Int64, Int32)) raise @Objc2Runtime.CocoaError
+pub fn CFHTTPMessage::apply_credentials(Self, CFHTTPAuthentication, @CoreFoundation.CFString?, @CoreFoundation.CFString?) -> (Bool, (Int64, Int32)) raise @Objc2Runtime.CocoaError
+pub fn CFHTTPMessage::as_cftype(Self) -> @Objc2Runtime.CFType
+pub fn CFHTTPMessage::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn CFHTTPMessage::copy_all_header_fields(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError
+pub fn CFHTTPMessage::copy_body(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise @Objc2Runtime.CocoaError
+pub fn[S : @CoreFoundation.AsCFString] CFHTTPMessage::copy_header_field_value(Self, S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError
+pub fn CFHTTPMessage::copy_request_method(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError
+pub fn CFHTTPMessage::copy_request_url(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFURL]? raise @Objc2Runtime.CocoaError
+pub fn CFHTTPMessage::copy_response_status_line(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError
+pub fn CFHTTPMessage::copy_serialized_message(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise @Objc2Runtime.CocoaError
+pub fn CFHTTPMessage::copy_version(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError
+pub fn CFHTTPMessage::equal(Self, Self) -> Bool
+pub fn CFHTTPMessage::from_cftype(@Objc2Runtime.CFType) -> Self
+pub fn CFHTTPMessage::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn CFHTTPMessage::is_header_complete(Self) -> Bool
+pub fn CFHTTPMessage::is_request(Self) -> Bool
+pub fn CFHTTPMessage::not_equal(Self, Self) -> Bool
+pub fn CFHTTPMessage::response_status_code(Self) -> Int64
+pub fn[S : @CoreFoundation.AsCFData] CFHTTPMessage::set_body(Self, S) -> Unit
+pub fn[S : @CoreFoundation.AsCFString] CFHTTPMessage::set_header_field_value(Self, S, @CoreFoundation.CFString?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CFHTTPMessage::try_from_cftype(@Objc2Runtime.CFType) -> Self?
+pub impl Eq for CFHTTPMessage
+pub impl @Objc2Runtime.IsCFType for CFHTTPMessage
+
+#external
+pub type CFHost
+pub fn CFHost::addressing(Self) -> (@CoreFoundation.CFArray, Bool) raise @Objc2Runtime.CocoaError
+pub fn CFHost::as_cftype(Self) -> @Objc2Runtime.CFType
+pub fn CFHost::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn CFHost::cancel_info_resolution(Self, CFHostInfoType) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CFHost::equal(Self, Self) -> Bool
+pub fn CFHost::from_cftype(@Objc2Runtime.CFType) -> Self
+pub fn CFHost::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn CFHost::names(Self) -> (@CoreFoundation.CFArray, Bool) raise @Objc2Runtime.CocoaError
+pub fn CFHost::not_equal(Self, Self) -> Bool
+pub fn CFHost::reachability(Self) -> (@CoreFoundation.CFData, Bool) raise @Objc2Runtime.CocoaError
+pub fn[S : @CoreFoundation.AsCFString] CFHost::schedule_with_run_loop(Self, @CoreFoundation.CFRunLoop, S) -> Unit
+pub fn CFHost::set_client(Self, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Bool
+pub fn CFHost::start_info_resolution(Self, CFHostInfoType) -> (Bool, (Int64, Int32)) raise @Objc2Runtime.CocoaError
+pub fn CFHost::try_from_cftype(@Objc2Runtime.CFType) -> Self?
+pub fn[S : @CoreFoundation.AsCFString] CFHost::unschedule_from_run_loop(Self, @CoreFoundation.CFRunLoop, S) -> Unit
+pub impl Eq for CFHost
+pub impl @Objc2Runtime.IsCFType for CFHost
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CFHostInfoType(Int32)
+pub fn CFHostInfoType::addresses() -> Self
+pub fn CFHostInfoType::compare(Self, Self) -> Int32
+pub fn CFHostInfoType::equal(Self, Self) -> Bool
+pub fn CFHostInfoType::from_raw(Int64) -> Self
+pub fn CFHostInfoType::hash(Self) -> Int32
+pub fn CFHostInfoType::hash_combine(Self, Hasher) -> Unit
+pub fn CFHostInfoType::names() -> Self
+pub fn CFHostInfoType::not_equal(Self, Self) -> Bool
+pub fn CFHostInfoType::op_ge(Self, Self) -> Bool
+pub fn CFHostInfoType::op_gt(Self, Self) -> Bool
+pub fn CFHostInfoType::op_le(Self, Self) -> Bool
+pub fn CFHostInfoType::op_lt(Self, Self) -> Bool
+pub fn CFHostInfoType::output(Self, &Logger) -> Unit
+pub fn CFHostInfoType::reachability() -> Self
+pub fn CFHostInfoType::to_raw(Self) -> Int64
+pub fn CFHostInfoType::to_repr(Self) -> @debug.Repr
+pub fn CFHostInfoType::to_string(Self) -> String
+pub impl Show for CFHostInfoType
+pub impl @Objc2Runtime.CEnum for CFHostInfoType
+
+#external
+pub type CFNetDiagnostic
+pub fn CFNetDiagnostic::as_cftype(Self) -> @Objc2Runtime.CFType
+pub fn CFNetDiagnostic::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn CFNetDiagnostic::copy_network_status_passively(Self) -> Int64
+pub fn CFNetDiagnostic::diagnose_problem_interactively(Self) -> Int64
+pub fn CFNetDiagnostic::equal(Self, Self) -> Bool
+pub fn CFNetDiagnostic::from_cftype(@Objc2Runtime.CFType) -> Self
+pub fn CFNetDiagnostic::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn CFNetDiagnostic::not_equal(Self, Self) -> Bool
+pub fn[S : @CoreFoundation.AsCFString] CFNetDiagnostic::set_name(Self, S) -> Unit
+pub fn CFNetDiagnostic::try_from_cftype(@Objc2Runtime.CFType) -> Self?
+pub impl Eq for CFNetDiagnostic
+pub impl @Objc2Runtime.IsCFType for CFNetDiagnostic
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CFNetDiagnosticStatusValues(Int32)
+pub fn CFNetDiagnosticStatusValues::compare(Self, Self) -> Int32
+pub fn CFNetDiagnosticStatusValues::connection_down() -> Self
+pub fn CFNetDiagnosticStatusValues::connection_indeterminate() -> Self
+pub fn CFNetDiagnosticStatusValues::connection_up() -> Self
+pub fn CFNetDiagnosticStatusValues::equal(Self, Self) -> Bool
+pub fn CFNetDiagnosticStatusValues::err() -> Self
+pub fn CFNetDiagnosticStatusValues::from_raw(Int64) -> Self
+pub fn CFNetDiagnosticStatusValues::hash(Self) -> Int32
+pub fn CFNetDiagnosticStatusValues::hash_combine(Self, Hasher) -> Unit
+pub fn CFNetDiagnosticStatusValues::no_err() -> Self
+pub fn CFNetDiagnosticStatusValues::not_equal(Self, Self) -> Bool
+pub fn CFNetDiagnosticStatusValues::op_ge(Self, Self) -> Bool
+pub fn CFNetDiagnosticStatusValues::op_gt(Self, Self) -> Bool
+pub fn CFNetDiagnosticStatusValues::op_le(Self, Self) -> Bool
+pub fn CFNetDiagnosticStatusValues::op_lt(Self, Self) -> Bool
+pub fn CFNetDiagnosticStatusValues::output(Self, &Logger) -> Unit
+pub fn CFNetDiagnosticStatusValues::to_raw(Self) -> Int64
+pub fn CFNetDiagnosticStatusValues::to_repr(Self) -> @debug.Repr
+pub fn CFNetDiagnosticStatusValues::to_string(Self) -> String
+pub impl Show for CFNetDiagnosticStatusValues
+pub impl @Objc2Runtime.CEnum for CFNetDiagnosticStatusValues
+
+#external
+pub type CFNetService
+pub fn CFNetService::addressing(Self) -> @CoreFoundation.CFArray? raise @Objc2Runtime.CocoaError
+pub fn CFNetService::as_cftype(Self) -> @Objc2Runtime.CFType
+pub fn CFNetService::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn CFNetService::cancel(Self) -> Unit
+pub fn CFNetService::domain(Self) -> @CoreFoundation.CFString
+pub fn CFNetService::equal(Self, Self) -> Bool
+pub fn CFNetService::from_cftype(@Objc2Runtime.CFType) -> Self
+pub fn CFNetService::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn CFNetService::get_type(Self) -> @CoreFoundation.CFString
+pub fn CFNetService::name(Self) -> @CoreFoundation.CFString
+pub fn CFNetService::not_equal(Self, Self) -> Bool
+pub fn CFNetService::port_number(Self) -> Int32
+pub fn CFNetService::register(Self) -> (Bool, (Int64, Int32)) raise @Objc2Runtime.CocoaError
+pub fn CFNetService::register_with_options(Self, UInt64) -> (Bool, (Int64, Int32)) raise @Objc2Runtime.CocoaError
+pub fn CFNetService::resolve(Self) -> (Bool, (Int64, Int32)) raise @Objc2Runtime.CocoaError
+pub fn CFNetService::resolve_with_timeout(Self, Double) -> (Bool, (Int64, Int32)) raise @Objc2Runtime.CocoaError
+pub fn[S : @CoreFoundation.AsCFString] CFNetService::schedule_with_run_loop(Self, @CoreFoundation.CFRunLoop, S) -> Unit
+pub fn CFNetService::set_client(Self, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Bool
+pub fn[S : @CoreFoundation.AsCFData] CFNetService::set_txt_data(Self, S) -> Bool
+pub fn CFNetService::target_host(Self) -> @CoreFoundation.CFString? raise @Objc2Runtime.CocoaError
+pub fn CFNetService::try_from_cftype(@Objc2Runtime.CFType) -> Self?
+pub fn CFNetService::txt_data(Self) -> @CoreFoundation.CFData? raise @Objc2Runtime.CocoaError
+pub fn[S : @CoreFoundation.AsCFString] CFNetService::unschedule_from_run_loop(Self, @CoreFoundation.CFRunLoop, S) -> Unit
+pub impl Eq for CFNetService
+pub impl @Objc2Runtime.IsCFType for CFNetService
+
+#external
+pub type CFNetServiceBrowser
+pub fn CFNetServiceBrowser::as_cftype(Self) -> @Objc2Runtime.CFType
+pub fn CFNetServiceBrowser::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn CFNetServiceBrowser::equal(Self, Self) -> Bool
+pub fn CFNetServiceBrowser::from_cftype(@Objc2Runtime.CFType) -> Self
+pub fn CFNetServiceBrowser::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn CFNetServiceBrowser::invalidate(Self) -> Unit
+pub fn CFNetServiceBrowser::not_equal(Self, Self) -> Bool
+pub fn[S : @CoreFoundation.AsCFString] CFNetServiceBrowser::schedule_with_run_loop(Self, @CoreFoundation.CFRunLoop, S) -> Unit
+pub fn CFNetServiceBrowser::search_for_domains(Self, Bool) -> (Bool, (Int64, Int32)) raise @Objc2Runtime.CocoaError
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] CFNetServiceBrowser::search_for_services(Self, S, S2) -> (Bool, (Int64, Int32)) raise @Objc2Runtime.CocoaError
+pub fn CFNetServiceBrowser::stop_search(Self) -> (Int64, Int32) raise @Objc2Runtime.CocoaError
+pub fn CFNetServiceBrowser::try_from_cftype(@Objc2Runtime.CFType) -> Self?
+pub fn[S : @CoreFoundation.AsCFString] CFNetServiceBrowser::unschedule_from_run_loop(Self, @CoreFoundation.CFRunLoop, S) -> Unit
+pub impl Eq for CFNetServiceBrowser
+pub impl @Objc2Runtime.IsCFType for CFNetServiceBrowser
+
+pub enum CFNetServiceBrowserFlags {
+}
+pub fn CFNetServiceBrowserFlags::flag_is_default() -> @Objc2Runtime.Bitflags[Self]
+pub fn CFNetServiceBrowserFlags::flag_is_domain() -> @Objc2Runtime.Bitflags[Self]
+pub fn CFNetServiceBrowserFlags::flag_is_registration_domain() -> @Objc2Runtime.Bitflags[Self]
+pub fn CFNetServiceBrowserFlags::flag_more_coming() -> @Objc2Runtime.Bitflags[Self]
+pub fn CFNetServiceBrowserFlags::flag_remove() -> @Objc2Runtime.Bitflags[Self]
+
+#external
+pub type CFNetServiceMonitor
+pub fn CFNetServiceMonitor::as_cftype(Self) -> @Objc2Runtime.CFType
+pub fn CFNetServiceMonitor::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn CFNetServiceMonitor::equal(Self, Self) -> Bool
+pub fn CFNetServiceMonitor::from_cftype(@Objc2Runtime.CFType) -> Self
+pub fn CFNetServiceMonitor::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn CFNetServiceMonitor::invalidate(Self) -> Unit
+pub fn CFNetServiceMonitor::not_equal(Self, Self) -> Bool
+pub fn[S : @CoreFoundation.AsCFString] CFNetServiceMonitor::schedule_with_run_loop(Self, @CoreFoundation.CFRunLoop, S) -> Unit
+pub fn CFNetServiceMonitor::start(Self, CFNetServiceMonitorType) -> (Bool, (Int64, Int32)) raise @Objc2Runtime.CocoaError
+pub fn CFNetServiceMonitor::stop(Self) -> (Int64, Int32) raise @Objc2Runtime.CocoaError
+pub fn CFNetServiceMonitor::try_from_cftype(@Objc2Runtime.CFType) -> Self?
+pub fn[S : @CoreFoundation.AsCFString] CFNetServiceMonitor::unschedule_from_run_loop(Self, @CoreFoundation.CFRunLoop, S) -> Unit
+pub impl Eq for CFNetServiceMonitor
+pub impl @Objc2Runtime.IsCFType for CFNetServiceMonitor
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CFNetServiceMonitorType(Int32)
+pub fn CFNetServiceMonitorType::compare(Self, Self) -> Int32
+pub fn CFNetServiceMonitorType::equal(Self, Self) -> Bool
+pub fn CFNetServiceMonitorType::from_raw(Int64) -> Self
+pub fn CFNetServiceMonitorType::hash(Self) -> Int32
+pub fn CFNetServiceMonitorType::hash_combine(Self, Hasher) -> Unit
+pub fn CFNetServiceMonitorType::not_equal(Self, Self) -> Bool
+pub fn CFNetServiceMonitorType::op_ge(Self, Self) -> Bool
+pub fn CFNetServiceMonitorType::op_gt(Self, Self) -> Bool
+pub fn CFNetServiceMonitorType::op_le(Self, Self) -> Bool
+pub fn CFNetServiceMonitorType::op_lt(Self, Self) -> Bool
+pub fn CFNetServiceMonitorType::output(Self, &Logger) -> Unit
+pub fn CFNetServiceMonitorType::to_raw(Self) -> Int64
+pub fn CFNetServiceMonitorType::to_repr(Self) -> @debug.Repr
+pub fn CFNetServiceMonitorType::to_string(Self) -> String
+pub fn CFNetServiceMonitorType::txt() -> Self
+pub impl Show for CFNetServiceMonitorType
+pub impl @Objc2Runtime.CEnum for CFNetServiceMonitorType
+
+pub enum CFNetServiceRegisterFlags {
+}
+pub fn CFNetServiceRegisterFlags::flag_no_auto_rename() -> @Objc2Runtime.Bitflags[Self]
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CFNetServicesError(Int32)
+pub fn CFNetServicesError::bad_argument() -> Self
+pub fn CFNetServicesError::cancel() -> Self
+pub fn CFNetServicesError::collision() -> Self
+pub fn CFNetServicesError::compare(Self, Self) -> Int32
+pub fn CFNetServicesError::equal(Self, Self) -> Bool
+pub fn CFNetServicesError::from_raw(Int64) -> Self
+pub fn CFNetServicesError::hash(Self) -> Int32
+pub fn CFNetServicesError::hash_combine(Self, Hasher) -> Unit
+pub fn CFNetServicesError::in_progress() -> Self
+pub fn CFNetServicesError::invalid() -> Self
+pub fn CFNetServicesError::missing_required_configuration() -> Self
+pub fn CFNetServicesError::not_equal(Self, Self) -> Bool
+pub fn CFNetServicesError::not_found() -> Self
+pub fn CFNetServicesError::op_ge(Self, Self) -> Bool
+pub fn CFNetServicesError::op_gt(Self, Self) -> Bool
+pub fn CFNetServicesError::op_le(Self, Self) -> Bool
+pub fn CFNetServicesError::op_lt(Self, Self) -> Bool
+pub fn CFNetServicesError::output(Self, &Logger) -> Unit
+pub fn CFNetServicesError::timeout() -> Self
+pub fn CFNetServicesError::to_raw(Self) -> Int64
+pub fn CFNetServicesError::to_repr(Self) -> @debug.Repr
+pub fn CFNetServicesError::to_string(Self) -> String
+pub fn CFNetServicesError::unknown() -> Self
+pub impl Show for CFNetServicesError
+pub impl @Objc2Runtime.CEnum for CFNetServicesError
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CFNetworkErrors(Int32)
+pub fn CFNetworkErrors::compare(Self, Self) -> Int32
+pub fn CFNetworkErrors::equal(Self, Self) -> Bool
+pub fn CFNetworkErrors::error_http_authentication_type_unsupported() -> Self
+pub fn CFNetworkErrors::error_http_bad_credentials() -> Self
+pub fn CFNetworkErrors::error_http_bad_proxy_credentials() -> Self
+pub fn CFNetworkErrors::error_http_bad_url() -> Self
+pub fn CFNetworkErrors::error_http_connection_lost() -> Self
+pub fn CFNetworkErrors::error_http_parse_failure() -> Self
+pub fn CFNetworkErrors::error_http_proxy_connection_failure() -> Self
+pub fn CFNetworkErrors::error_http_redirection_loop_detected() -> Self
+pub fn CFNetworkErrors::error_https_proxy_connection_failure() -> Self
+pub fn CFNetworkErrors::error_pac_file_auth() -> Self
+pub fn CFNetworkErrors::error_pac_file_error() -> Self
+pub fn CFNetworkErrors::from_raw(Int64) -> Self
+pub fn CFNetworkErrors::hash(Self) -> Int32
+pub fn CFNetworkErrors::hash_combine(Self, Hasher) -> Unit
+pub fn CFNetworkErrors::host_error_host_not_found() -> Self
+pub fn CFNetworkErrors::host_error_unknown() -> Self
+pub fn CFNetworkErrors::k_cfftp_error_unexpected_status_code() -> Self
+pub fn CFNetworkErrors::k_cfhttp_cookie_cannot_parse_cookie_file() -> Self
+pub fn CFNetworkErrors::k_cfsocks4_error_id_conflict() -> Self
+pub fn CFNetworkErrors::k_cfsocks4_error_identd_failed() -> Self
+pub fn CFNetworkErrors::k_cfsocks4_error_request_failed() -> Self
+pub fn CFNetworkErrors::k_cfsocks4_error_unknown_status_code() -> Self
+pub fn CFNetworkErrors::k_cfsocks5_error_bad_credentials() -> Self
+pub fn CFNetworkErrors::k_cfsocks5_error_bad_response_addr() -> Self
+pub fn CFNetworkErrors::k_cfsocks5_error_bad_state() -> Self
+pub fn CFNetworkErrors::k_cfsocks5_error_no_acceptable_method() -> Self
+pub fn CFNetworkErrors::k_cfsocks5_error_unsupported_negotiation_method() -> Self
+pub fn CFNetworkErrors::k_cfsocks_error_unknown_client_version() -> Self
+pub fn CFNetworkErrors::k_cfsocks_error_unsupported_server_version() -> Self
+pub fn CFNetworkErrors::k_cfurl_error_app_transport_security_requires_secure_connection() -> Self
+pub fn CFNetworkErrors::k_cfurl_error_background_session_in_use_by_another_process() -> Self
+pub fn CFNetworkErrors::k_cfurl_error_background_session_was_disconnected() -> Self
+pub fn CFNetworkErrors::k_cfurl_error_bad_server_response() -> Self
+pub fn CFNetworkErrors::k_cfurl_error_bad_url() -> Self
+pub fn CFNetworkErrors::k_cfurl_error_call_is_active() -> Self
+pub fn CFNetworkErrors::k_cfurl_error_cancelled() -> Self
+pub fn CFNetworkErrors::k_cfurl_error_cannot_close_file() -> Self
+pub fn CFNetworkErrors::k_cfurl_error_cannot_connect_to_host() -> Self
+pub fn CFNetworkErrors::k_cfurl_error_cannot_create_file() -> Self
+pub fn CFNetworkErrors::k_cfurl_error_cannot_decode_content_data() -> Self
+pub fn CFNetworkErrors::k_cfurl_error_cannot_decode_raw_data() -> Self
+pub fn CFNetworkErrors::k_cfurl_error_cannot_find_host() -> Self
+pub fn CFNetworkErrors::k_cfurl_error_cannot_load_from_network() -> Self
+pub fn CFNetworkErrors::k_cfurl_error_cannot_move_file() -> Self
+pub fn CFNetworkErrors::k_cfurl_error_cannot_open_file() -> Self
+pub fn CFNetworkErrors::k_cfurl_error_cannot_parse_response() -> Self
+pub fn CFNetworkErrors::k_cfurl_error_cannot_remove_file() -> Self
+pub fn CFNetworkErrors::k_cfurl_error_cannot_write_to_file() -> Self
+pub fn CFNetworkErrors::k_cfurl_error_client_certificate_rejected() -> Self
+pub fn CFNetworkErrors::k_cfurl_error_client_certificate_required() -> Self
+pub fn CFNetworkErrors::k_cfurl_error_data_length_exceeds_maximum() -> Self
+pub fn CFNetworkErrors::k_cfurl_error_data_not_allowed() -> Self
+pub fn CFNetworkErrors::k_cfurl_error_dns_lookup_failed() -> Self
+pub fn CFNetworkErrors::k_cfurl_error_download_decoding_failed_mid_stream() -> Self
+pub fn CFNetworkErrors::k_cfurl_error_download_decoding_failed_to_complete() -> Self
+pub fn CFNetworkErrors::k_cfurl_error_file_does_not_exist() -> Self
+pub fn CFNetworkErrors::k_cfurl_error_file_is_directory() -> Self
+pub fn CFNetworkErrors::k_cfurl_error_file_outside_safe_area() -> Self
+pub fn CFNetworkErrors::k_cfurl_error_http_too_many_redirects() -> Self
+pub fn CFNetworkErrors::k_cfurl_error_international_roaming_off() -> Self
+pub fn CFNetworkErrors::k_cfurl_error_network_connection_lost() -> Self
+pub fn CFNetworkErrors::k_cfurl_error_no_permissions_to_read_file() -> Self
+pub fn CFNetworkErrors::k_cfurl_error_not_connected_to_internet() -> Self
+pub fn CFNetworkErrors::k_cfurl_error_redirect_to_non_existent_location() -> Self
+pub fn CFNetworkErrors::k_cfurl_error_request_body_stream_exhausted() -> Self
+pub fn CFNetworkErrors::k_cfurl_error_resource_unavailable() -> Self
+pub fn CFNetworkErrors::k_cfurl_error_secure_connection_failed() -> Self
+pub fn CFNetworkErrors::k_cfurl_error_server_certificate_has_bad_date() -> Self
+pub fn CFNetworkErrors::k_cfurl_error_server_certificate_has_unknown_root() -> Self
+pub fn CFNetworkErrors::k_cfurl_error_server_certificate_not_yet_valid() -> Self
+pub fn CFNetworkErrors::k_cfurl_error_server_certificate_untrusted() -> Self
+pub fn CFNetworkErrors::k_cfurl_error_timed_out() -> Self
+pub fn CFNetworkErrors::k_cfurl_error_unknown() -> Self
+pub fn CFNetworkErrors::k_cfurl_error_unsupported_url() -> Self
+pub fn CFNetworkErrors::k_cfurl_error_user_authentication_required() -> Self
+pub fn CFNetworkErrors::k_cfurl_error_user_cancelled_authentication() -> Self
+pub fn CFNetworkErrors::k_cfurl_error_zero_byte_resource() -> Self
+pub fn CFNetworkErrors::net_service_error_bad_argument() -> Self
+pub fn CFNetworkErrors::net_service_error_cancel() -> Self
+pub fn CFNetworkErrors::net_service_error_collision() -> Self
+pub fn CFNetworkErrors::net_service_error_dns_service_failure() -> Self
+pub fn CFNetworkErrors::net_service_error_in_progress() -> Self
+pub fn CFNetworkErrors::net_service_error_invalid() -> Self
+pub fn CFNetworkErrors::net_service_error_not_found() -> Self
+pub fn CFNetworkErrors::net_service_error_timeout() -> Self
+pub fn CFNetworkErrors::net_service_error_unknown() -> Self
+pub fn CFNetworkErrors::not_equal(Self, Self) -> Bool
+pub fn CFNetworkErrors::op_ge(Self, Self) -> Bool
+pub fn CFNetworkErrors::op_gt(Self, Self) -> Bool
+pub fn CFNetworkErrors::op_le(Self, Self) -> Bool
+pub fn CFNetworkErrors::op_lt(Self, Self) -> Bool
+pub fn CFNetworkErrors::output(Self, &Logger) -> Unit
+pub fn CFNetworkErrors::stream_error_https_proxy_failure_unexpected_response_to_connect_method() -> Self
+pub fn CFNetworkErrors::to_raw(Self) -> Int64
+pub fn CFNetworkErrors::to_repr(Self) -> @debug.Repr
+pub fn CFNetworkErrors::to_string(Self) -> String
+pub impl Show for CFNetworkErrors
+pub impl @Objc2Runtime.CEnum for CFNetworkErrors
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CFStreamErrorHTTP(Int32)
+pub fn CFStreamErrorHTTP::bad_url() -> Self
+pub fn CFStreamErrorHTTP::compare(Self, Self) -> Int32
+pub fn CFStreamErrorHTTP::equal(Self, Self) -> Bool
+pub fn CFStreamErrorHTTP::from_raw(Int64) -> Self
+pub fn CFStreamErrorHTTP::hash(Self) -> Int32
+pub fn CFStreamErrorHTTP::hash_combine(Self, Hasher) -> Unit
+pub fn CFStreamErrorHTTP::not_equal(Self, Self) -> Bool
+pub fn CFStreamErrorHTTP::op_ge(Self, Self) -> Bool
+pub fn CFStreamErrorHTTP::op_gt(Self, Self) -> Bool
+pub fn CFStreamErrorHTTP::op_le(Self, Self) -> Bool
+pub fn CFStreamErrorHTTP::op_lt(Self, Self) -> Bool
+pub fn CFStreamErrorHTTP::output(Self, &Logger) -> Unit
+pub fn CFStreamErrorHTTP::parse_failure() -> Self
+pub fn CFStreamErrorHTTP::redirection_loop() -> Self
+pub fn CFStreamErrorHTTP::to_raw(Self) -> Int64
+pub fn CFStreamErrorHTTP::to_repr(Self) -> @debug.Repr
+pub fn CFStreamErrorHTTP::to_string(Self) -> String
+pub impl Show for CFStreamErrorHTTP
+pub impl @Objc2Runtime.CEnum for CFStreamErrorHTTP
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CFStreamErrorHTTPAuthentication(Int32)
+pub fn CFStreamErrorHTTPAuthentication::bad_password() -> Self
+pub fn CFStreamErrorHTTPAuthentication::bad_user_name() -> Self
+pub fn CFStreamErrorHTTPAuthentication::compare(Self, Self) -> Int32
+pub fn CFStreamErrorHTTPAuthentication::equal(Self, Self) -> Bool
+pub fn CFStreamErrorHTTPAuthentication::from_raw(Int64) -> Self
+pub fn CFStreamErrorHTTPAuthentication::hash(Self) -> Int32
+pub fn CFStreamErrorHTTPAuthentication::hash_combine(Self, Hasher) -> Unit
+pub fn CFStreamErrorHTTPAuthentication::not_equal(Self, Self) -> Bool
+pub fn CFStreamErrorHTTPAuthentication::op_ge(Self, Self) -> Bool
+pub fn CFStreamErrorHTTPAuthentication::op_gt(Self, Self) -> Bool
+pub fn CFStreamErrorHTTPAuthentication::op_le(Self, Self) -> Bool
+pub fn CFStreamErrorHTTPAuthentication::op_lt(Self, Self) -> Bool
+pub fn CFStreamErrorHTTPAuthentication::output(Self, &Logger) -> Unit
+pub fn CFStreamErrorHTTPAuthentication::to_raw(Self) -> Int64
+pub fn CFStreamErrorHTTPAuthentication::to_repr(Self) -> @debug.Repr
+pub fn CFStreamErrorHTTPAuthentication::to_string(Self) -> String
+pub fn CFStreamErrorHTTPAuthentication::type_unsupported() -> Self
+pub impl Show for CFStreamErrorHTTPAuthentication
+pub impl @Objc2Runtime.CEnum for CFStreamErrorHTTPAuthentication
+
+// Type aliases
+pub using @Objc2Runtime {type CFType}
+
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits

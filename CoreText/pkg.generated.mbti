@@ -1,0 +1,3691 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/CoreText"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/ref",
+  "opraying/objc2/CoreFoundation",
+  "opraying/objc2/CoreGraphics",
+  "opraying/objc2/Objc2Runtime",
+}
+
+// Values
+pub const ATSFONTREF_DEFINED : Int64 = 1
+
+pub fn adopt_ctfont(CTFont) -> CTFont?
+
+pub fn adopt_ctfont_retained(CTFont) -> @Objc2Runtime.CFRetained[CTFont]?
+
+pub fn adopt_ctfontcollection(CTFontCollection) -> CTFontCollection?
+
+pub fn adopt_ctfontcollection_retained(CTFontCollection) -> @Objc2Runtime.CFRetained[CTFontCollection]?
+
+pub fn adopt_ctfontdescriptor(CTFontDescriptor) -> CTFontDescriptor?
+
+pub fn adopt_ctfontdescriptor_retained(CTFontDescriptor) -> @Objc2Runtime.CFRetained[CTFontDescriptor]?
+
+pub fn adopt_ctframe(CTFrame) -> CTFrame?
+
+pub fn adopt_ctframe_retained(CTFrame) -> @Objc2Runtime.CFRetained[CTFrame]?
+
+pub fn adopt_ctframesetter(CTFramesetter) -> CTFramesetter?
+
+pub fn adopt_ctframesetter_retained(CTFramesetter) -> @Objc2Runtime.CFRetained[CTFramesetter]?
+
+pub fn adopt_ctglyphinfo(CTGlyphInfo) -> CTGlyphInfo?
+
+pub fn adopt_ctglyphinfo_retained(CTGlyphInfo) -> @Objc2Runtime.CFRetained[CTGlyphInfo]?
+
+pub fn adopt_ctline(CTLine) -> CTLine?
+
+pub fn adopt_ctline_retained(CTLine) -> @Objc2Runtime.CFRetained[CTLine]?
+
+pub fn adopt_ctmutablefontcollection(CTMutableFontCollection) -> CTMutableFontCollection?
+
+pub fn adopt_ctmutablefontcollection_retained(CTMutableFontCollection) -> @Objc2Runtime.CFRetained[CTMutableFontCollection]?
+
+pub fn adopt_ctparagraphstyle(CTParagraphStyle) -> CTParagraphStyle?
+
+pub fn adopt_ctparagraphstyle_retained(CTParagraphStyle) -> @Objc2Runtime.CFRetained[CTParagraphStyle]?
+
+pub fn adopt_ctrubyannotation(CTRubyAnnotation) -> CTRubyAnnotation?
+
+pub fn adopt_ctrubyannotation_retained(CTRubyAnnotation) -> @Objc2Runtime.CFRetained[CTRubyAnnotation]?
+
+pub fn adopt_ctrun(CTRun) -> CTRun?
+
+pub fn adopt_ctrun_retained(CTRun) -> @Objc2Runtime.CFRetained[CTRun]?
+
+pub fn adopt_ctrundelegate(CTRunDelegate) -> CTRunDelegate?
+
+pub fn adopt_ctrundelegate_retained(CTRunDelegate) -> @Objc2Runtime.CFRetained[CTRunDelegate]?
+
+pub fn adopt_cttexttab(CTTextTab) -> CTTextTab?
+
+pub fn adopt_cttexttab_retained(CTTextTab) -> @Objc2Runtime.CFRetained[CTTextTab]?
+
+pub fn adopt_cttypesetter(CTTypesetter) -> CTTypesetter?
+
+pub fn adopt_cttypesetter_retained(CTTypesetter) -> @Objc2Runtime.CFRetained[CTTypesetter]?
+
+pub let cmapFontTableTag : UInt32
+
+pub fn ct_attributed_string_create(String, CTFont) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFAttributedString]?
+
+pub fn ct_font_collection_copy_exclusion_descriptors(CTFontCollection) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError
+
+pub fn ct_font_collection_copy_exclusion_descriptors_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] ct_font_collection_copy_font_attribute(CTFontCollection, S, @Objc2Runtime.Bitflags[CTFontCollectionCopyOptions]) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]?
+
+pub fn[S : @CoreFoundation.AsCFSet] ct_font_collection_copy_font_attributes(CTFontCollection, S, @Objc2Runtime.Bitflags[CTFontCollectionCopyOptions]) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]?
+
+pub fn ct_font_collection_copy_query_descriptors(CTFontCollection) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError
+
+pub fn ct_font_collection_copy_query_descriptors_available() -> Bool
+
+pub fn ct_font_collection_create_copy_with_font_descriptors(CTFontCollection, @CoreFoundation.CFArray?, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CTFontCollection]?
+
+pub fn ct_font_collection_create_from_available_fonts(@CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CTFontCollection]?
+
+pub fn ct_font_collection_create_matching_font_descriptors(CTFontCollection) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]?
+
+pub fn[S : @CoreFoundation.AsCFString] ct_font_collection_create_matching_font_descriptors_for_family(CTFontCollection, S, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError
+
+pub fn ct_font_collection_create_matching_font_descriptors_for_family_available() -> Bool
+
+pub fn ct_font_collection_create_matching_font_descriptors_sorted_with_callback(CTFontCollection, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]?
+
+pub fn ct_font_collection_create_matching_font_descriptors_with_options(CTFontCollection, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]?
+
+pub fn ct_font_collection_create_mutable_copy(CTFontCollection) -> @Objc2Runtime.CFRetained[CTMutableFontCollection]? raise @Objc2Runtime.CocoaError
+
+pub fn ct_font_collection_create_mutable_copy_available() -> Bool
+
+pub fn ct_font_collection_create_with_font_descriptors(@CoreFoundation.CFArray?, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CTFontCollection]?
+
+pub fn ct_font_collection_get_type_id() -> UInt64
+
+pub fn ct_font_collection_set_exclusion_descriptors(CTMutableFontCollection, @CoreFoundation.CFArray?) -> Unit raise @Objc2Runtime.CocoaError
+
+pub fn ct_font_collection_set_exclusion_descriptors_available() -> Bool
+
+pub fn ct_font_collection_set_query_descriptors(CTMutableFontCollection, @CoreFoundation.CFArray?) -> Unit raise @Objc2Runtime.CocoaError
+
+pub fn ct_font_collection_set_query_descriptors_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] ct_font_copy_attribute(CTFont, S) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?
+
+pub fn ct_font_copy_available_tables(CTFont, @Objc2Runtime.Bitflags[CTFontTableOptions]) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]?
+
+pub fn ct_font_copy_character_set(CTFont) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFCharacterSet]?
+
+pub fn ct_font_copy_default_cascade_list_for_languages(CTFont, @CoreFoundation.CFArray?) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]?
+
+pub fn ct_font_copy_display_name(CTFont) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]?
+
+pub fn ct_font_copy_family_name(CTFont) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]?
+
+pub fn ct_font_copy_feature_settings(CTFont) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]?
+
+pub fn ct_font_copy_features(CTFont) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]?
+
+pub fn ct_font_copy_font_descriptor(CTFont) -> @Objc2Runtime.CFRetained[CTFontDescriptor]?
+
+pub fn ct_font_copy_full_name(CTFont) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]?
+
+pub fn ct_font_copy_graphics_font(CTFont) -> @CoreGraphics.CGFont
+
+pub fn[S : @CoreFoundation.AsCFString] ct_font_copy_localized_name(CTFont, S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]?
+
+pub fn[S : @CoreFoundation.AsCFString] ct_font_copy_name(CTFont, S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]?
+
+pub fn ct_font_copy_name_for_glyph(CTFont, UInt16) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]?
+
+pub fn ct_font_copy_post_script_name(CTFont) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]?
+
+pub fn ct_font_copy_supported_languages(CTFont) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]?
+
+pub fn ct_font_copy_table(CTFont, UInt32, @Objc2Runtime.Bitflags[CTFontTableOptions]) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]?
+
+pub fn ct_font_copy_traits(CTFont) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]?
+
+pub fn ct_font_copy_variation(CTFont) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]?
+
+pub fn ct_font_copy_variation_axes(CTFont) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]?
+
+pub fn ct_font_create_copy_with_attributes(CTFont, Double, @CoreFoundation.CGAffineTransform?, CTFontDescriptor?) -> @Objc2Runtime.CFRetained[CTFont]?
+
+pub fn[S : @CoreFoundation.AsCFString] ct_font_create_copy_with_family(CTFont, Double, @CoreFoundation.CGAffineTransform?, S) -> @Objc2Runtime.CFRetained[CTFont]?
+
+pub fn ct_font_create_copy_with_symbolic_traits(CTFont, Double, @CoreFoundation.CGAffineTransform?, @Objc2Runtime.Bitflags[CTFontSymbolicTraits], @Objc2Runtime.Bitflags[CTFontSymbolicTraits]) -> @Objc2Runtime.CFRetained[CTFont]?
+
+pub fn[S : @CoreFoundation.AsCFString] ct_font_create_for_string(CTFont, S, @CoreFoundation.CFRange) -> @Objc2Runtime.CFRetained[CTFont]?
+
+pub fn[S : @CoreFoundation.AsCFString] ct_font_create_for_string_with_language(CTFont, S, @CoreFoundation.CFRange, @CoreFoundation.CFString?) -> @Objc2Runtime.CFRetained[CTFont]?
+
+pub fn ct_font_create_path_for_glyph(CTFont, UInt16, @CoreFoundation.CGAffineTransform?) -> @Objc2Runtime.CFRetained[@CoreGraphics.CGPath]?
+
+pub fn ct_font_create_ui_font_for_language(CTFontUIFontType, Double, @CoreFoundation.CFString?) -> @Objc2Runtime.CFRetained[CTFont]?
+
+pub fn ct_font_create_with_font_descriptor(CTFontDescriptor, Double, @CoreFoundation.CGAffineTransform?) -> @Objc2Runtime.CFRetained[CTFont]?
+
+pub fn ct_font_create_with_font_descriptor_and_options(CTFontDescriptor, Double, @CoreFoundation.CGAffineTransform?, @Objc2Runtime.Bitflags[CTFontOptions]) -> @Objc2Runtime.CFRetained[CTFont]?
+
+pub fn ct_font_create_with_graphics_font(@CoreGraphics.CGFont, Double, @CoreFoundation.CGAffineTransform?, CTFontDescriptor?) -> @Objc2Runtime.CFRetained[CTFont]?
+
+pub fn[S : @CoreFoundation.AsCFString] ct_font_create_with_name(S, Double, @CoreFoundation.CGAffineTransform?) -> @Objc2Runtime.CFRetained[CTFont]?
+
+pub fn[S : @CoreFoundation.AsCFString] ct_font_create_with_name_and_options(S, Double, @CoreFoundation.CGAffineTransform?, @Objc2Runtime.Bitflags[CTFontOptions]) -> @Objc2Runtime.CFRetained[CTFont]?
+
+pub fn ct_font_create_with_platform_font(UInt32, Double, @CoreFoundation.CGAffineTransform?, CTFontDescriptor?) -> @Objc2Runtime.CFRetained[CTFont]? raise @Objc2Runtime.CocoaError
+
+pub fn ct_font_create_with_platform_font_available() -> Bool
+
+pub fn ct_font_create_with_quickdraw_instance(Bytes, Int32, Int32, Double) -> @Objc2Runtime.CFRetained[CTFont]? raise @Objc2Runtime.CocoaError
+
+pub fn ct_font_create_with_quickdraw_instance_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] ct_font_descriptor_copy_attribute(CTFontDescriptor, S) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?
+
+pub fn ct_font_descriptor_copy_attributes(CTFontDescriptor) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]?
+
+pub fn[S : @CoreFoundation.AsCFString] ct_font_descriptor_copy_localized_attribute(CTFontDescriptor, S) -> @Objc2Runtime.CFType
+
+pub fn[S : @CoreFoundation.AsCFDictionary] ct_font_descriptor_create_copy_with_attributes(CTFontDescriptor, S) -> @Objc2Runtime.CFRetained[CTFontDescriptor]?
+
+pub fn[S : @CoreFoundation.AsCFString] ct_font_descriptor_create_copy_with_family(CTFontDescriptor, S) -> @Objc2Runtime.CFRetained[CTFontDescriptor]?
+
+pub fn ct_font_descriptor_create_copy_with_feature(CTFontDescriptor, @CoreFoundation.CFNumber, @CoreFoundation.CFNumber) -> @Objc2Runtime.CFRetained[CTFontDescriptor]?
+
+pub fn ct_font_descriptor_create_copy_with_symbolic_traits(CTFontDescriptor, @Objc2Runtime.Bitflags[CTFontSymbolicTraits], @Objc2Runtime.Bitflags[CTFontSymbolicTraits]) -> @Objc2Runtime.CFRetained[CTFontDescriptor]?
+
+pub fn ct_font_descriptor_create_copy_with_variation(CTFontDescriptor, @CoreFoundation.CFNumber, Double) -> @Objc2Runtime.CFRetained[CTFontDescriptor]?
+
+pub fn ct_font_descriptor_create_matching_font_descriptor(CTFontDescriptor, @CoreFoundation.CFSet?) -> @Objc2Runtime.CFRetained[CTFontDescriptor]?
+
+pub fn ct_font_descriptor_create_matching_font_descriptors(CTFontDescriptor, @CoreFoundation.CFSet?) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]?
+
+pub fn[S : @CoreFoundation.AsCFDictionary] ct_font_descriptor_create_with_attributes(S) -> @Objc2Runtime.CFRetained[CTFontDescriptor]?
+
+pub fn[S : @CoreFoundation.AsCFString] ct_font_descriptor_create_with_name_and_size(S, Double) -> @Objc2Runtime.CFRetained[CTFontDescriptor]?
+
+pub fn ct_font_descriptor_get_type_id() -> UInt64
+
+pub fn[S : @CoreFoundation.AsCFArray] ct_font_descriptor_match_font_descriptors_with_progress_handler(S, @CoreFoundation.CFSet?, (CTFontDescriptorMatchingState, @CoreFoundation.CFDictionary) -> Bool) -> Bool
+
+pub fn[S : @CoreFoundation.AsCFArray] ct_font_descriptor_match_font_descriptors_with_progress_handler_raw(S, @CoreFoundation.CFSet?, @Objc2Runtime.Block) -> Bool
+
+pub fn ct_font_draw_glyphs(CTFont, ArrayView[Int32], ArrayView[@CoreFoundation.CGPoint], UInt64, @CoreGraphics.CGContext) -> Unit
+
+pub fn ct_font_draw_image_from_adaptive_image_provider_at_point(CTFont, CTAdaptiveImageProviding, @CoreFoundation.CGPoint, @CoreGraphics.CGContext) -> Unit raise @Objc2Runtime.CocoaError
+
+pub fn ct_font_draw_image_from_adaptive_image_provider_at_point_available() -> Bool
+
+pub fn ct_font_family_name_str(CTFont) -> String
+
+pub fn ct_font_get_advances_for_glyphs(CTFont, CTFontOrientation, Bytes, @Objc2Runtime.Ptr, Int64) -> Double
+
+pub fn ct_font_get_ascent(CTFont) -> Double
+
+pub fn ct_font_get_bounding_box(CTFont) -> @CoreFoundation.CGRect
+
+pub fn ct_font_get_bounding_rects_for_glyphs(CTFont, CTFontOrientation, Bytes, @Objc2Runtime.Ptr, Int64) -> @CoreFoundation.CGRect
+
+pub fn ct_font_get_cap_height(CTFont) -> Double
+
+pub fn ct_font_get_descent(CTFont) -> Double
+
+pub fn ct_font_get_glyph_count(CTFont) -> Int64
+
+pub fn[S : @CoreFoundation.AsCFString] ct_font_get_glyph_with_name(CTFont, S) -> UInt16
+
+pub fn ct_font_get_glyphs_for_characters(CTFont, Bytes, Bytes, Int64) -> Bool
+
+pub fn ct_font_get_leading(CTFont) -> Double
+
+pub fn ct_font_get_ligature_caret_positions(CTFont, UInt16, Bytes, Int64) -> Int64
+
+pub fn ct_font_get_matrix(CTFont) -> @CoreFoundation.CGAffineTransform
+
+pub fn ct_font_get_optical_bounds_for_glyphs(CTFont, Bytes, @Objc2Runtime.Ptr, Int64, UInt64) -> @CoreFoundation.CGRect
+
+pub fn ct_font_get_platform_font(CTFont) -> CTFontDescriptor
+
+pub fn ct_font_get_size(CTFont) -> Double
+
+pub fn ct_font_get_slant_angle(CTFont) -> Double
+
+pub fn ct_font_get_string_encoding(CTFont) -> UInt32
+
+pub fn ct_font_get_symbolic_traits(CTFont) -> UInt32
+
+pub fn ct_font_get_type_id() -> UInt64
+
+pub fn ct_font_get_typographic_bounds_for_adaptive_image_provider(CTFont, CTAdaptiveImageProviding?) -> @CoreFoundation.CGRect raise @Objc2Runtime.CocoaError
+
+pub fn ct_font_get_typographic_bounds_for_adaptive_image_provider_available() -> Bool
+
+pub fn ct_font_get_ui_font_type(CTFont) -> CTFontUIFontType
+
+pub fn ct_font_get_underline_position(CTFont) -> Double
+
+pub fn ct_font_get_underline_thickness(CTFont) -> Double
+
+pub fn ct_font_get_units_per_em(CTFont) -> UInt32
+
+pub fn ct_font_get_vertical_translations_for_glyphs(CTFont, Bytes, @Objc2Runtime.Ptr, Int64) -> Unit
+
+pub fn ct_font_get_x_height(CTFont) -> Double
+
+pub fn ct_font_has_table(CTFont, UInt32) -> Bool
+
+pub fn ct_font_manager_compare_font_family_names(@Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> @CoreFoundation.CFComparisonResult raise @Objc2Runtime.CocoaError
+
+pub fn ct_font_manager_compare_font_family_names_available() -> Bool
+
+pub fn ct_font_manager_copy_available_font_family_names() -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]?
+
+pub fn ct_font_manager_copy_available_font_urls() -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError
+
+pub fn ct_font_manager_copy_available_font_urls_available() -> Bool
+
+pub fn ct_font_manager_copy_available_post_script_names() -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]?
+
+pub fn ct_font_manager_copy_registered_font_descriptors(CTFontManagerScope, Bool) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError
+
+pub fn ct_font_manager_copy_registered_font_descriptors_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFData] ct_font_manager_create_font_descriptor_from_data(S) -> @Objc2Runtime.CFRetained[CTFontDescriptor]?
+
+pub fn[S : @CoreFoundation.AsCFData] ct_font_manager_create_font_descriptors_from_data(S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]?
+
+pub fn ct_font_manager_create_font_descriptors_from_url(@CoreFoundation.CFURL) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]?
+
+pub fn ct_font_manager_create_font_request_run_loop_source(Int64, (@CoreFoundation.CFDictionary, Int32) -> @CoreFoundation.CFArray) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFRunLoopSource]? raise @Objc2Runtime.CocoaError
+
+pub fn ct_font_manager_create_font_request_run_loop_source_available() -> Bool
+
+pub fn ct_font_manager_create_font_request_run_loop_source_raw(Int64, @Objc2Runtime.Block) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFRunLoopSource]? raise @Objc2Runtime.CocoaError
+
+pub fn ct_font_manager_create_font_request_run_loop_source_raw_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFArray] ct_font_manager_enable_font_descriptors(S, Bool) -> Unit
+
+pub fn ct_font_manager_get_auto_activation_setting(@CoreFoundation.CFString?) -> CTFontManagerAutoActivationSetting raise @Objc2Runtime.CocoaError
+
+pub fn ct_font_manager_get_auto_activation_setting_available() -> Bool
+
+pub fn ct_font_manager_get_scope_for_url(@CoreFoundation.CFURL) -> CTFontManagerScope raise @Objc2Runtime.CocoaError
+
+pub fn ct_font_manager_get_scope_for_url_available() -> Bool
+
+pub fn ct_font_manager_is_supported_font(@CoreFoundation.CFURL) -> Bool
+
+pub fn[S : @CoreFoundation.AsCFArray] ct_font_manager_register_font_descriptors(S, CTFontManagerScope, Bool, (@CoreFoundation.CFArray, Bool) -> Bool) -> Unit
+
+pub fn[S : @CoreFoundation.AsCFArray] ct_font_manager_register_font_descriptors_raw(S, CTFontManagerScope, Bool, @Objc2Runtime.Block) -> Unit
+
+pub fn[S : @CoreFoundation.AsCFArray] ct_font_manager_register_font_urls(S, CTFontManagerScope, Bool, (@CoreFoundation.CFArray, Bool) -> Bool) -> Unit
+
+pub fn[S : @CoreFoundation.AsCFArray] ct_font_manager_register_font_urls_raw(S, CTFontManagerScope, Bool, @Objc2Runtime.Block) -> Unit
+
+pub fn ct_font_manager_register_fonts_for_url(@CoreFoundation.CFURL, CTFontManagerScope) -> Bool raise @Objc2Runtime.CocoaError
+
+pub fn[S : @CoreFoundation.AsCFArray] ct_font_manager_register_fonts_for_urls(S, CTFontManagerScope) -> Bool
+
+pub fn[S : @CoreFoundation.AsCFArray] ct_font_manager_register_fonts_with_asset_names(S, @CoreFoundation.CFBundle?, CTFontManagerScope, Bool, (@CoreFoundation.CFArray, Bool) -> Bool) -> Unit raise @Objc2Runtime.CocoaError
+
+pub fn ct_font_manager_register_fonts_with_asset_names_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFArray] ct_font_manager_register_fonts_with_asset_names_raw(S, @CoreFoundation.CFBundle?, CTFontManagerScope, Bool, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+
+pub fn ct_font_manager_register_fonts_with_asset_names_raw_available() -> Bool
+
+pub fn ct_font_manager_register_graphics_font(@CoreGraphics.CGFont) -> Bool raise @Objc2Runtime.CocoaError
+
+pub fn[S : @CoreFoundation.AsCFArray] ct_font_manager_request_fonts(S, (@CoreFoundation.CFArray) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+
+pub fn ct_font_manager_request_fonts_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFArray] ct_font_manager_request_fonts_raw(S, @Objc2Runtime.Block) -> Unit
+
+pub fn ct_font_manager_set_auto_activation_setting(@CoreFoundation.CFString?, CTFontManagerAutoActivationSetting) -> Unit raise @Objc2Runtime.CocoaError
+
+pub fn ct_font_manager_set_auto_activation_setting_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFArray] ct_font_manager_unregister_font_descriptors(S, CTFontManagerScope, (@CoreFoundation.CFArray, Bool) -> Bool) -> Unit
+
+pub fn[S : @CoreFoundation.AsCFArray] ct_font_manager_unregister_font_descriptors_raw(S, CTFontManagerScope, @Objc2Runtime.Block) -> Unit
+
+pub fn[S : @CoreFoundation.AsCFArray] ct_font_manager_unregister_font_urls(S, CTFontManagerScope, (@CoreFoundation.CFArray, Bool) -> Bool) -> Unit
+
+pub fn[S : @CoreFoundation.AsCFArray] ct_font_manager_unregister_font_urls_raw(S, CTFontManagerScope, @Objc2Runtime.Block) -> Unit
+
+pub fn ct_font_manager_unregister_fonts_for_url(@CoreFoundation.CFURL, CTFontManagerScope) -> Bool raise @Objc2Runtime.CocoaError
+
+pub fn[S : @CoreFoundation.AsCFArray] ct_font_manager_unregister_fonts_for_urls(S, CTFontManagerScope) -> Bool
+
+pub fn ct_font_manager_unregister_graphics_font(@CoreGraphics.CGFont) -> Bool raise @Objc2Runtime.CocoaError
+
+pub fn ct_font_with_name(String, Double) -> @Objc2Runtime.CFRetained[CTFont]?
+
+pub fn ct_frame_draw(CTFrame, @CoreGraphics.CGContext) -> Unit
+
+pub fn ct_frame_get_frame_attributes(CTFrame) -> @CoreFoundation.CFDictionary?
+
+pub fn ct_frame_get_line_origins(CTFrame, @CoreFoundation.CFRange, @Objc2Runtime.Ptr) -> Unit
+
+pub fn ct_frame_get_lines(CTFrame) -> @CoreFoundation.CFArray
+
+pub fn ct_frame_get_path(CTFrame) -> @CoreGraphics.CGPath
+
+pub fn ct_frame_get_string_range(CTFrame) -> @CoreFoundation.CFRange
+
+pub fn ct_frame_get_type_id() -> UInt64
+
+pub fn ct_frame_get_visible_string_range(CTFrame) -> @CoreFoundation.CFRange
+
+pub fn ct_framesetter_create_frame(CTFramesetter, @CoreFoundation.CFRange, @CoreGraphics.CGPath, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CTFrame]?
+
+pub fn[S : @CoreFoundation.AsCFAttributedString] ct_framesetter_create_with_attributed_string(S) -> @Objc2Runtime.CFRetained[CTFramesetter]?
+
+pub fn ct_framesetter_create_with_typesetter(CTTypesetter) -> @Objc2Runtime.CFRetained[CTFramesetter]?
+
+pub fn ct_framesetter_get_type_id() -> UInt64
+
+pub fn ct_framesetter_get_typesetter(CTFramesetter) -> CTTypesetter
+
+pub fn ct_framesetter_suggest_frame_size_with_constraints(CTFramesetter, @CoreFoundation.CFRange, @CoreFoundation.CFDictionary?, @CoreFoundation.CGSize) -> (@CoreFoundation.CGSize, @CoreFoundation.CFRange)
+
+pub fn[S : @CoreFoundation.AsCFAttributedString] ct_framesetter_with_attributed_string(S) -> @Objc2Runtime.CFRetained[CTFramesetter]?
+
+pub fn ct_get_core_text_version() -> UInt32
+
+pub fn[S : @CoreFoundation.AsCFString] ct_glyph_info_create_with_character_identifier(UInt16, CTCharacterCollection, S) -> @Objc2Runtime.CFRetained[CTGlyphInfo]?
+
+pub fn[S : @CoreFoundation.AsCFString] ct_glyph_info_create_with_glyph(UInt16, CTFont, S) -> @Objc2Runtime.CFRetained[CTGlyphInfo]?
+
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] ct_glyph_info_create_with_glyph_name(S, CTFont, S2) -> @Objc2Runtime.CFRetained[CTGlyphInfo]?
+
+pub fn ct_glyph_info_get_character_collection(CTGlyphInfo) -> CTCharacterCollection
+
+pub fn ct_glyph_info_get_character_identifier(CTGlyphInfo) -> UInt16
+
+pub fn ct_glyph_info_get_glyph(CTGlyphInfo) -> UInt16
+
+pub fn ct_glyph_info_get_glyph_name(CTGlyphInfo) -> @CoreFoundation.CFString?
+
+pub fn ct_glyph_info_get_type_id() -> UInt64
+
+pub fn ct_line_create_justified_line(CTLine, Double, Double) -> @Objc2Runtime.CFRetained[CTLine]?
+
+pub fn ct_line_create_truncated_line(CTLine, Double, CTLineTruncationType, CTLine?) -> @Objc2Runtime.CFRetained[CTLine]?
+
+pub fn[S : @CoreFoundation.AsCFAttributedString] ct_line_create_with_attributed_string(S) -> @Objc2Runtime.CFRetained[CTLine]?
+
+pub fn ct_line_draw(CTLine, @CoreGraphics.CGContext) -> Unit
+
+pub fn ct_line_enumerate_caret_offsets(CTLine, (Double, Int64, Bool) -> Bool) -> Unit
+
+pub fn ct_line_enumerate_caret_offsets_raw(CTLine, @Objc2Runtime.Block) -> Unit
+
+pub fn ct_line_get_bounds_with_options(CTLine, @Objc2Runtime.Bitflags[CTLineBoundsOptions]) -> @CoreFoundation.CGRect
+
+pub fn ct_line_get_glyph_count(CTLine) -> Int64
+
+pub fn ct_line_get_glyph_runs(CTLine) -> @CoreFoundation.CFArray
+
+pub fn ct_line_get_image_bounds(CTLine, @CoreGraphics.CGContext?) -> @CoreFoundation.CGRect
+
+pub fn ct_line_get_offset_for_string_index(CTLine, Int64, @ref.Ref[Double]?) -> Double
+
+pub fn ct_line_get_pen_offset_for_flush(CTLine, Double, Double) -> Double
+
+pub fn ct_line_get_string_index_for_position(CTLine, @CoreFoundation.CGPoint) -> Int64
+
+pub fn ct_line_get_string_range(CTLine) -> @CoreFoundation.CFRange
+
+pub fn ct_line_get_trailing_whitespace_width(CTLine) -> Double
+
+pub fn ct_line_get_type_id() -> UInt64
+
+pub fn ct_line_get_typographic_bounds(CTLine) -> (Double, Double, Double, Double)
+
+pub fn ct_measure_frame(CTFont, String, Double, max_height? : Double, max_lines? : Int32) -> CTFrameMetrics
+
+pub fn ct_measure_frames_batch(CTFont, Array[String], Array[Double], max_height? : Double, max_lines? : Int32) -> Array[CTFrameMetrics]
+
+pub fn ct_measure_frames_batch_into(CTFont, FixedArray[String], FixedArray[Double], Double, Int32, FixedArray[Double]) -> Int32
+
+pub fn ct_measure_frames_parallel(CTFont, Array[String], Array[Double], max_height? : Double, max_lines? : Int32, max_threads? : Int32) -> Array[CTFrameMetrics]
+
+pub fn ct_measure_frames_parallel_into(CTFont, FixedArray[String], FixedArray[Double], Double, Int32, FixedArray[Double], max_threads? : Int32) -> Int32
+
+pub fn ct_measure_line(CTFont, String) -> CTTextMetrics
+
+pub fn ct_measure_lines_batch(CTFont, Array[String]) -> Array[CTTextMetrics]
+
+pub fn ct_measure_lines_batch_into(CTFont, FixedArray[String], FixedArray[Double]) -> Int32
+
+pub fn ct_measure_lines_parallel(CTFont, Array[String], max_threads? : Int32) -> Array[CTTextMetrics]
+
+pub fn ct_measure_lines_parallel_into(CTFont, FixedArray[String], FixedArray[Double], max_threads? : Int32) -> Int32
+
+pub fn ct_paragraph_style_create(@Objc2Runtime.Ptr, UInt64) -> @Objc2Runtime.CFRetained[CTParagraphStyle]?
+
+pub fn ct_paragraph_style_create_copy(CTParagraphStyle) -> @Objc2Runtime.CFRetained[CTParagraphStyle]?
+
+pub fn ct_paragraph_style_get_type_id() -> UInt64
+
+pub fn ct_paragraph_style_get_value_for_specifier(CTParagraphStyle, CTParagraphStyleSpecifier, UInt64, Bytes) -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] ct_ruby_annotation_create(Int32, Int32, Double, S) -> @Objc2Runtime.CFRetained[CTRubyAnnotation]?
+
+pub fn ct_ruby_annotation_create_copy(CTRubyAnnotation) -> @Objc2Runtime.CFRetained[CTRubyAnnotation]?
+
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFDictionary] ct_ruby_annotation_create_with_attributes(Int32, Int32, Int32, S, S2) -> @Objc2Runtime.CFRetained[CTRubyAnnotation]?
+
+pub fn ct_ruby_annotation_get_alignment(CTRubyAnnotation) -> Int32
+
+pub fn ct_ruby_annotation_get_overhang(CTRubyAnnotation) -> Int32
+
+pub fn ct_ruby_annotation_get_size_factor(CTRubyAnnotation) -> Double
+
+pub fn ct_ruby_annotation_get_text_for_position(CTRubyAnnotation, Int32) -> @CoreFoundation.CFString?
+
+pub fn ct_ruby_annotation_get_type_id() -> UInt64
+
+pub fn ct_run_delegate_create(@Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[CTRunDelegate]?
+
+pub fn ct_run_delegate_get_ref_con(CTRunDelegate) -> @Objc2Runtime.Ptr
+
+pub fn ct_run_delegate_get_type_id() -> UInt64
+
+pub fn ct_run_delegate_new(ascent~ : Double, descent~ : Double, width~ : Double) -> @Objc2Runtime.CFRetained[CTRunDelegate]?
+
+pub fn ct_run_delegate_with_callbacks(get_ascent~ : () -> Double, get_descent~ : () -> Double, get_width~ : () -> Double) -> @Objc2Runtime.CFRetained[CTRunDelegate]?
+
+pub fn ct_run_draw(CTRun, @CoreGraphics.CGContext, @CoreFoundation.CFRange) -> Unit
+
+pub fn ct_run_get_advances(CTRun, @CoreFoundation.CFRange, @Objc2Runtime.Ptr) -> Unit
+
+pub fn ct_run_get_advances_ptr(CTRun) -> @Objc2Runtime.Ptr
+
+pub fn ct_run_get_attributes(CTRun) -> @CoreFoundation.CFDictionary
+
+pub fn ct_run_get_base_advances_and_origins(CTRun, @CoreFoundation.CFRange, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit
+
+pub fn ct_run_get_glyph_count(CTRun) -> Int64
+
+pub fn ct_run_get_glyphs(CTRun, @CoreFoundation.CFRange, Bytes) -> Unit
+
+pub fn ct_run_get_glyphs_ptr(CTRun) -> @Objc2Runtime.Ptr
+
+pub fn ct_run_get_image_bounds(CTRun, @CoreGraphics.CGContext?, @CoreFoundation.CFRange) -> @CoreFoundation.CGRect
+
+pub fn ct_run_get_positions(CTRun, @CoreFoundation.CFRange, @Objc2Runtime.Ptr) -> Unit
+
+pub fn ct_run_get_positions_ptr(CTRun) -> @Objc2Runtime.Ptr
+
+pub fn ct_run_get_status(CTRun) -> UInt32
+
+pub fn ct_run_get_string_indices(CTRun, @CoreFoundation.CFRange, Bytes) -> Unit
+
+pub fn ct_run_get_string_indices_ptr(CTRun) -> @Objc2Runtime.Ptr
+
+pub fn ct_run_get_string_range(CTRun) -> @CoreFoundation.CFRange
+
+pub fn ct_run_get_text_matrix(CTRun) -> @CoreFoundation.CGAffineTransform
+
+pub fn ct_run_get_type_id() -> UInt64
+
+pub fn ct_run_get_typographic_bounds(CTRun, @CoreFoundation.CFRange) -> (Double, Double, Double, Double)
+
+pub fn ct_text_tab_create(Int32, Double, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CTTextTab]?
+
+pub fn ct_text_tab_get_alignment(CTTextTab) -> Int32
+
+pub fn ct_text_tab_get_location(CTTextTab) -> Double
+
+pub fn ct_text_tab_get_options(CTTextTab) -> @CoreFoundation.CFDictionary?
+
+pub fn ct_text_tab_get_type_id() -> UInt64
+
+pub fn ct_typesetter_create_line(CTTypesetter, @CoreFoundation.CFRange) -> @Objc2Runtime.CFRetained[CTLine]?
+
+pub fn ct_typesetter_create_line_with_offset(CTTypesetter, @CoreFoundation.CFRange, Double) -> @Objc2Runtime.CFRetained[CTLine]?
+
+pub fn[S : @CoreFoundation.AsCFAttributedString] ct_typesetter_create_with_attributed_string(S) -> @Objc2Runtime.CFRetained[CTTypesetter]?
+
+pub fn[S : @CoreFoundation.AsCFAttributedString] ct_typesetter_create_with_attributed_string_and_options(S, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CTTypesetter]?
+
+pub fn ct_typesetter_get_type_id() -> UInt64
+
+pub fn ct_typesetter_suggest_cluster_break(CTTypesetter, Int64, Double) -> Int64
+
+pub fn ct_typesetter_suggest_cluster_break_with_offset(CTTypesetter, Int64, Double, Double) -> Int64
+
+pub fn ct_typesetter_suggest_line_break(CTTypesetter, Int64, Double) -> Int64
+
+pub fn ct_typesetter_suggest_line_break_with_offset(CTTypesetter, Int64, Double, Double) -> Int64
+
+pub let descriptorFontTableTag : UInt32
+
+pub let featureFontTableTag : UInt32
+
+pub let kANKRCurrentVersion : UInt32
+
+pub let kAbbrevSquaredLigaturesOffSelector : UInt32
+
+pub let kAbbrevSquaredLigaturesOnSelector : UInt32
+
+pub let kAllCapsSelector : UInt32
+
+pub let kAllLowerCaseSelector : UInt32
+
+pub let kAllTypeFeaturesOffSelector : UInt32
+
+pub let kAllTypeFeaturesOnSelector : UInt32
+
+pub let kAllTypographicFeaturesType : Int32
+
+pub let kAltHalfWidthTextSelector : UInt32
+
+pub let kAltProportionalTextSelector : UInt32
+
+pub let kAlternateHorizKanaOffSelector : UInt32
+
+pub let kAlternateHorizKanaOnSelector : UInt32
+
+pub let kAlternateKanaType : Int32
+
+pub let kAlternateVertKanaOffSelector : UInt32
+
+pub let kAlternateVertKanaOnSelector : UInt32
+
+pub let kAnnotationType : Int32
+
+pub let kAsteriskToMultiplyOffSelector : UInt32
+
+pub let kAsteriskToMultiplyOnSelector : UInt32
+
+pub let kBSLNControlPointFormatNoMap : UInt32
+
+pub let kBSLNControlPointFormatWithMap : UInt32
+
+pub let kBSLNCurrentVersion : UInt32
+
+pub let kBSLNDistanceFormatNoMap : UInt32
+
+pub let kBSLNDistanceFormatWithMap : UInt32
+
+pub let kBSLNHangingBaseline : UInt32
+
+pub let kBSLNIdeographicCenterBaseline : UInt32
+
+pub let kBSLNIdeographicHighBaseline : UInt32
+
+pub let kBSLNIdeographicLowBaseline : UInt32
+
+pub let kBSLNLastBaseline : UInt32
+
+pub let kBSLNMathBaseline : UInt32
+
+pub let kBSLNNoBaseline : UInt32
+
+pub let kBSLNNoBaselineOverride : UInt32
+
+pub let kBSLNNumBaselineClasses : UInt32
+
+pub let kBSLNRomanBaseline : UInt32
+
+pub let kBSLNTag : UInt32
+
+pub let kBoxAnnotationSelector : UInt32
+
+pub let kCJKItalicRomanOffSelector : UInt32
+
+pub let kCJKItalicRomanOnSelector : UInt32
+
+pub let kCJKItalicRomanSelector : UInt32
+
+pub let kCJKRomanSpacingType : Int32
+
+pub let kCJKSymbolAltFiveSelector : UInt32
+
+pub let kCJKSymbolAltFourSelector : UInt32
+
+pub let kCJKSymbolAltOneSelector : UInt32
+
+pub let kCJKSymbolAltThreeSelector : UInt32
+
+pub let kCJKSymbolAltTwoSelector : UInt32
+
+pub let kCJKSymbolAlternativesType : Int32
+
+pub let kCJKVerticalRomanCenteredSelector : UInt32
+
+pub let kCJKVerticalRomanHBaselineSelector : UInt32
+
+pub let kCJKVerticalRomanPlacementType : Int32
+
+pub let kCTAdobeCNS1CharacterCollection : UInt16
+
+pub let kCTAdobeGB1CharacterCollection : UInt16
+
+pub let kCTAdobeJapan1CharacterCollection : UInt16
+
+pub let kCTAdobeJapan2CharacterCollection : UInt16
+
+pub let kCTAdobeKorea1CharacterCollection : UInt16
+
+pub let kCTCenterTextAlignment : Int32
+
+pub let kCTCharacterCollectionAdobeCNS1 : UInt16
+
+pub let kCTCharacterCollectionAdobeGB1 : UInt16
+
+pub let kCTCharacterCollectionAdobeJapan1 : UInt16
+
+pub let kCTCharacterCollectionAdobeJapan2 : UInt16
+
+pub let kCTCharacterCollectionAdobeKorea1 : UInt16
+
+pub let kCTCharacterCollectionIdentityMapping : UInt16
+
+pub let kCTFontAlertHeaderFontType : UInt32
+
+pub let kCTFontApplicationFontType : UInt32
+
+pub let kCTFontClassMaskShift : UInt32
+
+pub let kCTFontControlContentFontType : UInt32
+
+pub let kCTFontDefaultOrientation : UInt32
+
+pub let kCTFontDescriptorMatchingDidBegin : UInt32
+
+pub let kCTFontDescriptorMatchingDidFailWithError : UInt32
+
+pub let kCTFontDescriptorMatchingDidFinish : UInt32
+
+pub let kCTFontDescriptorMatchingDidFinishDownloading : UInt32
+
+pub let kCTFontDescriptorMatchingDidMatch : UInt32
+
+pub let kCTFontDescriptorMatchingDownloading : UInt32
+
+pub let kCTFontDescriptorMatchingStalled : UInt32
+
+pub let kCTFontDescriptorMatchingWillBeginDownloading : UInt32
+
+pub let kCTFontDescriptorMatchingWillBeginQuerying : UInt32
+
+pub let kCTFontEmphasizedSystemDetailFontType : UInt32
+
+pub let kCTFontEmphasizedSystemFontType : UInt32
+
+pub let kCTFontFormatBitmap : UInt32
+
+pub let kCTFontFormatOpenTypePostScript : UInt32
+
+pub let kCTFontFormatOpenTypeTrueType : UInt32
+
+pub let kCTFontFormatPostScript : UInt32
+
+pub let kCTFontFormatTrueType : UInt32
+
+pub let kCTFontFormatUnrecognized : UInt32
+
+pub let kCTFontHorizontalOrientation : UInt32
+
+pub let kCTFontLabelFontType : UInt32
+
+pub let kCTFontManagerAutoActivationDefault : UInt32
+
+pub let kCTFontManagerAutoActivationDisabled : UInt32
+
+pub let kCTFontManagerAutoActivationEnabled : UInt32
+
+pub let kCTFontManagerAutoActivationPromptUser : UInt32
+
+pub let kCTFontManagerErrorAlreadyRegistered : Int64
+
+pub let kCTFontManagerErrorAssetNotFound : Int64
+
+pub let kCTFontManagerErrorCancelledByUser : Int64
+
+pub let kCTFontManagerErrorDuplicatedName : Int64
+
+pub let kCTFontManagerErrorExceededResourceLimit : Int64
+
+pub let kCTFontManagerErrorFileNotFound : Int64
+
+pub let kCTFontManagerErrorInUse : Int64
+
+pub let kCTFontManagerErrorInsufficientInfo : Int64
+
+pub let kCTFontManagerErrorInsufficientPermissions : Int64
+
+pub let kCTFontManagerErrorInvalidFilePath : Int64
+
+pub let kCTFontManagerErrorInvalidFontData : Int64
+
+pub let kCTFontManagerErrorMissingEntitlement : Int64
+
+pub let kCTFontManagerErrorNotRegistered : Int64
+
+pub let kCTFontManagerErrorRegistrationFailed : Int64
+
+pub let kCTFontManagerErrorSystemRequired : Int64
+
+pub let kCTFontManagerErrorUnrecognizedFormat : Int64
+
+pub let kCTFontManagerErrorUnsupportedScope : Int64
+
+pub let kCTFontManagerScopeNone : UInt32
+
+pub let kCTFontManagerScopePersistent : UInt32
+
+pub let kCTFontManagerScopeProcess : UInt32
+
+pub let kCTFontManagerScopeSession : UInt32
+
+pub let kCTFontManagerScopeUser : UInt32
+
+pub let kCTFontMenuItemCmdKeyFontType : UInt32
+
+pub let kCTFontMenuItemFontType : UInt32
+
+pub let kCTFontMenuItemMarkFontType : UInt32
+
+pub let kCTFontMenuTitleFontType : UInt32
+
+pub let kCTFontMessageFontType : UInt32
+
+pub let kCTFontMiniEmphasizedSystemFontType : UInt32
+
+pub let kCTFontMiniSystemFontType : UInt32
+
+pub let kCTFontNoFontType : UInt32
+
+pub let kCTFontOrientationDefault : UInt32
+
+pub let kCTFontOrientationHorizontal : UInt32
+
+pub let kCTFontOrientationVertical : UInt32
+
+pub let kCTFontPaletteFontType : UInt32
+
+pub let kCTFontPriorityComputer : UInt32
+
+pub let kCTFontPriorityDynamic : UInt32
+
+pub let kCTFontPriorityNetwork : UInt32
+
+pub let kCTFontPriorityProcess : UInt32
+
+pub let kCTFontPrioritySystem : UInt32
+
+pub let kCTFontPriorityUser : UInt32
+
+pub let kCTFontPushButtonFontType : UInt32
+
+pub let kCTFontSmallEmphasizedSystemFontType : UInt32
+
+pub let kCTFontSmallSystemFontType : UInt32
+
+pub let kCTFontSmallToolbarFontType : UInt32
+
+pub let kCTFontSystemDetailFontType : UInt32
+
+pub let kCTFontSystemFontType : UInt32
+
+pub let kCTFontTableAcnt : UInt32
+
+pub let kCTFontTableAnkr : UInt32
+
+pub let kCTFontTableAvar : UInt32
+
+pub let kCTFontTableBASE : UInt32
+
+pub let kCTFontTableBdat : UInt32
+
+pub let kCTFontTableBhed : UInt32
+
+pub let kCTFontTableBloc : UInt32
+
+pub let kCTFontTableBsln : UInt32
+
+pub let kCTFontTableCBDT : UInt32
+
+pub let kCTFontTableCBLC : UInt32
+
+pub let kCTFontTableCFF : UInt32
+
+pub let kCTFontTableCFF2 : UInt32
+
+pub let kCTFontTableCOLR : UInt32
+
+pub let kCTFontTableCPAL : UInt32
+
+pub let kCTFontTableCidg : UInt32
+
+pub let kCTFontTableCmap : UInt32
+
+pub let kCTFontTableCvar : UInt32
+
+pub let kCTFontTableCvt : UInt32
+
+pub let kCTFontTableDSIG : UInt32
+
+pub let kCTFontTableEBDT : UInt32
+
+pub let kCTFontTableEBLC : UInt32
+
+pub let kCTFontTableEBSC : UInt32
+
+pub let kCTFontTableFdsc : UInt32
+
+pub let kCTFontTableFeat : UInt32
+
+pub let kCTFontTableFmtx : UInt32
+
+pub let kCTFontTableFond : UInt32
+
+pub let kCTFontTableFpgm : UInt32
+
+pub let kCTFontTableFvar : UInt32
+
+pub let kCTFontTableGDEF : UInt32
+
+pub let kCTFontTableGPOS : UInt32
+
+pub let kCTFontTableGSUB : UInt32
+
+pub let kCTFontTableGasp : UInt32
+
+pub let kCTFontTableGlyf : UInt32
+
+pub let kCTFontTableGvar : UInt32
+
+pub let kCTFontTableHVAR : UInt32
+
+pub let kCTFontTableHdmx : UInt32
+
+pub let kCTFontTableHead : UInt32
+
+pub let kCTFontTableHhea : UInt32
+
+pub let kCTFontTableHmtx : UInt32
+
+pub let kCTFontTableHsty : UInt32
+
+pub let kCTFontTableJSTF : UInt32
+
+pub let kCTFontTableJust : UInt32
+
+pub let kCTFontTableKern : UInt32
+
+pub let kCTFontTableKerx : UInt32
+
+pub let kCTFontTableLTSH : UInt32
+
+pub let kCTFontTableLcar : UInt32
+
+pub let kCTFontTableLoca : UInt32
+
+pub let kCTFontTableLtag : UInt32
+
+pub let kCTFontTableMATH : UInt32
+
+pub let kCTFontTableMERG : UInt32
+
+pub let kCTFontTableMVAR : UInt32
+
+pub let kCTFontTableMaxp : UInt32
+
+pub let kCTFontTableMeta : UInt32
+
+pub let kCTFontTableMort : UInt32
+
+pub let kCTFontTableMorx : UInt32
+
+pub let kCTFontTableName : UInt32
+
+pub let kCTFontTableOS2 : UInt32
+
+pub let kCTFontTableOpbd : UInt32
+
+pub let kCTFontTablePCLT : UInt32
+
+pub let kCTFontTablePost : UInt32
+
+pub let kCTFontTablePrep : UInt32
+
+pub let kCTFontTableProp : UInt32
+
+pub let kCTFontTableSTAT : UInt32
+
+pub let kCTFontTableSVG : UInt32
+
+pub let kCTFontTableSbit : UInt32
+
+pub let kCTFontTableSbix : UInt32
+
+pub let kCTFontTableTrak : UInt32
+
+pub let kCTFontTableVDMX : UInt32
+
+pub let kCTFontTableVORG : UInt32
+
+pub let kCTFontTableVVAR : UInt32
+
+pub let kCTFontTableVhea : UInt32
+
+pub let kCTFontTableVmtx : UInt32
+
+pub let kCTFontTableXref : UInt32
+
+pub let kCTFontTableZapf : UInt32
+
+pub let kCTFontToolTipFontType : UInt32
+
+pub let kCTFontToolbarFontType : UInt32
+
+pub let kCTFontUIFontAlertHeader : UInt32
+
+pub let kCTFontUIFontApplication : UInt32
+
+pub let kCTFontUIFontControlContent : UInt32
+
+pub let kCTFontUIFontEmphasizedSystem : UInt32
+
+pub let kCTFontUIFontEmphasizedSystemDetail : UInt32
+
+pub let kCTFontUIFontLabel : UInt32
+
+pub let kCTFontUIFontMenuItem : UInt32
+
+pub let kCTFontUIFontMenuItemCmdKey : UInt32
+
+pub let kCTFontUIFontMenuItemMark : UInt32
+
+pub let kCTFontUIFontMenuTitle : UInt32
+
+pub let kCTFontUIFontMessage : UInt32
+
+pub let kCTFontUIFontMiniEmphasizedSystem : UInt32
+
+pub let kCTFontUIFontMiniSystem : UInt32
+
+pub let kCTFontUIFontNone : UInt32
+
+pub let kCTFontUIFontPalette : UInt32
+
+pub let kCTFontUIFontPushButton : UInt32
+
+pub let kCTFontUIFontSmallEmphasizedSystem : UInt32
+
+pub let kCTFontUIFontSmallSystem : UInt32
+
+pub let kCTFontUIFontSmallToolbar : UInt32
+
+pub let kCTFontUIFontSystem : UInt32
+
+pub let kCTFontUIFontSystemDetail : UInt32
+
+pub let kCTFontUIFontToolTip : UInt32
+
+pub let kCTFontUIFontToolbar : UInt32
+
+pub let kCTFontUIFontUser : UInt32
+
+pub let kCTFontUIFontUserFixedPitch : UInt32
+
+pub let kCTFontUIFontUtilityWindowTitle : UInt32
+
+pub let kCTFontUIFontViews : UInt32
+
+pub let kCTFontUIFontWindowTitle : UInt32
+
+pub let kCTFontUserFixedPitchFontType : UInt32
+
+pub let kCTFontUserFontType : UInt32
+
+pub let kCTFontUtilityWindowTitleFontType : UInt32
+
+pub let kCTFontVerticalOrientation : UInt32
+
+pub let kCTFontViewsFontType : UInt32
+
+pub let kCTFontWindowTitleFontType : UInt32
+
+pub let kCTFramePathFillEvenOdd : UInt32
+
+pub let kCTFramePathFillWindingNumber : UInt32
+
+pub let kCTFrameProgressionLeftToRight : UInt32
+
+pub let kCTFrameProgressionRightToLeft : UInt32
+
+pub let kCTFrameProgressionTopToBottom : UInt32
+
+pub let kCTIdentityMappingCharacterCollection : UInt16
+
+pub let kCTJustifiedTextAlignment : Int32
+
+pub let kCTLeftTextAlignment : Int32
+
+pub let kCTLineBreakByCharWrapping : Int32
+
+pub let kCTLineBreakByClipping : Int32
+
+pub let kCTLineBreakByTruncatingHead : Int32
+
+pub let kCTLineBreakByTruncatingMiddle : Int32
+
+pub let kCTLineBreakByTruncatingTail : Int32
+
+pub let kCTLineBreakByWordWrapping : Int32
+
+pub let kCTLineTruncationEnd : UInt32
+
+pub let kCTLineTruncationMiddle : UInt32
+
+pub let kCTLineTruncationStart : UInt32
+
+pub let kCTNaturalTextAlignment : Int32
+
+pub let kCTParagraphStyleSpecifierAlignment : UInt32
+
+pub let kCTParagraphStyleSpecifierBaseWritingDirection : UInt32
+
+pub let kCTParagraphStyleSpecifierCount : UInt32
+
+pub let kCTParagraphStyleSpecifierDefaultTabInterval : UInt32
+
+pub let kCTParagraphStyleSpecifierFirstLineHeadIndent : UInt32
+
+pub let kCTParagraphStyleSpecifierHeadIndent : UInt32
+
+pub let kCTParagraphStyleSpecifierLineBoundsOptions : UInt32
+
+pub let kCTParagraphStyleSpecifierLineBreakMode : UInt32
+
+pub let kCTParagraphStyleSpecifierLineHeightMultiple : UInt32
+
+pub let kCTParagraphStyleSpecifierLineSpacing : UInt32
+
+pub let kCTParagraphStyleSpecifierLineSpacingAdjustment : UInt32
+
+pub let kCTParagraphStyleSpecifierMaximumLineHeight : UInt32
+
+pub let kCTParagraphStyleSpecifierMaximumLineSpacing : UInt32
+
+pub let kCTParagraphStyleSpecifierMinimumLineHeight : UInt32
+
+pub let kCTParagraphStyleSpecifierMinimumLineSpacing : UInt32
+
+pub let kCTParagraphStyleSpecifierParagraphSpacing : UInt32
+
+pub let kCTParagraphStyleSpecifierParagraphSpacingBefore : UInt32
+
+pub let kCTParagraphStyleSpecifierTabStops : UInt32
+
+pub let kCTParagraphStyleSpecifierTailIndent : UInt32
+
+pub let kCTRightTextAlignment : Int32
+
+pub let kCTRubyAlignmentAuto : Int32
+
+pub let kCTRubyAlignmentCenter : Int32
+
+pub let kCTRubyAlignmentDistributeLetter : Int32
+
+pub let kCTRubyAlignmentDistributeSpace : Int32
+
+pub let kCTRubyAlignmentEnd : Int32
+
+pub let kCTRubyAlignmentInvalid : Int32
+
+pub let kCTRubyAlignmentLineEdge : Int32
+
+pub let kCTRubyAlignmentStart : Int32
+
+pub let kCTRubyOverhangAuto : Int32
+
+pub let kCTRubyOverhangEnd : Int32
+
+pub let kCTRubyOverhangInvalid : Int32
+
+pub let kCTRubyOverhangNone : Int32
+
+pub let kCTRubyOverhangStart : Int32
+
+pub let kCTRubyPositionAfter : Int32
+
+pub let kCTRubyPositionBefore : Int32
+
+pub let kCTRubyPositionCount : Int32
+
+pub let kCTRubyPositionInline : Int32
+
+pub let kCTRubyPositionInterCharacter : Int32
+
+pub let kCTRunDelegateCurrentVersion : UInt32
+
+pub let kCTRunDelegateVersion1 : UInt32
+
+pub let kCTTextAlignmentCenter : Int32
+
+pub let kCTTextAlignmentJustified : Int32
+
+pub let kCTTextAlignmentLeft : Int32
+
+pub let kCTTextAlignmentNatural : Int32
+
+pub let kCTTextAlignmentRight : Int32
+
+pub let kCTVersionNumber10_10 : Int64
+
+pub let kCTVersionNumber10_11 : Int64
+
+pub let kCTVersionNumber10_12 : Int64
+
+pub let kCTVersionNumber10_13 : Int64
+
+pub let kCTVersionNumber10_14 : Int64
+
+pub let kCTVersionNumber10_15 : Int64
+
+pub let kCTVersionNumber10_5 : Int64
+
+pub let kCTVersionNumber10_5_2 : Int64
+
+pub let kCTVersionNumber10_5_3 : Int64
+
+pub let kCTVersionNumber10_5_5 : Int64
+
+pub let kCTVersionNumber10_6 : Int64
+
+pub let kCTVersionNumber10_7 : Int64
+
+pub let kCTVersionNumber10_8 : Int64
+
+pub let kCTVersionNumber10_9 : Int64
+
+pub let kCTVersionNumber11_0 : Int64
+
+pub let kCTWritingDirectionEmbedding : UInt32
+
+pub let kCTWritingDirectionLeftToRight : Int32
+
+pub let kCTWritingDirectionNatural : Int32
+
+pub let kCTWritingDirectionOverride : UInt32
+
+pub let kCTWritingDirectionRightToLeft : Int32
+
+pub let kCanonicalCompositionOffSelector : UInt32
+
+pub let kCanonicalCompositionOnSelector : UInt32
+
+pub let kCaseSensitiveLayoutOffSelector : UInt32
+
+pub let kCaseSensitiveLayoutOnSelector : UInt32
+
+pub let kCaseSensitiveLayoutType : Int32
+
+pub let kCaseSensitiveSpacingOffSelector : UInt32
+
+pub let kCaseSensitiveSpacingOnSelector : UInt32
+
+pub let kCharacterAlternativesType : Int32
+
+pub let kCharacterShapeType : Int32
+
+pub let kCircleAnnotationSelector : UInt32
+
+pub let kCommonLigaturesOffSelector : UInt32
+
+pub let kCommonLigaturesOnSelector : UInt32
+
+pub let kCompatibilityCompositionOffSelector : UInt32
+
+pub let kCompatibilityCompositionOnSelector : UInt32
+
+pub let kContextualAlternatesOffSelector : UInt32
+
+pub let kContextualAlternatesOnSelector : UInt32
+
+pub let kContextualAlternatesType : Int32
+
+pub let kContextualLigaturesOffSelector : UInt32
+
+pub let kContextualLigaturesOnSelector : UInt32
+
+pub let kContextualSwashAlternatesOffSelector : UInt32
+
+pub let kContextualSwashAlternatesOnSelector : UInt32
+
+pub let kCursiveConnectionType : Int32
+
+pub let kCursiveSelector : UInt32
+
+pub let kDecomposeDiacriticsSelector : UInt32
+
+pub let kDecorativeBordersSelector : UInt32
+
+pub let kDefaultCJKRomanSelector : UInt32
+
+pub let kDefaultLowerCaseSelector : UInt32
+
+pub let kDefaultUpperCaseSelector : UInt32
+
+pub let kDesignComplexityType : Int32
+
+pub let kDesignLevel1Selector : UInt32
+
+pub let kDesignLevel2Selector : UInt32
+
+pub let kDesignLevel3Selector : UInt32
+
+pub let kDesignLevel4Selector : UInt32
+
+pub let kDesignLevel5Selector : UInt32
+
+pub let kDiacriticsType : Int32
+
+pub let kDiagonalFractionsSelector : UInt32
+
+pub let kDiamondAnnotationSelector : UInt32
+
+pub let kDingbatsSelector : UInt32
+
+pub let kDiphthongLigaturesOffSelector : UInt32
+
+pub let kDiphthongLigaturesOnSelector : UInt32
+
+pub let kDisplayTextSelector : UInt32
+
+pub let kEngravedTextSelector : UInt32
+
+pub let kExpertCharactersSelector : UInt32
+
+pub let kExponentsOffSelector : UInt32
+
+pub let kExponentsOnSelector : UInt32
+
+pub let kFleuronsSelector : UInt32
+
+pub let kFontAlbanianLanguage : UInt32
+
+pub let kFontAmharicLanguage : UInt32
+
+pub let kFontAmharicScript : UInt32
+
+pub let kFontArabicLanguage : UInt32
+
+pub let kFontArabicScript : UInt32
+
+pub let kFontArmenianLanguage : UInt32
+
+pub let kFontArmenianScript : UInt32
+
+pub let kFontAssameseLanguage : UInt32
+
+pub let kFontAymaraLanguage : UInt32
+
+pub let kFontAzerbaijanArLanguage : UInt32
+
+pub let kFontAzerbaijaniLanguage : UInt32
+
+pub let kFontBasqueLanguage : UInt32
+
+pub let kFontBengaliLanguage : UInt32
+
+pub let kFontBengaliScript : UInt32
+
+pub let kFontBulgarianLanguage : UInt32
+
+pub let kFontBurmeseLanguage : UInt32
+
+pub let kFontBurmeseScript : UInt32
+
+pub let kFontByelorussianLanguage : UInt32
+
+pub let kFontCatalanLanguage : UInt32
+
+pub let kFontChewaLanguage : UInt32
+
+pub let kFontChineseScript : UInt32
+
+pub let kFontCopyrightName : UInt32
+
+pub let kFontCroatianLanguage : UInt32
+
+pub let kFontCustom16BitScript : UInt32
+
+pub let kFontCustom816BitScript : UInt32
+
+pub let kFontCustom8BitScript : UInt32
+
+pub let kFontCustomPlatform : UInt32
+
+pub let kFontCyrillicScript : UInt32
+
+pub let kFontCzechLanguage : UInt32
+
+pub let kFontDanishLanguage : UInt32
+
+pub let kFontDescriptionName : UInt32
+
+pub let kFontDesignerName : UInt32
+
+pub let kFontDesignerURLName : UInt32
+
+pub let kFontDevanagariScript : UInt32
+
+pub let kFontDutchLanguage : UInt32
+
+pub let kFontDzongkhaLanguage : UInt32
+
+pub let kFontEastEuropeanRomanScript : UInt32
+
+pub let kFontEnglishLanguage : UInt32
+
+pub let kFontEsperantoLanguage : UInt32
+
+pub let kFontEstonianLanguage : UInt32
+
+pub let kFontEthiopicScript : UInt32
+
+pub let kFontExtendedArabicScript : UInt32
+
+pub let kFontFaeroeseLanguage : UInt32
+
+pub let kFontFamilyName : UInt32
+
+pub let kFontFarsiLanguage : UInt32
+
+pub let kFontFinnishLanguage : UInt32
+
+pub let kFontFlemishLanguage : UInt32
+
+pub let kFontFrenchLanguage : UInt32
+
+pub let kFontFullName : UInt32
+
+pub let kFontGallaLanguage : UInt32
+
+pub let kFontGeezScript : UInt32
+
+pub let kFontGeorgianLanguage : UInt32
+
+pub let kFontGeorgianScript : UInt32
+
+pub let kFontGermanLanguage : UInt32
+
+pub let kFontGreekLanguage : UInt32
+
+pub let kFontGreekScript : UInt32
+
+pub let kFontGuaraniLanguage : UInt32
+
+pub let kFontGujaratiLanguage : UInt32
+
+pub let kFontGujaratiScript : UInt32
+
+pub let kFontGurmukhiScript : UInt32
+
+pub let kFontHebrewLanguage : UInt32
+
+pub let kFontHebrewScript : UInt32
+
+pub let kFontHindiLanguage : UInt32
+
+pub let kFontHungarianLanguage : UInt32
+
+pub let kFontISO10646_1993Semantics : UInt32
+
+pub let kFontIcelandicLanguage : UInt32
+
+pub let kFontIndonesianLanguage : UInt32
+
+pub let kFontIrishLanguage : UInt32
+
+pub let kFontItalianLanguage : UInt32
+
+pub let kFontJapaneseLanguage : UInt32
+
+pub let kFontJapaneseScript : UInt32
+
+pub let kFontJavaneseRomLanguage : UInt32
+
+pub let kFontKannadaLanguage : UInt32
+
+pub let kFontKannadaScript : UInt32
+
+pub let kFontKashmiriLanguage : UInt32
+
+pub let kFontKazakhLanguage : UInt32
+
+pub let kFontKhmerLanguage : UInt32
+
+pub let kFontKhmerScript : UInt32
+
+pub let kFontKirghizLanguage : UInt32
+
+pub let kFontKoreanLanguage : UInt32
+
+pub let kFontKoreanScript : UInt32
+
+pub let kFontKurdishLanguage : UInt32
+
+pub let kFontLaoLanguage : UInt32
+
+pub let kFontLaotianScript : UInt32
+
+pub let kFontLappishLanguage : UInt32
+
+pub let kFontLastReservedName : UInt32
+
+pub let kFontLatinLanguage : UInt32
+
+pub let kFontLatvianLanguage : UInt32
+
+pub let kFontLettishLanguage : UInt32
+
+pub let kFontLicenseDescriptionName : UInt32
+
+pub let kFontLicenseInfoURLName : UInt32
+
+pub let kFontLithuanianLanguage : UInt32
+
+pub let kFontMacCompatibleFullName : UInt32
+
+pub let kFontMacedonianLanguage : UInt32
+
+pub let kFontMacintoshPlatform : UInt32
+
+pub let kFontMalagasyLanguage : UInt32
+
+pub let kFontMalayArabicLanguage : UInt32
+
+pub let kFontMalayRomanLanguage : UInt32
+
+pub let kFontMalayalamLanguage : UInt32
+
+pub let kFontMalayalamScript : UInt32
+
+pub let kFontMalteseLanguage : UInt32
+
+pub let kFontManufacturerName : UInt32
+
+pub let kFontMarathiLanguage : UInt32
+
+pub let kFontMicrosoftPlatform : UInt32
+
+pub let kFontMicrosoftStandardScript : UInt32
+
+pub let kFontMicrosoftSymbolScript : UInt32
+
+pub let kFontMicrosoftUCS4Script : UInt32
+
+pub let kFontMoldavianLanguage : UInt32
+
+pub let kFontMongolianCyrLanguage : UInt32
+
+pub let kFontMongolianLanguage : UInt32
+
+pub let kFontMongolianScript : UInt32
+
+pub let kFontNepaliLanguage : UInt32
+
+pub let kFontNoLanguageCode : UInt32
+
+pub let kFontNoNameCode : UInt32
+
+pub let kFontNoPlatformCode : UInt32
+
+pub let kFontNoScriptCode : UInt32
+
+pub let kFontNorwegianLanguage : UInt32
+
+pub let kFontOriyaLanguage : UInt32
+
+pub let kFontOriyaScript : UInt32
+
+pub let kFontOromoLanguage : UInt32
+
+pub let kFontPashtoLanguage : UInt32
+
+pub let kFontPersianLanguage : UInt32
+
+pub let kFontPolishLanguage : UInt32
+
+pub let kFontPortugueseLanguage : UInt32
+
+pub let kFontPostScriptCIDName : UInt32
+
+pub let kFontPostscriptName : UInt32
+
+pub let kFontPreferredFamilyName : UInt32
+
+pub let kFontPreferredSubfamilyName : UInt32
+
+pub let kFontPunjabiLanguage : UInt32
+
+pub let kFontQuechuaLanguage : UInt32
+
+pub let kFontRSymbolScript : UInt32
+
+pub let kFontReservedPlatform : UInt32
+
+pub let kFontRomanScript : UInt32
+
+pub let kFontRomanianLanguage : UInt32
+
+pub let kFontRuandaLanguage : UInt32
+
+pub let kFontRundiLanguage : UInt32
+
+pub let kFontRussian : UInt32
+
+pub let kFontRussianLanguage : UInt32
+
+pub let kFontSaamiskLanguage : UInt32
+
+pub let kFontSampleTextName : UInt32
+
+pub let kFontSanskritLanguage : UInt32
+
+pub let kFontSerbianLanguage : UInt32
+
+pub let kFontSimpChineseLanguage : UInt32
+
+pub let kFontSimpleChineseScript : UInt32
+
+pub let kFontSindhiLanguage : UInt32
+
+pub let kFontSindhiScript : UInt32
+
+pub let kFontSinhaleseLanguage : UInt32
+
+pub let kFontSinhaleseScript : UInt32
+
+pub let kFontSlavicScript : UInt32
+
+pub let kFontSlovakLanguage : UInt32
+
+pub let kFontSlovenianLanguage : UInt32
+
+pub let kFontSomaliLanguage : UInt32
+
+pub let kFontSpanishLanguage : UInt32
+
+pub let kFontStyleName : UInt32
+
+pub let kFontSundaneseRomLanguage : UInt32
+
+pub let kFontSwahiliLanguage : UInt32
+
+pub let kFontSwedishLanguage : UInt32
+
+pub let kFontTagalogLanguage : UInt32
+
+pub let kFontTajikiLanguage : UInt32
+
+pub let kFontTamilLanguage : UInt32
+
+pub let kFontTamilScript : UInt32
+
+pub let kFontTatarLanguage : UInt32
+
+pub let kFontTeluguLanguage : UInt32
+
+pub let kFontTeluguScript : UInt32
+
+pub let kFontThaiLanguage : UInt32
+
+pub let kFontThaiScript : UInt32
+
+pub let kFontTibetanLanguage : UInt32
+
+pub let kFontTibetanScript : UInt32
+
+pub let kFontTigrinyaLanguage : UInt32
+
+pub let kFontTradChineseLanguage : UInt32
+
+pub let kFontTrademarkName : UInt32
+
+pub let kFontTraditionalChineseScript : UInt32
+
+pub let kFontTurkishLanguage : UInt32
+
+pub let kFontTurkmenLanguage : UInt32
+
+pub let kFontUighurLanguage : UInt32
+
+pub let kFontUkrainianLanguage : UInt32
+
+pub let kFontUnicodeDefaultSemantics : UInt32
+
+pub let kFontUnicodePlatform : UInt32
+
+pub let kFontUnicodeV1_1Semantics : UInt32
+
+pub let kFontUnicodeV2_0BMPOnlySemantics : UInt32
+
+pub let kFontUnicodeV2_0FullCoverageSemantics : UInt32
+
+pub let kFontUnicodeV4_0VariationSequenceSemantics : UInt32
+
+pub let kFontUnicode_FullRepertoire : UInt32
+
+pub let kFontUninterpretedScript : UInt32
+
+pub let kFontUniqueName : UInt32
+
+pub let kFontUrduLanguage : UInt32
+
+pub let kFontUzbekLanguage : UInt32
+
+pub let kFontVendorURLName : UInt32
+
+pub let kFontVersionName : UInt32
+
+pub let kFontVietnameseLanguage : UInt32
+
+pub let kFontVietnameseScript : UInt32
+
+pub let kFontWelshLanguage : UInt32
+
+pub let kFontYiddishLanguage : UInt32
+
+pub let kFormInterrobangOffSelector : UInt32
+
+pub let kFormInterrobangOnSelector : UInt32
+
+pub let kFractionsType : Int32
+
+pub let kFullWidthCJKRomanSelector : UInt32
+
+pub let kFullWidthIdeographsSelector : UInt32
+
+pub let kFullWidthKanaSelector : UInt32
+
+pub let kHalfWidthCJKRomanSelector : UInt32
+
+pub let kHalfWidthIdeographsSelector : UInt32
+
+pub let kHalfWidthTextSelector : UInt32
+
+pub let kHanjaToHangulAltOneSelector : UInt32
+
+pub let kHanjaToHangulAltThreeSelector : UInt32
+
+pub let kHanjaToHangulAltTwoSelector : UInt32
+
+pub let kHanjaToHangulSelector : UInt32
+
+pub let kHideDiacriticsSelector : UInt32
+
+pub let kHiraganaToKatakanaSelector : UInt32
+
+pub let kHistoricalLigaturesOffSelector : UInt32
+
+pub let kHistoricalLigaturesOnSelector : UInt32
+
+pub let kHojoCharactersSelector : UInt32
+
+pub let kHyphenToEnDashOffSelector : UInt32
+
+pub let kHyphenToEnDashOnSelector : UInt32
+
+pub let kHyphenToMinusOffSelector : UInt32
+
+pub let kHyphenToMinusOnSelector : UInt32
+
+pub let kHyphensToEmDashOffSelector : UInt32
+
+pub let kHyphensToEmDashOnSelector : UInt32
+
+pub let kIdeographicAltFiveSelector : UInt32
+
+pub let kIdeographicAltFourSelector : UInt32
+
+pub let kIdeographicAltOneSelector : UInt32
+
+pub let kIdeographicAltThreeSelector : UInt32
+
+pub let kIdeographicAltTwoSelector : UInt32
+
+pub let kIdeographicAlternativesType : Int32
+
+pub let kIdeographicSpacingType : Int32
+
+pub let kIlluminatedCapsSelector : UInt32
+
+pub let kInequalityLigaturesOffSelector : UInt32
+
+pub let kInequalityLigaturesOnSelector : UInt32
+
+pub let kInferiorsSelector : UInt32
+
+pub let kInitialCapsAndSmallCapsSelector : UInt32
+
+pub let kInitialCapsSelector : UInt32
+
+pub let kInternationalSymbolsSelector : UInt32
+
+pub let kInvertedBoxAnnotationSelector : UInt32
+
+pub let kInvertedCircleAnnotationSelector : UInt32
+
+pub let kInvertedRoundedBoxAnnotationSelector : UInt32
+
+pub let kItalicCJKRomanType : Int32
+
+pub let kJIS1978CharactersSelector : UInt32
+
+pub let kJIS1983CharactersSelector : UInt32
+
+pub let kJIS1990CharactersSelector : UInt32
+
+pub let kJIS2004CharactersSelector : UInt32
+
+pub let kJUSTCurrentVersion : UInt32
+
+pub let kJUSTKashidaPriority : UInt32
+
+pub let kJUSTLetterPriority : UInt32
+
+pub let kJUSTNullPriority : UInt32
+
+pub let kJUSTOverrideLimits : UInt32
+
+pub let kJUSTOverridePriority : UInt32
+
+pub let kJUSTOverrideUnlimited : UInt32
+
+pub let kJUSTPriorityCount : UInt32
+
+pub let kJUSTPriorityMask : UInt32
+
+pub let kJUSTSpacePriority : UInt32
+
+pub let kJUSTStandardFormat : UInt32
+
+pub let kJUSTTag : UInt32
+
+pub let kJUSTUnlimited : UInt32
+
+pub let kJUSTnoGlyphcode : UInt32
+
+pub let kJUSTpcConditionalAddAction : UInt32
+
+pub let kJUSTpcDecompositionAction : UInt32
+
+pub let kJUSTpcDuctilityAction : UInt32
+
+pub let kJUSTpcGlyphRepeatAddAction : UInt32
+
+pub let kJUSTpcGlyphStretchAction : UInt32
+
+pub let kJUSTpcUnconditionalAddAction : UInt32
+
+pub let kKERNCrossStream : UInt32
+
+pub let kKERNCrossStreamResetNote : UInt32
+
+pub let kKERNCurrentVersion : UInt32
+
+pub let kKERNFormatMask : UInt32
+
+pub let kKERNIndexArray : UInt32
+
+pub let kKERNLineEndKerning : UInt32
+
+pub let kKERNLineStart : UInt32
+
+pub let kKERNNoCrossKerning : UInt32
+
+pub let kKERNNoStakeNote : UInt32
+
+pub let kKERNNotApplied : UInt32
+
+pub let kKERNNotesRequested : UInt32
+
+pub let kKERNOrderedList : UInt32
+
+pub let kKERNResetCrossStream : UInt32
+
+pub let kKERNSimpleArray : UInt32
+
+pub let kKERNStateTable : UInt32
+
+pub let kKERNTag : UInt32
+
+pub let kKERNUnusedBits : UInt32
+
+pub let kKERNVariation : UInt32
+
+pub let kKERNVertical : UInt32
+
+pub let kKERXActionOffsetMask : UInt32
+
+pub let kKERXActionTypeAnchorPoints : UInt32
+
+pub let kKERXActionTypeControlPoints : UInt32
+
+pub let kKERXActionTypeCoordinates : UInt32
+
+pub let kKERXActionTypeMask : UInt32
+
+pub let kKERXControlPoint : UInt32
+
+pub let kKERXCrossStream : Int32
+
+pub let kKERXCrossStreamResetNote : UInt32
+
+pub let kKERXCurrentVersion : Int32
+
+pub let kKERXDescending : Int32
+
+pub let kKERXFormatMask : Int32
+
+pub let kKERXIndexArray : UInt32
+
+pub let kKERXLineEndKerning : UInt32
+
+pub let kKERXLineStart : UInt32
+
+pub let kKERXNoCrossKerning : UInt32
+
+pub let kKERXNoStakeNote : UInt32
+
+pub let kKERXNotApplied : UInt32
+
+pub let kKERXNotesRequested : UInt32
+
+pub let kKERXOrderedList : UInt32
+
+pub let kKERXResetCrossStream : Int32
+
+pub let kKERXSimpleArray : UInt32
+
+pub let kKERXStateTable : UInt32
+
+pub let kKERXTag : Int32
+
+pub let kKERXUnusedBits : Int32
+
+pub let kKERXUnusedFlags : UInt32
+
+pub let kKERXValuesAreLong : UInt32
+
+pub let kKERXVariation : Int32
+
+pub let kKERXVertical : Int32
+
+pub let kKanaSpacingType : Int32
+
+pub let kKanaToRomanizationSelector : UInt32
+
+pub let kKatakanaToHiraganaSelector : UInt32
+
+pub let kLCARCtlPointFormat : UInt32
+
+pub let kLCARCurrentVersion : UInt32
+
+pub let kLCARLinearFormat : UInt32
+
+pub let kLCARTag : UInt32
+
+pub let kLTAGCurrentVersion : UInt32
+
+pub let kLanguageTagType : Int32
+
+pub let kLastFeatureType : Int32
+
+pub let kLetterCaseType : Int32
+
+pub let kLigaturesType : Int32
+
+pub let kLineFinalSwashesOffSelector : UInt32
+
+pub let kLineFinalSwashesOnSelector : UInt32
+
+pub let kLineInitialSwashesOffSelector : UInt32
+
+pub let kLineInitialSwashesOnSelector : UInt32
+
+pub let kLinguisticRearrangementOffSelector : UInt32
+
+pub let kLinguisticRearrangementOnSelector : UInt32
+
+pub let kLinguisticRearrangementType : Int32
+
+pub let kLogosOffSelector : UInt32
+
+pub let kLogosOnSelector : UInt32
+
+pub let kLowerCaseNumbersSelector : UInt32
+
+pub let kLowerCasePetiteCapsSelector : UInt32
+
+pub let kLowerCaseSmallCapsSelector : UInt32
+
+pub let kLowerCaseType : Int32
+
+pub let kMORTContextualType : Int32
+
+pub let kMORTCoverDescending : Int32
+
+pub let kMORTCoverIgnoreVertical : Int32
+
+pub let kMORTCoverTypeMask : Int32
+
+pub let kMORTCoverVertical : Int32
+
+pub let kMORTCurrInsertBefore : Int32
+
+pub let kMORTCurrInsertCountMask : Int32
+
+pub let kMORTCurrInsertCountShift : Int32
+
+pub let kMORTCurrInsertKashidaLike : Int32
+
+pub let kMORTCurrJustTableCountMask : Int32
+
+pub let kMORTCurrJustTableCountShift : Int32
+
+pub let kMORTCurrentVersion : Int32
+
+pub let kMORTDoInsertionsBefore : Int32
+
+pub let kMORTInsertionType : Int32
+
+pub let kMORTInsertionsCountMask : Int32
+
+pub let kMORTIsSplitVowelPiece : Int32
+
+pub let kMORTLigFormOffsetMask : Int32
+
+pub let kMORTLigFormOffsetShift : Int32
+
+pub let kMORTLigLastAction : Int32
+
+pub let kMORTLigStoreLigature : Int32
+
+pub let kMORTLigatureType : Int32
+
+pub let kMORTMarkInsertBefore : Int32
+
+pub let kMORTMarkInsertCountMask : Int32
+
+pub let kMORTMarkInsertCountShift : Int32
+
+pub let kMORTMarkInsertKashidaLike : Int32
+
+pub let kMORTMarkJustTableCountMask : Int32
+
+pub let kMORTMarkJustTableCountShift : Int32
+
+pub let kMORTRearrangementType : Int32
+
+pub let kMORTSwashType : Int32
+
+pub let kMORTTag : Int32
+
+pub let kMORTraCDx : Int32
+
+pub let kMORTraCDxA : Int32
+
+pub let kMORTraCDxAB : Int32
+
+pub let kMORTraCDxBA : Int32
+
+pub let kMORTraDCx : Int32
+
+pub let kMORTraDCxA : Int32
+
+pub let kMORTraDCxAB : Int32
+
+pub let kMORTraDCxBA : Int32
+
+pub let kMORTraDx : Int32
+
+pub let kMORTraDxA : Int32
+
+pub let kMORTraDxAB : Int32
+
+pub let kMORTraDxBA : Int32
+
+pub let kMORTraNoAction : Int32
+
+pub let kMORTraxA : Int32
+
+pub let kMORTraxAB : Int32
+
+pub let kMORTraxBA : Int32
+
+pub let kMORXCoverDescending : Int32
+
+pub let kMORXCoverIgnoreVertical : Int32
+
+pub let kMORXCoverLogicalOrder : Int32
+
+pub let kMORXCoverTypeMask : Int32
+
+pub let kMORXCoverVertical : Int32
+
+pub let kMORXCurrentVersion : Int32
+
+pub let kMORXTag : Int32
+
+pub let kMathSymbolsSelector : UInt32
+
+pub let kMathematicalExtrasType : Int32
+
+pub let kMathematicalGreekOffSelector : UInt32
+
+pub let kMathematicalGreekOnSelector : UInt32
+
+pub let kMonospacedNumbersSelector : UInt32
+
+pub let kMonospacedTextSelector : UInt32
+
+pub let kNLCCharactersSelector : UInt32
+
+pub let kNoAlternatesSelector : UInt32
+
+pub let kNoAnnotationSelector : UInt32
+
+pub let kNoCJKItalicRomanSelector : UInt32
+
+pub let kNoCJKSymbolAlternativesSelector : UInt32
+
+pub let kNoFractionsSelector : UInt32
+
+pub let kNoIdeographicAlternativesSelector : UInt32
+
+pub let kNoOrnamentsSelector : UInt32
+
+pub let kNoRubyKanaSelector : UInt32
+
+pub let kNoStyleOptionsSelector : UInt32
+
+pub let kNoStylisticAlternatesSelector : UInt32
+
+pub let kNoTransliterationSelector : UInt32
+
+pub let kNonFinalSwashesOffSelector : UInt32
+
+pub let kNonFinalSwashesOnSelector : UInt32
+
+pub let kNormalPositionSelector : UInt32
+
+pub let kNumberCaseType : Int32
+
+pub let kNumberSpacingType : Int32
+
+pub let kOPBDControlPointFormat : UInt32
+
+pub let kOPBDCurrentVersion : UInt32
+
+pub let kOPBDDistanceFormat : UInt32
+
+pub let kOPBDTag : UInt32
+
+pub let kOrdinalsSelector : UInt32
+
+pub let kOrnamentSetsType : Int32
+
+pub let kOverlappingCharactersType : Int32
+
+pub let kPROPALDirectionClass : UInt32
+
+pub let kPROPANDirectionClass : UInt32
+
+pub let kPROPBNDirectionClass : UInt32
+
+pub let kPROPCSDirectionClass : UInt32
+
+pub let kPROPCanHangLTMask : UInt32
+
+pub let kPROPCanHangRBMask : UInt32
+
+pub let kPROPCurrentVersion : UInt32
+
+pub let kPROPDirectionMask : UInt32
+
+pub let kPROPENDirectionClass : UInt32
+
+pub let kPROPESDirectionClass : UInt32
+
+pub let kPROPETDirectionClass : UInt32
+
+pub let kPROPIsFloaterMask : UInt32
+
+pub let kPROPLDirectionClass : UInt32
+
+pub let kPROPLREDirectionClass : UInt32
+
+pub let kPROPLRODirectionClass : UInt32
+
+pub let kPROPNSMDirectionClass : UInt32
+
+pub let kPROPNumDirectionClasses : UInt32
+
+pub let kPROPONDirectionClass : UInt32
+
+pub let kPROPPDFDirectionClass : UInt32
+
+pub let kPROPPSDirectionClass : UInt32
+
+pub let kPROPPairOffsetMask : UInt32
+
+pub let kPROPPairOffsetShift : UInt32
+
+pub let kPROPPairOffsetSign : UInt32
+
+pub let kPROPRDirectionClass : UInt32
+
+pub let kPROPRLEDirectionClass : UInt32
+
+pub let kPROPRLODirectionClass : UInt32
+
+pub let kPROPRightConnectMask : UInt32
+
+pub let kPROPSDirectionClass : UInt32
+
+pub let kPROPSENDirectionClass : UInt32
+
+pub let kPROPTag : UInt32
+
+pub let kPROPUseRLPairMask : UInt32
+
+pub let kPROPWSDirectionClass : UInt32
+
+pub let kPROPZeroReserved : UInt32
+
+pub let kParenthesisAnnotationSelector : UInt32
+
+pub let kPartiallyConnectedSelector : UInt32
+
+pub let kPeriodAnnotationSelector : UInt32
+
+pub let kPeriodsToEllipsisOffSelector : UInt32
+
+pub let kPeriodsToEllipsisOnSelector : UInt32
+
+pub let kPiCharactersSelector : UInt32
+
+pub let kPreventOverlapOffSelector : UInt32
+
+pub let kPreventOverlapOnSelector : UInt32
+
+pub let kProportionalCJKRomanSelector : UInt32
+
+pub let kProportionalIdeographsSelector : UInt32
+
+pub let kProportionalKanaSelector : UInt32
+
+pub let kProportionalNumbersSelector : UInt32
+
+pub let kProportionalTextSelector : UInt32
+
+pub let kQuarterWidthNumbersSelector : UInt32
+
+pub let kQuarterWidthTextSelector : UInt32
+
+pub let kRareLigaturesOffSelector : UInt32
+
+pub let kRareLigaturesOnSelector : UInt32
+
+pub let kRebusPicturesOffSelector : UInt32
+
+pub let kRebusPicturesOnSelector : UInt32
+
+pub let kRequiredLigaturesOffSelector : UInt32
+
+pub let kRequiredLigaturesOnSelector : UInt32
+
+pub let kRomanNumeralAnnotationSelector : UInt32
+
+pub let kRomanizationToHiraganaSelector : UInt32
+
+pub let kRomanizationToKatakanaSelector : UInt32
+
+pub let kRoundedBoxAnnotationSelector : UInt32
+
+pub let kRubyKanaOffSelector : UInt32
+
+pub let kRubyKanaOnSelector : UInt32
+
+pub let kRubyKanaSelector : UInt32
+
+pub let kRubyKanaType : Int32
+
+pub let kSFNTLookupSegmentArray : UInt32
+
+pub let kSFNTLookupSegmentSingle : UInt32
+
+pub let kSFNTLookupSimpleArray : UInt32
+
+pub let kSFNTLookupSingleTable : UInt32
+
+pub let kSFNTLookupTrimmedArray : UInt32
+
+pub let kSFNTLookupVector : UInt32
+
+pub let kSTClassDeletedGlyph : UInt32
+
+pub let kSTClassEndOfLine : UInt32
+
+pub let kSTClassEndOfText : UInt32
+
+pub let kSTClassOutOfBounds : UInt32
+
+pub let kSTKCrossStreamReset : UInt32
+
+pub let kSTLigActionMask : UInt32
+
+pub let kSTMarkEnd : UInt32
+
+pub let kSTNoAdvance : UInt32
+
+pub let kSTRearrVerbMask : UInt32
+
+pub let kSTSetMark : UInt32
+
+pub let kSTXHasLigAction : UInt32
+
+pub let kScientificInferiorsSelector : UInt32
+
+pub let kShowDiacriticsSelector : UInt32
+
+pub let kSimplifiedCharactersSelector : UInt32
+
+pub let kSlashToDivideOffSelector : UInt32
+
+pub let kSlashToDivideOnSelector : UInt32
+
+pub let kSlashedZeroOffSelector : UInt32
+
+pub let kSlashedZeroOnSelector : UInt32
+
+pub let kSmallCapsSelector : UInt32
+
+pub let kSmartQuotesOffSelector : UInt32
+
+pub let kSmartQuotesOnSelector : UInt32
+
+pub let kSmartSwashType : Int32
+
+pub let kSquaredLigaturesOffSelector : UInt32
+
+pub let kSquaredLigaturesOnSelector : UInt32
+
+pub let kStyleOptionsType : Int32
+
+pub let kStylisticAltEightOffSelector : UInt32
+
+pub let kStylisticAltEightOnSelector : UInt32
+
+pub let kStylisticAltEighteenOffSelector : UInt32
+
+pub let kStylisticAltEighteenOnSelector : UInt32
+
+pub let kStylisticAltElevenOffSelector : UInt32
+
+pub let kStylisticAltElevenOnSelector : UInt32
+
+pub let kStylisticAltFifteenOffSelector : UInt32
+
+pub let kStylisticAltFifteenOnSelector : UInt32
+
+pub let kStylisticAltFiveOffSelector : UInt32
+
+pub let kStylisticAltFiveOnSelector : UInt32
+
+pub let kStylisticAltFourOffSelector : UInt32
+
+pub let kStylisticAltFourOnSelector : UInt32
+
+pub let kStylisticAltFourteenOffSelector : UInt32
+
+pub let kStylisticAltFourteenOnSelector : UInt32
+
+pub let kStylisticAltNineOffSelector : UInt32
+
+pub let kStylisticAltNineOnSelector : UInt32
+
+pub let kStylisticAltNineteenOffSelector : UInt32
+
+pub let kStylisticAltNineteenOnSelector : UInt32
+
+pub let kStylisticAltOneOffSelector : UInt32
+
+pub let kStylisticAltOneOnSelector : UInt32
+
+pub let kStylisticAltSevenOffSelector : UInt32
+
+pub let kStylisticAltSevenOnSelector : UInt32
+
+pub let kStylisticAltSeventeenOffSelector : UInt32
+
+pub let kStylisticAltSeventeenOnSelector : UInt32
+
+pub let kStylisticAltSixOffSelector : UInt32
+
+pub let kStylisticAltSixOnSelector : UInt32
+
+pub let kStylisticAltSixteenOffSelector : UInt32
+
+pub let kStylisticAltSixteenOnSelector : UInt32
+
+pub let kStylisticAltTenOffSelector : UInt32
+
+pub let kStylisticAltTenOnSelector : UInt32
+
+pub let kStylisticAltThirteenOffSelector : UInt32
+
+pub let kStylisticAltThirteenOnSelector : UInt32
+
+pub let kStylisticAltThreeOffSelector : UInt32
+
+pub let kStylisticAltThreeOnSelector : UInt32
+
+pub let kStylisticAltTwelveOffSelector : UInt32
+
+pub let kStylisticAltTwelveOnSelector : UInt32
+
+pub let kStylisticAltTwentyOffSelector : UInt32
+
+pub let kStylisticAltTwentyOnSelector : UInt32
+
+pub let kStylisticAltTwoOffSelector : UInt32
+
+pub let kStylisticAltTwoOnSelector : UInt32
+
+pub let kStylisticAlternativesType : Int32
+
+pub let kSubstituteVerticalFormsOffSelector : UInt32
+
+pub let kSubstituteVerticalFormsOnSelector : UInt32
+
+pub let kSuperiorsSelector : UInt32
+
+pub let kSwashAlternatesOffSelector : UInt32
+
+pub let kSwashAlternatesOnSelector : UInt32
+
+pub let kSymbolLigaturesOffSelector : UInt32
+
+pub let kSymbolLigaturesOnSelector : UInt32
+
+pub let kTRAKCurrentVersion : UInt32
+
+pub let kTRAKTag : UInt32
+
+pub let kTRAKUniformFormat : UInt32
+
+pub let kTallCapsSelector : UInt32
+
+pub let kTextSpacingType : Int32
+
+pub let kThirdWidthNumbersSelector : UInt32
+
+pub let kThirdWidthTextSelector : UInt32
+
+pub let kTitlingCapsSelector : UInt32
+
+pub let kTraditionalAltFiveSelector : UInt32
+
+pub let kTraditionalAltFourSelector : UInt32
+
+pub let kTraditionalAltOneSelector : UInt32
+
+pub let kTraditionalAltThreeSelector : UInt32
+
+pub let kTraditionalAltTwoSelector : UInt32
+
+pub let kTraditionalCharactersSelector : UInt32
+
+pub let kTraditionalNamesCharactersSelector : UInt32
+
+pub let kTranscodingCompositionOffSelector : UInt32
+
+pub let kTranscodingCompositionOnSelector : UInt32
+
+pub let kTransliterationType : Int32
+
+pub let kTypographicExtrasType : Int32
+
+pub let kUnconnectedSelector : UInt32
+
+pub let kUnicodeDecompositionType : Int32
+
+pub let kUpperAndLowerCaseSelector : UInt32
+
+pub let kUpperCaseNumbersSelector : UInt32
+
+pub let kUpperCasePetiteCapsSelector : UInt32
+
+pub let kUpperCaseSmallCapsSelector : UInt32
+
+pub let kUpperCaseType : Int32
+
+pub let kVerticalFractionsSelector : UInt32
+
+pub let kVerticalPositionType : Int32
+
+pub let kVerticalSubstitutionType : Int32
+
+pub let kWordFinalSwashesOffSelector : UInt32
+
+pub let kWordFinalSwashesOnSelector : UInt32
+
+pub let kWordInitialSwashesOffSelector : UInt32
+
+pub let kWordInitialSwashesOnSelector : UInt32
+
+pub fn k_ct_adaptive_image_provider_attribute_name() -> @CoreFoundation.CFString?
+
+pub fn k_ct_background_color_attribute_name() -> @CoreFoundation.CFString?
+
+pub fn k_ct_baseline_class_attribute_name() -> @CoreFoundation.CFString?
+
+pub fn k_ct_baseline_class_hanging() -> @CoreFoundation.CFString?
+
+pub fn k_ct_baseline_class_ideographic_centered() -> @CoreFoundation.CFString?
+
+pub fn k_ct_baseline_class_ideographic_high() -> @CoreFoundation.CFString?
+
+pub fn k_ct_baseline_class_ideographic_low() -> @CoreFoundation.CFString?
+
+pub fn k_ct_baseline_class_math() -> @CoreFoundation.CFString?
+
+pub fn k_ct_baseline_class_roman() -> @CoreFoundation.CFString?
+
+pub fn k_ct_baseline_info_attribute_name() -> @CoreFoundation.CFString?
+
+pub fn k_ct_baseline_offset_attribute_name() -> @CoreFoundation.CFString?
+
+pub fn k_ct_baseline_original_font() -> @CoreFoundation.CFString?
+
+pub fn k_ct_baseline_reference_font() -> @CoreFoundation.CFString?
+
+pub fn k_ct_baseline_reference_info_attribute_name() -> @CoreFoundation.CFString?
+
+pub fn k_ct_character_shape_attribute_name() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_attribute_name() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_baseline_adjust_attribute() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_cascade_list_attribute() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_character_set_attribute() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_collection_disallow_auto_activation_option() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_collection_include_disabled_fonts_option() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_collection_remove_duplicates_option() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_copyright_name_key() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_description_name_key() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_descriptor_language_attribute() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_descriptor_matching_current_asset_size() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_descriptor_matching_descriptors() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_descriptor_matching_error() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_descriptor_matching_percentage() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_descriptor_matching_result() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_descriptor_matching_source_descriptor() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_descriptor_matching_total_asset_size() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_descriptor_matching_total_downloaded_size() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_designer_name_key() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_designer_url_name_key() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_display_name_attribute() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_downloadable_attribute() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_downloaded_attribute() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_enabled_attribute() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_family_name_attribute() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_family_name_key() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_feature_sample_text_key() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_feature_selector_default_key() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_feature_selector_identifier_key() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_feature_selector_name_key() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_feature_selector_setting_key() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_feature_settings_attribute() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_feature_tooltip_text_key() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_feature_type_exclusive_key() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_feature_type_identifier_key() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_feature_type_name_key() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_feature_type_selectors_key() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_features_attribute() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_fixed_advance_attribute() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_format_attribute() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_full_name_key() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_languages_attribute() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_license_name_key() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_license_url_name_key() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_macintosh_encodings_attribute() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_manager_bundle_identifier() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_manager_error_domain() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_manager_error_font_asset_name_key() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_manager_error_font_descriptors_key() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_manager_error_font_urls_key() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_manager_registered_fonts_changed_notification() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_manufacturer_name_key() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_matrix_attribute() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_name_attribute() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_open_type_feature_tag() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_open_type_feature_value() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_optical_size_attribute() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_orientation_attribute() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_post_script_cid_name_key() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_post_script_name_key() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_priority_attribute() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_registration_scope_attribute() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_registration_user_info_attribute() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_sample_text_name_key() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_size_attribute() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_slant_trait() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_style_name_attribute() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_style_name_key() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_sub_family_name_key() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_symbolic_trait() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_trademark_name_key() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_traits_attribute() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_unique_name_key() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_url_attribute() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_variation_attribute() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_variation_axes_attribute() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_variation_axis_default_value_key() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_variation_axis_hidden_key() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_variation_axis_identifier_key() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_variation_axis_maximum_value_key() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_variation_axis_minimum_value_key() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_variation_axis_name_key() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_vendor_url_name_key() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_version_name_key() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_weight_trait() -> @CoreFoundation.CFString?
+
+pub fn k_ct_font_width_trait() -> @CoreFoundation.CFString?
+
+pub fn k_ct_foreground_color_attribute_name() -> @CoreFoundation.CFString?
+
+pub fn k_ct_foreground_color_from_context_attribute_name() -> @CoreFoundation.CFString?
+
+pub fn k_ct_frame_clipping_paths_attribute_name() -> @CoreFoundation.CFString?
+
+pub fn k_ct_frame_path_clipping_path_attribute_name() -> @CoreFoundation.CFString?
+
+pub fn k_ct_frame_path_fill_rule_attribute_name() -> @CoreFoundation.CFString?
+
+pub fn k_ct_frame_path_width_attribute_name() -> @CoreFoundation.CFString?
+
+pub fn k_ct_frame_progression_attribute_name() -> @CoreFoundation.CFString?
+
+pub fn k_ct_glyph_info_attribute_name() -> @CoreFoundation.CFString?
+
+pub fn k_ct_horizontal_in_vertical_forms_attribute_name() -> @CoreFoundation.CFString?
+
+pub fn k_ct_kern_attribute_name() -> @CoreFoundation.CFString?
+
+pub fn k_ct_language_attribute_name() -> @CoreFoundation.CFString?
+
+pub fn k_ct_ligature_attribute_name() -> @CoreFoundation.CFString?
+
+pub fn k_ct_paragraph_style_attribute_name() -> @CoreFoundation.CFString?
+
+pub fn k_ct_ruby_annotation_attribute_name() -> @CoreFoundation.CFString?
+
+pub fn k_ct_ruby_annotation_scale_to_fit_attribute_name() -> @CoreFoundation.CFString?
+
+pub fn k_ct_ruby_annotation_size_factor_attribute_name() -> @CoreFoundation.CFString?
+
+pub fn k_ct_run_delegate_attribute_name() -> @CoreFoundation.CFString?
+
+pub fn k_ct_stroke_color_attribute_name() -> @CoreFoundation.CFString?
+
+pub fn k_ct_stroke_width_attribute_name() -> @CoreFoundation.CFString?
+
+pub fn k_ct_superscript_attribute_name() -> @CoreFoundation.CFString?
+
+pub fn k_ct_tab_column_terminators_attribute_name() -> @CoreFoundation.CFString?
+
+pub fn k_ct_tracking_attribute_name() -> @CoreFoundation.CFString?
+
+pub fn k_ct_typesetter_option_allow_unbounded_layout() -> @CoreFoundation.CFString?
+
+pub fn k_ct_typesetter_option_disable_bidi_processing() -> @CoreFoundation.CFString?
+
+pub fn k_ct_typesetter_option_forced_embedding_level() -> @CoreFoundation.CFString?
+
+pub fn k_ct_underline_color_attribute_name() -> @CoreFoundation.CFString?
+
+pub fn k_ct_underline_style_attribute_name() -> @CoreFoundation.CFString?
+
+pub fn k_ct_vertical_forms_attribute_name() -> @CoreFoundation.CFString?
+
+pub fn k_ct_writing_direction_attribute_name() -> @CoreFoundation.CFString?
+
+pub let nameFontTableTag : UInt32
+
+pub let nonGlyphID : UInt32
+
+pub fn null_ctfont() -> CTFont
+
+pub fn null_ctfontcollection() -> CTFontCollection
+
+pub fn null_ctfontdescriptor() -> CTFontDescriptor
+
+pub fn null_ctframe() -> CTFrame
+
+pub fn null_ctframesetter() -> CTFramesetter
+
+pub fn null_ctglyphinfo() -> CTGlyphInfo
+
+pub fn null_ctline() -> CTLine
+
+pub fn null_ctmutablefontcollection() -> CTMutableFontCollection
+
+pub fn null_ctparagraphstyle() -> CTParagraphStyle
+
+pub fn null_ctrubyannotation() -> CTRubyAnnotation
+
+pub fn null_ctrun() -> CTRun
+
+pub fn null_ctrundelegate() -> CTRunDelegate
+
+pub fn null_cttexttab() -> CTTextTab
+
+pub fn null_cttypesetter() -> CTTypesetter
+
+pub let os2FontTableTag : UInt32
+
+pub fn retain_ctfont(CTFont) -> @Objc2Runtime.CFRetained[CTFont]?
+
+pub fn retain_ctfontcollection(CTFontCollection) -> @Objc2Runtime.CFRetained[CTFontCollection]?
+
+pub fn retain_ctfontdescriptor(CTFontDescriptor) -> @Objc2Runtime.CFRetained[CTFontDescriptor]?
+
+pub fn retain_ctframe(CTFrame) -> @Objc2Runtime.CFRetained[CTFrame]?
+
+pub fn retain_ctframesetter(CTFramesetter) -> @Objc2Runtime.CFRetained[CTFramesetter]?
+
+pub fn retain_ctglyphinfo(CTGlyphInfo) -> @Objc2Runtime.CFRetained[CTGlyphInfo]?
+
+pub fn retain_ctline(CTLine) -> @Objc2Runtime.CFRetained[CTLine]?
+
+pub fn retain_ctmutablefontcollection(CTMutableFontCollection) -> @Objc2Runtime.CFRetained[CTMutableFontCollection]?
+
+pub fn retain_ctparagraphstyle(CTParagraphStyle) -> @Objc2Runtime.CFRetained[CTParagraphStyle]?
+
+pub fn retain_ctrubyannotation(CTRubyAnnotation) -> @Objc2Runtime.CFRetained[CTRubyAnnotation]?
+
+pub fn retain_ctrun(CTRun) -> @Objc2Runtime.CFRetained[CTRun]?
+
+pub fn retain_ctrundelegate(CTRunDelegate) -> @Objc2Runtime.CFRetained[CTRunDelegate]?
+
+pub fn retain_cttexttab(CTTextTab) -> @Objc2Runtime.CFRetained[CTTextTab]?
+
+pub fn retain_cttypesetter(CTTypesetter) -> @Objc2Runtime.CFRetained[CTTypesetter]?
+
+pub let sizeof_sfntCMapEncoding : UInt32
+
+pub let sizeof_sfntCMapExtendedSubHeader : UInt32
+
+pub let sizeof_sfntCMapHeader : UInt32
+
+pub let sizeof_sfntCMapSubHeader : UInt32
+
+pub let sizeof_sfntDescriptorHeader : UInt32
+
+pub let sizeof_sfntDirectory : UInt32
+
+pub let sizeof_sfntInstance : UInt32
+
+pub let sizeof_sfntNameHeader : UInt32
+
+pub let sizeof_sfntNameRecord : UInt32
+
+pub let sizeof_sfntVariationAxis : UInt32
+
+pub let sizeof_sfntVariationHeader : UInt32
+
+pub let variationFontTableTag : UInt32
+
+// Errors
+
+// Types and methods
+pub struct CTAdaptiveImageProviding(@Objc2Runtime.Object)
+pub fn CTAdaptiveImageProviding::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CTAdaptiveImageProviding::as_ctadaptiveimageproviding(Self) -> Self
+pub fn CTAdaptiveImageProviding::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] CTAdaptiveImageProviding::cast(S) -> Self?
+pub fn CTAdaptiveImageProviding::equal(Self, Self) -> Bool
+pub fn CTAdaptiveImageProviding::from_object(@Objc2Runtime.Object) -> Self
+pub fn CTAdaptiveImageProviding::hash(Self) -> Int32
+pub fn CTAdaptiveImageProviding::hash_combine(Self, Hasher) -> Unit
+pub fn CTAdaptiveImageProviding::image_for_proposed_size_scale_factor_image_offset_image_size(Self, @CoreFoundation.CGSize, Double) -> (@CoreGraphics.CGImage, @CoreFoundation.CGPoint, @CoreFoundation.CGSize)
+pub fn CTAdaptiveImageProviding::not_equal(Self, Self) -> Bool
+pub fn CTAdaptiveImageProviding::on_image_for_proposed_size(@Objc2Runtime.ClassDecl, (Self, @CoreFoundation.CGSize, Double, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> @CoreGraphics.CGImage?) -> @Objc2Runtime.ClassDecl
+pub fn CTAdaptiveImageProviding::output(Self, &Logger) -> Unit
+pub fn CTAdaptiveImageProviding::static_class() -> @Objc2Runtime.Class?
+pub fn CTAdaptiveImageProviding::tap(Self, (Self) -> Unit) -> Self
+pub fn CTAdaptiveImageProviding::to_string(Self) -> String
+pub impl Eq for CTAdaptiveImageProviding
+pub impl Hash for CTAdaptiveImageProviding
+pub impl Show for CTAdaptiveImageProviding
+pub impl IsCTAdaptiveImageProviding for CTAdaptiveImageProviding
+pub impl @Objc2Runtime.ObjCObject for CTAdaptiveImageProviding
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CTCharacterCollection(UInt16)
+pub fn CTCharacterCollection::adobe_cns1() -> Self
+pub fn CTCharacterCollection::adobe_cns1_character_collection() -> Self
+pub fn CTCharacterCollection::adobe_gb1() -> Self
+pub fn CTCharacterCollection::adobe_gb1_character_collection() -> Self
+pub fn CTCharacterCollection::adobe_japan1() -> Self
+pub fn CTCharacterCollection::adobe_japan1_character_collection() -> Self
+pub fn CTCharacterCollection::adobe_japan2() -> Self
+pub fn CTCharacterCollection::adobe_japan2_character_collection() -> Self
+pub fn CTCharacterCollection::adobe_korea1() -> Self
+pub fn CTCharacterCollection::adobe_korea1_character_collection() -> Self
+pub fn CTCharacterCollection::compare(Self, Self) -> Int32
+pub fn CTCharacterCollection::equal(Self, Self) -> Bool
+pub fn CTCharacterCollection::from_raw(Int64) -> Self
+pub fn CTCharacterCollection::hash(Self) -> Int32
+pub fn CTCharacterCollection::hash_combine(Self, Hasher) -> Unit
+pub fn CTCharacterCollection::identity_mapping() -> Self
+pub fn CTCharacterCollection::identity_mapping_character_collection() -> Self
+pub fn CTCharacterCollection::not_equal(Self, Self) -> Bool
+pub fn CTCharacterCollection::op_ge(Self, Self) -> Bool
+pub fn CTCharacterCollection::op_gt(Self, Self) -> Bool
+pub fn CTCharacterCollection::op_le(Self, Self) -> Bool
+pub fn CTCharacterCollection::op_lt(Self, Self) -> Bool
+pub fn CTCharacterCollection::output(Self, &Logger) -> Unit
+pub fn CTCharacterCollection::to_raw(Self) -> Int64
+pub fn CTCharacterCollection::to_repr(Self) -> @debug.Repr
+pub fn CTCharacterCollection::to_string(Self) -> String
+pub impl Show for CTCharacterCollection
+pub impl @Objc2Runtime.CEnum for CTCharacterCollection
+
+#external
+pub type CTFont
+pub fn CTFont::advances_for_glyphs(Self, CTFontOrientation, Bytes, @Objc2Runtime.Ptr, Int64) -> Double
+pub fn CTFont::as_cftype(Self) -> @Objc2Runtime.CFType
+pub fn CTFont::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn CTFont::ascent(Self) -> Double
+pub fn CTFont::bounding_box(Self) -> @CoreFoundation.CGRect
+pub fn CTFont::bounding_rects_for_glyphs(Self, CTFontOrientation, Bytes, @Objc2Runtime.Ptr, Int64) -> @CoreFoundation.CGRect
+pub fn CTFont::cap_height(Self) -> Double
+pub fn[S : @CoreFoundation.AsCFString] CTFont::copy_attribute(Self, S) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?
+pub fn CTFont::copy_available_tables(Self, @Objc2Runtime.Bitflags[CTFontTableOptions]) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]?
+pub fn CTFont::copy_character_set(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFCharacterSet]?
+pub fn CTFont::copy_default_cascade_list_for_languages(Self, @CoreFoundation.CFArray?) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]?
+pub fn CTFont::copy_display_name(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]?
+pub fn CTFont::copy_family_name(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]?
+pub fn CTFont::copy_feature_settings(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]?
+pub fn CTFont::copy_features(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]?
+pub fn CTFont::copy_font_descriptor(Self) -> @Objc2Runtime.CFRetained[CTFontDescriptor]?
+pub fn CTFont::copy_full_name(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]?
+pub fn CTFont::copy_graphics_font(Self) -> @CoreGraphics.CGFont
+pub fn[S : @CoreFoundation.AsCFString] CTFont::copy_localized_name(Self, S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]?
+pub fn[S : @CoreFoundation.AsCFString] CTFont::copy_name(Self, S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]?
+pub fn CTFont::copy_name_for_glyph(Self, UInt16) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]?
+pub fn CTFont::copy_post_script_name(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]?
+pub fn CTFont::copy_supported_languages(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]?
+pub fn CTFont::copy_table(Self, UInt32, @Objc2Runtime.Bitflags[CTFontTableOptions]) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]?
+pub fn CTFont::copy_traits(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]?
+pub fn CTFont::copy_variation(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]?
+pub fn CTFont::copy_variation_axes(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]?
+pub fn CTFont::create_copy_with_attributes(Self, Double, @CoreFoundation.CGAffineTransform?, CTFontDescriptor?) -> @Objc2Runtime.CFRetained[Self]?
+pub fn[S : @CoreFoundation.AsCFString] CTFont::create_copy_with_family(Self, Double, @CoreFoundation.CGAffineTransform?, S) -> @Objc2Runtime.CFRetained[Self]?
+pub fn CTFont::create_copy_with_symbolic_traits(Self, Double, @CoreFoundation.CGAffineTransform?, @Objc2Runtime.Bitflags[CTFontSymbolicTraits], @Objc2Runtime.Bitflags[CTFontSymbolicTraits]) -> @Objc2Runtime.CFRetained[Self]?
+pub fn[S : @CoreFoundation.AsCFString] CTFont::create_for_string(Self, S, @CoreFoundation.CFRange) -> @Objc2Runtime.CFRetained[Self]?
+pub fn[S : @CoreFoundation.AsCFString] CTFont::create_for_string_with_language(Self, S, @CoreFoundation.CFRange, @CoreFoundation.CFString?) -> @Objc2Runtime.CFRetained[Self]?
+pub fn CTFont::create_path_for_glyph(Self, UInt16, @CoreFoundation.CGAffineTransform?) -> @Objc2Runtime.CFRetained[@CoreGraphics.CGPath]?
+pub fn CTFont::descent(Self) -> Double
+pub fn CTFont::draw_glyphs(Self, ArrayView[Int32], ArrayView[@CoreFoundation.CGPoint], UInt64, @CoreGraphics.CGContext) -> Unit
+pub fn CTFont::draw_image_from_adaptive_image_provider_at_point(Self, CTAdaptiveImageProviding, @CoreFoundation.CGPoint, @CoreGraphics.CGContext) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CTFont::equal(Self, Self) -> Bool
+pub fn CTFont::from_cftype(@Objc2Runtime.CFType) -> Self
+pub fn CTFont::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn CTFont::glyph_count(Self) -> Int64
+pub fn[S : @CoreFoundation.AsCFString] CTFont::glyph_with_name(Self, S) -> UInt16
+pub fn CTFont::glyphs_for_characters(Self, Bytes, Bytes, Int64) -> Bool
+pub fn CTFont::has_table(Self, UInt32) -> Bool
+pub fn CTFont::leading(Self) -> Double
+pub fn CTFont::ligature_caret_positions(Self, UInt16, Bytes, Int64) -> Int64
+pub fn CTFont::matrix(Self) -> @CoreFoundation.CGAffineTransform
+pub fn CTFont::not_equal(Self, Self) -> Bool
+pub fn CTFont::optical_bounds_for_glyphs(Self, Bytes, @Objc2Runtime.Ptr, Int64, UInt64) -> @CoreFoundation.CGRect
+pub fn CTFont::platform_font(Self) -> CTFontDescriptor
+pub fn CTFont::size(Self) -> Double
+pub fn CTFont::slant_angle(Self) -> Double
+pub fn CTFont::string_encoding(Self) -> UInt32
+pub fn CTFont::symbolic_traits(Self) -> UInt32
+pub fn CTFont::try_from_cftype(@Objc2Runtime.CFType) -> Self?
+pub fn CTFont::typographic_bounds_for_adaptive_image_provider(Self, CTAdaptiveImageProviding?) -> @CoreFoundation.CGRect raise @Objc2Runtime.CocoaError
+pub fn CTFont::ui_font_type(Self) -> CTFontUIFontType
+pub fn CTFont::underline_position(Self) -> Double
+pub fn CTFont::underline_thickness(Self) -> Double
+pub fn CTFont::units_per_em(Self) -> UInt32
+pub fn CTFont::vertical_translations_for_glyphs(Self, Bytes, @Objc2Runtime.Ptr, Int64) -> Unit
+pub fn CTFont::x_height(Self) -> Double
+pub impl Eq for CTFont
+pub impl @Objc2Runtime.IsCFType for CTFont
+
+#external
+pub type CTFontCollection
+pub fn CTFontCollection::as_cftype(Self) -> @Objc2Runtime.CFType
+pub fn CTFontCollection::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn CTFontCollection::copy_exclusion_descriptors(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError
+pub fn[S : @CoreFoundation.AsCFString] CTFontCollection::copy_font_attribute(Self, S, @Objc2Runtime.Bitflags[CTFontCollectionCopyOptions]) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]?
+pub fn[S : @CoreFoundation.AsCFSet] CTFontCollection::copy_font_attributes(Self, S, @Objc2Runtime.Bitflags[CTFontCollectionCopyOptions]) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]?
+pub fn CTFontCollection::copy_query_descriptors(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError
+pub fn CTFontCollection::create_copy_with_font_descriptors(Self, @CoreFoundation.CFArray?, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[Self]?
+pub fn CTFontCollection::create_matching_font_descriptors(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]?
+pub fn[S : @CoreFoundation.AsCFString] CTFontCollection::create_matching_font_descriptors_for_family(Self, S, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError
+pub fn CTFontCollection::create_matching_font_descriptors_sorted_with_callback(Self, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]?
+pub fn CTFontCollection::create_matching_font_descriptors_with_options(Self, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]?
+pub fn CTFontCollection::create_mutable_copy(Self) -> @Objc2Runtime.CFRetained[CTMutableFontCollection]? raise @Objc2Runtime.CocoaError
+pub fn CTFontCollection::equal(Self, Self) -> Bool
+pub fn CTFontCollection::from_cftype(@Objc2Runtime.CFType) -> Self
+pub fn CTFontCollection::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn CTFontCollection::not_equal(Self, Self) -> Bool
+pub fn CTFontCollection::try_from_cftype(@Objc2Runtime.CFType) -> Self?
+pub impl Eq for CTFontCollection
+pub impl @Objc2Runtime.IsCFType for CTFontCollection
+
+pub enum CTFontCollectionCopyOptions {
+}
+pub fn CTFontCollectionCopyOptions::default_options() -> @Objc2Runtime.Bitflags[Self]
+pub fn CTFontCollectionCopyOptions::standard_sort() -> @Objc2Runtime.Bitflags[Self]
+pub fn CTFontCollectionCopyOptions::unique() -> @Objc2Runtime.Bitflags[Self]
+
+#external
+pub type CTFontDescriptor
+pub fn CTFontDescriptor::as_cftype(Self) -> @Objc2Runtime.CFType
+pub fn CTFontDescriptor::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn[S : @CoreFoundation.AsCFString] CTFontDescriptor::copy_attribute(Self, S) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?
+pub fn CTFontDescriptor::copy_attributes(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]?
+pub fn[S : @CoreFoundation.AsCFString] CTFontDescriptor::copy_localized_attribute(Self, S) -> @Objc2Runtime.CFType
+pub fn[S : @CoreFoundation.AsCFDictionary] CTFontDescriptor::create_copy_with_attributes(Self, S) -> @Objc2Runtime.CFRetained[Self]?
+pub fn[S : @CoreFoundation.AsCFString] CTFontDescriptor::create_copy_with_family(Self, S) -> @Objc2Runtime.CFRetained[Self]?
+pub fn CTFontDescriptor::create_copy_with_feature(Self, @CoreFoundation.CFNumber, @CoreFoundation.CFNumber) -> @Objc2Runtime.CFRetained[Self]?
+pub fn CTFontDescriptor::create_copy_with_symbolic_traits(Self, @Objc2Runtime.Bitflags[CTFontSymbolicTraits], @Objc2Runtime.Bitflags[CTFontSymbolicTraits]) -> @Objc2Runtime.CFRetained[Self]?
+pub fn CTFontDescriptor::create_copy_with_variation(Self, @CoreFoundation.CFNumber, Double) -> @Objc2Runtime.CFRetained[Self]?
+pub fn CTFontDescriptor::create_matching_font_descriptor(Self, @CoreFoundation.CFSet?) -> @Objc2Runtime.CFRetained[Self]?
+pub fn CTFontDescriptor::create_matching_font_descriptors(Self, @CoreFoundation.CFSet?) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]?
+pub fn CTFontDescriptor::equal(Self, Self) -> Bool
+pub fn CTFontDescriptor::from_cftype(@Objc2Runtime.CFType) -> Self
+pub fn CTFontDescriptor::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn CTFontDescriptor::not_equal(Self, Self) -> Bool
+pub fn CTFontDescriptor::try_from_cftype(@Objc2Runtime.CFType) -> Self?
+pub impl Eq for CTFontDescriptor
+pub impl @Objc2Runtime.IsCFType for CTFontDescriptor
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CTFontDescriptorMatchingState(UInt32)
+pub fn CTFontDescriptorMatchingState::compare(Self, Self) -> Int32
+pub fn CTFontDescriptorMatchingState::did_begin() -> Self
+pub fn CTFontDescriptorMatchingState::did_fail_with_error() -> Self
+pub fn CTFontDescriptorMatchingState::did_finish() -> Self
+pub fn CTFontDescriptorMatchingState::did_finish_downloading() -> Self
+pub fn CTFontDescriptorMatchingState::did_match() -> Self
+pub fn CTFontDescriptorMatchingState::downloading() -> Self
+pub fn CTFontDescriptorMatchingState::equal(Self, Self) -> Bool
+pub fn CTFontDescriptorMatchingState::from_raw(Int64) -> Self
+pub fn CTFontDescriptorMatchingState::hash(Self) -> Int32
+pub fn CTFontDescriptorMatchingState::hash_combine(Self, Hasher) -> Unit
+pub fn CTFontDescriptorMatchingState::not_equal(Self, Self) -> Bool
+pub fn CTFontDescriptorMatchingState::op_ge(Self, Self) -> Bool
+pub fn CTFontDescriptorMatchingState::op_gt(Self, Self) -> Bool
+pub fn CTFontDescriptorMatchingState::op_le(Self, Self) -> Bool
+pub fn CTFontDescriptorMatchingState::op_lt(Self, Self) -> Bool
+pub fn CTFontDescriptorMatchingState::output(Self, &Logger) -> Unit
+pub fn CTFontDescriptorMatchingState::stalled() -> Self
+pub fn CTFontDescriptorMatchingState::to_raw(Self) -> Int64
+pub fn CTFontDescriptorMatchingState::to_repr(Self) -> @debug.Repr
+pub fn CTFontDescriptorMatchingState::to_string(Self) -> String
+pub fn CTFontDescriptorMatchingState::will_begin_downloading() -> Self
+pub fn CTFontDescriptorMatchingState::will_begin_querying() -> Self
+pub impl Show for CTFontDescriptorMatchingState
+pub impl @Objc2Runtime.CEnum for CTFontDescriptorMatchingState
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CTFontFormat(UInt32)
+pub fn CTFontFormat::bitmap() -> Self
+pub fn CTFontFormat::compare(Self, Self) -> Int32
+pub fn CTFontFormat::equal(Self, Self) -> Bool
+pub fn CTFontFormat::from_raw(Int64) -> Self
+pub fn CTFontFormat::hash(Self) -> Int32
+pub fn CTFontFormat::hash_combine(Self, Hasher) -> Unit
+pub fn CTFontFormat::not_equal(Self, Self) -> Bool
+pub fn CTFontFormat::op_ge(Self, Self) -> Bool
+pub fn CTFontFormat::op_gt(Self, Self) -> Bool
+pub fn CTFontFormat::op_le(Self, Self) -> Bool
+pub fn CTFontFormat::op_lt(Self, Self) -> Bool
+pub fn CTFontFormat::open_type_post_script() -> Self
+pub fn CTFontFormat::open_type_true_type() -> Self
+pub fn CTFontFormat::output(Self, &Logger) -> Unit
+pub fn CTFontFormat::post_script() -> Self
+pub fn CTFontFormat::to_raw(Self) -> Int64
+pub fn CTFontFormat::to_repr(Self) -> @debug.Repr
+pub fn CTFontFormat::to_string(Self) -> String
+pub fn CTFontFormat::true_type() -> Self
+pub fn CTFontFormat::unrecognized() -> Self
+pub impl Show for CTFontFormat
+pub impl @Objc2Runtime.CEnum for CTFontFormat
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CTFontManagerAutoActivationSetting(UInt32)
+pub fn CTFontManagerAutoActivationSetting::compare(Self, Self) -> Int32
+pub fn CTFontManagerAutoActivationSetting::default() -> Self
+pub fn CTFontManagerAutoActivationSetting::disabled() -> Self
+pub fn CTFontManagerAutoActivationSetting::enabled() -> Self
+pub fn CTFontManagerAutoActivationSetting::equal(Self, Self) -> Bool
+pub fn CTFontManagerAutoActivationSetting::from_raw(Int64) -> Self
+pub fn CTFontManagerAutoActivationSetting::hash(Self) -> Int32
+pub fn CTFontManagerAutoActivationSetting::hash_combine(Self, Hasher) -> Unit
+pub fn CTFontManagerAutoActivationSetting::not_equal(Self, Self) -> Bool
+pub fn CTFontManagerAutoActivationSetting::op_ge(Self, Self) -> Bool
+pub fn CTFontManagerAutoActivationSetting::op_gt(Self, Self) -> Bool
+pub fn CTFontManagerAutoActivationSetting::op_le(Self, Self) -> Bool
+pub fn CTFontManagerAutoActivationSetting::op_lt(Self, Self) -> Bool
+pub fn CTFontManagerAutoActivationSetting::output(Self, &Logger) -> Unit
+pub fn CTFontManagerAutoActivationSetting::prompt_user() -> Self
+pub fn CTFontManagerAutoActivationSetting::to_raw(Self) -> Int64
+pub fn CTFontManagerAutoActivationSetting::to_repr(Self) -> @debug.Repr
+pub fn CTFontManagerAutoActivationSetting::to_string(Self) -> String
+pub impl Show for CTFontManagerAutoActivationSetting
+pub impl @Objc2Runtime.CEnum for CTFontManagerAutoActivationSetting
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CTFontManagerError(Int64)
+pub fn CTFontManagerError::already_registered() -> Self
+pub fn CTFontManagerError::asset_not_found() -> Self
+pub fn CTFontManagerError::cancelled_by_user() -> Self
+pub fn CTFontManagerError::compare(Self, Self) -> Int32
+pub fn CTFontManagerError::duplicated_name() -> Self
+pub fn CTFontManagerError::equal(Self, Self) -> Bool
+pub fn CTFontManagerError::exceeded_resource_limit() -> Self
+pub fn CTFontManagerError::file_not_found() -> Self
+pub fn CTFontManagerError::from_raw(Int64) -> Self
+pub fn CTFontManagerError::hash(Self) -> Int32
+pub fn CTFontManagerError::hash_combine(Self, Hasher) -> Unit
+pub fn CTFontManagerError::in_use() -> Self
+pub fn CTFontManagerError::insufficient_info() -> Self
+pub fn CTFontManagerError::insufficient_permissions() -> Self
+pub fn CTFontManagerError::invalid_file_path() -> Self
+pub fn CTFontManagerError::invalid_font_data() -> Self
+pub fn CTFontManagerError::missing_entitlement() -> Self
+pub fn CTFontManagerError::not_equal(Self, Self) -> Bool
+pub fn CTFontManagerError::not_registered() -> Self
+pub fn CTFontManagerError::op_ge(Self, Self) -> Bool
+pub fn CTFontManagerError::op_gt(Self, Self) -> Bool
+pub fn CTFontManagerError::op_le(Self, Self) -> Bool
+pub fn CTFontManagerError::op_lt(Self, Self) -> Bool
+pub fn CTFontManagerError::output(Self, &Logger) -> Unit
+pub fn CTFontManagerError::registration_failed() -> Self
+pub fn CTFontManagerError::system_required() -> Self
+pub fn CTFontManagerError::to_raw(Self) -> Int64
+pub fn CTFontManagerError::to_repr(Self) -> @debug.Repr
+pub fn CTFontManagerError::to_string(Self) -> String
+pub fn CTFontManagerError::unrecognized_format() -> Self
+pub fn CTFontManagerError::unsupported_scope() -> Self
+pub impl Show for CTFontManagerError
+pub impl @Objc2Runtime.CEnum for CTFontManagerError
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CTFontManagerScope(UInt32)
+pub fn CTFontManagerScope::compare(Self, Self) -> Int32
+pub fn CTFontManagerScope::equal(Self, Self) -> Bool
+pub fn CTFontManagerScope::from_raw(Int64) -> Self
+pub fn CTFontManagerScope::hash(Self) -> Int32
+pub fn CTFontManagerScope::hash_combine(Self, Hasher) -> Unit
+pub fn CTFontManagerScope::none() -> Self
+pub fn CTFontManagerScope::not_equal(Self, Self) -> Bool
+pub fn CTFontManagerScope::op_ge(Self, Self) -> Bool
+pub fn CTFontManagerScope::op_gt(Self, Self) -> Bool
+pub fn CTFontManagerScope::op_le(Self, Self) -> Bool
+pub fn CTFontManagerScope::op_lt(Self, Self) -> Bool
+pub fn CTFontManagerScope::output(Self, &Logger) -> Unit
+pub fn CTFontManagerScope::persistent() -> Self
+pub fn CTFontManagerScope::process() -> Self
+pub fn CTFontManagerScope::session() -> Self
+pub fn CTFontManagerScope::to_raw(Self) -> Int64
+pub fn CTFontManagerScope::to_repr(Self) -> @debug.Repr
+pub fn CTFontManagerScope::to_string(Self) -> String
+pub fn CTFontManagerScope::user() -> Self
+pub impl Show for CTFontManagerScope
+pub impl @Objc2Runtime.CEnum for CTFontManagerScope
+
+pub enum CTFontOptions {
+}
+pub fn CTFontOptions::default() -> @Objc2Runtime.Bitflags[Self]
+pub fn CTFontOptions::prefer_system_font() -> @Objc2Runtime.Bitflags[Self]
+pub fn CTFontOptions::prevent_auto_activation() -> @Objc2Runtime.Bitflags[Self]
+pub fn CTFontOptions::prevent_auto_download() -> @Objc2Runtime.Bitflags[Self]
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CTFontOrientation(UInt32)
+pub fn CTFontOrientation::compare(Self, Self) -> Int32
+pub fn CTFontOrientation::default() -> Self
+pub fn CTFontOrientation::default_orientation() -> Self
+pub fn CTFontOrientation::equal(Self, Self) -> Bool
+pub fn CTFontOrientation::from_raw(Int64) -> Self
+pub fn CTFontOrientation::hash(Self) -> Int32
+pub fn CTFontOrientation::hash_combine(Self, Hasher) -> Unit
+pub fn CTFontOrientation::horizontal() -> Self
+pub fn CTFontOrientation::horizontal_orientation() -> Self
+pub fn CTFontOrientation::not_equal(Self, Self) -> Bool
+pub fn CTFontOrientation::op_ge(Self, Self) -> Bool
+pub fn CTFontOrientation::op_gt(Self, Self) -> Bool
+pub fn CTFontOrientation::op_le(Self, Self) -> Bool
+pub fn CTFontOrientation::op_lt(Self, Self) -> Bool
+pub fn CTFontOrientation::output(Self, &Logger) -> Unit
+pub fn CTFontOrientation::to_raw(Self) -> Int64
+pub fn CTFontOrientation::to_repr(Self) -> @debug.Repr
+pub fn CTFontOrientation::to_string(Self) -> String
+pub fn CTFontOrientation::vertical() -> Self
+pub fn CTFontOrientation::vertical_orientation() -> Self
+pub impl Show for CTFontOrientation
+pub impl @Objc2Runtime.CEnum for CTFontOrientation
+
+pub enum CTFontStylisticClass {
+}
+pub fn CTFontStylisticClass::clarendon_serifs_class() -> @Objc2Runtime.Bitflags[Self]
+pub fn CTFontStylisticClass::class_clarendon_serifs() -> @Objc2Runtime.Bitflags[Self]
+pub fn CTFontStylisticClass::class_freeform_serifs() -> @Objc2Runtime.Bitflags[Self]
+pub fn CTFontStylisticClass::class_modern_serifs() -> @Objc2Runtime.Bitflags[Self]
+pub fn CTFontStylisticClass::class_old_style_serifs() -> @Objc2Runtime.Bitflags[Self]
+pub fn CTFontStylisticClass::class_ornamentals() -> @Objc2Runtime.Bitflags[Self]
+pub fn CTFontStylisticClass::class_sans_serif() -> @Objc2Runtime.Bitflags[Self]
+pub fn CTFontStylisticClass::class_scripts() -> @Objc2Runtime.Bitflags[Self]
+pub fn CTFontStylisticClass::class_slab_serifs() -> @Objc2Runtime.Bitflags[Self]
+pub fn CTFontStylisticClass::class_symbolic() -> @Objc2Runtime.Bitflags[Self]
+pub fn CTFontStylisticClass::class_transitional_serifs() -> @Objc2Runtime.Bitflags[Self]
+pub fn CTFontStylisticClass::class_unknown() -> @Objc2Runtime.Bitflags[Self]
+pub fn CTFontStylisticClass::freeform_serifs_class() -> @Objc2Runtime.Bitflags[Self]
+pub fn CTFontStylisticClass::modern_serifs_class() -> @Objc2Runtime.Bitflags[Self]
+pub fn CTFontStylisticClass::old_style_serifs_class() -> @Objc2Runtime.Bitflags[Self]
+pub fn CTFontStylisticClass::ornamentals_class() -> @Objc2Runtime.Bitflags[Self]
+pub fn CTFontStylisticClass::sans_serif_class() -> @Objc2Runtime.Bitflags[Self]
+pub fn CTFontStylisticClass::scripts_class() -> @Objc2Runtime.Bitflags[Self]
+pub fn CTFontStylisticClass::slab_serifs_class() -> @Objc2Runtime.Bitflags[Self]
+pub fn CTFontStylisticClass::symbolic_class() -> @Objc2Runtime.Bitflags[Self]
+pub fn CTFontStylisticClass::transitional_serifs_class() -> @Objc2Runtime.Bitflags[Self]
+pub fn CTFontStylisticClass::unknown_class() -> @Objc2Runtime.Bitflags[Self]
+
+pub enum CTFontSymbolicTraits {
+}
+pub fn CTFontSymbolicTraits::bold_trait() -> @Objc2Runtime.Bitflags[Self]
+pub fn CTFontSymbolicTraits::class_mask_trait() -> @Objc2Runtime.Bitflags[Self]
+pub fn CTFontSymbolicTraits::color_glyphs_trait() -> @Objc2Runtime.Bitflags[Self]
+pub fn CTFontSymbolicTraits::composite_trait() -> @Objc2Runtime.Bitflags[Self]
+pub fn CTFontSymbolicTraits::condensed_trait() -> @Objc2Runtime.Bitflags[Self]
+pub fn CTFontSymbolicTraits::expanded_trait() -> @Objc2Runtime.Bitflags[Self]
+pub fn CTFontSymbolicTraits::italic_trait() -> @Objc2Runtime.Bitflags[Self]
+pub fn CTFontSymbolicTraits::mono_space_trait() -> @Objc2Runtime.Bitflags[Self]
+pub fn CTFontSymbolicTraits::trait_bold() -> @Objc2Runtime.Bitflags[Self]
+pub fn CTFontSymbolicTraits::trait_class_mask() -> @Objc2Runtime.Bitflags[Self]
+pub fn CTFontSymbolicTraits::trait_color_glyphs() -> @Objc2Runtime.Bitflags[Self]
+pub fn CTFontSymbolicTraits::trait_composite() -> @Objc2Runtime.Bitflags[Self]
+pub fn CTFontSymbolicTraits::trait_condensed() -> @Objc2Runtime.Bitflags[Self]
+pub fn CTFontSymbolicTraits::trait_expanded() -> @Objc2Runtime.Bitflags[Self]
+pub fn CTFontSymbolicTraits::trait_italic() -> @Objc2Runtime.Bitflags[Self]
+pub fn CTFontSymbolicTraits::trait_mono_space() -> @Objc2Runtime.Bitflags[Self]
+pub fn CTFontSymbolicTraits::trait_ui_optimized() -> @Objc2Runtime.Bitflags[Self]
+pub fn CTFontSymbolicTraits::trait_vertical() -> @Objc2Runtime.Bitflags[Self]
+pub fn CTFontSymbolicTraits::ui_optimized_trait() -> @Objc2Runtime.Bitflags[Self]
+pub fn CTFontSymbolicTraits::vertical_trait() -> @Objc2Runtime.Bitflags[Self]
+
+pub enum CTFontTableOptions {
+}
+pub fn CTFontTableOptions::exclude_synthetic() -> @Objc2Runtime.Bitflags[Self]
+pub fn CTFontTableOptions::no_options() -> @Objc2Runtime.Bitflags[Self]
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CTFontUIFontType(UInt32)
+pub fn CTFontUIFontType::alert_header() -> Self
+pub fn CTFontUIFontType::alert_header_font_type() -> Self
+pub fn CTFontUIFontType::application() -> Self
+pub fn CTFontUIFontType::application_font_type() -> Self
+pub fn CTFontUIFontType::compare(Self, Self) -> Int32
+pub fn CTFontUIFontType::control_content() -> Self
+pub fn CTFontUIFontType::control_content_font_type() -> Self
+pub fn CTFontUIFontType::emphasized_system() -> Self
+pub fn CTFontUIFontType::emphasized_system_detail() -> Self
+pub fn CTFontUIFontType::emphasized_system_detail_font_type() -> Self
+pub fn CTFontUIFontType::emphasized_system_font_type() -> Self
+pub fn CTFontUIFontType::equal(Self, Self) -> Bool
+pub fn CTFontUIFontType::from_raw(Int64) -> Self
+pub fn CTFontUIFontType::hash(Self) -> Int32
+pub fn CTFontUIFontType::hash_combine(Self, Hasher) -> Unit
+pub fn CTFontUIFontType::label() -> Self
+pub fn CTFontUIFontType::label_font_type() -> Self
+pub fn CTFontUIFontType::menu_item() -> Self
+pub fn CTFontUIFontType::menu_item_cmd_key() -> Self
+pub fn CTFontUIFontType::menu_item_cmd_key_font_type() -> Self
+pub fn CTFontUIFontType::menu_item_font_type() -> Self
+pub fn CTFontUIFontType::menu_item_mark() -> Self
+pub fn CTFontUIFontType::menu_item_mark_font_type() -> Self
+pub fn CTFontUIFontType::menu_title() -> Self
+pub fn CTFontUIFontType::menu_title_font_type() -> Self
+pub fn CTFontUIFontType::message() -> Self
+pub fn CTFontUIFontType::message_font_type() -> Self
+pub fn CTFontUIFontType::mini_emphasized_system() -> Self
+pub fn CTFontUIFontType::mini_emphasized_system_font_type() -> Self
+pub fn CTFontUIFontType::mini_system() -> Self
+pub fn CTFontUIFontType::mini_system_font_type() -> Self
+pub fn CTFontUIFontType::no_font_type() -> Self
+pub fn CTFontUIFontType::none() -> Self
+pub fn CTFontUIFontType::not_equal(Self, Self) -> Bool
+pub fn CTFontUIFontType::op_ge(Self, Self) -> Bool
+pub fn CTFontUIFontType::op_gt(Self, Self) -> Bool
+pub fn CTFontUIFontType::op_le(Self, Self) -> Bool
+pub fn CTFontUIFontType::op_lt(Self, Self) -> Bool
+pub fn CTFontUIFontType::output(Self, &Logger) -> Unit
+pub fn CTFontUIFontType::palette() -> Self
+pub fn CTFontUIFontType::palette_font_type() -> Self
+pub fn CTFontUIFontType::push_button() -> Self
+pub fn CTFontUIFontType::push_button_font_type() -> Self
+pub fn CTFontUIFontType::small_emphasized_system() -> Self
+pub fn CTFontUIFontType::small_emphasized_system_font_type() -> Self
+pub fn CTFontUIFontType::small_system() -> Self
+pub fn CTFontUIFontType::small_system_font_type() -> Self
+pub fn CTFontUIFontType::small_toolbar() -> Self
+pub fn CTFontUIFontType::small_toolbar_font_type() -> Self
+pub fn CTFontUIFontType::system() -> Self
+pub fn CTFontUIFontType::system_detail() -> Self
+pub fn CTFontUIFontType::system_detail_font_type() -> Self
+pub fn CTFontUIFontType::system_font_type() -> Self
+pub fn CTFontUIFontType::to_raw(Self) -> Int64
+pub fn CTFontUIFontType::to_repr(Self) -> @debug.Repr
+pub fn CTFontUIFontType::to_string(Self) -> String
+pub fn CTFontUIFontType::tool_tip() -> Self
+pub fn CTFontUIFontType::tool_tip_font_type() -> Self
+pub fn CTFontUIFontType::toolbar() -> Self
+pub fn CTFontUIFontType::toolbar_font_type() -> Self
+pub fn CTFontUIFontType::user() -> Self
+pub fn CTFontUIFontType::user_fixed_pitch() -> Self
+pub fn CTFontUIFontType::user_fixed_pitch_font_type() -> Self
+pub fn CTFontUIFontType::user_font_type() -> Self
+pub fn CTFontUIFontType::utility_window_title() -> Self
+pub fn CTFontUIFontType::utility_window_title_font_type() -> Self
+pub fn CTFontUIFontType::views() -> Self
+pub fn CTFontUIFontType::views_font_type() -> Self
+pub fn CTFontUIFontType::window_title() -> Self
+pub fn CTFontUIFontType::window_title_font_type() -> Self
+pub impl Show for CTFontUIFontType
+pub impl @Objc2Runtime.CEnum for CTFontUIFontType
+
+#external
+pub type CTFrame
+pub fn CTFrame::as_cftype(Self) -> @Objc2Runtime.CFType
+pub fn CTFrame::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn CTFrame::draw(Self, @CoreGraphics.CGContext) -> Unit
+pub fn CTFrame::equal(Self, Self) -> Bool
+pub fn CTFrame::frame_attributes(Self) -> @CoreFoundation.CFDictionary?
+pub fn CTFrame::from_cftype(@Objc2Runtime.CFType) -> Self
+pub fn CTFrame::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn CTFrame::line_origins(Self, @CoreFoundation.CFRange, @Objc2Runtime.Ptr) -> Unit
+pub fn CTFrame::lines(Self) -> @CoreFoundation.CFArray
+pub fn CTFrame::not_equal(Self, Self) -> Bool
+pub fn CTFrame::path(Self) -> @CoreGraphics.CGPath
+pub fn CTFrame::string_range(Self) -> @CoreFoundation.CFRange
+pub fn CTFrame::try_from_cftype(@Objc2Runtime.CFType) -> Self?
+pub fn CTFrame::visible_string_range(Self) -> @CoreFoundation.CFRange
+pub impl Eq for CTFrame
+pub impl @Objc2Runtime.IsCFType for CTFrame
+
+#derive(Eq, @debug.Debug)
+pub(all) struct CTFrameMetrics {
+  width : Double
+  height : Double
+  ascent : Double
+  descent : Double
+  leading : Double
+  line_count : Int32
+  fit_utf16_len : Int32
+}
+pub fn CTFrameMetrics::equal(Self, Self) -> Bool
+pub fn CTFrameMetrics::not_equal(Self, Self) -> Bool
+pub fn CTFrameMetrics::output(Self, &Logger) -> Unit
+pub fn CTFrameMetrics::to_repr(Self) -> @debug.Repr
+pub fn CTFrameMetrics::to_string(Self) -> String
+pub impl Show for CTFrameMetrics
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CTFramePathFillRule(UInt32)
+pub fn CTFramePathFillRule::compare(Self, Self) -> Int32
+pub fn CTFramePathFillRule::equal(Self, Self) -> Bool
+pub fn CTFramePathFillRule::even_odd() -> Self
+pub fn CTFramePathFillRule::from_raw(Int64) -> Self
+pub fn CTFramePathFillRule::hash(Self) -> Int32
+pub fn CTFramePathFillRule::hash_combine(Self, Hasher) -> Unit
+pub fn CTFramePathFillRule::not_equal(Self, Self) -> Bool
+pub fn CTFramePathFillRule::op_ge(Self, Self) -> Bool
+pub fn CTFramePathFillRule::op_gt(Self, Self) -> Bool
+pub fn CTFramePathFillRule::op_le(Self, Self) -> Bool
+pub fn CTFramePathFillRule::op_lt(Self, Self) -> Bool
+pub fn CTFramePathFillRule::output(Self, &Logger) -> Unit
+pub fn CTFramePathFillRule::to_raw(Self) -> Int64
+pub fn CTFramePathFillRule::to_repr(Self) -> @debug.Repr
+pub fn CTFramePathFillRule::to_string(Self) -> String
+pub fn CTFramePathFillRule::winding_number() -> Self
+pub impl Show for CTFramePathFillRule
+pub impl @Objc2Runtime.CEnum for CTFramePathFillRule
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CTFrameProgression(UInt32)
+pub fn CTFrameProgression::compare(Self, Self) -> Int32
+pub fn CTFrameProgression::equal(Self, Self) -> Bool
+pub fn CTFrameProgression::from_raw(Int64) -> Self
+pub fn CTFrameProgression::hash(Self) -> Int32
+pub fn CTFrameProgression::hash_combine(Self, Hasher) -> Unit
+pub fn CTFrameProgression::left_to_right() -> Self
+pub fn CTFrameProgression::not_equal(Self, Self) -> Bool
+pub fn CTFrameProgression::op_ge(Self, Self) -> Bool
+pub fn CTFrameProgression::op_gt(Self, Self) -> Bool
+pub fn CTFrameProgression::op_le(Self, Self) -> Bool
+pub fn CTFrameProgression::op_lt(Self, Self) -> Bool
+pub fn CTFrameProgression::output(Self, &Logger) -> Unit
+pub fn CTFrameProgression::right_to_left() -> Self
+pub fn CTFrameProgression::to_raw(Self) -> Int64
+pub fn CTFrameProgression::to_repr(Self) -> @debug.Repr
+pub fn CTFrameProgression::to_string(Self) -> String
+pub fn CTFrameProgression::top_to_bottom() -> Self
+pub impl Show for CTFrameProgression
+pub impl @Objc2Runtime.CEnum for CTFrameProgression
+
+#external
+pub type CTFramesetter
+pub fn CTFramesetter::as_cftype(Self) -> @Objc2Runtime.CFType
+pub fn CTFramesetter::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn CTFramesetter::create_frame(Self, @CoreFoundation.CFRange, @CoreGraphics.CGPath, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CTFrame]?
+pub fn[S : @CoreFoundation.AsCFAttributedString] CTFramesetter::create_with_attributed_string_safe(S) -> @Objc2Runtime.CFRetained[Self]?
+pub fn CTFramesetter::equal(Self, Self) -> Bool
+pub fn CTFramesetter::from_cftype(@Objc2Runtime.CFType) -> Self
+pub fn CTFramesetter::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn CTFramesetter::not_equal(Self, Self) -> Bool
+pub fn CTFramesetter::suggest_frame_size_with_constraints(Self, @CoreFoundation.CFRange, @CoreFoundation.CFDictionary?, @CoreFoundation.CGSize) -> (@CoreFoundation.CGSize, @CoreFoundation.CFRange)
+pub fn CTFramesetter::try_from_cftype(@Objc2Runtime.CFType) -> Self?
+pub fn CTFramesetter::typesetter(Self) -> CTTypesetter
+pub impl Eq for CTFramesetter
+pub impl @Objc2Runtime.IsCFType for CTFramesetter
+
+#external
+pub type CTGlyphInfo
+pub fn CTGlyphInfo::as_cftype(Self) -> @Objc2Runtime.CFType
+pub fn CTGlyphInfo::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn CTGlyphInfo::character_collection(Self) -> CTCharacterCollection
+pub fn CTGlyphInfo::character_identifier(Self) -> UInt16
+pub fn CTGlyphInfo::equal(Self, Self) -> Bool
+pub fn CTGlyphInfo::from_cftype(@Objc2Runtime.CFType) -> Self
+pub fn CTGlyphInfo::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn CTGlyphInfo::glyph(Self) -> UInt16
+pub fn CTGlyphInfo::glyph_name(Self) -> @CoreFoundation.CFString?
+pub fn CTGlyphInfo::not_equal(Self, Self) -> Bool
+pub fn CTGlyphInfo::try_from_cftype(@Objc2Runtime.CFType) -> Self?
+pub impl Eq for CTGlyphInfo
+pub impl @Objc2Runtime.IsCFType for CTGlyphInfo
+
+#external
+pub type CTLine
+pub fn CTLine::as_cftype(Self) -> @Objc2Runtime.CFType
+pub fn CTLine::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn CTLine::bounds_with_options(Self, @Objc2Runtime.Bitflags[CTLineBoundsOptions]) -> @CoreFoundation.CGRect
+pub fn CTLine::create_justified_line(Self, Double, Double) -> @Objc2Runtime.CFRetained[Self]?
+pub fn CTLine::create_truncated_line(Self, Double, CTLineTruncationType, Self?) -> @Objc2Runtime.CFRetained[Self]?
+pub fn CTLine::draw(Self, @CoreGraphics.CGContext) -> Unit
+pub fn CTLine::enumerate_caret_offsets(Self, (Double, Int64, Bool) -> Bool) -> Unit
+pub fn CTLine::enumerate_caret_offsets_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn CTLine::equal(Self, Self) -> Bool
+pub fn CTLine::from_cftype(@Objc2Runtime.CFType) -> Self
+pub fn CTLine::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn CTLine::glyph_count(Self) -> Int64
+pub fn CTLine::glyph_runs(Self) -> @CoreFoundation.CFArray
+pub fn CTLine::image_bounds(Self, @CoreGraphics.CGContext?) -> @CoreFoundation.CGRect
+pub fn CTLine::not_equal(Self, Self) -> Bool
+pub fn CTLine::offset_for_string_index(Self, Int64, @ref.Ref[Double]?) -> Double
+pub fn CTLine::pen_offset_for_flush(Self, Double, Double) -> Double
+pub fn CTLine::string_index_for_position(Self, @CoreFoundation.CGPoint) -> Int64
+pub fn CTLine::string_range(Self) -> @CoreFoundation.CFRange
+pub fn CTLine::trailing_whitespace_width(Self) -> Double
+pub fn CTLine::try_from_cftype(@Objc2Runtime.CFType) -> Self?
+pub fn CTLine::typographic_bounds(Self) -> (Double, Double, Double, Double)
+pub impl Eq for CTLine
+pub impl @Objc2Runtime.IsCFType for CTLine
+
+pub enum CTLineBoundsOptions {
+}
+pub fn CTLineBoundsOptions::exclude_typographic_leading() -> @Objc2Runtime.Bitflags[Self]
+pub fn CTLineBoundsOptions::exclude_typographic_shifts() -> @Objc2Runtime.Bitflags[Self]
+pub fn CTLineBoundsOptions::include_language_extents() -> @Objc2Runtime.Bitflags[Self]
+pub fn CTLineBoundsOptions::use_glyph_path_bounds() -> @Objc2Runtime.Bitflags[Self]
+pub fn CTLineBoundsOptions::use_hanging_punctuation() -> @Objc2Runtime.Bitflags[Self]
+pub fn CTLineBoundsOptions::use_optical_bounds() -> @Objc2Runtime.Bitflags[Self]
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CTLineTruncationType(UInt32)
+pub fn CTLineTruncationType::compare(Self, Self) -> Int32
+pub fn CTLineTruncationType::end() -> Self
+pub fn CTLineTruncationType::equal(Self, Self) -> Bool
+pub fn CTLineTruncationType::from_raw(Int64) -> Self
+pub fn CTLineTruncationType::hash(Self) -> Int32
+pub fn CTLineTruncationType::hash_combine(Self, Hasher) -> Unit
+pub fn CTLineTruncationType::middle() -> Self
+pub fn CTLineTruncationType::not_equal(Self, Self) -> Bool
+pub fn CTLineTruncationType::op_ge(Self, Self) -> Bool
+pub fn CTLineTruncationType::op_gt(Self, Self) -> Bool
+pub fn CTLineTruncationType::op_le(Self, Self) -> Bool
+pub fn CTLineTruncationType::op_lt(Self, Self) -> Bool
+pub fn CTLineTruncationType::output(Self, &Logger) -> Unit
+pub fn CTLineTruncationType::start() -> Self
+pub fn CTLineTruncationType::to_raw(Self) -> Int64
+pub fn CTLineTruncationType::to_repr(Self) -> @debug.Repr
+pub fn CTLineTruncationType::to_string(Self) -> String
+pub impl Show for CTLineTruncationType
+pub impl @Objc2Runtime.CEnum for CTLineTruncationType
+
+#external
+pub type CTMutableFontCollection
+pub fn CTMutableFontCollection::as_cftype(Self) -> @Objc2Runtime.CFType
+pub fn CTMutableFontCollection::as_ctfontcollection(Self) -> CTFontCollection
+pub fn CTMutableFontCollection::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn CTMutableFontCollection::equal(Self, Self) -> Bool
+pub fn CTMutableFontCollection::from_cftype(@Objc2Runtime.CFType) -> Self
+pub fn CTMutableFontCollection::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn CTMutableFontCollection::not_equal(Self, Self) -> Bool
+pub fn CTMutableFontCollection::try_from_cftype(@Objc2Runtime.CFType) -> Self?
+pub impl Eq for CTMutableFontCollection
+pub impl @Objc2Runtime.IsCFType for CTMutableFontCollection
+
+#external
+pub type CTParagraphStyle
+pub fn CTParagraphStyle::as_cftype(Self) -> @Objc2Runtime.CFType
+pub fn CTParagraphStyle::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn CTParagraphStyle::create_copy(Self) -> @Objc2Runtime.CFRetained[Self]?
+pub fn CTParagraphStyle::equal(Self, Self) -> Bool
+pub fn CTParagraphStyle::from_cftype(@Objc2Runtime.CFType) -> Self
+pub fn CTParagraphStyle::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn CTParagraphStyle::not_equal(Self, Self) -> Bool
+pub fn CTParagraphStyle::try_from_cftype(@Objc2Runtime.CFType) -> Self?
+pub fn CTParagraphStyle::value_for_specifier(Self, CTParagraphStyleSpecifier, UInt64, Bytes) -> Bool
+pub impl Eq for CTParagraphStyle
+pub impl @Objc2Runtime.IsCFType for CTParagraphStyle
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CTParagraphStyleSpecifier(UInt32)
+pub fn CTParagraphStyleSpecifier::alignment() -> Self
+pub fn CTParagraphStyleSpecifier::base_writing_direction() -> Self
+pub fn CTParagraphStyleSpecifier::compare(Self, Self) -> Int32
+pub fn CTParagraphStyleSpecifier::count() -> Self
+pub fn CTParagraphStyleSpecifier::default_tab_interval() -> Self
+pub fn CTParagraphStyleSpecifier::equal(Self, Self) -> Bool
+pub fn CTParagraphStyleSpecifier::first_line_head_indent() -> Self
+pub fn CTParagraphStyleSpecifier::from_raw(Int64) -> Self
+pub fn CTParagraphStyleSpecifier::hash(Self) -> Int32
+pub fn CTParagraphStyleSpecifier::hash_combine(Self, Hasher) -> Unit
+pub fn CTParagraphStyleSpecifier::head_indent() -> Self
+pub fn CTParagraphStyleSpecifier::line_bounds_options() -> Self
+pub fn CTParagraphStyleSpecifier::line_break_mode() -> Self
+pub fn CTParagraphStyleSpecifier::line_height_multiple() -> Self
+pub fn CTParagraphStyleSpecifier::line_spacing() -> Self
+pub fn CTParagraphStyleSpecifier::line_spacing_adjustment() -> Self
+pub fn CTParagraphStyleSpecifier::maximum_line_height() -> Self
+pub fn CTParagraphStyleSpecifier::maximum_line_spacing() -> Self
+pub fn CTParagraphStyleSpecifier::minimum_line_height() -> Self
+pub fn CTParagraphStyleSpecifier::minimum_line_spacing() -> Self
+pub fn CTParagraphStyleSpecifier::not_equal(Self, Self) -> Bool
+pub fn CTParagraphStyleSpecifier::op_ge(Self, Self) -> Bool
+pub fn CTParagraphStyleSpecifier::op_gt(Self, Self) -> Bool
+pub fn CTParagraphStyleSpecifier::op_le(Self, Self) -> Bool
+pub fn CTParagraphStyleSpecifier::op_lt(Self, Self) -> Bool
+pub fn CTParagraphStyleSpecifier::output(Self, &Logger) -> Unit
+pub fn CTParagraphStyleSpecifier::paragraph_spacing() -> Self
+pub fn CTParagraphStyleSpecifier::paragraph_spacing_before() -> Self
+pub fn CTParagraphStyleSpecifier::tab_stops() -> Self
+pub fn CTParagraphStyleSpecifier::tail_indent() -> Self
+pub fn CTParagraphStyleSpecifier::to_raw(Self) -> Int64
+pub fn CTParagraphStyleSpecifier::to_repr(Self) -> @debug.Repr
+pub fn CTParagraphStyleSpecifier::to_string(Self) -> String
+pub impl Show for CTParagraphStyleSpecifier
+pub impl @Objc2Runtime.CEnum for CTParagraphStyleSpecifier
+
+#external
+pub type CTRubyAnnotation
+pub fn CTRubyAnnotation::alignment(Self) -> Int32
+pub fn CTRubyAnnotation::as_cftype(Self) -> @Objc2Runtime.CFType
+pub fn CTRubyAnnotation::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn CTRubyAnnotation::create_copy(Self) -> @Objc2Runtime.CFRetained[Self]?
+pub fn CTRubyAnnotation::equal(Self, Self) -> Bool
+pub fn CTRubyAnnotation::from_cftype(@Objc2Runtime.CFType) -> Self
+pub fn CTRubyAnnotation::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn CTRubyAnnotation::not_equal(Self, Self) -> Bool
+pub fn CTRubyAnnotation::overhang(Self) -> Int32
+pub fn CTRubyAnnotation::size_factor(Self) -> Double
+pub fn CTRubyAnnotation::text_for_position(Self, Int32) -> @CoreFoundation.CFString?
+pub fn CTRubyAnnotation::try_from_cftype(@Objc2Runtime.CFType) -> Self?
+pub impl Eq for CTRubyAnnotation
+pub impl @Objc2Runtime.IsCFType for CTRubyAnnotation
+
+#external
+pub type CTRun
+pub fn CTRun::advances(Self, @CoreFoundation.CFRange, @Objc2Runtime.Ptr) -> Unit
+pub fn CTRun::advances_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn CTRun::as_cftype(Self) -> @Objc2Runtime.CFType
+pub fn CTRun::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn CTRun::attributes(Self) -> @CoreFoundation.CFDictionary
+pub fn CTRun::base_advances_and_origins(Self, @CoreFoundation.CFRange, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit
+pub fn CTRun::draw(Self, @CoreGraphics.CGContext, @CoreFoundation.CFRange) -> Unit
+pub fn CTRun::equal(Self, Self) -> Bool
+pub fn CTRun::from_cftype(@Objc2Runtime.CFType) -> Self
+pub fn CTRun::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn CTRun::glyph_count(Self) -> Int64
+pub fn CTRun::glyphs(Self, @CoreFoundation.CFRange, Bytes) -> Unit
+pub fn CTRun::glyphs_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn CTRun::image_bounds(Self, @CoreGraphics.CGContext?, @CoreFoundation.CFRange) -> @CoreFoundation.CGRect
+pub fn CTRun::not_equal(Self, Self) -> Bool
+pub fn CTRun::positions(Self, @CoreFoundation.CFRange, @Objc2Runtime.Ptr) -> Unit
+pub fn CTRun::positions_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn CTRun::status(Self) -> UInt32
+pub fn CTRun::string_indices(Self, @CoreFoundation.CFRange, Bytes) -> Unit
+pub fn CTRun::string_indices_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn CTRun::string_range(Self) -> @CoreFoundation.CFRange
+pub fn CTRun::text_matrix(Self) -> @CoreFoundation.CGAffineTransform
+pub fn CTRun::try_from_cftype(@Objc2Runtime.CFType) -> Self?
+pub fn CTRun::typographic_bounds(Self, @CoreFoundation.CFRange) -> (Double, Double, Double, Double)
+pub impl Eq for CTRun
+pub impl @Objc2Runtime.IsCFType for CTRun
+
+#external
+pub type CTRunDelegate
+pub fn CTRunDelegate::as_cftype(Self) -> @Objc2Runtime.CFType
+pub fn CTRunDelegate::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn CTRunDelegate::equal(Self, Self) -> Bool
+pub fn CTRunDelegate::from_cftype(@Objc2Runtime.CFType) -> Self
+pub fn CTRunDelegate::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn CTRunDelegate::not_equal(Self, Self) -> Bool
+pub fn CTRunDelegate::ref_con(Self) -> @Objc2Runtime.Ptr
+pub fn CTRunDelegate::try_from_cftype(@Objc2Runtime.CFType) -> Self?
+pub impl Eq for CTRunDelegate
+pub impl @Objc2Runtime.IsCFType for CTRunDelegate
+
+pub enum CTRunStatus {
+}
+pub fn CTRunStatus::has_non_identity_matrix() -> @Objc2Runtime.Bitflags[Self]
+pub fn CTRunStatus::no_status() -> @Objc2Runtime.Bitflags[Self]
+pub fn CTRunStatus::non_monotonic() -> @Objc2Runtime.Bitflags[Self]
+pub fn CTRunStatus::right_to_left() -> @Objc2Runtime.Bitflags[Self]
+
+#derive(Eq, @debug.Debug)
+pub(all) struct CTTextMetrics {
+  width : Double
+  ascent : Double
+  descent : Double
+  leading : Double
+  trailing_whitespace : Double
+}
+pub fn CTTextMetrics::equal(Self, Self) -> Bool
+pub fn CTTextMetrics::line_height(Self) -> Double
+pub fn CTTextMetrics::not_equal(Self, Self) -> Bool
+pub fn CTTextMetrics::output(Self, &Logger) -> Unit
+pub fn CTTextMetrics::to_repr(Self) -> @debug.Repr
+pub fn CTTextMetrics::to_string(Self) -> String
+pub impl Show for CTTextMetrics
+
+#external
+pub type CTTextTab
+pub fn CTTextTab::alignment(Self) -> Int32
+pub fn CTTextTab::as_cftype(Self) -> @Objc2Runtime.CFType
+pub fn CTTextTab::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn CTTextTab::equal(Self, Self) -> Bool
+pub fn CTTextTab::from_cftype(@Objc2Runtime.CFType) -> Self
+pub fn CTTextTab::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn CTTextTab::location(Self) -> Double
+pub fn CTTextTab::not_equal(Self, Self) -> Bool
+pub fn CTTextTab::options(Self) -> @CoreFoundation.CFDictionary?
+pub fn CTTextTab::try_from_cftype(@Objc2Runtime.CFType) -> Self?
+pub impl Eq for CTTextTab
+pub impl @Objc2Runtime.IsCFType for CTTextTab
+
+#external
+pub type CTTypesetter
+pub fn CTTypesetter::as_cftype(Self) -> @Objc2Runtime.CFType
+pub fn CTTypesetter::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn CTTypesetter::create_line(Self, @CoreFoundation.CFRange) -> @Objc2Runtime.CFRetained[CTLine]?
+pub fn CTTypesetter::create_line_with_offset(Self, @CoreFoundation.CFRange, Double) -> @Objc2Runtime.CFRetained[CTLine]?
+pub fn CTTypesetter::equal(Self, Self) -> Bool
+pub fn CTTypesetter::from_cftype(@Objc2Runtime.CFType) -> Self
+pub fn CTTypesetter::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn CTTypesetter::not_equal(Self, Self) -> Bool
+pub fn CTTypesetter::suggest_cluster_break(Self, Int64, Double) -> Int64
+pub fn CTTypesetter::suggest_cluster_break_with_offset(Self, Int64, Double, Double) -> Int64
+pub fn CTTypesetter::suggest_line_break(Self, Int64, Double) -> Int64
+pub fn CTTypesetter::suggest_line_break_with_offset(Self, Int64, Double, Double) -> Int64
+pub fn CTTypesetter::try_from_cftype(@Objc2Runtime.CFType) -> Self?
+pub impl Eq for CTTypesetter
+pub impl @Objc2Runtime.IsCFType for CTTypesetter
+
+pub enum CTUnderlineStyle {
+}
+pub fn CTUnderlineStyle::double() -> @Objc2Runtime.Bitflags[Self]
+pub fn CTUnderlineStyle::none() -> @Objc2Runtime.Bitflags[Self]
+pub fn CTUnderlineStyle::single() -> @Objc2Runtime.Bitflags[Self]
+pub fn CTUnderlineStyle::thick() -> @Objc2Runtime.Bitflags[Self]
+
+pub enum CTUnderlineStyleModifiers {
+}
+pub fn CTUnderlineStyleModifiers::pattern_dash() -> @Objc2Runtime.Bitflags[Self]
+pub fn CTUnderlineStyleModifiers::pattern_dash_dot() -> @Objc2Runtime.Bitflags[Self]
+pub fn CTUnderlineStyleModifiers::pattern_dash_dot_dot() -> @Objc2Runtime.Bitflags[Self]
+pub fn CTUnderlineStyleModifiers::pattern_dot() -> @Objc2Runtime.Bitflags[Self]
+pub fn CTUnderlineStyleModifiers::pattern_solid() -> @Objc2Runtime.Bitflags[Self]
+
+// Type aliases
+pub using @Objc2Runtime {type CFType}
+
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsCTAdaptiveImageProviding {
+  fn as_ctadaptiveimageproviding(Self) -> CTAdaptiveImageProviding
+}

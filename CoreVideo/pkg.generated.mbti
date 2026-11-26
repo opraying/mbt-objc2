@@ -1,0 +1,1599 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/CoreVideo"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/ref",
+  "opraying/objc2/CoreFoundation",
+  "opraying/objc2/CoreGraphics",
+  "opraying/objc2/IOSurface",
+  "opraying/objc2/Metal",
+  "opraying/objc2/Objc2Runtime",
+  "opraying/objc2/OpenGL",
+  "opraying/objc2/OpenGLES",
+}
+
+// Values
+pub const COREVIDEO_USE_EAGLCONTEXT_CLASS_IN_API : Int64 = 1
+
+pub const CV_RETURN_ALLOCATION_FAILED : Int32 = -6662
+
+pub const CV_RETURN_ERROR : Int32 = -6660
+
+pub const CV_RETURN_INVALID_ARGUMENT : Int32 = -6661
+
+pub const CV_RETURN_INVALID_PIXEL_FORMAT : Int32 = -6680
+
+pub const CV_RETURN_INVALID_SIZE : Int32 = -6681
+
+pub const CV_RETURN_SUCCESS : Int32 = 0
+
+pub const CV_RETURN_UNSUPPORTED : Int32 = -6663
+
+pub fn adopt_cvbuffer(CVBuffer) -> CVBuffer?
+
+pub fn adopt_cvdisplaylink(CVDisplayLink) -> CVDisplayLink?
+
+pub fn adopt_cvdisplaylink_retained(CVDisplayLink) -> @Objc2Runtime.CFRetained[CVDisplayLink]?
+
+pub fn adopt_cvimagebuffer(CVImageBuffer) -> CVImageBuffer?
+
+pub fn adopt_cvmetalbuffer(CVMetalBuffer) -> CVMetalBuffer?
+
+pub fn adopt_cvmetalbuffer_retained(CVMetalBuffer) -> @Objc2Runtime.CFRetained[CVMetalBuffer]?
+
+pub fn adopt_cvmetalbuffercache(CVMetalBufferCache) -> CVMetalBufferCache?
+
+pub fn adopt_cvmetalbuffercache_retained(CVMetalBufferCache) -> @Objc2Runtime.CFRetained[CVMetalBufferCache]?
+
+pub fn adopt_cvmetaltexture(CVMetalTexture) -> CVMetalTexture?
+
+pub fn adopt_cvmetaltexture_retained(CVMetalTexture) -> @Objc2Runtime.CFRetained[CVMetalTexture]?
+
+pub fn adopt_cvmetaltexturecache(CVMetalTextureCache) -> CVMetalTextureCache?
+
+pub fn adopt_cvmetaltexturecache_retained(CVMetalTextureCache) -> @Objc2Runtime.CFRetained[CVMetalTextureCache]?
+
+pub fn adopt_cvopenglbuffer(CVOpenGLBuffer) -> CVOpenGLBuffer?
+
+pub fn adopt_cvopenglbuffer_retained(CVOpenGLBuffer) -> @Objc2Runtime.CFRetained[CVOpenGLBuffer]?
+
+pub fn adopt_cvopenglbufferpool(CVOpenGLBufferPool) -> CVOpenGLBufferPool?
+
+pub fn adopt_cvopenglbufferpool_retained(CVOpenGLBufferPool) -> @Objc2Runtime.CFRetained[CVOpenGLBufferPool]?
+
+pub fn adopt_cvopenglestexture(CVOpenGLESTexture) -> CVOpenGLESTexture?
+
+pub fn adopt_cvopenglestexture_retained(CVOpenGLESTexture) -> @Objc2Runtime.CFRetained[CVOpenGLESTexture]?
+
+pub fn adopt_cvopenglestexturecache(CVOpenGLESTextureCache) -> CVOpenGLESTextureCache?
+
+pub fn adopt_cvopenglestexturecache_retained(CVOpenGLESTextureCache) -> @Objc2Runtime.CFRetained[CVOpenGLESTextureCache]?
+
+pub fn adopt_cvopengltexture(CVOpenGLTexture) -> CVOpenGLTexture?
+
+pub fn adopt_cvopengltexture_retained(CVOpenGLTexture) -> @Objc2Runtime.CFRetained[CVOpenGLTexture]?
+
+pub fn adopt_cvopengltexturecache(CVOpenGLTextureCache) -> CVOpenGLTextureCache?
+
+pub fn adopt_cvopengltexturecache_retained(CVOpenGLTextureCache) -> @Objc2Runtime.CFRetained[CVOpenGLTextureCache]?
+
+pub fn adopt_cvpixelbuffer(CVPixelBuffer) -> CVPixelBuffer?
+
+pub fn adopt_cvpixelbuffer_retained(CVPixelBuffer) -> @Objc2Runtime.CFRetained[CVPixelBuffer]?
+
+pub fn adopt_cvpixelbufferpool(CVPixelBufferPool) -> CVPixelBufferPool?
+
+pub fn adopt_cvpixelbufferpool_retained(CVPixelBufferPool) -> @Objc2Runtime.CFRetained[CVPixelBufferPool]?
+
+pub fn cftype_as_cvpixelbuffer(@Objc2Runtime.CFType) -> CVPixelBuffer
+
+pub fn[S : @CoreFoundation.AsCFString] cv_buffer_copy_attachment(CVBuffer, S, @ref.Ref[CVAttachmentMode]?) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?
+
+pub fn cv_buffer_copy_attachments(CVBuffer, CVAttachmentMode) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]?
+
+pub fn[S : @CoreFoundation.AsCFString] cv_buffer_get_attachment(CVBuffer, S, @ref.Ref[CVAttachmentMode]?) -> @Objc2Runtime.CFType?
+
+pub fn cv_buffer_get_attachments(CVBuffer, CVAttachmentMode) -> @CoreFoundation.CFDictionary?
+
+pub fn[S : @CoreFoundation.AsCFString] cv_buffer_has_attachment(CVBuffer, S) -> Bool
+
+pub fn cv_buffer_propagate_attachments(CVBuffer, CVBuffer) -> Unit
+
+pub fn cv_buffer_remove_all_attachments(CVBuffer) -> Unit
+
+pub fn[S : @CoreFoundation.AsCFString] cv_buffer_remove_attachment(CVBuffer, S) -> Unit
+
+pub fn cv_buffer_retain(CVBuffer?) -> CVBuffer
+
+pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] cv_buffer_set_attachment(CVBuffer, S, S2, CVAttachmentMode) -> Unit
+
+pub fn[S : @CoreFoundation.AsCFDictionary] cv_buffer_set_attachments(CVBuffer, S, CVAttachmentMode) -> Unit
+
+pub fn cv_cache_from_device(@Objc2Runtime.Object) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?
+
+pub fn cv_color_primaries_get_integer_code_point_for_string(@CoreFoundation.CFString?) -> Int32
+
+pub fn cv_color_primaries_get_string_for_integer_code_point(Int32) -> @CoreFoundation.CFString?
+
+pub fn cv_default_metal_device() -> @Metal.MTLDevice?
+
+pub fn cv_display_link_create_with_active_cg_displays() -> @Objc2Runtime.CFRetained[CVDisplayLink]? raise
+
+pub fn cv_display_link_create_with_active_cg_displays_available() -> Bool
+
+pub fn cv_display_link_create_with_active_cg_displays_status() -> (Int32, @Objc2Runtime.CFRetained[CVDisplayLink]?) raise @Objc2Runtime.CocoaError
+
+pub fn cv_display_link_create_with_active_cg_displays_status_available() -> Bool
+
+pub fn cv_display_link_create_with_cg_display(UInt32) -> @Objc2Runtime.CFRetained[CVDisplayLink]? raise
+
+pub fn cv_display_link_create_with_cg_display_available() -> Bool
+
+pub fn cv_display_link_create_with_cg_display_status(UInt32) -> (Int32, @Objc2Runtime.CFRetained[CVDisplayLink]?) raise @Objc2Runtime.CocoaError
+
+pub fn cv_display_link_create_with_cg_display_status_available() -> Bool
+
+pub fn cv_display_link_create_with_cg_displays(Bytes, Int64) -> @Objc2Runtime.CFRetained[CVDisplayLink]? raise
+
+pub fn cv_display_link_create_with_cg_displays_available() -> Bool
+
+pub fn cv_display_link_create_with_cg_displays_status(Bytes, Int64) -> (Int32, @Objc2Runtime.CFRetained[CVDisplayLink]?) raise @Objc2Runtime.CocoaError
+
+pub fn cv_display_link_create_with_cg_displays_status_available() -> Bool
+
+pub fn cv_display_link_create_with_open_gl_display_mask(UInt32) -> @Objc2Runtime.CFRetained[CVDisplayLink]? raise
+
+pub fn cv_display_link_create_with_open_gl_display_mask_available() -> Bool
+
+pub fn cv_display_link_create_with_open_gl_display_mask_status(UInt32) -> (Int32, @Objc2Runtime.CFRetained[CVDisplayLink]?) raise @Objc2Runtime.CocoaError
+
+pub fn cv_display_link_create_with_open_gl_display_mask_status_available() -> Bool
+
+pub fn cv_display_link_get_actual_output_video_refresh_period(CVDisplayLink) -> Double
+
+pub fn cv_display_link_get_current_cg_display(CVDisplayLink) -> UInt32 raise @Objc2Runtime.CocoaError
+
+pub fn cv_display_link_get_current_cg_display_available() -> Bool
+
+pub fn cv_display_link_get_current_time(CVDisplayLink, @Objc2Runtime.Ptr) -> Unit raise
+
+pub fn cv_display_link_get_current_time_available() -> Bool
+
+pub fn cv_display_link_get_current_time_status(CVDisplayLink, @Objc2Runtime.Ptr) -> Int32
+
+pub fn cv_display_link_get_nominal_output_video_refresh_period(CVDisplayLink) -> (Int64, Int32, Int32) raise @Objc2Runtime.CocoaError
+
+pub fn cv_display_link_get_nominal_output_video_refresh_period_available() -> Bool
+
+pub fn cv_display_link_get_output_video_latency(CVDisplayLink) -> (Int64, Int32, Int32) raise @Objc2Runtime.CocoaError
+
+pub fn cv_display_link_get_output_video_latency_available() -> Bool
+
+pub fn cv_display_link_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError
+
+pub fn cv_display_link_get_type_id_available() -> Bool
+
+pub fn cv_display_link_is_running(CVDisplayLink) -> Bool
+
+pub fn cv_display_link_retain(CVDisplayLink?) -> CVDisplayLink raise @Objc2Runtime.CocoaError
+
+pub fn cv_display_link_retain_available() -> Bool
+
+pub fn cv_display_link_set_current_cg_display(CVDisplayLink, UInt32) -> Unit raise
+
+pub fn cv_display_link_set_current_cg_display_available() -> Bool
+
+pub fn cv_display_link_set_current_cg_display_from_open_gl_context(CVDisplayLink, @OpenGL.CGLContextObj, @OpenGL.CGLPixelFormatObj) -> Unit raise
+
+pub fn cv_display_link_set_current_cg_display_from_open_gl_context_available() -> Bool
+
+pub fn cv_display_link_set_current_cg_display_from_open_gl_context_status(CVDisplayLink, @OpenGL.CGLContextObj, @OpenGL.CGLPixelFormatObj) -> Int32
+
+pub fn cv_display_link_set_current_cg_display_status(CVDisplayLink, UInt32) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn cv_display_link_set_current_cg_display_status_available() -> Bool
+
+pub fn cv_display_link_set_output_callback(CVDisplayLink, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise
+
+pub fn cv_display_link_set_output_callback_available() -> Bool
+
+pub fn cv_display_link_set_output_callback_status(CVDisplayLink, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Int32
+
+pub fn cv_display_link_set_output_handler(CVDisplayLink, (CVDisplayLink, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, UInt64, @Objc2Runtime.Ptr) -> Int32) -> Unit raise
+
+pub fn cv_display_link_set_output_handler_available() -> Bool
+
+pub fn cv_display_link_set_output_handler_raw(CVDisplayLink, @Objc2Runtime.Block) -> Unit raise
+
+pub fn cv_display_link_set_output_handler_raw_available() -> Bool
+
+pub fn cv_display_link_set_output_handler_raw_status(CVDisplayLink, @Objc2Runtime.Block) -> Int32
+
+pub fn cv_display_link_start(CVDisplayLink) -> Unit raise
+
+pub fn cv_display_link_start_available() -> Bool
+
+pub fn cv_display_link_start_status(CVDisplayLink) -> Int32
+
+pub fn cv_display_link_stop(CVDisplayLink) -> Unit raise
+
+pub fn cv_display_link_stop_available() -> Bool
+
+pub fn cv_display_link_stop_status(CVDisplayLink) -> Int32
+
+pub fn cv_display_link_translate_time(CVDisplayLink, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise
+
+pub fn cv_display_link_translate_time_available() -> Bool
+
+pub fn cv_display_link_translate_time_status(CVDisplayLink, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Int32
+
+pub fn cv_get_current_host_time() -> UInt64 raise @Objc2Runtime.CocoaError
+
+pub fn cv_get_current_host_time_available() -> Bool
+
+pub fn cv_get_host_clock_frequency() -> Double
+
+pub fn cv_get_host_clock_minimum_time_delta() -> UInt32 raise @Objc2Runtime.CocoaError
+
+pub fn cv_get_host_clock_minimum_time_delta_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFDictionary] cv_image_buffer_create_color_space_from_attachments(S) -> @Objc2Runtime.CFRetained[@CoreGraphics.CGColorSpace]?
+
+pub fn cv_image_buffer_get_clean_rect(CVImageBuffer) -> @CoreFoundation.CGRect
+
+pub fn cv_image_buffer_get_color_space(CVImageBuffer) -> @CoreGraphics.CGColorSpace
+
+pub fn cv_image_buffer_get_display_size(CVImageBuffer) -> @CoreFoundation.CGSize
+
+pub fn cv_image_buffer_get_encoded_size(CVImageBuffer) -> @CoreFoundation.CGSize
+
+pub fn cv_image_buffer_is_flipped(CVImageBuffer) -> Bool
+
+pub fn cv_iosurface_plane_size(@Objc2Runtime.CFType, Int64) -> (Int64, Int64)
+
+pub fn cv_is_compressed_pixel_format_available(UInt32) -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType] cv_metal_buffer_cache_create(S, @CoreFoundation.CFDictionary?, @Metal.MTLDevice) -> @Objc2Runtime.CFRetained[CVMetalBufferCache]? raise
+
+pub fn cv_metal_buffer_cache_create_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType] cv_metal_buffer_cache_create_buffer_from_image(S, CVMetalBufferCache, CVImageBuffer) -> @Objc2Runtime.CFRetained[CVMetalBuffer]? raise
+
+pub fn cv_metal_buffer_cache_create_buffer_from_image_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType] cv_metal_buffer_cache_create_buffer_from_image_status(S, CVMetalBufferCache, CVImageBuffer) -> (Int32, @Objc2Runtime.CFRetained[CVMetalBuffer]?) raise @Objc2Runtime.CocoaError
+
+pub fn cv_metal_buffer_cache_create_buffer_from_image_status_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType] cv_metal_buffer_cache_create_status(S, @CoreFoundation.CFDictionary?, @Metal.MTLDevice) -> (Int32, @Objc2Runtime.CFRetained[CVMetalBufferCache]?) raise @Objc2Runtime.CocoaError
+
+pub fn cv_metal_buffer_cache_create_status_available() -> Bool
+
+pub fn cv_metal_buffer_cache_flush(CVMetalBufferCache, UInt64) -> Unit raise @Objc2Runtime.CocoaError
+
+pub fn cv_metal_buffer_cache_flush_available() -> Bool
+
+pub fn cv_metal_buffer_cache_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError
+
+pub fn cv_metal_buffer_cache_get_type_id_available() -> Bool
+
+pub fn cv_metal_buffer_get_buffer(CVMetalBuffer) -> @Metal.MTLBuffer? raise @Objc2Runtime.CocoaError
+
+pub fn cv_metal_buffer_get_buffer_available() -> Bool
+
+pub fn cv_metal_buffer_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError
+
+pub fn cv_metal_buffer_get_type_id_available() -> Bool
+
+pub fn cv_metal_texture(@Objc2Runtime.CFType) -> @Objc2Runtime.Object?
+
+pub fn[S : @Objc2Runtime.IsCFType] cv_metal_texture_cache_create(S, @CoreFoundation.CFDictionary?, @Metal.MTLDevice, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CVMetalTextureCache]? raise
+
+pub fn cv_metal_texture_cache_create_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType] cv_metal_texture_cache_create_status(S, @CoreFoundation.CFDictionary?, @Metal.MTLDevice, @CoreFoundation.CFDictionary?) -> (Int32, @Objc2Runtime.CFRetained[CVMetalTextureCache]?) raise @Objc2Runtime.CocoaError
+
+pub fn cv_metal_texture_cache_create_status_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType] cv_metal_texture_cache_create_texture_from_image(S, CVMetalTextureCache, CVImageBuffer, @CoreFoundation.CFDictionary?, @Metal.MTLPixelFormat, UInt64, UInt64, UInt64) -> @Objc2Runtime.CFRetained[CVMetalTexture]? raise
+
+pub fn cv_metal_texture_cache_create_texture_from_image_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType] cv_metal_texture_cache_create_texture_from_image_status(S, CVMetalTextureCache, CVImageBuffer, @CoreFoundation.CFDictionary?, @Metal.MTLPixelFormat, UInt64, UInt64, UInt64) -> (Int32, @Objc2Runtime.CFRetained[CVMetalTexture]?) raise @Objc2Runtime.CocoaError
+
+pub fn cv_metal_texture_cache_create_texture_from_image_status_available() -> Bool
+
+pub fn cv_metal_texture_cache_flush(CVMetalTextureCache, UInt64) -> Unit raise @Objc2Runtime.CocoaError
+
+pub fn cv_metal_texture_cache_flush_available() -> Bool
+
+pub fn cv_metal_texture_cache_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError
+
+pub fn cv_metal_texture_cache_get_type_id_available() -> Bool
+
+pub fn cv_metal_texture_get_texture(CVMetalTexture) -> @Metal.MTLTexture? raise @Objc2Runtime.CocoaError
+
+pub fn cv_metal_texture_get_texture_available() -> Bool
+
+pub fn cv_metal_texture_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError
+
+pub fn cv_metal_texture_get_type_id_available() -> Bool
+
+pub fn cv_metal_texture_is_flipped(CVMetalTexture) -> Bool
+
+pub fn cv_open_gl_buffer_attach(CVOpenGLBuffer, @OpenGL.CGLContextObj, UInt32, Int32, Int32) -> Unit raise
+
+pub fn cv_open_gl_buffer_attach_available() -> Bool
+
+pub fn cv_open_gl_buffer_attach_status(CVOpenGLBuffer, @OpenGL.CGLContextObj, UInt32, Int32, Int32) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn cv_open_gl_buffer_attach_status_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType] cv_open_gl_buffer_create(S, UInt64, UInt64, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CVOpenGLBuffer]? raise
+
+pub fn cv_open_gl_buffer_create_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType] cv_open_gl_buffer_create_status(S, UInt64, UInt64, @CoreFoundation.CFDictionary?) -> (Int32, @Objc2Runtime.CFRetained[CVOpenGLBuffer]?) raise @Objc2Runtime.CocoaError
+
+pub fn cv_open_gl_buffer_create_status_available() -> Bool
+
+pub fn cv_open_gl_buffer_get_attributes(CVOpenGLBuffer) -> @CoreFoundation.CFDictionary? raise @Objc2Runtime.CocoaError
+
+pub fn cv_open_gl_buffer_get_attributes_available() -> Bool
+
+pub fn cv_open_gl_buffer_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError
+
+pub fn cv_open_gl_buffer_get_type_id_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType] cv_open_gl_buffer_pool_create(S, @CoreFoundation.CFDictionary?, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CVOpenGLBufferPool]? raise
+
+pub fn cv_open_gl_buffer_pool_create_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType] cv_open_gl_buffer_pool_create_open_gl_buffer(S, CVOpenGLBufferPool) -> @Objc2Runtime.CFRetained[CVOpenGLBuffer]? raise
+
+pub fn cv_open_gl_buffer_pool_create_open_gl_buffer_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType] cv_open_gl_buffer_pool_create_open_gl_buffer_status(S, CVOpenGLBufferPool) -> (Int32, @Objc2Runtime.CFRetained[CVOpenGLBuffer]?) raise @Objc2Runtime.CocoaError
+
+pub fn cv_open_gl_buffer_pool_create_open_gl_buffer_status_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType] cv_open_gl_buffer_pool_create_status(S, @CoreFoundation.CFDictionary?, @CoreFoundation.CFDictionary?) -> (Int32, @Objc2Runtime.CFRetained[CVOpenGLBufferPool]?) raise @Objc2Runtime.CocoaError
+
+pub fn cv_open_gl_buffer_pool_create_status_available() -> Bool
+
+pub fn cv_open_gl_buffer_pool_get_attributes(CVOpenGLBufferPool) -> @CoreFoundation.CFDictionary? raise @Objc2Runtime.CocoaError
+
+pub fn cv_open_gl_buffer_pool_get_attributes_available() -> Bool
+
+pub fn cv_open_gl_buffer_pool_get_open_gl_buffer_attributes(CVOpenGLBufferPool) -> @CoreFoundation.CFDictionary? raise @Objc2Runtime.CocoaError
+
+pub fn cv_open_gl_buffer_pool_get_open_gl_buffer_attributes_available() -> Bool
+
+pub fn cv_open_gl_buffer_pool_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError
+
+pub fn cv_open_gl_buffer_pool_get_type_id_available() -> Bool
+
+pub fn cv_open_gl_buffer_pool_retain(CVOpenGLBufferPool?) -> CVOpenGLBufferPool raise @Objc2Runtime.CocoaError
+
+pub fn cv_open_gl_buffer_pool_retain_available() -> Bool
+
+pub fn cv_open_gl_buffer_retain(CVOpenGLBuffer?) -> CVOpenGLBuffer raise @Objc2Runtime.CocoaError
+
+pub fn cv_open_gl_buffer_retain_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType] cv_open_gl_texture_cache_create(S, @CoreFoundation.CFDictionary?, @OpenGL.CGLContextObj, @OpenGL.CGLPixelFormatObj, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CVOpenGLTextureCache]? raise
+
+pub fn cv_open_gl_texture_cache_create_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType] cv_open_gl_texture_cache_create_status(S, @CoreFoundation.CFDictionary?, @OpenGL.CGLContextObj, @OpenGL.CGLPixelFormatObj, @CoreFoundation.CFDictionary?) -> (Int32, @Objc2Runtime.CFRetained[CVOpenGLTextureCache]?) raise @Objc2Runtime.CocoaError
+
+pub fn cv_open_gl_texture_cache_create_status_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType] cv_open_gl_texture_cache_create_texture_from_image(S, CVOpenGLTextureCache, CVImageBuffer, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CVOpenGLTexture]? raise
+
+pub fn cv_open_gl_texture_cache_create_texture_from_image_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType] cv_open_gl_texture_cache_create_texture_from_image_status(S, CVOpenGLTextureCache, CVImageBuffer, @CoreFoundation.CFDictionary?) -> (Int32, @Objc2Runtime.CFRetained[CVOpenGLTexture]?) raise @Objc2Runtime.CocoaError
+
+pub fn cv_open_gl_texture_cache_create_texture_from_image_status_available() -> Bool
+
+pub fn cv_open_gl_texture_cache_flush(CVOpenGLTextureCache, UInt64) -> Unit raise @Objc2Runtime.CocoaError
+
+pub fn cv_open_gl_texture_cache_flush_available() -> Bool
+
+pub fn cv_open_gl_texture_cache_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError
+
+pub fn cv_open_gl_texture_cache_get_type_id_available() -> Bool
+
+pub fn cv_open_gl_texture_cache_retain(CVOpenGLTextureCache?) -> CVOpenGLTextureCache raise @Objc2Runtime.CocoaError
+
+pub fn cv_open_gl_texture_cache_retain_available() -> Bool
+
+pub fn cv_open_gl_texture_get_name(CVOpenGLTexture) -> UInt32 raise @Objc2Runtime.CocoaError
+
+pub fn cv_open_gl_texture_get_name_available() -> Bool
+
+pub fn cv_open_gl_texture_get_target(CVOpenGLTexture) -> UInt32 raise @Objc2Runtime.CocoaError
+
+pub fn cv_open_gl_texture_get_target_available() -> Bool
+
+pub fn cv_open_gl_texture_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError
+
+pub fn cv_open_gl_texture_get_type_id_available() -> Bool
+
+pub fn cv_open_gl_texture_is_flipped(CVOpenGLTexture) -> Bool
+
+pub fn cv_open_gl_texture_retain(CVOpenGLTexture?) -> CVOpenGLTexture raise @Objc2Runtime.CocoaError
+
+pub fn cv_open_gl_texture_retain_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType] cv_open_gles_texture_cache_create(S, @CoreFoundation.CFDictionary?, @OpenGLES.EAGLContext, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CVOpenGLESTextureCache]? raise
+
+pub fn cv_open_gles_texture_cache_create_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType] cv_open_gles_texture_cache_create_status(S, @CoreFoundation.CFDictionary?, @OpenGLES.EAGLContext, @CoreFoundation.CFDictionary?) -> (Int32, @Objc2Runtime.CFRetained[CVOpenGLESTextureCache]?) raise @Objc2Runtime.CocoaError
+
+pub fn cv_open_gles_texture_cache_create_status_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType] cv_open_gles_texture_cache_create_texture_from_image(S, CVOpenGLESTextureCache, CVImageBuffer, @CoreFoundation.CFDictionary?, UInt32, Int32, Int32, Int32, UInt32, UInt32, UInt64) -> @Objc2Runtime.CFRetained[CVOpenGLESTexture]? raise
+
+pub fn cv_open_gles_texture_cache_create_texture_from_image_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType] cv_open_gles_texture_cache_create_texture_from_image_status(S, CVOpenGLESTextureCache, CVImageBuffer, @CoreFoundation.CFDictionary?, UInt32, Int32, Int32, Int32, UInt32, UInt32, UInt64) -> (Int32, @Objc2Runtime.CFRetained[CVOpenGLESTexture]?) raise @Objc2Runtime.CocoaError
+
+pub fn cv_open_gles_texture_cache_create_texture_from_image_status_available() -> Bool
+
+pub fn cv_open_gles_texture_cache_flush(CVOpenGLESTextureCache, UInt64) -> Unit raise @Objc2Runtime.CocoaError
+
+pub fn cv_open_gles_texture_cache_flush_available() -> Bool
+
+pub fn cv_open_gles_texture_cache_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError
+
+pub fn cv_open_gles_texture_cache_get_type_id_available() -> Bool
+
+pub fn cv_open_gles_texture_get_name(CVOpenGLESTexture) -> UInt32 raise @Objc2Runtime.CocoaError
+
+pub fn cv_open_gles_texture_get_name_available() -> Bool
+
+pub fn cv_open_gles_texture_get_target(CVOpenGLESTexture) -> UInt32 raise @Objc2Runtime.CocoaError
+
+pub fn cv_open_gles_texture_get_target_available() -> Bool
+
+pub fn cv_open_gles_texture_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError
+
+pub fn cv_open_gles_texture_get_type_id_available() -> Bool
+
+pub fn cv_open_gles_texture_is_flipped(CVOpenGLESTexture) -> Bool
+
+pub fn cv_pixel_buffer_32bgra(Int64, Int64) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?
+
+pub fn cv_pixel_buffer_bgra8(Int32, Int32) -> @Objc2Runtime.CFRetained[CVPixelBuffer]?
+
+pub fn cv_pixel_buffer_copy_creation_attributes(CVPixelBuffer) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]?
+
+pub fn[S : @Objc2Runtime.IsCFType] cv_pixel_buffer_create(S, UInt64, UInt64, UInt32, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CVPixelBuffer]? raise @Objc2Runtime.StatusError
+
+pub fn[S : @Objc2Runtime.IsCFType] cv_pixel_buffer_create_resolved_attributes_dictionary(S, @CoreFoundation.CFArray?) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.StatusError
+
+pub fn[S : @Objc2Runtime.IsCFType] cv_pixel_buffer_create_resolved_attributes_dictionary_status(S, @CoreFoundation.CFArray?) -> (Int32, @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]?)
+
+pub fn[S : @Objc2Runtime.IsCFType] cv_pixel_buffer_create_status(S, UInt64, UInt64, UInt32, @CoreFoundation.CFDictionary?) -> (Int32, @Objc2Runtime.CFRetained[CVPixelBuffer]?)
+
+pub fn[S : @Objc2Runtime.IsCFType] cv_pixel_buffer_create_with_bytes(S, UInt64, UInt64, UInt32, Bytes, UInt64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CVPixelBuffer]? raise @Objc2Runtime.StatusError
+
+pub fn[S : @Objc2Runtime.IsCFType] cv_pixel_buffer_create_with_bytes_status(S, UInt64, UInt64, UInt32, Bytes, UInt64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @CoreFoundation.CFDictionary?) -> (Int32, @Objc2Runtime.CFRetained[CVPixelBuffer]?)
+
+pub fn[S : @Objc2Runtime.IsCFType] cv_pixel_buffer_create_with_io_surface(S, @IOSurface.IOSurface, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CVPixelBuffer]? raise
+
+pub fn cv_pixel_buffer_create_with_io_surface_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType] cv_pixel_buffer_create_with_io_surface_status(S, @IOSurface.IOSurface, @CoreFoundation.CFDictionary?) -> (Int32, @Objc2Runtime.CFRetained[CVPixelBuffer]?) raise @Objc2Runtime.CocoaError
+
+pub fn cv_pixel_buffer_create_with_io_surface_status_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType] cv_pixel_buffer_create_with_planar_bytes(S, UInt64, UInt64, UInt32, Bytes, UInt64, UInt64, Bytes, Bytes, Bytes, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @CoreFoundation.CFDictionary?) -> (@Objc2Runtime.Ptr, @Objc2Runtime.CFRetained[CVPixelBuffer]?)
+
+pub fn cv_pixel_buffer_fill_extended_pixels(CVPixelBuffer) -> Unit raise @Objc2Runtime.StatusError
+
+pub fn cv_pixel_buffer_fill_extended_pixels_status(CVPixelBuffer) -> Int32
+
+pub fn cv_pixel_buffer_get_base_address(CVPixelBuffer) -> @Objc2Runtime.Ptr
+
+pub fn cv_pixel_buffer_get_base_address_of_plane(CVPixelBuffer, UInt64) -> @Objc2Runtime.Ptr
+
+pub fn cv_pixel_buffer_get_bytes_per_row(CVPixelBuffer) -> UInt64
+
+pub fn cv_pixel_buffer_get_bytes_per_row_of_plane(CVPixelBuffer, UInt64) -> UInt64
+
+pub fn cv_pixel_buffer_get_data_size(CVPixelBuffer) -> UInt64
+
+pub fn cv_pixel_buffer_get_extended_pixels(CVPixelBuffer) -> (UInt64, UInt64, UInt64, UInt64)
+
+pub fn cv_pixel_buffer_get_height(CVPixelBuffer) -> UInt64
+
+pub fn cv_pixel_buffer_get_height_of_plane(CVPixelBuffer, UInt64) -> UInt64
+
+pub fn cv_pixel_buffer_get_io_surface(CVPixelBuffer?) -> @IOSurface.IOSurface raise @Objc2Runtime.CocoaError
+
+pub fn cv_pixel_buffer_get_io_surface_available() -> Bool
+
+pub fn cv_pixel_buffer_get_pixel_format_type(CVPixelBuffer) -> UInt32
+
+pub fn cv_pixel_buffer_get_plane_count(CVPixelBuffer) -> UInt64
+
+pub fn cv_pixel_buffer_get_type_id() -> UInt64
+
+pub fn cv_pixel_buffer_get_width(CVPixelBuffer) -> UInt64
+
+pub fn cv_pixel_buffer_get_width_of_plane(CVPixelBuffer, UInt64) -> UInt64
+
+pub fn cv_pixel_buffer_iosurface(@Objc2Runtime.CFType) -> @Objc2Runtime.CFType?
+
+pub fn cv_pixel_buffer_is_compatible_with_attributes(CVPixelBuffer, @CoreFoundation.CFDictionary?) -> Bool
+
+pub fn cv_pixel_buffer_is_planar(CVPixelBuffer) -> Bool
+
+pub fn cv_pixel_buffer_lock_base_address(CVPixelBuffer, @Objc2Runtime.Bitflags[CVPixelBufferLockFlags]) -> Unit raise @Objc2Runtime.StatusError
+
+pub fn cv_pixel_buffer_lock_base_address_status(CVPixelBuffer, @Objc2Runtime.Bitflags[CVPixelBufferLockFlags]) -> Int32
+
+pub fn[S : @Objc2Runtime.IsCFType] cv_pixel_buffer_pool_create(S, @CoreFoundation.CFDictionary?, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CVPixelBufferPool]? raise @Objc2Runtime.StatusError
+
+pub fn[S : @Objc2Runtime.IsCFType] cv_pixel_buffer_pool_create_pixel_buffer(S, CVPixelBufferPool) -> @Objc2Runtime.CFRetained[CVPixelBuffer]? raise @Objc2Runtime.StatusError
+
+pub fn[S : @Objc2Runtime.IsCFType] cv_pixel_buffer_pool_create_pixel_buffer_status(S, CVPixelBufferPool) -> (Int32, @Objc2Runtime.CFRetained[CVPixelBuffer]?)
+
+pub fn[S : @Objc2Runtime.IsCFType] cv_pixel_buffer_pool_create_pixel_buffer_with_aux_attributes(S, CVPixelBufferPool, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CVPixelBuffer]? raise @Objc2Runtime.StatusError
+
+pub fn[S : @Objc2Runtime.IsCFType] cv_pixel_buffer_pool_create_pixel_buffer_with_aux_attributes_status(S, CVPixelBufferPool, @CoreFoundation.CFDictionary?) -> (Int32, @Objc2Runtime.CFRetained[CVPixelBuffer]?)
+
+pub fn[S : @Objc2Runtime.IsCFType] cv_pixel_buffer_pool_create_status(S, @CoreFoundation.CFDictionary?, @CoreFoundation.CFDictionary?) -> (Int32, @Objc2Runtime.CFRetained[CVPixelBufferPool]?)
+
+pub fn cv_pixel_buffer_pool_flush(CVPixelBufferPool, @Objc2Runtime.Bitflags[CVPixelBufferPoolFlushFlags]) -> Unit
+
+pub fn cv_pixel_buffer_pool_get_attributes(CVPixelBufferPool) -> @CoreFoundation.CFDictionary?
+
+pub fn cv_pixel_buffer_pool_get_pixel_buffer_attributes(CVPixelBufferPool) -> @CoreFoundation.CFDictionary?
+
+pub fn cv_pixel_buffer_pool_get_type_id() -> UInt64
+
+pub fn cv_pixel_buffer_pool_retain(CVPixelBufferPool?) -> CVPixelBufferPool
+
+pub fn cv_pixel_buffer_retain(CVPixelBuffer?) -> CVPixelBuffer
+
+pub fn cv_pixel_buffer_rgba8(Int32, Int32) -> @Objc2Runtime.CFRetained[CVPixelBuffer]?
+
+pub fn cv_pixel_buffer_unlock_base_address(CVPixelBuffer, @Objc2Runtime.Bitflags[CVPixelBufferLockFlags]) -> Unit raise @Objc2Runtime.StatusError
+
+pub fn cv_pixel_buffer_unlock_base_address_status(CVPixelBuffer, @Objc2Runtime.Bitflags[CVPixelBufferLockFlags]) -> Int32
+
+pub fn[S : @Objc2Runtime.IsCFType] cv_pixel_format_description_array_create_with_all_pixel_format_types(S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]?
+
+pub fn[S : @Objc2Runtime.IsCFType] cv_pixel_format_description_create_with_pixel_format_type(S, UInt32) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]?
+
+pub fn[S : @CoreFoundation.AsCFDictionary] cv_pixel_format_description_register_description_with_pixel_format_type(S, UInt32) -> Unit
+
+pub fn cv_pixel_format_type_copy_four_char_code_string(UInt32) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError
+
+pub fn cv_pixel_format_type_copy_four_char_code_string_available() -> Bool
+
+pub fn cv_return_is_success(Int32) -> Bool
+
+pub fn cv_texture_from_image(@Objc2Runtime.CFType, @Objc2Runtime.CFType, UInt64, Int64, Int64) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?
+
+pub fn cv_transfer_function_get_integer_code_point_for_string(@CoreFoundation.CFString?) -> Int32
+
+pub fn cv_transfer_function_get_string_for_integer_code_point(Int32) -> @CoreFoundation.CFString?
+
+pub fn cvy_cb_cr_matrix_get_integer_code_point_for_string(@CoreFoundation.CFString?) -> Int32
+
+pub fn cvy_cb_cr_matrix_get_string_for_integer_code_point(Int32) -> @CoreFoundation.CFString?
+
+pub let kCVAttachmentMode_ShouldNotPropagate : UInt32
+
+pub let kCVAttachmentMode_ShouldPropagate : UInt32
+
+pub let kCVPixelFormatType_128RGBAFloat : UInt32
+
+pub let kCVPixelFormatType_14Bayer_BGGR : UInt32
+
+pub let kCVPixelFormatType_14Bayer_GBRG : UInt32
+
+pub let kCVPixelFormatType_14Bayer_GRBG : UInt32
+
+pub let kCVPixelFormatType_14Bayer_RGGB : UInt32
+
+pub let kCVPixelFormatType_16BE555 : UInt32
+
+pub let kCVPixelFormatType_16BE565 : UInt32
+
+pub let kCVPixelFormatType_16Gray : UInt32
+
+pub let kCVPixelFormatType_16LE555 : UInt32
+
+pub let kCVPixelFormatType_16LE5551 : UInt32
+
+pub let kCVPixelFormatType_16LE565 : UInt32
+
+pub let kCVPixelFormatType_16VersatileBayer : UInt32
+
+pub let kCVPixelFormatType_1IndexedGray_WhiteIsZero : UInt32
+
+pub let kCVPixelFormatType_1Monochrome : UInt32
+
+pub let kCVPixelFormatType_24BGR : UInt32
+
+pub let kCVPixelFormatType_24RGB : UInt32
+
+pub let kCVPixelFormatType_2Indexed : UInt32
+
+pub let kCVPixelFormatType_2IndexedGray_WhiteIsZero : UInt32
+
+pub let kCVPixelFormatType_30RGB : UInt32
+
+pub let kCVPixelFormatType_30RGBLEPackedWideGamut : UInt32
+
+pub let kCVPixelFormatType_30RGBLE_8A_BiPlanar : UInt32
+
+pub let kCVPixelFormatType_30RGB_r210 : UInt32
+
+pub let kCVPixelFormatType_32ABGR : UInt32
+
+pub let kCVPixelFormatType_32ARGB : UInt32
+
+pub let kCVPixelFormatType_32AlphaGray : UInt32
+
+pub let kCVPixelFormatType_32BGRA : UInt32
+
+pub let kCVPixelFormatType_32RGBA : UInt32
+
+pub let kCVPixelFormatType_40ARGBLEWideGamut : UInt32
+
+pub let kCVPixelFormatType_40ARGBLEWideGamutPremultiplied : UInt32
+
+pub let kCVPixelFormatType_420YpCbCr10BiPlanarFullRange : UInt32
+
+pub let kCVPixelFormatType_420YpCbCr10BiPlanarVideoRange : UInt32
+
+pub let kCVPixelFormatType_420YpCbCr8BiPlanarFullRange : UInt32
+
+pub let kCVPixelFormatType_420YpCbCr8BiPlanarVideoRange : UInt32
+
+pub let kCVPixelFormatType_420YpCbCr8Planar : UInt32
+
+pub let kCVPixelFormatType_420YpCbCr8PlanarFullRange : UInt32
+
+pub let kCVPixelFormatType_420YpCbCr8VideoRange_8A_TriPlanar : UInt32
+
+pub let kCVPixelFormatType_422YpCbCr10 : UInt32
+
+pub let kCVPixelFormatType_422YpCbCr10BiPlanarFullRange : UInt32
+
+pub let kCVPixelFormatType_422YpCbCr10BiPlanarVideoRange : UInt32
+
+pub let kCVPixelFormatType_422YpCbCr16 : UInt32
+
+pub let kCVPixelFormatType_422YpCbCr16BiPlanarVideoRange : UInt32
+
+pub let kCVPixelFormatType_422YpCbCr8 : UInt32
+
+pub let kCVPixelFormatType_422YpCbCr8BiPlanarFullRange : UInt32
+
+pub let kCVPixelFormatType_422YpCbCr8BiPlanarVideoRange : UInt32
+
+pub let kCVPixelFormatType_422YpCbCr8FullRange : UInt32
+
+pub let kCVPixelFormatType_422YpCbCr8_yuvs : UInt32
+
+pub let kCVPixelFormatType_422YpCbCr_4A_8BiPlanar : UInt32
+
+pub let kCVPixelFormatType_4444AYpCbCr16 : UInt32
+
+pub let kCVPixelFormatType_4444AYpCbCr8 : UInt32
+
+pub let kCVPixelFormatType_4444AYpCbCrFloat : UInt32
+
+pub let kCVPixelFormatType_4444YpCbCrA8 : UInt32
+
+pub let kCVPixelFormatType_4444YpCbCrA8R : UInt32
+
+pub let kCVPixelFormatType_444YpCbCr10 : UInt32
+
+pub let kCVPixelFormatType_444YpCbCr10BiPlanarFullRange : UInt32
+
+pub let kCVPixelFormatType_444YpCbCr10BiPlanarVideoRange : UInt32
+
+pub let kCVPixelFormatType_444YpCbCr16BiPlanarVideoRange : UInt32
+
+pub let kCVPixelFormatType_444YpCbCr16VideoRange_16A_TriPlanar : UInt32
+
+pub let kCVPixelFormatType_444YpCbCr8 : UInt32
+
+pub let kCVPixelFormatType_444YpCbCr8BiPlanarFullRange : UInt32
+
+pub let kCVPixelFormatType_444YpCbCr8BiPlanarVideoRange : UInt32
+
+pub let kCVPixelFormatType_48RGB : UInt32
+
+pub let kCVPixelFormatType_4Indexed : UInt32
+
+pub let kCVPixelFormatType_4IndexedGray_WhiteIsZero : UInt32
+
+pub let kCVPixelFormatType_64ARGB : UInt32
+
+pub let kCVPixelFormatType_64RGBAHalf : UInt32
+
+pub let kCVPixelFormatType_64RGBALE : UInt32
+
+pub let kCVPixelFormatType_64RGBA_DownscaledProResRAW : UInt32
+
+pub let kCVPixelFormatType_8Indexed : UInt32
+
+pub let kCVPixelFormatType_8IndexedGray_WhiteIsZero : UInt32
+
+pub let kCVPixelFormatType_96VersatileBayerPacked12 : UInt32
+
+pub let kCVPixelFormatType_ARGB2101010LEPacked : UInt32
+
+pub let kCVPixelFormatType_DepthFloat16 : UInt32
+
+pub let kCVPixelFormatType_DepthFloat32 : UInt32
+
+pub let kCVPixelFormatType_DisparityFloat16 : UInt32
+
+pub let kCVPixelFormatType_DisparityFloat32 : UInt32
+
+pub let kCVPixelFormatType_Lossless_30RGBLEPackedWideGamut : UInt32
+
+pub let kCVPixelFormatType_Lossless_30RGBLE_8A_BiPlanar : UInt32
+
+pub let kCVPixelFormatType_Lossless_32BGRA : UInt32
+
+pub let kCVPixelFormatType_Lossless_420YpCbCr10PackedBiPlanarFullRange : UInt32
+
+pub let kCVPixelFormatType_Lossless_420YpCbCr10PackedBiPlanarVideoRange : UInt32
+
+pub let kCVPixelFormatType_Lossless_420YpCbCr8BiPlanarFullRange : UInt32
+
+pub let kCVPixelFormatType_Lossless_420YpCbCr8BiPlanarVideoRange : UInt32
+
+pub let kCVPixelFormatType_Lossless_422YpCbCr10PackedBiPlanarVideoRange : UInt32
+
+pub let kCVPixelFormatType_Lossless_64RGBAHalf : UInt32
+
+pub let kCVPixelFormatType_Lossy_32BGRA : UInt32
+
+pub let kCVPixelFormatType_Lossy_420YpCbCr10PackedBiPlanarVideoRange : UInt32
+
+pub let kCVPixelFormatType_Lossy_420YpCbCr8BiPlanarFullRange : UInt32
+
+pub let kCVPixelFormatType_Lossy_420YpCbCr8BiPlanarVideoRange : UInt32
+
+pub let kCVPixelFormatType_Lossy_422YpCbCr10PackedBiPlanarVideoRange : UInt32
+
+pub let kCVPixelFormatType_OneComponent10 : UInt32
+
+pub let kCVPixelFormatType_OneComponent12 : UInt32
+
+pub let kCVPixelFormatType_OneComponent16 : UInt32
+
+pub let kCVPixelFormatType_OneComponent16Half : UInt32
+
+pub let kCVPixelFormatType_OneComponent32Float : UInt32
+
+pub let kCVPixelFormatType_OneComponent8 : UInt32
+
+pub let kCVPixelFormatType_TwoComponent16 : UInt32
+
+pub let kCVPixelFormatType_TwoComponent16Half : UInt32
+
+pub let kCVPixelFormatType_TwoComponent32Float : UInt32
+
+pub let kCVPixelFormatType_TwoComponent8 : UInt32
+
+pub let kCVSMPTETimeType24 : UInt32
+
+pub let kCVSMPTETimeType25 : UInt32
+
+pub let kCVSMPTETimeType2997 : UInt32
+
+pub let kCVSMPTETimeType2997Drop : UInt32
+
+pub let kCVSMPTETimeType30 : UInt32
+
+pub let kCVSMPTETimeType30Drop : UInt32
+
+pub let kCVSMPTETimeType5994 : UInt32
+
+pub let kCVSMPTETimeType60 : UInt32
+
+pub let kCVVersatileBayer_BayerPattern_BGGR : UInt32
+
+pub let kCVVersatileBayer_BayerPattern_GBRG : UInt32
+
+pub let kCVVersatileBayer_BayerPattern_GRBG : UInt32
+
+pub let kCVVersatileBayer_BayerPattern_RGGB : UInt32
+
+pub fn k_cv_buffer_movie_time_key() -> @CoreFoundation.CFString?
+
+pub fn k_cv_buffer_non_propagated_attachments_key() -> @CoreFoundation.CFString?
+
+pub fn k_cv_buffer_propagated_attachments_key() -> @CoreFoundation.CFString?
+
+pub fn k_cv_buffer_time_scale_key() -> @CoreFoundation.CFString?
+
+pub fn k_cv_buffer_time_value_key() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_alpha_channel_is_opaque() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_alpha_channel_mode_key() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_alpha_channel_mode_premultiplied_alpha() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_alpha_channel_mode_straight_alpha() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_ambient_viewing_environment_key() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_cg_color_space_key() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_chroma_location_bottom() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_chroma_location_bottom_field_key() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_chroma_location_bottom_left() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_chroma_location_center() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_chroma_location_dv420() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_chroma_location_left() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_chroma_location_top() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_chroma_location_top_field_key() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_chroma_location_top_left() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_chroma_subsampling_411() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_chroma_subsampling_420() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_chroma_subsampling_422() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_chroma_subsampling_key() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_clean_aperture_height_key() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_clean_aperture_horizontal_offset_key() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_clean_aperture_key() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_clean_aperture_vertical_offset_key() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_clean_aperture_width_key() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_color_primaries_dci_p3() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_color_primaries_ebu_3213() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_color_primaries_itu_r_2020() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_color_primaries_itu_r_709_2() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_color_primaries_key() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_color_primaries_p22() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_color_primaries_p3_d65() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_color_primaries_smpte_c() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_content_light_level_info_key() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_display_dimensions_key() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_display_height_key() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_display_mask_rectangle_key() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_display_mask_rectangle_left_edge_points_key() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_display_mask_rectangle_rectangle_height_key() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_display_mask_rectangle_rectangle_left_key() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_display_mask_rectangle_rectangle_top_key() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_display_mask_rectangle_rectangle_width_key() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_display_mask_rectangle_reference_raster_height_key() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_display_mask_rectangle_reference_raster_width_key() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_display_mask_rectangle_right_edge_points_key() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_display_mask_rectangle_stereo_left_key() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_display_mask_rectangle_stereo_right_key() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_display_width_key() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_field_count_key() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_field_detail_key() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_field_detail_spatial_first_line_early() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_field_detail_spatial_first_line_late() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_field_detail_temporal_bottom_first() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_field_detail_temporal_top_first() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_gamma_level_key() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_horizontal_disparity_adjustment_key() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_icc_profile_key() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_log_transfer_function_apple_log() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_log_transfer_function_apple_log2() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_log_transfer_function_key() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_mastering_display_color_volume_key() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_pixel_aspect_ratio_horizontal_spacing_key() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_pixel_aspect_ratio_key() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_pixel_aspect_ratio_vertical_spacing_key() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_post_decode_processing_frame_metadata_key() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_post_decode_processing_sequence_metadata_key() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_preferred_clean_aperture_key() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_region_of_interest_key() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_scene_illumination_key() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_transfer_function_ebu_3213() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_transfer_function_itu_r_2020() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_transfer_function_itu_r_2100_hlg() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_transfer_function_itu_r_709_2() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_transfer_function_key() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_transfer_function_linear() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_transfer_function_s_rgb() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_transfer_function_smpte_240_m_1995() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_transfer_function_smpte_c() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_transfer_function_smpte_st_2084_pq() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_transfer_function_smpte_st_428_1() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_transfer_function_use_gamma() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_y_cb_cr_matrix_dci_p3() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_y_cb_cr_matrix_itu_r_2020() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_y_cb_cr_matrix_itu_r_601_4() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_y_cb_cr_matrix_itu_r_709_2() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_y_cb_cr_matrix_key() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_y_cb_cr_matrix_p3_d65() -> @CoreFoundation.CFString?
+
+pub fn k_cv_image_buffer_y_cb_cr_matrix_smpte_240_m_1995() -> @CoreFoundation.CFString?
+
+pub fn k_cv_metal_buffer_cache_maximum_buffer_age_key() -> @CoreFoundation.CFString?
+
+pub fn k_cv_metal_texture_cache_maximum_texture_age_key() -> @CoreFoundation.CFString?
+
+pub fn k_cv_metal_texture_storage_mode() -> @CoreFoundation.CFString?
+
+pub fn k_cv_metal_texture_usage() -> @CoreFoundation.CFString?
+
+pub fn k_cv_open_gl_buffer_height() -> @CoreFoundation.CFString?
+
+pub fn k_cv_open_gl_buffer_internal_format() -> @CoreFoundation.CFString?
+
+pub fn k_cv_open_gl_buffer_maximum_mipmap_level() -> @CoreFoundation.CFString?
+
+pub fn k_cv_open_gl_buffer_pool_maximum_buffer_age_key() -> @CoreFoundation.CFString?
+
+pub fn k_cv_open_gl_buffer_pool_minimum_buffer_count_key() -> @CoreFoundation.CFString?
+
+pub fn k_cv_open_gl_buffer_target() -> @CoreFoundation.CFString?
+
+pub fn k_cv_open_gl_buffer_width() -> @CoreFoundation.CFString?
+
+pub fn k_cv_open_gl_texture_cache_chroma_sampling_mode_automatic() -> @CoreFoundation.CFString?
+
+pub fn k_cv_open_gl_texture_cache_chroma_sampling_mode_best_performance() -> @CoreFoundation.CFString?
+
+pub fn k_cv_open_gl_texture_cache_chroma_sampling_mode_highest_quality() -> @CoreFoundation.CFString?
+
+pub fn k_cv_open_gl_texture_cache_chroma_sampling_mode_key() -> @CoreFoundation.CFString?
+
+pub fn k_cv_open_gles_texture_cache_maximum_texture_age_key() -> @CoreFoundation.CFString?
+
+pub fn k_cv_pixel_buffer_bytes_per_row_alignment_key() -> @CoreFoundation.CFString?
+
+pub fn k_cv_pixel_buffer_cg_bitmap_context_compatibility_key() -> @CoreFoundation.CFString?
+
+pub fn k_cv_pixel_buffer_cg_image_compatibility_key() -> @CoreFoundation.CFString?
+
+pub fn k_cv_pixel_buffer_extended_pixels_bottom_key() -> @CoreFoundation.CFString?
+
+pub fn k_cv_pixel_buffer_extended_pixels_left_key() -> @CoreFoundation.CFString?
+
+pub fn k_cv_pixel_buffer_extended_pixels_right_key() -> @CoreFoundation.CFString?
+
+pub fn k_cv_pixel_buffer_extended_pixels_top_key() -> @CoreFoundation.CFString?
+
+pub fn k_cv_pixel_buffer_height_key() -> @CoreFoundation.CFString?
+
+pub fn k_cv_pixel_buffer_io_surface_core_animation_compatibility_key() -> @CoreFoundation.CFString?
+
+pub fn k_cv_pixel_buffer_io_surface_open_gl_texture_compatibility_key() -> @CoreFoundation.CFString?
+
+pub fn k_cv_pixel_buffer_io_surface_open_gles_texture_compatibility_key() -> @CoreFoundation.CFString?
+
+pub fn k_cv_pixel_buffer_io_surface_open_glesfbo_compatibility_key() -> @CoreFoundation.CFString?
+
+pub fn k_cv_pixel_buffer_io_surface_open_glfbo_compatibility_key() -> @CoreFoundation.CFString?
+
+pub fn k_cv_pixel_buffer_io_surface_properties_key() -> @CoreFoundation.CFString?
+
+pub fn k_cv_pixel_buffer_io_surface_purgeable_key() -> @CoreFoundation.CFString?
+
+pub fn k_cv_pixel_buffer_memory_allocator_key() -> @CoreFoundation.CFString?
+
+pub fn k_cv_pixel_buffer_metal_compatibility_key() -> @CoreFoundation.CFString?
+
+pub fn k_cv_pixel_buffer_open_gl_compatibility_key() -> @CoreFoundation.CFString?
+
+pub fn k_cv_pixel_buffer_open_gl_texture_cache_compatibility_key() -> @CoreFoundation.CFString?
+
+pub fn k_cv_pixel_buffer_open_gles_compatibility_key() -> @CoreFoundation.CFString?
+
+pub fn k_cv_pixel_buffer_open_gles_texture_cache_compatibility_key() -> @CoreFoundation.CFString?
+
+pub fn k_cv_pixel_buffer_pixel_format_type_key() -> @CoreFoundation.CFString?
+
+pub fn k_cv_pixel_buffer_plane_alignment_key() -> @CoreFoundation.CFString?
+
+pub fn k_cv_pixel_buffer_pool_allocation_threshold_key() -> @CoreFoundation.CFString?
+
+pub fn k_cv_pixel_buffer_pool_free_buffer_notification() -> @CoreFoundation.CFString?
+
+pub fn k_cv_pixel_buffer_pool_maximum_buffer_age_key() -> @CoreFoundation.CFString?
+
+pub fn k_cv_pixel_buffer_pool_minimum_buffer_count_key() -> @CoreFoundation.CFString?
+
+pub fn k_cv_pixel_buffer_pro_res_raw_key_black_level() -> @CoreFoundation.CFString?
+
+pub fn k_cv_pixel_buffer_pro_res_raw_key_color_matrix() -> @CoreFoundation.CFString?
+
+pub fn k_cv_pixel_buffer_pro_res_raw_key_gain_factor() -> @CoreFoundation.CFString?
+
+pub fn k_cv_pixel_buffer_pro_res_raw_key_metadata_extension() -> @CoreFoundation.CFString?
+
+pub fn k_cv_pixel_buffer_pro_res_raw_key_recommended_crop() -> @CoreFoundation.CFString?
+
+pub fn k_cv_pixel_buffer_pro_res_raw_key_sensel_siting_offsets() -> @CoreFoundation.CFString?
+
+pub fn k_cv_pixel_buffer_pro_res_raw_key_white_balance_blue_factor() -> @CoreFoundation.CFString?
+
+pub fn k_cv_pixel_buffer_pro_res_raw_key_white_balance_cct() -> @CoreFoundation.CFString?
+
+pub fn k_cv_pixel_buffer_pro_res_raw_key_white_balance_red_factor() -> @CoreFoundation.CFString?
+
+pub fn k_cv_pixel_buffer_pro_res_raw_key_white_level() -> @CoreFoundation.CFString?
+
+pub fn k_cv_pixel_buffer_versatile_bayer_key_bayer_pattern() -> @CoreFoundation.CFString?
+
+pub fn k_cv_pixel_buffer_width_key() -> @CoreFoundation.CFString?
+
+pub fn k_cv_pixel_format_bits_per_block() -> @CoreFoundation.CFString?
+
+pub fn k_cv_pixel_format_bits_per_component() -> @CoreFoundation.CFString?
+
+pub fn k_cv_pixel_format_black_block() -> @CoreFoundation.CFString?
+
+pub fn k_cv_pixel_format_block_height() -> @CoreFoundation.CFString?
+
+pub fn k_cv_pixel_format_block_horizontal_alignment() -> @CoreFoundation.CFString?
+
+pub fn k_cv_pixel_format_block_vertical_alignment() -> @CoreFoundation.CFString?
+
+pub fn k_cv_pixel_format_block_width() -> @CoreFoundation.CFString?
+
+pub fn k_cv_pixel_format_cg_bitmap_context_compatibility() -> @CoreFoundation.CFString?
+
+pub fn k_cv_pixel_format_cg_bitmap_info() -> @CoreFoundation.CFString?
+
+pub fn k_cv_pixel_format_cg_image_compatibility() -> @CoreFoundation.CFString?
+
+pub fn k_cv_pixel_format_codec_type() -> @CoreFoundation.CFString?
+
+pub fn k_cv_pixel_format_component_range() -> @CoreFoundation.CFString?
+
+pub fn k_cv_pixel_format_component_range_full_range() -> @CoreFoundation.CFString?
+
+pub fn k_cv_pixel_format_component_range_video_range() -> @CoreFoundation.CFString?
+
+pub fn k_cv_pixel_format_component_range_wide_range() -> @CoreFoundation.CFString?
+
+pub fn k_cv_pixel_format_constant() -> @CoreFoundation.CFString?
+
+pub fn k_cv_pixel_format_contains_alpha() -> @CoreFoundation.CFString?
+
+pub fn k_cv_pixel_format_contains_grayscale() -> @CoreFoundation.CFString?
+
+pub fn k_cv_pixel_format_contains_rgb() -> @CoreFoundation.CFString?
+
+pub fn k_cv_pixel_format_contains_sensel_array() -> @CoreFoundation.CFString?
+
+pub fn k_cv_pixel_format_contains_y_cb_cr() -> @CoreFoundation.CFString?
+
+pub fn k_cv_pixel_format_fill_extended_pixels_callback() -> @CoreFoundation.CFString?
+
+pub fn k_cv_pixel_format_four_cc() -> @CoreFoundation.CFString?
+
+pub fn k_cv_pixel_format_horizontal_subsampling() -> @CoreFoundation.CFString?
+
+pub fn k_cv_pixel_format_name() -> @CoreFoundation.CFString?
+
+pub fn k_cv_pixel_format_open_gl_compatibility() -> @CoreFoundation.CFString?
+
+pub fn k_cv_pixel_format_open_gl_format() -> @CoreFoundation.CFString?
+
+pub fn k_cv_pixel_format_open_gl_internal_format() -> @CoreFoundation.CFString?
+
+pub fn k_cv_pixel_format_open_gl_type() -> @CoreFoundation.CFString?
+
+pub fn k_cv_pixel_format_open_gles_compatibility() -> @CoreFoundation.CFString?
+
+pub fn k_cv_pixel_format_planes() -> @CoreFoundation.CFString?
+
+pub fn k_cv_pixel_format_qd_compatibility() -> @CoreFoundation.CFString?
+
+pub fn k_cv_pixel_format_vertical_subsampling() -> @CoreFoundation.CFString?
+
+pub fn null_cvbuffer() -> CVBuffer
+
+pub fn null_cvdisplaylink() -> CVDisplayLink
+
+pub fn null_cvimagebuffer() -> CVImageBuffer
+
+pub fn null_cvmetalbuffer() -> CVMetalBuffer
+
+pub fn null_cvmetalbuffercache() -> CVMetalBufferCache
+
+pub fn null_cvmetaltexture() -> CVMetalTexture
+
+pub fn null_cvmetaltexturecache() -> CVMetalTextureCache
+
+pub fn null_cvopenglbuffer() -> CVOpenGLBuffer
+
+pub fn null_cvopenglbufferpool() -> CVOpenGLBufferPool
+
+pub fn null_cvopenglestexture() -> CVOpenGLESTexture
+
+pub fn null_cvopenglestexturecache() -> CVOpenGLESTextureCache
+
+pub fn null_cvopengltexture() -> CVOpenGLTexture
+
+pub fn null_cvopengltexturecache() -> CVOpenGLTextureCache
+
+pub fn null_cvpixelbuffer() -> CVPixelBuffer
+
+pub fn null_cvpixelbufferpool() -> CVPixelBufferPool
+
+pub fn objc2_cv_cache_create(@Objc2Runtime.Object) -> @Objc2Runtime.CFType
+
+pub fn objc2_cv_default_metal_device() -> @Objc2Runtime.NullableObject
+
+pub fn objc2_cv_iosurface_height_of_plane(@Objc2Runtime.CFType, Int64) -> Int64
+
+pub fn objc2_cv_iosurface_width_of_plane(@Objc2Runtime.CFType, Int64) -> Int64
+
+pub fn objc2_cv_metal_texture_get_texture(@Objc2Runtime.CFType) -> @Objc2Runtime.NullableObject
+
+pub fn objc2_cv_pixel_buffer_create(Int64, Int64) -> @Objc2Runtime.CFType
+
+pub fn objc2_cv_pixel_buffer_get_iosurface(@Objc2Runtime.CFType) -> @Objc2Runtime.CFType
+
+pub fn objc2_cv_texture_from_image(@Objc2Runtime.CFType, @Objc2Runtime.CFType, Int64, Int64, Int64) -> @Objc2Runtime.CFType
+
+pub fn retain_cvdisplaylink(CVDisplayLink) -> @Objc2Runtime.CFRetained[CVDisplayLink]?
+
+pub fn retain_cvmetalbuffer(CVMetalBuffer) -> @Objc2Runtime.CFRetained[CVMetalBuffer]?
+
+pub fn retain_cvmetalbuffercache(CVMetalBufferCache) -> @Objc2Runtime.CFRetained[CVMetalBufferCache]?
+
+pub fn retain_cvmetaltexture(CVMetalTexture) -> @Objc2Runtime.CFRetained[CVMetalTexture]?
+
+pub fn retain_cvmetaltexturecache(CVMetalTextureCache) -> @Objc2Runtime.CFRetained[CVMetalTextureCache]?
+
+pub fn retain_cvopenglbuffer(CVOpenGLBuffer) -> @Objc2Runtime.CFRetained[CVOpenGLBuffer]?
+
+pub fn retain_cvopenglbufferpool(CVOpenGLBufferPool) -> @Objc2Runtime.CFRetained[CVOpenGLBufferPool]?
+
+pub fn retain_cvopenglestexture(CVOpenGLESTexture) -> @Objc2Runtime.CFRetained[CVOpenGLESTexture]?
+
+pub fn retain_cvopenglestexturecache(CVOpenGLESTextureCache) -> @Objc2Runtime.CFRetained[CVOpenGLESTextureCache]?
+
+pub fn retain_cvopengltexture(CVOpenGLTexture) -> @Objc2Runtime.CFRetained[CVOpenGLTexture]?
+
+pub fn retain_cvopengltexturecache(CVOpenGLTextureCache) -> @Objc2Runtime.CFRetained[CVOpenGLTextureCache]?
+
+pub fn retain_cvpixelbuffer(CVPixelBuffer) -> @Objc2Runtime.CFRetained[CVPixelBuffer]?
+
+pub fn retain_cvpixelbufferpool(CVPixelBufferPool) -> @Objc2Runtime.CFRetained[CVPixelBufferPool]?
+
+// Errors
+
+// Types and methods
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CVAttachmentMode(UInt32)
+pub fn CVAttachmentMode::compare(Self, Self) -> Int32
+pub fn CVAttachmentMode::equal(Self, Self) -> Bool
+pub fn CVAttachmentMode::from_raw(Int64) -> Self
+pub fn CVAttachmentMode::hash(Self) -> Int32
+pub fn CVAttachmentMode::hash_combine(Self, Hasher) -> Unit
+pub fn CVAttachmentMode::not_equal(Self, Self) -> Bool
+pub fn CVAttachmentMode::op_ge(Self, Self) -> Bool
+pub fn CVAttachmentMode::op_gt(Self, Self) -> Bool
+pub fn CVAttachmentMode::op_le(Self, Self) -> Bool
+pub fn CVAttachmentMode::op_lt(Self, Self) -> Bool
+pub fn CVAttachmentMode::output(Self, &Logger) -> Unit
+pub fn CVAttachmentMode::should_not_propagate() -> Self
+pub fn CVAttachmentMode::should_propagate() -> Self
+pub fn CVAttachmentMode::to_raw(Self) -> Int64
+pub fn CVAttachmentMode::to_repr(Self) -> @debug.Repr
+pub fn CVAttachmentMode::to_string(Self) -> String
+pub impl Show for CVAttachmentMode
+pub impl @Objc2Runtime.CEnum for CVAttachmentMode
+
+#external
+pub type CVBuffer
+pub fn CVBuffer::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn[S : @CoreFoundation.AsCFString] CVBuffer::attachment(Self, S, @ref.Ref[CVAttachmentMode]?) -> @Objc2Runtime.CFType?
+pub fn CVBuffer::attachments(Self, CVAttachmentMode) -> @CoreFoundation.CFDictionary?
+pub fn[S : @CoreFoundation.AsCFString] CVBuffer::copy_attachment(Self, S, @ref.Ref[CVAttachmentMode]?) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?
+pub fn CVBuffer::copy_attachments(Self, CVAttachmentMode) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]?
+pub fn CVBuffer::equal(Self, Self) -> Bool
+pub fn CVBuffer::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn[S : @CoreFoundation.AsCFString] CVBuffer::has_attachment(Self, S) -> Bool
+pub fn CVBuffer::not_equal(Self, Self) -> Bool
+pub fn CVBuffer::propagate_attachments(Self, Self) -> Unit
+pub fn CVBuffer::remove_all_attachments(Self) -> Unit
+pub fn[S : @CoreFoundation.AsCFString] CVBuffer::remove_attachment(Self, S) -> Unit
+pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] CVBuffer::set_attachment(Self, S, S2, CVAttachmentMode) -> Unit
+pub fn[S : @CoreFoundation.AsCFDictionary] CVBuffer::set_attachments(Self, S, CVAttachmentMode) -> Unit
+pub impl Eq for CVBuffer
+
+#external
+pub type CVDisplayLink
+pub fn CVDisplayLink::actual_output_video_refresh_period(Self) -> Double
+pub fn CVDisplayLink::as_cftype(Self) -> @Objc2Runtime.CFType
+pub fn CVDisplayLink::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn CVDisplayLink::current_cg_display(Self) -> UInt32 raise @Objc2Runtime.CocoaError
+pub fn CVDisplayLink::current_time(Self, @Objc2Runtime.Ptr) -> Unit raise
+pub fn CVDisplayLink::equal(Self, Self) -> Bool
+pub fn CVDisplayLink::from_cftype(@Objc2Runtime.CFType) -> Self
+pub fn CVDisplayLink::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn CVDisplayLink::is_running(Self) -> Bool
+pub fn CVDisplayLink::nominal_output_video_refresh_period(Self) -> (Int64, Int32, Int32) raise @Objc2Runtime.CocoaError
+pub fn CVDisplayLink::not_equal(Self, Self) -> Bool
+pub fn CVDisplayLink::output_video_latency(Self) -> (Int64, Int32, Int32) raise @Objc2Runtime.CocoaError
+pub fn CVDisplayLink::set_current_cg_display(Self, UInt32) -> Unit raise
+pub fn CVDisplayLink::set_current_cg_display_from_open_gl_context(Self, @OpenGL.CGLContextObj, @OpenGL.CGLPixelFormatObj) -> Unit raise
+pub fn CVDisplayLink::set_output_callback(Self, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise
+pub fn CVDisplayLink::set_output_handler(Self, (Self, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, UInt64, @Objc2Runtime.Ptr) -> Int32) -> Unit raise
+pub fn CVDisplayLink::set_output_handler_raw(Self, @Objc2Runtime.Block) -> Unit raise
+pub fn CVDisplayLink::start(Self) -> Unit raise
+pub fn CVDisplayLink::stop(Self) -> Unit raise
+pub fn CVDisplayLink::translate_time(Self, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise
+pub fn CVDisplayLink::try_from_cftype(@Objc2Runtime.CFType) -> Self?
+pub impl Eq for CVDisplayLink
+pub impl @Objc2Runtime.IsCFType for CVDisplayLink
+
+#external
+pub type CVImageBuffer
+pub fn CVImageBuffer::as_cvbuffer(Self) -> CVBuffer
+pub fn CVImageBuffer::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn CVImageBuffer::clean_rect(Self) -> @CoreFoundation.CGRect
+pub fn CVImageBuffer::color_space(Self) -> @CoreGraphics.CGColorSpace
+pub fn CVImageBuffer::display_size(Self) -> @CoreFoundation.CGSize
+pub fn CVImageBuffer::encoded_size(Self) -> @CoreFoundation.CGSize
+pub fn CVImageBuffer::equal(Self, Self) -> Bool
+pub fn CVImageBuffer::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn CVImageBuffer::is_flipped(Self) -> Bool
+pub fn CVImageBuffer::not_equal(Self, Self) -> Bool
+pub impl Eq for CVImageBuffer
+
+#external
+pub type CVMetalBuffer
+pub fn CVMetalBuffer::as_cftype(Self) -> @Objc2Runtime.CFType
+pub fn CVMetalBuffer::as_cvbuffer(Self) -> CVBuffer
+pub fn CVMetalBuffer::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn CVMetalBuffer::buffer(Self) -> @Metal.MTLBuffer? raise @Objc2Runtime.CocoaError
+pub fn CVMetalBuffer::equal(Self, Self) -> Bool
+pub fn CVMetalBuffer::from_cftype(@Objc2Runtime.CFType) -> Self
+pub fn CVMetalBuffer::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn CVMetalBuffer::not_equal(Self, Self) -> Bool
+pub fn CVMetalBuffer::try_from_cftype(@Objc2Runtime.CFType) -> Self?
+pub impl Eq for CVMetalBuffer
+pub impl @Objc2Runtime.IsCFType for CVMetalBuffer
+
+#external
+pub type CVMetalBufferCache
+pub fn CVMetalBufferCache::as_cftype(Self) -> @Objc2Runtime.CFType
+pub fn CVMetalBufferCache::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn CVMetalBufferCache::equal(Self, Self) -> Bool
+pub fn CVMetalBufferCache::flush(Self, UInt64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CVMetalBufferCache::from_cftype(@Objc2Runtime.CFType) -> Self
+pub fn CVMetalBufferCache::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn CVMetalBufferCache::not_equal(Self, Self) -> Bool
+pub fn CVMetalBufferCache::try_from_cftype(@Objc2Runtime.CFType) -> Self?
+pub impl Eq for CVMetalBufferCache
+pub impl @Objc2Runtime.IsCFType for CVMetalBufferCache
+
+#external
+pub type CVMetalTexture
+pub fn CVMetalTexture::as_cftype(Self) -> @Objc2Runtime.CFType
+pub fn CVMetalTexture::as_cvbuffer(Self) -> CVBuffer
+pub fn CVMetalTexture::as_cvimagebuffer(Self) -> CVImageBuffer
+pub fn CVMetalTexture::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn CVMetalTexture::equal(Self, Self) -> Bool
+pub fn CVMetalTexture::from_cftype(@Objc2Runtime.CFType) -> Self
+pub fn CVMetalTexture::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn CVMetalTexture::is_flipped(Self) -> Bool
+pub fn CVMetalTexture::not_equal(Self, Self) -> Bool
+pub fn CVMetalTexture::texture(Self) -> @Metal.MTLTexture? raise @Objc2Runtime.CocoaError
+pub fn CVMetalTexture::try_from_cftype(@Objc2Runtime.CFType) -> Self?
+pub impl Eq for CVMetalTexture
+pub impl @Objc2Runtime.IsCFType for CVMetalTexture
+
+#external
+pub type CVMetalTextureCache
+pub fn CVMetalTextureCache::as_cftype(Self) -> @Objc2Runtime.CFType
+pub fn CVMetalTextureCache::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn CVMetalTextureCache::equal(Self, Self) -> Bool
+pub fn CVMetalTextureCache::flush(Self, UInt64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CVMetalTextureCache::from_cftype(@Objc2Runtime.CFType) -> Self
+pub fn CVMetalTextureCache::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn CVMetalTextureCache::not_equal(Self, Self) -> Bool
+pub fn CVMetalTextureCache::try_from_cftype(@Objc2Runtime.CFType) -> Self?
+pub impl Eq for CVMetalTextureCache
+pub impl @Objc2Runtime.IsCFType for CVMetalTextureCache
+
+#external
+pub type CVOpenGLBuffer
+pub fn CVOpenGLBuffer::as_cftype(Self) -> @Objc2Runtime.CFType
+pub fn CVOpenGLBuffer::as_cvbuffer(Self) -> CVBuffer
+pub fn CVOpenGLBuffer::as_cvimagebuffer(Self) -> CVImageBuffer
+pub fn CVOpenGLBuffer::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn CVOpenGLBuffer::attach(Self, @OpenGL.CGLContextObj, UInt32, Int32, Int32) -> Unit raise
+pub fn CVOpenGLBuffer::attributes(Self) -> @CoreFoundation.CFDictionary? raise @Objc2Runtime.CocoaError
+pub fn CVOpenGLBuffer::equal(Self, Self) -> Bool
+pub fn CVOpenGLBuffer::from_cftype(@Objc2Runtime.CFType) -> Self
+pub fn CVOpenGLBuffer::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn CVOpenGLBuffer::not_equal(Self, Self) -> Bool
+pub fn CVOpenGLBuffer::try_from_cftype(@Objc2Runtime.CFType) -> Self?
+pub impl Eq for CVOpenGLBuffer
+pub impl @Objc2Runtime.IsCFType for CVOpenGLBuffer
+
+#external
+pub type CVOpenGLBufferPool
+pub fn CVOpenGLBufferPool::as_cftype(Self) -> @Objc2Runtime.CFType
+pub fn CVOpenGLBufferPool::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn CVOpenGLBufferPool::attributes(Self) -> @CoreFoundation.CFDictionary? raise @Objc2Runtime.CocoaError
+pub fn CVOpenGLBufferPool::equal(Self, Self) -> Bool
+pub fn CVOpenGLBufferPool::from_cftype(@Objc2Runtime.CFType) -> Self
+pub fn CVOpenGLBufferPool::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn CVOpenGLBufferPool::not_equal(Self, Self) -> Bool
+pub fn CVOpenGLBufferPool::open_gl_buffer_attributes(Self) -> @CoreFoundation.CFDictionary? raise @Objc2Runtime.CocoaError
+pub fn CVOpenGLBufferPool::try_from_cftype(@Objc2Runtime.CFType) -> Self?
+pub impl Eq for CVOpenGLBufferPool
+pub impl @Objc2Runtime.IsCFType for CVOpenGLBufferPool
+
+#external
+pub type CVOpenGLESTexture
+pub fn CVOpenGLESTexture::as_cftype(Self) -> @Objc2Runtime.CFType
+pub fn CVOpenGLESTexture::as_cvbuffer(Self) -> CVBuffer
+pub fn CVOpenGLESTexture::as_cvimagebuffer(Self) -> CVImageBuffer
+pub fn CVOpenGLESTexture::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn CVOpenGLESTexture::equal(Self, Self) -> Bool
+pub fn CVOpenGLESTexture::from_cftype(@Objc2Runtime.CFType) -> Self
+pub fn CVOpenGLESTexture::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn CVOpenGLESTexture::is_flipped(Self) -> Bool
+pub fn CVOpenGLESTexture::name(Self) -> UInt32 raise @Objc2Runtime.CocoaError
+pub fn CVOpenGLESTexture::not_equal(Self, Self) -> Bool
+pub fn CVOpenGLESTexture::target(Self) -> UInt32 raise @Objc2Runtime.CocoaError
+pub fn CVOpenGLESTexture::try_from_cftype(@Objc2Runtime.CFType) -> Self?
+pub impl Eq for CVOpenGLESTexture
+pub impl @Objc2Runtime.IsCFType for CVOpenGLESTexture
+
+#external
+pub type CVOpenGLESTextureCache
+pub fn CVOpenGLESTextureCache::as_cftype(Self) -> @Objc2Runtime.CFType
+pub fn CVOpenGLESTextureCache::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn CVOpenGLESTextureCache::equal(Self, Self) -> Bool
+pub fn CVOpenGLESTextureCache::flush(Self, UInt64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CVOpenGLESTextureCache::from_cftype(@Objc2Runtime.CFType) -> Self
+pub fn CVOpenGLESTextureCache::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn CVOpenGLESTextureCache::not_equal(Self, Self) -> Bool
+pub fn CVOpenGLESTextureCache::try_from_cftype(@Objc2Runtime.CFType) -> Self?
+pub impl Eq for CVOpenGLESTextureCache
+pub impl @Objc2Runtime.IsCFType for CVOpenGLESTextureCache
+
+#external
+pub type CVOpenGLTexture
+pub fn CVOpenGLTexture::as_cftype(Self) -> @Objc2Runtime.CFType
+pub fn CVOpenGLTexture::as_cvbuffer(Self) -> CVBuffer
+pub fn CVOpenGLTexture::as_cvimagebuffer(Self) -> CVImageBuffer
+pub fn CVOpenGLTexture::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn CVOpenGLTexture::equal(Self, Self) -> Bool
+pub fn CVOpenGLTexture::from_cftype(@Objc2Runtime.CFType) -> Self
+pub fn CVOpenGLTexture::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn CVOpenGLTexture::is_flipped(Self) -> Bool
+pub fn CVOpenGLTexture::name(Self) -> UInt32 raise @Objc2Runtime.CocoaError
+pub fn CVOpenGLTexture::not_equal(Self, Self) -> Bool
+pub fn CVOpenGLTexture::target(Self) -> UInt32 raise @Objc2Runtime.CocoaError
+pub fn CVOpenGLTexture::try_from_cftype(@Objc2Runtime.CFType) -> Self?
+pub impl Eq for CVOpenGLTexture
+pub impl @Objc2Runtime.IsCFType for CVOpenGLTexture
+
+#external
+pub type CVOpenGLTextureCache
+pub fn CVOpenGLTextureCache::as_cftype(Self) -> @Objc2Runtime.CFType
+pub fn CVOpenGLTextureCache::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn CVOpenGLTextureCache::equal(Self, Self) -> Bool
+pub fn CVOpenGLTextureCache::flush(Self, UInt64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CVOpenGLTextureCache::from_cftype(@Objc2Runtime.CFType) -> Self
+pub fn CVOpenGLTextureCache::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn CVOpenGLTextureCache::not_equal(Self, Self) -> Bool
+pub fn CVOpenGLTextureCache::try_from_cftype(@Objc2Runtime.CFType) -> Self?
+pub impl Eq for CVOpenGLTextureCache
+pub impl @Objc2Runtime.IsCFType for CVOpenGLTextureCache
+
+#external
+pub type CVPixelBuffer
+pub fn CVPixelBuffer::as_cftype(Self) -> @Objc2Runtime.CFType
+pub fn CVPixelBuffer::as_cvbuffer(Self) -> CVBuffer
+pub fn CVPixelBuffer::as_cvimagebuffer(Self) -> CVImageBuffer
+pub fn CVPixelBuffer::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn CVPixelBuffer::base_address(Self) -> @Objc2Runtime.Ptr
+pub fn CVPixelBuffer::base_address_of_plane(Self, UInt64) -> @Objc2Runtime.Ptr
+pub fn CVPixelBuffer::bytes_per_row(Self) -> UInt64
+pub fn CVPixelBuffer::bytes_per_row_of_plane(Self, UInt64) -> UInt64
+pub fn CVPixelBuffer::copy_creation_attributes(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]?
+pub fn CVPixelBuffer::create_from_bytes_zero_copy(Int32, Int32, Bytes, pixel_format? : UInt32, offset? : Int32, bytes_per_row? : Int32) -> @Objc2Runtime.CFRetained[Self]?
+pub fn CVPixelBuffer::create_from_iosurface(@IOSurface.IOSurface) -> @Objc2Runtime.CFRetained[Self]?
+pub fn CVPixelBuffer::data_size(Self) -> UInt64
+pub fn CVPixelBuffer::equal(Self, Self) -> Bool
+pub fn CVPixelBuffer::extended_pixels(Self) -> (UInt64, UInt64, UInt64, UInt64)
+pub fn CVPixelBuffer::fill_extended_pixels(Self) -> Unit raise @Objc2Runtime.StatusError
+pub fn CVPixelBuffer::from_cftype(@Objc2Runtime.CFType) -> Self
+pub fn CVPixelBuffer::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn CVPixelBuffer::height(Self) -> UInt64
+pub fn CVPixelBuffer::height_of_plane(Self, UInt64) -> UInt64
+pub fn CVPixelBuffer::io_surface(Self) -> @IOSurface.IOSurface raise @Objc2Runtime.CocoaError
+pub fn CVPixelBuffer::is_compatible_with_attributes(Self, @CoreFoundation.CFDictionary?) -> Bool
+pub fn CVPixelBuffer::is_planar(Self) -> Bool
+pub fn CVPixelBuffer::lock_base_address(Self, @Objc2Runtime.Bitflags[CVPixelBufferLockFlags]) -> Unit raise @Objc2Runtime.StatusError
+pub fn CVPixelBuffer::not_equal(Self, Self) -> Bool
+pub fn CVPixelBuffer::pixel_format_type(Self) -> UInt32
+pub fn CVPixelBuffer::plane_count(Self) -> UInt64
+pub fn CVPixelBuffer::read_rgba8(Self) -> (Int32, Int32, Bytes)?
+pub fn CVPixelBuffer::to_cgimage(Self, srgb? : Bool) -> @Objc2Runtime.CFRetained[@CoreGraphics.CGImage]?
+pub fn CVPixelBuffer::try_from_cftype(@Objc2Runtime.CFType) -> Self?
+pub fn CVPixelBuffer::unlock_base_address(Self, @Objc2Runtime.Bitflags[CVPixelBufferLockFlags]) -> Unit raise @Objc2Runtime.StatusError
+pub fn CVPixelBuffer::upload_rgba8(Self, Int32, Int32, Bytes, offset? : Int32, bytes_per_row? : Int32, dst_x? : Int32, dst_y? : Int32) -> Bool
+pub fn CVPixelBuffer::width(Self) -> UInt64
+pub fn CVPixelBuffer::width_of_plane(Self, UInt64) -> UInt64
+pub impl Eq for CVPixelBuffer
+pub impl @Objc2Runtime.IsCFType for CVPixelBuffer
+
+pub enum CVPixelBufferLockFlags {
+}
+pub fn CVPixelBufferLockFlags::read_only() -> @Objc2Runtime.Bitflags[Self]
+
+#external
+pub type CVPixelBufferPool
+pub fn CVPixelBufferPool::as_cftype(Self) -> @Objc2Runtime.CFType
+pub fn CVPixelBufferPool::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn CVPixelBufferPool::attributes(Self) -> @CoreFoundation.CFDictionary?
+pub fn CVPixelBufferPool::equal(Self, Self) -> Bool
+pub fn CVPixelBufferPool::flush(Self, @Objc2Runtime.Bitflags[CVPixelBufferPoolFlushFlags]) -> Unit
+pub fn CVPixelBufferPool::from_cftype(@Objc2Runtime.CFType) -> Self
+pub fn CVPixelBufferPool::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn CVPixelBufferPool::not_equal(Self, Self) -> Bool
+pub fn CVPixelBufferPool::pixel_buffer_attributes(Self) -> @CoreFoundation.CFDictionary?
+pub fn CVPixelBufferPool::try_from_cftype(@Objc2Runtime.CFType) -> Self?
+pub impl Eq for CVPixelBufferPool
+pub impl @Objc2Runtime.IsCFType for CVPixelBufferPool
+
+pub enum CVPixelBufferPoolFlushFlags {
+}
+pub fn CVPixelBufferPoolFlushFlags::excess_buffers() -> @Objc2Runtime.Bitflags[Self]
+
+pub enum CVSMPTETimeFlags {
+}
+pub fn CVSMPTETimeFlags::running() -> @Objc2Runtime.Bitflags[Self]
+pub fn CVSMPTETimeFlags::valid() -> @Objc2Runtime.Bitflags[Self]
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CVSMPTETimeType(UInt32)
+pub fn CVSMPTETimeType::compare(Self, Self) -> Int32
+pub fn CVSMPTETimeType::equal(Self, Self) -> Bool
+pub fn CVSMPTETimeType::from_raw(Int64) -> Self
+pub fn CVSMPTETimeType::hash(Self) -> Int32
+pub fn CVSMPTETimeType::hash_combine(Self, Hasher) -> Unit
+pub fn CVSMPTETimeType::not_equal(Self, Self) -> Bool
+pub fn CVSMPTETimeType::op_ge(Self, Self) -> Bool
+pub fn CVSMPTETimeType::op_gt(Self, Self) -> Bool
+pub fn CVSMPTETimeType::op_le(Self, Self) -> Bool
+pub fn CVSMPTETimeType::op_lt(Self, Self) -> Bool
+pub fn CVSMPTETimeType::output(Self, &Logger) -> Unit
+pub fn CVSMPTETimeType::to_raw(Self) -> Int64
+pub fn CVSMPTETimeType::to_repr(Self) -> @debug.Repr
+pub fn CVSMPTETimeType::to_string(Self) -> String
+pub fn CVSMPTETimeType::type24() -> Self
+pub fn CVSMPTETimeType::type25() -> Self
+pub fn CVSMPTETimeType::type2997() -> Self
+pub fn CVSMPTETimeType::type2997_drop() -> Self
+pub fn CVSMPTETimeType::type30() -> Self
+pub fn CVSMPTETimeType::type30_drop() -> Self
+pub fn CVSMPTETimeType::type5994() -> Self
+pub fn CVSMPTETimeType::type60() -> Self
+pub impl Show for CVSMPTETimeType
+pub impl @Objc2Runtime.CEnum for CVSMPTETimeType
+
+pub enum CVTimeFlags {
+}
+pub fn CVTimeFlags::is_indefinite() -> @Objc2Runtime.Bitflags[Self]
+
+pub enum CVTimeStampFlags {
+}
+pub fn CVTimeStampFlags::bottom_field() -> @Objc2Runtime.Bitflags[Self]
+pub fn CVTimeStampFlags::host_time_valid() -> @Objc2Runtime.Bitflags[Self]
+pub fn CVTimeStampFlags::is_interlaced() -> @Objc2Runtime.Bitflags[Self]
+pub fn CVTimeStampFlags::rate_scalar_valid() -> @Objc2Runtime.Bitflags[Self]
+pub fn CVTimeStampFlags::smpte_time_valid() -> @Objc2Runtime.Bitflags[Self]
+pub fn CVTimeStampFlags::top_field() -> @Objc2Runtime.Bitflags[Self]
+pub fn CVTimeStampFlags::video_host_time_valid() -> @Objc2Runtime.Bitflags[Self]
+pub fn CVTimeStampFlags::video_refresh_period_valid() -> @Objc2Runtime.Bitflags[Self]
+pub fn CVTimeStampFlags::video_time_valid() -> @Objc2Runtime.Bitflags[Self]
+
+// Type aliases
+pub using @Objc2Runtime {type CFType}
+
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits

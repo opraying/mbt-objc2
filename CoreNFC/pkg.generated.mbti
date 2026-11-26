@@ -1,0 +1,1949 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/CoreNFC"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/objc2/Dispatch",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Objc2Runtime",
+}
+
+// Values
+pub const EncryptionIdAES : Int64 = 79
+
+pub const EncryptionIdAES_DES : Int64 = 65
+
+pub const NFCFeliCaEncryptionIdAES : Int64 = 79
+
+pub const NFCFeliCaEncryptionIdAES_DES : Int64 = 65
+
+pub const NFCFeliCaPollingRequestCodeCommunicationPerformance : Int64 = 2
+
+pub const NFCFeliCaPollingRequestCodeNoRequest : Int64 = 0
+
+pub const NFCFeliCaPollingRequestCodeSystemCode : Int64 = 1
+
+pub const NFCFeliCaPollingTimeSlotMax1 : Int64 = 0
+
+pub const NFCFeliCaPollingTimeSlotMax16 : Int64 = 15
+
+pub const NFCFeliCaPollingTimeSlotMax2 : Int64 = 1
+
+pub const NFCFeliCaPollingTimeSlotMax4 : Int64 = 3
+
+pub const NFCFeliCaPollingTimeSlotMax8 : Int64 = 7
+
+pub const NFCMiFareDESFire : UInt64 = 4
+
+pub const NFCMiFarePlus : UInt64 = 3
+
+pub const NFCMiFareUltralight : UInt64 = 2
+
+pub const NFCMiFareUnknown : UInt64 = 1
+
+pub const NFCNDEFStatusNotSupported : UInt64 = 1
+
+pub const NFCNDEFStatusReadOnly : UInt64 = 3
+
+pub const NFCNDEFStatusReadWrite : UInt64 = 2
+
+pub const NFCNdefReaderSessionErrorTagNotWritable : Int64 = 400
+
+pub const NFCNdefReaderSessionErrorTagSizeTooSmall : Int64 = 402
+
+pub const NFCNdefReaderSessionErrorTagUpdateFailure : Int64 = 401
+
+pub const NFCNdefReaderSessionErrorZeroLengthMessage : Int64 = 403
+
+pub const NFCPaymentTagReaderSessionErrorLocationAuthorizationDenied : Int64 = 500
+
+pub const NFCPaymentTagReaderSessionErrorLocationServiceRestricted : Int64 = 501
+
+pub const NFCPaymentTagReaderSessionErrorOnDeviceLocationUnavailable : Int64 = 502
+
+pub const NFCReaderErrorAccessNotAccepted : Int64 = 8
+
+pub const NFCReaderErrorIneligible : Int64 = 7
+
+pub const NFCReaderErrorInvalidParameter : Int64 = 3
+
+pub const NFCReaderErrorInvalidParameterLength : Int64 = 4
+
+pub const NFCReaderErrorParameterOutOfBound : Int64 = 5
+
+pub const NFCReaderErrorRadioDisabled : Int64 = 6
+
+pub const NFCReaderErrorSecurityViolation : Int64 = 2
+
+pub const NFCReaderErrorUnsupportedFeature : Int64 = 1
+
+pub const NFCReaderSessionInvalidationErrorFirstNDEFTagRead : Int64 = 204
+
+pub const NFCReaderSessionInvalidationErrorSessionTerminatedUnexpectedly : Int64 = 202
+
+pub const NFCReaderSessionInvalidationErrorSessionTimeout : Int64 = 201
+
+pub const NFCReaderSessionInvalidationErrorSystemIsBusy : Int64 = 203
+
+pub const NFCReaderSessionInvalidationErrorUserCanceled : Int64 = 200
+
+pub const NFCReaderTransceiveErrorPacketTooLong : Int64 = 105
+
+pub const NFCReaderTransceiveErrorRetryExceeded : Int64 = 101
+
+pub const NFCReaderTransceiveErrorSessionInvalidated : Int64 = 103
+
+pub const NFCReaderTransceiveErrorTagConnectionLost : Int64 = 100
+
+pub const NFCReaderTransceiveErrorTagNotConnected : Int64 = 104
+
+pub const NFCReaderTransceiveErrorTagResponseError : Int64 = 102
+
+pub const NFCTagCommandConfigurationErrorInvalidParameters : Int64 = 300
+
+pub const NFCTagTypeFeliCa : UInt64 = 2
+
+pub const NFCTagTypeISO15693 : UInt64 = 1
+
+pub const NFCTagTypeISO7816Compatible : UInt64 = 3
+
+pub const NFCTagTypeMiFare : UInt64 = 4
+
+pub const NFCTypeNameFormatAbsoluteURI : Int32 = 3
+
+pub const NFCTypeNameFormatEmpty : Int32 = 0
+
+pub const NFCTypeNameFormatMedia : Int32 = 2
+
+pub const NFCTypeNameFormatNFCExternal : Int32 = 4
+
+pub const NFCTypeNameFormatNFCWellKnown : Int32 = 1
+
+pub const NFCTypeNameFormatUnchanged : Int32 = 6
+
+pub const NFCTypeNameFormatUnknown : Int32 = 5
+
+pub const NFCVASErrorCodeDataNotActivated : Int64 = 25223
+
+pub const NFCVASErrorCodeDataNotFound : Int64 = 27267
+
+pub const NFCVASErrorCodeIncorrectData : Int64 = 27264
+
+pub const NFCVASErrorCodeSuccess : Int64 = 36864
+
+pub const NFCVASErrorCodeUnsupportedApplicationVersion : Int64 = 25408
+
+pub const NFCVASErrorCodeUserIntervention : Int64 = 27012
+
+pub const NFCVASErrorCodeWrongLCField : Int64 = 26368
+
+pub const NFCVASErrorCodeWrongParameters : Int64 = 27392
+
+pub const NFCVASModeNormal : Int64 = 1
+
+pub const NFCVASModeURLOnly : Int64 = 0
+
+pub const PollingRequestCodeCommunicationPerformance : Int64 = 2
+
+pub const PollingRequestCodeNoRequest : Int64 = 0
+
+pub const PollingRequestCodeSystemCode : Int64 = 1
+
+pub const PollingTimeSlotMax1 : Int64 = 0
+
+pub const PollingTimeSlotMax16 : Int64 = 15
+
+pub const PollingTimeSlotMax2 : Int64 = 1
+
+pub const PollingTimeSlotMax4 : Int64 = 3
+
+pub const PollingTimeSlotMax8 : Int64 = 7
+
+pub const VASErrorCodeDataNotActivated : Int64 = 25223
+
+pub const VASErrorCodeDataNotFound : Int64 = 27267
+
+pub const VASErrorCodeIncorrectData : Int64 = 27264
+
+pub const VASErrorCodeSuccess : Int64 = 36864
+
+pub const VASErrorCodeUnsupportedApplicationVersion : Int64 = 25408
+
+pub const VASErrorCodeUserIntervention : Int64 = 27012
+
+pub const VASErrorCodeWrongLCField : Int64 = 26368
+
+pub const VASErrorCodeWrongParameters : Int64 = 27392
+
+pub const VASModeNormal : Int64 = 1
+
+pub const VASModeURLOnly : Int64 = 0
+
+pub fn nfc_error_domain() -> String?
+
+pub fn nfc_ndef_reader_session_is_nsobject_subclass() -> Bool
+
+pub fn nfc_tag_response_unexpected_length_error_key() -> String?
+
+pub fn nfciso15693_tag_response_error_key() -> String?
+
+pub fn ns_user_activity_ndef_message_payload(@Foundation.NSUserActivity) -> NFCNDEFMessage
+
+// Errors
+
+// Types and methods
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct NFCFeliCaEncryptionId(Int64)
+pub fn NFCFeliCaEncryptionId::aes() -> Self
+pub fn NFCFeliCaEncryptionId::aesdes() -> Self
+pub fn NFCFeliCaEncryptionId::compare(Self, Self) -> Int32
+pub fn NFCFeliCaEncryptionId::encryption_id_aes() -> Self
+pub fn NFCFeliCaEncryptionId::encryption_id_aes_des() -> Self
+pub fn NFCFeliCaEncryptionId::equal(Self, Self) -> Bool
+pub fn NFCFeliCaEncryptionId::from_raw(Int64) -> Self
+pub fn NFCFeliCaEncryptionId::hash(Self) -> Int32
+pub fn NFCFeliCaEncryptionId::hash_combine(Self, Hasher) -> Unit
+pub fn NFCFeliCaEncryptionId::not_equal(Self, Self) -> Bool
+pub fn NFCFeliCaEncryptionId::op_ge(Self, Self) -> Bool
+pub fn NFCFeliCaEncryptionId::op_gt(Self, Self) -> Bool
+pub fn NFCFeliCaEncryptionId::op_le(Self, Self) -> Bool
+pub fn NFCFeliCaEncryptionId::op_lt(Self, Self) -> Bool
+pub fn NFCFeliCaEncryptionId::output(Self, &Logger) -> Unit
+pub fn NFCFeliCaEncryptionId::to_raw(Self) -> Int64
+pub fn NFCFeliCaEncryptionId::to_repr(Self) -> @debug.Repr
+pub fn NFCFeliCaEncryptionId::to_string(Self) -> String
+pub impl Show for NFCFeliCaEncryptionId
+pub impl @Objc2Runtime.CEnum for NFCFeliCaEncryptionId
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct NFCFeliCaPollingRequestCode(Int64)
+pub fn NFCFeliCaPollingRequestCode::communication_performance() -> Self
+pub fn NFCFeliCaPollingRequestCode::compare(Self, Self) -> Int32
+pub fn NFCFeliCaPollingRequestCode::equal(Self, Self) -> Bool
+pub fn NFCFeliCaPollingRequestCode::from_raw(Int64) -> Self
+pub fn NFCFeliCaPollingRequestCode::hash(Self) -> Int32
+pub fn NFCFeliCaPollingRequestCode::hash_combine(Self, Hasher) -> Unit
+pub fn NFCFeliCaPollingRequestCode::no_request() -> Self
+pub fn NFCFeliCaPollingRequestCode::not_equal(Self, Self) -> Bool
+pub fn NFCFeliCaPollingRequestCode::op_ge(Self, Self) -> Bool
+pub fn NFCFeliCaPollingRequestCode::op_gt(Self, Self) -> Bool
+pub fn NFCFeliCaPollingRequestCode::op_le(Self, Self) -> Bool
+pub fn NFCFeliCaPollingRequestCode::op_lt(Self, Self) -> Bool
+pub fn NFCFeliCaPollingRequestCode::output(Self, &Logger) -> Unit
+pub fn NFCFeliCaPollingRequestCode::polling_request_code_communication_performance() -> Self
+pub fn NFCFeliCaPollingRequestCode::polling_request_code_no_request() -> Self
+pub fn NFCFeliCaPollingRequestCode::polling_request_code_system_code() -> Self
+pub fn NFCFeliCaPollingRequestCode::system_code() -> Self
+pub fn NFCFeliCaPollingRequestCode::to_raw(Self) -> Int64
+pub fn NFCFeliCaPollingRequestCode::to_repr(Self) -> @debug.Repr
+pub fn NFCFeliCaPollingRequestCode::to_string(Self) -> String
+pub impl Show for NFCFeliCaPollingRequestCode
+pub impl @Objc2Runtime.CEnum for NFCFeliCaPollingRequestCode
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct NFCFeliCaPollingTimeSlot(Int64)
+pub fn NFCFeliCaPollingTimeSlot::compare(Self, Self) -> Int32
+pub fn NFCFeliCaPollingTimeSlot::equal(Self, Self) -> Bool
+pub fn NFCFeliCaPollingTimeSlot::from_raw(Int64) -> Self
+pub fn NFCFeliCaPollingTimeSlot::hash(Self) -> Int32
+pub fn NFCFeliCaPollingTimeSlot::hash_combine(Self, Hasher) -> Unit
+pub fn NFCFeliCaPollingTimeSlot::max1() -> Self
+pub fn NFCFeliCaPollingTimeSlot::max16() -> Self
+pub fn NFCFeliCaPollingTimeSlot::max2() -> Self
+pub fn NFCFeliCaPollingTimeSlot::max4() -> Self
+pub fn NFCFeliCaPollingTimeSlot::max8() -> Self
+pub fn NFCFeliCaPollingTimeSlot::not_equal(Self, Self) -> Bool
+pub fn NFCFeliCaPollingTimeSlot::op_ge(Self, Self) -> Bool
+pub fn NFCFeliCaPollingTimeSlot::op_gt(Self, Self) -> Bool
+pub fn NFCFeliCaPollingTimeSlot::op_le(Self, Self) -> Bool
+pub fn NFCFeliCaPollingTimeSlot::op_lt(Self, Self) -> Bool
+pub fn NFCFeliCaPollingTimeSlot::output(Self, &Logger) -> Unit
+pub fn NFCFeliCaPollingTimeSlot::polling_time_slot_max1() -> Self
+pub fn NFCFeliCaPollingTimeSlot::polling_time_slot_max16() -> Self
+pub fn NFCFeliCaPollingTimeSlot::polling_time_slot_max2() -> Self
+pub fn NFCFeliCaPollingTimeSlot::polling_time_slot_max4() -> Self
+pub fn NFCFeliCaPollingTimeSlot::polling_time_slot_max8() -> Self
+pub fn NFCFeliCaPollingTimeSlot::to_raw(Self) -> Int64
+pub fn NFCFeliCaPollingTimeSlot::to_repr(Self) -> @debug.Repr
+pub fn NFCFeliCaPollingTimeSlot::to_string(Self) -> String
+pub impl Show for NFCFeliCaPollingTimeSlot
+pub impl @Objc2Runtime.CEnum for NFCFeliCaPollingTimeSlot
+
+pub struct NFCFeliCaTag(@Objc2Runtime.Object)
+pub fn NFCFeliCaTag::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NFCFeliCaTag::as_nfcfelicatag(Self) -> Self
+pub fn NFCFeliCaTag::as_nfcndeftag(Self) -> NFCNDEFTag
+pub fn NFCFeliCaTag::as_nfctag(Self) -> NFCTag
+pub fn NFCFeliCaTag::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] NFCFeliCaTag::cast(S) -> Self?
+pub fn NFCFeliCaTag::current_i_dm(Self) -> @Foundation.NSData
+pub fn NFCFeliCaTag::current_system_code(Self) -> @Foundation.NSData
+pub fn NFCFeliCaTag::equal(Self, Self) -> Bool
+pub fn NFCFeliCaTag::from_object(@Objc2Runtime.Object) -> Self
+pub fn NFCFeliCaTag::hash(Self) -> Int32
+pub fn NFCFeliCaTag::hash_combine(Self, Hasher) -> Unit
+pub fn NFCFeliCaTag::not_equal(Self, Self) -> Bool
+pub fn NFCFeliCaTag::on_current_i_dm(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSData?) -> @Objc2Runtime.ClassDecl
+pub fn NFCFeliCaTag::on_current_system_code(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSData?) -> @Objc2Runtime.ClassDecl
+pub fn NFCFeliCaTag::on_polling_with_system_code(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSData, NFCFeliCaPollingRequestCode, NFCFeliCaPollingTimeSlot, (@Foundation.NSData?, @Foundation.NSData?, @Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NFCFeliCaTag::on_read_without_encryption_with_service_code_list(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSArray, @Foundation.NSArray, @Objc2Runtime.Block) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NFCFeliCaTag::on_request_response_with(@Objc2Runtime.ClassDecl, (Self, (Int64, @Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NFCFeliCaTag::on_request_service_v2_with_node_code_list(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSArray, @Objc2Runtime.Block) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NFCFeliCaTag::on_request_service_with_node_code_list(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSArray, (@Foundation.NSArray?, @Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NFCFeliCaTag::on_request_specification_version_with(@Objc2Runtime.ClassDecl, (Self, @Objc2Runtime.Block) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NFCFeliCaTag::on_request_system_code_with(@Objc2Runtime.ClassDecl, (Self, (@Foundation.NSArray?, @Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NFCFeliCaTag::on_reset_mode_with(@Objc2Runtime.ClassDecl, (Self, @Objc2Runtime.Block) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NFCFeliCaTag::on_send_feli_ca_command_packet(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSData, (@Foundation.NSData?, @Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NFCFeliCaTag::on_write_without_encryption_with_service_code_list(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSArray, @Foundation.NSArray, @Foundation.NSArray, @Objc2Runtime.Block) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NFCFeliCaTag::output(Self, &Logger) -> Unit
+pub fn NFCFeliCaTag::polling_with_system_code(Self, @Foundation.NSData, request_code~ : NFCFeliCaPollingRequestCode, time_slot~ : NFCFeliCaPollingTimeSlot, completion_handler~ : (@Foundation.NSData, @Foundation.NSData, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn NFCFeliCaTag::polling_with_system_code_async(Self, @Foundation.NSData, request_code~ : NFCFeliCaPollingRequestCode, time_slot~ : NFCFeliCaPollingTimeSlot) -> (@Foundation.NSData?, @Foundation.NSData?) raise @Objc2Runtime.CocoaError
+pub fn NFCFeliCaTag::polling_with_system_code_raw(Self, @Foundation.NSData, request_code~ : NFCFeliCaPollingRequestCode, time_slot~ : NFCFeliCaPollingTimeSlot, completion_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn NFCFeliCaTag::read_without_encryption_with_service_code_list(Self, @Foundation.NSArrayOf[@Foundation.NSData], block_list~ : @Foundation.NSArrayOf[@Foundation.NSData], completion_handler~ : (Int64, Int64, @Foundation.NSArray, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub fn NFCFeliCaTag::read_without_encryption_with_service_code_list_raw(Self, @Foundation.NSArrayOf[@Foundation.NSData], block_list~ : @Foundation.NSArrayOf[@Foundation.NSData], completion_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn NFCFeliCaTag::request_response(Self, (Int64, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn NFCFeliCaTag::request_response_async(Self) -> Int64 raise @Objc2Runtime.CocoaError
+pub fn NFCFeliCaTag::request_response_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn NFCFeliCaTag::request_service_v2_with_node_code_list(Self, @Foundation.NSArrayOf[@Foundation.NSData], (Int64, Int64, NFCFeliCaEncryptionId, @Foundation.NSArray, @Foundation.NSArray, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub fn NFCFeliCaTag::request_service_v2_with_node_code_list_raw(Self, @Foundation.NSArrayOf[@Foundation.NSData], @Objc2Runtime.Block) -> Unit
+pub fn NFCFeliCaTag::request_service_with_node_code_list(Self, @Foundation.NSArrayOf[@Foundation.NSData], (@Foundation.NSArray, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn NFCFeliCaTag::request_service_with_node_code_list_async(Self, @Foundation.NSArrayOf[@Foundation.NSData]) -> @Foundation.NSArray? raise @Objc2Runtime.CocoaError
+pub fn NFCFeliCaTag::request_service_with_node_code_list_raw(Self, @Foundation.NSArrayOf[@Foundation.NSData], @Objc2Runtime.Block) -> Unit
+pub fn NFCFeliCaTag::request_specification_version(Self, (Int64, Int64, @Foundation.NSData, @Foundation.NSData, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub fn NFCFeliCaTag::request_specification_version_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn NFCFeliCaTag::request_system_code(Self, (@Foundation.NSArray, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn NFCFeliCaTag::request_system_code_async(Self) -> @Foundation.NSArray? raise @Objc2Runtime.CocoaError
+pub fn NFCFeliCaTag::request_system_code_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn NFCFeliCaTag::reset_mode(Self, (Int64, Int64, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub fn NFCFeliCaTag::reset_mode_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn NFCFeliCaTag::send_feli_ca_command_packet(Self, @Foundation.NSData, (@Foundation.NSData, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn NFCFeliCaTag::send_feli_ca_command_packet_async(Self, @Foundation.NSData) -> @Foundation.NSData? raise @Objc2Runtime.CocoaError
+pub fn NFCFeliCaTag::send_feli_ca_command_packet_raw(Self, @Foundation.NSData, @Objc2Runtime.Block) -> Unit
+pub fn NFCFeliCaTag::static_class() -> @Objc2Runtime.Class?
+pub fn NFCFeliCaTag::supports_secure_coding() -> Bool
+pub fn NFCFeliCaTag::tap(Self, (Self) -> Unit) -> Self
+pub fn NFCFeliCaTag::to_string(Self) -> String
+pub fn NFCFeliCaTag::write_without_encryption_with_service_code_list(Self, @Foundation.NSArrayOf[@Foundation.NSData], block_list~ : @Foundation.NSArrayOf[@Foundation.NSData], block_data~ : @Foundation.NSArrayOf[@Foundation.NSData], completion_handler~ : (Int64, Int64, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub fn NFCFeliCaTag::write_without_encryption_with_service_code_list_raw(Self, @Foundation.NSArrayOf[@Foundation.NSData], block_list~ : @Foundation.NSArrayOf[@Foundation.NSData], block_data~ : @Foundation.NSArrayOf[@Foundation.NSData], completion_handler~ : @Objc2Runtime.Block) -> Unit
+pub impl Eq for NFCFeliCaTag
+pub impl Hash for NFCFeliCaTag
+pub impl Show for NFCFeliCaTag
+pub impl IsNFCFeliCaTag for NFCFeliCaTag
+pub impl @Objc2Runtime.ObjCObject for NFCFeliCaTag
+
+pub struct NFCISO15693CustomCommandConfiguration(@Objc2Runtime.Object)
+pub fn NFCISO15693CustomCommandConfiguration::access_instance_variables_directly() -> Bool
+pub fn NFCISO15693CustomCommandConfiguration::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NFCISO15693CustomCommandConfiguration::alloc() -> Self
+pub fn NFCISO15693CustomCommandConfiguration::as_nfciso15693customcommandconfiguration(Self) -> Self
+pub fn NFCISO15693CustomCommandConfiguration::as_nfctagcommandconfiguration(Self) -> NFCTagCommandConfiguration
+pub fn NFCISO15693CustomCommandConfiguration::as_nsobject(Self) -> @Foundation.NSObject
+pub fn NFCISO15693CustomCommandConfiguration::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] NFCISO15693CustomCommandConfiguration::automatically_notifies_observers_for_key(S) -> Bool
+pub fn NFCISO15693CustomCommandConfiguration::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn NFCISO15693CustomCommandConfiguration::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] NFCISO15693CustomCommandConfiguration::cast(S) -> Self?
+pub fn NFCISO15693CustomCommandConfiguration::class() -> @Objc2Runtime.Class
+pub fn NFCISO15693CustomCommandConfiguration::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn NFCISO15693CustomCommandConfiguration::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn NFCISO15693CustomCommandConfiguration::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn NFCISO15693CustomCommandConfiguration::custom_command_code(Self) -> UInt64
+pub fn NFCISO15693CustomCommandConfiguration::debug_description() -> String?
+pub fn NFCISO15693CustomCommandConfiguration::description() -> String?
+pub fn NFCISO15693CustomCommandConfiguration::equal(Self, Self) -> Bool
+pub fn NFCISO15693CustomCommandConfiguration::from_object(@Objc2Runtime.Object) -> Self
+pub fn NFCISO15693CustomCommandConfiguration::hash() -> UInt64
+pub fn NFCISO15693CustomCommandConfiguration::hash_combine(Self, Hasher) -> Unit
+pub fn NFCISO15693CustomCommandConfiguration::init(Self) -> Self
+pub fn NFCISO15693CustomCommandConfiguration::init_with_manufacturer_code(Self, UInt64, custom_command_code~ : UInt64, request_parameters? : @Foundation.NSData) -> Self
+pub fn NFCISO15693CustomCommandConfiguration::init_with_manufacturer_code_custom_command_code(Self, UInt64, UInt64, request_parameters~ : @Foundation.NSData?, maximum_retries~ : UInt64, retry_interval~ : Double) -> Self
+pub fn NFCISO15693CustomCommandConfiguration::initialize() -> Unit
+pub fn NFCISO15693CustomCommandConfiguration::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn NFCISO15693CustomCommandConfiguration::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn NFCISO15693CustomCommandConfiguration::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] NFCISO15693CustomCommandConfiguration::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn NFCISO15693CustomCommandConfiguration::load() -> Unit
+pub fn NFCISO15693CustomCommandConfiguration::manufacturer_code(Self) -> UInt64
+pub fn NFCISO15693CustomCommandConfiguration::new() -> Self
+pub fn NFCISO15693CustomCommandConfiguration::new_with_manufacturer_code(UInt64, custom_command_code~ : UInt64, request_parameters? : @Foundation.NSData) -> Self
+pub fn NFCISO15693CustomCommandConfiguration::new_with_manufacturer_code_custom_command_code(UInt64, UInt64, request_parameters~ : @Foundation.NSData?, maximum_retries~ : UInt64, retry_interval~ : Double) -> Self
+pub fn NFCISO15693CustomCommandConfiguration::not_equal(Self, Self) -> Bool
+pub fn NFCISO15693CustomCommandConfiguration::output(Self, &Logger) -> Unit
+pub fn NFCISO15693CustomCommandConfiguration::request_parameters(Self) -> @Foundation.NSData
+pub fn NFCISO15693CustomCommandConfiguration::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn NFCISO15693CustomCommandConfiguration::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn NFCISO15693CustomCommandConfiguration::set_custom_command_code(Self, UInt64) -> Unit
+pub fn NFCISO15693CustomCommandConfiguration::set_manufacturer_code(Self, UInt64) -> Unit
+pub fn NFCISO15693CustomCommandConfiguration::set_request_parameters(Self, @Foundation.NSData) -> Unit
+pub fn NFCISO15693CustomCommandConfiguration::set_version(Int64) -> Unit
+pub fn NFCISO15693CustomCommandConfiguration::static_class() -> @Objc2Runtime.Class?
+pub fn NFCISO15693CustomCommandConfiguration::superclass() -> @Objc2Runtime.Class
+pub fn NFCISO15693CustomCommandConfiguration::tap(Self, (Self) -> Unit) -> Self
+pub fn NFCISO15693CustomCommandConfiguration::to_string(Self) -> String
+pub fn NFCISO15693CustomCommandConfiguration::use_stored_accessor() -> Bool
+pub fn NFCISO15693CustomCommandConfiguration::version() -> Int64
+pub impl Eq for NFCISO15693CustomCommandConfiguration
+pub impl Hash for NFCISO15693CustomCommandConfiguration
+pub impl Show for NFCISO15693CustomCommandConfiguration
+pub impl IsNFCISO15693CustomCommandConfiguration for NFCISO15693CustomCommandConfiguration
+pub impl IsNFCTagCommandConfiguration for NFCISO15693CustomCommandConfiguration
+pub impl @Foundation.IsNSObject for NFCISO15693CustomCommandConfiguration
+pub impl @Objc2Runtime.ObjCObject for NFCISO15693CustomCommandConfiguration
+
+pub struct NFCISO15693ReadMultipleBlocksConfiguration(@Objc2Runtime.Object)
+pub fn NFCISO15693ReadMultipleBlocksConfiguration::access_instance_variables_directly() -> Bool
+pub fn NFCISO15693ReadMultipleBlocksConfiguration::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NFCISO15693ReadMultipleBlocksConfiguration::alloc() -> Self
+pub fn NFCISO15693ReadMultipleBlocksConfiguration::as_nfciso15693readmultipleblocksconfiguration(Self) -> Self
+pub fn NFCISO15693ReadMultipleBlocksConfiguration::as_nfctagcommandconfiguration(Self) -> NFCTagCommandConfiguration
+pub fn NFCISO15693ReadMultipleBlocksConfiguration::as_nsobject(Self) -> @Foundation.NSObject
+pub fn NFCISO15693ReadMultipleBlocksConfiguration::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] NFCISO15693ReadMultipleBlocksConfiguration::automatically_notifies_observers_for_key(S) -> Bool
+pub fn NFCISO15693ReadMultipleBlocksConfiguration::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn NFCISO15693ReadMultipleBlocksConfiguration::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] NFCISO15693ReadMultipleBlocksConfiguration::cast(S) -> Self?
+pub fn NFCISO15693ReadMultipleBlocksConfiguration::chunk_size(Self) -> UInt64
+pub fn NFCISO15693ReadMultipleBlocksConfiguration::class() -> @Objc2Runtime.Class
+pub fn NFCISO15693ReadMultipleBlocksConfiguration::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn NFCISO15693ReadMultipleBlocksConfiguration::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn NFCISO15693ReadMultipleBlocksConfiguration::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn NFCISO15693ReadMultipleBlocksConfiguration::debug_description() -> String?
+pub fn NFCISO15693ReadMultipleBlocksConfiguration::description() -> String?
+pub fn NFCISO15693ReadMultipleBlocksConfiguration::equal(Self, Self) -> Bool
+pub fn NFCISO15693ReadMultipleBlocksConfiguration::from_object(@Objc2Runtime.Object) -> Self
+pub fn NFCISO15693ReadMultipleBlocksConfiguration::hash() -> UInt64
+pub fn NFCISO15693ReadMultipleBlocksConfiguration::hash_combine(Self, Hasher) -> Unit
+pub fn NFCISO15693ReadMultipleBlocksConfiguration::init(Self) -> Self
+pub fn NFCISO15693ReadMultipleBlocksConfiguration::init_with_range(Self, @Foundation.NSRange, chunk_size~ : UInt64) -> Self
+pub fn NFCISO15693ReadMultipleBlocksConfiguration::init_with_range_chunk_size_maximum_retries(Self, @Foundation.NSRange, UInt64, UInt64, retry_interval~ : Double) -> Self
+pub fn NFCISO15693ReadMultipleBlocksConfiguration::initialize() -> Unit
+pub fn NFCISO15693ReadMultipleBlocksConfiguration::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn NFCISO15693ReadMultipleBlocksConfiguration::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn NFCISO15693ReadMultipleBlocksConfiguration::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] NFCISO15693ReadMultipleBlocksConfiguration::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn NFCISO15693ReadMultipleBlocksConfiguration::load() -> Unit
+pub fn NFCISO15693ReadMultipleBlocksConfiguration::new() -> Self
+pub fn NFCISO15693ReadMultipleBlocksConfiguration::new_with_range(@Foundation.NSRange, chunk_size~ : UInt64) -> Self
+pub fn NFCISO15693ReadMultipleBlocksConfiguration::new_with_range_chunk_size_maximum_retries(@Foundation.NSRange, UInt64, UInt64, retry_interval~ : Double) -> Self
+pub fn NFCISO15693ReadMultipleBlocksConfiguration::not_equal(Self, Self) -> Bool
+pub fn NFCISO15693ReadMultipleBlocksConfiguration::output(Self, &Logger) -> Unit
+pub fn NFCISO15693ReadMultipleBlocksConfiguration::range(Self) -> @Foundation.NSRange
+pub fn NFCISO15693ReadMultipleBlocksConfiguration::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn NFCISO15693ReadMultipleBlocksConfiguration::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn NFCISO15693ReadMultipleBlocksConfiguration::set_chunk_size(Self, UInt64) -> Unit
+pub fn NFCISO15693ReadMultipleBlocksConfiguration::set_range(Self, @Foundation.NSRange) -> Unit
+pub fn NFCISO15693ReadMultipleBlocksConfiguration::set_version(Int64) -> Unit
+pub fn NFCISO15693ReadMultipleBlocksConfiguration::static_class() -> @Objc2Runtime.Class?
+pub fn NFCISO15693ReadMultipleBlocksConfiguration::superclass() -> @Objc2Runtime.Class
+pub fn NFCISO15693ReadMultipleBlocksConfiguration::tap(Self, (Self) -> Unit) -> Self
+pub fn NFCISO15693ReadMultipleBlocksConfiguration::to_string(Self) -> String
+pub fn NFCISO15693ReadMultipleBlocksConfiguration::use_stored_accessor() -> Bool
+pub fn NFCISO15693ReadMultipleBlocksConfiguration::version() -> Int64
+pub impl Eq for NFCISO15693ReadMultipleBlocksConfiguration
+pub impl Hash for NFCISO15693ReadMultipleBlocksConfiguration
+pub impl Show for NFCISO15693ReadMultipleBlocksConfiguration
+pub impl IsNFCISO15693ReadMultipleBlocksConfiguration for NFCISO15693ReadMultipleBlocksConfiguration
+pub impl IsNFCTagCommandConfiguration for NFCISO15693ReadMultipleBlocksConfiguration
+pub impl @Foundation.IsNSObject for NFCISO15693ReadMultipleBlocksConfiguration
+pub impl @Objc2Runtime.ObjCObject for NFCISO15693ReadMultipleBlocksConfiguration
+
+pub struct NFCISO15693ReaderSession(@Objc2Runtime.Object)
+pub fn NFCISO15693ReaderSession::access_instance_variables_directly() -> Bool
+pub fn NFCISO15693ReaderSession::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NFCISO15693ReaderSession::alloc() -> Self
+pub fn NFCISO15693ReaderSession::as_nfciso15693readersession(Self) -> Self
+pub fn NFCISO15693ReaderSession::as_nfcreadersession(Self) -> NFCReaderSession
+pub fn NFCISO15693ReaderSession::as_nsobject(Self) -> @Foundation.NSObject
+pub fn NFCISO15693ReaderSession::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] NFCISO15693ReaderSession::automatically_notifies_observers_for_key(S) -> Bool
+pub fn NFCISO15693ReaderSession::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn NFCISO15693ReaderSession::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] NFCISO15693ReaderSession::cast(S) -> Self?
+pub fn NFCISO15693ReaderSession::class() -> @Objc2Runtime.Class
+pub fn NFCISO15693ReaderSession::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn NFCISO15693ReaderSession::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn NFCISO15693ReaderSession::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn NFCISO15693ReaderSession::debug_description() -> String?
+pub fn NFCISO15693ReaderSession::description() -> String?
+pub fn NFCISO15693ReaderSession::equal(Self, Self) -> Bool
+pub fn NFCISO15693ReaderSession::from_object(@Objc2Runtime.Object) -> Self
+pub fn NFCISO15693ReaderSession::hash() -> UInt64
+pub fn NFCISO15693ReaderSession::hash_combine(Self, Hasher) -> Unit
+pub fn NFCISO15693ReaderSession::init_with_delegate(Self, NFCReaderSessionDelegate, queue? : @Dispatch.DispatchQueue) -> Self
+pub fn NFCISO15693ReaderSession::initialize() -> Unit
+pub fn NFCISO15693ReaderSession::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn NFCISO15693ReaderSession::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn NFCISO15693ReaderSession::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] NFCISO15693ReaderSession::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn NFCISO15693ReaderSession::load() -> Unit
+pub fn NFCISO15693ReaderSession::new() -> Self
+pub fn NFCISO15693ReaderSession::new_with_delegate(NFCReaderSessionDelegate, queue? : @Dispatch.DispatchQueue) -> Self
+pub fn NFCISO15693ReaderSession::not_equal(Self, Self) -> Bool
+pub fn NFCISO15693ReaderSession::output(Self, &Logger) -> Unit
+pub fn NFCISO15693ReaderSession::reading_available() -> Bool
+pub fn NFCISO15693ReaderSession::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn NFCISO15693ReaderSession::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn NFCISO15693ReaderSession::restart_polling(Self) -> Unit
+pub fn NFCISO15693ReaderSession::set_version(Int64) -> Unit
+pub fn NFCISO15693ReaderSession::static_class() -> @Objc2Runtime.Class?
+pub fn NFCISO15693ReaderSession::superclass() -> @Objc2Runtime.Class
+pub fn NFCISO15693ReaderSession::tap(Self, (Self) -> Unit) -> Self
+pub fn NFCISO15693ReaderSession::to_string(Self) -> String
+pub fn NFCISO15693ReaderSession::use_stored_accessor() -> Bool
+pub fn NFCISO15693ReaderSession::version() -> Int64
+pub impl Eq for NFCISO15693ReaderSession
+pub impl Hash for NFCISO15693ReaderSession
+pub impl Show for NFCISO15693ReaderSession
+pub impl IsNFCISO15693ReaderSession for NFCISO15693ReaderSession
+pub impl IsNFCReaderSession for NFCISO15693ReaderSession
+pub impl @Foundation.IsNSObject for NFCISO15693ReaderSession
+pub impl @Objc2Runtime.ObjCObject for NFCISO15693ReaderSession
+
+pub enum NFCISO15693RequestFlag {
+}
+pub fn NFCISO15693RequestFlag::address() -> @Objc2Runtime.Bitflags[Self]
+pub fn NFCISO15693RequestFlag::command_specific_bit8() -> @Objc2Runtime.Bitflags[Self]
+pub fn NFCISO15693RequestFlag::dual_sub_carriers() -> @Objc2Runtime.Bitflags[Self]
+pub fn NFCISO15693RequestFlag::high_data_rate() -> @Objc2Runtime.Bitflags[Self]
+pub fn NFCISO15693RequestFlag::option() -> @Objc2Runtime.Bitflags[Self]
+pub fn NFCISO15693RequestFlag::protocol_extension() -> @Objc2Runtime.Bitflags[Self]
+pub fn NFCISO15693RequestFlag::request_flag_address() -> @Objc2Runtime.Bitflags[Self]
+pub fn NFCISO15693RequestFlag::request_flag_dual_sub_carriers() -> @Objc2Runtime.Bitflags[Self]
+pub fn NFCISO15693RequestFlag::request_flag_high_data_rate() -> @Objc2Runtime.Bitflags[Self]
+pub fn NFCISO15693RequestFlag::request_flag_option() -> @Objc2Runtime.Bitflags[Self]
+pub fn NFCISO15693RequestFlag::request_flag_protocol_extension() -> @Objc2Runtime.Bitflags[Self]
+pub fn NFCISO15693RequestFlag::request_flag_select() -> @Objc2Runtime.Bitflags[Self]
+pub fn NFCISO15693RequestFlag::select() -> @Objc2Runtime.Bitflags[Self]
+
+pub enum NFCISO15693ResponseFlag {
+}
+pub fn NFCISO15693ResponseFlag::block_security_status_bit5() -> @Objc2Runtime.Bitflags[Self]
+pub fn NFCISO15693ResponseFlag::block_security_status_bit6() -> @Objc2Runtime.Bitflags[Self]
+pub fn NFCISO15693ResponseFlag::error() -> @Objc2Runtime.Bitflags[Self]
+pub fn NFCISO15693ResponseFlag::final_response() -> @Objc2Runtime.Bitflags[Self]
+pub fn NFCISO15693ResponseFlag::protocol_extension() -> @Objc2Runtime.Bitflags[Self]
+pub fn NFCISO15693ResponseFlag::response_buffer_valid() -> @Objc2Runtime.Bitflags[Self]
+pub fn NFCISO15693ResponseFlag::wait_time_extension() -> @Objc2Runtime.Bitflags[Self]
+
+pub struct NFCISO15693Tag(@Objc2Runtime.Object)
+pub fn NFCISO15693Tag::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NFCISO15693Tag::as_nfciso15693tag(Self) -> Self
+pub fn NFCISO15693Tag::as_nfcndeftag(Self) -> NFCNDEFTag
+pub fn NFCISO15693Tag::as_nfctag(Self) -> NFCTag
+pub fn NFCISO15693Tag::as_object(Self) -> @Objc2Runtime.Object
+pub fn NFCISO15693Tag::authenticate_with_request_flags(Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], crypto_suite_identifier~ : Int64, message~ : @Foundation.NSData, completion_handler~ : (Byte, @Foundation.NSData, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub fn NFCISO15693Tag::authenticate_with_request_flags_raw(Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], crypto_suite_identifier~ : Int64, message~ : @Foundation.NSData, completion_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] NFCISO15693Tag::cast(S) -> Self?
+pub fn NFCISO15693Tag::challenge_with_request_flags(Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], crypto_suite_identifier~ : Int64, message~ : @Foundation.NSData, completion_handler~ : (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn NFCISO15693Tag::challenge_with_request_flags_async(Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], crypto_suite_identifier~ : Int64, message~ : @Foundation.NSData) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NFCISO15693Tag::challenge_with_request_flags_raw(Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], crypto_suite_identifier~ : Int64, message~ : @Foundation.NSData, completion_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn NFCISO15693Tag::custom_command_with_request_flag(Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], custom_command_code~ : Int64, custom_request_parameters~ : @Foundation.NSData, completion_handler~ : (@Foundation.NSData, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn NFCISO15693Tag::custom_command_with_request_flag_async(Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], custom_command_code~ : Int64, custom_request_parameters~ : @Foundation.NSData) -> @Foundation.NSData? raise @Objc2Runtime.CocoaError
+pub fn NFCISO15693Tag::custom_command_with_request_flag_raw(Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], custom_command_code~ : Int64, custom_request_parameters~ : @Foundation.NSData, completion_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn NFCISO15693Tag::equal(Self, Self) -> Bool
+pub fn NFCISO15693Tag::extended_fast_read_multiple_blocks_with_request_flag(Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], block_range~ : @Foundation.NSRange, completion_handler~ : (@Foundation.NSArray, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn NFCISO15693Tag::extended_fast_read_multiple_blocks_with_request_flag_async(Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], block_range~ : @Foundation.NSRange) -> @Foundation.NSArray? raise @Objc2Runtime.CocoaError
+pub fn NFCISO15693Tag::extended_fast_read_multiple_blocks_with_request_flag_raw(Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], block_range~ : @Foundation.NSRange, completion_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn NFCISO15693Tag::extended_get_multiple_block_security_status_with_request_flag(Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], block_range~ : @Foundation.NSRange, completion_handler~ : (@Foundation.NSArray, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn NFCISO15693Tag::extended_get_multiple_block_security_status_with_request_flag_async(Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], block_range~ : @Foundation.NSRange) -> @Foundation.NSArray? raise @Objc2Runtime.CocoaError
+pub fn NFCISO15693Tag::extended_get_multiple_block_security_status_with_request_flag_raw(Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], block_range~ : @Foundation.NSRange, completion_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn NFCISO15693Tag::extended_lock_block_with_request_flags(Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], block_number~ : Int64, completion_handler~ : (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn NFCISO15693Tag::extended_lock_block_with_request_flags_async(Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], block_number~ : Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NFCISO15693Tag::extended_lock_block_with_request_flags_raw(Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], block_number~ : Int64, completion_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn NFCISO15693Tag::extended_read_multiple_blocks_with_request_flags(Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], block_range~ : @Foundation.NSRange, completion_handler~ : (@Foundation.NSArray, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn NFCISO15693Tag::extended_read_multiple_blocks_with_request_flags_async(Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], block_range~ : @Foundation.NSRange) -> @Foundation.NSArray? raise @Objc2Runtime.CocoaError
+pub fn NFCISO15693Tag::extended_read_multiple_blocks_with_request_flags_raw(Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], block_range~ : @Foundation.NSRange, completion_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn NFCISO15693Tag::extended_read_single_block_with_request_flags(Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], block_number~ : Int64, completion_handler~ : (@Foundation.NSData, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn NFCISO15693Tag::extended_read_single_block_with_request_flags_async(Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], block_number~ : Int64) -> @Foundation.NSData? raise @Objc2Runtime.CocoaError
+pub fn NFCISO15693Tag::extended_read_single_block_with_request_flags_raw(Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], block_number~ : Int64, completion_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn NFCISO15693Tag::extended_write_multiple_blocks_with_request_flags(Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], block_range~ : @Foundation.NSRange, data_blocks~ : @Foundation.NSArrayOf[@Foundation.NSData], completion_handler~ : (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn NFCISO15693Tag::extended_write_multiple_blocks_with_request_flags_async(Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], block_range~ : @Foundation.NSRange, data_blocks~ : @Foundation.NSArrayOf[@Foundation.NSData]) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NFCISO15693Tag::extended_write_multiple_blocks_with_request_flags_raw(Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], block_range~ : @Foundation.NSRange, data_blocks~ : @Foundation.NSArrayOf[@Foundation.NSData], completion_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn NFCISO15693Tag::extended_write_single_block_with_request_flags(Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], block_number~ : Int64, data_block~ : @Foundation.NSData, completion_handler~ : (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn NFCISO15693Tag::extended_write_single_block_with_request_flags_async(Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], block_number~ : Int64, data_block~ : @Foundation.NSData) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NFCISO15693Tag::extended_write_single_block_with_request_flags_raw(Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], block_number~ : Int64, data_block~ : @Foundation.NSData, completion_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn NFCISO15693Tag::fast_read_multiple_blocks_with_request_flag(Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], block_range~ : @Foundation.NSRange, completion_handler~ : (@Foundation.NSArray, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn NFCISO15693Tag::fast_read_multiple_blocks_with_request_flag_async(Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], block_range~ : @Foundation.NSRange) -> @Foundation.NSArray? raise @Objc2Runtime.CocoaError
+pub fn NFCISO15693Tag::fast_read_multiple_blocks_with_request_flag_raw(Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], block_range~ : @Foundation.NSRange, completion_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn NFCISO15693Tag::from_object(@Objc2Runtime.Object) -> Self
+pub fn NFCISO15693Tag::get_multiple_block_security_status_with_request_flag(Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], block_range~ : @Foundation.NSRange, completion_handler~ : (@Foundation.NSArray, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn NFCISO15693Tag::get_multiple_block_security_status_with_request_flag_async(Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], block_range~ : @Foundation.NSRange) -> @Foundation.NSArray? raise @Objc2Runtime.CocoaError
+pub fn NFCISO15693Tag::get_multiple_block_security_status_with_request_flag_raw(Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], block_range~ : @Foundation.NSRange, completion_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn NFCISO15693Tag::get_system_info_and_uid_with_request_flag(Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], (@Foundation.NSData?, Int64, Int64, Int64, Int64, Int64, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub fn NFCISO15693Tag::get_system_info_and_uid_with_request_flag_raw(Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], @Objc2Runtime.Block) -> Unit
+pub fn NFCISO15693Tag::get_system_info_with_request_flag(Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], (Int64, Int64, Int64, Int64, Int64, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub fn NFCISO15693Tag::get_system_info_with_request_flag_raw(Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], @Objc2Runtime.Block) -> Unit
+pub fn NFCISO15693Tag::hash(Self) -> Int32
+pub fn NFCISO15693Tag::hash_combine(Self, Hasher) -> Unit
+pub fn NFCISO15693Tag::ic_manufacturer_code(Self) -> UInt64
+pub fn NFCISO15693Tag::ic_serial_number(Self) -> @Foundation.NSData
+pub fn NFCISO15693Tag::identifier(Self) -> @Foundation.NSData
+pub fn NFCISO15693Tag::key_update_with_request_flags(Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], key_identifier~ : Int64, message~ : @Foundation.NSData, completion_handler~ : (Byte, @Foundation.NSData, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub fn NFCISO15693Tag::key_update_with_request_flags_raw(Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], key_identifier~ : Int64, message~ : @Foundation.NSData, completion_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn NFCISO15693Tag::lock_afi_with_request_flag(Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn NFCISO15693Tag::lock_afi_with_request_flag_async(Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag]) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NFCISO15693Tag::lock_afi_with_request_flag_raw(Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], @Objc2Runtime.Block) -> Unit
+pub fn NFCISO15693Tag::lock_block_with_request_flags(Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], block_number~ : Int32, completion_handler~ : (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn NFCISO15693Tag::lock_block_with_request_flags_async(Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], block_number~ : Int32) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NFCISO15693Tag::lock_block_with_request_flags_raw(Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], block_number~ : Int32, completion_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn NFCISO15693Tag::lock_dfsid_with_request_flag(Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn NFCISO15693Tag::lock_dfsid_with_request_flag_async(Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag]) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NFCISO15693Tag::lock_dfsid_with_request_flag_raw(Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], @Objc2Runtime.Block) -> Unit
+pub fn NFCISO15693Tag::lock_dsfid_with_request_flag(Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn NFCISO15693Tag::lock_dsfid_with_request_flag_async(Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag]) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NFCISO15693Tag::lock_dsfid_with_request_flag_raw(Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], @Objc2Runtime.Block) -> Unit
+pub fn NFCISO15693Tag::not_equal(Self, Self) -> Bool
+pub fn NFCISO15693Tag::on_authenticate_with_request_flags(@Objc2Runtime.ClassDecl, (Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], Int64, @Foundation.NSData, @Objc2Runtime.Block) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NFCISO15693Tag::on_challenge_with_request_flags(@Objc2Runtime.ClassDecl, (Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], Int64, @Foundation.NSData, (@Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NFCISO15693Tag::on_custom_command_with_request_flag(@Objc2Runtime.ClassDecl, (Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], Int64, @Foundation.NSData, (@Foundation.NSData?, @Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NFCISO15693Tag::on_extended_fast_read_multiple_blocks_with_request_flag(@Objc2Runtime.ClassDecl, (Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], @Foundation.NSRange, (@Foundation.NSArray?, @Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NFCISO15693Tag::on_extended_get_multiple_block_security_status_with_request_flag(@Objc2Runtime.ClassDecl, (Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], @Foundation.NSRange, (@Foundation.NSArray?, @Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NFCISO15693Tag::on_extended_lock_block_with_request_flags(@Objc2Runtime.ClassDecl, (Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], Int64, (@Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NFCISO15693Tag::on_extended_read_multiple_blocks_with_request_flags(@Objc2Runtime.ClassDecl, (Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], @Foundation.NSRange, (@Foundation.NSArray?, @Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NFCISO15693Tag::on_extended_read_single_block_with_request_flags(@Objc2Runtime.ClassDecl, (Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], Int64, (@Foundation.NSData?, @Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NFCISO15693Tag::on_extended_write_multiple_blocks_with_request_flags(@Objc2Runtime.ClassDecl, (Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], @Foundation.NSRange, @Foundation.NSArray, (@Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NFCISO15693Tag::on_extended_write_single_block_with_request_flags(@Objc2Runtime.ClassDecl, (Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], Int64, @Foundation.NSData, (@Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NFCISO15693Tag::on_fast_read_multiple_blocks_with_request_flag(@Objc2Runtime.ClassDecl, (Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], @Foundation.NSRange, (@Foundation.NSArray?, @Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NFCISO15693Tag::on_get_multiple_block_security_status_with_request_flag(@Objc2Runtime.ClassDecl, (Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], @Foundation.NSRange, (@Foundation.NSArray?, @Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NFCISO15693Tag::on_get_system_info_and_uid_with_request_flag(@Objc2Runtime.ClassDecl, (Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], @Objc2Runtime.Block) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NFCISO15693Tag::on_get_system_info_with_request_flag(@Objc2Runtime.ClassDecl, (Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], @Objc2Runtime.Block) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NFCISO15693Tag::on_ic_manufacturer_code(@Objc2Runtime.ClassDecl, (Self) -> UInt64) -> @Objc2Runtime.ClassDecl
+pub fn NFCISO15693Tag::on_ic_serial_number(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSData?) -> @Objc2Runtime.ClassDecl
+pub fn NFCISO15693Tag::on_identifier(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSData?) -> @Objc2Runtime.ClassDecl
+pub fn NFCISO15693Tag::on_key_update_with_request_flags(@Objc2Runtime.ClassDecl, (Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], Int64, @Foundation.NSData, @Objc2Runtime.Block) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NFCISO15693Tag::on_lock_afi_with_request_flag(@Objc2Runtime.ClassDecl, (Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], (@Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NFCISO15693Tag::on_lock_block_with_request_flags(@Objc2Runtime.ClassDecl, (Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], Int32, (@Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NFCISO15693Tag::on_lock_dfsid_with_request_flag(@Objc2Runtime.ClassDecl, (Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], (@Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NFCISO15693Tag::on_lock_dsfid_with_request_flag(@Objc2Runtime.ClassDecl, (Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], (@Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NFCISO15693Tag::on_read_buffer_with_request_flags(@Objc2Runtime.ClassDecl, (Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], @Objc2Runtime.Block) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NFCISO15693Tag::on_read_multiple_blocks_with_configuration(@Objc2Runtime.ClassDecl, (Self, NFCISO15693ReadMultipleBlocksConfiguration, (@Foundation.NSData?, @Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NFCISO15693Tag::on_read_multiple_blocks_with_request_flags(@Objc2Runtime.ClassDecl, (Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], @Foundation.NSRange, (@Foundation.NSArray?, @Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NFCISO15693Tag::on_read_single_block_with_request_flags(@Objc2Runtime.ClassDecl, (Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], Int32, (@Foundation.NSData?, @Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NFCISO15693Tag::on_reset_to_ready_with_request_flags(@Objc2Runtime.ClassDecl, (Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], (@Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NFCISO15693Tag::on_select_with_request_flags(@Objc2Runtime.ClassDecl, (Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], (@Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NFCISO15693Tag::on_send_custom_command_with_configuration(@Objc2Runtime.ClassDecl, (Self, NFCISO15693CustomCommandConfiguration, (@Foundation.NSData?, @Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NFCISO15693Tag::on_send_request_with_flag(@Objc2Runtime.ClassDecl, (Self, Int64, Int64, @Foundation.NSData?, @Objc2Runtime.Block) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NFCISO15693Tag::on_stay_quiet_with(@Objc2Runtime.ClassDecl, (Self, (@Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NFCISO15693Tag::on_write_afi_with_request_flag(@Objc2Runtime.ClassDecl, (Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], Int32, (@Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NFCISO15693Tag::on_write_dsfid_with_request_flag(@Objc2Runtime.ClassDecl, (Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], Int32, (@Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NFCISO15693Tag::on_write_multiple_blocks_with_request_flags(@Objc2Runtime.ClassDecl, (Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], @Foundation.NSRange, @Foundation.NSArray, (@Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NFCISO15693Tag::on_write_single_block_with_request_flags(@Objc2Runtime.ClassDecl, (Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], Int32, @Foundation.NSData, (@Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NFCISO15693Tag::output(Self, &Logger) -> Unit
+pub fn NFCISO15693Tag::read_buffer_with_request_flags(Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], (Byte, @Foundation.NSData, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub fn NFCISO15693Tag::read_buffer_with_request_flags_raw(Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], @Objc2Runtime.Block) -> Unit
+pub fn NFCISO15693Tag::read_multiple_blocks_with_configuration(Self, NFCISO15693ReadMultipleBlocksConfiguration, (@Foundation.NSData, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn NFCISO15693Tag::read_multiple_blocks_with_configuration_async(Self, NFCISO15693ReadMultipleBlocksConfiguration) -> @Foundation.NSData? raise @Objc2Runtime.CocoaError
+pub fn NFCISO15693Tag::read_multiple_blocks_with_configuration_raw(Self, NFCISO15693ReadMultipleBlocksConfiguration, @Objc2Runtime.Block) -> Unit
+pub fn NFCISO15693Tag::read_multiple_blocks_with_request_flags(Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], block_range~ : @Foundation.NSRange, completion_handler~ : (@Foundation.NSArray, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn NFCISO15693Tag::read_multiple_blocks_with_request_flags_async(Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], block_range~ : @Foundation.NSRange) -> @Foundation.NSArray? raise @Objc2Runtime.CocoaError
+pub fn NFCISO15693Tag::read_multiple_blocks_with_request_flags_raw(Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], block_range~ : @Foundation.NSRange, completion_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn NFCISO15693Tag::read_single_block_with_request_flags(Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], block_number~ : Int32, completion_handler~ : (@Foundation.NSData, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn NFCISO15693Tag::read_single_block_with_request_flags_async(Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], block_number~ : Int32) -> @Foundation.NSData? raise @Objc2Runtime.CocoaError
+pub fn NFCISO15693Tag::read_single_block_with_request_flags_raw(Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], block_number~ : Int32, completion_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn NFCISO15693Tag::reset_to_ready_with_request_flags(Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn NFCISO15693Tag::reset_to_ready_with_request_flags_async(Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag]) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NFCISO15693Tag::reset_to_ready_with_request_flags_raw(Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], @Objc2Runtime.Block) -> Unit
+pub fn NFCISO15693Tag::select_with_request_flags(Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn NFCISO15693Tag::select_with_request_flags_async(Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag]) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NFCISO15693Tag::select_with_request_flags_raw(Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], @Objc2Runtime.Block) -> Unit
+pub fn NFCISO15693Tag::send_custom_command_with_configuration(Self, NFCISO15693CustomCommandConfiguration, (@Foundation.NSData, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn NFCISO15693Tag::send_custom_command_with_configuration_async(Self, NFCISO15693CustomCommandConfiguration) -> @Foundation.NSData? raise @Objc2Runtime.CocoaError
+pub fn NFCISO15693Tag::send_custom_command_with_configuration_raw(Self, NFCISO15693CustomCommandConfiguration, @Objc2Runtime.Block) -> Unit
+pub fn NFCISO15693Tag::send_request_with_flag(Self, Int64, command_code~ : Int64, data~ : @Foundation.NSData?, completion_handler~ : (Byte, @Foundation.NSData?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub fn NFCISO15693Tag::send_request_with_flag_raw(Self, Int64, command_code~ : Int64, data~ : @Foundation.NSData?, completion_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn NFCISO15693Tag::static_class() -> @Objc2Runtime.Class?
+pub fn NFCISO15693Tag::stay_quiet(Self, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn NFCISO15693Tag::stay_quiet_async(Self) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NFCISO15693Tag::stay_quiet_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn NFCISO15693Tag::supports_secure_coding() -> Bool
+pub fn NFCISO15693Tag::tap(Self, (Self) -> Unit) -> Self
+pub fn NFCISO15693Tag::to_string(Self) -> String
+pub fn NFCISO15693Tag::write_afi_with_request_flag(Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], afi~ : Int32, completion_handler~ : (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn NFCISO15693Tag::write_afi_with_request_flag_async(Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], afi~ : Int32) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NFCISO15693Tag::write_afi_with_request_flag_raw(Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], afi~ : Int32, completion_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn NFCISO15693Tag::write_dsfid_with_request_flag(Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], dsfid~ : Int32, completion_handler~ : (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn NFCISO15693Tag::write_dsfid_with_request_flag_async(Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], dsfid~ : Int32) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NFCISO15693Tag::write_dsfid_with_request_flag_raw(Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], dsfid~ : Int32, completion_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn NFCISO15693Tag::write_multiple_blocks_with_request_flags(Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], block_range~ : @Foundation.NSRange, data_blocks~ : @Foundation.NSArrayOf[@Foundation.NSData], completion_handler~ : (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn NFCISO15693Tag::write_multiple_blocks_with_request_flags_async(Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], block_range~ : @Foundation.NSRange, data_blocks~ : @Foundation.NSArrayOf[@Foundation.NSData]) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NFCISO15693Tag::write_multiple_blocks_with_request_flags_raw(Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], block_range~ : @Foundation.NSRange, data_blocks~ : @Foundation.NSArrayOf[@Foundation.NSData], completion_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn NFCISO15693Tag::write_single_block_with_request_flags(Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], block_number~ : Int32, data_block~ : @Foundation.NSData, completion_handler~ : (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn NFCISO15693Tag::write_single_block_with_request_flags_async(Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], block_number~ : Int32, data_block~ : @Foundation.NSData) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NFCISO15693Tag::write_single_block_with_request_flags_raw(Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], block_number~ : Int32, data_block~ : @Foundation.NSData, completion_handler~ : @Objc2Runtime.Block) -> Unit
+pub impl Eq for NFCISO15693Tag
+pub impl Hash for NFCISO15693Tag
+pub impl Show for NFCISO15693Tag
+pub impl IsNFCISO15693Tag for NFCISO15693Tag
+pub impl @Objc2Runtime.ObjCObject for NFCISO15693Tag
+
+pub struct NFCISO7816APDU(@Objc2Runtime.Object)
+pub fn NFCISO7816APDU::access_instance_variables_directly() -> Bool
+pub fn NFCISO7816APDU::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NFCISO7816APDU::alloc() -> Self
+pub fn NFCISO7816APDU::as_nfciso7816apdu(Self) -> Self
+pub fn NFCISO7816APDU::as_nsobject(Self) -> @Foundation.NSObject
+pub fn NFCISO7816APDU::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] NFCISO7816APDU::automatically_notifies_observers_for_key(S) -> Bool
+pub fn NFCISO7816APDU::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn NFCISO7816APDU::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] NFCISO7816APDU::cast(S) -> Self?
+pub fn NFCISO7816APDU::class() -> @Objc2Runtime.Class
+pub fn NFCISO7816APDU::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn NFCISO7816APDU::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn NFCISO7816APDU::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn NFCISO7816APDU::data(Self) -> @Foundation.NSData?
+pub fn NFCISO7816APDU::debug_description() -> String?
+pub fn NFCISO7816APDU::description() -> String?
+pub fn NFCISO7816APDU::equal(Self, Self) -> Bool
+pub fn NFCISO7816APDU::expected_response_length(Self) -> Int64
+pub fn NFCISO7816APDU::from_object(@Objc2Runtime.Object) -> Self
+pub fn NFCISO7816APDU::hash() -> UInt64
+pub fn NFCISO7816APDU::hash_combine(Self, Hasher) -> Unit
+pub fn NFCISO7816APDU::init_with_data(Self, @Foundation.NSData) -> Self?
+pub fn NFCISO7816APDU::init_with_instruction_class(Self, Int32, instruction_code~ : Int32, p1_parameter~ : Int32, p2_parameter~ : Int32, data~ : @Foundation.NSData, expected_response_length~ : Int64) -> Self
+pub fn NFCISO7816APDU::initialize() -> Unit
+pub fn NFCISO7816APDU::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn NFCISO7816APDU::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn NFCISO7816APDU::instruction_class(Self) -> Int32
+pub fn NFCISO7816APDU::instruction_code(Self) -> Int32
+pub fn NFCISO7816APDU::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] NFCISO7816APDU::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn NFCISO7816APDU::load() -> Unit
+pub fn NFCISO7816APDU::new() -> Self
+pub fn NFCISO7816APDU::new_with_data(@Foundation.NSData) -> Self?
+pub fn NFCISO7816APDU::new_with_instruction_class(Int32, instruction_code~ : Int32, p1_parameter~ : Int32, p2_parameter~ : Int32, data~ : @Foundation.NSData, expected_response_length~ : Int64) -> Self
+pub fn NFCISO7816APDU::not_equal(Self, Self) -> Bool
+pub fn NFCISO7816APDU::output(Self, &Logger) -> Unit
+pub fn NFCISO7816APDU::p1_parameter(Self) -> Int32
+pub fn NFCISO7816APDU::p2_parameter(Self) -> Int32
+pub fn NFCISO7816APDU::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn NFCISO7816APDU::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn NFCISO7816APDU::set_version(Int64) -> Unit
+pub fn NFCISO7816APDU::static_class() -> @Objc2Runtime.Class?
+pub fn NFCISO7816APDU::superclass() -> @Objc2Runtime.Class
+pub fn NFCISO7816APDU::tap(Self, (Self) -> Unit) -> Self
+pub fn NFCISO7816APDU::to_string(Self) -> String
+pub fn NFCISO7816APDU::use_stored_accessor() -> Bool
+pub fn NFCISO7816APDU::version() -> Int64
+pub impl Eq for NFCISO7816APDU
+pub impl Hash for NFCISO7816APDU
+pub impl Show for NFCISO7816APDU
+pub impl IsNFCISO7816APDU for NFCISO7816APDU
+pub impl @Foundation.IsNSObject for NFCISO7816APDU
+pub impl @Objc2Runtime.ObjCObject for NFCISO7816APDU
+
+pub struct NFCISO7816Tag(@Objc2Runtime.Object)
+pub fn NFCISO7816Tag::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NFCISO7816Tag::application_data(Self) -> @Foundation.NSData?
+pub fn NFCISO7816Tag::as_nfciso7816tag(Self) -> Self
+pub fn NFCISO7816Tag::as_nfcndeftag(Self) -> NFCNDEFTag
+pub fn NFCISO7816Tag::as_nfctag(Self) -> NFCTag
+pub fn NFCISO7816Tag::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] NFCISO7816Tag::cast(S) -> Self?
+pub fn NFCISO7816Tag::equal(Self, Self) -> Bool
+pub fn NFCISO7816Tag::from_object(@Objc2Runtime.Object) -> Self
+pub fn NFCISO7816Tag::hash(Self) -> Int32
+pub fn NFCISO7816Tag::hash_combine(Self, Hasher) -> Unit
+pub fn NFCISO7816Tag::historical_bytes(Self) -> @Foundation.NSData?
+pub fn NFCISO7816Tag::identifier(Self) -> @Foundation.NSData
+pub fn NFCISO7816Tag::initial_selected_aid(Self) -> String
+pub fn NFCISO7816Tag::not_equal(Self, Self) -> Bool
+pub fn NFCISO7816Tag::on_application_data(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSData?) -> @Objc2Runtime.ClassDecl
+pub fn NFCISO7816Tag::on_historical_bytes(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSData?) -> @Objc2Runtime.ClassDecl
+pub fn NFCISO7816Tag::on_identifier(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSData?) -> @Objc2Runtime.ClassDecl
+pub fn NFCISO7816Tag::on_initial_selected_aid(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSString?) -> @Objc2Runtime.ClassDecl
+pub fn NFCISO7816Tag::on_proprietary_application_data_coding(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn NFCISO7816Tag::on_send_command_apdu(@Objc2Runtime.ClassDecl, (Self, NFCISO7816APDU, @Objc2Runtime.Block) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NFCISO7816Tag::on_supports_pace(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn NFCISO7816Tag::output(Self, &Logger) -> Unit
+pub fn NFCISO7816Tag::proprietary_application_data_coding(Self) -> Bool
+pub fn NFCISO7816Tag::send_command_apdu(Self, NFCISO7816APDU, (@Foundation.NSData, Byte, Byte, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub fn NFCISO7816Tag::send_command_apdu_raw(Self, NFCISO7816APDU, @Objc2Runtime.Block) -> Unit
+pub fn NFCISO7816Tag::static_class() -> @Objc2Runtime.Class?
+pub fn NFCISO7816Tag::supports_pace(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn NFCISO7816Tag::supports_pace_available() -> Bool
+pub fn NFCISO7816Tag::supports_secure_coding() -> Bool
+pub fn NFCISO7816Tag::tap(Self, (Self) -> Unit) -> Self
+pub fn NFCISO7816Tag::to_string(Self) -> String
+pub impl Eq for NFCISO7816Tag
+pub impl Hash for NFCISO7816Tag
+pub impl Show for NFCISO7816Tag
+pub impl IsNFCISO7816Tag for NFCISO7816Tag
+pub impl @Objc2Runtime.ObjCObject for NFCISO7816Tag
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct NFCMiFareFamily(UInt64)
+pub fn NFCMiFareFamily::compare(Self, Self) -> Int32
+pub fn NFCMiFareFamily::des_fire() -> Self
+pub fn NFCMiFareFamily::equal(Self, Self) -> Bool
+pub fn NFCMiFareFamily::from_raw(Int64) -> Self
+pub fn NFCMiFareFamily::hash(Self) -> Int32
+pub fn NFCMiFareFamily::hash_combine(Self, Hasher) -> Unit
+pub fn NFCMiFareFamily::not_equal(Self, Self) -> Bool
+pub fn NFCMiFareFamily::op_ge(Self, Self) -> Bool
+pub fn NFCMiFareFamily::op_gt(Self, Self) -> Bool
+pub fn NFCMiFareFamily::op_le(Self, Self) -> Bool
+pub fn NFCMiFareFamily::op_lt(Self, Self) -> Bool
+pub fn NFCMiFareFamily::output(Self, &Logger) -> Unit
+pub fn NFCMiFareFamily::plus() -> Self
+pub fn NFCMiFareFamily::to_raw(Self) -> Int64
+pub fn NFCMiFareFamily::to_repr(Self) -> @debug.Repr
+pub fn NFCMiFareFamily::to_string(Self) -> String
+pub fn NFCMiFareFamily::ultralight() -> Self
+pub fn NFCMiFareFamily::unknown() -> Self
+pub impl Show for NFCMiFareFamily
+pub impl @Objc2Runtime.CEnum for NFCMiFareFamily
+
+pub struct NFCMiFareTag(@Objc2Runtime.Object)
+pub fn NFCMiFareTag::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NFCMiFareTag::as_nfcmifaretag(Self) -> Self
+pub fn NFCMiFareTag::as_nfcndeftag(Self) -> NFCNDEFTag
+pub fn NFCMiFareTag::as_nfctag(Self) -> NFCTag
+pub fn NFCMiFareTag::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] NFCMiFareTag::cast(S) -> Self?
+pub fn NFCMiFareTag::equal(Self, Self) -> Bool
+pub fn NFCMiFareTag::from_object(@Objc2Runtime.Object) -> Self
+pub fn NFCMiFareTag::hash(Self) -> Int32
+pub fn NFCMiFareTag::hash_combine(Self, Hasher) -> Unit
+pub fn NFCMiFareTag::historical_bytes(Self) -> @Foundation.NSData?
+pub fn NFCMiFareTag::identifier(Self) -> @Foundation.NSData
+pub fn NFCMiFareTag::mifare_family(Self) -> NFCMiFareFamily
+pub fn NFCMiFareTag::not_equal(Self, Self) -> Bool
+pub fn NFCMiFareTag::on_historical_bytes(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSData?) -> @Objc2Runtime.ClassDecl
+pub fn NFCMiFareTag::on_identifier(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSData?) -> @Objc2Runtime.ClassDecl
+pub fn NFCMiFareTag::on_mifare_family(@Objc2Runtime.ClassDecl, (Self) -> NFCMiFareFamily) -> @Objc2Runtime.ClassDecl
+pub fn NFCMiFareTag::on_send_mi_fare_command(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSData, (@Foundation.NSData?, @Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NFCMiFareTag::on_send_mi_fare_iso7816_command(@Objc2Runtime.ClassDecl, (Self, NFCISO7816APDU, @Objc2Runtime.Block) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NFCMiFareTag::output(Self, &Logger) -> Unit
+pub fn NFCMiFareTag::send_mi_fare_command(Self, @Foundation.NSData, (@Foundation.NSData, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn NFCMiFareTag::send_mi_fare_command_async(Self, @Foundation.NSData) -> @Foundation.NSData? raise @Objc2Runtime.CocoaError
+pub fn NFCMiFareTag::send_mi_fare_command_raw(Self, @Foundation.NSData, @Objc2Runtime.Block) -> Unit
+pub fn NFCMiFareTag::send_mi_fare_iso7816_command(Self, NFCISO7816APDU, (@Foundation.NSData, Byte, Byte, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub fn NFCMiFareTag::send_mi_fare_iso7816_command_raw(Self, NFCISO7816APDU, @Objc2Runtime.Block) -> Unit
+pub fn NFCMiFareTag::static_class() -> @Objc2Runtime.Class?
+pub fn NFCMiFareTag::supports_secure_coding() -> Bool
+pub fn NFCMiFareTag::tap(Self, (Self) -> Unit) -> Self
+pub fn NFCMiFareTag::to_string(Self) -> String
+pub impl Eq for NFCMiFareTag
+pub impl Hash for NFCMiFareTag
+pub impl Show for NFCMiFareTag
+pub impl IsNFCMiFareTag for NFCMiFareTag
+pub impl @Objc2Runtime.ObjCObject for NFCMiFareTag
+
+pub struct NFCNDEFMessage(@Objc2Runtime.Object)
+pub fn NFCNDEFMessage::access_instance_variables_directly() -> Bool
+pub fn NFCNDEFMessage::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NFCNDEFMessage::alloc() -> Self
+pub fn NFCNDEFMessage::as_nfcndefmessage(Self) -> Self
+pub fn NFCNDEFMessage::as_nsobject(Self) -> @Foundation.NSObject
+pub fn NFCNDEFMessage::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn NFCNDEFMessage::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] NFCNDEFMessage::automatically_notifies_observers_for_key(S) -> Bool
+pub fn NFCNDEFMessage::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn NFCNDEFMessage::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] NFCNDEFMessage::cast(S) -> Self?
+pub fn NFCNDEFMessage::class() -> @Objc2Runtime.Class
+pub fn NFCNDEFMessage::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn NFCNDEFMessage::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn NFCNDEFMessage::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn NFCNDEFMessage::debug_description() -> String?
+pub fn NFCNDEFMessage::description() -> String?
+pub fn NFCNDEFMessage::equal(Self, Self) -> Bool
+pub fn NFCNDEFMessage::from_object(@Objc2Runtime.Object) -> Self
+pub fn NFCNDEFMessage::hash() -> UInt64
+pub fn NFCNDEFMessage::hash_combine(Self, Hasher) -> Unit
+pub fn NFCNDEFMessage::init_with_ndef_records(Self, @Foundation.NSArrayOf[NFCNDEFPayload]) -> Self
+pub fn NFCNDEFMessage::initialize() -> Unit
+pub fn NFCNDEFMessage::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn NFCNDEFMessage::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn NFCNDEFMessage::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] NFCNDEFMessage::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn NFCNDEFMessage::length(Self) -> UInt64
+pub fn NFCNDEFMessage::load() -> Unit
+pub fn NFCNDEFMessage::ndef_message_with_data(@Foundation.NSData) -> Self?
+pub fn NFCNDEFMessage::new() -> Self
+pub fn NFCNDEFMessage::new_with_ndef_records(@Foundation.NSArrayOf[NFCNDEFPayload]) -> Self
+pub fn NFCNDEFMessage::not_equal(Self, Self) -> Bool
+pub fn NFCNDEFMessage::output(Self, &Logger) -> Unit
+pub fn NFCNDEFMessage::records(Self) -> @Foundation.NSArrayOf[NFCNDEFPayload]
+pub fn NFCNDEFMessage::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn NFCNDEFMessage::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn NFCNDEFMessage::set_records(Self, @Foundation.NSArrayOf[NFCNDEFPayload]) -> Unit
+pub fn NFCNDEFMessage::set_version(Int64) -> Unit
+pub fn NFCNDEFMessage::static_class() -> @Objc2Runtime.Class?
+pub fn NFCNDEFMessage::superclass() -> @Objc2Runtime.Class
+pub fn NFCNDEFMessage::supports_secure_coding() -> Bool
+pub fn NFCNDEFMessage::tap(Self, (Self) -> Unit) -> Self
+pub fn NFCNDEFMessage::to_string(Self) -> String
+pub fn NFCNDEFMessage::use_stored_accessor() -> Bool
+pub fn NFCNDEFMessage::version() -> Int64
+pub impl Eq for NFCNDEFMessage
+pub impl Hash for NFCNDEFMessage
+pub impl Show for NFCNDEFMessage
+pub impl IsNFCNDEFMessage for NFCNDEFMessage
+pub impl @Foundation.IsNSObject for NFCNDEFMessage
+pub impl @Objc2Runtime.ObjCObject for NFCNDEFMessage
+
+pub struct NFCNDEFPayload(@Objc2Runtime.Object)
+pub fn NFCNDEFPayload::access_instance_variables_directly() -> Bool
+pub fn NFCNDEFPayload::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NFCNDEFPayload::alloc() -> Self
+pub fn NFCNDEFPayload::as_nfcndefpayload(Self) -> Self
+pub fn NFCNDEFPayload::as_nsobject(Self) -> @Foundation.NSObject
+pub fn NFCNDEFPayload::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn NFCNDEFPayload::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] NFCNDEFPayload::automatically_notifies_observers_for_key(S) -> Bool
+pub fn NFCNDEFPayload::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn NFCNDEFPayload::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] NFCNDEFPayload::cast(S) -> Self?
+pub fn NFCNDEFPayload::class() -> @Objc2Runtime.Class
+pub fn NFCNDEFPayload::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn NFCNDEFPayload::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn NFCNDEFPayload::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn NFCNDEFPayload::debug_description() -> String?
+pub fn NFCNDEFPayload::description() -> String?
+pub fn NFCNDEFPayload::equal(Self, Self) -> Bool
+pub fn NFCNDEFPayload::from_object(@Objc2Runtime.Object) -> Self
+pub fn NFCNDEFPayload::hash() -> UInt64
+pub fn NFCNDEFPayload::hash_combine(Self, Hasher) -> Unit
+pub fn NFCNDEFPayload::identifier(Self) -> @Foundation.NSData
+pub fn NFCNDEFPayload::init_with_format(Self, Int32, type_~ : @Foundation.NSData, identifier~ : @Foundation.NSData, payload~ : @Foundation.NSData) -> Self
+pub fn NFCNDEFPayload::init_with_format_type_(Self, Int32, @Foundation.NSData, identifier~ : @Foundation.NSData, payload~ : @Foundation.NSData, chunk_size~ : UInt64) -> Self
+pub fn NFCNDEFPayload::initialize() -> Unit
+pub fn NFCNDEFPayload::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn NFCNDEFPayload::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn NFCNDEFPayload::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] NFCNDEFPayload::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn NFCNDEFPayload::load() -> Unit
+pub fn NFCNDEFPayload::new() -> Self
+pub fn NFCNDEFPayload::new_with_format(Int32, type_~ : @Foundation.NSData, identifier~ : @Foundation.NSData, payload~ : @Foundation.NSData) -> Self
+pub fn NFCNDEFPayload::new_with_format_type_(Int32, @Foundation.NSData, identifier~ : @Foundation.NSData, payload~ : @Foundation.NSData, chunk_size~ : UInt64) -> Self
+pub fn NFCNDEFPayload::not_equal(Self, Self) -> Bool
+pub fn NFCNDEFPayload::output(Self, &Logger) -> Unit
+pub fn NFCNDEFPayload::payload(Self) -> @Foundation.NSData
+pub fn NFCNDEFPayload::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn NFCNDEFPayload::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn NFCNDEFPayload::set_identifier(Self, @Foundation.NSData) -> Unit
+pub fn NFCNDEFPayload::set_payload(Self, @Foundation.NSData) -> Unit
+pub fn NFCNDEFPayload::set_type(Self, @Foundation.NSData) -> Unit
+pub fn NFCNDEFPayload::set_type_name_format(Self, Int32) -> Unit
+pub fn NFCNDEFPayload::set_version(Int64) -> Unit
+pub fn NFCNDEFPayload::static_class() -> @Objc2Runtime.Class?
+pub fn NFCNDEFPayload::superclass() -> @Objc2Runtime.Class
+pub fn NFCNDEFPayload::supports_secure_coding() -> Bool
+pub fn NFCNDEFPayload::tap(Self, (Self) -> Unit) -> Self
+pub fn NFCNDEFPayload::to_string(Self) -> String
+pub fn NFCNDEFPayload::type_(Self) -> @Foundation.NSData
+pub fn NFCNDEFPayload::type_name_format(Self) -> Int32
+pub fn NFCNDEFPayload::use_stored_accessor() -> Bool
+pub fn NFCNDEFPayload::version() -> Int64
+pub fn[S : @Foundation.ToNSString] NFCNDEFPayload::well_know_type_text_payload_with_string(S, locale~ : @Foundation.NSLocale) -> Self?
+pub fn NFCNDEFPayload::well_known_type_text_payload_with_locale(Self, @Objc2Runtime.Out[@Foundation.NSLocale]) -> String?
+pub fn[S : @Foundation.ToNSString] NFCNDEFPayload::well_known_type_text_payload_with_string(S, locale~ : @Foundation.NSLocale) -> Self?
+pub fn NFCNDEFPayload::well_known_type_uri_payload(Self) -> @Foundation.NSURL?
+pub fn[S : @Foundation.ToNSString] NFCNDEFPayload::well_known_type_uri_payload_with_string(S) -> Self?
+pub fn NFCNDEFPayload::well_known_type_uri_payload_with_url(@Foundation.NSURL) -> Self?
+pub impl Eq for NFCNDEFPayload
+pub impl Hash for NFCNDEFPayload
+pub impl Show for NFCNDEFPayload
+pub impl IsNFCNDEFPayload for NFCNDEFPayload
+pub impl @Foundation.IsNSObject for NFCNDEFPayload
+pub impl @Objc2Runtime.ObjCObject for NFCNDEFPayload
+
+pub struct NFCNDEFReaderSession(@Objc2Runtime.Object)
+pub fn NFCNDEFReaderSession::access_instance_variables_directly() -> Bool
+pub fn NFCNDEFReaderSession::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NFCNDEFReaderSession::alloc() -> Self
+pub fn NFCNDEFReaderSession::as_nfcndefreadersession(Self) -> Self
+pub fn NFCNDEFReaderSession::as_nfcreadersession(Self) -> NFCReaderSession
+pub fn NFCNDEFReaderSession::as_nsobject(Self) -> @Foundation.NSObject
+pub fn NFCNDEFReaderSession::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] NFCNDEFReaderSession::automatically_notifies_observers_for_key(S) -> Bool
+pub fn NFCNDEFReaderSession::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn NFCNDEFReaderSession::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] NFCNDEFReaderSession::cast(S) -> Self?
+pub fn NFCNDEFReaderSession::class() -> @Objc2Runtime.Class
+pub fn NFCNDEFReaderSession::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn NFCNDEFReaderSession::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn NFCNDEFReaderSession::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn NFCNDEFReaderSession::connect_to_tag(Self, NFCNDEFTag, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn NFCNDEFReaderSession::connect_to_tag_async(Self, NFCNDEFTag) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NFCNDEFReaderSession::connect_to_tag_raw(Self, NFCNDEFTag, @Objc2Runtime.Block) -> Unit
+pub fn NFCNDEFReaderSession::debug_description() -> String?
+pub fn NFCNDEFReaderSession::description() -> String?
+pub fn NFCNDEFReaderSession::equal(Self, Self) -> Bool
+pub fn NFCNDEFReaderSession::from_object(@Objc2Runtime.Object) -> Self
+pub fn NFCNDEFReaderSession::hash() -> UInt64
+pub fn NFCNDEFReaderSession::hash_combine(Self, Hasher) -> Unit
+pub fn NFCNDEFReaderSession::init_with_delegate(Self, NFCNDEFReaderSessionDelegate, queue~ : @Dispatch.DispatchQueue?, invalidate_after_first_read~ : Bool) -> Self
+pub fn NFCNDEFReaderSession::initialize() -> Unit
+pub fn NFCNDEFReaderSession::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn NFCNDEFReaderSession::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn NFCNDEFReaderSession::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] NFCNDEFReaderSession::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn NFCNDEFReaderSession::load() -> Unit
+pub fn NFCNDEFReaderSession::new() -> Self
+pub fn NFCNDEFReaderSession::new_with_delegate(NFCNDEFReaderSessionDelegate, queue~ : @Dispatch.DispatchQueue?, invalidate_after_first_read~ : Bool) -> Self
+pub fn NFCNDEFReaderSession::not_equal(Self, Self) -> Bool
+pub fn NFCNDEFReaderSession::output(Self, &Logger) -> Unit
+pub fn NFCNDEFReaderSession::reading_available() -> Bool
+pub fn NFCNDEFReaderSession::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn NFCNDEFReaderSession::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn NFCNDEFReaderSession::restart_polling(Self) -> Unit
+pub fn NFCNDEFReaderSession::set_version(Int64) -> Unit
+pub fn NFCNDEFReaderSession::static_class() -> @Objc2Runtime.Class?
+pub fn NFCNDEFReaderSession::superclass() -> @Objc2Runtime.Class
+pub fn NFCNDEFReaderSession::tap(Self, (Self) -> Unit) -> Self
+pub fn NFCNDEFReaderSession::to_string(Self) -> String
+pub fn NFCNDEFReaderSession::use_stored_accessor() -> Bool
+pub fn NFCNDEFReaderSession::version() -> Int64
+pub impl Eq for NFCNDEFReaderSession
+pub impl Hash for NFCNDEFReaderSession
+pub impl Show for NFCNDEFReaderSession
+pub impl IsNFCNDEFReaderSession for NFCNDEFReaderSession
+pub impl IsNFCReaderSession for NFCNDEFReaderSession
+pub impl @Foundation.IsNSObject for NFCNDEFReaderSession
+pub impl @Objc2Runtime.ObjCObject for NFCNDEFReaderSession
+
+pub struct NFCNDEFReaderSessionDelegate(@Objc2Runtime.Object)
+pub fn NFCNDEFReaderSessionDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NFCNDEFReaderSessionDelegate::as_nfcndefreadersessiondelegate(Self) -> Self
+pub fn NFCNDEFReaderSessionDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] NFCNDEFReaderSessionDelegate::cast(S) -> Self?
+pub fn NFCNDEFReaderSessionDelegate::equal(Self, Self) -> Bool
+pub fn NFCNDEFReaderSessionDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn NFCNDEFReaderSessionDelegate::hash(Self) -> Int32
+pub fn NFCNDEFReaderSessionDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn NFCNDEFReaderSessionDelegate::not_equal(Self, Self) -> Bool
+pub fn NFCNDEFReaderSessionDelegate::on_did_detect_ndefs(@Objc2Runtime.ClassDecl, (Self, NFCNDEFReaderSession, @Foundation.NSArray) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NFCNDEFReaderSessionDelegate::on_did_detect_tags(@Objc2Runtime.ClassDecl, (Self, NFCNDEFReaderSession, @Foundation.NSArray) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NFCNDEFReaderSessionDelegate::on_did_invalidate_with_error(@Objc2Runtime.ClassDecl, (Self, NFCNDEFReaderSession, @Foundation.NSError) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NFCNDEFReaderSessionDelegate::on_reader_session_did_become_active(@Objc2Runtime.ClassDecl, (Self, NFCNDEFReaderSession) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NFCNDEFReaderSessionDelegate::output(Self, &Logger) -> Unit
+pub fn NFCNDEFReaderSessionDelegate::reader_session_did_become_active(Self, NFCNDEFReaderSession) -> Unit
+pub fn NFCNDEFReaderSessionDelegate::reader_session_did_detect_ndefs(Self, NFCNDEFReaderSession, @Foundation.NSArrayOf[NFCNDEFMessage]) -> Unit
+pub fn NFCNDEFReaderSessionDelegate::reader_session_did_detect_tags(Self, NFCNDEFReaderSession, @Foundation.NSArrayOf[NFCNDEFTag]) -> Unit
+pub fn NFCNDEFReaderSessionDelegate::reader_session_did_invalidate_with_error(Self, NFCNDEFReaderSession, @Foundation.NSError) -> Unit
+pub fn NFCNDEFReaderSessionDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn NFCNDEFReaderSessionDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn NFCNDEFReaderSessionDelegate::to_string(Self) -> String
+pub impl Eq for NFCNDEFReaderSessionDelegate
+pub impl Hash for NFCNDEFReaderSessionDelegate
+pub impl Show for NFCNDEFReaderSessionDelegate
+pub impl IsNFCNDEFReaderSessionDelegate for NFCNDEFReaderSessionDelegate
+pub impl @Objc2Runtime.ObjCObject for NFCNDEFReaderSessionDelegate
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct NFCNDEFStatus(UInt64)
+pub fn NFCNDEFStatus::compare(Self, Self) -> Int32
+pub fn NFCNDEFStatus::equal(Self, Self) -> Bool
+pub fn NFCNDEFStatus::from_raw(Int64) -> Self
+pub fn NFCNDEFStatus::hash(Self) -> Int32
+pub fn NFCNDEFStatus::hash_combine(Self, Hasher) -> Unit
+pub fn NFCNDEFStatus::not_equal(Self, Self) -> Bool
+pub fn NFCNDEFStatus::not_supported() -> Self
+pub fn NFCNDEFStatus::op_ge(Self, Self) -> Bool
+pub fn NFCNDEFStatus::op_gt(Self, Self) -> Bool
+pub fn NFCNDEFStatus::op_le(Self, Self) -> Bool
+pub fn NFCNDEFStatus::op_lt(Self, Self) -> Bool
+pub fn NFCNDEFStatus::output(Self, &Logger) -> Unit
+pub fn NFCNDEFStatus::read_only() -> Self
+pub fn NFCNDEFStatus::read_write() -> Self
+pub fn NFCNDEFStatus::to_raw(Self) -> Int64
+pub fn NFCNDEFStatus::to_repr(Self) -> @debug.Repr
+pub fn NFCNDEFStatus::to_string(Self) -> String
+pub impl Show for NFCNDEFStatus
+pub impl @Objc2Runtime.CEnum for NFCNDEFStatus
+
+pub struct NFCNDEFTag(@Objc2Runtime.Object)
+pub fn NFCNDEFTag::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NFCNDEFTag::as_nfcndeftag(Self) -> Self
+pub fn NFCNDEFTag::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn NFCNDEFTag::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] NFCNDEFTag::cast(S) -> Self?
+pub fn NFCNDEFTag::equal(Self, Self) -> Bool
+pub fn NFCNDEFTag::from_object(@Objc2Runtime.Object) -> Self
+pub fn NFCNDEFTag::hash(Self) -> Int32
+pub fn NFCNDEFTag::hash_combine(Self, Hasher) -> Unit
+pub fn NFCNDEFTag::is_available(Self) -> Bool
+pub fn NFCNDEFTag::not_equal(Self, Self) -> Bool
+pub fn NFCNDEFTag::on_is_available(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn NFCNDEFTag::on_query_ndef_status_with(@Objc2Runtime.ClassDecl, (Self, @Objc2Runtime.Block) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NFCNDEFTag::on_read_ndef_with(@Objc2Runtime.ClassDecl, (Self, (NFCNDEFMessage?, @Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NFCNDEFTag::on_write_lock_with(@Objc2Runtime.ClassDecl, (Self, (@Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NFCNDEFTag::on_write_ndef(@Objc2Runtime.ClassDecl, (Self, NFCNDEFMessage, (@Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NFCNDEFTag::output(Self, &Logger) -> Unit
+pub fn NFCNDEFTag::query_ndef_status(Self, (NFCNDEFStatus, UInt64, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub fn NFCNDEFTag::query_ndef_status_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn NFCNDEFTag::read_ndef(Self, (NFCNDEFMessage?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn NFCNDEFTag::read_ndef_async(Self) -> NFCNDEFMessage? raise @Objc2Runtime.CocoaError
+pub fn NFCNDEFTag::read_ndef_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn NFCNDEFTag::static_class() -> @Objc2Runtime.Class?
+pub fn NFCNDEFTag::supports_secure_coding() -> Bool
+pub fn NFCNDEFTag::tap(Self, (Self) -> Unit) -> Self
+pub fn NFCNDEFTag::to_string(Self) -> String
+pub fn NFCNDEFTag::write_lock(Self, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn NFCNDEFTag::write_lock_async(Self) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NFCNDEFTag::write_lock_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn NFCNDEFTag::write_ndef(Self, NFCNDEFMessage, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn NFCNDEFTag::write_ndef_async(Self, NFCNDEFMessage) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NFCNDEFTag::write_ndef_raw(Self, NFCNDEFMessage, @Objc2Runtime.Block) -> Unit
+pub impl Eq for NFCNDEFTag
+pub impl Hash for NFCNDEFTag
+pub impl Show for NFCNDEFTag
+pub impl IsNFCNDEFTag for NFCNDEFTag
+pub impl @Objc2Runtime.ObjCObject for NFCNDEFTag
+
+pub struct NFCPaymentTagReaderSession(@Objc2Runtime.Object)
+pub fn NFCPaymentTagReaderSession::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn NFCPaymentTagReaderSession::access_instance_variables_directly_available() -> Bool
+pub fn NFCPaymentTagReaderSession::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NFCPaymentTagReaderSession::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn NFCPaymentTagReaderSession::alloc_available() -> Bool
+pub fn NFCPaymentTagReaderSession::as_nfcpaymenttagreadersession(Self) -> Self
+pub fn NFCPaymentTagReaderSession::as_nfcreadersession(Self) -> NFCReaderSession
+pub fn NFCPaymentTagReaderSession::as_nfctagreadersession(Self) -> NFCTagReaderSession
+pub fn NFCPaymentTagReaderSession::as_nsobject(Self) -> @Foundation.NSObject
+pub fn NFCPaymentTagReaderSession::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] NFCPaymentTagReaderSession::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn NFCPaymentTagReaderSession::automatically_notifies_observers_for_key_available() -> Bool
+pub fn NFCPaymentTagReaderSession::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NFCPaymentTagReaderSession::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn NFCPaymentTagReaderSession::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NFCPaymentTagReaderSession::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] NFCPaymentTagReaderSession::cast(S) -> Self?
+pub fn NFCPaymentTagReaderSession::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn NFCPaymentTagReaderSession::class_available() -> Bool
+pub fn NFCPaymentTagReaderSession::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn NFCPaymentTagReaderSession::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn NFCPaymentTagReaderSession::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn NFCPaymentTagReaderSession::class_for_keyed_unarchiver_available() -> Bool
+pub fn NFCPaymentTagReaderSession::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn NFCPaymentTagReaderSession::conforms_to_protocol_available() -> Bool
+pub fn NFCPaymentTagReaderSession::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn NFCPaymentTagReaderSession::debug_description_available() -> Bool
+pub fn NFCPaymentTagReaderSession::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn NFCPaymentTagReaderSession::description_available() -> Bool
+pub fn NFCPaymentTagReaderSession::equal(Self, Self) -> Bool
+pub fn NFCPaymentTagReaderSession::from_object(@Objc2Runtime.Object) -> Self
+pub fn NFCPaymentTagReaderSession::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn NFCPaymentTagReaderSession::hash_available() -> Bool
+pub fn NFCPaymentTagReaderSession::hash_combine(Self, Hasher) -> Unit
+pub fn NFCPaymentTagReaderSession::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn NFCPaymentTagReaderSession::init_available() -> Bool
+pub fn NFCPaymentTagReaderSession::init_with_configuration(Self, NFCTagReaderSessionConfiguration, delegate~ : NFCTagReaderSessionDelegate, queue~ : @Dispatch.DispatchQueue) -> Self raise @Objc2Runtime.CocoaError
+pub fn NFCPaymentTagReaderSession::init_with_configuration_available() -> Bool
+pub fn NFCPaymentTagReaderSession::init_with_delegate(Self, NFCTagReaderSessionDelegate, queue? : @Dispatch.DispatchQueue) -> Self raise @Objc2Runtime.CocoaError
+pub fn NFCPaymentTagReaderSession::init_with_delegate_available() -> Bool
+pub fn NFCPaymentTagReaderSession::init_with_polling_option(Self, @Objc2Runtime.Bitflags[NFCPollingOption], delegate~ : NFCTagReaderSessionDelegate, queue? : @Dispatch.DispatchQueue) -> Self raise @Objc2Runtime.CocoaError
+pub fn NFCPaymentTagReaderSession::init_with_polling_option_available() -> Bool
+pub fn NFCPaymentTagReaderSession::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn NFCPaymentTagReaderSession::initialize_available() -> Bool
+pub fn NFCPaymentTagReaderSession::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn NFCPaymentTagReaderSession::instance_method_signature_for_selector_available() -> Bool
+pub fn NFCPaymentTagReaderSession::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn NFCPaymentTagReaderSession::instances_respond_to_selector_available() -> Bool
+pub fn NFCPaymentTagReaderSession::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn NFCPaymentTagReaderSession::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] NFCPaymentTagReaderSession::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn NFCPaymentTagReaderSession::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn NFCPaymentTagReaderSession::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn NFCPaymentTagReaderSession::load_available() -> Bool
+pub fn NFCPaymentTagReaderSession::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn NFCPaymentTagReaderSession::new_available() -> Bool
+pub fn NFCPaymentTagReaderSession::not_equal(Self, Self) -> Bool
+pub fn NFCPaymentTagReaderSession::output(Self, &Logger) -> Unit
+pub fn NFCPaymentTagReaderSession::reading_available() -> Bool raise @Objc2Runtime.CocoaError
+pub fn NFCPaymentTagReaderSession::reading_available_available() -> Bool
+pub fn NFCPaymentTagReaderSession::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn NFCPaymentTagReaderSession::resolve_class_method_available() -> Bool
+pub fn NFCPaymentTagReaderSession::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn NFCPaymentTagReaderSession::resolve_instance_method_available() -> Bool
+pub fn NFCPaymentTagReaderSession::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NFCPaymentTagReaderSession::set_version_available() -> Bool
+pub fn NFCPaymentTagReaderSession::static_class() -> @Objc2Runtime.Class?
+pub fn NFCPaymentTagReaderSession::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn NFCPaymentTagReaderSession::superclass_available() -> Bool
+pub fn NFCPaymentTagReaderSession::tap(Self, (Self) -> Unit) -> Self
+pub fn NFCPaymentTagReaderSession::to_string(Self) -> String
+pub fn NFCPaymentTagReaderSession::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn NFCPaymentTagReaderSession::use_stored_accessor_available() -> Bool
+pub fn NFCPaymentTagReaderSession::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn NFCPaymentTagReaderSession::version_available() -> Bool
+pub impl Eq for NFCPaymentTagReaderSession
+pub impl Hash for NFCPaymentTagReaderSession
+pub impl Show for NFCPaymentTagReaderSession
+pub impl IsNFCPaymentTagReaderSession for NFCPaymentTagReaderSession
+pub impl IsNFCReaderSession for NFCPaymentTagReaderSession
+pub impl IsNFCTagReaderSession for NFCPaymentTagReaderSession
+pub impl @Foundation.IsNSObject for NFCPaymentTagReaderSession
+pub impl @Objc2Runtime.ObjCObject for NFCPaymentTagReaderSession
+
+pub enum NFCPollingOption {
+}
+pub fn NFCPollingOption::iso14443() -> @Objc2Runtime.Bitflags[Self]
+pub fn NFCPollingOption::iso15693() -> @Objc2Runtime.Bitflags[Self]
+pub fn NFCPollingOption::iso18092() -> @Objc2Runtime.Bitflags[Self]
+pub fn NFCPollingOption::pace() -> @Objc2Runtime.Bitflags[Self]
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct NFCReaderError(Int64)
+pub fn NFCReaderError::access_not_accepted() -> Self
+pub fn NFCReaderError::compare(Self, Self) -> Int32
+pub fn NFCReaderError::equal(Self, Self) -> Bool
+pub fn NFCReaderError::from_raw(Int64) -> Self
+pub fn NFCReaderError::hash(Self) -> Int32
+pub fn NFCReaderError::hash_combine(Self, Hasher) -> Unit
+pub fn NFCReaderError::ineligible() -> Self
+pub fn NFCReaderError::invalid_parameter() -> Self
+pub fn NFCReaderError::invalid_parameter_length() -> Self
+pub fn NFCReaderError::ndef_reader_session_error_tag_not_writable() -> Self
+pub fn NFCReaderError::ndef_reader_session_error_tag_size_too_small() -> Self
+pub fn NFCReaderError::ndef_reader_session_error_tag_update_failure() -> Self
+pub fn NFCReaderError::ndef_reader_session_error_zero_length_message() -> Self
+pub fn NFCReaderError::not_equal(Self, Self) -> Bool
+pub fn NFCReaderError::op_ge(Self, Self) -> Bool
+pub fn NFCReaderError::op_gt(Self, Self) -> Bool
+pub fn NFCReaderError::op_le(Self, Self) -> Bool
+pub fn NFCReaderError::op_lt(Self, Self) -> Bool
+pub fn NFCReaderError::output(Self, &Logger) -> Unit
+pub fn NFCReaderError::parameter_out_of_bound() -> Self
+pub fn NFCReaderError::payment_tag_reader_session_error_location_authorization_denied() -> Self
+pub fn NFCReaderError::payment_tag_reader_session_error_location_service_restricted() -> Self
+pub fn NFCReaderError::payment_tag_reader_session_error_on_device_location_unavailable() -> Self
+pub fn NFCReaderError::radio_disabled() -> Self
+pub fn NFCReaderError::security_violation() -> Self
+pub fn NFCReaderError::session_invalidation_error_first_ndef_tag_read() -> Self
+pub fn NFCReaderError::session_invalidation_error_session_terminated_unexpectedly() -> Self
+pub fn NFCReaderError::session_invalidation_error_session_timeout() -> Self
+pub fn NFCReaderError::session_invalidation_error_system_is_busy() -> Self
+pub fn NFCReaderError::session_invalidation_error_user_canceled() -> Self
+pub fn NFCReaderError::tag_command_configuration_error_invalid_parameters() -> Self
+pub fn NFCReaderError::to_raw(Self) -> Int64
+pub fn NFCReaderError::to_repr(Self) -> @debug.Repr
+pub fn NFCReaderError::to_string(Self) -> String
+pub fn NFCReaderError::transceive_error_packet_too_long() -> Self
+pub fn NFCReaderError::transceive_error_retry_exceeded() -> Self
+pub fn NFCReaderError::transceive_error_session_invalidated() -> Self
+pub fn NFCReaderError::transceive_error_tag_connection_lost() -> Self
+pub fn NFCReaderError::transceive_error_tag_not_connected() -> Self
+pub fn NFCReaderError::transceive_error_tag_response_error() -> Self
+pub fn NFCReaderError::unsupported_feature() -> Self
+pub impl Show for NFCReaderError
+pub impl @Objc2Runtime.CEnum for NFCReaderError
+
+pub struct NFCReaderSession(@Objc2Runtime.Object)
+pub fn NFCReaderSession::access_instance_variables_directly() -> Bool
+pub fn NFCReaderSession::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NFCReaderSession::alert_message(Self) -> String
+pub fn NFCReaderSession::alloc() -> Self
+pub fn NFCReaderSession::as_nfcreadersession(Self) -> Self
+pub fn NFCReaderSession::as_nsobject(Self) -> @Foundation.NSObject
+pub fn NFCReaderSession::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] NFCReaderSession::automatically_notifies_observers_for_key(S) -> Bool
+pub fn NFCReaderSession::begin_session(Self) -> Unit
+pub fn NFCReaderSession::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn NFCReaderSession::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] NFCReaderSession::cast(S) -> Self?
+pub fn NFCReaderSession::class() -> @Objc2Runtime.Class
+pub fn NFCReaderSession::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn NFCReaderSession::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn NFCReaderSession::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn NFCReaderSession::debug_description() -> String?
+pub fn NFCReaderSession::delegate(Self) -> @Foundation.NSObject?
+pub fn NFCReaderSession::description() -> String?
+pub fn NFCReaderSession::equal(Self, Self) -> Bool
+pub fn NFCReaderSession::from_object(@Objc2Runtime.Object) -> Self
+pub fn NFCReaderSession::hash() -> UInt64
+pub fn NFCReaderSession::hash_combine(Self, Hasher) -> Unit
+pub fn NFCReaderSession::initialize() -> Unit
+pub fn NFCReaderSession::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn NFCReaderSession::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn NFCReaderSession::invalidate_session(Self) -> Unit
+pub fn[S : @Foundation.ToNSString] NFCReaderSession::invalidate_session_with_error_message(Self, S) -> Unit
+pub fn NFCReaderSession::is_ready(Self) -> Bool
+pub fn NFCReaderSession::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] NFCReaderSession::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn NFCReaderSession::load() -> Unit
+pub fn NFCReaderSession::new() -> Self
+pub fn NFCReaderSession::not_equal(Self, Self) -> Bool
+pub fn NFCReaderSession::output(Self, &Logger) -> Unit
+pub fn NFCReaderSession::reading_available() -> Bool
+pub fn NFCReaderSession::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn NFCReaderSession::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn NFCReaderSession::session_queue(Self) -> @Dispatch.DispatchQueue
+pub fn[S : @Foundation.ToNSString] NFCReaderSession::set_alert_message(Self, S) -> Unit
+pub fn NFCReaderSession::set_version(Int64) -> Unit
+pub fn NFCReaderSession::static_class() -> @Objc2Runtime.Class?
+pub fn NFCReaderSession::superclass() -> @Objc2Runtime.Class
+pub fn NFCReaderSession::tap(Self, (Self) -> Unit) -> Self
+pub fn NFCReaderSession::to_string(Self) -> String
+pub fn NFCReaderSession::use_stored_accessor() -> Bool
+pub fn NFCReaderSession::version() -> Int64
+pub impl Eq for NFCReaderSession
+pub impl Hash for NFCReaderSession
+pub impl Show for NFCReaderSession
+pub impl IsNFCReaderSession for NFCReaderSession
+pub impl @Foundation.IsNSObject for NFCReaderSession
+pub impl @Objc2Runtime.ObjCObject for NFCReaderSession
+
+pub struct NFCReaderSessionDelegate(@Objc2Runtime.Object)
+pub fn NFCReaderSessionDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NFCReaderSessionDelegate::as_nfcreadersessiondelegate(Self) -> Self
+pub fn NFCReaderSessionDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] NFCReaderSessionDelegate::cast(S) -> Self?
+pub fn NFCReaderSessionDelegate::equal(Self, Self) -> Bool
+pub fn NFCReaderSessionDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn NFCReaderSessionDelegate::hash(Self) -> Int32
+pub fn NFCReaderSessionDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn NFCReaderSessionDelegate::not_equal(Self, Self) -> Bool
+pub fn NFCReaderSessionDelegate::on_did_detect_tags(@Objc2Runtime.ClassDecl, (Self, NFCReaderSession, @Foundation.NSArray) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NFCReaderSessionDelegate::on_did_invalidate_with_error(@Objc2Runtime.ClassDecl, (Self, NFCReaderSession, @Foundation.NSError) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NFCReaderSessionDelegate::on_reader_session_did_become_active(@Objc2Runtime.ClassDecl, (Self, NFCReaderSession) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NFCReaderSessionDelegate::output(Self, &Logger) -> Unit
+pub fn NFCReaderSessionDelegate::reader_session_did_become_active(Self, NFCReaderSession) -> Unit
+pub fn NFCReaderSessionDelegate::reader_session_did_detect_tags(Self, NFCReaderSession, @Foundation.NSArrayOf[NFCTag]) -> Unit
+pub fn NFCReaderSessionDelegate::reader_session_did_invalidate_with_error(Self, NFCReaderSession, @Foundation.NSError) -> Unit
+pub fn NFCReaderSessionDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn NFCReaderSessionDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn NFCReaderSessionDelegate::to_string(Self) -> String
+pub impl Eq for NFCReaderSessionDelegate
+pub impl Hash for NFCReaderSessionDelegate
+pub impl Show for NFCReaderSessionDelegate
+pub impl IsNFCReaderSessionDelegate for NFCReaderSessionDelegate
+pub impl @Objc2Runtime.ObjCObject for NFCReaderSessionDelegate
+
+pub struct NFCTag(@Objc2Runtime.Object)
+pub fn NFCTag::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NFCTag::as_nfc_feli_ca_tag(Self) -> NFCFeliCaTag?
+pub fn NFCTag::as_nfc_mi_fare_tag(Self) -> NFCMiFareTag?
+pub fn NFCTag::as_nfciso15693_tag(Self) -> NFCISO15693Tag?
+pub fn NFCTag::as_nfciso7816_tag(Self) -> NFCISO7816Tag?
+pub fn NFCTag::as_nfctag(Self) -> Self
+pub fn NFCTag::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn NFCTag::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] NFCTag::cast(S) -> Self?
+pub fn NFCTag::equal(Self, Self) -> Bool
+pub fn NFCTag::from_object(@Objc2Runtime.Object) -> Self
+pub fn NFCTag::hash(Self) -> Int32
+pub fn NFCTag::hash_combine(Self, Hasher) -> Unit
+pub fn NFCTag::is_available(Self) -> Bool
+pub fn NFCTag::not_equal(Self, Self) -> Bool
+pub fn NFCTag::on_as_nfc_feli_ca_tag(@Objc2Runtime.ClassDecl, (Self) -> NFCFeliCaTag?) -> @Objc2Runtime.ClassDecl
+pub fn NFCTag::on_as_nfc_mi_fare_tag(@Objc2Runtime.ClassDecl, (Self) -> NFCMiFareTag?) -> @Objc2Runtime.ClassDecl
+pub fn NFCTag::on_as_nfciso15693_tag(@Objc2Runtime.ClassDecl, (Self) -> NFCISO15693Tag?) -> @Objc2Runtime.ClassDecl
+pub fn NFCTag::on_as_nfciso7816_tag(@Objc2Runtime.ClassDecl, (Self) -> NFCISO7816Tag?) -> @Objc2Runtime.ClassDecl
+pub fn NFCTag::on_is_available(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn NFCTag::on_session(@Objc2Runtime.ClassDecl, (Self) -> NFCReaderSession?) -> @Objc2Runtime.ClassDecl
+pub fn NFCTag::on_type_(@Objc2Runtime.ClassDecl, (Self) -> NFCTagType) -> @Objc2Runtime.ClassDecl
+pub fn NFCTag::output(Self, &Logger) -> Unit
+pub fn NFCTag::session(Self) -> NFCReaderSession?
+pub fn NFCTag::static_class() -> @Objc2Runtime.Class?
+pub fn NFCTag::supports_secure_coding() -> Bool
+pub fn NFCTag::tap(Self, (Self) -> Unit) -> Self
+pub fn NFCTag::to_string(Self) -> String
+pub fn NFCTag::type_(Self) -> NFCTagType
+pub impl Eq for NFCTag
+pub impl Hash for NFCTag
+pub impl Show for NFCTag
+pub impl IsNFCTag for NFCTag
+pub impl @Objc2Runtime.ObjCObject for NFCTag
+
+pub struct NFCTagCommandConfiguration(@Objc2Runtime.Object)
+pub fn NFCTagCommandConfiguration::access_instance_variables_directly() -> Bool
+pub fn NFCTagCommandConfiguration::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NFCTagCommandConfiguration::alloc() -> Self
+pub fn NFCTagCommandConfiguration::as_nfctagcommandconfiguration(Self) -> Self
+pub fn NFCTagCommandConfiguration::as_nsobject(Self) -> @Foundation.NSObject
+pub fn NFCTagCommandConfiguration::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] NFCTagCommandConfiguration::automatically_notifies_observers_for_key(S) -> Bool
+pub fn NFCTagCommandConfiguration::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn NFCTagCommandConfiguration::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] NFCTagCommandConfiguration::cast(S) -> Self?
+pub fn NFCTagCommandConfiguration::class() -> @Objc2Runtime.Class
+pub fn NFCTagCommandConfiguration::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn NFCTagCommandConfiguration::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn NFCTagCommandConfiguration::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn NFCTagCommandConfiguration::debug_description() -> String?
+pub fn NFCTagCommandConfiguration::description() -> String?
+pub fn NFCTagCommandConfiguration::equal(Self, Self) -> Bool
+pub fn NFCTagCommandConfiguration::from_object(@Objc2Runtime.Object) -> Self
+pub fn NFCTagCommandConfiguration::hash() -> UInt64
+pub fn NFCTagCommandConfiguration::hash_combine(Self, Hasher) -> Unit
+pub fn NFCTagCommandConfiguration::init(Self) -> Self
+pub fn NFCTagCommandConfiguration::initialize() -> Unit
+pub fn NFCTagCommandConfiguration::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn NFCTagCommandConfiguration::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn NFCTagCommandConfiguration::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] NFCTagCommandConfiguration::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn NFCTagCommandConfiguration::load() -> Unit
+pub fn NFCTagCommandConfiguration::maximum_retries(Self) -> UInt64
+pub fn NFCTagCommandConfiguration::new() -> Self
+pub fn NFCTagCommandConfiguration::not_equal(Self, Self) -> Bool
+pub fn NFCTagCommandConfiguration::output(Self, &Logger) -> Unit
+pub fn NFCTagCommandConfiguration::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn NFCTagCommandConfiguration::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn NFCTagCommandConfiguration::retry_interval(Self) -> Double
+pub fn NFCTagCommandConfiguration::set_maximum_retries(Self, UInt64) -> Unit
+pub fn NFCTagCommandConfiguration::set_retry_interval(Self, Double) -> Unit
+pub fn NFCTagCommandConfiguration::set_version(Int64) -> Unit
+pub fn NFCTagCommandConfiguration::static_class() -> @Objc2Runtime.Class?
+pub fn NFCTagCommandConfiguration::superclass() -> @Objc2Runtime.Class
+pub fn NFCTagCommandConfiguration::tap(Self, (Self) -> Unit) -> Self
+pub fn NFCTagCommandConfiguration::to_string(Self) -> String
+pub fn NFCTagCommandConfiguration::use_stored_accessor() -> Bool
+pub fn NFCTagCommandConfiguration::version() -> Int64
+pub impl Eq for NFCTagCommandConfiguration
+pub impl Hash for NFCTagCommandConfiguration
+pub impl Show for NFCTagCommandConfiguration
+pub impl IsNFCTagCommandConfiguration for NFCTagCommandConfiguration
+pub impl @Foundation.IsNSObject for NFCTagCommandConfiguration
+pub impl @Objc2Runtime.ObjCObject for NFCTagCommandConfiguration
+
+pub struct NFCTagReaderSession(@Objc2Runtime.Object)
+pub fn NFCTagReaderSession::access_instance_variables_directly() -> Bool
+pub fn NFCTagReaderSession::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NFCTagReaderSession::alloc() -> Self
+pub fn NFCTagReaderSession::as_nfcreadersession(Self) -> NFCReaderSession
+pub fn NFCTagReaderSession::as_nfctagreadersession(Self) -> Self
+pub fn NFCTagReaderSession::as_nsobject(Self) -> @Foundation.NSObject
+pub fn NFCTagReaderSession::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] NFCTagReaderSession::automatically_notifies_observers_for_key(S) -> Bool
+pub fn NFCTagReaderSession::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn NFCTagReaderSession::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] NFCTagReaderSession::cast(S) -> Self?
+pub fn NFCTagReaderSession::class() -> @Objc2Runtime.Class
+pub fn NFCTagReaderSession::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn NFCTagReaderSession::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn NFCTagReaderSession::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn NFCTagReaderSession::connect_to_tag(Self, NFCTag, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn NFCTagReaderSession::connect_to_tag_async(Self, NFCTag) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NFCTagReaderSession::connect_to_tag_raw(Self, NFCTag, @Objc2Runtime.Block) -> Unit
+pub fn NFCTagReaderSession::connected_tag(Self) -> NFCTag?
+pub fn NFCTagReaderSession::debug_description() -> String?
+pub fn NFCTagReaderSession::description() -> String?
+pub fn NFCTagReaderSession::equal(Self, Self) -> Bool
+pub fn NFCTagReaderSession::from_object(@Objc2Runtime.Object) -> Self
+pub fn NFCTagReaderSession::hash() -> UInt64
+pub fn NFCTagReaderSession::hash_combine(Self, Hasher) -> Unit
+pub fn NFCTagReaderSession::init_with_configuration(Self, NFCTagReaderSessionConfiguration, delegate~ : NFCTagReaderSessionDelegate, queue~ : @Dispatch.DispatchQueue) -> Self raise @Objc2Runtime.CocoaError
+pub fn NFCTagReaderSession::init_with_configuration_available() -> Bool
+pub fn NFCTagReaderSession::init_with_polling_option(Self, @Objc2Runtime.Bitflags[NFCPollingOption], delegate~ : NFCTagReaderSessionDelegate, queue? : @Dispatch.DispatchQueue) -> Self
+pub fn NFCTagReaderSession::initialize() -> Unit
+pub fn NFCTagReaderSession::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn NFCTagReaderSession::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn NFCTagReaderSession::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] NFCTagReaderSession::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn NFCTagReaderSession::load() -> Unit
+pub fn NFCTagReaderSession::new() -> Self
+pub fn NFCTagReaderSession::new_with_configuration(NFCTagReaderSessionConfiguration, delegate~ : NFCTagReaderSessionDelegate, queue~ : @Dispatch.DispatchQueue) -> Self raise @Objc2Runtime.CocoaError
+pub fn NFCTagReaderSession::new_with_configuration_available() -> Bool
+pub fn NFCTagReaderSession::new_with_polling_option(@Objc2Runtime.Bitflags[NFCPollingOption], delegate~ : NFCTagReaderSessionDelegate, queue? : @Dispatch.DispatchQueue) -> Self
+pub fn NFCTagReaderSession::not_equal(Self, Self) -> Bool
+pub fn NFCTagReaderSession::output(Self, &Logger) -> Unit
+pub fn NFCTagReaderSession::reading_available() -> Bool
+pub fn NFCTagReaderSession::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn NFCTagReaderSession::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn NFCTagReaderSession::restart_polling(Self) -> Unit
+pub fn NFCTagReaderSession::restart_polling_with_configuration(Self, NFCTagReaderSessionConfiguration) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NFCTagReaderSession::restart_polling_with_configuration_available() -> Bool
+pub fn NFCTagReaderSession::set_version(Int64) -> Unit
+pub fn NFCTagReaderSession::static_class() -> @Objc2Runtime.Class?
+pub fn NFCTagReaderSession::superclass() -> @Objc2Runtime.Class
+pub fn NFCTagReaderSession::tap(Self, (Self) -> Unit) -> Self
+pub fn NFCTagReaderSession::to_string(Self) -> String
+pub fn NFCTagReaderSession::use_stored_accessor() -> Bool
+pub fn NFCTagReaderSession::version() -> Int64
+pub impl Eq for NFCTagReaderSession
+pub impl Hash for NFCTagReaderSession
+pub impl Show for NFCTagReaderSession
+pub impl IsNFCReaderSession for NFCTagReaderSession
+pub impl IsNFCTagReaderSession for NFCTagReaderSession
+pub impl @Foundation.IsNSObject for NFCTagReaderSession
+pub impl @Objc2Runtime.ObjCObject for NFCTagReaderSession
+
+pub struct NFCTagReaderSessionConfiguration(@Objc2Runtime.Object)
+pub fn NFCTagReaderSessionConfiguration::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn NFCTagReaderSessionConfiguration::access_instance_variables_directly_available() -> Bool
+pub fn NFCTagReaderSessionConfiguration::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NFCTagReaderSessionConfiguration::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn NFCTagReaderSessionConfiguration::alloc_available() -> Bool
+pub fn NFCTagReaderSessionConfiguration::as_nfctagreadersessionconfiguration(Self) -> Self
+pub fn NFCTagReaderSessionConfiguration::as_nsobject(Self) -> @Foundation.NSObject
+pub fn NFCTagReaderSessionConfiguration::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] NFCTagReaderSessionConfiguration::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn NFCTagReaderSessionConfiguration::automatically_notifies_observers_for_key_available() -> Bool
+pub fn NFCTagReaderSessionConfiguration::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NFCTagReaderSessionConfiguration::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn NFCTagReaderSessionConfiguration::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NFCTagReaderSessionConfiguration::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] NFCTagReaderSessionConfiguration::cast(S) -> Self?
+pub fn NFCTagReaderSessionConfiguration::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn NFCTagReaderSessionConfiguration::class_available() -> Bool
+pub fn NFCTagReaderSessionConfiguration::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn NFCTagReaderSessionConfiguration::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn NFCTagReaderSessionConfiguration::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn NFCTagReaderSessionConfiguration::class_for_keyed_unarchiver_available() -> Bool
+pub fn NFCTagReaderSessionConfiguration::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn NFCTagReaderSessionConfiguration::conforms_to_protocol_available() -> Bool
+pub fn NFCTagReaderSessionConfiguration::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn NFCTagReaderSessionConfiguration::debug_description_available() -> Bool
+pub fn NFCTagReaderSessionConfiguration::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn NFCTagReaderSessionConfiguration::description_available() -> Bool
+pub fn NFCTagReaderSessionConfiguration::equal(Self, Self) -> Bool
+pub fn NFCTagReaderSessionConfiguration::felica_system_codes(Self) -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn NFCTagReaderSessionConfiguration::felica_system_codes_available() -> Bool
+pub fn NFCTagReaderSessionConfiguration::from_object(@Objc2Runtime.Object) -> Self
+pub fn NFCTagReaderSessionConfiguration::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn NFCTagReaderSessionConfiguration::hash_available() -> Bool
+pub fn NFCTagReaderSessionConfiguration::hash_combine(Self, Hasher) -> Unit
+pub fn NFCTagReaderSessionConfiguration::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn NFCTagReaderSessionConfiguration::init_available() -> Bool
+pub fn NFCTagReaderSessionConfiguration::init_with_polling_option(Self, @Objc2Runtime.Bitflags[NFCPollingOption], iso7816_select_identifiers~ : @Foundation.NSArrayOf[@Foundation.NSString], felica_system_codes~ : @Foundation.NSArrayOf[@Foundation.NSString]) -> Self raise @Objc2Runtime.CocoaError
+pub fn NFCTagReaderSessionConfiguration::init_with_polling_option_available() -> Bool
+pub fn NFCTagReaderSessionConfiguration::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn NFCTagReaderSessionConfiguration::initialize_available() -> Bool
+pub fn NFCTagReaderSessionConfiguration::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn NFCTagReaderSessionConfiguration::instance_method_signature_for_selector_available() -> Bool
+pub fn NFCTagReaderSessionConfiguration::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn NFCTagReaderSessionConfiguration::instances_respond_to_selector_available() -> Bool
+pub fn NFCTagReaderSessionConfiguration::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn NFCTagReaderSessionConfiguration::is_subclass_of_class_available() -> Bool
+pub fn NFCTagReaderSessionConfiguration::iso7816_select_identifiers(Self) -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn NFCTagReaderSessionConfiguration::iso7816_select_identifiers_available() -> Bool
+pub fn[S : @Foundation.ToNSString] NFCTagReaderSessionConfiguration::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn NFCTagReaderSessionConfiguration::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn NFCTagReaderSessionConfiguration::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn NFCTagReaderSessionConfiguration::load_available() -> Bool
+pub fn NFCTagReaderSessionConfiguration::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn NFCTagReaderSessionConfiguration::new_available() -> Bool
+pub fn NFCTagReaderSessionConfiguration::not_equal(Self, Self) -> Bool
+pub fn NFCTagReaderSessionConfiguration::output(Self, &Logger) -> Unit
+pub fn NFCTagReaderSessionConfiguration::polling(Self) -> @Objc2Runtime.Bitflags[NFCPollingOption] raise @Objc2Runtime.CocoaError
+pub fn NFCTagReaderSessionConfiguration::polling_available() -> Bool
+pub fn NFCTagReaderSessionConfiguration::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn NFCTagReaderSessionConfiguration::resolve_class_method_available() -> Bool
+pub fn NFCTagReaderSessionConfiguration::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn NFCTagReaderSessionConfiguration::resolve_instance_method_available() -> Bool
+pub fn NFCTagReaderSessionConfiguration::set_felica_system_codes(Self, @Foundation.NSArrayOf[@Foundation.NSString]) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NFCTagReaderSessionConfiguration::set_felica_system_codes_available() -> Bool
+pub fn NFCTagReaderSessionConfiguration::set_iso7816_select_identifiers(Self, @Foundation.NSArrayOf[@Foundation.NSString]) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NFCTagReaderSessionConfiguration::set_iso7816_select_identifiers_available() -> Bool
+pub fn NFCTagReaderSessionConfiguration::set_polling(Self, @Objc2Runtime.Bitflags[NFCPollingOption]) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NFCTagReaderSessionConfiguration::set_polling_available() -> Bool
+pub fn NFCTagReaderSessionConfiguration::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NFCTagReaderSessionConfiguration::set_version_available() -> Bool
+pub fn NFCTagReaderSessionConfiguration::static_class() -> @Objc2Runtime.Class?
+pub fn NFCTagReaderSessionConfiguration::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn NFCTagReaderSessionConfiguration::superclass_available() -> Bool
+pub fn NFCTagReaderSessionConfiguration::tap(Self, (Self) -> Unit) -> Self
+pub fn NFCTagReaderSessionConfiguration::to_string(Self) -> String
+pub fn NFCTagReaderSessionConfiguration::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn NFCTagReaderSessionConfiguration::use_stored_accessor_available() -> Bool
+pub fn NFCTagReaderSessionConfiguration::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn NFCTagReaderSessionConfiguration::version_available() -> Bool
+pub impl Eq for NFCTagReaderSessionConfiguration
+pub impl Hash for NFCTagReaderSessionConfiguration
+pub impl Show for NFCTagReaderSessionConfiguration
+pub impl IsNFCTagReaderSessionConfiguration for NFCTagReaderSessionConfiguration
+pub impl @Foundation.IsNSObject for NFCTagReaderSessionConfiguration
+pub impl @Objc2Runtime.ObjCObject for NFCTagReaderSessionConfiguration
+
+pub struct NFCTagReaderSessionDelegate(@Objc2Runtime.Object)
+pub fn NFCTagReaderSessionDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NFCTagReaderSessionDelegate::as_nfctagreadersessiondelegate(Self) -> Self
+pub fn NFCTagReaderSessionDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] NFCTagReaderSessionDelegate::cast(S) -> Self?
+pub fn NFCTagReaderSessionDelegate::equal(Self, Self) -> Bool
+pub fn NFCTagReaderSessionDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn NFCTagReaderSessionDelegate::hash(Self) -> Int32
+pub fn NFCTagReaderSessionDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn NFCTagReaderSessionDelegate::not_equal(Self, Self) -> Bool
+pub fn NFCTagReaderSessionDelegate::on_did_detect_tags(@Objc2Runtime.ClassDecl, (Self, NFCTagReaderSession, @Foundation.NSArray) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NFCTagReaderSessionDelegate::on_did_invalidate_with_error(@Objc2Runtime.ClassDecl, (Self, NFCTagReaderSession, @Foundation.NSError) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NFCTagReaderSessionDelegate::on_tag_reader_session_did_become_active(@Objc2Runtime.ClassDecl, (Self, NFCTagReaderSession) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NFCTagReaderSessionDelegate::output(Self, &Logger) -> Unit
+pub fn NFCTagReaderSessionDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn NFCTagReaderSessionDelegate::tag_reader_session_did_become_active(Self, NFCTagReaderSession) -> Unit
+pub fn NFCTagReaderSessionDelegate::tag_reader_session_did_detect_tags(Self, NFCTagReaderSession, @Foundation.NSArrayOf[NFCTag]) -> Unit
+pub fn NFCTagReaderSessionDelegate::tag_reader_session_did_invalidate_with_error(Self, NFCTagReaderSession, @Foundation.NSError) -> Unit
+pub fn NFCTagReaderSessionDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn NFCTagReaderSessionDelegate::to_string(Self) -> String
+pub impl Eq for NFCTagReaderSessionDelegate
+pub impl Hash for NFCTagReaderSessionDelegate
+pub impl Show for NFCTagReaderSessionDelegate
+pub impl IsNFCTagReaderSessionDelegate for NFCTagReaderSessionDelegate
+pub impl @Objc2Runtime.ObjCObject for NFCTagReaderSessionDelegate
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct NFCTagType(UInt64)
+pub fn NFCTagType::compare(Self, Self) -> Int32
+pub fn NFCTagType::equal(Self, Self) -> Bool
+pub fn NFCTagType::feli_ca() -> Self
+pub fn NFCTagType::from_raw(Int64) -> Self
+pub fn NFCTagType::hash(Self) -> Int32
+pub fn NFCTagType::hash_combine(Self, Hasher) -> Unit
+pub fn NFCTagType::iso15693() -> Self
+pub fn NFCTagType::iso7816_compatible() -> Self
+pub fn NFCTagType::mi_fare() -> Self
+pub fn NFCTagType::not_equal(Self, Self) -> Bool
+pub fn NFCTagType::op_ge(Self, Self) -> Bool
+pub fn NFCTagType::op_gt(Self, Self) -> Bool
+pub fn NFCTagType::op_le(Self, Self) -> Bool
+pub fn NFCTagType::op_lt(Self, Self) -> Bool
+pub fn NFCTagType::output(Self, &Logger) -> Unit
+pub fn NFCTagType::to_raw(Self) -> Int64
+pub fn NFCTagType::to_repr(Self) -> @debug.Repr
+pub fn NFCTagType::to_string(Self) -> String
+pub impl Show for NFCTagType
+pub impl @Objc2Runtime.CEnum for NFCTagType
+
+pub struct NFCVASCommandConfiguration(@Objc2Runtime.Object)
+pub fn NFCVASCommandConfiguration::access_instance_variables_directly() -> Bool
+pub fn NFCVASCommandConfiguration::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NFCVASCommandConfiguration::alloc() -> Self
+pub fn NFCVASCommandConfiguration::as_nfcvascommandconfiguration(Self) -> Self
+pub fn NFCVASCommandConfiguration::as_nsobject(Self) -> @Foundation.NSObject
+pub fn NFCVASCommandConfiguration::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] NFCVASCommandConfiguration::automatically_notifies_observers_for_key(S) -> Bool
+pub fn NFCVASCommandConfiguration::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn NFCVASCommandConfiguration::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] NFCVASCommandConfiguration::cast(S) -> Self?
+pub fn NFCVASCommandConfiguration::class() -> @Objc2Runtime.Class
+pub fn NFCVASCommandConfiguration::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn NFCVASCommandConfiguration::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn NFCVASCommandConfiguration::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn NFCVASCommandConfiguration::debug_description() -> String?
+pub fn NFCVASCommandConfiguration::description() -> String?
+pub fn NFCVASCommandConfiguration::equal(Self, Self) -> Bool
+pub fn NFCVASCommandConfiguration::from_object(@Objc2Runtime.Object) -> Self
+pub fn NFCVASCommandConfiguration::hash() -> UInt64
+pub fn NFCVASCommandConfiguration::hash_combine(Self, Hasher) -> Unit
+pub fn NFCVASCommandConfiguration::init(Self) -> Self
+pub fn[S : @Foundation.ToNSString] NFCVASCommandConfiguration::init_with_vas_mode(Self, NFCVASMode, pass_type_identifier~ : S, url? : @Foundation.NSURL) -> Self
+pub fn NFCVASCommandConfiguration::initialize() -> Unit
+pub fn NFCVASCommandConfiguration::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn NFCVASCommandConfiguration::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn NFCVASCommandConfiguration::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] NFCVASCommandConfiguration::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn NFCVASCommandConfiguration::load() -> Unit
+pub fn NFCVASCommandConfiguration::mode(Self) -> NFCVASMode
+pub fn NFCVASCommandConfiguration::new() -> Self
+pub fn[S : @Foundation.ToNSString] NFCVASCommandConfiguration::new_with_vas_mode(NFCVASMode, pass_type_identifier~ : S, url? : @Foundation.NSURL) -> Self
+pub fn NFCVASCommandConfiguration::not_equal(Self, Self) -> Bool
+pub fn NFCVASCommandConfiguration::output(Self, &Logger) -> Unit
+pub fn NFCVASCommandConfiguration::pass_type_identifier(Self) -> String
+pub fn NFCVASCommandConfiguration::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn NFCVASCommandConfiguration::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn NFCVASCommandConfiguration::set_mode(Self, NFCVASMode) -> Unit
+pub fn[S : @Foundation.ToNSString] NFCVASCommandConfiguration::set_pass_type_identifier(Self, S) -> Unit
+pub fn NFCVASCommandConfiguration::set_url(Self, @Foundation.NSURL?) -> Unit
+pub fn NFCVASCommandConfiguration::set_version(Int64) -> Unit
+pub fn NFCVASCommandConfiguration::static_class() -> @Objc2Runtime.Class?
+pub fn NFCVASCommandConfiguration::superclass() -> @Objc2Runtime.Class
+pub fn NFCVASCommandConfiguration::tap(Self, (Self) -> Unit) -> Self
+pub fn NFCVASCommandConfiguration::to_string(Self) -> String
+pub fn NFCVASCommandConfiguration::url(Self) -> @Foundation.NSURL?
+pub fn NFCVASCommandConfiguration::use_stored_accessor() -> Bool
+pub fn NFCVASCommandConfiguration::version() -> Int64
+pub impl Eq for NFCVASCommandConfiguration
+pub impl Hash for NFCVASCommandConfiguration
+pub impl Show for NFCVASCommandConfiguration
+pub impl IsNFCVASCommandConfiguration for NFCVASCommandConfiguration
+pub impl @Foundation.IsNSObject for NFCVASCommandConfiguration
+pub impl @Objc2Runtime.ObjCObject for NFCVASCommandConfiguration
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct NFCVASErrorCode(Int64)
+pub fn NFCVASErrorCode::compare(Self, Self) -> Int32
+pub fn NFCVASErrorCode::data_not_activated() -> Self
+pub fn NFCVASErrorCode::data_not_found() -> Self
+pub fn NFCVASErrorCode::equal(Self, Self) -> Bool
+pub fn NFCVASErrorCode::from_raw(Int64) -> Self
+pub fn NFCVASErrorCode::hash(Self) -> Int32
+pub fn NFCVASErrorCode::hash_combine(Self, Hasher) -> Unit
+pub fn NFCVASErrorCode::incorrect_data() -> Self
+pub fn NFCVASErrorCode::not_equal(Self, Self) -> Bool
+pub fn NFCVASErrorCode::op_ge(Self, Self) -> Bool
+pub fn NFCVASErrorCode::op_gt(Self, Self) -> Bool
+pub fn NFCVASErrorCode::op_le(Self, Self) -> Bool
+pub fn NFCVASErrorCode::op_lt(Self, Self) -> Bool
+pub fn NFCVASErrorCode::output(Self, &Logger) -> Unit
+pub fn NFCVASErrorCode::success() -> Self
+pub fn NFCVASErrorCode::to_raw(Self) -> Int64
+pub fn NFCVASErrorCode::to_repr(Self) -> @debug.Repr
+pub fn NFCVASErrorCode::to_string(Self) -> String
+pub fn NFCVASErrorCode::unsupported_application_version() -> Self
+pub fn NFCVASErrorCode::user_intervention() -> Self
+pub fn NFCVASErrorCode::vas_error_code_data_not_activated() -> Self
+pub fn NFCVASErrorCode::vas_error_code_data_not_found() -> Self
+pub fn NFCVASErrorCode::vas_error_code_incorrect_data() -> Self
+pub fn NFCVASErrorCode::vas_error_code_success() -> Self
+pub fn NFCVASErrorCode::vas_error_code_unsupported_application_version() -> Self
+pub fn NFCVASErrorCode::vas_error_code_user_intervention() -> Self
+pub fn NFCVASErrorCode::vas_error_code_wrong_lc_field() -> Self
+pub fn NFCVASErrorCode::vas_error_code_wrong_parameters() -> Self
+pub fn NFCVASErrorCode::wrong_lc_field() -> Self
+pub fn NFCVASErrorCode::wrong_parameters() -> Self
+pub impl Show for NFCVASErrorCode
+pub impl @Objc2Runtime.CEnum for NFCVASErrorCode
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct NFCVASMode(Int64)
+pub fn NFCVASMode::compare(Self, Self) -> Int32
+pub fn NFCVASMode::equal(Self, Self) -> Bool
+pub fn NFCVASMode::from_raw(Int64) -> Self
+pub fn NFCVASMode::hash(Self) -> Int32
+pub fn NFCVASMode::hash_combine(Self, Hasher) -> Unit
+pub fn NFCVASMode::normal() -> Self
+pub fn NFCVASMode::not_equal(Self, Self) -> Bool
+pub fn NFCVASMode::op_ge(Self, Self) -> Bool
+pub fn NFCVASMode::op_gt(Self, Self) -> Bool
+pub fn NFCVASMode::op_le(Self, Self) -> Bool
+pub fn NFCVASMode::op_lt(Self, Self) -> Bool
+pub fn NFCVASMode::output(Self, &Logger) -> Unit
+pub fn NFCVASMode::to_raw(Self) -> Int64
+pub fn NFCVASMode::to_repr(Self) -> @debug.Repr
+pub fn NFCVASMode::to_string(Self) -> String
+pub fn NFCVASMode::url_only() -> Self
+pub fn NFCVASMode::vas_mode_normal() -> Self
+pub fn NFCVASMode::vas_mode_url_only() -> Self
+pub impl Show for NFCVASMode
+pub impl @Objc2Runtime.CEnum for NFCVASMode
+
+pub struct NFCVASReaderSession(@Objc2Runtime.Object)
+pub fn NFCVASReaderSession::access_instance_variables_directly() -> Bool
+pub fn NFCVASReaderSession::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NFCVASReaderSession::alloc() -> Self
+pub fn NFCVASReaderSession::as_nfcreadersession(Self) -> NFCReaderSession
+pub fn NFCVASReaderSession::as_nfcvasreadersession(Self) -> Self
+pub fn NFCVASReaderSession::as_nsobject(Self) -> @Foundation.NSObject
+pub fn NFCVASReaderSession::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] NFCVASReaderSession::automatically_notifies_observers_for_key(S) -> Bool
+pub fn NFCVASReaderSession::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn NFCVASReaderSession::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] NFCVASReaderSession::cast(S) -> Self?
+pub fn NFCVASReaderSession::class() -> @Objc2Runtime.Class
+pub fn NFCVASReaderSession::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn NFCVASReaderSession::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn NFCVASReaderSession::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn NFCVASReaderSession::debug_description() -> String?
+pub fn NFCVASReaderSession::description() -> String?
+pub fn NFCVASReaderSession::equal(Self, Self) -> Bool
+pub fn NFCVASReaderSession::from_object(@Objc2Runtime.Object) -> Self
+pub fn NFCVASReaderSession::hash() -> UInt64
+pub fn NFCVASReaderSession::hash_combine(Self, Hasher) -> Unit
+pub fn NFCVASReaderSession::init_with_vas_command_configurations(Self, @Foundation.NSArrayOf[NFCVASCommandConfiguration], delegate~ : NFCVASReaderSessionDelegate, queue? : @Dispatch.DispatchQueue) -> Self
+pub fn NFCVASReaderSession::initialize() -> Unit
+pub fn NFCVASReaderSession::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn NFCVASReaderSession::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn NFCVASReaderSession::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] NFCVASReaderSession::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn NFCVASReaderSession::load() -> Unit
+pub fn NFCVASReaderSession::new() -> Self
+pub fn NFCVASReaderSession::new_with_vas_command_configurations(@Foundation.NSArrayOf[NFCVASCommandConfiguration], delegate~ : NFCVASReaderSessionDelegate, queue? : @Dispatch.DispatchQueue) -> Self
+pub fn NFCVASReaderSession::not_equal(Self, Self) -> Bool
+pub fn NFCVASReaderSession::output(Self, &Logger) -> Unit
+pub fn NFCVASReaderSession::reading_available() -> Bool
+pub fn NFCVASReaderSession::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn NFCVASReaderSession::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn NFCVASReaderSession::set_version(Int64) -> Unit
+pub fn NFCVASReaderSession::static_class() -> @Objc2Runtime.Class?
+pub fn NFCVASReaderSession::superclass() -> @Objc2Runtime.Class
+pub fn NFCVASReaderSession::tap(Self, (Self) -> Unit) -> Self
+pub fn NFCVASReaderSession::to_string(Self) -> String
+pub fn NFCVASReaderSession::use_stored_accessor() -> Bool
+pub fn NFCVASReaderSession::version() -> Int64
+pub impl Eq for NFCVASReaderSession
+pub impl Hash for NFCVASReaderSession
+pub impl Show for NFCVASReaderSession
+pub impl IsNFCReaderSession for NFCVASReaderSession
+pub impl IsNFCVASReaderSession for NFCVASReaderSession
+pub impl @Foundation.IsNSObject for NFCVASReaderSession
+pub impl @Objc2Runtime.ObjCObject for NFCVASReaderSession
+
+pub struct NFCVASReaderSessionDelegate(@Objc2Runtime.Object)
+pub fn NFCVASReaderSessionDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NFCVASReaderSessionDelegate::as_nfcvasreadersessiondelegate(Self) -> Self
+pub fn NFCVASReaderSessionDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] NFCVASReaderSessionDelegate::cast(S) -> Self?
+pub fn NFCVASReaderSessionDelegate::equal(Self, Self) -> Bool
+pub fn NFCVASReaderSessionDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn NFCVASReaderSessionDelegate::hash(Self) -> Int32
+pub fn NFCVASReaderSessionDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn NFCVASReaderSessionDelegate::not_equal(Self, Self) -> Bool
+pub fn NFCVASReaderSessionDelegate::on_did_invalidate_with_error(@Objc2Runtime.ClassDecl, (Self, NFCVASReaderSession, @Foundation.NSError) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NFCVASReaderSessionDelegate::on_did_receive_vas_responses(@Objc2Runtime.ClassDecl, (Self, NFCVASReaderSession, @Foundation.NSArray) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NFCVASReaderSessionDelegate::on_reader_session_did_become_active(@Objc2Runtime.ClassDecl, (Self, NFCVASReaderSession) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NFCVASReaderSessionDelegate::output(Self, &Logger) -> Unit
+pub fn NFCVASReaderSessionDelegate::reader_session_did_become_active(Self, NFCVASReaderSession) -> Unit
+pub fn NFCVASReaderSessionDelegate::reader_session_did_invalidate_with_error(Self, NFCVASReaderSession, @Foundation.NSError) -> Unit
+pub fn NFCVASReaderSessionDelegate::reader_session_did_receive_vas_responses(Self, NFCVASReaderSession, @Foundation.NSArrayOf[NFCVASResponse]) -> Unit
+pub fn NFCVASReaderSessionDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn NFCVASReaderSessionDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn NFCVASReaderSessionDelegate::to_string(Self) -> String
+pub impl Eq for NFCVASReaderSessionDelegate
+pub impl Hash for NFCVASReaderSessionDelegate
+pub impl Show for NFCVASReaderSessionDelegate
+pub impl IsNFCVASReaderSessionDelegate for NFCVASReaderSessionDelegate
+pub impl @Objc2Runtime.ObjCObject for NFCVASReaderSessionDelegate
+
+pub struct NFCVASResponse(@Objc2Runtime.Object)
+pub fn NFCVASResponse::access_instance_variables_directly() -> Bool
+pub fn NFCVASResponse::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NFCVASResponse::alloc() -> Self
+pub fn NFCVASResponse::as_nfcvasresponse(Self) -> Self
+pub fn NFCVASResponse::as_nsobject(Self) -> @Foundation.NSObject
+pub fn NFCVASResponse::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] NFCVASResponse::automatically_notifies_observers_for_key(S) -> Bool
+pub fn NFCVASResponse::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn NFCVASResponse::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] NFCVASResponse::cast(S) -> Self?
+pub fn NFCVASResponse::class() -> @Objc2Runtime.Class
+pub fn NFCVASResponse::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn NFCVASResponse::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn NFCVASResponse::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn NFCVASResponse::debug_description() -> String?
+pub fn NFCVASResponse::description() -> String?
+pub fn NFCVASResponse::equal(Self, Self) -> Bool
+pub fn NFCVASResponse::from_object(@Objc2Runtime.Object) -> Self
+pub fn NFCVASResponse::hash() -> UInt64
+pub fn NFCVASResponse::hash_combine(Self, Hasher) -> Unit
+pub fn NFCVASResponse::init(Self) -> Self
+pub fn NFCVASResponse::initialize() -> Unit
+pub fn NFCVASResponse::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn NFCVASResponse::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn NFCVASResponse::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] NFCVASResponse::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn NFCVASResponse::load() -> Unit
+pub fn NFCVASResponse::mobile_token(Self) -> @Foundation.NSData
+pub fn NFCVASResponse::new() -> Self
+pub fn NFCVASResponse::not_equal(Self, Self) -> Bool
+pub fn NFCVASResponse::output(Self, &Logger) -> Unit
+pub fn NFCVASResponse::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn NFCVASResponse::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn NFCVASResponse::set_version(Int64) -> Unit
+pub fn NFCVASResponse::static_class() -> @Objc2Runtime.Class?
+pub fn NFCVASResponse::status(Self) -> NFCVASErrorCode
+pub fn NFCVASResponse::superclass() -> @Objc2Runtime.Class
+pub fn NFCVASResponse::tap(Self, (Self) -> Unit) -> Self
+pub fn NFCVASResponse::to_string(Self) -> String
+pub fn NFCVASResponse::use_stored_accessor() -> Bool
+pub fn NFCVASResponse::vas_data(Self) -> @Foundation.NSData
+pub fn NFCVASResponse::version() -> Int64
+pub impl Eq for NFCVASResponse
+pub impl Hash for NFCVASResponse
+pub impl Show for NFCVASResponse
+pub impl IsNFCVASResponse for NFCVASResponse
+pub impl @Foundation.IsNSObject for NFCVASResponse
+pub impl @Objc2Runtime.ObjCObject for NFCVASResponse
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsNFCFeliCaTag {
+  fn as_nfcfelicatag(Self) -> NFCFeliCaTag
+}
+
+pub(open) trait IsNFCISO15693CustomCommandConfiguration {
+  fn as_nfciso15693customcommandconfiguration(Self) -> NFCISO15693CustomCommandConfiguration
+}
+
+pub(open) trait IsNFCISO15693ReadMultipleBlocksConfiguration {
+  fn as_nfciso15693readmultipleblocksconfiguration(Self) -> NFCISO15693ReadMultipleBlocksConfiguration
+}
+
+pub(open) trait IsNFCISO15693ReaderSession {
+  fn as_nfciso15693readersession(Self) -> NFCISO15693ReaderSession
+}
+
+pub(open) trait IsNFCISO15693Tag {
+  fn as_nfciso15693tag(Self) -> NFCISO15693Tag
+}
+
+pub(open) trait IsNFCISO7816APDU {
+  fn as_nfciso7816apdu(Self) -> NFCISO7816APDU
+}
+
+pub(open) trait IsNFCISO7816Tag {
+  fn as_nfciso7816tag(Self) -> NFCISO7816Tag
+}
+
+pub(open) trait IsNFCMiFareTag {
+  fn as_nfcmifaretag(Self) -> NFCMiFareTag
+}
+
+pub(open) trait IsNFCNDEFMessage {
+  fn as_nfcndefmessage(Self) -> NFCNDEFMessage
+}
+
+pub(open) trait IsNFCNDEFPayload {
+  fn as_nfcndefpayload(Self) -> NFCNDEFPayload
+}
+
+pub(open) trait IsNFCNDEFReaderSession {
+  fn as_nfcndefreadersession(Self) -> NFCNDEFReaderSession
+}
+
+pub(open) trait IsNFCNDEFReaderSessionDelegate {
+  fn as_nfcndefreadersessiondelegate(Self) -> NFCNDEFReaderSessionDelegate
+}
+
+pub(open) trait IsNFCNDEFTag {
+  fn as_nfcndeftag(Self) -> NFCNDEFTag
+}
+
+pub(open) trait IsNFCPaymentTagReaderSession {
+  fn as_nfcpaymenttagreadersession(Self) -> NFCPaymentTagReaderSession
+}
+
+pub(open) trait IsNFCReaderSession {
+  fn as_nfcreadersession(Self) -> NFCReaderSession
+}
+
+pub(open) trait IsNFCReaderSessionDelegate {
+  fn as_nfcreadersessiondelegate(Self) -> NFCReaderSessionDelegate
+}
+
+pub(open) trait IsNFCTag {
+  fn as_nfctag(Self) -> NFCTag
+}
+
+pub(open) trait IsNFCTagCommandConfiguration {
+  fn as_nfctagcommandconfiguration(Self) -> NFCTagCommandConfiguration
+}
+
+pub(open) trait IsNFCTagReaderSession {
+  fn as_nfctagreadersession(Self) -> NFCTagReaderSession
+}
+
+pub(open) trait IsNFCTagReaderSessionConfiguration {
+  fn as_nfctagreadersessionconfiguration(Self) -> NFCTagReaderSessionConfiguration
+}
+
+pub(open) trait IsNFCTagReaderSessionDelegate {
+  fn as_nfctagreadersessiondelegate(Self) -> NFCTagReaderSessionDelegate
+}
+
+pub(open) trait IsNFCVASCommandConfiguration {
+  fn as_nfcvascommandconfiguration(Self) -> NFCVASCommandConfiguration
+}
+
+pub(open) trait IsNFCVASReaderSession {
+  fn as_nfcvasreadersession(Self) -> NFCVASReaderSession
+}
+
+pub(open) trait IsNFCVASReaderSessionDelegate {
+  fn as_nfcvasreadersessiondelegate(Self) -> NFCVASReaderSessionDelegate
+}
+
+pub(open) trait IsNFCVASResponse {
+  fn as_nfcvasresponse(Self) -> NFCVASResponse
+}

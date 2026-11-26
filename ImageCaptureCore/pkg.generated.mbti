@@ -1,0 +1,2722 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/ImageCaptureCore"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/objc2/CoreFoundation",
+  "opraying/objc2/CoreGraphics",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Objc2Runtime",
+}
+
+// Values
+pub const ICDeviceLocationTypeBluetooth : UInt64 = 2048
+
+pub const ICDeviceLocationTypeBonjour : UInt64 = 1024
+
+pub const ICDeviceLocationTypeLocal : UInt64 = 256
+
+pub const ICDeviceLocationTypeMaskBluetooth : UInt64 = 2048
+
+pub const ICDeviceLocationTypeMaskBonjour : UInt64 = 1024
+
+pub const ICDeviceLocationTypeMaskLocal : UInt64 = 256
+
+pub const ICDeviceLocationTypeMaskRemote : UInt64 = 65024
+
+pub const ICDeviceLocationTypeMaskShared : UInt64 = 512
+
+pub const ICDeviceLocationTypeShared : UInt64 = 512
+
+pub const ICDeviceTypeCamera : UInt64 = 1
+
+pub const ICDeviceTypeMaskCamera : UInt64 = 1
+
+pub const ICDeviceTypeMaskScanner : UInt64 = 2
+
+pub const ICDeviceTypeScanner : UInt64 = 2
+
+pub const ICEXIFOrientation1 : UInt64 = 1
+
+pub const ICEXIFOrientation2 : UInt64 = 2
+
+pub const ICEXIFOrientation3 : UInt64 = 3
+
+pub const ICEXIFOrientation4 : UInt64 = 4
+
+pub const ICEXIFOrientation5 : UInt64 = 5
+
+pub const ICEXIFOrientation6 : UInt64 = 6
+
+pub const ICEXIFOrientation7 : UInt64 = 7
+
+pub const ICEXIFOrientation8 : UInt64 = 8
+
+pub const ICLegacyReturnCodeCannotYieldDevice : Int64 = -9909
+
+pub const ICLegacyReturnCodeCommunicationErr : Int64 = -9900
+
+pub const ICLegacyReturnCodeDataTypeNotFoundErr : Int64 = -9910
+
+pub const ICLegacyReturnCodeDeviceAlreadyOpenErr : Int64 = -9914
+
+pub const ICLegacyReturnCodeDeviceGUIDNotFoundErr : Int64 = -9916
+
+pub const ICLegacyReturnCodeDeviceIOServicePathNotFoundErr : Int64 = -9917
+
+pub const ICLegacyReturnCodeDeviceInternalErr : Int64 = -9912
+
+pub const ICLegacyReturnCodeDeviceInvalidParamErr : Int64 = -9913
+
+pub const ICLegacyReturnCodeDeviceLocationIDNotFoundErr : Int64 = -9915
+
+pub const ICLegacyReturnCodeDeviceMemoryAllocationErr : Int64 = -9911
+
+pub const ICLegacyReturnCodeDeviceNotFoundErr : Int64 = -9901
+
+pub const ICLegacyReturnCodeDeviceNotOpenErr : Int64 = -9902
+
+pub const ICLegacyReturnCodeDeviceUnsupportedErr : Int64 = -9918
+
+pub const ICLegacyReturnCodeExtensionInternalErr : Int64 = -9920
+
+pub const ICLegacyReturnCodeFileCorruptedErr : Int64 = -9903
+
+pub const ICLegacyReturnCodeFrameworkInternalErr : Int64 = -9919
+
+pub const ICLegacyReturnCodeIOPendingErr : Int64 = -9904
+
+pub const ICLegacyReturnCodeIndexOutOfRangeErr : Int64 = -9907
+
+pub const ICLegacyReturnCodeInvalidObjectErr : Int64 = -9905
+
+pub const ICLegacyReturnCodeInvalidPropertyErr : Int64 = -9906
+
+pub const ICLegacyReturnCodeInvalidSessionErr : Int64 = -9921
+
+pub const ICLegacyReturnCodePropertyTypeNotFoundErr : Int64 = -9908
+
+pub const ICMediaPresentationConvertedAssets : UInt64 = 1
+
+pub const ICMediaPresentationOriginalAssets : UInt64 = 2
+
+pub const ICReturnCodeDeleteOffset : Int64 = -21150
+
+pub const ICReturnCodeDeviceConnection : Int64 = -21400
+
+pub const ICReturnCodeDeviceOffset : Int64 = -21350
+
+pub const ICReturnCodeDownloadOffset : Int64 = -21100
+
+pub const ICReturnCodeExFATOffset : Int64 = -21200
+
+pub const ICReturnCodeMetadataOffset : Int64 = -21050
+
+pub const ICReturnCodeObjectCouldNotBeRead : Int64 = -21448
+
+pub const ICReturnCodeObjectDataEmpty : Int64 = -21447
+
+pub const ICReturnCodeObjectDataOffsetInvalid : Int64 = -21449
+
+pub const ICReturnCodeObjectDataRequestTooLarge : Int64 = -21446
+
+pub const ICReturnCodeObjectDoesNotExist : Int64 = -21450
+
+pub const ICReturnCodeObjectOffset : Int64 = -21450
+
+pub const ICReturnCodePTPOffset : Int64 = -21250
+
+pub const ICReturnCodeSystemOffset : Int64 = -21300
+
+pub const ICReturnCodeThumbnailOffset : Int64 = -21000
+
+pub const ICReturnCommunicationTimedOut : Int64 = -9923
+
+pub const ICReturnConnectionClosedSessionSuddenly : Int64 = -21349
+
+pub const ICReturnConnectionDriverExited : Int64 = -21350
+
+pub const ICReturnConnectionEjectFailed : Int64 = -21346
+
+pub const ICReturnConnectionEjectedSuddenly : Int64 = -21348
+
+pub const ICReturnConnectionFailedToOpen : Int64 = -21345
+
+pub const ICReturnConnectionFailedToOpenDevice : Int64 = -21344
+
+pub const ICReturnConnectionNotAuthorizedToOpenDevice : Int64 = -21343
+
+pub const ICReturnConnectionSessionAlreadyOpen : Int64 = -21347
+
+pub const ICReturnDeleteFilesCanceled : Int64 = -9942
+
+pub const ICReturnDeleteFilesFailed : Int64 = -9941
+
+pub const ICReturnDeviceCommandGeneralFailure : Int64 = -9955
+
+pub const ICReturnDeviceCouldNotPair : Int64 = -9951
+
+pub const ICReturnDeviceCouldNotUnpair : Int64 = -9952
+
+pub const ICReturnDeviceFailedToCloseSession : Int64 = -9928
+
+pub const ICReturnDeviceFailedToCompleteTransfer : Int64 = -9956
+
+pub const ICReturnDeviceFailedToOpenSession : Int64 = -9927
+
+pub const ICReturnDeviceFailedToSendData : Int64 = -9957
+
+pub const ICReturnDeviceFailedToTakePicture : Int64 = -9944
+
+pub const ICReturnDeviceIsBusyEnumerating : Int64 = -9954
+
+pub const ICReturnDeviceIsPasscodeLocked : Int64 = -9943
+
+pub const ICReturnDeviceNeedsCredentials : Int64 = -9953
+
+pub const ICReturnDeviceSoftwareInstallationCanceled : Int64 = -9948
+
+pub const ICReturnDeviceSoftwareInstallationCompleted : Int64 = -9947
+
+pub const ICReturnDeviceSoftwareInstallationFailed : Int64 = -9949
+
+pub const ICReturnDeviceSoftwareIsBeingInstalled : Int64 = -9946
+
+pub const ICReturnDeviceSoftwareNotAvailable : Int64 = -9950
+
+pub const ICReturnDeviceSoftwareNotInstalled : Int64 = -9945
+
+pub const ICReturnDownloadCanceled : Int64 = -9937
+
+pub const ICReturnDownloadFailed : Int64 = -9934
+
+pub const ICReturnDownloadFileWritable : Int64 = -21099
+
+pub const ICReturnDownloadPathInvalid : Int64 = -21100
+
+pub const ICReturnExFATVolumeInvalid : Int64 = 21200
+
+pub const ICReturnFailedToCompletePassThroughCommand : Int64 = -9936
+
+pub const ICReturnFailedToCompleteSendMessageRequest : Int64 = -9940
+
+pub const ICReturnFailedToDisabeTethering : Int64 = -9939
+
+pub const ICReturnFailedToEnabeTethering : Int64 = -9938
+
+pub const ICReturnInvalidParam : Int64 = -9922
+
+pub const ICReturnMetadataAlreadyFetching : Int64 = -20149
+
+pub const ICReturnMetadataCanceled : Int64 = -20148
+
+pub const ICReturnMetadataInvalid : Int64 = -20147
+
+pub const ICReturnMetadataNotAvailable : Int64 = -20150
+
+pub const ICReturnMultiErrorDictionary : Int64 = -30000
+
+pub const ICReturnPTPFailedToSendCommand : Int64 = -21250
+
+pub const ICReturnPTPNotAuthorizedToSendCommand : Int64 = -21249
+
+pub const ICReturnReceivedUnsolicitedScannerErrorInfo : Int64 = -9933
+
+pub const ICReturnReceivedUnsolicitedScannerStatusInfo : Int64 = -9932
+
+pub const ICReturnScanOperationCanceled : Int64 = -9924
+
+pub const ICReturnScannerFailedToCompleteOverviewScan : Int64 = -9930
+
+pub const ICReturnScannerFailedToCompleteScan : Int64 = -9931
+
+pub const ICReturnScannerFailedToSelectFunctionalUnit : Int64 = -9929
+
+pub const ICReturnScannerInUseByLocalUser : Int64 = -9925
+
+pub const ICReturnScannerInUseByRemoteUser : Int64 = -9926
+
+pub const ICReturnSessionNotOpened : Int64 = -9958
+
+pub const ICReturnSuccess : Int64 = 0
+
+pub const ICReturnThumbnailAlreadyFetching : Int64 = -20999
+
+pub const ICReturnThumbnailCanceled : Int64 = -20098
+
+pub const ICReturnThumbnailInvalid : Int64 = -20097
+
+pub const ICReturnThumbnailNotAvailable : Int64 = -21000
+
+pub const ICReturnUploadFailed : Int64 = -9935
+
+pub const ICScannerBitDepth16Bits : UInt64 = 16
+
+pub const ICScannerBitDepth1Bit : UInt64 = 1
+
+pub const ICScannerBitDepth8Bits : UInt64 = 8
+
+pub const ICScannerColorDataFormatTypeChunky : UInt64 = 0
+
+pub const ICScannerColorDataFormatTypePlanar : UInt64 = 1
+
+pub const ICScannerDocumentType10 : UInt64 = 25
+
+pub const ICScannerDocumentType10R : UInt64 = 67
+
+pub const ICScannerDocumentType110 : UInt64 = 72
+
+pub const ICScannerDocumentType11R : UInt64 = 69
+
+pub const ICScannerDocumentType12R : UInt64 = 70
+
+pub const ICScannerDocumentType135 : UInt64 = 76
+
+pub const ICScannerDocumentType2A0 : UInt64 = 18
+
+pub const ICScannerDocumentType3R : UInt64 = 61
+
+pub const ICScannerDocumentType4A0 : UInt64 = 17
+
+pub const ICScannerDocumentType4R : UInt64 = 62
+
+pub const ICScannerDocumentType5R : UInt64 = 63
+
+pub const ICScannerDocumentType6R : UInt64 = 64
+
+pub const ICScannerDocumentType8R : UInt64 = 65
+
+pub const ICScannerDocumentTypeA0 : UInt64 = 19
+
+pub const ICScannerDocumentTypeA1 : UInt64 = 20
+
+pub const ICScannerDocumentTypeA2 : UInt64 = 21
+
+pub const ICScannerDocumentTypeA3 : UInt64 = 11
+
+pub const ICScannerDocumentTypeA4 : UInt64 = 1
+
+pub const ICScannerDocumentTypeA5 : UInt64 = 5
+
+pub const ICScannerDocumentTypeA6 : UInt64 = 13
+
+pub const ICScannerDocumentTypeA7 : UInt64 = 22
+
+pub const ICScannerDocumentTypeA8 : UInt64 = 23
+
+pub const ICScannerDocumentTypeA9 : UInt64 = 24
+
+pub const ICScannerDocumentTypeAPSC : UInt64 = 74
+
+pub const ICScannerDocumentTypeAPSH : UInt64 = 73
+
+pub const ICScannerDocumentTypeAPSP : UInt64 = 75
+
+pub const ICScannerDocumentTypeB5 : UInt64 = 2
+
+pub const ICScannerDocumentTypeBusinessCard : UInt64 = 53
+
+pub const ICScannerDocumentTypeC0 : UInt64 = 44
+
+pub const ICScannerDocumentTypeC1 : UInt64 = 45
+
+pub const ICScannerDocumentTypeC10 : UInt64 = 51
+
+pub const ICScannerDocumentTypeC2 : UInt64 = 46
+
+pub const ICScannerDocumentTypeC3 : UInt64 = 47
+
+pub const ICScannerDocumentTypeC4 : UInt64 = 14
+
+pub const ICScannerDocumentTypeC5 : UInt64 = 15
+
+pub const ICScannerDocumentTypeC6 : UInt64 = 16
+
+pub const ICScannerDocumentTypeC7 : UInt64 = 48
+
+pub const ICScannerDocumentTypeC8 : UInt64 = 49
+
+pub const ICScannerDocumentTypeC9 : UInt64 = 50
+
+pub const ICScannerDocumentTypeDefault : UInt64 = 0
+
+pub const ICScannerDocumentTypeE : UInt64 = 60
+
+pub const ICScannerDocumentTypeISOB0 : UInt64 = 26
+
+pub const ICScannerDocumentTypeISOB1 : UInt64 = 27
+
+pub const ICScannerDocumentTypeISOB10 : UInt64 = 33
+
+pub const ICScannerDocumentTypeISOB2 : UInt64 = 28
+
+pub const ICScannerDocumentTypeISOB3 : UInt64 = 12
+
+pub const ICScannerDocumentTypeISOB4 : UInt64 = 6
+
+pub const ICScannerDocumentTypeISOB5 : UInt64 = 29
+
+pub const ICScannerDocumentTypeISOB6 : UInt64 = 7
+
+pub const ICScannerDocumentTypeISOB7 : UInt64 = 30
+
+pub const ICScannerDocumentTypeISOB8 : UInt64 = 31
+
+pub const ICScannerDocumentTypeISOB9 : UInt64 = 32
+
+pub const ICScannerDocumentTypeJISB0 : UInt64 = 34
+
+pub const ICScannerDocumentTypeJISB1 : UInt64 = 35
+
+pub const ICScannerDocumentTypeJISB10 : UInt64 = 43
+
+pub const ICScannerDocumentTypeJISB2 : UInt64 = 36
+
+pub const ICScannerDocumentTypeJISB3 : UInt64 = 37
+
+pub const ICScannerDocumentTypeJISB4 : UInt64 = 38
+
+pub const ICScannerDocumentTypeJISB6 : UInt64 = 39
+
+pub const ICScannerDocumentTypeJISB7 : UInt64 = 40
+
+pub const ICScannerDocumentTypeJISB8 : UInt64 = 41
+
+pub const ICScannerDocumentTypeJISB9 : UInt64 = 42
+
+pub const ICScannerDocumentTypeLF : UInt64 = 78
+
+pub const ICScannerDocumentTypeMF : UInt64 = 77
+
+pub const ICScannerDocumentTypeS10R : UInt64 = 68
+
+pub const ICScannerDocumentTypeS12R : UInt64 = 71
+
+pub const ICScannerDocumentTypeS8R : UInt64 = 66
+
+pub const ICScannerDocumentTypeUSExecutive : UInt64 = 10
+
+pub const ICScannerDocumentTypeUSLedger : UInt64 = 9
+
+pub const ICScannerDocumentTypeUSLegal : UInt64 = 4
+
+pub const ICScannerDocumentTypeUSLetter : UInt64 = 3
+
+pub const ICScannerDocumentTypeUSStatement : UInt64 = 52
+
+pub const ICScannerFeatureTypeBoolean : UInt64 = 2
+
+pub const ICScannerFeatureTypeEnumeration : UInt64 = 0
+
+pub const ICScannerFeatureTypeRange : UInt64 = 1
+
+pub const ICScannerFeatureTypeTemplate : UInt64 = 3
+
+pub const ICScannerFunctionalUnitStateOverviewScanInProgress : UInt64 = 4
+
+pub const ICScannerFunctionalUnitStateReady : UInt64 = 1
+
+pub const ICScannerFunctionalUnitStateScanInProgress : UInt64 = 2
+
+pub const ICScannerFunctionalUnitTypeDocumentFeeder : UInt64 = 3
+
+pub const ICScannerFunctionalUnitTypeFlatbed : UInt64 = 0
+
+pub const ICScannerFunctionalUnitTypeNegativeTransparency : UInt64 = 2
+
+pub const ICScannerFunctionalUnitTypePositiveTransparency : UInt64 = 1
+
+pub const ICScannerMeasurementUnitCentimeters : UInt64 = 1
+
+pub const ICScannerMeasurementUnitInches : UInt64 = 0
+
+pub const ICScannerMeasurementUnitPicas : UInt64 = 2
+
+pub const ICScannerMeasurementUnitPixels : UInt64 = 5
+
+pub const ICScannerMeasurementUnitPoints : UInt64 = 3
+
+pub const ICScannerMeasurementUnitTwips : UInt64 = 4
+
+pub const ICScannerPixelDataTypeBW : UInt64 = 0
+
+pub const ICScannerPixelDataTypeCIEXYZ : UInt64 = 8
+
+pub const ICScannerPixelDataTypeCMY : UInt64 = 4
+
+pub const ICScannerPixelDataTypeCMYK : UInt64 = 5
+
+pub const ICScannerPixelDataTypeGray : UInt64 = 1
+
+pub const ICScannerPixelDataTypePalette : UInt64 = 3
+
+pub const ICScannerPixelDataTypeRGB : UInt64 = 2
+
+pub const ICScannerPixelDataTypeYUV : UInt64 = 6
+
+pub const ICScannerPixelDataTypeYUVK : UInt64 = 7
+
+pub const ICScannerTransferModeFileBased : UInt64 = 0
+
+pub const ICScannerTransferModeMemoryBased : UInt64 = 1
+
+pub fn ic_authorization_status_authorized() -> String?
+
+pub fn ic_authorization_status_denied() -> String?
+
+pub fn ic_authorization_status_not_determined() -> String?
+
+pub fn ic_authorization_status_restricted() -> String?
+
+pub fn ic_button_type_copy() -> String?
+
+pub fn ic_button_type_mail() -> String?
+
+pub fn ic_button_type_print() -> String?
+
+pub fn ic_button_type_scan() -> String?
+
+pub fn ic_button_type_transfer() -> String?
+
+pub fn ic_button_type_web() -> String?
+
+pub fn ic_camera_device_can_accept_ptp_commands() -> String?
+
+pub fn ic_camera_device_can_delete_all_files() -> String?
+
+pub fn ic_camera_device_can_delete_one_file() -> String?
+
+pub fn ic_camera_device_can_receive_file() -> String?
+
+pub fn ic_camera_device_can_sync_clock() -> String?
+
+pub fn ic_camera_device_can_take_picture() -> String?
+
+pub fn ic_camera_device_can_take_picture_using_shutter_release_on_camera() -> String?
+
+pub fn ic_camera_device_supports_heif() -> String?
+
+pub fn ic_delete_after_successful_download() -> String?
+
+pub fn ic_delete_canceled() -> String?
+
+pub fn ic_delete_error_canceled() -> String?
+
+pub fn ic_delete_error_device_missing() -> String?
+
+pub fn ic_delete_error_file_missing() -> String?
+
+pub fn ic_delete_error_read_only() -> String?
+
+pub fn ic_delete_failed() -> String?
+
+pub fn ic_delete_successful() -> String?
+
+pub fn ic_device_can_eject_or_disconnect() -> String?
+
+pub fn ic_device_location_description_bluetooth() -> String?
+
+pub fn ic_device_location_description_fire_wire() -> String?
+
+pub fn ic_device_location_description_mass_storage() -> String?
+
+pub fn ic_device_location_description_usb() -> String?
+
+pub fn ic_download_sidecar_files() -> String?
+
+pub fn ic_downloads_directory_url() -> String?
+
+pub fn ic_enumeration_chronological_order() -> String?
+
+pub fn ic_error_domain() -> String?
+
+pub fn ic_image_source_should_cache() -> String?
+
+pub fn ic_image_source_thumbnail_max_pixel_size() -> String?
+
+pub fn ic_localized_status_notification_key() -> String?
+
+pub fn ic_overwrite() -> String?
+
+pub fn ic_run_loop_mode() -> String?
+
+pub fn ic_save_as_filename() -> String?
+
+pub fn ic_saved_ancillary_files() -> String?
+
+pub fn ic_saved_filename() -> String?
+
+pub fn ic_scanner_status_requests_overview_scan() -> String?
+
+pub fn ic_scanner_status_warm_up_done() -> String?
+
+pub fn ic_scanner_status_warming_up() -> String?
+
+pub fn ic_status_code_key() -> String?
+
+pub fn ic_status_notification_key() -> String?
+
+pub fn ic_transport_type_bluetooth() -> String?
+
+pub fn ic_transport_type_ex_fat() -> String?
+
+pub fn ic_transport_type_fire_wire() -> String?
+
+pub fn ic_transport_type_mass_storage() -> String?
+
+pub fn ic_transport_type_proximity() -> String?
+
+pub fn ic_transport_type_tcpip() -> String?
+
+pub fn ic_transport_type_usb() -> String?
+
+pub fn ic_truncate_after_successful_download() -> String?
+
+// Errors
+
+// Types and methods
+pub struct ICCameraDevice(@Objc2Runtime.Object)
+pub fn ICCameraDevice::access_instance_variables_directly() -> Bool
+pub fn ICCameraDevice::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn ICCameraDevice::alloc() -> Self
+pub fn ICCameraDevice::as_iccameradevice(Self) -> Self
+pub fn ICCameraDevice::as_icdevice(Self) -> ICDevice
+pub fn ICCameraDevice::as_nsobject(Self) -> @Foundation.NSObject
+pub fn ICCameraDevice::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] ICCameraDevice::automatically_notifies_observers_for_key(S) -> Bool
+pub fn ICCameraDevice::battery_level(Self) -> UInt64
+pub fn ICCameraDevice::battery_level_available(Self) -> Bool
+pub fn ICCameraDevice::cancel_delete(Self) -> Unit
+pub fn ICCameraDevice::cancel_download(Self) -> Unit
+pub fn ICCameraDevice::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn ICCameraDevice::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] ICCameraDevice::cast(S) -> Self?
+pub fn ICCameraDevice::class() -> @Objc2Runtime.Class
+pub fn ICCameraDevice::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn ICCameraDevice::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn ICCameraDevice::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn ICCameraDevice::content_catalog_percent_completed(Self) -> UInt64
+pub fn ICCameraDevice::contents(Self) -> @Foundation.NSArrayOf[ICCameraItem]?
+pub fn ICCameraDevice::debug_description() -> String?
+pub fn ICCameraDevice::description() -> String?
+pub fn ICCameraDevice::equal(Self, Self) -> Bool
+pub fn[S : @Foundation.ToNSString] ICCameraDevice::files_of_type(Self, S) -> @Foundation.NSArrayOf[@Foundation.NSString]?
+pub fn ICCameraDevice::from_object(@Objc2Runtime.Object) -> Self
+pub fn ICCameraDevice::hash() -> UInt64
+pub fn ICCameraDevice::hash_combine(Self, Hasher) -> Unit
+pub fn ICCameraDevice::i_cloud_photos_enabled(Self) -> Bool
+pub fn ICCameraDevice::init(Self) -> Self
+pub fn ICCameraDevice::initialize() -> Unit
+pub fn ICCameraDevice::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn ICCameraDevice::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn ICCameraDevice::is_access_restricted_apple_device(Self) -> Bool
+pub fn ICCameraDevice::is_ejectable(Self) -> Bool
+pub fn ICCameraDevice::is_locked(Self) -> Bool
+pub fn ICCameraDevice::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] ICCameraDevice::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn ICCameraDevice::load() -> Unit
+pub fn ICCameraDevice::media_files(Self) -> @Foundation.NSArrayOf[ICCameraItem]?
+pub fn ICCameraDevice::media_presentation(Self) -> ICMediaPresentation
+pub fn ICCameraDevice::mount_point(Self) -> String?
+pub fn ICCameraDevice::new() -> Self
+pub fn ICCameraDevice::not_equal(Self, Self) -> Bool
+pub fn ICCameraDevice::output(Self, &Logger) -> Unit
+pub fn ICCameraDevice::ptp_event_handler(Self) -> @Objc2Runtime.Block?
+pub fn ICCameraDevice::request_delete_files(Self, @Foundation.NSArrayOf[ICCameraItem]) -> Unit
+pub fn ICCameraDevice::request_delete_files_delete_failed(Self, @Foundation.NSArrayOf[ICCameraItem], (@Foundation.NSDictionary) -> Unit, (@Foundation.NSDictionary, @Objc2Runtime.CocoaError?) -> Unit) -> @Foundation.NSProgress?
+pub async fn ICCameraDevice::request_delete_files_delete_failed_async(Self, @Foundation.NSArrayOf[ICCameraItem], (@Foundation.NSDictionary) -> Unit) -> @Foundation.NSDictionary? raise @Objc2Runtime.CocoaError
+pub fn ICCameraDevice::request_delete_files_delete_failed_raw(Self, @Foundation.NSArrayOf[ICCameraItem], @Objc2Runtime.Block, @Objc2Runtime.Block) -> @Foundation.NSProgress?
+pub fn ICCameraDevice::request_disable_tethering(Self) -> Unit
+pub fn ICCameraDevice::request_download_file(Self, ICCameraFile, options~ : @Foundation.NSDictionary, download_delegate~ : ICCameraDeviceDownloadDelegate, did_download_selector~ : @Objc2Runtime.Sel, context_info~ : Bytes) -> Unit
+pub fn ICCameraDevice::request_enable_tethering(Self) -> Unit
+pub fn ICCameraDevice::request_read_data_from_file(Self, ICCameraFile, at_offset~ : Int64, length~ : Int64, read_delegate~ : @Foundation.NSObject, did_read_data_selector~ : @Objc2Runtime.Sel, context_info~ : Bytes) -> Unit
+pub fn ICCameraDevice::request_send_ptp_command(Self, @Foundation.NSData, out_data~ : @Foundation.NSData?, completion~ : (@Foundation.NSData, @Foundation.NSData, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn ICCameraDevice::request_send_ptp_command_async(Self, @Foundation.NSData, out_data? : @Foundation.NSData) -> (@Foundation.NSData?, @Foundation.NSData?) raise @Objc2Runtime.CocoaError
+pub fn ICCameraDevice::request_send_ptp_command_out_data_send_command_delegate(Self, @Foundation.NSData, @Foundation.NSData?, @Foundation.NSObject, did_send_command_selector~ : @Objc2Runtime.Sel, context_info~ : Bytes) -> Unit
+pub fn ICCameraDevice::request_send_ptp_command_raw(Self, @Foundation.NSData, out_data~ : @Foundation.NSData?, completion~ : @Objc2Runtime.Block) -> Unit
+pub fn ICCameraDevice::request_sync_clock(Self) -> Unit
+pub fn ICCameraDevice::request_take_picture(Self) -> Unit
+pub fn ICCameraDevice::request_upload_file(Self, @Foundation.NSURL, options~ : @Foundation.NSDictionary, upload_delegate~ : @Foundation.NSObject, did_upload_selector~ : @Objc2Runtime.Sel, context_info~ : Bytes) -> Unit
+pub fn ICCameraDevice::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn ICCameraDevice::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] ICCameraDevice::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn ICCameraDevice::set_media_presentation(Self, ICMediaPresentation) -> Unit
+pub fn ICCameraDevice::set_ptp_event_handler(Self, (@Foundation.NSData) -> Unit) -> Unit
+pub fn ICCameraDevice::set_ptp_event_handler_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn ICCameraDevice::set_version(Int64) -> Unit
+pub fn ICCameraDevice::static_class() -> @Objc2Runtime.Class?
+pub fn ICCameraDevice::superclass() -> @Objc2Runtime.Class
+pub fn ICCameraDevice::tap(Self, (Self) -> Unit) -> Self
+pub fn ICCameraDevice::tethered_capture_enabled(Self) -> Bool
+pub fn ICCameraDevice::time_offset(Self) -> Double
+pub fn ICCameraDevice::to_string(Self) -> String
+pub fn ICCameraDevice::use_stored_accessor() -> Bool
+pub fn ICCameraDevice::version() -> Int64
+pub impl Eq for ICCameraDevice
+pub impl Hash for ICCameraDevice
+pub impl Show for ICCameraDevice
+pub impl @Foundation.IsNSObject for ICCameraDevice
+pub impl IsICCameraDevice for ICCameraDevice
+pub impl IsICDevice for ICCameraDevice
+pub impl @Objc2Runtime.ObjCObject for ICCameraDevice
+
+pub struct ICCameraDeviceDelegate(@Objc2Runtime.Object)
+pub fn ICCameraDeviceDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn ICCameraDeviceDelegate::as_iccameradevicedelegate(Self) -> Self
+pub fn ICCameraDeviceDelegate::as_icdevicedelegate(Self) -> ICDeviceDelegate
+pub fn ICCameraDeviceDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn ICCameraDeviceDelegate::camera_device_did_add_item(Self, ICCameraDevice, ICCameraItem) -> Unit
+pub fn ICCameraDeviceDelegate::camera_device_did_add_items(Self, ICCameraDevice, @Foundation.NSArrayOf[ICCameraItem]) -> Unit
+pub fn ICCameraDeviceDelegate::camera_device_did_change_capability(Self, ICCameraDevice) -> Unit
+pub fn ICCameraDeviceDelegate::camera_device_did_complete_delete_files_with_error(Self, ICCameraDevice, error? : @Foundation.NSError) -> Unit
+pub fn ICCameraDeviceDelegate::camera_device_did_enable_access_restriction(Self, ICDevice) -> Unit
+pub fn ICCameraDeviceDelegate::camera_device_did_receive_metadata(Self, ICCameraDevice, @Foundation.NSDictionary?, for_item~ : ICCameraItem, error? : @Foundation.NSError) -> Unit
+pub fn ICCameraDeviceDelegate::camera_device_did_receive_metadata_for_item(Self, ICCameraDevice, ICCameraItem) -> Unit
+pub fn ICCameraDeviceDelegate::camera_device_did_receive_ptp_event(Self, ICCameraDevice, @Foundation.NSData) -> Unit
+pub fn ICCameraDeviceDelegate::camera_device_did_receive_thumbnail(Self, ICCameraDevice, @CoreGraphics.CGImage?, for_item~ : ICCameraItem, error? : @Foundation.NSError) -> Unit
+pub fn ICCameraDeviceDelegate::camera_device_did_receive_thumbnail_for_item(Self, ICCameraDevice, ICCameraItem) -> Unit
+pub fn ICCameraDeviceDelegate::camera_device_did_remove_access_restriction(Self, ICDevice) -> Unit
+pub fn ICCameraDeviceDelegate::camera_device_did_remove_item(Self, ICCameraDevice, ICCameraItem) -> Unit
+pub fn ICCameraDeviceDelegate::camera_device_did_remove_items(Self, ICCameraDevice, @Foundation.NSArrayOf[ICCameraItem]) -> Unit
+pub fn ICCameraDeviceDelegate::camera_device_did_rename_items(Self, ICCameraDevice, @Foundation.NSArrayOf[ICCameraItem]) -> Unit
+pub fn ICCameraDeviceDelegate::camera_device_should_get_metadata_of_item(Self, ICCameraDevice, ICCameraItem) -> Bool
+pub fn ICCameraDeviceDelegate::camera_device_should_get_thumbnail_of_item(Self, ICCameraDevice, ICCameraItem) -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] ICCameraDeviceDelegate::cast(S) -> Self?
+pub fn ICCameraDeviceDelegate::device_did_become_ready_with_complete_content_catalog(Self, ICCameraDevice) -> Unit
+pub fn ICCameraDeviceDelegate::equal(Self, Self) -> Bool
+pub fn ICCameraDeviceDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn ICCameraDeviceDelegate::hash(Self) -> Int32
+pub fn ICCameraDeviceDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn ICCameraDeviceDelegate::not_equal(Self, Self) -> Bool
+pub fn ICCameraDeviceDelegate::on_camera_device_did_change_capability(@Objc2Runtime.ClassDecl, (Self, ICCameraDevice) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn ICCameraDeviceDelegate::on_camera_device_did_enable_access_restriction(@Objc2Runtime.ClassDecl, (Self, ICDevice) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn ICCameraDeviceDelegate::on_camera_device_did_remove_access_restriction(@Objc2Runtime.ClassDecl, (Self, ICDevice) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn ICCameraDeviceDelegate::on_device_did_become_ready_with_complete_content_catalog(@Objc2Runtime.ClassDecl, (Self, ICCameraDevice) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn ICCameraDeviceDelegate::on_did_add_item(@Objc2Runtime.ClassDecl, (Self, ICCameraDevice, ICCameraItem) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn ICCameraDeviceDelegate::on_did_add_items(@Objc2Runtime.ClassDecl, (Self, ICCameraDevice, @Foundation.NSArray) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn ICCameraDeviceDelegate::on_did_complete_delete_files_with_error(@Objc2Runtime.ClassDecl, (Self, ICCameraDevice, @Foundation.NSError?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn ICCameraDeviceDelegate::on_did_receive_metadata(@Objc2Runtime.ClassDecl, (Self, ICCameraDevice, @Foundation.NSDictionary?, ICCameraItem, @Foundation.NSError?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn ICCameraDeviceDelegate::on_did_receive_metadata_for_item(@Objc2Runtime.ClassDecl, (Self, ICCameraDevice, ICCameraItem) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn ICCameraDeviceDelegate::on_did_receive_ptp_event(@Objc2Runtime.ClassDecl, (Self, ICCameraDevice, @Foundation.NSData) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn ICCameraDeviceDelegate::on_did_receive_thumbnail(@Objc2Runtime.ClassDecl, (Self, ICCameraDevice, @CoreGraphics.CGImage?, ICCameraItem, @Foundation.NSError?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn ICCameraDeviceDelegate::on_did_receive_thumbnail_for_item(@Objc2Runtime.ClassDecl, (Self, ICCameraDevice, ICCameraItem) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn ICCameraDeviceDelegate::on_did_remove_item(@Objc2Runtime.ClassDecl, (Self, ICCameraDevice, ICCameraItem) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn ICCameraDeviceDelegate::on_did_remove_items(@Objc2Runtime.ClassDecl, (Self, ICCameraDevice, @Foundation.NSArray) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn ICCameraDeviceDelegate::on_did_rename_items(@Objc2Runtime.ClassDecl, (Self, ICCameraDevice, @Foundation.NSArray) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn ICCameraDeviceDelegate::on_should_get_metadata_of_item(@Objc2Runtime.ClassDecl, (Self, ICCameraDevice, ICCameraItem) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn ICCameraDeviceDelegate::on_should_get_thumbnail_of_item(@Objc2Runtime.ClassDecl, (Self, ICCameraDevice, ICCameraItem) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn ICCameraDeviceDelegate::output(Self, &Logger) -> Unit
+pub fn ICCameraDeviceDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn ICCameraDeviceDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn ICCameraDeviceDelegate::to_string(Self) -> String
+pub impl Eq for ICCameraDeviceDelegate
+pub impl Hash for ICCameraDeviceDelegate
+pub impl Show for ICCameraDeviceDelegate
+pub impl IsICCameraDeviceDelegate for ICCameraDeviceDelegate
+pub impl @Objc2Runtime.ObjCObject for ICCameraDeviceDelegate
+
+pub struct ICCameraDeviceDownloadDelegate(@Objc2Runtime.Object)
+pub fn ICCameraDeviceDownloadDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn ICCameraDeviceDownloadDelegate::as_iccameradevicedownloaddelegate(Self) -> Self
+pub fn ICCameraDeviceDownloadDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] ICCameraDeviceDownloadDelegate::cast(S) -> Self?
+pub fn ICCameraDeviceDownloadDelegate::did_download_file(Self, ICCameraFile, error~ : @Foundation.NSError?, options~ : @Foundation.NSDictionary, context_info~ : Bytes) -> Unit
+pub fn ICCameraDeviceDownloadDelegate::did_receive_download_progress_for_file(Self, ICCameraFile, downloaded_bytes~ : Int64, max_bytes~ : Int64) -> Unit
+pub fn ICCameraDeviceDownloadDelegate::equal(Self, Self) -> Bool
+pub fn ICCameraDeviceDownloadDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn ICCameraDeviceDownloadDelegate::hash(Self) -> Int32
+pub fn ICCameraDeviceDownloadDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn ICCameraDeviceDownloadDelegate::not_equal(Self, Self) -> Bool
+pub fn ICCameraDeviceDownloadDelegate::on_did_download_file(@Objc2Runtime.ClassDecl, (Self, ICCameraFile, @Foundation.NSError?, @Foundation.NSDictionary, @Objc2Runtime.Ptr) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn ICCameraDeviceDownloadDelegate::on_did_receive_download_progress_for_file(@Objc2Runtime.ClassDecl, (Self, ICCameraFile, Int64, Int64) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn ICCameraDeviceDownloadDelegate::output(Self, &Logger) -> Unit
+pub fn ICCameraDeviceDownloadDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn ICCameraDeviceDownloadDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn ICCameraDeviceDownloadDelegate::to_string(Self) -> String
+pub impl Eq for ICCameraDeviceDownloadDelegate
+pub impl Hash for ICCameraDeviceDownloadDelegate
+pub impl Show for ICCameraDeviceDownloadDelegate
+pub impl IsICCameraDeviceDownloadDelegate for ICCameraDeviceDownloadDelegate
+pub impl @Objc2Runtime.ObjCObject for ICCameraDeviceDownloadDelegate
+
+pub struct ICCameraFile(@Objc2Runtime.Object)
+pub fn ICCameraFile::access_instance_variables_directly() -> Bool
+pub fn ICCameraFile::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn ICCameraFile::alloc() -> Self
+pub fn ICCameraFile::as_iccamerafile(Self) -> Self
+pub fn ICCameraFile::as_iccameraitem(Self) -> ICCameraItem
+pub fn ICCameraFile::as_nsobject(Self) -> @Foundation.NSObject
+pub fn ICCameraFile::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] ICCameraFile::automatically_notifies_observers_for_key(S) -> Bool
+pub fn ICCameraFile::burst_favorite(Self) -> Bool
+pub fn ICCameraFile::burst_picked(Self) -> Bool
+pub fn ICCameraFile::burst_uuid(Self) -> String?
+pub fn ICCameraFile::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn ICCameraFile::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] ICCameraFile::cast(S) -> Self?
+pub fn ICCameraFile::class() -> @Objc2Runtime.Class
+pub fn ICCameraFile::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn ICCameraFile::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn ICCameraFile::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn ICCameraFile::created_filename(Self) -> String?
+pub fn ICCameraFile::debug_description() -> String?
+pub fn ICCameraFile::description() -> String?
+pub fn ICCameraFile::duration(Self) -> Double
+pub fn ICCameraFile::equal(Self, Self) -> Bool
+pub fn ICCameraFile::exif_creation_date(Self) -> @Foundation.NSDate?
+pub fn ICCameraFile::exif_modification_date(Self) -> @Foundation.NSDate?
+pub fn ICCameraFile::file_creation_date(Self) -> @Foundation.NSDate?
+pub fn ICCameraFile::file_modification_date(Self) -> @Foundation.NSDate?
+pub fn ICCameraFile::file_size(Self) -> Int64
+pub fn ICCameraFile::fingerprint(Self) -> String?
+pub fn ICCameraFile::fingerprint_for_file_at_url(@Foundation.NSURL) -> String?
+pub fn ICCameraFile::first_picked(Self) -> Bool
+pub fn ICCameraFile::from_object(@Objc2Runtime.Object) -> Self
+pub fn ICCameraFile::gps_string(Self) -> String?
+pub fn ICCameraFile::group_uuid(Self) -> String?
+pub fn ICCameraFile::hash() -> UInt64
+pub fn ICCameraFile::hash_combine(Self, Hasher) -> Unit
+pub fn ICCameraFile::height(Self) -> Int64
+pub fn ICCameraFile::high_framerate(Self) -> Bool
+pub fn ICCameraFile::init(Self) -> Self
+pub fn ICCameraFile::initialize() -> Unit
+pub fn ICCameraFile::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn ICCameraFile::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn ICCameraFile::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] ICCameraFile::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn ICCameraFile::load() -> Unit
+pub fn ICCameraFile::new() -> Self
+pub fn ICCameraFile::not_equal(Self, Self) -> Bool
+pub fn ICCameraFile::orientation(Self) -> ICEXIFOrientationType
+pub fn ICCameraFile::original_filename(Self) -> String?
+pub fn ICCameraFile::originating_asset_id(Self) -> String?
+pub fn ICCameraFile::output(Self, &Logger) -> Unit
+pub fn ICCameraFile::paired_raw_image(Self) -> Self?
+pub fn ICCameraFile::related_uuid(Self) -> String?
+pub fn ICCameraFile::request_download_with_options(Self, @Foundation.NSDictionary?, (@Foundation.NSString?, @Objc2Runtime.CocoaError?) -> Unit) -> @Foundation.NSProgress?
+pub async fn ICCameraFile::request_download_with_options_async(Self, @Foundation.NSDictionary?) -> String? raise @Objc2Runtime.CocoaError
+pub fn ICCameraFile::request_download_with_options_raw(Self, @Foundation.NSDictionary?, @Objc2Runtime.Block) -> @Foundation.NSProgress?
+pub fn ICCameraFile::request_fingerprint(Self, (@Foundation.NSString?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn ICCameraFile::request_fingerprint_async(Self) -> String? raise @Objc2Runtime.CocoaError
+pub fn ICCameraFile::request_fingerprint_async_available() -> Bool
+pub fn ICCameraFile::request_fingerprint_raw(Self, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ICCameraFile::request_fingerprint_raw_available() -> Bool
+pub fn ICCameraFile::request_metadata_dictionary_with_options(Self, @Foundation.NSDictionary?, (@Foundation.NSDictionary?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn ICCameraFile::request_metadata_dictionary_with_options_async(Self, @Foundation.NSDictionary?) -> @Foundation.NSDictionary? raise @Objc2Runtime.CocoaError
+pub fn ICCameraFile::request_metadata_dictionary_with_options_raw(Self, @Foundation.NSDictionary?, @Objc2Runtime.Block) -> Unit
+pub fn ICCameraFile::request_read_data_at_offset(Self, Int64, length~ : Int64, completion~ : (@Foundation.NSData?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn ICCameraFile::request_read_data_at_offset_async(Self, Int64, length~ : Int64) -> @Foundation.NSData? raise @Objc2Runtime.CocoaError
+pub fn ICCameraFile::request_read_data_at_offset_raw(Self, Int64, length~ : Int64, completion~ : @Objc2Runtime.Block) -> Unit
+pub fn ICCameraFile::request_security_scoped_url(Self, (@Foundation.NSURL?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn ICCameraFile::request_security_scoped_url_async(Self) -> @Foundation.NSURL? raise @Objc2Runtime.CocoaError
+pub fn ICCameraFile::request_security_scoped_url_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn ICCameraFile::request_thumbnail_data_with_options(Self, @Foundation.NSDictionary?, (@Foundation.NSData?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn ICCameraFile::request_thumbnail_data_with_options_async(Self, @Foundation.NSDictionary?) -> @Foundation.NSData? raise @Objc2Runtime.CocoaError
+pub fn ICCameraFile::request_thumbnail_data_with_options_raw(Self, @Foundation.NSDictionary?, @Objc2Runtime.Block) -> Unit
+pub fn ICCameraFile::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn ICCameraFile::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] ICCameraFile::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn ICCameraFile::set_orientation(Self, ICEXIFOrientationType) -> Unit
+pub fn ICCameraFile::set_version(Int64) -> Unit
+pub fn ICCameraFile::sidecar_files(Self) -> @Foundation.NSArrayOf[ICCameraItem]?
+pub fn ICCameraFile::static_class() -> @Objc2Runtime.Class?
+pub fn ICCameraFile::superclass() -> @Objc2Runtime.Class
+pub fn ICCameraFile::tap(Self, (Self) -> Unit) -> Self
+pub fn ICCameraFile::time_lapse(Self) -> Bool
+pub fn ICCameraFile::to_string(Self) -> String
+pub fn ICCameraFile::use_stored_accessor() -> Bool
+pub fn ICCameraFile::version() -> Int64
+pub fn ICCameraFile::width(Self) -> Int64
+pub impl Eq for ICCameraFile
+pub impl Hash for ICCameraFile
+pub impl Show for ICCameraFile
+pub impl @Foundation.IsNSObject for ICCameraFile
+pub impl IsICCameraFile for ICCameraFile
+pub impl IsICCameraItem for ICCameraFile
+pub impl @Objc2Runtime.ObjCObject for ICCameraFile
+
+pub struct ICCameraFolder(@Objc2Runtime.Object)
+pub fn ICCameraFolder::access_instance_variables_directly() -> Bool
+pub fn ICCameraFolder::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn ICCameraFolder::alloc() -> Self
+pub fn ICCameraFolder::as_iccamerafolder(Self) -> Self
+pub fn ICCameraFolder::as_iccameraitem(Self) -> ICCameraItem
+pub fn ICCameraFolder::as_nsobject(Self) -> @Foundation.NSObject
+pub fn ICCameraFolder::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] ICCameraFolder::automatically_notifies_observers_for_key(S) -> Bool
+pub fn ICCameraFolder::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn ICCameraFolder::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] ICCameraFolder::cast(S) -> Self?
+pub fn ICCameraFolder::class() -> @Objc2Runtime.Class
+pub fn ICCameraFolder::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn ICCameraFolder::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn ICCameraFolder::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn ICCameraFolder::contents(Self) -> @Foundation.NSArrayOf[ICCameraItem]?
+pub fn ICCameraFolder::debug_description() -> String?
+pub fn ICCameraFolder::description() -> String?
+pub fn ICCameraFolder::equal(Self, Self) -> Bool
+pub fn ICCameraFolder::from_object(@Objc2Runtime.Object) -> Self
+pub fn ICCameraFolder::hash() -> UInt64
+pub fn ICCameraFolder::hash_combine(Self, Hasher) -> Unit
+pub fn ICCameraFolder::init(Self) -> Self
+pub fn ICCameraFolder::initialize() -> Unit
+pub fn ICCameraFolder::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn ICCameraFolder::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn ICCameraFolder::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] ICCameraFolder::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn ICCameraFolder::load() -> Unit
+pub fn ICCameraFolder::new() -> Self
+pub fn ICCameraFolder::not_equal(Self, Self) -> Bool
+pub fn ICCameraFolder::output(Self, &Logger) -> Unit
+pub fn ICCameraFolder::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn ICCameraFolder::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] ICCameraFolder::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn ICCameraFolder::set_version(Int64) -> Unit
+pub fn ICCameraFolder::static_class() -> @Objc2Runtime.Class?
+pub fn ICCameraFolder::superclass() -> @Objc2Runtime.Class
+pub fn ICCameraFolder::tap(Self, (Self) -> Unit) -> Self
+pub fn ICCameraFolder::to_string(Self) -> String
+pub fn ICCameraFolder::use_stored_accessor() -> Bool
+pub fn ICCameraFolder::version() -> Int64
+pub impl Eq for ICCameraFolder
+pub impl Hash for ICCameraFolder
+pub impl Show for ICCameraFolder
+pub impl @Foundation.IsNSObject for ICCameraFolder
+pub impl IsICCameraFolder for ICCameraFolder
+pub impl IsICCameraItem for ICCameraFolder
+pub impl @Objc2Runtime.ObjCObject for ICCameraFolder
+
+pub struct ICCameraItem(@Objc2Runtime.Object)
+pub fn ICCameraItem::access_instance_variables_directly() -> Bool
+pub fn ICCameraItem::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn ICCameraItem::alloc() -> Self
+pub fn ICCameraItem::as_iccameraitem(Self) -> Self
+pub fn ICCameraItem::as_nsobject(Self) -> @Foundation.NSObject
+pub fn ICCameraItem::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] ICCameraItem::automatically_notifies_observers_for_key(S) -> Bool
+pub fn ICCameraItem::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn ICCameraItem::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] ICCameraItem::cast(S) -> Self?
+pub fn ICCameraItem::class() -> @Objc2Runtime.Class
+pub fn ICCameraItem::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn ICCameraItem::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn ICCameraItem::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn ICCameraItem::creation_date(Self) -> @Foundation.NSDate?
+pub fn ICCameraItem::debug_description() -> String?
+pub fn ICCameraItem::description() -> String?
+pub fn ICCameraItem::device(Self) -> ICCameraDevice?
+pub fn ICCameraItem::equal(Self, Self) -> Bool
+pub fn ICCameraItem::file_system_path(Self) -> String?
+pub fn ICCameraItem::flush_metadata_cache(Self) -> Unit
+pub fn ICCameraItem::flush_thumbnail_cache(Self) -> Unit
+pub fn ICCameraItem::from_object(@Objc2Runtime.Object) -> Self
+pub fn ICCameraItem::hash() -> UInt64
+pub fn ICCameraItem::hash_combine(Self, Hasher) -> Unit
+pub fn ICCameraItem::init(Self) -> Self
+pub fn ICCameraItem::initialize() -> Unit
+pub fn ICCameraItem::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn ICCameraItem::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn ICCameraItem::is_in_temporary_store(Self) -> Bool
+pub fn ICCameraItem::is_locked(Self) -> Bool
+pub fn ICCameraItem::is_raw(Self) -> Bool
+pub fn ICCameraItem::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] ICCameraItem::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn ICCameraItem::large_thumbnail_if_available(Self) -> @CoreGraphics.CGImage
+pub fn ICCameraItem::load() -> Unit
+pub fn ICCameraItem::metadata(Self) -> @Foundation.NSDictionary?
+pub fn ICCameraItem::metadata_if_available(Self) -> @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSObject]?
+pub fn ICCameraItem::modification_date(Self) -> @Foundation.NSDate?
+pub fn ICCameraItem::name(Self) -> String?
+pub fn ICCameraItem::new() -> Self
+pub fn ICCameraItem::not_equal(Self, Self) -> Bool
+pub fn ICCameraItem::output(Self, &Logger) -> Unit
+pub fn ICCameraItem::parent_folder(Self) -> ICCameraFolder?
+pub fn ICCameraItem::ptp_object_handle(Self) -> UInt32
+pub fn ICCameraItem::request_metadata(Self) -> Unit
+pub fn ICCameraItem::request_thumbnail(Self) -> Unit
+pub fn ICCameraItem::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn ICCameraItem::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] ICCameraItem::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn ICCameraItem::set_version(Int64) -> Unit
+pub fn ICCameraItem::static_class() -> @Objc2Runtime.Class?
+pub fn ICCameraItem::superclass() -> @Objc2Runtime.Class
+pub fn ICCameraItem::tap(Self, (Self) -> Unit) -> Self
+pub fn ICCameraItem::thumbnail(Self) -> @CoreGraphics.CGImage
+pub fn ICCameraItem::thumbnail_if_available(Self) -> @CoreGraphics.CGImage
+pub fn ICCameraItem::to_string(Self) -> String
+pub fn ICCameraItem::use_stored_accessor() -> Bool
+pub fn ICCameraItem::user_data(Self) -> @Foundation.NSMutableDictionary?
+pub fn ICCameraItem::uti(Self) -> String?
+pub fn ICCameraItem::version() -> Int64
+pub fn ICCameraItem::was_added_after_content_catalog_completed(Self) -> Bool
+pub impl Eq for ICCameraItem
+pub impl Hash for ICCameraItem
+pub impl Show for ICCameraItem
+pub impl @Foundation.IsNSObject for ICCameraItem
+pub impl IsICCameraItem for ICCameraItem
+pub impl @Objc2Runtime.ObjCObject for ICCameraItem
+
+pub struct ICDevice(@Objc2Runtime.Object)
+pub fn ICDevice::access_instance_variables_directly() -> Bool
+pub fn ICDevice::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn ICDevice::alloc() -> Self
+pub fn ICDevice::as_icdevice(Self) -> Self
+pub fn ICDevice::as_nsobject(Self) -> @Foundation.NSObject
+pub fn ICDevice::as_object(Self) -> @Objc2Runtime.Object
+pub fn ICDevice::autolaunch_application_path(Self) -> String?
+pub fn[S : @Foundation.ToNSString] ICDevice::automatically_notifies_observers_for_key(S) -> Bool
+pub fn ICDevice::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn ICDevice::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn ICDevice::capabilities(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn[S : @Objc2Runtime.ObjCObject] ICDevice::cast(S) -> Self?
+pub fn ICDevice::class() -> @Objc2Runtime.Class
+pub fn ICDevice::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn ICDevice::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn ICDevice::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn ICDevice::debug_description() -> String?
+pub fn ICDevice::delegate(Self) -> ICDeviceDelegate?
+pub fn ICDevice::description() -> String?
+pub fn ICDevice::equal(Self, Self) -> Bool
+pub fn ICDevice::from_object(@Objc2Runtime.Object) -> Self
+pub fn ICDevice::has_open_session(Self) -> Bool
+pub fn ICDevice::hash() -> UInt64
+pub fn ICDevice::hash_combine(Self, Hasher) -> Unit
+pub fn ICDevice::icon(Self) -> @CoreGraphics.CGImage
+pub fn ICDevice::init(Self) -> Self
+pub fn ICDevice::initialize() -> Unit
+pub fn ICDevice::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn ICDevice::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn ICDevice::is_remote(Self) -> Bool
+pub fn ICDevice::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] ICDevice::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn ICDevice::load() -> Unit
+pub fn ICDevice::location_description(Self) -> String?
+pub fn ICDevice::module_executable_architecture(Self) -> Int32
+pub fn ICDevice::module_path(Self) -> String
+pub fn ICDevice::module_version(Self) -> String?
+pub fn ICDevice::name(Self) -> String?
+pub fn ICDevice::new() -> Self
+pub fn ICDevice::not_equal(Self, Self) -> Bool
+pub fn ICDevice::output(Self, &Logger) -> Unit
+pub fn ICDevice::persistent_id_string(Self) -> String?
+pub fn ICDevice::product_kind(Self) -> String?
+pub fn ICDevice::request_close_session(Self) -> Unit
+pub fn ICDevice::request_close_session_with_options(Self, @Foundation.NSDictionary?, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn ICDevice::request_close_session_with_options_async(Self, @Foundation.NSDictionary?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ICDevice::request_close_session_with_options_raw(Self, @Foundation.NSDictionary?, @Objc2Runtime.Block) -> Unit
+pub fn ICDevice::request_eject(Self) -> Unit
+pub async fn ICDevice::request_eject_async(Self) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ICDevice::request_eject_or_disconnect(Self) -> Unit
+pub fn ICDevice::request_eject_with_completion(Self, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub fn ICDevice::request_eject_with_completion_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn ICDevice::request_open_session(Self) -> Unit
+pub fn ICDevice::request_open_session_with_options(Self, @Foundation.NSDictionary?, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn ICDevice::request_open_session_with_options_async(Self, @Foundation.NSDictionary?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ICDevice::request_open_session_with_options_raw(Self, @Foundation.NSDictionary?, @Objc2Runtime.Block) -> Unit
+pub fn ICDevice::request_send_message(Self, UInt32, out_data~ : @Foundation.NSData, max_returned_data_size~ : UInt32, send_message_delegate~ : @Foundation.NSObject, did_send_message_selector~ : @Objc2Runtime.Sel, context_info~ : Bytes) -> Unit
+pub fn ICDevice::request_yield(Self) -> Unit
+pub fn ICDevice::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn ICDevice::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn ICDevice::serial_number_string(Self) -> String?
+pub fn ICDevice::set_autolaunch_application_path(Self, @Foundation.NSString?) -> Unit
+pub fn ICDevice::set_delegate(Self, ICDeviceDelegate?) -> Unit
+pub fn[S : @Foundation.ToNSString] ICDevice::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn ICDevice::set_version(Int64) -> Unit
+pub fn ICDevice::static_class() -> @Objc2Runtime.Class?
+pub fn ICDevice::superclass() -> @Objc2Runtime.Class
+pub fn ICDevice::system_symbol_name(Self) -> String?
+pub fn ICDevice::tap(Self, (Self) -> Unit) -> Self
+pub fn ICDevice::to_string(Self) -> String
+pub fn ICDevice::transport_type(Self) -> String?
+pub fn ICDevice::type_(Self) -> ICDeviceType
+pub fn ICDevice::usb_location_id(Self) -> Int32
+pub fn ICDevice::usb_product_id(Self) -> Int32
+pub fn ICDevice::usb_vendor_id(Self) -> Int32
+pub fn ICDevice::use_stored_accessor() -> Bool
+pub fn ICDevice::user_data(Self) -> @Foundation.NSMutableDictionary?
+pub fn ICDevice::uuid_string(Self) -> String?
+pub fn ICDevice::version() -> Int64
+pub impl Eq for ICDevice
+pub impl Hash for ICDevice
+pub impl Show for ICDevice
+pub impl @Foundation.IsNSObject for ICDevice
+pub impl IsICDevice for ICDevice
+pub impl @Objc2Runtime.ObjCObject for ICDevice
+
+pub struct ICDeviceBrowser(@Objc2Runtime.Object)
+pub fn ICDeviceBrowser::access_instance_variables_directly() -> Bool
+pub fn ICDeviceBrowser::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn ICDeviceBrowser::alloc() -> Self
+pub fn ICDeviceBrowser::as_icdevicebrowser(Self) -> Self
+pub fn ICDeviceBrowser::as_nsobject(Self) -> @Foundation.NSObject
+pub fn ICDeviceBrowser::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] ICDeviceBrowser::automatically_notifies_observers_for_key(S) -> Bool
+pub fn ICDeviceBrowser::browsed_device_type_mask(Self) -> ICDeviceTypeMask
+pub fn ICDeviceBrowser::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn ICDeviceBrowser::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] ICDeviceBrowser::cast(S) -> Self?
+pub fn ICDeviceBrowser::class() -> @Objc2Runtime.Class
+pub fn ICDeviceBrowser::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn ICDeviceBrowser::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn ICDeviceBrowser::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn ICDeviceBrowser::contents_authorization_status(Self) -> String
+pub fn ICDeviceBrowser::control_authorization_status(Self) -> String
+pub fn ICDeviceBrowser::debug_description() -> String?
+pub fn ICDeviceBrowser::delegate(Self) -> ICDeviceBrowserDelegate?
+pub fn ICDeviceBrowser::description() -> String?
+pub fn ICDeviceBrowser::devices(Self) -> @Foundation.NSArrayOf[ICDevice]?
+pub fn ICDeviceBrowser::equal(Self, Self) -> Bool
+pub fn ICDeviceBrowser::from_object(@Objc2Runtime.Object) -> Self
+pub fn ICDeviceBrowser::hash() -> UInt64
+pub fn ICDeviceBrowser::hash_combine(Self, Hasher) -> Unit
+pub fn ICDeviceBrowser::init(Self) -> Self
+pub fn ICDeviceBrowser::initialize() -> Unit
+pub fn ICDeviceBrowser::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn ICDeviceBrowser::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn ICDeviceBrowser::is_browsing(Self) -> Bool
+pub fn ICDeviceBrowser::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn ICDeviceBrowser::is_suspended(Self) -> Bool
+pub fn[S : @Foundation.ToNSString] ICDeviceBrowser::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn ICDeviceBrowser::load() -> Unit
+pub fn ICDeviceBrowser::new() -> Self
+pub fn ICDeviceBrowser::not_equal(Self, Self) -> Bool
+pub fn ICDeviceBrowser::output(Self, &Logger) -> Unit
+pub fn ICDeviceBrowser::preferred_device(Self) -> ICDevice?
+pub fn ICDeviceBrowser::request_contents_authorization(Self, (@Objc2Runtime.Object) -> Unit) -> Unit
+pub async fn ICDeviceBrowser::request_contents_authorization_async(Self) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError
+pub fn ICDeviceBrowser::request_contents_authorization_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn ICDeviceBrowser::request_control_authorization(Self, (@Objc2Runtime.Object) -> Unit) -> Unit
+pub async fn ICDeviceBrowser::request_control_authorization_async(Self) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError
+pub fn ICDeviceBrowser::request_control_authorization_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn ICDeviceBrowser::reset_contents_authorization(Self, (@Objc2Runtime.Object) -> Unit) -> Unit
+pub async fn ICDeviceBrowser::reset_contents_authorization_async(Self) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError
+pub fn ICDeviceBrowser::reset_contents_authorization_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn ICDeviceBrowser::reset_control_authorization(Self, (@Objc2Runtime.Object) -> Unit) -> Unit
+pub async fn ICDeviceBrowser::reset_control_authorization_async(Self) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError
+pub fn ICDeviceBrowser::reset_control_authorization_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn ICDeviceBrowser::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn ICDeviceBrowser::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn ICDeviceBrowser::set_browsed_device_type_mask(Self, ICDeviceTypeMask) -> Unit
+pub fn ICDeviceBrowser::set_delegate(Self, ICDeviceBrowserDelegate?) -> Unit
+pub fn[S : @Foundation.ToNSString] ICDeviceBrowser::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn ICDeviceBrowser::set_version(Int64) -> Unit
+pub fn ICDeviceBrowser::start(Self) -> Unit
+pub fn ICDeviceBrowser::static_class() -> @Objc2Runtime.Class?
+pub fn ICDeviceBrowser::stop(Self) -> Unit
+pub fn ICDeviceBrowser::superclass() -> @Objc2Runtime.Class
+pub fn ICDeviceBrowser::tap(Self, (Self) -> Unit) -> Self
+pub fn ICDeviceBrowser::to_string(Self) -> String
+pub fn ICDeviceBrowser::use_stored_accessor() -> Bool
+pub fn ICDeviceBrowser::version() -> Int64
+pub impl Eq for ICDeviceBrowser
+pub impl Hash for ICDeviceBrowser
+pub impl Show for ICDeviceBrowser
+pub impl @Foundation.IsNSObject for ICDeviceBrowser
+pub impl IsICDeviceBrowser for ICDeviceBrowser
+pub impl @Objc2Runtime.ObjCObject for ICDeviceBrowser
+
+pub struct ICDeviceBrowserDelegate(@Objc2Runtime.Object)
+pub fn ICDeviceBrowserDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn ICDeviceBrowserDelegate::as_icdevicebrowserdelegate(Self) -> Self
+pub fn ICDeviceBrowserDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] ICDeviceBrowserDelegate::cast(S) -> Self?
+pub fn ICDeviceBrowserDelegate::device_browser_device_did_change_name(Self, ICDeviceBrowser, ICDevice) -> Unit
+pub fn ICDeviceBrowserDelegate::device_browser_device_did_change_sharing_state(Self, ICDeviceBrowser, ICDevice) -> Unit
+pub fn ICDeviceBrowserDelegate::device_browser_did_add_device(Self, ICDeviceBrowser, ICDevice, more_coming~ : Bool) -> Unit
+pub fn ICDeviceBrowserDelegate::device_browser_did_cancel_suspend_operations(Self, ICDeviceBrowser) -> Unit
+pub fn ICDeviceBrowserDelegate::device_browser_did_enumerate_local_devices(Self, ICDeviceBrowser) -> Unit
+pub fn ICDeviceBrowserDelegate::device_browser_did_remove_device(Self, ICDeviceBrowser, ICDevice, more_going~ : Bool) -> Unit
+pub fn ICDeviceBrowserDelegate::device_browser_did_resume_operations(Self, ICDeviceBrowser) -> Unit
+pub fn ICDeviceBrowserDelegate::device_browser_did_suspend_operations(Self, ICDeviceBrowser) -> Unit
+pub fn ICDeviceBrowserDelegate::device_browser_requests_select_device(Self, ICDeviceBrowser, ICDevice) -> Unit
+pub fn ICDeviceBrowserDelegate::device_browser_will_suspend_operations(Self, ICDeviceBrowser) -> Unit
+pub fn ICDeviceBrowserDelegate::equal(Self, Self) -> Bool
+pub fn ICDeviceBrowserDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn ICDeviceBrowserDelegate::hash(Self) -> Int32
+pub fn ICDeviceBrowserDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn ICDeviceBrowserDelegate::not_equal(Self, Self) -> Bool
+pub fn ICDeviceBrowserDelegate::on_device_browser_did_cancel_suspend_operations(@Objc2Runtime.ClassDecl, (Self, ICDeviceBrowser) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn ICDeviceBrowserDelegate::on_device_browser_did_enumerate_local_devices(@Objc2Runtime.ClassDecl, (Self, ICDeviceBrowser) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn ICDeviceBrowserDelegate::on_device_browser_did_resume_operations(@Objc2Runtime.ClassDecl, (Self, ICDeviceBrowser) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn ICDeviceBrowserDelegate::on_device_browser_did_suspend_operations(@Objc2Runtime.ClassDecl, (Self, ICDeviceBrowser) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn ICDeviceBrowserDelegate::on_device_browser_will_suspend_operations(@Objc2Runtime.ClassDecl, (Self, ICDeviceBrowser) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn ICDeviceBrowserDelegate::on_device_did_change_name(@Objc2Runtime.ClassDecl, (Self, ICDeviceBrowser, ICDevice) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn ICDeviceBrowserDelegate::on_device_did_change_sharing_state(@Objc2Runtime.ClassDecl, (Self, ICDeviceBrowser, ICDevice) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn ICDeviceBrowserDelegate::on_did_add_device(@Objc2Runtime.ClassDecl, (Self, ICDeviceBrowser, ICDevice, Bool) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn ICDeviceBrowserDelegate::on_did_remove_device(@Objc2Runtime.ClassDecl, (Self, ICDeviceBrowser, ICDevice, Bool) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn ICDeviceBrowserDelegate::on_requests_select_device(@Objc2Runtime.ClassDecl, (Self, ICDeviceBrowser, ICDevice) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn ICDeviceBrowserDelegate::output(Self, &Logger) -> Unit
+pub fn ICDeviceBrowserDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn ICDeviceBrowserDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn ICDeviceBrowserDelegate::to_string(Self) -> String
+pub impl Eq for ICDeviceBrowserDelegate
+pub impl Hash for ICDeviceBrowserDelegate
+pub impl Show for ICDeviceBrowserDelegate
+pub impl IsICDeviceBrowserDelegate for ICDeviceBrowserDelegate
+pub impl @Objc2Runtime.ObjCObject for ICDeviceBrowserDelegate
+
+pub struct ICDeviceDelegate(@Objc2Runtime.Object)
+pub fn ICDeviceDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn ICDeviceDelegate::as_icdevicedelegate(Self) -> Self
+pub fn ICDeviceDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] ICDeviceDelegate::cast(S) -> Self?
+pub fn ICDeviceDelegate::device_did_become_ready(Self, ICDevice) -> Unit
+pub fn ICDeviceDelegate::device_did_change_name(Self, ICDevice) -> Unit
+pub fn ICDeviceDelegate::device_did_change_sharing_state(Self, ICDevice) -> Unit
+pub fn ICDeviceDelegate::device_did_close_session_with_error(Self, ICDevice, error? : @Foundation.NSError) -> Unit
+pub fn ICDeviceDelegate::device_did_eject_with_error(Self, ICDevice, error? : @Foundation.NSError) -> Unit
+pub fn ICDeviceDelegate::device_did_encounter_error(Self, ICDevice, error? : @Foundation.NSError) -> Unit
+pub fn ICDeviceDelegate::device_did_open_session_with_error(Self, ICDevice, error? : @Foundation.NSError) -> Unit
+pub fn ICDeviceDelegate::device_did_receive_status_information(Self, ICDevice, @Foundation.NSDictionary) -> Unit
+pub fn ICDeviceDelegate::did_remove_device(Self, ICDevice) -> Unit
+pub fn ICDeviceDelegate::equal(Self, Self) -> Bool
+pub fn ICDeviceDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn ICDeviceDelegate::hash(Self) -> Int32
+pub fn ICDeviceDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn ICDeviceDelegate::not_equal(Self, Self) -> Bool
+pub fn ICDeviceDelegate::on_device_did_become_ready(@Objc2Runtime.ClassDecl, (Self, ICDevice) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn ICDeviceDelegate::on_device_did_change_name(@Objc2Runtime.ClassDecl, (Self, ICDevice) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn ICDeviceDelegate::on_device_did_change_sharing_state(@Objc2Runtime.ClassDecl, (Self, ICDevice) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn ICDeviceDelegate::on_did_close_session_with_error(@Objc2Runtime.ClassDecl, (Self, ICDevice, @Foundation.NSError?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn ICDeviceDelegate::on_did_eject_with_error(@Objc2Runtime.ClassDecl, (Self, ICDevice, @Foundation.NSError?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn ICDeviceDelegate::on_did_encounter_error(@Objc2Runtime.ClassDecl, (Self, ICDevice, @Foundation.NSError?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn ICDeviceDelegate::on_did_open_session_with_error(@Objc2Runtime.ClassDecl, (Self, ICDevice, @Foundation.NSError?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn ICDeviceDelegate::on_did_receive_status_information(@Objc2Runtime.ClassDecl, (Self, ICDevice, @Foundation.NSDictionary) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn ICDeviceDelegate::on_did_remove_device(@Objc2Runtime.ClassDecl, (Self, ICDevice) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn ICDeviceDelegate::output(Self, &Logger) -> Unit
+pub fn ICDeviceDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn ICDeviceDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn ICDeviceDelegate::to_string(Self) -> String
+pub impl Eq for ICDeviceDelegate
+pub impl Hash for ICDeviceDelegate
+pub impl Show for ICDeviceDelegate
+pub impl IsICDeviceDelegate for ICDeviceDelegate
+pub impl @Objc2Runtime.ObjCObject for ICDeviceDelegate
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct ICDeviceLocationType(UInt64)
+pub fn ICDeviceLocationType::bluetooth() -> Self
+pub fn ICDeviceLocationType::bonjour() -> Self
+pub fn ICDeviceLocationType::compare(Self, Self) -> Int32
+pub fn ICDeviceLocationType::equal(Self, Self) -> Bool
+pub fn ICDeviceLocationType::from_raw(Int64) -> Self
+pub fn ICDeviceLocationType::hash(Self) -> Int32
+pub fn ICDeviceLocationType::hash_combine(Self, Hasher) -> Unit
+pub fn ICDeviceLocationType::local_() -> Self
+pub fn ICDeviceLocationType::not_equal(Self, Self) -> Bool
+pub fn ICDeviceLocationType::op_ge(Self, Self) -> Bool
+pub fn ICDeviceLocationType::op_gt(Self, Self) -> Bool
+pub fn ICDeviceLocationType::op_le(Self, Self) -> Bool
+pub fn ICDeviceLocationType::op_lt(Self, Self) -> Bool
+pub fn ICDeviceLocationType::output(Self, &Logger) -> Unit
+pub fn ICDeviceLocationType::shared() -> Self
+pub fn ICDeviceLocationType::to_raw(Self) -> Int64
+pub fn ICDeviceLocationType::to_repr(Self) -> @debug.Repr
+pub fn ICDeviceLocationType::to_string(Self) -> String
+pub impl Show for ICDeviceLocationType
+pub impl @Objc2Runtime.CEnum for ICDeviceLocationType
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct ICDeviceLocationTypeMask(UInt64)
+pub fn ICDeviceLocationTypeMask::bluetooth() -> Self
+pub fn ICDeviceLocationTypeMask::bonjour() -> Self
+pub fn ICDeviceLocationTypeMask::compare(Self, Self) -> Int32
+pub fn ICDeviceLocationTypeMask::equal(Self, Self) -> Bool
+pub fn ICDeviceLocationTypeMask::from_raw(Int64) -> Self
+pub fn ICDeviceLocationTypeMask::hash(Self) -> Int32
+pub fn ICDeviceLocationTypeMask::hash_combine(Self, Hasher) -> Unit
+pub fn ICDeviceLocationTypeMask::local_() -> Self
+pub fn ICDeviceLocationTypeMask::not_equal(Self, Self) -> Bool
+pub fn ICDeviceLocationTypeMask::op_ge(Self, Self) -> Bool
+pub fn ICDeviceLocationTypeMask::op_gt(Self, Self) -> Bool
+pub fn ICDeviceLocationTypeMask::op_le(Self, Self) -> Bool
+pub fn ICDeviceLocationTypeMask::op_lt(Self, Self) -> Bool
+pub fn ICDeviceLocationTypeMask::output(Self, &Logger) -> Unit
+pub fn ICDeviceLocationTypeMask::remote() -> Self
+pub fn ICDeviceLocationTypeMask::shared() -> Self
+pub fn ICDeviceLocationTypeMask::to_raw(Self) -> Int64
+pub fn ICDeviceLocationTypeMask::to_repr(Self) -> @debug.Repr
+pub fn ICDeviceLocationTypeMask::to_string(Self) -> String
+pub impl Show for ICDeviceLocationTypeMask
+pub impl @Objc2Runtime.CEnum for ICDeviceLocationTypeMask
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct ICDeviceType(UInt64)
+pub fn ICDeviceType::camera() -> Self
+pub fn ICDeviceType::compare(Self, Self) -> Int32
+pub fn ICDeviceType::equal(Self, Self) -> Bool
+pub fn ICDeviceType::from_raw(Int64) -> Self
+pub fn ICDeviceType::hash(Self) -> Int32
+pub fn ICDeviceType::hash_combine(Self, Hasher) -> Unit
+pub fn ICDeviceType::not_equal(Self, Self) -> Bool
+pub fn ICDeviceType::op_ge(Self, Self) -> Bool
+pub fn ICDeviceType::op_gt(Self, Self) -> Bool
+pub fn ICDeviceType::op_le(Self, Self) -> Bool
+pub fn ICDeviceType::op_lt(Self, Self) -> Bool
+pub fn ICDeviceType::output(Self, &Logger) -> Unit
+pub fn ICDeviceType::scanner() -> Self
+pub fn ICDeviceType::to_raw(Self) -> Int64
+pub fn ICDeviceType::to_repr(Self) -> @debug.Repr
+pub fn ICDeviceType::to_string(Self) -> String
+pub impl Show for ICDeviceType
+pub impl @Objc2Runtime.CEnum for ICDeviceType
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct ICDeviceTypeMask(UInt64)
+pub fn ICDeviceTypeMask::camera() -> Self
+pub fn ICDeviceTypeMask::compare(Self, Self) -> Int32
+pub fn ICDeviceTypeMask::equal(Self, Self) -> Bool
+pub fn ICDeviceTypeMask::from_raw(Int64) -> Self
+pub fn ICDeviceTypeMask::hash(Self) -> Int32
+pub fn ICDeviceTypeMask::hash_combine(Self, Hasher) -> Unit
+pub fn ICDeviceTypeMask::not_equal(Self, Self) -> Bool
+pub fn ICDeviceTypeMask::op_ge(Self, Self) -> Bool
+pub fn ICDeviceTypeMask::op_gt(Self, Self) -> Bool
+pub fn ICDeviceTypeMask::op_le(Self, Self) -> Bool
+pub fn ICDeviceTypeMask::op_lt(Self, Self) -> Bool
+pub fn ICDeviceTypeMask::output(Self, &Logger) -> Unit
+pub fn ICDeviceTypeMask::scanner() -> Self
+pub fn ICDeviceTypeMask::to_raw(Self) -> Int64
+pub fn ICDeviceTypeMask::to_repr(Self) -> @debug.Repr
+pub fn ICDeviceTypeMask::to_string(Self) -> String
+pub impl Show for ICDeviceTypeMask
+pub impl @Objc2Runtime.CEnum for ICDeviceTypeMask
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct ICEXIFOrientationType(UInt64)
+pub fn ICEXIFOrientationType::compare(Self, Self) -> Int32
+pub fn ICEXIFOrientationType::equal(Self, Self) -> Bool
+pub fn ICEXIFOrientationType::from_raw(Int64) -> Self
+pub fn ICEXIFOrientationType::hash(Self) -> Int32
+pub fn ICEXIFOrientationType::hash_combine(Self, Hasher) -> Unit
+pub fn ICEXIFOrientationType::not_equal(Self, Self) -> Bool
+pub fn ICEXIFOrientationType::op_ge(Self, Self) -> Bool
+pub fn ICEXIFOrientationType::op_gt(Self, Self) -> Bool
+pub fn ICEXIFOrientationType::op_le(Self, Self) -> Bool
+pub fn ICEXIFOrientationType::op_lt(Self, Self) -> Bool
+pub fn ICEXIFOrientationType::orientation1() -> Self
+pub fn ICEXIFOrientationType::orientation2() -> Self
+pub fn ICEXIFOrientationType::orientation3() -> Self
+pub fn ICEXIFOrientationType::orientation4() -> Self
+pub fn ICEXIFOrientationType::orientation5() -> Self
+pub fn ICEXIFOrientationType::orientation6() -> Self
+pub fn ICEXIFOrientationType::orientation7() -> Self
+pub fn ICEXIFOrientationType::orientation8() -> Self
+pub fn ICEXIFOrientationType::output(Self, &Logger) -> Unit
+pub fn ICEXIFOrientationType::to_raw(Self) -> Int64
+pub fn ICEXIFOrientationType::to_repr(Self) -> @debug.Repr
+pub fn ICEXIFOrientationType::to_string(Self) -> String
+pub impl Show for ICEXIFOrientationType
+pub impl @Objc2Runtime.CEnum for ICEXIFOrientationType
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct ICLegacyReturnCode(Int64)
+pub fn ICLegacyReturnCode::cannot_yield_device() -> Self
+pub fn ICLegacyReturnCode::communication_err() -> Self
+pub fn ICLegacyReturnCode::compare(Self, Self) -> Int32
+pub fn ICLegacyReturnCode::data_type_not_found_err() -> Self
+pub fn ICLegacyReturnCode::device_already_open_err() -> Self
+pub fn ICLegacyReturnCode::device_guid_not_found_err() -> Self
+pub fn ICLegacyReturnCode::device_internal_err() -> Self
+pub fn ICLegacyReturnCode::device_invalid_param_err() -> Self
+pub fn ICLegacyReturnCode::device_io_service_path_not_found_err() -> Self
+pub fn ICLegacyReturnCode::device_location_id_not_found_err() -> Self
+pub fn ICLegacyReturnCode::device_memory_allocation_err() -> Self
+pub fn ICLegacyReturnCode::device_not_found_err() -> Self
+pub fn ICLegacyReturnCode::device_not_open_err() -> Self
+pub fn ICLegacyReturnCode::device_unsupported_err() -> Self
+pub fn ICLegacyReturnCode::equal(Self, Self) -> Bool
+pub fn ICLegacyReturnCode::extension_internal_err() -> Self
+pub fn ICLegacyReturnCode::file_corrupted_err() -> Self
+pub fn ICLegacyReturnCode::framework_internal_err() -> Self
+pub fn ICLegacyReturnCode::from_raw(Int64) -> Self
+pub fn ICLegacyReturnCode::hash(Self) -> Int32
+pub fn ICLegacyReturnCode::hash_combine(Self, Hasher) -> Unit
+pub fn ICLegacyReturnCode::index_out_of_range_err() -> Self
+pub fn ICLegacyReturnCode::invalid_object_err() -> Self
+pub fn ICLegacyReturnCode::invalid_property_err() -> Self
+pub fn ICLegacyReturnCode::invalid_session_err() -> Self
+pub fn ICLegacyReturnCode::io_pending_err() -> Self
+pub fn ICLegacyReturnCode::not_equal(Self, Self) -> Bool
+pub fn ICLegacyReturnCode::op_ge(Self, Self) -> Bool
+pub fn ICLegacyReturnCode::op_gt(Self, Self) -> Bool
+pub fn ICLegacyReturnCode::op_le(Self, Self) -> Bool
+pub fn ICLegacyReturnCode::op_lt(Self, Self) -> Bool
+pub fn ICLegacyReturnCode::output(Self, &Logger) -> Unit
+pub fn ICLegacyReturnCode::property_type_not_found_err() -> Self
+pub fn ICLegacyReturnCode::to_raw(Self) -> Int64
+pub fn ICLegacyReturnCode::to_repr(Self) -> @debug.Repr
+pub fn ICLegacyReturnCode::to_string(Self) -> String
+pub impl Show for ICLegacyReturnCode
+pub impl @Objc2Runtime.CEnum for ICLegacyReturnCode
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct ICMediaPresentation(UInt64)
+pub fn ICMediaPresentation::compare(Self, Self) -> Int32
+pub fn ICMediaPresentation::converted_assets() -> Self
+pub fn ICMediaPresentation::equal(Self, Self) -> Bool
+pub fn ICMediaPresentation::from_raw(Int64) -> Self
+pub fn ICMediaPresentation::hash(Self) -> Int32
+pub fn ICMediaPresentation::hash_combine(Self, Hasher) -> Unit
+pub fn ICMediaPresentation::not_equal(Self, Self) -> Bool
+pub fn ICMediaPresentation::op_ge(Self, Self) -> Bool
+pub fn ICMediaPresentation::op_gt(Self, Self) -> Bool
+pub fn ICMediaPresentation::op_le(Self, Self) -> Bool
+pub fn ICMediaPresentation::op_lt(Self, Self) -> Bool
+pub fn ICMediaPresentation::original_assets() -> Self
+pub fn ICMediaPresentation::output(Self, &Logger) -> Unit
+pub fn ICMediaPresentation::to_raw(Self) -> Int64
+pub fn ICMediaPresentation::to_repr(Self) -> @debug.Repr
+pub fn ICMediaPresentation::to_string(Self) -> String
+pub impl Show for ICMediaPresentation
+pub impl @Objc2Runtime.CEnum for ICMediaPresentation
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct ICReturnCode(Int64)
+pub fn ICReturnCode::communication_timed_out() -> Self
+pub fn ICReturnCode::compare(Self, Self) -> Int32
+pub fn ICReturnCode::delete_files_canceled() -> Self
+pub fn ICReturnCode::delete_files_failed() -> Self
+pub fn ICReturnCode::device_command_general_failure() -> Self
+pub fn ICReturnCode::device_could_not_pair() -> Self
+pub fn ICReturnCode::device_could_not_unpair() -> Self
+pub fn ICReturnCode::device_failed_to_close_session() -> Self
+pub fn ICReturnCode::device_failed_to_complete_transfer() -> Self
+pub fn ICReturnCode::device_failed_to_open_session() -> Self
+pub fn ICReturnCode::device_failed_to_send_data() -> Self
+pub fn ICReturnCode::device_failed_to_take_picture() -> Self
+pub fn ICReturnCode::device_is_busy_enumerating() -> Self
+pub fn ICReturnCode::device_is_passcode_locked() -> Self
+pub fn ICReturnCode::device_needs_credentials() -> Self
+pub fn ICReturnCode::device_software_installation_canceled() -> Self
+pub fn ICReturnCode::device_software_installation_completed() -> Self
+pub fn ICReturnCode::device_software_installation_failed() -> Self
+pub fn ICReturnCode::device_software_is_being_installed() -> Self
+pub fn ICReturnCode::device_software_not_available() -> Self
+pub fn ICReturnCode::device_software_not_installed() -> Self
+pub fn ICReturnCode::download_canceled() -> Self
+pub fn ICReturnCode::download_failed() -> Self
+pub fn ICReturnCode::equal(Self, Self) -> Bool
+pub fn ICReturnCode::ex_fat_volume_invalid() -> Self
+pub fn ICReturnCode::failed_to_complete_pass_through_command() -> Self
+pub fn ICReturnCode::failed_to_complete_send_message_request() -> Self
+pub fn ICReturnCode::failed_to_disabe_tethering() -> Self
+pub fn ICReturnCode::failed_to_enabe_tethering() -> Self
+pub fn ICReturnCode::from_raw(Int64) -> Self
+pub fn ICReturnCode::hash(Self) -> Int32
+pub fn ICReturnCode::hash_combine(Self, Hasher) -> Unit
+pub fn ICReturnCode::invalid_param() -> Self
+pub fn ICReturnCode::multi_error_dictionary() -> Self
+pub fn ICReturnCode::not_equal(Self, Self) -> Bool
+pub fn ICReturnCode::op_ge(Self, Self) -> Bool
+pub fn ICReturnCode::op_gt(Self, Self) -> Bool
+pub fn ICReturnCode::op_le(Self, Self) -> Bool
+pub fn ICReturnCode::op_lt(Self, Self) -> Bool
+pub fn ICReturnCode::output(Self, &Logger) -> Unit
+pub fn ICReturnCode::received_unsolicited_scanner_error_info() -> Self
+pub fn ICReturnCode::received_unsolicited_scanner_status_info() -> Self
+pub fn ICReturnCode::scan_operation_canceled() -> Self
+pub fn ICReturnCode::scanner_failed_to_complete_overview_scan() -> Self
+pub fn ICReturnCode::scanner_failed_to_complete_scan() -> Self
+pub fn ICReturnCode::scanner_failed_to_select_functional_unit() -> Self
+pub fn ICReturnCode::scanner_in_use_by_local_user() -> Self
+pub fn ICReturnCode::scanner_in_use_by_remote_user() -> Self
+pub fn ICReturnCode::session_not_opened() -> Self
+pub fn ICReturnCode::success() -> Self
+pub fn ICReturnCode::to_raw(Self) -> Int64
+pub fn ICReturnCode::to_repr(Self) -> @debug.Repr
+pub fn ICReturnCode::to_string(Self) -> String
+pub fn ICReturnCode::upload_failed() -> Self
+pub impl Show for ICReturnCode
+pub impl @Objc2Runtime.CEnum for ICReturnCode
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct ICReturnCodeOffset(Int64)
+pub fn ICReturnCodeOffset::compare(Self, Self) -> Int32
+pub fn ICReturnCodeOffset::delete_offset() -> Self
+pub fn ICReturnCodeOffset::device_connection() -> Self
+pub fn ICReturnCodeOffset::device_offset() -> Self
+pub fn ICReturnCodeOffset::download_offset() -> Self
+pub fn ICReturnCodeOffset::equal(Self, Self) -> Bool
+pub fn ICReturnCodeOffset::ex_fat_offset() -> Self
+pub fn ICReturnCodeOffset::from_raw(Int64) -> Self
+pub fn ICReturnCodeOffset::hash(Self) -> Int32
+pub fn ICReturnCodeOffset::hash_combine(Self, Hasher) -> Unit
+pub fn ICReturnCodeOffset::metadata_offset() -> Self
+pub fn ICReturnCodeOffset::not_equal(Self, Self) -> Bool
+pub fn ICReturnCodeOffset::object_offset() -> Self
+pub fn ICReturnCodeOffset::op_ge(Self, Self) -> Bool
+pub fn ICReturnCodeOffset::op_gt(Self, Self) -> Bool
+pub fn ICReturnCodeOffset::op_le(Self, Self) -> Bool
+pub fn ICReturnCodeOffset::op_lt(Self, Self) -> Bool
+pub fn ICReturnCodeOffset::output(Self, &Logger) -> Unit
+pub fn ICReturnCodeOffset::ptp_offset() -> Self
+pub fn ICReturnCodeOffset::system_offset() -> Self
+pub fn ICReturnCodeOffset::thumbnail_offset() -> Self
+pub fn ICReturnCodeOffset::to_raw(Self) -> Int64
+pub fn ICReturnCodeOffset::to_repr(Self) -> @debug.Repr
+pub fn ICReturnCodeOffset::to_string(Self) -> String
+pub impl Show for ICReturnCodeOffset
+pub impl @Objc2Runtime.CEnum for ICReturnCodeOffset
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct ICReturnConnectionErrorCode(Int64)
+pub fn ICReturnConnectionErrorCode::closed_session_suddenly() -> Self
+pub fn ICReturnConnectionErrorCode::compare(Self, Self) -> Int32
+pub fn ICReturnConnectionErrorCode::driver_exited() -> Self
+pub fn ICReturnConnectionErrorCode::eject_failed() -> Self
+pub fn ICReturnConnectionErrorCode::ejected_suddenly() -> Self
+pub fn ICReturnConnectionErrorCode::equal(Self, Self) -> Bool
+pub fn ICReturnConnectionErrorCode::failed_to_open() -> Self
+pub fn ICReturnConnectionErrorCode::failed_to_open_device() -> Self
+pub fn ICReturnConnectionErrorCode::from_raw(Int64) -> Self
+pub fn ICReturnConnectionErrorCode::hash(Self) -> Int32
+pub fn ICReturnConnectionErrorCode::hash_combine(Self, Hasher) -> Unit
+pub fn ICReturnConnectionErrorCode::not_authorized_to_open_device() -> Self
+pub fn ICReturnConnectionErrorCode::not_equal(Self, Self) -> Bool
+pub fn ICReturnConnectionErrorCode::op_ge(Self, Self) -> Bool
+pub fn ICReturnConnectionErrorCode::op_gt(Self, Self) -> Bool
+pub fn ICReturnConnectionErrorCode::op_le(Self, Self) -> Bool
+pub fn ICReturnConnectionErrorCode::op_lt(Self, Self) -> Bool
+pub fn ICReturnConnectionErrorCode::output(Self, &Logger) -> Unit
+pub fn ICReturnConnectionErrorCode::session_already_open() -> Self
+pub fn ICReturnConnectionErrorCode::to_raw(Self) -> Int64
+pub fn ICReturnConnectionErrorCode::to_repr(Self) -> @debug.Repr
+pub fn ICReturnConnectionErrorCode::to_string(Self) -> String
+pub impl Show for ICReturnConnectionErrorCode
+pub impl @Objc2Runtime.CEnum for ICReturnConnectionErrorCode
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct ICReturnDownloadErrorCode(Int64)
+pub fn ICReturnDownloadErrorCode::compare(Self, Self) -> Int32
+pub fn ICReturnDownloadErrorCode::equal(Self, Self) -> Bool
+pub fn ICReturnDownloadErrorCode::file_writable() -> Self
+pub fn ICReturnDownloadErrorCode::from_raw(Int64) -> Self
+pub fn ICReturnDownloadErrorCode::hash(Self) -> Int32
+pub fn ICReturnDownloadErrorCode::hash_combine(Self, Hasher) -> Unit
+pub fn ICReturnDownloadErrorCode::not_equal(Self, Self) -> Bool
+pub fn ICReturnDownloadErrorCode::op_ge(Self, Self) -> Bool
+pub fn ICReturnDownloadErrorCode::op_gt(Self, Self) -> Bool
+pub fn ICReturnDownloadErrorCode::op_le(Self, Self) -> Bool
+pub fn ICReturnDownloadErrorCode::op_lt(Self, Self) -> Bool
+pub fn ICReturnDownloadErrorCode::output(Self, &Logger) -> Unit
+pub fn ICReturnDownloadErrorCode::path_invalid() -> Self
+pub fn ICReturnDownloadErrorCode::to_raw(Self) -> Int64
+pub fn ICReturnDownloadErrorCode::to_repr(Self) -> @debug.Repr
+pub fn ICReturnDownloadErrorCode::to_string(Self) -> String
+pub impl Show for ICReturnDownloadErrorCode
+pub impl @Objc2Runtime.CEnum for ICReturnDownloadErrorCode
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct ICReturnMetadataErrorCode(Int64)
+pub fn ICReturnMetadataErrorCode::already_fetching() -> Self
+pub fn ICReturnMetadataErrorCode::canceled() -> Self
+pub fn ICReturnMetadataErrorCode::compare(Self, Self) -> Int32
+pub fn ICReturnMetadataErrorCode::equal(Self, Self) -> Bool
+pub fn ICReturnMetadataErrorCode::from_raw(Int64) -> Self
+pub fn ICReturnMetadataErrorCode::hash(Self) -> Int32
+pub fn ICReturnMetadataErrorCode::hash_combine(Self, Hasher) -> Unit
+pub fn ICReturnMetadataErrorCode::invalid() -> Self
+pub fn ICReturnMetadataErrorCode::not_available() -> Self
+pub fn ICReturnMetadataErrorCode::not_equal(Self, Self) -> Bool
+pub fn ICReturnMetadataErrorCode::op_ge(Self, Self) -> Bool
+pub fn ICReturnMetadataErrorCode::op_gt(Self, Self) -> Bool
+pub fn ICReturnMetadataErrorCode::op_le(Self, Self) -> Bool
+pub fn ICReturnMetadataErrorCode::op_lt(Self, Self) -> Bool
+pub fn ICReturnMetadataErrorCode::output(Self, &Logger) -> Unit
+pub fn ICReturnMetadataErrorCode::to_raw(Self) -> Int64
+pub fn ICReturnMetadataErrorCode::to_repr(Self) -> @debug.Repr
+pub fn ICReturnMetadataErrorCode::to_string(Self) -> String
+pub impl Show for ICReturnMetadataErrorCode
+pub impl @Objc2Runtime.CEnum for ICReturnMetadataErrorCode
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct ICReturnObjectErrorCode(Int64)
+pub fn ICReturnObjectErrorCode::code_object_could_not_be_read() -> Self
+pub fn ICReturnObjectErrorCode::code_object_data_empty() -> Self
+pub fn ICReturnObjectErrorCode::code_object_data_offset_invalid() -> Self
+pub fn ICReturnObjectErrorCode::code_object_data_request_too_large() -> Self
+pub fn ICReturnObjectErrorCode::code_object_does_not_exist() -> Self
+pub fn ICReturnObjectErrorCode::compare(Self, Self) -> Int32
+pub fn ICReturnObjectErrorCode::equal(Self, Self) -> Bool
+pub fn ICReturnObjectErrorCode::from_raw(Int64) -> Self
+pub fn ICReturnObjectErrorCode::hash(Self) -> Int32
+pub fn ICReturnObjectErrorCode::hash_combine(Self, Hasher) -> Unit
+pub fn ICReturnObjectErrorCode::not_equal(Self, Self) -> Bool
+pub fn ICReturnObjectErrorCode::op_ge(Self, Self) -> Bool
+pub fn ICReturnObjectErrorCode::op_gt(Self, Self) -> Bool
+pub fn ICReturnObjectErrorCode::op_le(Self, Self) -> Bool
+pub fn ICReturnObjectErrorCode::op_lt(Self, Self) -> Bool
+pub fn ICReturnObjectErrorCode::output(Self, &Logger) -> Unit
+pub fn ICReturnObjectErrorCode::to_raw(Self) -> Int64
+pub fn ICReturnObjectErrorCode::to_repr(Self) -> @debug.Repr
+pub fn ICReturnObjectErrorCode::to_string(Self) -> String
+pub impl Show for ICReturnObjectErrorCode
+pub impl @Objc2Runtime.CEnum for ICReturnObjectErrorCode
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct ICReturnPTPDeviceErrorCode(Int64)
+pub fn ICReturnPTPDeviceErrorCode::compare(Self, Self) -> Int32
+pub fn ICReturnPTPDeviceErrorCode::equal(Self, Self) -> Bool
+pub fn ICReturnPTPDeviceErrorCode::failed_to_send_command() -> Self
+pub fn ICReturnPTPDeviceErrorCode::from_raw(Int64) -> Self
+pub fn ICReturnPTPDeviceErrorCode::hash(Self) -> Int32
+pub fn ICReturnPTPDeviceErrorCode::hash_combine(Self, Hasher) -> Unit
+pub fn ICReturnPTPDeviceErrorCode::not_authorized_to_send_command() -> Self
+pub fn ICReturnPTPDeviceErrorCode::not_equal(Self, Self) -> Bool
+pub fn ICReturnPTPDeviceErrorCode::op_ge(Self, Self) -> Bool
+pub fn ICReturnPTPDeviceErrorCode::op_gt(Self, Self) -> Bool
+pub fn ICReturnPTPDeviceErrorCode::op_le(Self, Self) -> Bool
+pub fn ICReturnPTPDeviceErrorCode::op_lt(Self, Self) -> Bool
+pub fn ICReturnPTPDeviceErrorCode::output(Self, &Logger) -> Unit
+pub fn ICReturnPTPDeviceErrorCode::to_raw(Self) -> Int64
+pub fn ICReturnPTPDeviceErrorCode::to_repr(Self) -> @debug.Repr
+pub fn ICReturnPTPDeviceErrorCode::to_string(Self) -> String
+pub impl Show for ICReturnPTPDeviceErrorCode
+pub impl @Objc2Runtime.CEnum for ICReturnPTPDeviceErrorCode
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct ICReturnThumbnailErrorCode(Int64)
+pub fn ICReturnThumbnailErrorCode::already_fetching() -> Self
+pub fn ICReturnThumbnailErrorCode::canceled() -> Self
+pub fn ICReturnThumbnailErrorCode::compare(Self, Self) -> Int32
+pub fn ICReturnThumbnailErrorCode::equal(Self, Self) -> Bool
+pub fn ICReturnThumbnailErrorCode::from_raw(Int64) -> Self
+pub fn ICReturnThumbnailErrorCode::hash(Self) -> Int32
+pub fn ICReturnThumbnailErrorCode::hash_combine(Self, Hasher) -> Unit
+pub fn ICReturnThumbnailErrorCode::invalid() -> Self
+pub fn ICReturnThumbnailErrorCode::not_available() -> Self
+pub fn ICReturnThumbnailErrorCode::not_equal(Self, Self) -> Bool
+pub fn ICReturnThumbnailErrorCode::op_ge(Self, Self) -> Bool
+pub fn ICReturnThumbnailErrorCode::op_gt(Self, Self) -> Bool
+pub fn ICReturnThumbnailErrorCode::op_le(Self, Self) -> Bool
+pub fn ICReturnThumbnailErrorCode::op_lt(Self, Self) -> Bool
+pub fn ICReturnThumbnailErrorCode::output(Self, &Logger) -> Unit
+pub fn ICReturnThumbnailErrorCode::to_raw(Self) -> Int64
+pub fn ICReturnThumbnailErrorCode::to_repr(Self) -> @debug.Repr
+pub fn ICReturnThumbnailErrorCode::to_string(Self) -> String
+pub impl Show for ICReturnThumbnailErrorCode
+pub impl @Objc2Runtime.CEnum for ICReturnThumbnailErrorCode
+
+pub struct ICScannerBandData(@Objc2Runtime.Object)
+pub fn ICScannerBandData::access_instance_variables_directly() -> Bool
+pub fn ICScannerBandData::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn ICScannerBandData::alloc() -> Self
+pub fn ICScannerBandData::as_icscannerbanddata(Self) -> Self
+pub fn ICScannerBandData::as_nsobject(Self) -> @Foundation.NSObject
+pub fn ICScannerBandData::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] ICScannerBandData::automatically_notifies_observers_for_key(S) -> Bool
+pub fn ICScannerBandData::bits_per_component(Self) -> UInt64
+pub fn ICScannerBandData::bits_per_pixel(Self) -> UInt64
+pub fn ICScannerBandData::bytes_per_row(Self) -> UInt64
+pub fn ICScannerBandData::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn ICScannerBandData::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] ICScannerBandData::cast(S) -> Self?
+pub fn ICScannerBandData::class() -> @Objc2Runtime.Class
+pub fn ICScannerBandData::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn ICScannerBandData::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn ICScannerBandData::color_sync_profile_path(Self) -> String?
+pub fn ICScannerBandData::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn ICScannerBandData::data_buffer(Self) -> @Foundation.NSData?
+pub fn ICScannerBandData::data_num_rows(Self) -> UInt64
+pub fn ICScannerBandData::data_size(Self) -> UInt64
+pub fn ICScannerBandData::data_start_row(Self) -> UInt64
+pub fn ICScannerBandData::debug_description() -> String?
+pub fn ICScannerBandData::description() -> String?
+pub fn ICScannerBandData::equal(Self, Self) -> Bool
+pub fn ICScannerBandData::from_object(@Objc2Runtime.Object) -> Self
+pub fn ICScannerBandData::full_image_height(Self) -> UInt64
+pub fn ICScannerBandData::full_image_width(Self) -> UInt64
+pub fn ICScannerBandData::hash() -> UInt64
+pub fn ICScannerBandData::hash_combine(Self, Hasher) -> Unit
+pub fn ICScannerBandData::init(Self) -> Self
+pub fn ICScannerBandData::initialize() -> Unit
+pub fn ICScannerBandData::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn ICScannerBandData::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn ICScannerBandData::is_big_endian(Self) -> Bool
+pub fn ICScannerBandData::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] ICScannerBandData::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn ICScannerBandData::load() -> Unit
+pub fn ICScannerBandData::new() -> Self
+pub fn ICScannerBandData::not_equal(Self, Self) -> Bool
+pub fn ICScannerBandData::num_components(Self) -> UInt64
+pub fn ICScannerBandData::output(Self, &Logger) -> Unit
+pub fn ICScannerBandData::pixel_data_type(Self) -> ICScannerPixelDataType
+pub fn ICScannerBandData::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn ICScannerBandData::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] ICScannerBandData::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn ICScannerBandData::set_version(Int64) -> Unit
+pub fn ICScannerBandData::static_class() -> @Objc2Runtime.Class?
+pub fn ICScannerBandData::superclass() -> @Objc2Runtime.Class
+pub fn ICScannerBandData::tap(Self, (Self) -> Unit) -> Self
+pub fn ICScannerBandData::to_string(Self) -> String
+pub fn ICScannerBandData::use_stored_accessor() -> Bool
+pub fn ICScannerBandData::version() -> Int64
+pub impl Eq for ICScannerBandData
+pub impl Hash for ICScannerBandData
+pub impl Show for ICScannerBandData
+pub impl @Foundation.IsNSObject for ICScannerBandData
+pub impl IsICScannerBandData for ICScannerBandData
+pub impl @Objc2Runtime.ObjCObject for ICScannerBandData
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct ICScannerBitDepth(UInt64)
+pub fn ICScannerBitDepth::compare(Self, Self) -> Int32
+pub fn ICScannerBitDepth::depth16_bits() -> Self
+pub fn ICScannerBitDepth::depth1_bit() -> Self
+pub fn ICScannerBitDepth::depth8_bits() -> Self
+pub fn ICScannerBitDepth::equal(Self, Self) -> Bool
+pub fn ICScannerBitDepth::from_raw(Int64) -> Self
+pub fn ICScannerBitDepth::hash(Self) -> Int32
+pub fn ICScannerBitDepth::hash_combine(Self, Hasher) -> Unit
+pub fn ICScannerBitDepth::not_equal(Self, Self) -> Bool
+pub fn ICScannerBitDepth::op_ge(Self, Self) -> Bool
+pub fn ICScannerBitDepth::op_gt(Self, Self) -> Bool
+pub fn ICScannerBitDepth::op_le(Self, Self) -> Bool
+pub fn ICScannerBitDepth::op_lt(Self, Self) -> Bool
+pub fn ICScannerBitDepth::output(Self, &Logger) -> Unit
+pub fn ICScannerBitDepth::to_raw(Self) -> Int64
+pub fn ICScannerBitDepth::to_repr(Self) -> @debug.Repr
+pub fn ICScannerBitDepth::to_string(Self) -> String
+pub impl Show for ICScannerBitDepth
+pub impl @Objc2Runtime.CEnum for ICScannerBitDepth
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct ICScannerColorDataFormatType(UInt64)
+pub fn ICScannerColorDataFormatType::chunky() -> Self
+pub fn ICScannerColorDataFormatType::compare(Self, Self) -> Int32
+pub fn ICScannerColorDataFormatType::equal(Self, Self) -> Bool
+pub fn ICScannerColorDataFormatType::from_raw(Int64) -> Self
+pub fn ICScannerColorDataFormatType::hash(Self) -> Int32
+pub fn ICScannerColorDataFormatType::hash_combine(Self, Hasher) -> Unit
+pub fn ICScannerColorDataFormatType::not_equal(Self, Self) -> Bool
+pub fn ICScannerColorDataFormatType::op_ge(Self, Self) -> Bool
+pub fn ICScannerColorDataFormatType::op_gt(Self, Self) -> Bool
+pub fn ICScannerColorDataFormatType::op_le(Self, Self) -> Bool
+pub fn ICScannerColorDataFormatType::op_lt(Self, Self) -> Bool
+pub fn ICScannerColorDataFormatType::output(Self, &Logger) -> Unit
+pub fn ICScannerColorDataFormatType::planar() -> Self
+pub fn ICScannerColorDataFormatType::to_raw(Self) -> Int64
+pub fn ICScannerColorDataFormatType::to_repr(Self) -> @debug.Repr
+pub fn ICScannerColorDataFormatType::to_string(Self) -> String
+pub impl Show for ICScannerColorDataFormatType
+pub impl @Objc2Runtime.CEnum for ICScannerColorDataFormatType
+
+pub struct ICScannerDevice(@Objc2Runtime.Object)
+pub fn ICScannerDevice::access_instance_variables_directly() -> Bool
+pub fn ICScannerDevice::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn ICScannerDevice::alloc() -> Self
+pub fn ICScannerDevice::as_icdevice(Self) -> ICDevice
+pub fn ICScannerDevice::as_icscannerdevice(Self) -> Self
+pub fn ICScannerDevice::as_nsobject(Self) -> @Foundation.NSObject
+pub fn ICScannerDevice::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] ICScannerDevice::automatically_notifies_observers_for_key(S) -> Bool
+pub fn ICScannerDevice::available_functional_unit_types(Self) -> @Foundation.NSArrayOf[@Foundation.NSNumber]
+pub fn ICScannerDevice::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn ICScannerDevice::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn ICScannerDevice::cancel_scan(Self) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] ICScannerDevice::cast(S) -> Self?
+pub fn ICScannerDevice::class() -> @Objc2Runtime.Class
+pub fn ICScannerDevice::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn ICScannerDevice::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn ICScannerDevice::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn ICScannerDevice::debug_description() -> String?
+pub fn ICScannerDevice::default_username(Self) -> String
+pub fn ICScannerDevice::description() -> String?
+pub fn ICScannerDevice::document_name(Self) -> String
+pub fn ICScannerDevice::document_uti(Self) -> String
+pub fn ICScannerDevice::downloads_directory(Self) -> @Foundation.NSURL
+pub fn ICScannerDevice::equal(Self, Self) -> Bool
+pub fn ICScannerDevice::from_object(@Objc2Runtime.Object) -> Self
+pub fn ICScannerDevice::hash() -> UInt64
+pub fn ICScannerDevice::hash_combine(Self, Hasher) -> Unit
+pub fn ICScannerDevice::init(Self) -> Self
+pub fn ICScannerDevice::initialize() -> Unit
+pub fn ICScannerDevice::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn ICScannerDevice::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn ICScannerDevice::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] ICScannerDevice::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn ICScannerDevice::load() -> Unit
+pub fn ICScannerDevice::max_memory_band_size(Self) -> UInt32
+pub fn ICScannerDevice::new() -> Self
+pub fn ICScannerDevice::not_equal(Self, Self) -> Bool
+pub fn ICScannerDevice::output(Self, &Logger) -> Unit
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] ICScannerDevice::request_open_session_with_credentials(Self, S, password~ : S2) -> Unit
+pub fn ICScannerDevice::request_overview_scan(Self) -> Unit
+pub fn ICScannerDevice::request_scan(Self) -> Unit
+pub fn ICScannerDevice::request_select_functional_unit(Self, ICScannerFunctionalUnitType) -> Unit
+pub fn ICScannerDevice::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn ICScannerDevice::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn ICScannerDevice::selected_functional_unit(Self) -> ICScannerFunctionalUnit
+pub fn[S : @Foundation.ToNSString] ICScannerDevice::set_default_username(Self, S) -> Unit
+pub fn[S : @Foundation.ToNSString] ICScannerDevice::set_document_name(Self, S) -> Unit
+pub fn[S : @Foundation.ToNSString] ICScannerDevice::set_document_uti(Self, S) -> Unit
+pub fn ICScannerDevice::set_downloads_directory(Self, @Foundation.NSURL) -> Unit
+pub fn[S : @Foundation.ToNSString] ICScannerDevice::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn ICScannerDevice::set_max_memory_band_size(Self, UInt32) -> Unit
+pub fn ICScannerDevice::set_transfer_mode(Self, ICScannerTransferMode) -> Unit
+pub fn ICScannerDevice::set_version(Int64) -> Unit
+pub fn ICScannerDevice::static_class() -> @Objc2Runtime.Class?
+pub fn ICScannerDevice::superclass() -> @Objc2Runtime.Class
+pub fn ICScannerDevice::tap(Self, (Self) -> Unit) -> Self
+pub fn ICScannerDevice::to_string(Self) -> String
+pub fn ICScannerDevice::transfer_mode(Self) -> ICScannerTransferMode
+pub fn ICScannerDevice::use_stored_accessor() -> Bool
+pub fn ICScannerDevice::version() -> Int64
+pub impl Eq for ICScannerDevice
+pub impl Hash for ICScannerDevice
+pub impl Show for ICScannerDevice
+pub impl @Foundation.IsNSObject for ICScannerDevice
+pub impl IsICDevice for ICScannerDevice
+pub impl IsICScannerDevice for ICScannerDevice
+pub impl @Objc2Runtime.ObjCObject for ICScannerDevice
+
+pub struct ICScannerDeviceDelegate(@Objc2Runtime.Object)
+pub fn ICScannerDeviceDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn ICScannerDeviceDelegate::as_icdevicedelegate(Self) -> ICDeviceDelegate
+pub fn ICScannerDeviceDelegate::as_icscannerdevicedelegate(Self) -> Self
+pub fn ICScannerDeviceDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] ICScannerDeviceDelegate::cast(S) -> Self?
+pub fn ICScannerDeviceDelegate::equal(Self, Self) -> Bool
+pub fn ICScannerDeviceDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn ICScannerDeviceDelegate::hash(Self) -> Int32
+pub fn ICScannerDeviceDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn ICScannerDeviceDelegate::not_equal(Self, Self) -> Bool
+pub fn ICScannerDeviceDelegate::on_did_complete_overview_scan_with_error(@Objc2Runtime.ClassDecl, (Self, ICScannerDevice, @Foundation.NSError?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn ICScannerDeviceDelegate::on_did_complete_scan_with_error(@Objc2Runtime.ClassDecl, (Self, ICScannerDevice, @Foundation.NSError?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn ICScannerDeviceDelegate::on_did_scan_to_band_data(@Objc2Runtime.ClassDecl, (Self, ICScannerDevice, ICScannerBandData) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn ICScannerDeviceDelegate::on_did_scan_to_url(@Objc2Runtime.ClassDecl, (Self, ICScannerDevice, @Foundation.NSURL) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn ICScannerDeviceDelegate::on_did_scan_to_url_data(@Objc2Runtime.ClassDecl, (Self, ICScannerDevice, @Foundation.NSURL, @Foundation.NSData) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn ICScannerDeviceDelegate::on_did_select_functional_unit(@Objc2Runtime.ClassDecl, (Self, ICScannerDevice, ICScannerFunctionalUnit, @Foundation.NSError?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn ICScannerDeviceDelegate::on_scanner_device_did_become_available(@Objc2Runtime.ClassDecl, (Self, ICScannerDevice) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn ICScannerDeviceDelegate::output(Self, &Logger) -> Unit
+pub fn ICScannerDeviceDelegate::scanner_device_did_become_available(Self, ICScannerDevice) -> Unit
+pub fn ICScannerDeviceDelegate::scanner_device_did_complete_overview_scan_with_error(Self, ICScannerDevice, error? : @Foundation.NSError) -> Unit
+pub fn ICScannerDeviceDelegate::scanner_device_did_complete_scan_with_error(Self, ICScannerDevice, error? : @Foundation.NSError) -> Unit
+pub fn ICScannerDeviceDelegate::scanner_device_did_scan_to_band_data(Self, ICScannerDevice, ICScannerBandData) -> Unit
+pub fn ICScannerDeviceDelegate::scanner_device_did_scan_to_url(Self, ICScannerDevice, @Foundation.NSURL) -> Unit
+pub fn ICScannerDeviceDelegate::scanner_device_did_scan_to_url_data(Self, ICScannerDevice, @Foundation.NSURL, @Foundation.NSData) -> Unit
+pub fn ICScannerDeviceDelegate::scanner_device_did_select_functional_unit(Self, ICScannerDevice, ICScannerFunctionalUnit, error? : @Foundation.NSError) -> Unit
+pub fn ICScannerDeviceDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn ICScannerDeviceDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn ICScannerDeviceDelegate::to_string(Self) -> String
+pub impl Eq for ICScannerDeviceDelegate
+pub impl Hash for ICScannerDeviceDelegate
+pub impl Show for ICScannerDeviceDelegate
+pub impl IsICScannerDeviceDelegate for ICScannerDeviceDelegate
+pub impl @Objc2Runtime.ObjCObject for ICScannerDeviceDelegate
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct ICScannerDocumentType(UInt64)
+pub fn ICScannerDocumentType::a0() -> Self
+pub fn ICScannerDocumentType::a1() -> Self
+pub fn ICScannerDocumentType::a2() -> Self
+pub fn ICScannerDocumentType::a3() -> Self
+pub fn ICScannerDocumentType::a4() -> Self
+pub fn ICScannerDocumentType::a5() -> Self
+pub fn ICScannerDocumentType::a6() -> Self
+pub fn ICScannerDocumentType::a7() -> Self
+pub fn ICScannerDocumentType::a8() -> Self
+pub fn ICScannerDocumentType::a9() -> Self
+pub fn ICScannerDocumentType::apsc() -> Self
+pub fn ICScannerDocumentType::apsh() -> Self
+pub fn ICScannerDocumentType::apsp() -> Self
+pub fn ICScannerDocumentType::b5() -> Self
+pub fn ICScannerDocumentType::business_card() -> Self
+pub fn ICScannerDocumentType::c0() -> Self
+pub fn ICScannerDocumentType::c1() -> Self
+pub fn ICScannerDocumentType::c10() -> Self
+pub fn ICScannerDocumentType::c2() -> Self
+pub fn ICScannerDocumentType::c3() -> Self
+pub fn ICScannerDocumentType::c4() -> Self
+pub fn ICScannerDocumentType::c5() -> Self
+pub fn ICScannerDocumentType::c6() -> Self
+pub fn ICScannerDocumentType::c7() -> Self
+pub fn ICScannerDocumentType::c8() -> Self
+pub fn ICScannerDocumentType::c9() -> Self
+pub fn ICScannerDocumentType::compare(Self, Self) -> Int32
+pub fn ICScannerDocumentType::default() -> Self
+pub fn ICScannerDocumentType::e() -> Self
+pub fn ICScannerDocumentType::equal(Self, Self) -> Bool
+pub fn ICScannerDocumentType::from_raw(Int64) -> Self
+pub fn ICScannerDocumentType::hash(Self) -> Int32
+pub fn ICScannerDocumentType::hash_combine(Self, Hasher) -> Unit
+pub fn ICScannerDocumentType::isob0() -> Self
+pub fn ICScannerDocumentType::isob1() -> Self
+pub fn ICScannerDocumentType::isob10() -> Self
+pub fn ICScannerDocumentType::isob2() -> Self
+pub fn ICScannerDocumentType::isob3() -> Self
+pub fn ICScannerDocumentType::isob4() -> Self
+pub fn ICScannerDocumentType::isob5() -> Self
+pub fn ICScannerDocumentType::isob6() -> Self
+pub fn ICScannerDocumentType::isob7() -> Self
+pub fn ICScannerDocumentType::isob8() -> Self
+pub fn ICScannerDocumentType::isob9() -> Self
+pub fn ICScannerDocumentType::jisb0() -> Self
+pub fn ICScannerDocumentType::jisb1() -> Self
+pub fn ICScannerDocumentType::jisb10() -> Self
+pub fn ICScannerDocumentType::jisb2() -> Self
+pub fn ICScannerDocumentType::jisb3() -> Self
+pub fn ICScannerDocumentType::jisb4() -> Self
+pub fn ICScannerDocumentType::jisb6() -> Self
+pub fn ICScannerDocumentType::jisb7() -> Self
+pub fn ICScannerDocumentType::jisb8() -> Self
+pub fn ICScannerDocumentType::jisb9() -> Self
+pub fn ICScannerDocumentType::lf() -> Self
+pub fn ICScannerDocumentType::mf() -> Self
+pub fn ICScannerDocumentType::not_equal(Self, Self) -> Bool
+pub fn ICScannerDocumentType::op_ge(Self, Self) -> Bool
+pub fn ICScannerDocumentType::op_gt(Self, Self) -> Bool
+pub fn ICScannerDocumentType::op_le(Self, Self) -> Bool
+pub fn ICScannerDocumentType::op_lt(Self, Self) -> Bool
+pub fn ICScannerDocumentType::output(Self, &Logger) -> Unit
+pub fn ICScannerDocumentType::s10_r() -> Self
+pub fn ICScannerDocumentType::s12_r() -> Self
+pub fn ICScannerDocumentType::s8_r() -> Self
+pub fn ICScannerDocumentType::to_raw(Self) -> Int64
+pub fn ICScannerDocumentType::to_repr(Self) -> @debug.Repr
+pub fn ICScannerDocumentType::to_string(Self) -> String
+pub fn ICScannerDocumentType::type10() -> Self
+pub fn ICScannerDocumentType::type10_r() -> Self
+pub fn ICScannerDocumentType::type110() -> Self
+pub fn ICScannerDocumentType::type11_r() -> Self
+pub fn ICScannerDocumentType::type12_r() -> Self
+pub fn ICScannerDocumentType::type135() -> Self
+pub fn ICScannerDocumentType::type2_a0() -> Self
+pub fn ICScannerDocumentType::type3_r() -> Self
+pub fn ICScannerDocumentType::type4_a0() -> Self
+pub fn ICScannerDocumentType::type4_r() -> Self
+pub fn ICScannerDocumentType::type5_r() -> Self
+pub fn ICScannerDocumentType::type6_r() -> Self
+pub fn ICScannerDocumentType::type8_r() -> Self
+pub fn ICScannerDocumentType::us_executive() -> Self
+pub fn ICScannerDocumentType::us_ledger() -> Self
+pub fn ICScannerDocumentType::us_legal() -> Self
+pub fn ICScannerDocumentType::us_letter() -> Self
+pub fn ICScannerDocumentType::us_statement() -> Self
+pub impl Show for ICScannerDocumentType
+pub impl @Objc2Runtime.CEnum for ICScannerDocumentType
+
+pub struct ICScannerFeature(@Objc2Runtime.Object)
+pub fn ICScannerFeature::access_instance_variables_directly() -> Bool
+pub fn ICScannerFeature::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn ICScannerFeature::alloc() -> Self
+pub fn ICScannerFeature::as_icscannerfeature(Self) -> Self
+pub fn ICScannerFeature::as_nsobject(Self) -> @Foundation.NSObject
+pub fn ICScannerFeature::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] ICScannerFeature::automatically_notifies_observers_for_key(S) -> Bool
+pub fn ICScannerFeature::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn ICScannerFeature::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] ICScannerFeature::cast(S) -> Self?
+pub fn ICScannerFeature::class() -> @Objc2Runtime.Class
+pub fn ICScannerFeature::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn ICScannerFeature::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn ICScannerFeature::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn ICScannerFeature::debug_description() -> String?
+pub fn ICScannerFeature::description() -> String?
+pub fn ICScannerFeature::equal(Self, Self) -> Bool
+pub fn ICScannerFeature::from_object(@Objc2Runtime.Object) -> Self
+pub fn ICScannerFeature::hash() -> UInt64
+pub fn ICScannerFeature::hash_combine(Self, Hasher) -> Unit
+pub fn ICScannerFeature::human_readable_name(Self) -> String?
+pub fn ICScannerFeature::init(Self) -> Self
+pub fn ICScannerFeature::initialize() -> Unit
+pub fn ICScannerFeature::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn ICScannerFeature::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn ICScannerFeature::internal_name(Self) -> String?
+pub fn ICScannerFeature::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] ICScannerFeature::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn ICScannerFeature::load() -> Unit
+pub fn ICScannerFeature::new() -> Self
+pub fn ICScannerFeature::not_equal(Self, Self) -> Bool
+pub fn ICScannerFeature::output(Self, &Logger) -> Unit
+pub fn ICScannerFeature::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn ICScannerFeature::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] ICScannerFeature::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn ICScannerFeature::set_version(Int64) -> Unit
+pub fn ICScannerFeature::static_class() -> @Objc2Runtime.Class?
+pub fn ICScannerFeature::superclass() -> @Objc2Runtime.Class
+pub fn ICScannerFeature::tap(Self, (Self) -> Unit) -> Self
+pub fn ICScannerFeature::to_string(Self) -> String
+pub fn ICScannerFeature::tooltip(Self) -> String?
+pub fn ICScannerFeature::type_(Self) -> ICScannerFeatureType
+pub fn ICScannerFeature::use_stored_accessor() -> Bool
+pub fn ICScannerFeature::version() -> Int64
+pub impl Eq for ICScannerFeature
+pub impl Hash for ICScannerFeature
+pub impl Show for ICScannerFeature
+pub impl @Foundation.IsNSObject for ICScannerFeature
+pub impl IsICScannerFeature for ICScannerFeature
+pub impl @Objc2Runtime.ObjCObject for ICScannerFeature
+
+pub struct ICScannerFeatureBoolean(@Objc2Runtime.Object)
+pub fn ICScannerFeatureBoolean::access_instance_variables_directly() -> Bool
+pub fn ICScannerFeatureBoolean::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn ICScannerFeatureBoolean::alloc() -> Self
+pub fn ICScannerFeatureBoolean::as_icscannerfeature(Self) -> ICScannerFeature
+pub fn ICScannerFeatureBoolean::as_icscannerfeatureboolean(Self) -> Self
+pub fn ICScannerFeatureBoolean::as_nsobject(Self) -> @Foundation.NSObject
+pub fn ICScannerFeatureBoolean::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] ICScannerFeatureBoolean::automatically_notifies_observers_for_key(S) -> Bool
+pub fn ICScannerFeatureBoolean::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn ICScannerFeatureBoolean::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] ICScannerFeatureBoolean::cast(S) -> Self?
+pub fn ICScannerFeatureBoolean::class() -> @Objc2Runtime.Class
+pub fn ICScannerFeatureBoolean::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn ICScannerFeatureBoolean::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn ICScannerFeatureBoolean::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn ICScannerFeatureBoolean::debug_description() -> String?
+pub fn ICScannerFeatureBoolean::description() -> String?
+pub fn ICScannerFeatureBoolean::equal(Self, Self) -> Bool
+pub fn ICScannerFeatureBoolean::from_object(@Objc2Runtime.Object) -> Self
+pub fn ICScannerFeatureBoolean::hash() -> UInt64
+pub fn ICScannerFeatureBoolean::hash_combine(Self, Hasher) -> Unit
+pub fn ICScannerFeatureBoolean::init(Self) -> Self
+pub fn ICScannerFeatureBoolean::initialize() -> Unit
+pub fn ICScannerFeatureBoolean::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn ICScannerFeatureBoolean::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn ICScannerFeatureBoolean::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] ICScannerFeatureBoolean::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn ICScannerFeatureBoolean::load() -> Unit
+pub fn ICScannerFeatureBoolean::new() -> Self
+pub fn ICScannerFeatureBoolean::not_equal(Self, Self) -> Bool
+pub fn ICScannerFeatureBoolean::output(Self, &Logger) -> Unit
+pub fn ICScannerFeatureBoolean::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn ICScannerFeatureBoolean::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] ICScannerFeatureBoolean::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn ICScannerFeatureBoolean::set_value(Self, Bool) -> Unit
+pub fn ICScannerFeatureBoolean::set_version(Int64) -> Unit
+pub fn ICScannerFeatureBoolean::static_class() -> @Objc2Runtime.Class?
+pub fn ICScannerFeatureBoolean::superclass() -> @Objc2Runtime.Class
+pub fn ICScannerFeatureBoolean::tap(Self, (Self) -> Unit) -> Self
+pub fn ICScannerFeatureBoolean::to_string(Self) -> String
+pub fn ICScannerFeatureBoolean::use_stored_accessor() -> Bool
+pub fn ICScannerFeatureBoolean::value(Self) -> Bool
+pub fn ICScannerFeatureBoolean::version() -> Int64
+pub impl Eq for ICScannerFeatureBoolean
+pub impl Hash for ICScannerFeatureBoolean
+pub impl Show for ICScannerFeatureBoolean
+pub impl @Foundation.IsNSObject for ICScannerFeatureBoolean
+pub impl IsICScannerFeature for ICScannerFeatureBoolean
+pub impl IsICScannerFeatureBoolean for ICScannerFeatureBoolean
+pub impl @Objc2Runtime.ObjCObject for ICScannerFeatureBoolean
+
+pub struct ICScannerFeatureEnumeration(@Objc2Runtime.Object)
+pub fn ICScannerFeatureEnumeration::access_instance_variables_directly() -> Bool
+pub fn ICScannerFeatureEnumeration::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn ICScannerFeatureEnumeration::alloc() -> Self
+pub fn ICScannerFeatureEnumeration::as_icscannerfeature(Self) -> ICScannerFeature
+pub fn ICScannerFeatureEnumeration::as_icscannerfeatureenumeration(Self) -> Self
+pub fn ICScannerFeatureEnumeration::as_nsobject(Self) -> @Foundation.NSObject
+pub fn ICScannerFeatureEnumeration::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] ICScannerFeatureEnumeration::automatically_notifies_observers_for_key(S) -> Bool
+pub fn ICScannerFeatureEnumeration::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn ICScannerFeatureEnumeration::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] ICScannerFeatureEnumeration::cast(S) -> Self?
+pub fn ICScannerFeatureEnumeration::class() -> @Objc2Runtime.Class
+pub fn ICScannerFeatureEnumeration::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn ICScannerFeatureEnumeration::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn ICScannerFeatureEnumeration::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn ICScannerFeatureEnumeration::current_value(Self) -> @Foundation.NSObject
+pub fn ICScannerFeatureEnumeration::debug_description() -> String?
+pub fn ICScannerFeatureEnumeration::default_value(Self) -> @Foundation.NSObject
+pub fn ICScannerFeatureEnumeration::description() -> String?
+pub fn ICScannerFeatureEnumeration::equal(Self, Self) -> Bool
+pub fn ICScannerFeatureEnumeration::from_object(@Objc2Runtime.Object) -> Self
+pub fn ICScannerFeatureEnumeration::hash() -> UInt64
+pub fn ICScannerFeatureEnumeration::hash_combine(Self, Hasher) -> Unit
+pub fn ICScannerFeatureEnumeration::init(Self) -> Self
+pub fn ICScannerFeatureEnumeration::initialize() -> Unit
+pub fn ICScannerFeatureEnumeration::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn ICScannerFeatureEnumeration::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn ICScannerFeatureEnumeration::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] ICScannerFeatureEnumeration::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn ICScannerFeatureEnumeration::load() -> Unit
+pub fn ICScannerFeatureEnumeration::menu_item_labels(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn ICScannerFeatureEnumeration::menu_item_labels_tooltips(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn ICScannerFeatureEnumeration::new() -> Self
+pub fn ICScannerFeatureEnumeration::not_equal(Self, Self) -> Bool
+pub fn ICScannerFeatureEnumeration::output(Self, &Logger) -> Unit
+pub fn ICScannerFeatureEnumeration::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn ICScannerFeatureEnumeration::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn ICScannerFeatureEnumeration::set_current_value(Self, @Foundation.NSObject) -> Unit
+pub fn[S : @Foundation.ToNSString] ICScannerFeatureEnumeration::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn ICScannerFeatureEnumeration::set_version(Int64) -> Unit
+pub fn ICScannerFeatureEnumeration::static_class() -> @Objc2Runtime.Class?
+pub fn ICScannerFeatureEnumeration::superclass() -> @Objc2Runtime.Class
+pub fn ICScannerFeatureEnumeration::tap(Self, (Self) -> Unit) -> Self
+pub fn ICScannerFeatureEnumeration::to_string(Self) -> String
+pub fn ICScannerFeatureEnumeration::use_stored_accessor() -> Bool
+pub fn ICScannerFeatureEnumeration::values(Self) -> @Foundation.NSArrayOf[@Foundation.NSNumber]
+pub fn ICScannerFeatureEnumeration::version() -> Int64
+pub impl Eq for ICScannerFeatureEnumeration
+pub impl Hash for ICScannerFeatureEnumeration
+pub impl Show for ICScannerFeatureEnumeration
+pub impl @Foundation.IsNSObject for ICScannerFeatureEnumeration
+pub impl IsICScannerFeature for ICScannerFeatureEnumeration
+pub impl IsICScannerFeatureEnumeration for ICScannerFeatureEnumeration
+pub impl @Objc2Runtime.ObjCObject for ICScannerFeatureEnumeration
+
+pub struct ICScannerFeatureRange(@Objc2Runtime.Object)
+pub fn ICScannerFeatureRange::access_instance_variables_directly() -> Bool
+pub fn ICScannerFeatureRange::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn ICScannerFeatureRange::alloc() -> Self
+pub fn ICScannerFeatureRange::as_icscannerfeature(Self) -> ICScannerFeature
+pub fn ICScannerFeatureRange::as_icscannerfeaturerange(Self) -> Self
+pub fn ICScannerFeatureRange::as_nsobject(Self) -> @Foundation.NSObject
+pub fn ICScannerFeatureRange::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] ICScannerFeatureRange::automatically_notifies_observers_for_key(S) -> Bool
+pub fn ICScannerFeatureRange::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn ICScannerFeatureRange::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] ICScannerFeatureRange::cast(S) -> Self?
+pub fn ICScannerFeatureRange::class() -> @Objc2Runtime.Class
+pub fn ICScannerFeatureRange::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn ICScannerFeatureRange::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn ICScannerFeatureRange::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn ICScannerFeatureRange::current_value(Self) -> Double
+pub fn ICScannerFeatureRange::debug_description() -> String?
+pub fn ICScannerFeatureRange::default_value(Self) -> Double
+pub fn ICScannerFeatureRange::description() -> String?
+pub fn ICScannerFeatureRange::equal(Self, Self) -> Bool
+pub fn ICScannerFeatureRange::from_object(@Objc2Runtime.Object) -> Self
+pub fn ICScannerFeatureRange::hash() -> UInt64
+pub fn ICScannerFeatureRange::hash_combine(Self, Hasher) -> Unit
+pub fn ICScannerFeatureRange::init(Self) -> Self
+pub fn ICScannerFeatureRange::initialize() -> Unit
+pub fn ICScannerFeatureRange::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn ICScannerFeatureRange::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn ICScannerFeatureRange::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] ICScannerFeatureRange::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn ICScannerFeatureRange::load() -> Unit
+pub fn ICScannerFeatureRange::max_value(Self) -> Double
+pub fn ICScannerFeatureRange::min_value(Self) -> Double
+pub fn ICScannerFeatureRange::new() -> Self
+pub fn ICScannerFeatureRange::not_equal(Self, Self) -> Bool
+pub fn ICScannerFeatureRange::output(Self, &Logger) -> Unit
+pub fn ICScannerFeatureRange::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn ICScannerFeatureRange::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn ICScannerFeatureRange::set_current_value(Self, Double) -> Unit
+pub fn[S : @Foundation.ToNSString] ICScannerFeatureRange::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn ICScannerFeatureRange::set_version(Int64) -> Unit
+pub fn ICScannerFeatureRange::static_class() -> @Objc2Runtime.Class?
+pub fn ICScannerFeatureRange::step_size(Self) -> Double
+pub fn ICScannerFeatureRange::superclass() -> @Objc2Runtime.Class
+pub fn ICScannerFeatureRange::tap(Self, (Self) -> Unit) -> Self
+pub fn ICScannerFeatureRange::to_string(Self) -> String
+pub fn ICScannerFeatureRange::use_stored_accessor() -> Bool
+pub fn ICScannerFeatureRange::version() -> Int64
+pub impl Eq for ICScannerFeatureRange
+pub impl Hash for ICScannerFeatureRange
+pub impl Show for ICScannerFeatureRange
+pub impl @Foundation.IsNSObject for ICScannerFeatureRange
+pub impl IsICScannerFeature for ICScannerFeatureRange
+pub impl IsICScannerFeatureRange for ICScannerFeatureRange
+pub impl @Objc2Runtime.ObjCObject for ICScannerFeatureRange
+
+pub struct ICScannerFeatureTemplate(@Objc2Runtime.Object)
+pub fn ICScannerFeatureTemplate::access_instance_variables_directly() -> Bool
+pub fn ICScannerFeatureTemplate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn ICScannerFeatureTemplate::alloc() -> Self
+pub fn ICScannerFeatureTemplate::as_icscannerfeature(Self) -> ICScannerFeature
+pub fn ICScannerFeatureTemplate::as_icscannerfeaturetemplate(Self) -> Self
+pub fn ICScannerFeatureTemplate::as_nsobject(Self) -> @Foundation.NSObject
+pub fn ICScannerFeatureTemplate::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] ICScannerFeatureTemplate::automatically_notifies_observers_for_key(S) -> Bool
+pub fn ICScannerFeatureTemplate::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn ICScannerFeatureTemplate::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] ICScannerFeatureTemplate::cast(S) -> Self?
+pub fn ICScannerFeatureTemplate::class() -> @Objc2Runtime.Class
+pub fn ICScannerFeatureTemplate::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn ICScannerFeatureTemplate::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn ICScannerFeatureTemplate::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn ICScannerFeatureTemplate::debug_description() -> String?
+pub fn ICScannerFeatureTemplate::description() -> String?
+pub fn ICScannerFeatureTemplate::equal(Self, Self) -> Bool
+pub fn ICScannerFeatureTemplate::from_object(@Objc2Runtime.Object) -> Self
+pub fn ICScannerFeatureTemplate::hash() -> UInt64
+pub fn ICScannerFeatureTemplate::hash_combine(Self, Hasher) -> Unit
+pub fn ICScannerFeatureTemplate::init(Self) -> Self
+pub fn ICScannerFeatureTemplate::initialize() -> Unit
+pub fn ICScannerFeatureTemplate::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn ICScannerFeatureTemplate::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn ICScannerFeatureTemplate::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] ICScannerFeatureTemplate::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn ICScannerFeatureTemplate::load() -> Unit
+pub fn ICScannerFeatureTemplate::new() -> Self
+pub fn ICScannerFeatureTemplate::not_equal(Self, Self) -> Bool
+pub fn ICScannerFeatureTemplate::output(Self, &Logger) -> Unit
+pub fn ICScannerFeatureTemplate::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn ICScannerFeatureTemplate::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] ICScannerFeatureTemplate::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn ICScannerFeatureTemplate::set_version(Int64) -> Unit
+pub fn ICScannerFeatureTemplate::static_class() -> @Objc2Runtime.Class?
+pub fn ICScannerFeatureTemplate::superclass() -> @Objc2Runtime.Class
+pub fn ICScannerFeatureTemplate::tap(Self, (Self) -> Unit) -> Self
+pub fn ICScannerFeatureTemplate::targets(Self) -> @Foundation.NSArrayOf[@Foundation.NSMutableArray]
+pub fn ICScannerFeatureTemplate::to_string(Self) -> String
+pub fn ICScannerFeatureTemplate::use_stored_accessor() -> Bool
+pub fn ICScannerFeatureTemplate::version() -> Int64
+pub impl Eq for ICScannerFeatureTemplate
+pub impl Hash for ICScannerFeatureTemplate
+pub impl Show for ICScannerFeatureTemplate
+pub impl @Foundation.IsNSObject for ICScannerFeatureTemplate
+pub impl IsICScannerFeature for ICScannerFeatureTemplate
+pub impl IsICScannerFeatureTemplate for ICScannerFeatureTemplate
+pub impl @Objc2Runtime.ObjCObject for ICScannerFeatureTemplate
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct ICScannerFeatureType(UInt64)
+pub fn ICScannerFeatureType::boolean() -> Self
+pub fn ICScannerFeatureType::compare(Self, Self) -> Int32
+pub fn ICScannerFeatureType::enumeration() -> Self
+pub fn ICScannerFeatureType::equal(Self, Self) -> Bool
+pub fn ICScannerFeatureType::from_raw(Int64) -> Self
+pub fn ICScannerFeatureType::hash(Self) -> Int32
+pub fn ICScannerFeatureType::hash_combine(Self, Hasher) -> Unit
+pub fn ICScannerFeatureType::not_equal(Self, Self) -> Bool
+pub fn ICScannerFeatureType::op_ge(Self, Self) -> Bool
+pub fn ICScannerFeatureType::op_gt(Self, Self) -> Bool
+pub fn ICScannerFeatureType::op_le(Self, Self) -> Bool
+pub fn ICScannerFeatureType::op_lt(Self, Self) -> Bool
+pub fn ICScannerFeatureType::output(Self, &Logger) -> Unit
+pub fn ICScannerFeatureType::range() -> Self
+pub fn ICScannerFeatureType::template() -> Self
+pub fn ICScannerFeatureType::to_raw(Self) -> Int64
+pub fn ICScannerFeatureType::to_repr(Self) -> @debug.Repr
+pub fn ICScannerFeatureType::to_string(Self) -> String
+pub impl Show for ICScannerFeatureType
+pub impl @Objc2Runtime.CEnum for ICScannerFeatureType
+
+pub struct ICScannerFunctionalUnit(@Objc2Runtime.Object)
+pub fn ICScannerFunctionalUnit::accepts_threshold_for_black_and_white_scanning(Self) -> Bool
+pub fn ICScannerFunctionalUnit::access_instance_variables_directly() -> Bool
+pub fn ICScannerFunctionalUnit::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn ICScannerFunctionalUnit::alloc() -> Self
+pub fn ICScannerFunctionalUnit::as_icscannerfunctionalunit(Self) -> Self
+pub fn ICScannerFunctionalUnit::as_nsobject(Self) -> @Foundation.NSObject
+pub fn ICScannerFunctionalUnit::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] ICScannerFunctionalUnit::automatically_notifies_observers_for_key(S) -> Bool
+pub fn ICScannerFunctionalUnit::bit_depth(Self) -> ICScannerBitDepth
+pub fn ICScannerFunctionalUnit::can_perform_overview_scan(Self) -> Bool
+pub fn ICScannerFunctionalUnit::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn ICScannerFunctionalUnit::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] ICScannerFunctionalUnit::cast(S) -> Self?
+pub fn ICScannerFunctionalUnit::class() -> @Objc2Runtime.Class
+pub fn ICScannerFunctionalUnit::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn ICScannerFunctionalUnit::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn ICScannerFunctionalUnit::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn ICScannerFunctionalUnit::debug_description() -> String?
+pub fn ICScannerFunctionalUnit::default_threshold_for_black_and_white_scanning(Self) -> Int32
+pub fn ICScannerFunctionalUnit::description() -> String?
+pub fn ICScannerFunctionalUnit::equal(Self, Self) -> Bool
+pub fn ICScannerFunctionalUnit::from_object(@Objc2Runtime.Object) -> Self
+pub fn ICScannerFunctionalUnit::hash() -> UInt64
+pub fn ICScannerFunctionalUnit::hash_combine(Self, Hasher) -> Unit
+pub fn ICScannerFunctionalUnit::init(Self) -> Self
+pub fn ICScannerFunctionalUnit::initialize() -> Unit
+pub fn ICScannerFunctionalUnit::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn ICScannerFunctionalUnit::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn ICScannerFunctionalUnit::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] ICScannerFunctionalUnit::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn ICScannerFunctionalUnit::load() -> Unit
+pub fn ICScannerFunctionalUnit::measurement_unit(Self) -> ICScannerMeasurementUnit
+pub fn ICScannerFunctionalUnit::native_x_resolution(Self) -> UInt64
+pub fn ICScannerFunctionalUnit::native_y_resolution(Self) -> UInt64
+pub fn ICScannerFunctionalUnit::new() -> Self
+pub fn ICScannerFunctionalUnit::not_equal(Self, Self) -> Bool
+pub fn ICScannerFunctionalUnit::output(Self, &Logger) -> Unit
+pub fn ICScannerFunctionalUnit::overview_image(Self) -> @CoreGraphics.CGImage
+pub fn ICScannerFunctionalUnit::overview_resolution(Self) -> UInt64
+pub fn ICScannerFunctionalUnit::overview_scan_in_progress(Self) -> Bool
+pub fn ICScannerFunctionalUnit::physical_size(Self) -> @CoreFoundation.CGSize
+pub fn ICScannerFunctionalUnit::pixel_data_type(Self) -> ICScannerPixelDataType
+pub fn ICScannerFunctionalUnit::preferred_resolutions(Self) -> @Foundation.NSIndexSet
+pub fn ICScannerFunctionalUnit::preferred_scale_factors(Self) -> @Foundation.NSIndexSet
+pub fn ICScannerFunctionalUnit::resolution(Self) -> UInt64
+pub fn ICScannerFunctionalUnit::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn ICScannerFunctionalUnit::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn ICScannerFunctionalUnit::scale_factor(Self) -> UInt64
+pub fn ICScannerFunctionalUnit::scan_area(Self) -> @CoreFoundation.CGRect
+pub fn ICScannerFunctionalUnit::scan_area_orientation(Self) -> ICEXIFOrientationType
+pub fn ICScannerFunctionalUnit::scan_in_progress(Self) -> Bool
+pub fn ICScannerFunctionalUnit::scan_progress_percent_done(Self) -> Double
+pub fn ICScannerFunctionalUnit::set_bit_depth(Self, ICScannerBitDepth) -> Unit
+pub fn[S : @Foundation.ToNSString] ICScannerFunctionalUnit::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn ICScannerFunctionalUnit::set_measurement_unit(Self, ICScannerMeasurementUnit) -> Unit
+pub fn ICScannerFunctionalUnit::set_overview_resolution(Self, UInt64) -> Unit
+pub fn ICScannerFunctionalUnit::set_pixel_data_type(Self, ICScannerPixelDataType) -> Unit
+pub fn ICScannerFunctionalUnit::set_resolution(Self, UInt64) -> Unit
+pub fn ICScannerFunctionalUnit::set_scale_factor(Self, UInt64) -> Unit
+pub fn ICScannerFunctionalUnit::set_scan_area(Self, @CoreFoundation.CGRect) -> Unit
+pub fn ICScannerFunctionalUnit::set_scan_area_orientation(Self, ICEXIFOrientationType) -> Unit
+pub fn ICScannerFunctionalUnit::set_threshold_for_black_and_white_scanning(Self, Int32) -> Unit
+pub fn ICScannerFunctionalUnit::set_uses_threshold_for_black_and_white_scanning(Self, Bool) -> Unit
+pub fn ICScannerFunctionalUnit::set_version(Int64) -> Unit
+pub fn ICScannerFunctionalUnit::state(Self) -> ICScannerFunctionalUnitState
+pub fn ICScannerFunctionalUnit::static_class() -> @Objc2Runtime.Class?
+pub fn ICScannerFunctionalUnit::superclass() -> @Objc2Runtime.Class
+pub fn ICScannerFunctionalUnit::supported_bit_depths(Self) -> @Foundation.NSIndexSet
+pub fn ICScannerFunctionalUnit::supported_measurement_units(Self) -> @Foundation.NSIndexSet
+pub fn ICScannerFunctionalUnit::supported_resolutions(Self) -> @Foundation.NSIndexSet
+pub fn ICScannerFunctionalUnit::supported_scale_factors(Self) -> @Foundation.NSIndexSet
+pub fn ICScannerFunctionalUnit::tap(Self, (Self) -> Unit) -> Self
+pub fn ICScannerFunctionalUnit::templates(Self) -> @Foundation.NSArrayOf[ICScannerFeatureTemplate]
+pub fn ICScannerFunctionalUnit::threshold_for_black_and_white_scanning(Self) -> Int32
+pub fn ICScannerFunctionalUnit::to_string(Self) -> String
+pub fn ICScannerFunctionalUnit::type_(Self) -> ICScannerFunctionalUnitType
+pub fn ICScannerFunctionalUnit::use_stored_accessor() -> Bool
+pub fn ICScannerFunctionalUnit::uses_threshold_for_black_and_white_scanning(Self) -> Bool
+pub fn ICScannerFunctionalUnit::vendor_features(Self) -> @Foundation.NSArrayOf[ICScannerFeature]?
+pub fn ICScannerFunctionalUnit::version() -> Int64
+pub impl Eq for ICScannerFunctionalUnit
+pub impl Hash for ICScannerFunctionalUnit
+pub impl Show for ICScannerFunctionalUnit
+pub impl @Foundation.IsNSObject for ICScannerFunctionalUnit
+pub impl IsICScannerFunctionalUnit for ICScannerFunctionalUnit
+pub impl @Objc2Runtime.ObjCObject for ICScannerFunctionalUnit
+
+pub struct ICScannerFunctionalUnitDocumentFeeder(@Objc2Runtime.Object)
+pub fn ICScannerFunctionalUnitDocumentFeeder::access_instance_variables_directly() -> Bool
+pub fn ICScannerFunctionalUnitDocumentFeeder::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn ICScannerFunctionalUnitDocumentFeeder::alloc() -> Self
+pub fn ICScannerFunctionalUnitDocumentFeeder::as_icscannerfunctionalunit(Self) -> ICScannerFunctionalUnit
+pub fn ICScannerFunctionalUnitDocumentFeeder::as_icscannerfunctionalunitdocumentfeeder(Self) -> Self
+pub fn ICScannerFunctionalUnitDocumentFeeder::as_nsobject(Self) -> @Foundation.NSObject
+pub fn ICScannerFunctionalUnitDocumentFeeder::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] ICScannerFunctionalUnitDocumentFeeder::automatically_notifies_observers_for_key(S) -> Bool
+pub fn ICScannerFunctionalUnitDocumentFeeder::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn ICScannerFunctionalUnitDocumentFeeder::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] ICScannerFunctionalUnitDocumentFeeder::cast(S) -> Self?
+pub fn ICScannerFunctionalUnitDocumentFeeder::class() -> @Objc2Runtime.Class
+pub fn ICScannerFunctionalUnitDocumentFeeder::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn ICScannerFunctionalUnitDocumentFeeder::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn ICScannerFunctionalUnitDocumentFeeder::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn ICScannerFunctionalUnitDocumentFeeder::debug_description() -> String?
+pub fn ICScannerFunctionalUnitDocumentFeeder::description() -> String?
+pub fn ICScannerFunctionalUnitDocumentFeeder::document_loaded(Self) -> Bool
+pub fn ICScannerFunctionalUnitDocumentFeeder::document_size(Self) -> @CoreFoundation.CGSize
+pub fn ICScannerFunctionalUnitDocumentFeeder::document_type(Self) -> ICScannerDocumentType
+pub fn ICScannerFunctionalUnitDocumentFeeder::duplex_scanning_enabled(Self) -> Bool
+pub fn ICScannerFunctionalUnitDocumentFeeder::equal(Self, Self) -> Bool
+pub fn ICScannerFunctionalUnitDocumentFeeder::even_page_orientation(Self) -> ICEXIFOrientationType
+pub fn ICScannerFunctionalUnitDocumentFeeder::from_object(@Objc2Runtime.Object) -> Self
+pub fn ICScannerFunctionalUnitDocumentFeeder::hash() -> UInt64
+pub fn ICScannerFunctionalUnitDocumentFeeder::hash_combine(Self, Hasher) -> Unit
+pub fn ICScannerFunctionalUnitDocumentFeeder::init(Self) -> Self
+pub fn ICScannerFunctionalUnitDocumentFeeder::initialize() -> Unit
+pub fn ICScannerFunctionalUnitDocumentFeeder::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn ICScannerFunctionalUnitDocumentFeeder::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn ICScannerFunctionalUnitDocumentFeeder::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] ICScannerFunctionalUnitDocumentFeeder::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn ICScannerFunctionalUnitDocumentFeeder::load() -> Unit
+pub fn ICScannerFunctionalUnitDocumentFeeder::new() -> Self
+pub fn ICScannerFunctionalUnitDocumentFeeder::not_equal(Self, Self) -> Bool
+pub fn ICScannerFunctionalUnitDocumentFeeder::odd_page_orientation(Self) -> ICEXIFOrientationType
+pub fn ICScannerFunctionalUnitDocumentFeeder::output(Self, &Logger) -> Unit
+pub fn ICScannerFunctionalUnitDocumentFeeder::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn ICScannerFunctionalUnitDocumentFeeder::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn ICScannerFunctionalUnitDocumentFeeder::reverse_feeder_page_order(Self) -> Bool
+pub fn ICScannerFunctionalUnitDocumentFeeder::set_document_type(Self, ICScannerDocumentType) -> Unit
+pub fn ICScannerFunctionalUnitDocumentFeeder::set_duplex_scanning_enabled(Self, Bool) -> Unit
+pub fn ICScannerFunctionalUnitDocumentFeeder::set_even_page_orientation(Self, ICEXIFOrientationType) -> Unit
+pub fn[S : @Foundation.ToNSString] ICScannerFunctionalUnitDocumentFeeder::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn ICScannerFunctionalUnitDocumentFeeder::set_odd_page_orientation(Self, ICEXIFOrientationType) -> Unit
+pub fn ICScannerFunctionalUnitDocumentFeeder::set_version(Int64) -> Unit
+pub fn ICScannerFunctionalUnitDocumentFeeder::static_class() -> @Objc2Runtime.Class?
+pub fn ICScannerFunctionalUnitDocumentFeeder::superclass() -> @Objc2Runtime.Class
+pub fn ICScannerFunctionalUnitDocumentFeeder::supported_document_types(Self) -> @Foundation.NSIndexSet
+pub fn ICScannerFunctionalUnitDocumentFeeder::supports_duplex_scanning(Self) -> Bool
+pub fn ICScannerFunctionalUnitDocumentFeeder::tap(Self, (Self) -> Unit) -> Self
+pub fn ICScannerFunctionalUnitDocumentFeeder::to_string(Self) -> String
+pub fn ICScannerFunctionalUnitDocumentFeeder::use_stored_accessor() -> Bool
+pub fn ICScannerFunctionalUnitDocumentFeeder::version() -> Int64
+pub impl Eq for ICScannerFunctionalUnitDocumentFeeder
+pub impl Hash for ICScannerFunctionalUnitDocumentFeeder
+pub impl Show for ICScannerFunctionalUnitDocumentFeeder
+pub impl @Foundation.IsNSObject for ICScannerFunctionalUnitDocumentFeeder
+pub impl IsICScannerFunctionalUnit for ICScannerFunctionalUnitDocumentFeeder
+pub impl IsICScannerFunctionalUnitDocumentFeeder for ICScannerFunctionalUnitDocumentFeeder
+pub impl @Objc2Runtime.ObjCObject for ICScannerFunctionalUnitDocumentFeeder
+
+pub struct ICScannerFunctionalUnitFlatbed(@Objc2Runtime.Object)
+pub fn ICScannerFunctionalUnitFlatbed::access_instance_variables_directly() -> Bool
+pub fn ICScannerFunctionalUnitFlatbed::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn ICScannerFunctionalUnitFlatbed::alloc() -> Self
+pub fn ICScannerFunctionalUnitFlatbed::as_icscannerfunctionalunit(Self) -> ICScannerFunctionalUnit
+pub fn ICScannerFunctionalUnitFlatbed::as_icscannerfunctionalunitflatbed(Self) -> Self
+pub fn ICScannerFunctionalUnitFlatbed::as_nsobject(Self) -> @Foundation.NSObject
+pub fn ICScannerFunctionalUnitFlatbed::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] ICScannerFunctionalUnitFlatbed::automatically_notifies_observers_for_key(S) -> Bool
+pub fn ICScannerFunctionalUnitFlatbed::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn ICScannerFunctionalUnitFlatbed::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] ICScannerFunctionalUnitFlatbed::cast(S) -> Self?
+pub fn ICScannerFunctionalUnitFlatbed::class() -> @Objc2Runtime.Class
+pub fn ICScannerFunctionalUnitFlatbed::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn ICScannerFunctionalUnitFlatbed::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn ICScannerFunctionalUnitFlatbed::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn ICScannerFunctionalUnitFlatbed::debug_description() -> String?
+pub fn ICScannerFunctionalUnitFlatbed::description() -> String?
+pub fn ICScannerFunctionalUnitFlatbed::document_size(Self) -> @CoreFoundation.CGSize
+pub fn ICScannerFunctionalUnitFlatbed::document_type(Self) -> ICScannerDocumentType
+pub fn ICScannerFunctionalUnitFlatbed::equal(Self, Self) -> Bool
+pub fn ICScannerFunctionalUnitFlatbed::from_object(@Objc2Runtime.Object) -> Self
+pub fn ICScannerFunctionalUnitFlatbed::hash() -> UInt64
+pub fn ICScannerFunctionalUnitFlatbed::hash_combine(Self, Hasher) -> Unit
+pub fn ICScannerFunctionalUnitFlatbed::init(Self) -> Self
+pub fn ICScannerFunctionalUnitFlatbed::initialize() -> Unit
+pub fn ICScannerFunctionalUnitFlatbed::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn ICScannerFunctionalUnitFlatbed::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn ICScannerFunctionalUnitFlatbed::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] ICScannerFunctionalUnitFlatbed::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn ICScannerFunctionalUnitFlatbed::load() -> Unit
+pub fn ICScannerFunctionalUnitFlatbed::new() -> Self
+pub fn ICScannerFunctionalUnitFlatbed::not_equal(Self, Self) -> Bool
+pub fn ICScannerFunctionalUnitFlatbed::output(Self, &Logger) -> Unit
+pub fn ICScannerFunctionalUnitFlatbed::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn ICScannerFunctionalUnitFlatbed::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn ICScannerFunctionalUnitFlatbed::set_document_type(Self, ICScannerDocumentType) -> Unit
+pub fn[S : @Foundation.ToNSString] ICScannerFunctionalUnitFlatbed::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn ICScannerFunctionalUnitFlatbed::set_version(Int64) -> Unit
+pub fn ICScannerFunctionalUnitFlatbed::static_class() -> @Objc2Runtime.Class?
+pub fn ICScannerFunctionalUnitFlatbed::superclass() -> @Objc2Runtime.Class
+pub fn ICScannerFunctionalUnitFlatbed::supported_document_types(Self) -> @Foundation.NSIndexSet
+pub fn ICScannerFunctionalUnitFlatbed::tap(Self, (Self) -> Unit) -> Self
+pub fn ICScannerFunctionalUnitFlatbed::to_string(Self) -> String
+pub fn ICScannerFunctionalUnitFlatbed::use_stored_accessor() -> Bool
+pub fn ICScannerFunctionalUnitFlatbed::version() -> Int64
+pub impl Eq for ICScannerFunctionalUnitFlatbed
+pub impl Hash for ICScannerFunctionalUnitFlatbed
+pub impl Show for ICScannerFunctionalUnitFlatbed
+pub impl @Foundation.IsNSObject for ICScannerFunctionalUnitFlatbed
+pub impl IsICScannerFunctionalUnit for ICScannerFunctionalUnitFlatbed
+pub impl IsICScannerFunctionalUnitFlatbed for ICScannerFunctionalUnitFlatbed
+pub impl @Objc2Runtime.ObjCObject for ICScannerFunctionalUnitFlatbed
+
+pub struct ICScannerFunctionalUnitNegativeTransparency(@Objc2Runtime.Object)
+pub fn ICScannerFunctionalUnitNegativeTransparency::access_instance_variables_directly() -> Bool
+pub fn ICScannerFunctionalUnitNegativeTransparency::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn ICScannerFunctionalUnitNegativeTransparency::alloc() -> Self
+pub fn ICScannerFunctionalUnitNegativeTransparency::as_icscannerfunctionalunit(Self) -> ICScannerFunctionalUnit
+pub fn ICScannerFunctionalUnitNegativeTransparency::as_icscannerfunctionalunitnegativetransparency(Self) -> Self
+pub fn ICScannerFunctionalUnitNegativeTransparency::as_nsobject(Self) -> @Foundation.NSObject
+pub fn ICScannerFunctionalUnitNegativeTransparency::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] ICScannerFunctionalUnitNegativeTransparency::automatically_notifies_observers_for_key(S) -> Bool
+pub fn ICScannerFunctionalUnitNegativeTransparency::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn ICScannerFunctionalUnitNegativeTransparency::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] ICScannerFunctionalUnitNegativeTransparency::cast(S) -> Self?
+pub fn ICScannerFunctionalUnitNegativeTransparency::class() -> @Objc2Runtime.Class
+pub fn ICScannerFunctionalUnitNegativeTransparency::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn ICScannerFunctionalUnitNegativeTransparency::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn ICScannerFunctionalUnitNegativeTransparency::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn ICScannerFunctionalUnitNegativeTransparency::debug_description() -> String?
+pub fn ICScannerFunctionalUnitNegativeTransparency::description() -> String?
+pub fn ICScannerFunctionalUnitNegativeTransparency::document_size(Self) -> @CoreFoundation.CGSize
+pub fn ICScannerFunctionalUnitNegativeTransparency::document_type(Self) -> ICScannerDocumentType
+pub fn ICScannerFunctionalUnitNegativeTransparency::equal(Self, Self) -> Bool
+pub fn ICScannerFunctionalUnitNegativeTransparency::from_object(@Objc2Runtime.Object) -> Self
+pub fn ICScannerFunctionalUnitNegativeTransparency::hash() -> UInt64
+pub fn ICScannerFunctionalUnitNegativeTransparency::hash_combine(Self, Hasher) -> Unit
+pub fn ICScannerFunctionalUnitNegativeTransparency::init(Self) -> Self
+pub fn ICScannerFunctionalUnitNegativeTransparency::initialize() -> Unit
+pub fn ICScannerFunctionalUnitNegativeTransparency::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn ICScannerFunctionalUnitNegativeTransparency::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn ICScannerFunctionalUnitNegativeTransparency::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] ICScannerFunctionalUnitNegativeTransparency::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn ICScannerFunctionalUnitNegativeTransparency::load() -> Unit
+pub fn ICScannerFunctionalUnitNegativeTransparency::new() -> Self
+pub fn ICScannerFunctionalUnitNegativeTransparency::not_equal(Self, Self) -> Bool
+pub fn ICScannerFunctionalUnitNegativeTransparency::output(Self, &Logger) -> Unit
+pub fn ICScannerFunctionalUnitNegativeTransparency::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn ICScannerFunctionalUnitNegativeTransparency::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn ICScannerFunctionalUnitNegativeTransparency::set_document_type(Self, ICScannerDocumentType) -> Unit
+pub fn[S : @Foundation.ToNSString] ICScannerFunctionalUnitNegativeTransparency::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn ICScannerFunctionalUnitNegativeTransparency::set_version(Int64) -> Unit
+pub fn ICScannerFunctionalUnitNegativeTransparency::static_class() -> @Objc2Runtime.Class?
+pub fn ICScannerFunctionalUnitNegativeTransparency::superclass() -> @Objc2Runtime.Class
+pub fn ICScannerFunctionalUnitNegativeTransparency::supported_document_types(Self) -> @Foundation.NSIndexSet
+pub fn ICScannerFunctionalUnitNegativeTransparency::tap(Self, (Self) -> Unit) -> Self
+pub fn ICScannerFunctionalUnitNegativeTransparency::to_string(Self) -> String
+pub fn ICScannerFunctionalUnitNegativeTransparency::use_stored_accessor() -> Bool
+pub fn ICScannerFunctionalUnitNegativeTransparency::version() -> Int64
+pub impl Eq for ICScannerFunctionalUnitNegativeTransparency
+pub impl Hash for ICScannerFunctionalUnitNegativeTransparency
+pub impl Show for ICScannerFunctionalUnitNegativeTransparency
+pub impl @Foundation.IsNSObject for ICScannerFunctionalUnitNegativeTransparency
+pub impl IsICScannerFunctionalUnit for ICScannerFunctionalUnitNegativeTransparency
+pub impl IsICScannerFunctionalUnitNegativeTransparency for ICScannerFunctionalUnitNegativeTransparency
+pub impl @Objc2Runtime.ObjCObject for ICScannerFunctionalUnitNegativeTransparency
+
+pub struct ICScannerFunctionalUnitPositiveTransparency(@Objc2Runtime.Object)
+pub fn ICScannerFunctionalUnitPositiveTransparency::access_instance_variables_directly() -> Bool
+pub fn ICScannerFunctionalUnitPositiveTransparency::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn ICScannerFunctionalUnitPositiveTransparency::alloc() -> Self
+pub fn ICScannerFunctionalUnitPositiveTransparency::as_icscannerfunctionalunit(Self) -> ICScannerFunctionalUnit
+pub fn ICScannerFunctionalUnitPositiveTransparency::as_icscannerfunctionalunitpositivetransparency(Self) -> Self
+pub fn ICScannerFunctionalUnitPositiveTransparency::as_nsobject(Self) -> @Foundation.NSObject
+pub fn ICScannerFunctionalUnitPositiveTransparency::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] ICScannerFunctionalUnitPositiveTransparency::automatically_notifies_observers_for_key(S) -> Bool
+pub fn ICScannerFunctionalUnitPositiveTransparency::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn ICScannerFunctionalUnitPositiveTransparency::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] ICScannerFunctionalUnitPositiveTransparency::cast(S) -> Self?
+pub fn ICScannerFunctionalUnitPositiveTransparency::class() -> @Objc2Runtime.Class
+pub fn ICScannerFunctionalUnitPositiveTransparency::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn ICScannerFunctionalUnitPositiveTransparency::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn ICScannerFunctionalUnitPositiveTransparency::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn ICScannerFunctionalUnitPositiveTransparency::debug_description() -> String?
+pub fn ICScannerFunctionalUnitPositiveTransparency::description() -> String?
+pub fn ICScannerFunctionalUnitPositiveTransparency::document_size(Self) -> @CoreFoundation.CGSize
+pub fn ICScannerFunctionalUnitPositiveTransparency::document_type(Self) -> ICScannerDocumentType
+pub fn ICScannerFunctionalUnitPositiveTransparency::equal(Self, Self) -> Bool
+pub fn ICScannerFunctionalUnitPositiveTransparency::from_object(@Objc2Runtime.Object) -> Self
+pub fn ICScannerFunctionalUnitPositiveTransparency::hash() -> UInt64
+pub fn ICScannerFunctionalUnitPositiveTransparency::hash_combine(Self, Hasher) -> Unit
+pub fn ICScannerFunctionalUnitPositiveTransparency::init(Self) -> Self
+pub fn ICScannerFunctionalUnitPositiveTransparency::initialize() -> Unit
+pub fn ICScannerFunctionalUnitPositiveTransparency::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn ICScannerFunctionalUnitPositiveTransparency::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn ICScannerFunctionalUnitPositiveTransparency::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] ICScannerFunctionalUnitPositiveTransparency::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn ICScannerFunctionalUnitPositiveTransparency::load() -> Unit
+pub fn ICScannerFunctionalUnitPositiveTransparency::new() -> Self
+pub fn ICScannerFunctionalUnitPositiveTransparency::not_equal(Self, Self) -> Bool
+pub fn ICScannerFunctionalUnitPositiveTransparency::output(Self, &Logger) -> Unit
+pub fn ICScannerFunctionalUnitPositiveTransparency::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn ICScannerFunctionalUnitPositiveTransparency::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn ICScannerFunctionalUnitPositiveTransparency::set_document_type(Self, ICScannerDocumentType) -> Unit
+pub fn[S : @Foundation.ToNSString] ICScannerFunctionalUnitPositiveTransparency::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn ICScannerFunctionalUnitPositiveTransparency::set_version(Int64) -> Unit
+pub fn ICScannerFunctionalUnitPositiveTransparency::static_class() -> @Objc2Runtime.Class?
+pub fn ICScannerFunctionalUnitPositiveTransparency::superclass() -> @Objc2Runtime.Class
+pub fn ICScannerFunctionalUnitPositiveTransparency::supported_document_types(Self) -> @Foundation.NSIndexSet
+pub fn ICScannerFunctionalUnitPositiveTransparency::tap(Self, (Self) -> Unit) -> Self
+pub fn ICScannerFunctionalUnitPositiveTransparency::to_string(Self) -> String
+pub fn ICScannerFunctionalUnitPositiveTransparency::use_stored_accessor() -> Bool
+pub fn ICScannerFunctionalUnitPositiveTransparency::version() -> Int64
+pub impl Eq for ICScannerFunctionalUnitPositiveTransparency
+pub impl Hash for ICScannerFunctionalUnitPositiveTransparency
+pub impl Show for ICScannerFunctionalUnitPositiveTransparency
+pub impl @Foundation.IsNSObject for ICScannerFunctionalUnitPositiveTransparency
+pub impl IsICScannerFunctionalUnit for ICScannerFunctionalUnitPositiveTransparency
+pub impl IsICScannerFunctionalUnitPositiveTransparency for ICScannerFunctionalUnitPositiveTransparency
+pub impl @Objc2Runtime.ObjCObject for ICScannerFunctionalUnitPositiveTransparency
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct ICScannerFunctionalUnitState(UInt64)
+pub fn ICScannerFunctionalUnitState::compare(Self, Self) -> Int32
+pub fn ICScannerFunctionalUnitState::equal(Self, Self) -> Bool
+pub fn ICScannerFunctionalUnitState::from_raw(Int64) -> Self
+pub fn ICScannerFunctionalUnitState::hash(Self) -> Int32
+pub fn ICScannerFunctionalUnitState::hash_combine(Self, Hasher) -> Unit
+pub fn ICScannerFunctionalUnitState::not_equal(Self, Self) -> Bool
+pub fn ICScannerFunctionalUnitState::op_ge(Self, Self) -> Bool
+pub fn ICScannerFunctionalUnitState::op_gt(Self, Self) -> Bool
+pub fn ICScannerFunctionalUnitState::op_le(Self, Self) -> Bool
+pub fn ICScannerFunctionalUnitState::op_lt(Self, Self) -> Bool
+pub fn ICScannerFunctionalUnitState::output(Self, &Logger) -> Unit
+pub fn ICScannerFunctionalUnitState::overview_scan_in_progress() -> Self
+pub fn ICScannerFunctionalUnitState::ready() -> Self
+pub fn ICScannerFunctionalUnitState::scan_in_progress() -> Self
+pub fn ICScannerFunctionalUnitState::to_raw(Self) -> Int64
+pub fn ICScannerFunctionalUnitState::to_repr(Self) -> @debug.Repr
+pub fn ICScannerFunctionalUnitState::to_string(Self) -> String
+pub impl Show for ICScannerFunctionalUnitState
+pub impl @Objc2Runtime.CEnum for ICScannerFunctionalUnitState
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct ICScannerFunctionalUnitType(UInt64)
+pub fn ICScannerFunctionalUnitType::compare(Self, Self) -> Int32
+pub fn ICScannerFunctionalUnitType::document_feeder() -> Self
+pub fn ICScannerFunctionalUnitType::equal(Self, Self) -> Bool
+pub fn ICScannerFunctionalUnitType::flatbed() -> Self
+pub fn ICScannerFunctionalUnitType::from_raw(Int64) -> Self
+pub fn ICScannerFunctionalUnitType::hash(Self) -> Int32
+pub fn ICScannerFunctionalUnitType::hash_combine(Self, Hasher) -> Unit
+pub fn ICScannerFunctionalUnitType::negative_transparency() -> Self
+pub fn ICScannerFunctionalUnitType::not_equal(Self, Self) -> Bool
+pub fn ICScannerFunctionalUnitType::op_ge(Self, Self) -> Bool
+pub fn ICScannerFunctionalUnitType::op_gt(Self, Self) -> Bool
+pub fn ICScannerFunctionalUnitType::op_le(Self, Self) -> Bool
+pub fn ICScannerFunctionalUnitType::op_lt(Self, Self) -> Bool
+pub fn ICScannerFunctionalUnitType::output(Self, &Logger) -> Unit
+pub fn ICScannerFunctionalUnitType::positive_transparency() -> Self
+pub fn ICScannerFunctionalUnitType::to_raw(Self) -> Int64
+pub fn ICScannerFunctionalUnitType::to_repr(Self) -> @debug.Repr
+pub fn ICScannerFunctionalUnitType::to_string(Self) -> String
+pub impl Show for ICScannerFunctionalUnitType
+pub impl @Objc2Runtime.CEnum for ICScannerFunctionalUnitType
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct ICScannerMeasurementUnit(UInt64)
+pub fn ICScannerMeasurementUnit::centimeters() -> Self
+pub fn ICScannerMeasurementUnit::compare(Self, Self) -> Int32
+pub fn ICScannerMeasurementUnit::equal(Self, Self) -> Bool
+pub fn ICScannerMeasurementUnit::from_raw(Int64) -> Self
+pub fn ICScannerMeasurementUnit::hash(Self) -> Int32
+pub fn ICScannerMeasurementUnit::hash_combine(Self, Hasher) -> Unit
+pub fn ICScannerMeasurementUnit::inches() -> Self
+pub fn ICScannerMeasurementUnit::not_equal(Self, Self) -> Bool
+pub fn ICScannerMeasurementUnit::op_ge(Self, Self) -> Bool
+pub fn ICScannerMeasurementUnit::op_gt(Self, Self) -> Bool
+pub fn ICScannerMeasurementUnit::op_le(Self, Self) -> Bool
+pub fn ICScannerMeasurementUnit::op_lt(Self, Self) -> Bool
+pub fn ICScannerMeasurementUnit::output(Self, &Logger) -> Unit
+pub fn ICScannerMeasurementUnit::picas() -> Self
+pub fn ICScannerMeasurementUnit::pixels() -> Self
+pub fn ICScannerMeasurementUnit::points() -> Self
+pub fn ICScannerMeasurementUnit::to_raw(Self) -> Int64
+pub fn ICScannerMeasurementUnit::to_repr(Self) -> @debug.Repr
+pub fn ICScannerMeasurementUnit::to_string(Self) -> String
+pub fn ICScannerMeasurementUnit::twips() -> Self
+pub impl Show for ICScannerMeasurementUnit
+pub impl @Objc2Runtime.CEnum for ICScannerMeasurementUnit
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct ICScannerPixelDataType(UInt64)
+pub fn ICScannerPixelDataType::bw() -> Self
+pub fn ICScannerPixelDataType::ciexyz() -> Self
+pub fn ICScannerPixelDataType::cmy() -> Self
+pub fn ICScannerPixelDataType::cmyk() -> Self
+pub fn ICScannerPixelDataType::compare(Self, Self) -> Int32
+pub fn ICScannerPixelDataType::equal(Self, Self) -> Bool
+pub fn ICScannerPixelDataType::from_raw(Int64) -> Self
+pub fn ICScannerPixelDataType::gray() -> Self
+pub fn ICScannerPixelDataType::hash(Self) -> Int32
+pub fn ICScannerPixelDataType::hash_combine(Self, Hasher) -> Unit
+pub fn ICScannerPixelDataType::not_equal(Self, Self) -> Bool
+pub fn ICScannerPixelDataType::op_ge(Self, Self) -> Bool
+pub fn ICScannerPixelDataType::op_gt(Self, Self) -> Bool
+pub fn ICScannerPixelDataType::op_le(Self, Self) -> Bool
+pub fn ICScannerPixelDataType::op_lt(Self, Self) -> Bool
+pub fn ICScannerPixelDataType::output(Self, &Logger) -> Unit
+pub fn ICScannerPixelDataType::palette() -> Self
+pub fn ICScannerPixelDataType::rgb() -> Self
+pub fn ICScannerPixelDataType::to_raw(Self) -> Int64
+pub fn ICScannerPixelDataType::to_repr(Self) -> @debug.Repr
+pub fn ICScannerPixelDataType::to_string(Self) -> String
+pub fn ICScannerPixelDataType::yuv() -> Self
+pub fn ICScannerPixelDataType::yuvk() -> Self
+pub impl Show for ICScannerPixelDataType
+pub impl @Objc2Runtime.CEnum for ICScannerPixelDataType
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct ICScannerTransferMode(UInt64)
+pub fn ICScannerTransferMode::compare(Self, Self) -> Int32
+pub fn ICScannerTransferMode::equal(Self, Self) -> Bool
+pub fn ICScannerTransferMode::file_based() -> Self
+pub fn ICScannerTransferMode::from_raw(Int64) -> Self
+pub fn ICScannerTransferMode::hash(Self) -> Int32
+pub fn ICScannerTransferMode::hash_combine(Self, Hasher) -> Unit
+pub fn ICScannerTransferMode::memory_based() -> Self
+pub fn ICScannerTransferMode::not_equal(Self, Self) -> Bool
+pub fn ICScannerTransferMode::op_ge(Self, Self) -> Bool
+pub fn ICScannerTransferMode::op_gt(Self, Self) -> Bool
+pub fn ICScannerTransferMode::op_le(Self, Self) -> Bool
+pub fn ICScannerTransferMode::op_lt(Self, Self) -> Bool
+pub fn ICScannerTransferMode::output(Self, &Logger) -> Unit
+pub fn ICScannerTransferMode::to_raw(Self) -> Int64
+pub fn ICScannerTransferMode::to_repr(Self) -> @debug.Repr
+pub fn ICScannerTransferMode::to_string(Self) -> String
+pub impl Show for ICScannerTransferMode
+pub impl @Objc2Runtime.CEnum for ICScannerTransferMode
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsICCameraDevice {
+  fn as_iccameradevice(Self) -> ICCameraDevice
+}
+
+pub(open) trait IsICCameraDeviceDelegate {
+  fn as_iccameradevicedelegate(Self) -> ICCameraDeviceDelegate
+}
+
+pub(open) trait IsICCameraDeviceDownloadDelegate {
+  fn as_iccameradevicedownloaddelegate(Self) -> ICCameraDeviceDownloadDelegate
+}
+
+pub(open) trait IsICCameraFile {
+  fn as_iccamerafile(Self) -> ICCameraFile
+}
+
+pub(open) trait IsICCameraFolder {
+  fn as_iccamerafolder(Self) -> ICCameraFolder
+}
+
+pub(open) trait IsICCameraItem {
+  fn as_iccameraitem(Self) -> ICCameraItem
+}
+
+pub(open) trait IsICDevice {
+  fn as_icdevice(Self) -> ICDevice
+}
+
+pub(open) trait IsICDeviceBrowser {
+  fn as_icdevicebrowser(Self) -> ICDeviceBrowser
+}
+
+pub(open) trait IsICDeviceBrowserDelegate {
+  fn as_icdevicebrowserdelegate(Self) -> ICDeviceBrowserDelegate
+}
+
+pub(open) trait IsICDeviceDelegate {
+  fn as_icdevicedelegate(Self) -> ICDeviceDelegate
+}
+
+pub(open) trait IsICScannerBandData {
+  fn as_icscannerbanddata(Self) -> ICScannerBandData
+}
+
+pub(open) trait IsICScannerDevice {
+  fn as_icscannerdevice(Self) -> ICScannerDevice
+}
+
+pub(open) trait IsICScannerDeviceDelegate {
+  fn as_icscannerdevicedelegate(Self) -> ICScannerDeviceDelegate
+}
+
+pub(open) trait IsICScannerFeature {
+  fn as_icscannerfeature(Self) -> ICScannerFeature
+}
+
+pub(open) trait IsICScannerFeatureBoolean {
+  fn as_icscannerfeatureboolean(Self) -> ICScannerFeatureBoolean
+}
+
+pub(open) trait IsICScannerFeatureEnumeration {
+  fn as_icscannerfeatureenumeration(Self) -> ICScannerFeatureEnumeration
+}
+
+pub(open) trait IsICScannerFeatureRange {
+  fn as_icscannerfeaturerange(Self) -> ICScannerFeatureRange
+}
+
+pub(open) trait IsICScannerFeatureTemplate {
+  fn as_icscannerfeaturetemplate(Self) -> ICScannerFeatureTemplate
+}
+
+pub(open) trait IsICScannerFunctionalUnit {
+  fn as_icscannerfunctionalunit(Self) -> ICScannerFunctionalUnit
+}
+
+pub(open) trait IsICScannerFunctionalUnitDocumentFeeder {
+  fn as_icscannerfunctionalunitdocumentfeeder(Self) -> ICScannerFunctionalUnitDocumentFeeder
+}
+
+pub(open) trait IsICScannerFunctionalUnitFlatbed {
+  fn as_icscannerfunctionalunitflatbed(Self) -> ICScannerFunctionalUnitFlatbed
+}
+
+pub(open) trait IsICScannerFunctionalUnitNegativeTransparency {
+  fn as_icscannerfunctionalunitnegativetransparency(Self) -> ICScannerFunctionalUnitNegativeTransparency
+}
+
+pub(open) trait IsICScannerFunctionalUnitPositiveTransparency {
+  fn as_icscannerfunctionalunitpositivetransparency(Self) -> ICScannerFunctionalUnitPositiveTransparency
+}

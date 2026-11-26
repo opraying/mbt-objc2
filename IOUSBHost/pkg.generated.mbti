@@ -1,0 +1,1756 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/IOUSBHost"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/ref",
+  "opraying/objc2/CoreFoundation",
+  "opraying/objc2/Dispatch",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Objc2Runtime",
+}
+
+// Values
+pub const IOUSBHostAbortOptionAsynchronous : UInt64 = 0
+
+pub const IOUSBHostAbortOptionSynchronous : UInt64 = 1
+
+pub const IOUSBHostCICapabilitiesMessageControlPortCount : UInt32 = 983040
+
+pub const IOUSBHostCICapabilitiesMessageControlPortCountPhase : UInt32 = 16
+
+pub const IOUSBHostCICapabilitiesMessageData0CommandTimeoutThreshold : UInt32 = 3
+
+pub const IOUSBHostCICapabilitiesMessageData0CommandTimeoutThresholdPhase : UInt32 = 0
+
+pub const IOUSBHostCICapabilitiesMessageData0ConnectionLatency : UInt32 = 240
+
+pub const IOUSBHostCICapabilitiesMessageData0ConnectionLatencyPhase : UInt32 = 4
+
+pub const IOUSBHostCICommandMessageControlStatus : UInt32 = 3840
+
+pub const IOUSBHostCICommandMessageControlStatusPhase : UInt32 = 8
+
+pub const IOUSBHostCICommandMessageData0DeviceAddress : UInt32 = 255
+
+pub const IOUSBHostCICommandMessageData0DeviceAddressPhase : UInt32 = 0
+
+pub const IOUSBHostCICommandMessageData0EndpointAddress : UInt32 = 65280
+
+pub const IOUSBHostCICommandMessageData0EndpointAddressPhase : UInt32 = 8
+
+pub const IOUSBHostCICommandMessageData0RootPort : UInt32 = 15
+
+pub const IOUSBHostCICommandMessageData0RootPortPhase : UInt32 = 0
+
+pub const IOUSBHostCICommandMessageData0StreamID : UInt32 = 4294901760
+
+pub const IOUSBHostCICommandMessageData0StreamIDPhase : UInt32 = 16
+
+pub const IOUSBHostCIControllerStateActive : UInt32 = 2
+
+pub const IOUSBHostCIControllerStateOff : UInt32 = 0
+
+pub const IOUSBHostCIControllerStatePaused : UInt32 = 1
+
+pub const IOUSBHostCIDeviceCreateCommandData0RootPort : UInt32 = 15
+
+pub const IOUSBHostCIDeviceCreateCommandData0RootPortPhase : UInt32 = 0
+
+pub const IOUSBHostCIDeviceCreateCommandData0Route : UInt32 = 16777200
+
+pub const IOUSBHostCIDeviceCreateCommandData0RoutePhase : UInt32 = 4
+
+pub const IOUSBHostCIDeviceCreateCommandData1DeviceAddress : UInt32 = 255
+
+pub const IOUSBHostCIDeviceCreateCommandData1DeviceAddressPhase : UInt32 = 0
+
+pub const IOUSBHostCIDeviceSpeedFull : UInt32 = 1
+
+pub const IOUSBHostCIDeviceSpeedHigh : UInt32 = 3
+
+pub const IOUSBHostCIDeviceSpeedLow : UInt32 = 2
+
+pub const IOUSBHostCIDeviceSpeedNone : UInt32 = 0
+
+pub const IOUSBHostCIDeviceSpeedOther : UInt32 = 7
+
+pub const IOUSBHostCIDeviceSpeedSuper : UInt32 = 4
+
+pub const IOUSBHostCIDeviceSpeedSuperPlus : UInt32 = 5
+
+pub const IOUSBHostCIDeviceSpeedSuperPlusBy2 : UInt32 = 6
+
+pub const IOUSBHostCIDeviceStateActive : UInt32 = 2
+
+pub const IOUSBHostCIDeviceStateDestroyed : UInt32 = 0
+
+pub const IOUSBHostCIDeviceStatePaused : UInt32 = 1
+
+pub const IOUSBHostCIDeviceUpdateCommandData1DescriptorAddress : UInt64 = 18446744073709551615
+
+pub const IOUSBHostCIDeviceUpdateCommandData1DescriptorAddressPhase : UInt64 = 0
+
+pub const IOUSBHostCIDoorbellDeviceAddress : UInt32 = 255
+
+pub const IOUSBHostCIDoorbellDeviceAddressPhase : UInt32 = 0
+
+pub const IOUSBHostCIDoorbellEndpointAddress : UInt32 = 65280
+
+pub const IOUSBHostCIDoorbellEndpointAddressPhase : UInt32 = 8
+
+pub const IOUSBHostCIDoorbellStreamID : UInt32 = 4294901760
+
+pub const IOUSBHostCIDoorbellStreamIDPhase : UInt32 = 16
+
+pub const IOUSBHostCIEndpointCreateCommandData1DescriptorPhase : UInt64 = 0
+
+pub const IOUSBHostCIEndpointResetCommandData1ClearState : UInt32 = 1
+
+pub const IOUSBHostCIEndpointSetNextTransferCommandData1AddressPhase : UInt64 = 0
+
+pub const IOUSBHostCIEndpointStateActive : UInt32 = 3
+
+pub const IOUSBHostCIEndpointStateDestroyed : UInt32 = 0
+
+pub const IOUSBHostCIEndpointStateHalted : UInt32 = 1
+
+pub const IOUSBHostCIEndpointStatePaused : UInt32 = 2
+
+pub const IOUSBHostCIEndpointUpdateCommandData1DescriptorPhase : UInt64 = 0
+
+pub const IOUSBHostCIExceptionTypeCapabilitiesInvalid : UInt32 = 1
+
+pub const IOUSBHostCIExceptionTypeCommandFailure : UInt32 = 6
+
+pub const IOUSBHostCIExceptionTypeCommandReadCollision : UInt32 = 3
+
+pub const IOUSBHostCIExceptionTypeCommandTimeout : UInt32 = 5
+
+pub const IOUSBHostCIExceptionTypeCommandWriteFailed : UInt32 = 4
+
+pub const IOUSBHostCIExceptionTypeDoorbellOverflow : UInt32 = 10
+
+pub const IOUSBHostCIExceptionTypeDoorbellReadCollision : UInt32 = 9
+
+pub const IOUSBHostCIExceptionTypeFrameUpdateError : UInt32 = 12
+
+pub const IOUSBHostCIExceptionTypeInterruptInvalid : UInt32 = 7
+
+pub const IOUSBHostCIExceptionTypeInterruptOverflow : UInt32 = 8
+
+pub const IOUSBHostCIExceptionTypeProtocolError : UInt32 = 11
+
+pub const IOUSBHostCIExceptionTypeTerminated : UInt32 = 2
+
+pub const IOUSBHostCIExceptionTypeUnknown : UInt32 = 0
+
+pub const IOUSBHostCIIsochronousTransferControlASAP : UInt32 = 16777216
+
+pub const IOUSBHostCIIsochronousTransferControlFrameNumber : UInt32 = 16711680
+
+pub const IOUSBHostCIIsochronousTransferControlFrameNumberPhase : UInt32 = 16
+
+pub const IOUSBHostCIIsochronousTransferData0Length : UInt32 = 268435455
+
+pub const IOUSBHostCIIsochronousTransferData0LengthPhase : UInt32 = 0
+
+pub const IOUSBHostCIIsochronousTransferData1Buffer : UInt64 = 18446744073709551615
+
+pub const IOUSBHostCIIsochronousTransferData1BufferPhase : UInt64 = 0
+
+pub const IOUSBHostCILinkData1TransferStructureAddress : UInt64 = 18446744073709551615
+
+pub const IOUSBHostCILinkData1TransferStructureAddressPhase : UInt64 = 0
+
+pub const IOUSBHostCILinkStateCompliance : UInt32 = 10
+
+pub const IOUSBHostCILinkStateDisabled : UInt32 = 4
+
+pub const IOUSBHostCILinkStateInactive : UInt32 = 6
+
+pub const IOUSBHostCILinkStatePolling : UInt32 = 7
+
+pub const IOUSBHostCILinkStateRecovery : UInt32 = 8
+
+pub const IOUSBHostCILinkStateReset : UInt32 = 9
+
+pub const IOUSBHostCILinkStateResume : UInt32 = 15
+
+pub const IOUSBHostCILinkStateRxDetect : UInt32 = 5
+
+pub const IOUSBHostCILinkStateTest : UInt32 = 11
+
+pub const IOUSBHostCILinkStateU0 : UInt32 = 0
+
+pub const IOUSBHostCILinkStateU1 : UInt32 = 1
+
+pub const IOUSBHostCILinkStateU2 : UInt32 = 2
+
+pub const IOUSBHostCILinkStateU3 : UInt32 = 3
+
+pub const IOUSBHostCIMessageControlNoResponse : UInt32 = 16384
+
+pub const IOUSBHostCIMessageControlStatus : UInt32 = 3840
+
+pub const IOUSBHostCIMessageControlStatusPhase : UInt32 = 8
+
+pub const IOUSBHostCIMessageControlType : UInt32 = 63
+
+pub const IOUSBHostCIMessageControlTypePhase : UInt32 = 0
+
+pub const IOUSBHostCIMessageControlValid : UInt32 = 32768
+
+pub const IOUSBHostCIMessageStatusBadArgument : UInt32 = 4
+
+pub const IOUSBHostCIMessageStatusEndpointStopped : UInt32 = 7
+
+pub const IOUSBHostCIMessageStatusError : UInt32 = 13
+
+pub const IOUSBHostCIMessageStatusMissedServiceError : UInt32 = 12
+
+pub const IOUSBHostCIMessageStatusNoResources : UInt32 = 6
+
+pub const IOUSBHostCIMessageStatusNotPermitted : UInt32 = 3
+
+pub const IOUSBHostCIMessageStatusOffline : UInt32 = 2
+
+pub const IOUSBHostCIMessageStatusOverrunError : UInt32 = 10
+
+pub const IOUSBHostCIMessageStatusProtocolError : UInt32 = 8
+
+pub const IOUSBHostCIMessageStatusReserved : UInt32 = 0
+
+pub const IOUSBHostCIMessageStatusStallError : UInt32 = 11
+
+pub const IOUSBHostCIMessageStatusSuccess : UInt32 = 1
+
+pub const IOUSBHostCIMessageStatusTimeout : UInt32 = 5
+
+pub const IOUSBHostCIMessageStatusTransactionError : UInt32 = 9
+
+pub const IOUSBHostCIMessageTypeCommandMax : UInt32 = 55
+
+pub const IOUSBHostCIMessageTypeCommandMin : UInt32 = 16
+
+pub const IOUSBHostCIMessageTypeControllerCapabilities : UInt32 = 0
+
+pub const IOUSBHostCIMessageTypeControllerFrameNumber : UInt32 = 20
+
+pub const IOUSBHostCIMessageTypeControllerPause : UInt32 = 19
+
+pub const IOUSBHostCIMessageTypeControllerPowerOff : UInt32 = 17
+
+pub const IOUSBHostCIMessageTypeControllerPowerOn : UInt32 = 16
+
+pub const IOUSBHostCIMessageTypeControllerStart : UInt32 = 18
+
+pub const IOUSBHostCIMessageTypeDeviceCreate : UInt32 = 32
+
+pub const IOUSBHostCIMessageTypeDeviceDestroy : UInt32 = 33
+
+pub const IOUSBHostCIMessageTypeDevicePause : UInt32 = 35
+
+pub const IOUSBHostCIMessageTypeDeviceStart : UInt32 = 34
+
+pub const IOUSBHostCIMessageTypeDeviceUpdate : UInt32 = 36
+
+pub const IOUSBHostCIMessageTypeEndpointCreate : UInt32 = 40
+
+pub const IOUSBHostCIMessageTypeEndpointDestroy : UInt32 = 41
+
+pub const IOUSBHostCIMessageTypeEndpointPause : UInt32 = 43
+
+pub const IOUSBHostCIMessageTypeEndpointReset : UInt32 = 45
+
+pub const IOUSBHostCIMessageTypeEndpointSetNextTransfer : UInt32 = 46
+
+pub const IOUSBHostCIMessageTypeEndpointUpdate : UInt32 = 44
+
+pub const IOUSBHostCIMessageTypeEndpoint_reserved_ : UInt32 = 42
+
+pub const IOUSBHostCIMessageTypeFrameNumberUpdate : UInt32 = 9
+
+pub const IOUSBHostCIMessageTypeFrameTimestampUpdate : UInt32 = 10
+
+pub const IOUSBHostCIMessageTypeIsochronousTransfer : UInt32 = 59
+
+pub const IOUSBHostCIMessageTypeLink : UInt32 = 60
+
+pub const IOUSBHostCIMessageTypeNormalTransfer : UInt32 = 57
+
+pub const IOUSBHostCIMessageTypePortCapabilities : UInt32 = 1
+
+pub const IOUSBHostCIMessageTypePortDisable : UInt32 = 29
+
+pub const IOUSBHostCIMessageTypePortEvent : UInt32 = 8
+
+pub const IOUSBHostCIMessageTypePortPowerOff : UInt32 = 25
+
+pub const IOUSBHostCIMessageTypePortPowerOn : UInt32 = 24
+
+pub const IOUSBHostCIMessageTypePortReset : UInt32 = 28
+
+pub const IOUSBHostCIMessageTypePortResume : UInt32 = 26
+
+pub const IOUSBHostCIMessageTypePortStatus : UInt32 = 30
+
+pub const IOUSBHostCIMessageTypePortSuspend : UInt32 = 27
+
+pub const IOUSBHostCIMessageTypeSetupTransfer : UInt32 = 56
+
+pub const IOUSBHostCIMessageTypeStatusTransfer : UInt32 = 58
+
+pub const IOUSBHostCIMessageTypeTransferComplete : UInt32 = 61
+
+pub const IOUSBHostCINormalTransferData0Length : UInt32 = 268435455
+
+pub const IOUSBHostCINormalTransferData0LengthPhase : UInt32 = 0
+
+pub const IOUSBHostCINormalTransferData1Buffer : UInt64 = 18446744073709551615
+
+pub const IOUSBHostCINormalTransferData1BufferPhase : UInt64 = 0
+
+pub const IOUSBHostCIPortCapabilitiesMessageControlConnectorType : UInt32 = 4278190080
+
+pub const IOUSBHostCIPortCapabilitiesMessageControlConnectorTypePhase : UInt32 = 24
+
+pub const IOUSBHostCIPortCapabilitiesMessageControlInternalConnector : UInt32 = 8388608
+
+pub const IOUSBHostCIPortCapabilitiesMessageControlPortNumber : UInt32 = 983040
+
+pub const IOUSBHostCIPortCapabilitiesMessageControlPortNumberPhase : UInt32 = 16
+
+pub const IOUSBHostCIPortCapabilitiesMessageData0MaxPower : UInt32 = 255
+
+pub const IOUSBHostCIPortCapabilitiesMessageData0MaxPowerPhase : UInt32 = 0
+
+pub const IOUSBHostCIPortEventMessageData0PortNumber : UInt32 = 15
+
+pub const IOUSBHostCIPortEventMessageData0PortNumberPhase : UInt32 = 0
+
+pub const IOUSBHostCIPortStateActive : UInt32 = 3
+
+pub const IOUSBHostCIPortStateOff : UInt32 = 0
+
+pub const IOUSBHostCIPortStatePowered : UInt32 = 1
+
+pub const IOUSBHostCIPortStateSuspended : UInt32 = 2
+
+pub const IOUSBHostCIPortStatusChangeMask : UInt32 = 1441792
+
+pub const IOUSBHostCIPortStatusCommandData1ChangeMask : UInt32 = 1441792
+
+pub const IOUSBHostCIPortStatusCommandData1ConnectChange : UInt32 = 262144
+
+pub const IOUSBHostCIPortStatusCommandData1Connected : UInt32 = 4
+
+pub const IOUSBHostCIPortStatusCommandData1LinkState : UInt32 = 240
+
+pub const IOUSBHostCIPortStatusCommandData1LinkStateChange : UInt32 = 1048576
+
+pub const IOUSBHostCIPortStatusCommandData1LinkStatePhase : UInt32 = 4
+
+pub const IOUSBHostCIPortStatusCommandData1Overcurrent : UInt32 = 2
+
+pub const IOUSBHostCIPortStatusCommandData1OvercurrentChange : UInt32 = 131072
+
+pub const IOUSBHostCIPortStatusCommandData1Powered : UInt32 = 1
+
+pub const IOUSBHostCIPortStatusCommandData1Speed : UInt32 = 1792
+
+pub const IOUSBHostCIPortStatusCommandData1SpeedPhase : UInt32 = 8
+
+pub const IOUSBHostCIPortStatusConnectChange : UInt32 = 262144
+
+pub const IOUSBHostCIPortStatusConnected : UInt32 = 4
+
+pub const IOUSBHostCIPortStatusLinkState : UInt32 = 240
+
+pub const IOUSBHostCIPortStatusLinkStateChange : UInt32 = 1048576
+
+pub const IOUSBHostCIPortStatusLinkStatePhase : UInt32 = 4
+
+pub const IOUSBHostCIPortStatusOvercurrent : UInt32 = 2
+
+pub const IOUSBHostCIPortStatusOvercurrentChange : UInt32 = 131072
+
+pub const IOUSBHostCIPortStatusPowered : UInt32 = 1
+
+pub const IOUSBHostCIPortStatusSpeed : UInt32 = 1792
+
+pub const IOUSBHostCIPortStatusSpeedPhase : UInt32 = 8
+
+pub const IOUSBHostCISetupTransferData1bRequest : UInt64 = 65280
+
+pub const IOUSBHostCISetupTransferData1bRequestPhase : UInt64 = 8
+
+pub const IOUSBHostCISetupTransferData1bmRequestType : UInt64 = 255
+
+pub const IOUSBHostCISetupTransferData1bmRequestTypePhase : UInt64 = 0
+
+pub const IOUSBHostCISetupTransferData1wIndexPhase : UInt64 = 32
+
+pub const IOUSBHostCISetupTransferData1wLengthPhase : UInt64 = 48
+
+pub const IOUSBHostCISetupTransferData1wValue : UInt64 = 4294901760
+
+pub const IOUSBHostCISetupTransferData1wValuePhase : UInt64 = 16
+
+pub const IOUSBHostCITransferCompletionMessageControlDeviceAddress : UInt32 = 16711680
+
+pub const IOUSBHostCITransferCompletionMessageControlDeviceAddressPhase : UInt32 = 16
+
+pub const IOUSBHostCITransferCompletionMessageControlEndpointAddress : UInt32 = 4278190080
+
+pub const IOUSBHostCITransferCompletionMessageControlEndpointAddressPhase : UInt32 = 24
+
+pub const IOUSBHostCITransferCompletionMessageControlStatus : UInt32 = 3840
+
+pub const IOUSBHostCITransferCompletionMessageControlStatusPhase : UInt32 = 8
+
+pub const IOUSBHostCITransferCompletionMessageData0TransferLength : UInt32 = 268435455
+
+pub const IOUSBHostCITransferCompletionMessageData0TransferLengthPhase : UInt32 = 0
+
+pub const IOUSBHostCITransferCompletionMessageData1TransferStructurePhase : UInt64 = 0
+
+pub const IOUSBHostCIUserClientVersion100 : UInt32 = 0
+
+pub fn iousb_get_billboard_descriptor(Int32, Int32, Int32, Int32) -> @Objc2Runtime.Ptr
+
+pub fn iousb_get_configuration_max_power_milli_amps(UInt32, (Byte, Byte, UInt16, Byte, Byte, Byte, Byte, Byte)) -> UInt32 raise @Objc2Runtime.CocoaError
+
+pub fn iousb_get_configuration_max_power_milli_amps_available() -> Bool
+
+pub fn iousb_get_container_id_descriptor(Int32, Int32, Int32, Int32) -> @Objc2Runtime.Ptr
+
+pub fn iousb_get_endpoint_address(Int32, Int32, Int32, Int32, Int32, Int32) -> Int32
+
+pub fn iousb_get_endpoint_burst_size(UInt32, (Byte, Byte, Byte, Byte, UInt16, Byte), (Byte, Byte, Byte, Byte, UInt16), (Byte, Byte, UInt16, UInt32)) -> UInt32 raise @Objc2Runtime.CocoaError
+
+pub fn iousb_get_endpoint_burst_size_available() -> Bool
+
+pub fn iousb_get_endpoint_direction(Int32, Int32, Int32, Int32, Int32, Int32) -> Int32
+
+pub fn iousb_get_endpoint_interval_encoded_microframes(UInt32, (Byte, Byte, Byte, Byte, UInt16, Byte)) -> UInt32 raise @Objc2Runtime.CocoaError
+
+pub fn iousb_get_endpoint_interval_encoded_microframes_available() -> Bool
+
+pub fn iousb_get_endpoint_interval_frames(UInt32, (Byte, Byte, Byte, Byte, UInt16, Byte)) -> UInt32 raise @Objc2Runtime.CocoaError
+
+pub fn iousb_get_endpoint_interval_frames_available() -> Bool
+
+pub fn iousb_get_endpoint_interval_microframes(UInt32, (Byte, Byte, Byte, Byte, UInt16, Byte)) -> UInt32 raise @Objc2Runtime.CocoaError
+
+pub fn iousb_get_endpoint_interval_microframes_available() -> Bool
+
+pub fn iousb_get_endpoint_max_packet_size(UInt32, (Byte, Byte, Byte, Byte, UInt16, Byte)) -> UInt16 raise @Objc2Runtime.CocoaError
+
+pub fn iousb_get_endpoint_max_packet_size_available() -> Bool
+
+pub fn iousb_get_endpoint_max_streams(UInt32, (Byte, Byte, Byte, Byte, UInt16, Byte), (Byte, Byte, Byte, Byte, UInt16)) -> UInt32 raise @Objc2Runtime.CocoaError
+
+pub fn iousb_get_endpoint_max_streams_available() -> Bool
+
+pub fn iousb_get_endpoint_max_streams_encoded(UInt32, (Byte, Byte, Byte, Byte, UInt16, Byte), (Byte, Byte, Byte, Byte, UInt16)) -> UInt32 raise @Objc2Runtime.CocoaError
+
+pub fn iousb_get_endpoint_max_streams_encoded_available() -> Bool
+
+pub fn iousb_get_endpoint_mult(UInt32, (Byte, Byte, Byte, Byte, UInt16, Byte), (Byte, Byte, Byte, Byte, UInt16), (Byte, Byte, UInt16, UInt32)) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn iousb_get_endpoint_mult_available() -> Bool
+
+pub fn iousb_get_endpoint_number(Int32, Int32, Int32, Int32, Int32, Int32) -> Int32
+
+pub fn iousb_get_endpoint_synchronization_type(Int32, Int32, Int32, Int32, Int32, Int32) -> Int32
+
+pub fn iousb_get_endpoint_type(Int32, Int32, Int32, Int32, Int32, Int32) -> Int32
+
+pub fn iousb_get_endpoint_usage_type(Int32, Int32, Int32, Int32, Int32, Int32) -> Int32
+
+pub fn iousb_get_next_associated_descriptor(Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32) -> @Objc2Runtime.Ptr
+
+pub fn iousb_get_next_associated_descriptor_with_type(Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32) -> @Objc2Runtime.Ptr
+
+pub fn iousb_get_next_capability_descriptor(Int32, Int32, Int32, Int32, Int32, Int32, Int32) -> @Objc2Runtime.Ptr
+
+pub fn iousb_get_next_capability_descriptor_with_type(Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32) -> @Objc2Runtime.Ptr
+
+pub fn iousb_get_next_descriptor(Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32) -> @Objc2Runtime.Ptr
+
+pub fn iousb_get_next_descriptor_with_type(Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32) -> @Objc2Runtime.Ptr
+
+pub fn iousb_get_next_endpoint_descriptor(Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32) -> @Objc2Runtime.Ptr
+
+pub fn iousb_get_next_interface_association_descriptor(Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32) -> @Objc2Runtime.Ptr
+
+pub fn iousb_get_next_interface_descriptor(Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32) -> @Objc2Runtime.Ptr
+
+pub fn iousb_get_platform_capability_descriptor(Int32, Int32, Int32, Int32) -> @Objc2Runtime.Ptr
+
+pub fn iousb_get_platform_capability_descriptor_with_uuid(Int32, Int32, Int32, Int32, Bytes) -> @Objc2Runtime.Ptr
+
+pub fn iousb_get_super_speed_device_capability_descriptor(Int32, Int32, Int32, Int32) -> @Objc2Runtime.Ptr
+
+pub fn iousb_get_super_speed_plus_device_capability_descriptor(Int32, Int32, Int32, Int32) -> @Objc2Runtime.Ptr
+
+pub fn iousb_get_usb20_extension_device_capability_descriptor(Int32, Int32, Int32, Int32) -> @Objc2Runtime.Ptr
+
+pub fn iousb_host_ci_controller_state_to_string(IOUSBHostCIControllerState) -> Bytes raise @Objc2Runtime.CocoaError
+
+pub fn iousb_host_ci_controller_state_to_string_available() -> Bool
+
+pub fn iousb_host_ci_device_speed_to_string(IOUSBHostCIDeviceSpeed) -> Bytes raise @Objc2Runtime.CocoaError
+
+pub fn iousb_host_ci_device_speed_to_string_available() -> Bool
+
+pub fn iousb_host_ci_device_state_to_string(IOUSBHostCIDeviceState) -> Bytes raise @Objc2Runtime.CocoaError
+
+pub fn iousb_host_ci_device_state_to_string_available() -> Bool
+
+pub fn iousb_host_ci_endpoint_state_to_string(IOUSBHostCIEndpointState) -> Bytes raise @Objc2Runtime.CocoaError
+
+pub fn iousb_host_ci_endpoint_state_to_string_available() -> Bool
+
+pub fn iousb_host_ci_exception_type_to_string(IOUSBHostCIExceptionType) -> Bytes raise @Objc2Runtime.CocoaError
+
+pub fn iousb_host_ci_exception_type_to_string_available() -> Bool
+
+pub fn iousb_host_ci_link_state_enabled(IOUSBHostCILinkState) -> Bool raise @Objc2Runtime.CocoaError
+
+pub fn iousb_host_ci_link_state_enabled_available() -> Bool
+
+pub fn iousb_host_ci_link_state_to_string(IOUSBHostCILinkState) -> Bytes raise @Objc2Runtime.CocoaError
+
+pub fn iousb_host_ci_link_state_to_string_available() -> Bool
+
+pub fn iousb_host_ci_message_status_from_io_return(Int32) -> IOUSBHostCIMessageStatus raise @Objc2Runtime.CocoaError
+
+pub fn iousb_host_ci_message_status_from_io_return_available() -> Bool
+
+pub fn iousb_host_ci_message_status_to_io_return(IOUSBHostCIMessageStatus) -> Unit raise
+
+pub fn iousb_host_ci_message_status_to_io_return_available() -> Bool
+
+pub fn iousb_host_ci_message_status_to_io_return_status(IOUSBHostCIMessageStatus) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn iousb_host_ci_message_status_to_io_return_status_available() -> Bool
+
+pub fn iousb_host_ci_message_status_to_string(IOUSBHostCIMessageStatus) -> Bytes raise @Objc2Runtime.CocoaError
+
+pub fn iousb_host_ci_message_status_to_string_available() -> Bool
+
+pub fn iousb_host_ci_message_type_to_string(IOUSBHostCIMessageType) -> Bytes raise @Objc2Runtime.CocoaError
+
+pub fn iousb_host_ci_message_type_to_string_available() -> Bool
+
+pub fn iousb_host_ci_port_state_to_string(IOUSBHostCIPortState) -> Bytes raise @Objc2Runtime.CocoaError
+
+pub fn iousb_host_ci_port_state_to_string_available() -> Bool
+
+pub fn iousb_host_default_control_completion_timeout() -> Double
+
+pub fn iousb_host_device_property_key_container_id() -> String?
+
+pub fn iousb_host_device_property_key_current_configuration() -> String?
+
+pub fn iousb_host_device_property_key_serial_number_string() -> String?
+
+pub fn iousb_host_device_property_key_vendor_string() -> String?
+
+pub fn iousb_host_error_domain() -> String?
+
+pub fn iousb_host_interface_property_key_alternate_setting() -> String?
+
+pub fn iousb_host_matching_property_key_configuration_value() -> String?
+
+pub fn iousb_host_matching_property_key_device_class() -> String?
+
+pub fn iousb_host_matching_property_key_device_protocol() -> String?
+
+pub fn iousb_host_matching_property_key_device_release_number() -> String?
+
+pub fn iousb_host_matching_property_key_device_sub_class() -> String?
+
+pub fn iousb_host_matching_property_key_interface_class() -> String?
+
+pub fn iousb_host_matching_property_key_interface_number() -> String?
+
+pub fn iousb_host_matching_property_key_interface_protocol() -> String?
+
+pub fn iousb_host_matching_property_key_interface_sub_class() -> String?
+
+pub fn iousb_host_matching_property_key_product_id() -> String?
+
+pub fn iousb_host_matching_property_key_product_id_array() -> String?
+
+pub fn iousb_host_matching_property_key_speed() -> String?
+
+pub fn iousb_host_matching_property_key_vendor_id() -> String?
+
+pub fn iousb_host_property_key_location_id() -> String?
+
+pub fn iousb_host_version_number() -> Double
+
+pub fn iousb_host_version_string() -> Bytes
+
+// Errors
+
+// Types and methods
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct IOUSBHostAbortOption(UInt64)
+pub fn IOUSBHostAbortOption::asynchronous() -> Self
+pub fn IOUSBHostAbortOption::compare(Self, Self) -> Int32
+pub fn IOUSBHostAbortOption::equal(Self, Self) -> Bool
+pub fn IOUSBHostAbortOption::from_raw(Int64) -> Self
+pub fn IOUSBHostAbortOption::hash(Self) -> Int32
+pub fn IOUSBHostAbortOption::hash_combine(Self, Hasher) -> Unit
+pub fn IOUSBHostAbortOption::not_equal(Self, Self) -> Bool
+pub fn IOUSBHostAbortOption::op_ge(Self, Self) -> Bool
+pub fn IOUSBHostAbortOption::op_gt(Self, Self) -> Bool
+pub fn IOUSBHostAbortOption::op_le(Self, Self) -> Bool
+pub fn IOUSBHostAbortOption::op_lt(Self, Self) -> Bool
+pub fn IOUSBHostAbortOption::output(Self, &Logger) -> Unit
+pub fn IOUSBHostAbortOption::synchronous() -> Self
+pub fn IOUSBHostAbortOption::to_raw(Self) -> Int64
+pub fn IOUSBHostAbortOption::to_repr(Self) -> @debug.Repr
+pub fn IOUSBHostAbortOption::to_string(Self) -> String
+pub impl Show for IOUSBHostAbortOption
+pub impl @Objc2Runtime.CEnum for IOUSBHostAbortOption
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct IOUSBHostCIControllerState(UInt32)
+pub fn IOUSBHostCIControllerState::active() -> Self
+pub fn IOUSBHostCIControllerState::compare(Self, Self) -> Int32
+pub fn IOUSBHostCIControllerState::equal(Self, Self) -> Bool
+pub fn IOUSBHostCIControllerState::from_raw(Int64) -> Self
+pub fn IOUSBHostCIControllerState::hash(Self) -> Int32
+pub fn IOUSBHostCIControllerState::hash_combine(Self, Hasher) -> Unit
+pub fn IOUSBHostCIControllerState::not_equal(Self, Self) -> Bool
+pub fn IOUSBHostCIControllerState::off() -> Self
+pub fn IOUSBHostCIControllerState::op_ge(Self, Self) -> Bool
+pub fn IOUSBHostCIControllerState::op_gt(Self, Self) -> Bool
+pub fn IOUSBHostCIControllerState::op_le(Self, Self) -> Bool
+pub fn IOUSBHostCIControllerState::op_lt(Self, Self) -> Bool
+pub fn IOUSBHostCIControllerState::output(Self, &Logger) -> Unit
+pub fn IOUSBHostCIControllerState::paused() -> Self
+pub fn IOUSBHostCIControllerState::to_raw(Self) -> Int64
+pub fn IOUSBHostCIControllerState::to_repr(Self) -> @debug.Repr
+pub fn IOUSBHostCIControllerState::to_string(Self) -> String
+pub impl Show for IOUSBHostCIControllerState
+pub impl @Objc2Runtime.CEnum for IOUSBHostCIControllerState
+
+pub struct IOUSBHostCIControllerStateMachine(@Objc2Runtime.Object)
+pub fn IOUSBHostCIControllerStateMachine::access_instance_variables_directly() -> Bool
+pub fn IOUSBHostCIControllerStateMachine::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn IOUSBHostCIControllerStateMachine::alloc() -> Self
+pub fn IOUSBHostCIControllerStateMachine::as_iousbhostcicontrollerstatemachine(Self) -> Self
+pub fn IOUSBHostCIControllerStateMachine::as_nsobject(Self) -> @Foundation.NSObject
+pub fn IOUSBHostCIControllerStateMachine::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] IOUSBHostCIControllerStateMachine::automatically_notifies_observers_for_key(S) -> Bool
+pub fn IOUSBHostCIControllerStateMachine::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn IOUSBHostCIControllerStateMachine::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] IOUSBHostCIControllerStateMachine::cast(S) -> Self?
+pub fn IOUSBHostCIControllerStateMachine::class() -> @Objc2Runtime.Class
+pub fn IOUSBHostCIControllerStateMachine::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn IOUSBHostCIControllerStateMachine::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn IOUSBHostCIControllerStateMachine::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn IOUSBHostCIControllerStateMachine::controller_interface(Self) -> IOUSBHostControllerInterface
+pub fn IOUSBHostCIControllerStateMachine::controller_state(Self) -> IOUSBHostCIControllerState
+pub fn IOUSBHostCIControllerStateMachine::debug_description() -> String?
+pub fn IOUSBHostCIControllerStateMachine::description() -> String?
+pub fn IOUSBHostCIControllerStateMachine::enqueue_updated_frame(Self, UInt64, timestamp~ : UInt64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostCIControllerStateMachine::equal(Self, Self) -> Bool
+pub fn IOUSBHostCIControllerStateMachine::from_object(@Objc2Runtime.Object) -> Self
+pub fn IOUSBHostCIControllerStateMachine::hash() -> UInt64
+pub fn IOUSBHostCIControllerStateMachine::hash_combine(Self, Hasher) -> Unit
+pub fn IOUSBHostCIControllerStateMachine::init_with_interface(Self, IOUSBHostControllerInterface) -> Self raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostCIControllerStateMachine::initialize() -> Unit
+pub fn IOUSBHostCIControllerStateMachine::inspect_command(Self, (UInt32, UInt32, UInt64)) -> Unit raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostCIControllerStateMachine::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn IOUSBHostCIControllerStateMachine::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn IOUSBHostCIControllerStateMachine::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] IOUSBHostCIControllerStateMachine::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn IOUSBHostCIControllerStateMachine::load() -> Unit
+pub fn IOUSBHostCIControllerStateMachine::new() -> Self
+pub fn IOUSBHostCIControllerStateMachine::new_with_interface(IOUSBHostControllerInterface) -> Self raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostCIControllerStateMachine::not_equal(Self, Self) -> Bool
+pub fn IOUSBHostCIControllerStateMachine::output(Self, &Logger) -> Unit
+pub fn IOUSBHostCIControllerStateMachine::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn IOUSBHostCIControllerStateMachine::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn IOUSBHostCIControllerStateMachine::respond_to_command(Self, (UInt32, UInt32, UInt64), status~ : IOUSBHostCIMessageStatus) -> Unit raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostCIControllerStateMachine::respond_to_command_status_frame(Self, (UInt32, UInt32, UInt64), IOUSBHostCIMessageStatus, UInt64, timestamp~ : UInt64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] IOUSBHostCIControllerStateMachine::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn IOUSBHostCIControllerStateMachine::set_version(Int64) -> Unit
+pub fn IOUSBHostCIControllerStateMachine::static_class() -> @Objc2Runtime.Class?
+pub fn IOUSBHostCIControllerStateMachine::superclass() -> @Objc2Runtime.Class
+pub fn IOUSBHostCIControllerStateMachine::tap(Self, (Self) -> Unit) -> Self
+pub fn IOUSBHostCIControllerStateMachine::to_string(Self) -> String
+pub fn IOUSBHostCIControllerStateMachine::use_stored_accessor() -> Bool
+pub fn IOUSBHostCIControllerStateMachine::version() -> Int64
+pub impl Eq for IOUSBHostCIControllerStateMachine
+pub impl Hash for IOUSBHostCIControllerStateMachine
+pub impl Show for IOUSBHostCIControllerStateMachine
+pub impl @Foundation.IsNSObject for IOUSBHostCIControllerStateMachine
+pub impl IsIOUSBHostCIControllerStateMachine for IOUSBHostCIControllerStateMachine
+pub impl @Objc2Runtime.ObjCObject for IOUSBHostCIControllerStateMachine
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct IOUSBHostCIDeviceSpeed(UInt32)
+pub fn IOUSBHostCIDeviceSpeed::compare(Self, Self) -> Int32
+pub fn IOUSBHostCIDeviceSpeed::equal(Self, Self) -> Bool
+pub fn IOUSBHostCIDeviceSpeed::from_raw(Int64) -> Self
+pub fn IOUSBHostCIDeviceSpeed::full() -> Self
+pub fn IOUSBHostCIDeviceSpeed::hash(Self) -> Int32
+pub fn IOUSBHostCIDeviceSpeed::hash_combine(Self, Hasher) -> Unit
+pub fn IOUSBHostCIDeviceSpeed::high() -> Self
+pub fn IOUSBHostCIDeviceSpeed::low() -> Self
+pub fn IOUSBHostCIDeviceSpeed::none() -> Self
+pub fn IOUSBHostCIDeviceSpeed::not_equal(Self, Self) -> Bool
+pub fn IOUSBHostCIDeviceSpeed::op_ge(Self, Self) -> Bool
+pub fn IOUSBHostCIDeviceSpeed::op_gt(Self, Self) -> Bool
+pub fn IOUSBHostCIDeviceSpeed::op_le(Self, Self) -> Bool
+pub fn IOUSBHostCIDeviceSpeed::op_lt(Self, Self) -> Bool
+pub fn IOUSBHostCIDeviceSpeed::other() -> Self
+pub fn IOUSBHostCIDeviceSpeed::output(Self, &Logger) -> Unit
+pub fn IOUSBHostCIDeviceSpeed::super_() -> Self
+pub fn IOUSBHostCIDeviceSpeed::super_plus() -> Self
+pub fn IOUSBHostCIDeviceSpeed::super_plus_by2() -> Self
+pub fn IOUSBHostCIDeviceSpeed::to_raw(Self) -> Int64
+pub fn IOUSBHostCIDeviceSpeed::to_repr(Self) -> @debug.Repr
+pub fn IOUSBHostCIDeviceSpeed::to_string(Self) -> String
+pub impl Show for IOUSBHostCIDeviceSpeed
+pub impl @Objc2Runtime.CEnum for IOUSBHostCIDeviceSpeed
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct IOUSBHostCIDeviceState(UInt32)
+pub fn IOUSBHostCIDeviceState::active() -> Self
+pub fn IOUSBHostCIDeviceState::compare(Self, Self) -> Int32
+pub fn IOUSBHostCIDeviceState::destroyed() -> Self
+pub fn IOUSBHostCIDeviceState::equal(Self, Self) -> Bool
+pub fn IOUSBHostCIDeviceState::from_raw(Int64) -> Self
+pub fn IOUSBHostCIDeviceState::hash(Self) -> Int32
+pub fn IOUSBHostCIDeviceState::hash_combine(Self, Hasher) -> Unit
+pub fn IOUSBHostCIDeviceState::not_equal(Self, Self) -> Bool
+pub fn IOUSBHostCIDeviceState::op_ge(Self, Self) -> Bool
+pub fn IOUSBHostCIDeviceState::op_gt(Self, Self) -> Bool
+pub fn IOUSBHostCIDeviceState::op_le(Self, Self) -> Bool
+pub fn IOUSBHostCIDeviceState::op_lt(Self, Self) -> Bool
+pub fn IOUSBHostCIDeviceState::output(Self, &Logger) -> Unit
+pub fn IOUSBHostCIDeviceState::paused() -> Self
+pub fn IOUSBHostCIDeviceState::to_raw(Self) -> Int64
+pub fn IOUSBHostCIDeviceState::to_repr(Self) -> @debug.Repr
+pub fn IOUSBHostCIDeviceState::to_string(Self) -> String
+pub impl Show for IOUSBHostCIDeviceState
+pub impl @Objc2Runtime.CEnum for IOUSBHostCIDeviceState
+
+pub struct IOUSBHostCIDeviceStateMachine(@Objc2Runtime.Object)
+pub fn IOUSBHostCIDeviceStateMachine::access_instance_variables_directly() -> Bool
+pub fn IOUSBHostCIDeviceStateMachine::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn IOUSBHostCIDeviceStateMachine::alloc() -> Self
+pub fn IOUSBHostCIDeviceStateMachine::as_iousbhostcidevicestatemachine(Self) -> Self
+pub fn IOUSBHostCIDeviceStateMachine::as_nsobject(Self) -> @Foundation.NSObject
+pub fn IOUSBHostCIDeviceStateMachine::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] IOUSBHostCIDeviceStateMachine::automatically_notifies_observers_for_key(S) -> Bool
+pub fn IOUSBHostCIDeviceStateMachine::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn IOUSBHostCIDeviceStateMachine::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] IOUSBHostCIDeviceStateMachine::cast(S) -> Self?
+pub fn IOUSBHostCIDeviceStateMachine::class() -> @Objc2Runtime.Class
+pub fn IOUSBHostCIDeviceStateMachine::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn IOUSBHostCIDeviceStateMachine::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn IOUSBHostCIDeviceStateMachine::complete_route(Self) -> UInt64
+pub fn IOUSBHostCIDeviceStateMachine::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn IOUSBHostCIDeviceStateMachine::controller_interface(Self) -> IOUSBHostControllerInterface
+pub fn IOUSBHostCIDeviceStateMachine::debug_description() -> String?
+pub fn IOUSBHostCIDeviceStateMachine::description() -> String?
+pub fn IOUSBHostCIDeviceStateMachine::device_address(Self) -> UInt64
+pub fn IOUSBHostCIDeviceStateMachine::device_state(Self) -> IOUSBHostCIDeviceState
+pub fn IOUSBHostCIDeviceStateMachine::equal(Self, Self) -> Bool
+pub fn IOUSBHostCIDeviceStateMachine::from_object(@Objc2Runtime.Object) -> Self
+pub fn IOUSBHostCIDeviceStateMachine::hash() -> UInt64
+pub fn IOUSBHostCIDeviceStateMachine::hash_combine(Self, Hasher) -> Unit
+pub fn IOUSBHostCIDeviceStateMachine::init_with_interface(Self, IOUSBHostControllerInterface, command~ : (UInt32, UInt32, UInt64)) -> Self raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostCIDeviceStateMachine::initialize() -> Unit
+pub fn IOUSBHostCIDeviceStateMachine::inspect_command(Self, (UInt32, UInt32, UInt64)) -> Unit raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostCIDeviceStateMachine::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn IOUSBHostCIDeviceStateMachine::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn IOUSBHostCIDeviceStateMachine::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] IOUSBHostCIDeviceStateMachine::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn IOUSBHostCIDeviceStateMachine::load() -> Unit
+pub fn IOUSBHostCIDeviceStateMachine::new() -> Self
+pub fn IOUSBHostCIDeviceStateMachine::new_with_interface(IOUSBHostControllerInterface, command~ : (UInt32, UInt32, UInt64)) -> Self raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostCIDeviceStateMachine::not_equal(Self, Self) -> Bool
+pub fn IOUSBHostCIDeviceStateMachine::output(Self, &Logger) -> Unit
+pub fn IOUSBHostCIDeviceStateMachine::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn IOUSBHostCIDeviceStateMachine::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn IOUSBHostCIDeviceStateMachine::respond_to_command(Self, (UInt32, UInt32, UInt64), status~ : IOUSBHostCIMessageStatus) -> Unit raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostCIDeviceStateMachine::respond_to_command_status_device_address(Self, (UInt32, UInt32, UInt64), IOUSBHostCIMessageStatus, UInt64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] IOUSBHostCIDeviceStateMachine::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn IOUSBHostCIDeviceStateMachine::set_version(Int64) -> Unit
+pub fn IOUSBHostCIDeviceStateMachine::static_class() -> @Objc2Runtime.Class?
+pub fn IOUSBHostCIDeviceStateMachine::superclass() -> @Objc2Runtime.Class
+pub fn IOUSBHostCIDeviceStateMachine::tap(Self, (Self) -> Unit) -> Self
+pub fn IOUSBHostCIDeviceStateMachine::to_string(Self) -> String
+pub fn IOUSBHostCIDeviceStateMachine::use_stored_accessor() -> Bool
+pub fn IOUSBHostCIDeviceStateMachine::version() -> Int64
+pub impl Eq for IOUSBHostCIDeviceStateMachine
+pub impl Hash for IOUSBHostCIDeviceStateMachine
+pub impl Show for IOUSBHostCIDeviceStateMachine
+pub impl @Foundation.IsNSObject for IOUSBHostCIDeviceStateMachine
+pub impl IsIOUSBHostCIDeviceStateMachine for IOUSBHostCIDeviceStateMachine
+pub impl @Objc2Runtime.ObjCObject for IOUSBHostCIDeviceStateMachine
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct IOUSBHostCIDoorbell(UInt32)
+pub fn IOUSBHostCIDoorbell::compare(Self, Self) -> Int32
+pub fn IOUSBHostCIDoorbell::device_address() -> Self
+pub fn IOUSBHostCIDoorbell::device_address_phase() -> Self
+pub fn IOUSBHostCIDoorbell::endpoint_address() -> Self
+pub fn IOUSBHostCIDoorbell::endpoint_address_phase() -> Self
+pub fn IOUSBHostCIDoorbell::equal(Self, Self) -> Bool
+pub fn IOUSBHostCIDoorbell::from_raw(Int64) -> Self
+pub fn IOUSBHostCIDoorbell::hash(Self) -> Int32
+pub fn IOUSBHostCIDoorbell::hash_combine(Self, Hasher) -> Unit
+pub fn IOUSBHostCIDoorbell::not_equal(Self, Self) -> Bool
+pub fn IOUSBHostCIDoorbell::op_ge(Self, Self) -> Bool
+pub fn IOUSBHostCIDoorbell::op_gt(Self, Self) -> Bool
+pub fn IOUSBHostCIDoorbell::op_le(Self, Self) -> Bool
+pub fn IOUSBHostCIDoorbell::op_lt(Self, Self) -> Bool
+pub fn IOUSBHostCIDoorbell::output(Self, &Logger) -> Unit
+pub fn IOUSBHostCIDoorbell::stream_id() -> Self
+pub fn IOUSBHostCIDoorbell::stream_id_phase() -> Self
+pub fn IOUSBHostCIDoorbell::to_raw(Self) -> Int64
+pub fn IOUSBHostCIDoorbell::to_repr(Self) -> @debug.Repr
+pub fn IOUSBHostCIDoorbell::to_string(Self) -> String
+pub impl Show for IOUSBHostCIDoorbell
+pub impl @Objc2Runtime.CEnum for IOUSBHostCIDoorbell
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct IOUSBHostCIEndpointState(UInt32)
+pub fn IOUSBHostCIEndpointState::active() -> Self
+pub fn IOUSBHostCIEndpointState::compare(Self, Self) -> Int32
+pub fn IOUSBHostCIEndpointState::destroyed() -> Self
+pub fn IOUSBHostCIEndpointState::equal(Self, Self) -> Bool
+pub fn IOUSBHostCIEndpointState::from_raw(Int64) -> Self
+pub fn IOUSBHostCIEndpointState::halted() -> Self
+pub fn IOUSBHostCIEndpointState::hash(Self) -> Int32
+pub fn IOUSBHostCIEndpointState::hash_combine(Self, Hasher) -> Unit
+pub fn IOUSBHostCIEndpointState::not_equal(Self, Self) -> Bool
+pub fn IOUSBHostCIEndpointState::op_ge(Self, Self) -> Bool
+pub fn IOUSBHostCIEndpointState::op_gt(Self, Self) -> Bool
+pub fn IOUSBHostCIEndpointState::op_le(Self, Self) -> Bool
+pub fn IOUSBHostCIEndpointState::op_lt(Self, Self) -> Bool
+pub fn IOUSBHostCIEndpointState::output(Self, &Logger) -> Unit
+pub fn IOUSBHostCIEndpointState::paused() -> Self
+pub fn IOUSBHostCIEndpointState::to_raw(Self) -> Int64
+pub fn IOUSBHostCIEndpointState::to_repr(Self) -> @debug.Repr
+pub fn IOUSBHostCIEndpointState::to_string(Self) -> String
+pub impl Show for IOUSBHostCIEndpointState
+pub impl @Objc2Runtime.CEnum for IOUSBHostCIEndpointState
+
+pub struct IOUSBHostCIEndpointStateMachine(@Objc2Runtime.Object)
+pub fn IOUSBHostCIEndpointStateMachine::access_instance_variables_directly() -> Bool
+pub fn IOUSBHostCIEndpointStateMachine::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn IOUSBHostCIEndpointStateMachine::alloc() -> Self
+pub fn IOUSBHostCIEndpointStateMachine::as_iousbhostciendpointstatemachine(Self) -> Self
+pub fn IOUSBHostCIEndpointStateMachine::as_nsobject(Self) -> @Foundation.NSObject
+pub fn IOUSBHostCIEndpointStateMachine::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] IOUSBHostCIEndpointStateMachine::automatically_notifies_observers_for_key(S) -> Bool
+pub fn IOUSBHostCIEndpointStateMachine::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn IOUSBHostCIEndpointStateMachine::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] IOUSBHostCIEndpointStateMachine::cast(S) -> Self?
+pub fn IOUSBHostCIEndpointStateMachine::class() -> @Objc2Runtime.Class
+pub fn IOUSBHostCIEndpointStateMachine::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn IOUSBHostCIEndpointStateMachine::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn IOUSBHostCIEndpointStateMachine::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn IOUSBHostCIEndpointStateMachine::controller_interface(Self) -> IOUSBHostControllerInterface
+pub fn IOUSBHostCIEndpointStateMachine::current_transfer_message(Self) -> @Objc2Runtime.Ptr
+pub fn IOUSBHostCIEndpointStateMachine::debug_description() -> String?
+pub fn IOUSBHostCIEndpointStateMachine::description() -> String?
+pub fn IOUSBHostCIEndpointStateMachine::device_address(Self) -> UInt64
+pub fn IOUSBHostCIEndpointStateMachine::endpoint_address(Self) -> UInt64
+pub fn IOUSBHostCIEndpointStateMachine::endpoint_state(Self) -> IOUSBHostCIEndpointState
+pub fn IOUSBHostCIEndpointStateMachine::enqueue_transfer_completion_for_message(Self, (UInt32, UInt32, UInt64), status~ : IOUSBHostCIMessageStatus, transfer_length~ : UInt64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostCIEndpointStateMachine::equal(Self, Self) -> Bool
+pub fn IOUSBHostCIEndpointStateMachine::from_object(@Objc2Runtime.Object) -> Self
+pub fn IOUSBHostCIEndpointStateMachine::hash() -> UInt64
+pub fn IOUSBHostCIEndpointStateMachine::hash_combine(Self, Hasher) -> Unit
+pub fn IOUSBHostCIEndpointStateMachine::init_with_interface(Self, IOUSBHostControllerInterface, command~ : (UInt32, UInt32, UInt64)) -> Self raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostCIEndpointStateMachine::initialize() -> Unit
+pub fn IOUSBHostCIEndpointStateMachine::inspect_command(Self, (UInt32, UInt32, UInt64)) -> Unit raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostCIEndpointStateMachine::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn IOUSBHostCIEndpointStateMachine::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn IOUSBHostCIEndpointStateMachine::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] IOUSBHostCIEndpointStateMachine::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn IOUSBHostCIEndpointStateMachine::load() -> Unit
+pub fn IOUSBHostCIEndpointStateMachine::new() -> Self
+pub fn IOUSBHostCIEndpointStateMachine::new_with_interface(IOUSBHostControllerInterface, command~ : (UInt32, UInt32, UInt64)) -> Self raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostCIEndpointStateMachine::not_equal(Self, Self) -> Bool
+pub fn IOUSBHostCIEndpointStateMachine::output(Self, &Logger) -> Unit
+pub fn IOUSBHostCIEndpointStateMachine::process_doorbell(Self, IOUSBHostCIDoorbell) -> Unit raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostCIEndpointStateMachine::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn IOUSBHostCIEndpointStateMachine::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn IOUSBHostCIEndpointStateMachine::respond_to_command(Self, (UInt32, UInt32, UInt64), status~ : IOUSBHostCIMessageStatus) -> Unit raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] IOUSBHostCIEndpointStateMachine::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn IOUSBHostCIEndpointStateMachine::set_version(Int64) -> Unit
+pub fn IOUSBHostCIEndpointStateMachine::static_class() -> @Objc2Runtime.Class?
+pub fn IOUSBHostCIEndpointStateMachine::superclass() -> @Objc2Runtime.Class
+pub fn IOUSBHostCIEndpointStateMachine::tap(Self, (Self) -> Unit) -> Self
+pub fn IOUSBHostCIEndpointStateMachine::to_string(Self) -> String
+pub fn IOUSBHostCIEndpointStateMachine::use_stored_accessor() -> Bool
+pub fn IOUSBHostCIEndpointStateMachine::version() -> Int64
+pub impl Eq for IOUSBHostCIEndpointStateMachine
+pub impl Hash for IOUSBHostCIEndpointStateMachine
+pub impl Show for IOUSBHostCIEndpointStateMachine
+pub impl @Foundation.IsNSObject for IOUSBHostCIEndpointStateMachine
+pub impl IsIOUSBHostCIEndpointStateMachine for IOUSBHostCIEndpointStateMachine
+pub impl @Objc2Runtime.ObjCObject for IOUSBHostCIEndpointStateMachine
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct IOUSBHostCIExceptionType(UInt32)
+pub fn IOUSBHostCIExceptionType::capabilities_invalid() -> Self
+pub fn IOUSBHostCIExceptionType::command_failure() -> Self
+pub fn IOUSBHostCIExceptionType::command_read_collision() -> Self
+pub fn IOUSBHostCIExceptionType::command_timeout() -> Self
+pub fn IOUSBHostCIExceptionType::command_write_failed() -> Self
+pub fn IOUSBHostCIExceptionType::compare(Self, Self) -> Int32
+pub fn IOUSBHostCIExceptionType::doorbell_overflow() -> Self
+pub fn IOUSBHostCIExceptionType::doorbell_read_collision() -> Self
+pub fn IOUSBHostCIExceptionType::equal(Self, Self) -> Bool
+pub fn IOUSBHostCIExceptionType::frame_update_error() -> Self
+pub fn IOUSBHostCIExceptionType::from_raw(Int64) -> Self
+pub fn IOUSBHostCIExceptionType::hash(Self) -> Int32
+pub fn IOUSBHostCIExceptionType::hash_combine(Self, Hasher) -> Unit
+pub fn IOUSBHostCIExceptionType::interrupt_invalid() -> Self
+pub fn IOUSBHostCIExceptionType::interrupt_overflow() -> Self
+pub fn IOUSBHostCIExceptionType::not_equal(Self, Self) -> Bool
+pub fn IOUSBHostCIExceptionType::op_ge(Self, Self) -> Bool
+pub fn IOUSBHostCIExceptionType::op_gt(Self, Self) -> Bool
+pub fn IOUSBHostCIExceptionType::op_le(Self, Self) -> Bool
+pub fn IOUSBHostCIExceptionType::op_lt(Self, Self) -> Bool
+pub fn IOUSBHostCIExceptionType::output(Self, &Logger) -> Unit
+pub fn IOUSBHostCIExceptionType::protocol_error() -> Self
+pub fn IOUSBHostCIExceptionType::terminated() -> Self
+pub fn IOUSBHostCIExceptionType::to_raw(Self) -> Int64
+pub fn IOUSBHostCIExceptionType::to_repr(Self) -> @debug.Repr
+pub fn IOUSBHostCIExceptionType::to_string(Self) -> String
+pub fn IOUSBHostCIExceptionType::unknown() -> Self
+pub impl Show for IOUSBHostCIExceptionType
+pub impl @Objc2Runtime.CEnum for IOUSBHostCIExceptionType
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct IOUSBHostCILinkState(UInt32)
+pub fn IOUSBHostCILinkState::compare(Self, Self) -> Int32
+pub fn IOUSBHostCILinkState::compliance() -> Self
+pub fn IOUSBHostCILinkState::disabled() -> Self
+pub fn IOUSBHostCILinkState::equal(Self, Self) -> Bool
+pub fn IOUSBHostCILinkState::from_raw(Int64) -> Self
+pub fn IOUSBHostCILinkState::hash(Self) -> Int32
+pub fn IOUSBHostCILinkState::hash_combine(Self, Hasher) -> Unit
+pub fn IOUSBHostCILinkState::inactive() -> Self
+pub fn IOUSBHostCILinkState::not_equal(Self, Self) -> Bool
+pub fn IOUSBHostCILinkState::op_ge(Self, Self) -> Bool
+pub fn IOUSBHostCILinkState::op_gt(Self, Self) -> Bool
+pub fn IOUSBHostCILinkState::op_le(Self, Self) -> Bool
+pub fn IOUSBHostCILinkState::op_lt(Self, Self) -> Bool
+pub fn IOUSBHostCILinkState::output(Self, &Logger) -> Unit
+pub fn IOUSBHostCILinkState::polling() -> Self
+pub fn IOUSBHostCILinkState::recovery() -> Self
+pub fn IOUSBHostCILinkState::reset() -> Self
+pub fn IOUSBHostCILinkState::resume_() -> Self
+pub fn IOUSBHostCILinkState::rx_detect() -> Self
+pub fn IOUSBHostCILinkState::test_() -> Self
+pub fn IOUSBHostCILinkState::to_raw(Self) -> Int64
+pub fn IOUSBHostCILinkState::to_repr(Self) -> @debug.Repr
+pub fn IOUSBHostCILinkState::to_string(Self) -> String
+pub fn IOUSBHostCILinkState::u0() -> Self
+pub fn IOUSBHostCILinkState::u1() -> Self
+pub fn IOUSBHostCILinkState::u2() -> Self
+pub fn IOUSBHostCILinkState::u3() -> Self
+pub impl Show for IOUSBHostCILinkState
+pub impl @Objc2Runtime.CEnum for IOUSBHostCILinkState
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct IOUSBHostCIMessageStatus(UInt32)
+pub fn IOUSBHostCIMessageStatus::bad_argument() -> Self
+pub fn IOUSBHostCIMessageStatus::compare(Self, Self) -> Int32
+pub fn IOUSBHostCIMessageStatus::endpoint_stopped() -> Self
+pub fn IOUSBHostCIMessageStatus::equal(Self, Self) -> Bool
+pub fn IOUSBHostCIMessageStatus::error() -> Self
+pub fn IOUSBHostCIMessageStatus::from_raw(Int64) -> Self
+pub fn IOUSBHostCIMessageStatus::hash(Self) -> Int32
+pub fn IOUSBHostCIMessageStatus::hash_combine(Self, Hasher) -> Unit
+pub fn IOUSBHostCIMessageStatus::missed_service_error() -> Self
+pub fn IOUSBHostCIMessageStatus::no_resources() -> Self
+pub fn IOUSBHostCIMessageStatus::not_equal(Self, Self) -> Bool
+pub fn IOUSBHostCIMessageStatus::not_permitted() -> Self
+pub fn IOUSBHostCIMessageStatus::offline() -> Self
+pub fn IOUSBHostCIMessageStatus::op_ge(Self, Self) -> Bool
+pub fn IOUSBHostCIMessageStatus::op_gt(Self, Self) -> Bool
+pub fn IOUSBHostCIMessageStatus::op_le(Self, Self) -> Bool
+pub fn IOUSBHostCIMessageStatus::op_lt(Self, Self) -> Bool
+pub fn IOUSBHostCIMessageStatus::output(Self, &Logger) -> Unit
+pub fn IOUSBHostCIMessageStatus::overrun_error() -> Self
+pub fn IOUSBHostCIMessageStatus::protocol_error() -> Self
+pub fn IOUSBHostCIMessageStatus::reserved() -> Self
+pub fn IOUSBHostCIMessageStatus::stall_error() -> Self
+pub fn IOUSBHostCIMessageStatus::success() -> Self
+pub fn IOUSBHostCIMessageStatus::timeout() -> Self
+pub fn IOUSBHostCIMessageStatus::to_raw(Self) -> Int64
+pub fn IOUSBHostCIMessageStatus::to_repr(Self) -> @debug.Repr
+pub fn IOUSBHostCIMessageStatus::to_string(Self) -> String
+pub fn IOUSBHostCIMessageStatus::transaction_error() -> Self
+pub impl Show for IOUSBHostCIMessageStatus
+pub impl @Objc2Runtime.CEnum for IOUSBHostCIMessageStatus
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct IOUSBHostCIMessageType(UInt32)
+pub fn IOUSBHostCIMessageType::command_max() -> Self
+pub fn IOUSBHostCIMessageType::command_min() -> Self
+pub fn IOUSBHostCIMessageType::compare(Self, Self) -> Int32
+pub fn IOUSBHostCIMessageType::controller_capabilities() -> Self
+pub fn IOUSBHostCIMessageType::controller_frame_number() -> Self
+pub fn IOUSBHostCIMessageType::controller_pause() -> Self
+pub fn IOUSBHostCIMessageType::controller_power_off() -> Self
+pub fn IOUSBHostCIMessageType::controller_power_on() -> Self
+pub fn IOUSBHostCIMessageType::controller_start() -> Self
+pub fn IOUSBHostCIMessageType::device_create() -> Self
+pub fn IOUSBHostCIMessageType::device_destroy() -> Self
+pub fn IOUSBHostCIMessageType::device_pause() -> Self
+pub fn IOUSBHostCIMessageType::device_start() -> Self
+pub fn IOUSBHostCIMessageType::device_update() -> Self
+pub fn IOUSBHostCIMessageType::endpoint_create() -> Self
+pub fn IOUSBHostCIMessageType::endpoint_destroy() -> Self
+pub fn IOUSBHostCIMessageType::endpoint_pause() -> Self
+pub fn IOUSBHostCIMessageType::endpoint_reset() -> Self
+pub fn IOUSBHostCIMessageType::endpoint_set_next_transfer() -> Self
+pub fn IOUSBHostCIMessageType::endpoint_update() -> Self
+pub fn IOUSBHostCIMessageType::endpointreserved() -> Self
+pub fn IOUSBHostCIMessageType::equal(Self, Self) -> Bool
+pub fn IOUSBHostCIMessageType::frame_number_update() -> Self
+pub fn IOUSBHostCIMessageType::frame_timestamp_update() -> Self
+pub fn IOUSBHostCIMessageType::from_raw(Int64) -> Self
+pub fn IOUSBHostCIMessageType::hash(Self) -> Int32
+pub fn IOUSBHostCIMessageType::hash_combine(Self, Hasher) -> Unit
+pub fn IOUSBHostCIMessageType::isochronous_transfer() -> Self
+pub fn IOUSBHostCIMessageType::link() -> Self
+pub fn IOUSBHostCIMessageType::normal_transfer() -> Self
+pub fn IOUSBHostCIMessageType::not_equal(Self, Self) -> Bool
+pub fn IOUSBHostCIMessageType::op_ge(Self, Self) -> Bool
+pub fn IOUSBHostCIMessageType::op_gt(Self, Self) -> Bool
+pub fn IOUSBHostCIMessageType::op_le(Self, Self) -> Bool
+pub fn IOUSBHostCIMessageType::op_lt(Self, Self) -> Bool
+pub fn IOUSBHostCIMessageType::output(Self, &Logger) -> Unit
+pub fn IOUSBHostCIMessageType::port_capabilities() -> Self
+pub fn IOUSBHostCIMessageType::port_disable() -> Self
+pub fn IOUSBHostCIMessageType::port_event() -> Self
+pub fn IOUSBHostCIMessageType::port_power_off() -> Self
+pub fn IOUSBHostCIMessageType::port_power_on() -> Self
+pub fn IOUSBHostCIMessageType::port_reset() -> Self
+pub fn IOUSBHostCIMessageType::port_resume() -> Self
+pub fn IOUSBHostCIMessageType::port_status() -> Self
+pub fn IOUSBHostCIMessageType::port_suspend() -> Self
+pub fn IOUSBHostCIMessageType::setup_transfer() -> Self
+pub fn IOUSBHostCIMessageType::status_transfer() -> Self
+pub fn IOUSBHostCIMessageType::to_raw(Self) -> Int64
+pub fn IOUSBHostCIMessageType::to_repr(Self) -> @debug.Repr
+pub fn IOUSBHostCIMessageType::to_string(Self) -> String
+pub fn IOUSBHostCIMessageType::transfer_complete() -> Self
+pub impl Show for IOUSBHostCIMessageType
+pub impl @Objc2Runtime.CEnum for IOUSBHostCIMessageType
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct IOUSBHostCIPortState(UInt32)
+pub fn IOUSBHostCIPortState::active() -> Self
+pub fn IOUSBHostCIPortState::compare(Self, Self) -> Int32
+pub fn IOUSBHostCIPortState::equal(Self, Self) -> Bool
+pub fn IOUSBHostCIPortState::from_raw(Int64) -> Self
+pub fn IOUSBHostCIPortState::hash(Self) -> Int32
+pub fn IOUSBHostCIPortState::hash_combine(Self, Hasher) -> Unit
+pub fn IOUSBHostCIPortState::not_equal(Self, Self) -> Bool
+pub fn IOUSBHostCIPortState::off() -> Self
+pub fn IOUSBHostCIPortState::op_ge(Self, Self) -> Bool
+pub fn IOUSBHostCIPortState::op_gt(Self, Self) -> Bool
+pub fn IOUSBHostCIPortState::op_le(Self, Self) -> Bool
+pub fn IOUSBHostCIPortState::op_lt(Self, Self) -> Bool
+pub fn IOUSBHostCIPortState::output(Self, &Logger) -> Unit
+pub fn IOUSBHostCIPortState::powered() -> Self
+pub fn IOUSBHostCIPortState::suspended() -> Self
+pub fn IOUSBHostCIPortState::to_raw(Self) -> Int64
+pub fn IOUSBHostCIPortState::to_repr(Self) -> @debug.Repr
+pub fn IOUSBHostCIPortState::to_string(Self) -> String
+pub impl Show for IOUSBHostCIPortState
+pub impl @Objc2Runtime.CEnum for IOUSBHostCIPortState
+
+pub struct IOUSBHostCIPortStateMachine(@Objc2Runtime.Object)
+pub fn IOUSBHostCIPortStateMachine::access_instance_variables_directly() -> Bool
+pub fn IOUSBHostCIPortStateMachine::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn IOUSBHostCIPortStateMachine::alloc() -> Self
+pub fn IOUSBHostCIPortStateMachine::as_iousbhostciportstatemachine(Self) -> Self
+pub fn IOUSBHostCIPortStateMachine::as_nsobject(Self) -> @Foundation.NSObject
+pub fn IOUSBHostCIPortStateMachine::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] IOUSBHostCIPortStateMachine::automatically_notifies_observers_for_key(S) -> Bool
+pub fn IOUSBHostCIPortStateMachine::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn IOUSBHostCIPortStateMachine::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] IOUSBHostCIPortStateMachine::cast(S) -> Self?
+pub fn IOUSBHostCIPortStateMachine::class() -> @Objc2Runtime.Class
+pub fn IOUSBHostCIPortStateMachine::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn IOUSBHostCIPortStateMachine::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn IOUSBHostCIPortStateMachine::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn IOUSBHostCIPortStateMachine::connected(Self) -> Bool
+pub fn IOUSBHostCIPortStateMachine::controller_interface(Self) -> IOUSBHostControllerInterface
+pub fn IOUSBHostCIPortStateMachine::debug_description() -> String?
+pub fn IOUSBHostCIPortStateMachine::description() -> String?
+pub fn IOUSBHostCIPortStateMachine::equal(Self, Self) -> Bool
+pub fn IOUSBHostCIPortStateMachine::from_object(@Objc2Runtime.Object) -> Self
+pub fn IOUSBHostCIPortStateMachine::hash() -> UInt64
+pub fn IOUSBHostCIPortStateMachine::hash_combine(Self, Hasher) -> Unit
+pub fn IOUSBHostCIPortStateMachine::init_with_interface(Self, IOUSBHostControllerInterface, port_number~ : UInt64) -> Self raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostCIPortStateMachine::initialize() -> Unit
+pub fn IOUSBHostCIPortStateMachine::inspect_command(Self, (UInt32, UInt32, UInt64)) -> Unit raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostCIPortStateMachine::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn IOUSBHostCIPortStateMachine::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn IOUSBHostCIPortStateMachine::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] IOUSBHostCIPortStateMachine::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn IOUSBHostCIPortStateMachine::link_state(Self) -> IOUSBHostCILinkState
+pub fn IOUSBHostCIPortStateMachine::load() -> Unit
+pub fn IOUSBHostCIPortStateMachine::new() -> Self
+pub fn IOUSBHostCIPortStateMachine::new_with_interface(IOUSBHostControllerInterface, port_number~ : UInt64) -> Self raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostCIPortStateMachine::not_equal(Self, Self) -> Bool
+pub fn IOUSBHostCIPortStateMachine::output(Self, &Logger) -> Unit
+pub fn IOUSBHostCIPortStateMachine::overcurrent(Self) -> Bool
+pub fn IOUSBHostCIPortStateMachine::port_number(Self) -> UInt64
+pub fn IOUSBHostCIPortStateMachine::port_state(Self) -> IOUSBHostCIPortState
+pub fn IOUSBHostCIPortStateMachine::port_status(Self) -> IOUSBHostCIPortStatus
+pub fn IOUSBHostCIPortStateMachine::powered(Self) -> Bool
+pub fn IOUSBHostCIPortStateMachine::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn IOUSBHostCIPortStateMachine::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn IOUSBHostCIPortStateMachine::respond_to_command(Self, (UInt32, UInt32, UInt64), status~ : IOUSBHostCIMessageStatus) -> Unit raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostCIPortStateMachine::set_connected(Self, Bool) -> Unit
+pub fn[S : @Foundation.ToNSString] IOUSBHostCIPortStateMachine::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn IOUSBHostCIPortStateMachine::set_overcurrent(Self, Bool) -> Unit
+pub fn IOUSBHostCIPortStateMachine::set_powered(Self, Bool) -> Unit
+pub fn IOUSBHostCIPortStateMachine::set_version(Int64) -> Unit
+pub fn IOUSBHostCIPortStateMachine::speed(Self) -> IOUSBHostCIDeviceSpeed
+pub fn IOUSBHostCIPortStateMachine::static_class() -> @Objc2Runtime.Class?
+pub fn IOUSBHostCIPortStateMachine::superclass() -> @Objc2Runtime.Class
+pub fn IOUSBHostCIPortStateMachine::tap(Self, (Self) -> Unit) -> Self
+pub fn IOUSBHostCIPortStateMachine::to_string(Self) -> String
+pub fn IOUSBHostCIPortStateMachine::update_link_state(Self, IOUSBHostCILinkState, speed~ : IOUSBHostCIDeviceSpeed, inhibit_link_state_change~ : Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostCIPortStateMachine::use_stored_accessor() -> Bool
+pub fn IOUSBHostCIPortStateMachine::version() -> Int64
+pub impl Eq for IOUSBHostCIPortStateMachine
+pub impl Hash for IOUSBHostCIPortStateMachine
+pub impl Show for IOUSBHostCIPortStateMachine
+pub impl @Foundation.IsNSObject for IOUSBHostCIPortStateMachine
+pub impl IsIOUSBHostCIPortStateMachine for IOUSBHostCIPortStateMachine
+pub impl @Objc2Runtime.ObjCObject for IOUSBHostCIPortStateMachine
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct IOUSBHostCIPortStatus(UInt32)
+pub fn IOUSBHostCIPortStatus::change_mask() -> Self
+pub fn IOUSBHostCIPortStatus::command_data1_change_mask() -> Self
+pub fn IOUSBHostCIPortStatus::command_data1_connect_change() -> Self
+pub fn IOUSBHostCIPortStatus::command_data1_connected() -> Self
+pub fn IOUSBHostCIPortStatus::command_data1_link_state() -> Self
+pub fn IOUSBHostCIPortStatus::command_data1_link_state_change() -> Self
+pub fn IOUSBHostCIPortStatus::command_data1_link_state_phase() -> Self
+pub fn IOUSBHostCIPortStatus::command_data1_overcurrent() -> Self
+pub fn IOUSBHostCIPortStatus::command_data1_overcurrent_change() -> Self
+pub fn IOUSBHostCIPortStatus::command_data1_powered() -> Self
+pub fn IOUSBHostCIPortStatus::command_data1_speed() -> Self
+pub fn IOUSBHostCIPortStatus::command_data1_speed_phase() -> Self
+pub fn IOUSBHostCIPortStatus::compare(Self, Self) -> Int32
+pub fn IOUSBHostCIPortStatus::connect_change() -> Self
+pub fn IOUSBHostCIPortStatus::connected() -> Self
+pub fn IOUSBHostCIPortStatus::equal(Self, Self) -> Bool
+pub fn IOUSBHostCIPortStatus::from_raw(Int64) -> Self
+pub fn IOUSBHostCIPortStatus::hash(Self) -> Int32
+pub fn IOUSBHostCIPortStatus::hash_combine(Self, Hasher) -> Unit
+pub fn IOUSBHostCIPortStatus::link_state() -> Self
+pub fn IOUSBHostCIPortStatus::link_state_change() -> Self
+pub fn IOUSBHostCIPortStatus::link_state_phase() -> Self
+pub fn IOUSBHostCIPortStatus::not_equal(Self, Self) -> Bool
+pub fn IOUSBHostCIPortStatus::op_ge(Self, Self) -> Bool
+pub fn IOUSBHostCIPortStatus::op_gt(Self, Self) -> Bool
+pub fn IOUSBHostCIPortStatus::op_le(Self, Self) -> Bool
+pub fn IOUSBHostCIPortStatus::op_lt(Self, Self) -> Bool
+pub fn IOUSBHostCIPortStatus::output(Self, &Logger) -> Unit
+pub fn IOUSBHostCIPortStatus::overcurrent() -> Self
+pub fn IOUSBHostCIPortStatus::overcurrent_change() -> Self
+pub fn IOUSBHostCIPortStatus::powered() -> Self
+pub fn IOUSBHostCIPortStatus::speed() -> Self
+pub fn IOUSBHostCIPortStatus::speed_phase() -> Self
+pub fn IOUSBHostCIPortStatus::to_raw(Self) -> Int64
+pub fn IOUSBHostCIPortStatus::to_repr(Self) -> @debug.Repr
+pub fn IOUSBHostCIPortStatus::to_string(Self) -> String
+pub impl Show for IOUSBHostCIPortStatus
+pub impl @Objc2Runtime.CEnum for IOUSBHostCIPortStatus
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct IOUSBHostCIUserClientVersion(UInt32)
+pub fn IOUSBHostCIUserClientVersion::compare(Self, Self) -> Int32
+pub fn IOUSBHostCIUserClientVersion::equal(Self, Self) -> Bool
+pub fn IOUSBHostCIUserClientVersion::from_raw(Int64) -> Self
+pub fn IOUSBHostCIUserClientVersion::hash(Self) -> Int32
+pub fn IOUSBHostCIUserClientVersion::hash_combine(Self, Hasher) -> Unit
+pub fn IOUSBHostCIUserClientVersion::not_equal(Self, Self) -> Bool
+pub fn IOUSBHostCIUserClientVersion::op_ge(Self, Self) -> Bool
+pub fn IOUSBHostCIUserClientVersion::op_gt(Self, Self) -> Bool
+pub fn IOUSBHostCIUserClientVersion::op_le(Self, Self) -> Bool
+pub fn IOUSBHostCIUserClientVersion::op_lt(Self, Self) -> Bool
+pub fn IOUSBHostCIUserClientVersion::output(Self, &Logger) -> Unit
+pub fn IOUSBHostCIUserClientVersion::to_raw(Self) -> Int64
+pub fn IOUSBHostCIUserClientVersion::to_repr(Self) -> @debug.Repr
+pub fn IOUSBHostCIUserClientVersion::to_string(Self) -> String
+pub fn IOUSBHostCIUserClientVersion::version100() -> Self
+pub impl Show for IOUSBHostCIUserClientVersion
+pub impl @Objc2Runtime.CEnum for IOUSBHostCIUserClientVersion
+
+pub struct IOUSBHostControllerInterface(@Objc2Runtime.Object)
+pub fn IOUSBHostControllerInterface::access_instance_variables_directly() -> Bool
+pub fn IOUSBHostControllerInterface::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn IOUSBHostControllerInterface::alloc() -> Self
+pub fn IOUSBHostControllerInterface::as_iousbhostcontrollerinterface(Self) -> Self
+pub fn IOUSBHostControllerInterface::as_nsobject(Self) -> @Foundation.NSObject
+pub fn IOUSBHostControllerInterface::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] IOUSBHostControllerInterface::automatically_notifies_observers_for_key(S) -> Bool
+pub fn IOUSBHostControllerInterface::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn IOUSBHostControllerInterface::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn IOUSBHostControllerInterface::capabilities(Self) -> @Objc2Runtime.Ptr
+pub fn IOUSBHostControllerInterface::capabilities_for_port(Self, UInt64) -> @Objc2Runtime.Ptr
+pub fn[S : @Objc2Runtime.ObjCObject] IOUSBHostControllerInterface::cast(S) -> Self?
+pub fn IOUSBHostControllerInterface::class() -> @Objc2Runtime.Class
+pub fn IOUSBHostControllerInterface::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn IOUSBHostControllerInterface::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn IOUSBHostControllerInterface::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn IOUSBHostControllerInterface::controller_state_machine(Self) -> IOUSBHostCIControllerStateMachine
+pub fn IOUSBHostControllerInterface::debug_description() -> String?
+pub fn IOUSBHostControllerInterface::description() -> String?
+pub fn IOUSBHostControllerInterface::description_for_message(Self, (UInt32, UInt32, UInt64)) -> String
+pub fn IOUSBHostControllerInterface::destroy(Self) -> Unit
+pub fn IOUSBHostControllerInterface::enqueue_interrupt(Self, (UInt32, UInt32, UInt64)) -> Unit raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostControllerInterface::enqueue_interrupt_expedite(Self, (UInt32, UInt32, UInt64), Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostControllerInterface::enqueue_interrupts_count(Self, ArrayView[(UInt32, UInt32, UInt64)]) -> Unit raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostControllerInterface::enqueue_interrupts_count_expedite(Self, ArrayView[(UInt32, UInt32, UInt64)], Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostControllerInterface::equal(Self, Self) -> Bool
+pub fn IOUSBHostControllerInterface::from_object(@Objc2Runtime.Object) -> Self
+pub fn IOUSBHostControllerInterface::get_port_state_machine_for_command(Self, (UInt32, UInt32, UInt64)) -> IOUSBHostCIPortStateMachine raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostControllerInterface::get_port_state_machine_for_port(Self, UInt64) -> IOUSBHostCIPortStateMachine raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostControllerInterface::hash() -> UInt64
+pub fn IOUSBHostControllerInterface::hash_combine(Self, Hasher) -> Unit
+pub fn IOUSBHostControllerInterface::init_with_capabilities_queue_interrupt_rate_hz_error_command_handler_doorbell_handler_interest_handler(Self, @Foundation.NSData, @Dispatch.DispatchQueue?, UInt64, (Self, (UInt32, UInt32, UInt64)) -> Unit, (Self, @Objc2Runtime.Ptr, UInt32) -> Unit, @Objc2Runtime.Ptr) -> Self raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostControllerInterface::init_with_capabilities_queue_interrupt_rate_hz_error_command_handler_doorbell_handler_interest_handler_raw(Self, @Foundation.NSData, @Dispatch.DispatchQueue?, UInt64, @Objc2Runtime.Block, @Objc2Runtime.Block, @Objc2Runtime.Ptr) -> Self raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostControllerInterface::initialize() -> Unit
+pub fn IOUSBHostControllerInterface::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn IOUSBHostControllerInterface::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn IOUSBHostControllerInterface::interrupt_rate_hz(Self) -> UInt64
+pub fn IOUSBHostControllerInterface::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] IOUSBHostControllerInterface::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn IOUSBHostControllerInterface::load() -> Unit
+pub fn IOUSBHostControllerInterface::new() -> Self
+pub fn IOUSBHostControllerInterface::new_with_capabilities_queue_interrupt_rate_hz_error_command_handler_doorbell_handler_interest_handler(@Foundation.NSData, @Dispatch.DispatchQueue?, UInt64, (Self, (UInt32, UInt32, UInt64)) -> Unit, (Self, @Objc2Runtime.Ptr, UInt32) -> Unit, @Objc2Runtime.Ptr) -> Self raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostControllerInterface::new_with_capabilities_queue_interrupt_rate_hz_error_command_handler_doorbell_handler_interest_handler_raw(@Foundation.NSData, @Dispatch.DispatchQueue?, UInt64, @Objc2Runtime.Block, @Objc2Runtime.Block, @Objc2Runtime.Ptr) -> Self raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostControllerInterface::not_equal(Self, Self) -> Bool
+pub fn IOUSBHostControllerInterface::output(Self, &Logger) -> Unit
+pub fn IOUSBHostControllerInterface::queue(Self) -> @Dispatch.DispatchQueue
+pub fn IOUSBHostControllerInterface::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn IOUSBHostControllerInterface::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn IOUSBHostControllerInterface::set_interrupt_rate_hz(Self, UInt64) -> Unit
+pub fn[S : @Foundation.ToNSString] IOUSBHostControllerInterface::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn IOUSBHostControllerInterface::set_version(Int64) -> Unit
+pub fn IOUSBHostControllerInterface::static_class() -> @Objc2Runtime.Class?
+pub fn IOUSBHostControllerInterface::superclass() -> @Objc2Runtime.Class
+pub fn IOUSBHostControllerInterface::tap(Self, (Self) -> Unit) -> Self
+pub fn IOUSBHostControllerInterface::to_string(Self) -> String
+pub fn IOUSBHostControllerInterface::use_stored_accessor() -> Bool
+pub fn IOUSBHostControllerInterface::uuid(Self) -> @Foundation.NSUUID
+pub fn IOUSBHostControllerInterface::version() -> Int64
+pub impl Eq for IOUSBHostControllerInterface
+pub impl Hash for IOUSBHostControllerInterface
+pub impl Show for IOUSBHostControllerInterface
+pub impl @Foundation.IsNSObject for IOUSBHostControllerInterface
+pub impl IsIOUSBHostControllerInterface for IOUSBHostControllerInterface
+pub impl @Objc2Runtime.ObjCObject for IOUSBHostControllerInterface
+
+pub struct IOUSBHostDevice(@Objc2Runtime.Object)
+pub fn IOUSBHostDevice::access_instance_variables_directly() -> Bool
+pub fn IOUSBHostDevice::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn IOUSBHostDevice::alloc() -> Self
+pub fn IOUSBHostDevice::as_iousbhostdevice(Self) -> Self
+pub fn IOUSBHostDevice::as_iousbhostobject(Self) -> IOUSBHostObject
+pub fn IOUSBHostDevice::as_nsobject(Self) -> @Foundation.NSObject
+pub fn IOUSBHostDevice::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] IOUSBHostDevice::automatically_notifies_observers_for_key(S) -> Bool
+pub fn IOUSBHostDevice::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn IOUSBHostDevice::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] IOUSBHostDevice::cast(S) -> Self?
+pub fn IOUSBHostDevice::class() -> @Objc2Runtime.Class
+pub fn IOUSBHostDevice::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn IOUSBHostDevice::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn IOUSBHostDevice::configuration_descriptor(Self) -> @Objc2Runtime.Ptr
+pub fn IOUSBHostDevice::configure_with_value(Self, UInt64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostDevice::configure_with_value_match_interfaces(Self, UInt64, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostDevice::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn IOUSBHostDevice::create_matching_dictionary_with_vendor_id(vendor_id? : @Foundation.NSNumber, product_id? : @Foundation.NSNumber, bcd_device? : @Foundation.NSNumber, device_class? : @Foundation.NSNumber, device_subclass? : @Foundation.NSNumber, device_protocol? : @Foundation.NSNumber, speed? : @Foundation.NSNumber, product_id_array? : @Foundation.NSArray) -> @CoreFoundation.CFMutableDictionary
+pub fn IOUSBHostDevice::debug_description() -> String?
+pub fn IOUSBHostDevice::description() -> String?
+pub fn IOUSBHostDevice::equal(Self, Self) -> Bool
+pub fn IOUSBHostDevice::from_object(@Objc2Runtime.Object) -> Self
+pub fn IOUSBHostDevice::hash() -> UInt64
+pub fn IOUSBHostDevice::hash_combine(Self, Hasher) -> Unit
+pub fn IOUSBHostDevice::init(Self) -> Self
+pub fn IOUSBHostDevice::init_with_io_service_options_queue_error_interest_handler(Self, UInt32, @Objc2Runtime.Bitflags[IOUSBHostObjectInitOptions], @Dispatch.DispatchQueue?, (IOUSBHostObject, UInt32, @Objc2Runtime.Ptr) -> Unit) -> Self raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostDevice::init_with_io_service_options_queue_error_interest_handler_raw(Self, UInt32, @Objc2Runtime.Bitflags[IOUSBHostObjectInitOptions], @Dispatch.DispatchQueue?, @Objc2Runtime.Block) -> Self raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostDevice::init_with_io_service_queue_error_interest_handler(Self, UInt32, @Dispatch.DispatchQueue?, (IOUSBHostObject, UInt32, @Objc2Runtime.Ptr) -> Unit) -> Self raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostDevice::init_with_io_service_queue_error_interest_handler_raw(Self, UInt32, @Dispatch.DispatchQueue?, @Objc2Runtime.Block) -> Self raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostDevice::initialize() -> Unit
+pub fn IOUSBHostDevice::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn IOUSBHostDevice::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn IOUSBHostDevice::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] IOUSBHostDevice::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn IOUSBHostDevice::load() -> Unit
+pub fn IOUSBHostDevice::new() -> Self
+pub fn IOUSBHostDevice::new_with_io_service_options_queue_error_interest_handler(UInt32, @Objc2Runtime.Bitflags[IOUSBHostObjectInitOptions], @Dispatch.DispatchQueue?, (IOUSBHostObject, UInt32, @Objc2Runtime.Ptr) -> Unit) -> Self raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostDevice::new_with_io_service_options_queue_error_interest_handler_raw(UInt32, @Objc2Runtime.Bitflags[IOUSBHostObjectInitOptions], @Dispatch.DispatchQueue?, @Objc2Runtime.Block) -> Self raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostDevice::new_with_io_service_queue_error_interest_handler(UInt32, @Dispatch.DispatchQueue?, (IOUSBHostObject, UInt32, @Objc2Runtime.Ptr) -> Unit) -> Self raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostDevice::new_with_io_service_queue_error_interest_handler_raw(UInt32, @Dispatch.DispatchQueue?, @Objc2Runtime.Block) -> Self raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostDevice::not_equal(Self, Self) -> Bool
+pub fn IOUSBHostDevice::output(Self, &Logger) -> Unit
+pub fn IOUSBHostDevice::reset_with(Self) -> Unit raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostDevice::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn IOUSBHostDevice::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] IOUSBHostDevice::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn IOUSBHostDevice::set_version(Int64) -> Unit
+pub fn IOUSBHostDevice::static_class() -> @Objc2Runtime.Class?
+pub fn IOUSBHostDevice::superclass() -> @Objc2Runtime.Class
+pub fn IOUSBHostDevice::tap(Self, (Self) -> Unit) -> Self
+pub fn IOUSBHostDevice::to_string(Self) -> String
+pub fn IOUSBHostDevice::use_stored_accessor() -> Bool
+pub fn IOUSBHostDevice::version() -> Int64
+pub impl Eq for IOUSBHostDevice
+pub impl Hash for IOUSBHostDevice
+pub impl Show for IOUSBHostDevice
+pub impl @Foundation.IsNSObject for IOUSBHostDevice
+pub impl IsIOUSBHostDevice for IOUSBHostDevice
+pub impl IsIOUSBHostObject for IOUSBHostDevice
+pub impl @Objc2Runtime.ObjCObject for IOUSBHostDevice
+
+pub struct IOUSBHostIOSource(@Objc2Runtime.Object)
+pub fn IOUSBHostIOSource::access_instance_variables_directly() -> Bool
+pub fn IOUSBHostIOSource::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn IOUSBHostIOSource::alloc() -> Self
+pub fn IOUSBHostIOSource::as_iousbhostiosource(Self) -> Self
+pub fn IOUSBHostIOSource::as_nsobject(Self) -> @Foundation.NSObject
+pub fn IOUSBHostIOSource::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] IOUSBHostIOSource::automatically_notifies_observers_for_key(S) -> Bool
+pub fn IOUSBHostIOSource::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn IOUSBHostIOSource::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] IOUSBHostIOSource::cast(S) -> Self?
+pub fn IOUSBHostIOSource::class() -> @Objc2Runtime.Class
+pub fn IOUSBHostIOSource::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn IOUSBHostIOSource::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn IOUSBHostIOSource::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn IOUSBHostIOSource::debug_description() -> String?
+pub fn IOUSBHostIOSource::description() -> String?
+pub fn IOUSBHostIOSource::device_address(Self) -> UInt64
+pub fn IOUSBHostIOSource::endpoint_address(Self) -> UInt64
+pub fn IOUSBHostIOSource::equal(Self, Self) -> Bool
+pub fn IOUSBHostIOSource::from_object(@Objc2Runtime.Object) -> Self
+pub fn IOUSBHostIOSource::hash() -> UInt64
+pub fn IOUSBHostIOSource::hash_combine(Self, Hasher) -> Unit
+pub fn IOUSBHostIOSource::host_interface(Self) -> IOUSBHostInterface
+pub fn IOUSBHostIOSource::initialize() -> Unit
+pub fn IOUSBHostIOSource::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn IOUSBHostIOSource::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn IOUSBHostIOSource::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] IOUSBHostIOSource::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn IOUSBHostIOSource::load() -> Unit
+pub fn IOUSBHostIOSource::new() -> Self
+pub fn IOUSBHostIOSource::not_equal(Self, Self) -> Bool
+pub fn IOUSBHostIOSource::output(Self, &Logger) -> Unit
+pub fn IOUSBHostIOSource::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn IOUSBHostIOSource::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] IOUSBHostIOSource::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn IOUSBHostIOSource::set_version(Int64) -> Unit
+pub fn IOUSBHostIOSource::static_class() -> @Objc2Runtime.Class?
+pub fn IOUSBHostIOSource::superclass() -> @Objc2Runtime.Class
+pub fn IOUSBHostIOSource::tap(Self, (Self) -> Unit) -> Self
+pub fn IOUSBHostIOSource::to_string(Self) -> String
+pub fn IOUSBHostIOSource::use_stored_accessor() -> Bool
+pub fn IOUSBHostIOSource::version() -> Int64
+pub impl Eq for IOUSBHostIOSource
+pub impl Hash for IOUSBHostIOSource
+pub impl Show for IOUSBHostIOSource
+pub impl @Foundation.IsNSObject for IOUSBHostIOSource
+pub impl IsIOUSBHostIOSource for IOUSBHostIOSource
+pub impl @Objc2Runtime.ObjCObject for IOUSBHostIOSource
+
+pub struct IOUSBHostInterface(@Objc2Runtime.Object)
+pub fn IOUSBHostInterface::access_instance_variables_directly() -> Bool
+pub fn IOUSBHostInterface::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn IOUSBHostInterface::alloc() -> Self
+pub fn IOUSBHostInterface::as_iousbhostinterface(Self) -> Self
+pub fn IOUSBHostInterface::as_iousbhostobject(Self) -> IOUSBHostObject
+pub fn IOUSBHostInterface::as_nsobject(Self) -> @Foundation.NSObject
+pub fn IOUSBHostInterface::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] IOUSBHostInterface::automatically_notifies_observers_for_key(S) -> Bool
+pub fn IOUSBHostInterface::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn IOUSBHostInterface::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] IOUSBHostInterface::cast(S) -> Self?
+pub fn IOUSBHostInterface::class() -> @Objc2Runtime.Class
+pub fn IOUSBHostInterface::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn IOUSBHostInterface::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn IOUSBHostInterface::configuration_descriptor(Self) -> @Objc2Runtime.Ptr
+pub fn IOUSBHostInterface::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn IOUSBHostInterface::copy_pipe_with_address(Self, UInt64) -> IOUSBHostPipe raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostInterface::create_matching_dictionary_with_vendor_id(vendor_id? : @Foundation.NSNumber, product_id? : @Foundation.NSNumber, bcd_device? : @Foundation.NSNumber, interface_number? : @Foundation.NSNumber, configuration_value? : @Foundation.NSNumber, interface_class? : @Foundation.NSNumber, interface_subclass? : @Foundation.NSNumber, interface_protocol? : @Foundation.NSNumber, speed? : @Foundation.NSNumber, product_id_array? : @Foundation.NSArray) -> @CoreFoundation.CFMutableDictionary
+pub fn IOUSBHostInterface::debug_description() -> String?
+pub fn IOUSBHostInterface::description() -> String?
+pub fn IOUSBHostInterface::equal(Self, Self) -> Bool
+pub fn IOUSBHostInterface::from_object(@Objc2Runtime.Object) -> Self
+pub fn IOUSBHostInterface::hash() -> UInt64
+pub fn IOUSBHostInterface::hash_combine(Self, Hasher) -> Unit
+pub fn IOUSBHostInterface::idle_timeout(Self) -> Double
+pub fn IOUSBHostInterface::init(Self) -> Self
+pub fn IOUSBHostInterface::init_with_io_service_options_queue_error_interest_handler(Self, UInt32, @Objc2Runtime.Bitflags[IOUSBHostObjectInitOptions], @Dispatch.DispatchQueue?, (IOUSBHostObject, UInt32, @Objc2Runtime.Ptr) -> Unit) -> Self raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostInterface::init_with_io_service_options_queue_error_interest_handler_raw(Self, UInt32, @Objc2Runtime.Bitflags[IOUSBHostObjectInitOptions], @Dispatch.DispatchQueue?, @Objc2Runtime.Block) -> Self raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostInterface::init_with_io_service_queue_error_interest_handler(Self, UInt32, @Dispatch.DispatchQueue?, (IOUSBHostObject, UInt32, @Objc2Runtime.Ptr) -> Unit) -> Self raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostInterface::init_with_io_service_queue_error_interest_handler_raw(Self, UInt32, @Dispatch.DispatchQueue?, @Objc2Runtime.Block) -> Self raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostInterface::initialize() -> Unit
+pub fn IOUSBHostInterface::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn IOUSBHostInterface::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn IOUSBHostInterface::interface_descriptor(Self) -> @Objc2Runtime.Ptr
+pub fn IOUSBHostInterface::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] IOUSBHostInterface::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn IOUSBHostInterface::load() -> Unit
+pub fn IOUSBHostInterface::new() -> Self
+pub fn IOUSBHostInterface::new_with_io_service_options_queue_error_interest_handler(UInt32, @Objc2Runtime.Bitflags[IOUSBHostObjectInitOptions], @Dispatch.DispatchQueue?, (IOUSBHostObject, UInt32, @Objc2Runtime.Ptr) -> Unit) -> Self raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostInterface::new_with_io_service_options_queue_error_interest_handler_raw(UInt32, @Objc2Runtime.Bitflags[IOUSBHostObjectInitOptions], @Dispatch.DispatchQueue?, @Objc2Runtime.Block) -> Self raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostInterface::new_with_io_service_queue_error_interest_handler(UInt32, @Dispatch.DispatchQueue?, (IOUSBHostObject, UInt32, @Objc2Runtime.Ptr) -> Unit) -> Self raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostInterface::new_with_io_service_queue_error_interest_handler_raw(UInt32, @Dispatch.DispatchQueue?, @Objc2Runtime.Block) -> Self raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostInterface::not_equal(Self, Self) -> Bool
+pub fn IOUSBHostInterface::output(Self, &Logger) -> Unit
+pub fn IOUSBHostInterface::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn IOUSBHostInterface::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn IOUSBHostInterface::select_alternate_setting(Self, UInt64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostInterface::set_idle_timeout(Self, Double) -> Unit raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] IOUSBHostInterface::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn IOUSBHostInterface::set_version(Int64) -> Unit
+pub fn IOUSBHostInterface::static_class() -> @Objc2Runtime.Class?
+pub fn IOUSBHostInterface::superclass() -> @Objc2Runtime.Class
+pub fn IOUSBHostInterface::tap(Self, (Self) -> Unit) -> Self
+pub fn IOUSBHostInterface::to_string(Self) -> String
+pub fn IOUSBHostInterface::use_stored_accessor() -> Bool
+pub fn IOUSBHostInterface::version() -> Int64
+pub impl Eq for IOUSBHostInterface
+pub impl Hash for IOUSBHostInterface
+pub impl Show for IOUSBHostInterface
+pub impl @Foundation.IsNSObject for IOUSBHostInterface
+pub impl IsIOUSBHostInterface for IOUSBHostInterface
+pub impl IsIOUSBHostObject for IOUSBHostInterface
+pub impl @Objc2Runtime.ObjCObject for IOUSBHostInterface
+
+pub enum IOUSBHostIsochronousTransactionOptions {
+}
+pub fn IOUSBHostIsochronousTransactionOptions::none() -> @Objc2Runtime.Bitflags[Self]
+pub fn IOUSBHostIsochronousTransactionOptions::wrap() -> @Objc2Runtime.Bitflags[Self]
+
+pub enum IOUSBHostIsochronousTransferOptions {
+}
+pub fn IOUSBHostIsochronousTransferOptions::none() -> @Objc2Runtime.Bitflags[Self]
+
+pub struct IOUSBHostObject(@Objc2Runtime.Object)
+pub fn IOUSBHostObject::abort_device_requests_with(Self) -> Unit raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostObject::abort_device_requests_with_option(Self, IOUSBHostAbortOption) -> Unit raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostObject::access_instance_variables_directly() -> Bool
+pub fn IOUSBHostObject::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn IOUSBHostObject::alloc() -> Self
+pub fn IOUSBHostObject::as_iousbhostobject(Self) -> Self
+pub fn IOUSBHostObject::as_nsobject(Self) -> @Foundation.NSObject
+pub fn IOUSBHostObject::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] IOUSBHostObject::automatically_notifies_observers_for_key(S) -> Bool
+pub fn IOUSBHostObject::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn IOUSBHostObject::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn IOUSBHostObject::capability_descriptors(Self) -> @Objc2Runtime.Ptr
+pub fn[S : @Objc2Runtime.ObjCObject] IOUSBHostObject::cast(S) -> Self?
+pub fn IOUSBHostObject::class() -> @Objc2Runtime.Class
+pub fn IOUSBHostObject::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn IOUSBHostObject::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn IOUSBHostObject::configuration_descriptor_with_configuration_value(Self, UInt64) -> @Objc2Runtime.Ptr raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostObject::configuration_descriptor_with_index(Self, UInt64) -> @Objc2Runtime.Ptr raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostObject::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn IOUSBHostObject::current_microframe_with_time(Self, @ref.Ref[UInt64]) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostObject::data_with_capacity(Self, UInt64, options? : @Objc2Runtime.Bitflags[IOUSBHostObjectDataOptions]) -> @Foundation.NSMutableData raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostObject::data_with_capacity_available() -> Bool
+pub fn IOUSBHostObject::debug_description() -> String?
+pub fn IOUSBHostObject::description() -> String?
+pub fn IOUSBHostObject::descriptor_with_type(Self, Int32, length~ : @ref.Ref[UInt64]) -> @Objc2Runtime.Ptr raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostObject::descriptor_with_type_length_index(Self, Int32, @ref.Ref[UInt64], UInt64, language_id~ : UInt64) -> @Objc2Runtime.Ptr raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostObject::descriptor_with_type_length_index_language_id_request_type_request_recipient(Self, Int32, @ref.Ref[UInt64], UInt64, UInt64, Int32, Int32) -> @Objc2Runtime.Ptr raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostObject::destroy(Self) -> Unit
+pub fn IOUSBHostObject::destroy_with_options(Self, @Objc2Runtime.Bitflags[IOUSBHostObjectDestroyOptions]) -> Unit
+pub fn IOUSBHostObject::device_address(Self) -> UInt64
+pub fn IOUSBHostObject::device_descriptor(Self) -> @Objc2Runtime.Ptr
+pub fn IOUSBHostObject::enqueue_device_request_data_completion_timeout_error(Self, (Byte, Byte, UInt16, UInt16, UInt16), @Foundation.NSMutableData?, Double, (Int32, UInt64) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostObject::enqueue_device_request_data_completion_timeout_error_raw(Self, (Byte, Byte, UInt16, UInt16, UInt16), @Foundation.NSMutableData?, Double, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostObject::enqueue_device_request_data_error(Self, (Byte, Byte, UInt16, UInt16, UInt16), @Foundation.NSMutableData?, (Int32, UInt64) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostObject::enqueue_device_request_data_error_raw(Self, (Byte, Byte, UInt16, UInt16, UInt16), @Foundation.NSMutableData?, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostObject::enqueue_device_request_error(Self, (Byte, Byte, UInt16, UInt16, UInt16), (Int32, UInt64) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostObject::enqueue_device_request_error_raw(Self, (Byte, Byte, UInt16, UInt16, UInt16), @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostObject::equal(Self, Self) -> Bool
+pub fn IOUSBHostObject::frame_number_with_time(Self, @ref.Ref[UInt64]) -> UInt64
+pub fn IOUSBHostObject::from_object(@Objc2Runtime.Object) -> Self
+pub fn IOUSBHostObject::hash() -> UInt64
+pub fn IOUSBHostObject::hash_combine(Self, Hasher) -> Unit
+pub fn IOUSBHostObject::init_with_io_service_options_queue_error_interest_handler(Self, UInt32, @Objc2Runtime.Bitflags[IOUSBHostObjectInitOptions], @Dispatch.DispatchQueue?, (Self, UInt32, @Objc2Runtime.Ptr) -> Unit) -> Self raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostObject::init_with_io_service_options_queue_error_interest_handler_raw(Self, UInt32, @Objc2Runtime.Bitflags[IOUSBHostObjectInitOptions], @Dispatch.DispatchQueue?, @Objc2Runtime.Block) -> Self raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostObject::init_with_io_service_queue_error_interest_handler(Self, UInt32, @Dispatch.DispatchQueue?, (Self, UInt32, @Objc2Runtime.Ptr) -> Unit) -> Self raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostObject::init_with_io_service_queue_error_interest_handler_raw(Self, UInt32, @Dispatch.DispatchQueue?, @Objc2Runtime.Block) -> Self raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostObject::initialize() -> Unit
+pub fn IOUSBHostObject::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn IOUSBHostObject::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn IOUSBHostObject::io_data_with_capacity(Self, UInt64) -> @Foundation.NSMutableData raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostObject::io_service(Self) -> UInt32
+pub fn IOUSBHostObject::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] IOUSBHostObject::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn IOUSBHostObject::load() -> Unit
+pub fn IOUSBHostObject::new() -> Self
+pub fn IOUSBHostObject::new_with_io_service_options_queue_error_interest_handler(UInt32, @Objc2Runtime.Bitflags[IOUSBHostObjectInitOptions], @Dispatch.DispatchQueue?, (Self, UInt32, @Objc2Runtime.Ptr) -> Unit) -> Self raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostObject::new_with_io_service_options_queue_error_interest_handler_raw(UInt32, @Objc2Runtime.Bitflags[IOUSBHostObjectInitOptions], @Dispatch.DispatchQueue?, @Objc2Runtime.Block) -> Self raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostObject::new_with_io_service_queue_error_interest_handler(UInt32, @Dispatch.DispatchQueue?, (Self, UInt32, @Objc2Runtime.Ptr) -> Unit) -> Self raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostObject::new_with_io_service_queue_error_interest_handler_raw(UInt32, @Dispatch.DispatchQueue?, @Objc2Runtime.Block) -> Self raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostObject::not_equal(Self, Self) -> Bool
+pub fn IOUSBHostObject::output(Self, &Logger) -> Unit
+pub fn IOUSBHostObject::queue(Self) -> @Dispatch.DispatchQueue
+pub fn IOUSBHostObject::reference_microframe_with_time(Self, @ref.Ref[UInt64]) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostObject::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn IOUSBHostObject::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn IOUSBHostObject::send_device_request(Self, (Byte, Byte, UInt16, UInt16, UInt16)) -> Unit raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostObject::send_device_request_data(Self, (Byte, Byte, UInt16, UInt16, UInt16), @Foundation.NSMutableData?, bytes_transferred~ : Bytes) -> Unit raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostObject::send_device_request_data_bytes_transferred_completion_timeout(Self, (Byte, Byte, UInt16, UInt16, UInt16), @Foundation.NSMutableData?, Bytes, Double) -> Unit raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] IOUSBHostObject::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn IOUSBHostObject::set_version(Int64) -> Unit
+pub fn IOUSBHostObject::static_class() -> @Objc2Runtime.Class?
+pub fn IOUSBHostObject::string_with_index(Self, UInt64) -> String raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostObject::string_with_index_language_id(Self, UInt64, UInt64) -> String raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostObject::superclass() -> @Objc2Runtime.Class
+pub fn IOUSBHostObject::tap(Self, (Self) -> Unit) -> Self
+pub fn IOUSBHostObject::to_string(Self) -> String
+pub fn IOUSBHostObject::use_stored_accessor() -> Bool
+pub fn IOUSBHostObject::version() -> Int64
+pub impl Eq for IOUSBHostObject
+pub impl Hash for IOUSBHostObject
+pub impl Show for IOUSBHostObject
+pub impl @Foundation.IsNSObject for IOUSBHostObject
+pub impl IsIOUSBHostObject for IOUSBHostObject
+pub impl @Objc2Runtime.ObjCObject for IOUSBHostObject
+
+pub enum IOUSBHostObjectDataOptions {
+}
+pub fn IOUSBHostObjectDataOptions::kernel_user_shared() -> @Objc2Runtime.Bitflags[Self]
+pub fn IOUSBHostObjectDataOptions::none() -> @Objc2Runtime.Bitflags[Self]
+
+pub enum IOUSBHostObjectDestroyOptions {
+}
+pub fn IOUSBHostObjectDestroyOptions::device_surrender() -> @Objc2Runtime.Bitflags[Self]
+pub fn IOUSBHostObjectDestroyOptions::none() -> @Objc2Runtime.Bitflags[Self]
+
+pub enum IOUSBHostObjectInitOptions {
+}
+pub fn IOUSBHostObjectInitOptions::device_capture() -> @Objc2Runtime.Bitflags[Self]
+pub fn IOUSBHostObjectInitOptions::device_seize() -> @Objc2Runtime.Bitflags[Self]
+pub fn IOUSBHostObjectInitOptions::none() -> @Objc2Runtime.Bitflags[Self]
+
+pub struct IOUSBHostPipe(@Objc2Runtime.Object)
+pub fn IOUSBHostPipe::abort_with(Self) -> Unit raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostPipe::abort_with_option(Self, IOUSBHostAbortOption) -> Unit raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostPipe::access_instance_variables_directly() -> Bool
+pub fn IOUSBHostPipe::adjust_pipe_with_descriptors(Self, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostPipe::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn IOUSBHostPipe::alloc() -> Self
+pub fn IOUSBHostPipe::as_iousbhostiosource(Self) -> IOUSBHostIOSource
+pub fn IOUSBHostPipe::as_iousbhostpipe(Self) -> Self
+pub fn IOUSBHostPipe::as_nsobject(Self) -> @Foundation.NSObject
+pub fn IOUSBHostPipe::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] IOUSBHostPipe::automatically_notifies_observers_for_key(S) -> Bool
+pub fn IOUSBHostPipe::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn IOUSBHostPipe::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] IOUSBHostPipe::cast(S) -> Self?
+pub fn IOUSBHostPipe::class() -> @Objc2Runtime.Class
+pub fn IOUSBHostPipe::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn IOUSBHostPipe::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn IOUSBHostPipe::clear_stall_with(Self) -> Unit raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostPipe::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn IOUSBHostPipe::copy_stream_with_stream_id(Self, UInt64) -> IOUSBHostStream raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostPipe::debug_description() -> String?
+pub fn IOUSBHostPipe::description() -> String?
+pub fn IOUSBHostPipe::descriptors(Self) -> @Objc2Runtime.Ptr
+pub fn IOUSBHostPipe::disable_streams_with(Self) -> Unit raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostPipe::enable_streams_with(Self) -> Unit raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostPipe::enqueue_control_request_data_completion_timeout_error(Self, (Byte, Byte, UInt16, UInt16, UInt16), @Foundation.NSMutableData?, Double, (Int32, UInt64) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostPipe::enqueue_control_request_data_completion_timeout_error_raw(Self, (Byte, Byte, UInt16, UInt16, UInt16), @Foundation.NSMutableData?, Double, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostPipe::enqueue_control_request_data_error(Self, (Byte, Byte, UInt16, UInt16, UInt16), @Foundation.NSMutableData?, (Int32, UInt64) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostPipe::enqueue_control_request_data_error_raw(Self, (Byte, Byte, UInt16, UInt16, UInt16), @Foundation.NSMutableData?, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostPipe::enqueue_control_request_error(Self, (Byte, Byte, UInt16, UInt16, UInt16), (Int32, UInt64) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostPipe::enqueue_control_request_error_raw(Self, (Byte, Byte, UInt16, UInt16, UInt16), @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostPipe::enqueue_io_request_with_data_completion_timeout_error(Self, @Foundation.NSMutableData?, Double, (Int32, UInt64) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostPipe::enqueue_io_request_with_data_completion_timeout_error_raw(Self, @Foundation.NSMutableData?, Double, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostPipe::enqueue_io_request_with_data_frame_list_frame_list_count_first_frame_number_error(Self, @Foundation.NSMutableData, @Objc2Runtime.Ptr, UInt64, UInt64, (Int32, @Objc2Runtime.Ptr) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostPipe::enqueue_io_request_with_data_frame_list_frame_list_count_first_frame_number_error_raw(Self, @Foundation.NSMutableData, @Objc2Runtime.Ptr, UInt64, UInt64, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostPipe::enqueue_io_request_with_data_transaction_list_transaction_list_count_first_frame_number_options_error(Self, @Foundation.NSMutableData, @Objc2Runtime.Ptr, UInt64, UInt64, @Objc2Runtime.Bitflags[IOUSBHostIsochronousTransferOptions], (Int32, @Objc2Runtime.Ptr) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostPipe::enqueue_io_request_with_data_transaction_list_transaction_list_count_first_frame_number_options_error_raw(Self, @Foundation.NSMutableData, @Objc2Runtime.Ptr, UInt64, UInt64, @Objc2Runtime.Bitflags[IOUSBHostIsochronousTransferOptions], @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostPipe::equal(Self, Self) -> Bool
+pub fn IOUSBHostPipe::from_object(@Objc2Runtime.Object) -> Self
+pub fn IOUSBHostPipe::hash() -> UInt64
+pub fn IOUSBHostPipe::hash_combine(Self, Hasher) -> Unit
+pub fn IOUSBHostPipe::idle_timeout(Self) -> Double
+pub fn IOUSBHostPipe::init(Self) -> Self
+pub fn IOUSBHostPipe::initialize() -> Unit
+pub fn IOUSBHostPipe::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn IOUSBHostPipe::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn IOUSBHostPipe::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] IOUSBHostPipe::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn IOUSBHostPipe::load() -> Unit
+pub fn IOUSBHostPipe::new() -> Self
+pub fn IOUSBHostPipe::not_equal(Self, Self) -> Bool
+pub fn IOUSBHostPipe::original_descriptors(Self) -> @Objc2Runtime.Ptr
+pub fn IOUSBHostPipe::output(Self, &Logger) -> Unit
+pub fn IOUSBHostPipe::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn IOUSBHostPipe::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn IOUSBHostPipe::send_control_request(Self, (Byte, Byte, UInt16, UInt16, UInt16)) -> Unit raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostPipe::send_control_request_data(Self, (Byte, Byte, UInt16, UInt16, UInt16), @Foundation.NSMutableData?, bytes_transferred~ : Bytes) -> Unit raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostPipe::send_control_request_data_bytes_transferred_completion_timeout(Self, (Byte, Byte, UInt16, UInt16, UInt16), @Foundation.NSMutableData?, Bytes, Double) -> Unit raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostPipe::send_io_request_with_data(Self, @Foundation.NSMutableData?, bytes_transferred~ : Bytes, completion_timeout~ : Double) -> Unit raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostPipe::send_io_request_with_data_frame_list(Self, @Foundation.NSMutableData, @Objc2Runtime.Ptr, frame_list_count~ : UInt64, first_frame_number~ : UInt64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostPipe::send_io_request_with_data_transaction_list(Self, @Foundation.NSMutableData, @Objc2Runtime.Ptr, transaction_list_count~ : UInt64, first_frame_number~ : UInt64, options? : @Objc2Runtime.Bitflags[IOUSBHostIsochronousTransferOptions]) -> Unit raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostPipe::set_idle_timeout(Self, Double) -> Unit raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] IOUSBHostPipe::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn IOUSBHostPipe::set_version(Int64) -> Unit
+pub fn IOUSBHostPipe::static_class() -> @Objc2Runtime.Class?
+pub fn IOUSBHostPipe::superclass() -> @Objc2Runtime.Class
+pub fn IOUSBHostPipe::tap(Self, (Self) -> Unit) -> Self
+pub fn IOUSBHostPipe::to_string(Self) -> String
+pub fn IOUSBHostPipe::use_stored_accessor() -> Bool
+pub fn IOUSBHostPipe::version() -> Int64
+pub impl Eq for IOUSBHostPipe
+pub impl Hash for IOUSBHostPipe
+pub impl Show for IOUSBHostPipe
+pub impl @Foundation.IsNSObject for IOUSBHostPipe
+pub impl IsIOUSBHostIOSource for IOUSBHostPipe
+pub impl IsIOUSBHostPipe for IOUSBHostPipe
+pub impl @Objc2Runtime.ObjCObject for IOUSBHostPipe
+
+pub struct IOUSBHostStream(@Objc2Runtime.Object)
+pub fn IOUSBHostStream::abort_with(Self) -> Unit raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostStream::abort_with_option(Self, IOUSBHostAbortOption) -> Unit raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostStream::access_instance_variables_directly() -> Bool
+pub fn IOUSBHostStream::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn IOUSBHostStream::alloc() -> Self
+pub fn IOUSBHostStream::as_iousbhostiosource(Self) -> IOUSBHostIOSource
+pub fn IOUSBHostStream::as_iousbhoststream(Self) -> Self
+pub fn IOUSBHostStream::as_nsobject(Self) -> @Foundation.NSObject
+pub fn IOUSBHostStream::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] IOUSBHostStream::automatically_notifies_observers_for_key(S) -> Bool
+pub fn IOUSBHostStream::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn IOUSBHostStream::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] IOUSBHostStream::cast(S) -> Self?
+pub fn IOUSBHostStream::class() -> @Objc2Runtime.Class
+pub fn IOUSBHostStream::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn IOUSBHostStream::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn IOUSBHostStream::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn IOUSBHostStream::debug_description() -> String?
+pub fn IOUSBHostStream::description() -> String?
+pub fn IOUSBHostStream::enqueue_io_request_with_data_error(Self, @Foundation.NSMutableData?, (Int32, UInt64) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostStream::enqueue_io_request_with_data_error_raw(Self, @Foundation.NSMutableData?, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn IOUSBHostStream::equal(Self, Self) -> Bool
+pub fn IOUSBHostStream::from_object(@Objc2Runtime.Object) -> Self
+pub fn IOUSBHostStream::hash() -> UInt64
+pub fn IOUSBHostStream::hash_combine(Self, Hasher) -> Unit
+pub fn IOUSBHostStream::host_pipe(Self) -> IOUSBHostPipe
+pub fn IOUSBHostStream::init(Self) -> Self
+pub fn IOUSBHostStream::initialize() -> Unit
+pub fn IOUSBHostStream::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn IOUSBHostStream::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn IOUSBHostStream::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] IOUSBHostStream::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn IOUSBHostStream::load() -> Unit
+pub fn IOUSBHostStream::new() -> Self
+pub fn IOUSBHostStream::not_equal(Self, Self) -> Bool
+pub fn IOUSBHostStream::output(Self, &Logger) -> Unit
+pub fn IOUSBHostStream::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn IOUSBHostStream::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn IOUSBHostStream::send_io_request_with_data(Self, @Foundation.NSMutableData?, bytes_transferred~ : Bytes) -> Unit raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] IOUSBHostStream::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn IOUSBHostStream::set_version(Int64) -> Unit
+pub fn IOUSBHostStream::static_class() -> @Objc2Runtime.Class?
+pub fn IOUSBHostStream::stream_id(Self) -> UInt64
+pub fn IOUSBHostStream::superclass() -> @Objc2Runtime.Class
+pub fn IOUSBHostStream::tap(Self, (Self) -> Unit) -> Self
+pub fn IOUSBHostStream::to_string(Self) -> String
+pub fn IOUSBHostStream::use_stored_accessor() -> Bool
+pub fn IOUSBHostStream::version() -> Int64
+pub impl Eq for IOUSBHostStream
+pub impl Hash for IOUSBHostStream
+pub impl Show for IOUSBHostStream
+pub impl @Foundation.IsNSObject for IOUSBHostStream
+pub impl IsIOUSBHostIOSource for IOUSBHostStream
+pub impl IsIOUSBHostStream for IOUSBHostStream
+pub impl @Objc2Runtime.ObjCObject for IOUSBHostStream
+
+// Type aliases
+pub using @Objc2Runtime {type CFType}
+
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsIOUSBHostCIControllerStateMachine {
+  fn as_iousbhostcicontrollerstatemachine(Self) -> IOUSBHostCIControllerStateMachine
+}
+
+pub(open) trait IsIOUSBHostCIDeviceStateMachine {
+  fn as_iousbhostcidevicestatemachine(Self) -> IOUSBHostCIDeviceStateMachine
+}
+
+pub(open) trait IsIOUSBHostCIEndpointStateMachine {
+  fn as_iousbhostciendpointstatemachine(Self) -> IOUSBHostCIEndpointStateMachine
+}
+
+pub(open) trait IsIOUSBHostCIPortStateMachine {
+  fn as_iousbhostciportstatemachine(Self) -> IOUSBHostCIPortStateMachine
+}
+
+pub(open) trait IsIOUSBHostControllerInterface {
+  fn as_iousbhostcontrollerinterface(Self) -> IOUSBHostControllerInterface
+}
+
+pub(open) trait IsIOUSBHostDevice {
+  fn as_iousbhostdevice(Self) -> IOUSBHostDevice
+}
+
+pub(open) trait IsIOUSBHostIOSource {
+  fn as_iousbhostiosource(Self) -> IOUSBHostIOSource
+}
+
+pub(open) trait IsIOUSBHostInterface {
+  fn as_iousbhostinterface(Self) -> IOUSBHostInterface
+}
+
+pub(open) trait IsIOUSBHostObject {
+  fn as_iousbhostobject(Self) -> IOUSBHostObject
+}
+
+pub(open) trait IsIOUSBHostPipe {
+  fn as_iousbhostpipe(Self) -> IOUSBHostPipe
+}
+
+pub(open) trait IsIOUSBHostStream {
+  fn as_iousbhoststream(Self) -> IOUSBHostStream
+}

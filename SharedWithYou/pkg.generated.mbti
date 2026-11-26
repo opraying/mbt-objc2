@@ -1,0 +1,1038 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/SharedWithYou"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/objc2/AppKit",
+  "opraying/objc2/CoreFoundation",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Objc2Runtime",
+  "opraying/objc2/SharedWithYouCore",
+  "opraying/objc2/UIKit",
+  "opraying/objc2/UniformTypeIdentifiers",
+}
+
+// Values
+pub const SWAttributionViewBackgroundStyleColor : Int64 = 1
+
+pub const SWAttributionViewBackgroundStyleDefault : Int64 = 0
+
+pub const SWAttributionViewBackgroundStyleMaterial : Int64 = 2
+
+pub const SWAttributionViewDisplayContextDetail : Int64 = 1
+
+pub const SWAttributionViewDisplayContextSummary : Int64 = 0
+
+pub const SWAttributionViewHorizontalAlignmentCenter : Int64 = 2
+
+pub const SWAttributionViewHorizontalAlignmentDefault : Int64 = 0
+
+pub const SWAttributionViewHorizontalAlignmentLeading : Int64 = 1
+
+pub const SWAttributionViewHorizontalAlignmentTrailing : Int64 = 3
+
+pub const SWHighlightCenterErrorCodeAccessDenied : Int64 = 3
+
+pub const SWHighlightCenterErrorCodeInternalError : Int64 = 1
+
+pub const SWHighlightCenterErrorCodeInvalidURL : Int64 = 2
+
+pub const SWHighlightCenterErrorCodeNoError : Int64 = 0
+
+pub const SWHighlightChangeEventTriggerComment : Int64 = 2
+
+pub const SWHighlightChangeEventTriggerEdit : Int64 = 1
+
+pub const SWHighlightMembershipEventTriggerAddedCollaborator : Int64 = 1
+
+pub const SWHighlightMembershipEventTriggerRemovedCollaborator : Int64 = 2
+
+pub const SWHighlightPersistenceEventTriggerCreated : Int64 = 1
+
+pub const SWHighlightPersistenceEventTriggerDeleted : Int64 = 2
+
+pub const SWHighlightPersistenceEventTriggerMoved : Int64 = 4
+
+pub const SWHighlightPersistenceEventTriggerRenamed : Int64 = 3
+
+pub fn ns_pasteboard_item_collaboration_metadata(@AppKit.NSPasteboardItem) -> @SharedWithYouCore.SWCollaborationMetadata?
+
+pub fn ns_pasteboard_item_set_collaboration_metadata(@AppKit.NSPasteboardItem, @SharedWithYouCore.SWCollaborationMetadata?) -> Unit
+
+pub fn ns_pasteboard_type_collaboration_metadata() -> String?
+
+pub fn sw_collaboration_metadata_type_identifier() -> String?
+
+pub fn sw_copy_representation_type_identifier() -> String?
+
+// Errors
+
+// Types and methods
+pub struct SWAttributionView(@Objc2Runtime.Object)
+pub fn SWAttributionView::access_instance_variables_directly() -> Bool
+pub fn SWAttributionView::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SWAttributionView::alloc() -> Self
+pub fn SWAttributionView::alloc_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn[S : @Foundation.ToNSString] SWAttributionView::allowed_classes_for_restorable_state_key_path(S) -> @Foundation.NSArray
+pub fn SWAttributionView::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SWAttributionView::as_nsresponder(Self) -> @AppKit.NSResponder
+pub fn SWAttributionView::as_nsview(Self) -> @AppKit.NSView
+pub fn SWAttributionView::as_object(Self) -> @Objc2Runtime.Object
+pub fn SWAttributionView::as_swattributionview(Self) -> Self
+pub fn SWAttributionView::as_uiresponder(Self) -> @UIKit.UIResponder
+pub fn SWAttributionView::as_uiview(Self) -> @UIKit.UIView
+pub fn[S : @Foundation.ToNSString] SWAttributionView::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SWAttributionView::background_style(Self) -> SWAttributionViewBackgroundStyle
+pub fn SWAttributionView::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SWAttributionView::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SWAttributionView::cast(S) -> Self?
+pub fn SWAttributionView::class() -> @Objc2Runtime.Class
+pub fn SWAttributionView::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SWAttributionView::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SWAttributionView::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SWAttributionView::debug_description() -> String?
+pub fn[S : @Foundation.ToNSString] SWAttributionView::default_animation_for_key(S) -> @Foundation.NSObject?
+pub fn SWAttributionView::default_focus_ring_type() -> @AppKit.NSFocusRingType
+pub fn SWAttributionView::default_menu() -> @AppKit.NSMenu?
+pub fn SWAttributionView::description() -> String?
+pub fn SWAttributionView::display_context(Self) -> SWAttributionViewDisplayContext
+pub fn SWAttributionView::enables_marquee(Self) -> Bool
+pub fn SWAttributionView::equal(Self, Self) -> Bool
+pub fn SWAttributionView::focus_view() -> @AppKit.NSView?
+pub fn SWAttributionView::from_object(@Objc2Runtime.Object) -> Self
+pub fn SWAttributionView::hash() -> UInt64
+pub fn SWAttributionView::hash_combine(Self, Hasher) -> Unit
+pub fn SWAttributionView::highlight(Self) -> SWHighlight?
+pub fn SWAttributionView::highlight_menu(Self) -> @Foundation.NSObject
+pub fn SWAttributionView::horizontal_alignment(Self) -> SWAttributionViewHorizontalAlignment
+pub fn SWAttributionView::init(Self) -> Self
+pub fn SWAttributionView::init_with_coder(Self, @Foundation.NSCoder) -> Self?
+pub fn SWAttributionView::init_with_frame(Self, @CoreFoundation.CGRect) -> Self
+pub fn SWAttributionView::initialize() -> Unit
+pub fn SWAttributionView::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SWAttributionView::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SWAttributionView::is_compatible_with_responsive_scrolling() -> Bool
+pub fn SWAttributionView::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SWAttributionView::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SWAttributionView::load() -> Unit
+pub fn SWAttributionView::menu_title_for_hide_action(Self) -> String?
+pub fn SWAttributionView::mtm(Self) -> @Objc2Runtime.MainThreadMarker
+pub fn SWAttributionView::new() -> Self
+pub fn SWAttributionView::new_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn SWAttributionView::new_with_coder(@Foundation.NSCoder) -> Self?
+pub fn SWAttributionView::new_with_frame(@CoreFoundation.CGRect) -> Self
+pub fn SWAttributionView::not_equal(Self, Self) -> Bool
+pub fn SWAttributionView::output(Self, &Logger) -> Unit
+pub fn SWAttributionView::preferred_max_layout_width(Self) -> Double
+pub fn SWAttributionView::requires_constraint_based_layout() -> Bool
+pub fn SWAttributionView::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SWAttributionView::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn SWAttributionView::restorable_state_key_paths() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SWAttributionView::set_background_style(Self, SWAttributionViewBackgroundStyle) -> Unit
+pub fn SWAttributionView::set_display_context(Self, SWAttributionViewDisplayContext) -> Unit
+pub fn SWAttributionView::set_enables_marquee(Self, Bool) -> Unit
+pub fn SWAttributionView::set_highlight(Self, SWHighlight?) -> Unit
+pub fn SWAttributionView::set_horizontal_alignment(Self, SWAttributionViewHorizontalAlignment) -> Unit
+pub fn[S : @Foundation.ToNSString] SWAttributionView::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SWAttributionView::set_menu_title_for_hide_action(Self, @Foundation.NSString?) -> Unit
+pub fn SWAttributionView::set_preferred_max_layout_width(Self, Double) -> Unit
+pub fn SWAttributionView::set_supplemental_menu(Self, @Foundation.NSObject?) -> Unit
+pub fn SWAttributionView::set_version(Int64) -> Unit
+pub fn SWAttributionView::static_class() -> @Objc2Runtime.Class?
+pub fn SWAttributionView::superclass() -> @Objc2Runtime.Class
+pub fn SWAttributionView::supplemental_menu(Self) -> @Foundation.NSObject?
+pub fn SWAttributionView::tap(Self, (Self) -> Unit) -> Self
+pub fn SWAttributionView::to_string(Self) -> String
+pub fn SWAttributionView::use_stored_accessor() -> Bool
+pub fn SWAttributionView::version() -> Int64
+pub impl Eq for SWAttributionView
+pub impl Hash for SWAttributionView
+pub impl Show for SWAttributionView
+pub impl @AppKit.IsNSResponder for SWAttributionView
+pub impl @AppKit.IsNSView for SWAttributionView
+pub impl @Foundation.IsNSObject for SWAttributionView
+pub impl @Objc2Runtime.MainThreadOnly for SWAttributionView
+pub impl @Objc2Runtime.ObjCObject for SWAttributionView
+pub impl IsSWAttributionView for SWAttributionView
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct SWAttributionViewBackgroundStyle(Int64)
+pub fn SWAttributionViewBackgroundStyle::color() -> Self
+pub fn SWAttributionViewBackgroundStyle::compare(Self, Self) -> Int32
+pub fn SWAttributionViewBackgroundStyle::default() -> Self
+pub fn SWAttributionViewBackgroundStyle::equal(Self, Self) -> Bool
+pub fn SWAttributionViewBackgroundStyle::from_raw(Int64) -> Self
+pub fn SWAttributionViewBackgroundStyle::hash(Self) -> Int32
+pub fn SWAttributionViewBackgroundStyle::hash_combine(Self, Hasher) -> Unit
+pub fn SWAttributionViewBackgroundStyle::material() -> Self
+pub fn SWAttributionViewBackgroundStyle::not_equal(Self, Self) -> Bool
+pub fn SWAttributionViewBackgroundStyle::op_ge(Self, Self) -> Bool
+pub fn SWAttributionViewBackgroundStyle::op_gt(Self, Self) -> Bool
+pub fn SWAttributionViewBackgroundStyle::op_le(Self, Self) -> Bool
+pub fn SWAttributionViewBackgroundStyle::op_lt(Self, Self) -> Bool
+pub fn SWAttributionViewBackgroundStyle::output(Self, &Logger) -> Unit
+pub fn SWAttributionViewBackgroundStyle::to_raw(Self) -> Int64
+pub fn SWAttributionViewBackgroundStyle::to_repr(Self) -> @debug.Repr
+pub fn SWAttributionViewBackgroundStyle::to_string(Self) -> String
+pub impl Show for SWAttributionViewBackgroundStyle
+pub impl @Objc2Runtime.CEnum for SWAttributionViewBackgroundStyle
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct SWAttributionViewDisplayContext(Int64)
+pub fn SWAttributionViewDisplayContext::compare(Self, Self) -> Int32
+pub fn SWAttributionViewDisplayContext::detail() -> Self
+pub fn SWAttributionViewDisplayContext::equal(Self, Self) -> Bool
+pub fn SWAttributionViewDisplayContext::from_raw(Int64) -> Self
+pub fn SWAttributionViewDisplayContext::hash(Self) -> Int32
+pub fn SWAttributionViewDisplayContext::hash_combine(Self, Hasher) -> Unit
+pub fn SWAttributionViewDisplayContext::not_equal(Self, Self) -> Bool
+pub fn SWAttributionViewDisplayContext::op_ge(Self, Self) -> Bool
+pub fn SWAttributionViewDisplayContext::op_gt(Self, Self) -> Bool
+pub fn SWAttributionViewDisplayContext::op_le(Self, Self) -> Bool
+pub fn SWAttributionViewDisplayContext::op_lt(Self, Self) -> Bool
+pub fn SWAttributionViewDisplayContext::output(Self, &Logger) -> Unit
+pub fn SWAttributionViewDisplayContext::summary() -> Self
+pub fn SWAttributionViewDisplayContext::to_raw(Self) -> Int64
+pub fn SWAttributionViewDisplayContext::to_repr(Self) -> @debug.Repr
+pub fn SWAttributionViewDisplayContext::to_string(Self) -> String
+pub impl Show for SWAttributionViewDisplayContext
+pub impl @Objc2Runtime.CEnum for SWAttributionViewDisplayContext
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct SWAttributionViewHorizontalAlignment(Int64)
+pub fn SWAttributionViewHorizontalAlignment::center() -> Self
+pub fn SWAttributionViewHorizontalAlignment::compare(Self, Self) -> Int32
+pub fn SWAttributionViewHorizontalAlignment::default() -> Self
+pub fn SWAttributionViewHorizontalAlignment::equal(Self, Self) -> Bool
+pub fn SWAttributionViewHorizontalAlignment::from_raw(Int64) -> Self
+pub fn SWAttributionViewHorizontalAlignment::hash(Self) -> Int32
+pub fn SWAttributionViewHorizontalAlignment::hash_combine(Self, Hasher) -> Unit
+pub fn SWAttributionViewHorizontalAlignment::leading() -> Self
+pub fn SWAttributionViewHorizontalAlignment::not_equal(Self, Self) -> Bool
+pub fn SWAttributionViewHorizontalAlignment::op_ge(Self, Self) -> Bool
+pub fn SWAttributionViewHorizontalAlignment::op_gt(Self, Self) -> Bool
+pub fn SWAttributionViewHorizontalAlignment::op_le(Self, Self) -> Bool
+pub fn SWAttributionViewHorizontalAlignment::op_lt(Self, Self) -> Bool
+pub fn SWAttributionViewHorizontalAlignment::output(Self, &Logger) -> Unit
+pub fn SWAttributionViewHorizontalAlignment::to_raw(Self) -> Int64
+pub fn SWAttributionViewHorizontalAlignment::to_repr(Self) -> @debug.Repr
+pub fn SWAttributionViewHorizontalAlignment::to_string(Self) -> String
+pub fn SWAttributionViewHorizontalAlignment::trailing() -> Self
+pub impl Show for SWAttributionViewHorizontalAlignment
+pub impl @Objc2Runtime.CEnum for SWAttributionViewHorizontalAlignment
+
+pub struct SWCollaborationHighlight(@Objc2Runtime.Object)
+pub fn SWCollaborationHighlight::access_instance_variables_directly() -> Bool
+pub fn SWCollaborationHighlight::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SWCollaborationHighlight::alloc() -> Self
+pub fn SWCollaborationHighlight::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SWCollaborationHighlight::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn SWCollaborationHighlight::as_object(Self) -> @Objc2Runtime.Object
+pub fn SWCollaborationHighlight::as_swcollaborationhighlight(Self) -> Self
+pub fn SWCollaborationHighlight::as_swhighlight(Self) -> SWHighlight
+pub fn[S : @Foundation.ToNSString] SWCollaborationHighlight::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SWCollaborationHighlight::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SWCollaborationHighlight::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SWCollaborationHighlight::cast(S) -> Self?
+pub fn SWCollaborationHighlight::class() -> @Objc2Runtime.Class
+pub fn SWCollaborationHighlight::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SWCollaborationHighlight::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SWCollaborationHighlight::collaboration_identifier(Self) -> String
+pub fn SWCollaborationHighlight::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SWCollaborationHighlight::content_type(Self) -> @UniformTypeIdentifiers.UTType
+pub fn SWCollaborationHighlight::creation_date(Self) -> @Foundation.NSDate
+pub fn SWCollaborationHighlight::debug_description() -> String?
+pub fn SWCollaborationHighlight::description() -> String?
+pub fn SWCollaborationHighlight::equal(Self, Self) -> Bool
+pub fn SWCollaborationHighlight::from_object(@Objc2Runtime.Object) -> Self
+pub fn SWCollaborationHighlight::hash() -> UInt64
+pub fn SWCollaborationHighlight::hash_combine(Self, Hasher) -> Unit
+pub fn SWCollaborationHighlight::init(Self) -> Self
+pub fn SWCollaborationHighlight::initialize() -> Unit
+pub fn SWCollaborationHighlight::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SWCollaborationHighlight::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SWCollaborationHighlight::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SWCollaborationHighlight::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SWCollaborationHighlight::load() -> Unit
+pub fn SWCollaborationHighlight::new() -> Self
+pub fn SWCollaborationHighlight::not_equal(Self, Self) -> Bool
+pub fn SWCollaborationHighlight::output(Self, &Logger) -> Unit
+pub fn SWCollaborationHighlight::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SWCollaborationHighlight::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] SWCollaborationHighlight::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SWCollaborationHighlight::set_version(Int64) -> Unit
+pub fn SWCollaborationHighlight::static_class() -> @Objc2Runtime.Class?
+pub fn SWCollaborationHighlight::superclass() -> @Objc2Runtime.Class
+pub fn SWCollaborationHighlight::supports_secure_coding() -> Bool
+pub fn SWCollaborationHighlight::tap(Self, (Self) -> Unit) -> Self
+pub fn SWCollaborationHighlight::title(Self) -> String?
+pub fn SWCollaborationHighlight::to_string(Self) -> String
+pub fn SWCollaborationHighlight::use_stored_accessor() -> Bool
+pub fn SWCollaborationHighlight::version() -> Int64
+pub impl Eq for SWCollaborationHighlight
+pub impl Hash for SWCollaborationHighlight
+pub impl Show for SWCollaborationHighlight
+pub impl @Foundation.IsNSObject for SWCollaborationHighlight
+pub impl @Objc2Runtime.ObjCObject for SWCollaborationHighlight
+pub impl IsSWCollaborationHighlight for SWCollaborationHighlight
+pub impl IsSWHighlight for SWCollaborationHighlight
+
+pub struct SWCollaborationView(@Objc2Runtime.Object)
+pub fn SWCollaborationView::access_instance_variables_directly() -> Bool
+pub fn SWCollaborationView::active_participant_count(Self) -> UInt64
+pub fn SWCollaborationView::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SWCollaborationView::alloc() -> Self
+pub fn SWCollaborationView::alloc_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn[S : @Foundation.ToNSString] SWCollaborationView::allowed_classes_for_restorable_state_key_path(S) -> @Foundation.NSArray
+pub fn SWCollaborationView::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SWCollaborationView::as_nsresponder(Self) -> @AppKit.NSResponder
+pub fn SWCollaborationView::as_nsview(Self) -> @AppKit.NSView
+pub fn SWCollaborationView::as_object(Self) -> @Objc2Runtime.Object
+pub fn SWCollaborationView::as_swcollaborationview(Self) -> Self
+pub fn SWCollaborationView::as_uiresponder(Self) -> @UIKit.UIResponder
+pub fn SWCollaborationView::as_uiview(Self) -> @UIKit.UIView
+pub fn[S : @Foundation.ToNSString] SWCollaborationView::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SWCollaborationView::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SWCollaborationView::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SWCollaborationView::cast(S) -> Self?
+pub fn SWCollaborationView::class() -> @Objc2Runtime.Class
+pub fn SWCollaborationView::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SWCollaborationView::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SWCollaborationView::cloud_sharing_controller_delegate(Self) -> @UIKit.UICloudSharingControllerDelegate?
+pub fn SWCollaborationView::cloud_sharing_delegate(Self) -> @AppKit.NSCloudSharingServiceDelegate?
+pub fn SWCollaborationView::cloud_sharing_service_delegate(Self) -> @AppKit.NSCloudSharingServiceDelegate?
+pub fn SWCollaborationView::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SWCollaborationView::debug_description() -> String?
+pub fn[S : @Foundation.ToNSString] SWCollaborationView::default_animation_for_key(S) -> @Foundation.NSObject?
+pub fn SWCollaborationView::default_focus_ring_type() -> @AppKit.NSFocusRingType
+pub fn SWCollaborationView::default_menu() -> @AppKit.NSMenu?
+pub fn SWCollaborationView::delegate(Self) -> SWCollaborationViewDelegate?
+pub fn SWCollaborationView::description() -> String?
+pub fn SWCollaborationView::dismiss_popover(Self, () -> Unit) -> Unit
+pub async fn SWCollaborationView::dismiss_popover_async(Self) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SWCollaborationView::dismiss_popover_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn SWCollaborationView::equal(Self, Self) -> Bool
+pub fn SWCollaborationView::focus_view() -> @AppKit.NSView?
+pub fn SWCollaborationView::from_object(@Objc2Runtime.Object) -> Self
+pub fn SWCollaborationView::hash() -> UInt64
+pub fn SWCollaborationView::hash_combine(Self, Hasher) -> Unit
+pub fn SWCollaborationView::header_image(Self) -> @Foundation.NSObject
+pub fn SWCollaborationView::header_subtitle(Self) -> String
+pub fn SWCollaborationView::header_title(Self) -> String
+pub fn SWCollaborationView::init(Self) -> Self
+pub fn SWCollaborationView::init_with_coder(Self, @Foundation.NSCoder) -> Self?
+pub fn SWCollaborationView::init_with_frame(Self, @CoreFoundation.CGRect) -> Self
+pub fn SWCollaborationView::init_with_item_provider(Self, @Foundation.NSItemProvider) -> Self
+pub fn SWCollaborationView::initialize() -> Unit
+pub fn SWCollaborationView::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SWCollaborationView::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SWCollaborationView::is_compatible_with_responsive_scrolling() -> Bool
+pub fn SWCollaborationView::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SWCollaborationView::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SWCollaborationView::load() -> Unit
+pub fn SWCollaborationView::manage_button_title(Self) -> String
+pub fn SWCollaborationView::menu_form_representation(Self) -> @AppKit.NSMenuItem
+pub fn SWCollaborationView::mtm(Self) -> @Objc2Runtime.MainThreadMarker
+pub fn SWCollaborationView::new() -> Self
+pub fn SWCollaborationView::new_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn SWCollaborationView::new_with_coder(@Foundation.NSCoder) -> Self?
+pub fn SWCollaborationView::new_with_frame(@CoreFoundation.CGRect) -> Self
+pub fn SWCollaborationView::new_with_item_provider(@Foundation.NSItemProvider) -> Self
+pub fn SWCollaborationView::not_equal(Self, Self) -> Bool
+pub fn SWCollaborationView::output(Self, &Logger) -> Unit
+pub fn SWCollaborationView::pending_access_requests_count(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn SWCollaborationView::pending_access_requests_count_available() -> Bool
+pub fn SWCollaborationView::requires_constraint_based_layout() -> Bool
+pub fn SWCollaborationView::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SWCollaborationView::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn SWCollaborationView::restorable_state_key_paths() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SWCollaborationView::set_active_participant_count(Self, UInt64) -> Unit
+pub fn SWCollaborationView::set_cloud_sharing_controller_delegate(Self, @UIKit.UICloudSharingControllerDelegate?) -> Unit
+pub fn SWCollaborationView::set_cloud_sharing_delegate(Self, @AppKit.NSCloudSharingServiceDelegate?) -> Unit
+pub fn SWCollaborationView::set_cloud_sharing_service_delegate(Self, @AppKit.NSCloudSharingServiceDelegate?) -> Unit
+pub fn SWCollaborationView::set_content_view(Self, @Foundation.NSObject) -> Unit
+pub fn SWCollaborationView::set_delegate(Self, SWCollaborationViewDelegate?) -> Unit
+pub fn SWCollaborationView::set_header_image(Self, @Foundation.NSObject) -> Unit
+pub fn[S : @Foundation.ToNSString] SWCollaborationView::set_header_subtitle(Self, S) -> Unit
+pub fn[S : @Foundation.ToNSString] SWCollaborationView::set_header_title(Self, S) -> Unit
+pub fn[S : @Foundation.ToNSString] SWCollaborationView::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn[S : @Foundation.ToNSString] SWCollaborationView::set_manage_button_title(Self, S) -> Unit
+pub fn SWCollaborationView::set_pending_access_requests_count(Self, UInt64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SWCollaborationView::set_pending_access_requests_count_available() -> Bool
+pub fn SWCollaborationView::set_show_manage_button(Self, Bool) -> Unit
+pub fn SWCollaborationView::set_shows_participant_count(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SWCollaborationView::set_shows_participant_count_available() -> Bool
+pub fn SWCollaborationView::set_version(Int64) -> Unit
+pub fn SWCollaborationView::shows_participant_count(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SWCollaborationView::shows_participant_count_available() -> Bool
+pub fn SWCollaborationView::static_class() -> @Objc2Runtime.Class?
+pub fn SWCollaborationView::superclass() -> @Objc2Runtime.Class
+pub fn SWCollaborationView::tap(Self, (Self) -> Unit) -> Self
+pub fn SWCollaborationView::to_string(Self) -> String
+pub fn SWCollaborationView::use_stored_accessor() -> Bool
+pub fn SWCollaborationView::version() -> Int64
+pub impl Eq for SWCollaborationView
+pub impl Hash for SWCollaborationView
+pub impl Show for SWCollaborationView
+pub impl @AppKit.IsNSResponder for SWCollaborationView
+pub impl @AppKit.IsNSView for SWCollaborationView
+pub impl @Foundation.IsNSObject for SWCollaborationView
+pub impl @Objc2Runtime.MainThreadOnly for SWCollaborationView
+pub impl @Objc2Runtime.ObjCObject for SWCollaborationView
+pub impl IsSWCollaborationView for SWCollaborationView
+
+pub struct SWCollaborationViewDelegate(@Objc2Runtime.Object)
+pub fn SWCollaborationViewDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SWCollaborationViewDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn SWCollaborationViewDelegate::as_swcollaborationviewdelegate(Self) -> Self
+pub fn[S : @Objc2Runtime.ObjCObject] SWCollaborationViewDelegate::cast(S) -> Self?
+pub fn SWCollaborationViewDelegate::collaboration_view_did_dismiss_popover(Self, SWCollaborationView) -> Unit
+pub fn SWCollaborationViewDelegate::collaboration_view_should_present_popover(Self, SWCollaborationView) -> Bool
+pub fn SWCollaborationViewDelegate::collaboration_view_will_present_popover(Self, SWCollaborationView) -> Unit
+pub fn SWCollaborationViewDelegate::equal(Self, Self) -> Bool
+pub fn SWCollaborationViewDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn SWCollaborationViewDelegate::hash(Self) -> Int32
+pub fn SWCollaborationViewDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn SWCollaborationViewDelegate::not_equal(Self, Self) -> Bool
+pub fn SWCollaborationViewDelegate::on_collaboration_view_did_dismiss_popover(@Objc2Runtime.ClassDecl, (Self, SWCollaborationView) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn SWCollaborationViewDelegate::on_collaboration_view_should_present_popover(@Objc2Runtime.ClassDecl, (Self, SWCollaborationView) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn SWCollaborationViewDelegate::on_collaboration_view_will_present_popover(@Objc2Runtime.ClassDecl, (Self, SWCollaborationView) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn SWCollaborationViewDelegate::output(Self, &Logger) -> Unit
+pub fn SWCollaborationViewDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn SWCollaborationViewDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn SWCollaborationViewDelegate::to_string(Self) -> String
+pub impl Eq for SWCollaborationViewDelegate
+pub impl Hash for SWCollaborationViewDelegate
+pub impl Show for SWCollaborationViewDelegate
+pub impl @Objc2Runtime.ObjCObject for SWCollaborationViewDelegate
+pub impl IsSWCollaborationViewDelegate for SWCollaborationViewDelegate
+
+pub struct SWHighlight(@Objc2Runtime.Object)
+pub fn SWHighlight::access_instance_variables_directly() -> Bool
+pub fn SWHighlight::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SWHighlight::alloc() -> Self
+pub fn SWHighlight::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SWHighlight::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn SWHighlight::as_object(Self) -> @Objc2Runtime.Object
+pub fn SWHighlight::as_swhighlight(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SWHighlight::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SWHighlight::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SWHighlight::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SWHighlight::cast(S) -> Self?
+pub fn SWHighlight::class() -> @Objc2Runtime.Class
+pub fn SWHighlight::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SWHighlight::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SWHighlight::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SWHighlight::debug_description() -> String?
+pub fn SWHighlight::description() -> String?
+pub fn SWHighlight::equal(Self, Self) -> Bool
+pub fn SWHighlight::from_object(@Objc2Runtime.Object) -> Self
+pub fn SWHighlight::hash() -> UInt64
+pub fn SWHighlight::hash_combine(Self, Hasher) -> Unit
+pub fn SWHighlight::identifier(Self) -> @Foundation.NSObject
+pub fn SWHighlight::initialize() -> Unit
+pub fn SWHighlight::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SWHighlight::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SWHighlight::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SWHighlight::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SWHighlight::load() -> Unit
+pub fn SWHighlight::not_equal(Self, Self) -> Bool
+pub fn SWHighlight::output(Self, &Logger) -> Unit
+pub fn SWHighlight::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SWHighlight::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] SWHighlight::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SWHighlight::set_version(Int64) -> Unit
+pub fn SWHighlight::static_class() -> @Objc2Runtime.Class?
+pub fn SWHighlight::superclass() -> @Objc2Runtime.Class
+pub fn SWHighlight::supports_secure_coding() -> Bool
+pub fn SWHighlight::tap(Self, (Self) -> Unit) -> Self
+pub fn SWHighlight::to_string(Self) -> String
+pub fn SWHighlight::url(Self) -> @Foundation.NSURL
+pub fn SWHighlight::use_stored_accessor() -> Bool
+pub fn SWHighlight::version() -> Int64
+pub impl Eq for SWHighlight
+pub impl Hash for SWHighlight
+pub impl Show for SWHighlight
+pub impl @Foundation.IsNSObject for SWHighlight
+pub impl @Objc2Runtime.ObjCObject for SWHighlight
+pub impl IsSWHighlight for SWHighlight
+
+pub struct SWHighlightCenter(@Objc2Runtime.Object)
+pub fn SWHighlightCenter::access_instance_variables_directly() -> Bool
+pub fn SWHighlightCenter::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SWHighlightCenter::alloc() -> Self
+pub fn SWHighlightCenter::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SWHighlightCenter::as_object(Self) -> @Objc2Runtime.Object
+pub fn SWHighlightCenter::as_swhighlightcenter(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SWHighlightCenter::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SWHighlightCenter::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SWHighlightCenter::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SWHighlightCenter::cast(S) -> Self?
+pub fn SWHighlightCenter::class() -> @Objc2Runtime.Class
+pub fn SWHighlightCenter::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SWHighlightCenter::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SWHighlightCenter::clear_notices_for_highlight(Self, SWCollaborationHighlight) -> Unit
+pub fn[S : @Foundation.ToNSString] SWHighlightCenter::collaboration_highlight_for_identifier(Self, S) -> SWCollaborationHighlight raise @Objc2Runtime.CocoaError
+pub fn SWHighlightCenter::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SWHighlightCenter::debug_description() -> String?
+pub fn SWHighlightCenter::delegate(Self) -> SWHighlightCenterDelegate?
+pub fn SWHighlightCenter::description() -> String?
+pub fn SWHighlightCenter::equal(Self, Self) -> Bool
+pub fn SWHighlightCenter::from_object(@Objc2Runtime.Object) -> Self
+pub fn SWHighlightCenter::get_collaboration_highlight_for_url(Self, @Foundation.NSURL, (SWCollaborationHighlight?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn SWHighlightCenter::get_collaboration_highlight_for_url_async(Self, @Foundation.NSURL) -> SWCollaborationHighlight? raise @Objc2Runtime.CocoaError
+pub fn SWHighlightCenter::get_collaboration_highlight_for_url_raw(Self, @Foundation.NSURL, @Objc2Runtime.Block) -> Unit
+pub fn SWHighlightCenter::get_highlight_for_url(Self, @Foundation.NSURL, (SWHighlight?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn SWHighlightCenter::get_highlight_for_url_async(Self, @Foundation.NSURL) -> SWHighlight? raise @Objc2Runtime.CocoaError
+pub fn SWHighlightCenter::get_highlight_for_url_raw(Self, @Foundation.NSURL, @Objc2Runtime.Block) -> Unit
+pub fn SWHighlightCenter::get_signed_identity_proof_for_collaboration_highlight(Self, SWCollaborationHighlight, using_data~ : @Foundation.NSData, completion_handler~ : (@SharedWithYouCore.SWSignedPersonIdentityProof?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn SWHighlightCenter::get_signed_identity_proof_for_collaboration_highlight_async(Self, SWCollaborationHighlight, using_data~ : @Foundation.NSData) -> @SharedWithYouCore.SWSignedPersonIdentityProof? raise @Objc2Runtime.CocoaError
+pub fn SWHighlightCenter::get_signed_identity_proof_for_collaboration_highlight_raw(Self, SWCollaborationHighlight, using_data~ : @Foundation.NSData, completion_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn SWHighlightCenter::hash() -> UInt64
+pub fn SWHighlightCenter::hash_combine(Self, Hasher) -> Unit
+pub fn SWHighlightCenter::highlight_collection_title() -> String
+pub fn SWHighlightCenter::highlights(Self) -> @Foundation.NSArrayOf[SWHighlight]
+pub fn SWHighlightCenter::init(Self) -> Self
+pub fn SWHighlightCenter::initialize() -> Unit
+pub fn SWHighlightCenter::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SWHighlightCenter::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SWHighlightCenter::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn SWHighlightCenter::is_system_collaboration_support_available() -> Bool
+pub fn[S : @Foundation.ToNSString] SWHighlightCenter::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SWHighlightCenter::load() -> Unit
+pub fn SWHighlightCenter::new() -> Self
+pub fn SWHighlightCenter::not_equal(Self, Self) -> Bool
+pub fn SWHighlightCenter::output(Self, &Logger) -> Unit
+pub fn SWHighlightCenter::post_notice_for_highlight_event(Self, SWHighlightEvent) -> Unit
+pub fn SWHighlightCenter::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SWHighlightCenter::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn SWHighlightCenter::set_delegate(Self, SWHighlightCenterDelegate?) -> Unit
+pub fn[S : @Foundation.ToNSString] SWHighlightCenter::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SWHighlightCenter::set_version(Int64) -> Unit
+pub fn SWHighlightCenter::static_class() -> @Objc2Runtime.Class?
+pub fn SWHighlightCenter::superclass() -> @Objc2Runtime.Class
+pub fn SWHighlightCenter::tap(Self, (Self) -> Unit) -> Self
+pub fn SWHighlightCenter::to_string(Self) -> String
+pub fn SWHighlightCenter::use_stored_accessor() -> Bool
+pub fn SWHighlightCenter::version() -> Int64
+pub impl Eq for SWHighlightCenter
+pub impl Hash for SWHighlightCenter
+pub impl Show for SWHighlightCenter
+pub impl @Foundation.IsNSObject for SWHighlightCenter
+pub impl @Objc2Runtime.ObjCObject for SWHighlightCenter
+pub impl IsSWHighlightCenter for SWHighlightCenter
+
+pub struct SWHighlightCenterDelegate(@Objc2Runtime.Object)
+pub fn SWHighlightCenterDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SWHighlightCenterDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn SWHighlightCenterDelegate::as_swhighlightcenterdelegate(Self) -> Self
+pub fn[S : @Objc2Runtime.ObjCObject] SWHighlightCenterDelegate::cast(S) -> Self?
+pub fn SWHighlightCenterDelegate::equal(Self, Self) -> Bool
+pub fn SWHighlightCenterDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn SWHighlightCenterDelegate::hash(Self) -> Int32
+pub fn SWHighlightCenterDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn SWHighlightCenterDelegate::highlight_center_highlights_did_change(Self, SWHighlightCenter) -> Unit
+pub fn SWHighlightCenterDelegate::not_equal(Self, Self) -> Bool
+pub fn SWHighlightCenterDelegate::on_highlight_center_highlights_did_change(@Objc2Runtime.ClassDecl, (Self, SWHighlightCenter) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn SWHighlightCenterDelegate::output(Self, &Logger) -> Unit
+pub fn SWHighlightCenterDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn SWHighlightCenterDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn SWHighlightCenterDelegate::to_string(Self) -> String
+pub impl Eq for SWHighlightCenterDelegate
+pub impl Hash for SWHighlightCenterDelegate
+pub impl Show for SWHighlightCenterDelegate
+pub impl @Objc2Runtime.ObjCObject for SWHighlightCenterDelegate
+pub impl IsSWHighlightCenterDelegate for SWHighlightCenterDelegate
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct SWHighlightCenterErrorCode(Int64)
+pub fn SWHighlightCenterErrorCode::access_denied() -> Self
+pub fn SWHighlightCenterErrorCode::compare(Self, Self) -> Int32
+pub fn SWHighlightCenterErrorCode::equal(Self, Self) -> Bool
+pub fn SWHighlightCenterErrorCode::from_raw(Int64) -> Self
+pub fn SWHighlightCenterErrorCode::hash(Self) -> Int32
+pub fn SWHighlightCenterErrorCode::hash_combine(Self, Hasher) -> Unit
+pub fn SWHighlightCenterErrorCode::internal_error() -> Self
+pub fn SWHighlightCenterErrorCode::invalid_url() -> Self
+pub fn SWHighlightCenterErrorCode::no_error() -> Self
+pub fn SWHighlightCenterErrorCode::not_equal(Self, Self) -> Bool
+pub fn SWHighlightCenterErrorCode::op_ge(Self, Self) -> Bool
+pub fn SWHighlightCenterErrorCode::op_gt(Self, Self) -> Bool
+pub fn SWHighlightCenterErrorCode::op_le(Self, Self) -> Bool
+pub fn SWHighlightCenterErrorCode::op_lt(Self, Self) -> Bool
+pub fn SWHighlightCenterErrorCode::output(Self, &Logger) -> Unit
+pub fn SWHighlightCenterErrorCode::to_raw(Self) -> Int64
+pub fn SWHighlightCenterErrorCode::to_repr(Self) -> @debug.Repr
+pub fn SWHighlightCenterErrorCode::to_string(Self) -> String
+pub impl Show for SWHighlightCenterErrorCode
+pub impl @Objc2Runtime.CEnum for SWHighlightCenterErrorCode
+
+pub struct SWHighlightChangeEvent(@Objc2Runtime.Object)
+pub fn SWHighlightChangeEvent::access_instance_variables_directly() -> Bool
+pub fn SWHighlightChangeEvent::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SWHighlightChangeEvent::alloc() -> Self
+pub fn SWHighlightChangeEvent::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SWHighlightChangeEvent::as_object(Self) -> @Objc2Runtime.Object
+pub fn SWHighlightChangeEvent::as_swhighlightchangeevent(Self) -> Self
+pub fn SWHighlightChangeEvent::as_swhighlightevent(Self) -> SWHighlightEvent
+pub fn[S : @Foundation.ToNSString] SWHighlightChangeEvent::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SWHighlightChangeEvent::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SWHighlightChangeEvent::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SWHighlightChangeEvent::cast(S) -> Self?
+pub fn SWHighlightChangeEvent::change_event_trigger(Self) -> SWHighlightChangeEventTrigger
+pub fn SWHighlightChangeEvent::class() -> @Objc2Runtime.Class
+pub fn SWHighlightChangeEvent::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SWHighlightChangeEvent::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SWHighlightChangeEvent::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SWHighlightChangeEvent::debug_description() -> String?
+pub fn SWHighlightChangeEvent::description() -> String?
+pub fn SWHighlightChangeEvent::equal(Self, Self) -> Bool
+pub fn SWHighlightChangeEvent::from_object(@Objc2Runtime.Object) -> Self
+pub fn SWHighlightChangeEvent::hash() -> UInt64
+pub fn SWHighlightChangeEvent::hash_combine(Self, Hasher) -> Unit
+pub fn SWHighlightChangeEvent::highlight_url(Self) -> @Foundation.NSURL
+pub fn SWHighlightChangeEvent::init_with_highlight(Self, SWHighlight, trigger~ : SWHighlightChangeEventTrigger) -> Self
+pub fn SWHighlightChangeEvent::initialize() -> Unit
+pub fn SWHighlightChangeEvent::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SWHighlightChangeEvent::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SWHighlightChangeEvent::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SWHighlightChangeEvent::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SWHighlightChangeEvent::load() -> Unit
+pub fn SWHighlightChangeEvent::new_with_highlight(SWHighlight, trigger~ : SWHighlightChangeEventTrigger) -> Self
+pub fn SWHighlightChangeEvent::not_equal(Self, Self) -> Bool
+pub fn SWHighlightChangeEvent::output(Self, &Logger) -> Unit
+pub fn SWHighlightChangeEvent::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SWHighlightChangeEvent::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] SWHighlightChangeEvent::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SWHighlightChangeEvent::set_version(Int64) -> Unit
+pub fn SWHighlightChangeEvent::static_class() -> @Objc2Runtime.Class?
+pub fn SWHighlightChangeEvent::superclass() -> @Objc2Runtime.Class
+pub fn SWHighlightChangeEvent::supports_secure_coding() -> Bool
+pub fn SWHighlightChangeEvent::tap(Self, (Self) -> Unit) -> Self
+pub fn SWHighlightChangeEvent::to_string(Self) -> String
+pub fn SWHighlightChangeEvent::use_stored_accessor() -> Bool
+pub fn SWHighlightChangeEvent::version() -> Int64
+pub impl Eq for SWHighlightChangeEvent
+pub impl Hash for SWHighlightChangeEvent
+pub impl Show for SWHighlightChangeEvent
+pub impl @Foundation.IsNSObject for SWHighlightChangeEvent
+pub impl @Objc2Runtime.ObjCObject for SWHighlightChangeEvent
+pub impl IsSWHighlightChangeEvent for SWHighlightChangeEvent
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct SWHighlightChangeEventTrigger(Int64)
+pub fn SWHighlightChangeEventTrigger::comment() -> Self
+pub fn SWHighlightChangeEventTrigger::compare(Self, Self) -> Int32
+pub fn SWHighlightChangeEventTrigger::edit() -> Self
+pub fn SWHighlightChangeEventTrigger::equal(Self, Self) -> Bool
+pub fn SWHighlightChangeEventTrigger::from_raw(Int64) -> Self
+pub fn SWHighlightChangeEventTrigger::hash(Self) -> Int32
+pub fn SWHighlightChangeEventTrigger::hash_combine(Self, Hasher) -> Unit
+pub fn SWHighlightChangeEventTrigger::not_equal(Self, Self) -> Bool
+pub fn SWHighlightChangeEventTrigger::op_ge(Self, Self) -> Bool
+pub fn SWHighlightChangeEventTrigger::op_gt(Self, Self) -> Bool
+pub fn SWHighlightChangeEventTrigger::op_le(Self, Self) -> Bool
+pub fn SWHighlightChangeEventTrigger::op_lt(Self, Self) -> Bool
+pub fn SWHighlightChangeEventTrigger::output(Self, &Logger) -> Unit
+pub fn SWHighlightChangeEventTrigger::to_raw(Self) -> Int64
+pub fn SWHighlightChangeEventTrigger::to_repr(Self) -> @debug.Repr
+pub fn SWHighlightChangeEventTrigger::to_string(Self) -> String
+pub impl Show for SWHighlightChangeEventTrigger
+pub impl @Objc2Runtime.CEnum for SWHighlightChangeEventTrigger
+
+pub struct SWHighlightEvent(@Objc2Runtime.Object)
+pub fn SWHighlightEvent::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SWHighlightEvent::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn SWHighlightEvent::as_object(Self) -> @Objc2Runtime.Object
+pub fn SWHighlightEvent::as_swhighlightevent(Self) -> Self
+pub fn[S : @Objc2Runtime.ObjCObject] SWHighlightEvent::cast(S) -> Self?
+pub fn SWHighlightEvent::equal(Self, Self) -> Bool
+pub fn SWHighlightEvent::from_object(@Objc2Runtime.Object) -> Self
+pub fn SWHighlightEvent::hash(Self) -> Int32
+pub fn SWHighlightEvent::hash_combine(Self, Hasher) -> Unit
+pub fn SWHighlightEvent::highlight_url(Self) -> @Foundation.NSURL
+pub fn SWHighlightEvent::not_equal(Self, Self) -> Bool
+pub fn SWHighlightEvent::on_highlight_url(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSURL?) -> @Objc2Runtime.ClassDecl
+pub fn SWHighlightEvent::output(Self, &Logger) -> Unit
+pub fn SWHighlightEvent::static_class() -> @Objc2Runtime.Class?
+pub fn SWHighlightEvent::supports_secure_coding() -> Bool
+pub fn SWHighlightEvent::tap(Self, (Self) -> Unit) -> Self
+pub fn SWHighlightEvent::to_string(Self) -> String
+pub impl Eq for SWHighlightEvent
+pub impl Hash for SWHighlightEvent
+pub impl Show for SWHighlightEvent
+pub impl @Objc2Runtime.ObjCObject for SWHighlightEvent
+pub impl IsSWHighlightEvent for SWHighlightEvent
+
+pub struct SWHighlightMembershipEvent(@Objc2Runtime.Object)
+pub fn SWHighlightMembershipEvent::access_instance_variables_directly() -> Bool
+pub fn SWHighlightMembershipEvent::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SWHighlightMembershipEvent::alloc() -> Self
+pub fn SWHighlightMembershipEvent::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SWHighlightMembershipEvent::as_object(Self) -> @Objc2Runtime.Object
+pub fn SWHighlightMembershipEvent::as_swhighlightevent(Self) -> SWHighlightEvent
+pub fn SWHighlightMembershipEvent::as_swhighlightmembershipevent(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SWHighlightMembershipEvent::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SWHighlightMembershipEvent::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SWHighlightMembershipEvent::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SWHighlightMembershipEvent::cast(S) -> Self?
+pub fn SWHighlightMembershipEvent::class() -> @Objc2Runtime.Class
+pub fn SWHighlightMembershipEvent::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SWHighlightMembershipEvent::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SWHighlightMembershipEvent::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SWHighlightMembershipEvent::debug_description() -> String?
+pub fn SWHighlightMembershipEvent::description() -> String?
+pub fn SWHighlightMembershipEvent::equal(Self, Self) -> Bool
+pub fn SWHighlightMembershipEvent::from_object(@Objc2Runtime.Object) -> Self
+pub fn SWHighlightMembershipEvent::hash() -> UInt64
+pub fn SWHighlightMembershipEvent::hash_combine(Self, Hasher) -> Unit
+pub fn SWHighlightMembershipEvent::init_with_highlight(Self, SWHighlight, trigger~ : SWHighlightMembershipEventTrigger) -> Self
+pub fn SWHighlightMembershipEvent::initialize() -> Unit
+pub fn SWHighlightMembershipEvent::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SWHighlightMembershipEvent::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SWHighlightMembershipEvent::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SWHighlightMembershipEvent::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SWHighlightMembershipEvent::load() -> Unit
+pub fn SWHighlightMembershipEvent::membership_event_trigger(Self) -> SWHighlightMembershipEventTrigger
+pub fn SWHighlightMembershipEvent::new_with_highlight(SWHighlight, trigger~ : SWHighlightMembershipEventTrigger) -> Self
+pub fn SWHighlightMembershipEvent::not_equal(Self, Self) -> Bool
+pub fn SWHighlightMembershipEvent::output(Self, &Logger) -> Unit
+pub fn SWHighlightMembershipEvent::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SWHighlightMembershipEvent::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] SWHighlightMembershipEvent::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SWHighlightMembershipEvent::set_version(Int64) -> Unit
+pub fn SWHighlightMembershipEvent::static_class() -> @Objc2Runtime.Class?
+pub fn SWHighlightMembershipEvent::superclass() -> @Objc2Runtime.Class
+pub fn SWHighlightMembershipEvent::supports_secure_coding() -> Bool
+pub fn SWHighlightMembershipEvent::tap(Self, (Self) -> Unit) -> Self
+pub fn SWHighlightMembershipEvent::to_string(Self) -> String
+pub fn SWHighlightMembershipEvent::use_stored_accessor() -> Bool
+pub fn SWHighlightMembershipEvent::version() -> Int64
+pub impl Eq for SWHighlightMembershipEvent
+pub impl Hash for SWHighlightMembershipEvent
+pub impl Show for SWHighlightMembershipEvent
+pub impl @Foundation.IsNSObject for SWHighlightMembershipEvent
+pub impl @Objc2Runtime.ObjCObject for SWHighlightMembershipEvent
+pub impl IsSWHighlightMembershipEvent for SWHighlightMembershipEvent
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct SWHighlightMembershipEventTrigger(Int64)
+pub fn SWHighlightMembershipEventTrigger::added_collaborator() -> Self
+pub fn SWHighlightMembershipEventTrigger::compare(Self, Self) -> Int32
+pub fn SWHighlightMembershipEventTrigger::equal(Self, Self) -> Bool
+pub fn SWHighlightMembershipEventTrigger::from_raw(Int64) -> Self
+pub fn SWHighlightMembershipEventTrigger::hash(Self) -> Int32
+pub fn SWHighlightMembershipEventTrigger::hash_combine(Self, Hasher) -> Unit
+pub fn SWHighlightMembershipEventTrigger::not_equal(Self, Self) -> Bool
+pub fn SWHighlightMembershipEventTrigger::op_ge(Self, Self) -> Bool
+pub fn SWHighlightMembershipEventTrigger::op_gt(Self, Self) -> Bool
+pub fn SWHighlightMembershipEventTrigger::op_le(Self, Self) -> Bool
+pub fn SWHighlightMembershipEventTrigger::op_lt(Self, Self) -> Bool
+pub fn SWHighlightMembershipEventTrigger::output(Self, &Logger) -> Unit
+pub fn SWHighlightMembershipEventTrigger::removed_collaborator() -> Self
+pub fn SWHighlightMembershipEventTrigger::to_raw(Self) -> Int64
+pub fn SWHighlightMembershipEventTrigger::to_repr(Self) -> @debug.Repr
+pub fn SWHighlightMembershipEventTrigger::to_string(Self) -> String
+pub impl Show for SWHighlightMembershipEventTrigger
+pub impl @Objc2Runtime.CEnum for SWHighlightMembershipEventTrigger
+
+pub struct SWHighlightMentionEvent(@Objc2Runtime.Object)
+pub fn SWHighlightMentionEvent::access_instance_variables_directly() -> Bool
+pub fn SWHighlightMentionEvent::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SWHighlightMentionEvent::alloc() -> Self
+pub fn SWHighlightMentionEvent::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SWHighlightMentionEvent::as_object(Self) -> @Objc2Runtime.Object
+pub fn SWHighlightMentionEvent::as_swhighlightevent(Self) -> SWHighlightEvent
+pub fn SWHighlightMentionEvent::as_swhighlightmentionevent(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SWHighlightMentionEvent::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SWHighlightMentionEvent::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SWHighlightMentionEvent::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SWHighlightMentionEvent::cast(S) -> Self?
+pub fn SWHighlightMentionEvent::class() -> @Objc2Runtime.Class
+pub fn SWHighlightMentionEvent::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SWHighlightMentionEvent::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SWHighlightMentionEvent::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SWHighlightMentionEvent::debug_description() -> String?
+pub fn SWHighlightMentionEvent::description() -> String?
+pub fn SWHighlightMentionEvent::equal(Self, Self) -> Bool
+pub fn SWHighlightMentionEvent::from_object(@Objc2Runtime.Object) -> Self
+pub fn SWHighlightMentionEvent::hash() -> UInt64
+pub fn SWHighlightMentionEvent::hash_combine(Self, Hasher) -> Unit
+pub fn[S : @Foundation.ToNSString] SWHighlightMentionEvent::init_with_highlight_mentioned_person_cloud_kit_share_handle(Self, SWHighlight, S) -> Self
+pub fn SWHighlightMentionEvent::init_with_highlight_mentioned_person_identity(Self, SWHighlight, @SharedWithYouCore.SWPersonIdentity) -> Self
+pub fn SWHighlightMentionEvent::initialize() -> Unit
+pub fn SWHighlightMentionEvent::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SWHighlightMentionEvent::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SWHighlightMentionEvent::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SWHighlightMentionEvent::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SWHighlightMentionEvent::load() -> Unit
+pub fn SWHighlightMentionEvent::mentioned_person_handle(Self) -> String
+pub fn[S : @Foundation.ToNSString] SWHighlightMentionEvent::new_with_highlight_mentioned_person_cloud_kit_share_handle(SWHighlight, S) -> Self
+pub fn SWHighlightMentionEvent::new_with_highlight_mentioned_person_identity(SWHighlight, @SharedWithYouCore.SWPersonIdentity) -> Self
+pub fn SWHighlightMentionEvent::not_equal(Self, Self) -> Bool
+pub fn SWHighlightMentionEvent::output(Self, &Logger) -> Unit
+pub fn SWHighlightMentionEvent::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SWHighlightMentionEvent::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] SWHighlightMentionEvent::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SWHighlightMentionEvent::set_version(Int64) -> Unit
+pub fn SWHighlightMentionEvent::static_class() -> @Objc2Runtime.Class?
+pub fn SWHighlightMentionEvent::superclass() -> @Objc2Runtime.Class
+pub fn SWHighlightMentionEvent::supports_secure_coding() -> Bool
+pub fn SWHighlightMentionEvent::tap(Self, (Self) -> Unit) -> Self
+pub fn SWHighlightMentionEvent::to_string(Self) -> String
+pub fn SWHighlightMentionEvent::use_stored_accessor() -> Bool
+pub fn SWHighlightMentionEvent::version() -> Int64
+pub impl Eq for SWHighlightMentionEvent
+pub impl Hash for SWHighlightMentionEvent
+pub impl Show for SWHighlightMentionEvent
+pub impl @Foundation.IsNSObject for SWHighlightMentionEvent
+pub impl @Objc2Runtime.ObjCObject for SWHighlightMentionEvent
+pub impl IsSWHighlightMentionEvent for SWHighlightMentionEvent
+
+pub struct SWHighlightPersistenceEvent(@Objc2Runtime.Object)
+pub fn SWHighlightPersistenceEvent::access_instance_variables_directly() -> Bool
+pub fn SWHighlightPersistenceEvent::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SWHighlightPersistenceEvent::alloc() -> Self
+pub fn SWHighlightPersistenceEvent::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SWHighlightPersistenceEvent::as_object(Self) -> @Objc2Runtime.Object
+pub fn SWHighlightPersistenceEvent::as_swhighlightevent(Self) -> SWHighlightEvent
+pub fn SWHighlightPersistenceEvent::as_swhighlightpersistenceevent(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SWHighlightPersistenceEvent::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SWHighlightPersistenceEvent::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SWHighlightPersistenceEvent::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SWHighlightPersistenceEvent::cast(S) -> Self?
+pub fn SWHighlightPersistenceEvent::class() -> @Objc2Runtime.Class
+pub fn SWHighlightPersistenceEvent::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SWHighlightPersistenceEvent::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SWHighlightPersistenceEvent::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SWHighlightPersistenceEvent::debug_description() -> String?
+pub fn SWHighlightPersistenceEvent::description() -> String?
+pub fn SWHighlightPersistenceEvent::equal(Self, Self) -> Bool
+pub fn SWHighlightPersistenceEvent::from_object(@Objc2Runtime.Object) -> Self
+pub fn SWHighlightPersistenceEvent::hash() -> UInt64
+pub fn SWHighlightPersistenceEvent::hash_combine(Self, Hasher) -> Unit
+pub fn SWHighlightPersistenceEvent::init_with_highlight(Self, SWHighlight, trigger~ : SWHighlightPersistenceEventTrigger) -> Self
+pub fn SWHighlightPersistenceEvent::initialize() -> Unit
+pub fn SWHighlightPersistenceEvent::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SWHighlightPersistenceEvent::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SWHighlightPersistenceEvent::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SWHighlightPersistenceEvent::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SWHighlightPersistenceEvent::load() -> Unit
+pub fn SWHighlightPersistenceEvent::new_with_highlight(SWHighlight, trigger~ : SWHighlightPersistenceEventTrigger) -> Self
+pub fn SWHighlightPersistenceEvent::not_equal(Self, Self) -> Bool
+pub fn SWHighlightPersistenceEvent::output(Self, &Logger) -> Unit
+pub fn SWHighlightPersistenceEvent::persistence_event_trigger(Self) -> SWHighlightPersistenceEventTrigger
+pub fn SWHighlightPersistenceEvent::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SWHighlightPersistenceEvent::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] SWHighlightPersistenceEvent::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SWHighlightPersistenceEvent::set_version(Int64) -> Unit
+pub fn SWHighlightPersistenceEvent::static_class() -> @Objc2Runtime.Class?
+pub fn SWHighlightPersistenceEvent::superclass() -> @Objc2Runtime.Class
+pub fn SWHighlightPersistenceEvent::supports_secure_coding() -> Bool
+pub fn SWHighlightPersistenceEvent::tap(Self, (Self) -> Unit) -> Self
+pub fn SWHighlightPersistenceEvent::to_string(Self) -> String
+pub fn SWHighlightPersistenceEvent::use_stored_accessor() -> Bool
+pub fn SWHighlightPersistenceEvent::version() -> Int64
+pub impl Eq for SWHighlightPersistenceEvent
+pub impl Hash for SWHighlightPersistenceEvent
+pub impl Show for SWHighlightPersistenceEvent
+pub impl @Foundation.IsNSObject for SWHighlightPersistenceEvent
+pub impl @Objc2Runtime.ObjCObject for SWHighlightPersistenceEvent
+pub impl IsSWHighlightPersistenceEvent for SWHighlightPersistenceEvent
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct SWHighlightPersistenceEventTrigger(Int64)
+pub fn SWHighlightPersistenceEventTrigger::compare(Self, Self) -> Int32
+pub fn SWHighlightPersistenceEventTrigger::created() -> Self
+pub fn SWHighlightPersistenceEventTrigger::deleted() -> Self
+pub fn SWHighlightPersistenceEventTrigger::equal(Self, Self) -> Bool
+pub fn SWHighlightPersistenceEventTrigger::from_raw(Int64) -> Self
+pub fn SWHighlightPersistenceEventTrigger::hash(Self) -> Int32
+pub fn SWHighlightPersistenceEventTrigger::hash_combine(Self, Hasher) -> Unit
+pub fn SWHighlightPersistenceEventTrigger::moved() -> Self
+pub fn SWHighlightPersistenceEventTrigger::not_equal(Self, Self) -> Bool
+pub fn SWHighlightPersistenceEventTrigger::op_ge(Self, Self) -> Bool
+pub fn SWHighlightPersistenceEventTrigger::op_gt(Self, Self) -> Bool
+pub fn SWHighlightPersistenceEventTrigger::op_le(Self, Self) -> Bool
+pub fn SWHighlightPersistenceEventTrigger::op_lt(Self, Self) -> Bool
+pub fn SWHighlightPersistenceEventTrigger::output(Self, &Logger) -> Unit
+pub fn SWHighlightPersistenceEventTrigger::renamed() -> Self
+pub fn SWHighlightPersistenceEventTrigger::to_raw(Self) -> Int64
+pub fn SWHighlightPersistenceEventTrigger::to_repr(Self) -> @debug.Repr
+pub fn SWHighlightPersistenceEventTrigger::to_string(Self) -> String
+pub impl Show for SWHighlightPersistenceEventTrigger
+pub impl @Objc2Runtime.CEnum for SWHighlightPersistenceEventTrigger
+
+pub struct SWRemoveParticipantAlert(@Objc2Runtime.Object)
+pub fn SWRemoveParticipantAlert::access_instance_variables_directly() -> Bool
+pub fn SWRemoveParticipantAlert::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SWRemoveParticipantAlert::alloc() -> Self
+pub fn SWRemoveParticipantAlert::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SWRemoveParticipantAlert::as_object(Self) -> @Objc2Runtime.Object
+pub fn SWRemoveParticipantAlert::as_swremoveparticipantalert(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SWRemoveParticipantAlert::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SWRemoveParticipantAlert::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SWRemoveParticipantAlert::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SWRemoveParticipantAlert::cast(S) -> Self?
+pub fn SWRemoveParticipantAlert::class() -> @Objc2Runtime.Class
+pub fn SWRemoveParticipantAlert::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SWRemoveParticipantAlert::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SWRemoveParticipantAlert::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SWRemoveParticipantAlert::debug_description() -> String?
+pub fn SWRemoveParticipantAlert::description() -> String?
+pub fn SWRemoveParticipantAlert::equal(Self, Self) -> Bool
+pub fn SWRemoveParticipantAlert::from_object(@Objc2Runtime.Object) -> Self
+pub fn SWRemoveParticipantAlert::hash() -> UInt64
+pub fn SWRemoveParticipantAlert::hash_combine(Self, Hasher) -> Unit
+pub fn SWRemoveParticipantAlert::initialize() -> Unit
+pub fn SWRemoveParticipantAlert::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SWRemoveParticipantAlert::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SWRemoveParticipantAlert::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SWRemoveParticipantAlert::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SWRemoveParticipantAlert::load() -> Unit
+pub fn SWRemoveParticipantAlert::not_equal(Self, Self) -> Bool
+pub fn SWRemoveParticipantAlert::output(Self, &Logger) -> Unit
+pub fn SWRemoveParticipantAlert::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SWRemoveParticipantAlert::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] SWRemoveParticipantAlert::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SWRemoveParticipantAlert::set_version(Int64) -> Unit
+pub fn SWRemoveParticipantAlert::show_alert_with_participant(@SharedWithYouCore.SWPerson, highlight~ : SWCollaborationHighlight, in_window? : @AppKit.NSWindow) -> Unit
+pub fn SWRemoveParticipantAlert::static_class() -> @Objc2Runtime.Class?
+pub fn SWRemoveParticipantAlert::superclass() -> @Objc2Runtime.Class
+pub fn SWRemoveParticipantAlert::tap(Self, (Self) -> Unit) -> Self
+pub fn SWRemoveParticipantAlert::to_string(Self) -> String
+pub fn SWRemoveParticipantAlert::use_stored_accessor() -> Bool
+pub fn SWRemoveParticipantAlert::version() -> Int64
+pub impl Eq for SWRemoveParticipantAlert
+pub impl Hash for SWRemoveParticipantAlert
+pub impl Show for SWRemoveParticipantAlert
+pub impl @Foundation.IsNSObject for SWRemoveParticipantAlert
+pub impl @Objc2Runtime.ObjCObject for SWRemoveParticipantAlert
+pub impl IsSWRemoveParticipantAlert for SWRemoveParticipantAlert
+
+pub struct SWRemoveParticipantAlertController(@Objc2Runtime.Object)
+pub fn SWRemoveParticipantAlertController::access_instance_variables_directly() -> Bool
+pub fn SWRemoveParticipantAlertController::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SWRemoveParticipantAlertController::alert_controller_with_participant(@SharedWithYouCore.SWPerson, highlight~ : SWCollaborationHighlight) -> Self
+pub fn SWRemoveParticipantAlertController::alloc() -> Self
+pub fn SWRemoveParticipantAlertController::alloc_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn SWRemoveParticipantAlertController::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SWRemoveParticipantAlertController::as_object(Self) -> @Objc2Runtime.Object
+pub fn SWRemoveParticipantAlertController::as_swremoveparticipantalertcontroller(Self) -> Self
+pub fn SWRemoveParticipantAlertController::as_uiresponder(Self) -> @UIKit.UIResponder
+pub fn SWRemoveParticipantAlertController::as_uiviewcontroller(Self) -> @UIKit.UIViewController
+pub fn SWRemoveParticipantAlertController::attempt_rotation_to_device_orientation() -> Unit
+pub fn[S : @Foundation.ToNSString] SWRemoveParticipantAlertController::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SWRemoveParticipantAlertController::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SWRemoveParticipantAlertController::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SWRemoveParticipantAlertController::cast(S) -> Self?
+pub fn SWRemoveParticipantAlertController::class() -> @Objc2Runtime.Class
+pub fn SWRemoveParticipantAlertController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SWRemoveParticipantAlertController::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn[S : @Foundation.ToNSString] SWRemoveParticipantAlertController::clear_text_input_context_identifier(S) -> Unit
+pub fn SWRemoveParticipantAlertController::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SWRemoveParticipantAlertController::debug_description() -> String?
+pub fn SWRemoveParticipantAlertController::description() -> String?
+pub fn SWRemoveParticipantAlertController::equal(Self, Self) -> Bool
+pub fn SWRemoveParticipantAlertController::from_object(@Objc2Runtime.Object) -> Self
+pub fn SWRemoveParticipantAlertController::hash() -> UInt64
+pub fn SWRemoveParticipantAlertController::hash_combine(Self, Hasher) -> Unit
+pub fn SWRemoveParticipantAlertController::init_with_coder(Self, @Foundation.NSCoder) -> Self?
+pub fn SWRemoveParticipantAlertController::init_with_nib_name(Self, nib_name_or_nil? : @Foundation.NSString, bundle? : @Foundation.NSBundle) -> Self
+pub fn SWRemoveParticipantAlertController::initialize() -> Unit
+pub fn SWRemoveParticipantAlertController::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SWRemoveParticipantAlertController::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SWRemoveParticipantAlertController::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SWRemoveParticipantAlertController::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SWRemoveParticipantAlertController::load() -> Unit
+pub fn SWRemoveParticipantAlertController::mtm(Self) -> @Objc2Runtime.MainThreadMarker
+pub fn SWRemoveParticipantAlertController::new_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn SWRemoveParticipantAlertController::new_with_coder(@Foundation.NSCoder) -> Self?
+pub fn SWRemoveParticipantAlertController::new_with_nib_name(nib_name_or_nil? : @Foundation.NSString, bundle? : @Foundation.NSBundle) -> Self
+pub fn SWRemoveParticipantAlertController::not_equal(Self, Self) -> Bool
+pub fn SWRemoveParticipantAlertController::output(Self, &Logger) -> Unit
+pub fn SWRemoveParticipantAlertController::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SWRemoveParticipantAlertController::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] SWRemoveParticipantAlertController::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SWRemoveParticipantAlertController::set_version(Int64) -> Unit
+pub fn SWRemoveParticipantAlertController::static_class() -> @Objc2Runtime.Class?
+pub fn SWRemoveParticipantAlertController::superclass() -> @Objc2Runtime.Class
+pub fn SWRemoveParticipantAlertController::tap(Self, (Self) -> Unit) -> Self
+pub fn SWRemoveParticipantAlertController::to_string(Self) -> String
+pub fn SWRemoveParticipantAlertController::use_stored_accessor() -> Bool
+pub fn SWRemoveParticipantAlertController::version() -> Int64
+pub impl Eq for SWRemoveParticipantAlertController
+pub impl Hash for SWRemoveParticipantAlertController
+pub impl Show for SWRemoveParticipantAlertController
+pub impl @Foundation.IsNSObject for SWRemoveParticipantAlertController
+pub impl @Objc2Runtime.MainThreadOnly for SWRemoveParticipantAlertController
+pub impl @Objc2Runtime.ObjCObject for SWRemoveParticipantAlertController
+pub impl IsSWRemoveParticipantAlertController for SWRemoveParticipantAlertController
+pub impl @UIKit.IsUIResponder for SWRemoveParticipantAlertController
+pub impl @UIKit.IsUIViewController for SWRemoveParticipantAlertController
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsSWAttributionView {
+  fn as_swattributionview(Self) -> SWAttributionView
+}
+
+pub(open) trait IsSWCollaborationHighlight {
+  fn as_swcollaborationhighlight(Self) -> SWCollaborationHighlight
+}
+
+pub(open) trait IsSWCollaborationView {
+  fn as_swcollaborationview(Self) -> SWCollaborationView
+}
+
+pub(open) trait IsSWCollaborationViewDelegate {
+  fn as_swcollaborationviewdelegate(Self) -> SWCollaborationViewDelegate
+}
+
+pub(open) trait IsSWHighlight {
+  fn as_swhighlight(Self) -> SWHighlight
+}
+
+pub(open) trait IsSWHighlightCenter {
+  fn as_swhighlightcenter(Self) -> SWHighlightCenter
+}
+
+pub(open) trait IsSWHighlightCenterDelegate {
+  fn as_swhighlightcenterdelegate(Self) -> SWHighlightCenterDelegate
+}
+
+pub(open) trait IsSWHighlightChangeEvent {
+  fn as_swhighlightchangeevent(Self) -> SWHighlightChangeEvent
+}
+
+pub(open) trait IsSWHighlightEvent {
+  fn as_swhighlightevent(Self) -> SWHighlightEvent
+}
+
+pub(open) trait IsSWHighlightMembershipEvent {
+  fn as_swhighlightmembershipevent(Self) -> SWHighlightMembershipEvent
+}
+
+pub(open) trait IsSWHighlightMentionEvent {
+  fn as_swhighlightmentionevent(Self) -> SWHighlightMentionEvent
+}
+
+pub(open) trait IsSWHighlightPersistenceEvent {
+  fn as_swhighlightpersistenceevent(Self) -> SWHighlightPersistenceEvent
+}
+
+pub(open) trait IsSWRemoveParticipantAlert {
+  fn as_swremoveparticipantalert(Self) -> SWRemoveParticipantAlert
+}
+
+pub(open) trait IsSWRemoveParticipantAlertController {
+  fn as_swremoveparticipantalertcontroller(Self) -> SWRemoveParticipantAlertController
+}

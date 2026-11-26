@@ -1,0 +1,2018 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/XCUIAutomation"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/objc2/CoreFoundation",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Objc2Runtime",
+  "opraying/objc2/UIKit",
+}
+
+// Values
+pub const XCUIApplicationStateNotRunning : UInt64 = 1
+
+pub const XCUIApplicationStateRunningBackground : UInt64 = 3
+
+pub const XCUIApplicationStateRunningBackgroundSuspended : UInt64 = 2
+
+pub const XCUIApplicationStateRunningForeground : UInt64 = 4
+
+pub const XCUIApplicationStateUnknown : UInt64 = 0
+
+pub const XCUIDeviceAppearanceDark : Int64 = 2
+
+pub const XCUIDeviceAppearanceLight : Int64 = 1
+
+pub const XCUIDeviceAppearanceUnspecified : Int64 = 0
+
+pub const XCUIDeviceButtonAction : Int64 = 4
+
+pub const XCUIDeviceButtonCamera : Int64 = 5
+
+pub const XCUIDeviceButtonHome : Int64 = 1
+
+pub const XCUIDeviceButtonVolumeDown : Int64 = 3
+
+pub const XCUIDeviceButtonVolumeUp : Int64 = 2
+
+pub const XCUIDeviceHandGestureDoubleTap : Int64 = 1
+
+pub const XCUIDeviceHandGestureFlick : Int64 = 2
+
+pub const XCUIElementTypeActivityIndicator : UInt64 = 36
+
+pub const XCUIElementTypeAlert : UInt64 = 7
+
+pub const XCUIElementTypeAny : UInt64 = 0
+
+pub const XCUIElementTypeApplication : UInt64 = 2
+
+pub const XCUIElementTypeBrowser : UInt64 = 31
+
+pub const XCUIElementTypeButton : UInt64 = 9
+
+pub const XCUIElementTypeCell : UInt64 = 75
+
+pub const XCUIElementTypeCheckBox : UInt64 = 12
+
+pub const XCUIElementTypeCollectionView : UInt64 = 32
+
+pub const XCUIElementTypeColorWell : UInt64 = 67
+
+pub const XCUIElementTypeComboBox : UInt64 = 15
+
+pub const XCUIElementTypeDatePicker : UInt64 = 51
+
+pub const XCUIElementTypeDecrementArrow : UInt64 = 60
+
+pub const XCUIElementTypeDialog : UInt64 = 8
+
+pub const XCUIElementTypeDisclosureTriangle : UInt64 = 13
+
+pub const XCUIElementTypeDockItem : UInt64 = 70
+
+pub const XCUIElementTypeDrawer : UInt64 = 6
+
+pub const XCUIElementTypeGrid : UInt64 = 73
+
+pub const XCUIElementTypeGroup : UInt64 = 3
+
+pub const XCUIElementTypeHandle : UInt64 = 78
+
+pub const XCUIElementTypeHelpTag : UInt64 = 68
+
+pub const XCUIElementTypeIcon : UInt64 = 44
+
+pub const XCUIElementTypeImage : UInt64 = 43
+
+pub const XCUIElementTypeIncrementArrow : UInt64 = 59
+
+pub const XCUIElementTypeKey : UInt64 = 20
+
+pub const XCUIElementTypeKeyboard : UInt64 = 19
+
+pub const XCUIElementTypeLayoutArea : UInt64 = 76
+
+pub const XCUIElementTypeLayoutItem : UInt64 = 77
+
+pub const XCUIElementTypeLevelIndicator : UInt64 = 74
+
+pub const XCUIElementTypeLink : UInt64 = 42
+
+pub const XCUIElementTypeMap : UInt64 = 57
+
+pub const XCUIElementTypeMatte : UInt64 = 69
+
+pub const XCUIElementTypeMenu : UInt64 = 53
+
+pub const XCUIElementTypeMenuBar : UInt64 = 55
+
+pub const XCUIElementTypeMenuBarItem : UInt64 = 56
+
+pub const XCUIElementTypeMenuButton : UInt64 = 16
+
+pub const XCUIElementTypeMenuItem : UInt64 = 54
+
+pub const XCUIElementTypeNavigationBar : UInt64 = 21
+
+pub const XCUIElementTypeOther : UInt64 = 1
+
+pub const XCUIElementTypeOutline : UInt64 = 29
+
+pub const XCUIElementTypeOutlineRow : UInt64 = 30
+
+pub const XCUIElementTypePageIndicator : UInt64 = 34
+
+pub const XCUIElementTypePicker : UInt64 = 38
+
+pub const XCUIElementTypePickerWheel : UInt64 = 39
+
+pub const XCUIElementTypePopUpButton : UInt64 = 14
+
+pub const XCUIElementTypePopover : UInt64 = 18
+
+pub const XCUIElementTypeProgressIndicator : UInt64 = 35
+
+pub const XCUIElementTypeRadioButton : UInt64 = 10
+
+pub const XCUIElementTypeRadioGroup : UInt64 = 11
+
+pub const XCUIElementTypeRatingIndicator : UInt64 = 62
+
+pub const XCUIElementTypeRelevanceIndicator : UInt64 = 66
+
+pub const XCUIElementTypeRuler : UInt64 = 71
+
+pub const XCUIElementTypeRulerMarker : UInt64 = 72
+
+pub const XCUIElementTypeScrollBar : UInt64 = 47
+
+pub const XCUIElementTypeScrollView : UInt64 = 46
+
+pub const XCUIElementTypeSearchField : UInt64 = 45
+
+pub const XCUIElementTypeSecureTextField : UInt64 = 50
+
+pub const XCUIElementTypeSegmentedControl : UInt64 = 37
+
+pub const XCUIElementTypeSheet : UInt64 = 5
+
+pub const XCUIElementTypeSlider : UInt64 = 33
+
+pub const XCUIElementTypeSplitGroup : UInt64 = 64
+
+pub const XCUIElementTypeSplitter : UInt64 = 65
+
+pub const XCUIElementTypeStaticText : UInt64 = 48
+
+pub const XCUIElementTypeStatusBar : UInt64 = 25
+
+pub const XCUIElementTypeStatusItem : UInt64 = 82
+
+pub const XCUIElementTypeStepper : UInt64 = 79
+
+pub const XCUIElementTypeSwitch : UInt64 = 40
+
+pub const XCUIElementTypeTab : UInt64 = 80
+
+pub const XCUIElementTypeTabBar : UInt64 = 22
+
+pub const XCUIElementTypeTabGroup : UInt64 = 23
+
+pub const XCUIElementTypeTable : UInt64 = 26
+
+pub const XCUIElementTypeTableColumn : UInt64 = 28
+
+pub const XCUIElementTypeTableRow : UInt64 = 27
+
+pub const XCUIElementTypeTextField : UInt64 = 49
+
+pub const XCUIElementTypeTextView : UInt64 = 52
+
+pub const XCUIElementTypeTimeline : UInt64 = 61
+
+pub const XCUIElementTypeToggle : UInt64 = 41
+
+pub const XCUIElementTypeToolbar : UInt64 = 24
+
+pub const XCUIElementTypeToolbarButton : UInt64 = 17
+
+pub const XCUIElementTypeTouchBar : UInt64 = 81
+
+pub const XCUIElementTypeValueIndicator : UInt64 = 63
+
+pub const XCUIElementTypeWebView : UInt64 = 58
+
+pub const XCUIElementTypeWindow : UInt64 = 4
+
+pub const XCUIProtectedResourceAppleEvents : Int64 = 1073741830
+
+pub const XCUIProtectedResourceBluetooth : Int64 = -1073741824
+
+pub const XCUIProtectedResourceCalendar : Int64 = 2
+
+pub const XCUIProtectedResourceCamera : Int64 = 6
+
+pub const XCUIProtectedResourceContacts : Int64 = 1
+
+pub const XCUIProtectedResourceFocus : Int64 = 9
+
+pub const XCUIProtectedResourceHealth : Int64 = -1073741827
+
+pub const XCUIProtectedResourceHomeKit : Int64 = 8
+
+pub const XCUIProtectedResourceKeyboardNetwork : Int64 = -1073741825
+
+pub const XCUIProtectedResourceLocalNetwork : Int64 = -1073741829
+
+pub const XCUIProtectedResourceLocation : Int64 = -1073741826
+
+pub const XCUIProtectedResourceMediaLibrary : Int64 = 7
+
+pub const XCUIProtectedResourceMicrophone : Int64 = 5
+
+pub const XCUIProtectedResourceNetworkVolumes : Int64 = 1073741828
+
+pub const XCUIProtectedResourcePhotos : Int64 = 4
+
+pub const XCUIProtectedResourceReminders : Int64 = 3
+
+pub const XCUIProtectedResourceRemovableVolumes : Int64 = 1073741829
+
+pub const XCUIProtectedResourceSystemRootDirectory : Int64 = 1073741824
+
+pub const XCUIProtectedResourceUserDesktopDirectory : Int64 = 1073741825
+
+pub const XCUIProtectedResourceUserDocumentsDirectory : Int64 = 1073741827
+
+pub const XCUIProtectedResourceUserDownloadsDirectory : Int64 = 1073741826
+
+pub const XCUIProtectedResourceUserTracking : Int64 = -1073741828
+
+pub const XCUIRemoteButtonDown : UInt64 = 1
+
+pub const XCUIRemoteButtonFourColors : UInt64 = 14
+
+pub const XCUIRemoteButtonGuide : UInt64 = 11
+
+pub const XCUIRemoteButtonHome : UInt64 = 7
+
+pub const XCUIRemoteButtonLeft : UInt64 = 2
+
+pub const XCUIRemoteButtonMenu : UInt64 = 5
+
+pub const XCUIRemoteButtonOneTwoThree : UInt64 = 13
+
+pub const XCUIRemoteButtonPageDown : UInt64 = 10
+
+pub const XCUIRemoteButtonPageUp : UInt64 = 9
+
+pub const XCUIRemoteButtonPlayPause : UInt64 = 6
+
+pub const XCUIRemoteButtonRight : UInt64 = 3
+
+pub const XCUIRemoteButtonSelect : UInt64 = 4
+
+pub const XCUIRemoteButtonTVProvider : UInt64 = 12
+
+pub const XCUIRemoteButtonUp : UInt64 = 0
+
+pub const XCUIUserInterfaceSizeClassCompact : Int64 = 1
+
+pub const XCUIUserInterfaceSizeClassRegular : Int64 = 2
+
+pub const XCUIUserInterfaceSizeClassUnspecified : Int64 = 0
+
+pub const XCUIVoiceOverServiceErrorFailedToStart : Int64 = 1
+
+pub const XCUIVoiceOverServiceErrorFailedToStop : Int64 = 4
+
+pub const XCUIVoiceOverServiceErrorNoSpeech : Int64 = 3
+
+pub const XCUIVoiceOverServiceErrorNotRunning : Int64 = 2
+
+pub const XCUI_UI_TESTING_AVAILABLE : Int64 = 1
+
+pub fn xcui_element_attribute_name_children() -> String?
+
+pub fn xcui_element_attribute_name_element_type() -> String?
+
+pub fn xcui_element_attribute_name_enabled() -> String?
+
+pub fn xcui_element_attribute_name_frame() -> String?
+
+pub fn xcui_element_attribute_name_has_focus() -> String?
+
+pub fn xcui_element_attribute_name_horizontal_size_class() -> String?
+
+pub fn xcui_element_attribute_name_identifier() -> String?
+
+pub fn xcui_element_attribute_name_label() -> String?
+
+pub fn xcui_element_attribute_name_placeholder_value() -> String?
+
+pub fn xcui_element_attribute_name_selected() -> String?
+
+pub fn xcui_element_attribute_name_title() -> String?
+
+pub fn xcui_element_attribute_name_value() -> String?
+
+pub fn xcui_element_attribute_name_vertical_size_class() -> String?
+
+pub fn xcui_element_class() -> @Objc2Runtime.Class?
+
+pub fn xcui_gesture_velocity_default() -> Double
+
+pub fn xcui_gesture_velocity_fast() -> Double
+
+pub fn xcui_gesture_velocity_slow() -> Double
+
+pub fn xcui_identifier_close_window() -> String?
+
+pub fn xcui_identifier_full_screen_window() -> String?
+
+pub fn xcui_identifier_minimize_window() -> String?
+
+pub fn xcui_identifier_zoom_window() -> String?
+
+pub fn xcui_keyboard_key_caps_lock() -> String?
+
+pub fn xcui_keyboard_key_clear() -> String?
+
+pub fn xcui_keyboard_key_command() -> String?
+
+pub fn xcui_keyboard_key_control() -> String?
+
+pub fn xcui_keyboard_key_delete() -> String?
+
+pub fn xcui_keyboard_key_down_arrow() -> String?
+
+pub fn xcui_keyboard_key_end() -> String?
+
+pub fn xcui_keyboard_key_enter() -> String?
+
+pub fn xcui_keyboard_key_escape() -> String?
+
+pub fn xcui_keyboard_key_f1() -> String?
+
+pub fn xcui_keyboard_key_f10() -> String?
+
+pub fn xcui_keyboard_key_f11() -> String?
+
+pub fn xcui_keyboard_key_f12() -> String?
+
+pub fn xcui_keyboard_key_f13() -> String?
+
+pub fn xcui_keyboard_key_f14() -> String?
+
+pub fn xcui_keyboard_key_f15() -> String?
+
+pub fn xcui_keyboard_key_f16() -> String?
+
+pub fn xcui_keyboard_key_f17() -> String?
+
+pub fn xcui_keyboard_key_f18() -> String?
+
+pub fn xcui_keyboard_key_f19() -> String?
+
+pub fn xcui_keyboard_key_f2() -> String?
+
+pub fn xcui_keyboard_key_f3() -> String?
+
+pub fn xcui_keyboard_key_f4() -> String?
+
+pub fn xcui_keyboard_key_f5() -> String?
+
+pub fn xcui_keyboard_key_f6() -> String?
+
+pub fn xcui_keyboard_key_f7() -> String?
+
+pub fn xcui_keyboard_key_f8() -> String?
+
+pub fn xcui_keyboard_key_f9() -> String?
+
+pub fn xcui_keyboard_key_forward_delete() -> String?
+
+pub fn xcui_keyboard_key_help() -> String?
+
+pub fn xcui_keyboard_key_home() -> String?
+
+pub fn xcui_keyboard_key_left_arrow() -> String?
+
+pub fn xcui_keyboard_key_option() -> String?
+
+pub fn xcui_keyboard_key_page_down() -> String?
+
+pub fn xcui_keyboard_key_page_up() -> String?
+
+pub fn xcui_keyboard_key_return() -> String?
+
+pub fn xcui_keyboard_key_right_arrow() -> String?
+
+pub fn xcui_keyboard_key_right_command() -> String?
+
+pub fn xcui_keyboard_key_right_control() -> String?
+
+pub fn xcui_keyboard_key_right_option() -> String?
+
+pub fn xcui_keyboard_key_right_shift() -> String?
+
+pub fn xcui_keyboard_key_secondary_fn() -> String?
+
+pub fn xcui_keyboard_key_shift() -> String?
+
+pub fn xcui_keyboard_key_space() -> String?
+
+pub fn xcui_keyboard_key_tab() -> String?
+
+pub fn xcui_keyboard_key_up_arrow() -> String?
+
+pub fn xcui_voice_over_service_error_domain() -> String?
+
+// Errors
+
+// Types and methods
+pub struct XCUIAccessibilityAuditIssue(@Objc2Runtime.Object)
+pub fn XCUIAccessibilityAuditIssue::access_instance_variables_directly() -> Bool
+pub fn XCUIAccessibilityAuditIssue::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn XCUIAccessibilityAuditIssue::alloc() -> Self
+pub fn XCUIAccessibilityAuditIssue::as_nsobject(Self) -> @Foundation.NSObject
+pub fn XCUIAccessibilityAuditIssue::as_object(Self) -> @Objc2Runtime.Object
+pub fn XCUIAccessibilityAuditIssue::as_xcuiaccessibilityauditissue(Self) -> Self
+pub fn XCUIAccessibilityAuditIssue::audit_type(Self) -> @Objc2Runtime.Bitflags[XCUIAccessibilityAuditType]
+pub fn[S : @Foundation.ToNSString] XCUIAccessibilityAuditIssue::automatically_notifies_observers_for_key(S) -> Bool
+pub fn XCUIAccessibilityAuditIssue::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn XCUIAccessibilityAuditIssue::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] XCUIAccessibilityAuditIssue::cast(S) -> Self?
+pub fn XCUIAccessibilityAuditIssue::class() -> @Objc2Runtime.Class
+pub fn XCUIAccessibilityAuditIssue::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn XCUIAccessibilityAuditIssue::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn XCUIAccessibilityAuditIssue::compact_description(Self) -> String
+pub fn XCUIAccessibilityAuditIssue::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn XCUIAccessibilityAuditIssue::debug_description() -> String?
+pub fn XCUIAccessibilityAuditIssue::description() -> String?
+pub fn XCUIAccessibilityAuditIssue::detailed_description(Self) -> String
+pub fn XCUIAccessibilityAuditIssue::element(Self) -> XCUIElement?
+pub fn XCUIAccessibilityAuditIssue::equal(Self, Self) -> Bool
+pub fn XCUIAccessibilityAuditIssue::from_object(@Objc2Runtime.Object) -> Self
+pub fn XCUIAccessibilityAuditIssue::hash() -> UInt64
+pub fn XCUIAccessibilityAuditIssue::hash_combine(Self, Hasher) -> Unit
+pub fn XCUIAccessibilityAuditIssue::initialize() -> Unit
+pub fn XCUIAccessibilityAuditIssue::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn XCUIAccessibilityAuditIssue::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn XCUIAccessibilityAuditIssue::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] XCUIAccessibilityAuditIssue::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn XCUIAccessibilityAuditIssue::load() -> Unit
+pub fn XCUIAccessibilityAuditIssue::not_equal(Self, Self) -> Bool
+pub fn XCUIAccessibilityAuditIssue::output(Self, &Logger) -> Unit
+pub fn XCUIAccessibilityAuditIssue::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn XCUIAccessibilityAuditIssue::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] XCUIAccessibilityAuditIssue::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn XCUIAccessibilityAuditIssue::set_version(Int64) -> Unit
+pub fn XCUIAccessibilityAuditIssue::static_class() -> @Objc2Runtime.Class?
+pub fn XCUIAccessibilityAuditIssue::superclass() -> @Objc2Runtime.Class
+pub fn XCUIAccessibilityAuditIssue::tap(Self, (Self) -> Unit) -> Self
+pub fn XCUIAccessibilityAuditIssue::to_string(Self) -> String
+pub fn XCUIAccessibilityAuditIssue::use_stored_accessor() -> Bool
+pub fn XCUIAccessibilityAuditIssue::version() -> Int64
+pub impl Eq for XCUIAccessibilityAuditIssue
+pub impl Hash for XCUIAccessibilityAuditIssue
+pub impl Show for XCUIAccessibilityAuditIssue
+pub impl @Foundation.IsNSObject for XCUIAccessibilityAuditIssue
+pub impl @Objc2Runtime.ObjCObject for XCUIAccessibilityAuditIssue
+pub impl IsXCUIAccessibilityAuditIssue for XCUIAccessibilityAuditIssue
+
+pub enum XCUIAccessibilityAuditType {
+}
+pub fn XCUIAccessibilityAuditType::action() -> @Objc2Runtime.Bitflags[Self]
+pub fn XCUIAccessibilityAuditType::all() -> @Objc2Runtime.Bitflags[Self]
+pub fn XCUIAccessibilityAuditType::contrast() -> @Objc2Runtime.Bitflags[Self]
+pub fn XCUIAccessibilityAuditType::dynamic_type() -> @Objc2Runtime.Bitflags[Self]
+pub fn XCUIAccessibilityAuditType::element_detection() -> @Objc2Runtime.Bitflags[Self]
+pub fn XCUIAccessibilityAuditType::hit_region() -> @Objc2Runtime.Bitflags[Self]
+pub fn XCUIAccessibilityAuditType::parent_child() -> @Objc2Runtime.Bitflags[Self]
+pub fn XCUIAccessibilityAuditType::sufficient_element_description() -> @Objc2Runtime.Bitflags[Self]
+pub fn XCUIAccessibilityAuditType::text_clipped() -> @Objc2Runtime.Bitflags[Self]
+pub fn XCUIAccessibilityAuditType::trait_() -> @Objc2Runtime.Bitflags[Self]
+
+pub struct XCUIApplication(@Objc2Runtime.Object)
+pub fn XCUIApplication::access_instance_variables_directly() -> Bool
+pub fn XCUIApplication::activate(Self) -> Unit
+pub fn XCUIApplication::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn XCUIApplication::alloc() -> Self
+pub fn XCUIApplication::as_nsobject(Self) -> @Foundation.NSObject
+pub fn XCUIApplication::as_object(Self) -> @Objc2Runtime.Object
+pub fn XCUIApplication::as_xcuiapplication(Self) -> Self
+pub fn XCUIApplication::as_xcuielement(Self) -> XCUIElement
+pub fn XCUIApplication::as_xcuielementattributes(Self) -> XCUIElementAttributes
+pub fn XCUIApplication::as_xcuielementsnapshotproviding(Self) -> XCUIElementSnapshotProviding
+pub fn XCUIApplication::as_xcuielementtypequeryprovider(Self) -> XCUIElementTypeQueryProvider
+pub fn XCUIApplication::as_xcuiscreenshotproviding(Self) -> XCUIScreenshotProviding
+pub fn[S : @Foundation.ToNSString] XCUIApplication::automatically_notifies_observers_for_key(S) -> Bool
+pub fn XCUIApplication::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn XCUIApplication::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] XCUIApplication::cast(S) -> Self?
+pub fn XCUIApplication::class() -> @Objc2Runtime.Class
+pub fn XCUIApplication::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn XCUIApplication::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn XCUIApplication::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn XCUIApplication::debug_description() -> String?
+pub fn XCUIApplication::description() -> String?
+pub fn XCUIApplication::equal(Self, Self) -> Bool
+pub fn XCUIApplication::from_object(@Objc2Runtime.Object) -> Self
+pub fn XCUIApplication::hash() -> UInt64
+pub fn XCUIApplication::hash_combine(Self, Hasher) -> Unit
+pub fn XCUIApplication::init(Self) -> Self
+pub fn[S : @Foundation.ToNSString] XCUIApplication::init_with_bundle_identifier(Self, S) -> Self?
+pub fn XCUIApplication::init_with_url(Self, @Foundation.NSURL) -> Self?
+pub fn XCUIApplication::initialize() -> Unit
+pub fn XCUIApplication::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn XCUIApplication::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn XCUIApplication::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] XCUIApplication::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn XCUIApplication::launch(Self) -> Unit
+pub fn XCUIApplication::launch_arguments(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn XCUIApplication::launch_environment(Self) -> @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSString]
+pub fn XCUIApplication::load() -> Unit
+pub fn XCUIApplication::new() -> Self
+pub fn[S : @Foundation.ToNSString] XCUIApplication::new_with_bundle_identifier(S) -> Self?
+pub fn XCUIApplication::new_with_url(@Foundation.NSURL) -> Self?
+pub fn XCUIApplication::not_equal(Self, Self) -> Bool
+pub fn XCUIApplication::open_url(Self, @Foundation.NSURL) -> Unit
+pub fn XCUIApplication::output(Self, &Logger) -> Unit
+pub fn XCUIApplication::perform_accessibility_audit_with_audit_types(Self, @Objc2Runtime.Bitflags[XCUIAccessibilityAuditType], issue_handler~ : (XCUIAccessibilityAuditIssue) -> Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn XCUIApplication::perform_accessibility_audit_with_audit_types_raw(Self, @Objc2Runtime.Bitflags[XCUIAccessibilityAuditType], issue_handler~ : @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn XCUIApplication::perform_with_key_modifiers(@Objc2Runtime.Bitflags[XCUIKeyModifierFlags], block~ : () -> Unit) -> Unit
+pub fn XCUIApplication::perform_with_key_modifiers_raw(@Objc2Runtime.Bitflags[XCUIKeyModifierFlags], block~ : @Objc2Runtime.Block) -> Unit
+pub fn XCUIApplication::reset_authorization_status_for_resource(Self, XCUIProtectedResource) -> Unit
+pub fn XCUIApplication::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn XCUIApplication::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] XCUIApplication::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn XCUIApplication::set_launch_arguments(Self, @Foundation.NSArrayOf[@Foundation.NSString]) -> Unit
+pub fn XCUIApplication::set_launch_environment(Self, @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSString]) -> Unit
+pub fn XCUIApplication::set_version(Int64) -> Unit
+pub fn XCUIApplication::state(Self) -> XCUIApplicationState
+pub fn XCUIApplication::static_class() -> @Objc2Runtime.Class?
+pub fn XCUIApplication::superclass() -> @Objc2Runtime.Class
+pub fn XCUIApplication::tap(Self, (Self) -> Unit) -> Self
+pub fn XCUIApplication::terminate(Self) -> Unit
+pub fn XCUIApplication::to_string(Self) -> String
+pub fn XCUIApplication::use_stored_accessor() -> Bool
+pub fn XCUIApplication::version() -> Int64
+pub fn XCUIApplication::wait_for_state(Self, XCUIApplicationState, timeout~ : Double) -> Bool
+pub impl Eq for XCUIApplication
+pub impl Hash for XCUIApplication
+pub impl Show for XCUIApplication
+pub impl @Foundation.IsNSObject for XCUIApplication
+pub impl @Objc2Runtime.ObjCObject for XCUIApplication
+pub impl IsXCUIApplication for XCUIApplication
+pub impl IsXCUIElement for XCUIApplication
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct XCUIApplicationState(UInt64)
+pub fn XCUIApplicationState::compare(Self, Self) -> Int32
+pub fn XCUIApplicationState::equal(Self, Self) -> Bool
+pub fn XCUIApplicationState::from_raw(Int64) -> Self
+pub fn XCUIApplicationState::hash(Self) -> Int32
+pub fn XCUIApplicationState::hash_combine(Self, Hasher) -> Unit
+pub fn XCUIApplicationState::not_equal(Self, Self) -> Bool
+pub fn XCUIApplicationState::not_running() -> Self
+pub fn XCUIApplicationState::op_ge(Self, Self) -> Bool
+pub fn XCUIApplicationState::op_gt(Self, Self) -> Bool
+pub fn XCUIApplicationState::op_le(Self, Self) -> Bool
+pub fn XCUIApplicationState::op_lt(Self, Self) -> Bool
+pub fn XCUIApplicationState::output(Self, &Logger) -> Unit
+pub fn XCUIApplicationState::running_background() -> Self
+pub fn XCUIApplicationState::running_background_suspended() -> Self
+pub fn XCUIApplicationState::running_foreground() -> Self
+pub fn XCUIApplicationState::to_raw(Self) -> Int64
+pub fn XCUIApplicationState::to_repr(Self) -> @debug.Repr
+pub fn XCUIApplicationState::to_string(Self) -> String
+pub fn XCUIApplicationState::unknown() -> Self
+pub impl Show for XCUIApplicationState
+pub impl @Objc2Runtime.CEnum for XCUIApplicationState
+
+pub struct XCUICoordinate(@Objc2Runtime.Object)
+pub fn XCUICoordinate::access_instance_variables_directly() -> Bool
+pub fn XCUICoordinate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn XCUICoordinate::alloc() -> Self
+pub fn XCUICoordinate::as_nsobject(Self) -> @Foundation.NSObject
+pub fn XCUICoordinate::as_object(Self) -> @Objc2Runtime.Object
+pub fn XCUICoordinate::as_xcuicoordinate(Self) -> Self
+pub fn[S : @Foundation.ToNSString] XCUICoordinate::automatically_notifies_observers_for_key(S) -> Bool
+pub fn XCUICoordinate::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn XCUICoordinate::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] XCUICoordinate::cast(S) -> Self?
+pub fn XCUICoordinate::class() -> @Objc2Runtime.Class
+pub fn XCUICoordinate::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn XCUICoordinate::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn XCUICoordinate::click(Self) -> Unit
+pub fn XCUICoordinate::click_for_duration(Self, Double, then_drag_to_coordinate~ : Self) -> Unit
+pub fn XCUICoordinate::click_for_duration_then_drag_to_coordinate_with_velocity(Self, Double, Self, Double, then_hold_for_duration~ : Double) -> Unit
+pub fn XCUICoordinate::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn XCUICoordinate::coordinate_with_offset(Self, @CoreFoundation.CGVector) -> Self
+pub fn XCUICoordinate::debug_description() -> String?
+pub fn XCUICoordinate::description() -> String?
+pub fn XCUICoordinate::double_click(Self) -> Unit
+pub fn XCUICoordinate::double_tap(Self) -> Unit
+pub fn XCUICoordinate::equal(Self, Self) -> Bool
+pub fn XCUICoordinate::from_object(@Objc2Runtime.Object) -> Self
+pub fn XCUICoordinate::hash() -> UInt64
+pub fn XCUICoordinate::hash_combine(Self, Hasher) -> Unit
+pub fn XCUICoordinate::hover(Self) -> Unit
+pub fn XCUICoordinate::initialize() -> Unit
+pub fn XCUICoordinate::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn XCUICoordinate::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn XCUICoordinate::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] XCUICoordinate::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn XCUICoordinate::load() -> Unit
+pub fn XCUICoordinate::not_equal(Self, Self) -> Bool
+pub fn XCUICoordinate::output(Self, &Logger) -> Unit
+pub fn XCUICoordinate::press_for_duration(Self, Double) -> Unit
+pub fn XCUICoordinate::press_for_duration_then_drag_to_coordinate(Self, Double, Self) -> Unit
+pub fn XCUICoordinate::press_for_duration_then_drag_to_coordinate_with_velocity(Self, Double, Self, Double, then_hold_for_duration~ : Double) -> Unit
+pub fn XCUICoordinate::referenced_element(Self) -> XCUIElement
+pub fn XCUICoordinate::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn XCUICoordinate::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn XCUICoordinate::right_click(Self) -> Unit
+pub fn XCUICoordinate::screen_point(Self) -> @CoreFoundation.CGPoint
+pub fn XCUICoordinate::scroll_by_delta_x(Self, Double, delta_y~ : Double) -> Unit
+pub fn[S : @Foundation.ToNSString] XCUICoordinate::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn XCUICoordinate::set_version(Int64) -> Unit
+pub fn XCUICoordinate::static_class() -> @Objc2Runtime.Class?
+pub fn XCUICoordinate::superclass() -> @Objc2Runtime.Class
+pub fn XCUICoordinate::swipe_down(Self) -> Unit
+pub fn XCUICoordinate::swipe_down_with_velocity(Self, Double) -> Unit
+pub fn XCUICoordinate::swipe_left(Self) -> Unit
+pub fn XCUICoordinate::swipe_left_with_velocity(Self, Double) -> Unit
+pub fn XCUICoordinate::swipe_right(Self) -> Unit
+pub fn XCUICoordinate::swipe_right_with_velocity(Self, Double) -> Unit
+pub fn XCUICoordinate::swipe_up(Self) -> Unit
+pub fn XCUICoordinate::swipe_up_with_velocity(Self, Double) -> Unit
+pub fn XCUICoordinate::tap(Self) -> Unit
+pub fn XCUICoordinate::to_string(Self) -> String
+pub fn XCUICoordinate::use_stored_accessor() -> Bool
+pub fn XCUICoordinate::version() -> Int64
+pub impl Eq for XCUICoordinate
+pub impl Hash for XCUICoordinate
+pub impl Show for XCUICoordinate
+pub impl @Foundation.IsNSObject for XCUICoordinate
+pub impl @Objc2Runtime.ObjCObject for XCUICoordinate
+pub impl IsXCUICoordinate for XCUICoordinate
+
+pub struct XCUIDevice(@Objc2Runtime.Object)
+pub fn XCUIDevice::access_instance_variables_directly() -> Bool
+pub fn XCUIDevice::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn XCUIDevice::alloc() -> Self
+pub fn XCUIDevice::appearance(Self) -> XCUIDeviceAppearance
+pub fn XCUIDevice::as_nsobject(Self) -> @Foundation.NSObject
+pub fn XCUIDevice::as_object(Self) -> @Objc2Runtime.Object
+pub fn XCUIDevice::as_xcuidevice(Self) -> Self
+pub fn[S : @Foundation.ToNSString] XCUIDevice::automatically_notifies_observers_for_key(S) -> Bool
+pub fn XCUIDevice::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn XCUIDevice::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] XCUIDevice::cast(S) -> Self?
+pub fn XCUIDevice::class() -> @Objc2Runtime.Class
+pub fn XCUIDevice::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn XCUIDevice::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn XCUIDevice::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn XCUIDevice::debug_description() -> String?
+pub fn XCUIDevice::description() -> String?
+pub fn XCUIDevice::equal(Self, Self) -> Bool
+pub fn XCUIDevice::from_object(@Objc2Runtime.Object) -> Self
+pub fn XCUIDevice::has_hardware_button(Self, XCUIDeviceButton) -> Bool
+pub fn XCUIDevice::hash() -> UInt64
+pub fn XCUIDevice::hash_combine(Self, Hasher) -> Unit
+pub fn XCUIDevice::init(Self) -> Self
+pub fn XCUIDevice::initialize() -> Unit
+pub fn XCUIDevice::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn XCUIDevice::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn XCUIDevice::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] XCUIDevice::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn XCUIDevice::load() -> Unit
+pub fn XCUIDevice::location(Self) -> XCUILocation?
+pub fn XCUIDevice::not_equal(Self, Self) -> Bool
+pub fn XCUIDevice::orientation(Self) -> @UIKit.UIDeviceOrientation
+pub fn XCUIDevice::output(Self, &Logger) -> Unit
+pub fn XCUIDevice::perform_hand_gesture(Self, XCUIDeviceHandGesture) -> Unit
+pub fn XCUIDevice::press_button(Self, XCUIDeviceButton) -> Unit
+pub fn XCUIDevice::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn XCUIDevice::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn XCUIDevice::rotate_digital_crown_by_delta(Self, Double) -> Unit
+pub fn XCUIDevice::rotate_digital_crown_by_delta_with_velocity(Self, Double, Double) -> Unit
+pub fn XCUIDevice::set_appearance(Self, XCUIDeviceAppearance) -> Unit
+pub fn[S : @Foundation.ToNSString] XCUIDevice::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn XCUIDevice::set_location(Self, XCUILocation?) -> Unit
+pub fn XCUIDevice::set_orientation(Self, @UIKit.UIDeviceOrientation) -> Unit
+pub fn XCUIDevice::set_version(Int64) -> Unit
+pub fn XCUIDevice::shared_device() -> Self
+pub fn XCUIDevice::siri_service(Self) -> XCUISiriService
+pub fn XCUIDevice::static_class() -> @Objc2Runtime.Class?
+pub fn XCUIDevice::superclass() -> @Objc2Runtime.Class
+pub fn XCUIDevice::supports_hand_gestures(Self) -> Bool
+pub fn XCUIDevice::supports_pointer_interaction(Self) -> Bool
+pub fn XCUIDevice::system(Self) -> XCUISystem
+pub fn XCUIDevice::tap(Self, (Self) -> Unit) -> Self
+pub fn XCUIDevice::to_string(Self) -> String
+pub fn XCUIDevice::use_stored_accessor() -> Bool
+pub fn XCUIDevice::version() -> Int64
+pub fn XCUIDevice::voice_over_service(Self) -> XCUIVoiceOverService raise @Objc2Runtime.CocoaError
+pub fn XCUIDevice::voice_over_service_available() -> Bool
+pub impl Eq for XCUIDevice
+pub impl Hash for XCUIDevice
+pub impl Show for XCUIDevice
+pub impl @Foundation.IsNSObject for XCUIDevice
+pub impl @Objc2Runtime.ObjCObject for XCUIDevice
+pub impl IsXCUIDevice for XCUIDevice
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct XCUIDeviceAppearance(Int64)
+pub fn XCUIDeviceAppearance::compare(Self, Self) -> Int32
+pub fn XCUIDeviceAppearance::dark() -> Self
+pub fn XCUIDeviceAppearance::equal(Self, Self) -> Bool
+pub fn XCUIDeviceAppearance::from_raw(Int64) -> Self
+pub fn XCUIDeviceAppearance::hash(Self) -> Int32
+pub fn XCUIDeviceAppearance::hash_combine(Self, Hasher) -> Unit
+pub fn XCUIDeviceAppearance::light() -> Self
+pub fn XCUIDeviceAppearance::not_equal(Self, Self) -> Bool
+pub fn XCUIDeviceAppearance::op_ge(Self, Self) -> Bool
+pub fn XCUIDeviceAppearance::op_gt(Self, Self) -> Bool
+pub fn XCUIDeviceAppearance::op_le(Self, Self) -> Bool
+pub fn XCUIDeviceAppearance::op_lt(Self, Self) -> Bool
+pub fn XCUIDeviceAppearance::output(Self, &Logger) -> Unit
+pub fn XCUIDeviceAppearance::to_raw(Self) -> Int64
+pub fn XCUIDeviceAppearance::to_repr(Self) -> @debug.Repr
+pub fn XCUIDeviceAppearance::to_string(Self) -> String
+pub fn XCUIDeviceAppearance::unspecified() -> Self
+pub impl Show for XCUIDeviceAppearance
+pub impl @Objc2Runtime.CEnum for XCUIDeviceAppearance
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct XCUIDeviceButton(Int64)
+pub fn XCUIDeviceButton::action() -> Self
+pub fn XCUIDeviceButton::camera() -> Self
+pub fn XCUIDeviceButton::compare(Self, Self) -> Int32
+pub fn XCUIDeviceButton::equal(Self, Self) -> Bool
+pub fn XCUIDeviceButton::from_raw(Int64) -> Self
+pub fn XCUIDeviceButton::hash(Self) -> Int32
+pub fn XCUIDeviceButton::hash_combine(Self, Hasher) -> Unit
+pub fn XCUIDeviceButton::home() -> Self
+pub fn XCUIDeviceButton::not_equal(Self, Self) -> Bool
+pub fn XCUIDeviceButton::op_ge(Self, Self) -> Bool
+pub fn XCUIDeviceButton::op_gt(Self, Self) -> Bool
+pub fn XCUIDeviceButton::op_le(Self, Self) -> Bool
+pub fn XCUIDeviceButton::op_lt(Self, Self) -> Bool
+pub fn XCUIDeviceButton::output(Self, &Logger) -> Unit
+pub fn XCUIDeviceButton::to_raw(Self) -> Int64
+pub fn XCUIDeviceButton::to_repr(Self) -> @debug.Repr
+pub fn XCUIDeviceButton::to_string(Self) -> String
+pub fn XCUIDeviceButton::volume_down() -> Self
+pub fn XCUIDeviceButton::volume_up() -> Self
+pub impl Show for XCUIDeviceButton
+pub impl @Objc2Runtime.CEnum for XCUIDeviceButton
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct XCUIDeviceHandGesture(Int64)
+pub fn XCUIDeviceHandGesture::compare(Self, Self) -> Int32
+pub fn XCUIDeviceHandGesture::double_tap() -> Self
+pub fn XCUIDeviceHandGesture::equal(Self, Self) -> Bool
+pub fn XCUIDeviceHandGesture::flick() -> Self
+pub fn XCUIDeviceHandGesture::from_raw(Int64) -> Self
+pub fn XCUIDeviceHandGesture::hash(Self) -> Int32
+pub fn XCUIDeviceHandGesture::hash_combine(Self, Hasher) -> Unit
+pub fn XCUIDeviceHandGesture::not_equal(Self, Self) -> Bool
+pub fn XCUIDeviceHandGesture::op_ge(Self, Self) -> Bool
+pub fn XCUIDeviceHandGesture::op_gt(Self, Self) -> Bool
+pub fn XCUIDeviceHandGesture::op_le(Self, Self) -> Bool
+pub fn XCUIDeviceHandGesture::op_lt(Self, Self) -> Bool
+pub fn XCUIDeviceHandGesture::output(Self, &Logger) -> Unit
+pub fn XCUIDeviceHandGesture::to_raw(Self) -> Int64
+pub fn XCUIDeviceHandGesture::to_repr(Self) -> @debug.Repr
+pub fn XCUIDeviceHandGesture::to_string(Self) -> String
+pub impl Show for XCUIDeviceHandGesture
+pub impl @Objc2Runtime.CEnum for XCUIDeviceHandGesture
+
+pub struct XCUIElement(@Objc2Runtime.Object)
+pub fn XCUIElement::access_instance_variables_directly() -> Bool
+pub fn XCUIElement::adjust_to_normalized_slider_position(Self, Double) -> Unit
+pub fn[S : @Foundation.ToNSString] XCUIElement::adjust_to_picker_wheel_value(Self, S) -> Unit
+pub fn XCUIElement::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn XCUIElement::alloc() -> Self
+pub fn XCUIElement::as_nsobject(Self) -> @Foundation.NSObject
+pub fn XCUIElement::as_object(Self) -> @Objc2Runtime.Object
+pub fn XCUIElement::as_xcuielement(Self) -> Self
+pub fn XCUIElement::as_xcuielementattributes(Self) -> XCUIElementAttributes
+pub fn XCUIElement::as_xcuielementsnapshotproviding(Self) -> XCUIElementSnapshotProviding
+pub fn XCUIElement::as_xcuielementtypequeryprovider(Self) -> XCUIElementTypeQueryProvider
+pub fn XCUIElement::as_xcuiscreenshotproviding(Self) -> XCUIScreenshotProviding
+pub fn[S : @Foundation.ToNSString] XCUIElement::automatically_notifies_observers_for_key(S) -> Bool
+pub fn XCUIElement::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn XCUIElement::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] XCUIElement::cast(S) -> Self?
+pub fn XCUIElement::children_matching_type(Self, XCUIElementType) -> XCUIElementQuery
+pub fn XCUIElement::class() -> @Objc2Runtime.Class
+pub fn XCUIElement::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn XCUIElement::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn XCUIElement::click(Self) -> Unit
+pub fn XCUIElement::click_for_duration(Self, Double, then_drag_to_element~ : Self) -> Unit
+pub fn XCUIElement::click_for_duration_then_drag_to_element_with_velocity(Self, Double, Self, Double, then_hold_for_duration~ : Double) -> Unit
+pub fn XCUIElement::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn XCUIElement::coordinate_with_normalized_offset(Self, @CoreFoundation.CGVector) -> XCUICoordinate
+pub fn XCUIElement::debug_description(Self) -> String
+pub fn XCUIElement::descendants_matching_type(Self, XCUIElementType) -> XCUIElementQuery
+pub fn XCUIElement::description() -> String?
+pub fn XCUIElement::double_click(Self) -> Unit
+pub fn XCUIElement::double_tap(Self) -> Unit
+pub fn XCUIElement::equal(Self, Self) -> Bool
+pub fn XCUIElement::exists(Self) -> Bool
+pub fn XCUIElement::from_object(@Objc2Runtime.Object) -> Self
+pub fn XCUIElement::hash() -> UInt64
+pub fn XCUIElement::hash_combine(Self, Hasher) -> Unit
+pub fn XCUIElement::hover(Self) -> Unit
+pub fn XCUIElement::initialize() -> Unit
+pub fn XCUIElement::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn XCUIElement::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn XCUIElement::is_hittable(Self) -> Bool
+pub fn XCUIElement::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] XCUIElement::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn XCUIElement::load() -> Unit
+pub fn XCUIElement::normalized_slider_position(Self) -> Double
+pub fn XCUIElement::not_equal(Self, Self) -> Bool
+pub fn XCUIElement::output(Self, &Logger) -> Unit
+pub fn XCUIElement::perform_with_key_modifiers(@Objc2Runtime.Bitflags[XCUIKeyModifierFlags], block~ : () -> Unit) -> Unit
+pub fn XCUIElement::perform_with_key_modifiers_raw(@Objc2Runtime.Bitflags[XCUIKeyModifierFlags], block~ : @Objc2Runtime.Block) -> Unit
+pub fn XCUIElement::pinch_with_scale(Self, Double, velocity~ : Double) -> Unit
+pub fn XCUIElement::press_for_duration(Self, Double) -> Unit
+pub fn XCUIElement::press_for_duration_then_drag_to_element(Self, Double, Self) -> Unit
+pub fn XCUIElement::press_for_duration_then_drag_to_element_with_velocity(Self, Double, Self, Double, then_hold_for_duration~ : Double) -> Unit
+pub fn XCUIElement::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn XCUIElement::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn XCUIElement::right_click(Self) -> Unit
+pub fn XCUIElement::rotate(Self, Double, with_velocity~ : Double) -> Unit
+pub fn XCUIElement::scroll_by_delta_x(Self, Double, delta_y~ : Double) -> Unit
+pub fn[S : @Foundation.ToNSString] XCUIElement::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn XCUIElement::set_version(Int64) -> Unit
+pub fn XCUIElement::static_class() -> @Objc2Runtime.Class?
+pub fn XCUIElement::superclass() -> @Objc2Runtime.Class
+pub fn XCUIElement::swipe_down(Self) -> Unit
+pub fn XCUIElement::swipe_down_with_velocity(Self, Double) -> Unit
+pub fn XCUIElement::swipe_left(Self) -> Unit
+pub fn XCUIElement::swipe_left_with_velocity(Self, Double) -> Unit
+pub fn XCUIElement::swipe_right(Self) -> Unit
+pub fn XCUIElement::swipe_right_with_velocity(Self, Double) -> Unit
+pub fn XCUIElement::swipe_up(Self) -> Unit
+pub fn XCUIElement::swipe_up_with_velocity(Self, Double) -> Unit
+pub fn XCUIElement::tap(Self) -> Unit
+pub fn XCUIElement::tap_with_number_of_taps(Self, UInt64, number_of_touches~ : UInt64) -> Unit
+pub fn XCUIElement::to_string(Self) -> String
+pub fn XCUIElement::two_finger_tap(Self) -> Unit
+pub fn[S : @Foundation.ToNSString] XCUIElement::type_key(Self, S, modifier_flags? : @Objc2Runtime.Bitflags[XCUIKeyModifierFlags]) -> Unit
+pub fn[S : @Foundation.ToNSString] XCUIElement::type_text(Self, S) -> Unit
+pub fn XCUIElement::use_stored_accessor() -> Bool
+pub fn XCUIElement::version() -> Int64
+pub fn XCUIElement::wait_for_existence_with_timeout(Self, Double) -> Bool
+pub fn XCUIElement::wait_for_non_existence_with_timeout(Self, Double) -> Bool
+pub impl Eq for XCUIElement
+pub impl Hash for XCUIElement
+pub impl Show for XCUIElement
+pub impl @Foundation.IsNSObject for XCUIElement
+pub impl @Objc2Runtime.ObjCObject for XCUIElement
+pub impl IsXCUIElement for XCUIElement
+
+pub struct XCUIElementAttributes(@Objc2Runtime.Object)
+pub fn XCUIElementAttributes::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn XCUIElementAttributes::as_object(Self) -> @Objc2Runtime.Object
+pub fn XCUIElementAttributes::as_xcuielementattributes(Self) -> Self
+pub fn[S : @Objc2Runtime.ObjCObject] XCUIElementAttributes::cast(S) -> Self?
+pub fn XCUIElementAttributes::element_type(Self) -> XCUIElementType
+pub fn XCUIElementAttributes::equal(Self, Self) -> Bool
+pub fn XCUIElementAttributes::frame(Self) -> @CoreFoundation.CGRect
+pub fn XCUIElementAttributes::from_object(@Objc2Runtime.Object) -> Self
+pub fn XCUIElementAttributes::has_focus(Self) -> Bool
+pub fn XCUIElementAttributes::hash(Self) -> Int32
+pub fn XCUIElementAttributes::hash_combine(Self, Hasher) -> Unit
+pub fn XCUIElementAttributes::horizontal_size_class(Self) -> XCUIUserInterfaceSizeClass
+pub fn XCUIElementAttributes::identifier(Self) -> String
+pub fn XCUIElementAttributes::is_enabled(Self) -> Bool
+pub fn XCUIElementAttributes::is_selected(Self) -> Bool
+pub fn XCUIElementAttributes::label(Self) -> String
+pub fn XCUIElementAttributes::not_equal(Self, Self) -> Bool
+pub fn XCUIElementAttributes::on_element_type(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementType) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementAttributes::on_frame(@Objc2Runtime.ClassDecl, (Self) -> @CoreFoundation.CGRect) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementAttributes::on_has_focus(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementAttributes::on_horizontal_size_class(@Objc2Runtime.ClassDecl, (Self) -> XCUIUserInterfaceSizeClass) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementAttributes::on_identifier(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSString?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementAttributes::on_is_enabled(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementAttributes::on_is_selected(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementAttributes::on_label(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSString?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementAttributes::on_placeholder_value(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSString?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementAttributes::on_title(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSString?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementAttributes::on_value(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSObject?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementAttributes::on_vertical_size_class(@Objc2Runtime.ClassDecl, (Self) -> XCUIUserInterfaceSizeClass) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementAttributes::output(Self, &Logger) -> Unit
+pub fn XCUIElementAttributes::placeholder_value(Self) -> String?
+pub fn XCUIElementAttributes::static_class() -> @Objc2Runtime.Class?
+pub fn XCUIElementAttributes::tap(Self, (Self) -> Unit) -> Self
+pub fn XCUIElementAttributes::title(Self) -> String
+pub fn XCUIElementAttributes::to_string(Self) -> String
+pub fn XCUIElementAttributes::value(Self) -> @Foundation.NSObject?
+pub fn XCUIElementAttributes::vertical_size_class(Self) -> XCUIUserInterfaceSizeClass
+pub impl Eq for XCUIElementAttributes
+pub impl Hash for XCUIElementAttributes
+pub impl Show for XCUIElementAttributes
+pub impl @Objc2Runtime.ObjCObject for XCUIElementAttributes
+pub impl IsXCUIElementAttributes for XCUIElementAttributes
+
+pub struct XCUIElementQuery(@Objc2Runtime.Object)
+pub fn XCUIElementQuery::access_instance_variables_directly() -> Bool
+pub fn XCUIElementQuery::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn XCUIElementQuery::all_elements_bound_by_accessibility_element(Self) -> @Foundation.NSArrayOf[XCUIElement]
+pub fn XCUIElementQuery::all_elements_bound_by_index(Self) -> @Foundation.NSArrayOf[XCUIElement]
+pub fn XCUIElementQuery::alloc() -> Self
+pub fn XCUIElementQuery::alloc_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn XCUIElementQuery::as_nsobject(Self) -> @Foundation.NSObject
+pub fn XCUIElementQuery::as_object(Self) -> @Objc2Runtime.Object
+pub fn XCUIElementQuery::as_xcuielementquery(Self) -> Self
+pub fn XCUIElementQuery::as_xcuielementtypequeryprovider(Self) -> XCUIElementTypeQueryProvider
+pub fn[S : @Foundation.ToNSString] XCUIElementQuery::automatically_notifies_observers_for_key(S) -> Bool
+pub fn XCUIElementQuery::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn XCUIElementQuery::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] XCUIElementQuery::cast(S) -> Self?
+pub fn XCUIElementQuery::children_matching_type(Self, XCUIElementType) -> Self
+pub fn XCUIElementQuery::class() -> @Objc2Runtime.Class
+pub fn XCUIElementQuery::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn XCUIElementQuery::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn XCUIElementQuery::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn XCUIElementQuery::containing_predicate(Self, @Foundation.NSPredicate) -> Self
+pub fn XCUIElementQuery::containing_type(Self, XCUIElementType, identifier? : @Foundation.NSString) -> Self
+pub fn XCUIElementQuery::count(Self) -> UInt64
+pub fn XCUIElementQuery::debug_description(Self) -> String
+pub fn XCUIElementQuery::descendants_matching_type(Self, XCUIElementType) -> Self
+pub fn XCUIElementQuery::description() -> String?
+pub fn XCUIElementQuery::element(Self) -> XCUIElement
+pub fn XCUIElementQuery::element_at_index(Self, UInt64) -> XCUIElement
+pub fn XCUIElementQuery::element_bound_by_index(Self, UInt64) -> XCUIElement
+pub fn XCUIElementQuery::element_matching_predicate(Self, @Foundation.NSPredicate) -> XCUIElement
+pub fn XCUIElementQuery::element_matching_type(Self, XCUIElementType, identifier? : @Foundation.NSString) -> XCUIElement
+pub fn XCUIElementQuery::equal(Self, Self) -> Bool
+pub fn XCUIElementQuery::from_object(@Objc2Runtime.Object) -> Self
+pub fn XCUIElementQuery::hash() -> UInt64
+pub fn XCUIElementQuery::hash_combine(Self, Hasher) -> Unit
+pub fn XCUIElementQuery::initialize() -> Unit
+pub fn XCUIElementQuery::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn XCUIElementQuery::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn XCUIElementQuery::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] XCUIElementQuery::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn XCUIElementQuery::load() -> Unit
+pub fn[S : @Foundation.ToNSString] XCUIElementQuery::matching_identifier(Self, S) -> Self
+pub fn XCUIElementQuery::matching_predicate(Self, @Foundation.NSPredicate) -> Self
+pub fn XCUIElementQuery::matching_type(Self, XCUIElementType, identifier? : @Foundation.NSString) -> Self
+pub fn XCUIElementQuery::mtm(Self) -> @Objc2Runtime.MainThreadMarker
+pub fn XCUIElementQuery::new_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn XCUIElementQuery::not_equal(Self, Self) -> Bool
+pub fn[S : @Foundation.ToNSString] XCUIElementQuery::object_for_keyed_subscript(Self, S) -> XCUIElement
+pub fn XCUIElementQuery::output(Self, &Logger) -> Unit
+pub fn XCUIElementQuery::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn XCUIElementQuery::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] XCUIElementQuery::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn XCUIElementQuery::set_version(Int64) -> Unit
+pub fn XCUIElementQuery::static_class() -> @Objc2Runtime.Class?
+pub fn XCUIElementQuery::superclass() -> @Objc2Runtime.Class
+pub fn XCUIElementQuery::tap(Self, (Self) -> Unit) -> Self
+pub fn XCUIElementQuery::to_string(Self) -> String
+pub fn XCUIElementQuery::use_stored_accessor() -> Bool
+pub fn XCUIElementQuery::version() -> Int64
+pub impl Eq for XCUIElementQuery
+pub impl Hash for XCUIElementQuery
+pub impl Show for XCUIElementQuery
+pub impl @Foundation.IsNSObject for XCUIElementQuery
+pub impl @Objc2Runtime.MainThreadOnly for XCUIElementQuery
+pub impl @Objc2Runtime.ObjCObject for XCUIElementQuery
+pub impl IsXCUIElementQuery for XCUIElementQuery
+
+pub struct XCUIElementSnapshot(@Objc2Runtime.Object)
+pub fn XCUIElementSnapshot::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn XCUIElementSnapshot::as_object(Self) -> @Objc2Runtime.Object
+pub fn XCUIElementSnapshot::as_xcuielementattributes(Self) -> XCUIElementAttributes
+pub fn XCUIElementSnapshot::as_xcuielementsnapshot(Self) -> Self
+pub fn[S : @Objc2Runtime.ObjCObject] XCUIElementSnapshot::cast(S) -> Self?
+pub fn XCUIElementSnapshot::children(Self) -> @Foundation.NSArrayOf[Self]
+pub fn XCUIElementSnapshot::dictionary_representation(Self) -> @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSObject]
+pub fn XCUIElementSnapshot::equal(Self, Self) -> Bool
+pub fn XCUIElementSnapshot::from_object(@Objc2Runtime.Object) -> Self
+pub fn XCUIElementSnapshot::hash(Self) -> Int32
+pub fn XCUIElementSnapshot::hash_combine(Self, Hasher) -> Unit
+pub fn XCUIElementSnapshot::not_equal(Self, Self) -> Bool
+pub fn XCUIElementSnapshot::on_children(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSArray?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementSnapshot::on_dictionary_representation(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSDictionary?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementSnapshot::output(Self, &Logger) -> Unit
+pub fn XCUIElementSnapshot::static_class() -> @Objc2Runtime.Class?
+pub fn XCUIElementSnapshot::tap(Self, (Self) -> Unit) -> Self
+pub fn XCUIElementSnapshot::to_string(Self) -> String
+pub impl Eq for XCUIElementSnapshot
+pub impl Hash for XCUIElementSnapshot
+pub impl Show for XCUIElementSnapshot
+pub impl @Objc2Runtime.ObjCObject for XCUIElementSnapshot
+pub impl IsXCUIElementSnapshot for XCUIElementSnapshot
+
+pub struct XCUIElementSnapshotProviding(@Objc2Runtime.Object)
+pub fn XCUIElementSnapshotProviding::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn XCUIElementSnapshotProviding::as_object(Self) -> @Objc2Runtime.Object
+pub fn XCUIElementSnapshotProviding::as_xcuielementsnapshotproviding(Self) -> Self
+pub fn[S : @Objc2Runtime.ObjCObject] XCUIElementSnapshotProviding::cast(S) -> Self?
+pub fn XCUIElementSnapshotProviding::equal(Self, Self) -> Bool
+pub fn XCUIElementSnapshotProviding::from_object(@Objc2Runtime.Object) -> Self
+pub fn XCUIElementSnapshotProviding::hash(Self) -> Int32
+pub fn XCUIElementSnapshotProviding::hash_combine(Self, Hasher) -> Unit
+pub fn XCUIElementSnapshotProviding::not_equal(Self, Self) -> Bool
+pub fn XCUIElementSnapshotProviding::on_snapshot_with_error(@Objc2Runtime.ClassDecl, (Self, @Objc2Runtime.Ptr) -> XCUIElementSnapshot?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementSnapshotProviding::output(Self, &Logger) -> Unit
+pub fn XCUIElementSnapshotProviding::snapshot_with(Self) -> XCUIElementSnapshot raise @Objc2Runtime.CocoaError
+pub fn XCUIElementSnapshotProviding::static_class() -> @Objc2Runtime.Class?
+pub fn XCUIElementSnapshotProviding::tap(Self, (Self) -> Unit) -> Self
+pub fn XCUIElementSnapshotProviding::to_string(Self) -> String
+pub impl Eq for XCUIElementSnapshotProviding
+pub impl Hash for XCUIElementSnapshotProviding
+pub impl Show for XCUIElementSnapshotProviding
+pub impl @Objc2Runtime.ObjCObject for XCUIElementSnapshotProviding
+pub impl IsXCUIElementSnapshotProviding for XCUIElementSnapshotProviding
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct XCUIElementType(UInt64)
+pub fn XCUIElementType::activity_indicator() -> Self
+pub fn XCUIElementType::alert() -> Self
+pub fn XCUIElementType::any() -> Self
+pub fn XCUIElementType::application() -> Self
+pub fn XCUIElementType::browser() -> Self
+pub fn XCUIElementType::button() -> Self
+pub fn XCUIElementType::cell() -> Self
+pub fn XCUIElementType::check_box() -> Self
+pub fn XCUIElementType::collection_view() -> Self
+pub fn XCUIElementType::color_well() -> Self
+pub fn XCUIElementType::combo_box() -> Self
+pub fn XCUIElementType::compare(Self, Self) -> Int32
+pub fn XCUIElementType::date_picker() -> Self
+pub fn XCUIElementType::decrement_arrow() -> Self
+pub fn XCUIElementType::dialog() -> Self
+pub fn XCUIElementType::disclosure_triangle() -> Self
+pub fn XCUIElementType::dock_item() -> Self
+pub fn XCUIElementType::drawer() -> Self
+pub fn XCUIElementType::equal(Self, Self) -> Bool
+pub fn XCUIElementType::from_raw(Int64) -> Self
+pub fn XCUIElementType::grid() -> Self
+pub fn XCUIElementType::group() -> Self
+pub fn XCUIElementType::handle() -> Self
+pub fn XCUIElementType::hash(Self) -> Int32
+pub fn XCUIElementType::hash_combine(Self, Hasher) -> Unit
+pub fn XCUIElementType::help_tag() -> Self
+pub fn XCUIElementType::icon() -> Self
+pub fn XCUIElementType::image() -> Self
+pub fn XCUIElementType::increment_arrow() -> Self
+pub fn XCUIElementType::key() -> Self
+pub fn XCUIElementType::keyboard() -> Self
+pub fn XCUIElementType::layout_area() -> Self
+pub fn XCUIElementType::layout_item() -> Self
+pub fn XCUIElementType::level_indicator() -> Self
+pub fn XCUIElementType::link() -> Self
+pub fn XCUIElementType::map() -> Self
+pub fn XCUIElementType::matte() -> Self
+pub fn XCUIElementType::menu() -> Self
+pub fn XCUIElementType::menu_bar() -> Self
+pub fn XCUIElementType::menu_bar_item() -> Self
+pub fn XCUIElementType::menu_button() -> Self
+pub fn XCUIElementType::menu_item() -> Self
+pub fn XCUIElementType::navigation_bar() -> Self
+pub fn XCUIElementType::not_equal(Self, Self) -> Bool
+pub fn XCUIElementType::op_ge(Self, Self) -> Bool
+pub fn XCUIElementType::op_gt(Self, Self) -> Bool
+pub fn XCUIElementType::op_le(Self, Self) -> Bool
+pub fn XCUIElementType::op_lt(Self, Self) -> Bool
+pub fn XCUIElementType::other() -> Self
+pub fn XCUIElementType::outline() -> Self
+pub fn XCUIElementType::outline_row() -> Self
+pub fn XCUIElementType::output(Self, &Logger) -> Unit
+pub fn XCUIElementType::page_indicator() -> Self
+pub fn XCUIElementType::picker() -> Self
+pub fn XCUIElementType::picker_wheel() -> Self
+pub fn XCUIElementType::pop_up_button() -> Self
+pub fn XCUIElementType::popover() -> Self
+pub fn XCUIElementType::progress_indicator() -> Self
+pub fn XCUIElementType::radio_button() -> Self
+pub fn XCUIElementType::radio_group() -> Self
+pub fn XCUIElementType::rating_indicator() -> Self
+pub fn XCUIElementType::relevance_indicator() -> Self
+pub fn XCUIElementType::ruler() -> Self
+pub fn XCUIElementType::ruler_marker() -> Self
+pub fn XCUIElementType::scroll_bar() -> Self
+pub fn XCUIElementType::scroll_view() -> Self
+pub fn XCUIElementType::search_field() -> Self
+pub fn XCUIElementType::secure_text_field() -> Self
+pub fn XCUIElementType::segmented_control() -> Self
+pub fn XCUIElementType::sheet() -> Self
+pub fn XCUIElementType::slider() -> Self
+pub fn XCUIElementType::split_group() -> Self
+pub fn XCUIElementType::splitter() -> Self
+pub fn XCUIElementType::static_text() -> Self
+pub fn XCUIElementType::status_bar() -> Self
+pub fn XCUIElementType::status_item() -> Self
+pub fn XCUIElementType::stepper() -> Self
+pub fn XCUIElementType::switch() -> Self
+pub fn XCUIElementType::tab() -> Self
+pub fn XCUIElementType::tab_bar() -> Self
+pub fn XCUIElementType::tab_group() -> Self
+pub fn XCUIElementType::table() -> Self
+pub fn XCUIElementType::table_column() -> Self
+pub fn XCUIElementType::table_row() -> Self
+pub fn XCUIElementType::text_field() -> Self
+pub fn XCUIElementType::text_view() -> Self
+pub fn XCUIElementType::timeline() -> Self
+pub fn XCUIElementType::to_raw(Self) -> Int64
+pub fn XCUIElementType::to_repr(Self) -> @debug.Repr
+pub fn XCUIElementType::to_string(Self) -> String
+pub fn XCUIElementType::toggle() -> Self
+pub fn XCUIElementType::toolbar() -> Self
+pub fn XCUIElementType::toolbar_button() -> Self
+pub fn XCUIElementType::touch_bar() -> Self
+pub fn XCUIElementType::value_indicator() -> Self
+pub fn XCUIElementType::web_view() -> Self
+pub fn XCUIElementType::window() -> Self
+pub impl Show for XCUIElementType
+pub impl @Objc2Runtime.CEnum for XCUIElementType
+
+pub struct XCUIElementTypeQueryProvider(@Objc2Runtime.Object)
+pub fn XCUIElementTypeQueryProvider::activity_indicators(Self) -> XCUIElementQuery
+pub fn XCUIElementTypeQueryProvider::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn XCUIElementTypeQueryProvider::alerts(Self) -> XCUIElementQuery
+pub fn XCUIElementTypeQueryProvider::as_object(Self) -> @Objc2Runtime.Object
+pub fn XCUIElementTypeQueryProvider::as_xcuielementtypequeryprovider(Self) -> Self
+pub fn XCUIElementTypeQueryProvider::browsers(Self) -> XCUIElementQuery
+pub fn XCUIElementTypeQueryProvider::buttons(Self) -> XCUIElementQuery
+pub fn[S : @Objc2Runtime.ObjCObject] XCUIElementTypeQueryProvider::cast(S) -> Self?
+pub fn XCUIElementTypeQueryProvider::cells(Self) -> XCUIElementQuery
+pub fn XCUIElementTypeQueryProvider::check_boxes(Self) -> XCUIElementQuery
+pub fn XCUIElementTypeQueryProvider::collection_views(Self) -> XCUIElementQuery
+pub fn XCUIElementTypeQueryProvider::color_wells(Self) -> XCUIElementQuery
+pub fn XCUIElementTypeQueryProvider::combo_boxes(Self) -> XCUIElementQuery
+pub fn XCUIElementTypeQueryProvider::date_pickers(Self) -> XCUIElementQuery
+pub fn XCUIElementTypeQueryProvider::decrement_arrows(Self) -> XCUIElementQuery
+pub fn XCUIElementTypeQueryProvider::dialogs(Self) -> XCUIElementQuery
+pub fn XCUIElementTypeQueryProvider::disclosed_child_rows(Self) -> XCUIElementQuery
+pub fn XCUIElementTypeQueryProvider::disclosure_triangles(Self) -> XCUIElementQuery
+pub fn XCUIElementTypeQueryProvider::dock_items(Self) -> XCUIElementQuery
+pub fn XCUIElementTypeQueryProvider::drawers(Self) -> XCUIElementQuery
+pub fn XCUIElementTypeQueryProvider::equal(Self, Self) -> Bool
+pub fn XCUIElementTypeQueryProvider::first_match(Self) -> XCUIElement
+pub fn XCUIElementTypeQueryProvider::from_object(@Objc2Runtime.Object) -> Self
+pub fn XCUIElementTypeQueryProvider::grids(Self) -> XCUIElementQuery
+pub fn XCUIElementTypeQueryProvider::groups(Self) -> XCUIElementQuery
+pub fn XCUIElementTypeQueryProvider::handles(Self) -> XCUIElementQuery
+pub fn XCUIElementTypeQueryProvider::hash(Self) -> Int32
+pub fn XCUIElementTypeQueryProvider::hash_combine(Self, Hasher) -> Unit
+pub fn XCUIElementTypeQueryProvider::help_tags(Self) -> XCUIElementQuery
+pub fn XCUIElementTypeQueryProvider::icons(Self) -> XCUIElementQuery
+pub fn XCUIElementTypeQueryProvider::images(Self) -> XCUIElementQuery
+pub fn XCUIElementTypeQueryProvider::increment_arrows(Self) -> XCUIElementQuery
+pub fn XCUIElementTypeQueryProvider::keyboards(Self) -> XCUIElementQuery
+pub fn XCUIElementTypeQueryProvider::keys(Self) -> XCUIElementQuery
+pub fn XCUIElementTypeQueryProvider::layout_areas(Self) -> XCUIElementQuery
+pub fn XCUIElementTypeQueryProvider::layout_items(Self) -> XCUIElementQuery
+pub fn XCUIElementTypeQueryProvider::level_indicators(Self) -> XCUIElementQuery
+pub fn XCUIElementTypeQueryProvider::links(Self) -> XCUIElementQuery
+pub fn XCUIElementTypeQueryProvider::maps(Self) -> XCUIElementQuery
+pub fn XCUIElementTypeQueryProvider::mattes(Self) -> XCUIElementQuery
+pub fn XCUIElementTypeQueryProvider::menu_bar_items(Self) -> XCUIElementQuery
+pub fn XCUIElementTypeQueryProvider::menu_bars(Self) -> XCUIElementQuery
+pub fn XCUIElementTypeQueryProvider::menu_buttons(Self) -> XCUIElementQuery
+pub fn XCUIElementTypeQueryProvider::menu_items(Self) -> XCUIElementQuery
+pub fn XCUIElementTypeQueryProvider::menus(Self) -> XCUIElementQuery
+pub fn XCUIElementTypeQueryProvider::navigation_bars(Self) -> XCUIElementQuery
+pub fn XCUIElementTypeQueryProvider::not_equal(Self, Self) -> Bool
+pub fn XCUIElementTypeQueryProvider::on_activity_indicators(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementQuery?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::on_alerts(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementQuery?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::on_browsers(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementQuery?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::on_buttons(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementQuery?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::on_cells(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementQuery?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::on_check_boxes(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementQuery?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::on_collection_views(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementQuery?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::on_color_wells(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementQuery?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::on_combo_boxes(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementQuery?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::on_date_pickers(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementQuery?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::on_decrement_arrows(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementQuery?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::on_dialogs(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementQuery?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::on_disclosed_child_rows(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementQuery?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::on_disclosure_triangles(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementQuery?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::on_dock_items(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementQuery?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::on_drawers(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementQuery?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::on_first_match(@Objc2Runtime.ClassDecl, (Self) -> XCUIElement?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::on_grids(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementQuery?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::on_groups(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementQuery?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::on_handles(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementQuery?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::on_help_tags(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementQuery?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::on_icons(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementQuery?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::on_images(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementQuery?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::on_increment_arrows(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementQuery?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::on_keyboards(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementQuery?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::on_keys(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementQuery?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::on_layout_areas(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementQuery?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::on_layout_items(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementQuery?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::on_level_indicators(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementQuery?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::on_links(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementQuery?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::on_maps(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementQuery?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::on_mattes(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementQuery?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::on_menu_bar_items(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementQuery?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::on_menu_bars(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementQuery?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::on_menu_buttons(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementQuery?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::on_menu_items(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementQuery?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::on_menus(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementQuery?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::on_navigation_bars(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementQuery?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::on_other_elements(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementQuery?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::on_outline_rows(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementQuery?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::on_outlines(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementQuery?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::on_page_indicators(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementQuery?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::on_picker_wheels(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementQuery?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::on_pickers(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementQuery?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::on_pop_up_buttons(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementQuery?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::on_popovers(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementQuery?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::on_progress_indicators(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementQuery?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::on_radio_buttons(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementQuery?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::on_radio_groups(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementQuery?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::on_rating_indicators(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementQuery?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::on_relevance_indicators(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementQuery?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::on_ruler_markers(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementQuery?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::on_rulers(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementQuery?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::on_scroll_bars(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementQuery?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::on_scroll_views(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementQuery?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::on_search_fields(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementQuery?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::on_secure_text_fields(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementQuery?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::on_segmented_controls(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementQuery?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::on_sheets(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementQuery?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::on_sliders(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementQuery?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::on_split_groups(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementQuery?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::on_splitters(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementQuery?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::on_static_texts(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementQuery?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::on_status_bars(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementQuery?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::on_status_items(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementQuery?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::on_steppers(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementQuery?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::on_switches(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementQuery?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::on_tab_bars(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementQuery?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::on_tab_groups(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementQuery?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::on_table_columns(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementQuery?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::on_table_rows(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementQuery?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::on_tables(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementQuery?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::on_tabs(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementQuery?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::on_text_fields(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementQuery?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::on_text_views(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementQuery?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::on_timelines(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementQuery?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::on_toggles(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementQuery?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::on_toolbar_buttons(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementQuery?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::on_toolbars(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementQuery?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::on_touch_bars(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementQuery?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::on_value_indicators(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementQuery?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::on_web_views(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementQuery?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::on_windows(@Objc2Runtime.ClassDecl, (Self) -> XCUIElementQuery?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIElementTypeQueryProvider::other_elements(Self) -> XCUIElementQuery
+pub fn XCUIElementTypeQueryProvider::outline_rows(Self) -> XCUIElementQuery
+pub fn XCUIElementTypeQueryProvider::outlines(Self) -> XCUIElementQuery
+pub fn XCUIElementTypeQueryProvider::output(Self, &Logger) -> Unit
+pub fn XCUIElementTypeQueryProvider::page_indicators(Self) -> XCUIElementQuery
+pub fn XCUIElementTypeQueryProvider::picker_wheels(Self) -> XCUIElementQuery
+pub fn XCUIElementTypeQueryProvider::pickers(Self) -> XCUIElementQuery
+pub fn XCUIElementTypeQueryProvider::pop_up_buttons(Self) -> XCUIElementQuery
+pub fn XCUIElementTypeQueryProvider::popovers(Self) -> XCUIElementQuery
+pub fn XCUIElementTypeQueryProvider::progress_indicators(Self) -> XCUIElementQuery
+pub fn XCUIElementTypeQueryProvider::radio_buttons(Self) -> XCUIElementQuery
+pub fn XCUIElementTypeQueryProvider::radio_groups(Self) -> XCUIElementQuery
+pub fn XCUIElementTypeQueryProvider::rating_indicators(Self) -> XCUIElementQuery
+pub fn XCUIElementTypeQueryProvider::relevance_indicators(Self) -> XCUIElementQuery
+pub fn XCUIElementTypeQueryProvider::ruler_markers(Self) -> XCUIElementQuery
+pub fn XCUIElementTypeQueryProvider::rulers(Self) -> XCUIElementQuery
+pub fn XCUIElementTypeQueryProvider::scroll_bars(Self) -> XCUIElementQuery
+pub fn XCUIElementTypeQueryProvider::scroll_views(Self) -> XCUIElementQuery
+pub fn XCUIElementTypeQueryProvider::search_fields(Self) -> XCUIElementQuery
+pub fn XCUIElementTypeQueryProvider::secure_text_fields(Self) -> XCUIElementQuery
+pub fn XCUIElementTypeQueryProvider::segmented_controls(Self) -> XCUIElementQuery
+pub fn XCUIElementTypeQueryProvider::sheets(Self) -> XCUIElementQuery
+pub fn XCUIElementTypeQueryProvider::sliders(Self) -> XCUIElementQuery
+pub fn XCUIElementTypeQueryProvider::split_groups(Self) -> XCUIElementQuery
+pub fn XCUIElementTypeQueryProvider::splitters(Self) -> XCUIElementQuery
+pub fn XCUIElementTypeQueryProvider::static_class() -> @Objc2Runtime.Class?
+pub fn XCUIElementTypeQueryProvider::static_texts(Self) -> XCUIElementQuery
+pub fn XCUIElementTypeQueryProvider::status_bars(Self) -> XCUIElementQuery
+pub fn XCUIElementTypeQueryProvider::status_items(Self) -> XCUIElementQuery
+pub fn XCUIElementTypeQueryProvider::steppers(Self) -> XCUIElementQuery
+pub fn XCUIElementTypeQueryProvider::switches(Self) -> XCUIElementQuery
+pub fn XCUIElementTypeQueryProvider::tab_bars(Self) -> XCUIElementQuery
+pub fn XCUIElementTypeQueryProvider::tab_groups(Self) -> XCUIElementQuery
+pub fn XCUIElementTypeQueryProvider::table_columns(Self) -> XCUIElementQuery
+pub fn XCUIElementTypeQueryProvider::table_rows(Self) -> XCUIElementQuery
+pub fn XCUIElementTypeQueryProvider::tables(Self) -> XCUIElementQuery
+pub fn XCUIElementTypeQueryProvider::tabs(Self) -> XCUIElementQuery
+pub fn XCUIElementTypeQueryProvider::tap(Self, (Self) -> Unit) -> Self
+pub fn XCUIElementTypeQueryProvider::text_fields(Self) -> XCUIElementQuery
+pub fn XCUIElementTypeQueryProvider::text_views(Self) -> XCUIElementQuery
+pub fn XCUIElementTypeQueryProvider::timelines(Self) -> XCUIElementQuery
+pub fn XCUIElementTypeQueryProvider::to_string(Self) -> String
+pub fn XCUIElementTypeQueryProvider::toggles(Self) -> XCUIElementQuery
+pub fn XCUIElementTypeQueryProvider::toolbar_buttons(Self) -> XCUIElementQuery
+pub fn XCUIElementTypeQueryProvider::toolbars(Self) -> XCUIElementQuery
+pub fn XCUIElementTypeQueryProvider::touch_bars(Self) -> XCUIElementQuery
+pub fn XCUIElementTypeQueryProvider::value_indicators(Self) -> XCUIElementQuery
+pub fn XCUIElementTypeQueryProvider::web_views(Self) -> XCUIElementQuery
+pub fn XCUIElementTypeQueryProvider::windows(Self) -> XCUIElementQuery
+pub impl Eq for XCUIElementTypeQueryProvider
+pub impl Hash for XCUIElementTypeQueryProvider
+pub impl Show for XCUIElementTypeQueryProvider
+pub impl @Objc2Runtime.ObjCObject for XCUIElementTypeQueryProvider
+pub impl IsXCUIElementTypeQueryProvider for XCUIElementTypeQueryProvider
+
+pub enum XCUIKeyModifierFlags {
+}
+pub fn XCUIKeyModifierFlags::alpha_shift() -> @Objc2Runtime.Bitflags[Self]
+pub fn XCUIKeyModifierFlags::alternate() -> @Objc2Runtime.Bitflags[Self]
+pub fn XCUIKeyModifierFlags::caps_lock() -> @Objc2Runtime.Bitflags[Self]
+pub fn XCUIKeyModifierFlags::command() -> @Objc2Runtime.Bitflags[Self]
+pub fn XCUIKeyModifierFlags::control() -> @Objc2Runtime.Bitflags[Self]
+pub fn XCUIKeyModifierFlags::function() -> @Objc2Runtime.Bitflags[Self]
+pub fn XCUIKeyModifierFlags::none() -> @Objc2Runtime.Bitflags[Self]
+pub fn XCUIKeyModifierFlags::option() -> @Objc2Runtime.Bitflags[Self]
+pub fn XCUIKeyModifierFlags::shift() -> @Objc2Runtime.Bitflags[Self]
+
+pub struct XCUILocation(@Objc2Runtime.Object)
+pub fn XCUILocation::access_instance_variables_directly() -> Bool
+pub fn XCUILocation::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn XCUILocation::alloc() -> Self
+pub fn XCUILocation::as_nsobject(Self) -> @Foundation.NSObject
+pub fn XCUILocation::as_object(Self) -> @Objc2Runtime.Object
+pub fn XCUILocation::as_xcuilocation(Self) -> Self
+pub fn[S : @Foundation.ToNSString] XCUILocation::automatically_notifies_observers_for_key(S) -> Bool
+pub fn XCUILocation::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn XCUILocation::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] XCUILocation::cast(S) -> Self?
+pub fn XCUILocation::class() -> @Objc2Runtime.Class
+pub fn XCUILocation::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn XCUILocation::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn XCUILocation::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn XCUILocation::debug_description(Self) -> String
+pub fn XCUILocation::description() -> String?
+pub fn XCUILocation::equal(Self, Self) -> Bool
+pub fn XCUILocation::from_object(@Objc2Runtime.Object) -> Self
+pub fn XCUILocation::hash() -> UInt64
+pub fn XCUILocation::hash_combine(Self, Hasher) -> Unit
+pub fn XCUILocation::init_with_location(Self, @Foundation.NSObject) -> Self
+pub fn XCUILocation::initialize() -> Unit
+pub fn XCUILocation::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn XCUILocation::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn XCUILocation::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] XCUILocation::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn XCUILocation::load() -> Unit
+pub fn XCUILocation::location(Self) -> @Foundation.NSObject
+pub fn XCUILocation::new_with_location(@Foundation.NSObject) -> Self
+pub fn XCUILocation::not_equal(Self, Self) -> Bool
+pub fn XCUILocation::output(Self, &Logger) -> Unit
+pub fn XCUILocation::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn XCUILocation::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] XCUILocation::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn XCUILocation::set_version(Int64) -> Unit
+pub fn XCUILocation::static_class() -> @Objc2Runtime.Class?
+pub fn XCUILocation::superclass() -> @Objc2Runtime.Class
+pub fn XCUILocation::tap(Self, (Self) -> Unit) -> Self
+pub fn XCUILocation::to_string(Self) -> String
+pub fn XCUILocation::use_stored_accessor() -> Bool
+pub fn XCUILocation::version() -> Int64
+pub impl Eq for XCUILocation
+pub impl Hash for XCUILocation
+pub impl Show for XCUILocation
+pub impl @Foundation.IsNSObject for XCUILocation
+pub impl @Objc2Runtime.ObjCObject for XCUILocation
+pub impl IsXCUILocation for XCUILocation
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct XCUIProtectedResource(Int64)
+pub fn XCUIProtectedResource::apple_events() -> Self
+pub fn XCUIProtectedResource::bluetooth() -> Self
+pub fn XCUIProtectedResource::calendar() -> Self
+pub fn XCUIProtectedResource::camera() -> Self
+pub fn XCUIProtectedResource::compare(Self, Self) -> Int32
+pub fn XCUIProtectedResource::contacts() -> Self
+pub fn XCUIProtectedResource::equal(Self, Self) -> Bool
+pub fn XCUIProtectedResource::focus() -> Self
+pub fn XCUIProtectedResource::from_raw(Int64) -> Self
+pub fn XCUIProtectedResource::hash(Self) -> Int32
+pub fn XCUIProtectedResource::hash_combine(Self, Hasher) -> Unit
+pub fn XCUIProtectedResource::health() -> Self
+pub fn XCUIProtectedResource::home_kit() -> Self
+pub fn XCUIProtectedResource::keyboard_network() -> Self
+pub fn XCUIProtectedResource::local_network() -> Self
+pub fn XCUIProtectedResource::location() -> Self
+pub fn XCUIProtectedResource::media_library() -> Self
+pub fn XCUIProtectedResource::microphone() -> Self
+pub fn XCUIProtectedResource::network_volumes() -> Self
+pub fn XCUIProtectedResource::not_equal(Self, Self) -> Bool
+pub fn XCUIProtectedResource::op_ge(Self, Self) -> Bool
+pub fn XCUIProtectedResource::op_gt(Self, Self) -> Bool
+pub fn XCUIProtectedResource::op_le(Self, Self) -> Bool
+pub fn XCUIProtectedResource::op_lt(Self, Self) -> Bool
+pub fn XCUIProtectedResource::output(Self, &Logger) -> Unit
+pub fn XCUIProtectedResource::photos() -> Self
+pub fn XCUIProtectedResource::reminders() -> Self
+pub fn XCUIProtectedResource::removable_volumes() -> Self
+pub fn XCUIProtectedResource::system_root_directory() -> Self
+pub fn XCUIProtectedResource::to_raw(Self) -> Int64
+pub fn XCUIProtectedResource::to_repr(Self) -> @debug.Repr
+pub fn XCUIProtectedResource::to_string(Self) -> String
+pub fn XCUIProtectedResource::user_desktop_directory() -> Self
+pub fn XCUIProtectedResource::user_documents_directory() -> Self
+pub fn XCUIProtectedResource::user_downloads_directory() -> Self
+pub fn XCUIProtectedResource::user_tracking() -> Self
+pub impl Show for XCUIProtectedResource
+pub impl @Objc2Runtime.CEnum for XCUIProtectedResource
+
+pub struct XCUIRemote(@Objc2Runtime.Object)
+pub fn XCUIRemote::access_instance_variables_directly() -> Bool
+pub fn XCUIRemote::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn XCUIRemote::alloc() -> Self
+pub fn XCUIRemote::as_nsobject(Self) -> @Foundation.NSObject
+pub fn XCUIRemote::as_object(Self) -> @Objc2Runtime.Object
+pub fn XCUIRemote::as_xcuiremote(Self) -> Self
+pub fn[S : @Foundation.ToNSString] XCUIRemote::automatically_notifies_observers_for_key(S) -> Bool
+pub fn XCUIRemote::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn XCUIRemote::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] XCUIRemote::cast(S) -> Self?
+pub fn XCUIRemote::class() -> @Objc2Runtime.Class
+pub fn XCUIRemote::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn XCUIRemote::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn XCUIRemote::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn XCUIRemote::debug_description() -> String?
+pub fn XCUIRemote::description() -> String?
+pub fn XCUIRemote::equal(Self, Self) -> Bool
+pub fn XCUIRemote::from_object(@Objc2Runtime.Object) -> Self
+pub fn XCUIRemote::hash() -> UInt64
+pub fn XCUIRemote::hash_combine(Self, Hasher) -> Unit
+pub fn XCUIRemote::initialize() -> Unit
+pub fn XCUIRemote::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn XCUIRemote::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn XCUIRemote::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] XCUIRemote::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn XCUIRemote::load() -> Unit
+pub fn XCUIRemote::not_equal(Self, Self) -> Bool
+pub fn XCUIRemote::output(Self, &Logger) -> Unit
+pub fn XCUIRemote::press_button(Self, XCUIRemoteButton) -> Unit
+pub fn XCUIRemote::press_button_for_duration(Self, XCUIRemoteButton, Double) -> Unit
+pub fn XCUIRemote::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn XCUIRemote::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] XCUIRemote::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn XCUIRemote::set_version(Int64) -> Unit
+pub fn XCUIRemote::shared_remote() -> Self
+pub fn XCUIRemote::static_class() -> @Objc2Runtime.Class?
+pub fn XCUIRemote::superclass() -> @Objc2Runtime.Class
+pub fn XCUIRemote::tap(Self, (Self) -> Unit) -> Self
+pub fn XCUIRemote::to_string(Self) -> String
+pub fn XCUIRemote::use_stored_accessor() -> Bool
+pub fn XCUIRemote::version() -> Int64
+pub impl Eq for XCUIRemote
+pub impl Hash for XCUIRemote
+pub impl Show for XCUIRemote
+pub impl @Foundation.IsNSObject for XCUIRemote
+pub impl @Objc2Runtime.ObjCObject for XCUIRemote
+pub impl IsXCUIRemote for XCUIRemote
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct XCUIRemoteButton(UInt64)
+pub fn XCUIRemoteButton::compare(Self, Self) -> Int32
+pub fn XCUIRemoteButton::down() -> Self
+pub fn XCUIRemoteButton::equal(Self, Self) -> Bool
+pub fn XCUIRemoteButton::four_colors() -> Self
+pub fn XCUIRemoteButton::from_raw(Int64) -> Self
+pub fn XCUIRemoteButton::guide() -> Self
+pub fn XCUIRemoteButton::hash(Self) -> Int32
+pub fn XCUIRemoteButton::hash_combine(Self, Hasher) -> Unit
+pub fn XCUIRemoteButton::home() -> Self
+pub fn XCUIRemoteButton::left() -> Self
+pub fn XCUIRemoteButton::menu() -> Self
+pub fn XCUIRemoteButton::not_equal(Self, Self) -> Bool
+pub fn XCUIRemoteButton::one_two_three() -> Self
+pub fn XCUIRemoteButton::op_ge(Self, Self) -> Bool
+pub fn XCUIRemoteButton::op_gt(Self, Self) -> Bool
+pub fn XCUIRemoteButton::op_le(Self, Self) -> Bool
+pub fn XCUIRemoteButton::op_lt(Self, Self) -> Bool
+pub fn XCUIRemoteButton::output(Self, &Logger) -> Unit
+pub fn XCUIRemoteButton::page_down() -> Self
+pub fn XCUIRemoteButton::page_up() -> Self
+pub fn XCUIRemoteButton::play_pause() -> Self
+pub fn XCUIRemoteButton::right() -> Self
+pub fn XCUIRemoteButton::select() -> Self
+pub fn XCUIRemoteButton::to_raw(Self) -> Int64
+pub fn XCUIRemoteButton::to_repr(Self) -> @debug.Repr
+pub fn XCUIRemoteButton::to_string(Self) -> String
+pub fn XCUIRemoteButton::tv_provider() -> Self
+pub fn XCUIRemoteButton::up() -> Self
+pub impl Show for XCUIRemoteButton
+pub impl @Objc2Runtime.CEnum for XCUIRemoteButton
+
+pub struct XCUIScreen(@Objc2Runtime.Object)
+pub fn XCUIScreen::access_instance_variables_directly() -> Bool
+pub fn XCUIScreen::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn XCUIScreen::alloc() -> Self
+pub fn XCUIScreen::as_nsobject(Self) -> @Foundation.NSObject
+pub fn XCUIScreen::as_object(Self) -> @Objc2Runtime.Object
+pub fn XCUIScreen::as_xcuiscreen(Self) -> Self
+pub fn XCUIScreen::as_xcuiscreenshotproviding(Self) -> XCUIScreenshotProviding
+pub fn[S : @Foundation.ToNSString] XCUIScreen::automatically_notifies_observers_for_key(S) -> Bool
+pub fn XCUIScreen::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn XCUIScreen::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] XCUIScreen::cast(S) -> Self?
+pub fn XCUIScreen::class() -> @Objc2Runtime.Class
+pub fn XCUIScreen::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn XCUIScreen::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn XCUIScreen::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn XCUIScreen::debug_description() -> String?
+pub fn XCUIScreen::description() -> String?
+pub fn XCUIScreen::equal(Self, Self) -> Bool
+pub fn XCUIScreen::from_object(@Objc2Runtime.Object) -> Self
+pub fn XCUIScreen::hash() -> UInt64
+pub fn XCUIScreen::hash_combine(Self, Hasher) -> Unit
+pub fn XCUIScreen::initialize() -> Unit
+pub fn XCUIScreen::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn XCUIScreen::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn XCUIScreen::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] XCUIScreen::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn XCUIScreen::load() -> Unit
+pub fn XCUIScreen::main_screen() -> Self
+pub fn XCUIScreen::not_equal(Self, Self) -> Bool
+pub fn XCUIScreen::output(Self, &Logger) -> Unit
+pub fn XCUIScreen::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn XCUIScreen::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn XCUIScreen::screens() -> @Foundation.NSArrayOf[Self]
+pub fn[S : @Foundation.ToNSString] XCUIScreen::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn XCUIScreen::set_version(Int64) -> Unit
+pub fn XCUIScreen::static_class() -> @Objc2Runtime.Class?
+pub fn XCUIScreen::superclass() -> @Objc2Runtime.Class
+pub fn XCUIScreen::tap(Self, (Self) -> Unit) -> Self
+pub fn XCUIScreen::to_string(Self) -> String
+pub fn XCUIScreen::use_stored_accessor() -> Bool
+pub fn XCUIScreen::version() -> Int64
+pub impl Eq for XCUIScreen
+pub impl Hash for XCUIScreen
+pub impl Show for XCUIScreen
+pub impl @Foundation.IsNSObject for XCUIScreen
+pub impl @Objc2Runtime.ObjCObject for XCUIScreen
+pub impl IsXCUIScreen for XCUIScreen
+
+pub struct XCUIScreenshot(@Objc2Runtime.Object)
+pub fn XCUIScreenshot::access_instance_variables_directly() -> Bool
+pub fn XCUIScreenshot::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn XCUIScreenshot::alloc() -> Self
+pub fn XCUIScreenshot::as_nsobject(Self) -> @Foundation.NSObject
+pub fn XCUIScreenshot::as_object(Self) -> @Objc2Runtime.Object
+pub fn XCUIScreenshot::as_xcuiscreenshot(Self) -> Self
+pub fn[S : @Foundation.ToNSString] XCUIScreenshot::automatically_notifies_observers_for_key(S) -> Bool
+pub fn XCUIScreenshot::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn XCUIScreenshot::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] XCUIScreenshot::cast(S) -> Self?
+pub fn XCUIScreenshot::class() -> @Objc2Runtime.Class
+pub fn XCUIScreenshot::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn XCUIScreenshot::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn XCUIScreenshot::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn XCUIScreenshot::debug_description() -> String?
+pub fn XCUIScreenshot::description() -> String?
+pub fn XCUIScreenshot::equal(Self, Self) -> Bool
+pub fn XCUIScreenshot::from_object(@Objc2Runtime.Object) -> Self
+pub fn XCUIScreenshot::hash() -> UInt64
+pub fn XCUIScreenshot::hash_combine(Self, Hasher) -> Unit
+pub fn XCUIScreenshot::image(Self) -> @Foundation.NSObject
+pub fn XCUIScreenshot::initialize() -> Unit
+pub fn XCUIScreenshot::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn XCUIScreenshot::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn XCUIScreenshot::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] XCUIScreenshot::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn XCUIScreenshot::load() -> Unit
+pub fn XCUIScreenshot::not_equal(Self, Self) -> Bool
+pub fn XCUIScreenshot::output(Self, &Logger) -> Unit
+pub fn XCUIScreenshot::png_representation(Self) -> @Foundation.NSData
+pub fn XCUIScreenshot::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn XCUIScreenshot::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] XCUIScreenshot::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn XCUIScreenshot::set_version(Int64) -> Unit
+pub fn XCUIScreenshot::static_class() -> @Objc2Runtime.Class?
+pub fn XCUIScreenshot::superclass() -> @Objc2Runtime.Class
+pub fn XCUIScreenshot::tap(Self, (Self) -> Unit) -> Self
+pub fn XCUIScreenshot::to_string(Self) -> String
+pub fn XCUIScreenshot::use_stored_accessor() -> Bool
+pub fn XCUIScreenshot::version() -> Int64
+pub impl Eq for XCUIScreenshot
+pub impl Hash for XCUIScreenshot
+pub impl Show for XCUIScreenshot
+pub impl @Foundation.IsNSObject for XCUIScreenshot
+pub impl @Objc2Runtime.ObjCObject for XCUIScreenshot
+pub impl IsXCUIScreenshot for XCUIScreenshot
+
+pub struct XCUIScreenshotProviding(@Objc2Runtime.Object)
+pub fn XCUIScreenshotProviding::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn XCUIScreenshotProviding::as_object(Self) -> @Objc2Runtime.Object
+pub fn XCUIScreenshotProviding::as_xcuiscreenshotproviding(Self) -> Self
+pub fn[S : @Objc2Runtime.ObjCObject] XCUIScreenshotProviding::cast(S) -> Self?
+pub fn XCUIScreenshotProviding::equal(Self, Self) -> Bool
+pub fn XCUIScreenshotProviding::from_object(@Objc2Runtime.Object) -> Self
+pub fn XCUIScreenshotProviding::hash(Self) -> Int32
+pub fn XCUIScreenshotProviding::hash_combine(Self, Hasher) -> Unit
+pub fn XCUIScreenshotProviding::not_equal(Self, Self) -> Bool
+pub fn XCUIScreenshotProviding::on_screenshot(@Objc2Runtime.ClassDecl, (Self) -> XCUIScreenshot?) -> @Objc2Runtime.ClassDecl
+pub fn XCUIScreenshotProviding::output(Self, &Logger) -> Unit
+pub fn XCUIScreenshotProviding::screenshot(Self) -> XCUIScreenshot
+pub fn XCUIScreenshotProviding::static_class() -> @Objc2Runtime.Class?
+pub fn XCUIScreenshotProviding::tap(Self, (Self) -> Unit) -> Self
+pub fn XCUIScreenshotProviding::to_string(Self) -> String
+pub impl Eq for XCUIScreenshotProviding
+pub impl Hash for XCUIScreenshotProviding
+pub impl Show for XCUIScreenshotProviding
+pub impl @Objc2Runtime.ObjCObject for XCUIScreenshotProviding
+pub impl IsXCUIScreenshotProviding for XCUIScreenshotProviding
+
+pub struct XCUISiriService(@Objc2Runtime.Object)
+pub fn XCUISiriService::access_instance_variables_directly() -> Bool
+pub fn[S : @Foundation.ToNSString] XCUISiriService::activate_with_voice_recognition_text(Self, S) -> Unit
+pub fn XCUISiriService::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn XCUISiriService::alloc() -> Self
+pub fn XCUISiriService::as_nsobject(Self) -> @Foundation.NSObject
+pub fn XCUISiriService::as_object(Self) -> @Objc2Runtime.Object
+pub fn XCUISiriService::as_xcuielementtypequeryprovider(Self) -> XCUIElementTypeQueryProvider
+pub fn XCUISiriService::as_xcuisiriservice(Self) -> Self
+pub fn[S : @Foundation.ToNSString] XCUISiriService::automatically_notifies_observers_for_key(S) -> Bool
+pub fn XCUISiriService::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn XCUISiriService::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] XCUISiriService::cast(S) -> Self?
+pub fn XCUISiriService::class() -> @Objc2Runtime.Class
+pub fn XCUISiriService::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn XCUISiriService::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn XCUISiriService::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn XCUISiriService::debug_description(Self) -> String
+pub fn XCUISiriService::description() -> String?
+pub fn XCUISiriService::equal(Self, Self) -> Bool
+pub fn XCUISiriService::from_object(@Objc2Runtime.Object) -> Self
+pub fn XCUISiriService::hash() -> UInt64
+pub fn XCUISiriService::hash_combine(Self, Hasher) -> Unit
+pub fn XCUISiriService::initialize() -> Unit
+pub fn XCUISiriService::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn XCUISiriService::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn XCUISiriService::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] XCUISiriService::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn XCUISiriService::load() -> Unit
+pub fn XCUISiriService::not_equal(Self, Self) -> Bool
+pub fn XCUISiriService::output(Self, &Logger) -> Unit
+pub fn XCUISiriService::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn XCUISiriService::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] XCUISiriService::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn XCUISiriService::set_version(Int64) -> Unit
+pub fn XCUISiriService::static_class() -> @Objc2Runtime.Class?
+pub fn XCUISiriService::superclass() -> @Objc2Runtime.Class
+pub fn XCUISiriService::tap(Self, (Self) -> Unit) -> Self
+pub fn XCUISiriService::to_string(Self) -> String
+pub fn XCUISiriService::use_stored_accessor() -> Bool
+pub fn XCUISiriService::version() -> Int64
+pub impl Eq for XCUISiriService
+pub impl Hash for XCUISiriService
+pub impl Show for XCUISiriService
+pub impl @Foundation.IsNSObject for XCUISiriService
+pub impl @Objc2Runtime.ObjCObject for XCUISiriService
+pub impl IsXCUISiriService for XCUISiriService
+
+pub struct XCUISystem(@Objc2Runtime.Object)
+pub fn XCUISystem::access_instance_variables_directly() -> Bool
+pub fn XCUISystem::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn XCUISystem::alloc() -> Self
+pub fn XCUISystem::as_nsobject(Self) -> @Foundation.NSObject
+pub fn XCUISystem::as_object(Self) -> @Objc2Runtime.Object
+pub fn XCUISystem::as_xcuisystem(Self) -> Self
+pub fn[S : @Foundation.ToNSString] XCUISystem::automatically_notifies_observers_for_key(S) -> Bool
+pub fn XCUISystem::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn XCUISystem::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] XCUISystem::cast(S) -> Self?
+pub fn XCUISystem::class() -> @Objc2Runtime.Class
+pub fn XCUISystem::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn XCUISystem::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn XCUISystem::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn XCUISystem::debug_description() -> String?
+pub fn XCUISystem::description() -> String?
+pub fn XCUISystem::equal(Self, Self) -> Bool
+pub fn XCUISystem::from_object(@Objc2Runtime.Object) -> Self
+pub fn XCUISystem::hash() -> UInt64
+pub fn XCUISystem::hash_combine(Self, Hasher) -> Unit
+pub fn XCUISystem::initialize() -> Unit
+pub fn XCUISystem::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn XCUISystem::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn XCUISystem::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] XCUISystem::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn XCUISystem::load() -> Unit
+pub fn XCUISystem::not_equal(Self, Self) -> Bool
+pub fn XCUISystem::open_url(Self, @Foundation.NSURL) -> Unit
+pub fn XCUISystem::output(Self, &Logger) -> Unit
+pub fn XCUISystem::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn XCUISystem::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] XCUISystem::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn XCUISystem::set_version(Int64) -> Unit
+pub fn XCUISystem::static_class() -> @Objc2Runtime.Class?
+pub fn XCUISystem::superclass() -> @Objc2Runtime.Class
+pub fn XCUISystem::tap(Self, (Self) -> Unit) -> Self
+pub fn XCUISystem::to_string(Self) -> String
+pub fn XCUISystem::use_stored_accessor() -> Bool
+pub fn XCUISystem::version() -> Int64
+pub impl Eq for XCUISystem
+pub impl Hash for XCUISystem
+pub impl Show for XCUISystem
+pub impl @Foundation.IsNSObject for XCUISystem
+pub impl @Objc2Runtime.ObjCObject for XCUISystem
+pub impl IsXCUISystem for XCUISystem
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct XCUIUserInterfaceSizeClass(Int64)
+pub fn XCUIUserInterfaceSizeClass::compact() -> Self
+pub fn XCUIUserInterfaceSizeClass::compare(Self, Self) -> Int32
+pub fn XCUIUserInterfaceSizeClass::equal(Self, Self) -> Bool
+pub fn XCUIUserInterfaceSizeClass::from_raw(Int64) -> Self
+pub fn XCUIUserInterfaceSizeClass::hash(Self) -> Int32
+pub fn XCUIUserInterfaceSizeClass::hash_combine(Self, Hasher) -> Unit
+pub fn XCUIUserInterfaceSizeClass::not_equal(Self, Self) -> Bool
+pub fn XCUIUserInterfaceSizeClass::op_ge(Self, Self) -> Bool
+pub fn XCUIUserInterfaceSizeClass::op_gt(Self, Self) -> Bool
+pub fn XCUIUserInterfaceSizeClass::op_le(Self, Self) -> Bool
+pub fn XCUIUserInterfaceSizeClass::op_lt(Self, Self) -> Bool
+pub fn XCUIUserInterfaceSizeClass::output(Self, &Logger) -> Unit
+pub fn XCUIUserInterfaceSizeClass::regular() -> Self
+pub fn XCUIUserInterfaceSizeClass::to_raw(Self) -> Int64
+pub fn XCUIUserInterfaceSizeClass::to_repr(Self) -> @debug.Repr
+pub fn XCUIUserInterfaceSizeClass::to_string(Self) -> String
+pub fn XCUIUserInterfaceSizeClass::unspecified() -> Self
+pub impl Show for XCUIUserInterfaceSizeClass
+pub impl @Objc2Runtime.CEnum for XCUIUserInterfaceSizeClass
+
+pub struct XCUIVoiceOverOutput(@Objc2Runtime.Object)
+pub fn XCUIVoiceOverOutput::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn XCUIVoiceOverOutput::access_instance_variables_directly_available() -> Bool
+pub fn XCUIVoiceOverOutput::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn XCUIVoiceOverOutput::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn XCUIVoiceOverOutput::alloc_available() -> Bool
+pub fn XCUIVoiceOverOutput::as_nsobject(Self) -> @Foundation.NSObject
+pub fn XCUIVoiceOverOutput::as_object(Self) -> @Objc2Runtime.Object
+pub fn XCUIVoiceOverOutput::as_xcuivoiceoveroutput(Self) -> Self
+pub fn[S : @Foundation.ToNSString] XCUIVoiceOverOutput::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn XCUIVoiceOverOutput::automatically_notifies_observers_for_key_available() -> Bool
+pub fn XCUIVoiceOverOutput::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn XCUIVoiceOverOutput::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn XCUIVoiceOverOutput::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn XCUIVoiceOverOutput::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] XCUIVoiceOverOutput::cast(S) -> Self?
+pub fn XCUIVoiceOverOutput::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn XCUIVoiceOverOutput::class_available() -> Bool
+pub fn XCUIVoiceOverOutput::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn XCUIVoiceOverOutput::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn XCUIVoiceOverOutput::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn XCUIVoiceOverOutput::class_for_keyed_unarchiver_available() -> Bool
+pub fn XCUIVoiceOverOutput::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn XCUIVoiceOverOutput::conforms_to_protocol_available() -> Bool
+pub fn XCUIVoiceOverOutput::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn XCUIVoiceOverOutput::debug_description_available() -> Bool
+pub fn XCUIVoiceOverOutput::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn XCUIVoiceOverOutput::description_available() -> Bool
+pub fn XCUIVoiceOverOutput::equal(Self, Self) -> Bool
+pub fn XCUIVoiceOverOutput::from_object(@Objc2Runtime.Object) -> Self
+pub fn XCUIVoiceOverOutput::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn XCUIVoiceOverOutput::hash_available() -> Bool
+pub fn XCUIVoiceOverOutput::hash_combine(Self, Hasher) -> Unit
+pub fn XCUIVoiceOverOutput::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn XCUIVoiceOverOutput::initialize_available() -> Bool
+pub fn XCUIVoiceOverOutput::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn XCUIVoiceOverOutput::instance_method_signature_for_selector_available() -> Bool
+pub fn XCUIVoiceOverOutput::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn XCUIVoiceOverOutput::instances_respond_to_selector_available() -> Bool
+pub fn XCUIVoiceOverOutput::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn XCUIVoiceOverOutput::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] XCUIVoiceOverOutput::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn XCUIVoiceOverOutput::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn XCUIVoiceOverOutput::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn XCUIVoiceOverOutput::load_available() -> Bool
+pub fn XCUIVoiceOverOutput::not_equal(Self, Self) -> Bool
+pub fn XCUIVoiceOverOutput::output(Self, &Logger) -> Unit
+pub fn XCUIVoiceOverOutput::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn XCUIVoiceOverOutput::resolve_class_method_available() -> Bool
+pub fn XCUIVoiceOverOutput::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn XCUIVoiceOverOutput::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] XCUIVoiceOverOutput::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn XCUIVoiceOverOutput::set_keys_available() -> Bool
+pub fn XCUIVoiceOverOutput::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn XCUIVoiceOverOutput::set_version_available() -> Bool
+pub fn XCUIVoiceOverOutput::static_class() -> @Objc2Runtime.Class?
+pub fn XCUIVoiceOverOutput::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn XCUIVoiceOverOutput::superclass_available() -> Bool
+pub fn XCUIVoiceOverOutput::tap(Self, (Self) -> Unit) -> Self
+pub fn XCUIVoiceOverOutput::to_string(Self) -> String
+pub fn XCUIVoiceOverOutput::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn XCUIVoiceOverOutput::use_stored_accessor_available() -> Bool
+pub fn XCUIVoiceOverOutput::utterance(Self) -> String raise @Objc2Runtime.CocoaError
+pub fn XCUIVoiceOverOutput::utterance_available() -> Bool
+pub fn XCUIVoiceOverOutput::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn XCUIVoiceOverOutput::version_available() -> Bool
+pub impl Eq for XCUIVoiceOverOutput
+pub impl Hash for XCUIVoiceOverOutput
+pub impl Show for XCUIVoiceOverOutput
+pub impl @Foundation.IsNSObject for XCUIVoiceOverOutput
+pub impl @Objc2Runtime.ObjCObject for XCUIVoiceOverOutput
+pub impl IsXCUIVoiceOverOutput for XCUIVoiceOverOutput
+
+pub struct XCUIVoiceOverService(@Objc2Runtime.Object)
+pub fn XCUIVoiceOverService::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn XCUIVoiceOverService::access_instance_variables_directly_available() -> Bool
+pub fn XCUIVoiceOverService::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn XCUIVoiceOverService::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn XCUIVoiceOverService::alloc_available() -> Bool
+pub fn XCUIVoiceOverService::as_nsobject(Self) -> @Foundation.NSObject
+pub fn XCUIVoiceOverService::as_object(Self) -> @Objc2Runtime.Object
+pub fn XCUIVoiceOverService::as_xcuivoiceoverservice(Self) -> Self
+pub fn[S : @Foundation.ToNSString] XCUIVoiceOverService::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn XCUIVoiceOverService::automatically_notifies_observers_for_key_available() -> Bool
+pub fn XCUIVoiceOverService::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn XCUIVoiceOverService::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn XCUIVoiceOverService::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn XCUIVoiceOverService::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] XCUIVoiceOverService::cast(S) -> Self?
+pub fn XCUIVoiceOverService::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn XCUIVoiceOverService::class_available() -> Bool
+pub fn XCUIVoiceOverService::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn XCUIVoiceOverService::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn XCUIVoiceOverService::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn XCUIVoiceOverService::class_for_keyed_unarchiver_available() -> Bool
+pub fn XCUIVoiceOverService::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn XCUIVoiceOverService::conforms_to_protocol_available() -> Bool
+pub fn XCUIVoiceOverService::current_speech(Self) -> XCUIVoiceOverOutput raise @Objc2Runtime.CocoaError
+pub fn XCUIVoiceOverService::current_speech_available() -> Bool
+pub fn XCUIVoiceOverService::debug_description(Self) -> String raise @Objc2Runtime.CocoaError
+pub fn XCUIVoiceOverService::debug_description_available() -> Bool
+pub fn XCUIVoiceOverService::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn XCUIVoiceOverService::description_available() -> Bool
+pub fn XCUIVoiceOverService::disable(Self) -> Unit raise @Objc2Runtime.CocoaError
+pub fn XCUIVoiceOverService::disable_available() -> Bool
+pub fn XCUIVoiceOverService::enable(Self) -> Unit raise @Objc2Runtime.CocoaError
+pub fn XCUIVoiceOverService::enable_available() -> Bool
+pub fn XCUIVoiceOverService::equal(Self, Self) -> Bool
+pub fn XCUIVoiceOverService::from_object(@Objc2Runtime.Object) -> Self
+pub fn XCUIVoiceOverService::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn XCUIVoiceOverService::hash_available() -> Bool
+pub fn XCUIVoiceOverService::hash_combine(Self, Hasher) -> Unit
+pub fn XCUIVoiceOverService::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn XCUIVoiceOverService::initialize_available() -> Bool
+pub fn XCUIVoiceOverService::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn XCUIVoiceOverService::instance_method_signature_for_selector_available() -> Bool
+pub fn XCUIVoiceOverService::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn XCUIVoiceOverService::instances_respond_to_selector_available() -> Bool
+pub fn XCUIVoiceOverService::is_enabled(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn XCUIVoiceOverService::is_enabled_available() -> Bool
+pub fn XCUIVoiceOverService::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn XCUIVoiceOverService::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] XCUIVoiceOverService::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn XCUIVoiceOverService::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn XCUIVoiceOverService::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn XCUIVoiceOverService::load_available() -> Bool
+pub fn XCUIVoiceOverService::move_backward(Self) -> XCUIVoiceOverOutput raise @Objc2Runtime.CocoaError
+pub fn XCUIVoiceOverService::move_backward_available() -> Bool
+pub fn XCUIVoiceOverService::move_forward(Self) -> XCUIVoiceOverOutput raise @Objc2Runtime.CocoaError
+pub fn XCUIVoiceOverService::move_forward_available() -> Bool
+pub fn XCUIVoiceOverService::move_in(Self) -> XCUIVoiceOverOutput raise @Objc2Runtime.CocoaError
+pub fn XCUIVoiceOverService::move_in_available() -> Bool
+pub fn XCUIVoiceOverService::move_out(Self) -> XCUIVoiceOverOutput raise @Objc2Runtime.CocoaError
+pub fn XCUIVoiceOverService::move_out_available() -> Bool
+pub fn XCUIVoiceOverService::not_equal(Self, Self) -> Bool
+pub fn XCUIVoiceOverService::output(Self, &Logger) -> Unit
+pub fn XCUIVoiceOverService::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn XCUIVoiceOverService::resolve_class_method_available() -> Bool
+pub fn XCUIVoiceOverService::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn XCUIVoiceOverService::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] XCUIVoiceOverService::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn XCUIVoiceOverService::set_keys_available() -> Bool
+pub fn XCUIVoiceOverService::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn XCUIVoiceOverService::set_version_available() -> Bool
+pub fn XCUIVoiceOverService::static_class() -> @Objc2Runtime.Class?
+pub fn XCUIVoiceOverService::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn XCUIVoiceOverService::superclass_available() -> Bool
+pub fn XCUIVoiceOverService::tap(Self, (Self) -> Unit) -> Self
+pub fn XCUIVoiceOverService::to_string(Self) -> String
+pub fn XCUIVoiceOverService::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn XCUIVoiceOverService::use_stored_accessor_available() -> Bool
+pub fn XCUIVoiceOverService::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn XCUIVoiceOverService::version_available() -> Bool
+pub impl Eq for XCUIVoiceOverService
+pub impl Hash for XCUIVoiceOverService
+pub impl Show for XCUIVoiceOverService
+pub impl @Foundation.IsNSObject for XCUIVoiceOverService
+pub impl @Objc2Runtime.ObjCObject for XCUIVoiceOverService
+pub impl IsXCUIVoiceOverService for XCUIVoiceOverService
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct XCUIVoiceOverServiceError(Int64)
+pub fn XCUIVoiceOverServiceError::compare(Self, Self) -> Int32
+pub fn XCUIVoiceOverServiceError::equal(Self, Self) -> Bool
+pub fn XCUIVoiceOverServiceError::failed_to_start() -> Self
+pub fn XCUIVoiceOverServiceError::failed_to_stop() -> Self
+pub fn XCUIVoiceOverServiceError::from_raw(Int64) -> Self
+pub fn XCUIVoiceOverServiceError::hash(Self) -> Int32
+pub fn XCUIVoiceOverServiceError::hash_combine(Self, Hasher) -> Unit
+pub fn XCUIVoiceOverServiceError::no_speech() -> Self
+pub fn XCUIVoiceOverServiceError::not_equal(Self, Self) -> Bool
+pub fn XCUIVoiceOverServiceError::not_running() -> Self
+pub fn XCUIVoiceOverServiceError::op_ge(Self, Self) -> Bool
+pub fn XCUIVoiceOverServiceError::op_gt(Self, Self) -> Bool
+pub fn XCUIVoiceOverServiceError::op_le(Self, Self) -> Bool
+pub fn XCUIVoiceOverServiceError::op_lt(Self, Self) -> Bool
+pub fn XCUIVoiceOverServiceError::output(Self, &Logger) -> Unit
+pub fn XCUIVoiceOverServiceError::to_raw(Self) -> Int64
+pub fn XCUIVoiceOverServiceError::to_repr(Self) -> @debug.Repr
+pub fn XCUIVoiceOverServiceError::to_string(Self) -> String
+pub impl Show for XCUIVoiceOverServiceError
+pub impl @Objc2Runtime.CEnum for XCUIVoiceOverServiceError
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Foundation {type NSObject}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsXCUIAccessibilityAuditIssue {
+  fn as_xcuiaccessibilityauditissue(Self) -> XCUIAccessibilityAuditIssue
+}
+
+pub(open) trait IsXCUIApplication {
+  fn as_xcuiapplication(Self) -> XCUIApplication
+}
+
+pub(open) trait IsXCUICoordinate {
+  fn as_xcuicoordinate(Self) -> XCUICoordinate
+}
+
+pub(open) trait IsXCUIDevice {
+  fn as_xcuidevice(Self) -> XCUIDevice
+}
+
+pub(open) trait IsXCUIElement {
+  fn as_xcuielement(Self) -> XCUIElement
+}
+
+pub(open) trait IsXCUIElementAttributes {
+  fn as_xcuielementattributes(Self) -> XCUIElementAttributes
+}
+
+pub(open) trait IsXCUIElementQuery {
+  fn as_xcuielementquery(Self) -> XCUIElementQuery
+}
+
+pub(open) trait IsXCUIElementSnapshot {
+  fn as_xcuielementsnapshot(Self) -> XCUIElementSnapshot
+}
+
+pub(open) trait IsXCUIElementSnapshotProviding {
+  fn as_xcuielementsnapshotproviding(Self) -> XCUIElementSnapshotProviding
+}
+
+pub(open) trait IsXCUIElementTypeQueryProvider {
+  fn as_xcuielementtypequeryprovider(Self) -> XCUIElementTypeQueryProvider
+}
+
+pub(open) trait IsXCUILocation {
+  fn as_xcuilocation(Self) -> XCUILocation
+}
+
+pub(open) trait IsXCUIRemote {
+  fn as_xcuiremote(Self) -> XCUIRemote
+}
+
+pub(open) trait IsXCUIScreen {
+  fn as_xcuiscreen(Self) -> XCUIScreen
+}
+
+pub(open) trait IsXCUIScreenshot {
+  fn as_xcuiscreenshot(Self) -> XCUIScreenshot
+}
+
+pub(open) trait IsXCUIScreenshotProviding {
+  fn as_xcuiscreenshotproviding(Self) -> XCUIScreenshotProviding
+}
+
+pub(open) trait IsXCUISiriService {
+  fn as_xcuisiriservice(Self) -> XCUISiriService
+}
+
+pub(open) trait IsXCUISystem {
+  fn as_xcuisystem(Self) -> XCUISystem
+}
+
+pub(open) trait IsXCUIVoiceOverOutput {
+  fn as_xcuivoiceoveroutput(Self) -> XCUIVoiceOverOutput
+}
+
+pub(open) trait IsXCUIVoiceOverService {
+  fn as_xcuivoiceoverservice(Self) -> XCUIVoiceOverService
+}

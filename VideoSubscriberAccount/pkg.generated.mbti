@@ -1,0 +1,1126 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/VideoSubscriberAccount"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Objc2Runtime",
+  "opraying/objc2/UIKit",
+}
+
+// Values
+pub const VSAccountAccessStatusDenied : Int64 = 2
+
+pub const VSAccountAccessStatusGranted : Int64 = 3
+
+pub const VSAccountAccessStatusNotDetermined : Int64 = 0
+
+pub const VSAccountAccessStatusRestricted : Int64 = 1
+
+pub const VSAutoSignInAuthorizationDenied : Int64 = 2
+
+pub const VSAutoSignInAuthorizationGranted : Int64 = 1
+
+pub const VSAutoSignInAuthorizationNotDetermined : Int64 = 0
+
+pub const VSErrorCodeAccessNotGranted : Int64 = 0
+
+pub const VSErrorCodeInvalidVerificationToken : Int64 = 5
+
+pub const VSErrorCodeProviderRejected : Int64 = 4
+
+pub const VSErrorCodeRejected : Int64 = 6
+
+pub const VSErrorCodeServiceTemporarilyUnavailable : Int64 = 3
+
+pub const VSErrorCodeUnsupported : Int64 = 7
+
+pub const VSErrorCodeUnsupportedProvider : Int64 = 1
+
+pub const VSErrorCodeUserCancelled : Int64 = 2
+
+pub const VSOriginatingDeviceCategoryMobile : Int64 = 0
+
+pub const VSOriginatingDeviceCategoryOther : Int64 = 1
+
+pub const VSSubscriptionAccessLevelFreeWithAccount : Int64 = 1
+
+pub const VSSubscriptionAccessLevelPaid : Int64 = 2
+
+pub const VSSubscriptionAccessLevelUnknown : Int64 = 0
+
+pub const VSUserAccountTypeFree : Int64 = 0
+
+pub const VSUserAccountTypePaid : Int64 = 1
+
+pub fn vs_account_provider_authentication_scheme_api() -> String?
+
+pub fn vs_account_provider_authentication_scheme_saml() -> String?
+
+pub fn vs_check_access_option_prompt() -> String?
+
+pub fn vs_error_domain() -> String?
+
+pub fn vs_error_info_key_account_provider_response() -> String?
+
+pub fn vs_error_info_key_saml_response() -> String?
+
+pub fn vs_error_info_key_saml_response_status() -> String?
+
+pub fn vs_error_info_key_unsupported_provider_identifier() -> String?
+
+pub fn vs_open_tv_provider_settings_url_string() -> String?
+
+// Errors
+
+// Types and methods
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct VSAccountAccessStatus(Int64)
+pub fn VSAccountAccessStatus::compare(Self, Self) -> Int32
+pub fn VSAccountAccessStatus::denied() -> Self
+pub fn VSAccountAccessStatus::equal(Self, Self) -> Bool
+pub fn VSAccountAccessStatus::from_raw(Int64) -> Self
+pub fn VSAccountAccessStatus::granted() -> Self
+pub fn VSAccountAccessStatus::hash(Self) -> Int32
+pub fn VSAccountAccessStatus::hash_combine(Self, Hasher) -> Unit
+pub fn VSAccountAccessStatus::not_determined() -> Self
+pub fn VSAccountAccessStatus::not_equal(Self, Self) -> Bool
+pub fn VSAccountAccessStatus::op_ge(Self, Self) -> Bool
+pub fn VSAccountAccessStatus::op_gt(Self, Self) -> Bool
+pub fn VSAccountAccessStatus::op_le(Self, Self) -> Bool
+pub fn VSAccountAccessStatus::op_lt(Self, Self) -> Bool
+pub fn VSAccountAccessStatus::output(Self, &Logger) -> Unit
+pub fn VSAccountAccessStatus::restricted() -> Self
+pub fn VSAccountAccessStatus::to_raw(Self) -> Int64
+pub fn VSAccountAccessStatus::to_repr(Self) -> @debug.Repr
+pub fn VSAccountAccessStatus::to_string(Self) -> String
+pub impl Show for VSAccountAccessStatus
+pub impl @Objc2Runtime.CEnum for VSAccountAccessStatus
+
+pub struct VSAccountApplicationProvider(@Objc2Runtime.Object)
+pub fn VSAccountApplicationProvider::access_instance_variables_directly() -> Bool
+pub fn VSAccountApplicationProvider::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn VSAccountApplicationProvider::alloc() -> Self
+pub fn VSAccountApplicationProvider::as_nsobject(Self) -> @Foundation.NSObject
+pub fn VSAccountApplicationProvider::as_object(Self) -> @Objc2Runtime.Object
+pub fn VSAccountApplicationProvider::as_vsaccountapplicationprovider(Self) -> Self
+pub fn[S : @Foundation.ToNSString] VSAccountApplicationProvider::automatically_notifies_observers_for_key(S) -> Bool
+pub fn VSAccountApplicationProvider::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn VSAccountApplicationProvider::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] VSAccountApplicationProvider::cast(S) -> Self?
+pub fn VSAccountApplicationProvider::class() -> @Objc2Runtime.Class
+pub fn VSAccountApplicationProvider::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn VSAccountApplicationProvider::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn VSAccountApplicationProvider::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn VSAccountApplicationProvider::debug_description() -> String?
+pub fn VSAccountApplicationProvider::description() -> String?
+pub fn VSAccountApplicationProvider::equal(Self, Self) -> Bool
+pub fn VSAccountApplicationProvider::from_object(@Objc2Runtime.Object) -> Self
+pub fn VSAccountApplicationProvider::hash() -> UInt64
+pub fn VSAccountApplicationProvider::hash_combine(Self, Hasher) -> Unit
+pub fn VSAccountApplicationProvider::identifier(Self) -> String
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] VSAccountApplicationProvider::init_with_localized_display_name(Self, S, identifier~ : S2) -> Self
+pub fn VSAccountApplicationProvider::initialize() -> Unit
+pub fn VSAccountApplicationProvider::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn VSAccountApplicationProvider::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn VSAccountApplicationProvider::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] VSAccountApplicationProvider::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn VSAccountApplicationProvider::load() -> Unit
+pub fn VSAccountApplicationProvider::localized_display_name(Self) -> String
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] VSAccountApplicationProvider::new_with_localized_display_name(S, identifier~ : S2) -> Self
+pub fn VSAccountApplicationProvider::not_equal(Self, Self) -> Bool
+pub fn VSAccountApplicationProvider::output(Self, &Logger) -> Unit
+pub fn VSAccountApplicationProvider::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn VSAccountApplicationProvider::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] VSAccountApplicationProvider::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn VSAccountApplicationProvider::set_version(Int64) -> Unit
+pub fn VSAccountApplicationProvider::static_class() -> @Objc2Runtime.Class?
+pub fn VSAccountApplicationProvider::superclass() -> @Objc2Runtime.Class
+pub fn VSAccountApplicationProvider::tap(Self, (Self) -> Unit) -> Self
+pub fn VSAccountApplicationProvider::to_string(Self) -> String
+pub fn VSAccountApplicationProvider::use_stored_accessor() -> Bool
+pub fn VSAccountApplicationProvider::version() -> Int64
+pub impl Eq for VSAccountApplicationProvider
+pub impl Hash for VSAccountApplicationProvider
+pub impl Show for VSAccountApplicationProvider
+pub impl @Foundation.IsNSObject for VSAccountApplicationProvider
+pub impl @Objc2Runtime.ObjCObject for VSAccountApplicationProvider
+pub impl IsVSAccountApplicationProvider for VSAccountApplicationProvider
+
+pub struct VSAccountManager(@Objc2Runtime.Object)
+pub fn VSAccountManager::access_instance_variables_directly() -> Bool
+pub fn VSAccountManager::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn VSAccountManager::alloc() -> Self
+pub fn VSAccountManager::as_nsobject(Self) -> @Foundation.NSObject
+pub fn VSAccountManager::as_object(Self) -> @Objc2Runtime.Object
+pub fn VSAccountManager::as_vsaccountmanager(Self) -> Self
+pub fn[S : @Foundation.ToNSString] VSAccountManager::automatically_notifies_observers_for_key(S) -> Bool
+pub fn VSAccountManager::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn VSAccountManager::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] VSAccountManager::cast(S) -> Self?
+pub fn VSAccountManager::check_access_status_with_options(Self, @Foundation.NSDictionary, (VSAccountAccessStatus, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn VSAccountManager::check_access_status_with_options_async(Self, @Foundation.NSDictionary) -> Int64 raise @Objc2Runtime.CocoaError
+pub fn VSAccountManager::check_access_status_with_options_raw(Self, @Foundation.NSDictionary, @Objc2Runtime.Block) -> Unit
+pub fn VSAccountManager::class() -> @Objc2Runtime.Class
+pub fn VSAccountManager::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn VSAccountManager::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn VSAccountManager::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn VSAccountManager::debug_description() -> String?
+pub fn VSAccountManager::delegate(Self) -> VSAccountManagerDelegate?
+pub fn VSAccountManager::description() -> String?
+pub fn VSAccountManager::enqueue_account_metadata_request(Self, VSAccountMetadataRequest, (VSAccountMetadata?, @Objc2Runtime.CocoaError?) -> Unit) -> VSAccountManagerResult
+pub async fn VSAccountManager::enqueue_account_metadata_request_async(Self, VSAccountMetadataRequest) -> VSAccountMetadata? raise @Objc2Runtime.CocoaError
+pub fn VSAccountManager::enqueue_account_metadata_request_raw(Self, VSAccountMetadataRequest, @Objc2Runtime.Block) -> VSAccountManagerResult
+pub fn VSAccountManager::equal(Self, Self) -> Bool
+pub fn VSAccountManager::from_object(@Objc2Runtime.Object) -> Self
+pub fn VSAccountManager::hash() -> UInt64
+pub fn VSAccountManager::hash_combine(Self, Hasher) -> Unit
+pub fn VSAccountManager::init(Self) -> Self
+pub fn VSAccountManager::initialize() -> Unit
+pub fn VSAccountManager::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn VSAccountManager::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn VSAccountManager::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] VSAccountManager::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn VSAccountManager::load() -> Unit
+pub fn VSAccountManager::new() -> Self
+pub fn VSAccountManager::not_equal(Self, Self) -> Bool
+pub fn VSAccountManager::output(Self, &Logger) -> Unit
+pub fn VSAccountManager::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn VSAccountManager::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn VSAccountManager::set_delegate(Self, VSAccountManagerDelegate?) -> Unit
+pub fn[S : @Foundation.ToNSString] VSAccountManager::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn VSAccountManager::set_version(Int64) -> Unit
+pub fn VSAccountManager::static_class() -> @Objc2Runtime.Class?
+pub fn VSAccountManager::superclass() -> @Objc2Runtime.Class
+pub fn VSAccountManager::tap(Self, (Self) -> Unit) -> Self
+pub fn VSAccountManager::to_string(Self) -> String
+pub fn VSAccountManager::use_stored_accessor() -> Bool
+pub fn VSAccountManager::version() -> Int64
+pub impl Eq for VSAccountManager
+pub impl Hash for VSAccountManager
+pub impl Show for VSAccountManager
+pub impl @Foundation.IsNSObject for VSAccountManager
+pub impl @Objc2Runtime.ObjCObject for VSAccountManager
+pub impl IsVSAccountManager for VSAccountManager
+
+pub struct VSAccountManagerDelegate(@Objc2Runtime.Object)
+pub fn VSAccountManagerDelegate::account_manager_dismiss_view_controller(Self, VSAccountManager, @UIKit.UIViewController) -> Unit
+pub fn VSAccountManagerDelegate::account_manager_present_view_controller(Self, VSAccountManager, @UIKit.UIViewController) -> Unit
+pub fn[S : @Foundation.ToNSString] VSAccountManagerDelegate::account_manager_should_authenticate_account_provider_with_identifier(Self, VSAccountManager, S) -> Bool
+pub fn VSAccountManagerDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn VSAccountManagerDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn VSAccountManagerDelegate::as_vsaccountmanagerdelegate(Self) -> Self
+pub fn[S : @Objc2Runtime.ObjCObject] VSAccountManagerDelegate::cast(S) -> Self?
+pub fn VSAccountManagerDelegate::equal(Self, Self) -> Bool
+pub fn VSAccountManagerDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn VSAccountManagerDelegate::hash(Self) -> Int32
+pub fn VSAccountManagerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn VSAccountManagerDelegate::not_equal(Self, Self) -> Bool
+pub fn VSAccountManagerDelegate::on_dismiss_view_controller(@Objc2Runtime.ClassDecl, (Self, VSAccountManager, @UIKit.UIViewController) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn VSAccountManagerDelegate::on_present_view_controller(@Objc2Runtime.ClassDecl, (Self, VSAccountManager, @UIKit.UIViewController) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn VSAccountManagerDelegate::on_should_authenticate_account_provider_with_identifier(@Objc2Runtime.ClassDecl, (Self, VSAccountManager, @Foundation.NSString) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn VSAccountManagerDelegate::output(Self, &Logger) -> Unit
+pub fn VSAccountManagerDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn VSAccountManagerDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn VSAccountManagerDelegate::to_string(Self) -> String
+pub impl Eq for VSAccountManagerDelegate
+pub impl Hash for VSAccountManagerDelegate
+pub impl Show for VSAccountManagerDelegate
+pub impl @Objc2Runtime.ObjCObject for VSAccountManagerDelegate
+pub impl IsVSAccountManagerDelegate for VSAccountManagerDelegate
+
+pub struct VSAccountManagerResult(@Objc2Runtime.Object)
+pub fn VSAccountManagerResult::access_instance_variables_directly() -> Bool
+pub fn VSAccountManagerResult::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn VSAccountManagerResult::alloc() -> Self
+pub fn VSAccountManagerResult::as_nsobject(Self) -> @Foundation.NSObject
+pub fn VSAccountManagerResult::as_object(Self) -> @Objc2Runtime.Object
+pub fn VSAccountManagerResult::as_vsaccountmanagerresult(Self) -> Self
+pub fn[S : @Foundation.ToNSString] VSAccountManagerResult::automatically_notifies_observers_for_key(S) -> Bool
+pub fn VSAccountManagerResult::cancel(Self) -> Unit
+pub fn VSAccountManagerResult::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn VSAccountManagerResult::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] VSAccountManagerResult::cast(S) -> Self?
+pub fn VSAccountManagerResult::class() -> @Objc2Runtime.Class
+pub fn VSAccountManagerResult::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn VSAccountManagerResult::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn VSAccountManagerResult::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn VSAccountManagerResult::debug_description() -> String?
+pub fn VSAccountManagerResult::description() -> String?
+pub fn VSAccountManagerResult::equal(Self, Self) -> Bool
+pub fn VSAccountManagerResult::from_object(@Objc2Runtime.Object) -> Self
+pub fn VSAccountManagerResult::hash() -> UInt64
+pub fn VSAccountManagerResult::hash_combine(Self, Hasher) -> Unit
+pub fn VSAccountManagerResult::initialize() -> Unit
+pub fn VSAccountManagerResult::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn VSAccountManagerResult::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn VSAccountManagerResult::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] VSAccountManagerResult::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn VSAccountManagerResult::load() -> Unit
+pub fn VSAccountManagerResult::not_equal(Self, Self) -> Bool
+pub fn VSAccountManagerResult::output(Self, &Logger) -> Unit
+pub fn VSAccountManagerResult::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn VSAccountManagerResult::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] VSAccountManagerResult::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn VSAccountManagerResult::set_version(Int64) -> Unit
+pub fn VSAccountManagerResult::static_class() -> @Objc2Runtime.Class?
+pub fn VSAccountManagerResult::superclass() -> @Objc2Runtime.Class
+pub fn VSAccountManagerResult::tap(Self, (Self) -> Unit) -> Self
+pub fn VSAccountManagerResult::to_string(Self) -> String
+pub fn VSAccountManagerResult::use_stored_accessor() -> Bool
+pub fn VSAccountManagerResult::version() -> Int64
+pub impl Eq for VSAccountManagerResult
+pub impl Hash for VSAccountManagerResult
+pub impl Show for VSAccountManagerResult
+pub impl @Foundation.IsNSObject for VSAccountManagerResult
+pub impl @Objc2Runtime.ObjCObject for VSAccountManagerResult
+pub impl IsVSAccountManagerResult for VSAccountManagerResult
+
+pub struct VSAccountMetadata(@Objc2Runtime.Object)
+pub fn VSAccountMetadata::access_instance_variables_directly() -> Bool
+pub fn VSAccountMetadata::account_provider_identifier(Self) -> String?
+pub fn VSAccountMetadata::account_provider_response(Self) -> VSAccountProviderResponse?
+pub fn VSAccountMetadata::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn VSAccountMetadata::alloc() -> Self
+pub fn VSAccountMetadata::as_nsobject(Self) -> @Foundation.NSObject
+pub fn VSAccountMetadata::as_object(Self) -> @Objc2Runtime.Object
+pub fn VSAccountMetadata::as_vsaccountmetadata(Self) -> Self
+pub fn VSAccountMetadata::authentication_expiration_date(Self) -> @Foundation.NSDate?
+pub fn[S : @Foundation.ToNSString] VSAccountMetadata::automatically_notifies_observers_for_key(S) -> Bool
+pub fn VSAccountMetadata::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn VSAccountMetadata::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] VSAccountMetadata::cast(S) -> Self?
+pub fn VSAccountMetadata::class() -> @Objc2Runtime.Class
+pub fn VSAccountMetadata::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn VSAccountMetadata::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn VSAccountMetadata::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn VSAccountMetadata::debug_description() -> String?
+pub fn VSAccountMetadata::description() -> String?
+pub fn VSAccountMetadata::equal(Self, Self) -> Bool
+pub fn VSAccountMetadata::from_object(@Objc2Runtime.Object) -> Self
+pub fn VSAccountMetadata::hash() -> UInt64
+pub fn VSAccountMetadata::hash_combine(Self, Hasher) -> Unit
+pub fn VSAccountMetadata::init(Self) -> Self
+pub fn VSAccountMetadata::initialize() -> Unit
+pub fn VSAccountMetadata::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn VSAccountMetadata::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn VSAccountMetadata::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] VSAccountMetadata::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn VSAccountMetadata::load() -> Unit
+pub fn VSAccountMetadata::new() -> Self
+pub fn VSAccountMetadata::not_equal(Self, Self) -> Bool
+pub fn VSAccountMetadata::output(Self, &Logger) -> Unit
+pub fn VSAccountMetadata::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn VSAccountMetadata::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn VSAccountMetadata::saml_attribute_query_response(Self) -> String?
+pub fn[S : @Foundation.ToNSString] VSAccountMetadata::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn VSAccountMetadata::set_version(Int64) -> Unit
+pub fn VSAccountMetadata::static_class() -> @Objc2Runtime.Class?
+pub fn VSAccountMetadata::superclass() -> @Objc2Runtime.Class
+pub fn VSAccountMetadata::tap(Self, (Self) -> Unit) -> Self
+pub fn VSAccountMetadata::to_string(Self) -> String
+pub fn VSAccountMetadata::use_stored_accessor() -> Bool
+pub fn VSAccountMetadata::verification_data(Self) -> @Foundation.NSData?
+pub fn VSAccountMetadata::version() -> Int64
+pub impl Eq for VSAccountMetadata
+pub impl Hash for VSAccountMetadata
+pub impl Show for VSAccountMetadata
+pub impl @Foundation.IsNSObject for VSAccountMetadata
+pub impl @Objc2Runtime.ObjCObject for VSAccountMetadata
+pub impl IsVSAccountMetadata for VSAccountMetadata
+
+pub struct VSAccountMetadataRequest(@Objc2Runtime.Object)
+pub fn VSAccountMetadataRequest::access_instance_variables_directly() -> Bool
+pub fn VSAccountMetadataRequest::account_provider_authentication_token(Self) -> String?
+pub fn VSAccountMetadataRequest::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn VSAccountMetadataRequest::alloc() -> Self
+pub fn VSAccountMetadataRequest::application_account_providers(Self) -> @Foundation.NSArrayOf[VSAccountApplicationProvider]?
+pub fn VSAccountMetadataRequest::as_nsobject(Self) -> @Foundation.NSObject
+pub fn VSAccountMetadataRequest::as_object(Self) -> @Objc2Runtime.Object
+pub fn VSAccountMetadataRequest::as_vsaccountmetadatarequest(Self) -> Self
+pub fn VSAccountMetadataRequest::attribute_names(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn[S : @Foundation.ToNSString] VSAccountMetadataRequest::automatically_notifies_observers_for_key(S) -> Bool
+pub fn VSAccountMetadataRequest::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn VSAccountMetadataRequest::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] VSAccountMetadataRequest::cast(S) -> Self?
+pub fn VSAccountMetadataRequest::channel_identifier(Self) -> String?
+pub fn VSAccountMetadataRequest::class() -> @Objc2Runtime.Class
+pub fn VSAccountMetadataRequest::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn VSAccountMetadataRequest::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn VSAccountMetadataRequest::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn VSAccountMetadataRequest::debug_description() -> String?
+pub fn VSAccountMetadataRequest::description() -> String?
+pub fn VSAccountMetadataRequest::equal(Self, Self) -> Bool
+pub fn VSAccountMetadataRequest::featured_account_provider_identifiers(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn VSAccountMetadataRequest::force_authentication(Self) -> Bool
+pub fn VSAccountMetadataRequest::from_object(@Objc2Runtime.Object) -> Self
+pub fn VSAccountMetadataRequest::hash() -> UInt64
+pub fn VSAccountMetadataRequest::hash_combine(Self, Hasher) -> Unit
+pub fn VSAccountMetadataRequest::include_account_provider_identifier(Self) -> Bool
+pub fn VSAccountMetadataRequest::include_authentication_expiration_date(Self) -> Bool
+pub fn VSAccountMetadataRequest::init(Self) -> Self
+pub fn VSAccountMetadataRequest::initialize() -> Unit
+pub fn VSAccountMetadataRequest::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn VSAccountMetadataRequest::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn VSAccountMetadataRequest::is_interruption_allowed(Self) -> Bool
+pub fn VSAccountMetadataRequest::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] VSAccountMetadataRequest::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn VSAccountMetadataRequest::load() -> Unit
+pub fn VSAccountMetadataRequest::localized_video_title(Self) -> String?
+pub fn VSAccountMetadataRequest::new() -> Self
+pub fn VSAccountMetadataRequest::not_equal(Self, Self) -> Bool
+pub fn VSAccountMetadataRequest::output(Self, &Logger) -> Unit
+pub fn VSAccountMetadataRequest::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn VSAccountMetadataRequest::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn VSAccountMetadataRequest::set_account_provider_authentication_token(Self, @Foundation.NSString?) -> Unit
+pub fn VSAccountMetadataRequest::set_application_account_providers(Self, @Foundation.NSArrayOf[VSAccountApplicationProvider]?) -> Unit
+pub fn VSAccountMetadataRequest::set_attribute_names(Self, @Foundation.NSArrayOf[@Foundation.NSString]) -> Unit
+pub fn VSAccountMetadataRequest::set_channel_identifier(Self, @Foundation.NSString?) -> Unit
+pub fn VSAccountMetadataRequest::set_featured_account_provider_identifiers(Self, @Foundation.NSArrayOf[@Foundation.NSString]) -> Unit
+pub fn VSAccountMetadataRequest::set_force_authentication(Self, Bool) -> Unit
+pub fn VSAccountMetadataRequest::set_include_account_provider_identifier(Self, Bool) -> Unit
+pub fn VSAccountMetadataRequest::set_include_authentication_expiration_date(Self, Bool) -> Unit
+pub fn VSAccountMetadataRequest::set_interruption_allowed(Self, Bool) -> Unit
+pub fn[S : @Foundation.ToNSString] VSAccountMetadataRequest::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn VSAccountMetadataRequest::set_localized_video_title(Self, @Foundation.NSString?) -> Unit
+pub fn VSAccountMetadataRequest::set_supported_account_provider_identifiers(Self, @Foundation.NSArrayOf[@Foundation.NSString]) -> Unit
+pub fn VSAccountMetadataRequest::set_supported_authentication_schemes(Self, @Foundation.NSArrayOf[@Foundation.NSString]) -> Unit
+pub fn VSAccountMetadataRequest::set_verification_token(Self, @Foundation.NSString?) -> Unit
+pub fn VSAccountMetadataRequest::set_version(Int64) -> Unit
+pub fn VSAccountMetadataRequest::static_class() -> @Objc2Runtime.Class?
+pub fn VSAccountMetadataRequest::superclass() -> @Objc2Runtime.Class
+pub fn VSAccountMetadataRequest::supported_account_provider_identifiers(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn VSAccountMetadataRequest::supported_authentication_schemes(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn VSAccountMetadataRequest::tap(Self, (Self) -> Unit) -> Self
+pub fn VSAccountMetadataRequest::to_string(Self) -> String
+pub fn VSAccountMetadataRequest::use_stored_accessor() -> Bool
+pub fn VSAccountMetadataRequest::verification_token(Self) -> String?
+pub fn VSAccountMetadataRequest::version() -> Int64
+pub impl Eq for VSAccountMetadataRequest
+pub impl Hash for VSAccountMetadataRequest
+pub impl Show for VSAccountMetadataRequest
+pub impl @Foundation.IsNSObject for VSAccountMetadataRequest
+pub impl @Objc2Runtime.ObjCObject for VSAccountMetadataRequest
+pub impl IsVSAccountMetadataRequest for VSAccountMetadataRequest
+
+pub struct VSAccountProviderResponse(@Objc2Runtime.Object)
+pub fn VSAccountProviderResponse::access_instance_variables_directly() -> Bool
+pub fn VSAccountProviderResponse::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn VSAccountProviderResponse::alloc() -> Self
+pub fn VSAccountProviderResponse::as_nsobject(Self) -> @Foundation.NSObject
+pub fn VSAccountProviderResponse::as_object(Self) -> @Objc2Runtime.Object
+pub fn VSAccountProviderResponse::as_vsaccountproviderresponse(Self) -> Self
+pub fn VSAccountProviderResponse::authentication_scheme(Self) -> String
+pub fn[S : @Foundation.ToNSString] VSAccountProviderResponse::automatically_notifies_observers_for_key(S) -> Bool
+pub fn VSAccountProviderResponse::body(Self) -> String?
+pub fn VSAccountProviderResponse::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn VSAccountProviderResponse::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] VSAccountProviderResponse::cast(S) -> Self?
+pub fn VSAccountProviderResponse::class() -> @Objc2Runtime.Class
+pub fn VSAccountProviderResponse::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn VSAccountProviderResponse::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn VSAccountProviderResponse::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn VSAccountProviderResponse::debug_description() -> String?
+pub fn VSAccountProviderResponse::description() -> String?
+pub fn VSAccountProviderResponse::equal(Self, Self) -> Bool
+pub fn VSAccountProviderResponse::from_object(@Objc2Runtime.Object) -> Self
+pub fn VSAccountProviderResponse::hash() -> UInt64
+pub fn VSAccountProviderResponse::hash_combine(Self, Hasher) -> Unit
+pub fn VSAccountProviderResponse::init(Self) -> Self
+pub fn VSAccountProviderResponse::initialize() -> Unit
+pub fn VSAccountProviderResponse::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn VSAccountProviderResponse::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn VSAccountProviderResponse::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] VSAccountProviderResponse::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn VSAccountProviderResponse::load() -> Unit
+pub fn VSAccountProviderResponse::new() -> Self
+pub fn VSAccountProviderResponse::not_equal(Self, Self) -> Bool
+pub fn VSAccountProviderResponse::output(Self, &Logger) -> Unit
+pub fn VSAccountProviderResponse::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn VSAccountProviderResponse::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] VSAccountProviderResponse::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn VSAccountProviderResponse::set_version(Int64) -> Unit
+pub fn VSAccountProviderResponse::static_class() -> @Objc2Runtime.Class?
+pub fn VSAccountProviderResponse::status(Self) -> String?
+pub fn VSAccountProviderResponse::superclass() -> @Objc2Runtime.Class
+pub fn VSAccountProviderResponse::tap(Self, (Self) -> Unit) -> Self
+pub fn VSAccountProviderResponse::to_string(Self) -> String
+pub fn VSAccountProviderResponse::use_stored_accessor() -> Bool
+pub fn VSAccountProviderResponse::version() -> Int64
+pub impl Eq for VSAccountProviderResponse
+pub impl Hash for VSAccountProviderResponse
+pub impl Show for VSAccountProviderResponse
+pub impl @Foundation.IsNSObject for VSAccountProviderResponse
+pub impl @Objc2Runtime.ObjCObject for VSAccountProviderResponse
+pub impl IsVSAccountProviderResponse for VSAccountProviderResponse
+
+pub struct VSAppleSubscription(@Objc2Runtime.Object)
+pub fn VSAppleSubscription::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn VSAppleSubscription::access_instance_variables_directly_available() -> Bool
+pub fn VSAppleSubscription::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn VSAppleSubscription::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn VSAppleSubscription::alloc_available() -> Bool
+pub fn VSAppleSubscription::as_nsobject(Self) -> @Foundation.NSObject
+pub fn VSAppleSubscription::as_object(Self) -> @Objc2Runtime.Object
+pub fn VSAppleSubscription::as_vsapplesubscription(Self) -> Self
+pub fn[S : @Foundation.ToNSString] VSAppleSubscription::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn VSAppleSubscription::automatically_notifies_observers_for_key_available() -> Bool
+pub fn VSAppleSubscription::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn VSAppleSubscription::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn VSAppleSubscription::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn VSAppleSubscription::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] VSAppleSubscription::cast(S) -> Self?
+pub fn VSAppleSubscription::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn VSAppleSubscription::class_available() -> Bool
+pub fn VSAppleSubscription::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn VSAppleSubscription::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn VSAppleSubscription::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn VSAppleSubscription::class_for_keyed_unarchiver_available() -> Bool
+pub fn VSAppleSubscription::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn VSAppleSubscription::conforms_to_protocol_available() -> Bool
+pub fn VSAppleSubscription::customer_id(Self) -> String raise @Objc2Runtime.CocoaError
+pub fn VSAppleSubscription::customer_id_available() -> Bool
+pub fn VSAppleSubscription::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn VSAppleSubscription::debug_description_available() -> Bool
+pub fn VSAppleSubscription::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn VSAppleSubscription::description_available() -> Bool
+pub fn VSAppleSubscription::equal(Self, Self) -> Bool
+pub fn VSAppleSubscription::from_object(@Objc2Runtime.Object) -> Self
+pub fn VSAppleSubscription::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn VSAppleSubscription::hash_available() -> Bool
+pub fn VSAppleSubscription::hash_combine(Self, Hasher) -> Unit
+pub fn[S : @Foundation.ToNSString] VSAppleSubscription::init_with_customer_id(Self, S, product_codes~ : @Foundation.NSArrayOf[@Foundation.NSString]) -> Self raise @Objc2Runtime.CocoaError
+pub fn VSAppleSubscription::init_with_customer_id_available() -> Bool
+pub fn VSAppleSubscription::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn VSAppleSubscription::initialize_available() -> Bool
+pub fn VSAppleSubscription::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn VSAppleSubscription::instance_method_signature_for_selector_available() -> Bool
+pub fn VSAppleSubscription::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn VSAppleSubscription::instances_respond_to_selector_available() -> Bool
+pub fn VSAppleSubscription::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn VSAppleSubscription::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] VSAppleSubscription::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn VSAppleSubscription::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn VSAppleSubscription::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn VSAppleSubscription::load_available() -> Bool
+pub fn VSAppleSubscription::not_equal(Self, Self) -> Bool
+pub fn VSAppleSubscription::output(Self, &Logger) -> Unit
+pub fn VSAppleSubscription::product_codes(Self) -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn VSAppleSubscription::product_codes_available() -> Bool
+pub fn VSAppleSubscription::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn VSAppleSubscription::resolve_class_method_available() -> Bool
+pub fn VSAppleSubscription::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn VSAppleSubscription::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] VSAppleSubscription::set_customer_id(Self, S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn VSAppleSubscription::set_customer_id_available() -> Bool
+pub fn[S : @Foundation.ToNSString] VSAppleSubscription::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn VSAppleSubscription::set_keys_available() -> Bool
+pub fn VSAppleSubscription::set_product_codes(Self, @Foundation.NSArrayOf[@Foundation.NSString]) -> Unit raise @Objc2Runtime.CocoaError
+pub fn VSAppleSubscription::set_product_codes_available() -> Bool
+pub fn VSAppleSubscription::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn VSAppleSubscription::set_version_available() -> Bool
+pub fn VSAppleSubscription::static_class() -> @Objc2Runtime.Class?
+pub fn VSAppleSubscription::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn VSAppleSubscription::superclass_available() -> Bool
+pub fn VSAppleSubscription::tap(Self, (Self) -> Unit) -> Self
+pub fn VSAppleSubscription::to_string(Self) -> String
+pub fn VSAppleSubscription::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn VSAppleSubscription::use_stored_accessor_available() -> Bool
+pub fn VSAppleSubscription::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn VSAppleSubscription::version_available() -> Bool
+pub impl Eq for VSAppleSubscription
+pub impl Hash for VSAppleSubscription
+pub impl Show for VSAppleSubscription
+pub impl @Foundation.IsNSObject for VSAppleSubscription
+pub impl @Objc2Runtime.ObjCObject for VSAppleSubscription
+pub impl IsVSAppleSubscription for VSAppleSubscription
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct VSAutoSignInAuthorization(Int64)
+pub fn VSAutoSignInAuthorization::compare(Self, Self) -> Int32
+pub fn VSAutoSignInAuthorization::denied() -> Self
+pub fn VSAutoSignInAuthorization::equal(Self, Self) -> Bool
+pub fn VSAutoSignInAuthorization::from_raw(Int64) -> Self
+pub fn VSAutoSignInAuthorization::granted() -> Self
+pub fn VSAutoSignInAuthorization::hash(Self) -> Int32
+pub fn VSAutoSignInAuthorization::hash_combine(Self, Hasher) -> Unit
+pub fn VSAutoSignInAuthorization::not_determined() -> Self
+pub fn VSAutoSignInAuthorization::not_equal(Self, Self) -> Bool
+pub fn VSAutoSignInAuthorization::op_ge(Self, Self) -> Bool
+pub fn VSAutoSignInAuthorization::op_gt(Self, Self) -> Bool
+pub fn VSAutoSignInAuthorization::op_le(Self, Self) -> Bool
+pub fn VSAutoSignInAuthorization::op_lt(Self, Self) -> Bool
+pub fn VSAutoSignInAuthorization::output(Self, &Logger) -> Unit
+pub fn VSAutoSignInAuthorization::to_raw(Self) -> Int64
+pub fn VSAutoSignInAuthorization::to_repr(Self) -> @debug.Repr
+pub fn VSAutoSignInAuthorization::to_string(Self) -> String
+pub impl Show for VSAutoSignInAuthorization
+pub impl @Objc2Runtime.CEnum for VSAutoSignInAuthorization
+
+pub struct VSAutoSignInToken(@Objc2Runtime.Object)
+pub fn VSAutoSignInToken::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn VSAutoSignInToken::access_instance_variables_directly_available() -> Bool
+pub fn VSAutoSignInToken::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn VSAutoSignInToken::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn VSAutoSignInToken::alloc_available() -> Bool
+pub fn VSAutoSignInToken::as_nsobject(Self) -> @Foundation.NSObject
+pub fn VSAutoSignInToken::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn VSAutoSignInToken::as_object(Self) -> @Objc2Runtime.Object
+pub fn VSAutoSignInToken::as_vsautosignintoken(Self) -> Self
+pub fn VSAutoSignInToken::authorization(Self) -> VSAutoSignInAuthorization raise @Objc2Runtime.CocoaError
+pub fn VSAutoSignInToken::authorization_available() -> Bool
+pub fn[S : @Foundation.ToNSString] VSAutoSignInToken::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn VSAutoSignInToken::automatically_notifies_observers_for_key_available() -> Bool
+pub fn VSAutoSignInToken::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn VSAutoSignInToken::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn VSAutoSignInToken::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn VSAutoSignInToken::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] VSAutoSignInToken::cast(S) -> Self?
+pub fn VSAutoSignInToken::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn VSAutoSignInToken::class_available() -> Bool
+pub fn VSAutoSignInToken::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn VSAutoSignInToken::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn VSAutoSignInToken::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn VSAutoSignInToken::class_for_keyed_unarchiver_available() -> Bool
+pub fn VSAutoSignInToken::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn VSAutoSignInToken::conforms_to_protocol_available() -> Bool
+pub fn VSAutoSignInToken::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn VSAutoSignInToken::debug_description_available() -> Bool
+pub fn VSAutoSignInToken::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn VSAutoSignInToken::description_available() -> Bool
+pub fn VSAutoSignInToken::equal(Self, Self) -> Bool
+pub fn VSAutoSignInToken::from_object(@Objc2Runtime.Object) -> Self
+pub fn VSAutoSignInToken::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn VSAutoSignInToken::hash_available() -> Bool
+pub fn VSAutoSignInToken::hash_combine(Self, Hasher) -> Unit
+pub fn VSAutoSignInToken::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn VSAutoSignInToken::initialize_available() -> Bool
+pub fn VSAutoSignInToken::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn VSAutoSignInToken::instance_method_signature_for_selector_available() -> Bool
+pub fn VSAutoSignInToken::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn VSAutoSignInToken::instances_respond_to_selector_available() -> Bool
+pub fn VSAutoSignInToken::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn VSAutoSignInToken::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] VSAutoSignInToken::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn VSAutoSignInToken::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn VSAutoSignInToken::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn VSAutoSignInToken::load_available() -> Bool
+pub fn VSAutoSignInToken::not_equal(Self, Self) -> Bool
+pub fn VSAutoSignInToken::output(Self, &Logger) -> Unit
+pub fn VSAutoSignInToken::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn VSAutoSignInToken::resolve_class_method_available() -> Bool
+pub fn VSAutoSignInToken::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn VSAutoSignInToken::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] VSAutoSignInToken::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn VSAutoSignInToken::set_keys_available() -> Bool
+pub fn VSAutoSignInToken::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn VSAutoSignInToken::set_version_available() -> Bool
+pub fn VSAutoSignInToken::static_class() -> @Objc2Runtime.Class?
+pub fn VSAutoSignInToken::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn VSAutoSignInToken::superclass_available() -> Bool
+pub fn VSAutoSignInToken::supports_secure_coding() -> Bool raise @Objc2Runtime.CocoaError
+pub fn VSAutoSignInToken::supports_secure_coding_available() -> Bool
+pub fn VSAutoSignInToken::tap(Self, (Self) -> Unit) -> Self
+pub fn VSAutoSignInToken::to_string(Self) -> String
+pub fn VSAutoSignInToken::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn VSAutoSignInToken::use_stored_accessor_available() -> Bool
+pub fn VSAutoSignInToken::value(Self) -> String? raise @Objc2Runtime.CocoaError
+pub fn VSAutoSignInToken::value_available() -> Bool
+pub fn VSAutoSignInToken::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn VSAutoSignInToken::version_available() -> Bool
+pub impl Eq for VSAutoSignInToken
+pub impl Hash for VSAutoSignInToken
+pub impl Show for VSAutoSignInToken
+pub impl @Foundation.IsNSObject for VSAutoSignInToken
+pub impl @Objc2Runtime.ObjCObject for VSAutoSignInToken
+pub impl IsVSAutoSignInToken for VSAutoSignInToken
+
+pub struct VSAutoSignInTokenUpdateContext(@Objc2Runtime.Object)
+pub fn VSAutoSignInTokenUpdateContext::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn VSAutoSignInTokenUpdateContext::access_instance_variables_directly_available() -> Bool
+pub fn VSAutoSignInTokenUpdateContext::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn VSAutoSignInTokenUpdateContext::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn VSAutoSignInTokenUpdateContext::alloc_available() -> Bool
+pub fn VSAutoSignInTokenUpdateContext::as_nsobject(Self) -> @Foundation.NSObject
+pub fn VSAutoSignInTokenUpdateContext::as_object(Self) -> @Objc2Runtime.Object
+pub fn VSAutoSignInTokenUpdateContext::as_vsautosignintokenupdatecontext(Self) -> Self
+pub fn VSAutoSignInTokenUpdateContext::authorization(Self) -> VSAutoSignInAuthorization raise @Objc2Runtime.CocoaError
+pub fn VSAutoSignInTokenUpdateContext::authorization_available() -> Bool
+pub fn[S : @Foundation.ToNSString] VSAutoSignInTokenUpdateContext::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn VSAutoSignInTokenUpdateContext::automatically_notifies_observers_for_key_available() -> Bool
+pub fn VSAutoSignInTokenUpdateContext::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn VSAutoSignInTokenUpdateContext::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn VSAutoSignInTokenUpdateContext::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn VSAutoSignInTokenUpdateContext::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] VSAutoSignInTokenUpdateContext::cast(S) -> Self?
+pub fn VSAutoSignInTokenUpdateContext::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn VSAutoSignInTokenUpdateContext::class_available() -> Bool
+pub fn VSAutoSignInTokenUpdateContext::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn VSAutoSignInTokenUpdateContext::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn VSAutoSignInTokenUpdateContext::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn VSAutoSignInTokenUpdateContext::class_for_keyed_unarchiver_available() -> Bool
+pub fn VSAutoSignInTokenUpdateContext::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn VSAutoSignInTokenUpdateContext::conforms_to_protocol_available() -> Bool
+pub fn VSAutoSignInTokenUpdateContext::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn VSAutoSignInTokenUpdateContext::debug_description_available() -> Bool
+pub fn VSAutoSignInTokenUpdateContext::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn VSAutoSignInTokenUpdateContext::description_available() -> Bool
+pub fn VSAutoSignInTokenUpdateContext::equal(Self, Self) -> Bool
+pub fn VSAutoSignInTokenUpdateContext::from_object(@Objc2Runtime.Object) -> Self
+pub fn VSAutoSignInTokenUpdateContext::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn VSAutoSignInTokenUpdateContext::hash_available() -> Bool
+pub fn VSAutoSignInTokenUpdateContext::hash_combine(Self, Hasher) -> Unit
+pub fn VSAutoSignInTokenUpdateContext::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn VSAutoSignInTokenUpdateContext::initialize_available() -> Bool
+pub fn VSAutoSignInTokenUpdateContext::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn VSAutoSignInTokenUpdateContext::instance_method_signature_for_selector_available() -> Bool
+pub fn VSAutoSignInTokenUpdateContext::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn VSAutoSignInTokenUpdateContext::instances_respond_to_selector_available() -> Bool
+pub fn VSAutoSignInTokenUpdateContext::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn VSAutoSignInTokenUpdateContext::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] VSAutoSignInTokenUpdateContext::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn VSAutoSignInTokenUpdateContext::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn VSAutoSignInTokenUpdateContext::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn VSAutoSignInTokenUpdateContext::load_available() -> Bool
+pub fn VSAutoSignInTokenUpdateContext::not_equal(Self, Self) -> Bool
+pub fn VSAutoSignInTokenUpdateContext::output(Self, &Logger) -> Unit
+pub fn VSAutoSignInTokenUpdateContext::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn VSAutoSignInTokenUpdateContext::resolve_class_method_available() -> Bool
+pub fn VSAutoSignInTokenUpdateContext::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn VSAutoSignInTokenUpdateContext::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] VSAutoSignInTokenUpdateContext::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn VSAutoSignInTokenUpdateContext::set_keys_available() -> Bool
+pub fn VSAutoSignInTokenUpdateContext::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn VSAutoSignInTokenUpdateContext::set_version_available() -> Bool
+pub fn VSAutoSignInTokenUpdateContext::static_class() -> @Objc2Runtime.Class?
+pub fn VSAutoSignInTokenUpdateContext::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn VSAutoSignInTokenUpdateContext::superclass_available() -> Bool
+pub fn VSAutoSignInTokenUpdateContext::tap(Self, (Self) -> Unit) -> Self
+pub fn VSAutoSignInTokenUpdateContext::to_string(Self) -> String
+pub fn VSAutoSignInTokenUpdateContext::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn VSAutoSignInTokenUpdateContext::use_stored_accessor_available() -> Bool
+pub fn VSAutoSignInTokenUpdateContext::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn VSAutoSignInTokenUpdateContext::version_available() -> Bool
+pub impl Eq for VSAutoSignInTokenUpdateContext
+pub impl Hash for VSAutoSignInTokenUpdateContext
+pub impl Show for VSAutoSignInTokenUpdateContext
+pub impl @Foundation.IsNSObject for VSAutoSignInTokenUpdateContext
+pub impl @Objc2Runtime.ObjCObject for VSAutoSignInTokenUpdateContext
+pub impl IsVSAutoSignInTokenUpdateContext for VSAutoSignInTokenUpdateContext
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct VSErrorCode(Int64)
+pub fn VSErrorCode::access_not_granted() -> Self
+pub fn VSErrorCode::compare(Self, Self) -> Int32
+pub fn VSErrorCode::equal(Self, Self) -> Bool
+pub fn VSErrorCode::from_raw(Int64) -> Self
+pub fn VSErrorCode::hash(Self) -> Int32
+pub fn VSErrorCode::hash_combine(Self, Hasher) -> Unit
+pub fn VSErrorCode::invalid_verification_token() -> Self
+pub fn VSErrorCode::not_equal(Self, Self) -> Bool
+pub fn VSErrorCode::op_ge(Self, Self) -> Bool
+pub fn VSErrorCode::op_gt(Self, Self) -> Bool
+pub fn VSErrorCode::op_le(Self, Self) -> Bool
+pub fn VSErrorCode::op_lt(Self, Self) -> Bool
+pub fn VSErrorCode::output(Self, &Logger) -> Unit
+pub fn VSErrorCode::provider_rejected() -> Self
+pub fn VSErrorCode::rejected() -> Self
+pub fn VSErrorCode::service_temporarily_unavailable() -> Self
+pub fn VSErrorCode::to_raw(Self) -> Int64
+pub fn VSErrorCode::to_repr(Self) -> @debug.Repr
+pub fn VSErrorCode::to_string(Self) -> String
+pub fn VSErrorCode::unsupported() -> Self
+pub fn VSErrorCode::unsupported_provider() -> Self
+pub fn VSErrorCode::user_cancelled() -> Self
+pub impl Show for VSErrorCode
+pub impl @Objc2Runtime.CEnum for VSErrorCode
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct VSOriginatingDeviceCategory(Int64)
+pub fn VSOriginatingDeviceCategory::compare(Self, Self) -> Int32
+pub fn VSOriginatingDeviceCategory::equal(Self, Self) -> Bool
+pub fn VSOriginatingDeviceCategory::from_raw(Int64) -> Self
+pub fn VSOriginatingDeviceCategory::hash(Self) -> Int32
+pub fn VSOriginatingDeviceCategory::hash_combine(Self, Hasher) -> Unit
+pub fn VSOriginatingDeviceCategory::mobile() -> Self
+pub fn VSOriginatingDeviceCategory::not_equal(Self, Self) -> Bool
+pub fn VSOriginatingDeviceCategory::op_ge(Self, Self) -> Bool
+pub fn VSOriginatingDeviceCategory::op_gt(Self, Self) -> Bool
+pub fn VSOriginatingDeviceCategory::op_le(Self, Self) -> Bool
+pub fn VSOriginatingDeviceCategory::op_lt(Self, Self) -> Bool
+pub fn VSOriginatingDeviceCategory::other() -> Self
+pub fn VSOriginatingDeviceCategory::output(Self, &Logger) -> Unit
+pub fn VSOriginatingDeviceCategory::to_raw(Self) -> Int64
+pub fn VSOriginatingDeviceCategory::to_repr(Self) -> @debug.Repr
+pub fn VSOriginatingDeviceCategory::to_string(Self) -> String
+pub impl Show for VSOriginatingDeviceCategory
+pub impl @Objc2Runtime.CEnum for VSOriginatingDeviceCategory
+
+pub struct VSSubscription(@Objc2Runtime.Object)
+pub fn VSSubscription::access_instance_variables_directly() -> Bool
+pub fn VSSubscription::access_level(Self) -> VSSubscriptionAccessLevel
+pub fn VSSubscription::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn VSSubscription::alloc() -> Self
+pub fn VSSubscription::as_nsobject(Self) -> @Foundation.NSObject
+pub fn VSSubscription::as_object(Self) -> @Objc2Runtime.Object
+pub fn VSSubscription::as_vssubscription(Self) -> Self
+pub fn[S : @Foundation.ToNSString] VSSubscription::automatically_notifies_observers_for_key(S) -> Bool
+pub fn VSSubscription::billing_identifier(Self) -> String?
+pub fn VSSubscription::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn VSSubscription::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] VSSubscription::cast(S) -> Self?
+pub fn VSSubscription::class() -> @Objc2Runtime.Class
+pub fn VSSubscription::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn VSSubscription::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn VSSubscription::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn VSSubscription::debug_description() -> String?
+pub fn VSSubscription::description() -> String?
+pub fn VSSubscription::equal(Self, Self) -> Bool
+pub fn VSSubscription::expiration_date(Self) -> @Foundation.NSDate?
+pub fn VSSubscription::from_object(@Objc2Runtime.Object) -> Self
+pub fn VSSubscription::hash() -> UInt64
+pub fn VSSubscription::hash_combine(Self, Hasher) -> Unit
+pub fn VSSubscription::init(Self) -> Self
+pub fn VSSubscription::initialize() -> Unit
+pub fn VSSubscription::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn VSSubscription::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn VSSubscription::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] VSSubscription::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn VSSubscription::load() -> Unit
+pub fn VSSubscription::new() -> Self
+pub fn VSSubscription::not_equal(Self, Self) -> Bool
+pub fn VSSubscription::output(Self, &Logger) -> Unit
+pub fn VSSubscription::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn VSSubscription::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn VSSubscription::set_access_level(Self, VSSubscriptionAccessLevel) -> Unit
+pub fn VSSubscription::set_billing_identifier(Self, @Foundation.NSString?) -> Unit
+pub fn VSSubscription::set_expiration_date(Self, @Foundation.NSDate) -> Unit
+pub fn[S : @Foundation.ToNSString] VSSubscription::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn VSSubscription::set_tier_identifiers(Self, @Foundation.NSArrayOf[@Foundation.NSString]) -> Unit
+pub fn VSSubscription::set_version(Int64) -> Unit
+pub fn VSSubscription::static_class() -> @Objc2Runtime.Class?
+pub fn VSSubscription::superclass() -> @Objc2Runtime.Class
+pub fn VSSubscription::tap(Self, (Self) -> Unit) -> Self
+pub fn VSSubscription::tier_identifiers(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]?
+pub fn VSSubscription::to_string(Self) -> String
+pub fn VSSubscription::use_stored_accessor() -> Bool
+pub fn VSSubscription::version() -> Int64
+pub impl Eq for VSSubscription
+pub impl Hash for VSSubscription
+pub impl Show for VSSubscription
+pub impl @Foundation.IsNSObject for VSSubscription
+pub impl @Objc2Runtime.ObjCObject for VSSubscription
+pub impl IsVSSubscription for VSSubscription
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct VSSubscriptionAccessLevel(Int64)
+pub fn VSSubscriptionAccessLevel::compare(Self, Self) -> Int32
+pub fn VSSubscriptionAccessLevel::equal(Self, Self) -> Bool
+pub fn VSSubscriptionAccessLevel::free_with_account() -> Self
+pub fn VSSubscriptionAccessLevel::from_raw(Int64) -> Self
+pub fn VSSubscriptionAccessLevel::hash(Self) -> Int32
+pub fn VSSubscriptionAccessLevel::hash_combine(Self, Hasher) -> Unit
+pub fn VSSubscriptionAccessLevel::not_equal(Self, Self) -> Bool
+pub fn VSSubscriptionAccessLevel::op_ge(Self, Self) -> Bool
+pub fn VSSubscriptionAccessLevel::op_gt(Self, Self) -> Bool
+pub fn VSSubscriptionAccessLevel::op_le(Self, Self) -> Bool
+pub fn VSSubscriptionAccessLevel::op_lt(Self, Self) -> Bool
+pub fn VSSubscriptionAccessLevel::output(Self, &Logger) -> Unit
+pub fn VSSubscriptionAccessLevel::paid() -> Self
+pub fn VSSubscriptionAccessLevel::to_raw(Self) -> Int64
+pub fn VSSubscriptionAccessLevel::to_repr(Self) -> @debug.Repr
+pub fn VSSubscriptionAccessLevel::to_string(Self) -> String
+pub fn VSSubscriptionAccessLevel::unknown() -> Self
+pub impl Show for VSSubscriptionAccessLevel
+pub impl @Objc2Runtime.CEnum for VSSubscriptionAccessLevel
+
+pub struct VSSubscriptionRegistrationCenter(@Objc2Runtime.Object)
+pub fn VSSubscriptionRegistrationCenter::access_instance_variables_directly() -> Bool
+pub fn VSSubscriptionRegistrationCenter::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn VSSubscriptionRegistrationCenter::alloc() -> Self
+pub fn VSSubscriptionRegistrationCenter::as_nsobject(Self) -> @Foundation.NSObject
+pub fn VSSubscriptionRegistrationCenter::as_object(Self) -> @Objc2Runtime.Object
+pub fn VSSubscriptionRegistrationCenter::as_vssubscriptionregistrationcenter(Self) -> Self
+pub fn[S : @Foundation.ToNSString] VSSubscriptionRegistrationCenter::automatically_notifies_observers_for_key(S) -> Bool
+pub fn VSSubscriptionRegistrationCenter::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn VSSubscriptionRegistrationCenter::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] VSSubscriptionRegistrationCenter::cast(S) -> Self?
+pub fn VSSubscriptionRegistrationCenter::class() -> @Objc2Runtime.Class
+pub fn VSSubscriptionRegistrationCenter::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn VSSubscriptionRegistrationCenter::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn VSSubscriptionRegistrationCenter::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn VSSubscriptionRegistrationCenter::debug_description() -> String?
+pub fn VSSubscriptionRegistrationCenter::default_subscription_registration_center() -> Self
+pub fn VSSubscriptionRegistrationCenter::description() -> String?
+pub fn VSSubscriptionRegistrationCenter::equal(Self, Self) -> Bool
+pub fn VSSubscriptionRegistrationCenter::from_object(@Objc2Runtime.Object) -> Self
+pub fn VSSubscriptionRegistrationCenter::hash() -> UInt64
+pub fn VSSubscriptionRegistrationCenter::hash_combine(Self, Hasher) -> Unit
+pub fn VSSubscriptionRegistrationCenter::init(Self) -> Self
+pub fn VSSubscriptionRegistrationCenter::initialize() -> Unit
+pub fn VSSubscriptionRegistrationCenter::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn VSSubscriptionRegistrationCenter::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn VSSubscriptionRegistrationCenter::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] VSSubscriptionRegistrationCenter::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn VSSubscriptionRegistrationCenter::load() -> Unit
+pub fn VSSubscriptionRegistrationCenter::new() -> Self
+pub fn VSSubscriptionRegistrationCenter::not_equal(Self, Self) -> Bool
+pub fn VSSubscriptionRegistrationCenter::output(Self, &Logger) -> Unit
+pub fn VSSubscriptionRegistrationCenter::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn VSSubscriptionRegistrationCenter::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn VSSubscriptionRegistrationCenter::set_current_subscription(Self, VSSubscription?) -> Unit
+pub fn[S : @Foundation.ToNSString] VSSubscriptionRegistrationCenter::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn VSSubscriptionRegistrationCenter::set_version(Int64) -> Unit
+pub fn VSSubscriptionRegistrationCenter::static_class() -> @Objc2Runtime.Class?
+pub fn VSSubscriptionRegistrationCenter::superclass() -> @Objc2Runtime.Class
+pub fn VSSubscriptionRegistrationCenter::tap(Self, (Self) -> Unit) -> Self
+pub fn VSSubscriptionRegistrationCenter::to_string(Self) -> String
+pub fn VSSubscriptionRegistrationCenter::use_stored_accessor() -> Bool
+pub fn VSSubscriptionRegistrationCenter::version() -> Int64
+pub impl Eq for VSSubscriptionRegistrationCenter
+pub impl Hash for VSSubscriptionRegistrationCenter
+pub impl Show for VSSubscriptionRegistrationCenter
+pub impl @Foundation.IsNSObject for VSSubscriptionRegistrationCenter
+pub impl @Objc2Runtime.ObjCObject for VSSubscriptionRegistrationCenter
+pub impl IsVSSubscriptionRegistrationCenter for VSSubscriptionRegistrationCenter
+
+pub struct VSUserAccount(@Objc2Runtime.Object)
+pub fn VSUserAccount::access_instance_variables_directly() -> Bool
+pub fn VSUserAccount::account_provider_identifier(Self) -> String?
+pub fn VSUserAccount::account_type(Self) -> VSUserAccountType
+pub fn VSUserAccount::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn VSUserAccount::alloc() -> Self
+pub fn VSUserAccount::apple_subscription(Self) -> VSAppleSubscription? raise @Objc2Runtime.CocoaError
+pub fn VSUserAccount::apple_subscription_available() -> Bool
+pub fn VSUserAccount::as_nsobject(Self) -> @Foundation.NSObject
+pub fn VSUserAccount::as_object(Self) -> @Objc2Runtime.Object
+pub fn VSUserAccount::as_vsuseraccount(Self) -> Self
+pub fn VSUserAccount::authentication_data(Self) -> String?
+pub fn[S : @Foundation.ToNSString] VSUserAccount::automatically_notifies_observers_for_key(S) -> Bool
+pub fn VSUserAccount::billing_identifier(Self) -> String?
+pub fn VSUserAccount::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn VSUserAccount::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] VSUserAccount::cast(S) -> Self?
+pub fn VSUserAccount::class() -> @Objc2Runtime.Class
+pub fn VSUserAccount::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn VSUserAccount::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn VSUserAccount::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn VSUserAccount::debug_description() -> String?
+pub fn VSUserAccount::description() -> String?
+pub fn VSUserAccount::device_category(Self) -> VSOriginatingDeviceCategory
+pub fn VSUserAccount::equal(Self, Self) -> Bool
+pub fn VSUserAccount::from_object(@Objc2Runtime.Object) -> Self
+pub fn VSUserAccount::hash() -> UInt64
+pub fn VSUserAccount::hash_combine(Self, Hasher) -> Unit
+pub fn VSUserAccount::identifier(Self) -> String?
+pub fn VSUserAccount::init_with_account_type(Self, VSUserAccountType, update_url? : @Foundation.NSURL) -> Self?
+pub fn VSUserAccount::initialize() -> Unit
+pub fn VSUserAccount::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn VSUserAccount::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn VSUserAccount::is_from_current_device(Self) -> Bool
+pub fn VSUserAccount::is_signed_out(Self) -> Bool
+pub fn VSUserAccount::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] VSUserAccount::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn VSUserAccount::load() -> Unit
+pub fn VSUserAccount::new_with_account_type(VSUserAccountType, update_url? : @Foundation.NSURL) -> Self?
+pub fn VSUserAccount::not_equal(Self, Self) -> Bool
+pub fn VSUserAccount::output(Self, &Logger) -> Unit
+pub fn VSUserAccount::requires_system_trust(Self) -> Bool
+pub fn VSUserAccount::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn VSUserAccount::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn VSUserAccount::set_account_provider_identifier(Self, @Foundation.NSString?) -> Unit
+pub fn VSUserAccount::set_account_type(Self, VSUserAccountType) -> Unit
+pub fn VSUserAccount::set_apple_subscription(Self, VSAppleSubscription?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn VSUserAccount::set_apple_subscription_available() -> Bool
+pub fn VSUserAccount::set_authentication_data(Self, @Foundation.NSString?) -> Unit
+pub fn VSUserAccount::set_billing_identifier(Self, @Foundation.NSString?) -> Unit
+pub fn VSUserAccount::set_identifier(Self, @Foundation.NSString?) -> Unit
+pub fn[S : @Foundation.ToNSString] VSUserAccount::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn VSUserAccount::set_requires_system_trust(Self, Bool) -> Unit
+pub fn VSUserAccount::set_signed_out(Self, Bool) -> Unit
+pub fn VSUserAccount::set_subscription_billing_cycle_end_date(Self, @Foundation.NSDate?) -> Unit
+pub fn VSUserAccount::set_tier_identifiers(Self, @Foundation.NSArrayOf[@Foundation.NSString]?) -> Unit
+pub fn VSUserAccount::set_update_url(Self, @Foundation.NSURL?) -> Unit
+pub fn VSUserAccount::set_version(Int64) -> Unit
+pub fn VSUserAccount::static_class() -> @Objc2Runtime.Class?
+pub fn VSUserAccount::subscription_billing_cycle_end_date(Self) -> @Foundation.NSDate?
+pub fn VSUserAccount::superclass() -> @Objc2Runtime.Class
+pub fn VSUserAccount::tap(Self, (Self) -> Unit) -> Self
+pub fn VSUserAccount::tier_identifiers(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]?
+pub fn VSUserAccount::to_string(Self) -> String
+pub fn VSUserAccount::update_url(Self) -> @Foundation.NSURL?
+pub fn VSUserAccount::use_stored_accessor() -> Bool
+pub fn VSUserAccount::version() -> Int64
+pub impl Eq for VSUserAccount
+pub impl Hash for VSUserAccount
+pub impl Show for VSUserAccount
+pub impl @Foundation.IsNSObject for VSUserAccount
+pub impl @Objc2Runtime.ObjCObject for VSUserAccount
+pub impl IsVSUserAccount for VSUserAccount
+
+pub struct VSUserAccountManager(@Objc2Runtime.Object)
+pub fn VSUserAccountManager::access_instance_variables_directly() -> Bool
+pub fn VSUserAccountManager::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn VSUserAccountManager::alloc() -> Self
+pub fn VSUserAccountManager::as_nsobject(Self) -> @Foundation.NSObject
+pub fn VSUserAccountManager::as_object(Self) -> @Objc2Runtime.Object
+pub fn VSUserAccountManager::as_vsuseraccountmanager(Self) -> Self
+pub fn[S : @Foundation.ToNSString] VSUserAccountManager::automatically_notifies_observers_for_key(S) -> Bool
+pub fn VSUserAccountManager::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn VSUserAccountManager::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] VSUserAccountManager::cast(S) -> Self?
+pub fn VSUserAccountManager::class() -> @Objc2Runtime.Class
+pub fn VSUserAccountManager::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn VSUserAccountManager::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn VSUserAccountManager::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn VSUserAccountManager::debug_description() -> String?
+pub fn VSUserAccountManager::delete_auto_sign_in_token(Self, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn VSUserAccountManager::delete_auto_sign_in_token_async(Self) -> Unit raise @Objc2Runtime.CocoaError
+pub fn VSUserAccountManager::delete_auto_sign_in_token_async_available() -> Bool
+pub fn VSUserAccountManager::delete_auto_sign_in_token_raw(Self, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn VSUserAccountManager::delete_auto_sign_in_token_raw_available() -> Bool
+pub fn VSUserAccountManager::description() -> String?
+pub fn VSUserAccountManager::equal(Self, Self) -> Bool
+pub fn VSUserAccountManager::from_object(@Objc2Runtime.Object) -> Self
+pub fn VSUserAccountManager::hash() -> UInt64
+pub fn VSUserAccountManager::hash_combine(Self, Hasher) -> Unit
+pub fn VSUserAccountManager::init(Self) -> Self
+pub fn VSUserAccountManager::initialize() -> Unit
+pub fn VSUserAccountManager::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn VSUserAccountManager::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn VSUserAccountManager::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] VSUserAccountManager::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn VSUserAccountManager::load() -> Unit
+pub fn VSUserAccountManager::new() -> Self
+pub fn VSUserAccountManager::not_equal(Self, Self) -> Bool
+pub fn VSUserAccountManager::output(Self, &Logger) -> Unit
+pub fn VSUserAccountManager::query_auto_sign_in_token(Self, (VSAutoSignInToken?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn VSUserAccountManager::query_auto_sign_in_token_async(Self) -> VSAutoSignInToken? raise @Objc2Runtime.CocoaError
+pub fn VSUserAccountManager::query_auto_sign_in_token_async_available() -> Bool
+pub fn VSUserAccountManager::query_auto_sign_in_token_raw(Self, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn VSUserAccountManager::query_auto_sign_in_token_raw_available() -> Bool
+pub fn VSUserAccountManager::query_user_accounts_with_options(Self, @Objc2Runtime.Bitflags[VSUserAccountQueryOptions], (@Foundation.NSArray?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn VSUserAccountManager::query_user_accounts_with_options_async(Self, @Objc2Runtime.Bitflags[VSUserAccountQueryOptions]) -> @Foundation.NSArray? raise @Objc2Runtime.CocoaError
+pub fn VSUserAccountManager::query_user_accounts_with_options_raw(Self, @Objc2Runtime.Bitflags[VSUserAccountQueryOptions], @Objc2Runtime.Block) -> Unit
+pub fn VSUserAccountManager::request_auto_sign_in_authorization(Self, (VSAutoSignInTokenUpdateContext?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn VSUserAccountManager::request_auto_sign_in_authorization_async(Self) -> VSAutoSignInTokenUpdateContext? raise @Objc2Runtime.CocoaError
+pub fn VSUserAccountManager::request_auto_sign_in_authorization_async_available() -> Bool
+pub fn VSUserAccountManager::request_auto_sign_in_authorization_raw(Self, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn VSUserAccountManager::request_auto_sign_in_authorization_raw_available() -> Bool
+pub fn VSUserAccountManager::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn VSUserAccountManager::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] VSUserAccountManager::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn VSUserAccountManager::set_version(Int64) -> Unit
+pub fn VSUserAccountManager::shared_user_account_manager() -> Self
+pub fn VSUserAccountManager::static_class() -> @Objc2Runtime.Class?
+pub fn VSUserAccountManager::superclass() -> @Objc2Runtime.Class
+pub fn VSUserAccountManager::tap(Self, (Self) -> Unit) -> Self
+pub fn VSUserAccountManager::to_string(Self) -> String
+pub fn[S : @Foundation.ToNSString] VSUserAccountManager::update_auto_sign_in_token(Self, S, update_context~ : VSAutoSignInTokenUpdateContext, completion_handler~ : (@Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn[S : @Foundation.ToNSString] VSUserAccountManager::update_auto_sign_in_token_async(Self, S, update_context~ : VSAutoSignInTokenUpdateContext) -> Unit raise @Objc2Runtime.CocoaError
+pub fn VSUserAccountManager::update_auto_sign_in_token_async_available() -> Bool
+pub fn[S : @Foundation.ToNSString] VSUserAccountManager::update_auto_sign_in_token_raw(Self, S, update_context~ : VSAutoSignInTokenUpdateContext, completion_handler~ : @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn VSUserAccountManager::update_auto_sign_in_token_raw_available() -> Bool
+pub fn VSUserAccountManager::update_user_account(Self, VSUserAccount, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn VSUserAccountManager::update_user_account_async(Self, VSUserAccount) -> Unit raise @Objc2Runtime.CocoaError
+pub fn VSUserAccountManager::update_user_account_raw(Self, VSUserAccount, @Objc2Runtime.Block) -> Unit
+pub fn VSUserAccountManager::use_stored_accessor() -> Bool
+pub fn VSUserAccountManager::version() -> Int64
+pub impl Eq for VSUserAccountManager
+pub impl Hash for VSUserAccountManager
+pub impl Show for VSUserAccountManager
+pub impl @Foundation.IsNSObject for VSUserAccountManager
+pub impl @Objc2Runtime.ObjCObject for VSUserAccountManager
+pub impl IsVSUserAccountManager for VSUserAccountManager
+
+pub enum VSUserAccountQueryOptions {
+}
+pub fn VSUserAccountQueryOptions::all_devices() -> @Objc2Runtime.Bitflags[Self]
+pub fn VSUserAccountQueryOptions::none() -> @Objc2Runtime.Bitflags[Self]
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct VSUserAccountType(Int64)
+pub fn VSUserAccountType::compare(Self, Self) -> Int32
+pub fn VSUserAccountType::equal(Self, Self) -> Bool
+pub fn VSUserAccountType::free() -> Self
+pub fn VSUserAccountType::from_raw(Int64) -> Self
+pub fn VSUserAccountType::hash(Self) -> Int32
+pub fn VSUserAccountType::hash_combine(Self, Hasher) -> Unit
+pub fn VSUserAccountType::not_equal(Self, Self) -> Bool
+pub fn VSUserAccountType::op_ge(Self, Self) -> Bool
+pub fn VSUserAccountType::op_gt(Self, Self) -> Bool
+pub fn VSUserAccountType::op_le(Self, Self) -> Bool
+pub fn VSUserAccountType::op_lt(Self, Self) -> Bool
+pub fn VSUserAccountType::output(Self, &Logger) -> Unit
+pub fn VSUserAccountType::paid() -> Self
+pub fn VSUserAccountType::to_raw(Self) -> Int64
+pub fn VSUserAccountType::to_repr(Self) -> @debug.Repr
+pub fn VSUserAccountType::to_string(Self) -> String
+pub impl Show for VSUserAccountType
+pub impl @Objc2Runtime.CEnum for VSUserAccountType
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsVSAccountApplicationProvider {
+  fn as_vsaccountapplicationprovider(Self) -> VSAccountApplicationProvider
+}
+
+pub(open) trait IsVSAccountManager {
+  fn as_vsaccountmanager(Self) -> VSAccountManager
+}
+
+pub(open) trait IsVSAccountManagerDelegate {
+  fn as_vsaccountmanagerdelegate(Self) -> VSAccountManagerDelegate
+}
+
+pub(open) trait IsVSAccountManagerResult {
+  fn as_vsaccountmanagerresult(Self) -> VSAccountManagerResult
+}
+
+pub(open) trait IsVSAccountMetadata {
+  fn as_vsaccountmetadata(Self) -> VSAccountMetadata
+}
+
+pub(open) trait IsVSAccountMetadataRequest {
+  fn as_vsaccountmetadatarequest(Self) -> VSAccountMetadataRequest
+}
+
+pub(open) trait IsVSAccountProviderResponse {
+  fn as_vsaccountproviderresponse(Self) -> VSAccountProviderResponse
+}
+
+pub(open) trait IsVSAppleSubscription {
+  fn as_vsapplesubscription(Self) -> VSAppleSubscription
+}
+
+pub(open) trait IsVSAutoSignInToken {
+  fn as_vsautosignintoken(Self) -> VSAutoSignInToken
+}
+
+pub(open) trait IsVSAutoSignInTokenUpdateContext {
+  fn as_vsautosignintokenupdatecontext(Self) -> VSAutoSignInTokenUpdateContext
+}
+
+pub(open) trait IsVSSubscription {
+  fn as_vssubscription(Self) -> VSSubscription
+}
+
+pub(open) trait IsVSSubscriptionRegistrationCenter {
+  fn as_vssubscriptionregistrationcenter(Self) -> VSSubscriptionRegistrationCenter
+}
+
+pub(open) trait IsVSUserAccount {
+  fn as_vsuseraccount(Self) -> VSUserAccount
+}
+
+pub(open) trait IsVSUserAccountManager {
+  fn as_vsuseraccountmanager(Self) -> VSUserAccountManager
+}

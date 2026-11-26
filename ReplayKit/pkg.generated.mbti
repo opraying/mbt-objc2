@@ -1,0 +1,1105 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/ReplayKit"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/objc2/AppKit",
+  "opraying/objc2/CoreFoundation",
+  "opraying/objc2/CoreMedia",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Objc2Runtime",
+  "opraying/objc2/UIKit",
+}
+
+// Values
+pub const RPCameraPositionBack : Int64 = 2
+
+pub const RPCameraPositionFront : Int64 = 1
+
+pub const RPPreviewViewControllerModePreview : Int64 = 0
+
+pub const RPPreviewViewControllerModeShare : Int64 = 1
+
+pub const RPRecordingErrorActivePhoneCall : Int64 = -5811
+
+pub const RPRecordingErrorAttemptToStartInRecordingState : Int64 = -5830
+
+pub const RPRecordingErrorAttemptToStopNonRecording : Int64 = -5829
+
+pub const RPRecordingErrorBroadcastInvalidSession : Int64 = -5808
+
+pub const RPRecordingErrorBroadcastSetupFailed : Int64 = -5819
+
+pub const RPRecordingErrorCarPlay : Int64 = -5813
+
+pub const RPRecordingErrorCodeSuccessful : Int64 = 0
+
+pub const RPRecordingErrorContentResize : Int64 = -5807
+
+pub const RPRecordingErrorDisabled : Int64 = -5802
+
+pub const RPRecordingErrorEntitlements : Int64 = -5810
+
+pub const RPRecordingErrorExportClipToURLInProgress : Int64 = -5836
+
+pub const RPRecordingErrorFailed : Int64 = -5804
+
+pub const RPRecordingErrorFailedApplicationConnectionInterrupted : Int64 = -5815
+
+pub const RPRecordingErrorFailedApplicationConnectionInvalid : Int64 = -5814
+
+pub const RPRecordingErrorFailedAssetWriterExportCanceled : Int64 = -5828
+
+pub const RPRecordingErrorFailedAssetWriterExportFailed : Int64 = -5826
+
+pub const RPRecordingErrorFailedAssetWriterFailedToSave : Int64 = -5823
+
+pub const RPRecordingErrorFailedAssetWriterInWrongState : Int64 = -5825
+
+pub const RPRecordingErrorFailedIncorrectTimeStamps : Int64 = -5821
+
+pub const RPRecordingErrorFailedMediaServicesFailure : Int64 = -5817
+
+pub const RPRecordingErrorFailedNoAssetWriter : Int64 = -5824
+
+pub const RPRecordingErrorFailedNoMatchingApplicationContext : Int64 = -5816
+
+pub const RPRecordingErrorFailedToObtainURL : Int64 = -5820
+
+pub const RPRecordingErrorFailedToProcessFirstSample : Int64 = -5822
+
+pub const RPRecordingErrorFailedToRemoveFile : Int64 = -5827
+
+pub const RPRecordingErrorFailedToSave : Int64 = -5812
+
+pub const RPRecordingErrorFailedToStart : Int64 = -5803
+
+pub const RPRecordingErrorFailedToStartCaptureStack : Int64 = -5833
+
+pub const RPRecordingErrorFilePermissions : Int64 = -5835
+
+pub const RPRecordingErrorInsufficientStorage : Int64 = -5805
+
+pub const RPRecordingErrorInterrupted : Int64 = -5806
+
+pub const RPRecordingErrorInvalidParameter : Int64 = -5834
+
+pub const RPRecordingErrorPhotoFailure : Int64 = -5831
+
+pub const RPRecordingErrorRecordingInvalidSession : Int64 = -5832
+
+pub const RPRecordingErrorSystemDormancy : Int64 = -5809
+
+pub const RPRecordingErrorUnknown : Int64 = -5800
+
+pub const RPRecordingErrorUserDeclined : Int64 = -5801
+
+pub const RPRecordingErrorVideoMixingFailure : Int64 = -5818
+
+pub const RPSampleBufferTypeAudioApp : Int64 = 2
+
+pub const RPSampleBufferTypeAudioMic : Int64 = 3
+
+pub const RPSampleBufferTypeVideo : Int64 = 1
+
+pub fn ns_extension_context_complete_request_with_broadcast_url_broadcast_configuration_setup_info(@Foundation.NSExtensionContext, @Foundation.NSURL, RPBroadcastConfiguration, @Foundation.NSDictionary?) -> Unit
+
+pub fn ns_extension_context_complete_request_with_broadcast_url_setup_info(@Foundation.NSExtensionContext, @Foundation.NSURL, @Foundation.NSDictionary?) -> Unit
+
+pub fn ns_extension_context_load_broadcasting_application_info_with_completion(@Foundation.NSExtensionContext, (@Foundation.NSString, @Foundation.NSString, @Objc2Runtime.Object?) -> Unit) -> Unit
+
+pub fn ns_extension_context_load_broadcasting_application_info_with_completion_raw(@Foundation.NSExtensionContext, @Objc2Runtime.Block) -> Unit
+
+pub fn rp_application_info_bundle_identifier_key() -> String?
+
+pub fn rp_recording_error_domain() -> String?
+
+pub fn rp_video_sample_orientation_key() -> String?
+
+// Errors
+
+// Types and methods
+pub struct RPBroadcastActivityController(@Objc2Runtime.Object)
+pub fn RPBroadcastActivityController::access_instance_variables_directly() -> Bool
+pub fn RPBroadcastActivityController::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn RPBroadcastActivityController::alloc() -> Self
+pub fn RPBroadcastActivityController::as_nsobject(Self) -> @Foundation.NSObject
+pub fn RPBroadcastActivityController::as_object(Self) -> @Objc2Runtime.Object
+pub fn RPBroadcastActivityController::as_rpbroadcastactivitycontroller(Self) -> Self
+pub fn[S : @Foundation.ToNSString] RPBroadcastActivityController::automatically_notifies_observers_for_key(S) -> Bool
+pub fn RPBroadcastActivityController::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn RPBroadcastActivityController::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] RPBroadcastActivityController::cast(S) -> Self?
+pub fn RPBroadcastActivityController::class() -> @Objc2Runtime.Class
+pub fn RPBroadcastActivityController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn RPBroadcastActivityController::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn RPBroadcastActivityController::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn RPBroadcastActivityController::debug_description() -> String?
+pub fn RPBroadcastActivityController::delegate(Self) -> RPBroadcastActivityControllerDelegate?
+pub fn RPBroadcastActivityController::description() -> String?
+pub fn RPBroadcastActivityController::equal(Self, Self) -> Bool
+pub fn RPBroadcastActivityController::from_object(@Objc2Runtime.Object) -> Self
+pub fn RPBroadcastActivityController::hash() -> UInt64
+pub fn RPBroadcastActivityController::hash_combine(Self, Hasher) -> Unit
+pub fn RPBroadcastActivityController::init(Self) -> Self
+pub fn RPBroadcastActivityController::initialize() -> Unit
+pub fn RPBroadcastActivityController::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn RPBroadcastActivityController::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn RPBroadcastActivityController::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] RPBroadcastActivityController::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn RPBroadcastActivityController::load() -> Unit
+pub fn RPBroadcastActivityController::new() -> Self
+pub fn RPBroadcastActivityController::not_equal(Self, Self) -> Bool
+pub fn RPBroadcastActivityController::output(Self, &Logger) -> Unit
+pub fn RPBroadcastActivityController::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn RPBroadcastActivityController::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn RPBroadcastActivityController::set_delegate(Self, RPBroadcastActivityControllerDelegate?) -> Unit
+pub fn[S : @Foundation.ToNSString] RPBroadcastActivityController::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn RPBroadcastActivityController::set_version(Int64) -> Unit
+pub fn RPBroadcastActivityController::show_broadcast_picker_at_point(@CoreFoundation.CGPoint, from_window~ : @AppKit.NSWindow?, preferred_extension_identifier~ : @Foundation.NSString?, completion_handler~ : (Self?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn RPBroadcastActivityController::show_broadcast_picker_at_point_async(@CoreFoundation.CGPoint, from_window? : @AppKit.NSWindow, preferred_extension_identifier? : @Foundation.NSString) -> Self? raise @Objc2Runtime.CocoaError
+pub fn RPBroadcastActivityController::show_broadcast_picker_at_point_raw(@CoreFoundation.CGPoint, from_window~ : @AppKit.NSWindow?, preferred_extension_identifier~ : @Foundation.NSString?, completion_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn RPBroadcastActivityController::static_class() -> @Objc2Runtime.Class?
+pub fn RPBroadcastActivityController::superclass() -> @Objc2Runtime.Class
+pub fn RPBroadcastActivityController::tap(Self, (Self) -> Unit) -> Self
+pub fn RPBroadcastActivityController::to_string(Self) -> String
+pub fn RPBroadcastActivityController::use_stored_accessor() -> Bool
+pub fn RPBroadcastActivityController::version() -> Int64
+pub impl Eq for RPBroadcastActivityController
+pub impl Hash for RPBroadcastActivityController
+pub impl Show for RPBroadcastActivityController
+pub impl @Foundation.IsNSObject for RPBroadcastActivityController
+pub impl @Objc2Runtime.ObjCObject for RPBroadcastActivityController
+pub impl IsRPBroadcastActivityController for RPBroadcastActivityController
+
+pub struct RPBroadcastActivityControllerDelegate(@Objc2Runtime.Object)
+pub fn RPBroadcastActivityControllerDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn RPBroadcastActivityControllerDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn RPBroadcastActivityControllerDelegate::as_rpbroadcastactivitycontrollerdelegate(Self) -> Self
+pub fn RPBroadcastActivityControllerDelegate::broadcast_activity_controller(Self, RPBroadcastActivityController, did_finish_with_broadcast_controller? : RPBroadcastController, error? : @Foundation.NSError) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] RPBroadcastActivityControllerDelegate::cast(S) -> Self?
+pub fn RPBroadcastActivityControllerDelegate::equal(Self, Self) -> Bool
+pub fn RPBroadcastActivityControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn RPBroadcastActivityControllerDelegate::hash(Self) -> Int32
+pub fn RPBroadcastActivityControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn RPBroadcastActivityControllerDelegate::not_equal(Self, Self) -> Bool
+pub fn RPBroadcastActivityControllerDelegate::on_did_finish_with_broadcast_controller(@Objc2Runtime.ClassDecl, (Self, RPBroadcastActivityController, RPBroadcastController?, @Foundation.NSError?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn RPBroadcastActivityControllerDelegate::output(Self, &Logger) -> Unit
+pub fn RPBroadcastActivityControllerDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn RPBroadcastActivityControllerDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn RPBroadcastActivityControllerDelegate::to_string(Self) -> String
+pub impl Eq for RPBroadcastActivityControllerDelegate
+pub impl Hash for RPBroadcastActivityControllerDelegate
+pub impl Show for RPBroadcastActivityControllerDelegate
+pub impl @Objc2Runtime.ObjCObject for RPBroadcastActivityControllerDelegate
+pub impl IsRPBroadcastActivityControllerDelegate for RPBroadcastActivityControllerDelegate
+
+pub struct RPBroadcastActivityViewController(@Objc2Runtime.Object)
+pub fn RPBroadcastActivityViewController::access_instance_variables_directly() -> Bool
+pub fn RPBroadcastActivityViewController::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn RPBroadcastActivityViewController::alloc() -> Self
+pub fn RPBroadcastActivityViewController::alloc_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn RPBroadcastActivityViewController::as_nsobject(Self) -> @Foundation.NSObject
+pub fn RPBroadcastActivityViewController::as_object(Self) -> @Objc2Runtime.Object
+pub fn RPBroadcastActivityViewController::as_rpbroadcastactivityviewcontroller(Self) -> Self
+pub fn RPBroadcastActivityViewController::as_uiresponder(Self) -> @UIKit.UIResponder
+pub fn RPBroadcastActivityViewController::as_uiviewcontroller(Self) -> @UIKit.UIViewController
+pub fn RPBroadcastActivityViewController::attempt_rotation_to_device_orientation() -> Unit
+pub fn[S : @Foundation.ToNSString] RPBroadcastActivityViewController::automatically_notifies_observers_for_key(S) -> Bool
+pub fn RPBroadcastActivityViewController::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn RPBroadcastActivityViewController::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] RPBroadcastActivityViewController::cast(S) -> Self?
+pub fn RPBroadcastActivityViewController::class() -> @Objc2Runtime.Class
+pub fn RPBroadcastActivityViewController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn RPBroadcastActivityViewController::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn[S : @Foundation.ToNSString] RPBroadcastActivityViewController::clear_text_input_context_identifier(S) -> Unit
+pub fn RPBroadcastActivityViewController::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn RPBroadcastActivityViewController::debug_description() -> String?
+pub fn RPBroadcastActivityViewController::delegate(Self) -> RPBroadcastActivityViewControllerDelegate?
+pub fn RPBroadcastActivityViewController::description() -> String?
+pub fn RPBroadcastActivityViewController::equal(Self, Self) -> Bool
+pub fn RPBroadcastActivityViewController::from_object(@Objc2Runtime.Object) -> Self
+pub fn RPBroadcastActivityViewController::hash() -> UInt64
+pub fn RPBroadcastActivityViewController::hash_combine(Self, Hasher) -> Unit
+pub fn RPBroadcastActivityViewController::init(Self) -> Self
+pub fn RPBroadcastActivityViewController::init_with_coder(Self, @Foundation.NSCoder) -> Self?
+pub fn RPBroadcastActivityViewController::init_with_nib_name(Self, nib_name_or_nil? : @Foundation.NSString, bundle? : @Foundation.NSBundle) -> Self
+pub fn RPBroadcastActivityViewController::initialize() -> Unit
+pub fn RPBroadcastActivityViewController::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn RPBroadcastActivityViewController::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn RPBroadcastActivityViewController::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] RPBroadcastActivityViewController::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn RPBroadcastActivityViewController::load() -> Unit
+pub fn RPBroadcastActivityViewController::load_broadcast_activity_view_controller_with_handler((Self?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub fn RPBroadcastActivityViewController::load_broadcast_activity_view_controller_with_handler_raw(@Objc2Runtime.Block) -> Unit
+pub fn RPBroadcastActivityViewController::load_broadcast_activity_view_controller_with_preferred_extension(@Foundation.NSString?, handler~ : (Self?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub fn RPBroadcastActivityViewController::load_broadcast_activity_view_controller_with_preferred_extension_raw(@Foundation.NSString?, handler~ : @Objc2Runtime.Block) -> Unit
+pub fn RPBroadcastActivityViewController::mtm(Self) -> @Objc2Runtime.MainThreadMarker
+pub fn RPBroadcastActivityViewController::new() -> Self
+pub fn RPBroadcastActivityViewController::new_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn RPBroadcastActivityViewController::new_with_coder(@Foundation.NSCoder) -> Self?
+pub fn RPBroadcastActivityViewController::new_with_nib_name(nib_name_or_nil? : @Foundation.NSString, bundle? : @Foundation.NSBundle) -> Self
+pub fn RPBroadcastActivityViewController::not_equal(Self, Self) -> Bool
+pub fn RPBroadcastActivityViewController::output(Self, &Logger) -> Unit
+pub fn RPBroadcastActivityViewController::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn RPBroadcastActivityViewController::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn RPBroadcastActivityViewController::set_delegate(Self, RPBroadcastActivityViewControllerDelegate?) -> Unit
+pub fn[S : @Foundation.ToNSString] RPBroadcastActivityViewController::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn RPBroadcastActivityViewController::set_version(Int64) -> Unit
+pub fn RPBroadcastActivityViewController::static_class() -> @Objc2Runtime.Class?
+pub fn RPBroadcastActivityViewController::superclass() -> @Objc2Runtime.Class
+pub fn RPBroadcastActivityViewController::tap(Self, (Self) -> Unit) -> Self
+pub fn RPBroadcastActivityViewController::to_string(Self) -> String
+pub fn RPBroadcastActivityViewController::use_stored_accessor() -> Bool
+pub fn RPBroadcastActivityViewController::version() -> Int64
+pub impl Eq for RPBroadcastActivityViewController
+pub impl Hash for RPBroadcastActivityViewController
+pub impl Show for RPBroadcastActivityViewController
+pub impl @Foundation.IsNSObject for RPBroadcastActivityViewController
+pub impl @Objc2Runtime.MainThreadOnly for RPBroadcastActivityViewController
+pub impl @Objc2Runtime.ObjCObject for RPBroadcastActivityViewController
+pub impl IsRPBroadcastActivityViewController for RPBroadcastActivityViewController
+pub impl @UIKit.IsUIResponder for RPBroadcastActivityViewController
+pub impl @UIKit.IsUIViewController for RPBroadcastActivityViewController
+
+pub struct RPBroadcastActivityViewControllerDelegate(@Objc2Runtime.Object)
+pub fn RPBroadcastActivityViewControllerDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn RPBroadcastActivityViewControllerDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn RPBroadcastActivityViewControllerDelegate::as_rpbroadcastactivityviewcontrollerdelegate(Self) -> Self
+pub fn RPBroadcastActivityViewControllerDelegate::broadcast_activity_view_controller(Self, RPBroadcastActivityViewController, did_finish_with_broadcast_controller? : RPBroadcastController, error? : @Foundation.NSError) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] RPBroadcastActivityViewControllerDelegate::cast(S) -> Self?
+pub fn RPBroadcastActivityViewControllerDelegate::equal(Self, Self) -> Bool
+pub fn RPBroadcastActivityViewControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn RPBroadcastActivityViewControllerDelegate::hash(Self) -> Int32
+pub fn RPBroadcastActivityViewControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn RPBroadcastActivityViewControllerDelegate::not_equal(Self, Self) -> Bool
+pub fn RPBroadcastActivityViewControllerDelegate::on_did_finish_with_broadcast_controller(@Objc2Runtime.ClassDecl, (Self, RPBroadcastActivityViewController, RPBroadcastController?, @Foundation.NSError?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn RPBroadcastActivityViewControllerDelegate::output(Self, &Logger) -> Unit
+pub fn RPBroadcastActivityViewControllerDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn RPBroadcastActivityViewControllerDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn RPBroadcastActivityViewControllerDelegate::to_string(Self) -> String
+pub impl Eq for RPBroadcastActivityViewControllerDelegate
+pub impl Hash for RPBroadcastActivityViewControllerDelegate
+pub impl Show for RPBroadcastActivityViewControllerDelegate
+pub impl @Objc2Runtime.ObjCObject for RPBroadcastActivityViewControllerDelegate
+pub impl IsRPBroadcastActivityViewControllerDelegate for RPBroadcastActivityViewControllerDelegate
+
+pub struct RPBroadcastConfiguration(@Objc2Runtime.Object)
+pub fn RPBroadcastConfiguration::access_instance_variables_directly() -> Bool
+pub fn RPBroadcastConfiguration::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn RPBroadcastConfiguration::alloc() -> Self
+pub fn RPBroadcastConfiguration::as_nscoding(Self) -> @Foundation.NSCoding
+pub fn RPBroadcastConfiguration::as_nsobject(Self) -> @Foundation.NSObject
+pub fn RPBroadcastConfiguration::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn RPBroadcastConfiguration::as_object(Self) -> @Objc2Runtime.Object
+pub fn RPBroadcastConfiguration::as_rpbroadcastconfiguration(Self) -> Self
+pub fn[S : @Foundation.ToNSString] RPBroadcastConfiguration::automatically_notifies_observers_for_key(S) -> Bool
+pub fn RPBroadcastConfiguration::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn RPBroadcastConfiguration::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] RPBroadcastConfiguration::cast(S) -> Self?
+pub fn RPBroadcastConfiguration::class() -> @Objc2Runtime.Class
+pub fn RPBroadcastConfiguration::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn RPBroadcastConfiguration::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn RPBroadcastConfiguration::clip_duration(Self) -> Double
+pub fn RPBroadcastConfiguration::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn RPBroadcastConfiguration::debug_description() -> String?
+pub fn RPBroadcastConfiguration::description() -> String?
+pub fn RPBroadcastConfiguration::equal(Self, Self) -> Bool
+pub fn RPBroadcastConfiguration::from_object(@Objc2Runtime.Object) -> Self
+pub fn RPBroadcastConfiguration::hash() -> UInt64
+pub fn RPBroadcastConfiguration::hash_combine(Self, Hasher) -> Unit
+pub fn RPBroadcastConfiguration::init(Self) -> Self
+pub fn RPBroadcastConfiguration::initialize() -> Unit
+pub fn RPBroadcastConfiguration::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn RPBroadcastConfiguration::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn RPBroadcastConfiguration::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] RPBroadcastConfiguration::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn RPBroadcastConfiguration::load() -> Unit
+pub fn RPBroadcastConfiguration::new() -> Self
+pub fn RPBroadcastConfiguration::not_equal(Self, Self) -> Bool
+pub fn RPBroadcastConfiguration::output(Self, &Logger) -> Unit
+pub fn RPBroadcastConfiguration::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn RPBroadcastConfiguration::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn RPBroadcastConfiguration::set_clip_duration(Self, Double) -> Unit
+pub fn[S : @Foundation.ToNSString] RPBroadcastConfiguration::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn RPBroadcastConfiguration::set_version(Int64) -> Unit
+pub fn RPBroadcastConfiguration::set_video_compression_properties(Self, @Foundation.NSDictionary?) -> Unit
+pub fn RPBroadcastConfiguration::static_class() -> @Objc2Runtime.Class?
+pub fn RPBroadcastConfiguration::superclass() -> @Objc2Runtime.Class
+pub fn RPBroadcastConfiguration::supports_secure_coding() -> Bool
+pub fn RPBroadcastConfiguration::tap(Self, (Self) -> Unit) -> Self
+pub fn RPBroadcastConfiguration::to_string(Self) -> String
+pub fn RPBroadcastConfiguration::use_stored_accessor() -> Bool
+pub fn RPBroadcastConfiguration::version() -> Int64
+pub fn RPBroadcastConfiguration::video_compression_properties(Self) -> @Foundation.NSDictionary?
+pub impl Eq for RPBroadcastConfiguration
+pub impl Hash for RPBroadcastConfiguration
+pub impl Show for RPBroadcastConfiguration
+pub impl @Foundation.IsNSObject for RPBroadcastConfiguration
+pub impl @Objc2Runtime.ObjCObject for RPBroadcastConfiguration
+pub impl IsRPBroadcastConfiguration for RPBroadcastConfiguration
+
+pub struct RPBroadcastController(@Objc2Runtime.Object)
+pub fn RPBroadcastController::access_instance_variables_directly() -> Bool
+pub fn RPBroadcastController::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn RPBroadcastController::alloc() -> Self
+pub fn RPBroadcastController::as_nsobject(Self) -> @Foundation.NSObject
+pub fn RPBroadcastController::as_object(Self) -> @Objc2Runtime.Object
+pub fn RPBroadcastController::as_rpbroadcastcontroller(Self) -> Self
+pub fn[S : @Foundation.ToNSString] RPBroadcastController::automatically_notifies_observers_for_key(S) -> Bool
+pub fn RPBroadcastController::broadcast_extension_bundle_id(Self) -> String?
+pub fn RPBroadcastController::broadcast_url(Self) -> @Foundation.NSURL?
+pub fn RPBroadcastController::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn RPBroadcastController::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] RPBroadcastController::cast(S) -> Self?
+pub fn RPBroadcastController::class() -> @Objc2Runtime.Class
+pub fn RPBroadcastController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn RPBroadcastController::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn RPBroadcastController::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn RPBroadcastController::debug_description() -> String?
+pub fn RPBroadcastController::delegate(Self) -> RPBroadcastControllerDelegate?
+pub fn RPBroadcastController::description() -> String?
+pub fn RPBroadcastController::equal(Self, Self) -> Bool
+pub fn RPBroadcastController::finish_broadcast_with_handler(Self, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub fn RPBroadcastController::finish_broadcast_with_handler_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn RPBroadcastController::from_object(@Objc2Runtime.Object) -> Self
+pub fn RPBroadcastController::hash() -> UInt64
+pub fn RPBroadcastController::hash_combine(Self, Hasher) -> Unit
+pub fn RPBroadcastController::init(Self) -> Self
+pub fn RPBroadcastController::initialize() -> Unit
+pub fn RPBroadcastController::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn RPBroadcastController::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn RPBroadcastController::is_broadcasting(Self) -> Bool
+pub fn RPBroadcastController::is_paused(Self) -> Bool
+pub fn RPBroadcastController::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] RPBroadcastController::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn RPBroadcastController::load() -> Unit
+pub fn RPBroadcastController::new() -> Self
+pub fn RPBroadcastController::not_equal(Self, Self) -> Bool
+pub fn RPBroadcastController::output(Self, &Logger) -> Unit
+pub fn RPBroadcastController::pause_broadcast(Self) -> Unit
+pub fn RPBroadcastController::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn RPBroadcastController::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn RPBroadcastController::resume_broadcast(Self) -> Unit
+pub fn RPBroadcastController::service_info(Self) -> @Foundation.NSDictionary?
+pub fn RPBroadcastController::set_delegate(Self, RPBroadcastControllerDelegate?) -> Unit
+pub fn[S : @Foundation.ToNSString] RPBroadcastController::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn RPBroadcastController::set_version(Int64) -> Unit
+pub fn RPBroadcastController::start_broadcast_with_handler(Self, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub fn RPBroadcastController::start_broadcast_with_handler_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn RPBroadcastController::static_class() -> @Objc2Runtime.Class?
+pub fn RPBroadcastController::superclass() -> @Objc2Runtime.Class
+pub fn RPBroadcastController::tap(Self, (Self) -> Unit) -> Self
+pub fn RPBroadcastController::to_string(Self) -> String
+pub fn RPBroadcastController::use_stored_accessor() -> Bool
+pub fn RPBroadcastController::version() -> Int64
+pub impl Eq for RPBroadcastController
+pub impl Hash for RPBroadcastController
+pub impl Show for RPBroadcastController
+pub impl @Foundation.IsNSObject for RPBroadcastController
+pub impl @Objc2Runtime.ObjCObject for RPBroadcastController
+pub impl IsRPBroadcastController for RPBroadcastController
+
+pub struct RPBroadcastControllerDelegate(@Objc2Runtime.Object)
+pub fn RPBroadcastControllerDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn RPBroadcastControllerDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn RPBroadcastControllerDelegate::as_rpbroadcastcontrollerdelegate(Self) -> Self
+pub fn RPBroadcastControllerDelegate::broadcast_controller_did_finish_with_error(Self, RPBroadcastController, error? : @Foundation.NSError) -> Unit
+pub fn RPBroadcastControllerDelegate::broadcast_controller_did_update_broadcast_url(Self, RPBroadcastController, @Foundation.NSURL) -> Unit
+pub fn RPBroadcastControllerDelegate::broadcast_controller_did_update_service_info(Self, RPBroadcastController, @Foundation.NSDictionary) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] RPBroadcastControllerDelegate::cast(S) -> Self?
+pub fn RPBroadcastControllerDelegate::equal(Self, Self) -> Bool
+pub fn RPBroadcastControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn RPBroadcastControllerDelegate::hash(Self) -> Int32
+pub fn RPBroadcastControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn RPBroadcastControllerDelegate::not_equal(Self, Self) -> Bool
+pub fn RPBroadcastControllerDelegate::on_did_finish_with_error(@Objc2Runtime.ClassDecl, (Self, RPBroadcastController, @Foundation.NSError?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn RPBroadcastControllerDelegate::on_did_update_broadcast_url(@Objc2Runtime.ClassDecl, (Self, RPBroadcastController, @Foundation.NSURL) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn RPBroadcastControllerDelegate::on_did_update_service_info(@Objc2Runtime.ClassDecl, (Self, RPBroadcastController, @Foundation.NSDictionary) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn RPBroadcastControllerDelegate::output(Self, &Logger) -> Unit
+pub fn RPBroadcastControllerDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn RPBroadcastControllerDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn RPBroadcastControllerDelegate::to_string(Self) -> String
+pub impl Eq for RPBroadcastControllerDelegate
+pub impl Hash for RPBroadcastControllerDelegate
+pub impl Show for RPBroadcastControllerDelegate
+pub impl @Objc2Runtime.ObjCObject for RPBroadcastControllerDelegate
+pub impl IsRPBroadcastControllerDelegate for RPBroadcastControllerDelegate
+
+pub struct RPBroadcastHandler(@Objc2Runtime.Object)
+pub fn RPBroadcastHandler::access_instance_variables_directly() -> Bool
+pub fn RPBroadcastHandler::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn RPBroadcastHandler::alloc() -> Self
+pub fn RPBroadcastHandler::as_nsextensionrequesthandling(Self) -> @Foundation.NSExtensionRequestHandling
+pub fn RPBroadcastHandler::as_nsobject(Self) -> @Foundation.NSObject
+pub fn RPBroadcastHandler::as_object(Self) -> @Objc2Runtime.Object
+pub fn RPBroadcastHandler::as_rpbroadcasthandler(Self) -> Self
+pub fn[S : @Foundation.ToNSString] RPBroadcastHandler::automatically_notifies_observers_for_key(S) -> Bool
+pub fn RPBroadcastHandler::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn RPBroadcastHandler::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] RPBroadcastHandler::cast(S) -> Self?
+pub fn RPBroadcastHandler::class() -> @Objc2Runtime.Class
+pub fn RPBroadcastHandler::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn RPBroadcastHandler::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn RPBroadcastHandler::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn RPBroadcastHandler::debug_description() -> String?
+pub fn RPBroadcastHandler::description() -> String?
+pub fn RPBroadcastHandler::equal(Self, Self) -> Bool
+pub fn RPBroadcastHandler::from_object(@Objc2Runtime.Object) -> Self
+pub fn RPBroadcastHandler::hash() -> UInt64
+pub fn RPBroadcastHandler::hash_combine(Self, Hasher) -> Unit
+pub fn RPBroadcastHandler::init(Self) -> Self
+pub fn RPBroadcastHandler::initialize() -> Unit
+pub fn RPBroadcastHandler::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn RPBroadcastHandler::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn RPBroadcastHandler::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] RPBroadcastHandler::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn RPBroadcastHandler::load() -> Unit
+pub fn RPBroadcastHandler::new() -> Self
+pub fn RPBroadcastHandler::not_equal(Self, Self) -> Bool
+pub fn RPBroadcastHandler::output(Self, &Logger) -> Unit
+pub fn RPBroadcastHandler::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn RPBroadcastHandler::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] RPBroadcastHandler::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn RPBroadcastHandler::set_version(Int64) -> Unit
+pub fn RPBroadcastHandler::static_class() -> @Objc2Runtime.Class?
+pub fn RPBroadcastHandler::superclass() -> @Objc2Runtime.Class
+pub fn RPBroadcastHandler::tap(Self, (Self) -> Unit) -> Self
+pub fn RPBroadcastHandler::to_string(Self) -> String
+pub fn RPBroadcastHandler::update_broadcast_url(Self, @Foundation.NSURL) -> Unit
+pub fn RPBroadcastHandler::update_service_info(Self, @Foundation.NSDictionary) -> Unit
+pub fn RPBroadcastHandler::use_stored_accessor() -> Bool
+pub fn RPBroadcastHandler::version() -> Int64
+pub impl Eq for RPBroadcastHandler
+pub impl Hash for RPBroadcastHandler
+pub impl Show for RPBroadcastHandler
+pub impl @Foundation.IsNSObject for RPBroadcastHandler
+pub impl @Objc2Runtime.ObjCObject for RPBroadcastHandler
+pub impl IsRPBroadcastHandler for RPBroadcastHandler
+
+pub struct RPBroadcastMP4ClipHandler(@Objc2Runtime.Object)
+pub fn RPBroadcastMP4ClipHandler::access_instance_variables_directly() -> Bool
+pub fn RPBroadcastMP4ClipHandler::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn RPBroadcastMP4ClipHandler::alloc() -> Self
+pub fn RPBroadcastMP4ClipHandler::as_nsextensionrequesthandling(Self) -> @Foundation.NSExtensionRequestHandling
+pub fn RPBroadcastMP4ClipHandler::as_nsobject(Self) -> @Foundation.NSObject
+pub fn RPBroadcastMP4ClipHandler::as_object(Self) -> @Objc2Runtime.Object
+pub fn RPBroadcastMP4ClipHandler::as_rpbroadcasthandler(Self) -> RPBroadcastHandler
+pub fn RPBroadcastMP4ClipHandler::as_rpbroadcastmp4cliphandler(Self) -> Self
+pub fn[S : @Foundation.ToNSString] RPBroadcastMP4ClipHandler::automatically_notifies_observers_for_key(S) -> Bool
+pub fn RPBroadcastMP4ClipHandler::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn RPBroadcastMP4ClipHandler::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] RPBroadcastMP4ClipHandler::cast(S) -> Self?
+pub fn RPBroadcastMP4ClipHandler::class() -> @Objc2Runtime.Class
+pub fn RPBroadcastMP4ClipHandler::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn RPBroadcastMP4ClipHandler::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn RPBroadcastMP4ClipHandler::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn RPBroadcastMP4ClipHandler::debug_description() -> String?
+pub fn RPBroadcastMP4ClipHandler::description() -> String?
+pub fn RPBroadcastMP4ClipHandler::equal(Self, Self) -> Bool
+pub fn RPBroadcastMP4ClipHandler::finished_processing_mp4_clip_with_updated_broadcast_configuration(Self, broadcast_configuration? : RPBroadcastConfiguration, error? : @Foundation.NSError) -> Unit
+pub fn RPBroadcastMP4ClipHandler::from_object(@Objc2Runtime.Object) -> Self
+pub fn RPBroadcastMP4ClipHandler::hash() -> UInt64
+pub fn RPBroadcastMP4ClipHandler::hash_combine(Self, Hasher) -> Unit
+pub fn RPBroadcastMP4ClipHandler::init(Self) -> Self
+pub fn RPBroadcastMP4ClipHandler::initialize() -> Unit
+pub fn RPBroadcastMP4ClipHandler::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn RPBroadcastMP4ClipHandler::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn RPBroadcastMP4ClipHandler::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] RPBroadcastMP4ClipHandler::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn RPBroadcastMP4ClipHandler::load() -> Unit
+pub fn RPBroadcastMP4ClipHandler::new() -> Self
+pub fn RPBroadcastMP4ClipHandler::not_equal(Self, Self) -> Bool
+pub fn RPBroadcastMP4ClipHandler::output(Self, &Logger) -> Unit
+pub fn RPBroadcastMP4ClipHandler::process_mp4_clip_with_url(Self, @Foundation.NSURL?, setup_info~ : @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSObject]?, finished~ : Bool) -> Unit
+pub fn RPBroadcastMP4ClipHandler::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn RPBroadcastMP4ClipHandler::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] RPBroadcastMP4ClipHandler::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn RPBroadcastMP4ClipHandler::set_version(Int64) -> Unit
+pub fn RPBroadcastMP4ClipHandler::static_class() -> @Objc2Runtime.Class?
+pub fn RPBroadcastMP4ClipHandler::superclass() -> @Objc2Runtime.Class
+pub fn RPBroadcastMP4ClipHandler::tap(Self, (Self) -> Unit) -> Self
+pub fn RPBroadcastMP4ClipHandler::to_string(Self) -> String
+pub fn RPBroadcastMP4ClipHandler::use_stored_accessor() -> Bool
+pub fn RPBroadcastMP4ClipHandler::version() -> Int64
+pub impl Eq for RPBroadcastMP4ClipHandler
+pub impl Hash for RPBroadcastMP4ClipHandler
+pub impl Show for RPBroadcastMP4ClipHandler
+pub impl @Foundation.IsNSObject for RPBroadcastMP4ClipHandler
+pub impl @Objc2Runtime.ObjCObject for RPBroadcastMP4ClipHandler
+pub impl IsRPBroadcastHandler for RPBroadcastMP4ClipHandler
+pub impl IsRPBroadcastMP4ClipHandler for RPBroadcastMP4ClipHandler
+
+pub struct RPBroadcastSampleHandler(@Objc2Runtime.Object)
+pub fn RPBroadcastSampleHandler::access_instance_variables_directly() -> Bool
+pub fn RPBroadcastSampleHandler::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn RPBroadcastSampleHandler::alloc() -> Self
+pub fn RPBroadcastSampleHandler::as_nsextensionrequesthandling(Self) -> @Foundation.NSExtensionRequestHandling
+pub fn RPBroadcastSampleHandler::as_nsobject(Self) -> @Foundation.NSObject
+pub fn RPBroadcastSampleHandler::as_object(Self) -> @Objc2Runtime.Object
+pub fn RPBroadcastSampleHandler::as_rpbroadcasthandler(Self) -> RPBroadcastHandler
+pub fn RPBroadcastSampleHandler::as_rpbroadcastsamplehandler(Self) -> Self
+pub fn[S : @Foundation.ToNSString] RPBroadcastSampleHandler::automatically_notifies_observers_for_key(S) -> Bool
+pub fn RPBroadcastSampleHandler::broadcast_annotated_with_application_info(Self, @Foundation.NSDictionary) -> Unit
+pub fn RPBroadcastSampleHandler::broadcast_finished(Self) -> Unit
+pub fn RPBroadcastSampleHandler::broadcast_paused(Self) -> Unit
+pub fn RPBroadcastSampleHandler::broadcast_resumed(Self) -> Unit
+pub fn RPBroadcastSampleHandler::broadcast_started_with_setup_info(Self, @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSObject]?) -> Unit
+pub fn RPBroadcastSampleHandler::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn RPBroadcastSampleHandler::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] RPBroadcastSampleHandler::cast(S) -> Self?
+pub fn RPBroadcastSampleHandler::class() -> @Objc2Runtime.Class
+pub fn RPBroadcastSampleHandler::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn RPBroadcastSampleHandler::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn RPBroadcastSampleHandler::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn RPBroadcastSampleHandler::debug_description() -> String?
+pub fn RPBroadcastSampleHandler::description() -> String?
+pub fn RPBroadcastSampleHandler::equal(Self, Self) -> Bool
+pub fn RPBroadcastSampleHandler::finish_broadcast_with_error(Self, @Foundation.NSError) -> Unit
+pub fn RPBroadcastSampleHandler::from_object(@Objc2Runtime.Object) -> Self
+pub fn RPBroadcastSampleHandler::hash() -> UInt64
+pub fn RPBroadcastSampleHandler::hash_combine(Self, Hasher) -> Unit
+pub fn RPBroadcastSampleHandler::init(Self) -> Self
+pub fn RPBroadcastSampleHandler::initialize() -> Unit
+pub fn RPBroadcastSampleHandler::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn RPBroadcastSampleHandler::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn RPBroadcastSampleHandler::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] RPBroadcastSampleHandler::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn RPBroadcastSampleHandler::load() -> Unit
+pub fn RPBroadcastSampleHandler::new() -> Self
+pub fn RPBroadcastSampleHandler::not_equal(Self, Self) -> Bool
+pub fn RPBroadcastSampleHandler::output(Self, &Logger) -> Unit
+pub fn RPBroadcastSampleHandler::process_sample_buffer(Self, @CoreMedia.CMSampleBuffer, with_type~ : RPSampleBufferType) -> Unit
+pub fn RPBroadcastSampleHandler::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn RPBroadcastSampleHandler::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] RPBroadcastSampleHandler::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn RPBroadcastSampleHandler::set_version(Int64) -> Unit
+pub fn RPBroadcastSampleHandler::static_class() -> @Objc2Runtime.Class?
+pub fn RPBroadcastSampleHandler::superclass() -> @Objc2Runtime.Class
+pub fn RPBroadcastSampleHandler::tap(Self, (Self) -> Unit) -> Self
+pub fn RPBroadcastSampleHandler::to_string(Self) -> String
+pub fn RPBroadcastSampleHandler::use_stored_accessor() -> Bool
+pub fn RPBroadcastSampleHandler::version() -> Int64
+pub impl Eq for RPBroadcastSampleHandler
+pub impl Hash for RPBroadcastSampleHandler
+pub impl Show for RPBroadcastSampleHandler
+pub impl @Foundation.IsNSObject for RPBroadcastSampleHandler
+pub impl @Objc2Runtime.ObjCObject for RPBroadcastSampleHandler
+pub impl IsRPBroadcastHandler for RPBroadcastSampleHandler
+pub impl IsRPBroadcastSampleHandler for RPBroadcastSampleHandler
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct RPCameraPosition(Int64)
+pub fn RPCameraPosition::back() -> Self
+pub fn RPCameraPosition::compare(Self, Self) -> Int32
+pub fn RPCameraPosition::equal(Self, Self) -> Bool
+pub fn RPCameraPosition::from_raw(Int64) -> Self
+pub fn RPCameraPosition::front() -> Self
+pub fn RPCameraPosition::hash(Self) -> Int32
+pub fn RPCameraPosition::hash_combine(Self, Hasher) -> Unit
+pub fn RPCameraPosition::not_equal(Self, Self) -> Bool
+pub fn RPCameraPosition::op_ge(Self, Self) -> Bool
+pub fn RPCameraPosition::op_gt(Self, Self) -> Bool
+pub fn RPCameraPosition::op_le(Self, Self) -> Bool
+pub fn RPCameraPosition::op_lt(Self, Self) -> Bool
+pub fn RPCameraPosition::output(Self, &Logger) -> Unit
+pub fn RPCameraPosition::to_raw(Self) -> Int64
+pub fn RPCameraPosition::to_repr(Self) -> @debug.Repr
+pub fn RPCameraPosition::to_string(Self) -> String
+pub impl Show for RPCameraPosition
+pub impl @Objc2Runtime.CEnum for RPCameraPosition
+
+pub struct RPPreviewViewController(@Objc2Runtime.Object)
+pub fn RPPreviewViewController::access_instance_variables_directly() -> Bool
+pub fn RPPreviewViewController::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn RPPreviewViewController::alloc() -> Self
+pub fn RPPreviewViewController::alloc_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn[S : @Foundation.ToNSString] RPPreviewViewController::allowed_classes_for_restorable_state_key_path(S) -> @Foundation.NSArray
+pub fn RPPreviewViewController::as_nsobject(Self) -> @Foundation.NSObject
+pub fn RPPreviewViewController::as_nsresponder(Self) -> @AppKit.NSResponder
+pub fn RPPreviewViewController::as_nsviewcontroller(Self) -> @AppKit.NSViewController
+pub fn RPPreviewViewController::as_object(Self) -> @Objc2Runtime.Object
+pub fn RPPreviewViewController::as_rppreviewviewcontroller(Self) -> Self
+pub fn RPPreviewViewController::as_uiresponder(Self) -> @UIKit.UIResponder
+pub fn RPPreviewViewController::as_uiviewcontroller(Self) -> @UIKit.UIViewController
+pub fn[S : @Foundation.ToNSString] RPPreviewViewController::automatically_notifies_observers_for_key(S) -> Bool
+pub fn RPPreviewViewController::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn RPPreviewViewController::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] RPPreviewViewController::cast(S) -> Self?
+pub fn RPPreviewViewController::class() -> @Objc2Runtime.Class
+pub fn RPPreviewViewController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn RPPreviewViewController::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn RPPreviewViewController::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn RPPreviewViewController::debug_description() -> String?
+pub fn RPPreviewViewController::description() -> String?
+pub fn RPPreviewViewController::equal(Self, Self) -> Bool
+pub fn RPPreviewViewController::from_object(@Objc2Runtime.Object) -> Self
+pub fn RPPreviewViewController::hash() -> UInt64
+pub fn RPPreviewViewController::hash_combine(Self, Hasher) -> Unit
+pub fn RPPreviewViewController::init(Self) -> Self
+pub fn RPPreviewViewController::init_with_coder(Self, @Foundation.NSCoder) -> Self?
+pub fn RPPreviewViewController::init_with_nib_name(Self, nib_name_or_nil? : @Foundation.NSString, bundle? : @Foundation.NSBundle) -> Self
+pub fn RPPreviewViewController::initialize() -> Unit
+pub fn RPPreviewViewController::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn RPPreviewViewController::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn RPPreviewViewController::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] RPPreviewViewController::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn RPPreviewViewController::load() -> Unit
+pub fn RPPreviewViewController::mode(Self) -> RPPreviewViewControllerMode
+pub fn RPPreviewViewController::mtm(Self) -> @Objc2Runtime.MainThreadMarker
+pub fn RPPreviewViewController::new() -> Self
+pub fn RPPreviewViewController::new_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn RPPreviewViewController::new_with_coder(@Foundation.NSCoder) -> Self?
+pub fn RPPreviewViewController::new_with_nib_name(nib_name_or_nil? : @Foundation.NSString, bundle? : @Foundation.NSBundle) -> Self
+pub fn RPPreviewViewController::not_equal(Self, Self) -> Bool
+pub fn RPPreviewViewController::output(Self, &Logger) -> Unit
+pub fn RPPreviewViewController::preview_controller_delegate(Self) -> RPPreviewViewControllerDelegate?
+pub fn RPPreviewViewController::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn RPPreviewViewController::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn RPPreviewViewController::restorable_state_key_paths() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn[S : @Foundation.ToNSString] RPPreviewViewController::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn RPPreviewViewController::set_mode(Self, RPPreviewViewControllerMode) -> Unit
+pub fn RPPreviewViewController::set_preview_controller_delegate(Self, RPPreviewViewControllerDelegate?) -> Unit
+pub fn RPPreviewViewController::set_version(Int64) -> Unit
+pub fn RPPreviewViewController::static_class() -> @Objc2Runtime.Class?
+pub fn RPPreviewViewController::superclass() -> @Objc2Runtime.Class
+pub fn RPPreviewViewController::tap(Self, (Self) -> Unit) -> Self
+pub fn RPPreviewViewController::to_string(Self) -> String
+pub fn RPPreviewViewController::use_stored_accessor() -> Bool
+pub fn RPPreviewViewController::version() -> Int64
+pub impl Eq for RPPreviewViewController
+pub impl Hash for RPPreviewViewController
+pub impl Show for RPPreviewViewController
+pub impl @AppKit.IsNSResponder for RPPreviewViewController
+pub impl @AppKit.IsNSViewController for RPPreviewViewController
+pub impl @Foundation.IsNSObject for RPPreviewViewController
+pub impl @Objc2Runtime.MainThreadOnly for RPPreviewViewController
+pub impl @Objc2Runtime.ObjCObject for RPPreviewViewController
+pub impl IsRPPreviewViewController for RPPreviewViewController
+
+pub struct RPPreviewViewControllerDelegate(@Objc2Runtime.Object)
+pub fn RPPreviewViewControllerDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn RPPreviewViewControllerDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn RPPreviewViewControllerDelegate::as_rppreviewviewcontrollerdelegate(Self) -> Self
+pub fn[S : @Objc2Runtime.ObjCObject] RPPreviewViewControllerDelegate::cast(S) -> Self?
+pub fn RPPreviewViewControllerDelegate::equal(Self, Self) -> Bool
+pub fn RPPreviewViewControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn RPPreviewViewControllerDelegate::hash(Self) -> Int32
+pub fn RPPreviewViewControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn RPPreviewViewControllerDelegate::not_equal(Self, Self) -> Bool
+pub fn RPPreviewViewControllerDelegate::on_preview_controller(@Objc2Runtime.ClassDecl, (Self, RPPreviewViewController, @Foundation.NSSet) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn RPPreviewViewControllerDelegate::on_preview_controller_did_finish(@Objc2Runtime.ClassDecl, (Self, RPPreviewViewController) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn RPPreviewViewControllerDelegate::output(Self, &Logger) -> Unit
+pub fn RPPreviewViewControllerDelegate::preview_controller(Self, RPPreviewViewController, did_finish_with_activity_types~ : @Foundation.NSSetOf[@Foundation.NSString]) -> Unit
+pub fn RPPreviewViewControllerDelegate::preview_controller_did_finish(Self, RPPreviewViewController) -> Unit
+pub fn RPPreviewViewControllerDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn RPPreviewViewControllerDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn RPPreviewViewControllerDelegate::to_string(Self) -> String
+pub impl Eq for RPPreviewViewControllerDelegate
+pub impl Hash for RPPreviewViewControllerDelegate
+pub impl Show for RPPreviewViewControllerDelegate
+pub impl @Objc2Runtime.ObjCObject for RPPreviewViewControllerDelegate
+pub impl IsRPPreviewViewControllerDelegate for RPPreviewViewControllerDelegate
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct RPPreviewViewControllerMode(Int64)
+pub fn RPPreviewViewControllerMode::compare(Self, Self) -> Int32
+pub fn RPPreviewViewControllerMode::equal(Self, Self) -> Bool
+pub fn RPPreviewViewControllerMode::from_raw(Int64) -> Self
+pub fn RPPreviewViewControllerMode::hash(Self) -> Int32
+pub fn RPPreviewViewControllerMode::hash_combine(Self, Hasher) -> Unit
+pub fn RPPreviewViewControllerMode::not_equal(Self, Self) -> Bool
+pub fn RPPreviewViewControllerMode::op_ge(Self, Self) -> Bool
+pub fn RPPreviewViewControllerMode::op_gt(Self, Self) -> Bool
+pub fn RPPreviewViewControllerMode::op_le(Self, Self) -> Bool
+pub fn RPPreviewViewControllerMode::op_lt(Self, Self) -> Bool
+pub fn RPPreviewViewControllerMode::output(Self, &Logger) -> Unit
+pub fn RPPreviewViewControllerMode::preview() -> Self
+pub fn RPPreviewViewControllerMode::share() -> Self
+pub fn RPPreviewViewControllerMode::to_raw(Self) -> Int64
+pub fn RPPreviewViewControllerMode::to_repr(Self) -> @debug.Repr
+pub fn RPPreviewViewControllerMode::to_string(Self) -> String
+pub impl Show for RPPreviewViewControllerMode
+pub impl @Objc2Runtime.CEnum for RPPreviewViewControllerMode
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct RPRecordingErrorCode(Int64)
+pub fn RPRecordingErrorCode::active_phone_call() -> Self
+pub fn RPRecordingErrorCode::attempt_to_start_in_recording_state() -> Self
+pub fn RPRecordingErrorCode::attempt_to_stop_non_recording() -> Self
+pub fn RPRecordingErrorCode::broadcast_invalid_session() -> Self
+pub fn RPRecordingErrorCode::broadcast_setup_failed() -> Self
+pub fn RPRecordingErrorCode::car_play() -> Self
+pub fn RPRecordingErrorCode::compare(Self, Self) -> Int32
+pub fn RPRecordingErrorCode::content_resize() -> Self
+pub fn RPRecordingErrorCode::disabled() -> Self
+pub fn RPRecordingErrorCode::entitlements() -> Self
+pub fn RPRecordingErrorCode::equal(Self, Self) -> Bool
+pub fn RPRecordingErrorCode::export_clip_to_url_in_progress() -> Self
+pub fn RPRecordingErrorCode::failed() -> Self
+pub fn RPRecordingErrorCode::failed_application_connection_interrupted() -> Self
+pub fn RPRecordingErrorCode::failed_application_connection_invalid() -> Self
+pub fn RPRecordingErrorCode::failed_asset_writer_export_canceled() -> Self
+pub fn RPRecordingErrorCode::failed_asset_writer_export_failed() -> Self
+pub fn RPRecordingErrorCode::failed_asset_writer_failed_to_save() -> Self
+pub fn RPRecordingErrorCode::failed_asset_writer_in_wrong_state() -> Self
+pub fn RPRecordingErrorCode::failed_incorrect_time_stamps() -> Self
+pub fn RPRecordingErrorCode::failed_media_services_failure() -> Self
+pub fn RPRecordingErrorCode::failed_no_asset_writer() -> Self
+pub fn RPRecordingErrorCode::failed_no_matching_application_context() -> Self
+pub fn RPRecordingErrorCode::failed_to_obtain_url() -> Self
+pub fn RPRecordingErrorCode::failed_to_process_first_sample() -> Self
+pub fn RPRecordingErrorCode::failed_to_remove_file() -> Self
+pub fn RPRecordingErrorCode::failed_to_save() -> Self
+pub fn RPRecordingErrorCode::failed_to_start() -> Self
+pub fn RPRecordingErrorCode::failed_to_start_capture_stack() -> Self
+pub fn RPRecordingErrorCode::file_permissions() -> Self
+pub fn RPRecordingErrorCode::from_raw(Int64) -> Self
+pub fn RPRecordingErrorCode::hash(Self) -> Int32
+pub fn RPRecordingErrorCode::hash_combine(Self, Hasher) -> Unit
+pub fn RPRecordingErrorCode::insufficient_storage() -> Self
+pub fn RPRecordingErrorCode::interrupted() -> Self
+pub fn RPRecordingErrorCode::invalid_parameter() -> Self
+pub fn RPRecordingErrorCode::not_equal(Self, Self) -> Bool
+pub fn RPRecordingErrorCode::op_ge(Self, Self) -> Bool
+pub fn RPRecordingErrorCode::op_gt(Self, Self) -> Bool
+pub fn RPRecordingErrorCode::op_le(Self, Self) -> Bool
+pub fn RPRecordingErrorCode::op_lt(Self, Self) -> Bool
+pub fn RPRecordingErrorCode::output(Self, &Logger) -> Unit
+pub fn RPRecordingErrorCode::photo_failure() -> Self
+pub fn RPRecordingErrorCode::recording_invalid_session() -> Self
+pub fn RPRecordingErrorCode::successful() -> Self
+pub fn RPRecordingErrorCode::system_dormancy() -> Self
+pub fn RPRecordingErrorCode::to_raw(Self) -> Int64
+pub fn RPRecordingErrorCode::to_repr(Self) -> @debug.Repr
+pub fn RPRecordingErrorCode::to_string(Self) -> String
+pub fn RPRecordingErrorCode::unknown() -> Self
+pub fn RPRecordingErrorCode::user_declined() -> Self
+pub fn RPRecordingErrorCode::video_mixing_failure() -> Self
+pub impl Show for RPRecordingErrorCode
+pub impl @Objc2Runtime.CEnum for RPRecordingErrorCode
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct RPSampleBufferType(Int64)
+pub fn RPSampleBufferType::audio_app() -> Self
+pub fn RPSampleBufferType::audio_mic() -> Self
+pub fn RPSampleBufferType::compare(Self, Self) -> Int32
+pub fn RPSampleBufferType::equal(Self, Self) -> Bool
+pub fn RPSampleBufferType::from_raw(Int64) -> Self
+pub fn RPSampleBufferType::hash(Self) -> Int32
+pub fn RPSampleBufferType::hash_combine(Self, Hasher) -> Unit
+pub fn RPSampleBufferType::not_equal(Self, Self) -> Bool
+pub fn RPSampleBufferType::op_ge(Self, Self) -> Bool
+pub fn RPSampleBufferType::op_gt(Self, Self) -> Bool
+pub fn RPSampleBufferType::op_le(Self, Self) -> Bool
+pub fn RPSampleBufferType::op_lt(Self, Self) -> Bool
+pub fn RPSampleBufferType::output(Self, &Logger) -> Unit
+pub fn RPSampleBufferType::to_raw(Self) -> Int64
+pub fn RPSampleBufferType::to_repr(Self) -> @debug.Repr
+pub fn RPSampleBufferType::to_string(Self) -> String
+pub fn RPSampleBufferType::video() -> Self
+pub impl Show for RPSampleBufferType
+pub impl @Objc2Runtime.CEnum for RPSampleBufferType
+
+pub struct RPScreenRecorder(@Objc2Runtime.Object)
+pub fn RPScreenRecorder::access_instance_variables_directly() -> Bool
+pub fn RPScreenRecorder::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn RPScreenRecorder::alloc() -> Self
+pub fn RPScreenRecorder::as_nsobject(Self) -> @Foundation.NSObject
+pub fn RPScreenRecorder::as_object(Self) -> @Objc2Runtime.Object
+pub fn RPScreenRecorder::as_rpscreenrecorder(Self) -> Self
+pub fn[S : @Foundation.ToNSString] RPScreenRecorder::automatically_notifies_observers_for_key(S) -> Bool
+pub fn RPScreenRecorder::camera_position(Self) -> RPCameraPosition
+pub fn RPScreenRecorder::camera_preview_view(Self) -> @Foundation.NSObject?
+pub fn RPScreenRecorder::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn RPScreenRecorder::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] RPScreenRecorder::cast(S) -> Self?
+pub fn RPScreenRecorder::class() -> @Objc2Runtime.Class
+pub fn RPScreenRecorder::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn RPScreenRecorder::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn RPScreenRecorder::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn RPScreenRecorder::debug_description() -> String?
+pub fn RPScreenRecorder::delegate(Self) -> RPScreenRecorderDelegate?
+pub fn RPScreenRecorder::description() -> String?
+pub fn RPScreenRecorder::discard_recording_with_handler(Self, () -> Unit) -> Unit
+pub fn RPScreenRecorder::discard_recording_with_handler_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn RPScreenRecorder::equal(Self, Self) -> Bool
+pub fn RPScreenRecorder::export_clip_to_url(Self, @Foundation.NSURL, duration~ : Double, completion_handler~ : (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn RPScreenRecorder::export_clip_to_url_async(Self, @Foundation.NSURL, duration~ : Double) -> Unit raise @Objc2Runtime.CocoaError
+pub fn RPScreenRecorder::export_clip_to_url_raw(Self, @Foundation.NSURL, duration~ : Double, completion_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn RPScreenRecorder::from_object(@Objc2Runtime.Object) -> Self
+pub fn RPScreenRecorder::hash() -> UInt64
+pub fn RPScreenRecorder::hash_combine(Self, Hasher) -> Unit
+pub fn RPScreenRecorder::init(Self) -> Self
+pub fn RPScreenRecorder::initialize() -> Unit
+pub fn RPScreenRecorder::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn RPScreenRecorder::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn RPScreenRecorder::is_available(Self) -> Bool
+pub fn RPScreenRecorder::is_camera_enabled(Self) -> Bool
+pub fn RPScreenRecorder::is_microphone_enabled(Self) -> Bool
+pub fn RPScreenRecorder::is_recording(Self) -> Bool
+pub fn RPScreenRecorder::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] RPScreenRecorder::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn RPScreenRecorder::load() -> Unit
+pub fn RPScreenRecorder::new() -> Self
+pub fn RPScreenRecorder::not_equal(Self, Self) -> Bool
+pub fn RPScreenRecorder::output(Self, &Logger) -> Unit
+pub fn RPScreenRecorder::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn RPScreenRecorder::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn RPScreenRecorder::set_camera_enabled(Self, Bool) -> Unit
+pub fn RPScreenRecorder::set_camera_position(Self, RPCameraPosition) -> Unit
+pub fn RPScreenRecorder::set_delegate(Self, RPScreenRecorderDelegate?) -> Unit
+pub fn[S : @Foundation.ToNSString] RPScreenRecorder::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn RPScreenRecorder::set_microphone_enabled(Self, Bool) -> Unit
+pub fn RPScreenRecorder::set_version(Int64) -> Unit
+pub fn RPScreenRecorder::shared_recorder() -> Self
+pub fn RPScreenRecorder::start_capture_with_handler(Self, (@CoreMedia.CMSampleBuffer, RPSampleBufferType, @Objc2Runtime.CocoaError?) -> Unit, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn RPScreenRecorder::start_capture_with_handler_async(Self, (@CoreMedia.CMSampleBuffer, RPSampleBufferType, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub fn RPScreenRecorder::start_capture_with_handler_raw(Self, @Objc2Runtime.Block, @Objc2Runtime.Block) -> Unit
+pub fn RPScreenRecorder::start_clip_buffering(Self, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn RPScreenRecorder::start_clip_buffering_async(Self) -> Unit raise @Objc2Runtime.CocoaError
+pub fn RPScreenRecorder::start_clip_buffering_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn RPScreenRecorder::start_recording_with_handler(Self, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub fn RPScreenRecorder::start_recording_with_handler_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn RPScreenRecorder::start_recording_with_microphone_enabled(Self, Bool, handler~ : (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub fn RPScreenRecorder::start_recording_with_microphone_enabled_raw(Self, Bool, handler~ : @Objc2Runtime.Block) -> Unit
+pub fn RPScreenRecorder::static_class() -> @Objc2Runtime.Class?
+pub fn RPScreenRecorder::stop_capture_with_handler(Self, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub fn RPScreenRecorder::stop_capture_with_handler_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn RPScreenRecorder::stop_clip_buffering(Self, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn RPScreenRecorder::stop_clip_buffering_async(Self) -> Unit raise @Objc2Runtime.CocoaError
+pub fn RPScreenRecorder::stop_clip_buffering_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn RPScreenRecorder::stop_recording_with_handler(Self, (RPPreviewViewController?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub fn RPScreenRecorder::stop_recording_with_handler_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn RPScreenRecorder::stop_recording_with_output_url(Self, @Foundation.NSURL, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn RPScreenRecorder::stop_recording_with_output_url_async(Self, @Foundation.NSURL) -> Unit raise @Objc2Runtime.CocoaError
+pub fn RPScreenRecorder::stop_recording_with_output_url_raw(Self, @Foundation.NSURL, @Objc2Runtime.Block) -> Unit
+pub fn RPScreenRecorder::superclass() -> @Objc2Runtime.Class
+pub fn RPScreenRecorder::tap(Self, (Self) -> Unit) -> Self
+pub fn RPScreenRecorder::to_string(Self) -> String
+pub fn RPScreenRecorder::use_stored_accessor() -> Bool
+pub fn RPScreenRecorder::version() -> Int64
+pub impl Eq for RPScreenRecorder
+pub impl Hash for RPScreenRecorder
+pub impl Show for RPScreenRecorder
+pub impl @Foundation.IsNSObject for RPScreenRecorder
+pub impl @Objc2Runtime.ObjCObject for RPScreenRecorder
+pub impl IsRPScreenRecorder for RPScreenRecorder
+
+pub struct RPScreenRecorderDelegate(@Objc2Runtime.Object)
+pub fn RPScreenRecorderDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn RPScreenRecorderDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn RPScreenRecorderDelegate::as_rpscreenrecorderdelegate(Self) -> Self
+pub fn[S : @Objc2Runtime.ObjCObject] RPScreenRecorderDelegate::cast(S) -> Self?
+pub fn RPScreenRecorderDelegate::equal(Self, Self) -> Bool
+pub fn RPScreenRecorderDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn RPScreenRecorderDelegate::hash(Self) -> Int32
+pub fn RPScreenRecorderDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn RPScreenRecorderDelegate::not_equal(Self, Self) -> Bool
+pub fn RPScreenRecorderDelegate::on_did_stop_recording_with_error(@Objc2Runtime.ClassDecl, (Self, RPScreenRecorder, @Foundation.NSError, RPPreviewViewController?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn RPScreenRecorderDelegate::on_did_stop_recording_with_preview_view_controller(@Objc2Runtime.ClassDecl, (Self, RPScreenRecorder, RPPreviewViewController?, @Foundation.NSError?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn RPScreenRecorderDelegate::on_screen_recorder_did_change_availability(@Objc2Runtime.ClassDecl, (Self, RPScreenRecorder) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn RPScreenRecorderDelegate::output(Self, &Logger) -> Unit
+pub fn RPScreenRecorderDelegate::screen_recorder_did_change_availability(Self, RPScreenRecorder) -> Unit
+pub fn RPScreenRecorderDelegate::screen_recorder_did_stop_recording_with_error(Self, RPScreenRecorder, @Foundation.NSError, preview_view_controller? : RPPreviewViewController) -> Unit
+pub fn RPScreenRecorderDelegate::screen_recorder_did_stop_recording_with_preview_view_controller(Self, RPScreenRecorder, preview_view_controller? : RPPreviewViewController, error? : @Foundation.NSError) -> Unit
+pub fn RPScreenRecorderDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn RPScreenRecorderDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn RPScreenRecorderDelegate::to_string(Self) -> String
+pub impl Eq for RPScreenRecorderDelegate
+pub impl Hash for RPScreenRecorderDelegate
+pub impl Show for RPScreenRecorderDelegate
+pub impl @Objc2Runtime.ObjCObject for RPScreenRecorderDelegate
+pub impl IsRPScreenRecorderDelegate for RPScreenRecorderDelegate
+
+pub struct RPSystemBroadcastPickerView(@Objc2Runtime.Object)
+pub fn RPSystemBroadcastPickerView::access_instance_variables_directly() -> Bool
+pub fn RPSystemBroadcastPickerView::add_keyframe_with_relative_start_time(Double, relative_duration~ : Double, animations~ : () -> Unit) -> Unit
+pub fn RPSystemBroadcastPickerView::add_keyframe_with_relative_start_time_raw(Double, relative_duration~ : Double, animations~ : @Objc2Runtime.Block) -> Unit
+pub fn RPSystemBroadcastPickerView::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn RPSystemBroadcastPickerView::alloc() -> Self
+pub fn RPSystemBroadcastPickerView::alloc_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn RPSystemBroadcastPickerView::animate_keyframes_with_duration(Double, delay~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewKeyframeAnimationOptions], animations~ : () -> Unit, completion~ : (Bool) -> Unit) -> Unit
+pub async fn RPSystemBroadcastPickerView::animate_keyframes_with_duration_async(Double, delay~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewKeyframeAnimationOptions], animations~ : () -> Unit) -> Bool raise @Objc2Runtime.CocoaError
+pub fn RPSystemBroadcastPickerView::animate_keyframes_with_duration_raw(Double, delay~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewKeyframeAnimationOptions], animations~ : @Objc2Runtime.Block, completion~ : @Objc2Runtime.Block) -> Unit
+pub fn RPSystemBroadcastPickerView::animate_with_duration(Double, animations~ : () -> Unit) -> Unit
+pub async fn RPSystemBroadcastPickerView::animate_with_duration_animations_async(Double, () -> Unit) -> Bool raise @Objc2Runtime.CocoaError
+pub fn RPSystemBroadcastPickerView::animate_with_duration_animations_completion(Double, () -> Unit, (Bool) -> Unit) -> Unit
+pub fn RPSystemBroadcastPickerView::animate_with_duration_animations_completion_raw(Double, @Objc2Runtime.Block, @Objc2Runtime.Block) -> Unit
+pub fn RPSystemBroadcastPickerView::animate_with_duration_delay(Double, Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : () -> Unit, completion~ : (Bool) -> Unit) -> Unit
+pub async fn RPSystemBroadcastPickerView::animate_with_duration_delay_options_animations_async(Double, Double, @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], () -> Unit) -> Bool raise @Objc2Runtime.CocoaError
+pub fn RPSystemBroadcastPickerView::animate_with_duration_delay_raw(Double, Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : @Objc2Runtime.Block, completion~ : @Objc2Runtime.Block) -> Unit
+pub fn RPSystemBroadcastPickerView::animate_with_duration_delay_using_spring_with_damping(Double, Double, Double, initial_spring_velocity~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : () -> Unit, completion~ : (Bool) -> Unit) -> Unit
+pub async fn RPSystemBroadcastPickerView::animate_with_duration_delay_using_spring_with_damping_initial_spring_velocity_options_animations_async(Double, Double, Double, Double, @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], () -> Unit) -> Bool raise @Objc2Runtime.CocoaError
+pub fn RPSystemBroadcastPickerView::animate_with_duration_delay_using_spring_with_damping_raw(Double, Double, Double, initial_spring_velocity~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : @Objc2Runtime.Block, completion~ : @Objc2Runtime.Block) -> Unit
+pub fn RPSystemBroadcastPickerView::animate_with_duration_raw(Double, animations~ : @Objc2Runtime.Block) -> Unit
+pub fn RPSystemBroadcastPickerView::animate_with_spring_duration(Double, bounce~ : Double, initial_spring_velocity~ : Double, delay~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : () -> Unit, completion~ : (Bool) -> Unit) -> Unit
+pub async fn RPSystemBroadcastPickerView::animate_with_spring_duration_async(Double, bounce~ : Double, initial_spring_velocity~ : Double, delay~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : () -> Unit) -> Bool raise @Objc2Runtime.CocoaError
+pub fn RPSystemBroadcastPickerView::animate_with_spring_duration_raw(Double, bounce~ : Double, initial_spring_velocity~ : Double, delay~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : @Objc2Runtime.Block, completion~ : @Objc2Runtime.Block) -> Unit
+pub fn RPSystemBroadcastPickerView::appearance() -> Self
+pub fn RPSystemBroadcastPickerView::appearance_for_trait_collection(@UIKit.UITraitCollection) -> Self
+pub fn RPSystemBroadcastPickerView::appearance_for_trait_collection_when_contained_in_instances_of_classes(@UIKit.UITraitCollection, @Foundation.NSArray) -> Self
+pub fn RPSystemBroadcastPickerView::appearance_when_contained_in_instances_of_classes(@Foundation.NSArray) -> Self
+pub fn RPSystemBroadcastPickerView::are_animations_enabled() -> Bool
+pub fn RPSystemBroadcastPickerView::as_nscoding(Self) -> @Foundation.NSCoding
+pub fn RPSystemBroadcastPickerView::as_nsobject(Self) -> @Foundation.NSObject
+pub fn RPSystemBroadcastPickerView::as_object(Self) -> @Objc2Runtime.Object
+pub fn RPSystemBroadcastPickerView::as_rpsystembroadcastpickerview(Self) -> Self
+pub fn RPSystemBroadcastPickerView::as_uiresponder(Self) -> @UIKit.UIResponder
+pub fn RPSystemBroadcastPickerView::as_uiview(Self) -> @UIKit.UIView
+pub fn[S : @Foundation.ToNSString] RPSystemBroadcastPickerView::automatically_notifies_observers_for_key(S) -> Bool
+pub fn RPSystemBroadcastPickerView::begin_animations(@Foundation.NSString?, context~ : Bytes) -> Unit
+pub fn RPSystemBroadcastPickerView::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn RPSystemBroadcastPickerView::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] RPSystemBroadcastPickerView::cast(S) -> Self?
+pub fn RPSystemBroadcastPickerView::class() -> @Objc2Runtime.Class
+pub fn RPSystemBroadcastPickerView::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn RPSystemBroadcastPickerView::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn[S : @Foundation.ToNSString] RPSystemBroadcastPickerView::clear_text_input_context_identifier(S) -> Unit
+pub fn RPSystemBroadcastPickerView::commit_animations() -> Unit
+pub fn RPSystemBroadcastPickerView::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn RPSystemBroadcastPickerView::debug_description() -> String?
+pub fn RPSystemBroadcastPickerView::description() -> String?
+pub fn RPSystemBroadcastPickerView::equal(Self, Self) -> Bool
+pub fn RPSystemBroadcastPickerView::from_object(@Objc2Runtime.Object) -> Self
+pub fn RPSystemBroadcastPickerView::hash() -> UInt64
+pub fn RPSystemBroadcastPickerView::hash_combine(Self, Hasher) -> Unit
+pub fn RPSystemBroadcastPickerView::inherited_animation_duration() -> Double
+pub fn RPSystemBroadcastPickerView::init(Self) -> Self
+pub fn RPSystemBroadcastPickerView::init_with_coder(Self, @Foundation.NSCoder) -> Self?
+pub fn RPSystemBroadcastPickerView::init_with_frame(Self, @CoreFoundation.CGRect) -> Self
+pub fn RPSystemBroadcastPickerView::initialize() -> Unit
+pub fn RPSystemBroadcastPickerView::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn RPSystemBroadcastPickerView::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn RPSystemBroadcastPickerView::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] RPSystemBroadcastPickerView::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn RPSystemBroadcastPickerView::layer_class() -> @Objc2Runtime.Class
+pub fn RPSystemBroadcastPickerView::load() -> Unit
+pub fn RPSystemBroadcastPickerView::modify_animations_with_repeat_count(Double, autoreverses~ : Bool, animations~ : () -> Unit) -> Unit
+pub fn RPSystemBroadcastPickerView::modify_animations_with_repeat_count_raw(Double, autoreverses~ : Bool, animations~ : @Objc2Runtime.Block) -> Unit
+pub fn RPSystemBroadcastPickerView::mtm(Self) -> @Objc2Runtime.MainThreadMarker
+pub fn RPSystemBroadcastPickerView::new() -> Self
+pub fn RPSystemBroadcastPickerView::new_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn RPSystemBroadcastPickerView::new_with_coder(@Foundation.NSCoder) -> Self?
+pub fn RPSystemBroadcastPickerView::new_with_frame(@CoreFoundation.CGRect) -> Self
+pub fn RPSystemBroadcastPickerView::not_equal(Self, Self) -> Bool
+pub fn RPSystemBroadcastPickerView::output(Self, &Logger) -> Unit
+pub fn RPSystemBroadcastPickerView::perform_system_animation(@UIKit.UISystemAnimation, on_views~ : @Foundation.NSArrayOf[@UIKit.UIView], options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : () -> Unit, completion~ : (Bool) -> Unit) -> Unit
+pub async fn RPSystemBroadcastPickerView::perform_system_animation_async(@UIKit.UISystemAnimation, on_views~ : @Foundation.NSArrayOf[@UIKit.UIView], options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : () -> Unit) -> Bool raise @Objc2Runtime.CocoaError
+pub fn RPSystemBroadcastPickerView::perform_system_animation_raw(@UIKit.UISystemAnimation, on_views~ : @Foundation.NSArrayOf[@UIKit.UIView], options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : @Objc2Runtime.Block, completion~ : @Objc2Runtime.Block) -> Unit
+pub fn RPSystemBroadcastPickerView::perform_without_animation(() -> Unit) -> Unit
+pub fn RPSystemBroadcastPickerView::perform_without_animation_raw(@Objc2Runtime.Block) -> Unit
+pub fn RPSystemBroadcastPickerView::preferred_extension(Self) -> String?
+pub fn RPSystemBroadcastPickerView::requires_constraint_based_layout() -> Bool
+pub fn RPSystemBroadcastPickerView::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn RPSystemBroadcastPickerView::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn RPSystemBroadcastPickerView::set_animation_begins_from_current_state(Bool) -> Unit
+pub fn RPSystemBroadcastPickerView::set_animation_curve(@UIKit.UIViewAnimationCurve) -> Unit
+pub fn RPSystemBroadcastPickerView::set_animation_delay(Double) -> Unit
+pub fn RPSystemBroadcastPickerView::set_animation_delegate(@Foundation.NSObject?) -> Unit
+pub fn RPSystemBroadcastPickerView::set_animation_did_stop_selector(@Objc2Runtime.Sel?) -> Unit
+pub fn RPSystemBroadcastPickerView::set_animation_duration(Double) -> Unit
+pub fn RPSystemBroadcastPickerView::set_animation_repeat_autoreverses(Bool) -> Unit
+pub fn RPSystemBroadcastPickerView::set_animation_repeat_count(Double) -> Unit
+pub fn RPSystemBroadcastPickerView::set_animation_start_date(@Foundation.NSDate) -> Unit
+pub fn RPSystemBroadcastPickerView::set_animation_transition(@UIKit.UIViewAnimationTransition, for_view~ : @UIKit.UIView, cache~ : Bool) -> Unit
+pub fn RPSystemBroadcastPickerView::set_animation_will_start_selector(@Objc2Runtime.Sel?) -> Unit
+pub fn RPSystemBroadcastPickerView::set_animations_enabled(Bool) -> Unit
+pub fn[S : @Foundation.ToNSString] RPSystemBroadcastPickerView::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn RPSystemBroadcastPickerView::set_preferred_extension(Self, @Foundation.NSString?) -> Unit
+pub fn RPSystemBroadcastPickerView::set_shows_microphone_button(Self, Bool) -> Unit
+pub fn RPSystemBroadcastPickerView::set_version(Int64) -> Unit
+pub fn RPSystemBroadcastPickerView::shows_microphone_button(Self) -> Bool
+pub fn RPSystemBroadcastPickerView::static_class() -> @Objc2Runtime.Class?
+pub fn RPSystemBroadcastPickerView::superclass() -> @Objc2Runtime.Class
+pub fn RPSystemBroadcastPickerView::tap(Self, (Self) -> Unit) -> Self
+pub fn RPSystemBroadcastPickerView::to_string(Self) -> String
+pub fn RPSystemBroadcastPickerView::transition_from_view(@UIKit.UIView, to_view~ : @UIKit.UIView, duration~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], completion~ : (Bool) -> Unit) -> Unit
+pub async fn RPSystemBroadcastPickerView::transition_from_view_async(@UIKit.UIView, to_view~ : @UIKit.UIView, duration~ : Double, options? : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions]) -> Bool raise @Objc2Runtime.CocoaError
+pub fn RPSystemBroadcastPickerView::transition_from_view_raw(@UIKit.UIView, to_view~ : @UIKit.UIView, duration~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], completion~ : @Objc2Runtime.Block) -> Unit
+pub fn RPSystemBroadcastPickerView::transition_with_view(@UIKit.UIView, duration~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : () -> Unit, completion~ : (Bool) -> Unit) -> Unit
+pub async fn RPSystemBroadcastPickerView::transition_with_view_async(@UIKit.UIView, duration~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : () -> Unit) -> Bool raise @Objc2Runtime.CocoaError
+pub fn RPSystemBroadcastPickerView::transition_with_view_raw(@UIKit.UIView, duration~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : @Objc2Runtime.Block, completion~ : @Objc2Runtime.Block) -> Unit
+pub fn RPSystemBroadcastPickerView::use_stored_accessor() -> Bool
+pub fn RPSystemBroadcastPickerView::user_interface_layout_direction_for_semantic_content_attribute(@UIKit.UISemanticContentAttribute) -> @UIKit.UIUserInterfaceLayoutDirection
+pub fn RPSystemBroadcastPickerView::user_interface_layout_direction_for_semantic_content_attribute_relative_to_layout_direction(@UIKit.UISemanticContentAttribute, @UIKit.UIUserInterfaceLayoutDirection) -> @UIKit.UIUserInterfaceLayoutDirection
+pub fn RPSystemBroadcastPickerView::version() -> Int64
+pub impl Eq for RPSystemBroadcastPickerView
+pub impl Hash for RPSystemBroadcastPickerView
+pub impl Show for RPSystemBroadcastPickerView
+pub impl @Foundation.IsNSObject for RPSystemBroadcastPickerView
+pub impl @Objc2Runtime.MainThreadOnly for RPSystemBroadcastPickerView
+pub impl @Objc2Runtime.ObjCObject for RPSystemBroadcastPickerView
+pub impl IsRPSystemBroadcastPickerView for RPSystemBroadcastPickerView
+pub impl @UIKit.IsUIResponder for RPSystemBroadcastPickerView
+pub impl @UIKit.IsUIView for RPSystemBroadcastPickerView
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsRPBroadcastActivityController {
+  fn as_rpbroadcastactivitycontroller(Self) -> RPBroadcastActivityController
+}
+
+pub(open) trait IsRPBroadcastActivityControllerDelegate {
+  fn as_rpbroadcastactivitycontrollerdelegate(Self) -> RPBroadcastActivityControllerDelegate
+}
+
+pub(open) trait IsRPBroadcastActivityViewController {
+  fn as_rpbroadcastactivityviewcontroller(Self) -> RPBroadcastActivityViewController
+}
+
+pub(open) trait IsRPBroadcastActivityViewControllerDelegate {
+  fn as_rpbroadcastactivityviewcontrollerdelegate(Self) -> RPBroadcastActivityViewControllerDelegate
+}
+
+pub(open) trait IsRPBroadcastConfiguration {
+  fn as_rpbroadcastconfiguration(Self) -> RPBroadcastConfiguration
+}
+
+pub(open) trait IsRPBroadcastController {
+  fn as_rpbroadcastcontroller(Self) -> RPBroadcastController
+}
+
+pub(open) trait IsRPBroadcastControllerDelegate {
+  fn as_rpbroadcastcontrollerdelegate(Self) -> RPBroadcastControllerDelegate
+}
+
+pub(open) trait IsRPBroadcastHandler {
+  fn as_rpbroadcasthandler(Self) -> RPBroadcastHandler
+}
+
+pub(open) trait IsRPBroadcastMP4ClipHandler {
+  fn as_rpbroadcastmp4cliphandler(Self) -> RPBroadcastMP4ClipHandler
+}
+
+pub(open) trait IsRPBroadcastSampleHandler {
+  fn as_rpbroadcastsamplehandler(Self) -> RPBroadcastSampleHandler
+}
+
+pub(open) trait IsRPPreviewViewController {
+  fn as_rppreviewviewcontroller(Self) -> RPPreviewViewController
+}
+
+pub(open) trait IsRPPreviewViewControllerDelegate {
+  fn as_rppreviewviewcontrollerdelegate(Self) -> RPPreviewViewControllerDelegate
+}
+
+pub(open) trait IsRPScreenRecorder {
+  fn as_rpscreenrecorder(Self) -> RPScreenRecorder
+}
+
+pub(open) trait IsRPScreenRecorderDelegate {
+  fn as_rpscreenrecorderdelegate(Self) -> RPScreenRecorderDelegate
+}
+
+pub(open) trait IsRPSystemBroadcastPickerView {
+  fn as_rpsystembroadcastpickerview(Self) -> RPSystemBroadcastPickerView
+}

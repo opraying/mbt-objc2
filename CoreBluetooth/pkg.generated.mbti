@@ -1,0 +1,1866 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/CoreBluetooth"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/objc2/CoreFoundation",
+  "opraying/objc2/Dispatch",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Objc2Runtime",
+}
+
+// Values
+pub const CBATTErrorAttributeNotFound : Int64 = 10
+
+pub const CBATTErrorAttributeNotLong : Int64 = 11
+
+pub const CBATTErrorInsufficientAuthentication : Int64 = 5
+
+pub const CBATTErrorInsufficientAuthorization : Int64 = 8
+
+pub const CBATTErrorInsufficientEncryption : Int64 = 15
+
+pub const CBATTErrorInsufficientEncryptionKeySize : Int64 = 12
+
+pub const CBATTErrorInsufficientResources : Int64 = 17
+
+pub const CBATTErrorInvalidAttributeValueLength : Int64 = 13
+
+pub const CBATTErrorInvalidHandle : Int64 = 1
+
+pub const CBATTErrorInvalidOffset : Int64 = 7
+
+pub const CBATTErrorInvalidPdu : Int64 = 4
+
+pub const CBATTErrorPrepareQueueFull : Int64 = 9
+
+pub const CBATTErrorReadNotPermitted : Int64 = 2
+
+pub const CBATTErrorRequestNotSupported : Int64 = 6
+
+pub const CBATTErrorSuccess : Int64 = 0
+
+pub const CBATTErrorUnlikelyError : Int64 = 14
+
+pub const CBATTErrorUnsupportedGroupType : Int64 = 16
+
+pub const CBATTErrorWriteNotPermitted : Int64 = 3
+
+pub const CBCentralManagerStatePoweredOff : Int64 = 4
+
+pub const CBCentralManagerStatePoweredOn : Int64 = 5
+
+pub const CBCentralManagerStateResetting : Int64 = 1
+
+pub const CBCentralManagerStateUnauthorized : Int64 = 3
+
+pub const CBCentralManagerStateUnknown : Int64 = 0
+
+pub const CBCentralManagerStateUnsupported : Int64 = 2
+
+pub const CBChannelSoundingSessionConfigurationRoleInitiator : Int64 = 0
+
+pub const CBCharacteristicWriteWithResponse : Int64 = 0
+
+pub const CBCharacteristicWriteWithoutResponse : Int64 = 1
+
+pub const CBConnectionEventPeerConnected : Int64 = 1
+
+pub const CBConnectionEventPeerDisconnected : Int64 = 0
+
+pub const CBErrorAlreadyAdvertising : Int64 = 9
+
+pub const CBErrorChannelSoundingConfigurationFailed : Int64 = 19
+
+pub const CBErrorChannelSoundingProcedureFailed : Int64 = 20
+
+pub const CBErrorConnectionFailed : Int64 = 10
+
+pub const CBErrorConnectionLimitReached : Int64 = 11
+
+pub const CBErrorConnectionTimeout : Int64 = 6
+
+pub const CBErrorEncryptionTimedOut : Int64 = 15
+
+pub const CBErrorInvalidHandle : Int64 = 2
+
+pub const CBErrorInvalidParameters : Int64 = 1
+
+pub const CBErrorLeGattExceededBackgroundNotificationLimit : Int64 = 17
+
+pub const CBErrorLeGattNearBackgroundNotificationLimit : Int64 = 18
+
+pub const CBErrorNotConnected : Int64 = 3
+
+pub const CBErrorOperationCancelled : Int64 = 5
+
+pub const CBErrorOperationNotSupported : Int64 = 13
+
+pub const CBErrorOutOfSpace : Int64 = 4
+
+pub const CBErrorPeerRemovedPairingInformation : Int64 = 14
+
+pub const CBErrorPeripheralDisconnected : Int64 = 7
+
+pub const CBErrorTooManyLEPairedDevices : Int64 = 16
+
+pub const CBErrorUUIDNotAllowed : Int64 = 8
+
+pub const CBErrorUnknown : Int64 = 0
+
+pub const CBErrorUnknownDevice : Int64 = 12
+
+pub const CBErrorUnkownDevice : Int64 = 12
+
+pub const CBManagerAuthorizationAllowedAlways : Int64 = 3
+
+pub const CBManagerAuthorizationDenied : Int64 = 2
+
+pub const CBManagerAuthorizationNotDetermined : Int64 = 0
+
+pub const CBManagerAuthorizationRestricted : Int64 = 1
+
+pub const CBManagerStatePoweredOff : Int64 = 4
+
+pub const CBManagerStatePoweredOn : Int64 = 5
+
+pub const CBManagerStateResetting : Int64 = 1
+
+pub const CBManagerStateUnauthorized : Int64 = 3
+
+pub const CBManagerStateUnknown : Int64 = 0
+
+pub const CBManagerStateUnsupported : Int64 = 2
+
+pub const CBPeripheralManagerAuthorizationStatusAuthorized : Int64 = 3
+
+pub const CBPeripheralManagerAuthorizationStatusDenied : Int64 = 2
+
+pub const CBPeripheralManagerAuthorizationStatusNotDetermined : Int64 = 0
+
+pub const CBPeripheralManagerAuthorizationStatusRestricted : Int64 = 1
+
+pub const CBPeripheralManagerConnectionLatencyHigh : Int64 = 2
+
+pub const CBPeripheralManagerConnectionLatencyLow : Int64 = 0
+
+pub const CBPeripheralManagerConnectionLatencyMedium : Int64 = 1
+
+pub const CBPeripheralManagerStatePoweredOff : Int64 = 4
+
+pub const CBPeripheralManagerStatePoweredOn : Int64 = 5
+
+pub const CBPeripheralManagerStateResetting : Int64 = 1
+
+pub const CBPeripheralManagerStateUnauthorized : Int64 = 3
+
+pub const CBPeripheralManagerStateUnknown : Int64 = 0
+
+pub const CBPeripheralManagerStateUnsupported : Int64 = 2
+
+pub const CBPeripheralStateConnected : Int64 = 2
+
+pub const CBPeripheralStateConnecting : Int64 = 1
+
+pub const CBPeripheralStateDisconnected : Int64 = 0
+
+pub const CBPeripheralStateDisconnecting : Int64 = 3
+
+pub fn cb_advertisement_data_is_connectable() -> String?
+
+pub fn cb_advertisement_data_local_name_key() -> String?
+
+pub fn cb_advertisement_data_manufacturer_data_key() -> String?
+
+pub fn cb_advertisement_data_overflow_service_uuids_key() -> String?
+
+pub fn cb_advertisement_data_service_data_key() -> String?
+
+pub fn cb_advertisement_data_service_uuids_key() -> String?
+
+pub fn cb_advertisement_data_solicited_service_uuids_key() -> String?
+
+pub fn cb_advertisement_data_tx_power_level_key() -> String?
+
+pub fn cb_central_manager_option_device_access_for_media() -> String?
+
+pub fn cb_central_manager_option_restore_identifier_key() -> String?
+
+pub fn cb_central_manager_option_show_power_alert_key() -> String?
+
+pub fn cb_central_manager_restored_state_peripherals_key() -> String?
+
+pub fn cb_central_manager_restored_state_scan_options_key() -> String?
+
+pub fn cb_central_manager_restored_state_scan_services_key() -> String?
+
+pub fn cb_central_manager_scan_option_allow_duplicates_key() -> String?
+
+pub fn cb_central_manager_scan_option_solicited_service_uuids_key() -> String?
+
+pub fn cb_connect_peripheral_option_enable_auto_reconnect() -> String?
+
+pub fn cb_connect_peripheral_option_enable_transport_bridging_key() -> String?
+
+pub fn cb_connect_peripheral_option_notify_on_connection_key() -> String?
+
+pub fn cb_connect_peripheral_option_notify_on_disconnection_key() -> String?
+
+pub fn cb_connect_peripheral_option_notify_on_notification_key() -> String?
+
+pub fn cb_connect_peripheral_option_requires_ancs() -> String?
+
+pub fn cb_connect_peripheral_option_start_delay_key() -> String?
+
+pub fn cb_connection_event_matching_option_peripheral_uuids() -> String?
+
+pub fn cb_connection_event_matching_option_service_uuids() -> String?
+
+pub fn cb_error_domain() -> String?
+
+pub fn cb_peripheral_manager_option_restore_identifier_key() -> String?
+
+pub fn cb_peripheral_manager_option_show_power_alert_key() -> String?
+
+pub fn cb_peripheral_manager_restored_state_advertisement_data_key() -> String?
+
+pub fn cb_peripheral_manager_restored_state_services_key() -> String?
+
+pub fn cbatt_error_domain() -> String?
+
+pub fn cbuuid_characteristic_aggregate_format_string() -> String?
+
+pub fn cbuuid_characteristic_extended_properties_string() -> String?
+
+pub fn cbuuid_characteristic_format_string() -> String?
+
+pub fn cbuuid_characteristic_observation_schedule_string() -> String?
+
+pub fn cbuuid_characteristic_user_description_string() -> String?
+
+pub fn cbuuid_characteristic_valid_range_string() -> String?
+
+pub fn cbuuid_client_characteristic_configuration_string() -> String?
+
+pub fn cbuuid_server_characteristic_configuration_string() -> String?
+
+pub fn cbuuidl2_cappsm_characteristic_string() -> String?
+
+// Errors
+
+// Types and methods
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CBATTError(Int64)
+pub fn CBATTError::attribute_not_found() -> Self
+pub fn CBATTError::attribute_not_long() -> Self
+pub fn CBATTError::compare(Self, Self) -> Int32
+pub fn CBATTError::equal(Self, Self) -> Bool
+pub fn CBATTError::from_raw(Int64) -> Self
+pub fn CBATTError::hash(Self) -> Int32
+pub fn CBATTError::hash_combine(Self, Hasher) -> Unit
+pub fn CBATTError::insufficient_authentication() -> Self
+pub fn CBATTError::insufficient_authorization() -> Self
+pub fn CBATTError::insufficient_encryption() -> Self
+pub fn CBATTError::insufficient_encryption_key_size() -> Self
+pub fn CBATTError::insufficient_resources() -> Self
+pub fn CBATTError::invalid_attribute_value_length() -> Self
+pub fn CBATTError::invalid_handle() -> Self
+pub fn CBATTError::invalid_offset() -> Self
+pub fn CBATTError::invalid_pdu() -> Self
+pub fn CBATTError::not_equal(Self, Self) -> Bool
+pub fn CBATTError::op_ge(Self, Self) -> Bool
+pub fn CBATTError::op_gt(Self, Self) -> Bool
+pub fn CBATTError::op_le(Self, Self) -> Bool
+pub fn CBATTError::op_lt(Self, Self) -> Bool
+pub fn CBATTError::output(Self, &Logger) -> Unit
+pub fn CBATTError::prepare_queue_full() -> Self
+pub fn CBATTError::read_not_permitted() -> Self
+pub fn CBATTError::request_not_supported() -> Self
+pub fn CBATTError::success() -> Self
+pub fn CBATTError::to_raw(Self) -> Int64
+pub fn CBATTError::to_repr(Self) -> @debug.Repr
+pub fn CBATTError::to_string(Self) -> String
+pub fn CBATTError::unlikely_error() -> Self
+pub fn CBATTError::unsupported_group_type() -> Self
+pub fn CBATTError::write_not_permitted() -> Self
+pub impl Show for CBATTError
+pub impl @Objc2Runtime.CEnum for CBATTError
+
+pub struct CBATTRequest(@Objc2Runtime.Object)
+pub fn CBATTRequest::access_instance_variables_directly() -> Bool
+pub fn CBATTRequest::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CBATTRequest::alloc() -> Self
+pub fn CBATTRequest::as_cbattrequest(Self) -> Self
+pub fn CBATTRequest::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CBATTRequest::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CBATTRequest::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CBATTRequest::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CBATTRequest::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CBATTRequest::cast(S) -> Self?
+pub fn CBATTRequest::central(Self) -> CBCentral
+pub fn CBATTRequest::characteristic(Self) -> CBCharacteristic
+pub fn CBATTRequest::class() -> @Objc2Runtime.Class
+pub fn CBATTRequest::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CBATTRequest::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CBATTRequest::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CBATTRequest::debug_description() -> String?
+pub fn CBATTRequest::description() -> String?
+pub fn CBATTRequest::equal(Self, Self) -> Bool
+pub fn CBATTRequest::from_object(@Objc2Runtime.Object) -> Self
+pub fn CBATTRequest::hash() -> UInt64
+pub fn CBATTRequest::hash_combine(Self, Hasher) -> Unit
+pub fn CBATTRequest::initialize() -> Unit
+pub fn CBATTRequest::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CBATTRequest::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CBATTRequest::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CBATTRequest::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CBATTRequest::load() -> Unit
+pub fn CBATTRequest::new() -> Self
+pub fn CBATTRequest::not_equal(Self, Self) -> Bool
+pub fn CBATTRequest::offset(Self) -> UInt64
+pub fn CBATTRequest::output(Self, &Logger) -> Unit
+pub fn CBATTRequest::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CBATTRequest::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CBATTRequest::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CBATTRequest::set_value(Self, @Foundation.NSData?) -> Unit
+pub fn CBATTRequest::set_version(Int64) -> Unit
+pub fn CBATTRequest::static_class() -> @Objc2Runtime.Class?
+pub fn CBATTRequest::superclass() -> @Objc2Runtime.Class
+pub fn CBATTRequest::tap(Self, (Self) -> Unit) -> Self
+pub fn CBATTRequest::to_string(Self) -> String
+pub fn CBATTRequest::use_stored_accessor() -> Bool
+pub fn CBATTRequest::value(Self) -> @Foundation.NSData?
+pub fn CBATTRequest::version() -> Int64
+pub impl Eq for CBATTRequest
+pub impl Hash for CBATTRequest
+pub impl Show for CBATTRequest
+pub impl IsCBATTRequest for CBATTRequest
+pub impl @Foundation.IsNSObject for CBATTRequest
+pub impl @Objc2Runtime.ObjCObject for CBATTRequest
+
+pub struct CBAttribute(@Objc2Runtime.Object)
+pub fn CBAttribute::access_instance_variables_directly() -> Bool
+pub fn CBAttribute::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CBAttribute::alloc() -> Self
+pub fn CBAttribute::as_cbattribute(Self) -> Self
+pub fn CBAttribute::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CBAttribute::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CBAttribute::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CBAttribute::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CBAttribute::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CBAttribute::cast(S) -> Self?
+pub fn CBAttribute::class() -> @Objc2Runtime.Class
+pub fn CBAttribute::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CBAttribute::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CBAttribute::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CBAttribute::debug_description() -> String?
+pub fn CBAttribute::description() -> String?
+pub fn CBAttribute::equal(Self, Self) -> Bool
+pub fn CBAttribute::from_object(@Objc2Runtime.Object) -> Self
+pub fn CBAttribute::hash() -> UInt64
+pub fn CBAttribute::hash_combine(Self, Hasher) -> Unit
+pub fn CBAttribute::initialize() -> Unit
+pub fn CBAttribute::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CBAttribute::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CBAttribute::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CBAttribute::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CBAttribute::load() -> Unit
+pub fn CBAttribute::new() -> Self
+pub fn CBAttribute::not_equal(Self, Self) -> Bool
+pub fn CBAttribute::output(Self, &Logger) -> Unit
+pub fn CBAttribute::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CBAttribute::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CBAttribute::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CBAttribute::set_version(Int64) -> Unit
+pub fn CBAttribute::static_class() -> @Objc2Runtime.Class?
+pub fn CBAttribute::superclass() -> @Objc2Runtime.Class
+pub fn CBAttribute::tap(Self, (Self) -> Unit) -> Self
+pub fn CBAttribute::to_string(Self) -> String
+pub fn CBAttribute::use_stored_accessor() -> Bool
+pub fn CBAttribute::uuid(Self) -> CBUUID
+pub fn CBAttribute::version() -> Int64
+pub impl Eq for CBAttribute
+pub impl Hash for CBAttribute
+pub impl Show for CBAttribute
+pub impl IsCBAttribute for CBAttribute
+pub impl @Foundation.IsNSObject for CBAttribute
+pub impl @Objc2Runtime.ObjCObject for CBAttribute
+
+pub enum CBAttributePermissions {
+}
+pub fn CBAttributePermissions::read_encryption_required() -> @Objc2Runtime.Bitflags[Self]
+pub fn CBAttributePermissions::readable() -> @Objc2Runtime.Bitflags[Self]
+pub fn CBAttributePermissions::write_encryption_required() -> @Objc2Runtime.Bitflags[Self]
+pub fn CBAttributePermissions::writeable() -> @Objc2Runtime.Bitflags[Self]
+
+pub struct CBCentral(@Objc2Runtime.Object)
+pub fn CBCentral::access_instance_variables_directly() -> Bool
+pub fn CBCentral::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CBCentral::alloc() -> Self
+pub fn CBCentral::as_cbcentral(Self) -> Self
+pub fn CBCentral::as_cbpeer(Self) -> CBPeer
+pub fn CBCentral::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CBCentral::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CBCentral::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CBCentral::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CBCentral::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CBCentral::cast(S) -> Self?
+pub fn CBCentral::class() -> @Objc2Runtime.Class
+pub fn CBCentral::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CBCentral::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CBCentral::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CBCentral::debug_description() -> String?
+pub fn CBCentral::description() -> String?
+pub fn CBCentral::equal(Self, Self) -> Bool
+pub fn CBCentral::from_object(@Objc2Runtime.Object) -> Self
+pub fn CBCentral::hash() -> UInt64
+pub fn CBCentral::hash_combine(Self, Hasher) -> Unit
+pub fn CBCentral::init(Self) -> Self
+pub fn CBCentral::initialize() -> Unit
+pub fn CBCentral::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CBCentral::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CBCentral::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CBCentral::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CBCentral::load() -> Unit
+pub fn CBCentral::maximum_update_value_length(Self) -> UInt64
+pub fn CBCentral::new() -> Self
+pub fn CBCentral::not_equal(Self, Self) -> Bool
+pub fn CBCentral::output(Self, &Logger) -> Unit
+pub fn CBCentral::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CBCentral::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CBCentral::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CBCentral::set_version(Int64) -> Unit
+pub fn CBCentral::static_class() -> @Objc2Runtime.Class?
+pub fn CBCentral::superclass() -> @Objc2Runtime.Class
+pub fn CBCentral::tap(Self, (Self) -> Unit) -> Self
+pub fn CBCentral::to_string(Self) -> String
+pub fn CBCentral::use_stored_accessor() -> Bool
+pub fn CBCentral::version() -> Int64
+pub impl Eq for CBCentral
+pub impl Hash for CBCentral
+pub impl Show for CBCentral
+pub impl IsCBCentral for CBCentral
+pub impl IsCBPeer for CBCentral
+pub impl @Foundation.IsNSObject for CBCentral
+pub impl @Objc2Runtime.ObjCObject for CBCentral
+
+pub struct CBCentralManager(@Objc2Runtime.Object)
+pub fn CBCentralManager::access_instance_variables_directly() -> Bool
+pub fn CBCentralManager::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CBCentralManager::alloc() -> Self
+pub fn CBCentralManager::as_cbcentralmanager(Self) -> Self
+pub fn CBCentralManager::as_cbmanager(Self) -> CBManager
+pub fn CBCentralManager::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CBCentralManager::as_object(Self) -> @Objc2Runtime.Object
+pub fn CBCentralManager::authorization() -> CBManagerAuthorization
+pub fn[S : @Foundation.ToNSString] CBCentralManager::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CBCentralManager::cancel_peripheral_connection(Self, CBPeripheral) -> Unit
+pub fn CBCentralManager::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CBCentralManager::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CBCentralManager::cast(S) -> Self?
+pub fn CBCentralManager::class() -> @Objc2Runtime.Class
+pub fn CBCentralManager::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CBCentralManager::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CBCentralManager::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CBCentralManager::connect_peripheral(Self, CBPeripheral, options? : @Foundation.NSDictionary) -> Unit
+pub fn CBCentralManager::debug_description() -> String?
+pub fn CBCentralManager::delegate(Self) -> CBCentralManagerDelegate?
+pub fn CBCentralManager::description() -> String?
+pub fn CBCentralManager::equal(Self, Self) -> Bool
+pub fn CBCentralManager::from_object(@Objc2Runtime.Object) -> Self
+pub fn CBCentralManager::hash() -> UInt64
+pub fn CBCentralManager::hash_combine(Self, Hasher) -> Unit
+pub fn CBCentralManager::init(Self) -> Self
+pub fn CBCentralManager::init_with_delegate(Self, delegate? : CBCentralManagerDelegate, queue? : @Dispatch.DispatchQueue, options? : @Foundation.NSDictionary) -> Self
+pub fn CBCentralManager::init_with_delegate_queue(Self, delegate? : CBCentralManagerDelegate, queue? : @Dispatch.DispatchQueue) -> Self
+pub fn CBCentralManager::initialize() -> Unit
+pub fn CBCentralManager::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CBCentralManager::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CBCentralManager::is_scanning(Self) -> Bool
+pub fn CBCentralManager::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CBCentralManager::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CBCentralManager::load() -> Unit
+pub fn CBCentralManager::new() -> Self
+pub fn CBCentralManager::new_with_delegate(delegate? : CBCentralManagerDelegate, queue? : @Dispatch.DispatchQueue, options? : @Foundation.NSDictionary) -> Self
+pub fn CBCentralManager::new_with_delegate_queue(delegate? : CBCentralManagerDelegate, queue? : @Dispatch.DispatchQueue) -> Self
+pub fn CBCentralManager::not_equal(Self, Self) -> Bool
+pub fn CBCentralManager::output(Self, &Logger) -> Unit
+pub fn CBCentralManager::register_for_connection_events_with_options(Self, @Foundation.NSDictionary?) -> Unit
+pub fn CBCentralManager::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CBCentralManager::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn CBCentralManager::retrieve_connected_peripherals_with_services(Self, @Foundation.NSArrayOf[CBUUID]) -> @Foundation.NSArrayOf[CBPeripheral]
+pub fn CBCentralManager::retrieve_peripherals_with_identifiers(Self, @Foundation.NSArrayOf[@Foundation.NSUUID]) -> @Foundation.NSArrayOf[CBPeripheral]
+pub fn CBCentralManager::scan_for_peripherals_with_services(Self, service_uuids? : @Foundation.NSArrayOf[CBUUID], options? : @Foundation.NSDictionary) -> Unit
+pub fn CBCentralManager::set_delegate(Self, CBCentralManagerDelegate?) -> Unit
+pub fn[S : @Foundation.ToNSString] CBCentralManager::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CBCentralManager::set_version(Int64) -> Unit
+pub fn CBCentralManager::static_class() -> @Objc2Runtime.Class?
+pub fn CBCentralManager::stop_scan(Self) -> Unit
+pub fn CBCentralManager::superclass() -> @Objc2Runtime.Class
+pub fn CBCentralManager::supports_features(@Objc2Runtime.Bitflags[CBCentralManagerFeature]) -> Bool
+pub fn CBCentralManager::tap(Self, (Self) -> Unit) -> Self
+pub fn CBCentralManager::to_string(Self) -> String
+pub fn CBCentralManager::use_stored_accessor() -> Bool
+pub fn CBCentralManager::version() -> Int64
+pub impl Eq for CBCentralManager
+pub impl Hash for CBCentralManager
+pub impl Show for CBCentralManager
+pub impl IsCBCentralManager for CBCentralManager
+pub impl IsCBManager for CBCentralManager
+pub impl @Foundation.IsNSObject for CBCentralManager
+pub impl @Objc2Runtime.ObjCObject for CBCentralManager
+
+pub struct CBCentralManagerDelegate(@Objc2Runtime.Object)
+pub fn CBCentralManagerDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CBCentralManagerDelegate::as_cbcentralmanagerdelegate(Self) -> Self
+pub fn CBCentralManagerDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] CBCentralManagerDelegate::cast(S) -> Self?
+pub fn CBCentralManagerDelegate::central_manager_connection_event_did_occur(Self, CBCentralManager, CBConnectionEvent, for_peripheral~ : CBPeripheral) -> Unit
+pub fn CBCentralManagerDelegate::central_manager_did_connect_peripheral(Self, CBCentralManager, CBPeripheral) -> Unit
+pub fn CBCentralManagerDelegate::central_manager_did_disconnect_peripheral(Self, CBCentralManager, CBPeripheral, error? : @Foundation.NSError) -> Unit
+pub fn CBCentralManagerDelegate::central_manager_did_disconnect_peripheral_timestamp(Self, CBCentralManager, CBPeripheral, Double, is_reconnecting~ : Bool, error? : @Foundation.NSError) -> Unit
+pub fn CBCentralManagerDelegate::central_manager_did_discover_peripheral(Self, CBCentralManager, CBPeripheral, advertisement_data~ : @Foundation.NSDictionary, rssi~ : @Foundation.NSNumber) -> Unit
+pub fn CBCentralManagerDelegate::central_manager_did_fail_to_connect_peripheral(Self, CBCentralManager, CBPeripheral, error? : @Foundation.NSError) -> Unit
+pub fn CBCentralManagerDelegate::central_manager_did_update_ancs_authorization_for_peripheral(Self, CBCentralManager, CBPeripheral) -> Unit
+pub fn CBCentralManagerDelegate::central_manager_did_update_state(Self, CBCentralManager) -> Unit
+pub fn CBCentralManagerDelegate::central_manager_will_restore_state(Self, CBCentralManager, @Foundation.NSDictionary) -> Unit
+pub fn CBCentralManagerDelegate::equal(Self, Self) -> Bool
+pub fn CBCentralManagerDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn CBCentralManagerDelegate::hash(Self) -> Int32
+pub fn CBCentralManagerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn CBCentralManagerDelegate::not_equal(Self, Self) -> Bool
+pub fn CBCentralManagerDelegate::on_central_manager_did_update_state(@Objc2Runtime.ClassDecl, (Self, CBCentralManager) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CBCentralManagerDelegate::on_connection_event_did_occur(@Objc2Runtime.ClassDecl, (Self, CBCentralManager, CBConnectionEvent, CBPeripheral) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CBCentralManagerDelegate::on_did_connect_peripheral(@Objc2Runtime.ClassDecl, (Self, CBCentralManager, CBPeripheral) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CBCentralManagerDelegate::on_did_disconnect_peripheral_error(@Objc2Runtime.ClassDecl, (Self, CBCentralManager, CBPeripheral, @Foundation.NSError?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CBCentralManagerDelegate::on_did_disconnect_peripheral_timestamp(@Objc2Runtime.ClassDecl, (Self, CBCentralManager, CBPeripheral, Double, Bool, @Foundation.NSError?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CBCentralManagerDelegate::on_did_discover_peripheral(@Objc2Runtime.ClassDecl, (Self, CBCentralManager, CBPeripheral, @Foundation.NSDictionary, @Foundation.NSNumber) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CBCentralManagerDelegate::on_did_fail_to_connect_peripheral(@Objc2Runtime.ClassDecl, (Self, CBCentralManager, CBPeripheral, @Foundation.NSError?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CBCentralManagerDelegate::on_did_update_ancs_authorization_for_peripheral(@Objc2Runtime.ClassDecl, (Self, CBCentralManager, CBPeripheral) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CBCentralManagerDelegate::on_will_restore_state(@Objc2Runtime.ClassDecl, (Self, CBCentralManager, @Foundation.NSDictionary) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CBCentralManagerDelegate::output(Self, &Logger) -> Unit
+pub fn CBCentralManagerDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn CBCentralManagerDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn CBCentralManagerDelegate::to_string(Self) -> String
+pub impl Eq for CBCentralManagerDelegate
+pub impl Hash for CBCentralManagerDelegate
+pub impl Show for CBCentralManagerDelegate
+pub impl IsCBCentralManagerDelegate for CBCentralManagerDelegate
+pub impl @Objc2Runtime.ObjCObject for CBCentralManagerDelegate
+
+pub enum CBCentralManagerFeature {
+}
+pub fn CBCentralManagerFeature::channel_sounding() -> @Objc2Runtime.Bitflags[Self]
+pub fn CBCentralManagerFeature::extended_scan_and_connect() -> @Objc2Runtime.Bitflags[Self]
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CBCentralManagerState(Int64)
+pub fn CBCentralManagerState::compare(Self, Self) -> Int32
+pub fn CBCentralManagerState::equal(Self, Self) -> Bool
+pub fn CBCentralManagerState::from_raw(Int64) -> Self
+pub fn CBCentralManagerState::hash(Self) -> Int32
+pub fn CBCentralManagerState::hash_combine(Self, Hasher) -> Unit
+pub fn CBCentralManagerState::not_equal(Self, Self) -> Bool
+pub fn CBCentralManagerState::op_ge(Self, Self) -> Bool
+pub fn CBCentralManagerState::op_gt(Self, Self) -> Bool
+pub fn CBCentralManagerState::op_le(Self, Self) -> Bool
+pub fn CBCentralManagerState::op_lt(Self, Self) -> Bool
+pub fn CBCentralManagerState::output(Self, &Logger) -> Unit
+pub fn CBCentralManagerState::powered_off() -> Self
+pub fn CBCentralManagerState::powered_on() -> Self
+pub fn CBCentralManagerState::resetting() -> Self
+pub fn CBCentralManagerState::to_raw(Self) -> Int64
+pub fn CBCentralManagerState::to_repr(Self) -> @debug.Repr
+pub fn CBCentralManagerState::to_string(Self) -> String
+pub fn CBCentralManagerState::unauthorized() -> Self
+pub fn CBCentralManagerState::unknown() -> Self
+pub fn CBCentralManagerState::unsupported() -> Self
+pub impl Show for CBCentralManagerState
+pub impl @Objc2Runtime.CEnum for CBCentralManagerState
+
+pub struct CBChannelSoundingProcedureResults(@Objc2Runtime.Object)
+pub fn CBChannelSoundingProcedureResults::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn CBChannelSoundingProcedureResults::access_instance_variables_directly_available() -> Bool
+pub fn CBChannelSoundingProcedureResults::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CBChannelSoundingProcedureResults::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn CBChannelSoundingProcedureResults::alloc_available() -> Bool
+pub fn CBChannelSoundingProcedureResults::as_cbchannelsoundingprocedureresults(Self) -> Self
+pub fn CBChannelSoundingProcedureResults::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CBChannelSoundingProcedureResults::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CBChannelSoundingProcedureResults::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CBChannelSoundingProcedureResults::automatically_notifies_observers_for_key_available() -> Bool
+pub fn CBChannelSoundingProcedureResults::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CBChannelSoundingProcedureResults::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn CBChannelSoundingProcedureResults::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CBChannelSoundingProcedureResults::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] CBChannelSoundingProcedureResults::cast(S) -> Self?
+pub fn CBChannelSoundingProcedureResults::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn CBChannelSoundingProcedureResults::class_available() -> Bool
+pub fn CBChannelSoundingProcedureResults::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn CBChannelSoundingProcedureResults::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn CBChannelSoundingProcedureResults::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn CBChannelSoundingProcedureResults::class_for_keyed_unarchiver_available() -> Bool
+pub fn CBChannelSoundingProcedureResults::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CBChannelSoundingProcedureResults::conforms_to_protocol_available() -> Bool
+pub fn CBChannelSoundingProcedureResults::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn CBChannelSoundingProcedureResults::debug_description_available() -> Bool
+pub fn CBChannelSoundingProcedureResults::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn CBChannelSoundingProcedureResults::description_available() -> Bool
+pub fn CBChannelSoundingProcedureResults::distance(Self) -> Double raise @Objc2Runtime.CocoaError
+pub fn CBChannelSoundingProcedureResults::distance_available() -> Bool
+pub fn CBChannelSoundingProcedureResults::equal(Self, Self) -> Bool
+pub fn CBChannelSoundingProcedureResults::from_object(@Objc2Runtime.Object) -> Self
+pub fn CBChannelSoundingProcedureResults::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn CBChannelSoundingProcedureResults::hash_available() -> Bool
+pub fn CBChannelSoundingProcedureResults::hash_combine(Self, Hasher) -> Unit
+pub fn CBChannelSoundingProcedureResults::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn CBChannelSoundingProcedureResults::initialize_available() -> Bool
+pub fn CBChannelSoundingProcedureResults::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn CBChannelSoundingProcedureResults::instance_method_signature_for_selector_available() -> Bool
+pub fn CBChannelSoundingProcedureResults::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CBChannelSoundingProcedureResults::instances_respond_to_selector_available() -> Bool
+pub fn CBChannelSoundingProcedureResults::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CBChannelSoundingProcedureResults::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] CBChannelSoundingProcedureResults::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn CBChannelSoundingProcedureResults::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn CBChannelSoundingProcedureResults::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn CBChannelSoundingProcedureResults::load_available() -> Bool
+pub fn CBChannelSoundingProcedureResults::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn CBChannelSoundingProcedureResults::new_available() -> Bool
+pub fn CBChannelSoundingProcedureResults::not_equal(Self, Self) -> Bool
+pub fn CBChannelSoundingProcedureResults::output(Self, &Logger) -> Unit
+pub fn CBChannelSoundingProcedureResults::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CBChannelSoundingProcedureResults::resolve_class_method_available() -> Bool
+pub fn CBChannelSoundingProcedureResults::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CBChannelSoundingProcedureResults::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] CBChannelSoundingProcedureResults::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CBChannelSoundingProcedureResults::set_keys_available() -> Bool
+pub fn CBChannelSoundingProcedureResults::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CBChannelSoundingProcedureResults::set_version_available() -> Bool
+pub fn CBChannelSoundingProcedureResults::static_class() -> @Objc2Runtime.Class?
+pub fn CBChannelSoundingProcedureResults::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn CBChannelSoundingProcedureResults::superclass_available() -> Bool
+pub fn CBChannelSoundingProcedureResults::tap(Self, (Self) -> Unit) -> Self
+pub fn CBChannelSoundingProcedureResults::to_string(Self) -> String
+pub fn CBChannelSoundingProcedureResults::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn CBChannelSoundingProcedureResults::use_stored_accessor_available() -> Bool
+pub fn CBChannelSoundingProcedureResults::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn CBChannelSoundingProcedureResults::version_available() -> Bool
+pub impl Eq for CBChannelSoundingProcedureResults
+pub impl Hash for CBChannelSoundingProcedureResults
+pub impl Show for CBChannelSoundingProcedureResults
+pub impl IsCBChannelSoundingProcedureResults for CBChannelSoundingProcedureResults
+pub impl @Foundation.IsNSObject for CBChannelSoundingProcedureResults
+pub impl @Objc2Runtime.ObjCObject for CBChannelSoundingProcedureResults
+
+pub struct CBChannelSoundingSessionConfiguration(@Objc2Runtime.Object)
+pub fn CBChannelSoundingSessionConfiguration::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn CBChannelSoundingSessionConfiguration::access_instance_variables_directly_available() -> Bool
+pub fn CBChannelSoundingSessionConfiguration::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CBChannelSoundingSessionConfiguration::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn CBChannelSoundingSessionConfiguration::alloc_available() -> Bool
+pub fn CBChannelSoundingSessionConfiguration::as_cbchannelsoundingsessionconfiguration(Self) -> Self
+pub fn CBChannelSoundingSessionConfiguration::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CBChannelSoundingSessionConfiguration::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CBChannelSoundingSessionConfiguration::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CBChannelSoundingSessionConfiguration::automatically_notifies_observers_for_key_available() -> Bool
+pub fn CBChannelSoundingSessionConfiguration::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CBChannelSoundingSessionConfiguration::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn CBChannelSoundingSessionConfiguration::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CBChannelSoundingSessionConfiguration::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] CBChannelSoundingSessionConfiguration::cast(S) -> Self?
+pub fn CBChannelSoundingSessionConfiguration::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn CBChannelSoundingSessionConfiguration::class_available() -> Bool
+pub fn CBChannelSoundingSessionConfiguration::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn CBChannelSoundingSessionConfiguration::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn CBChannelSoundingSessionConfiguration::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn CBChannelSoundingSessionConfiguration::class_for_keyed_unarchiver_available() -> Bool
+pub fn CBChannelSoundingSessionConfiguration::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CBChannelSoundingSessionConfiguration::conforms_to_protocol_available() -> Bool
+pub fn CBChannelSoundingSessionConfiguration::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn CBChannelSoundingSessionConfiguration::debug_description_available() -> Bool
+pub fn CBChannelSoundingSessionConfiguration::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn CBChannelSoundingSessionConfiguration::description_available() -> Bool
+pub fn CBChannelSoundingSessionConfiguration::equal(Self, Self) -> Bool
+pub fn CBChannelSoundingSessionConfiguration::from_object(@Objc2Runtime.Object) -> Self
+pub fn CBChannelSoundingSessionConfiguration::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn CBChannelSoundingSessionConfiguration::hash_available() -> Bool
+pub fn CBChannelSoundingSessionConfiguration::hash_combine(Self, Hasher) -> Unit
+pub fn CBChannelSoundingSessionConfiguration::init_with_role(Self, CBChannelSoundingSessionConfigurationRole) -> Self raise @Objc2Runtime.CocoaError
+pub fn CBChannelSoundingSessionConfiguration::init_with_role_available() -> Bool
+pub fn CBChannelSoundingSessionConfiguration::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn CBChannelSoundingSessionConfiguration::initialize_available() -> Bool
+pub fn CBChannelSoundingSessionConfiguration::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn CBChannelSoundingSessionConfiguration::instance_method_signature_for_selector_available() -> Bool
+pub fn CBChannelSoundingSessionConfiguration::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CBChannelSoundingSessionConfiguration::instances_respond_to_selector_available() -> Bool
+pub fn CBChannelSoundingSessionConfiguration::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CBChannelSoundingSessionConfiguration::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] CBChannelSoundingSessionConfiguration::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn CBChannelSoundingSessionConfiguration::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn CBChannelSoundingSessionConfiguration::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn CBChannelSoundingSessionConfiguration::load_available() -> Bool
+pub fn CBChannelSoundingSessionConfiguration::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn CBChannelSoundingSessionConfiguration::new_available() -> Bool
+pub fn CBChannelSoundingSessionConfiguration::not_equal(Self, Self) -> Bool
+pub fn CBChannelSoundingSessionConfiguration::output(Self, &Logger) -> Unit
+pub fn CBChannelSoundingSessionConfiguration::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CBChannelSoundingSessionConfiguration::resolve_class_method_available() -> Bool
+pub fn CBChannelSoundingSessionConfiguration::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CBChannelSoundingSessionConfiguration::resolve_instance_method_available() -> Bool
+pub fn CBChannelSoundingSessionConfiguration::role(Self) -> CBChannelSoundingSessionConfigurationRole raise @Objc2Runtime.CocoaError
+pub fn CBChannelSoundingSessionConfiguration::role_available() -> Bool
+pub fn[S : @Foundation.ToNSString] CBChannelSoundingSessionConfiguration::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CBChannelSoundingSessionConfiguration::set_keys_available() -> Bool
+pub fn CBChannelSoundingSessionConfiguration::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CBChannelSoundingSessionConfiguration::set_version_available() -> Bool
+pub fn CBChannelSoundingSessionConfiguration::static_class() -> @Objc2Runtime.Class?
+pub fn CBChannelSoundingSessionConfiguration::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn CBChannelSoundingSessionConfiguration::superclass_available() -> Bool
+pub fn CBChannelSoundingSessionConfiguration::tap(Self, (Self) -> Unit) -> Self
+pub fn CBChannelSoundingSessionConfiguration::to_string(Self) -> String
+pub fn CBChannelSoundingSessionConfiguration::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn CBChannelSoundingSessionConfiguration::use_stored_accessor_available() -> Bool
+pub fn CBChannelSoundingSessionConfiguration::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn CBChannelSoundingSessionConfiguration::version_available() -> Bool
+pub impl Eq for CBChannelSoundingSessionConfiguration
+pub impl Hash for CBChannelSoundingSessionConfiguration
+pub impl Show for CBChannelSoundingSessionConfiguration
+pub impl IsCBChannelSoundingSessionConfiguration for CBChannelSoundingSessionConfiguration
+pub impl @Foundation.IsNSObject for CBChannelSoundingSessionConfiguration
+pub impl @Objc2Runtime.ObjCObject for CBChannelSoundingSessionConfiguration
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CBChannelSoundingSessionConfigurationRole(Int64)
+pub fn CBChannelSoundingSessionConfigurationRole::compare(Self, Self) -> Int32
+pub fn CBChannelSoundingSessionConfigurationRole::equal(Self, Self) -> Bool
+pub fn CBChannelSoundingSessionConfigurationRole::from_raw(Int64) -> Self
+pub fn CBChannelSoundingSessionConfigurationRole::hash(Self) -> Int32
+pub fn CBChannelSoundingSessionConfigurationRole::hash_combine(Self, Hasher) -> Unit
+pub fn CBChannelSoundingSessionConfigurationRole::initiator() -> Self
+pub fn CBChannelSoundingSessionConfigurationRole::not_equal(Self, Self) -> Bool
+pub fn CBChannelSoundingSessionConfigurationRole::op_ge(Self, Self) -> Bool
+pub fn CBChannelSoundingSessionConfigurationRole::op_gt(Self, Self) -> Bool
+pub fn CBChannelSoundingSessionConfigurationRole::op_le(Self, Self) -> Bool
+pub fn CBChannelSoundingSessionConfigurationRole::op_lt(Self, Self) -> Bool
+pub fn CBChannelSoundingSessionConfigurationRole::output(Self, &Logger) -> Unit
+pub fn CBChannelSoundingSessionConfigurationRole::to_raw(Self) -> Int64
+pub fn CBChannelSoundingSessionConfigurationRole::to_repr(Self) -> @debug.Repr
+pub fn CBChannelSoundingSessionConfigurationRole::to_string(Self) -> String
+pub impl Show for CBChannelSoundingSessionConfigurationRole
+pub impl @Objc2Runtime.CEnum for CBChannelSoundingSessionConfigurationRole
+
+pub struct CBCharacteristic(@Objc2Runtime.Object)
+pub fn CBCharacteristic::access_instance_variables_directly() -> Bool
+pub fn CBCharacteristic::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CBCharacteristic::alloc() -> Self
+pub fn CBCharacteristic::as_cbattribute(Self) -> CBAttribute
+pub fn CBCharacteristic::as_cbcharacteristic(Self) -> Self
+pub fn CBCharacteristic::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CBCharacteristic::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CBCharacteristic::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CBCharacteristic::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CBCharacteristic::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CBCharacteristic::cast(S) -> Self?
+pub fn CBCharacteristic::class() -> @Objc2Runtime.Class
+pub fn CBCharacteristic::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CBCharacteristic::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CBCharacteristic::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CBCharacteristic::debug_description() -> String?
+pub fn CBCharacteristic::description() -> String?
+pub fn CBCharacteristic::descriptors(Self) -> @Foundation.NSArrayOf[CBDescriptor]?
+pub fn CBCharacteristic::equal(Self, Self) -> Bool
+pub fn CBCharacteristic::from_object(@Objc2Runtime.Object) -> Self
+pub fn CBCharacteristic::hash() -> UInt64
+pub fn CBCharacteristic::hash_combine(Self, Hasher) -> Unit
+pub fn CBCharacteristic::init(Self) -> Self
+pub fn CBCharacteristic::initialize() -> Unit
+pub fn CBCharacteristic::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CBCharacteristic::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CBCharacteristic::is_broadcasted(Self) -> Bool
+pub fn CBCharacteristic::is_notifying(Self) -> Bool
+pub fn CBCharacteristic::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CBCharacteristic::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CBCharacteristic::load() -> Unit
+pub fn CBCharacteristic::new() -> Self
+pub fn CBCharacteristic::not_equal(Self, Self) -> Bool
+pub fn CBCharacteristic::output(Self, &Logger) -> Unit
+pub fn CBCharacteristic::properties(Self) -> @Objc2Runtime.Bitflags[CBCharacteristicProperties]
+pub fn CBCharacteristic::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CBCharacteristic::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn CBCharacteristic::service(Self) -> CBService?
+pub fn[S : @Foundation.ToNSString] CBCharacteristic::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CBCharacteristic::set_version(Int64) -> Unit
+pub fn CBCharacteristic::static_class() -> @Objc2Runtime.Class?
+pub fn CBCharacteristic::superclass() -> @Objc2Runtime.Class
+pub fn CBCharacteristic::tap(Self, (Self) -> Unit) -> Self
+pub fn CBCharacteristic::to_string(Self) -> String
+pub fn CBCharacteristic::use_stored_accessor() -> Bool
+pub fn CBCharacteristic::value(Self) -> @Foundation.NSData?
+pub fn CBCharacteristic::version() -> Int64
+pub impl Eq for CBCharacteristic
+pub impl Hash for CBCharacteristic
+pub impl Show for CBCharacteristic
+pub impl IsCBAttribute for CBCharacteristic
+pub impl IsCBCharacteristic for CBCharacteristic
+pub impl @Foundation.IsNSObject for CBCharacteristic
+pub impl @Objc2Runtime.ObjCObject for CBCharacteristic
+
+pub enum CBCharacteristicProperties {
+}
+pub fn CBCharacteristicProperties::authenticated_signed_writes() -> @Objc2Runtime.Bitflags[Self]
+pub fn CBCharacteristicProperties::broadcast() -> @Objc2Runtime.Bitflags[Self]
+pub fn CBCharacteristicProperties::extended_properties() -> @Objc2Runtime.Bitflags[Self]
+pub fn CBCharacteristicProperties::indicate() -> @Objc2Runtime.Bitflags[Self]
+pub fn CBCharacteristicProperties::indicate_encryption_required() -> @Objc2Runtime.Bitflags[Self]
+pub fn CBCharacteristicProperties::notify() -> @Objc2Runtime.Bitflags[Self]
+pub fn CBCharacteristicProperties::notify_encryption_required() -> @Objc2Runtime.Bitflags[Self]
+pub fn CBCharacteristicProperties::read() -> @Objc2Runtime.Bitflags[Self]
+pub fn CBCharacteristicProperties::write() -> @Objc2Runtime.Bitflags[Self]
+pub fn CBCharacteristicProperties::write_without_response() -> @Objc2Runtime.Bitflags[Self]
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CBCharacteristicWriteType(Int64)
+pub fn CBCharacteristicWriteType::compare(Self, Self) -> Int32
+pub fn CBCharacteristicWriteType::equal(Self, Self) -> Bool
+pub fn CBCharacteristicWriteType::from_raw(Int64) -> Self
+pub fn CBCharacteristicWriteType::hash(Self) -> Int32
+pub fn CBCharacteristicWriteType::hash_combine(Self, Hasher) -> Unit
+pub fn CBCharacteristicWriteType::not_equal(Self, Self) -> Bool
+pub fn CBCharacteristicWriteType::op_ge(Self, Self) -> Bool
+pub fn CBCharacteristicWriteType::op_gt(Self, Self) -> Bool
+pub fn CBCharacteristicWriteType::op_le(Self, Self) -> Bool
+pub fn CBCharacteristicWriteType::op_lt(Self, Self) -> Bool
+pub fn CBCharacteristicWriteType::output(Self, &Logger) -> Unit
+pub fn CBCharacteristicWriteType::to_raw(Self) -> Int64
+pub fn CBCharacteristicWriteType::to_repr(Self) -> @debug.Repr
+pub fn CBCharacteristicWriteType::to_string(Self) -> String
+pub fn CBCharacteristicWriteType::with_response() -> Self
+pub fn CBCharacteristicWriteType::without_response() -> Self
+pub impl Show for CBCharacteristicWriteType
+pub impl @Objc2Runtime.CEnum for CBCharacteristicWriteType
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CBConnectionEvent(Int64)
+pub fn CBConnectionEvent::compare(Self, Self) -> Int32
+pub fn CBConnectionEvent::equal(Self, Self) -> Bool
+pub fn CBConnectionEvent::from_raw(Int64) -> Self
+pub fn CBConnectionEvent::hash(Self) -> Int32
+pub fn CBConnectionEvent::hash_combine(Self, Hasher) -> Unit
+pub fn CBConnectionEvent::not_equal(Self, Self) -> Bool
+pub fn CBConnectionEvent::op_ge(Self, Self) -> Bool
+pub fn CBConnectionEvent::op_gt(Self, Self) -> Bool
+pub fn CBConnectionEvent::op_le(Self, Self) -> Bool
+pub fn CBConnectionEvent::op_lt(Self, Self) -> Bool
+pub fn CBConnectionEvent::output(Self, &Logger) -> Unit
+pub fn CBConnectionEvent::peer_connected() -> Self
+pub fn CBConnectionEvent::peer_disconnected() -> Self
+pub fn CBConnectionEvent::to_raw(Self) -> Int64
+pub fn CBConnectionEvent::to_repr(Self) -> @debug.Repr
+pub fn CBConnectionEvent::to_string(Self) -> String
+pub impl Show for CBConnectionEvent
+pub impl @Objc2Runtime.CEnum for CBConnectionEvent
+
+pub struct CBDescriptor(@Objc2Runtime.Object)
+pub fn CBDescriptor::access_instance_variables_directly() -> Bool
+pub fn CBDescriptor::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CBDescriptor::alloc() -> Self
+pub fn CBDescriptor::as_cbattribute(Self) -> CBAttribute
+pub fn CBDescriptor::as_cbdescriptor(Self) -> Self
+pub fn CBDescriptor::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CBDescriptor::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CBDescriptor::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CBDescriptor::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CBDescriptor::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CBDescriptor::cast(S) -> Self?
+pub fn CBDescriptor::characteristic(Self) -> CBCharacteristic?
+pub fn CBDescriptor::class() -> @Objc2Runtime.Class
+pub fn CBDescriptor::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CBDescriptor::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CBDescriptor::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CBDescriptor::debug_description() -> String?
+pub fn CBDescriptor::description() -> String?
+pub fn CBDescriptor::equal(Self, Self) -> Bool
+pub fn CBDescriptor::from_object(@Objc2Runtime.Object) -> Self
+pub fn CBDescriptor::hash() -> UInt64
+pub fn CBDescriptor::hash_combine(Self, Hasher) -> Unit
+pub fn CBDescriptor::init(Self) -> Self
+pub fn CBDescriptor::initialize() -> Unit
+pub fn CBDescriptor::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CBDescriptor::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CBDescriptor::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CBDescriptor::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CBDescriptor::load() -> Unit
+pub fn CBDescriptor::new() -> Self
+pub fn CBDescriptor::not_equal(Self, Self) -> Bool
+pub fn CBDescriptor::output(Self, &Logger) -> Unit
+pub fn CBDescriptor::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CBDescriptor::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CBDescriptor::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CBDescriptor::set_version(Int64) -> Unit
+pub fn CBDescriptor::static_class() -> @Objc2Runtime.Class?
+pub fn CBDescriptor::superclass() -> @Objc2Runtime.Class
+pub fn CBDescriptor::tap(Self, (Self) -> Unit) -> Self
+pub fn CBDescriptor::to_string(Self) -> String
+pub fn CBDescriptor::use_stored_accessor() -> Bool
+pub fn CBDescriptor::value(Self) -> @Foundation.NSObject?
+pub fn CBDescriptor::version() -> Int64
+pub impl Eq for CBDescriptor
+pub impl Hash for CBDescriptor
+pub impl Show for CBDescriptor
+pub impl IsCBAttribute for CBDescriptor
+pub impl IsCBDescriptor for CBDescriptor
+pub impl @Foundation.IsNSObject for CBDescriptor
+pub impl @Objc2Runtime.ObjCObject for CBDescriptor
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CBError(Int64)
+pub fn CBError::already_advertising() -> Self
+pub fn CBError::channel_sounding_configuration_failed() -> Self
+pub fn CBError::channel_sounding_procedure_failed() -> Self
+pub fn CBError::compare(Self, Self) -> Int32
+pub fn CBError::connection_failed() -> Self
+pub fn CBError::connection_limit_reached() -> Self
+pub fn CBError::connection_timeout() -> Self
+pub fn CBError::encryption_timed_out() -> Self
+pub fn CBError::equal(Self, Self) -> Bool
+pub fn CBError::from_raw(Int64) -> Self
+pub fn CBError::hash(Self) -> Int32
+pub fn CBError::hash_combine(Self, Hasher) -> Unit
+pub fn CBError::invalid_handle() -> Self
+pub fn CBError::invalid_parameters() -> Self
+pub fn CBError::le_gatt_exceeded_background_notification_limit() -> Self
+pub fn CBError::le_gatt_near_background_notification_limit() -> Self
+pub fn CBError::not_connected() -> Self
+pub fn CBError::not_equal(Self, Self) -> Bool
+pub fn CBError::op_ge(Self, Self) -> Bool
+pub fn CBError::op_gt(Self, Self) -> Bool
+pub fn CBError::op_le(Self, Self) -> Bool
+pub fn CBError::op_lt(Self, Self) -> Bool
+pub fn CBError::operation_cancelled() -> Self
+pub fn CBError::operation_not_supported() -> Self
+pub fn CBError::out_of_space() -> Self
+pub fn CBError::output(Self, &Logger) -> Unit
+pub fn CBError::peer_removed_pairing_information() -> Self
+pub fn CBError::peripheral_disconnected() -> Self
+pub fn CBError::to_raw(Self) -> Int64
+pub fn CBError::to_repr(Self) -> @debug.Repr
+pub fn CBError::to_string(Self) -> String
+pub fn CBError::too_many_le_paired_devices() -> Self
+pub fn CBError::unknown() -> Self
+pub fn CBError::unknown_device() -> Self
+pub fn CBError::unkown_device() -> Self
+pub fn CBError::uuid_not_allowed() -> Self
+pub impl Show for CBError
+pub impl @Objc2Runtime.CEnum for CBError
+
+pub struct CBL2CAPChannel(@Objc2Runtime.Object)
+pub fn CBL2CAPChannel::access_instance_variables_directly() -> Bool
+pub fn CBL2CAPChannel::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CBL2CAPChannel::alloc() -> Self
+pub fn CBL2CAPChannel::as_cbl2capchannel(Self) -> Self
+pub fn CBL2CAPChannel::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CBL2CAPChannel::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CBL2CAPChannel::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CBL2CAPChannel::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CBL2CAPChannel::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CBL2CAPChannel::cast(S) -> Self?
+pub fn CBL2CAPChannel::class() -> @Objc2Runtime.Class
+pub fn CBL2CAPChannel::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CBL2CAPChannel::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CBL2CAPChannel::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CBL2CAPChannel::debug_description() -> String?
+pub fn CBL2CAPChannel::description() -> String?
+pub fn CBL2CAPChannel::equal(Self, Self) -> Bool
+pub fn CBL2CAPChannel::from_object(@Objc2Runtime.Object) -> Self
+pub fn CBL2CAPChannel::hash() -> UInt64
+pub fn CBL2CAPChannel::hash_combine(Self, Hasher) -> Unit
+pub fn CBL2CAPChannel::init(Self) -> Self
+pub fn CBL2CAPChannel::initialize() -> Unit
+pub fn CBL2CAPChannel::input_stream(Self) -> @Foundation.NSInputStream?
+pub fn CBL2CAPChannel::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CBL2CAPChannel::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CBL2CAPChannel::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CBL2CAPChannel::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CBL2CAPChannel::load() -> Unit
+pub fn CBL2CAPChannel::new() -> Self
+pub fn CBL2CAPChannel::not_equal(Self, Self) -> Bool
+pub fn CBL2CAPChannel::output(Self, &Logger) -> Unit
+pub fn CBL2CAPChannel::output_stream(Self) -> @Foundation.NSOutputStream?
+pub fn CBL2CAPChannel::peer(Self) -> CBPeer?
+pub fn CBL2CAPChannel::psm(Self) -> UInt16
+pub fn CBL2CAPChannel::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CBL2CAPChannel::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CBL2CAPChannel::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CBL2CAPChannel::set_version(Int64) -> Unit
+pub fn CBL2CAPChannel::static_class() -> @Objc2Runtime.Class?
+pub fn CBL2CAPChannel::superclass() -> @Objc2Runtime.Class
+pub fn CBL2CAPChannel::tap(Self, (Self) -> Unit) -> Self
+pub fn CBL2CAPChannel::to_string(Self) -> String
+pub fn CBL2CAPChannel::use_stored_accessor() -> Bool
+pub fn CBL2CAPChannel::version() -> Int64
+pub impl Eq for CBL2CAPChannel
+pub impl Hash for CBL2CAPChannel
+pub impl Show for CBL2CAPChannel
+pub impl IsCBL2CAPChannel for CBL2CAPChannel
+pub impl @Foundation.IsNSObject for CBL2CAPChannel
+pub impl @Objc2Runtime.ObjCObject for CBL2CAPChannel
+
+pub struct CBManager(@Objc2Runtime.Object)
+pub fn CBManager::access_instance_variables_directly() -> Bool
+pub fn CBManager::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CBManager::alloc() -> Self
+pub fn CBManager::as_cbmanager(Self) -> Self
+pub fn CBManager::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CBManager::as_object(Self) -> @Objc2Runtime.Object
+pub fn CBManager::authorization(Self) -> CBManagerAuthorization
+pub fn CBManager::authorization_cls() -> CBManagerAuthorization
+pub fn[S : @Foundation.ToNSString] CBManager::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CBManager::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CBManager::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CBManager::cast(S) -> Self?
+pub fn CBManager::class() -> @Objc2Runtime.Class
+pub fn CBManager::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CBManager::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CBManager::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CBManager::debug_description() -> String?
+pub fn CBManager::description() -> String?
+pub fn CBManager::equal(Self, Self) -> Bool
+pub fn CBManager::from_object(@Objc2Runtime.Object) -> Self
+pub fn CBManager::hash() -> UInt64
+pub fn CBManager::hash_combine(Self, Hasher) -> Unit
+pub fn CBManager::initialize() -> Unit
+pub fn CBManager::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CBManager::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CBManager::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CBManager::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CBManager::load() -> Unit
+pub fn CBManager::new() -> Self
+pub fn CBManager::not_equal(Self, Self) -> Bool
+pub fn CBManager::output(Self, &Logger) -> Unit
+pub fn CBManager::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CBManager::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CBManager::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CBManager::set_version(Int64) -> Unit
+pub fn CBManager::state(Self) -> CBManagerState
+pub fn CBManager::static_class() -> @Objc2Runtime.Class?
+pub fn CBManager::superclass() -> @Objc2Runtime.Class
+pub fn CBManager::tap(Self, (Self) -> Unit) -> Self
+pub fn CBManager::to_string(Self) -> String
+pub fn CBManager::use_stored_accessor() -> Bool
+pub fn CBManager::version() -> Int64
+pub impl Eq for CBManager
+pub impl Hash for CBManager
+pub impl Show for CBManager
+pub impl IsCBManager for CBManager
+pub impl @Foundation.IsNSObject for CBManager
+pub impl @Objc2Runtime.ObjCObject for CBManager
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CBManagerAuthorization(Int64)
+pub fn CBManagerAuthorization::allowed_always() -> Self
+pub fn CBManagerAuthorization::compare(Self, Self) -> Int32
+pub fn CBManagerAuthorization::denied() -> Self
+pub fn CBManagerAuthorization::equal(Self, Self) -> Bool
+pub fn CBManagerAuthorization::from_raw(Int64) -> Self
+pub fn CBManagerAuthorization::hash(Self) -> Int32
+pub fn CBManagerAuthorization::hash_combine(Self, Hasher) -> Unit
+pub fn CBManagerAuthorization::not_determined() -> Self
+pub fn CBManagerAuthorization::not_equal(Self, Self) -> Bool
+pub fn CBManagerAuthorization::op_ge(Self, Self) -> Bool
+pub fn CBManagerAuthorization::op_gt(Self, Self) -> Bool
+pub fn CBManagerAuthorization::op_le(Self, Self) -> Bool
+pub fn CBManagerAuthorization::op_lt(Self, Self) -> Bool
+pub fn CBManagerAuthorization::output(Self, &Logger) -> Unit
+pub fn CBManagerAuthorization::restricted() -> Self
+pub fn CBManagerAuthorization::to_raw(Self) -> Int64
+pub fn CBManagerAuthorization::to_repr(Self) -> @debug.Repr
+pub fn CBManagerAuthorization::to_string(Self) -> String
+pub impl Show for CBManagerAuthorization
+pub impl @Objc2Runtime.CEnum for CBManagerAuthorization
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CBManagerState(Int64)
+pub fn CBManagerState::compare(Self, Self) -> Int32
+pub fn CBManagerState::equal(Self, Self) -> Bool
+pub fn CBManagerState::from_raw(Int64) -> Self
+pub fn CBManagerState::hash(Self) -> Int32
+pub fn CBManagerState::hash_combine(Self, Hasher) -> Unit
+pub fn CBManagerState::not_equal(Self, Self) -> Bool
+pub fn CBManagerState::op_ge(Self, Self) -> Bool
+pub fn CBManagerState::op_gt(Self, Self) -> Bool
+pub fn CBManagerState::op_le(Self, Self) -> Bool
+pub fn CBManagerState::op_lt(Self, Self) -> Bool
+pub fn CBManagerState::output(Self, &Logger) -> Unit
+pub fn CBManagerState::powered_off() -> Self
+pub fn CBManagerState::powered_on() -> Self
+pub fn CBManagerState::resetting() -> Self
+pub fn CBManagerState::to_raw(Self) -> Int64
+pub fn CBManagerState::to_repr(Self) -> @debug.Repr
+pub fn CBManagerState::to_string(Self) -> String
+pub fn CBManagerState::unauthorized() -> Self
+pub fn CBManagerState::unknown() -> Self
+pub fn CBManagerState::unsupported() -> Self
+pub impl Show for CBManagerState
+pub impl @Objc2Runtime.CEnum for CBManagerState
+
+pub struct CBMutableCharacteristic(@Objc2Runtime.Object)
+pub fn CBMutableCharacteristic::access_instance_variables_directly() -> Bool
+pub fn CBMutableCharacteristic::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CBMutableCharacteristic::alloc() -> Self
+pub fn CBMutableCharacteristic::as_cbattribute(Self) -> CBAttribute
+pub fn CBMutableCharacteristic::as_cbcharacteristic(Self) -> CBCharacteristic
+pub fn CBMutableCharacteristic::as_cbmutablecharacteristic(Self) -> Self
+pub fn CBMutableCharacteristic::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CBMutableCharacteristic::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CBMutableCharacteristic::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CBMutableCharacteristic::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CBMutableCharacteristic::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CBMutableCharacteristic::cast(S) -> Self?
+pub fn CBMutableCharacteristic::class() -> @Objc2Runtime.Class
+pub fn CBMutableCharacteristic::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CBMutableCharacteristic::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CBMutableCharacteristic::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CBMutableCharacteristic::debug_description() -> String?
+pub fn CBMutableCharacteristic::description() -> String?
+pub fn CBMutableCharacteristic::descriptors(Self) -> @Foundation.NSArrayOf[CBDescriptor]?
+pub fn CBMutableCharacteristic::equal(Self, Self) -> Bool
+pub fn CBMutableCharacteristic::from_object(@Objc2Runtime.Object) -> Self
+pub fn CBMutableCharacteristic::hash() -> UInt64
+pub fn CBMutableCharacteristic::hash_combine(Self, Hasher) -> Unit
+pub fn CBMutableCharacteristic::init(Self) -> Self
+pub fn CBMutableCharacteristic::init_with_type(Self, CBUUID, properties? : @Objc2Runtime.Bitflags[CBCharacteristicProperties], value? : @Foundation.NSData, permissions? : @Objc2Runtime.Bitflags[CBAttributePermissions]) -> Self
+pub fn CBMutableCharacteristic::initialize() -> Unit
+pub fn CBMutableCharacteristic::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CBMutableCharacteristic::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CBMutableCharacteristic::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CBMutableCharacteristic::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CBMutableCharacteristic::load() -> Unit
+pub fn CBMutableCharacteristic::new() -> Self
+pub fn CBMutableCharacteristic::new_with_type(CBUUID, properties? : @Objc2Runtime.Bitflags[CBCharacteristicProperties], value? : @Foundation.NSData, permissions? : @Objc2Runtime.Bitflags[CBAttributePermissions]) -> Self
+pub fn CBMutableCharacteristic::not_equal(Self, Self) -> Bool
+pub fn CBMutableCharacteristic::output(Self, &Logger) -> Unit
+pub fn CBMutableCharacteristic::permissions(Self) -> @Objc2Runtime.Bitflags[CBAttributePermissions]
+pub fn CBMutableCharacteristic::properties(Self) -> @Objc2Runtime.Bitflags[CBCharacteristicProperties]
+pub fn CBMutableCharacteristic::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CBMutableCharacteristic::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn CBMutableCharacteristic::set_descriptors(Self, @Foundation.NSArrayOf[CBDescriptor]?) -> Unit
+pub fn[S : @Foundation.ToNSString] CBMutableCharacteristic::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CBMutableCharacteristic::set_permissions(Self, @Objc2Runtime.Bitflags[CBAttributePermissions]) -> Unit
+pub fn CBMutableCharacteristic::set_properties(Self, @Objc2Runtime.Bitflags[CBCharacteristicProperties]) -> Unit
+pub fn CBMutableCharacteristic::set_value(Self, @Foundation.NSData?) -> Unit
+pub fn CBMutableCharacteristic::set_version(Int64) -> Unit
+pub fn CBMutableCharacteristic::static_class() -> @Objc2Runtime.Class?
+pub fn CBMutableCharacteristic::subscribed_centrals(Self) -> @Foundation.NSArrayOf[CBCentral]?
+pub fn CBMutableCharacteristic::superclass() -> @Objc2Runtime.Class
+pub fn CBMutableCharacteristic::tap(Self, (Self) -> Unit) -> Self
+pub fn CBMutableCharacteristic::to_string(Self) -> String
+pub fn CBMutableCharacteristic::use_stored_accessor() -> Bool
+pub fn CBMutableCharacteristic::value(Self) -> @Foundation.NSData?
+pub fn CBMutableCharacteristic::version() -> Int64
+pub impl Eq for CBMutableCharacteristic
+pub impl Hash for CBMutableCharacteristic
+pub impl Show for CBMutableCharacteristic
+pub impl IsCBAttribute for CBMutableCharacteristic
+pub impl IsCBCharacteristic for CBMutableCharacteristic
+pub impl IsCBMutableCharacteristic for CBMutableCharacteristic
+pub impl @Foundation.IsNSObject for CBMutableCharacteristic
+pub impl @Objc2Runtime.ObjCObject for CBMutableCharacteristic
+
+pub struct CBMutableDescriptor(@Objc2Runtime.Object)
+pub fn CBMutableDescriptor::access_instance_variables_directly() -> Bool
+pub fn CBMutableDescriptor::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CBMutableDescriptor::alloc() -> Self
+pub fn CBMutableDescriptor::as_cbattribute(Self) -> CBAttribute
+pub fn CBMutableDescriptor::as_cbdescriptor(Self) -> CBDescriptor
+pub fn CBMutableDescriptor::as_cbmutabledescriptor(Self) -> Self
+pub fn CBMutableDescriptor::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CBMutableDescriptor::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CBMutableDescriptor::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CBMutableDescriptor::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CBMutableDescriptor::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CBMutableDescriptor::cast(S) -> Self?
+pub fn CBMutableDescriptor::class() -> @Objc2Runtime.Class
+pub fn CBMutableDescriptor::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CBMutableDescriptor::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CBMutableDescriptor::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CBMutableDescriptor::debug_description() -> String?
+pub fn CBMutableDescriptor::description() -> String?
+pub fn CBMutableDescriptor::equal(Self, Self) -> Bool
+pub fn CBMutableDescriptor::from_object(@Objc2Runtime.Object) -> Self
+pub fn CBMutableDescriptor::hash() -> UInt64
+pub fn CBMutableDescriptor::hash_combine(Self, Hasher) -> Unit
+pub fn CBMutableDescriptor::init(Self) -> Self
+pub fn CBMutableDescriptor::init_with_type(Self, CBUUID, value? : @Foundation.NSObject) -> Self
+pub fn CBMutableDescriptor::initialize() -> Unit
+pub fn CBMutableDescriptor::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CBMutableDescriptor::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CBMutableDescriptor::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CBMutableDescriptor::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CBMutableDescriptor::load() -> Unit
+pub fn CBMutableDescriptor::new() -> Self
+pub fn CBMutableDescriptor::new_with_type(CBUUID, value? : @Foundation.NSObject) -> Self
+pub fn CBMutableDescriptor::not_equal(Self, Self) -> Bool
+pub fn CBMutableDescriptor::output(Self, &Logger) -> Unit
+pub fn CBMutableDescriptor::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CBMutableDescriptor::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CBMutableDescriptor::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CBMutableDescriptor::set_version(Int64) -> Unit
+pub fn CBMutableDescriptor::static_class() -> @Objc2Runtime.Class?
+pub fn CBMutableDescriptor::superclass() -> @Objc2Runtime.Class
+pub fn CBMutableDescriptor::tap(Self, (Self) -> Unit) -> Self
+pub fn CBMutableDescriptor::to_string(Self) -> String
+pub fn CBMutableDescriptor::use_stored_accessor() -> Bool
+pub fn CBMutableDescriptor::version() -> Int64
+pub impl Eq for CBMutableDescriptor
+pub impl Hash for CBMutableDescriptor
+pub impl Show for CBMutableDescriptor
+pub impl IsCBAttribute for CBMutableDescriptor
+pub impl IsCBDescriptor for CBMutableDescriptor
+pub impl IsCBMutableDescriptor for CBMutableDescriptor
+pub impl @Foundation.IsNSObject for CBMutableDescriptor
+pub impl @Objc2Runtime.ObjCObject for CBMutableDescriptor
+
+pub struct CBMutableService(@Objc2Runtime.Object)
+pub fn CBMutableService::access_instance_variables_directly() -> Bool
+pub fn CBMutableService::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CBMutableService::alloc() -> Self
+pub fn CBMutableService::as_cbattribute(Self) -> CBAttribute
+pub fn CBMutableService::as_cbmutableservice(Self) -> Self
+pub fn CBMutableService::as_cbservice(Self) -> CBService
+pub fn CBMutableService::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CBMutableService::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CBMutableService::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CBMutableService::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CBMutableService::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CBMutableService::cast(S) -> Self?
+pub fn CBMutableService::characteristics(Self) -> @Foundation.NSArrayOf[CBCharacteristic]?
+pub fn CBMutableService::class() -> @Objc2Runtime.Class
+pub fn CBMutableService::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CBMutableService::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CBMutableService::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CBMutableService::debug_description() -> String?
+pub fn CBMutableService::description() -> String?
+pub fn CBMutableService::equal(Self, Self) -> Bool
+pub fn CBMutableService::from_object(@Objc2Runtime.Object) -> Self
+pub fn CBMutableService::hash() -> UInt64
+pub fn CBMutableService::hash_combine(Self, Hasher) -> Unit
+pub fn CBMutableService::included_services(Self) -> @Foundation.NSArrayOf[CBService]?
+pub fn CBMutableService::init(Self) -> Self
+pub fn CBMutableService::init_with_type(Self, CBUUID, primary~ : Bool) -> Self
+pub fn CBMutableService::initialize() -> Unit
+pub fn CBMutableService::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CBMutableService::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CBMutableService::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CBMutableService::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CBMutableService::load() -> Unit
+pub fn CBMutableService::new() -> Self
+pub fn CBMutableService::new_with_type(CBUUID, primary~ : Bool) -> Self
+pub fn CBMutableService::not_equal(Self, Self) -> Bool
+pub fn CBMutableService::output(Self, &Logger) -> Unit
+pub fn CBMutableService::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CBMutableService::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn CBMutableService::set_characteristics(Self, @Foundation.NSArrayOf[CBCharacteristic]?) -> Unit
+pub fn CBMutableService::set_included_services(Self, @Foundation.NSArrayOf[CBService]?) -> Unit
+pub fn[S : @Foundation.ToNSString] CBMutableService::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CBMutableService::set_version(Int64) -> Unit
+pub fn CBMutableService::static_class() -> @Objc2Runtime.Class?
+pub fn CBMutableService::superclass() -> @Objc2Runtime.Class
+pub fn CBMutableService::tap(Self, (Self) -> Unit) -> Self
+pub fn CBMutableService::to_string(Self) -> String
+pub fn CBMutableService::use_stored_accessor() -> Bool
+pub fn CBMutableService::version() -> Int64
+pub impl Eq for CBMutableService
+pub impl Hash for CBMutableService
+pub impl Show for CBMutableService
+pub impl IsCBAttribute for CBMutableService
+pub impl IsCBMutableService for CBMutableService
+pub impl IsCBService for CBMutableService
+pub impl @Foundation.IsNSObject for CBMutableService
+pub impl @Objc2Runtime.ObjCObject for CBMutableService
+
+pub struct CBPeer(@Objc2Runtime.Object)
+pub fn CBPeer::access_instance_variables_directly() -> Bool
+pub fn CBPeer::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CBPeer::alloc() -> Self
+pub fn CBPeer::as_cbpeer(Self) -> Self
+pub fn CBPeer::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CBPeer::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CBPeer::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CBPeer::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CBPeer::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CBPeer::cast(S) -> Self?
+pub fn CBPeer::class() -> @Objc2Runtime.Class
+pub fn CBPeer::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CBPeer::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CBPeer::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CBPeer::debug_description() -> String?
+pub fn CBPeer::description() -> String?
+pub fn CBPeer::equal(Self, Self) -> Bool
+pub fn CBPeer::from_object(@Objc2Runtime.Object) -> Self
+pub fn CBPeer::hash() -> UInt64
+pub fn CBPeer::hash_combine(Self, Hasher) -> Unit
+pub fn CBPeer::identifier(Self) -> @Foundation.NSUUID
+pub fn CBPeer::initialize() -> Unit
+pub fn CBPeer::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CBPeer::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CBPeer::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CBPeer::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CBPeer::load() -> Unit
+pub fn CBPeer::new() -> Self
+pub fn CBPeer::not_equal(Self, Self) -> Bool
+pub fn CBPeer::output(Self, &Logger) -> Unit
+pub fn CBPeer::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CBPeer::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CBPeer::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CBPeer::set_version(Int64) -> Unit
+pub fn CBPeer::static_class() -> @Objc2Runtime.Class?
+pub fn CBPeer::superclass() -> @Objc2Runtime.Class
+pub fn CBPeer::tap(Self, (Self) -> Unit) -> Self
+pub fn CBPeer::to_string(Self) -> String
+pub fn CBPeer::use_stored_accessor() -> Bool
+pub fn CBPeer::version() -> Int64
+pub impl Eq for CBPeer
+pub impl Hash for CBPeer
+pub impl Show for CBPeer
+pub impl IsCBPeer for CBPeer
+pub impl @Foundation.IsNSObject for CBPeer
+pub impl @Objc2Runtime.ObjCObject for CBPeer
+
+pub struct CBPeripheral(@Objc2Runtime.Object)
+pub fn CBPeripheral::access_instance_variables_directly() -> Bool
+pub fn CBPeripheral::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CBPeripheral::alloc() -> Self
+pub fn CBPeripheral::ancs_authorized(Self) -> Bool
+pub fn CBPeripheral::as_cbpeer(Self) -> CBPeer
+pub fn CBPeripheral::as_cbperipheral(Self) -> Self
+pub fn CBPeripheral::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CBPeripheral::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CBPeripheral::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CBPeripheral::can_send_write_without_response(Self) -> Bool
+pub fn CBPeripheral::cancel_channel_sounding_session(Self) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CBPeripheral::cancel_channel_sounding_session_available() -> Bool
+pub fn CBPeripheral::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CBPeripheral::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CBPeripheral::cast(S) -> Self?
+pub fn CBPeripheral::class() -> @Objc2Runtime.Class
+pub fn CBPeripheral::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CBPeripheral::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CBPeripheral::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CBPeripheral::debug_description() -> String?
+pub fn CBPeripheral::delegate(Self) -> CBPeripheralDelegate?
+pub fn CBPeripheral::description() -> String?
+pub fn CBPeripheral::discover_characteristics(Self, @Foundation.NSArrayOf[CBUUID]?, for_service~ : CBService) -> Unit
+pub fn CBPeripheral::discover_descriptors_for_characteristic(Self, CBCharacteristic) -> Unit
+pub fn CBPeripheral::discover_included_services(Self, @Foundation.NSArrayOf[CBUUID]?, for_service~ : CBService) -> Unit
+pub fn CBPeripheral::discover_services(Self, service_uuids? : @Foundation.NSArrayOf[CBUUID]) -> Unit
+pub fn CBPeripheral::equal(Self, Self) -> Bool
+pub fn CBPeripheral::from_object(@Objc2Runtime.Object) -> Self
+pub fn CBPeripheral::hash() -> UInt64
+pub fn CBPeripheral::hash_combine(Self, Hasher) -> Unit
+pub fn CBPeripheral::init(Self) -> Self
+pub fn CBPeripheral::initialize() -> Unit
+pub fn CBPeripheral::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CBPeripheral::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CBPeripheral::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CBPeripheral::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CBPeripheral::load() -> Unit
+pub fn CBPeripheral::maximum_write_value_length_for_type(Self, CBCharacteristicWriteType) -> UInt64
+pub fn CBPeripheral::name(Self) -> String?
+pub fn CBPeripheral::new() -> Self
+pub fn CBPeripheral::not_equal(Self, Self) -> Bool
+pub fn CBPeripheral::open_l2_cap_channel(Self, UInt16) -> Unit
+pub fn CBPeripheral::output(Self, &Logger) -> Unit
+pub fn CBPeripheral::read_rssi(Self) -> Unit
+pub fn CBPeripheral::read_value_for_characteristic(Self, CBCharacteristic) -> Unit
+pub fn CBPeripheral::read_value_for_descriptor(Self, CBDescriptor) -> Unit
+pub fn CBPeripheral::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CBPeripheral::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn CBPeripheral::rssi(Self) -> @Foundation.NSNumber?
+pub fn CBPeripheral::services(Self) -> @Foundation.NSArrayOf[CBService]?
+pub fn CBPeripheral::set_delegate(Self, CBPeripheralDelegate?) -> Unit
+pub fn[S : @Foundation.ToNSString] CBPeripheral::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CBPeripheral::set_notify_value(Self, Bool, for_characteristic~ : CBCharacteristic) -> Unit
+pub fn CBPeripheral::set_version(Int64) -> Unit
+pub fn CBPeripheral::start_channel_sounding_session(Self, CBChannelSoundingSessionConfiguration) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CBPeripheral::start_channel_sounding_session_available() -> Bool
+pub fn CBPeripheral::state(Self) -> CBPeripheralState
+pub fn CBPeripheral::static_class() -> @Objc2Runtime.Class?
+pub fn CBPeripheral::superclass() -> @Objc2Runtime.Class
+pub fn CBPeripheral::tap(Self, (Self) -> Unit) -> Self
+pub fn CBPeripheral::to_string(Self) -> String
+pub fn CBPeripheral::use_stored_accessor() -> Bool
+pub fn CBPeripheral::version() -> Int64
+pub fn CBPeripheral::write_value(Self, @Foundation.NSData, for_descriptor~ : CBDescriptor) -> Unit
+pub fn CBPeripheral::write_value_for_characteristic(Self, @Foundation.NSData, CBCharacteristic, type_~ : CBCharacteristicWriteType) -> Unit
+pub impl Eq for CBPeripheral
+pub impl Hash for CBPeripheral
+pub impl Show for CBPeripheral
+pub impl IsCBPeer for CBPeripheral
+pub impl IsCBPeripheral for CBPeripheral
+pub impl @Foundation.IsNSObject for CBPeripheral
+pub impl @Objc2Runtime.ObjCObject for CBPeripheral
+
+pub struct CBPeripheralDelegate(@Objc2Runtime.Object)
+pub fn CBPeripheralDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CBPeripheralDelegate::as_cbperipheraldelegate(Self) -> Self
+pub fn CBPeripheralDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] CBPeripheralDelegate::cast(S) -> Self?
+pub fn CBPeripheralDelegate::equal(Self, Self) -> Bool
+pub fn CBPeripheralDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn CBPeripheralDelegate::hash(Self) -> Int32
+pub fn CBPeripheralDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn CBPeripheralDelegate::not_equal(Self, Self) -> Bool
+pub fn CBPeripheralDelegate::on_did_complete_channel_sounding_session(@Objc2Runtime.ClassDecl, (Self, CBPeripheral, @Foundation.NSError?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CBPeripheralDelegate::on_did_discover_characteristics_for_service(@Objc2Runtime.ClassDecl, (Self, CBPeripheral, CBService, @Foundation.NSError?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CBPeripheralDelegate::on_did_discover_descriptors_for_characteristic(@Objc2Runtime.ClassDecl, (Self, CBPeripheral, CBCharacteristic, @Foundation.NSError?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CBPeripheralDelegate::on_did_discover_included_services_for_service(@Objc2Runtime.ClassDecl, (Self, CBPeripheral, CBService, @Foundation.NSError?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CBPeripheralDelegate::on_did_discover_services(@Objc2Runtime.ClassDecl, (Self, CBPeripheral, @Foundation.NSError?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CBPeripheralDelegate::on_did_modify_services(@Objc2Runtime.ClassDecl, (Self, CBPeripheral, @Foundation.NSArray) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CBPeripheralDelegate::on_did_open_l2_cap_channel(@Objc2Runtime.ClassDecl, (Self, CBPeripheral, CBL2CAPChannel?, @Foundation.NSError?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CBPeripheralDelegate::on_did_read_rssi(@Objc2Runtime.ClassDecl, (Self, CBPeripheral, @Foundation.NSNumber, @Foundation.NSError?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CBPeripheralDelegate::on_did_receive_channel_sounding_procedure_results(@Objc2Runtime.ClassDecl, (Self, CBPeripheral, CBChannelSoundingProcedureResults?, @Foundation.NSError?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CBPeripheralDelegate::on_did_update_notification_state_for_characteristic(@Objc2Runtime.ClassDecl, (Self, CBPeripheral, CBCharacteristic, @Foundation.NSError?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CBPeripheralDelegate::on_did_update_value_for_characteristic(@Objc2Runtime.ClassDecl, (Self, CBPeripheral, CBCharacteristic, @Foundation.NSError?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CBPeripheralDelegate::on_did_update_value_for_descriptor(@Objc2Runtime.ClassDecl, (Self, CBPeripheral, CBDescriptor, @Foundation.NSError?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CBPeripheralDelegate::on_did_write_value_for_characteristic(@Objc2Runtime.ClassDecl, (Self, CBPeripheral, CBCharacteristic, @Foundation.NSError?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CBPeripheralDelegate::on_did_write_value_for_descriptor(@Objc2Runtime.ClassDecl, (Self, CBPeripheral, CBDescriptor, @Foundation.NSError?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CBPeripheralDelegate::on_peripheral_did_update_name(@Objc2Runtime.ClassDecl, (Self, CBPeripheral) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CBPeripheralDelegate::on_peripheral_did_update_rssi(@Objc2Runtime.ClassDecl, (Self, CBPeripheral, @Foundation.NSError?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CBPeripheralDelegate::on_peripheral_is_ready_to_send_write_without_response(@Objc2Runtime.ClassDecl, (Self, CBPeripheral) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CBPeripheralDelegate::output(Self, &Logger) -> Unit
+pub fn CBPeripheralDelegate::peripheral_did_complete_channel_sounding_session(Self, CBPeripheral, error? : @Foundation.NSError) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CBPeripheralDelegate::peripheral_did_complete_channel_sounding_session_available() -> Bool
+pub fn CBPeripheralDelegate::peripheral_did_discover_characteristics_for_service(Self, CBPeripheral, CBService, error? : @Foundation.NSError) -> Unit
+pub fn CBPeripheralDelegate::peripheral_did_discover_descriptors_for_characteristic(Self, CBPeripheral, CBCharacteristic, error? : @Foundation.NSError) -> Unit
+pub fn CBPeripheralDelegate::peripheral_did_discover_included_services_for_service(Self, CBPeripheral, CBService, error? : @Foundation.NSError) -> Unit
+pub fn CBPeripheralDelegate::peripheral_did_discover_services(Self, CBPeripheral, error? : @Foundation.NSError) -> Unit
+pub fn CBPeripheralDelegate::peripheral_did_modify_services(Self, CBPeripheral, @Foundation.NSArrayOf[CBService]) -> Unit
+pub fn CBPeripheralDelegate::peripheral_did_open_l2_cap_channel(Self, CBPeripheral, channel? : CBL2CAPChannel, error? : @Foundation.NSError) -> Unit
+pub fn CBPeripheralDelegate::peripheral_did_read_rssi(Self, CBPeripheral, @Foundation.NSNumber, error? : @Foundation.NSError) -> Unit
+pub fn CBPeripheralDelegate::peripheral_did_receive_channel_sounding_procedure_results(Self, CBPeripheral, results? : CBChannelSoundingProcedureResults, error? : @Foundation.NSError) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CBPeripheralDelegate::peripheral_did_receive_channel_sounding_procedure_results_available() -> Bool
+pub fn CBPeripheralDelegate::peripheral_did_update_name(Self, CBPeripheral) -> Unit
+pub fn CBPeripheralDelegate::peripheral_did_update_notification_state_for_characteristic(Self, CBPeripheral, CBCharacteristic, error? : @Foundation.NSError) -> Unit
+pub fn CBPeripheralDelegate::peripheral_did_update_rssi(Self, CBPeripheral, error? : @Foundation.NSError) -> Unit
+pub fn CBPeripheralDelegate::peripheral_did_update_value_for_characteristic(Self, CBPeripheral, CBCharacteristic, error? : @Foundation.NSError) -> Unit
+pub fn CBPeripheralDelegate::peripheral_did_update_value_for_descriptor(Self, CBPeripheral, CBDescriptor, error? : @Foundation.NSError) -> Unit
+pub fn CBPeripheralDelegate::peripheral_did_write_value_for_characteristic(Self, CBPeripheral, CBCharacteristic, error? : @Foundation.NSError) -> Unit
+pub fn CBPeripheralDelegate::peripheral_did_write_value_for_descriptor(Self, CBPeripheral, CBDescriptor, error? : @Foundation.NSError) -> Unit
+pub fn CBPeripheralDelegate::peripheral_is_ready_to_send_write_without_response(Self, CBPeripheral) -> Unit
+pub fn CBPeripheralDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn CBPeripheralDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn CBPeripheralDelegate::to_string(Self) -> String
+pub impl Eq for CBPeripheralDelegate
+pub impl Hash for CBPeripheralDelegate
+pub impl Show for CBPeripheralDelegate
+pub impl IsCBPeripheralDelegate for CBPeripheralDelegate
+pub impl @Objc2Runtime.ObjCObject for CBPeripheralDelegate
+
+pub struct CBPeripheralManager(@Objc2Runtime.Object)
+pub fn CBPeripheralManager::access_instance_variables_directly() -> Bool
+pub fn CBPeripheralManager::add_service(Self, CBMutableService) -> Unit
+pub fn CBPeripheralManager::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CBPeripheralManager::alloc() -> Self
+pub fn CBPeripheralManager::as_cbmanager(Self) -> CBManager
+pub fn CBPeripheralManager::as_cbperipheralmanager(Self) -> Self
+pub fn CBPeripheralManager::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CBPeripheralManager::as_object(Self) -> @Objc2Runtime.Object
+pub fn CBPeripheralManager::authorization() -> CBManagerAuthorization
+pub fn CBPeripheralManager::authorization_status() -> CBPeripheralManagerAuthorizationStatus
+pub fn[S : @Foundation.ToNSString] CBPeripheralManager::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CBPeripheralManager::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CBPeripheralManager::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CBPeripheralManager::cast(S) -> Self?
+pub fn CBPeripheralManager::class() -> @Objc2Runtime.Class
+pub fn CBPeripheralManager::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CBPeripheralManager::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CBPeripheralManager::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CBPeripheralManager::debug_description() -> String?
+pub fn CBPeripheralManager::delegate(Self) -> CBPeripheralManagerDelegate?
+pub fn CBPeripheralManager::description() -> String?
+pub fn CBPeripheralManager::equal(Self, Self) -> Bool
+pub fn CBPeripheralManager::from_object(@Objc2Runtime.Object) -> Self
+pub fn CBPeripheralManager::hash() -> UInt64
+pub fn CBPeripheralManager::hash_combine(Self, Hasher) -> Unit
+pub fn CBPeripheralManager::init(Self) -> Self
+pub fn CBPeripheralManager::init_with_delegate(Self, delegate? : CBPeripheralManagerDelegate, queue? : @Dispatch.DispatchQueue, options? : @Foundation.NSDictionary) -> Self
+pub fn CBPeripheralManager::init_with_delegate_queue(Self, delegate? : CBPeripheralManagerDelegate, queue? : @Dispatch.DispatchQueue) -> Self
+pub fn CBPeripheralManager::initialize() -> Unit
+pub fn CBPeripheralManager::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CBPeripheralManager::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CBPeripheralManager::is_advertising(Self) -> Bool
+pub fn CBPeripheralManager::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CBPeripheralManager::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CBPeripheralManager::load() -> Unit
+pub fn CBPeripheralManager::new() -> Self
+pub fn CBPeripheralManager::new_with_delegate(delegate? : CBPeripheralManagerDelegate, queue? : @Dispatch.DispatchQueue, options? : @Foundation.NSDictionary) -> Self
+pub fn CBPeripheralManager::new_with_delegate_queue(delegate? : CBPeripheralManagerDelegate, queue? : @Dispatch.DispatchQueue) -> Self
+pub fn CBPeripheralManager::not_equal(Self, Self) -> Bool
+pub fn CBPeripheralManager::output(Self, &Logger) -> Unit
+pub fn CBPeripheralManager::publish_l2_cap_channel_with_encryption(Self, Bool) -> Unit
+pub fn CBPeripheralManager::remove_all_services(Self) -> Unit
+pub fn CBPeripheralManager::remove_service(Self, CBMutableService) -> Unit
+pub fn CBPeripheralManager::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CBPeripheralManager::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn CBPeripheralManager::respond_to_request(Self, CBATTRequest, with_result~ : CBATTError) -> Unit
+pub fn CBPeripheralManager::set_delegate(Self, CBPeripheralManagerDelegate?) -> Unit
+pub fn CBPeripheralManager::set_desired_connection_latency(Self, CBPeripheralManagerConnectionLatency, for_central~ : CBCentral) -> Unit
+pub fn[S : @Foundation.ToNSString] CBPeripheralManager::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CBPeripheralManager::set_version(Int64) -> Unit
+pub fn CBPeripheralManager::start_advertising(Self, advertisement_data? : @Foundation.NSDictionary) -> Unit
+pub fn CBPeripheralManager::static_class() -> @Objc2Runtime.Class?
+pub fn CBPeripheralManager::stop_advertising(Self) -> Unit
+pub fn CBPeripheralManager::superclass() -> @Objc2Runtime.Class
+pub fn CBPeripheralManager::tap(Self, (Self) -> Unit) -> Self
+pub fn CBPeripheralManager::to_string(Self) -> String
+pub fn CBPeripheralManager::unpublish_l2_cap_channel(Self, UInt16) -> Unit
+pub fn CBPeripheralManager::update_value(Self, @Foundation.NSData, for_characteristic~ : CBMutableCharacteristic, on_subscribed_centrals? : @Foundation.NSArrayOf[CBCentral]) -> Bool
+pub fn CBPeripheralManager::use_stored_accessor() -> Bool
+pub fn CBPeripheralManager::version() -> Int64
+pub impl Eq for CBPeripheralManager
+pub impl Hash for CBPeripheralManager
+pub impl Show for CBPeripheralManager
+pub impl IsCBManager for CBPeripheralManager
+pub impl IsCBPeripheralManager for CBPeripheralManager
+pub impl @Foundation.IsNSObject for CBPeripheralManager
+pub impl @Objc2Runtime.ObjCObject for CBPeripheralManager
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CBPeripheralManagerAuthorizationStatus(Int64)
+pub fn CBPeripheralManagerAuthorizationStatus::authorized() -> Self
+pub fn CBPeripheralManagerAuthorizationStatus::compare(Self, Self) -> Int32
+pub fn CBPeripheralManagerAuthorizationStatus::denied() -> Self
+pub fn CBPeripheralManagerAuthorizationStatus::equal(Self, Self) -> Bool
+pub fn CBPeripheralManagerAuthorizationStatus::from_raw(Int64) -> Self
+pub fn CBPeripheralManagerAuthorizationStatus::hash(Self) -> Int32
+pub fn CBPeripheralManagerAuthorizationStatus::hash_combine(Self, Hasher) -> Unit
+pub fn CBPeripheralManagerAuthorizationStatus::not_determined() -> Self
+pub fn CBPeripheralManagerAuthorizationStatus::not_equal(Self, Self) -> Bool
+pub fn CBPeripheralManagerAuthorizationStatus::op_ge(Self, Self) -> Bool
+pub fn CBPeripheralManagerAuthorizationStatus::op_gt(Self, Self) -> Bool
+pub fn CBPeripheralManagerAuthorizationStatus::op_le(Self, Self) -> Bool
+pub fn CBPeripheralManagerAuthorizationStatus::op_lt(Self, Self) -> Bool
+pub fn CBPeripheralManagerAuthorizationStatus::output(Self, &Logger) -> Unit
+pub fn CBPeripheralManagerAuthorizationStatus::restricted() -> Self
+pub fn CBPeripheralManagerAuthorizationStatus::to_raw(Self) -> Int64
+pub fn CBPeripheralManagerAuthorizationStatus::to_repr(Self) -> @debug.Repr
+pub fn CBPeripheralManagerAuthorizationStatus::to_string(Self) -> String
+pub impl Show for CBPeripheralManagerAuthorizationStatus
+pub impl @Objc2Runtime.CEnum for CBPeripheralManagerAuthorizationStatus
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CBPeripheralManagerConnectionLatency(Int64)
+pub fn CBPeripheralManagerConnectionLatency::compare(Self, Self) -> Int32
+pub fn CBPeripheralManagerConnectionLatency::equal(Self, Self) -> Bool
+pub fn CBPeripheralManagerConnectionLatency::from_raw(Int64) -> Self
+pub fn CBPeripheralManagerConnectionLatency::hash(Self) -> Int32
+pub fn CBPeripheralManagerConnectionLatency::hash_combine(Self, Hasher) -> Unit
+pub fn CBPeripheralManagerConnectionLatency::high() -> Self
+pub fn CBPeripheralManagerConnectionLatency::low() -> Self
+pub fn CBPeripheralManagerConnectionLatency::medium() -> Self
+pub fn CBPeripheralManagerConnectionLatency::not_equal(Self, Self) -> Bool
+pub fn CBPeripheralManagerConnectionLatency::op_ge(Self, Self) -> Bool
+pub fn CBPeripheralManagerConnectionLatency::op_gt(Self, Self) -> Bool
+pub fn CBPeripheralManagerConnectionLatency::op_le(Self, Self) -> Bool
+pub fn CBPeripheralManagerConnectionLatency::op_lt(Self, Self) -> Bool
+pub fn CBPeripheralManagerConnectionLatency::output(Self, &Logger) -> Unit
+pub fn CBPeripheralManagerConnectionLatency::to_raw(Self) -> Int64
+pub fn CBPeripheralManagerConnectionLatency::to_repr(Self) -> @debug.Repr
+pub fn CBPeripheralManagerConnectionLatency::to_string(Self) -> String
+pub impl Show for CBPeripheralManagerConnectionLatency
+pub impl @Objc2Runtime.CEnum for CBPeripheralManagerConnectionLatency
+
+pub struct CBPeripheralManagerDelegate(@Objc2Runtime.Object)
+pub fn CBPeripheralManagerDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CBPeripheralManagerDelegate::as_cbperipheralmanagerdelegate(Self) -> Self
+pub fn CBPeripheralManagerDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] CBPeripheralManagerDelegate::cast(S) -> Self?
+pub fn CBPeripheralManagerDelegate::equal(Self, Self) -> Bool
+pub fn CBPeripheralManagerDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn CBPeripheralManagerDelegate::hash(Self) -> Int32
+pub fn CBPeripheralManagerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn CBPeripheralManagerDelegate::not_equal(Self, Self) -> Bool
+pub fn CBPeripheralManagerDelegate::on_central_did_subscribe_to_characteristic(@Objc2Runtime.ClassDecl, (Self, CBPeripheralManager, CBCentral, CBCharacteristic) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CBPeripheralManagerDelegate::on_central_did_unsubscribe_from_characteristic(@Objc2Runtime.ClassDecl, (Self, CBPeripheralManager, CBCentral, CBCharacteristic) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CBPeripheralManagerDelegate::on_did_add_service(@Objc2Runtime.ClassDecl, (Self, CBPeripheralManager, CBService, @Foundation.NSError?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CBPeripheralManagerDelegate::on_did_open_l2_cap_channel(@Objc2Runtime.ClassDecl, (Self, CBPeripheralManager, CBL2CAPChannel?, @Foundation.NSError?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CBPeripheralManagerDelegate::on_did_publish_l2_cap_channel(@Objc2Runtime.ClassDecl, (Self, CBPeripheralManager, UInt32, @Foundation.NSError?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CBPeripheralManagerDelegate::on_did_receive_read_request(@Objc2Runtime.ClassDecl, (Self, CBPeripheralManager, CBATTRequest) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CBPeripheralManagerDelegate::on_did_receive_write_requests(@Objc2Runtime.ClassDecl, (Self, CBPeripheralManager, @Foundation.NSArray) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CBPeripheralManagerDelegate::on_did_unpublish_l2_cap_channel(@Objc2Runtime.ClassDecl, (Self, CBPeripheralManager, UInt32, @Foundation.NSError?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CBPeripheralManagerDelegate::on_peripheral_manager_did_start_advertising(@Objc2Runtime.ClassDecl, (Self, CBPeripheralManager, @Foundation.NSError?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CBPeripheralManagerDelegate::on_peripheral_manager_did_update_state(@Objc2Runtime.ClassDecl, (Self, CBPeripheralManager) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CBPeripheralManagerDelegate::on_peripheral_manager_is_ready_to_update_subscribers(@Objc2Runtime.ClassDecl, (Self, CBPeripheralManager) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CBPeripheralManagerDelegate::on_will_restore_state(@Objc2Runtime.ClassDecl, (Self, CBPeripheralManager, @Foundation.NSDictionary) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CBPeripheralManagerDelegate::output(Self, &Logger) -> Unit
+pub fn CBPeripheralManagerDelegate::peripheral_manager_central_did_subscribe_to_characteristic(Self, CBPeripheralManager, CBCentral, CBCharacteristic) -> Unit
+pub fn CBPeripheralManagerDelegate::peripheral_manager_central_did_unsubscribe_from_characteristic(Self, CBPeripheralManager, CBCentral, CBCharacteristic) -> Unit
+pub fn CBPeripheralManagerDelegate::peripheral_manager_did_add_service(Self, CBPeripheralManager, CBService, error? : @Foundation.NSError) -> Unit
+pub fn CBPeripheralManagerDelegate::peripheral_manager_did_open_l2_cap_channel(Self, CBPeripheralManager, channel? : CBL2CAPChannel, error? : @Foundation.NSError) -> Unit
+pub fn CBPeripheralManagerDelegate::peripheral_manager_did_publish_l2_cap_channel(Self, CBPeripheralManager, UInt16, error? : @Foundation.NSError) -> Unit
+pub fn CBPeripheralManagerDelegate::peripheral_manager_did_receive_read_request(Self, CBPeripheralManager, CBATTRequest) -> Unit
+pub fn CBPeripheralManagerDelegate::peripheral_manager_did_receive_write_requests(Self, CBPeripheralManager, @Foundation.NSArrayOf[CBATTRequest]) -> Unit
+pub fn CBPeripheralManagerDelegate::peripheral_manager_did_start_advertising(Self, CBPeripheralManager, error? : @Foundation.NSError) -> Unit
+pub fn CBPeripheralManagerDelegate::peripheral_manager_did_unpublish_l2_cap_channel(Self, CBPeripheralManager, UInt16, error? : @Foundation.NSError) -> Unit
+pub fn CBPeripheralManagerDelegate::peripheral_manager_did_update_state(Self, CBPeripheralManager) -> Unit
+pub fn CBPeripheralManagerDelegate::peripheral_manager_is_ready_to_update_subscribers(Self, CBPeripheralManager) -> Unit
+pub fn CBPeripheralManagerDelegate::peripheral_manager_will_restore_state(Self, CBPeripheralManager, @Foundation.NSDictionary) -> Unit
+pub fn CBPeripheralManagerDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn CBPeripheralManagerDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn CBPeripheralManagerDelegate::to_string(Self) -> String
+pub impl Eq for CBPeripheralManagerDelegate
+pub impl Hash for CBPeripheralManagerDelegate
+pub impl Show for CBPeripheralManagerDelegate
+pub impl IsCBPeripheralManagerDelegate for CBPeripheralManagerDelegate
+pub impl @Objc2Runtime.ObjCObject for CBPeripheralManagerDelegate
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CBPeripheralManagerState(Int64)
+pub fn CBPeripheralManagerState::compare(Self, Self) -> Int32
+pub fn CBPeripheralManagerState::equal(Self, Self) -> Bool
+pub fn CBPeripheralManagerState::from_raw(Int64) -> Self
+pub fn CBPeripheralManagerState::hash(Self) -> Int32
+pub fn CBPeripheralManagerState::hash_combine(Self, Hasher) -> Unit
+pub fn CBPeripheralManagerState::not_equal(Self, Self) -> Bool
+pub fn CBPeripheralManagerState::op_ge(Self, Self) -> Bool
+pub fn CBPeripheralManagerState::op_gt(Self, Self) -> Bool
+pub fn CBPeripheralManagerState::op_le(Self, Self) -> Bool
+pub fn CBPeripheralManagerState::op_lt(Self, Self) -> Bool
+pub fn CBPeripheralManagerState::output(Self, &Logger) -> Unit
+pub fn CBPeripheralManagerState::powered_off() -> Self
+pub fn CBPeripheralManagerState::powered_on() -> Self
+pub fn CBPeripheralManagerState::resetting() -> Self
+pub fn CBPeripheralManagerState::to_raw(Self) -> Int64
+pub fn CBPeripheralManagerState::to_repr(Self) -> @debug.Repr
+pub fn CBPeripheralManagerState::to_string(Self) -> String
+pub fn CBPeripheralManagerState::unauthorized() -> Self
+pub fn CBPeripheralManagerState::unknown() -> Self
+pub fn CBPeripheralManagerState::unsupported() -> Self
+pub impl Show for CBPeripheralManagerState
+pub impl @Objc2Runtime.CEnum for CBPeripheralManagerState
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CBPeripheralState(Int64)
+pub fn CBPeripheralState::compare(Self, Self) -> Int32
+pub fn CBPeripheralState::connected() -> Self
+pub fn CBPeripheralState::connecting() -> Self
+pub fn CBPeripheralState::disconnected() -> Self
+pub fn CBPeripheralState::disconnecting() -> Self
+pub fn CBPeripheralState::equal(Self, Self) -> Bool
+pub fn CBPeripheralState::from_raw(Int64) -> Self
+pub fn CBPeripheralState::hash(Self) -> Int32
+pub fn CBPeripheralState::hash_combine(Self, Hasher) -> Unit
+pub fn CBPeripheralState::not_equal(Self, Self) -> Bool
+pub fn CBPeripheralState::op_ge(Self, Self) -> Bool
+pub fn CBPeripheralState::op_gt(Self, Self) -> Bool
+pub fn CBPeripheralState::op_le(Self, Self) -> Bool
+pub fn CBPeripheralState::op_lt(Self, Self) -> Bool
+pub fn CBPeripheralState::output(Self, &Logger) -> Unit
+pub fn CBPeripheralState::to_raw(Self) -> Int64
+pub fn CBPeripheralState::to_repr(Self) -> @debug.Repr
+pub fn CBPeripheralState::to_string(Self) -> String
+pub impl Show for CBPeripheralState
+pub impl @Objc2Runtime.CEnum for CBPeripheralState
+
+pub struct CBService(@Objc2Runtime.Object)
+pub fn CBService::access_instance_variables_directly() -> Bool
+pub fn CBService::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CBService::alloc() -> Self
+pub fn CBService::as_cbattribute(Self) -> CBAttribute
+pub fn CBService::as_cbservice(Self) -> Self
+pub fn CBService::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CBService::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CBService::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CBService::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CBService::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CBService::cast(S) -> Self?
+pub fn CBService::characteristics(Self) -> @Foundation.NSArrayOf[CBCharacteristic]?
+pub fn CBService::class() -> @Objc2Runtime.Class
+pub fn CBService::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CBService::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CBService::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CBService::debug_description() -> String?
+pub fn CBService::description() -> String?
+pub fn CBService::equal(Self, Self) -> Bool
+pub fn CBService::from_object(@Objc2Runtime.Object) -> Self
+pub fn CBService::hash() -> UInt64
+pub fn CBService::hash_combine(Self, Hasher) -> Unit
+pub fn CBService::included_services(Self) -> @Foundation.NSArrayOf[Self]?
+pub fn CBService::init(Self) -> Self
+pub fn CBService::initialize() -> Unit
+pub fn CBService::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CBService::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CBService::is_primary(Self) -> Bool
+pub fn CBService::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CBService::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CBService::load() -> Unit
+pub fn CBService::new() -> Self
+pub fn CBService::not_equal(Self, Self) -> Bool
+pub fn CBService::output(Self, &Logger) -> Unit
+pub fn CBService::peripheral(Self) -> CBPeripheral?
+pub fn CBService::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CBService::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CBService::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CBService::set_version(Int64) -> Unit
+pub fn CBService::static_class() -> @Objc2Runtime.Class?
+pub fn CBService::superclass() -> @Objc2Runtime.Class
+pub fn CBService::tap(Self, (Self) -> Unit) -> Self
+pub fn CBService::to_string(Self) -> String
+pub fn CBService::use_stored_accessor() -> Bool
+pub fn CBService::version() -> Int64
+pub impl Eq for CBService
+pub impl Hash for CBService
+pub impl Show for CBService
+pub impl IsCBAttribute for CBService
+pub impl IsCBService for CBService
+pub impl @Foundation.IsNSObject for CBService
+pub impl @Objc2Runtime.ObjCObject for CBService
+
+pub struct CBUUID(@Objc2Runtime.Object)
+pub fn CBUUID::access_instance_variables_directly() -> Bool
+pub fn CBUUID::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CBUUID::alloc() -> Self
+pub fn CBUUID::as_cbuuid(Self) -> Self
+pub fn CBUUID::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CBUUID::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CBUUID::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CBUUID::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CBUUID::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CBUUID::cast(S) -> Self?
+pub fn CBUUID::class() -> @Objc2Runtime.Class
+pub fn CBUUID::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CBUUID::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CBUUID::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CBUUID::data(Self) -> @Foundation.NSData
+pub fn CBUUID::debug_description() -> String?
+pub fn CBUUID::description() -> String?
+pub fn CBUUID::equal(Self, Self) -> Bool
+pub fn CBUUID::from_object(@Objc2Runtime.Object) -> Self
+pub fn CBUUID::hash() -> UInt64
+pub fn CBUUID::hash_combine(Self, Hasher) -> Unit
+pub fn CBUUID::init(Self) -> Self
+pub fn CBUUID::initialize() -> Unit
+pub fn CBUUID::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CBUUID::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CBUUID::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CBUUID::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CBUUID::load() -> Unit
+pub fn CBUUID::new() -> Self
+pub fn CBUUID::not_equal(Self, Self) -> Bool
+pub fn CBUUID::output(Self, &Logger) -> Unit
+pub fn CBUUID::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CBUUID::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CBUUID::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CBUUID::set_version(Int64) -> Unit
+pub fn CBUUID::static_class() -> @Objc2Runtime.Class?
+pub fn CBUUID::superclass() -> @Objc2Runtime.Class
+pub fn CBUUID::tap(Self, (Self) -> Unit) -> Self
+pub fn CBUUID::to_string(Self) -> String
+pub fn CBUUID::use_stored_accessor() -> Bool
+pub fn CBUUID::uuid_string(Self) -> String
+pub fn CBUUID::uuid_with_cfuuid(@CoreFoundation.CFUUID) -> Self
+pub fn CBUUID::uuid_with_data(@Foundation.NSData) -> Self
+pub fn CBUUID::uuid_with_nsuuid(@Foundation.NSUUID) -> Self
+pub fn[S : @Foundation.ToNSString] CBUUID::uuid_with_string(S) -> Self
+pub fn CBUUID::version() -> Int64
+pub impl Eq for CBUUID
+pub impl Hash for CBUUID
+pub impl Show for CBUUID
+pub impl IsCBUUID for CBUUID
+pub impl @Foundation.IsNSObject for CBUUID
+pub impl @Objc2Runtime.ObjCObject for CBUUID
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsCBATTRequest {
+  fn as_cbattrequest(Self) -> CBATTRequest
+}
+
+pub(open) trait IsCBAttribute {
+  fn as_cbattribute(Self) -> CBAttribute
+}
+
+pub(open) trait IsCBCentral {
+  fn as_cbcentral(Self) -> CBCentral
+}
+
+pub(open) trait IsCBCentralManager {
+  fn as_cbcentralmanager(Self) -> CBCentralManager
+}
+
+pub(open) trait IsCBCentralManagerDelegate {
+  fn as_cbcentralmanagerdelegate(Self) -> CBCentralManagerDelegate
+}
+
+pub(open) trait IsCBChannelSoundingProcedureResults {
+  fn as_cbchannelsoundingprocedureresults(Self) -> CBChannelSoundingProcedureResults
+}
+
+pub(open) trait IsCBChannelSoundingSessionConfiguration {
+  fn as_cbchannelsoundingsessionconfiguration(Self) -> CBChannelSoundingSessionConfiguration
+}
+
+pub(open) trait IsCBCharacteristic {
+  fn as_cbcharacteristic(Self) -> CBCharacteristic
+}
+
+pub(open) trait IsCBDescriptor {
+  fn as_cbdescriptor(Self) -> CBDescriptor
+}
+
+pub(open) trait IsCBL2CAPChannel {
+  fn as_cbl2capchannel(Self) -> CBL2CAPChannel
+}
+
+pub(open) trait IsCBManager {
+  fn as_cbmanager(Self) -> CBManager
+}
+
+pub(open) trait IsCBMutableCharacteristic {
+  fn as_cbmutablecharacteristic(Self) -> CBMutableCharacteristic
+}
+
+pub(open) trait IsCBMutableDescriptor {
+  fn as_cbmutabledescriptor(Self) -> CBMutableDescriptor
+}
+
+pub(open) trait IsCBMutableService {
+  fn as_cbmutableservice(Self) -> CBMutableService
+}
+
+pub(open) trait IsCBPeer {
+  fn as_cbpeer(Self) -> CBPeer
+}
+
+pub(open) trait IsCBPeripheral {
+  fn as_cbperipheral(Self) -> CBPeripheral
+}
+
+pub(open) trait IsCBPeripheralDelegate {
+  fn as_cbperipheraldelegate(Self) -> CBPeripheralDelegate
+}
+
+pub(open) trait IsCBPeripheralManager {
+  fn as_cbperipheralmanager(Self) -> CBPeripheralManager
+}
+
+pub(open) trait IsCBPeripheralManagerDelegate {
+  fn as_cbperipheralmanagerdelegate(Self) -> CBPeripheralManagerDelegate
+}
+
+pub(open) trait IsCBService {
+  fn as_cbservice(Self) -> CBService
+}
+
+pub(open) trait IsCBUUID {
+  fn as_cbuuid(Self) -> CBUUID
+}

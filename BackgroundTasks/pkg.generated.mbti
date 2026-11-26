@@ -1,0 +1,787 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/BackgroundTasks"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/objc2/Dispatch",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Objc2Runtime",
+}
+
+// Values
+pub const BGContinuedProcessingTaskRequestSubmissionStrategyFail : Int64 = 0
+
+pub const BGContinuedProcessingTaskRequestSubmissionStrategyQueue : Int64 = 1
+
+pub const BGTaskSchedulerErrorCodeImmediateRunIneligible : Int64 = 4
+
+pub const BGTaskSchedulerErrorCodeNotPermitted : Int64 = 3
+
+pub const BGTaskSchedulerErrorCodeTooManyPendingTaskRequests : Int64 = 2
+
+pub const BGTaskSchedulerErrorCodeUnavailable : Int64 = 1
+
+pub fn bg_task_scheduler_error_domain() -> String?
+
+// Errors
+
+// Types and methods
+pub struct BGAppRefreshTask(@Objc2Runtime.Object)
+pub fn BGAppRefreshTask::access_instance_variables_directly() -> Bool
+pub fn BGAppRefreshTask::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn BGAppRefreshTask::alloc() -> Self
+pub fn BGAppRefreshTask::as_bgapprefreshtask(Self) -> Self
+pub fn BGAppRefreshTask::as_bgtask(Self) -> BGTask
+pub fn BGAppRefreshTask::as_nsobject(Self) -> @Foundation.NSObject
+pub fn BGAppRefreshTask::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] BGAppRefreshTask::automatically_notifies_observers_for_key(S) -> Bool
+pub fn BGAppRefreshTask::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn BGAppRefreshTask::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] BGAppRefreshTask::cast(S) -> Self?
+pub fn BGAppRefreshTask::class() -> @Objc2Runtime.Class
+pub fn BGAppRefreshTask::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn BGAppRefreshTask::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn BGAppRefreshTask::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn BGAppRefreshTask::debug_description() -> String?
+pub fn BGAppRefreshTask::description() -> String?
+pub fn BGAppRefreshTask::equal(Self, Self) -> Bool
+pub fn BGAppRefreshTask::from_object(@Objc2Runtime.Object) -> Self
+pub fn BGAppRefreshTask::hash() -> UInt64
+pub fn BGAppRefreshTask::hash_combine(Self, Hasher) -> Unit
+pub fn BGAppRefreshTask::init(Self) -> Self
+pub fn BGAppRefreshTask::initialize() -> Unit
+pub fn BGAppRefreshTask::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn BGAppRefreshTask::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn BGAppRefreshTask::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] BGAppRefreshTask::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn BGAppRefreshTask::load() -> Unit
+pub fn BGAppRefreshTask::new() -> Self
+pub fn BGAppRefreshTask::not_equal(Self, Self) -> Bool
+pub fn BGAppRefreshTask::output(Self, &Logger) -> Unit
+pub fn BGAppRefreshTask::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn BGAppRefreshTask::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] BGAppRefreshTask::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn BGAppRefreshTask::set_version(Int64) -> Unit
+pub fn BGAppRefreshTask::static_class() -> @Objc2Runtime.Class?
+pub fn BGAppRefreshTask::superclass() -> @Objc2Runtime.Class
+pub fn BGAppRefreshTask::tap(Self, (Self) -> Unit) -> Self
+pub fn BGAppRefreshTask::to_string(Self) -> String
+pub fn BGAppRefreshTask::use_stored_accessor() -> Bool
+pub fn BGAppRefreshTask::version() -> Int64
+pub impl Eq for BGAppRefreshTask
+pub impl Hash for BGAppRefreshTask
+pub impl Show for BGAppRefreshTask
+pub impl IsBGAppRefreshTask for BGAppRefreshTask
+pub impl IsBGTask for BGAppRefreshTask
+pub impl @Foundation.IsNSObject for BGAppRefreshTask
+pub impl @Objc2Runtime.ObjCObject for BGAppRefreshTask
+
+pub struct BGAppRefreshTaskRequest(@Objc2Runtime.Object)
+pub fn BGAppRefreshTaskRequest::access_instance_variables_directly() -> Bool
+pub fn BGAppRefreshTaskRequest::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn BGAppRefreshTaskRequest::alloc() -> Self
+pub fn BGAppRefreshTaskRequest::as_bgapprefreshtaskrequest(Self) -> Self
+pub fn BGAppRefreshTaskRequest::as_bgtaskrequest(Self) -> BGTaskRequest
+pub fn BGAppRefreshTaskRequest::as_nsobject(Self) -> @Foundation.NSObject
+pub fn BGAppRefreshTaskRequest::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] BGAppRefreshTaskRequest::automatically_notifies_observers_for_key(S) -> Bool
+pub fn BGAppRefreshTaskRequest::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn BGAppRefreshTaskRequest::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] BGAppRefreshTaskRequest::cast(S) -> Self?
+pub fn BGAppRefreshTaskRequest::class() -> @Objc2Runtime.Class
+pub fn BGAppRefreshTaskRequest::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn BGAppRefreshTaskRequest::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn BGAppRefreshTaskRequest::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn BGAppRefreshTaskRequest::debug_description() -> String?
+pub fn BGAppRefreshTaskRequest::description() -> String?
+pub fn BGAppRefreshTaskRequest::equal(Self, Self) -> Bool
+pub fn BGAppRefreshTaskRequest::from_object(@Objc2Runtime.Object) -> Self
+pub fn BGAppRefreshTaskRequest::hash() -> UInt64
+pub fn BGAppRefreshTaskRequest::hash_combine(Self, Hasher) -> Unit
+pub fn BGAppRefreshTaskRequest::init(Self) -> Self
+pub fn[S : @Foundation.ToNSString] BGAppRefreshTaskRequest::init_with_identifier(Self, S) -> Self
+pub fn BGAppRefreshTaskRequest::initialize() -> Unit
+pub fn BGAppRefreshTaskRequest::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn BGAppRefreshTaskRequest::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn BGAppRefreshTaskRequest::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] BGAppRefreshTaskRequest::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn BGAppRefreshTaskRequest::load() -> Unit
+pub fn BGAppRefreshTaskRequest::new() -> Self
+pub fn[S : @Foundation.ToNSString] BGAppRefreshTaskRequest::new_with_identifier(S) -> Self
+pub fn BGAppRefreshTaskRequest::not_equal(Self, Self) -> Bool
+pub fn BGAppRefreshTaskRequest::output(Self, &Logger) -> Unit
+pub fn BGAppRefreshTaskRequest::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn BGAppRefreshTaskRequest::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] BGAppRefreshTaskRequest::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn BGAppRefreshTaskRequest::set_version(Int64) -> Unit
+pub fn BGAppRefreshTaskRequest::static_class() -> @Objc2Runtime.Class?
+pub fn BGAppRefreshTaskRequest::superclass() -> @Objc2Runtime.Class
+pub fn BGAppRefreshTaskRequest::tap(Self, (Self) -> Unit) -> Self
+pub fn BGAppRefreshTaskRequest::to_string(Self) -> String
+pub fn BGAppRefreshTaskRequest::use_stored_accessor() -> Bool
+pub fn BGAppRefreshTaskRequest::version() -> Int64
+pub impl Eq for BGAppRefreshTaskRequest
+pub impl Hash for BGAppRefreshTaskRequest
+pub impl Show for BGAppRefreshTaskRequest
+pub impl IsBGAppRefreshTaskRequest for BGAppRefreshTaskRequest
+pub impl IsBGTaskRequest for BGAppRefreshTaskRequest
+pub impl @Foundation.IsNSObject for BGAppRefreshTaskRequest
+pub impl @Objc2Runtime.ObjCObject for BGAppRefreshTaskRequest
+
+pub struct BGContinuedProcessingTask(@Objc2Runtime.Object)
+pub fn BGContinuedProcessingTask::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn BGContinuedProcessingTask::access_instance_variables_directly_available() -> Bool
+pub fn BGContinuedProcessingTask::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn BGContinuedProcessingTask::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn BGContinuedProcessingTask::alloc_available() -> Bool
+pub fn BGContinuedProcessingTask::as_bgcontinuedprocessingtask(Self) -> Self
+pub fn BGContinuedProcessingTask::as_bgtask(Self) -> BGTask
+pub fn BGContinuedProcessingTask::as_nsobject(Self) -> @Foundation.NSObject
+pub fn BGContinuedProcessingTask::as_nsprogressreporting(Self) -> @Foundation.NSProgressReporting
+pub fn BGContinuedProcessingTask::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] BGContinuedProcessingTask::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BGContinuedProcessingTask::automatically_notifies_observers_for_key_available() -> Bool
+pub fn BGContinuedProcessingTask::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BGContinuedProcessingTask::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn BGContinuedProcessingTask::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BGContinuedProcessingTask::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] BGContinuedProcessingTask::cast(S) -> Self?
+pub fn BGContinuedProcessingTask::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn BGContinuedProcessingTask::class_available() -> Bool
+pub fn BGContinuedProcessingTask::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn BGContinuedProcessingTask::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn BGContinuedProcessingTask::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn BGContinuedProcessingTask::class_for_keyed_unarchiver_available() -> Bool
+pub fn BGContinuedProcessingTask::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BGContinuedProcessingTask::conforms_to_protocol_available() -> Bool
+pub fn BGContinuedProcessingTask::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn BGContinuedProcessingTask::debug_description_available() -> Bool
+pub fn BGContinuedProcessingTask::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn BGContinuedProcessingTask::description_available() -> Bool
+pub fn BGContinuedProcessingTask::equal(Self, Self) -> Bool
+pub fn BGContinuedProcessingTask::from_object(@Objc2Runtime.Object) -> Self
+pub fn BGContinuedProcessingTask::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn BGContinuedProcessingTask::hash_available() -> Bool
+pub fn BGContinuedProcessingTask::hash_combine(Self, Hasher) -> Unit
+pub fn BGContinuedProcessingTask::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn BGContinuedProcessingTask::init_available() -> Bool
+pub fn BGContinuedProcessingTask::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn BGContinuedProcessingTask::initialize_available() -> Bool
+pub fn BGContinuedProcessingTask::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn BGContinuedProcessingTask::instance_method_signature_for_selector_available() -> Bool
+pub fn BGContinuedProcessingTask::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BGContinuedProcessingTask::instances_respond_to_selector_available() -> Bool
+pub fn BGContinuedProcessingTask::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BGContinuedProcessingTask::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] BGContinuedProcessingTask::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn BGContinuedProcessingTask::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn BGContinuedProcessingTask::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn BGContinuedProcessingTask::load_available() -> Bool
+pub fn BGContinuedProcessingTask::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn BGContinuedProcessingTask::new_available() -> Bool
+pub fn BGContinuedProcessingTask::not_equal(Self, Self) -> Bool
+pub fn BGContinuedProcessingTask::output(Self, &Logger) -> Unit
+pub fn BGContinuedProcessingTask::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BGContinuedProcessingTask::resolve_class_method_available() -> Bool
+pub fn BGContinuedProcessingTask::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BGContinuedProcessingTask::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] BGContinuedProcessingTask::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BGContinuedProcessingTask::set_keys_available() -> Bool
+pub fn BGContinuedProcessingTask::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BGContinuedProcessingTask::set_version_available() -> Bool
+pub fn BGContinuedProcessingTask::static_class() -> @Objc2Runtime.Class?
+pub fn BGContinuedProcessingTask::subtitle(Self) -> String raise @Objc2Runtime.CocoaError
+pub fn BGContinuedProcessingTask::subtitle_available() -> Bool
+pub fn BGContinuedProcessingTask::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn BGContinuedProcessingTask::superclass_available() -> Bool
+pub fn BGContinuedProcessingTask::tap(Self, (Self) -> Unit) -> Self
+pub fn BGContinuedProcessingTask::title(Self) -> String raise @Objc2Runtime.CocoaError
+pub fn BGContinuedProcessingTask::title_available() -> Bool
+pub fn BGContinuedProcessingTask::to_string(Self) -> String
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] BGContinuedProcessingTask::update_title(Self, S, subtitle~ : S2) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BGContinuedProcessingTask::update_title_available() -> Bool
+pub fn BGContinuedProcessingTask::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn BGContinuedProcessingTask::use_stored_accessor_available() -> Bool
+pub fn BGContinuedProcessingTask::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn BGContinuedProcessingTask::version_available() -> Bool
+pub impl Eq for BGContinuedProcessingTask
+pub impl Hash for BGContinuedProcessingTask
+pub impl Show for BGContinuedProcessingTask
+pub impl IsBGContinuedProcessingTask for BGContinuedProcessingTask
+pub impl IsBGTask for BGContinuedProcessingTask
+pub impl @Foundation.IsNSObject for BGContinuedProcessingTask
+pub impl @Objc2Runtime.ObjCObject for BGContinuedProcessingTask
+
+pub struct BGContinuedProcessingTaskRequest(@Objc2Runtime.Object)
+pub fn BGContinuedProcessingTaskRequest::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn BGContinuedProcessingTaskRequest::access_instance_variables_directly_available() -> Bool
+pub fn BGContinuedProcessingTaskRequest::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn BGContinuedProcessingTaskRequest::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn BGContinuedProcessingTaskRequest::alloc_available() -> Bool
+pub fn BGContinuedProcessingTaskRequest::as_bgcontinuedprocessingtaskrequest(Self) -> Self
+pub fn BGContinuedProcessingTaskRequest::as_bgtaskrequest(Self) -> BGTaskRequest
+pub fn BGContinuedProcessingTaskRequest::as_nsobject(Self) -> @Foundation.NSObject
+pub fn BGContinuedProcessingTaskRequest::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] BGContinuedProcessingTaskRequest::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BGContinuedProcessingTaskRequest::automatically_notifies_observers_for_key_available() -> Bool
+pub fn BGContinuedProcessingTaskRequest::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BGContinuedProcessingTaskRequest::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn BGContinuedProcessingTaskRequest::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BGContinuedProcessingTaskRequest::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] BGContinuedProcessingTaskRequest::cast(S) -> Self?
+pub fn BGContinuedProcessingTaskRequest::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn BGContinuedProcessingTaskRequest::class_available() -> Bool
+pub fn BGContinuedProcessingTaskRequest::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn BGContinuedProcessingTaskRequest::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn BGContinuedProcessingTaskRequest::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn BGContinuedProcessingTaskRequest::class_for_keyed_unarchiver_available() -> Bool
+pub fn BGContinuedProcessingTaskRequest::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BGContinuedProcessingTaskRequest::conforms_to_protocol_available() -> Bool
+pub fn BGContinuedProcessingTaskRequest::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn BGContinuedProcessingTaskRequest::debug_description_available() -> Bool
+pub fn BGContinuedProcessingTaskRequest::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn BGContinuedProcessingTaskRequest::description_available() -> Bool
+pub fn BGContinuedProcessingTaskRequest::equal(Self, Self) -> Bool
+pub fn BGContinuedProcessingTaskRequest::from_object(@Objc2Runtime.Object) -> Self
+pub fn BGContinuedProcessingTaskRequest::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn BGContinuedProcessingTaskRequest::hash_available() -> Bool
+pub fn BGContinuedProcessingTaskRequest::hash_combine(Self, Hasher) -> Unit
+pub fn BGContinuedProcessingTaskRequest::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn BGContinuedProcessingTaskRequest::init_available() -> Bool
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString, S3 : @Foundation.ToNSString] BGContinuedProcessingTaskRequest::init_with_identifier(Self, S, title~ : S2, subtitle~ : S3) -> Self raise @Objc2Runtime.CocoaError
+pub fn BGContinuedProcessingTaskRequest::init_with_identifier_available() -> Bool
+pub fn BGContinuedProcessingTaskRequest::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn BGContinuedProcessingTaskRequest::initialize_available() -> Bool
+pub fn BGContinuedProcessingTaskRequest::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn BGContinuedProcessingTaskRequest::instance_method_signature_for_selector_available() -> Bool
+pub fn BGContinuedProcessingTaskRequest::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BGContinuedProcessingTaskRequest::instances_respond_to_selector_available() -> Bool
+pub fn BGContinuedProcessingTaskRequest::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BGContinuedProcessingTaskRequest::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] BGContinuedProcessingTaskRequest::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn BGContinuedProcessingTaskRequest::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn BGContinuedProcessingTaskRequest::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn BGContinuedProcessingTaskRequest::load_available() -> Bool
+pub fn BGContinuedProcessingTaskRequest::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn BGContinuedProcessingTaskRequest::new_available() -> Bool
+pub fn BGContinuedProcessingTaskRequest::not_equal(Self, Self) -> Bool
+pub fn BGContinuedProcessingTaskRequest::output(Self, &Logger) -> Unit
+pub fn BGContinuedProcessingTaskRequest::required_resources(Self) -> @Objc2Runtime.Bitflags[BGContinuedProcessingTaskRequestResources] raise @Objc2Runtime.CocoaError
+pub fn BGContinuedProcessingTaskRequest::required_resources_available() -> Bool
+pub fn BGContinuedProcessingTaskRequest::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BGContinuedProcessingTaskRequest::resolve_class_method_available() -> Bool
+pub fn BGContinuedProcessingTaskRequest::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BGContinuedProcessingTaskRequest::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] BGContinuedProcessingTaskRequest::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BGContinuedProcessingTaskRequest::set_keys_available() -> Bool
+pub fn BGContinuedProcessingTaskRequest::set_required_resources(Self, @Objc2Runtime.Bitflags[BGContinuedProcessingTaskRequestResources]) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BGContinuedProcessingTaskRequest::set_required_resources_available() -> Bool
+pub fn BGContinuedProcessingTaskRequest::set_strategy(Self, BGContinuedProcessingTaskRequestSubmissionStrategy) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BGContinuedProcessingTaskRequest::set_strategy_available() -> Bool
+pub fn[S : @Foundation.ToNSString] BGContinuedProcessingTaskRequest::set_subtitle(Self, S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BGContinuedProcessingTaskRequest::set_subtitle_available() -> Bool
+pub fn[S : @Foundation.ToNSString] BGContinuedProcessingTaskRequest::set_title(Self, S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BGContinuedProcessingTaskRequest::set_title_available() -> Bool
+pub fn BGContinuedProcessingTaskRequest::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BGContinuedProcessingTaskRequest::set_version_available() -> Bool
+pub fn BGContinuedProcessingTaskRequest::static_class() -> @Objc2Runtime.Class?
+pub fn BGContinuedProcessingTaskRequest::strategy(Self) -> BGContinuedProcessingTaskRequestSubmissionStrategy raise @Objc2Runtime.CocoaError
+pub fn BGContinuedProcessingTaskRequest::strategy_available() -> Bool
+pub fn BGContinuedProcessingTaskRequest::subtitle(Self) -> String raise @Objc2Runtime.CocoaError
+pub fn BGContinuedProcessingTaskRequest::subtitle_available() -> Bool
+pub fn BGContinuedProcessingTaskRequest::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn BGContinuedProcessingTaskRequest::superclass_available() -> Bool
+pub fn BGContinuedProcessingTaskRequest::tap(Self, (Self) -> Unit) -> Self
+pub fn BGContinuedProcessingTaskRequest::title(Self) -> String raise @Objc2Runtime.CocoaError
+pub fn BGContinuedProcessingTaskRequest::title_available() -> Bool
+pub fn BGContinuedProcessingTaskRequest::to_string(Self) -> String
+pub fn BGContinuedProcessingTaskRequest::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn BGContinuedProcessingTaskRequest::use_stored_accessor_available() -> Bool
+pub fn BGContinuedProcessingTaskRequest::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn BGContinuedProcessingTaskRequest::version_available() -> Bool
+pub impl Eq for BGContinuedProcessingTaskRequest
+pub impl Hash for BGContinuedProcessingTaskRequest
+pub impl Show for BGContinuedProcessingTaskRequest
+pub impl IsBGContinuedProcessingTaskRequest for BGContinuedProcessingTaskRequest
+pub impl IsBGTaskRequest for BGContinuedProcessingTaskRequest
+pub impl @Foundation.IsNSObject for BGContinuedProcessingTaskRequest
+pub impl @Objc2Runtime.ObjCObject for BGContinuedProcessingTaskRequest
+
+pub enum BGContinuedProcessingTaskRequestResources {
+}
+pub fn BGContinuedProcessingTaskRequestResources::default() -> @Objc2Runtime.Bitflags[Self]
+pub fn BGContinuedProcessingTaskRequestResources::gpu() -> @Objc2Runtime.Bitflags[Self]
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct BGContinuedProcessingTaskRequestSubmissionStrategy(Int64)
+pub fn BGContinuedProcessingTaskRequestSubmissionStrategy::compare(Self, Self) -> Int32
+pub fn BGContinuedProcessingTaskRequestSubmissionStrategy::equal(Self, Self) -> Bool
+pub fn BGContinuedProcessingTaskRequestSubmissionStrategy::fail() -> Self
+pub fn BGContinuedProcessingTaskRequestSubmissionStrategy::from_raw(Int64) -> Self
+pub fn BGContinuedProcessingTaskRequestSubmissionStrategy::hash(Self) -> Int32
+pub fn BGContinuedProcessingTaskRequestSubmissionStrategy::hash_combine(Self, Hasher) -> Unit
+pub fn BGContinuedProcessingTaskRequestSubmissionStrategy::not_equal(Self, Self) -> Bool
+pub fn BGContinuedProcessingTaskRequestSubmissionStrategy::op_ge(Self, Self) -> Bool
+pub fn BGContinuedProcessingTaskRequestSubmissionStrategy::op_gt(Self, Self) -> Bool
+pub fn BGContinuedProcessingTaskRequestSubmissionStrategy::op_le(Self, Self) -> Bool
+pub fn BGContinuedProcessingTaskRequestSubmissionStrategy::op_lt(Self, Self) -> Bool
+pub fn BGContinuedProcessingTaskRequestSubmissionStrategy::output(Self, &Logger) -> Unit
+pub fn BGContinuedProcessingTaskRequestSubmissionStrategy::queue() -> Self
+pub fn BGContinuedProcessingTaskRequestSubmissionStrategy::to_raw(Self) -> Int64
+pub fn BGContinuedProcessingTaskRequestSubmissionStrategy::to_repr(Self) -> @debug.Repr
+pub fn BGContinuedProcessingTaskRequestSubmissionStrategy::to_string(Self) -> String
+pub impl Show for BGContinuedProcessingTaskRequestSubmissionStrategy
+pub impl @Objc2Runtime.CEnum for BGContinuedProcessingTaskRequestSubmissionStrategy
+
+pub struct BGHealthResearchTask(@Objc2Runtime.Object)
+pub fn BGHealthResearchTask::access_instance_variables_directly() -> Bool
+pub fn BGHealthResearchTask::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn BGHealthResearchTask::alloc() -> Self
+pub fn BGHealthResearchTask::as_bghealthresearchtask(Self) -> Self
+pub fn BGHealthResearchTask::as_bgprocessingtask(Self) -> BGProcessingTask
+pub fn BGHealthResearchTask::as_bgtask(Self) -> BGTask
+pub fn BGHealthResearchTask::as_nsobject(Self) -> @Foundation.NSObject
+pub fn BGHealthResearchTask::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] BGHealthResearchTask::automatically_notifies_observers_for_key(S) -> Bool
+pub fn BGHealthResearchTask::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn BGHealthResearchTask::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] BGHealthResearchTask::cast(S) -> Self?
+pub fn BGHealthResearchTask::class() -> @Objc2Runtime.Class
+pub fn BGHealthResearchTask::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn BGHealthResearchTask::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn BGHealthResearchTask::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn BGHealthResearchTask::debug_description() -> String?
+pub fn BGHealthResearchTask::description() -> String?
+pub fn BGHealthResearchTask::equal(Self, Self) -> Bool
+pub fn BGHealthResearchTask::from_object(@Objc2Runtime.Object) -> Self
+pub fn BGHealthResearchTask::hash() -> UInt64
+pub fn BGHealthResearchTask::hash_combine(Self, Hasher) -> Unit
+pub fn BGHealthResearchTask::init(Self) -> Self
+pub fn BGHealthResearchTask::initialize() -> Unit
+pub fn BGHealthResearchTask::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn BGHealthResearchTask::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn BGHealthResearchTask::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] BGHealthResearchTask::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn BGHealthResearchTask::load() -> Unit
+pub fn BGHealthResearchTask::new() -> Self
+pub fn BGHealthResearchTask::not_equal(Self, Self) -> Bool
+pub fn BGHealthResearchTask::output(Self, &Logger) -> Unit
+pub fn BGHealthResearchTask::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn BGHealthResearchTask::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] BGHealthResearchTask::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn BGHealthResearchTask::set_version(Int64) -> Unit
+pub fn BGHealthResearchTask::static_class() -> @Objc2Runtime.Class?
+pub fn BGHealthResearchTask::superclass() -> @Objc2Runtime.Class
+pub fn BGHealthResearchTask::tap(Self, (Self) -> Unit) -> Self
+pub fn BGHealthResearchTask::to_string(Self) -> String
+pub fn BGHealthResearchTask::use_stored_accessor() -> Bool
+pub fn BGHealthResearchTask::version() -> Int64
+pub impl Eq for BGHealthResearchTask
+pub impl Hash for BGHealthResearchTask
+pub impl Show for BGHealthResearchTask
+pub impl IsBGHealthResearchTask for BGHealthResearchTask
+pub impl IsBGProcessingTask for BGHealthResearchTask
+pub impl IsBGTask for BGHealthResearchTask
+pub impl @Foundation.IsNSObject for BGHealthResearchTask
+pub impl @Objc2Runtime.ObjCObject for BGHealthResearchTask
+
+pub struct BGHealthResearchTaskRequest(@Objc2Runtime.Object)
+pub fn BGHealthResearchTaskRequest::access_instance_variables_directly() -> Bool
+pub fn BGHealthResearchTaskRequest::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn BGHealthResearchTaskRequest::alloc() -> Self
+pub fn BGHealthResearchTaskRequest::as_bghealthresearchtaskrequest(Self) -> Self
+pub fn BGHealthResearchTaskRequest::as_bgprocessingtaskrequest(Self) -> BGProcessingTaskRequest
+pub fn BGHealthResearchTaskRequest::as_bgtaskrequest(Self) -> BGTaskRequest
+pub fn BGHealthResearchTaskRequest::as_nsobject(Self) -> @Foundation.NSObject
+pub fn BGHealthResearchTaskRequest::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] BGHealthResearchTaskRequest::automatically_notifies_observers_for_key(S) -> Bool
+pub fn BGHealthResearchTaskRequest::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn BGHealthResearchTaskRequest::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] BGHealthResearchTaskRequest::cast(S) -> Self?
+pub fn BGHealthResearchTaskRequest::class() -> @Objc2Runtime.Class
+pub fn BGHealthResearchTaskRequest::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn BGHealthResearchTaskRequest::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn BGHealthResearchTaskRequest::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn BGHealthResearchTaskRequest::debug_description() -> String?
+pub fn BGHealthResearchTaskRequest::description() -> String?
+pub fn BGHealthResearchTaskRequest::equal(Self, Self) -> Bool
+pub fn BGHealthResearchTaskRequest::from_object(@Objc2Runtime.Object) -> Self
+pub fn BGHealthResearchTaskRequest::hash() -> UInt64
+pub fn BGHealthResearchTaskRequest::hash_combine(Self, Hasher) -> Unit
+pub fn BGHealthResearchTaskRequest::init(Self) -> Self
+pub fn[S : @Foundation.ToNSString] BGHealthResearchTaskRequest::init_with_identifier(Self, S) -> Self
+pub fn BGHealthResearchTaskRequest::initialize() -> Unit
+pub fn BGHealthResearchTaskRequest::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn BGHealthResearchTaskRequest::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn BGHealthResearchTaskRequest::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] BGHealthResearchTaskRequest::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn BGHealthResearchTaskRequest::load() -> Unit
+pub fn BGHealthResearchTaskRequest::new() -> Self
+pub fn[S : @Foundation.ToNSString] BGHealthResearchTaskRequest::new_with_identifier(S) -> Self
+pub fn BGHealthResearchTaskRequest::not_equal(Self, Self) -> Bool
+pub fn BGHealthResearchTaskRequest::output(Self, &Logger) -> Unit
+pub fn BGHealthResearchTaskRequest::protection_type_of_required_data(Self) -> String
+pub fn BGHealthResearchTaskRequest::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn BGHealthResearchTaskRequest::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] BGHealthResearchTaskRequest::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn[S : @Foundation.ToNSString] BGHealthResearchTaskRequest::set_protection_type_of_required_data(Self, S) -> Unit
+pub fn BGHealthResearchTaskRequest::set_version(Int64) -> Unit
+pub fn BGHealthResearchTaskRequest::static_class() -> @Objc2Runtime.Class?
+pub fn BGHealthResearchTaskRequest::superclass() -> @Objc2Runtime.Class
+pub fn BGHealthResearchTaskRequest::tap(Self, (Self) -> Unit) -> Self
+pub fn BGHealthResearchTaskRequest::to_string(Self) -> String
+pub fn BGHealthResearchTaskRequest::use_stored_accessor() -> Bool
+pub fn BGHealthResearchTaskRequest::version() -> Int64
+pub impl Eq for BGHealthResearchTaskRequest
+pub impl Hash for BGHealthResearchTaskRequest
+pub impl Show for BGHealthResearchTaskRequest
+pub impl IsBGHealthResearchTaskRequest for BGHealthResearchTaskRequest
+pub impl IsBGProcessingTaskRequest for BGHealthResearchTaskRequest
+pub impl IsBGTaskRequest for BGHealthResearchTaskRequest
+pub impl @Foundation.IsNSObject for BGHealthResearchTaskRequest
+pub impl @Objc2Runtime.ObjCObject for BGHealthResearchTaskRequest
+
+pub struct BGProcessingTask(@Objc2Runtime.Object)
+pub fn BGProcessingTask::access_instance_variables_directly() -> Bool
+pub fn BGProcessingTask::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn BGProcessingTask::alloc() -> Self
+pub fn BGProcessingTask::as_bgprocessingtask(Self) -> Self
+pub fn BGProcessingTask::as_bgtask(Self) -> BGTask
+pub fn BGProcessingTask::as_nsobject(Self) -> @Foundation.NSObject
+pub fn BGProcessingTask::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] BGProcessingTask::automatically_notifies_observers_for_key(S) -> Bool
+pub fn BGProcessingTask::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn BGProcessingTask::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] BGProcessingTask::cast(S) -> Self?
+pub fn BGProcessingTask::class() -> @Objc2Runtime.Class
+pub fn BGProcessingTask::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn BGProcessingTask::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn BGProcessingTask::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn BGProcessingTask::debug_description() -> String?
+pub fn BGProcessingTask::description() -> String?
+pub fn BGProcessingTask::equal(Self, Self) -> Bool
+pub fn BGProcessingTask::from_object(@Objc2Runtime.Object) -> Self
+pub fn BGProcessingTask::hash() -> UInt64
+pub fn BGProcessingTask::hash_combine(Self, Hasher) -> Unit
+pub fn BGProcessingTask::init(Self) -> Self
+pub fn BGProcessingTask::initialize() -> Unit
+pub fn BGProcessingTask::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn BGProcessingTask::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn BGProcessingTask::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] BGProcessingTask::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn BGProcessingTask::load() -> Unit
+pub fn BGProcessingTask::new() -> Self
+pub fn BGProcessingTask::not_equal(Self, Self) -> Bool
+pub fn BGProcessingTask::output(Self, &Logger) -> Unit
+pub fn BGProcessingTask::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn BGProcessingTask::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] BGProcessingTask::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn BGProcessingTask::set_version(Int64) -> Unit
+pub fn BGProcessingTask::static_class() -> @Objc2Runtime.Class?
+pub fn BGProcessingTask::superclass() -> @Objc2Runtime.Class
+pub fn BGProcessingTask::tap(Self, (Self) -> Unit) -> Self
+pub fn BGProcessingTask::to_string(Self) -> String
+pub fn BGProcessingTask::use_stored_accessor() -> Bool
+pub fn BGProcessingTask::version() -> Int64
+pub impl Eq for BGProcessingTask
+pub impl Hash for BGProcessingTask
+pub impl Show for BGProcessingTask
+pub impl IsBGProcessingTask for BGProcessingTask
+pub impl IsBGTask for BGProcessingTask
+pub impl @Foundation.IsNSObject for BGProcessingTask
+pub impl @Objc2Runtime.ObjCObject for BGProcessingTask
+
+pub struct BGProcessingTaskRequest(@Objc2Runtime.Object)
+pub fn BGProcessingTaskRequest::access_instance_variables_directly() -> Bool
+pub fn BGProcessingTaskRequest::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn BGProcessingTaskRequest::alloc() -> Self
+pub fn BGProcessingTaskRequest::as_bgprocessingtaskrequest(Self) -> Self
+pub fn BGProcessingTaskRequest::as_bgtaskrequest(Self) -> BGTaskRequest
+pub fn BGProcessingTaskRequest::as_nsobject(Self) -> @Foundation.NSObject
+pub fn BGProcessingTaskRequest::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] BGProcessingTaskRequest::automatically_notifies_observers_for_key(S) -> Bool
+pub fn BGProcessingTaskRequest::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn BGProcessingTaskRequest::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] BGProcessingTaskRequest::cast(S) -> Self?
+pub fn BGProcessingTaskRequest::class() -> @Objc2Runtime.Class
+pub fn BGProcessingTaskRequest::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn BGProcessingTaskRequest::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn BGProcessingTaskRequest::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn BGProcessingTaskRequest::debug_description() -> String?
+pub fn BGProcessingTaskRequest::description() -> String?
+pub fn BGProcessingTaskRequest::equal(Self, Self) -> Bool
+pub fn BGProcessingTaskRequest::from_object(@Objc2Runtime.Object) -> Self
+pub fn BGProcessingTaskRequest::hash() -> UInt64
+pub fn BGProcessingTaskRequest::hash_combine(Self, Hasher) -> Unit
+pub fn BGProcessingTaskRequest::init(Self) -> Self
+pub fn[S : @Foundation.ToNSString] BGProcessingTaskRequest::init_with_identifier(Self, S) -> Self
+pub fn BGProcessingTaskRequest::initialize() -> Unit
+pub fn BGProcessingTaskRequest::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn BGProcessingTaskRequest::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn BGProcessingTaskRequest::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] BGProcessingTaskRequest::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn BGProcessingTaskRequest::load() -> Unit
+pub fn BGProcessingTaskRequest::new() -> Self
+pub fn[S : @Foundation.ToNSString] BGProcessingTaskRequest::new_with_identifier(S) -> Self
+pub fn BGProcessingTaskRequest::not_equal(Self, Self) -> Bool
+pub fn BGProcessingTaskRequest::output(Self, &Logger) -> Unit
+pub fn BGProcessingTaskRequest::requires_external_power(Self) -> Bool
+pub fn BGProcessingTaskRequest::requires_network_connectivity(Self) -> Bool
+pub fn BGProcessingTaskRequest::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn BGProcessingTaskRequest::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] BGProcessingTaskRequest::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn BGProcessingTaskRequest::set_requires_external_power(Self, Bool) -> Unit
+pub fn BGProcessingTaskRequest::set_requires_network_connectivity(Self, Bool) -> Unit
+pub fn BGProcessingTaskRequest::set_version(Int64) -> Unit
+pub fn BGProcessingTaskRequest::static_class() -> @Objc2Runtime.Class?
+pub fn BGProcessingTaskRequest::superclass() -> @Objc2Runtime.Class
+pub fn BGProcessingTaskRequest::tap(Self, (Self) -> Unit) -> Self
+pub fn BGProcessingTaskRequest::to_string(Self) -> String
+pub fn BGProcessingTaskRequest::use_stored_accessor() -> Bool
+pub fn BGProcessingTaskRequest::version() -> Int64
+pub impl Eq for BGProcessingTaskRequest
+pub impl Hash for BGProcessingTaskRequest
+pub impl Show for BGProcessingTaskRequest
+pub impl IsBGProcessingTaskRequest for BGProcessingTaskRequest
+pub impl IsBGTaskRequest for BGProcessingTaskRequest
+pub impl @Foundation.IsNSObject for BGProcessingTaskRequest
+pub impl @Objc2Runtime.ObjCObject for BGProcessingTaskRequest
+
+pub struct BGTask(@Objc2Runtime.Object)
+pub fn BGTask::access_instance_variables_directly() -> Bool
+pub fn BGTask::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn BGTask::alloc() -> Self
+pub fn BGTask::as_bgtask(Self) -> Self
+pub fn BGTask::as_nsobject(Self) -> @Foundation.NSObject
+pub fn BGTask::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] BGTask::automatically_notifies_observers_for_key(S) -> Bool
+pub fn BGTask::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn BGTask::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] BGTask::cast(S) -> Self?
+pub fn BGTask::class() -> @Objc2Runtime.Class
+pub fn BGTask::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn BGTask::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn BGTask::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn BGTask::debug_description() -> String?
+pub fn BGTask::description() -> String?
+pub fn BGTask::equal(Self, Self) -> Bool
+pub fn BGTask::expiration_handler(Self) -> @Objc2Runtime.Block?
+pub fn BGTask::from_object(@Objc2Runtime.Object) -> Self
+pub fn BGTask::hash() -> UInt64
+pub fn BGTask::hash_combine(Self, Hasher) -> Unit
+pub fn BGTask::identifier(Self) -> String
+pub fn BGTask::initialize() -> Unit
+pub fn BGTask::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn BGTask::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn BGTask::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] BGTask::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn BGTask::load() -> Unit
+pub fn BGTask::not_equal(Self, Self) -> Bool
+pub fn BGTask::output(Self, &Logger) -> Unit
+pub fn BGTask::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn BGTask::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn BGTask::set_expiration_handler(Self, () -> Unit) -> Unit
+pub fn BGTask::set_expiration_handler_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn[S : @Foundation.ToNSString] BGTask::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn BGTask::set_task_completed_with_success(Self, Bool) -> Unit
+pub fn BGTask::set_version(Int64) -> Unit
+pub fn BGTask::static_class() -> @Objc2Runtime.Class?
+pub fn BGTask::superclass() -> @Objc2Runtime.Class
+pub fn BGTask::tap(Self, (Self) -> Unit) -> Self
+pub fn BGTask::to_string(Self) -> String
+pub fn BGTask::use_stored_accessor() -> Bool
+pub fn BGTask::version() -> Int64
+pub impl Eq for BGTask
+pub impl Hash for BGTask
+pub impl Show for BGTask
+pub impl IsBGTask for BGTask
+pub impl @Foundation.IsNSObject for BGTask
+pub impl @Objc2Runtime.ObjCObject for BGTask
+
+pub struct BGTaskRequest(@Objc2Runtime.Object)
+pub fn BGTaskRequest::access_instance_variables_directly() -> Bool
+pub fn BGTaskRequest::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn BGTaskRequest::alloc() -> Self
+pub fn BGTaskRequest::as_bgtaskrequest(Self) -> Self
+pub fn BGTaskRequest::as_nsobject(Self) -> @Foundation.NSObject
+pub fn BGTaskRequest::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] BGTaskRequest::automatically_notifies_observers_for_key(S) -> Bool
+pub fn BGTaskRequest::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn BGTaskRequest::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] BGTaskRequest::cast(S) -> Self?
+pub fn BGTaskRequest::class() -> @Objc2Runtime.Class
+pub fn BGTaskRequest::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn BGTaskRequest::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn BGTaskRequest::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn BGTaskRequest::debug_description() -> String?
+pub fn BGTaskRequest::description() -> String?
+pub fn BGTaskRequest::earliest_begin_date(Self) -> @Foundation.NSDate?
+pub fn BGTaskRequest::equal(Self, Self) -> Bool
+pub fn BGTaskRequest::from_object(@Objc2Runtime.Object) -> Self
+pub fn BGTaskRequest::hash() -> UInt64
+pub fn BGTaskRequest::hash_combine(Self, Hasher) -> Unit
+pub fn BGTaskRequest::identifier(Self) -> String
+pub fn BGTaskRequest::initialize() -> Unit
+pub fn BGTaskRequest::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn BGTaskRequest::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn BGTaskRequest::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] BGTaskRequest::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn BGTaskRequest::load() -> Unit
+pub fn BGTaskRequest::not_equal(Self, Self) -> Bool
+pub fn BGTaskRequest::output(Self, &Logger) -> Unit
+pub fn BGTaskRequest::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn BGTaskRequest::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn BGTaskRequest::set_earliest_begin_date(Self, @Foundation.NSDate?) -> Unit
+pub fn[S : @Foundation.ToNSString] BGTaskRequest::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn BGTaskRequest::set_version(Int64) -> Unit
+pub fn BGTaskRequest::static_class() -> @Objc2Runtime.Class?
+pub fn BGTaskRequest::superclass() -> @Objc2Runtime.Class
+pub fn BGTaskRequest::tap(Self, (Self) -> Unit) -> Self
+pub fn BGTaskRequest::to_string(Self) -> String
+pub fn BGTaskRequest::use_stored_accessor() -> Bool
+pub fn BGTaskRequest::version() -> Int64
+pub impl Eq for BGTaskRequest
+pub impl Hash for BGTaskRequest
+pub impl Show for BGTaskRequest
+pub impl IsBGTaskRequest for BGTaskRequest
+pub impl @Foundation.IsNSObject for BGTaskRequest
+pub impl @Objc2Runtime.ObjCObject for BGTaskRequest
+
+pub struct BGTaskScheduler(@Objc2Runtime.Object)
+pub fn BGTaskScheduler::access_instance_variables_directly() -> Bool
+pub fn BGTaskScheduler::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn BGTaskScheduler::alloc() -> Self
+pub fn BGTaskScheduler::as_bgtaskscheduler(Self) -> Self
+pub fn BGTaskScheduler::as_nsobject(Self) -> @Foundation.NSObject
+pub fn BGTaskScheduler::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] BGTaskScheduler::automatically_notifies_observers_for_key(S) -> Bool
+pub fn BGTaskScheduler::cancel_all_task_requests(Self) -> Unit
+pub fn BGTaskScheduler::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn BGTaskScheduler::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Foundation.ToNSString] BGTaskScheduler::cancel_task_request_with_identifier(Self, S) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] BGTaskScheduler::cast(S) -> Self?
+pub fn BGTaskScheduler::class() -> @Objc2Runtime.Class
+pub fn BGTaskScheduler::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn BGTaskScheduler::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn BGTaskScheduler::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn BGTaskScheduler::debug_description() -> String?
+pub fn BGTaskScheduler::description() -> String?
+pub fn BGTaskScheduler::equal(Self, Self) -> Bool
+pub fn BGTaskScheduler::from_object(@Objc2Runtime.Object) -> Self
+pub fn BGTaskScheduler::get_pending_task_requests(Self, (@Foundation.NSArray) -> Unit) -> Unit
+pub async fn BGTaskScheduler::get_pending_task_requests_async(Self) -> @Foundation.NSArray? raise @Objc2Runtime.CocoaError
+pub fn BGTaskScheduler::get_pending_task_requests_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn BGTaskScheduler::hash() -> UInt64
+pub fn BGTaskScheduler::hash_combine(Self, Hasher) -> Unit
+pub fn BGTaskScheduler::initialize() -> Unit
+pub fn BGTaskScheduler::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn BGTaskScheduler::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn BGTaskScheduler::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] BGTaskScheduler::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn BGTaskScheduler::load() -> Unit
+pub fn BGTaskScheduler::not_equal(Self, Self) -> Bool
+pub fn BGTaskScheduler::output(Self, &Logger) -> Unit
+pub fn[S : @Foundation.ToNSString] BGTaskScheduler::register_for_task_with_identifier(Self, S, using_queue~ : @Dispatch.DispatchQueue?, launch_handler~ : (BGTask) -> Unit) -> Bool
+pub fn[S : @Foundation.ToNSString] BGTaskScheduler::register_for_task_with_identifier_raw(Self, S, using_queue~ : @Dispatch.DispatchQueue?, launch_handler~ : @Objc2Runtime.Block) -> Bool
+pub fn BGTaskScheduler::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn BGTaskScheduler::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] BGTaskScheduler::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn BGTaskScheduler::set_version(Int64) -> Unit
+pub fn BGTaskScheduler::shared_scheduler() -> Self
+pub fn BGTaskScheduler::static_class() -> @Objc2Runtime.Class?
+pub fn BGTaskScheduler::submit_task_request(Self, BGTaskRequest) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn BGTaskScheduler::submit_task_request_async(Self, BGTaskRequest) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BGTaskScheduler::submit_task_request_async_available() -> Bool
+pub fn BGTaskScheduler::submit_task_request_completion_handler(Self, BGTaskRequest, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BGTaskScheduler::submit_task_request_completion_handler_raw(Self, BGTaskRequest, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BGTaskScheduler::submit_task_request_completion_handler_raw_available() -> Bool
+pub fn BGTaskScheduler::superclass() -> @Objc2Runtime.Class
+pub fn BGTaskScheduler::supported_resources() -> @Objc2Runtime.Bitflags[BGContinuedProcessingTaskRequestResources] raise @Objc2Runtime.CocoaError
+pub fn BGTaskScheduler::supported_resources_available() -> Bool
+pub fn BGTaskScheduler::tap(Self, (Self) -> Unit) -> Self
+pub fn BGTaskScheduler::to_string(Self) -> String
+pub fn BGTaskScheduler::use_stored_accessor() -> Bool
+pub fn BGTaskScheduler::version() -> Int64
+pub impl Eq for BGTaskScheduler
+pub impl Hash for BGTaskScheduler
+pub impl Show for BGTaskScheduler
+pub impl IsBGTaskScheduler for BGTaskScheduler
+pub impl @Foundation.IsNSObject for BGTaskScheduler
+pub impl @Objc2Runtime.ObjCObject for BGTaskScheduler
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct BGTaskSchedulerErrorCode(Int64)
+pub fn BGTaskSchedulerErrorCode::compare(Self, Self) -> Int32
+pub fn BGTaskSchedulerErrorCode::equal(Self, Self) -> Bool
+pub fn BGTaskSchedulerErrorCode::from_raw(Int64) -> Self
+pub fn BGTaskSchedulerErrorCode::hash(Self) -> Int32
+pub fn BGTaskSchedulerErrorCode::hash_combine(Self, Hasher) -> Unit
+pub fn BGTaskSchedulerErrorCode::immediate_run_ineligible() -> Self
+pub fn BGTaskSchedulerErrorCode::not_equal(Self, Self) -> Bool
+pub fn BGTaskSchedulerErrorCode::not_permitted() -> Self
+pub fn BGTaskSchedulerErrorCode::op_ge(Self, Self) -> Bool
+pub fn BGTaskSchedulerErrorCode::op_gt(Self, Self) -> Bool
+pub fn BGTaskSchedulerErrorCode::op_le(Self, Self) -> Bool
+pub fn BGTaskSchedulerErrorCode::op_lt(Self, Self) -> Bool
+pub fn BGTaskSchedulerErrorCode::output(Self, &Logger) -> Unit
+pub fn BGTaskSchedulerErrorCode::to_raw(Self) -> Int64
+pub fn BGTaskSchedulerErrorCode::to_repr(Self) -> @debug.Repr
+pub fn BGTaskSchedulerErrorCode::to_string(Self) -> String
+pub fn BGTaskSchedulerErrorCode::too_many_pending_task_requests() -> Self
+pub fn BGTaskSchedulerErrorCode::unavailable() -> Self
+pub impl Show for BGTaskSchedulerErrorCode
+pub impl @Objc2Runtime.CEnum for BGTaskSchedulerErrorCode
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsBGAppRefreshTask {
+  fn as_bgapprefreshtask(Self) -> BGAppRefreshTask
+}
+
+pub(open) trait IsBGAppRefreshTaskRequest {
+  fn as_bgapprefreshtaskrequest(Self) -> BGAppRefreshTaskRequest
+}
+
+pub(open) trait IsBGContinuedProcessingTask {
+  fn as_bgcontinuedprocessingtask(Self) -> BGContinuedProcessingTask
+}
+
+pub(open) trait IsBGContinuedProcessingTaskRequest {
+  fn as_bgcontinuedprocessingtaskrequest(Self) -> BGContinuedProcessingTaskRequest
+}
+
+pub(open) trait IsBGHealthResearchTask {
+  fn as_bghealthresearchtask(Self) -> BGHealthResearchTask
+}
+
+pub(open) trait IsBGHealthResearchTaskRequest {
+  fn as_bghealthresearchtaskrequest(Self) -> BGHealthResearchTaskRequest
+}
+
+pub(open) trait IsBGProcessingTask {
+  fn as_bgprocessingtask(Self) -> BGProcessingTask
+}
+
+pub(open) trait IsBGProcessingTaskRequest {
+  fn as_bgprocessingtaskrequest(Self) -> BGProcessingTaskRequest
+}
+
+pub(open) trait IsBGTask {
+  fn as_bgtask(Self) -> BGTask
+}
+
+pub(open) trait IsBGTaskRequest {
+  fn as_bgtaskrequest(Self) -> BGTaskRequest
+}
+
+pub(open) trait IsBGTaskScheduler {
+  fn as_bgtaskscheduler(Self) -> BGTaskScheduler
+}

@@ -1,0 +1,292 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/LatentSemanticMapping"
+
+import {
+  "opraying/objc2/CoreFoundation",
+  "opraying/objc2/Objc2Runtime",
+}
+
+// Values
+pub fn adopt_lsmmap(LSMMap) -> LSMMap?
+
+pub fn adopt_lsmmap_retained(LSMMap) -> @Objc2Runtime.CFRetained[LSMMap]?
+
+pub fn adopt_lsmresult(LSMResult) -> LSMResult?
+
+pub fn adopt_lsmresult_retained(LSMResult) -> @Objc2Runtime.CFRetained[LSMResult]?
+
+pub fn adopt_lsmtext(LSMText) -> LSMText?
+
+pub fn adopt_lsmtext_retained(LSMText) -> @Objc2Runtime.CFRetained[LSMText]?
+
+pub let kLSMClusterAgglomerative : UInt32
+
+pub let kLSMClusterCategories : UInt32
+
+pub let kLSMClusterKMeans : UInt32
+
+pub let kLSMClusterTokens : UInt32
+
+pub let kLSMClusterWords : UInt32
+
+pub let kLSMMapBadCluster : Int32
+
+pub let kLSMMapBadPath : Int32
+
+pub let kLSMMapDiscardCounts : UInt32
+
+pub let kLSMMapHashText : UInt32
+
+pub let kLSMMapLoadMutable : UInt32
+
+pub let kLSMMapNoSuchCategory : Int32
+
+pub let kLSMMapOutOfState : Int32
+
+pub let kLSMMapOverflow : Int32
+
+pub let kLSMMapPairs : UInt32
+
+pub let kLSMMapTriplets : UInt32
+
+pub let kLSMMapWriteError : Int32
+
+pub let kLSMResultBestWords : UInt32
+
+pub let kLSMTextApplySpamHeuristics : UInt32
+
+pub let kLSMTextPreserveAcronyms : UInt32
+
+pub let kLSMTextPreserveCase : UInt32
+
+pub fn lsm_map_add_category(LSMMap) -> UInt32 raise @Objc2Runtime.CocoaError
+
+pub fn lsm_map_add_category_available() -> Bool
+
+pub fn lsm_map_add_text(LSMMap, LSMText, UInt32) -> Unit raise
+
+pub fn lsm_map_add_text_available() -> Bool
+
+pub fn lsm_map_add_text_status(LSMMap, LSMText, UInt32) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn lsm_map_add_text_status_available() -> Bool
+
+pub fn lsm_map_add_text_with_weight(LSMMap, LSMText, UInt32, Double) -> Unit raise
+
+pub fn lsm_map_add_text_with_weight_available() -> Bool
+
+pub fn lsm_map_add_text_with_weight_status(LSMMap, LSMText, UInt32, Double) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn lsm_map_add_text_with_weight_status_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFArray] lsm_map_apply_clusters(LSMMap, S) -> Unit raise
+
+pub fn lsm_map_apply_clusters_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFArray] lsm_map_apply_clusters_status(LSMMap, S) -> Int32
+
+pub fn lsm_map_compile(LSMMap) -> Unit raise
+
+pub fn lsm_map_compile_available() -> Bool
+
+pub fn lsm_map_compile_status(LSMMap) -> Int32
+
+pub fn[S : @Objc2Runtime.IsCFType] lsm_map_create(S, UInt64) -> @Objc2Runtime.CFRetained[LSMMap]? raise @Objc2Runtime.CocoaError
+
+pub fn lsm_map_create_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType] lsm_map_create_clusters(S, LSMMap, @CoreFoundation.CFArray?, Int64, UInt64) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError
+
+pub fn lsm_map_create_clusters_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType] lsm_map_create_from_url(S, @CoreFoundation.CFURL, UInt64) -> @Objc2Runtime.CFRetained[LSMMap]? raise @Objc2Runtime.CocoaError
+
+pub fn lsm_map_create_from_url_available() -> Bool
+
+pub fn lsm_map_get_category_count(LSMMap) -> Int64
+
+pub fn lsm_map_get_properties(LSMMap) -> @CoreFoundation.CFDictionary
+
+pub fn lsm_map_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError
+
+pub fn lsm_map_get_type_id_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFDictionary] lsm_map_set_properties(LSMMap, S) -> Unit
+
+pub fn lsm_map_set_stop_words(LSMMap, LSMText) -> Unit raise
+
+pub fn lsm_map_set_stop_words_available() -> Bool
+
+pub fn lsm_map_set_stop_words_status(LSMMap, LSMText) -> Int32
+
+pub fn lsm_map_start_training(LSMMap) -> Unit raise
+
+pub fn lsm_map_start_training_available() -> Bool
+
+pub fn lsm_map_start_training_status(LSMMap) -> Int32
+
+pub fn lsm_map_write_to_stream(LSMMap, LSMText?, @CoreFoundation.CFWriteStream, UInt64) -> Unit raise
+
+pub fn lsm_map_write_to_stream_available() -> Bool
+
+pub fn lsm_map_write_to_stream_status(LSMMap, LSMText?, @CoreFoundation.CFWriteStream, UInt64) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn lsm_map_write_to_stream_status_available() -> Bool
+
+pub fn lsm_map_write_to_url(LSMMap, @CoreFoundation.CFURL, UInt64) -> Unit raise
+
+pub fn lsm_map_write_to_url_available() -> Bool
+
+pub fn lsm_map_write_to_url_status(LSMMap, @CoreFoundation.CFURL, UInt64) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn lsm_map_write_to_url_status_available() -> Bool
+
+pub fn lsm_result_copy_token(LSMResult, Int64) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise @Objc2Runtime.CocoaError
+
+pub fn lsm_result_copy_token_available() -> Bool
+
+pub fn lsm_result_copy_token_cluster(LSMResult, Int64) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError
+
+pub fn lsm_result_copy_token_cluster_available() -> Bool
+
+pub fn lsm_result_copy_word(LSMResult, Int64) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError
+
+pub fn lsm_result_copy_word_available() -> Bool
+
+pub fn lsm_result_copy_word_cluster(LSMResult, Int64) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError
+
+pub fn lsm_result_copy_word_cluster_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType] lsm_result_create(S, LSMMap, LSMText, Int64, UInt64) -> @Objc2Runtime.CFRetained[LSMResult]? raise @Objc2Runtime.CocoaError
+
+pub fn lsm_result_create_available() -> Bool
+
+pub fn lsm_result_get_category(LSMResult, Int64) -> UInt32 raise @Objc2Runtime.CocoaError
+
+pub fn lsm_result_get_category_available() -> Bool
+
+pub fn lsm_result_get_count(LSMResult) -> Int64
+
+pub fn lsm_result_get_score(LSMResult, Int64) -> Double
+
+pub fn lsm_result_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError
+
+pub fn lsm_result_get_type_id_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFData] lsm_text_add_token(LSMText, S) -> Unit raise
+
+pub fn lsm_text_add_token_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFData] lsm_text_add_token_status(LSMText, S) -> Int32
+
+pub fn[S : @CoreFoundation.AsCFString] lsm_text_add_word(LSMText, S) -> Unit raise
+
+pub fn lsm_text_add_word_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] lsm_text_add_word_status(LSMText, S) -> Int32
+
+pub fn[S : @CoreFoundation.AsCFString] lsm_text_add_words(LSMText, S, @CoreFoundation.CFLocale?, UInt64) -> Unit raise
+
+pub fn lsm_text_add_words_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] lsm_text_add_words_status(LSMText, S, @CoreFoundation.CFLocale?, UInt64) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn lsm_text_add_words_status_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType] lsm_text_create(S, LSMMap) -> @Objc2Runtime.CFRetained[LSMText]? raise @Objc2Runtime.CocoaError
+
+pub fn lsm_text_create_available() -> Bool
+
+pub fn lsm_text_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError
+
+pub fn lsm_text_get_type_id_available() -> Bool
+
+pub fn lsmmap_as_cftype(LSMMap) -> @Objc2Runtime.CFType
+
+pub fn lsmtext_as_cftype(LSMText) -> @Objc2Runtime.CFType
+
+pub fn null_lsmmap() -> LSMMap
+
+pub fn null_lsmresult() -> LSMResult
+
+pub fn null_lsmtext() -> LSMText
+
+pub fn retain_lsmmap(LSMMap) -> @Objc2Runtime.CFRetained[LSMMap]?
+
+pub fn retain_lsmresult(LSMResult) -> @Objc2Runtime.CFRetained[LSMResult]?
+
+pub fn retain_lsmtext(LSMText) -> @Objc2Runtime.CFRetained[LSMText]?
+
+// Errors
+
+// Types and methods
+#external
+pub type LSMMap
+pub fn LSMMap::add_category(Self) -> UInt32 raise @Objc2Runtime.CocoaError
+pub fn LSMMap::add_text(Self, LSMText, UInt32) -> Unit raise
+pub fn LSMMap::add_text_with_weight(Self, LSMText, UInt32, Double) -> Unit raise
+pub fn[S : @CoreFoundation.AsCFArray] LSMMap::apply_clusters(Self, S) -> Unit raise
+pub fn LSMMap::as_cftype(Self) -> @Objc2Runtime.CFType
+pub fn LSMMap::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn LSMMap::category_count(Self) -> Int64
+pub fn LSMMap::compile(Self) -> Unit raise
+pub fn LSMMap::equal(Self, Self) -> Bool
+pub fn LSMMap::from_cftype(@Objc2Runtime.CFType) -> Self
+pub fn LSMMap::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn LSMMap::not_equal(Self, Self) -> Bool
+pub fn LSMMap::properties(Self) -> @CoreFoundation.CFDictionary
+pub fn[S : @CoreFoundation.AsCFDictionary] LSMMap::set_properties(Self, S) -> Unit
+pub fn LSMMap::set_stop_words(Self, LSMText) -> Unit raise
+pub fn LSMMap::start_training(Self) -> Unit raise
+pub fn LSMMap::try_from_cftype(@Objc2Runtime.CFType) -> Self?
+pub fn LSMMap::write_to_stream(Self, LSMText?, @CoreFoundation.CFWriteStream, UInt64) -> Unit raise
+pub fn LSMMap::write_to_url(Self, @CoreFoundation.CFURL, UInt64) -> Unit raise
+pub impl Eq for LSMMap
+pub impl @Objc2Runtime.IsCFType for LSMMap
+
+#external
+pub type LSMResult
+pub fn LSMResult::as_cftype(Self) -> @Objc2Runtime.CFType
+pub fn LSMResult::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn LSMResult::category(Self, Int64) -> UInt32 raise @Objc2Runtime.CocoaError
+pub fn LSMResult::copy_token(Self, Int64) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise @Objc2Runtime.CocoaError
+pub fn LSMResult::copy_token_cluster(Self, Int64) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError
+pub fn LSMResult::copy_word(Self, Int64) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError
+pub fn LSMResult::copy_word_cluster(Self, Int64) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError
+pub fn LSMResult::count(Self) -> Int64
+pub fn LSMResult::equal(Self, Self) -> Bool
+pub fn LSMResult::from_cftype(@Objc2Runtime.CFType) -> Self
+pub fn LSMResult::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn LSMResult::not_equal(Self, Self) -> Bool
+pub fn LSMResult::score(Self, Int64) -> Double
+pub fn LSMResult::try_from_cftype(@Objc2Runtime.CFType) -> Self?
+pub impl Eq for LSMResult
+pub impl @Objc2Runtime.IsCFType for LSMResult
+
+#external
+pub type LSMText
+pub fn[S : @CoreFoundation.AsCFData] LSMText::add_token(Self, S) -> Unit raise
+pub fn[S : @CoreFoundation.AsCFString] LSMText::add_word(Self, S) -> Unit raise
+pub fn[S : @CoreFoundation.AsCFString] LSMText::add_words(Self, S, @CoreFoundation.CFLocale?, UInt64) -> Unit raise
+pub fn LSMText::as_cftype(Self) -> @Objc2Runtime.CFType
+pub fn LSMText::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn LSMText::equal(Self, Self) -> Bool
+pub fn LSMText::from_cftype(@Objc2Runtime.CFType) -> Self
+pub fn LSMText::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn LSMText::not_equal(Self, Self) -> Bool
+pub fn LSMText::try_from_cftype(@Objc2Runtime.CFType) -> Self?
+pub impl Eq for LSMText
+pub impl @Objc2Runtime.IsCFType for LSMText
+
+// Type aliases
+pub using @Objc2Runtime {type CFType}
+
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits

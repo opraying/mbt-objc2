@@ -1,0 +1,787 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/OSLog"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Objc2Runtime",
+}
+
+// Values
+pub const OSLogEntryLogLevelDebug : Int64 = 1
+
+pub const OSLogEntryLogLevelError : Int64 = 4
+
+pub const OSLogEntryLogLevelFault : Int64 = 5
+
+pub const OSLogEntryLogLevelInfo : Int64 = 2
+
+pub const OSLogEntryLogLevelNotice : Int64 = 3
+
+pub const OSLogEntryLogLevelUndefined : Int64 = 0
+
+pub const OSLogEntrySignpostTypeEvent : Int64 = 3
+
+pub const OSLogEntrySignpostTypeIntervalBegin : Int64 = 1
+
+pub const OSLogEntrySignpostTypeIntervalEnd : Int64 = 2
+
+pub const OSLogEntrySignpostTypeUndefined : Int64 = 0
+
+pub const OSLogEntryStoreCategoryLongTerm1 : Int64 = 4
+
+pub const OSLogEntryStoreCategoryLongTerm14 : Int64 = 7
+
+pub const OSLogEntryStoreCategoryLongTerm3 : Int64 = 5
+
+pub const OSLogEntryStoreCategoryLongTerm30 : Int64 = 8
+
+pub const OSLogEntryStoreCategoryLongTerm7 : Int64 = 6
+
+pub const OSLogEntryStoreCategoryLongTermAuto : Int64 = 3
+
+pub const OSLogEntryStoreCategoryMetadata : Int64 = 1
+
+pub const OSLogEntryStoreCategoryShortTerm : Int64 = 2
+
+pub const OSLogEntryStoreCategoryUndefined : Int64 = 0
+
+pub const OSLogMessageComponentArgumentCategoryData : Int64 = 1
+
+pub const OSLogMessageComponentArgumentCategoryDouble : Int64 = 2
+
+pub const OSLogMessageComponentArgumentCategoryInt64 : Int64 = 3
+
+pub const OSLogMessageComponentArgumentCategoryString : Int64 = 4
+
+pub const OSLogMessageComponentArgumentCategoryUInt64 : Int64 = 5
+
+pub const OSLogMessageComponentArgumentCategoryUndefined : Int64 = 0
+
+pub const OSLogStoreCurrentProcessIdentifier : Int64 = 1
+
+pub const OSLogStoreSystem : Int64 = 0
+
+// Errors
+
+// Types and methods
+pub struct OSLogEntry(@Objc2Runtime.Object)
+pub fn OSLogEntry::access_instance_variables_directly() -> Bool
+pub fn OSLogEntry::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn OSLogEntry::alloc() -> Self
+pub fn OSLogEntry::as_nsobject(Self) -> @Foundation.NSObject
+pub fn OSLogEntry::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn OSLogEntry::as_object(Self) -> @Objc2Runtime.Object
+pub fn OSLogEntry::as_oslogentry(Self) -> Self
+pub fn[S : @Foundation.ToNSString] OSLogEntry::automatically_notifies_observers_for_key(S) -> Bool
+pub fn OSLogEntry::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn OSLogEntry::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] OSLogEntry::cast(S) -> Self?
+pub fn OSLogEntry::class() -> @Objc2Runtime.Class
+pub fn OSLogEntry::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn OSLogEntry::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn OSLogEntry::composed_message(Self) -> String
+pub fn OSLogEntry::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn OSLogEntry::date(Self) -> @Foundation.NSDate
+pub fn OSLogEntry::debug_description() -> String?
+pub fn OSLogEntry::description() -> String?
+pub fn OSLogEntry::equal(Self, Self) -> Bool
+pub fn OSLogEntry::from_object(@Objc2Runtime.Object) -> Self
+pub fn OSLogEntry::hash() -> UInt64
+pub fn OSLogEntry::hash_combine(Self, Hasher) -> Unit
+pub fn OSLogEntry::init(Self) -> Self
+pub fn OSLogEntry::initialize() -> Unit
+pub fn OSLogEntry::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn OSLogEntry::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn OSLogEntry::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] OSLogEntry::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn OSLogEntry::load() -> Unit
+pub fn OSLogEntry::new() -> Self
+pub fn OSLogEntry::not_equal(Self, Self) -> Bool
+pub fn OSLogEntry::output(Self, &Logger) -> Unit
+pub fn OSLogEntry::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn OSLogEntry::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] OSLogEntry::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn OSLogEntry::set_version(Int64) -> Unit
+pub fn OSLogEntry::static_class() -> @Objc2Runtime.Class?
+pub fn OSLogEntry::store_category(Self) -> OSLogEntryStoreCategory
+pub fn OSLogEntry::superclass() -> @Objc2Runtime.Class
+pub fn OSLogEntry::supports_secure_coding() -> Bool
+pub fn OSLogEntry::tap(Self, (Self) -> Unit) -> Self
+pub fn OSLogEntry::to_string(Self) -> String
+pub fn OSLogEntry::use_stored_accessor() -> Bool
+pub fn OSLogEntry::version() -> Int64
+pub impl Eq for OSLogEntry
+pub impl Hash for OSLogEntry
+pub impl Show for OSLogEntry
+pub impl @Foundation.IsNSObject for OSLogEntry
+pub impl IsOSLogEntry for OSLogEntry
+pub impl @Objc2Runtime.ObjCObject for OSLogEntry
+
+pub struct OSLogEntryActivity(@Objc2Runtime.Object)
+pub fn OSLogEntryActivity::access_instance_variables_directly() -> Bool
+pub fn OSLogEntryActivity::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn OSLogEntryActivity::alloc() -> Self
+pub fn OSLogEntryActivity::as_nsobject(Self) -> @Foundation.NSObject
+pub fn OSLogEntryActivity::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn OSLogEntryActivity::as_object(Self) -> @Objc2Runtime.Object
+pub fn OSLogEntryActivity::as_oslogentry(Self) -> OSLogEntry
+pub fn OSLogEntryActivity::as_oslogentryactivity(Self) -> Self
+pub fn OSLogEntryActivity::as_oslogentryfromprocess(Self) -> OSLogEntryFromProcess
+pub fn[S : @Foundation.ToNSString] OSLogEntryActivity::automatically_notifies_observers_for_key(S) -> Bool
+pub fn OSLogEntryActivity::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn OSLogEntryActivity::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] OSLogEntryActivity::cast(S) -> Self?
+pub fn OSLogEntryActivity::class() -> @Objc2Runtime.Class
+pub fn OSLogEntryActivity::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn OSLogEntryActivity::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn OSLogEntryActivity::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn OSLogEntryActivity::debug_description() -> String?
+pub fn OSLogEntryActivity::description() -> String?
+pub fn OSLogEntryActivity::equal(Self, Self) -> Bool
+pub fn OSLogEntryActivity::from_object(@Objc2Runtime.Object) -> Self
+pub fn OSLogEntryActivity::hash() -> UInt64
+pub fn OSLogEntryActivity::hash_combine(Self, Hasher) -> Unit
+pub fn OSLogEntryActivity::init(Self) -> Self
+pub fn OSLogEntryActivity::initialize() -> Unit
+pub fn OSLogEntryActivity::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn OSLogEntryActivity::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn OSLogEntryActivity::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] OSLogEntryActivity::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn OSLogEntryActivity::load() -> Unit
+pub fn OSLogEntryActivity::new() -> Self
+pub fn OSLogEntryActivity::not_equal(Self, Self) -> Bool
+pub fn OSLogEntryActivity::output(Self, &Logger) -> Unit
+pub fn OSLogEntryActivity::parent_activity_identifier(Self) -> UInt64
+pub fn OSLogEntryActivity::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn OSLogEntryActivity::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] OSLogEntryActivity::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn OSLogEntryActivity::set_version(Int64) -> Unit
+pub fn OSLogEntryActivity::static_class() -> @Objc2Runtime.Class?
+pub fn OSLogEntryActivity::superclass() -> @Objc2Runtime.Class
+pub fn OSLogEntryActivity::supports_secure_coding() -> Bool
+pub fn OSLogEntryActivity::tap(Self, (Self) -> Unit) -> Self
+pub fn OSLogEntryActivity::to_string(Self) -> String
+pub fn OSLogEntryActivity::use_stored_accessor() -> Bool
+pub fn OSLogEntryActivity::version() -> Int64
+pub impl Eq for OSLogEntryActivity
+pub impl Hash for OSLogEntryActivity
+pub impl Show for OSLogEntryActivity
+pub impl @Foundation.IsNSObject for OSLogEntryActivity
+pub impl IsOSLogEntry for OSLogEntryActivity
+pub impl IsOSLogEntryActivity for OSLogEntryActivity
+pub impl @Objc2Runtime.ObjCObject for OSLogEntryActivity
+
+pub struct OSLogEntryBoundary(@Objc2Runtime.Object)
+pub fn OSLogEntryBoundary::access_instance_variables_directly() -> Bool
+pub fn OSLogEntryBoundary::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn OSLogEntryBoundary::alloc() -> Self
+pub fn OSLogEntryBoundary::as_nsobject(Self) -> @Foundation.NSObject
+pub fn OSLogEntryBoundary::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn OSLogEntryBoundary::as_object(Self) -> @Objc2Runtime.Object
+pub fn OSLogEntryBoundary::as_oslogentry(Self) -> OSLogEntry
+pub fn OSLogEntryBoundary::as_oslogentryboundary(Self) -> Self
+pub fn[S : @Foundation.ToNSString] OSLogEntryBoundary::automatically_notifies_observers_for_key(S) -> Bool
+pub fn OSLogEntryBoundary::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn OSLogEntryBoundary::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] OSLogEntryBoundary::cast(S) -> Self?
+pub fn OSLogEntryBoundary::class() -> @Objc2Runtime.Class
+pub fn OSLogEntryBoundary::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn OSLogEntryBoundary::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn OSLogEntryBoundary::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn OSLogEntryBoundary::debug_description() -> String?
+pub fn OSLogEntryBoundary::description() -> String?
+pub fn OSLogEntryBoundary::equal(Self, Self) -> Bool
+pub fn OSLogEntryBoundary::from_object(@Objc2Runtime.Object) -> Self
+pub fn OSLogEntryBoundary::hash() -> UInt64
+pub fn OSLogEntryBoundary::hash_combine(Self, Hasher) -> Unit
+pub fn OSLogEntryBoundary::init(Self) -> Self
+pub fn OSLogEntryBoundary::initialize() -> Unit
+pub fn OSLogEntryBoundary::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn OSLogEntryBoundary::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn OSLogEntryBoundary::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] OSLogEntryBoundary::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn OSLogEntryBoundary::load() -> Unit
+pub fn OSLogEntryBoundary::new() -> Self
+pub fn OSLogEntryBoundary::not_equal(Self, Self) -> Bool
+pub fn OSLogEntryBoundary::output(Self, &Logger) -> Unit
+pub fn OSLogEntryBoundary::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn OSLogEntryBoundary::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] OSLogEntryBoundary::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn OSLogEntryBoundary::set_version(Int64) -> Unit
+pub fn OSLogEntryBoundary::static_class() -> @Objc2Runtime.Class?
+pub fn OSLogEntryBoundary::superclass() -> @Objc2Runtime.Class
+pub fn OSLogEntryBoundary::supports_secure_coding() -> Bool
+pub fn OSLogEntryBoundary::tap(Self, (Self) -> Unit) -> Self
+pub fn OSLogEntryBoundary::to_string(Self) -> String
+pub fn OSLogEntryBoundary::use_stored_accessor() -> Bool
+pub fn OSLogEntryBoundary::version() -> Int64
+pub impl Eq for OSLogEntryBoundary
+pub impl Hash for OSLogEntryBoundary
+pub impl Show for OSLogEntryBoundary
+pub impl @Foundation.IsNSObject for OSLogEntryBoundary
+pub impl IsOSLogEntry for OSLogEntryBoundary
+pub impl IsOSLogEntryBoundary for OSLogEntryBoundary
+pub impl @Objc2Runtime.ObjCObject for OSLogEntryBoundary
+
+pub struct OSLogEntryFromProcess(@Objc2Runtime.Object)
+pub fn OSLogEntryFromProcess::activity_identifier(Self) -> UInt64
+pub fn OSLogEntryFromProcess::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn OSLogEntryFromProcess::as_object(Self) -> @Objc2Runtime.Object
+pub fn OSLogEntryFromProcess::as_oslogentryfromprocess(Self) -> Self
+pub fn[S : @Objc2Runtime.ObjCObject] OSLogEntryFromProcess::cast(S) -> Self?
+pub fn OSLogEntryFromProcess::equal(Self, Self) -> Bool
+pub fn OSLogEntryFromProcess::from_object(@Objc2Runtime.Object) -> Self
+pub fn OSLogEntryFromProcess::hash(Self) -> Int32
+pub fn OSLogEntryFromProcess::hash_combine(Self, Hasher) -> Unit
+pub fn OSLogEntryFromProcess::not_equal(Self, Self) -> Bool
+pub fn OSLogEntryFromProcess::on_activity_identifier(@Objc2Runtime.ClassDecl, (Self) -> UInt64) -> @Objc2Runtime.ClassDecl
+pub fn OSLogEntryFromProcess::on_process(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSString?) -> @Objc2Runtime.ClassDecl
+pub fn OSLogEntryFromProcess::on_process_identifier(@Objc2Runtime.ClassDecl, (Self) -> Int32) -> @Objc2Runtime.ClassDecl
+pub fn OSLogEntryFromProcess::on_sender(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSString?) -> @Objc2Runtime.ClassDecl
+pub fn OSLogEntryFromProcess::on_thread_identifier(@Objc2Runtime.ClassDecl, (Self) -> UInt64) -> @Objc2Runtime.ClassDecl
+pub fn OSLogEntryFromProcess::output(Self, &Logger) -> Unit
+pub fn OSLogEntryFromProcess::process(Self) -> String
+pub fn OSLogEntryFromProcess::process_identifier(Self) -> Int32
+pub fn OSLogEntryFromProcess::sender(Self) -> String
+pub fn OSLogEntryFromProcess::static_class() -> @Objc2Runtime.Class?
+pub fn OSLogEntryFromProcess::tap(Self, (Self) -> Unit) -> Self
+pub fn OSLogEntryFromProcess::thread_identifier(Self) -> UInt64
+pub fn OSLogEntryFromProcess::to_string(Self) -> String
+pub impl Eq for OSLogEntryFromProcess
+pub impl Hash for OSLogEntryFromProcess
+pub impl Show for OSLogEntryFromProcess
+pub impl IsOSLogEntryFromProcess for OSLogEntryFromProcess
+pub impl @Objc2Runtime.ObjCObject for OSLogEntryFromProcess
+
+pub struct OSLogEntryLog(@Objc2Runtime.Object)
+pub fn OSLogEntryLog::access_instance_variables_directly() -> Bool
+pub fn OSLogEntryLog::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn OSLogEntryLog::alloc() -> Self
+pub fn OSLogEntryLog::as_nsobject(Self) -> @Foundation.NSObject
+pub fn OSLogEntryLog::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn OSLogEntryLog::as_object(Self) -> @Objc2Runtime.Object
+pub fn OSLogEntryLog::as_oslogentry(Self) -> OSLogEntry
+pub fn OSLogEntryLog::as_oslogentryfromprocess(Self) -> OSLogEntryFromProcess
+pub fn OSLogEntryLog::as_oslogentrylog(Self) -> Self
+pub fn OSLogEntryLog::as_oslogentrywithpayload(Self) -> OSLogEntryWithPayload
+pub fn[S : @Foundation.ToNSString] OSLogEntryLog::automatically_notifies_observers_for_key(S) -> Bool
+pub fn OSLogEntryLog::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn OSLogEntryLog::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] OSLogEntryLog::cast(S) -> Self?
+pub fn OSLogEntryLog::class() -> @Objc2Runtime.Class
+pub fn OSLogEntryLog::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn OSLogEntryLog::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn OSLogEntryLog::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn OSLogEntryLog::debug_description() -> String?
+pub fn OSLogEntryLog::description() -> String?
+pub fn OSLogEntryLog::equal(Self, Self) -> Bool
+pub fn OSLogEntryLog::from_object(@Objc2Runtime.Object) -> Self
+pub fn OSLogEntryLog::hash() -> UInt64
+pub fn OSLogEntryLog::hash_combine(Self, Hasher) -> Unit
+pub fn OSLogEntryLog::init(Self) -> Self
+pub fn OSLogEntryLog::initialize() -> Unit
+pub fn OSLogEntryLog::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn OSLogEntryLog::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn OSLogEntryLog::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] OSLogEntryLog::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn OSLogEntryLog::level(Self) -> OSLogEntryLogLevel
+pub fn OSLogEntryLog::load() -> Unit
+pub fn OSLogEntryLog::new() -> Self
+pub fn OSLogEntryLog::not_equal(Self, Self) -> Bool
+pub fn OSLogEntryLog::output(Self, &Logger) -> Unit
+pub fn OSLogEntryLog::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn OSLogEntryLog::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] OSLogEntryLog::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn OSLogEntryLog::set_version(Int64) -> Unit
+pub fn OSLogEntryLog::static_class() -> @Objc2Runtime.Class?
+pub fn OSLogEntryLog::superclass() -> @Objc2Runtime.Class
+pub fn OSLogEntryLog::supports_secure_coding() -> Bool
+pub fn OSLogEntryLog::tap(Self, (Self) -> Unit) -> Self
+pub fn OSLogEntryLog::to_string(Self) -> String
+pub fn OSLogEntryLog::use_stored_accessor() -> Bool
+pub fn OSLogEntryLog::version() -> Int64
+pub impl Eq for OSLogEntryLog
+pub impl Hash for OSLogEntryLog
+pub impl Show for OSLogEntryLog
+pub impl @Foundation.IsNSObject for OSLogEntryLog
+pub impl IsOSLogEntry for OSLogEntryLog
+pub impl IsOSLogEntryLog for OSLogEntryLog
+pub impl @Objc2Runtime.ObjCObject for OSLogEntryLog
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct OSLogEntryLogLevel(Int64)
+pub fn OSLogEntryLogLevel::compare(Self, Self) -> Int32
+pub fn OSLogEntryLogLevel::debug() -> Self
+pub fn OSLogEntryLogLevel::equal(Self, Self) -> Bool
+pub fn OSLogEntryLogLevel::error() -> Self
+pub fn OSLogEntryLogLevel::fault() -> Self
+pub fn OSLogEntryLogLevel::from_raw(Int64) -> Self
+pub fn OSLogEntryLogLevel::hash(Self) -> Int32
+pub fn OSLogEntryLogLevel::hash_combine(Self, Hasher) -> Unit
+pub fn OSLogEntryLogLevel::info() -> Self
+pub fn OSLogEntryLogLevel::not_equal(Self, Self) -> Bool
+pub fn OSLogEntryLogLevel::notice() -> Self
+pub fn OSLogEntryLogLevel::op_ge(Self, Self) -> Bool
+pub fn OSLogEntryLogLevel::op_gt(Self, Self) -> Bool
+pub fn OSLogEntryLogLevel::op_le(Self, Self) -> Bool
+pub fn OSLogEntryLogLevel::op_lt(Self, Self) -> Bool
+pub fn OSLogEntryLogLevel::output(Self, &Logger) -> Unit
+pub fn OSLogEntryLogLevel::to_raw(Self) -> Int64
+pub fn OSLogEntryLogLevel::to_repr(Self) -> @debug.Repr
+pub fn OSLogEntryLogLevel::to_string(Self) -> String
+pub fn OSLogEntryLogLevel::undefined() -> Self
+pub impl Show for OSLogEntryLogLevel
+pub impl @Objc2Runtime.CEnum for OSLogEntryLogLevel
+
+pub struct OSLogEntrySignpost(@Objc2Runtime.Object)
+pub fn OSLogEntrySignpost::access_instance_variables_directly() -> Bool
+pub fn OSLogEntrySignpost::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn OSLogEntrySignpost::alloc() -> Self
+pub fn OSLogEntrySignpost::as_nsobject(Self) -> @Foundation.NSObject
+pub fn OSLogEntrySignpost::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn OSLogEntrySignpost::as_object(Self) -> @Objc2Runtime.Object
+pub fn OSLogEntrySignpost::as_oslogentry(Self) -> OSLogEntry
+pub fn OSLogEntrySignpost::as_oslogentryfromprocess(Self) -> OSLogEntryFromProcess
+pub fn OSLogEntrySignpost::as_oslogentrysignpost(Self) -> Self
+pub fn OSLogEntrySignpost::as_oslogentrywithpayload(Self) -> OSLogEntryWithPayload
+pub fn[S : @Foundation.ToNSString] OSLogEntrySignpost::automatically_notifies_observers_for_key(S) -> Bool
+pub fn OSLogEntrySignpost::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn OSLogEntrySignpost::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] OSLogEntrySignpost::cast(S) -> Self?
+pub fn OSLogEntrySignpost::class() -> @Objc2Runtime.Class
+pub fn OSLogEntrySignpost::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn OSLogEntrySignpost::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn OSLogEntrySignpost::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn OSLogEntrySignpost::debug_description() -> String?
+pub fn OSLogEntrySignpost::description() -> String?
+pub fn OSLogEntrySignpost::equal(Self, Self) -> Bool
+pub fn OSLogEntrySignpost::from_object(@Objc2Runtime.Object) -> Self
+pub fn OSLogEntrySignpost::hash() -> UInt64
+pub fn OSLogEntrySignpost::hash_combine(Self, Hasher) -> Unit
+pub fn OSLogEntrySignpost::init(Self) -> Self
+pub fn OSLogEntrySignpost::initialize() -> Unit
+pub fn OSLogEntrySignpost::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn OSLogEntrySignpost::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn OSLogEntrySignpost::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] OSLogEntrySignpost::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn OSLogEntrySignpost::load() -> Unit
+pub fn OSLogEntrySignpost::new() -> Self
+pub fn OSLogEntrySignpost::not_equal(Self, Self) -> Bool
+pub fn OSLogEntrySignpost::output(Self, &Logger) -> Unit
+pub fn OSLogEntrySignpost::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn OSLogEntrySignpost::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] OSLogEntrySignpost::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn OSLogEntrySignpost::set_version(Int64) -> Unit
+pub fn OSLogEntrySignpost::signpost_identifier(Self) -> UInt64
+pub fn OSLogEntrySignpost::signpost_name(Self) -> String
+pub fn OSLogEntrySignpost::signpost_type(Self) -> OSLogEntrySignpostType
+pub fn OSLogEntrySignpost::static_class() -> @Objc2Runtime.Class?
+pub fn OSLogEntrySignpost::superclass() -> @Objc2Runtime.Class
+pub fn OSLogEntrySignpost::supports_secure_coding() -> Bool
+pub fn OSLogEntrySignpost::tap(Self, (Self) -> Unit) -> Self
+pub fn OSLogEntrySignpost::to_string(Self) -> String
+pub fn OSLogEntrySignpost::use_stored_accessor() -> Bool
+pub fn OSLogEntrySignpost::version() -> Int64
+pub impl Eq for OSLogEntrySignpost
+pub impl Hash for OSLogEntrySignpost
+pub impl Show for OSLogEntrySignpost
+pub impl @Foundation.IsNSObject for OSLogEntrySignpost
+pub impl IsOSLogEntry for OSLogEntrySignpost
+pub impl IsOSLogEntrySignpost for OSLogEntrySignpost
+pub impl @Objc2Runtime.ObjCObject for OSLogEntrySignpost
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct OSLogEntrySignpostType(Int64)
+pub fn OSLogEntrySignpostType::compare(Self, Self) -> Int32
+pub fn OSLogEntrySignpostType::equal(Self, Self) -> Bool
+pub fn OSLogEntrySignpostType::event() -> Self
+pub fn OSLogEntrySignpostType::from_raw(Int64) -> Self
+pub fn OSLogEntrySignpostType::hash(Self) -> Int32
+pub fn OSLogEntrySignpostType::hash_combine(Self, Hasher) -> Unit
+pub fn OSLogEntrySignpostType::interval_begin() -> Self
+pub fn OSLogEntrySignpostType::interval_end() -> Self
+pub fn OSLogEntrySignpostType::not_equal(Self, Self) -> Bool
+pub fn OSLogEntrySignpostType::op_ge(Self, Self) -> Bool
+pub fn OSLogEntrySignpostType::op_gt(Self, Self) -> Bool
+pub fn OSLogEntrySignpostType::op_le(Self, Self) -> Bool
+pub fn OSLogEntrySignpostType::op_lt(Self, Self) -> Bool
+pub fn OSLogEntrySignpostType::output(Self, &Logger) -> Unit
+pub fn OSLogEntrySignpostType::to_raw(Self) -> Int64
+pub fn OSLogEntrySignpostType::to_repr(Self) -> @debug.Repr
+pub fn OSLogEntrySignpostType::to_string(Self) -> String
+pub fn OSLogEntrySignpostType::undefined() -> Self
+pub impl Show for OSLogEntrySignpostType
+pub impl @Objc2Runtime.CEnum for OSLogEntrySignpostType
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct OSLogEntryStoreCategory(Int64)
+pub fn OSLogEntryStoreCategory::compare(Self, Self) -> Int32
+pub fn OSLogEntryStoreCategory::equal(Self, Self) -> Bool
+pub fn OSLogEntryStoreCategory::from_raw(Int64) -> Self
+pub fn OSLogEntryStoreCategory::hash(Self) -> Int32
+pub fn OSLogEntryStoreCategory::hash_combine(Self, Hasher) -> Unit
+pub fn OSLogEntryStoreCategory::long_term1() -> Self
+pub fn OSLogEntryStoreCategory::long_term14() -> Self
+pub fn OSLogEntryStoreCategory::long_term3() -> Self
+pub fn OSLogEntryStoreCategory::long_term30() -> Self
+pub fn OSLogEntryStoreCategory::long_term7() -> Self
+pub fn OSLogEntryStoreCategory::long_term_auto() -> Self
+pub fn OSLogEntryStoreCategory::metadata() -> Self
+pub fn OSLogEntryStoreCategory::not_equal(Self, Self) -> Bool
+pub fn OSLogEntryStoreCategory::op_ge(Self, Self) -> Bool
+pub fn OSLogEntryStoreCategory::op_gt(Self, Self) -> Bool
+pub fn OSLogEntryStoreCategory::op_le(Self, Self) -> Bool
+pub fn OSLogEntryStoreCategory::op_lt(Self, Self) -> Bool
+pub fn OSLogEntryStoreCategory::output(Self, &Logger) -> Unit
+pub fn OSLogEntryStoreCategory::short_term() -> Self
+pub fn OSLogEntryStoreCategory::to_raw(Self) -> Int64
+pub fn OSLogEntryStoreCategory::to_repr(Self) -> @debug.Repr
+pub fn OSLogEntryStoreCategory::to_string(Self) -> String
+pub fn OSLogEntryStoreCategory::undefined() -> Self
+pub impl Show for OSLogEntryStoreCategory
+pub impl @Objc2Runtime.CEnum for OSLogEntryStoreCategory
+
+pub struct OSLogEntryWithPayload(@Objc2Runtime.Object)
+pub fn OSLogEntryWithPayload::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn OSLogEntryWithPayload::as_object(Self) -> @Objc2Runtime.Object
+pub fn OSLogEntryWithPayload::as_oslogentrywithpayload(Self) -> Self
+pub fn[S : @Objc2Runtime.ObjCObject] OSLogEntryWithPayload::cast(S) -> Self?
+pub fn OSLogEntryWithPayload::category(Self) -> String
+pub fn OSLogEntryWithPayload::components(Self) -> @Foundation.NSArrayOf[OSLogMessageComponent]
+pub fn OSLogEntryWithPayload::equal(Self, Self) -> Bool
+pub fn OSLogEntryWithPayload::format_string(Self) -> String
+pub fn OSLogEntryWithPayload::from_object(@Objc2Runtime.Object) -> Self
+pub fn OSLogEntryWithPayload::hash(Self) -> Int32
+pub fn OSLogEntryWithPayload::hash_combine(Self, Hasher) -> Unit
+pub fn OSLogEntryWithPayload::not_equal(Self, Self) -> Bool
+pub fn OSLogEntryWithPayload::on_category(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSString?) -> @Objc2Runtime.ClassDecl
+pub fn OSLogEntryWithPayload::on_components(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSArray?) -> @Objc2Runtime.ClassDecl
+pub fn OSLogEntryWithPayload::on_format_string(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSString?) -> @Objc2Runtime.ClassDecl
+pub fn OSLogEntryWithPayload::on_subsystem(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSString?) -> @Objc2Runtime.ClassDecl
+pub fn OSLogEntryWithPayload::output(Self, &Logger) -> Unit
+pub fn OSLogEntryWithPayload::static_class() -> @Objc2Runtime.Class?
+pub fn OSLogEntryWithPayload::subsystem(Self) -> String
+pub fn OSLogEntryWithPayload::tap(Self, (Self) -> Unit) -> Self
+pub fn OSLogEntryWithPayload::to_string(Self) -> String
+pub impl Eq for OSLogEntryWithPayload
+pub impl Hash for OSLogEntryWithPayload
+pub impl Show for OSLogEntryWithPayload
+pub impl IsOSLogEntryWithPayload for OSLogEntryWithPayload
+pub impl @Objc2Runtime.ObjCObject for OSLogEntryWithPayload
+
+pub struct OSLogEnumerator(@Objc2Runtime.Object)
+pub fn OSLogEnumerator::access_instance_variables_directly() -> Bool
+pub fn OSLogEnumerator::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn OSLogEnumerator::alloc() -> Self
+pub fn OSLogEnumerator::as_nsenumerator(Self) -> @Foundation.NSEnumerator
+pub fn OSLogEnumerator::as_nsobject(Self) -> @Foundation.NSObject
+pub fn OSLogEnumerator::as_object(Self) -> @Objc2Runtime.Object
+pub fn OSLogEnumerator::as_oslogenumerator(Self) -> Self
+pub fn[S : @Foundation.ToNSString] OSLogEnumerator::automatically_notifies_observers_for_key(S) -> Bool
+pub fn OSLogEnumerator::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn OSLogEnumerator::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] OSLogEnumerator::cast(S) -> Self?
+pub fn OSLogEnumerator::class() -> @Objc2Runtime.Class
+pub fn OSLogEnumerator::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn OSLogEnumerator::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn OSLogEnumerator::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn OSLogEnumerator::debug_description() -> String?
+pub fn OSLogEnumerator::description() -> String?
+pub fn OSLogEnumerator::equal(Self, Self) -> Bool
+pub fn OSLogEnumerator::from_object(@Objc2Runtime.Object) -> Self
+pub fn OSLogEnumerator::hash() -> UInt64
+pub fn OSLogEnumerator::hash_combine(Self, Hasher) -> Unit
+pub fn OSLogEnumerator::init(Self) -> Self
+pub fn OSLogEnumerator::initialize() -> Unit
+pub fn OSLogEnumerator::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn OSLogEnumerator::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn OSLogEnumerator::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] OSLogEnumerator::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn OSLogEnumerator::load() -> Unit
+pub fn OSLogEnumerator::new() -> Self
+pub fn OSLogEnumerator::not_equal(Self, Self) -> Bool
+pub fn OSLogEnumerator::output(Self, &Logger) -> Unit
+pub fn OSLogEnumerator::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn OSLogEnumerator::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] OSLogEnumerator::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn OSLogEnumerator::set_version(Int64) -> Unit
+pub fn OSLogEnumerator::static_class() -> @Objc2Runtime.Class?
+pub fn OSLogEnumerator::superclass() -> @Objc2Runtime.Class
+pub fn OSLogEnumerator::tap(Self, (Self) -> Unit) -> Self
+pub fn OSLogEnumerator::to_string(Self) -> String
+pub fn OSLogEnumerator::use_stored_accessor() -> Bool
+pub fn OSLogEnumerator::version() -> Int64
+pub impl Eq for OSLogEnumerator
+pub impl Hash for OSLogEnumerator
+pub impl Show for OSLogEnumerator
+pub impl @Foundation.IsNSEnumerator for OSLogEnumerator
+pub impl @Foundation.IsNSObject for OSLogEnumerator
+pub impl IsOSLogEnumerator for OSLogEnumerator
+pub impl @Objc2Runtime.ObjCObject for OSLogEnumerator
+
+pub enum OSLogEnumeratorOptions {
+}
+pub fn OSLogEnumeratorOptions::reverse() -> @Objc2Runtime.Bitflags[Self]
+
+pub struct OSLogMessageComponent(@Objc2Runtime.Object)
+pub fn OSLogMessageComponent::access_instance_variables_directly() -> Bool
+pub fn OSLogMessageComponent::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn OSLogMessageComponent::alloc() -> Self
+pub fn OSLogMessageComponent::argument_category(Self) -> OSLogMessageComponentArgumentCategory
+pub fn OSLogMessageComponent::argument_data_value(Self) -> @Foundation.NSData?
+pub fn OSLogMessageComponent::argument_double_value(Self) -> Double
+pub fn OSLogMessageComponent::argument_int64_value(Self) -> Int64
+pub fn OSLogMessageComponent::argument_number_value(Self) -> @Foundation.NSNumber?
+pub fn OSLogMessageComponent::argument_string_value(Self) -> String?
+pub fn OSLogMessageComponent::argument_u_int64_value(Self) -> UInt64
+pub fn OSLogMessageComponent::as_nsobject(Self) -> @Foundation.NSObject
+pub fn OSLogMessageComponent::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn OSLogMessageComponent::as_object(Self) -> @Objc2Runtime.Object
+pub fn OSLogMessageComponent::as_oslogmessagecomponent(Self) -> Self
+pub fn[S : @Foundation.ToNSString] OSLogMessageComponent::automatically_notifies_observers_for_key(S) -> Bool
+pub fn OSLogMessageComponent::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn OSLogMessageComponent::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] OSLogMessageComponent::cast(S) -> Self?
+pub fn OSLogMessageComponent::class() -> @Objc2Runtime.Class
+pub fn OSLogMessageComponent::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn OSLogMessageComponent::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn OSLogMessageComponent::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn OSLogMessageComponent::debug_description() -> String?
+pub fn OSLogMessageComponent::description() -> String?
+pub fn OSLogMessageComponent::equal(Self, Self) -> Bool
+pub fn OSLogMessageComponent::format_substring(Self) -> String
+pub fn OSLogMessageComponent::from_object(@Objc2Runtime.Object) -> Self
+pub fn OSLogMessageComponent::hash() -> UInt64
+pub fn OSLogMessageComponent::hash_combine(Self, Hasher) -> Unit
+pub fn OSLogMessageComponent::init(Self) -> Self
+pub fn OSLogMessageComponent::initialize() -> Unit
+pub fn OSLogMessageComponent::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn OSLogMessageComponent::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn OSLogMessageComponent::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] OSLogMessageComponent::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn OSLogMessageComponent::load() -> Unit
+pub fn OSLogMessageComponent::new() -> Self
+pub fn OSLogMessageComponent::not_equal(Self, Self) -> Bool
+pub fn OSLogMessageComponent::output(Self, &Logger) -> Unit
+pub fn OSLogMessageComponent::placeholder(Self) -> String
+pub fn OSLogMessageComponent::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn OSLogMessageComponent::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] OSLogMessageComponent::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn OSLogMessageComponent::set_version(Int64) -> Unit
+pub fn OSLogMessageComponent::static_class() -> @Objc2Runtime.Class?
+pub fn OSLogMessageComponent::superclass() -> @Objc2Runtime.Class
+pub fn OSLogMessageComponent::supports_secure_coding() -> Bool
+pub fn OSLogMessageComponent::tap(Self, (Self) -> Unit) -> Self
+pub fn OSLogMessageComponent::to_string(Self) -> String
+pub fn OSLogMessageComponent::use_stored_accessor() -> Bool
+pub fn OSLogMessageComponent::version() -> Int64
+pub impl Eq for OSLogMessageComponent
+pub impl Hash for OSLogMessageComponent
+pub impl Show for OSLogMessageComponent
+pub impl @Foundation.IsNSObject for OSLogMessageComponent
+pub impl IsOSLogMessageComponent for OSLogMessageComponent
+pub impl @Objc2Runtime.ObjCObject for OSLogMessageComponent
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct OSLogMessageComponentArgumentCategory(Int64)
+pub fn OSLogMessageComponentArgumentCategory::compare(Self, Self) -> Int32
+pub fn OSLogMessageComponentArgumentCategory::data() -> Self
+pub fn OSLogMessageComponentArgumentCategory::double() -> Self
+pub fn OSLogMessageComponentArgumentCategory::equal(Self, Self) -> Bool
+pub fn OSLogMessageComponentArgumentCategory::from_raw(Int64) -> Self
+pub fn OSLogMessageComponentArgumentCategory::hash(Self) -> Int32
+pub fn OSLogMessageComponentArgumentCategory::hash_combine(Self, Hasher) -> Unit
+pub fn OSLogMessageComponentArgumentCategory::int64() -> Self
+pub fn OSLogMessageComponentArgumentCategory::not_equal(Self, Self) -> Bool
+pub fn OSLogMessageComponentArgumentCategory::op_ge(Self, Self) -> Bool
+pub fn OSLogMessageComponentArgumentCategory::op_gt(Self, Self) -> Bool
+pub fn OSLogMessageComponentArgumentCategory::op_le(Self, Self) -> Bool
+pub fn OSLogMessageComponentArgumentCategory::op_lt(Self, Self) -> Bool
+pub fn OSLogMessageComponentArgumentCategory::output(Self, &Logger) -> Unit
+pub fn OSLogMessageComponentArgumentCategory::string() -> Self
+pub fn OSLogMessageComponentArgumentCategory::to_raw(Self) -> Int64
+pub fn OSLogMessageComponentArgumentCategory::to_repr(Self) -> @debug.Repr
+pub fn OSLogMessageComponentArgumentCategory::to_string(Self) -> String
+pub fn OSLogMessageComponentArgumentCategory::u_int64() -> Self
+pub fn OSLogMessageComponentArgumentCategory::undefined() -> Self
+pub impl Show for OSLogMessageComponentArgumentCategory
+pub impl @Objc2Runtime.CEnum for OSLogMessageComponentArgumentCategory
+
+pub struct OSLogPosition(@Objc2Runtime.Object)
+pub fn OSLogPosition::access_instance_variables_directly() -> Bool
+pub fn OSLogPosition::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn OSLogPosition::alloc() -> Self
+pub fn OSLogPosition::as_nsobject(Self) -> @Foundation.NSObject
+pub fn OSLogPosition::as_object(Self) -> @Objc2Runtime.Object
+pub fn OSLogPosition::as_oslogposition(Self) -> Self
+pub fn[S : @Foundation.ToNSString] OSLogPosition::automatically_notifies_observers_for_key(S) -> Bool
+pub fn OSLogPosition::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn OSLogPosition::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] OSLogPosition::cast(S) -> Self?
+pub fn OSLogPosition::class() -> @Objc2Runtime.Class
+pub fn OSLogPosition::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn OSLogPosition::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn OSLogPosition::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn OSLogPosition::debug_description() -> String?
+pub fn OSLogPosition::description() -> String?
+pub fn OSLogPosition::equal(Self, Self) -> Bool
+pub fn OSLogPosition::from_object(@Objc2Runtime.Object) -> Self
+pub fn OSLogPosition::hash() -> UInt64
+pub fn OSLogPosition::hash_combine(Self, Hasher) -> Unit
+pub fn OSLogPosition::initialize() -> Unit
+pub fn OSLogPosition::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn OSLogPosition::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn OSLogPosition::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] OSLogPosition::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn OSLogPosition::load() -> Unit
+pub fn OSLogPosition::new() -> Self
+pub fn OSLogPosition::not_equal(Self, Self) -> Bool
+pub fn OSLogPosition::output(Self, &Logger) -> Unit
+pub fn OSLogPosition::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn OSLogPosition::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] OSLogPosition::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn OSLogPosition::set_version(Int64) -> Unit
+pub fn OSLogPosition::static_class() -> @Objc2Runtime.Class?
+pub fn OSLogPosition::superclass() -> @Objc2Runtime.Class
+pub fn OSLogPosition::tap(Self, (Self) -> Unit) -> Self
+pub fn OSLogPosition::to_string(Self) -> String
+pub fn OSLogPosition::use_stored_accessor() -> Bool
+pub fn OSLogPosition::version() -> Int64
+pub impl Eq for OSLogPosition
+pub impl Hash for OSLogPosition
+pub impl Show for OSLogPosition
+pub impl @Foundation.IsNSObject for OSLogPosition
+pub impl IsOSLogPosition for OSLogPosition
+pub impl @Objc2Runtime.ObjCObject for OSLogPosition
+
+pub struct OSLogStore(@Objc2Runtime.Object)
+pub fn OSLogStore::access_instance_variables_directly() -> Bool
+pub fn OSLogStore::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn OSLogStore::alloc() -> Self
+pub fn OSLogStore::as_nsobject(Self) -> @Foundation.NSObject
+pub fn OSLogStore::as_object(Self) -> @Objc2Runtime.Object
+pub fn OSLogStore::as_oslogstore(Self) -> Self
+pub fn[S : @Foundation.ToNSString] OSLogStore::automatically_notifies_observers_for_key(S) -> Bool
+pub fn OSLogStore::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn OSLogStore::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] OSLogStore::cast(S) -> Self?
+pub fn OSLogStore::class() -> @Objc2Runtime.Class
+pub fn OSLogStore::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn OSLogStore::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn OSLogStore::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn OSLogStore::debug_description() -> String?
+pub fn OSLogStore::description() -> String?
+pub fn OSLogStore::entries_enumerator(Self) -> OSLogEnumerator raise @Objc2Runtime.CocoaError
+pub fn OSLogStore::entries_enumerator_with_options(Self, options? : @Objc2Runtime.Bitflags[OSLogEnumeratorOptions], position? : OSLogPosition, predicate? : @Foundation.NSPredicate) -> OSLogEnumerator raise @Objc2Runtime.CocoaError
+pub fn OSLogStore::equal(Self, Self) -> Bool
+pub fn OSLogStore::from_object(@Objc2Runtime.Object) -> Self
+pub fn OSLogStore::hash() -> UInt64
+pub fn OSLogStore::hash_combine(Self, Hasher) -> Unit
+pub fn OSLogStore::init(Self) -> Self
+pub fn OSLogStore::initialize() -> Unit
+pub fn OSLogStore::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn OSLogStore::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn OSLogStore::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] OSLogStore::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn OSLogStore::load() -> Unit
+pub fn OSLogStore::local_store() -> Self raise @Objc2Runtime.CocoaError
+pub fn OSLogStore::new() -> Self
+pub fn OSLogStore::not_equal(Self, Self) -> Bool
+pub fn OSLogStore::output(Self, &Logger) -> Unit
+pub fn OSLogStore::position_with_date(Self, @Foundation.NSDate) -> OSLogPosition
+pub fn OSLogStore::position_with_time_interval_since_end(Self, Double) -> OSLogPosition
+pub fn OSLogStore::position_with_time_interval_since_latest_boot(Self, Double) -> OSLogPosition
+pub fn OSLogStore::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn OSLogStore::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] OSLogStore::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn OSLogStore::set_version(Int64) -> Unit
+pub fn OSLogStore::static_class() -> @Objc2Runtime.Class?
+pub fn OSLogStore::store_with_scope(OSLogStoreScope) -> Self raise @Objc2Runtime.CocoaError
+pub fn OSLogStore::store_with_url(@Foundation.NSURL) -> Self raise @Objc2Runtime.CocoaError
+pub fn OSLogStore::superclass() -> @Objc2Runtime.Class
+pub fn OSLogStore::tap(Self, (Self) -> Unit) -> Self
+pub fn OSLogStore::to_string(Self) -> String
+pub fn OSLogStore::use_stored_accessor() -> Bool
+pub fn OSLogStore::version() -> Int64
+pub impl Eq for OSLogStore
+pub impl Hash for OSLogStore
+pub impl Show for OSLogStore
+pub impl @Foundation.IsNSObject for OSLogStore
+pub impl IsOSLogStore for OSLogStore
+pub impl @Objc2Runtime.ObjCObject for OSLogStore
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct OSLogStoreScope(Int64)
+pub fn OSLogStoreScope::compare(Self, Self) -> Int32
+pub fn OSLogStoreScope::current_process_identifier() -> Self
+pub fn OSLogStoreScope::equal(Self, Self) -> Bool
+pub fn OSLogStoreScope::from_raw(Int64) -> Self
+pub fn OSLogStoreScope::hash(Self) -> Int32
+pub fn OSLogStoreScope::hash_combine(Self, Hasher) -> Unit
+pub fn OSLogStoreScope::not_equal(Self, Self) -> Bool
+pub fn OSLogStoreScope::op_ge(Self, Self) -> Bool
+pub fn OSLogStoreScope::op_gt(Self, Self) -> Bool
+pub fn OSLogStoreScope::op_le(Self, Self) -> Bool
+pub fn OSLogStoreScope::op_lt(Self, Self) -> Bool
+pub fn OSLogStoreScope::output(Self, &Logger) -> Unit
+pub fn OSLogStoreScope::system() -> Self
+pub fn OSLogStoreScope::to_raw(Self) -> Int64
+pub fn OSLogStoreScope::to_repr(Self) -> @debug.Repr
+pub fn OSLogStoreScope::to_string(Self) -> String
+pub impl Show for OSLogStoreScope
+pub impl @Objc2Runtime.CEnum for OSLogStoreScope
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsOSLogEntry {
+  fn as_oslogentry(Self) -> OSLogEntry
+}
+
+pub(open) trait IsOSLogEntryActivity {
+  fn as_oslogentryactivity(Self) -> OSLogEntryActivity
+}
+
+pub(open) trait IsOSLogEntryBoundary {
+  fn as_oslogentryboundary(Self) -> OSLogEntryBoundary
+}
+
+pub(open) trait IsOSLogEntryFromProcess {
+  fn as_oslogentryfromprocess(Self) -> OSLogEntryFromProcess
+}
+
+pub(open) trait IsOSLogEntryLog {
+  fn as_oslogentrylog(Self) -> OSLogEntryLog
+}
+
+pub(open) trait IsOSLogEntrySignpost {
+  fn as_oslogentrysignpost(Self) -> OSLogEntrySignpost
+}
+
+pub(open) trait IsOSLogEntryWithPayload {
+  fn as_oslogentrywithpayload(Self) -> OSLogEntryWithPayload
+}
+
+pub(open) trait IsOSLogEnumerator {
+  fn as_oslogenumerator(Self) -> OSLogEnumerator
+}
+
+pub(open) trait IsOSLogMessageComponent {
+  fn as_oslogmessagecomponent(Self) -> OSLogMessageComponent
+}
+
+pub(open) trait IsOSLogPosition {
+  fn as_oslogposition(Self) -> OSLogPosition
+}
+
+pub(open) trait IsOSLogStore {
+  fn as_oslogstore(Self) -> OSLogStore
+}

@@ -1,0 +1,903 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/JavaScriptCore"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/objc2/CoreFoundation",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Objc2Runtime",
+}
+
+// Values
+pub const JSC_OBJC_API_ENABLED : Int64 = 1
+
+pub fn adopt_jsclass(JSClass) -> JSClass?
+
+pub fn adopt_jscontextgroup(JSContextGroup) -> JSContextGroup?
+
+pub fn adopt_jscontextref(JSContextRef) -> JSContextRef?
+
+pub fn adopt_jsglobalcontext(JSGlobalContext) -> JSGlobalContext?
+
+pub fn adopt_jsobject(JSObject) -> JSObject?
+
+pub fn adopt_jspropertynameaccumulator(JSPropertyNameAccumulator) -> JSPropertyNameAccumulator?
+
+pub fn adopt_jspropertynamearray(JSPropertyNameArray) -> JSPropertyNameArray?
+
+pub fn adopt_jsstring(JSString) -> JSString?
+
+pub fn adopt_jsvalueref(JSValueRef) -> JSValueRef?
+
+pub fn js_big_int_create_with_double(JSContextRef, Double) -> JSValueRef raise @Objc2Runtime.CocoaError
+
+pub fn js_big_int_create_with_double_available() -> Bool
+
+pub fn js_big_int_create_with_int64(JSContextRef, Int64) -> JSValueRef raise @Objc2Runtime.CocoaError
+
+pub fn js_big_int_create_with_int64_available() -> Bool
+
+pub fn js_big_int_create_with_string(JSContextRef, JSString) -> JSValueRef raise @Objc2Runtime.CocoaError
+
+pub fn js_big_int_create_with_string_available() -> Bool
+
+pub fn js_big_int_create_with_u_int64(JSContextRef, UInt64) -> JSValueRef raise @Objc2Runtime.CocoaError
+
+pub fn js_big_int_create_with_u_int64_available() -> Bool
+
+pub fn js_check_script_syntax(JSContextRef, JSString, JSString, Int32) -> Bool
+
+pub fn js_class_create(@Objc2Runtime.Ptr) -> JSClass
+
+pub fn js_class_release(JSClass) -> Unit
+
+pub fn js_class_retain(JSClass) -> JSClass
+
+pub fn js_context_get_global_context(JSContextRef) -> JSGlobalContext
+
+pub fn js_context_get_global_object(JSContextRef) -> JSObject
+
+pub fn js_context_get_group(JSContextRef) -> JSContextGroup
+
+pub fn js_context_group_create() -> JSContextGroup
+
+pub fn js_context_group_release(JSContextGroup) -> Unit
+
+pub fn js_context_group_retain(JSContextGroup) -> JSContextGroup
+
+pub fn js_evaluate_script(JSContextRef, JSString, JSObject, JSString, Int32) -> JSValueRef
+
+pub fn js_garbage_collect(JSContextRef) -> Unit
+
+pub fn js_global_context_copy_name(JSGlobalContext) -> JSString
+
+pub fn js_global_context_create(JSClass) -> JSGlobalContext
+
+pub fn js_global_context_create_in_group(JSContextGroup, JSClass) -> JSGlobalContext
+
+pub fn js_global_context_is_inspectable(JSGlobalContext) -> Bool
+
+pub fn js_global_context_release(JSGlobalContext) -> Unit
+
+pub fn js_global_context_retain(JSGlobalContext) -> JSGlobalContext
+
+pub fn js_global_context_set_inspectable(JSGlobalContext, Bool) -> Unit
+
+pub fn js_global_context_set_name(JSGlobalContext, JSString) -> Unit
+
+pub fn[S : @Objc2Runtime.IsCFType] js_object_call_as_constructor(JSContextRef, JSObject, UInt64, S) -> JSObject
+
+pub fn[S : @Objc2Runtime.IsCFType] js_object_call_as_function(JSContextRef, JSObject, JSObject, UInt64, S) -> JSValueRef
+
+pub fn js_object_copy_property_names(JSContextRef, JSObject) -> JSPropertyNameArray
+
+pub fn js_object_delete_property(JSContextRef, JSObject, JSString) -> Bool
+
+pub fn js_object_delete_property_for_key(JSContextRef, JSObject, JSValueRef) -> Bool
+
+pub fn js_object_get_array_buffer_byte_length(JSContextRef, JSObject) -> UInt64
+
+pub fn js_object_get_array_buffer_bytes_ptr(JSContextRef, JSObject) -> @Objc2Runtime.Ptr
+
+pub fn js_object_get_private(JSObject) -> @Objc2Runtime.Ptr
+
+pub fn js_object_get_property(JSContextRef, JSObject, JSString) -> JSValueRef
+
+pub fn js_object_get_property_at_index(JSContextRef, JSObject, UInt32) -> JSValueRef
+
+pub fn js_object_get_property_for_key(JSContextRef, JSObject, JSValueRef) -> JSValueRef
+
+pub fn js_object_get_prototype(JSContextRef, JSObject) -> JSValueRef
+
+pub fn js_object_get_typed_array_buffer(JSContextRef, JSObject) -> JSObject
+
+pub fn js_object_get_typed_array_byte_length(JSContextRef, JSObject) -> UInt64
+
+pub fn js_object_get_typed_array_byte_offset(JSContextRef, JSObject) -> UInt64
+
+pub fn js_object_get_typed_array_bytes_ptr(JSContextRef, JSObject) -> @Objc2Runtime.Ptr
+
+pub fn js_object_get_typed_array_length(JSContextRef, JSObject) -> UInt64
+
+pub fn js_object_has_property(JSContextRef, JSObject, JSString) -> Bool
+
+pub fn js_object_has_property_for_key(JSContextRef, JSObject, JSValueRef) -> Bool
+
+pub fn js_object_is_constructor(JSContextRef, JSObject) -> Bool
+
+pub fn js_object_is_function(JSContextRef, JSObject) -> Bool
+
+pub fn js_object_make(JSContextRef, JSClass, Bytes) -> JSObject
+
+pub fn[S : @Objc2Runtime.IsCFType] js_object_make_array(JSContextRef, UInt64, S) -> JSObject
+
+pub fn js_object_make_array_buffer_with_bytes_no_copy(JSContextRef, Bytes, UInt64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> JSObject
+
+pub fn js_object_make_constructor(JSContextRef, JSClass, @Objc2Runtime.Ptr) -> JSObject
+
+pub fn[S : @Objc2Runtime.IsCFType] js_object_make_date(JSContextRef, UInt64, S) -> JSObject
+
+pub fn js_object_make_deferred_promise(JSContextRef) -> (JSObject, JSObject, JSObject)
+
+pub fn[S : @Objc2Runtime.IsCFType] js_object_make_error(JSContextRef, UInt64, S) -> JSObject
+
+pub fn[S : @Objc2Runtime.IsCFType] js_object_make_function(JSContextRef, JSString, UInt32, S, JSString, JSString, Int32) -> JSObject
+
+pub fn js_object_make_function_with_callback(JSContextRef, JSString, @Objc2Runtime.Ptr) -> JSObject
+
+pub fn[S : @Objc2Runtime.IsCFType] js_object_make_reg_exp(JSContextRef, UInt64, S) -> JSObject
+
+pub fn js_object_make_typed_array(JSContextRef, JSTypedArrayType, UInt64) -> JSObject
+
+pub fn js_object_make_typed_array_with_array_buffer(JSContextRef, JSTypedArrayType, JSObject) -> JSObject
+
+pub fn js_object_make_typed_array_with_array_buffer_and_offset(JSContextRef, JSTypedArrayType, JSObject, UInt64, UInt64) -> JSObject
+
+pub fn js_object_make_typed_array_with_bytes_no_copy(JSContextRef, JSTypedArrayType, Bytes, UInt64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> JSObject
+
+pub fn js_object_set_private(JSObject, Bytes) -> Bool
+
+pub fn js_object_set_property(JSContextRef, JSObject, JSString, JSValueRef, UInt32) -> Unit
+
+pub fn js_object_set_property_at_index(JSContextRef, JSObject, UInt32, JSValueRef) -> Unit
+
+pub fn js_object_set_property_for_key(JSContextRef, JSObject, JSValueRef, JSValueRef, UInt32) -> Unit
+
+pub fn js_object_set_prototype(JSContextRef, JSObject, JSValueRef) -> Unit
+
+pub fn js_property_descriptor_configurable_key() -> String?
+
+pub fn js_property_descriptor_enumerable_key() -> String?
+
+pub fn js_property_descriptor_get_key() -> String?
+
+pub fn js_property_descriptor_set_key() -> String?
+
+pub fn js_property_descriptor_value_key() -> String?
+
+pub fn js_property_descriptor_writable_key() -> String?
+
+pub fn js_property_name_accumulator_add_name(JSPropertyNameAccumulator, JSString) -> Unit
+
+pub fn js_property_name_array_get_count(JSPropertyNameArray) -> UInt64
+
+pub fn js_property_name_array_get_name_at_index(JSPropertyNameArray, UInt64) -> JSString
+
+pub fn js_property_name_array_release(JSPropertyNameArray) -> Unit
+
+pub fn js_property_name_array_retain(JSPropertyNameArray) -> JSPropertyNameArray
+
+pub fn[S : @Objc2Runtime.IsCFType] js_string_copy_cf_string(S, JSString) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]?
+
+pub fn[S : @CoreFoundation.AsCFString] js_string_create_with_cf_string(S) -> JSString
+
+pub fn js_string_create_with_characters(ArrayView[Int32]) -> JSString
+
+pub fn js_string_create_with_utf8_c_string(String) -> JSString
+
+pub fn js_string_get_characters_ptr(JSString) -> @Objc2Runtime.Ptr
+
+pub fn js_string_get_length(JSString) -> UInt64
+
+pub fn js_string_get_maximum_utf8_c_string_size(JSString) -> UInt64
+
+pub fn js_string_get_utf8_c_string(JSString, Bytes, UInt64) -> UInt64
+
+pub fn js_string_is_equal(JSString, JSString) -> Bool
+
+pub fn js_string_is_equal_to_utf8_c_string(JSString, String) -> Bool
+
+pub fn js_string_release(JSString) -> Unit
+
+pub fn js_string_retain(JSString) -> JSString
+
+pub fn js_value_compare(JSContextRef, JSValueRef, JSValueRef) -> JSRelationCondition raise @Objc2Runtime.CocoaError
+
+pub fn js_value_compare_available() -> Bool
+
+pub fn js_value_compare_double(JSContextRef, JSValueRef, Double) -> JSRelationCondition raise @Objc2Runtime.CocoaError
+
+pub fn js_value_compare_double_available() -> Bool
+
+pub fn js_value_compare_int64(JSContextRef, JSValueRef, Int64) -> JSRelationCondition raise @Objc2Runtime.CocoaError
+
+pub fn js_value_compare_int64_available() -> Bool
+
+pub fn js_value_compare_u_int64(JSContextRef, JSValueRef, UInt64) -> JSRelationCondition raise @Objc2Runtime.CocoaError
+
+pub fn js_value_compare_u_int64_available() -> Bool
+
+pub fn js_value_create_json_string(JSContextRef, JSValueRef, UInt32) -> JSString
+
+pub fn js_value_get_type(JSContextRef, JSValueRef) -> JSType
+
+pub fn js_value_get_typed_array_type(JSContextRef, JSValueRef) -> JSTypedArrayType
+
+pub fn js_value_is_array(JSContextRef, JSValueRef) -> Bool
+
+pub fn js_value_is_big_int(JSContextRef, JSValueRef) -> Bool raise @Objc2Runtime.CocoaError
+
+pub fn js_value_is_big_int_available() -> Bool
+
+pub fn js_value_is_boolean(JSContextRef, JSValueRef) -> Bool
+
+pub fn js_value_is_date(JSContextRef, JSValueRef) -> Bool
+
+pub fn js_value_is_equal(JSContextRef, JSValueRef, JSValueRef) -> Bool
+
+pub fn js_value_is_instance_of_constructor(JSContextRef, JSValueRef, JSObject) -> Bool
+
+pub fn js_value_is_null(JSContextRef, JSValueRef) -> Bool
+
+pub fn js_value_is_number(JSContextRef, JSValueRef) -> Bool
+
+pub fn js_value_is_object(JSContextRef, JSValueRef) -> Bool
+
+pub fn js_value_is_object_of_class(JSContextRef, JSValueRef, JSClass) -> Bool
+
+pub fn js_value_is_strict_equal(JSContextRef, JSValueRef, JSValueRef) -> Bool
+
+pub fn js_value_is_string(JSContextRef, JSValueRef) -> Bool
+
+pub fn js_value_is_symbol(JSContextRef, JSValueRef) -> Bool
+
+pub fn js_value_is_undefined(JSContextRef, JSValueRef) -> Bool
+
+pub fn js_value_make_boolean(JSContextRef, Bool) -> JSValueRef
+
+pub fn js_value_make_from_json_string(JSContextRef, JSString) -> JSValueRef
+
+pub fn js_value_make_null(JSContextRef) -> JSValueRef
+
+pub fn js_value_make_number(JSContextRef, Double) -> JSValueRef
+
+pub fn js_value_make_string(JSContextRef, JSString) -> JSValueRef
+
+pub fn js_value_make_symbol(JSContextRef, JSString) -> JSValueRef
+
+pub fn js_value_make_undefined(JSContextRef) -> JSValueRef
+
+pub fn js_value_protect(JSContextRef, JSValueRef) -> Unit
+
+pub fn js_value_to_boolean(JSContextRef, JSValueRef) -> Bool
+
+pub fn js_value_to_int32(JSContextRef, JSValueRef) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn js_value_to_int32_available() -> Bool
+
+pub fn js_value_to_int64(JSContextRef, JSValueRef) -> Int64 raise @Objc2Runtime.CocoaError
+
+pub fn js_value_to_int64_available() -> Bool
+
+pub fn js_value_to_number(JSContextRef, JSValueRef) -> Double
+
+pub fn js_value_to_object(JSContextRef, JSValueRef) -> JSObject
+
+pub fn js_value_to_string_copy(JSContextRef, JSValueRef) -> JSString
+
+pub fn js_value_to_u_int32(JSContextRef, JSValueRef) -> UInt32 raise @Objc2Runtime.CocoaError
+
+pub fn js_value_to_u_int32_available() -> Bool
+
+pub fn js_value_to_u_int64(JSContextRef, JSValueRef) -> UInt64 raise @Objc2Runtime.CocoaError
+
+pub fn js_value_to_u_int64_available() -> Bool
+
+pub fn js_value_unprotect(JSContextRef, JSValueRef) -> Unit
+
+pub let kJSClassAttributeNoAutomaticPrototype : UInt32
+
+pub let kJSClassAttributeNone : UInt32
+
+pub let kJSPropertyAttributeDontDelete : UInt32
+
+pub let kJSPropertyAttributeDontEnum : UInt32
+
+pub let kJSPropertyAttributeNone : UInt32
+
+pub let kJSPropertyAttributeReadOnly : UInt32
+
+pub let kJSRelationConditionEqual : UInt32
+
+pub let kJSRelationConditionGreaterThan : UInt32
+
+pub let kJSRelationConditionLessThan : UInt32
+
+pub let kJSRelationConditionUndefined : UInt32
+
+pub let kJSTypeBigInt : UInt32
+
+pub let kJSTypeBoolean : UInt32
+
+pub let kJSTypeNull : UInt32
+
+pub let kJSTypeNumber : UInt32
+
+pub let kJSTypeObject : UInt32
+
+pub let kJSTypeString : UInt32
+
+pub let kJSTypeSymbol : UInt32
+
+pub let kJSTypeUndefined : UInt32
+
+pub let kJSTypedArrayTypeArrayBuffer : UInt32
+
+pub let kJSTypedArrayTypeBigInt64Array : UInt32
+
+pub let kJSTypedArrayTypeBigUint64Array : UInt32
+
+pub let kJSTypedArrayTypeFloat32Array : UInt32
+
+pub let kJSTypedArrayTypeFloat64Array : UInt32
+
+pub let kJSTypedArrayTypeInt16Array : UInt32
+
+pub let kJSTypedArrayTypeInt32Array : UInt32
+
+pub let kJSTypedArrayTypeInt8Array : UInt32
+
+pub let kJSTypedArrayTypeNone : UInt32
+
+pub let kJSTypedArrayTypeUint16Array : UInt32
+
+pub let kJSTypedArrayTypeUint32Array : UInt32
+
+pub let kJSTypedArrayTypeUint8Array : UInt32
+
+pub let kJSTypedArrayTypeUint8ClampedArray : UInt32
+
+pub fn null_jsclass() -> JSClass
+
+pub fn null_jscontextgroup() -> JSContextGroup
+
+pub fn null_jscontextref() -> JSContextRef
+
+pub fn null_jsglobalcontext() -> JSGlobalContext
+
+pub fn null_jsobject() -> JSObject
+
+pub fn null_jspropertynameaccumulator() -> JSPropertyNameAccumulator
+
+pub fn null_jspropertynamearray() -> JSPropertyNameArray
+
+pub fn null_jsstring() -> JSString
+
+pub fn null_jsvalueref() -> JSValueRef
+
+// Errors
+
+// Types and methods
+#external
+pub type JSClass
+pub fn JSClass::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn JSClass::equal(Self, Self) -> Bool
+pub fn JSClass::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn JSClass::not_equal(Self, Self) -> Bool
+pub impl Eq for JSClass
+
+pub struct JSContext(@Objc2Runtime.Object)
+pub fn JSContext::access_instance_variables_directly() -> Bool
+pub fn JSContext::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn JSContext::alloc() -> Self
+pub fn JSContext::as_jscontext(Self) -> Self
+pub fn JSContext::as_nsobject(Self) -> @Foundation.NSObject
+pub fn JSContext::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] JSContext::automatically_notifies_observers_for_key(S) -> Bool
+pub fn JSContext::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn JSContext::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] JSContext::cast(S) -> Self?
+pub fn JSContext::class() -> @Objc2Runtime.Class
+pub fn JSContext::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn JSContext::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn JSContext::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn JSContext::context_with_js_global_context_ref(JSGlobalContext) -> Self?
+pub fn JSContext::current_arguments() -> @Foundation.NSArray?
+pub fn JSContext::current_callee() -> JSValue?
+pub fn JSContext::current_context() -> Self?
+pub fn JSContext::current_this() -> JSValue?
+pub fn JSContext::debug_description() -> String?
+pub fn JSContext::description() -> String?
+pub fn JSContext::equal(Self, Self) -> Bool
+pub fn JSContext::eval(Self, String) -> JSValue?
+pub fn[S : @Foundation.ToNSString] JSContext::evaluate_script(Self, S) -> JSValue?
+pub fn[S : @Foundation.ToNSString] JSContext::evaluate_script_with_source_url(Self, S, @Foundation.NSURL) -> JSValue?
+pub fn JSContext::exception(Self) -> JSValue?
+pub fn JSContext::exception_handler(Self) -> @Objc2Runtime.Block?
+pub fn JSContext::from_object(@Objc2Runtime.Object) -> Self
+pub fn JSContext::get_global(Self, String) -> JSValue?
+pub fn JSContext::global_object(Self) -> JSValue?
+pub fn JSContext::hash() -> UInt64
+pub fn JSContext::hash_combine(Self, Hasher) -> Unit
+pub fn JSContext::init(Self) -> Self
+pub fn JSContext::init_with_virtual_machine(Self, JSVirtualMachine) -> Self
+pub fn JSContext::initialize() -> Unit
+pub fn JSContext::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn JSContext::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn JSContext::is_inspectable(Self) -> Bool
+pub fn JSContext::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn JSContext::js_global_context_ref(Self) -> JSGlobalContext
+pub fn[S : @Foundation.ToNSString] JSContext::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn JSContext::load() -> Unit
+pub fn JSContext::name(Self) -> String?
+pub fn JSContext::new() -> Self
+pub fn JSContext::new_with_virtual_machine(JSVirtualMachine) -> Self
+pub fn JSContext::not_equal(Self, Self) -> Bool
+pub fn JSContext::object_for_keyed_subscript(Self, @Foundation.NSObject) -> JSValue?
+pub fn JSContext::output(Self, &Logger) -> Unit
+pub fn JSContext::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn JSContext::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn JSContext::set_exception(Self, JSValue) -> Unit
+pub fn JSContext::set_exception_handler(Self, (Self?, JSValue?) -> Unit) -> Unit
+pub fn JSContext::set_exception_handler_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn JSContext::set_global(Self, String, JSValue) -> Unit
+pub fn JSContext::set_inspectable(Self, Bool) -> Unit
+pub fn[S : @Foundation.ToNSString] JSContext::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn[S : @Foundation.ToNSString] JSContext::set_name(Self, S) -> Unit
+pub fn JSContext::set_object(Self, @Foundation.NSObject, for_keyed_subscript~ : @Foundation.NSObject) -> Unit
+pub fn JSContext::set_version(Int64) -> Unit
+pub fn JSContext::static_class() -> @Objc2Runtime.Class?
+pub fn JSContext::superclass() -> @Objc2Runtime.Class
+pub fn JSContext::tap(Self, (Self) -> Unit) -> Self
+pub fn JSContext::to_string(Self) -> String
+pub fn JSContext::use_stored_accessor() -> Bool
+pub fn JSContext::version() -> Int64
+pub fn JSContext::virtual_machine(Self) -> JSVirtualMachine?
+pub impl Eq for JSContext
+pub impl Hash for JSContext
+pub impl Show for JSContext
+pub impl @Foundation.IsNSObject for JSContext
+pub impl IsJSContext for JSContext
+pub impl @Objc2Runtime.ObjCObject for JSContext
+
+#external
+pub type JSContextGroup
+pub fn JSContextGroup::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn JSContextGroup::equal(Self, Self) -> Bool
+pub fn JSContextGroup::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn JSContextGroup::not_equal(Self, Self) -> Bool
+pub impl Eq for JSContextGroup
+
+#external
+pub type JSContextRef
+pub fn JSContextRef::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn JSContextRef::equal(Self, Self) -> Bool
+pub fn JSContextRef::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn JSContextRef::not_equal(Self, Self) -> Bool
+pub impl Eq for JSContextRef
+
+#external
+pub type JSGlobalContext
+pub fn JSGlobalContext::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn JSGlobalContext::copy_name(Self) -> JSString
+pub fn JSGlobalContext::equal(Self, Self) -> Bool
+pub fn JSGlobalContext::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn JSGlobalContext::is_inspectable(Self) -> Bool
+pub fn JSGlobalContext::not_equal(Self, Self) -> Bool
+pub fn JSGlobalContext::set_inspectable(Self, Bool) -> Unit
+pub fn JSGlobalContext::set_name(Self, JSString) -> Unit
+pub impl Eq for JSGlobalContext
+
+pub struct JSManagedValue(@Objc2Runtime.Object)
+pub fn JSManagedValue::access_instance_variables_directly() -> Bool
+pub fn JSManagedValue::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn JSManagedValue::alloc() -> Self
+pub fn JSManagedValue::as_jsmanagedvalue(Self) -> Self
+pub fn JSManagedValue::as_nsobject(Self) -> @Foundation.NSObject
+pub fn JSManagedValue::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] JSManagedValue::automatically_notifies_observers_for_key(S) -> Bool
+pub fn JSManagedValue::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn JSManagedValue::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] JSManagedValue::cast(S) -> Self?
+pub fn JSManagedValue::class() -> @Objc2Runtime.Class
+pub fn JSManagedValue::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn JSManagedValue::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn JSManagedValue::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn JSManagedValue::debug_description() -> String?
+pub fn JSManagedValue::description() -> String?
+pub fn JSManagedValue::equal(Self, Self) -> Bool
+pub fn JSManagedValue::from_object(@Objc2Runtime.Object) -> Self
+pub fn JSManagedValue::hash() -> UInt64
+pub fn JSManagedValue::hash_combine(Self, Hasher) -> Unit
+pub fn JSManagedValue::init(Self) -> Self
+pub fn JSManagedValue::init_with_value(Self, JSValue) -> Self
+pub fn JSManagedValue::initialize() -> Unit
+pub fn JSManagedValue::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn JSManagedValue::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn JSManagedValue::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] JSManagedValue::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn JSManagedValue::load() -> Unit
+pub fn JSManagedValue::managed_value_with_value(JSValue) -> Self?
+pub fn JSManagedValue::managed_value_with_value_and_owner(JSValue, @Foundation.NSObject) -> Self?
+pub fn JSManagedValue::new() -> Self
+pub fn JSManagedValue::new_with_value(JSValue) -> Self
+pub fn JSManagedValue::not_equal(Self, Self) -> Bool
+pub fn JSManagedValue::output(Self, &Logger) -> Unit
+pub fn JSManagedValue::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn JSManagedValue::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] JSManagedValue::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn JSManagedValue::set_version(Int64) -> Unit
+pub fn JSManagedValue::static_class() -> @Objc2Runtime.Class?
+pub fn JSManagedValue::superclass() -> @Objc2Runtime.Class
+pub fn JSManagedValue::tap(Self, (Self) -> Unit) -> Self
+pub fn JSManagedValue::to_string(Self) -> String
+pub fn JSManagedValue::use_stored_accessor() -> Bool
+pub fn JSManagedValue::value(Self) -> JSValue?
+pub fn JSManagedValue::version() -> Int64
+pub impl Eq for JSManagedValue
+pub impl Hash for JSManagedValue
+pub impl Show for JSManagedValue
+pub impl @Foundation.IsNSObject for JSManagedValue
+pub impl IsJSManagedValue for JSManagedValue
+pub impl @Objc2Runtime.ObjCObject for JSManagedValue
+
+#external
+pub type JSObject
+pub fn JSObject::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn JSObject::equal(Self, Self) -> Bool
+pub fn JSObject::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn JSObject::not_equal(Self, Self) -> Bool
+pub fn JSObject::private(Self) -> @Objc2Runtime.Ptr
+pub fn JSObject::set_private(Self, Bytes) -> Bool
+pub impl Eq for JSObject
+
+#external
+pub type JSPropertyNameAccumulator
+pub fn JSPropertyNameAccumulator::add_name(Self, JSString) -> Unit
+pub fn JSPropertyNameAccumulator::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn JSPropertyNameAccumulator::equal(Self, Self) -> Bool
+pub fn JSPropertyNameAccumulator::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn JSPropertyNameAccumulator::not_equal(Self, Self) -> Bool
+pub impl Eq for JSPropertyNameAccumulator
+
+#external
+pub type JSPropertyNameArray
+pub fn JSPropertyNameArray::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn JSPropertyNameArray::count(Self) -> UInt64
+pub fn JSPropertyNameArray::equal(Self, Self) -> Bool
+pub fn JSPropertyNameArray::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn JSPropertyNameArray::name_at_index(Self, UInt64) -> JSString
+pub fn JSPropertyNameArray::not_equal(Self, Self) -> Bool
+pub impl Eq for JSPropertyNameArray
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct JSRelationCondition(UInt32)
+pub fn JSRelationCondition::compare(Self, Self) -> Int32
+pub fn JSRelationCondition::equal(Self, Self) -> Bool
+pub fn JSRelationCondition::equal_2() -> Self
+pub fn JSRelationCondition::from_raw(Int64) -> Self
+pub fn JSRelationCondition::greater_than() -> Self
+pub fn JSRelationCondition::hash(Self) -> Int32
+pub fn JSRelationCondition::hash_combine(Self, Hasher) -> Unit
+pub fn JSRelationCondition::less_than() -> Self
+pub fn JSRelationCondition::not_equal(Self, Self) -> Bool
+pub fn JSRelationCondition::op_ge(Self, Self) -> Bool
+pub fn JSRelationCondition::op_gt(Self, Self) -> Bool
+pub fn JSRelationCondition::op_le(Self, Self) -> Bool
+pub fn JSRelationCondition::op_lt(Self, Self) -> Bool
+pub fn JSRelationCondition::output(Self, &Logger) -> Unit
+pub fn JSRelationCondition::to_raw(Self) -> Int64
+pub fn JSRelationCondition::to_repr(Self) -> @debug.Repr
+pub fn JSRelationCondition::to_string(Self) -> String
+pub fn JSRelationCondition::undefined() -> Self
+pub impl Show for JSRelationCondition
+pub impl @Objc2Runtime.CEnum for JSRelationCondition
+
+#external
+pub type JSString
+pub fn JSString::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn JSString::characters_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn JSString::equal(Self, Self) -> Bool
+pub fn JSString::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn JSString::is_equal(Self, Self) -> Bool
+pub fn JSString::is_equal_to_utf8_c_string(Self, String) -> Bool
+pub fn JSString::length(Self) -> UInt64
+pub fn JSString::maximum_utf8_c_string_size(Self) -> UInt64
+pub fn JSString::not_equal(Self, Self) -> Bool
+pub fn JSString::utf8_c_string(Self, Bytes, UInt64) -> UInt64
+pub impl Eq for JSString
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct JSType(UInt32)
+pub fn JSType::big_int() -> Self
+pub fn JSType::boolean() -> Self
+pub fn JSType::compare(Self, Self) -> Int32
+pub fn JSType::equal(Self, Self) -> Bool
+pub fn JSType::from_raw(Int64) -> Self
+pub fn JSType::hash(Self) -> Int32
+pub fn JSType::hash_combine(Self, Hasher) -> Unit
+pub fn JSType::not_equal(Self, Self) -> Bool
+pub fn JSType::null() -> Self
+pub fn JSType::number() -> Self
+pub fn JSType::object() -> Self
+pub fn JSType::op_ge(Self, Self) -> Bool
+pub fn JSType::op_gt(Self, Self) -> Bool
+pub fn JSType::op_le(Self, Self) -> Bool
+pub fn JSType::op_lt(Self, Self) -> Bool
+pub fn JSType::output(Self, &Logger) -> Unit
+pub fn JSType::string() -> Self
+pub fn JSType::symbol() -> Self
+pub fn JSType::to_raw(Self) -> Int64
+pub fn JSType::to_repr(Self) -> @debug.Repr
+pub fn JSType::to_string(Self) -> String
+pub fn JSType::undefined() -> Self
+pub impl Show for JSType
+pub impl @Objc2Runtime.CEnum for JSType
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct JSTypedArrayType(UInt32)
+pub fn JSTypedArrayType::array_buffer() -> Self
+pub fn JSTypedArrayType::big_int64_array() -> Self
+pub fn JSTypedArrayType::big_uint64_array() -> Self
+pub fn JSTypedArrayType::compare(Self, Self) -> Int32
+pub fn JSTypedArrayType::equal(Self, Self) -> Bool
+pub fn JSTypedArrayType::float32_array() -> Self
+pub fn JSTypedArrayType::float64_array() -> Self
+pub fn JSTypedArrayType::from_raw(Int64) -> Self
+pub fn JSTypedArrayType::hash(Self) -> Int32
+pub fn JSTypedArrayType::hash_combine(Self, Hasher) -> Unit
+pub fn JSTypedArrayType::int16_array() -> Self
+pub fn JSTypedArrayType::int32_array() -> Self
+pub fn JSTypedArrayType::int8_array() -> Self
+pub fn JSTypedArrayType::none() -> Self
+pub fn JSTypedArrayType::not_equal(Self, Self) -> Bool
+pub fn JSTypedArrayType::op_ge(Self, Self) -> Bool
+pub fn JSTypedArrayType::op_gt(Self, Self) -> Bool
+pub fn JSTypedArrayType::op_le(Self, Self) -> Bool
+pub fn JSTypedArrayType::op_lt(Self, Self) -> Bool
+pub fn JSTypedArrayType::output(Self, &Logger) -> Unit
+pub fn JSTypedArrayType::to_raw(Self) -> Int64
+pub fn JSTypedArrayType::to_repr(Self) -> @debug.Repr
+pub fn JSTypedArrayType::to_string(Self) -> String
+pub fn JSTypedArrayType::uint16_array() -> Self
+pub fn JSTypedArrayType::uint32_array() -> Self
+pub fn JSTypedArrayType::uint8_array() -> Self
+pub fn JSTypedArrayType::uint8_clamped_array() -> Self
+pub impl Show for JSTypedArrayType
+pub impl @Objc2Runtime.CEnum for JSTypedArrayType
+
+pub struct JSValue(@Objc2Runtime.Object)
+pub fn JSValue::access_instance_variables_directly() -> Bool
+pub fn JSValue::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn JSValue::alloc() -> Self
+pub fn JSValue::as_jsvalue(Self) -> Self
+pub fn JSValue::as_nsobject(Self) -> @Foundation.NSObject
+pub fn JSValue::as_object(Self) -> @Objc2Runtime.Object
+pub fn JSValue::at(Self, Int32) -> Self?
+pub fn[S : @Foundation.ToNSString] JSValue::automatically_notifies_observers_for_key(S) -> Bool
+pub fn JSValue::call_with_arguments(Self, @Foundation.NSArray) -> Self?
+pub fn JSValue::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn JSValue::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] JSValue::cast(S) -> Self?
+pub fn JSValue::class() -> @Objc2Runtime.Class
+pub fn JSValue::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn JSValue::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn JSValue::compare_double(Self, Double) -> JSRelationCondition raise @Objc2Runtime.CocoaError
+pub fn JSValue::compare_double_available() -> Bool
+pub fn JSValue::compare_int64(Self, Int64) -> JSRelationCondition raise @Objc2Runtime.CocoaError
+pub fn JSValue::compare_int64_available() -> Bool
+pub fn JSValue::compare_js_value(Self, Self) -> JSRelationCondition raise @Objc2Runtime.CocoaError
+pub fn JSValue::compare_js_value_available() -> Bool
+pub fn JSValue::compare_u_int64(Self, UInt64) -> JSRelationCondition raise @Objc2Runtime.CocoaError
+pub fn JSValue::compare_u_int64_available() -> Bool
+pub fn JSValue::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn JSValue::construct_with_arguments(Self, @Foundation.NSArray) -> Self?
+pub fn JSValue::context(Self) -> JSContext?
+pub fn JSValue::debug_description() -> String?
+pub fn JSValue::define_property(Self, @Foundation.NSObject, descriptor~ : @Foundation.NSObject) -> Unit
+pub fn JSValue::delete_prop(Self, String) -> Bool
+pub fn JSValue::delete_property(Self, @Foundation.NSObject) -> Bool
+pub fn JSValue::description() -> String?
+pub fn JSValue::equal(Self, Self) -> Bool
+pub fn JSValue::from_object(@Objc2Runtime.Object) -> Self
+pub fn JSValue::get_prop(Self, String) -> Self?
+pub fn JSValue::has_prop(Self, String) -> Bool
+pub fn JSValue::has_property(Self, @Foundation.NSObject) -> Bool
+pub fn JSValue::hash() -> UInt64
+pub fn JSValue::hash_combine(Self, Hasher) -> Unit
+pub fn JSValue::init(Self) -> Self
+pub fn JSValue::initialize() -> Unit
+pub fn JSValue::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn JSValue::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] JSValue::invoke_method(Self, S, with_arguments~ : @Foundation.NSArray) -> Self?
+pub fn JSValue::is_array(Self) -> Bool
+pub fn JSValue::is_big_int(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn JSValue::is_big_int_available() -> Bool
+pub fn JSValue::is_boolean(Self) -> Bool
+pub fn JSValue::is_date(Self) -> Bool
+pub fn JSValue::is_equal_to_object(Self, @Foundation.NSObject) -> Bool
+pub fn JSValue::is_equal_with_type_coercion_to_object(Self, @Foundation.NSObject) -> Bool
+pub fn JSValue::is_instance_of(Self, @Foundation.NSObject) -> Bool
+pub fn JSValue::is_null(Self) -> Bool
+pub fn JSValue::is_number(Self) -> Bool
+pub fn JSValue::is_object(Self) -> Bool
+pub fn JSValue::is_string(Self) -> Bool
+pub fn JSValue::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn JSValue::is_symbol(Self) -> Bool
+pub fn JSValue::is_undefined(Self) -> Bool
+pub fn JSValue::js_value_ref(Self) -> JSValueRef
+pub fn[S : @Foundation.ToNSString] JSValue::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn JSValue::load() -> Unit
+pub fn JSValue::new() -> Self
+pub fn JSValue::not_equal(Self, Self) -> Bool
+pub fn JSValue::object_at_indexed_subscript(Self, UInt64) -> Self?
+pub fn JSValue::object_for_keyed_subscript(Self, @Foundation.NSObject) -> Self?
+pub fn JSValue::output(Self, &Logger) -> Unit
+pub fn JSValue::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn JSValue::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn JSValue::set_at(Self, Int32, Self) -> Unit
+pub fn[S : @Foundation.ToNSString] JSValue::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn JSValue::set_object_at_indexed_subscript(Self, @Foundation.NSObject, UInt64) -> Unit
+pub fn JSValue::set_object_for_keyed_subscript(Self, @Foundation.NSObject, @Foundation.NSObject) -> Unit
+pub fn JSValue::set_prop(Self, String, Self) -> Unit
+pub fn JSValue::set_value_at_index(Self, @Foundation.NSObject, UInt64) -> Unit
+pub fn JSValue::set_value_for_property(Self, @Foundation.NSObject, @Foundation.NSObject) -> Unit
+pub fn JSValue::set_version(Int64) -> Unit
+pub fn JSValue::static_class() -> @Objc2Runtime.Class?
+pub fn JSValue::superclass() -> @Objc2Runtime.Class
+pub fn JSValue::tap(Self, (Self) -> Unit) -> Self
+pub fn JSValue::to_array(Self) -> @Foundation.NSArray?
+pub fn JSValue::to_bool(Self) -> Bool
+pub fn JSValue::to_date(Self) -> @Foundation.NSDate?
+pub fn JSValue::to_dictionary(Self) -> @Foundation.NSDictionary?
+pub fn JSValue::to_double(Self) -> Double
+pub fn JSValue::to_int32(Self) -> Int32
+pub fn JSValue::to_int64(Self) -> Int64 raise @Objc2Runtime.CocoaError
+pub fn JSValue::to_int64_available() -> Bool
+pub fn JSValue::to_number(Self) -> @Foundation.NSNumber?
+pub fn JSValue::to_object(Self) -> @Foundation.NSObject?
+pub fn JSValue::to_object_of_class(Self, @Objc2Runtime.Class) -> @Foundation.NSObject?
+pub fn JSValue::to_point(Self) -> @CoreFoundation.CGPoint
+pub fn JSValue::to_range(Self) -> @Foundation.NSRange
+pub fn JSValue::to_rect(Self) -> @CoreFoundation.CGRect
+pub fn JSValue::to_size(Self) -> @CoreFoundation.CGSize
+pub fn JSValue::to_str(Self) -> String?
+pub fn JSValue::to_string(Self) -> String?
+pub fn JSValue::to_u_int32(Self) -> UInt32
+pub fn JSValue::to_u_int64(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn JSValue::to_u_int64_available() -> Bool
+pub fn JSValue::use_stored_accessor() -> Bool
+pub fn JSValue::value_at_index(Self, UInt64) -> Self?
+pub fn JSValue::value_for_property(Self, @Foundation.NSObject) -> Self?
+pub fn JSValue::value_with_bool(Bool, in_context~ : JSContext) -> Self?
+pub fn JSValue::value_with_double(Double, in_context~ : JSContext) -> Self?
+pub fn JSValue::value_with_int32(Int32, in_context~ : JSContext) -> Self?
+pub fn JSValue::value_with_js_value_ref(JSValueRef, in_context~ : JSContext) -> Self?
+pub fn JSValue::value_with_new_array_in_context(JSContext) -> Self?
+pub fn JSValue::value_with_new_big_int_from_double(Double, in_context~ : JSContext) -> Self? raise @Objc2Runtime.CocoaError
+pub fn JSValue::value_with_new_big_int_from_double_available() -> Bool
+pub fn JSValue::value_with_new_big_int_from_int64(Int64, in_context~ : JSContext) -> Self? raise @Objc2Runtime.CocoaError
+pub fn JSValue::value_with_new_big_int_from_int64_available() -> Bool
+pub fn[S : @Foundation.ToNSString] JSValue::value_with_new_big_int_from_string(S, in_context~ : JSContext) -> Self? raise @Objc2Runtime.CocoaError
+pub fn JSValue::value_with_new_big_int_from_string_available() -> Bool
+pub fn JSValue::value_with_new_big_int_from_u_int64(UInt64, in_context~ : JSContext) -> Self? raise @Objc2Runtime.CocoaError
+pub fn JSValue::value_with_new_big_int_from_u_int64_available() -> Bool
+pub fn[S : @Foundation.ToNSString] JSValue::value_with_new_error_from_message(S, in_context~ : JSContext) -> Self?
+pub fn JSValue::value_with_new_object_in_context(JSContext) -> Self?
+pub fn JSValue::value_with_new_promise_in_context(JSContext, from_executor~ : (Self?, Self?) -> Unit) -> Self?
+pub fn JSValue::value_with_new_promise_in_context_raw(JSContext, from_executor~ : @Objc2Runtime.Block) -> Self?
+pub fn JSValue::value_with_new_promise_rejected_with_reason(@Foundation.NSObject, in_context~ : JSContext) -> Self?
+pub fn JSValue::value_with_new_promise_resolved_with_result(@Foundation.NSObject, in_context~ : JSContext) -> Self?
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] JSValue::value_with_new_regular_expression_from_pattern(S, flags~ : S2, in_context~ : JSContext) -> Self?
+pub fn[S : @Foundation.ToNSString] JSValue::value_with_new_symbol_from_description(S, in_context~ : JSContext) -> Self?
+pub fn JSValue::value_with_null_in_context(JSContext) -> Self?
+pub fn JSValue::value_with_object(@Foundation.NSObject, in_context~ : JSContext) -> Self?
+pub fn JSValue::value_with_point(@CoreFoundation.CGPoint, in_context~ : JSContext) -> Self?
+pub fn JSValue::value_with_range(@Foundation.NSRange, in_context~ : JSContext) -> Self?
+pub fn JSValue::value_with_rect(@CoreFoundation.CGRect, in_context~ : JSContext) -> Self?
+pub fn JSValue::value_with_size(@CoreFoundation.CGSize, in_context~ : JSContext) -> Self?
+pub fn JSValue::value_with_u_int32(UInt32, in_context~ : JSContext) -> Self?
+pub fn JSValue::value_with_undefined_in_context(JSContext) -> Self?
+pub fn JSValue::version() -> Int64
+pub impl Eq for JSValue
+pub impl Hash for JSValue
+pub impl Show for JSValue
+pub impl @Foundation.IsNSObject for JSValue
+pub impl IsJSValue for JSValue
+pub impl @Objc2Runtime.ObjCObject for JSValue
+
+#external
+pub type JSValueRef
+pub fn JSValueRef::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn JSValueRef::equal(Self, Self) -> Bool
+pub fn JSValueRef::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn JSValueRef::not_equal(Self, Self) -> Bool
+pub impl Eq for JSValueRef
+
+pub struct JSVirtualMachine(@Objc2Runtime.Object)
+pub fn JSVirtualMachine::access_instance_variables_directly() -> Bool
+pub fn JSVirtualMachine::add_managed_reference(Self, @Foundation.NSObject, with_owner~ : @Foundation.NSObject) -> Unit
+pub fn JSVirtualMachine::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn JSVirtualMachine::alloc() -> Self
+pub fn JSVirtualMachine::as_jsvirtualmachine(Self) -> Self
+pub fn JSVirtualMachine::as_nsobject(Self) -> @Foundation.NSObject
+pub fn JSVirtualMachine::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] JSVirtualMachine::automatically_notifies_observers_for_key(S) -> Bool
+pub fn JSVirtualMachine::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn JSVirtualMachine::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] JSVirtualMachine::cast(S) -> Self?
+pub fn JSVirtualMachine::class() -> @Objc2Runtime.Class
+pub fn JSVirtualMachine::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn JSVirtualMachine::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn JSVirtualMachine::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn JSVirtualMachine::debug_description() -> String?
+pub fn JSVirtualMachine::description() -> String?
+pub fn JSVirtualMachine::equal(Self, Self) -> Bool
+pub fn JSVirtualMachine::from_object(@Objc2Runtime.Object) -> Self
+pub fn JSVirtualMachine::hash() -> UInt64
+pub fn JSVirtualMachine::hash_combine(Self, Hasher) -> Unit
+pub fn JSVirtualMachine::init(Self) -> Self
+pub fn JSVirtualMachine::initialize() -> Unit
+pub fn JSVirtualMachine::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn JSVirtualMachine::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn JSVirtualMachine::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] JSVirtualMachine::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn JSVirtualMachine::load() -> Unit
+pub fn JSVirtualMachine::new() -> Self
+pub fn JSVirtualMachine::not_equal(Self, Self) -> Bool
+pub fn JSVirtualMachine::output(Self, &Logger) -> Unit
+pub fn JSVirtualMachine::remove_managed_reference(Self, @Foundation.NSObject, with_owner~ : @Foundation.NSObject) -> Unit
+pub fn JSVirtualMachine::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn JSVirtualMachine::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] JSVirtualMachine::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn JSVirtualMachine::set_version(Int64) -> Unit
+pub fn JSVirtualMachine::static_class() -> @Objc2Runtime.Class?
+pub fn JSVirtualMachine::superclass() -> @Objc2Runtime.Class
+pub fn JSVirtualMachine::tap(Self, (Self) -> Unit) -> Self
+pub fn JSVirtualMachine::to_string(Self) -> String
+pub fn JSVirtualMachine::use_stored_accessor() -> Bool
+pub fn JSVirtualMachine::version() -> Int64
+pub impl Eq for JSVirtualMachine
+pub impl Hash for JSVirtualMachine
+pub impl Show for JSVirtualMachine
+pub impl @Foundation.IsNSObject for JSVirtualMachine
+pub impl IsJSVirtualMachine for JSVirtualMachine
+pub impl @Objc2Runtime.ObjCObject for JSVirtualMachine
+
+// Type aliases
+pub using @Objc2Runtime {type CFType}
+
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsJSContext {
+  fn as_jscontext(Self) -> JSContext
+}
+
+pub(open) trait IsJSManagedValue {
+  fn as_jsmanagedvalue(Self) -> JSManagedValue
+}
+
+pub(open) trait IsJSValue {
+  fn as_jsvalue(Self) -> JSValue
+}
+
+pub(open) trait IsJSVirtualMachine {
+  fn as_jsvirtualmachine(Self) -> JSVirtualMachine
+}

@@ -1,0 +1,450 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/AVRouting"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Objc2Runtime",
+  "opraying/objc2/UniformTypeIdentifiers",
+}
+
+// Values
+pub const AVCustomRoutingEventReasonActivate : Int64 = 0
+
+pub const AVCustomRoutingEventReasonDeactivate : Int64 = 1
+
+pub const AVCustomRoutingEventReasonReactivate : Int64 = 2
+
+pub fn av_custom_routing_controller_authorized_routes_did_change_notification() -> String?
+
+// Errors
+
+// Types and methods
+pub struct AVCustomDeviceRoute(@Objc2Runtime.Object)
+pub fn AVCustomDeviceRoute::access_instance_variables_directly() -> Bool
+pub fn AVCustomDeviceRoute::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn AVCustomDeviceRoute::alloc() -> Self
+pub fn AVCustomDeviceRoute::as_avcustomdeviceroute(Self) -> Self
+pub fn AVCustomDeviceRoute::as_nsobject(Self) -> @Foundation.NSObject
+pub fn AVCustomDeviceRoute::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] AVCustomDeviceRoute::automatically_notifies_observers_for_key(S) -> Bool
+pub fn AVCustomDeviceRoute::bluetooth_identifier(Self) -> @Foundation.NSUUID?
+pub fn AVCustomDeviceRoute::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn AVCustomDeviceRoute::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] AVCustomDeviceRoute::cast(S) -> Self?
+pub fn AVCustomDeviceRoute::class() -> @Objc2Runtime.Class
+pub fn AVCustomDeviceRoute::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn AVCustomDeviceRoute::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn AVCustomDeviceRoute::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn AVCustomDeviceRoute::debug_description() -> String?
+pub fn AVCustomDeviceRoute::description() -> String?
+pub fn AVCustomDeviceRoute::equal(Self, Self) -> Bool
+pub fn AVCustomDeviceRoute::from_object(@Objc2Runtime.Object) -> Self
+pub fn AVCustomDeviceRoute::hash() -> UInt64
+pub fn AVCustomDeviceRoute::hash_combine(Self, Hasher) -> Unit
+pub fn AVCustomDeviceRoute::init(Self) -> Self
+pub fn AVCustomDeviceRoute::initialize() -> Unit
+pub fn AVCustomDeviceRoute::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn AVCustomDeviceRoute::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn AVCustomDeviceRoute::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] AVCustomDeviceRoute::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn AVCustomDeviceRoute::load() -> Unit
+pub fn AVCustomDeviceRoute::network_endpoint(Self) -> @Foundation.NSObject?
+pub fn AVCustomDeviceRoute::new() -> Self
+pub fn AVCustomDeviceRoute::not_equal(Self, Self) -> Bool
+pub fn AVCustomDeviceRoute::output(Self, &Logger) -> Unit
+pub fn AVCustomDeviceRoute::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn AVCustomDeviceRoute::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] AVCustomDeviceRoute::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn AVCustomDeviceRoute::set_version(Int64) -> Unit
+pub fn AVCustomDeviceRoute::static_class() -> @Objc2Runtime.Class?
+pub fn AVCustomDeviceRoute::superclass() -> @Objc2Runtime.Class
+pub fn AVCustomDeviceRoute::tap(Self, (Self) -> Unit) -> Self
+pub fn AVCustomDeviceRoute::to_string(Self) -> String
+pub fn AVCustomDeviceRoute::use_stored_accessor() -> Bool
+pub fn AVCustomDeviceRoute::version() -> Int64
+pub impl Eq for AVCustomDeviceRoute
+pub impl Hash for AVCustomDeviceRoute
+pub impl Show for AVCustomDeviceRoute
+pub impl IsAVCustomDeviceRoute for AVCustomDeviceRoute
+pub impl @Foundation.IsNSObject for AVCustomDeviceRoute
+pub impl @Objc2Runtime.ObjCObject for AVCustomDeviceRoute
+
+pub struct AVCustomRoutingActionItem(@Objc2Runtime.Object)
+pub fn AVCustomRoutingActionItem::access_instance_variables_directly() -> Bool
+pub fn AVCustomRoutingActionItem::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn AVCustomRoutingActionItem::alloc() -> Self
+pub fn AVCustomRoutingActionItem::as_avcustomroutingactionitem(Self) -> Self
+pub fn AVCustomRoutingActionItem::as_nsobject(Self) -> @Foundation.NSObject
+pub fn AVCustomRoutingActionItem::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] AVCustomRoutingActionItem::automatically_notifies_observers_for_key(S) -> Bool
+pub fn AVCustomRoutingActionItem::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn AVCustomRoutingActionItem::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] AVCustomRoutingActionItem::cast(S) -> Self?
+pub fn AVCustomRoutingActionItem::class() -> @Objc2Runtime.Class
+pub fn AVCustomRoutingActionItem::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn AVCustomRoutingActionItem::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn AVCustomRoutingActionItem::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn AVCustomRoutingActionItem::debug_description() -> String?
+pub fn AVCustomRoutingActionItem::description() -> String?
+pub fn AVCustomRoutingActionItem::equal(Self, Self) -> Bool
+pub fn AVCustomRoutingActionItem::from_object(@Objc2Runtime.Object) -> Self
+pub fn AVCustomRoutingActionItem::hash() -> UInt64
+pub fn AVCustomRoutingActionItem::hash_combine(Self, Hasher) -> Unit
+pub fn AVCustomRoutingActionItem::init(Self) -> Self
+pub fn AVCustomRoutingActionItem::initialize() -> Unit
+pub fn AVCustomRoutingActionItem::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn AVCustomRoutingActionItem::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn AVCustomRoutingActionItem::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] AVCustomRoutingActionItem::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn AVCustomRoutingActionItem::load() -> Unit
+pub fn AVCustomRoutingActionItem::new() -> Self
+pub fn AVCustomRoutingActionItem::not_equal(Self, Self) -> Bool
+pub fn AVCustomRoutingActionItem::output(Self, &Logger) -> Unit
+pub fn AVCustomRoutingActionItem::override_title(Self) -> String?
+pub fn AVCustomRoutingActionItem::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn AVCustomRoutingActionItem::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] AVCustomRoutingActionItem::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn AVCustomRoutingActionItem::set_override_title(Self, @Foundation.NSString?) -> Unit
+pub fn AVCustomRoutingActionItem::set_type(Self, @UniformTypeIdentifiers.UTType) -> Unit
+pub fn AVCustomRoutingActionItem::set_version(Int64) -> Unit
+pub fn AVCustomRoutingActionItem::static_class() -> @Objc2Runtime.Class?
+pub fn AVCustomRoutingActionItem::superclass() -> @Objc2Runtime.Class
+pub fn AVCustomRoutingActionItem::tap(Self, (Self) -> Unit) -> Self
+pub fn AVCustomRoutingActionItem::to_string(Self) -> String
+pub fn AVCustomRoutingActionItem::type_(Self) -> @UniformTypeIdentifiers.UTType
+pub fn AVCustomRoutingActionItem::use_stored_accessor() -> Bool
+pub fn AVCustomRoutingActionItem::version() -> Int64
+pub impl Eq for AVCustomRoutingActionItem
+pub impl Hash for AVCustomRoutingActionItem
+pub impl Show for AVCustomRoutingActionItem
+pub impl IsAVCustomRoutingActionItem for AVCustomRoutingActionItem
+pub impl @Foundation.IsNSObject for AVCustomRoutingActionItem
+pub impl @Objc2Runtime.ObjCObject for AVCustomRoutingActionItem
+
+pub struct AVCustomRoutingController(@Objc2Runtime.Object)
+pub fn AVCustomRoutingController::access_instance_variables_directly() -> Bool
+pub fn AVCustomRoutingController::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn AVCustomRoutingController::alloc() -> Self
+pub fn AVCustomRoutingController::as_avcustomroutingcontroller(Self) -> Self
+pub fn AVCustomRoutingController::as_nsobject(Self) -> @Foundation.NSObject
+pub fn AVCustomRoutingController::as_object(Self) -> @Objc2Runtime.Object
+pub fn AVCustomRoutingController::authorized_routes(Self) -> @Foundation.NSArrayOf[AVCustomDeviceRoute]
+pub fn[S : @Foundation.ToNSString] AVCustomRoutingController::automatically_notifies_observers_for_key(S) -> Bool
+pub fn AVCustomRoutingController::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn AVCustomRoutingController::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] AVCustomRoutingController::cast(S) -> Self?
+pub fn AVCustomRoutingController::class() -> @Objc2Runtime.Class
+pub fn AVCustomRoutingController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn AVCustomRoutingController::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn AVCustomRoutingController::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn AVCustomRoutingController::custom_action_items(Self) -> @Foundation.NSArrayOf[AVCustomRoutingActionItem]
+pub fn AVCustomRoutingController::debug_description() -> String?
+pub fn AVCustomRoutingController::delegate(Self) -> AVCustomRoutingControllerDelegate?
+pub fn AVCustomRoutingController::description() -> String?
+pub fn AVCustomRoutingController::equal(Self, Self) -> Bool
+pub fn AVCustomRoutingController::from_object(@Objc2Runtime.Object) -> Self
+pub fn AVCustomRoutingController::hash() -> UInt64
+pub fn AVCustomRoutingController::hash_combine(Self, Hasher) -> Unit
+pub fn AVCustomRoutingController::init(Self) -> Self
+pub fn AVCustomRoutingController::initialize() -> Unit
+pub fn AVCustomRoutingController::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn AVCustomRoutingController::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn AVCustomRoutingController::invalidate_authorization_for_route(Self, AVCustomDeviceRoute) -> Unit
+pub fn AVCustomRoutingController::is_route_active(Self, AVCustomDeviceRoute) -> Bool
+pub fn AVCustomRoutingController::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] AVCustomRoutingController::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn AVCustomRoutingController::known_route_ips(Self) -> @Foundation.NSArrayOf[AVCustomRoutingPartialIP]
+pub fn AVCustomRoutingController::load() -> Unit
+pub fn AVCustomRoutingController::new() -> Self
+pub fn AVCustomRoutingController::not_equal(Self, Self) -> Bool
+pub fn AVCustomRoutingController::output(Self, &Logger) -> Unit
+pub fn AVCustomRoutingController::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn AVCustomRoutingController::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn AVCustomRoutingController::set_active(Self, Bool, for_route~ : AVCustomDeviceRoute) -> Unit
+pub fn AVCustomRoutingController::set_custom_action_items(Self, @Foundation.NSArrayOf[AVCustomRoutingActionItem]) -> Unit
+pub fn AVCustomRoutingController::set_delegate(Self, AVCustomRoutingControllerDelegate?) -> Unit
+pub fn[S : @Foundation.ToNSString] AVCustomRoutingController::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn AVCustomRoutingController::set_known_route_ips(Self, @Foundation.NSArrayOf[AVCustomRoutingPartialIP]) -> Unit
+pub fn AVCustomRoutingController::set_version(Int64) -> Unit
+pub fn AVCustomRoutingController::static_class() -> @Objc2Runtime.Class?
+pub fn AVCustomRoutingController::superclass() -> @Objc2Runtime.Class
+pub fn AVCustomRoutingController::tap(Self, (Self) -> Unit) -> Self
+pub fn AVCustomRoutingController::to_string(Self) -> String
+pub fn AVCustomRoutingController::use_stored_accessor() -> Bool
+pub fn AVCustomRoutingController::version() -> Int64
+pub impl Eq for AVCustomRoutingController
+pub impl Hash for AVCustomRoutingController
+pub impl Show for AVCustomRoutingController
+pub impl IsAVCustomRoutingController for AVCustomRoutingController
+pub impl @Foundation.IsNSObject for AVCustomRoutingController
+pub impl @Objc2Runtime.ObjCObject for AVCustomRoutingController
+
+pub struct AVCustomRoutingControllerDelegate(@Objc2Runtime.Object)
+pub fn AVCustomRoutingControllerDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn AVCustomRoutingControllerDelegate::as_avcustomroutingcontrollerdelegate(Self) -> Self
+pub fn AVCustomRoutingControllerDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] AVCustomRoutingControllerDelegate::cast(S) -> Self?
+pub fn AVCustomRoutingControllerDelegate::custom_routing_controller_did_select_item(Self, AVCustomRoutingController, AVCustomRoutingActionItem) -> Unit
+pub fn AVCustomRoutingControllerDelegate::custom_routing_controller_event_did_time_out(Self, AVCustomRoutingController, AVCustomRoutingEvent) -> Unit
+pub fn AVCustomRoutingControllerDelegate::custom_routing_controller_handle_event(Self, AVCustomRoutingController, AVCustomRoutingEvent, (Bool) -> Unit) -> Unit
+pub async fn AVCustomRoutingControllerDelegate::custom_routing_controller_handle_event_async(Self, AVCustomRoutingController, AVCustomRoutingEvent) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AVCustomRoutingControllerDelegate::custom_routing_controller_handle_event_raw(Self, AVCustomRoutingController, AVCustomRoutingEvent, @Objc2Runtime.Block) -> Unit
+pub fn AVCustomRoutingControllerDelegate::equal(Self, Self) -> Bool
+pub fn AVCustomRoutingControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn AVCustomRoutingControllerDelegate::hash(Self) -> Int32
+pub fn AVCustomRoutingControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn AVCustomRoutingControllerDelegate::not_equal(Self, Self) -> Bool
+pub fn AVCustomRoutingControllerDelegate::on_did_select_item(@Objc2Runtime.ClassDecl, (Self, AVCustomRoutingController, AVCustomRoutingActionItem) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn AVCustomRoutingControllerDelegate::on_event_did_time_out(@Objc2Runtime.ClassDecl, (Self, AVCustomRoutingController, AVCustomRoutingEvent) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn AVCustomRoutingControllerDelegate::on_handle_event(@Objc2Runtime.ClassDecl, (Self, AVCustomRoutingController, AVCustomRoutingEvent, (Bool) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn AVCustomRoutingControllerDelegate::output(Self, &Logger) -> Unit
+pub fn AVCustomRoutingControllerDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn AVCustomRoutingControllerDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn AVCustomRoutingControllerDelegate::to_string(Self) -> String
+pub impl Eq for AVCustomRoutingControllerDelegate
+pub impl Hash for AVCustomRoutingControllerDelegate
+pub impl Show for AVCustomRoutingControllerDelegate
+pub impl IsAVCustomRoutingControllerDelegate for AVCustomRoutingControllerDelegate
+pub impl @Objc2Runtime.ObjCObject for AVCustomRoutingControllerDelegate
+
+pub struct AVCustomRoutingEvent(@Objc2Runtime.Object)
+pub fn AVCustomRoutingEvent::access_instance_variables_directly() -> Bool
+pub fn AVCustomRoutingEvent::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn AVCustomRoutingEvent::alloc() -> Self
+pub fn AVCustomRoutingEvent::as_avcustomroutingevent(Self) -> Self
+pub fn AVCustomRoutingEvent::as_nsobject(Self) -> @Foundation.NSObject
+pub fn AVCustomRoutingEvent::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] AVCustomRoutingEvent::automatically_notifies_observers_for_key(S) -> Bool
+pub fn AVCustomRoutingEvent::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn AVCustomRoutingEvent::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] AVCustomRoutingEvent::cast(S) -> Self?
+pub fn AVCustomRoutingEvent::class() -> @Objc2Runtime.Class
+pub fn AVCustomRoutingEvent::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn AVCustomRoutingEvent::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn AVCustomRoutingEvent::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn AVCustomRoutingEvent::debug_description() -> String?
+pub fn AVCustomRoutingEvent::description() -> String?
+pub fn AVCustomRoutingEvent::equal(Self, Self) -> Bool
+pub fn AVCustomRoutingEvent::from_object(@Objc2Runtime.Object) -> Self
+pub fn AVCustomRoutingEvent::hash() -> UInt64
+pub fn AVCustomRoutingEvent::hash_combine(Self, Hasher) -> Unit
+pub fn AVCustomRoutingEvent::init(Self) -> Self
+pub fn AVCustomRoutingEvent::initialize() -> Unit
+pub fn AVCustomRoutingEvent::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn AVCustomRoutingEvent::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn AVCustomRoutingEvent::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] AVCustomRoutingEvent::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn AVCustomRoutingEvent::load() -> Unit
+pub fn AVCustomRoutingEvent::new() -> Self
+pub fn AVCustomRoutingEvent::not_equal(Self, Self) -> Bool
+pub fn AVCustomRoutingEvent::output(Self, &Logger) -> Unit
+pub fn AVCustomRoutingEvent::reason(Self) -> AVCustomRoutingEventReason
+pub fn AVCustomRoutingEvent::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn AVCustomRoutingEvent::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn AVCustomRoutingEvent::route(Self) -> AVCustomDeviceRoute
+pub fn[S : @Foundation.ToNSString] AVCustomRoutingEvent::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn AVCustomRoutingEvent::set_version(Int64) -> Unit
+pub fn AVCustomRoutingEvent::static_class() -> @Objc2Runtime.Class?
+pub fn AVCustomRoutingEvent::superclass() -> @Objc2Runtime.Class
+pub fn AVCustomRoutingEvent::tap(Self, (Self) -> Unit) -> Self
+pub fn AVCustomRoutingEvent::to_string(Self) -> String
+pub fn AVCustomRoutingEvent::use_stored_accessor() -> Bool
+pub fn AVCustomRoutingEvent::version() -> Int64
+pub impl Eq for AVCustomRoutingEvent
+pub impl Hash for AVCustomRoutingEvent
+pub impl Show for AVCustomRoutingEvent
+pub impl IsAVCustomRoutingEvent for AVCustomRoutingEvent
+pub impl @Foundation.IsNSObject for AVCustomRoutingEvent
+pub impl @Objc2Runtime.ObjCObject for AVCustomRoutingEvent
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct AVCustomRoutingEventReason(Int64)
+pub fn AVCustomRoutingEventReason::activate() -> Self
+pub fn AVCustomRoutingEventReason::compare(Self, Self) -> Int32
+pub fn AVCustomRoutingEventReason::deactivate() -> Self
+pub fn AVCustomRoutingEventReason::equal(Self, Self) -> Bool
+pub fn AVCustomRoutingEventReason::from_raw(Int64) -> Self
+pub fn AVCustomRoutingEventReason::hash(Self) -> Int32
+pub fn AVCustomRoutingEventReason::hash_combine(Self, Hasher) -> Unit
+pub fn AVCustomRoutingEventReason::not_equal(Self, Self) -> Bool
+pub fn AVCustomRoutingEventReason::op_ge(Self, Self) -> Bool
+pub fn AVCustomRoutingEventReason::op_gt(Self, Self) -> Bool
+pub fn AVCustomRoutingEventReason::op_le(Self, Self) -> Bool
+pub fn AVCustomRoutingEventReason::op_lt(Self, Self) -> Bool
+pub fn AVCustomRoutingEventReason::output(Self, &Logger) -> Unit
+pub fn AVCustomRoutingEventReason::reactivate() -> Self
+pub fn AVCustomRoutingEventReason::to_raw(Self) -> Int64
+pub fn AVCustomRoutingEventReason::to_repr(Self) -> @debug.Repr
+pub fn AVCustomRoutingEventReason::to_string(Self) -> String
+pub impl Show for AVCustomRoutingEventReason
+pub impl @Objc2Runtime.CEnum for AVCustomRoutingEventReason
+
+pub struct AVCustomRoutingPartialIP(@Objc2Runtime.Object)
+pub fn AVCustomRoutingPartialIP::access_instance_variables_directly() -> Bool
+pub fn AVCustomRoutingPartialIP::address(Self) -> @Foundation.NSData
+pub fn AVCustomRoutingPartialIP::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn AVCustomRoutingPartialIP::alloc() -> Self
+pub fn AVCustomRoutingPartialIP::as_avcustomroutingpartialip(Self) -> Self
+pub fn AVCustomRoutingPartialIP::as_nsobject(Self) -> @Foundation.NSObject
+pub fn AVCustomRoutingPartialIP::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] AVCustomRoutingPartialIP::automatically_notifies_observers_for_key(S) -> Bool
+pub fn AVCustomRoutingPartialIP::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn AVCustomRoutingPartialIP::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] AVCustomRoutingPartialIP::cast(S) -> Self?
+pub fn AVCustomRoutingPartialIP::class() -> @Objc2Runtime.Class
+pub fn AVCustomRoutingPartialIP::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn AVCustomRoutingPartialIP::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn AVCustomRoutingPartialIP::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn AVCustomRoutingPartialIP::debug_description() -> String?
+pub fn AVCustomRoutingPartialIP::description() -> String?
+pub fn AVCustomRoutingPartialIP::equal(Self, Self) -> Bool
+pub fn AVCustomRoutingPartialIP::from_object(@Objc2Runtime.Object) -> Self
+pub fn AVCustomRoutingPartialIP::hash() -> UInt64
+pub fn AVCustomRoutingPartialIP::hash_combine(Self, Hasher) -> Unit
+pub fn AVCustomRoutingPartialIP::init_with_address(Self, @Foundation.NSData, mask~ : @Foundation.NSData) -> Self
+pub fn AVCustomRoutingPartialIP::initialize() -> Unit
+pub fn AVCustomRoutingPartialIP::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn AVCustomRoutingPartialIP::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn AVCustomRoutingPartialIP::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] AVCustomRoutingPartialIP::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn AVCustomRoutingPartialIP::load() -> Unit
+pub fn AVCustomRoutingPartialIP::mask(Self) -> @Foundation.NSData
+pub fn AVCustomRoutingPartialIP::new_with_address(@Foundation.NSData, mask~ : @Foundation.NSData) -> Self
+pub fn AVCustomRoutingPartialIP::not_equal(Self, Self) -> Bool
+pub fn AVCustomRoutingPartialIP::output(Self, &Logger) -> Unit
+pub fn AVCustomRoutingPartialIP::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn AVCustomRoutingPartialIP::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] AVCustomRoutingPartialIP::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn AVCustomRoutingPartialIP::set_version(Int64) -> Unit
+pub fn AVCustomRoutingPartialIP::static_class() -> @Objc2Runtime.Class?
+pub fn AVCustomRoutingPartialIP::superclass() -> @Objc2Runtime.Class
+pub fn AVCustomRoutingPartialIP::tap(Self, (Self) -> Unit) -> Self
+pub fn AVCustomRoutingPartialIP::to_string(Self) -> String
+pub fn AVCustomRoutingPartialIP::use_stored_accessor() -> Bool
+pub fn AVCustomRoutingPartialIP::version() -> Int64
+pub impl Eq for AVCustomRoutingPartialIP
+pub impl Hash for AVCustomRoutingPartialIP
+pub impl Show for AVCustomRoutingPartialIP
+pub impl IsAVCustomRoutingPartialIP for AVCustomRoutingPartialIP
+pub impl @Foundation.IsNSObject for AVCustomRoutingPartialIP
+pub impl @Objc2Runtime.ObjCObject for AVCustomRoutingPartialIP
+
+pub struct AVRoutingPlaybackArbiter(@Objc2Runtime.Object)
+pub fn AVRoutingPlaybackArbiter::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn AVRoutingPlaybackArbiter::access_instance_variables_directly_available() -> Bool
+pub fn AVRoutingPlaybackArbiter::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn AVRoutingPlaybackArbiter::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn AVRoutingPlaybackArbiter::alloc_available() -> Bool
+pub fn AVRoutingPlaybackArbiter::as_avroutingplaybackarbiter(Self) -> Self
+pub fn AVRoutingPlaybackArbiter::as_nsobject(Self) -> @Foundation.NSObject
+pub fn AVRoutingPlaybackArbiter::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] AVRoutingPlaybackArbiter::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AVRoutingPlaybackArbiter::automatically_notifies_observers_for_key_available() -> Bool
+pub fn AVRoutingPlaybackArbiter::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AVRoutingPlaybackArbiter::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn AVRoutingPlaybackArbiter::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AVRoutingPlaybackArbiter::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] AVRoutingPlaybackArbiter::cast(S) -> Self?
+pub fn AVRoutingPlaybackArbiter::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn AVRoutingPlaybackArbiter::class_available() -> Bool
+pub fn AVRoutingPlaybackArbiter::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn AVRoutingPlaybackArbiter::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn AVRoutingPlaybackArbiter::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn AVRoutingPlaybackArbiter::class_for_keyed_unarchiver_available() -> Bool
+pub fn AVRoutingPlaybackArbiter::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AVRoutingPlaybackArbiter::conforms_to_protocol_available() -> Bool
+pub fn AVRoutingPlaybackArbiter::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn AVRoutingPlaybackArbiter::debug_description_available() -> Bool
+pub fn AVRoutingPlaybackArbiter::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn AVRoutingPlaybackArbiter::description_available() -> Bool
+pub fn AVRoutingPlaybackArbiter::equal(Self, Self) -> Bool
+pub fn AVRoutingPlaybackArbiter::from_object(@Objc2Runtime.Object) -> Self
+pub fn AVRoutingPlaybackArbiter::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn AVRoutingPlaybackArbiter::hash_available() -> Bool
+pub fn AVRoutingPlaybackArbiter::hash_combine(Self, Hasher) -> Unit
+pub fn AVRoutingPlaybackArbiter::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn AVRoutingPlaybackArbiter::initialize_available() -> Bool
+pub fn AVRoutingPlaybackArbiter::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn AVRoutingPlaybackArbiter::instance_method_signature_for_selector_available() -> Bool
+pub fn AVRoutingPlaybackArbiter::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AVRoutingPlaybackArbiter::instances_respond_to_selector_available() -> Bool
+pub fn AVRoutingPlaybackArbiter::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AVRoutingPlaybackArbiter::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] AVRoutingPlaybackArbiter::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn AVRoutingPlaybackArbiter::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn AVRoutingPlaybackArbiter::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn AVRoutingPlaybackArbiter::load_available() -> Bool
+pub fn AVRoutingPlaybackArbiter::not_equal(Self, Self) -> Bool
+pub fn AVRoutingPlaybackArbiter::output(Self, &Logger) -> Unit
+pub fn AVRoutingPlaybackArbiter::preferred_participant_for_external_playback(Self) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError
+pub fn AVRoutingPlaybackArbiter::preferred_participant_for_external_playback_available() -> Bool
+pub fn AVRoutingPlaybackArbiter::preferred_participant_for_non_mixable_audio_routes(Self) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError
+pub fn AVRoutingPlaybackArbiter::preferred_participant_for_non_mixable_audio_routes_available() -> Bool
+pub fn AVRoutingPlaybackArbiter::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AVRoutingPlaybackArbiter::resolve_class_method_available() -> Bool
+pub fn AVRoutingPlaybackArbiter::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AVRoutingPlaybackArbiter::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] AVRoutingPlaybackArbiter::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AVRoutingPlaybackArbiter::set_keys_available() -> Bool
+pub fn AVRoutingPlaybackArbiter::set_preferred_participant_for_external_playback(Self, @Foundation.NSObject?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AVRoutingPlaybackArbiter::set_preferred_participant_for_external_playback_available() -> Bool
+pub fn AVRoutingPlaybackArbiter::set_preferred_participant_for_non_mixable_audio_routes(Self, @Foundation.NSObject?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AVRoutingPlaybackArbiter::set_preferred_participant_for_non_mixable_audio_routes_available() -> Bool
+pub fn AVRoutingPlaybackArbiter::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AVRoutingPlaybackArbiter::set_version_available() -> Bool
+pub fn AVRoutingPlaybackArbiter::shared_routing_playback_arbiter() -> Self raise @Objc2Runtime.CocoaError
+pub fn AVRoutingPlaybackArbiter::shared_routing_playback_arbiter_available() -> Bool
+pub fn AVRoutingPlaybackArbiter::static_class() -> @Objc2Runtime.Class?
+pub fn AVRoutingPlaybackArbiter::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn AVRoutingPlaybackArbiter::superclass_available() -> Bool
+pub fn AVRoutingPlaybackArbiter::tap(Self, (Self) -> Unit) -> Self
+pub fn AVRoutingPlaybackArbiter::to_string(Self) -> String
+pub fn AVRoutingPlaybackArbiter::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn AVRoutingPlaybackArbiter::use_stored_accessor_available() -> Bool
+pub fn AVRoutingPlaybackArbiter::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn AVRoutingPlaybackArbiter::version_available() -> Bool
+pub impl Eq for AVRoutingPlaybackArbiter
+pub impl Hash for AVRoutingPlaybackArbiter
+pub impl Show for AVRoutingPlaybackArbiter
+pub impl IsAVRoutingPlaybackArbiter for AVRoutingPlaybackArbiter
+pub impl @Foundation.IsNSObject for AVRoutingPlaybackArbiter
+pub impl @Objc2Runtime.ObjCObject for AVRoutingPlaybackArbiter
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsAVCustomDeviceRoute {
+  fn as_avcustomdeviceroute(Self) -> AVCustomDeviceRoute
+}
+
+pub(open) trait IsAVCustomRoutingActionItem {
+  fn as_avcustomroutingactionitem(Self) -> AVCustomRoutingActionItem
+}
+
+pub(open) trait IsAVCustomRoutingController {
+  fn as_avcustomroutingcontroller(Self) -> AVCustomRoutingController
+}
+
+pub(open) trait IsAVCustomRoutingControllerDelegate {
+  fn as_avcustomroutingcontrollerdelegate(Self) -> AVCustomRoutingControllerDelegate
+}
+
+pub(open) trait IsAVCustomRoutingEvent {
+  fn as_avcustomroutingevent(Self) -> AVCustomRoutingEvent
+}
+
+pub(open) trait IsAVCustomRoutingPartialIP {
+  fn as_avcustomroutingpartialip(Self) -> AVCustomRoutingPartialIP
+}
+
+pub(open) trait IsAVRoutingPlaybackArbiter {
+  fn as_avroutingplaybackarbiter(Self) -> AVRoutingPlaybackArbiter
+}

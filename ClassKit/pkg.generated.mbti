@@ -1,0 +1,907 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/ClassKit"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/objc2/CoreGraphics",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Objc2Runtime",
+}
+
+// Values
+pub const CLSBinaryValueTypeCorrectIncorrect : Int64 = 3
+
+pub const CLSBinaryValueTypePassFail : Int64 = 1
+
+pub const CLSBinaryValueTypeTrueFalse : Int64 = 0
+
+pub const CLSBinaryValueTypeYesNo : Int64 = 2
+
+pub const CLSContextTypeApp : Int64 = 1
+
+pub const CLSContextTypeAudio : Int64 = 14
+
+pub const CLSContextTypeBook : Int64 = 11
+
+pub const CLSContextTypeChallenge : Int64 = 7
+
+pub const CLSContextTypeChapter : Int64 = 2
+
+pub const CLSContextTypeCourse : Int64 = 16
+
+pub const CLSContextTypeCustom : Int64 = 17
+
+pub const CLSContextTypeDocument : Int64 = 13
+
+pub const CLSContextTypeExercise : Int64 = 9
+
+pub const CLSContextTypeGame : Int64 = 12
+
+pub const CLSContextTypeLesson : Int64 = 10
+
+pub const CLSContextTypeLevel : Int64 = 4
+
+pub const CLSContextTypeNone : Int64 = 0
+
+pub const CLSContextTypePage : Int64 = 5
+
+pub const CLSContextTypeQuiz : Int64 = 8
+
+pub const CLSContextTypeSection : Int64 = 3
+
+pub const CLSContextTypeTask : Int64 = 6
+
+pub const CLSContextTypeVideo : Int64 = 15
+
+pub const CLSErrorCodeAuthorizationDenied : Int64 = 4
+
+pub const CLSErrorCodeClassKitUnavailable : Int64 = 1
+
+pub const CLSErrorCodeDatabaseInaccessible : Int64 = 5
+
+pub const CLSErrorCodeInvalidAccountCredentials : Int64 = 10
+
+pub const CLSErrorCodeInvalidArgument : Int64 = 2
+
+pub const CLSErrorCodeInvalidCreate : Int64 = 7
+
+pub const CLSErrorCodeInvalidModification : Int64 = 3
+
+pub const CLSErrorCodeInvalidUpdate : Int64 = 8
+
+pub const CLSErrorCodeLimits : Int64 = 6
+
+pub const CLSErrorCodeNone : Int64 = 0
+
+pub const CLSErrorCodePartialFailure : Int64 = 9
+
+pub const CLSProgressReportingCapabilityKindBinary : Int64 = 2
+
+pub const CLSProgressReportingCapabilityKindDuration : Int64 = 0
+
+pub const CLSProgressReportingCapabilityKindPercent : Int64 = 1
+
+pub const CLSProgressReportingCapabilityKindQuantity : Int64 = 3
+
+pub const CLSProgressReportingCapabilityKindScore : Int64 = 4
+
+pub fn cls_context_topic_arts_and_music() -> String?
+
+pub fn cls_context_topic_computer_science_and_engineering() -> String?
+
+pub fn cls_context_topic_health_and_fitness() -> String?
+
+pub fn cls_context_topic_literacy_and_writing() -> String?
+
+pub fn cls_context_topic_math() -> String?
+
+pub fn cls_context_topic_science() -> String?
+
+pub fn cls_context_topic_social_science() -> String?
+
+pub fn cls_context_topic_world_language() -> String?
+
+pub fn cls_error_code_domain() -> String?
+
+pub fn cls_error_object_key() -> String?
+
+pub fn cls_error_successful_objects_key() -> String?
+
+pub fn cls_error_underlying_errors_key() -> String?
+
+pub fn cls_predicate_key_path_date_created() -> String?
+
+pub fn cls_predicate_key_path_identifier() -> String?
+
+pub fn cls_predicate_key_path_parent() -> String?
+
+pub fn cls_predicate_key_path_title() -> String?
+
+pub fn cls_predicate_key_path_topic() -> String?
+
+pub fn cls_predicate_key_path_universal_link_url() -> String?
+
+pub fn ns_user_activity_context_identifier_path(@Foundation.NSUserActivity) -> @Foundation.NSArrayOf[@Foundation.NSString]?
+
+pub fn ns_user_activity_is_class_kit_deep_link(@Foundation.NSUserActivity) -> Bool
+
+// Errors
+
+// Types and methods
+pub struct CLSActivity(@Objc2Runtime.Object)
+pub fn CLSActivity::access_instance_variables_directly() -> Bool
+pub fn CLSActivity::add_additional_activity_item(Self, CLSActivityItem) -> Unit
+pub fn CLSActivity::add_progress_range_from_start(Self, Double, to_end~ : Double) -> Unit
+pub fn CLSActivity::additional_activity_items(Self) -> @Foundation.NSArrayOf[CLSActivityItem]
+pub fn CLSActivity::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CLSActivity::alloc() -> Self
+pub fn CLSActivity::as_clsactivity(Self) -> Self
+pub fn CLSActivity::as_clsobject(Self) -> CLSObject
+pub fn CLSActivity::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CLSActivity::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CLSActivity::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CLSActivity::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CLSActivity::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CLSActivity::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CLSActivity::cast(S) -> Self?
+pub fn CLSActivity::class() -> @Objc2Runtime.Class
+pub fn CLSActivity::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CLSActivity::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CLSActivity::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CLSActivity::debug_description() -> String?
+pub fn CLSActivity::description() -> String?
+pub fn CLSActivity::duration(Self) -> Double
+pub fn CLSActivity::equal(Self, Self) -> Bool
+pub fn CLSActivity::from_object(@Objc2Runtime.Object) -> Self
+pub fn CLSActivity::hash() -> UInt64
+pub fn CLSActivity::hash_combine(Self, Hasher) -> Unit
+pub fn CLSActivity::init(Self) -> Self
+pub fn CLSActivity::initialize() -> Unit
+pub fn CLSActivity::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CLSActivity::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CLSActivity::is_started(Self) -> Bool
+pub fn CLSActivity::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CLSActivity::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CLSActivity::load() -> Unit
+pub fn CLSActivity::new() -> Self
+pub fn CLSActivity::not_equal(Self, Self) -> Bool
+pub fn CLSActivity::output(Self, &Logger) -> Unit
+pub fn CLSActivity::primary_activity_item(Self) -> CLSActivityItem?
+pub fn CLSActivity::progress(Self) -> Double
+pub fn CLSActivity::remove_all_activity_items(Self) -> Unit
+pub fn CLSActivity::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CLSActivity::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CLSActivity::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CLSActivity::set_primary_activity_item(Self, CLSActivityItem?) -> Unit
+pub fn CLSActivity::set_progress(Self, Double) -> Unit
+pub fn CLSActivity::set_version(Int64) -> Unit
+pub fn CLSActivity::start(Self) -> Unit
+pub fn CLSActivity::static_class() -> @Objc2Runtime.Class?
+pub fn CLSActivity::stop(Self) -> Unit
+pub fn CLSActivity::superclass() -> @Objc2Runtime.Class
+pub fn CLSActivity::supports_secure_coding() -> Bool
+pub fn CLSActivity::tap(Self, (Self) -> Unit) -> Self
+pub fn CLSActivity::to_string(Self) -> String
+pub fn CLSActivity::use_stored_accessor() -> Bool
+pub fn CLSActivity::version() -> Int64
+pub impl Eq for CLSActivity
+pub impl Hash for CLSActivity
+pub impl Show for CLSActivity
+pub impl IsCLSActivity for CLSActivity
+pub impl IsCLSObject for CLSActivity
+pub impl @Foundation.IsNSObject for CLSActivity
+pub impl @Objc2Runtime.ObjCObject for CLSActivity
+
+pub struct CLSActivityItem(@Objc2Runtime.Object)
+pub fn CLSActivityItem::access_instance_variables_directly() -> Bool
+pub fn CLSActivityItem::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CLSActivityItem::alloc() -> Self
+pub fn CLSActivityItem::as_clsactivityitem(Self) -> Self
+pub fn CLSActivityItem::as_clsobject(Self) -> CLSObject
+pub fn CLSActivityItem::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CLSActivityItem::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CLSActivityItem::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CLSActivityItem::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CLSActivityItem::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CLSActivityItem::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CLSActivityItem::cast(S) -> Self?
+pub fn CLSActivityItem::class() -> @Objc2Runtime.Class
+pub fn CLSActivityItem::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CLSActivityItem::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CLSActivityItem::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CLSActivityItem::debug_description() -> String?
+pub fn CLSActivityItem::description() -> String?
+pub fn CLSActivityItem::equal(Self, Self) -> Bool
+pub fn CLSActivityItem::from_object(@Objc2Runtime.Object) -> Self
+pub fn CLSActivityItem::hash() -> UInt64
+pub fn CLSActivityItem::hash_combine(Self, Hasher) -> Unit
+pub fn CLSActivityItem::identifier(Self) -> String
+pub fn CLSActivityItem::initialize() -> Unit
+pub fn CLSActivityItem::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CLSActivityItem::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CLSActivityItem::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CLSActivityItem::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CLSActivityItem::load() -> Unit
+pub fn CLSActivityItem::not_equal(Self, Self) -> Bool
+pub fn CLSActivityItem::output(Self, &Logger) -> Unit
+pub fn CLSActivityItem::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CLSActivityItem::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CLSActivityItem::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn[S : @Foundation.ToNSString] CLSActivityItem::set_title(Self, S) -> Unit
+pub fn CLSActivityItem::set_version(Int64) -> Unit
+pub fn CLSActivityItem::static_class() -> @Objc2Runtime.Class?
+pub fn CLSActivityItem::superclass() -> @Objc2Runtime.Class
+pub fn CLSActivityItem::supports_secure_coding() -> Bool
+pub fn CLSActivityItem::tap(Self, (Self) -> Unit) -> Self
+pub fn CLSActivityItem::title(Self) -> String
+pub fn CLSActivityItem::to_string(Self) -> String
+pub fn CLSActivityItem::use_stored_accessor() -> Bool
+pub fn CLSActivityItem::version() -> Int64
+pub impl Eq for CLSActivityItem
+pub impl Hash for CLSActivityItem
+pub impl Show for CLSActivityItem
+pub impl IsCLSActivityItem for CLSActivityItem
+pub impl IsCLSObject for CLSActivityItem
+pub impl @Foundation.IsNSObject for CLSActivityItem
+pub impl @Objc2Runtime.ObjCObject for CLSActivityItem
+
+pub struct CLSBinaryItem(@Objc2Runtime.Object)
+pub fn CLSBinaryItem::access_instance_variables_directly() -> Bool
+pub fn CLSBinaryItem::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CLSBinaryItem::alloc() -> Self
+pub fn CLSBinaryItem::as_clsactivityitem(Self) -> CLSActivityItem
+pub fn CLSBinaryItem::as_clsbinaryitem(Self) -> Self
+pub fn CLSBinaryItem::as_clsobject(Self) -> CLSObject
+pub fn CLSBinaryItem::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CLSBinaryItem::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CLSBinaryItem::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CLSBinaryItem::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CLSBinaryItem::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CLSBinaryItem::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CLSBinaryItem::cast(S) -> Self?
+pub fn CLSBinaryItem::class() -> @Objc2Runtime.Class
+pub fn CLSBinaryItem::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CLSBinaryItem::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CLSBinaryItem::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CLSBinaryItem::debug_description() -> String?
+pub fn CLSBinaryItem::description() -> String?
+pub fn CLSBinaryItem::equal(Self, Self) -> Bool
+pub fn CLSBinaryItem::from_object(@Objc2Runtime.Object) -> Self
+pub fn CLSBinaryItem::hash() -> UInt64
+pub fn CLSBinaryItem::hash_combine(Self, Hasher) -> Unit
+pub fn CLSBinaryItem::init(Self) -> Self
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] CLSBinaryItem::init_with_identifier(Self, S, title~ : S2, type_~ : CLSBinaryValueType) -> Self
+pub fn CLSBinaryItem::initialize() -> Unit
+pub fn CLSBinaryItem::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CLSBinaryItem::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CLSBinaryItem::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CLSBinaryItem::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CLSBinaryItem::load() -> Unit
+pub fn CLSBinaryItem::new() -> Self
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] CLSBinaryItem::new_with_identifier(S, title~ : S2, type_~ : CLSBinaryValueType) -> Self
+pub fn CLSBinaryItem::not_equal(Self, Self) -> Bool
+pub fn CLSBinaryItem::output(Self, &Logger) -> Unit
+pub fn CLSBinaryItem::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CLSBinaryItem::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CLSBinaryItem::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CLSBinaryItem::set_value(Self, Bool) -> Unit
+pub fn CLSBinaryItem::set_version(Int64) -> Unit
+pub fn CLSBinaryItem::static_class() -> @Objc2Runtime.Class?
+pub fn CLSBinaryItem::superclass() -> @Objc2Runtime.Class
+pub fn CLSBinaryItem::supports_secure_coding() -> Bool
+pub fn CLSBinaryItem::tap(Self, (Self) -> Unit) -> Self
+pub fn CLSBinaryItem::to_string(Self) -> String
+pub fn CLSBinaryItem::use_stored_accessor() -> Bool
+pub fn CLSBinaryItem::value(Self) -> Bool
+pub fn CLSBinaryItem::value_type(Self) -> CLSBinaryValueType
+pub fn CLSBinaryItem::version() -> Int64
+pub impl Eq for CLSBinaryItem
+pub impl Hash for CLSBinaryItem
+pub impl Show for CLSBinaryItem
+pub impl IsCLSActivityItem for CLSBinaryItem
+pub impl IsCLSBinaryItem for CLSBinaryItem
+pub impl IsCLSObject for CLSBinaryItem
+pub impl @Foundation.IsNSObject for CLSBinaryItem
+pub impl @Objc2Runtime.ObjCObject for CLSBinaryItem
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CLSBinaryValueType(Int64)
+pub fn CLSBinaryValueType::compare(Self, Self) -> Int32
+pub fn CLSBinaryValueType::correct_incorrect() -> Self
+pub fn CLSBinaryValueType::equal(Self, Self) -> Bool
+pub fn CLSBinaryValueType::from_raw(Int64) -> Self
+pub fn CLSBinaryValueType::hash(Self) -> Int32
+pub fn CLSBinaryValueType::hash_combine(Self, Hasher) -> Unit
+pub fn CLSBinaryValueType::not_equal(Self, Self) -> Bool
+pub fn CLSBinaryValueType::op_ge(Self, Self) -> Bool
+pub fn CLSBinaryValueType::op_gt(Self, Self) -> Bool
+pub fn CLSBinaryValueType::op_le(Self, Self) -> Bool
+pub fn CLSBinaryValueType::op_lt(Self, Self) -> Bool
+pub fn CLSBinaryValueType::output(Self, &Logger) -> Unit
+pub fn CLSBinaryValueType::pass_fail() -> Self
+pub fn CLSBinaryValueType::to_raw(Self) -> Int64
+pub fn CLSBinaryValueType::to_repr(Self) -> @debug.Repr
+pub fn CLSBinaryValueType::to_string(Self) -> String
+pub fn CLSBinaryValueType::true_false() -> Self
+pub fn CLSBinaryValueType::yes_no() -> Self
+pub impl Show for CLSBinaryValueType
+pub impl @Objc2Runtime.CEnum for CLSBinaryValueType
+
+pub struct CLSContext(@Objc2Runtime.Object)
+pub fn CLSContext::access_instance_variables_directly() -> Bool
+pub fn CLSContext::add_child_context(Self, Self) -> Unit
+pub fn CLSContext::add_navigation_child_context(Self, Self) -> Unit
+pub fn CLSContext::add_progress_reporting_capabilities(Self, @Foundation.NSSetOf[CLSProgressReportingCapability]) -> Unit
+pub fn CLSContext::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CLSContext::alloc() -> Self
+pub fn CLSContext::as_clscontext(Self) -> Self
+pub fn CLSContext::as_clsobject(Self) -> CLSObject
+pub fn CLSContext::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CLSContext::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CLSContext::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CLSContext::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CLSContext::become_active(Self) -> Unit
+pub fn CLSContext::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CLSContext::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CLSContext::cast(S) -> Self?
+pub fn CLSContext::class() -> @Objc2Runtime.Class
+pub fn CLSContext::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CLSContext::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CLSContext::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CLSContext::create_new_activity(Self) -> CLSActivity
+pub fn CLSContext::current_activity(Self) -> CLSActivity?
+pub fn CLSContext::custom_type_name(Self) -> String?
+pub fn CLSContext::debug_description() -> String?
+pub fn CLSContext::descendant_matching_identifier_path(Self, @Foundation.NSArrayOf[@Foundation.NSString], (Self?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn CLSContext::descendant_matching_identifier_path_async(Self, @Foundation.NSArrayOf[@Foundation.NSString]) -> Self? raise @Objc2Runtime.CocoaError
+pub fn CLSContext::descendant_matching_identifier_path_raw(Self, @Foundation.NSArrayOf[@Foundation.NSString], @Objc2Runtime.Block) -> Unit
+pub fn CLSContext::description() -> String?
+pub fn CLSContext::display_order(Self) -> Int64
+pub fn CLSContext::equal(Self, Self) -> Bool
+pub fn CLSContext::from_object(@Objc2Runtime.Object) -> Self
+pub fn CLSContext::hash() -> UInt64
+pub fn CLSContext::hash_combine(Self, Hasher) -> Unit
+pub fn CLSContext::identifier(Self) -> String
+pub fn CLSContext::identifier_path(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] CLSContext::init_with_type(Self, CLSContextType, identifier~ : S, title~ : S2) -> Self
+pub fn CLSContext::initialize() -> Unit
+pub fn CLSContext::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CLSContext::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CLSContext::is_active(Self) -> Bool
+pub fn CLSContext::is_assignable(Self) -> Bool
+pub fn CLSContext::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CLSContext::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CLSContext::load() -> Unit
+pub fn CLSContext::navigation_child_contexts(Self) -> @Foundation.NSArrayOf[Self]
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] CLSContext::new_with_type(CLSContextType, identifier~ : S, title~ : S2) -> Self
+pub fn CLSContext::not_equal(Self, Self) -> Bool
+pub fn CLSContext::output(Self, &Logger) -> Unit
+pub fn CLSContext::parent(Self) -> Self?
+pub fn CLSContext::progress_reporting_capabilities(Self) -> @Foundation.NSSetOf[CLSProgressReportingCapability]
+pub fn CLSContext::remove_from_parent(Self) -> Unit
+pub fn CLSContext::remove_navigation_child_context(Self, Self) -> Unit
+pub fn CLSContext::reset_progress_reporting_capabilities(Self) -> Unit
+pub fn CLSContext::resign_active(Self) -> Unit
+pub fn CLSContext::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CLSContext::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn CLSContext::set_assignable(Self, Bool) -> Unit
+pub fn CLSContext::set_custom_type_name(Self, @Foundation.NSString?) -> Unit
+pub fn CLSContext::set_display_order(Self, Int64) -> Unit
+pub fn[S : @Foundation.ToNSString] CLSContext::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CLSContext::set_suggested_age(Self, @Foundation.NSRange) -> Unit
+pub fn CLSContext::set_suggested_completion_time(Self, @Foundation.NSRange) -> Unit
+pub fn CLSContext::set_summary(Self, @Foundation.NSString?) -> Unit
+pub fn CLSContext::set_thumbnail(Self, @CoreGraphics.CGImage?) -> Unit
+pub fn[S : @Foundation.ToNSString] CLSContext::set_title(Self, S) -> Unit
+pub fn CLSContext::set_topic(Self, @Foundation.NSString?) -> Unit
+pub fn CLSContext::set_type(Self, CLSContextType) -> Unit
+pub fn CLSContext::set_universal_link_url(Self, @Foundation.NSURL?) -> Unit
+pub fn CLSContext::set_version(Int64) -> Unit
+pub fn CLSContext::static_class() -> @Objc2Runtime.Class?
+pub fn CLSContext::suggested_age(Self) -> @Foundation.NSRange
+pub fn CLSContext::suggested_completion_time(Self) -> @Foundation.NSRange
+pub fn CLSContext::summary(Self) -> String?
+pub fn CLSContext::superclass() -> @Objc2Runtime.Class
+pub fn CLSContext::supports_secure_coding() -> Bool
+pub fn CLSContext::tap(Self, (Self) -> Unit) -> Self
+pub fn CLSContext::thumbnail(Self) -> @CoreGraphics.CGImage
+pub fn CLSContext::title(Self) -> String
+pub fn CLSContext::to_string(Self) -> String
+pub fn CLSContext::topic(Self) -> String?
+pub fn CLSContext::type_(Self) -> CLSContextType
+pub fn CLSContext::universal_link_url(Self) -> @Foundation.NSURL?
+pub fn CLSContext::use_stored_accessor() -> Bool
+pub fn CLSContext::version() -> Int64
+pub impl Eq for CLSContext
+pub impl Hash for CLSContext
+pub impl Show for CLSContext
+pub impl IsCLSContext for CLSContext
+pub impl IsCLSObject for CLSContext
+pub impl @Foundation.IsNSObject for CLSContext
+pub impl @Objc2Runtime.ObjCObject for CLSContext
+
+pub struct CLSContextProvider(@Objc2Runtime.Object)
+pub fn CLSContextProvider::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CLSContextProvider::as_clscontextprovider(Self) -> Self
+pub fn CLSContextProvider::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] CLSContextProvider::cast(S) -> Self?
+pub fn CLSContextProvider::equal(Self, Self) -> Bool
+pub fn CLSContextProvider::from_object(@Objc2Runtime.Object) -> Self
+pub fn CLSContextProvider::hash(Self) -> Int32
+pub fn CLSContextProvider::hash_combine(Self, Hasher) -> Unit
+pub fn CLSContextProvider::not_equal(Self, Self) -> Bool
+pub fn CLSContextProvider::on_update_descendants_of_context(@Objc2Runtime.ClassDecl, (Self, CLSContext, (@Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CLSContextProvider::output(Self, &Logger) -> Unit
+pub fn CLSContextProvider::static_class() -> @Objc2Runtime.Class?
+pub fn CLSContextProvider::tap(Self, (Self) -> Unit) -> Self
+pub fn CLSContextProvider::to_string(Self) -> String
+pub fn CLSContextProvider::update_descendants_of_context(Self, CLSContext, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn CLSContextProvider::update_descendants_of_context_async(Self, CLSContext) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CLSContextProvider::update_descendants_of_context_raw(Self, CLSContext, @Objc2Runtime.Block) -> Unit
+pub impl Eq for CLSContextProvider
+pub impl Hash for CLSContextProvider
+pub impl Show for CLSContextProvider
+pub impl IsCLSContextProvider for CLSContextProvider
+pub impl @Objc2Runtime.ObjCObject for CLSContextProvider
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CLSContextType(Int64)
+pub fn CLSContextType::app() -> Self
+pub fn CLSContextType::audio() -> Self
+pub fn CLSContextType::book() -> Self
+pub fn CLSContextType::challenge() -> Self
+pub fn CLSContextType::chapter() -> Self
+pub fn CLSContextType::compare(Self, Self) -> Int32
+pub fn CLSContextType::course() -> Self
+pub fn CLSContextType::custom() -> Self
+pub fn CLSContextType::document() -> Self
+pub fn CLSContextType::equal(Self, Self) -> Bool
+pub fn CLSContextType::exercise() -> Self
+pub fn CLSContextType::from_raw(Int64) -> Self
+pub fn CLSContextType::game() -> Self
+pub fn CLSContextType::hash(Self) -> Int32
+pub fn CLSContextType::hash_combine(Self, Hasher) -> Unit
+pub fn CLSContextType::lesson() -> Self
+pub fn CLSContextType::level() -> Self
+pub fn CLSContextType::none() -> Self
+pub fn CLSContextType::not_equal(Self, Self) -> Bool
+pub fn CLSContextType::op_ge(Self, Self) -> Bool
+pub fn CLSContextType::op_gt(Self, Self) -> Bool
+pub fn CLSContextType::op_le(Self, Self) -> Bool
+pub fn CLSContextType::op_lt(Self, Self) -> Bool
+pub fn CLSContextType::output(Self, &Logger) -> Unit
+pub fn CLSContextType::page() -> Self
+pub fn CLSContextType::quiz() -> Self
+pub fn CLSContextType::section() -> Self
+pub fn CLSContextType::task() -> Self
+pub fn CLSContextType::to_raw(Self) -> Int64
+pub fn CLSContextType::to_repr(Self) -> @debug.Repr
+pub fn CLSContextType::to_string(Self) -> String
+pub fn CLSContextType::video() -> Self
+pub impl Show for CLSContextType
+pub impl @Objc2Runtime.CEnum for CLSContextType
+
+pub struct CLSDataStore(@Objc2Runtime.Object)
+pub fn CLSDataStore::access_instance_variables_directly() -> Bool
+pub fn CLSDataStore::active_context(Self) -> CLSContext?
+pub fn CLSDataStore::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CLSDataStore::alloc() -> Self
+pub fn CLSDataStore::as_clsdatastore(Self) -> Self
+pub fn CLSDataStore::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CLSDataStore::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CLSDataStore::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CLSDataStore::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CLSDataStore::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CLSDataStore::cast(S) -> Self?
+pub fn CLSDataStore::check_is_assigned_document(Self, @Foundation.NSURL, (Bool, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn CLSDataStore::check_is_assigned_document_async(Self, @Foundation.NSURL) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CLSDataStore::check_is_assigned_document_async_available() -> Bool
+pub fn CLSDataStore::check_is_assigned_document_raw(Self, @Foundation.NSURL, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CLSDataStore::check_is_assigned_document_raw_available() -> Bool
+pub fn CLSDataStore::class() -> @Objc2Runtime.Class
+pub fn CLSDataStore::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CLSDataStore::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CLSDataStore::complete_all_assigned_activities_matching(Self, @Foundation.NSArrayOf[@Foundation.NSString]) -> Unit
+pub fn CLSDataStore::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CLSDataStore::contexts_matching_identifier_path(Self, @Foundation.NSArrayOf[@Foundation.NSString], (@Foundation.NSArray, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn CLSDataStore::contexts_matching_identifier_path_async(Self, @Foundation.NSArrayOf[@Foundation.NSString]) -> @Foundation.NSArray? raise @Objc2Runtime.CocoaError
+pub fn CLSDataStore::contexts_matching_identifier_path_raw(Self, @Foundation.NSArrayOf[@Foundation.NSString], @Objc2Runtime.Block) -> Unit
+pub fn CLSDataStore::contexts_matching_predicate(Self, @Foundation.NSPredicate, (@Foundation.NSArray, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn CLSDataStore::contexts_matching_predicate_async(Self, @Foundation.NSPredicate) -> @Foundation.NSArray? raise @Objc2Runtime.CocoaError
+pub fn CLSDataStore::contexts_matching_predicate_raw(Self, @Foundation.NSPredicate, @Objc2Runtime.Block) -> Unit
+pub fn CLSDataStore::debug_description() -> String?
+pub fn CLSDataStore::delegate(Self) -> CLSDataStoreDelegate?
+pub fn CLSDataStore::description() -> String?
+pub fn CLSDataStore::equal(Self, Self) -> Bool
+pub fn CLSDataStore::fetch_activity_for_url(Self, @Foundation.NSURL, (CLSActivity?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn CLSDataStore::fetch_activity_for_url_async(Self, @Foundation.NSURL) -> CLSActivity? raise @Objc2Runtime.CocoaError
+pub fn CLSDataStore::fetch_activity_for_url_raw(Self, @Foundation.NSURL, @Objc2Runtime.Block) -> Unit
+pub fn CLSDataStore::from_object(@Objc2Runtime.Object) -> Self
+pub fn CLSDataStore::hash() -> UInt64
+pub fn CLSDataStore::hash_combine(Self, Hasher) -> Unit
+pub fn CLSDataStore::initialize() -> Unit
+pub fn CLSDataStore::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CLSDataStore::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CLSDataStore::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CLSDataStore::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CLSDataStore::load() -> Unit
+pub fn CLSDataStore::main_app_context(Self) -> CLSContext
+pub fn CLSDataStore::not_equal(Self, Self) -> Bool
+pub fn CLSDataStore::output(Self, &Logger) -> Unit
+pub fn CLSDataStore::remove_context(Self, CLSContext) -> Unit
+pub fn CLSDataStore::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CLSDataStore::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn CLSDataStore::running_activity(Self) -> CLSActivity?
+pub fn CLSDataStore::save(Self, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn CLSDataStore::save_async(Self) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CLSDataStore::save_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn CLSDataStore::set_delegate(Self, CLSDataStoreDelegate?) -> Unit
+pub fn[S : @Foundation.ToNSString] CLSDataStore::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CLSDataStore::set_version(Int64) -> Unit
+pub fn CLSDataStore::shared() -> Self
+pub fn CLSDataStore::static_class() -> @Objc2Runtime.Class?
+pub fn CLSDataStore::superclass() -> @Objc2Runtime.Class
+pub fn CLSDataStore::tap(Self, (Self) -> Unit) -> Self
+pub fn CLSDataStore::to_string(Self) -> String
+pub fn CLSDataStore::use_stored_accessor() -> Bool
+pub fn CLSDataStore::version() -> Int64
+pub impl Eq for CLSDataStore
+pub impl Hash for CLSDataStore
+pub impl Show for CLSDataStore
+pub impl IsCLSDataStore for CLSDataStore
+pub impl @Foundation.IsNSObject for CLSDataStore
+pub impl @Objc2Runtime.ObjCObject for CLSDataStore
+
+pub struct CLSDataStoreDelegate(@Objc2Runtime.Object)
+pub fn CLSDataStoreDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CLSDataStoreDelegate::as_clsdatastoredelegate(Self) -> Self
+pub fn CLSDataStoreDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] CLSDataStoreDelegate::cast(S) -> Self?
+pub fn[S : @Foundation.ToNSString] CLSDataStoreDelegate::create_context_for_identifier(Self, S, parent_context~ : CLSContext, parent_identifier_path~ : @Foundation.NSArrayOf[@Foundation.NSString]) -> CLSContext?
+pub fn CLSDataStoreDelegate::equal(Self, Self) -> Bool
+pub fn CLSDataStoreDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn CLSDataStoreDelegate::hash(Self) -> Int32
+pub fn CLSDataStoreDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn CLSDataStoreDelegate::not_equal(Self, Self) -> Bool
+pub fn CLSDataStoreDelegate::on_create_context_for_identifier(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSString, CLSContext, @Foundation.NSArray) -> CLSContext?) -> @Objc2Runtime.ClassDecl
+pub fn CLSDataStoreDelegate::output(Self, &Logger) -> Unit
+pub fn CLSDataStoreDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn CLSDataStoreDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn CLSDataStoreDelegate::to_string(Self) -> String
+pub impl Eq for CLSDataStoreDelegate
+pub impl Hash for CLSDataStoreDelegate
+pub impl Show for CLSDataStoreDelegate
+pub impl IsCLSDataStoreDelegate for CLSDataStoreDelegate
+pub impl @Objc2Runtime.ObjCObject for CLSDataStoreDelegate
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CLSErrorCode(Int64)
+pub fn CLSErrorCode::authorization_denied() -> Self
+pub fn CLSErrorCode::class_kit_unavailable() -> Self
+pub fn CLSErrorCode::compare(Self, Self) -> Int32
+pub fn CLSErrorCode::database_inaccessible() -> Self
+pub fn CLSErrorCode::equal(Self, Self) -> Bool
+pub fn CLSErrorCode::from_raw(Int64) -> Self
+pub fn CLSErrorCode::hash(Self) -> Int32
+pub fn CLSErrorCode::hash_combine(Self, Hasher) -> Unit
+pub fn CLSErrorCode::invalid_account_credentials() -> Self
+pub fn CLSErrorCode::invalid_argument() -> Self
+pub fn CLSErrorCode::invalid_create() -> Self
+pub fn CLSErrorCode::invalid_modification() -> Self
+pub fn CLSErrorCode::invalid_update() -> Self
+pub fn CLSErrorCode::limits() -> Self
+pub fn CLSErrorCode::none() -> Self
+pub fn CLSErrorCode::not_equal(Self, Self) -> Bool
+pub fn CLSErrorCode::op_ge(Self, Self) -> Bool
+pub fn CLSErrorCode::op_gt(Self, Self) -> Bool
+pub fn CLSErrorCode::op_le(Self, Self) -> Bool
+pub fn CLSErrorCode::op_lt(Self, Self) -> Bool
+pub fn CLSErrorCode::output(Self, &Logger) -> Unit
+pub fn CLSErrorCode::partial_failure() -> Self
+pub fn CLSErrorCode::to_raw(Self) -> Int64
+pub fn CLSErrorCode::to_repr(Self) -> @debug.Repr
+pub fn CLSErrorCode::to_string(Self) -> String
+pub impl Show for CLSErrorCode
+pub impl @Objc2Runtime.CEnum for CLSErrorCode
+
+pub struct CLSObject(@Objc2Runtime.Object)
+pub fn CLSObject::access_instance_variables_directly() -> Bool
+pub fn CLSObject::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CLSObject::alloc() -> Self
+pub fn CLSObject::as_clsobject(Self) -> Self
+pub fn CLSObject::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CLSObject::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CLSObject::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CLSObject::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CLSObject::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CLSObject::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CLSObject::cast(S) -> Self?
+pub fn CLSObject::class() -> @Objc2Runtime.Class
+pub fn CLSObject::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CLSObject::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CLSObject::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CLSObject::date_created(Self) -> @Foundation.NSDate
+pub fn CLSObject::date_last_modified(Self) -> @Foundation.NSDate
+pub fn CLSObject::debug_description() -> String?
+pub fn CLSObject::description() -> String?
+pub fn CLSObject::equal(Self, Self) -> Bool
+pub fn CLSObject::from_object(@Objc2Runtime.Object) -> Self
+pub fn CLSObject::hash() -> UInt64
+pub fn CLSObject::hash_combine(Self, Hasher) -> Unit
+pub fn CLSObject::initialize() -> Unit
+pub fn CLSObject::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CLSObject::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CLSObject::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CLSObject::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CLSObject::load() -> Unit
+pub fn CLSObject::not_equal(Self, Self) -> Bool
+pub fn CLSObject::output(Self, &Logger) -> Unit
+pub fn CLSObject::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CLSObject::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CLSObject::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CLSObject::set_version(Int64) -> Unit
+pub fn CLSObject::static_class() -> @Objc2Runtime.Class?
+pub fn CLSObject::superclass() -> @Objc2Runtime.Class
+pub fn CLSObject::supports_secure_coding() -> Bool
+pub fn CLSObject::tap(Self, (Self) -> Unit) -> Self
+pub fn CLSObject::to_string(Self) -> String
+pub fn CLSObject::use_stored_accessor() -> Bool
+pub fn CLSObject::version() -> Int64
+pub impl Eq for CLSObject
+pub impl Hash for CLSObject
+pub impl Show for CLSObject
+pub impl IsCLSObject for CLSObject
+pub impl @Foundation.IsNSObject for CLSObject
+pub impl @Objc2Runtime.ObjCObject for CLSObject
+
+pub struct CLSProgressReportingCapability(@Objc2Runtime.Object)
+pub fn CLSProgressReportingCapability::access_instance_variables_directly() -> Bool
+pub fn CLSProgressReportingCapability::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CLSProgressReportingCapability::alloc() -> Self
+pub fn CLSProgressReportingCapability::as_clsobject(Self) -> CLSObject
+pub fn CLSProgressReportingCapability::as_clsprogressreportingcapability(Self) -> Self
+pub fn CLSProgressReportingCapability::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CLSProgressReportingCapability::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CLSProgressReportingCapability::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CLSProgressReportingCapability::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CLSProgressReportingCapability::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CLSProgressReportingCapability::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CLSProgressReportingCapability::cast(S) -> Self?
+pub fn CLSProgressReportingCapability::class() -> @Objc2Runtime.Class
+pub fn CLSProgressReportingCapability::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CLSProgressReportingCapability::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CLSProgressReportingCapability::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CLSProgressReportingCapability::debug_description() -> String?
+pub fn CLSProgressReportingCapability::description() -> String?
+pub fn CLSProgressReportingCapability::details(Self) -> String?
+pub fn CLSProgressReportingCapability::equal(Self, Self) -> Bool
+pub fn CLSProgressReportingCapability::from_object(@Objc2Runtime.Object) -> Self
+pub fn CLSProgressReportingCapability::hash() -> UInt64
+pub fn CLSProgressReportingCapability::hash_combine(Self, Hasher) -> Unit
+pub fn CLSProgressReportingCapability::init(Self) -> Self
+pub fn CLSProgressReportingCapability::init_with_kind(Self, CLSProgressReportingCapabilityKind, details? : @Foundation.NSString) -> Self
+pub fn CLSProgressReportingCapability::initialize() -> Unit
+pub fn CLSProgressReportingCapability::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CLSProgressReportingCapability::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CLSProgressReportingCapability::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CLSProgressReportingCapability::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CLSProgressReportingCapability::kind(Self) -> CLSProgressReportingCapabilityKind
+pub fn CLSProgressReportingCapability::load() -> Unit
+pub fn CLSProgressReportingCapability::new() -> Self
+pub fn CLSProgressReportingCapability::new_with_kind(CLSProgressReportingCapabilityKind, details? : @Foundation.NSString) -> Self
+pub fn CLSProgressReportingCapability::not_equal(Self, Self) -> Bool
+pub fn CLSProgressReportingCapability::output(Self, &Logger) -> Unit
+pub fn CLSProgressReportingCapability::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CLSProgressReportingCapability::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CLSProgressReportingCapability::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CLSProgressReportingCapability::set_version(Int64) -> Unit
+pub fn CLSProgressReportingCapability::static_class() -> @Objc2Runtime.Class?
+pub fn CLSProgressReportingCapability::superclass() -> @Objc2Runtime.Class
+pub fn CLSProgressReportingCapability::supports_secure_coding() -> Bool
+pub fn CLSProgressReportingCapability::tap(Self, (Self) -> Unit) -> Self
+pub fn CLSProgressReportingCapability::to_string(Self) -> String
+pub fn CLSProgressReportingCapability::use_stored_accessor() -> Bool
+pub fn CLSProgressReportingCapability::version() -> Int64
+pub impl Eq for CLSProgressReportingCapability
+pub impl Hash for CLSProgressReportingCapability
+pub impl Show for CLSProgressReportingCapability
+pub impl IsCLSObject for CLSProgressReportingCapability
+pub impl IsCLSProgressReportingCapability for CLSProgressReportingCapability
+pub impl @Foundation.IsNSObject for CLSProgressReportingCapability
+pub impl @Objc2Runtime.ObjCObject for CLSProgressReportingCapability
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CLSProgressReportingCapabilityKind(Int64)
+pub fn CLSProgressReportingCapabilityKind::binary() -> Self
+pub fn CLSProgressReportingCapabilityKind::compare(Self, Self) -> Int32
+pub fn CLSProgressReportingCapabilityKind::duration() -> Self
+pub fn CLSProgressReportingCapabilityKind::equal(Self, Self) -> Bool
+pub fn CLSProgressReportingCapabilityKind::from_raw(Int64) -> Self
+pub fn CLSProgressReportingCapabilityKind::hash(Self) -> Int32
+pub fn CLSProgressReportingCapabilityKind::hash_combine(Self, Hasher) -> Unit
+pub fn CLSProgressReportingCapabilityKind::not_equal(Self, Self) -> Bool
+pub fn CLSProgressReportingCapabilityKind::op_ge(Self, Self) -> Bool
+pub fn CLSProgressReportingCapabilityKind::op_gt(Self, Self) -> Bool
+pub fn CLSProgressReportingCapabilityKind::op_le(Self, Self) -> Bool
+pub fn CLSProgressReportingCapabilityKind::op_lt(Self, Self) -> Bool
+pub fn CLSProgressReportingCapabilityKind::output(Self, &Logger) -> Unit
+pub fn CLSProgressReportingCapabilityKind::percent() -> Self
+pub fn CLSProgressReportingCapabilityKind::quantity() -> Self
+pub fn CLSProgressReportingCapabilityKind::score() -> Self
+pub fn CLSProgressReportingCapabilityKind::to_raw(Self) -> Int64
+pub fn CLSProgressReportingCapabilityKind::to_repr(Self) -> @debug.Repr
+pub fn CLSProgressReportingCapabilityKind::to_string(Self) -> String
+pub impl Show for CLSProgressReportingCapabilityKind
+pub impl @Objc2Runtime.CEnum for CLSProgressReportingCapabilityKind
+
+pub struct CLSQuantityItem(@Objc2Runtime.Object)
+pub fn CLSQuantityItem::access_instance_variables_directly() -> Bool
+pub fn CLSQuantityItem::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CLSQuantityItem::alloc() -> Self
+pub fn CLSQuantityItem::as_clsactivityitem(Self) -> CLSActivityItem
+pub fn CLSQuantityItem::as_clsobject(Self) -> CLSObject
+pub fn CLSQuantityItem::as_clsquantityitem(Self) -> Self
+pub fn CLSQuantityItem::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CLSQuantityItem::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CLSQuantityItem::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CLSQuantityItem::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CLSQuantityItem::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CLSQuantityItem::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CLSQuantityItem::cast(S) -> Self?
+pub fn CLSQuantityItem::class() -> @Objc2Runtime.Class
+pub fn CLSQuantityItem::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CLSQuantityItem::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CLSQuantityItem::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CLSQuantityItem::debug_description() -> String?
+pub fn CLSQuantityItem::description() -> String?
+pub fn CLSQuantityItem::equal(Self, Self) -> Bool
+pub fn CLSQuantityItem::from_object(@Objc2Runtime.Object) -> Self
+pub fn CLSQuantityItem::hash() -> UInt64
+pub fn CLSQuantityItem::hash_combine(Self, Hasher) -> Unit
+pub fn CLSQuantityItem::init(Self) -> Self
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] CLSQuantityItem::init_with_identifier(Self, S, title~ : S2) -> Self
+pub fn CLSQuantityItem::initialize() -> Unit
+pub fn CLSQuantityItem::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CLSQuantityItem::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CLSQuantityItem::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CLSQuantityItem::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CLSQuantityItem::load() -> Unit
+pub fn CLSQuantityItem::new() -> Self
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] CLSQuantityItem::new_with_identifier(S, title~ : S2) -> Self
+pub fn CLSQuantityItem::not_equal(Self, Self) -> Bool
+pub fn CLSQuantityItem::output(Self, &Logger) -> Unit
+pub fn CLSQuantityItem::quantity(Self) -> Double
+pub fn CLSQuantityItem::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CLSQuantityItem::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CLSQuantityItem::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CLSQuantityItem::set_quantity(Self, Double) -> Unit
+pub fn CLSQuantityItem::set_version(Int64) -> Unit
+pub fn CLSQuantityItem::static_class() -> @Objc2Runtime.Class?
+pub fn CLSQuantityItem::superclass() -> @Objc2Runtime.Class
+pub fn CLSQuantityItem::supports_secure_coding() -> Bool
+pub fn CLSQuantityItem::tap(Self, (Self) -> Unit) -> Self
+pub fn CLSQuantityItem::to_string(Self) -> String
+pub fn CLSQuantityItem::use_stored_accessor() -> Bool
+pub fn CLSQuantityItem::version() -> Int64
+pub impl Eq for CLSQuantityItem
+pub impl Hash for CLSQuantityItem
+pub impl Show for CLSQuantityItem
+pub impl IsCLSActivityItem for CLSQuantityItem
+pub impl IsCLSObject for CLSQuantityItem
+pub impl IsCLSQuantityItem for CLSQuantityItem
+pub impl @Foundation.IsNSObject for CLSQuantityItem
+pub impl @Objc2Runtime.ObjCObject for CLSQuantityItem
+
+pub struct CLSScoreItem(@Objc2Runtime.Object)
+pub fn CLSScoreItem::access_instance_variables_directly() -> Bool
+pub fn CLSScoreItem::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CLSScoreItem::alloc() -> Self
+pub fn CLSScoreItem::as_clsactivityitem(Self) -> CLSActivityItem
+pub fn CLSScoreItem::as_clsobject(Self) -> CLSObject
+pub fn CLSScoreItem::as_clsscoreitem(Self) -> Self
+pub fn CLSScoreItem::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CLSScoreItem::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CLSScoreItem::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CLSScoreItem::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CLSScoreItem::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CLSScoreItem::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CLSScoreItem::cast(S) -> Self?
+pub fn CLSScoreItem::class() -> @Objc2Runtime.Class
+pub fn CLSScoreItem::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CLSScoreItem::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CLSScoreItem::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CLSScoreItem::debug_description() -> String?
+pub fn CLSScoreItem::description() -> String?
+pub fn CLSScoreItem::equal(Self, Self) -> Bool
+pub fn CLSScoreItem::from_object(@Objc2Runtime.Object) -> Self
+pub fn CLSScoreItem::hash() -> UInt64
+pub fn CLSScoreItem::hash_combine(Self, Hasher) -> Unit
+pub fn CLSScoreItem::init(Self) -> Self
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] CLSScoreItem::init_with_identifier(Self, S, title~ : S2, score~ : Double, max_score~ : Double) -> Self
+pub fn CLSScoreItem::initialize() -> Unit
+pub fn CLSScoreItem::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CLSScoreItem::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CLSScoreItem::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CLSScoreItem::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CLSScoreItem::load() -> Unit
+pub fn CLSScoreItem::max_score(Self) -> Double
+pub fn CLSScoreItem::new() -> Self
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] CLSScoreItem::new_with_identifier(S, title~ : S2, score~ : Double, max_score~ : Double) -> Self
+pub fn CLSScoreItem::not_equal(Self, Self) -> Bool
+pub fn CLSScoreItem::output(Self, &Logger) -> Unit
+pub fn CLSScoreItem::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CLSScoreItem::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn CLSScoreItem::score(Self) -> Double
+pub fn[S : @Foundation.ToNSString] CLSScoreItem::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CLSScoreItem::set_max_score(Self, Double) -> Unit
+pub fn CLSScoreItem::set_score(Self, Double) -> Unit
+pub fn CLSScoreItem::set_version(Int64) -> Unit
+pub fn CLSScoreItem::static_class() -> @Objc2Runtime.Class?
+pub fn CLSScoreItem::superclass() -> @Objc2Runtime.Class
+pub fn CLSScoreItem::supports_secure_coding() -> Bool
+pub fn CLSScoreItem::tap(Self, (Self) -> Unit) -> Self
+pub fn CLSScoreItem::to_string(Self) -> String
+pub fn CLSScoreItem::use_stored_accessor() -> Bool
+pub fn CLSScoreItem::version() -> Int64
+pub impl Eq for CLSScoreItem
+pub impl Hash for CLSScoreItem
+pub impl Show for CLSScoreItem
+pub impl IsCLSActivityItem for CLSScoreItem
+pub impl IsCLSObject for CLSScoreItem
+pub impl IsCLSScoreItem for CLSScoreItem
+pub impl @Foundation.IsNSObject for CLSScoreItem
+pub impl @Objc2Runtime.ObjCObject for CLSScoreItem
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsCLSActivity {
+  fn as_clsactivity(Self) -> CLSActivity
+}
+
+pub(open) trait IsCLSActivityItem {
+  fn as_clsactivityitem(Self) -> CLSActivityItem
+}
+
+pub(open) trait IsCLSBinaryItem {
+  fn as_clsbinaryitem(Self) -> CLSBinaryItem
+}
+
+pub(open) trait IsCLSContext {
+  fn as_clscontext(Self) -> CLSContext
+}
+
+pub(open) trait IsCLSContextProvider {
+  fn as_clscontextprovider(Self) -> CLSContextProvider
+}
+
+pub(open) trait IsCLSDataStore {
+  fn as_clsdatastore(Self) -> CLSDataStore
+}
+
+pub(open) trait IsCLSDataStoreDelegate {
+  fn as_clsdatastoredelegate(Self) -> CLSDataStoreDelegate
+}
+
+pub(open) trait IsCLSObject {
+  fn as_clsobject(Self) -> CLSObject
+}
+
+pub(open) trait IsCLSProgressReportingCapability {
+  fn as_clsprogressreportingcapability(Self) -> CLSProgressReportingCapability
+}
+
+pub(open) trait IsCLSQuantityItem {
+  fn as_clsquantityitem(Self) -> CLSQuantityItem
+}
+
+pub(open) trait IsCLSScoreItem {
+  fn as_clsscoreitem(Self) -> CLSScoreItem
+}

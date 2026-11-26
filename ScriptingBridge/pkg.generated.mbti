@@ -1,0 +1,276 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/ScriptingBridge"
+
+import {
+  "opraying/objc2/CoreServices",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Objc2Runtime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct SBApplication(@Objc2Runtime.Object)
+pub fn SBApplication::access_instance_variables_directly() -> Bool
+pub fn SBApplication::activate(Self) -> Unit
+pub fn SBApplication::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SBApplication::alloc() -> Self
+pub fn[S : @Foundation.ToNSString] SBApplication::application_with_bundle_identifier(S) -> Self?
+pub fn SBApplication::application_with_process_identifier(Int32) -> Self?
+pub fn SBApplication::application_with_url(@Foundation.NSURL) -> Self?
+pub fn SBApplication::as_nscoding(Self) -> @Foundation.NSCoding
+pub fn SBApplication::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SBApplication::as_object(Self) -> @Objc2Runtime.Object
+pub fn SBApplication::as_sbapplication(Self) -> Self
+pub fn SBApplication::as_sbobject(Self) -> SBObject
+pub fn[S : @Foundation.ToNSString] SBApplication::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SBApplication::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SBApplication::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SBApplication::cast(S) -> Self?
+pub fn SBApplication::class() -> @Objc2Runtime.Class
+pub fn SBApplication::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SBApplication::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn[S : @Foundation.ToNSString] SBApplication::class_for_scripting_class(Self, S) -> @Objc2Runtime.Class
+pub fn SBApplication::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SBApplication::debug_description() -> String?
+pub fn SBApplication::delegate(Self) -> SBApplicationDelegate?
+pub fn SBApplication::description() -> String?
+pub fn SBApplication::equal(Self, Self) -> Bool
+pub fn SBApplication::from_object(@Objc2Runtime.Object) -> Self
+pub fn SBApplication::hash() -> UInt64
+pub fn SBApplication::hash_combine(Self, Hasher) -> Unit
+pub fn SBApplication::init(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SBApplication::init_with_bundle_identifier(Self, S) -> Self?
+pub fn SBApplication::init_with_data(Self, @Foundation.NSObject) -> Self
+pub fn SBApplication::init_with_element_code(Self, UInt32, properties? : @Foundation.NSDictionary, data? : @Foundation.NSObject) -> Self
+pub fn SBApplication::init_with_process_identifier(Self, Int32) -> Self?
+pub fn SBApplication::init_with_properties(Self, @Foundation.NSDictionary) -> Self
+pub fn SBApplication::init_with_url(Self, @Foundation.NSURL) -> Self?
+pub fn SBApplication::initialize() -> Unit
+pub fn SBApplication::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SBApplication::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SBApplication::is_running(Self) -> Bool
+pub fn SBApplication::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SBApplication::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SBApplication::launch_flags(Self) -> @Objc2Runtime.Bitflags[@CoreServices.LSLaunchFlags]
+pub fn SBApplication::load() -> Unit
+pub fn SBApplication::new() -> Self
+pub fn[S : @Foundation.ToNSString] SBApplication::new_with_bundle_identifier(S) -> Self?
+pub fn SBApplication::new_with_data(@Foundation.NSObject) -> Self
+pub fn SBApplication::new_with_element_code(UInt32, properties? : @Foundation.NSDictionary, data? : @Foundation.NSObject) -> Self
+pub fn SBApplication::new_with_process_identifier(Int32) -> Self?
+pub fn SBApplication::new_with_properties(@Foundation.NSDictionary) -> Self
+pub fn SBApplication::new_with_url(@Foundation.NSURL) -> Self?
+pub fn SBApplication::not_equal(Self, Self) -> Bool
+pub fn SBApplication::output(Self, &Logger) -> Unit
+pub fn SBApplication::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SBApplication::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn SBApplication::send_mode(Self) -> Int32
+pub fn SBApplication::set_delegate(Self, SBApplicationDelegate?) -> Unit
+pub fn[S : @Foundation.ToNSString] SBApplication::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SBApplication::set_launch_flags(Self, @Objc2Runtime.Bitflags[@CoreServices.LSLaunchFlags]) -> Unit
+pub fn SBApplication::set_send_mode(Self, Int32) -> Unit
+pub fn SBApplication::set_timeout(Self, Int64) -> Unit
+pub fn SBApplication::set_version(Int64) -> Unit
+pub fn SBApplication::static_class() -> @Objc2Runtime.Class?
+pub fn SBApplication::superclass() -> @Objc2Runtime.Class
+pub fn SBApplication::tap(Self, (Self) -> Unit) -> Self
+pub fn SBApplication::timeout(Self) -> Int64
+pub fn SBApplication::to_string(Self) -> String
+pub fn SBApplication::use_stored_accessor() -> Bool
+pub fn SBApplication::version() -> Int64
+pub impl Eq for SBApplication
+pub impl Hash for SBApplication
+pub impl Show for SBApplication
+pub impl @Foundation.IsNSObject for SBApplication
+pub impl @Objc2Runtime.ObjCObject for SBApplication
+pub impl IsSBApplication for SBApplication
+pub impl IsSBObject for SBApplication
+
+pub struct SBApplicationDelegate(@Objc2Runtime.Object)
+pub fn SBApplicationDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SBApplicationDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn SBApplicationDelegate::as_sbapplicationdelegate(Self) -> Self
+pub fn[S : @Objc2Runtime.ObjCObject] SBApplicationDelegate::cast(S) -> Self?
+pub fn SBApplicationDelegate::equal(Self, Self) -> Bool
+pub fn SBApplicationDelegate::event_did_fail(Self, @Objc2Runtime.Ptr, with_error~ : @Foundation.NSError) -> @Foundation.NSObject?
+pub fn SBApplicationDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn SBApplicationDelegate::hash(Self) -> Int32
+pub fn SBApplicationDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn SBApplicationDelegate::not_equal(Self, Self) -> Bool
+pub fn SBApplicationDelegate::on_event_did_fail(@Objc2Runtime.ClassDecl, (Self, @Objc2Runtime.Ptr, @Foundation.NSError) -> @Foundation.NSObject?) -> @Objc2Runtime.ClassDecl
+pub fn SBApplicationDelegate::output(Self, &Logger) -> Unit
+pub fn SBApplicationDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn SBApplicationDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn SBApplicationDelegate::to_string(Self) -> String
+pub impl Eq for SBApplicationDelegate
+pub impl Hash for SBApplicationDelegate
+pub impl Show for SBApplicationDelegate
+pub impl @Objc2Runtime.ObjCObject for SBApplicationDelegate
+pub impl IsSBApplicationDelegate for SBApplicationDelegate
+
+pub struct SBElementArray(@Objc2Runtime.Object)
+pub fn SBElementArray::access_instance_variables_directly() -> Bool
+pub fn SBElementArray::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SBElementArray::alloc() -> Self
+pub fn SBElementArray::array() -> Self
+pub fn SBElementArray::array_by_applying_selector(Self, @Objc2Runtime.Sel) -> @Foundation.NSArrayOf[@Foundation.NSObject]
+pub fn SBElementArray::array_by_applying_selector_with_object(Self, @Objc2Runtime.Sel, @Foundation.NSObject) -> @Foundation.NSArrayOf[@Foundation.NSObject]
+pub fn SBElementArray::array_with_array(@Foundation.NSArray) -> Self
+pub fn SBElementArray::array_with_capacity(UInt64) -> Self
+pub fn[S : @Foundation.ToNSString] SBElementArray::array_with_contents_of_file(S) -> @Foundation.NSMutableArrayOf[@Foundation.NSObject]?
+pub fn SBElementArray::array_with_contents_of_url(@Foundation.NSURL) -> @Foundation.NSMutableArrayOf[@Foundation.NSObject]?
+pub fn SBElementArray::array_with_contents_of_url_error(@Foundation.NSURL) -> @Foundation.NSArrayOf[@Foundation.NSObject] raise @Objc2Runtime.CocoaError
+pub fn SBElementArray::array_with_object(@Foundation.NSObject) -> Self
+pub fn SBElementArray::array_with_objects_count(ArrayView[@Foundation.NSObject]) -> Self
+pub fn SBElementArray::as_nsarray(Self) -> @Foundation.NSArray
+pub fn SBElementArray::as_nsmutablearray(Self) -> @Foundation.NSMutableArray
+pub fn SBElementArray::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SBElementArray::as_object(Self) -> @Objc2Runtime.Object
+pub fn SBElementArray::as_sbelementarray(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SBElementArray::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SBElementArray::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SBElementArray::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SBElementArray::cast(S) -> Self?
+pub fn SBElementArray::class() -> @Objc2Runtime.Class
+pub fn SBElementArray::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SBElementArray::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SBElementArray::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SBElementArray::debug_description() -> String?
+pub fn SBElementArray::description() -> String?
+pub fn SBElementArray::equal(Self, Self) -> Bool
+pub fn SBElementArray::from_object(@Objc2Runtime.Object) -> Self
+pub fn SBElementArray::get(Self) -> @Foundation.NSArrayOf[@Foundation.NSObject]?
+pub fn SBElementArray::hash() -> UInt64
+pub fn SBElementArray::hash_combine(Self, Hasher) -> Unit
+pub fn SBElementArray::init(Self) -> Self
+pub fn SBElementArray::init_with_array(Self, @Foundation.NSArray) -> Self
+pub fn SBElementArray::init_with_array_copy_items(Self, @Foundation.NSArray, Bool) -> Self
+pub fn SBElementArray::init_with_capacity(Self, UInt64) -> Self
+pub fn SBElementArray::init_with_coder(Self, @Foundation.NSCoder) -> Self?
+pub fn SBElementArray::init_with_objects_count(Self, ArrayView[@Foundation.NSObject]) -> Self
+pub fn SBElementArray::initialize() -> Unit
+pub fn SBElementArray::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SBElementArray::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SBElementArray::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SBElementArray::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SBElementArray::load() -> Unit
+pub fn SBElementArray::new() -> Self
+pub fn SBElementArray::new_with_array(@Foundation.NSArray) -> Self
+pub fn SBElementArray::new_with_array_copy_items(@Foundation.NSArray, Bool) -> Self
+pub fn SBElementArray::new_with_capacity(UInt64) -> Self
+pub fn SBElementArray::new_with_coder(@Foundation.NSCoder) -> Self?
+pub fn SBElementArray::new_with_objects_count(ArrayView[@Foundation.NSObject]) -> Self
+pub fn SBElementArray::not_equal(Self, Self) -> Bool
+pub fn SBElementArray::object_at_location(Self, @Foundation.NSObject) -> @Foundation.NSObject
+pub fn SBElementArray::object_with_id(Self, @Foundation.NSObject) -> @Foundation.NSObject
+pub fn[S : @Foundation.ToNSString] SBElementArray::object_with_name(Self, S) -> @Foundation.NSObject
+pub fn SBElementArray::output(Self, &Logger) -> Unit
+pub fn SBElementArray::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SBElementArray::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] SBElementArray::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SBElementArray::set_version(Int64) -> Unit
+pub fn SBElementArray::static_class() -> @Objc2Runtime.Class?
+pub fn SBElementArray::superclass() -> @Objc2Runtime.Class
+pub fn SBElementArray::supports_secure_coding() -> Bool
+pub fn SBElementArray::tap(Self, (Self) -> Unit) -> Self
+pub fn SBElementArray::to_string(Self) -> String
+pub fn SBElementArray::use_stored_accessor() -> Bool
+pub fn SBElementArray::version() -> Int64
+pub impl Eq for SBElementArray
+pub impl Hash for SBElementArray
+pub impl Show for SBElementArray
+pub impl @Foundation.IsNSArray for SBElementArray
+pub impl @Foundation.IsNSMutableArray for SBElementArray
+pub impl @Foundation.IsNSObject for SBElementArray
+pub impl @Objc2Runtime.ObjCObject for SBElementArray
+pub impl IsSBElementArray for SBElementArray
+
+pub struct SBObject(@Objc2Runtime.Object)
+pub fn SBObject::access_instance_variables_directly() -> Bool
+pub fn SBObject::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SBObject::alloc() -> Self
+pub fn SBObject::as_nscoding(Self) -> @Foundation.NSCoding
+pub fn SBObject::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SBObject::as_object(Self) -> @Objc2Runtime.Object
+pub fn SBObject::as_sbobject(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SBObject::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SBObject::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SBObject::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SBObject::cast(S) -> Self?
+pub fn SBObject::class() -> @Objc2Runtime.Class
+pub fn SBObject::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SBObject::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SBObject::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SBObject::debug_description() -> String?
+pub fn SBObject::description() -> String?
+pub fn SBObject::element_array_with_code(Self, UInt32) -> SBElementArray
+pub fn SBObject::equal(Self, Self) -> Bool
+pub fn SBObject::from_object(@Objc2Runtime.Object) -> Self
+pub fn SBObject::get(Self) -> @Foundation.NSObject?
+pub fn SBObject::hash() -> UInt64
+pub fn SBObject::hash_combine(Self, Hasher) -> Unit
+pub fn SBObject::init(Self) -> Self
+pub fn SBObject::init_with_data(Self, @Foundation.NSObject) -> Self
+pub fn SBObject::init_with_element_code(Self, UInt32, properties? : @Foundation.NSDictionary, data? : @Foundation.NSObject) -> Self
+pub fn SBObject::init_with_properties(Self, @Foundation.NSDictionary) -> Self
+pub fn SBObject::initialize() -> Unit
+pub fn SBObject::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SBObject::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SBObject::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SBObject::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SBObject::last_error(Self) -> @Foundation.NSError?
+pub fn SBObject::load() -> Unit
+pub fn SBObject::new() -> Self
+pub fn SBObject::new_with_data(@Foundation.NSObject) -> Self
+pub fn SBObject::new_with_element_code(UInt32, properties? : @Foundation.NSDictionary, data? : @Foundation.NSObject) -> Self
+pub fn SBObject::new_with_properties(@Foundation.NSDictionary) -> Self
+pub fn SBObject::not_equal(Self, Self) -> Bool
+pub fn SBObject::output(Self, &Logger) -> Unit
+pub fn SBObject::property_with_class(Self, @Objc2Runtime.Class, code~ : UInt32) -> Self
+pub fn SBObject::property_with_code(Self, UInt32) -> Self
+pub fn SBObject::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SBObject::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] SBObject::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SBObject::set_to(Self, @Foundation.NSObject?) -> Unit
+pub fn SBObject::set_version(Int64) -> Unit
+pub fn SBObject::static_class() -> @Objc2Runtime.Class?
+pub fn SBObject::superclass() -> @Objc2Runtime.Class
+pub fn SBObject::tap(Self, (Self) -> Unit) -> Self
+pub fn SBObject::to_string(Self) -> String
+pub fn SBObject::use_stored_accessor() -> Bool
+pub fn SBObject::version() -> Int64
+pub impl Eq for SBObject
+pub impl Hash for SBObject
+pub impl Show for SBObject
+pub impl @Foundation.IsNSObject for SBObject
+pub impl @Objc2Runtime.ObjCObject for SBObject
+pub impl IsSBObject for SBObject
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsSBApplication {
+  fn as_sbapplication(Self) -> SBApplication
+}
+
+pub(open) trait IsSBApplicationDelegate {
+  fn as_sbapplicationdelegate(Self) -> SBApplicationDelegate
+}
+
+pub(open) trait IsSBElementArray {
+  fn as_sbelementarray(Self) -> SBElementArray
+}
+
+pub(open) trait IsSBObject {
+  fn as_sbobject(Self) -> SBObject
+}

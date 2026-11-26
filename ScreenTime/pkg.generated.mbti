@@ -1,0 +1,284 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/ScreenTime"
+
+import {
+  "opraying/objc2/AppKit",
+  "opraying/objc2/Dispatch",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Objc2Runtime",
+  "opraying/objc2/UIKit",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct STScreenTimeConfiguration(@Objc2Runtime.Object)
+pub fn STScreenTimeConfiguration::access_instance_variables_directly() -> Bool
+pub fn STScreenTimeConfiguration::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn STScreenTimeConfiguration::alloc() -> Self
+pub fn STScreenTimeConfiguration::as_nsobject(Self) -> @Foundation.NSObject
+pub fn STScreenTimeConfiguration::as_object(Self) -> @Objc2Runtime.Object
+pub fn STScreenTimeConfiguration::as_stscreentimeconfiguration(Self) -> Self
+pub fn[S : @Foundation.ToNSString] STScreenTimeConfiguration::automatically_notifies_observers_for_key(S) -> Bool
+pub fn STScreenTimeConfiguration::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn STScreenTimeConfiguration::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] STScreenTimeConfiguration::cast(S) -> Self?
+pub fn STScreenTimeConfiguration::class() -> @Objc2Runtime.Class
+pub fn STScreenTimeConfiguration::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn STScreenTimeConfiguration::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn STScreenTimeConfiguration::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn STScreenTimeConfiguration::debug_description() -> String?
+pub fn STScreenTimeConfiguration::description() -> String?
+pub fn STScreenTimeConfiguration::enforces_child_restrictions(Self) -> Bool
+pub fn STScreenTimeConfiguration::equal(Self, Self) -> Bool
+pub fn STScreenTimeConfiguration::from_object(@Objc2Runtime.Object) -> Self
+pub fn STScreenTimeConfiguration::hash() -> UInt64
+pub fn STScreenTimeConfiguration::hash_combine(Self, Hasher) -> Unit
+pub fn STScreenTimeConfiguration::initialize() -> Unit
+pub fn STScreenTimeConfiguration::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn STScreenTimeConfiguration::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn STScreenTimeConfiguration::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] STScreenTimeConfiguration::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn STScreenTimeConfiguration::load() -> Unit
+pub fn STScreenTimeConfiguration::not_equal(Self, Self) -> Bool
+pub fn STScreenTimeConfiguration::output(Self, &Logger) -> Unit
+pub fn STScreenTimeConfiguration::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn STScreenTimeConfiguration::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] STScreenTimeConfiguration::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn STScreenTimeConfiguration::set_version(Int64) -> Unit
+pub fn STScreenTimeConfiguration::static_class() -> @Objc2Runtime.Class?
+pub fn STScreenTimeConfiguration::superclass() -> @Objc2Runtime.Class
+pub fn STScreenTimeConfiguration::tap(Self, (Self) -> Unit) -> Self
+pub fn STScreenTimeConfiguration::to_string(Self) -> String
+pub fn STScreenTimeConfiguration::use_stored_accessor() -> Bool
+pub fn STScreenTimeConfiguration::version() -> Int64
+pub impl Eq for STScreenTimeConfiguration
+pub impl Hash for STScreenTimeConfiguration
+pub impl Show for STScreenTimeConfiguration
+pub impl @Foundation.IsNSObject for STScreenTimeConfiguration
+pub impl @Objc2Runtime.ObjCObject for STScreenTimeConfiguration
+pub impl IsSTScreenTimeConfiguration for STScreenTimeConfiguration
+
+pub struct STScreenTimeConfigurationObserver(@Objc2Runtime.Object)
+pub fn STScreenTimeConfigurationObserver::access_instance_variables_directly() -> Bool
+pub fn STScreenTimeConfigurationObserver::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn STScreenTimeConfigurationObserver::alloc() -> Self
+pub fn STScreenTimeConfigurationObserver::as_nsobject(Self) -> @Foundation.NSObject
+pub fn STScreenTimeConfigurationObserver::as_object(Self) -> @Objc2Runtime.Object
+pub fn STScreenTimeConfigurationObserver::as_stscreentimeconfigurationobserver(Self) -> Self
+pub fn[S : @Foundation.ToNSString] STScreenTimeConfigurationObserver::automatically_notifies_observers_for_key(S) -> Bool
+pub fn STScreenTimeConfigurationObserver::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn STScreenTimeConfigurationObserver::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] STScreenTimeConfigurationObserver::cast(S) -> Self?
+pub fn STScreenTimeConfigurationObserver::class() -> @Objc2Runtime.Class
+pub fn STScreenTimeConfigurationObserver::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn STScreenTimeConfigurationObserver::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn STScreenTimeConfigurationObserver::configuration(Self) -> STScreenTimeConfiguration?
+pub fn STScreenTimeConfigurationObserver::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn STScreenTimeConfigurationObserver::debug_description() -> String?
+pub fn STScreenTimeConfigurationObserver::description() -> String?
+pub fn STScreenTimeConfigurationObserver::equal(Self, Self) -> Bool
+pub fn STScreenTimeConfigurationObserver::from_object(@Objc2Runtime.Object) -> Self
+pub fn STScreenTimeConfigurationObserver::hash() -> UInt64
+pub fn STScreenTimeConfigurationObserver::hash_combine(Self, Hasher) -> Unit
+pub fn STScreenTimeConfigurationObserver::init_with_update_queue(Self, @Dispatch.DispatchQueue) -> Self
+pub fn STScreenTimeConfigurationObserver::initialize() -> Unit
+pub fn STScreenTimeConfigurationObserver::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn STScreenTimeConfigurationObserver::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn STScreenTimeConfigurationObserver::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] STScreenTimeConfigurationObserver::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn STScreenTimeConfigurationObserver::load() -> Unit
+pub fn STScreenTimeConfigurationObserver::new_with_update_queue(@Dispatch.DispatchQueue) -> Self
+pub fn STScreenTimeConfigurationObserver::not_equal(Self, Self) -> Bool
+pub fn STScreenTimeConfigurationObserver::output(Self, &Logger) -> Unit
+pub fn STScreenTimeConfigurationObserver::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn STScreenTimeConfigurationObserver::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] STScreenTimeConfigurationObserver::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn STScreenTimeConfigurationObserver::set_version(Int64) -> Unit
+pub fn STScreenTimeConfigurationObserver::start_observing(Self) -> Unit
+pub fn STScreenTimeConfigurationObserver::static_class() -> @Objc2Runtime.Class?
+pub fn STScreenTimeConfigurationObserver::stop_observing(Self) -> Unit
+pub fn STScreenTimeConfigurationObserver::superclass() -> @Objc2Runtime.Class
+pub fn STScreenTimeConfigurationObserver::tap(Self, (Self) -> Unit) -> Self
+pub fn STScreenTimeConfigurationObserver::to_string(Self) -> String
+pub fn STScreenTimeConfigurationObserver::use_stored_accessor() -> Bool
+pub fn STScreenTimeConfigurationObserver::version() -> Int64
+pub impl Eq for STScreenTimeConfigurationObserver
+pub impl Hash for STScreenTimeConfigurationObserver
+pub impl Show for STScreenTimeConfigurationObserver
+pub impl @Foundation.IsNSObject for STScreenTimeConfigurationObserver
+pub impl @Objc2Runtime.ObjCObject for STScreenTimeConfigurationObserver
+pub impl IsSTScreenTimeConfigurationObserver for STScreenTimeConfigurationObserver
+
+pub struct STWebHistory(@Objc2Runtime.Object)
+pub fn STWebHistory::access_instance_variables_directly() -> Bool
+pub fn STWebHistory::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn STWebHistory::alloc() -> Self
+pub fn STWebHistory::as_nsobject(Self) -> @Foundation.NSObject
+pub fn STWebHistory::as_object(Self) -> @Objc2Runtime.Object
+pub fn STWebHistory::as_stwebhistory(Self) -> Self
+pub fn[S : @Foundation.ToNSString] STWebHistory::automatically_notifies_observers_for_key(S) -> Bool
+pub fn STWebHistory::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn STWebHistory::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] STWebHistory::cast(S) -> Self?
+pub fn STWebHistory::class() -> @Objc2Runtime.Class
+pub fn STWebHistory::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn STWebHistory::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn STWebHistory::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn STWebHistory::debug_description() -> String?
+pub fn STWebHistory::delete_all_history(Self) -> Unit
+pub fn STWebHistory::delete_history_during_interval(Self, @Foundation.NSDateInterval) -> Unit
+pub fn STWebHistory::delete_history_for_url(Self, @Foundation.NSURL) -> Unit
+pub fn STWebHistory::description() -> String?
+pub fn STWebHistory::equal(Self, Self) -> Bool
+pub fn STWebHistory::fetch_all_history(Self, (@Foundation.NSSet?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn STWebHistory::fetch_all_history_async(Self) -> @Foundation.NSSet? raise @Objc2Runtime.CocoaError
+pub fn STWebHistory::fetch_all_history_async_available() -> Bool
+pub fn STWebHistory::fetch_all_history_raw(Self, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn STWebHistory::fetch_all_history_raw_available() -> Bool
+pub fn STWebHistory::fetch_history_during_interval(Self, @Foundation.NSDateInterval, (@Foundation.NSSet?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn STWebHistory::fetch_history_during_interval_async(Self, @Foundation.NSDateInterval) -> @Foundation.NSSet? raise @Objc2Runtime.CocoaError
+pub fn STWebHistory::fetch_history_during_interval_async_available() -> Bool
+pub fn STWebHistory::fetch_history_during_interval_raw(Self, @Foundation.NSDateInterval, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn STWebHistory::fetch_history_during_interval_raw_available() -> Bool
+pub fn STWebHistory::from_object(@Objc2Runtime.Object) -> Self
+pub fn STWebHistory::hash() -> UInt64
+pub fn STWebHistory::hash_combine(Self, Hasher) -> Unit
+pub fn STWebHistory::init(Self) -> Self
+pub fn[S : @Foundation.ToNSString] STWebHistory::init_with_bundle_identifier(Self, S) -> Self raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] STWebHistory::init_with_bundle_identifier_profile_identifier(Self, S, profile_identifier? : @Foundation.NSString) -> Self raise @Objc2Runtime.CocoaError
+pub fn STWebHistory::init_with_bundle_identifier_profile_identifier_available() -> Bool
+pub fn STWebHistory::init_with_profile_identifier(Self, @Foundation.NSString?) -> Self raise @Objc2Runtime.CocoaError
+pub fn STWebHistory::init_with_profile_identifier_available() -> Bool
+pub fn STWebHistory::initialize() -> Unit
+pub fn STWebHistory::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn STWebHistory::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn STWebHistory::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] STWebHistory::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn STWebHistory::load() -> Unit
+pub fn STWebHistory::new() -> Self
+pub fn[S : @Foundation.ToNSString] STWebHistory::new_with_bundle_identifier(S) -> Self raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] STWebHistory::new_with_bundle_identifier_profile_identifier(S, profile_identifier? : @Foundation.NSString) -> Self raise @Objc2Runtime.CocoaError
+pub fn STWebHistory::new_with_bundle_identifier_profile_identifier_available() -> Bool
+pub fn STWebHistory::new_with_profile_identifier(@Foundation.NSString?) -> Self raise @Objc2Runtime.CocoaError
+pub fn STWebHistory::new_with_profile_identifier_available() -> Bool
+pub fn STWebHistory::not_equal(Self, Self) -> Bool
+pub fn STWebHistory::output(Self, &Logger) -> Unit
+pub fn STWebHistory::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn STWebHistory::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] STWebHistory::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn STWebHistory::set_version(Int64) -> Unit
+pub fn STWebHistory::static_class() -> @Objc2Runtime.Class?
+pub fn STWebHistory::superclass() -> @Objc2Runtime.Class
+pub fn STWebHistory::tap(Self, (Self) -> Unit) -> Self
+pub fn STWebHistory::to_string(Self) -> String
+pub fn STWebHistory::use_stored_accessor() -> Bool
+pub fn STWebHistory::version() -> Int64
+pub impl Eq for STWebHistory
+pub impl Hash for STWebHistory
+pub impl Show for STWebHistory
+pub impl @Foundation.IsNSObject for STWebHistory
+pub impl @Objc2Runtime.ObjCObject for STWebHistory
+pub impl IsSTWebHistory for STWebHistory
+
+pub struct STWebpageController(@Objc2Runtime.Object)
+pub fn STWebpageController::access_instance_variables_directly() -> Bool
+pub fn STWebpageController::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn STWebpageController::alloc() -> Self
+pub fn STWebpageController::alloc_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn[S : @Foundation.ToNSString] STWebpageController::allowed_classes_for_restorable_state_key_path(S) -> @Foundation.NSArray
+pub fn STWebpageController::as_nsobject(Self) -> @Foundation.NSObject
+pub fn STWebpageController::as_nsresponder(Self) -> @AppKit.NSResponder
+pub fn STWebpageController::as_nsviewcontroller(Self) -> @AppKit.NSViewController
+pub fn STWebpageController::as_object(Self) -> @Objc2Runtime.Object
+pub fn STWebpageController::as_stwebpagecontroller(Self) -> Self
+pub fn STWebpageController::as_uiresponder(Self) -> @UIKit.UIResponder
+pub fn STWebpageController::as_uiviewcontroller(Self) -> @UIKit.UIViewController
+pub fn[S : @Foundation.ToNSString] STWebpageController::automatically_notifies_observers_for_key(S) -> Bool
+pub fn STWebpageController::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn STWebpageController::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] STWebpageController::cast(S) -> Self?
+pub fn STWebpageController::class() -> @Objc2Runtime.Class
+pub fn STWebpageController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn STWebpageController::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn STWebpageController::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn STWebpageController::debug_description() -> String?
+pub fn STWebpageController::description() -> String?
+pub fn STWebpageController::equal(Self, Self) -> Bool
+pub fn STWebpageController::from_object(@Objc2Runtime.Object) -> Self
+pub fn STWebpageController::hash() -> UInt64
+pub fn STWebpageController::hash_combine(Self, Hasher) -> Unit
+pub fn STWebpageController::init(Self) -> Self
+pub fn STWebpageController::initialize() -> Unit
+pub fn STWebpageController::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn STWebpageController::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn STWebpageController::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] STWebpageController::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn STWebpageController::load() -> Unit
+pub fn STWebpageController::mtm(Self) -> @Objc2Runtime.MainThreadMarker
+pub fn STWebpageController::new() -> Self
+pub fn STWebpageController::new_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn STWebpageController::not_equal(Self, Self) -> Bool
+pub fn STWebpageController::output(Self, &Logger) -> Unit
+pub fn STWebpageController::profile_identifier(Self) -> String? raise @Objc2Runtime.CocoaError
+pub fn STWebpageController::profile_identifier_available() -> Bool
+pub fn STWebpageController::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn STWebpageController::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn STWebpageController::restorable_state_key_paths() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn[S : @Foundation.ToNSString] STWebpageController::set_bundle_identifier(Self, S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] STWebpageController::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn STWebpageController::set_profile_identifier(Self, @Foundation.NSString?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn STWebpageController::set_profile_identifier_available() -> Bool
+pub fn STWebpageController::set_suppress_usage_recording(Self, Bool) -> Unit
+pub fn STWebpageController::set_url(Self, @Foundation.NSURL?) -> Unit
+pub fn STWebpageController::set_url_is_picture_in_picture(Self, Bool) -> Unit
+pub fn STWebpageController::set_url_is_playing_video(Self, Bool) -> Unit
+pub fn STWebpageController::set_version(Int64) -> Unit
+pub fn STWebpageController::static_class() -> @Objc2Runtime.Class?
+pub fn STWebpageController::superclass() -> @Objc2Runtime.Class
+pub fn STWebpageController::suppress_usage_recording(Self) -> Bool
+pub fn STWebpageController::tap(Self, (Self) -> Unit) -> Self
+pub fn STWebpageController::to_string(Self) -> String
+pub fn STWebpageController::url(Self) -> @Foundation.NSURL?
+pub fn STWebpageController::url_is_blocked(Self) -> Bool
+pub fn STWebpageController::url_is_picture_in_picture(Self) -> Bool
+pub fn STWebpageController::url_is_playing_video(Self) -> Bool
+pub fn STWebpageController::use_stored_accessor() -> Bool
+pub fn STWebpageController::version() -> Int64
+pub impl Eq for STWebpageController
+pub impl Hash for STWebpageController
+pub impl Show for STWebpageController
+pub impl @AppKit.IsNSResponder for STWebpageController
+pub impl @AppKit.IsNSViewController for STWebpageController
+pub impl @Foundation.IsNSObject for STWebpageController
+pub impl @Objc2Runtime.MainThreadOnly for STWebpageController
+pub impl @Objc2Runtime.ObjCObject for STWebpageController
+pub impl IsSTWebpageController for STWebpageController
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsSTScreenTimeConfiguration {
+  fn as_stscreentimeconfiguration(Self) -> STScreenTimeConfiguration
+}
+
+pub(open) trait IsSTScreenTimeConfigurationObserver {
+  fn as_stscreentimeconfigurationobserver(Self) -> STScreenTimeConfigurationObserver
+}
+
+pub(open) trait IsSTWebHistory {
+  fn as_stwebhistory(Self) -> STWebHistory
+}
+
+pub(open) trait IsSTWebpageController {
+  fn as_stwebpagecontroller(Self) -> STWebpageController
+}

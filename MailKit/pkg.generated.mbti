@@ -1,0 +1,1413 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/MailKit"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/objc2/AppKit",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Objc2Runtime",
+}
+
+// Values
+pub const MEComposeSessionErrorCodeInvalidBody : Int64 = 2
+
+pub const MEComposeSessionErrorCodeInvalidHeaders : Int64 = 1
+
+pub const MEComposeSessionErrorCodeInvalidRecipients : Int64 = 0
+
+pub const MEComposeUserActionForward : Int64 = 4
+
+pub const MEComposeUserActionNewMessage : Int64 = 1
+
+pub const MEComposeUserActionReply : Int64 = 2
+
+pub const MEComposeUserActionReplyAll : Int64 = 3
+
+pub const MEMessageActionFlagBlue : Int64 = 6
+
+pub const MEMessageActionFlagDefaultColor : Int64 = 1
+
+pub const MEMessageActionFlagGray : Int64 = 8
+
+pub const MEMessageActionFlagGreen : Int64 = 5
+
+pub const MEMessageActionFlagNone : Int64 = 0
+
+pub const MEMessageActionFlagOrange : Int64 = 3
+
+pub const MEMessageActionFlagPurple : Int64 = 7
+
+pub const MEMessageActionFlagRed : Int64 = 2
+
+pub const MEMessageActionFlagYellow : Int64 = 4
+
+pub const MEMessageActionMessageColorBlue : Int64 = 6
+
+pub const MEMessageActionMessageColorGray : Int64 = 7
+
+pub const MEMessageActionMessageColorGreen : Int64 = 1
+
+pub const MEMessageActionMessageColorNone : Int64 = 0
+
+pub const MEMessageActionMessageColorOrange : Int64 = 3
+
+pub const MEMessageActionMessageColorPurple : Int64 = 5
+
+pub const MEMessageActionMessageColorRed : Int64 = 4
+
+pub const MEMessageActionMessageColorYellow : Int64 = 2
+
+pub const MEMessageEncryptionStateEncrypted : Int64 = 2
+
+pub const MEMessageEncryptionStateNotEncrypted : Int64 = 1
+
+pub const MEMessageEncryptionStateUnknown : Int64 = 0
+
+pub const MEMessageSecurityDecodingError : Int64 = 1
+
+pub const MEMessageSecurityEncodingError : Int64 = 0
+
+pub const MEMessageStateDraft : Int64 = 1
+
+pub const MEMessageStateReceived : Int64 = 0
+
+pub const MEMessageStateSending : Int64 = 2
+
+pub fn me_compose_session_error_domain() -> String?
+
+pub fn me_message_security_error_domain() -> String?
+
+// Errors
+
+// Types and methods
+pub struct MEAddressAnnotation(@Objc2Runtime.Object)
+pub fn MEAddressAnnotation::access_instance_variables_directly() -> Bool
+pub fn MEAddressAnnotation::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MEAddressAnnotation::alloc() -> Self
+pub fn MEAddressAnnotation::as_meaddressannotation(Self) -> Self
+pub fn MEAddressAnnotation::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MEAddressAnnotation::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn MEAddressAnnotation::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MEAddressAnnotation::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MEAddressAnnotation::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MEAddressAnnotation::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MEAddressAnnotation::cast(S) -> Self?
+pub fn MEAddressAnnotation::class() -> @Objc2Runtime.Class
+pub fn MEAddressAnnotation::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MEAddressAnnotation::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MEAddressAnnotation::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MEAddressAnnotation::debug_description() -> String?
+pub fn MEAddressAnnotation::description() -> String?
+pub fn MEAddressAnnotation::equal(Self, Self) -> Bool
+pub fn[S : @Foundation.ToNSString] MEAddressAnnotation::error_with_localized_description(S) -> Self
+pub fn MEAddressAnnotation::from_object(@Objc2Runtime.Object) -> Self
+pub fn MEAddressAnnotation::hash() -> UInt64
+pub fn MEAddressAnnotation::hash_combine(Self, Hasher) -> Unit
+pub fn MEAddressAnnotation::initialize() -> Unit
+pub fn MEAddressAnnotation::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MEAddressAnnotation::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MEAddressAnnotation::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MEAddressAnnotation::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MEAddressAnnotation::load() -> Unit
+pub fn MEAddressAnnotation::not_equal(Self, Self) -> Bool
+pub fn MEAddressAnnotation::output(Self, &Logger) -> Unit
+pub fn MEAddressAnnotation::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MEAddressAnnotation::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] MEAddressAnnotation::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MEAddressAnnotation::set_version(Int64) -> Unit
+pub fn MEAddressAnnotation::static_class() -> @Objc2Runtime.Class?
+pub fn[S : @Foundation.ToNSString] MEAddressAnnotation::success_with_localized_description(S) -> Self
+pub fn MEAddressAnnotation::superclass() -> @Objc2Runtime.Class
+pub fn MEAddressAnnotation::supports_secure_coding() -> Bool
+pub fn MEAddressAnnotation::tap(Self, (Self) -> Unit) -> Self
+pub fn MEAddressAnnotation::to_string(Self) -> String
+pub fn MEAddressAnnotation::use_stored_accessor() -> Bool
+pub fn MEAddressAnnotation::version() -> Int64
+pub fn[S : @Foundation.ToNSString] MEAddressAnnotation::warning_with_localized_description(S) -> Self
+pub impl Eq for MEAddressAnnotation
+pub impl Hash for MEAddressAnnotation
+pub impl Show for MEAddressAnnotation
+pub impl @Foundation.IsNSObject for MEAddressAnnotation
+pub impl IsMEAddressAnnotation for MEAddressAnnotation
+pub impl @Objc2Runtime.ObjCObject for MEAddressAnnotation
+
+pub struct MEComposeContext(@Objc2Runtime.Object)
+pub fn MEComposeContext::access_instance_variables_directly() -> Bool
+pub fn MEComposeContext::action(Self) -> MEComposeUserAction
+pub fn MEComposeContext::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MEComposeContext::alloc() -> Self
+pub fn MEComposeContext::as_mecomposecontext(Self) -> Self
+pub fn MEComposeContext::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MEComposeContext::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MEComposeContext::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MEComposeContext::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MEComposeContext::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MEComposeContext::cast(S) -> Self?
+pub fn MEComposeContext::class() -> @Objc2Runtime.Class
+pub fn MEComposeContext::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MEComposeContext::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MEComposeContext::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MEComposeContext::context_id(Self) -> @Foundation.NSUUID
+pub fn MEComposeContext::debug_description() -> String?
+pub fn MEComposeContext::description() -> String?
+pub fn MEComposeContext::equal(Self, Self) -> Bool
+pub fn MEComposeContext::from_object(@Objc2Runtime.Object) -> Self
+pub fn MEComposeContext::hash() -> UInt64
+pub fn MEComposeContext::hash_combine(Self, Hasher) -> Unit
+pub fn MEComposeContext::init(Self) -> Self
+pub fn MEComposeContext::initialize() -> Unit
+pub fn MEComposeContext::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MEComposeContext::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MEComposeContext::is_encrypted(Self) -> Bool
+pub fn MEComposeContext::is_signed(Self) -> Bool
+pub fn MEComposeContext::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MEComposeContext::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MEComposeContext::load() -> Unit
+pub fn MEComposeContext::new() -> Self
+pub fn MEComposeContext::not_equal(Self, Self) -> Bool
+pub fn MEComposeContext::original_message(Self) -> MEMessage?
+pub fn MEComposeContext::output(Self, &Logger) -> Unit
+pub fn MEComposeContext::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MEComposeContext::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] MEComposeContext::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MEComposeContext::set_version(Int64) -> Unit
+pub fn MEComposeContext::should_encrypt(Self) -> Bool
+pub fn MEComposeContext::should_sign(Self) -> Bool
+pub fn MEComposeContext::static_class() -> @Objc2Runtime.Class?
+pub fn MEComposeContext::superclass() -> @Objc2Runtime.Class
+pub fn MEComposeContext::tap(Self, (Self) -> Unit) -> Self
+pub fn MEComposeContext::to_string(Self) -> String
+pub fn MEComposeContext::use_stored_accessor() -> Bool
+pub fn MEComposeContext::version() -> Int64
+pub impl Eq for MEComposeContext
+pub impl Hash for MEComposeContext
+pub impl Show for MEComposeContext
+pub impl @Foundation.IsNSObject for MEComposeContext
+pub impl IsMEComposeContext for MEComposeContext
+pub impl @Objc2Runtime.ObjCObject for MEComposeContext
+
+pub struct MEComposeSession(@Objc2Runtime.Object)
+pub fn MEComposeSession::access_instance_variables_directly() -> Bool
+pub fn MEComposeSession::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MEComposeSession::alloc() -> Self
+pub fn MEComposeSession::as_mecomposesession(Self) -> Self
+pub fn MEComposeSession::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MEComposeSession::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn MEComposeSession::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MEComposeSession::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MEComposeSession::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MEComposeSession::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MEComposeSession::cast(S) -> Self?
+pub fn MEComposeSession::class() -> @Objc2Runtime.Class
+pub fn MEComposeSession::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MEComposeSession::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MEComposeSession::compose_context(Self) -> MEComposeContext
+pub fn MEComposeSession::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MEComposeSession::debug_description() -> String?
+pub fn MEComposeSession::description() -> String?
+pub fn MEComposeSession::equal(Self, Self) -> Bool
+pub fn MEComposeSession::from_object(@Objc2Runtime.Object) -> Self
+pub fn MEComposeSession::hash() -> UInt64
+pub fn MEComposeSession::hash_combine(Self, Hasher) -> Unit
+pub fn MEComposeSession::initialize() -> Unit
+pub fn MEComposeSession::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MEComposeSession::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MEComposeSession::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MEComposeSession::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MEComposeSession::load() -> Unit
+pub fn MEComposeSession::mail_message(Self) -> MEMessage
+pub fn MEComposeSession::not_equal(Self, Self) -> Bool
+pub fn MEComposeSession::output(Self, &Logger) -> Unit
+pub fn MEComposeSession::reload_session(Self) -> Unit
+pub fn MEComposeSession::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MEComposeSession::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn MEComposeSession::session_id(Self) -> @Foundation.NSUUID
+pub fn[S : @Foundation.ToNSString] MEComposeSession::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MEComposeSession::set_version(Int64) -> Unit
+pub fn MEComposeSession::static_class() -> @Objc2Runtime.Class?
+pub fn MEComposeSession::superclass() -> @Objc2Runtime.Class
+pub fn MEComposeSession::supports_secure_coding() -> Bool
+pub fn MEComposeSession::tap(Self, (Self) -> Unit) -> Self
+pub fn MEComposeSession::to_string(Self) -> String
+pub fn MEComposeSession::use_stored_accessor() -> Bool
+pub fn MEComposeSession::version() -> Int64
+pub impl Eq for MEComposeSession
+pub impl Hash for MEComposeSession
+pub impl Show for MEComposeSession
+pub impl @Foundation.IsNSObject for MEComposeSession
+pub impl IsMEComposeSession for MEComposeSession
+pub impl @Objc2Runtime.ObjCObject for MEComposeSession
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct MEComposeSessionErrorCode(Int64)
+pub fn MEComposeSessionErrorCode::compare(Self, Self) -> Int32
+pub fn MEComposeSessionErrorCode::equal(Self, Self) -> Bool
+pub fn MEComposeSessionErrorCode::from_raw(Int64) -> Self
+pub fn MEComposeSessionErrorCode::hash(Self) -> Int32
+pub fn MEComposeSessionErrorCode::hash_combine(Self, Hasher) -> Unit
+pub fn MEComposeSessionErrorCode::invalid_body() -> Self
+pub fn MEComposeSessionErrorCode::invalid_headers() -> Self
+pub fn MEComposeSessionErrorCode::invalid_recipients() -> Self
+pub fn MEComposeSessionErrorCode::not_equal(Self, Self) -> Bool
+pub fn MEComposeSessionErrorCode::op_ge(Self, Self) -> Bool
+pub fn MEComposeSessionErrorCode::op_gt(Self, Self) -> Bool
+pub fn MEComposeSessionErrorCode::op_le(Self, Self) -> Bool
+pub fn MEComposeSessionErrorCode::op_lt(Self, Self) -> Bool
+pub fn MEComposeSessionErrorCode::output(Self, &Logger) -> Unit
+pub fn MEComposeSessionErrorCode::to_raw(Self) -> Int64
+pub fn MEComposeSessionErrorCode::to_repr(Self) -> @debug.Repr
+pub fn MEComposeSessionErrorCode::to_string(Self) -> String
+pub impl Show for MEComposeSessionErrorCode
+pub impl @Objc2Runtime.CEnum for MEComposeSessionErrorCode
+
+pub struct MEComposeSessionHandler(@Objc2Runtime.Object)
+pub fn MEComposeSessionHandler::additional_headers_for_session(Self, MEComposeSession) -> @Foundation.NSDictionary
+pub fn MEComposeSessionHandler::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MEComposeSessionHandler::as_mecomposesessionhandler(Self) -> Self
+pub fn MEComposeSessionHandler::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] MEComposeSessionHandler::cast(S) -> Self?
+pub fn MEComposeSessionHandler::equal(Self, Self) -> Bool
+pub fn MEComposeSessionHandler::from_object(@Objc2Runtime.Object) -> Self
+pub fn MEComposeSessionHandler::hash(Self) -> Int32
+pub fn MEComposeSessionHandler::hash_combine(Self, Hasher) -> Unit
+pub fn MEComposeSessionHandler::mail_compose_session_did_begin(Self, MEComposeSession) -> Unit
+pub fn MEComposeSessionHandler::mail_compose_session_did_end(Self, MEComposeSession) -> Unit
+pub fn MEComposeSessionHandler::not_equal(Self, Self) -> Bool
+pub fn MEComposeSessionHandler::on_additional_headers_for_session(@Objc2Runtime.ClassDecl, (Self, MEComposeSession) -> @Foundation.NSDictionary?) -> @Objc2Runtime.ClassDecl
+pub fn MEComposeSessionHandler::on_annotate_addresses_with(@Objc2Runtime.ClassDecl, (Self, MEComposeSession, (@Foundation.NSDictionary?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MEComposeSessionHandler::on_can_send_message_with(@Objc2Runtime.ClassDecl, (Self, MEComposeSession, (@Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MEComposeSessionHandler::on_mail_compose_session_did_begin(@Objc2Runtime.ClassDecl, (Self, MEComposeSession) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MEComposeSessionHandler::on_mail_compose_session_did_end(@Objc2Runtime.ClassDecl, (Self, MEComposeSession) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MEComposeSessionHandler::on_view_controller_for_session(@Objc2Runtime.ClassDecl, (Self, MEComposeSession) -> MEExtensionViewController?) -> @Objc2Runtime.ClassDecl
+pub fn MEComposeSessionHandler::output(Self, &Logger) -> Unit
+pub fn MEComposeSessionHandler::session_annotate_addresses(Self, MEComposeSession, (@Foundation.NSDictionary) -> Unit) -> Unit
+pub async fn MEComposeSessionHandler::session_annotate_addresses_async(Self, MEComposeSession) -> @Foundation.NSDictionary? raise @Objc2Runtime.CocoaError
+pub fn MEComposeSessionHandler::session_annotate_addresses_raw(Self, MEComposeSession, @Objc2Runtime.Block) -> Unit
+pub fn MEComposeSessionHandler::session_can_send_message(Self, MEComposeSession, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn MEComposeSessionHandler::session_can_send_message_async(Self, MEComposeSession) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MEComposeSessionHandler::session_can_send_message_raw(Self, MEComposeSession, @Objc2Runtime.Block) -> Unit
+pub fn MEComposeSessionHandler::static_class() -> @Objc2Runtime.Class?
+pub fn MEComposeSessionHandler::tap(Self, (Self) -> Unit) -> Self
+pub fn MEComposeSessionHandler::to_string(Self) -> String
+pub fn MEComposeSessionHandler::view_controller_for_session(Self, MEComposeSession) -> MEExtensionViewController
+pub impl Eq for MEComposeSessionHandler
+pub impl Hash for MEComposeSessionHandler
+pub impl Show for MEComposeSessionHandler
+pub impl IsMEComposeSessionHandler for MEComposeSessionHandler
+pub impl @Objc2Runtime.ObjCObject for MEComposeSessionHandler
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct MEComposeUserAction(Int64)
+pub fn MEComposeUserAction::compare(Self, Self) -> Int32
+pub fn MEComposeUserAction::equal(Self, Self) -> Bool
+pub fn MEComposeUserAction::forward() -> Self
+pub fn MEComposeUserAction::from_raw(Int64) -> Self
+pub fn MEComposeUserAction::hash(Self) -> Int32
+pub fn MEComposeUserAction::hash_combine(Self, Hasher) -> Unit
+pub fn MEComposeUserAction::new_message() -> Self
+pub fn MEComposeUserAction::not_equal(Self, Self) -> Bool
+pub fn MEComposeUserAction::op_ge(Self, Self) -> Bool
+pub fn MEComposeUserAction::op_gt(Self, Self) -> Bool
+pub fn MEComposeUserAction::op_le(Self, Self) -> Bool
+pub fn MEComposeUserAction::op_lt(Self, Self) -> Bool
+pub fn MEComposeUserAction::output(Self, &Logger) -> Unit
+pub fn MEComposeUserAction::reply() -> Self
+pub fn MEComposeUserAction::reply_all() -> Self
+pub fn MEComposeUserAction::to_raw(Self) -> Int64
+pub fn MEComposeUserAction::to_repr(Self) -> @debug.Repr
+pub fn MEComposeUserAction::to_string(Self) -> String
+pub impl Show for MEComposeUserAction
+pub impl @Objc2Runtime.CEnum for MEComposeUserAction
+
+pub struct MEContentBlocker(@Objc2Runtime.Object)
+pub fn MEContentBlocker::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MEContentBlocker::as_mecontentblocker(Self) -> Self
+pub fn MEContentBlocker::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] MEContentBlocker::cast(S) -> Self?
+pub fn MEContentBlocker::content_rules_json(Self) -> @Foundation.NSData
+pub fn MEContentBlocker::equal(Self, Self) -> Bool
+pub fn MEContentBlocker::from_object(@Objc2Runtime.Object) -> Self
+pub fn MEContentBlocker::hash(Self) -> Int32
+pub fn MEContentBlocker::hash_combine(Self, Hasher) -> Unit
+pub fn MEContentBlocker::not_equal(Self, Self) -> Bool
+pub fn MEContentBlocker::on_content_rules_json(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSData?) -> @Objc2Runtime.ClassDecl
+pub fn MEContentBlocker::output(Self, &Logger) -> Unit
+pub fn MEContentBlocker::static_class() -> @Objc2Runtime.Class?
+pub fn MEContentBlocker::tap(Self, (Self) -> Unit) -> Self
+pub fn MEContentBlocker::to_string(Self) -> String
+pub impl Eq for MEContentBlocker
+pub impl Hash for MEContentBlocker
+pub impl Show for MEContentBlocker
+pub impl IsMEContentBlocker for MEContentBlocker
+pub impl @Objc2Runtime.ObjCObject for MEContentBlocker
+
+pub struct MEDecodedMessage(@Objc2Runtime.Object)
+pub fn MEDecodedMessage::access_instance_variables_directly() -> Bool
+pub fn MEDecodedMessage::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MEDecodedMessage::alloc() -> Self
+pub fn MEDecodedMessage::as_medecodedmessage(Self) -> Self
+pub fn MEDecodedMessage::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MEDecodedMessage::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn MEDecodedMessage::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MEDecodedMessage::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MEDecodedMessage::banner(Self) -> MEDecodedMessageBanner?
+pub fn MEDecodedMessage::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MEDecodedMessage::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MEDecodedMessage::cast(S) -> Self?
+pub fn MEDecodedMessage::class() -> @Objc2Runtime.Class
+pub fn MEDecodedMessage::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MEDecodedMessage::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MEDecodedMessage::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MEDecodedMessage::context(Self) -> @Foundation.NSData?
+pub fn MEDecodedMessage::debug_description() -> String?
+pub fn MEDecodedMessage::description() -> String?
+pub fn MEDecodedMessage::equal(Self, Self) -> Bool
+pub fn MEDecodedMessage::from_object(@Objc2Runtime.Object) -> Self
+pub fn MEDecodedMessage::hash() -> UInt64
+pub fn MEDecodedMessage::hash_combine(Self, Hasher) -> Unit
+pub fn MEDecodedMessage::init_with_data(Self, @Foundation.NSData?, security_information~ : MEMessageSecurityInformation, context? : @Foundation.NSData, banner? : MEDecodedMessageBanner) -> Self
+pub fn MEDecodedMessage::init_with_data_security_information_context(Self, @Foundation.NSData?, MEMessageSecurityInformation, context? : @Foundation.NSData) -> Self
+pub fn MEDecodedMessage::initialize() -> Unit
+pub fn MEDecodedMessage::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MEDecodedMessage::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MEDecodedMessage::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MEDecodedMessage::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MEDecodedMessage::load() -> Unit
+pub fn MEDecodedMessage::new_with_data(@Foundation.NSData?, security_information~ : MEMessageSecurityInformation, context? : @Foundation.NSData, banner? : MEDecodedMessageBanner) -> Self
+pub fn MEDecodedMessage::new_with_data_security_information_context(@Foundation.NSData?, MEMessageSecurityInformation, context? : @Foundation.NSData) -> Self
+pub fn MEDecodedMessage::not_equal(Self, Self) -> Bool
+pub fn MEDecodedMessage::output(Self, &Logger) -> Unit
+pub fn MEDecodedMessage::raw_data(Self) -> @Foundation.NSData?
+pub fn MEDecodedMessage::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MEDecodedMessage::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn MEDecodedMessage::security_information(Self) -> MEMessageSecurityInformation
+pub fn[S : @Foundation.ToNSString] MEDecodedMessage::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MEDecodedMessage::set_version(Int64) -> Unit
+pub fn MEDecodedMessage::static_class() -> @Objc2Runtime.Class?
+pub fn MEDecodedMessage::superclass() -> @Objc2Runtime.Class
+pub fn MEDecodedMessage::supports_secure_coding() -> Bool
+pub fn MEDecodedMessage::tap(Self, (Self) -> Unit) -> Self
+pub fn MEDecodedMessage::to_string(Self) -> String
+pub fn MEDecodedMessage::use_stored_accessor() -> Bool
+pub fn MEDecodedMessage::version() -> Int64
+pub impl Eq for MEDecodedMessage
+pub impl Hash for MEDecodedMessage
+pub impl Show for MEDecodedMessage
+pub impl @Foundation.IsNSObject for MEDecodedMessage
+pub impl IsMEDecodedMessage for MEDecodedMessage
+pub impl @Objc2Runtime.ObjCObject for MEDecodedMessage
+
+pub struct MEDecodedMessageBanner(@Objc2Runtime.Object)
+pub fn MEDecodedMessageBanner::access_instance_variables_directly() -> Bool
+pub fn MEDecodedMessageBanner::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MEDecodedMessageBanner::alloc() -> Self
+pub fn MEDecodedMessageBanner::as_medecodedmessagebanner(Self) -> Self
+pub fn MEDecodedMessageBanner::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MEDecodedMessageBanner::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn MEDecodedMessageBanner::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MEDecodedMessageBanner::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MEDecodedMessageBanner::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MEDecodedMessageBanner::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MEDecodedMessageBanner::cast(S) -> Self?
+pub fn MEDecodedMessageBanner::class() -> @Objc2Runtime.Class
+pub fn MEDecodedMessageBanner::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MEDecodedMessageBanner::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MEDecodedMessageBanner::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MEDecodedMessageBanner::debug_description() -> String?
+pub fn MEDecodedMessageBanner::description() -> String?
+pub fn MEDecodedMessageBanner::equal(Self, Self) -> Bool
+pub fn MEDecodedMessageBanner::from_object(@Objc2Runtime.Object) -> Self
+pub fn MEDecodedMessageBanner::hash() -> UInt64
+pub fn MEDecodedMessageBanner::hash_combine(Self, Hasher) -> Unit
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] MEDecodedMessageBanner::init_with_title(Self, S, primary_action_title~ : S2, dismissable~ : Bool) -> Self
+pub fn MEDecodedMessageBanner::initialize() -> Unit
+pub fn MEDecodedMessageBanner::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MEDecodedMessageBanner::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MEDecodedMessageBanner::is_dismissable(Self) -> Bool
+pub fn MEDecodedMessageBanner::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MEDecodedMessageBanner::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MEDecodedMessageBanner::load() -> Unit
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] MEDecodedMessageBanner::new_with_title(S, primary_action_title~ : S2, dismissable~ : Bool) -> Self
+pub fn MEDecodedMessageBanner::not_equal(Self, Self) -> Bool
+pub fn MEDecodedMessageBanner::output(Self, &Logger) -> Unit
+pub fn MEDecodedMessageBanner::primary_action_title(Self) -> String
+pub fn MEDecodedMessageBanner::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MEDecodedMessageBanner::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] MEDecodedMessageBanner::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MEDecodedMessageBanner::set_version(Int64) -> Unit
+pub fn MEDecodedMessageBanner::static_class() -> @Objc2Runtime.Class?
+pub fn MEDecodedMessageBanner::superclass() -> @Objc2Runtime.Class
+pub fn MEDecodedMessageBanner::supports_secure_coding() -> Bool
+pub fn MEDecodedMessageBanner::tap(Self, (Self) -> Unit) -> Self
+pub fn MEDecodedMessageBanner::title(Self) -> String
+pub fn MEDecodedMessageBanner::to_string(Self) -> String
+pub fn MEDecodedMessageBanner::use_stored_accessor() -> Bool
+pub fn MEDecodedMessageBanner::version() -> Int64
+pub impl Eq for MEDecodedMessageBanner
+pub impl Hash for MEDecodedMessageBanner
+pub impl Show for MEDecodedMessageBanner
+pub impl @Foundation.IsNSObject for MEDecodedMessageBanner
+pub impl IsMEDecodedMessageBanner for MEDecodedMessageBanner
+pub impl @Objc2Runtime.ObjCObject for MEDecodedMessageBanner
+
+pub struct MEEmailAddress(@Objc2Runtime.Object)
+pub fn MEEmailAddress::access_instance_variables_directly() -> Bool
+pub fn MEEmailAddress::address_string(Self) -> String?
+pub fn MEEmailAddress::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MEEmailAddress::alloc() -> Self
+pub fn MEEmailAddress::as_meemailaddress(Self) -> Self
+pub fn MEEmailAddress::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MEEmailAddress::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn MEEmailAddress::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MEEmailAddress::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MEEmailAddress::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MEEmailAddress::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MEEmailAddress::cast(S) -> Self?
+pub fn MEEmailAddress::class() -> @Objc2Runtime.Class
+pub fn MEEmailAddress::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MEEmailAddress::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MEEmailAddress::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MEEmailAddress::debug_description() -> String?
+pub fn MEEmailAddress::description() -> String?
+pub fn MEEmailAddress::equal(Self, Self) -> Bool
+pub fn MEEmailAddress::from_object(@Objc2Runtime.Object) -> Self
+pub fn MEEmailAddress::hash() -> UInt64
+pub fn MEEmailAddress::hash_combine(Self, Hasher) -> Unit
+pub fn[S : @Foundation.ToNSString] MEEmailAddress::init_with_raw_string(Self, S) -> Self
+pub fn MEEmailAddress::initialize() -> Unit
+pub fn MEEmailAddress::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MEEmailAddress::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MEEmailAddress::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MEEmailAddress::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MEEmailAddress::load() -> Unit
+pub fn[S : @Foundation.ToNSString] MEEmailAddress::new_with_raw_string(S) -> Self
+pub fn MEEmailAddress::not_equal(Self, Self) -> Bool
+pub fn MEEmailAddress::output(Self, &Logger) -> Unit
+pub fn MEEmailAddress::raw_string(Self) -> String
+pub fn MEEmailAddress::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MEEmailAddress::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] MEEmailAddress::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MEEmailAddress::set_version(Int64) -> Unit
+pub fn MEEmailAddress::static_class() -> @Objc2Runtime.Class?
+pub fn MEEmailAddress::superclass() -> @Objc2Runtime.Class
+pub fn MEEmailAddress::supports_secure_coding() -> Bool
+pub fn MEEmailAddress::tap(Self, (Self) -> Unit) -> Self
+pub fn MEEmailAddress::to_string(Self) -> String
+pub fn MEEmailAddress::use_stored_accessor() -> Bool
+pub fn MEEmailAddress::version() -> Int64
+pub impl Eq for MEEmailAddress
+pub impl Hash for MEEmailAddress
+pub impl Show for MEEmailAddress
+pub impl @Foundation.IsNSObject for MEEmailAddress
+pub impl IsMEEmailAddress for MEEmailAddress
+pub impl @Objc2Runtime.ObjCObject for MEEmailAddress
+
+pub struct MEEncodedOutgoingMessage(@Objc2Runtime.Object)
+pub fn MEEncodedOutgoingMessage::access_instance_variables_directly() -> Bool
+pub fn MEEncodedOutgoingMessage::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MEEncodedOutgoingMessage::alloc() -> Self
+pub fn MEEncodedOutgoingMessage::as_meencodedoutgoingmessage(Self) -> Self
+pub fn MEEncodedOutgoingMessage::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MEEncodedOutgoingMessage::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn MEEncodedOutgoingMessage::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MEEncodedOutgoingMessage::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MEEncodedOutgoingMessage::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MEEncodedOutgoingMessage::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MEEncodedOutgoingMessage::cast(S) -> Self?
+pub fn MEEncodedOutgoingMessage::class() -> @Objc2Runtime.Class
+pub fn MEEncodedOutgoingMessage::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MEEncodedOutgoingMessage::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MEEncodedOutgoingMessage::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MEEncodedOutgoingMessage::debug_description() -> String?
+pub fn MEEncodedOutgoingMessage::description() -> String?
+pub fn MEEncodedOutgoingMessage::equal(Self, Self) -> Bool
+pub fn MEEncodedOutgoingMessage::from_object(@Objc2Runtime.Object) -> Self
+pub fn MEEncodedOutgoingMessage::hash() -> UInt64
+pub fn MEEncodedOutgoingMessage::hash_combine(Self, Hasher) -> Unit
+pub fn MEEncodedOutgoingMessage::init(Self) -> Self
+pub fn MEEncodedOutgoingMessage::init_with_raw_data(Self, @Foundation.NSData, is_signed~ : Bool, is_encrypted~ : Bool) -> Self
+pub fn MEEncodedOutgoingMessage::initialize() -> Unit
+pub fn MEEncodedOutgoingMessage::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MEEncodedOutgoingMessage::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MEEncodedOutgoingMessage::is_encrypted(Self) -> Bool
+pub fn MEEncodedOutgoingMessage::is_signed(Self) -> Bool
+pub fn MEEncodedOutgoingMessage::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MEEncodedOutgoingMessage::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MEEncodedOutgoingMessage::load() -> Unit
+pub fn MEEncodedOutgoingMessage::new() -> Self
+pub fn MEEncodedOutgoingMessage::new_with_raw_data(@Foundation.NSData, is_signed~ : Bool, is_encrypted~ : Bool) -> Self
+pub fn MEEncodedOutgoingMessage::not_equal(Self, Self) -> Bool
+pub fn MEEncodedOutgoingMessage::output(Self, &Logger) -> Unit
+pub fn MEEncodedOutgoingMessage::raw_data(Self) -> @Foundation.NSData
+pub fn MEEncodedOutgoingMessage::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MEEncodedOutgoingMessage::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] MEEncodedOutgoingMessage::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MEEncodedOutgoingMessage::set_version(Int64) -> Unit
+pub fn MEEncodedOutgoingMessage::static_class() -> @Objc2Runtime.Class?
+pub fn MEEncodedOutgoingMessage::superclass() -> @Objc2Runtime.Class
+pub fn MEEncodedOutgoingMessage::supports_secure_coding() -> Bool
+pub fn MEEncodedOutgoingMessage::tap(Self, (Self) -> Unit) -> Self
+pub fn MEEncodedOutgoingMessage::to_string(Self) -> String
+pub fn MEEncodedOutgoingMessage::use_stored_accessor() -> Bool
+pub fn MEEncodedOutgoingMessage::version() -> Int64
+pub impl Eq for MEEncodedOutgoingMessage
+pub impl Hash for MEEncodedOutgoingMessage
+pub impl Show for MEEncodedOutgoingMessage
+pub impl @Foundation.IsNSObject for MEEncodedOutgoingMessage
+pub impl IsMEEncodedOutgoingMessage for MEEncodedOutgoingMessage
+pub impl @Objc2Runtime.ObjCObject for MEEncodedOutgoingMessage
+
+pub struct MEExtension(@Objc2Runtime.Object)
+pub fn MEExtension::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MEExtension::as_meextension(Self) -> Self
+pub fn MEExtension::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] MEExtension::cast(S) -> Self?
+pub fn MEExtension::equal(Self, Self) -> Bool
+pub fn MEExtension::from_object(@Objc2Runtime.Object) -> Self
+pub fn MEExtension::handler_for_compose_session(Self, MEComposeSession) -> MEComposeSessionHandler
+pub fn MEExtension::handler_for_content_blocker(Self) -> MEContentBlocker
+pub fn MEExtension::handler_for_message_actions(Self) -> MEMessageActionHandler
+pub fn MEExtension::handler_for_message_security(Self) -> MEMessageSecurityHandler
+pub fn MEExtension::hash(Self) -> Int32
+pub fn MEExtension::hash_combine(Self, Hasher) -> Unit
+pub fn MEExtension::not_equal(Self, Self) -> Bool
+pub fn MEExtension::on_handler_for_compose_session(@Objc2Runtime.ClassDecl, (Self, MEComposeSession) -> MEComposeSessionHandler?) -> @Objc2Runtime.ClassDecl
+pub fn MEExtension::on_handler_for_content_blocker(@Objc2Runtime.ClassDecl, (Self) -> MEContentBlocker?) -> @Objc2Runtime.ClassDecl
+pub fn MEExtension::on_handler_for_message_actions(@Objc2Runtime.ClassDecl, (Self) -> MEMessageActionHandler?) -> @Objc2Runtime.ClassDecl
+pub fn MEExtension::on_handler_for_message_security(@Objc2Runtime.ClassDecl, (Self) -> MEMessageSecurityHandler?) -> @Objc2Runtime.ClassDecl
+pub fn MEExtension::output(Self, &Logger) -> Unit
+pub fn MEExtension::static_class() -> @Objc2Runtime.Class?
+pub fn MEExtension::tap(Self, (Self) -> Unit) -> Self
+pub fn MEExtension::to_string(Self) -> String
+pub impl Eq for MEExtension
+pub impl Hash for MEExtension
+pub impl Show for MEExtension
+pub impl IsMEExtension for MEExtension
+pub impl @Objc2Runtime.ObjCObject for MEExtension
+
+pub struct MEExtensionManager(@Objc2Runtime.Object)
+pub fn MEExtensionManager::access_instance_variables_directly() -> Bool
+pub fn MEExtensionManager::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MEExtensionManager::alloc() -> Self
+pub fn MEExtensionManager::as_meextensionmanager(Self) -> Self
+pub fn MEExtensionManager::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MEExtensionManager::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MEExtensionManager::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MEExtensionManager::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MEExtensionManager::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MEExtensionManager::cast(S) -> Self?
+pub fn MEExtensionManager::class() -> @Objc2Runtime.Class
+pub fn MEExtensionManager::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MEExtensionManager::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MEExtensionManager::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MEExtensionManager::debug_description() -> String?
+pub fn MEExtensionManager::description() -> String?
+pub fn MEExtensionManager::equal(Self, Self) -> Bool
+pub fn MEExtensionManager::from_object(@Objc2Runtime.Object) -> Self
+pub fn MEExtensionManager::hash() -> UInt64
+pub fn MEExtensionManager::hash_combine(Self, Hasher) -> Unit
+pub fn MEExtensionManager::initialize() -> Unit
+pub fn MEExtensionManager::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MEExtensionManager::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MEExtensionManager::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MEExtensionManager::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MEExtensionManager::load() -> Unit
+pub fn MEExtensionManager::not_equal(Self, Self) -> Bool
+pub fn MEExtensionManager::output(Self, &Logger) -> Unit
+pub fn[S : @Foundation.ToNSString] MEExtensionManager::reload_content_blocker_with_identifier(S, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn[S : @Foundation.ToNSString] MEExtensionManager::reload_content_blocker_with_identifier_async(S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] MEExtensionManager::reload_content_blocker_with_identifier_raw(S, @Objc2Runtime.Block) -> Unit
+pub fn MEExtensionManager::reload_visible_messages((@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn MEExtensionManager::reload_visible_messages_async() -> Unit raise @Objc2Runtime.CocoaError
+pub fn MEExtensionManager::reload_visible_messages_raw(@Objc2Runtime.Block) -> Unit
+pub fn MEExtensionManager::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MEExtensionManager::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] MEExtensionManager::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MEExtensionManager::set_version(Int64) -> Unit
+pub fn MEExtensionManager::static_class() -> @Objc2Runtime.Class?
+pub fn MEExtensionManager::superclass() -> @Objc2Runtime.Class
+pub fn MEExtensionManager::tap(Self, (Self) -> Unit) -> Self
+pub fn MEExtensionManager::to_string(Self) -> String
+pub fn MEExtensionManager::use_stored_accessor() -> Bool
+pub fn MEExtensionManager::version() -> Int64
+pub impl Eq for MEExtensionManager
+pub impl Hash for MEExtensionManager
+pub impl Show for MEExtensionManager
+pub impl @Foundation.IsNSObject for MEExtensionManager
+pub impl IsMEExtensionManager for MEExtensionManager
+pub impl @Objc2Runtime.ObjCObject for MEExtensionManager
+
+pub struct MEExtensionViewController(@Objc2Runtime.Object)
+pub fn MEExtensionViewController::access_instance_variables_directly() -> Bool
+pub fn MEExtensionViewController::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MEExtensionViewController::alloc() -> Self
+pub fn MEExtensionViewController::alloc_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn[S : @Foundation.ToNSString] MEExtensionViewController::allowed_classes_for_restorable_state_key_path(S) -> @Foundation.NSArray
+pub fn MEExtensionViewController::as_meextensionviewcontroller(Self) -> Self
+pub fn MEExtensionViewController::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MEExtensionViewController::as_nsresponder(Self) -> @AppKit.NSResponder
+pub fn MEExtensionViewController::as_nsviewcontroller(Self) -> @AppKit.NSViewController
+pub fn MEExtensionViewController::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MEExtensionViewController::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MEExtensionViewController::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MEExtensionViewController::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MEExtensionViewController::cast(S) -> Self?
+pub fn MEExtensionViewController::class() -> @Objc2Runtime.Class
+pub fn MEExtensionViewController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MEExtensionViewController::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MEExtensionViewController::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MEExtensionViewController::debug_description() -> String?
+pub fn MEExtensionViewController::description() -> String?
+pub fn MEExtensionViewController::equal(Self, Self) -> Bool
+pub fn MEExtensionViewController::from_object(@Objc2Runtime.Object) -> Self
+pub fn MEExtensionViewController::hash() -> UInt64
+pub fn MEExtensionViewController::hash_combine(Self, Hasher) -> Unit
+pub fn MEExtensionViewController::init(Self) -> Self
+pub fn MEExtensionViewController::init_with_coder(Self, @Foundation.NSCoder) -> Self?
+pub fn MEExtensionViewController::init_with_nib_name(Self, nib_name_or_nil? : @Foundation.NSString, bundle? : @Foundation.NSBundle) -> Self
+pub fn MEExtensionViewController::initialize() -> Unit
+pub fn MEExtensionViewController::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MEExtensionViewController::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MEExtensionViewController::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MEExtensionViewController::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MEExtensionViewController::load() -> Unit
+pub fn MEExtensionViewController::mtm(Self) -> @Objc2Runtime.MainThreadMarker
+pub fn MEExtensionViewController::new() -> Self
+pub fn MEExtensionViewController::new_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn MEExtensionViewController::new_with_coder(@Foundation.NSCoder) -> Self?
+pub fn MEExtensionViewController::new_with_nib_name(nib_name_or_nil? : @Foundation.NSString, bundle? : @Foundation.NSBundle) -> Self
+pub fn MEExtensionViewController::not_equal(Self, Self) -> Bool
+pub fn MEExtensionViewController::output(Self, &Logger) -> Unit
+pub fn MEExtensionViewController::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MEExtensionViewController::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn MEExtensionViewController::restorable_state_key_paths() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn[S : @Foundation.ToNSString] MEExtensionViewController::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MEExtensionViewController::set_version(Int64) -> Unit
+pub fn MEExtensionViewController::static_class() -> @Objc2Runtime.Class?
+pub fn MEExtensionViewController::superclass() -> @Objc2Runtime.Class
+pub fn MEExtensionViewController::tap(Self, (Self) -> Unit) -> Self
+pub fn MEExtensionViewController::to_string(Self) -> String
+pub fn MEExtensionViewController::use_stored_accessor() -> Bool
+pub fn MEExtensionViewController::version() -> Int64
+pub impl Eq for MEExtensionViewController
+pub impl Hash for MEExtensionViewController
+pub impl Show for MEExtensionViewController
+pub impl @AppKit.IsNSResponder for MEExtensionViewController
+pub impl @AppKit.IsNSViewController for MEExtensionViewController
+pub impl @Foundation.IsNSObject for MEExtensionViewController
+pub impl IsMEExtensionViewController for MEExtensionViewController
+pub impl @Objc2Runtime.MainThreadOnly for MEExtensionViewController
+pub impl @Objc2Runtime.ObjCObject for MEExtensionViewController
+
+pub struct MEMessage(@Objc2Runtime.Object)
+pub fn MEMessage::access_instance_variables_directly() -> Bool
+pub fn MEMessage::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MEMessage::all_recipient_addresses(Self) -> @Foundation.NSArrayOf[MEEmailAddress]
+pub fn MEMessage::alloc() -> Self
+pub fn MEMessage::as_memessage(Self) -> Self
+pub fn MEMessage::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MEMessage::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn MEMessage::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MEMessage::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MEMessage::bcc_addresses(Self) -> @Foundation.NSArrayOf[MEEmailAddress]
+pub fn MEMessage::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MEMessage::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MEMessage::cast(S) -> Self?
+pub fn MEMessage::cc_addresses(Self) -> @Foundation.NSArrayOf[MEEmailAddress]
+pub fn MEMessage::class() -> @Objc2Runtime.Class
+pub fn MEMessage::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MEMessage::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MEMessage::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MEMessage::date_received(Self) -> @Foundation.NSDate?
+pub fn MEMessage::date_sent(Self) -> @Foundation.NSDate?
+pub fn MEMessage::debug_description() -> String?
+pub fn MEMessage::description() -> String?
+pub fn MEMessage::encryption_state(Self) -> MEMessageEncryptionState
+pub fn MEMessage::equal(Self, Self) -> Bool
+pub fn MEMessage::from_address(Self) -> MEEmailAddress
+pub fn MEMessage::from_object(@Objc2Runtime.Object) -> Self
+pub fn MEMessage::hash() -> UInt64
+pub fn MEMessage::hash_combine(Self, Hasher) -> Unit
+pub fn MEMessage::headers(Self) -> @Foundation.NSDictionary?
+pub fn MEMessage::initialize() -> Unit
+pub fn MEMessage::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MEMessage::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MEMessage::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MEMessage::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MEMessage::load() -> Unit
+pub fn MEMessage::not_equal(Self, Self) -> Bool
+pub fn MEMessage::output(Self, &Logger) -> Unit
+pub fn MEMessage::raw_data(Self) -> @Foundation.NSData?
+pub fn MEMessage::reply_to_addresses(Self) -> @Foundation.NSArrayOf[MEEmailAddress]
+pub fn MEMessage::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MEMessage::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] MEMessage::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MEMessage::set_version(Int64) -> Unit
+pub fn MEMessage::state(Self) -> MEMessageState
+pub fn MEMessage::static_class() -> @Objc2Runtime.Class?
+pub fn MEMessage::subject(Self) -> String
+pub fn MEMessage::superclass() -> @Objc2Runtime.Class
+pub fn MEMessage::supports_secure_coding() -> Bool
+pub fn MEMessage::tap(Self, (Self) -> Unit) -> Self
+pub fn MEMessage::to_addresses(Self) -> @Foundation.NSArrayOf[MEEmailAddress]
+pub fn MEMessage::to_string(Self) -> String
+pub fn MEMessage::use_stored_accessor() -> Bool
+pub fn MEMessage::version() -> Int64
+pub impl Eq for MEMessage
+pub impl Hash for MEMessage
+pub impl Show for MEMessage
+pub impl @Foundation.IsNSObject for MEMessage
+pub impl IsMEMessage for MEMessage
+pub impl @Objc2Runtime.ObjCObject for MEMessage
+
+pub struct MEMessageAction(@Objc2Runtime.Object)
+pub fn MEMessageAction::access_instance_variables_directly() -> Bool
+pub fn MEMessageAction::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MEMessageAction::alloc() -> Self
+pub fn MEMessageAction::as_memessageaction(Self) -> Self
+pub fn MEMessageAction::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MEMessageAction::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn MEMessageAction::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MEMessageAction::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MEMessageAction::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MEMessageAction::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MEMessageAction::cast(S) -> Self?
+pub fn MEMessageAction::class() -> @Objc2Runtime.Class
+pub fn MEMessageAction::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MEMessageAction::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MEMessageAction::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MEMessageAction::debug_description() -> String?
+pub fn MEMessageAction::description() -> String?
+pub fn MEMessageAction::equal(Self, Self) -> Bool
+pub fn MEMessageAction::flag_action_with_flag(MEMessageActionFlag) -> Self
+pub fn MEMessageAction::from_object(@Objc2Runtime.Object) -> Self
+pub fn MEMessageAction::hash() -> UInt64
+pub fn MEMessageAction::hash_combine(Self, Hasher) -> Unit
+pub fn MEMessageAction::initialize() -> Unit
+pub fn MEMessageAction::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MEMessageAction::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MEMessageAction::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MEMessageAction::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MEMessageAction::load() -> Unit
+pub fn MEMessageAction::mark_as_read_action() -> Self
+pub fn MEMessageAction::mark_as_unread_action() -> Self
+pub fn MEMessageAction::move_to_archive_action() -> Self
+pub fn MEMessageAction::move_to_junk_action() -> Self
+pub fn MEMessageAction::move_to_trash_action() -> Self
+pub fn MEMessageAction::not_equal(Self, Self) -> Bool
+pub fn MEMessageAction::output(Self, &Logger) -> Unit
+pub fn MEMessageAction::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MEMessageAction::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn MEMessageAction::set_background_color_action_with_color(MEMessageActionMessageColor) -> Self
+pub fn[S : @Foundation.ToNSString] MEMessageAction::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MEMessageAction::set_version(Int64) -> Unit
+pub fn MEMessageAction::static_class() -> @Objc2Runtime.Class?
+pub fn MEMessageAction::superclass() -> @Objc2Runtime.Class
+pub fn MEMessageAction::supports_secure_coding() -> Bool
+pub fn MEMessageAction::tap(Self, (Self) -> Unit) -> Self
+pub fn MEMessageAction::to_string(Self) -> String
+pub fn MEMessageAction::use_stored_accessor() -> Bool
+pub fn MEMessageAction::version() -> Int64
+pub impl Eq for MEMessageAction
+pub impl Hash for MEMessageAction
+pub impl Show for MEMessageAction
+pub impl @Foundation.IsNSObject for MEMessageAction
+pub impl IsMEMessageAction for MEMessageAction
+pub impl @Objc2Runtime.ObjCObject for MEMessageAction
+
+pub struct MEMessageActionDecision(@Objc2Runtime.Object)
+pub fn MEMessageActionDecision::access_instance_variables_directly() -> Bool
+pub fn MEMessageActionDecision::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MEMessageActionDecision::alloc() -> Self
+pub fn MEMessageActionDecision::as_memessageactiondecision(Self) -> Self
+pub fn MEMessageActionDecision::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MEMessageActionDecision::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn MEMessageActionDecision::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MEMessageActionDecision::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MEMessageActionDecision::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MEMessageActionDecision::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MEMessageActionDecision::cast(S) -> Self?
+pub fn MEMessageActionDecision::class() -> @Objc2Runtime.Class
+pub fn MEMessageActionDecision::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MEMessageActionDecision::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MEMessageActionDecision::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MEMessageActionDecision::debug_description() -> String?
+pub fn MEMessageActionDecision::decision_applying_action(MEMessageAction) -> Self
+pub fn MEMessageActionDecision::decision_applying_actions(@Foundation.NSArrayOf[MEMessageAction]) -> Self
+pub fn MEMessageActionDecision::description() -> String?
+pub fn MEMessageActionDecision::equal(Self, Self) -> Bool
+pub fn MEMessageActionDecision::from_object(@Objc2Runtime.Object) -> Self
+pub fn MEMessageActionDecision::hash() -> UInt64
+pub fn MEMessageActionDecision::hash_combine(Self, Hasher) -> Unit
+pub fn MEMessageActionDecision::initialize() -> Unit
+pub fn MEMessageActionDecision::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MEMessageActionDecision::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MEMessageActionDecision::invoke_again_with_body() -> Self
+pub fn MEMessageActionDecision::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MEMessageActionDecision::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MEMessageActionDecision::load() -> Unit
+pub fn MEMessageActionDecision::not_equal(Self, Self) -> Bool
+pub fn MEMessageActionDecision::output(Self, &Logger) -> Unit
+pub fn MEMessageActionDecision::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MEMessageActionDecision::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] MEMessageActionDecision::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MEMessageActionDecision::set_version(Int64) -> Unit
+pub fn MEMessageActionDecision::static_class() -> @Objc2Runtime.Class?
+pub fn MEMessageActionDecision::superclass() -> @Objc2Runtime.Class
+pub fn MEMessageActionDecision::supports_secure_coding() -> Bool
+pub fn MEMessageActionDecision::tap(Self, (Self) -> Unit) -> Self
+pub fn MEMessageActionDecision::to_string(Self) -> String
+pub fn MEMessageActionDecision::use_stored_accessor() -> Bool
+pub fn MEMessageActionDecision::version() -> Int64
+pub impl Eq for MEMessageActionDecision
+pub impl Hash for MEMessageActionDecision
+pub impl Show for MEMessageActionDecision
+pub impl @Foundation.IsNSObject for MEMessageActionDecision
+pub impl IsMEMessageActionDecision for MEMessageActionDecision
+pub impl @Objc2Runtime.ObjCObject for MEMessageActionDecision
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct MEMessageActionFlag(Int64)
+pub fn MEMessageActionFlag::blue() -> Self
+pub fn MEMessageActionFlag::compare(Self, Self) -> Int32
+pub fn MEMessageActionFlag::default_color() -> Self
+pub fn MEMessageActionFlag::equal(Self, Self) -> Bool
+pub fn MEMessageActionFlag::from_raw(Int64) -> Self
+pub fn MEMessageActionFlag::gray() -> Self
+pub fn MEMessageActionFlag::green() -> Self
+pub fn MEMessageActionFlag::hash(Self) -> Int32
+pub fn MEMessageActionFlag::hash_combine(Self, Hasher) -> Unit
+pub fn MEMessageActionFlag::none() -> Self
+pub fn MEMessageActionFlag::not_equal(Self, Self) -> Bool
+pub fn MEMessageActionFlag::op_ge(Self, Self) -> Bool
+pub fn MEMessageActionFlag::op_gt(Self, Self) -> Bool
+pub fn MEMessageActionFlag::op_le(Self, Self) -> Bool
+pub fn MEMessageActionFlag::op_lt(Self, Self) -> Bool
+pub fn MEMessageActionFlag::orange() -> Self
+pub fn MEMessageActionFlag::output(Self, &Logger) -> Unit
+pub fn MEMessageActionFlag::purple() -> Self
+pub fn MEMessageActionFlag::red() -> Self
+pub fn MEMessageActionFlag::to_raw(Self) -> Int64
+pub fn MEMessageActionFlag::to_repr(Self) -> @debug.Repr
+pub fn MEMessageActionFlag::to_string(Self) -> String
+pub fn MEMessageActionFlag::yellow() -> Self
+pub impl Show for MEMessageActionFlag
+pub impl @Objc2Runtime.CEnum for MEMessageActionFlag
+
+pub struct MEMessageActionHandler(@Objc2Runtime.Object)
+pub fn MEMessageActionHandler::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MEMessageActionHandler::as_memessageactionhandler(Self) -> Self
+pub fn MEMessageActionHandler::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] MEMessageActionHandler::cast(S) -> Self?
+pub fn MEMessageActionHandler::decide_action_for_message(Self, MEMessage, (MEMessageActionDecision?) -> Unit) -> Unit
+pub async fn MEMessageActionHandler::decide_action_for_message_async(Self, MEMessage) -> MEMessageActionDecision? raise @Objc2Runtime.CocoaError
+pub fn MEMessageActionHandler::decide_action_for_message_raw(Self, MEMessage, @Objc2Runtime.Block) -> Unit
+pub fn MEMessageActionHandler::equal(Self, Self) -> Bool
+pub fn MEMessageActionHandler::from_object(@Objc2Runtime.Object) -> Self
+pub fn MEMessageActionHandler::hash(Self) -> Int32
+pub fn MEMessageActionHandler::hash_combine(Self, Hasher) -> Unit
+pub fn MEMessageActionHandler::not_equal(Self, Self) -> Bool
+pub fn MEMessageActionHandler::on_decide_action_for_message(@Objc2Runtime.ClassDecl, (Self, MEMessage, (MEMessageActionDecision?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MEMessageActionHandler::on_required_headers(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSArray?) -> @Objc2Runtime.ClassDecl
+pub fn MEMessageActionHandler::output(Self, &Logger) -> Unit
+pub fn MEMessageActionHandler::required_headers(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MEMessageActionHandler::static_class() -> @Objc2Runtime.Class?
+pub fn MEMessageActionHandler::tap(Self, (Self) -> Unit) -> Self
+pub fn MEMessageActionHandler::to_string(Self) -> String
+pub impl Eq for MEMessageActionHandler
+pub impl Hash for MEMessageActionHandler
+pub impl Show for MEMessageActionHandler
+pub impl IsMEMessageActionHandler for MEMessageActionHandler
+pub impl @Objc2Runtime.ObjCObject for MEMessageActionHandler
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct MEMessageActionMessageColor(Int64)
+pub fn MEMessageActionMessageColor::blue() -> Self
+pub fn MEMessageActionMessageColor::compare(Self, Self) -> Int32
+pub fn MEMessageActionMessageColor::equal(Self, Self) -> Bool
+pub fn MEMessageActionMessageColor::from_raw(Int64) -> Self
+pub fn MEMessageActionMessageColor::gray() -> Self
+pub fn MEMessageActionMessageColor::green() -> Self
+pub fn MEMessageActionMessageColor::hash(Self) -> Int32
+pub fn MEMessageActionMessageColor::hash_combine(Self, Hasher) -> Unit
+pub fn MEMessageActionMessageColor::none() -> Self
+pub fn MEMessageActionMessageColor::not_equal(Self, Self) -> Bool
+pub fn MEMessageActionMessageColor::op_ge(Self, Self) -> Bool
+pub fn MEMessageActionMessageColor::op_gt(Self, Self) -> Bool
+pub fn MEMessageActionMessageColor::op_le(Self, Self) -> Bool
+pub fn MEMessageActionMessageColor::op_lt(Self, Self) -> Bool
+pub fn MEMessageActionMessageColor::orange() -> Self
+pub fn MEMessageActionMessageColor::output(Self, &Logger) -> Unit
+pub fn MEMessageActionMessageColor::purple() -> Self
+pub fn MEMessageActionMessageColor::red() -> Self
+pub fn MEMessageActionMessageColor::to_raw(Self) -> Int64
+pub fn MEMessageActionMessageColor::to_repr(Self) -> @debug.Repr
+pub fn MEMessageActionMessageColor::to_string(Self) -> String
+pub fn MEMessageActionMessageColor::yellow() -> Self
+pub impl Show for MEMessageActionMessageColor
+pub impl @Objc2Runtime.CEnum for MEMessageActionMessageColor
+
+pub struct MEMessageDecoder(@Objc2Runtime.Object)
+pub fn MEMessageDecoder::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MEMessageDecoder::as_memessagedecoder(Self) -> Self
+pub fn MEMessageDecoder::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] MEMessageDecoder::cast(S) -> Self?
+pub fn MEMessageDecoder::decoded_message_for_message_data(Self, @Foundation.NSData) -> MEDecodedMessage?
+pub fn MEMessageDecoder::equal(Self, Self) -> Bool
+pub fn MEMessageDecoder::from_object(@Objc2Runtime.Object) -> Self
+pub fn MEMessageDecoder::hash(Self) -> Int32
+pub fn MEMessageDecoder::hash_combine(Self, Hasher) -> Unit
+pub fn MEMessageDecoder::not_equal(Self, Self) -> Bool
+pub fn MEMessageDecoder::on_decoded_message_for_message_data(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSData) -> MEDecodedMessage?) -> @Objc2Runtime.ClassDecl
+pub fn MEMessageDecoder::output(Self, &Logger) -> Unit
+pub fn MEMessageDecoder::static_class() -> @Objc2Runtime.Class?
+pub fn MEMessageDecoder::tap(Self, (Self) -> Unit) -> Self
+pub fn MEMessageDecoder::to_string(Self) -> String
+pub impl Eq for MEMessageDecoder
+pub impl Hash for MEMessageDecoder
+pub impl Show for MEMessageDecoder
+pub impl IsMEMessageDecoder for MEMessageDecoder
+pub impl @Objc2Runtime.ObjCObject for MEMessageDecoder
+
+pub struct MEMessageEncoder(@Objc2Runtime.Object)
+pub fn MEMessageEncoder::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MEMessageEncoder::as_memessageencoder(Self) -> Self
+pub fn MEMessageEncoder::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] MEMessageEncoder::cast(S) -> Self?
+pub fn MEMessageEncoder::encode_message(Self, MEMessage, compose_context~ : MEComposeContext, completion_handler~ : (MEMessageEncodingResult) -> Unit) -> Unit
+pub async fn MEMessageEncoder::encode_message_async(Self, MEMessage, compose_context~ : MEComposeContext) -> MEMessageEncodingResult? raise @Objc2Runtime.CocoaError
+pub fn MEMessageEncoder::encode_message_raw(Self, MEMessage, compose_context~ : MEComposeContext, completion_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn MEMessageEncoder::equal(Self, Self) -> Bool
+pub fn MEMessageEncoder::from_object(@Objc2Runtime.Object) -> Self
+pub fn MEMessageEncoder::get_encoding_status_for_message(Self, MEMessage, compose_context~ : MEComposeContext, completion_handler~ : (MEOutgoingMessageEncodingStatus) -> Unit) -> Unit
+pub async fn MEMessageEncoder::get_encoding_status_for_message_async(Self, MEMessage, compose_context~ : MEComposeContext) -> MEOutgoingMessageEncodingStatus? raise @Objc2Runtime.CocoaError
+pub fn MEMessageEncoder::get_encoding_status_for_message_raw(Self, MEMessage, compose_context~ : MEComposeContext, completion_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn MEMessageEncoder::hash(Self) -> Int32
+pub fn MEMessageEncoder::hash_combine(Self, Hasher) -> Unit
+pub fn MEMessageEncoder::not_equal(Self, Self) -> Bool
+pub fn MEMessageEncoder::on_encode_message(@Objc2Runtime.ClassDecl, (Self, MEMessage, MEComposeContext, (MEMessageEncodingResult?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MEMessageEncoder::on_get_encoding_status_for_message(@Objc2Runtime.ClassDecl, (Self, MEMessage, MEComposeContext, (MEOutgoingMessageEncodingStatus?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MEMessageEncoder::output(Self, &Logger) -> Unit
+pub fn MEMessageEncoder::static_class() -> @Objc2Runtime.Class?
+pub fn MEMessageEncoder::tap(Self, (Self) -> Unit) -> Self
+pub fn MEMessageEncoder::to_string(Self) -> String
+pub impl Eq for MEMessageEncoder
+pub impl Hash for MEMessageEncoder
+pub impl Show for MEMessageEncoder
+pub impl IsMEMessageEncoder for MEMessageEncoder
+pub impl @Objc2Runtime.ObjCObject for MEMessageEncoder
+
+pub struct MEMessageEncodingResult(@Objc2Runtime.Object)
+pub fn MEMessageEncodingResult::access_instance_variables_directly() -> Bool
+pub fn MEMessageEncodingResult::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MEMessageEncodingResult::alloc() -> Self
+pub fn MEMessageEncodingResult::as_memessageencodingresult(Self) -> Self
+pub fn MEMessageEncodingResult::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MEMessageEncodingResult::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn MEMessageEncodingResult::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MEMessageEncodingResult::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MEMessageEncodingResult::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MEMessageEncodingResult::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MEMessageEncodingResult::cast(S) -> Self?
+pub fn MEMessageEncodingResult::class() -> @Objc2Runtime.Class
+pub fn MEMessageEncodingResult::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MEMessageEncodingResult::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MEMessageEncodingResult::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MEMessageEncodingResult::debug_description() -> String?
+pub fn MEMessageEncodingResult::description() -> String?
+pub fn MEMessageEncodingResult::encoded_message(Self) -> MEEncodedOutgoingMessage?
+pub fn MEMessageEncodingResult::encryption_error(Self) -> @Foundation.NSError?
+pub fn MEMessageEncodingResult::equal(Self, Self) -> Bool
+pub fn MEMessageEncodingResult::from_object(@Objc2Runtime.Object) -> Self
+pub fn MEMessageEncodingResult::hash() -> UInt64
+pub fn MEMessageEncodingResult::hash_combine(Self, Hasher) -> Unit
+pub fn MEMessageEncodingResult::init_with_encoded_message(Self, encoded_message? : MEEncodedOutgoingMessage, signing_error? : @Foundation.NSError, encryption_error? : @Foundation.NSError) -> Self
+pub fn MEMessageEncodingResult::initialize() -> Unit
+pub fn MEMessageEncodingResult::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MEMessageEncodingResult::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MEMessageEncodingResult::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MEMessageEncodingResult::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MEMessageEncodingResult::load() -> Unit
+pub fn MEMessageEncodingResult::new_with_encoded_message(encoded_message? : MEEncodedOutgoingMessage, signing_error? : @Foundation.NSError, encryption_error? : @Foundation.NSError) -> Self
+pub fn MEMessageEncodingResult::not_equal(Self, Self) -> Bool
+pub fn MEMessageEncodingResult::output(Self, &Logger) -> Unit
+pub fn MEMessageEncodingResult::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MEMessageEncodingResult::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] MEMessageEncodingResult::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MEMessageEncodingResult::set_version(Int64) -> Unit
+pub fn MEMessageEncodingResult::signing_error(Self) -> @Foundation.NSError?
+pub fn MEMessageEncodingResult::static_class() -> @Objc2Runtime.Class?
+pub fn MEMessageEncodingResult::superclass() -> @Objc2Runtime.Class
+pub fn MEMessageEncodingResult::supports_secure_coding() -> Bool
+pub fn MEMessageEncodingResult::tap(Self, (Self) -> Unit) -> Self
+pub fn MEMessageEncodingResult::to_string(Self) -> String
+pub fn MEMessageEncodingResult::use_stored_accessor() -> Bool
+pub fn MEMessageEncodingResult::version() -> Int64
+pub impl Eq for MEMessageEncodingResult
+pub impl Hash for MEMessageEncodingResult
+pub impl Show for MEMessageEncodingResult
+pub impl @Foundation.IsNSObject for MEMessageEncodingResult
+pub impl IsMEMessageEncodingResult for MEMessageEncodingResult
+pub impl @Objc2Runtime.ObjCObject for MEMessageEncodingResult
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct MEMessageEncryptionState(Int64)
+pub fn MEMessageEncryptionState::compare(Self, Self) -> Int32
+pub fn MEMessageEncryptionState::encrypted() -> Self
+pub fn MEMessageEncryptionState::equal(Self, Self) -> Bool
+pub fn MEMessageEncryptionState::from_raw(Int64) -> Self
+pub fn MEMessageEncryptionState::hash(Self) -> Int32
+pub fn MEMessageEncryptionState::hash_combine(Self, Hasher) -> Unit
+pub fn MEMessageEncryptionState::not_encrypted() -> Self
+pub fn MEMessageEncryptionState::not_equal(Self, Self) -> Bool
+pub fn MEMessageEncryptionState::op_ge(Self, Self) -> Bool
+pub fn MEMessageEncryptionState::op_gt(Self, Self) -> Bool
+pub fn MEMessageEncryptionState::op_le(Self, Self) -> Bool
+pub fn MEMessageEncryptionState::op_lt(Self, Self) -> Bool
+pub fn MEMessageEncryptionState::output(Self, &Logger) -> Unit
+pub fn MEMessageEncryptionState::to_raw(Self) -> Int64
+pub fn MEMessageEncryptionState::to_repr(Self) -> @debug.Repr
+pub fn MEMessageEncryptionState::to_string(Self) -> String
+pub fn MEMessageEncryptionState::unknown() -> Self
+pub impl Show for MEMessageEncryptionState
+pub impl @Objc2Runtime.CEnum for MEMessageEncryptionState
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct MEMessageSecurityErrorCode(Int64)
+pub fn MEMessageSecurityErrorCode::compare(Self, Self) -> Int32
+pub fn MEMessageSecurityErrorCode::decoding_error() -> Self
+pub fn MEMessageSecurityErrorCode::encoding_error() -> Self
+pub fn MEMessageSecurityErrorCode::equal(Self, Self) -> Bool
+pub fn MEMessageSecurityErrorCode::from_raw(Int64) -> Self
+pub fn MEMessageSecurityErrorCode::hash(Self) -> Int32
+pub fn MEMessageSecurityErrorCode::hash_combine(Self, Hasher) -> Unit
+pub fn MEMessageSecurityErrorCode::not_equal(Self, Self) -> Bool
+pub fn MEMessageSecurityErrorCode::op_ge(Self, Self) -> Bool
+pub fn MEMessageSecurityErrorCode::op_gt(Self, Self) -> Bool
+pub fn MEMessageSecurityErrorCode::op_le(Self, Self) -> Bool
+pub fn MEMessageSecurityErrorCode::op_lt(Self, Self) -> Bool
+pub fn MEMessageSecurityErrorCode::output(Self, &Logger) -> Unit
+pub fn MEMessageSecurityErrorCode::to_raw(Self) -> Int64
+pub fn MEMessageSecurityErrorCode::to_repr(Self) -> @debug.Repr
+pub fn MEMessageSecurityErrorCode::to_string(Self) -> String
+pub impl Show for MEMessageSecurityErrorCode
+pub impl @Objc2Runtime.CEnum for MEMessageSecurityErrorCode
+
+pub struct MEMessageSecurityHandler(@Objc2Runtime.Object)
+pub fn MEMessageSecurityHandler::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MEMessageSecurityHandler::as_memessagedecoder(Self) -> MEMessageDecoder
+pub fn MEMessageSecurityHandler::as_memessageencoder(Self) -> MEMessageEncoder
+pub fn MEMessageSecurityHandler::as_memessagesecurityhandler(Self) -> Self
+pub fn MEMessageSecurityHandler::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] MEMessageSecurityHandler::cast(S) -> Self?
+pub fn MEMessageSecurityHandler::equal(Self, Self) -> Bool
+pub fn MEMessageSecurityHandler::extension_view_controller_for_message_context(Self, @Foundation.NSData) -> MEExtensionViewController?
+pub fn MEMessageSecurityHandler::extension_view_controller_for_message_signers(Self, @Foundation.NSArrayOf[MEMessageSigner]) -> MEExtensionViewController?
+pub fn MEMessageSecurityHandler::from_object(@Objc2Runtime.Object) -> Self
+pub fn MEMessageSecurityHandler::hash(Self) -> Int32
+pub fn MEMessageSecurityHandler::hash_combine(Self, Hasher) -> Unit
+pub fn MEMessageSecurityHandler::not_equal(Self, Self) -> Bool
+pub fn MEMessageSecurityHandler::on_extension_view_controller_for_message_context(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSData) -> MEExtensionViewController?) -> @Objc2Runtime.ClassDecl
+pub fn MEMessageSecurityHandler::on_extension_view_controller_for_message_signers(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSArray) -> MEExtensionViewController?) -> @Objc2Runtime.ClassDecl
+pub fn MEMessageSecurityHandler::on_primary_action_clicked_for_message_context(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSData, (MEExtensionViewController?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MEMessageSecurityHandler::output(Self, &Logger) -> Unit
+pub fn MEMessageSecurityHandler::primary_action_clicked_for_message_context(Self, @Foundation.NSData, (MEExtensionViewController?) -> Unit) -> Unit
+pub async fn MEMessageSecurityHandler::primary_action_clicked_for_message_context_async(Self, @Foundation.NSData) -> MEExtensionViewController? raise @Objc2Runtime.CocoaError
+pub fn MEMessageSecurityHandler::primary_action_clicked_for_message_context_raw(Self, @Foundation.NSData, @Objc2Runtime.Block) -> Unit
+pub fn MEMessageSecurityHandler::static_class() -> @Objc2Runtime.Class?
+pub fn MEMessageSecurityHandler::tap(Self, (Self) -> Unit) -> Self
+pub fn MEMessageSecurityHandler::to_string(Self) -> String
+pub impl Eq for MEMessageSecurityHandler
+pub impl Hash for MEMessageSecurityHandler
+pub impl Show for MEMessageSecurityHandler
+pub impl IsMEMessageSecurityHandler for MEMessageSecurityHandler
+pub impl @Objc2Runtime.ObjCObject for MEMessageSecurityHandler
+
+pub struct MEMessageSecurityInformation(@Objc2Runtime.Object)
+pub fn MEMessageSecurityInformation::access_instance_variables_directly() -> Bool
+pub fn MEMessageSecurityInformation::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MEMessageSecurityInformation::alloc() -> Self
+pub fn MEMessageSecurityInformation::as_memessagesecurityinformation(Self) -> Self
+pub fn MEMessageSecurityInformation::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MEMessageSecurityInformation::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn MEMessageSecurityInformation::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MEMessageSecurityInformation::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MEMessageSecurityInformation::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MEMessageSecurityInformation::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MEMessageSecurityInformation::cast(S) -> Self?
+pub fn MEMessageSecurityInformation::class() -> @Objc2Runtime.Class
+pub fn MEMessageSecurityInformation::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MEMessageSecurityInformation::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MEMessageSecurityInformation::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MEMessageSecurityInformation::debug_description() -> String?
+pub fn MEMessageSecurityInformation::description() -> String?
+pub fn MEMessageSecurityInformation::encryption_error(Self) -> @Foundation.NSError?
+pub fn MEMessageSecurityInformation::equal(Self, Self) -> Bool
+pub fn MEMessageSecurityInformation::from_object(@Objc2Runtime.Object) -> Self
+pub fn MEMessageSecurityInformation::hash() -> UInt64
+pub fn MEMessageSecurityInformation::hash_combine(Self, Hasher) -> Unit
+pub fn MEMessageSecurityInformation::init_with_signers(Self, @Foundation.NSArrayOf[MEMessageSigner], is_encrypted~ : Bool, signing_error? : @Foundation.NSError, encryption_error? : @Foundation.NSError) -> Self
+pub fn MEMessageSecurityInformation::init_with_signers_is_encrypted(Self, @Foundation.NSArrayOf[MEMessageSigner], Bool, signing_error~ : @Foundation.NSError?, encryption_error~ : @Foundation.NSError?, should_block_remote_content~ : Bool, localized_remote_content_blocking_reason? : @Foundation.NSString) -> Self
+pub fn MEMessageSecurityInformation::initialize() -> Unit
+pub fn MEMessageSecurityInformation::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MEMessageSecurityInformation::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MEMessageSecurityInformation::is_encrypted(Self) -> Bool
+pub fn MEMessageSecurityInformation::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MEMessageSecurityInformation::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MEMessageSecurityInformation::load() -> Unit
+pub fn MEMessageSecurityInformation::localized_remote_content_blocking_reason(Self) -> String?
+pub fn MEMessageSecurityInformation::new_with_signers(@Foundation.NSArrayOf[MEMessageSigner], is_encrypted~ : Bool, signing_error? : @Foundation.NSError, encryption_error? : @Foundation.NSError) -> Self
+pub fn MEMessageSecurityInformation::new_with_signers_is_encrypted(@Foundation.NSArrayOf[MEMessageSigner], Bool, signing_error~ : @Foundation.NSError?, encryption_error~ : @Foundation.NSError?, should_block_remote_content~ : Bool, localized_remote_content_blocking_reason? : @Foundation.NSString) -> Self
+pub fn MEMessageSecurityInformation::not_equal(Self, Self) -> Bool
+pub fn MEMessageSecurityInformation::output(Self, &Logger) -> Unit
+pub fn MEMessageSecurityInformation::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MEMessageSecurityInformation::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] MEMessageSecurityInformation::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MEMessageSecurityInformation::set_version(Int64) -> Unit
+pub fn MEMessageSecurityInformation::should_block_remote_content(Self) -> Bool
+pub fn MEMessageSecurityInformation::signers(Self) -> @Foundation.NSArrayOf[MEMessageSigner]
+pub fn MEMessageSecurityInformation::signing_error(Self) -> @Foundation.NSError?
+pub fn MEMessageSecurityInformation::static_class() -> @Objc2Runtime.Class?
+pub fn MEMessageSecurityInformation::superclass() -> @Objc2Runtime.Class
+pub fn MEMessageSecurityInformation::supports_secure_coding() -> Bool
+pub fn MEMessageSecurityInformation::tap(Self, (Self) -> Unit) -> Self
+pub fn MEMessageSecurityInformation::to_string(Self) -> String
+pub fn MEMessageSecurityInformation::use_stored_accessor() -> Bool
+pub fn MEMessageSecurityInformation::version() -> Int64
+pub impl Eq for MEMessageSecurityInformation
+pub impl Hash for MEMessageSecurityInformation
+pub impl Show for MEMessageSecurityInformation
+pub impl @Foundation.IsNSObject for MEMessageSecurityInformation
+pub impl IsMEMessageSecurityInformation for MEMessageSecurityInformation
+pub impl @Objc2Runtime.ObjCObject for MEMessageSecurityInformation
+
+pub struct MEMessageSigner(@Objc2Runtime.Object)
+pub fn MEMessageSigner::access_instance_variables_directly() -> Bool
+pub fn MEMessageSigner::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MEMessageSigner::alloc() -> Self
+pub fn MEMessageSigner::as_memessagesigner(Self) -> Self
+pub fn MEMessageSigner::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MEMessageSigner::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn MEMessageSigner::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MEMessageSigner::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MEMessageSigner::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MEMessageSigner::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MEMessageSigner::cast(S) -> Self?
+pub fn MEMessageSigner::class() -> @Objc2Runtime.Class
+pub fn MEMessageSigner::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MEMessageSigner::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MEMessageSigner::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MEMessageSigner::context(Self) -> @Foundation.NSData
+pub fn MEMessageSigner::debug_description() -> String?
+pub fn MEMessageSigner::description() -> String?
+pub fn MEMessageSigner::email_addresses(Self) -> @Foundation.NSArrayOf[MEEmailAddress]
+pub fn MEMessageSigner::equal(Self, Self) -> Bool
+pub fn MEMessageSigner::from_object(@Objc2Runtime.Object) -> Self
+pub fn MEMessageSigner::hash() -> UInt64
+pub fn MEMessageSigner::hash_combine(Self, Hasher) -> Unit
+pub fn[S : @Foundation.ToNSString] MEMessageSigner::init_with_email_addresses(Self, @Foundation.NSArrayOf[MEEmailAddress], signature_label~ : S, context? : @Foundation.NSData) -> Self
+pub fn MEMessageSigner::initialize() -> Unit
+pub fn MEMessageSigner::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MEMessageSigner::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MEMessageSigner::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MEMessageSigner::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MEMessageSigner::label(Self) -> String
+pub fn MEMessageSigner::load() -> Unit
+pub fn[S : @Foundation.ToNSString] MEMessageSigner::new_with_email_addresses(@Foundation.NSArrayOf[MEEmailAddress], signature_label~ : S, context? : @Foundation.NSData) -> Self
+pub fn MEMessageSigner::not_equal(Self, Self) -> Bool
+pub fn MEMessageSigner::output(Self, &Logger) -> Unit
+pub fn MEMessageSigner::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MEMessageSigner::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] MEMessageSigner::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MEMessageSigner::set_version(Int64) -> Unit
+pub fn MEMessageSigner::static_class() -> @Objc2Runtime.Class?
+pub fn MEMessageSigner::superclass() -> @Objc2Runtime.Class
+pub fn MEMessageSigner::supports_secure_coding() -> Bool
+pub fn MEMessageSigner::tap(Self, (Self) -> Unit) -> Self
+pub fn MEMessageSigner::to_string(Self) -> String
+pub fn MEMessageSigner::use_stored_accessor() -> Bool
+pub fn MEMessageSigner::version() -> Int64
+pub impl Eq for MEMessageSigner
+pub impl Hash for MEMessageSigner
+pub impl Show for MEMessageSigner
+pub impl @Foundation.IsNSObject for MEMessageSigner
+pub impl IsMEMessageSigner for MEMessageSigner
+pub impl @Objc2Runtime.ObjCObject for MEMessageSigner
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct MEMessageState(Int64)
+pub fn MEMessageState::compare(Self, Self) -> Int32
+pub fn MEMessageState::draft() -> Self
+pub fn MEMessageState::equal(Self, Self) -> Bool
+pub fn MEMessageState::from_raw(Int64) -> Self
+pub fn MEMessageState::hash(Self) -> Int32
+pub fn MEMessageState::hash_combine(Self, Hasher) -> Unit
+pub fn MEMessageState::not_equal(Self, Self) -> Bool
+pub fn MEMessageState::op_ge(Self, Self) -> Bool
+pub fn MEMessageState::op_gt(Self, Self) -> Bool
+pub fn MEMessageState::op_le(Self, Self) -> Bool
+pub fn MEMessageState::op_lt(Self, Self) -> Bool
+pub fn MEMessageState::output(Self, &Logger) -> Unit
+pub fn MEMessageState::received() -> Self
+pub fn MEMessageState::sending() -> Self
+pub fn MEMessageState::to_raw(Self) -> Int64
+pub fn MEMessageState::to_repr(Self) -> @debug.Repr
+pub fn MEMessageState::to_string(Self) -> String
+pub impl Show for MEMessageState
+pub impl @Objc2Runtime.CEnum for MEMessageState
+
+pub struct MEOutgoingMessageEncodingStatus(@Objc2Runtime.Object)
+pub fn MEOutgoingMessageEncodingStatus::access_instance_variables_directly() -> Bool
+pub fn MEOutgoingMessageEncodingStatus::addresses_failing_encryption(Self) -> @Foundation.NSArrayOf[MEEmailAddress]
+pub fn MEOutgoingMessageEncodingStatus::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MEOutgoingMessageEncodingStatus::alloc() -> Self
+pub fn MEOutgoingMessageEncodingStatus::as_meoutgoingmessageencodingstatus(Self) -> Self
+pub fn MEOutgoingMessageEncodingStatus::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MEOutgoingMessageEncodingStatus::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn MEOutgoingMessageEncodingStatus::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MEOutgoingMessageEncodingStatus::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MEOutgoingMessageEncodingStatus::can_encrypt(Self) -> Bool
+pub fn MEOutgoingMessageEncodingStatus::can_sign(Self) -> Bool
+pub fn MEOutgoingMessageEncodingStatus::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MEOutgoingMessageEncodingStatus::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MEOutgoingMessageEncodingStatus::cast(S) -> Self?
+pub fn MEOutgoingMessageEncodingStatus::class() -> @Objc2Runtime.Class
+pub fn MEOutgoingMessageEncodingStatus::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MEOutgoingMessageEncodingStatus::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MEOutgoingMessageEncodingStatus::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MEOutgoingMessageEncodingStatus::debug_description() -> String?
+pub fn MEOutgoingMessageEncodingStatus::description() -> String?
+pub fn MEOutgoingMessageEncodingStatus::equal(Self, Self) -> Bool
+pub fn MEOutgoingMessageEncodingStatus::from_object(@Objc2Runtime.Object) -> Self
+pub fn MEOutgoingMessageEncodingStatus::hash() -> UInt64
+pub fn MEOutgoingMessageEncodingStatus::hash_combine(Self, Hasher) -> Unit
+pub fn MEOutgoingMessageEncodingStatus::init_with_can_sign(Self, Bool, can_encrypt~ : Bool, security_error~ : @Foundation.NSError?, addresses_failing_encryption~ : @Foundation.NSArrayOf[MEEmailAddress]) -> Self
+pub fn MEOutgoingMessageEncodingStatus::initialize() -> Unit
+pub fn MEOutgoingMessageEncodingStatus::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MEOutgoingMessageEncodingStatus::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MEOutgoingMessageEncodingStatus::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MEOutgoingMessageEncodingStatus::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MEOutgoingMessageEncodingStatus::load() -> Unit
+pub fn MEOutgoingMessageEncodingStatus::new_with_can_sign(Bool, can_encrypt~ : Bool, security_error~ : @Foundation.NSError?, addresses_failing_encryption~ : @Foundation.NSArrayOf[MEEmailAddress]) -> Self
+pub fn MEOutgoingMessageEncodingStatus::not_equal(Self, Self) -> Bool
+pub fn MEOutgoingMessageEncodingStatus::output(Self, &Logger) -> Unit
+pub fn MEOutgoingMessageEncodingStatus::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MEOutgoingMessageEncodingStatus::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn MEOutgoingMessageEncodingStatus::security_error(Self) -> @Foundation.NSError?
+pub fn[S : @Foundation.ToNSString] MEOutgoingMessageEncodingStatus::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MEOutgoingMessageEncodingStatus::set_version(Int64) -> Unit
+pub fn MEOutgoingMessageEncodingStatus::static_class() -> @Objc2Runtime.Class?
+pub fn MEOutgoingMessageEncodingStatus::superclass() -> @Objc2Runtime.Class
+pub fn MEOutgoingMessageEncodingStatus::supports_secure_coding() -> Bool
+pub fn MEOutgoingMessageEncodingStatus::tap(Self, (Self) -> Unit) -> Self
+pub fn MEOutgoingMessageEncodingStatus::to_string(Self) -> String
+pub fn MEOutgoingMessageEncodingStatus::use_stored_accessor() -> Bool
+pub fn MEOutgoingMessageEncodingStatus::version() -> Int64
+pub impl Eq for MEOutgoingMessageEncodingStatus
+pub impl Hash for MEOutgoingMessageEncodingStatus
+pub impl Show for MEOutgoingMessageEncodingStatus
+pub impl @Foundation.IsNSObject for MEOutgoingMessageEncodingStatus
+pub impl IsMEOutgoingMessageEncodingStatus for MEOutgoingMessageEncodingStatus
+pub impl @Objc2Runtime.ObjCObject for MEOutgoingMessageEncodingStatus
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsMEAddressAnnotation {
+  fn as_meaddressannotation(Self) -> MEAddressAnnotation
+}
+
+pub(open) trait IsMEComposeContext {
+  fn as_mecomposecontext(Self) -> MEComposeContext
+}
+
+pub(open) trait IsMEComposeSession {
+  fn as_mecomposesession(Self) -> MEComposeSession
+}
+
+pub(open) trait IsMEComposeSessionHandler {
+  fn as_mecomposesessionhandler(Self) -> MEComposeSessionHandler
+}
+
+pub(open) trait IsMEContentBlocker {
+  fn as_mecontentblocker(Self) -> MEContentBlocker
+}
+
+pub(open) trait IsMEDecodedMessage {
+  fn as_medecodedmessage(Self) -> MEDecodedMessage
+}
+
+pub(open) trait IsMEDecodedMessageBanner {
+  fn as_medecodedmessagebanner(Self) -> MEDecodedMessageBanner
+}
+
+pub(open) trait IsMEEmailAddress {
+  fn as_meemailaddress(Self) -> MEEmailAddress
+}
+
+pub(open) trait IsMEEncodedOutgoingMessage {
+  fn as_meencodedoutgoingmessage(Self) -> MEEncodedOutgoingMessage
+}
+
+pub(open) trait IsMEExtension {
+  fn as_meextension(Self) -> MEExtension
+}
+
+pub(open) trait IsMEExtensionManager {
+  fn as_meextensionmanager(Self) -> MEExtensionManager
+}
+
+pub(open) trait IsMEExtensionViewController {
+  fn as_meextensionviewcontroller(Self) -> MEExtensionViewController
+}
+
+pub(open) trait IsMEMessage {
+  fn as_memessage(Self) -> MEMessage
+}
+
+pub(open) trait IsMEMessageAction {
+  fn as_memessageaction(Self) -> MEMessageAction
+}
+
+pub(open) trait IsMEMessageActionDecision {
+  fn as_memessageactiondecision(Self) -> MEMessageActionDecision
+}
+
+pub(open) trait IsMEMessageActionHandler {
+  fn as_memessageactionhandler(Self) -> MEMessageActionHandler
+}
+
+pub(open) trait IsMEMessageDecoder {
+  fn as_memessagedecoder(Self) -> MEMessageDecoder
+}
+
+pub(open) trait IsMEMessageEncoder {
+  fn as_memessageencoder(Self) -> MEMessageEncoder
+}
+
+pub(open) trait IsMEMessageEncodingResult {
+  fn as_memessageencodingresult(Self) -> MEMessageEncodingResult
+}
+
+pub(open) trait IsMEMessageSecurityHandler {
+  fn as_memessagesecurityhandler(Self) -> MEMessageSecurityHandler
+}
+
+pub(open) trait IsMEMessageSecurityInformation {
+  fn as_memessagesecurityinformation(Self) -> MEMessageSecurityInformation
+}
+
+pub(open) trait IsMEMessageSigner {
+  fn as_memessagesigner(Self) -> MEMessageSigner
+}
+
+pub(open) trait IsMEOutgoingMessageEncodingStatus {
+  fn as_meoutgoingmessageencodingstatus(Self) -> MEOutgoingMessageEncodingStatus
+}

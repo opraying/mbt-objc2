@@ -1,0 +1,1711 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/LocalAuthentication"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Objc2Runtime",
+  "opraying/objc2/Security",
+}
+
+// Values
+pub const LAAccessControlOperationCreateItem : Int64 = 0
+
+pub const LAAccessControlOperationCreateKey : Int64 = 2
+
+pub const LAAccessControlOperationUseItem : Int64 = 1
+
+pub const LAAccessControlOperationUseKeyDecrypt : Int64 = 4
+
+pub const LAAccessControlOperationUseKeyKeyExchange : Int64 = 5
+
+pub const LAAccessControlOperationUseKeySign : Int64 = 3
+
+pub const LABiometryNone : Int64 = 0
+
+pub const LABiometryTypeFaceID : Int64 = 2
+
+pub const LABiometryTypeNone : Int64 = 0
+
+pub const LABiometryTypeOpticID : Int64 = 4
+
+pub const LABiometryTypeTouchID : Int64 = 1
+
+pub const LACompanionTypeMac : Int64 = 2
+
+pub const LACompanionTypeVision : Int64 = 4
+
+pub const LACompanionTypeWatch : Int64 = 1
+
+pub const LACredentialTypeApplicationPassword : Int64 = 0
+
+pub const LACredentialTypeSmartCardPIN : Int64 = -3
+
+pub const LAErrorAppCancel : Int64 = -9
+
+pub const LAErrorAuthenticationFailed : Int64 = -1
+
+pub const LAErrorBiometryDisconnected : Int64 = -13
+
+pub const LAErrorBiometryLockout : Int64 = -8
+
+pub const LAErrorBiometryNotAvailable : Int64 = -6
+
+pub const LAErrorBiometryNotEnrolled : Int64 = -7
+
+pub const LAErrorBiometryNotPaired : Int64 = -12
+
+pub const LAErrorCompanionNotAvailable : Int64 = -11
+
+pub const LAErrorInvalidContext : Int64 = -10
+
+pub const LAErrorInvalidDimensions : Int64 = -14
+
+pub const LAErrorNotInteractive : Int64 = -1004
+
+pub const LAErrorPasscodeNotSet : Int64 = -5
+
+pub const LAErrorSystemCancel : Int64 = -4
+
+pub const LAErrorTouchIDLockout : Int64 = -8
+
+pub const LAErrorTouchIDNotAvailable : Int64 = -6
+
+pub const LAErrorTouchIDNotEnrolled : Int64 = -7
+
+pub const LAErrorUserCancel : Int64 = -2
+
+pub const LAErrorUserFallback : Int64 = -3
+
+pub const LAErrorWatchNotAvailable : Int64 = -11
+
+pub const LAPolicyDeviceOwnerAuthentication : Int64 = 2
+
+pub const LAPolicyDeviceOwnerAuthenticationWithBiometrics : Int64 = 1
+
+pub const LAPolicyDeviceOwnerAuthenticationWithBiometricsOrCompanion : Int64 = 4
+
+pub const LAPolicyDeviceOwnerAuthenticationWithBiometricsOrWatch : Int64 = 4
+
+pub const LAPolicyDeviceOwnerAuthenticationWithCompanion : Int64 = 3
+
+pub const LAPolicyDeviceOwnerAuthenticationWithWatch : Int64 = 3
+
+pub const LAPolicyDeviceOwnerAuthenticationWithWristDetection : Int64 = 5
+
+pub const LARightStateAuthorized : Int64 = 2
+
+pub const LARightStateAuthorizing : Int64 = 1
+
+pub const LARightStateNotAuthorized : Int64 = 3
+
+pub const LARightStateUnknown : Int64 = 0
+
+pub let kLAAccessControlOperationCreateItem : Int64
+
+pub let kLAAccessControlOperationCreateKey : Int64
+
+pub let kLAAccessControlOperationUseItem : Int64
+
+pub let kLAAccessControlOperationUseKeyDecrypt : Int64
+
+pub let kLAAccessControlOperationUseKeyKeyExchange : Int64
+
+pub let kLAAccessControlOperationUseKeySign : Int64
+
+pub let kLABiometryTypeFaceID : Int64
+
+pub let kLABiometryTypeNone : Int64
+
+pub let kLABiometryTypeOpticID : Int64
+
+pub let kLABiometryTypeTouchID : Int64
+
+pub let kLACompanionTypeMac : Int64
+
+pub let kLACompanionTypeNone : Int64
+
+pub let kLACompanionTypeVision : Int64
+
+pub let kLACompanionTypeWatch : Int64
+
+pub let kLACredentialSmartCardPIN : Int64
+
+pub let kLACredentialTypeApplicationPassword : Int64
+
+pub let kLAErrorAppCancel : Int64
+
+pub let kLAErrorAuthenticationFailed : Int64
+
+pub let kLAErrorBiometryDisconnected : Int64
+
+pub let kLAErrorBiometryNotPaired : Int64
+
+pub let kLAErrorDomain : String
+
+pub let kLAErrorInvalidContext : Int64
+
+pub let kLAErrorInvalidDimensions : Int64
+
+pub let kLAErrorNotInteractive : Int64
+
+pub let kLAErrorPasscodeNotSet : Int64
+
+pub let kLAErrorSystemCancel : Int64
+
+pub let kLAErrorTouchIDLockout : Int64
+
+pub let kLAErrorTouchIDNotAvailable : Int64
+
+pub let kLAErrorTouchIDNotEnrolled : Int64
+
+pub let kLAErrorUserCancel : Int64
+
+pub let kLAErrorUserFallback : Int64
+
+pub let kLAErrorWatchNotAvailable : Int64
+
+pub let kLAPolicyDeviceOwnerAuthentication : Int64
+
+pub let kLAPolicyDeviceOwnerAuthenticationWithBiometrics : Int64
+
+pub let kLAPolicyDeviceOwnerAuthenticationWithBiometricsOrWatch : Int64
+
+pub let kLAPolicyDeviceOwnerAuthenticationWithWatch : Int64
+
+pub let kLAPolicyDeviceOwnerAuthenticationWithWristDetection : Int64
+
+pub fn la_error_domain() -> String?
+
+pub fn la_touch_id_authentication_maximum_allowable_reuse_duration() -> Double
+
+// Errors
+
+// Types and methods
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct LAAccessControlOperation(Int64)
+pub fn LAAccessControlOperation::compare(Self, Self) -> Int32
+pub fn LAAccessControlOperation::create_item() -> Self
+pub fn LAAccessControlOperation::create_key() -> Self
+pub fn LAAccessControlOperation::equal(Self, Self) -> Bool
+pub fn LAAccessControlOperation::from_raw(Int64) -> Self
+pub fn LAAccessControlOperation::hash(Self) -> Int32
+pub fn LAAccessControlOperation::hash_combine(Self, Hasher) -> Unit
+pub fn LAAccessControlOperation::not_equal(Self, Self) -> Bool
+pub fn LAAccessControlOperation::op_ge(Self, Self) -> Bool
+pub fn LAAccessControlOperation::op_gt(Self, Self) -> Bool
+pub fn LAAccessControlOperation::op_le(Self, Self) -> Bool
+pub fn LAAccessControlOperation::op_lt(Self, Self) -> Bool
+pub fn LAAccessControlOperation::output(Self, &Logger) -> Unit
+pub fn LAAccessControlOperation::to_raw(Self) -> Int64
+pub fn LAAccessControlOperation::to_repr(Self) -> @debug.Repr
+pub fn LAAccessControlOperation::to_string(Self) -> String
+pub fn LAAccessControlOperation::use_item() -> Self
+pub fn LAAccessControlOperation::use_key_decrypt() -> Self
+pub fn LAAccessControlOperation::use_key_key_exchange() -> Self
+pub fn LAAccessControlOperation::use_key_sign() -> Self
+pub impl Show for LAAccessControlOperation
+pub impl @Objc2Runtime.CEnum for LAAccessControlOperation
+
+pub struct LAAuthenticationRequirement(@Objc2Runtime.Object)
+pub fn LAAuthenticationRequirement::access_instance_variables_directly() -> Bool
+pub fn LAAuthenticationRequirement::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn LAAuthenticationRequirement::alloc() -> Self
+pub fn LAAuthenticationRequirement::as_laauthenticationrequirement(Self) -> Self
+pub fn LAAuthenticationRequirement::as_nsobject(Self) -> @Foundation.NSObject
+pub fn LAAuthenticationRequirement::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] LAAuthenticationRequirement::automatically_notifies_observers_for_key(S) -> Bool
+pub fn LAAuthenticationRequirement::biometry_current_set_requirement() -> Self
+pub fn LAAuthenticationRequirement::biometry_requirement() -> Self
+pub fn LAAuthenticationRequirement::biometry_requirement_with_fallback(LABiometryFallbackRequirement) -> Self
+pub fn LAAuthenticationRequirement::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn LAAuthenticationRequirement::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] LAAuthenticationRequirement::cast(S) -> Self?
+pub fn LAAuthenticationRequirement::class() -> @Objc2Runtime.Class
+pub fn LAAuthenticationRequirement::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn LAAuthenticationRequirement::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn LAAuthenticationRequirement::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn LAAuthenticationRequirement::debug_description() -> String?
+pub fn LAAuthenticationRequirement::default_requirement() -> Self
+pub fn LAAuthenticationRequirement::description() -> String?
+pub fn LAAuthenticationRequirement::equal(Self, Self) -> Bool
+pub fn LAAuthenticationRequirement::from_object(@Objc2Runtime.Object) -> Self
+pub fn LAAuthenticationRequirement::hash() -> UInt64
+pub fn LAAuthenticationRequirement::hash_combine(Self, Hasher) -> Unit
+pub fn LAAuthenticationRequirement::init(Self) -> Self
+pub fn LAAuthenticationRequirement::initialize() -> Unit
+pub fn LAAuthenticationRequirement::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn LAAuthenticationRequirement::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn LAAuthenticationRequirement::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] LAAuthenticationRequirement::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn LAAuthenticationRequirement::load() -> Unit
+pub fn LAAuthenticationRequirement::new() -> Self
+pub fn LAAuthenticationRequirement::not_equal(Self, Self) -> Bool
+pub fn LAAuthenticationRequirement::output(Self, &Logger) -> Unit
+pub fn LAAuthenticationRequirement::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn LAAuthenticationRequirement::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] LAAuthenticationRequirement::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn LAAuthenticationRequirement::set_version(Int64) -> Unit
+pub fn LAAuthenticationRequirement::static_class() -> @Objc2Runtime.Class?
+pub fn LAAuthenticationRequirement::superclass() -> @Objc2Runtime.Class
+pub fn LAAuthenticationRequirement::tap(Self, (Self) -> Unit) -> Self
+pub fn LAAuthenticationRequirement::to_string(Self) -> String
+pub fn LAAuthenticationRequirement::use_stored_accessor() -> Bool
+pub fn LAAuthenticationRequirement::version() -> Int64
+pub impl Eq for LAAuthenticationRequirement
+pub impl Hash for LAAuthenticationRequirement
+pub impl Show for LAAuthenticationRequirement
+pub impl @Foundation.IsNSObject for LAAuthenticationRequirement
+pub impl IsLAAuthenticationRequirement for LAAuthenticationRequirement
+pub impl @Objc2Runtime.ObjCObject for LAAuthenticationRequirement
+
+pub struct LABiometryFallbackRequirement(@Objc2Runtime.Object)
+pub fn LABiometryFallbackRequirement::access_instance_variables_directly() -> Bool
+pub fn LABiometryFallbackRequirement::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn LABiometryFallbackRequirement::alloc() -> Self
+pub fn LABiometryFallbackRequirement::as_labiometryfallbackrequirement(Self) -> Self
+pub fn LABiometryFallbackRequirement::as_nsobject(Self) -> @Foundation.NSObject
+pub fn LABiometryFallbackRequirement::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] LABiometryFallbackRequirement::automatically_notifies_observers_for_key(S) -> Bool
+pub fn LABiometryFallbackRequirement::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn LABiometryFallbackRequirement::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] LABiometryFallbackRequirement::cast(S) -> Self?
+pub fn LABiometryFallbackRequirement::class() -> @Objc2Runtime.Class
+pub fn LABiometryFallbackRequirement::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn LABiometryFallbackRequirement::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn LABiometryFallbackRequirement::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn LABiometryFallbackRequirement::debug_description() -> String?
+pub fn LABiometryFallbackRequirement::default_requirement() -> Self
+pub fn LABiometryFallbackRequirement::description() -> String?
+pub fn LABiometryFallbackRequirement::device_passcode_requirement() -> Self
+pub fn LABiometryFallbackRequirement::equal(Self, Self) -> Bool
+pub fn LABiometryFallbackRequirement::from_object(@Objc2Runtime.Object) -> Self
+pub fn LABiometryFallbackRequirement::hash() -> UInt64
+pub fn LABiometryFallbackRequirement::hash_combine(Self, Hasher) -> Unit
+pub fn LABiometryFallbackRequirement::init(Self) -> Self
+pub fn LABiometryFallbackRequirement::initialize() -> Unit
+pub fn LABiometryFallbackRequirement::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn LABiometryFallbackRequirement::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn LABiometryFallbackRequirement::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] LABiometryFallbackRequirement::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn LABiometryFallbackRequirement::load() -> Unit
+pub fn LABiometryFallbackRequirement::new() -> Self
+pub fn LABiometryFallbackRequirement::not_equal(Self, Self) -> Bool
+pub fn LABiometryFallbackRequirement::output(Self, &Logger) -> Unit
+pub fn LABiometryFallbackRequirement::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn LABiometryFallbackRequirement::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] LABiometryFallbackRequirement::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn LABiometryFallbackRequirement::set_version(Int64) -> Unit
+pub fn LABiometryFallbackRequirement::static_class() -> @Objc2Runtime.Class?
+pub fn LABiometryFallbackRequirement::superclass() -> @Objc2Runtime.Class
+pub fn LABiometryFallbackRequirement::tap(Self, (Self) -> Unit) -> Self
+pub fn LABiometryFallbackRequirement::to_string(Self) -> String
+pub fn LABiometryFallbackRequirement::use_stored_accessor() -> Bool
+pub fn LABiometryFallbackRequirement::version() -> Int64
+pub impl Eq for LABiometryFallbackRequirement
+pub impl Hash for LABiometryFallbackRequirement
+pub impl Show for LABiometryFallbackRequirement
+pub impl @Foundation.IsNSObject for LABiometryFallbackRequirement
+pub impl IsLABiometryFallbackRequirement for LABiometryFallbackRequirement
+pub impl @Objc2Runtime.ObjCObject for LABiometryFallbackRequirement
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct LABiometryType(Int64)
+pub fn LABiometryType::compare(Self, Self) -> Int32
+pub fn LABiometryType::equal(Self, Self) -> Bool
+pub fn LABiometryType::face_id() -> Self
+pub fn LABiometryType::from_raw(Int64) -> Self
+pub fn LABiometryType::hash(Self) -> Int32
+pub fn LABiometryType::hash_combine(Self, Hasher) -> Unit
+pub fn LABiometryType::none() -> Self
+pub fn LABiometryType::none_2() -> Self
+pub fn LABiometryType::not_equal(Self, Self) -> Bool
+pub fn LABiometryType::op_ge(Self, Self) -> Bool
+pub fn LABiometryType::op_gt(Self, Self) -> Bool
+pub fn LABiometryType::op_le(Self, Self) -> Bool
+pub fn LABiometryType::op_lt(Self, Self) -> Bool
+pub fn LABiometryType::optic_id() -> Self
+pub fn LABiometryType::output(Self, &Logger) -> Unit
+pub fn LABiometryType::to_raw(Self) -> Int64
+pub fn LABiometryType::to_repr(Self) -> @debug.Repr
+pub fn LABiometryType::to_string(Self) -> String
+pub fn LABiometryType::touch_id() -> Self
+pub impl Show for LABiometryType
+pub impl @Objc2Runtime.CEnum for LABiometryType
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct LACompanionType(Int64)
+pub fn LACompanionType::compare(Self, Self) -> Int32
+pub fn LACompanionType::equal(Self, Self) -> Bool
+pub fn LACompanionType::from_raw(Int64) -> Self
+pub fn LACompanionType::hash(Self) -> Int32
+pub fn LACompanionType::hash_combine(Self, Hasher) -> Unit
+pub fn LACompanionType::mac() -> Self
+pub fn LACompanionType::not_equal(Self, Self) -> Bool
+pub fn LACompanionType::op_ge(Self, Self) -> Bool
+pub fn LACompanionType::op_gt(Self, Self) -> Bool
+pub fn LACompanionType::op_le(Self, Self) -> Bool
+pub fn LACompanionType::op_lt(Self, Self) -> Bool
+pub fn LACompanionType::output(Self, &Logger) -> Unit
+pub fn LACompanionType::to_raw(Self) -> Int64
+pub fn LACompanionType::to_repr(Self) -> @debug.Repr
+pub fn LACompanionType::to_string(Self) -> String
+pub fn LACompanionType::vision() -> Self
+pub fn LACompanionType::watch() -> Self
+pub impl Show for LACompanionType
+pub impl @Objc2Runtime.CEnum for LACompanionType
+
+pub struct LAContext(@Objc2Runtime.Object)
+pub fn LAContext::access_instance_variables_directly() -> Bool
+pub fn LAContext::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn LAContext::alloc() -> Self
+pub fn LAContext::as_lacontext(Self) -> Self
+pub fn LAContext::as_nsobject(Self) -> @Foundation.NSObject
+pub fn LAContext::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] LAContext::automatically_notifies_observers_for_key(S) -> Bool
+pub fn LAContext::biometry_type(Self) -> LABiometryType raise @Objc2Runtime.CocoaError
+pub fn LAContext::biometry_type_available() -> Bool
+pub fn LAContext::can_evaluate_policy(Self, Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn LAContext::can_evaluate_policy_error(Self, LAPolicy) -> Unit raise @Objc2Runtime.CocoaError
+pub fn LAContext::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn LAContext::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] LAContext::cast(S) -> Self?
+pub fn LAContext::class() -> @Objc2Runtime.Class
+pub fn LAContext::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn LAContext::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn LAContext::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn LAContext::debug_description() -> String?
+pub fn LAContext::description() -> String?
+pub fn LAContext::domain_state(Self) -> LADomainState raise @Objc2Runtime.CocoaError
+pub fn LAContext::domain_state_available() -> Bool
+pub fn LAContext::equal(Self, Self) -> Bool
+pub fn[S : @Foundation.ToNSString] LAContext::evaluate_access_control(Self, @Security.SecAccessControl, operation~ : LAAccessControlOperation, localized_reason~ : S, reply~ : (Bool, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn[S : @Foundation.ToNSString] LAContext::evaluate_access_control_async(Self, @Security.SecAccessControl, operation~ : LAAccessControlOperation, localized_reason~ : S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] LAContext::evaluate_access_control_raw(Self, @Security.SecAccessControl, operation~ : LAAccessControlOperation, localized_reason~ : S, reply~ : @Objc2Runtime.Block) -> Unit
+pub fn[S : @Foundation.ToNSString] LAContext::evaluate_policy(Self, LAPolicy, localized_reason~ : S, reply~ : (Bool, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn LAContext::evaluate_policy_async(Self, Int64, String) -> Bool
+pub async fn[S : @Foundation.ToNSString] LAContext::evaluate_policy_localized_reason_async(Self, LAPolicy, S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] LAContext::evaluate_policy_raw(Self, LAPolicy, localized_reason~ : S, reply~ : @Objc2Runtime.Block) -> Unit
+pub fn LAContext::evaluated_policy_domain_state(Self) -> @Foundation.NSData?
+pub fn LAContext::from_object(@Objc2Runtime.Object) -> Self
+pub fn LAContext::hash() -> UInt64
+pub fn LAContext::hash_combine(Self, Hasher) -> Unit
+pub fn LAContext::init(Self) -> Self
+pub fn LAContext::initialize() -> Unit
+pub fn LAContext::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn LAContext::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn LAContext::interaction_not_allowed(Self) -> Bool
+pub fn LAContext::invalidate(Self) -> Unit
+pub fn LAContext::is_credential_set(Self, LACredentialType) -> Bool
+pub fn LAContext::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] LAContext::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn LAContext::load() -> Unit
+pub fn LAContext::localized_cancel_title(Self) -> String?
+pub fn LAContext::localized_cancel_title_str(Self) -> String?
+pub fn LAContext::localized_fallback_title(Self) -> String?
+pub fn LAContext::localized_fallback_title_str(Self) -> String?
+pub fn LAContext::localized_reason(Self) -> String
+pub fn LAContext::localized_reason_str(Self) -> String
+pub fn LAContext::max_biometry_failures(Self) -> @Foundation.NSNumber?
+pub fn LAContext::new() -> Self
+pub fn LAContext::not_equal(Self, Self) -> Bool
+pub fn LAContext::output(Self, &Logger) -> Unit
+pub fn LAContext::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn LAContext::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn LAContext::set_credential(Self, @Foundation.NSData?, type_~ : LACredentialType) -> Bool
+pub fn LAContext::set_interaction_not_allowed(Self, Bool) -> Unit
+pub fn[S : @Foundation.ToNSString] LAContext::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn LAContext::set_localized_cancel_title(Self, @Foundation.NSString?) -> Unit
+pub fn LAContext::set_localized_cancel_title_str(Self, String) -> Unit
+pub fn LAContext::set_localized_fallback_title(Self, @Foundation.NSString?) -> Unit
+pub fn LAContext::set_localized_fallback_title_str(Self, String) -> Unit
+pub fn[S : @Foundation.ToNSString] LAContext::set_localized_reason(Self, S) -> Unit
+pub fn LAContext::set_localized_reason_str(Self, String) -> Unit
+pub fn LAContext::set_max_biometry_failures(Self, @Foundation.NSNumber?) -> Unit
+pub fn LAContext::set_touch_id_authentication_allowable_reuse_duration(Self, Double) -> Unit
+pub fn LAContext::set_version(Int64) -> Unit
+pub fn LAContext::static_class() -> @Objc2Runtime.Class?
+pub fn LAContext::superclass() -> @Objc2Runtime.Class
+pub fn LAContext::tap(Self, (Self) -> Unit) -> Self
+pub fn LAContext::to_string(Self) -> String
+pub fn LAContext::touch_id_authentication_allowable_reuse_duration(Self) -> Double
+pub fn LAContext::use_stored_accessor() -> Bool
+pub fn LAContext::version() -> Int64
+pub impl Eq for LAContext
+pub impl Hash for LAContext
+pub impl Show for LAContext
+pub impl @Foundation.IsNSObject for LAContext
+pub impl IsLAContext for LAContext
+pub impl @Objc2Runtime.ObjCObject for LAContext
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct LACredentialType(Int64)
+pub fn LACredentialType::application_password() -> Self
+pub fn LACredentialType::compare(Self, Self) -> Int32
+pub fn LACredentialType::equal(Self, Self) -> Bool
+pub fn LACredentialType::from_raw(Int64) -> Self
+pub fn LACredentialType::hash(Self) -> Int32
+pub fn LACredentialType::hash_combine(Self, Hasher) -> Unit
+pub fn LACredentialType::not_equal(Self, Self) -> Bool
+pub fn LACredentialType::op_ge(Self, Self) -> Bool
+pub fn LACredentialType::op_gt(Self, Self) -> Bool
+pub fn LACredentialType::op_le(Self, Self) -> Bool
+pub fn LACredentialType::op_lt(Self, Self) -> Bool
+pub fn LACredentialType::output(Self, &Logger) -> Unit
+pub fn LACredentialType::smart_card_pin() -> Self
+pub fn LACredentialType::to_raw(Self) -> Int64
+pub fn LACredentialType::to_repr(Self) -> @debug.Repr
+pub fn LACredentialType::to_string(Self) -> String
+pub impl Show for LACredentialType
+pub impl @Objc2Runtime.CEnum for LACredentialType
+
+pub struct LADomainState(@Objc2Runtime.Object)
+pub fn LADomainState::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn LADomainState::access_instance_variables_directly_available() -> Bool
+pub fn LADomainState::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn LADomainState::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn LADomainState::alloc_available() -> Bool
+pub fn LADomainState::as_ladomainstate(Self) -> Self
+pub fn LADomainState::as_nsobject(Self) -> @Foundation.NSObject
+pub fn LADomainState::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] LADomainState::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn LADomainState::automatically_notifies_observers_for_key_available() -> Bool
+pub fn LADomainState::biometry(Self) -> LADomainStateBiometry raise @Objc2Runtime.CocoaError
+pub fn LADomainState::biometry_available() -> Bool
+pub fn LADomainState::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn LADomainState::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn LADomainState::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn LADomainState::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] LADomainState::cast(S) -> Self?
+pub fn LADomainState::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn LADomainState::class_available() -> Bool
+pub fn LADomainState::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn LADomainState::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn LADomainState::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn LADomainState::class_for_keyed_unarchiver_available() -> Bool
+pub fn LADomainState::companion(Self) -> LADomainStateCompanion raise @Objc2Runtime.CocoaError
+pub fn LADomainState::companion_available() -> Bool
+pub fn LADomainState::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn LADomainState::conforms_to_protocol_available() -> Bool
+pub fn LADomainState::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn LADomainState::debug_description_available() -> Bool
+pub fn LADomainState::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn LADomainState::description_available() -> Bool
+pub fn LADomainState::equal(Self, Self) -> Bool
+pub fn LADomainState::from_object(@Objc2Runtime.Object) -> Self
+pub fn LADomainState::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn LADomainState::hash_available() -> Bool
+pub fn LADomainState::hash_combine(Self, Hasher) -> Unit
+pub fn LADomainState::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn LADomainState::initialize_available() -> Bool
+pub fn LADomainState::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn LADomainState::instance_method_signature_for_selector_available() -> Bool
+pub fn LADomainState::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn LADomainState::instances_respond_to_selector_available() -> Bool
+pub fn LADomainState::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn LADomainState::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] LADomainState::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn LADomainState::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn LADomainState::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn LADomainState::load_available() -> Bool
+pub fn LADomainState::not_equal(Self, Self) -> Bool
+pub fn LADomainState::output(Self, &Logger) -> Unit
+pub fn LADomainState::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn LADomainState::resolve_class_method_available() -> Bool
+pub fn LADomainState::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn LADomainState::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] LADomainState::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn LADomainState::set_keys_available() -> Bool
+pub fn LADomainState::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn LADomainState::set_version_available() -> Bool
+pub fn LADomainState::state_hash(Self) -> @Foundation.NSData? raise @Objc2Runtime.CocoaError
+pub fn LADomainState::state_hash_available() -> Bool
+pub fn LADomainState::static_class() -> @Objc2Runtime.Class?
+pub fn LADomainState::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn LADomainState::superclass_available() -> Bool
+pub fn LADomainState::tap(Self, (Self) -> Unit) -> Self
+pub fn LADomainState::to_string(Self) -> String
+pub fn LADomainState::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn LADomainState::use_stored_accessor_available() -> Bool
+pub fn LADomainState::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn LADomainState::version_available() -> Bool
+pub impl Eq for LADomainState
+pub impl Hash for LADomainState
+pub impl Show for LADomainState
+pub impl @Foundation.IsNSObject for LADomainState
+pub impl IsLADomainState for LADomainState
+pub impl @Objc2Runtime.ObjCObject for LADomainState
+
+pub struct LADomainStateBiometry(@Objc2Runtime.Object)
+pub fn LADomainStateBiometry::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn LADomainStateBiometry::access_instance_variables_directly_available() -> Bool
+pub fn LADomainStateBiometry::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn LADomainStateBiometry::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn LADomainStateBiometry::alloc_available() -> Bool
+pub fn LADomainStateBiometry::as_ladomainstatebiometry(Self) -> Self
+pub fn LADomainStateBiometry::as_nsobject(Self) -> @Foundation.NSObject
+pub fn LADomainStateBiometry::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] LADomainStateBiometry::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn LADomainStateBiometry::automatically_notifies_observers_for_key_available() -> Bool
+pub fn LADomainStateBiometry::biometry_type(Self) -> LABiometryType raise @Objc2Runtime.CocoaError
+pub fn LADomainStateBiometry::biometry_type_available() -> Bool
+pub fn LADomainStateBiometry::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn LADomainStateBiometry::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn LADomainStateBiometry::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn LADomainStateBiometry::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] LADomainStateBiometry::cast(S) -> Self?
+pub fn LADomainStateBiometry::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn LADomainStateBiometry::class_available() -> Bool
+pub fn LADomainStateBiometry::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn LADomainStateBiometry::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn LADomainStateBiometry::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn LADomainStateBiometry::class_for_keyed_unarchiver_available() -> Bool
+pub fn LADomainStateBiometry::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn LADomainStateBiometry::conforms_to_protocol_available() -> Bool
+pub fn LADomainStateBiometry::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn LADomainStateBiometry::debug_description_available() -> Bool
+pub fn LADomainStateBiometry::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn LADomainStateBiometry::description_available() -> Bool
+pub fn LADomainStateBiometry::equal(Self, Self) -> Bool
+pub fn LADomainStateBiometry::from_object(@Objc2Runtime.Object) -> Self
+pub fn LADomainStateBiometry::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn LADomainStateBiometry::hash_available() -> Bool
+pub fn LADomainStateBiometry::hash_combine(Self, Hasher) -> Unit
+pub fn LADomainStateBiometry::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn LADomainStateBiometry::initialize_available() -> Bool
+pub fn LADomainStateBiometry::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn LADomainStateBiometry::instance_method_signature_for_selector_available() -> Bool
+pub fn LADomainStateBiometry::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn LADomainStateBiometry::instances_respond_to_selector_available() -> Bool
+pub fn LADomainStateBiometry::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn LADomainStateBiometry::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] LADomainStateBiometry::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn LADomainStateBiometry::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn LADomainStateBiometry::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn LADomainStateBiometry::load_available() -> Bool
+pub fn LADomainStateBiometry::not_equal(Self, Self) -> Bool
+pub fn LADomainStateBiometry::output(Self, &Logger) -> Unit
+pub fn LADomainStateBiometry::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn LADomainStateBiometry::resolve_class_method_available() -> Bool
+pub fn LADomainStateBiometry::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn LADomainStateBiometry::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] LADomainStateBiometry::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn LADomainStateBiometry::set_keys_available() -> Bool
+pub fn LADomainStateBiometry::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn LADomainStateBiometry::set_version_available() -> Bool
+pub fn LADomainStateBiometry::state_hash(Self) -> @Foundation.NSData? raise @Objc2Runtime.CocoaError
+pub fn LADomainStateBiometry::state_hash_available() -> Bool
+pub fn LADomainStateBiometry::static_class() -> @Objc2Runtime.Class?
+pub fn LADomainStateBiometry::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn LADomainStateBiometry::superclass_available() -> Bool
+pub fn LADomainStateBiometry::tap(Self, (Self) -> Unit) -> Self
+pub fn LADomainStateBiometry::to_string(Self) -> String
+pub fn LADomainStateBiometry::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn LADomainStateBiometry::use_stored_accessor_available() -> Bool
+pub fn LADomainStateBiometry::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn LADomainStateBiometry::version_available() -> Bool
+pub impl Eq for LADomainStateBiometry
+pub impl Hash for LADomainStateBiometry
+pub impl Show for LADomainStateBiometry
+pub impl @Foundation.IsNSObject for LADomainStateBiometry
+pub impl IsLADomainStateBiometry for LADomainStateBiometry
+pub impl @Objc2Runtime.ObjCObject for LADomainStateBiometry
+
+pub struct LADomainStateCompanion(@Objc2Runtime.Object)
+pub fn LADomainStateCompanion::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn LADomainStateCompanion::access_instance_variables_directly_available() -> Bool
+pub fn LADomainStateCompanion::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn LADomainStateCompanion::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn LADomainStateCompanion::alloc_available() -> Bool
+pub fn LADomainStateCompanion::as_ladomainstatecompanion(Self) -> Self
+pub fn LADomainStateCompanion::as_nsobject(Self) -> @Foundation.NSObject
+pub fn LADomainStateCompanion::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] LADomainStateCompanion::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn LADomainStateCompanion::automatically_notifies_observers_for_key_available() -> Bool
+pub fn LADomainStateCompanion::available_companion_types(Self) -> @Foundation.NSSetOf[@Foundation.NSNumber] raise @Objc2Runtime.CocoaError
+pub fn LADomainStateCompanion::available_companion_types_available() -> Bool
+pub fn LADomainStateCompanion::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn LADomainStateCompanion::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn LADomainStateCompanion::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn LADomainStateCompanion::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] LADomainStateCompanion::cast(S) -> Self?
+pub fn LADomainStateCompanion::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn LADomainStateCompanion::class_available() -> Bool
+pub fn LADomainStateCompanion::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn LADomainStateCompanion::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn LADomainStateCompanion::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn LADomainStateCompanion::class_for_keyed_unarchiver_available() -> Bool
+pub fn LADomainStateCompanion::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn LADomainStateCompanion::conforms_to_protocol_available() -> Bool
+pub fn LADomainStateCompanion::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn LADomainStateCompanion::debug_description_available() -> Bool
+pub fn LADomainStateCompanion::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn LADomainStateCompanion::description_available() -> Bool
+pub fn LADomainStateCompanion::equal(Self, Self) -> Bool
+pub fn LADomainStateCompanion::from_object(@Objc2Runtime.Object) -> Self
+pub fn LADomainStateCompanion::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn LADomainStateCompanion::hash_available() -> Bool
+pub fn LADomainStateCompanion::hash_combine(Self, Hasher) -> Unit
+pub fn LADomainStateCompanion::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn LADomainStateCompanion::initialize_available() -> Bool
+pub fn LADomainStateCompanion::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn LADomainStateCompanion::instance_method_signature_for_selector_available() -> Bool
+pub fn LADomainStateCompanion::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn LADomainStateCompanion::instances_respond_to_selector_available() -> Bool
+pub fn LADomainStateCompanion::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn LADomainStateCompanion::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] LADomainStateCompanion::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn LADomainStateCompanion::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn LADomainStateCompanion::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn LADomainStateCompanion::load_available() -> Bool
+pub fn LADomainStateCompanion::not_equal(Self, Self) -> Bool
+pub fn LADomainStateCompanion::output(Self, &Logger) -> Unit
+pub fn LADomainStateCompanion::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn LADomainStateCompanion::resolve_class_method_available() -> Bool
+pub fn LADomainStateCompanion::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn LADomainStateCompanion::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] LADomainStateCompanion::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn LADomainStateCompanion::set_keys_available() -> Bool
+pub fn LADomainStateCompanion::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn LADomainStateCompanion::set_version_available() -> Bool
+pub fn LADomainStateCompanion::state_hash(Self) -> @Foundation.NSData? raise @Objc2Runtime.CocoaError
+pub fn LADomainStateCompanion::state_hash_available() -> Bool
+pub fn LADomainStateCompanion::state_hash_for_companion_type(Self, LACompanionType) -> @Foundation.NSData? raise @Objc2Runtime.CocoaError
+pub fn LADomainStateCompanion::state_hash_for_companion_type_available() -> Bool
+pub fn LADomainStateCompanion::static_class() -> @Objc2Runtime.Class?
+pub fn LADomainStateCompanion::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn LADomainStateCompanion::superclass_available() -> Bool
+pub fn LADomainStateCompanion::tap(Self, (Self) -> Unit) -> Self
+pub fn LADomainStateCompanion::to_string(Self) -> String
+pub fn LADomainStateCompanion::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn LADomainStateCompanion::use_stored_accessor_available() -> Bool
+pub fn LADomainStateCompanion::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn LADomainStateCompanion::version_available() -> Bool
+pub impl Eq for LADomainStateCompanion
+pub impl Hash for LADomainStateCompanion
+pub impl Show for LADomainStateCompanion
+pub impl @Foundation.IsNSObject for LADomainStateCompanion
+pub impl IsLADomainStateCompanion for LADomainStateCompanion
+pub impl @Objc2Runtime.ObjCObject for LADomainStateCompanion
+
+pub struct LAEnvironment(@Objc2Runtime.Object)
+pub fn LAEnvironment::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn LAEnvironment::access_instance_variables_directly_available() -> Bool
+pub fn LAEnvironment::add_observer(Self, LAEnvironmentObserver) -> Unit raise @Objc2Runtime.CocoaError
+pub fn LAEnvironment::add_observer_available() -> Bool
+pub fn LAEnvironment::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn LAEnvironment::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn LAEnvironment::alloc_available() -> Bool
+pub fn LAEnvironment::as_laenvironment(Self) -> Self
+pub fn LAEnvironment::as_nsobject(Self) -> @Foundation.NSObject
+pub fn LAEnvironment::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] LAEnvironment::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn LAEnvironment::automatically_notifies_observers_for_key_available() -> Bool
+pub fn LAEnvironment::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn LAEnvironment::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn LAEnvironment::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn LAEnvironment::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] LAEnvironment::cast(S) -> Self?
+pub fn LAEnvironment::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn LAEnvironment::class_available() -> Bool
+pub fn LAEnvironment::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn LAEnvironment::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn LAEnvironment::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn LAEnvironment::class_for_keyed_unarchiver_available() -> Bool
+pub fn LAEnvironment::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn LAEnvironment::conforms_to_protocol_available() -> Bool
+pub fn LAEnvironment::current_user() -> Self raise @Objc2Runtime.CocoaError
+pub fn LAEnvironment::current_user_available() -> Bool
+pub fn LAEnvironment::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn LAEnvironment::debug_description_available() -> Bool
+pub fn LAEnvironment::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn LAEnvironment::description_available() -> Bool
+pub fn LAEnvironment::equal(Self, Self) -> Bool
+pub fn LAEnvironment::from_object(@Objc2Runtime.Object) -> Self
+pub fn LAEnvironment::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn LAEnvironment::hash_available() -> Bool
+pub fn LAEnvironment::hash_combine(Self, Hasher) -> Unit
+pub fn LAEnvironment::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn LAEnvironment::initialize_available() -> Bool
+pub fn LAEnvironment::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn LAEnvironment::instance_method_signature_for_selector_available() -> Bool
+pub fn LAEnvironment::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn LAEnvironment::instances_respond_to_selector_available() -> Bool
+pub fn LAEnvironment::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn LAEnvironment::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] LAEnvironment::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn LAEnvironment::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn LAEnvironment::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn LAEnvironment::load_available() -> Bool
+pub fn LAEnvironment::not_equal(Self, Self) -> Bool
+pub fn LAEnvironment::output(Self, &Logger) -> Unit
+pub fn LAEnvironment::remove_observer(Self, LAEnvironmentObserver) -> Unit raise @Objc2Runtime.CocoaError
+pub fn LAEnvironment::remove_observer_available() -> Bool
+pub fn LAEnvironment::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn LAEnvironment::resolve_class_method_available() -> Bool
+pub fn LAEnvironment::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn LAEnvironment::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] LAEnvironment::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn LAEnvironment::set_keys_available() -> Bool
+pub fn LAEnvironment::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn LAEnvironment::set_version_available() -> Bool
+pub fn LAEnvironment::state(Self) -> LAEnvironmentState raise @Objc2Runtime.CocoaError
+pub fn LAEnvironment::state_available() -> Bool
+pub fn LAEnvironment::static_class() -> @Objc2Runtime.Class?
+pub fn LAEnvironment::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn LAEnvironment::superclass_available() -> Bool
+pub fn LAEnvironment::tap(Self, (Self) -> Unit) -> Self
+pub fn LAEnvironment::to_string(Self) -> String
+pub fn LAEnvironment::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn LAEnvironment::use_stored_accessor_available() -> Bool
+pub fn LAEnvironment::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn LAEnvironment::version_available() -> Bool
+pub impl Eq for LAEnvironment
+pub impl Hash for LAEnvironment
+pub impl Show for LAEnvironment
+pub impl @Foundation.IsNSObject for LAEnvironment
+pub impl IsLAEnvironment for LAEnvironment
+pub impl @Objc2Runtime.ObjCObject for LAEnvironment
+
+pub struct LAEnvironmentMechanism(@Objc2Runtime.Object)
+pub fn LAEnvironmentMechanism::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanism::access_instance_variables_directly_available() -> Bool
+pub fn LAEnvironmentMechanism::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn LAEnvironmentMechanism::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanism::alloc_available() -> Bool
+pub fn LAEnvironmentMechanism::as_laenvironmentmechanism(Self) -> Self
+pub fn LAEnvironmentMechanism::as_nsobject(Self) -> @Foundation.NSObject
+pub fn LAEnvironmentMechanism::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] LAEnvironmentMechanism::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanism::automatically_notifies_observers_for_key_available() -> Bool
+pub fn LAEnvironmentMechanism::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanism::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn LAEnvironmentMechanism::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanism::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] LAEnvironmentMechanism::cast(S) -> Self?
+pub fn LAEnvironmentMechanism::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanism::class_available() -> Bool
+pub fn LAEnvironmentMechanism::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanism::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn LAEnvironmentMechanism::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanism::class_for_keyed_unarchiver_available() -> Bool
+pub fn LAEnvironmentMechanism::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanism::conforms_to_protocol_available() -> Bool
+pub fn LAEnvironmentMechanism::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanism::debug_description_available() -> Bool
+pub fn LAEnvironmentMechanism::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanism::description_available() -> Bool
+pub fn LAEnvironmentMechanism::equal(Self, Self) -> Bool
+pub fn LAEnvironmentMechanism::from_object(@Objc2Runtime.Object) -> Self
+pub fn LAEnvironmentMechanism::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanism::hash_available() -> Bool
+pub fn LAEnvironmentMechanism::hash_combine(Self, Hasher) -> Unit
+pub fn LAEnvironmentMechanism::icon_system_name(Self) -> String raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanism::icon_system_name_available() -> Bool
+pub fn LAEnvironmentMechanism::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanism::initialize_available() -> Bool
+pub fn LAEnvironmentMechanism::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanism::instance_method_signature_for_selector_available() -> Bool
+pub fn LAEnvironmentMechanism::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanism::instances_respond_to_selector_available() -> Bool
+pub fn LAEnvironmentMechanism::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanism::is_subclass_of_class_available() -> Bool
+pub fn LAEnvironmentMechanism::is_usable(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanism::is_usable_available() -> Bool
+pub fn[S : @Foundation.ToNSString] LAEnvironmentMechanism::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanism::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn LAEnvironmentMechanism::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanism::load_available() -> Bool
+pub fn LAEnvironmentMechanism::localized_name(Self) -> String raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanism::localized_name_available() -> Bool
+pub fn LAEnvironmentMechanism::not_equal(Self, Self) -> Bool
+pub fn LAEnvironmentMechanism::output(Self, &Logger) -> Unit
+pub fn LAEnvironmentMechanism::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanism::resolve_class_method_available() -> Bool
+pub fn LAEnvironmentMechanism::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanism::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] LAEnvironmentMechanism::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanism::set_keys_available() -> Bool
+pub fn LAEnvironmentMechanism::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanism::set_version_available() -> Bool
+pub fn LAEnvironmentMechanism::static_class() -> @Objc2Runtime.Class?
+pub fn LAEnvironmentMechanism::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanism::superclass_available() -> Bool
+pub fn LAEnvironmentMechanism::tap(Self, (Self) -> Unit) -> Self
+pub fn LAEnvironmentMechanism::to_string(Self) -> String
+pub fn LAEnvironmentMechanism::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanism::use_stored_accessor_available() -> Bool
+pub fn LAEnvironmentMechanism::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanism::version_available() -> Bool
+pub impl Eq for LAEnvironmentMechanism
+pub impl Hash for LAEnvironmentMechanism
+pub impl Show for LAEnvironmentMechanism
+pub impl @Foundation.IsNSObject for LAEnvironmentMechanism
+pub impl IsLAEnvironmentMechanism for LAEnvironmentMechanism
+pub impl @Objc2Runtime.ObjCObject for LAEnvironmentMechanism
+
+pub struct LAEnvironmentMechanismBiometry(@Objc2Runtime.Object)
+pub fn LAEnvironmentMechanismBiometry::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismBiometry::access_instance_variables_directly_available() -> Bool
+pub fn LAEnvironmentMechanismBiometry::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn LAEnvironmentMechanismBiometry::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismBiometry::alloc_available() -> Bool
+pub fn LAEnvironmentMechanismBiometry::as_laenvironmentmechanism(Self) -> LAEnvironmentMechanism
+pub fn LAEnvironmentMechanismBiometry::as_laenvironmentmechanismbiometry(Self) -> Self
+pub fn LAEnvironmentMechanismBiometry::as_nsobject(Self) -> @Foundation.NSObject
+pub fn LAEnvironmentMechanismBiometry::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] LAEnvironmentMechanismBiometry::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismBiometry::automatically_notifies_observers_for_key_available() -> Bool
+pub fn LAEnvironmentMechanismBiometry::biometry_type(Self) -> LABiometryType raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismBiometry::biometry_type_available() -> Bool
+pub fn LAEnvironmentMechanismBiometry::built_in_sensor_inaccessible(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismBiometry::built_in_sensor_inaccessible_available() -> Bool
+pub fn LAEnvironmentMechanismBiometry::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismBiometry::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn LAEnvironmentMechanismBiometry::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismBiometry::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] LAEnvironmentMechanismBiometry::cast(S) -> Self?
+pub fn LAEnvironmentMechanismBiometry::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismBiometry::class_available() -> Bool
+pub fn LAEnvironmentMechanismBiometry::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismBiometry::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn LAEnvironmentMechanismBiometry::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismBiometry::class_for_keyed_unarchiver_available() -> Bool
+pub fn LAEnvironmentMechanismBiometry::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismBiometry::conforms_to_protocol_available() -> Bool
+pub fn LAEnvironmentMechanismBiometry::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismBiometry::debug_description_available() -> Bool
+pub fn LAEnvironmentMechanismBiometry::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismBiometry::description_available() -> Bool
+pub fn LAEnvironmentMechanismBiometry::equal(Self, Self) -> Bool
+pub fn LAEnvironmentMechanismBiometry::from_object(@Objc2Runtime.Object) -> Self
+pub fn LAEnvironmentMechanismBiometry::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismBiometry::hash_available() -> Bool
+pub fn LAEnvironmentMechanismBiometry::hash_combine(Self, Hasher) -> Unit
+pub fn LAEnvironmentMechanismBiometry::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismBiometry::init_available() -> Bool
+pub fn LAEnvironmentMechanismBiometry::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismBiometry::initialize_available() -> Bool
+pub fn LAEnvironmentMechanismBiometry::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismBiometry::instance_method_signature_for_selector_available() -> Bool
+pub fn LAEnvironmentMechanismBiometry::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismBiometry::instances_respond_to_selector_available() -> Bool
+pub fn LAEnvironmentMechanismBiometry::is_enrolled(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismBiometry::is_enrolled_available() -> Bool
+pub fn LAEnvironmentMechanismBiometry::is_locked_out(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismBiometry::is_locked_out_available() -> Bool
+pub fn LAEnvironmentMechanismBiometry::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismBiometry::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] LAEnvironmentMechanismBiometry::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismBiometry::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn LAEnvironmentMechanismBiometry::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismBiometry::load_available() -> Bool
+pub fn LAEnvironmentMechanismBiometry::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismBiometry::new_available() -> Bool
+pub fn LAEnvironmentMechanismBiometry::not_equal(Self, Self) -> Bool
+pub fn LAEnvironmentMechanismBiometry::output(Self, &Logger) -> Unit
+pub fn LAEnvironmentMechanismBiometry::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismBiometry::resolve_class_method_available() -> Bool
+pub fn LAEnvironmentMechanismBiometry::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismBiometry::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] LAEnvironmentMechanismBiometry::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismBiometry::set_keys_available() -> Bool
+pub fn LAEnvironmentMechanismBiometry::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismBiometry::set_version_available() -> Bool
+pub fn LAEnvironmentMechanismBiometry::state_hash(Self) -> @Foundation.NSData raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismBiometry::state_hash_available() -> Bool
+pub fn LAEnvironmentMechanismBiometry::static_class() -> @Objc2Runtime.Class?
+pub fn LAEnvironmentMechanismBiometry::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismBiometry::superclass_available() -> Bool
+pub fn LAEnvironmentMechanismBiometry::tap(Self, (Self) -> Unit) -> Self
+pub fn LAEnvironmentMechanismBiometry::to_string(Self) -> String
+pub fn LAEnvironmentMechanismBiometry::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismBiometry::use_stored_accessor_available() -> Bool
+pub fn LAEnvironmentMechanismBiometry::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismBiometry::version_available() -> Bool
+pub impl Eq for LAEnvironmentMechanismBiometry
+pub impl Hash for LAEnvironmentMechanismBiometry
+pub impl Show for LAEnvironmentMechanismBiometry
+pub impl @Foundation.IsNSObject for LAEnvironmentMechanismBiometry
+pub impl IsLAEnvironmentMechanism for LAEnvironmentMechanismBiometry
+pub impl IsLAEnvironmentMechanismBiometry for LAEnvironmentMechanismBiometry
+pub impl @Objc2Runtime.ObjCObject for LAEnvironmentMechanismBiometry
+
+pub struct LAEnvironmentMechanismCompanion(@Objc2Runtime.Object)
+pub fn LAEnvironmentMechanismCompanion::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismCompanion::access_instance_variables_directly_available() -> Bool
+pub fn LAEnvironmentMechanismCompanion::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn LAEnvironmentMechanismCompanion::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismCompanion::alloc_available() -> Bool
+pub fn LAEnvironmentMechanismCompanion::as_laenvironmentmechanism(Self) -> LAEnvironmentMechanism
+pub fn LAEnvironmentMechanismCompanion::as_laenvironmentmechanismcompanion(Self) -> Self
+pub fn LAEnvironmentMechanismCompanion::as_nsobject(Self) -> @Foundation.NSObject
+pub fn LAEnvironmentMechanismCompanion::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] LAEnvironmentMechanismCompanion::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismCompanion::automatically_notifies_observers_for_key_available() -> Bool
+pub fn LAEnvironmentMechanismCompanion::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismCompanion::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn LAEnvironmentMechanismCompanion::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismCompanion::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] LAEnvironmentMechanismCompanion::cast(S) -> Self?
+pub fn LAEnvironmentMechanismCompanion::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismCompanion::class_available() -> Bool
+pub fn LAEnvironmentMechanismCompanion::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismCompanion::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn LAEnvironmentMechanismCompanion::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismCompanion::class_for_keyed_unarchiver_available() -> Bool
+pub fn LAEnvironmentMechanismCompanion::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismCompanion::conforms_to_protocol_available() -> Bool
+pub fn LAEnvironmentMechanismCompanion::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismCompanion::debug_description_available() -> Bool
+pub fn LAEnvironmentMechanismCompanion::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismCompanion::description_available() -> Bool
+pub fn LAEnvironmentMechanismCompanion::equal(Self, Self) -> Bool
+pub fn LAEnvironmentMechanismCompanion::from_object(@Objc2Runtime.Object) -> Self
+pub fn LAEnvironmentMechanismCompanion::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismCompanion::hash_available() -> Bool
+pub fn LAEnvironmentMechanismCompanion::hash_combine(Self, Hasher) -> Unit
+pub fn LAEnvironmentMechanismCompanion::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismCompanion::init_available() -> Bool
+pub fn LAEnvironmentMechanismCompanion::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismCompanion::initialize_available() -> Bool
+pub fn LAEnvironmentMechanismCompanion::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismCompanion::instance_method_signature_for_selector_available() -> Bool
+pub fn LAEnvironmentMechanismCompanion::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismCompanion::instances_respond_to_selector_available() -> Bool
+pub fn LAEnvironmentMechanismCompanion::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismCompanion::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] LAEnvironmentMechanismCompanion::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismCompanion::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn LAEnvironmentMechanismCompanion::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismCompanion::load_available() -> Bool
+pub fn LAEnvironmentMechanismCompanion::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismCompanion::new_available() -> Bool
+pub fn LAEnvironmentMechanismCompanion::not_equal(Self, Self) -> Bool
+pub fn LAEnvironmentMechanismCompanion::output(Self, &Logger) -> Unit
+pub fn LAEnvironmentMechanismCompanion::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismCompanion::resolve_class_method_available() -> Bool
+pub fn LAEnvironmentMechanismCompanion::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismCompanion::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] LAEnvironmentMechanismCompanion::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismCompanion::set_keys_available() -> Bool
+pub fn LAEnvironmentMechanismCompanion::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismCompanion::set_version_available() -> Bool
+pub fn LAEnvironmentMechanismCompanion::state_hash(Self) -> @Foundation.NSData? raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismCompanion::state_hash_available() -> Bool
+pub fn LAEnvironmentMechanismCompanion::static_class() -> @Objc2Runtime.Class?
+pub fn LAEnvironmentMechanismCompanion::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismCompanion::superclass_available() -> Bool
+pub fn LAEnvironmentMechanismCompanion::tap(Self, (Self) -> Unit) -> Self
+pub fn LAEnvironmentMechanismCompanion::to_string(Self) -> String
+pub fn LAEnvironmentMechanismCompanion::type_(Self) -> LACompanionType raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismCompanion::type__available() -> Bool
+pub fn LAEnvironmentMechanismCompanion::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismCompanion::use_stored_accessor_available() -> Bool
+pub fn LAEnvironmentMechanismCompanion::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismCompanion::version_available() -> Bool
+pub impl Eq for LAEnvironmentMechanismCompanion
+pub impl Hash for LAEnvironmentMechanismCompanion
+pub impl Show for LAEnvironmentMechanismCompanion
+pub impl @Foundation.IsNSObject for LAEnvironmentMechanismCompanion
+pub impl IsLAEnvironmentMechanism for LAEnvironmentMechanismCompanion
+pub impl IsLAEnvironmentMechanismCompanion for LAEnvironmentMechanismCompanion
+pub impl @Objc2Runtime.ObjCObject for LAEnvironmentMechanismCompanion
+
+pub struct LAEnvironmentMechanismUserPassword(@Objc2Runtime.Object)
+pub fn LAEnvironmentMechanismUserPassword::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismUserPassword::access_instance_variables_directly_available() -> Bool
+pub fn LAEnvironmentMechanismUserPassword::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn LAEnvironmentMechanismUserPassword::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismUserPassword::alloc_available() -> Bool
+pub fn LAEnvironmentMechanismUserPassword::as_laenvironmentmechanism(Self) -> LAEnvironmentMechanism
+pub fn LAEnvironmentMechanismUserPassword::as_laenvironmentmechanismuserpassword(Self) -> Self
+pub fn LAEnvironmentMechanismUserPassword::as_nsobject(Self) -> @Foundation.NSObject
+pub fn LAEnvironmentMechanismUserPassword::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] LAEnvironmentMechanismUserPassword::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismUserPassword::automatically_notifies_observers_for_key_available() -> Bool
+pub fn LAEnvironmentMechanismUserPassword::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismUserPassword::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn LAEnvironmentMechanismUserPassword::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismUserPassword::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] LAEnvironmentMechanismUserPassword::cast(S) -> Self?
+pub fn LAEnvironmentMechanismUserPassword::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismUserPassword::class_available() -> Bool
+pub fn LAEnvironmentMechanismUserPassword::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismUserPassword::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn LAEnvironmentMechanismUserPassword::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismUserPassword::class_for_keyed_unarchiver_available() -> Bool
+pub fn LAEnvironmentMechanismUserPassword::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismUserPassword::conforms_to_protocol_available() -> Bool
+pub fn LAEnvironmentMechanismUserPassword::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismUserPassword::debug_description_available() -> Bool
+pub fn LAEnvironmentMechanismUserPassword::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismUserPassword::description_available() -> Bool
+pub fn LAEnvironmentMechanismUserPassword::equal(Self, Self) -> Bool
+pub fn LAEnvironmentMechanismUserPassword::from_object(@Objc2Runtime.Object) -> Self
+pub fn LAEnvironmentMechanismUserPassword::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismUserPassword::hash_available() -> Bool
+pub fn LAEnvironmentMechanismUserPassword::hash_combine(Self, Hasher) -> Unit
+pub fn LAEnvironmentMechanismUserPassword::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismUserPassword::init_available() -> Bool
+pub fn LAEnvironmentMechanismUserPassword::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismUserPassword::initialize_available() -> Bool
+pub fn LAEnvironmentMechanismUserPassword::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismUserPassword::instance_method_signature_for_selector_available() -> Bool
+pub fn LAEnvironmentMechanismUserPassword::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismUserPassword::instances_respond_to_selector_available() -> Bool
+pub fn LAEnvironmentMechanismUserPassword::is_set(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismUserPassword::is_set_available() -> Bool
+pub fn LAEnvironmentMechanismUserPassword::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismUserPassword::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] LAEnvironmentMechanismUserPassword::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismUserPassword::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn LAEnvironmentMechanismUserPassword::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismUserPassword::load_available() -> Bool
+pub fn LAEnvironmentMechanismUserPassword::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismUserPassword::new_available() -> Bool
+pub fn LAEnvironmentMechanismUserPassword::not_equal(Self, Self) -> Bool
+pub fn LAEnvironmentMechanismUserPassword::output(Self, &Logger) -> Unit
+pub fn LAEnvironmentMechanismUserPassword::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismUserPassword::resolve_class_method_available() -> Bool
+pub fn LAEnvironmentMechanismUserPassword::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismUserPassword::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] LAEnvironmentMechanismUserPassword::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismUserPassword::set_keys_available() -> Bool
+pub fn LAEnvironmentMechanismUserPassword::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismUserPassword::set_version_available() -> Bool
+pub fn LAEnvironmentMechanismUserPassword::static_class() -> @Objc2Runtime.Class?
+pub fn LAEnvironmentMechanismUserPassword::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismUserPassword::superclass_available() -> Bool
+pub fn LAEnvironmentMechanismUserPassword::tap(Self, (Self) -> Unit) -> Self
+pub fn LAEnvironmentMechanismUserPassword::to_string(Self) -> String
+pub fn LAEnvironmentMechanismUserPassword::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismUserPassword::use_stored_accessor_available() -> Bool
+pub fn LAEnvironmentMechanismUserPassword::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentMechanismUserPassword::version_available() -> Bool
+pub impl Eq for LAEnvironmentMechanismUserPassword
+pub impl Hash for LAEnvironmentMechanismUserPassword
+pub impl Show for LAEnvironmentMechanismUserPassword
+pub impl @Foundation.IsNSObject for LAEnvironmentMechanismUserPassword
+pub impl IsLAEnvironmentMechanism for LAEnvironmentMechanismUserPassword
+pub impl IsLAEnvironmentMechanismUserPassword for LAEnvironmentMechanismUserPassword
+pub impl @Objc2Runtime.ObjCObject for LAEnvironmentMechanismUserPassword
+
+pub struct LAEnvironmentObserver(@Objc2Runtime.Object)
+pub fn LAEnvironmentObserver::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn LAEnvironmentObserver::as_laenvironmentobserver(Self) -> Self
+pub fn LAEnvironmentObserver::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] LAEnvironmentObserver::cast(S) -> Self?
+pub fn LAEnvironmentObserver::environment(Self, LAEnvironment, state_did_change_from_old_state~ : LAEnvironmentState) -> Unit raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentObserver::environment_available() -> Bool
+pub fn LAEnvironmentObserver::equal(Self, Self) -> Bool
+pub fn LAEnvironmentObserver::from_object(@Objc2Runtime.Object) -> Self
+pub fn LAEnvironmentObserver::hash(Self) -> Int32
+pub fn LAEnvironmentObserver::hash_combine(Self, Hasher) -> Unit
+pub fn LAEnvironmentObserver::not_equal(Self, Self) -> Bool
+pub fn LAEnvironmentObserver::on_state_did_change_from_old_state(@Objc2Runtime.ClassDecl, (Self, LAEnvironment, LAEnvironmentState) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn LAEnvironmentObserver::output(Self, &Logger) -> Unit
+pub fn LAEnvironmentObserver::static_class() -> @Objc2Runtime.Class?
+pub fn LAEnvironmentObserver::tap(Self, (Self) -> Unit) -> Self
+pub fn LAEnvironmentObserver::to_string(Self) -> String
+pub impl Eq for LAEnvironmentObserver
+pub impl Hash for LAEnvironmentObserver
+pub impl Show for LAEnvironmentObserver
+pub impl IsLAEnvironmentObserver for LAEnvironmentObserver
+pub impl @Objc2Runtime.ObjCObject for LAEnvironmentObserver
+
+pub struct LAEnvironmentState(@Objc2Runtime.Object)
+pub fn LAEnvironmentState::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentState::access_instance_variables_directly_available() -> Bool
+pub fn LAEnvironmentState::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn LAEnvironmentState::all_mechanisms(Self) -> @Foundation.NSArrayOf[LAEnvironmentMechanism] raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentState::all_mechanisms_available() -> Bool
+pub fn LAEnvironmentState::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentState::alloc_available() -> Bool
+pub fn LAEnvironmentState::as_laenvironmentstate(Self) -> Self
+pub fn LAEnvironmentState::as_nsobject(Self) -> @Foundation.NSObject
+pub fn LAEnvironmentState::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] LAEnvironmentState::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentState::automatically_notifies_observers_for_key_available() -> Bool
+pub fn LAEnvironmentState::biometry(Self) -> LAEnvironmentMechanismBiometry? raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentState::biometry_available() -> Bool
+pub fn LAEnvironmentState::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentState::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn LAEnvironmentState::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentState::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] LAEnvironmentState::cast(S) -> Self?
+pub fn LAEnvironmentState::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentState::class_available() -> Bool
+pub fn LAEnvironmentState::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentState::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn LAEnvironmentState::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentState::class_for_keyed_unarchiver_available() -> Bool
+pub fn LAEnvironmentState::companions(Self) -> @Foundation.NSArrayOf[LAEnvironmentMechanismCompanion] raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentState::companions_available() -> Bool
+pub fn LAEnvironmentState::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentState::conforms_to_protocol_available() -> Bool
+pub fn LAEnvironmentState::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentState::debug_description_available() -> Bool
+pub fn LAEnvironmentState::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentState::description_available() -> Bool
+pub fn LAEnvironmentState::equal(Self, Self) -> Bool
+pub fn LAEnvironmentState::from_object(@Objc2Runtime.Object) -> Self
+pub fn LAEnvironmentState::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentState::hash_available() -> Bool
+pub fn LAEnvironmentState::hash_combine(Self, Hasher) -> Unit
+pub fn LAEnvironmentState::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentState::initialize_available() -> Bool
+pub fn LAEnvironmentState::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentState::instance_method_signature_for_selector_available() -> Bool
+pub fn LAEnvironmentState::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentState::instances_respond_to_selector_available() -> Bool
+pub fn LAEnvironmentState::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentState::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] LAEnvironmentState::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentState::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn LAEnvironmentState::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentState::load_available() -> Bool
+pub fn LAEnvironmentState::not_equal(Self, Self) -> Bool
+pub fn LAEnvironmentState::output(Self, &Logger) -> Unit
+pub fn LAEnvironmentState::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentState::resolve_class_method_available() -> Bool
+pub fn LAEnvironmentState::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentState::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] LAEnvironmentState::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentState::set_keys_available() -> Bool
+pub fn LAEnvironmentState::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentState::set_version_available() -> Bool
+pub fn LAEnvironmentState::static_class() -> @Objc2Runtime.Class?
+pub fn LAEnvironmentState::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentState::superclass_available() -> Bool
+pub fn LAEnvironmentState::tap(Self, (Self) -> Unit) -> Self
+pub fn LAEnvironmentState::to_string(Self) -> String
+pub fn LAEnvironmentState::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentState::use_stored_accessor_available() -> Bool
+pub fn LAEnvironmentState::user_password(Self) -> LAEnvironmentMechanismUserPassword? raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentState::user_password_available() -> Bool
+pub fn LAEnvironmentState::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn LAEnvironmentState::version_available() -> Bool
+pub impl Eq for LAEnvironmentState
+pub impl Hash for LAEnvironmentState
+pub impl Show for LAEnvironmentState
+pub impl @Foundation.IsNSObject for LAEnvironmentState
+pub impl IsLAEnvironmentState for LAEnvironmentState
+pub impl @Objc2Runtime.ObjCObject for LAEnvironmentState
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct LAError(Int64)
+pub fn LAError::app_cancel() -> Self
+pub fn LAError::authentication_failed() -> Self
+pub fn LAError::biometry_disconnected() -> Self
+pub fn LAError::biometry_lockout() -> Self
+pub fn LAError::biometry_not_available() -> Self
+pub fn LAError::biometry_not_enrolled() -> Self
+pub fn LAError::biometry_not_paired() -> Self
+pub fn LAError::companion_not_available() -> Self
+pub fn LAError::compare(Self, Self) -> Int32
+pub fn LAError::equal(Self, Self) -> Bool
+pub fn LAError::from_raw(Int64) -> Self
+pub fn LAError::hash(Self) -> Int32
+pub fn LAError::hash_combine(Self, Hasher) -> Unit
+pub fn LAError::invalid_context() -> Self
+pub fn LAError::invalid_dimensions() -> Self
+pub fn LAError::not_equal(Self, Self) -> Bool
+pub fn LAError::not_interactive() -> Self
+pub fn LAError::op_ge(Self, Self) -> Bool
+pub fn LAError::op_gt(Self, Self) -> Bool
+pub fn LAError::op_le(Self, Self) -> Bool
+pub fn LAError::op_lt(Self, Self) -> Bool
+pub fn LAError::output(Self, &Logger) -> Unit
+pub fn LAError::passcode_not_set() -> Self
+pub fn LAError::system_cancel() -> Self
+pub fn LAError::to_raw(Self) -> Int64
+pub fn LAError::to_repr(Self) -> @debug.Repr
+pub fn LAError::to_string(Self) -> String
+pub fn LAError::touch_id_lockout() -> Self
+pub fn LAError::touch_id_not_available() -> Self
+pub fn LAError::touch_id_not_enrolled() -> Self
+pub fn LAError::user_cancel() -> Self
+pub fn LAError::user_fallback() -> Self
+pub fn LAError::watch_not_available() -> Self
+pub impl Show for LAError
+pub impl @Objc2Runtime.CEnum for LAError
+
+pub struct LAPersistedRight(@Objc2Runtime.Object)
+pub fn LAPersistedRight::access_instance_variables_directly() -> Bool
+pub fn LAPersistedRight::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn LAPersistedRight::alloc() -> Self
+pub fn LAPersistedRight::as_lapersistedright(Self) -> Self
+pub fn LAPersistedRight::as_laright(Self) -> LARight
+pub fn LAPersistedRight::as_nsobject(Self) -> @Foundation.NSObject
+pub fn LAPersistedRight::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] LAPersistedRight::automatically_notifies_observers_for_key(S) -> Bool
+pub fn LAPersistedRight::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn LAPersistedRight::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] LAPersistedRight::cast(S) -> Self?
+pub fn LAPersistedRight::class() -> @Objc2Runtime.Class
+pub fn LAPersistedRight::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn LAPersistedRight::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn LAPersistedRight::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn LAPersistedRight::debug_description() -> String?
+pub fn LAPersistedRight::description() -> String?
+pub fn LAPersistedRight::equal(Self, Self) -> Bool
+pub fn LAPersistedRight::from_object(@Objc2Runtime.Object) -> Self
+pub fn LAPersistedRight::hash() -> UInt64
+pub fn LAPersistedRight::hash_combine(Self, Hasher) -> Unit
+pub fn LAPersistedRight::init_with_requirement(Self, LAAuthenticationRequirement) -> Self
+pub fn LAPersistedRight::initialize() -> Unit
+pub fn LAPersistedRight::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn LAPersistedRight::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn LAPersistedRight::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn LAPersistedRight::key(Self) -> LAPrivateKey
+pub fn[S : @Foundation.ToNSString] LAPersistedRight::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn LAPersistedRight::load() -> Unit
+pub fn LAPersistedRight::new_with_requirement(LAAuthenticationRequirement) -> Self
+pub fn LAPersistedRight::not_equal(Self, Self) -> Bool
+pub fn LAPersistedRight::output(Self, &Logger) -> Unit
+pub fn LAPersistedRight::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn LAPersistedRight::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn LAPersistedRight::secret(Self) -> LASecret
+pub fn[S : @Foundation.ToNSString] LAPersistedRight::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn LAPersistedRight::set_version(Int64) -> Unit
+pub fn LAPersistedRight::static_class() -> @Objc2Runtime.Class?
+pub fn LAPersistedRight::superclass() -> @Objc2Runtime.Class
+pub fn LAPersistedRight::tap(Self, (Self) -> Unit) -> Self
+pub fn LAPersistedRight::to_string(Self) -> String
+pub fn LAPersistedRight::use_stored_accessor() -> Bool
+pub fn LAPersistedRight::version() -> Int64
+pub impl Eq for LAPersistedRight
+pub impl Hash for LAPersistedRight
+pub impl Show for LAPersistedRight
+pub impl @Foundation.IsNSObject for LAPersistedRight
+pub impl IsLAPersistedRight for LAPersistedRight
+pub impl IsLARight for LAPersistedRight
+pub impl @Objc2Runtime.ObjCObject for LAPersistedRight
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct LAPolicy(Int64)
+pub fn LAPolicy::compare(Self, Self) -> Int32
+pub fn LAPolicy::device_owner_authentication() -> Self
+pub fn LAPolicy::device_owner_authentication_with_biometrics() -> Self
+pub fn LAPolicy::device_owner_authentication_with_biometrics_or_companion() -> Self
+pub fn LAPolicy::device_owner_authentication_with_biometrics_or_watch() -> Self
+pub fn LAPolicy::device_owner_authentication_with_companion() -> Self
+pub fn LAPolicy::device_owner_authentication_with_watch() -> Self
+pub fn LAPolicy::device_owner_authentication_with_wrist_detection() -> Self
+pub fn LAPolicy::equal(Self, Self) -> Bool
+pub fn LAPolicy::from_raw(Int64) -> Self
+pub fn LAPolicy::hash(Self) -> Int32
+pub fn LAPolicy::hash_combine(Self, Hasher) -> Unit
+pub fn LAPolicy::not_equal(Self, Self) -> Bool
+pub fn LAPolicy::op_ge(Self, Self) -> Bool
+pub fn LAPolicy::op_gt(Self, Self) -> Bool
+pub fn LAPolicy::op_le(Self, Self) -> Bool
+pub fn LAPolicy::op_lt(Self, Self) -> Bool
+pub fn LAPolicy::output(Self, &Logger) -> Unit
+pub fn LAPolicy::to_raw(Self) -> Int64
+pub fn LAPolicy::to_repr(Self) -> @debug.Repr
+pub fn LAPolicy::to_string(Self) -> String
+pub impl Show for LAPolicy
+pub impl @Objc2Runtime.CEnum for LAPolicy
+
+pub struct LAPrivateKey(@Objc2Runtime.Object)
+pub fn LAPrivateKey::access_instance_variables_directly() -> Bool
+pub fn LAPrivateKey::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn LAPrivateKey::alloc() -> Self
+pub fn LAPrivateKey::as_laprivatekey(Self) -> Self
+pub fn LAPrivateKey::as_nsobject(Self) -> @Foundation.NSObject
+pub fn LAPrivateKey::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] LAPrivateKey::automatically_notifies_observers_for_key(S) -> Bool
+pub fn LAPrivateKey::can_decrypt_using_sec_key_algorithm(Self, @Security.SecKeyAlgorithm) -> Bool
+pub fn LAPrivateKey::can_exchange_keys_using_sec_key_algorithm(Self, @Security.SecKeyAlgorithm) -> Bool
+pub fn LAPrivateKey::can_sign_using_sec_key_algorithm(Self, @Security.SecKeyAlgorithm) -> Bool
+pub fn LAPrivateKey::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn LAPrivateKey::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] LAPrivateKey::cast(S) -> Self?
+pub fn LAPrivateKey::class() -> @Objc2Runtime.Class
+pub fn LAPrivateKey::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn LAPrivateKey::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn LAPrivateKey::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn LAPrivateKey::debug_description() -> String?
+pub fn LAPrivateKey::decrypt_data(Self, @Foundation.NSData, sec_key_algorithm~ : @Security.SecKeyAlgorithm, completion~ : (@Foundation.NSData?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn LAPrivateKey::decrypt_data_async(Self, @Foundation.NSData, sec_key_algorithm~ : @Security.SecKeyAlgorithm) -> @Foundation.NSData? raise @Objc2Runtime.CocoaError
+pub fn LAPrivateKey::decrypt_data_raw(Self, @Foundation.NSData, sec_key_algorithm~ : @Security.SecKeyAlgorithm, completion~ : @Objc2Runtime.Block) -> Unit
+pub fn LAPrivateKey::description() -> String?
+pub fn LAPrivateKey::equal(Self, Self) -> Bool
+pub fn LAPrivateKey::exchange_keys_with_public_key(Self, @Foundation.NSData, sec_key_algorithm~ : @Security.SecKeyAlgorithm, sec_key_parameters~ : @Foundation.NSDictionary, completion~ : (@Foundation.NSData?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn LAPrivateKey::exchange_keys_with_public_key_async(Self, @Foundation.NSData, sec_key_algorithm~ : @Security.SecKeyAlgorithm, sec_key_parameters~ : @Foundation.NSDictionary) -> @Foundation.NSData? raise @Objc2Runtime.CocoaError
+pub fn LAPrivateKey::exchange_keys_with_public_key_raw(Self, @Foundation.NSData, sec_key_algorithm~ : @Security.SecKeyAlgorithm, sec_key_parameters~ : @Foundation.NSDictionary, completion~ : @Objc2Runtime.Block) -> Unit
+pub fn LAPrivateKey::from_object(@Objc2Runtime.Object) -> Self
+pub fn LAPrivateKey::hash() -> UInt64
+pub fn LAPrivateKey::hash_combine(Self, Hasher) -> Unit
+pub fn LAPrivateKey::initialize() -> Unit
+pub fn LAPrivateKey::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn LAPrivateKey::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn LAPrivateKey::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] LAPrivateKey::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn LAPrivateKey::load() -> Unit
+pub fn LAPrivateKey::not_equal(Self, Self) -> Bool
+pub fn LAPrivateKey::output(Self, &Logger) -> Unit
+pub fn LAPrivateKey::public_key(Self) -> LAPublicKey
+pub fn LAPrivateKey::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn LAPrivateKey::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] LAPrivateKey::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn LAPrivateKey::set_version(Int64) -> Unit
+pub fn LAPrivateKey::sign_data(Self, @Foundation.NSData, sec_key_algorithm~ : @Security.SecKeyAlgorithm, completion~ : (@Foundation.NSData?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn LAPrivateKey::sign_data_async(Self, @Foundation.NSData, sec_key_algorithm~ : @Security.SecKeyAlgorithm) -> @Foundation.NSData? raise @Objc2Runtime.CocoaError
+pub fn LAPrivateKey::sign_data_raw(Self, @Foundation.NSData, sec_key_algorithm~ : @Security.SecKeyAlgorithm, completion~ : @Objc2Runtime.Block) -> Unit
+pub fn LAPrivateKey::static_class() -> @Objc2Runtime.Class?
+pub fn LAPrivateKey::superclass() -> @Objc2Runtime.Class
+pub fn LAPrivateKey::tap(Self, (Self) -> Unit) -> Self
+pub fn LAPrivateKey::to_string(Self) -> String
+pub fn LAPrivateKey::use_stored_accessor() -> Bool
+pub fn LAPrivateKey::version() -> Int64
+pub impl Eq for LAPrivateKey
+pub impl Hash for LAPrivateKey
+pub impl Show for LAPrivateKey
+pub impl @Foundation.IsNSObject for LAPrivateKey
+pub impl IsLAPrivateKey for LAPrivateKey
+pub impl @Objc2Runtime.ObjCObject for LAPrivateKey
+
+pub struct LAPublicKey(@Objc2Runtime.Object)
+pub fn LAPublicKey::access_instance_variables_directly() -> Bool
+pub fn LAPublicKey::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn LAPublicKey::alloc() -> Self
+pub fn LAPublicKey::as_lapublickey(Self) -> Self
+pub fn LAPublicKey::as_nsobject(Self) -> @Foundation.NSObject
+pub fn LAPublicKey::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] LAPublicKey::automatically_notifies_observers_for_key(S) -> Bool
+pub fn LAPublicKey::can_encrypt_using_sec_key_algorithm(Self, @Security.SecKeyAlgorithm) -> Bool
+pub fn LAPublicKey::can_verify_using_sec_key_algorithm(Self, @Security.SecKeyAlgorithm) -> Bool
+pub fn LAPublicKey::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn LAPublicKey::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] LAPublicKey::cast(S) -> Self?
+pub fn LAPublicKey::class() -> @Objc2Runtime.Class
+pub fn LAPublicKey::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn LAPublicKey::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn LAPublicKey::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn LAPublicKey::debug_description() -> String?
+pub fn LAPublicKey::description() -> String?
+pub fn LAPublicKey::encrypt_data(Self, @Foundation.NSData, sec_key_algorithm~ : @Security.SecKeyAlgorithm, completion~ : (@Foundation.NSData?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn LAPublicKey::encrypt_data_async(Self, @Foundation.NSData, sec_key_algorithm~ : @Security.SecKeyAlgorithm) -> @Foundation.NSData? raise @Objc2Runtime.CocoaError
+pub fn LAPublicKey::encrypt_data_raw(Self, @Foundation.NSData, sec_key_algorithm~ : @Security.SecKeyAlgorithm, completion~ : @Objc2Runtime.Block) -> Unit
+pub fn LAPublicKey::equal(Self, Self) -> Bool
+pub fn LAPublicKey::export_bytes(Self, (@Foundation.NSData?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn LAPublicKey::export_bytes_async(Self) -> @Foundation.NSData? raise @Objc2Runtime.CocoaError
+pub fn LAPublicKey::export_bytes_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn LAPublicKey::from_object(@Objc2Runtime.Object) -> Self
+pub fn LAPublicKey::hash() -> UInt64
+pub fn LAPublicKey::hash_combine(Self, Hasher) -> Unit
+pub fn LAPublicKey::initialize() -> Unit
+pub fn LAPublicKey::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn LAPublicKey::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn LAPublicKey::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] LAPublicKey::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn LAPublicKey::load() -> Unit
+pub fn LAPublicKey::not_equal(Self, Self) -> Bool
+pub fn LAPublicKey::output(Self, &Logger) -> Unit
+pub fn LAPublicKey::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn LAPublicKey::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] LAPublicKey::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn LAPublicKey::set_version(Int64) -> Unit
+pub fn LAPublicKey::static_class() -> @Objc2Runtime.Class?
+pub fn LAPublicKey::superclass() -> @Objc2Runtime.Class
+pub fn LAPublicKey::tap(Self, (Self) -> Unit) -> Self
+pub fn LAPublicKey::to_string(Self) -> String
+pub fn LAPublicKey::use_stored_accessor() -> Bool
+pub fn LAPublicKey::verify_data(Self, @Foundation.NSData, signature~ : @Foundation.NSData, sec_key_algorithm~ : @Security.SecKeyAlgorithm, completion~ : (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn LAPublicKey::verify_data_async(Self, @Foundation.NSData, signature~ : @Foundation.NSData, sec_key_algorithm~ : @Security.SecKeyAlgorithm) -> Unit raise @Objc2Runtime.CocoaError
+pub fn LAPublicKey::verify_data_raw(Self, @Foundation.NSData, signature~ : @Foundation.NSData, sec_key_algorithm~ : @Security.SecKeyAlgorithm, completion~ : @Objc2Runtime.Block) -> Unit
+pub fn LAPublicKey::version() -> Int64
+pub impl Eq for LAPublicKey
+pub impl Hash for LAPublicKey
+pub impl Show for LAPublicKey
+pub impl @Foundation.IsNSObject for LAPublicKey
+pub impl IsLAPublicKey for LAPublicKey
+pub impl @Objc2Runtime.ObjCObject for LAPublicKey
+
+pub struct LARight(@Objc2Runtime.Object)
+pub fn LARight::access_instance_variables_directly() -> Bool
+pub fn LARight::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn LARight::alloc() -> Self
+pub fn LARight::as_laright(Self) -> Self
+pub fn LARight::as_nsobject(Self) -> @Foundation.NSObject
+pub fn LARight::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] LARight::authorize_with_localized_reason(Self, S, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn[S : @Foundation.ToNSString] LARight::authorize_with_localized_reason_async(Self, S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] LARight::authorize_with_localized_reason_raw(Self, S, @Objc2Runtime.Block) -> Unit
+pub fn[S : @Foundation.ToNSString] LARight::automatically_notifies_observers_for_key(S) -> Bool
+pub fn LARight::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn LARight::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] LARight::cast(S) -> Self?
+pub fn LARight::check_can_authorize(Self, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn LARight::check_can_authorize_async(Self) -> Unit raise @Objc2Runtime.CocoaError
+pub fn LARight::check_can_authorize_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn LARight::class() -> @Objc2Runtime.Class
+pub fn LARight::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn LARight::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn LARight::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn LARight::deauthorize(Self, () -> Unit) -> Unit
+pub async fn LARight::deauthorize_async(Self) -> Unit raise @Objc2Runtime.CocoaError
+pub fn LARight::deauthorize_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn LARight::debug_description() -> String?
+pub fn LARight::description() -> String?
+pub fn LARight::equal(Self, Self) -> Bool
+pub fn LARight::from_object(@Objc2Runtime.Object) -> Self
+pub fn LARight::hash() -> UInt64
+pub fn LARight::hash_combine(Self, Hasher) -> Unit
+pub fn LARight::init(Self) -> Self
+pub fn LARight::init_with_requirement(Self, LAAuthenticationRequirement) -> Self
+pub fn LARight::initialize() -> Unit
+pub fn LARight::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn LARight::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn LARight::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] LARight::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn LARight::load() -> Unit
+pub fn LARight::new() -> Self
+pub fn LARight::new_with_requirement(LAAuthenticationRequirement) -> Self
+pub fn LARight::not_equal(Self, Self) -> Bool
+pub fn LARight::output(Self, &Logger) -> Unit
+pub fn LARight::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn LARight::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] LARight::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn LARight::set_tag(Self, Int64) -> Unit
+pub fn LARight::set_version(Int64) -> Unit
+pub fn LARight::state(Self) -> LARightState
+pub fn LARight::static_class() -> @Objc2Runtime.Class?
+pub fn LARight::superclass() -> @Objc2Runtime.Class
+pub fn LARight::tag(Self) -> Int64
+pub fn LARight::tap(Self, (Self) -> Unit) -> Self
+pub fn LARight::to_string(Self) -> String
+pub fn LARight::use_stored_accessor() -> Bool
+pub fn LARight::version() -> Int64
+pub impl Eq for LARight
+pub impl Hash for LARight
+pub impl Show for LARight
+pub impl @Foundation.IsNSObject for LARight
+pub impl IsLARight for LARight
+pub impl @Objc2Runtime.ObjCObject for LARight
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct LARightState(Int64)
+pub fn LARightState::authorized() -> Self
+pub fn LARightState::authorizing() -> Self
+pub fn LARightState::compare(Self, Self) -> Int32
+pub fn LARightState::equal(Self, Self) -> Bool
+pub fn LARightState::from_raw(Int64) -> Self
+pub fn LARightState::hash(Self) -> Int32
+pub fn LARightState::hash_combine(Self, Hasher) -> Unit
+pub fn LARightState::not_authorized() -> Self
+pub fn LARightState::not_equal(Self, Self) -> Bool
+pub fn LARightState::op_ge(Self, Self) -> Bool
+pub fn LARightState::op_gt(Self, Self) -> Bool
+pub fn LARightState::op_le(Self, Self) -> Bool
+pub fn LARightState::op_lt(Self, Self) -> Bool
+pub fn LARightState::output(Self, &Logger) -> Unit
+pub fn LARightState::to_raw(Self) -> Int64
+pub fn LARightState::to_repr(Self) -> @debug.Repr
+pub fn LARightState::to_string(Self) -> String
+pub fn LARightState::unknown() -> Self
+pub impl Show for LARightState
+pub impl @Objc2Runtime.CEnum for LARightState
+
+pub struct LARightStore(@Objc2Runtime.Object)
+pub fn LARightStore::access_instance_variables_directly() -> Bool
+pub fn LARightStore::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn LARightStore::alloc() -> Self
+pub fn LARightStore::as_larightstore(Self) -> Self
+pub fn LARightStore::as_nsobject(Self) -> @Foundation.NSObject
+pub fn LARightStore::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] LARightStore::automatically_notifies_observers_for_key(S) -> Bool
+pub fn LARightStore::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn LARightStore::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] LARightStore::cast(S) -> Self?
+pub fn LARightStore::class() -> @Objc2Runtime.Class
+pub fn LARightStore::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn LARightStore::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn LARightStore::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn LARightStore::debug_description() -> String?
+pub fn LARightStore::description() -> String?
+pub fn LARightStore::equal(Self, Self) -> Bool
+pub fn LARightStore::from_object(@Objc2Runtime.Object) -> Self
+pub fn LARightStore::hash() -> UInt64
+pub fn LARightStore::hash_combine(Self, Hasher) -> Unit
+pub fn LARightStore::initialize() -> Unit
+pub fn LARightStore::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn LARightStore::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn LARightStore::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] LARightStore::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn LARightStore::load() -> Unit
+pub fn LARightStore::not_equal(Self, Self) -> Bool
+pub fn LARightStore::output(Self, &Logger) -> Unit
+pub fn LARightStore::remove_all_rights(Self, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn LARightStore::remove_all_rights_async(Self) -> Unit raise @Objc2Runtime.CocoaError
+pub fn LARightStore::remove_all_rights_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn LARightStore::remove_right(Self, LAPersistedRight, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn LARightStore::remove_right_async(Self, LAPersistedRight) -> Unit raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] LARightStore::remove_right_for_identifier(Self, S, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn[S : @Foundation.ToNSString] LARightStore::remove_right_for_identifier_async(Self, S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] LARightStore::remove_right_for_identifier_raw(Self, S, @Objc2Runtime.Block) -> Unit
+pub fn LARightStore::remove_right_raw(Self, LAPersistedRight, @Objc2Runtime.Block) -> Unit
+pub fn LARightStore::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn LARightStore::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] LARightStore::right_for_identifier(Self, S, (LAPersistedRight?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn[S : @Foundation.ToNSString] LARightStore::right_for_identifier_async(Self, S) -> LAPersistedRight? raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] LARightStore::right_for_identifier_raw(Self, S, @Objc2Runtime.Block) -> Unit
+pub fn[S : @Foundation.ToNSString] LARightStore::save_right(Self, LARight, identifier~ : S, completion~ : (LAPersistedRight?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn[S : @Foundation.ToNSString] LARightStore::save_right_async(Self, LARight, identifier~ : S) -> LAPersistedRight? raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] LARightStore::save_right_identifier_secret(Self, LARight, S, @Foundation.NSData, (LAPersistedRight?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn[S : @Foundation.ToNSString] LARightStore::save_right_identifier_secret_async(Self, LARight, S, @Foundation.NSData) -> LAPersistedRight? raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] LARightStore::save_right_identifier_secret_raw(Self, LARight, S, @Foundation.NSData, @Objc2Runtime.Block) -> Unit
+pub fn[S : @Foundation.ToNSString] LARightStore::save_right_raw(Self, LARight, identifier~ : S, completion~ : @Objc2Runtime.Block) -> Unit
+pub fn[S : @Foundation.ToNSString] LARightStore::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn LARightStore::set_version(Int64) -> Unit
+pub fn LARightStore::shared_store() -> Self
+pub fn LARightStore::static_class() -> @Objc2Runtime.Class?
+pub fn LARightStore::superclass() -> @Objc2Runtime.Class
+pub fn LARightStore::tap(Self, (Self) -> Unit) -> Self
+pub fn LARightStore::to_string(Self) -> String
+pub fn LARightStore::use_stored_accessor() -> Bool
+pub fn LARightStore::version() -> Int64
+pub impl Eq for LARightStore
+pub impl Hash for LARightStore
+pub impl Show for LARightStore
+pub impl @Foundation.IsNSObject for LARightStore
+pub impl IsLARightStore for LARightStore
+pub impl @Objc2Runtime.ObjCObject for LARightStore
+
+pub struct LASecret(@Objc2Runtime.Object)
+pub fn LASecret::access_instance_variables_directly() -> Bool
+pub fn LASecret::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn LASecret::alloc() -> Self
+pub fn LASecret::as_lasecret(Self) -> Self
+pub fn LASecret::as_nsobject(Self) -> @Foundation.NSObject
+pub fn LASecret::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] LASecret::automatically_notifies_observers_for_key(S) -> Bool
+pub fn LASecret::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn LASecret::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] LASecret::cast(S) -> Self?
+pub fn LASecret::class() -> @Objc2Runtime.Class
+pub fn LASecret::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn LASecret::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn LASecret::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn LASecret::debug_description() -> String?
+pub fn LASecret::description() -> String?
+pub fn LASecret::equal(Self, Self) -> Bool
+pub fn LASecret::from_object(@Objc2Runtime.Object) -> Self
+pub fn LASecret::hash() -> UInt64
+pub fn LASecret::hash_combine(Self, Hasher) -> Unit
+pub fn LASecret::initialize() -> Unit
+pub fn LASecret::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn LASecret::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn LASecret::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] LASecret::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn LASecret::load() -> Unit
+pub fn LASecret::load_data(Self, (@Foundation.NSData?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn LASecret::load_data_async(Self) -> @Foundation.NSData? raise @Objc2Runtime.CocoaError
+pub fn LASecret::load_data_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn LASecret::not_equal(Self, Self) -> Bool
+pub fn LASecret::output(Self, &Logger) -> Unit
+pub fn LASecret::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn LASecret::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] LASecret::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn LASecret::set_version(Int64) -> Unit
+pub fn LASecret::static_class() -> @Objc2Runtime.Class?
+pub fn LASecret::superclass() -> @Objc2Runtime.Class
+pub fn LASecret::tap(Self, (Self) -> Unit) -> Self
+pub fn LASecret::to_string(Self) -> String
+pub fn LASecret::use_stored_accessor() -> Bool
+pub fn LASecret::version() -> Int64
+pub impl Eq for LASecret
+pub impl Hash for LASecret
+pub impl Show for LASecret
+pub impl @Foundation.IsNSObject for LASecret
+pub impl IsLASecret for LASecret
+pub impl @Objc2Runtime.ObjCObject for LASecret
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsLAAuthenticationRequirement {
+  fn as_laauthenticationrequirement(Self) -> LAAuthenticationRequirement
+}
+
+pub(open) trait IsLABiometryFallbackRequirement {
+  fn as_labiometryfallbackrequirement(Self) -> LABiometryFallbackRequirement
+}
+
+pub(open) trait IsLAContext {
+  fn as_lacontext(Self) -> LAContext
+}
+
+pub(open) trait IsLADomainState {
+  fn as_ladomainstate(Self) -> LADomainState
+}
+
+pub(open) trait IsLADomainStateBiometry {
+  fn as_ladomainstatebiometry(Self) -> LADomainStateBiometry
+}
+
+pub(open) trait IsLADomainStateCompanion {
+  fn as_ladomainstatecompanion(Self) -> LADomainStateCompanion
+}
+
+pub(open) trait IsLAEnvironment {
+  fn as_laenvironment(Self) -> LAEnvironment
+}
+
+pub(open) trait IsLAEnvironmentMechanism {
+  fn as_laenvironmentmechanism(Self) -> LAEnvironmentMechanism
+}
+
+pub(open) trait IsLAEnvironmentMechanismBiometry {
+  fn as_laenvironmentmechanismbiometry(Self) -> LAEnvironmentMechanismBiometry
+}
+
+pub(open) trait IsLAEnvironmentMechanismCompanion {
+  fn as_laenvironmentmechanismcompanion(Self) -> LAEnvironmentMechanismCompanion
+}
+
+pub(open) trait IsLAEnvironmentMechanismUserPassword {
+  fn as_laenvironmentmechanismuserpassword(Self) -> LAEnvironmentMechanismUserPassword
+}
+
+pub(open) trait IsLAEnvironmentObserver {
+  fn as_laenvironmentobserver(Self) -> LAEnvironmentObserver
+}
+
+pub(open) trait IsLAEnvironmentState {
+  fn as_laenvironmentstate(Self) -> LAEnvironmentState
+}
+
+pub(open) trait IsLAPersistedRight {
+  fn as_lapersistedright(Self) -> LAPersistedRight
+}
+
+pub(open) trait IsLAPrivateKey {
+  fn as_laprivatekey(Self) -> LAPrivateKey
+}
+
+pub(open) trait IsLAPublicKey {
+  fn as_lapublickey(Self) -> LAPublicKey
+}
+
+pub(open) trait IsLARight {
+  fn as_laright(Self) -> LARight
+}
+
+pub(open) trait IsLARightStore {
+  fn as_larightstore(Self) -> LARightStore
+}
+
+pub(open) trait IsLASecret {
+  fn as_lasecret(Self) -> LASecret
+}

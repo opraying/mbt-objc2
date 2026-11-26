@@ -1,0 +1,430 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/WatchConnectivity"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Objc2Runtime",
+}
+
+// Values
+pub const WCErrorCodeCompanionAppNotInstalled : Int64 = 7018
+
+pub const WCErrorCodeDeliveryFailed : Int64 = 7014
+
+pub const WCErrorCodeDeviceNotPaired : Int64 = 7005
+
+pub const WCErrorCodeFileAccessDenied : Int64 = 7013
+
+pub const WCErrorCodeGenericError : Int64 = 7001
+
+pub const WCErrorCodeInsufficientSpace : Int64 = 7015
+
+pub const WCErrorCodeInvalidParameter : Int64 = 7008
+
+pub const WCErrorCodeMessageReplyFailed : Int64 = 7011
+
+pub const WCErrorCodeMessageReplyTimedOut : Int64 = 7012
+
+pub const WCErrorCodeNotReachable : Int64 = 7007
+
+pub const WCErrorCodePayloadTooLarge : Int64 = 7009
+
+pub const WCErrorCodePayloadUnsupportedTypes : Int64 = 7010
+
+pub const WCErrorCodeSessionInactive : Int64 = 7016
+
+pub const WCErrorCodeSessionMissingDelegate : Int64 = 7003
+
+pub const WCErrorCodeSessionNotActivated : Int64 = 7004
+
+pub const WCErrorCodeSessionNotSupported : Int64 = 7002
+
+pub const WCErrorCodeTransferTimedOut : Int64 = 7017
+
+pub const WCErrorCodeWatchAppNotInstalled : Int64 = 7006
+
+pub const WCErrorCodeWatchOnlyApp : Int64 = 7019
+
+pub const WCSessionActivationStateActivated : Int64 = 2
+
+pub const WCSessionActivationStateInactive : Int64 = 1
+
+pub const WCSessionActivationStateNotActivated : Int64 = 0
+
+pub fn wc_error_domain() -> String?
+
+// Errors
+
+// Types and methods
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct WCErrorCode(Int64)
+pub fn WCErrorCode::companion_app_not_installed() -> Self
+pub fn WCErrorCode::compare(Self, Self) -> Int32
+pub fn WCErrorCode::delivery_failed() -> Self
+pub fn WCErrorCode::device_not_paired() -> Self
+pub fn WCErrorCode::equal(Self, Self) -> Bool
+pub fn WCErrorCode::file_access_denied() -> Self
+pub fn WCErrorCode::from_raw(Int64) -> Self
+pub fn WCErrorCode::generic_error() -> Self
+pub fn WCErrorCode::hash(Self) -> Int32
+pub fn WCErrorCode::hash_combine(Self, Hasher) -> Unit
+pub fn WCErrorCode::insufficient_space() -> Self
+pub fn WCErrorCode::invalid_parameter() -> Self
+pub fn WCErrorCode::message_reply_failed() -> Self
+pub fn WCErrorCode::message_reply_timed_out() -> Self
+pub fn WCErrorCode::not_equal(Self, Self) -> Bool
+pub fn WCErrorCode::not_reachable() -> Self
+pub fn WCErrorCode::op_ge(Self, Self) -> Bool
+pub fn WCErrorCode::op_gt(Self, Self) -> Bool
+pub fn WCErrorCode::op_le(Self, Self) -> Bool
+pub fn WCErrorCode::op_lt(Self, Self) -> Bool
+pub fn WCErrorCode::output(Self, &Logger) -> Unit
+pub fn WCErrorCode::payload_too_large() -> Self
+pub fn WCErrorCode::payload_unsupported_types() -> Self
+pub fn WCErrorCode::session_inactive() -> Self
+pub fn WCErrorCode::session_missing_delegate() -> Self
+pub fn WCErrorCode::session_not_activated() -> Self
+pub fn WCErrorCode::session_not_supported() -> Self
+pub fn WCErrorCode::to_raw(Self) -> Int64
+pub fn WCErrorCode::to_repr(Self) -> @debug.Repr
+pub fn WCErrorCode::to_string(Self) -> String
+pub fn WCErrorCode::transfer_timed_out() -> Self
+pub fn WCErrorCode::watch_app_not_installed() -> Self
+pub fn WCErrorCode::watch_only_app() -> Self
+pub impl Show for WCErrorCode
+pub impl @Objc2Runtime.CEnum for WCErrorCode
+
+pub struct WCSession(@Objc2Runtime.Object)
+pub fn WCSession::access_instance_variables_directly() -> Bool
+pub fn WCSession::activate_session(Self) -> Unit
+pub fn WCSession::activation_state(Self) -> WCSessionActivationState
+pub fn WCSession::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn WCSession::alloc() -> Self
+pub fn WCSession::application_context(Self) -> @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSObject]
+pub fn WCSession::as_nsobject(Self) -> @Foundation.NSObject
+pub fn WCSession::as_object(Self) -> @Objc2Runtime.Object
+pub fn WCSession::as_wcsession(Self) -> Self
+pub fn[S : @Foundation.ToNSString] WCSession::automatically_notifies_observers_for_key(S) -> Bool
+pub fn WCSession::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn WCSession::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] WCSession::cast(S) -> Self?
+pub fn WCSession::class() -> @Objc2Runtime.Class
+pub fn WCSession::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn WCSession::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn WCSession::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn WCSession::debug_description() -> String?
+pub fn WCSession::default_session() -> Self
+pub fn WCSession::delegate(Self) -> WCSessionDelegate?
+pub fn WCSession::description() -> String?
+pub fn WCSession::equal(Self, Self) -> Bool
+pub fn WCSession::from_object(@Objc2Runtime.Object) -> Self
+pub fn WCSession::has_content_pending(Self) -> Bool
+pub fn WCSession::hash() -> UInt64
+pub fn WCSession::hash_combine(Self, Hasher) -> Unit
+pub fn WCSession::i_os_device_needs_unlock_after_reboot_for_reachability(Self) -> Bool
+pub fn WCSession::initialize() -> Unit
+pub fn WCSession::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn WCSession::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn WCSession::is_companion_app_installed(Self) -> Bool
+pub fn WCSession::is_complication_enabled(Self) -> Bool
+pub fn WCSession::is_paired(Self) -> Bool
+pub fn WCSession::is_reachable(Self) -> Bool
+pub fn WCSession::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn WCSession::is_supported() -> Bool
+pub fn WCSession::is_watch_app_installed(Self) -> Bool
+pub fn[S : @Foundation.ToNSString] WCSession::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn WCSession::load() -> Unit
+pub fn WCSession::new() -> Self
+pub fn WCSession::not_equal(Self, Self) -> Bool
+pub fn WCSession::output(Self, &Logger) -> Unit
+pub fn WCSession::outstanding_file_transfers(Self) -> @Foundation.NSArrayOf[WCSessionFileTransfer]
+pub fn WCSession::outstanding_user_info_transfers(Self) -> @Foundation.NSArrayOf[WCSessionUserInfoTransfer]
+pub fn WCSession::received_application_context(Self) -> @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSObject]
+pub fn WCSession::remaining_complication_user_info_transfers(Self) -> UInt64
+pub fn WCSession::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn WCSession::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn WCSession::send_message(Self, @Foundation.NSDictionary, reply_handler~ : (@Foundation.NSDictionary) -> Unit, error_handler~ : (@Objc2Runtime.CocoaError) -> Unit) -> Unit
+pub fn WCSession::send_message_data(Self, @Foundation.NSData, reply_handler~ : (@Foundation.NSData) -> Unit, error_handler~ : (@Objc2Runtime.CocoaError) -> Unit) -> Unit
+pub fn WCSession::send_message_data_raw(Self, @Foundation.NSData, reply_handler~ : @Objc2Runtime.Block, error_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn WCSession::send_message_raw(Self, @Foundation.NSDictionary, reply_handler~ : @Objc2Runtime.Block, error_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn WCSession::set_delegate(Self, WCSessionDelegate?) -> Unit
+pub fn WCSession::set_version(Int64) -> Unit
+pub fn WCSession::static_class() -> @Objc2Runtime.Class?
+pub fn WCSession::superclass() -> @Objc2Runtime.Class
+pub fn WCSession::tap(Self, (Self) -> Unit) -> Self
+pub fn WCSession::to_string(Self) -> String
+pub fn WCSession::transfer_current_complication_user_info(Self, @Foundation.NSDictionary) -> WCSessionUserInfoTransfer
+pub fn WCSession::transfer_file(Self, @Foundation.NSURL, metadata? : @Foundation.NSDictionary) -> WCSessionFileTransfer
+pub fn WCSession::transfer_user_info(Self, @Foundation.NSDictionary) -> WCSessionUserInfoTransfer
+pub fn WCSession::update_application_context(Self, @Foundation.NSDictionary) -> Unit raise @Objc2Runtime.CocoaError
+pub fn WCSession::use_stored_accessor() -> Bool
+pub fn WCSession::version() -> Int64
+pub fn WCSession::watch_directory_url(Self) -> @Foundation.NSURL?
+pub impl Eq for WCSession
+pub impl Hash for WCSession
+pub impl Show for WCSession
+pub impl @Foundation.IsNSObject for WCSession
+pub impl @Objc2Runtime.ObjCObject for WCSession
+pub impl IsWCSession for WCSession
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct WCSessionActivationState(Int64)
+pub fn WCSessionActivationState::activated() -> Self
+pub fn WCSessionActivationState::compare(Self, Self) -> Int32
+pub fn WCSessionActivationState::equal(Self, Self) -> Bool
+pub fn WCSessionActivationState::from_raw(Int64) -> Self
+pub fn WCSessionActivationState::hash(Self) -> Int32
+pub fn WCSessionActivationState::hash_combine(Self, Hasher) -> Unit
+pub fn WCSessionActivationState::inactive() -> Self
+pub fn WCSessionActivationState::not_activated() -> Self
+pub fn WCSessionActivationState::not_equal(Self, Self) -> Bool
+pub fn WCSessionActivationState::op_ge(Self, Self) -> Bool
+pub fn WCSessionActivationState::op_gt(Self, Self) -> Bool
+pub fn WCSessionActivationState::op_le(Self, Self) -> Bool
+pub fn WCSessionActivationState::op_lt(Self, Self) -> Bool
+pub fn WCSessionActivationState::output(Self, &Logger) -> Unit
+pub fn WCSessionActivationState::to_raw(Self) -> Int64
+pub fn WCSessionActivationState::to_repr(Self) -> @debug.Repr
+pub fn WCSessionActivationState::to_string(Self) -> String
+pub impl Show for WCSessionActivationState
+pub impl @Objc2Runtime.CEnum for WCSessionActivationState
+
+pub struct WCSessionDelegate(@Objc2Runtime.Object)
+pub fn WCSessionDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn WCSessionDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn WCSessionDelegate::as_wcsessiondelegate(Self) -> Self
+pub fn[S : @Objc2Runtime.ObjCObject] WCSessionDelegate::cast(S) -> Self?
+pub fn WCSessionDelegate::equal(Self, Self) -> Bool
+pub fn WCSessionDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn WCSessionDelegate::hash(Self) -> Int32
+pub fn WCSessionDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn WCSessionDelegate::not_equal(Self, Self) -> Bool
+pub fn WCSessionDelegate::on_activation_did_complete_with_state(@Objc2Runtime.ClassDecl, (Self, WCSession, WCSessionActivationState, @Foundation.NSError?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn WCSessionDelegate::on_did_finish_file_transfer(@Objc2Runtime.ClassDecl, (Self, WCSession, WCSessionFileTransfer, @Foundation.NSError?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn WCSessionDelegate::on_did_finish_user_info_transfer(@Objc2Runtime.ClassDecl, (Self, WCSession, WCSessionUserInfoTransfer, @Foundation.NSError?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn WCSessionDelegate::on_did_receive_application_context(@Objc2Runtime.ClassDecl, (Self, WCSession, @Foundation.NSDictionary) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn WCSessionDelegate::on_did_receive_file(@Objc2Runtime.ClassDecl, (Self, WCSession, WCSessionFile) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn WCSessionDelegate::on_did_receive_message(@Objc2Runtime.ClassDecl, (Self, WCSession, @Foundation.NSDictionary, (@Foundation.NSDictionary?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn WCSessionDelegate::on_did_receive_message_data(@Objc2Runtime.ClassDecl, (Self, WCSession, @Foundation.NSData, (@Foundation.NSData?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn WCSessionDelegate::on_did_receive_user_info(@Objc2Runtime.ClassDecl, (Self, WCSession, @Foundation.NSDictionary) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn WCSessionDelegate::on_session_companion_app_installed_did_change(@Objc2Runtime.ClassDecl, (Self, WCSession) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn WCSessionDelegate::on_session_did_become_inactive(@Objc2Runtime.ClassDecl, (Self, WCSession) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn WCSessionDelegate::on_session_did_deactivate(@Objc2Runtime.ClassDecl, (Self, WCSession) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn WCSessionDelegate::on_session_did_receive_message(@Objc2Runtime.ClassDecl, (Self, WCSession, @Foundation.NSDictionary) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn WCSessionDelegate::on_session_did_receive_message_data(@Objc2Runtime.ClassDecl, (Self, WCSession, @Foundation.NSData) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn WCSessionDelegate::on_session_reachability_did_change(@Objc2Runtime.ClassDecl, (Self, WCSession) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn WCSessionDelegate::on_session_watch_state_did_change(@Objc2Runtime.ClassDecl, (Self, WCSession) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn WCSessionDelegate::output(Self, &Logger) -> Unit
+pub fn WCSessionDelegate::session_activation_did_complete_with_state(Self, WCSession, WCSessionActivationState, error? : @Foundation.NSError) -> Unit
+pub fn WCSessionDelegate::session_companion_app_installed_did_change(Self, WCSession) -> Unit
+pub fn WCSessionDelegate::session_did_become_inactive(Self, WCSession) -> Unit
+pub fn WCSessionDelegate::session_did_deactivate(Self, WCSession) -> Unit
+pub fn WCSessionDelegate::session_did_finish_file_transfer(Self, WCSession, WCSessionFileTransfer, error? : @Foundation.NSError) -> Unit
+pub fn WCSessionDelegate::session_did_finish_user_info_transfer(Self, WCSession, WCSessionUserInfoTransfer, error? : @Foundation.NSError) -> Unit
+pub fn WCSessionDelegate::session_did_receive_application_context(Self, WCSession, @Foundation.NSDictionary) -> Unit
+pub fn WCSessionDelegate::session_did_receive_file(Self, WCSession, WCSessionFile) -> Unit
+pub fn WCSessionDelegate::session_did_receive_message(Self, WCSession, @Foundation.NSDictionary) -> Unit
+pub async fn WCSessionDelegate::session_did_receive_message_async(Self, WCSession, @Foundation.NSDictionary) -> @Foundation.NSDictionary? raise @Objc2Runtime.CocoaError
+pub fn WCSessionDelegate::session_did_receive_message_data(Self, WCSession, @Foundation.NSData) -> Unit
+pub async fn WCSessionDelegate::session_did_receive_message_data_async(Self, WCSession, @Foundation.NSData) -> @Foundation.NSData? raise @Objc2Runtime.CocoaError
+pub fn WCSessionDelegate::session_did_receive_message_data_reply_handler(Self, WCSession, @Foundation.NSData, (@Foundation.NSData) -> Unit) -> Unit
+pub fn WCSessionDelegate::session_did_receive_message_data_reply_handler_raw(Self, WCSession, @Foundation.NSData, @Objc2Runtime.Block) -> Unit
+pub fn WCSessionDelegate::session_did_receive_message_reply_handler(Self, WCSession, @Foundation.NSDictionary, (@Foundation.NSDictionary) -> Unit) -> Unit
+pub fn WCSessionDelegate::session_did_receive_message_reply_handler_raw(Self, WCSession, @Foundation.NSDictionary, @Objc2Runtime.Block) -> Unit
+pub fn WCSessionDelegate::session_did_receive_user_info(Self, WCSession, @Foundation.NSDictionary) -> Unit
+pub fn WCSessionDelegate::session_reachability_did_change(Self, WCSession) -> Unit
+pub fn WCSessionDelegate::session_watch_state_did_change(Self, WCSession) -> Unit
+pub fn WCSessionDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn WCSessionDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn WCSessionDelegate::to_string(Self) -> String
+pub impl Eq for WCSessionDelegate
+pub impl Hash for WCSessionDelegate
+pub impl Show for WCSessionDelegate
+pub impl @Objc2Runtime.ObjCObject for WCSessionDelegate
+pub impl IsWCSessionDelegate for WCSessionDelegate
+
+pub struct WCSessionFile(@Objc2Runtime.Object)
+pub fn WCSessionFile::access_instance_variables_directly() -> Bool
+pub fn WCSessionFile::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn WCSessionFile::alloc() -> Self
+pub fn WCSessionFile::as_nsobject(Self) -> @Foundation.NSObject
+pub fn WCSessionFile::as_object(Self) -> @Objc2Runtime.Object
+pub fn WCSessionFile::as_wcsessionfile(Self) -> Self
+pub fn[S : @Foundation.ToNSString] WCSessionFile::automatically_notifies_observers_for_key(S) -> Bool
+pub fn WCSessionFile::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn WCSessionFile::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] WCSessionFile::cast(S) -> Self?
+pub fn WCSessionFile::class() -> @Objc2Runtime.Class
+pub fn WCSessionFile::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn WCSessionFile::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn WCSessionFile::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn WCSessionFile::debug_description() -> String?
+pub fn WCSessionFile::description() -> String?
+pub fn WCSessionFile::equal(Self, Self) -> Bool
+pub fn WCSessionFile::file_url(Self) -> @Foundation.NSURL
+pub fn WCSessionFile::from_object(@Objc2Runtime.Object) -> Self
+pub fn WCSessionFile::hash() -> UInt64
+pub fn WCSessionFile::hash_combine(Self, Hasher) -> Unit
+pub fn WCSessionFile::init(Self) -> Self
+pub fn WCSessionFile::initialize() -> Unit
+pub fn WCSessionFile::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn WCSessionFile::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn WCSessionFile::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] WCSessionFile::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn WCSessionFile::load() -> Unit
+pub fn WCSessionFile::metadata(Self) -> @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSObject]?
+pub fn WCSessionFile::new() -> Self
+pub fn WCSessionFile::not_equal(Self, Self) -> Bool
+pub fn WCSessionFile::output(Self, &Logger) -> Unit
+pub fn WCSessionFile::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn WCSessionFile::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn WCSessionFile::set_version(Int64) -> Unit
+pub fn WCSessionFile::static_class() -> @Objc2Runtime.Class?
+pub fn WCSessionFile::superclass() -> @Objc2Runtime.Class
+pub fn WCSessionFile::tap(Self, (Self) -> Unit) -> Self
+pub fn WCSessionFile::to_string(Self) -> String
+pub fn WCSessionFile::use_stored_accessor() -> Bool
+pub fn WCSessionFile::version() -> Int64
+pub impl Eq for WCSessionFile
+pub impl Hash for WCSessionFile
+pub impl Show for WCSessionFile
+pub impl @Foundation.IsNSObject for WCSessionFile
+pub impl @Objc2Runtime.ObjCObject for WCSessionFile
+pub impl IsWCSessionFile for WCSessionFile
+
+pub struct WCSessionFileTransfer(@Objc2Runtime.Object)
+pub fn WCSessionFileTransfer::access_instance_variables_directly() -> Bool
+pub fn WCSessionFileTransfer::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn WCSessionFileTransfer::alloc() -> Self
+pub fn WCSessionFileTransfer::as_nsobject(Self) -> @Foundation.NSObject
+pub fn WCSessionFileTransfer::as_object(Self) -> @Objc2Runtime.Object
+pub fn WCSessionFileTransfer::as_wcsessionfiletransfer(Self) -> Self
+pub fn[S : @Foundation.ToNSString] WCSessionFileTransfer::automatically_notifies_observers_for_key(S) -> Bool
+pub fn WCSessionFileTransfer::cancel(Self) -> Unit
+pub fn WCSessionFileTransfer::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn WCSessionFileTransfer::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] WCSessionFileTransfer::cast(S) -> Self?
+pub fn WCSessionFileTransfer::class() -> @Objc2Runtime.Class
+pub fn WCSessionFileTransfer::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn WCSessionFileTransfer::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn WCSessionFileTransfer::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn WCSessionFileTransfer::debug_description() -> String?
+pub fn WCSessionFileTransfer::description() -> String?
+pub fn WCSessionFileTransfer::equal(Self, Self) -> Bool
+pub fn WCSessionFileTransfer::file(Self) -> WCSessionFile
+pub fn WCSessionFileTransfer::from_object(@Objc2Runtime.Object) -> Self
+pub fn WCSessionFileTransfer::hash() -> UInt64
+pub fn WCSessionFileTransfer::hash_combine(Self, Hasher) -> Unit
+pub fn WCSessionFileTransfer::init(Self) -> Self
+pub fn WCSessionFileTransfer::initialize() -> Unit
+pub fn WCSessionFileTransfer::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn WCSessionFileTransfer::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn WCSessionFileTransfer::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn WCSessionFileTransfer::is_transferring(Self) -> Bool
+pub fn[S : @Foundation.ToNSString] WCSessionFileTransfer::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn WCSessionFileTransfer::load() -> Unit
+pub fn WCSessionFileTransfer::new() -> Self
+pub fn WCSessionFileTransfer::not_equal(Self, Self) -> Bool
+pub fn WCSessionFileTransfer::output(Self, &Logger) -> Unit
+pub fn WCSessionFileTransfer::progress(Self) -> @Foundation.NSProgress
+pub fn WCSessionFileTransfer::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn WCSessionFileTransfer::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn WCSessionFileTransfer::set_version(Int64) -> Unit
+pub fn WCSessionFileTransfer::static_class() -> @Objc2Runtime.Class?
+pub fn WCSessionFileTransfer::superclass() -> @Objc2Runtime.Class
+pub fn WCSessionFileTransfer::tap(Self, (Self) -> Unit) -> Self
+pub fn WCSessionFileTransfer::to_string(Self) -> String
+pub fn WCSessionFileTransfer::use_stored_accessor() -> Bool
+pub fn WCSessionFileTransfer::version() -> Int64
+pub impl Eq for WCSessionFileTransfer
+pub impl Hash for WCSessionFileTransfer
+pub impl Show for WCSessionFileTransfer
+pub impl @Foundation.IsNSObject for WCSessionFileTransfer
+pub impl @Objc2Runtime.ObjCObject for WCSessionFileTransfer
+pub impl IsWCSessionFileTransfer for WCSessionFileTransfer
+
+pub struct WCSessionUserInfoTransfer(@Objc2Runtime.Object)
+pub fn WCSessionUserInfoTransfer::access_instance_variables_directly() -> Bool
+pub fn WCSessionUserInfoTransfer::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn WCSessionUserInfoTransfer::alloc() -> Self
+pub fn WCSessionUserInfoTransfer::as_nsobject(Self) -> @Foundation.NSObject
+pub fn WCSessionUserInfoTransfer::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn WCSessionUserInfoTransfer::as_object(Self) -> @Objc2Runtime.Object
+pub fn WCSessionUserInfoTransfer::as_wcsessionuserinfotransfer(Self) -> Self
+pub fn[S : @Foundation.ToNSString] WCSessionUserInfoTransfer::automatically_notifies_observers_for_key(S) -> Bool
+pub fn WCSessionUserInfoTransfer::cancel(Self) -> Unit
+pub fn WCSessionUserInfoTransfer::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn WCSessionUserInfoTransfer::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] WCSessionUserInfoTransfer::cast(S) -> Self?
+pub fn WCSessionUserInfoTransfer::class() -> @Objc2Runtime.Class
+pub fn WCSessionUserInfoTransfer::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn WCSessionUserInfoTransfer::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn WCSessionUserInfoTransfer::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn WCSessionUserInfoTransfer::debug_description() -> String?
+pub fn WCSessionUserInfoTransfer::description() -> String?
+pub fn WCSessionUserInfoTransfer::equal(Self, Self) -> Bool
+pub fn WCSessionUserInfoTransfer::from_object(@Objc2Runtime.Object) -> Self
+pub fn WCSessionUserInfoTransfer::hash() -> UInt64
+pub fn WCSessionUserInfoTransfer::hash_combine(Self, Hasher) -> Unit
+pub fn WCSessionUserInfoTransfer::init(Self) -> Self
+pub fn WCSessionUserInfoTransfer::initialize() -> Unit
+pub fn WCSessionUserInfoTransfer::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn WCSessionUserInfoTransfer::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn WCSessionUserInfoTransfer::is_current_complication_info(Self) -> Bool
+pub fn WCSessionUserInfoTransfer::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn WCSessionUserInfoTransfer::is_transferring(Self) -> Bool
+pub fn[S : @Foundation.ToNSString] WCSessionUserInfoTransfer::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn WCSessionUserInfoTransfer::load() -> Unit
+pub fn WCSessionUserInfoTransfer::new() -> Self
+pub fn WCSessionUserInfoTransfer::not_equal(Self, Self) -> Bool
+pub fn WCSessionUserInfoTransfer::output(Self, &Logger) -> Unit
+pub fn WCSessionUserInfoTransfer::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn WCSessionUserInfoTransfer::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn WCSessionUserInfoTransfer::set_version(Int64) -> Unit
+pub fn WCSessionUserInfoTransfer::static_class() -> @Objc2Runtime.Class?
+pub fn WCSessionUserInfoTransfer::superclass() -> @Objc2Runtime.Class
+pub fn WCSessionUserInfoTransfer::supports_secure_coding() -> Bool
+pub fn WCSessionUserInfoTransfer::tap(Self, (Self) -> Unit) -> Self
+pub fn WCSessionUserInfoTransfer::to_string(Self) -> String
+pub fn WCSessionUserInfoTransfer::use_stored_accessor() -> Bool
+pub fn WCSessionUserInfoTransfer::user_info(Self) -> @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSObject]
+pub fn WCSessionUserInfoTransfer::version() -> Int64
+pub impl Eq for WCSessionUserInfoTransfer
+pub impl Hash for WCSessionUserInfoTransfer
+pub impl Show for WCSessionUserInfoTransfer
+pub impl @Foundation.IsNSObject for WCSessionUserInfoTransfer
+pub impl @Objc2Runtime.ObjCObject for WCSessionUserInfoTransfer
+pub impl IsWCSessionUserInfoTransfer for WCSessionUserInfoTransfer
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Foundation {type NSObject}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsWCSession {
+  fn as_wcsession(Self) -> WCSession
+}
+
+pub(open) trait IsWCSessionDelegate {
+  fn as_wcsessiondelegate(Self) -> WCSessionDelegate
+}
+
+pub(open) trait IsWCSessionFile {
+  fn as_wcsessionfile(Self) -> WCSessionFile
+}
+
+pub(open) trait IsWCSessionFileTransfer {
+  fn as_wcsessionfiletransfer(Self) -> WCSessionFileTransfer
+}
+
+pub(open) trait IsWCSessionUserInfoTransfer {
+  fn as_wcsessionuserinfotransfer(Self) -> WCSessionUserInfoTransfer
+}

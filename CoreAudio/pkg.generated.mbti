@@ -1,0 +1,1423 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/CoreAudio"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/ref",
+  "opraying/objc2/CoreFoundation",
+  "opraying/objc2/Dispatch",
+  "opraying/objc2/Objc2Runtime",
+}
+
+// Values
+pub const K_AUDIO_HARDWARE_PROPERTY_DEFAULT_INPUT_DEVICE : UInt32 = 1682533920
+
+pub const K_AUDIO_HARDWARE_PROPERTY_DEFAULT_OUTPUT_DEVICE : UInt32 = 1682929012
+
+pub const K_AUDIO_HARDWARE_PROPERTY_DEVICES : UInt32 = 1684370979
+
+pub const K_AUDIO_OBJECT_SYSTEM_OBJECT : UInt32 = 1
+
+pub fn audio_convert_host_time_to_nanos(UInt64) -> UInt64 raise @Objc2Runtime.CocoaError
+
+pub fn audio_convert_host_time_to_nanos_available() -> Bool
+
+pub fn audio_convert_nanos_to_host_time(UInt64) -> UInt64 raise @Objc2Runtime.CocoaError
+
+pub fn audio_convert_nanos_to_host_time_available() -> Bool
+
+pub fn audio_device_add_io_proc(UInt32, @Objc2Runtime.Ptr, Bytes) -> Unit raise
+
+pub fn audio_device_add_io_proc_available() -> Bool
+
+pub fn audio_device_add_io_proc_status(UInt32, @Objc2Runtime.Ptr, Bytes) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn audio_device_add_io_proc_status_available() -> Bool
+
+pub fn audio_device_add_property_listener(UInt32, UInt32, Bool, UInt32, @Objc2Runtime.Ptr, Bytes) -> Unit raise
+
+pub fn audio_device_add_property_listener_available() -> Bool
+
+pub fn audio_device_add_property_listener_status(UInt32, UInt32, Bool, UInt32, @Objc2Runtime.Ptr, Bytes) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn audio_device_add_property_listener_status_available() -> Bool
+
+pub fn audio_device_create_io_proc_id(UInt32, @Objc2Runtime.Ptr, Bytes) -> @Objc2Runtime.Ptr raise
+
+pub fn audio_device_create_io_proc_id_available() -> Bool
+
+pub fn audio_device_create_io_proc_id_status(UInt32, @Objc2Runtime.Ptr, Bytes) -> (Int32, @Objc2Runtime.Ptr) raise @Objc2Runtime.CocoaError
+
+pub fn audio_device_create_io_proc_id_status_available() -> Bool
+
+pub fn audio_device_create_io_proc_id_with_block(UInt32, @Dispatch.DispatchQueue?, (@Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit) -> @Objc2Runtime.Ptr raise
+
+pub fn audio_device_create_io_proc_id_with_block_available() -> Bool
+
+pub fn audio_device_create_io_proc_id_with_block_raw(UInt32, @Dispatch.DispatchQueue?, @Objc2Runtime.Block) -> @Objc2Runtime.Ptr raise
+
+pub fn audio_device_create_io_proc_id_with_block_raw_available() -> Bool
+
+pub fn audio_device_create_io_proc_id_with_block_raw_status(UInt32, @Dispatch.DispatchQueue?, @Objc2Runtime.Block) -> (Int32, @Objc2Runtime.Ptr) raise @Objc2Runtime.CocoaError
+
+pub fn audio_device_create_io_proc_id_with_block_raw_status_available() -> Bool
+
+pub fn audio_device_destroy_io_proc_id(UInt32, @Objc2Runtime.Ptr) -> Unit raise
+
+pub fn audio_device_destroy_io_proc_id_available() -> Bool
+
+pub fn audio_device_destroy_io_proc_id_status(UInt32, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn audio_device_destroy_io_proc_id_status_available() -> Bool
+
+pub fn audio_device_get_current_time(UInt32) -> (Double, UInt64, Double, UInt64, Int32, Int32, UInt32, UInt32, UInt32, Int32, Int32, Int32, Int32, UInt32, UInt32) raise
+
+pub fn audio_device_get_current_time_available() -> Bool
+
+pub fn audio_device_get_current_time_status(UInt32) -> (Int32, (Double, UInt64, Double, UInt64, Int32, Int32, UInt32, UInt32, UInt32, Int32, Int32, Int32, Int32, UInt32, UInt32)) raise @Objc2Runtime.CocoaError
+
+pub fn audio_device_get_current_time_status_available() -> Bool
+
+pub fn audio_device_get_nearest_start_time(UInt32, (Double, UInt64, Double, UInt64, Int32, Int32, UInt32, UInt32, UInt32, Int32, Int32, Int32, Int32, UInt32, UInt32), UInt32) -> (Double, UInt64, Double, UInt64, Int32, Int32, UInt32, UInt32, UInt32, Int32, Int32, Int32, Int32, UInt32, UInt32) raise
+
+pub fn audio_device_get_nearest_start_time_available() -> Bool
+
+pub fn audio_device_get_nearest_start_time_status(UInt32, (Double, UInt64, Double, UInt64, Int32, Int32, UInt32, UInt32, UInt32, Int32, Int32, Int32, Int32, UInt32, UInt32), UInt32) -> (Int32, (Double, UInt64, Double, UInt64, Int32, Int32, UInt32, UInt32, UInt32, Int32, Int32, Int32, Int32, UInt32, UInt32)) raise @Objc2Runtime.CocoaError
+
+pub fn audio_device_get_nearest_start_time_status_available() -> Bool
+
+pub fn audio_device_get_property(UInt32, UInt32, Bool, UInt32, @ref.Ref[UInt32], Bytes) -> Unit raise
+
+pub fn audio_device_get_property_available() -> Bool
+
+pub fn audio_device_get_property_info(UInt32, UInt32, Bool, UInt32) -> (UInt32, Bool) raise
+
+pub fn audio_device_get_property_info_available() -> Bool
+
+pub fn audio_device_get_property_info_status(UInt32, UInt32, Bool, UInt32) -> (Int32, UInt32, Bool) raise @Objc2Runtime.CocoaError
+
+pub fn audio_device_get_property_info_status_available() -> Bool
+
+pub fn audio_device_get_property_status(UInt32, UInt32, Bool, UInt32, @ref.Ref[UInt32], Bytes) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn audio_device_get_property_status_available() -> Bool
+
+pub fn audio_device_read(UInt32, (Double, UInt64, Double, UInt64, Int32, Int32, UInt32, UInt32, UInt32, Int32, Int32, Int32, Int32, UInt32, UInt32), @Objc2Runtime.Ptr) -> Unit raise
+
+pub fn audio_device_read_available() -> Bool
+
+pub fn audio_device_read_status(UInt32, (Double, UInt64, Double, UInt64, Int32, Int32, UInt32, UInt32, UInt32, Int32, Int32, Int32, Int32, UInt32, UInt32), @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn audio_device_read_status_available() -> Bool
+
+pub fn audio_device_remove_io_proc(UInt32, @Objc2Runtime.Ptr) -> Unit raise
+
+pub fn audio_device_remove_io_proc_available() -> Bool
+
+pub fn audio_device_remove_io_proc_status(UInt32, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn audio_device_remove_io_proc_status_available() -> Bool
+
+pub fn audio_device_remove_property_listener(UInt32, UInt32, Bool, UInt32, @Objc2Runtime.Ptr) -> Unit raise
+
+pub fn audio_device_remove_property_listener_available() -> Bool
+
+pub fn audio_device_remove_property_listener_status(UInt32, UInt32, Bool, UInt32, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn audio_device_remove_property_listener_status_available() -> Bool
+
+pub fn audio_device_set_property(UInt32, (Double, UInt64, Double, UInt64, Int32, Int32, UInt32, UInt32, UInt32, Int32, Int32, Int32, Int32, UInt32, UInt32)?, UInt32, Bool, UInt32, UInt32, Bytes) -> Unit raise
+
+pub fn audio_device_set_property_available() -> Bool
+
+pub fn audio_device_set_property_status(UInt32, (Double, UInt64, Double, UInt64, Int32, Int32, UInt32, UInt32, UInt32, Int32, Int32, Int32, Int32, UInt32, UInt32)?, UInt32, Bool, UInt32, UInt32, Bytes) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn audio_device_set_property_status_available() -> Bool
+
+pub fn audio_device_start(UInt32, @Objc2Runtime.Ptr) -> Unit raise
+
+pub fn audio_device_start_at_time(UInt32, @Objc2Runtime.Ptr, (Double, UInt64, Double, UInt64, Int32, Int32, UInt32, UInt32, UInt32, Int32, Int32, Int32, Int32, UInt32, UInt32), UInt32) -> (Double, UInt64, Double, UInt64, Int32, Int32, UInt32, UInt32, UInt32, Int32, Int32, Int32, Int32, UInt32, UInt32) raise
+
+pub fn audio_device_start_at_time_available() -> Bool
+
+pub fn audio_device_start_at_time_status(UInt32, @Objc2Runtime.Ptr, (Double, UInt64, Double, UInt64, Int32, Int32, UInt32, UInt32, UInt32, Int32, Int32, Int32, Int32, UInt32, UInt32), UInt32) -> (Int32, (Double, UInt64, Double, UInt64, Int32, Int32, UInt32, UInt32, UInt32, Int32, Int32, Int32, Int32, UInt32, UInt32)) raise @Objc2Runtime.CocoaError
+
+pub fn audio_device_start_at_time_status_available() -> Bool
+
+pub fn audio_device_start_available() -> Bool
+
+pub fn audio_device_start_status(UInt32, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn audio_device_start_status_available() -> Bool
+
+pub fn audio_device_stop(UInt32, @Objc2Runtime.Ptr) -> Unit raise
+
+pub fn audio_device_stop_available() -> Bool
+
+pub fn audio_device_stop_status(UInt32, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn audio_device_stop_status_available() -> Bool
+
+pub fn audio_device_translate_time(UInt32, (Double, UInt64, Double, UInt64, Int32, Int32, UInt32, UInt32, UInt32, Int32, Int32, Int32, Int32, UInt32, UInt32)) -> (Double, UInt64, Double, UInt64, Int32, Int32, UInt32, UInt32, UInt32, Int32, Int32, Int32, Int32, UInt32, UInt32) raise
+
+pub fn audio_device_translate_time_available() -> Bool
+
+pub fn audio_device_translate_time_status(UInt32, (Double, UInt64, Double, UInt64, Int32, Int32, UInt32, UInt32, UInt32, Int32, Int32, Int32, Int32, UInt32, UInt32)) -> (Int32, (Double, UInt64, Double, UInt64, Int32, Int32, UInt32, UInt32, UInt32, Int32, Int32, Int32, Int32, UInt32, UInt32)) raise @Objc2Runtime.CocoaError
+
+pub fn audio_device_translate_time_status_available() -> Bool
+
+pub fn audio_get_current_host_time() -> UInt64 raise @Objc2Runtime.CocoaError
+
+pub fn audio_get_current_host_time_available() -> Bool
+
+pub fn audio_get_host_clock_frequency() -> Double
+
+pub fn audio_get_host_clock_minimum_time_delta() -> UInt32 raise @Objc2Runtime.CocoaError
+
+pub fn audio_get_host_clock_minimum_time_delta_available() -> Bool
+
+pub fn audio_hardware_add_property_listener(UInt32, @Objc2Runtime.Ptr, Bytes) -> Unit raise
+
+pub fn audio_hardware_add_property_listener_available() -> Bool
+
+pub fn audio_hardware_add_property_listener_status(UInt32, @Objc2Runtime.Ptr, Bytes) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn audio_hardware_add_property_listener_status_available() -> Bool
+
+pub fn audio_hardware_add_run_loop_source(@CoreFoundation.CFRunLoopSource) -> Unit raise
+
+pub fn audio_hardware_add_run_loop_source_available() -> Bool
+
+pub fn audio_hardware_add_run_loop_source_status(@CoreFoundation.CFRunLoopSource) -> Int32
+
+pub fn[S : @CoreFoundation.AsCFDictionary] audio_hardware_create_aggregate_device(S) -> UInt32 raise
+
+pub fn audio_hardware_create_aggregate_device_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFDictionary] audio_hardware_create_aggregate_device_status(S) -> (Int32, UInt32) raise @Objc2Runtime.CocoaError
+
+pub fn audio_hardware_create_aggregate_device_status_available() -> Bool
+
+pub fn audio_hardware_destroy_aggregate_device(UInt32) -> Unit raise
+
+pub fn audio_hardware_destroy_aggregate_device_available() -> Bool
+
+pub fn audio_hardware_destroy_aggregate_device_status(UInt32) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn audio_hardware_destroy_aggregate_device_status_available() -> Bool
+
+pub fn audio_hardware_get_property(UInt32, @ref.Ref[UInt32], Bytes) -> Unit raise
+
+pub fn audio_hardware_get_property_available() -> Bool
+
+pub fn audio_hardware_get_property_info(UInt32) -> (UInt32, Bool) raise
+
+pub fn audio_hardware_get_property_info_available() -> Bool
+
+pub fn audio_hardware_get_property_info_status(UInt32) -> (Int32, UInt32, Bool) raise @Objc2Runtime.CocoaError
+
+pub fn audio_hardware_get_property_info_status_available() -> Bool
+
+pub fn audio_hardware_get_property_status(UInt32, @ref.Ref[UInt32], Bytes) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn audio_hardware_get_property_status_available() -> Bool
+
+pub fn audio_hardware_remove_property_listener(UInt32, @Objc2Runtime.Ptr) -> Unit raise
+
+pub fn audio_hardware_remove_property_listener_available() -> Bool
+
+pub fn audio_hardware_remove_property_listener_status(UInt32, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn audio_hardware_remove_property_listener_status_available() -> Bool
+
+pub fn audio_hardware_remove_run_loop_source(@CoreFoundation.CFRunLoopSource) -> Unit raise
+
+pub fn audio_hardware_remove_run_loop_source_available() -> Bool
+
+pub fn audio_hardware_remove_run_loop_source_status(@CoreFoundation.CFRunLoopSource) -> Int32
+
+pub fn audio_hardware_set_property(UInt32, UInt32, Bytes) -> Unit raise
+
+pub fn audio_hardware_set_property_available() -> Bool
+
+pub fn audio_hardware_set_property_status(UInt32, UInt32, Bytes) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn audio_hardware_set_property_status_available() -> Bool
+
+pub fn audio_hardware_unload() -> Unit raise
+
+pub fn audio_hardware_unload_available() -> Bool
+
+pub fn audio_hardware_unload_status() -> Int32
+
+pub fn audio_object_add_property_listener(UInt32, (UInt32, UInt32, UInt32), @Objc2Runtime.Ptr, Bytes) -> Unit raise
+
+pub fn audio_object_add_property_listener_available() -> Bool
+
+pub fn audio_object_add_property_listener_block(UInt32, (UInt32, UInt32, UInt32), @Dispatch.DispatchQueue?, (UInt32, @Objc2Runtime.Ptr) -> Unit) -> Unit raise
+
+pub fn audio_object_add_property_listener_block_available() -> Bool
+
+pub fn audio_object_add_property_listener_block_raw(UInt32, (UInt32, UInt32, UInt32), @Dispatch.DispatchQueue?, @Objc2Runtime.Block) -> Unit raise
+
+pub fn audio_object_add_property_listener_block_raw_available() -> Bool
+
+pub fn audio_object_add_property_listener_block_raw_status(UInt32, (UInt32, UInt32, UInt32), @Dispatch.DispatchQueue?, @Objc2Runtime.Block) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn audio_object_add_property_listener_block_raw_status_available() -> Bool
+
+pub fn audio_object_add_property_listener_status(UInt32, (UInt32, UInt32, UInt32), @Objc2Runtime.Ptr, Bytes) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn audio_object_add_property_listener_status_available() -> Bool
+
+pub fn audio_object_get_property_data(UInt32, (UInt32, UInt32, UInt32), UInt32, Bytes, @ref.Ref[UInt32], Bytes) -> Unit raise
+
+pub fn audio_object_get_property_data_available() -> Bool
+
+pub fn audio_object_get_property_data_size(UInt32, (UInt32, UInt32, UInt32), UInt32, Bytes, @ref.Ref[UInt32]) -> Unit raise
+
+pub fn audio_object_get_property_data_size_available() -> Bool
+
+pub fn audio_object_get_property_data_size_status(UInt32, (UInt32, UInt32, UInt32), UInt32, Bytes, @ref.Ref[UInt32]) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn audio_object_get_property_data_size_status_available() -> Bool
+
+pub fn audio_object_get_property_data_status(UInt32, (UInt32, UInt32, UInt32), UInt32, Bytes, @ref.Ref[UInt32], Bytes) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn audio_object_get_property_data_status_available() -> Bool
+
+pub fn audio_object_has_property(UInt32, (UInt32, UInt32, UInt32)) -> Bool raise @Objc2Runtime.CocoaError
+
+pub fn audio_object_has_property_available() -> Bool
+
+pub fn audio_object_is_property_settable(UInt32, (UInt32, UInt32, UInt32)) -> Bool raise
+
+pub fn audio_object_is_property_settable_available() -> Bool
+
+pub fn audio_object_is_property_settable_status(UInt32, (UInt32, UInt32, UInt32)) -> (Int32, Bool) raise @Objc2Runtime.CocoaError
+
+pub fn audio_object_is_property_settable_status_available() -> Bool
+
+pub fn audio_object_remove_property_listener(UInt32, (UInt32, UInt32, UInt32), @Objc2Runtime.Ptr, Bytes) -> Unit raise
+
+pub fn audio_object_remove_property_listener_available() -> Bool
+
+pub fn audio_object_remove_property_listener_block(UInt32, (UInt32, UInt32, UInt32), @Dispatch.DispatchQueue?, (UInt32, @Objc2Runtime.Ptr) -> Unit) -> Unit raise
+
+pub fn audio_object_remove_property_listener_block_available() -> Bool
+
+pub fn audio_object_remove_property_listener_block_raw(UInt32, (UInt32, UInt32, UInt32), @Dispatch.DispatchQueue?, @Objc2Runtime.Block) -> Unit raise
+
+pub fn audio_object_remove_property_listener_block_raw_available() -> Bool
+
+pub fn audio_object_remove_property_listener_block_raw_status(UInt32, (UInt32, UInt32, UInt32), @Dispatch.DispatchQueue?, @Objc2Runtime.Block) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn audio_object_remove_property_listener_block_raw_status_available() -> Bool
+
+pub fn audio_object_remove_property_listener_status(UInt32, (UInt32, UInt32, UInt32), @Objc2Runtime.Ptr, Bytes) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn audio_object_remove_property_listener_status_available() -> Bool
+
+pub fn audio_object_set_property_data(UInt32, (UInt32, UInt32, UInt32), UInt32, Bytes, UInt32, Bytes) -> Unit raise
+
+pub fn audio_object_set_property_data_available() -> Bool
+
+pub fn audio_object_set_property_data_status(UInt32, (UInt32, UInt32, UInt32), UInt32, Bytes, UInt32, Bytes) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn audio_object_set_property_data_status_available() -> Bool
+
+pub fn audio_object_show(UInt32) -> Unit raise @Objc2Runtime.CocoaError
+
+pub fn audio_object_show_available() -> Bool
+
+pub fn audio_stream_add_property_listener(UInt32, UInt32, UInt32, @Objc2Runtime.Ptr, Bytes) -> Unit raise
+
+pub fn audio_stream_add_property_listener_available() -> Bool
+
+pub fn audio_stream_add_property_listener_status(UInt32, UInt32, UInt32, @Objc2Runtime.Ptr, Bytes) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn audio_stream_add_property_listener_status_available() -> Bool
+
+pub fn audio_stream_get_property(UInt32, UInt32, UInt32, @ref.Ref[UInt32], Bytes) -> Unit raise
+
+pub fn audio_stream_get_property_available() -> Bool
+
+pub fn audio_stream_get_property_info(UInt32, UInt32, UInt32) -> (UInt32, Bool) raise
+
+pub fn audio_stream_get_property_info_available() -> Bool
+
+pub fn audio_stream_get_property_info_status(UInt32, UInt32, UInt32) -> (Int32, UInt32, Bool) raise @Objc2Runtime.CocoaError
+
+pub fn audio_stream_get_property_info_status_available() -> Bool
+
+pub fn audio_stream_get_property_status(UInt32, UInt32, UInt32, @ref.Ref[UInt32], Bytes) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn audio_stream_get_property_status_available() -> Bool
+
+pub fn audio_stream_remove_property_listener(UInt32, UInt32, UInt32, @Objc2Runtime.Ptr) -> Unit raise
+
+pub fn audio_stream_remove_property_listener_available() -> Bool
+
+pub fn audio_stream_remove_property_listener_status(UInt32, UInt32, UInt32, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn audio_stream_remove_property_listener_status_available() -> Bool
+
+pub fn audio_stream_set_property(UInt32, (Double, UInt64, Double, UInt64, Int32, Int32, UInt32, UInt32, UInt32, Int32, Int32, Int32, Int32, UInt32, UInt32)?, UInt32, UInt32, UInt32, Bytes) -> Unit raise
+
+pub fn audio_stream_set_property_available() -> Bool
+
+pub fn audio_stream_set_property_status(UInt32, (Double, UInt64, Double, UInt64, Int32, Int32, UInt32, UInt32, UInt32, Int32, Int32, Int32, Int32, UInt32, UInt32)?, UInt32, UInt32, UInt32, Bytes) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn audio_stream_set_property_status_available() -> Bool
+
+pub let kAudioAggregateDeviceClassID : UInt32
+
+pub let kAudioAggregateDeviceClockDeviceKey : String
+
+pub let kAudioAggregateDeviceIsPrivateKey : String
+
+pub let kAudioAggregateDeviceIsStackedKey : String
+
+pub let kAudioAggregateDeviceMainSubDeviceKey : String
+
+pub let kAudioAggregateDeviceMasterSubDeviceKey : String
+
+pub let kAudioAggregateDeviceNameKey : String
+
+pub let kAudioAggregateDevicePropertyActiveSubDeviceList : UInt32
+
+pub let kAudioAggregateDevicePropertyClockDevice : UInt32
+
+pub let kAudioAggregateDevicePropertyComposition : UInt32
+
+pub let kAudioAggregateDevicePropertyFullSubDeviceList : UInt32
+
+pub let kAudioAggregateDevicePropertyMainSubDevice : UInt32
+
+pub let kAudioAggregateDevicePropertyMasterSubDevice : UInt32
+
+pub let kAudioAggregateDevicePropertySubTapList : UInt32
+
+pub let kAudioAggregateDevicePropertyTapList : UInt32
+
+pub let kAudioAggregateDeviceSubDeviceListKey : String
+
+pub let kAudioAggregateDeviceTapAutoStartKey : String
+
+pub let kAudioAggregateDeviceTapListKey : String
+
+pub let kAudioAggregateDeviceUIDKey : String
+
+pub let kAudioAggregateDriftCompensationHighQuality : UInt32
+
+pub let kAudioAggregateDriftCompensationLowQuality : UInt32
+
+pub let kAudioAggregateDriftCompensationMaxQuality : UInt32
+
+pub let kAudioAggregateDriftCompensationMediumQuality : UInt32
+
+pub let kAudioAggregateDriftCompensationMinQuality : UInt32
+
+pub let kAudioBooleanControlClassID : UInt32
+
+pub let kAudioBooleanControlPropertyValue : UInt32
+
+pub let kAudioBootChimeVolumeControlClassID : UInt32
+
+pub let kAudioBoxClassID : UInt32
+
+pub let kAudioBoxPropertyAcquired : UInt32
+
+pub let kAudioBoxPropertyAcquisitionFailed : UInt32
+
+pub let kAudioBoxPropertyBoxUID : UInt32
+
+pub let kAudioBoxPropertyClockDeviceList : UInt32
+
+pub let kAudioBoxPropertyDeviceList : UInt32
+
+pub let kAudioBoxPropertyHasAudio : UInt32
+
+pub let kAudioBoxPropertyHasMIDI : UInt32
+
+pub let kAudioBoxPropertyHasVideo : UInt32
+
+pub let kAudioBoxPropertyIsProtected : UInt32
+
+pub let kAudioBoxPropertyTransportType : UInt32
+
+pub let kAudioClipLightControlClassID : UInt32
+
+pub let kAudioClockDeviceClassID : UInt32
+
+pub let kAudioClockDevicePropertyAvailableNominalSampleRates : UInt32
+
+pub let kAudioClockDevicePropertyClockDomain : UInt32
+
+pub let kAudioClockDevicePropertyControlList : UInt32
+
+pub let kAudioClockDevicePropertyDeviceIsAlive : UInt32
+
+pub let kAudioClockDevicePropertyDeviceIsRunning : UInt32
+
+pub let kAudioClockDevicePropertyDeviceUID : UInt32
+
+pub let kAudioClockDevicePropertyLatency : UInt32
+
+pub let kAudioClockDevicePropertyNominalSampleRate : UInt32
+
+pub let kAudioClockDevicePropertyTransportType : UInt32
+
+pub let kAudioClockSourceControlClassID : UInt32
+
+pub let kAudioClockSourceControlPropertyItemKind : UInt32
+
+pub let kAudioClockSourceItemKindInternal : UInt32
+
+pub let kAudioControlClassID : UInt32
+
+pub let kAudioControlPropertyElement : UInt32
+
+pub let kAudioControlPropertyScope : UInt32
+
+pub let kAudioControlPropertyVariant : UInt32
+
+pub let kAudioDataDestinationControlClassID : UInt32
+
+pub let kAudioDataSourceControlClassID : UInt32
+
+pub let kAudioDeviceClassID : UInt32
+
+pub let kAudioDeviceClockAlgorithm12PtMovingWindowAverage : UInt32
+
+pub let kAudioDeviceClockAlgorithmRaw : UInt32
+
+pub let kAudioDeviceClockAlgorithmSimpleIIR : UInt32
+
+pub let kAudioDevicePermissionsError : Int32
+
+pub let kAudioDeviceProcessorOverload : UInt32
+
+pub let kAudioDevicePropertyActualSampleRate : UInt32
+
+pub let kAudioDevicePropertyAvailableNominalSampleRates : UInt32
+
+pub let kAudioDevicePropertyBufferFrameSize : UInt32
+
+pub let kAudioDevicePropertyBufferFrameSizeRange : UInt32
+
+pub let kAudioDevicePropertyBufferSize : UInt32
+
+pub let kAudioDevicePropertyBufferSizeRange : UInt32
+
+pub let kAudioDevicePropertyChannelCategoryName : UInt32
+
+pub let kAudioDevicePropertyChannelCategoryNameCFString : UInt32
+
+pub let kAudioDevicePropertyChannelName : UInt32
+
+pub let kAudioDevicePropertyChannelNameCFString : UInt32
+
+pub let kAudioDevicePropertyChannelNominalLineLevel : UInt32
+
+pub let kAudioDevicePropertyChannelNominalLineLevelNameForID : UInt32
+
+pub let kAudioDevicePropertyChannelNominalLineLevelNameForIDCFString : UInt32
+
+pub let kAudioDevicePropertyChannelNominalLineLevels : UInt32
+
+pub let kAudioDevicePropertyChannelNumberName : UInt32
+
+pub let kAudioDevicePropertyChannelNumberNameCFString : UInt32
+
+pub let kAudioDevicePropertyClipLight : UInt32
+
+pub let kAudioDevicePropertyClockAlgorithm : UInt32
+
+pub let kAudioDevicePropertyClockDevice : UInt32
+
+pub let kAudioDevicePropertyClockDomain : UInt32
+
+pub let kAudioDevicePropertyClockIsStable : UInt32
+
+pub let kAudioDevicePropertyClockSource : UInt32
+
+pub let kAudioDevicePropertyClockSourceKindForID : UInt32
+
+pub let kAudioDevicePropertyClockSourceNameForID : UInt32
+
+pub let kAudioDevicePropertyClockSourceNameForIDCFString : UInt32
+
+pub let kAudioDevicePropertyClockSources : UInt32
+
+pub let kAudioDevicePropertyConfigurationApplication : UInt32
+
+pub let kAudioDevicePropertyDataSource : UInt32
+
+pub let kAudioDevicePropertyDataSourceKindForID : UInt32
+
+pub let kAudioDevicePropertyDataSourceNameForID : UInt32
+
+pub let kAudioDevicePropertyDataSourceNameForIDCFString : UInt32
+
+pub let kAudioDevicePropertyDataSources : UInt32
+
+pub let kAudioDevicePropertyDeviceCanBeDefaultDevice : UInt32
+
+pub let kAudioDevicePropertyDeviceCanBeDefaultSystemDevice : UInt32
+
+pub let kAudioDevicePropertyDeviceHasChanged : UInt32
+
+pub let kAudioDevicePropertyDeviceIsAlive : UInt32
+
+pub let kAudioDevicePropertyDeviceIsRunning : UInt32
+
+pub let kAudioDevicePropertyDeviceIsRunningSomewhere : UInt32
+
+pub let kAudioDevicePropertyDeviceManufacturer : UInt32
+
+pub let kAudioDevicePropertyDeviceManufacturerCFString : UInt32
+
+pub let kAudioDevicePropertyDeviceName : UInt32
+
+pub let kAudioDevicePropertyDeviceNameCFString : UInt32
+
+pub let kAudioDevicePropertyDeviceUID : UInt32
+
+pub let kAudioDevicePropertyDriverShouldOwniSub : UInt32
+
+pub let kAudioDevicePropertyHighPassFilterSetting : UInt32
+
+pub let kAudioDevicePropertyHighPassFilterSettingNameForID : UInt32
+
+pub let kAudioDevicePropertyHighPassFilterSettingNameForIDCFString : UInt32
+
+pub let kAudioDevicePropertyHighPassFilterSettings : UInt32
+
+pub let kAudioDevicePropertyHogMode : UInt32
+
+pub let kAudioDevicePropertyIOCycleUsage : UInt32
+
+pub let kAudioDevicePropertyIOProcStreamUsage : UInt32
+
+pub let kAudioDevicePropertyIOStoppedAbnormally : UInt32
+
+pub let kAudioDevicePropertyIOThreadOSWorkgroup : UInt32
+
+pub let kAudioDevicePropertyIcon : UInt32
+
+pub let kAudioDevicePropertyIsHidden : UInt32
+
+pub let kAudioDevicePropertyJackIsConnected : UInt32
+
+pub let kAudioDevicePropertyLatency : UInt32
+
+pub let kAudioDevicePropertyListenback : UInt32
+
+pub let kAudioDevicePropertyModelUID : UInt32
+
+pub let kAudioDevicePropertyMute : UInt32
+
+pub let kAudioDevicePropertyNominalSampleRate : UInt32
+
+pub let kAudioDevicePropertyPhantomPower : UInt32
+
+pub let kAudioDevicePropertyPhaseInvert : UInt32
+
+pub let kAudioDevicePropertyPlayThru : UInt32
+
+pub let kAudioDevicePropertyPlayThruDestination : UInt32
+
+pub let kAudioDevicePropertyPlayThruDestinationNameForID : UInt32
+
+pub let kAudioDevicePropertyPlayThruDestinationNameForIDCFString : UInt32
+
+pub let kAudioDevicePropertyPlayThruDestinations : UInt32
+
+pub let kAudioDevicePropertyPlayThruSolo : UInt32
+
+pub let kAudioDevicePropertyPlayThruStereoPan : UInt32
+
+pub let kAudioDevicePropertyPlayThruStereoPanChannels : UInt32
+
+pub let kAudioDevicePropertyPlayThruVolumeDecibels : UInt32
+
+pub let kAudioDevicePropertyPlayThruVolumeDecibelsToScalar : UInt32
+
+pub let kAudioDevicePropertyPlayThruVolumeDecibelsToScalarTransferFunction : UInt32
+
+pub let kAudioDevicePropertyPlayThruVolumeRangeDecibels : UInt32
+
+pub let kAudioDevicePropertyPlayThruVolumeScalar : UInt32
+
+pub let kAudioDevicePropertyPlayThruVolumeScalarToDecibels : UInt32
+
+pub let kAudioDevicePropertyPlugIn : UInt32
+
+pub let kAudioDevicePropertyPreferredChannelLayout : UInt32
+
+pub let kAudioDevicePropertyPreferredChannelsForStereo : UInt32
+
+pub let kAudioDevicePropertyProcessMute : UInt32
+
+pub let kAudioDevicePropertyRegisterBufferList : UInt32
+
+pub let kAudioDevicePropertyRelatedDevices : UInt32
+
+pub let kAudioDevicePropertySafetyOffset : UInt32
+
+pub let kAudioDevicePropertyScopeInput : UInt32
+
+pub let kAudioDevicePropertyScopeOutput : UInt32
+
+pub let kAudioDevicePropertyScopePlayThrough : UInt32
+
+pub let kAudioDevicePropertySolo : UInt32
+
+pub let kAudioDevicePropertyStereoPan : UInt32
+
+pub let kAudioDevicePropertyStereoPanChannels : UInt32
+
+pub let kAudioDevicePropertyStreamConfiguration : UInt32
+
+pub let kAudioDevicePropertyStreamFormat : UInt32
+
+pub let kAudioDevicePropertyStreamFormatMatch : UInt32
+
+pub let kAudioDevicePropertyStreamFormatSupported : UInt32
+
+pub let kAudioDevicePropertyStreamFormats : UInt32
+
+pub let kAudioDevicePropertyStreams : UInt32
+
+pub let kAudioDevicePropertySubMute : UInt32
+
+pub let kAudioDevicePropertySubVolumeDecibels : UInt32
+
+pub let kAudioDevicePropertySubVolumeDecibelsToScalar : UInt32
+
+pub let kAudioDevicePropertySubVolumeDecibelsToScalarTransferFunction : UInt32
+
+pub let kAudioDevicePropertySubVolumeRangeDecibels : UInt32
+
+pub let kAudioDevicePropertySubVolumeScalar : UInt32
+
+pub let kAudioDevicePropertySubVolumeScalarToDecibels : UInt32
+
+pub let kAudioDevicePropertySuggestedReferenceDevice : UInt32
+
+pub let kAudioDevicePropertySupportsMixing : UInt32
+
+pub let kAudioDevicePropertyTalkback : UInt32
+
+pub let kAudioDevicePropertyTransportType : UInt32
+
+pub let kAudioDevicePropertyUsesVariableBufferFrameSizes : UInt32
+
+pub let kAudioDevicePropertyVoiceActivityDetectionEnable : UInt32
+
+pub let kAudioDevicePropertyVoiceActivityDetectionState : UInt32
+
+pub let kAudioDevicePropertyVolumeDecibels : UInt32
+
+pub let kAudioDevicePropertyVolumeDecibelsToScalar : UInt32
+
+pub let kAudioDevicePropertyVolumeDecibelsToScalarTransferFunction : UInt32
+
+pub let kAudioDevicePropertyVolumeRangeDecibels : UInt32
+
+pub let kAudioDevicePropertyVolumeScalar : UInt32
+
+pub let kAudioDevicePropertyVolumeScalarToDecibels : UInt32
+
+pub let kAudioDevicePropertyWantsControlsRestored : UInt32
+
+pub let kAudioDevicePropertyWantsStreamFormatsRestored : UInt32
+
+pub let kAudioDevicePropertyZeroTimeStampPeriod : UInt32
+
+pub let kAudioDeviceStartTimeDontConsultDeviceFlag : UInt32
+
+pub let kAudioDeviceStartTimeDontConsultHALFlag : UInt32
+
+pub let kAudioDeviceStartTimeIsInputFlag : UInt32
+
+pub let kAudioDeviceTransportTypeAVB : UInt32
+
+pub let kAudioDeviceTransportTypeAggregate : UInt32
+
+pub let kAudioDeviceTransportTypeAirPlay : UInt32
+
+pub let kAudioDeviceTransportTypeAutoAggregate : UInt32
+
+pub let kAudioDeviceTransportTypeBluetooth : UInt32
+
+pub let kAudioDeviceTransportTypeBluetoothLE : UInt32
+
+pub let kAudioDeviceTransportTypeBuiltIn : UInt32
+
+pub let kAudioDeviceTransportTypeContinuityCapture : UInt32
+
+pub let kAudioDeviceTransportTypeContinuityCaptureWired : UInt32
+
+pub let kAudioDeviceTransportTypeContinuityCaptureWireless : UInt32
+
+pub let kAudioDeviceTransportTypeDisplayPort : UInt32
+
+pub let kAudioDeviceTransportTypeFireWire : UInt32
+
+pub let kAudioDeviceTransportTypeHDMI : UInt32
+
+pub let kAudioDeviceTransportTypePCI : UInt32
+
+pub let kAudioDeviceTransportTypeRemoteScreen : UInt32
+
+pub let kAudioDeviceTransportTypeRemoteStreaming : UInt32
+
+pub let kAudioDeviceTransportTypeThunderbolt : UInt32
+
+pub let kAudioDeviceTransportTypeUSB : UInt32
+
+pub let kAudioDeviceTransportTypeUnknown : UInt32
+
+pub let kAudioDeviceTransportTypeVirtual : UInt32
+
+pub let kAudioDeviceUnknown : UInt32
+
+pub let kAudioDeviceUnsupportedFormatError : Int32
+
+pub let kAudioEndPointClassID : UInt32
+
+pub let kAudioEndPointDeviceClassID : UInt32
+
+pub let kAudioEndPointDeviceEndPointListKey : String
+
+pub let kAudioEndPointDeviceIsPrivateKey : String
+
+pub let kAudioEndPointDeviceMainEndPointKey : String
+
+pub let kAudioEndPointDeviceMasterEndPointKey : String
+
+pub let kAudioEndPointDeviceNameKey : String
+
+pub let kAudioEndPointDevicePropertyComposition : UInt32
+
+pub let kAudioEndPointDevicePropertyEndPointList : UInt32
+
+pub let kAudioEndPointDevicePropertyIsPrivate : UInt32
+
+pub let kAudioEndPointDeviceUIDKey : String
+
+pub let kAudioEndPointInputChannelsKey : String
+
+pub let kAudioEndPointNameKey : String
+
+pub let kAudioEndPointOutputChannelsKey : String
+
+pub let kAudioEndPointUIDKey : String
+
+pub let kAudioHardwareBadDeviceError : Int32
+
+pub let kAudioHardwareBadObjectError : Int32
+
+pub let kAudioHardwareBadPropertySizeError : Int32
+
+pub let kAudioHardwareBadStreamError : Int32
+
+pub let kAudioHardwareIllegalOperationError : Int32
+
+pub let kAudioHardwareNoError : Int32
+
+pub let kAudioHardwareNotReadyError : Int32
+
+pub let kAudioHardwareNotRunningError : Int32
+
+pub let kAudioHardwarePowerHintFavorSavingPower : UInt32
+
+pub let kAudioHardwarePowerHintNone : UInt32
+
+pub let kAudioHardwarePropertyBootChimeVolumeDecibels : UInt32
+
+pub let kAudioHardwarePropertyBootChimeVolumeDecibelsToScalar : UInt32
+
+pub let kAudioHardwarePropertyBootChimeVolumeDecibelsToScalarTransferFunction : UInt32
+
+pub let kAudioHardwarePropertyBootChimeVolumeRangeDecibels : UInt32
+
+pub let kAudioHardwarePropertyBootChimeVolumeScalar : UInt32
+
+pub let kAudioHardwarePropertyBootChimeVolumeScalarToDecibels : UInt32
+
+pub let kAudioHardwarePropertyBoxList : UInt32
+
+pub let kAudioHardwarePropertyClockDeviceList : UInt32
+
+pub let kAudioHardwarePropertyDefaultInputDevice : UInt32
+
+pub let kAudioHardwarePropertyDefaultOutputDevice : UInt32
+
+pub let kAudioHardwarePropertyDefaultSystemOutputDevice : UInt32
+
+pub let kAudioHardwarePropertyDeviceForUID : UInt32
+
+pub let kAudioHardwarePropertyDevices : UInt32
+
+pub let kAudioHardwarePropertyHogModeIsAllowed : UInt32
+
+pub let kAudioHardwarePropertyIsInitingOrExiting : UInt32
+
+pub let kAudioHardwarePropertyMixStereoToMono : UInt32
+
+pub let kAudioHardwarePropertyPlugInForBundleID : UInt32
+
+pub let kAudioHardwarePropertyPlugInList : UInt32
+
+pub let kAudioHardwarePropertyPowerHint : UInt32
+
+pub let kAudioHardwarePropertyProcessInputMute : UInt32
+
+pub let kAudioHardwarePropertyProcessIsAudible : UInt32
+
+pub let kAudioHardwarePropertyProcessIsMain : UInt32
+
+pub let kAudioHardwarePropertyProcessIsMaster : UInt32
+
+pub let kAudioHardwarePropertyProcessObjectList : UInt32
+
+pub let kAudioHardwarePropertyRunLoop : UInt32
+
+pub let kAudioHardwarePropertyServiceRestarted : UInt32
+
+pub let kAudioHardwarePropertySleepingIsAllowed : UInt32
+
+pub let kAudioHardwarePropertyTapList : UInt32
+
+pub let kAudioHardwarePropertyTranslateBundleIDToPlugIn : UInt32
+
+pub let kAudioHardwarePropertyTranslateBundleIDToTransportManager : UInt32
+
+pub let kAudioHardwarePropertyTranslatePIDToProcessObject : UInt32
+
+pub let kAudioHardwarePropertyTranslateUIDToBox : UInt32
+
+pub let kAudioHardwarePropertyTranslateUIDToClockDevice : UInt32
+
+pub let kAudioHardwarePropertyTranslateUIDToDevice : UInt32
+
+pub let kAudioHardwarePropertyTranslateUIDToTap : UInt32
+
+pub let kAudioHardwarePropertyTransportManagerList : UInt32
+
+pub let kAudioHardwarePropertyUnloadingIsAllowed : UInt32
+
+pub let kAudioHardwarePropertyUserIDChanged : UInt32
+
+pub let kAudioHardwarePropertyUserSessionIsActiveOrHeadless : UInt32
+
+pub let kAudioHardwareRunLoopMode : String
+
+pub let kAudioHardwareUnknownPropertyError : Int32
+
+pub let kAudioHardwareUnspecifiedError : Int32
+
+pub let kAudioHardwareUnsupportedOperationError : Int32
+
+pub let kAudioHighPassFilterControlClassID : UInt32
+
+pub let kAudioISubOwnerControlClassID : UInt32
+
+pub let kAudioJackControlClassID : UInt32
+
+pub let kAudioLFEMuteControlClassID : UInt32
+
+pub let kAudioLFEVolumeControlClassID : UInt32
+
+pub let kAudioLevelControlClassID : UInt32
+
+pub let kAudioLevelControlPropertyConvertDecibelsToScalar : UInt32
+
+pub let kAudioLevelControlPropertyConvertScalarToDecibels : UInt32
+
+pub let kAudioLevelControlPropertyDecibelRange : UInt32
+
+pub let kAudioLevelControlPropertyDecibelValue : UInt32
+
+pub let kAudioLevelControlPropertyDecibelsToScalarTransferFunction : UInt32
+
+pub let kAudioLevelControlPropertyScalarValue : UInt32
+
+pub let kAudioLevelControlTranferFunction10Over1 : UInt32
+
+pub let kAudioLevelControlTranferFunction11Over1 : UInt32
+
+pub let kAudioLevelControlTranferFunction12Over1 : UInt32
+
+pub let kAudioLevelControlTranferFunction1Over2 : UInt32
+
+pub let kAudioLevelControlTranferFunction1Over3 : UInt32
+
+pub let kAudioLevelControlTranferFunction2Over1 : UInt32
+
+pub let kAudioLevelControlTranferFunction3Over1 : UInt32
+
+pub let kAudioLevelControlTranferFunction3Over2 : UInt32
+
+pub let kAudioLevelControlTranferFunction3Over4 : UInt32
+
+pub let kAudioLevelControlTranferFunction4Over1 : UInt32
+
+pub let kAudioLevelControlTranferFunction5Over1 : UInt32
+
+pub let kAudioLevelControlTranferFunction6Over1 : UInt32
+
+pub let kAudioLevelControlTranferFunction7Over1 : UInt32
+
+pub let kAudioLevelControlTranferFunction8Over1 : UInt32
+
+pub let kAudioLevelControlTranferFunction9Over1 : UInt32
+
+pub let kAudioLevelControlTranferFunctionLinear : UInt32
+
+pub let kAudioLineLevelControlClassID : UInt32
+
+pub let kAudioListenbackControlClassID : UInt32
+
+pub let kAudioMuteControlClassID : UInt32
+
+pub let kAudioObjectClassID : UInt32
+
+pub let kAudioObjectClassIDWildcard : UInt32
+
+pub let kAudioObjectPlugInObject : UInt32
+
+pub let kAudioObjectPropertyBaseClass : UInt32
+
+pub let kAudioObjectPropertyClass : UInt32
+
+pub let kAudioObjectPropertyControlList : UInt32
+
+pub let kAudioObjectPropertyCreator : UInt32
+
+pub let kAudioObjectPropertyCustomPropertyInfoList : UInt32
+
+pub let kAudioObjectPropertyElementCategoryName : UInt32
+
+pub let kAudioObjectPropertyElementMain : UInt32
+
+pub let kAudioObjectPropertyElementMaster : UInt32
+
+pub let kAudioObjectPropertyElementName : UInt32
+
+pub let kAudioObjectPropertyElementNumberName : UInt32
+
+pub let kAudioObjectPropertyElementWildcard : UInt32
+
+pub let kAudioObjectPropertyFirmwareVersion : UInt32
+
+pub let kAudioObjectPropertyIdentify : UInt32
+
+pub let kAudioObjectPropertyListenerAdded : UInt32
+
+pub let kAudioObjectPropertyListenerRemoved : UInt32
+
+pub let kAudioObjectPropertyManufacturer : UInt32
+
+pub let kAudioObjectPropertyModelName : UInt32
+
+pub let kAudioObjectPropertyName : UInt32
+
+pub let kAudioObjectPropertyOwnedObjects : UInt32
+
+pub let kAudioObjectPropertyOwner : UInt32
+
+pub let kAudioObjectPropertyScopeGlobal : UInt32
+
+pub let kAudioObjectPropertyScopeInput : UInt32
+
+pub let kAudioObjectPropertyScopeOutput : UInt32
+
+pub let kAudioObjectPropertyScopePlayThrough : UInt32
+
+pub let kAudioObjectPropertyScopeWildcard : UInt32
+
+pub let kAudioObjectPropertySelectorWildcard : UInt32
+
+pub let kAudioObjectPropertySerialNumber : UInt32
+
+pub let kAudioObjectSystemObject : UInt32
+
+pub let kAudioObjectUnknown : UInt32
+
+pub let kAudioPhantomPowerControlClassID : UInt32
+
+pub let kAudioPhaseInvertControlClassID : UInt32
+
+pub let kAudioPlugInClassID : UInt32
+
+pub let kAudioPlugInCreateAggregateDevice : UInt32
+
+pub let kAudioPlugInDestroyAggregateDevice : UInt32
+
+pub let kAudioPlugInPropertyBoxList : UInt32
+
+pub let kAudioPlugInPropertyBundleID : UInt32
+
+pub let kAudioPlugInPropertyClockDeviceList : UInt32
+
+pub let kAudioPlugInPropertyDeviceList : UInt32
+
+pub let kAudioPlugInPropertyResourceBundle : UInt32
+
+pub let kAudioPlugInPropertyTranslateUIDToBox : UInt32
+
+pub let kAudioPlugInPropertyTranslateUIDToClockDevice : UInt32
+
+pub let kAudioPlugInPropertyTranslateUIDToDevice : UInt32
+
+pub let kAudioProcessClassID : UInt32
+
+pub let kAudioProcessPropertyBundleID : UInt32
+
+pub let kAudioProcessPropertyDevices : UInt32
+
+pub let kAudioProcessPropertyIsRunning : UInt32
+
+pub let kAudioProcessPropertyIsRunningInput : UInt32
+
+pub let kAudioProcessPropertyIsRunningOutput : UInt32
+
+pub let kAudioProcessPropertyPID : UInt32
+
+pub let kAudioPropertyWildcardChannel : UInt32
+
+pub let kAudioPropertyWildcardPropertyID : UInt32
+
+pub let kAudioPropertyWildcardSection : Int32
+
+pub let kAudioSelectorControlClassID : UInt32
+
+pub let kAudioSelectorControlItemKindSpacer : UInt32
+
+pub let kAudioSelectorControlPropertyAvailableItems : UInt32
+
+pub let kAudioSelectorControlPropertyCurrentItem : UInt32
+
+pub let kAudioSelectorControlPropertyItemKind : UInt32
+
+pub let kAudioSelectorControlPropertyItemName : UInt32
+
+pub let kAudioServerPlugInCustomPropertyDataTypeCFPropertyList : UInt32
+
+pub let kAudioServerPlugInCustomPropertyDataTypeCFString : UInt32
+
+pub let kAudioServerPlugInCustomPropertyDataTypeNone : UInt32
+
+pub let kAudioServerPlugInHostClientID : UInt32
+
+pub let kAudioServerPlugInIOOperationConvertInput : UInt32
+
+pub let kAudioServerPlugInIOOperationConvertMix : UInt32
+
+pub let kAudioServerPlugInIOOperationCycle : UInt32
+
+pub let kAudioServerPlugInIOOperationMixOutput : UInt32
+
+pub let kAudioServerPlugInIOOperationProcessInput : UInt32
+
+pub let kAudioServerPlugInIOOperationProcessMix : UInt32
+
+pub let kAudioServerPlugInIOOperationProcessOutput : UInt32
+
+pub let kAudioServerPlugInIOOperationReadInput : UInt32
+
+pub let kAudioServerPlugInIOOperationThread : UInt32
+
+pub let kAudioServerPlugInIOOperationWriteMix : UInt32
+
+pub let kAudioSliderControlClassID : UInt32
+
+pub let kAudioSliderControlPropertyRange : UInt32
+
+pub let kAudioSliderControlPropertyValue : UInt32
+
+pub let kAudioSoloControlClassID : UInt32
+
+pub let kAudioStereoPanControlClassID : UInt32
+
+pub let kAudioStereoPanControlPropertyPanningChannels : UInt32
+
+pub let kAudioStereoPanControlPropertyValue : UInt32
+
+pub let kAudioStreamClassID : UInt32
+
+pub let kAudioStreamPropertyAvailablePhysicalFormats : UInt32
+
+pub let kAudioStreamPropertyAvailableVirtualFormats : UInt32
+
+pub let kAudioStreamPropertyDirection : UInt32
+
+pub let kAudioStreamPropertyIsActive : UInt32
+
+pub let kAudioStreamPropertyLatency : UInt32
+
+pub let kAudioStreamPropertyOwningDevice : UInt32
+
+pub let kAudioStreamPropertyPhysicalFormat : UInt32
+
+pub let kAudioStreamPropertyPhysicalFormatMatch : UInt32
+
+pub let kAudioStreamPropertyPhysicalFormatSupported : UInt32
+
+pub let kAudioStreamPropertyPhysicalFormats : UInt32
+
+pub let kAudioStreamPropertyStartingChannel : UInt32
+
+pub let kAudioStreamPropertyTerminalType : UInt32
+
+pub let kAudioStreamPropertyVirtualFormat : UInt32
+
+pub let kAudioStreamTerminalTypeDigitalAudioInterface : UInt32
+
+pub let kAudioStreamTerminalTypeDisplayPort : UInt32
+
+pub let kAudioStreamTerminalTypeHDMI : UInt32
+
+pub let kAudioStreamTerminalTypeHeadphones : UInt32
+
+pub let kAudioStreamTerminalTypeHeadsetMicrophone : UInt32
+
+pub let kAudioStreamTerminalTypeLFESpeaker : UInt32
+
+pub let kAudioStreamTerminalTypeLine : UInt32
+
+pub let kAudioStreamTerminalTypeMicrophone : UInt32
+
+pub let kAudioStreamTerminalTypeReceiverMicrophone : UInt32
+
+pub let kAudioStreamTerminalTypeReceiverSpeaker : UInt32
+
+pub let kAudioStreamTerminalTypeSpeaker : UInt32
+
+pub let kAudioStreamTerminalTypeTTY : UInt32
+
+pub let kAudioStreamTerminalTypeUnknown : UInt32
+
+pub let kAudioStreamUnknown : UInt32
+
+pub let kAudioSubDeviceClassID : UInt32
+
+pub let kAudioSubDeviceDriftCompensationHighQuality : UInt32
+
+pub let kAudioSubDeviceDriftCompensationKey : String
+
+pub let kAudioSubDeviceDriftCompensationLowQuality : UInt32
+
+pub let kAudioSubDeviceDriftCompensationMaxQuality : UInt32
+
+pub let kAudioSubDeviceDriftCompensationMediumQuality : UInt32
+
+pub let kAudioSubDeviceDriftCompensationMinQuality : UInt32
+
+pub let kAudioSubDeviceDriftCompensationQualityKey : String
+
+pub let kAudioSubDeviceExtraInputLatencyKey : String
+
+pub let kAudioSubDeviceExtraOutputLatencyKey : String
+
+pub let kAudioSubDeviceInputChannelsKey : String
+
+pub let kAudioSubDeviceNameKey : String
+
+pub let kAudioSubDeviceOutputChannelsKey : String
+
+pub let kAudioSubDevicePropertyDriftCompensation : UInt32
+
+pub let kAudioSubDevicePropertyDriftCompensationQuality : UInt32
+
+pub let kAudioSubDevicePropertyExtraLatency : UInt32
+
+pub let kAudioSubDeviceUIDKey : String
+
+pub let kAudioSubTapClassID : UInt32
+
+pub let kAudioSubTapDriftCompensationKey : String
+
+pub let kAudioSubTapDriftCompensationQualityKey : String
+
+pub let kAudioSubTapExtraInputLatencyKey : String
+
+pub let kAudioSubTapExtraOutputLatencyKey : String
+
+pub let kAudioSubTapPropertyDriftCompensation : UInt32
+
+pub let kAudioSubTapPropertyDriftCompensationQuality : UInt32
+
+pub let kAudioSubTapPropertyExtraLatency : UInt32
+
+pub let kAudioSubTapUIDKey : String
+
+pub let kAudioSystemObjectClassID : UInt32
+
+pub let kAudioTalkbackControlClassID : UInt32
+
+pub let kAudioTapClassID : UInt32
+
+pub let kAudioTapPropertyDescription : UInt32
+
+pub let kAudioTapPropertyFormat : UInt32
+
+pub let kAudioTapPropertyUID : UInt32
+
+pub let kAudioTransportManagerClassID : UInt32
+
+pub let kAudioTransportManagerCreateEndPointDevice : UInt32
+
+pub let kAudioTransportManagerDestroyEndPointDevice : UInt32
+
+pub let kAudioTransportManagerPropertyEndPointList : UInt32
+
+pub let kAudioTransportManagerPropertyTranslateUIDToEndPoint : UInt32
+
+pub let kAudioTransportManagerPropertyTransportType : UInt32
+
+pub let kAudioVolumeControlClassID : UInt32
+
+pub fn on_audio_property_changed(UInt32, AudioObjectPropertyAddress, (Array[AudioObjectPropertyAddress]) -> Unit) -> @Objc2Runtime.Subscription
+
+// Errors
+
+// Types and methods
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct AudioDeviceClockAlgorithmSelector(UInt32)
+pub fn AudioDeviceClockAlgorithmSelector::algorithm12_pt_moving_window_average() -> Self
+pub fn AudioDeviceClockAlgorithmSelector::compare(Self, Self) -> Int32
+pub fn AudioDeviceClockAlgorithmSelector::equal(Self, Self) -> Bool
+pub fn AudioDeviceClockAlgorithmSelector::from_raw(Int64) -> Self
+pub fn AudioDeviceClockAlgorithmSelector::hash(Self) -> Int32
+pub fn AudioDeviceClockAlgorithmSelector::hash_combine(Self, Hasher) -> Unit
+pub fn AudioDeviceClockAlgorithmSelector::not_equal(Self, Self) -> Bool
+pub fn AudioDeviceClockAlgorithmSelector::op_ge(Self, Self) -> Bool
+pub fn AudioDeviceClockAlgorithmSelector::op_gt(Self, Self) -> Bool
+pub fn AudioDeviceClockAlgorithmSelector::op_le(Self, Self) -> Bool
+pub fn AudioDeviceClockAlgorithmSelector::op_lt(Self, Self) -> Bool
+pub fn AudioDeviceClockAlgorithmSelector::output(Self, &Logger) -> Unit
+pub fn AudioDeviceClockAlgorithmSelector::raw() -> Self
+pub fn AudioDeviceClockAlgorithmSelector::simple_iir() -> Self
+pub fn AudioDeviceClockAlgorithmSelector::to_raw(Self) -> Int64
+pub fn AudioDeviceClockAlgorithmSelector::to_repr(Self) -> @debug.Repr
+pub fn AudioDeviceClockAlgorithmSelector::to_string(Self) -> String
+pub impl Show for AudioDeviceClockAlgorithmSelector
+pub impl @Objc2Runtime.CEnum for AudioDeviceClockAlgorithmSelector
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct AudioHardwarePowerHint(UInt32)
+pub fn AudioHardwarePowerHint::compare(Self, Self) -> Int32
+pub fn AudioHardwarePowerHint::equal(Self, Self) -> Bool
+pub fn AudioHardwarePowerHint::favor_saving_power() -> Self
+pub fn AudioHardwarePowerHint::from_raw(Int64) -> Self
+pub fn AudioHardwarePowerHint::hash(Self) -> Int32
+pub fn AudioHardwarePowerHint::hash_combine(Self, Hasher) -> Unit
+pub fn AudioHardwarePowerHint::none() -> Self
+pub fn AudioHardwarePowerHint::not_equal(Self, Self) -> Bool
+pub fn AudioHardwarePowerHint::op_ge(Self, Self) -> Bool
+pub fn AudioHardwarePowerHint::op_gt(Self, Self) -> Bool
+pub fn AudioHardwarePowerHint::op_le(Self, Self) -> Bool
+pub fn AudioHardwarePowerHint::op_lt(Self, Self) -> Bool
+pub fn AudioHardwarePowerHint::output(Self, &Logger) -> Unit
+pub fn AudioHardwarePowerHint::to_raw(Self) -> Int64
+pub fn AudioHardwarePowerHint::to_repr(Self) -> @debug.Repr
+pub fn AudioHardwarePowerHint::to_string(Self) -> String
+pub impl Show for AudioHardwarePowerHint
+pub impl @Objc2Runtime.CEnum for AudioHardwarePowerHint
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct AudioLevelControlTransferFunction(UInt32)
+pub fn AudioLevelControlTransferFunction::compare(Self, Self) -> Int32
+pub fn AudioLevelControlTransferFunction::equal(Self, Self) -> Bool
+pub fn AudioLevelControlTransferFunction::from_raw(Int64) -> Self
+pub fn AudioLevelControlTransferFunction::hash(Self) -> Int32
+pub fn AudioLevelControlTransferFunction::hash_combine(Self, Hasher) -> Unit
+pub fn AudioLevelControlTransferFunction::not_equal(Self, Self) -> Bool
+pub fn AudioLevelControlTransferFunction::op_ge(Self, Self) -> Bool
+pub fn AudioLevelControlTransferFunction::op_gt(Self, Self) -> Bool
+pub fn AudioLevelControlTransferFunction::op_le(Self, Self) -> Bool
+pub fn AudioLevelControlTransferFunction::op_lt(Self, Self) -> Bool
+pub fn AudioLevelControlTransferFunction::output(Self, &Logger) -> Unit
+pub fn AudioLevelControlTransferFunction::to_raw(Self) -> Int64
+pub fn AudioLevelControlTransferFunction::to_repr(Self) -> @debug.Repr
+pub fn AudioLevelControlTransferFunction::to_string(Self) -> String
+pub fn AudioLevelControlTransferFunction::tranfer_function10_over1() -> Self
+pub fn AudioLevelControlTransferFunction::tranfer_function11_over1() -> Self
+pub fn AudioLevelControlTransferFunction::tranfer_function12_over1() -> Self
+pub fn AudioLevelControlTransferFunction::tranfer_function1_over2() -> Self
+pub fn AudioLevelControlTransferFunction::tranfer_function1_over3() -> Self
+pub fn AudioLevelControlTransferFunction::tranfer_function2_over1() -> Self
+pub fn AudioLevelControlTransferFunction::tranfer_function3_over1() -> Self
+pub fn AudioLevelControlTransferFunction::tranfer_function3_over2() -> Self
+pub fn AudioLevelControlTransferFunction::tranfer_function3_over4() -> Self
+pub fn AudioLevelControlTransferFunction::tranfer_function4_over1() -> Self
+pub fn AudioLevelControlTransferFunction::tranfer_function5_over1() -> Self
+pub fn AudioLevelControlTransferFunction::tranfer_function6_over1() -> Self
+pub fn AudioLevelControlTransferFunction::tranfer_function7_over1() -> Self
+pub fn AudioLevelControlTransferFunction::tranfer_function8_over1() -> Self
+pub fn AudioLevelControlTransferFunction::tranfer_function9_over1() -> Self
+pub fn AudioLevelControlTransferFunction::tranfer_function_linear() -> Self
+pub impl Show for AudioLevelControlTransferFunction
+pub impl @Objc2Runtime.CEnum for AudioLevelControlTransferFunction
+
+#derive(Default, Eq, @debug.Debug)
+pub(all) struct AudioObjectPropertyAddress {
+  selector : UInt32
+  scope : UInt32
+  element : UInt32
+}
+pub fn AudioObjectPropertyAddress::default() -> Self
+pub fn AudioObjectPropertyAddress::equal(Self, Self) -> Bool
+pub fn AudioObjectPropertyAddress::new(UInt32, scope? : UInt32, element? : UInt32) -> Self
+pub fn AudioObjectPropertyAddress::not_equal(Self, Self) -> Bool
+pub fn AudioObjectPropertyAddress::output(Self, &Logger) -> Unit
+pub fn AudioObjectPropertyAddress::to_repr(Self) -> @debug.Repr
+pub fn AudioObjectPropertyAddress::to_string(Self) -> String
+pub impl Show for AudioObjectPropertyAddress
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct AudioServerPlugInIOOperation(UInt32)
+pub fn AudioServerPlugInIOOperation::compare(Self, Self) -> Int32
+pub fn AudioServerPlugInIOOperation::convert_input() -> Self
+pub fn AudioServerPlugInIOOperation::convert_mix() -> Self
+pub fn AudioServerPlugInIOOperation::cycle() -> Self
+pub fn AudioServerPlugInIOOperation::equal(Self, Self) -> Bool
+pub fn AudioServerPlugInIOOperation::from_raw(Int64) -> Self
+pub fn AudioServerPlugInIOOperation::hash(Self) -> Int32
+pub fn AudioServerPlugInIOOperation::hash_combine(Self, Hasher) -> Unit
+pub fn AudioServerPlugInIOOperation::mix_output() -> Self
+pub fn AudioServerPlugInIOOperation::not_equal(Self, Self) -> Bool
+pub fn AudioServerPlugInIOOperation::op_ge(Self, Self) -> Bool
+pub fn AudioServerPlugInIOOperation::op_gt(Self, Self) -> Bool
+pub fn AudioServerPlugInIOOperation::op_le(Self, Self) -> Bool
+pub fn AudioServerPlugInIOOperation::op_lt(Self, Self) -> Bool
+pub fn AudioServerPlugInIOOperation::output(Self, &Logger) -> Unit
+pub fn AudioServerPlugInIOOperation::process_input() -> Self
+pub fn AudioServerPlugInIOOperation::process_mix() -> Self
+pub fn AudioServerPlugInIOOperation::process_output() -> Self
+pub fn AudioServerPlugInIOOperation::read_input() -> Self
+pub fn AudioServerPlugInIOOperation::thread() -> Self
+pub fn AudioServerPlugInIOOperation::to_raw(Self) -> Int64
+pub fn AudioServerPlugInIOOperation::to_repr(Self) -> @debug.Repr
+pub fn AudioServerPlugInIOOperation::to_string(Self) -> String
+pub fn AudioServerPlugInIOOperation::write_mix() -> Self
+pub impl Show for AudioServerPlugInIOOperation
+pub impl @Objc2Runtime.CEnum for AudioServerPlugInIOOperation
+
+// Type aliases
+pub using @Objc2Runtime {type CFType}
+
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits

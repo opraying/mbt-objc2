@@ -1,0 +1,3232 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/PDFKit"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/objc2/AppKit",
+  "opraying/objc2/CoreFoundation",
+  "opraying/objc2/CoreGraphics",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Objc2Runtime",
+  "opraying/objc2/UIKit",
+}
+
+// Values
+pub const PDFAllowsCommenting : UInt64 = 64
+
+pub const PDFAllowsContentAccessibility : UInt64 = 32
+
+pub const PDFAllowsContentCopying : UInt64 = 16
+
+pub const PDFAllowsDocumentAssembly : UInt64 = 8
+
+pub const PDFAllowsDocumentChanges : UInt64 = 4
+
+pub const PDFAllowsFormFieldEntry : UInt64 = 128
+
+pub const PDFAllowsHighQualityPrinting : UInt64 = 2
+
+pub const PDFAllowsLowQualityPrinting : UInt64 = 1
+
+pub const PDFSelectionGranularityCharacter : UInt64 = 0
+
+pub const PDFSelectionGranularityLine : UInt64 = 2
+
+pub const PDFSelectionGranularityWord : UInt64 = 1
+
+pub const PDFThumbnailLayoutModeHorizontal : Int64 = 1
+
+pub const PDFThumbnailLayoutModeVertical : Int64 = 0
+
+pub let kPDFActionNamedFind : Int64
+
+pub let kPDFActionNamedFirstPage : Int64
+
+pub let kPDFActionNamedGoBack : Int64
+
+pub let kPDFActionNamedGoForward : Int64
+
+pub let kPDFActionNamedGoToPage : Int64
+
+pub let kPDFActionNamedLastPage : Int64
+
+pub let kPDFActionNamedNextPage : Int64
+
+pub let kPDFActionNamedNone : Int64
+
+pub let kPDFActionNamedPreviousPage : Int64
+
+pub let kPDFActionNamedPrint : Int64
+
+pub let kPDFActionNamedZoomIn : Int64
+
+pub let kPDFActionNamedZoomOut : Int64
+
+pub let kPDFBorderStyleBeveled : Int64
+
+pub let kPDFBorderStyleDashed : Int64
+
+pub let kPDFBorderStyleInset : Int64
+
+pub let kPDFBorderStyleSolid : Int64
+
+pub let kPDFBorderStyleUnderline : Int64
+
+pub let kPDFDisplayBoxArtBox : Int64
+
+pub let kPDFDisplayBoxBleedBox : Int64
+
+pub let kPDFDisplayBoxCropBox : Int64
+
+pub let kPDFDisplayBoxMediaBox : Int64
+
+pub let kPDFDisplayBoxTrimBox : Int64
+
+pub let kPDFDisplayDirectionHorizontal : Int64
+
+pub let kPDFDisplayDirectionVertical : Int64
+
+pub let kPDFDisplaySinglePage : Int64
+
+pub let kPDFDisplaySinglePageContinuous : Int64
+
+pub let kPDFDisplayTwoUp : Int64
+
+pub let kPDFDisplayTwoUpContinuous : Int64
+
+pub let kPDFDocumentPermissionsNone : Int64
+
+pub let kPDFDocumentPermissionsOwner : Int64
+
+pub let kPDFDocumentPermissionsUser : Int64
+
+pub let kPDFInterpolationQualityHigh : Int64
+
+pub let kPDFInterpolationQualityLow : Int64
+
+pub let kPDFInterpolationQualityNone : Int64
+
+pub let kPDFLineStyleCircle : Int64
+
+pub let kPDFLineStyleClosedArrow : Int64
+
+pub let kPDFLineStyleDiamond : Int64
+
+pub let kPDFLineStyleNone : Int64
+
+pub let kPDFLineStyleOpenArrow : Int64
+
+pub let kPDFLineStyleSquare : Int64
+
+pub let kPDFMarkupTypeHighlight : Int64
+
+pub let kPDFMarkupTypeRedact : Int64
+
+pub let kPDFMarkupTypeStrikeOut : Int64
+
+pub let kPDFMarkupTypeUnderline : Int64
+
+pub let kPDFPrintPageScaleDownToFit : Int64
+
+pub let kPDFPrintPageScaleNone : Int64
+
+pub let kPDFPrintPageScaleToFit : Int64
+
+pub let kPDFTextAnnotationIconComment : Int64
+
+pub let kPDFTextAnnotationIconHelp : Int64
+
+pub let kPDFTextAnnotationIconInsert : Int64
+
+pub let kPDFTextAnnotationIconKey : Int64
+
+pub let kPDFTextAnnotationIconNewParagraph : Int64
+
+pub let kPDFTextAnnotationIconNote : Int64
+
+pub let kPDFTextAnnotationIconParagraph : Int64
+
+pub let kPDFWidgetCheckBoxControl : Int64
+
+pub let kPDFWidgetMixedState : Int64
+
+pub let kPDFWidgetOffState : Int64
+
+pub let kPDFWidgetOnState : Int64
+
+pub let kPDFWidgetPushButtonControl : Int64
+
+pub let kPDFWidgetRadioButtonControl : Int64
+
+pub let kPDFWidgetUnknownControl : Int64
+
+pub fn k_pdf_annotation_key_action() -> String?
+
+pub fn k_pdf_annotation_key_additional_actions() -> String?
+
+pub fn k_pdf_annotation_key_appearance_dictionary() -> String?
+
+pub fn k_pdf_annotation_key_appearance_state() -> String?
+
+pub fn k_pdf_annotation_key_border() -> String?
+
+pub fn k_pdf_annotation_key_border_style() -> String?
+
+pub fn k_pdf_annotation_key_color() -> String?
+
+pub fn k_pdf_annotation_key_contents() -> String?
+
+pub fn k_pdf_annotation_key_date() -> String?
+
+pub fn k_pdf_annotation_key_default_appearance() -> String?
+
+pub fn k_pdf_annotation_key_destination() -> String?
+
+pub fn k_pdf_annotation_key_flags() -> String?
+
+pub fn k_pdf_annotation_key_highlighting_mode() -> String?
+
+pub fn k_pdf_annotation_key_icon_name() -> String?
+
+pub fn k_pdf_annotation_key_inklist() -> String?
+
+pub fn k_pdf_annotation_key_interior_color() -> String?
+
+pub fn k_pdf_annotation_key_line_ending_styles() -> String?
+
+pub fn k_pdf_annotation_key_line_points() -> String?
+
+pub fn k_pdf_annotation_key_name() -> String?
+
+pub fn k_pdf_annotation_key_open() -> String?
+
+pub fn k_pdf_annotation_key_page() -> String?
+
+pub fn k_pdf_annotation_key_parent() -> String?
+
+pub fn k_pdf_annotation_key_popup() -> String?
+
+pub fn k_pdf_annotation_key_quad_points() -> String?
+
+pub fn k_pdf_annotation_key_quadding() -> String?
+
+pub fn k_pdf_annotation_key_rect() -> String?
+
+pub fn k_pdf_annotation_key_subtype() -> String?
+
+pub fn k_pdf_annotation_key_text_label() -> String?
+
+pub fn k_pdf_annotation_key_widget_appearance_dictionary() -> String?
+
+pub fn k_pdf_annotation_key_widget_default_value() -> String?
+
+pub fn k_pdf_annotation_key_widget_field_flags() -> String?
+
+pub fn k_pdf_annotation_key_widget_field_type() -> String?
+
+pub fn k_pdf_annotation_key_widget_max_len() -> String?
+
+pub fn k_pdf_annotation_key_widget_options() -> String?
+
+pub fn k_pdf_annotation_key_widget_text_label_ui() -> String?
+
+pub fn k_pdf_annotation_key_widget_value() -> String?
+
+pub fn k_pdf_destination_unspecified_value() -> Double
+
+pub fn pdf_annotation_highlighting_mode_invert() -> String?
+
+pub fn pdf_annotation_highlighting_mode_none() -> String?
+
+pub fn pdf_annotation_highlighting_mode_outline() -> String?
+
+pub fn pdf_annotation_highlighting_mode_push() -> String?
+
+pub fn pdf_annotation_key_action() -> String?
+
+pub fn pdf_annotation_key_additional_actions() -> String?
+
+pub fn pdf_annotation_key_appearance_dictionary() -> String?
+
+pub fn pdf_annotation_key_appearance_state() -> String?
+
+pub fn pdf_annotation_key_border() -> String?
+
+pub fn pdf_annotation_key_border_style() -> String?
+
+pub fn pdf_annotation_key_color() -> String?
+
+pub fn pdf_annotation_key_contents() -> String?
+
+pub fn pdf_annotation_key_date() -> String?
+
+pub fn pdf_annotation_key_default_appearance() -> String?
+
+pub fn pdf_annotation_key_destination() -> String?
+
+pub fn pdf_annotation_key_flags() -> String?
+
+pub fn pdf_annotation_key_highlighting_mode() -> String?
+
+pub fn pdf_annotation_key_icon_name() -> String?
+
+pub fn pdf_annotation_key_inklist() -> String?
+
+pub fn pdf_annotation_key_interior_color() -> String?
+
+pub fn pdf_annotation_key_line_ending_styles() -> String?
+
+pub fn pdf_annotation_key_line_points() -> String?
+
+pub fn pdf_annotation_key_name() -> String?
+
+pub fn pdf_annotation_key_open() -> String?
+
+pub fn pdf_annotation_key_page() -> String?
+
+pub fn pdf_annotation_key_parent() -> String?
+
+pub fn pdf_annotation_key_popup() -> String?
+
+pub fn pdf_annotation_key_quad_points() -> String?
+
+pub fn pdf_annotation_key_quadding() -> String?
+
+pub fn pdf_annotation_key_rect() -> String?
+
+pub fn pdf_annotation_key_subtype() -> String?
+
+pub fn pdf_annotation_key_text_label() -> String?
+
+pub fn pdf_annotation_key_widget_appearance_dictionary() -> String?
+
+pub fn pdf_annotation_key_widget_background_color() -> String?
+
+pub fn pdf_annotation_key_widget_border_color() -> String?
+
+pub fn pdf_annotation_key_widget_caption() -> String?
+
+pub fn pdf_annotation_key_widget_default_value() -> String?
+
+pub fn pdf_annotation_key_widget_down_caption() -> String?
+
+pub fn pdf_annotation_key_widget_field_flags() -> String?
+
+pub fn pdf_annotation_key_widget_field_type() -> String?
+
+pub fn pdf_annotation_key_widget_max_len() -> String?
+
+pub fn pdf_annotation_key_widget_options() -> String?
+
+pub fn pdf_annotation_key_widget_rollover_caption() -> String?
+
+pub fn pdf_annotation_key_widget_rotation() -> String?
+
+pub fn pdf_annotation_key_widget_text_label_ui() -> String?
+
+pub fn pdf_annotation_key_widget_value() -> String?
+
+pub fn pdf_annotation_line_ending_style_circle() -> String?
+
+pub fn pdf_annotation_line_ending_style_closed_arrow() -> String?
+
+pub fn pdf_annotation_line_ending_style_diamond() -> String?
+
+pub fn pdf_annotation_line_ending_style_none() -> String?
+
+pub fn pdf_annotation_line_ending_style_open_arrow() -> String?
+
+pub fn pdf_annotation_line_ending_style_square() -> String?
+
+pub fn pdf_annotation_subtype_circle() -> String?
+
+pub fn pdf_annotation_subtype_free_text() -> String?
+
+pub fn pdf_annotation_subtype_highlight() -> String?
+
+pub fn pdf_annotation_subtype_ink() -> String?
+
+pub fn pdf_annotation_subtype_line() -> String?
+
+pub fn pdf_annotation_subtype_link() -> String?
+
+pub fn pdf_annotation_subtype_popup() -> String?
+
+pub fn pdf_annotation_subtype_square() -> String?
+
+pub fn pdf_annotation_subtype_stamp() -> String?
+
+pub fn pdf_annotation_subtype_strike_out() -> String?
+
+pub fn pdf_annotation_subtype_text() -> String?
+
+pub fn pdf_annotation_subtype_underline() -> String?
+
+pub fn pdf_annotation_subtype_widget() -> String?
+
+pub fn pdf_annotation_text_icon_type_comment() -> String?
+
+pub fn pdf_annotation_text_icon_type_help() -> String?
+
+pub fn pdf_annotation_text_icon_type_insert() -> String?
+
+pub fn pdf_annotation_text_icon_type_key() -> String?
+
+pub fn pdf_annotation_text_icon_type_new_paragraph() -> String?
+
+pub fn pdf_annotation_text_icon_type_note() -> String?
+
+pub fn pdf_annotation_text_icon_type_paragraph() -> String?
+
+pub fn pdf_annotation_widget_subtype_button() -> String?
+
+pub fn pdf_annotation_widget_subtype_choice() -> String?
+
+pub fn pdf_annotation_widget_subtype_signature() -> String?
+
+pub fn pdf_annotation_widget_subtype_text() -> String?
+
+pub fn pdf_appearance_characteristics_key_background_color() -> String?
+
+pub fn pdf_appearance_characteristics_key_border_color() -> String?
+
+pub fn pdf_appearance_characteristics_key_caption() -> String?
+
+pub fn pdf_appearance_characteristics_key_down_caption() -> String?
+
+pub fn pdf_appearance_characteristics_key_rollover_caption() -> String?
+
+pub fn pdf_appearance_characteristics_key_rotation() -> String?
+
+pub fn pdf_border_key_dash_pattern() -> String?
+
+pub fn pdf_border_key_line_width() -> String?
+
+pub fn pdf_border_key_style() -> String?
+
+pub fn pdf_document_access_permissions_option() -> String?
+
+pub fn pdf_document_author_attribute() -> String?
+
+pub fn pdf_document_burn_in_annotations_option() -> String?
+
+pub fn pdf_document_creation_date_attribute() -> String?
+
+pub fn pdf_document_creator_attribute() -> String?
+
+pub fn pdf_document_did_begin_find_notification() -> String?
+
+pub fn pdf_document_did_begin_page_find_notification() -> String?
+
+pub fn pdf_document_did_begin_page_write_notification() -> String?
+
+pub fn pdf_document_did_begin_write_notification() -> String?
+
+pub fn pdf_document_did_end_find_notification() -> String?
+
+pub fn pdf_document_did_end_page_find_notification() -> String?
+
+pub fn pdf_document_did_end_page_write_notification() -> String?
+
+pub fn pdf_document_did_end_write_notification() -> String?
+
+pub fn pdf_document_did_find_match_notification() -> String?
+
+pub fn pdf_document_did_unlock_notification() -> String?
+
+pub fn pdf_document_found_selection_key() -> String?
+
+pub fn pdf_document_keywords_attribute() -> String?
+
+pub fn pdf_document_modification_date_attribute() -> String?
+
+pub fn pdf_document_optimize_images_for_screen_option() -> String?
+
+pub fn pdf_document_owner_password_option() -> String?
+
+pub fn pdf_document_page_index_key() -> String?
+
+pub fn pdf_document_producer_attribute() -> String?
+
+pub fn pdf_document_save_images_as_jpeg_option() -> String?
+
+pub fn pdf_document_save_text_from_ocr_option() -> String?
+
+pub fn pdf_document_subject_attribute() -> String?
+
+pub fn pdf_document_title_attribute() -> String?
+
+pub fn pdf_document_user_password_option() -> String?
+
+pub fn pdf_page_image_initialization_option_compression_quality() -> String?
+
+pub fn pdf_page_image_initialization_option_media_box() -> String?
+
+pub fn pdf_page_image_initialization_option_rotation() -> String?
+
+pub fn pdf_page_image_initialization_option_upscale_if_smaller() -> String?
+
+pub fn pdf_thumbnail_view_document_edited_notification() -> String?
+
+pub fn pdf_view_annotation_hit_notification() -> String?
+
+pub fn pdf_view_annotation_will_hit_notification() -> String?
+
+pub fn pdf_view_changed_history_notification() -> String?
+
+pub fn pdf_view_copy_permission_notification() -> String?
+
+pub fn pdf_view_display_box_changed_notification() -> String?
+
+pub fn pdf_view_display_mode_changed_notification() -> String?
+
+pub fn pdf_view_document_changed_notification() -> String?
+
+pub fn pdf_view_page_changed_notification() -> String?
+
+pub fn pdf_view_print_permission_notification() -> String?
+
+pub fn pdf_view_scale_changed_notification() -> String?
+
+pub fn pdf_view_selection_changed_notification() -> String?
+
+pub fn pdf_view_visible_pages_changed_notification() -> String?
+
+// Errors
+
+// Types and methods
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct PDFAccessPermissions(UInt64)
+pub fn PDFAccessPermissions::allows_commenting() -> Self
+pub fn PDFAccessPermissions::allows_content_accessibility() -> Self
+pub fn PDFAccessPermissions::allows_content_copying() -> Self
+pub fn PDFAccessPermissions::allows_document_assembly() -> Self
+pub fn PDFAccessPermissions::allows_document_changes() -> Self
+pub fn PDFAccessPermissions::allows_form_field_entry() -> Self
+pub fn PDFAccessPermissions::allows_high_quality_printing() -> Self
+pub fn PDFAccessPermissions::allows_low_quality_printing() -> Self
+pub fn PDFAccessPermissions::compare(Self, Self) -> Int32
+pub fn PDFAccessPermissions::equal(Self, Self) -> Bool
+pub fn PDFAccessPermissions::from_raw(Int64) -> Self
+pub fn PDFAccessPermissions::hash(Self) -> Int32
+pub fn PDFAccessPermissions::hash_combine(Self, Hasher) -> Unit
+pub fn PDFAccessPermissions::not_equal(Self, Self) -> Bool
+pub fn PDFAccessPermissions::op_ge(Self, Self) -> Bool
+pub fn PDFAccessPermissions::op_gt(Self, Self) -> Bool
+pub fn PDFAccessPermissions::op_le(Self, Self) -> Bool
+pub fn PDFAccessPermissions::op_lt(Self, Self) -> Bool
+pub fn PDFAccessPermissions::output(Self, &Logger) -> Unit
+pub fn PDFAccessPermissions::to_raw(Self) -> Int64
+pub fn PDFAccessPermissions::to_repr(Self) -> @debug.Repr
+pub fn PDFAccessPermissions::to_string(Self) -> String
+pub impl Show for PDFAccessPermissions
+pub impl @Objc2Runtime.CEnum for PDFAccessPermissions
+
+pub struct PDFAction(@Objc2Runtime.Object)
+pub fn PDFAction::access_instance_variables_directly() -> Bool
+pub fn PDFAction::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PDFAction::alloc() -> Self
+pub fn PDFAction::as_nsobject(Self) -> @Foundation.NSObject
+pub fn PDFAction::as_object(Self) -> @Objc2Runtime.Object
+pub fn PDFAction::as_pdfaction(Self) -> Self
+pub fn[S : @Foundation.ToNSString] PDFAction::automatically_notifies_observers_for_key(S) -> Bool
+pub fn PDFAction::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn PDFAction::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] PDFAction::cast(S) -> Self?
+pub fn PDFAction::class() -> @Objc2Runtime.Class
+pub fn PDFAction::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn PDFAction::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn PDFAction::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn PDFAction::debug_description() -> String?
+pub fn PDFAction::description() -> String?
+pub fn PDFAction::equal(Self, Self) -> Bool
+pub fn PDFAction::from_object(@Objc2Runtime.Object) -> Self
+pub fn PDFAction::hash() -> UInt64
+pub fn PDFAction::hash_combine(Self, Hasher) -> Unit
+pub fn PDFAction::init(Self) -> Self
+pub fn PDFAction::initialize() -> Unit
+pub fn PDFAction::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn PDFAction::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn PDFAction::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] PDFAction::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn PDFAction::load() -> Unit
+pub fn PDFAction::new() -> Self
+pub fn PDFAction::not_equal(Self, Self) -> Bool
+pub fn PDFAction::output(Self, &Logger) -> Unit
+pub fn PDFAction::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn PDFAction::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] PDFAction::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn PDFAction::set_version(Int64) -> Unit
+pub fn PDFAction::static_class() -> @Objc2Runtime.Class?
+pub fn PDFAction::superclass() -> @Objc2Runtime.Class
+pub fn PDFAction::tap(Self, (Self) -> Unit) -> Self
+pub fn PDFAction::to_string(Self) -> String
+pub fn PDFAction::type_(Self) -> String
+pub fn PDFAction::use_stored_accessor() -> Bool
+pub fn PDFAction::version() -> Int64
+pub impl Eq for PDFAction
+pub impl Hash for PDFAction
+pub impl Show for PDFAction
+pub impl @Foundation.IsNSObject for PDFAction
+pub impl @Objc2Runtime.ObjCObject for PDFAction
+pub impl IsPDFAction for PDFAction
+
+pub struct PDFActionGoTo(@Objc2Runtime.Object)
+pub fn PDFActionGoTo::access_instance_variables_directly() -> Bool
+pub fn PDFActionGoTo::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PDFActionGoTo::alloc() -> Self
+pub fn PDFActionGoTo::as_nsobject(Self) -> @Foundation.NSObject
+pub fn PDFActionGoTo::as_object(Self) -> @Objc2Runtime.Object
+pub fn PDFActionGoTo::as_pdfaction(Self) -> PDFAction
+pub fn PDFActionGoTo::as_pdfactiongoto(Self) -> Self
+pub fn[S : @Foundation.ToNSString] PDFActionGoTo::automatically_notifies_observers_for_key(S) -> Bool
+pub fn PDFActionGoTo::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn PDFActionGoTo::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] PDFActionGoTo::cast(S) -> Self?
+pub fn PDFActionGoTo::class() -> @Objc2Runtime.Class
+pub fn PDFActionGoTo::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn PDFActionGoTo::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn PDFActionGoTo::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn PDFActionGoTo::debug_description() -> String?
+pub fn PDFActionGoTo::description() -> String?
+pub fn PDFActionGoTo::destination(Self) -> PDFDestination
+pub fn PDFActionGoTo::equal(Self, Self) -> Bool
+pub fn PDFActionGoTo::from_object(@Objc2Runtime.Object) -> Self
+pub fn PDFActionGoTo::hash() -> UInt64
+pub fn PDFActionGoTo::hash_combine(Self, Hasher) -> Unit
+pub fn PDFActionGoTo::init(Self) -> Self
+pub fn PDFActionGoTo::init_with_destination(Self, PDFDestination) -> Self
+pub fn PDFActionGoTo::initialize() -> Unit
+pub fn PDFActionGoTo::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn PDFActionGoTo::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn PDFActionGoTo::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] PDFActionGoTo::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn PDFActionGoTo::load() -> Unit
+pub fn PDFActionGoTo::new() -> Self
+pub fn PDFActionGoTo::new_with_destination(PDFDestination) -> Self
+pub fn PDFActionGoTo::not_equal(Self, Self) -> Bool
+pub fn PDFActionGoTo::output(Self, &Logger) -> Unit
+pub fn PDFActionGoTo::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn PDFActionGoTo::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn PDFActionGoTo::set_destination(Self, PDFDestination) -> Unit
+pub fn[S : @Foundation.ToNSString] PDFActionGoTo::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn PDFActionGoTo::set_version(Int64) -> Unit
+pub fn PDFActionGoTo::static_class() -> @Objc2Runtime.Class?
+pub fn PDFActionGoTo::superclass() -> @Objc2Runtime.Class
+pub fn PDFActionGoTo::tap(Self, (Self) -> Unit) -> Self
+pub fn PDFActionGoTo::to_string(Self) -> String
+pub fn PDFActionGoTo::use_stored_accessor() -> Bool
+pub fn PDFActionGoTo::version() -> Int64
+pub impl Eq for PDFActionGoTo
+pub impl Hash for PDFActionGoTo
+pub impl Show for PDFActionGoTo
+pub impl @Foundation.IsNSObject for PDFActionGoTo
+pub impl @Objc2Runtime.ObjCObject for PDFActionGoTo
+pub impl IsPDFAction for PDFActionGoTo
+pub impl IsPDFActionGoTo for PDFActionGoTo
+
+pub struct PDFActionNamed(@Objc2Runtime.Object)
+pub fn PDFActionNamed::access_instance_variables_directly() -> Bool
+pub fn PDFActionNamed::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PDFActionNamed::alloc() -> Self
+pub fn PDFActionNamed::as_nsobject(Self) -> @Foundation.NSObject
+pub fn PDFActionNamed::as_object(Self) -> @Objc2Runtime.Object
+pub fn PDFActionNamed::as_pdfaction(Self) -> PDFAction
+pub fn PDFActionNamed::as_pdfactionnamed(Self) -> Self
+pub fn[S : @Foundation.ToNSString] PDFActionNamed::automatically_notifies_observers_for_key(S) -> Bool
+pub fn PDFActionNamed::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn PDFActionNamed::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] PDFActionNamed::cast(S) -> Self?
+pub fn PDFActionNamed::class() -> @Objc2Runtime.Class
+pub fn PDFActionNamed::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn PDFActionNamed::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn PDFActionNamed::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn PDFActionNamed::debug_description() -> String?
+pub fn PDFActionNamed::description() -> String?
+pub fn PDFActionNamed::equal(Self, Self) -> Bool
+pub fn PDFActionNamed::from_object(@Objc2Runtime.Object) -> Self
+pub fn PDFActionNamed::hash() -> UInt64
+pub fn PDFActionNamed::hash_combine(Self, Hasher) -> Unit
+pub fn PDFActionNamed::init(Self) -> Self
+pub fn PDFActionNamed::init_with_name(Self, PDFActionNamedName) -> Self
+pub fn PDFActionNamed::initialize() -> Unit
+pub fn PDFActionNamed::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn PDFActionNamed::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn PDFActionNamed::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] PDFActionNamed::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn PDFActionNamed::load() -> Unit
+pub fn PDFActionNamed::name(Self) -> PDFActionNamedName
+pub fn PDFActionNamed::new() -> Self
+pub fn PDFActionNamed::new_with_name(PDFActionNamedName) -> Self
+pub fn PDFActionNamed::not_equal(Self, Self) -> Bool
+pub fn PDFActionNamed::output(Self, &Logger) -> Unit
+pub fn PDFActionNamed::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn PDFActionNamed::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] PDFActionNamed::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn PDFActionNamed::set_name(Self, PDFActionNamedName) -> Unit
+pub fn PDFActionNamed::set_version(Int64) -> Unit
+pub fn PDFActionNamed::static_class() -> @Objc2Runtime.Class?
+pub fn PDFActionNamed::superclass() -> @Objc2Runtime.Class
+pub fn PDFActionNamed::tap(Self, (Self) -> Unit) -> Self
+pub fn PDFActionNamed::to_string(Self) -> String
+pub fn PDFActionNamed::use_stored_accessor() -> Bool
+pub fn PDFActionNamed::version() -> Int64
+pub impl Eq for PDFActionNamed
+pub impl Hash for PDFActionNamed
+pub impl Show for PDFActionNamed
+pub impl @Foundation.IsNSObject for PDFActionNamed
+pub impl @Objc2Runtime.ObjCObject for PDFActionNamed
+pub impl IsPDFAction for PDFActionNamed
+pub impl IsPDFActionNamed for PDFActionNamed
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct PDFActionNamedName(Int64)
+pub fn PDFActionNamedName::compare(Self, Self) -> Int32
+pub fn PDFActionNamedName::equal(Self, Self) -> Bool
+pub fn PDFActionNamedName::find() -> Self
+pub fn PDFActionNamedName::first_page() -> Self
+pub fn PDFActionNamedName::from_raw(Int64) -> Self
+pub fn PDFActionNamedName::go_back() -> Self
+pub fn PDFActionNamedName::go_forward() -> Self
+pub fn PDFActionNamedName::go_to_page() -> Self
+pub fn PDFActionNamedName::hash(Self) -> Int32
+pub fn PDFActionNamedName::hash_combine(Self, Hasher) -> Unit
+pub fn PDFActionNamedName::last_page() -> Self
+pub fn PDFActionNamedName::next_page() -> Self
+pub fn PDFActionNamedName::none() -> Self
+pub fn PDFActionNamedName::not_equal(Self, Self) -> Bool
+pub fn PDFActionNamedName::op_ge(Self, Self) -> Bool
+pub fn PDFActionNamedName::op_gt(Self, Self) -> Bool
+pub fn PDFActionNamedName::op_le(Self, Self) -> Bool
+pub fn PDFActionNamedName::op_lt(Self, Self) -> Bool
+pub fn PDFActionNamedName::output(Self, &Logger) -> Unit
+pub fn PDFActionNamedName::previous_page() -> Self
+pub fn PDFActionNamedName::print() -> Self
+pub fn PDFActionNamedName::to_raw(Self) -> Int64
+pub fn PDFActionNamedName::to_repr(Self) -> @debug.Repr
+pub fn PDFActionNamedName::to_string(Self) -> String
+pub fn PDFActionNamedName::zoom_in() -> Self
+pub fn PDFActionNamedName::zoom_out() -> Self
+pub impl Show for PDFActionNamedName
+pub impl @Objc2Runtime.CEnum for PDFActionNamedName
+
+pub struct PDFActionRemoteGoTo(@Objc2Runtime.Object)
+pub fn PDFActionRemoteGoTo::access_instance_variables_directly() -> Bool
+pub fn PDFActionRemoteGoTo::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PDFActionRemoteGoTo::alloc() -> Self
+pub fn PDFActionRemoteGoTo::as_nsobject(Self) -> @Foundation.NSObject
+pub fn PDFActionRemoteGoTo::as_object(Self) -> @Objc2Runtime.Object
+pub fn PDFActionRemoteGoTo::as_pdfaction(Self) -> PDFAction
+pub fn PDFActionRemoteGoTo::as_pdfactionremotegoto(Self) -> Self
+pub fn[S : @Foundation.ToNSString] PDFActionRemoteGoTo::automatically_notifies_observers_for_key(S) -> Bool
+pub fn PDFActionRemoteGoTo::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn PDFActionRemoteGoTo::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] PDFActionRemoteGoTo::cast(S) -> Self?
+pub fn PDFActionRemoteGoTo::class() -> @Objc2Runtime.Class
+pub fn PDFActionRemoteGoTo::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn PDFActionRemoteGoTo::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn PDFActionRemoteGoTo::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn PDFActionRemoteGoTo::debug_description() -> String?
+pub fn PDFActionRemoteGoTo::description() -> String?
+pub fn PDFActionRemoteGoTo::equal(Self, Self) -> Bool
+pub fn PDFActionRemoteGoTo::from_object(@Objc2Runtime.Object) -> Self
+pub fn PDFActionRemoteGoTo::hash() -> UInt64
+pub fn PDFActionRemoteGoTo::hash_combine(Self, Hasher) -> Unit
+pub fn PDFActionRemoteGoTo::init(Self) -> Self
+pub fn PDFActionRemoteGoTo::init_with_page_index(Self, UInt64, at_point~ : @CoreFoundation.CGPoint, file_url~ : @Foundation.NSURL) -> Self
+pub fn PDFActionRemoteGoTo::initialize() -> Unit
+pub fn PDFActionRemoteGoTo::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn PDFActionRemoteGoTo::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn PDFActionRemoteGoTo::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] PDFActionRemoteGoTo::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn PDFActionRemoteGoTo::load() -> Unit
+pub fn PDFActionRemoteGoTo::new() -> Self
+pub fn PDFActionRemoteGoTo::new_with_page_index(UInt64, at_point~ : @CoreFoundation.CGPoint, file_url~ : @Foundation.NSURL) -> Self
+pub fn PDFActionRemoteGoTo::not_equal(Self, Self) -> Bool
+pub fn PDFActionRemoteGoTo::output(Self, &Logger) -> Unit
+pub fn PDFActionRemoteGoTo::page_index(Self) -> UInt64
+pub fn PDFActionRemoteGoTo::point(Self) -> @CoreFoundation.CGPoint
+pub fn PDFActionRemoteGoTo::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn PDFActionRemoteGoTo::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] PDFActionRemoteGoTo::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn PDFActionRemoteGoTo::set_page_index(Self, UInt64) -> Unit
+pub fn PDFActionRemoteGoTo::set_point(Self, @CoreFoundation.CGPoint) -> Unit
+pub fn PDFActionRemoteGoTo::set_url(Self, @Foundation.NSURL) -> Unit
+pub fn PDFActionRemoteGoTo::set_version(Int64) -> Unit
+pub fn PDFActionRemoteGoTo::static_class() -> @Objc2Runtime.Class?
+pub fn PDFActionRemoteGoTo::superclass() -> @Objc2Runtime.Class
+pub fn PDFActionRemoteGoTo::tap(Self, (Self) -> Unit) -> Self
+pub fn PDFActionRemoteGoTo::to_string(Self) -> String
+pub fn PDFActionRemoteGoTo::url(Self) -> @Foundation.NSURL
+pub fn PDFActionRemoteGoTo::use_stored_accessor() -> Bool
+pub fn PDFActionRemoteGoTo::version() -> Int64
+pub impl Eq for PDFActionRemoteGoTo
+pub impl Hash for PDFActionRemoteGoTo
+pub impl Show for PDFActionRemoteGoTo
+pub impl @Foundation.IsNSObject for PDFActionRemoteGoTo
+pub impl @Objc2Runtime.ObjCObject for PDFActionRemoteGoTo
+pub impl IsPDFAction for PDFActionRemoteGoTo
+pub impl IsPDFActionRemoteGoTo for PDFActionRemoteGoTo
+
+pub struct PDFActionResetForm(@Objc2Runtime.Object)
+pub fn PDFActionResetForm::access_instance_variables_directly() -> Bool
+pub fn PDFActionResetForm::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PDFActionResetForm::alloc() -> Self
+pub fn PDFActionResetForm::as_nsobject(Self) -> @Foundation.NSObject
+pub fn PDFActionResetForm::as_object(Self) -> @Objc2Runtime.Object
+pub fn PDFActionResetForm::as_pdfaction(Self) -> PDFAction
+pub fn PDFActionResetForm::as_pdfactionresetform(Self) -> Self
+pub fn[S : @Foundation.ToNSString] PDFActionResetForm::automatically_notifies_observers_for_key(S) -> Bool
+pub fn PDFActionResetForm::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn PDFActionResetForm::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] PDFActionResetForm::cast(S) -> Self?
+pub fn PDFActionResetForm::class() -> @Objc2Runtime.Class
+pub fn PDFActionResetForm::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn PDFActionResetForm::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn PDFActionResetForm::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn PDFActionResetForm::debug_description() -> String?
+pub fn PDFActionResetForm::description() -> String?
+pub fn PDFActionResetForm::equal(Self, Self) -> Bool
+pub fn PDFActionResetForm::fields(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]?
+pub fn PDFActionResetForm::fields_included_are_cleared(Self) -> Bool
+pub fn PDFActionResetForm::from_object(@Objc2Runtime.Object) -> Self
+pub fn PDFActionResetForm::hash() -> UInt64
+pub fn PDFActionResetForm::hash_combine(Self, Hasher) -> Unit
+pub fn PDFActionResetForm::init(Self) -> Self
+pub fn PDFActionResetForm::initialize() -> Unit
+pub fn PDFActionResetForm::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn PDFActionResetForm::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn PDFActionResetForm::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] PDFActionResetForm::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn PDFActionResetForm::load() -> Unit
+pub fn PDFActionResetForm::new() -> Self
+pub fn PDFActionResetForm::not_equal(Self, Self) -> Bool
+pub fn PDFActionResetForm::output(Self, &Logger) -> Unit
+pub fn PDFActionResetForm::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn PDFActionResetForm::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn PDFActionResetForm::set_fields(Self, @Foundation.NSArrayOf[@Foundation.NSString]?) -> Unit
+pub fn PDFActionResetForm::set_fields_included_are_cleared(Self, Bool) -> Unit
+pub fn[S : @Foundation.ToNSString] PDFActionResetForm::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn PDFActionResetForm::set_version(Int64) -> Unit
+pub fn PDFActionResetForm::static_class() -> @Objc2Runtime.Class?
+pub fn PDFActionResetForm::superclass() -> @Objc2Runtime.Class
+pub fn PDFActionResetForm::tap(Self, (Self) -> Unit) -> Self
+pub fn PDFActionResetForm::to_string(Self) -> String
+pub fn PDFActionResetForm::use_stored_accessor() -> Bool
+pub fn PDFActionResetForm::version() -> Int64
+pub impl Eq for PDFActionResetForm
+pub impl Hash for PDFActionResetForm
+pub impl Show for PDFActionResetForm
+pub impl @Foundation.IsNSObject for PDFActionResetForm
+pub impl @Objc2Runtime.ObjCObject for PDFActionResetForm
+pub impl IsPDFAction for PDFActionResetForm
+pub impl IsPDFActionResetForm for PDFActionResetForm
+
+pub struct PDFActionURL(@Objc2Runtime.Object)
+pub fn PDFActionURL::access_instance_variables_directly() -> Bool
+pub fn PDFActionURL::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PDFActionURL::alloc() -> Self
+pub fn PDFActionURL::as_nsobject(Self) -> @Foundation.NSObject
+pub fn PDFActionURL::as_object(Self) -> @Objc2Runtime.Object
+pub fn PDFActionURL::as_pdfaction(Self) -> PDFAction
+pub fn PDFActionURL::as_pdfactionurl(Self) -> Self
+pub fn[S : @Foundation.ToNSString] PDFActionURL::automatically_notifies_observers_for_key(S) -> Bool
+pub fn PDFActionURL::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn PDFActionURL::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] PDFActionURL::cast(S) -> Self?
+pub fn PDFActionURL::class() -> @Objc2Runtime.Class
+pub fn PDFActionURL::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn PDFActionURL::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn PDFActionURL::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn PDFActionURL::debug_description() -> String?
+pub fn PDFActionURL::description() -> String?
+pub fn PDFActionURL::equal(Self, Self) -> Bool
+pub fn PDFActionURL::from_object(@Objc2Runtime.Object) -> Self
+pub fn PDFActionURL::hash() -> UInt64
+pub fn PDFActionURL::hash_combine(Self, Hasher) -> Unit
+pub fn PDFActionURL::init(Self) -> Self
+pub fn PDFActionURL::init_with_url(Self, @Foundation.NSURL) -> Self
+pub fn PDFActionURL::initialize() -> Unit
+pub fn PDFActionURL::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn PDFActionURL::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn PDFActionURL::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] PDFActionURL::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn PDFActionURL::load() -> Unit
+pub fn PDFActionURL::new() -> Self
+pub fn PDFActionURL::new_with_url(@Foundation.NSURL) -> Self
+pub fn PDFActionURL::not_equal(Self, Self) -> Bool
+pub fn PDFActionURL::output(Self, &Logger) -> Unit
+pub fn PDFActionURL::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn PDFActionURL::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] PDFActionURL::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn PDFActionURL::set_url(Self, @Foundation.NSURL?) -> Unit
+pub fn PDFActionURL::set_version(Int64) -> Unit
+pub fn PDFActionURL::static_class() -> @Objc2Runtime.Class?
+pub fn PDFActionURL::superclass() -> @Objc2Runtime.Class
+pub fn PDFActionURL::tap(Self, (Self) -> Unit) -> Self
+pub fn PDFActionURL::to_string(Self) -> String
+pub fn PDFActionURL::url(Self) -> @Foundation.NSURL?
+pub fn PDFActionURL::use_stored_accessor() -> Bool
+pub fn PDFActionURL::version() -> Int64
+pub impl Eq for PDFActionURL
+pub impl Hash for PDFActionURL
+pub impl Show for PDFActionURL
+pub impl @Foundation.IsNSObject for PDFActionURL
+pub impl @Objc2Runtime.ObjCObject for PDFActionURL
+pub impl IsPDFAction for PDFActionURL
+pub impl IsPDFActionURL for PDFActionURL
+
+pub struct PDFAnnotation(@Objc2Runtime.Object)
+pub fn PDFAnnotation::access_instance_variables_directly() -> Bool
+pub fn PDFAnnotation::action(Self) -> PDFAction?
+pub fn PDFAnnotation::add_bezier_path(Self, @Foundation.NSObject) -> Unit
+pub fn PDFAnnotation::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PDFAnnotation::alignment(Self) -> @AppKit.NSTextAlignment
+pub fn PDFAnnotation::alloc() -> Self
+pub fn PDFAnnotation::allows_toggle_to_off(Self) -> Bool
+pub fn PDFAnnotation::annotation_key_values(Self) -> @Foundation.NSDictionary
+pub fn PDFAnnotation::as_nscoding(Self) -> @Foundation.NSCoding
+pub fn PDFAnnotation::as_nsobject(Self) -> @Foundation.NSObject
+pub fn PDFAnnotation::as_object(Self) -> @Objc2Runtime.Object
+pub fn PDFAnnotation::as_pdfannotation(Self) -> Self
+pub fn[S : @Foundation.ToNSString] PDFAnnotation::automatically_notifies_observers_for_key(S) -> Bool
+pub fn PDFAnnotation::background_color(Self) -> @Foundation.NSObject?
+pub fn PDFAnnotation::border(Self) -> PDFBorder?
+pub fn PDFAnnotation::bounds(Self) -> @CoreFoundation.CGRect
+pub fn PDFAnnotation::button_widget_state(Self) -> PDFWidgetCellState
+pub fn PDFAnnotation::button_widget_state_string(Self) -> String
+pub fn PDFAnnotation::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn PDFAnnotation::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn PDFAnnotation::caption(Self) -> String?
+pub fn[S : @Objc2Runtime.ObjCObject] PDFAnnotation::cast(S) -> Self?
+pub fn PDFAnnotation::choices(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]?
+pub fn PDFAnnotation::class() -> @Objc2Runtime.Class
+pub fn PDFAnnotation::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn PDFAnnotation::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn PDFAnnotation::color(Self) -> @Foundation.NSObject
+pub fn PDFAnnotation::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn PDFAnnotation::contents(Self) -> String?
+pub fn PDFAnnotation::debug_description() -> String?
+pub fn PDFAnnotation::description() -> String?
+pub fn PDFAnnotation::destination(Self) -> PDFDestination?
+pub fn PDFAnnotation::draw_with_box(Self, PDFDisplayBox) -> Unit
+pub fn PDFAnnotation::draw_with_box_in_context(Self, PDFDisplayBox, @CoreGraphics.CGContext) -> Unit
+pub fn PDFAnnotation::end_line_style(Self) -> PDFLineStyle
+pub fn PDFAnnotation::end_point(Self) -> @CoreFoundation.CGPoint
+pub fn PDFAnnotation::equal(Self, Self) -> Bool
+pub fn PDFAnnotation::field_name(Self) -> String?
+pub fn PDFAnnotation::font(Self) -> @Foundation.NSObject?
+pub fn PDFAnnotation::font_color(Self) -> @Foundation.NSObject?
+pub fn PDFAnnotation::from_object(@Objc2Runtime.Object) -> Self
+pub fn PDFAnnotation::has_appearance_stream(Self) -> Bool
+pub fn PDFAnnotation::has_comb(Self) -> Bool
+pub fn PDFAnnotation::hash() -> UInt64
+pub fn PDFAnnotation::hash_combine(Self, Hasher) -> Unit
+pub fn PDFAnnotation::icon_type(Self) -> PDFTextAnnotationIconType
+pub fn PDFAnnotation::init(Self) -> Self
+pub fn PDFAnnotation::init_with_bounds(Self, @CoreFoundation.CGRect) -> Self
+pub fn[S : @Foundation.ToNSString] PDFAnnotation::init_with_bounds_for_type(Self, @CoreFoundation.CGRect, S, with_properties? : @Foundation.NSDictionary) -> Self
+pub fn PDFAnnotation::init_with_dictionary(Self, @Foundation.NSDictionary, for_page? : PDFPage) -> Self
+pub fn PDFAnnotation::initialize() -> Unit
+pub fn PDFAnnotation::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn PDFAnnotation::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn PDFAnnotation::interior_color(Self) -> @Foundation.NSObject?
+pub fn PDFAnnotation::is_activatable_text_field(Self) -> Bool
+pub fn PDFAnnotation::is_highlighted(Self) -> Bool
+pub fn PDFAnnotation::is_list_choice(Self) -> Bool
+pub fn PDFAnnotation::is_multiline(Self) -> Bool
+pub fn PDFAnnotation::is_open(Self) -> Bool
+pub fn PDFAnnotation::is_password_field(Self) -> Bool
+pub fn PDFAnnotation::is_read_only(Self) -> Bool
+pub fn PDFAnnotation::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] PDFAnnotation::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn[S : @Foundation.ToNSString] PDFAnnotation::line_style_from_name(S) -> PDFLineStyle
+pub fn PDFAnnotation::load() -> Unit
+pub fn PDFAnnotation::markup_type(Self) -> PDFMarkupType
+pub fn PDFAnnotation::maximum_length(Self) -> Int64
+pub fn PDFAnnotation::modification_date(Self) -> @Foundation.NSDate?
+pub fn PDFAnnotation::mouse_up_action(Self) -> PDFAction?
+pub fn PDFAnnotation::name_for_line_style(PDFLineStyle) -> String
+pub fn PDFAnnotation::new() -> Self
+pub fn PDFAnnotation::new_with_bounds(@CoreFoundation.CGRect) -> Self
+pub fn[S : @Foundation.ToNSString] PDFAnnotation::new_with_bounds_for_type(@CoreFoundation.CGRect, S, with_properties? : @Foundation.NSDictionary) -> Self
+pub fn PDFAnnotation::new_with_dictionary(@Foundation.NSDictionary, for_page? : PDFPage) -> Self
+pub fn PDFAnnotation::not_equal(Self, Self) -> Bool
+pub fn PDFAnnotation::output(Self, &Logger) -> Unit
+pub fn PDFAnnotation::page(Self) -> PDFPage?
+pub fn PDFAnnotation::paths(Self) -> @Foundation.NSArrayOf[@AppKit.NSBezierPath]?
+pub fn PDFAnnotation::popup(Self) -> Self?
+pub fn PDFAnnotation::quadrilateral_points(Self) -> @Foundation.NSArrayOf[@Foundation.NSValue]?
+pub fn PDFAnnotation::radios_in_unison(Self) -> Bool
+pub fn PDFAnnotation::remove_all_appearance_streams(Self) -> Unit
+pub fn PDFAnnotation::remove_bezier_path(Self, @Foundation.NSObject) -> Unit
+pub fn[S : @Foundation.ToNSString] PDFAnnotation::remove_value_for_annotation_key(Self, S) -> Unit
+pub fn PDFAnnotation::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn PDFAnnotation::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn PDFAnnotation::set_action(Self, PDFAction?) -> Unit
+pub fn PDFAnnotation::set_alignment(Self, @AppKit.NSTextAlignment) -> Unit
+pub fn PDFAnnotation::set_allows_toggle_to_off(Self, Bool) -> Unit
+pub fn PDFAnnotation::set_background_color(Self, @Foundation.NSObject?) -> Unit
+pub fn[S : @Foundation.ToNSString] PDFAnnotation::set_boolean(Self, Bool, for_annotation_key~ : S) -> Bool
+pub fn PDFAnnotation::set_border(Self, PDFBorder?) -> Unit
+pub fn PDFAnnotation::set_bounds(Self, @CoreFoundation.CGRect) -> Unit
+pub fn PDFAnnotation::set_button_widget_state(Self, PDFWidgetCellState) -> Unit
+pub fn[S : @Foundation.ToNSString] PDFAnnotation::set_button_widget_state_string(Self, S) -> Unit
+pub fn PDFAnnotation::set_caption(Self, @Foundation.NSString?) -> Unit
+pub fn PDFAnnotation::set_choices(Self, @Foundation.NSArrayOf[@Foundation.NSString]?) -> Unit
+pub fn PDFAnnotation::set_color(Self, @Foundation.NSObject) -> Unit
+pub fn PDFAnnotation::set_comb(Self, Bool) -> Unit
+pub fn PDFAnnotation::set_contents(Self, @Foundation.NSString?) -> Unit
+pub fn PDFAnnotation::set_destination(Self, PDFDestination?) -> Unit
+pub fn PDFAnnotation::set_end_line_style(Self, PDFLineStyle) -> Unit
+pub fn PDFAnnotation::set_end_point(Self, @CoreFoundation.CGPoint) -> Unit
+pub fn PDFAnnotation::set_field_name(Self, @Foundation.NSString?) -> Unit
+pub fn PDFAnnotation::set_font(Self, @Foundation.NSObject?) -> Unit
+pub fn PDFAnnotation::set_font_color(Self, @Foundation.NSObject?) -> Unit
+pub fn PDFAnnotation::set_highlighted(Self, Bool) -> Unit
+pub fn PDFAnnotation::set_icon_type(Self, PDFTextAnnotationIconType) -> Unit
+pub fn PDFAnnotation::set_interior_color(Self, @Foundation.NSObject?) -> Unit
+pub fn[S : @Foundation.ToNSString] PDFAnnotation::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn PDFAnnotation::set_list_choice(Self, Bool) -> Unit
+pub fn PDFAnnotation::set_markup_type(Self, PDFMarkupType) -> Unit
+pub fn PDFAnnotation::set_maximum_length(Self, Int64) -> Unit
+pub fn PDFAnnotation::set_modification_date(Self, @Foundation.NSDate?) -> Unit
+pub fn PDFAnnotation::set_mouse_up_action(Self, PDFAction?) -> Unit
+pub fn PDFAnnotation::set_multiline(Self, Bool) -> Unit
+pub fn PDFAnnotation::set_open(Self, Bool) -> Unit
+pub fn PDFAnnotation::set_page(Self, PDFPage?) -> Unit
+pub fn PDFAnnotation::set_popup(Self, Self?) -> Unit
+pub fn PDFAnnotation::set_quadrilateral_points(Self, @Foundation.NSArrayOf[@Foundation.NSValue]?) -> Unit
+pub fn PDFAnnotation::set_radios_in_unison(Self, Bool) -> Unit
+pub fn PDFAnnotation::set_read_only(Self, Bool) -> Unit
+pub fn[S : @Foundation.ToNSString] PDFAnnotation::set_rect(Self, @CoreFoundation.CGRect, for_annotation_key~ : S) -> Bool
+pub fn PDFAnnotation::set_should_display(Self, Bool) -> Unit
+pub fn PDFAnnotation::set_should_print(Self, Bool) -> Unit
+pub fn PDFAnnotation::set_stamp_name(Self, @Foundation.NSString?) -> Unit
+pub fn PDFAnnotation::set_start_line_style(Self, PDFLineStyle) -> Unit
+pub fn PDFAnnotation::set_start_point(Self, @CoreFoundation.CGPoint) -> Unit
+pub fn PDFAnnotation::set_type(Self, @Foundation.NSString?) -> Unit
+pub fn PDFAnnotation::set_url(Self, @Foundation.NSURL?) -> Unit
+pub fn PDFAnnotation::set_user_name(Self, @Foundation.NSString?) -> Unit
+pub fn[S : @Foundation.ToNSString] PDFAnnotation::set_value(Self, @Foundation.NSObject, for_annotation_key~ : S) -> Bool
+pub fn PDFAnnotation::set_values(Self, @Foundation.NSArrayOf[@Foundation.NSString]?) -> Unit
+pub fn PDFAnnotation::set_version(Int64) -> Unit
+pub fn PDFAnnotation::set_widget_control_type(Self, PDFWidgetControlType) -> Unit
+pub fn PDFAnnotation::set_widget_default_string_value(Self, @Foundation.NSString?) -> Unit
+pub fn[S : @Foundation.ToNSString] PDFAnnotation::set_widget_field_type(Self, S) -> Unit
+pub fn PDFAnnotation::set_widget_string_value(Self, @Foundation.NSString?) -> Unit
+pub fn PDFAnnotation::should_display(Self) -> Bool
+pub fn PDFAnnotation::should_print(Self) -> Bool
+pub fn PDFAnnotation::stamp_name(Self) -> String?
+pub fn PDFAnnotation::start_line_style(Self) -> PDFLineStyle
+pub fn PDFAnnotation::start_point(Self) -> @CoreFoundation.CGPoint
+pub fn PDFAnnotation::static_class() -> @Objc2Runtime.Class?
+pub fn PDFAnnotation::superclass() -> @Objc2Runtime.Class
+pub fn PDFAnnotation::tap(Self, (Self) -> Unit) -> Self
+pub fn PDFAnnotation::to_string(Self) -> String
+pub fn PDFAnnotation::tool_tip(Self) -> String?
+pub fn PDFAnnotation::type_(Self) -> String?
+pub fn PDFAnnotation::url(Self) -> @Foundation.NSURL?
+pub fn PDFAnnotation::use_stored_accessor() -> Bool
+pub fn PDFAnnotation::user_name(Self) -> String?
+pub fn[S : @Foundation.ToNSString] PDFAnnotation::value_for_annotation_key(Self, S) -> @Foundation.NSObject?
+pub fn PDFAnnotation::values(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]?
+pub fn PDFAnnotation::version() -> Int64
+pub fn PDFAnnotation::widget_control_type(Self) -> PDFWidgetControlType
+pub fn PDFAnnotation::widget_default_string_value(Self) -> String?
+pub fn PDFAnnotation::widget_field_type(Self) -> String
+pub fn PDFAnnotation::widget_string_value(Self) -> String?
+pub impl Eq for PDFAnnotation
+pub impl Hash for PDFAnnotation
+pub impl Show for PDFAnnotation
+pub impl @Foundation.IsNSObject for PDFAnnotation
+pub impl @Objc2Runtime.ObjCObject for PDFAnnotation
+pub impl IsPDFAnnotation for PDFAnnotation
+
+pub struct PDFAnnotationButtonWidget(@Objc2Runtime.Object)
+pub fn PDFAnnotationButtonWidget::access_instance_variables_directly() -> Bool
+pub fn PDFAnnotationButtonWidget::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PDFAnnotationButtonWidget::alloc() -> Self
+pub fn PDFAnnotationButtonWidget::allows_toggle_to_off(Self) -> Bool
+pub fn PDFAnnotationButtonWidget::as_nscoding(Self) -> @Foundation.NSCoding
+pub fn PDFAnnotationButtonWidget::as_nsobject(Self) -> @Foundation.NSObject
+pub fn PDFAnnotationButtonWidget::as_object(Self) -> @Objc2Runtime.Object
+pub fn PDFAnnotationButtonWidget::as_pdfannotation(Self) -> PDFAnnotation
+pub fn PDFAnnotationButtonWidget::as_pdfannotationbuttonwidget(Self) -> Self
+pub fn[S : @Foundation.ToNSString] PDFAnnotationButtonWidget::automatically_notifies_observers_for_key(S) -> Bool
+pub fn PDFAnnotationButtonWidget::background_color(Self) -> @AppKit.NSColor?
+pub fn PDFAnnotationButtonWidget::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn PDFAnnotationButtonWidget::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn PDFAnnotationButtonWidget::caption(Self) -> String?
+pub fn[S : @Objc2Runtime.ObjCObject] PDFAnnotationButtonWidget::cast(S) -> Self?
+pub fn PDFAnnotationButtonWidget::class() -> @Objc2Runtime.Class
+pub fn PDFAnnotationButtonWidget::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn PDFAnnotationButtonWidget::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn PDFAnnotationButtonWidget::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn PDFAnnotationButtonWidget::control_type(Self) -> PDFWidgetControlType
+pub fn PDFAnnotationButtonWidget::debug_description() -> String?
+pub fn PDFAnnotationButtonWidget::description() -> String?
+pub fn PDFAnnotationButtonWidget::equal(Self, Self) -> Bool
+pub fn PDFAnnotationButtonWidget::field_name(Self) -> String?
+pub fn PDFAnnotationButtonWidget::font(Self) -> @AppKit.NSFont?
+pub fn PDFAnnotationButtonWidget::font_color(Self) -> @AppKit.NSColor?
+pub fn PDFAnnotationButtonWidget::from_object(@Objc2Runtime.Object) -> Self
+pub fn PDFAnnotationButtonWidget::hash() -> UInt64
+pub fn PDFAnnotationButtonWidget::hash_combine(Self, Hasher) -> Unit
+pub fn PDFAnnotationButtonWidget::init(Self) -> Self
+pub fn PDFAnnotationButtonWidget::init_with_bounds(Self, @CoreFoundation.CGRect) -> Self
+pub fn[S : @Foundation.ToNSString] PDFAnnotationButtonWidget::init_with_bounds_for_type(Self, @CoreFoundation.CGRect, S, with_properties? : @Foundation.NSDictionary) -> Self
+pub fn PDFAnnotationButtonWidget::init_with_dictionary(Self, @Foundation.NSDictionary, for_page? : PDFPage) -> Self
+pub fn PDFAnnotationButtonWidget::initialize() -> Unit
+pub fn PDFAnnotationButtonWidget::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn PDFAnnotationButtonWidget::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn PDFAnnotationButtonWidget::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] PDFAnnotationButtonWidget::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn[S : @Foundation.ToNSString] PDFAnnotationButtonWidget::line_style_from_name(S) -> PDFLineStyle
+pub fn PDFAnnotationButtonWidget::load() -> Unit
+pub fn PDFAnnotationButtonWidget::name_for_line_style(PDFLineStyle) -> String
+pub fn PDFAnnotationButtonWidget::new() -> Self
+pub fn PDFAnnotationButtonWidget::new_with_bounds(@CoreFoundation.CGRect) -> Self
+pub fn[S : @Foundation.ToNSString] PDFAnnotationButtonWidget::new_with_bounds_for_type(@CoreFoundation.CGRect, S, with_properties? : @Foundation.NSDictionary) -> Self
+pub fn PDFAnnotationButtonWidget::new_with_dictionary(@Foundation.NSDictionary, for_page? : PDFPage) -> Self
+pub fn PDFAnnotationButtonWidget::not_equal(Self, Self) -> Bool
+pub fn PDFAnnotationButtonWidget::on_state_value(Self) -> String?
+pub fn PDFAnnotationButtonWidget::output(Self, &Logger) -> Unit
+pub fn PDFAnnotationButtonWidget::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn PDFAnnotationButtonWidget::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn PDFAnnotationButtonWidget::set_allows_toggle_to_off(Self, Bool) -> Unit
+pub fn PDFAnnotationButtonWidget::set_background_color(Self, @AppKit.NSColor) -> Unit
+pub fn[S : @Foundation.ToNSString] PDFAnnotationButtonWidget::set_caption(Self, S) -> Unit
+pub fn PDFAnnotationButtonWidget::set_control_type(Self, PDFWidgetControlType) -> Unit
+pub fn[S : @Foundation.ToNSString] PDFAnnotationButtonWidget::set_field_name(Self, S) -> Unit
+pub fn PDFAnnotationButtonWidget::set_font(Self, @AppKit.NSFont) -> Unit
+pub fn PDFAnnotationButtonWidget::set_font_color(Self, @AppKit.NSColor) -> Unit
+pub fn[S : @Foundation.ToNSString] PDFAnnotationButtonWidget::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn[S : @Foundation.ToNSString] PDFAnnotationButtonWidget::set_on_state_value(Self, S) -> Unit
+pub fn PDFAnnotationButtonWidget::set_state(Self, Int64) -> Unit
+pub fn PDFAnnotationButtonWidget::set_version(Int64) -> Unit
+pub fn PDFAnnotationButtonWidget::state(Self) -> Int64
+pub fn PDFAnnotationButtonWidget::static_class() -> @Objc2Runtime.Class?
+pub fn PDFAnnotationButtonWidget::superclass() -> @Objc2Runtime.Class
+pub fn PDFAnnotationButtonWidget::tap(Self, (Self) -> Unit) -> Self
+pub fn PDFAnnotationButtonWidget::to_string(Self) -> String
+pub fn PDFAnnotationButtonWidget::use_stored_accessor() -> Bool
+pub fn PDFAnnotationButtonWidget::version() -> Int64
+pub impl Eq for PDFAnnotationButtonWidget
+pub impl Hash for PDFAnnotationButtonWidget
+pub impl Show for PDFAnnotationButtonWidget
+pub impl @Foundation.IsNSObject for PDFAnnotationButtonWidget
+pub impl @Objc2Runtime.ObjCObject for PDFAnnotationButtonWidget
+pub impl IsPDFAnnotation for PDFAnnotationButtonWidget
+pub impl IsPDFAnnotationButtonWidget for PDFAnnotationButtonWidget
+
+pub struct PDFAnnotationChoiceWidget(@Objc2Runtime.Object)
+pub fn PDFAnnotationChoiceWidget::access_instance_variables_directly() -> Bool
+pub fn PDFAnnotationChoiceWidget::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PDFAnnotationChoiceWidget::alloc() -> Self
+pub fn PDFAnnotationChoiceWidget::as_nscoding(Self) -> @Foundation.NSCoding
+pub fn PDFAnnotationChoiceWidget::as_nsobject(Self) -> @Foundation.NSObject
+pub fn PDFAnnotationChoiceWidget::as_object(Self) -> @Objc2Runtime.Object
+pub fn PDFAnnotationChoiceWidget::as_pdfannotation(Self) -> PDFAnnotation
+pub fn PDFAnnotationChoiceWidget::as_pdfannotationchoicewidget(Self) -> Self
+pub fn[S : @Foundation.ToNSString] PDFAnnotationChoiceWidget::automatically_notifies_observers_for_key(S) -> Bool
+pub fn PDFAnnotationChoiceWidget::background_color(Self) -> @AppKit.NSColor?
+pub fn PDFAnnotationChoiceWidget::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn PDFAnnotationChoiceWidget::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] PDFAnnotationChoiceWidget::cast(S) -> Self?
+pub fn PDFAnnotationChoiceWidget::choices(Self) -> @Foundation.NSArray?
+pub fn PDFAnnotationChoiceWidget::class() -> @Objc2Runtime.Class
+pub fn PDFAnnotationChoiceWidget::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn PDFAnnotationChoiceWidget::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn PDFAnnotationChoiceWidget::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn PDFAnnotationChoiceWidget::debug_description() -> String?
+pub fn PDFAnnotationChoiceWidget::description() -> String?
+pub fn PDFAnnotationChoiceWidget::equal(Self, Self) -> Bool
+pub fn PDFAnnotationChoiceWidget::field_name(Self) -> String?
+pub fn PDFAnnotationChoiceWidget::font(Self) -> @AppKit.NSFont?
+pub fn PDFAnnotationChoiceWidget::font_color(Self) -> @AppKit.NSColor?
+pub fn PDFAnnotationChoiceWidget::from_object(@Objc2Runtime.Object) -> Self
+pub fn PDFAnnotationChoiceWidget::hash() -> UInt64
+pub fn PDFAnnotationChoiceWidget::hash_combine(Self, Hasher) -> Unit
+pub fn PDFAnnotationChoiceWidget::init(Self) -> Self
+pub fn PDFAnnotationChoiceWidget::init_with_bounds(Self, @CoreFoundation.CGRect) -> Self
+pub fn[S : @Foundation.ToNSString] PDFAnnotationChoiceWidget::init_with_bounds_for_type(Self, @CoreFoundation.CGRect, S, with_properties? : @Foundation.NSDictionary) -> Self
+pub fn PDFAnnotationChoiceWidget::init_with_dictionary(Self, @Foundation.NSDictionary, for_page? : PDFPage) -> Self
+pub fn PDFAnnotationChoiceWidget::initialize() -> Unit
+pub fn PDFAnnotationChoiceWidget::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn PDFAnnotationChoiceWidget::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn PDFAnnotationChoiceWidget::is_list_choice(Self) -> Bool
+pub fn PDFAnnotationChoiceWidget::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] PDFAnnotationChoiceWidget::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn[S : @Foundation.ToNSString] PDFAnnotationChoiceWidget::line_style_from_name(S) -> PDFLineStyle
+pub fn PDFAnnotationChoiceWidget::load() -> Unit
+pub fn PDFAnnotationChoiceWidget::name_for_line_style(PDFLineStyle) -> String
+pub fn PDFAnnotationChoiceWidget::new() -> Self
+pub fn PDFAnnotationChoiceWidget::new_with_bounds(@CoreFoundation.CGRect) -> Self
+pub fn[S : @Foundation.ToNSString] PDFAnnotationChoiceWidget::new_with_bounds_for_type(@CoreFoundation.CGRect, S, with_properties? : @Foundation.NSDictionary) -> Self
+pub fn PDFAnnotationChoiceWidget::new_with_dictionary(@Foundation.NSDictionary, for_page? : PDFPage) -> Self
+pub fn PDFAnnotationChoiceWidget::not_equal(Self, Self) -> Bool
+pub fn PDFAnnotationChoiceWidget::output(Self, &Logger) -> Unit
+pub fn PDFAnnotationChoiceWidget::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn PDFAnnotationChoiceWidget::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn PDFAnnotationChoiceWidget::set_background_color(Self, @AppKit.NSColor) -> Unit
+pub fn PDFAnnotationChoiceWidget::set_choices(Self, @Foundation.NSArray) -> Unit
+pub fn[S : @Foundation.ToNSString] PDFAnnotationChoiceWidget::set_field_name(Self, S) -> Unit
+pub fn PDFAnnotationChoiceWidget::set_font(Self, @AppKit.NSFont) -> Unit
+pub fn PDFAnnotationChoiceWidget::set_font_color(Self, @AppKit.NSColor) -> Unit
+pub fn PDFAnnotationChoiceWidget::set_is_list_choice(Self, Bool) -> Unit
+pub fn[S : @Foundation.ToNSString] PDFAnnotationChoiceWidget::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn[S : @Foundation.ToNSString] PDFAnnotationChoiceWidget::set_string_value(Self, S) -> Unit
+pub fn PDFAnnotationChoiceWidget::set_version(Int64) -> Unit
+pub fn PDFAnnotationChoiceWidget::static_class() -> @Objc2Runtime.Class?
+pub fn PDFAnnotationChoiceWidget::string_value(Self) -> String?
+pub fn PDFAnnotationChoiceWidget::superclass() -> @Objc2Runtime.Class
+pub fn PDFAnnotationChoiceWidget::tap(Self, (Self) -> Unit) -> Self
+pub fn PDFAnnotationChoiceWidget::to_string(Self) -> String
+pub fn PDFAnnotationChoiceWidget::use_stored_accessor() -> Bool
+pub fn PDFAnnotationChoiceWidget::version() -> Int64
+pub impl Eq for PDFAnnotationChoiceWidget
+pub impl Hash for PDFAnnotationChoiceWidget
+pub impl Show for PDFAnnotationChoiceWidget
+pub impl @Foundation.IsNSObject for PDFAnnotationChoiceWidget
+pub impl @Objc2Runtime.ObjCObject for PDFAnnotationChoiceWidget
+pub impl IsPDFAnnotation for PDFAnnotationChoiceWidget
+pub impl IsPDFAnnotationChoiceWidget for PDFAnnotationChoiceWidget
+
+pub struct PDFAnnotationCircle(@Objc2Runtime.Object)
+pub fn PDFAnnotationCircle::access_instance_variables_directly() -> Bool
+pub fn PDFAnnotationCircle::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PDFAnnotationCircle::alloc() -> Self
+pub fn PDFAnnotationCircle::as_nscoding(Self) -> @Foundation.NSCoding
+pub fn PDFAnnotationCircle::as_nsobject(Self) -> @Foundation.NSObject
+pub fn PDFAnnotationCircle::as_object(Self) -> @Objc2Runtime.Object
+pub fn PDFAnnotationCircle::as_pdfannotation(Self) -> PDFAnnotation
+pub fn PDFAnnotationCircle::as_pdfannotationcircle(Self) -> Self
+pub fn[S : @Foundation.ToNSString] PDFAnnotationCircle::automatically_notifies_observers_for_key(S) -> Bool
+pub fn PDFAnnotationCircle::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn PDFAnnotationCircle::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] PDFAnnotationCircle::cast(S) -> Self?
+pub fn PDFAnnotationCircle::class() -> @Objc2Runtime.Class
+pub fn PDFAnnotationCircle::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn PDFAnnotationCircle::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn PDFAnnotationCircle::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn PDFAnnotationCircle::debug_description() -> String?
+pub fn PDFAnnotationCircle::description() -> String?
+pub fn PDFAnnotationCircle::equal(Self, Self) -> Bool
+pub fn PDFAnnotationCircle::from_object(@Objc2Runtime.Object) -> Self
+pub fn PDFAnnotationCircle::hash() -> UInt64
+pub fn PDFAnnotationCircle::hash_combine(Self, Hasher) -> Unit
+pub fn PDFAnnotationCircle::init(Self) -> Self
+pub fn PDFAnnotationCircle::init_with_bounds(Self, @CoreFoundation.CGRect) -> Self
+pub fn[S : @Foundation.ToNSString] PDFAnnotationCircle::init_with_bounds_for_type(Self, @CoreFoundation.CGRect, S, with_properties? : @Foundation.NSDictionary) -> Self
+pub fn PDFAnnotationCircle::init_with_dictionary(Self, @Foundation.NSDictionary, for_page? : PDFPage) -> Self
+pub fn PDFAnnotationCircle::initialize() -> Unit
+pub fn PDFAnnotationCircle::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn PDFAnnotationCircle::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn PDFAnnotationCircle::interior_color(Self) -> @AppKit.NSColor?
+pub fn PDFAnnotationCircle::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] PDFAnnotationCircle::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn[S : @Foundation.ToNSString] PDFAnnotationCircle::line_style_from_name(S) -> PDFLineStyle
+pub fn PDFAnnotationCircle::load() -> Unit
+pub fn PDFAnnotationCircle::name_for_line_style(PDFLineStyle) -> String
+pub fn PDFAnnotationCircle::new() -> Self
+pub fn PDFAnnotationCircle::new_with_bounds(@CoreFoundation.CGRect) -> Self
+pub fn[S : @Foundation.ToNSString] PDFAnnotationCircle::new_with_bounds_for_type(@CoreFoundation.CGRect, S, with_properties? : @Foundation.NSDictionary) -> Self
+pub fn PDFAnnotationCircle::new_with_dictionary(@Foundation.NSDictionary, for_page? : PDFPage) -> Self
+pub fn PDFAnnotationCircle::not_equal(Self, Self) -> Bool
+pub fn PDFAnnotationCircle::output(Self, &Logger) -> Unit
+pub fn PDFAnnotationCircle::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn PDFAnnotationCircle::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn PDFAnnotationCircle::set_interior_color(Self, @AppKit.NSColor) -> Unit
+pub fn[S : @Foundation.ToNSString] PDFAnnotationCircle::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn PDFAnnotationCircle::set_version(Int64) -> Unit
+pub fn PDFAnnotationCircle::static_class() -> @Objc2Runtime.Class?
+pub fn PDFAnnotationCircle::superclass() -> @Objc2Runtime.Class
+pub fn PDFAnnotationCircle::tap(Self, (Self) -> Unit) -> Self
+pub fn PDFAnnotationCircle::to_string(Self) -> String
+pub fn PDFAnnotationCircle::use_stored_accessor() -> Bool
+pub fn PDFAnnotationCircle::version() -> Int64
+pub impl Eq for PDFAnnotationCircle
+pub impl Hash for PDFAnnotationCircle
+pub impl Show for PDFAnnotationCircle
+pub impl @Foundation.IsNSObject for PDFAnnotationCircle
+pub impl @Objc2Runtime.ObjCObject for PDFAnnotationCircle
+pub impl IsPDFAnnotation for PDFAnnotationCircle
+pub impl IsPDFAnnotationCircle for PDFAnnotationCircle
+
+pub struct PDFAnnotationFreeText(@Objc2Runtime.Object)
+pub fn PDFAnnotationFreeText::access_instance_variables_directly() -> Bool
+pub fn PDFAnnotationFreeText::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PDFAnnotationFreeText::alignment(Self) -> @AppKit.NSTextAlignment
+pub fn PDFAnnotationFreeText::alloc() -> Self
+pub fn PDFAnnotationFreeText::as_nscoding(Self) -> @Foundation.NSCoding
+pub fn PDFAnnotationFreeText::as_nsobject(Self) -> @Foundation.NSObject
+pub fn PDFAnnotationFreeText::as_object(Self) -> @Objc2Runtime.Object
+pub fn PDFAnnotationFreeText::as_pdfannotation(Self) -> PDFAnnotation
+pub fn PDFAnnotationFreeText::as_pdfannotationfreetext(Self) -> Self
+pub fn[S : @Foundation.ToNSString] PDFAnnotationFreeText::automatically_notifies_observers_for_key(S) -> Bool
+pub fn PDFAnnotationFreeText::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn PDFAnnotationFreeText::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] PDFAnnotationFreeText::cast(S) -> Self?
+pub fn PDFAnnotationFreeText::class() -> @Objc2Runtime.Class
+pub fn PDFAnnotationFreeText::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn PDFAnnotationFreeText::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn PDFAnnotationFreeText::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn PDFAnnotationFreeText::debug_description() -> String?
+pub fn PDFAnnotationFreeText::description() -> String?
+pub fn PDFAnnotationFreeText::equal(Self, Self) -> Bool
+pub fn PDFAnnotationFreeText::font(Self) -> @AppKit.NSFont?
+pub fn PDFAnnotationFreeText::font_color(Self) -> @AppKit.NSColor?
+pub fn PDFAnnotationFreeText::from_object(@Objc2Runtime.Object) -> Self
+pub fn PDFAnnotationFreeText::hash() -> UInt64
+pub fn PDFAnnotationFreeText::hash_combine(Self, Hasher) -> Unit
+pub fn PDFAnnotationFreeText::init(Self) -> Self
+pub fn PDFAnnotationFreeText::init_with_bounds(Self, @CoreFoundation.CGRect) -> Self
+pub fn[S : @Foundation.ToNSString] PDFAnnotationFreeText::init_with_bounds_for_type(Self, @CoreFoundation.CGRect, S, with_properties? : @Foundation.NSDictionary) -> Self
+pub fn PDFAnnotationFreeText::init_with_dictionary(Self, @Foundation.NSDictionary, for_page? : PDFPage) -> Self
+pub fn PDFAnnotationFreeText::initialize() -> Unit
+pub fn PDFAnnotationFreeText::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn PDFAnnotationFreeText::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn PDFAnnotationFreeText::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] PDFAnnotationFreeText::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn[S : @Foundation.ToNSString] PDFAnnotationFreeText::line_style_from_name(S) -> PDFLineStyle
+pub fn PDFAnnotationFreeText::load() -> Unit
+pub fn PDFAnnotationFreeText::name_for_line_style(PDFLineStyle) -> String
+pub fn PDFAnnotationFreeText::new() -> Self
+pub fn PDFAnnotationFreeText::new_with_bounds(@CoreFoundation.CGRect) -> Self
+pub fn[S : @Foundation.ToNSString] PDFAnnotationFreeText::new_with_bounds_for_type(@CoreFoundation.CGRect, S, with_properties? : @Foundation.NSDictionary) -> Self
+pub fn PDFAnnotationFreeText::new_with_dictionary(@Foundation.NSDictionary, for_page? : PDFPage) -> Self
+pub fn PDFAnnotationFreeText::not_equal(Self, Self) -> Bool
+pub fn PDFAnnotationFreeText::output(Self, &Logger) -> Unit
+pub fn PDFAnnotationFreeText::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn PDFAnnotationFreeText::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn PDFAnnotationFreeText::set_alignment(Self, @AppKit.NSTextAlignment) -> Unit
+pub fn PDFAnnotationFreeText::set_font(Self, @AppKit.NSFont) -> Unit
+pub fn PDFAnnotationFreeText::set_font_color(Self, @AppKit.NSColor) -> Unit
+pub fn[S : @Foundation.ToNSString] PDFAnnotationFreeText::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn PDFAnnotationFreeText::set_version(Int64) -> Unit
+pub fn PDFAnnotationFreeText::static_class() -> @Objc2Runtime.Class?
+pub fn PDFAnnotationFreeText::superclass() -> @Objc2Runtime.Class
+pub fn PDFAnnotationFreeText::tap(Self, (Self) -> Unit) -> Self
+pub fn PDFAnnotationFreeText::to_string(Self) -> String
+pub fn PDFAnnotationFreeText::use_stored_accessor() -> Bool
+pub fn PDFAnnotationFreeText::version() -> Int64
+pub impl Eq for PDFAnnotationFreeText
+pub impl Hash for PDFAnnotationFreeText
+pub impl Show for PDFAnnotationFreeText
+pub impl @Foundation.IsNSObject for PDFAnnotationFreeText
+pub impl @Objc2Runtime.ObjCObject for PDFAnnotationFreeText
+pub impl IsPDFAnnotation for PDFAnnotationFreeText
+pub impl IsPDFAnnotationFreeText for PDFAnnotationFreeText
+
+pub struct PDFAnnotationInk(@Objc2Runtime.Object)
+pub fn PDFAnnotationInk::access_instance_variables_directly() -> Bool
+pub fn PDFAnnotationInk::add_bezier_path(Self, @AppKit.NSBezierPath) -> Unit
+pub fn PDFAnnotationInk::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PDFAnnotationInk::alloc() -> Self
+pub fn PDFAnnotationInk::as_nscoding(Self) -> @Foundation.NSCoding
+pub fn PDFAnnotationInk::as_nsobject(Self) -> @Foundation.NSObject
+pub fn PDFAnnotationInk::as_object(Self) -> @Objc2Runtime.Object
+pub fn PDFAnnotationInk::as_pdfannotation(Self) -> PDFAnnotation
+pub fn PDFAnnotationInk::as_pdfannotationink(Self) -> Self
+pub fn[S : @Foundation.ToNSString] PDFAnnotationInk::automatically_notifies_observers_for_key(S) -> Bool
+pub fn PDFAnnotationInk::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn PDFAnnotationInk::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] PDFAnnotationInk::cast(S) -> Self?
+pub fn PDFAnnotationInk::class() -> @Objc2Runtime.Class
+pub fn PDFAnnotationInk::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn PDFAnnotationInk::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn PDFAnnotationInk::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn PDFAnnotationInk::debug_description() -> String?
+pub fn PDFAnnotationInk::description() -> String?
+pub fn PDFAnnotationInk::equal(Self, Self) -> Bool
+pub fn PDFAnnotationInk::from_object(@Objc2Runtime.Object) -> Self
+pub fn PDFAnnotationInk::hash() -> UInt64
+pub fn PDFAnnotationInk::hash_combine(Self, Hasher) -> Unit
+pub fn PDFAnnotationInk::init(Self) -> Self
+pub fn PDFAnnotationInk::init_with_bounds(Self, @CoreFoundation.CGRect) -> Self
+pub fn[S : @Foundation.ToNSString] PDFAnnotationInk::init_with_bounds_for_type(Self, @CoreFoundation.CGRect, S, with_properties? : @Foundation.NSDictionary) -> Self
+pub fn PDFAnnotationInk::init_with_dictionary(Self, @Foundation.NSDictionary, for_page? : PDFPage) -> Self
+pub fn PDFAnnotationInk::initialize() -> Unit
+pub fn PDFAnnotationInk::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn PDFAnnotationInk::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn PDFAnnotationInk::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] PDFAnnotationInk::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn[S : @Foundation.ToNSString] PDFAnnotationInk::line_style_from_name(S) -> PDFLineStyle
+pub fn PDFAnnotationInk::load() -> Unit
+pub fn PDFAnnotationInk::name_for_line_style(PDFLineStyle) -> String
+pub fn PDFAnnotationInk::new() -> Self
+pub fn PDFAnnotationInk::new_with_bounds(@CoreFoundation.CGRect) -> Self
+pub fn[S : @Foundation.ToNSString] PDFAnnotationInk::new_with_bounds_for_type(@CoreFoundation.CGRect, S, with_properties? : @Foundation.NSDictionary) -> Self
+pub fn PDFAnnotationInk::new_with_dictionary(@Foundation.NSDictionary, for_page? : PDFPage) -> Self
+pub fn PDFAnnotationInk::not_equal(Self, Self) -> Bool
+pub fn PDFAnnotationInk::output(Self, &Logger) -> Unit
+pub fn PDFAnnotationInk::paths(Self) -> @Foundation.NSArray?
+pub fn PDFAnnotationInk::remove_bezier_path(Self, @AppKit.NSBezierPath) -> Unit
+pub fn PDFAnnotationInk::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn PDFAnnotationInk::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] PDFAnnotationInk::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn PDFAnnotationInk::set_version(Int64) -> Unit
+pub fn PDFAnnotationInk::static_class() -> @Objc2Runtime.Class?
+pub fn PDFAnnotationInk::superclass() -> @Objc2Runtime.Class
+pub fn PDFAnnotationInk::tap(Self, (Self) -> Unit) -> Self
+pub fn PDFAnnotationInk::to_string(Self) -> String
+pub fn PDFAnnotationInk::use_stored_accessor() -> Bool
+pub fn PDFAnnotationInk::version() -> Int64
+pub impl Eq for PDFAnnotationInk
+pub impl Hash for PDFAnnotationInk
+pub impl Show for PDFAnnotationInk
+pub impl @Foundation.IsNSObject for PDFAnnotationInk
+pub impl @Objc2Runtime.ObjCObject for PDFAnnotationInk
+pub impl IsPDFAnnotation for PDFAnnotationInk
+pub impl IsPDFAnnotationInk for PDFAnnotationInk
+
+pub struct PDFAnnotationLine(@Objc2Runtime.Object)
+pub fn PDFAnnotationLine::access_instance_variables_directly() -> Bool
+pub fn PDFAnnotationLine::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PDFAnnotationLine::alloc() -> Self
+pub fn PDFAnnotationLine::as_nscoding(Self) -> @Foundation.NSCoding
+pub fn PDFAnnotationLine::as_nsobject(Self) -> @Foundation.NSObject
+pub fn PDFAnnotationLine::as_object(Self) -> @Objc2Runtime.Object
+pub fn PDFAnnotationLine::as_pdfannotation(Self) -> PDFAnnotation
+pub fn PDFAnnotationLine::as_pdfannotationline(Self) -> Self
+pub fn[S : @Foundation.ToNSString] PDFAnnotationLine::automatically_notifies_observers_for_key(S) -> Bool
+pub fn PDFAnnotationLine::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn PDFAnnotationLine::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] PDFAnnotationLine::cast(S) -> Self?
+pub fn PDFAnnotationLine::class() -> @Objc2Runtime.Class
+pub fn PDFAnnotationLine::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn PDFAnnotationLine::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn PDFAnnotationLine::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn PDFAnnotationLine::debug_description() -> String?
+pub fn PDFAnnotationLine::description() -> String?
+pub fn PDFAnnotationLine::end_line_style(Self) -> PDFLineStyle
+pub fn PDFAnnotationLine::end_point(Self) -> @CoreFoundation.CGPoint
+pub fn PDFAnnotationLine::equal(Self, Self) -> Bool
+pub fn PDFAnnotationLine::from_object(@Objc2Runtime.Object) -> Self
+pub fn PDFAnnotationLine::hash() -> UInt64
+pub fn PDFAnnotationLine::hash_combine(Self, Hasher) -> Unit
+pub fn PDFAnnotationLine::init(Self) -> Self
+pub fn PDFAnnotationLine::init_with_bounds(Self, @CoreFoundation.CGRect) -> Self
+pub fn[S : @Foundation.ToNSString] PDFAnnotationLine::init_with_bounds_for_type(Self, @CoreFoundation.CGRect, S, with_properties? : @Foundation.NSDictionary) -> Self
+pub fn PDFAnnotationLine::init_with_dictionary(Self, @Foundation.NSDictionary, for_page? : PDFPage) -> Self
+pub fn PDFAnnotationLine::initialize() -> Unit
+pub fn PDFAnnotationLine::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn PDFAnnotationLine::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn PDFAnnotationLine::interior_color(Self) -> @AppKit.NSColor?
+pub fn PDFAnnotationLine::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] PDFAnnotationLine::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn[S : @Foundation.ToNSString] PDFAnnotationLine::line_style_from_name(S) -> PDFLineStyle
+pub fn PDFAnnotationLine::load() -> Unit
+pub fn PDFAnnotationLine::name_for_line_style(PDFLineStyle) -> String
+pub fn PDFAnnotationLine::new() -> Self
+pub fn PDFAnnotationLine::new_with_bounds(@CoreFoundation.CGRect) -> Self
+pub fn[S : @Foundation.ToNSString] PDFAnnotationLine::new_with_bounds_for_type(@CoreFoundation.CGRect, S, with_properties? : @Foundation.NSDictionary) -> Self
+pub fn PDFAnnotationLine::new_with_dictionary(@Foundation.NSDictionary, for_page? : PDFPage) -> Self
+pub fn PDFAnnotationLine::not_equal(Self, Self) -> Bool
+pub fn PDFAnnotationLine::output(Self, &Logger) -> Unit
+pub fn PDFAnnotationLine::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn PDFAnnotationLine::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn PDFAnnotationLine::set_end_line_style(Self, PDFLineStyle) -> Unit
+pub fn PDFAnnotationLine::set_end_point(Self, @CoreFoundation.CGPoint) -> Unit
+pub fn PDFAnnotationLine::set_interior_color(Self, @AppKit.NSColor) -> Unit
+pub fn[S : @Foundation.ToNSString] PDFAnnotationLine::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn PDFAnnotationLine::set_start_line_style(Self, PDFLineStyle) -> Unit
+pub fn PDFAnnotationLine::set_start_point(Self, @CoreFoundation.CGPoint) -> Unit
+pub fn PDFAnnotationLine::set_version(Int64) -> Unit
+pub fn PDFAnnotationLine::start_line_style(Self) -> PDFLineStyle
+pub fn PDFAnnotationLine::start_point(Self) -> @CoreFoundation.CGPoint
+pub fn PDFAnnotationLine::static_class() -> @Objc2Runtime.Class?
+pub fn PDFAnnotationLine::superclass() -> @Objc2Runtime.Class
+pub fn PDFAnnotationLine::tap(Self, (Self) -> Unit) -> Self
+pub fn PDFAnnotationLine::to_string(Self) -> String
+pub fn PDFAnnotationLine::use_stored_accessor() -> Bool
+pub fn PDFAnnotationLine::version() -> Int64
+pub impl Eq for PDFAnnotationLine
+pub impl Hash for PDFAnnotationLine
+pub impl Show for PDFAnnotationLine
+pub impl @Foundation.IsNSObject for PDFAnnotationLine
+pub impl @Objc2Runtime.ObjCObject for PDFAnnotationLine
+pub impl IsPDFAnnotation for PDFAnnotationLine
+pub impl IsPDFAnnotationLine for PDFAnnotationLine
+
+pub struct PDFAnnotationLink(@Objc2Runtime.Object)
+pub fn PDFAnnotationLink::access_instance_variables_directly() -> Bool
+pub fn PDFAnnotationLink::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PDFAnnotationLink::alloc() -> Self
+pub fn PDFAnnotationLink::as_nscoding(Self) -> @Foundation.NSCoding
+pub fn PDFAnnotationLink::as_nsobject(Self) -> @Foundation.NSObject
+pub fn PDFAnnotationLink::as_object(Self) -> @Objc2Runtime.Object
+pub fn PDFAnnotationLink::as_pdfannotation(Self) -> PDFAnnotation
+pub fn PDFAnnotationLink::as_pdfannotationlink(Self) -> Self
+pub fn[S : @Foundation.ToNSString] PDFAnnotationLink::automatically_notifies_observers_for_key(S) -> Bool
+pub fn PDFAnnotationLink::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn PDFAnnotationLink::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] PDFAnnotationLink::cast(S) -> Self?
+pub fn PDFAnnotationLink::class() -> @Objc2Runtime.Class
+pub fn PDFAnnotationLink::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn PDFAnnotationLink::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn PDFAnnotationLink::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn PDFAnnotationLink::debug_description() -> String?
+pub fn PDFAnnotationLink::description() -> String?
+pub fn PDFAnnotationLink::destination(Self) -> PDFDestination?
+pub fn PDFAnnotationLink::equal(Self, Self) -> Bool
+pub fn PDFAnnotationLink::from_object(@Objc2Runtime.Object) -> Self
+pub fn PDFAnnotationLink::hash() -> UInt64
+pub fn PDFAnnotationLink::hash_combine(Self, Hasher) -> Unit
+pub fn PDFAnnotationLink::init(Self) -> Self
+pub fn PDFAnnotationLink::init_with_bounds(Self, @CoreFoundation.CGRect) -> Self
+pub fn[S : @Foundation.ToNSString] PDFAnnotationLink::init_with_bounds_for_type(Self, @CoreFoundation.CGRect, S, with_properties? : @Foundation.NSDictionary) -> Self
+pub fn PDFAnnotationLink::init_with_dictionary(Self, @Foundation.NSDictionary, for_page? : PDFPage) -> Self
+pub fn PDFAnnotationLink::initialize() -> Unit
+pub fn PDFAnnotationLink::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn PDFAnnotationLink::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn PDFAnnotationLink::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] PDFAnnotationLink::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn[S : @Foundation.ToNSString] PDFAnnotationLink::line_style_from_name(S) -> PDFLineStyle
+pub fn PDFAnnotationLink::load() -> Unit
+pub fn PDFAnnotationLink::name_for_line_style(PDFLineStyle) -> String
+pub fn PDFAnnotationLink::new() -> Self
+pub fn PDFAnnotationLink::new_with_bounds(@CoreFoundation.CGRect) -> Self
+pub fn[S : @Foundation.ToNSString] PDFAnnotationLink::new_with_bounds_for_type(@CoreFoundation.CGRect, S, with_properties? : @Foundation.NSDictionary) -> Self
+pub fn PDFAnnotationLink::new_with_dictionary(@Foundation.NSDictionary, for_page? : PDFPage) -> Self
+pub fn PDFAnnotationLink::not_equal(Self, Self) -> Bool
+pub fn PDFAnnotationLink::output(Self, &Logger) -> Unit
+pub fn PDFAnnotationLink::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn PDFAnnotationLink::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn PDFAnnotationLink::set_destination(Self, PDFDestination) -> Unit
+pub fn[S : @Foundation.ToNSString] PDFAnnotationLink::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn PDFAnnotationLink::set_url(Self, @Foundation.NSURL) -> Unit
+pub fn PDFAnnotationLink::set_version(Int64) -> Unit
+pub fn PDFAnnotationLink::static_class() -> @Objc2Runtime.Class?
+pub fn PDFAnnotationLink::superclass() -> @Objc2Runtime.Class
+pub fn PDFAnnotationLink::tap(Self, (Self) -> Unit) -> Self
+pub fn PDFAnnotationLink::to_string(Self) -> String
+pub fn PDFAnnotationLink::url(Self) -> @Foundation.NSURL?
+pub fn PDFAnnotationLink::use_stored_accessor() -> Bool
+pub fn PDFAnnotationLink::version() -> Int64
+pub impl Eq for PDFAnnotationLink
+pub impl Hash for PDFAnnotationLink
+pub impl Show for PDFAnnotationLink
+pub impl @Foundation.IsNSObject for PDFAnnotationLink
+pub impl @Objc2Runtime.ObjCObject for PDFAnnotationLink
+pub impl IsPDFAnnotation for PDFAnnotationLink
+pub impl IsPDFAnnotationLink for PDFAnnotationLink
+
+pub struct PDFAnnotationMarkup(@Objc2Runtime.Object)
+pub fn PDFAnnotationMarkup::access_instance_variables_directly() -> Bool
+pub fn PDFAnnotationMarkup::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PDFAnnotationMarkup::alloc() -> Self
+pub fn PDFAnnotationMarkup::as_nscoding(Self) -> @Foundation.NSCoding
+pub fn PDFAnnotationMarkup::as_nsobject(Self) -> @Foundation.NSObject
+pub fn PDFAnnotationMarkup::as_object(Self) -> @Objc2Runtime.Object
+pub fn PDFAnnotationMarkup::as_pdfannotation(Self) -> PDFAnnotation
+pub fn PDFAnnotationMarkup::as_pdfannotationmarkup(Self) -> Self
+pub fn[S : @Foundation.ToNSString] PDFAnnotationMarkup::automatically_notifies_observers_for_key(S) -> Bool
+pub fn PDFAnnotationMarkup::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn PDFAnnotationMarkup::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] PDFAnnotationMarkup::cast(S) -> Self?
+pub fn PDFAnnotationMarkup::class() -> @Objc2Runtime.Class
+pub fn PDFAnnotationMarkup::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn PDFAnnotationMarkup::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn PDFAnnotationMarkup::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn PDFAnnotationMarkup::debug_description() -> String?
+pub fn PDFAnnotationMarkup::description() -> String?
+pub fn PDFAnnotationMarkup::equal(Self, Self) -> Bool
+pub fn PDFAnnotationMarkup::from_object(@Objc2Runtime.Object) -> Self
+pub fn PDFAnnotationMarkup::hash() -> UInt64
+pub fn PDFAnnotationMarkup::hash_combine(Self, Hasher) -> Unit
+pub fn PDFAnnotationMarkup::init(Self) -> Self
+pub fn PDFAnnotationMarkup::init_with_bounds(Self, @CoreFoundation.CGRect) -> Self
+pub fn[S : @Foundation.ToNSString] PDFAnnotationMarkup::init_with_bounds_for_type(Self, @CoreFoundation.CGRect, S, with_properties? : @Foundation.NSDictionary) -> Self
+pub fn PDFAnnotationMarkup::init_with_dictionary(Self, @Foundation.NSDictionary, for_page? : PDFPage) -> Self
+pub fn PDFAnnotationMarkup::initialize() -> Unit
+pub fn PDFAnnotationMarkup::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn PDFAnnotationMarkup::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn PDFAnnotationMarkup::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] PDFAnnotationMarkup::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn[S : @Foundation.ToNSString] PDFAnnotationMarkup::line_style_from_name(S) -> PDFLineStyle
+pub fn PDFAnnotationMarkup::load() -> Unit
+pub fn PDFAnnotationMarkup::markup_type(Self) -> PDFMarkupType
+pub fn PDFAnnotationMarkup::name_for_line_style(PDFLineStyle) -> String
+pub fn PDFAnnotationMarkup::new() -> Self
+pub fn PDFAnnotationMarkup::new_with_bounds(@CoreFoundation.CGRect) -> Self
+pub fn[S : @Foundation.ToNSString] PDFAnnotationMarkup::new_with_bounds_for_type(@CoreFoundation.CGRect, S, with_properties? : @Foundation.NSDictionary) -> Self
+pub fn PDFAnnotationMarkup::new_with_dictionary(@Foundation.NSDictionary, for_page? : PDFPage) -> Self
+pub fn PDFAnnotationMarkup::not_equal(Self, Self) -> Bool
+pub fn PDFAnnotationMarkup::output(Self, &Logger) -> Unit
+pub fn PDFAnnotationMarkup::quadrilateral_points(Self) -> @Foundation.NSArray?
+pub fn PDFAnnotationMarkup::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn PDFAnnotationMarkup::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] PDFAnnotationMarkup::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn PDFAnnotationMarkup::set_markup_type(Self, PDFMarkupType) -> Unit
+pub fn PDFAnnotationMarkup::set_quadrilateral_points(Self, @Foundation.NSArray) -> Unit
+pub fn PDFAnnotationMarkup::set_version(Int64) -> Unit
+pub fn PDFAnnotationMarkup::static_class() -> @Objc2Runtime.Class?
+pub fn PDFAnnotationMarkup::superclass() -> @Objc2Runtime.Class
+pub fn PDFAnnotationMarkup::tap(Self, (Self) -> Unit) -> Self
+pub fn PDFAnnotationMarkup::to_string(Self) -> String
+pub fn PDFAnnotationMarkup::use_stored_accessor() -> Bool
+pub fn PDFAnnotationMarkup::version() -> Int64
+pub impl Eq for PDFAnnotationMarkup
+pub impl Hash for PDFAnnotationMarkup
+pub impl Show for PDFAnnotationMarkup
+pub impl @Foundation.IsNSObject for PDFAnnotationMarkup
+pub impl @Objc2Runtime.ObjCObject for PDFAnnotationMarkup
+pub impl IsPDFAnnotation for PDFAnnotationMarkup
+pub impl IsPDFAnnotationMarkup for PDFAnnotationMarkup
+
+pub struct PDFAnnotationPopup(@Objc2Runtime.Object)
+pub fn PDFAnnotationPopup::access_instance_variables_directly() -> Bool
+pub fn PDFAnnotationPopup::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PDFAnnotationPopup::alloc() -> Self
+pub fn PDFAnnotationPopup::as_nscoding(Self) -> @Foundation.NSCoding
+pub fn PDFAnnotationPopup::as_nsobject(Self) -> @Foundation.NSObject
+pub fn PDFAnnotationPopup::as_object(Self) -> @Objc2Runtime.Object
+pub fn PDFAnnotationPopup::as_pdfannotation(Self) -> PDFAnnotation
+pub fn PDFAnnotationPopup::as_pdfannotationpopup(Self) -> Self
+pub fn[S : @Foundation.ToNSString] PDFAnnotationPopup::automatically_notifies_observers_for_key(S) -> Bool
+pub fn PDFAnnotationPopup::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn PDFAnnotationPopup::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] PDFAnnotationPopup::cast(S) -> Self?
+pub fn PDFAnnotationPopup::class() -> @Objc2Runtime.Class
+pub fn PDFAnnotationPopup::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn PDFAnnotationPopup::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn PDFAnnotationPopup::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn PDFAnnotationPopup::debug_description() -> String?
+pub fn PDFAnnotationPopup::description() -> String?
+pub fn PDFAnnotationPopup::equal(Self, Self) -> Bool
+pub fn PDFAnnotationPopup::from_object(@Objc2Runtime.Object) -> Self
+pub fn PDFAnnotationPopup::hash() -> UInt64
+pub fn PDFAnnotationPopup::hash_combine(Self, Hasher) -> Unit
+pub fn PDFAnnotationPopup::init(Self) -> Self
+pub fn PDFAnnotationPopup::init_with_bounds(Self, @CoreFoundation.CGRect) -> Self
+pub fn[S : @Foundation.ToNSString] PDFAnnotationPopup::init_with_bounds_for_type(Self, @CoreFoundation.CGRect, S, with_properties? : @Foundation.NSDictionary) -> Self
+pub fn PDFAnnotationPopup::init_with_dictionary(Self, @Foundation.NSDictionary, for_page? : PDFPage) -> Self
+pub fn PDFAnnotationPopup::initialize() -> Unit
+pub fn PDFAnnotationPopup::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn PDFAnnotationPopup::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn PDFAnnotationPopup::is_open(Self) -> Bool
+pub fn PDFAnnotationPopup::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] PDFAnnotationPopup::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn[S : @Foundation.ToNSString] PDFAnnotationPopup::line_style_from_name(S) -> PDFLineStyle
+pub fn PDFAnnotationPopup::load() -> Unit
+pub fn PDFAnnotationPopup::name_for_line_style(PDFLineStyle) -> String
+pub fn PDFAnnotationPopup::new() -> Self
+pub fn PDFAnnotationPopup::new_with_bounds(@CoreFoundation.CGRect) -> Self
+pub fn[S : @Foundation.ToNSString] PDFAnnotationPopup::new_with_bounds_for_type(@CoreFoundation.CGRect, S, with_properties? : @Foundation.NSDictionary) -> Self
+pub fn PDFAnnotationPopup::new_with_dictionary(@Foundation.NSDictionary, for_page? : PDFPage) -> Self
+pub fn PDFAnnotationPopup::not_equal(Self, Self) -> Bool
+pub fn PDFAnnotationPopup::output(Self, &Logger) -> Unit
+pub fn PDFAnnotationPopup::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn PDFAnnotationPopup::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn PDFAnnotationPopup::set_is_open(Self, Bool) -> Unit
+pub fn[S : @Foundation.ToNSString] PDFAnnotationPopup::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn PDFAnnotationPopup::set_version(Int64) -> Unit
+pub fn PDFAnnotationPopup::static_class() -> @Objc2Runtime.Class?
+pub fn PDFAnnotationPopup::superclass() -> @Objc2Runtime.Class
+pub fn PDFAnnotationPopup::tap(Self, (Self) -> Unit) -> Self
+pub fn PDFAnnotationPopup::to_string(Self) -> String
+pub fn PDFAnnotationPopup::use_stored_accessor() -> Bool
+pub fn PDFAnnotationPopup::version() -> Int64
+pub impl Eq for PDFAnnotationPopup
+pub impl Hash for PDFAnnotationPopup
+pub impl Show for PDFAnnotationPopup
+pub impl @Foundation.IsNSObject for PDFAnnotationPopup
+pub impl @Objc2Runtime.ObjCObject for PDFAnnotationPopup
+pub impl IsPDFAnnotation for PDFAnnotationPopup
+pub impl IsPDFAnnotationPopup for PDFAnnotationPopup
+
+pub struct PDFAnnotationSquare(@Objc2Runtime.Object)
+pub fn PDFAnnotationSquare::access_instance_variables_directly() -> Bool
+pub fn PDFAnnotationSquare::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PDFAnnotationSquare::alloc() -> Self
+pub fn PDFAnnotationSquare::as_nscoding(Self) -> @Foundation.NSCoding
+pub fn PDFAnnotationSquare::as_nsobject(Self) -> @Foundation.NSObject
+pub fn PDFAnnotationSquare::as_object(Self) -> @Objc2Runtime.Object
+pub fn PDFAnnotationSquare::as_pdfannotation(Self) -> PDFAnnotation
+pub fn PDFAnnotationSquare::as_pdfannotationsquare(Self) -> Self
+pub fn[S : @Foundation.ToNSString] PDFAnnotationSquare::automatically_notifies_observers_for_key(S) -> Bool
+pub fn PDFAnnotationSquare::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn PDFAnnotationSquare::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] PDFAnnotationSquare::cast(S) -> Self?
+pub fn PDFAnnotationSquare::class() -> @Objc2Runtime.Class
+pub fn PDFAnnotationSquare::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn PDFAnnotationSquare::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn PDFAnnotationSquare::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn PDFAnnotationSquare::debug_description() -> String?
+pub fn PDFAnnotationSquare::description() -> String?
+pub fn PDFAnnotationSquare::equal(Self, Self) -> Bool
+pub fn PDFAnnotationSquare::from_object(@Objc2Runtime.Object) -> Self
+pub fn PDFAnnotationSquare::hash() -> UInt64
+pub fn PDFAnnotationSquare::hash_combine(Self, Hasher) -> Unit
+pub fn PDFAnnotationSquare::init(Self) -> Self
+pub fn PDFAnnotationSquare::init_with_bounds(Self, @CoreFoundation.CGRect) -> Self
+pub fn[S : @Foundation.ToNSString] PDFAnnotationSquare::init_with_bounds_for_type(Self, @CoreFoundation.CGRect, S, with_properties? : @Foundation.NSDictionary) -> Self
+pub fn PDFAnnotationSquare::init_with_dictionary(Self, @Foundation.NSDictionary, for_page? : PDFPage) -> Self
+pub fn PDFAnnotationSquare::initialize() -> Unit
+pub fn PDFAnnotationSquare::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn PDFAnnotationSquare::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn PDFAnnotationSquare::interior_color(Self) -> @AppKit.NSColor?
+pub fn PDFAnnotationSquare::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] PDFAnnotationSquare::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn[S : @Foundation.ToNSString] PDFAnnotationSquare::line_style_from_name(S) -> PDFLineStyle
+pub fn PDFAnnotationSquare::load() -> Unit
+pub fn PDFAnnotationSquare::name_for_line_style(PDFLineStyle) -> String
+pub fn PDFAnnotationSquare::new() -> Self
+pub fn PDFAnnotationSquare::new_with_bounds(@CoreFoundation.CGRect) -> Self
+pub fn[S : @Foundation.ToNSString] PDFAnnotationSquare::new_with_bounds_for_type(@CoreFoundation.CGRect, S, with_properties? : @Foundation.NSDictionary) -> Self
+pub fn PDFAnnotationSquare::new_with_dictionary(@Foundation.NSDictionary, for_page? : PDFPage) -> Self
+pub fn PDFAnnotationSquare::not_equal(Self, Self) -> Bool
+pub fn PDFAnnotationSquare::output(Self, &Logger) -> Unit
+pub fn PDFAnnotationSquare::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn PDFAnnotationSquare::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn PDFAnnotationSquare::set_interior_color(Self, @AppKit.NSColor) -> Unit
+pub fn[S : @Foundation.ToNSString] PDFAnnotationSquare::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn PDFAnnotationSquare::set_version(Int64) -> Unit
+pub fn PDFAnnotationSquare::static_class() -> @Objc2Runtime.Class?
+pub fn PDFAnnotationSquare::superclass() -> @Objc2Runtime.Class
+pub fn PDFAnnotationSquare::tap(Self, (Self) -> Unit) -> Self
+pub fn PDFAnnotationSquare::to_string(Self) -> String
+pub fn PDFAnnotationSquare::use_stored_accessor() -> Bool
+pub fn PDFAnnotationSquare::version() -> Int64
+pub impl Eq for PDFAnnotationSquare
+pub impl Hash for PDFAnnotationSquare
+pub impl Show for PDFAnnotationSquare
+pub impl @Foundation.IsNSObject for PDFAnnotationSquare
+pub impl @Objc2Runtime.ObjCObject for PDFAnnotationSquare
+pub impl IsPDFAnnotation for PDFAnnotationSquare
+pub impl IsPDFAnnotationSquare for PDFAnnotationSquare
+
+pub struct PDFAnnotationStamp(@Objc2Runtime.Object)
+pub fn PDFAnnotationStamp::access_instance_variables_directly() -> Bool
+pub fn PDFAnnotationStamp::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PDFAnnotationStamp::alloc() -> Self
+pub fn PDFAnnotationStamp::as_nscoding(Self) -> @Foundation.NSCoding
+pub fn PDFAnnotationStamp::as_nsobject(Self) -> @Foundation.NSObject
+pub fn PDFAnnotationStamp::as_object(Self) -> @Objc2Runtime.Object
+pub fn PDFAnnotationStamp::as_pdfannotation(Self) -> PDFAnnotation
+pub fn PDFAnnotationStamp::as_pdfannotationstamp(Self) -> Self
+pub fn[S : @Foundation.ToNSString] PDFAnnotationStamp::automatically_notifies_observers_for_key(S) -> Bool
+pub fn PDFAnnotationStamp::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn PDFAnnotationStamp::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] PDFAnnotationStamp::cast(S) -> Self?
+pub fn PDFAnnotationStamp::class() -> @Objc2Runtime.Class
+pub fn PDFAnnotationStamp::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn PDFAnnotationStamp::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn PDFAnnotationStamp::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn PDFAnnotationStamp::debug_description() -> String?
+pub fn PDFAnnotationStamp::description() -> String?
+pub fn PDFAnnotationStamp::equal(Self, Self) -> Bool
+pub fn PDFAnnotationStamp::from_object(@Objc2Runtime.Object) -> Self
+pub fn PDFAnnotationStamp::hash() -> UInt64
+pub fn PDFAnnotationStamp::hash_combine(Self, Hasher) -> Unit
+pub fn PDFAnnotationStamp::init(Self) -> Self
+pub fn PDFAnnotationStamp::init_with_bounds(Self, @CoreFoundation.CGRect) -> Self
+pub fn[S : @Foundation.ToNSString] PDFAnnotationStamp::init_with_bounds_for_type(Self, @CoreFoundation.CGRect, S, with_properties? : @Foundation.NSDictionary) -> Self
+pub fn PDFAnnotationStamp::init_with_dictionary(Self, @Foundation.NSDictionary, for_page? : PDFPage) -> Self
+pub fn PDFAnnotationStamp::initialize() -> Unit
+pub fn PDFAnnotationStamp::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn PDFAnnotationStamp::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn PDFAnnotationStamp::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] PDFAnnotationStamp::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn[S : @Foundation.ToNSString] PDFAnnotationStamp::line_style_from_name(S) -> PDFLineStyle
+pub fn PDFAnnotationStamp::load() -> Unit
+pub fn PDFAnnotationStamp::name(Self) -> String?
+pub fn PDFAnnotationStamp::name_for_line_style(PDFLineStyle) -> String
+pub fn PDFAnnotationStamp::new() -> Self
+pub fn PDFAnnotationStamp::new_with_bounds(@CoreFoundation.CGRect) -> Self
+pub fn[S : @Foundation.ToNSString] PDFAnnotationStamp::new_with_bounds_for_type(@CoreFoundation.CGRect, S, with_properties? : @Foundation.NSDictionary) -> Self
+pub fn PDFAnnotationStamp::new_with_dictionary(@Foundation.NSDictionary, for_page? : PDFPage) -> Self
+pub fn PDFAnnotationStamp::not_equal(Self, Self) -> Bool
+pub fn PDFAnnotationStamp::output(Self, &Logger) -> Unit
+pub fn PDFAnnotationStamp::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn PDFAnnotationStamp::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] PDFAnnotationStamp::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn[S : @Foundation.ToNSString] PDFAnnotationStamp::set_name(Self, S) -> Unit
+pub fn PDFAnnotationStamp::set_version(Int64) -> Unit
+pub fn PDFAnnotationStamp::static_class() -> @Objc2Runtime.Class?
+pub fn PDFAnnotationStamp::superclass() -> @Objc2Runtime.Class
+pub fn PDFAnnotationStamp::tap(Self, (Self) -> Unit) -> Self
+pub fn PDFAnnotationStamp::to_string(Self) -> String
+pub fn PDFAnnotationStamp::use_stored_accessor() -> Bool
+pub fn PDFAnnotationStamp::version() -> Int64
+pub impl Eq for PDFAnnotationStamp
+pub impl Hash for PDFAnnotationStamp
+pub impl Show for PDFAnnotationStamp
+pub impl @Foundation.IsNSObject for PDFAnnotationStamp
+pub impl @Objc2Runtime.ObjCObject for PDFAnnotationStamp
+pub impl IsPDFAnnotation for PDFAnnotationStamp
+pub impl IsPDFAnnotationStamp for PDFAnnotationStamp
+
+pub struct PDFAnnotationText(@Objc2Runtime.Object)
+pub fn PDFAnnotationText::access_instance_variables_directly() -> Bool
+pub fn PDFAnnotationText::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PDFAnnotationText::alloc() -> Self
+pub fn PDFAnnotationText::as_nscoding(Self) -> @Foundation.NSCoding
+pub fn PDFAnnotationText::as_nsobject(Self) -> @Foundation.NSObject
+pub fn PDFAnnotationText::as_object(Self) -> @Objc2Runtime.Object
+pub fn PDFAnnotationText::as_pdfannotation(Self) -> PDFAnnotation
+pub fn PDFAnnotationText::as_pdfannotationtext(Self) -> Self
+pub fn[S : @Foundation.ToNSString] PDFAnnotationText::automatically_notifies_observers_for_key(S) -> Bool
+pub fn PDFAnnotationText::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn PDFAnnotationText::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] PDFAnnotationText::cast(S) -> Self?
+pub fn PDFAnnotationText::class() -> @Objc2Runtime.Class
+pub fn PDFAnnotationText::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn PDFAnnotationText::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn PDFAnnotationText::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn PDFAnnotationText::debug_description() -> String?
+pub fn PDFAnnotationText::description() -> String?
+pub fn PDFAnnotationText::equal(Self, Self) -> Bool
+pub fn PDFAnnotationText::from_object(@Objc2Runtime.Object) -> Self
+pub fn PDFAnnotationText::hash() -> UInt64
+pub fn PDFAnnotationText::hash_combine(Self, Hasher) -> Unit
+pub fn PDFAnnotationText::icon_type(Self) -> PDFTextAnnotationIconType
+pub fn PDFAnnotationText::init(Self) -> Self
+pub fn PDFAnnotationText::init_with_bounds(Self, @CoreFoundation.CGRect) -> Self
+pub fn[S : @Foundation.ToNSString] PDFAnnotationText::init_with_bounds_for_type(Self, @CoreFoundation.CGRect, S, with_properties? : @Foundation.NSDictionary) -> Self
+pub fn PDFAnnotationText::init_with_dictionary(Self, @Foundation.NSDictionary, for_page? : PDFPage) -> Self
+pub fn PDFAnnotationText::initialize() -> Unit
+pub fn PDFAnnotationText::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn PDFAnnotationText::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn PDFAnnotationText::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] PDFAnnotationText::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn[S : @Foundation.ToNSString] PDFAnnotationText::line_style_from_name(S) -> PDFLineStyle
+pub fn PDFAnnotationText::load() -> Unit
+pub fn PDFAnnotationText::name_for_line_style(PDFLineStyle) -> String
+pub fn PDFAnnotationText::new() -> Self
+pub fn PDFAnnotationText::new_with_bounds(@CoreFoundation.CGRect) -> Self
+pub fn[S : @Foundation.ToNSString] PDFAnnotationText::new_with_bounds_for_type(@CoreFoundation.CGRect, S, with_properties? : @Foundation.NSDictionary) -> Self
+pub fn PDFAnnotationText::new_with_dictionary(@Foundation.NSDictionary, for_page? : PDFPage) -> Self
+pub fn PDFAnnotationText::not_equal(Self, Self) -> Bool
+pub fn PDFAnnotationText::output(Self, &Logger) -> Unit
+pub fn PDFAnnotationText::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn PDFAnnotationText::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn PDFAnnotationText::set_icon_type(Self, PDFTextAnnotationIconType) -> Unit
+pub fn[S : @Foundation.ToNSString] PDFAnnotationText::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn PDFAnnotationText::set_version(Int64) -> Unit
+pub fn PDFAnnotationText::static_class() -> @Objc2Runtime.Class?
+pub fn PDFAnnotationText::superclass() -> @Objc2Runtime.Class
+pub fn PDFAnnotationText::tap(Self, (Self) -> Unit) -> Self
+pub fn PDFAnnotationText::to_string(Self) -> String
+pub fn PDFAnnotationText::use_stored_accessor() -> Bool
+pub fn PDFAnnotationText::version() -> Int64
+pub impl Eq for PDFAnnotationText
+pub impl Hash for PDFAnnotationText
+pub impl Show for PDFAnnotationText
+pub impl @Foundation.IsNSObject for PDFAnnotationText
+pub impl @Objc2Runtime.ObjCObject for PDFAnnotationText
+pub impl IsPDFAnnotation for PDFAnnotationText
+pub impl IsPDFAnnotationText for PDFAnnotationText
+
+pub struct PDFAnnotationTextWidget(@Objc2Runtime.Object)
+pub fn PDFAnnotationTextWidget::access_instance_variables_directly() -> Bool
+pub fn PDFAnnotationTextWidget::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PDFAnnotationTextWidget::alignment(Self) -> @AppKit.NSTextAlignment
+pub fn PDFAnnotationTextWidget::alloc() -> Self
+pub fn PDFAnnotationTextWidget::as_nscoding(Self) -> @Foundation.NSCoding
+pub fn PDFAnnotationTextWidget::as_nsobject(Self) -> @Foundation.NSObject
+pub fn PDFAnnotationTextWidget::as_object(Self) -> @Objc2Runtime.Object
+pub fn PDFAnnotationTextWidget::as_pdfannotation(Self) -> PDFAnnotation
+pub fn PDFAnnotationTextWidget::as_pdfannotationtextwidget(Self) -> Self
+pub fn PDFAnnotationTextWidget::attributed_string_value(Self) -> @Foundation.NSAttributedString?
+pub fn[S : @Foundation.ToNSString] PDFAnnotationTextWidget::automatically_notifies_observers_for_key(S) -> Bool
+pub fn PDFAnnotationTextWidget::background_color(Self) -> @AppKit.NSColor?
+pub fn PDFAnnotationTextWidget::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn PDFAnnotationTextWidget::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] PDFAnnotationTextWidget::cast(S) -> Self?
+pub fn PDFAnnotationTextWidget::class() -> @Objc2Runtime.Class
+pub fn PDFAnnotationTextWidget::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn PDFAnnotationTextWidget::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn PDFAnnotationTextWidget::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn PDFAnnotationTextWidget::debug_description() -> String?
+pub fn PDFAnnotationTextWidget::description() -> String?
+pub fn PDFAnnotationTextWidget::equal(Self, Self) -> Bool
+pub fn PDFAnnotationTextWidget::field_name(Self) -> String?
+pub fn PDFAnnotationTextWidget::font(Self) -> @AppKit.NSFont?
+pub fn PDFAnnotationTextWidget::font_color(Self) -> @AppKit.NSColor?
+pub fn PDFAnnotationTextWidget::from_object(@Objc2Runtime.Object) -> Self
+pub fn PDFAnnotationTextWidget::hash() -> UInt64
+pub fn PDFAnnotationTextWidget::hash_combine(Self, Hasher) -> Unit
+pub fn PDFAnnotationTextWidget::init(Self) -> Self
+pub fn PDFAnnotationTextWidget::init_with_bounds(Self, @CoreFoundation.CGRect) -> Self
+pub fn[S : @Foundation.ToNSString] PDFAnnotationTextWidget::init_with_bounds_for_type(Self, @CoreFoundation.CGRect, S, with_properties? : @Foundation.NSDictionary) -> Self
+pub fn PDFAnnotationTextWidget::init_with_dictionary(Self, @Foundation.NSDictionary, for_page? : PDFPage) -> Self
+pub fn PDFAnnotationTextWidget::initialize() -> Unit
+pub fn PDFAnnotationTextWidget::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn PDFAnnotationTextWidget::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn PDFAnnotationTextWidget::is_multiline(Self) -> Bool
+pub fn PDFAnnotationTextWidget::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] PDFAnnotationTextWidget::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn[S : @Foundation.ToNSString] PDFAnnotationTextWidget::line_style_from_name(S) -> PDFLineStyle
+pub fn PDFAnnotationTextWidget::load() -> Unit
+pub fn PDFAnnotationTextWidget::maximum_length(Self) -> UInt64
+pub fn PDFAnnotationTextWidget::name_for_line_style(PDFLineStyle) -> String
+pub fn PDFAnnotationTextWidget::new() -> Self
+pub fn PDFAnnotationTextWidget::new_with_bounds(@CoreFoundation.CGRect) -> Self
+pub fn[S : @Foundation.ToNSString] PDFAnnotationTextWidget::new_with_bounds_for_type(@CoreFoundation.CGRect, S, with_properties? : @Foundation.NSDictionary) -> Self
+pub fn PDFAnnotationTextWidget::new_with_dictionary(@Foundation.NSDictionary, for_page? : PDFPage) -> Self
+pub fn PDFAnnotationTextWidget::not_equal(Self, Self) -> Bool
+pub fn PDFAnnotationTextWidget::output(Self, &Logger) -> Unit
+pub fn PDFAnnotationTextWidget::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn PDFAnnotationTextWidget::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn PDFAnnotationTextWidget::rotation(Self) -> Int64
+pub fn PDFAnnotationTextWidget::set_alignment(Self, @AppKit.NSTextAlignment) -> Unit
+pub fn PDFAnnotationTextWidget::set_attributed_string_value(Self, @Foundation.NSAttributedString) -> Unit
+pub fn PDFAnnotationTextWidget::set_background_color(Self, @AppKit.NSColor) -> Unit
+pub fn[S : @Foundation.ToNSString] PDFAnnotationTextWidget::set_field_name(Self, S) -> Unit
+pub fn PDFAnnotationTextWidget::set_font(Self, @AppKit.NSFont) -> Unit
+pub fn PDFAnnotationTextWidget::set_font_color(Self, @AppKit.NSColor) -> Unit
+pub fn PDFAnnotationTextWidget::set_is_multiline(Self, Bool) -> Unit
+pub fn[S : @Foundation.ToNSString] PDFAnnotationTextWidget::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn PDFAnnotationTextWidget::set_maximum_length(Self, UInt64) -> Unit
+pub fn PDFAnnotationTextWidget::set_rotation(Self, Int32) -> Unit
+pub fn[S : @Foundation.ToNSString] PDFAnnotationTextWidget::set_string_value(Self, S) -> Unit
+pub fn PDFAnnotationTextWidget::set_version(Int64) -> Unit
+pub fn PDFAnnotationTextWidget::static_class() -> @Objc2Runtime.Class?
+pub fn PDFAnnotationTextWidget::string_value(Self) -> String?
+pub fn PDFAnnotationTextWidget::superclass() -> @Objc2Runtime.Class
+pub fn PDFAnnotationTextWidget::tap(Self, (Self) -> Unit) -> Self
+pub fn PDFAnnotationTextWidget::to_string(Self) -> String
+pub fn PDFAnnotationTextWidget::use_stored_accessor() -> Bool
+pub fn PDFAnnotationTextWidget::version() -> Int64
+pub impl Eq for PDFAnnotationTextWidget
+pub impl Hash for PDFAnnotationTextWidget
+pub impl Show for PDFAnnotationTextWidget
+pub impl @Foundation.IsNSObject for PDFAnnotationTextWidget
+pub impl @Objc2Runtime.ObjCObject for PDFAnnotationTextWidget
+pub impl IsPDFAnnotation for PDFAnnotationTextWidget
+pub impl IsPDFAnnotationTextWidget for PDFAnnotationTextWidget
+
+pub struct PDFAppearanceCharacteristics(@Objc2Runtime.Object)
+pub fn PDFAppearanceCharacteristics::access_instance_variables_directly() -> Bool
+pub fn PDFAppearanceCharacteristics::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PDFAppearanceCharacteristics::alloc() -> Self
+pub fn PDFAppearanceCharacteristics::appearance_characteristics_key_values(Self) -> @Foundation.NSDictionary
+pub fn PDFAppearanceCharacteristics::as_nsobject(Self) -> @Foundation.NSObject
+pub fn PDFAppearanceCharacteristics::as_object(Self) -> @Objc2Runtime.Object
+pub fn PDFAppearanceCharacteristics::as_pdfappearancecharacteristics(Self) -> Self
+pub fn[S : @Foundation.ToNSString] PDFAppearanceCharacteristics::automatically_notifies_observers_for_key(S) -> Bool
+pub fn PDFAppearanceCharacteristics::background_color(Self) -> @Foundation.NSObject?
+pub fn PDFAppearanceCharacteristics::border_color(Self) -> @Foundation.NSObject?
+pub fn PDFAppearanceCharacteristics::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn PDFAppearanceCharacteristics::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn PDFAppearanceCharacteristics::caption(Self) -> String?
+pub fn[S : @Objc2Runtime.ObjCObject] PDFAppearanceCharacteristics::cast(S) -> Self?
+pub fn PDFAppearanceCharacteristics::class() -> @Objc2Runtime.Class
+pub fn PDFAppearanceCharacteristics::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn PDFAppearanceCharacteristics::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn PDFAppearanceCharacteristics::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn PDFAppearanceCharacteristics::control_type(Self) -> PDFWidgetControlType
+pub fn PDFAppearanceCharacteristics::debug_description() -> String?
+pub fn PDFAppearanceCharacteristics::description() -> String?
+pub fn PDFAppearanceCharacteristics::down_caption(Self) -> String?
+pub fn PDFAppearanceCharacteristics::equal(Self, Self) -> Bool
+pub fn PDFAppearanceCharacteristics::from_object(@Objc2Runtime.Object) -> Self
+pub fn PDFAppearanceCharacteristics::hash() -> UInt64
+pub fn PDFAppearanceCharacteristics::hash_combine(Self, Hasher) -> Unit
+pub fn PDFAppearanceCharacteristics::init(Self) -> Self
+pub fn PDFAppearanceCharacteristics::initialize() -> Unit
+pub fn PDFAppearanceCharacteristics::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn PDFAppearanceCharacteristics::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn PDFAppearanceCharacteristics::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] PDFAppearanceCharacteristics::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn PDFAppearanceCharacteristics::load() -> Unit
+pub fn PDFAppearanceCharacteristics::new() -> Self
+pub fn PDFAppearanceCharacteristics::not_equal(Self, Self) -> Bool
+pub fn PDFAppearanceCharacteristics::output(Self, &Logger) -> Unit
+pub fn PDFAppearanceCharacteristics::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn PDFAppearanceCharacteristics::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn PDFAppearanceCharacteristics::rollover_caption(Self) -> String?
+pub fn PDFAppearanceCharacteristics::rotation(Self) -> Int64
+pub fn PDFAppearanceCharacteristics::set_background_color(Self, @Foundation.NSObject?) -> Unit
+pub fn PDFAppearanceCharacteristics::set_border_color(Self, @Foundation.NSObject?) -> Unit
+pub fn PDFAppearanceCharacteristics::set_caption(Self, @Foundation.NSString?) -> Unit
+pub fn PDFAppearanceCharacteristics::set_control_type(Self, PDFWidgetControlType) -> Unit
+pub fn PDFAppearanceCharacteristics::set_down_caption(Self, @Foundation.NSString?) -> Unit
+pub fn[S : @Foundation.ToNSString] PDFAppearanceCharacteristics::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn PDFAppearanceCharacteristics::set_rollover_caption(Self, @Foundation.NSString?) -> Unit
+pub fn PDFAppearanceCharacteristics::set_rotation(Self, Int64) -> Unit
+pub fn PDFAppearanceCharacteristics::set_version(Int64) -> Unit
+pub fn PDFAppearanceCharacteristics::static_class() -> @Objc2Runtime.Class?
+pub fn PDFAppearanceCharacteristics::superclass() -> @Objc2Runtime.Class
+pub fn PDFAppearanceCharacteristics::tap(Self, (Self) -> Unit) -> Self
+pub fn PDFAppearanceCharacteristics::to_string(Self) -> String
+pub fn PDFAppearanceCharacteristics::use_stored_accessor() -> Bool
+pub fn PDFAppearanceCharacteristics::version() -> Int64
+pub impl Eq for PDFAppearanceCharacteristics
+pub impl Hash for PDFAppearanceCharacteristics
+pub impl Show for PDFAppearanceCharacteristics
+pub impl @Foundation.IsNSObject for PDFAppearanceCharacteristics
+pub impl @Objc2Runtime.ObjCObject for PDFAppearanceCharacteristics
+pub impl IsPDFAppearanceCharacteristics for PDFAppearanceCharacteristics
+
+pub enum PDFAreaOfInterest {
+}
+pub fn PDFAreaOfInterest::annotation_area() -> @Objc2Runtime.Bitflags[Self]
+pub fn PDFAreaOfInterest::any_area() -> @Objc2Runtime.Bitflags[Self]
+pub fn PDFAreaOfInterest::control_area() -> @Objc2Runtime.Bitflags[Self]
+pub fn PDFAreaOfInterest::icon_area() -> @Objc2Runtime.Bitflags[Self]
+pub fn PDFAreaOfInterest::image_area() -> @Objc2Runtime.Bitflags[Self]
+pub fn PDFAreaOfInterest::link_area() -> @Objc2Runtime.Bitflags[Self]
+pub fn PDFAreaOfInterest::no_area() -> @Objc2Runtime.Bitflags[Self]
+pub fn PDFAreaOfInterest::page_area() -> @Objc2Runtime.Bitflags[Self]
+pub fn PDFAreaOfInterest::popup_area() -> @Objc2Runtime.Bitflags[Self]
+pub fn PDFAreaOfInterest::text_area() -> @Objc2Runtime.Bitflags[Self]
+pub fn PDFAreaOfInterest::text_field_area() -> @Objc2Runtime.Bitflags[Self]
+
+pub struct PDFBorder(@Objc2Runtime.Object)
+pub fn PDFBorder::access_instance_variables_directly() -> Bool
+pub fn PDFBorder::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PDFBorder::alloc() -> Self
+pub fn PDFBorder::as_nscoding(Self) -> @Foundation.NSCoding
+pub fn PDFBorder::as_nsobject(Self) -> @Foundation.NSObject
+pub fn PDFBorder::as_object(Self) -> @Objc2Runtime.Object
+pub fn PDFBorder::as_pdfborder(Self) -> Self
+pub fn[S : @Foundation.ToNSString] PDFBorder::automatically_notifies_observers_for_key(S) -> Bool
+pub fn PDFBorder::border_key_values(Self) -> @Foundation.NSDictionary
+pub fn PDFBorder::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn PDFBorder::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] PDFBorder::cast(S) -> Self?
+pub fn PDFBorder::class() -> @Objc2Runtime.Class
+pub fn PDFBorder::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn PDFBorder::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn PDFBorder::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn PDFBorder::dash_pattern(Self) -> @Foundation.NSArray?
+pub fn PDFBorder::debug_description() -> String?
+pub fn PDFBorder::description() -> String?
+pub fn PDFBorder::draw_in_rect(Self, @CoreFoundation.CGRect) -> Unit
+pub fn PDFBorder::equal(Self, Self) -> Bool
+pub fn PDFBorder::from_object(@Objc2Runtime.Object) -> Self
+pub fn PDFBorder::hash() -> UInt64
+pub fn PDFBorder::hash_combine(Self, Hasher) -> Unit
+pub fn PDFBorder::init(Self) -> Self
+pub fn PDFBorder::initialize() -> Unit
+pub fn PDFBorder::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn PDFBorder::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn PDFBorder::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] PDFBorder::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn PDFBorder::line_width(Self) -> Double
+pub fn PDFBorder::load() -> Unit
+pub fn PDFBorder::new() -> Self
+pub fn PDFBorder::not_equal(Self, Self) -> Bool
+pub fn PDFBorder::output(Self, &Logger) -> Unit
+pub fn PDFBorder::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn PDFBorder::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn PDFBorder::set_dash_pattern(Self, @Foundation.NSArray?) -> Unit
+pub fn[S : @Foundation.ToNSString] PDFBorder::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn PDFBorder::set_line_width(Self, Double) -> Unit
+pub fn PDFBorder::set_style(Self, PDFBorderStyle) -> Unit
+pub fn PDFBorder::set_version(Int64) -> Unit
+pub fn PDFBorder::static_class() -> @Objc2Runtime.Class?
+pub fn PDFBorder::style(Self) -> PDFBorderStyle
+pub fn PDFBorder::superclass() -> @Objc2Runtime.Class
+pub fn PDFBorder::tap(Self, (Self) -> Unit) -> Self
+pub fn PDFBorder::to_string(Self) -> String
+pub fn PDFBorder::use_stored_accessor() -> Bool
+pub fn PDFBorder::version() -> Int64
+pub impl Eq for PDFBorder
+pub impl Hash for PDFBorder
+pub impl Show for PDFBorder
+pub impl @Foundation.IsNSObject for PDFBorder
+pub impl @Objc2Runtime.ObjCObject for PDFBorder
+pub impl IsPDFBorder for PDFBorder
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct PDFBorderStyle(Int64)
+pub fn PDFBorderStyle::beveled() -> Self
+pub fn PDFBorderStyle::compare(Self, Self) -> Int32
+pub fn PDFBorderStyle::dashed() -> Self
+pub fn PDFBorderStyle::equal(Self, Self) -> Bool
+pub fn PDFBorderStyle::from_raw(Int64) -> Self
+pub fn PDFBorderStyle::hash(Self) -> Int32
+pub fn PDFBorderStyle::hash_combine(Self, Hasher) -> Unit
+pub fn PDFBorderStyle::inset() -> Self
+pub fn PDFBorderStyle::not_equal(Self, Self) -> Bool
+pub fn PDFBorderStyle::op_ge(Self, Self) -> Bool
+pub fn PDFBorderStyle::op_gt(Self, Self) -> Bool
+pub fn PDFBorderStyle::op_le(Self, Self) -> Bool
+pub fn PDFBorderStyle::op_lt(Self, Self) -> Bool
+pub fn PDFBorderStyle::output(Self, &Logger) -> Unit
+pub fn PDFBorderStyle::solid() -> Self
+pub fn PDFBorderStyle::to_raw(Self) -> Int64
+pub fn PDFBorderStyle::to_repr(Self) -> @debug.Repr
+pub fn PDFBorderStyle::to_string(Self) -> String
+pub fn PDFBorderStyle::underline() -> Self
+pub impl Show for PDFBorderStyle
+pub impl @Objc2Runtime.CEnum for PDFBorderStyle
+
+pub struct PDFDestination(@Objc2Runtime.Object)
+pub fn PDFDestination::access_instance_variables_directly() -> Bool
+pub fn PDFDestination::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PDFDestination::alloc() -> Self
+pub fn PDFDestination::as_nsobject(Self) -> @Foundation.NSObject
+pub fn PDFDestination::as_object(Self) -> @Objc2Runtime.Object
+pub fn PDFDestination::as_pdfdestination(Self) -> Self
+pub fn[S : @Foundation.ToNSString] PDFDestination::automatically_notifies_observers_for_key(S) -> Bool
+pub fn PDFDestination::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn PDFDestination::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] PDFDestination::cast(S) -> Self?
+pub fn PDFDestination::class() -> @Objc2Runtime.Class
+pub fn PDFDestination::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn PDFDestination::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn PDFDestination::compare(Self, Self) -> @Foundation.NSComparisonResult
+pub fn PDFDestination::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn PDFDestination::debug_description() -> String?
+pub fn PDFDestination::description() -> String?
+pub fn PDFDestination::equal(Self, Self) -> Bool
+pub fn PDFDestination::from_object(@Objc2Runtime.Object) -> Self
+pub fn PDFDestination::hash() -> UInt64
+pub fn PDFDestination::hash_combine(Self, Hasher) -> Unit
+pub fn PDFDestination::init(Self) -> Self
+pub fn PDFDestination::init_with_page(Self, PDFPage, at_point~ : @CoreFoundation.CGPoint) -> Self
+pub fn PDFDestination::initialize() -> Unit
+pub fn PDFDestination::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn PDFDestination::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn PDFDestination::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] PDFDestination::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn PDFDestination::load() -> Unit
+pub fn PDFDestination::new() -> Self
+pub fn PDFDestination::new_with_page(PDFPage, at_point~ : @CoreFoundation.CGPoint) -> Self
+pub fn PDFDestination::not_equal(Self, Self) -> Bool
+pub fn PDFDestination::output(Self, &Logger) -> Unit
+pub fn PDFDestination::page(Self) -> PDFPage?
+pub fn PDFDestination::point(Self) -> @CoreFoundation.CGPoint
+pub fn PDFDestination::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn PDFDestination::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] PDFDestination::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn PDFDestination::set_version(Int64) -> Unit
+pub fn PDFDestination::set_zoom(Self, Double) -> Unit
+pub fn PDFDestination::static_class() -> @Objc2Runtime.Class?
+pub fn PDFDestination::superclass() -> @Objc2Runtime.Class
+pub fn PDFDestination::tap(Self, (Self) -> Unit) -> Self
+pub fn PDFDestination::to_string(Self) -> String
+pub fn PDFDestination::use_stored_accessor() -> Bool
+pub fn PDFDestination::version() -> Int64
+pub fn PDFDestination::zoom(Self) -> Double
+pub impl Eq for PDFDestination
+pub impl Hash for PDFDestination
+pub impl Show for PDFDestination
+pub impl @Foundation.IsNSObject for PDFDestination
+pub impl @Objc2Runtime.ObjCObject for PDFDestination
+pub impl IsPDFDestination for PDFDestination
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct PDFDisplayBox(Int64)
+pub fn PDFDisplayBox::art_box() -> Self
+pub fn PDFDisplayBox::bleed_box() -> Self
+pub fn PDFDisplayBox::compare(Self, Self) -> Int32
+pub fn PDFDisplayBox::crop_box() -> Self
+pub fn PDFDisplayBox::equal(Self, Self) -> Bool
+pub fn PDFDisplayBox::from_raw(Int64) -> Self
+pub fn PDFDisplayBox::hash(Self) -> Int32
+pub fn PDFDisplayBox::hash_combine(Self, Hasher) -> Unit
+pub fn PDFDisplayBox::media_box() -> Self
+pub fn PDFDisplayBox::not_equal(Self, Self) -> Bool
+pub fn PDFDisplayBox::op_ge(Self, Self) -> Bool
+pub fn PDFDisplayBox::op_gt(Self, Self) -> Bool
+pub fn PDFDisplayBox::op_le(Self, Self) -> Bool
+pub fn PDFDisplayBox::op_lt(Self, Self) -> Bool
+pub fn PDFDisplayBox::output(Self, &Logger) -> Unit
+pub fn PDFDisplayBox::to_raw(Self) -> Int64
+pub fn PDFDisplayBox::to_repr(Self) -> @debug.Repr
+pub fn PDFDisplayBox::to_string(Self) -> String
+pub fn PDFDisplayBox::trim_box() -> Self
+pub impl Show for PDFDisplayBox
+pub impl @Objc2Runtime.CEnum for PDFDisplayBox
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct PDFDisplayDirection(Int64)
+pub fn PDFDisplayDirection::compare(Self, Self) -> Int32
+pub fn PDFDisplayDirection::equal(Self, Self) -> Bool
+pub fn PDFDisplayDirection::from_raw(Int64) -> Self
+pub fn PDFDisplayDirection::hash(Self) -> Int32
+pub fn PDFDisplayDirection::hash_combine(Self, Hasher) -> Unit
+pub fn PDFDisplayDirection::horizontal() -> Self
+pub fn PDFDisplayDirection::not_equal(Self, Self) -> Bool
+pub fn PDFDisplayDirection::op_ge(Self, Self) -> Bool
+pub fn PDFDisplayDirection::op_gt(Self, Self) -> Bool
+pub fn PDFDisplayDirection::op_le(Self, Self) -> Bool
+pub fn PDFDisplayDirection::op_lt(Self, Self) -> Bool
+pub fn PDFDisplayDirection::output(Self, &Logger) -> Unit
+pub fn PDFDisplayDirection::to_raw(Self) -> Int64
+pub fn PDFDisplayDirection::to_repr(Self) -> @debug.Repr
+pub fn PDFDisplayDirection::to_string(Self) -> String
+pub fn PDFDisplayDirection::vertical() -> Self
+pub impl Show for PDFDisplayDirection
+pub impl @Objc2Runtime.CEnum for PDFDisplayDirection
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct PDFDisplayMode(Int64)
+pub fn PDFDisplayMode::compare(Self, Self) -> Int32
+pub fn PDFDisplayMode::equal(Self, Self) -> Bool
+pub fn PDFDisplayMode::from_raw(Int64) -> Self
+pub fn PDFDisplayMode::hash(Self) -> Int32
+pub fn PDFDisplayMode::hash_combine(Self, Hasher) -> Unit
+pub fn PDFDisplayMode::not_equal(Self, Self) -> Bool
+pub fn PDFDisplayMode::op_ge(Self, Self) -> Bool
+pub fn PDFDisplayMode::op_gt(Self, Self) -> Bool
+pub fn PDFDisplayMode::op_le(Self, Self) -> Bool
+pub fn PDFDisplayMode::op_lt(Self, Self) -> Bool
+pub fn PDFDisplayMode::output(Self, &Logger) -> Unit
+pub fn PDFDisplayMode::single_page() -> Self
+pub fn PDFDisplayMode::single_page_continuous() -> Self
+pub fn PDFDisplayMode::to_raw(Self) -> Int64
+pub fn PDFDisplayMode::to_repr(Self) -> @debug.Repr
+pub fn PDFDisplayMode::to_string(Self) -> String
+pub fn PDFDisplayMode::two_up() -> Self
+pub fn PDFDisplayMode::two_up_continuous() -> Self
+pub impl Show for PDFDisplayMode
+pub impl @Objc2Runtime.CEnum for PDFDisplayMode
+
+pub struct PDFDocument(@Objc2Runtime.Object)
+pub fn PDFDocument::access_instance_variables_directly() -> Bool
+pub fn PDFDocument::access_permissions(Self) -> PDFAccessPermissions
+pub fn PDFDocument::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PDFDocument::alloc() -> Self
+pub fn PDFDocument::allows_commenting(Self) -> Bool
+pub fn PDFDocument::allows_content_accessibility(Self) -> Bool
+pub fn PDFDocument::allows_copying(Self) -> Bool
+pub fn PDFDocument::allows_document_assembly(Self) -> Bool
+pub fn PDFDocument::allows_document_changes(Self) -> Bool
+pub fn PDFDocument::allows_form_field_entry(Self) -> Bool
+pub fn PDFDocument::allows_printing(Self) -> Bool
+pub fn PDFDocument::as_nsobject(Self) -> @Foundation.NSObject
+pub fn PDFDocument::as_object(Self) -> @Objc2Runtime.Object
+pub fn PDFDocument::as_pdfdocument(Self) -> Self
+pub fn[S : @Foundation.ToNSString] PDFDocument::automatically_notifies_observers_for_key(S) -> Bool
+pub fn[S : @Foundation.ToNSString] PDFDocument::begin_find_string(Self, S, with_options? : @Objc2Runtime.Bitflags[@Foundation.NSStringCompareOptions]) -> Unit
+pub fn PDFDocument::begin_find_strings(Self, @Foundation.NSArrayOf[@Foundation.NSString], with_options? : @Objc2Runtime.Bitflags[@Foundation.NSStringCompareOptions]) -> Unit
+pub fn PDFDocument::cancel_find_string(Self) -> Unit
+pub fn PDFDocument::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn PDFDocument::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] PDFDocument::cast(S) -> Self?
+pub fn PDFDocument::class() -> @Objc2Runtime.Class
+pub fn PDFDocument::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn PDFDocument::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn PDFDocument::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn PDFDocument::data_representation(Self) -> @Foundation.NSData?
+pub fn PDFDocument::data_representation_with_options(Self, @Foundation.NSDictionary) -> @Foundation.NSData?
+pub fn PDFDocument::debug_description() -> String?
+pub fn PDFDocument::delegate(Self) -> PDFDocumentDelegate?
+pub fn PDFDocument::description() -> String?
+pub fn PDFDocument::document_attributes(Self) -> @Foundation.NSDictionary?
+pub fn PDFDocument::document_ref(Self) -> @CoreGraphics.CGPDFDocument
+pub fn PDFDocument::document_url(Self) -> @Foundation.NSURL?
+pub fn PDFDocument::equal(Self, Self) -> Bool
+pub fn PDFDocument::exchange_page_at_index(Self, UInt64, with_page_at_index~ : UInt64) -> Unit
+pub fn[S : @Foundation.ToNSString] PDFDocument::find_string(Self, S, with_options? : @Objc2Runtime.Bitflags[@Foundation.NSStringCompareOptions]) -> @Foundation.NSArrayOf[PDFSelection]
+pub fn[S : @Foundation.ToNSString] PDFDocument::find_string_from_selection(Self, S, selection? : PDFSelection, with_options? : @Objc2Runtime.Bitflags[@Foundation.NSStringCompareOptions]) -> PDFSelection?
+pub fn PDFDocument::from_data(@Foundation.NSData) -> Self?
+pub fn PDFDocument::from_object(@Objc2Runtime.Object) -> Self
+pub fn PDFDocument::from_url(@Foundation.NSURL) -> Self?
+pub fn PDFDocument::hash() -> UInt64
+pub fn PDFDocument::hash_combine(Self, Hasher) -> Unit
+pub fn PDFDocument::index_for_page(Self, PDFPage) -> UInt64
+pub fn PDFDocument::init(Self) -> Self
+pub fn PDFDocument::init_with_data(Self, @Foundation.NSData) -> Self?
+pub fn PDFDocument::init_with_url(Self, @Foundation.NSURL) -> Self?
+pub fn PDFDocument::initialize() -> Unit
+pub fn PDFDocument::insert_page(Self, PDFPage, at_index~ : UInt64) -> Unit
+pub fn PDFDocument::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn PDFDocument::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn PDFDocument::is_encrypted(Self) -> Bool
+pub fn PDFDocument::is_finding(Self) -> Bool
+pub fn PDFDocument::is_locked(Self) -> Bool
+pub fn PDFDocument::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] PDFDocument::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn PDFDocument::load() -> Unit
+pub fn PDFDocument::major_version(Self) -> Int64
+pub fn PDFDocument::minor_version(Self) -> Int64
+pub fn PDFDocument::new() -> Self
+pub fn PDFDocument::new_with_data(@Foundation.NSData) -> Self?
+pub fn PDFDocument::new_with_url(@Foundation.NSURL) -> Self?
+pub fn PDFDocument::not_equal(Self, Self) -> Bool
+pub fn PDFDocument::outline_item_for_selection(Self, PDFSelection) -> PDFOutline?
+pub fn PDFDocument::outline_root(Self) -> PDFOutline?
+pub fn PDFDocument::output(Self, &Logger) -> Unit
+pub fn PDFDocument::page_at_index(Self, UInt64) -> PDFPage?
+pub fn PDFDocument::page_class(Self) -> @Objc2Runtime.Class
+pub fn PDFDocument::page_count(Self) -> UInt64
+pub fn PDFDocument::permissions_status(Self) -> PDFDocumentPermissions
+pub fn PDFDocument::print_operation_for_print_info(Self, @AppKit.NSPrintInfo?, scaling_mode~ : PDFPrintScalingMode, auto_rotate~ : Bool) -> @AppKit.NSPrintOperation?
+pub fn PDFDocument::remove_page_at_index(Self, UInt64) -> Unit
+pub fn PDFDocument::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn PDFDocument::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn PDFDocument::selection_for_entire_document(Self) -> PDFSelection?
+pub fn PDFDocument::selection_from_page_at_character_index(Self, PDFPage, UInt64, to_page~ : PDFPage, at_character_index~ : UInt64) -> PDFSelection?
+pub fn PDFDocument::selection_from_page_at_point(Self, PDFPage, @CoreFoundation.CGPoint, to_page~ : PDFPage, at_point~ : @CoreFoundation.CGPoint) -> PDFSelection?
+pub fn PDFDocument::selection_from_page_at_point_to_page(Self, PDFPage, @CoreFoundation.CGPoint, PDFPage, at_point~ : @CoreFoundation.CGPoint, with_granularity~ : PDFSelectionGranularity) -> PDFSelection? raise @Objc2Runtime.CocoaError
+pub fn PDFDocument::selection_from_page_at_point_to_page_available() -> Bool
+pub fn PDFDocument::set_delegate(Self, PDFDocumentDelegate?) -> Unit
+pub fn PDFDocument::set_document_attributes(Self, @Foundation.NSDictionary?) -> Unit
+pub fn[S : @Foundation.ToNSString] PDFDocument::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn PDFDocument::set_outline_root(Self, PDFOutline?) -> Unit
+pub fn PDFDocument::set_version(Int64) -> Unit
+pub fn PDFDocument::static_class() -> @Objc2Runtime.Class?
+pub fn PDFDocument::string(Self) -> String?
+pub fn PDFDocument::superclass() -> @Objc2Runtime.Class
+pub fn PDFDocument::tap(Self, (Self) -> Unit) -> Self
+pub fn PDFDocument::text(Self) -> String?
+pub fn PDFDocument::to_string(Self) -> String
+pub fn[S : @Foundation.ToNSString] PDFDocument::unlock_with_password(Self, S) -> Bool
+pub fn PDFDocument::use_stored_accessor() -> Bool
+pub fn PDFDocument::version() -> Int64
+pub fn[S : @Foundation.ToNSString] PDFDocument::write_to_file(Self, S) -> Bool
+pub fn[S : @Foundation.ToNSString] PDFDocument::write_to_file_with_options(Self, S, options? : @Foundation.NSDictionary) -> Bool
+pub fn PDFDocument::write_to_url(Self, @Foundation.NSURL) -> Bool
+pub fn PDFDocument::write_to_url_with_options(Self, @Foundation.NSURL, options? : @Foundation.NSDictionary) -> Bool
+pub impl Eq for PDFDocument
+pub impl Hash for PDFDocument
+pub impl Show for PDFDocument
+pub impl @Foundation.IsNSObject for PDFDocument
+pub impl @Objc2Runtime.ObjCObject for PDFDocument
+pub impl IsPDFDocument for PDFDocument
+
+pub struct PDFDocumentDelegate(@Objc2Runtime.Object)
+pub fn PDFDocumentDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PDFDocumentDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn PDFDocumentDelegate::as_pdfdocumentdelegate(Self) -> Self
+pub fn[S : @Objc2Runtime.ObjCObject] PDFDocumentDelegate::cast(S) -> Self?
+pub fn PDFDocumentDelegate::class_for_annotation_class(Self, @Objc2Runtime.Class) -> @Objc2Runtime.Class
+pub fn[S : @Foundation.ToNSString] PDFDocumentDelegate::class_for_annotation_type(Self, S) -> @Objc2Runtime.Class
+pub fn PDFDocumentDelegate::class_for_page(Self) -> @Objc2Runtime.Class
+pub fn PDFDocumentDelegate::did_match_string(Self, PDFSelection) -> Unit
+pub fn PDFDocumentDelegate::document_did_begin_document_find(Self, @Foundation.NSNotification) -> Unit
+pub fn PDFDocumentDelegate::document_did_begin_page_find(Self, @Foundation.NSNotification) -> Unit
+pub fn PDFDocumentDelegate::document_did_end_document_find(Self, @Foundation.NSNotification) -> Unit
+pub fn PDFDocumentDelegate::document_did_end_page_find(Self, @Foundation.NSNotification) -> Unit
+pub fn PDFDocumentDelegate::document_did_find_match(Self, @Foundation.NSNotification) -> Unit
+pub fn PDFDocumentDelegate::document_did_unlock(Self, @Foundation.NSNotification) -> Unit
+pub fn PDFDocumentDelegate::equal(Self, Self) -> Bool
+pub fn PDFDocumentDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn PDFDocumentDelegate::hash(Self) -> Int32
+pub fn PDFDocumentDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn PDFDocumentDelegate::not_equal(Self, Self) -> Bool
+pub fn PDFDocumentDelegate::on_did_match_string(@Objc2Runtime.ClassDecl, (Self, PDFSelection) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn PDFDocumentDelegate::on_document_did_begin_document_find(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSNotification) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn PDFDocumentDelegate::on_document_did_begin_page_find(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSNotification) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn PDFDocumentDelegate::on_document_did_end_document_find(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSNotification) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn PDFDocumentDelegate::on_document_did_end_page_find(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSNotification) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn PDFDocumentDelegate::on_document_did_find_match(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSNotification) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn PDFDocumentDelegate::on_document_did_unlock(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSNotification) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn PDFDocumentDelegate::output(Self, &Logger) -> Unit
+pub fn PDFDocumentDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn PDFDocumentDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn PDFDocumentDelegate::to_string(Self) -> String
+pub impl Eq for PDFDocumentDelegate
+pub impl Hash for PDFDocumentDelegate
+pub impl Show for PDFDocumentDelegate
+pub impl @Objc2Runtime.ObjCObject for PDFDocumentDelegate
+pub impl IsPDFDocumentDelegate for PDFDocumentDelegate
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct PDFDocumentPermissions(Int64)
+pub fn PDFDocumentPermissions::compare(Self, Self) -> Int32
+pub fn PDFDocumentPermissions::equal(Self, Self) -> Bool
+pub fn PDFDocumentPermissions::from_raw(Int64) -> Self
+pub fn PDFDocumentPermissions::hash(Self) -> Int32
+pub fn PDFDocumentPermissions::hash_combine(Self, Hasher) -> Unit
+pub fn PDFDocumentPermissions::none() -> Self
+pub fn PDFDocumentPermissions::not_equal(Self, Self) -> Bool
+pub fn PDFDocumentPermissions::op_ge(Self, Self) -> Bool
+pub fn PDFDocumentPermissions::op_gt(Self, Self) -> Bool
+pub fn PDFDocumentPermissions::op_le(Self, Self) -> Bool
+pub fn PDFDocumentPermissions::op_lt(Self, Self) -> Bool
+pub fn PDFDocumentPermissions::output(Self, &Logger) -> Unit
+pub fn PDFDocumentPermissions::owner() -> Self
+pub fn PDFDocumentPermissions::to_raw(Self) -> Int64
+pub fn PDFDocumentPermissions::to_repr(Self) -> @debug.Repr
+pub fn PDFDocumentPermissions::to_string(Self) -> String
+pub fn PDFDocumentPermissions::user() -> Self
+pub impl Show for PDFDocumentPermissions
+pub impl @Objc2Runtime.CEnum for PDFDocumentPermissions
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct PDFInterpolationQuality(Int64)
+pub fn PDFInterpolationQuality::compare(Self, Self) -> Int32
+pub fn PDFInterpolationQuality::equal(Self, Self) -> Bool
+pub fn PDFInterpolationQuality::from_raw(Int64) -> Self
+pub fn PDFInterpolationQuality::hash(Self) -> Int32
+pub fn PDFInterpolationQuality::hash_combine(Self, Hasher) -> Unit
+pub fn PDFInterpolationQuality::high() -> Self
+pub fn PDFInterpolationQuality::low() -> Self
+pub fn PDFInterpolationQuality::none() -> Self
+pub fn PDFInterpolationQuality::not_equal(Self, Self) -> Bool
+pub fn PDFInterpolationQuality::op_ge(Self, Self) -> Bool
+pub fn PDFInterpolationQuality::op_gt(Self, Self) -> Bool
+pub fn PDFInterpolationQuality::op_le(Self, Self) -> Bool
+pub fn PDFInterpolationQuality::op_lt(Self, Self) -> Bool
+pub fn PDFInterpolationQuality::output(Self, &Logger) -> Unit
+pub fn PDFInterpolationQuality::to_raw(Self) -> Int64
+pub fn PDFInterpolationQuality::to_repr(Self) -> @debug.Repr
+pub fn PDFInterpolationQuality::to_string(Self) -> String
+pub impl Show for PDFInterpolationQuality
+pub impl @Objc2Runtime.CEnum for PDFInterpolationQuality
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct PDFLineStyle(Int64)
+pub fn PDFLineStyle::circle() -> Self
+pub fn PDFLineStyle::closed_arrow() -> Self
+pub fn PDFLineStyle::compare(Self, Self) -> Int32
+pub fn PDFLineStyle::diamond() -> Self
+pub fn PDFLineStyle::equal(Self, Self) -> Bool
+pub fn PDFLineStyle::from_raw(Int64) -> Self
+pub fn PDFLineStyle::hash(Self) -> Int32
+pub fn PDFLineStyle::hash_combine(Self, Hasher) -> Unit
+pub fn PDFLineStyle::none() -> Self
+pub fn PDFLineStyle::not_equal(Self, Self) -> Bool
+pub fn PDFLineStyle::op_ge(Self, Self) -> Bool
+pub fn PDFLineStyle::op_gt(Self, Self) -> Bool
+pub fn PDFLineStyle::op_le(Self, Self) -> Bool
+pub fn PDFLineStyle::op_lt(Self, Self) -> Bool
+pub fn PDFLineStyle::open_arrow() -> Self
+pub fn PDFLineStyle::output(Self, &Logger) -> Unit
+pub fn PDFLineStyle::square() -> Self
+pub fn PDFLineStyle::to_raw(Self) -> Int64
+pub fn PDFLineStyle::to_repr(Self) -> @debug.Repr
+pub fn PDFLineStyle::to_string(Self) -> String
+pub impl Show for PDFLineStyle
+pub impl @Objc2Runtime.CEnum for PDFLineStyle
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct PDFMarkupType(Int64)
+pub fn PDFMarkupType::compare(Self, Self) -> Int32
+pub fn PDFMarkupType::equal(Self, Self) -> Bool
+pub fn PDFMarkupType::from_raw(Int64) -> Self
+pub fn PDFMarkupType::hash(Self) -> Int32
+pub fn PDFMarkupType::hash_combine(Self, Hasher) -> Unit
+pub fn PDFMarkupType::highlight() -> Self
+pub fn PDFMarkupType::not_equal(Self, Self) -> Bool
+pub fn PDFMarkupType::op_ge(Self, Self) -> Bool
+pub fn PDFMarkupType::op_gt(Self, Self) -> Bool
+pub fn PDFMarkupType::op_le(Self, Self) -> Bool
+pub fn PDFMarkupType::op_lt(Self, Self) -> Bool
+pub fn PDFMarkupType::output(Self, &Logger) -> Unit
+pub fn PDFMarkupType::redact() -> Self
+pub fn PDFMarkupType::strike_out() -> Self
+pub fn PDFMarkupType::to_raw(Self) -> Int64
+pub fn PDFMarkupType::to_repr(Self) -> @debug.Repr
+pub fn PDFMarkupType::to_string(Self) -> String
+pub fn PDFMarkupType::underline() -> Self
+pub impl Show for PDFMarkupType
+pub impl @Objc2Runtime.CEnum for PDFMarkupType
+
+pub struct PDFOutline(@Objc2Runtime.Object)
+pub fn PDFOutline::access_instance_variables_directly() -> Bool
+pub fn PDFOutline::action(Self) -> PDFAction?
+pub fn PDFOutline::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PDFOutline::alloc() -> Self
+pub fn PDFOutline::as_nsobject(Self) -> @Foundation.NSObject
+pub fn PDFOutline::as_object(Self) -> @Objc2Runtime.Object
+pub fn PDFOutline::as_pdfoutline(Self) -> Self
+pub fn[S : @Foundation.ToNSString] PDFOutline::automatically_notifies_observers_for_key(S) -> Bool
+pub fn PDFOutline::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn PDFOutline::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] PDFOutline::cast(S) -> Self?
+pub fn PDFOutline::child_at_index(Self, UInt64) -> Self?
+pub fn PDFOutline::class() -> @Objc2Runtime.Class
+pub fn PDFOutline::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn PDFOutline::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn PDFOutline::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn PDFOutline::debug_description() -> String?
+pub fn PDFOutline::description() -> String?
+pub fn PDFOutline::destination(Self) -> PDFDestination?
+pub fn PDFOutline::document(Self) -> PDFDocument?
+pub fn PDFOutline::equal(Self, Self) -> Bool
+pub fn PDFOutline::from_object(@Objc2Runtime.Object) -> Self
+pub fn PDFOutline::hash() -> UInt64
+pub fn PDFOutline::hash_combine(Self, Hasher) -> Unit
+pub fn PDFOutline::index(Self) -> UInt64
+pub fn PDFOutline::init(Self) -> Self
+pub fn PDFOutline::initialize() -> Unit
+pub fn PDFOutline::insert_child(Self, Self, at_index~ : UInt64) -> Unit
+pub fn PDFOutline::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn PDFOutline::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn PDFOutline::is_open(Self) -> Bool
+pub fn PDFOutline::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] PDFOutline::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn PDFOutline::label(Self) -> String?
+pub fn PDFOutline::load() -> Unit
+pub fn PDFOutline::new() -> Self
+pub fn PDFOutline::not_equal(Self, Self) -> Bool
+pub fn PDFOutline::number_of_children(Self) -> UInt64
+pub fn PDFOutline::output(Self, &Logger) -> Unit
+pub fn PDFOutline::parent(Self) -> Self?
+pub fn PDFOutline::remove_from_parent(Self) -> Unit
+pub fn PDFOutline::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn PDFOutline::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn PDFOutline::set_action(Self, PDFAction?) -> Unit
+pub fn PDFOutline::set_destination(Self, PDFDestination?) -> Unit
+pub fn PDFOutline::set_is_open(Self, Bool) -> Unit
+pub fn[S : @Foundation.ToNSString] PDFOutline::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn PDFOutline::set_label(Self, @Foundation.NSString?) -> Unit
+pub fn PDFOutline::set_version(Int64) -> Unit
+pub fn PDFOutline::static_class() -> @Objc2Runtime.Class?
+pub fn PDFOutline::superclass() -> @Objc2Runtime.Class
+pub fn PDFOutline::tap(Self, (Self) -> Unit) -> Self
+pub fn PDFOutline::to_string(Self) -> String
+pub fn PDFOutline::use_stored_accessor() -> Bool
+pub fn PDFOutline::version() -> Int64
+pub impl Eq for PDFOutline
+pub impl Hash for PDFOutline
+pub impl Show for PDFOutline
+pub impl @Foundation.IsNSObject for PDFOutline
+pub impl @Objc2Runtime.ObjCObject for PDFOutline
+pub impl IsPDFOutline for PDFOutline
+
+pub struct PDFPage(@Objc2Runtime.Object)
+pub fn PDFPage::access_instance_variables_directly() -> Bool
+pub fn PDFPage::add_annotation(Self, PDFAnnotation) -> Unit
+pub fn PDFPage::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PDFPage::alloc() -> Self
+pub fn PDFPage::annotation_at_point(Self, @CoreFoundation.CGPoint) -> PDFAnnotation?
+pub fn PDFPage::annotations(Self) -> @Foundation.NSArrayOf[PDFAnnotation]
+pub fn PDFPage::as_nsobject(Self) -> @Foundation.NSObject
+pub fn PDFPage::as_object(Self) -> @Objc2Runtime.Object
+pub fn PDFPage::as_pdfpage(Self) -> Self
+pub fn PDFPage::attributed_string(Self) -> @Foundation.NSAttributedString?
+pub fn[S : @Foundation.ToNSString] PDFPage::automatically_notifies_observers_for_key(S) -> Bool
+pub fn PDFPage::bounds_for_box(Self, PDFDisplayBox) -> @CoreFoundation.CGRect
+pub fn PDFPage::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn PDFPage::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] PDFPage::cast(S) -> Self?
+pub fn PDFPage::character_bounds_at_index(Self, Int64) -> @CoreFoundation.CGRect
+pub fn PDFPage::character_index_at_point(Self, @CoreFoundation.CGPoint) -> Int64
+pub fn PDFPage::class() -> @Objc2Runtime.Class
+pub fn PDFPage::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn PDFPage::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn PDFPage::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn PDFPage::data_representation(Self) -> @Foundation.NSData?
+pub fn PDFPage::debug_description() -> String?
+pub fn PDFPage::description() -> String?
+pub fn PDFPage::displays_annotations(Self) -> Bool
+pub fn PDFPage::document(Self) -> PDFDocument?
+pub fn PDFPage::draw_with_box(Self, PDFDisplayBox) -> Unit
+pub fn PDFPage::draw_with_box_to_context(Self, PDFDisplayBox, @CoreGraphics.CGContext) -> Unit
+pub fn PDFPage::equal(Self, Self) -> Bool
+pub fn PDFPage::from_object(@Objc2Runtime.Object) -> Self
+pub fn PDFPage::hash() -> UInt64
+pub fn PDFPage::hash_combine(Self, Hasher) -> Unit
+pub fn PDFPage::init(Self) -> Self
+pub fn PDFPage::init_with_image(Self, @Foundation.NSObject) -> Self?
+pub fn PDFPage::init_with_image_options(Self, @Foundation.NSObject, @Foundation.NSDictionary) -> Self?
+pub fn PDFPage::initialize() -> Unit
+pub fn PDFPage::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn PDFPage::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn PDFPage::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] PDFPage::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn PDFPage::label(Self) -> String?
+pub fn PDFPage::label_str(Self) -> String?
+pub fn PDFPage::load() -> Unit
+pub fn PDFPage::new() -> Self
+pub fn PDFPage::new_with_image(@Foundation.NSObject) -> Self?
+pub fn PDFPage::new_with_image_options(@Foundation.NSObject, @Foundation.NSDictionary) -> Self?
+pub fn PDFPage::not_equal(Self, Self) -> Bool
+pub fn PDFPage::number_of_characters(Self) -> UInt64
+pub fn PDFPage::output(Self, &Logger) -> Unit
+pub fn PDFPage::page_ref(Self) -> @CoreGraphics.CGPDFPage
+pub fn PDFPage::remove_annotation(Self, PDFAnnotation) -> Unit
+pub fn PDFPage::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn PDFPage::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn PDFPage::rotation(Self) -> Int64
+pub fn PDFPage::selection_for_line_at_point(Self, @CoreFoundation.CGPoint) -> PDFSelection?
+pub fn PDFPage::selection_for_range(Self, @Foundation.NSRange) -> PDFSelection?
+pub fn PDFPage::selection_for_rect(Self, @CoreFoundation.CGRect) -> PDFSelection?
+pub fn PDFPage::selection_for_word_at_point(Self, @CoreFoundation.CGPoint) -> PDFSelection?
+pub fn PDFPage::selection_from_point(Self, @CoreFoundation.CGPoint, to_point~ : @CoreFoundation.CGPoint) -> PDFSelection?
+pub fn PDFPage::set_bounds(Self, @CoreFoundation.CGRect, for_box~ : PDFDisplayBox) -> Unit
+pub fn PDFPage::set_displays_annotations(Self, Bool) -> Unit
+pub fn[S : @Foundation.ToNSString] PDFPage::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn PDFPage::set_rotation(Self, Int64) -> Unit
+pub fn PDFPage::set_version(Int64) -> Unit
+pub fn PDFPage::static_class() -> @Objc2Runtime.Class?
+pub fn PDFPage::string(Self) -> String?
+pub fn PDFPage::superclass() -> @Objc2Runtime.Class
+pub fn PDFPage::tap(Self, (Self) -> Unit) -> Self
+pub fn PDFPage::thumbnail_of_size(Self, @CoreFoundation.CGSize, for_box~ : PDFDisplayBox) -> @Foundation.NSObject
+pub fn PDFPage::to_string(Self) -> String
+pub fn PDFPage::transform_context(Self, @CoreGraphics.CGContext, for_box~ : PDFDisplayBox) -> Unit
+pub fn PDFPage::transform_context_for_box_2(Self, PDFDisplayBox) -> Unit
+pub fn PDFPage::transform_for_box(Self, PDFDisplayBox) -> @CoreFoundation.CGAffineTransform
+pub fn PDFPage::use_stored_accessor() -> Bool
+pub fn PDFPage::version() -> Int64
+pub impl Eq for PDFPage
+pub impl Hash for PDFPage
+pub impl Show for PDFPage
+pub impl @Foundation.IsNSObject for PDFPage
+pub impl @Objc2Runtime.ObjCObject for PDFPage
+pub impl IsPDFPage for PDFPage
+
+pub struct PDFPageOverlayViewProvider(@Objc2Runtime.Object)
+pub fn PDFPageOverlayViewProvider::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PDFPageOverlayViewProvider::as_object(Self) -> @Objc2Runtime.Object
+pub fn PDFPageOverlayViewProvider::as_pdfpageoverlayviewprovider(Self) -> Self
+pub fn[S : @Objc2Runtime.ObjCObject] PDFPageOverlayViewProvider::cast(S) -> Self?
+pub fn PDFPageOverlayViewProvider::equal(Self, Self) -> Bool
+pub fn PDFPageOverlayViewProvider::from_object(@Objc2Runtime.Object) -> Self
+pub fn PDFPageOverlayViewProvider::hash(Self) -> Int32
+pub fn PDFPageOverlayViewProvider::hash_combine(Self, Hasher) -> Unit
+pub fn PDFPageOverlayViewProvider::not_equal(Self, Self) -> Bool
+pub fn PDFPageOverlayViewProvider::on_overlay_view_for_page(@Objc2Runtime.ClassDecl, (Self, PDFView, PDFPage) -> @Foundation.NSObject?) -> @Objc2Runtime.ClassDecl
+pub fn PDFPageOverlayViewProvider::on_will_display_overlay_view(@Objc2Runtime.ClassDecl, (Self, PDFView, @Foundation.NSObject, PDFPage) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn PDFPageOverlayViewProvider::on_will_end_displaying_overlay_view(@Objc2Runtime.ClassDecl, (Self, PDFView, @Foundation.NSObject, PDFPage) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn PDFPageOverlayViewProvider::output(Self, &Logger) -> Unit
+pub fn PDFPageOverlayViewProvider::pdf_view(Self, PDFView, overlay_view_for_page~ : PDFPage) -> @Foundation.NSObject?
+pub fn PDFPageOverlayViewProvider::pdf_view_will_display_overlay_view(Self, PDFView, @Foundation.NSObject, for_page~ : PDFPage) -> Unit
+pub fn PDFPageOverlayViewProvider::pdf_view_will_end_displaying_overlay_view(Self, PDFView, @Foundation.NSObject, for_page~ : PDFPage) -> Unit
+pub fn PDFPageOverlayViewProvider::static_class() -> @Objc2Runtime.Class?
+pub fn PDFPageOverlayViewProvider::tap(Self, (Self) -> Unit) -> Self
+pub fn PDFPageOverlayViewProvider::to_string(Self) -> String
+pub impl Eq for PDFPageOverlayViewProvider
+pub impl Hash for PDFPageOverlayViewProvider
+pub impl Show for PDFPageOverlayViewProvider
+pub impl @Objc2Runtime.ObjCObject for PDFPageOverlayViewProvider
+pub impl IsPDFPageOverlayViewProvider for PDFPageOverlayViewProvider
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct PDFPrintScalingMode(Int64)
+pub fn PDFPrintScalingMode::compare(Self, Self) -> Int32
+pub fn PDFPrintScalingMode::equal(Self, Self) -> Bool
+pub fn PDFPrintScalingMode::from_raw(Int64) -> Self
+pub fn PDFPrintScalingMode::hash(Self) -> Int32
+pub fn PDFPrintScalingMode::hash_combine(Self, Hasher) -> Unit
+pub fn PDFPrintScalingMode::not_equal(Self, Self) -> Bool
+pub fn PDFPrintScalingMode::op_ge(Self, Self) -> Bool
+pub fn PDFPrintScalingMode::op_gt(Self, Self) -> Bool
+pub fn PDFPrintScalingMode::op_le(Self, Self) -> Bool
+pub fn PDFPrintScalingMode::op_lt(Self, Self) -> Bool
+pub fn PDFPrintScalingMode::output(Self, &Logger) -> Unit
+pub fn PDFPrintScalingMode::page_scale_down_to_fit() -> Self
+pub fn PDFPrintScalingMode::page_scale_none() -> Self
+pub fn PDFPrintScalingMode::page_scale_to_fit() -> Self
+pub fn PDFPrintScalingMode::to_raw(Self) -> Int64
+pub fn PDFPrintScalingMode::to_repr(Self) -> @debug.Repr
+pub fn PDFPrintScalingMode::to_string(Self) -> String
+pub impl Show for PDFPrintScalingMode
+pub impl @Objc2Runtime.CEnum for PDFPrintScalingMode
+
+pub struct PDFSelection(@Objc2Runtime.Object)
+pub fn PDFSelection::access_instance_variables_directly() -> Bool
+pub fn PDFSelection::add_selection(Self, Self) -> Unit
+pub fn PDFSelection::add_selections(Self, @Foundation.NSArrayOf[Self]) -> Unit
+pub fn PDFSelection::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PDFSelection::alloc() -> Self
+pub fn PDFSelection::as_nsobject(Self) -> @Foundation.NSObject
+pub fn PDFSelection::as_object(Self) -> @Objc2Runtime.Object
+pub fn PDFSelection::as_pdfselection(Self) -> Self
+pub fn PDFSelection::attributed_string(Self) -> @Foundation.NSAttributedString?
+pub fn[S : @Foundation.ToNSString] PDFSelection::automatically_notifies_observers_for_key(S) -> Bool
+pub fn PDFSelection::bounds_for_page(Self, PDFPage) -> @CoreFoundation.CGRect
+pub fn PDFSelection::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn PDFSelection::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] PDFSelection::cast(S) -> Self?
+pub fn PDFSelection::class() -> @Objc2Runtime.Class
+pub fn PDFSelection::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn PDFSelection::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn PDFSelection::color(Self) -> @Foundation.NSObject?
+pub fn PDFSelection::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn PDFSelection::debug_description() -> String?
+pub fn PDFSelection::description() -> String?
+pub fn PDFSelection::draw_for_page(Self, PDFPage, active~ : Bool) -> Unit
+pub fn PDFSelection::draw_for_page_with_box(Self, PDFPage, PDFDisplayBox, active~ : Bool) -> Unit
+pub fn PDFSelection::equal(Self, Self) -> Bool
+pub fn PDFSelection::extend_selection_at_end(Self, Int64) -> Unit
+pub fn PDFSelection::extend_selection_at_start(Self, Int64) -> Unit
+pub fn PDFSelection::extend_selection_for_line_boundaries(Self) -> Unit
+pub fn PDFSelection::from_object(@Objc2Runtime.Object) -> Self
+pub fn PDFSelection::hash() -> UInt64
+pub fn PDFSelection::hash_combine(Self, Hasher) -> Unit
+pub fn PDFSelection::init(Self) -> Self
+pub fn PDFSelection::init_with_document(Self, PDFDocument) -> Self
+pub fn PDFSelection::initialize() -> Unit
+pub fn PDFSelection::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn PDFSelection::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn PDFSelection::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] PDFSelection::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn PDFSelection::load() -> Unit
+pub fn PDFSelection::new() -> Self
+pub fn PDFSelection::new_with_document(PDFDocument) -> Self
+pub fn PDFSelection::not_equal(Self, Self) -> Bool
+pub fn PDFSelection::number_of_text_ranges_on_page(Self, PDFPage) -> UInt64
+pub fn PDFSelection::output(Self, &Logger) -> Unit
+pub fn PDFSelection::pages(Self) -> @Foundation.NSArrayOf[PDFPage]
+pub fn PDFSelection::range_at_index(Self, UInt64, on_page~ : PDFPage) -> @Foundation.NSRange
+pub fn PDFSelection::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn PDFSelection::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn PDFSelection::selections_by_line(Self) -> @Foundation.NSArrayOf[Self]
+pub fn PDFSelection::set_color(Self, @Foundation.NSObject?) -> Unit
+pub fn[S : @Foundation.ToNSString] PDFSelection::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn PDFSelection::set_version(Int64) -> Unit
+pub fn PDFSelection::static_class() -> @Objc2Runtime.Class?
+pub fn PDFSelection::string(Self) -> String?
+pub fn PDFSelection::superclass() -> @Objc2Runtime.Class
+pub fn PDFSelection::tap(Self, (Self) -> Unit) -> Self
+pub fn PDFSelection::text(Self) -> String?
+pub fn PDFSelection::to_string(Self) -> String
+pub fn PDFSelection::use_stored_accessor() -> Bool
+pub fn PDFSelection::version() -> Int64
+pub impl Eq for PDFSelection
+pub impl Hash for PDFSelection
+pub impl Show for PDFSelection
+pub impl @Foundation.IsNSObject for PDFSelection
+pub impl @Objc2Runtime.ObjCObject for PDFSelection
+pub impl IsPDFSelection for PDFSelection
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct PDFSelectionGranularity(UInt64)
+pub fn PDFSelectionGranularity::character() -> Self
+pub fn PDFSelectionGranularity::compare(Self, Self) -> Int32
+pub fn PDFSelectionGranularity::equal(Self, Self) -> Bool
+pub fn PDFSelectionGranularity::from_raw(Int64) -> Self
+pub fn PDFSelectionGranularity::hash(Self) -> Int32
+pub fn PDFSelectionGranularity::hash_combine(Self, Hasher) -> Unit
+pub fn PDFSelectionGranularity::line() -> Self
+pub fn PDFSelectionGranularity::not_equal(Self, Self) -> Bool
+pub fn PDFSelectionGranularity::op_ge(Self, Self) -> Bool
+pub fn PDFSelectionGranularity::op_gt(Self, Self) -> Bool
+pub fn PDFSelectionGranularity::op_le(Self, Self) -> Bool
+pub fn PDFSelectionGranularity::op_lt(Self, Self) -> Bool
+pub fn PDFSelectionGranularity::output(Self, &Logger) -> Unit
+pub fn PDFSelectionGranularity::to_raw(Self) -> Int64
+pub fn PDFSelectionGranularity::to_repr(Self) -> @debug.Repr
+pub fn PDFSelectionGranularity::to_string(Self) -> String
+pub fn PDFSelectionGranularity::word() -> Self
+pub impl Show for PDFSelectionGranularity
+pub impl @Objc2Runtime.CEnum for PDFSelectionGranularity
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct PDFTextAnnotationIconType(Int64)
+pub fn PDFTextAnnotationIconType::comment() -> Self
+pub fn PDFTextAnnotationIconType::compare(Self, Self) -> Int32
+pub fn PDFTextAnnotationIconType::equal(Self, Self) -> Bool
+pub fn PDFTextAnnotationIconType::from_raw(Int64) -> Self
+pub fn PDFTextAnnotationIconType::hash(Self) -> Int32
+pub fn PDFTextAnnotationIconType::hash_combine(Self, Hasher) -> Unit
+pub fn PDFTextAnnotationIconType::help() -> Self
+pub fn PDFTextAnnotationIconType::insert() -> Self
+pub fn PDFTextAnnotationIconType::key() -> Self
+pub fn PDFTextAnnotationIconType::new_paragraph() -> Self
+pub fn PDFTextAnnotationIconType::not_equal(Self, Self) -> Bool
+pub fn PDFTextAnnotationIconType::note() -> Self
+pub fn PDFTextAnnotationIconType::op_ge(Self, Self) -> Bool
+pub fn PDFTextAnnotationIconType::op_gt(Self, Self) -> Bool
+pub fn PDFTextAnnotationIconType::op_le(Self, Self) -> Bool
+pub fn PDFTextAnnotationIconType::op_lt(Self, Self) -> Bool
+pub fn PDFTextAnnotationIconType::output(Self, &Logger) -> Unit
+pub fn PDFTextAnnotationIconType::paragraph() -> Self
+pub fn PDFTextAnnotationIconType::to_raw(Self) -> Int64
+pub fn PDFTextAnnotationIconType::to_repr(Self) -> @debug.Repr
+pub fn PDFTextAnnotationIconType::to_string(Self) -> String
+pub impl Show for PDFTextAnnotationIconType
+pub impl @Objc2Runtime.CEnum for PDFTextAnnotationIconType
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct PDFThumbnailLayoutMode(Int64)
+pub fn PDFThumbnailLayoutMode::compare(Self, Self) -> Int32
+pub fn PDFThumbnailLayoutMode::equal(Self, Self) -> Bool
+pub fn PDFThumbnailLayoutMode::from_raw(Int64) -> Self
+pub fn PDFThumbnailLayoutMode::hash(Self) -> Int32
+pub fn PDFThumbnailLayoutMode::hash_combine(Self, Hasher) -> Unit
+pub fn PDFThumbnailLayoutMode::horizontal() -> Self
+pub fn PDFThumbnailLayoutMode::not_equal(Self, Self) -> Bool
+pub fn PDFThumbnailLayoutMode::op_ge(Self, Self) -> Bool
+pub fn PDFThumbnailLayoutMode::op_gt(Self, Self) -> Bool
+pub fn PDFThumbnailLayoutMode::op_le(Self, Self) -> Bool
+pub fn PDFThumbnailLayoutMode::op_lt(Self, Self) -> Bool
+pub fn PDFThumbnailLayoutMode::output(Self, &Logger) -> Unit
+pub fn PDFThumbnailLayoutMode::to_raw(Self) -> Int64
+pub fn PDFThumbnailLayoutMode::to_repr(Self) -> @debug.Repr
+pub fn PDFThumbnailLayoutMode::to_string(Self) -> String
+pub fn PDFThumbnailLayoutMode::vertical() -> Self
+pub impl Show for PDFThumbnailLayoutMode
+pub impl @Objc2Runtime.CEnum for PDFThumbnailLayoutMode
+
+pub struct PDFThumbnailView(@Objc2Runtime.Object)
+pub fn PDFThumbnailView::access_instance_variables_directly() -> Bool
+pub fn PDFThumbnailView::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PDFThumbnailView::alloc() -> Self
+pub fn PDFThumbnailView::alloc_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn[S : @Foundation.ToNSString] PDFThumbnailView::allowed_classes_for_restorable_state_key_path(S) -> @Foundation.NSArray
+pub fn PDFThumbnailView::allows_dragging(Self) -> Bool
+pub fn PDFThumbnailView::allows_multiple_selection(Self) -> Bool
+pub fn PDFThumbnailView::as_nscoding(Self) -> @Foundation.NSCoding
+pub fn PDFThumbnailView::as_nsobject(Self) -> @Foundation.NSObject
+pub fn PDFThumbnailView::as_nsresponder(Self) -> @AppKit.NSResponder
+pub fn PDFThumbnailView::as_nsview(Self) -> @AppKit.NSView
+pub fn PDFThumbnailView::as_object(Self) -> @Objc2Runtime.Object
+pub fn PDFThumbnailView::as_pdfthumbnailview(Self) -> Self
+pub fn PDFThumbnailView::as_uiresponder(Self) -> @UIKit.UIResponder
+pub fn PDFThumbnailView::as_uiview(Self) -> @UIKit.UIView
+pub fn[S : @Foundation.ToNSString] PDFThumbnailView::automatically_notifies_observers_for_key(S) -> Bool
+pub fn PDFThumbnailView::background_color(Self) -> @Foundation.NSObject?
+pub fn PDFThumbnailView::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn PDFThumbnailView::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] PDFThumbnailView::cast(S) -> Self?
+pub fn PDFThumbnailView::class() -> @Objc2Runtime.Class
+pub fn PDFThumbnailView::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn PDFThumbnailView::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn PDFThumbnailView::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn PDFThumbnailView::content_inset(Self) -> @UIKit.UIEdgeInsets
+pub fn PDFThumbnailView::debug_description() -> String?
+pub fn[S : @Foundation.ToNSString] PDFThumbnailView::default_animation_for_key(S) -> @Foundation.NSObject?
+pub fn PDFThumbnailView::default_focus_ring_type() -> @AppKit.NSFocusRingType
+pub fn PDFThumbnailView::default_menu() -> @AppKit.NSMenu?
+pub fn PDFThumbnailView::description() -> String?
+pub fn PDFThumbnailView::equal(Self, Self) -> Bool
+pub fn PDFThumbnailView::focus_view() -> @AppKit.NSView?
+pub fn PDFThumbnailView::from_object(@Objc2Runtime.Object) -> Self
+pub fn PDFThumbnailView::hash() -> UInt64
+pub fn PDFThumbnailView::hash_combine(Self, Hasher) -> Unit
+pub fn PDFThumbnailView::init(Self) -> Self
+pub fn PDFThumbnailView::init_with_coder(Self, @Foundation.NSCoder) -> Self?
+pub fn PDFThumbnailView::init_with_frame(Self, @CoreFoundation.CGRect) -> Self
+pub fn PDFThumbnailView::initialize() -> Unit
+pub fn PDFThumbnailView::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn PDFThumbnailView::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn PDFThumbnailView::is_compatible_with_responsive_scrolling() -> Bool
+pub fn PDFThumbnailView::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] PDFThumbnailView::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn PDFThumbnailView::label_font(Self) -> @AppKit.NSFont?
+pub fn PDFThumbnailView::layout_mode(Self) -> PDFThumbnailLayoutMode
+pub fn PDFThumbnailView::load() -> Unit
+pub fn PDFThumbnailView::maximum_number_of_columns(Self) -> UInt64
+pub fn PDFThumbnailView::mtm(Self) -> @Objc2Runtime.MainThreadMarker
+pub fn PDFThumbnailView::new() -> Self
+pub fn PDFThumbnailView::new_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn PDFThumbnailView::new_with_coder(@Foundation.NSCoder) -> Self?
+pub fn PDFThumbnailView::new_with_frame(@CoreFoundation.CGRect) -> Self
+pub fn PDFThumbnailView::not_equal(Self, Self) -> Bool
+pub fn PDFThumbnailView::output(Self, &Logger) -> Unit
+pub fn PDFThumbnailView::pdf_view(Self) -> PDFView?
+pub fn PDFThumbnailView::requires_constraint_based_layout() -> Bool
+pub fn PDFThumbnailView::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn PDFThumbnailView::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn PDFThumbnailView::restorable_state_key_paths() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn PDFThumbnailView::selected_pages(Self) -> @Foundation.NSArrayOf[PDFPage]?
+pub fn PDFThumbnailView::set_allows_dragging(Self, Bool) -> Unit
+pub fn PDFThumbnailView::set_allows_multiple_selection(Self, Bool) -> Unit
+pub fn PDFThumbnailView::set_background_color(Self, @Foundation.NSObject?) -> Unit
+pub fn PDFThumbnailView::set_content_inset(Self, @UIKit.UIEdgeInsets) -> Unit
+pub fn[S : @Foundation.ToNSString] PDFThumbnailView::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn PDFThumbnailView::set_label_font(Self, @AppKit.NSFont?) -> Unit
+pub fn PDFThumbnailView::set_layout_mode(Self, PDFThumbnailLayoutMode) -> Unit
+pub fn PDFThumbnailView::set_maximum_number_of_columns(Self, UInt64) -> Unit
+pub fn PDFThumbnailView::set_pdf_view(Self, PDFView?) -> Unit
+pub fn PDFThumbnailView::set_thumbnail_size(Self, @CoreFoundation.CGSize) -> Unit
+pub fn PDFThumbnailView::set_version(Int64) -> Unit
+pub fn PDFThumbnailView::static_class() -> @Objc2Runtime.Class?
+pub fn PDFThumbnailView::superclass() -> @Objc2Runtime.Class
+pub fn PDFThumbnailView::tap(Self, (Self) -> Unit) -> Self
+pub fn PDFThumbnailView::thumbnail_size(Self) -> @CoreFoundation.CGSize
+pub fn PDFThumbnailView::to_string(Self) -> String
+pub fn PDFThumbnailView::use_stored_accessor() -> Bool
+pub fn PDFThumbnailView::version() -> Int64
+pub impl Eq for PDFThumbnailView
+pub impl Hash for PDFThumbnailView
+pub impl Show for PDFThumbnailView
+pub impl @AppKit.IsNSResponder for PDFThumbnailView
+pub impl @AppKit.IsNSView for PDFThumbnailView
+pub impl @Foundation.IsNSObject for PDFThumbnailView
+pub impl @Objc2Runtime.MainThreadOnly for PDFThumbnailView
+pub impl @Objc2Runtime.ObjCObject for PDFThumbnailView
+pub impl IsPDFThumbnailView for PDFThumbnailView
+
+pub struct PDFView(@Objc2Runtime.Object)
+pub fn PDFView::accepts_dragged_files(Self) -> Bool
+pub fn PDFView::access_instance_variables_directly() -> Bool
+pub fn PDFView::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PDFView::alloc() -> Self
+pub fn PDFView::alloc_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn[S : @Foundation.ToNSString] PDFView::allowed_classes_for_restorable_state_key_path(S) -> @Foundation.NSArray
+pub fn PDFView::allows_dragging(Self) -> Bool
+pub fn PDFView::annotations_changed_on_page(Self, PDFPage) -> Unit
+pub fn PDFView::area_of_interest_for_mouse(Self, @Foundation.NSObject) -> @Objc2Runtime.Bitflags[PDFAreaOfInterest]
+pub fn PDFView::area_of_interest_for_point(Self, @CoreFoundation.CGPoint) -> @Objc2Runtime.Bitflags[PDFAreaOfInterest]
+pub fn PDFView::as_nsanimationdelegate(Self) -> @AppKit.NSAnimationDelegate
+pub fn PDFView::as_nsmenudelegate(Self) -> @AppKit.NSMenuDelegate
+pub fn PDFView::as_nsobject(Self) -> @Foundation.NSObject
+pub fn PDFView::as_nsresponder(Self) -> @AppKit.NSResponder
+pub fn PDFView::as_nsview(Self) -> @AppKit.NSView
+pub fn PDFView::as_object(Self) -> @Objc2Runtime.Object
+pub fn PDFView::as_pdfview(Self) -> Self
+pub fn PDFView::as_uifindinteractiondelegate(Self) -> @UIKit.UIFindInteractionDelegate
+pub fn PDFView::as_uigesturerecognizerdelegate(Self) -> @UIKit.UIGestureRecognizerDelegate
+pub fn PDFView::as_uiresponder(Self) -> @UIKit.UIResponder
+pub fn PDFView::as_uiview(Self) -> @UIKit.UIView
+pub fn PDFView::auto_scales(Self) -> Bool
+pub fn[S : @Foundation.ToNSString] PDFView::automatically_notifies_observers_for_key(S) -> Bool
+pub fn PDFView::background_color(Self) -> @Foundation.NSObject
+pub fn PDFView::can_go_back(Self) -> Bool
+pub fn PDFView::can_go_forward(Self) -> Bool
+pub fn PDFView::can_go_to_first_page(Self) -> Bool
+pub fn PDFView::can_go_to_last_page(Self) -> Bool
+pub fn PDFView::can_go_to_next_page(Self) -> Bool
+pub fn PDFView::can_go_to_previous_page(Self) -> Bool
+pub fn PDFView::can_zoom_in(Self) -> Bool
+pub fn PDFView::can_zoom_out(Self) -> Bool
+pub fn PDFView::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn PDFView::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] PDFView::cast(S) -> Self?
+pub fn PDFView::class() -> @Objc2Runtime.Class
+pub fn PDFView::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn PDFView::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn PDFView::clear_selection(Self) -> Unit
+pub fn PDFView::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn PDFView::convert_point_from_page(Self, @CoreFoundation.CGPoint, PDFPage) -> @CoreFoundation.CGPoint
+pub fn PDFView::convert_point_to_page(Self, @CoreFoundation.CGPoint, PDFPage) -> @CoreFoundation.CGPoint
+pub fn PDFView::convert_rect_from_page(Self, @CoreFoundation.CGRect, PDFPage) -> @CoreFoundation.CGRect
+pub fn PDFView::convert_rect_to_page(Self, @CoreFoundation.CGRect, PDFPage) -> @CoreFoundation.CGRect
+pub fn PDFView::copy(Self, sender? : @Foundation.NSObject) -> Unit
+pub fn PDFView::current_destination(Self) -> PDFDestination?
+pub fn PDFView::current_page(Self) -> PDFPage?
+pub fn PDFView::current_selection(Self) -> PDFSelection?
+pub fn PDFView::debug_description() -> String?
+pub fn[S : @Foundation.ToNSString] PDFView::default_animation_for_key(S) -> @Foundation.NSObject?
+pub fn PDFView::default_focus_ring_type() -> @AppKit.NSFocusRingType
+pub fn PDFView::default_menu() -> @AppKit.NSMenu?
+pub fn PDFView::delegate(Self) -> PDFViewDelegate?
+pub fn PDFView::description() -> String?
+pub fn PDFView::display_box(Self) -> PDFDisplayBox
+pub fn PDFView::display_direction(Self) -> PDFDisplayDirection
+pub fn PDFView::display_mode(Self) -> PDFDisplayMode
+pub fn PDFView::displays_as_book(Self) -> Bool
+pub fn PDFView::displays_page_breaks(Self) -> Bool
+pub fn PDFView::displays_rtl(Self) -> Bool
+pub fn PDFView::document(Self) -> PDFDocument?
+pub fn PDFView::document_view(Self) -> @Foundation.NSObject?
+pub fn PDFView::draw_page(Self, PDFPage) -> Unit
+pub fn PDFView::draw_page_post(Self, PDFPage) -> Unit
+pub fn PDFView::draw_page_post_to_context(Self, PDFPage, @CoreGraphics.CGContext) -> Unit
+pub fn PDFView::draw_page_to_context(Self, PDFPage, @CoreGraphics.CGContext) -> Unit
+pub fn PDFView::enable_data_detectors(Self) -> Bool
+pub fn PDFView::enable_page_shadows(Self, Bool) -> Unit
+pub fn PDFView::equal(Self, Self) -> Bool
+pub fn PDFView::find_interaction(Self) -> @UIKit.UIFindInteraction
+pub fn PDFView::focus_view() -> @AppKit.NSView?
+pub fn PDFView::from_object(@Objc2Runtime.Object) -> Self
+pub fn PDFView::go_back(Self, sender? : @Foundation.NSObject) -> Unit
+pub fn PDFView::go_forward(Self, sender? : @Foundation.NSObject) -> Unit
+pub fn PDFView::go_to_destination(Self, PDFDestination) -> Unit
+pub fn PDFView::go_to_first_page(Self, sender? : @Foundation.NSObject) -> Unit
+pub fn PDFView::go_to_last_page(Self, sender? : @Foundation.NSObject) -> Unit
+pub fn PDFView::go_to_next_page(Self, sender? : @Foundation.NSObject) -> Unit
+pub fn PDFView::go_to_page(Self, PDFPage) -> Unit
+pub fn PDFView::go_to_previous_page(Self, sender? : @Foundation.NSObject) -> Unit
+pub fn PDFView::go_to_rect(Self, @CoreFoundation.CGRect, on_page~ : PDFPage) -> Unit
+pub fn PDFView::go_to_selection(Self, PDFSelection) -> Unit
+pub fn PDFView::greeking_threshold(Self) -> Double
+pub fn PDFView::hash() -> UInt64
+pub fn PDFView::hash_combine(Self, Hasher) -> Unit
+pub fn PDFView::highlighted_selections(Self) -> @Foundation.NSArrayOf[PDFSelection]?
+pub fn PDFView::init(Self) -> Self
+pub fn PDFView::init_with_coder(Self, @Foundation.NSCoder) -> Self?
+pub fn PDFView::init_with_frame(Self, @CoreFoundation.CGRect) -> Self
+pub fn PDFView::initialize() -> Unit
+pub fn PDFView::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn PDFView::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn PDFView::interpolation_quality(Self) -> PDFInterpolationQuality
+pub fn PDFView::is_compatible_with_responsive_scrolling() -> Bool
+pub fn PDFView::is_find_interaction_enabled(Self) -> Bool
+pub fn PDFView::is_in_markup_mode(Self) -> Bool
+pub fn PDFView::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn PDFView::is_using_page_view_controller(Self) -> Bool
+pub fn[S : @Foundation.ToNSString] PDFView::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn PDFView::layout_document_view(Self) -> Unit
+pub fn PDFView::load() -> Unit
+pub fn PDFView::max_scale_factor(Self) -> Double
+pub fn PDFView::min_scale_factor(Self) -> Double
+pub fn PDFView::mtm(Self) -> @Objc2Runtime.MainThreadMarker
+pub fn PDFView::new() -> Self
+pub fn PDFView::new_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn PDFView::new_with_coder(@Foundation.NSCoder) -> Self?
+pub fn PDFView::new_with_frame(@CoreFoundation.CGRect) -> Self
+pub fn PDFView::not_equal(Self, Self) -> Bool
+pub fn PDFView::output(Self, &Logger) -> Unit
+pub fn PDFView::page_break_margins(Self) -> @Foundation.NSEdgeInsets
+pub fn PDFView::page_for_point(Self, @CoreFoundation.CGPoint, nearest~ : Bool) -> PDFPage?
+pub fn PDFView::page_overlay_view_provider(Self) -> PDFPageOverlayViewProvider?
+pub fn PDFView::page_shadows_enabled(Self) -> Bool
+pub fn PDFView::perform_action(Self, PDFAction) -> Unit
+pub fn PDFView::print_with_info(Self, @AppKit.NSPrintInfo, auto_rotate~ : Bool) -> Unit
+pub fn PDFView::print_with_info_auto_rotate_page_scaling(Self, @AppKit.NSPrintInfo, Bool, PDFPrintScalingMode) -> Unit
+pub fn PDFView::requires_constraint_based_layout() -> Bool
+pub fn PDFView::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn PDFView::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn PDFView::restorable_state_key_paths() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn PDFView::row_size_for_page(Self, PDFPage) -> @CoreFoundation.CGSize
+pub fn PDFView::scale_factor(Self) -> Double
+pub fn PDFView::scale_factor_for_size_to_fit(Self) -> Double
+pub fn PDFView::scroll_selection_to_visible(Self, sender? : @Foundation.NSObject) -> Unit
+pub fn PDFView::select_all(Self, sender? : @Foundation.NSObject) -> Unit
+pub fn PDFView::set_accepts_dragged_files(Self, Bool) -> Unit
+pub fn PDFView::set_allows_dragging(Self, Bool) -> Unit
+pub fn PDFView::set_auto_scales(Self, Bool) -> Unit
+pub fn PDFView::set_background_color(Self, @Foundation.NSObject) -> Unit
+pub fn PDFView::set_current_selection(Self, PDFSelection?) -> Unit
+pub fn PDFView::set_current_selection_animate(Self, PDFSelection?, Bool) -> Unit
+pub fn PDFView::set_cursor_for_area_of_interest(Self, @Objc2Runtime.Bitflags[PDFAreaOfInterest]) -> Unit
+pub fn PDFView::set_delegate(Self, PDFViewDelegate?) -> Unit
+pub fn PDFView::set_display_box(Self, PDFDisplayBox) -> Unit
+pub fn PDFView::set_display_direction(Self, PDFDisplayDirection) -> Unit
+pub fn PDFView::set_display_mode(Self, PDFDisplayMode) -> Unit
+pub fn PDFView::set_displays_as_book(Self, Bool) -> Unit
+pub fn PDFView::set_displays_page_breaks(Self, Bool) -> Unit
+pub fn PDFView::set_displays_rtl(Self, Bool) -> Unit
+pub fn PDFView::set_document(Self, PDFDocument?) -> Unit
+pub fn PDFView::set_enable_data_detectors(Self, Bool) -> Unit
+pub fn PDFView::set_find_interaction_enabled(Self, Bool) -> Unit
+pub fn PDFView::set_greeking_threshold(Self, Double) -> Unit
+pub fn PDFView::set_highlighted_selections(Self, @Foundation.NSArrayOf[PDFSelection]?) -> Unit
+pub fn PDFView::set_in_markup_mode(Self, Bool) -> Unit
+pub fn PDFView::set_interpolation_quality(Self, PDFInterpolationQuality) -> Unit
+pub fn[S : @Foundation.ToNSString] PDFView::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn PDFView::set_max_scale_factor(Self, Double) -> Unit
+pub fn PDFView::set_min_scale_factor(Self, Double) -> Unit
+pub fn PDFView::set_page_break_margins(Self, @Foundation.NSEdgeInsets) -> Unit
+pub fn PDFView::set_page_overlay_view_provider(Self, PDFPageOverlayViewProvider?) -> Unit
+pub fn PDFView::set_scale_factor(Self, Double) -> Unit
+pub fn PDFView::set_should_anti_alias(Self, Bool) -> Unit
+pub fn PDFView::set_version(Int64) -> Unit
+pub fn PDFView::should_anti_alias(Self) -> Bool
+pub fn PDFView::static_class() -> @Objc2Runtime.Class?
+pub fn PDFView::superclass() -> @Objc2Runtime.Class
+pub fn PDFView::take_background_color_from(Self, @Foundation.NSObject) -> Unit
+pub fn PDFView::take_password_from(Self, @Foundation.NSObject) -> Unit
+pub fn PDFView::tap(Self, (Self) -> Unit) -> Self
+pub fn PDFView::to_string(Self) -> String
+pub fn PDFView::use_page_view_controller(Self, Bool, with_view_options? : @Foundation.NSDictionary) -> Unit
+pub fn PDFView::use_stored_accessor() -> Bool
+pub fn PDFView::version() -> Int64
+pub fn PDFView::visible_pages(Self) -> @Foundation.NSArrayOf[PDFPage]
+pub fn PDFView::zoom_in(Self, sender? : @Foundation.NSObject) -> Unit
+pub fn PDFView::zoom_out(Self, sender? : @Foundation.NSObject) -> Unit
+pub impl Eq for PDFView
+pub impl Hash for PDFView
+pub impl Show for PDFView
+pub impl @AppKit.IsNSResponder for PDFView
+pub impl @AppKit.IsNSView for PDFView
+pub impl @Foundation.IsNSObject for PDFView
+pub impl @Objc2Runtime.MainThreadOnly for PDFView
+pub impl @Objc2Runtime.ObjCObject for PDFView
+pub impl IsPDFView for PDFView
+
+pub struct PDFViewDelegate(@Objc2Runtime.Object)
+pub fn PDFViewDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PDFViewDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn PDFViewDelegate::as_pdfviewdelegate(Self) -> Self
+pub fn[S : @Objc2Runtime.ObjCObject] PDFViewDelegate::cast(S) -> Self?
+pub fn PDFViewDelegate::equal(Self, Self) -> Bool
+pub fn PDFViewDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn PDFViewDelegate::hash(Self) -> Int32
+pub fn PDFViewDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn PDFViewDelegate::not_equal(Self, Self) -> Bool
+pub fn PDFViewDelegate::on_pdf_view_open_pdf(@Objc2Runtime.ClassDecl, (Self, PDFView, PDFActionRemoteGoTo) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn PDFViewDelegate::on_pdf_view_parent_view_controller(@Objc2Runtime.ClassDecl, (Self) -> @UIKit.UIViewController?) -> @Objc2Runtime.ClassDecl
+pub fn PDFViewDelegate::on_pdf_view_perform_find(@Objc2Runtime.ClassDecl, (Self, PDFView) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn PDFViewDelegate::on_pdf_view_perform_go_to_page(@Objc2Runtime.ClassDecl, (Self, PDFView) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn PDFViewDelegate::on_pdf_view_perform_print(@Objc2Runtime.ClassDecl, (Self, PDFView) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn PDFViewDelegate::on_pdf_view_print_job_title(@Objc2Runtime.ClassDecl, (Self, PDFView) -> @Foundation.NSString?) -> @Objc2Runtime.ClassDecl
+pub fn PDFViewDelegate::on_pdf_view_will_change_scale_factor(@Objc2Runtime.ClassDecl, (Self, PDFView, Double) -> Double) -> @Objc2Runtime.ClassDecl
+pub fn PDFViewDelegate::on_pdf_view_will_click_on_link(@Objc2Runtime.ClassDecl, (Self, PDFView, @Foundation.NSURL) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn PDFViewDelegate::output(Self, &Logger) -> Unit
+pub fn PDFViewDelegate::pdf_view_open_pdf(Self, PDFView, for_remote_go_to_action~ : PDFActionRemoteGoTo) -> Unit
+pub fn PDFViewDelegate::pdf_view_parent_view_controller(Self) -> @UIKit.UIViewController
+pub fn PDFViewDelegate::pdf_view_perform_find(Self, PDFView) -> Unit
+pub fn PDFViewDelegate::pdf_view_perform_go_to_page(Self, PDFView) -> Unit
+pub fn PDFViewDelegate::pdf_view_perform_print(Self, PDFView) -> Unit
+pub fn PDFViewDelegate::pdf_view_print_job_title(Self, PDFView) -> String
+pub fn PDFViewDelegate::pdf_view_will_change_scale_factor(Self, PDFView, to_scale~ : Double) -> Double
+pub fn PDFViewDelegate::pdf_view_will_click_on_link(Self, PDFView, with_url~ : @Foundation.NSURL) -> Unit
+pub fn PDFViewDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn PDFViewDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn PDFViewDelegate::to_string(Self) -> String
+pub impl Eq for PDFViewDelegate
+pub impl Hash for PDFViewDelegate
+pub impl Show for PDFViewDelegate
+pub impl @Objc2Runtime.ObjCObject for PDFViewDelegate
+pub impl IsPDFViewDelegate for PDFViewDelegate
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct PDFWidgetCellState(Int64)
+pub fn PDFWidgetCellState::compare(Self, Self) -> Int32
+pub fn PDFWidgetCellState::equal(Self, Self) -> Bool
+pub fn PDFWidgetCellState::from_raw(Int64) -> Self
+pub fn PDFWidgetCellState::hash(Self) -> Int32
+pub fn PDFWidgetCellState::hash_combine(Self, Hasher) -> Unit
+pub fn PDFWidgetCellState::mixed_state() -> Self
+pub fn PDFWidgetCellState::not_equal(Self, Self) -> Bool
+pub fn PDFWidgetCellState::off_state() -> Self
+pub fn PDFWidgetCellState::on_state() -> Self
+pub fn PDFWidgetCellState::op_ge(Self, Self) -> Bool
+pub fn PDFWidgetCellState::op_gt(Self, Self) -> Bool
+pub fn PDFWidgetCellState::op_le(Self, Self) -> Bool
+pub fn PDFWidgetCellState::op_lt(Self, Self) -> Bool
+pub fn PDFWidgetCellState::output(Self, &Logger) -> Unit
+pub fn PDFWidgetCellState::to_raw(Self) -> Int64
+pub fn PDFWidgetCellState::to_repr(Self) -> @debug.Repr
+pub fn PDFWidgetCellState::to_string(Self) -> String
+pub impl Show for PDFWidgetCellState
+pub impl @Objc2Runtime.CEnum for PDFWidgetCellState
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct PDFWidgetControlType(Int64)
+pub fn PDFWidgetControlType::check_box_control() -> Self
+pub fn PDFWidgetControlType::compare(Self, Self) -> Int32
+pub fn PDFWidgetControlType::equal(Self, Self) -> Bool
+pub fn PDFWidgetControlType::from_raw(Int64) -> Self
+pub fn PDFWidgetControlType::hash(Self) -> Int32
+pub fn PDFWidgetControlType::hash_combine(Self, Hasher) -> Unit
+pub fn PDFWidgetControlType::not_equal(Self, Self) -> Bool
+pub fn PDFWidgetControlType::op_ge(Self, Self) -> Bool
+pub fn PDFWidgetControlType::op_gt(Self, Self) -> Bool
+pub fn PDFWidgetControlType::op_le(Self, Self) -> Bool
+pub fn PDFWidgetControlType::op_lt(Self, Self) -> Bool
+pub fn PDFWidgetControlType::output(Self, &Logger) -> Unit
+pub fn PDFWidgetControlType::push_button_control() -> Self
+pub fn PDFWidgetControlType::radio_button_control() -> Self
+pub fn PDFWidgetControlType::to_raw(Self) -> Int64
+pub fn PDFWidgetControlType::to_repr(Self) -> @debug.Repr
+pub fn PDFWidgetControlType::to_string(Self) -> String
+pub fn PDFWidgetControlType::unknown_control() -> Self
+pub impl Show for PDFWidgetControlType
+pub impl @Objc2Runtime.CEnum for PDFWidgetControlType
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsPDFAction {
+  fn as_pdfaction(Self) -> PDFAction
+}
+
+pub(open) trait IsPDFActionGoTo {
+  fn as_pdfactiongoto(Self) -> PDFActionGoTo
+}
+
+pub(open) trait IsPDFActionNamed {
+  fn as_pdfactionnamed(Self) -> PDFActionNamed
+}
+
+pub(open) trait IsPDFActionRemoteGoTo {
+  fn as_pdfactionremotegoto(Self) -> PDFActionRemoteGoTo
+}
+
+pub(open) trait IsPDFActionResetForm {
+  fn as_pdfactionresetform(Self) -> PDFActionResetForm
+}
+
+pub(open) trait IsPDFActionURL {
+  fn as_pdfactionurl(Self) -> PDFActionURL
+}
+
+pub(open) trait IsPDFAnnotation {
+  fn as_pdfannotation(Self) -> PDFAnnotation
+}
+
+pub(open) trait IsPDFAnnotationButtonWidget {
+  fn as_pdfannotationbuttonwidget(Self) -> PDFAnnotationButtonWidget
+}
+
+pub(open) trait IsPDFAnnotationChoiceWidget {
+  fn as_pdfannotationchoicewidget(Self) -> PDFAnnotationChoiceWidget
+}
+
+pub(open) trait IsPDFAnnotationCircle {
+  fn as_pdfannotationcircle(Self) -> PDFAnnotationCircle
+}
+
+pub(open) trait IsPDFAnnotationFreeText {
+  fn as_pdfannotationfreetext(Self) -> PDFAnnotationFreeText
+}
+
+pub(open) trait IsPDFAnnotationInk {
+  fn as_pdfannotationink(Self) -> PDFAnnotationInk
+}
+
+pub(open) trait IsPDFAnnotationLine {
+  fn as_pdfannotationline(Self) -> PDFAnnotationLine
+}
+
+pub(open) trait IsPDFAnnotationLink {
+  fn as_pdfannotationlink(Self) -> PDFAnnotationLink
+}
+
+pub(open) trait IsPDFAnnotationMarkup {
+  fn as_pdfannotationmarkup(Self) -> PDFAnnotationMarkup
+}
+
+pub(open) trait IsPDFAnnotationPopup {
+  fn as_pdfannotationpopup(Self) -> PDFAnnotationPopup
+}
+
+pub(open) trait IsPDFAnnotationSquare {
+  fn as_pdfannotationsquare(Self) -> PDFAnnotationSquare
+}
+
+pub(open) trait IsPDFAnnotationStamp {
+  fn as_pdfannotationstamp(Self) -> PDFAnnotationStamp
+}
+
+pub(open) trait IsPDFAnnotationText {
+  fn as_pdfannotationtext(Self) -> PDFAnnotationText
+}
+
+pub(open) trait IsPDFAnnotationTextWidget {
+  fn as_pdfannotationtextwidget(Self) -> PDFAnnotationTextWidget
+}
+
+pub(open) trait IsPDFAppearanceCharacteristics {
+  fn as_pdfappearancecharacteristics(Self) -> PDFAppearanceCharacteristics
+}
+
+pub(open) trait IsPDFBorder {
+  fn as_pdfborder(Self) -> PDFBorder
+}
+
+pub(open) trait IsPDFDestination {
+  fn as_pdfdestination(Self) -> PDFDestination
+}
+
+pub(open) trait IsPDFDocument {
+  fn as_pdfdocument(Self) -> PDFDocument
+}
+
+pub(open) trait IsPDFDocumentDelegate {
+  fn as_pdfdocumentdelegate(Self) -> PDFDocumentDelegate
+}
+
+pub(open) trait IsPDFOutline {
+  fn as_pdfoutline(Self) -> PDFOutline
+}
+
+pub(open) trait IsPDFPage {
+  fn as_pdfpage(Self) -> PDFPage
+}
+
+pub(open) trait IsPDFPageOverlayViewProvider {
+  fn as_pdfpageoverlayviewprovider(Self) -> PDFPageOverlayViewProvider
+}
+
+pub(open) trait IsPDFSelection {
+  fn as_pdfselection(Self) -> PDFSelection
+}
+
+pub(open) trait IsPDFThumbnailView {
+  fn as_pdfthumbnailview(Self) -> PDFThumbnailView
+}
+
+pub(open) trait IsPDFView {
+  fn as_pdfview(Self) -> PDFView
+}
+
+pub(open) trait IsPDFViewDelegate {
+  fn as_pdfviewdelegate(Self) -> PDFViewDelegate
+}

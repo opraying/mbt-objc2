@@ -1,0 +1,1091 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/CoreAudioTypes"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/objc2/Objc2Runtime",
+}
+
+// Values
+pub const AUDIO_FORMAT_FLAGS_AUDIO_UNIT_CANONICAL : UInt32 = 3116
+
+pub const AUDIO_FORMAT_FLAGS_CANONICAL : UInt32 = 12
+
+pub const AUDIO_FORMAT_FLAGS_NATIVE_ENDIAN : UInt32 = 0
+
+pub const AUDIO_FORMAT_FLAG_IS_ALIGNED_HIGH : UInt32 = 16
+
+pub const AUDIO_FORMAT_FLAG_IS_BIG_ENDIAN : UInt32 = 2
+
+pub const AUDIO_FORMAT_FLAG_IS_FLOAT : UInt32 = 1
+
+pub const AUDIO_FORMAT_FLAG_IS_NON_INTERLEAVED : UInt32 = 32
+
+pub const AUDIO_FORMAT_FLAG_IS_PACKED : UInt32 = 8
+
+pub const AUDIO_FORMAT_FLAG_IS_SIGNED_INTEGER : UInt32 = 4
+
+pub const AUDIO_FORMAT_LINEAR_PCM : UInt32 = 1819304813
+
+pub const AUDIO_UNIT_SAMPLE_FRACTION_BITS : UInt32 = 24
+
+pub const AVAudioSessionErrorCodeBadParam : Int64 = -50
+
+pub const AVAudioSessionErrorCodeCannotInterruptOthers : Int64 = 560557684
+
+pub const AVAudioSessionErrorCodeCannotStartPlaying : Int64 = 561015905
+
+pub const AVAudioSessionErrorCodeCannotStartRecording : Int64 = 561145187
+
+pub const AVAudioSessionErrorCodeExpiredSession : Int64 = 561210739
+
+pub const AVAudioSessionErrorCodeIncompatibleCategory : Int64 = 560161140
+
+pub const AVAudioSessionErrorCodeInsufficientPriority : Int64 = 561017449
+
+pub const AVAudioSessionErrorCodeIsBusy : Int64 = 560030580
+
+pub const AVAudioSessionErrorCodeMediaServicesFailed : Int64 = 1836282486
+
+pub const AVAudioSessionErrorCodeMissingEntitlement : Int64 = 1701737535
+
+pub const AVAudioSessionErrorCodeNone : Int64 = 0
+
+pub const AVAudioSessionErrorCodeResourceNotAvailable : Int64 = 561145203
+
+pub const AVAudioSessionErrorCodeSessionNotActive : Int64 = 1768841571
+
+pub const AVAudioSessionErrorCodeSiriIsRecording : Int64 = 1936290409
+
+pub const AVAudioSessionErrorCodeUnspecified : Int64 = 2003329396
+
+pub const AVAudioSessionErrorInsufficientPriority : UInt32 = 561017449
+
+pub const CA_PREFER_FIXED_POINT : Int64 = 1
+
+pub const COREAUDIOTYPES_VERSION : Int64 = 20211130
+
+pub const LINEAR_PCM_FORMAT_FLAGS_SAMPLE_FRACTION_SHIFT : UInt32 = 7
+
+pub let kAppleLosslessFormatFlag_16BitSourceData : UInt32
+
+pub let kAppleLosslessFormatFlag_20BitSourceData : UInt32
+
+pub let kAppleLosslessFormatFlag_24BitSourceData : UInt32
+
+pub let kAppleLosslessFormatFlag_32BitSourceData : UInt32
+
+pub let kAudioChannelCoordinates_Azimuth : UInt32
+
+pub let kAudioChannelCoordinates_BackFront : UInt32
+
+pub let kAudioChannelCoordinates_Distance : UInt32
+
+pub let kAudioChannelCoordinates_DownUp : UInt32
+
+pub let kAudioChannelCoordinates_Elevation : UInt32
+
+pub let kAudioChannelCoordinates_LeftRight : UInt32
+
+pub let kAudioChannelLabel_Ambisonic_W : UInt32
+
+pub let kAudioChannelLabel_Ambisonic_X : UInt32
+
+pub let kAudioChannelLabel_Ambisonic_Y : UInt32
+
+pub let kAudioChannelLabel_Ambisonic_Z : UInt32
+
+pub let kAudioChannelLabel_BeginReserved : UInt32
+
+pub let kAudioChannelLabel_BinauralLeft : UInt32
+
+pub let kAudioChannelLabel_BinauralRight : UInt32
+
+pub let kAudioChannelLabel_Center : UInt32
+
+pub let kAudioChannelLabel_CenterBottom : UInt32
+
+pub let kAudioChannelLabel_CenterSurround : UInt32
+
+pub let kAudioChannelLabel_CenterSurroundDirect : UInt32
+
+pub let kAudioChannelLabel_CenterTopFront : UInt32
+
+pub let kAudioChannelLabel_CenterTopMiddle : UInt32
+
+pub let kAudioChannelLabel_CenterTopRear : UInt32
+
+pub let kAudioChannelLabel_ClickTrack : UInt32
+
+pub let kAudioChannelLabel_DialogCentricMix : UInt32
+
+pub let kAudioChannelLabel_Discrete : UInt32
+
+pub let kAudioChannelLabel_Discrete_0 : UInt32
+
+pub let kAudioChannelLabel_Discrete_1 : UInt32
+
+pub let kAudioChannelLabel_Discrete_10 : UInt32
+
+pub let kAudioChannelLabel_Discrete_11 : UInt32
+
+pub let kAudioChannelLabel_Discrete_12 : UInt32
+
+pub let kAudioChannelLabel_Discrete_13 : UInt32
+
+pub let kAudioChannelLabel_Discrete_14 : UInt32
+
+pub let kAudioChannelLabel_Discrete_15 : UInt32
+
+pub let kAudioChannelLabel_Discrete_2 : UInt32
+
+pub let kAudioChannelLabel_Discrete_3 : UInt32
+
+pub let kAudioChannelLabel_Discrete_4 : UInt32
+
+pub let kAudioChannelLabel_Discrete_5 : UInt32
+
+pub let kAudioChannelLabel_Discrete_6 : UInt32
+
+pub let kAudioChannelLabel_Discrete_65535 : UInt32
+
+pub let kAudioChannelLabel_Discrete_7 : UInt32
+
+pub let kAudioChannelLabel_Discrete_8 : UInt32
+
+pub let kAudioChannelLabel_Discrete_9 : UInt32
+
+pub let kAudioChannelLabel_EndReserved : UInt32
+
+pub let kAudioChannelLabel_ForeignLanguage : UInt32
+
+pub let kAudioChannelLabel_HOA_ACN : UInt32
+
+pub let kAudioChannelLabel_HOA_ACN_0 : UInt32
+
+pub let kAudioChannelLabel_HOA_ACN_1 : UInt32
+
+pub let kAudioChannelLabel_HOA_ACN_10 : UInt32
+
+pub let kAudioChannelLabel_HOA_ACN_11 : UInt32
+
+pub let kAudioChannelLabel_HOA_ACN_12 : UInt32
+
+pub let kAudioChannelLabel_HOA_ACN_13 : UInt32
+
+pub let kAudioChannelLabel_HOA_ACN_14 : UInt32
+
+pub let kAudioChannelLabel_HOA_ACN_15 : UInt32
+
+pub let kAudioChannelLabel_HOA_ACN_2 : UInt32
+
+pub let kAudioChannelLabel_HOA_ACN_3 : UInt32
+
+pub let kAudioChannelLabel_HOA_ACN_4 : UInt32
+
+pub let kAudioChannelLabel_HOA_ACN_5 : UInt32
+
+pub let kAudioChannelLabel_HOA_ACN_6 : UInt32
+
+pub let kAudioChannelLabel_HOA_ACN_65024 : UInt32
+
+pub let kAudioChannelLabel_HOA_ACN_7 : UInt32
+
+pub let kAudioChannelLabel_HOA_ACN_8 : UInt32
+
+pub let kAudioChannelLabel_HOA_ACN_9 : UInt32
+
+pub let kAudioChannelLabel_HOA_N3D : UInt32
+
+pub let kAudioChannelLabel_HOA_SN3D : UInt32
+
+pub let kAudioChannelLabel_Haptic : UInt32
+
+pub let kAudioChannelLabel_HeadphonesLeft : UInt32
+
+pub let kAudioChannelLabel_HeadphonesRight : UInt32
+
+pub let kAudioChannelLabel_HearingImpaired : UInt32
+
+pub let kAudioChannelLabel_LFE2 : UInt32
+
+pub let kAudioChannelLabel_LFE3 : UInt32
+
+pub let kAudioChannelLabel_LFEScreen : UInt32
+
+pub let kAudioChannelLabel_Left : UInt32
+
+pub let kAudioChannelLabel_LeftBackSurround : UInt32
+
+pub let kAudioChannelLabel_LeftBottom : UInt32
+
+pub let kAudioChannelLabel_LeftCenter : UInt32
+
+pub let kAudioChannelLabel_LeftEdgeOfScreen : UInt32
+
+pub let kAudioChannelLabel_LeftSideSurround : UInt32
+
+pub let kAudioChannelLabel_LeftSurround : UInt32
+
+pub let kAudioChannelLabel_LeftSurroundDirect : UInt32
+
+pub let kAudioChannelLabel_LeftTopFront : UInt32
+
+pub let kAudioChannelLabel_LeftTopMiddle : UInt32
+
+pub let kAudioChannelLabel_LeftTopRear : UInt32
+
+pub let kAudioChannelLabel_LeftTopSurround : UInt32
+
+pub let kAudioChannelLabel_LeftTotal : UInt32
+
+pub let kAudioChannelLabel_LeftWide : UInt32
+
+pub let kAudioChannelLabel_MS_Mid : UInt32
+
+pub let kAudioChannelLabel_MS_Side : UInt32
+
+pub let kAudioChannelLabel_Mono : UInt32
+
+pub let kAudioChannelLabel_Narration : UInt32
+
+pub let kAudioChannelLabel_Object : UInt32
+
+pub let kAudioChannelLabel_RearSurroundLeft : UInt32
+
+pub let kAudioChannelLabel_RearSurroundRight : UInt32
+
+pub let kAudioChannelLabel_Right : UInt32
+
+pub let kAudioChannelLabel_RightBackSurround : UInt32
+
+pub let kAudioChannelLabel_RightBottom : UInt32
+
+pub let kAudioChannelLabel_RightCenter : UInt32
+
+pub let kAudioChannelLabel_RightEdgeOfScreen : UInt32
+
+pub let kAudioChannelLabel_RightSideSurround : UInt32
+
+pub let kAudioChannelLabel_RightSurround : UInt32
+
+pub let kAudioChannelLabel_RightSurroundDirect : UInt32
+
+pub let kAudioChannelLabel_RightTopFront : UInt32
+
+pub let kAudioChannelLabel_RightTopMiddle : UInt32
+
+pub let kAudioChannelLabel_RightTopRear : UInt32
+
+pub let kAudioChannelLabel_RightTopSurround : UInt32
+
+pub let kAudioChannelLabel_RightTotal : UInt32
+
+pub let kAudioChannelLabel_RightWide : UInt32
+
+pub let kAudioChannelLabel_TopBackCenter : UInt32
+
+pub let kAudioChannelLabel_TopBackLeft : UInt32
+
+pub let kAudioChannelLabel_TopBackRight : UInt32
+
+pub let kAudioChannelLabel_TopCenterSurround : UInt32
+
+pub let kAudioChannelLabel_Unknown : UInt32
+
+pub let kAudioChannelLabel_Unused : UInt32
+
+pub let kAudioChannelLabel_UseCoordinates : UInt32
+
+pub let kAudioChannelLabel_VerticalHeightCenter : UInt32
+
+pub let kAudioChannelLabel_VerticalHeightLeft : UInt32
+
+pub let kAudioChannelLabel_VerticalHeightRight : UInt32
+
+pub let kAudioChannelLabel_XY_X : UInt32
+
+pub let kAudioChannelLabel_XY_Y : UInt32
+
+pub let kAudioChannelLayoutTag_AAC_3_0 : UInt32
+
+pub let kAudioChannelLayoutTag_AAC_4_0 : UInt32
+
+pub let kAudioChannelLayoutTag_AAC_5_0 : UInt32
+
+pub let kAudioChannelLayoutTag_AAC_5_1 : UInt32
+
+pub let kAudioChannelLayoutTag_AAC_6_0 : UInt32
+
+pub let kAudioChannelLayoutTag_AAC_6_1 : UInt32
+
+pub let kAudioChannelLayoutTag_AAC_7_0 : UInt32
+
+pub let kAudioChannelLayoutTag_AAC_7_1 : UInt32
+
+pub let kAudioChannelLayoutTag_AAC_7_1_B : UInt32
+
+pub let kAudioChannelLayoutTag_AAC_7_1_C : UInt32
+
+pub let kAudioChannelLayoutTag_AAC_Octagonal : UInt32
+
+pub let kAudioChannelLayoutTag_AAC_Quadraphonic : UInt32
+
+pub let kAudioChannelLayoutTag_AC3_1_0_1 : UInt32
+
+pub let kAudioChannelLayoutTag_AC3_2_1_1 : UInt32
+
+pub let kAudioChannelLayoutTag_AC3_3_0 : UInt32
+
+pub let kAudioChannelLayoutTag_AC3_3_0_1 : UInt32
+
+pub let kAudioChannelLayoutTag_AC3_3_1 : UInt32
+
+pub let kAudioChannelLayoutTag_AC3_3_1_1 : UInt32
+
+pub let kAudioChannelLayoutTag_Ambisonic_B_Format : UInt32
+
+pub let kAudioChannelLayoutTag_Atmos_5_1_2 : UInt32
+
+pub let kAudioChannelLayoutTag_Atmos_5_1_4 : UInt32
+
+pub let kAudioChannelLayoutTag_Atmos_7_1_2 : UInt32
+
+pub let kAudioChannelLayoutTag_Atmos_7_1_4 : UInt32
+
+pub let kAudioChannelLayoutTag_Atmos_9_1_6 : UInt32
+
+pub let kAudioChannelLayoutTag_AudioUnit_4 : UInt32
+
+pub let kAudioChannelLayoutTag_AudioUnit_5 : UInt32
+
+pub let kAudioChannelLayoutTag_AudioUnit_5_0 : UInt32
+
+pub let kAudioChannelLayoutTag_AudioUnit_5_1 : UInt32
+
+pub let kAudioChannelLayoutTag_AudioUnit_6 : UInt32
+
+pub let kAudioChannelLayoutTag_AudioUnit_6_0 : UInt32
+
+pub let kAudioChannelLayoutTag_AudioUnit_6_1 : UInt32
+
+pub let kAudioChannelLayoutTag_AudioUnit_7_0 : UInt32
+
+pub let kAudioChannelLayoutTag_AudioUnit_7_0_Front : UInt32
+
+pub let kAudioChannelLayoutTag_AudioUnit_7_1 : UInt32
+
+pub let kAudioChannelLayoutTag_AudioUnit_7_1_Front : UInt32
+
+pub let kAudioChannelLayoutTag_AudioUnit_8 : UInt32
+
+pub let kAudioChannelLayoutTag_BeginReserved : UInt32
+
+pub let kAudioChannelLayoutTag_Binaural : UInt32
+
+pub let kAudioChannelLayoutTag_CICP_1 : UInt32
+
+pub let kAudioChannelLayoutTag_CICP_10 : UInt32
+
+pub let kAudioChannelLayoutTag_CICP_11 : UInt32
+
+pub let kAudioChannelLayoutTag_CICP_12 : UInt32
+
+pub let kAudioChannelLayoutTag_CICP_13 : UInt32
+
+pub let kAudioChannelLayoutTag_CICP_14 : UInt32
+
+pub let kAudioChannelLayoutTag_CICP_15 : UInt32
+
+pub let kAudioChannelLayoutTag_CICP_16 : UInt32
+
+pub let kAudioChannelLayoutTag_CICP_17 : UInt32
+
+pub let kAudioChannelLayoutTag_CICP_18 : UInt32
+
+pub let kAudioChannelLayoutTag_CICP_19 : UInt32
+
+pub let kAudioChannelLayoutTag_CICP_2 : UInt32
+
+pub let kAudioChannelLayoutTag_CICP_20 : UInt32
+
+pub let kAudioChannelLayoutTag_CICP_3 : UInt32
+
+pub let kAudioChannelLayoutTag_CICP_4 : UInt32
+
+pub let kAudioChannelLayoutTag_CICP_5 : UInt32
+
+pub let kAudioChannelLayoutTag_CICP_6 : UInt32
+
+pub let kAudioChannelLayoutTag_CICP_7 : UInt32
+
+pub let kAudioChannelLayoutTag_CICP_9 : UInt32
+
+pub let kAudioChannelLayoutTag_Cube : UInt32
+
+pub let kAudioChannelLayoutTag_DTS_3_1 : UInt32
+
+pub let kAudioChannelLayoutTag_DTS_4_1 : UInt32
+
+pub let kAudioChannelLayoutTag_DTS_6_0_A : UInt32
+
+pub let kAudioChannelLayoutTag_DTS_6_0_B : UInt32
+
+pub let kAudioChannelLayoutTag_DTS_6_0_C : UInt32
+
+pub let kAudioChannelLayoutTag_DTS_6_1_A : UInt32
+
+pub let kAudioChannelLayoutTag_DTS_6_1_B : UInt32
+
+pub let kAudioChannelLayoutTag_DTS_6_1_C : UInt32
+
+pub let kAudioChannelLayoutTag_DTS_6_1_D : UInt32
+
+pub let kAudioChannelLayoutTag_DTS_7_0 : UInt32
+
+pub let kAudioChannelLayoutTag_DTS_7_1 : UInt32
+
+pub let kAudioChannelLayoutTag_DTS_8_0_A : UInt32
+
+pub let kAudioChannelLayoutTag_DTS_8_0_B : UInt32
+
+pub let kAudioChannelLayoutTag_DTS_8_1_A : UInt32
+
+pub let kAudioChannelLayoutTag_DTS_8_1_B : UInt32
+
+pub let kAudioChannelLayoutTag_DVD_0 : UInt32
+
+pub let kAudioChannelLayoutTag_DVD_1 : UInt32
+
+pub let kAudioChannelLayoutTag_DVD_10 : UInt32
+
+pub let kAudioChannelLayoutTag_DVD_11 : UInt32
+
+pub let kAudioChannelLayoutTag_DVD_12 : UInt32
+
+pub let kAudioChannelLayoutTag_DVD_13 : UInt32
+
+pub let kAudioChannelLayoutTag_DVD_14 : UInt32
+
+pub let kAudioChannelLayoutTag_DVD_15 : UInt32
+
+pub let kAudioChannelLayoutTag_DVD_16 : UInt32
+
+pub let kAudioChannelLayoutTag_DVD_17 : UInt32
+
+pub let kAudioChannelLayoutTag_DVD_18 : UInt32
+
+pub let kAudioChannelLayoutTag_DVD_19 : UInt32
+
+pub let kAudioChannelLayoutTag_DVD_2 : UInt32
+
+pub let kAudioChannelLayoutTag_DVD_20 : UInt32
+
+pub let kAudioChannelLayoutTag_DVD_3 : UInt32
+
+pub let kAudioChannelLayoutTag_DVD_4 : UInt32
+
+pub let kAudioChannelLayoutTag_DVD_5 : UInt32
+
+pub let kAudioChannelLayoutTag_DVD_6 : UInt32
+
+pub let kAudioChannelLayoutTag_DVD_7 : UInt32
+
+pub let kAudioChannelLayoutTag_DVD_8 : UInt32
+
+pub let kAudioChannelLayoutTag_DVD_9 : UInt32
+
+pub let kAudioChannelLayoutTag_DiscreteInOrder : UInt32
+
+pub let kAudioChannelLayoutTag_EAC3_6_1_A : UInt32
+
+pub let kAudioChannelLayoutTag_EAC3_6_1_B : UInt32
+
+pub let kAudioChannelLayoutTag_EAC3_6_1_C : UInt32
+
+pub let kAudioChannelLayoutTag_EAC3_7_1_A : UInt32
+
+pub let kAudioChannelLayoutTag_EAC3_7_1_B : UInt32
+
+pub let kAudioChannelLayoutTag_EAC3_7_1_C : UInt32
+
+pub let kAudioChannelLayoutTag_EAC3_7_1_D : UInt32
+
+pub let kAudioChannelLayoutTag_EAC3_7_1_E : UInt32
+
+pub let kAudioChannelLayoutTag_EAC3_7_1_F : UInt32
+
+pub let kAudioChannelLayoutTag_EAC3_7_1_G : UInt32
+
+pub let kAudioChannelLayoutTag_EAC3_7_1_H : UInt32
+
+pub let kAudioChannelLayoutTag_EAC_6_0_A : UInt32
+
+pub let kAudioChannelLayoutTag_EAC_7_0_A : UInt32
+
+pub let kAudioChannelLayoutTag_Emagic_Default_7_1 : UInt32
+
+pub let kAudioChannelLayoutTag_EndReserved : UInt32
+
+pub let kAudioChannelLayoutTag_HOA_ACN_N3D : UInt32
+
+pub let kAudioChannelLayoutTag_HOA_ACN_SN3D : UInt32
+
+pub let kAudioChannelLayoutTag_Hexagonal : UInt32
+
+pub let kAudioChannelLayoutTag_ITU_1_0 : UInt32
+
+pub let kAudioChannelLayoutTag_ITU_2_0 : UInt32
+
+pub let kAudioChannelLayoutTag_ITU_2_1 : UInt32
+
+pub let kAudioChannelLayoutTag_ITU_2_2 : UInt32
+
+pub let kAudioChannelLayoutTag_ITU_3_0 : UInt32
+
+pub let kAudioChannelLayoutTag_ITU_3_1 : UInt32
+
+pub let kAudioChannelLayoutTag_ITU_3_2 : UInt32
+
+pub let kAudioChannelLayoutTag_ITU_3_2_1 : UInt32
+
+pub let kAudioChannelLayoutTag_ITU_3_4_1 : UInt32
+
+pub let kAudioChannelLayoutTag_Logic_4_0_A : UInt32
+
+pub let kAudioChannelLayoutTag_Logic_4_0_B : UInt32
+
+pub let kAudioChannelLayoutTag_Logic_4_0_C : UInt32
+
+pub let kAudioChannelLayoutTag_Logic_5_0_A : UInt32
+
+pub let kAudioChannelLayoutTag_Logic_5_0_B : UInt32
+
+pub let kAudioChannelLayoutTag_Logic_5_0_C : UInt32
+
+pub let kAudioChannelLayoutTag_Logic_5_0_D : UInt32
+
+pub let kAudioChannelLayoutTag_Logic_5_1_A : UInt32
+
+pub let kAudioChannelLayoutTag_Logic_5_1_B : UInt32
+
+pub let kAudioChannelLayoutTag_Logic_5_1_C : UInt32
+
+pub let kAudioChannelLayoutTag_Logic_5_1_D : UInt32
+
+pub let kAudioChannelLayoutTag_Logic_6_0_A : UInt32
+
+pub let kAudioChannelLayoutTag_Logic_6_0_B : UInt32
+
+pub let kAudioChannelLayoutTag_Logic_6_0_C : UInt32
+
+pub let kAudioChannelLayoutTag_Logic_6_1_A : UInt32
+
+pub let kAudioChannelLayoutTag_Logic_6_1_B : UInt32
+
+pub let kAudioChannelLayoutTag_Logic_6_1_C : UInt32
+
+pub let kAudioChannelLayoutTag_Logic_6_1_D : UInt32
+
+pub let kAudioChannelLayoutTag_Logic_7_1_A : UInt32
+
+pub let kAudioChannelLayoutTag_Logic_7_1_B : UInt32
+
+pub let kAudioChannelLayoutTag_Logic_7_1_C : UInt32
+
+pub let kAudioChannelLayoutTag_Logic_7_1_SDDS_A : UInt32
+
+pub let kAudioChannelLayoutTag_Logic_7_1_SDDS_B : UInt32
+
+pub let kAudioChannelLayoutTag_Logic_7_1_SDDS_C : UInt32
+
+pub let kAudioChannelLayoutTag_Logic_Atmos_5_1_2 : UInt32
+
+pub let kAudioChannelLayoutTag_Logic_Atmos_5_1_4 : UInt32
+
+pub let kAudioChannelLayoutTag_Logic_Atmos_7_1_2 : UInt32
+
+pub let kAudioChannelLayoutTag_Logic_Atmos_7_1_4_A : UInt32
+
+pub let kAudioChannelLayoutTag_Logic_Atmos_7_1_4_B : UInt32
+
+pub let kAudioChannelLayoutTag_Logic_Atmos_7_1_6 : UInt32
+
+pub let kAudioChannelLayoutTag_Logic_Mono : UInt32
+
+pub let kAudioChannelLayoutTag_Logic_Quadraphonic : UInt32
+
+pub let kAudioChannelLayoutTag_Logic_Stereo : UInt32
+
+pub let kAudioChannelLayoutTag_MPEG_1_0 : UInt32
+
+pub let kAudioChannelLayoutTag_MPEG_2_0 : UInt32
+
+pub let kAudioChannelLayoutTag_MPEG_3_0_A : UInt32
+
+pub let kAudioChannelLayoutTag_MPEG_3_0_B : UInt32
+
+pub let kAudioChannelLayoutTag_MPEG_4_0_A : UInt32
+
+pub let kAudioChannelLayoutTag_MPEG_4_0_B : UInt32
+
+pub let kAudioChannelLayoutTag_MPEG_5_0_A : UInt32
+
+pub let kAudioChannelLayoutTag_MPEG_5_0_B : UInt32
+
+pub let kAudioChannelLayoutTag_MPEG_5_0_C : UInt32
+
+pub let kAudioChannelLayoutTag_MPEG_5_0_D : UInt32
+
+pub let kAudioChannelLayoutTag_MPEG_5_0_E : UInt32
+
+pub let kAudioChannelLayoutTag_MPEG_5_1_A : UInt32
+
+pub let kAudioChannelLayoutTag_MPEG_5_1_B : UInt32
+
+pub let kAudioChannelLayoutTag_MPEG_5_1_C : UInt32
+
+pub let kAudioChannelLayoutTag_MPEG_5_1_D : UInt32
+
+pub let kAudioChannelLayoutTag_MPEG_5_1_E : UInt32
+
+pub let kAudioChannelLayoutTag_MPEG_6_1_A : UInt32
+
+pub let kAudioChannelLayoutTag_MPEG_6_1_B : UInt32
+
+pub let kAudioChannelLayoutTag_MPEG_7_1_A : UInt32
+
+pub let kAudioChannelLayoutTag_MPEG_7_1_B : UInt32
+
+pub let kAudioChannelLayoutTag_MPEG_7_1_C : UInt32
+
+pub let kAudioChannelLayoutTag_MPEG_7_1_D : UInt32
+
+pub let kAudioChannelLayoutTag_MatrixStereo : UInt32
+
+pub let kAudioChannelLayoutTag_MidSide : UInt32
+
+pub let kAudioChannelLayoutTag_Mono : UInt32
+
+pub let kAudioChannelLayoutTag_Octagonal : UInt32
+
+pub let kAudioChannelLayoutTag_Ogg_3_0 : UInt32
+
+pub let kAudioChannelLayoutTag_Ogg_4_0 : UInt32
+
+pub let kAudioChannelLayoutTag_Ogg_5_0 : UInt32
+
+pub let kAudioChannelLayoutTag_Ogg_5_1 : UInt32
+
+pub let kAudioChannelLayoutTag_Ogg_6_1 : UInt32
+
+pub let kAudioChannelLayoutTag_Ogg_7_1 : UInt32
+
+pub let kAudioChannelLayoutTag_Pentagonal : UInt32
+
+pub let kAudioChannelLayoutTag_Quadraphonic : UInt32
+
+pub let kAudioChannelLayoutTag_SMPTE_DTV : UInt32
+
+pub let kAudioChannelLayoutTag_Stereo : UInt32
+
+pub let kAudioChannelLayoutTag_StereoHeadphones : UInt32
+
+pub let kAudioChannelLayoutTag_TMH_10_2_full : UInt32
+
+pub let kAudioChannelLayoutTag_TMH_10_2_std : UInt32
+
+pub let kAudioChannelLayoutTag_Unknown : UInt32
+
+pub let kAudioChannelLayoutTag_UseChannelBitmap : UInt32
+
+pub let kAudioChannelLayoutTag_UseChannelDescriptions : UInt32
+
+pub let kAudioChannelLayoutTag_WAVE_2_1 : UInt32
+
+pub let kAudioChannelLayoutTag_WAVE_3_0 : UInt32
+
+pub let kAudioChannelLayoutTag_WAVE_4_0_A : UInt32
+
+pub let kAudioChannelLayoutTag_WAVE_4_0_B : UInt32
+
+pub let kAudioChannelLayoutTag_WAVE_5_0_A : UInt32
+
+pub let kAudioChannelLayoutTag_WAVE_5_0_B : UInt32
+
+pub let kAudioChannelLayoutTag_WAVE_5_1_A : UInt32
+
+pub let kAudioChannelLayoutTag_WAVE_5_1_B : UInt32
+
+pub let kAudioChannelLayoutTag_WAVE_6_1 : UInt32
+
+pub let kAudioChannelLayoutTag_WAVE_7_1 : UInt32
+
+pub let kAudioChannelLayoutTag_XY : UInt32
+
+pub let kAudioFormat60958AC3 : UInt32
+
+pub let kAudioFormatAC3 : UInt32
+
+pub let kAudioFormatAES3 : UInt32
+
+pub let kAudioFormatALaw : UInt32
+
+pub let kAudioFormatAMR : UInt32
+
+pub let kAudioFormatAMR_WB : UInt32
+
+pub let kAudioFormatAPAC : UInt32
+
+pub let kAudioFormatAppleIMA4 : UInt32
+
+pub let kAudioFormatAppleLossless : UInt32
+
+pub let kAudioFormatAudible : UInt32
+
+pub let kAudioFormatDVIIntelIMA : UInt32
+
+pub let kAudioFormatEnhancedAC3 : UInt32
+
+pub let kAudioFormatFLAC : UInt32
+
+pub let kAudioFormatFlagIsAlignedHigh : UInt32
+
+pub let kAudioFormatFlagIsBigEndian : UInt32
+
+pub let kAudioFormatFlagIsFloat : UInt32
+
+pub let kAudioFormatFlagIsNonInterleaved : UInt32
+
+pub let kAudioFormatFlagIsNonMixable : UInt32
+
+pub let kAudioFormatFlagIsPacked : UInt32
+
+pub let kAudioFormatFlagIsSignedInteger : UInt32
+
+pub let kAudioFormatFlagsAreAllClear : UInt32
+
+pub let kAudioFormatFlagsNativeEndian : UInt32
+
+pub let kAudioFormatFlagsNativeFloatPacked : UInt32
+
+pub let kAudioFormatLinearPCM : UInt32
+
+pub let kAudioFormatMACE3 : UInt32
+
+pub let kAudioFormatMACE6 : UInt32
+
+pub let kAudioFormatMIDIStream : UInt32
+
+pub let kAudioFormatMPEG4AAC : UInt32
+
+pub let kAudioFormatMPEG4AAC_ELD : UInt32
+
+pub let kAudioFormatMPEG4AAC_ELD_SBR : UInt32
+
+pub let kAudioFormatMPEG4AAC_ELD_V2 : UInt32
+
+pub let kAudioFormatMPEG4AAC_HE : UInt32
+
+pub let kAudioFormatMPEG4AAC_HE_V2 : UInt32
+
+pub let kAudioFormatMPEG4AAC_LD : UInt32
+
+pub let kAudioFormatMPEG4AAC_Spatial : UInt32
+
+pub let kAudioFormatMPEG4CELP : UInt32
+
+pub let kAudioFormatMPEG4HVXC : UInt32
+
+pub let kAudioFormatMPEG4TwinVQ : UInt32
+
+pub let kAudioFormatMPEGD_USAC : UInt32
+
+pub let kAudioFormatMPEGLayer1 : UInt32
+
+pub let kAudioFormatMPEGLayer2 : UInt32
+
+pub let kAudioFormatMPEGLayer3 : UInt32
+
+pub let kAudioFormatMicrosoftGSM : UInt32
+
+pub let kAudioFormatOpus : UInt32
+
+pub let kAudioFormatParameterValueStream : UInt32
+
+pub let kAudioFormatQDesign : UInt32
+
+pub let kAudioFormatQDesign2 : UInt32
+
+pub let kAudioFormatQUALCOMM : UInt32
+
+pub let kAudioFormatTimeCode : UInt32
+
+pub let kAudioFormatULaw : UInt32
+
+pub let kAudioFormatiLBC : UInt32
+
+pub let kAudioStreamAnyRate : Double
+
+pub let kAudio_BadFilePathError : Int32
+
+pub let kAudio_FileNotFoundError : Int32
+
+pub let kAudio_FilePermissionError : Int32
+
+pub let kAudio_MemFullError : Int32
+
+pub let kAudio_NoError : Int32
+
+pub let kAudio_ParamError : Int32
+
+pub let kAudio_TooManyFilesOpenError : Int32
+
+pub let kAudio_UnimplementedError : Int32
+
+pub let kLinearPCMFormatFlagIsAlignedHigh : UInt32
+
+pub let kLinearPCMFormatFlagIsBigEndian : UInt32
+
+pub let kLinearPCMFormatFlagIsFloat : UInt32
+
+pub let kLinearPCMFormatFlagIsNonInterleaved : UInt32
+
+pub let kLinearPCMFormatFlagIsNonMixable : UInt32
+
+pub let kLinearPCMFormatFlagIsPacked : UInt32
+
+pub let kLinearPCMFormatFlagIsSignedInteger : UInt32
+
+pub let kLinearPCMFormatFlagsAreAllClear : UInt32
+
+pub let kLinearPCMFormatFlagsSampleFractionMask : UInt32
+
+pub let kLinearPCMFormatFlagsSampleFractionShift : UInt32
+
+pub let kMPEG4Object_AAC_LC : Int64
+
+pub let kMPEG4Object_AAC_LTP : Int64
+
+pub let kMPEG4Object_AAC_Main : Int64
+
+pub let kMPEG4Object_AAC_SBR : Int64
+
+pub let kMPEG4Object_AAC_SSR : Int64
+
+pub let kMPEG4Object_AAC_Scalable : Int64
+
+pub let kMPEG4Object_CELP : Int64
+
+pub let kMPEG4Object_HVXC : Int64
+
+pub let kMPEG4Object_TwinVQ : Int64
+
+pub let kSMPTETimeType2398 : UInt32
+
+pub let kSMPTETimeType24 : UInt32
+
+pub let kSMPTETimeType25 : UInt32
+
+pub let kSMPTETimeType2997 : UInt32
+
+pub let kSMPTETimeType2997Drop : UInt32
+
+pub let kSMPTETimeType30 : UInt32
+
+pub let kSMPTETimeType30Drop : UInt32
+
+pub let kSMPTETimeType50 : UInt32
+
+pub let kSMPTETimeType5994 : UInt32
+
+pub let kSMPTETimeType5994Drop : UInt32
+
+pub let kSMPTETimeType60 : UInt32
+
+pub let kSMPTETimeType60Drop : UInt32
+
+// Errors
+
+// Types and methods
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct AVAudioSessionErrorCode(Int64)
+pub fn AVAudioSessionErrorCode::bad_param() -> Self
+pub fn AVAudioSessionErrorCode::cannot_interrupt_others() -> Self
+pub fn AVAudioSessionErrorCode::cannot_start_playing() -> Self
+pub fn AVAudioSessionErrorCode::cannot_start_recording() -> Self
+pub fn AVAudioSessionErrorCode::compare(Self, Self) -> Int32
+pub fn AVAudioSessionErrorCode::equal(Self, Self) -> Bool
+pub fn AVAudioSessionErrorCode::expired_session() -> Self
+pub fn AVAudioSessionErrorCode::from_raw(Int64) -> Self
+pub fn AVAudioSessionErrorCode::hash(Self) -> Int32
+pub fn AVAudioSessionErrorCode::hash_combine(Self, Hasher) -> Unit
+pub fn AVAudioSessionErrorCode::incompatible_category() -> Self
+pub fn AVAudioSessionErrorCode::insufficient_priority() -> Self
+pub fn AVAudioSessionErrorCode::is_busy() -> Self
+pub fn AVAudioSessionErrorCode::media_services_failed() -> Self
+pub fn AVAudioSessionErrorCode::missing_entitlement() -> Self
+pub fn AVAudioSessionErrorCode::none() -> Self
+pub fn AVAudioSessionErrorCode::not_equal(Self, Self) -> Bool
+pub fn AVAudioSessionErrorCode::op_ge(Self, Self) -> Bool
+pub fn AVAudioSessionErrorCode::op_gt(Self, Self) -> Bool
+pub fn AVAudioSessionErrorCode::op_le(Self, Self) -> Bool
+pub fn AVAudioSessionErrorCode::op_lt(Self, Self) -> Bool
+pub fn AVAudioSessionErrorCode::output(Self, &Logger) -> Unit
+pub fn AVAudioSessionErrorCode::resource_not_available() -> Self
+pub fn AVAudioSessionErrorCode::session_not_active() -> Self
+pub fn AVAudioSessionErrorCode::siri_is_recording() -> Self
+pub fn AVAudioSessionErrorCode::to_raw(Self) -> Int64
+pub fn AVAudioSessionErrorCode::to_repr(Self) -> @debug.Repr
+pub fn AVAudioSessionErrorCode::to_string(Self) -> String
+pub fn AVAudioSessionErrorCode::unspecified() -> Self
+pub impl Show for AVAudioSessionErrorCode
+pub impl @Objc2Runtime.CEnum for AVAudioSessionErrorCode
+
+pub enum AudioChannelBitmap {
+}
+pub fn AudioChannelBitmap::bit_center() -> @Objc2Runtime.Bitflags[Self]
+pub fn AudioChannelBitmap::bit_center_surround() -> @Objc2Runtime.Bitflags[Self]
+pub fn AudioChannelBitmap::bit_center_top_front() -> @Objc2Runtime.Bitflags[Self]
+pub fn AudioChannelBitmap::bit_center_top_middle() -> @Objc2Runtime.Bitflags[Self]
+pub fn AudioChannelBitmap::bit_center_top_rear() -> @Objc2Runtime.Bitflags[Self]
+pub fn AudioChannelBitmap::bit_left() -> @Objc2Runtime.Bitflags[Self]
+pub fn AudioChannelBitmap::bit_left_center() -> @Objc2Runtime.Bitflags[Self]
+pub fn AudioChannelBitmap::bit_left_surround() -> @Objc2Runtime.Bitflags[Self]
+pub fn AudioChannelBitmap::bit_left_surround_direct() -> @Objc2Runtime.Bitflags[Self]
+pub fn AudioChannelBitmap::bit_left_top_front() -> @Objc2Runtime.Bitflags[Self]
+pub fn AudioChannelBitmap::bit_left_top_middle() -> @Objc2Runtime.Bitflags[Self]
+pub fn AudioChannelBitmap::bit_left_top_rear() -> @Objc2Runtime.Bitflags[Self]
+pub fn AudioChannelBitmap::bit_lfe_screen() -> @Objc2Runtime.Bitflags[Self]
+pub fn AudioChannelBitmap::bit_right() -> @Objc2Runtime.Bitflags[Self]
+pub fn AudioChannelBitmap::bit_right_center() -> @Objc2Runtime.Bitflags[Self]
+pub fn AudioChannelBitmap::bit_right_surround() -> @Objc2Runtime.Bitflags[Self]
+pub fn AudioChannelBitmap::bit_right_surround_direct() -> @Objc2Runtime.Bitflags[Self]
+pub fn AudioChannelBitmap::bit_right_top_front() -> @Objc2Runtime.Bitflags[Self]
+pub fn AudioChannelBitmap::bit_right_top_middle() -> @Objc2Runtime.Bitflags[Self]
+pub fn AudioChannelBitmap::bit_right_top_rear() -> @Objc2Runtime.Bitflags[Self]
+pub fn AudioChannelBitmap::bit_top_back_center() -> @Objc2Runtime.Bitflags[Self]
+pub fn AudioChannelBitmap::bit_top_back_left() -> @Objc2Runtime.Bitflags[Self]
+pub fn AudioChannelBitmap::bit_top_back_right() -> @Objc2Runtime.Bitflags[Self]
+pub fn AudioChannelBitmap::bit_top_center_surround() -> @Objc2Runtime.Bitflags[Self]
+pub fn AudioChannelBitmap::bit_vertical_height_center() -> @Objc2Runtime.Bitflags[Self]
+pub fn AudioChannelBitmap::bit_vertical_height_left() -> @Objc2Runtime.Bitflags[Self]
+pub fn AudioChannelBitmap::bit_vertical_height_right() -> @Objc2Runtime.Bitflags[Self]
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct AudioChannelCoordinateIndex(UInt32)
+pub fn AudioChannelCoordinateIndex::compare(Self, Self) -> Int32
+pub fn AudioChannelCoordinateIndex::coordinates_azimuth() -> Self
+pub fn AudioChannelCoordinateIndex::coordinates_back_front() -> Self
+pub fn AudioChannelCoordinateIndex::coordinates_distance() -> Self
+pub fn AudioChannelCoordinateIndex::coordinates_down_up() -> Self
+pub fn AudioChannelCoordinateIndex::coordinates_elevation() -> Self
+pub fn AudioChannelCoordinateIndex::coordinates_left_right() -> Self
+pub fn AudioChannelCoordinateIndex::equal(Self, Self) -> Bool
+pub fn AudioChannelCoordinateIndex::from_raw(Int64) -> Self
+pub fn AudioChannelCoordinateIndex::hash(Self) -> Int32
+pub fn AudioChannelCoordinateIndex::hash_combine(Self, Hasher) -> Unit
+pub fn AudioChannelCoordinateIndex::not_equal(Self, Self) -> Bool
+pub fn AudioChannelCoordinateIndex::op_ge(Self, Self) -> Bool
+pub fn AudioChannelCoordinateIndex::op_gt(Self, Self) -> Bool
+pub fn AudioChannelCoordinateIndex::op_le(Self, Self) -> Bool
+pub fn AudioChannelCoordinateIndex::op_lt(Self, Self) -> Bool
+pub fn AudioChannelCoordinateIndex::output(Self, &Logger) -> Unit
+pub fn AudioChannelCoordinateIndex::to_raw(Self) -> Int64
+pub fn AudioChannelCoordinateIndex::to_repr(Self) -> @debug.Repr
+pub fn AudioChannelCoordinateIndex::to_string(Self) -> String
+pub impl Show for AudioChannelCoordinateIndex
+pub impl @Objc2Runtime.CEnum for AudioChannelCoordinateIndex
+
+pub enum AudioChannelFlags {
+}
+pub fn AudioChannelFlags::all_off() -> @Objc2Runtime.Bitflags[Self]
+pub fn AudioChannelFlags::meters() -> @Objc2Runtime.Bitflags[Self]
+pub fn AudioChannelFlags::rectangular_coordinates() -> @Objc2Runtime.Bitflags[Self]
+pub fn AudioChannelFlags::spherical_coordinates() -> @Objc2Runtime.Bitflags[Self]
+
+pub enum AudioTimeStampFlags {
+}
+pub fn AudioTimeStampFlags::host_time_valid() -> @Objc2Runtime.Bitflags[Self]
+pub fn AudioTimeStampFlags::nothing_valid() -> @Objc2Runtime.Bitflags[Self]
+pub fn AudioTimeStampFlags::rate_scalar_valid() -> @Objc2Runtime.Bitflags[Self]
+pub fn AudioTimeStampFlags::sample_host_time_valid() -> @Objc2Runtime.Bitflags[Self]
+pub fn AudioTimeStampFlags::sample_time_valid() -> @Objc2Runtime.Bitflags[Self]
+pub fn AudioTimeStampFlags::smpte_time_valid() -> @Objc2Runtime.Bitflags[Self]
+pub fn AudioTimeStampFlags::word_clock_time_valid() -> @Objc2Runtime.Bitflags[Self]
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct MPEG4ObjectID(Int64)
+pub fn MPEG4ObjectID::aac_main() -> Self
+pub fn MPEG4ObjectID::aac_scalable() -> Self
+pub fn MPEG4ObjectID::aaclc() -> Self
+pub fn MPEG4ObjectID::aacltp() -> Self
+pub fn MPEG4ObjectID::aacsbr() -> Self
+pub fn MPEG4ObjectID::aacssr() -> Self
+pub fn MPEG4ObjectID::celp() -> Self
+pub fn MPEG4ObjectID::compare(Self, Self) -> Int32
+pub fn MPEG4ObjectID::equal(Self, Self) -> Bool
+pub fn MPEG4ObjectID::from_raw(Int64) -> Self
+pub fn MPEG4ObjectID::hash(Self) -> Int32
+pub fn MPEG4ObjectID::hash_combine(Self, Hasher) -> Unit
+pub fn MPEG4ObjectID::hvxc() -> Self
+pub fn MPEG4ObjectID::not_equal(Self, Self) -> Bool
+pub fn MPEG4ObjectID::op_ge(Self, Self) -> Bool
+pub fn MPEG4ObjectID::op_gt(Self, Self) -> Bool
+pub fn MPEG4ObjectID::op_le(Self, Self) -> Bool
+pub fn MPEG4ObjectID::op_lt(Self, Self) -> Bool
+pub fn MPEG4ObjectID::output(Self, &Logger) -> Unit
+pub fn MPEG4ObjectID::to_raw(Self) -> Int64
+pub fn MPEG4ObjectID::to_repr(Self) -> @debug.Repr
+pub fn MPEG4ObjectID::to_string(Self) -> String
+pub fn MPEG4ObjectID::twin_vq() -> Self
+pub impl Show for MPEG4ObjectID
+pub impl @Objc2Runtime.CEnum for MPEG4ObjectID
+
+pub enum SMPTETimeFlags {
+}
+pub fn SMPTETimeFlags::running() -> @Objc2Runtime.Bitflags[Self]
+pub fn SMPTETimeFlags::unknown() -> @Objc2Runtime.Bitflags[Self]
+pub fn SMPTETimeFlags::valid() -> @Objc2Runtime.Bitflags[Self]
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct SMPTETimeType(UInt32)
+pub fn SMPTETimeType::compare(Self, Self) -> Int32
+pub fn SMPTETimeType::equal(Self, Self) -> Bool
+pub fn SMPTETimeType::from_raw(Int64) -> Self
+pub fn SMPTETimeType::hash(Self) -> Int32
+pub fn SMPTETimeType::hash_combine(Self, Hasher) -> Unit
+pub fn SMPTETimeType::not_equal(Self, Self) -> Bool
+pub fn SMPTETimeType::op_ge(Self, Self) -> Bool
+pub fn SMPTETimeType::op_gt(Self, Self) -> Bool
+pub fn SMPTETimeType::op_le(Self, Self) -> Bool
+pub fn SMPTETimeType::op_lt(Self, Self) -> Bool
+pub fn SMPTETimeType::output(Self, &Logger) -> Unit
+pub fn SMPTETimeType::to_raw(Self) -> Int64
+pub fn SMPTETimeType::to_repr(Self) -> @debug.Repr
+pub fn SMPTETimeType::to_string(Self) -> String
+pub fn SMPTETimeType::type2398() -> Self
+pub fn SMPTETimeType::type24() -> Self
+pub fn SMPTETimeType::type25() -> Self
+pub fn SMPTETimeType::type2997() -> Self
+pub fn SMPTETimeType::type2997_drop() -> Self
+pub fn SMPTETimeType::type30() -> Self
+pub fn SMPTETimeType::type30_drop() -> Self
+pub fn SMPTETimeType::type50() -> Self
+pub fn SMPTETimeType::type5994() -> Self
+pub fn SMPTETimeType::type5994_drop() -> Self
+pub fn SMPTETimeType::type60() -> Self
+pub fn SMPTETimeType::type60_drop() -> Self
+pub impl Show for SMPTETimeType
+pub impl @Objc2Runtime.CEnum for SMPTETimeType
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits

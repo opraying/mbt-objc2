@@ -1,0 +1,1848 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/GLKit"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/ref",
+  "opraying/objc2/AppKit",
+  "opraying/objc2/CoreFoundation",
+  "opraying/objc2/CoreGraphics",
+  "opraying/objc2/Dispatch",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/ModelIO",
+  "opraying/objc2/Objc2Runtime",
+  "opraying/objc2/OpenGLES",
+  "opraying/objc2/UIKit",
+}
+
+// Values
+pub const GLKFogModeExp : Int32 = 0
+
+pub const GLKFogModeExp2 : Int32 = 1
+
+pub const GLKFogModeLinear : Int32 = 2
+
+pub const GLKLightingTypePerPixel : Int32 = 1
+
+pub const GLKLightingTypePerVertex : Int32 = 0
+
+pub const GLKTextureEnvModeDecal : Int32 = 2
+
+pub const GLKTextureEnvModeModulate : Int32 = 1
+
+pub const GLKTextureEnvModeReplace : Int32 = 0
+
+pub const GLKTextureInfoAlphaStateNonPremultiplied : Int32 = 1
+
+pub const GLKTextureInfoAlphaStateNone : Int32 = 0
+
+pub const GLKTextureInfoAlphaStatePremultiplied : Int32 = 2
+
+pub const GLKTextureInfoOriginBottomLeft : Int32 = 2
+
+pub const GLKTextureInfoOriginTopLeft : Int32 = 1
+
+pub const GLKTextureInfoOriginUnknown : Int32 = 0
+
+pub const GLKTextureLoaderErrorAlphaPremultiplicationFailure : UInt32 = 16
+
+pub const GLKTextureLoaderErrorCompressedTextureUpload : UInt32 = 7
+
+pub const GLKTextureLoaderErrorCubeMapInvalidNumFiles : UInt32 = 6
+
+pub const GLKTextureLoaderErrorDataPreprocessingFailure : UInt32 = 12
+
+pub const GLKTextureLoaderErrorFileOrURLNotFound : UInt32 = 0
+
+pub const GLKTextureLoaderErrorIncompatibleFormatSRGB : UInt32 = 18
+
+pub const GLKTextureLoaderErrorInvalidCGImage : UInt32 = 2
+
+pub const GLKTextureLoaderErrorInvalidEAGLContext : UInt32 = 17
+
+pub const GLKTextureLoaderErrorInvalidNSData : UInt32 = 1
+
+pub const GLKTextureLoaderErrorMipmapUnsupported : UInt32 = 13
+
+pub const GLKTextureLoaderErrorPVRAtlasUnsupported : UInt32 = 5
+
+pub const GLKTextureLoaderErrorReorientationFailure : UInt32 = 15
+
+pub const GLKTextureLoaderErrorUncompressedTextureUpload : UInt32 = 8
+
+pub const GLKTextureLoaderErrorUnknownFileType : UInt32 = 4
+
+pub const GLKTextureLoaderErrorUnknownPathType : UInt32 = 3
+
+pub const GLKTextureLoaderErrorUnsupportedBitDepth : UInt32 = 10
+
+pub const GLKTextureLoaderErrorUnsupportedCubeMapDimensions : UInt32 = 9
+
+pub const GLKTextureLoaderErrorUnsupportedOrientation : UInt32 = 14
+
+pub const GLKTextureLoaderErrorUnsupportedPVRFormat : UInt32 = 11
+
+pub const GLKTextureLoaderErrorUnsupportedTextureTarget : UInt32 = 19
+
+pub const GLKTextureTarget2D : UInt32 = 3553
+
+pub const GLKTextureTargetCt : UInt32 = 2
+
+pub const GLKTextureTargetCubeMap : UInt32 = 34067
+
+pub const GLKVertexAttribColor : Int32 = 2
+
+pub const GLKVertexAttribNormal : Int32 = 1
+
+pub const GLKVertexAttribPosition : Int32 = 0
+
+pub const GLKVertexAttribTexCoord0 : Int32 = 3
+
+pub const GLKVertexAttribTexCoord1 : Int32 = 4
+
+pub const GLKViewDrawableColorFormatRGB565 : Int32 = 1
+
+pub const GLKViewDrawableColorFormatRGBA8888 : Int32 = 0
+
+pub const GLKViewDrawableColorFormatSRGBA8888 : Int32 = 2
+
+pub const GLKViewDrawableDepthFormat16 : Int32 = 1
+
+pub const GLKViewDrawableDepthFormat24 : Int32 = 2
+
+pub const GLKViewDrawableDepthFormatNone : Int32 = 0
+
+pub const GLKViewDrawableMultisample4X : Int32 = 1
+
+pub const GLKViewDrawableMultisampleNone : Int32 = 0
+
+pub const GLKViewDrawableStencilFormat8 : Int32 = 1
+
+pub const GLKViewDrawableStencilFormatNone : Int32 = 0
+
+pub fn adopt_glkmatrixstack(GLKMatrixStack) -> GLKMatrixStack?
+
+pub fn adopt_glkmatrixstack_retained(GLKMatrixStack) -> @Objc2Runtime.CFRetained[GLKMatrixStack]?
+
+pub fn glk_math_project((Double, Double, Double), (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double), (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double), @ref.Ref[Int32]) -> (Double, Double, Double)
+
+pub fn glk_math_unproject((Double, Double, Double), (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double), (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double), @ref.Ref[Int32], Bytes) -> (Double, Double, Double)
+
+pub fn glk_matrix3_invert((Double, Double, Double, Double, Double, Double, Double, Double, Double), Bytes) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double)
+
+pub fn glk_matrix3_invert_and_transpose((Double, Double, Double, Double, Double, Double, Double, Double, Double), Bytes) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double)
+
+pub fn glk_matrix4_invert((Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double), Bytes) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double)
+
+pub fn glk_matrix4_invert_and_transpose((Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double), Bytes) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double)
+
+pub fn[S : @Objc2Runtime.IsCFType] glk_matrix_stack_create(S) -> @Objc2Runtime.CFRetained[GLKMatrixStack]?
+
+pub fn glk_matrix_stack_get_matrix2(GLKMatrixStack) -> (Double, Double, Double, Double)
+
+pub fn glk_matrix_stack_get_matrix3(GLKMatrixStack) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double)
+
+pub fn glk_matrix_stack_get_matrix3_inverse(GLKMatrixStack) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double)
+
+pub fn glk_matrix_stack_get_matrix3_inverse_transpose(GLKMatrixStack) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double)
+
+pub fn glk_matrix_stack_get_matrix4(GLKMatrixStack) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double)
+
+pub fn glk_matrix_stack_get_matrix4_inverse(GLKMatrixStack) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double)
+
+pub fn glk_matrix_stack_get_matrix4_inverse_transpose(GLKMatrixStack) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double)
+
+pub fn glk_matrix_stack_get_type_id() -> UInt64
+
+pub fn glk_matrix_stack_load_matrix4(GLKMatrixStack, (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double)) -> Unit
+
+pub fn glk_matrix_stack_multiply_matrix4(GLKMatrixStack, (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double)) -> Unit
+
+pub fn glk_matrix_stack_multiply_matrix_stack(GLKMatrixStack, GLKMatrixStack) -> Unit
+
+pub fn glk_matrix_stack_pop(GLKMatrixStack) -> Unit
+
+pub fn glk_matrix_stack_push(GLKMatrixStack) -> Unit
+
+pub fn glk_matrix_stack_rotate(GLKMatrixStack, Double, Double, Double, Double) -> Unit
+
+pub fn glk_matrix_stack_rotate_with_vector3(GLKMatrixStack, Double, (Double, Double, Double)) -> Unit
+
+pub fn glk_matrix_stack_rotate_with_vector4(GLKMatrixStack, Double, (Double, Double, Double, Double)) -> Unit
+
+pub fn glk_matrix_stack_rotate_x(GLKMatrixStack, Double) -> Unit
+
+pub fn glk_matrix_stack_rotate_y(GLKMatrixStack, Double) -> Unit
+
+pub fn glk_matrix_stack_rotate_z(GLKMatrixStack, Double) -> Unit
+
+pub fn glk_matrix_stack_scale(GLKMatrixStack, Double, Double, Double) -> Unit
+
+pub fn glk_matrix_stack_scale_with_vector3(GLKMatrixStack, (Double, Double, Double)) -> Unit
+
+pub fn glk_matrix_stack_scale_with_vector4(GLKMatrixStack, (Double, Double, Double, Double)) -> Unit
+
+pub fn glk_matrix_stack_size(GLKMatrixStack) -> Int32
+
+pub fn glk_matrix_stack_translate(GLKMatrixStack, Double, Double, Double) -> Unit
+
+pub fn glk_matrix_stack_translate_with_vector3(GLKMatrixStack, (Double, Double, Double)) -> Unit
+
+pub fn glk_matrix_stack_translate_with_vector4(GLKMatrixStack, (Double, Double, Double, Double)) -> Unit
+
+pub fn glk_quaternion_angle((Double, Double, Double, Double)) -> Double
+
+pub fn glk_quaternion_axis((Double, Double, Double, Double)) -> (Double, Double, Double)
+
+pub fn glk_quaternion_make_with_matrix3((Double, Double, Double, Double, Double, Double, Double, Double, Double)) -> (Double, Double, Double, Double)
+
+pub fn glk_quaternion_make_with_matrix4((Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double)) -> (Double, Double, Double, Double)
+
+pub fn glk_quaternion_rotate_vector3_array((Double, Double, Double, Double), @Objc2Runtime.Ptr, UInt64) -> Unit
+
+pub fn glk_quaternion_rotate_vector4_array((Double, Double, Double, Double), @Objc2Runtime.Ptr, UInt64) -> Unit
+
+pub fn glk_quaternion_slerp((Double, Double, Double, Double), (Double, Double, Double, Double), Double) -> (Double, Double, Double, Double)
+
+pub fn glk_texture_loader_apply_premultiplication() -> String?
+
+pub fn glk_texture_loader_error_domain() -> String?
+
+pub fn glk_texture_loader_error_key() -> String?
+
+pub fn glk_texture_loader_generate_mipmaps() -> String?
+
+pub fn glk_texture_loader_gl_error_key() -> String?
+
+pub fn glk_texture_loader_grayscale_as_alpha() -> String?
+
+pub fn glk_texture_loader_origin_bottom_left() -> String?
+
+pub fn glk_texture_loader_srgb() -> String?
+
+pub fn glk_vertex_attribute_parameters_from_model_io(@ModelIO.MDLVertexFormat) -> (UInt32, Int32, Byte)
+
+pub fn k_glk_model_error_domain() -> String?
+
+pub fn k_glk_model_error_key() -> String?
+
+pub fn ns_string_from_glk_matrix2((Double, Double, Double, Double)) -> String
+
+pub fn ns_string_from_glk_matrix3((Double, Double, Double, Double, Double, Double, Double, Double, Double)) -> String
+
+pub fn ns_string_from_glk_matrix4((Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double)) -> String
+
+pub fn ns_string_from_glk_quaternion((Double, Double, Double, Double)) -> String
+
+pub fn ns_string_from_glk_vector2((Double, Double)) -> String
+
+pub fn ns_string_from_glk_vector3((Double, Double, Double)) -> String
+
+pub fn ns_string_from_glk_vector4((Double, Double, Double, Double)) -> String
+
+pub fn null_glkmatrixstack() -> GLKMatrixStack
+
+pub fn retain_glkmatrixstack(GLKMatrixStack) -> @Objc2Runtime.CFRetained[GLKMatrixStack]?
+
+// Errors
+
+// Types and methods
+pub struct GLKBaseEffect(@Objc2Runtime.Object)
+pub fn GLKBaseEffect::access_instance_variables_directly() -> Bool
+pub fn GLKBaseEffect::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn GLKBaseEffect::alloc() -> Self
+pub fn GLKBaseEffect::as_glkbaseeffect(Self) -> Self
+pub fn GLKBaseEffect::as_glknamedeffect(Self) -> GLKNamedEffect
+pub fn GLKBaseEffect::as_nsobject(Self) -> @Foundation.NSObject
+pub fn GLKBaseEffect::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] GLKBaseEffect::automatically_notifies_observers_for_key(S) -> Bool
+pub fn GLKBaseEffect::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn GLKBaseEffect::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] GLKBaseEffect::cast(S) -> Self?
+pub fn GLKBaseEffect::class() -> @Objc2Runtime.Class
+pub fn GLKBaseEffect::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn GLKBaseEffect::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn GLKBaseEffect::color_material_enabled(Self) -> Bool
+pub fn GLKBaseEffect::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn GLKBaseEffect::constant_color(Self) -> (Double, Double, Double, Double)
+pub fn GLKBaseEffect::debug_description() -> String?
+pub fn GLKBaseEffect::description() -> String?
+pub fn GLKBaseEffect::equal(Self, Self) -> Bool
+pub fn GLKBaseEffect::fog(Self) -> GLKEffectPropertyFog
+pub fn GLKBaseEffect::from_object(@Objc2Runtime.Object) -> Self
+pub fn GLKBaseEffect::hash() -> UInt64
+pub fn GLKBaseEffect::hash_combine(Self, Hasher) -> Unit
+pub fn GLKBaseEffect::init(Self) -> Self
+pub fn GLKBaseEffect::initialize() -> Unit
+pub fn GLKBaseEffect::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn GLKBaseEffect::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn GLKBaseEffect::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] GLKBaseEffect::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn GLKBaseEffect::label(Self) -> String?
+pub fn GLKBaseEffect::light0(Self) -> GLKEffectPropertyLight
+pub fn GLKBaseEffect::light1(Self) -> GLKEffectPropertyLight
+pub fn GLKBaseEffect::light2(Self) -> GLKEffectPropertyLight
+pub fn GLKBaseEffect::light_model_ambient_color(Self) -> (Double, Double, Double, Double)
+pub fn GLKBaseEffect::light_model_two_sided(Self) -> Bool
+pub fn GLKBaseEffect::lighting_type(Self) -> GLKLightingType
+pub fn GLKBaseEffect::load() -> Unit
+pub fn GLKBaseEffect::material(Self) -> GLKEffectPropertyMaterial
+pub fn GLKBaseEffect::new() -> Self
+pub fn GLKBaseEffect::not_equal(Self, Self) -> Bool
+pub fn GLKBaseEffect::output(Self, &Logger) -> Unit
+pub fn GLKBaseEffect::prepare_to_draw(Self) -> Unit
+pub fn GLKBaseEffect::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn GLKBaseEffect::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn GLKBaseEffect::set_color_material_enabled(Self, Bool) -> Unit
+pub fn GLKBaseEffect::set_constant_color(Self, (Double, Double, Double, Double)) -> Unit
+pub fn[S : @Foundation.ToNSString] GLKBaseEffect::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn GLKBaseEffect::set_label(Self, @Foundation.NSString?) -> Unit
+pub fn GLKBaseEffect::set_light_model_ambient_color(Self, (Double, Double, Double, Double)) -> Unit
+pub fn GLKBaseEffect::set_light_model_two_sided(Self, Bool) -> Unit
+pub fn GLKBaseEffect::set_lighting_type(Self, GLKLightingType) -> Unit
+pub fn GLKBaseEffect::set_texture_order(Self, @Foundation.NSArrayOf[GLKEffectPropertyTexture]?) -> Unit
+pub fn GLKBaseEffect::set_use_constant_color(Self, Bool) -> Unit
+pub fn GLKBaseEffect::set_version(Int64) -> Unit
+pub fn GLKBaseEffect::static_class() -> @Objc2Runtime.Class?
+pub fn GLKBaseEffect::superclass() -> @Objc2Runtime.Class
+pub fn GLKBaseEffect::tap(Self, (Self) -> Unit) -> Self
+pub fn GLKBaseEffect::texture2d0(Self) -> GLKEffectPropertyTexture
+pub fn GLKBaseEffect::texture2d1(Self) -> GLKEffectPropertyTexture
+pub fn GLKBaseEffect::texture_order(Self) -> @Foundation.NSArrayOf[GLKEffectPropertyTexture]?
+pub fn GLKBaseEffect::to_string(Self) -> String
+pub fn GLKBaseEffect::transform(Self) -> GLKEffectPropertyTransform
+pub fn GLKBaseEffect::use_constant_color(Self) -> Bool
+pub fn GLKBaseEffect::use_stored_accessor() -> Bool
+pub fn GLKBaseEffect::version() -> Int64
+pub impl Eq for GLKBaseEffect
+pub impl Hash for GLKBaseEffect
+pub impl Show for GLKBaseEffect
+pub impl @Foundation.IsNSObject for GLKBaseEffect
+pub impl IsGLKBaseEffect for GLKBaseEffect
+pub impl @Objc2Runtime.ObjCObject for GLKBaseEffect
+
+pub struct GLKEffectProperty(@Objc2Runtime.Object)
+pub fn GLKEffectProperty::access_instance_variables_directly() -> Bool
+pub fn GLKEffectProperty::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn GLKEffectProperty::alloc() -> Self
+pub fn GLKEffectProperty::as_glkeffectproperty(Self) -> Self
+pub fn GLKEffectProperty::as_nsobject(Self) -> @Foundation.NSObject
+pub fn GLKEffectProperty::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] GLKEffectProperty::automatically_notifies_observers_for_key(S) -> Bool
+pub fn GLKEffectProperty::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn GLKEffectProperty::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] GLKEffectProperty::cast(S) -> Self?
+pub fn GLKEffectProperty::class() -> @Objc2Runtime.Class
+pub fn GLKEffectProperty::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn GLKEffectProperty::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn GLKEffectProperty::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn GLKEffectProperty::debug_description() -> String?
+pub fn GLKEffectProperty::description() -> String?
+pub fn GLKEffectProperty::equal(Self, Self) -> Bool
+pub fn GLKEffectProperty::from_object(@Objc2Runtime.Object) -> Self
+pub fn GLKEffectProperty::hash() -> UInt64
+pub fn GLKEffectProperty::hash_combine(Self, Hasher) -> Unit
+pub fn GLKEffectProperty::init(Self) -> Self
+pub fn GLKEffectProperty::initialize() -> Unit
+pub fn GLKEffectProperty::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn GLKEffectProperty::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn GLKEffectProperty::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] GLKEffectProperty::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn GLKEffectProperty::load() -> Unit
+pub fn GLKEffectProperty::new() -> Self
+pub fn GLKEffectProperty::not_equal(Self, Self) -> Bool
+pub fn GLKEffectProperty::output(Self, &Logger) -> Unit
+pub fn GLKEffectProperty::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn GLKEffectProperty::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] GLKEffectProperty::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn GLKEffectProperty::set_version(Int64) -> Unit
+pub fn GLKEffectProperty::static_class() -> @Objc2Runtime.Class?
+pub fn GLKEffectProperty::superclass() -> @Objc2Runtime.Class
+pub fn GLKEffectProperty::tap(Self, (Self) -> Unit) -> Self
+pub fn GLKEffectProperty::to_string(Self) -> String
+pub fn GLKEffectProperty::use_stored_accessor() -> Bool
+pub fn GLKEffectProperty::version() -> Int64
+pub impl Eq for GLKEffectProperty
+pub impl Hash for GLKEffectProperty
+pub impl Show for GLKEffectProperty
+pub impl @Foundation.IsNSObject for GLKEffectProperty
+pub impl IsGLKEffectProperty for GLKEffectProperty
+pub impl @Objc2Runtime.ObjCObject for GLKEffectProperty
+
+pub struct GLKEffectPropertyFog(@Objc2Runtime.Object)
+pub fn GLKEffectPropertyFog::access_instance_variables_directly() -> Bool
+pub fn GLKEffectPropertyFog::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn GLKEffectPropertyFog::alloc() -> Self
+pub fn GLKEffectPropertyFog::as_glkeffectproperty(Self) -> GLKEffectProperty
+pub fn GLKEffectPropertyFog::as_glkeffectpropertyfog(Self) -> Self
+pub fn GLKEffectPropertyFog::as_nsobject(Self) -> @Foundation.NSObject
+pub fn GLKEffectPropertyFog::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] GLKEffectPropertyFog::automatically_notifies_observers_for_key(S) -> Bool
+pub fn GLKEffectPropertyFog::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn GLKEffectPropertyFog::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] GLKEffectPropertyFog::cast(S) -> Self?
+pub fn GLKEffectPropertyFog::class() -> @Objc2Runtime.Class
+pub fn GLKEffectPropertyFog::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn GLKEffectPropertyFog::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn GLKEffectPropertyFog::color(Self) -> (Double, Double, Double, Double)
+pub fn GLKEffectPropertyFog::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn GLKEffectPropertyFog::debug_description() -> String?
+pub fn GLKEffectPropertyFog::density(Self) -> Double
+pub fn GLKEffectPropertyFog::description() -> String?
+pub fn GLKEffectPropertyFog::enabled(Self) -> Bool
+pub fn GLKEffectPropertyFog::end(Self) -> Double
+pub fn GLKEffectPropertyFog::equal(Self, Self) -> Bool
+pub fn GLKEffectPropertyFog::from_object(@Objc2Runtime.Object) -> Self
+pub fn GLKEffectPropertyFog::hash() -> UInt64
+pub fn GLKEffectPropertyFog::hash_combine(Self, Hasher) -> Unit
+pub fn GLKEffectPropertyFog::init(Self) -> Self
+pub fn GLKEffectPropertyFog::initialize() -> Unit
+pub fn GLKEffectPropertyFog::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn GLKEffectPropertyFog::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn GLKEffectPropertyFog::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] GLKEffectPropertyFog::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn GLKEffectPropertyFog::load() -> Unit
+pub fn GLKEffectPropertyFog::mode(Self) -> Int32
+pub fn GLKEffectPropertyFog::new() -> Self
+pub fn GLKEffectPropertyFog::not_equal(Self, Self) -> Bool
+pub fn GLKEffectPropertyFog::output(Self, &Logger) -> Unit
+pub fn GLKEffectPropertyFog::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn GLKEffectPropertyFog::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn GLKEffectPropertyFog::set_color(Self, (Double, Double, Double, Double)) -> Unit
+pub fn GLKEffectPropertyFog::set_density(Self, Double) -> Unit
+pub fn GLKEffectPropertyFog::set_enabled(Self, Bool) -> Unit
+pub fn GLKEffectPropertyFog::set_end(Self, Double) -> Unit
+pub fn[S : @Foundation.ToNSString] GLKEffectPropertyFog::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn GLKEffectPropertyFog::set_mode(Self, Int32) -> Unit
+pub fn GLKEffectPropertyFog::set_start(Self, Double) -> Unit
+pub fn GLKEffectPropertyFog::set_version(Int64) -> Unit
+pub fn GLKEffectPropertyFog::start(Self) -> Double
+pub fn GLKEffectPropertyFog::static_class() -> @Objc2Runtime.Class?
+pub fn GLKEffectPropertyFog::superclass() -> @Objc2Runtime.Class
+pub fn GLKEffectPropertyFog::tap(Self, (Self) -> Unit) -> Self
+pub fn GLKEffectPropertyFog::to_string(Self) -> String
+pub fn GLKEffectPropertyFog::use_stored_accessor() -> Bool
+pub fn GLKEffectPropertyFog::version() -> Int64
+pub impl Eq for GLKEffectPropertyFog
+pub impl Hash for GLKEffectPropertyFog
+pub impl Show for GLKEffectPropertyFog
+pub impl @Foundation.IsNSObject for GLKEffectPropertyFog
+pub impl IsGLKEffectProperty for GLKEffectPropertyFog
+pub impl IsGLKEffectPropertyFog for GLKEffectPropertyFog
+pub impl @Objc2Runtime.ObjCObject for GLKEffectPropertyFog
+
+pub struct GLKEffectPropertyLight(@Objc2Runtime.Object)
+pub fn GLKEffectPropertyLight::access_instance_variables_directly() -> Bool
+pub fn GLKEffectPropertyLight::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn GLKEffectPropertyLight::alloc() -> Self
+pub fn GLKEffectPropertyLight::ambient_color(Self) -> (Double, Double, Double, Double)
+pub fn GLKEffectPropertyLight::as_glkeffectproperty(Self) -> GLKEffectProperty
+pub fn GLKEffectPropertyLight::as_glkeffectpropertylight(Self) -> Self
+pub fn GLKEffectPropertyLight::as_nsobject(Self) -> @Foundation.NSObject
+pub fn GLKEffectPropertyLight::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] GLKEffectPropertyLight::automatically_notifies_observers_for_key(S) -> Bool
+pub fn GLKEffectPropertyLight::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn GLKEffectPropertyLight::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] GLKEffectPropertyLight::cast(S) -> Self?
+pub fn GLKEffectPropertyLight::class() -> @Objc2Runtime.Class
+pub fn GLKEffectPropertyLight::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn GLKEffectPropertyLight::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn GLKEffectPropertyLight::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn GLKEffectPropertyLight::constant_attenuation(Self) -> Double
+pub fn GLKEffectPropertyLight::debug_description() -> String?
+pub fn GLKEffectPropertyLight::description() -> String?
+pub fn GLKEffectPropertyLight::diffuse_color(Self) -> (Double, Double, Double, Double)
+pub fn GLKEffectPropertyLight::enabled(Self) -> Bool
+pub fn GLKEffectPropertyLight::equal(Self, Self) -> Bool
+pub fn GLKEffectPropertyLight::from_object(@Objc2Runtime.Object) -> Self
+pub fn GLKEffectPropertyLight::hash() -> UInt64
+pub fn GLKEffectPropertyLight::hash_combine(Self, Hasher) -> Unit
+pub fn GLKEffectPropertyLight::init(Self) -> Self
+pub fn GLKEffectPropertyLight::initialize() -> Unit
+pub fn GLKEffectPropertyLight::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn GLKEffectPropertyLight::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn GLKEffectPropertyLight::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] GLKEffectPropertyLight::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn GLKEffectPropertyLight::linear_attenuation(Self) -> Double
+pub fn GLKEffectPropertyLight::load() -> Unit
+pub fn GLKEffectPropertyLight::new() -> Self
+pub fn GLKEffectPropertyLight::not_equal(Self, Self) -> Bool
+pub fn GLKEffectPropertyLight::output(Self, &Logger) -> Unit
+pub fn GLKEffectPropertyLight::position(Self) -> (Double, Double, Double, Double)
+pub fn GLKEffectPropertyLight::quadratic_attenuation(Self) -> Double
+pub fn GLKEffectPropertyLight::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn GLKEffectPropertyLight::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn GLKEffectPropertyLight::set_ambient_color(Self, (Double, Double, Double, Double)) -> Unit
+pub fn GLKEffectPropertyLight::set_constant_attenuation(Self, Double) -> Unit
+pub fn GLKEffectPropertyLight::set_diffuse_color(Self, (Double, Double, Double, Double)) -> Unit
+pub fn GLKEffectPropertyLight::set_enabled(Self, Bool) -> Unit
+pub fn[S : @Foundation.ToNSString] GLKEffectPropertyLight::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn GLKEffectPropertyLight::set_linear_attenuation(Self, Double) -> Unit
+pub fn GLKEffectPropertyLight::set_position(Self, (Double, Double, Double, Double)) -> Unit
+pub fn GLKEffectPropertyLight::set_quadratic_attenuation(Self, Double) -> Unit
+pub fn GLKEffectPropertyLight::set_specular_color(Self, (Double, Double, Double, Double)) -> Unit
+pub fn GLKEffectPropertyLight::set_spot_cutoff(Self, Double) -> Unit
+pub fn GLKEffectPropertyLight::set_spot_direction(Self, (Double, Double, Double)) -> Unit
+pub fn GLKEffectPropertyLight::set_spot_exponent(Self, Double) -> Unit
+pub fn GLKEffectPropertyLight::set_transform(Self, GLKEffectPropertyTransform) -> Unit
+pub fn GLKEffectPropertyLight::set_version(Int64) -> Unit
+pub fn GLKEffectPropertyLight::specular_color(Self) -> (Double, Double, Double, Double)
+pub fn GLKEffectPropertyLight::spot_cutoff(Self) -> Double
+pub fn GLKEffectPropertyLight::spot_direction(Self) -> (Double, Double, Double)
+pub fn GLKEffectPropertyLight::spot_exponent(Self) -> Double
+pub fn GLKEffectPropertyLight::static_class() -> @Objc2Runtime.Class?
+pub fn GLKEffectPropertyLight::superclass() -> @Objc2Runtime.Class
+pub fn GLKEffectPropertyLight::tap(Self, (Self) -> Unit) -> Self
+pub fn GLKEffectPropertyLight::to_string(Self) -> String
+pub fn GLKEffectPropertyLight::transform(Self) -> GLKEffectPropertyTransform
+pub fn GLKEffectPropertyLight::use_stored_accessor() -> Bool
+pub fn GLKEffectPropertyLight::version() -> Int64
+pub impl Eq for GLKEffectPropertyLight
+pub impl Hash for GLKEffectPropertyLight
+pub impl Show for GLKEffectPropertyLight
+pub impl @Foundation.IsNSObject for GLKEffectPropertyLight
+pub impl IsGLKEffectProperty for GLKEffectPropertyLight
+pub impl IsGLKEffectPropertyLight for GLKEffectPropertyLight
+pub impl @Objc2Runtime.ObjCObject for GLKEffectPropertyLight
+
+pub struct GLKEffectPropertyMaterial(@Objc2Runtime.Object)
+pub fn GLKEffectPropertyMaterial::access_instance_variables_directly() -> Bool
+pub fn GLKEffectPropertyMaterial::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn GLKEffectPropertyMaterial::alloc() -> Self
+pub fn GLKEffectPropertyMaterial::ambient_color(Self) -> (Double, Double, Double, Double)
+pub fn GLKEffectPropertyMaterial::as_glkeffectproperty(Self) -> GLKEffectProperty
+pub fn GLKEffectPropertyMaterial::as_glkeffectpropertymaterial(Self) -> Self
+pub fn GLKEffectPropertyMaterial::as_nsobject(Self) -> @Foundation.NSObject
+pub fn GLKEffectPropertyMaterial::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] GLKEffectPropertyMaterial::automatically_notifies_observers_for_key(S) -> Bool
+pub fn GLKEffectPropertyMaterial::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn GLKEffectPropertyMaterial::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] GLKEffectPropertyMaterial::cast(S) -> Self?
+pub fn GLKEffectPropertyMaterial::class() -> @Objc2Runtime.Class
+pub fn GLKEffectPropertyMaterial::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn GLKEffectPropertyMaterial::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn GLKEffectPropertyMaterial::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn GLKEffectPropertyMaterial::debug_description() -> String?
+pub fn GLKEffectPropertyMaterial::description() -> String?
+pub fn GLKEffectPropertyMaterial::diffuse_color(Self) -> (Double, Double, Double, Double)
+pub fn GLKEffectPropertyMaterial::emissive_color(Self) -> (Double, Double, Double, Double)
+pub fn GLKEffectPropertyMaterial::equal(Self, Self) -> Bool
+pub fn GLKEffectPropertyMaterial::from_object(@Objc2Runtime.Object) -> Self
+pub fn GLKEffectPropertyMaterial::hash() -> UInt64
+pub fn GLKEffectPropertyMaterial::hash_combine(Self, Hasher) -> Unit
+pub fn GLKEffectPropertyMaterial::init(Self) -> Self
+pub fn GLKEffectPropertyMaterial::initialize() -> Unit
+pub fn GLKEffectPropertyMaterial::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn GLKEffectPropertyMaterial::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn GLKEffectPropertyMaterial::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] GLKEffectPropertyMaterial::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn GLKEffectPropertyMaterial::load() -> Unit
+pub fn GLKEffectPropertyMaterial::new() -> Self
+pub fn GLKEffectPropertyMaterial::not_equal(Self, Self) -> Bool
+pub fn GLKEffectPropertyMaterial::output(Self, &Logger) -> Unit
+pub fn GLKEffectPropertyMaterial::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn GLKEffectPropertyMaterial::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn GLKEffectPropertyMaterial::set_ambient_color(Self, (Double, Double, Double, Double)) -> Unit
+pub fn GLKEffectPropertyMaterial::set_diffuse_color(Self, (Double, Double, Double, Double)) -> Unit
+pub fn GLKEffectPropertyMaterial::set_emissive_color(Self, (Double, Double, Double, Double)) -> Unit
+pub fn[S : @Foundation.ToNSString] GLKEffectPropertyMaterial::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn GLKEffectPropertyMaterial::set_shininess(Self, Double) -> Unit
+pub fn GLKEffectPropertyMaterial::set_specular_color(Self, (Double, Double, Double, Double)) -> Unit
+pub fn GLKEffectPropertyMaterial::set_version(Int64) -> Unit
+pub fn GLKEffectPropertyMaterial::shininess(Self) -> Double
+pub fn GLKEffectPropertyMaterial::specular_color(Self) -> (Double, Double, Double, Double)
+pub fn GLKEffectPropertyMaterial::static_class() -> @Objc2Runtime.Class?
+pub fn GLKEffectPropertyMaterial::superclass() -> @Objc2Runtime.Class
+pub fn GLKEffectPropertyMaterial::tap(Self, (Self) -> Unit) -> Self
+pub fn GLKEffectPropertyMaterial::to_string(Self) -> String
+pub fn GLKEffectPropertyMaterial::use_stored_accessor() -> Bool
+pub fn GLKEffectPropertyMaterial::version() -> Int64
+pub impl Eq for GLKEffectPropertyMaterial
+pub impl Hash for GLKEffectPropertyMaterial
+pub impl Show for GLKEffectPropertyMaterial
+pub impl @Foundation.IsNSObject for GLKEffectPropertyMaterial
+pub impl IsGLKEffectProperty for GLKEffectPropertyMaterial
+pub impl IsGLKEffectPropertyMaterial for GLKEffectPropertyMaterial
+pub impl @Objc2Runtime.ObjCObject for GLKEffectPropertyMaterial
+
+pub struct GLKEffectPropertyTexture(@Objc2Runtime.Object)
+pub fn GLKEffectPropertyTexture::access_instance_variables_directly() -> Bool
+pub fn GLKEffectPropertyTexture::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn GLKEffectPropertyTexture::alloc() -> Self
+pub fn GLKEffectPropertyTexture::as_glkeffectproperty(Self) -> GLKEffectProperty
+pub fn GLKEffectPropertyTexture::as_glkeffectpropertytexture(Self) -> Self
+pub fn GLKEffectPropertyTexture::as_nsobject(Self) -> @Foundation.NSObject
+pub fn GLKEffectPropertyTexture::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] GLKEffectPropertyTexture::automatically_notifies_observers_for_key(S) -> Bool
+pub fn GLKEffectPropertyTexture::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn GLKEffectPropertyTexture::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] GLKEffectPropertyTexture::cast(S) -> Self?
+pub fn GLKEffectPropertyTexture::class() -> @Objc2Runtime.Class
+pub fn GLKEffectPropertyTexture::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn GLKEffectPropertyTexture::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn GLKEffectPropertyTexture::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn GLKEffectPropertyTexture::debug_description() -> String?
+pub fn GLKEffectPropertyTexture::description() -> String?
+pub fn GLKEffectPropertyTexture::enabled(Self) -> Bool
+pub fn GLKEffectPropertyTexture::env_mode(Self) -> GLKTextureEnvMode
+pub fn GLKEffectPropertyTexture::equal(Self, Self) -> Bool
+pub fn GLKEffectPropertyTexture::from_object(@Objc2Runtime.Object) -> Self
+pub fn GLKEffectPropertyTexture::hash() -> UInt64
+pub fn GLKEffectPropertyTexture::hash_combine(Self, Hasher) -> Unit
+pub fn GLKEffectPropertyTexture::init(Self) -> Self
+pub fn GLKEffectPropertyTexture::initialize() -> Unit
+pub fn GLKEffectPropertyTexture::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn GLKEffectPropertyTexture::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn GLKEffectPropertyTexture::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] GLKEffectPropertyTexture::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn GLKEffectPropertyTexture::load() -> Unit
+pub fn GLKEffectPropertyTexture::name(Self) -> UInt32
+pub fn GLKEffectPropertyTexture::new() -> Self
+pub fn GLKEffectPropertyTexture::not_equal(Self, Self) -> Bool
+pub fn GLKEffectPropertyTexture::output(Self, &Logger) -> Unit
+pub fn GLKEffectPropertyTexture::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn GLKEffectPropertyTexture::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn GLKEffectPropertyTexture::set_enabled(Self, Bool) -> Unit
+pub fn GLKEffectPropertyTexture::set_env_mode(Self, GLKTextureEnvMode) -> Unit
+pub fn[S : @Foundation.ToNSString] GLKEffectPropertyTexture::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn GLKEffectPropertyTexture::set_name(Self, UInt32) -> Unit
+pub fn GLKEffectPropertyTexture::set_target(Self, GLKTextureTarget) -> Unit
+pub fn GLKEffectPropertyTexture::set_version(Int64) -> Unit
+pub fn GLKEffectPropertyTexture::static_class() -> @Objc2Runtime.Class?
+pub fn GLKEffectPropertyTexture::superclass() -> @Objc2Runtime.Class
+pub fn GLKEffectPropertyTexture::tap(Self, (Self) -> Unit) -> Self
+pub fn GLKEffectPropertyTexture::target(Self) -> GLKTextureTarget
+pub fn GLKEffectPropertyTexture::to_string(Self) -> String
+pub fn GLKEffectPropertyTexture::use_stored_accessor() -> Bool
+pub fn GLKEffectPropertyTexture::version() -> Int64
+pub impl Eq for GLKEffectPropertyTexture
+pub impl Hash for GLKEffectPropertyTexture
+pub impl Show for GLKEffectPropertyTexture
+pub impl @Foundation.IsNSObject for GLKEffectPropertyTexture
+pub impl IsGLKEffectProperty for GLKEffectPropertyTexture
+pub impl IsGLKEffectPropertyTexture for GLKEffectPropertyTexture
+pub impl @Objc2Runtime.ObjCObject for GLKEffectPropertyTexture
+
+pub struct GLKEffectPropertyTransform(@Objc2Runtime.Object)
+pub fn GLKEffectPropertyTransform::access_instance_variables_directly() -> Bool
+pub fn GLKEffectPropertyTransform::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn GLKEffectPropertyTransform::alloc() -> Self
+pub fn GLKEffectPropertyTransform::as_glkeffectproperty(Self) -> GLKEffectProperty
+pub fn GLKEffectPropertyTransform::as_glkeffectpropertytransform(Self) -> Self
+pub fn GLKEffectPropertyTransform::as_nsobject(Self) -> @Foundation.NSObject
+pub fn GLKEffectPropertyTransform::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] GLKEffectPropertyTransform::automatically_notifies_observers_for_key(S) -> Bool
+pub fn GLKEffectPropertyTransform::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn GLKEffectPropertyTransform::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] GLKEffectPropertyTransform::cast(S) -> Self?
+pub fn GLKEffectPropertyTransform::class() -> @Objc2Runtime.Class
+pub fn GLKEffectPropertyTransform::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn GLKEffectPropertyTransform::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn GLKEffectPropertyTransform::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn GLKEffectPropertyTransform::debug_description() -> String?
+pub fn GLKEffectPropertyTransform::description() -> String?
+pub fn GLKEffectPropertyTransform::equal(Self, Self) -> Bool
+pub fn GLKEffectPropertyTransform::from_object(@Objc2Runtime.Object) -> Self
+pub fn GLKEffectPropertyTransform::hash() -> UInt64
+pub fn GLKEffectPropertyTransform::hash_combine(Self, Hasher) -> Unit
+pub fn GLKEffectPropertyTransform::init(Self) -> Self
+pub fn GLKEffectPropertyTransform::initialize() -> Unit
+pub fn GLKEffectPropertyTransform::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn GLKEffectPropertyTransform::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn GLKEffectPropertyTransform::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] GLKEffectPropertyTransform::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn GLKEffectPropertyTransform::load() -> Unit
+pub fn GLKEffectPropertyTransform::modelview_matrix(Self) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double)
+pub fn GLKEffectPropertyTransform::new() -> Self
+pub fn GLKEffectPropertyTransform::normal_matrix(Self) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double)
+pub fn GLKEffectPropertyTransform::not_equal(Self, Self) -> Bool
+pub fn GLKEffectPropertyTransform::output(Self, &Logger) -> Unit
+pub fn GLKEffectPropertyTransform::projection_matrix(Self) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double)
+pub fn GLKEffectPropertyTransform::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn GLKEffectPropertyTransform::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] GLKEffectPropertyTransform::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn GLKEffectPropertyTransform::set_modelview_matrix(Self, (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double)) -> Unit
+pub fn GLKEffectPropertyTransform::set_projection_matrix(Self, (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double)) -> Unit
+pub fn GLKEffectPropertyTransform::set_version(Int64) -> Unit
+pub fn GLKEffectPropertyTransform::static_class() -> @Objc2Runtime.Class?
+pub fn GLKEffectPropertyTransform::superclass() -> @Objc2Runtime.Class
+pub fn GLKEffectPropertyTransform::tap(Self, (Self) -> Unit) -> Self
+pub fn GLKEffectPropertyTransform::to_string(Self) -> String
+pub fn GLKEffectPropertyTransform::use_stored_accessor() -> Bool
+pub fn GLKEffectPropertyTransform::version() -> Int64
+pub impl Eq for GLKEffectPropertyTransform
+pub impl Hash for GLKEffectPropertyTransform
+pub impl Show for GLKEffectPropertyTransform
+pub impl @Foundation.IsNSObject for GLKEffectPropertyTransform
+pub impl IsGLKEffectProperty for GLKEffectPropertyTransform
+pub impl IsGLKEffectPropertyTransform for GLKEffectPropertyTransform
+pub impl @Objc2Runtime.ObjCObject for GLKEffectPropertyTransform
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct GLKFogMode(Int32)
+pub fn GLKFogMode::compare(Self, Self) -> Int32
+pub fn GLKFogMode::equal(Self, Self) -> Bool
+pub fn GLKFogMode::exp() -> Self
+pub fn GLKFogMode::exp2() -> Self
+pub fn GLKFogMode::from_raw(Int64) -> Self
+pub fn GLKFogMode::hash(Self) -> Int32
+pub fn GLKFogMode::hash_combine(Self, Hasher) -> Unit
+pub fn GLKFogMode::linear() -> Self
+pub fn GLKFogMode::not_equal(Self, Self) -> Bool
+pub fn GLKFogMode::op_ge(Self, Self) -> Bool
+pub fn GLKFogMode::op_gt(Self, Self) -> Bool
+pub fn GLKFogMode::op_le(Self, Self) -> Bool
+pub fn GLKFogMode::op_lt(Self, Self) -> Bool
+pub fn GLKFogMode::output(Self, &Logger) -> Unit
+pub fn GLKFogMode::to_raw(Self) -> Int64
+pub fn GLKFogMode::to_repr(Self) -> @debug.Repr
+pub fn GLKFogMode::to_string(Self) -> String
+pub impl Show for GLKFogMode
+pub impl @Objc2Runtime.CEnum for GLKFogMode
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct GLKLightingType(Int32)
+pub fn GLKLightingType::compare(Self, Self) -> Int32
+pub fn GLKLightingType::equal(Self, Self) -> Bool
+pub fn GLKLightingType::from_raw(Int64) -> Self
+pub fn GLKLightingType::hash(Self) -> Int32
+pub fn GLKLightingType::hash_combine(Self, Hasher) -> Unit
+pub fn GLKLightingType::not_equal(Self, Self) -> Bool
+pub fn GLKLightingType::op_ge(Self, Self) -> Bool
+pub fn GLKLightingType::op_gt(Self, Self) -> Bool
+pub fn GLKLightingType::op_le(Self, Self) -> Bool
+pub fn GLKLightingType::op_lt(Self, Self) -> Bool
+pub fn GLKLightingType::output(Self, &Logger) -> Unit
+pub fn GLKLightingType::per_pixel() -> Self
+pub fn GLKLightingType::per_vertex() -> Self
+pub fn GLKLightingType::to_raw(Self) -> Int64
+pub fn GLKLightingType::to_repr(Self) -> @debug.Repr
+pub fn GLKLightingType::to_string(Self) -> String
+pub impl Show for GLKLightingType
+pub impl @Objc2Runtime.CEnum for GLKLightingType
+
+#external
+pub type GLKMatrixStack
+pub fn GLKMatrixStack::as_cftype(Self) -> @Objc2Runtime.CFType
+pub fn GLKMatrixStack::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn GLKMatrixStack::equal(Self, Self) -> Bool
+pub fn GLKMatrixStack::from_cftype(@Objc2Runtime.CFType) -> Self
+pub fn GLKMatrixStack::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn GLKMatrixStack::load_matrix4(Self, (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double)) -> Unit
+pub fn GLKMatrixStack::matrix2(Self) -> (Double, Double, Double, Double)
+pub fn GLKMatrixStack::matrix3(Self) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double)
+pub fn GLKMatrixStack::matrix3_inverse(Self) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double)
+pub fn GLKMatrixStack::matrix3_inverse_transpose(Self) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double)
+pub fn GLKMatrixStack::matrix4(Self) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double)
+pub fn GLKMatrixStack::matrix4_inverse(Self) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double)
+pub fn GLKMatrixStack::matrix4_inverse_transpose(Self) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double)
+pub fn GLKMatrixStack::multiply_matrix4(Self, (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double)) -> Unit
+pub fn GLKMatrixStack::multiply_matrix_stack(Self, Self) -> Unit
+pub fn GLKMatrixStack::not_equal(Self, Self) -> Bool
+pub fn GLKMatrixStack::pop(Self) -> Unit
+pub fn GLKMatrixStack::push(Self) -> Unit
+pub fn GLKMatrixStack::rotate(Self, Double, Double, Double, Double) -> Unit
+pub fn GLKMatrixStack::rotate_with_vector3(Self, Double, (Double, Double, Double)) -> Unit
+pub fn GLKMatrixStack::rotate_with_vector4(Self, Double, (Double, Double, Double, Double)) -> Unit
+pub fn GLKMatrixStack::rotate_x(Self, Double) -> Unit
+pub fn GLKMatrixStack::rotate_y(Self, Double) -> Unit
+pub fn GLKMatrixStack::rotate_z(Self, Double) -> Unit
+pub fn GLKMatrixStack::scale(Self, Double, Double, Double) -> Unit
+pub fn GLKMatrixStack::scale_with_vector3(Self, (Double, Double, Double)) -> Unit
+pub fn GLKMatrixStack::scale_with_vector4(Self, (Double, Double, Double, Double)) -> Unit
+pub fn GLKMatrixStack::size(Self) -> Int32
+pub fn GLKMatrixStack::translate(Self, Double, Double, Double) -> Unit
+pub fn GLKMatrixStack::translate_with_vector3(Self, (Double, Double, Double)) -> Unit
+pub fn GLKMatrixStack::translate_with_vector4(Self, (Double, Double, Double, Double)) -> Unit
+pub fn GLKMatrixStack::try_from_cftype(@Objc2Runtime.CFType) -> Self?
+pub impl Eq for GLKMatrixStack
+pub impl @Objc2Runtime.IsCFType for GLKMatrixStack
+
+pub struct GLKMesh(@Objc2Runtime.Object)
+pub fn GLKMesh::access_instance_variables_directly() -> Bool
+pub fn GLKMesh::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn GLKMesh::alloc() -> Self
+pub fn GLKMesh::as_glkmesh(Self) -> Self
+pub fn GLKMesh::as_nsobject(Self) -> @Foundation.NSObject
+pub fn GLKMesh::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] GLKMesh::automatically_notifies_observers_for_key(S) -> Bool
+pub fn GLKMesh::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn GLKMesh::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] GLKMesh::cast(S) -> Self?
+pub fn GLKMesh::class() -> @Objc2Runtime.Class
+pub fn GLKMesh::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn GLKMesh::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn GLKMesh::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn GLKMesh::debug_description() -> String?
+pub fn GLKMesh::description() -> String?
+pub fn GLKMesh::equal(Self, Self) -> Bool
+pub fn GLKMesh::from_object(@Objc2Runtime.Object) -> Self
+pub fn GLKMesh::hash() -> UInt64
+pub fn GLKMesh::hash_combine(Self, Hasher) -> Unit
+pub fn GLKMesh::init_with_mesh(Self, @ModelIO.MDLMesh) -> Self raise @Objc2Runtime.CocoaError
+pub fn GLKMesh::initialize() -> Unit
+pub fn GLKMesh::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn GLKMesh::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn GLKMesh::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] GLKMesh::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn GLKMesh::load() -> Unit
+pub fn GLKMesh::name(Self) -> String
+pub fn GLKMesh::new() -> Self
+pub fn GLKMesh::new_meshes_from_asset(@ModelIO.MDLAsset, source_meshes~ : @Objc2Runtime.Out[@Foundation.NSArray]) -> @Foundation.NSArrayOf[Self] raise @Objc2Runtime.CocoaError
+pub fn GLKMesh::new_with_mesh(@ModelIO.MDLMesh) -> Self raise @Objc2Runtime.CocoaError
+pub fn GLKMesh::not_equal(Self, Self) -> Bool
+pub fn GLKMesh::output(Self, &Logger) -> Unit
+pub fn GLKMesh::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn GLKMesh::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] GLKMesh::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn GLKMesh::set_version(Int64) -> Unit
+pub fn GLKMesh::static_class() -> @Objc2Runtime.Class?
+pub fn GLKMesh::submeshes(Self) -> @Foundation.NSArrayOf[GLKSubmesh]
+pub fn GLKMesh::superclass() -> @Objc2Runtime.Class
+pub fn GLKMesh::tap(Self, (Self) -> Unit) -> Self
+pub fn GLKMesh::to_string(Self) -> String
+pub fn GLKMesh::use_stored_accessor() -> Bool
+pub fn GLKMesh::version() -> Int64
+pub fn GLKMesh::vertex_buffers(Self) -> @Foundation.NSArrayOf[GLKMeshBuffer]
+pub fn GLKMesh::vertex_count(Self) -> UInt64
+pub fn GLKMesh::vertex_descriptor(Self) -> @ModelIO.MDLVertexDescriptor
+pub impl Eq for GLKMesh
+pub impl Hash for GLKMesh
+pub impl Show for GLKMesh
+pub impl @Foundation.IsNSObject for GLKMesh
+pub impl IsGLKMesh for GLKMesh
+pub impl @Objc2Runtime.ObjCObject for GLKMesh
+
+pub struct GLKMeshBuffer(@Objc2Runtime.Object)
+pub fn GLKMeshBuffer::access_instance_variables_directly() -> Bool
+pub fn GLKMeshBuffer::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn GLKMeshBuffer::alloc() -> Self
+pub fn GLKMeshBuffer::allocator(Self) -> GLKMeshBufferAllocator
+pub fn GLKMeshBuffer::as_glkmeshbuffer(Self) -> Self
+pub fn GLKMeshBuffer::as_mdlmeshbuffer(Self) -> @ModelIO.MDLMeshBuffer
+pub fn GLKMeshBuffer::as_nsobject(Self) -> @Foundation.NSObject
+pub fn GLKMeshBuffer::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] GLKMeshBuffer::automatically_notifies_observers_for_key(S) -> Bool
+pub fn GLKMeshBuffer::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn GLKMeshBuffer::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] GLKMeshBuffer::cast(S) -> Self?
+pub fn GLKMeshBuffer::class() -> @Objc2Runtime.Class
+pub fn GLKMeshBuffer::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn GLKMeshBuffer::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn GLKMeshBuffer::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn GLKMeshBuffer::debug_description() -> String?
+pub fn GLKMeshBuffer::description() -> String?
+pub fn GLKMeshBuffer::equal(Self, Self) -> Bool
+pub fn GLKMeshBuffer::from_object(@Objc2Runtime.Object) -> Self
+pub fn GLKMeshBuffer::gl_buffer_name(Self) -> UInt32
+pub fn GLKMeshBuffer::hash() -> UInt64
+pub fn GLKMeshBuffer::hash_combine(Self, Hasher) -> Unit
+pub fn GLKMeshBuffer::init(Self) -> Self
+pub fn GLKMeshBuffer::initialize() -> Unit
+pub fn GLKMeshBuffer::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn GLKMeshBuffer::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn GLKMeshBuffer::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] GLKMeshBuffer::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn GLKMeshBuffer::length(Self) -> UInt64
+pub fn GLKMeshBuffer::load() -> Unit
+pub fn GLKMeshBuffer::new() -> Self
+pub fn GLKMeshBuffer::not_equal(Self, Self) -> Bool
+pub fn GLKMeshBuffer::offset(Self) -> UInt64
+pub fn GLKMeshBuffer::output(Self, &Logger) -> Unit
+pub fn GLKMeshBuffer::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn GLKMeshBuffer::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] GLKMeshBuffer::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn GLKMeshBuffer::set_version(Int64) -> Unit
+pub fn GLKMeshBuffer::static_class() -> @Objc2Runtime.Class?
+pub fn GLKMeshBuffer::superclass() -> @Objc2Runtime.Class
+pub fn GLKMeshBuffer::tap(Self, (Self) -> Unit) -> Self
+pub fn GLKMeshBuffer::to_string(Self) -> String
+pub fn GLKMeshBuffer::type_(Self) -> @ModelIO.MDLMeshBufferType
+pub fn GLKMeshBuffer::use_stored_accessor() -> Bool
+pub fn GLKMeshBuffer::version() -> Int64
+pub fn GLKMeshBuffer::zone(Self) -> @ModelIO.MDLMeshBufferZone?
+pub impl Eq for GLKMeshBuffer
+pub impl Hash for GLKMeshBuffer
+pub impl Show for GLKMeshBuffer
+pub impl @Foundation.IsNSObject for GLKMeshBuffer
+pub impl IsGLKMeshBuffer for GLKMeshBuffer
+pub impl @Objc2Runtime.ObjCObject for GLKMeshBuffer
+
+pub struct GLKMeshBufferAllocator(@Objc2Runtime.Object)
+pub fn GLKMeshBufferAllocator::access_instance_variables_directly() -> Bool
+pub fn GLKMeshBufferAllocator::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn GLKMeshBufferAllocator::alloc() -> Self
+pub fn GLKMeshBufferAllocator::as_glkmeshbufferallocator(Self) -> Self
+pub fn GLKMeshBufferAllocator::as_mdlmeshbufferallocator(Self) -> @ModelIO.MDLMeshBufferAllocator
+pub fn GLKMeshBufferAllocator::as_nsobject(Self) -> @Foundation.NSObject
+pub fn GLKMeshBufferAllocator::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] GLKMeshBufferAllocator::automatically_notifies_observers_for_key(S) -> Bool
+pub fn GLKMeshBufferAllocator::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn GLKMeshBufferAllocator::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] GLKMeshBufferAllocator::cast(S) -> Self?
+pub fn GLKMeshBufferAllocator::class() -> @Objc2Runtime.Class
+pub fn GLKMeshBufferAllocator::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn GLKMeshBufferAllocator::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn GLKMeshBufferAllocator::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn GLKMeshBufferAllocator::debug_description() -> String?
+pub fn GLKMeshBufferAllocator::description() -> String?
+pub fn GLKMeshBufferAllocator::equal(Self, Self) -> Bool
+pub fn GLKMeshBufferAllocator::from_object(@Objc2Runtime.Object) -> Self
+pub fn GLKMeshBufferAllocator::hash() -> UInt64
+pub fn GLKMeshBufferAllocator::hash_combine(Self, Hasher) -> Unit
+pub fn GLKMeshBufferAllocator::init(Self) -> Self
+pub fn GLKMeshBufferAllocator::initialize() -> Unit
+pub fn GLKMeshBufferAllocator::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn GLKMeshBufferAllocator::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn GLKMeshBufferAllocator::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] GLKMeshBufferAllocator::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn GLKMeshBufferAllocator::load() -> Unit
+pub fn GLKMeshBufferAllocator::new() -> Self
+pub fn GLKMeshBufferAllocator::not_equal(Self, Self) -> Bool
+pub fn GLKMeshBufferAllocator::output(Self, &Logger) -> Unit
+pub fn GLKMeshBufferAllocator::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn GLKMeshBufferAllocator::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] GLKMeshBufferAllocator::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn GLKMeshBufferAllocator::set_version(Int64) -> Unit
+pub fn GLKMeshBufferAllocator::static_class() -> @Objc2Runtime.Class?
+pub fn GLKMeshBufferAllocator::superclass() -> @Objc2Runtime.Class
+pub fn GLKMeshBufferAllocator::tap(Self, (Self) -> Unit) -> Self
+pub fn GLKMeshBufferAllocator::to_string(Self) -> String
+pub fn GLKMeshBufferAllocator::use_stored_accessor() -> Bool
+pub fn GLKMeshBufferAllocator::version() -> Int64
+pub impl Eq for GLKMeshBufferAllocator
+pub impl Hash for GLKMeshBufferAllocator
+pub impl Show for GLKMeshBufferAllocator
+pub impl @Foundation.IsNSObject for GLKMeshBufferAllocator
+pub impl IsGLKMeshBufferAllocator for GLKMeshBufferAllocator
+pub impl @Objc2Runtime.ObjCObject for GLKMeshBufferAllocator
+
+pub struct GLKNamedEffect(@Objc2Runtime.Object)
+pub fn GLKNamedEffect::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn GLKNamedEffect::as_glknamedeffect(Self) -> Self
+pub fn GLKNamedEffect::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] GLKNamedEffect::cast(S) -> Self?
+pub fn GLKNamedEffect::equal(Self, Self) -> Bool
+pub fn GLKNamedEffect::from_object(@Objc2Runtime.Object) -> Self
+pub fn GLKNamedEffect::hash(Self) -> Int32
+pub fn GLKNamedEffect::hash_combine(Self, Hasher) -> Unit
+pub fn GLKNamedEffect::not_equal(Self, Self) -> Bool
+pub fn GLKNamedEffect::on_prepare_to_draw(@Objc2Runtime.ClassDecl, (Self) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn GLKNamedEffect::output(Self, &Logger) -> Unit
+pub fn GLKNamedEffect::prepare_to_draw(Self) -> Unit
+pub fn GLKNamedEffect::static_class() -> @Objc2Runtime.Class?
+pub fn GLKNamedEffect::tap(Self, (Self) -> Unit) -> Self
+pub fn GLKNamedEffect::to_string(Self) -> String
+pub impl Eq for GLKNamedEffect
+pub impl Hash for GLKNamedEffect
+pub impl Show for GLKNamedEffect
+pub impl IsGLKNamedEffect for GLKNamedEffect
+pub impl @Objc2Runtime.ObjCObject for GLKNamedEffect
+
+pub struct GLKReflectionMapEffect(@Objc2Runtime.Object)
+pub fn GLKReflectionMapEffect::access_instance_variables_directly() -> Bool
+pub fn GLKReflectionMapEffect::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn GLKReflectionMapEffect::alloc() -> Self
+pub fn GLKReflectionMapEffect::as_glkbaseeffect(Self) -> GLKBaseEffect
+pub fn GLKReflectionMapEffect::as_glknamedeffect(Self) -> GLKNamedEffect
+pub fn GLKReflectionMapEffect::as_glkreflectionmapeffect(Self) -> Self
+pub fn GLKReflectionMapEffect::as_nsobject(Self) -> @Foundation.NSObject
+pub fn GLKReflectionMapEffect::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] GLKReflectionMapEffect::automatically_notifies_observers_for_key(S) -> Bool
+pub fn GLKReflectionMapEffect::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn GLKReflectionMapEffect::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] GLKReflectionMapEffect::cast(S) -> Self?
+pub fn GLKReflectionMapEffect::class() -> @Objc2Runtime.Class
+pub fn GLKReflectionMapEffect::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn GLKReflectionMapEffect::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn GLKReflectionMapEffect::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn GLKReflectionMapEffect::debug_description() -> String?
+pub fn GLKReflectionMapEffect::description() -> String?
+pub fn GLKReflectionMapEffect::equal(Self, Self) -> Bool
+pub fn GLKReflectionMapEffect::from_object(@Objc2Runtime.Object) -> Self
+pub fn GLKReflectionMapEffect::hash() -> UInt64
+pub fn GLKReflectionMapEffect::hash_combine(Self, Hasher) -> Unit
+pub fn GLKReflectionMapEffect::init(Self) -> Self
+pub fn GLKReflectionMapEffect::initialize() -> Unit
+pub fn GLKReflectionMapEffect::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn GLKReflectionMapEffect::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn GLKReflectionMapEffect::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] GLKReflectionMapEffect::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn GLKReflectionMapEffect::load() -> Unit
+pub fn GLKReflectionMapEffect::matrix(Self) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double)
+pub fn GLKReflectionMapEffect::new() -> Self
+pub fn GLKReflectionMapEffect::not_equal(Self, Self) -> Bool
+pub fn GLKReflectionMapEffect::output(Self, &Logger) -> Unit
+pub fn GLKReflectionMapEffect::prepare_to_draw(Self) -> Unit
+pub fn GLKReflectionMapEffect::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn GLKReflectionMapEffect::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] GLKReflectionMapEffect::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn GLKReflectionMapEffect::set_matrix(Self, (Double, Double, Double, Double, Double, Double, Double, Double, Double)) -> Unit
+pub fn GLKReflectionMapEffect::set_version(Int64) -> Unit
+pub fn GLKReflectionMapEffect::static_class() -> @Objc2Runtime.Class?
+pub fn GLKReflectionMapEffect::superclass() -> @Objc2Runtime.Class
+pub fn GLKReflectionMapEffect::tap(Self, (Self) -> Unit) -> Self
+pub fn GLKReflectionMapEffect::texture_cube_map(Self) -> GLKEffectPropertyTexture
+pub fn GLKReflectionMapEffect::to_string(Self) -> String
+pub fn GLKReflectionMapEffect::use_stored_accessor() -> Bool
+pub fn GLKReflectionMapEffect::version() -> Int64
+pub impl Eq for GLKReflectionMapEffect
+pub impl Hash for GLKReflectionMapEffect
+pub impl Show for GLKReflectionMapEffect
+pub impl @Foundation.IsNSObject for GLKReflectionMapEffect
+pub impl IsGLKBaseEffect for GLKReflectionMapEffect
+pub impl IsGLKReflectionMapEffect for GLKReflectionMapEffect
+pub impl @Objc2Runtime.ObjCObject for GLKReflectionMapEffect
+
+pub struct GLKSkyboxEffect(@Objc2Runtime.Object)
+pub fn GLKSkyboxEffect::access_instance_variables_directly() -> Bool
+pub fn GLKSkyboxEffect::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn GLKSkyboxEffect::alloc() -> Self
+pub fn GLKSkyboxEffect::as_glknamedeffect(Self) -> GLKNamedEffect
+pub fn GLKSkyboxEffect::as_glkskyboxeffect(Self) -> Self
+pub fn GLKSkyboxEffect::as_nsobject(Self) -> @Foundation.NSObject
+pub fn GLKSkyboxEffect::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] GLKSkyboxEffect::automatically_notifies_observers_for_key(S) -> Bool
+pub fn GLKSkyboxEffect::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn GLKSkyboxEffect::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] GLKSkyboxEffect::cast(S) -> Self?
+pub fn GLKSkyboxEffect::center(Self) -> (Double, Double, Double)
+pub fn GLKSkyboxEffect::class() -> @Objc2Runtime.Class
+pub fn GLKSkyboxEffect::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn GLKSkyboxEffect::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn GLKSkyboxEffect::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn GLKSkyboxEffect::debug_description() -> String?
+pub fn GLKSkyboxEffect::description() -> String?
+pub fn GLKSkyboxEffect::draw(Self) -> Unit
+pub fn GLKSkyboxEffect::equal(Self, Self) -> Bool
+pub fn GLKSkyboxEffect::from_object(@Objc2Runtime.Object) -> Self
+pub fn GLKSkyboxEffect::hash() -> UInt64
+pub fn GLKSkyboxEffect::hash_combine(Self, Hasher) -> Unit
+pub fn GLKSkyboxEffect::init(Self) -> Self
+pub fn GLKSkyboxEffect::initialize() -> Unit
+pub fn GLKSkyboxEffect::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn GLKSkyboxEffect::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn GLKSkyboxEffect::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] GLKSkyboxEffect::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn GLKSkyboxEffect::label(Self) -> String?
+pub fn GLKSkyboxEffect::load() -> Unit
+pub fn GLKSkyboxEffect::new() -> Self
+pub fn GLKSkyboxEffect::not_equal(Self, Self) -> Bool
+pub fn GLKSkyboxEffect::output(Self, &Logger) -> Unit
+pub fn GLKSkyboxEffect::prepare_to_draw(Self) -> Unit
+pub fn GLKSkyboxEffect::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn GLKSkyboxEffect::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn GLKSkyboxEffect::set_center(Self, (Double, Double, Double)) -> Unit
+pub fn[S : @Foundation.ToNSString] GLKSkyboxEffect::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn GLKSkyboxEffect::set_label(Self, @Foundation.NSString?) -> Unit
+pub fn GLKSkyboxEffect::set_version(Int64) -> Unit
+pub fn GLKSkyboxEffect::set_x_size(Self, Double) -> Unit
+pub fn GLKSkyboxEffect::set_y_size(Self, Double) -> Unit
+pub fn GLKSkyboxEffect::set_z_size(Self, Double) -> Unit
+pub fn GLKSkyboxEffect::static_class() -> @Objc2Runtime.Class?
+pub fn GLKSkyboxEffect::superclass() -> @Objc2Runtime.Class
+pub fn GLKSkyboxEffect::tap(Self, (Self) -> Unit) -> Self
+pub fn GLKSkyboxEffect::texture_cube_map(Self) -> GLKEffectPropertyTexture
+pub fn GLKSkyboxEffect::to_string(Self) -> String
+pub fn GLKSkyboxEffect::transform(Self) -> GLKEffectPropertyTransform
+pub fn GLKSkyboxEffect::use_stored_accessor() -> Bool
+pub fn GLKSkyboxEffect::version() -> Int64
+pub fn GLKSkyboxEffect::x_size(Self) -> Double
+pub fn GLKSkyboxEffect::y_size(Self) -> Double
+pub fn GLKSkyboxEffect::z_size(Self) -> Double
+pub impl Eq for GLKSkyboxEffect
+pub impl Hash for GLKSkyboxEffect
+pub impl Show for GLKSkyboxEffect
+pub impl @Foundation.IsNSObject for GLKSkyboxEffect
+pub impl IsGLKSkyboxEffect for GLKSkyboxEffect
+pub impl @Objc2Runtime.ObjCObject for GLKSkyboxEffect
+
+pub struct GLKSubmesh(@Objc2Runtime.Object)
+pub fn GLKSubmesh::access_instance_variables_directly() -> Bool
+pub fn GLKSubmesh::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn GLKSubmesh::alloc() -> Self
+pub fn GLKSubmesh::as_glksubmesh(Self) -> Self
+pub fn GLKSubmesh::as_nsobject(Self) -> @Foundation.NSObject
+pub fn GLKSubmesh::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] GLKSubmesh::automatically_notifies_observers_for_key(S) -> Bool
+pub fn GLKSubmesh::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn GLKSubmesh::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] GLKSubmesh::cast(S) -> Self?
+pub fn GLKSubmesh::class() -> @Objc2Runtime.Class
+pub fn GLKSubmesh::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn GLKSubmesh::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn GLKSubmesh::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn GLKSubmesh::debug_description() -> String?
+pub fn GLKSubmesh::description() -> String?
+pub fn GLKSubmesh::element_buffer(Self) -> GLKMeshBuffer
+pub fn GLKSubmesh::element_count(Self) -> Int32
+pub fn GLKSubmesh::equal(Self, Self) -> Bool
+pub fn GLKSubmesh::from_object(@Objc2Runtime.Object) -> Self
+pub fn GLKSubmesh::hash() -> UInt64
+pub fn GLKSubmesh::hash_combine(Self, Hasher) -> Unit
+pub fn GLKSubmesh::initialize() -> Unit
+pub fn GLKSubmesh::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn GLKSubmesh::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn GLKSubmesh::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] GLKSubmesh::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn GLKSubmesh::load() -> Unit
+pub fn GLKSubmesh::mesh(Self) -> GLKMesh?
+pub fn GLKSubmesh::mode(Self) -> UInt32
+pub fn GLKSubmesh::name(Self) -> String
+pub fn GLKSubmesh::new() -> Self
+pub fn GLKSubmesh::not_equal(Self, Self) -> Bool
+pub fn GLKSubmesh::output(Self, &Logger) -> Unit
+pub fn GLKSubmesh::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn GLKSubmesh::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] GLKSubmesh::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn GLKSubmesh::set_version(Int64) -> Unit
+pub fn GLKSubmesh::static_class() -> @Objc2Runtime.Class?
+pub fn GLKSubmesh::superclass() -> @Objc2Runtime.Class
+pub fn GLKSubmesh::tap(Self, (Self) -> Unit) -> Self
+pub fn GLKSubmesh::to_string(Self) -> String
+pub fn GLKSubmesh::type_(Self) -> UInt32
+pub fn GLKSubmesh::use_stored_accessor() -> Bool
+pub fn GLKSubmesh::version() -> Int64
+pub impl Eq for GLKSubmesh
+pub impl Hash for GLKSubmesh
+pub impl Show for GLKSubmesh
+pub impl @Foundation.IsNSObject for GLKSubmesh
+pub impl IsGLKSubmesh for GLKSubmesh
+pub impl @Objc2Runtime.ObjCObject for GLKSubmesh
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct GLKTextureEnvMode(Int32)
+pub fn GLKTextureEnvMode::compare(Self, Self) -> Int32
+pub fn GLKTextureEnvMode::decal() -> Self
+pub fn GLKTextureEnvMode::equal(Self, Self) -> Bool
+pub fn GLKTextureEnvMode::from_raw(Int64) -> Self
+pub fn GLKTextureEnvMode::hash(Self) -> Int32
+pub fn GLKTextureEnvMode::hash_combine(Self, Hasher) -> Unit
+pub fn GLKTextureEnvMode::modulate() -> Self
+pub fn GLKTextureEnvMode::not_equal(Self, Self) -> Bool
+pub fn GLKTextureEnvMode::op_ge(Self, Self) -> Bool
+pub fn GLKTextureEnvMode::op_gt(Self, Self) -> Bool
+pub fn GLKTextureEnvMode::op_le(Self, Self) -> Bool
+pub fn GLKTextureEnvMode::op_lt(Self, Self) -> Bool
+pub fn GLKTextureEnvMode::output(Self, &Logger) -> Unit
+pub fn GLKTextureEnvMode::replace() -> Self
+pub fn GLKTextureEnvMode::to_raw(Self) -> Int64
+pub fn GLKTextureEnvMode::to_repr(Self) -> @debug.Repr
+pub fn GLKTextureEnvMode::to_string(Self) -> String
+pub impl Show for GLKTextureEnvMode
+pub impl @Objc2Runtime.CEnum for GLKTextureEnvMode
+
+pub struct GLKTextureInfo(@Objc2Runtime.Object)
+pub fn GLKTextureInfo::access_instance_variables_directly() -> Bool
+pub fn GLKTextureInfo::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn GLKTextureInfo::alloc() -> Self
+pub fn GLKTextureInfo::alpha_state(Self) -> GLKTextureInfoAlphaState
+pub fn GLKTextureInfo::array_length(Self) -> UInt32
+pub fn GLKTextureInfo::as_glktextureinfo(Self) -> Self
+pub fn GLKTextureInfo::as_nsobject(Self) -> @Foundation.NSObject
+pub fn GLKTextureInfo::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] GLKTextureInfo::automatically_notifies_observers_for_key(S) -> Bool
+pub fn GLKTextureInfo::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn GLKTextureInfo::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] GLKTextureInfo::cast(S) -> Self?
+pub fn GLKTextureInfo::class() -> @Objc2Runtime.Class
+pub fn GLKTextureInfo::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn GLKTextureInfo::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn GLKTextureInfo::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn GLKTextureInfo::contains_mipmaps(Self) -> Bool
+pub fn GLKTextureInfo::debug_description() -> String?
+pub fn GLKTextureInfo::depth(Self) -> UInt32
+pub fn GLKTextureInfo::description() -> String?
+pub fn GLKTextureInfo::equal(Self, Self) -> Bool
+pub fn GLKTextureInfo::from_object(@Objc2Runtime.Object) -> Self
+pub fn GLKTextureInfo::hash() -> UInt64
+pub fn GLKTextureInfo::hash_combine(Self, Hasher) -> Unit
+pub fn GLKTextureInfo::height(Self) -> UInt32
+pub fn GLKTextureInfo::init(Self) -> Self
+pub fn GLKTextureInfo::initialize() -> Unit
+pub fn GLKTextureInfo::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn GLKTextureInfo::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn GLKTextureInfo::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] GLKTextureInfo::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn GLKTextureInfo::load() -> Unit
+pub fn GLKTextureInfo::mimap_level_count(Self) -> UInt32
+pub fn GLKTextureInfo::name(Self) -> UInt32
+pub fn GLKTextureInfo::new() -> Self
+pub fn GLKTextureInfo::not_equal(Self, Self) -> Bool
+pub fn GLKTextureInfo::output(Self, &Logger) -> Unit
+pub fn GLKTextureInfo::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn GLKTextureInfo::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] GLKTextureInfo::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn GLKTextureInfo::set_version(Int64) -> Unit
+pub fn GLKTextureInfo::static_class() -> @Objc2Runtime.Class?
+pub fn GLKTextureInfo::superclass() -> @Objc2Runtime.Class
+pub fn GLKTextureInfo::tap(Self, (Self) -> Unit) -> Self
+pub fn GLKTextureInfo::target(Self) -> UInt32
+pub fn GLKTextureInfo::texture_origin(Self) -> GLKTextureInfoOrigin
+pub fn GLKTextureInfo::to_string(Self) -> String
+pub fn GLKTextureInfo::use_stored_accessor() -> Bool
+pub fn GLKTextureInfo::version() -> Int64
+pub fn GLKTextureInfo::width(Self) -> UInt32
+pub impl Eq for GLKTextureInfo
+pub impl Hash for GLKTextureInfo
+pub impl Show for GLKTextureInfo
+pub impl @Foundation.IsNSObject for GLKTextureInfo
+pub impl IsGLKTextureInfo for GLKTextureInfo
+pub impl @Objc2Runtime.ObjCObject for GLKTextureInfo
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct GLKTextureInfoAlphaState(Int32)
+pub fn GLKTextureInfoAlphaState::compare(Self, Self) -> Int32
+pub fn GLKTextureInfoAlphaState::equal(Self, Self) -> Bool
+pub fn GLKTextureInfoAlphaState::from_raw(Int64) -> Self
+pub fn GLKTextureInfoAlphaState::hash(Self) -> Int32
+pub fn GLKTextureInfoAlphaState::hash_combine(Self, Hasher) -> Unit
+pub fn GLKTextureInfoAlphaState::non_premultiplied() -> Self
+pub fn GLKTextureInfoAlphaState::none() -> Self
+pub fn GLKTextureInfoAlphaState::not_equal(Self, Self) -> Bool
+pub fn GLKTextureInfoAlphaState::op_ge(Self, Self) -> Bool
+pub fn GLKTextureInfoAlphaState::op_gt(Self, Self) -> Bool
+pub fn GLKTextureInfoAlphaState::op_le(Self, Self) -> Bool
+pub fn GLKTextureInfoAlphaState::op_lt(Self, Self) -> Bool
+pub fn GLKTextureInfoAlphaState::output(Self, &Logger) -> Unit
+pub fn GLKTextureInfoAlphaState::premultiplied() -> Self
+pub fn GLKTextureInfoAlphaState::to_raw(Self) -> Int64
+pub fn GLKTextureInfoAlphaState::to_repr(Self) -> @debug.Repr
+pub fn GLKTextureInfoAlphaState::to_string(Self) -> String
+pub impl Show for GLKTextureInfoAlphaState
+pub impl @Objc2Runtime.CEnum for GLKTextureInfoAlphaState
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct GLKTextureInfoOrigin(Int32)
+pub fn GLKTextureInfoOrigin::bottom_left() -> Self
+pub fn GLKTextureInfoOrigin::compare(Self, Self) -> Int32
+pub fn GLKTextureInfoOrigin::equal(Self, Self) -> Bool
+pub fn GLKTextureInfoOrigin::from_raw(Int64) -> Self
+pub fn GLKTextureInfoOrigin::hash(Self) -> Int32
+pub fn GLKTextureInfoOrigin::hash_combine(Self, Hasher) -> Unit
+pub fn GLKTextureInfoOrigin::not_equal(Self, Self) -> Bool
+pub fn GLKTextureInfoOrigin::op_ge(Self, Self) -> Bool
+pub fn GLKTextureInfoOrigin::op_gt(Self, Self) -> Bool
+pub fn GLKTextureInfoOrigin::op_le(Self, Self) -> Bool
+pub fn GLKTextureInfoOrigin::op_lt(Self, Self) -> Bool
+pub fn GLKTextureInfoOrigin::output(Self, &Logger) -> Unit
+pub fn GLKTextureInfoOrigin::to_raw(Self) -> Int64
+pub fn GLKTextureInfoOrigin::to_repr(Self) -> @debug.Repr
+pub fn GLKTextureInfoOrigin::to_string(Self) -> String
+pub fn GLKTextureInfoOrigin::top_left() -> Self
+pub fn GLKTextureInfoOrigin::unknown() -> Self
+pub impl Show for GLKTextureInfoOrigin
+pub impl @Objc2Runtime.CEnum for GLKTextureInfoOrigin
+
+pub struct GLKTextureLoader(@Objc2Runtime.Object)
+pub fn GLKTextureLoader::access_instance_variables_directly() -> Bool
+pub fn GLKTextureLoader::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn GLKTextureLoader::alloc() -> Self
+pub fn GLKTextureLoader::as_glktextureloader(Self) -> Self
+pub fn GLKTextureLoader::as_nsobject(Self) -> @Foundation.NSObject
+pub fn GLKTextureLoader::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] GLKTextureLoader::automatically_notifies_observers_for_key(S) -> Bool
+pub fn GLKTextureLoader::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn GLKTextureLoader::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] GLKTextureLoader::cast(S) -> Self?
+pub fn GLKTextureLoader::class() -> @Objc2Runtime.Class
+pub fn GLKTextureLoader::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn GLKTextureLoader::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn GLKTextureLoader::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn[S : @Foundation.ToNSString] GLKTextureLoader::cube_map_with_contents_of_file(S, options? : @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSNumber]) -> GLKTextureInfo raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] GLKTextureLoader::cube_map_with_contents_of_file_options_queue(Self, S, @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSNumber]?, @Dispatch.DispatchQueue?, (GLKTextureInfo?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn[S : @Foundation.ToNSString] GLKTextureLoader::cube_map_with_contents_of_file_options_queue_async(Self, S, options? : @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSNumber], queue? : @Dispatch.DispatchQueue) -> GLKTextureInfo? raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] GLKTextureLoader::cube_map_with_contents_of_file_options_queue_raw(Self, S, @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSNumber]?, @Dispatch.DispatchQueue?, @Objc2Runtime.Block) -> Unit
+pub fn GLKTextureLoader::cube_map_with_contents_of_files(@Foundation.NSArray, options? : @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSNumber]) -> GLKTextureInfo raise @Objc2Runtime.CocoaError
+pub fn GLKTextureLoader::cube_map_with_contents_of_files_options_queue(Self, @Foundation.NSArray, @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSNumber]?, @Dispatch.DispatchQueue?, (GLKTextureInfo?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn GLKTextureLoader::cube_map_with_contents_of_files_options_queue_async(Self, @Foundation.NSArray, options? : @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSNumber], queue? : @Dispatch.DispatchQueue) -> GLKTextureInfo? raise @Objc2Runtime.CocoaError
+pub fn GLKTextureLoader::cube_map_with_contents_of_files_options_queue_raw(Self, @Foundation.NSArray, @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSNumber]?, @Dispatch.DispatchQueue?, @Objc2Runtime.Block) -> Unit
+pub fn GLKTextureLoader::cube_map_with_contents_of_url(@Foundation.NSURL, options? : @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSNumber]) -> GLKTextureInfo raise @Objc2Runtime.CocoaError
+pub fn GLKTextureLoader::cube_map_with_contents_of_url_options_queue(Self, @Foundation.NSURL, @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSNumber]?, @Dispatch.DispatchQueue?, (GLKTextureInfo?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn GLKTextureLoader::cube_map_with_contents_of_url_options_queue_async(Self, @Foundation.NSURL, options? : @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSNumber], queue? : @Dispatch.DispatchQueue) -> GLKTextureInfo? raise @Objc2Runtime.CocoaError
+pub fn GLKTextureLoader::cube_map_with_contents_of_url_options_queue_raw(Self, @Foundation.NSURL, @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSNumber]?, @Dispatch.DispatchQueue?, @Objc2Runtime.Block) -> Unit
+pub fn GLKTextureLoader::debug_description() -> String?
+pub fn GLKTextureLoader::description() -> String?
+pub fn GLKTextureLoader::equal(Self, Self) -> Bool
+pub fn GLKTextureLoader::from_object(@Objc2Runtime.Object) -> Self
+pub fn GLKTextureLoader::hash() -> UInt64
+pub fn GLKTextureLoader::hash_combine(Self, Hasher) -> Unit
+pub fn GLKTextureLoader::init(Self) -> Self
+pub fn GLKTextureLoader::init_with_share_context(Self, @AppKit.NSOpenGLContext) -> Self
+pub fn GLKTextureLoader::init_with_sharegroup(Self, @OpenGLES.EAGLSharegroup) -> Self
+pub fn GLKTextureLoader::initialize() -> Unit
+pub fn GLKTextureLoader::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn GLKTextureLoader::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn GLKTextureLoader::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] GLKTextureLoader::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn GLKTextureLoader::load() -> Unit
+pub fn GLKTextureLoader::new() -> Self
+pub fn GLKTextureLoader::new_with_share_context(@AppKit.NSOpenGLContext) -> Self
+pub fn GLKTextureLoader::new_with_sharegroup(@OpenGLES.EAGLSharegroup) -> Self
+pub fn GLKTextureLoader::not_equal(Self, Self) -> Bool
+pub fn GLKTextureLoader::output(Self, &Logger) -> Unit
+pub fn GLKTextureLoader::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn GLKTextureLoader::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] GLKTextureLoader::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn GLKTextureLoader::set_version(Int64) -> Unit
+pub fn GLKTextureLoader::static_class() -> @Objc2Runtime.Class?
+pub fn GLKTextureLoader::superclass() -> @Objc2Runtime.Class
+pub fn GLKTextureLoader::tap(Self, (Self) -> Unit) -> Self
+pub fn GLKTextureLoader::texture_with_cg_image(@CoreGraphics.CGImage, options? : @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSNumber]) -> GLKTextureInfo raise @Objc2Runtime.CocoaError
+pub fn GLKTextureLoader::texture_with_cg_image_options_queue(Self, @CoreGraphics.CGImage, @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSNumber]?, @Dispatch.DispatchQueue?, (GLKTextureInfo?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn GLKTextureLoader::texture_with_cg_image_options_queue_async(Self, @CoreGraphics.CGImage, options? : @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSNumber], queue? : @Dispatch.DispatchQueue) -> GLKTextureInfo? raise @Objc2Runtime.CocoaError
+pub fn GLKTextureLoader::texture_with_cg_image_options_queue_raw(Self, @CoreGraphics.CGImage, @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSNumber]?, @Dispatch.DispatchQueue?, @Objc2Runtime.Block) -> Unit
+pub fn GLKTextureLoader::texture_with_contents_of_data(@Foundation.NSData, options? : @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSNumber]) -> GLKTextureInfo raise @Objc2Runtime.CocoaError
+pub fn GLKTextureLoader::texture_with_contents_of_data_options_queue(Self, @Foundation.NSData, @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSNumber]?, @Dispatch.DispatchQueue?, (GLKTextureInfo?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn GLKTextureLoader::texture_with_contents_of_data_options_queue_async(Self, @Foundation.NSData, options? : @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSNumber], queue? : @Dispatch.DispatchQueue) -> GLKTextureInfo? raise @Objc2Runtime.CocoaError
+pub fn GLKTextureLoader::texture_with_contents_of_data_options_queue_raw(Self, @Foundation.NSData, @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSNumber]?, @Dispatch.DispatchQueue?, @Objc2Runtime.Block) -> Unit
+pub fn[S : @Foundation.ToNSString] GLKTextureLoader::texture_with_contents_of_file(S, options? : @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSNumber]) -> GLKTextureInfo raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] GLKTextureLoader::texture_with_contents_of_file_options_queue(Self, S, @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSNumber]?, @Dispatch.DispatchQueue?, (GLKTextureInfo?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn[S : @Foundation.ToNSString] GLKTextureLoader::texture_with_contents_of_file_options_queue_async(Self, S, options? : @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSNumber], queue? : @Dispatch.DispatchQueue) -> GLKTextureInfo? raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] GLKTextureLoader::texture_with_contents_of_file_options_queue_raw(Self, S, @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSNumber]?, @Dispatch.DispatchQueue?, @Objc2Runtime.Block) -> Unit
+pub fn GLKTextureLoader::texture_with_contents_of_url(@Foundation.NSURL, options? : @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSNumber]) -> GLKTextureInfo raise @Objc2Runtime.CocoaError
+pub fn GLKTextureLoader::texture_with_contents_of_url_options_queue(Self, @Foundation.NSURL, @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSNumber]?, @Dispatch.DispatchQueue?, (GLKTextureInfo?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn GLKTextureLoader::texture_with_contents_of_url_options_queue_async(Self, @Foundation.NSURL, options? : @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSNumber], queue? : @Dispatch.DispatchQueue) -> GLKTextureInfo? raise @Objc2Runtime.CocoaError
+pub fn GLKTextureLoader::texture_with_contents_of_url_options_queue_raw(Self, @Foundation.NSURL, @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSNumber]?, @Dispatch.DispatchQueue?, @Objc2Runtime.Block) -> Unit
+pub fn[S : @Foundation.ToNSString] GLKTextureLoader::texture_with_name(S, scale_factor~ : Double, bundle? : @Foundation.NSBundle, options? : @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSNumber]) -> GLKTextureInfo raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] GLKTextureLoader::texture_with_name_scale_factor(Self, S, Double, bundle~ : @Foundation.NSBundle?, options~ : @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSNumber]?, queue~ : @Dispatch.DispatchQueue?, completion_handler~ : (GLKTextureInfo?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn[S : @Foundation.ToNSString] GLKTextureLoader::texture_with_name_scale_factor_bundle_options_queue_async(Self, S, Double, bundle? : @Foundation.NSBundle, options? : @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSNumber], queue? : @Dispatch.DispatchQueue) -> GLKTextureInfo? raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] GLKTextureLoader::texture_with_name_scale_factor_bundle_options_queue_raw(Self, S, Double, @Foundation.NSBundle?, @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSNumber]?, @Dispatch.DispatchQueue?, @Objc2Runtime.Block) -> Unit
+pub fn GLKTextureLoader::to_string(Self) -> String
+pub fn GLKTextureLoader::use_stored_accessor() -> Bool
+pub fn GLKTextureLoader::version() -> Int64
+pub impl Eq for GLKTextureLoader
+pub impl Hash for GLKTextureLoader
+pub impl Show for GLKTextureLoader
+pub impl @Foundation.IsNSObject for GLKTextureLoader
+pub impl IsGLKTextureLoader for GLKTextureLoader
+pub impl @Objc2Runtime.ObjCObject for GLKTextureLoader
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct GLKTextureLoaderError(UInt32)
+pub fn GLKTextureLoaderError::alpha_premultiplication_failure() -> Self
+pub fn GLKTextureLoaderError::compare(Self, Self) -> Int32
+pub fn GLKTextureLoaderError::compressed_texture_upload() -> Self
+pub fn GLKTextureLoaderError::cube_map_invalid_num_files() -> Self
+pub fn GLKTextureLoaderError::data_preprocessing_failure() -> Self
+pub fn GLKTextureLoaderError::equal(Self, Self) -> Bool
+pub fn GLKTextureLoaderError::file_or_url_not_found() -> Self
+pub fn GLKTextureLoaderError::from_raw(Int64) -> Self
+pub fn GLKTextureLoaderError::hash(Self) -> Int32
+pub fn GLKTextureLoaderError::hash_combine(Self, Hasher) -> Unit
+pub fn GLKTextureLoaderError::incompatible_format_srgb() -> Self
+pub fn GLKTextureLoaderError::invalid_cg_image() -> Self
+pub fn GLKTextureLoaderError::invalid_eagl_context() -> Self
+pub fn GLKTextureLoaderError::invalid_ns_data() -> Self
+pub fn GLKTextureLoaderError::mipmap_unsupported() -> Self
+pub fn GLKTextureLoaderError::not_equal(Self, Self) -> Bool
+pub fn GLKTextureLoaderError::op_ge(Self, Self) -> Bool
+pub fn GLKTextureLoaderError::op_gt(Self, Self) -> Bool
+pub fn GLKTextureLoaderError::op_le(Self, Self) -> Bool
+pub fn GLKTextureLoaderError::op_lt(Self, Self) -> Bool
+pub fn GLKTextureLoaderError::output(Self, &Logger) -> Unit
+pub fn GLKTextureLoaderError::pvr_atlas_unsupported() -> Self
+pub fn GLKTextureLoaderError::reorientation_failure() -> Self
+pub fn GLKTextureLoaderError::to_raw(Self) -> Int64
+pub fn GLKTextureLoaderError::to_repr(Self) -> @debug.Repr
+pub fn GLKTextureLoaderError::to_string(Self) -> String
+pub fn GLKTextureLoaderError::uncompressed_texture_upload() -> Self
+pub fn GLKTextureLoaderError::unknown_file_type() -> Self
+pub fn GLKTextureLoaderError::unknown_path_type() -> Self
+pub fn GLKTextureLoaderError::unsupported_bit_depth() -> Self
+pub fn GLKTextureLoaderError::unsupported_cube_map_dimensions() -> Self
+pub fn GLKTextureLoaderError::unsupported_orientation() -> Self
+pub fn GLKTextureLoaderError::unsupported_pvr_format() -> Self
+pub fn GLKTextureLoaderError::unsupported_texture_target() -> Self
+pub impl Show for GLKTextureLoaderError
+pub impl @Objc2Runtime.CEnum for GLKTextureLoaderError
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct GLKTextureTarget(UInt32)
+pub fn GLKTextureTarget::compare(Self, Self) -> Int32
+pub fn GLKTextureTarget::ct() -> Self
+pub fn GLKTextureTarget::cube_map() -> Self
+pub fn GLKTextureTarget::equal(Self, Self) -> Bool
+pub fn GLKTextureTarget::from_raw(Int64) -> Self
+pub fn GLKTextureTarget::hash(Self) -> Int32
+pub fn GLKTextureTarget::hash_combine(Self, Hasher) -> Unit
+pub fn GLKTextureTarget::not_equal(Self, Self) -> Bool
+pub fn GLKTextureTarget::op_ge(Self, Self) -> Bool
+pub fn GLKTextureTarget::op_gt(Self, Self) -> Bool
+pub fn GLKTextureTarget::op_le(Self, Self) -> Bool
+pub fn GLKTextureTarget::op_lt(Self, Self) -> Bool
+pub fn GLKTextureTarget::output(Self, &Logger) -> Unit
+pub fn GLKTextureTarget::target2_d() -> Self
+pub fn GLKTextureTarget::to_raw(Self) -> Int64
+pub fn GLKTextureTarget::to_repr(Self) -> @debug.Repr
+pub fn GLKTextureTarget::to_string(Self) -> String
+pub impl Show for GLKTextureTarget
+pub impl @Objc2Runtime.CEnum for GLKTextureTarget
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct GLKVertexAttrib(Int32)
+pub fn GLKVertexAttrib::color() -> Self
+pub fn GLKVertexAttrib::compare(Self, Self) -> Int32
+pub fn GLKVertexAttrib::equal(Self, Self) -> Bool
+pub fn GLKVertexAttrib::from_raw(Int64) -> Self
+pub fn GLKVertexAttrib::hash(Self) -> Int32
+pub fn GLKVertexAttrib::hash_combine(Self, Hasher) -> Unit
+pub fn GLKVertexAttrib::normal() -> Self
+pub fn GLKVertexAttrib::not_equal(Self, Self) -> Bool
+pub fn GLKVertexAttrib::op_ge(Self, Self) -> Bool
+pub fn GLKVertexAttrib::op_gt(Self, Self) -> Bool
+pub fn GLKVertexAttrib::op_le(Self, Self) -> Bool
+pub fn GLKVertexAttrib::op_lt(Self, Self) -> Bool
+pub fn GLKVertexAttrib::output(Self, &Logger) -> Unit
+pub fn GLKVertexAttrib::position() -> Self
+pub fn GLKVertexAttrib::tex_coord0() -> Self
+pub fn GLKVertexAttrib::tex_coord1() -> Self
+pub fn GLKVertexAttrib::to_raw(Self) -> Int64
+pub fn GLKVertexAttrib::to_repr(Self) -> @debug.Repr
+pub fn GLKVertexAttrib::to_string(Self) -> String
+pub impl Show for GLKVertexAttrib
+pub impl @Objc2Runtime.CEnum for GLKVertexAttrib
+
+pub struct GLKView(@Objc2Runtime.Object)
+pub fn GLKView::access_instance_variables_directly() -> Bool
+pub fn GLKView::add_keyframe_with_relative_start_time(Double, relative_duration~ : Double, animations~ : () -> Unit) -> Unit
+pub fn GLKView::add_keyframe_with_relative_start_time_raw(Double, relative_duration~ : Double, animations~ : @Objc2Runtime.Block) -> Unit
+pub fn GLKView::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn GLKView::alloc() -> Self
+pub fn GLKView::alloc_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn GLKView::animate_keyframes_with_duration(Double, delay~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewKeyframeAnimationOptions], animations~ : () -> Unit, completion~ : (Bool) -> Unit) -> Unit
+pub async fn GLKView::animate_keyframes_with_duration_async(Double, delay~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewKeyframeAnimationOptions], animations~ : () -> Unit) -> Bool raise @Objc2Runtime.CocoaError
+pub fn GLKView::animate_keyframes_with_duration_raw(Double, delay~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewKeyframeAnimationOptions], animations~ : @Objc2Runtime.Block, completion~ : @Objc2Runtime.Block) -> Unit
+pub fn GLKView::animate_with_duration(Double, animations~ : () -> Unit) -> Unit
+pub async fn GLKView::animate_with_duration_animations_async(Double, () -> Unit) -> Bool raise @Objc2Runtime.CocoaError
+pub fn GLKView::animate_with_duration_animations_completion(Double, () -> Unit, (Bool) -> Unit) -> Unit
+pub fn GLKView::animate_with_duration_animations_completion_raw(Double, @Objc2Runtime.Block, @Objc2Runtime.Block) -> Unit
+pub fn GLKView::animate_with_duration_delay(Double, Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : () -> Unit, completion~ : (Bool) -> Unit) -> Unit
+pub async fn GLKView::animate_with_duration_delay_options_animations_async(Double, Double, @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], () -> Unit) -> Bool raise @Objc2Runtime.CocoaError
+pub fn GLKView::animate_with_duration_delay_raw(Double, Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : @Objc2Runtime.Block, completion~ : @Objc2Runtime.Block) -> Unit
+pub fn GLKView::animate_with_duration_delay_using_spring_with_damping(Double, Double, Double, initial_spring_velocity~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : () -> Unit, completion~ : (Bool) -> Unit) -> Unit
+pub async fn GLKView::animate_with_duration_delay_using_spring_with_damping_initial_spring_velocity_options_animations_async(Double, Double, Double, Double, @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], () -> Unit) -> Bool raise @Objc2Runtime.CocoaError
+pub fn GLKView::animate_with_duration_delay_using_spring_with_damping_raw(Double, Double, Double, initial_spring_velocity~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : @Objc2Runtime.Block, completion~ : @Objc2Runtime.Block) -> Unit
+pub fn GLKView::animate_with_duration_raw(Double, animations~ : @Objc2Runtime.Block) -> Unit
+pub fn GLKView::animate_with_spring_duration(Double, bounce~ : Double, initial_spring_velocity~ : Double, delay~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : () -> Unit, completion~ : (Bool) -> Unit) -> Unit
+pub async fn GLKView::animate_with_spring_duration_async(Double, bounce~ : Double, initial_spring_velocity~ : Double, delay~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : () -> Unit) -> Bool raise @Objc2Runtime.CocoaError
+pub fn GLKView::animate_with_spring_duration_raw(Double, bounce~ : Double, initial_spring_velocity~ : Double, delay~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : @Objc2Runtime.Block, completion~ : @Objc2Runtime.Block) -> Unit
+pub fn GLKView::appearance() -> Self
+pub fn GLKView::appearance_for_trait_collection(@UIKit.UITraitCollection) -> Self
+pub fn GLKView::appearance_for_trait_collection_when_contained_in_instances_of_classes(@UIKit.UITraitCollection, @Foundation.NSArray) -> Self
+pub fn GLKView::appearance_when_contained_in_instances_of_classes(@Foundation.NSArray) -> Self
+pub fn GLKView::are_animations_enabled() -> Bool
+pub fn GLKView::as_glkview(Self) -> Self
+pub fn GLKView::as_nscoding(Self) -> @Foundation.NSCoding
+pub fn GLKView::as_nsobject(Self) -> @Foundation.NSObject
+pub fn GLKView::as_object(Self) -> @Objc2Runtime.Object
+pub fn GLKView::as_uiresponder(Self) -> @UIKit.UIResponder
+pub fn GLKView::as_uiview(Self) -> @UIKit.UIView
+pub fn[S : @Foundation.ToNSString] GLKView::automatically_notifies_observers_for_key(S) -> Bool
+pub fn GLKView::begin_animations(@Foundation.NSString?, context~ : Bytes) -> Unit
+pub fn GLKView::bind_drawable(Self) -> Unit
+pub fn GLKView::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn GLKView::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] GLKView::cast(S) -> Self?
+pub fn GLKView::class() -> @Objc2Runtime.Class
+pub fn GLKView::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn GLKView::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn[S : @Foundation.ToNSString] GLKView::clear_text_input_context_identifier(S) -> Unit
+pub fn GLKView::commit_animations() -> Unit
+pub fn GLKView::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn GLKView::context(Self) -> @OpenGLES.EAGLContext
+pub fn GLKView::debug_description() -> String?
+pub fn GLKView::delegate(Self) -> GLKViewDelegate?
+pub fn GLKView::delete_drawable(Self) -> Unit
+pub fn GLKView::description() -> String?
+pub fn GLKView::display(Self) -> Unit
+pub fn GLKView::drawable_color_format(Self) -> GLKViewDrawableColorFormat
+pub fn GLKView::drawable_depth_format(Self) -> GLKViewDrawableDepthFormat
+pub fn GLKView::drawable_height(Self) -> Int64
+pub fn GLKView::drawable_multisample(Self) -> GLKViewDrawableMultisample
+pub fn GLKView::drawable_stencil_format(Self) -> GLKViewDrawableStencilFormat
+pub fn GLKView::drawable_width(Self) -> Int64
+pub fn GLKView::enable_set_needs_display(Self) -> Bool
+pub fn GLKView::equal(Self, Self) -> Bool
+pub fn GLKView::from_object(@Objc2Runtime.Object) -> Self
+pub fn GLKView::hash() -> UInt64
+pub fn GLKView::hash_combine(Self, Hasher) -> Unit
+pub fn GLKView::inherited_animation_duration() -> Double
+pub fn GLKView::init(Self) -> Self
+pub fn GLKView::init_with_coder(Self, @Foundation.NSCoder) -> Self?
+pub fn GLKView::init_with_frame(Self, @CoreFoundation.CGRect) -> Self
+pub fn GLKView::init_with_frame_context(Self, @CoreFoundation.CGRect, @OpenGLES.EAGLContext) -> Self
+pub fn GLKView::initialize() -> Unit
+pub fn GLKView::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn GLKView::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn GLKView::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] GLKView::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn GLKView::layer_class() -> @Objc2Runtime.Class
+pub fn GLKView::load() -> Unit
+pub fn GLKView::modify_animations_with_repeat_count(Double, autoreverses~ : Bool, animations~ : () -> Unit) -> Unit
+pub fn GLKView::modify_animations_with_repeat_count_raw(Double, autoreverses~ : Bool, animations~ : @Objc2Runtime.Block) -> Unit
+pub fn GLKView::mtm(Self) -> @Objc2Runtime.MainThreadMarker
+pub fn GLKView::new() -> Self
+pub fn GLKView::new_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn GLKView::new_with_coder(@Foundation.NSCoder) -> Self?
+pub fn GLKView::new_with_frame(@CoreFoundation.CGRect) -> Self
+pub fn GLKView::new_with_frame_context(@CoreFoundation.CGRect, @OpenGLES.EAGLContext) -> Self
+pub fn GLKView::not_equal(Self, Self) -> Bool
+pub fn GLKView::output(Self, &Logger) -> Unit
+pub fn GLKView::perform_system_animation(@UIKit.UISystemAnimation, on_views~ : @Foundation.NSArrayOf[@UIKit.UIView], options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : () -> Unit, completion~ : (Bool) -> Unit) -> Unit
+pub async fn GLKView::perform_system_animation_async(@UIKit.UISystemAnimation, on_views~ : @Foundation.NSArrayOf[@UIKit.UIView], options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : () -> Unit) -> Bool raise @Objc2Runtime.CocoaError
+pub fn GLKView::perform_system_animation_raw(@UIKit.UISystemAnimation, on_views~ : @Foundation.NSArrayOf[@UIKit.UIView], options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : @Objc2Runtime.Block, completion~ : @Objc2Runtime.Block) -> Unit
+pub fn GLKView::perform_without_animation(() -> Unit) -> Unit
+pub fn GLKView::perform_without_animation_raw(@Objc2Runtime.Block) -> Unit
+pub fn GLKView::requires_constraint_based_layout() -> Bool
+pub fn GLKView::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn GLKView::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn GLKView::set_animation_begins_from_current_state(Bool) -> Unit
+pub fn GLKView::set_animation_curve(@UIKit.UIViewAnimationCurve) -> Unit
+pub fn GLKView::set_animation_delay(Double) -> Unit
+pub fn GLKView::set_animation_delegate(@Foundation.NSObject?) -> Unit
+pub fn GLKView::set_animation_did_stop_selector(@Objc2Runtime.Sel?) -> Unit
+pub fn GLKView::set_animation_duration(Double) -> Unit
+pub fn GLKView::set_animation_repeat_autoreverses(Bool) -> Unit
+pub fn GLKView::set_animation_repeat_count(Double) -> Unit
+pub fn GLKView::set_animation_start_date(@Foundation.NSDate) -> Unit
+pub fn GLKView::set_animation_transition(@UIKit.UIViewAnimationTransition, for_view~ : @UIKit.UIView, cache~ : Bool) -> Unit
+pub fn GLKView::set_animation_will_start_selector(@Objc2Runtime.Sel?) -> Unit
+pub fn GLKView::set_animations_enabled(Bool) -> Unit
+pub fn GLKView::set_context(Self, @OpenGLES.EAGLContext) -> Unit
+pub fn GLKView::set_delegate(Self, GLKViewDelegate?) -> Unit
+pub fn GLKView::set_drawable_color_format(Self, GLKViewDrawableColorFormat) -> Unit
+pub fn GLKView::set_drawable_depth_format(Self, GLKViewDrawableDepthFormat) -> Unit
+pub fn GLKView::set_drawable_multisample(Self, GLKViewDrawableMultisample) -> Unit
+pub fn GLKView::set_drawable_stencil_format(Self, GLKViewDrawableStencilFormat) -> Unit
+pub fn GLKView::set_enable_set_needs_display(Self, Bool) -> Unit
+pub fn[S : @Foundation.ToNSString] GLKView::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn GLKView::set_version(Int64) -> Unit
+pub fn GLKView::snapshot(Self) -> @UIKit.UIImage
+pub fn GLKView::static_class() -> @Objc2Runtime.Class?
+pub fn GLKView::superclass() -> @Objc2Runtime.Class
+pub fn GLKView::tap(Self, (Self) -> Unit) -> Self
+pub fn GLKView::to_string(Self) -> String
+pub fn GLKView::transition_from_view(@UIKit.UIView, to_view~ : @UIKit.UIView, duration~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], completion~ : (Bool) -> Unit) -> Unit
+pub async fn GLKView::transition_from_view_async(@UIKit.UIView, to_view~ : @UIKit.UIView, duration~ : Double, options? : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions]) -> Bool raise @Objc2Runtime.CocoaError
+pub fn GLKView::transition_from_view_raw(@UIKit.UIView, to_view~ : @UIKit.UIView, duration~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], completion~ : @Objc2Runtime.Block) -> Unit
+pub fn GLKView::transition_with_view(@UIKit.UIView, duration~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : () -> Unit, completion~ : (Bool) -> Unit) -> Unit
+pub async fn GLKView::transition_with_view_async(@UIKit.UIView, duration~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : () -> Unit) -> Bool raise @Objc2Runtime.CocoaError
+pub fn GLKView::transition_with_view_raw(@UIKit.UIView, duration~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewAnimationOptions], animations~ : @Objc2Runtime.Block, completion~ : @Objc2Runtime.Block) -> Unit
+pub fn GLKView::use_stored_accessor() -> Bool
+pub fn GLKView::user_interface_layout_direction_for_semantic_content_attribute(@UIKit.UISemanticContentAttribute) -> @UIKit.UIUserInterfaceLayoutDirection
+pub fn GLKView::user_interface_layout_direction_for_semantic_content_attribute_relative_to_layout_direction(@UIKit.UISemanticContentAttribute, @UIKit.UIUserInterfaceLayoutDirection) -> @UIKit.UIUserInterfaceLayoutDirection
+pub fn GLKView::version() -> Int64
+pub impl Eq for GLKView
+pub impl Hash for GLKView
+pub impl Show for GLKView
+pub impl @Foundation.IsNSObject for GLKView
+pub impl IsGLKView for GLKView
+pub impl @Objc2Runtime.MainThreadOnly for GLKView
+pub impl @Objc2Runtime.ObjCObject for GLKView
+pub impl @UIKit.IsUIResponder for GLKView
+pub impl @UIKit.IsUIView for GLKView
+
+pub struct GLKViewController(@Objc2Runtime.Object)
+pub fn GLKViewController::access_instance_variables_directly() -> Bool
+pub fn GLKViewController::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn GLKViewController::alloc() -> Self
+pub fn GLKViewController::alloc_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn GLKViewController::as_glkviewcontroller(Self) -> Self
+pub fn GLKViewController::as_glkviewdelegate(Self) -> GLKViewDelegate
+pub fn GLKViewController::as_nscoding(Self) -> @Foundation.NSCoding
+pub fn GLKViewController::as_nsobject(Self) -> @Foundation.NSObject
+pub fn GLKViewController::as_object(Self) -> @Objc2Runtime.Object
+pub fn GLKViewController::as_uiresponder(Self) -> @UIKit.UIResponder
+pub fn GLKViewController::as_uiviewcontroller(Self) -> @UIKit.UIViewController
+pub fn GLKViewController::attempt_rotation_to_device_orientation() -> Unit
+pub fn[S : @Foundation.ToNSString] GLKViewController::automatically_notifies_observers_for_key(S) -> Bool
+pub fn GLKViewController::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn GLKViewController::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] GLKViewController::cast(S) -> Self?
+pub fn GLKViewController::class() -> @Objc2Runtime.Class
+pub fn GLKViewController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn GLKViewController::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn[S : @Foundation.ToNSString] GLKViewController::clear_text_input_context_identifier(S) -> Unit
+pub fn GLKViewController::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn GLKViewController::debug_description() -> String?
+pub fn GLKViewController::delegate(Self) -> GLKViewControllerDelegate?
+pub fn GLKViewController::description() -> String?
+pub fn GLKViewController::equal(Self, Self) -> Bool
+pub fn GLKViewController::frames_displayed(Self) -> Int64
+pub fn GLKViewController::frames_per_second(Self) -> Int64
+pub fn GLKViewController::from_object(@Objc2Runtime.Object) -> Self
+pub fn GLKViewController::hash() -> UInt64
+pub fn GLKViewController::hash_combine(Self, Hasher) -> Unit
+pub fn GLKViewController::init(Self) -> Self
+pub fn GLKViewController::init_with_coder(Self, @Foundation.NSCoder) -> Self?
+pub fn GLKViewController::init_with_nib_name(Self, nib_name_or_nil? : @Foundation.NSString, bundle? : @Foundation.NSBundle) -> Self
+pub fn GLKViewController::initialize() -> Unit
+pub fn GLKViewController::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn GLKViewController::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn GLKViewController::is_paused(Self) -> Bool
+pub fn GLKViewController::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] GLKViewController::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn GLKViewController::load() -> Unit
+pub fn GLKViewController::mtm(Self) -> @Objc2Runtime.MainThreadMarker
+pub fn GLKViewController::new() -> Self
+pub fn GLKViewController::new_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn GLKViewController::new_with_coder(@Foundation.NSCoder) -> Self?
+pub fn GLKViewController::new_with_nib_name(nib_name_or_nil? : @Foundation.NSString, bundle? : @Foundation.NSBundle) -> Self
+pub fn GLKViewController::not_equal(Self, Self) -> Bool
+pub fn GLKViewController::output(Self, &Logger) -> Unit
+pub fn GLKViewController::pause_on_will_resign_active(Self) -> Bool
+pub fn GLKViewController::preferred_frames_per_second(Self) -> Int64
+pub fn GLKViewController::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn GLKViewController::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn GLKViewController::resume_on_did_become_active(Self) -> Bool
+pub fn GLKViewController::set_delegate(Self, GLKViewControllerDelegate?) -> Unit
+pub fn[S : @Foundation.ToNSString] GLKViewController::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn GLKViewController::set_pause_on_will_resign_active(Self, Bool) -> Unit
+pub fn GLKViewController::set_paused(Self, Bool) -> Unit
+pub fn GLKViewController::set_preferred_frames_per_second(Self, Int64) -> Unit
+pub fn GLKViewController::set_resume_on_did_become_active(Self, Bool) -> Unit
+pub fn GLKViewController::set_version(Int64) -> Unit
+pub fn GLKViewController::static_class() -> @Objc2Runtime.Class?
+pub fn GLKViewController::superclass() -> @Objc2Runtime.Class
+pub fn GLKViewController::tap(Self, (Self) -> Unit) -> Self
+pub fn GLKViewController::time_since_first_resume(Self) -> Double
+pub fn GLKViewController::time_since_last_draw(Self) -> Double
+pub fn GLKViewController::time_since_last_resume(Self) -> Double
+pub fn GLKViewController::time_since_last_update(Self) -> Double
+pub fn GLKViewController::to_string(Self) -> String
+pub fn GLKViewController::use_stored_accessor() -> Bool
+pub fn GLKViewController::version() -> Int64
+pub impl Eq for GLKViewController
+pub impl Hash for GLKViewController
+pub impl Show for GLKViewController
+pub impl @Foundation.IsNSObject for GLKViewController
+pub impl IsGLKViewController for GLKViewController
+pub impl @Objc2Runtime.MainThreadOnly for GLKViewController
+pub impl @Objc2Runtime.ObjCObject for GLKViewController
+pub impl @UIKit.IsUIResponder for GLKViewController
+pub impl @UIKit.IsUIViewController for GLKViewController
+
+pub struct GLKViewControllerDelegate(@Objc2Runtime.Object)
+pub fn GLKViewControllerDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn GLKViewControllerDelegate::as_glkviewcontrollerdelegate(Self) -> Self
+pub fn GLKViewControllerDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] GLKViewControllerDelegate::cast(S) -> Self?
+pub fn GLKViewControllerDelegate::equal(Self, Self) -> Bool
+pub fn GLKViewControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn GLKViewControllerDelegate::glk_view_controller(Self, GLKViewController, will_pause~ : Bool) -> Unit
+pub fn GLKViewControllerDelegate::glk_view_controller_update(Self, GLKViewController) -> Unit
+pub fn GLKViewControllerDelegate::hash(Self) -> Int32
+pub fn GLKViewControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn GLKViewControllerDelegate::not_equal(Self, Self) -> Bool
+pub fn GLKViewControllerDelegate::on_glk_view_controller_update(@Objc2Runtime.ClassDecl, (Self, GLKViewController) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn GLKViewControllerDelegate::on_will_pause(@Objc2Runtime.ClassDecl, (Self, GLKViewController, Bool) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn GLKViewControllerDelegate::output(Self, &Logger) -> Unit
+pub fn GLKViewControllerDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn GLKViewControllerDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn GLKViewControllerDelegate::to_string(Self) -> String
+pub impl Eq for GLKViewControllerDelegate
+pub impl Hash for GLKViewControllerDelegate
+pub impl Show for GLKViewControllerDelegate
+pub impl IsGLKViewControllerDelegate for GLKViewControllerDelegate
+pub impl @Objc2Runtime.ObjCObject for GLKViewControllerDelegate
+
+pub struct GLKViewDelegate(@Objc2Runtime.Object)
+pub fn GLKViewDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn GLKViewDelegate::as_glkviewdelegate(Self) -> Self
+pub fn GLKViewDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] GLKViewDelegate::cast(S) -> Self?
+pub fn GLKViewDelegate::equal(Self, Self) -> Bool
+pub fn GLKViewDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn GLKViewDelegate::glk_view(Self, GLKView, draw_in_rect~ : @CoreFoundation.CGRect) -> Unit
+pub fn GLKViewDelegate::hash(Self) -> Int32
+pub fn GLKViewDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn GLKViewDelegate::not_equal(Self, Self) -> Bool
+pub fn GLKViewDelegate::on_draw_in_rect(@Objc2Runtime.ClassDecl, (Self, GLKView, @CoreFoundation.CGRect) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn GLKViewDelegate::output(Self, &Logger) -> Unit
+pub fn GLKViewDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn GLKViewDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn GLKViewDelegate::to_string(Self) -> String
+pub impl Eq for GLKViewDelegate
+pub impl Hash for GLKViewDelegate
+pub impl Show for GLKViewDelegate
+pub impl IsGLKViewDelegate for GLKViewDelegate
+pub impl @Objc2Runtime.ObjCObject for GLKViewDelegate
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct GLKViewDrawableColorFormat(Int32)
+pub fn GLKViewDrawableColorFormat::compare(Self, Self) -> Int32
+pub fn GLKViewDrawableColorFormat::equal(Self, Self) -> Bool
+pub fn GLKViewDrawableColorFormat::from_raw(Int64) -> Self
+pub fn GLKViewDrawableColorFormat::hash(Self) -> Int32
+pub fn GLKViewDrawableColorFormat::hash_combine(Self, Hasher) -> Unit
+pub fn GLKViewDrawableColorFormat::not_equal(Self, Self) -> Bool
+pub fn GLKViewDrawableColorFormat::op_ge(Self, Self) -> Bool
+pub fn GLKViewDrawableColorFormat::op_gt(Self, Self) -> Bool
+pub fn GLKViewDrawableColorFormat::op_le(Self, Self) -> Bool
+pub fn GLKViewDrawableColorFormat::op_lt(Self, Self) -> Bool
+pub fn GLKViewDrawableColorFormat::output(Self, &Logger) -> Unit
+pub fn GLKViewDrawableColorFormat::rgb565() -> Self
+pub fn GLKViewDrawableColorFormat::rgba8888() -> Self
+pub fn GLKViewDrawableColorFormat::srgba8888() -> Self
+pub fn GLKViewDrawableColorFormat::to_raw(Self) -> Int64
+pub fn GLKViewDrawableColorFormat::to_repr(Self) -> @debug.Repr
+pub fn GLKViewDrawableColorFormat::to_string(Self) -> String
+pub impl Show for GLKViewDrawableColorFormat
+pub impl @Objc2Runtime.CEnum for GLKViewDrawableColorFormat
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct GLKViewDrawableDepthFormat(Int32)
+pub fn GLKViewDrawableDepthFormat::compare(Self, Self) -> Int32
+pub fn GLKViewDrawableDepthFormat::equal(Self, Self) -> Bool
+pub fn GLKViewDrawableDepthFormat::format16() -> Self
+pub fn GLKViewDrawableDepthFormat::format24() -> Self
+pub fn GLKViewDrawableDepthFormat::from_raw(Int64) -> Self
+pub fn GLKViewDrawableDepthFormat::hash(Self) -> Int32
+pub fn GLKViewDrawableDepthFormat::hash_combine(Self, Hasher) -> Unit
+pub fn GLKViewDrawableDepthFormat::none() -> Self
+pub fn GLKViewDrawableDepthFormat::not_equal(Self, Self) -> Bool
+pub fn GLKViewDrawableDepthFormat::op_ge(Self, Self) -> Bool
+pub fn GLKViewDrawableDepthFormat::op_gt(Self, Self) -> Bool
+pub fn GLKViewDrawableDepthFormat::op_le(Self, Self) -> Bool
+pub fn GLKViewDrawableDepthFormat::op_lt(Self, Self) -> Bool
+pub fn GLKViewDrawableDepthFormat::output(Self, &Logger) -> Unit
+pub fn GLKViewDrawableDepthFormat::to_raw(Self) -> Int64
+pub fn GLKViewDrawableDepthFormat::to_repr(Self) -> @debug.Repr
+pub fn GLKViewDrawableDepthFormat::to_string(Self) -> String
+pub impl Show for GLKViewDrawableDepthFormat
+pub impl @Objc2Runtime.CEnum for GLKViewDrawableDepthFormat
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct GLKViewDrawableMultisample(Int32)
+pub fn GLKViewDrawableMultisample::compare(Self, Self) -> Int32
+pub fn GLKViewDrawableMultisample::equal(Self, Self) -> Bool
+pub fn GLKViewDrawableMultisample::from_raw(Int64) -> Self
+pub fn GLKViewDrawableMultisample::hash(Self) -> Int32
+pub fn GLKViewDrawableMultisample::hash_combine(Self, Hasher) -> Unit
+pub fn GLKViewDrawableMultisample::multisample4_x() -> Self
+pub fn GLKViewDrawableMultisample::none() -> Self
+pub fn GLKViewDrawableMultisample::not_equal(Self, Self) -> Bool
+pub fn GLKViewDrawableMultisample::op_ge(Self, Self) -> Bool
+pub fn GLKViewDrawableMultisample::op_gt(Self, Self) -> Bool
+pub fn GLKViewDrawableMultisample::op_le(Self, Self) -> Bool
+pub fn GLKViewDrawableMultisample::op_lt(Self, Self) -> Bool
+pub fn GLKViewDrawableMultisample::output(Self, &Logger) -> Unit
+pub fn GLKViewDrawableMultisample::to_raw(Self) -> Int64
+pub fn GLKViewDrawableMultisample::to_repr(Self) -> @debug.Repr
+pub fn GLKViewDrawableMultisample::to_string(Self) -> String
+pub impl Show for GLKViewDrawableMultisample
+pub impl @Objc2Runtime.CEnum for GLKViewDrawableMultisample
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct GLKViewDrawableStencilFormat(Int32)
+pub fn GLKViewDrawableStencilFormat::compare(Self, Self) -> Int32
+pub fn GLKViewDrawableStencilFormat::equal(Self, Self) -> Bool
+pub fn GLKViewDrawableStencilFormat::format8() -> Self
+pub fn GLKViewDrawableStencilFormat::from_raw(Int64) -> Self
+pub fn GLKViewDrawableStencilFormat::hash(Self) -> Int32
+pub fn GLKViewDrawableStencilFormat::hash_combine(Self, Hasher) -> Unit
+pub fn GLKViewDrawableStencilFormat::none() -> Self
+pub fn GLKViewDrawableStencilFormat::not_equal(Self, Self) -> Bool
+pub fn GLKViewDrawableStencilFormat::op_ge(Self, Self) -> Bool
+pub fn GLKViewDrawableStencilFormat::op_gt(Self, Self) -> Bool
+pub fn GLKViewDrawableStencilFormat::op_le(Self, Self) -> Bool
+pub fn GLKViewDrawableStencilFormat::op_lt(Self, Self) -> Bool
+pub fn GLKViewDrawableStencilFormat::output(Self, &Logger) -> Unit
+pub fn GLKViewDrawableStencilFormat::to_raw(Self) -> Int64
+pub fn GLKViewDrawableStencilFormat::to_repr(Self) -> @debug.Repr
+pub fn GLKViewDrawableStencilFormat::to_string(Self) -> String
+pub impl Show for GLKViewDrawableStencilFormat
+pub impl @Objc2Runtime.CEnum for GLKViewDrawableStencilFormat
+
+// Type aliases
+pub using @Objc2Runtime {type CFType}
+
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsGLKBaseEffect {
+  fn as_glkbaseeffect(Self) -> GLKBaseEffect
+}
+
+pub(open) trait IsGLKEffectProperty {
+  fn as_glkeffectproperty(Self) -> GLKEffectProperty
+}
+
+pub(open) trait IsGLKEffectPropertyFog {
+  fn as_glkeffectpropertyfog(Self) -> GLKEffectPropertyFog
+}
+
+pub(open) trait IsGLKEffectPropertyLight {
+  fn as_glkeffectpropertylight(Self) -> GLKEffectPropertyLight
+}
+
+pub(open) trait IsGLKEffectPropertyMaterial {
+  fn as_glkeffectpropertymaterial(Self) -> GLKEffectPropertyMaterial
+}
+
+pub(open) trait IsGLKEffectPropertyTexture {
+  fn as_glkeffectpropertytexture(Self) -> GLKEffectPropertyTexture
+}
+
+pub(open) trait IsGLKEffectPropertyTransform {
+  fn as_glkeffectpropertytransform(Self) -> GLKEffectPropertyTransform
+}
+
+pub(open) trait IsGLKMesh {
+  fn as_glkmesh(Self) -> GLKMesh
+}
+
+pub(open) trait IsGLKMeshBuffer {
+  fn as_glkmeshbuffer(Self) -> GLKMeshBuffer
+}
+
+pub(open) trait IsGLKMeshBufferAllocator {
+  fn as_glkmeshbufferallocator(Self) -> GLKMeshBufferAllocator
+}
+
+pub(open) trait IsGLKNamedEffect {
+  fn as_glknamedeffect(Self) -> GLKNamedEffect
+}
+
+pub(open) trait IsGLKReflectionMapEffect {
+  fn as_glkreflectionmapeffect(Self) -> GLKReflectionMapEffect
+}
+
+pub(open) trait IsGLKSkyboxEffect {
+  fn as_glkskyboxeffect(Self) -> GLKSkyboxEffect
+}
+
+pub(open) trait IsGLKSubmesh {
+  fn as_glksubmesh(Self) -> GLKSubmesh
+}
+
+pub(open) trait IsGLKTextureInfo {
+  fn as_glktextureinfo(Self) -> GLKTextureInfo
+}
+
+pub(open) trait IsGLKTextureLoader {
+  fn as_glktextureloader(Self) -> GLKTextureLoader
+}
+
+pub(open) trait IsGLKView {
+  fn as_glkview(Self) -> GLKView
+}
+
+pub(open) trait IsGLKViewController {
+  fn as_glkviewcontroller(Self) -> GLKViewController
+}
+
+pub(open) trait IsGLKViewControllerDelegate {
+  fn as_glkviewcontrollerdelegate(Self) -> GLKViewControllerDelegate
+}
+
+pub(open) trait IsGLKViewDelegate {
+  fn as_glkviewdelegate(Self) -> GLKViewDelegate
+}

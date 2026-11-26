@@ -1,0 +1,737 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/ShazamKit"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/objc2/AVFAudio",
+  "opraying/objc2/AVFoundation",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Objc2Runtime",
+  "opraying/objc2/UniformTypeIdentifiers",
+}
+
+// Values
+pub const SHErrorCodeAudioDiscontinuity : Int64 = 101
+
+pub const SHErrorCodeCustomCatalogInvalid : Int64 = 300
+
+pub const SHErrorCodeCustomCatalogInvalidURL : Int64 = 301
+
+pub const SHErrorCodeInternalError : Int64 = 500
+
+pub const SHErrorCodeInvalidAudioFormat : Int64 = 100
+
+pub const SHErrorCodeMatchAttemptFailed : Int64 = 202
+
+pub const SHErrorCodeMediaItemFetchFailed : Int64 = 600
+
+pub const SHErrorCodeMediaLibrarySyncFailed : Int64 = 400
+
+pub const SHErrorCodeSignatureDurationInvalid : Int64 = 201
+
+pub const SHErrorCodeSignatureInvalid : Int64 = 200
+
+pub fn sh_error_domain() -> String?
+
+pub fn sh_media_item_apple_music_id() -> String?
+
+pub fn sh_media_item_apple_music_url() -> String?
+
+pub fn sh_media_item_artist() -> String?
+
+pub fn sh_media_item_artwork_url() -> String?
+
+pub fn sh_media_item_confidence() -> String?
+
+pub fn sh_media_item_creation_date() -> String?
+
+pub fn sh_media_item_explicit_content() -> String?
+
+pub fn sh_media_item_frequency_skew() -> String?
+
+pub fn sh_media_item_frequency_skew_ranges() -> String?
+
+pub fn sh_media_item_genres() -> String?
+
+pub fn sh_media_item_isrc() -> String?
+
+pub fn sh_media_item_match_offset() -> String?
+
+pub fn sh_media_item_shazam_id() -> String?
+
+pub fn sh_media_item_subtitle() -> String?
+
+pub fn sh_media_item_time_ranges() -> String?
+
+pub fn sh_media_item_title() -> String?
+
+pub fn sh_media_item_video_url() -> String?
+
+pub fn sh_media_item_web_url() -> String?
+
+pub fn ut_type_sh_custom_catalog_content_type() -> @UniformTypeIdentifiers.UTType
+
+pub fn ut_type_sh_signature_content_type() -> @UniformTypeIdentifiers.UTType
+
+// Errors
+
+// Types and methods
+pub struct SHCatalog(@Objc2Runtime.Object)
+pub fn SHCatalog::access_instance_variables_directly() -> Bool
+pub fn SHCatalog::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SHCatalog::alloc() -> Self
+pub fn SHCatalog::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SHCatalog::as_object(Self) -> @Objc2Runtime.Object
+pub fn SHCatalog::as_shcatalog(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SHCatalog::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SHCatalog::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SHCatalog::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SHCatalog::cast(S) -> Self?
+pub fn SHCatalog::class() -> @Objc2Runtime.Class
+pub fn SHCatalog::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SHCatalog::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SHCatalog::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SHCatalog::debug_description() -> String?
+pub fn SHCatalog::description() -> String?
+pub fn SHCatalog::equal(Self, Self) -> Bool
+pub fn SHCatalog::from_object(@Objc2Runtime.Object) -> Self
+pub fn SHCatalog::hash() -> UInt64
+pub fn SHCatalog::hash_combine(Self, Hasher) -> Unit
+pub fn SHCatalog::initialize() -> Unit
+pub fn SHCatalog::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SHCatalog::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SHCatalog::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SHCatalog::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SHCatalog::load() -> Unit
+pub fn SHCatalog::maximum_query_signature_duration(Self) -> Double
+pub fn SHCatalog::minimum_query_signature_duration(Self) -> Double
+pub fn SHCatalog::not_equal(Self, Self) -> Bool
+pub fn SHCatalog::output(Self, &Logger) -> Unit
+pub fn SHCatalog::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SHCatalog::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] SHCatalog::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SHCatalog::set_version(Int64) -> Unit
+pub fn SHCatalog::static_class() -> @Objc2Runtime.Class?
+pub fn SHCatalog::superclass() -> @Objc2Runtime.Class
+pub fn SHCatalog::tap(Self, (Self) -> Unit) -> Self
+pub fn SHCatalog::to_string(Self) -> String
+pub fn SHCatalog::use_stored_accessor() -> Bool
+pub fn SHCatalog::version() -> Int64
+pub impl Eq for SHCatalog
+pub impl Hash for SHCatalog
+pub impl Show for SHCatalog
+pub impl @Foundation.IsNSObject for SHCatalog
+pub impl @Objc2Runtime.ObjCObject for SHCatalog
+pub impl IsSHCatalog for SHCatalog
+
+pub struct SHCustomCatalog(@Objc2Runtime.Object)
+pub fn SHCustomCatalog::access_instance_variables_directly() -> Bool
+pub fn SHCustomCatalog::add_custom_catalog_from_url(Self, @Foundation.NSURL) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SHCustomCatalog::add_reference_signature(Self, SHSignature, representing_media_items~ : @Foundation.NSArrayOf[SHMediaItem]) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SHCustomCatalog::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SHCustomCatalog::alloc() -> Self
+pub fn SHCustomCatalog::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SHCustomCatalog::as_object(Self) -> @Objc2Runtime.Object
+pub fn SHCustomCatalog::as_shcatalog(Self) -> SHCatalog
+pub fn SHCustomCatalog::as_shcustomcatalog(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SHCustomCatalog::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SHCustomCatalog::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SHCustomCatalog::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SHCustomCatalog::cast(S) -> Self?
+pub fn SHCustomCatalog::class() -> @Objc2Runtime.Class
+pub fn SHCustomCatalog::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SHCustomCatalog::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SHCustomCatalog::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SHCustomCatalog::data_representation(Self) -> @Foundation.NSData raise @Objc2Runtime.CocoaError
+pub fn SHCustomCatalog::data_representation_available() -> Bool
+pub fn SHCustomCatalog::debug_description() -> String?
+pub fn SHCustomCatalog::description() -> String?
+pub fn SHCustomCatalog::equal(Self, Self) -> Bool
+pub fn SHCustomCatalog::from_object(@Objc2Runtime.Object) -> Self
+pub fn SHCustomCatalog::hash() -> UInt64
+pub fn SHCustomCatalog::hash_combine(Self, Hasher) -> Unit
+pub fn SHCustomCatalog::init(Self) -> Self
+pub fn SHCustomCatalog::init_with_data_representation(Self, @Foundation.NSData) -> Self raise @Objc2Runtime.CocoaError
+pub fn SHCustomCatalog::init_with_data_representation_available() -> Bool
+pub fn SHCustomCatalog::initialize() -> Unit
+pub fn SHCustomCatalog::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SHCustomCatalog::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SHCustomCatalog::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SHCustomCatalog::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SHCustomCatalog::load() -> Unit
+pub fn SHCustomCatalog::new() -> Self
+pub fn SHCustomCatalog::new_with_data_representation(@Foundation.NSData) -> Self raise @Objc2Runtime.CocoaError
+pub fn SHCustomCatalog::new_with_data_representation_available() -> Bool
+pub fn SHCustomCatalog::not_equal(Self, Self) -> Bool
+pub fn SHCustomCatalog::output(Self, &Logger) -> Unit
+pub fn SHCustomCatalog::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SHCustomCatalog::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] SHCustomCatalog::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SHCustomCatalog::set_version(Int64) -> Unit
+pub fn SHCustomCatalog::static_class() -> @Objc2Runtime.Class?
+pub fn SHCustomCatalog::superclass() -> @Objc2Runtime.Class
+pub fn SHCustomCatalog::tap(Self, (Self) -> Unit) -> Self
+pub fn SHCustomCatalog::to_string(Self) -> String
+pub fn SHCustomCatalog::use_stored_accessor() -> Bool
+pub fn SHCustomCatalog::version() -> Int64
+pub fn SHCustomCatalog::write_to_url(Self, @Foundation.NSURL) -> Unit raise @Objc2Runtime.CocoaError
+pub impl Eq for SHCustomCatalog
+pub impl Hash for SHCustomCatalog
+pub impl Show for SHCustomCatalog
+pub impl @Foundation.IsNSObject for SHCustomCatalog
+pub impl @Objc2Runtime.ObjCObject for SHCustomCatalog
+pub impl IsSHCatalog for SHCustomCatalog
+pub impl IsSHCustomCatalog for SHCustomCatalog
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct SHErrorCode(Int64)
+pub fn SHErrorCode::audio_discontinuity() -> Self
+pub fn SHErrorCode::compare(Self, Self) -> Int32
+pub fn SHErrorCode::custom_catalog_invalid() -> Self
+pub fn SHErrorCode::custom_catalog_invalid_url() -> Self
+pub fn SHErrorCode::equal(Self, Self) -> Bool
+pub fn SHErrorCode::from_raw(Int64) -> Self
+pub fn SHErrorCode::hash(Self) -> Int32
+pub fn SHErrorCode::hash_combine(Self, Hasher) -> Unit
+pub fn SHErrorCode::internal_error() -> Self
+pub fn SHErrorCode::invalid_audio_format() -> Self
+pub fn SHErrorCode::match_attempt_failed() -> Self
+pub fn SHErrorCode::media_item_fetch_failed() -> Self
+pub fn SHErrorCode::media_library_sync_failed() -> Self
+pub fn SHErrorCode::not_equal(Self, Self) -> Bool
+pub fn SHErrorCode::op_ge(Self, Self) -> Bool
+pub fn SHErrorCode::op_gt(Self, Self) -> Bool
+pub fn SHErrorCode::op_le(Self, Self) -> Bool
+pub fn SHErrorCode::op_lt(Self, Self) -> Bool
+pub fn SHErrorCode::output(Self, &Logger) -> Unit
+pub fn SHErrorCode::signature_duration_invalid() -> Self
+pub fn SHErrorCode::signature_invalid() -> Self
+pub fn SHErrorCode::to_raw(Self) -> Int64
+pub fn SHErrorCode::to_repr(Self) -> @debug.Repr
+pub fn SHErrorCode::to_string(Self) -> String
+pub impl Show for SHErrorCode
+pub impl @Objc2Runtime.CEnum for SHErrorCode
+
+pub struct SHMatch(@Objc2Runtime.Object)
+pub fn SHMatch::access_instance_variables_directly() -> Bool
+pub fn SHMatch::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SHMatch::alloc() -> Self
+pub fn SHMatch::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SHMatch::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn SHMatch::as_object(Self) -> @Objc2Runtime.Object
+pub fn SHMatch::as_shmatch(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SHMatch::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SHMatch::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SHMatch::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SHMatch::cast(S) -> Self?
+pub fn SHMatch::class() -> @Objc2Runtime.Class
+pub fn SHMatch::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SHMatch::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SHMatch::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SHMatch::debug_description() -> String?
+pub fn SHMatch::description() -> String?
+pub fn SHMatch::equal(Self, Self) -> Bool
+pub fn SHMatch::from_object(@Objc2Runtime.Object) -> Self
+pub fn SHMatch::hash() -> UInt64
+pub fn SHMatch::hash_combine(Self, Hasher) -> Unit
+pub fn SHMatch::initialize() -> Unit
+pub fn SHMatch::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SHMatch::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SHMatch::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SHMatch::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SHMatch::load() -> Unit
+pub fn SHMatch::media_items(Self) -> @Foundation.NSArrayOf[SHMatchedMediaItem]
+pub fn SHMatch::not_equal(Self, Self) -> Bool
+pub fn SHMatch::output(Self, &Logger) -> Unit
+pub fn SHMatch::query_signature(Self) -> SHSignature
+pub fn SHMatch::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SHMatch::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] SHMatch::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SHMatch::set_version(Int64) -> Unit
+pub fn SHMatch::static_class() -> @Objc2Runtime.Class?
+pub fn SHMatch::superclass() -> @Objc2Runtime.Class
+pub fn SHMatch::supports_secure_coding() -> Bool
+pub fn SHMatch::tap(Self, (Self) -> Unit) -> Self
+pub fn SHMatch::to_string(Self) -> String
+pub fn SHMatch::use_stored_accessor() -> Bool
+pub fn SHMatch::version() -> Int64
+pub impl Eq for SHMatch
+pub impl Hash for SHMatch
+pub impl Show for SHMatch
+pub impl @Foundation.IsNSObject for SHMatch
+pub impl @Objc2Runtime.ObjCObject for SHMatch
+pub impl IsSHMatch for SHMatch
+
+pub struct SHMatchedMediaItem(@Objc2Runtime.Object)
+pub fn SHMatchedMediaItem::access_instance_variables_directly() -> Bool
+pub fn SHMatchedMediaItem::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SHMatchedMediaItem::alloc() -> Self
+pub fn SHMatchedMediaItem::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SHMatchedMediaItem::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn SHMatchedMediaItem::as_object(Self) -> @Objc2Runtime.Object
+pub fn SHMatchedMediaItem::as_shmatchedmediaitem(Self) -> Self
+pub fn SHMatchedMediaItem::as_shmediaitem(Self) -> SHMediaItem
+pub fn[S : @Foundation.ToNSString] SHMatchedMediaItem::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SHMatchedMediaItem::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SHMatchedMediaItem::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SHMatchedMediaItem::cast(S) -> Self?
+pub fn SHMatchedMediaItem::class() -> @Objc2Runtime.Class
+pub fn SHMatchedMediaItem::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SHMatchedMediaItem::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SHMatchedMediaItem::confidence(Self) -> Double raise @Objc2Runtime.CocoaError
+pub fn SHMatchedMediaItem::confidence_available() -> Bool
+pub fn SHMatchedMediaItem::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SHMatchedMediaItem::debug_description() -> String?
+pub fn SHMatchedMediaItem::description() -> String?
+pub fn SHMatchedMediaItem::equal(Self, Self) -> Bool
+pub fn[S : @Foundation.ToNSString] SHMatchedMediaItem::fetch_media_item_with_shazam_id(S, (SHMediaItem?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn[S : @Foundation.ToNSString] SHMatchedMediaItem::fetch_media_item_with_shazam_id_async(S) -> SHMediaItem? raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] SHMatchedMediaItem::fetch_media_item_with_shazam_id_raw(S, @Objc2Runtime.Block) -> Unit
+pub fn SHMatchedMediaItem::frequency_skew(Self) -> Double
+pub fn SHMatchedMediaItem::from_object(@Objc2Runtime.Object) -> Self
+pub fn SHMatchedMediaItem::hash() -> UInt64
+pub fn SHMatchedMediaItem::hash_combine(Self, Hasher) -> Unit
+pub fn SHMatchedMediaItem::init(Self) -> Self
+pub fn SHMatchedMediaItem::initialize() -> Unit
+pub fn SHMatchedMediaItem::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SHMatchedMediaItem::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SHMatchedMediaItem::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SHMatchedMediaItem::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SHMatchedMediaItem::load() -> Unit
+pub fn SHMatchedMediaItem::match_offset(Self) -> Double
+pub fn SHMatchedMediaItem::media_item_with_properties(@Foundation.NSDictionary) -> Self
+pub fn SHMatchedMediaItem::new() -> Self
+pub fn SHMatchedMediaItem::not_equal(Self, Self) -> Bool
+pub fn SHMatchedMediaItem::output(Self, &Logger) -> Unit
+pub fn SHMatchedMediaItem::predicted_current_match_offset(Self) -> Double
+pub fn SHMatchedMediaItem::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SHMatchedMediaItem::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] SHMatchedMediaItem::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SHMatchedMediaItem::set_version(Int64) -> Unit
+pub fn SHMatchedMediaItem::static_class() -> @Objc2Runtime.Class?
+pub fn SHMatchedMediaItem::superclass() -> @Objc2Runtime.Class
+pub fn SHMatchedMediaItem::supports_secure_coding() -> Bool
+pub fn SHMatchedMediaItem::tap(Self, (Self) -> Unit) -> Self
+pub fn SHMatchedMediaItem::to_string(Self) -> String
+pub fn SHMatchedMediaItem::use_stored_accessor() -> Bool
+pub fn SHMatchedMediaItem::version() -> Int64
+pub impl Eq for SHMatchedMediaItem
+pub impl Hash for SHMatchedMediaItem
+pub impl Show for SHMatchedMediaItem
+pub impl @Foundation.IsNSObject for SHMatchedMediaItem
+pub impl @Objc2Runtime.ObjCObject for SHMatchedMediaItem
+pub impl IsSHMatchedMediaItem for SHMatchedMediaItem
+pub impl IsSHMediaItem for SHMatchedMediaItem
+
+pub struct SHMediaItem(@Objc2Runtime.Object)
+pub fn SHMediaItem::access_instance_variables_directly() -> Bool
+pub fn SHMediaItem::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SHMediaItem::alloc() -> Self
+pub fn SHMediaItem::apple_music_id(Self) -> String?
+pub fn SHMediaItem::apple_music_url(Self) -> @Foundation.NSURL?
+pub fn SHMediaItem::artist(Self) -> String?
+pub fn SHMediaItem::artwork_url(Self) -> @Foundation.NSURL?
+pub fn SHMediaItem::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SHMediaItem::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn SHMediaItem::as_object(Self) -> @Objc2Runtime.Object
+pub fn SHMediaItem::as_shmediaitem(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SHMediaItem::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SHMediaItem::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SHMediaItem::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SHMediaItem::cast(S) -> Self?
+pub fn SHMediaItem::class() -> @Objc2Runtime.Class
+pub fn SHMediaItem::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SHMediaItem::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SHMediaItem::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SHMediaItem::creation_date(Self) -> @Foundation.NSDate?
+pub fn SHMediaItem::debug_description() -> String?
+pub fn SHMediaItem::description() -> String?
+pub fn SHMediaItem::equal(Self, Self) -> Bool
+pub fn SHMediaItem::explicit_content(Self) -> Bool
+pub fn[S : @Foundation.ToNSString] SHMediaItem::fetch_media_item_with_shazam_id(S, (Self?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn[S : @Foundation.ToNSString] SHMediaItem::fetch_media_item_with_shazam_id_async(S) -> Self? raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] SHMediaItem::fetch_media_item_with_shazam_id_raw(S, @Objc2Runtime.Block) -> Unit
+pub fn SHMediaItem::frequency_skew_ranges(Self) -> @Foundation.NSArrayOf[SHRange]
+pub fn SHMediaItem::from_object(@Objc2Runtime.Object) -> Self
+pub fn SHMediaItem::genres(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SHMediaItem::hash() -> UInt64
+pub fn SHMediaItem::hash_combine(Self, Hasher) -> Unit
+pub fn SHMediaItem::initialize() -> Unit
+pub fn SHMediaItem::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SHMediaItem::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SHMediaItem::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn SHMediaItem::isrc(Self) -> String?
+pub fn[S : @Foundation.ToNSString] SHMediaItem::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SHMediaItem::load() -> Unit
+pub fn SHMediaItem::media_item_with_properties(@Foundation.NSDictionary) -> Self
+pub fn SHMediaItem::not_equal(Self, Self) -> Bool
+pub fn[S : @Foundation.ToNSString] SHMediaItem::object_for_keyed_subscript(Self, S) -> @Foundation.NSObject
+pub fn SHMediaItem::output(Self, &Logger) -> Unit
+pub fn SHMediaItem::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SHMediaItem::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] SHMediaItem::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SHMediaItem::set_version(Int64) -> Unit
+pub fn SHMediaItem::shazam_id(Self) -> String?
+pub fn SHMediaItem::static_class() -> @Objc2Runtime.Class?
+pub fn SHMediaItem::subtitle(Self) -> String?
+pub fn SHMediaItem::superclass() -> @Objc2Runtime.Class
+pub fn SHMediaItem::supports_secure_coding() -> Bool
+pub fn SHMediaItem::tap(Self, (Self) -> Unit) -> Self
+pub fn SHMediaItem::time_ranges(Self) -> @Foundation.NSArrayOf[SHRange]
+pub fn SHMediaItem::title(Self) -> String?
+pub fn SHMediaItem::to_string(Self) -> String
+pub fn SHMediaItem::use_stored_accessor() -> Bool
+pub fn[S : @Foundation.ToNSString] SHMediaItem::value_for_property(Self, S) -> @Foundation.NSObject
+pub fn SHMediaItem::version() -> Int64
+pub fn SHMediaItem::video_url(Self) -> @Foundation.NSURL?
+pub fn SHMediaItem::web_url(Self) -> @Foundation.NSURL?
+pub impl Eq for SHMediaItem
+pub impl Hash for SHMediaItem
+pub impl Show for SHMediaItem
+pub impl @Foundation.IsNSObject for SHMediaItem
+pub impl @Objc2Runtime.ObjCObject for SHMediaItem
+pub impl IsSHMediaItem for SHMediaItem
+
+pub struct SHMediaLibrary(@Objc2Runtime.Object)
+pub fn SHMediaLibrary::access_instance_variables_directly() -> Bool
+pub fn SHMediaLibrary::add_media_items(Self, @Foundation.NSArrayOf[SHMediaItem], (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn SHMediaLibrary::add_media_items_async(Self, @Foundation.NSArrayOf[SHMediaItem]) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SHMediaLibrary::add_media_items_raw(Self, @Foundation.NSArrayOf[SHMediaItem], @Objc2Runtime.Block) -> Unit
+pub fn SHMediaLibrary::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SHMediaLibrary::alloc() -> Self
+pub fn SHMediaLibrary::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SHMediaLibrary::as_object(Self) -> @Objc2Runtime.Object
+pub fn SHMediaLibrary::as_shmedialibrary(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SHMediaLibrary::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SHMediaLibrary::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SHMediaLibrary::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SHMediaLibrary::cast(S) -> Self?
+pub fn SHMediaLibrary::class() -> @Objc2Runtime.Class
+pub fn SHMediaLibrary::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SHMediaLibrary::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SHMediaLibrary::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SHMediaLibrary::debug_description() -> String?
+pub fn SHMediaLibrary::default_library() -> Self
+pub fn SHMediaLibrary::description() -> String?
+pub fn SHMediaLibrary::equal(Self, Self) -> Bool
+pub fn SHMediaLibrary::from_object(@Objc2Runtime.Object) -> Self
+pub fn SHMediaLibrary::hash() -> UInt64
+pub fn SHMediaLibrary::hash_combine(Self, Hasher) -> Unit
+pub fn SHMediaLibrary::initialize() -> Unit
+pub fn SHMediaLibrary::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SHMediaLibrary::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SHMediaLibrary::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SHMediaLibrary::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SHMediaLibrary::load() -> Unit
+pub fn SHMediaLibrary::not_equal(Self, Self) -> Bool
+pub fn SHMediaLibrary::output(Self, &Logger) -> Unit
+pub fn SHMediaLibrary::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SHMediaLibrary::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] SHMediaLibrary::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SHMediaLibrary::set_version(Int64) -> Unit
+pub fn SHMediaLibrary::static_class() -> @Objc2Runtime.Class?
+pub fn SHMediaLibrary::superclass() -> @Objc2Runtime.Class
+pub fn SHMediaLibrary::tap(Self, (Self) -> Unit) -> Self
+pub fn SHMediaLibrary::to_string(Self) -> String
+pub fn SHMediaLibrary::use_stored_accessor() -> Bool
+pub fn SHMediaLibrary::version() -> Int64
+pub impl Eq for SHMediaLibrary
+pub impl Hash for SHMediaLibrary
+pub impl Show for SHMediaLibrary
+pub impl @Foundation.IsNSObject for SHMediaLibrary
+pub impl @Objc2Runtime.ObjCObject for SHMediaLibrary
+pub impl IsSHMediaLibrary for SHMediaLibrary
+
+pub struct SHRange(@Objc2Runtime.Object)
+pub fn SHRange::access_instance_variables_directly() -> Bool
+pub fn SHRange::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SHRange::alloc() -> Self
+pub fn SHRange::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SHRange::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn SHRange::as_object(Self) -> @Objc2Runtime.Object
+pub fn SHRange::as_shrange(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SHRange::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SHRange::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SHRange::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SHRange::cast(S) -> Self?
+pub fn SHRange::class() -> @Objc2Runtime.Class
+pub fn SHRange::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SHRange::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SHRange::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SHRange::debug_description() -> String?
+pub fn SHRange::description() -> String?
+pub fn SHRange::equal(Self, Self) -> Bool
+pub fn SHRange::from_object(@Objc2Runtime.Object) -> Self
+pub fn SHRange::hash() -> UInt64
+pub fn SHRange::hash_combine(Self, Hasher) -> Unit
+pub fn SHRange::init_with_lower_bound(Self, Double, upper_bound~ : Double) -> Self
+pub fn SHRange::initialize() -> Unit
+pub fn SHRange::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SHRange::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SHRange::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SHRange::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SHRange::load() -> Unit
+pub fn SHRange::lower_bound(Self) -> Double
+pub fn SHRange::new_with_lower_bound(Double, upper_bound~ : Double) -> Self
+pub fn SHRange::not_equal(Self, Self) -> Bool
+pub fn SHRange::output(Self, &Logger) -> Unit
+pub fn SHRange::range_with_lower_bound(Double, upper_bound~ : Double) -> Self
+pub fn SHRange::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SHRange::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] SHRange::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SHRange::set_version(Int64) -> Unit
+pub fn SHRange::static_class() -> @Objc2Runtime.Class?
+pub fn SHRange::superclass() -> @Objc2Runtime.Class
+pub fn SHRange::supports_secure_coding() -> Bool
+pub fn SHRange::tap(Self, (Self) -> Unit) -> Self
+pub fn SHRange::to_string(Self) -> String
+pub fn SHRange::upper_bound(Self) -> Double
+pub fn SHRange::use_stored_accessor() -> Bool
+pub fn SHRange::version() -> Int64
+pub impl Eq for SHRange
+pub impl Hash for SHRange
+pub impl Show for SHRange
+pub impl @Foundation.IsNSObject for SHRange
+pub impl @Objc2Runtime.ObjCObject for SHRange
+pub impl IsSHRange for SHRange
+
+pub struct SHSession(@Objc2Runtime.Object)
+pub fn SHSession::access_instance_variables_directly() -> Bool
+pub fn SHSession::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SHSession::alloc() -> Self
+pub fn SHSession::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SHSession::as_object(Self) -> @Objc2Runtime.Object
+pub fn SHSession::as_shsession(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SHSession::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SHSession::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SHSession::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SHSession::cast(S) -> Self?
+pub fn SHSession::catalog(Self) -> SHCatalog
+pub fn SHSession::class() -> @Objc2Runtime.Class
+pub fn SHSession::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SHSession::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SHSession::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SHSession::debug_description() -> String?
+pub fn SHSession::delegate(Self) -> SHSessionDelegate?
+pub fn SHSession::description() -> String?
+pub fn SHSession::equal(Self, Self) -> Bool
+pub fn SHSession::from_object(@Objc2Runtime.Object) -> Self
+pub fn SHSession::hash() -> UInt64
+pub fn SHSession::hash_combine(Self, Hasher) -> Unit
+pub fn SHSession::init(Self) -> Self
+pub fn SHSession::init_with_catalog(Self, SHCatalog) -> Self
+pub fn SHSession::initialize() -> Unit
+pub fn SHSession::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SHSession::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SHSession::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SHSession::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SHSession::load() -> Unit
+pub fn SHSession::match_signature(Self, SHSignature) -> Unit
+pub fn SHSession::match_streaming_buffer(Self, @AVFAudio.AVAudioPCMBuffer, at_time? : @AVFAudio.AVAudioTime) -> Unit
+pub fn SHSession::new() -> Self
+pub fn SHSession::new_with_catalog(SHCatalog) -> Self
+pub fn SHSession::not_equal(Self, Self) -> Bool
+pub fn SHSession::output(Self, &Logger) -> Unit
+pub fn SHSession::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SHSession::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn SHSession::set_delegate(Self, SHSessionDelegate?) -> Unit
+pub fn[S : @Foundation.ToNSString] SHSession::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SHSession::set_version(Int64) -> Unit
+pub fn SHSession::static_class() -> @Objc2Runtime.Class?
+pub fn SHSession::superclass() -> @Objc2Runtime.Class
+pub fn SHSession::tap(Self, (Self) -> Unit) -> Self
+pub fn SHSession::to_string(Self) -> String
+pub fn SHSession::use_stored_accessor() -> Bool
+pub fn SHSession::version() -> Int64
+pub impl Eq for SHSession
+pub impl Hash for SHSession
+pub impl Show for SHSession
+pub impl @Foundation.IsNSObject for SHSession
+pub impl @Objc2Runtime.ObjCObject for SHSession
+pub impl IsSHSession for SHSession
+
+pub struct SHSessionDelegate(@Objc2Runtime.Object)
+pub fn SHSessionDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SHSessionDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn SHSessionDelegate::as_shsessiondelegate(Self) -> Self
+pub fn[S : @Objc2Runtime.ObjCObject] SHSessionDelegate::cast(S) -> Self?
+pub fn SHSessionDelegate::equal(Self, Self) -> Bool
+pub fn SHSessionDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn SHSessionDelegate::hash(Self) -> Int32
+pub fn SHSessionDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn SHSessionDelegate::not_equal(Self, Self) -> Bool
+pub fn SHSessionDelegate::on_did_find_match(@Objc2Runtime.ClassDecl, (Self, SHSession, SHMatch) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn SHSessionDelegate::on_did_not_find_match_for_signature(@Objc2Runtime.ClassDecl, (Self, SHSession, SHSignature, @Foundation.NSError?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn SHSessionDelegate::output(Self, &Logger) -> Unit
+pub fn SHSessionDelegate::session(Self, SHSession, did_find_match~ : SHMatch) -> Unit
+pub fn SHSessionDelegate::session_did_not_find_match_for_signature(Self, SHSession, SHSignature, error? : @Foundation.NSError) -> Unit
+pub fn SHSessionDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn SHSessionDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn SHSessionDelegate::to_string(Self) -> String
+pub impl Eq for SHSessionDelegate
+pub impl Hash for SHSessionDelegate
+pub impl Show for SHSessionDelegate
+pub impl @Objc2Runtime.ObjCObject for SHSessionDelegate
+pub impl IsSHSessionDelegate for SHSessionDelegate
+
+pub struct SHSignature(@Objc2Runtime.Object)
+pub fn SHSignature::access_instance_variables_directly() -> Bool
+pub fn SHSignature::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SHSignature::alloc() -> Self
+pub fn SHSignature::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SHSignature::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn SHSignature::as_object(Self) -> @Objc2Runtime.Object
+pub fn SHSignature::as_shsignature(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SHSignature::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SHSignature::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SHSignature::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SHSignature::cast(S) -> Self?
+pub fn SHSignature::class() -> @Objc2Runtime.Class
+pub fn SHSignature::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SHSignature::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SHSignature::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SHSignature::data_representation(Self) -> @Foundation.NSData
+pub fn SHSignature::debug_description() -> String?
+pub fn SHSignature::description() -> String?
+pub fn SHSignature::duration(Self) -> Double
+pub fn SHSignature::equal(Self, Self) -> Bool
+pub fn SHSignature::from_object(@Objc2Runtime.Object) -> Self
+pub fn SHSignature::hash() -> UInt64
+pub fn SHSignature::hash_combine(Self, Hasher) -> Unit
+pub fn SHSignature::init(Self) -> Self
+pub fn SHSignature::init_with_data_representation(Self, @Foundation.NSData) -> Self raise @Objc2Runtime.CocoaError
+pub fn SHSignature::initialize() -> Unit
+pub fn SHSignature::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SHSignature::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SHSignature::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SHSignature::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SHSignature::load() -> Unit
+pub fn SHSignature::new() -> Self
+pub fn SHSignature::new_with_data_representation(@Foundation.NSData) -> Self raise @Objc2Runtime.CocoaError
+pub fn SHSignature::not_equal(Self, Self) -> Bool
+pub fn SHSignature::output(Self, &Logger) -> Unit
+pub fn SHSignature::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SHSignature::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] SHSignature::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SHSignature::set_version(Int64) -> Unit
+pub fn SHSignature::signature_with_data_representation(@Foundation.NSData) -> Self raise @Objc2Runtime.CocoaError
+pub fn SHSignature::static_class() -> @Objc2Runtime.Class?
+pub fn SHSignature::superclass() -> @Objc2Runtime.Class
+pub fn SHSignature::supports_secure_coding() -> Bool
+pub fn SHSignature::tap(Self, (Self) -> Unit) -> Self
+pub fn SHSignature::to_string(Self) -> String
+pub fn SHSignature::use_stored_accessor() -> Bool
+pub fn SHSignature::version() -> Int64
+pub impl Eq for SHSignature
+pub impl Hash for SHSignature
+pub impl Show for SHSignature
+pub impl @Foundation.IsNSObject for SHSignature
+pub impl @Objc2Runtime.ObjCObject for SHSignature
+pub impl IsSHSignature for SHSignature
+
+pub struct SHSignatureGenerator(@Objc2Runtime.Object)
+pub fn SHSignatureGenerator::access_instance_variables_directly() -> Bool
+pub fn SHSignatureGenerator::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SHSignatureGenerator::alloc() -> Self
+pub fn SHSignatureGenerator::append_buffer(Self, @AVFAudio.AVAudioPCMBuffer, at_time? : @AVFAudio.AVAudioTime) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SHSignatureGenerator::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SHSignatureGenerator::as_object(Self) -> @Objc2Runtime.Object
+pub fn SHSignatureGenerator::as_shsignaturegenerator(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SHSignatureGenerator::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SHSignatureGenerator::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SHSignatureGenerator::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SHSignatureGenerator::cast(S) -> Self?
+pub fn SHSignatureGenerator::class() -> @Objc2Runtime.Class
+pub fn SHSignatureGenerator::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SHSignatureGenerator::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SHSignatureGenerator::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SHSignatureGenerator::debug_description() -> String?
+pub fn SHSignatureGenerator::description() -> String?
+pub fn SHSignatureGenerator::equal(Self, Self) -> Bool
+pub fn SHSignatureGenerator::from_object(@Objc2Runtime.Object) -> Self
+pub fn SHSignatureGenerator::generate_signature_from_asset(@AVFoundation.AVAsset, (SHSignature?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn SHSignatureGenerator::generate_signature_from_asset_async(@AVFoundation.AVAsset) -> SHSignature? raise @Objc2Runtime.CocoaError
+pub fn SHSignatureGenerator::generate_signature_from_asset_raw(@AVFoundation.AVAsset, @Objc2Runtime.Block) -> Unit
+pub fn SHSignatureGenerator::hash() -> UInt64
+pub fn SHSignatureGenerator::hash_combine(Self, Hasher) -> Unit
+pub fn SHSignatureGenerator::init(Self) -> Self
+pub fn SHSignatureGenerator::initialize() -> Unit
+pub fn SHSignatureGenerator::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SHSignatureGenerator::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SHSignatureGenerator::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SHSignatureGenerator::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SHSignatureGenerator::load() -> Unit
+pub fn SHSignatureGenerator::new() -> Self
+pub fn SHSignatureGenerator::not_equal(Self, Self) -> Bool
+pub fn SHSignatureGenerator::output(Self, &Logger) -> Unit
+pub fn SHSignatureGenerator::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SHSignatureGenerator::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] SHSignatureGenerator::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SHSignatureGenerator::set_version(Int64) -> Unit
+pub fn SHSignatureGenerator::signature(Self) -> SHSignature
+pub fn SHSignatureGenerator::static_class() -> @Objc2Runtime.Class?
+pub fn SHSignatureGenerator::superclass() -> @Objc2Runtime.Class
+pub fn SHSignatureGenerator::tap(Self, (Self) -> Unit) -> Self
+pub fn SHSignatureGenerator::to_string(Self) -> String
+pub fn SHSignatureGenerator::use_stored_accessor() -> Bool
+pub fn SHSignatureGenerator::version() -> Int64
+pub impl Eq for SHSignatureGenerator
+pub impl Hash for SHSignatureGenerator
+pub impl Show for SHSignatureGenerator
+pub impl @Foundation.IsNSObject for SHSignatureGenerator
+pub impl @Objc2Runtime.ObjCObject for SHSignatureGenerator
+pub impl IsSHSignatureGenerator for SHSignatureGenerator
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsSHCatalog {
+  fn as_shcatalog(Self) -> SHCatalog
+}
+
+pub(open) trait IsSHCustomCatalog {
+  fn as_shcustomcatalog(Self) -> SHCustomCatalog
+}
+
+pub(open) trait IsSHMatch {
+  fn as_shmatch(Self) -> SHMatch
+}
+
+pub(open) trait IsSHMatchedMediaItem {
+  fn as_shmatchedmediaitem(Self) -> SHMatchedMediaItem
+}
+
+pub(open) trait IsSHMediaItem {
+  fn as_shmediaitem(Self) -> SHMediaItem
+}
+
+pub(open) trait IsSHMediaLibrary {
+  fn as_shmedialibrary(Self) -> SHMediaLibrary
+}
+
+pub(open) trait IsSHRange {
+  fn as_shrange(Self) -> SHRange
+}
+
+pub(open) trait IsSHSession {
+  fn as_shsession(Self) -> SHSession
+}
+
+pub(open) trait IsSHSessionDelegate {
+  fn as_shsessiondelegate(Self) -> SHSessionDelegate
+}
+
+pub(open) trait IsSHSignature {
+  fn as_shsignature(Self) -> SHSignature
+}
+
+pub(open) trait IsSHSignatureGenerator {
+  fn as_shsignaturegenerator(Self) -> SHSignatureGenerator
+}

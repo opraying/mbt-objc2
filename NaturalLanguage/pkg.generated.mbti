@@ -1,0 +1,1033 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/NaturalLanguage"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/objc2/CoreML",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Objc2Runtime",
+}
+
+// Values
+pub const NLContextualEmbeddingAssetsResultAvailable : Int64 = 0
+
+pub const NLContextualEmbeddingAssetsResultError : Int64 = 2
+
+pub const NLContextualEmbeddingAssetsResultNotAvailable : Int64 = 1
+
+pub const NLDistanceTypeCosine : Int64 = 0
+
+pub const NLModelTypeClassifier : Int64 = 0
+
+pub const NLModelTypeSequence : Int64 = 1
+
+pub const NLTaggerAssetsResultAvailable : Int64 = 0
+
+pub const NLTaggerAssetsResultError : Int64 = 2
+
+pub const NLTaggerAssetsResultNotAvailable : Int64 = 1
+
+pub const NLTokenUnitDocument : Int64 = 3
+
+pub const NLTokenUnitParagraph : Int64 = 2
+
+pub const NLTokenUnitSentence : Int64 = 1
+
+pub const NLTokenUnitWord : Int64 = 0
+
+pub fn detect_language(String) -> String?
+
+pub fn language_hypotheses(String, max_count? : Int32) -> Array[(String, Double)]
+
+pub fn nl_contextual_embedding_key_languages() -> String?
+
+pub fn nl_contextual_embedding_key_revision() -> String?
+
+pub fn nl_contextual_embedding_key_scripts() -> String?
+
+pub fn nl_language_amharic() -> String?
+
+pub fn nl_language_arabic() -> String?
+
+pub fn nl_language_armenian() -> String?
+
+pub fn nl_language_bengali() -> String?
+
+pub fn nl_language_bulgarian() -> String?
+
+pub fn nl_language_burmese() -> String?
+
+pub fn nl_language_catalan() -> String?
+
+pub fn nl_language_cherokee() -> String?
+
+pub fn nl_language_croatian() -> String?
+
+pub fn nl_language_czech() -> String?
+
+pub fn nl_language_danish() -> String?
+
+pub fn nl_language_dutch() -> String?
+
+pub fn nl_language_english() -> String?
+
+pub fn nl_language_finnish() -> String?
+
+pub fn nl_language_french() -> String?
+
+pub fn nl_language_georgian() -> String?
+
+pub fn nl_language_german() -> String?
+
+pub fn nl_language_greek() -> String?
+
+pub fn nl_language_gujarati() -> String?
+
+pub fn nl_language_hebrew() -> String?
+
+pub fn nl_language_hindi() -> String?
+
+pub fn nl_language_hungarian() -> String?
+
+pub fn nl_language_icelandic() -> String?
+
+pub fn nl_language_indonesian() -> String?
+
+pub fn nl_language_italian() -> String?
+
+pub fn nl_language_japanese() -> String?
+
+pub fn nl_language_kannada() -> String?
+
+pub fn nl_language_kazakh() -> String?
+
+pub fn nl_language_khmer() -> String?
+
+pub fn nl_language_korean() -> String?
+
+pub fn nl_language_lao() -> String?
+
+pub fn nl_language_malay() -> String?
+
+pub fn nl_language_malayalam() -> String?
+
+pub fn nl_language_marathi() -> String?
+
+pub fn nl_language_mongolian() -> String?
+
+pub fn nl_language_norwegian() -> String?
+
+pub fn nl_language_oriya() -> String?
+
+pub fn nl_language_persian() -> String?
+
+pub fn nl_language_polish() -> String?
+
+pub fn nl_language_portuguese() -> String?
+
+pub fn nl_language_punjabi() -> String?
+
+pub fn nl_language_romanian() -> String?
+
+pub fn nl_language_russian() -> String?
+
+pub fn nl_language_simplified_chinese() -> String?
+
+pub fn nl_language_sinhalese() -> String?
+
+pub fn nl_language_slovak() -> String?
+
+pub fn nl_language_spanish() -> String?
+
+pub fn nl_language_swedish() -> String?
+
+pub fn nl_language_tamil() -> String?
+
+pub fn nl_language_telugu() -> String?
+
+pub fn nl_language_thai() -> String?
+
+pub fn nl_language_tibetan() -> String?
+
+pub fn nl_language_traditional_chinese() -> String?
+
+pub fn nl_language_turkish() -> String?
+
+pub fn nl_language_ukrainian() -> String?
+
+pub fn nl_language_undetermined() -> String?
+
+pub fn nl_language_urdu() -> String?
+
+pub fn nl_language_vietnamese() -> String?
+
+pub fn nl_script_arabic() -> String?
+
+pub fn nl_script_armenian() -> String?
+
+pub fn nl_script_bengali() -> String?
+
+pub fn nl_script_canadian_aboriginal_syllabics() -> String?
+
+pub fn nl_script_cherokee() -> String?
+
+pub fn nl_script_cyrillic() -> String?
+
+pub fn nl_script_devanagari() -> String?
+
+pub fn nl_script_ethiopic() -> String?
+
+pub fn nl_script_georgian() -> String?
+
+pub fn nl_script_greek() -> String?
+
+pub fn nl_script_gujarati() -> String?
+
+pub fn nl_script_gurmukhi() -> String?
+
+pub fn nl_script_hebrew() -> String?
+
+pub fn nl_script_japanese() -> String?
+
+pub fn nl_script_kannada() -> String?
+
+pub fn nl_script_khmer() -> String?
+
+pub fn nl_script_korean() -> String?
+
+pub fn nl_script_lao() -> String?
+
+pub fn nl_script_latin() -> String?
+
+pub fn nl_script_malayalam() -> String?
+
+pub fn nl_script_mongolian() -> String?
+
+pub fn nl_script_myanmar() -> String?
+
+pub fn nl_script_oriya() -> String?
+
+pub fn nl_script_simplified_chinese() -> String?
+
+pub fn nl_script_sinhala() -> String?
+
+pub fn nl_script_tamil() -> String?
+
+pub fn nl_script_telugu() -> String?
+
+pub fn nl_script_thai() -> String?
+
+pub fn nl_script_tibetan() -> String?
+
+pub fn nl_script_traditional_chinese() -> String?
+
+pub fn nl_script_undetermined() -> String?
+
+pub fn nl_tag_adjective() -> String?
+
+pub fn nl_tag_adverb() -> String?
+
+pub fn nl_tag_classifier() -> String?
+
+pub fn nl_tag_close_parenthesis() -> String?
+
+pub fn nl_tag_close_quote() -> String?
+
+pub fn nl_tag_conjunction() -> String?
+
+pub fn nl_tag_dash() -> String?
+
+pub fn nl_tag_determiner() -> String?
+
+pub fn nl_tag_idiom() -> String?
+
+pub fn nl_tag_interjection() -> String?
+
+pub fn nl_tag_noun() -> String?
+
+pub fn nl_tag_number() -> String?
+
+pub fn nl_tag_open_parenthesis() -> String?
+
+pub fn nl_tag_open_quote() -> String?
+
+pub fn nl_tag_organization_name() -> String?
+
+pub fn nl_tag_other() -> String?
+
+pub fn nl_tag_other_punctuation() -> String?
+
+pub fn nl_tag_other_whitespace() -> String?
+
+pub fn nl_tag_other_word() -> String?
+
+pub fn nl_tag_paragraph_break() -> String?
+
+pub fn nl_tag_particle() -> String?
+
+pub fn nl_tag_personal_name() -> String?
+
+pub fn nl_tag_place_name() -> String?
+
+pub fn nl_tag_preposition() -> String?
+
+pub fn nl_tag_pronoun() -> String?
+
+pub fn nl_tag_punctuation() -> String?
+
+pub fn nl_tag_scheme_language() -> String?
+
+pub fn nl_tag_scheme_lemma() -> String?
+
+pub fn nl_tag_scheme_lexical_class() -> String?
+
+pub fn nl_tag_scheme_name_type() -> String?
+
+pub fn nl_tag_scheme_name_type_or_lexical_class() -> String?
+
+pub fn nl_tag_scheme_script() -> String?
+
+pub fn nl_tag_scheme_sentiment_score() -> String?
+
+pub fn nl_tag_scheme_token_type() -> String?
+
+pub fn nl_tag_sentence_terminator() -> String?
+
+pub fn nl_tag_verb() -> String?
+
+pub fn nl_tag_whitespace() -> String?
+
+pub fn nl_tag_word() -> String?
+
+pub fn nl_tag_word_joiner() -> String?
+
+pub fn tokenize(String, Int64) -> Array[@Foundation.NSRange]
+
+pub fn tokenize_sentences(String) -> Array[@Foundation.NSRange]
+
+pub fn tokenize_words(String) -> Array[@Foundation.NSRange]
+
+pub fn word_tokens(String) -> Array[String]
+
+// Errors
+
+// Types and methods
+pub struct NLContextualEmbedding(@Objc2Runtime.Object)
+pub fn NLContextualEmbedding::access_instance_variables_directly() -> Bool
+pub fn NLContextualEmbedding::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NLContextualEmbedding::alloc() -> Self
+pub fn NLContextualEmbedding::as_nlcontextualembedding(Self) -> Self
+pub fn NLContextualEmbedding::as_nsobject(Self) -> @Foundation.NSObject
+pub fn NLContextualEmbedding::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] NLContextualEmbedding::automatically_notifies_observers_for_key(S) -> Bool
+pub fn NLContextualEmbedding::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn NLContextualEmbedding::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] NLContextualEmbedding::cast(S) -> Self?
+pub fn NLContextualEmbedding::class() -> @Objc2Runtime.Class
+pub fn NLContextualEmbedding::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn NLContextualEmbedding::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn NLContextualEmbedding::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn[S : @Foundation.ToNSString] NLContextualEmbedding::contextual_embedding_with_language(S) -> Self?
+pub fn[S : @Foundation.ToNSString] NLContextualEmbedding::contextual_embedding_with_model_identifier(S) -> Self?
+pub fn[S : @Foundation.ToNSString] NLContextualEmbedding::contextual_embedding_with_script(S) -> Self?
+pub fn NLContextualEmbedding::contextual_embeddings_for_values(@Foundation.NSDictionary) -> @Foundation.NSArrayOf[Self]
+pub fn NLContextualEmbedding::debug_description() -> String?
+pub fn NLContextualEmbedding::description() -> String?
+pub fn NLContextualEmbedding::dimension(Self) -> UInt64
+pub fn[S : @Foundation.ToNSString] NLContextualEmbedding::embedding_result_for_string(Self, S, language? : @Foundation.NSString) -> NLContextualEmbeddingResult raise @Objc2Runtime.CocoaError
+pub fn NLContextualEmbedding::equal(Self, Self) -> Bool
+pub fn NLContextualEmbedding::from_object(@Objc2Runtime.Object) -> Self
+pub fn NLContextualEmbedding::has_available_assets(Self) -> Bool
+pub fn NLContextualEmbedding::hash() -> UInt64
+pub fn NLContextualEmbedding::hash_combine(Self, Hasher) -> Unit
+pub fn NLContextualEmbedding::initialize() -> Unit
+pub fn NLContextualEmbedding::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn NLContextualEmbedding::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn NLContextualEmbedding::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] NLContextualEmbedding::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn NLContextualEmbedding::languages(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn NLContextualEmbedding::load() -> Unit
+pub fn NLContextualEmbedding::load_with(Self) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NLContextualEmbedding::maximum_sequence_length(Self) -> UInt64
+pub fn NLContextualEmbedding::model_identifier(Self) -> String
+pub fn NLContextualEmbedding::new() -> Self
+pub fn NLContextualEmbedding::not_equal(Self, Self) -> Bool
+pub fn NLContextualEmbedding::output(Self, &Logger) -> Unit
+pub fn NLContextualEmbedding::request_embedding_assets(Self, (NLContextualEmbeddingAssetsResult, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn NLContextualEmbedding::request_embedding_assets_async(Self) -> Int64 raise @Objc2Runtime.CocoaError
+pub fn NLContextualEmbedding::request_embedding_assets_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn NLContextualEmbedding::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn NLContextualEmbedding::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn NLContextualEmbedding::revision(Self) -> UInt64
+pub fn NLContextualEmbedding::scripts(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn[S : @Foundation.ToNSString] NLContextualEmbedding::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn NLContextualEmbedding::set_version(Int64) -> Unit
+pub fn NLContextualEmbedding::static_class() -> @Objc2Runtime.Class?
+pub fn NLContextualEmbedding::superclass() -> @Objc2Runtime.Class
+pub fn NLContextualEmbedding::tap(Self, (Self) -> Unit) -> Self
+pub fn NLContextualEmbedding::to_string(Self) -> String
+pub fn NLContextualEmbedding::unload(Self) -> Unit
+pub fn NLContextualEmbedding::use_stored_accessor() -> Bool
+pub fn NLContextualEmbedding::version() -> Int64
+pub impl Eq for NLContextualEmbedding
+pub impl Hash for NLContextualEmbedding
+pub impl Show for NLContextualEmbedding
+pub impl @Foundation.IsNSObject for NLContextualEmbedding
+pub impl IsNLContextualEmbedding for NLContextualEmbedding
+pub impl @Objc2Runtime.ObjCObject for NLContextualEmbedding
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct NLContextualEmbeddingAssetsResult(Int64)
+pub fn NLContextualEmbeddingAssetsResult::available() -> Self
+pub fn NLContextualEmbeddingAssetsResult::compare(Self, Self) -> Int32
+pub fn NLContextualEmbeddingAssetsResult::equal(Self, Self) -> Bool
+pub fn NLContextualEmbeddingAssetsResult::error() -> Self
+pub fn NLContextualEmbeddingAssetsResult::from_raw(Int64) -> Self
+pub fn NLContextualEmbeddingAssetsResult::hash(Self) -> Int32
+pub fn NLContextualEmbeddingAssetsResult::hash_combine(Self, Hasher) -> Unit
+pub fn NLContextualEmbeddingAssetsResult::not_available() -> Self
+pub fn NLContextualEmbeddingAssetsResult::not_equal(Self, Self) -> Bool
+pub fn NLContextualEmbeddingAssetsResult::op_ge(Self, Self) -> Bool
+pub fn NLContextualEmbeddingAssetsResult::op_gt(Self, Self) -> Bool
+pub fn NLContextualEmbeddingAssetsResult::op_le(Self, Self) -> Bool
+pub fn NLContextualEmbeddingAssetsResult::op_lt(Self, Self) -> Bool
+pub fn NLContextualEmbeddingAssetsResult::output(Self, &Logger) -> Unit
+pub fn NLContextualEmbeddingAssetsResult::to_raw(Self) -> Int64
+pub fn NLContextualEmbeddingAssetsResult::to_repr(Self) -> @debug.Repr
+pub fn NLContextualEmbeddingAssetsResult::to_string(Self) -> String
+pub impl Show for NLContextualEmbeddingAssetsResult
+pub impl @Objc2Runtime.CEnum for NLContextualEmbeddingAssetsResult
+
+pub struct NLContextualEmbeddingResult(@Objc2Runtime.Object)
+pub fn NLContextualEmbeddingResult::access_instance_variables_directly() -> Bool
+pub fn NLContextualEmbeddingResult::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NLContextualEmbeddingResult::alloc() -> Self
+pub fn NLContextualEmbeddingResult::as_nlcontextualembeddingresult(Self) -> Self
+pub fn NLContextualEmbeddingResult::as_nsobject(Self) -> @Foundation.NSObject
+pub fn NLContextualEmbeddingResult::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] NLContextualEmbeddingResult::automatically_notifies_observers_for_key(S) -> Bool
+pub fn NLContextualEmbeddingResult::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn NLContextualEmbeddingResult::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] NLContextualEmbeddingResult::cast(S) -> Self?
+pub fn NLContextualEmbeddingResult::class() -> @Objc2Runtime.Class
+pub fn NLContextualEmbeddingResult::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn NLContextualEmbeddingResult::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn NLContextualEmbeddingResult::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn NLContextualEmbeddingResult::debug_description() -> String?
+pub fn NLContextualEmbeddingResult::description() -> String?
+pub fn NLContextualEmbeddingResult::enumerate_token_vectors_in_range(Self, @Foundation.NSRange, using_block~ : (@Foundation.NSArray, @Foundation.NSRange) -> Bool) -> Unit
+pub fn NLContextualEmbeddingResult::enumerate_token_vectors_in_range_raw(Self, @Foundation.NSRange, using_block~ : @Objc2Runtime.Block) -> Unit
+pub fn NLContextualEmbeddingResult::equal(Self, Self) -> Bool
+pub fn NLContextualEmbeddingResult::from_object(@Objc2Runtime.Object) -> Self
+pub fn NLContextualEmbeddingResult::hash() -> UInt64
+pub fn NLContextualEmbeddingResult::hash_combine(Self, Hasher) -> Unit
+pub fn NLContextualEmbeddingResult::initialize() -> Unit
+pub fn NLContextualEmbeddingResult::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn NLContextualEmbeddingResult::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn NLContextualEmbeddingResult::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] NLContextualEmbeddingResult::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn NLContextualEmbeddingResult::language(Self) -> String
+pub fn NLContextualEmbeddingResult::load() -> Unit
+pub fn NLContextualEmbeddingResult::new() -> Self
+pub fn NLContextualEmbeddingResult::not_equal(Self, Self) -> Bool
+pub fn NLContextualEmbeddingResult::output(Self, &Logger) -> Unit
+pub fn NLContextualEmbeddingResult::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn NLContextualEmbeddingResult::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn NLContextualEmbeddingResult::sequence_length(Self) -> UInt64
+pub fn[S : @Foundation.ToNSString] NLContextualEmbeddingResult::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn NLContextualEmbeddingResult::set_version(Int64) -> Unit
+pub fn NLContextualEmbeddingResult::static_class() -> @Objc2Runtime.Class?
+pub fn NLContextualEmbeddingResult::string(Self) -> String
+pub fn NLContextualEmbeddingResult::superclass() -> @Objc2Runtime.Class
+pub fn NLContextualEmbeddingResult::tap(Self, (Self) -> Unit) -> Self
+pub fn NLContextualEmbeddingResult::to_string(Self) -> String
+pub fn NLContextualEmbeddingResult::token_vector_at_index_token_range(Self, UInt64) -> (@Foundation.NSArray?, @Foundation.NSRange)
+pub fn NLContextualEmbeddingResult::use_stored_accessor() -> Bool
+pub fn NLContextualEmbeddingResult::version() -> Int64
+pub impl Eq for NLContextualEmbeddingResult
+pub impl Hash for NLContextualEmbeddingResult
+pub impl Show for NLContextualEmbeddingResult
+pub impl @Foundation.IsNSObject for NLContextualEmbeddingResult
+pub impl IsNLContextualEmbeddingResult for NLContextualEmbeddingResult
+pub impl @Objc2Runtime.ObjCObject for NLContextualEmbeddingResult
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct NLDistanceType(Int64)
+pub fn NLDistanceType::compare(Self, Self) -> Int32
+pub fn NLDistanceType::cosine() -> Self
+pub fn NLDistanceType::equal(Self, Self) -> Bool
+pub fn NLDistanceType::from_raw(Int64) -> Self
+pub fn NLDistanceType::hash(Self) -> Int32
+pub fn NLDistanceType::hash_combine(Self, Hasher) -> Unit
+pub fn NLDistanceType::not_equal(Self, Self) -> Bool
+pub fn NLDistanceType::op_ge(Self, Self) -> Bool
+pub fn NLDistanceType::op_gt(Self, Self) -> Bool
+pub fn NLDistanceType::op_le(Self, Self) -> Bool
+pub fn NLDistanceType::op_lt(Self, Self) -> Bool
+pub fn NLDistanceType::output(Self, &Logger) -> Unit
+pub fn NLDistanceType::to_raw(Self) -> Int64
+pub fn NLDistanceType::to_repr(Self) -> @debug.Repr
+pub fn NLDistanceType::to_string(Self) -> String
+pub impl Show for NLDistanceType
+pub impl @Objc2Runtime.CEnum for NLDistanceType
+
+pub struct NLEmbedding(@Objc2Runtime.Object)
+pub fn NLEmbedding::access_instance_variables_directly() -> Bool
+pub fn NLEmbedding::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NLEmbedding::alloc() -> Self
+pub fn NLEmbedding::as_nlembedding(Self) -> Self
+pub fn NLEmbedding::as_nsobject(Self) -> @Foundation.NSObject
+pub fn NLEmbedding::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] NLEmbedding::automatically_notifies_observers_for_key(S) -> Bool
+pub fn NLEmbedding::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn NLEmbedding::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] NLEmbedding::cast(S) -> Self?
+pub fn NLEmbedding::class() -> @Objc2Runtime.Class
+pub fn NLEmbedding::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn NLEmbedding::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn NLEmbedding::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn[S : @Foundation.ToNSString] NLEmbedding::contains_string(Self, S) -> Bool
+pub fn[S : @Foundation.ToNSString] NLEmbedding::current_revision_for_language(S) -> UInt64
+pub fn[S : @Foundation.ToNSString] NLEmbedding::current_sentence_embedding_revision_for_language(S) -> UInt64
+pub fn NLEmbedding::debug_description() -> String?
+pub fn NLEmbedding::description() -> String?
+pub fn NLEmbedding::dimension(Self) -> UInt64
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] NLEmbedding::distance_between_string(Self, S, and_string~ : S2, distance_type~ : NLDistanceType) -> Double
+pub fn NLEmbedding::embedding_with_contents_of_url(@Foundation.NSURL) -> Self raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] NLEmbedding::enumerate_neighbors_for_string(Self, S, maximum_count~ : UInt64, distance_type~ : NLDistanceType, using_block~ : (@Foundation.NSString, Double) -> Bool) -> Unit
+pub fn[S : @Foundation.ToNSString] NLEmbedding::enumerate_neighbors_for_string_maximum_count(Self, S, UInt64, maximum_distance~ : Double, distance_type~ : NLDistanceType, using_block~ : (@Foundation.NSString, Double) -> Bool) -> Unit
+pub fn[S : @Foundation.ToNSString] NLEmbedding::enumerate_neighbors_for_string_maximum_count_raw(Self, S, UInt64, maximum_distance~ : Double, distance_type~ : NLDistanceType, using_block~ : @Objc2Runtime.Block) -> Unit
+pub fn[S : @Foundation.ToNSString] NLEmbedding::enumerate_neighbors_for_string_raw(Self, S, maximum_count~ : UInt64, distance_type~ : NLDistanceType, using_block~ : @Objc2Runtime.Block) -> Unit
+pub fn NLEmbedding::enumerate_neighbors_for_vector(Self, @Foundation.NSArrayOf[@Foundation.NSNumber], maximum_count~ : UInt64, distance_type~ : NLDistanceType, using_block~ : (@Foundation.NSString, Double) -> Bool) -> Unit
+pub fn NLEmbedding::enumerate_neighbors_for_vector_maximum_count(Self, @Foundation.NSArrayOf[@Foundation.NSNumber], UInt64, maximum_distance~ : Double, distance_type~ : NLDistanceType, using_block~ : (@Foundation.NSString, Double) -> Bool) -> Unit
+pub fn NLEmbedding::enumerate_neighbors_for_vector_maximum_count_raw(Self, @Foundation.NSArrayOf[@Foundation.NSNumber], UInt64, maximum_distance~ : Double, distance_type~ : NLDistanceType, using_block~ : @Objc2Runtime.Block) -> Unit
+pub fn NLEmbedding::enumerate_neighbors_for_vector_raw(Self, @Foundation.NSArrayOf[@Foundation.NSNumber], maximum_count~ : UInt64, distance_type~ : NLDistanceType, using_block~ : @Objc2Runtime.Block) -> Unit
+pub fn NLEmbedding::equal(Self, Self) -> Bool
+pub fn NLEmbedding::from_object(@Objc2Runtime.Object) -> Self
+pub fn[S : @Foundation.ToNSString] NLEmbedding::get_vector(Self, Bytes, for_string~ : S) -> Bool
+pub fn NLEmbedding::hash() -> UInt64
+pub fn NLEmbedding::hash_combine(Self, Hasher) -> Unit
+pub fn NLEmbedding::init(Self) -> Self
+pub fn NLEmbedding::initialize() -> Unit
+pub fn NLEmbedding::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn NLEmbedding::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn NLEmbedding::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] NLEmbedding::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn NLEmbedding::language(Self) -> String?
+pub fn NLEmbedding::load() -> Unit
+pub fn[S : @Foundation.ToNSString] NLEmbedding::neighbors_for_string(Self, S, maximum_count~ : UInt64, distance_type~ : NLDistanceType) -> @Foundation.NSArrayOf[@Foundation.NSString]?
+pub fn[S : @Foundation.ToNSString] NLEmbedding::neighbors_for_string_maximum_count(Self, S, UInt64, maximum_distance~ : Double, distance_type~ : NLDistanceType) -> @Foundation.NSArrayOf[@Foundation.NSString]?
+pub fn NLEmbedding::neighbors_for_vector(Self, @Foundation.NSArrayOf[@Foundation.NSNumber], maximum_count~ : UInt64, distance_type~ : NLDistanceType) -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn NLEmbedding::neighbors_for_vector_maximum_count(Self, @Foundation.NSArrayOf[@Foundation.NSNumber], UInt64, maximum_distance~ : Double, distance_type~ : NLDistanceType) -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn NLEmbedding::new() -> Self
+pub fn NLEmbedding::not_equal(Self, Self) -> Bool
+pub fn NLEmbedding::output(Self, &Logger) -> Unit
+pub fn NLEmbedding::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn NLEmbedding::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn NLEmbedding::revision(Self) -> UInt64
+pub fn[S : @Foundation.ToNSString] NLEmbedding::sentence_embedding_for_language(S) -> Self?
+pub fn[S : @Foundation.ToNSString] NLEmbedding::sentence_embedding_for_language_revision(S, UInt64) -> Self?
+pub fn[S : @Foundation.ToNSString] NLEmbedding::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn NLEmbedding::set_version(Int64) -> Unit
+pub fn NLEmbedding::static_class() -> @Objc2Runtime.Class?
+pub fn NLEmbedding::superclass() -> @Objc2Runtime.Class
+pub fn[S : @Foundation.ToNSString] NLEmbedding::supported_revisions_for_language(S) -> @Foundation.NSIndexSet
+pub fn[S : @Foundation.ToNSString] NLEmbedding::supported_sentence_embedding_revisions_for_language(S) -> @Foundation.NSIndexSet
+pub fn NLEmbedding::tap(Self, (Self) -> Unit) -> Self
+pub fn NLEmbedding::to_string(Self) -> String
+pub fn NLEmbedding::use_stored_accessor() -> Bool
+pub fn[S : @Foundation.ToNSString] NLEmbedding::vector_for_string(Self, S) -> @Foundation.NSArrayOf[@Foundation.NSNumber]?
+pub fn NLEmbedding::version() -> Int64
+pub fn NLEmbedding::vocabulary_size(Self) -> UInt64
+pub fn[S : @Foundation.ToNSString] NLEmbedding::word_embedding_for_language(S) -> Self?
+pub fn[S : @Foundation.ToNSString] NLEmbedding::word_embedding_for_language_revision(S, UInt64) -> Self?
+pub fn NLEmbedding::write_embedding_for_dictionary(@Foundation.NSDictionary, language~ : @Foundation.NSString?, revision~ : UInt64, to_url~ : @Foundation.NSURL) -> Unit raise @Objc2Runtime.CocoaError
+pub impl Eq for NLEmbedding
+pub impl Hash for NLEmbedding
+pub impl Show for NLEmbedding
+pub impl @Foundation.IsNSObject for NLEmbedding
+pub impl IsNLEmbedding for NLEmbedding
+pub impl @Objc2Runtime.ObjCObject for NLEmbedding
+
+pub struct NLGazetteer(@Objc2Runtime.Object)
+pub fn NLGazetteer::access_instance_variables_directly() -> Bool
+pub fn NLGazetteer::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NLGazetteer::alloc() -> Self
+pub fn NLGazetteer::as_nlgazetteer(Self) -> Self
+pub fn NLGazetteer::as_nsobject(Self) -> @Foundation.NSObject
+pub fn NLGazetteer::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] NLGazetteer::automatically_notifies_observers_for_key(S) -> Bool
+pub fn NLGazetteer::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn NLGazetteer::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] NLGazetteer::cast(S) -> Self?
+pub fn NLGazetteer::class() -> @Objc2Runtime.Class
+pub fn NLGazetteer::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn NLGazetteer::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn NLGazetteer::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn NLGazetteer::data(Self) -> @Foundation.NSData
+pub fn NLGazetteer::debug_description() -> String?
+pub fn NLGazetteer::description() -> String?
+pub fn NLGazetteer::equal(Self, Self) -> Bool
+pub fn NLGazetteer::from_object(@Objc2Runtime.Object) -> Self
+pub fn NLGazetteer::gazetteer_with_contents_of_url(@Foundation.NSURL) -> Self raise @Objc2Runtime.CocoaError
+pub fn NLGazetteer::hash() -> UInt64
+pub fn NLGazetteer::hash_combine(Self, Hasher) -> Unit
+pub fn NLGazetteer::init(Self) -> Self
+pub fn NLGazetteer::init_with_contents_of_url(Self, @Foundation.NSURL) -> Self raise @Objc2Runtime.CocoaError
+pub fn NLGazetteer::init_with_data(Self, @Foundation.NSData) -> Self raise @Objc2Runtime.CocoaError
+pub fn NLGazetteer::init_with_dictionary(Self, @Foundation.NSDictionary, language? : @Foundation.NSString) -> Self raise @Objc2Runtime.CocoaError
+pub fn NLGazetteer::initialize() -> Unit
+pub fn NLGazetteer::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn NLGazetteer::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn NLGazetteer::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] NLGazetteer::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn[S : @Foundation.ToNSString] NLGazetteer::label_for_string(Self, S) -> String?
+pub fn NLGazetteer::language(Self) -> String?
+pub fn NLGazetteer::load() -> Unit
+pub fn NLGazetteer::new() -> Self
+pub fn NLGazetteer::new_with_contents_of_url(@Foundation.NSURL) -> Self raise @Objc2Runtime.CocoaError
+pub fn NLGazetteer::new_with_data(@Foundation.NSData) -> Self raise @Objc2Runtime.CocoaError
+pub fn NLGazetteer::new_with_dictionary(@Foundation.NSDictionary, language? : @Foundation.NSString) -> Self raise @Objc2Runtime.CocoaError
+pub fn NLGazetteer::not_equal(Self, Self) -> Bool
+pub fn NLGazetteer::output(Self, &Logger) -> Unit
+pub fn NLGazetteer::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn NLGazetteer::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] NLGazetteer::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn NLGazetteer::set_version(Int64) -> Unit
+pub fn NLGazetteer::static_class() -> @Objc2Runtime.Class?
+pub fn NLGazetteer::superclass() -> @Objc2Runtime.Class
+pub fn NLGazetteer::tap(Self, (Self) -> Unit) -> Self
+pub fn NLGazetteer::to_string(Self) -> String
+pub fn NLGazetteer::use_stored_accessor() -> Bool
+pub fn NLGazetteer::version() -> Int64
+pub fn NLGazetteer::write_gazetteer_for_dictionary(@Foundation.NSDictionary, language~ : @Foundation.NSString?, to_url~ : @Foundation.NSURL) -> Unit raise @Objc2Runtime.CocoaError
+pub impl Eq for NLGazetteer
+pub impl Hash for NLGazetteer
+pub impl Show for NLGazetteer
+pub impl @Foundation.IsNSObject for NLGazetteer
+pub impl IsNLGazetteer for NLGazetteer
+pub impl @Objc2Runtime.ObjCObject for NLGazetteer
+
+pub struct NLLanguageRecognizer(@Objc2Runtime.Object)
+pub fn NLLanguageRecognizer::access_instance_variables_directly() -> Bool
+pub fn NLLanguageRecognizer::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NLLanguageRecognizer::alloc() -> Self
+pub fn NLLanguageRecognizer::as_nllanguagerecognizer(Self) -> Self
+pub fn NLLanguageRecognizer::as_nsobject(Self) -> @Foundation.NSObject
+pub fn NLLanguageRecognizer::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] NLLanguageRecognizer::automatically_notifies_observers_for_key(S) -> Bool
+pub fn NLLanguageRecognizer::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn NLLanguageRecognizer::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] NLLanguageRecognizer::cast(S) -> Self?
+pub fn NLLanguageRecognizer::class() -> @Objc2Runtime.Class
+pub fn NLLanguageRecognizer::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn NLLanguageRecognizer::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn NLLanguageRecognizer::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn NLLanguageRecognizer::debug_description() -> String?
+pub fn NLLanguageRecognizer::description() -> String?
+pub fn NLLanguageRecognizer::dominant_language(Self) -> String?
+pub fn[S : @Foundation.ToNSString] NLLanguageRecognizer::dominant_language_for_string(S) -> String?
+pub fn NLLanguageRecognizer::equal(Self, Self) -> Bool
+pub fn NLLanguageRecognizer::from_object(@Objc2Runtime.Object) -> Self
+pub fn NLLanguageRecognizer::hash() -> UInt64
+pub fn NLLanguageRecognizer::hash_combine(Self, Hasher) -> Unit
+pub fn NLLanguageRecognizer::init(Self) -> Self
+pub fn NLLanguageRecognizer::initialize() -> Unit
+pub fn NLLanguageRecognizer::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn NLLanguageRecognizer::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn NLLanguageRecognizer::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] NLLanguageRecognizer::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn NLLanguageRecognizer::language_constraints(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn NLLanguageRecognizer::language_hints(Self) -> @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSNumber]
+pub fn NLLanguageRecognizer::language_hypotheses_with_maximum(Self, UInt64) -> @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSNumber]
+pub fn NLLanguageRecognizer::load() -> Unit
+pub fn NLLanguageRecognizer::new() -> Self
+pub fn NLLanguageRecognizer::not_equal(Self, Self) -> Bool
+pub fn NLLanguageRecognizer::output(Self, &Logger) -> Unit
+pub fn[S : @Foundation.ToNSString] NLLanguageRecognizer::process_string(Self, S) -> Unit
+pub fn NLLanguageRecognizer::reset(Self) -> Unit
+pub fn NLLanguageRecognizer::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn NLLanguageRecognizer::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] NLLanguageRecognizer::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn NLLanguageRecognizer::set_language_constraints(Self, @Foundation.NSArrayOf[@Foundation.NSString]) -> Unit
+pub fn NLLanguageRecognizer::set_language_hints(Self, @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSNumber]) -> Unit
+pub fn NLLanguageRecognizer::set_version(Int64) -> Unit
+pub fn NLLanguageRecognizer::static_class() -> @Objc2Runtime.Class?
+pub fn NLLanguageRecognizer::superclass() -> @Objc2Runtime.Class
+pub fn NLLanguageRecognizer::tap(Self, (Self) -> Unit) -> Self
+pub fn NLLanguageRecognizer::to_string(Self) -> String
+pub fn NLLanguageRecognizer::use_stored_accessor() -> Bool
+pub fn NLLanguageRecognizer::version() -> Int64
+pub impl Eq for NLLanguageRecognizer
+pub impl Hash for NLLanguageRecognizer
+pub impl Show for NLLanguageRecognizer
+pub impl @Foundation.IsNSObject for NLLanguageRecognizer
+pub impl IsNLLanguageRecognizer for NLLanguageRecognizer
+pub impl @Objc2Runtime.ObjCObject for NLLanguageRecognizer
+
+pub struct NLModel(@Objc2Runtime.Object)
+pub fn NLModel::access_instance_variables_directly() -> Bool
+pub fn NLModel::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NLModel::alloc() -> Self
+pub fn NLModel::as_nlmodel(Self) -> Self
+pub fn NLModel::as_nsobject(Self) -> @Foundation.NSObject
+pub fn NLModel::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] NLModel::automatically_notifies_observers_for_key(S) -> Bool
+pub fn NLModel::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn NLModel::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] NLModel::cast(S) -> Self?
+pub fn NLModel::class() -> @Objc2Runtime.Class
+pub fn NLModel::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn NLModel::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn NLModel::configuration(Self) -> NLModelConfiguration
+pub fn NLModel::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn NLModel::debug_description() -> String?
+pub fn NLModel::description() -> String?
+pub fn NLModel::equal(Self, Self) -> Bool
+pub fn NLModel::from_object(@Objc2Runtime.Object) -> Self
+pub fn NLModel::hash() -> UInt64
+pub fn NLModel::hash_combine(Self, Hasher) -> Unit
+pub fn NLModel::init(Self) -> Self
+pub fn NLModel::initialize() -> Unit
+pub fn NLModel::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn NLModel::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn NLModel::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] NLModel::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn NLModel::load() -> Unit
+pub fn NLModel::model_with_contents_of_url(@Foundation.NSURL) -> Self raise @Objc2Runtime.CocoaError
+pub fn NLModel::model_with_ml_model(@CoreML.MLModel) -> Self raise @Objc2Runtime.CocoaError
+pub fn NLModel::new() -> Self
+pub fn NLModel::not_equal(Self, Self) -> Bool
+pub fn NLModel::output(Self, &Logger) -> Unit
+pub fn[S : @Foundation.ToNSString] NLModel::predicted_label_for_string(Self, S) -> String?
+pub fn[S : @Foundation.ToNSString] NLModel::predicted_label_hypotheses_for_string(Self, S, maximum_count~ : UInt64) -> @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSNumber]
+pub fn NLModel::predicted_label_hypotheses_for_tokens(Self, @Foundation.NSArrayOf[@Foundation.NSString], maximum_count~ : UInt64) -> @Foundation.NSArray
+pub fn NLModel::predicted_labels_for_tokens(Self, @Foundation.NSArrayOf[@Foundation.NSString]) -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn NLModel::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn NLModel::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] NLModel::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn NLModel::set_version(Int64) -> Unit
+pub fn NLModel::static_class() -> @Objc2Runtime.Class?
+pub fn NLModel::superclass() -> @Objc2Runtime.Class
+pub fn NLModel::tap(Self, (Self) -> Unit) -> Self
+pub fn NLModel::to_string(Self) -> String
+pub fn NLModel::use_stored_accessor() -> Bool
+pub fn NLModel::version() -> Int64
+pub impl Eq for NLModel
+pub impl Hash for NLModel
+pub impl Show for NLModel
+pub impl @Foundation.IsNSObject for NLModel
+pub impl IsNLModel for NLModel
+pub impl @Objc2Runtime.ObjCObject for NLModel
+
+pub struct NLModelConfiguration(@Objc2Runtime.Object)
+pub fn NLModelConfiguration::access_instance_variables_directly() -> Bool
+pub fn NLModelConfiguration::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NLModelConfiguration::alloc() -> Self
+pub fn NLModelConfiguration::as_nlmodelconfiguration(Self) -> Self
+pub fn NLModelConfiguration::as_nsobject(Self) -> @Foundation.NSObject
+pub fn NLModelConfiguration::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn NLModelConfiguration::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] NLModelConfiguration::automatically_notifies_observers_for_key(S) -> Bool
+pub fn NLModelConfiguration::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn NLModelConfiguration::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] NLModelConfiguration::cast(S) -> Self?
+pub fn NLModelConfiguration::class() -> @Objc2Runtime.Class
+pub fn NLModelConfiguration::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn NLModelConfiguration::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn NLModelConfiguration::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn NLModelConfiguration::current_revision_for_type(NLModelType) -> UInt64
+pub fn NLModelConfiguration::debug_description() -> String?
+pub fn NLModelConfiguration::description() -> String?
+pub fn NLModelConfiguration::equal(Self, Self) -> Bool
+pub fn NLModelConfiguration::from_object(@Objc2Runtime.Object) -> Self
+pub fn NLModelConfiguration::hash() -> UInt64
+pub fn NLModelConfiguration::hash_combine(Self, Hasher) -> Unit
+pub fn NLModelConfiguration::init(Self) -> Self
+pub fn NLModelConfiguration::initialize() -> Unit
+pub fn NLModelConfiguration::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn NLModelConfiguration::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn NLModelConfiguration::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] NLModelConfiguration::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn NLModelConfiguration::language(Self) -> String?
+pub fn NLModelConfiguration::load() -> Unit
+pub fn NLModelConfiguration::new() -> Self
+pub fn NLModelConfiguration::not_equal(Self, Self) -> Bool
+pub fn NLModelConfiguration::output(Self, &Logger) -> Unit
+pub fn NLModelConfiguration::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn NLModelConfiguration::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn NLModelConfiguration::revision(Self) -> UInt64
+pub fn[S : @Foundation.ToNSString] NLModelConfiguration::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn NLModelConfiguration::set_version(Int64) -> Unit
+pub fn NLModelConfiguration::static_class() -> @Objc2Runtime.Class?
+pub fn NLModelConfiguration::superclass() -> @Objc2Runtime.Class
+pub fn NLModelConfiguration::supported_revisions_for_type(NLModelType) -> @Foundation.NSIndexSet
+pub fn NLModelConfiguration::supports_secure_coding() -> Bool
+pub fn NLModelConfiguration::tap(Self, (Self) -> Unit) -> Self
+pub fn NLModelConfiguration::to_string(Self) -> String
+pub fn NLModelConfiguration::type_(Self) -> NLModelType
+pub fn NLModelConfiguration::use_stored_accessor() -> Bool
+pub fn NLModelConfiguration::version() -> Int64
+pub impl Eq for NLModelConfiguration
+pub impl Hash for NLModelConfiguration
+pub impl Show for NLModelConfiguration
+pub impl @Foundation.IsNSObject for NLModelConfiguration
+pub impl IsNLModelConfiguration for NLModelConfiguration
+pub impl @Objc2Runtime.ObjCObject for NLModelConfiguration
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct NLModelType(Int64)
+pub fn NLModelType::classifier() -> Self
+pub fn NLModelType::compare(Self, Self) -> Int32
+pub fn NLModelType::equal(Self, Self) -> Bool
+pub fn NLModelType::from_raw(Int64) -> Self
+pub fn NLModelType::hash(Self) -> Int32
+pub fn NLModelType::hash_combine(Self, Hasher) -> Unit
+pub fn NLModelType::not_equal(Self, Self) -> Bool
+pub fn NLModelType::op_ge(Self, Self) -> Bool
+pub fn NLModelType::op_gt(Self, Self) -> Bool
+pub fn NLModelType::op_le(Self, Self) -> Bool
+pub fn NLModelType::op_lt(Self, Self) -> Bool
+pub fn NLModelType::output(Self, &Logger) -> Unit
+pub fn NLModelType::sequence() -> Self
+pub fn NLModelType::to_raw(Self) -> Int64
+pub fn NLModelType::to_repr(Self) -> @debug.Repr
+pub fn NLModelType::to_string(Self) -> String
+pub impl Show for NLModelType
+pub impl @Objc2Runtime.CEnum for NLModelType
+
+pub struct NLTagger(@Objc2Runtime.Object)
+pub fn NLTagger::access_instance_variables_directly() -> Bool
+pub fn NLTagger::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NLTagger::alloc() -> Self
+pub fn NLTagger::as_nltagger(Self) -> Self
+pub fn NLTagger::as_nsobject(Self) -> @Foundation.NSObject
+pub fn NLTagger::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] NLTagger::automatically_notifies_observers_for_key(S) -> Bool
+pub fn[S : @Foundation.ToNSString] NLTagger::available_tag_schemes_for_unit(NLTokenUnit, language~ : S) -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn NLTagger::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn NLTagger::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] NLTagger::cast(S) -> Self?
+pub fn NLTagger::class() -> @Objc2Runtime.Class
+pub fn NLTagger::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn NLTagger::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn NLTagger::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn NLTagger::debug_description() -> String?
+pub fn NLTagger::description() -> String?
+pub fn NLTagger::dominant_language(Self) -> String?
+pub fn[S : @Foundation.ToNSString] NLTagger::enumerate_tags_in_range(Self, @Foundation.NSRange, unit~ : NLTokenUnit, scheme~ : S, options~ : @Objc2Runtime.Bitflags[NLTaggerOptions], using_block~ : (@Objc2Runtime.Object?, @Foundation.NSRange) -> Bool) -> Unit
+pub fn[S : @Foundation.ToNSString] NLTagger::enumerate_tags_in_range_raw(Self, @Foundation.NSRange, unit~ : NLTokenUnit, scheme~ : S, options~ : @Objc2Runtime.Bitflags[NLTaggerOptions], using_block~ : @Objc2Runtime.Block) -> Unit
+pub fn NLTagger::equal(Self, Self) -> Bool
+pub fn NLTagger::from_object(@Objc2Runtime.Object) -> Self
+pub fn[S : @Foundation.ToNSString] NLTagger::gazetteers_for_tag_scheme(Self, S) -> @Foundation.NSArrayOf[NLGazetteer]
+pub fn NLTagger::hash() -> UInt64
+pub fn NLTagger::hash_combine(Self, Hasher) -> Unit
+pub fn NLTagger::init(Self) -> Self
+pub fn NLTagger::init_with_tag_schemes(Self, @Foundation.NSArrayOf[@Foundation.NSString]) -> Self
+pub fn NLTagger::initialize() -> Unit
+pub fn NLTagger::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn NLTagger::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn NLTagger::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] NLTagger::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn NLTagger::load() -> Unit
+pub fn[S : @Foundation.ToNSString] NLTagger::models_for_tag_scheme(Self, S) -> @Foundation.NSArrayOf[NLModel]
+pub fn NLTagger::new() -> Self
+pub fn NLTagger::new_with_tag_schemes(@Foundation.NSArrayOf[@Foundation.NSString]) -> Self
+pub fn NLTagger::not_equal(Self, Self) -> Bool
+pub fn NLTagger::output(Self, &Logger) -> Unit
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] NLTagger::request_assets_for_language(S, tag_scheme~ : S2, completion_handler~ : (NLTaggerAssetsResult, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] NLTagger::request_assets_for_language_async(S, tag_scheme~ : S2) -> Int64 raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] NLTagger::request_assets_for_language_raw(S, tag_scheme~ : S2, completion_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn NLTagger::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn NLTagger::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] NLTagger::set_gazetteers(Self, @Foundation.NSArrayOf[NLGazetteer], for_tag_scheme~ : S) -> Unit
+pub fn[S : @Foundation.ToNSString] NLTagger::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn[S : @Foundation.ToNSString] NLTagger::set_language(Self, S, range~ : @Foundation.NSRange) -> Unit
+pub fn[S : @Foundation.ToNSString] NLTagger::set_models(Self, @Foundation.NSArrayOf[NLModel], for_tag_scheme~ : S) -> Unit
+pub fn NLTagger::set_orthography(Self, @Foundation.NSOrthography, range~ : @Foundation.NSRange) -> Unit
+pub fn NLTagger::set_string(Self, @Foundation.NSString?) -> Unit
+pub fn NLTagger::set_version(Int64) -> Unit
+pub fn NLTagger::static_class() -> @Objc2Runtime.Class?
+pub fn NLTagger::string(Self) -> String?
+pub fn NLTagger::superclass() -> @Objc2Runtime.Class
+pub fn[S : @Foundation.ToNSString] NLTagger::tag_at_index_unit_scheme_token_range(Self, UInt64, NLTokenUnit, S) -> (@Foundation.NSString?, @Foundation.NSRange)
+pub fn[S : @Foundation.ToNSString] NLTagger::tag_hypotheses_at_index_unit_scheme_maximum_count_token_range(Self, UInt64, NLTokenUnit, S, UInt64) -> (@Foundation.NSDictionary, @Foundation.NSRange)
+pub fn NLTagger::tag_schemes(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn[S : @Foundation.ToNSString] NLTagger::tags_in_range(Self, @Foundation.NSRange, unit~ : NLTokenUnit, scheme~ : S, options~ : @Objc2Runtime.Bitflags[NLTaggerOptions], token_ranges~ : @Objc2Runtime.Out[@Foundation.NSArray]) -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn NLTagger::tap(Self, (Self) -> Unit) -> Self
+pub fn NLTagger::to_string(Self) -> String
+pub fn NLTagger::token_range_at_index(Self, UInt64, unit~ : NLTokenUnit) -> @Foundation.NSRange
+pub fn NLTagger::token_range_for_range(Self, @Foundation.NSRange, unit~ : NLTokenUnit) -> @Foundation.NSRange
+pub fn NLTagger::use_stored_accessor() -> Bool
+pub fn NLTagger::version() -> Int64
+pub impl Eq for NLTagger
+pub impl Hash for NLTagger
+pub impl Show for NLTagger
+pub impl @Foundation.IsNSObject for NLTagger
+pub impl IsNLTagger for NLTagger
+pub impl @Objc2Runtime.ObjCObject for NLTagger
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct NLTaggerAssetsResult(Int64)
+pub fn NLTaggerAssetsResult::available() -> Self
+pub fn NLTaggerAssetsResult::compare(Self, Self) -> Int32
+pub fn NLTaggerAssetsResult::equal(Self, Self) -> Bool
+pub fn NLTaggerAssetsResult::error() -> Self
+pub fn NLTaggerAssetsResult::from_raw(Int64) -> Self
+pub fn NLTaggerAssetsResult::hash(Self) -> Int32
+pub fn NLTaggerAssetsResult::hash_combine(Self, Hasher) -> Unit
+pub fn NLTaggerAssetsResult::not_available() -> Self
+pub fn NLTaggerAssetsResult::not_equal(Self, Self) -> Bool
+pub fn NLTaggerAssetsResult::op_ge(Self, Self) -> Bool
+pub fn NLTaggerAssetsResult::op_gt(Self, Self) -> Bool
+pub fn NLTaggerAssetsResult::op_le(Self, Self) -> Bool
+pub fn NLTaggerAssetsResult::op_lt(Self, Self) -> Bool
+pub fn NLTaggerAssetsResult::output(Self, &Logger) -> Unit
+pub fn NLTaggerAssetsResult::to_raw(Self) -> Int64
+pub fn NLTaggerAssetsResult::to_repr(Self) -> @debug.Repr
+pub fn NLTaggerAssetsResult::to_string(Self) -> String
+pub impl Show for NLTaggerAssetsResult
+pub impl @Objc2Runtime.CEnum for NLTaggerAssetsResult
+
+pub enum NLTaggerOptions {
+}
+pub fn NLTaggerOptions::join_contractions() -> @Objc2Runtime.Bitflags[Self]
+pub fn NLTaggerOptions::join_names() -> @Objc2Runtime.Bitflags[Self]
+pub fn NLTaggerOptions::omit_other() -> @Objc2Runtime.Bitflags[Self]
+pub fn NLTaggerOptions::omit_punctuation() -> @Objc2Runtime.Bitflags[Self]
+pub fn NLTaggerOptions::omit_whitespace() -> @Objc2Runtime.Bitflags[Self]
+pub fn NLTaggerOptions::omit_words() -> @Objc2Runtime.Bitflags[Self]
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct NLTokenUnit(Int64)
+pub fn NLTokenUnit::compare(Self, Self) -> Int32
+pub fn NLTokenUnit::document() -> Self
+pub fn NLTokenUnit::equal(Self, Self) -> Bool
+pub fn NLTokenUnit::from_raw(Int64) -> Self
+pub fn NLTokenUnit::hash(Self) -> Int32
+pub fn NLTokenUnit::hash_combine(Self, Hasher) -> Unit
+pub fn NLTokenUnit::not_equal(Self, Self) -> Bool
+pub fn NLTokenUnit::op_ge(Self, Self) -> Bool
+pub fn NLTokenUnit::op_gt(Self, Self) -> Bool
+pub fn NLTokenUnit::op_le(Self, Self) -> Bool
+pub fn NLTokenUnit::op_lt(Self, Self) -> Bool
+pub fn NLTokenUnit::output(Self, &Logger) -> Unit
+pub fn NLTokenUnit::paragraph() -> Self
+pub fn NLTokenUnit::sentence() -> Self
+pub fn NLTokenUnit::to_raw(Self) -> Int64
+pub fn NLTokenUnit::to_repr(Self) -> @debug.Repr
+pub fn NLTokenUnit::to_string(Self) -> String
+pub fn NLTokenUnit::word() -> Self
+pub impl Show for NLTokenUnit
+pub impl @Objc2Runtime.CEnum for NLTokenUnit
+
+pub struct NLTokenizer(@Objc2Runtime.Object)
+pub fn NLTokenizer::access_instance_variables_directly() -> Bool
+pub fn NLTokenizer::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NLTokenizer::alloc() -> Self
+pub fn NLTokenizer::as_nltokenizer(Self) -> Self
+pub fn NLTokenizer::as_nsobject(Self) -> @Foundation.NSObject
+pub fn NLTokenizer::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] NLTokenizer::automatically_notifies_observers_for_key(S) -> Bool
+pub fn NLTokenizer::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn NLTokenizer::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] NLTokenizer::cast(S) -> Self?
+pub fn NLTokenizer::class() -> @Objc2Runtime.Class
+pub fn NLTokenizer::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn NLTokenizer::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn NLTokenizer::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn NLTokenizer::debug_description() -> String?
+pub fn NLTokenizer::description() -> String?
+pub fn NLTokenizer::enumerate_tokens_in_range(Self, @Foundation.NSRange, using_block~ : (@Foundation.NSRange, @Objc2Runtime.Bitflags[NLTokenizerAttributes]) -> Bool) -> Unit
+pub fn NLTokenizer::enumerate_tokens_in_range_raw(Self, @Foundation.NSRange, using_block~ : @Objc2Runtime.Block) -> Unit
+pub fn NLTokenizer::equal(Self, Self) -> Bool
+pub fn NLTokenizer::from_object(@Objc2Runtime.Object) -> Self
+pub fn NLTokenizer::hash() -> UInt64
+pub fn NLTokenizer::hash_combine(Self, Hasher) -> Unit
+pub fn NLTokenizer::init(Self) -> Self
+pub fn NLTokenizer::init_with_unit(Self, NLTokenUnit) -> Self
+pub fn NLTokenizer::initialize() -> Unit
+pub fn NLTokenizer::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn NLTokenizer::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn NLTokenizer::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] NLTokenizer::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn NLTokenizer::load() -> Unit
+pub fn NLTokenizer::new() -> Self
+pub fn NLTokenizer::new_with_unit(NLTokenUnit) -> Self
+pub fn NLTokenizer::not_equal(Self, Self) -> Bool
+pub fn NLTokenizer::output(Self, &Logger) -> Unit
+pub fn NLTokenizer::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn NLTokenizer::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] NLTokenizer::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn[S : @Foundation.ToNSString] NLTokenizer::set_language(Self, S) -> Unit
+pub fn NLTokenizer::set_string(Self, @Foundation.NSString?) -> Unit
+pub fn NLTokenizer::set_version(Int64) -> Unit
+pub fn NLTokenizer::static_class() -> @Objc2Runtime.Class?
+pub fn NLTokenizer::string(Self) -> String?
+pub fn NLTokenizer::superclass() -> @Objc2Runtime.Class
+pub fn NLTokenizer::tap(Self, (Self) -> Unit) -> Self
+pub fn NLTokenizer::to_string(Self) -> String
+pub fn NLTokenizer::token_range_at_index(Self, UInt64) -> @Foundation.NSRange
+pub fn NLTokenizer::token_range_for_range(Self, @Foundation.NSRange) -> @Foundation.NSRange
+pub fn NLTokenizer::tokens_for_range(Self, @Foundation.NSRange) -> @Foundation.NSArrayOf[@Foundation.NSValue]
+pub fn NLTokenizer::unit(Self) -> NLTokenUnit
+pub fn NLTokenizer::use_stored_accessor() -> Bool
+pub fn NLTokenizer::version() -> Int64
+pub impl Eq for NLTokenizer
+pub impl Hash for NLTokenizer
+pub impl Show for NLTokenizer
+pub impl @Foundation.IsNSObject for NLTokenizer
+pub impl IsNLTokenizer for NLTokenizer
+pub impl @Objc2Runtime.ObjCObject for NLTokenizer
+
+pub enum NLTokenizerAttributes {
+}
+pub fn NLTokenizerAttributes::emoji() -> @Objc2Runtime.Bitflags[Self]
+pub fn NLTokenizerAttributes::numeric() -> @Objc2Runtime.Bitflags[Self]
+pub fn NLTokenizerAttributes::symbolic() -> @Objc2Runtime.Bitflags[Self]
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsNLContextualEmbedding {
+  fn as_nlcontextualembedding(Self) -> NLContextualEmbedding
+}
+
+pub(open) trait IsNLContextualEmbeddingResult {
+  fn as_nlcontextualembeddingresult(Self) -> NLContextualEmbeddingResult
+}
+
+pub(open) trait IsNLEmbedding {
+  fn as_nlembedding(Self) -> NLEmbedding
+}
+
+pub(open) trait IsNLGazetteer {
+  fn as_nlgazetteer(Self) -> NLGazetteer
+}
+
+pub(open) trait IsNLLanguageRecognizer {
+  fn as_nllanguagerecognizer(Self) -> NLLanguageRecognizer
+}
+
+pub(open) trait IsNLModel {
+  fn as_nlmodel(Self) -> NLModel
+}
+
+pub(open) trait IsNLModelConfiguration {
+  fn as_nlmodelconfiguration(Self) -> NLModelConfiguration
+}
+
+pub(open) trait IsNLTagger {
+  fn as_nltagger(Self) -> NLTagger
+}
+
+pub(open) trait IsNLTokenizer {
+  fn as_nltokenizer(Self) -> NLTokenizer
+}

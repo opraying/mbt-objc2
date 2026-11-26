@@ -1,0 +1,450 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/EventKitUI"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/objc2/EventKit",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Objc2Runtime",
+  "opraying/objc2/UIKit",
+}
+
+// Values
+pub const EKCalendarChooserDisplayAllCalendars : Int64 = 0
+
+pub const EKCalendarChooserDisplayWritableCalendarsOnly : Int64 = 1
+
+pub const EKCalendarChooserSelectionStyleMultiple : Int64 = 1
+
+pub const EKCalendarChooserSelectionStyleSingle : Int64 = 0
+
+pub const EKEventEditViewActionCanceled : Int64 = 0
+
+pub const EKEventEditViewActionCancelled : Int64 = 0
+
+pub const EKEventEditViewActionDeleted : Int64 = 2
+
+pub const EKEventEditViewActionSaved : Int64 = 1
+
+pub const EKEventViewActionDeleted : Int64 = 2
+
+pub const EKEventViewActionDone : Int64 = 0
+
+pub const EKEventViewActionResponded : Int64 = 1
+
+pub fn event_kit_ui_bundle() -> @Foundation.NSBundle? raise @Objc2Runtime.CocoaError
+
+pub fn event_kit_ui_bundle_available() -> Bool
+
+// Errors
+
+// Types and methods
+pub struct EKCalendarChooser(@Objc2Runtime.Object)
+pub fn EKCalendarChooser::access_instance_variables_directly() -> Bool
+pub fn EKCalendarChooser::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn EKCalendarChooser::alloc() -> Self
+pub fn EKCalendarChooser::alloc_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn EKCalendarChooser::as_ekcalendarchooser(Self) -> Self
+pub fn EKCalendarChooser::as_nsobject(Self) -> @Foundation.NSObject
+pub fn EKCalendarChooser::as_object(Self) -> @Objc2Runtime.Object
+pub fn EKCalendarChooser::as_uiresponder(Self) -> @UIKit.UIResponder
+pub fn EKCalendarChooser::as_uiviewcontroller(Self) -> @UIKit.UIViewController
+pub fn EKCalendarChooser::attempt_rotation_to_device_orientation() -> Unit
+pub fn[S : @Foundation.ToNSString] EKCalendarChooser::automatically_notifies_observers_for_key(S) -> Bool
+pub fn EKCalendarChooser::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn EKCalendarChooser::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] EKCalendarChooser::cast(S) -> Self?
+pub fn EKCalendarChooser::class() -> @Objc2Runtime.Class
+pub fn EKCalendarChooser::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn EKCalendarChooser::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn[S : @Foundation.ToNSString] EKCalendarChooser::clear_text_input_context_identifier(S) -> Unit
+pub fn EKCalendarChooser::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn EKCalendarChooser::debug_description() -> String?
+pub fn EKCalendarChooser::delegate(Self) -> EKCalendarChooserDelegate?
+pub fn EKCalendarChooser::description() -> String?
+pub fn EKCalendarChooser::equal(Self, Self) -> Bool
+pub fn EKCalendarChooser::from_object(@Objc2Runtime.Object) -> Self
+pub fn EKCalendarChooser::hash() -> UInt64
+pub fn EKCalendarChooser::hash_combine(Self, Hasher) -> Unit
+pub fn EKCalendarChooser::init(Self) -> Self
+pub fn EKCalendarChooser::init_with_coder(Self, @Foundation.NSCoder) -> Self?
+pub fn EKCalendarChooser::init_with_nib_name(Self, nib_name_or_nil? : @Foundation.NSString, bundle? : @Foundation.NSBundle) -> Self
+pub fn EKCalendarChooser::init_with_selection_style(Self, EKCalendarChooserSelectionStyle, display_style~ : EKCalendarChooserDisplayStyle, event_store~ : @EventKit.EKEventStore) -> Self
+pub fn EKCalendarChooser::init_with_selection_style_display_style(Self, EKCalendarChooserSelectionStyle, EKCalendarChooserDisplayStyle, entity_type~ : @EventKit.EKEntityType, event_store~ : @EventKit.EKEventStore) -> Self
+pub fn EKCalendarChooser::initialize() -> Unit
+pub fn EKCalendarChooser::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn EKCalendarChooser::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn EKCalendarChooser::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] EKCalendarChooser::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn EKCalendarChooser::load() -> Unit
+pub fn EKCalendarChooser::mtm(Self) -> @Objc2Runtime.MainThreadMarker
+pub fn EKCalendarChooser::new() -> Self
+pub fn EKCalendarChooser::new_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn EKCalendarChooser::new_with_coder(@Foundation.NSCoder) -> Self?
+pub fn EKCalendarChooser::new_with_nib_name(nib_name_or_nil? : @Foundation.NSString, bundle? : @Foundation.NSBundle) -> Self
+pub fn EKCalendarChooser::new_with_selection_style(EKCalendarChooserSelectionStyle, display_style~ : EKCalendarChooserDisplayStyle, event_store~ : @EventKit.EKEventStore) -> Self
+pub fn EKCalendarChooser::new_with_selection_style_display_style(EKCalendarChooserSelectionStyle, EKCalendarChooserDisplayStyle, entity_type~ : @EventKit.EKEntityType, event_store~ : @EventKit.EKEventStore) -> Self
+pub fn EKCalendarChooser::not_equal(Self, Self) -> Bool
+pub fn EKCalendarChooser::output(Self, &Logger) -> Unit
+pub fn EKCalendarChooser::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn EKCalendarChooser::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn EKCalendarChooser::selected_calendars(Self) -> @Foundation.NSSetOf[@EventKit.EKCalendar]
+pub fn EKCalendarChooser::selection_style(Self) -> EKCalendarChooserSelectionStyle
+pub fn EKCalendarChooser::set_delegate(Self, EKCalendarChooserDelegate?) -> Unit
+pub fn EKCalendarChooser::set_selected_calendars(Self, @Foundation.NSSetOf[@EventKit.EKCalendar]) -> Unit
+pub fn EKCalendarChooser::set_shows_cancel_button(Self, Bool) -> Unit
+pub fn EKCalendarChooser::set_shows_done_button(Self, Bool) -> Unit
+pub fn EKCalendarChooser::set_version(Int64) -> Unit
+pub fn EKCalendarChooser::shows_cancel_button(Self) -> Bool
+pub fn EKCalendarChooser::shows_done_button(Self) -> Bool
+pub fn EKCalendarChooser::static_class() -> @Objc2Runtime.Class?
+pub fn EKCalendarChooser::superclass() -> @Objc2Runtime.Class
+pub fn EKCalendarChooser::tap(Self, (Self) -> Unit) -> Self
+pub fn EKCalendarChooser::to_string(Self) -> String
+pub fn EKCalendarChooser::use_stored_accessor() -> Bool
+pub fn EKCalendarChooser::version() -> Int64
+pub impl Eq for EKCalendarChooser
+pub impl Hash for EKCalendarChooser
+pub impl Show for EKCalendarChooser
+pub impl IsEKCalendarChooser for EKCalendarChooser
+pub impl @Foundation.IsNSObject for EKCalendarChooser
+pub impl @Objc2Runtime.MainThreadOnly for EKCalendarChooser
+pub impl @Objc2Runtime.ObjCObject for EKCalendarChooser
+pub impl @UIKit.IsUIResponder for EKCalendarChooser
+pub impl @UIKit.IsUIViewController for EKCalendarChooser
+
+pub struct EKCalendarChooserDelegate(@Objc2Runtime.Object)
+pub fn EKCalendarChooserDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn EKCalendarChooserDelegate::as_ekcalendarchooserdelegate(Self) -> Self
+pub fn EKCalendarChooserDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn EKCalendarChooserDelegate::calendar_chooser_did_cancel(Self, EKCalendarChooser) -> Unit
+pub fn EKCalendarChooserDelegate::calendar_chooser_did_finish(Self, EKCalendarChooser) -> Unit
+pub fn EKCalendarChooserDelegate::calendar_chooser_selection_did_change(Self, EKCalendarChooser) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] EKCalendarChooserDelegate::cast(S) -> Self?
+pub fn EKCalendarChooserDelegate::equal(Self, Self) -> Bool
+pub fn EKCalendarChooserDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn EKCalendarChooserDelegate::hash(Self) -> Int32
+pub fn EKCalendarChooserDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn EKCalendarChooserDelegate::not_equal(Self, Self) -> Bool
+pub fn EKCalendarChooserDelegate::on_calendar_chooser_did_cancel(@Objc2Runtime.ClassDecl, (Self, EKCalendarChooser) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn EKCalendarChooserDelegate::on_calendar_chooser_did_finish(@Objc2Runtime.ClassDecl, (Self, EKCalendarChooser) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn EKCalendarChooserDelegate::on_calendar_chooser_selection_did_change(@Objc2Runtime.ClassDecl, (Self, EKCalendarChooser) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn EKCalendarChooserDelegate::output(Self, &Logger) -> Unit
+pub fn EKCalendarChooserDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn EKCalendarChooserDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn EKCalendarChooserDelegate::to_string(Self) -> String
+pub impl Eq for EKCalendarChooserDelegate
+pub impl Hash for EKCalendarChooserDelegate
+pub impl Show for EKCalendarChooserDelegate
+pub impl IsEKCalendarChooserDelegate for EKCalendarChooserDelegate
+pub impl @Objc2Runtime.ObjCObject for EKCalendarChooserDelegate
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct EKCalendarChooserDisplayStyle(Int64)
+pub fn EKCalendarChooserDisplayStyle::all_calendars() -> Self
+pub fn EKCalendarChooserDisplayStyle::compare(Self, Self) -> Int32
+pub fn EKCalendarChooserDisplayStyle::equal(Self, Self) -> Bool
+pub fn EKCalendarChooserDisplayStyle::from_raw(Int64) -> Self
+pub fn EKCalendarChooserDisplayStyle::hash(Self) -> Int32
+pub fn EKCalendarChooserDisplayStyle::hash_combine(Self, Hasher) -> Unit
+pub fn EKCalendarChooserDisplayStyle::not_equal(Self, Self) -> Bool
+pub fn EKCalendarChooserDisplayStyle::op_ge(Self, Self) -> Bool
+pub fn EKCalendarChooserDisplayStyle::op_gt(Self, Self) -> Bool
+pub fn EKCalendarChooserDisplayStyle::op_le(Self, Self) -> Bool
+pub fn EKCalendarChooserDisplayStyle::op_lt(Self, Self) -> Bool
+pub fn EKCalendarChooserDisplayStyle::output(Self, &Logger) -> Unit
+pub fn EKCalendarChooserDisplayStyle::to_raw(Self) -> Int64
+pub fn EKCalendarChooserDisplayStyle::to_repr(Self) -> @debug.Repr
+pub fn EKCalendarChooserDisplayStyle::to_string(Self) -> String
+pub fn EKCalendarChooserDisplayStyle::writable_calendars_only() -> Self
+pub impl Show for EKCalendarChooserDisplayStyle
+pub impl @Objc2Runtime.CEnum for EKCalendarChooserDisplayStyle
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct EKCalendarChooserSelectionStyle(Int64)
+pub fn EKCalendarChooserSelectionStyle::compare(Self, Self) -> Int32
+pub fn EKCalendarChooserSelectionStyle::equal(Self, Self) -> Bool
+pub fn EKCalendarChooserSelectionStyle::from_raw(Int64) -> Self
+pub fn EKCalendarChooserSelectionStyle::hash(Self) -> Int32
+pub fn EKCalendarChooserSelectionStyle::hash_combine(Self, Hasher) -> Unit
+pub fn EKCalendarChooserSelectionStyle::multiple() -> Self
+pub fn EKCalendarChooserSelectionStyle::not_equal(Self, Self) -> Bool
+pub fn EKCalendarChooserSelectionStyle::op_ge(Self, Self) -> Bool
+pub fn EKCalendarChooserSelectionStyle::op_gt(Self, Self) -> Bool
+pub fn EKCalendarChooserSelectionStyle::op_le(Self, Self) -> Bool
+pub fn EKCalendarChooserSelectionStyle::op_lt(Self, Self) -> Bool
+pub fn EKCalendarChooserSelectionStyle::output(Self, &Logger) -> Unit
+pub fn EKCalendarChooserSelectionStyle::single() -> Self
+pub fn EKCalendarChooserSelectionStyle::to_raw(Self) -> Int64
+pub fn EKCalendarChooserSelectionStyle::to_repr(Self) -> @debug.Repr
+pub fn EKCalendarChooserSelectionStyle::to_string(Self) -> String
+pub impl Show for EKCalendarChooserSelectionStyle
+pub impl @Objc2Runtime.CEnum for EKCalendarChooserSelectionStyle
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct EKEventEditViewAction(Int64)
+pub fn EKEventEditViewAction::canceled() -> Self
+pub fn EKEventEditViewAction::cancelled() -> Self
+pub fn EKEventEditViewAction::compare(Self, Self) -> Int32
+pub fn EKEventEditViewAction::deleted() -> Self
+pub fn EKEventEditViewAction::equal(Self, Self) -> Bool
+pub fn EKEventEditViewAction::from_raw(Int64) -> Self
+pub fn EKEventEditViewAction::hash(Self) -> Int32
+pub fn EKEventEditViewAction::hash_combine(Self, Hasher) -> Unit
+pub fn EKEventEditViewAction::not_equal(Self, Self) -> Bool
+pub fn EKEventEditViewAction::op_ge(Self, Self) -> Bool
+pub fn EKEventEditViewAction::op_gt(Self, Self) -> Bool
+pub fn EKEventEditViewAction::op_le(Self, Self) -> Bool
+pub fn EKEventEditViewAction::op_lt(Self, Self) -> Bool
+pub fn EKEventEditViewAction::output(Self, &Logger) -> Unit
+pub fn EKEventEditViewAction::saved() -> Self
+pub fn EKEventEditViewAction::to_raw(Self) -> Int64
+pub fn EKEventEditViewAction::to_repr(Self) -> @debug.Repr
+pub fn EKEventEditViewAction::to_string(Self) -> String
+pub impl Show for EKEventEditViewAction
+pub impl @Objc2Runtime.CEnum for EKEventEditViewAction
+
+pub struct EKEventEditViewController(@Objc2Runtime.Object)
+pub fn EKEventEditViewController::access_instance_variables_directly() -> Bool
+pub fn EKEventEditViewController::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn EKEventEditViewController::alloc() -> Self
+pub fn EKEventEditViewController::alloc_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn EKEventEditViewController::as_ekeventeditviewcontroller(Self) -> Self
+pub fn EKEventEditViewController::as_nsobject(Self) -> @Foundation.NSObject
+pub fn EKEventEditViewController::as_object(Self) -> @Objc2Runtime.Object
+pub fn EKEventEditViewController::as_uinavigationcontroller(Self) -> @UIKit.UINavigationController
+pub fn EKEventEditViewController::as_uiresponder(Self) -> @UIKit.UIResponder
+pub fn EKEventEditViewController::as_uiviewcontroller(Self) -> @UIKit.UIViewController
+pub fn EKEventEditViewController::attempt_rotation_to_device_orientation() -> Unit
+pub fn[S : @Foundation.ToNSString] EKEventEditViewController::automatically_notifies_observers_for_key(S) -> Bool
+pub fn EKEventEditViewController::cancel_editing(Self) -> Unit
+pub fn EKEventEditViewController::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn EKEventEditViewController::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] EKEventEditViewController::cast(S) -> Self?
+pub fn EKEventEditViewController::class() -> @Objc2Runtime.Class
+pub fn EKEventEditViewController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn EKEventEditViewController::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn[S : @Foundation.ToNSString] EKEventEditViewController::clear_text_input_context_identifier(S) -> Unit
+pub fn EKEventEditViewController::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn EKEventEditViewController::debug_description() -> String?
+pub fn EKEventEditViewController::description() -> String?
+pub fn EKEventEditViewController::edit_view_delegate(Self) -> EKEventEditViewDelegate?
+pub fn EKEventEditViewController::equal(Self, Self) -> Bool
+pub fn EKEventEditViewController::event(Self) -> @EventKit.EKEvent?
+pub fn EKEventEditViewController::event_store(Self) -> @EventKit.EKEventStore?
+pub fn EKEventEditViewController::from_object(@Objc2Runtime.Object) -> Self
+pub fn EKEventEditViewController::hash() -> UInt64
+pub fn EKEventEditViewController::hash_combine(Self, Hasher) -> Unit
+pub fn EKEventEditViewController::init(Self) -> Self
+pub fn EKEventEditViewController::init_with_coder(Self, @Foundation.NSCoder) -> Self?
+pub fn EKEventEditViewController::init_with_navigation_bar_class(Self, @Objc2Runtime.Class, toolbar_class~ : @Objc2Runtime.Class) -> Self
+pub fn EKEventEditViewController::init_with_nib_name(Self, nib_name_or_nil? : @Foundation.NSString, bundle? : @Foundation.NSBundle) -> Self
+pub fn EKEventEditViewController::init_with_root_view_controller(Self, @UIKit.UIViewController) -> Self
+pub fn EKEventEditViewController::initialize() -> Unit
+pub fn EKEventEditViewController::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn EKEventEditViewController::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn EKEventEditViewController::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] EKEventEditViewController::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn EKEventEditViewController::load() -> Unit
+pub fn EKEventEditViewController::mtm(Self) -> @Objc2Runtime.MainThreadMarker
+pub fn EKEventEditViewController::new() -> Self
+pub fn EKEventEditViewController::new_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn EKEventEditViewController::new_with_coder(@Foundation.NSCoder) -> Self?
+pub fn EKEventEditViewController::new_with_navigation_bar_class(@Objc2Runtime.Class, toolbar_class~ : @Objc2Runtime.Class) -> Self
+pub fn EKEventEditViewController::new_with_nib_name(nib_name_or_nil? : @Foundation.NSString, bundle? : @Foundation.NSBundle) -> Self
+pub fn EKEventEditViewController::new_with_root_view_controller(@UIKit.UIViewController) -> Self
+pub fn EKEventEditViewController::not_equal(Self, Self) -> Bool
+pub fn EKEventEditViewController::output(Self, &Logger) -> Unit
+pub fn EKEventEditViewController::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn EKEventEditViewController::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn EKEventEditViewController::set_edit_view_delegate(Self, EKEventEditViewDelegate?) -> Unit
+pub fn EKEventEditViewController::set_event(Self, @EventKit.EKEvent?) -> Unit
+pub fn EKEventEditViewController::set_event_store(Self, @EventKit.EKEventStore) -> Unit
+pub fn EKEventEditViewController::set_version(Int64) -> Unit
+pub fn EKEventEditViewController::static_class() -> @Objc2Runtime.Class?
+pub fn EKEventEditViewController::superclass() -> @Objc2Runtime.Class
+pub fn EKEventEditViewController::tap(Self, (Self) -> Unit) -> Self
+pub fn EKEventEditViewController::to_string(Self) -> String
+pub fn EKEventEditViewController::use_stored_accessor() -> Bool
+pub fn EKEventEditViewController::version() -> Int64
+pub impl Eq for EKEventEditViewController
+pub impl Hash for EKEventEditViewController
+pub impl Show for EKEventEditViewController
+pub impl IsEKEventEditViewController for EKEventEditViewController
+pub impl @Foundation.IsNSObject for EKEventEditViewController
+pub impl @Objc2Runtime.MainThreadOnly for EKEventEditViewController
+pub impl @Objc2Runtime.ObjCObject for EKEventEditViewController
+pub impl @UIKit.IsUINavigationController for EKEventEditViewController
+pub impl @UIKit.IsUIResponder for EKEventEditViewController
+pub impl @UIKit.IsUIViewController for EKEventEditViewController
+
+pub struct EKEventEditViewDelegate(@Objc2Runtime.Object)
+pub fn EKEventEditViewDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn EKEventEditViewDelegate::as_ekeventeditviewdelegate(Self) -> Self
+pub fn EKEventEditViewDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] EKEventEditViewDelegate::cast(S) -> Self?
+pub fn EKEventEditViewDelegate::equal(Self, Self) -> Bool
+pub fn EKEventEditViewDelegate::event_edit_view_controller(Self, EKEventEditViewController, did_complete_with_action~ : EKEventEditViewAction) -> Unit
+pub fn EKEventEditViewDelegate::event_edit_view_controller_default_calendar_for_new_events(Self, EKEventEditViewController) -> @EventKit.EKCalendar
+pub fn EKEventEditViewDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn EKEventEditViewDelegate::hash(Self) -> Int32
+pub fn EKEventEditViewDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn EKEventEditViewDelegate::not_equal(Self, Self) -> Bool
+pub fn EKEventEditViewDelegate::on_did_complete_with_action(@Objc2Runtime.ClassDecl, (Self, EKEventEditViewController, EKEventEditViewAction) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn EKEventEditViewDelegate::on_event_edit_view_controller_default_calendar_for_new_events(@Objc2Runtime.ClassDecl, (Self, EKEventEditViewController) -> @EventKit.EKCalendar?) -> @Objc2Runtime.ClassDecl
+pub fn EKEventEditViewDelegate::output(Self, &Logger) -> Unit
+pub fn EKEventEditViewDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn EKEventEditViewDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn EKEventEditViewDelegate::to_string(Self) -> String
+pub impl Eq for EKEventEditViewDelegate
+pub impl Hash for EKEventEditViewDelegate
+pub impl Show for EKEventEditViewDelegate
+pub impl IsEKEventEditViewDelegate for EKEventEditViewDelegate
+pub impl @Objc2Runtime.ObjCObject for EKEventEditViewDelegate
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct EKEventViewAction(Int64)
+pub fn EKEventViewAction::compare(Self, Self) -> Int32
+pub fn EKEventViewAction::deleted() -> Self
+pub fn EKEventViewAction::done() -> Self
+pub fn EKEventViewAction::equal(Self, Self) -> Bool
+pub fn EKEventViewAction::from_raw(Int64) -> Self
+pub fn EKEventViewAction::hash(Self) -> Int32
+pub fn EKEventViewAction::hash_combine(Self, Hasher) -> Unit
+pub fn EKEventViewAction::not_equal(Self, Self) -> Bool
+pub fn EKEventViewAction::op_ge(Self, Self) -> Bool
+pub fn EKEventViewAction::op_gt(Self, Self) -> Bool
+pub fn EKEventViewAction::op_le(Self, Self) -> Bool
+pub fn EKEventViewAction::op_lt(Self, Self) -> Bool
+pub fn EKEventViewAction::output(Self, &Logger) -> Unit
+pub fn EKEventViewAction::responded() -> Self
+pub fn EKEventViewAction::to_raw(Self) -> Int64
+pub fn EKEventViewAction::to_repr(Self) -> @debug.Repr
+pub fn EKEventViewAction::to_string(Self) -> String
+pub impl Show for EKEventViewAction
+pub impl @Objc2Runtime.CEnum for EKEventViewAction
+
+pub struct EKEventViewController(@Objc2Runtime.Object)
+pub fn EKEventViewController::access_instance_variables_directly() -> Bool
+pub fn EKEventViewController::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn EKEventViewController::alloc() -> Self
+pub fn EKEventViewController::alloc_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn EKEventViewController::allows_calendar_preview(Self) -> Bool
+pub fn EKEventViewController::allows_editing(Self) -> Bool
+pub fn EKEventViewController::as_ekeventviewcontroller(Self) -> Self
+pub fn EKEventViewController::as_nsobject(Self) -> @Foundation.NSObject
+pub fn EKEventViewController::as_object(Self) -> @Objc2Runtime.Object
+pub fn EKEventViewController::as_uiresponder(Self) -> @UIKit.UIResponder
+pub fn EKEventViewController::as_uiviewcontroller(Self) -> @UIKit.UIViewController
+pub fn EKEventViewController::attempt_rotation_to_device_orientation() -> Unit
+pub fn[S : @Foundation.ToNSString] EKEventViewController::automatically_notifies_observers_for_key(S) -> Bool
+pub fn EKEventViewController::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn EKEventViewController::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] EKEventViewController::cast(S) -> Self?
+pub fn EKEventViewController::class() -> @Objc2Runtime.Class
+pub fn EKEventViewController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn EKEventViewController::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn[S : @Foundation.ToNSString] EKEventViewController::clear_text_input_context_identifier(S) -> Unit
+pub fn EKEventViewController::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn EKEventViewController::debug_description() -> String?
+pub fn EKEventViewController::delegate(Self) -> EKEventViewDelegate?
+pub fn EKEventViewController::description() -> String?
+pub fn EKEventViewController::equal(Self, Self) -> Bool
+pub fn EKEventViewController::event(Self) -> @EventKit.EKEvent?
+pub fn EKEventViewController::from_object(@Objc2Runtime.Object) -> Self
+pub fn EKEventViewController::hash() -> UInt64
+pub fn EKEventViewController::hash_combine(Self, Hasher) -> Unit
+pub fn EKEventViewController::init(Self) -> Self
+pub fn EKEventViewController::init_with_coder(Self, @Foundation.NSCoder) -> Self?
+pub fn EKEventViewController::init_with_nib_name(Self, nib_name_or_nil? : @Foundation.NSString, bundle? : @Foundation.NSBundle) -> Self
+pub fn EKEventViewController::initialize() -> Unit
+pub fn EKEventViewController::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn EKEventViewController::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn EKEventViewController::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] EKEventViewController::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn EKEventViewController::load() -> Unit
+pub fn EKEventViewController::mtm(Self) -> @Objc2Runtime.MainThreadMarker
+pub fn EKEventViewController::new() -> Self
+pub fn EKEventViewController::new_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn EKEventViewController::new_with_coder(@Foundation.NSCoder) -> Self?
+pub fn EKEventViewController::new_with_nib_name(nib_name_or_nil? : @Foundation.NSString, bundle? : @Foundation.NSBundle) -> Self
+pub fn EKEventViewController::not_equal(Self, Self) -> Bool
+pub fn EKEventViewController::output(Self, &Logger) -> Unit
+pub fn EKEventViewController::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn EKEventViewController::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn EKEventViewController::set_allows_calendar_preview(Self, Bool) -> Unit
+pub fn EKEventViewController::set_allows_editing(Self, Bool) -> Unit
+pub fn EKEventViewController::set_delegate(Self, EKEventViewDelegate?) -> Unit
+pub fn EKEventViewController::set_event(Self, @EventKit.EKEvent) -> Unit
+pub fn EKEventViewController::set_version(Int64) -> Unit
+pub fn EKEventViewController::static_class() -> @Objc2Runtime.Class?
+pub fn EKEventViewController::superclass() -> @Objc2Runtime.Class
+pub fn EKEventViewController::tap(Self, (Self) -> Unit) -> Self
+pub fn EKEventViewController::to_string(Self) -> String
+pub fn EKEventViewController::use_stored_accessor() -> Bool
+pub fn EKEventViewController::version() -> Int64
+pub impl Eq for EKEventViewController
+pub impl Hash for EKEventViewController
+pub impl Show for EKEventViewController
+pub impl IsEKEventViewController for EKEventViewController
+pub impl @Foundation.IsNSObject for EKEventViewController
+pub impl @Objc2Runtime.MainThreadOnly for EKEventViewController
+pub impl @Objc2Runtime.ObjCObject for EKEventViewController
+pub impl @UIKit.IsUIResponder for EKEventViewController
+pub impl @UIKit.IsUIViewController for EKEventViewController
+
+pub struct EKEventViewDelegate(@Objc2Runtime.Object)
+pub fn EKEventViewDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn EKEventViewDelegate::as_ekeventviewdelegate(Self) -> Self
+pub fn EKEventViewDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] EKEventViewDelegate::cast(S) -> Self?
+pub fn EKEventViewDelegate::equal(Self, Self) -> Bool
+pub fn EKEventViewDelegate::event_view_controller(Self, EKEventViewController, did_complete_with_action~ : EKEventViewAction) -> Unit
+pub fn EKEventViewDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn EKEventViewDelegate::hash(Self) -> Int32
+pub fn EKEventViewDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn EKEventViewDelegate::not_equal(Self, Self) -> Bool
+pub fn EKEventViewDelegate::on_did_complete_with_action(@Objc2Runtime.ClassDecl, (Self, EKEventViewController, EKEventViewAction) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn EKEventViewDelegate::output(Self, &Logger) -> Unit
+pub fn EKEventViewDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn EKEventViewDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn EKEventViewDelegate::to_string(Self) -> String
+pub impl Eq for EKEventViewDelegate
+pub impl Hash for EKEventViewDelegate
+pub impl Show for EKEventViewDelegate
+pub impl IsEKEventViewDelegate for EKEventViewDelegate
+pub impl @Objc2Runtime.ObjCObject for EKEventViewDelegate
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsEKCalendarChooser {
+  fn as_ekcalendarchooser(Self) -> EKCalendarChooser
+}
+
+pub(open) trait IsEKCalendarChooserDelegate {
+  fn as_ekcalendarchooserdelegate(Self) -> EKCalendarChooserDelegate
+}
+
+pub(open) trait IsEKEventEditViewController {
+  fn as_ekeventeditviewcontroller(Self) -> EKEventEditViewController
+}
+
+pub(open) trait IsEKEventEditViewDelegate {
+  fn as_ekeventeditviewdelegate(Self) -> EKEventEditViewDelegate
+}
+
+pub(open) trait IsEKEventViewController {
+  fn as_ekeventviewcontroller(Self) -> EKEventViewController
+}
+
+pub(open) trait IsEKEventViewDelegate {
+  fn as_ekeventviewdelegate(Self) -> EKEventViewDelegate
+}

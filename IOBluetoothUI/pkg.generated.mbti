@@ -1,0 +1,734 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/IOBluetoothUI"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/objc2/AppKit",
+  "opraying/objc2/CoreFoundation",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/IOBluetooth",
+  "opraying/objc2/Objc2Runtime",
+}
+
+// Values
+pub fn adopt_iobluetoothdeviceselectorcontrollerref(IOBluetoothDeviceSelectorControllerRef) -> IOBluetoothDeviceSelectorControllerRef?
+
+pub fn adopt_iobluetoothpairingcontrollerref(IOBluetoothPairingControllerRef) -> IOBluetoothPairingControllerRef?
+
+pub fn adopt_iobluetoothservicebrowsercontrollerref(IOBluetoothServiceBrowserControllerRef) -> IOBluetoothServiceBrowserControllerRef?
+
+pub fn io_bluetooth_get_device_selector_controller() -> IOBluetoothDeviceSelectorControllerRef
+
+pub fn io_bluetooth_get_pairing_controller() -> IOBluetoothPairingControllerRef
+
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] io_bluetooth_validate_hardware_with_description(S, S2) -> Unit raise
+
+pub fn io_bluetooth_validate_hardware_with_description_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] io_bluetooth_validate_hardware_with_description_status(S, S2) -> Int32
+
+pub let kBluetoothKeyboardANSIReturn : UInt32
+
+pub let kBluetoothKeyboardISOReturn : UInt32
+
+pub let kBluetoothKeyboardJISReturn : UInt32
+
+pub let kBluetoothKeyboardNoReturn : UInt32
+
+pub let kIOBluetoothServiceBrowserControllerOptionsAutoStartInquiry : UInt32
+
+pub let kIOBluetoothServiceBrowserControllerOptionsDisconnectWhenDone : UInt32
+
+pub let kIOBluetoothServiceBrowserControllerOptionsNone : UInt32
+
+pub let kIOBluetoothUISuccess : Int32
+
+pub let kIOBluetoothUIUserCanceledErr : Int32
+
+pub fn null_iobluetoothdeviceselectorcontrollerref() -> IOBluetoothDeviceSelectorControllerRef
+
+pub fn null_iobluetoothpairingcontrollerref() -> IOBluetoothPairingControllerRef
+
+pub fn null_iobluetoothservicebrowsercontrollerref() -> IOBluetoothServiceBrowserControllerRef
+
+// Errors
+
+// Types and methods
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct BluetoothKeyboardReturnType(UInt32)
+pub fn BluetoothKeyboardReturnType::ansi_return() -> Self
+pub fn BluetoothKeyboardReturnType::compare(Self, Self) -> Int32
+pub fn BluetoothKeyboardReturnType::equal(Self, Self) -> Bool
+pub fn BluetoothKeyboardReturnType::from_raw(Int64) -> Self
+pub fn BluetoothKeyboardReturnType::hash(Self) -> Int32
+pub fn BluetoothKeyboardReturnType::hash_combine(Self, Hasher) -> Unit
+pub fn BluetoothKeyboardReturnType::iso_return() -> Self
+pub fn BluetoothKeyboardReturnType::jis_return() -> Self
+pub fn BluetoothKeyboardReturnType::no_return() -> Self
+pub fn BluetoothKeyboardReturnType::not_equal(Self, Self) -> Bool
+pub fn BluetoothKeyboardReturnType::op_ge(Self, Self) -> Bool
+pub fn BluetoothKeyboardReturnType::op_gt(Self, Self) -> Bool
+pub fn BluetoothKeyboardReturnType::op_le(Self, Self) -> Bool
+pub fn BluetoothKeyboardReturnType::op_lt(Self, Self) -> Bool
+pub fn BluetoothKeyboardReturnType::output(Self, &Logger) -> Unit
+pub fn BluetoothKeyboardReturnType::to_raw(Self) -> Int64
+pub fn BluetoothKeyboardReturnType::to_repr(Self) -> @debug.Repr
+pub fn BluetoothKeyboardReturnType::to_string(Self) -> String
+pub impl Show for BluetoothKeyboardReturnType
+pub impl @Objc2Runtime.CEnum for BluetoothKeyboardReturnType
+
+pub struct IOBluetoothAccessibilityIgnoredImageCell(@Objc2Runtime.Object)
+pub fn[S : @Foundation.ToNSString] IOBluetoothAccessibilityIgnoredImageCell::_bullet_string_for_string_bullet_character(S, UInt16) -> String
+pub fn IOBluetoothAccessibilityIgnoredImageCell::access_instance_variables_directly() -> Bool
+pub fn IOBluetoothAccessibilityIgnoredImageCell::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn IOBluetoothAccessibilityIgnoredImageCell::alloc() -> Self
+pub fn IOBluetoothAccessibilityIgnoredImageCell::alloc_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn IOBluetoothAccessibilityIgnoredImageCell::as_iobluetoothaccessibilityignoredimagecell(Self) -> Self
+pub fn IOBluetoothAccessibilityIgnoredImageCell::as_nscell(Self) -> @AppKit.NSCell
+pub fn IOBluetoothAccessibilityIgnoredImageCell::as_nsimagecell(Self) -> @AppKit.NSImageCell
+pub fn IOBluetoothAccessibilityIgnoredImageCell::as_nsobject(Self) -> @Foundation.NSObject
+pub fn IOBluetoothAccessibilityIgnoredImageCell::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] IOBluetoothAccessibilityIgnoredImageCell::automatically_notifies_observers_for_key(S) -> Bool
+pub fn IOBluetoothAccessibilityIgnoredImageCell::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn IOBluetoothAccessibilityIgnoredImageCell::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] IOBluetoothAccessibilityIgnoredImageCell::cast(S) -> Self?
+pub fn IOBluetoothAccessibilityIgnoredImageCell::class() -> @Objc2Runtime.Class
+pub fn IOBluetoothAccessibilityIgnoredImageCell::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn IOBluetoothAccessibilityIgnoredImageCell::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn IOBluetoothAccessibilityIgnoredImageCell::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn IOBluetoothAccessibilityIgnoredImageCell::debug_description() -> String?
+pub fn IOBluetoothAccessibilityIgnoredImageCell::default_focus_ring_type() -> @AppKit.NSFocusRingType
+pub fn IOBluetoothAccessibilityIgnoredImageCell::default_menu() -> @AppKit.NSMenu?
+pub fn IOBluetoothAccessibilityIgnoredImageCell::description() -> String?
+pub fn IOBluetoothAccessibilityIgnoredImageCell::equal(Self, Self) -> Bool
+pub fn IOBluetoothAccessibilityIgnoredImageCell::from_object(@Objc2Runtime.Object) -> Self
+pub fn IOBluetoothAccessibilityIgnoredImageCell::hash() -> UInt64
+pub fn IOBluetoothAccessibilityIgnoredImageCell::hash_combine(Self, Hasher) -> Unit
+pub fn IOBluetoothAccessibilityIgnoredImageCell::init(Self) -> Self
+pub fn IOBluetoothAccessibilityIgnoredImageCell::init_image_cell(Self, image? : @AppKit.NSImage) -> Self
+pub fn[S : @Foundation.ToNSString] IOBluetoothAccessibilityIgnoredImageCell::init_text_cell(Self, S) -> Self
+pub fn IOBluetoothAccessibilityIgnoredImageCell::init_with_coder(Self, @Foundation.NSCoder) -> Self
+pub fn IOBluetoothAccessibilityIgnoredImageCell::initialize() -> Unit
+pub fn IOBluetoothAccessibilityIgnoredImageCell::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn IOBluetoothAccessibilityIgnoredImageCell::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn IOBluetoothAccessibilityIgnoredImageCell::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] IOBluetoothAccessibilityIgnoredImageCell::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn IOBluetoothAccessibilityIgnoredImageCell::load() -> Unit
+pub fn IOBluetoothAccessibilityIgnoredImageCell::mtm(Self) -> @Objc2Runtime.MainThreadMarker
+pub fn IOBluetoothAccessibilityIgnoredImageCell::new() -> Self
+pub fn IOBluetoothAccessibilityIgnoredImageCell::new_image_cell(image? : @AppKit.NSImage) -> Self
+pub fn IOBluetoothAccessibilityIgnoredImageCell::new_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn[S : @Foundation.ToNSString] IOBluetoothAccessibilityIgnoredImageCell::new_text_cell(S) -> Self
+pub fn IOBluetoothAccessibilityIgnoredImageCell::new_with_coder(@Foundation.NSCoder) -> Self
+pub fn IOBluetoothAccessibilityIgnoredImageCell::not_equal(Self, Self) -> Bool
+pub fn IOBluetoothAccessibilityIgnoredImageCell::output(Self, &Logger) -> Unit
+pub fn IOBluetoothAccessibilityIgnoredImageCell::prefers_tracking_until_mouse_up() -> Bool
+pub fn IOBluetoothAccessibilityIgnoredImageCell::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn IOBluetoothAccessibilityIgnoredImageCell::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] IOBluetoothAccessibilityIgnoredImageCell::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn IOBluetoothAccessibilityIgnoredImageCell::set_version(Int64) -> Unit
+pub fn IOBluetoothAccessibilityIgnoredImageCell::static_class() -> @Objc2Runtime.Class?
+pub fn IOBluetoothAccessibilityIgnoredImageCell::superclass() -> @Objc2Runtime.Class
+pub fn IOBluetoothAccessibilityIgnoredImageCell::tap(Self, (Self) -> Unit) -> Self
+pub fn IOBluetoothAccessibilityIgnoredImageCell::to_string(Self) -> String
+pub fn IOBluetoothAccessibilityIgnoredImageCell::use_stored_accessor() -> Bool
+pub fn IOBluetoothAccessibilityIgnoredImageCell::version() -> Int64
+pub impl Eq for IOBluetoothAccessibilityIgnoredImageCell
+pub impl Hash for IOBluetoothAccessibilityIgnoredImageCell
+pub impl Show for IOBluetoothAccessibilityIgnoredImageCell
+pub impl @AppKit.IsNSCell for IOBluetoothAccessibilityIgnoredImageCell
+pub impl @AppKit.IsNSImageCell for IOBluetoothAccessibilityIgnoredImageCell
+pub impl @Foundation.IsNSObject for IOBluetoothAccessibilityIgnoredImageCell
+pub impl IsIOBluetoothAccessibilityIgnoredImageCell for IOBluetoothAccessibilityIgnoredImageCell
+pub impl @Objc2Runtime.MainThreadOnly for IOBluetoothAccessibilityIgnoredImageCell
+pub impl @Objc2Runtime.ObjCObject for IOBluetoothAccessibilityIgnoredImageCell
+
+pub struct IOBluetoothAccessibilityIgnoredTextFieldCell(@Objc2Runtime.Object)
+pub fn[S : @Foundation.ToNSString] IOBluetoothAccessibilityIgnoredTextFieldCell::_bullet_string_for_string_bullet_character(S, UInt16) -> String
+pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::access_instance_variables_directly() -> Bool
+pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::alloc() -> Self
+pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::alloc_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::as_iobluetoothaccessibilityignoredtextfieldcell(Self) -> Self
+pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::as_nsactioncell(Self) -> @AppKit.NSActionCell
+pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::as_nscell(Self) -> @AppKit.NSCell
+pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::as_nsobject(Self) -> @Foundation.NSObject
+pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::as_nstextfieldcell(Self) -> @AppKit.NSTextFieldCell
+pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] IOBluetoothAccessibilityIgnoredTextFieldCell::automatically_notifies_observers_for_key(S) -> Bool
+pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] IOBluetoothAccessibilityIgnoredTextFieldCell::cast(S) -> Self?
+pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::class() -> @Objc2Runtime.Class
+pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::debug_description() -> String?
+pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::default_focus_ring_type() -> @AppKit.NSFocusRingType
+pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::default_menu() -> @AppKit.NSMenu?
+pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::description() -> String?
+pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::equal(Self, Self) -> Bool
+pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::from_object(@Objc2Runtime.Object) -> Self
+pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::hash() -> UInt64
+pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::hash_combine(Self, Hasher) -> Unit
+pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::init(Self) -> Self
+pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::init_image_cell(Self, image? : @AppKit.NSImage) -> Self
+pub fn[S : @Foundation.ToNSString] IOBluetoothAccessibilityIgnoredTextFieldCell::init_text_cell(Self, S) -> Self
+pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::init_with_coder(Self, @Foundation.NSCoder) -> Self
+pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::initialize() -> Unit
+pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] IOBluetoothAccessibilityIgnoredTextFieldCell::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::load() -> Unit
+pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::mtm(Self) -> @Objc2Runtime.MainThreadMarker
+pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::new() -> Self
+pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::new_image_cell(image? : @AppKit.NSImage) -> Self
+pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::new_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn[S : @Foundation.ToNSString] IOBluetoothAccessibilityIgnoredTextFieldCell::new_text_cell(S) -> Self
+pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::new_with_coder(@Foundation.NSCoder) -> Self
+pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::not_equal(Self, Self) -> Bool
+pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::output(Self, &Logger) -> Unit
+pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::prefers_tracking_until_mouse_up() -> Bool
+pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] IOBluetoothAccessibilityIgnoredTextFieldCell::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::set_version(Int64) -> Unit
+pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::static_class() -> @Objc2Runtime.Class?
+pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::superclass() -> @Objc2Runtime.Class
+pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::tap(Self, (Self) -> Unit) -> Self
+pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::to_string(Self) -> String
+pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::use_stored_accessor() -> Bool
+pub fn IOBluetoothAccessibilityIgnoredTextFieldCell::version() -> Int64
+pub impl Eq for IOBluetoothAccessibilityIgnoredTextFieldCell
+pub impl Hash for IOBluetoothAccessibilityIgnoredTextFieldCell
+pub impl Show for IOBluetoothAccessibilityIgnoredTextFieldCell
+pub impl @AppKit.IsNSActionCell for IOBluetoothAccessibilityIgnoredTextFieldCell
+pub impl @AppKit.IsNSCell for IOBluetoothAccessibilityIgnoredTextFieldCell
+pub impl @AppKit.IsNSTextFieldCell for IOBluetoothAccessibilityIgnoredTextFieldCell
+pub impl @Foundation.IsNSObject for IOBluetoothAccessibilityIgnoredTextFieldCell
+pub impl IsIOBluetoothAccessibilityIgnoredTextFieldCell for IOBluetoothAccessibilityIgnoredTextFieldCell
+pub impl @Objc2Runtime.MainThreadOnly for IOBluetoothAccessibilityIgnoredTextFieldCell
+pub impl @Objc2Runtime.ObjCObject for IOBluetoothAccessibilityIgnoredTextFieldCell
+
+pub struct IOBluetoothDeviceSelectorController(@Objc2Runtime.Object)
+pub fn IOBluetoothDeviceSelectorController::access_instance_variables_directly() -> Bool
+pub fn IOBluetoothDeviceSelectorController::add_allowed_uuid(Self, @IOBluetooth.IOBluetoothSDPUUID) -> Unit
+pub fn IOBluetoothDeviceSelectorController::add_allowed_uuid_array(Self, @Foundation.NSArray) -> Unit
+pub fn IOBluetoothDeviceSelectorController::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn IOBluetoothDeviceSelectorController::alloc() -> Self
+pub fn IOBluetoothDeviceSelectorController::alloc_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn[S : @Foundation.ToNSString] IOBluetoothDeviceSelectorController::allowed_classes_for_restorable_state_key_path(S) -> @Foundation.NSArray
+pub fn IOBluetoothDeviceSelectorController::as_iobluetoothdeviceselectorcontroller(Self) -> Self
+pub fn IOBluetoothDeviceSelectorController::as_nsobject(Self) -> @Foundation.NSObject
+pub fn IOBluetoothDeviceSelectorController::as_nsresponder(Self) -> @AppKit.NSResponder
+pub fn IOBluetoothDeviceSelectorController::as_nswindowcontroller(Self) -> @AppKit.NSWindowController
+pub fn IOBluetoothDeviceSelectorController::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] IOBluetoothDeviceSelectorController::automatically_notifies_observers_for_key(S) -> Bool
+pub fn IOBluetoothDeviceSelectorController::begin_sheet_modal_for_window(Self, @AppKit.NSWindow, modal_delegate~ : @Foundation.NSObject, did_end_selector~ : @Objc2Runtime.Sel, context_info~ : Bytes) -> Int32
+pub fn IOBluetoothDeviceSelectorController::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn IOBluetoothDeviceSelectorController::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] IOBluetoothDeviceSelectorController::cast(S) -> Self?
+pub fn IOBluetoothDeviceSelectorController::class() -> @Objc2Runtime.Class
+pub fn IOBluetoothDeviceSelectorController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn IOBluetoothDeviceSelectorController::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn IOBluetoothDeviceSelectorController::clear_allowed_uuids(Self) -> Unit
+pub fn IOBluetoothDeviceSelectorController::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn IOBluetoothDeviceSelectorController::debug_description() -> String?
+pub fn IOBluetoothDeviceSelectorController::description() -> String?
+pub fn IOBluetoothDeviceSelectorController::device_selector() -> Self?
+pub fn IOBluetoothDeviceSelectorController::equal(Self, Self) -> Bool
+pub fn IOBluetoothDeviceSelectorController::from_object(@Objc2Runtime.Object) -> Self
+pub fn IOBluetoothDeviceSelectorController::get_cancel(Self) -> String?
+pub fn IOBluetoothDeviceSelectorController::get_description_text(Self) -> String?
+pub fn IOBluetoothDeviceSelectorController::get_header(Self) -> String?
+pub fn IOBluetoothDeviceSelectorController::get_options(Self) -> IOBluetoothServiceBrowserControllerOptions
+pub fn IOBluetoothDeviceSelectorController::get_prompt(Self) -> String?
+pub fn IOBluetoothDeviceSelectorController::get_results(Self) -> @Foundation.NSArray?
+pub fn IOBluetoothDeviceSelectorController::get_search_attributes(Self) -> @Objc2Runtime.Ptr
+pub fn IOBluetoothDeviceSelectorController::get_title(Self) -> String?
+pub fn IOBluetoothDeviceSelectorController::hash() -> UInt64
+pub fn IOBluetoothDeviceSelectorController::hash_combine(Self, Hasher) -> Unit
+pub fn IOBluetoothDeviceSelectorController::init(Self) -> Self
+pub fn IOBluetoothDeviceSelectorController::init_with_coder(Self, @Foundation.NSCoder) -> Self?
+pub fn IOBluetoothDeviceSelectorController::init_with_window(Self, @AppKit.NSWindow?) -> Self
+pub fn[S : @Foundation.ToNSString] IOBluetoothDeviceSelectorController::init_with_window_nib_name(Self, S) -> Self
+pub fn[S : @Foundation.ToNSString] IOBluetoothDeviceSelectorController::init_with_window_nib_name_owner(Self, S, @Foundation.NSObject) -> Self
+pub fn[S : @Foundation.ToNSString] IOBluetoothDeviceSelectorController::init_with_window_nib_path(Self, S, owner~ : @Foundation.NSObject) -> Self
+pub fn IOBluetoothDeviceSelectorController::initialize() -> Unit
+pub fn IOBluetoothDeviceSelectorController::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn IOBluetoothDeviceSelectorController::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn IOBluetoothDeviceSelectorController::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] IOBluetoothDeviceSelectorController::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn IOBluetoothDeviceSelectorController::load() -> Unit
+pub fn IOBluetoothDeviceSelectorController::mtm(Self) -> @Objc2Runtime.MainThreadMarker
+pub fn IOBluetoothDeviceSelectorController::new() -> Self
+pub fn IOBluetoothDeviceSelectorController::new_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn IOBluetoothDeviceSelectorController::new_with_coder(@Foundation.NSCoder) -> Self?
+pub fn IOBluetoothDeviceSelectorController::new_with_window(@AppKit.NSWindow?) -> Self
+pub fn[S : @Foundation.ToNSString] IOBluetoothDeviceSelectorController::new_with_window_nib_name(S) -> Self
+pub fn[S : @Foundation.ToNSString] IOBluetoothDeviceSelectorController::new_with_window_nib_name_owner(S, @Foundation.NSObject) -> Self
+pub fn[S : @Foundation.ToNSString] IOBluetoothDeviceSelectorController::new_with_window_nib_path(S, owner~ : @Foundation.NSObject) -> Self
+pub fn IOBluetoothDeviceSelectorController::not_equal(Self, Self) -> Bool
+pub fn IOBluetoothDeviceSelectorController::output(Self, &Logger) -> Unit
+pub fn IOBluetoothDeviceSelectorController::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn IOBluetoothDeviceSelectorController::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn IOBluetoothDeviceSelectorController::restorable_state_key_paths() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn IOBluetoothDeviceSelectorController::run_modal(Self) -> Int32
+pub fn[S : @Foundation.ToNSString] IOBluetoothDeviceSelectorController::set_cancel(Self, S) -> Unit
+pub fn[S : @Foundation.ToNSString] IOBluetoothDeviceSelectorController::set_description_text(Self, S) -> Unit
+pub fn[S : @Foundation.ToNSString] IOBluetoothDeviceSelectorController::set_header(Self, S) -> Unit
+pub fn[S : @Foundation.ToNSString] IOBluetoothDeviceSelectorController::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn IOBluetoothDeviceSelectorController::set_options(Self, IOBluetoothServiceBrowserControllerOptions) -> Unit
+pub fn[S : @Foundation.ToNSString] IOBluetoothDeviceSelectorController::set_prompt(Self, S) -> Unit
+pub fn IOBluetoothDeviceSelectorController::set_search_attributes(Self, @Objc2Runtime.Ptr) -> Unit
+pub fn[S : @Foundation.ToNSString] IOBluetoothDeviceSelectorController::set_title(Self, S) -> Unit
+pub fn IOBluetoothDeviceSelectorController::set_version(Int64) -> Unit
+pub fn IOBluetoothDeviceSelectorController::static_class() -> @Objc2Runtime.Class?
+pub fn IOBluetoothDeviceSelectorController::superclass() -> @Objc2Runtime.Class
+pub fn IOBluetoothDeviceSelectorController::tap(Self, (Self) -> Unit) -> Self
+pub fn IOBluetoothDeviceSelectorController::to_string(Self) -> String
+pub fn IOBluetoothDeviceSelectorController::use_stored_accessor() -> Bool
+pub fn IOBluetoothDeviceSelectorController::version() -> Int64
+pub impl Eq for IOBluetoothDeviceSelectorController
+pub impl Hash for IOBluetoothDeviceSelectorController
+pub impl Show for IOBluetoothDeviceSelectorController
+pub impl @AppKit.IsNSResponder for IOBluetoothDeviceSelectorController
+pub impl @AppKit.IsNSWindowController for IOBluetoothDeviceSelectorController
+pub impl @Foundation.IsNSObject for IOBluetoothDeviceSelectorController
+pub impl IsIOBluetoothDeviceSelectorController for IOBluetoothDeviceSelectorController
+pub impl @Objc2Runtime.MainThreadOnly for IOBluetoothDeviceSelectorController
+pub impl @Objc2Runtime.ObjCObject for IOBluetoothDeviceSelectorController
+
+#external
+pub type IOBluetoothDeviceSelectorControllerRef
+pub fn IOBluetoothDeviceSelectorControllerRef::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn IOBluetoothDeviceSelectorControllerRef::equal(Self, Self) -> Bool
+pub fn IOBluetoothDeviceSelectorControllerRef::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn IOBluetoothDeviceSelectorControllerRef::not_equal(Self, Self) -> Bool
+pub impl Eq for IOBluetoothDeviceSelectorControllerRef
+
+pub struct IOBluetoothObjectPushUIController(@Objc2Runtime.Object)
+pub fn IOBluetoothObjectPushUIController::access_instance_variables_directly() -> Bool
+pub fn IOBluetoothObjectPushUIController::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn IOBluetoothObjectPushUIController::alloc() -> Self
+pub fn IOBluetoothObjectPushUIController::alloc_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn[S : @Foundation.ToNSString] IOBluetoothObjectPushUIController::allowed_classes_for_restorable_state_key_path(S) -> @Foundation.NSArray
+pub fn IOBluetoothObjectPushUIController::as_iobluetoothobjectpushuicontroller(Self) -> Self
+pub fn IOBluetoothObjectPushUIController::as_nsobject(Self) -> @Foundation.NSObject
+pub fn IOBluetoothObjectPushUIController::as_nsresponder(Self) -> @AppKit.NSResponder
+pub fn IOBluetoothObjectPushUIController::as_nswindowcontroller(Self) -> @AppKit.NSWindowController
+pub fn IOBluetoothObjectPushUIController::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] IOBluetoothObjectPushUIController::automatically_notifies_observers_for_key(S) -> Bool
+pub fn IOBluetoothObjectPushUIController::begin_sheet_modal_for_window(Self, @AppKit.NSWindow, modal_delegate~ : @Foundation.NSObject, did_end_selector~ : @Objc2Runtime.Sel, context_info~ : Bytes) -> Int32
+pub fn IOBluetoothObjectPushUIController::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn IOBluetoothObjectPushUIController::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] IOBluetoothObjectPushUIController::cast(S) -> Self?
+pub fn IOBluetoothObjectPushUIController::class() -> @Objc2Runtime.Class
+pub fn IOBluetoothObjectPushUIController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn IOBluetoothObjectPushUIController::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn IOBluetoothObjectPushUIController::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn IOBluetoothObjectPushUIController::debug_description() -> String?
+pub fn IOBluetoothObjectPushUIController::description() -> String?
+pub fn IOBluetoothObjectPushUIController::equal(Self, Self) -> Bool
+pub fn IOBluetoothObjectPushUIController::from_object(@Objc2Runtime.Object) -> Self
+pub fn IOBluetoothObjectPushUIController::get_device(Self) -> @IOBluetooth.IOBluetoothDevice?
+pub fn IOBluetoothObjectPushUIController::get_title(Self) -> String?
+pub fn IOBluetoothObjectPushUIController::hash() -> UInt64
+pub fn IOBluetoothObjectPushUIController::hash_combine(Self, Hasher) -> Unit
+pub fn IOBluetoothObjectPushUIController::init(Self) -> Self
+pub fn IOBluetoothObjectPushUIController::init_object_push_with_bluetooth_device(Self, @IOBluetooth.IOBluetoothDevice, with_files~ : @Foundation.NSArray, delegate~ : @Foundation.NSObject) -> Self
+pub fn IOBluetoothObjectPushUIController::init_with_coder(Self, @Foundation.NSCoder) -> Self?
+pub fn IOBluetoothObjectPushUIController::init_with_window(Self, @AppKit.NSWindow?) -> Self
+pub fn[S : @Foundation.ToNSString] IOBluetoothObjectPushUIController::init_with_window_nib_name(Self, S) -> Self
+pub fn[S : @Foundation.ToNSString] IOBluetoothObjectPushUIController::init_with_window_nib_name_owner(Self, S, @Foundation.NSObject) -> Self
+pub fn[S : @Foundation.ToNSString] IOBluetoothObjectPushUIController::init_with_window_nib_path(Self, S, owner~ : @Foundation.NSObject) -> Self
+pub fn IOBluetoothObjectPushUIController::initialize() -> Unit
+pub fn IOBluetoothObjectPushUIController::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn IOBluetoothObjectPushUIController::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn IOBluetoothObjectPushUIController::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn IOBluetoothObjectPushUIController::is_transfer_in_progress(Self) -> Bool
+pub fn[S : @Foundation.ToNSString] IOBluetoothObjectPushUIController::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn IOBluetoothObjectPushUIController::load() -> Unit
+pub fn IOBluetoothObjectPushUIController::mtm(Self) -> @Objc2Runtime.MainThreadMarker
+pub fn IOBluetoothObjectPushUIController::new() -> Self
+pub fn IOBluetoothObjectPushUIController::new_object_push_with_bluetooth_device_with_files_delegate(@IOBluetooth.IOBluetoothDevice, @Foundation.NSArray, @Foundation.NSObject) -> Self
+pub fn IOBluetoothObjectPushUIController::new_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn IOBluetoothObjectPushUIController::new_with_coder(@Foundation.NSCoder) -> Self?
+pub fn IOBluetoothObjectPushUIController::new_with_window(@AppKit.NSWindow?) -> Self
+pub fn[S : @Foundation.ToNSString] IOBluetoothObjectPushUIController::new_with_window_nib_name(S) -> Self
+pub fn[S : @Foundation.ToNSString] IOBluetoothObjectPushUIController::new_with_window_nib_name_owner(S, @Foundation.NSObject) -> Self
+pub fn[S : @Foundation.ToNSString] IOBluetoothObjectPushUIController::new_with_window_nib_path(S, owner~ : @Foundation.NSObject) -> Self
+pub fn IOBluetoothObjectPushUIController::not_equal(Self, Self) -> Bool
+pub fn IOBluetoothObjectPushUIController::output(Self, &Logger) -> Unit
+pub fn IOBluetoothObjectPushUIController::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn IOBluetoothObjectPushUIController::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn IOBluetoothObjectPushUIController::restorable_state_key_paths() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn IOBluetoothObjectPushUIController::run_modal(Self) -> Unit
+pub fn IOBluetoothObjectPushUIController::run_panel(Self) -> Unit
+pub fn IOBluetoothObjectPushUIController::set_icon_image(Self, @AppKit.NSImage) -> Unit
+pub fn[S : @Foundation.ToNSString] IOBluetoothObjectPushUIController::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn[S : @Foundation.ToNSString] IOBluetoothObjectPushUIController::set_title(Self, S) -> Unit
+pub fn IOBluetoothObjectPushUIController::set_version(Int64) -> Unit
+pub fn IOBluetoothObjectPushUIController::static_class() -> @Objc2Runtime.Class?
+pub fn IOBluetoothObjectPushUIController::stop(Self) -> Unit
+pub fn IOBluetoothObjectPushUIController::superclass() -> @Objc2Runtime.Class
+pub fn IOBluetoothObjectPushUIController::tap(Self, (Self) -> Unit) -> Self
+pub fn IOBluetoothObjectPushUIController::to_string(Self) -> String
+pub fn IOBluetoothObjectPushUIController::use_stored_accessor() -> Bool
+pub fn IOBluetoothObjectPushUIController::version() -> Int64
+pub impl Eq for IOBluetoothObjectPushUIController
+pub impl Hash for IOBluetoothObjectPushUIController
+pub impl Show for IOBluetoothObjectPushUIController
+pub impl @AppKit.IsNSResponder for IOBluetoothObjectPushUIController
+pub impl @AppKit.IsNSWindowController for IOBluetoothObjectPushUIController
+pub impl @Foundation.IsNSObject for IOBluetoothObjectPushUIController
+pub impl IsIOBluetoothObjectPushUIController for IOBluetoothObjectPushUIController
+pub impl @Objc2Runtime.MainThreadOnly for IOBluetoothObjectPushUIController
+pub impl @Objc2Runtime.ObjCObject for IOBluetoothObjectPushUIController
+
+pub struct IOBluetoothPairingController(@Objc2Runtime.Object)
+pub fn IOBluetoothPairingController::access_instance_variables_directly() -> Bool
+pub fn IOBluetoothPairingController::add_allowed_uuid(Self, @IOBluetooth.IOBluetoothSDPUUID) -> Unit
+pub fn IOBluetoothPairingController::add_allowed_uuid_array(Self, @Foundation.NSArray) -> Unit
+pub fn IOBluetoothPairingController::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn IOBluetoothPairingController::alloc() -> Self
+pub fn IOBluetoothPairingController::alloc_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn[S : @Foundation.ToNSString] IOBluetoothPairingController::allowed_classes_for_restorable_state_key_path(S) -> @Foundation.NSArray
+pub fn IOBluetoothPairingController::as_iobluetoothpairingcontroller(Self) -> Self
+pub fn IOBluetoothPairingController::as_nsobject(Self) -> @Foundation.NSObject
+pub fn IOBluetoothPairingController::as_nsresponder(Self) -> @AppKit.NSResponder
+pub fn IOBluetoothPairingController::as_nswindowcontroller(Self) -> @AppKit.NSWindowController
+pub fn IOBluetoothPairingController::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] IOBluetoothPairingController::automatically_notifies_observers_for_key(S) -> Bool
+pub fn IOBluetoothPairingController::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn IOBluetoothPairingController::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] IOBluetoothPairingController::cast(S) -> Self?
+pub fn IOBluetoothPairingController::class() -> @Objc2Runtime.Class
+pub fn IOBluetoothPairingController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn IOBluetoothPairingController::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn IOBluetoothPairingController::clear_allowed_uuids(Self) -> Unit
+pub fn IOBluetoothPairingController::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn IOBluetoothPairingController::debug_description() -> String?
+pub fn IOBluetoothPairingController::description() -> String?
+pub fn IOBluetoothPairingController::equal(Self, Self) -> Bool
+pub fn IOBluetoothPairingController::from_object(@Objc2Runtime.Object) -> Self
+pub fn IOBluetoothPairingController::get_description_text(Self) -> String?
+pub fn IOBluetoothPairingController::get_options(Self) -> IOBluetoothServiceBrowserControllerOptions
+pub fn IOBluetoothPairingController::get_prompt(Self) -> String?
+pub fn IOBluetoothPairingController::get_results(Self) -> @Foundation.NSArray?
+pub fn IOBluetoothPairingController::get_search_attributes(Self) -> @Objc2Runtime.Ptr
+pub fn IOBluetoothPairingController::get_title(Self) -> String?
+pub fn IOBluetoothPairingController::hash() -> UInt64
+pub fn IOBluetoothPairingController::hash_combine(Self, Hasher) -> Unit
+pub fn IOBluetoothPairingController::init(Self) -> Self
+pub fn IOBluetoothPairingController::init_with_coder(Self, @Foundation.NSCoder) -> Self?
+pub fn IOBluetoothPairingController::init_with_window(Self, @AppKit.NSWindow?) -> Self
+pub fn[S : @Foundation.ToNSString] IOBluetoothPairingController::init_with_window_nib_name(Self, S) -> Self
+pub fn[S : @Foundation.ToNSString] IOBluetoothPairingController::init_with_window_nib_name_owner(Self, S, @Foundation.NSObject) -> Self
+pub fn[S : @Foundation.ToNSString] IOBluetoothPairingController::init_with_window_nib_path(Self, S, owner~ : @Foundation.NSObject) -> Self
+pub fn IOBluetoothPairingController::initialize() -> Unit
+pub fn IOBluetoothPairingController::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn IOBluetoothPairingController::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn IOBluetoothPairingController::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] IOBluetoothPairingController::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn IOBluetoothPairingController::load() -> Unit
+pub fn IOBluetoothPairingController::mtm(Self) -> @Objc2Runtime.MainThreadMarker
+pub fn IOBluetoothPairingController::new() -> Self
+pub fn IOBluetoothPairingController::new_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn IOBluetoothPairingController::new_with_coder(@Foundation.NSCoder) -> Self?
+pub fn IOBluetoothPairingController::new_with_window(@AppKit.NSWindow?) -> Self
+pub fn[S : @Foundation.ToNSString] IOBluetoothPairingController::new_with_window_nib_name(S) -> Self
+pub fn[S : @Foundation.ToNSString] IOBluetoothPairingController::new_with_window_nib_name_owner(S, @Foundation.NSObject) -> Self
+pub fn[S : @Foundation.ToNSString] IOBluetoothPairingController::new_with_window_nib_path(S, owner~ : @Foundation.NSObject) -> Self
+pub fn IOBluetoothPairingController::not_equal(Self, Self) -> Bool
+pub fn IOBluetoothPairingController::output(Self, &Logger) -> Unit
+pub fn IOBluetoothPairingController::pairing_controller() -> Self?
+pub fn IOBluetoothPairingController::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn IOBluetoothPairingController::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn IOBluetoothPairingController::restorable_state_key_paths() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn IOBluetoothPairingController::run_modal(Self) -> Int32
+pub fn[S : @Foundation.ToNSString] IOBluetoothPairingController::set_description_text(Self, S) -> Unit
+pub fn[S : @Foundation.ToNSString] IOBluetoothPairingController::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn IOBluetoothPairingController::set_options(Self, IOBluetoothServiceBrowserControllerOptions) -> Unit
+pub fn[S : @Foundation.ToNSString] IOBluetoothPairingController::set_prompt(Self, S) -> Unit
+pub fn IOBluetoothPairingController::set_search_attributes(Self, @Objc2Runtime.Ptr) -> Unit
+pub fn[S : @Foundation.ToNSString] IOBluetoothPairingController::set_title(Self, S) -> Unit
+pub fn IOBluetoothPairingController::set_version(Int64) -> Unit
+pub fn IOBluetoothPairingController::static_class() -> @Objc2Runtime.Class?
+pub fn IOBluetoothPairingController::superclass() -> @Objc2Runtime.Class
+pub fn IOBluetoothPairingController::tap(Self, (Self) -> Unit) -> Self
+pub fn IOBluetoothPairingController::to_string(Self) -> String
+pub fn IOBluetoothPairingController::use_stored_accessor() -> Bool
+pub fn IOBluetoothPairingController::version() -> Int64
+pub impl Eq for IOBluetoothPairingController
+pub impl Hash for IOBluetoothPairingController
+pub impl Show for IOBluetoothPairingController
+pub impl @AppKit.IsNSResponder for IOBluetoothPairingController
+pub impl @AppKit.IsNSWindowController for IOBluetoothPairingController
+pub impl @Foundation.IsNSObject for IOBluetoothPairingController
+pub impl IsIOBluetoothPairingController for IOBluetoothPairingController
+pub impl @Objc2Runtime.MainThreadOnly for IOBluetoothPairingController
+pub impl @Objc2Runtime.ObjCObject for IOBluetoothPairingController
+
+#external
+pub type IOBluetoothPairingControllerRef
+pub fn IOBluetoothPairingControllerRef::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn IOBluetoothPairingControllerRef::equal(Self, Self) -> Bool
+pub fn IOBluetoothPairingControllerRef::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn IOBluetoothPairingControllerRef::not_equal(Self, Self) -> Bool
+pub impl Eq for IOBluetoothPairingControllerRef
+
+pub struct IOBluetoothPasskeyDisplay(@Objc2Runtime.Object)
+pub fn IOBluetoothPasskeyDisplay::access_instance_variables_directly() -> Bool
+pub fn IOBluetoothPasskeyDisplay::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn IOBluetoothPasskeyDisplay::advance_passkey_indicator(Self) -> Unit
+pub fn IOBluetoothPasskeyDisplay::alloc() -> Self
+pub fn IOBluetoothPasskeyDisplay::alloc_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn[S : @Foundation.ToNSString] IOBluetoothPasskeyDisplay::allowed_classes_for_restorable_state_key_path(S) -> @Foundation.NSArray
+pub fn IOBluetoothPasskeyDisplay::as_iobluetoothpasskeydisplay(Self) -> Self
+pub fn IOBluetoothPasskeyDisplay::as_nsobject(Self) -> @Foundation.NSObject
+pub fn IOBluetoothPasskeyDisplay::as_nsresponder(Self) -> @AppKit.NSResponder
+pub fn IOBluetoothPasskeyDisplay::as_nsview(Self) -> @AppKit.NSView
+pub fn IOBluetoothPasskeyDisplay::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] IOBluetoothPasskeyDisplay::automatically_notifies_observers_for_key(S) -> Bool
+pub fn IOBluetoothPasskeyDisplay::background_image_constraint(Self) -> @AppKit.NSLayoutConstraint?
+pub fn IOBluetoothPasskeyDisplay::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn IOBluetoothPasskeyDisplay::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] IOBluetoothPasskeyDisplay::cast(S) -> Self?
+pub fn IOBluetoothPasskeyDisplay::centered_view(Self) -> @AppKit.NSView?
+pub fn IOBluetoothPasskeyDisplay::class() -> @Objc2Runtime.Class
+pub fn IOBluetoothPasskeyDisplay::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn IOBluetoothPasskeyDisplay::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn IOBluetoothPasskeyDisplay::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn IOBluetoothPasskeyDisplay::debug_description() -> String?
+pub fn[S : @Foundation.ToNSString] IOBluetoothPasskeyDisplay::default_animation_for_key(S) -> @Foundation.NSObject?
+pub fn IOBluetoothPasskeyDisplay::default_focus_ring_type() -> @AppKit.NSFocusRingType
+pub fn IOBluetoothPasskeyDisplay::default_menu() -> @AppKit.NSMenu?
+pub fn IOBluetoothPasskeyDisplay::description() -> String?
+pub fn IOBluetoothPasskeyDisplay::equal(Self, Self) -> Bool
+pub fn IOBluetoothPasskeyDisplay::focus_view() -> @AppKit.NSView?
+pub fn IOBluetoothPasskeyDisplay::from_object(@Objc2Runtime.Object) -> Self
+pub fn IOBluetoothPasskeyDisplay::hash() -> UInt64
+pub fn IOBluetoothPasskeyDisplay::hash_combine(Self, Hasher) -> Unit
+pub fn IOBluetoothPasskeyDisplay::init(Self) -> Self
+pub fn IOBluetoothPasskeyDisplay::init_with_coder(Self, @Foundation.NSCoder) -> Self?
+pub fn IOBluetoothPasskeyDisplay::init_with_frame(Self, @CoreFoundation.CGRect) -> Self
+pub fn IOBluetoothPasskeyDisplay::initialize() -> Unit
+pub fn IOBluetoothPasskeyDisplay::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn IOBluetoothPasskeyDisplay::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn IOBluetoothPasskeyDisplay::is_compatible_with_responsive_scrolling() -> Bool
+pub fn IOBluetoothPasskeyDisplay::is_incoming_request(Self) -> Bool
+pub fn IOBluetoothPasskeyDisplay::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] IOBluetoothPasskeyDisplay::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn IOBluetoothPasskeyDisplay::load() -> Unit
+pub fn IOBluetoothPasskeyDisplay::mtm(Self) -> @Objc2Runtime.MainThreadMarker
+pub fn IOBluetoothPasskeyDisplay::new() -> Self
+pub fn IOBluetoothPasskeyDisplay::new_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn IOBluetoothPasskeyDisplay::new_with_coder(@Foundation.NSCoder) -> Self?
+pub fn IOBluetoothPasskeyDisplay::new_with_frame(@CoreFoundation.CGRect) -> Self
+pub fn IOBluetoothPasskeyDisplay::not_equal(Self, Self) -> Bool
+pub fn IOBluetoothPasskeyDisplay::output(Self, &Logger) -> Unit
+pub fn IOBluetoothPasskeyDisplay::passkey(Self) -> String?
+pub fn IOBluetoothPasskeyDisplay::requires_constraint_based_layout() -> Bool
+pub fn IOBluetoothPasskeyDisplay::reset_all(Self) -> Unit
+pub fn IOBluetoothPasskeyDisplay::reset_passkey_indicator(Self) -> Unit
+pub fn IOBluetoothPasskeyDisplay::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn IOBluetoothPasskeyDisplay::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn IOBluetoothPasskeyDisplay::restorable_state_key_paths() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn IOBluetoothPasskeyDisplay::retreat_passkey_indicator(Self) -> Unit
+pub fn IOBluetoothPasskeyDisplay::return_highlight_image(Self) -> @AppKit.NSImage?
+pub fn IOBluetoothPasskeyDisplay::return_image(Self) -> @AppKit.NSImage?
+pub fn IOBluetoothPasskeyDisplay::set_background_image_constraint(Self, @AppKit.NSLayoutConstraint) -> Unit
+pub fn IOBluetoothPasskeyDisplay::set_centered_view(Self, @AppKit.NSView) -> Unit
+pub fn IOBluetoothPasskeyDisplay::set_is_incoming_request(Self, Bool) -> Unit
+pub fn[S : @Foundation.ToNSString] IOBluetoothPasskeyDisplay::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn[S : @Foundation.ToNSString] IOBluetoothPasskeyDisplay::set_passkey(Self, S) -> Unit
+pub fn[S : @Foundation.ToNSString] IOBluetoothPasskeyDisplay::set_passkey_for_device(Self, S, @IOBluetooth.IOBluetoothDevice, using_ssp~ : Bool) -> Unit
+pub fn IOBluetoothPasskeyDisplay::set_passkey_indicator_enabled(Self, Bool) -> Unit
+pub fn[S : @Foundation.ToNSString] IOBluetoothPasskeyDisplay::set_passkey_string(Self, S) -> Unit
+pub fn IOBluetoothPasskeyDisplay::set_return_highlight_image(Self, @AppKit.NSImage) -> Unit
+pub fn IOBluetoothPasskeyDisplay::set_return_image(Self, @AppKit.NSImage) -> Unit
+pub fn IOBluetoothPasskeyDisplay::set_use_passkey_notificaitons(Self, Bool) -> Unit
+pub fn IOBluetoothPasskeyDisplay::set_version(Int64) -> Unit
+pub fn IOBluetoothPasskeyDisplay::setup_ui_for_device(Self, @IOBluetooth.IOBluetoothDevice) -> Unit
+pub fn IOBluetoothPasskeyDisplay::setup_ui_for_ssp_device(Self, @IOBluetooth.IOBluetoothDevice) -> Unit
+pub fn IOBluetoothPasskeyDisplay::shared_display_view() -> Self?
+pub fn IOBluetoothPasskeyDisplay::static_class() -> @Objc2Runtime.Class?
+pub fn IOBluetoothPasskeyDisplay::superclass() -> @Objc2Runtime.Class
+pub fn IOBluetoothPasskeyDisplay::tap(Self, (Self) -> Unit) -> Self
+pub fn IOBluetoothPasskeyDisplay::to_string(Self) -> String
+pub fn IOBluetoothPasskeyDisplay::use_passkey_notificaitons(Self) -> Bool
+pub fn IOBluetoothPasskeyDisplay::use_stored_accessor() -> Bool
+pub fn IOBluetoothPasskeyDisplay::version() -> Int64
+pub impl Eq for IOBluetoothPasskeyDisplay
+pub impl Hash for IOBluetoothPasskeyDisplay
+pub impl Show for IOBluetoothPasskeyDisplay
+pub impl @AppKit.IsNSResponder for IOBluetoothPasskeyDisplay
+pub impl @AppKit.IsNSView for IOBluetoothPasskeyDisplay
+pub impl @Foundation.IsNSObject for IOBluetoothPasskeyDisplay
+pub impl IsIOBluetoothPasskeyDisplay for IOBluetoothPasskeyDisplay
+pub impl @Objc2Runtime.MainThreadOnly for IOBluetoothPasskeyDisplay
+pub impl @Objc2Runtime.ObjCObject for IOBluetoothPasskeyDisplay
+
+pub struct IOBluetoothServiceBrowserController(@Objc2Runtime.Object)
+pub fn IOBluetoothServiceBrowserController::access_instance_variables_directly() -> Bool
+pub fn IOBluetoothServiceBrowserController::add_allowed_uuid(Self, @IOBluetooth.IOBluetoothSDPUUID) -> Unit
+pub fn IOBluetoothServiceBrowserController::add_allowed_uuid_array(Self, @Foundation.NSArray) -> Unit
+pub fn IOBluetoothServiceBrowserController::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn IOBluetoothServiceBrowserController::alloc() -> Self
+pub fn IOBluetoothServiceBrowserController::alloc_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn[S : @Foundation.ToNSString] IOBluetoothServiceBrowserController::allowed_classes_for_restorable_state_key_path(S) -> @Foundation.NSArray
+pub fn IOBluetoothServiceBrowserController::as_iobluetoothservicebrowsercontroller(Self) -> Self
+pub fn IOBluetoothServiceBrowserController::as_nsobject(Self) -> @Foundation.NSObject
+pub fn IOBluetoothServiceBrowserController::as_nsresponder(Self) -> @AppKit.NSResponder
+pub fn IOBluetoothServiceBrowserController::as_nswindowcontroller(Self) -> @AppKit.NSWindowController
+pub fn IOBluetoothServiceBrowserController::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] IOBluetoothServiceBrowserController::automatically_notifies_observers_for_key(S) -> Bool
+pub fn IOBluetoothServiceBrowserController::begin_sheet_modal_for_window(Self, @AppKit.NSWindow, modal_delegate~ : @Foundation.NSObject, did_end_selector~ : @Objc2Runtime.Sel, context_info~ : Bytes) -> Int32
+pub fn IOBluetoothServiceBrowserController::browse_devices(@Objc2Runtime.Out[@IOBluetooth.IOBluetoothSDPServiceRecord], options~ : IOBluetoothServiceBrowserControllerOptions) -> Int32
+pub fn IOBluetoothServiceBrowserController::browse_devices_as_sheet_for_window(@Objc2Runtime.Out[@IOBluetooth.IOBluetoothSDPServiceRecord], options~ : IOBluetoothServiceBrowserControllerOptions, window~ : @AppKit.NSWindow) -> Int32
+pub fn IOBluetoothServiceBrowserController::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn IOBluetoothServiceBrowserController::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] IOBluetoothServiceBrowserController::cast(S) -> Self?
+pub fn IOBluetoothServiceBrowserController::class() -> @Objc2Runtime.Class
+pub fn IOBluetoothServiceBrowserController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn IOBluetoothServiceBrowserController::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn IOBluetoothServiceBrowserController::clear_allowed_uuids(Self) -> Unit
+pub fn IOBluetoothServiceBrowserController::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn IOBluetoothServiceBrowserController::debug_description() -> String?
+pub fn IOBluetoothServiceBrowserController::description() -> String?
+pub fn IOBluetoothServiceBrowserController::discover(Self, @Objc2Runtime.Out[@IOBluetooth.IOBluetoothSDPServiceRecord]) -> Int32
+pub fn IOBluetoothServiceBrowserController::discover_as_sheet_for_window(Self, @AppKit.NSWindow, with_record~ : @Objc2Runtime.Out[@IOBluetooth.IOBluetoothSDPServiceRecord]) -> Int32
+pub fn IOBluetoothServiceBrowserController::discover_with_device_attributes(Self, @Objc2Runtime.Ptr, service_list~ : @Foundation.NSArray, service_record~ : @Objc2Runtime.Out[@IOBluetooth.IOBluetoothSDPServiceRecord]) -> Int32
+pub fn IOBluetoothServiceBrowserController::equal(Self, Self) -> Bool
+pub fn IOBluetoothServiceBrowserController::from_object(@Objc2Runtime.Object) -> Self
+pub fn IOBluetoothServiceBrowserController::get_description_text(Self) -> String?
+pub fn IOBluetoothServiceBrowserController::get_options(Self) -> IOBluetoothServiceBrowserControllerOptions
+pub fn IOBluetoothServiceBrowserController::get_prompt(Self) -> String?
+pub fn IOBluetoothServiceBrowserController::get_results(Self) -> @Foundation.NSArray?
+pub fn IOBluetoothServiceBrowserController::get_search_attributes(Self) -> @Objc2Runtime.Ptr
+pub fn IOBluetoothServiceBrowserController::get_service_browser_controller_ref(Self) -> IOBluetoothServiceBrowserControllerRef
+pub fn IOBluetoothServiceBrowserController::get_title(Self) -> String?
+pub fn IOBluetoothServiceBrowserController::hash() -> UInt64
+pub fn IOBluetoothServiceBrowserController::hash_combine(Self, Hasher) -> Unit
+pub fn IOBluetoothServiceBrowserController::init(Self) -> Self
+pub fn IOBluetoothServiceBrowserController::init_with_coder(Self, @Foundation.NSCoder) -> Self?
+pub fn IOBluetoothServiceBrowserController::init_with_window(Self, @AppKit.NSWindow?) -> Self
+pub fn[S : @Foundation.ToNSString] IOBluetoothServiceBrowserController::init_with_window_nib_name(Self, S) -> Self
+pub fn[S : @Foundation.ToNSString] IOBluetoothServiceBrowserController::init_with_window_nib_name_owner(Self, S, @Foundation.NSObject) -> Self
+pub fn[S : @Foundation.ToNSString] IOBluetoothServiceBrowserController::init_with_window_nib_path(Self, S, owner~ : @Foundation.NSObject) -> Self
+pub fn IOBluetoothServiceBrowserController::initialize() -> Unit
+pub fn IOBluetoothServiceBrowserController::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn IOBluetoothServiceBrowserController::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn IOBluetoothServiceBrowserController::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] IOBluetoothServiceBrowserController::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn IOBluetoothServiceBrowserController::load() -> Unit
+pub fn IOBluetoothServiceBrowserController::mtm(Self) -> @Objc2Runtime.MainThreadMarker
+pub fn IOBluetoothServiceBrowserController::new() -> Self
+pub fn IOBluetoothServiceBrowserController::new_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn IOBluetoothServiceBrowserController::new_with_coder(@Foundation.NSCoder) -> Self?
+pub fn IOBluetoothServiceBrowserController::new_with_window(@AppKit.NSWindow?) -> Self
+pub fn[S : @Foundation.ToNSString] IOBluetoothServiceBrowserController::new_with_window_nib_name(S) -> Self
+pub fn[S : @Foundation.ToNSString] IOBluetoothServiceBrowserController::new_with_window_nib_name_owner(S, @Foundation.NSObject) -> Self
+pub fn[S : @Foundation.ToNSString] IOBluetoothServiceBrowserController::new_with_window_nib_path(S, owner~ : @Foundation.NSObject) -> Self
+pub fn IOBluetoothServiceBrowserController::not_equal(Self, Self) -> Bool
+pub fn IOBluetoothServiceBrowserController::output(Self, &Logger) -> Unit
+pub fn IOBluetoothServiceBrowserController::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn IOBluetoothServiceBrowserController::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn IOBluetoothServiceBrowserController::restorable_state_key_paths() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn IOBluetoothServiceBrowserController::run_modal(Self) -> Int32
+pub fn IOBluetoothServiceBrowserController::service_browser_controller(IOBluetoothServiceBrowserControllerOptions) -> Self?
+pub fn[S : @Foundation.ToNSString] IOBluetoothServiceBrowserController::set_description_text(Self, S) -> Unit
+pub fn[S : @Foundation.ToNSString] IOBluetoothServiceBrowserController::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn IOBluetoothServiceBrowserController::set_options(Self, IOBluetoothServiceBrowserControllerOptions) -> Unit
+pub fn[S : @Foundation.ToNSString] IOBluetoothServiceBrowserController::set_prompt(Self, S) -> Unit
+pub fn IOBluetoothServiceBrowserController::set_search_attributes(Self, @Objc2Runtime.Ptr) -> Unit
+pub fn[S : @Foundation.ToNSString] IOBluetoothServiceBrowserController::set_title(Self, S) -> Unit
+pub fn IOBluetoothServiceBrowserController::set_version(Int64) -> Unit
+pub fn IOBluetoothServiceBrowserController::static_class() -> @Objc2Runtime.Class?
+pub fn IOBluetoothServiceBrowserController::superclass() -> @Objc2Runtime.Class
+pub fn IOBluetoothServiceBrowserController::tap(Self, (Self) -> Unit) -> Self
+pub fn IOBluetoothServiceBrowserController::to_string(Self) -> String
+pub fn IOBluetoothServiceBrowserController::use_stored_accessor() -> Bool
+pub fn IOBluetoothServiceBrowserController::version() -> Int64
+pub fn IOBluetoothServiceBrowserController::with_service_browser_controller_ref(IOBluetoothServiceBrowserControllerRef) -> Self?
+pub impl Eq for IOBluetoothServiceBrowserController
+pub impl Hash for IOBluetoothServiceBrowserController
+pub impl Show for IOBluetoothServiceBrowserController
+pub impl @AppKit.IsNSResponder for IOBluetoothServiceBrowserController
+pub impl @AppKit.IsNSWindowController for IOBluetoothServiceBrowserController
+pub impl @Foundation.IsNSObject for IOBluetoothServiceBrowserController
+pub impl IsIOBluetoothServiceBrowserController for IOBluetoothServiceBrowserController
+pub impl @Objc2Runtime.MainThreadOnly for IOBluetoothServiceBrowserController
+pub impl @Objc2Runtime.ObjCObject for IOBluetoothServiceBrowserController
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct IOBluetoothServiceBrowserControllerOptions(UInt32)
+pub fn IOBluetoothServiceBrowserControllerOptions::auto_start_inquiry() -> Self
+pub fn IOBluetoothServiceBrowserControllerOptions::compare(Self, Self) -> Int32
+pub fn IOBluetoothServiceBrowserControllerOptions::disconnect_when_done() -> Self
+pub fn IOBluetoothServiceBrowserControllerOptions::equal(Self, Self) -> Bool
+pub fn IOBluetoothServiceBrowserControllerOptions::from_raw(Int64) -> Self
+pub fn IOBluetoothServiceBrowserControllerOptions::hash(Self) -> Int32
+pub fn IOBluetoothServiceBrowserControllerOptions::hash_combine(Self, Hasher) -> Unit
+pub fn IOBluetoothServiceBrowserControllerOptions::none() -> Self
+pub fn IOBluetoothServiceBrowserControllerOptions::not_equal(Self, Self) -> Bool
+pub fn IOBluetoothServiceBrowserControllerOptions::op_ge(Self, Self) -> Bool
+pub fn IOBluetoothServiceBrowserControllerOptions::op_gt(Self, Self) -> Bool
+pub fn IOBluetoothServiceBrowserControllerOptions::op_le(Self, Self) -> Bool
+pub fn IOBluetoothServiceBrowserControllerOptions::op_lt(Self, Self) -> Bool
+pub fn IOBluetoothServiceBrowserControllerOptions::output(Self, &Logger) -> Unit
+pub fn IOBluetoothServiceBrowserControllerOptions::to_raw(Self) -> Int64
+pub fn IOBluetoothServiceBrowserControllerOptions::to_repr(Self) -> @debug.Repr
+pub fn IOBluetoothServiceBrowserControllerOptions::to_string(Self) -> String
+pub impl Show for IOBluetoothServiceBrowserControllerOptions
+pub impl @Objc2Runtime.CEnum for IOBluetoothServiceBrowserControllerOptions
+
+#external
+pub type IOBluetoothServiceBrowserControllerRef
+pub fn IOBluetoothServiceBrowserControllerRef::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn IOBluetoothServiceBrowserControllerRef::equal(Self, Self) -> Bool
+pub fn IOBluetoothServiceBrowserControllerRef::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn IOBluetoothServiceBrowserControllerRef::not_equal(Self, Self) -> Bool
+pub impl Eq for IOBluetoothServiceBrowserControllerRef
+
+// Type aliases
+pub using @Objc2Runtime {type CFType}
+
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsIOBluetoothAccessibilityIgnoredImageCell {
+  fn as_iobluetoothaccessibilityignoredimagecell(Self) -> IOBluetoothAccessibilityIgnoredImageCell
+}
+
+pub(open) trait IsIOBluetoothAccessibilityIgnoredTextFieldCell {
+  fn as_iobluetoothaccessibilityignoredtextfieldcell(Self) -> IOBluetoothAccessibilityIgnoredTextFieldCell
+}
+
+pub(open) trait IsIOBluetoothDeviceSelectorController {
+  fn as_iobluetoothdeviceselectorcontroller(Self) -> IOBluetoothDeviceSelectorController
+}
+
+pub(open) trait IsIOBluetoothObjectPushUIController {
+  fn as_iobluetoothobjectpushuicontroller(Self) -> IOBluetoothObjectPushUIController
+}
+
+pub(open) trait IsIOBluetoothPairingController {
+  fn as_iobluetoothpairingcontroller(Self) -> IOBluetoothPairingController
+}
+
+pub(open) trait IsIOBluetoothPasskeyDisplay {
+  fn as_iobluetoothpasskeydisplay(Self) -> IOBluetoothPasskeyDisplay
+}
+
+pub(open) trait IsIOBluetoothServiceBrowserController {
+  fn as_iobluetoothservicebrowsercontroller(Self) -> IOBluetoothServiceBrowserController
+}

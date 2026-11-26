@@ -1,0 +1,1053 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/CompositorServices"
+
+import {
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Metal",
+  "opraying/objc2/Objc2Runtime",
+}
+
+// Values
+pub fn adopt_cpdrawable(CpDrawable) -> CpDrawable?
+
+pub fn adopt_cpdrawablearray(CpDrawableArray) -> CpDrawableArray?
+
+pub fn adopt_cpdrawablerendercontext(CpDrawableRenderContext) -> CpDrawableRenderContext?
+
+pub fn adopt_cpframe(CpFrame) -> CpFrame?
+
+pub fn adopt_cpframetiming(CpFrameTiming) -> CpFrameTiming?
+
+pub fn adopt_cphovereffect(CpHoverEffect) -> CpHoverEffect?
+
+pub fn adopt_cptexturetopology(CpTextureTopology) -> CpTextureTopology?
+
+pub fn adopt_cptrackingarea(CpTrackingArea) -> CpTrackingArea?
+
+pub fn adopt_cpview(CpView) -> CpView?
+
+pub fn adopt_cpviewtexturemap(CpViewTextureMap) -> CpViewTextureMap?
+
+pub let cp_axis_direction_convention_right_down_back : Int32
+
+pub let cp_axis_direction_convention_right_down_forward : Int32
+
+pub let cp_axis_direction_convention_right_up_back : Int32
+
+pub let cp_axis_direction_convention_right_up_forward : Int32
+
+pub fn cp_drawable_add_mtl4_render_context(CpDrawable) -> CpDrawableRenderContext raise @Objc2Runtime.CocoaError
+
+pub fn cp_drawable_add_mtl4_render_context_available() -> Bool
+
+pub fn cp_drawable_add_render_context(CpDrawable, @Metal.MTLCommandBuffer) -> CpDrawableRenderContext raise @Objc2Runtime.CocoaError
+
+pub fn cp_drawable_add_render_context_available() -> Bool
+
+pub fn cp_drawable_add_tracking_area(CpDrawable, UInt64) -> CpTrackingArea raise @Objc2Runtime.CocoaError
+
+pub fn cp_drawable_add_tracking_area_available() -> Bool
+
+pub fn cp_drawable_array_get_count(CpDrawableArray) -> UInt64 raise @Objc2Runtime.CocoaError
+
+pub fn cp_drawable_array_get_count_available() -> Bool
+
+pub fn cp_drawable_array_get_drawable(CpDrawableArray, UInt64) -> CpDrawable raise @Objc2Runtime.CocoaError
+
+pub fn cp_drawable_array_get_drawable_available() -> Bool
+
+pub fn cp_drawable_compute_projection(CpDrawable, Int32, UInt64) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
+
+pub fn cp_drawable_compute_projection_available() -> Bool
+
+pub fn cp_drawable_encode_present(CpDrawable, @Metal.MTLCommandBuffer) -> Unit raise @Objc2Runtime.CocoaError
+
+pub fn cp_drawable_encode_present_available() -> Bool
+
+pub fn cp_drawable_get_color_texture(CpDrawable, UInt64) -> @Metal.MTLTexture raise @Objc2Runtime.CocoaError
+
+pub fn cp_drawable_get_color_texture_available() -> Bool
+
+pub fn cp_drawable_get_depth_range(CpDrawable) -> (Double, Double) raise @Objc2Runtime.CocoaError
+
+pub fn cp_drawable_get_depth_range_available() -> Bool
+
+pub fn cp_drawable_get_depth_texture(CpDrawable, UInt64) -> @Metal.MTLTexture raise @Objc2Runtime.CocoaError
+
+pub fn cp_drawable_get_depth_texture_available() -> Bool
+
+pub fn cp_drawable_get_flipped_rasterization_rate_map(CpDrawable, UInt64) -> @Metal.MTLRasterizationRateMap raise @Objc2Runtime.CocoaError
+
+pub fn cp_drawable_get_flipped_rasterization_rate_map_available() -> Bool
+
+pub fn cp_drawable_get_frame_timing(CpDrawable) -> CpFrameTiming raise @Objc2Runtime.CocoaError
+
+pub fn cp_drawable_get_frame_timing_available() -> Bool
+
+pub fn cp_drawable_get_presentation_frame_index(CpDrawable) -> UInt64 raise @Objc2Runtime.CocoaError
+
+pub fn cp_drawable_get_presentation_frame_index_available() -> Bool
+
+pub fn cp_drawable_get_rasterization_rate_map(CpDrawable, UInt64) -> @Metal.MTLRasterizationRateMap raise @Objc2Runtime.CocoaError
+
+pub fn cp_drawable_get_rasterization_rate_map_available() -> Bool
+
+pub fn cp_drawable_get_rasterization_rate_map_count(CpDrawable) -> UInt64 raise @Objc2Runtime.CocoaError
+
+pub fn cp_drawable_get_rasterization_rate_map_count_available() -> Bool
+
+pub fn cp_drawable_get_state(CpDrawable) -> UInt32 raise @Objc2Runtime.CocoaError
+
+pub fn cp_drawable_get_state_available() -> Bool
+
+pub fn cp_drawable_get_target(CpDrawable) -> UInt32 raise @Objc2Runtime.CocoaError
+
+pub fn cp_drawable_get_target_available() -> Bool
+
+pub fn cp_drawable_get_texture_count(CpDrawable) -> UInt64 raise @Objc2Runtime.CocoaError
+
+pub fn cp_drawable_get_texture_count_available() -> Bool
+
+pub fn cp_drawable_get_tracking_areas_texture(CpDrawable, UInt64) -> @Metal.MTLTexture raise @Objc2Runtime.CocoaError
+
+pub fn cp_drawable_get_tracking_areas_texture_available() -> Bool
+
+pub fn cp_drawable_get_tracking_areas_texture_count(CpDrawable) -> UInt64 raise @Objc2Runtime.CocoaError
+
+pub fn cp_drawable_get_tracking_areas_texture_count_available() -> Bool
+
+pub fn cp_drawable_get_view(CpDrawable, UInt64) -> CpView raise @Objc2Runtime.CocoaError
+
+pub fn cp_drawable_get_view_available() -> Bool
+
+pub fn cp_drawable_get_view_count(CpDrawable) -> UInt64 raise @Objc2Runtime.CocoaError
+
+pub fn cp_drawable_get_view_count_available() -> Bool
+
+pub fn cp_drawable_is_content_capture_protected(CpDrawable) -> Bool raise @Objc2Runtime.CocoaError
+
+pub fn cp_drawable_is_content_capture_protected_available() -> Bool
+
+pub fn cp_drawable_mtl4_encode_present(CpDrawable) -> Unit raise @Objc2Runtime.CocoaError
+
+pub fn cp_drawable_mtl4_encode_present_available() -> Bool
+
+pub fn cp_drawable_render_context_draw_mask_on_stencil_attachment(CpDrawableRenderContext, @Metal.MTLRenderCommandEncoder, Int32) -> Unit raise @Objc2Runtime.CocoaError
+
+pub fn cp_drawable_render_context_draw_mask_on_stencil_attachment_available() -> Bool
+
+pub fn cp_drawable_render_context_end_encoding(CpDrawableRenderContext, @Metal.MTLRenderCommandEncoder) -> Unit raise @Objc2Runtime.CocoaError
+
+pub fn cp_drawable_render_context_end_encoding_available() -> Bool
+
+pub fn cp_drawable_render_context_mtl4_draw_mask_on_stencil_attachment(CpDrawableRenderContext, @Metal.MTL4RenderCommandEncoder, Int32) -> Unit raise @Objc2Runtime.CocoaError
+
+pub fn cp_drawable_render_context_mtl4_draw_mask_on_stencil_attachment_available() -> Bool
+
+pub fn cp_drawable_render_context_mtl4_end_encoding(CpDrawableRenderContext, @Metal.MTL4RenderCommandEncoder) -> Unit raise @Objc2Runtime.CocoaError
+
+pub fn cp_drawable_render_context_mtl4_end_encoding_available() -> Bool
+
+pub fn cp_drawable_set_depth_range(CpDrawable, (Double, Double)) -> Unit raise @Objc2Runtime.CocoaError
+
+pub fn cp_drawable_set_depth_range_available() -> Bool
+
+pub let cp_drawable_state_available : UInt32
+
+pub let cp_drawable_state_presenting : UInt32
+
+pub let cp_drawable_state_rendering : UInt32
+
+pub let cp_drawable_target_built_in : UInt32
+
+pub let cp_drawable_target_capture : UInt32
+
+pub fn cp_frame_binocular_frustum_matrix(CpFrame, Int32, (Double, Double, Double, Double), (Double, Double)) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
+
+pub fn cp_frame_binocular_frustum_matrix_available() -> Bool
+
+pub fn cp_frame_binocular_frustum_matrix_for_drawable_target(CpFrame, UInt32, Int32, (Double, Double, Double, Double), (Double, Double)) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
+
+pub fn cp_frame_binocular_frustum_matrix_for_drawable_target_available() -> Bool
+
+pub fn cp_frame_end_submission(CpFrame) -> Unit raise @Objc2Runtime.CocoaError
+
+pub fn cp_frame_end_submission_available() -> Bool
+
+pub fn cp_frame_end_update(CpFrame) -> Unit raise @Objc2Runtime.CocoaError
+
+pub fn cp_frame_end_update_available() -> Bool
+
+pub fn cp_frame_get_drawable_target_view_count(CpFrame, UInt32) -> UInt64 raise @Objc2Runtime.CocoaError
+
+pub fn cp_frame_get_drawable_target_view_count_available() -> Bool
+
+pub fn cp_frame_get_frame_index(CpFrame) -> UInt64 raise @Objc2Runtime.CocoaError
+
+pub fn cp_frame_get_frame_index_available() -> Bool
+
+pub fn cp_frame_monocular_frustum_matrix(CpFrame, Int32, UInt64, (Double, Double, Double, Double), (Double, Double)) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
+
+pub fn cp_frame_monocular_frustum_matrix_available() -> Bool
+
+pub fn cp_frame_monocular_frustum_matrix_for_drawable_target(CpFrame, UInt32, Int32, UInt64, (Double, Double, Double, Double), (Double, Double)) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
+
+pub fn cp_frame_monocular_frustum_matrix_for_drawable_target_available() -> Bool
+
+pub fn cp_frame_predict_timing(CpFrame) -> CpFrameTiming raise @Objc2Runtime.CocoaError
+
+pub fn cp_frame_predict_timing_available() -> Bool
+
+pub fn cp_frame_query_drawable(CpFrame) -> CpDrawable
+
+pub fn cp_frame_query_drawables(CpFrame) -> CpDrawableArray raise @Objc2Runtime.CocoaError
+
+pub fn cp_frame_query_drawables_available() -> Bool
+
+pub fn cp_frame_start_submission(CpFrame) -> Unit raise @Objc2Runtime.CocoaError
+
+pub fn cp_frame_start_submission_available() -> Bool
+
+pub fn cp_frame_start_update(CpFrame) -> Unit raise @Objc2Runtime.CocoaError
+
+pub fn cp_frame_start_update_available() -> Bool
+
+pub fn cp_frame_timing_get_optimal_input_time_f0(CpFrameTiming) -> UInt64 raise @Objc2Runtime.CocoaError
+
+pub fn cp_frame_timing_get_optimal_input_time_f0_available() -> Bool
+
+pub fn cp_frame_timing_get_presentation_time_f0(CpFrameTiming) -> UInt64 raise @Objc2Runtime.CocoaError
+
+pub fn cp_frame_timing_get_presentation_time_f0_available() -> Bool
+
+pub fn cp_frame_timing_get_rendering_deadline_f0(CpFrameTiming) -> UInt64 raise @Objc2Runtime.CocoaError
+
+pub fn cp_frame_timing_get_rendering_deadline_f0_available() -> Bool
+
+pub fn cp_frame_timing_get_trackable_anchor_time_f0(CpFrameTiming) -> UInt64 raise @Objc2Runtime.CocoaError
+
+pub fn cp_frame_timing_get_trackable_anchor_time_f0_available() -> Bool
+
+pub fn cp_layer_renderer_capabilities_drawable_render_context_supported_stencil_format(CP_OBJECT_cp_layer_renderer_capabilities, UInt64) -> @Metal.MTLPixelFormat raise @Objc2Runtime.CocoaError
+
+pub fn cp_layer_renderer_capabilities_drawable_render_context_supported_stencil_format_available() -> Bool
+
+pub fn cp_layer_renderer_capabilities_drawable_render_context_supported_stencil_formats_count(CP_OBJECT_cp_layer_renderer_capabilities) -> UInt64 raise @Objc2Runtime.CocoaError
+
+pub fn cp_layer_renderer_capabilities_drawable_render_context_supported_stencil_formats_count_available() -> Bool
+
+pub fn cp_layer_renderer_capabilities_get_default_render_quality(CP_OBJECT_cp_layer_renderer_capabilities) -> Double raise @Objc2Runtime.CocoaError
+
+pub fn cp_layer_renderer_capabilities_get_default_render_quality_available() -> Bool
+
+pub fn cp_layer_renderer_capabilities_supported_color_format(CP_OBJECT_cp_layer_renderer_capabilities, UInt64) -> @Metal.MTLPixelFormat raise @Objc2Runtime.CocoaError
+
+pub fn cp_layer_renderer_capabilities_supported_color_format_available() -> Bool
+
+pub fn cp_layer_renderer_capabilities_supported_color_format_with_options(CP_OBJECT_cp_layer_renderer_capabilities, UInt32, UInt64) -> @Metal.MTLPixelFormat raise @Objc2Runtime.CocoaError
+
+pub fn cp_layer_renderer_capabilities_supported_color_format_with_options_available() -> Bool
+
+pub fn cp_layer_renderer_capabilities_supported_color_formats_count(CP_OBJECT_cp_layer_renderer_capabilities) -> UInt64 raise @Objc2Runtime.CocoaError
+
+pub fn cp_layer_renderer_capabilities_supported_color_formats_count_available() -> Bool
+
+pub fn cp_layer_renderer_capabilities_supported_color_formats_count_with_options(CP_OBJECT_cp_layer_renderer_capabilities, UInt32) -> UInt64 raise @Objc2Runtime.CocoaError
+
+pub fn cp_layer_renderer_capabilities_supported_color_formats_count_with_options_available() -> Bool
+
+pub fn cp_layer_renderer_capabilities_supported_depth_format(CP_OBJECT_cp_layer_renderer_capabilities, UInt64) -> @Metal.MTLPixelFormat raise @Objc2Runtime.CocoaError
+
+pub fn cp_layer_renderer_capabilities_supported_depth_format_available() -> Bool
+
+pub fn cp_layer_renderer_capabilities_supported_depth_formats_count(CP_OBJECT_cp_layer_renderer_capabilities) -> UInt64 raise @Objc2Runtime.CocoaError
+
+pub fn cp_layer_renderer_capabilities_supported_depth_formats_count_available() -> Bool
+
+pub fn cp_layer_renderer_capabilities_supported_layout(CP_OBJECT_cp_layer_renderer_capabilities, UInt32, UInt64) -> UInt32 raise @Objc2Runtime.CocoaError
+
+pub fn cp_layer_renderer_capabilities_supported_layout_available() -> Bool
+
+pub fn cp_layer_renderer_capabilities_supported_layouts_count(CP_OBJECT_cp_layer_renderer_capabilities, UInt32) -> UInt64 raise @Objc2Runtime.CocoaError
+
+pub fn cp_layer_renderer_capabilities_supported_layouts_count_available() -> Bool
+
+pub fn cp_layer_renderer_capabilities_supported_minimum_near_plane_distance(CP_OBJECT_cp_layer_renderer_capabilities) -> Double raise @Objc2Runtime.CocoaError
+
+pub fn cp_layer_renderer_capabilities_supported_minimum_near_plane_distance_available() -> Bool
+
+pub fn cp_layer_renderer_capabilities_supported_tracking_areas_format(CP_OBJECT_cp_layer_renderer_capabilities, UInt64) -> @Metal.MTLPixelFormat raise @Objc2Runtime.CocoaError
+
+pub fn cp_layer_renderer_capabilities_supported_tracking_areas_format_available() -> Bool
+
+pub fn cp_layer_renderer_capabilities_supported_tracking_areas_formats_count(CP_OBJECT_cp_layer_renderer_capabilities) -> UInt64 raise @Objc2Runtime.CocoaError
+
+pub fn cp_layer_renderer_capabilities_supported_tracking_areas_formats_count_available() -> Bool
+
+pub fn cp_layer_renderer_capabilities_supports_foveation(CP_OBJECT_cp_layer_renderer_capabilities) -> Bool raise @Objc2Runtime.CocoaError
+
+pub fn cp_layer_renderer_capabilities_supports_foveation_available() -> Bool
+
+pub let cp_layer_renderer_configuration_error_code_layout_not_supported : Int64
+
+pub let cp_layer_renderer_configuration_error_code_missing_configuration : Int64
+
+pub let cp_layer_renderer_configuration_error_code_not_enough_frames_requested : Int64
+
+pub let cp_layer_renderer_configuration_error_code_temporal_anti_aliasing_not_supported : Int64
+
+pub let cp_layer_renderer_configuration_error_code_too_many_frames_requested : Int64
+
+pub let cp_layer_renderer_configuration_error_code_unsupported_color_format : Int64
+
+pub let cp_layer_renderer_configuration_error_code_unsupported_color_usage : Int64
+
+pub let cp_layer_renderer_configuration_error_code_unsupported_depth_format : Int64
+
+pub let cp_layer_renderer_configuration_error_code_unsupported_depth_usage : Int64
+
+pub let cp_layer_renderer_configuration_error_code_unsupported_drawable_render_context_stencil_format : Int64
+
+pub let cp_layer_renderer_configuration_error_code_unsupported_forward_depth_range : Int64
+
+pub let cp_layer_renderer_configuration_error_code_unsupported_near_plane_distance : Int64
+
+pub let cp_layer_renderer_configuration_error_code_unsupported_render_quality : Int64
+
+pub let cp_layer_renderer_configuration_error_code_unsupported_tracking_areas_format : Int64
+
+pub let cp_layer_renderer_configuration_error_code_unsupported_tracking_areas_usage : Int64
+
+pub let cp_layer_renderer_configuration_error_code_variable_rasterization_rate_is_not_supported : Int64
+
+pub fn cp_layer_renderer_configuration_error_domain() -> @Objc2Runtime.CFType?
+
+pub fn cp_layer_renderer_configuration_get_color_format(CP_OBJECT_cp_layer_renderer_configuration) -> @Metal.MTLPixelFormat raise @Objc2Runtime.CocoaError
+
+pub fn cp_layer_renderer_configuration_get_color_format_available() -> Bool
+
+pub fn cp_layer_renderer_configuration_get_color_usage(CP_OBJECT_cp_layer_renderer_configuration) -> UInt64 raise @Objc2Runtime.CocoaError
+
+pub fn cp_layer_renderer_configuration_get_color_usage_available() -> Bool
+
+pub fn cp_layer_renderer_configuration_get_default_depth_range(CP_OBJECT_cp_layer_renderer_configuration) -> (Double, Double) raise @Objc2Runtime.CocoaError
+
+pub fn cp_layer_renderer_configuration_get_default_depth_range_available() -> Bool
+
+pub fn cp_layer_renderer_configuration_get_depth_format(CP_OBJECT_cp_layer_renderer_configuration) -> @Metal.MTLPixelFormat raise @Objc2Runtime.CocoaError
+
+pub fn cp_layer_renderer_configuration_get_depth_format_available() -> Bool
+
+pub fn cp_layer_renderer_configuration_get_depth_usage(CP_OBJECT_cp_layer_renderer_configuration) -> UInt64 raise @Objc2Runtime.CocoaError
+
+pub fn cp_layer_renderer_configuration_get_depth_usage_available() -> Bool
+
+pub fn cp_layer_renderer_configuration_get_drawable_render_context_raster_sample_count(CP_OBJECT_cp_layer_renderer_configuration) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn cp_layer_renderer_configuration_get_drawable_render_context_raster_sample_count_available() -> Bool
+
+pub fn cp_layer_renderer_configuration_get_drawable_render_context_stencil_format(CP_OBJECT_cp_layer_renderer_configuration) -> @Metal.MTLPixelFormat raise @Objc2Runtime.CocoaError
+
+pub fn cp_layer_renderer_configuration_get_drawable_render_context_stencil_format_available() -> Bool
+
+pub fn cp_layer_renderer_configuration_get_foveation_enabled(CP_OBJECT_cp_layer_renderer_configuration) -> Bool raise @Objc2Runtime.CocoaError
+
+pub fn cp_layer_renderer_configuration_get_foveation_enabled_available() -> Bool
+
+pub fn cp_layer_renderer_configuration_get_generate_flipped_rasterization_rate_maps(CP_OBJECT_cp_layer_renderer_configuration) -> Bool raise @Objc2Runtime.CocoaError
+
+pub fn cp_layer_renderer_configuration_get_generate_flipped_rasterization_rate_maps_available() -> Bool
+
+pub fn cp_layer_renderer_configuration_get_layout(CP_OBJECT_cp_layer_renderer_configuration) -> UInt32 raise @Objc2Runtime.CocoaError
+
+pub fn cp_layer_renderer_configuration_get_layout_available() -> Bool
+
+pub fn cp_layer_renderer_configuration_get_max_render_quality(CP_OBJECT_cp_layer_renderer_configuration) -> Double raise @Objc2Runtime.CocoaError
+
+pub fn cp_layer_renderer_configuration_get_max_render_quality_available() -> Bool
+
+pub fn cp_layer_renderer_configuration_get_supports_mtl4(CP_OBJECT_cp_layer_renderer_configuration) -> Bool raise @Objc2Runtime.CocoaError
+
+pub fn cp_layer_renderer_configuration_get_supports_mtl4_available() -> Bool
+
+pub fn cp_layer_renderer_configuration_get_tracking_areas_format(CP_OBJECT_cp_layer_renderer_configuration) -> @Metal.MTLPixelFormat raise @Objc2Runtime.CocoaError
+
+pub fn cp_layer_renderer_configuration_get_tracking_areas_format_available() -> Bool
+
+pub fn cp_layer_renderer_configuration_get_tracking_areas_usage(CP_OBJECT_cp_layer_renderer_configuration) -> UInt64 raise @Objc2Runtime.CocoaError
+
+pub fn cp_layer_renderer_configuration_get_tracking_areas_usage_available() -> Bool
+
+pub fn cp_layer_renderer_configuration_set_color_format(CP_OBJECT_cp_layer_renderer_configuration, @Metal.MTLPixelFormat) -> Unit raise @Objc2Runtime.CocoaError
+
+pub fn cp_layer_renderer_configuration_set_color_format_available() -> Bool
+
+pub fn cp_layer_renderer_configuration_set_color_usage(CP_OBJECT_cp_layer_renderer_configuration, @Objc2Runtime.Bitflags[@Metal.MTLTextureUsage]) -> Unit raise @Objc2Runtime.CocoaError
+
+pub fn cp_layer_renderer_configuration_set_color_usage_available() -> Bool
+
+pub fn cp_layer_renderer_configuration_set_default_depth_range(CP_OBJECT_cp_layer_renderer_configuration, (Double, Double)) -> Unit raise @Objc2Runtime.CocoaError
+
+pub fn cp_layer_renderer_configuration_set_default_depth_range_available() -> Bool
+
+pub fn cp_layer_renderer_configuration_set_depth_format(CP_OBJECT_cp_layer_renderer_configuration, @Metal.MTLPixelFormat) -> Unit raise @Objc2Runtime.CocoaError
+
+pub fn cp_layer_renderer_configuration_set_depth_format_available() -> Bool
+
+pub fn cp_layer_renderer_configuration_set_depth_usage(CP_OBJECT_cp_layer_renderer_configuration, @Objc2Runtime.Bitflags[@Metal.MTLTextureUsage]) -> Unit raise @Objc2Runtime.CocoaError
+
+pub fn cp_layer_renderer_configuration_set_depth_usage_available() -> Bool
+
+pub fn cp_layer_renderer_configuration_set_drawable_render_context_raster_sample_count(CP_OBJECT_cp_layer_renderer_configuration, Int32) -> Unit raise @Objc2Runtime.CocoaError
+
+pub fn cp_layer_renderer_configuration_set_drawable_render_context_raster_sample_count_available() -> Bool
+
+pub fn cp_layer_renderer_configuration_set_drawable_render_context_stencil_format(CP_OBJECT_cp_layer_renderer_configuration, @Metal.MTLPixelFormat) -> Unit raise @Objc2Runtime.CocoaError
+
+pub fn cp_layer_renderer_configuration_set_drawable_render_context_stencil_format_available() -> Bool
+
+pub fn cp_layer_renderer_configuration_set_foveation_enabled(CP_OBJECT_cp_layer_renderer_configuration, Bool) -> Unit raise @Objc2Runtime.CocoaError
+
+pub fn cp_layer_renderer_configuration_set_foveation_enabled_available() -> Bool
+
+pub fn cp_layer_renderer_configuration_set_generate_flipped_rasterization_rate_maps(CP_OBJECT_cp_layer_renderer_configuration, Bool) -> Unit raise @Objc2Runtime.CocoaError
+
+pub fn cp_layer_renderer_configuration_set_generate_flipped_rasterization_rate_maps_available() -> Bool
+
+pub fn cp_layer_renderer_configuration_set_layout(CP_OBJECT_cp_layer_renderer_configuration, UInt32) -> Unit raise @Objc2Runtime.CocoaError
+
+pub fn cp_layer_renderer_configuration_set_layout_available() -> Bool
+
+pub fn cp_layer_renderer_configuration_set_max_render_quality(CP_OBJECT_cp_layer_renderer_configuration, Double) -> Unit raise @Objc2Runtime.CocoaError
+
+pub fn cp_layer_renderer_configuration_set_max_render_quality_available() -> Bool
+
+pub fn cp_layer_renderer_configuration_set_supports_mtl4(CP_OBJECT_cp_layer_renderer_configuration, Bool) -> Unit raise @Objc2Runtime.CocoaError
+
+pub fn cp_layer_renderer_configuration_set_supports_mtl4_available() -> Bool
+
+pub fn cp_layer_renderer_configuration_set_tracking_areas_format(CP_OBJECT_cp_layer_renderer_configuration, @Metal.MTLPixelFormat) -> Unit raise @Objc2Runtime.CocoaError
+
+pub fn cp_layer_renderer_configuration_set_tracking_areas_format_available() -> Bool
+
+pub fn cp_layer_renderer_configuration_set_tracking_areas_usage(CP_OBJECT_cp_layer_renderer_configuration, @Objc2Runtime.Bitflags[@Metal.MTLTextureUsage]) -> Unit raise @Objc2Runtime.CocoaError
+
+pub fn cp_layer_renderer_configuration_set_tracking_areas_usage_available() -> Bool
+
+pub fn cp_layer_renderer_get_configuration(CP_OBJECT_cp_layer_renderer) -> CP_OBJECT_cp_layer_renderer_configuration raise @Objc2Runtime.CocoaError
+
+pub fn cp_layer_renderer_get_configuration_available() -> Bool
+
+pub fn cp_layer_renderer_get_device(CP_OBJECT_cp_layer_renderer) -> @Metal.MTLDevice raise @Objc2Runtime.CocoaError
+
+pub fn cp_layer_renderer_get_device_available() -> Bool
+
+pub fn cp_layer_renderer_get_minimum_frame_repeat_count(CP_OBJECT_cp_layer_renderer) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn cp_layer_renderer_get_minimum_frame_repeat_count_available() -> Bool
+
+pub fn cp_layer_renderer_get_mtl4_command_queue(CP_OBJECT_cp_layer_renderer) -> @Metal.MTL4CommandQueue raise @Objc2Runtime.CocoaError
+
+pub fn cp_layer_renderer_get_mtl4_command_queue_available() -> Bool
+
+pub fn cp_layer_renderer_get_properties(CP_OBJECT_cp_layer_renderer) -> CP_OBJECT_cp_layer_renderer_properties raise @Objc2Runtime.CocoaError
+
+pub fn cp_layer_renderer_get_properties_available() -> Bool
+
+pub fn cp_layer_renderer_get_render_quality(CP_OBJECT_cp_layer_renderer) -> Double raise @Objc2Runtime.CocoaError
+
+pub fn cp_layer_renderer_get_render_quality_available() -> Bool
+
+pub fn cp_layer_renderer_get_state(CP_OBJECT_cp_layer_renderer) -> UInt32 raise @Objc2Runtime.CocoaError
+
+pub fn cp_layer_renderer_get_state_available() -> Bool
+
+pub let cp_layer_renderer_layout_dedicated : UInt32
+
+pub let cp_layer_renderer_layout_layered : UInt32
+
+pub let cp_layer_renderer_layout_shared : UInt32
+
+pub fn cp_layer_renderer_properties_create_using_configuration(CP_OBJECT_cp_layer_renderer_configuration) -> CP_OBJECT_cp_layer_renderer_properties? raise @Objc2Runtime.CocoaError
+
+pub fn cp_layer_renderer_properties_create_using_configuration_available() -> Bool
+
+pub fn cp_layer_renderer_properties_get_texture_topology(CP_OBJECT_cp_layer_renderer_properties, UInt64) -> CpTextureTopology raise @Objc2Runtime.CocoaError
+
+pub fn cp_layer_renderer_properties_get_texture_topology_available() -> Bool
+
+pub fn cp_layer_renderer_properties_get_texture_topology_count(CP_OBJECT_cp_layer_renderer_properties) -> UInt64 raise @Objc2Runtime.CocoaError
+
+pub fn cp_layer_renderer_properties_get_texture_topology_count_available() -> Bool
+
+pub fn cp_layer_renderer_properties_get_tracking_areas_max_value(CP_OBJECT_cp_layer_renderer_properties) -> UInt16 raise @Objc2Runtime.CocoaError
+
+pub fn cp_layer_renderer_properties_get_tracking_areas_max_value_available() -> Bool
+
+pub fn cp_layer_renderer_properties_get_view_count(CP_OBJECT_cp_layer_renderer_properties) -> UInt64 raise @Objc2Runtime.CocoaError
+
+pub fn cp_layer_renderer_properties_get_view_count_available() -> Bool
+
+pub fn cp_layer_renderer_query_next_frame(CP_OBJECT_cp_layer_renderer) -> CpFrame raise @Objc2Runtime.CocoaError
+
+pub fn cp_layer_renderer_query_next_frame_available() -> Bool
+
+pub fn cp_layer_renderer_set_minimum_frame_repeat_count(CP_OBJECT_cp_layer_renderer, Int32) -> Unit raise @Objc2Runtime.CocoaError
+
+pub fn cp_layer_renderer_set_minimum_frame_repeat_count_available() -> Bool
+
+pub fn cp_layer_renderer_set_render_quality(CP_OBJECT_cp_layer_renderer, Double) -> Unit raise @Objc2Runtime.CocoaError
+
+pub fn cp_layer_renderer_set_render_quality_available() -> Bool
+
+pub let cp_layer_renderer_state_invalidated : UInt32
+
+pub let cp_layer_renderer_state_paused : UInt32
+
+pub let cp_layer_renderer_state_running : UInt32
+
+pub fn cp_layer_renderer_wait_until_running(CP_OBJECT_cp_layer_renderer) -> Unit raise @Objc2Runtime.CocoaError
+
+pub fn cp_layer_renderer_wait_until_running_available() -> Bool
+
+pub fn cp_release(@Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError
+
+pub fn cp_release_available() -> Bool
+
+pub fn cp_retain(@Objc2Runtime.Ptr) -> @Objc2Runtime.Ptr raise @Objc2Runtime.CocoaError
+
+pub fn cp_retain_available() -> Bool
+
+pub let cp_supported_color_formats_options_none : UInt32
+
+pub let cp_supported_color_formats_options_progressive_immersion_enabled : UInt32
+
+pub let cp_supported_layouts_options_foveation_enabled : UInt32
+
+pub let cp_supported_layouts_options_none : UInt32
+
+pub let cp_supported_layouts_options_progressive_immersion_enabled : UInt32
+
+pub fn cp_texture_topology_get_array_length(CpTextureTopology) -> UInt64 raise @Objc2Runtime.CocoaError
+
+pub fn cp_texture_topology_get_array_length_available() -> Bool
+
+pub fn cp_texture_topology_get_texture_type(CpTextureTopology) -> @Metal.MTLTextureType raise @Objc2Runtime.CocoaError
+
+pub fn cp_texture_topology_get_texture_type_available() -> Bool
+
+pub fn cp_time_to_cf_time_interval(UInt64) -> Double raise @Objc2Runtime.CocoaError
+
+pub fn cp_time_to_cf_time_interval_available() -> Bool
+
+pub fn cp_time_wait_until(UInt64) -> Unit raise @Objc2Runtime.CocoaError
+
+pub fn cp_time_wait_until_available() -> Bool
+
+pub fn cp_tracking_area_add_automatic_hover_effect(CpTrackingArea) -> CpHoverEffect raise @Objc2Runtime.CocoaError
+
+pub fn cp_tracking_area_add_automatic_hover_effect_available() -> Bool
+
+pub fn cp_tracking_area_get_identifier(CpTrackingArea) -> UInt64 raise @Objc2Runtime.CocoaError
+
+pub fn cp_tracking_area_get_identifier_available() -> Bool
+
+pub fn cp_tracking_area_get_render_value(CpTrackingArea) -> UInt16 raise @Objc2Runtime.CocoaError
+
+pub fn cp_tracking_area_get_render_value_available() -> Bool
+
+pub fn cp_view_get_tangents(CpView) -> (Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
+
+pub fn cp_view_get_tangents_available() -> Bool
+
+pub fn cp_view_get_transform(CpView) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
+
+pub fn cp_view_get_transform_available() -> Bool
+
+pub fn cp_view_get_view_texture_map(CpView) -> CpViewTextureMap raise @Objc2Runtime.CocoaError
+
+pub fn cp_view_get_view_texture_map_available() -> Bool
+
+pub fn cp_view_texture_map_get_slice_index(CpViewTextureMap) -> UInt64 raise @Objc2Runtime.CocoaError
+
+pub fn cp_view_texture_map_get_slice_index_available() -> Bool
+
+pub fn cp_view_texture_map_get_texture_index(CpViewTextureMap) -> UInt64 raise @Objc2Runtime.CocoaError
+
+pub fn cp_view_texture_map_get_texture_index_available() -> Bool
+
+pub fn cp_view_texture_map_get_viewport(CpViewTextureMap) -> (Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
+
+pub fn cp_view_texture_map_get_viewport_available() -> Bool
+
+pub fn null_cpdrawable() -> CpDrawable
+
+pub fn null_cpdrawablearray() -> CpDrawableArray
+
+pub fn null_cpdrawablerendercontext() -> CpDrawableRenderContext
+
+pub fn null_cpframe() -> CpFrame
+
+pub fn null_cpframetiming() -> CpFrameTiming
+
+pub fn null_cphovereffect() -> CpHoverEffect
+
+pub fn null_cptexturetopology() -> CpTextureTopology
+
+pub fn null_cptrackingarea() -> CpTrackingArea
+
+pub fn null_cpview() -> CpView
+
+pub fn null_cpviewtexturemap() -> CpViewTextureMap
+
+// Errors
+
+// Types and methods
+pub struct CP_OBJECT_cp_layer_renderer(@Objc2Runtime.Object)
+pub fn CP_OBJECT_cp_layer_renderer::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer::access_instance_variables_directly_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CP_OBJECT_cp_layer_renderer::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer::alloc_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer::as_cp_object_cp_layer_renderer(Self) -> Self
+pub fn CP_OBJECT_cp_layer_renderer::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CP_OBJECT_cp_layer_renderer::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CP_OBJECT_cp_layer_renderer::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer::automatically_notifies_observers_for_key_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] CP_OBJECT_cp_layer_renderer::cast(S) -> Self?
+pub fn CP_OBJECT_cp_layer_renderer::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer::class_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer::class_for_keyed_unarchiver_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer::conforms_to_protocol_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer::debug_description_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer::description_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer::equal(Self, Self) -> Bool
+pub fn CP_OBJECT_cp_layer_renderer::from_object(@Objc2Runtime.Object) -> Self
+pub fn CP_OBJECT_cp_layer_renderer::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer::hash_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer::hash_combine(Self, Hasher) -> Unit
+pub fn CP_OBJECT_cp_layer_renderer::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer::initialize_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer::instance_method_signature_for_selector_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer::instances_respond_to_selector_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] CP_OBJECT_cp_layer_renderer::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer::load_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer::not_equal(Self, Self) -> Bool
+pub fn CP_OBJECT_cp_layer_renderer::output(Self, &Logger) -> Unit
+pub fn CP_OBJECT_cp_layer_renderer::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer::resolve_class_method_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] CP_OBJECT_cp_layer_renderer::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer::set_keys_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer::set_version_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer::static_class() -> @Objc2Runtime.Class?
+pub fn CP_OBJECT_cp_layer_renderer::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer::superclass_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer::tap(Self, (Self) -> Unit) -> Self
+pub fn CP_OBJECT_cp_layer_renderer::to_string(Self) -> String
+pub fn CP_OBJECT_cp_layer_renderer::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer::use_stored_accessor_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer::version_available() -> Bool
+pub impl Eq for CP_OBJECT_cp_layer_renderer
+pub impl Hash for CP_OBJECT_cp_layer_renderer
+pub impl Show for CP_OBJECT_cp_layer_renderer
+pub impl IsCP_OBJECT_cp_layer_renderer for CP_OBJECT_cp_layer_renderer
+pub impl @Foundation.IsNSObject for CP_OBJECT_cp_layer_renderer
+pub impl @Objc2Runtime.ObjCObject for CP_OBJECT_cp_layer_renderer
+
+pub struct CP_OBJECT_cp_layer_renderer_capabilities(@Objc2Runtime.Object)
+pub fn CP_OBJECT_cp_layer_renderer_capabilities::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer_capabilities::access_instance_variables_directly_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer_capabilities::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CP_OBJECT_cp_layer_renderer_capabilities::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer_capabilities::alloc_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer_capabilities::as_cp_object_cp_layer_renderer_capabilities(Self) -> Self
+pub fn CP_OBJECT_cp_layer_renderer_capabilities::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CP_OBJECT_cp_layer_renderer_capabilities::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CP_OBJECT_cp_layer_renderer_capabilities::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer_capabilities::automatically_notifies_observers_for_key_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer_capabilities::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer_capabilities::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer_capabilities::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer_capabilities::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] CP_OBJECT_cp_layer_renderer_capabilities::cast(S) -> Self?
+pub fn CP_OBJECT_cp_layer_renderer_capabilities::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer_capabilities::class_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer_capabilities::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer_capabilities::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer_capabilities::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer_capabilities::class_for_keyed_unarchiver_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer_capabilities::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer_capabilities::conforms_to_protocol_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer_capabilities::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer_capabilities::debug_description_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer_capabilities::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer_capabilities::description_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer_capabilities::equal(Self, Self) -> Bool
+pub fn CP_OBJECT_cp_layer_renderer_capabilities::from_object(@Objc2Runtime.Object) -> Self
+pub fn CP_OBJECT_cp_layer_renderer_capabilities::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer_capabilities::hash_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer_capabilities::hash_combine(Self, Hasher) -> Unit
+pub fn CP_OBJECT_cp_layer_renderer_capabilities::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer_capabilities::initialize_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer_capabilities::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer_capabilities::instance_method_signature_for_selector_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer_capabilities::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer_capabilities::instances_respond_to_selector_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer_capabilities::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer_capabilities::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] CP_OBJECT_cp_layer_renderer_capabilities::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer_capabilities::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer_capabilities::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer_capabilities::load_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer_capabilities::not_equal(Self, Self) -> Bool
+pub fn CP_OBJECT_cp_layer_renderer_capabilities::output(Self, &Logger) -> Unit
+pub fn CP_OBJECT_cp_layer_renderer_capabilities::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer_capabilities::resolve_class_method_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer_capabilities::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer_capabilities::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] CP_OBJECT_cp_layer_renderer_capabilities::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer_capabilities::set_keys_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer_capabilities::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer_capabilities::set_version_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer_capabilities::static_class() -> @Objc2Runtime.Class?
+pub fn CP_OBJECT_cp_layer_renderer_capabilities::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer_capabilities::superclass_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer_capabilities::tap(Self, (Self) -> Unit) -> Self
+pub fn CP_OBJECT_cp_layer_renderer_capabilities::to_string(Self) -> String
+pub fn CP_OBJECT_cp_layer_renderer_capabilities::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer_capabilities::use_stored_accessor_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer_capabilities::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer_capabilities::version_available() -> Bool
+pub impl Eq for CP_OBJECT_cp_layer_renderer_capabilities
+pub impl Hash for CP_OBJECT_cp_layer_renderer_capabilities
+pub impl Show for CP_OBJECT_cp_layer_renderer_capabilities
+pub impl IsCP_OBJECT_cp_layer_renderer_capabilities for CP_OBJECT_cp_layer_renderer_capabilities
+pub impl @Foundation.IsNSObject for CP_OBJECT_cp_layer_renderer_capabilities
+pub impl @Objc2Runtime.ObjCObject for CP_OBJECT_cp_layer_renderer_capabilities
+
+pub struct CP_OBJECT_cp_layer_renderer_configuration(@Objc2Runtime.Object)
+pub fn CP_OBJECT_cp_layer_renderer_configuration::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer_configuration::access_instance_variables_directly_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer_configuration::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CP_OBJECT_cp_layer_renderer_configuration::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer_configuration::alloc_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer_configuration::as_cp_object_cp_layer_renderer_configuration(Self) -> Self
+pub fn CP_OBJECT_cp_layer_renderer_configuration::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CP_OBJECT_cp_layer_renderer_configuration::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CP_OBJECT_cp_layer_renderer_configuration::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer_configuration::automatically_notifies_observers_for_key_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer_configuration::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer_configuration::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer_configuration::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer_configuration::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] CP_OBJECT_cp_layer_renderer_configuration::cast(S) -> Self?
+pub fn CP_OBJECT_cp_layer_renderer_configuration::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer_configuration::class_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer_configuration::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer_configuration::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer_configuration::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer_configuration::class_for_keyed_unarchiver_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer_configuration::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer_configuration::conforms_to_protocol_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer_configuration::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer_configuration::debug_description_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer_configuration::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer_configuration::description_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer_configuration::equal(Self, Self) -> Bool
+pub fn CP_OBJECT_cp_layer_renderer_configuration::from_object(@Objc2Runtime.Object) -> Self
+pub fn CP_OBJECT_cp_layer_renderer_configuration::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer_configuration::hash_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer_configuration::hash_combine(Self, Hasher) -> Unit
+pub fn CP_OBJECT_cp_layer_renderer_configuration::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer_configuration::initialize_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer_configuration::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer_configuration::instance_method_signature_for_selector_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer_configuration::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer_configuration::instances_respond_to_selector_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer_configuration::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer_configuration::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] CP_OBJECT_cp_layer_renderer_configuration::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer_configuration::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer_configuration::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer_configuration::load_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer_configuration::not_equal(Self, Self) -> Bool
+pub fn CP_OBJECT_cp_layer_renderer_configuration::output(Self, &Logger) -> Unit
+pub fn CP_OBJECT_cp_layer_renderer_configuration::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer_configuration::resolve_class_method_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer_configuration::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer_configuration::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] CP_OBJECT_cp_layer_renderer_configuration::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer_configuration::set_keys_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer_configuration::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer_configuration::set_version_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer_configuration::static_class() -> @Objc2Runtime.Class?
+pub fn CP_OBJECT_cp_layer_renderer_configuration::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer_configuration::superclass_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer_configuration::tap(Self, (Self) -> Unit) -> Self
+pub fn CP_OBJECT_cp_layer_renderer_configuration::to_string(Self) -> String
+pub fn CP_OBJECT_cp_layer_renderer_configuration::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer_configuration::use_stored_accessor_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer_configuration::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer_configuration::version_available() -> Bool
+pub impl Eq for CP_OBJECT_cp_layer_renderer_configuration
+pub impl Hash for CP_OBJECT_cp_layer_renderer_configuration
+pub impl Show for CP_OBJECT_cp_layer_renderer_configuration
+pub impl IsCP_OBJECT_cp_layer_renderer_configuration for CP_OBJECT_cp_layer_renderer_configuration
+pub impl @Foundation.IsNSObject for CP_OBJECT_cp_layer_renderer_configuration
+pub impl @Objc2Runtime.ObjCObject for CP_OBJECT_cp_layer_renderer_configuration
+
+pub struct CP_OBJECT_cp_layer_renderer_properties(@Objc2Runtime.Object)
+pub fn CP_OBJECT_cp_layer_renderer_properties::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer_properties::access_instance_variables_directly_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer_properties::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CP_OBJECT_cp_layer_renderer_properties::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer_properties::alloc_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer_properties::as_cp_object_cp_layer_renderer_properties(Self) -> Self
+pub fn CP_OBJECT_cp_layer_renderer_properties::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CP_OBJECT_cp_layer_renderer_properties::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CP_OBJECT_cp_layer_renderer_properties::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer_properties::automatically_notifies_observers_for_key_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer_properties::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer_properties::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer_properties::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer_properties::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] CP_OBJECT_cp_layer_renderer_properties::cast(S) -> Self?
+pub fn CP_OBJECT_cp_layer_renderer_properties::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer_properties::class_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer_properties::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer_properties::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer_properties::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer_properties::class_for_keyed_unarchiver_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer_properties::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer_properties::conforms_to_protocol_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer_properties::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer_properties::debug_description_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer_properties::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer_properties::description_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer_properties::equal(Self, Self) -> Bool
+pub fn CP_OBJECT_cp_layer_renderer_properties::from_object(@Objc2Runtime.Object) -> Self
+pub fn CP_OBJECT_cp_layer_renderer_properties::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer_properties::hash_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer_properties::hash_combine(Self, Hasher) -> Unit
+pub fn CP_OBJECT_cp_layer_renderer_properties::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer_properties::initialize_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer_properties::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer_properties::instance_method_signature_for_selector_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer_properties::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer_properties::instances_respond_to_selector_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer_properties::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer_properties::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] CP_OBJECT_cp_layer_renderer_properties::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer_properties::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer_properties::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer_properties::load_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer_properties::not_equal(Self, Self) -> Bool
+pub fn CP_OBJECT_cp_layer_renderer_properties::output(Self, &Logger) -> Unit
+pub fn CP_OBJECT_cp_layer_renderer_properties::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer_properties::resolve_class_method_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer_properties::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer_properties::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] CP_OBJECT_cp_layer_renderer_properties::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer_properties::set_keys_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer_properties::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer_properties::set_version_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer_properties::static_class() -> @Objc2Runtime.Class?
+pub fn CP_OBJECT_cp_layer_renderer_properties::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer_properties::superclass_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer_properties::tap(Self, (Self) -> Unit) -> Self
+pub fn CP_OBJECT_cp_layer_renderer_properties::to_string(Self) -> String
+pub fn CP_OBJECT_cp_layer_renderer_properties::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer_properties::use_stored_accessor_available() -> Bool
+pub fn CP_OBJECT_cp_layer_renderer_properties::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn CP_OBJECT_cp_layer_renderer_properties::version_available() -> Bool
+pub impl Eq for CP_OBJECT_cp_layer_renderer_properties
+pub impl Hash for CP_OBJECT_cp_layer_renderer_properties
+pub impl Show for CP_OBJECT_cp_layer_renderer_properties
+pub impl IsCP_OBJECT_cp_layer_renderer_properties for CP_OBJECT_cp_layer_renderer_properties
+pub impl @Foundation.IsNSObject for CP_OBJECT_cp_layer_renderer_properties
+pub impl @Objc2Runtime.ObjCObject for CP_OBJECT_cp_layer_renderer_properties
+
+#external
+pub type CpDrawable
+pub fn CpDrawable::add_mtl4_render_context(Self) -> CpDrawableRenderContext raise @Objc2Runtime.CocoaError
+pub fn CpDrawable::add_render_context(Self, @Metal.MTLCommandBuffer) -> CpDrawableRenderContext raise @Objc2Runtime.CocoaError
+pub fn CpDrawable::add_tracking_area(Self, UInt64) -> CpTrackingArea raise @Objc2Runtime.CocoaError
+pub fn CpDrawable::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn CpDrawable::color_texture(Self, UInt64) -> @Metal.MTLTexture raise @Objc2Runtime.CocoaError
+pub fn CpDrawable::compute_projection(Self, Int32, UInt64) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
+pub fn CpDrawable::depth_range(Self) -> (Double, Double) raise @Objc2Runtime.CocoaError
+pub fn CpDrawable::depth_texture(Self, UInt64) -> @Metal.MTLTexture raise @Objc2Runtime.CocoaError
+pub fn CpDrawable::encode_present(Self, @Metal.MTLCommandBuffer) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CpDrawable::equal(Self, Self) -> Bool
+pub fn CpDrawable::flipped_rasterization_rate_map(Self, UInt64) -> @Metal.MTLRasterizationRateMap raise @Objc2Runtime.CocoaError
+pub fn CpDrawable::frame_timing(Self) -> CpFrameTiming raise @Objc2Runtime.CocoaError
+pub fn CpDrawable::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn CpDrawable::is_content_capture_protected(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CpDrawable::mtl4_encode_present(Self) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CpDrawable::not_equal(Self, Self) -> Bool
+pub fn CpDrawable::presentation_frame_index(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn CpDrawable::rasterization_rate_map(Self, UInt64) -> @Metal.MTLRasterizationRateMap raise @Objc2Runtime.CocoaError
+pub fn CpDrawable::rasterization_rate_map_count(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn CpDrawable::set_depth_range(Self, (Double, Double)) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CpDrawable::state(Self) -> UInt32 raise @Objc2Runtime.CocoaError
+pub fn CpDrawable::target(Self) -> UInt32 raise @Objc2Runtime.CocoaError
+pub fn CpDrawable::texture_count(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn CpDrawable::tracking_areas_texture(Self, UInt64) -> @Metal.MTLTexture raise @Objc2Runtime.CocoaError
+pub fn CpDrawable::tracking_areas_texture_count(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn CpDrawable::view(Self, UInt64) -> CpView raise @Objc2Runtime.CocoaError
+pub fn CpDrawable::view_count(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub impl Eq for CpDrawable
+
+#external
+pub type CpDrawableArray
+pub fn CpDrawableArray::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn CpDrawableArray::count(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn CpDrawableArray::drawable(Self, UInt64) -> CpDrawable raise @Objc2Runtime.CocoaError
+pub fn CpDrawableArray::equal(Self, Self) -> Bool
+pub fn CpDrawableArray::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn CpDrawableArray::not_equal(Self, Self) -> Bool
+pub impl Eq for CpDrawableArray
+
+#external
+pub type CpDrawableRenderContext
+pub fn CpDrawableRenderContext::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn CpDrawableRenderContext::draw_mask_on_stencil_attachment(Self, @Metal.MTLRenderCommandEncoder, Int32) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CpDrawableRenderContext::end_encoding(Self, @Metal.MTLRenderCommandEncoder) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CpDrawableRenderContext::equal(Self, Self) -> Bool
+pub fn CpDrawableRenderContext::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn CpDrawableRenderContext::mtl4_draw_mask_on_stencil_attachment(Self, @Metal.MTL4RenderCommandEncoder, Int32) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CpDrawableRenderContext::mtl4_end_encoding(Self, @Metal.MTL4RenderCommandEncoder) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CpDrawableRenderContext::not_equal(Self, Self) -> Bool
+pub impl Eq for CpDrawableRenderContext
+
+#external
+pub type CpFrame
+pub fn CpFrame::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn CpFrame::binocular_frustum_matrix(Self, Int32, (Double, Double, Double, Double), (Double, Double)) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
+pub fn CpFrame::binocular_frustum_matrix_for_drawable_target(Self, UInt32, Int32, (Double, Double, Double, Double), (Double, Double)) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
+pub fn CpFrame::drawable_target_view_count(Self, UInt32) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn CpFrame::end_submission(Self) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CpFrame::end_update(Self) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CpFrame::equal(Self, Self) -> Bool
+pub fn CpFrame::frame_index(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn CpFrame::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn CpFrame::monocular_frustum_matrix(Self, Int32, UInt64, (Double, Double, Double, Double), (Double, Double)) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
+pub fn CpFrame::monocular_frustum_matrix_for_drawable_target(Self, UInt32, Int32, UInt64, (Double, Double, Double, Double), (Double, Double)) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
+pub fn CpFrame::not_equal(Self, Self) -> Bool
+pub fn CpFrame::predict_timing(Self) -> CpFrameTiming raise @Objc2Runtime.CocoaError
+pub fn CpFrame::query_drawable(Self) -> CpDrawable
+pub fn CpFrame::query_drawables(Self) -> CpDrawableArray raise @Objc2Runtime.CocoaError
+pub fn CpFrame::start_submission(Self) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CpFrame::start_update(Self) -> Unit raise @Objc2Runtime.CocoaError
+pub impl Eq for CpFrame
+
+#external
+pub type CpFrameTiming
+pub fn CpFrameTiming::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn CpFrameTiming::equal(Self, Self) -> Bool
+pub fn CpFrameTiming::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn CpFrameTiming::not_equal(Self, Self) -> Bool
+pub fn CpFrameTiming::optimal_input_time_f0(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn CpFrameTiming::presentation_time_f0(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn CpFrameTiming::rendering_deadline_f0(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn CpFrameTiming::trackable_anchor_time_f0(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub impl Eq for CpFrameTiming
+
+#external
+pub type CpHoverEffect
+pub fn CpHoverEffect::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn CpHoverEffect::equal(Self, Self) -> Bool
+pub fn CpHoverEffect::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn CpHoverEffect::not_equal(Self, Self) -> Bool
+pub impl Eq for CpHoverEffect
+
+#external
+pub type CpTextureTopology
+pub fn CpTextureTopology::array_length(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn CpTextureTopology::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn CpTextureTopology::equal(Self, Self) -> Bool
+pub fn CpTextureTopology::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn CpTextureTopology::not_equal(Self, Self) -> Bool
+pub fn CpTextureTopology::texture_type(Self) -> @Metal.MTLTextureType raise @Objc2Runtime.CocoaError
+pub impl Eq for CpTextureTopology
+
+#external
+pub type CpTrackingArea
+pub fn CpTrackingArea::add_automatic_hover_effect(Self) -> CpHoverEffect raise @Objc2Runtime.CocoaError
+pub fn CpTrackingArea::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn CpTrackingArea::equal(Self, Self) -> Bool
+pub fn CpTrackingArea::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn CpTrackingArea::identifier(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn CpTrackingArea::not_equal(Self, Self) -> Bool
+pub fn CpTrackingArea::render_value(Self) -> UInt16 raise @Objc2Runtime.CocoaError
+pub impl Eq for CpTrackingArea
+
+#external
+pub type CpView
+pub fn CpView::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn CpView::equal(Self, Self) -> Bool
+pub fn CpView::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn CpView::not_equal(Self, Self) -> Bool
+pub fn CpView::tangents(Self) -> (Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
+pub fn CpView::transform(Self) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
+pub fn CpView::view_texture_map(Self) -> CpViewTextureMap raise @Objc2Runtime.CocoaError
+pub impl Eq for CpView
+
+#external
+pub type CpViewTextureMap
+pub fn CpViewTextureMap::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn CpViewTextureMap::equal(Self, Self) -> Bool
+pub fn CpViewTextureMap::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn CpViewTextureMap::not_equal(Self, Self) -> Bool
+pub fn CpViewTextureMap::slice_index(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn CpViewTextureMap::texture_index(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn CpViewTextureMap::viewport(Self) -> (Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
+pub impl Eq for CpViewTextureMap
+
+// Type aliases
+pub using @Objc2Runtime {type CFType}
+
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsCP_OBJECT_cp_layer_renderer {
+  fn as_cp_object_cp_layer_renderer(Self) -> CP_OBJECT_cp_layer_renderer
+}
+
+pub(open) trait IsCP_OBJECT_cp_layer_renderer_capabilities {
+  fn as_cp_object_cp_layer_renderer_capabilities(Self) -> CP_OBJECT_cp_layer_renderer_capabilities
+}
+
+pub(open) trait IsCP_OBJECT_cp_layer_renderer_configuration {
+  fn as_cp_object_cp_layer_renderer_configuration(Self) -> CP_OBJECT_cp_layer_renderer_configuration
+}
+
+pub(open) trait IsCP_OBJECT_cp_layer_renderer_properties {
+  fn as_cp_object_cp_layer_renderer_properties(Self) -> CP_OBJECT_cp_layer_renderer_properties
+}

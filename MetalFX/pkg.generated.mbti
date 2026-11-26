@@ -1,0 +1,1526 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/MetalFX"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Metal",
+  "opraying/objc2/Objc2Runtime",
+}
+
+// Values
+pub const MTLFXSpatialScalerColorProcessingModeHDR : Int64 = 2
+
+pub const MTLFXSpatialScalerColorProcessingModeLinear : Int64 = 1
+
+pub const MTLFXSpatialScalerColorProcessingModePerceptual : Int64 = 0
+
+// Errors
+
+// Types and methods
+pub struct MTL4FXFrameInterpolator(@Objc2Runtime.Object)
+pub fn MTL4FXFrameInterpolator::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MTL4FXFrameInterpolator::as_mtl4fxframeinterpolator(Self) -> Self
+pub fn MTL4FXFrameInterpolator::as_mtlfxframeinterpolatorbase(Self) -> MTLFXFrameInterpolatorBase
+pub fn MTL4FXFrameInterpolator::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] MTL4FXFrameInterpolator::cast(S) -> Self?
+pub fn MTL4FXFrameInterpolator::encode_to_command_buffer(Self, @Metal.MTL4CommandBuffer) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTL4FXFrameInterpolator::encode_to_command_buffer_available() -> Bool
+pub fn MTL4FXFrameInterpolator::equal(Self, Self) -> Bool
+pub fn MTL4FXFrameInterpolator::from_object(@Objc2Runtime.Object) -> Self
+pub fn MTL4FXFrameInterpolator::hash(Self) -> Int32
+pub fn MTL4FXFrameInterpolator::hash_combine(Self, Hasher) -> Unit
+pub fn MTL4FXFrameInterpolator::not_equal(Self, Self) -> Bool
+pub fn MTL4FXFrameInterpolator::on_encode_to_command_buffer(@Objc2Runtime.ClassDecl, (Self, @Metal.MTL4CommandBuffer) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTL4FXFrameInterpolator::output(Self, &Logger) -> Unit
+pub fn MTL4FXFrameInterpolator::static_class() -> @Objc2Runtime.Class?
+pub fn MTL4FXFrameInterpolator::tap(Self, (Self) -> Unit) -> Self
+pub fn MTL4FXFrameInterpolator::to_string(Self) -> String
+pub impl Eq for MTL4FXFrameInterpolator
+pub impl Hash for MTL4FXFrameInterpolator
+pub impl Show for MTL4FXFrameInterpolator
+pub impl IsMTL4FXFrameInterpolator for MTL4FXFrameInterpolator
+pub impl @Objc2Runtime.ObjCObject for MTL4FXFrameInterpolator
+
+pub struct MTL4FXSpatialScaler(@Objc2Runtime.Object)
+pub fn MTL4FXSpatialScaler::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MTL4FXSpatialScaler::as_mtl4fxspatialscaler(Self) -> Self
+pub fn MTL4FXSpatialScaler::as_mtlfxspatialscalerbase(Self) -> MTLFXSpatialScalerBase
+pub fn MTL4FXSpatialScaler::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] MTL4FXSpatialScaler::cast(S) -> Self?
+pub fn MTL4FXSpatialScaler::encode_to_command_buffer(Self, @Metal.MTL4CommandBuffer) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTL4FXSpatialScaler::encode_to_command_buffer_available() -> Bool
+pub fn MTL4FXSpatialScaler::equal(Self, Self) -> Bool
+pub fn MTL4FXSpatialScaler::from_object(@Objc2Runtime.Object) -> Self
+pub fn MTL4FXSpatialScaler::hash(Self) -> Int32
+pub fn MTL4FXSpatialScaler::hash_combine(Self, Hasher) -> Unit
+pub fn MTL4FXSpatialScaler::not_equal(Self, Self) -> Bool
+pub fn MTL4FXSpatialScaler::on_encode_to_command_buffer(@Objc2Runtime.ClassDecl, (Self, @Metal.MTL4CommandBuffer) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTL4FXSpatialScaler::output(Self, &Logger) -> Unit
+pub fn MTL4FXSpatialScaler::static_class() -> @Objc2Runtime.Class?
+pub fn MTL4FXSpatialScaler::tap(Self, (Self) -> Unit) -> Self
+pub fn MTL4FXSpatialScaler::to_string(Self) -> String
+pub impl Eq for MTL4FXSpatialScaler
+pub impl Hash for MTL4FXSpatialScaler
+pub impl Show for MTL4FXSpatialScaler
+pub impl IsMTL4FXSpatialScaler for MTL4FXSpatialScaler
+pub impl @Objc2Runtime.ObjCObject for MTL4FXSpatialScaler
+
+pub struct MTL4FXTemporalDenoisedScaler(@Objc2Runtime.Object)
+pub fn MTL4FXTemporalDenoisedScaler::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MTL4FXTemporalDenoisedScaler::as_mtl4fxtemporaldenoisedscaler(Self) -> Self
+pub fn MTL4FXTemporalDenoisedScaler::as_mtlfxtemporaldenoisedscalerbase(Self) -> MTLFXTemporalDenoisedScalerBase
+pub fn MTL4FXTemporalDenoisedScaler::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] MTL4FXTemporalDenoisedScaler::cast(S) -> Self?
+pub fn MTL4FXTemporalDenoisedScaler::encode_to_command_buffer(Self, @Metal.MTL4CommandBuffer) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTL4FXTemporalDenoisedScaler::encode_to_command_buffer_available() -> Bool
+pub fn MTL4FXTemporalDenoisedScaler::equal(Self, Self) -> Bool
+pub fn MTL4FXTemporalDenoisedScaler::from_object(@Objc2Runtime.Object) -> Self
+pub fn MTL4FXTemporalDenoisedScaler::hash(Self) -> Int32
+pub fn MTL4FXTemporalDenoisedScaler::hash_combine(Self, Hasher) -> Unit
+pub fn MTL4FXTemporalDenoisedScaler::not_equal(Self, Self) -> Bool
+pub fn MTL4FXTemporalDenoisedScaler::on_encode_to_command_buffer(@Objc2Runtime.ClassDecl, (Self, @Metal.MTL4CommandBuffer) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTL4FXTemporalDenoisedScaler::output(Self, &Logger) -> Unit
+pub fn MTL4FXTemporalDenoisedScaler::static_class() -> @Objc2Runtime.Class?
+pub fn MTL4FXTemporalDenoisedScaler::tap(Self, (Self) -> Unit) -> Self
+pub fn MTL4FXTemporalDenoisedScaler::to_string(Self) -> String
+pub impl Eq for MTL4FXTemporalDenoisedScaler
+pub impl Hash for MTL4FXTemporalDenoisedScaler
+pub impl Show for MTL4FXTemporalDenoisedScaler
+pub impl IsMTL4FXTemporalDenoisedScaler for MTL4FXTemporalDenoisedScaler
+pub impl @Objc2Runtime.ObjCObject for MTL4FXTemporalDenoisedScaler
+
+pub struct MTL4FXTemporalScaler(@Objc2Runtime.Object)
+pub fn MTL4FXTemporalScaler::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MTL4FXTemporalScaler::as_mtl4fxtemporalscaler(Self) -> Self
+pub fn MTL4FXTemporalScaler::as_mtlfxtemporalscalerbase(Self) -> MTLFXTemporalScalerBase
+pub fn MTL4FXTemporalScaler::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] MTL4FXTemporalScaler::cast(S) -> Self?
+pub fn MTL4FXTemporalScaler::encode_to_command_buffer(Self, @Metal.MTL4CommandBuffer) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTL4FXTemporalScaler::encode_to_command_buffer_available() -> Bool
+pub fn MTL4FXTemporalScaler::equal(Self, Self) -> Bool
+pub fn MTL4FXTemporalScaler::from_object(@Objc2Runtime.Object) -> Self
+pub fn MTL4FXTemporalScaler::hash(Self) -> Int32
+pub fn MTL4FXTemporalScaler::hash_combine(Self, Hasher) -> Unit
+pub fn MTL4FXTemporalScaler::not_equal(Self, Self) -> Bool
+pub fn MTL4FXTemporalScaler::on_encode_to_command_buffer(@Objc2Runtime.ClassDecl, (Self, @Metal.MTL4CommandBuffer) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTL4FXTemporalScaler::output(Self, &Logger) -> Unit
+pub fn MTL4FXTemporalScaler::static_class() -> @Objc2Runtime.Class?
+pub fn MTL4FXTemporalScaler::tap(Self, (Self) -> Unit) -> Self
+pub fn MTL4FXTemporalScaler::to_string(Self) -> String
+pub impl Eq for MTL4FXTemporalScaler
+pub impl Hash for MTL4FXTemporalScaler
+pub impl Show for MTL4FXTemporalScaler
+pub impl IsMTL4FXTemporalScaler for MTL4FXTemporalScaler
+pub impl @Objc2Runtime.ObjCObject for MTL4FXTemporalScaler
+
+pub struct MTLFXFrameInterpolator(@Objc2Runtime.Object)
+pub fn MTLFXFrameInterpolator::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MTLFXFrameInterpolator::as_mtlfxframeinterpolator(Self) -> Self
+pub fn MTLFXFrameInterpolator::as_mtlfxframeinterpolatorbase(Self) -> MTLFXFrameInterpolatorBase
+pub fn MTLFXFrameInterpolator::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] MTLFXFrameInterpolator::cast(S) -> Self?
+pub fn MTLFXFrameInterpolator::encode_to_command_buffer(Self, @Metal.MTLCommandBuffer) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolator::encode_to_command_buffer_available() -> Bool
+pub fn MTLFXFrameInterpolator::equal(Self, Self) -> Bool
+pub fn MTLFXFrameInterpolator::from_object(@Objc2Runtime.Object) -> Self
+pub fn MTLFXFrameInterpolator::hash(Self) -> Int32
+pub fn MTLFXFrameInterpolator::hash_combine(Self, Hasher) -> Unit
+pub fn MTLFXFrameInterpolator::not_equal(Self, Self) -> Bool
+pub fn MTLFXFrameInterpolator::on_encode_to_command_buffer(@Objc2Runtime.ClassDecl, (Self, @Metal.MTLCommandBuffer) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXFrameInterpolator::output(Self, &Logger) -> Unit
+pub fn MTLFXFrameInterpolator::static_class() -> @Objc2Runtime.Class?
+pub fn MTLFXFrameInterpolator::tap(Self, (Self) -> Unit) -> Self
+pub fn MTLFXFrameInterpolator::to_string(Self) -> String
+pub impl Eq for MTLFXFrameInterpolator
+pub impl Hash for MTLFXFrameInterpolator
+pub impl Show for MTLFXFrameInterpolator
+pub impl IsMTLFXFrameInterpolator for MTLFXFrameInterpolator
+pub impl @Objc2Runtime.ObjCObject for MTLFXFrameInterpolator
+
+pub struct MTLFXFrameInterpolatorBase(@Objc2Runtime.Object)
+pub fn MTLFXFrameInterpolatorBase::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MTLFXFrameInterpolatorBase::as_mtlfxframeinterpolatorbase(Self) -> Self
+pub fn MTLFXFrameInterpolatorBase::as_object(Self) -> @Objc2Runtime.Object
+pub fn MTLFXFrameInterpolatorBase::aspect_ratio(Self) -> Double raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorBase::aspect_ratio_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] MTLFXFrameInterpolatorBase::cast(S) -> Self?
+pub fn MTLFXFrameInterpolatorBase::color_texture(Self) -> @Metal.MTLTexture? raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorBase::color_texture_available() -> Bool
+pub fn MTLFXFrameInterpolatorBase::color_texture_format(Self) -> @Metal.MTLPixelFormat raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorBase::color_texture_format_available() -> Bool
+pub fn MTLFXFrameInterpolatorBase::color_texture_usage(Self) -> @Objc2Runtime.Bitflags[@Metal.MTLTextureUsage] raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorBase::color_texture_usage_available() -> Bool
+pub fn MTLFXFrameInterpolatorBase::content_height(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorBase::content_height_available() -> Bool
+pub fn MTLFXFrameInterpolatorBase::content_width(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorBase::content_width_available() -> Bool
+pub fn MTLFXFrameInterpolatorBase::delta_time(Self) -> Double raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorBase::delta_time_available() -> Bool
+pub fn MTLFXFrameInterpolatorBase::depth_content_offset_x(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorBase::depth_content_offset_x_available() -> Bool
+pub fn MTLFXFrameInterpolatorBase::depth_content_offset_y(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorBase::depth_content_offset_y_available() -> Bool
+pub fn MTLFXFrameInterpolatorBase::depth_texture(Self) -> @Metal.MTLTexture? raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorBase::depth_texture_available() -> Bool
+pub fn MTLFXFrameInterpolatorBase::depth_texture_format(Self) -> @Metal.MTLPixelFormat raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorBase::depth_texture_format_available() -> Bool
+pub fn MTLFXFrameInterpolatorBase::depth_texture_usage(Self) -> @Objc2Runtime.Bitflags[@Metal.MTLTextureUsage] raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorBase::depth_texture_usage_available() -> Bool
+pub fn MTLFXFrameInterpolatorBase::distortion_height(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorBase::distortion_height_available() -> Bool
+pub fn MTLFXFrameInterpolatorBase::distortion_offset_x(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorBase::distortion_offset_x_available() -> Bool
+pub fn MTLFXFrameInterpolatorBase::distortion_offset_y(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorBase::distortion_offset_y_available() -> Bool
+pub fn MTLFXFrameInterpolatorBase::distortion_texture(Self) -> @Metal.MTLTexture? raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorBase::distortion_texture_available() -> Bool
+pub fn MTLFXFrameInterpolatorBase::distortion_width(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorBase::distortion_width_available() -> Bool
+pub fn MTLFXFrameInterpolatorBase::equal(Self, Self) -> Bool
+pub fn MTLFXFrameInterpolatorBase::far_plane(Self) -> Double raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorBase::far_plane_available() -> Bool
+pub fn MTLFXFrameInterpolatorBase::fence(Self) -> @Metal.MTLFence? raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorBase::fence_available() -> Bool
+pub fn MTLFXFrameInterpolatorBase::field_of_view(Self) -> Double raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorBase::field_of_view_available() -> Bool
+pub fn MTLFXFrameInterpolatorBase::from_object(@Objc2Runtime.Object) -> Self
+pub fn MTLFXFrameInterpolatorBase::hash(Self) -> Int32
+pub fn MTLFXFrameInterpolatorBase::hash_combine(Self, Hasher) -> Unit
+pub fn MTLFXFrameInterpolatorBase::input_height(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorBase::input_height_available() -> Bool
+pub fn MTLFXFrameInterpolatorBase::input_width(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorBase::input_width_available() -> Bool
+pub fn MTLFXFrameInterpolatorBase::is_depth_reversed(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorBase::is_depth_reversed_available() -> Bool
+pub fn MTLFXFrameInterpolatorBase::is_ui_texture_composited(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorBase::is_ui_texture_composited_available() -> Bool
+pub fn MTLFXFrameInterpolatorBase::jitter_offset_x(Self) -> Double raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorBase::jitter_offset_x_available() -> Bool
+pub fn MTLFXFrameInterpolatorBase::jitter_offset_y(Self) -> Double raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorBase::jitter_offset_y_available() -> Bool
+pub fn MTLFXFrameInterpolatorBase::motion_content_offset_x(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorBase::motion_content_offset_x_available() -> Bool
+pub fn MTLFXFrameInterpolatorBase::motion_content_offset_y(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorBase::motion_content_offset_y_available() -> Bool
+pub fn MTLFXFrameInterpolatorBase::motion_texture(Self) -> @Metal.MTLTexture? raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorBase::motion_texture_available() -> Bool
+pub fn MTLFXFrameInterpolatorBase::motion_texture_format(Self) -> @Metal.MTLPixelFormat raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorBase::motion_texture_format_available() -> Bool
+pub fn MTLFXFrameInterpolatorBase::motion_texture_usage(Self) -> @Objc2Runtime.Bitflags[@Metal.MTLTextureUsage] raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorBase::motion_texture_usage_available() -> Bool
+pub fn MTLFXFrameInterpolatorBase::motion_vector_scale_x(Self) -> Double raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorBase::motion_vector_scale_x_available() -> Bool
+pub fn MTLFXFrameInterpolatorBase::motion_vector_scale_y(Self) -> Double raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorBase::motion_vector_scale_y_available() -> Bool
+pub fn MTLFXFrameInterpolatorBase::near_plane(Self) -> Double raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorBase::near_plane_available() -> Bool
+pub fn MTLFXFrameInterpolatorBase::not_equal(Self, Self) -> Bool
+pub fn MTLFXFrameInterpolatorBase::on_aspect_ratio(@Objc2Runtime.ClassDecl, (Self) -> Float) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXFrameInterpolatorBase::on_color_texture(@Objc2Runtime.ClassDecl, (Self) -> @Metal.MTLTexture?) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXFrameInterpolatorBase::on_color_texture_format(@Objc2Runtime.ClassDecl, (Self) -> @Metal.MTLPixelFormat) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXFrameInterpolatorBase::on_color_texture_usage(@Objc2Runtime.ClassDecl, (Self) -> @Objc2Runtime.Bitflags[@Metal.MTLTextureUsage]) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXFrameInterpolatorBase::on_content_height(@Objc2Runtime.ClassDecl, (Self) -> UInt64) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXFrameInterpolatorBase::on_content_width(@Objc2Runtime.ClassDecl, (Self) -> UInt64) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXFrameInterpolatorBase::on_delta_time(@Objc2Runtime.ClassDecl, (Self) -> Float) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXFrameInterpolatorBase::on_depth_content_offset_x(@Objc2Runtime.ClassDecl, (Self) -> UInt64) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXFrameInterpolatorBase::on_depth_content_offset_y(@Objc2Runtime.ClassDecl, (Self) -> UInt64) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXFrameInterpolatorBase::on_depth_texture(@Objc2Runtime.ClassDecl, (Self) -> @Metal.MTLTexture?) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXFrameInterpolatorBase::on_depth_texture_format(@Objc2Runtime.ClassDecl, (Self) -> @Metal.MTLPixelFormat) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXFrameInterpolatorBase::on_depth_texture_usage(@Objc2Runtime.ClassDecl, (Self) -> @Objc2Runtime.Bitflags[@Metal.MTLTextureUsage]) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXFrameInterpolatorBase::on_distortion_height(@Objc2Runtime.ClassDecl, (Self) -> UInt64) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXFrameInterpolatorBase::on_distortion_offset_x(@Objc2Runtime.ClassDecl, (Self) -> UInt64) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXFrameInterpolatorBase::on_distortion_offset_y(@Objc2Runtime.ClassDecl, (Self) -> UInt64) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXFrameInterpolatorBase::on_distortion_texture(@Objc2Runtime.ClassDecl, (Self) -> @Metal.MTLTexture?) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXFrameInterpolatorBase::on_distortion_width(@Objc2Runtime.ClassDecl, (Self) -> UInt64) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXFrameInterpolatorBase::on_far_plane(@Objc2Runtime.ClassDecl, (Self) -> Float) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXFrameInterpolatorBase::on_fence(@Objc2Runtime.ClassDecl, (Self) -> @Metal.MTLFence?) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXFrameInterpolatorBase::on_field_of_view(@Objc2Runtime.ClassDecl, (Self) -> Float) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXFrameInterpolatorBase::on_input_height(@Objc2Runtime.ClassDecl, (Self) -> UInt64) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXFrameInterpolatorBase::on_input_width(@Objc2Runtime.ClassDecl, (Self) -> UInt64) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXFrameInterpolatorBase::on_is_depth_reversed(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXFrameInterpolatorBase::on_is_ui_texture_composited(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXFrameInterpolatorBase::on_jitter_offset_x(@Objc2Runtime.ClassDecl, (Self) -> Float) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXFrameInterpolatorBase::on_jitter_offset_y(@Objc2Runtime.ClassDecl, (Self) -> Float) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXFrameInterpolatorBase::on_motion_content_offset_x(@Objc2Runtime.ClassDecl, (Self) -> UInt64) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXFrameInterpolatorBase::on_motion_content_offset_y(@Objc2Runtime.ClassDecl, (Self) -> UInt64) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXFrameInterpolatorBase::on_motion_texture(@Objc2Runtime.ClassDecl, (Self) -> @Metal.MTLTexture?) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXFrameInterpolatorBase::on_motion_texture_format(@Objc2Runtime.ClassDecl, (Self) -> @Metal.MTLPixelFormat) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXFrameInterpolatorBase::on_motion_texture_usage(@Objc2Runtime.ClassDecl, (Self) -> @Objc2Runtime.Bitflags[@Metal.MTLTextureUsage]) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXFrameInterpolatorBase::on_motion_vector_scale_x(@Objc2Runtime.ClassDecl, (Self) -> Float) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXFrameInterpolatorBase::on_motion_vector_scale_y(@Objc2Runtime.ClassDecl, (Self) -> Float) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXFrameInterpolatorBase::on_near_plane(@Objc2Runtime.ClassDecl, (Self) -> Float) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXFrameInterpolatorBase::on_output_height(@Objc2Runtime.ClassDecl, (Self) -> UInt64) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXFrameInterpolatorBase::on_output_offset_x(@Objc2Runtime.ClassDecl, (Self) -> UInt64) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXFrameInterpolatorBase::on_output_offset_y(@Objc2Runtime.ClassDecl, (Self) -> UInt64) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXFrameInterpolatorBase::on_output_texture(@Objc2Runtime.ClassDecl, (Self) -> @Metal.MTLTexture?) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXFrameInterpolatorBase::on_output_texture_format(@Objc2Runtime.ClassDecl, (Self) -> @Metal.MTLPixelFormat) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXFrameInterpolatorBase::on_output_texture_usage(@Objc2Runtime.ClassDecl, (Self) -> @Objc2Runtime.Bitflags[@Metal.MTLTextureUsage]) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXFrameInterpolatorBase::on_output_width(@Objc2Runtime.ClassDecl, (Self) -> UInt64) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXFrameInterpolatorBase::on_prev_color_texture(@Objc2Runtime.ClassDecl, (Self) -> @Metal.MTLTexture?) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXFrameInterpolatorBase::on_set_aspect_ratio(@Objc2Runtime.ClassDecl, (Self, Float) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXFrameInterpolatorBase::on_set_color_texture(@Objc2Runtime.ClassDecl, (Self, @Metal.MTLTexture?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXFrameInterpolatorBase::on_set_content_height(@Objc2Runtime.ClassDecl, (Self, UInt64) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXFrameInterpolatorBase::on_set_content_width(@Objc2Runtime.ClassDecl, (Self, UInt64) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXFrameInterpolatorBase::on_set_delta_time(@Objc2Runtime.ClassDecl, (Self, Float) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXFrameInterpolatorBase::on_set_depth_content_offset_x(@Objc2Runtime.ClassDecl, (Self, UInt64) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXFrameInterpolatorBase::on_set_depth_content_offset_y(@Objc2Runtime.ClassDecl, (Self, UInt64) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXFrameInterpolatorBase::on_set_depth_reversed(@Objc2Runtime.ClassDecl, (Self, Bool) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXFrameInterpolatorBase::on_set_depth_texture(@Objc2Runtime.ClassDecl, (Self, @Metal.MTLTexture?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXFrameInterpolatorBase::on_set_distortion_height(@Objc2Runtime.ClassDecl, (Self, UInt64) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXFrameInterpolatorBase::on_set_distortion_offset_x(@Objc2Runtime.ClassDecl, (Self, UInt64) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXFrameInterpolatorBase::on_set_distortion_offset_y(@Objc2Runtime.ClassDecl, (Self, UInt64) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXFrameInterpolatorBase::on_set_distortion_texture(@Objc2Runtime.ClassDecl, (Self, @Metal.MTLTexture?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXFrameInterpolatorBase::on_set_distortion_width(@Objc2Runtime.ClassDecl, (Self, UInt64) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXFrameInterpolatorBase::on_set_far_plane(@Objc2Runtime.ClassDecl, (Self, Float) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXFrameInterpolatorBase::on_set_fence(@Objc2Runtime.ClassDecl, (Self, @Metal.MTLFence?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXFrameInterpolatorBase::on_set_field_of_view(@Objc2Runtime.ClassDecl, (Self, Float) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXFrameInterpolatorBase::on_set_is_ui_texture_composited(@Objc2Runtime.ClassDecl, (Self, Bool) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXFrameInterpolatorBase::on_set_jitter_offset_x(@Objc2Runtime.ClassDecl, (Self, Float) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXFrameInterpolatorBase::on_set_jitter_offset_y(@Objc2Runtime.ClassDecl, (Self, Float) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXFrameInterpolatorBase::on_set_motion_content_offset_x(@Objc2Runtime.ClassDecl, (Self, UInt64) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXFrameInterpolatorBase::on_set_motion_content_offset_y(@Objc2Runtime.ClassDecl, (Self, UInt64) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXFrameInterpolatorBase::on_set_motion_texture(@Objc2Runtime.ClassDecl, (Self, @Metal.MTLTexture?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXFrameInterpolatorBase::on_set_motion_vector_scale_x(@Objc2Runtime.ClassDecl, (Self, Float) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXFrameInterpolatorBase::on_set_motion_vector_scale_y(@Objc2Runtime.ClassDecl, (Self, Float) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXFrameInterpolatorBase::on_set_near_plane(@Objc2Runtime.ClassDecl, (Self, Float) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXFrameInterpolatorBase::on_set_output_offset_x(@Objc2Runtime.ClassDecl, (Self, UInt64) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXFrameInterpolatorBase::on_set_output_offset_y(@Objc2Runtime.ClassDecl, (Self, UInt64) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXFrameInterpolatorBase::on_set_output_texture(@Objc2Runtime.ClassDecl, (Self, @Metal.MTLTexture?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXFrameInterpolatorBase::on_set_prev_color_texture(@Objc2Runtime.ClassDecl, (Self, @Metal.MTLTexture?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXFrameInterpolatorBase::on_set_should_reset_history(@Objc2Runtime.ClassDecl, (Self, Bool) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXFrameInterpolatorBase::on_set_ui_texture(@Objc2Runtime.ClassDecl, (Self, @Metal.MTLTexture?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXFrameInterpolatorBase::on_should_reset_history(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXFrameInterpolatorBase::on_ui_texture(@Objc2Runtime.ClassDecl, (Self) -> @Metal.MTLTexture?) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXFrameInterpolatorBase::on_ui_texture_format(@Objc2Runtime.ClassDecl, (Self) -> @Metal.MTLPixelFormat) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXFrameInterpolatorBase::on_ui_texture_usage(@Objc2Runtime.ClassDecl, (Self) -> @Objc2Runtime.Bitflags[@Metal.MTLTextureUsage]) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXFrameInterpolatorBase::output(Self, &Logger) -> Unit
+pub fn MTLFXFrameInterpolatorBase::output_height(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorBase::output_height_available() -> Bool
+pub fn MTLFXFrameInterpolatorBase::output_offset_x(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorBase::output_offset_x_available() -> Bool
+pub fn MTLFXFrameInterpolatorBase::output_offset_y(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorBase::output_offset_y_available() -> Bool
+pub fn MTLFXFrameInterpolatorBase::output_texture(Self) -> @Metal.MTLTexture? raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorBase::output_texture_available() -> Bool
+pub fn MTLFXFrameInterpolatorBase::output_texture_format(Self) -> @Metal.MTLPixelFormat raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorBase::output_texture_format_available() -> Bool
+pub fn MTLFXFrameInterpolatorBase::output_texture_usage(Self) -> @Objc2Runtime.Bitflags[@Metal.MTLTextureUsage] raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorBase::output_texture_usage_available() -> Bool
+pub fn MTLFXFrameInterpolatorBase::output_width(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorBase::output_width_available() -> Bool
+pub fn MTLFXFrameInterpolatorBase::prev_color_texture(Self) -> @Metal.MTLTexture? raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorBase::prev_color_texture_available() -> Bool
+pub fn MTLFXFrameInterpolatorBase::set_aspect_ratio(Self, Double) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorBase::set_aspect_ratio_available() -> Bool
+pub fn MTLFXFrameInterpolatorBase::set_color_texture(Self, @Metal.MTLTexture?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorBase::set_color_texture_available() -> Bool
+pub fn MTLFXFrameInterpolatorBase::set_content_height(Self, UInt64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorBase::set_content_height_available() -> Bool
+pub fn MTLFXFrameInterpolatorBase::set_content_width(Self, UInt64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorBase::set_content_width_available() -> Bool
+pub fn MTLFXFrameInterpolatorBase::set_delta_time(Self, Double) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorBase::set_delta_time_available() -> Bool
+pub fn MTLFXFrameInterpolatorBase::set_depth_content_offset_x(Self, UInt64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorBase::set_depth_content_offset_x_available() -> Bool
+pub fn MTLFXFrameInterpolatorBase::set_depth_content_offset_y(Self, UInt64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorBase::set_depth_content_offset_y_available() -> Bool
+pub fn MTLFXFrameInterpolatorBase::set_depth_reversed(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorBase::set_depth_reversed_available() -> Bool
+pub fn MTLFXFrameInterpolatorBase::set_depth_texture(Self, @Metal.MTLTexture?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorBase::set_depth_texture_available() -> Bool
+pub fn MTLFXFrameInterpolatorBase::set_distortion_height(Self, UInt64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorBase::set_distortion_height_available() -> Bool
+pub fn MTLFXFrameInterpolatorBase::set_distortion_offset_x(Self, UInt64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorBase::set_distortion_offset_x_available() -> Bool
+pub fn MTLFXFrameInterpolatorBase::set_distortion_offset_y(Self, UInt64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorBase::set_distortion_offset_y_available() -> Bool
+pub fn MTLFXFrameInterpolatorBase::set_distortion_texture(Self, @Metal.MTLTexture?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorBase::set_distortion_texture_available() -> Bool
+pub fn MTLFXFrameInterpolatorBase::set_distortion_width(Self, UInt64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorBase::set_distortion_width_available() -> Bool
+pub fn MTLFXFrameInterpolatorBase::set_far_plane(Self, Double) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorBase::set_far_plane_available() -> Bool
+pub fn MTLFXFrameInterpolatorBase::set_fence(Self, @Metal.MTLFence?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorBase::set_fence_available() -> Bool
+pub fn MTLFXFrameInterpolatorBase::set_field_of_view(Self, Double) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorBase::set_field_of_view_available() -> Bool
+pub fn MTLFXFrameInterpolatorBase::set_is_ui_texture_composited(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorBase::set_is_ui_texture_composited_available() -> Bool
+pub fn MTLFXFrameInterpolatorBase::set_jitter_offset_x(Self, Double) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorBase::set_jitter_offset_x_available() -> Bool
+pub fn MTLFXFrameInterpolatorBase::set_jitter_offset_y(Self, Double) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorBase::set_jitter_offset_y_available() -> Bool
+pub fn MTLFXFrameInterpolatorBase::set_motion_content_offset_x(Self, UInt64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorBase::set_motion_content_offset_x_available() -> Bool
+pub fn MTLFXFrameInterpolatorBase::set_motion_content_offset_y(Self, UInt64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorBase::set_motion_content_offset_y_available() -> Bool
+pub fn MTLFXFrameInterpolatorBase::set_motion_texture(Self, @Metal.MTLTexture?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorBase::set_motion_texture_available() -> Bool
+pub fn MTLFXFrameInterpolatorBase::set_motion_vector_scale_x(Self, Double) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorBase::set_motion_vector_scale_x_available() -> Bool
+pub fn MTLFXFrameInterpolatorBase::set_motion_vector_scale_y(Self, Double) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorBase::set_motion_vector_scale_y_available() -> Bool
+pub fn MTLFXFrameInterpolatorBase::set_near_plane(Self, Double) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorBase::set_near_plane_available() -> Bool
+pub fn MTLFXFrameInterpolatorBase::set_output_offset_x(Self, UInt64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorBase::set_output_offset_x_available() -> Bool
+pub fn MTLFXFrameInterpolatorBase::set_output_offset_y(Self, UInt64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorBase::set_output_offset_y_available() -> Bool
+pub fn MTLFXFrameInterpolatorBase::set_output_texture(Self, @Metal.MTLTexture?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorBase::set_output_texture_available() -> Bool
+pub fn MTLFXFrameInterpolatorBase::set_prev_color_texture(Self, @Metal.MTLTexture?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorBase::set_prev_color_texture_available() -> Bool
+pub fn MTLFXFrameInterpolatorBase::set_should_reset_history(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorBase::set_should_reset_history_available() -> Bool
+pub fn MTLFXFrameInterpolatorBase::set_ui_texture(Self, @Metal.MTLTexture?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorBase::set_ui_texture_available() -> Bool
+pub fn MTLFXFrameInterpolatorBase::set_view_to_clip_matrix(Self, (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double)) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorBase::set_view_to_clip_matrix_available() -> Bool
+pub fn MTLFXFrameInterpolatorBase::set_world_to_view_matrix(Self, (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double)) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorBase::set_world_to_view_matrix_available() -> Bool
+pub fn MTLFXFrameInterpolatorBase::should_reset_history(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorBase::should_reset_history_available() -> Bool
+pub fn MTLFXFrameInterpolatorBase::static_class() -> @Objc2Runtime.Class?
+pub fn MTLFXFrameInterpolatorBase::tap(Self, (Self) -> Unit) -> Self
+pub fn MTLFXFrameInterpolatorBase::to_string(Self) -> String
+pub fn MTLFXFrameInterpolatorBase::ui_texture(Self) -> @Metal.MTLTexture? raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorBase::ui_texture_available() -> Bool
+pub fn MTLFXFrameInterpolatorBase::ui_texture_format(Self) -> @Metal.MTLPixelFormat raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorBase::ui_texture_format_available() -> Bool
+pub fn MTLFXFrameInterpolatorBase::ui_texture_usage(Self) -> @Objc2Runtime.Bitflags[@Metal.MTLTextureUsage] raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorBase::ui_texture_usage_available() -> Bool
+pub fn MTLFXFrameInterpolatorBase::view_to_clip_matrix(Self) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorBase::view_to_clip_matrix_available() -> Bool
+pub fn MTLFXFrameInterpolatorBase::world_to_view_matrix(Self) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorBase::world_to_view_matrix_available() -> Bool
+pub impl Eq for MTLFXFrameInterpolatorBase
+pub impl Hash for MTLFXFrameInterpolatorBase
+pub impl Show for MTLFXFrameInterpolatorBase
+pub impl IsMTLFXFrameInterpolatorBase for MTLFXFrameInterpolatorBase
+pub impl @Objc2Runtime.ObjCObject for MTLFXFrameInterpolatorBase
+
+pub struct MTLFXFrameInterpolatorDescriptor(@Objc2Runtime.Object)
+pub fn MTLFXFrameInterpolatorDescriptor::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorDescriptor::access_instance_variables_directly_available() -> Bool
+pub fn MTLFXFrameInterpolatorDescriptor::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MTLFXFrameInterpolatorDescriptor::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorDescriptor::alloc_available() -> Bool
+pub fn MTLFXFrameInterpolatorDescriptor::as_mtlfxframeinterpolatordescriptor(Self) -> Self
+pub fn MTLFXFrameInterpolatorDescriptor::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MTLFXFrameInterpolatorDescriptor::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MTLFXFrameInterpolatorDescriptor::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorDescriptor::automatically_notifies_observers_for_key_available() -> Bool
+pub fn MTLFXFrameInterpolatorDescriptor::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorDescriptor::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn MTLFXFrameInterpolatorDescriptor::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorDescriptor::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] MTLFXFrameInterpolatorDescriptor::cast(S) -> Self?
+pub fn MTLFXFrameInterpolatorDescriptor::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorDescriptor::class_available() -> Bool
+pub fn MTLFXFrameInterpolatorDescriptor::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorDescriptor::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn MTLFXFrameInterpolatorDescriptor::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorDescriptor::class_for_keyed_unarchiver_available() -> Bool
+pub fn MTLFXFrameInterpolatorDescriptor::color_texture_format(Self) -> @Metal.MTLPixelFormat raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorDescriptor::color_texture_format_available() -> Bool
+pub fn MTLFXFrameInterpolatorDescriptor::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorDescriptor::conforms_to_protocol_available() -> Bool
+pub fn MTLFXFrameInterpolatorDescriptor::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorDescriptor::debug_description_available() -> Bool
+pub fn MTLFXFrameInterpolatorDescriptor::depth_texture_format(Self) -> @Metal.MTLPixelFormat raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorDescriptor::depth_texture_format_available() -> Bool
+pub fn MTLFXFrameInterpolatorDescriptor::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorDescriptor::description_available() -> Bool
+pub fn MTLFXFrameInterpolatorDescriptor::equal(Self, Self) -> Bool
+pub fn MTLFXFrameInterpolatorDescriptor::from_object(@Objc2Runtime.Object) -> Self
+pub fn MTLFXFrameInterpolatorDescriptor::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorDescriptor::hash_available() -> Bool
+pub fn MTLFXFrameInterpolatorDescriptor::hash_combine(Self, Hasher) -> Unit
+pub fn MTLFXFrameInterpolatorDescriptor::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorDescriptor::init_available() -> Bool
+pub fn MTLFXFrameInterpolatorDescriptor::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorDescriptor::initialize_available() -> Bool
+pub fn MTLFXFrameInterpolatorDescriptor::input_height(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorDescriptor::input_height_available() -> Bool
+pub fn MTLFXFrameInterpolatorDescriptor::input_width(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorDescriptor::input_width_available() -> Bool
+pub fn MTLFXFrameInterpolatorDescriptor::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorDescriptor::instance_method_signature_for_selector_available() -> Bool
+pub fn MTLFXFrameInterpolatorDescriptor::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorDescriptor::instances_respond_to_selector_available() -> Bool
+pub fn MTLFXFrameInterpolatorDescriptor::is_distortion_texture_enabled(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorDescriptor::is_distortion_texture_enabled_available() -> Bool
+pub fn MTLFXFrameInterpolatorDescriptor::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorDescriptor::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] MTLFXFrameInterpolatorDescriptor::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorDescriptor::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn MTLFXFrameInterpolatorDescriptor::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorDescriptor::load_available() -> Bool
+pub fn MTLFXFrameInterpolatorDescriptor::motion_texture_format(Self) -> @Metal.MTLPixelFormat raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorDescriptor::motion_texture_format_available() -> Bool
+pub fn MTLFXFrameInterpolatorDescriptor::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorDescriptor::new_available() -> Bool
+pub fn MTLFXFrameInterpolatorDescriptor::new_frame_interpolator_with_device(Self, @Metal.MTLDevice) -> MTLFXFrameInterpolator? raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorDescriptor::new_frame_interpolator_with_device_available() -> Bool
+pub fn MTLFXFrameInterpolatorDescriptor::new_frame_interpolator_with_device_compiler(Self, @Metal.MTLDevice, @Metal.MTL4Compiler) -> MTL4FXFrameInterpolator? raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorDescriptor::new_frame_interpolator_with_device_compiler_available() -> Bool
+pub fn MTLFXFrameInterpolatorDescriptor::not_equal(Self, Self) -> Bool
+pub fn MTLFXFrameInterpolatorDescriptor::output(Self, &Logger) -> Unit
+pub fn MTLFXFrameInterpolatorDescriptor::output_height(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorDescriptor::output_height_available() -> Bool
+pub fn MTLFXFrameInterpolatorDescriptor::output_texture_format(Self) -> @Metal.MTLPixelFormat raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorDescriptor::output_texture_format_available() -> Bool
+pub fn MTLFXFrameInterpolatorDescriptor::output_width(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorDescriptor::output_width_available() -> Bool
+pub fn MTLFXFrameInterpolatorDescriptor::requires_prev_color_texture(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorDescriptor::requires_prev_color_texture_available() -> Bool
+pub fn MTLFXFrameInterpolatorDescriptor::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorDescriptor::resolve_class_method_available() -> Bool
+pub fn MTLFXFrameInterpolatorDescriptor::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorDescriptor::resolve_instance_method_available() -> Bool
+pub fn MTLFXFrameInterpolatorDescriptor::scaler(Self) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorDescriptor::scaler_available() -> Bool
+pub fn MTLFXFrameInterpolatorDescriptor::set_color_texture_format(Self, @Metal.MTLPixelFormat) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorDescriptor::set_color_texture_format_available() -> Bool
+pub fn MTLFXFrameInterpolatorDescriptor::set_depth_texture_format(Self, @Metal.MTLPixelFormat) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorDescriptor::set_depth_texture_format_available() -> Bool
+pub fn MTLFXFrameInterpolatorDescriptor::set_distortion_texture_enabled(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorDescriptor::set_distortion_texture_enabled_available() -> Bool
+pub fn MTLFXFrameInterpolatorDescriptor::set_input_height(Self, UInt64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorDescriptor::set_input_height_available() -> Bool
+pub fn MTLFXFrameInterpolatorDescriptor::set_input_width(Self, UInt64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorDescriptor::set_input_width_available() -> Bool
+pub fn[S : @Foundation.ToNSString] MTLFXFrameInterpolatorDescriptor::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorDescriptor::set_keys_available() -> Bool
+pub fn MTLFXFrameInterpolatorDescriptor::set_motion_texture_format(Self, @Metal.MTLPixelFormat) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorDescriptor::set_motion_texture_format_available() -> Bool
+pub fn MTLFXFrameInterpolatorDescriptor::set_output_height(Self, UInt64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorDescriptor::set_output_height_available() -> Bool
+pub fn MTLFXFrameInterpolatorDescriptor::set_output_texture_format(Self, @Metal.MTLPixelFormat) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorDescriptor::set_output_texture_format_available() -> Bool
+pub fn MTLFXFrameInterpolatorDescriptor::set_output_width(Self, UInt64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorDescriptor::set_output_width_available() -> Bool
+pub fn MTLFXFrameInterpolatorDescriptor::set_requires_prev_color_texture(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorDescriptor::set_requires_prev_color_texture_available() -> Bool
+pub fn MTLFXFrameInterpolatorDescriptor::set_scaler(Self, @Foundation.NSObject?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorDescriptor::set_scaler_available() -> Bool
+pub fn MTLFXFrameInterpolatorDescriptor::set_ui_texture_format(Self, @Metal.MTLPixelFormat) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorDescriptor::set_ui_texture_format_available() -> Bool
+pub fn MTLFXFrameInterpolatorDescriptor::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorDescriptor::set_version_available() -> Bool
+pub fn MTLFXFrameInterpolatorDescriptor::static_class() -> @Objc2Runtime.Class?
+pub fn MTLFXFrameInterpolatorDescriptor::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorDescriptor::superclass_available() -> Bool
+pub fn MTLFXFrameInterpolatorDescriptor::supports_device(@Metal.MTLDevice) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorDescriptor::supports_device_available() -> Bool
+pub fn MTLFXFrameInterpolatorDescriptor::supports_metal4_fx(@Metal.MTLDevice) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorDescriptor::supports_metal4_fx_available() -> Bool
+pub fn MTLFXFrameInterpolatorDescriptor::tap(Self, (Self) -> Unit) -> Self
+pub fn MTLFXFrameInterpolatorDescriptor::to_string(Self) -> String
+pub fn MTLFXFrameInterpolatorDescriptor::ui_texture_format(Self) -> @Metal.MTLPixelFormat raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorDescriptor::ui_texture_format_available() -> Bool
+pub fn MTLFXFrameInterpolatorDescriptor::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorDescriptor::use_stored_accessor_available() -> Bool
+pub fn MTLFXFrameInterpolatorDescriptor::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn MTLFXFrameInterpolatorDescriptor::version_available() -> Bool
+pub impl Eq for MTLFXFrameInterpolatorDescriptor
+pub impl Hash for MTLFXFrameInterpolatorDescriptor
+pub impl Show for MTLFXFrameInterpolatorDescriptor
+pub impl @Foundation.IsNSObject for MTLFXFrameInterpolatorDescriptor
+pub impl IsMTLFXFrameInterpolatorDescriptor for MTLFXFrameInterpolatorDescriptor
+pub impl @Objc2Runtime.ObjCObject for MTLFXFrameInterpolatorDescriptor
+
+pub struct MTLFXSpatialScaler(@Objc2Runtime.Object)
+pub fn MTLFXSpatialScaler::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MTLFXSpatialScaler::as_mtlfxspatialscaler(Self) -> Self
+pub fn MTLFXSpatialScaler::as_mtlfxspatialscalerbase(Self) -> MTLFXSpatialScalerBase
+pub fn MTLFXSpatialScaler::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] MTLFXSpatialScaler::cast(S) -> Self?
+pub fn MTLFXSpatialScaler::encode_to_command_buffer(Self, @Metal.MTLCommandBuffer) -> Unit
+pub fn MTLFXSpatialScaler::equal(Self, Self) -> Bool
+pub fn MTLFXSpatialScaler::from_object(@Objc2Runtime.Object) -> Self
+pub fn MTLFXSpatialScaler::hash(Self) -> Int32
+pub fn MTLFXSpatialScaler::hash_combine(Self, Hasher) -> Unit
+pub fn MTLFXSpatialScaler::not_equal(Self, Self) -> Bool
+pub fn MTLFXSpatialScaler::on_encode_to_command_buffer(@Objc2Runtime.ClassDecl, (Self, @Metal.MTLCommandBuffer) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXSpatialScaler::output(Self, &Logger) -> Unit
+pub fn MTLFXSpatialScaler::static_class() -> @Objc2Runtime.Class?
+pub fn MTLFXSpatialScaler::tap(Self, (Self) -> Unit) -> Self
+pub fn MTLFXSpatialScaler::to_string(Self) -> String
+pub impl Eq for MTLFXSpatialScaler
+pub impl Hash for MTLFXSpatialScaler
+pub impl Show for MTLFXSpatialScaler
+pub impl IsMTLFXSpatialScaler for MTLFXSpatialScaler
+pub impl @Objc2Runtime.ObjCObject for MTLFXSpatialScaler
+
+pub struct MTLFXSpatialScalerBase(@Objc2Runtime.Object)
+pub fn MTLFXSpatialScalerBase::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MTLFXSpatialScalerBase::as_mtlfxspatialscalerbase(Self) -> Self
+pub fn MTLFXSpatialScalerBase::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] MTLFXSpatialScalerBase::cast(S) -> Self?
+pub fn MTLFXSpatialScalerBase::color_processing_mode(Self) -> MTLFXSpatialScalerColorProcessingMode
+pub fn MTLFXSpatialScalerBase::color_texture(Self) -> @Metal.MTLTexture?
+pub fn MTLFXSpatialScalerBase::color_texture_format(Self) -> @Metal.MTLPixelFormat
+pub fn MTLFXSpatialScalerBase::color_texture_usage(Self) -> @Objc2Runtime.Bitflags[@Metal.MTLTextureUsage]
+pub fn MTLFXSpatialScalerBase::equal(Self, Self) -> Bool
+pub fn MTLFXSpatialScalerBase::fence(Self) -> @Metal.MTLFence?
+pub fn MTLFXSpatialScalerBase::from_object(@Objc2Runtime.Object) -> Self
+pub fn MTLFXSpatialScalerBase::hash(Self) -> Int32
+pub fn MTLFXSpatialScalerBase::hash_combine(Self, Hasher) -> Unit
+pub fn MTLFXSpatialScalerBase::input_content_height(Self) -> UInt64
+pub fn MTLFXSpatialScalerBase::input_content_width(Self) -> UInt64
+pub fn MTLFXSpatialScalerBase::input_height(Self) -> UInt64
+pub fn MTLFXSpatialScalerBase::input_width(Self) -> UInt64
+pub fn MTLFXSpatialScalerBase::not_equal(Self, Self) -> Bool
+pub fn MTLFXSpatialScalerBase::on_color_processing_mode(@Objc2Runtime.ClassDecl, (Self) -> MTLFXSpatialScalerColorProcessingMode) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXSpatialScalerBase::on_color_texture(@Objc2Runtime.ClassDecl, (Self) -> @Metal.MTLTexture?) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXSpatialScalerBase::on_color_texture_format(@Objc2Runtime.ClassDecl, (Self) -> @Metal.MTLPixelFormat) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXSpatialScalerBase::on_color_texture_usage(@Objc2Runtime.ClassDecl, (Self) -> @Objc2Runtime.Bitflags[@Metal.MTLTextureUsage]) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXSpatialScalerBase::on_fence(@Objc2Runtime.ClassDecl, (Self) -> @Metal.MTLFence?) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXSpatialScalerBase::on_input_content_height(@Objc2Runtime.ClassDecl, (Self) -> UInt64) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXSpatialScalerBase::on_input_content_width(@Objc2Runtime.ClassDecl, (Self) -> UInt64) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXSpatialScalerBase::on_input_height(@Objc2Runtime.ClassDecl, (Self) -> UInt64) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXSpatialScalerBase::on_input_width(@Objc2Runtime.ClassDecl, (Self) -> UInt64) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXSpatialScalerBase::on_output_height(@Objc2Runtime.ClassDecl, (Self) -> UInt64) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXSpatialScalerBase::on_output_texture(@Objc2Runtime.ClassDecl, (Self) -> @Metal.MTLTexture?) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXSpatialScalerBase::on_output_texture_format(@Objc2Runtime.ClassDecl, (Self) -> @Metal.MTLPixelFormat) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXSpatialScalerBase::on_output_texture_usage(@Objc2Runtime.ClassDecl, (Self) -> @Objc2Runtime.Bitflags[@Metal.MTLTextureUsage]) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXSpatialScalerBase::on_output_width(@Objc2Runtime.ClassDecl, (Self) -> UInt64) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXSpatialScalerBase::on_set_color_texture(@Objc2Runtime.ClassDecl, (Self, @Metal.MTLTexture?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXSpatialScalerBase::on_set_fence(@Objc2Runtime.ClassDecl, (Self, @Metal.MTLFence?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXSpatialScalerBase::on_set_input_content_height(@Objc2Runtime.ClassDecl, (Self, UInt64) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXSpatialScalerBase::on_set_input_content_width(@Objc2Runtime.ClassDecl, (Self, UInt64) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXSpatialScalerBase::on_set_output_texture(@Objc2Runtime.ClassDecl, (Self, @Metal.MTLTexture?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXSpatialScalerBase::output(Self, &Logger) -> Unit
+pub fn MTLFXSpatialScalerBase::output_height(Self) -> UInt64
+pub fn MTLFXSpatialScalerBase::output_texture(Self) -> @Metal.MTLTexture?
+pub fn MTLFXSpatialScalerBase::output_texture_format(Self) -> @Metal.MTLPixelFormat
+pub fn MTLFXSpatialScalerBase::output_texture_usage(Self) -> @Objc2Runtime.Bitflags[@Metal.MTLTextureUsage]
+pub fn MTLFXSpatialScalerBase::output_width(Self) -> UInt64
+pub fn MTLFXSpatialScalerBase::set_color_texture(Self, @Metal.MTLTexture?) -> Unit
+pub fn MTLFXSpatialScalerBase::set_fence(Self, @Metal.MTLFence?) -> Unit
+pub fn MTLFXSpatialScalerBase::set_input_content_height(Self, UInt64) -> Unit
+pub fn MTLFXSpatialScalerBase::set_input_content_width(Self, UInt64) -> Unit
+pub fn MTLFXSpatialScalerBase::set_output_texture(Self, @Metal.MTLTexture?) -> Unit
+pub fn MTLFXSpatialScalerBase::static_class() -> @Objc2Runtime.Class?
+pub fn MTLFXSpatialScalerBase::tap(Self, (Self) -> Unit) -> Self
+pub fn MTLFXSpatialScalerBase::to_string(Self) -> String
+pub impl Eq for MTLFXSpatialScalerBase
+pub impl Hash for MTLFXSpatialScalerBase
+pub impl Show for MTLFXSpatialScalerBase
+pub impl IsMTLFXSpatialScalerBase for MTLFXSpatialScalerBase
+pub impl @Objc2Runtime.ObjCObject for MTLFXSpatialScalerBase
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct MTLFXSpatialScalerColorProcessingMode(Int64)
+pub fn MTLFXSpatialScalerColorProcessingMode::compare(Self, Self) -> Int32
+pub fn MTLFXSpatialScalerColorProcessingMode::equal(Self, Self) -> Bool
+pub fn MTLFXSpatialScalerColorProcessingMode::from_raw(Int64) -> Self
+pub fn MTLFXSpatialScalerColorProcessingMode::hash(Self) -> Int32
+pub fn MTLFXSpatialScalerColorProcessingMode::hash_combine(Self, Hasher) -> Unit
+pub fn MTLFXSpatialScalerColorProcessingMode::hdr() -> Self
+pub fn MTLFXSpatialScalerColorProcessingMode::linear() -> Self
+pub fn MTLFXSpatialScalerColorProcessingMode::not_equal(Self, Self) -> Bool
+pub fn MTLFXSpatialScalerColorProcessingMode::op_ge(Self, Self) -> Bool
+pub fn MTLFXSpatialScalerColorProcessingMode::op_gt(Self, Self) -> Bool
+pub fn MTLFXSpatialScalerColorProcessingMode::op_le(Self, Self) -> Bool
+pub fn MTLFXSpatialScalerColorProcessingMode::op_lt(Self, Self) -> Bool
+pub fn MTLFXSpatialScalerColorProcessingMode::output(Self, &Logger) -> Unit
+pub fn MTLFXSpatialScalerColorProcessingMode::perceptual() -> Self
+pub fn MTLFXSpatialScalerColorProcessingMode::to_raw(Self) -> Int64
+pub fn MTLFXSpatialScalerColorProcessingMode::to_repr(Self) -> @debug.Repr
+pub fn MTLFXSpatialScalerColorProcessingMode::to_string(Self) -> String
+pub impl Show for MTLFXSpatialScalerColorProcessingMode
+pub impl @Objc2Runtime.CEnum for MTLFXSpatialScalerColorProcessingMode
+
+pub struct MTLFXSpatialScalerDescriptor(@Objc2Runtime.Object)
+pub fn MTLFXSpatialScalerDescriptor::access_instance_variables_directly() -> Bool
+pub fn MTLFXSpatialScalerDescriptor::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MTLFXSpatialScalerDescriptor::alloc() -> Self
+pub fn MTLFXSpatialScalerDescriptor::as_mtlfxspatialscalerdescriptor(Self) -> Self
+pub fn MTLFXSpatialScalerDescriptor::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MTLFXSpatialScalerDescriptor::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MTLFXSpatialScalerDescriptor::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MTLFXSpatialScalerDescriptor::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MTLFXSpatialScalerDescriptor::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MTLFXSpatialScalerDescriptor::cast(S) -> Self?
+pub fn MTLFXSpatialScalerDescriptor::class() -> @Objc2Runtime.Class
+pub fn MTLFXSpatialScalerDescriptor::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MTLFXSpatialScalerDescriptor::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MTLFXSpatialScalerDescriptor::color_processing_mode(Self) -> MTLFXSpatialScalerColorProcessingMode
+pub fn MTLFXSpatialScalerDescriptor::color_texture_format(Self) -> @Metal.MTLPixelFormat
+pub fn MTLFXSpatialScalerDescriptor::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MTLFXSpatialScalerDescriptor::debug_description() -> String?
+pub fn MTLFXSpatialScalerDescriptor::description() -> String?
+pub fn MTLFXSpatialScalerDescriptor::equal(Self, Self) -> Bool
+pub fn MTLFXSpatialScalerDescriptor::from_object(@Objc2Runtime.Object) -> Self
+pub fn MTLFXSpatialScalerDescriptor::hash() -> UInt64
+pub fn MTLFXSpatialScalerDescriptor::hash_combine(Self, Hasher) -> Unit
+pub fn MTLFXSpatialScalerDescriptor::init(Self) -> Self
+pub fn MTLFXSpatialScalerDescriptor::initialize() -> Unit
+pub fn MTLFXSpatialScalerDescriptor::input_height(Self) -> UInt64
+pub fn MTLFXSpatialScalerDescriptor::input_width(Self) -> UInt64
+pub fn MTLFXSpatialScalerDescriptor::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MTLFXSpatialScalerDescriptor::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MTLFXSpatialScalerDescriptor::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MTLFXSpatialScalerDescriptor::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MTLFXSpatialScalerDescriptor::load() -> Unit
+pub fn MTLFXSpatialScalerDescriptor::new() -> Self
+pub fn MTLFXSpatialScalerDescriptor::new_spatial_scaler_with_device(Self, @Metal.MTLDevice) -> MTLFXSpatialScaler?
+pub fn MTLFXSpatialScalerDescriptor::new_spatial_scaler_with_device_compiler(Self, @Metal.MTLDevice, @Metal.MTL4Compiler) -> MTL4FXSpatialScaler? raise @Objc2Runtime.CocoaError
+pub fn MTLFXSpatialScalerDescriptor::new_spatial_scaler_with_device_compiler_available() -> Bool
+pub fn MTLFXSpatialScalerDescriptor::not_equal(Self, Self) -> Bool
+pub fn MTLFXSpatialScalerDescriptor::output(Self, &Logger) -> Unit
+pub fn MTLFXSpatialScalerDescriptor::output_height(Self) -> UInt64
+pub fn MTLFXSpatialScalerDescriptor::output_texture_format(Self) -> @Metal.MTLPixelFormat
+pub fn MTLFXSpatialScalerDescriptor::output_width(Self) -> UInt64
+pub fn MTLFXSpatialScalerDescriptor::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MTLFXSpatialScalerDescriptor::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn MTLFXSpatialScalerDescriptor::set_color_processing_mode(Self, MTLFXSpatialScalerColorProcessingMode) -> Unit
+pub fn MTLFXSpatialScalerDescriptor::set_color_texture_format(Self, @Metal.MTLPixelFormat) -> Unit
+pub fn MTLFXSpatialScalerDescriptor::set_input_height(Self, UInt64) -> Unit
+pub fn MTLFXSpatialScalerDescriptor::set_input_width(Self, UInt64) -> Unit
+pub fn[S : @Foundation.ToNSString] MTLFXSpatialScalerDescriptor::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MTLFXSpatialScalerDescriptor::set_output_height(Self, UInt64) -> Unit
+pub fn MTLFXSpatialScalerDescriptor::set_output_texture_format(Self, @Metal.MTLPixelFormat) -> Unit
+pub fn MTLFXSpatialScalerDescriptor::set_output_width(Self, UInt64) -> Unit
+pub fn MTLFXSpatialScalerDescriptor::set_version(Int64) -> Unit
+pub fn MTLFXSpatialScalerDescriptor::static_class() -> @Objc2Runtime.Class?
+pub fn MTLFXSpatialScalerDescriptor::superclass() -> @Objc2Runtime.Class
+pub fn MTLFXSpatialScalerDescriptor::supports_device(@Metal.MTLDevice) -> Bool
+pub fn MTLFXSpatialScalerDescriptor::supports_metal4_fx(@Metal.MTLDevice) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MTLFXSpatialScalerDescriptor::supports_metal4_fx_available() -> Bool
+pub fn MTLFXSpatialScalerDescriptor::tap(Self, (Self) -> Unit) -> Self
+pub fn MTLFXSpatialScalerDescriptor::to_string(Self) -> String
+pub fn MTLFXSpatialScalerDescriptor::use_stored_accessor() -> Bool
+pub fn MTLFXSpatialScalerDescriptor::version() -> Int64
+pub impl Eq for MTLFXSpatialScalerDescriptor
+pub impl Hash for MTLFXSpatialScalerDescriptor
+pub impl Show for MTLFXSpatialScalerDescriptor
+pub impl @Foundation.IsNSObject for MTLFXSpatialScalerDescriptor
+pub impl IsMTLFXSpatialScalerDescriptor for MTLFXSpatialScalerDescriptor
+pub impl @Objc2Runtime.ObjCObject for MTLFXSpatialScalerDescriptor
+
+pub struct MTLFXTemporalDenoisedScaler(@Objc2Runtime.Object)
+pub fn MTLFXTemporalDenoisedScaler::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MTLFXTemporalDenoisedScaler::as_mtlfxtemporaldenoisedscaler(Self) -> Self
+pub fn MTLFXTemporalDenoisedScaler::as_mtlfxtemporaldenoisedscalerbase(Self) -> MTLFXTemporalDenoisedScalerBase
+pub fn MTLFXTemporalDenoisedScaler::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] MTLFXTemporalDenoisedScaler::cast(S) -> Self?
+pub fn MTLFXTemporalDenoisedScaler::encode_to_command_buffer(Self, @Metal.MTLCommandBuffer) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScaler::encode_to_command_buffer_available() -> Bool
+pub fn MTLFXTemporalDenoisedScaler::equal(Self, Self) -> Bool
+pub fn MTLFXTemporalDenoisedScaler::from_object(@Objc2Runtime.Object) -> Self
+pub fn MTLFXTemporalDenoisedScaler::hash(Self) -> Int32
+pub fn MTLFXTemporalDenoisedScaler::hash_combine(Self, Hasher) -> Unit
+pub fn MTLFXTemporalDenoisedScaler::not_equal(Self, Self) -> Bool
+pub fn MTLFXTemporalDenoisedScaler::on_encode_to_command_buffer(@Objc2Runtime.ClassDecl, (Self, @Metal.MTLCommandBuffer) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalDenoisedScaler::output(Self, &Logger) -> Unit
+pub fn MTLFXTemporalDenoisedScaler::static_class() -> @Objc2Runtime.Class?
+pub fn MTLFXTemporalDenoisedScaler::tap(Self, (Self) -> Unit) -> Self
+pub fn MTLFXTemporalDenoisedScaler::to_string(Self) -> String
+pub impl Eq for MTLFXTemporalDenoisedScaler
+pub impl Hash for MTLFXTemporalDenoisedScaler
+pub impl Show for MTLFXTemporalDenoisedScaler
+pub impl IsMTLFXTemporalDenoisedScaler for MTLFXTemporalDenoisedScaler
+pub impl @Objc2Runtime.ObjCObject for MTLFXTemporalDenoisedScaler
+
+pub struct MTLFXTemporalDenoisedScalerBase(@Objc2Runtime.Object)
+pub fn MTLFXTemporalDenoisedScalerBase::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MTLFXTemporalDenoisedScalerBase::as_mtlfxtemporaldenoisedscalerbase(Self) -> Self
+pub fn MTLFXTemporalDenoisedScalerBase::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] MTLFXTemporalDenoisedScalerBase::cast(S) -> Self?
+pub fn MTLFXTemporalDenoisedScalerBase::color_texture(Self) -> @Metal.MTLTexture? raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerBase::color_texture_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerBase::color_texture_format(Self) -> @Metal.MTLPixelFormat raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerBase::color_texture_format_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerBase::color_texture_usage(Self) -> @Objc2Runtime.Bitflags[@Metal.MTLTextureUsage] raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerBase::color_texture_usage_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerBase::denoise_strength_mask_texture(Self) -> @Metal.MTLTexture? raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerBase::denoise_strength_mask_texture_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerBase::denoise_strength_mask_texture_format(Self) -> @Metal.MTLPixelFormat raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerBase::denoise_strength_mask_texture_format_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerBase::denoise_strength_mask_texture_usage(Self) -> @Objc2Runtime.Bitflags[@Metal.MTLTextureUsage] raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerBase::denoise_strength_mask_texture_usage_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerBase::depth_texture(Self) -> @Metal.MTLTexture? raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerBase::depth_texture_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerBase::depth_texture_format(Self) -> @Metal.MTLPixelFormat raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerBase::depth_texture_format_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerBase::depth_texture_usage(Self) -> @Objc2Runtime.Bitflags[@Metal.MTLTextureUsage] raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerBase::depth_texture_usage_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerBase::diffuse_albedo_texture(Self) -> @Metal.MTLTexture? raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerBase::diffuse_albedo_texture_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerBase::diffuse_albedo_texture_format(Self) -> @Metal.MTLPixelFormat raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerBase::diffuse_albedo_texture_format_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerBase::diffuse_albedo_texture_usage(Self) -> @Objc2Runtime.Bitflags[@Metal.MTLTextureUsage] raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerBase::diffuse_albedo_texture_usage_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerBase::equal(Self, Self) -> Bool
+pub fn MTLFXTemporalDenoisedScalerBase::exposure_texture(Self) -> @Metal.MTLTexture? raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerBase::exposure_texture_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerBase::fence(Self) -> @Metal.MTLFence? raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerBase::fence_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerBase::from_object(@Objc2Runtime.Object) -> Self
+pub fn MTLFXTemporalDenoisedScalerBase::hash(Self) -> Int32
+pub fn MTLFXTemporalDenoisedScalerBase::hash_combine(Self, Hasher) -> Unit
+pub fn MTLFXTemporalDenoisedScalerBase::input_content_max_scale(Self) -> Double raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerBase::input_content_max_scale_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerBase::input_content_min_scale(Self) -> Double raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerBase::input_content_min_scale_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerBase::input_height(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerBase::input_height_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerBase::input_width(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerBase::input_width_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerBase::is_depth_reversed(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerBase::is_depth_reversed_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerBase::jitter_offset_x(Self) -> Double raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerBase::jitter_offset_x_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerBase::jitter_offset_y(Self) -> Double raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerBase::jitter_offset_y_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerBase::motion_texture(Self) -> @Metal.MTLTexture? raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerBase::motion_texture_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerBase::motion_texture_format(Self) -> @Metal.MTLPixelFormat raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerBase::motion_texture_format_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerBase::motion_texture_usage(Self) -> @Objc2Runtime.Bitflags[@Metal.MTLTextureUsage] raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerBase::motion_texture_usage_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerBase::motion_vector_scale_x(Self) -> Double raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerBase::motion_vector_scale_x_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerBase::motion_vector_scale_y(Self) -> Double raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerBase::motion_vector_scale_y_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerBase::normal_texture(Self) -> @Metal.MTLTexture? raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerBase::normal_texture_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerBase::normal_texture_format(Self) -> @Metal.MTLPixelFormat raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerBase::normal_texture_format_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerBase::normal_texture_usage(Self) -> @Objc2Runtime.Bitflags[@Metal.MTLTextureUsage] raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerBase::normal_texture_usage_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerBase::not_equal(Self, Self) -> Bool
+pub fn MTLFXTemporalDenoisedScalerBase::on_color_texture(@Objc2Runtime.ClassDecl, (Self) -> @Metal.MTLTexture?) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalDenoisedScalerBase::on_color_texture_format(@Objc2Runtime.ClassDecl, (Self) -> @Metal.MTLPixelFormat) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalDenoisedScalerBase::on_color_texture_usage(@Objc2Runtime.ClassDecl, (Self) -> @Objc2Runtime.Bitflags[@Metal.MTLTextureUsage]) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalDenoisedScalerBase::on_denoise_strength_mask_texture(@Objc2Runtime.ClassDecl, (Self) -> @Metal.MTLTexture?) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalDenoisedScalerBase::on_denoise_strength_mask_texture_format(@Objc2Runtime.ClassDecl, (Self) -> @Metal.MTLPixelFormat) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalDenoisedScalerBase::on_denoise_strength_mask_texture_usage(@Objc2Runtime.ClassDecl, (Self) -> @Objc2Runtime.Bitflags[@Metal.MTLTextureUsage]) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalDenoisedScalerBase::on_depth_texture(@Objc2Runtime.ClassDecl, (Self) -> @Metal.MTLTexture?) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalDenoisedScalerBase::on_depth_texture_format(@Objc2Runtime.ClassDecl, (Self) -> @Metal.MTLPixelFormat) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalDenoisedScalerBase::on_depth_texture_usage(@Objc2Runtime.ClassDecl, (Self) -> @Objc2Runtime.Bitflags[@Metal.MTLTextureUsage]) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalDenoisedScalerBase::on_diffuse_albedo_texture(@Objc2Runtime.ClassDecl, (Self) -> @Metal.MTLTexture?) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalDenoisedScalerBase::on_diffuse_albedo_texture_format(@Objc2Runtime.ClassDecl, (Self) -> @Metal.MTLPixelFormat) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalDenoisedScalerBase::on_diffuse_albedo_texture_usage(@Objc2Runtime.ClassDecl, (Self) -> @Objc2Runtime.Bitflags[@Metal.MTLTextureUsage]) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalDenoisedScalerBase::on_exposure_texture(@Objc2Runtime.ClassDecl, (Self) -> @Metal.MTLTexture?) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalDenoisedScalerBase::on_fence(@Objc2Runtime.ClassDecl, (Self) -> @Metal.MTLFence?) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalDenoisedScalerBase::on_input_content_max_scale(@Objc2Runtime.ClassDecl, (Self) -> Float) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalDenoisedScalerBase::on_input_content_min_scale(@Objc2Runtime.ClassDecl, (Self) -> Float) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalDenoisedScalerBase::on_input_height(@Objc2Runtime.ClassDecl, (Self) -> UInt64) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalDenoisedScalerBase::on_input_width(@Objc2Runtime.ClassDecl, (Self) -> UInt64) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalDenoisedScalerBase::on_is_depth_reversed(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalDenoisedScalerBase::on_jitter_offset_x(@Objc2Runtime.ClassDecl, (Self) -> Float) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalDenoisedScalerBase::on_jitter_offset_y(@Objc2Runtime.ClassDecl, (Self) -> Float) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalDenoisedScalerBase::on_motion_texture(@Objc2Runtime.ClassDecl, (Self) -> @Metal.MTLTexture?) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalDenoisedScalerBase::on_motion_texture_format(@Objc2Runtime.ClassDecl, (Self) -> @Metal.MTLPixelFormat) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalDenoisedScalerBase::on_motion_texture_usage(@Objc2Runtime.ClassDecl, (Self) -> @Objc2Runtime.Bitflags[@Metal.MTLTextureUsage]) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalDenoisedScalerBase::on_motion_vector_scale_x(@Objc2Runtime.ClassDecl, (Self) -> Float) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalDenoisedScalerBase::on_motion_vector_scale_y(@Objc2Runtime.ClassDecl, (Self) -> Float) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalDenoisedScalerBase::on_normal_texture(@Objc2Runtime.ClassDecl, (Self) -> @Metal.MTLTexture?) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalDenoisedScalerBase::on_normal_texture_format(@Objc2Runtime.ClassDecl, (Self) -> @Metal.MTLPixelFormat) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalDenoisedScalerBase::on_normal_texture_usage(@Objc2Runtime.ClassDecl, (Self) -> @Objc2Runtime.Bitflags[@Metal.MTLTextureUsage]) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalDenoisedScalerBase::on_output_height(@Objc2Runtime.ClassDecl, (Self) -> UInt64) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalDenoisedScalerBase::on_output_texture(@Objc2Runtime.ClassDecl, (Self) -> @Metal.MTLTexture?) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalDenoisedScalerBase::on_output_texture_format(@Objc2Runtime.ClassDecl, (Self) -> @Metal.MTLPixelFormat) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalDenoisedScalerBase::on_output_texture_usage(@Objc2Runtime.ClassDecl, (Self) -> @Objc2Runtime.Bitflags[@Metal.MTLTextureUsage]) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalDenoisedScalerBase::on_output_width(@Objc2Runtime.ClassDecl, (Self) -> UInt64) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalDenoisedScalerBase::on_pre_exposure(@Objc2Runtime.ClassDecl, (Self) -> Float) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalDenoisedScalerBase::on_reactive_mask_texture(@Objc2Runtime.ClassDecl, (Self) -> @Metal.MTLTexture?) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalDenoisedScalerBase::on_reactive_mask_texture_format(@Objc2Runtime.ClassDecl, (Self) -> @Metal.MTLPixelFormat) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalDenoisedScalerBase::on_reactive_mask_texture_usage(@Objc2Runtime.ClassDecl, (Self) -> @Objc2Runtime.Bitflags[@Metal.MTLTextureUsage]) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalDenoisedScalerBase::on_reactive_texture_usage(@Objc2Runtime.ClassDecl, (Self) -> @Objc2Runtime.Bitflags[@Metal.MTLTextureUsage]) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalDenoisedScalerBase::on_roughness_texture(@Objc2Runtime.ClassDecl, (Self) -> @Metal.MTLTexture?) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalDenoisedScalerBase::on_roughness_texture_format(@Objc2Runtime.ClassDecl, (Self) -> @Metal.MTLPixelFormat) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalDenoisedScalerBase::on_roughness_texture_usage(@Objc2Runtime.ClassDecl, (Self) -> @Objc2Runtime.Bitflags[@Metal.MTLTextureUsage]) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalDenoisedScalerBase::on_set_color_texture(@Objc2Runtime.ClassDecl, (Self, @Metal.MTLTexture?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalDenoisedScalerBase::on_set_denoise_strength_mask_texture(@Objc2Runtime.ClassDecl, (Self, @Metal.MTLTexture?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalDenoisedScalerBase::on_set_depth_reversed(@Objc2Runtime.ClassDecl, (Self, Bool) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalDenoisedScalerBase::on_set_depth_texture(@Objc2Runtime.ClassDecl, (Self, @Metal.MTLTexture?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalDenoisedScalerBase::on_set_diffuse_albedo_texture(@Objc2Runtime.ClassDecl, (Self, @Metal.MTLTexture?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalDenoisedScalerBase::on_set_exposure_texture(@Objc2Runtime.ClassDecl, (Self, @Metal.MTLTexture?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalDenoisedScalerBase::on_set_fence(@Objc2Runtime.ClassDecl, (Self, @Metal.MTLFence?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalDenoisedScalerBase::on_set_jitter_offset_x(@Objc2Runtime.ClassDecl, (Self, Float) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalDenoisedScalerBase::on_set_jitter_offset_y(@Objc2Runtime.ClassDecl, (Self, Float) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalDenoisedScalerBase::on_set_motion_texture(@Objc2Runtime.ClassDecl, (Self, @Metal.MTLTexture?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalDenoisedScalerBase::on_set_motion_vector_scale_x(@Objc2Runtime.ClassDecl, (Self, Float) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalDenoisedScalerBase::on_set_motion_vector_scale_y(@Objc2Runtime.ClassDecl, (Self, Float) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalDenoisedScalerBase::on_set_normal_texture(@Objc2Runtime.ClassDecl, (Self, @Metal.MTLTexture?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalDenoisedScalerBase::on_set_output_texture(@Objc2Runtime.ClassDecl, (Self, @Metal.MTLTexture?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalDenoisedScalerBase::on_set_pre_exposure(@Objc2Runtime.ClassDecl, (Self, Float) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalDenoisedScalerBase::on_set_reactive_mask_texture(@Objc2Runtime.ClassDecl, (Self, @Metal.MTLTexture?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalDenoisedScalerBase::on_set_roughness_texture(@Objc2Runtime.ClassDecl, (Self, @Metal.MTLTexture?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalDenoisedScalerBase::on_set_should_reset_history(@Objc2Runtime.ClassDecl, (Self, Bool) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalDenoisedScalerBase::on_set_specular_albedo_texture(@Objc2Runtime.ClassDecl, (Self, @Metal.MTLTexture?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalDenoisedScalerBase::on_set_specular_hit_distance_texture(@Objc2Runtime.ClassDecl, (Self, @Metal.MTLTexture?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalDenoisedScalerBase::on_set_transparency_overlay_texture(@Objc2Runtime.ClassDecl, (Self, @Metal.MTLTexture?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalDenoisedScalerBase::on_should_reset_history(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalDenoisedScalerBase::on_specular_albedo_texture(@Objc2Runtime.ClassDecl, (Self) -> @Metal.MTLTexture?) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalDenoisedScalerBase::on_specular_albedo_texture_format(@Objc2Runtime.ClassDecl, (Self) -> @Metal.MTLPixelFormat) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalDenoisedScalerBase::on_specular_albedo_texture_usage(@Objc2Runtime.ClassDecl, (Self) -> @Objc2Runtime.Bitflags[@Metal.MTLTextureUsage]) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalDenoisedScalerBase::on_specular_hit_distance_texture(@Objc2Runtime.ClassDecl, (Self) -> @Metal.MTLTexture?) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalDenoisedScalerBase::on_specular_hit_distance_texture_format(@Objc2Runtime.ClassDecl, (Self) -> @Metal.MTLPixelFormat) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalDenoisedScalerBase::on_specular_hit_distance_texture_usage(@Objc2Runtime.ClassDecl, (Self) -> @Objc2Runtime.Bitflags[@Metal.MTLTextureUsage]) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalDenoisedScalerBase::on_transparency_overlay_texture(@Objc2Runtime.ClassDecl, (Self) -> @Metal.MTLTexture?) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalDenoisedScalerBase::on_transparency_overlay_texture_format(@Objc2Runtime.ClassDecl, (Self) -> @Metal.MTLPixelFormat) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalDenoisedScalerBase::on_transparency_overlay_texture_usage(@Objc2Runtime.ClassDecl, (Self) -> @Objc2Runtime.Bitflags[@Metal.MTLTextureUsage]) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalDenoisedScalerBase::output(Self, &Logger) -> Unit
+pub fn MTLFXTemporalDenoisedScalerBase::output_height(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerBase::output_height_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerBase::output_texture(Self) -> @Metal.MTLTexture? raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerBase::output_texture_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerBase::output_texture_format(Self) -> @Metal.MTLPixelFormat raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerBase::output_texture_format_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerBase::output_texture_usage(Self) -> @Objc2Runtime.Bitflags[@Metal.MTLTextureUsage] raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerBase::output_texture_usage_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerBase::output_width(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerBase::output_width_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerBase::pre_exposure(Self) -> Double raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerBase::pre_exposure_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerBase::reactive_mask_texture(Self) -> @Metal.MTLTexture? raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerBase::reactive_mask_texture_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerBase::reactive_mask_texture_format(Self) -> @Metal.MTLPixelFormat raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerBase::reactive_mask_texture_format_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerBase::reactive_mask_texture_usage(Self) -> @Objc2Runtime.Bitflags[@Metal.MTLTextureUsage] raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerBase::reactive_mask_texture_usage_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerBase::reactive_texture_usage(Self) -> @Objc2Runtime.Bitflags[@Metal.MTLTextureUsage] raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerBase::reactive_texture_usage_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerBase::roughness_texture(Self) -> @Metal.MTLTexture? raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerBase::roughness_texture_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerBase::roughness_texture_format(Self) -> @Metal.MTLPixelFormat raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerBase::roughness_texture_format_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerBase::roughness_texture_usage(Self) -> @Objc2Runtime.Bitflags[@Metal.MTLTextureUsage] raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerBase::roughness_texture_usage_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerBase::set_color_texture(Self, @Metal.MTLTexture?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerBase::set_color_texture_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerBase::set_denoise_strength_mask_texture(Self, @Metal.MTLTexture?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerBase::set_denoise_strength_mask_texture_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerBase::set_depth_reversed(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerBase::set_depth_reversed_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerBase::set_depth_texture(Self, @Metal.MTLTexture?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerBase::set_depth_texture_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerBase::set_diffuse_albedo_texture(Self, @Metal.MTLTexture?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerBase::set_diffuse_albedo_texture_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerBase::set_exposure_texture(Self, @Metal.MTLTexture?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerBase::set_exposure_texture_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerBase::set_fence(Self, @Metal.MTLFence?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerBase::set_fence_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerBase::set_jitter_offset_x(Self, Double) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerBase::set_jitter_offset_x_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerBase::set_jitter_offset_y(Self, Double) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerBase::set_jitter_offset_y_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerBase::set_motion_texture(Self, @Metal.MTLTexture?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerBase::set_motion_texture_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerBase::set_motion_vector_scale_x(Self, Double) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerBase::set_motion_vector_scale_x_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerBase::set_motion_vector_scale_y(Self, Double) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerBase::set_motion_vector_scale_y_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerBase::set_normal_texture(Self, @Metal.MTLTexture?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerBase::set_normal_texture_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerBase::set_output_texture(Self, @Metal.MTLTexture?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerBase::set_output_texture_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerBase::set_pre_exposure(Self, Double) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerBase::set_pre_exposure_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerBase::set_reactive_mask_texture(Self, @Metal.MTLTexture?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerBase::set_reactive_mask_texture_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerBase::set_roughness_texture(Self, @Metal.MTLTexture?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerBase::set_roughness_texture_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerBase::set_should_reset_history(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerBase::set_should_reset_history_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerBase::set_specular_albedo_texture(Self, @Metal.MTLTexture?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerBase::set_specular_albedo_texture_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerBase::set_specular_hit_distance_texture(Self, @Metal.MTLTexture?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerBase::set_specular_hit_distance_texture_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerBase::set_transparency_overlay_texture(Self, @Metal.MTLTexture?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerBase::set_transparency_overlay_texture_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerBase::set_view_to_clip_matrix(Self, (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double)) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerBase::set_view_to_clip_matrix_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerBase::set_world_to_view_matrix(Self, (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double)) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerBase::set_world_to_view_matrix_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerBase::should_reset_history(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerBase::should_reset_history_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerBase::specular_albedo_texture(Self) -> @Metal.MTLTexture? raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerBase::specular_albedo_texture_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerBase::specular_albedo_texture_format(Self) -> @Metal.MTLPixelFormat raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerBase::specular_albedo_texture_format_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerBase::specular_albedo_texture_usage(Self) -> @Objc2Runtime.Bitflags[@Metal.MTLTextureUsage] raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerBase::specular_albedo_texture_usage_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerBase::specular_hit_distance_texture(Self) -> @Metal.MTLTexture? raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerBase::specular_hit_distance_texture_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerBase::specular_hit_distance_texture_format(Self) -> @Metal.MTLPixelFormat raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerBase::specular_hit_distance_texture_format_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerBase::specular_hit_distance_texture_usage(Self) -> @Objc2Runtime.Bitflags[@Metal.MTLTextureUsage] raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerBase::specular_hit_distance_texture_usage_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerBase::static_class() -> @Objc2Runtime.Class?
+pub fn MTLFXTemporalDenoisedScalerBase::tap(Self, (Self) -> Unit) -> Self
+pub fn MTLFXTemporalDenoisedScalerBase::to_string(Self) -> String
+pub fn MTLFXTemporalDenoisedScalerBase::transparency_overlay_texture(Self) -> @Metal.MTLTexture? raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerBase::transparency_overlay_texture_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerBase::transparency_overlay_texture_format(Self) -> @Metal.MTLPixelFormat raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerBase::transparency_overlay_texture_format_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerBase::transparency_overlay_texture_usage(Self) -> @Objc2Runtime.Bitflags[@Metal.MTLTextureUsage] raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerBase::transparency_overlay_texture_usage_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerBase::view_to_clip_matrix(Self) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerBase::view_to_clip_matrix_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerBase::world_to_view_matrix(Self) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerBase::world_to_view_matrix_available() -> Bool
+pub impl Eq for MTLFXTemporalDenoisedScalerBase
+pub impl Hash for MTLFXTemporalDenoisedScalerBase
+pub impl Show for MTLFXTemporalDenoisedScalerBase
+pub impl IsMTLFXTemporalDenoisedScalerBase for MTLFXTemporalDenoisedScalerBase
+pub impl @Objc2Runtime.ObjCObject for MTLFXTemporalDenoisedScalerBase
+
+pub struct MTLFXTemporalDenoisedScalerDescriptor(@Objc2Runtime.Object)
+pub fn MTLFXTemporalDenoisedScalerDescriptor::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerDescriptor::access_instance_variables_directly_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerDescriptor::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MTLFXTemporalDenoisedScalerDescriptor::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerDescriptor::alloc_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerDescriptor::as_mtlfxtemporaldenoisedscalerdescriptor(Self) -> Self
+pub fn MTLFXTemporalDenoisedScalerDescriptor::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MTLFXTemporalDenoisedScalerDescriptor::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MTLFXTemporalDenoisedScalerDescriptor::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerDescriptor::automatically_notifies_observers_for_key_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerDescriptor::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerDescriptor::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerDescriptor::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerDescriptor::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] MTLFXTemporalDenoisedScalerDescriptor::cast(S) -> Self?
+pub fn MTLFXTemporalDenoisedScalerDescriptor::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerDescriptor::class_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerDescriptor::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerDescriptor::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerDescriptor::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerDescriptor::class_for_keyed_unarchiver_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerDescriptor::color_texture_format(Self) -> @Metal.MTLPixelFormat raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerDescriptor::color_texture_format_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerDescriptor::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerDescriptor::conforms_to_protocol_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerDescriptor::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerDescriptor::debug_description_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerDescriptor::denoise_strength_mask_texture_format(Self) -> @Metal.MTLPixelFormat raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerDescriptor::denoise_strength_mask_texture_format_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerDescriptor::depth_texture_format(Self) -> @Metal.MTLPixelFormat raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerDescriptor::depth_texture_format_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerDescriptor::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerDescriptor::description_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerDescriptor::diffuse_albedo_texture_format(Self) -> @Metal.MTLPixelFormat raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerDescriptor::diffuse_albedo_texture_format_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerDescriptor::equal(Self, Self) -> Bool
+pub fn MTLFXTemporalDenoisedScalerDescriptor::from_object(@Objc2Runtime.Object) -> Self
+pub fn MTLFXTemporalDenoisedScalerDescriptor::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerDescriptor::hash_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerDescriptor::hash_combine(Self, Hasher) -> Unit
+pub fn MTLFXTemporalDenoisedScalerDescriptor::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerDescriptor::init_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerDescriptor::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerDescriptor::initialize_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerDescriptor::input_height(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerDescriptor::input_height_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerDescriptor::input_width(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerDescriptor::input_width_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerDescriptor::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerDescriptor::instance_method_signature_for_selector_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerDescriptor::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerDescriptor::instances_respond_to_selector_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerDescriptor::is_auto_exposure_enabled(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerDescriptor::is_auto_exposure_enabled_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerDescriptor::is_denoise_strength_mask_texture_enabled(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerDescriptor::is_denoise_strength_mask_texture_enabled_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerDescriptor::is_reactive_mask_texture_enabled(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerDescriptor::is_reactive_mask_texture_enabled_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerDescriptor::is_specular_hit_distance_texture_enabled(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerDescriptor::is_specular_hit_distance_texture_enabled_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerDescriptor::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerDescriptor::is_subclass_of_class_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerDescriptor::is_transparency_overlay_texture_enabled(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerDescriptor::is_transparency_overlay_texture_enabled_available() -> Bool
+pub fn[S : @Foundation.ToNSString] MTLFXTemporalDenoisedScalerDescriptor::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerDescriptor::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerDescriptor::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerDescriptor::load_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerDescriptor::motion_texture_format(Self) -> @Metal.MTLPixelFormat raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerDescriptor::motion_texture_format_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerDescriptor::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerDescriptor::new_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerDescriptor::new_temporal_denoised_scaler_with_device(Self, @Metal.MTLDevice) -> MTLFXTemporalDenoisedScaler? raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerDescriptor::new_temporal_denoised_scaler_with_device_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerDescriptor::new_temporal_denoised_scaler_with_device_compiler(Self, @Metal.MTLDevice, @Metal.MTL4Compiler) -> MTL4FXTemporalDenoisedScaler? raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerDescriptor::new_temporal_denoised_scaler_with_device_compiler_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerDescriptor::normal_texture_format(Self) -> @Metal.MTLPixelFormat raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerDescriptor::normal_texture_format_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerDescriptor::not_equal(Self, Self) -> Bool
+pub fn MTLFXTemporalDenoisedScalerDescriptor::output(Self, &Logger) -> Unit
+pub fn MTLFXTemporalDenoisedScalerDescriptor::output_height(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerDescriptor::output_height_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerDescriptor::output_texture_format(Self) -> @Metal.MTLPixelFormat raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerDescriptor::output_texture_format_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerDescriptor::output_width(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerDescriptor::output_width_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerDescriptor::reactive_mask_texture_format(Self) -> @Metal.MTLPixelFormat raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerDescriptor::reactive_mask_texture_format_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerDescriptor::requires_synchronous_initialization(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerDescriptor::requires_synchronous_initialization_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerDescriptor::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerDescriptor::resolve_class_method_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerDescriptor::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerDescriptor::resolve_instance_method_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerDescriptor::roughness_texture_format(Self) -> @Metal.MTLPixelFormat raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerDescriptor::roughness_texture_format_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerDescriptor::set_auto_exposure_enabled(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerDescriptor::set_auto_exposure_enabled_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerDescriptor::set_color_texture_format(Self, @Metal.MTLPixelFormat) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerDescriptor::set_color_texture_format_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerDescriptor::set_denoise_strength_mask_texture_enabled(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerDescriptor::set_denoise_strength_mask_texture_enabled_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerDescriptor::set_denoise_strength_mask_texture_format(Self, @Metal.MTLPixelFormat) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerDescriptor::set_denoise_strength_mask_texture_format_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerDescriptor::set_depth_texture_format(Self, @Metal.MTLPixelFormat) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerDescriptor::set_depth_texture_format_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerDescriptor::set_diffuse_albedo_texture_format(Self, @Metal.MTLPixelFormat) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerDescriptor::set_diffuse_albedo_texture_format_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerDescriptor::set_input_height(Self, UInt64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerDescriptor::set_input_height_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerDescriptor::set_input_width(Self, UInt64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerDescriptor::set_input_width_available() -> Bool
+pub fn[S : @Foundation.ToNSString] MTLFXTemporalDenoisedScalerDescriptor::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerDescriptor::set_keys_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerDescriptor::set_motion_texture_format(Self, @Metal.MTLPixelFormat) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerDescriptor::set_motion_texture_format_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerDescriptor::set_normal_texture_format(Self, @Metal.MTLPixelFormat) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerDescriptor::set_normal_texture_format_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerDescriptor::set_output_height(Self, UInt64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerDescriptor::set_output_height_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerDescriptor::set_output_texture_format(Self, @Metal.MTLPixelFormat) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerDescriptor::set_output_texture_format_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerDescriptor::set_output_width(Self, UInt64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerDescriptor::set_output_width_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerDescriptor::set_reactive_mask_texture_enabled(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerDescriptor::set_reactive_mask_texture_enabled_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerDescriptor::set_reactive_mask_texture_format(Self, @Metal.MTLPixelFormat) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerDescriptor::set_reactive_mask_texture_format_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerDescriptor::set_requires_synchronous_initialization(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerDescriptor::set_requires_synchronous_initialization_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerDescriptor::set_roughness_texture_format(Self, @Metal.MTLPixelFormat) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerDescriptor::set_roughness_texture_format_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerDescriptor::set_specular_albedo_texture_format(Self, @Metal.MTLPixelFormat) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerDescriptor::set_specular_albedo_texture_format_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerDescriptor::set_specular_hit_distance_texture_enabled(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerDescriptor::set_specular_hit_distance_texture_enabled_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerDescriptor::set_specular_hit_distance_texture_format(Self, @Metal.MTLPixelFormat) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerDescriptor::set_specular_hit_distance_texture_format_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerDescriptor::set_transparency_overlay_texture_enabled(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerDescriptor::set_transparency_overlay_texture_enabled_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerDescriptor::set_transparency_overlay_texture_format(Self, @Metal.MTLPixelFormat) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerDescriptor::set_transparency_overlay_texture_format_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerDescriptor::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerDescriptor::set_version_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerDescriptor::specular_albedo_texture_format(Self) -> @Metal.MTLPixelFormat raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerDescriptor::specular_albedo_texture_format_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerDescriptor::specular_hit_distance_texture_format(Self) -> @Metal.MTLPixelFormat raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerDescriptor::specular_hit_distance_texture_format_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerDescriptor::static_class() -> @Objc2Runtime.Class?
+pub fn MTLFXTemporalDenoisedScalerDescriptor::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerDescriptor::superclass_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerDescriptor::supported_input_content_max_scale_for_device(@Metal.MTLDevice) -> Double raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerDescriptor::supported_input_content_max_scale_for_device_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerDescriptor::supported_input_content_min_scale_for_device(@Metal.MTLDevice) -> Double raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerDescriptor::supported_input_content_min_scale_for_device_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerDescriptor::supports_device(@Metal.MTLDevice) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerDescriptor::supports_device_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerDescriptor::supports_metal4_fx(@Metal.MTLDevice) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerDescriptor::supports_metal4_fx_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerDescriptor::tap(Self, (Self) -> Unit) -> Self
+pub fn MTLFXTemporalDenoisedScalerDescriptor::to_string(Self) -> String
+pub fn MTLFXTemporalDenoisedScalerDescriptor::transparency_overlay_texture_format(Self) -> @Metal.MTLPixelFormat raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerDescriptor::transparency_overlay_texture_format_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerDescriptor::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerDescriptor::use_stored_accessor_available() -> Bool
+pub fn MTLFXTemporalDenoisedScalerDescriptor::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalDenoisedScalerDescriptor::version_available() -> Bool
+pub impl Eq for MTLFXTemporalDenoisedScalerDescriptor
+pub impl Hash for MTLFXTemporalDenoisedScalerDescriptor
+pub impl Show for MTLFXTemporalDenoisedScalerDescriptor
+pub impl @Foundation.IsNSObject for MTLFXTemporalDenoisedScalerDescriptor
+pub impl IsMTLFXTemporalDenoisedScalerDescriptor for MTLFXTemporalDenoisedScalerDescriptor
+pub impl @Objc2Runtime.ObjCObject for MTLFXTemporalDenoisedScalerDescriptor
+
+pub struct MTLFXTemporalScaler(@Objc2Runtime.Object)
+pub fn MTLFXTemporalScaler::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MTLFXTemporalScaler::as_mtlfxtemporalscaler(Self) -> Self
+pub fn MTLFXTemporalScaler::as_mtlfxtemporalscalerbase(Self) -> MTLFXTemporalScalerBase
+pub fn MTLFXTemporalScaler::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] MTLFXTemporalScaler::cast(S) -> Self?
+pub fn MTLFXTemporalScaler::encode_to_command_buffer(Self, @Metal.MTLCommandBuffer) -> Unit
+pub fn MTLFXTemporalScaler::equal(Self, Self) -> Bool
+pub fn MTLFXTemporalScaler::from_object(@Objc2Runtime.Object) -> Self
+pub fn MTLFXTemporalScaler::hash(Self) -> Int32
+pub fn MTLFXTemporalScaler::hash_combine(Self, Hasher) -> Unit
+pub fn MTLFXTemporalScaler::not_equal(Self, Self) -> Bool
+pub fn MTLFXTemporalScaler::on_encode_to_command_buffer(@Objc2Runtime.ClassDecl, (Self, @Metal.MTLCommandBuffer) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalScaler::output(Self, &Logger) -> Unit
+pub fn MTLFXTemporalScaler::static_class() -> @Objc2Runtime.Class?
+pub fn MTLFXTemporalScaler::tap(Self, (Self) -> Unit) -> Self
+pub fn MTLFXTemporalScaler::to_string(Self) -> String
+pub impl Eq for MTLFXTemporalScaler
+pub impl Hash for MTLFXTemporalScaler
+pub impl Show for MTLFXTemporalScaler
+pub impl IsMTLFXTemporalScaler for MTLFXTemporalScaler
+pub impl @Objc2Runtime.ObjCObject for MTLFXTemporalScaler
+
+pub struct MTLFXTemporalScalerBase(@Objc2Runtime.Object)
+pub fn MTLFXTemporalScalerBase::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MTLFXTemporalScalerBase::as_mtlfxtemporalscalerbase(Self) -> Self
+pub fn MTLFXTemporalScalerBase::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] MTLFXTemporalScalerBase::cast(S) -> Self?
+pub fn MTLFXTemporalScalerBase::color_content_offset_x(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalScalerBase::color_content_offset_x_available() -> Bool
+pub fn MTLFXTemporalScalerBase::color_content_offset_y(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalScalerBase::color_content_offset_y_available() -> Bool
+pub fn MTLFXTemporalScalerBase::color_texture(Self) -> @Metal.MTLTexture?
+pub fn MTLFXTemporalScalerBase::color_texture_format(Self) -> @Metal.MTLPixelFormat
+pub fn MTLFXTemporalScalerBase::color_texture_usage(Self) -> @Objc2Runtime.Bitflags[@Metal.MTLTextureUsage]
+pub fn MTLFXTemporalScalerBase::depth_content_offset_x(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalScalerBase::depth_content_offset_x_available() -> Bool
+pub fn MTLFXTemporalScalerBase::depth_content_offset_y(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalScalerBase::depth_content_offset_y_available() -> Bool
+pub fn MTLFXTemporalScalerBase::depth_texture(Self) -> @Metal.MTLTexture?
+pub fn MTLFXTemporalScalerBase::depth_texture_format(Self) -> @Metal.MTLPixelFormat
+pub fn MTLFXTemporalScalerBase::depth_texture_usage(Self) -> @Objc2Runtime.Bitflags[@Metal.MTLTextureUsage]
+pub fn MTLFXTemporalScalerBase::equal(Self, Self) -> Bool
+pub fn MTLFXTemporalScalerBase::exposure_texture(Self) -> @Metal.MTLTexture?
+pub fn MTLFXTemporalScalerBase::fence(Self) -> @Metal.MTLFence?
+pub fn MTLFXTemporalScalerBase::from_object(@Objc2Runtime.Object) -> Self
+pub fn MTLFXTemporalScalerBase::hash(Self) -> Int32
+pub fn MTLFXTemporalScalerBase::hash_combine(Self, Hasher) -> Unit
+pub fn MTLFXTemporalScalerBase::input_content_height(Self) -> UInt64
+pub fn MTLFXTemporalScalerBase::input_content_max_scale(Self) -> Double
+pub fn MTLFXTemporalScalerBase::input_content_min_scale(Self) -> Double
+pub fn MTLFXTemporalScalerBase::input_content_width(Self) -> UInt64
+pub fn MTLFXTemporalScalerBase::input_height(Self) -> UInt64
+pub fn MTLFXTemporalScalerBase::input_width(Self) -> UInt64
+pub fn MTLFXTemporalScalerBase::is_depth_reversed(Self) -> Bool
+pub fn MTLFXTemporalScalerBase::jitter_offset_x(Self) -> Double
+pub fn MTLFXTemporalScalerBase::jitter_offset_y(Self) -> Double
+pub fn MTLFXTemporalScalerBase::motion_content_offset_x(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalScalerBase::motion_content_offset_x_available() -> Bool
+pub fn MTLFXTemporalScalerBase::motion_content_offset_y(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalScalerBase::motion_content_offset_y_available() -> Bool
+pub fn MTLFXTemporalScalerBase::motion_texture(Self) -> @Metal.MTLTexture?
+pub fn MTLFXTemporalScalerBase::motion_texture_format(Self) -> @Metal.MTLPixelFormat
+pub fn MTLFXTemporalScalerBase::motion_texture_usage(Self) -> @Objc2Runtime.Bitflags[@Metal.MTLTextureUsage]
+pub fn MTLFXTemporalScalerBase::motion_vector_scale_x(Self) -> Double
+pub fn MTLFXTemporalScalerBase::motion_vector_scale_y(Self) -> Double
+pub fn MTLFXTemporalScalerBase::not_equal(Self, Self) -> Bool
+pub fn MTLFXTemporalScalerBase::on_color_content_offset_x(@Objc2Runtime.ClassDecl, (Self) -> UInt64) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalScalerBase::on_color_content_offset_y(@Objc2Runtime.ClassDecl, (Self) -> UInt64) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalScalerBase::on_color_texture(@Objc2Runtime.ClassDecl, (Self) -> @Metal.MTLTexture?) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalScalerBase::on_color_texture_format(@Objc2Runtime.ClassDecl, (Self) -> @Metal.MTLPixelFormat) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalScalerBase::on_color_texture_usage(@Objc2Runtime.ClassDecl, (Self) -> @Objc2Runtime.Bitflags[@Metal.MTLTextureUsage]) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalScalerBase::on_depth_content_offset_x(@Objc2Runtime.ClassDecl, (Self) -> UInt64) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalScalerBase::on_depth_content_offset_y(@Objc2Runtime.ClassDecl, (Self) -> UInt64) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalScalerBase::on_depth_texture(@Objc2Runtime.ClassDecl, (Self) -> @Metal.MTLTexture?) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalScalerBase::on_depth_texture_format(@Objc2Runtime.ClassDecl, (Self) -> @Metal.MTLPixelFormat) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalScalerBase::on_depth_texture_usage(@Objc2Runtime.ClassDecl, (Self) -> @Objc2Runtime.Bitflags[@Metal.MTLTextureUsage]) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalScalerBase::on_exposure_texture(@Objc2Runtime.ClassDecl, (Self) -> @Metal.MTLTexture?) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalScalerBase::on_fence(@Objc2Runtime.ClassDecl, (Self) -> @Metal.MTLFence?) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalScalerBase::on_input_content_height(@Objc2Runtime.ClassDecl, (Self) -> UInt64) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalScalerBase::on_input_content_max_scale(@Objc2Runtime.ClassDecl, (Self) -> Float) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalScalerBase::on_input_content_min_scale(@Objc2Runtime.ClassDecl, (Self) -> Float) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalScalerBase::on_input_content_width(@Objc2Runtime.ClassDecl, (Self) -> UInt64) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalScalerBase::on_input_height(@Objc2Runtime.ClassDecl, (Self) -> UInt64) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalScalerBase::on_input_width(@Objc2Runtime.ClassDecl, (Self) -> UInt64) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalScalerBase::on_is_depth_reversed(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalScalerBase::on_jitter_offset_x(@Objc2Runtime.ClassDecl, (Self) -> Float) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalScalerBase::on_jitter_offset_y(@Objc2Runtime.ClassDecl, (Self) -> Float) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalScalerBase::on_motion_content_offset_x(@Objc2Runtime.ClassDecl, (Self) -> UInt64) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalScalerBase::on_motion_content_offset_y(@Objc2Runtime.ClassDecl, (Self) -> UInt64) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalScalerBase::on_motion_texture(@Objc2Runtime.ClassDecl, (Self) -> @Metal.MTLTexture?) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalScalerBase::on_motion_texture_format(@Objc2Runtime.ClassDecl, (Self) -> @Metal.MTLPixelFormat) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalScalerBase::on_motion_texture_usage(@Objc2Runtime.ClassDecl, (Self) -> @Objc2Runtime.Bitflags[@Metal.MTLTextureUsage]) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalScalerBase::on_motion_vector_scale_x(@Objc2Runtime.ClassDecl, (Self) -> Float) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalScalerBase::on_motion_vector_scale_y(@Objc2Runtime.ClassDecl, (Self) -> Float) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalScalerBase::on_output_height(@Objc2Runtime.ClassDecl, (Self) -> UInt64) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalScalerBase::on_output_offset_x(@Objc2Runtime.ClassDecl, (Self) -> UInt64) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalScalerBase::on_output_offset_y(@Objc2Runtime.ClassDecl, (Self) -> UInt64) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalScalerBase::on_output_texture(@Objc2Runtime.ClassDecl, (Self) -> @Metal.MTLTexture?) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalScalerBase::on_output_texture_format(@Objc2Runtime.ClassDecl, (Self) -> @Metal.MTLPixelFormat) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalScalerBase::on_output_texture_usage(@Objc2Runtime.ClassDecl, (Self) -> @Objc2Runtime.Bitflags[@Metal.MTLTextureUsage]) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalScalerBase::on_output_width(@Objc2Runtime.ClassDecl, (Self) -> UInt64) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalScalerBase::on_pre_exposure(@Objc2Runtime.ClassDecl, (Self) -> Float) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalScalerBase::on_reactive_mask_content_offset_x(@Objc2Runtime.ClassDecl, (Self) -> UInt64) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalScalerBase::on_reactive_mask_content_offset_y(@Objc2Runtime.ClassDecl, (Self) -> UInt64) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalScalerBase::on_reactive_mask_texture(@Objc2Runtime.ClassDecl, (Self) -> @Metal.MTLTexture?) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalScalerBase::on_reactive_mask_texture_format(@Objc2Runtime.ClassDecl, (Self) -> @Metal.MTLPixelFormat) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalScalerBase::on_reactive_mask_texture_usage(@Objc2Runtime.ClassDecl, (Self) -> @Objc2Runtime.Bitflags[@Metal.MTLTextureUsage]) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalScalerBase::on_reactive_texture_usage(@Objc2Runtime.ClassDecl, (Self) -> @Objc2Runtime.Bitflags[@Metal.MTLTextureUsage]) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalScalerBase::on_reset(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalScalerBase::on_set_color_content_offset_x(@Objc2Runtime.ClassDecl, (Self, UInt64) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalScalerBase::on_set_color_content_offset_y(@Objc2Runtime.ClassDecl, (Self, UInt64) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalScalerBase::on_set_color_texture(@Objc2Runtime.ClassDecl, (Self, @Metal.MTLTexture?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalScalerBase::on_set_depth_content_offset_x(@Objc2Runtime.ClassDecl, (Self, UInt64) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalScalerBase::on_set_depth_content_offset_y(@Objc2Runtime.ClassDecl, (Self, UInt64) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalScalerBase::on_set_depth_reversed(@Objc2Runtime.ClassDecl, (Self, Bool) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalScalerBase::on_set_depth_texture(@Objc2Runtime.ClassDecl, (Self, @Metal.MTLTexture?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalScalerBase::on_set_exposure_texture(@Objc2Runtime.ClassDecl, (Self, @Metal.MTLTexture?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalScalerBase::on_set_fence(@Objc2Runtime.ClassDecl, (Self, @Metal.MTLFence?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalScalerBase::on_set_input_content_height(@Objc2Runtime.ClassDecl, (Self, UInt64) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalScalerBase::on_set_input_content_width(@Objc2Runtime.ClassDecl, (Self, UInt64) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalScalerBase::on_set_jitter_offset_x(@Objc2Runtime.ClassDecl, (Self, Float) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalScalerBase::on_set_jitter_offset_y(@Objc2Runtime.ClassDecl, (Self, Float) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalScalerBase::on_set_motion_content_offset_x(@Objc2Runtime.ClassDecl, (Self, UInt64) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalScalerBase::on_set_motion_content_offset_y(@Objc2Runtime.ClassDecl, (Self, UInt64) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalScalerBase::on_set_motion_texture(@Objc2Runtime.ClassDecl, (Self, @Metal.MTLTexture?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalScalerBase::on_set_motion_vector_scale_x(@Objc2Runtime.ClassDecl, (Self, Float) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalScalerBase::on_set_motion_vector_scale_y(@Objc2Runtime.ClassDecl, (Self, Float) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalScalerBase::on_set_output_offset_x(@Objc2Runtime.ClassDecl, (Self, UInt64) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalScalerBase::on_set_output_offset_y(@Objc2Runtime.ClassDecl, (Self, UInt64) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalScalerBase::on_set_output_texture(@Objc2Runtime.ClassDecl, (Self, @Metal.MTLTexture?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalScalerBase::on_set_pre_exposure(@Objc2Runtime.ClassDecl, (Self, Float) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalScalerBase::on_set_reactive_mask_content_offset_x(@Objc2Runtime.ClassDecl, (Self, UInt64) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalScalerBase::on_set_reactive_mask_content_offset_y(@Objc2Runtime.ClassDecl, (Self, UInt64) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalScalerBase::on_set_reactive_mask_texture(@Objc2Runtime.ClassDecl, (Self, @Metal.MTLTexture?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalScalerBase::on_set_reset(@Objc2Runtime.ClassDecl, (Self, Bool) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MTLFXTemporalScalerBase::output(Self, &Logger) -> Unit
+pub fn MTLFXTemporalScalerBase::output_height(Self) -> UInt64
+pub fn MTLFXTemporalScalerBase::output_offset_x(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalScalerBase::output_offset_x_available() -> Bool
+pub fn MTLFXTemporalScalerBase::output_offset_y(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalScalerBase::output_offset_y_available() -> Bool
+pub fn MTLFXTemporalScalerBase::output_texture(Self) -> @Metal.MTLTexture?
+pub fn MTLFXTemporalScalerBase::output_texture_format(Self) -> @Metal.MTLPixelFormat
+pub fn MTLFXTemporalScalerBase::output_texture_usage(Self) -> @Objc2Runtime.Bitflags[@Metal.MTLTextureUsage]
+pub fn MTLFXTemporalScalerBase::output_width(Self) -> UInt64
+pub fn MTLFXTemporalScalerBase::pre_exposure(Self) -> Double
+pub fn MTLFXTemporalScalerBase::reactive_mask_content_offset_x(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalScalerBase::reactive_mask_content_offset_x_available() -> Bool
+pub fn MTLFXTemporalScalerBase::reactive_mask_content_offset_y(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalScalerBase::reactive_mask_content_offset_y_available() -> Bool
+pub fn MTLFXTemporalScalerBase::reactive_mask_texture(Self) -> @Metal.MTLTexture?
+pub fn MTLFXTemporalScalerBase::reactive_mask_texture_format(Self) -> @Metal.MTLPixelFormat
+pub fn MTLFXTemporalScalerBase::reactive_mask_texture_usage(Self) -> @Objc2Runtime.Bitflags[@Metal.MTLTextureUsage] raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalScalerBase::reactive_mask_texture_usage_available() -> Bool
+pub fn MTLFXTemporalScalerBase::reactive_texture_usage(Self) -> @Objc2Runtime.Bitflags[@Metal.MTLTextureUsage] raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalScalerBase::reactive_texture_usage_available() -> Bool
+pub fn MTLFXTemporalScalerBase::reset(Self) -> Bool
+pub fn MTLFXTemporalScalerBase::set_color_content_offset_x(Self, UInt64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalScalerBase::set_color_content_offset_x_available() -> Bool
+pub fn MTLFXTemporalScalerBase::set_color_content_offset_y(Self, UInt64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalScalerBase::set_color_content_offset_y_available() -> Bool
+pub fn MTLFXTemporalScalerBase::set_color_texture(Self, @Metal.MTLTexture?) -> Unit
+pub fn MTLFXTemporalScalerBase::set_depth_content_offset_x(Self, UInt64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalScalerBase::set_depth_content_offset_x_available() -> Bool
+pub fn MTLFXTemporalScalerBase::set_depth_content_offset_y(Self, UInt64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalScalerBase::set_depth_content_offset_y_available() -> Bool
+pub fn MTLFXTemporalScalerBase::set_depth_reversed(Self, Bool) -> Unit
+pub fn MTLFXTemporalScalerBase::set_depth_texture(Self, @Metal.MTLTexture?) -> Unit
+pub fn MTLFXTemporalScalerBase::set_exposure_texture(Self, @Metal.MTLTexture?) -> Unit
+pub fn MTLFXTemporalScalerBase::set_fence(Self, @Metal.MTLFence?) -> Unit
+pub fn MTLFXTemporalScalerBase::set_input_content_height(Self, UInt64) -> Unit
+pub fn MTLFXTemporalScalerBase::set_input_content_width(Self, UInt64) -> Unit
+pub fn MTLFXTemporalScalerBase::set_jitter_offset_x(Self, Double) -> Unit
+pub fn MTLFXTemporalScalerBase::set_jitter_offset_y(Self, Double) -> Unit
+pub fn MTLFXTemporalScalerBase::set_motion_content_offset_x(Self, UInt64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalScalerBase::set_motion_content_offset_x_available() -> Bool
+pub fn MTLFXTemporalScalerBase::set_motion_content_offset_y(Self, UInt64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalScalerBase::set_motion_content_offset_y_available() -> Bool
+pub fn MTLFXTemporalScalerBase::set_motion_texture(Self, @Metal.MTLTexture?) -> Unit
+pub fn MTLFXTemporalScalerBase::set_motion_vector_scale_x(Self, Double) -> Unit
+pub fn MTLFXTemporalScalerBase::set_motion_vector_scale_y(Self, Double) -> Unit
+pub fn MTLFXTemporalScalerBase::set_output_offset_x(Self, UInt64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalScalerBase::set_output_offset_x_available() -> Bool
+pub fn MTLFXTemporalScalerBase::set_output_offset_y(Self, UInt64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalScalerBase::set_output_offset_y_available() -> Bool
+pub fn MTLFXTemporalScalerBase::set_output_texture(Self, @Metal.MTLTexture?) -> Unit
+pub fn MTLFXTemporalScalerBase::set_pre_exposure(Self, Double) -> Unit
+pub fn MTLFXTemporalScalerBase::set_reactive_mask_content_offset_x(Self, UInt64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalScalerBase::set_reactive_mask_content_offset_x_available() -> Bool
+pub fn MTLFXTemporalScalerBase::set_reactive_mask_content_offset_y(Self, UInt64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalScalerBase::set_reactive_mask_content_offset_y_available() -> Bool
+pub fn MTLFXTemporalScalerBase::set_reactive_mask_texture(Self, @Metal.MTLTexture?) -> Unit
+pub fn MTLFXTemporalScalerBase::set_reset(Self, Bool) -> Unit
+pub fn MTLFXTemporalScalerBase::static_class() -> @Objc2Runtime.Class?
+pub fn MTLFXTemporalScalerBase::tap(Self, (Self) -> Unit) -> Self
+pub fn MTLFXTemporalScalerBase::to_string(Self) -> String
+pub impl Eq for MTLFXTemporalScalerBase
+pub impl Hash for MTLFXTemporalScalerBase
+pub impl Show for MTLFXTemporalScalerBase
+pub impl IsMTLFXTemporalScalerBase for MTLFXTemporalScalerBase
+pub impl @Objc2Runtime.ObjCObject for MTLFXTemporalScalerBase
+
+pub struct MTLFXTemporalScalerDescriptor(@Objc2Runtime.Object)
+pub fn MTLFXTemporalScalerDescriptor::access_instance_variables_directly() -> Bool
+pub fn MTLFXTemporalScalerDescriptor::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MTLFXTemporalScalerDescriptor::alloc() -> Self
+pub fn MTLFXTemporalScalerDescriptor::as_mtlfxtemporalscalerdescriptor(Self) -> Self
+pub fn MTLFXTemporalScalerDescriptor::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MTLFXTemporalScalerDescriptor::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MTLFXTemporalScalerDescriptor::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MTLFXTemporalScalerDescriptor::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MTLFXTemporalScalerDescriptor::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MTLFXTemporalScalerDescriptor::cast(S) -> Self?
+pub fn MTLFXTemporalScalerDescriptor::class() -> @Objc2Runtime.Class
+pub fn MTLFXTemporalScalerDescriptor::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MTLFXTemporalScalerDescriptor::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MTLFXTemporalScalerDescriptor::color_texture_format(Self) -> @Metal.MTLPixelFormat
+pub fn MTLFXTemporalScalerDescriptor::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MTLFXTemporalScalerDescriptor::debug_description() -> String?
+pub fn MTLFXTemporalScalerDescriptor::depth_texture_format(Self) -> @Metal.MTLPixelFormat
+pub fn MTLFXTemporalScalerDescriptor::description() -> String?
+pub fn MTLFXTemporalScalerDescriptor::equal(Self, Self) -> Bool
+pub fn MTLFXTemporalScalerDescriptor::from_object(@Objc2Runtime.Object) -> Self
+pub fn MTLFXTemporalScalerDescriptor::hash() -> UInt64
+pub fn MTLFXTemporalScalerDescriptor::hash_combine(Self, Hasher) -> Unit
+pub fn MTLFXTemporalScalerDescriptor::init(Self) -> Self
+pub fn MTLFXTemporalScalerDescriptor::initialize() -> Unit
+pub fn MTLFXTemporalScalerDescriptor::input_content_max_scale(Self) -> Double
+pub fn MTLFXTemporalScalerDescriptor::input_content_min_scale(Self) -> Double
+pub fn MTLFXTemporalScalerDescriptor::input_height(Self) -> UInt64
+pub fn MTLFXTemporalScalerDescriptor::input_width(Self) -> UInt64
+pub fn MTLFXTemporalScalerDescriptor::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MTLFXTemporalScalerDescriptor::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MTLFXTemporalScalerDescriptor::is_auto_exposure_enabled(Self) -> Bool
+pub fn MTLFXTemporalScalerDescriptor::is_input_content_properties_enabled(Self) -> Bool
+pub fn MTLFXTemporalScalerDescriptor::is_jittered_motion_vectors_enabled(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalScalerDescriptor::is_jittered_motion_vectors_enabled_available() -> Bool
+pub fn MTLFXTemporalScalerDescriptor::is_output_resolution_motion_vectors_enabled(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalScalerDescriptor::is_output_resolution_motion_vectors_enabled_available() -> Bool
+pub fn MTLFXTemporalScalerDescriptor::is_reactive_mask_texture_enabled(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalScalerDescriptor::is_reactive_mask_texture_enabled_available() -> Bool
+pub fn MTLFXTemporalScalerDescriptor::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MTLFXTemporalScalerDescriptor::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MTLFXTemporalScalerDescriptor::load() -> Unit
+pub fn MTLFXTemporalScalerDescriptor::motion_texture_format(Self) -> @Metal.MTLPixelFormat
+pub fn MTLFXTemporalScalerDescriptor::new() -> Self
+pub fn MTLFXTemporalScalerDescriptor::new_temporal_scaler_with_device(Self, @Metal.MTLDevice) -> MTLFXTemporalScaler?
+pub fn MTLFXTemporalScalerDescriptor::new_temporal_scaler_with_device_compiler(Self, @Metal.MTLDevice, @Metal.MTL4Compiler) -> MTL4FXTemporalScaler? raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalScalerDescriptor::new_temporal_scaler_with_device_compiler_available() -> Bool
+pub fn MTLFXTemporalScalerDescriptor::not_equal(Self, Self) -> Bool
+pub fn MTLFXTemporalScalerDescriptor::output(Self, &Logger) -> Unit
+pub fn MTLFXTemporalScalerDescriptor::output_height(Self) -> UInt64
+pub fn MTLFXTemporalScalerDescriptor::output_texture_format(Self) -> @Metal.MTLPixelFormat
+pub fn MTLFXTemporalScalerDescriptor::output_width(Self) -> UInt64
+pub fn MTLFXTemporalScalerDescriptor::reactive_mask_texture_format(Self) -> @Metal.MTLPixelFormat raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalScalerDescriptor::reactive_mask_texture_format_available() -> Bool
+pub fn MTLFXTemporalScalerDescriptor::requires_synchronous_initialization(Self) -> Bool
+pub fn MTLFXTemporalScalerDescriptor::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MTLFXTemporalScalerDescriptor::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn MTLFXTemporalScalerDescriptor::set_auto_exposure_enabled(Self, Bool) -> Unit
+pub fn MTLFXTemporalScalerDescriptor::set_color_texture_format(Self, @Metal.MTLPixelFormat) -> Unit
+pub fn MTLFXTemporalScalerDescriptor::set_depth_texture_format(Self, @Metal.MTLPixelFormat) -> Unit
+pub fn MTLFXTemporalScalerDescriptor::set_input_content_max_scale(Self, Double) -> Unit
+pub fn MTLFXTemporalScalerDescriptor::set_input_content_min_scale(Self, Double) -> Unit
+pub fn MTLFXTemporalScalerDescriptor::set_input_content_properties_enabled(Self, Bool) -> Unit
+pub fn MTLFXTemporalScalerDescriptor::set_input_height(Self, UInt64) -> Unit
+pub fn MTLFXTemporalScalerDescriptor::set_input_width(Self, UInt64) -> Unit
+pub fn MTLFXTemporalScalerDescriptor::set_jittered_motion_vectors_enabled(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalScalerDescriptor::set_jittered_motion_vectors_enabled_available() -> Bool
+pub fn[S : @Foundation.ToNSString] MTLFXTemporalScalerDescriptor::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MTLFXTemporalScalerDescriptor::set_motion_texture_format(Self, @Metal.MTLPixelFormat) -> Unit
+pub fn MTLFXTemporalScalerDescriptor::set_output_height(Self, UInt64) -> Unit
+pub fn MTLFXTemporalScalerDescriptor::set_output_resolution_motion_vectors_enabled(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalScalerDescriptor::set_output_resolution_motion_vectors_enabled_available() -> Bool
+pub fn MTLFXTemporalScalerDescriptor::set_output_texture_format(Self, @Metal.MTLPixelFormat) -> Unit
+pub fn MTLFXTemporalScalerDescriptor::set_output_width(Self, UInt64) -> Unit
+pub fn MTLFXTemporalScalerDescriptor::set_reactive_mask_texture_enabled(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalScalerDescriptor::set_reactive_mask_texture_enabled_available() -> Bool
+pub fn MTLFXTemporalScalerDescriptor::set_reactive_mask_texture_format(Self, @Metal.MTLPixelFormat) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalScalerDescriptor::set_reactive_mask_texture_format_available() -> Bool
+pub fn MTLFXTemporalScalerDescriptor::set_requires_synchronous_initialization(Self, Bool) -> Unit
+pub fn MTLFXTemporalScalerDescriptor::set_version(Int64) -> Unit
+pub fn MTLFXTemporalScalerDescriptor::static_class() -> @Objc2Runtime.Class?
+pub fn MTLFXTemporalScalerDescriptor::superclass() -> @Objc2Runtime.Class
+pub fn MTLFXTemporalScalerDescriptor::supported_input_content_max_scale_for_device(@Metal.MTLDevice) -> Double
+pub fn MTLFXTemporalScalerDescriptor::supported_input_content_min_scale_for_device(@Metal.MTLDevice) -> Double
+pub fn MTLFXTemporalScalerDescriptor::supports_device(@Metal.MTLDevice) -> Bool
+pub fn MTLFXTemporalScalerDescriptor::supports_metal4_fx(@Metal.MTLDevice) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MTLFXTemporalScalerDescriptor::supports_metal4_fx_available() -> Bool
+pub fn MTLFXTemporalScalerDescriptor::tap(Self, (Self) -> Unit) -> Self
+pub fn MTLFXTemporalScalerDescriptor::to_string(Self) -> String
+pub fn MTLFXTemporalScalerDescriptor::use_stored_accessor() -> Bool
+pub fn MTLFXTemporalScalerDescriptor::version() -> Int64
+pub impl Eq for MTLFXTemporalScalerDescriptor
+pub impl Hash for MTLFXTemporalScalerDescriptor
+pub impl Show for MTLFXTemporalScalerDescriptor
+pub impl @Foundation.IsNSObject for MTLFXTemporalScalerDescriptor
+pub impl IsMTLFXTemporalScalerDescriptor for MTLFXTemporalScalerDescriptor
+pub impl @Objc2Runtime.ObjCObject for MTLFXTemporalScalerDescriptor
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Metal {type MTLDevice}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsMTL4FXFrameInterpolator {
+  fn as_mtl4fxframeinterpolator(Self) -> MTL4FXFrameInterpolator
+}
+
+pub(open) trait IsMTL4FXSpatialScaler {
+  fn as_mtl4fxspatialscaler(Self) -> MTL4FXSpatialScaler
+}
+
+pub(open) trait IsMTL4FXTemporalDenoisedScaler {
+  fn as_mtl4fxtemporaldenoisedscaler(Self) -> MTL4FXTemporalDenoisedScaler
+}
+
+pub(open) trait IsMTL4FXTemporalScaler {
+  fn as_mtl4fxtemporalscaler(Self) -> MTL4FXTemporalScaler
+}
+
+pub(open) trait IsMTLFXFrameInterpolator {
+  fn as_mtlfxframeinterpolator(Self) -> MTLFXFrameInterpolator
+}
+
+pub(open) trait IsMTLFXFrameInterpolatorBase {
+  fn as_mtlfxframeinterpolatorbase(Self) -> MTLFXFrameInterpolatorBase
+}
+
+pub(open) trait IsMTLFXFrameInterpolatorDescriptor {
+  fn as_mtlfxframeinterpolatordescriptor(Self) -> MTLFXFrameInterpolatorDescriptor
+}
+
+pub(open) trait IsMTLFXSpatialScaler {
+  fn as_mtlfxspatialscaler(Self) -> MTLFXSpatialScaler
+}
+
+pub(open) trait IsMTLFXSpatialScalerBase {
+  fn as_mtlfxspatialscalerbase(Self) -> MTLFXSpatialScalerBase
+}
+
+pub(open) trait IsMTLFXSpatialScalerDescriptor {
+  fn as_mtlfxspatialscalerdescriptor(Self) -> MTLFXSpatialScalerDescriptor
+}
+
+pub(open) trait IsMTLFXTemporalDenoisedScaler {
+  fn as_mtlfxtemporaldenoisedscaler(Self) -> MTLFXTemporalDenoisedScaler
+}
+
+pub(open) trait IsMTLFXTemporalDenoisedScalerBase {
+  fn as_mtlfxtemporaldenoisedscalerbase(Self) -> MTLFXTemporalDenoisedScalerBase
+}
+
+pub(open) trait IsMTLFXTemporalDenoisedScalerDescriptor {
+  fn as_mtlfxtemporaldenoisedscalerdescriptor(Self) -> MTLFXTemporalDenoisedScalerDescriptor
+}
+
+pub(open) trait IsMTLFXTemporalScaler {
+  fn as_mtlfxtemporalscaler(Self) -> MTLFXTemporalScaler
+}
+
+pub(open) trait IsMTLFXTemporalScalerBase {
+  fn as_mtlfxtemporalscalerbase(Self) -> MTLFXTemporalScalerBase
+}
+
+pub(open) trait IsMTLFXTemporalScalerDescriptor {
+  fn as_mtlfxtemporalscalerdescriptor(Self) -> MTLFXTemporalScalerDescriptor
+}

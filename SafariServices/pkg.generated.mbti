@@ -1,0 +1,1799 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/SafariServices"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/objc2/AppKit",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Objc2Runtime",
+  "opraying/objc2/UIKit",
+}
+
+// Values
+pub const SFAuthenticationErrorCanceledLogin : Int64 = 1
+
+pub const SFContentBlockerLoadingInterrupted : Int64 = 3
+
+pub const SFContentBlockerNoAttachmentFound : Int64 = 2
+
+pub const SFContentBlockerNoExtensionFound : Int64 = 1
+
+pub const SFErrorInternalError : Int64 = 4
+
+pub const SFErrorLoadingInterrupted : Int64 = 3
+
+pub const SFErrorMaximumAttemptsExceeded : Int64 = 6
+
+pub const SFErrorMissingEntitlement : Int64 = 5
+
+pub const SFErrorNoAttachmentFound : Int64 = 2
+
+pub const SFErrorNoExtensionFound : Int64 = 1
+
+pub const SFSafariSettingsErrorFailed : Int64 = 1
+
+pub const SFSafariSettingsErrorNotAllowed : Int64 = 0
+
+pub const SFSafariViewControllerDismissButtonStyleCancel : Int64 = 2
+
+pub const SFSafariViewControllerDismissButtonStyleClose : Int64 = 1
+
+pub const SFSafariViewControllerDismissButtonStyleDone : Int64 = 0
+
+pub const SSReadingListErrorURLSchemeNotAllowed : Int64 = 1
+
+pub fn sf_authentication_error_domain() -> String?
+
+pub fn sf_content_blocker_error_domain() -> String?
+
+pub fn sf_error_domain() -> String?
+
+pub fn sf_extension_message_key() -> String?
+
+pub fn sf_extension_profile_key() -> String?
+
+pub fn sf_safari_settings_error_domain() -> String?
+
+pub fn ss_reading_list_error_domain() -> String?
+
+// Errors
+
+// Types and methods
+pub struct SFAddToHomeScreenActivityItem(@Objc2Runtime.Object)
+pub fn SFAddToHomeScreenActivityItem::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SFAddToHomeScreenActivityItem::as_object(Self) -> @Objc2Runtime.Object
+pub fn SFAddToHomeScreenActivityItem::as_sfaddtohomescreenactivityitem(Self) -> Self
+pub fn[S : @Objc2Runtime.ObjCObject] SFAddToHomeScreenActivityItem::cast(S) -> Self?
+pub fn SFAddToHomeScreenActivityItem::equal(Self, Self) -> Bool
+pub fn SFAddToHomeScreenActivityItem::from_object(@Objc2Runtime.Object) -> Self
+pub fn SFAddToHomeScreenActivityItem::get_home_screen_web_app_info(Self, (SFAddToHomeScreenInfo?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn SFAddToHomeScreenActivityItem::get_home_screen_web_app_info_async(Self) -> SFAddToHomeScreenInfo? raise @Objc2Runtime.CocoaError
+pub fn SFAddToHomeScreenActivityItem::get_home_screen_web_app_info_async_available() -> Bool
+pub fn SFAddToHomeScreenActivityItem::get_home_screen_web_app_info_raw(Self, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SFAddToHomeScreenActivityItem::get_home_screen_web_app_info_raw_available() -> Bool
+pub fn SFAddToHomeScreenActivityItem::get_web_app_manifest(Self, (@Objc2Runtime.Object?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn SFAddToHomeScreenActivityItem::get_web_app_manifest_async(Self) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError
+pub fn SFAddToHomeScreenActivityItem::get_web_app_manifest_async_available() -> Bool
+pub fn SFAddToHomeScreenActivityItem::get_web_app_manifest_raw(Self, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SFAddToHomeScreenActivityItem::get_web_app_manifest_raw_available() -> Bool
+pub fn SFAddToHomeScreenActivityItem::hash(Self) -> Int32
+pub fn SFAddToHomeScreenActivityItem::hash_combine(Self, Hasher) -> Unit
+pub fn SFAddToHomeScreenActivityItem::icon_item_provider(Self) -> @Foundation.NSItemProvider? raise @Objc2Runtime.CocoaError
+pub fn SFAddToHomeScreenActivityItem::icon_item_provider_available() -> Bool
+pub fn SFAddToHomeScreenActivityItem::not_equal(Self, Self) -> Bool
+pub fn SFAddToHomeScreenActivityItem::on_get_home_screen_web_app_info_with(@Objc2Runtime.ClassDecl, (Self, (SFAddToHomeScreenInfo?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn SFAddToHomeScreenActivityItem::on_get_web_app_manifest_with(@Objc2Runtime.ClassDecl, (Self, (@Foundation.NSObject?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn SFAddToHomeScreenActivityItem::on_icon_item_provider(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSItemProvider?) -> @Objc2Runtime.ClassDecl
+pub fn SFAddToHomeScreenActivityItem::on_title(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSString?) -> @Objc2Runtime.ClassDecl
+pub fn SFAddToHomeScreenActivityItem::on_url(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSURL?) -> @Objc2Runtime.ClassDecl
+pub fn SFAddToHomeScreenActivityItem::output(Self, &Logger) -> Unit
+pub fn SFAddToHomeScreenActivityItem::static_class() -> @Objc2Runtime.Class?
+pub fn SFAddToHomeScreenActivityItem::tap(Self, (Self) -> Unit) -> Self
+pub fn SFAddToHomeScreenActivityItem::title(Self) -> String raise @Objc2Runtime.CocoaError
+pub fn SFAddToHomeScreenActivityItem::title_available() -> Bool
+pub fn SFAddToHomeScreenActivityItem::to_string(Self) -> String
+pub fn SFAddToHomeScreenActivityItem::url(Self) -> @Foundation.NSURL raise @Objc2Runtime.CocoaError
+pub fn SFAddToHomeScreenActivityItem::url_available() -> Bool
+pub impl Eq for SFAddToHomeScreenActivityItem
+pub impl Hash for SFAddToHomeScreenActivityItem
+pub impl Show for SFAddToHomeScreenActivityItem
+pub impl @Objc2Runtime.ObjCObject for SFAddToHomeScreenActivityItem
+pub impl IsSFAddToHomeScreenActivityItem for SFAddToHomeScreenActivityItem
+
+pub struct SFAddToHomeScreenInfo(@Objc2Runtime.Object)
+pub fn SFAddToHomeScreenInfo::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn SFAddToHomeScreenInfo::access_instance_variables_directly_available() -> Bool
+pub fn SFAddToHomeScreenInfo::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SFAddToHomeScreenInfo::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn SFAddToHomeScreenInfo::alloc_available() -> Bool
+pub fn SFAddToHomeScreenInfo::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SFAddToHomeScreenInfo::as_object(Self) -> @Objc2Runtime.Object
+pub fn SFAddToHomeScreenInfo::as_sfaddtohomescreeninfo(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SFAddToHomeScreenInfo::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SFAddToHomeScreenInfo::automatically_notifies_observers_for_key_available() -> Bool
+pub fn SFAddToHomeScreenInfo::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SFAddToHomeScreenInfo::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn SFAddToHomeScreenInfo::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SFAddToHomeScreenInfo::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] SFAddToHomeScreenInfo::cast(S) -> Self?
+pub fn SFAddToHomeScreenInfo::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SFAddToHomeScreenInfo::class_available() -> Bool
+pub fn SFAddToHomeScreenInfo::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn SFAddToHomeScreenInfo::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn SFAddToHomeScreenInfo::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SFAddToHomeScreenInfo::class_for_keyed_unarchiver_available() -> Bool
+pub fn SFAddToHomeScreenInfo::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SFAddToHomeScreenInfo::conforms_to_protocol_available() -> Bool
+pub fn SFAddToHomeScreenInfo::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn SFAddToHomeScreenInfo::debug_description_available() -> Bool
+pub fn SFAddToHomeScreenInfo::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn SFAddToHomeScreenInfo::description_available() -> Bool
+pub fn SFAddToHomeScreenInfo::equal(Self, Self) -> Bool
+pub fn SFAddToHomeScreenInfo::from_object(@Objc2Runtime.Object) -> Self
+pub fn SFAddToHomeScreenInfo::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn SFAddToHomeScreenInfo::hash_available() -> Bool
+pub fn SFAddToHomeScreenInfo::hash_combine(Self, Hasher) -> Unit
+pub fn SFAddToHomeScreenInfo::init_with_manifest(Self, @Foundation.NSObject) -> Self raise @Objc2Runtime.CocoaError
+pub fn SFAddToHomeScreenInfo::init_with_manifest_available() -> Bool
+pub fn SFAddToHomeScreenInfo::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn SFAddToHomeScreenInfo::initialize_available() -> Bool
+pub fn SFAddToHomeScreenInfo::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn SFAddToHomeScreenInfo::instance_method_signature_for_selector_available() -> Bool
+pub fn SFAddToHomeScreenInfo::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SFAddToHomeScreenInfo::instances_respond_to_selector_available() -> Bool
+pub fn SFAddToHomeScreenInfo::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SFAddToHomeScreenInfo::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] SFAddToHomeScreenInfo::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn SFAddToHomeScreenInfo::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn SFAddToHomeScreenInfo::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn SFAddToHomeScreenInfo::load_available() -> Bool
+pub fn SFAddToHomeScreenInfo::manifest(Self) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
+pub fn SFAddToHomeScreenInfo::manifest_available() -> Bool
+pub fn SFAddToHomeScreenInfo::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn SFAddToHomeScreenInfo::new_available() -> Bool
+pub fn SFAddToHomeScreenInfo::not_equal(Self, Self) -> Bool
+pub fn SFAddToHomeScreenInfo::output(Self, &Logger) -> Unit
+pub fn SFAddToHomeScreenInfo::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SFAddToHomeScreenInfo::resolve_class_method_available() -> Bool
+pub fn SFAddToHomeScreenInfo::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SFAddToHomeScreenInfo::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] SFAddToHomeScreenInfo::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SFAddToHomeScreenInfo::set_keys_available() -> Bool
+pub fn SFAddToHomeScreenInfo::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SFAddToHomeScreenInfo::set_version_available() -> Bool
+pub fn SFAddToHomeScreenInfo::set_website_cookies(Self, @Foundation.NSArrayOf[@Foundation.NSHTTPCookie]) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SFAddToHomeScreenInfo::set_website_cookies_available() -> Bool
+pub fn SFAddToHomeScreenInfo::static_class() -> @Objc2Runtime.Class?
+pub fn SFAddToHomeScreenInfo::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SFAddToHomeScreenInfo::superclass_available() -> Bool
+pub fn SFAddToHomeScreenInfo::tap(Self, (Self) -> Unit) -> Self
+pub fn SFAddToHomeScreenInfo::to_string(Self) -> String
+pub fn SFAddToHomeScreenInfo::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn SFAddToHomeScreenInfo::use_stored_accessor_available() -> Bool
+pub fn SFAddToHomeScreenInfo::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn SFAddToHomeScreenInfo::version_available() -> Bool
+pub fn SFAddToHomeScreenInfo::website_cookies(Self) -> @Foundation.NSArrayOf[@Foundation.NSHTTPCookie] raise @Objc2Runtime.CocoaError
+pub fn SFAddToHomeScreenInfo::website_cookies_available() -> Bool
+pub impl Eq for SFAddToHomeScreenInfo
+pub impl Hash for SFAddToHomeScreenInfo
+pub impl Show for SFAddToHomeScreenInfo
+pub impl @Foundation.IsNSObject for SFAddToHomeScreenInfo
+pub impl @Objc2Runtime.ObjCObject for SFAddToHomeScreenInfo
+pub impl IsSFAddToHomeScreenInfo for SFAddToHomeScreenInfo
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct SFAuthenticationError(Int64)
+pub fn SFAuthenticationError::canceled_login() -> Self
+pub fn SFAuthenticationError::compare(Self, Self) -> Int32
+pub fn SFAuthenticationError::equal(Self, Self) -> Bool
+pub fn SFAuthenticationError::from_raw(Int64) -> Self
+pub fn SFAuthenticationError::hash(Self) -> Int32
+pub fn SFAuthenticationError::hash_combine(Self, Hasher) -> Unit
+pub fn SFAuthenticationError::not_equal(Self, Self) -> Bool
+pub fn SFAuthenticationError::op_ge(Self, Self) -> Bool
+pub fn SFAuthenticationError::op_gt(Self, Self) -> Bool
+pub fn SFAuthenticationError::op_le(Self, Self) -> Bool
+pub fn SFAuthenticationError::op_lt(Self, Self) -> Bool
+pub fn SFAuthenticationError::output(Self, &Logger) -> Unit
+pub fn SFAuthenticationError::to_raw(Self) -> Int64
+pub fn SFAuthenticationError::to_repr(Self) -> @debug.Repr
+pub fn SFAuthenticationError::to_string(Self) -> String
+pub impl Show for SFAuthenticationError
+pub impl @Objc2Runtime.CEnum for SFAuthenticationError
+
+pub struct SFAuthenticationSession(@Objc2Runtime.Object)
+pub fn SFAuthenticationSession::access_instance_variables_directly() -> Bool
+pub fn SFAuthenticationSession::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SFAuthenticationSession::alloc() -> Self
+pub fn SFAuthenticationSession::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SFAuthenticationSession::as_object(Self) -> @Objc2Runtime.Object
+pub fn SFAuthenticationSession::as_sfauthenticationsession(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SFAuthenticationSession::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SFAuthenticationSession::cancel(Self) -> Unit
+pub fn SFAuthenticationSession::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SFAuthenticationSession::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SFAuthenticationSession::cast(S) -> Self?
+pub fn SFAuthenticationSession::class() -> @Objc2Runtime.Class
+pub fn SFAuthenticationSession::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SFAuthenticationSession::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SFAuthenticationSession::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SFAuthenticationSession::debug_description() -> String?
+pub fn SFAuthenticationSession::description() -> String?
+pub fn SFAuthenticationSession::equal(Self, Self) -> Bool
+pub fn SFAuthenticationSession::from_object(@Objc2Runtime.Object) -> Self
+pub fn SFAuthenticationSession::hash() -> UInt64
+pub fn SFAuthenticationSession::hash_combine(Self, Hasher) -> Unit
+pub fn SFAuthenticationSession::init_with_url(Self, @Foundation.NSURL, callback_url_scheme~ : @Foundation.NSString?, completion_handler~ : (@Foundation.NSURL?, @Objc2Runtime.CocoaError?) -> Unit) -> Self
+pub fn SFAuthenticationSession::init_with_url_raw(Self, @Foundation.NSURL, callback_url_scheme~ : @Foundation.NSString?, completion_handler~ : @Objc2Runtime.Block) -> Self
+pub fn SFAuthenticationSession::initialize() -> Unit
+pub fn SFAuthenticationSession::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SFAuthenticationSession::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SFAuthenticationSession::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SFAuthenticationSession::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SFAuthenticationSession::load() -> Unit
+pub fn SFAuthenticationSession::new() -> Self
+pub fn SFAuthenticationSession::new_with_url(@Foundation.NSURL, callback_url_scheme~ : @Foundation.NSString?, completion_handler~ : (@Foundation.NSURL?, @Objc2Runtime.CocoaError?) -> Unit) -> Self
+pub fn SFAuthenticationSession::new_with_url_callback_url_scheme_raw(@Foundation.NSURL, @Foundation.NSString?, @Objc2Runtime.Block) -> Self
+pub fn SFAuthenticationSession::not_equal(Self, Self) -> Bool
+pub fn SFAuthenticationSession::output(Self, &Logger) -> Unit
+pub fn SFAuthenticationSession::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SFAuthenticationSession::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] SFAuthenticationSession::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SFAuthenticationSession::set_version(Int64) -> Unit
+pub fn SFAuthenticationSession::start(Self) -> Bool
+pub fn SFAuthenticationSession::static_class() -> @Objc2Runtime.Class?
+pub fn SFAuthenticationSession::superclass() -> @Objc2Runtime.Class
+pub fn SFAuthenticationSession::tap(Self, (Self) -> Unit) -> Self
+pub fn SFAuthenticationSession::to_string(Self) -> String
+pub fn SFAuthenticationSession::use_stored_accessor() -> Bool
+pub fn SFAuthenticationSession::version() -> Int64
+pub impl Eq for SFAuthenticationSession
+pub impl Hash for SFAuthenticationSession
+pub impl Show for SFAuthenticationSession
+pub impl @Foundation.IsNSObject for SFAuthenticationSession
+pub impl @Objc2Runtime.ObjCObject for SFAuthenticationSession
+pub impl IsSFAuthenticationSession for SFAuthenticationSession
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct SFContentBlockerErrorCode(Int64)
+pub fn SFContentBlockerErrorCode::compare(Self, Self) -> Int32
+pub fn SFContentBlockerErrorCode::equal(Self, Self) -> Bool
+pub fn SFContentBlockerErrorCode::from_raw(Int64) -> Self
+pub fn SFContentBlockerErrorCode::hash(Self) -> Int32
+pub fn SFContentBlockerErrorCode::hash_combine(Self, Hasher) -> Unit
+pub fn SFContentBlockerErrorCode::loading_interrupted() -> Self
+pub fn SFContentBlockerErrorCode::no_attachment_found() -> Self
+pub fn SFContentBlockerErrorCode::no_extension_found() -> Self
+pub fn SFContentBlockerErrorCode::not_equal(Self, Self) -> Bool
+pub fn SFContentBlockerErrorCode::op_ge(Self, Self) -> Bool
+pub fn SFContentBlockerErrorCode::op_gt(Self, Self) -> Bool
+pub fn SFContentBlockerErrorCode::op_le(Self, Self) -> Bool
+pub fn SFContentBlockerErrorCode::op_lt(Self, Self) -> Bool
+pub fn SFContentBlockerErrorCode::output(Self, &Logger) -> Unit
+pub fn SFContentBlockerErrorCode::to_raw(Self) -> Int64
+pub fn SFContentBlockerErrorCode::to_repr(Self) -> @debug.Repr
+pub fn SFContentBlockerErrorCode::to_string(Self) -> String
+pub impl Show for SFContentBlockerErrorCode
+pub impl @Objc2Runtime.CEnum for SFContentBlockerErrorCode
+
+pub struct SFContentBlockerManager(@Objc2Runtime.Object)
+pub fn SFContentBlockerManager::access_instance_variables_directly() -> Bool
+pub fn SFContentBlockerManager::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SFContentBlockerManager::alloc() -> Self
+pub fn SFContentBlockerManager::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SFContentBlockerManager::as_object(Self) -> @Objc2Runtime.Object
+pub fn SFContentBlockerManager::as_sfcontentblockermanager(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SFContentBlockerManager::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SFContentBlockerManager::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SFContentBlockerManager::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SFContentBlockerManager::cast(S) -> Self?
+pub fn SFContentBlockerManager::class() -> @Objc2Runtime.Class
+pub fn SFContentBlockerManager::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SFContentBlockerManager::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SFContentBlockerManager::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SFContentBlockerManager::debug_description() -> String?
+pub fn SFContentBlockerManager::description() -> String?
+pub fn SFContentBlockerManager::equal(Self, Self) -> Bool
+pub fn SFContentBlockerManager::from_object(@Objc2Runtime.Object) -> Self
+pub fn[S : @Foundation.ToNSString] SFContentBlockerManager::get_state_of_content_blocker_with_identifier(S, (SFContentBlockerState?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn[S : @Foundation.ToNSString] SFContentBlockerManager::get_state_of_content_blocker_with_identifier_async(S) -> SFContentBlockerState? raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] SFContentBlockerManager::get_state_of_content_blocker_with_identifier_raw(S, @Objc2Runtime.Block) -> Unit
+pub fn SFContentBlockerManager::hash() -> UInt64
+pub fn SFContentBlockerManager::hash_combine(Self, Hasher) -> Unit
+pub fn SFContentBlockerManager::init(Self) -> Self
+pub fn SFContentBlockerManager::initialize() -> Unit
+pub fn SFContentBlockerManager::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SFContentBlockerManager::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SFContentBlockerManager::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SFContentBlockerManager::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SFContentBlockerManager::load() -> Unit
+pub fn SFContentBlockerManager::new() -> Self
+pub fn SFContentBlockerManager::not_equal(Self, Self) -> Bool
+pub fn SFContentBlockerManager::output(Self, &Logger) -> Unit
+pub fn[S : @Foundation.ToNSString] SFContentBlockerManager::reload_content_blocker_with_identifier(S, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn[S : @Foundation.ToNSString] SFContentBlockerManager::reload_content_blocker_with_identifier_async(S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] SFContentBlockerManager::reload_content_blocker_with_identifier_raw(S, @Objc2Runtime.Block) -> Unit
+pub fn SFContentBlockerManager::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SFContentBlockerManager::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] SFContentBlockerManager::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SFContentBlockerManager::set_version(Int64) -> Unit
+pub fn SFContentBlockerManager::static_class() -> @Objc2Runtime.Class?
+pub fn SFContentBlockerManager::superclass() -> @Objc2Runtime.Class
+pub fn SFContentBlockerManager::tap(Self, (Self) -> Unit) -> Self
+pub fn SFContentBlockerManager::to_string(Self) -> String
+pub fn SFContentBlockerManager::use_stored_accessor() -> Bool
+pub fn SFContentBlockerManager::version() -> Int64
+pub impl Eq for SFContentBlockerManager
+pub impl Hash for SFContentBlockerManager
+pub impl Show for SFContentBlockerManager
+pub impl @Foundation.IsNSObject for SFContentBlockerManager
+pub impl @Objc2Runtime.ObjCObject for SFContentBlockerManager
+pub impl IsSFContentBlockerManager for SFContentBlockerManager
+
+pub struct SFContentBlockerState(@Objc2Runtime.Object)
+pub fn SFContentBlockerState::access_instance_variables_directly() -> Bool
+pub fn SFContentBlockerState::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SFContentBlockerState::alloc() -> Self
+pub fn SFContentBlockerState::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SFContentBlockerState::as_object(Self) -> @Objc2Runtime.Object
+pub fn SFContentBlockerState::as_sfcontentblockerstate(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SFContentBlockerState::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SFContentBlockerState::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SFContentBlockerState::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SFContentBlockerState::cast(S) -> Self?
+pub fn SFContentBlockerState::class() -> @Objc2Runtime.Class
+pub fn SFContentBlockerState::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SFContentBlockerState::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SFContentBlockerState::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SFContentBlockerState::debug_description() -> String?
+pub fn SFContentBlockerState::description() -> String?
+pub fn SFContentBlockerState::equal(Self, Self) -> Bool
+pub fn SFContentBlockerState::from_object(@Objc2Runtime.Object) -> Self
+pub fn SFContentBlockerState::hash() -> UInt64
+pub fn SFContentBlockerState::hash_combine(Self, Hasher) -> Unit
+pub fn SFContentBlockerState::init(Self) -> Self
+pub fn SFContentBlockerState::initialize() -> Unit
+pub fn SFContentBlockerState::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SFContentBlockerState::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SFContentBlockerState::is_enabled(Self) -> Bool
+pub fn SFContentBlockerState::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SFContentBlockerState::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SFContentBlockerState::load() -> Unit
+pub fn SFContentBlockerState::new() -> Self
+pub fn SFContentBlockerState::not_equal(Self, Self) -> Bool
+pub fn SFContentBlockerState::output(Self, &Logger) -> Unit
+pub fn SFContentBlockerState::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SFContentBlockerState::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] SFContentBlockerState::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SFContentBlockerState::set_version(Int64) -> Unit
+pub fn SFContentBlockerState::static_class() -> @Objc2Runtime.Class?
+pub fn SFContentBlockerState::superclass() -> @Objc2Runtime.Class
+pub fn SFContentBlockerState::tap(Self, (Self) -> Unit) -> Self
+pub fn SFContentBlockerState::to_string(Self) -> String
+pub fn SFContentBlockerState::use_stored_accessor() -> Bool
+pub fn SFContentBlockerState::version() -> Int64
+pub impl Eq for SFContentBlockerState
+pub impl Hash for SFContentBlockerState
+pub impl Show for SFContentBlockerState
+pub impl @Foundation.IsNSObject for SFContentBlockerState
+pub impl @Objc2Runtime.ObjCObject for SFContentBlockerState
+pub impl IsSFContentBlockerState for SFContentBlockerState
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct SFErrorCode(Int64)
+pub fn SFErrorCode::compare(Self, Self) -> Int32
+pub fn SFErrorCode::equal(Self, Self) -> Bool
+pub fn SFErrorCode::from_raw(Int64) -> Self
+pub fn SFErrorCode::hash(Self) -> Int32
+pub fn SFErrorCode::hash_combine(Self, Hasher) -> Unit
+pub fn SFErrorCode::internal_error() -> Self
+pub fn SFErrorCode::loading_interrupted() -> Self
+pub fn SFErrorCode::maximum_attempts_exceeded() -> Self
+pub fn SFErrorCode::missing_entitlement() -> Self
+pub fn SFErrorCode::no_attachment_found() -> Self
+pub fn SFErrorCode::no_extension_found() -> Self
+pub fn SFErrorCode::not_equal(Self, Self) -> Bool
+pub fn SFErrorCode::op_ge(Self, Self) -> Bool
+pub fn SFErrorCode::op_gt(Self, Self) -> Bool
+pub fn SFErrorCode::op_le(Self, Self) -> Bool
+pub fn SFErrorCode::op_lt(Self, Self) -> Bool
+pub fn SFErrorCode::output(Self, &Logger) -> Unit
+pub fn SFErrorCode::to_raw(Self) -> Int64
+pub fn SFErrorCode::to_repr(Self) -> @debug.Repr
+pub fn SFErrorCode::to_string(Self) -> String
+pub impl Show for SFErrorCode
+pub impl @Objc2Runtime.CEnum for SFErrorCode
+
+pub struct SFSafariApplication(@Objc2Runtime.Object)
+pub fn SFSafariApplication::access_instance_variables_directly() -> Bool
+pub fn SFSafariApplication::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SFSafariApplication::alloc() -> Self
+pub fn SFSafariApplication::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SFSafariApplication::as_object(Self) -> @Objc2Runtime.Object
+pub fn SFSafariApplication::as_sfsafariapplication(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SFSafariApplication::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SFSafariApplication::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SFSafariApplication::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SFSafariApplication::cast(S) -> Self?
+pub fn SFSafariApplication::class() -> @Objc2Runtime.Class
+pub fn SFSafariApplication::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SFSafariApplication::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SFSafariApplication::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SFSafariApplication::debug_description() -> String?
+pub fn SFSafariApplication::description() -> String?
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] SFSafariApplication::dispatch_message_with_name(S, to_extension_with_identifier~ : S2, user_info~ : @Foundation.NSDictionary?, completion_handler~ : (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] SFSafariApplication::dispatch_message_with_name_async(S, to_extension_with_identifier~ : S2, user_info? : @Foundation.NSDictionary) -> Unit raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] SFSafariApplication::dispatch_message_with_name_raw(S, to_extension_with_identifier~ : S2, user_info~ : @Foundation.NSDictionary?, completion_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn SFSafariApplication::equal(Self, Self) -> Bool
+pub fn SFSafariApplication::from_object(@Objc2Runtime.Object) -> Self
+pub fn SFSafariApplication::get_active_window((SFSafariWindow?) -> Unit) -> Unit
+pub async fn SFSafariApplication::get_active_window_async() -> SFSafariWindow? raise @Objc2Runtime.CocoaError
+pub fn SFSafariApplication::get_active_window_raw(@Objc2Runtime.Block) -> Unit
+pub fn SFSafariApplication::get_all_windows((@Foundation.NSArray) -> Unit) -> Unit
+pub async fn SFSafariApplication::get_all_windows_async() -> @Foundation.NSArray? raise @Objc2Runtime.CocoaError
+pub fn SFSafariApplication::get_all_windows_raw(@Objc2Runtime.Block) -> Unit
+pub fn SFSafariApplication::get_host_application((@AppKit.NSRunningApplication) -> Unit) -> Unit
+pub async fn SFSafariApplication::get_host_application_async() -> @AppKit.NSRunningApplication? raise @Objc2Runtime.CocoaError
+pub fn SFSafariApplication::get_host_application_raw(@Objc2Runtime.Block) -> Unit
+pub fn SFSafariApplication::hash() -> UInt64
+pub fn SFSafariApplication::hash_combine(Self, Hasher) -> Unit
+pub fn SFSafariApplication::initialize() -> Unit
+pub fn SFSafariApplication::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SFSafariApplication::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SFSafariApplication::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SFSafariApplication::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SFSafariApplication::load() -> Unit
+pub fn SFSafariApplication::not_equal(Self, Self) -> Bool
+pub fn SFSafariApplication::open_window_with_url(@Foundation.NSURL, (SFSafariWindow?) -> Unit) -> Unit
+pub async fn SFSafariApplication::open_window_with_url_async(@Foundation.NSURL) -> SFSafariWindow? raise @Objc2Runtime.CocoaError
+pub fn SFSafariApplication::open_window_with_url_raw(@Foundation.NSURL, @Objc2Runtime.Block) -> Unit
+pub fn SFSafariApplication::output(Self, &Logger) -> Unit
+pub fn SFSafariApplication::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SFSafariApplication::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] SFSafariApplication::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SFSafariApplication::set_toolbar_items_need_update() -> Unit
+pub fn SFSafariApplication::set_version(Int64) -> Unit
+pub fn[S : @Foundation.ToNSString] SFSafariApplication::show_preferences_for_extension_with_identifier(S, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn[S : @Foundation.ToNSString] SFSafariApplication::show_preferences_for_extension_with_identifier_async(S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] SFSafariApplication::show_preferences_for_extension_with_identifier_raw(S, @Objc2Runtime.Block) -> Unit
+pub fn SFSafariApplication::static_class() -> @Objc2Runtime.Class?
+pub fn SFSafariApplication::superclass() -> @Objc2Runtime.Class
+pub fn SFSafariApplication::tap(Self, (Self) -> Unit) -> Self
+pub fn SFSafariApplication::to_string(Self) -> String
+pub fn SFSafariApplication::use_stored_accessor() -> Bool
+pub fn SFSafariApplication::version() -> Int64
+pub impl Eq for SFSafariApplication
+pub impl Hash for SFSafariApplication
+pub impl Show for SFSafariApplication
+pub impl @Foundation.IsNSObject for SFSafariApplication
+pub impl @Objc2Runtime.ObjCObject for SFSafariApplication
+pub impl IsSFSafariApplication for SFSafariApplication
+
+pub struct SFSafariExtension(@Objc2Runtime.Object)
+pub fn SFSafariExtension::access_instance_variables_directly() -> Bool
+pub fn SFSafariExtension::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SFSafariExtension::alloc() -> Self
+pub fn SFSafariExtension::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SFSafariExtension::as_object(Self) -> @Objc2Runtime.Object
+pub fn SFSafariExtension::as_sfsafariextension(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SFSafariExtension::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SFSafariExtension::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SFSafariExtension::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SFSafariExtension::cast(S) -> Self?
+pub fn SFSafariExtension::class() -> @Objc2Runtime.Class
+pub fn SFSafariExtension::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SFSafariExtension::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SFSafariExtension::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SFSafariExtension::debug_description() -> String?
+pub fn SFSafariExtension::description() -> String?
+pub fn SFSafariExtension::equal(Self, Self) -> Bool
+pub fn SFSafariExtension::from_object(@Objc2Runtime.Object) -> Self
+pub fn SFSafariExtension::get_base_uri((@Foundation.NSURL?) -> Unit) -> Unit
+pub async fn SFSafariExtension::get_base_uri_async() -> @Foundation.NSURL? raise @Objc2Runtime.CocoaError
+pub fn SFSafariExtension::get_base_uri_raw(@Objc2Runtime.Block) -> Unit
+pub fn SFSafariExtension::hash() -> UInt64
+pub fn SFSafariExtension::hash_combine(Self, Hasher) -> Unit
+pub fn SFSafariExtension::initialize() -> Unit
+pub fn SFSafariExtension::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SFSafariExtension::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SFSafariExtension::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SFSafariExtension::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SFSafariExtension::load() -> Unit
+pub fn SFSafariExtension::not_equal(Self, Self) -> Bool
+pub fn SFSafariExtension::output(Self, &Logger) -> Unit
+pub fn SFSafariExtension::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SFSafariExtension::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] SFSafariExtension::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SFSafariExtension::set_version(Int64) -> Unit
+pub fn SFSafariExtension::static_class() -> @Objc2Runtime.Class?
+pub fn SFSafariExtension::superclass() -> @Objc2Runtime.Class
+pub fn SFSafariExtension::tap(Self, (Self) -> Unit) -> Self
+pub fn SFSafariExtension::to_string(Self) -> String
+pub fn SFSafariExtension::use_stored_accessor() -> Bool
+pub fn SFSafariExtension::version() -> Int64
+pub impl Eq for SFSafariExtension
+pub impl Hash for SFSafariExtension
+pub impl Show for SFSafariExtension
+pub impl @Foundation.IsNSObject for SFSafariExtension
+pub impl @Objc2Runtime.ObjCObject for SFSafariExtension
+pub impl IsSFSafariExtension for SFSafariExtension
+
+pub struct SFSafariExtensionHandler(@Objc2Runtime.Object)
+pub fn SFSafariExtensionHandler::access_instance_variables_directly() -> Bool
+pub fn SFSafariExtensionHandler::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SFSafariExtensionHandler::alloc() -> Self
+pub fn SFSafariExtensionHandler::as_nsextensionrequesthandling(Self) -> @Foundation.NSExtensionRequestHandling
+pub fn SFSafariExtensionHandler::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SFSafariExtensionHandler::as_object(Self) -> @Objc2Runtime.Object
+pub fn SFSafariExtensionHandler::as_sfsafariextensionhandler(Self) -> Self
+pub fn SFSafariExtensionHandler::as_sfsafariextensionhandling(Self) -> SFSafariExtensionHandling
+pub fn[S : @Foundation.ToNSString] SFSafariExtensionHandler::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SFSafariExtensionHandler::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SFSafariExtensionHandler::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SFSafariExtensionHandler::cast(S) -> Self?
+pub fn SFSafariExtensionHandler::class() -> @Objc2Runtime.Class
+pub fn SFSafariExtensionHandler::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SFSafariExtensionHandler::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SFSafariExtensionHandler::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SFSafariExtensionHandler::debug_description() -> String?
+pub fn SFSafariExtensionHandler::description() -> String?
+pub fn SFSafariExtensionHandler::equal(Self, Self) -> Bool
+pub fn SFSafariExtensionHandler::from_object(@Objc2Runtime.Object) -> Self
+pub fn SFSafariExtensionHandler::hash() -> UInt64
+pub fn SFSafariExtensionHandler::hash_combine(Self, Hasher) -> Unit
+pub fn SFSafariExtensionHandler::init(Self) -> Self
+pub fn SFSafariExtensionHandler::initialize() -> Unit
+pub fn SFSafariExtensionHandler::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SFSafariExtensionHandler::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SFSafariExtensionHandler::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SFSafariExtensionHandler::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SFSafariExtensionHandler::load() -> Unit
+pub fn SFSafariExtensionHandler::new() -> Self
+pub fn SFSafariExtensionHandler::not_equal(Self, Self) -> Bool
+pub fn SFSafariExtensionHandler::output(Self, &Logger) -> Unit
+pub fn SFSafariExtensionHandler::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SFSafariExtensionHandler::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] SFSafariExtensionHandler::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SFSafariExtensionHandler::set_version(Int64) -> Unit
+pub fn SFSafariExtensionHandler::static_class() -> @Objc2Runtime.Class?
+pub fn SFSafariExtensionHandler::superclass() -> @Objc2Runtime.Class
+pub fn SFSafariExtensionHandler::tap(Self, (Self) -> Unit) -> Self
+pub fn SFSafariExtensionHandler::to_string(Self) -> String
+pub fn SFSafariExtensionHandler::use_stored_accessor() -> Bool
+pub fn SFSafariExtensionHandler::version() -> Int64
+pub impl Eq for SFSafariExtensionHandler
+pub impl Hash for SFSafariExtensionHandler
+pub impl Show for SFSafariExtensionHandler
+pub impl @Foundation.IsNSObject for SFSafariExtensionHandler
+pub impl @Objc2Runtime.ObjCObject for SFSafariExtensionHandler
+pub impl IsSFSafariExtensionHandler for SFSafariExtensionHandler
+
+pub struct SFSafariExtensionHandling(@Objc2Runtime.Object)
+pub fn SFSafariExtensionHandling::additional_request_headers_for_url(Self, @Foundation.NSURL, (@Foundation.NSDictionary?) -> Unit) -> Unit
+pub async fn SFSafariExtensionHandling::additional_request_headers_for_url_async(Self, @Foundation.NSURL) -> @Foundation.NSDictionary? raise @Objc2Runtime.CocoaError
+pub fn SFSafariExtensionHandling::additional_request_headers_for_url_raw(Self, @Foundation.NSURL, @Objc2Runtime.Block) -> Unit
+pub fn SFSafariExtensionHandling::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SFSafariExtensionHandling::as_object(Self) -> @Objc2Runtime.Object
+pub fn SFSafariExtensionHandling::as_sfsafariextensionhandling(Self) -> Self
+pub fn[S : @Objc2Runtime.ObjCObject] SFSafariExtensionHandling::cast(S) -> Self?
+pub fn[S : @Foundation.ToNSString] SFSafariExtensionHandling::content_blocker_with_identifier(Self, S, blocked_resources_with_urls~ : @Foundation.NSArrayOf[@Foundation.NSURL], on_page~ : SFSafariPage) -> Unit
+pub fn[S : @Foundation.ToNSString] SFSafariExtensionHandling::context_menu_item_selected_with_command(Self, S, in_page~ : SFSafariPage, user_info? : @Foundation.NSDictionary) -> Unit
+pub fn SFSafariExtensionHandling::equal(Self, Self) -> Bool
+pub fn SFSafariExtensionHandling::from_object(@Objc2Runtime.Object) -> Self
+pub fn SFSafariExtensionHandling::hash(Self) -> Int32
+pub fn SFSafariExtensionHandling::hash_combine(Self, Hasher) -> Unit
+pub fn[S : @Foundation.ToNSString] SFSafariExtensionHandling::message_received_from_containing_app_with_name(Self, S, user_info? : @Foundation.NSDictionary) -> Unit
+pub fn[S : @Foundation.ToNSString] SFSafariExtensionHandling::message_received_with_name(Self, S, from_page~ : SFSafariPage, user_info? : @Foundation.NSDictionary) -> Unit
+pub fn SFSafariExtensionHandling::not_equal(Self, Self) -> Bool
+pub fn SFSafariExtensionHandling::on_additional_request_headers_for_url(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSURL, (@Foundation.NSDictionary?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn SFSafariExtensionHandling::on_content_blocker_with_identifier(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSString, @Foundation.NSArray, SFSafariPage) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn SFSafariExtensionHandling::on_context_menu_item_selected_with_command(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSString, SFSafariPage, @Foundation.NSDictionary?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn SFSafariExtensionHandling::on_message_received_from_containing_app_with_name(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSString, @Foundation.NSDictionary?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn SFSafariExtensionHandling::on_message_received_with_name(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSString, SFSafariPage, @Foundation.NSDictionary?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn SFSafariExtensionHandling::on_popover_did_close_in_window(@Objc2Runtime.ClassDecl, (Self, SFSafariWindow) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn SFSafariExtensionHandling::on_popover_view_controller(@Objc2Runtime.ClassDecl, (Self) -> SFSafariExtensionViewController?) -> @Objc2Runtime.ClassDecl
+pub fn SFSafariExtensionHandling::on_popover_will_show_in_window(@Objc2Runtime.ClassDecl, (Self, SFSafariWindow) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn SFSafariExtensionHandling::on_toolbar_item_clicked_in_window(@Objc2Runtime.ClassDecl, (Self, SFSafariWindow) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn SFSafariExtensionHandling::on_validate_context_menu_item_with_command(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSString, SFSafariPage, @Foundation.NSDictionary?, (Bool, @Foundation.NSString?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn SFSafariExtensionHandling::on_validate_toolbar_item_in_window(@Objc2Runtime.ClassDecl, (Self, SFSafariWindow, (Bool, @Foundation.NSString?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn SFSafariExtensionHandling::on_will_navigate_to_url(@Objc2Runtime.ClassDecl, (Self, SFSafariPage, @Foundation.NSURL?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn SFSafariExtensionHandling::output(Self, &Logger) -> Unit
+pub fn SFSafariExtensionHandling::page(Self, SFSafariPage, will_navigate_to_url? : @Foundation.NSURL) -> Unit
+pub fn SFSafariExtensionHandling::popover_did_close_in_window(Self, SFSafariWindow) -> Unit
+pub fn SFSafariExtensionHandling::popover_view_controller(Self) -> SFSafariExtensionViewController
+pub fn SFSafariExtensionHandling::popover_will_show_in_window(Self, SFSafariWindow) -> Unit
+pub fn SFSafariExtensionHandling::static_class() -> @Objc2Runtime.Class?
+pub fn SFSafariExtensionHandling::tap(Self, (Self) -> Unit) -> Self
+pub fn SFSafariExtensionHandling::to_string(Self) -> String
+pub fn SFSafariExtensionHandling::toolbar_item_clicked_in_window(Self, SFSafariWindow) -> Unit
+pub fn[S : @Foundation.ToNSString] SFSafariExtensionHandling::validate_context_menu_item_with_command(Self, S, in_page~ : SFSafariPage, user_info~ : @Foundation.NSDictionary?, validation_handler~ : (Bool, @Foundation.NSString?) -> Unit) -> Unit
+pub fn[S : @Foundation.ToNSString] SFSafariExtensionHandling::validate_context_menu_item_with_command_raw(Self, S, in_page~ : SFSafariPage, user_info~ : @Foundation.NSDictionary?, validation_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn SFSafariExtensionHandling::validate_toolbar_item_in_window(Self, SFSafariWindow, validation_handler~ : (Bool, @Foundation.NSString) -> Unit) -> Unit
+pub fn SFSafariExtensionHandling::validate_toolbar_item_in_window_raw(Self, SFSafariWindow, validation_handler~ : @Objc2Runtime.Block) -> Unit
+pub impl Eq for SFSafariExtensionHandling
+pub impl Hash for SFSafariExtensionHandling
+pub impl Show for SFSafariExtensionHandling
+pub impl @Objc2Runtime.ObjCObject for SFSafariExtensionHandling
+pub impl IsSFSafariExtensionHandling for SFSafariExtensionHandling
+
+pub struct SFSafariExtensionManager(@Objc2Runtime.Object)
+pub fn SFSafariExtensionManager::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn SFSafariExtensionManager::access_instance_variables_directly_available() -> Bool
+pub fn SFSafariExtensionManager::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SFSafariExtensionManager::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn SFSafariExtensionManager::alloc_available() -> Bool
+pub fn SFSafariExtensionManager::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SFSafariExtensionManager::as_object(Self) -> @Objc2Runtime.Object
+pub fn SFSafariExtensionManager::as_sfsafariextensionmanager(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SFSafariExtensionManager::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SFSafariExtensionManager::automatically_notifies_observers_for_key_available() -> Bool
+pub fn SFSafariExtensionManager::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SFSafariExtensionManager::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn SFSafariExtensionManager::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SFSafariExtensionManager::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] SFSafariExtensionManager::cast(S) -> Self?
+pub fn SFSafariExtensionManager::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SFSafariExtensionManager::class_available() -> Bool
+pub fn SFSafariExtensionManager::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn SFSafariExtensionManager::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn SFSafariExtensionManager::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SFSafariExtensionManager::class_for_keyed_unarchiver_available() -> Bool
+pub fn SFSafariExtensionManager::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SFSafariExtensionManager::conforms_to_protocol_available() -> Bool
+pub fn SFSafariExtensionManager::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn SFSafariExtensionManager::debug_description_available() -> Bool
+pub fn SFSafariExtensionManager::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn SFSafariExtensionManager::description_available() -> Bool
+pub fn SFSafariExtensionManager::equal(Self, Self) -> Bool
+pub fn SFSafariExtensionManager::from_object(@Objc2Runtime.Object) -> Self
+pub fn[S : @Foundation.ToNSString] SFSafariExtensionManager::get_state_of_extension_with_identifier(S, (SFSafariExtensionState?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn[S : @Foundation.ToNSString] SFSafariExtensionManager::get_state_of_extension_with_identifier_async(S) -> SFSafariExtensionState? raise @Objc2Runtime.CocoaError
+pub fn SFSafariExtensionManager::get_state_of_extension_with_identifier_async_available() -> Bool
+pub fn[S : @Foundation.ToNSString] SFSafariExtensionManager::get_state_of_extension_with_identifier_raw(S, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SFSafariExtensionManager::get_state_of_extension_with_identifier_raw_available() -> Bool
+pub fn[S : @Foundation.ToNSString] SFSafariExtensionManager::get_state_of_safari_extension_with_identifier(S, (SFSafariExtensionState?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn[S : @Foundation.ToNSString] SFSafariExtensionManager::get_state_of_safari_extension_with_identifier_async(S) -> SFSafariExtensionState? raise @Objc2Runtime.CocoaError
+pub fn SFSafariExtensionManager::get_state_of_safari_extension_with_identifier_async_available() -> Bool
+pub fn[S : @Foundation.ToNSString] SFSafariExtensionManager::get_state_of_safari_extension_with_identifier_raw(S, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SFSafariExtensionManager::get_state_of_safari_extension_with_identifier_raw_available() -> Bool
+pub fn SFSafariExtensionManager::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn SFSafariExtensionManager::hash_available() -> Bool
+pub fn SFSafariExtensionManager::hash_combine(Self, Hasher) -> Unit
+pub fn SFSafariExtensionManager::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn SFSafariExtensionManager::initialize_available() -> Bool
+pub fn SFSafariExtensionManager::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn SFSafariExtensionManager::instance_method_signature_for_selector_available() -> Bool
+pub fn SFSafariExtensionManager::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SFSafariExtensionManager::instances_respond_to_selector_available() -> Bool
+pub fn SFSafariExtensionManager::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SFSafariExtensionManager::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] SFSafariExtensionManager::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn SFSafariExtensionManager::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn SFSafariExtensionManager::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn SFSafariExtensionManager::load_available() -> Bool
+pub fn SFSafariExtensionManager::not_equal(Self, Self) -> Bool
+pub fn SFSafariExtensionManager::output(Self, &Logger) -> Unit
+pub fn SFSafariExtensionManager::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SFSafariExtensionManager::resolve_class_method_available() -> Bool
+pub fn SFSafariExtensionManager::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SFSafariExtensionManager::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] SFSafariExtensionManager::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SFSafariExtensionManager::set_keys_available() -> Bool
+pub fn SFSafariExtensionManager::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SFSafariExtensionManager::set_version_available() -> Bool
+pub fn SFSafariExtensionManager::static_class() -> @Objc2Runtime.Class?
+pub fn SFSafariExtensionManager::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SFSafariExtensionManager::superclass_available() -> Bool
+pub fn SFSafariExtensionManager::tap(Self, (Self) -> Unit) -> Self
+pub fn SFSafariExtensionManager::to_string(Self) -> String
+pub fn SFSafariExtensionManager::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn SFSafariExtensionManager::use_stored_accessor_available() -> Bool
+pub fn SFSafariExtensionManager::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn SFSafariExtensionManager::version_available() -> Bool
+pub impl Eq for SFSafariExtensionManager
+pub impl Hash for SFSafariExtensionManager
+pub impl Show for SFSafariExtensionManager
+pub impl @Foundation.IsNSObject for SFSafariExtensionManager
+pub impl @Objc2Runtime.ObjCObject for SFSafariExtensionManager
+pub impl IsSFSafariExtensionManager for SFSafariExtensionManager
+
+pub struct SFSafariExtensionState(@Objc2Runtime.Object)
+pub fn SFSafariExtensionState::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn SFSafariExtensionState::access_instance_variables_directly_available() -> Bool
+pub fn SFSafariExtensionState::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SFSafariExtensionState::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn SFSafariExtensionState::alloc_available() -> Bool
+pub fn SFSafariExtensionState::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SFSafariExtensionState::as_object(Self) -> @Objc2Runtime.Object
+pub fn SFSafariExtensionState::as_sfsafariextensionstate(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SFSafariExtensionState::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SFSafariExtensionState::automatically_notifies_observers_for_key_available() -> Bool
+pub fn SFSafariExtensionState::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SFSafariExtensionState::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn SFSafariExtensionState::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SFSafariExtensionState::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] SFSafariExtensionState::cast(S) -> Self?
+pub fn SFSafariExtensionState::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SFSafariExtensionState::class_available() -> Bool
+pub fn SFSafariExtensionState::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn SFSafariExtensionState::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn SFSafariExtensionState::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SFSafariExtensionState::class_for_keyed_unarchiver_available() -> Bool
+pub fn SFSafariExtensionState::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SFSafariExtensionState::conforms_to_protocol_available() -> Bool
+pub fn SFSafariExtensionState::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn SFSafariExtensionState::debug_description_available() -> Bool
+pub fn SFSafariExtensionState::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn SFSafariExtensionState::description_available() -> Bool
+pub fn SFSafariExtensionState::equal(Self, Self) -> Bool
+pub fn SFSafariExtensionState::from_object(@Objc2Runtime.Object) -> Self
+pub fn SFSafariExtensionState::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn SFSafariExtensionState::hash_available() -> Bool
+pub fn SFSafariExtensionState::hash_combine(Self, Hasher) -> Unit
+pub fn SFSafariExtensionState::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn SFSafariExtensionState::init_available() -> Bool
+pub fn SFSafariExtensionState::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn SFSafariExtensionState::initialize_available() -> Bool
+pub fn SFSafariExtensionState::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn SFSafariExtensionState::instance_method_signature_for_selector_available() -> Bool
+pub fn SFSafariExtensionState::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SFSafariExtensionState::instances_respond_to_selector_available() -> Bool
+pub fn SFSafariExtensionState::is_enabled(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SFSafariExtensionState::is_enabled_available() -> Bool
+pub fn SFSafariExtensionState::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SFSafariExtensionState::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] SFSafariExtensionState::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn SFSafariExtensionState::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn SFSafariExtensionState::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn SFSafariExtensionState::load_available() -> Bool
+pub fn SFSafariExtensionState::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn SFSafariExtensionState::new_available() -> Bool
+pub fn SFSafariExtensionState::not_equal(Self, Self) -> Bool
+pub fn SFSafariExtensionState::output(Self, &Logger) -> Unit
+pub fn SFSafariExtensionState::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SFSafariExtensionState::resolve_class_method_available() -> Bool
+pub fn SFSafariExtensionState::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SFSafariExtensionState::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] SFSafariExtensionState::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SFSafariExtensionState::set_keys_available() -> Bool
+pub fn SFSafariExtensionState::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SFSafariExtensionState::set_version_available() -> Bool
+pub fn SFSafariExtensionState::static_class() -> @Objc2Runtime.Class?
+pub fn SFSafariExtensionState::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SFSafariExtensionState::superclass_available() -> Bool
+pub fn SFSafariExtensionState::tap(Self, (Self) -> Unit) -> Self
+pub fn SFSafariExtensionState::to_string(Self) -> String
+pub fn SFSafariExtensionState::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn SFSafariExtensionState::use_stored_accessor_available() -> Bool
+pub fn SFSafariExtensionState::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn SFSafariExtensionState::version_available() -> Bool
+pub impl Eq for SFSafariExtensionState
+pub impl Hash for SFSafariExtensionState
+pub impl Show for SFSafariExtensionState
+pub impl @Foundation.IsNSObject for SFSafariExtensionState
+pub impl @Objc2Runtime.ObjCObject for SFSafariExtensionState
+pub impl IsSFSafariExtensionState for SFSafariExtensionState
+
+pub struct SFSafariExtensionViewController(@Objc2Runtime.Object)
+pub fn SFSafariExtensionViewController::access_instance_variables_directly() -> Bool
+pub fn SFSafariExtensionViewController::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SFSafariExtensionViewController::alloc() -> Self
+pub fn SFSafariExtensionViewController::alloc_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn SFSafariExtensionViewController::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SFSafariExtensionViewController::as_nsresponder(Self) -> @AppKit.NSResponder
+pub fn SFSafariExtensionViewController::as_nsviewcontroller(Self) -> @AppKit.NSViewController
+pub fn SFSafariExtensionViewController::as_object(Self) -> @Objc2Runtime.Object
+pub fn SFSafariExtensionViewController::as_sfsafariextensionviewcontroller(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SFSafariExtensionViewController::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SFSafariExtensionViewController::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SFSafariExtensionViewController::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SFSafariExtensionViewController::cast(S) -> Self?
+pub fn SFSafariExtensionViewController::class() -> @Objc2Runtime.Class
+pub fn SFSafariExtensionViewController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SFSafariExtensionViewController::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SFSafariExtensionViewController::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SFSafariExtensionViewController::debug_description() -> String?
+pub fn SFSafariExtensionViewController::description() -> String?
+pub fn SFSafariExtensionViewController::dismiss_popover(Self) -> Unit
+pub fn SFSafariExtensionViewController::equal(Self, Self) -> Bool
+pub fn SFSafariExtensionViewController::from_object(@Objc2Runtime.Object) -> Self
+pub fn SFSafariExtensionViewController::hash() -> UInt64
+pub fn SFSafariExtensionViewController::hash_combine(Self, Hasher) -> Unit
+pub fn SFSafariExtensionViewController::init(Self) -> Self
+pub fn SFSafariExtensionViewController::init_with_coder(Self, @Foundation.NSCoder) -> Self?
+pub fn SFSafariExtensionViewController::init_with_nib_name(Self, nib_name_or_nil? : @Foundation.NSString, bundle? : @Foundation.NSBundle) -> Self
+pub fn SFSafariExtensionViewController::initialize() -> Unit
+pub fn SFSafariExtensionViewController::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SFSafariExtensionViewController::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SFSafariExtensionViewController::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SFSafariExtensionViewController::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SFSafariExtensionViewController::load() -> Unit
+pub fn SFSafariExtensionViewController::mtm(Self) -> @Objc2Runtime.MainThreadMarker
+pub fn SFSafariExtensionViewController::new() -> Self
+pub fn SFSafariExtensionViewController::new_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn SFSafariExtensionViewController::new_with_coder(@Foundation.NSCoder) -> Self?
+pub fn SFSafariExtensionViewController::new_with_nib_name(nib_name_or_nil? : @Foundation.NSString, bundle? : @Foundation.NSBundle) -> Self
+pub fn SFSafariExtensionViewController::not_equal(Self, Self) -> Bool
+pub fn SFSafariExtensionViewController::output(Self, &Logger) -> Unit
+pub fn SFSafariExtensionViewController::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SFSafariExtensionViewController::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] SFSafariExtensionViewController::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SFSafariExtensionViewController::set_version(Int64) -> Unit
+pub fn SFSafariExtensionViewController::static_class() -> @Objc2Runtime.Class?
+pub fn SFSafariExtensionViewController::superclass() -> @Objc2Runtime.Class
+pub fn SFSafariExtensionViewController::tap(Self, (Self) -> Unit) -> Self
+pub fn SFSafariExtensionViewController::to_string(Self) -> String
+pub fn SFSafariExtensionViewController::use_stored_accessor() -> Bool
+pub fn SFSafariExtensionViewController::version() -> Int64
+pub impl Eq for SFSafariExtensionViewController
+pub impl Hash for SFSafariExtensionViewController
+pub impl Show for SFSafariExtensionViewController
+pub impl @AppKit.IsNSResponder for SFSafariExtensionViewController
+pub impl @AppKit.IsNSViewController for SFSafariExtensionViewController
+pub impl @Foundation.IsNSObject for SFSafariExtensionViewController
+pub impl @Objc2Runtime.MainThreadOnly for SFSafariExtensionViewController
+pub impl @Objc2Runtime.ObjCObject for SFSafariExtensionViewController
+pub impl IsSFSafariExtensionViewController for SFSafariExtensionViewController
+
+pub struct SFSafariPage(@Objc2Runtime.Object)
+pub fn SFSafariPage::access_instance_variables_directly() -> Bool
+pub fn SFSafariPage::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SFSafariPage::alloc() -> Self
+pub fn SFSafariPage::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SFSafariPage::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn SFSafariPage::as_object(Self) -> @Objc2Runtime.Object
+pub fn SFSafariPage::as_sfsafaripage(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SFSafariPage::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SFSafariPage::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SFSafariPage::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SFSafariPage::cast(S) -> Self?
+pub fn SFSafariPage::class() -> @Objc2Runtime.Class
+pub fn SFSafariPage::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SFSafariPage::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SFSafariPage::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SFSafariPage::debug_description() -> String?
+pub fn SFSafariPage::description() -> String?
+pub fn[S : @Foundation.ToNSString] SFSafariPage::dispatch_message_to_script_with_name(Self, S, user_info? : @Foundation.NSDictionary) -> Unit
+pub fn SFSafariPage::equal(Self, Self) -> Bool
+pub fn SFSafariPage::from_object(@Objc2Runtime.Object) -> Self
+pub fn SFSafariPage::get_containing_tab(Self, (SFSafariTab) -> Unit) -> Unit
+pub async fn SFSafariPage::get_containing_tab_async(Self) -> SFSafariTab? raise @Objc2Runtime.CocoaError
+pub fn SFSafariPage::get_containing_tab_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn SFSafariPage::get_page_properties(Self, (SFSafariPageProperties?) -> Unit) -> Unit
+pub async fn SFSafariPage::get_page_properties_async(Self) -> SFSafariPageProperties? raise @Objc2Runtime.CocoaError
+pub fn SFSafariPage::get_page_properties_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn SFSafariPage::get_screenshot_of_visible_area(Self, (@AppKit.NSImage?) -> Unit) -> Unit
+pub async fn SFSafariPage::get_screenshot_of_visible_area_async(Self) -> @AppKit.NSImage? raise @Objc2Runtime.CocoaError
+pub fn SFSafariPage::get_screenshot_of_visible_area_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn SFSafariPage::hash() -> UInt64
+pub fn SFSafariPage::hash_combine(Self, Hasher) -> Unit
+pub fn SFSafariPage::initialize() -> Unit
+pub fn SFSafariPage::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SFSafariPage::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SFSafariPage::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SFSafariPage::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SFSafariPage::load() -> Unit
+pub fn SFSafariPage::not_equal(Self, Self) -> Bool
+pub fn SFSafariPage::output(Self, &Logger) -> Unit
+pub fn SFSafariPage::reload(Self) -> Unit
+pub fn SFSafariPage::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SFSafariPage::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] SFSafariPage::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SFSafariPage::set_version(Int64) -> Unit
+pub fn SFSafariPage::static_class() -> @Objc2Runtime.Class?
+pub fn SFSafariPage::superclass() -> @Objc2Runtime.Class
+pub fn SFSafariPage::supports_secure_coding() -> Bool
+pub fn SFSafariPage::tap(Self, (Self) -> Unit) -> Self
+pub fn SFSafariPage::to_string(Self) -> String
+pub fn SFSafariPage::use_stored_accessor() -> Bool
+pub fn SFSafariPage::version() -> Int64
+pub impl Eq for SFSafariPage
+pub impl Hash for SFSafariPage
+pub impl Show for SFSafariPage
+pub impl @Foundation.IsNSObject for SFSafariPage
+pub impl @Objc2Runtime.ObjCObject for SFSafariPage
+pub impl IsSFSafariPage for SFSafariPage
+
+pub struct SFSafariPageProperties(@Objc2Runtime.Object)
+pub fn SFSafariPageProperties::access_instance_variables_directly() -> Bool
+pub fn SFSafariPageProperties::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SFSafariPageProperties::alloc() -> Self
+pub fn SFSafariPageProperties::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SFSafariPageProperties::as_object(Self) -> @Objc2Runtime.Object
+pub fn SFSafariPageProperties::as_sfsafaripageproperties(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SFSafariPageProperties::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SFSafariPageProperties::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SFSafariPageProperties::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SFSafariPageProperties::cast(S) -> Self?
+pub fn SFSafariPageProperties::class() -> @Objc2Runtime.Class
+pub fn SFSafariPageProperties::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SFSafariPageProperties::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SFSafariPageProperties::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SFSafariPageProperties::debug_description() -> String?
+pub fn SFSafariPageProperties::description() -> String?
+pub fn SFSafariPageProperties::equal(Self, Self) -> Bool
+pub fn SFSafariPageProperties::from_object(@Objc2Runtime.Object) -> Self
+pub fn SFSafariPageProperties::hash() -> UInt64
+pub fn SFSafariPageProperties::hash_combine(Self, Hasher) -> Unit
+pub fn SFSafariPageProperties::init(Self) -> Self
+pub fn SFSafariPageProperties::initialize() -> Unit
+pub fn SFSafariPageProperties::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SFSafariPageProperties::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SFSafariPageProperties::is_active(Self) -> Bool
+pub fn SFSafariPageProperties::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SFSafariPageProperties::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SFSafariPageProperties::load() -> Unit
+pub fn SFSafariPageProperties::new() -> Self
+pub fn SFSafariPageProperties::not_equal(Self, Self) -> Bool
+pub fn SFSafariPageProperties::output(Self, &Logger) -> Unit
+pub fn SFSafariPageProperties::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SFSafariPageProperties::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] SFSafariPageProperties::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SFSafariPageProperties::set_version(Int64) -> Unit
+pub fn SFSafariPageProperties::static_class() -> @Objc2Runtime.Class?
+pub fn SFSafariPageProperties::superclass() -> @Objc2Runtime.Class
+pub fn SFSafariPageProperties::tap(Self, (Self) -> Unit) -> Self
+pub fn SFSafariPageProperties::title(Self) -> String?
+pub fn SFSafariPageProperties::to_string(Self) -> String
+pub fn SFSafariPageProperties::url(Self) -> @Foundation.NSURL?
+pub fn SFSafariPageProperties::use_stored_accessor() -> Bool
+pub fn SFSafariPageProperties::uses_private_browsing(Self) -> Bool
+pub fn SFSafariPageProperties::version() -> Int64
+pub impl Eq for SFSafariPageProperties
+pub impl Hash for SFSafariPageProperties
+pub impl Show for SFSafariPageProperties
+pub impl @Foundation.IsNSObject for SFSafariPageProperties
+pub impl @Objc2Runtime.ObjCObject for SFSafariPageProperties
+pub impl IsSFSafariPageProperties for SFSafariPageProperties
+
+pub struct SFSafariSettings(@Objc2Runtime.Object)
+pub fn SFSafariSettings::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn SFSafariSettings::access_instance_variables_directly_available() -> Bool
+pub fn SFSafariSettings::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SFSafariSettings::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn SFSafariSettings::alloc_available() -> Bool
+pub fn SFSafariSettings::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SFSafariSettings::as_object(Self) -> @Objc2Runtime.Object
+pub fn SFSafariSettings::as_sfsafarisettings(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SFSafariSettings::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SFSafariSettings::automatically_notifies_observers_for_key_available() -> Bool
+pub fn SFSafariSettings::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SFSafariSettings::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn SFSafariSettings::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SFSafariSettings::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] SFSafariSettings::cast(S) -> Self?
+pub fn SFSafariSettings::check_auto_fill_user_names_and_passwords_enabled((Bool, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn SFSafariSettings::check_auto_fill_user_names_and_passwords_enabled_async() -> Bool raise @Objc2Runtime.CocoaError
+pub fn SFSafariSettings::check_auto_fill_user_names_and_passwords_enabled_async_available() -> Bool
+pub fn SFSafariSettings::check_auto_fill_user_names_and_passwords_enabled_raw(@Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SFSafariSettings::check_auto_fill_user_names_and_passwords_enabled_raw_available() -> Bool
+pub fn SFSafariSettings::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SFSafariSettings::class_available() -> Bool
+pub fn SFSafariSettings::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn SFSafariSettings::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn SFSafariSettings::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SFSafariSettings::class_for_keyed_unarchiver_available() -> Bool
+pub fn SFSafariSettings::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SFSafariSettings::conforms_to_protocol_available() -> Bool
+pub fn SFSafariSettings::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn SFSafariSettings::debug_description_available() -> Bool
+pub fn SFSafariSettings::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn SFSafariSettings::description_available() -> Bool
+pub fn SFSafariSettings::equal(Self, Self) -> Bool
+pub fn SFSafariSettings::from_object(@Objc2Runtime.Object) -> Self
+pub fn SFSafariSettings::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn SFSafariSettings::hash_available() -> Bool
+pub fn SFSafariSettings::hash_combine(Self, Hasher) -> Unit
+pub fn SFSafariSettings::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn SFSafariSettings::initialize_available() -> Bool
+pub fn SFSafariSettings::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn SFSafariSettings::instance_method_signature_for_selector_available() -> Bool
+pub fn SFSafariSettings::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SFSafariSettings::instances_respond_to_selector_available() -> Bool
+pub fn SFSafariSettings::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SFSafariSettings::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] SFSafariSettings::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn SFSafariSettings::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn SFSafariSettings::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn SFSafariSettings::load_available() -> Bool
+pub fn SFSafariSettings::not_equal(Self, Self) -> Bool
+pub fn SFSafariSettings::open_export_browsing_data_settings((@Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn SFSafariSettings::open_export_browsing_data_settings_async() -> Unit raise @Objc2Runtime.CocoaError
+pub fn SFSafariSettings::open_export_browsing_data_settings_async_available() -> Bool
+pub fn SFSafariSettings::open_export_browsing_data_settings_raw(@Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SFSafariSettings::open_export_browsing_data_settings_raw_available() -> Bool
+pub fn SFSafariSettings::open_extensions_settings_for_identifiers(@Foundation.NSArrayOf[@Foundation.NSString], (@Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn SFSafariSettings::open_extensions_settings_for_identifiers_async(@Foundation.NSArrayOf[@Foundation.NSString]) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SFSafariSettings::open_extensions_settings_for_identifiers_async_available() -> Bool
+pub fn SFSafariSettings::open_extensions_settings_for_identifiers_raw(@Foundation.NSArrayOf[@Foundation.NSString], @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SFSafariSettings::open_extensions_settings_for_identifiers_raw_available() -> Bool
+pub fn SFSafariSettings::output(Self, &Logger) -> Unit
+pub fn SFSafariSettings::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SFSafariSettings::resolve_class_method_available() -> Bool
+pub fn SFSafariSettings::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SFSafariSettings::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] SFSafariSettings::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SFSafariSettings::set_keys_available() -> Bool
+pub fn SFSafariSettings::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SFSafariSettings::set_version_available() -> Bool
+pub fn SFSafariSettings::static_class() -> @Objc2Runtime.Class?
+pub fn SFSafariSettings::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SFSafariSettings::superclass_available() -> Bool
+pub fn SFSafariSettings::tap(Self, (Self) -> Unit) -> Self
+pub fn SFSafariSettings::to_string(Self) -> String
+pub fn SFSafariSettings::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn SFSafariSettings::use_stored_accessor_available() -> Bool
+pub fn SFSafariSettings::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn SFSafariSettings::version_available() -> Bool
+pub impl Eq for SFSafariSettings
+pub impl Hash for SFSafariSettings
+pub impl Show for SFSafariSettings
+pub impl @Foundation.IsNSObject for SFSafariSettings
+pub impl @Objc2Runtime.ObjCObject for SFSafariSettings
+pub impl IsSFSafariSettings for SFSafariSettings
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct SFSafariSettingsError(Int64)
+pub fn SFSafariSettingsError::compare(Self, Self) -> Int32
+pub fn SFSafariSettingsError::equal(Self, Self) -> Bool
+pub fn SFSafariSettingsError::failed() -> Self
+pub fn SFSafariSettingsError::from_raw(Int64) -> Self
+pub fn SFSafariSettingsError::hash(Self) -> Int32
+pub fn SFSafariSettingsError::hash_combine(Self, Hasher) -> Unit
+pub fn SFSafariSettingsError::not_allowed() -> Self
+pub fn SFSafariSettingsError::not_equal(Self, Self) -> Bool
+pub fn SFSafariSettingsError::op_ge(Self, Self) -> Bool
+pub fn SFSafariSettingsError::op_gt(Self, Self) -> Bool
+pub fn SFSafariSettingsError::op_le(Self, Self) -> Bool
+pub fn SFSafariSettingsError::op_lt(Self, Self) -> Bool
+pub fn SFSafariSettingsError::output(Self, &Logger) -> Unit
+pub fn SFSafariSettingsError::to_raw(Self) -> Int64
+pub fn SFSafariSettingsError::to_repr(Self) -> @debug.Repr
+pub fn SFSafariSettingsError::to_string(Self) -> String
+pub impl Show for SFSafariSettingsError
+pub impl @Objc2Runtime.CEnum for SFSafariSettingsError
+
+pub struct SFSafariTab(@Objc2Runtime.Object)
+pub fn SFSafariTab::access_instance_variables_directly() -> Bool
+pub fn SFSafariTab::activate(Self, () -> Unit) -> Unit
+pub async fn SFSafariTab::activate_async(Self) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SFSafariTab::activate_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn SFSafariTab::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SFSafariTab::alloc() -> Self
+pub fn SFSafariTab::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SFSafariTab::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn SFSafariTab::as_object(Self) -> @Objc2Runtime.Object
+pub fn SFSafariTab::as_sfsafaritab(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SFSafariTab::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SFSafariTab::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SFSafariTab::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SFSafariTab::cast(S) -> Self?
+pub fn SFSafariTab::class() -> @Objc2Runtime.Class
+pub fn SFSafariTab::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SFSafariTab::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SFSafariTab::close(Self) -> Unit
+pub fn SFSafariTab::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SFSafariTab::debug_description() -> String?
+pub fn SFSafariTab::description() -> String?
+pub fn SFSafariTab::equal(Self, Self) -> Bool
+pub fn SFSafariTab::from_object(@Objc2Runtime.Object) -> Self
+pub fn SFSafariTab::get_active_page(Self, (SFSafariPage?) -> Unit) -> Unit
+pub async fn SFSafariTab::get_active_page_async(Self) -> SFSafariPage? raise @Objc2Runtime.CocoaError
+pub fn SFSafariTab::get_active_page_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn SFSafariTab::get_containing_window(Self, (SFSafariWindow?) -> Unit) -> Unit
+pub async fn SFSafariTab::get_containing_window_async(Self) -> SFSafariWindow? raise @Objc2Runtime.CocoaError
+pub fn SFSafariTab::get_containing_window_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn SFSafariTab::get_pages(Self, (@Foundation.NSArray?) -> Unit) -> Unit
+pub async fn SFSafariTab::get_pages_async(Self) -> @Foundation.NSArray? raise @Objc2Runtime.CocoaError
+pub fn SFSafariTab::get_pages_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn SFSafariTab::hash() -> UInt64
+pub fn SFSafariTab::hash_combine(Self, Hasher) -> Unit
+pub fn SFSafariTab::initialize() -> Unit
+pub fn SFSafariTab::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SFSafariTab::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SFSafariTab::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SFSafariTab::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SFSafariTab::load() -> Unit
+pub fn SFSafariTab::navigate_to_url(Self, @Foundation.NSURL) -> Unit
+pub fn SFSafariTab::not_equal(Self, Self) -> Bool
+pub fn SFSafariTab::output(Self, &Logger) -> Unit
+pub fn SFSafariTab::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SFSafariTab::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] SFSafariTab::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SFSafariTab::set_version(Int64) -> Unit
+pub fn SFSafariTab::static_class() -> @Objc2Runtime.Class?
+pub fn SFSafariTab::superclass() -> @Objc2Runtime.Class
+pub fn SFSafariTab::supports_secure_coding() -> Bool
+pub fn SFSafariTab::tap(Self, (Self) -> Unit) -> Self
+pub fn SFSafariTab::to_string(Self) -> String
+pub fn SFSafariTab::use_stored_accessor() -> Bool
+pub fn SFSafariTab::version() -> Int64
+pub impl Eq for SFSafariTab
+pub impl Hash for SFSafariTab
+pub impl Show for SFSafariTab
+pub impl @Foundation.IsNSObject for SFSafariTab
+pub impl @Objc2Runtime.ObjCObject for SFSafariTab
+pub impl IsSFSafariTab for SFSafariTab
+
+pub struct SFSafariToolbarItem(@Objc2Runtime.Object)
+pub fn SFSafariToolbarItem::access_instance_variables_directly() -> Bool
+pub fn SFSafariToolbarItem::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SFSafariToolbarItem::alloc() -> Self
+pub fn SFSafariToolbarItem::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SFSafariToolbarItem::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn SFSafariToolbarItem::as_object(Self) -> @Objc2Runtime.Object
+pub fn SFSafariToolbarItem::as_sfsafaritoolbaritem(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SFSafariToolbarItem::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SFSafariToolbarItem::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SFSafariToolbarItem::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SFSafariToolbarItem::cast(S) -> Self?
+pub fn SFSafariToolbarItem::class() -> @Objc2Runtime.Class
+pub fn SFSafariToolbarItem::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SFSafariToolbarItem::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SFSafariToolbarItem::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SFSafariToolbarItem::debug_description() -> String?
+pub fn SFSafariToolbarItem::description() -> String?
+pub fn SFSafariToolbarItem::equal(Self, Self) -> Bool
+pub fn SFSafariToolbarItem::from_object(@Objc2Runtime.Object) -> Self
+pub fn SFSafariToolbarItem::hash() -> UInt64
+pub fn SFSafariToolbarItem::hash_combine(Self, Hasher) -> Unit
+pub fn SFSafariToolbarItem::initialize() -> Unit
+pub fn SFSafariToolbarItem::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SFSafariToolbarItem::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SFSafariToolbarItem::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SFSafariToolbarItem::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SFSafariToolbarItem::load() -> Unit
+pub fn SFSafariToolbarItem::not_equal(Self, Self) -> Bool
+pub fn SFSafariToolbarItem::output(Self, &Logger) -> Unit
+pub fn SFSafariToolbarItem::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SFSafariToolbarItem::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn SFSafariToolbarItem::set_badge_text(Self, @Foundation.NSString?) -> Unit
+pub fn SFSafariToolbarItem::set_enabled(Self, Bool) -> Unit
+pub fn SFSafariToolbarItem::set_enabled_with_badge_text(Self, Bool, badge_text? : @Foundation.NSString) -> Unit
+pub fn SFSafariToolbarItem::set_image(Self, @AppKit.NSImage?) -> Unit
+pub fn[S : @Foundation.ToNSString] SFSafariToolbarItem::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SFSafariToolbarItem::set_label(Self, @Foundation.NSString?) -> Unit
+pub fn SFSafariToolbarItem::set_version(Int64) -> Unit
+pub fn SFSafariToolbarItem::show_popover(Self) -> Unit
+pub fn SFSafariToolbarItem::static_class() -> @Objc2Runtime.Class?
+pub fn SFSafariToolbarItem::superclass() -> @Objc2Runtime.Class
+pub fn SFSafariToolbarItem::supports_secure_coding() -> Bool
+pub fn SFSafariToolbarItem::tap(Self, (Self) -> Unit) -> Self
+pub fn SFSafariToolbarItem::to_string(Self) -> String
+pub fn SFSafariToolbarItem::use_stored_accessor() -> Bool
+pub fn SFSafariToolbarItem::version() -> Int64
+pub impl Eq for SFSafariToolbarItem
+pub impl Hash for SFSafariToolbarItem
+pub impl Show for SFSafariToolbarItem
+pub impl @Foundation.IsNSObject for SFSafariToolbarItem
+pub impl @Objc2Runtime.ObjCObject for SFSafariToolbarItem
+pub impl IsSFSafariToolbarItem for SFSafariToolbarItem
+
+pub struct SFSafariViewController(@Objc2Runtime.Object)
+pub fn SFSafariViewController::access_instance_variables_directly() -> Bool
+pub fn SFSafariViewController::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SFSafariViewController::alloc() -> Self
+pub fn SFSafariViewController::alloc_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn SFSafariViewController::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SFSafariViewController::as_object(Self) -> @Objc2Runtime.Object
+pub fn SFSafariViewController::as_sfsafariviewcontroller(Self) -> Self
+pub fn SFSafariViewController::as_uiresponder(Self) -> @UIKit.UIResponder
+pub fn SFSafariViewController::as_uiviewcontroller(Self) -> @UIKit.UIViewController
+pub fn SFSafariViewController::attempt_rotation_to_device_orientation() -> Unit
+pub fn[S : @Foundation.ToNSString] SFSafariViewController::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SFSafariViewController::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SFSafariViewController::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SFSafariViewController::cast(S) -> Self?
+pub fn SFSafariViewController::class() -> @Objc2Runtime.Class
+pub fn SFSafariViewController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SFSafariViewController::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn[S : @Foundation.ToNSString] SFSafariViewController::clear_text_input_context_identifier(S) -> Unit
+pub fn SFSafariViewController::configuration(Self) -> SFSafariViewControllerConfiguration
+pub fn SFSafariViewController::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SFSafariViewController::debug_description() -> String?
+pub fn SFSafariViewController::delegate(Self) -> SFSafariViewControllerDelegate?
+pub fn SFSafariViewController::description() -> String?
+pub fn SFSafariViewController::dismiss_button_style(Self) -> SFSafariViewControllerDismissButtonStyle
+pub fn SFSafariViewController::equal(Self, Self) -> Bool
+pub fn SFSafariViewController::from_object(@Objc2Runtime.Object) -> Self
+pub fn SFSafariViewController::hash() -> UInt64
+pub fn SFSafariViewController::hash_combine(Self, Hasher) -> Unit
+pub fn SFSafariViewController::init_with_url(Self, @Foundation.NSURL) -> Self
+pub fn SFSafariViewController::init_with_url_configuration(Self, @Foundation.NSURL, SFSafariViewControllerConfiguration) -> Self
+pub fn SFSafariViewController::init_with_url_enters_reader_if_available(Self, @Foundation.NSURL, Bool) -> Self
+pub fn SFSafariViewController::initialize() -> Unit
+pub fn SFSafariViewController::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SFSafariViewController::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SFSafariViewController::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SFSafariViewController::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SFSafariViewController::load() -> Unit
+pub fn SFSafariViewController::mtm(Self) -> @Objc2Runtime.MainThreadMarker
+pub fn SFSafariViewController::new() -> Self
+pub fn SFSafariViewController::new_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn SFSafariViewController::new_with_url(@Foundation.NSURL) -> Self
+pub fn SFSafariViewController::new_with_url_configuration(@Foundation.NSURL, SFSafariViewControllerConfiguration) -> Self
+pub fn SFSafariViewController::new_with_url_enters_reader_if_available(@Foundation.NSURL, Bool) -> Self
+pub fn SFSafariViewController::not_equal(Self, Self) -> Bool
+pub fn SFSafariViewController::output(Self, &Logger) -> Unit
+pub fn SFSafariViewController::preferred_bar_tint_color(Self) -> @UIKit.UIColor?
+pub fn SFSafariViewController::preferred_control_tint_color(Self) -> @UIKit.UIColor?
+pub fn SFSafariViewController::prewarm_connections_to_urls(@Foundation.NSArrayOf[@Foundation.NSURL]) -> SFSafariViewControllerPrewarmingToken
+pub fn SFSafariViewController::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SFSafariViewController::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn SFSafariViewController::set_delegate(Self, SFSafariViewControllerDelegate?) -> Unit
+pub fn SFSafariViewController::set_dismiss_button_style(Self, SFSafariViewControllerDismissButtonStyle) -> Unit
+pub fn[S : @Foundation.ToNSString] SFSafariViewController::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SFSafariViewController::set_preferred_bar_tint_color(Self, @UIKit.UIColor?) -> Unit
+pub fn SFSafariViewController::set_preferred_control_tint_color(Self, @UIKit.UIColor?) -> Unit
+pub fn SFSafariViewController::set_version(Int64) -> Unit
+pub fn SFSafariViewController::static_class() -> @Objc2Runtime.Class?
+pub fn SFSafariViewController::superclass() -> @Objc2Runtime.Class
+pub fn SFSafariViewController::tap(Self, (Self) -> Unit) -> Self
+pub fn SFSafariViewController::to_string(Self) -> String
+pub fn SFSafariViewController::use_stored_accessor() -> Bool
+pub fn SFSafariViewController::version() -> Int64
+pub impl Eq for SFSafariViewController
+pub impl Hash for SFSafariViewController
+pub impl Show for SFSafariViewController
+pub impl @Foundation.IsNSObject for SFSafariViewController
+pub impl @Objc2Runtime.MainThreadOnly for SFSafariViewController
+pub impl @Objc2Runtime.ObjCObject for SFSafariViewController
+pub impl IsSFSafariViewController for SFSafariViewController
+pub impl @UIKit.IsUIResponder for SFSafariViewController
+pub impl @UIKit.IsUIViewController for SFSafariViewController
+
+pub struct SFSafariViewControllerActivityButton(@Objc2Runtime.Object)
+pub fn SFSafariViewControllerActivityButton::access_instance_variables_directly() -> Bool
+pub fn SFSafariViewControllerActivityButton::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SFSafariViewControllerActivityButton::alloc() -> Self
+pub fn SFSafariViewControllerActivityButton::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SFSafariViewControllerActivityButton::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn SFSafariViewControllerActivityButton::as_object(Self) -> @Objc2Runtime.Object
+pub fn SFSafariViewControllerActivityButton::as_sfsafariviewcontrolleractivitybutton(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SFSafariViewControllerActivityButton::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SFSafariViewControllerActivityButton::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SFSafariViewControllerActivityButton::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SFSafariViewControllerActivityButton::cast(S) -> Self?
+pub fn SFSafariViewControllerActivityButton::class() -> @Objc2Runtime.Class
+pub fn SFSafariViewControllerActivityButton::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SFSafariViewControllerActivityButton::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SFSafariViewControllerActivityButton::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SFSafariViewControllerActivityButton::debug_description() -> String?
+pub fn SFSafariViewControllerActivityButton::description() -> String?
+pub fn SFSafariViewControllerActivityButton::equal(Self, Self) -> Bool
+pub fn SFSafariViewControllerActivityButton::extension_identifier(Self) -> String?
+pub fn SFSafariViewControllerActivityButton::from_object(@Objc2Runtime.Object) -> Self
+pub fn SFSafariViewControllerActivityButton::hash() -> UInt64
+pub fn SFSafariViewControllerActivityButton::hash_combine(Self, Hasher) -> Unit
+pub fn[S : @Foundation.ToNSString] SFSafariViewControllerActivityButton::init_with_template_image(Self, @UIKit.UIImage, extension_identifier~ : S) -> Self
+pub fn SFSafariViewControllerActivityButton::initialize() -> Unit
+pub fn SFSafariViewControllerActivityButton::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SFSafariViewControllerActivityButton::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SFSafariViewControllerActivityButton::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SFSafariViewControllerActivityButton::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SFSafariViewControllerActivityButton::load() -> Unit
+pub fn[S : @Foundation.ToNSString] SFSafariViewControllerActivityButton::new_with_template_image(@UIKit.UIImage, extension_identifier~ : S) -> Self
+pub fn SFSafariViewControllerActivityButton::not_equal(Self, Self) -> Bool
+pub fn SFSafariViewControllerActivityButton::output(Self, &Logger) -> Unit
+pub fn SFSafariViewControllerActivityButton::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SFSafariViewControllerActivityButton::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] SFSafariViewControllerActivityButton::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SFSafariViewControllerActivityButton::set_version(Int64) -> Unit
+pub fn SFSafariViewControllerActivityButton::static_class() -> @Objc2Runtime.Class?
+pub fn SFSafariViewControllerActivityButton::superclass() -> @Objc2Runtime.Class
+pub fn SFSafariViewControllerActivityButton::supports_secure_coding() -> Bool
+pub fn SFSafariViewControllerActivityButton::tap(Self, (Self) -> Unit) -> Self
+pub fn SFSafariViewControllerActivityButton::template_image(Self) -> @UIKit.UIImage?
+pub fn SFSafariViewControllerActivityButton::to_string(Self) -> String
+pub fn SFSafariViewControllerActivityButton::use_stored_accessor() -> Bool
+pub fn SFSafariViewControllerActivityButton::version() -> Int64
+pub impl Eq for SFSafariViewControllerActivityButton
+pub impl Hash for SFSafariViewControllerActivityButton
+pub impl Show for SFSafariViewControllerActivityButton
+pub impl @Foundation.IsNSObject for SFSafariViewControllerActivityButton
+pub impl @Objc2Runtime.ObjCObject for SFSafariViewControllerActivityButton
+pub impl IsSFSafariViewControllerActivityButton for SFSafariViewControllerActivityButton
+
+pub struct SFSafariViewControllerConfiguration(@Objc2Runtime.Object)
+pub fn SFSafariViewControllerConfiguration::access_instance_variables_directly() -> Bool
+pub fn SFSafariViewControllerConfiguration::activity_button(Self) -> SFSafariViewControllerActivityButton?
+pub fn SFSafariViewControllerConfiguration::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SFSafariViewControllerConfiguration::alloc() -> Self
+pub fn SFSafariViewControllerConfiguration::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SFSafariViewControllerConfiguration::as_object(Self) -> @Objc2Runtime.Object
+pub fn SFSafariViewControllerConfiguration::as_sfsafariviewcontrollerconfiguration(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SFSafariViewControllerConfiguration::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SFSafariViewControllerConfiguration::bar_collapsing_enabled(Self) -> Bool
+pub fn SFSafariViewControllerConfiguration::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SFSafariViewControllerConfiguration::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SFSafariViewControllerConfiguration::cast(S) -> Self?
+pub fn SFSafariViewControllerConfiguration::class() -> @Objc2Runtime.Class
+pub fn SFSafariViewControllerConfiguration::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SFSafariViewControllerConfiguration::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SFSafariViewControllerConfiguration::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SFSafariViewControllerConfiguration::debug_description() -> String?
+pub fn SFSafariViewControllerConfiguration::description() -> String?
+pub fn SFSafariViewControllerConfiguration::enters_reader_if_available(Self) -> Bool
+pub fn SFSafariViewControllerConfiguration::equal(Self, Self) -> Bool
+pub fn SFSafariViewControllerConfiguration::event_attribution(Self) -> @UIKit.UIEventAttribution?
+pub fn SFSafariViewControllerConfiguration::from_object(@Objc2Runtime.Object) -> Self
+pub fn SFSafariViewControllerConfiguration::hash() -> UInt64
+pub fn SFSafariViewControllerConfiguration::hash_combine(Self, Hasher) -> Unit
+pub fn SFSafariViewControllerConfiguration::init(Self) -> Self
+pub fn SFSafariViewControllerConfiguration::initialize() -> Unit
+pub fn SFSafariViewControllerConfiguration::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SFSafariViewControllerConfiguration::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SFSafariViewControllerConfiguration::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SFSafariViewControllerConfiguration::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SFSafariViewControllerConfiguration::load() -> Unit
+pub fn SFSafariViewControllerConfiguration::new() -> Self
+pub fn SFSafariViewControllerConfiguration::not_equal(Self, Self) -> Bool
+pub fn SFSafariViewControllerConfiguration::output(Self, &Logger) -> Unit
+pub fn SFSafariViewControllerConfiguration::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SFSafariViewControllerConfiguration::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn SFSafariViewControllerConfiguration::set_activity_button(Self, SFSafariViewControllerActivityButton?) -> Unit
+pub fn SFSafariViewControllerConfiguration::set_bar_collapsing_enabled(Self, Bool) -> Unit
+pub fn SFSafariViewControllerConfiguration::set_enters_reader_if_available(Self, Bool) -> Unit
+pub fn SFSafariViewControllerConfiguration::set_event_attribution(Self, @UIKit.UIEventAttribution?) -> Unit
+pub fn[S : @Foundation.ToNSString] SFSafariViewControllerConfiguration::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SFSafariViewControllerConfiguration::set_version(Int64) -> Unit
+pub fn SFSafariViewControllerConfiguration::static_class() -> @Objc2Runtime.Class?
+pub fn SFSafariViewControllerConfiguration::superclass() -> @Objc2Runtime.Class
+pub fn SFSafariViewControllerConfiguration::tap(Self, (Self) -> Unit) -> Self
+pub fn SFSafariViewControllerConfiguration::to_string(Self) -> String
+pub fn SFSafariViewControllerConfiguration::use_stored_accessor() -> Bool
+pub fn SFSafariViewControllerConfiguration::version() -> Int64
+pub impl Eq for SFSafariViewControllerConfiguration
+pub impl Hash for SFSafariViewControllerConfiguration
+pub impl Show for SFSafariViewControllerConfiguration
+pub impl @Foundation.IsNSObject for SFSafariViewControllerConfiguration
+pub impl @Objc2Runtime.ObjCObject for SFSafariViewControllerConfiguration
+pub impl IsSFSafariViewControllerConfiguration for SFSafariViewControllerConfiguration
+
+pub struct SFSafariViewControllerDataStore(@Objc2Runtime.Object)
+pub fn SFSafariViewControllerDataStore::access_instance_variables_directly() -> Bool
+pub fn SFSafariViewControllerDataStore::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SFSafariViewControllerDataStore::alloc() -> Self
+pub fn SFSafariViewControllerDataStore::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SFSafariViewControllerDataStore::as_object(Self) -> @Objc2Runtime.Object
+pub fn SFSafariViewControllerDataStore::as_sfsafariviewcontrollerdatastore(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SFSafariViewControllerDataStore::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SFSafariViewControllerDataStore::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SFSafariViewControllerDataStore::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SFSafariViewControllerDataStore::cast(S) -> Self?
+pub fn SFSafariViewControllerDataStore::class() -> @Objc2Runtime.Class
+pub fn SFSafariViewControllerDataStore::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SFSafariViewControllerDataStore::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SFSafariViewControllerDataStore::clear_website_data(Self, () -> Unit) -> Unit
+pub async fn SFSafariViewControllerDataStore::clear_website_data_async(Self) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SFSafariViewControllerDataStore::clear_website_data_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn SFSafariViewControllerDataStore::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SFSafariViewControllerDataStore::debug_description() -> String?
+pub fn SFSafariViewControllerDataStore::default_data_store() -> Self
+pub fn SFSafariViewControllerDataStore::description() -> String?
+pub fn SFSafariViewControllerDataStore::equal(Self, Self) -> Bool
+pub fn SFSafariViewControllerDataStore::from_object(@Objc2Runtime.Object) -> Self
+pub fn SFSafariViewControllerDataStore::hash() -> UInt64
+pub fn SFSafariViewControllerDataStore::hash_combine(Self, Hasher) -> Unit
+pub fn SFSafariViewControllerDataStore::initialize() -> Unit
+pub fn SFSafariViewControllerDataStore::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SFSafariViewControllerDataStore::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SFSafariViewControllerDataStore::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SFSafariViewControllerDataStore::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SFSafariViewControllerDataStore::load() -> Unit
+pub fn SFSafariViewControllerDataStore::not_equal(Self, Self) -> Bool
+pub fn SFSafariViewControllerDataStore::output(Self, &Logger) -> Unit
+pub fn SFSafariViewControllerDataStore::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SFSafariViewControllerDataStore::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] SFSafariViewControllerDataStore::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SFSafariViewControllerDataStore::set_version(Int64) -> Unit
+pub fn SFSafariViewControllerDataStore::static_class() -> @Objc2Runtime.Class?
+pub fn SFSafariViewControllerDataStore::superclass() -> @Objc2Runtime.Class
+pub fn SFSafariViewControllerDataStore::tap(Self, (Self) -> Unit) -> Self
+pub fn SFSafariViewControllerDataStore::to_string(Self) -> String
+pub fn SFSafariViewControllerDataStore::use_stored_accessor() -> Bool
+pub fn SFSafariViewControllerDataStore::version() -> Int64
+pub impl Eq for SFSafariViewControllerDataStore
+pub impl Hash for SFSafariViewControllerDataStore
+pub impl Show for SFSafariViewControllerDataStore
+pub impl @Foundation.IsNSObject for SFSafariViewControllerDataStore
+pub impl @Objc2Runtime.ObjCObject for SFSafariViewControllerDataStore
+pub impl IsSFSafariViewControllerDataStore for SFSafariViewControllerDataStore
+
+pub struct SFSafariViewControllerDelegate(@Objc2Runtime.Object)
+pub fn SFSafariViewControllerDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SFSafariViewControllerDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn SFSafariViewControllerDelegate::as_sfsafariviewcontrollerdelegate(Self) -> Self
+pub fn[S : @Objc2Runtime.ObjCObject] SFSafariViewControllerDelegate::cast(S) -> Self?
+pub fn SFSafariViewControllerDelegate::equal(Self, Self) -> Bool
+pub fn SFSafariViewControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn SFSafariViewControllerDelegate::hash(Self) -> Int32
+pub fn SFSafariViewControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn SFSafariViewControllerDelegate::not_equal(Self, Self) -> Bool
+pub fn SFSafariViewControllerDelegate::on_activity_items_for_url(@Objc2Runtime.ClassDecl, (Self, SFSafariViewController, @Foundation.NSURL, @Foundation.NSString?) -> @Foundation.NSArray?) -> @Objc2Runtime.ClassDecl
+pub fn SFSafariViewControllerDelegate::on_did_complete_initial_load(@Objc2Runtime.ClassDecl, (Self, SFSafariViewController, Bool) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn SFSafariViewControllerDelegate::on_excluded_activity_types_for_url(@Objc2Runtime.ClassDecl, (Self, SFSafariViewController, @Foundation.NSURL, @Foundation.NSString?) -> @Foundation.NSArray?) -> @Objc2Runtime.ClassDecl
+pub fn SFSafariViewControllerDelegate::on_initial_load_did_redirect_to_url(@Objc2Runtime.ClassDecl, (Self, SFSafariViewController, @Foundation.NSURL) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn SFSafariViewControllerDelegate::on_safari_view_controller_did_finish(@Objc2Runtime.ClassDecl, (Self, SFSafariViewController) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn SFSafariViewControllerDelegate::on_safari_view_controller_will_open_in_browser(@Objc2Runtime.ClassDecl, (Self, SFSafariViewController) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn SFSafariViewControllerDelegate::output(Self, &Logger) -> Unit
+pub fn SFSafariViewControllerDelegate::safari_view_controller_activity_items_for_url(Self, SFSafariViewController, @Foundation.NSURL, title? : @Foundation.NSString) -> @Foundation.NSArrayOf[@UIKit.UIActivity]
+pub fn SFSafariViewControllerDelegate::safari_view_controller_did_complete_initial_load(Self, SFSafariViewController, Bool) -> Unit
+pub fn SFSafariViewControllerDelegate::safari_view_controller_did_finish(Self, SFSafariViewController) -> Unit
+pub fn SFSafariViewControllerDelegate::safari_view_controller_excluded_activity_types_for_url(Self, SFSafariViewController, @Foundation.NSURL, title? : @Foundation.NSString) -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SFSafariViewControllerDelegate::safari_view_controller_initial_load_did_redirect_to_url(Self, SFSafariViewController, @Foundation.NSURL) -> Unit
+pub fn SFSafariViewControllerDelegate::safari_view_controller_will_open_in_browser(Self, SFSafariViewController) -> Unit
+pub fn SFSafariViewControllerDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn SFSafariViewControllerDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn SFSafariViewControllerDelegate::to_string(Self) -> String
+pub impl Eq for SFSafariViewControllerDelegate
+pub impl Hash for SFSafariViewControllerDelegate
+pub impl Show for SFSafariViewControllerDelegate
+pub impl @Objc2Runtime.ObjCObject for SFSafariViewControllerDelegate
+pub impl IsSFSafariViewControllerDelegate for SFSafariViewControllerDelegate
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct SFSafariViewControllerDismissButtonStyle(Int64)
+pub fn SFSafariViewControllerDismissButtonStyle::cancel() -> Self
+pub fn SFSafariViewControllerDismissButtonStyle::close() -> Self
+pub fn SFSafariViewControllerDismissButtonStyle::compare(Self, Self) -> Int32
+pub fn SFSafariViewControllerDismissButtonStyle::done() -> Self
+pub fn SFSafariViewControllerDismissButtonStyle::equal(Self, Self) -> Bool
+pub fn SFSafariViewControllerDismissButtonStyle::from_raw(Int64) -> Self
+pub fn SFSafariViewControllerDismissButtonStyle::hash(Self) -> Int32
+pub fn SFSafariViewControllerDismissButtonStyle::hash_combine(Self, Hasher) -> Unit
+pub fn SFSafariViewControllerDismissButtonStyle::not_equal(Self, Self) -> Bool
+pub fn SFSafariViewControllerDismissButtonStyle::op_ge(Self, Self) -> Bool
+pub fn SFSafariViewControllerDismissButtonStyle::op_gt(Self, Self) -> Bool
+pub fn SFSafariViewControllerDismissButtonStyle::op_le(Self, Self) -> Bool
+pub fn SFSafariViewControllerDismissButtonStyle::op_lt(Self, Self) -> Bool
+pub fn SFSafariViewControllerDismissButtonStyle::output(Self, &Logger) -> Unit
+pub fn SFSafariViewControllerDismissButtonStyle::to_raw(Self) -> Int64
+pub fn SFSafariViewControllerDismissButtonStyle::to_repr(Self) -> @debug.Repr
+pub fn SFSafariViewControllerDismissButtonStyle::to_string(Self) -> String
+pub impl Show for SFSafariViewControllerDismissButtonStyle
+pub impl @Objc2Runtime.CEnum for SFSafariViewControllerDismissButtonStyle
+
+pub struct SFSafariViewControllerPrewarmingToken(@Objc2Runtime.Object)
+pub fn SFSafariViewControllerPrewarmingToken::access_instance_variables_directly() -> Bool
+pub fn SFSafariViewControllerPrewarmingToken::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SFSafariViewControllerPrewarmingToken::alloc() -> Self
+pub fn SFSafariViewControllerPrewarmingToken::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SFSafariViewControllerPrewarmingToken::as_object(Self) -> @Objc2Runtime.Object
+pub fn SFSafariViewControllerPrewarmingToken::as_sfsafariviewcontrollerprewarmingtoken(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SFSafariViewControllerPrewarmingToken::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SFSafariViewControllerPrewarmingToken::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SFSafariViewControllerPrewarmingToken::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SFSafariViewControllerPrewarmingToken::cast(S) -> Self?
+pub fn SFSafariViewControllerPrewarmingToken::class() -> @Objc2Runtime.Class
+pub fn SFSafariViewControllerPrewarmingToken::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SFSafariViewControllerPrewarmingToken::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SFSafariViewControllerPrewarmingToken::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SFSafariViewControllerPrewarmingToken::debug_description() -> String?
+pub fn SFSafariViewControllerPrewarmingToken::description() -> String?
+pub fn SFSafariViewControllerPrewarmingToken::equal(Self, Self) -> Bool
+pub fn SFSafariViewControllerPrewarmingToken::from_object(@Objc2Runtime.Object) -> Self
+pub fn SFSafariViewControllerPrewarmingToken::hash() -> UInt64
+pub fn SFSafariViewControllerPrewarmingToken::hash_combine(Self, Hasher) -> Unit
+pub fn SFSafariViewControllerPrewarmingToken::initialize() -> Unit
+pub fn SFSafariViewControllerPrewarmingToken::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SFSafariViewControllerPrewarmingToken::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SFSafariViewControllerPrewarmingToken::invalidate(Self) -> Unit
+pub fn SFSafariViewControllerPrewarmingToken::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SFSafariViewControllerPrewarmingToken::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SFSafariViewControllerPrewarmingToken::load() -> Unit
+pub fn SFSafariViewControllerPrewarmingToken::not_equal(Self, Self) -> Bool
+pub fn SFSafariViewControllerPrewarmingToken::output(Self, &Logger) -> Unit
+pub fn SFSafariViewControllerPrewarmingToken::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SFSafariViewControllerPrewarmingToken::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] SFSafariViewControllerPrewarmingToken::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SFSafariViewControllerPrewarmingToken::set_version(Int64) -> Unit
+pub fn SFSafariViewControllerPrewarmingToken::static_class() -> @Objc2Runtime.Class?
+pub fn SFSafariViewControllerPrewarmingToken::superclass() -> @Objc2Runtime.Class
+pub fn SFSafariViewControllerPrewarmingToken::tap(Self, (Self) -> Unit) -> Self
+pub fn SFSafariViewControllerPrewarmingToken::to_string(Self) -> String
+pub fn SFSafariViewControllerPrewarmingToken::use_stored_accessor() -> Bool
+pub fn SFSafariViewControllerPrewarmingToken::version() -> Int64
+pub impl Eq for SFSafariViewControllerPrewarmingToken
+pub impl Hash for SFSafariViewControllerPrewarmingToken
+pub impl Show for SFSafariViewControllerPrewarmingToken
+pub impl @Foundation.IsNSObject for SFSafariViewControllerPrewarmingToken
+pub impl @Objc2Runtime.ObjCObject for SFSafariViewControllerPrewarmingToken
+pub impl IsSFSafariViewControllerPrewarmingToken for SFSafariViewControllerPrewarmingToken
+
+pub struct SFSafariWindow(@Objc2Runtime.Object)
+pub fn SFSafariWindow::access_instance_variables_directly() -> Bool
+pub fn SFSafariWindow::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SFSafariWindow::alloc() -> Self
+pub fn SFSafariWindow::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SFSafariWindow::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn SFSafariWindow::as_object(Self) -> @Objc2Runtime.Object
+pub fn SFSafariWindow::as_sfsafariwindow(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SFSafariWindow::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SFSafariWindow::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SFSafariWindow::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SFSafariWindow::cast(S) -> Self?
+pub fn SFSafariWindow::class() -> @Objc2Runtime.Class
+pub fn SFSafariWindow::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SFSafariWindow::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SFSafariWindow::close(Self) -> Unit
+pub fn SFSafariWindow::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SFSafariWindow::debug_description() -> String?
+pub fn SFSafariWindow::description() -> String?
+pub fn SFSafariWindow::equal(Self, Self) -> Bool
+pub fn SFSafariWindow::from_object(@Objc2Runtime.Object) -> Self
+pub fn SFSafariWindow::get_active_tab(Self, (SFSafariTab?) -> Unit) -> Unit
+pub async fn SFSafariWindow::get_active_tab_async(Self) -> SFSafariTab? raise @Objc2Runtime.CocoaError
+pub fn SFSafariWindow::get_active_tab_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn SFSafariWindow::get_all_tabs(Self, (@Foundation.NSArray) -> Unit) -> Unit
+pub async fn SFSafariWindow::get_all_tabs_async(Self) -> @Foundation.NSArray? raise @Objc2Runtime.CocoaError
+pub fn SFSafariWindow::get_all_tabs_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn SFSafariWindow::get_toolbar_item(Self, (SFSafariToolbarItem?) -> Unit) -> Unit
+pub async fn SFSafariWindow::get_toolbar_item_async(Self) -> SFSafariToolbarItem? raise @Objc2Runtime.CocoaError
+pub fn SFSafariWindow::get_toolbar_item_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn SFSafariWindow::hash() -> UInt64
+pub fn SFSafariWindow::hash_combine(Self, Hasher) -> Unit
+pub fn SFSafariWindow::initialize() -> Unit
+pub fn SFSafariWindow::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SFSafariWindow::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SFSafariWindow::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SFSafariWindow::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SFSafariWindow::load() -> Unit
+pub fn SFSafariWindow::not_equal(Self, Self) -> Bool
+pub fn SFSafariWindow::open_tab_with_url(Self, @Foundation.NSURL, make_active_if_possible~ : Bool, completion_handler~ : (SFSafariTab?) -> Unit) -> Unit
+pub async fn SFSafariWindow::open_tab_with_url_async(Self, @Foundation.NSURL, make_active_if_possible~ : Bool) -> SFSafariTab? raise @Objc2Runtime.CocoaError
+pub fn SFSafariWindow::open_tab_with_url_raw(Self, @Foundation.NSURL, make_active_if_possible~ : Bool, completion_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn SFSafariWindow::output(Self, &Logger) -> Unit
+pub fn SFSafariWindow::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SFSafariWindow::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] SFSafariWindow::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SFSafariWindow::set_version(Int64) -> Unit
+pub fn SFSafariWindow::static_class() -> @Objc2Runtime.Class?
+pub fn SFSafariWindow::superclass() -> @Objc2Runtime.Class
+pub fn SFSafariWindow::supports_secure_coding() -> Bool
+pub fn SFSafariWindow::tap(Self, (Self) -> Unit) -> Self
+pub fn SFSafariWindow::to_string(Self) -> String
+pub fn SFSafariWindow::use_stored_accessor() -> Bool
+pub fn SFSafariWindow::version() -> Int64
+pub impl Eq for SFSafariWindow
+pub impl Hash for SFSafariWindow
+pub impl Show for SFSafariWindow
+pub impl @Foundation.IsNSObject for SFSafariWindow
+pub impl @Objc2Runtime.ObjCObject for SFSafariWindow
+pub impl IsSFSafariWindow for SFSafariWindow
+
+pub struct SFUniversalLink(@Objc2Runtime.Object)
+pub fn SFUniversalLink::access_instance_variables_directly() -> Bool
+pub fn SFUniversalLink::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SFUniversalLink::alloc() -> Self
+pub fn SFUniversalLink::application_url(Self) -> @Foundation.NSURL
+pub fn SFUniversalLink::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SFUniversalLink::as_object(Self) -> @Objc2Runtime.Object
+pub fn SFUniversalLink::as_sfuniversallink(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SFUniversalLink::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SFUniversalLink::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SFUniversalLink::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SFUniversalLink::cast(S) -> Self?
+pub fn SFUniversalLink::class() -> @Objc2Runtime.Class
+pub fn SFUniversalLink::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SFUniversalLink::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SFUniversalLink::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SFUniversalLink::debug_description() -> String?
+pub fn SFUniversalLink::description() -> String?
+pub fn SFUniversalLink::equal(Self, Self) -> Bool
+pub fn SFUniversalLink::from_object(@Objc2Runtime.Object) -> Self
+pub fn SFUniversalLink::hash() -> UInt64
+pub fn SFUniversalLink::hash_combine(Self, Hasher) -> Unit
+pub fn SFUniversalLink::init_with_webpage_url(Self, @Foundation.NSURL) -> Self?
+pub fn SFUniversalLink::initialize() -> Unit
+pub fn SFUniversalLink::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SFUniversalLink::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SFUniversalLink::is_enabled(Self) -> Bool
+pub fn SFUniversalLink::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SFUniversalLink::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SFUniversalLink::load() -> Unit
+pub fn SFUniversalLink::new_with_webpage_url(@Foundation.NSURL) -> Self?
+pub fn SFUniversalLink::not_equal(Self, Self) -> Bool
+pub fn SFUniversalLink::output(Self, &Logger) -> Unit
+pub fn SFUniversalLink::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SFUniversalLink::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn SFUniversalLink::set_enabled(Self, Bool) -> Unit
+pub fn[S : @Foundation.ToNSString] SFUniversalLink::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SFUniversalLink::set_version(Int64) -> Unit
+pub fn SFUniversalLink::static_class() -> @Objc2Runtime.Class?
+pub fn SFUniversalLink::superclass() -> @Objc2Runtime.Class
+pub fn SFUniversalLink::tap(Self, (Self) -> Unit) -> Self
+pub fn SFUniversalLink::to_string(Self) -> String
+pub fn SFUniversalLink::use_stored_accessor() -> Bool
+pub fn SFUniversalLink::version() -> Int64
+pub fn SFUniversalLink::webpage_url(Self) -> @Foundation.NSURL
+pub impl Eq for SFUniversalLink
+pub impl Hash for SFUniversalLink
+pub impl Show for SFUniversalLink
+pub impl @Foundation.IsNSObject for SFUniversalLink
+pub impl @Objc2Runtime.ObjCObject for SFUniversalLink
+pub impl IsSFUniversalLink for SFUniversalLink
+
+pub struct SSReadingList(@Objc2Runtime.Object)
+pub fn SSReadingList::access_instance_variables_directly() -> Bool
+pub fn SSReadingList::add_reading_list_item_with_url(Self, @Foundation.NSURL, title? : @Foundation.NSString, preview_text? : @Foundation.NSString) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SSReadingList::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SSReadingList::alloc() -> Self
+pub fn SSReadingList::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SSReadingList::as_object(Self) -> @Objc2Runtime.Object
+pub fn SSReadingList::as_ssreadinglist(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SSReadingList::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SSReadingList::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SSReadingList::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SSReadingList::cast(S) -> Self?
+pub fn SSReadingList::class() -> @Objc2Runtime.Class
+pub fn SSReadingList::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SSReadingList::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SSReadingList::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SSReadingList::debug_description() -> String?
+pub fn SSReadingList::default_reading_list() -> Self?
+pub fn SSReadingList::description() -> String?
+pub fn SSReadingList::equal(Self, Self) -> Bool
+pub fn SSReadingList::from_object(@Objc2Runtime.Object) -> Self
+pub fn SSReadingList::hash() -> UInt64
+pub fn SSReadingList::hash_combine(Self, Hasher) -> Unit
+pub fn SSReadingList::initialize() -> Unit
+pub fn SSReadingList::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SSReadingList::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SSReadingList::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SSReadingList::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SSReadingList::load() -> Unit
+pub fn SSReadingList::new() -> Self
+pub fn SSReadingList::not_equal(Self, Self) -> Bool
+pub fn SSReadingList::output(Self, &Logger) -> Unit
+pub fn SSReadingList::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SSReadingList::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] SSReadingList::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SSReadingList::set_version(Int64) -> Unit
+pub fn SSReadingList::static_class() -> @Objc2Runtime.Class?
+pub fn SSReadingList::superclass() -> @Objc2Runtime.Class
+pub fn SSReadingList::supports_url(@Foundation.NSURL) -> Bool
+pub fn SSReadingList::tap(Self, (Self) -> Unit) -> Self
+pub fn SSReadingList::to_string(Self) -> String
+pub fn SSReadingList::use_stored_accessor() -> Bool
+pub fn SSReadingList::version() -> Int64
+pub impl Eq for SSReadingList
+pub impl Hash for SSReadingList
+pub impl Show for SSReadingList
+pub impl @Foundation.IsNSObject for SSReadingList
+pub impl @Objc2Runtime.ObjCObject for SSReadingList
+pub impl IsSSReadingList for SSReadingList
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct SSReadingListErrorCode(Int64)
+pub fn SSReadingListErrorCode::compare(Self, Self) -> Int32
+pub fn SSReadingListErrorCode::equal(Self, Self) -> Bool
+pub fn SSReadingListErrorCode::from_raw(Int64) -> Self
+pub fn SSReadingListErrorCode::hash(Self) -> Int32
+pub fn SSReadingListErrorCode::hash_combine(Self, Hasher) -> Unit
+pub fn SSReadingListErrorCode::not_equal(Self, Self) -> Bool
+pub fn SSReadingListErrorCode::op_ge(Self, Self) -> Bool
+pub fn SSReadingListErrorCode::op_gt(Self, Self) -> Bool
+pub fn SSReadingListErrorCode::op_le(Self, Self) -> Bool
+pub fn SSReadingListErrorCode::op_lt(Self, Self) -> Bool
+pub fn SSReadingListErrorCode::output(Self, &Logger) -> Unit
+pub fn SSReadingListErrorCode::to_raw(Self) -> Int64
+pub fn SSReadingListErrorCode::to_repr(Self) -> @debug.Repr
+pub fn SSReadingListErrorCode::to_string(Self) -> String
+pub fn SSReadingListErrorCode::url_scheme_not_allowed() -> Self
+pub impl Show for SSReadingListErrorCode
+pub impl @Objc2Runtime.CEnum for SSReadingListErrorCode
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsSFAddToHomeScreenActivityItem {
+  fn as_sfaddtohomescreenactivityitem(Self) -> SFAddToHomeScreenActivityItem
+}
+
+pub(open) trait IsSFAddToHomeScreenInfo {
+  fn as_sfaddtohomescreeninfo(Self) -> SFAddToHomeScreenInfo
+}
+
+pub(open) trait IsSFAuthenticationSession {
+  fn as_sfauthenticationsession(Self) -> SFAuthenticationSession
+}
+
+pub(open) trait IsSFContentBlockerManager {
+  fn as_sfcontentblockermanager(Self) -> SFContentBlockerManager
+}
+
+pub(open) trait IsSFContentBlockerState {
+  fn as_sfcontentblockerstate(Self) -> SFContentBlockerState
+}
+
+pub(open) trait IsSFSafariApplication {
+  fn as_sfsafariapplication(Self) -> SFSafariApplication
+}
+
+pub(open) trait IsSFSafariExtension {
+  fn as_sfsafariextension(Self) -> SFSafariExtension
+}
+
+pub(open) trait IsSFSafariExtensionHandler {
+  fn as_sfsafariextensionhandler(Self) -> SFSafariExtensionHandler
+}
+
+pub(open) trait IsSFSafariExtensionHandling {
+  fn as_sfsafariextensionhandling(Self) -> SFSafariExtensionHandling
+}
+
+pub(open) trait IsSFSafariExtensionManager {
+  fn as_sfsafariextensionmanager(Self) -> SFSafariExtensionManager
+}
+
+pub(open) trait IsSFSafariExtensionState {
+  fn as_sfsafariextensionstate(Self) -> SFSafariExtensionState
+}
+
+pub(open) trait IsSFSafariExtensionViewController {
+  fn as_sfsafariextensionviewcontroller(Self) -> SFSafariExtensionViewController
+}
+
+pub(open) trait IsSFSafariPage {
+  fn as_sfsafaripage(Self) -> SFSafariPage
+}
+
+pub(open) trait IsSFSafariPageProperties {
+  fn as_sfsafaripageproperties(Self) -> SFSafariPageProperties
+}
+
+pub(open) trait IsSFSafariSettings {
+  fn as_sfsafarisettings(Self) -> SFSafariSettings
+}
+
+pub(open) trait IsSFSafariTab {
+  fn as_sfsafaritab(Self) -> SFSafariTab
+}
+
+pub(open) trait IsSFSafariToolbarItem {
+  fn as_sfsafaritoolbaritem(Self) -> SFSafariToolbarItem
+}
+
+pub(open) trait IsSFSafariViewController {
+  fn as_sfsafariviewcontroller(Self) -> SFSafariViewController
+}
+
+pub(open) trait IsSFSafariViewControllerActivityButton {
+  fn as_sfsafariviewcontrolleractivitybutton(Self) -> SFSafariViewControllerActivityButton
+}
+
+pub(open) trait IsSFSafariViewControllerConfiguration {
+  fn as_sfsafariviewcontrollerconfiguration(Self) -> SFSafariViewControllerConfiguration
+}
+
+pub(open) trait IsSFSafariViewControllerDataStore {
+  fn as_sfsafariviewcontrollerdatastore(Self) -> SFSafariViewControllerDataStore
+}
+
+pub(open) trait IsSFSafariViewControllerDelegate {
+  fn as_sfsafariviewcontrollerdelegate(Self) -> SFSafariViewControllerDelegate
+}
+
+pub(open) trait IsSFSafariViewControllerPrewarmingToken {
+  fn as_sfsafariviewcontrollerprewarmingtoken(Self) -> SFSafariViewControllerPrewarmingToken
+}
+
+pub(open) trait IsSFSafariWindow {
+  fn as_sfsafariwindow(Self) -> SFSafariWindow
+}
+
+pub(open) trait IsSFUniversalLink {
+  fn as_sfuniversallink(Self) -> SFUniversalLink
+}
+
+pub(open) trait IsSSReadingList {
+  fn as_ssreadinglist(Self) -> SSReadingList
+}

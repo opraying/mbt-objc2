@@ -1,0 +1,2199 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/FileProvider"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/ref",
+  "opraying/objc2/CoreFoundation",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Objc2Runtime",
+  "opraying/objc2/UniformTypeIdentifiers",
+}
+
+// Values
+pub const NSFileProviderContentPolicyDownloadEagerlyAndKeepDownloaded : Int64 = 3
+
+pub const NSFileProviderContentPolicyDownloadLazily : Int64 = 1
+
+pub const NSFileProviderContentPolicyDownloadLazilyAndEvictOnRemoteUpdate : Int64 = 2
+
+pub const NSFileProviderContentPolicyInherited : Int64 = 0
+
+pub const NSFileProviderDomainRemovalModePreserveDirtyUserData : Int64 = 1
+
+pub const NSFileProviderDomainRemovalModePreserveDownloadedUserData : Int64 = 2
+
+pub const NSFileProviderDomainRemovalModeRemoveAll : Int64 = 0
+
+pub const NSFileProviderErrorApplicationExtensionNotFound : Int64 = -2014
+
+pub const NSFileProviderErrorCannotSynchronize : Int64 = -2005
+
+pub const NSFileProviderErrorDeletionRejected : Int64 = -1006
+
+pub const NSFileProviderErrorDirectoryNotEmpty : Int64 = -1007
+
+pub const NSFileProviderErrorDomainDisabled : Int64 = -2011
+
+pub const NSFileProviderErrorExcludedFromSync : Int64 = -2010
+
+pub const NSFileProviderErrorFilenameCollision : Int64 = -1001
+
+pub const NSFileProviderErrorInsufficientQuota : Int64 = -1003
+
+pub const NSFileProviderErrorLocalVersionConflictingWithServer : Int64 = -2015
+
+pub const NSFileProviderErrorNewerExtensionVersionFound : Int64 = -2004
+
+pub const NSFileProviderErrorNoSuchItem : Int64 = -1005
+
+pub const NSFileProviderErrorNonEvictable : Int64 = -2008
+
+pub const NSFileProviderErrorNonEvictableChildren : Int64 = -2006
+
+pub const NSFileProviderErrorNotAuthenticated : Int64 = -1000
+
+pub const NSFileProviderErrorOlderExtensionVersionRunning : Int64 = -2003
+
+pub const NSFileProviderErrorPageExpired : Int64 = -1002
+
+pub const NSFileProviderErrorProviderDomainNotFound : Int64 = -2013
+
+pub const NSFileProviderErrorProviderDomainTemporarilyUnavailable : Int64 = -2012
+
+pub const NSFileProviderErrorProviderNotFound : Int64 = -2001
+
+pub const NSFileProviderErrorProviderTranslocated : Int64 = -2002
+
+pub const NSFileProviderErrorServerUnreachable : Int64 = -1004
+
+pub const NSFileProviderErrorSyncAnchorExpired : Int64 = -1002
+
+pub const NSFileProviderErrorUnsyncedEdits : Int64 = -2007
+
+pub const NSFileProviderErrorVersionNoLongerAvailable : Int64 = -2009
+
+pub const NSFileProviderNamespacePolicyInherited : Int64 = 0
+
+pub const NSFileProviderNamespacePolicyMaterializeEagerly : Int64 = 2
+
+pub const NSFileProviderNamespacePolicyMaterializeLazily : Int64 = 1
+
+pub const NSFileProviderTestingOperationSideDisk : UInt64 = 0
+
+pub const NSFileProviderTestingOperationSideFileProvider : UInt64 = 1
+
+pub const NSFileProviderTestingOperationTypeChildrenEnumeration : Int64 = 6
+
+pub const NSFileProviderTestingOperationTypeCollisionResolution : Int64 = 7
+
+pub const NSFileProviderTestingOperationTypeContentFetch : Int64 = 5
+
+pub const NSFileProviderTestingOperationTypeCreation : Int64 = 2
+
+pub const NSFileProviderTestingOperationTypeDeletion : Int64 = 4
+
+pub const NSFileProviderTestingOperationTypeIngestion : Int64 = 0
+
+pub const NSFileProviderTestingOperationTypeLookup : Int64 = 1
+
+pub const NSFileProviderTestingOperationTypeModification : Int64 = 3
+
+pub fn ns_error_file_provider_error_for_collision_with_item(NSFileProviderItem) -> @Foundation.NSError
+
+pub fn[S : @Foundation.ToNSString] ns_error_file_provider_error_for_non_existent_item_with_identifier(S) -> @Foundation.NSError
+
+pub fn ns_error_file_provider_error_for_rejected_deletion_of_item(NSFileProviderItem) -> @Foundation.NSError
+
+pub fn ns_file_provider_domain_did_change() -> String?
+
+pub fn ns_file_provider_error_colliding_item_key() -> String?
+
+pub fn ns_file_provider_error_domain() -> String?
+
+pub fn ns_file_provider_error_item_key() -> String?
+
+pub fn ns_file_provider_error_non_existent_item_identifier_key() -> String?
+
+pub fn ns_file_provider_favorite_rank_unranked() -> Int64
+
+pub fn ns_file_provider_initial_page_sorted_by_date() -> @Foundation.NSData?
+
+pub fn ns_file_provider_initial_page_sorted_by_name() -> @Foundation.NSData?
+
+pub fn ns_file_provider_materialized_set_did_change() -> String?
+
+pub fn ns_file_provider_pending_set_did_change() -> String?
+
+pub fn ns_file_provider_root_container_item_identifier() -> String?
+
+pub fn ns_file_provider_trash_container_item_identifier() -> String?
+
+pub fn ns_file_provider_user_info_experiment_id_key() -> String?
+
+pub fn ns_file_provider_working_set_container_item_identifier() -> String?
+
+// Errors
+
+// Types and methods
+pub struct NSFileProviderChangeObserver(@Objc2Runtime.Object)
+pub fn NSFileProviderChangeObserver::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NSFileProviderChangeObserver::as_nsfileproviderchangeobserver(Self) -> Self
+pub fn NSFileProviderChangeObserver::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] NSFileProviderChangeObserver::cast(S) -> Self?
+pub fn NSFileProviderChangeObserver::did_delete_items_with_identifiers(Self, @Foundation.NSArrayOf[@Foundation.NSString]) -> Unit
+pub fn NSFileProviderChangeObserver::did_update_items(Self, @Foundation.NSArrayOf[NSFileProviderItem]) -> Unit
+pub fn NSFileProviderChangeObserver::equal(Self, Self) -> Bool
+pub fn NSFileProviderChangeObserver::finish_enumerating_changes_up_to_sync_anchor(Self, @Foundation.NSData, more_coming~ : Bool) -> Unit
+pub fn NSFileProviderChangeObserver::finish_enumerating_with_error(Self, @Foundation.NSError) -> Unit
+pub fn NSFileProviderChangeObserver::from_object(@Objc2Runtime.Object) -> Self
+pub fn NSFileProviderChangeObserver::hash(Self) -> Int32
+pub fn NSFileProviderChangeObserver::hash_combine(Self, Hasher) -> Unit
+pub fn NSFileProviderChangeObserver::not_equal(Self, Self) -> Bool
+pub fn NSFileProviderChangeObserver::on_did_delete_items_with_identifiers(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSArray) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderChangeObserver::on_did_update_items(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSArray) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderChangeObserver::on_finish_enumerating_changes_up_to_sync_anchor(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSData, Bool) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderChangeObserver::on_finish_enumerating_with_error(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSError) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderChangeObserver::on_suggested_batch_size(@Objc2Runtime.ClassDecl, (Self) -> Int64) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderChangeObserver::output(Self, &Logger) -> Unit
+pub fn NSFileProviderChangeObserver::static_class() -> @Objc2Runtime.Class?
+pub fn NSFileProviderChangeObserver::suggested_batch_size(Self) -> Int64
+pub fn NSFileProviderChangeObserver::tap(Self, (Self) -> Unit) -> Self
+pub fn NSFileProviderChangeObserver::to_string(Self) -> String
+pub impl Eq for NSFileProviderChangeObserver
+pub impl Hash for NSFileProviderChangeObserver
+pub impl Show for NSFileProviderChangeObserver
+pub impl IsNSFileProviderChangeObserver for NSFileProviderChangeObserver
+pub impl @Objc2Runtime.ObjCObject for NSFileProviderChangeObserver
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct NSFileProviderContentPolicy(Int64)
+pub fn NSFileProviderContentPolicy::compare(Self, Self) -> Int32
+pub fn NSFileProviderContentPolicy::download_eagerly_and_keep_downloaded() -> Self
+pub fn NSFileProviderContentPolicy::download_lazily() -> Self
+pub fn NSFileProviderContentPolicy::download_lazily_and_evict_on_remote_update() -> Self
+pub fn NSFileProviderContentPolicy::equal(Self, Self) -> Bool
+pub fn NSFileProviderContentPolicy::from_raw(Int64) -> Self
+pub fn NSFileProviderContentPolicy::hash(Self) -> Int32
+pub fn NSFileProviderContentPolicy::hash_combine(Self, Hasher) -> Unit
+pub fn NSFileProviderContentPolicy::inherited() -> Self
+pub fn NSFileProviderContentPolicy::not_equal(Self, Self) -> Bool
+pub fn NSFileProviderContentPolicy::op_ge(Self, Self) -> Bool
+pub fn NSFileProviderContentPolicy::op_gt(Self, Self) -> Bool
+pub fn NSFileProviderContentPolicy::op_le(Self, Self) -> Bool
+pub fn NSFileProviderContentPolicy::op_lt(Self, Self) -> Bool
+pub fn NSFileProviderContentPolicy::output(Self, &Logger) -> Unit
+pub fn NSFileProviderContentPolicy::to_raw(Self) -> Int64
+pub fn NSFileProviderContentPolicy::to_repr(Self) -> @debug.Repr
+pub fn NSFileProviderContentPolicy::to_string(Self) -> String
+pub impl Show for NSFileProviderContentPolicy
+pub impl @Objc2Runtime.CEnum for NSFileProviderContentPolicy
+
+pub enum NSFileProviderCreateItemOptions {
+}
+pub fn NSFileProviderCreateItemOptions::deletion_conflicted() -> @Objc2Runtime.Bitflags[Self]
+pub fn NSFileProviderCreateItemOptions::may_already_exist() -> @Objc2Runtime.Bitflags[Self]
+
+pub struct NSFileProviderCustomAction(@Objc2Runtime.Object)
+pub fn NSFileProviderCustomAction::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NSFileProviderCustomAction::as_nsfileprovidercustomaction(Self) -> Self
+pub fn NSFileProviderCustomAction::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] NSFileProviderCustomAction::cast(S) -> Self?
+pub fn NSFileProviderCustomAction::equal(Self, Self) -> Bool
+pub fn NSFileProviderCustomAction::from_object(@Objc2Runtime.Object) -> Self
+pub fn NSFileProviderCustomAction::hash(Self) -> Int32
+pub fn NSFileProviderCustomAction::hash_combine(Self, Hasher) -> Unit
+pub fn NSFileProviderCustomAction::not_equal(Self, Self) -> Bool
+pub fn NSFileProviderCustomAction::on_perform_action_with_identifier(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSString, @Foundation.NSArray, (@Foundation.NSError?) -> Unit) -> @Foundation.NSProgress?) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderCustomAction::output(Self, &Logger) -> Unit
+pub fn[S : @Foundation.ToNSString] NSFileProviderCustomAction::perform_action_with_identifier(Self, S, on_items_with_identifiers~ : @Foundation.NSArrayOf[@Foundation.NSString], completion_handler~ : (@Objc2Runtime.CocoaError?) -> Unit) -> @Foundation.NSProgress
+pub async fn[S : @Foundation.ToNSString] NSFileProviderCustomAction::perform_action_with_identifier_async(Self, S, on_items_with_identifiers~ : @Foundation.NSArrayOf[@Foundation.NSString]) -> Unit raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] NSFileProviderCustomAction::perform_action_with_identifier_raw(Self, S, on_items_with_identifiers~ : @Foundation.NSArrayOf[@Foundation.NSString], completion_handler~ : @Objc2Runtime.Block) -> @Foundation.NSProgress
+pub fn NSFileProviderCustomAction::static_class() -> @Objc2Runtime.Class?
+pub fn NSFileProviderCustomAction::tap(Self, (Self) -> Unit) -> Self
+pub fn NSFileProviderCustomAction::to_string(Self) -> String
+pub impl Eq for NSFileProviderCustomAction
+pub impl Hash for NSFileProviderCustomAction
+pub impl Show for NSFileProviderCustomAction
+pub impl IsNSFileProviderCustomAction for NSFileProviderCustomAction
+pub impl @Objc2Runtime.ObjCObject for NSFileProviderCustomAction
+
+pub enum NSFileProviderDeleteItemOptions {
+}
+pub fn NSFileProviderDeleteItemOptions::recursive() -> @Objc2Runtime.Bitflags[Self]
+
+pub struct NSFileProviderDomain(@Objc2Runtime.Object)
+pub fn NSFileProviderDomain::access_instance_variables_directly() -> Bool
+pub fn NSFileProviderDomain::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NSFileProviderDomain::alloc() -> Self
+pub fn NSFileProviderDomain::as_nsfileproviderdomain(Self) -> Self
+pub fn NSFileProviderDomain::as_nsobject(Self) -> @Foundation.NSObject
+pub fn NSFileProviderDomain::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] NSFileProviderDomain::automatically_notifies_observers_for_key(S) -> Bool
+pub fn NSFileProviderDomain::backing_store_identity(Self) -> @Foundation.NSData?
+pub fn NSFileProviderDomain::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn NSFileProviderDomain::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] NSFileProviderDomain::cast(S) -> Self?
+pub fn NSFileProviderDomain::class() -> @Objc2Runtime.Class
+pub fn NSFileProviderDomain::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn NSFileProviderDomain::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn NSFileProviderDomain::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn NSFileProviderDomain::debug_description() -> String?
+pub fn NSFileProviderDomain::description() -> String?
+pub fn NSFileProviderDomain::display_name(Self) -> String
+pub fn NSFileProviderDomain::equal(Self, Self) -> Bool
+pub fn NSFileProviderDomain::from_object(@Objc2Runtime.Object) -> Self
+pub fn NSFileProviderDomain::hash() -> UInt64
+pub fn NSFileProviderDomain::hash_combine(Self, Hasher) -> Unit
+pub fn NSFileProviderDomain::identifier(Self) -> String
+pub fn NSFileProviderDomain::init(Self) -> Self
+pub fn[S : @Foundation.ToNSString] NSFileProviderDomain::init_with_display_name(Self, S, user_info~ : @Foundation.NSDictionary, volume_url? : @Foundation.NSURL) -> Self raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderDomain::init_with_display_name_available() -> Bool
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] NSFileProviderDomain::init_with_identifier(Self, S, display_name~ : S2) -> Self
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString, S3 : @Foundation.ToNSString] NSFileProviderDomain::init_with_identifier_display_name_path_relative_to_document_storage(Self, S, S2, S3) -> Self
+pub fn NSFileProviderDomain::initialize() -> Unit
+pub fn NSFileProviderDomain::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn NSFileProviderDomain::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn NSFileProviderDomain::is_disconnected(Self) -> Bool
+pub fn NSFileProviderDomain::is_hidden(Self) -> Bool
+pub fn NSFileProviderDomain::is_replicated(Self) -> Bool
+pub fn NSFileProviderDomain::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] NSFileProviderDomain::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn NSFileProviderDomain::load() -> Unit
+pub fn NSFileProviderDomain::new() -> Self
+pub fn[S : @Foundation.ToNSString] NSFileProviderDomain::new_with_display_name(S, user_info~ : @Foundation.NSDictionary, volume_url? : @Foundation.NSURL) -> Self raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderDomain::new_with_display_name_available() -> Bool
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] NSFileProviderDomain::new_with_identifier(S, display_name~ : S2) -> Self
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString, S3 : @Foundation.ToNSString] NSFileProviderDomain::new_with_identifier_display_name_path_relative_to_document_storage(S, S2, S3) -> Self
+pub fn NSFileProviderDomain::not_equal(Self, Self) -> Bool
+pub fn NSFileProviderDomain::output(Self, &Logger) -> Unit
+pub fn NSFileProviderDomain::path_relative_to_document_storage(Self) -> String
+pub fn NSFileProviderDomain::replicated_known_folders(Self) -> @Objc2Runtime.Bitflags[NSFileProviderKnownFolders] raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderDomain::replicated_known_folders_available() -> Bool
+pub fn NSFileProviderDomain::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn NSFileProviderDomain::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn NSFileProviderDomain::set_hidden(Self, Bool) -> Unit
+pub fn[S : @Foundation.ToNSString] NSFileProviderDomain::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn NSFileProviderDomain::set_supported_known_folders(Self, @Objc2Runtime.Bitflags[NSFileProviderKnownFolders]) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderDomain::set_supported_known_folders_available() -> Bool
+pub fn NSFileProviderDomain::set_supports_string_search_request(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderDomain::set_supports_string_search_request_available() -> Bool
+pub fn NSFileProviderDomain::set_supports_syncing_trash(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderDomain::set_supports_syncing_trash_available() -> Bool
+pub fn NSFileProviderDomain::set_testing_modes(Self, @Objc2Runtime.Bitflags[NSFileProviderDomainTestingModes]) -> Unit
+pub fn NSFileProviderDomain::set_user_info(Self, @Foundation.NSDictionary?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderDomain::set_user_info_available() -> Bool
+pub fn NSFileProviderDomain::set_version(Int64) -> Unit
+pub fn NSFileProviderDomain::static_class() -> @Objc2Runtime.Class?
+pub fn NSFileProviderDomain::superclass() -> @Objc2Runtime.Class
+pub fn NSFileProviderDomain::supported_known_folders(Self) -> @Objc2Runtime.Bitflags[NSFileProviderKnownFolders] raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderDomain::supported_known_folders_available() -> Bool
+pub fn NSFileProviderDomain::supports_string_search_request(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderDomain::supports_string_search_request_available() -> Bool
+pub fn NSFileProviderDomain::supports_syncing_trash(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderDomain::supports_syncing_trash_available() -> Bool
+pub fn NSFileProviderDomain::tap(Self, (Self) -> Unit) -> Self
+pub fn NSFileProviderDomain::testing_modes(Self) -> @Objc2Runtime.Bitflags[NSFileProviderDomainTestingModes]
+pub fn NSFileProviderDomain::to_string(Self) -> String
+pub fn NSFileProviderDomain::use_stored_accessor() -> Bool
+pub fn NSFileProviderDomain::user_enabled(Self) -> Bool
+pub fn NSFileProviderDomain::user_info(Self) -> @Foundation.NSDictionary? raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderDomain::user_info_available() -> Bool
+pub fn NSFileProviderDomain::version() -> Int64
+pub fn NSFileProviderDomain::volume_uuid(Self) -> @Foundation.NSUUID? raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderDomain::volume_uuid_available() -> Bool
+pub impl Eq for NSFileProviderDomain
+pub impl Hash for NSFileProviderDomain
+pub impl Show for NSFileProviderDomain
+pub impl IsNSFileProviderDomain for NSFileProviderDomain
+pub impl @Foundation.IsNSObject for NSFileProviderDomain
+pub impl @Objc2Runtime.ObjCObject for NSFileProviderDomain
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct NSFileProviderDomainRemovalMode(Int64)
+pub fn NSFileProviderDomainRemovalMode::compare(Self, Self) -> Int32
+pub fn NSFileProviderDomainRemovalMode::equal(Self, Self) -> Bool
+pub fn NSFileProviderDomainRemovalMode::from_raw(Int64) -> Self
+pub fn NSFileProviderDomainRemovalMode::hash(Self) -> Int32
+pub fn NSFileProviderDomainRemovalMode::hash_combine(Self, Hasher) -> Unit
+pub fn NSFileProviderDomainRemovalMode::not_equal(Self, Self) -> Bool
+pub fn NSFileProviderDomainRemovalMode::op_ge(Self, Self) -> Bool
+pub fn NSFileProviderDomainRemovalMode::op_gt(Self, Self) -> Bool
+pub fn NSFileProviderDomainRemovalMode::op_le(Self, Self) -> Bool
+pub fn NSFileProviderDomainRemovalMode::op_lt(Self, Self) -> Bool
+pub fn NSFileProviderDomainRemovalMode::output(Self, &Logger) -> Unit
+pub fn NSFileProviderDomainRemovalMode::preserve_dirty_user_data() -> Self
+pub fn NSFileProviderDomainRemovalMode::preserve_downloaded_user_data() -> Self
+pub fn NSFileProviderDomainRemovalMode::remove_all() -> Self
+pub fn NSFileProviderDomainRemovalMode::to_raw(Self) -> Int64
+pub fn NSFileProviderDomainRemovalMode::to_repr(Self) -> @debug.Repr
+pub fn NSFileProviderDomainRemovalMode::to_string(Self) -> String
+pub impl Show for NSFileProviderDomainRemovalMode
+pub impl @Objc2Runtime.CEnum for NSFileProviderDomainRemovalMode
+
+pub struct NSFileProviderDomainState(@Objc2Runtime.Object)
+pub fn NSFileProviderDomainState::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NSFileProviderDomainState::as_nsfileproviderdomainstate(Self) -> Self
+pub fn NSFileProviderDomainState::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] NSFileProviderDomainState::cast(S) -> Self?
+pub fn NSFileProviderDomainState::domain_version(Self) -> NSFileProviderDomainVersion
+pub fn NSFileProviderDomainState::equal(Self, Self) -> Bool
+pub fn NSFileProviderDomainState::from_object(@Objc2Runtime.Object) -> Self
+pub fn NSFileProviderDomainState::hash(Self) -> Int32
+pub fn NSFileProviderDomainState::hash_combine(Self, Hasher) -> Unit
+pub fn NSFileProviderDomainState::not_equal(Self, Self) -> Bool
+pub fn NSFileProviderDomainState::on_domain_version(@Objc2Runtime.ClassDecl, (Self) -> NSFileProviderDomainVersion?) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderDomainState::on_user_info(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSDictionary?) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderDomainState::output(Self, &Logger) -> Unit
+pub fn NSFileProviderDomainState::static_class() -> @Objc2Runtime.Class?
+pub fn NSFileProviderDomainState::tap(Self, (Self) -> Unit) -> Self
+pub fn NSFileProviderDomainState::to_string(Self) -> String
+pub fn NSFileProviderDomainState::user_info(Self) -> @Foundation.NSDictionary
+pub impl Eq for NSFileProviderDomainState
+pub impl Hash for NSFileProviderDomainState
+pub impl Show for NSFileProviderDomainState
+pub impl IsNSFileProviderDomainState for NSFileProviderDomainState
+pub impl @Objc2Runtime.ObjCObject for NSFileProviderDomainState
+
+pub enum NSFileProviderDomainTestingModes {
+}
+pub fn NSFileProviderDomainTestingModes::always_enabled() -> @Objc2Runtime.Bitflags[Self]
+pub fn NSFileProviderDomainTestingModes::interactive() -> @Objc2Runtime.Bitflags[Self]
+
+pub struct NSFileProviderDomainVersion(@Objc2Runtime.Object)
+pub fn NSFileProviderDomainVersion::access_instance_variables_directly() -> Bool
+pub fn NSFileProviderDomainVersion::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NSFileProviderDomainVersion::alloc() -> Self
+pub fn NSFileProviderDomainVersion::as_nsfileproviderdomainversion(Self) -> Self
+pub fn NSFileProviderDomainVersion::as_nsobject(Self) -> @Foundation.NSObject
+pub fn NSFileProviderDomainVersion::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn NSFileProviderDomainVersion::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] NSFileProviderDomainVersion::automatically_notifies_observers_for_key(S) -> Bool
+pub fn NSFileProviderDomainVersion::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn NSFileProviderDomainVersion::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] NSFileProviderDomainVersion::cast(S) -> Self?
+pub fn NSFileProviderDomainVersion::class() -> @Objc2Runtime.Class
+pub fn NSFileProviderDomainVersion::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn NSFileProviderDomainVersion::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn NSFileProviderDomainVersion::compare(Self, Self) -> @Foundation.NSComparisonResult
+pub fn NSFileProviderDomainVersion::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn NSFileProviderDomainVersion::debug_description() -> String?
+pub fn NSFileProviderDomainVersion::description() -> String?
+pub fn NSFileProviderDomainVersion::equal(Self, Self) -> Bool
+pub fn NSFileProviderDomainVersion::from_object(@Objc2Runtime.Object) -> Self
+pub fn NSFileProviderDomainVersion::hash() -> UInt64
+pub fn NSFileProviderDomainVersion::hash_combine(Self, Hasher) -> Unit
+pub fn NSFileProviderDomainVersion::init(Self) -> Self
+pub fn NSFileProviderDomainVersion::initialize() -> Unit
+pub fn NSFileProviderDomainVersion::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn NSFileProviderDomainVersion::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn NSFileProviderDomainVersion::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] NSFileProviderDomainVersion::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn NSFileProviderDomainVersion::load() -> Unit
+pub fn NSFileProviderDomainVersion::new() -> Self
+pub fn NSFileProviderDomainVersion::next(Self) -> Self
+pub fn NSFileProviderDomainVersion::not_equal(Self, Self) -> Bool
+pub fn NSFileProviderDomainVersion::output(Self, &Logger) -> Unit
+pub fn NSFileProviderDomainVersion::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn NSFileProviderDomainVersion::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] NSFileProviderDomainVersion::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn NSFileProviderDomainVersion::set_version(Int64) -> Unit
+pub fn NSFileProviderDomainVersion::static_class() -> @Objc2Runtime.Class?
+pub fn NSFileProviderDomainVersion::superclass() -> @Objc2Runtime.Class
+pub fn NSFileProviderDomainVersion::supports_secure_coding() -> Bool
+pub fn NSFileProviderDomainVersion::tap(Self, (Self) -> Unit) -> Self
+pub fn NSFileProviderDomainVersion::to_string(Self) -> String
+pub fn NSFileProviderDomainVersion::use_stored_accessor() -> Bool
+pub fn NSFileProviderDomainVersion::version() -> Int64
+pub impl Eq for NSFileProviderDomainVersion
+pub impl Hash for NSFileProviderDomainVersion
+pub impl Show for NSFileProviderDomainVersion
+pub impl IsNSFileProviderDomainVersion for NSFileProviderDomainVersion
+pub impl @Foundation.IsNSObject for NSFileProviderDomainVersion
+pub impl @Objc2Runtime.ObjCObject for NSFileProviderDomainVersion
+
+pub struct NSFileProviderEnumerating(@Objc2Runtime.Object)
+pub fn NSFileProviderEnumerating::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NSFileProviderEnumerating::as_nsfileproviderenumerating(Self) -> Self
+pub fn NSFileProviderEnumerating::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] NSFileProviderEnumerating::cast(S) -> Self?
+pub fn[S : @Foundation.ToNSString] NSFileProviderEnumerating::enumerator_for_container_item_identifier(Self, S, request~ : NSFileProviderRequest) -> NSFileProviderEnumerator raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderEnumerating::equal(Self, Self) -> Bool
+pub fn NSFileProviderEnumerating::from_object(@Objc2Runtime.Object) -> Self
+pub fn NSFileProviderEnumerating::hash(Self) -> Int32
+pub fn NSFileProviderEnumerating::hash_combine(Self, Hasher) -> Unit
+pub fn NSFileProviderEnumerating::not_equal(Self, Self) -> Bool
+pub fn NSFileProviderEnumerating::on_enumerator_for_container_item_identifier(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSString, NSFileProviderRequest, @Objc2Runtime.Ptr) -> NSFileProviderEnumerator?) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderEnumerating::output(Self, &Logger) -> Unit
+pub fn NSFileProviderEnumerating::static_class() -> @Objc2Runtime.Class?
+pub fn NSFileProviderEnumerating::tap(Self, (Self) -> Unit) -> Self
+pub fn NSFileProviderEnumerating::to_string(Self) -> String
+pub impl Eq for NSFileProviderEnumerating
+pub impl Hash for NSFileProviderEnumerating
+pub impl Show for NSFileProviderEnumerating
+pub impl IsNSFileProviderEnumerating for NSFileProviderEnumerating
+pub impl @Objc2Runtime.ObjCObject for NSFileProviderEnumerating
+
+pub struct NSFileProviderEnumerationObserver(@Objc2Runtime.Object)
+pub fn NSFileProviderEnumerationObserver::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NSFileProviderEnumerationObserver::as_nsfileproviderenumerationobserver(Self) -> Self
+pub fn NSFileProviderEnumerationObserver::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] NSFileProviderEnumerationObserver::cast(S) -> Self?
+pub fn NSFileProviderEnumerationObserver::did_enumerate_items(Self, @Foundation.NSArrayOf[NSFileProviderItem]) -> Unit
+pub fn NSFileProviderEnumerationObserver::equal(Self, Self) -> Bool
+pub fn NSFileProviderEnumerationObserver::finish_enumerating_up_to_page(Self, next_page? : @Foundation.NSData) -> Unit
+pub fn NSFileProviderEnumerationObserver::finish_enumerating_with_error(Self, @Foundation.NSError) -> Unit
+pub fn NSFileProviderEnumerationObserver::from_object(@Objc2Runtime.Object) -> Self
+pub fn NSFileProviderEnumerationObserver::hash(Self) -> Int32
+pub fn NSFileProviderEnumerationObserver::hash_combine(Self, Hasher) -> Unit
+pub fn NSFileProviderEnumerationObserver::not_equal(Self, Self) -> Bool
+pub fn NSFileProviderEnumerationObserver::on_did_enumerate_items(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSArray) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderEnumerationObserver::on_finish_enumerating_up_to_page(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSData?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderEnumerationObserver::on_finish_enumerating_with_error(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSError) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderEnumerationObserver::on_suggested_page_size(@Objc2Runtime.ClassDecl, (Self) -> Int64) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderEnumerationObserver::output(Self, &Logger) -> Unit
+pub fn NSFileProviderEnumerationObserver::static_class() -> @Objc2Runtime.Class?
+pub fn NSFileProviderEnumerationObserver::suggested_page_size(Self) -> Int64
+pub fn NSFileProviderEnumerationObserver::tap(Self, (Self) -> Unit) -> Self
+pub fn NSFileProviderEnumerationObserver::to_string(Self) -> String
+pub impl Eq for NSFileProviderEnumerationObserver
+pub impl Hash for NSFileProviderEnumerationObserver
+pub impl Show for NSFileProviderEnumerationObserver
+pub impl IsNSFileProviderEnumerationObserver for NSFileProviderEnumerationObserver
+pub impl @Objc2Runtime.ObjCObject for NSFileProviderEnumerationObserver
+
+pub struct NSFileProviderEnumerator(@Objc2Runtime.Object)
+pub fn NSFileProviderEnumerator::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NSFileProviderEnumerator::as_nsfileproviderenumerator(Self) -> Self
+pub fn NSFileProviderEnumerator::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] NSFileProviderEnumerator::cast(S) -> Self?
+pub fn NSFileProviderEnumerator::current_sync_anchor(Self, (@Objc2Runtime.Object?) -> Unit) -> Unit
+pub async fn NSFileProviderEnumerator::current_sync_anchor_async(Self) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderEnumerator::current_sync_anchor_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn NSFileProviderEnumerator::enumerate_changes_for_observer(Self, NSFileProviderChangeObserver, from_sync_anchor~ : @Foundation.NSData) -> Unit
+pub fn NSFileProviderEnumerator::enumerate_items_for_observer(Self, NSFileProviderEnumerationObserver, starting_at_page~ : @Foundation.NSData) -> Unit
+pub fn NSFileProviderEnumerator::equal(Self, Self) -> Bool
+pub fn NSFileProviderEnumerator::from_object(@Objc2Runtime.Object) -> Self
+pub fn NSFileProviderEnumerator::hash(Self) -> Int32
+pub fn NSFileProviderEnumerator::hash_combine(Self, Hasher) -> Unit
+pub fn NSFileProviderEnumerator::invalidate(Self) -> Unit
+pub fn NSFileProviderEnumerator::not_equal(Self, Self) -> Bool
+pub fn NSFileProviderEnumerator::on_current_sync_anchor_with(@Objc2Runtime.ClassDecl, (Self, (@Foundation.NSObject?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderEnumerator::on_enumerate_changes_for_observer(@Objc2Runtime.ClassDecl, (Self, NSFileProviderChangeObserver, @Foundation.NSData) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderEnumerator::on_enumerate_items_for_observer(@Objc2Runtime.ClassDecl, (Self, NSFileProviderEnumerationObserver, @Foundation.NSData) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderEnumerator::on_invalidate(@Objc2Runtime.ClassDecl, (Self) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderEnumerator::output(Self, &Logger) -> Unit
+pub fn NSFileProviderEnumerator::static_class() -> @Objc2Runtime.Class?
+pub fn NSFileProviderEnumerator::tap(Self, (Self) -> Unit) -> Self
+pub fn NSFileProviderEnumerator::to_string(Self) -> String
+pub impl Eq for NSFileProviderEnumerator
+pub impl Hash for NSFileProviderEnumerator
+pub impl Show for NSFileProviderEnumerator
+pub impl IsNSFileProviderEnumerator for NSFileProviderEnumerator
+pub impl @Objc2Runtime.ObjCObject for NSFileProviderEnumerator
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct NSFileProviderErrorCode(Int64)
+pub fn NSFileProviderErrorCode::application_extension_not_found() -> Self
+pub fn NSFileProviderErrorCode::cannot_synchronize() -> Self
+pub fn NSFileProviderErrorCode::compare(Self, Self) -> Int32
+pub fn NSFileProviderErrorCode::deletion_rejected() -> Self
+pub fn NSFileProviderErrorCode::directory_not_empty() -> Self
+pub fn NSFileProviderErrorCode::domain_disabled() -> Self
+pub fn NSFileProviderErrorCode::equal(Self, Self) -> Bool
+pub fn NSFileProviderErrorCode::excluded_from_sync() -> Self
+pub fn NSFileProviderErrorCode::filename_collision() -> Self
+pub fn NSFileProviderErrorCode::from_raw(Int64) -> Self
+pub fn NSFileProviderErrorCode::hash(Self) -> Int32
+pub fn NSFileProviderErrorCode::hash_combine(Self, Hasher) -> Unit
+pub fn NSFileProviderErrorCode::insufficient_quota() -> Self
+pub fn NSFileProviderErrorCode::local_version_conflicting_with_server() -> Self
+pub fn NSFileProviderErrorCode::newer_extension_version_found() -> Self
+pub fn NSFileProviderErrorCode::no_such_item() -> Self
+pub fn NSFileProviderErrorCode::non_evictable() -> Self
+pub fn NSFileProviderErrorCode::non_evictable_children() -> Self
+pub fn NSFileProviderErrorCode::not_authenticated() -> Self
+pub fn NSFileProviderErrorCode::not_equal(Self, Self) -> Bool
+pub fn NSFileProviderErrorCode::older_extension_version_running() -> Self
+pub fn NSFileProviderErrorCode::op_ge(Self, Self) -> Bool
+pub fn NSFileProviderErrorCode::op_gt(Self, Self) -> Bool
+pub fn NSFileProviderErrorCode::op_le(Self, Self) -> Bool
+pub fn NSFileProviderErrorCode::op_lt(Self, Self) -> Bool
+pub fn NSFileProviderErrorCode::output(Self, &Logger) -> Unit
+pub fn NSFileProviderErrorCode::page_expired() -> Self
+pub fn NSFileProviderErrorCode::provider_domain_not_found() -> Self
+pub fn NSFileProviderErrorCode::provider_domain_temporarily_unavailable() -> Self
+pub fn NSFileProviderErrorCode::provider_not_found() -> Self
+pub fn NSFileProviderErrorCode::provider_translocated() -> Self
+pub fn NSFileProviderErrorCode::server_unreachable() -> Self
+pub fn NSFileProviderErrorCode::sync_anchor_expired() -> Self
+pub fn NSFileProviderErrorCode::to_raw(Self) -> Int64
+pub fn NSFileProviderErrorCode::to_repr(Self) -> @debug.Repr
+pub fn NSFileProviderErrorCode::to_string(Self) -> String
+pub fn NSFileProviderErrorCode::unsynced_edits() -> Self
+pub fn NSFileProviderErrorCode::version_no_longer_available() -> Self
+pub impl Show for NSFileProviderErrorCode
+pub impl @Objc2Runtime.CEnum for NSFileProviderErrorCode
+
+pub struct NSFileProviderExtension(@Objc2Runtime.Object)
+pub fn NSFileProviderExtension::access_instance_variables_directly() -> Bool
+pub fn NSFileProviderExtension::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NSFileProviderExtension::alloc() -> Self
+pub fn NSFileProviderExtension::as_nsfileproviderextension(Self) -> Self
+pub fn NSFileProviderExtension::as_nsobject(Self) -> @Foundation.NSObject
+pub fn NSFileProviderExtension::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] NSFileProviderExtension::automatically_notifies_observers_for_key(S) -> Bool
+pub fn NSFileProviderExtension::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn NSFileProviderExtension::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] NSFileProviderExtension::cast(S) -> Self?
+pub fn NSFileProviderExtension::class() -> @Objc2Runtime.Class
+pub fn NSFileProviderExtension::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn NSFileProviderExtension::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn NSFileProviderExtension::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] NSFileProviderExtension::create_directory_with_name(Self, S, in_parent_item_identifier~ : S2, completion_handler~ : (NSFileProviderItem?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] NSFileProviderExtension::create_directory_with_name_async(Self, S, in_parent_item_identifier~ : S2) -> NSFileProviderItem? raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] NSFileProviderExtension::create_directory_with_name_raw(Self, S, in_parent_item_identifier~ : S2, completion_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn NSFileProviderExtension::debug_description() -> String?
+pub fn[S : @Foundation.ToNSString] NSFileProviderExtension::delete_item_with_identifier(Self, S, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn[S : @Foundation.ToNSString] NSFileProviderExtension::delete_item_with_identifier_async(Self, S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] NSFileProviderExtension::delete_item_with_identifier_raw(Self, S, @Objc2Runtime.Block) -> Unit
+pub fn NSFileProviderExtension::description() -> String?
+pub fn NSFileProviderExtension::document_storage_url(Self) -> @Foundation.NSURL
+pub fn NSFileProviderExtension::domain(Self) -> NSFileProviderDomain?
+pub fn[S : @Foundation.ToNSString] NSFileProviderExtension::enumerator_for_container_item_identifier(Self, S) -> NSFileProviderEnumerator raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderExtension::equal(Self, Self) -> Bool
+pub fn NSFileProviderExtension::fetch_thumbnails_for_item_identifiers(Self, @Foundation.NSArrayOf[@Foundation.NSString], requested_size~ : @CoreFoundation.CGSize, per_thumbnail_completion_handler~ : (@Objc2Runtime.Object, @Foundation.NSData?, @Objc2Runtime.CocoaError?) -> Unit, completion_handler~ : (@Objc2Runtime.CocoaError?) -> Unit) -> @Foundation.NSProgress
+pub async fn NSFileProviderExtension::fetch_thumbnails_for_item_identifiers_async(Self, @Foundation.NSArrayOf[@Foundation.NSString], requested_size~ : @CoreFoundation.CGSize, per_thumbnail_completion_handler~ : (@Objc2Runtime.Object, @Foundation.NSData?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderExtension::fetch_thumbnails_for_item_identifiers_raw(Self, @Foundation.NSArrayOf[@Foundation.NSString], requested_size~ : @CoreFoundation.CGSize, per_thumbnail_completion_handler~ : @Objc2Runtime.Block, completion_handler~ : @Objc2Runtime.Block) -> @Foundation.NSProgress
+pub fn NSFileProviderExtension::from_object(@Objc2Runtime.Object) -> Self
+pub fn NSFileProviderExtension::hash() -> UInt64
+pub fn NSFileProviderExtension::hash_combine(Self, Hasher) -> Unit
+pub fn[S : @Foundation.ToNSString] NSFileProviderExtension::import_document_at_url(Self, @Foundation.NSURL, to_parent_item_identifier~ : S, completion_handler~ : (NSFileProviderItem?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn[S : @Foundation.ToNSString] NSFileProviderExtension::import_document_at_url_async(Self, @Foundation.NSURL, to_parent_item_identifier~ : S) -> NSFileProviderItem? raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] NSFileProviderExtension::import_document_at_url_raw(Self, @Foundation.NSURL, to_parent_item_identifier~ : S, completion_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn NSFileProviderExtension::init(Self) -> Self
+pub fn NSFileProviderExtension::initialize() -> Unit
+pub fn NSFileProviderExtension::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn NSFileProviderExtension::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn NSFileProviderExtension::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn NSFileProviderExtension::item_changed_at_url(Self, @Foundation.NSURL) -> Unit
+pub fn[S : @Foundation.ToNSString] NSFileProviderExtension::item_for_identifier(Self, S) -> NSFileProviderItem raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] NSFileProviderExtension::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn NSFileProviderExtension::load() -> Unit
+pub fn NSFileProviderExtension::new() -> Self
+pub fn NSFileProviderExtension::not_equal(Self, Self) -> Bool
+pub fn NSFileProviderExtension::output(Self, &Logger) -> Unit
+pub fn NSFileProviderExtension::persistent_identifier_for_item_at_url(Self, @Foundation.NSURL) -> String?
+pub fn NSFileProviderExtension::placeholder_url_for_url(@Foundation.NSURL) -> @Foundation.NSURL
+pub fn NSFileProviderExtension::provide_placeholder_at_url(Self, @Foundation.NSURL, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn NSFileProviderExtension::provide_placeholder_at_url_async(Self, @Foundation.NSURL) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderExtension::provide_placeholder_at_url_raw(Self, @Foundation.NSURL, @Objc2Runtime.Block) -> Unit
+pub fn NSFileProviderExtension::provider_identifier(Self) -> String
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] NSFileProviderExtension::rename_item_with_identifier(Self, S, to_name~ : S2, completion_handler~ : (NSFileProviderItem?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] NSFileProviderExtension::rename_item_with_identifier_async(Self, S, to_name~ : S2) -> NSFileProviderItem? raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] NSFileProviderExtension::rename_item_with_identifier_raw(Self, S, to_name~ : S2, completion_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] NSFileProviderExtension::reparent_item_with_identifier(Self, S, to_parent_item_with_identifier~ : S2, new_name~ : @Foundation.NSString?, completion_handler~ : (NSFileProviderItem?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] NSFileProviderExtension::reparent_item_with_identifier_async(Self, S, to_parent_item_with_identifier~ : S2, new_name? : @Foundation.NSString) -> NSFileProviderItem? raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] NSFileProviderExtension::reparent_item_with_identifier_raw(Self, S, to_parent_item_with_identifier~ : S2, new_name~ : @Foundation.NSString?, completion_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn NSFileProviderExtension::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn NSFileProviderExtension::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] NSFileProviderExtension::set_favorite_rank(Self, @Foundation.NSNumber?, for_item_identifier~ : S, completion_handler~ : (NSFileProviderItem?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn[S : @Foundation.ToNSString] NSFileProviderExtension::set_favorite_rank_async(Self, @Foundation.NSNumber?, for_item_identifier~ : S) -> NSFileProviderItem? raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] NSFileProviderExtension::set_favorite_rank_raw(Self, @Foundation.NSNumber?, for_item_identifier~ : S, completion_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn[S : @Foundation.ToNSString] NSFileProviderExtension::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn[S : @Foundation.ToNSString] NSFileProviderExtension::set_last_used_date(Self, @Foundation.NSDate?, for_item_identifier~ : S, completion_handler~ : (NSFileProviderItem?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn[S : @Foundation.ToNSString] NSFileProviderExtension::set_last_used_date_async(Self, @Foundation.NSDate?, for_item_identifier~ : S) -> NSFileProviderItem? raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] NSFileProviderExtension::set_last_used_date_raw(Self, @Foundation.NSDate?, for_item_identifier~ : S, completion_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn[S : @Foundation.ToNSString] NSFileProviderExtension::set_tag_data(Self, @Foundation.NSData?, for_item_identifier~ : S, completion_handler~ : (NSFileProviderItem?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn[S : @Foundation.ToNSString] NSFileProviderExtension::set_tag_data_async(Self, @Foundation.NSData?, for_item_identifier~ : S) -> NSFileProviderItem? raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] NSFileProviderExtension::set_tag_data_raw(Self, @Foundation.NSData?, for_item_identifier~ : S, completion_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn NSFileProviderExtension::set_version(Int64) -> Unit
+pub fn NSFileProviderExtension::start_providing_item_at_url(Self, @Foundation.NSURL, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn NSFileProviderExtension::start_providing_item_at_url_async(Self, @Foundation.NSURL) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderExtension::start_providing_item_at_url_raw(Self, @Foundation.NSURL, @Objc2Runtime.Block) -> Unit
+pub fn NSFileProviderExtension::static_class() -> @Objc2Runtime.Class?
+pub fn NSFileProviderExtension::stop_providing_item_at_url(Self, @Foundation.NSURL) -> Unit
+pub fn NSFileProviderExtension::superclass() -> @Objc2Runtime.Class
+pub fn[S : @Foundation.ToNSString] NSFileProviderExtension::supported_service_sources_for_item_identifier(Self, S) -> @Foundation.NSArrayOf[NSFileProviderServiceSource] raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderExtension::tap(Self, (Self) -> Unit) -> Self
+pub fn NSFileProviderExtension::to_string(Self) -> String
+pub fn[S : @Foundation.ToNSString] NSFileProviderExtension::trash_item_with_identifier(Self, S, (NSFileProviderItem?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn[S : @Foundation.ToNSString] NSFileProviderExtension::trash_item_with_identifier_async(Self, S) -> NSFileProviderItem? raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] NSFileProviderExtension::trash_item_with_identifier_raw(Self, S, @Objc2Runtime.Block) -> Unit
+pub fn[S : @Foundation.ToNSString] NSFileProviderExtension::untrash_item_with_identifier(Self, S, to_parent_item_identifier~ : @Foundation.NSString?, completion_handler~ : (NSFileProviderItem?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn[S : @Foundation.ToNSString] NSFileProviderExtension::untrash_item_with_identifier_async(Self, S, to_parent_item_identifier? : @Foundation.NSString) -> NSFileProviderItem? raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] NSFileProviderExtension::untrash_item_with_identifier_raw(Self, S, to_parent_item_identifier~ : @Foundation.NSString?, completion_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn[S : @Foundation.ToNSString] NSFileProviderExtension::url_for_item_with_persistent_identifier(Self, S) -> @Foundation.NSURL?
+pub fn NSFileProviderExtension::use_stored_accessor() -> Bool
+pub fn NSFileProviderExtension::version() -> Int64
+pub fn NSFileProviderExtension::write_placeholder_at_url(@Foundation.NSURL, with_metadata~ : @Foundation.NSDictionary) -> Unit raise @Objc2Runtime.CocoaError
+pub impl Eq for NSFileProviderExtension
+pub impl Hash for NSFileProviderExtension
+pub impl Show for NSFileProviderExtension
+pub impl IsNSFileProviderExtension for NSFileProviderExtension
+pub impl @Foundation.IsNSObject for NSFileProviderExtension
+pub impl @Objc2Runtime.ObjCObject for NSFileProviderExtension
+
+pub struct NSFileProviderExternalVolumeHandling(@Objc2Runtime.Object)
+pub fn NSFileProviderExternalVolumeHandling::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NSFileProviderExternalVolumeHandling::as_nsfileproviderexternalvolumehandling(Self) -> Self
+pub fn NSFileProviderExternalVolumeHandling::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] NSFileProviderExternalVolumeHandling::cast(S) -> Self?
+pub fn NSFileProviderExternalVolumeHandling::equal(Self, Self) -> Bool
+pub fn NSFileProviderExternalVolumeHandling::from_object(@Objc2Runtime.Object) -> Self
+pub fn NSFileProviderExternalVolumeHandling::hash(Self) -> Int32
+pub fn NSFileProviderExternalVolumeHandling::hash_combine(Self, Hasher) -> Unit
+pub fn NSFileProviderExternalVolumeHandling::not_equal(Self, Self) -> Bool
+pub fn NSFileProviderExternalVolumeHandling::on_should_connect_external_domain_with(@Objc2Runtime.ClassDecl, (Self, (@Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderExternalVolumeHandling::output(Self, &Logger) -> Unit
+pub fn NSFileProviderExternalVolumeHandling::should_connect_external_domain(Self, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn NSFileProviderExternalVolumeHandling::should_connect_external_domain_async(Self) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderExternalVolumeHandling::should_connect_external_domain_async_available() -> Bool
+pub fn NSFileProviderExternalVolumeHandling::should_connect_external_domain_raw(Self, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderExternalVolumeHandling::should_connect_external_domain_raw_available() -> Bool
+pub fn NSFileProviderExternalVolumeHandling::static_class() -> @Objc2Runtime.Class?
+pub fn NSFileProviderExternalVolumeHandling::tap(Self, (Self) -> Unit) -> Self
+pub fn NSFileProviderExternalVolumeHandling::to_string(Self) -> String
+pub impl Eq for NSFileProviderExternalVolumeHandling
+pub impl Hash for NSFileProviderExternalVolumeHandling
+pub impl Show for NSFileProviderExternalVolumeHandling
+pub impl IsNSFileProviderExternalVolumeHandling for NSFileProviderExternalVolumeHandling
+pub impl @Objc2Runtime.ObjCObject for NSFileProviderExternalVolumeHandling
+
+pub enum NSFileProviderFetchContentsOptions {
+}
+pub fn NSFileProviderFetchContentsOptions::strict_versioning() -> @Objc2Runtime.Bitflags[Self]
+
+pub enum NSFileProviderFileSystemFlags {
+}
+pub fn NSFileProviderFileSystemFlags::hidden() -> @Objc2Runtime.Bitflags[Self]
+pub fn NSFileProviderFileSystemFlags::path_extension_hidden() -> @Objc2Runtime.Bitflags[Self]
+pub fn NSFileProviderFileSystemFlags::user_executable() -> @Objc2Runtime.Bitflags[Self]
+pub fn NSFileProviderFileSystemFlags::user_readable() -> @Objc2Runtime.Bitflags[Self]
+pub fn NSFileProviderFileSystemFlags::user_writable() -> @Objc2Runtime.Bitflags[Self]
+
+pub struct NSFileProviderIncrementalContentFetching(@Objc2Runtime.Object)
+pub fn NSFileProviderIncrementalContentFetching::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NSFileProviderIncrementalContentFetching::as_nsfileproviderincrementalcontentfetching(Self) -> Self
+pub fn NSFileProviderIncrementalContentFetching::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] NSFileProviderIncrementalContentFetching::cast(S) -> Self?
+pub fn NSFileProviderIncrementalContentFetching::equal(Self, Self) -> Bool
+pub fn[S : @Foundation.ToNSString] NSFileProviderIncrementalContentFetching::fetch_contents_for_item_with_identifier(Self, S, version~ : NSFileProviderItemVersion?, using_existing_contents_at_url~ : @Foundation.NSURL, existing_version~ : NSFileProviderItemVersion, request~ : NSFileProviderRequest, completion_handler~ : (@Foundation.NSURL?, NSFileProviderItem?, @Objc2Runtime.CocoaError?) -> Unit) -> @Foundation.NSProgress
+pub async fn[S : @Foundation.ToNSString] NSFileProviderIncrementalContentFetching::fetch_contents_for_item_with_identifier_async(Self, S, version~ : NSFileProviderItemVersion?, using_existing_contents_at_url~ : @Foundation.NSURL, existing_version~ : NSFileProviderItemVersion, request~ : NSFileProviderRequest) -> (@Foundation.NSURL?, NSFileProviderItem?) raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] NSFileProviderIncrementalContentFetching::fetch_contents_for_item_with_identifier_raw(Self, S, version~ : NSFileProviderItemVersion?, using_existing_contents_at_url~ : @Foundation.NSURL, existing_version~ : NSFileProviderItemVersion, request~ : NSFileProviderRequest, completion_handler~ : @Objc2Runtime.Block) -> @Foundation.NSProgress
+pub fn NSFileProviderIncrementalContentFetching::from_object(@Objc2Runtime.Object) -> Self
+pub fn NSFileProviderIncrementalContentFetching::hash(Self) -> Int32
+pub fn NSFileProviderIncrementalContentFetching::hash_combine(Self, Hasher) -> Unit
+pub fn NSFileProviderIncrementalContentFetching::not_equal(Self, Self) -> Bool
+pub fn NSFileProviderIncrementalContentFetching::on_fetch_contents_for_item_with_identifier(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSString, NSFileProviderItemVersion?, @Foundation.NSURL, NSFileProviderItemVersion, NSFileProviderRequest, (@Foundation.NSURL?, NSFileProviderItem?, @Foundation.NSError?) -> Unit) -> @Foundation.NSProgress?) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderIncrementalContentFetching::output(Self, &Logger) -> Unit
+pub fn NSFileProviderIncrementalContentFetching::static_class() -> @Objc2Runtime.Class?
+pub fn NSFileProviderIncrementalContentFetching::tap(Self, (Self) -> Unit) -> Self
+pub fn NSFileProviderIncrementalContentFetching::to_string(Self) -> String
+pub impl Eq for NSFileProviderIncrementalContentFetching
+pub impl Hash for NSFileProviderIncrementalContentFetching
+pub impl Show for NSFileProviderIncrementalContentFetching
+pub impl IsNSFileProviderIncrementalContentFetching for NSFileProviderIncrementalContentFetching
+pub impl @Objc2Runtime.ObjCObject for NSFileProviderIncrementalContentFetching
+
+pub struct NSFileProviderItem(@Objc2Runtime.Object)
+pub fn NSFileProviderItem::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NSFileProviderItem::as_nsfileprovideritem(Self) -> Self
+pub fn NSFileProviderItem::as_object(Self) -> @Objc2Runtime.Object
+pub fn NSFileProviderItem::capabilities(Self) -> @Objc2Runtime.Bitflags[NSFileProviderItemCapabilities]
+pub fn[S : @Objc2Runtime.ObjCObject] NSFileProviderItem::cast(S) -> Self?
+pub fn NSFileProviderItem::child_item_count(Self) -> @Foundation.NSNumber?
+pub fn NSFileProviderItem::content_modification_date(Self) -> @Foundation.NSDate?
+pub fn NSFileProviderItem::content_policy(Self) -> NSFileProviderContentPolicy
+pub fn NSFileProviderItem::content_type(Self) -> @UniformTypeIdentifiers.UTType
+pub fn NSFileProviderItem::creation_date(Self) -> @Foundation.NSDate?
+pub fn NSFileProviderItem::document_size(Self) -> @Foundation.NSNumber?
+pub fn NSFileProviderItem::downloading_error(Self) -> @Foundation.NSError?
+pub fn NSFileProviderItem::equal(Self, Self) -> Bool
+pub fn NSFileProviderItem::extended_attributes(Self) -> @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSData]
+pub fn NSFileProviderItem::favorite_rank(Self) -> @Foundation.NSNumber?
+pub fn NSFileProviderItem::file_system_flags(Self) -> @Objc2Runtime.Bitflags[NSFileProviderFileSystemFlags]
+pub fn NSFileProviderItem::filename(Self) -> String
+pub fn NSFileProviderItem::from_object(@Objc2Runtime.Object) -> Self
+pub fn NSFileProviderItem::hash(Self) -> Int32
+pub fn NSFileProviderItem::hash_combine(Self, Hasher) -> Unit
+pub fn NSFileProviderItem::is_downloaded(Self) -> Bool
+pub fn NSFileProviderItem::is_downloading(Self) -> Bool
+pub fn NSFileProviderItem::is_most_recent_version_downloaded(Self) -> Bool
+pub fn NSFileProviderItem::is_shared(Self) -> Bool
+pub fn NSFileProviderItem::is_shared_by_current_user(Self) -> Bool
+pub fn NSFileProviderItem::is_trashed(Self) -> Bool
+pub fn NSFileProviderItem::is_uploaded(Self) -> Bool
+pub fn NSFileProviderItem::is_uploading(Self) -> Bool
+pub fn NSFileProviderItem::item_identifier(Self) -> String
+pub fn NSFileProviderItem::item_version(Self) -> NSFileProviderItemVersion
+pub fn NSFileProviderItem::last_used_date(Self) -> @Foundation.NSDate?
+pub fn NSFileProviderItem::most_recent_editor_name_components(Self) -> @Foundation.NSPersonNameComponents?
+pub fn NSFileProviderItem::namespace_policy(Self) -> NSFileProviderNamespacePolicy raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderItem::namespace_policy_available() -> Bool
+pub fn NSFileProviderItem::not_equal(Self, Self) -> Bool
+pub fn NSFileProviderItem::on_capabilities(@Objc2Runtime.ClassDecl, (Self) -> @Objc2Runtime.Bitflags[NSFileProviderItemCapabilities]) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderItem::on_child_item_count(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSNumber?) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderItem::on_content_modification_date(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSDate?) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderItem::on_content_policy(@Objc2Runtime.ClassDecl, (Self) -> NSFileProviderContentPolicy) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderItem::on_content_type(@Objc2Runtime.ClassDecl, (Self) -> @UniformTypeIdentifiers.UTType?) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderItem::on_creation_date(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSDate?) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderItem::on_document_size(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSNumber?) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderItem::on_downloading_error(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSError?) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderItem::on_extended_attributes(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSDictionary?) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderItem::on_favorite_rank(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSNumber?) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderItem::on_file_system_flags(@Objc2Runtime.ClassDecl, (Self) -> @Objc2Runtime.Bitflags[NSFileProviderFileSystemFlags]) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderItem::on_filename(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSString?) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderItem::on_is_downloaded(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderItem::on_is_downloading(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderItem::on_is_most_recent_version_downloaded(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderItem::on_is_shared(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderItem::on_is_shared_by_current_user(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderItem::on_is_trashed(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderItem::on_is_uploaded(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderItem::on_is_uploading(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderItem::on_item_identifier(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSString?) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderItem::on_item_version(@Objc2Runtime.ClassDecl, (Self) -> NSFileProviderItemVersion?) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderItem::on_last_used_date(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSDate?) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderItem::on_most_recent_editor_name_components(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSPersonNameComponents?) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderItem::on_namespace_policy(@Objc2Runtime.ClassDecl, (Self) -> NSFileProviderNamespacePolicy) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderItem::on_owner_name_components(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSPersonNameComponents?) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderItem::on_parent_item_identifier(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSString?) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderItem::on_symlink_target_path(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSString?) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderItem::on_tag_data(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSData?) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderItem::on_type_identifier(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSString?) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderItem::on_uploading_error(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSError?) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderItem::on_user_info(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSDictionary?) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderItem::on_version_identifier(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSData?) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderItem::output(Self, &Logger) -> Unit
+pub fn NSFileProviderItem::owner_name_components(Self) -> @Foundation.NSPersonNameComponents?
+pub fn NSFileProviderItem::parent_item_identifier(Self) -> String
+pub fn NSFileProviderItem::static_class() -> @Objc2Runtime.Class?
+pub fn NSFileProviderItem::symlink_target_path(Self) -> String?
+pub fn NSFileProviderItem::tag_data(Self) -> @Foundation.NSData?
+pub fn NSFileProviderItem::tap(Self, (Self) -> Unit) -> Self
+pub fn NSFileProviderItem::to_string(Self) -> String
+pub fn NSFileProviderItem::type_and_creator(Self) -> (UInt32, UInt32)
+pub fn NSFileProviderItem::type_identifier(Self) -> String
+pub fn NSFileProviderItem::uploading_error(Self) -> @Foundation.NSError?
+pub fn NSFileProviderItem::user_info(Self) -> @Foundation.NSDictionary?
+pub fn NSFileProviderItem::version_identifier(Self) -> @Foundation.NSData?
+pub impl Eq for NSFileProviderItem
+pub impl Hash for NSFileProviderItem
+pub impl Show for NSFileProviderItem
+pub impl IsNSFileProviderItem for NSFileProviderItem
+pub impl @Objc2Runtime.ObjCObject for NSFileProviderItem
+
+pub enum NSFileProviderItemCapabilities {
+}
+pub fn NSFileProviderItemCapabilities::allows_adding_sub_items() -> @Objc2Runtime.Bitflags[Self]
+pub fn NSFileProviderItemCapabilities::allows_all() -> @Objc2Runtime.Bitflags[Self]
+pub fn NSFileProviderItemCapabilities::allows_content_enumerating() -> @Objc2Runtime.Bitflags[Self]
+pub fn NSFileProviderItemCapabilities::allows_deleting() -> @Objc2Runtime.Bitflags[Self]
+pub fn NSFileProviderItemCapabilities::allows_evicting() -> @Objc2Runtime.Bitflags[Self]
+pub fn NSFileProviderItemCapabilities::allows_excluding_from_sync() -> @Objc2Runtime.Bitflags[Self]
+pub fn NSFileProviderItemCapabilities::allows_reading() -> @Objc2Runtime.Bitflags[Self]
+pub fn NSFileProviderItemCapabilities::allows_renaming() -> @Objc2Runtime.Bitflags[Self]
+pub fn NSFileProviderItemCapabilities::allows_reparenting() -> @Objc2Runtime.Bitflags[Self]
+pub fn NSFileProviderItemCapabilities::allows_trashing() -> @Objc2Runtime.Bitflags[Self]
+pub fn NSFileProviderItemCapabilities::allows_writing() -> @Objc2Runtime.Bitflags[Self]
+
+pub struct NSFileProviderItemDecorating(@Objc2Runtime.Object)
+pub fn NSFileProviderItemDecorating::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NSFileProviderItemDecorating::as_nsfileprovideritem(Self) -> NSFileProviderItem
+pub fn NSFileProviderItemDecorating::as_nsfileprovideritemdecorating(Self) -> Self
+pub fn NSFileProviderItemDecorating::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] NSFileProviderItemDecorating::cast(S) -> Self?
+pub fn NSFileProviderItemDecorating::decorations(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]?
+pub fn NSFileProviderItemDecorating::equal(Self, Self) -> Bool
+pub fn NSFileProviderItemDecorating::from_object(@Objc2Runtime.Object) -> Self
+pub fn NSFileProviderItemDecorating::hash(Self) -> Int32
+pub fn NSFileProviderItemDecorating::hash_combine(Self, Hasher) -> Unit
+pub fn NSFileProviderItemDecorating::not_equal(Self, Self) -> Bool
+pub fn NSFileProviderItemDecorating::on_decorations(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSArray?) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderItemDecorating::output(Self, &Logger) -> Unit
+pub fn NSFileProviderItemDecorating::static_class() -> @Objc2Runtime.Class?
+pub fn NSFileProviderItemDecorating::tap(Self, (Self) -> Unit) -> Self
+pub fn NSFileProviderItemDecorating::to_string(Self) -> String
+pub impl Eq for NSFileProviderItemDecorating
+pub impl Hash for NSFileProviderItemDecorating
+pub impl Show for NSFileProviderItemDecorating
+pub impl IsNSFileProviderItemDecorating for NSFileProviderItemDecorating
+pub impl @Objc2Runtime.ObjCObject for NSFileProviderItemDecorating
+
+pub enum NSFileProviderItemFields {
+}
+pub fn NSFileProviderItemFields::content_modification_date() -> @Objc2Runtime.Bitflags[Self]
+pub fn NSFileProviderItemFields::contents() -> @Objc2Runtime.Bitflags[Self]
+pub fn NSFileProviderItemFields::creation_date() -> @Objc2Runtime.Bitflags[Self]
+pub fn NSFileProviderItemFields::extended_attributes() -> @Objc2Runtime.Bitflags[Self]
+pub fn NSFileProviderItemFields::favorite_rank() -> @Objc2Runtime.Bitflags[Self]
+pub fn NSFileProviderItemFields::file_system_flags() -> @Objc2Runtime.Bitflags[Self]
+pub fn NSFileProviderItemFields::filename() -> @Objc2Runtime.Bitflags[Self]
+pub fn NSFileProviderItemFields::last_used_date() -> @Objc2Runtime.Bitflags[Self]
+pub fn NSFileProviderItemFields::parent_item_identifier() -> @Objc2Runtime.Bitflags[Self]
+pub fn NSFileProviderItemFields::tag_data() -> @Objc2Runtime.Bitflags[Self]
+pub fn NSFileProviderItemFields::type_and_creator() -> @Objc2Runtime.Bitflags[Self]
+
+pub struct NSFileProviderItemVersion(@Objc2Runtime.Object)
+pub fn NSFileProviderItemVersion::access_instance_variables_directly() -> Bool
+pub fn NSFileProviderItemVersion::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NSFileProviderItemVersion::alloc() -> Self
+pub fn NSFileProviderItemVersion::as_nsfileprovideritemversion(Self) -> Self
+pub fn NSFileProviderItemVersion::as_nsobject(Self) -> @Foundation.NSObject
+pub fn NSFileProviderItemVersion::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] NSFileProviderItemVersion::automatically_notifies_observers_for_key(S) -> Bool
+pub fn NSFileProviderItemVersion::before_first_sync_component() -> @Foundation.NSData
+pub fn NSFileProviderItemVersion::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn NSFileProviderItemVersion::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] NSFileProviderItemVersion::cast(S) -> Self?
+pub fn NSFileProviderItemVersion::class() -> @Objc2Runtime.Class
+pub fn NSFileProviderItemVersion::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn NSFileProviderItemVersion::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn NSFileProviderItemVersion::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn NSFileProviderItemVersion::content_version(Self) -> @Foundation.NSData
+pub fn NSFileProviderItemVersion::debug_description() -> String?
+pub fn NSFileProviderItemVersion::description() -> String?
+pub fn NSFileProviderItemVersion::equal(Self, Self) -> Bool
+pub fn NSFileProviderItemVersion::from_object(@Objc2Runtime.Object) -> Self
+pub fn NSFileProviderItemVersion::hash() -> UInt64
+pub fn NSFileProviderItemVersion::hash_combine(Self, Hasher) -> Unit
+pub fn NSFileProviderItemVersion::init(Self) -> Self
+pub fn NSFileProviderItemVersion::init_with_content_version(Self, @Foundation.NSData, metadata_version~ : @Foundation.NSData) -> Self
+pub fn NSFileProviderItemVersion::initialize() -> Unit
+pub fn NSFileProviderItemVersion::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn NSFileProviderItemVersion::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn NSFileProviderItemVersion::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] NSFileProviderItemVersion::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn NSFileProviderItemVersion::load() -> Unit
+pub fn NSFileProviderItemVersion::metadata_version(Self) -> @Foundation.NSData
+pub fn NSFileProviderItemVersion::new() -> Self
+pub fn NSFileProviderItemVersion::new_with_content_version(@Foundation.NSData, metadata_version~ : @Foundation.NSData) -> Self
+pub fn NSFileProviderItemVersion::not_equal(Self, Self) -> Bool
+pub fn NSFileProviderItemVersion::output(Self, &Logger) -> Unit
+pub fn NSFileProviderItemVersion::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn NSFileProviderItemVersion::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] NSFileProviderItemVersion::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn NSFileProviderItemVersion::set_version(Int64) -> Unit
+pub fn NSFileProviderItemVersion::static_class() -> @Objc2Runtime.Class?
+pub fn NSFileProviderItemVersion::superclass() -> @Objc2Runtime.Class
+pub fn NSFileProviderItemVersion::tap(Self, (Self) -> Unit) -> Self
+pub fn NSFileProviderItemVersion::to_string(Self) -> String
+pub fn NSFileProviderItemVersion::use_stored_accessor() -> Bool
+pub fn NSFileProviderItemVersion::version() -> Int64
+pub impl Eq for NSFileProviderItemVersion
+pub impl Hash for NSFileProviderItemVersion
+pub impl Show for NSFileProviderItemVersion
+pub impl IsNSFileProviderItemVersion for NSFileProviderItemVersion
+pub impl @Foundation.IsNSObject for NSFileProviderItemVersion
+pub impl @Objc2Runtime.ObjCObject for NSFileProviderItemVersion
+
+pub struct NSFileProviderKnownFolderLocation(@Objc2Runtime.Object)
+pub fn NSFileProviderKnownFolderLocation::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderKnownFolderLocation::access_instance_variables_directly_available() -> Bool
+pub fn NSFileProviderKnownFolderLocation::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NSFileProviderKnownFolderLocation::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderKnownFolderLocation::alloc_available() -> Bool
+pub fn NSFileProviderKnownFolderLocation::as_nsfileproviderknownfolderlocation(Self) -> Self
+pub fn NSFileProviderKnownFolderLocation::as_nsobject(Self) -> @Foundation.NSObject
+pub fn NSFileProviderKnownFolderLocation::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] NSFileProviderKnownFolderLocation::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderKnownFolderLocation::automatically_notifies_observers_for_key_available() -> Bool
+pub fn NSFileProviderKnownFolderLocation::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderKnownFolderLocation::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn NSFileProviderKnownFolderLocation::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderKnownFolderLocation::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] NSFileProviderKnownFolderLocation::cast(S) -> Self?
+pub fn NSFileProviderKnownFolderLocation::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderKnownFolderLocation::class_available() -> Bool
+pub fn NSFileProviderKnownFolderLocation::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderKnownFolderLocation::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn NSFileProviderKnownFolderLocation::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderKnownFolderLocation::class_for_keyed_unarchiver_available() -> Bool
+pub fn NSFileProviderKnownFolderLocation::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderKnownFolderLocation::conforms_to_protocol_available() -> Bool
+pub fn NSFileProviderKnownFolderLocation::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderKnownFolderLocation::debug_description_available() -> Bool
+pub fn NSFileProviderKnownFolderLocation::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderKnownFolderLocation::description_available() -> Bool
+pub fn NSFileProviderKnownFolderLocation::equal(Self, Self) -> Bool
+pub fn NSFileProviderKnownFolderLocation::from_object(@Objc2Runtime.Object) -> Self
+pub fn NSFileProviderKnownFolderLocation::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderKnownFolderLocation::hash_available() -> Bool
+pub fn NSFileProviderKnownFolderLocation::hash_combine(Self, Hasher) -> Unit
+pub fn NSFileProviderKnownFolderLocation::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderKnownFolderLocation::init_available() -> Bool
+pub fn[S : @Foundation.ToNSString] NSFileProviderKnownFolderLocation::init_with_existing_item_identifier(Self, S) -> Self raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderKnownFolderLocation::init_with_existing_item_identifier_available() -> Bool
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] NSFileProviderKnownFolderLocation::init_with_parent_item_identifier(Self, S, filename~ : S2) -> Self raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderKnownFolderLocation::init_with_parent_item_identifier_available() -> Bool
+pub fn NSFileProviderKnownFolderLocation::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderKnownFolderLocation::initialize_available() -> Bool
+pub fn NSFileProviderKnownFolderLocation::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderKnownFolderLocation::instance_method_signature_for_selector_available() -> Bool
+pub fn NSFileProviderKnownFolderLocation::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderKnownFolderLocation::instances_respond_to_selector_available() -> Bool
+pub fn NSFileProviderKnownFolderLocation::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderKnownFolderLocation::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] NSFileProviderKnownFolderLocation::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderKnownFolderLocation::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn NSFileProviderKnownFolderLocation::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderKnownFolderLocation::load_available() -> Bool
+pub fn NSFileProviderKnownFolderLocation::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderKnownFolderLocation::new_available() -> Bool
+pub fn NSFileProviderKnownFolderLocation::not_equal(Self, Self) -> Bool
+pub fn NSFileProviderKnownFolderLocation::output(Self, &Logger) -> Unit
+pub fn NSFileProviderKnownFolderLocation::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderKnownFolderLocation::resolve_class_method_available() -> Bool
+pub fn NSFileProviderKnownFolderLocation::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderKnownFolderLocation::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] NSFileProviderKnownFolderLocation::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderKnownFolderLocation::set_keys_available() -> Bool
+pub fn NSFileProviderKnownFolderLocation::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderKnownFolderLocation::set_version_available() -> Bool
+pub fn NSFileProviderKnownFolderLocation::static_class() -> @Objc2Runtime.Class?
+pub fn NSFileProviderKnownFolderLocation::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderKnownFolderLocation::superclass_available() -> Bool
+pub fn NSFileProviderKnownFolderLocation::tap(Self, (Self) -> Unit) -> Self
+pub fn NSFileProviderKnownFolderLocation::to_string(Self) -> String
+pub fn NSFileProviderKnownFolderLocation::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderKnownFolderLocation::use_stored_accessor_available() -> Bool
+pub fn NSFileProviderKnownFolderLocation::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderKnownFolderLocation::version_available() -> Bool
+pub impl Eq for NSFileProviderKnownFolderLocation
+pub impl Hash for NSFileProviderKnownFolderLocation
+pub impl Show for NSFileProviderKnownFolderLocation
+pub impl IsNSFileProviderKnownFolderLocation for NSFileProviderKnownFolderLocation
+pub impl @Foundation.IsNSObject for NSFileProviderKnownFolderLocation
+pub impl @Objc2Runtime.ObjCObject for NSFileProviderKnownFolderLocation
+
+pub struct NSFileProviderKnownFolderLocations(@Objc2Runtime.Object)
+pub fn NSFileProviderKnownFolderLocations::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderKnownFolderLocations::access_instance_variables_directly_available() -> Bool
+pub fn NSFileProviderKnownFolderLocations::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NSFileProviderKnownFolderLocations::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderKnownFolderLocations::alloc_available() -> Bool
+pub fn NSFileProviderKnownFolderLocations::as_nsfileproviderknownfolderlocations(Self) -> Self
+pub fn NSFileProviderKnownFolderLocations::as_nsobject(Self) -> @Foundation.NSObject
+pub fn NSFileProviderKnownFolderLocations::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] NSFileProviderKnownFolderLocations::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderKnownFolderLocations::automatically_notifies_observers_for_key_available() -> Bool
+pub fn NSFileProviderKnownFolderLocations::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderKnownFolderLocations::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn NSFileProviderKnownFolderLocations::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderKnownFolderLocations::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] NSFileProviderKnownFolderLocations::cast(S) -> Self?
+pub fn NSFileProviderKnownFolderLocations::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderKnownFolderLocations::class_available() -> Bool
+pub fn NSFileProviderKnownFolderLocations::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderKnownFolderLocations::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn NSFileProviderKnownFolderLocations::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderKnownFolderLocations::class_for_keyed_unarchiver_available() -> Bool
+pub fn NSFileProviderKnownFolderLocations::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderKnownFolderLocations::conforms_to_protocol_available() -> Bool
+pub fn NSFileProviderKnownFolderLocations::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderKnownFolderLocations::debug_description_available() -> Bool
+pub fn NSFileProviderKnownFolderLocations::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderKnownFolderLocations::description_available() -> Bool
+pub fn NSFileProviderKnownFolderLocations::desktop_location(Self) -> NSFileProviderKnownFolderLocation? raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderKnownFolderLocations::desktop_location_available() -> Bool
+pub fn NSFileProviderKnownFolderLocations::documents_location(Self) -> NSFileProviderKnownFolderLocation? raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderKnownFolderLocations::documents_location_available() -> Bool
+pub fn NSFileProviderKnownFolderLocations::equal(Self, Self) -> Bool
+pub fn NSFileProviderKnownFolderLocations::from_object(@Objc2Runtime.Object) -> Self
+pub fn NSFileProviderKnownFolderLocations::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderKnownFolderLocations::hash_available() -> Bool
+pub fn NSFileProviderKnownFolderLocations::hash_combine(Self, Hasher) -> Unit
+pub fn NSFileProviderKnownFolderLocations::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderKnownFolderLocations::init_available() -> Bool
+pub fn NSFileProviderKnownFolderLocations::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderKnownFolderLocations::initialize_available() -> Bool
+pub fn NSFileProviderKnownFolderLocations::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderKnownFolderLocations::instance_method_signature_for_selector_available() -> Bool
+pub fn NSFileProviderKnownFolderLocations::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderKnownFolderLocations::instances_respond_to_selector_available() -> Bool
+pub fn NSFileProviderKnownFolderLocations::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderKnownFolderLocations::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] NSFileProviderKnownFolderLocations::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderKnownFolderLocations::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn NSFileProviderKnownFolderLocations::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderKnownFolderLocations::load_available() -> Bool
+pub fn NSFileProviderKnownFolderLocations::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderKnownFolderLocations::new_available() -> Bool
+pub fn NSFileProviderKnownFolderLocations::not_equal(Self, Self) -> Bool
+pub fn NSFileProviderKnownFolderLocations::output(Self, &Logger) -> Unit
+pub fn NSFileProviderKnownFolderLocations::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderKnownFolderLocations::resolve_class_method_available() -> Bool
+pub fn NSFileProviderKnownFolderLocations::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderKnownFolderLocations::resolve_instance_method_available() -> Bool
+pub fn NSFileProviderKnownFolderLocations::set_desktop_location(Self, NSFileProviderKnownFolderLocation?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderKnownFolderLocations::set_desktop_location_available() -> Bool
+pub fn NSFileProviderKnownFolderLocations::set_documents_location(Self, NSFileProviderKnownFolderLocation?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderKnownFolderLocations::set_documents_location_available() -> Bool
+pub fn[S : @Foundation.ToNSString] NSFileProviderKnownFolderLocations::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderKnownFolderLocations::set_keys_available() -> Bool
+pub fn NSFileProviderKnownFolderLocations::set_should_create_binary_compatibility_symlink(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderKnownFolderLocations::set_should_create_binary_compatibility_symlink_available() -> Bool
+pub fn NSFileProviderKnownFolderLocations::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderKnownFolderLocations::set_version_available() -> Bool
+pub fn NSFileProviderKnownFolderLocations::should_create_binary_compatibility_symlink(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderKnownFolderLocations::should_create_binary_compatibility_symlink_available() -> Bool
+pub fn NSFileProviderKnownFolderLocations::static_class() -> @Objc2Runtime.Class?
+pub fn NSFileProviderKnownFolderLocations::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderKnownFolderLocations::superclass_available() -> Bool
+pub fn NSFileProviderKnownFolderLocations::tap(Self, (Self) -> Unit) -> Self
+pub fn NSFileProviderKnownFolderLocations::to_string(Self) -> String
+pub fn NSFileProviderKnownFolderLocations::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderKnownFolderLocations::use_stored_accessor_available() -> Bool
+pub fn NSFileProviderKnownFolderLocations::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderKnownFolderLocations::version_available() -> Bool
+pub impl Eq for NSFileProviderKnownFolderLocations
+pub impl Hash for NSFileProviderKnownFolderLocations
+pub impl Show for NSFileProviderKnownFolderLocations
+pub impl IsNSFileProviderKnownFolderLocations for NSFileProviderKnownFolderLocations
+pub impl @Foundation.IsNSObject for NSFileProviderKnownFolderLocations
+pub impl @Objc2Runtime.ObjCObject for NSFileProviderKnownFolderLocations
+
+pub struct NSFileProviderKnownFolderSupporting(@Objc2Runtime.Object)
+pub fn NSFileProviderKnownFolderSupporting::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NSFileProviderKnownFolderSupporting::as_nsfileproviderknownfoldersupporting(Self) -> Self
+pub fn NSFileProviderKnownFolderSupporting::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] NSFileProviderKnownFolderSupporting::cast(S) -> Self?
+pub fn NSFileProviderKnownFolderSupporting::equal(Self, Self) -> Bool
+pub fn NSFileProviderKnownFolderSupporting::from_object(@Objc2Runtime.Object) -> Self
+pub fn NSFileProviderKnownFolderSupporting::get_known_folder_locations(Self, @Objc2Runtime.Bitflags[NSFileProviderKnownFolders], (NSFileProviderKnownFolderLocations?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn NSFileProviderKnownFolderSupporting::get_known_folder_locations_async(Self, @Objc2Runtime.Bitflags[NSFileProviderKnownFolders]) -> NSFileProviderKnownFolderLocations? raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderKnownFolderSupporting::get_known_folder_locations_async_available() -> Bool
+pub fn NSFileProviderKnownFolderSupporting::get_known_folder_locations_raw(Self, @Objc2Runtime.Bitflags[NSFileProviderKnownFolders], @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderKnownFolderSupporting::get_known_folder_locations_raw_available() -> Bool
+pub fn NSFileProviderKnownFolderSupporting::hash(Self) -> Int32
+pub fn NSFileProviderKnownFolderSupporting::hash_combine(Self, Hasher) -> Unit
+pub fn NSFileProviderKnownFolderSupporting::not_equal(Self, Self) -> Bool
+pub fn NSFileProviderKnownFolderSupporting::on_get_known_folder_locations(@Objc2Runtime.ClassDecl, (Self, @Objc2Runtime.Bitflags[NSFileProviderKnownFolders], (NSFileProviderKnownFolderLocations?, @Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderKnownFolderSupporting::output(Self, &Logger) -> Unit
+pub fn NSFileProviderKnownFolderSupporting::static_class() -> @Objc2Runtime.Class?
+pub fn NSFileProviderKnownFolderSupporting::tap(Self, (Self) -> Unit) -> Self
+pub fn NSFileProviderKnownFolderSupporting::to_string(Self) -> String
+pub impl Eq for NSFileProviderKnownFolderSupporting
+pub impl Hash for NSFileProviderKnownFolderSupporting
+pub impl Show for NSFileProviderKnownFolderSupporting
+pub impl IsNSFileProviderKnownFolderSupporting for NSFileProviderKnownFolderSupporting
+pub impl @Objc2Runtime.ObjCObject for NSFileProviderKnownFolderSupporting
+
+pub enum NSFileProviderKnownFolders {
+}
+pub fn NSFileProviderKnownFolders::desktop() -> @Objc2Runtime.Bitflags[Self]
+pub fn NSFileProviderKnownFolders::documents() -> @Objc2Runtime.Bitflags[Self]
+
+pub struct NSFileProviderManager(@Objc2Runtime.Object)
+pub fn NSFileProviderManager::access_instance_variables_directly() -> Bool
+pub fn NSFileProviderManager::add_domain(NSFileProviderDomain, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn NSFileProviderManager::add_domain_async(NSFileProviderDomain) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderManager::add_domain_raw(NSFileProviderDomain, @Objc2Runtime.Block) -> Unit
+pub fn NSFileProviderManager::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NSFileProviderManager::alloc() -> Self
+pub fn NSFileProviderManager::as_nsfileprovidermanager(Self) -> Self
+pub fn NSFileProviderManager::as_nsobject(Self) -> @Foundation.NSObject
+pub fn NSFileProviderManager::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] NSFileProviderManager::automatically_notifies_observers_for_key(S) -> Bool
+pub fn NSFileProviderManager::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn NSFileProviderManager::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] NSFileProviderManager::cast(S) -> Self?
+pub fn NSFileProviderManager::check_domains_can_be_stored(@ref.Ref[Bool], on_volume_at_url~ : @Foundation.NSURL, unsupported_reason~ : @ref.Ref[@Objc2Runtime.Bitflags[NSFileProviderVolumeUnsupportedReason]]) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderManager::check_domains_can_be_stored_available() -> Bool
+pub fn[S : @Foundation.ToNSString] NSFileProviderManager::claim_known_folders(Self, NSFileProviderKnownFolderLocations, localized_reason~ : S, completion_handler~ : (@Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn[S : @Foundation.ToNSString] NSFileProviderManager::claim_known_folders_async(Self, NSFileProviderKnownFolderLocations, localized_reason~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderManager::claim_known_folders_async_available() -> Bool
+pub fn[S : @Foundation.ToNSString] NSFileProviderManager::claim_known_folders_raw(Self, NSFileProviderKnownFolderLocations, localized_reason~ : S, completion_handler~ : @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderManager::claim_known_folders_raw_available() -> Bool
+pub fn NSFileProviderManager::class() -> @Objc2Runtime.Class
+pub fn NSFileProviderManager::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn NSFileProviderManager::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn NSFileProviderManager::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn NSFileProviderManager::debug_description() -> String?
+pub fn NSFileProviderManager::default_manager() -> Self
+pub fn NSFileProviderManager::description() -> String?
+pub fn[S : @Foundation.ToNSString] NSFileProviderManager::disconnect_with_reason(Self, S, options~ : @Objc2Runtime.Bitflags[NSFileProviderManagerDisconnectionOptions], completion_handler~ : (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn[S : @Foundation.ToNSString] NSFileProviderManager::disconnect_with_reason_async(Self, S, options? : @Objc2Runtime.Bitflags[NSFileProviderManagerDisconnectionOptions]) -> Unit raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] NSFileProviderManager::disconnect_with_reason_raw(Self, S, options~ : @Objc2Runtime.Bitflags[NSFileProviderManagerDisconnectionOptions], completion_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn NSFileProviderManager::document_storage_url(Self) -> @Foundation.NSURL
+pub fn NSFileProviderManager::enumerator_for_materialized_items(Self) -> NSFileProviderEnumerator
+pub fn NSFileProviderManager::enumerator_for_pending_items(Self) -> NSFileProviderPendingSetEnumerator
+pub fn NSFileProviderManager::equal(Self, Self) -> Bool
+pub fn[S : @Foundation.ToNSString] NSFileProviderManager::evict_item_with_identifier(Self, S, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn[S : @Foundation.ToNSString] NSFileProviderManager::evict_item_with_identifier_async(Self, S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] NSFileProviderManager::evict_item_with_identifier_raw(Self, S, @Objc2Runtime.Block) -> Unit
+pub fn NSFileProviderManager::from_object(@Objc2Runtime.Object) -> Self
+pub fn NSFileProviderManager::get_domains((@Foundation.NSArray, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn NSFileProviderManager::get_domains_async() -> @Foundation.NSArray? raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderManager::get_domains_raw(@Objc2Runtime.Block) -> Unit
+pub fn NSFileProviderManager::get_identifier_for_user_visible_file_at_url(@Foundation.NSURL, (@Objc2Runtime.Object?, @Objc2Runtime.Object?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn NSFileProviderManager::get_identifier_for_user_visible_file_at_url_async(@Foundation.NSURL) -> (@Foundation.NSObject?, @Foundation.NSObject?) raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderManager::get_identifier_for_user_visible_file_at_url_raw(@Foundation.NSURL, @Objc2Runtime.Block) -> Unit
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] NSFileProviderManager::get_service_with_name(Self, S, item_identifier~ : S2, completion_handler~ : (@Foundation.NSFileProviderService?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] NSFileProviderManager::get_service_with_name_async(Self, S, item_identifier~ : S2) -> @Foundation.NSFileProviderService? raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] NSFileProviderManager::get_service_with_name_raw(Self, S, item_identifier~ : S2, completion_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn[S : @Foundation.ToNSString] NSFileProviderManager::get_user_visible_url_for_item_identifier(Self, S, (@Foundation.NSURL?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn[S : @Foundation.ToNSString] NSFileProviderManager::get_user_visible_url_for_item_identifier_async(Self, S) -> @Foundation.NSURL? raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] NSFileProviderManager::get_user_visible_url_for_item_identifier_raw(Self, S, @Objc2Runtime.Block) -> Unit
+pub fn[S : @Foundation.ToNSString] NSFileProviderManager::global_progress_for_kind(Self, S) -> @Foundation.NSProgress
+pub fn NSFileProviderManager::hash() -> UInt64
+pub fn NSFileProviderManager::hash_combine(Self, Hasher) -> Unit
+pub fn NSFileProviderManager::import_domain(NSFileProviderDomain, from_directory_at_url~ : @Foundation.NSURL, completion_handler~ : (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn NSFileProviderManager::import_domain_async(NSFileProviderDomain, from_directory_at_url~ : @Foundation.NSURL) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderManager::import_domain_raw(NSFileProviderDomain, from_directory_at_url~ : @Foundation.NSURL, completion_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn NSFileProviderManager::initialize() -> Unit
+pub fn NSFileProviderManager::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn NSFileProviderManager::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn NSFileProviderManager::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] NSFileProviderManager::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn NSFileProviderManager::list_available_testing_operations_with(Self) -> @Foundation.NSArrayOf[NSFileProviderTestingOperation] raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderManager::load() -> Unit
+pub fn NSFileProviderManager::manager_for_domain(NSFileProviderDomain) -> Self?
+pub fn NSFileProviderManager::new() -> Self
+pub fn NSFileProviderManager::not_equal(Self, Self) -> Bool
+pub fn NSFileProviderManager::output(Self, &Logger) -> Unit
+pub fn NSFileProviderManager::placeholder_url_for_url(@Foundation.NSURL) -> @Foundation.NSURL
+pub fn NSFileProviderManager::provider_identifier(Self) -> String
+pub fn NSFileProviderManager::reconnect(Self, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn NSFileProviderManager::reconnect_async(Self) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderManager::reconnect_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn[S : @Foundation.ToNSString] NSFileProviderManager::register_url_session_task(Self, @Foundation.NSURLSessionTask, for_item_with_identifier~ : S, completion_handler~ : (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn[S : @Foundation.ToNSString] NSFileProviderManager::register_url_session_task_async(Self, @Foundation.NSURLSessionTask, for_item_with_identifier~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] NSFileProviderManager::register_url_session_task_raw(Self, @Foundation.NSURLSessionTask, for_item_with_identifier~ : S, completion_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn[S : @Foundation.ToNSString] NSFileProviderManager::reimport_items_below_item_with_identifier(Self, S, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn[S : @Foundation.ToNSString] NSFileProviderManager::reimport_items_below_item_with_identifier_async(Self, S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] NSFileProviderManager::reimport_items_below_item_with_identifier_raw(Self, S, @Objc2Runtime.Block) -> Unit
+pub fn[S : @Foundation.ToNSString] NSFileProviderManager::release_known_folders(Self, @Objc2Runtime.Bitflags[NSFileProviderKnownFolders], localized_reason~ : S, completion_handler~ : (@Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn[S : @Foundation.ToNSString] NSFileProviderManager::release_known_folders_async(Self, @Objc2Runtime.Bitflags[NSFileProviderKnownFolders], localized_reason~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderManager::release_known_folders_async_available() -> Bool
+pub fn[S : @Foundation.ToNSString] NSFileProviderManager::release_known_folders_raw(Self, @Objc2Runtime.Bitflags[NSFileProviderKnownFolders], localized_reason~ : S, completion_handler~ : @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderManager::release_known_folders_raw_available() -> Bool
+pub fn NSFileProviderManager::remove_all_domains((@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn NSFileProviderManager::remove_all_domains_async() -> Unit raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderManager::remove_all_domains_raw(@Objc2Runtime.Block) -> Unit
+pub fn NSFileProviderManager::remove_domain(NSFileProviderDomain, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn NSFileProviderManager::remove_domain_async(NSFileProviderDomain) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderManager::remove_domain_mode(NSFileProviderDomain, NSFileProviderDomainRemovalMode, (@Foundation.NSURL?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn NSFileProviderManager::remove_domain_mode_async(NSFileProviderDomain, NSFileProviderDomainRemovalMode) -> @Foundation.NSURL? raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderManager::remove_domain_mode_raw(NSFileProviderDomain, NSFileProviderDomainRemovalMode, @Objc2Runtime.Block) -> Unit
+pub fn NSFileProviderManager::remove_domain_raw(NSFileProviderDomain, @Objc2Runtime.Block) -> Unit
+pub fn[S : @Foundation.ToNSString] NSFileProviderManager::request_diagnostic_collection_for_item_with_identifier(Self, S, error_reason~ : @Foundation.NSError, completion_handler~ : (@Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn[S : @Foundation.ToNSString] NSFileProviderManager::request_diagnostic_collection_for_item_with_identifier_async(Self, S, error_reason~ : @Foundation.NSError) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderManager::request_diagnostic_collection_for_item_with_identifier_async_available() -> Bool
+pub fn[S : @Foundation.ToNSString] NSFileProviderManager::request_diagnostic_collection_for_item_with_identifier_raw(Self, S, error_reason~ : @Foundation.NSError, completion_handler~ : @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderManager::request_diagnostic_collection_for_item_with_identifier_raw_available() -> Bool
+pub fn[S : @Foundation.ToNSString] NSFileProviderManager::request_download_for_item_with_identifier(Self, S, requested_range~ : @Foundation.NSRange, completion_handler~ : (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn[S : @Foundation.ToNSString] NSFileProviderManager::request_download_for_item_with_identifier_async(Self, S, requested_range~ : @Foundation.NSRange) -> Unit raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] NSFileProviderManager::request_download_for_item_with_identifier_raw(Self, S, requested_range~ : @Foundation.NSRange, completion_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn[S : @Foundation.ToNSString] NSFileProviderManager::request_modification_of_fields(Self, @Objc2Runtime.Bitflags[NSFileProviderItemFields], for_item_with_identifier~ : S, options~ : @Objc2Runtime.Bitflags[NSFileProviderModifyItemOptions], completion_handler~ : (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn[S : @Foundation.ToNSString] NSFileProviderManager::request_modification_of_fields_async(Self, @Objc2Runtime.Bitflags[NSFileProviderItemFields], for_item_with_identifier~ : S, options? : @Objc2Runtime.Bitflags[NSFileProviderModifyItemOptions]) -> Unit raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] NSFileProviderManager::request_modification_of_fields_raw(Self, @Objc2Runtime.Bitflags[NSFileProviderItemFields], for_item_with_identifier~ : S, options~ : @Objc2Runtime.Bitflags[NSFileProviderModifyItemOptions], completion_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn NSFileProviderManager::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn NSFileProviderManager::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn NSFileProviderManager::run_testing_operations(Self, @Foundation.NSArrayOf[NSFileProviderTestingOperation]) -> @Foundation.NSDictionaryOf[NSFileProviderTestingOperation, @Foundation.NSError] raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] NSFileProviderManager::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn NSFileProviderManager::set_version(Int64) -> Unit
+pub fn[S : @Foundation.ToNSString] NSFileProviderManager::signal_enumerator_for_container_item_identifier(Self, S, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn[S : @Foundation.ToNSString] NSFileProviderManager::signal_enumerator_for_container_item_identifier_async(Self, S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] NSFileProviderManager::signal_enumerator_for_container_item_identifier_raw(Self, S, @Objc2Runtime.Block) -> Unit
+pub fn NSFileProviderManager::signal_error_resolved(Self, @Foundation.NSError, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn NSFileProviderManager::signal_error_resolved_async(Self, @Foundation.NSError) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderManager::signal_error_resolved_raw(Self, @Foundation.NSError, @Objc2Runtime.Block) -> Unit
+pub fn NSFileProviderManager::state_directory_url_with(Self) -> @Foundation.NSURL raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderManager::state_directory_url_with_available() -> Bool
+pub fn NSFileProviderManager::static_class() -> @Objc2Runtime.Class?
+pub fn NSFileProviderManager::superclass() -> @Objc2Runtime.Class
+pub fn NSFileProviderManager::tap(Self, (Self) -> Unit) -> Self
+pub fn NSFileProviderManager::temporary_directory_url_with(Self) -> @Foundation.NSURL raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderManager::to_string(Self) -> String
+pub fn NSFileProviderManager::use_stored_accessor() -> Bool
+pub fn NSFileProviderManager::version() -> Int64
+pub fn[S : @Foundation.ToNSString] NSFileProviderManager::wait_for_changes_on_items_below_item_with_identifier(Self, S, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn[S : @Foundation.ToNSString] NSFileProviderManager::wait_for_changes_on_items_below_item_with_identifier_async(Self, S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] NSFileProviderManager::wait_for_changes_on_items_below_item_with_identifier_raw(Self, S, @Objc2Runtime.Block) -> Unit
+pub fn NSFileProviderManager::wait_for_stabilization(Self, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn NSFileProviderManager::wait_for_stabilization_async(Self) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderManager::wait_for_stabilization_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn NSFileProviderManager::write_placeholder_at_url(@Foundation.NSURL, with_metadata~ : NSFileProviderItem) -> Unit raise @Objc2Runtime.CocoaError
+pub impl Eq for NSFileProviderManager
+pub impl Hash for NSFileProviderManager
+pub impl Show for NSFileProviderManager
+pub impl IsNSFileProviderManager for NSFileProviderManager
+pub impl @Foundation.IsNSObject for NSFileProviderManager
+pub impl @Objc2Runtime.ObjCObject for NSFileProviderManager
+
+pub enum NSFileProviderManagerDisconnectionOptions {
+}
+pub fn NSFileProviderManagerDisconnectionOptions::temporary() -> @Objc2Runtime.Bitflags[Self]
+
+pub enum NSFileProviderMaterializationFlags {
+}
+pub fn NSFileProviderMaterializationFlags::known_sparse_ranges() -> @Objc2Runtime.Bitflags[Self]
+
+pub enum NSFileProviderModifyItemOptions {
+}
+pub fn NSFileProviderModifyItemOptions::fail_on_conflict() -> @Objc2Runtime.Bitflags[Self]
+pub fn NSFileProviderModifyItemOptions::is_immediate_upload_request_by_presenting_application() -> @Objc2Runtime.Bitflags[Self]
+pub fn NSFileProviderModifyItemOptions::may_already_exist() -> @Objc2Runtime.Bitflags[Self]
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct NSFileProviderNamespacePolicy(Int64)
+pub fn NSFileProviderNamespacePolicy::compare(Self, Self) -> Int32
+pub fn NSFileProviderNamespacePolicy::equal(Self, Self) -> Bool
+pub fn NSFileProviderNamespacePolicy::from_raw(Int64) -> Self
+pub fn NSFileProviderNamespacePolicy::hash(Self) -> Int32
+pub fn NSFileProviderNamespacePolicy::hash_combine(Self, Hasher) -> Unit
+pub fn NSFileProviderNamespacePolicy::inherited() -> Self
+pub fn NSFileProviderNamespacePolicy::materialize_eagerly() -> Self
+pub fn NSFileProviderNamespacePolicy::materialize_lazily() -> Self
+pub fn NSFileProviderNamespacePolicy::not_equal(Self, Self) -> Bool
+pub fn NSFileProviderNamespacePolicy::op_ge(Self, Self) -> Bool
+pub fn NSFileProviderNamespacePolicy::op_gt(Self, Self) -> Bool
+pub fn NSFileProviderNamespacePolicy::op_le(Self, Self) -> Bool
+pub fn NSFileProviderNamespacePolicy::op_lt(Self, Self) -> Bool
+pub fn NSFileProviderNamespacePolicy::output(Self, &Logger) -> Unit
+pub fn NSFileProviderNamespacePolicy::to_raw(Self) -> Int64
+pub fn NSFileProviderNamespacePolicy::to_repr(Self) -> @debug.Repr
+pub fn NSFileProviderNamespacePolicy::to_string(Self) -> String
+pub impl Show for NSFileProviderNamespacePolicy
+pub impl @Objc2Runtime.CEnum for NSFileProviderNamespacePolicy
+
+pub struct NSFileProviderPartialContentFetching(@Objc2Runtime.Object)
+pub fn NSFileProviderPartialContentFetching::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NSFileProviderPartialContentFetching::as_nsfileproviderpartialcontentfetching(Self) -> Self
+pub fn NSFileProviderPartialContentFetching::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] NSFileProviderPartialContentFetching::cast(S) -> Self?
+pub fn NSFileProviderPartialContentFetching::equal(Self, Self) -> Bool
+pub fn[S : @Foundation.ToNSString] NSFileProviderPartialContentFetching::fetch_partial_contents_for_item_with_identifier(Self, S, version~ : NSFileProviderItemVersion, request~ : NSFileProviderRequest, minimal_range~ : @Foundation.NSRange, aligning_to~ : UInt64, options~ : @Objc2Runtime.Bitflags[NSFileProviderFetchContentsOptions], completion_handler~ : (@Foundation.NSURL?, NSFileProviderItem?, @Foundation.NSRange, @Objc2Runtime.Bitflags[NSFileProviderMaterializationFlags], @Objc2Runtime.CocoaError?) -> Unit) -> @Foundation.NSProgress
+pub fn[S : @Foundation.ToNSString] NSFileProviderPartialContentFetching::fetch_partial_contents_for_item_with_identifier_raw(Self, S, version~ : NSFileProviderItemVersion, request~ : NSFileProviderRequest, minimal_range~ : @Foundation.NSRange, aligning_to~ : UInt64, options~ : @Objc2Runtime.Bitflags[NSFileProviderFetchContentsOptions], completion_handler~ : @Objc2Runtime.Block) -> @Foundation.NSProgress
+pub fn NSFileProviderPartialContentFetching::from_object(@Objc2Runtime.Object) -> Self
+pub fn NSFileProviderPartialContentFetching::hash(Self) -> Int32
+pub fn NSFileProviderPartialContentFetching::hash_combine(Self, Hasher) -> Unit
+pub fn NSFileProviderPartialContentFetching::not_equal(Self, Self) -> Bool
+pub fn NSFileProviderPartialContentFetching::on_fetch_partial_contents_for_item_with_identifier(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSString, NSFileProviderItemVersion, NSFileProviderRequest, @Foundation.NSRange, UInt64, @Objc2Runtime.Bitflags[NSFileProviderFetchContentsOptions], @Objc2Runtime.Block) -> @Foundation.NSProgress?) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderPartialContentFetching::output(Self, &Logger) -> Unit
+pub fn NSFileProviderPartialContentFetching::static_class() -> @Objc2Runtime.Class?
+pub fn NSFileProviderPartialContentFetching::tap(Self, (Self) -> Unit) -> Self
+pub fn NSFileProviderPartialContentFetching::to_string(Self) -> String
+pub impl Eq for NSFileProviderPartialContentFetching
+pub impl Hash for NSFileProviderPartialContentFetching
+pub impl Show for NSFileProviderPartialContentFetching
+pub impl IsNSFileProviderPartialContentFetching for NSFileProviderPartialContentFetching
+pub impl @Objc2Runtime.ObjCObject for NSFileProviderPartialContentFetching
+
+pub struct NSFileProviderPendingSetEnumerator(@Objc2Runtime.Object)
+pub fn NSFileProviderPendingSetEnumerator::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NSFileProviderPendingSetEnumerator::as_nsfileproviderenumerator(Self) -> NSFileProviderEnumerator
+pub fn NSFileProviderPendingSetEnumerator::as_nsfileproviderpendingsetenumerator(Self) -> Self
+pub fn NSFileProviderPendingSetEnumerator::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] NSFileProviderPendingSetEnumerator::cast(S) -> Self?
+pub fn NSFileProviderPendingSetEnumerator::domain_version(Self) -> NSFileProviderDomainVersion?
+pub fn NSFileProviderPendingSetEnumerator::equal(Self, Self) -> Bool
+pub fn NSFileProviderPendingSetEnumerator::from_object(@Objc2Runtime.Object) -> Self
+pub fn NSFileProviderPendingSetEnumerator::hash(Self) -> Int32
+pub fn NSFileProviderPendingSetEnumerator::hash_combine(Self, Hasher) -> Unit
+pub fn NSFileProviderPendingSetEnumerator::is_maximum_size_reached(Self) -> Bool
+pub fn NSFileProviderPendingSetEnumerator::not_equal(Self, Self) -> Bool
+pub fn NSFileProviderPendingSetEnumerator::on_domain_version(@Objc2Runtime.ClassDecl, (Self) -> NSFileProviderDomainVersion?) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderPendingSetEnumerator::on_is_maximum_size_reached(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderPendingSetEnumerator::on_refresh_interval(@Objc2Runtime.ClassDecl, (Self) -> Double) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderPendingSetEnumerator::output(Self, &Logger) -> Unit
+pub fn NSFileProviderPendingSetEnumerator::refresh_interval(Self) -> Double
+pub fn NSFileProviderPendingSetEnumerator::static_class() -> @Objc2Runtime.Class?
+pub fn NSFileProviderPendingSetEnumerator::tap(Self, (Self) -> Unit) -> Self
+pub fn NSFileProviderPendingSetEnumerator::to_string(Self) -> String
+pub impl Eq for NSFileProviderPendingSetEnumerator
+pub impl Hash for NSFileProviderPendingSetEnumerator
+pub impl Show for NSFileProviderPendingSetEnumerator
+pub impl IsNSFileProviderPendingSetEnumerator for NSFileProviderPendingSetEnumerator
+pub impl @Objc2Runtime.ObjCObject for NSFileProviderPendingSetEnumerator
+
+pub struct NSFileProviderReplicatedExtension(@Objc2Runtime.Object)
+pub fn NSFileProviderReplicatedExtension::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NSFileProviderReplicatedExtension::as_nsfileproviderenumerating(Self) -> NSFileProviderEnumerating
+pub fn NSFileProviderReplicatedExtension::as_nsfileproviderreplicatedextension(Self) -> Self
+pub fn NSFileProviderReplicatedExtension::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] NSFileProviderReplicatedExtension::cast(S) -> Self?
+pub fn NSFileProviderReplicatedExtension::create_item_based_on_template(Self, NSFileProviderItem, fields~ : @Objc2Runtime.Bitflags[NSFileProviderItemFields], contents~ : @Foundation.NSURL?, options~ : @Objc2Runtime.Bitflags[NSFileProviderCreateItemOptions], request~ : NSFileProviderRequest, completion_handler~ : (NSFileProviderItem?, @Objc2Runtime.Bitflags[NSFileProviderItemFields], Bool, @Objc2Runtime.CocoaError?) -> Unit) -> @Foundation.NSProgress
+pub fn NSFileProviderReplicatedExtension::create_item_based_on_template_raw(Self, NSFileProviderItem, fields~ : @Objc2Runtime.Bitflags[NSFileProviderItemFields], contents~ : @Foundation.NSURL?, options~ : @Objc2Runtime.Bitflags[NSFileProviderCreateItemOptions], request~ : NSFileProviderRequest, completion_handler~ : @Objc2Runtime.Block) -> @Foundation.NSProgress
+pub fn[S : @Foundation.ToNSString] NSFileProviderReplicatedExtension::delete_item_with_identifier(Self, S, base_version~ : NSFileProviderItemVersion, options~ : @Objc2Runtime.Bitflags[NSFileProviderDeleteItemOptions], request~ : NSFileProviderRequest, completion_handler~ : (@Objc2Runtime.CocoaError?) -> Unit) -> @Foundation.NSProgress
+pub async fn[S : @Foundation.ToNSString] NSFileProviderReplicatedExtension::delete_item_with_identifier_async(Self, S, base_version~ : NSFileProviderItemVersion, options~ : @Objc2Runtime.Bitflags[NSFileProviderDeleteItemOptions], request~ : NSFileProviderRequest) -> Unit raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] NSFileProviderReplicatedExtension::delete_item_with_identifier_raw(Self, S, base_version~ : NSFileProviderItemVersion, options~ : @Objc2Runtime.Bitflags[NSFileProviderDeleteItemOptions], request~ : NSFileProviderRequest, completion_handler~ : @Objc2Runtime.Block) -> @Foundation.NSProgress
+pub fn NSFileProviderReplicatedExtension::equal(Self, Self) -> Bool
+pub fn[S : @Foundation.ToNSString] NSFileProviderReplicatedExtension::fetch_contents_for_item_with_identifier(Self, S, version~ : NSFileProviderItemVersion?, request~ : NSFileProviderRequest, completion_handler~ : (@Foundation.NSURL?, NSFileProviderItem?, @Objc2Runtime.CocoaError?) -> Unit) -> @Foundation.NSProgress
+pub async fn[S : @Foundation.ToNSString] NSFileProviderReplicatedExtension::fetch_contents_for_item_with_identifier_async(Self, S, version~ : NSFileProviderItemVersion?, request~ : NSFileProviderRequest) -> (@Foundation.NSURL?, NSFileProviderItem?) raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] NSFileProviderReplicatedExtension::fetch_contents_for_item_with_identifier_raw(Self, S, version~ : NSFileProviderItemVersion?, request~ : NSFileProviderRequest, completion_handler~ : @Objc2Runtime.Block) -> @Foundation.NSProgress
+pub fn NSFileProviderReplicatedExtension::from_object(@Objc2Runtime.Object) -> Self
+pub fn NSFileProviderReplicatedExtension::hash(Self) -> Int32
+pub fn NSFileProviderReplicatedExtension::hash_combine(Self, Hasher) -> Unit
+pub fn NSFileProviderReplicatedExtension::import_did_finish(Self, () -> Unit) -> Unit
+pub async fn NSFileProviderReplicatedExtension::import_did_finish_async(Self) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderReplicatedExtension::import_did_finish_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn NSFileProviderReplicatedExtension::init_with_domain(Self, NSFileProviderDomain) -> Self
+pub fn NSFileProviderReplicatedExtension::invalidate(Self) -> Unit
+pub fn[S : @Foundation.ToNSString] NSFileProviderReplicatedExtension::item_for_identifier(Self, S, request~ : NSFileProviderRequest, completion_handler~ : (NSFileProviderItem?, @Objc2Runtime.CocoaError?) -> Unit) -> @Foundation.NSProgress
+pub async fn[S : @Foundation.ToNSString] NSFileProviderReplicatedExtension::item_for_identifier_async(Self, S, request~ : NSFileProviderRequest) -> NSFileProviderItem? raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] NSFileProviderReplicatedExtension::item_for_identifier_raw(Self, S, request~ : NSFileProviderRequest, completion_handler~ : @Objc2Runtime.Block) -> @Foundation.NSProgress
+pub fn NSFileProviderReplicatedExtension::materialized_items_did_change(Self, () -> Unit) -> Unit
+pub async fn NSFileProviderReplicatedExtension::materialized_items_did_change_async(Self) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderReplicatedExtension::materialized_items_did_change_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn NSFileProviderReplicatedExtension::modify_item(Self, NSFileProviderItem, base_version~ : NSFileProviderItemVersion, changed_fields~ : @Objc2Runtime.Bitflags[NSFileProviderItemFields], contents~ : @Foundation.NSURL?, options~ : @Objc2Runtime.Bitflags[NSFileProviderModifyItemOptions], request~ : NSFileProviderRequest, completion_handler~ : (NSFileProviderItem?, @Objc2Runtime.Bitflags[NSFileProviderItemFields], Bool, @Objc2Runtime.CocoaError?) -> Unit) -> @Foundation.NSProgress
+pub fn NSFileProviderReplicatedExtension::modify_item_raw(Self, NSFileProviderItem, base_version~ : NSFileProviderItemVersion, changed_fields~ : @Objc2Runtime.Bitflags[NSFileProviderItemFields], contents~ : @Foundation.NSURL?, options~ : @Objc2Runtime.Bitflags[NSFileProviderModifyItemOptions], request~ : NSFileProviderRequest, completion_handler~ : @Objc2Runtime.Block) -> @Foundation.NSProgress
+pub fn NSFileProviderReplicatedExtension::not_equal(Self, Self) -> Bool
+pub fn NSFileProviderReplicatedExtension::on_create_item_based_on_template(@Objc2Runtime.ClassDecl, (Self, NSFileProviderItem, @Objc2Runtime.Bitflags[NSFileProviderItemFields], @Foundation.NSURL?, @Objc2Runtime.Bitflags[NSFileProviderCreateItemOptions], NSFileProviderRequest, @Objc2Runtime.Block) -> @Foundation.NSProgress?) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderReplicatedExtension::on_delete_item_with_identifier(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSString, NSFileProviderItemVersion, @Objc2Runtime.Bitflags[NSFileProviderDeleteItemOptions], NSFileProviderRequest, (@Foundation.NSError?) -> Unit) -> @Foundation.NSProgress?) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderReplicatedExtension::on_fetch_contents_for_item_with_identifier(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSString, NSFileProviderItemVersion?, NSFileProviderRequest, (@Foundation.NSURL?, NSFileProviderItem?, @Foundation.NSError?) -> Unit) -> @Foundation.NSProgress?) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderReplicatedExtension::on_import_did_finish_with(@Objc2Runtime.ClassDecl, (Self, () -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderReplicatedExtension::on_invalidate(@Objc2Runtime.ClassDecl, (Self) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderReplicatedExtension::on_item_for_identifier(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSString, NSFileProviderRequest, (NSFileProviderItem?, @Foundation.NSError?) -> Unit) -> @Foundation.NSProgress?) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderReplicatedExtension::on_materialized_items_did_change_with(@Objc2Runtime.ClassDecl, (Self, () -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderReplicatedExtension::on_modify_item(@Objc2Runtime.ClassDecl, (Self, NSFileProviderItem, NSFileProviderItemVersion, @Objc2Runtime.Bitflags[NSFileProviderItemFields], @Foundation.NSURL?, @Objc2Runtime.Bitflags[NSFileProviderModifyItemOptions], NSFileProviderRequest, @Objc2Runtime.Block) -> @Foundation.NSProgress?) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderReplicatedExtension::on_pending_items_did_change_with(@Objc2Runtime.ClassDecl, (Self, () -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderReplicatedExtension::output(Self, &Logger) -> Unit
+pub fn NSFileProviderReplicatedExtension::pending_items_did_change(Self, () -> Unit) -> Unit
+pub async fn NSFileProviderReplicatedExtension::pending_items_did_change_async(Self) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderReplicatedExtension::pending_items_did_change_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn NSFileProviderReplicatedExtension::static_class() -> @Objc2Runtime.Class?
+pub fn NSFileProviderReplicatedExtension::tap(Self, (Self) -> Unit) -> Self
+pub fn NSFileProviderReplicatedExtension::to_string(Self) -> String
+pub impl Eq for NSFileProviderReplicatedExtension
+pub impl Hash for NSFileProviderReplicatedExtension
+pub impl Show for NSFileProviderReplicatedExtension
+pub impl IsNSFileProviderReplicatedExtension for NSFileProviderReplicatedExtension
+pub impl @Objc2Runtime.ObjCObject for NSFileProviderReplicatedExtension
+
+pub struct NSFileProviderRequest(@Objc2Runtime.Object)
+pub fn NSFileProviderRequest::access_instance_variables_directly() -> Bool
+pub fn NSFileProviderRequest::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NSFileProviderRequest::alloc() -> Self
+pub fn NSFileProviderRequest::as_nsfileproviderrequest(Self) -> Self
+pub fn NSFileProviderRequest::as_nsobject(Self) -> @Foundation.NSObject
+pub fn NSFileProviderRequest::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] NSFileProviderRequest::automatically_notifies_observers_for_key(S) -> Bool
+pub fn NSFileProviderRequest::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn NSFileProviderRequest::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] NSFileProviderRequest::cast(S) -> Self?
+pub fn NSFileProviderRequest::class() -> @Objc2Runtime.Class
+pub fn NSFileProviderRequest::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn NSFileProviderRequest::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn NSFileProviderRequest::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn NSFileProviderRequest::debug_description() -> String?
+pub fn NSFileProviderRequest::description() -> String?
+pub fn NSFileProviderRequest::domain_version(Self) -> NSFileProviderDomainVersion?
+pub fn NSFileProviderRequest::equal(Self, Self) -> Bool
+pub fn NSFileProviderRequest::from_object(@Objc2Runtime.Object) -> Self
+pub fn NSFileProviderRequest::hash() -> UInt64
+pub fn NSFileProviderRequest::hash_combine(Self, Hasher) -> Unit
+pub fn NSFileProviderRequest::init(Self) -> Self
+pub fn NSFileProviderRequest::initialize() -> Unit
+pub fn NSFileProviderRequest::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn NSFileProviderRequest::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn NSFileProviderRequest::is_file_viewer_request(Self) -> Bool
+pub fn NSFileProviderRequest::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn NSFileProviderRequest::is_system_request(Self) -> Bool
+pub fn[S : @Foundation.ToNSString] NSFileProviderRequest::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn NSFileProviderRequest::load() -> Unit
+pub fn NSFileProviderRequest::new() -> Self
+pub fn NSFileProviderRequest::not_equal(Self, Self) -> Bool
+pub fn NSFileProviderRequest::output(Self, &Logger) -> Unit
+pub fn NSFileProviderRequest::requesting_executable(Self) -> @Foundation.NSURL?
+pub fn NSFileProviderRequest::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn NSFileProviderRequest::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] NSFileProviderRequest::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn NSFileProviderRequest::set_version(Int64) -> Unit
+pub fn NSFileProviderRequest::static_class() -> @Objc2Runtime.Class?
+pub fn NSFileProviderRequest::superclass() -> @Objc2Runtime.Class
+pub fn NSFileProviderRequest::tap(Self, (Self) -> Unit) -> Self
+pub fn NSFileProviderRequest::to_string(Self) -> String
+pub fn NSFileProviderRequest::use_stored_accessor() -> Bool
+pub fn NSFileProviderRequest::version() -> Int64
+pub impl Eq for NSFileProviderRequest
+pub impl Hash for NSFileProviderRequest
+pub impl Show for NSFileProviderRequest
+pub impl IsNSFileProviderRequest for NSFileProviderRequest
+pub impl @Foundation.IsNSObject for NSFileProviderRequest
+pub impl @Objc2Runtime.ObjCObject for NSFileProviderRequest
+
+pub struct NSFileProviderSearchEnumerationObserver(@Objc2Runtime.Object)
+pub fn NSFileProviderSearchEnumerationObserver::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NSFileProviderSearchEnumerationObserver::as_nsfileprovidersearchenumerationobserver(Self) -> Self
+pub fn NSFileProviderSearchEnumerationObserver::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] NSFileProviderSearchEnumerationObserver::cast(S) -> Self?
+pub fn NSFileProviderSearchEnumerationObserver::did_enumerate_search_results(Self, @Foundation.NSArrayOf[NSFileProviderSearchResult]) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderSearchEnumerationObserver::did_enumerate_search_results_available() -> Bool
+pub fn NSFileProviderSearchEnumerationObserver::equal(Self, Self) -> Bool
+pub fn NSFileProviderSearchEnumerationObserver::finish_enumerating_up_to_page(Self, next_page? : @Foundation.NSData) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderSearchEnumerationObserver::finish_enumerating_up_to_page_available() -> Bool
+pub fn NSFileProviderSearchEnumerationObserver::finish_enumerating_with_error(Self, @Foundation.NSError) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderSearchEnumerationObserver::finish_enumerating_with_error_available() -> Bool
+pub fn NSFileProviderSearchEnumerationObserver::from_object(@Objc2Runtime.Object) -> Self
+pub fn NSFileProviderSearchEnumerationObserver::hash(Self) -> Int32
+pub fn NSFileProviderSearchEnumerationObserver::hash_combine(Self, Hasher) -> Unit
+pub fn NSFileProviderSearchEnumerationObserver::maximum_number_of_results_per_page(Self) -> Int64 raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderSearchEnumerationObserver::maximum_number_of_results_per_page_available() -> Bool
+pub fn NSFileProviderSearchEnumerationObserver::not_equal(Self, Self) -> Bool
+pub fn NSFileProviderSearchEnumerationObserver::on_did_enumerate_search_results(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSArray) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderSearchEnumerationObserver::on_finish_enumerating_up_to_page(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSData?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderSearchEnumerationObserver::on_finish_enumerating_with_error(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSError) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderSearchEnumerationObserver::on_maximum_number_of_results_per_page(@Objc2Runtime.ClassDecl, (Self) -> Int64) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderSearchEnumerationObserver::output(Self, &Logger) -> Unit
+pub fn NSFileProviderSearchEnumerationObserver::static_class() -> @Objc2Runtime.Class?
+pub fn NSFileProviderSearchEnumerationObserver::tap(Self, (Self) -> Unit) -> Self
+pub fn NSFileProviderSearchEnumerationObserver::to_string(Self) -> String
+pub impl Eq for NSFileProviderSearchEnumerationObserver
+pub impl Hash for NSFileProviderSearchEnumerationObserver
+pub impl Show for NSFileProviderSearchEnumerationObserver
+pub impl IsNSFileProviderSearchEnumerationObserver for NSFileProviderSearchEnumerationObserver
+pub impl @Objc2Runtime.ObjCObject for NSFileProviderSearchEnumerationObserver
+
+pub struct NSFileProviderSearchEnumerator(@Objc2Runtime.Object)
+pub fn NSFileProviderSearchEnumerator::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NSFileProviderSearchEnumerator::as_nsfileprovidersearchenumerator(Self) -> Self
+pub fn NSFileProviderSearchEnumerator::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] NSFileProviderSearchEnumerator::cast(S) -> Self?
+pub fn NSFileProviderSearchEnumerator::enumerate_search_results_for_observer(Self, NSFileProviderSearchEnumerationObserver, starting_at_page? : @Foundation.NSData) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderSearchEnumerator::enumerate_search_results_for_observer_available() -> Bool
+pub fn NSFileProviderSearchEnumerator::equal(Self, Self) -> Bool
+pub fn NSFileProviderSearchEnumerator::from_object(@Objc2Runtime.Object) -> Self
+pub fn NSFileProviderSearchEnumerator::hash(Self) -> Int32
+pub fn NSFileProviderSearchEnumerator::hash_combine(Self, Hasher) -> Unit
+pub fn NSFileProviderSearchEnumerator::invalidate(Self) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderSearchEnumerator::invalidate_available() -> Bool
+pub fn NSFileProviderSearchEnumerator::not_equal(Self, Self) -> Bool
+pub fn NSFileProviderSearchEnumerator::on_enumerate_search_results_for_observer(@Objc2Runtime.ClassDecl, (Self, NSFileProviderSearchEnumerationObserver, @Foundation.NSData?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderSearchEnumerator::on_invalidate(@Objc2Runtime.ClassDecl, (Self) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderSearchEnumerator::output(Self, &Logger) -> Unit
+pub fn NSFileProviderSearchEnumerator::static_class() -> @Objc2Runtime.Class?
+pub fn NSFileProviderSearchEnumerator::tap(Self, (Self) -> Unit) -> Self
+pub fn NSFileProviderSearchEnumerator::to_string(Self) -> String
+pub impl Eq for NSFileProviderSearchEnumerator
+pub impl Hash for NSFileProviderSearchEnumerator
+pub impl Show for NSFileProviderSearchEnumerator
+pub impl IsNSFileProviderSearchEnumerator for NSFileProviderSearchEnumerator
+pub impl @Objc2Runtime.ObjCObject for NSFileProviderSearchEnumerator
+
+pub struct NSFileProviderSearchResult(@Objc2Runtime.Object)
+pub fn NSFileProviderSearchResult::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NSFileProviderSearchResult::as_nsfileprovidersearchresult(Self) -> Self
+pub fn NSFileProviderSearchResult::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] NSFileProviderSearchResult::cast(S) -> Self?
+pub fn NSFileProviderSearchResult::content_modification_date(Self) -> @Foundation.NSDate? raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderSearchResult::content_modification_date_available() -> Bool
+pub fn NSFileProviderSearchResult::content_type(Self) -> @UniformTypeIdentifiers.UTType raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderSearchResult::content_type_available() -> Bool
+pub fn NSFileProviderSearchResult::creation_date(Self) -> @Foundation.NSDate? raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderSearchResult::creation_date_available() -> Bool
+pub fn NSFileProviderSearchResult::document_size(Self) -> @Foundation.NSNumber? raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderSearchResult::document_size_available() -> Bool
+pub fn NSFileProviderSearchResult::equal(Self, Self) -> Bool
+pub fn NSFileProviderSearchResult::filename(Self) -> String raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderSearchResult::filename_available() -> Bool
+pub fn NSFileProviderSearchResult::from_object(@Objc2Runtime.Object) -> Self
+pub fn NSFileProviderSearchResult::hash(Self) -> Int32
+pub fn NSFileProviderSearchResult::hash_combine(Self, Hasher) -> Unit
+pub fn NSFileProviderSearchResult::item_identifier(Self) -> String raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderSearchResult::item_identifier_available() -> Bool
+pub fn NSFileProviderSearchResult::last_used_date(Self) -> @Foundation.NSDate? raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderSearchResult::last_used_date_available() -> Bool
+pub fn NSFileProviderSearchResult::not_equal(Self, Self) -> Bool
+pub fn NSFileProviderSearchResult::on_content_modification_date(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSDate?) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderSearchResult::on_content_type(@Objc2Runtime.ClassDecl, (Self) -> @UniformTypeIdentifiers.UTType?) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderSearchResult::on_creation_date(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSDate?) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderSearchResult::on_document_size(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSNumber?) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderSearchResult::on_filename(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSString?) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderSearchResult::on_item_identifier(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSString?) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderSearchResult::on_last_used_date(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSDate?) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderSearchResult::output(Self, &Logger) -> Unit
+pub fn NSFileProviderSearchResult::static_class() -> @Objc2Runtime.Class?
+pub fn NSFileProviderSearchResult::tap(Self, (Self) -> Unit) -> Self
+pub fn NSFileProviderSearchResult::to_string(Self) -> String
+pub impl Eq for NSFileProviderSearchResult
+pub impl Hash for NSFileProviderSearchResult
+pub impl Show for NSFileProviderSearchResult
+pub impl IsNSFileProviderSearchResult for NSFileProviderSearchResult
+pub impl @Objc2Runtime.ObjCObject for NSFileProviderSearchResult
+
+pub struct NSFileProviderSearching(@Objc2Runtime.Object)
+pub fn NSFileProviderSearching::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NSFileProviderSearching::as_nsfileprovidersearching(Self) -> Self
+pub fn NSFileProviderSearching::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] NSFileProviderSearching::cast(S) -> Self?
+pub fn NSFileProviderSearching::equal(Self, Self) -> Bool
+pub fn NSFileProviderSearching::from_object(@Objc2Runtime.Object) -> Self
+pub fn NSFileProviderSearching::hash(Self) -> Int32
+pub fn NSFileProviderSearching::hash_combine(Self, Hasher) -> Unit
+pub fn NSFileProviderSearching::not_equal(Self, Self) -> Bool
+pub fn NSFileProviderSearching::on_search_enumerator_for_string_search_request(@Objc2Runtime.ClassDecl, (Self, NSFileProviderStringSearchRequest) -> NSFileProviderSearchEnumerator?) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderSearching::output(Self, &Logger) -> Unit
+pub fn NSFileProviderSearching::search_enumerator_for_string_search_request(Self, NSFileProviderStringSearchRequest) -> NSFileProviderSearchEnumerator raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderSearching::search_enumerator_for_string_search_request_available() -> Bool
+pub fn NSFileProviderSearching::static_class() -> @Objc2Runtime.Class?
+pub fn NSFileProviderSearching::tap(Self, (Self) -> Unit) -> Self
+pub fn NSFileProviderSearching::to_string(Self) -> String
+pub impl Eq for NSFileProviderSearching
+pub impl Hash for NSFileProviderSearching
+pub impl Show for NSFileProviderSearching
+pub impl IsNSFileProviderSearching for NSFileProviderSearching
+pub impl @Objc2Runtime.ObjCObject for NSFileProviderSearching
+
+pub struct NSFileProviderServiceSource(@Objc2Runtime.Object)
+pub fn NSFileProviderServiceSource::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NSFileProviderServiceSource::as_nsfileproviderservicesource(Self) -> Self
+pub fn NSFileProviderServiceSource::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] NSFileProviderServiceSource::cast(S) -> Self?
+pub fn NSFileProviderServiceSource::equal(Self, Self) -> Bool
+pub fn NSFileProviderServiceSource::from_object(@Objc2Runtime.Object) -> Self
+pub fn NSFileProviderServiceSource::hash(Self) -> Int32
+pub fn NSFileProviderServiceSource::hash_combine(Self, Hasher) -> Unit
+pub fn NSFileProviderServiceSource::is_restricted(Self) -> Bool
+pub fn NSFileProviderServiceSource::make_listener_endpoint(Self) -> @Foundation.NSXPCListenerEndpoint raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderServiceSource::not_equal(Self, Self) -> Bool
+pub fn NSFileProviderServiceSource::on_is_restricted(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderServiceSource::on_make_listener_endpoint_and_return_error(@Objc2Runtime.ClassDecl, (Self, @Objc2Runtime.Ptr) -> @Foundation.NSXPCListenerEndpoint?) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderServiceSource::on_service_name(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSString?) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderServiceSource::output(Self, &Logger) -> Unit
+pub fn NSFileProviderServiceSource::service_name(Self) -> String
+pub fn NSFileProviderServiceSource::static_class() -> @Objc2Runtime.Class?
+pub fn NSFileProviderServiceSource::tap(Self, (Self) -> Unit) -> Self
+pub fn NSFileProviderServiceSource::to_string(Self) -> String
+pub impl Eq for NSFileProviderServiceSource
+pub impl Hash for NSFileProviderServiceSource
+pub impl Show for NSFileProviderServiceSource
+pub impl IsNSFileProviderServiceSource for NSFileProviderServiceSource
+pub impl @Objc2Runtime.ObjCObject for NSFileProviderServiceSource
+
+pub struct NSFileProviderServicing(@Objc2Runtime.Object)
+pub fn NSFileProviderServicing::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NSFileProviderServicing::as_nsfileproviderservicing(Self) -> Self
+pub fn NSFileProviderServicing::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] NSFileProviderServicing::cast(S) -> Self?
+pub fn NSFileProviderServicing::equal(Self, Self) -> Bool
+pub fn NSFileProviderServicing::from_object(@Objc2Runtime.Object) -> Self
+pub fn NSFileProviderServicing::hash(Self) -> Int32
+pub fn NSFileProviderServicing::hash_combine(Self, Hasher) -> Unit
+pub fn NSFileProviderServicing::not_equal(Self, Self) -> Bool
+pub fn NSFileProviderServicing::on_supported_service_sources_for_item_identifier(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSString, (@Foundation.NSArray?, @Foundation.NSError?) -> Unit) -> @Foundation.NSProgress?) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderServicing::output(Self, &Logger) -> Unit
+pub fn NSFileProviderServicing::static_class() -> @Objc2Runtime.Class?
+pub fn[S : @Foundation.ToNSString] NSFileProviderServicing::supported_service_sources_for_item_identifier(Self, S, (@Foundation.NSArray?, @Objc2Runtime.CocoaError?) -> Unit) -> @Foundation.NSProgress
+pub async fn[S : @Foundation.ToNSString] NSFileProviderServicing::supported_service_sources_for_item_identifier_async(Self, S) -> @Foundation.NSArray? raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] NSFileProviderServicing::supported_service_sources_for_item_identifier_raw(Self, S, @Objc2Runtime.Block) -> @Foundation.NSProgress
+pub fn NSFileProviderServicing::tap(Self, (Self) -> Unit) -> Self
+pub fn NSFileProviderServicing::to_string(Self) -> String
+pub impl Eq for NSFileProviderServicing
+pub impl Hash for NSFileProviderServicing
+pub impl Show for NSFileProviderServicing
+pub impl IsNSFileProviderServicing for NSFileProviderServicing
+pub impl @Objc2Runtime.ObjCObject for NSFileProviderServicing
+
+pub struct NSFileProviderStringSearchRequest(@Objc2Runtime.Object)
+pub fn NSFileProviderStringSearchRequest::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderStringSearchRequest::access_instance_variables_directly_available() -> Bool
+pub fn NSFileProviderStringSearchRequest::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NSFileProviderStringSearchRequest::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderStringSearchRequest::alloc_available() -> Bool
+pub fn NSFileProviderStringSearchRequest::as_nsfileproviderstringsearchrequest(Self) -> Self
+pub fn NSFileProviderStringSearchRequest::as_nsobject(Self) -> @Foundation.NSObject
+pub fn NSFileProviderStringSearchRequest::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] NSFileProviderStringSearchRequest::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderStringSearchRequest::automatically_notifies_observers_for_key_available() -> Bool
+pub fn NSFileProviderStringSearchRequest::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderStringSearchRequest::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn NSFileProviderStringSearchRequest::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderStringSearchRequest::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] NSFileProviderStringSearchRequest::cast(S) -> Self?
+pub fn NSFileProviderStringSearchRequest::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderStringSearchRequest::class_available() -> Bool
+pub fn NSFileProviderStringSearchRequest::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderStringSearchRequest::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn NSFileProviderStringSearchRequest::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderStringSearchRequest::class_for_keyed_unarchiver_available() -> Bool
+pub fn NSFileProviderStringSearchRequest::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderStringSearchRequest::conforms_to_protocol_available() -> Bool
+pub fn NSFileProviderStringSearchRequest::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderStringSearchRequest::debug_description_available() -> Bool
+pub fn NSFileProviderStringSearchRequest::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderStringSearchRequest::description_available() -> Bool
+pub fn NSFileProviderStringSearchRequest::desired_number_of_results(Self) -> Int64 raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderStringSearchRequest::desired_number_of_results_available() -> Bool
+pub fn NSFileProviderStringSearchRequest::equal(Self, Self) -> Bool
+pub fn NSFileProviderStringSearchRequest::from_object(@Objc2Runtime.Object) -> Self
+pub fn NSFileProviderStringSearchRequest::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderStringSearchRequest::hash_available() -> Bool
+pub fn NSFileProviderStringSearchRequest::hash_combine(Self, Hasher) -> Unit
+pub fn NSFileProviderStringSearchRequest::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderStringSearchRequest::init_available() -> Bool
+pub fn NSFileProviderStringSearchRequest::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderStringSearchRequest::initialize_available() -> Bool
+pub fn NSFileProviderStringSearchRequest::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderStringSearchRequest::instance_method_signature_for_selector_available() -> Bool
+pub fn NSFileProviderStringSearchRequest::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderStringSearchRequest::instances_respond_to_selector_available() -> Bool
+pub fn NSFileProviderStringSearchRequest::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderStringSearchRequest::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] NSFileProviderStringSearchRequest::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderStringSearchRequest::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn NSFileProviderStringSearchRequest::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderStringSearchRequest::load_available() -> Bool
+pub fn NSFileProviderStringSearchRequest::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderStringSearchRequest::new_available() -> Bool
+pub fn NSFileProviderStringSearchRequest::not_equal(Self, Self) -> Bool
+pub fn NSFileProviderStringSearchRequest::output(Self, &Logger) -> Unit
+pub fn NSFileProviderStringSearchRequest::query(Self) -> String raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderStringSearchRequest::query_available() -> Bool
+pub fn NSFileProviderStringSearchRequest::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderStringSearchRequest::resolve_class_method_available() -> Bool
+pub fn NSFileProviderStringSearchRequest::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderStringSearchRequest::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] NSFileProviderStringSearchRequest::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderStringSearchRequest::set_keys_available() -> Bool
+pub fn NSFileProviderStringSearchRequest::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderStringSearchRequest::set_version_available() -> Bool
+pub fn NSFileProviderStringSearchRequest::static_class() -> @Objc2Runtime.Class?
+pub fn NSFileProviderStringSearchRequest::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderStringSearchRequest::superclass_available() -> Bool
+pub fn NSFileProviderStringSearchRequest::tap(Self, (Self) -> Unit) -> Self
+pub fn NSFileProviderStringSearchRequest::to_string(Self) -> String
+pub fn NSFileProviderStringSearchRequest::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderStringSearchRequest::use_stored_accessor_available() -> Bool
+pub fn NSFileProviderStringSearchRequest::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderStringSearchRequest::version_available() -> Bool
+pub impl Eq for NSFileProviderStringSearchRequest
+pub impl Hash for NSFileProviderStringSearchRequest
+pub impl Show for NSFileProviderStringSearchRequest
+pub impl IsNSFileProviderStringSearchRequest for NSFileProviderStringSearchRequest
+pub impl @Foundation.IsNSObject for NSFileProviderStringSearchRequest
+pub impl @Objc2Runtime.ObjCObject for NSFileProviderStringSearchRequest
+
+pub struct NSFileProviderTestingChildrenEnumeration(@Objc2Runtime.Object)
+pub fn NSFileProviderTestingChildrenEnumeration::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NSFileProviderTestingChildrenEnumeration::as_nsfileprovidertestingchildrenenumeration(Self) -> Self
+pub fn NSFileProviderTestingChildrenEnumeration::as_nsfileprovidertestingoperation(Self) -> NSFileProviderTestingOperation
+pub fn NSFileProviderTestingChildrenEnumeration::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] NSFileProviderTestingChildrenEnumeration::cast(S) -> Self?
+pub fn NSFileProviderTestingChildrenEnumeration::equal(Self, Self) -> Bool
+pub fn NSFileProviderTestingChildrenEnumeration::from_object(@Objc2Runtime.Object) -> Self
+pub fn NSFileProviderTestingChildrenEnumeration::hash(Self) -> Int32
+pub fn NSFileProviderTestingChildrenEnumeration::hash_combine(Self, Hasher) -> Unit
+pub fn NSFileProviderTestingChildrenEnumeration::item_identifier(Self) -> String
+pub fn NSFileProviderTestingChildrenEnumeration::not_equal(Self, Self) -> Bool
+pub fn NSFileProviderTestingChildrenEnumeration::on_item_identifier(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSString?) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderTestingChildrenEnumeration::on_side(@Objc2Runtime.ClassDecl, (Self) -> NSFileProviderTestingOperationSide) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderTestingChildrenEnumeration::output(Self, &Logger) -> Unit
+pub fn NSFileProviderTestingChildrenEnumeration::side(Self) -> NSFileProviderTestingOperationSide
+pub fn NSFileProviderTestingChildrenEnumeration::static_class() -> @Objc2Runtime.Class?
+pub fn NSFileProviderTestingChildrenEnumeration::tap(Self, (Self) -> Unit) -> Self
+pub fn NSFileProviderTestingChildrenEnumeration::to_string(Self) -> String
+pub impl Eq for NSFileProviderTestingChildrenEnumeration
+pub impl Hash for NSFileProviderTestingChildrenEnumeration
+pub impl Show for NSFileProviderTestingChildrenEnumeration
+pub impl IsNSFileProviderTestingChildrenEnumeration for NSFileProviderTestingChildrenEnumeration
+pub impl @Objc2Runtime.ObjCObject for NSFileProviderTestingChildrenEnumeration
+
+pub struct NSFileProviderTestingCollisionResolution(@Objc2Runtime.Object)
+pub fn NSFileProviderTestingCollisionResolution::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NSFileProviderTestingCollisionResolution::as_nsfileprovidertestingcollisionresolution(Self) -> Self
+pub fn NSFileProviderTestingCollisionResolution::as_nsfileprovidertestingoperation(Self) -> NSFileProviderTestingOperation
+pub fn NSFileProviderTestingCollisionResolution::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] NSFileProviderTestingCollisionResolution::cast(S) -> Self?
+pub fn NSFileProviderTestingCollisionResolution::equal(Self, Self) -> Bool
+pub fn NSFileProviderTestingCollisionResolution::from_object(@Objc2Runtime.Object) -> Self
+pub fn NSFileProviderTestingCollisionResolution::hash(Self) -> Int32
+pub fn NSFileProviderTestingCollisionResolution::hash_combine(Self, Hasher) -> Unit
+pub fn NSFileProviderTestingCollisionResolution::not_equal(Self, Self) -> Bool
+pub fn NSFileProviderTestingCollisionResolution::on_renamed_item(@Objc2Runtime.ClassDecl, (Self) -> NSFileProviderItem?) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderTestingCollisionResolution::on_side(@Objc2Runtime.ClassDecl, (Self) -> NSFileProviderTestingOperationSide) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderTestingCollisionResolution::output(Self, &Logger) -> Unit
+pub fn NSFileProviderTestingCollisionResolution::renamed_item(Self) -> NSFileProviderItem
+pub fn NSFileProviderTestingCollisionResolution::side(Self) -> NSFileProviderTestingOperationSide
+pub fn NSFileProviderTestingCollisionResolution::static_class() -> @Objc2Runtime.Class?
+pub fn NSFileProviderTestingCollisionResolution::tap(Self, (Self) -> Unit) -> Self
+pub fn NSFileProviderTestingCollisionResolution::to_string(Self) -> String
+pub impl Eq for NSFileProviderTestingCollisionResolution
+pub impl Hash for NSFileProviderTestingCollisionResolution
+pub impl Show for NSFileProviderTestingCollisionResolution
+pub impl IsNSFileProviderTestingCollisionResolution for NSFileProviderTestingCollisionResolution
+pub impl @Objc2Runtime.ObjCObject for NSFileProviderTestingCollisionResolution
+
+pub struct NSFileProviderTestingContentFetch(@Objc2Runtime.Object)
+pub fn NSFileProviderTestingContentFetch::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NSFileProviderTestingContentFetch::as_nsfileprovidertestingcontentfetch(Self) -> Self
+pub fn NSFileProviderTestingContentFetch::as_nsfileprovidertestingoperation(Self) -> NSFileProviderTestingOperation
+pub fn NSFileProviderTestingContentFetch::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] NSFileProviderTestingContentFetch::cast(S) -> Self?
+pub fn NSFileProviderTestingContentFetch::equal(Self, Self) -> Bool
+pub fn NSFileProviderTestingContentFetch::from_object(@Objc2Runtime.Object) -> Self
+pub fn NSFileProviderTestingContentFetch::hash(Self) -> Int32
+pub fn NSFileProviderTestingContentFetch::hash_combine(Self, Hasher) -> Unit
+pub fn NSFileProviderTestingContentFetch::item_identifier(Self) -> String
+pub fn NSFileProviderTestingContentFetch::not_equal(Self, Self) -> Bool
+pub fn NSFileProviderTestingContentFetch::on_item_identifier(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSString?) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderTestingContentFetch::on_side(@Objc2Runtime.ClassDecl, (Self) -> NSFileProviderTestingOperationSide) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderTestingContentFetch::output(Self, &Logger) -> Unit
+pub fn NSFileProviderTestingContentFetch::side(Self) -> NSFileProviderTestingOperationSide
+pub fn NSFileProviderTestingContentFetch::static_class() -> @Objc2Runtime.Class?
+pub fn NSFileProviderTestingContentFetch::tap(Self, (Self) -> Unit) -> Self
+pub fn NSFileProviderTestingContentFetch::to_string(Self) -> String
+pub impl Eq for NSFileProviderTestingContentFetch
+pub impl Hash for NSFileProviderTestingContentFetch
+pub impl Show for NSFileProviderTestingContentFetch
+pub impl IsNSFileProviderTestingContentFetch for NSFileProviderTestingContentFetch
+pub impl @Objc2Runtime.ObjCObject for NSFileProviderTestingContentFetch
+
+pub struct NSFileProviderTestingCreation(@Objc2Runtime.Object)
+pub fn NSFileProviderTestingCreation::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NSFileProviderTestingCreation::as_nsfileprovidertestingcreation(Self) -> Self
+pub fn NSFileProviderTestingCreation::as_nsfileprovidertestingoperation(Self) -> NSFileProviderTestingOperation
+pub fn NSFileProviderTestingCreation::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] NSFileProviderTestingCreation::cast(S) -> Self?
+pub fn NSFileProviderTestingCreation::domain_version(Self) -> NSFileProviderDomainVersion?
+pub fn NSFileProviderTestingCreation::equal(Self, Self) -> Bool
+pub fn NSFileProviderTestingCreation::from_object(@Objc2Runtime.Object) -> Self
+pub fn NSFileProviderTestingCreation::hash(Self) -> Int32
+pub fn NSFileProviderTestingCreation::hash_combine(Self, Hasher) -> Unit
+pub fn NSFileProviderTestingCreation::not_equal(Self, Self) -> Bool
+pub fn NSFileProviderTestingCreation::on_domain_version(@Objc2Runtime.ClassDecl, (Self) -> NSFileProviderDomainVersion?) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderTestingCreation::on_source_item(@Objc2Runtime.ClassDecl, (Self) -> NSFileProviderItem?) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderTestingCreation::on_target_side(@Objc2Runtime.ClassDecl, (Self) -> NSFileProviderTestingOperationSide) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderTestingCreation::output(Self, &Logger) -> Unit
+pub fn NSFileProviderTestingCreation::source_item(Self) -> NSFileProviderItem
+pub fn NSFileProviderTestingCreation::static_class() -> @Objc2Runtime.Class?
+pub fn NSFileProviderTestingCreation::tap(Self, (Self) -> Unit) -> Self
+pub fn NSFileProviderTestingCreation::target_side(Self) -> NSFileProviderTestingOperationSide
+pub fn NSFileProviderTestingCreation::to_string(Self) -> String
+pub impl Eq for NSFileProviderTestingCreation
+pub impl Hash for NSFileProviderTestingCreation
+pub impl Show for NSFileProviderTestingCreation
+pub impl IsNSFileProviderTestingCreation for NSFileProviderTestingCreation
+pub impl @Objc2Runtime.ObjCObject for NSFileProviderTestingCreation
+
+pub struct NSFileProviderTestingDeletion(@Objc2Runtime.Object)
+pub fn NSFileProviderTestingDeletion::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NSFileProviderTestingDeletion::as_nsfileprovidertestingdeletion(Self) -> Self
+pub fn NSFileProviderTestingDeletion::as_nsfileprovidertestingoperation(Self) -> NSFileProviderTestingOperation
+pub fn NSFileProviderTestingDeletion::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] NSFileProviderTestingDeletion::cast(S) -> Self?
+pub fn NSFileProviderTestingDeletion::domain_version(Self) -> NSFileProviderDomainVersion?
+pub fn NSFileProviderTestingDeletion::equal(Self, Self) -> Bool
+pub fn NSFileProviderTestingDeletion::from_object(@Objc2Runtime.Object) -> Self
+pub fn NSFileProviderTestingDeletion::hash(Self) -> Int32
+pub fn NSFileProviderTestingDeletion::hash_combine(Self, Hasher) -> Unit
+pub fn NSFileProviderTestingDeletion::not_equal(Self, Self) -> Bool
+pub fn NSFileProviderTestingDeletion::on_domain_version(@Objc2Runtime.ClassDecl, (Self) -> NSFileProviderDomainVersion?) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderTestingDeletion::on_source_item_identifier(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSString?) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderTestingDeletion::on_target_item_base_version(@Objc2Runtime.ClassDecl, (Self) -> NSFileProviderItemVersion?) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderTestingDeletion::on_target_item_identifier(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSString?) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderTestingDeletion::on_target_side(@Objc2Runtime.ClassDecl, (Self) -> NSFileProviderTestingOperationSide) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderTestingDeletion::output(Self, &Logger) -> Unit
+pub fn NSFileProviderTestingDeletion::source_item_identifier(Self) -> String
+pub fn NSFileProviderTestingDeletion::static_class() -> @Objc2Runtime.Class?
+pub fn NSFileProviderTestingDeletion::tap(Self, (Self) -> Unit) -> Self
+pub fn NSFileProviderTestingDeletion::target_item_base_version(Self) -> NSFileProviderItemVersion
+pub fn NSFileProviderTestingDeletion::target_item_identifier(Self) -> String
+pub fn NSFileProviderTestingDeletion::target_side(Self) -> NSFileProviderTestingOperationSide
+pub fn NSFileProviderTestingDeletion::to_string(Self) -> String
+pub impl Eq for NSFileProviderTestingDeletion
+pub impl Hash for NSFileProviderTestingDeletion
+pub impl Show for NSFileProviderTestingDeletion
+pub impl IsNSFileProviderTestingDeletion for NSFileProviderTestingDeletion
+pub impl @Objc2Runtime.ObjCObject for NSFileProviderTestingDeletion
+
+pub struct NSFileProviderTestingIngestion(@Objc2Runtime.Object)
+pub fn NSFileProviderTestingIngestion::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NSFileProviderTestingIngestion::as_nsfileprovidertestingingestion(Self) -> Self
+pub fn NSFileProviderTestingIngestion::as_nsfileprovidertestingoperation(Self) -> NSFileProviderTestingOperation
+pub fn NSFileProviderTestingIngestion::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] NSFileProviderTestingIngestion::cast(S) -> Self?
+pub fn NSFileProviderTestingIngestion::equal(Self, Self) -> Bool
+pub fn NSFileProviderTestingIngestion::from_object(@Objc2Runtime.Object) -> Self
+pub fn NSFileProviderTestingIngestion::hash(Self) -> Int32
+pub fn NSFileProviderTestingIngestion::hash_combine(Self, Hasher) -> Unit
+pub fn NSFileProviderTestingIngestion::item(Self) -> NSFileProviderItem?
+pub fn NSFileProviderTestingIngestion::item_identifier(Self) -> String
+pub fn NSFileProviderTestingIngestion::not_equal(Self, Self) -> Bool
+pub fn NSFileProviderTestingIngestion::on_item(@Objc2Runtime.ClassDecl, (Self) -> NSFileProviderItem?) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderTestingIngestion::on_item_identifier(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSString?) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderTestingIngestion::on_side(@Objc2Runtime.ClassDecl, (Self) -> NSFileProviderTestingOperationSide) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderTestingIngestion::output(Self, &Logger) -> Unit
+pub fn NSFileProviderTestingIngestion::side(Self) -> NSFileProviderTestingOperationSide
+pub fn NSFileProviderTestingIngestion::static_class() -> @Objc2Runtime.Class?
+pub fn NSFileProviderTestingIngestion::tap(Self, (Self) -> Unit) -> Self
+pub fn NSFileProviderTestingIngestion::to_string(Self) -> String
+pub impl Eq for NSFileProviderTestingIngestion
+pub impl Hash for NSFileProviderTestingIngestion
+pub impl Show for NSFileProviderTestingIngestion
+pub impl IsNSFileProviderTestingIngestion for NSFileProviderTestingIngestion
+pub impl @Objc2Runtime.ObjCObject for NSFileProviderTestingIngestion
+
+pub struct NSFileProviderTestingLookup(@Objc2Runtime.Object)
+pub fn NSFileProviderTestingLookup::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NSFileProviderTestingLookup::as_nsfileprovidertestinglookup(Self) -> Self
+pub fn NSFileProviderTestingLookup::as_nsfileprovidertestingoperation(Self) -> NSFileProviderTestingOperation
+pub fn NSFileProviderTestingLookup::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] NSFileProviderTestingLookup::cast(S) -> Self?
+pub fn NSFileProviderTestingLookup::equal(Self, Self) -> Bool
+pub fn NSFileProviderTestingLookup::from_object(@Objc2Runtime.Object) -> Self
+pub fn NSFileProviderTestingLookup::hash(Self) -> Int32
+pub fn NSFileProviderTestingLookup::hash_combine(Self, Hasher) -> Unit
+pub fn NSFileProviderTestingLookup::item_identifier(Self) -> String
+pub fn NSFileProviderTestingLookup::not_equal(Self, Self) -> Bool
+pub fn NSFileProviderTestingLookup::on_item_identifier(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSString?) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderTestingLookup::on_side(@Objc2Runtime.ClassDecl, (Self) -> NSFileProviderTestingOperationSide) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderTestingLookup::output(Self, &Logger) -> Unit
+pub fn NSFileProviderTestingLookup::side(Self) -> NSFileProviderTestingOperationSide
+pub fn NSFileProviderTestingLookup::static_class() -> @Objc2Runtime.Class?
+pub fn NSFileProviderTestingLookup::tap(Self, (Self) -> Unit) -> Self
+pub fn NSFileProviderTestingLookup::to_string(Self) -> String
+pub impl Eq for NSFileProviderTestingLookup
+pub impl Hash for NSFileProviderTestingLookup
+pub impl Show for NSFileProviderTestingLookup
+pub impl IsNSFileProviderTestingLookup for NSFileProviderTestingLookup
+pub impl @Objc2Runtime.ObjCObject for NSFileProviderTestingLookup
+
+pub struct NSFileProviderTestingModification(@Objc2Runtime.Object)
+pub fn NSFileProviderTestingModification::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NSFileProviderTestingModification::as_nsfileprovidertestingmodification(Self) -> Self
+pub fn NSFileProviderTestingModification::as_nsfileprovidertestingoperation(Self) -> NSFileProviderTestingOperation
+pub fn NSFileProviderTestingModification::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] NSFileProviderTestingModification::cast(S) -> Self?
+pub fn NSFileProviderTestingModification::changed_fields(Self) -> @Objc2Runtime.Bitflags[NSFileProviderItemFields]
+pub fn NSFileProviderTestingModification::domain_version(Self) -> NSFileProviderDomainVersion?
+pub fn NSFileProviderTestingModification::equal(Self, Self) -> Bool
+pub fn NSFileProviderTestingModification::from_object(@Objc2Runtime.Object) -> Self
+pub fn NSFileProviderTestingModification::hash(Self) -> Int32
+pub fn NSFileProviderTestingModification::hash_combine(Self, Hasher) -> Unit
+pub fn NSFileProviderTestingModification::not_equal(Self, Self) -> Bool
+pub fn NSFileProviderTestingModification::on_changed_fields(@Objc2Runtime.ClassDecl, (Self) -> @Objc2Runtime.Bitflags[NSFileProviderItemFields]) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderTestingModification::on_domain_version(@Objc2Runtime.ClassDecl, (Self) -> NSFileProviderDomainVersion?) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderTestingModification::on_source_item(@Objc2Runtime.ClassDecl, (Self) -> NSFileProviderItem?) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderTestingModification::on_target_item_base_version(@Objc2Runtime.ClassDecl, (Self) -> NSFileProviderItemVersion?) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderTestingModification::on_target_item_identifier(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSString?) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderTestingModification::on_target_side(@Objc2Runtime.ClassDecl, (Self) -> NSFileProviderTestingOperationSide) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderTestingModification::output(Self, &Logger) -> Unit
+pub fn NSFileProviderTestingModification::source_item(Self) -> NSFileProviderItem
+pub fn NSFileProviderTestingModification::static_class() -> @Objc2Runtime.Class?
+pub fn NSFileProviderTestingModification::tap(Self, (Self) -> Unit) -> Self
+pub fn NSFileProviderTestingModification::target_item_base_version(Self) -> NSFileProviderItemVersion
+pub fn NSFileProviderTestingModification::target_item_identifier(Self) -> String
+pub fn NSFileProviderTestingModification::target_side(Self) -> NSFileProviderTestingOperationSide
+pub fn NSFileProviderTestingModification::to_string(Self) -> String
+pub impl Eq for NSFileProviderTestingModification
+pub impl Hash for NSFileProviderTestingModification
+pub impl Show for NSFileProviderTestingModification
+pub impl IsNSFileProviderTestingModification for NSFileProviderTestingModification
+pub impl @Objc2Runtime.ObjCObject for NSFileProviderTestingModification
+
+pub struct NSFileProviderTestingOperation(@Objc2Runtime.Object)
+pub fn NSFileProviderTestingOperation::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NSFileProviderTestingOperation::as_children_enumeration(Self) -> NSFileProviderTestingChildrenEnumeration?
+pub fn NSFileProviderTestingOperation::as_collision_resolution(Self) -> NSFileProviderTestingCollisionResolution?
+pub fn NSFileProviderTestingOperation::as_content_fetch(Self) -> NSFileProviderTestingContentFetch?
+pub fn NSFileProviderTestingOperation::as_creation(Self) -> NSFileProviderTestingCreation?
+pub fn NSFileProviderTestingOperation::as_deletion(Self) -> NSFileProviderTestingDeletion?
+pub fn NSFileProviderTestingOperation::as_ingestion(Self) -> NSFileProviderTestingIngestion?
+pub fn NSFileProviderTestingOperation::as_lookup(Self) -> NSFileProviderTestingLookup?
+pub fn NSFileProviderTestingOperation::as_modification(Self) -> NSFileProviderTestingModification?
+pub fn NSFileProviderTestingOperation::as_nsfileprovidertestingoperation(Self) -> Self
+pub fn NSFileProviderTestingOperation::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] NSFileProviderTestingOperation::cast(S) -> Self?
+pub fn NSFileProviderTestingOperation::equal(Self, Self) -> Bool
+pub fn NSFileProviderTestingOperation::from_object(@Objc2Runtime.Object) -> Self
+pub fn NSFileProviderTestingOperation::hash(Self) -> Int32
+pub fn NSFileProviderTestingOperation::hash_combine(Self, Hasher) -> Unit
+pub fn NSFileProviderTestingOperation::not_equal(Self, Self) -> Bool
+pub fn NSFileProviderTestingOperation::on_as_children_enumeration(@Objc2Runtime.ClassDecl, (Self) -> NSFileProviderTestingChildrenEnumeration?) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderTestingOperation::on_as_collision_resolution(@Objc2Runtime.ClassDecl, (Self) -> NSFileProviderTestingCollisionResolution?) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderTestingOperation::on_as_content_fetch(@Objc2Runtime.ClassDecl, (Self) -> NSFileProviderTestingContentFetch?) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderTestingOperation::on_as_creation(@Objc2Runtime.ClassDecl, (Self) -> NSFileProviderTestingCreation?) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderTestingOperation::on_as_deletion(@Objc2Runtime.ClassDecl, (Self) -> NSFileProviderTestingDeletion?) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderTestingOperation::on_as_ingestion(@Objc2Runtime.ClassDecl, (Self) -> NSFileProviderTestingIngestion?) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderTestingOperation::on_as_lookup(@Objc2Runtime.ClassDecl, (Self) -> NSFileProviderTestingLookup?) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderTestingOperation::on_as_modification(@Objc2Runtime.ClassDecl, (Self) -> NSFileProviderTestingModification?) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderTestingOperation::on_type_(@Objc2Runtime.ClassDecl, (Self) -> NSFileProviderTestingOperationType) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderTestingOperation::output(Self, &Logger) -> Unit
+pub fn NSFileProviderTestingOperation::static_class() -> @Objc2Runtime.Class?
+pub fn NSFileProviderTestingOperation::tap(Self, (Self) -> Unit) -> Self
+pub fn NSFileProviderTestingOperation::to_string(Self) -> String
+pub fn NSFileProviderTestingOperation::type_(Self) -> NSFileProviderTestingOperationType
+pub impl Eq for NSFileProviderTestingOperation
+pub impl Hash for NSFileProviderTestingOperation
+pub impl Show for NSFileProviderTestingOperation
+pub impl IsNSFileProviderTestingOperation for NSFileProviderTestingOperation
+pub impl @Objc2Runtime.ObjCObject for NSFileProviderTestingOperation
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct NSFileProviderTestingOperationSide(UInt64)
+pub fn NSFileProviderTestingOperationSide::compare(Self, Self) -> Int32
+pub fn NSFileProviderTestingOperationSide::disk() -> Self
+pub fn NSFileProviderTestingOperationSide::equal(Self, Self) -> Bool
+pub fn NSFileProviderTestingOperationSide::file_provider() -> Self
+pub fn NSFileProviderTestingOperationSide::from_raw(Int64) -> Self
+pub fn NSFileProviderTestingOperationSide::hash(Self) -> Int32
+pub fn NSFileProviderTestingOperationSide::hash_combine(Self, Hasher) -> Unit
+pub fn NSFileProviderTestingOperationSide::not_equal(Self, Self) -> Bool
+pub fn NSFileProviderTestingOperationSide::op_ge(Self, Self) -> Bool
+pub fn NSFileProviderTestingOperationSide::op_gt(Self, Self) -> Bool
+pub fn NSFileProviderTestingOperationSide::op_le(Self, Self) -> Bool
+pub fn NSFileProviderTestingOperationSide::op_lt(Self, Self) -> Bool
+pub fn NSFileProviderTestingOperationSide::output(Self, &Logger) -> Unit
+pub fn NSFileProviderTestingOperationSide::to_raw(Self) -> Int64
+pub fn NSFileProviderTestingOperationSide::to_repr(Self) -> @debug.Repr
+pub fn NSFileProviderTestingOperationSide::to_string(Self) -> String
+pub impl Show for NSFileProviderTestingOperationSide
+pub impl @Objc2Runtime.CEnum for NSFileProviderTestingOperationSide
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct NSFileProviderTestingOperationType(Int64)
+pub fn NSFileProviderTestingOperationType::children_enumeration() -> Self
+pub fn NSFileProviderTestingOperationType::collision_resolution() -> Self
+pub fn NSFileProviderTestingOperationType::compare(Self, Self) -> Int32
+pub fn NSFileProviderTestingOperationType::content_fetch() -> Self
+pub fn NSFileProviderTestingOperationType::creation() -> Self
+pub fn NSFileProviderTestingOperationType::deletion() -> Self
+pub fn NSFileProviderTestingOperationType::equal(Self, Self) -> Bool
+pub fn NSFileProviderTestingOperationType::from_raw(Int64) -> Self
+pub fn NSFileProviderTestingOperationType::hash(Self) -> Int32
+pub fn NSFileProviderTestingOperationType::hash_combine(Self, Hasher) -> Unit
+pub fn NSFileProviderTestingOperationType::ingestion() -> Self
+pub fn NSFileProviderTestingOperationType::lookup() -> Self
+pub fn NSFileProviderTestingOperationType::modification() -> Self
+pub fn NSFileProviderTestingOperationType::not_equal(Self, Self) -> Bool
+pub fn NSFileProviderTestingOperationType::op_ge(Self, Self) -> Bool
+pub fn NSFileProviderTestingOperationType::op_gt(Self, Self) -> Bool
+pub fn NSFileProviderTestingOperationType::op_le(Self, Self) -> Bool
+pub fn NSFileProviderTestingOperationType::op_lt(Self, Self) -> Bool
+pub fn NSFileProviderTestingOperationType::output(Self, &Logger) -> Unit
+pub fn NSFileProviderTestingOperationType::to_raw(Self) -> Int64
+pub fn NSFileProviderTestingOperationType::to_repr(Self) -> @debug.Repr
+pub fn NSFileProviderTestingOperationType::to_string(Self) -> String
+pub impl Show for NSFileProviderTestingOperationType
+pub impl @Objc2Runtime.CEnum for NSFileProviderTestingOperationType
+
+pub struct NSFileProviderThumbnailing(@Objc2Runtime.Object)
+pub fn NSFileProviderThumbnailing::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NSFileProviderThumbnailing::as_nsfileproviderthumbnailing(Self) -> Self
+pub fn NSFileProviderThumbnailing::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] NSFileProviderThumbnailing::cast(S) -> Self?
+pub fn NSFileProviderThumbnailing::equal(Self, Self) -> Bool
+pub fn NSFileProviderThumbnailing::fetch_thumbnails_for_item_identifiers(Self, @Foundation.NSArrayOf[@Foundation.NSString], requested_size~ : @CoreFoundation.CGSize, per_thumbnail_completion_handler~ : (@Objc2Runtime.Object, @Foundation.NSData?, @Objc2Runtime.CocoaError?) -> Unit, completion_handler~ : (@Objc2Runtime.CocoaError?) -> Unit) -> @Foundation.NSProgress
+pub async fn NSFileProviderThumbnailing::fetch_thumbnails_for_item_identifiers_async(Self, @Foundation.NSArrayOf[@Foundation.NSString], requested_size~ : @CoreFoundation.CGSize, per_thumbnail_completion_handler~ : (@Objc2Runtime.Object, @Foundation.NSData?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NSFileProviderThumbnailing::fetch_thumbnails_for_item_identifiers_raw(Self, @Foundation.NSArrayOf[@Foundation.NSString], requested_size~ : @CoreFoundation.CGSize, per_thumbnail_completion_handler~ : @Objc2Runtime.Block, completion_handler~ : @Objc2Runtime.Block) -> @Foundation.NSProgress
+pub fn NSFileProviderThumbnailing::from_object(@Objc2Runtime.Object) -> Self
+pub fn NSFileProviderThumbnailing::hash(Self) -> Int32
+pub fn NSFileProviderThumbnailing::hash_combine(Self, Hasher) -> Unit
+pub fn NSFileProviderThumbnailing::not_equal(Self, Self) -> Bool
+pub fn NSFileProviderThumbnailing::on_fetch_thumbnails_for_item_identifiers(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSArray, @CoreFoundation.CGSize, (@Foundation.NSObject?, @Foundation.NSData?, @Foundation.NSError?) -> Unit, (@Foundation.NSError?) -> Unit) -> @Foundation.NSProgress?) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderThumbnailing::output(Self, &Logger) -> Unit
+pub fn NSFileProviderThumbnailing::static_class() -> @Objc2Runtime.Class?
+pub fn NSFileProviderThumbnailing::tap(Self, (Self) -> Unit) -> Self
+pub fn NSFileProviderThumbnailing::to_string(Self) -> String
+pub impl Eq for NSFileProviderThumbnailing
+pub impl Hash for NSFileProviderThumbnailing
+pub impl Show for NSFileProviderThumbnailing
+pub impl IsNSFileProviderThumbnailing for NSFileProviderThumbnailing
+pub impl @Objc2Runtime.ObjCObject for NSFileProviderThumbnailing
+
+pub struct NSFileProviderUserInteractionSuppressing(@Objc2Runtime.Object)
+pub fn NSFileProviderUserInteractionSuppressing::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn NSFileProviderUserInteractionSuppressing::as_nsfileprovideruserinteractionsuppressing(Self) -> Self
+pub fn NSFileProviderUserInteractionSuppressing::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] NSFileProviderUserInteractionSuppressing::cast(S) -> Self?
+pub fn NSFileProviderUserInteractionSuppressing::equal(Self, Self) -> Bool
+pub fn NSFileProviderUserInteractionSuppressing::from_object(@Objc2Runtime.Object) -> Self
+pub fn NSFileProviderUserInteractionSuppressing::hash(Self) -> Int32
+pub fn NSFileProviderUserInteractionSuppressing::hash_combine(Self, Hasher) -> Unit
+pub fn[S : @Foundation.ToNSString] NSFileProviderUserInteractionSuppressing::is_interaction_suppressed_for_identifier(Self, S) -> Bool
+pub fn NSFileProviderUserInteractionSuppressing::not_equal(Self, Self) -> Bool
+pub fn NSFileProviderUserInteractionSuppressing::on_is_interaction_suppressed_for_identifier(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSString) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderUserInteractionSuppressing::on_set_interaction_suppressed(@Objc2Runtime.ClassDecl, (Self, Bool, @Foundation.NSString) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NSFileProviderUserInteractionSuppressing::output(Self, &Logger) -> Unit
+pub fn[S : @Foundation.ToNSString] NSFileProviderUserInteractionSuppressing::set_interaction_suppressed(Self, Bool, for_identifier~ : S) -> Unit
+pub fn NSFileProviderUserInteractionSuppressing::static_class() -> @Objc2Runtime.Class?
+pub fn NSFileProviderUserInteractionSuppressing::tap(Self, (Self) -> Unit) -> Self
+pub fn NSFileProviderUserInteractionSuppressing::to_string(Self) -> String
+pub impl Eq for NSFileProviderUserInteractionSuppressing
+pub impl Hash for NSFileProviderUserInteractionSuppressing
+pub impl Show for NSFileProviderUserInteractionSuppressing
+pub impl IsNSFileProviderUserInteractionSuppressing for NSFileProviderUserInteractionSuppressing
+pub impl @Objc2Runtime.ObjCObject for NSFileProviderUserInteractionSuppressing
+
+pub enum NSFileProviderVolumeUnsupportedReason {
+}
+pub fn NSFileProviderVolumeUnsupportedReason::network() -> @Objc2Runtime.Bitflags[Self]
+pub fn NSFileProviderVolumeUnsupportedReason::non_apfs() -> @Objc2Runtime.Bitflags[Self]
+pub fn NSFileProviderVolumeUnsupportedReason::non_encrypted() -> @Objc2Runtime.Bitflags[Self]
+pub fn NSFileProviderVolumeUnsupportedReason::none() -> @Objc2Runtime.Bitflags[Self]
+pub fn NSFileProviderVolumeUnsupportedReason::quarantined() -> @Objc2Runtime.Bitflags[Self]
+pub fn NSFileProviderVolumeUnsupportedReason::read_only() -> @Objc2Runtime.Bitflags[Self]
+pub fn NSFileProviderVolumeUnsupportedReason::unknown() -> @Objc2Runtime.Bitflags[Self]
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsNSFileProviderChangeObserver {
+  fn as_nsfileproviderchangeobserver(Self) -> NSFileProviderChangeObserver
+}
+
+pub(open) trait IsNSFileProviderCustomAction {
+  fn as_nsfileprovidercustomaction(Self) -> NSFileProviderCustomAction
+}
+
+pub(open) trait IsNSFileProviderDomain {
+  fn as_nsfileproviderdomain(Self) -> NSFileProviderDomain
+}
+
+pub(open) trait IsNSFileProviderDomainState {
+  fn as_nsfileproviderdomainstate(Self) -> NSFileProviderDomainState
+}
+
+pub(open) trait IsNSFileProviderDomainVersion {
+  fn as_nsfileproviderdomainversion(Self) -> NSFileProviderDomainVersion
+}
+
+pub(open) trait IsNSFileProviderEnumerating {
+  fn as_nsfileproviderenumerating(Self) -> NSFileProviderEnumerating
+}
+
+pub(open) trait IsNSFileProviderEnumerationObserver {
+  fn as_nsfileproviderenumerationobserver(Self) -> NSFileProviderEnumerationObserver
+}
+
+pub(open) trait IsNSFileProviderEnumerator {
+  fn as_nsfileproviderenumerator(Self) -> NSFileProviderEnumerator
+}
+
+pub(open) trait IsNSFileProviderExtension {
+  fn as_nsfileproviderextension(Self) -> NSFileProviderExtension
+}
+
+pub(open) trait IsNSFileProviderExternalVolumeHandling {
+  fn as_nsfileproviderexternalvolumehandling(Self) -> NSFileProviderExternalVolumeHandling
+}
+
+pub(open) trait IsNSFileProviderIncrementalContentFetching {
+  fn as_nsfileproviderincrementalcontentfetching(Self) -> NSFileProviderIncrementalContentFetching
+}
+
+pub(open) trait IsNSFileProviderItem {
+  fn as_nsfileprovideritem(Self) -> NSFileProviderItem
+}
+
+pub(open) trait IsNSFileProviderItemDecorating {
+  fn as_nsfileprovideritemdecorating(Self) -> NSFileProviderItemDecorating
+}
+
+pub(open) trait IsNSFileProviderItemVersion {
+  fn as_nsfileprovideritemversion(Self) -> NSFileProviderItemVersion
+}
+
+pub(open) trait IsNSFileProviderKnownFolderLocation {
+  fn as_nsfileproviderknownfolderlocation(Self) -> NSFileProviderKnownFolderLocation
+}
+
+pub(open) trait IsNSFileProviderKnownFolderLocations {
+  fn as_nsfileproviderknownfolderlocations(Self) -> NSFileProviderKnownFolderLocations
+}
+
+pub(open) trait IsNSFileProviderKnownFolderSupporting {
+  fn as_nsfileproviderknownfoldersupporting(Self) -> NSFileProviderKnownFolderSupporting
+}
+
+pub(open) trait IsNSFileProviderManager {
+  fn as_nsfileprovidermanager(Self) -> NSFileProviderManager
+}
+
+pub(open) trait IsNSFileProviderPartialContentFetching {
+  fn as_nsfileproviderpartialcontentfetching(Self) -> NSFileProviderPartialContentFetching
+}
+
+pub(open) trait IsNSFileProviderPendingSetEnumerator {
+  fn as_nsfileproviderpendingsetenumerator(Self) -> NSFileProviderPendingSetEnumerator
+}
+
+pub(open) trait IsNSFileProviderReplicatedExtension {
+  fn as_nsfileproviderreplicatedextension(Self) -> NSFileProviderReplicatedExtension
+}
+
+pub(open) trait IsNSFileProviderRequest {
+  fn as_nsfileproviderrequest(Self) -> NSFileProviderRequest
+}
+
+pub(open) trait IsNSFileProviderSearchEnumerationObserver {
+  fn as_nsfileprovidersearchenumerationobserver(Self) -> NSFileProviderSearchEnumerationObserver
+}
+
+pub(open) trait IsNSFileProviderSearchEnumerator {
+  fn as_nsfileprovidersearchenumerator(Self) -> NSFileProviderSearchEnumerator
+}
+
+pub(open) trait IsNSFileProviderSearchResult {
+  fn as_nsfileprovidersearchresult(Self) -> NSFileProviderSearchResult
+}
+
+pub(open) trait IsNSFileProviderSearching {
+  fn as_nsfileprovidersearching(Self) -> NSFileProviderSearching
+}
+
+pub(open) trait IsNSFileProviderServiceSource {
+  fn as_nsfileproviderservicesource(Self) -> NSFileProviderServiceSource
+}
+
+pub(open) trait IsNSFileProviderServicing {
+  fn as_nsfileproviderservicing(Self) -> NSFileProviderServicing
+}
+
+pub(open) trait IsNSFileProviderStringSearchRequest {
+  fn as_nsfileproviderstringsearchrequest(Self) -> NSFileProviderStringSearchRequest
+}
+
+pub(open) trait IsNSFileProviderTestingChildrenEnumeration {
+  fn as_nsfileprovidertestingchildrenenumeration(Self) -> NSFileProviderTestingChildrenEnumeration
+}
+
+pub(open) trait IsNSFileProviderTestingCollisionResolution {
+  fn as_nsfileprovidertestingcollisionresolution(Self) -> NSFileProviderTestingCollisionResolution
+}
+
+pub(open) trait IsNSFileProviderTestingContentFetch {
+  fn as_nsfileprovidertestingcontentfetch(Self) -> NSFileProviderTestingContentFetch
+}
+
+pub(open) trait IsNSFileProviderTestingCreation {
+  fn as_nsfileprovidertestingcreation(Self) -> NSFileProviderTestingCreation
+}
+
+pub(open) trait IsNSFileProviderTestingDeletion {
+  fn as_nsfileprovidertestingdeletion(Self) -> NSFileProviderTestingDeletion
+}
+
+pub(open) trait IsNSFileProviderTestingIngestion {
+  fn as_nsfileprovidertestingingestion(Self) -> NSFileProviderTestingIngestion
+}
+
+pub(open) trait IsNSFileProviderTestingLookup {
+  fn as_nsfileprovidertestinglookup(Self) -> NSFileProviderTestingLookup
+}
+
+pub(open) trait IsNSFileProviderTestingModification {
+  fn as_nsfileprovidertestingmodification(Self) -> NSFileProviderTestingModification
+}
+
+pub(open) trait IsNSFileProviderTestingOperation {
+  fn as_nsfileprovidertestingoperation(Self) -> NSFileProviderTestingOperation
+}
+
+pub(open) trait IsNSFileProviderThumbnailing {
+  fn as_nsfileproviderthumbnailing(Self) -> NSFileProviderThumbnailing
+}
+
+pub(open) trait IsNSFileProviderUserInteractionSuppressing {
+  fn as_nsfileprovideruserinteractionsuppressing(Self) -> NSFileProviderUserInteractionSuppressing
+}

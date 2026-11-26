@@ -1,0 +1,3026 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/CoreMIDI"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/objc2/CoreFoundation",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Objc2Runtime",
+}
+
+// Values
+pub const MIDINetworkConnectionPolicy_Anyone : UInt64 = 2
+
+pub const MIDINetworkConnectionPolicy_HostsInContactList : UInt64 = 1
+
+pub const MIDINetworkConnectionPolicy_NoOne : UInt64 = 0
+
+pub let kMIDICIDeviceTypeLegacyMIDI1 : Int32
+
+pub let kMIDICIDeviceTypeUSBMIDI : Int32
+
+pub let kMIDICIDeviceTypeUnknown : Int32
+
+pub let kMIDICIDeviceTypeVirtual : Int32
+
+pub let kMIDICIManagementMessageTypeDiscovery : Int32
+
+pub let kMIDICIManagementMessageTypeInquiryEndpointInformation : Int32
+
+pub let kMIDICIManagementMessageTypeInvalidateMUID : Int32
+
+pub let kMIDICIManagementMessageTypeMIDICIACK : Int32
+
+pub let kMIDICIManagementMessageTypeMIDICINAK : Int32
+
+pub let kMIDICIManagementMessageTypeReplyToDiscovery : Int32
+
+pub let kMIDICIManagementMessageTypeReplyToEndpointInformation : Int32
+
+pub let kMIDICIProcessInquiryMessageTypeEndOfMIDIMessageReport : Int32
+
+pub let kMIDICIProcessInquiryMessageTypeInquiryMIDIMessageReport : Int32
+
+pub let kMIDICIProcessInquiryMessageTypeInquiryProcessInquiryCapabilities : Int32
+
+pub let kMIDICIProcessInquiryMessageTypeReplyToMIDIMessageReport : Int32
+
+pub let kMIDICIProcessInquiryMessageTypeReplyToProcessInquiryCapabilities : Int32
+
+pub let kMIDICIProfileMessageTypeDetailsInquiry : Int32
+
+pub let kMIDICIProfileMessageTypeProfileAdded : Int32
+
+pub let kMIDICIProfileMessageTypeProfileDisabledReport : Int32
+
+pub let kMIDICIProfileMessageTypeProfileEnabledReport : Int32
+
+pub let kMIDICIProfileMessageTypeProfileInquiry : Int32
+
+pub let kMIDICIProfileMessageTypeProfileRemoved : Int32
+
+pub let kMIDICIProfileMessageTypeProfileSpecificData : Int32
+
+pub let kMIDICIProfileMessageTypeReplyToDetailsInquiry : Int32
+
+pub let kMIDICIProfileMessageTypeReplyToProfileInquiry : Int32
+
+pub let kMIDICIProfileMessageTypeSetProfileOff : Int32
+
+pub let kMIDICIProfileMessageTypeSetProfileOn : Int32
+
+pub let kMIDICIProfileTypeFunctionBlock : Int32
+
+pub let kMIDICIProfileTypeGroup : Int32
+
+pub let kMIDICIProfileTypeMultichannel : Int32
+
+pub let kMIDICIProfileTypeSingleChannel : Int32
+
+pub let kMIDICIPropertyExchangeMessageTypeInquiryGetPropertyData : Int32
+
+pub let kMIDICIPropertyExchangeMessageTypeInquiryHasPropertyData_Reserved : Int32
+
+pub let kMIDICIPropertyExchangeMessageTypeInquiryPropertyExchangeCapabilities : Int32
+
+pub let kMIDICIPropertyExchangeMessageTypeInquiryReplyToHasPropertyData_Reserved : Int32
+
+pub let kMIDICIPropertyExchangeMessageTypeInquirySetPropertyData : Int32
+
+pub let kMIDICIPropertyExchangeMessageTypeNotify : Int32
+
+pub let kMIDICIPropertyExchangeMessageTypeReplyToGetProperty : Int32
+
+pub let kMIDICIPropertyExchangeMessageTypeReplyToPropertyExchangeCapabilities : Int32
+
+pub let kMIDICIPropertyExchangeMessageTypeReplyToSetPropertyData : Int32
+
+pub let kMIDICIPropertyExchangeMessageTypeReplyToSubscription : Int32
+
+pub let kMIDICIPropertyExchangeMessageTypeSubscription : Int32
+
+pub let kMIDICVStatusAssignableControl : UInt32
+
+pub let kMIDICVStatusAssignablePNC : UInt32
+
+pub let kMIDICVStatusChannelPressure : UInt32
+
+pub let kMIDICVStatusControlChange : UInt32
+
+pub let kMIDICVStatusNoteOff : UInt32
+
+pub let kMIDICVStatusNoteOn : UInt32
+
+pub let kMIDICVStatusPerNoteMgmt : UInt32
+
+pub let kMIDICVStatusPerNotePitchBend : UInt32
+
+pub let kMIDICVStatusPitchBend : UInt32
+
+pub let kMIDICVStatusPolyPressure : UInt32
+
+pub let kMIDICVStatusProgramChange : UInt32
+
+pub let kMIDICVStatusRegisteredControl : UInt32
+
+pub let kMIDICVStatusRegisteredPNC : UInt32
+
+pub let kMIDICVStatusRelAssignableControl : UInt32
+
+pub let kMIDICVStatusRelRegisteredControl : UInt32
+
+pub let kMIDIControlType_14Bit : Int32
+
+pub let kMIDIControlType_14BitNRPN : Int32
+
+pub let kMIDIControlType_14BitRPN : Int32
+
+pub let kMIDIControlType_7Bit : Int32
+
+pub let kMIDIControlType_7BitNRPN : Int32
+
+pub let kMIDIControlType_7BitRPN : Int32
+
+pub let kMIDIIDNotUnique : Int32
+
+pub let kMIDIInvalidClient : Int32
+
+pub let kMIDIInvalidPort : Int32
+
+pub let kMIDIInvalidUniqueID : Int32
+
+pub let kMIDIMessageSendErr : Int32
+
+pub let kMIDIMessageTypeChannelVoice1 : UInt32
+
+pub let kMIDIMessageTypeChannelVoice2 : UInt32
+
+pub let kMIDIMessageTypeData128 : UInt32
+
+pub let kMIDIMessageTypeFlexData : UInt32
+
+pub let kMIDIMessageTypeInvalid : UInt32
+
+pub let kMIDIMessageTypeStream : UInt32
+
+pub let kMIDIMessageTypeSysEx : UInt32
+
+pub let kMIDIMessageTypeSystem : UInt32
+
+pub let kMIDIMessageTypeUnknownF : UInt32
+
+pub let kMIDIMessageTypeUtility : UInt32
+
+pub let kMIDIMsgIOError : Int32
+
+pub let kMIDIMsgInternalStart : Int32
+
+pub let kMIDIMsgObjectAdded : Int32
+
+pub let kMIDIMsgObjectRemoved : Int32
+
+pub let kMIDIMsgPropertyChanged : Int32
+
+pub let kMIDIMsgSerialPortOwnerChanged : Int32
+
+pub let kMIDIMsgSetupChanged : Int32
+
+pub let kMIDIMsgThruConnectionsChanged : Int32
+
+pub let kMIDINoConnection : Int32
+
+pub let kMIDINoCurrentSetup : Int32
+
+pub let kMIDINotPermitted : Int32
+
+pub let kMIDINoteAttributeManufacturerSpecific : Int32
+
+pub let kMIDINoteAttributeNone : Int32
+
+pub let kMIDINoteAttributePitch : Int32
+
+pub let kMIDINoteAttributeProfileSpecific : Int32
+
+pub let kMIDIObjectNotFound : Int32
+
+pub let kMIDIObjectType_Destination : Int32
+
+pub let kMIDIObjectType_Device : Int32
+
+pub let kMIDIObjectType_Entity : Int32
+
+pub let kMIDIObjectType_ExternalDestination : Int32
+
+pub let kMIDIObjectType_ExternalDevice : Int32
+
+pub let kMIDIObjectType_ExternalEntity : Int32
+
+pub let kMIDIObjectType_ExternalSource : Int32
+
+pub let kMIDIObjectType_Other : Int32
+
+pub let kMIDIObjectType_Source : Int32
+
+pub let kMIDIProtocol_1_0 : Int32
+
+pub let kMIDIProtocol_2_0 : Int32
+
+pub let kMIDIServerStartErr : Int32
+
+pub let kMIDISetupFormatErr : Int32
+
+pub let kMIDIStatusActiveSending : UInt32
+
+pub let kMIDIStatusActiveSensing : UInt32
+
+pub let kMIDIStatusContinue : UInt32
+
+pub let kMIDIStatusEndOfExclusive : UInt32
+
+pub let kMIDIStatusMTC : UInt32
+
+pub let kMIDIStatusSongPosPointer : UInt32
+
+pub let kMIDIStatusSongSelect : UInt32
+
+pub let kMIDIStatusStart : UInt32
+
+pub let kMIDIStatusStartOfExclusive : UInt32
+
+pub let kMIDIStatusStop : UInt32
+
+pub let kMIDIStatusSystemReset : UInt32
+
+pub let kMIDIStatusTimingClock : UInt32
+
+pub let kMIDIStatusTuneRequest : UInt32
+
+pub let kMIDISysExStatusComplete : UInt32
+
+pub let kMIDISysExStatusContinue : UInt32
+
+pub let kMIDISysExStatusEnd : UInt32
+
+pub let kMIDISysExStatusMixedDataSetHeader : UInt32
+
+pub let kMIDISysExStatusMixedDataSetPayload : UInt32
+
+pub let kMIDISysExStatusStart : UInt32
+
+pub let kMIDIThruConnection_MaxEndpoints : UInt32
+
+pub let kMIDITransform_Add : UInt16
+
+pub let kMIDITransform_FilterOut : UInt16
+
+pub let kMIDITransform_MapControl : UInt16
+
+pub let kMIDITransform_MapValue : UInt16
+
+pub let kMIDITransform_MaxValue : UInt16
+
+pub let kMIDITransform_MinValue : UInt16
+
+pub let kMIDITransform_None : UInt16
+
+pub let kMIDITransform_Scale : UInt16
+
+pub let kMIDIUMPCIObjectBackingTypeDriverDevice : Int32
+
+pub let kMIDIUMPCIObjectBackingTypeUSBMIDI : Int32
+
+pub let kMIDIUMPCIObjectBackingTypeUnknown : Int32
+
+pub let kMIDIUMPCIObjectBackingTypeVirtual : Int32
+
+pub let kMIDIUMPFunctionBlockDirectionBidirectional : Int32
+
+pub let kMIDIUMPFunctionBlockDirectionInput : Int32
+
+pub let kMIDIUMPFunctionBlockDirectionOutput : Int32
+
+pub let kMIDIUMPFunctionBlockDirectionUnknown : Int32
+
+pub let kMIDIUMPFunctionBlockMIDI1InfoNotMIDI1 : Int32
+
+pub let kMIDIUMPFunctionBlockMIDI1InfoRestrictedBandwidth : Int32
+
+pub let kMIDIUMPFunctionBlockMIDI1InfoUnrestrictedBandwidth : Int32
+
+pub let kMIDIUMPFunctionBlockUIHintReceiver : Int32
+
+pub let kMIDIUMPFunctionBlockUIHintSender : Int32
+
+pub let kMIDIUMPFunctionBlockUIHintSenderReceiver : Int32
+
+pub let kMIDIUMPFunctionBlockUIHintUnknown : Int32
+
+pub let kMIDIUnknownEndpoint : Int32
+
+pub let kMIDIUnknownError : Int32
+
+pub let kMIDIUnknownProperty : Int32
+
+pub let kMIDIUtilityStatusDeltaClockstampTicksPerQuarterNote : UInt32
+
+pub let kMIDIUtilityStatusJitterReductionClock : UInt32
+
+pub let kMIDIUtilityStatusJitterReductionTimestamp : UInt32
+
+pub let kMIDIUtilityStatusNOOP : UInt32
+
+pub let kMIDIUtilityStatusTicksSinceLastEvent : UInt32
+
+pub let kMIDIWrongEndpointType : Int32
+
+pub let kMIDIWrongPropertyType : Int32
+
+pub let kMIDIWrongThread : Int32
+
+pub let kUMPStreamMessageFormatComplete : Int32
+
+pub let kUMPStreamMessageFormatContinuing : Int32
+
+pub let kUMPStreamMessageFormatEnd : Int32
+
+pub let kUMPStreamMessageFormatStart : Int32
+
+pub let kUMPStreamMessageStatusDeviceIdentityNotification : UInt32
+
+pub let kUMPStreamMessageStatusEndOfClip : UInt32
+
+pub let kUMPStreamMessageStatusEndpointDiscovery : UInt32
+
+pub let kUMPStreamMessageStatusEndpointInfoNotification : UInt32
+
+pub let kUMPStreamMessageStatusEndpointNameNotification : UInt32
+
+pub let kUMPStreamMessageStatusFunctionBlockDiscovery : UInt32
+
+pub let kUMPStreamMessageStatusFunctionBlockInfoNotification : UInt32
+
+pub let kUMPStreamMessageStatusFunctionBlockNameNotification : UInt32
+
+pub let kUMPStreamMessageStatusProductInstanceIDNotification : UInt32
+
+pub let kUMPStreamMessageStatusStartOfClip : UInt32
+
+pub let kUMPStreamMessageStatusStreamConfigurationNotification : UInt32
+
+pub let kUMPStreamMessageStatusStreamConfigurationRequest : UInt32
+
+pub fn k_midi_driver_property_uses_serial() -> @CoreFoundation.CFString?
+
+pub fn k_midi_property_advance_schedule_time_mu_sec() -> @CoreFoundation.CFString?
+
+pub fn k_midi_property_associated_endpoint() -> @CoreFoundation.CFString?
+
+pub fn k_midi_property_can_route() -> @CoreFoundation.CFString?
+
+pub fn k_midi_property_connection_unique_id() -> @CoreFoundation.CFString?
+
+pub fn k_midi_property_device_id() -> @CoreFoundation.CFString?
+
+pub fn k_midi_property_display_name() -> @CoreFoundation.CFString?
+
+pub fn k_midi_property_driver_device_editor_app() -> @CoreFoundation.CFString?
+
+pub fn k_midi_property_driver_owner() -> @CoreFoundation.CFString?
+
+pub fn k_midi_property_driver_version() -> @CoreFoundation.CFString?
+
+pub fn k_midi_property_factory_patch_name_file() -> @CoreFoundation.CFString?
+
+pub fn k_midi_property_image() -> @CoreFoundation.CFString?
+
+pub fn k_midi_property_is_broadcast() -> @CoreFoundation.CFString?
+
+pub fn k_midi_property_is_drum_machine() -> @CoreFoundation.CFString?
+
+pub fn k_midi_property_is_effect_unit() -> @CoreFoundation.CFString?
+
+pub fn k_midi_property_is_embedded_entity() -> @CoreFoundation.CFString?
+
+pub fn k_midi_property_is_mixer() -> @CoreFoundation.CFString?
+
+pub fn k_midi_property_is_sampler() -> @CoreFoundation.CFString?
+
+pub fn k_midi_property_manufacturer() -> @CoreFoundation.CFString?
+
+pub fn k_midi_property_max_receive_channels() -> @CoreFoundation.CFString?
+
+pub fn k_midi_property_max_sys_ex_speed() -> @CoreFoundation.CFString?
+
+pub fn k_midi_property_max_transmit_channels() -> @CoreFoundation.CFString?
+
+pub fn k_midi_property_model() -> @CoreFoundation.CFString?
+
+pub fn k_midi_property_name() -> @CoreFoundation.CFString?
+
+pub fn k_midi_property_name_configuration() -> @CoreFoundation.CFString?
+
+pub fn k_midi_property_name_configuration_dictionary() -> @CoreFoundation.CFString?
+
+pub fn k_midi_property_offline() -> @CoreFoundation.CFString?
+
+pub fn k_midi_property_pan_disrupts_stereo() -> @CoreFoundation.CFString?
+
+pub fn k_midi_property_private() -> @CoreFoundation.CFString?
+
+pub fn k_midi_property_protocol_id() -> @CoreFoundation.CFString?
+
+pub fn k_midi_property_receive_channels() -> @CoreFoundation.CFString?
+
+pub fn k_midi_property_receives_bank_select_lsb() -> @CoreFoundation.CFString?
+
+pub fn k_midi_property_receives_bank_select_msb() -> @CoreFoundation.CFString?
+
+pub fn k_midi_property_receives_clock() -> @CoreFoundation.CFString?
+
+pub fn k_midi_property_receives_mtc() -> @CoreFoundation.CFString?
+
+pub fn k_midi_property_receives_notes() -> @CoreFoundation.CFString?
+
+pub fn k_midi_property_receives_program_changes() -> @CoreFoundation.CFString?
+
+pub fn k_midi_property_single_realtime_entity() -> @CoreFoundation.CFString?
+
+pub fn k_midi_property_supports_general_midi() -> @CoreFoundation.CFString?
+
+pub fn k_midi_property_supports_mmc() -> @CoreFoundation.CFString?
+
+pub fn k_midi_property_supports_show_control() -> @CoreFoundation.CFString?
+
+pub fn k_midi_property_transmit_channels() -> @CoreFoundation.CFString?
+
+pub fn k_midi_property_transmits_bank_select_lsb() -> @CoreFoundation.CFString?
+
+pub fn k_midi_property_transmits_bank_select_msb() -> @CoreFoundation.CFString?
+
+pub fn k_midi_property_transmits_clock() -> @CoreFoundation.CFString?
+
+pub fn k_midi_property_transmits_mtc() -> @CoreFoundation.CFString?
+
+pub fn k_midi_property_transmits_notes() -> @CoreFoundation.CFString?
+
+pub fn k_midi_property_transmits_program_changes() -> @CoreFoundation.CFString?
+
+pub fn k_midi_property_ump_active_group_bitmap() -> @CoreFoundation.CFString?
+
+pub fn k_midi_property_ump_can_transmit_groupless() -> @CoreFoundation.CFString?
+
+pub fn k_midi_property_ump_enabled() -> @CoreFoundation.CFString?
+
+pub fn k_midi_property_unique_id() -> @CoreFoundation.CFString?
+
+pub fn k_midi_property_user_patch_name_file() -> @CoreFoundation.CFString?
+
+pub fn midi_bluetooth_driver_activate_all_connections() -> Unit raise @Objc2Runtime.StatusError
+
+pub fn midi_bluetooth_driver_activate_all_connections_status() -> Int32
+
+pub fn[S : @CoreFoundation.AsCFString] midi_bluetooth_driver_disconnect(S) -> Unit raise @Objc2Runtime.StatusError
+
+pub fn[S : @CoreFoundation.AsCFString] midi_bluetooth_driver_disconnect_status(S) -> Int32
+
+pub fn[S : @CoreFoundation.AsCFString] midi_client_create(S, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> UInt32 raise
+
+pub fn midi_client_create_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] midi_client_create_status(S, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> (Int32, UInt32) raise @Objc2Runtime.CocoaError
+
+pub fn midi_client_create_status_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] midi_client_create_with_block(S, (@Objc2Runtime.Ptr) -> Unit) -> UInt32 raise
+
+pub fn midi_client_create_with_block_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] midi_client_create_with_block_raw(S, @Objc2Runtime.Block) -> UInt32 raise
+
+pub fn midi_client_create_with_block_raw_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] midi_client_create_with_block_raw_status(S, @Objc2Runtime.Block) -> (Int32, UInt32) raise @Objc2Runtime.CocoaError
+
+pub fn midi_client_create_with_block_raw_status_available() -> Bool
+
+pub fn midi_client_dispose(UInt32) -> Unit raise
+
+pub fn midi_client_dispose_available() -> Bool
+
+pub fn midi_client_dispose_status(UInt32) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn midi_client_dispose_status_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] midi_destination_create(UInt32, S, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> UInt32 raise
+
+pub fn midi_destination_create_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] midi_destination_create_status(UInt32, S, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> (Int32, UInt32) raise @Objc2Runtime.CocoaError
+
+pub fn midi_destination_create_status_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] midi_destination_create_with_block(UInt32, S, (@Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit) -> UInt32 raise
+
+pub fn midi_destination_create_with_block_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] midi_destination_create_with_block_raw(UInt32, S, @Objc2Runtime.Block) -> UInt32 raise
+
+pub fn midi_destination_create_with_block_raw_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] midi_destination_create_with_block_raw_status(UInt32, S, @Objc2Runtime.Block) -> (Int32, UInt32) raise @Objc2Runtime.CocoaError
+
+pub fn midi_destination_create_with_block_raw_status_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] midi_destination_create_with_protocol(UInt32, S, MIDIProtocolID, (@Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit) -> UInt32 raise
+
+pub fn midi_destination_create_with_protocol_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] midi_destination_create_with_protocol_raw(UInt32, S, MIDIProtocolID, @Objc2Runtime.Block) -> UInt32 raise
+
+pub fn midi_destination_create_with_protocol_raw_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] midi_destination_create_with_protocol_raw_status(UInt32, S, MIDIProtocolID, @Objc2Runtime.Block) -> (Int32, UInt32) raise @Objc2Runtime.CocoaError
+
+pub fn midi_destination_create_with_protocol_raw_status_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] midi_device_add_entity(UInt32, S, Bool, UInt64, UInt64, Bytes) -> Unit raise
+
+pub fn midi_device_add_entity_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] midi_device_add_entity_status(UInt32, S, Bool, UInt64, UInt64, Bytes) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn midi_device_add_entity_status_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString, S3 : @CoreFoundation.AsCFString] midi_device_create(@Objc2Runtime.MIDIDriver?, S, S2, S3) -> UInt32 raise
+
+pub fn midi_device_create_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString, S3 : @CoreFoundation.AsCFString] midi_device_create_status(@Objc2Runtime.MIDIDriver?, S, S2, S3) -> (Int32, UInt32) raise @Objc2Runtime.CocoaError
+
+pub fn midi_device_create_status_available() -> Bool
+
+pub fn midi_device_dispose(UInt32) -> Unit raise
+
+pub fn midi_device_dispose_available() -> Bool
+
+pub fn midi_device_dispose_status(UInt32) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn midi_device_dispose_status_available() -> Bool
+
+pub fn midi_device_get_entity(UInt32, UInt64) -> UInt32 raise @Objc2Runtime.CocoaError
+
+pub fn midi_device_get_entity_available() -> Bool
+
+pub fn midi_device_get_number_of_entities(UInt32) -> UInt64 raise @Objc2Runtime.CocoaError
+
+pub fn midi_device_get_number_of_entities_available() -> Bool
+
+pub fn midi_device_list_add_device(UInt32, UInt32) -> Unit raise
+
+pub fn midi_device_list_add_device_available() -> Bool
+
+pub fn midi_device_list_add_device_status(UInt32, UInt32) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn midi_device_list_add_device_status_available() -> Bool
+
+pub fn midi_device_list_dispose(UInt32) -> Unit raise
+
+pub fn midi_device_list_dispose_available() -> Bool
+
+pub fn midi_device_list_dispose_status(UInt32) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn midi_device_list_dispose_status_available() -> Bool
+
+pub fn midi_device_list_get_device(UInt32, UInt64) -> UInt32 raise @Objc2Runtime.CocoaError
+
+pub fn midi_device_list_get_device_available() -> Bool
+
+pub fn midi_device_list_get_number_of_devices(UInt32) -> UInt64 raise @Objc2Runtime.CocoaError
+
+pub fn midi_device_list_get_number_of_devices_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] midi_device_new_entity(UInt32, S, MIDIProtocolID, Bool, UInt64, UInt64, Bytes) -> Unit raise
+
+pub fn midi_device_new_entity_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] midi_device_new_entity_status(UInt32, S, MIDIProtocolID, Bool, UInt64, UInt64, Bytes) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn midi_device_new_entity_status_available() -> Bool
+
+pub fn midi_device_remove_entity(UInt32, UInt32) -> Unit raise
+
+pub fn midi_device_remove_entity_available() -> Bool
+
+pub fn midi_device_remove_entity_status(UInt32, UInt32) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn midi_device_remove_entity_status_available() -> Bool
+
+pub fn midi_driver_enable_monitoring(@Objc2Runtime.MIDIDriver, Bool) -> Unit raise
+
+pub fn midi_driver_enable_monitoring_available() -> Bool
+
+pub fn midi_driver_enable_monitoring_status(@Objc2Runtime.MIDIDriver, Bool) -> Int32
+
+pub fn midi_endpoint_dispose(UInt32) -> Unit raise
+
+pub fn midi_endpoint_dispose_available() -> Bool
+
+pub fn midi_endpoint_dispose_status(UInt32) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn midi_endpoint_dispose_status_available() -> Bool
+
+pub fn midi_endpoint_get_entity(UInt32) -> UInt32 raise
+
+pub fn midi_endpoint_get_entity_available() -> Bool
+
+pub fn midi_endpoint_get_entity_status(UInt32) -> (Int32, UInt32) raise @Objc2Runtime.CocoaError
+
+pub fn midi_endpoint_get_entity_status_available() -> Bool
+
+pub fn midi_endpoint_get_ref_cons(UInt32) -> (@Objc2Runtime.Ptr, @Objc2Runtime.Ptr) raise @Objc2Runtime.CocoaError
+
+pub fn midi_endpoint_get_ref_cons_available() -> Bool
+
+pub fn midi_endpoint_set_ref_cons(UInt32, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise
+
+pub fn midi_endpoint_set_ref_cons_available() -> Bool
+
+pub fn midi_endpoint_set_ref_cons_status(UInt32, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn midi_endpoint_set_ref_cons_status_available() -> Bool
+
+pub fn midi_entity_add_or_remove_endpoints(UInt32, UInt64, UInt64) -> Unit raise
+
+pub fn midi_entity_add_or_remove_endpoints_available() -> Bool
+
+pub fn midi_entity_add_or_remove_endpoints_status(UInt32, UInt64, UInt64) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn midi_entity_add_or_remove_endpoints_status_available() -> Bool
+
+pub fn midi_entity_get_destination(UInt32, UInt64) -> UInt32 raise @Objc2Runtime.CocoaError
+
+pub fn midi_entity_get_destination_available() -> Bool
+
+pub fn midi_entity_get_device(UInt32) -> UInt32 raise
+
+pub fn midi_entity_get_device_available() -> Bool
+
+pub fn midi_entity_get_device_status(UInt32) -> (Int32, UInt32) raise @Objc2Runtime.CocoaError
+
+pub fn midi_entity_get_device_status_available() -> Bool
+
+pub fn midi_entity_get_number_of_destinations(UInt32) -> UInt64 raise @Objc2Runtime.CocoaError
+
+pub fn midi_entity_get_number_of_destinations_available() -> Bool
+
+pub fn midi_entity_get_number_of_sources(UInt32) -> UInt64 raise @Objc2Runtime.CocoaError
+
+pub fn midi_entity_get_number_of_sources_available() -> Bool
+
+pub fn midi_entity_get_source(UInt32, UInt64) -> UInt32 raise @Objc2Runtime.CocoaError
+
+pub fn midi_entity_get_source_available() -> Bool
+
+pub fn midi_event_list_add(@Objc2Runtime.Ptr, UInt64, @Objc2Runtime.Ptr, UInt64, UInt64, Bytes) -> @Objc2Runtime.Ptr
+
+pub fn midi_event_list_for_each_event(@Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit
+
+pub fn midi_event_list_init(@Objc2Runtime.Ptr, MIDIProtocolID) -> @Objc2Runtime.Ptr
+
+pub fn midi_event_packet_sysex_bytes_for_group(@Objc2Runtime.Ptr, Int32) -> @CoreFoundation.CFData raise
+
+pub fn midi_event_packet_sysex_bytes_for_group_available() -> Bool
+
+pub fn midi_event_packet_sysex_bytes_for_group_status(@Objc2Runtime.Ptr, Int32) -> (Int32, @CoreFoundation.CFData) raise @Objc2Runtime.CocoaError
+
+pub fn midi_event_packet_sysex_bytes_for_group_status_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString, S3 : @CoreFoundation.AsCFString] midi_external_device_create(S, S2, S3) -> UInt32 raise
+
+pub fn midi_external_device_create_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString, S3 : @CoreFoundation.AsCFString] midi_external_device_create_status(S, S2, S3) -> (Int32, UInt32) raise @Objc2Runtime.CocoaError
+
+pub fn midi_external_device_create_status_available() -> Bool
+
+pub fn midi_flush_output(UInt32) -> Unit raise
+
+pub fn midi_flush_output_available() -> Bool
+
+pub fn midi_flush_output_status(UInt32) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn midi_flush_output_status_available() -> Bool
+
+pub fn midi_get_destination(UInt64) -> UInt32 raise @Objc2Runtime.CocoaError
+
+pub fn midi_get_destination_available() -> Bool
+
+pub fn midi_get_device(UInt64) -> UInt32 raise @Objc2Runtime.CocoaError
+
+pub fn midi_get_device_available() -> Bool
+
+pub fn midi_get_driver_device_list(@Objc2Runtime.MIDIDriver) -> UInt32 raise @Objc2Runtime.CocoaError
+
+pub fn midi_get_driver_device_list_available() -> Bool
+
+pub fn midi_get_driver_io_run_loop() -> @CoreFoundation.CFRunLoop
+
+pub fn midi_get_external_device(UInt64) -> UInt32 raise @Objc2Runtime.CocoaError
+
+pub fn midi_get_external_device_available() -> Bool
+
+pub fn midi_get_number_of_destinations() -> UInt64 raise @Objc2Runtime.CocoaError
+
+pub fn midi_get_number_of_destinations_available() -> Bool
+
+pub fn midi_get_number_of_devices() -> UInt64 raise @Objc2Runtime.CocoaError
+
+pub fn midi_get_number_of_devices_available() -> Bool
+
+pub fn midi_get_number_of_external_devices() -> UInt64 raise @Objc2Runtime.CocoaError
+
+pub fn midi_get_number_of_external_devices_available() -> Bool
+
+pub fn midi_get_number_of_sources() -> UInt64 raise @Objc2Runtime.CocoaError
+
+pub fn midi_get_number_of_sources_available() -> Bool
+
+pub fn midi_get_serial_port_drivers() -> @CoreFoundation.CFArray raise
+
+pub fn midi_get_serial_port_drivers_available() -> Bool
+
+pub fn midi_get_serial_port_drivers_status() -> (Int32, @CoreFoundation.CFArray) raise @Objc2Runtime.CocoaError
+
+pub fn midi_get_serial_port_drivers_status_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] midi_get_serial_port_owner(S) -> @CoreFoundation.CFString raise
+
+pub fn midi_get_serial_port_owner_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] midi_get_serial_port_owner_status(S) -> (Int32, @CoreFoundation.CFString) raise @Objc2Runtime.CocoaError
+
+pub fn midi_get_serial_port_owner_status_available() -> Bool
+
+pub fn midi_get_source(UInt64) -> UInt32 raise @Objc2Runtime.CocoaError
+
+pub fn midi_get_source_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] midi_input_port_create(UInt32, S, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> UInt32 raise
+
+pub fn midi_input_port_create_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] midi_input_port_create_status(UInt32, S, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> (Int32, UInt32) raise @Objc2Runtime.CocoaError
+
+pub fn midi_input_port_create_status_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] midi_input_port_create_with_block(UInt32, S, (@Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit) -> UInt32 raise
+
+pub fn midi_input_port_create_with_block_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] midi_input_port_create_with_block_raw(UInt32, S, @Objc2Runtime.Block) -> UInt32 raise
+
+pub fn midi_input_port_create_with_block_raw_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] midi_input_port_create_with_block_raw_status(UInt32, S, @Objc2Runtime.Block) -> (Int32, UInt32) raise @Objc2Runtime.CocoaError
+
+pub fn midi_input_port_create_with_block_raw_status_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] midi_input_port_create_with_protocol(UInt32, S, MIDIProtocolID, (@Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit) -> UInt32 raise
+
+pub fn midi_input_port_create_with_protocol_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] midi_input_port_create_with_protocol_raw(UInt32, S, MIDIProtocolID, @Objc2Runtime.Block) -> UInt32 raise
+
+pub fn midi_input_port_create_with_protocol_raw_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] midi_input_port_create_with_protocol_raw_status(UInt32, S, MIDIProtocolID, @Objc2Runtime.Block) -> (Int32, UInt32) raise @Objc2Runtime.CocoaError
+
+pub fn midi_input_port_create_with_protocol_raw_status_available() -> Bool
+
+pub fn midi_network_bonjour_service_type() -> String?
+
+pub fn midi_network_notification_contacts_did_change() -> String?
+
+pub fn midi_network_notification_session_did_change() -> String?
+
+pub fn midi_object_find_by_unique_id(Int32) -> (UInt32, Int32) raise
+
+pub fn midi_object_find_by_unique_id_available() -> Bool
+
+pub fn midi_object_find_by_unique_id_status(Int32) -> (Int32, UInt32, Int32) raise @Objc2Runtime.CocoaError
+
+pub fn midi_object_find_by_unique_id_status_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] midi_object_get_data_property(UInt32, S) -> @CoreFoundation.CFData raise
+
+pub fn midi_object_get_data_property_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] midi_object_get_data_property_status(UInt32, S) -> (Int32, @CoreFoundation.CFData) raise @Objc2Runtime.CocoaError
+
+pub fn midi_object_get_data_property_status_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] midi_object_get_dictionary_property(UInt32, S) -> @CoreFoundation.CFDictionary raise
+
+pub fn midi_object_get_dictionary_property_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] midi_object_get_dictionary_property_status(UInt32, S) -> (Int32, @CoreFoundation.CFDictionary) raise @Objc2Runtime.CocoaError
+
+pub fn midi_object_get_dictionary_property_status_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] midi_object_get_integer_property(UInt32, S) -> Int32 raise
+
+pub fn midi_object_get_integer_property_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] midi_object_get_integer_property_status(UInt32, S) -> (Int32, Int32) raise @Objc2Runtime.CocoaError
+
+pub fn midi_object_get_integer_property_status_available() -> Bool
+
+pub fn midi_object_get_properties(UInt32, Bool) -> @Objc2Runtime.CFType raise
+
+pub fn midi_object_get_properties_available() -> Bool
+
+pub fn midi_object_get_properties_status(UInt32, Bool) -> (Int32, @Objc2Runtime.CFType) raise @Objc2Runtime.CocoaError
+
+pub fn midi_object_get_properties_status_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] midi_object_get_string_property(UInt32, S) -> @CoreFoundation.CFString raise
+
+pub fn midi_object_get_string_property_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] midi_object_get_string_property_status(UInt32, S) -> (Int32, @CoreFoundation.CFString) raise @Objc2Runtime.CocoaError
+
+pub fn midi_object_get_string_property_status_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] midi_object_remove_property(UInt32, S) -> Unit raise
+
+pub fn midi_object_remove_property_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] midi_object_remove_property_status(UInt32, S) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn midi_object_remove_property_status_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFData] midi_object_set_data_property(UInt32, S, S2) -> Unit raise
+
+pub fn midi_object_set_data_property_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFData] midi_object_set_data_property_status(UInt32, S, S2) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn midi_object_set_data_property_status_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFDictionary] midi_object_set_dictionary_property(UInt32, S, S2) -> Unit raise
+
+pub fn midi_object_set_dictionary_property_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFDictionary] midi_object_set_dictionary_property_status(UInt32, S, S2) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn midi_object_set_dictionary_property_status_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] midi_object_set_integer_property(UInt32, S, Int32) -> Unit raise
+
+pub fn midi_object_set_integer_property_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] midi_object_set_integer_property_status(UInt32, S, Int32) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn midi_object_set_integer_property_status_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] midi_object_set_string_property(UInt32, S, S2) -> Unit raise
+
+pub fn midi_object_set_string_property_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] midi_object_set_string_property_status(UInt32, S, S2) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn midi_object_set_string_property_status_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] midi_output_port_create(UInt32, S) -> UInt32 raise
+
+pub fn midi_output_port_create_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] midi_output_port_create_status(UInt32, S) -> (Int32, UInt32) raise @Objc2Runtime.CocoaError
+
+pub fn midi_output_port_create_status_available() -> Bool
+
+pub fn midi_packet_list_add(@Objc2Runtime.Ptr, UInt64, @Objc2Runtime.Ptr, UInt64, UInt64, Bytes) -> @Objc2Runtime.Ptr raise @Objc2Runtime.CocoaError
+
+pub fn midi_packet_list_add_available() -> Bool
+
+pub fn midi_packet_list_init(@Objc2Runtime.Ptr) -> @Objc2Runtime.Ptr
+
+pub fn midi_port_connect_source(UInt32, UInt32, @Objc2Runtime.Ptr) -> Unit raise
+
+pub fn midi_port_connect_source_available() -> Bool
+
+pub fn midi_port_connect_source_status(UInt32, UInt32, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn midi_port_connect_source_status_available() -> Bool
+
+pub fn midi_port_disconnect_source(UInt32, UInt32) -> Unit raise
+
+pub fn midi_port_disconnect_source_available() -> Bool
+
+pub fn midi_port_disconnect_source_status(UInt32, UInt32) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn midi_port_disconnect_source_status_available() -> Bool
+
+pub fn midi_port_dispose(UInt32) -> Unit raise
+
+pub fn midi_port_dispose_available() -> Bool
+
+pub fn midi_port_dispose_status(UInt32) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn midi_port_dispose_status_available() -> Bool
+
+pub fn midi_received(UInt32, @Objc2Runtime.Ptr) -> Unit raise
+
+pub fn midi_received_available() -> Bool
+
+pub fn midi_received_event_list(UInt32, @Objc2Runtime.Ptr) -> Unit raise
+
+pub fn midi_received_event_list_available() -> Bool
+
+pub fn midi_received_event_list_status(UInt32, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn midi_received_event_list_status_available() -> Bool
+
+pub fn midi_received_status(UInt32, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn midi_received_status_available() -> Bool
+
+pub fn midi_restart() -> Unit raise
+
+pub fn midi_restart_available() -> Bool
+
+pub fn midi_restart_status() -> Int32
+
+pub fn midi_send(UInt32, UInt32, @Objc2Runtime.Ptr) -> Unit raise
+
+pub fn midi_send_available() -> Bool
+
+pub fn midi_send_event_list(UInt32, UInt32, @Objc2Runtime.Ptr) -> Unit raise
+
+pub fn midi_send_event_list_available() -> Bool
+
+pub fn midi_send_event_list_status(UInt32, UInt32, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn midi_send_event_list_status_available() -> Bool
+
+pub fn midi_send_status(UInt32, UInt32, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn midi_send_status_available() -> Bool
+
+pub fn midi_send_sysex(@Objc2Runtime.Ptr) -> Unit raise
+
+pub fn midi_send_sysex_available() -> Bool
+
+pub fn midi_send_sysex_status(@Objc2Runtime.Ptr) -> Int32
+
+pub fn midi_send_ump_sysex(@Objc2Runtime.Ptr) -> Unit raise
+
+pub fn midi_send_ump_sysex8(@Objc2Runtime.Ptr) -> Unit raise
+
+pub fn midi_send_ump_sysex8_available() -> Bool
+
+pub fn midi_send_ump_sysex8_status(@Objc2Runtime.Ptr) -> Int32
+
+pub fn midi_send_ump_sysex_available() -> Bool
+
+pub fn midi_send_ump_sysex_status(@Objc2Runtime.Ptr) -> Int32
+
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] midi_set_serial_port_owner(S, S2) -> Unit raise
+
+pub fn midi_set_serial_port_owner_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] midi_set_serial_port_owner_status(S, S2) -> Int32
+
+pub fn midi_setup_add_device(UInt32) -> Unit raise
+
+pub fn midi_setup_add_device_available() -> Bool
+
+pub fn midi_setup_add_device_status(UInt32) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn midi_setup_add_device_status_available() -> Bool
+
+pub fn midi_setup_add_external_device(UInt32) -> Unit raise
+
+pub fn midi_setup_add_external_device_available() -> Bool
+
+pub fn midi_setup_add_external_device_status(UInt32) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn midi_setup_add_external_device_status_available() -> Bool
+
+pub fn midi_setup_create() -> UInt32 raise
+
+pub fn midi_setup_create_available() -> Bool
+
+pub fn midi_setup_create_status() -> (Int32, UInt32) raise @Objc2Runtime.CocoaError
+
+pub fn midi_setup_create_status_available() -> Bool
+
+pub fn midi_setup_dispose(UInt32) -> Unit raise
+
+pub fn midi_setup_dispose_available() -> Bool
+
+pub fn midi_setup_dispose_status(UInt32) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn midi_setup_dispose_status_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFData] midi_setup_from_data(S) -> UInt32 raise
+
+pub fn midi_setup_from_data_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFData] midi_setup_from_data_status(S) -> (Int32, UInt32) raise @Objc2Runtime.CocoaError
+
+pub fn midi_setup_from_data_status_available() -> Bool
+
+pub fn midi_setup_get_current() -> UInt32 raise
+
+pub fn midi_setup_get_current_available() -> Bool
+
+pub fn midi_setup_get_current_status() -> (Int32, UInt32) raise @Objc2Runtime.CocoaError
+
+pub fn midi_setup_get_current_status_available() -> Bool
+
+pub fn midi_setup_install(UInt32) -> Unit raise
+
+pub fn midi_setup_install_available() -> Bool
+
+pub fn midi_setup_install_status(UInt32) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn midi_setup_install_status_available() -> Bool
+
+pub fn midi_setup_remove_device(UInt32) -> Unit raise
+
+pub fn midi_setup_remove_device_available() -> Bool
+
+pub fn midi_setup_remove_device_status(UInt32) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn midi_setup_remove_device_status_available() -> Bool
+
+pub fn midi_setup_remove_external_device(UInt32) -> Unit raise
+
+pub fn midi_setup_remove_external_device_available() -> Bool
+
+pub fn midi_setup_remove_external_device_status(UInt32) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn midi_setup_remove_external_device_status_available() -> Bool
+
+pub fn midi_setup_to_data(UInt32) -> @CoreFoundation.CFData raise
+
+pub fn midi_setup_to_data_available() -> Bool
+
+pub fn midi_setup_to_data_status(UInt32) -> (Int32, @CoreFoundation.CFData) raise @Objc2Runtime.CocoaError
+
+pub fn midi_setup_to_data_status_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] midi_source_create(UInt32, S) -> UInt32 raise
+
+pub fn midi_source_create_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] midi_source_create_status(UInt32, S) -> (Int32, UInt32) raise @Objc2Runtime.CocoaError
+
+pub fn midi_source_create_status_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] midi_source_create_with_protocol(UInt32, S, MIDIProtocolID) -> UInt32 raise
+
+pub fn midi_source_create_with_protocol_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] midi_source_create_with_protocol_status(UInt32, S, MIDIProtocolID) -> (Int32, UInt32) raise @Objc2Runtime.CocoaError
+
+pub fn midi_source_create_with_protocol_status_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFData] midi_thru_connection_create(@CoreFoundation.CFString?, S) -> UInt32 raise
+
+pub fn midi_thru_connection_create_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFData] midi_thru_connection_create_status(@CoreFoundation.CFString?, S) -> (Int32, UInt32) raise @Objc2Runtime.CocoaError
+
+pub fn midi_thru_connection_create_status_available() -> Bool
+
+pub fn midi_thru_connection_dispose(UInt32) -> Unit raise
+
+pub fn midi_thru_connection_dispose_available() -> Bool
+
+pub fn midi_thru_connection_dispose_status(UInt32) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn midi_thru_connection_dispose_status_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] midi_thru_connection_find(S) -> @CoreFoundation.CFData raise
+
+pub fn midi_thru_connection_find_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] midi_thru_connection_find_status(S) -> (Int32, @CoreFoundation.CFData) raise @Objc2Runtime.CocoaError
+
+pub fn midi_thru_connection_find_status_available() -> Bool
+
+pub fn midi_thru_connection_get_params(UInt32) -> @CoreFoundation.CFData raise
+
+pub fn midi_thru_connection_get_params_available() -> Bool
+
+pub fn midi_thru_connection_get_params_status(UInt32) -> (Int32, @CoreFoundation.CFData) raise @Objc2Runtime.CocoaError
+
+pub fn midi_thru_connection_get_params_status_available() -> Bool
+
+pub fn midi_thru_connection_params_initialize(@Objc2Runtime.Ptr) -> Unit
+
+pub fn[S : @CoreFoundation.AsCFData] midi_thru_connection_set_params(UInt32, S) -> Unit raise
+
+pub fn midi_thru_connection_set_params_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFData] midi_thru_connection_set_params_status(UInt32, S) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn midi_thru_connection_set_params_status_available() -> Bool
+
+pub fn midici_device_object_key() -> String?
+
+pub fn midici_device_was_added_notification() -> String?
+
+pub fn midici_device_was_removed_notification() -> String?
+
+pub fn midici_profile_object_key() -> String?
+
+pub fn midici_profile_was_removed_notification() -> String?
+
+pub fn midici_profile_was_updated_notification() -> String?
+
+pub fn midiump_endpoint_object_key() -> String?
+
+pub fn midiump_endpoint_was_added_notification() -> String?
+
+pub fn midiump_endpoint_was_removed_notification() -> String?
+
+pub fn midiump_endpoint_was_updated_notification() -> String?
+
+pub fn midiump_function_block_object_key() -> String?
+
+pub fn midiump_function_block_was_updated_notification() -> String?
+
+// Errors
+
+// Types and methods
+pub struct MIDI2DeviceInfo(@Objc2Runtime.Object)
+pub fn MIDI2DeviceInfo::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn MIDI2DeviceInfo::access_instance_variables_directly_available() -> Bool
+pub fn MIDI2DeviceInfo::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MIDI2DeviceInfo::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn MIDI2DeviceInfo::alloc_available() -> Bool
+pub fn MIDI2DeviceInfo::as_midi2deviceinfo(Self) -> Self
+pub fn MIDI2DeviceInfo::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MIDI2DeviceInfo::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MIDI2DeviceInfo::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MIDI2DeviceInfo::automatically_notifies_observers_for_key_available() -> Bool
+pub fn MIDI2DeviceInfo::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MIDI2DeviceInfo::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn MIDI2DeviceInfo::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MIDI2DeviceInfo::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] MIDI2DeviceInfo::cast(S) -> Self?
+pub fn MIDI2DeviceInfo::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn MIDI2DeviceInfo::class_available() -> Bool
+pub fn MIDI2DeviceInfo::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn MIDI2DeviceInfo::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn MIDI2DeviceInfo::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn MIDI2DeviceInfo::class_for_keyed_unarchiver_available() -> Bool
+pub fn MIDI2DeviceInfo::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MIDI2DeviceInfo::conforms_to_protocol_available() -> Bool
+pub fn MIDI2DeviceInfo::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn MIDI2DeviceInfo::debug_description_available() -> Bool
+pub fn MIDI2DeviceInfo::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn MIDI2DeviceInfo::description_available() -> Bool
+pub fn MIDI2DeviceInfo::equal(Self, Self) -> Bool
+pub fn MIDI2DeviceInfo::family(Self) -> UInt16 raise @Objc2Runtime.CocoaError
+pub fn MIDI2DeviceInfo::family_available() -> Bool
+pub fn MIDI2DeviceInfo::from_object(@Objc2Runtime.Object) -> Self
+pub fn MIDI2DeviceInfo::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn MIDI2DeviceInfo::hash_available() -> Bool
+pub fn MIDI2DeviceInfo::hash_combine(Self, Hasher) -> Unit
+pub fn MIDI2DeviceInfo::init_with_manufacturer_id(Self, (Byte, Byte, Byte), family~ : UInt16, model_number~ : UInt16, revision_level~ : (Byte, Byte, Byte, Byte)) -> Self raise @Objc2Runtime.CocoaError
+pub fn MIDI2DeviceInfo::init_with_manufacturer_id_available() -> Bool
+pub fn MIDI2DeviceInfo::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn MIDI2DeviceInfo::initialize_available() -> Bool
+pub fn MIDI2DeviceInfo::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn MIDI2DeviceInfo::instance_method_signature_for_selector_available() -> Bool
+pub fn MIDI2DeviceInfo::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MIDI2DeviceInfo::instances_respond_to_selector_available() -> Bool
+pub fn MIDI2DeviceInfo::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MIDI2DeviceInfo::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] MIDI2DeviceInfo::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn MIDI2DeviceInfo::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn MIDI2DeviceInfo::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn MIDI2DeviceInfo::load_available() -> Bool
+pub fn MIDI2DeviceInfo::manufacturer_id(Self) -> (Byte, Byte, Byte) raise @Objc2Runtime.CocoaError
+pub fn MIDI2DeviceInfo::manufacturer_id_available() -> Bool
+pub fn MIDI2DeviceInfo::model_number(Self) -> UInt16 raise @Objc2Runtime.CocoaError
+pub fn MIDI2DeviceInfo::model_number_available() -> Bool
+pub fn MIDI2DeviceInfo::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn MIDI2DeviceInfo::new_available() -> Bool
+pub fn MIDI2DeviceInfo::not_equal(Self, Self) -> Bool
+pub fn MIDI2DeviceInfo::output(Self, &Logger) -> Unit
+pub fn MIDI2DeviceInfo::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MIDI2DeviceInfo::resolve_class_method_available() -> Bool
+pub fn MIDI2DeviceInfo::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MIDI2DeviceInfo::resolve_instance_method_available() -> Bool
+pub fn MIDI2DeviceInfo::revision_level(Self) -> (Byte, Byte, Byte, Byte) raise @Objc2Runtime.CocoaError
+pub fn MIDI2DeviceInfo::revision_level_available() -> Bool
+pub fn[S : @Foundation.ToNSString] MIDI2DeviceInfo::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MIDI2DeviceInfo::set_keys_available() -> Bool
+pub fn MIDI2DeviceInfo::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MIDI2DeviceInfo::set_version_available() -> Bool
+pub fn MIDI2DeviceInfo::static_class() -> @Objc2Runtime.Class?
+pub fn MIDI2DeviceInfo::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn MIDI2DeviceInfo::superclass_available() -> Bool
+pub fn MIDI2DeviceInfo::tap(Self, (Self) -> Unit) -> Self
+pub fn MIDI2DeviceInfo::to_string(Self) -> String
+pub fn MIDI2DeviceInfo::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn MIDI2DeviceInfo::use_stored_accessor_available() -> Bool
+pub fn MIDI2DeviceInfo::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn MIDI2DeviceInfo::version_available() -> Bool
+pub impl Eq for MIDI2DeviceInfo
+pub impl Hash for MIDI2DeviceInfo
+pub impl Show for MIDI2DeviceInfo
+pub impl IsMIDI2DeviceInfo for MIDI2DeviceInfo
+pub impl @Foundation.IsNSObject for MIDI2DeviceInfo
+pub impl @Objc2Runtime.ObjCObject for MIDI2DeviceInfo
+
+pub enum MIDICICategoryOptions {
+}
+pub fn MIDICICategoryOptions::process_inquiry_supported() -> @Objc2Runtime.Bitflags[Self]
+pub fn MIDICICategoryOptions::profile_configuration_supported() -> @Objc2Runtime.Bitflags[Self]
+pub fn MIDICICategoryOptions::property_exchange_supported() -> @Objc2Runtime.Bitflags[Self]
+pub fn MIDICICategoryOptions::protocol_negotiation() -> @Objc2Runtime.Bitflags[Self]
+
+pub struct MIDICIDevice(@Objc2Runtime.Object)
+pub fn MIDICIDevice::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn MIDICIDevice::access_instance_variables_directly_available() -> Bool
+pub fn MIDICIDevice::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MIDICIDevice::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn MIDICIDevice::alloc_available() -> Bool
+pub fn MIDICIDevice::as_midicidevice(Self) -> Self
+pub fn MIDICIDevice::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MIDICIDevice::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MIDICIDevice::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MIDICIDevice::automatically_notifies_observers_for_key_available() -> Bool
+pub fn MIDICIDevice::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MIDICIDevice::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn MIDICIDevice::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MIDICIDevice::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] MIDICIDevice::cast(S) -> Self?
+pub fn MIDICIDevice::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn MIDICIDevice::class_available() -> Bool
+pub fn MIDICIDevice::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn MIDICIDevice::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn MIDICIDevice::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn MIDICIDevice::class_for_keyed_unarchiver_available() -> Bool
+pub fn MIDICIDevice::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MIDICIDevice::conforms_to_protocol_available() -> Bool
+pub fn MIDICIDevice::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn MIDICIDevice::debug_description_available() -> Bool
+pub fn MIDICIDevice::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn MIDICIDevice::description_available() -> Bool
+pub fn MIDICIDevice::device_info(Self) -> MIDI2DeviceInfo raise @Objc2Runtime.CocoaError
+pub fn MIDICIDevice::device_info_available() -> Bool
+pub fn MIDICIDevice::device_type(Self) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn MIDICIDevice::device_type_available() -> Bool
+pub fn MIDICIDevice::equal(Self, Self) -> Bool
+pub fn MIDICIDevice::from_object(@Objc2Runtime.Object) -> Self
+pub fn MIDICIDevice::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn MIDICIDevice::hash_available() -> Bool
+pub fn MIDICIDevice::hash_combine(Self, Hasher) -> Unit
+pub fn MIDICIDevice::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn MIDICIDevice::initialize_available() -> Bool
+pub fn MIDICIDevice::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn MIDICIDevice::instance_method_signature_for_selector_available() -> Bool
+pub fn MIDICIDevice::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MIDICIDevice::instances_respond_to_selector_available() -> Bool
+pub fn MIDICIDevice::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MIDICIDevice::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] MIDICIDevice::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn MIDICIDevice::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn MIDICIDevice::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn MIDICIDevice::load_available() -> Bool
+pub fn MIDICIDevice::max_property_exchange_requests(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn MIDICIDevice::max_property_exchange_requests_available() -> Bool
+pub fn MIDICIDevice::max_sys_ex_size(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn MIDICIDevice::max_sys_ex_size_available() -> Bool
+pub fn MIDICIDevice::muid(Self) -> UInt32 raise @Objc2Runtime.CocoaError
+pub fn MIDICIDevice::muid_available() -> Bool
+pub fn MIDICIDevice::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn MIDICIDevice::new_available() -> Bool
+pub fn MIDICIDevice::not_equal(Self, Self) -> Bool
+pub fn MIDICIDevice::output(Self, &Logger) -> Unit
+pub fn MIDICIDevice::profiles(Self) -> @Foundation.NSArrayOf[MIDIUMPCIProfile] raise @Objc2Runtime.CocoaError
+pub fn MIDICIDevice::profiles_available() -> Bool
+pub fn MIDICIDevice::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MIDICIDevice::resolve_class_method_available() -> Bool
+pub fn MIDICIDevice::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MIDICIDevice::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] MIDICIDevice::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MIDICIDevice::set_keys_available() -> Bool
+pub fn MIDICIDevice::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MIDICIDevice::set_version_available() -> Bool
+pub fn MIDICIDevice::static_class() -> @Objc2Runtime.Class?
+pub fn MIDICIDevice::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn MIDICIDevice::superclass_available() -> Bool
+pub fn MIDICIDevice::supports_process_inquiry(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MIDICIDevice::supports_process_inquiry_available() -> Bool
+pub fn MIDICIDevice::supports_profile_configuration(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MIDICIDevice::supports_profile_configuration_available() -> Bool
+pub fn MIDICIDevice::supports_property_exchange(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MIDICIDevice::supports_property_exchange_available() -> Bool
+pub fn MIDICIDevice::supports_protocol_negotiation(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MIDICIDevice::supports_protocol_negotiation_available() -> Bool
+pub fn MIDICIDevice::tap(Self, (Self) -> Unit) -> Self
+pub fn MIDICIDevice::to_string(Self) -> String
+pub fn MIDICIDevice::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn MIDICIDevice::use_stored_accessor_available() -> Bool
+pub fn MIDICIDevice::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn MIDICIDevice::version_available() -> Bool
+pub impl Eq for MIDICIDevice
+pub impl Hash for MIDICIDevice
+pub impl Show for MIDICIDevice
+pub impl IsMIDICIDevice for MIDICIDevice
+pub impl @Foundation.IsNSObject for MIDICIDevice
+pub impl @Objc2Runtime.ObjCObject for MIDICIDevice
+
+pub struct MIDICIDeviceInfo(@Objc2Runtime.Object)
+pub fn MIDICIDeviceInfo::access_instance_variables_directly() -> Bool
+pub fn MIDICIDeviceInfo::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MIDICIDeviceInfo::alloc() -> Self
+pub fn MIDICIDeviceInfo::as_midicideviceinfo(Self) -> Self
+pub fn MIDICIDeviceInfo::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MIDICIDeviceInfo::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn MIDICIDeviceInfo::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MIDICIDeviceInfo::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MIDICIDeviceInfo::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MIDICIDeviceInfo::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MIDICIDeviceInfo::cast(S) -> Self?
+pub fn MIDICIDeviceInfo::class() -> @Objc2Runtime.Class
+pub fn MIDICIDeviceInfo::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MIDICIDeviceInfo::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MIDICIDeviceInfo::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MIDICIDeviceInfo::debug_description() -> String?
+pub fn MIDICIDeviceInfo::description() -> String?
+pub fn MIDICIDeviceInfo::equal(Self, Self) -> Bool
+pub fn MIDICIDeviceInfo::family(Self) -> @Foundation.NSData
+pub fn MIDICIDeviceInfo::from_object(@Objc2Runtime.Object) -> Self
+pub fn MIDICIDeviceInfo::hash() -> UInt64
+pub fn MIDICIDeviceInfo::hash_combine(Self, Hasher) -> Unit
+pub fn MIDICIDeviceInfo::init_with_destination(Self, UInt32, manufacturer~ : @Foundation.NSData, family~ : @Foundation.NSData, model~ : @Foundation.NSData, revision~ : @Foundation.NSData) -> Self
+pub fn MIDICIDeviceInfo::initialize() -> Unit
+pub fn MIDICIDeviceInfo::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MIDICIDeviceInfo::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MIDICIDeviceInfo::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MIDICIDeviceInfo::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MIDICIDeviceInfo::load() -> Unit
+pub fn MIDICIDeviceInfo::manufacturer_id(Self) -> @Foundation.NSData
+pub fn MIDICIDeviceInfo::midi_destination(Self) -> UInt32
+pub fn MIDICIDeviceInfo::model_number(Self) -> @Foundation.NSData
+pub fn MIDICIDeviceInfo::new() -> Self
+pub fn MIDICIDeviceInfo::new_with_destination(UInt32, manufacturer~ : @Foundation.NSData, family~ : @Foundation.NSData, model~ : @Foundation.NSData, revision~ : @Foundation.NSData) -> Self
+pub fn MIDICIDeviceInfo::not_equal(Self, Self) -> Bool
+pub fn MIDICIDeviceInfo::output(Self, &Logger) -> Unit
+pub fn MIDICIDeviceInfo::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MIDICIDeviceInfo::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn MIDICIDeviceInfo::revision_level(Self) -> @Foundation.NSData
+pub fn[S : @Foundation.ToNSString] MIDICIDeviceInfo::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MIDICIDeviceInfo::set_version(Int64) -> Unit
+pub fn MIDICIDeviceInfo::static_class() -> @Objc2Runtime.Class?
+pub fn MIDICIDeviceInfo::superclass() -> @Objc2Runtime.Class
+pub fn MIDICIDeviceInfo::supports_secure_coding() -> Bool
+pub fn MIDICIDeviceInfo::tap(Self, (Self) -> Unit) -> Self
+pub fn MIDICIDeviceInfo::to_string(Self) -> String
+pub fn MIDICIDeviceInfo::use_stored_accessor() -> Bool
+pub fn MIDICIDeviceInfo::version() -> Int64
+pub impl Eq for MIDICIDeviceInfo
+pub impl Hash for MIDICIDeviceInfo
+pub impl Show for MIDICIDeviceInfo
+pub impl IsMIDICIDeviceInfo for MIDICIDeviceInfo
+pub impl @Foundation.IsNSObject for MIDICIDeviceInfo
+pub impl @Objc2Runtime.ObjCObject for MIDICIDeviceInfo
+
+pub struct MIDICIDeviceManager(@Objc2Runtime.Object)
+pub fn MIDICIDeviceManager::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn MIDICIDeviceManager::access_instance_variables_directly_available() -> Bool
+pub fn MIDICIDeviceManager::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MIDICIDeviceManager::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn MIDICIDeviceManager::alloc_available() -> Bool
+pub fn MIDICIDeviceManager::as_midicidevicemanager(Self) -> Self
+pub fn MIDICIDeviceManager::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MIDICIDeviceManager::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MIDICIDeviceManager::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MIDICIDeviceManager::automatically_notifies_observers_for_key_available() -> Bool
+pub fn MIDICIDeviceManager::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MIDICIDeviceManager::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn MIDICIDeviceManager::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MIDICIDeviceManager::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] MIDICIDeviceManager::cast(S) -> Self?
+pub fn MIDICIDeviceManager::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn MIDICIDeviceManager::class_available() -> Bool
+pub fn MIDICIDeviceManager::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn MIDICIDeviceManager::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn MIDICIDeviceManager::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn MIDICIDeviceManager::class_for_keyed_unarchiver_available() -> Bool
+pub fn MIDICIDeviceManager::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MIDICIDeviceManager::conforms_to_protocol_available() -> Bool
+pub fn MIDICIDeviceManager::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn MIDICIDeviceManager::debug_description_available() -> Bool
+pub fn MIDICIDeviceManager::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn MIDICIDeviceManager::description_available() -> Bool
+pub fn MIDICIDeviceManager::discovered_ci_devices(Self) -> @Foundation.NSArrayOf[MIDICIDevice] raise @Objc2Runtime.CocoaError
+pub fn MIDICIDeviceManager::discovered_ci_devices_available() -> Bool
+pub fn MIDICIDeviceManager::equal(Self, Self) -> Bool
+pub fn MIDICIDeviceManager::from_object(@Objc2Runtime.Object) -> Self
+pub fn MIDICIDeviceManager::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn MIDICIDeviceManager::hash_available() -> Bool
+pub fn MIDICIDeviceManager::hash_combine(Self, Hasher) -> Unit
+pub fn MIDICIDeviceManager::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn MIDICIDeviceManager::init_available() -> Bool
+pub fn MIDICIDeviceManager::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn MIDICIDeviceManager::initialize_available() -> Bool
+pub fn MIDICIDeviceManager::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn MIDICIDeviceManager::instance_method_signature_for_selector_available() -> Bool
+pub fn MIDICIDeviceManager::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MIDICIDeviceManager::instances_respond_to_selector_available() -> Bool
+pub fn MIDICIDeviceManager::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MIDICIDeviceManager::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] MIDICIDeviceManager::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn MIDICIDeviceManager::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn MIDICIDeviceManager::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn MIDICIDeviceManager::load_available() -> Bool
+pub fn MIDICIDeviceManager::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn MIDICIDeviceManager::new_available() -> Bool
+pub fn MIDICIDeviceManager::not_equal(Self, Self) -> Bool
+pub fn MIDICIDeviceManager::output(Self, &Logger) -> Unit
+pub fn MIDICIDeviceManager::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MIDICIDeviceManager::resolve_class_method_available() -> Bool
+pub fn MIDICIDeviceManager::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MIDICIDeviceManager::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] MIDICIDeviceManager::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MIDICIDeviceManager::set_keys_available() -> Bool
+pub fn MIDICIDeviceManager::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MIDICIDeviceManager::set_version_available() -> Bool
+pub fn MIDICIDeviceManager::shared_instance() -> Self raise @Objc2Runtime.CocoaError
+pub fn MIDICIDeviceManager::shared_instance_available() -> Bool
+pub fn MIDICIDeviceManager::static_class() -> @Objc2Runtime.Class?
+pub fn MIDICIDeviceManager::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn MIDICIDeviceManager::superclass_available() -> Bool
+pub fn MIDICIDeviceManager::tap(Self, (Self) -> Unit) -> Self
+pub fn MIDICIDeviceManager::to_string(Self) -> String
+pub fn MIDICIDeviceManager::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn MIDICIDeviceManager::use_stored_accessor_available() -> Bool
+pub fn MIDICIDeviceManager::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn MIDICIDeviceManager::version_available() -> Bool
+pub impl Eq for MIDICIDeviceManager
+pub impl Hash for MIDICIDeviceManager
+pub impl Show for MIDICIDeviceManager
+pub impl IsMIDICIDeviceManager for MIDICIDeviceManager
+pub impl @Foundation.IsNSObject for MIDICIDeviceManager
+pub impl @Objc2Runtime.ObjCObject for MIDICIDeviceManager
+
+pub struct MIDICIDiscoveredNode(@Objc2Runtime.Object)
+pub fn MIDICIDiscoveredNode::access_instance_variables_directly() -> Bool
+pub fn MIDICIDiscoveredNode::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MIDICIDiscoveredNode::alloc() -> Self
+pub fn MIDICIDiscoveredNode::as_midicidiscoverednode(Self) -> Self
+pub fn MIDICIDiscoveredNode::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MIDICIDiscoveredNode::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn MIDICIDiscoveredNode::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MIDICIDiscoveredNode::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MIDICIDiscoveredNode::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MIDICIDiscoveredNode::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MIDICIDiscoveredNode::cast(S) -> Self?
+pub fn MIDICIDiscoveredNode::class() -> @Objc2Runtime.Class
+pub fn MIDICIDiscoveredNode::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MIDICIDiscoveredNode::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MIDICIDiscoveredNode::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MIDICIDiscoveredNode::debug_description() -> String?
+pub fn MIDICIDiscoveredNode::description() -> String?
+pub fn MIDICIDiscoveredNode::destination(Self) -> UInt32
+pub fn MIDICIDiscoveredNode::device_info(Self) -> MIDICIDeviceInfo
+pub fn MIDICIDiscoveredNode::equal(Self, Self) -> Bool
+pub fn MIDICIDiscoveredNode::from_object(@Objc2Runtime.Object) -> Self
+pub fn MIDICIDiscoveredNode::hash() -> UInt64
+pub fn MIDICIDiscoveredNode::hash_combine(Self, Hasher) -> Unit
+pub fn MIDICIDiscoveredNode::initialize() -> Unit
+pub fn MIDICIDiscoveredNode::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MIDICIDiscoveredNode::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MIDICIDiscoveredNode::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MIDICIDiscoveredNode::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MIDICIDiscoveredNode::load() -> Unit
+pub fn MIDICIDiscoveredNode::maximum_sys_ex_size(Self) -> @Foundation.NSNumber
+pub fn MIDICIDiscoveredNode::new() -> Self
+pub fn MIDICIDiscoveredNode::not_equal(Self, Self) -> Bool
+pub fn MIDICIDiscoveredNode::output(Self, &Logger) -> Unit
+pub fn MIDICIDiscoveredNode::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MIDICIDiscoveredNode::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] MIDICIDiscoveredNode::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MIDICIDiscoveredNode::set_version(Int64) -> Unit
+pub fn MIDICIDiscoveredNode::static_class() -> @Objc2Runtime.Class?
+pub fn MIDICIDiscoveredNode::superclass() -> @Objc2Runtime.Class
+pub fn MIDICIDiscoveredNode::supports_profiles(Self) -> Bool
+pub fn MIDICIDiscoveredNode::supports_properties(Self) -> Bool
+pub fn MIDICIDiscoveredNode::supports_secure_coding() -> Bool
+pub fn MIDICIDiscoveredNode::tap(Self, (Self) -> Unit) -> Self
+pub fn MIDICIDiscoveredNode::to_string(Self) -> String
+pub fn MIDICIDiscoveredNode::use_stored_accessor() -> Bool
+pub fn MIDICIDiscoveredNode::version() -> Int64
+pub impl Eq for MIDICIDiscoveredNode
+pub impl Hash for MIDICIDiscoveredNode
+pub impl Show for MIDICIDiscoveredNode
+pub impl IsMIDICIDiscoveredNode for MIDICIDiscoveredNode
+pub impl @Foundation.IsNSObject for MIDICIDiscoveredNode
+pub impl @Objc2Runtime.ObjCObject for MIDICIDiscoveredNode
+
+pub struct MIDICIDiscoveryManager(@Objc2Runtime.Object)
+pub fn MIDICIDiscoveryManager::access_instance_variables_directly() -> Bool
+pub fn MIDICIDiscoveryManager::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MIDICIDiscoveryManager::alloc() -> Self
+pub fn MIDICIDiscoveryManager::as_midicidiscoverymanager(Self) -> Self
+pub fn MIDICIDiscoveryManager::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MIDICIDiscoveryManager::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MIDICIDiscoveryManager::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MIDICIDiscoveryManager::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MIDICIDiscoveryManager::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MIDICIDiscoveryManager::cast(S) -> Self?
+pub fn MIDICIDiscoveryManager::class() -> @Objc2Runtime.Class
+pub fn MIDICIDiscoveryManager::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MIDICIDiscoveryManager::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MIDICIDiscoveryManager::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MIDICIDiscoveryManager::debug_description() -> String?
+pub fn MIDICIDiscoveryManager::description() -> String?
+pub fn MIDICIDiscoveryManager::discover_with_handler(Self, (@Foundation.NSArray) -> Unit) -> Unit
+pub fn MIDICIDiscoveryManager::discover_with_handler_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn MIDICIDiscoveryManager::equal(Self, Self) -> Bool
+pub fn MIDICIDiscoveryManager::from_object(@Objc2Runtime.Object) -> Self
+pub fn MIDICIDiscoveryManager::hash() -> UInt64
+pub fn MIDICIDiscoveryManager::hash_combine(Self, Hasher) -> Unit
+pub fn MIDICIDiscoveryManager::init(Self) -> Self
+pub fn MIDICIDiscoveryManager::initialize() -> Unit
+pub fn MIDICIDiscoveryManager::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MIDICIDiscoveryManager::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MIDICIDiscoveryManager::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MIDICIDiscoveryManager::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MIDICIDiscoveryManager::load() -> Unit
+pub fn MIDICIDiscoveryManager::new() -> Self
+pub fn MIDICIDiscoveryManager::not_equal(Self, Self) -> Bool
+pub fn MIDICIDiscoveryManager::output(Self, &Logger) -> Unit
+pub fn MIDICIDiscoveryManager::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MIDICIDiscoveryManager::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] MIDICIDiscoveryManager::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MIDICIDiscoveryManager::set_version(Int64) -> Unit
+pub fn MIDICIDiscoveryManager::shared_instance() -> Self
+pub fn MIDICIDiscoveryManager::static_class() -> @Objc2Runtime.Class?
+pub fn MIDICIDiscoveryManager::superclass() -> @Objc2Runtime.Class
+pub fn MIDICIDiscoveryManager::tap(Self, (Self) -> Unit) -> Self
+pub fn MIDICIDiscoveryManager::to_string(Self) -> String
+pub fn MIDICIDiscoveryManager::use_stored_accessor() -> Bool
+pub fn MIDICIDiscoveryManager::version() -> Int64
+pub impl Eq for MIDICIDiscoveryManager
+pub impl Hash for MIDICIDiscoveryManager
+pub impl Show for MIDICIDiscoveryManager
+pub impl IsMIDICIDiscoveryManager for MIDICIDiscoveryManager
+pub impl @Foundation.IsNSObject for MIDICIDiscoveryManager
+pub impl @Objc2Runtime.ObjCObject for MIDICIDiscoveryManager
+
+pub struct MIDICIProfile(@Objc2Runtime.Object)
+pub fn MIDICIProfile::access_instance_variables_directly() -> Bool
+pub fn MIDICIProfile::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MIDICIProfile::alloc() -> Self
+pub fn MIDICIProfile::as_midiciprofile(Self) -> Self
+pub fn MIDICIProfile::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MIDICIProfile::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn MIDICIProfile::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MIDICIProfile::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MIDICIProfile::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MIDICIProfile::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MIDICIProfile::cast(S) -> Self?
+pub fn MIDICIProfile::class() -> @Objc2Runtime.Class
+pub fn MIDICIProfile::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MIDICIProfile::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MIDICIProfile::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MIDICIProfile::debug_description() -> String?
+pub fn MIDICIProfile::description() -> String?
+pub fn MIDICIProfile::equal(Self, Self) -> Bool
+pub fn MIDICIProfile::from_object(@Objc2Runtime.Object) -> Self
+pub fn MIDICIProfile::hash() -> UInt64
+pub fn MIDICIProfile::hash_combine(Self, Hasher) -> Unit
+pub fn MIDICIProfile::init_with_data(Self, @Foundation.NSData) -> Self
+pub fn[S : @Foundation.ToNSString] MIDICIProfile::init_with_data_name(Self, @Foundation.NSData, S) -> Self
+pub fn MIDICIProfile::initialize() -> Unit
+pub fn MIDICIProfile::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MIDICIProfile::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MIDICIProfile::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MIDICIProfile::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MIDICIProfile::load() -> Unit
+pub fn MIDICIProfile::name(Self) -> String
+pub fn MIDICIProfile::new() -> Self
+pub fn MIDICIProfile::new_with_data(@Foundation.NSData) -> Self
+pub fn[S : @Foundation.ToNSString] MIDICIProfile::new_with_data_name(@Foundation.NSData, S) -> Self
+pub fn MIDICIProfile::not_equal(Self, Self) -> Bool
+pub fn MIDICIProfile::output(Self, &Logger) -> Unit
+pub fn MIDICIProfile::profile_id(Self) -> @Foundation.NSData
+pub fn MIDICIProfile::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MIDICIProfile::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] MIDICIProfile::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MIDICIProfile::set_version(Int64) -> Unit
+pub fn MIDICIProfile::static_class() -> @Objc2Runtime.Class?
+pub fn MIDICIProfile::superclass() -> @Objc2Runtime.Class
+pub fn MIDICIProfile::supports_secure_coding() -> Bool
+pub fn MIDICIProfile::tap(Self, (Self) -> Unit) -> Self
+pub fn MIDICIProfile::to_string(Self) -> String
+pub fn MIDICIProfile::use_stored_accessor() -> Bool
+pub fn MIDICIProfile::version() -> Int64
+pub impl Eq for MIDICIProfile
+pub impl Hash for MIDICIProfile
+pub impl Show for MIDICIProfile
+pub impl IsMIDICIProfile for MIDICIProfile
+pub impl @Foundation.IsNSObject for MIDICIProfile
+pub impl @Objc2Runtime.ObjCObject for MIDICIProfile
+
+pub struct MIDICIProfileResponderDelegate(@Objc2Runtime.Object)
+pub fn MIDICIProfileResponderDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MIDICIProfileResponderDelegate::as_midiciprofileresponderdelegate(Self) -> Self
+pub fn MIDICIProfileResponderDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] MIDICIProfileResponderDelegate::cast(S) -> Self?
+pub fn MIDICIProfileResponderDelegate::connect_initiator(Self, @Foundation.NSNumber, with_device_info~ : MIDICIDeviceInfo) -> Bool
+pub fn MIDICIProfileResponderDelegate::equal(Self, Self) -> Bool
+pub fn MIDICIProfileResponderDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn MIDICIProfileResponderDelegate::handle_data_for_profile(Self, MIDICIProfile, on_channel~ : Int32, data~ : @Foundation.NSData) -> Unit
+pub fn MIDICIProfileResponderDelegate::hash(Self) -> Int32
+pub fn MIDICIProfileResponderDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn MIDICIProfileResponderDelegate::initiator_disconnected(Self, @Foundation.NSNumber) -> Unit
+pub fn MIDICIProfileResponderDelegate::not_equal(Self, Self) -> Bool
+pub fn MIDICIProfileResponderDelegate::on_connect_initiator(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSNumber, MIDICIDeviceInfo) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn MIDICIProfileResponderDelegate::on_handle_data_for_profile(@Objc2Runtime.ClassDecl, (Self, MIDICIProfile, Int32, @Foundation.NSData) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MIDICIProfileResponderDelegate::on_initiator_disconnected(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSNumber) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MIDICIProfileResponderDelegate::on_will_set_profile(@Objc2Runtime.ClassDecl, (Self, MIDICIProfile, Int32, Bool) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn MIDICIProfileResponderDelegate::output(Self, &Logger) -> Unit
+pub fn MIDICIProfileResponderDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn MIDICIProfileResponderDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn MIDICIProfileResponderDelegate::to_string(Self) -> String
+pub fn MIDICIProfileResponderDelegate::will_set_profile(Self, MIDICIProfile, on_channel~ : Int32, enabled~ : Bool) -> Bool
+pub impl Eq for MIDICIProfileResponderDelegate
+pub impl Hash for MIDICIProfileResponderDelegate
+pub impl Show for MIDICIProfileResponderDelegate
+pub impl IsMIDICIProfileResponderDelegate for MIDICIProfileResponderDelegate
+pub impl @Objc2Runtime.ObjCObject for MIDICIProfileResponderDelegate
+
+pub struct MIDICIProfileState(@Objc2Runtime.Object)
+pub fn MIDICIProfileState::access_instance_variables_directly() -> Bool
+pub fn MIDICIProfileState::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MIDICIProfileState::alloc() -> Self
+pub fn MIDICIProfileState::as_midiciprofilestate(Self) -> Self
+pub fn MIDICIProfileState::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MIDICIProfileState::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn MIDICIProfileState::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MIDICIProfileState::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MIDICIProfileState::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MIDICIProfileState::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MIDICIProfileState::cast(S) -> Self?
+pub fn MIDICIProfileState::class() -> @Objc2Runtime.Class
+pub fn MIDICIProfileState::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MIDICIProfileState::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MIDICIProfileState::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MIDICIProfileState::debug_description() -> String?
+pub fn MIDICIProfileState::description() -> String?
+pub fn MIDICIProfileState::disabled_profiles(Self) -> @Foundation.NSArrayOf[MIDICIProfile]
+pub fn MIDICIProfileState::enabled_profiles(Self) -> @Foundation.NSArrayOf[MIDICIProfile]
+pub fn MIDICIProfileState::equal(Self, Self) -> Bool
+pub fn MIDICIProfileState::from_object(@Objc2Runtime.Object) -> Self
+pub fn MIDICIProfileState::hash() -> UInt64
+pub fn MIDICIProfileState::hash_combine(Self, Hasher) -> Unit
+pub fn MIDICIProfileState::init_with_channel(Self, Int32, enabled_profiles~ : @Foundation.NSArrayOf[MIDICIProfile], disabled_profiles~ : @Foundation.NSArrayOf[MIDICIProfile]) -> Self
+pub fn MIDICIProfileState::init_with_enabled_profiles(Self, @Foundation.NSArrayOf[MIDICIProfile], disabled_profiles~ : @Foundation.NSArrayOf[MIDICIProfile]) -> Self
+pub fn MIDICIProfileState::initialize() -> Unit
+pub fn MIDICIProfileState::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MIDICIProfileState::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MIDICIProfileState::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MIDICIProfileState::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MIDICIProfileState::load() -> Unit
+pub fn MIDICIProfileState::midi_channel(Self) -> Int32
+pub fn MIDICIProfileState::new() -> Self
+pub fn MIDICIProfileState::new_with_channel(Int32, enabled_profiles~ : @Foundation.NSArrayOf[MIDICIProfile], disabled_profiles~ : @Foundation.NSArrayOf[MIDICIProfile]) -> Self
+pub fn MIDICIProfileState::new_with_enabled_profiles(@Foundation.NSArrayOf[MIDICIProfile], disabled_profiles~ : @Foundation.NSArrayOf[MIDICIProfile]) -> Self
+pub fn MIDICIProfileState::not_equal(Self, Self) -> Bool
+pub fn MIDICIProfileState::output(Self, &Logger) -> Unit
+pub fn MIDICIProfileState::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MIDICIProfileState::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] MIDICIProfileState::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MIDICIProfileState::set_version(Int64) -> Unit
+pub fn MIDICIProfileState::static_class() -> @Objc2Runtime.Class?
+pub fn MIDICIProfileState::superclass() -> @Objc2Runtime.Class
+pub fn MIDICIProfileState::supports_secure_coding() -> Bool
+pub fn MIDICIProfileState::tap(Self, (Self) -> Unit) -> Self
+pub fn MIDICIProfileState::to_string(Self) -> String
+pub fn MIDICIProfileState::use_stored_accessor() -> Bool
+pub fn MIDICIProfileState::version() -> Int64
+pub impl Eq for MIDICIProfileState
+pub impl Hash for MIDICIProfileState
+pub impl Show for MIDICIProfileState
+pub impl IsMIDICIProfileState for MIDICIProfileState
+pub impl @Foundation.IsNSObject for MIDICIProfileState
+pub impl @Objc2Runtime.ObjCObject for MIDICIProfileState
+
+pub struct MIDICIResponder(@Objc2Runtime.Object)
+pub fn MIDICIResponder::access_instance_variables_directly() -> Bool
+pub fn MIDICIResponder::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MIDICIResponder::alloc() -> Self
+pub fn MIDICIResponder::as_midiciresponder(Self) -> Self
+pub fn MIDICIResponder::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MIDICIResponder::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MIDICIResponder::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MIDICIResponder::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MIDICIResponder::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MIDICIResponder::cast(S) -> Self?
+pub fn MIDICIResponder::class() -> @Objc2Runtime.Class
+pub fn MIDICIResponder::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MIDICIResponder::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MIDICIResponder::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MIDICIResponder::debug_description() -> String?
+pub fn MIDICIResponder::description() -> String?
+pub fn MIDICIResponder::device_info(Self) -> MIDICIDeviceInfo
+pub fn MIDICIResponder::equal(Self, Self) -> Bool
+pub fn MIDICIResponder::from_object(@Objc2Runtime.Object) -> Self
+pub fn MIDICIResponder::hash() -> UInt64
+pub fn MIDICIResponder::hash_combine(Self, Hasher) -> Unit
+pub fn MIDICIResponder::init_with_device_info(Self, MIDICIDeviceInfo, profile_delegate~ : MIDICIProfileResponderDelegate, profile_states~ : @Foundation.NSObject, support_properties~ : Bool) -> Self
+pub fn MIDICIResponder::initialize() -> Unit
+pub fn MIDICIResponder::initiators(Self) -> @Foundation.NSArrayOf[@Foundation.NSNumber]
+pub fn MIDICIResponder::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MIDICIResponder::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MIDICIResponder::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MIDICIResponder::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MIDICIResponder::load() -> Unit
+pub fn MIDICIResponder::new() -> Self
+pub fn MIDICIResponder::new_with_device_info(MIDICIDeviceInfo, profile_delegate~ : MIDICIProfileResponderDelegate, profile_states~ : @Foundation.NSObject, support_properties~ : Bool) -> Self
+pub fn MIDICIResponder::not_equal(Self, Self) -> Bool
+pub fn MIDICIResponder::notify_profile(Self, MIDICIProfile, on_channel~ : Int32, is_enabled~ : Bool) -> Bool
+pub fn MIDICIResponder::output(Self, &Logger) -> Unit
+pub fn MIDICIResponder::profile_delegate(Self) -> MIDICIProfileResponderDelegate
+pub fn MIDICIResponder::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MIDICIResponder::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn MIDICIResponder::send_profile(Self, MIDICIProfile, on_channel~ : Int32, profile_data~ : @Foundation.NSData) -> Bool
+pub fn[S : @Foundation.ToNSString] MIDICIResponder::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MIDICIResponder::set_version(Int64) -> Unit
+pub fn MIDICIResponder::start(Self) -> Bool
+pub fn MIDICIResponder::static_class() -> @Objc2Runtime.Class?
+pub fn MIDICIResponder::stop(Self) -> Unit
+pub fn MIDICIResponder::superclass() -> @Objc2Runtime.Class
+pub fn MIDICIResponder::tap(Self, (Self) -> Unit) -> Self
+pub fn MIDICIResponder::to_string(Self) -> String
+pub fn MIDICIResponder::use_stored_accessor() -> Bool
+pub fn MIDICIResponder::version() -> Int64
+pub impl Eq for MIDICIResponder
+pub impl Hash for MIDICIResponder
+pub impl Show for MIDICIResponder
+pub impl IsMIDICIResponder for MIDICIResponder
+pub impl @Foundation.IsNSObject for MIDICIResponder
+pub impl @Objc2Runtime.ObjCObject for MIDICIResponder
+
+pub struct MIDICISession(@Objc2Runtime.Object)
+pub fn MIDICISession::access_instance_variables_directly() -> Bool
+pub fn MIDICISession::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MIDICISession::alloc() -> Self
+pub fn MIDICISession::as_midicisession(Self) -> Self
+pub fn MIDICISession::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MIDICISession::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MIDICISession::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MIDICISession::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MIDICISession::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MIDICISession::cast(S) -> Self?
+pub fn MIDICISession::class() -> @Objc2Runtime.Class
+pub fn MIDICISession::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MIDICISession::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MIDICISession::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MIDICISession::debug_description() -> String?
+pub fn MIDICISession::description() -> String?
+pub fn MIDICISession::device_info(Self) -> MIDICIDeviceInfo
+pub fn MIDICISession::disable_profile(Self, MIDICIProfile, on_channel~ : Int32) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MIDICISession::enable_profile(Self, MIDICIProfile, on_channel~ : Int32) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MIDICISession::equal(Self, Self) -> Bool
+pub fn MIDICISession::from_object(@Objc2Runtime.Object) -> Self
+pub fn MIDICISession::hash() -> UInt64
+pub fn MIDICISession::hash_combine(Self, Hasher) -> Unit
+pub fn MIDICISession::init_with_discovered_node(Self, MIDICIDiscoveredNode, data_ready_handler~ : () -> Unit, disconnect_handler~ : (Self, @Objc2Runtime.CocoaError) -> Unit) -> Self
+pub fn MIDICISession::init_with_discovered_node_raw(Self, MIDICIDiscoveredNode, data_ready_handler~ : @Objc2Runtime.Block, disconnect_handler~ : @Objc2Runtime.Block) -> Self
+pub fn MIDICISession::initialize() -> Unit
+pub fn MIDICISession::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MIDICISession::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MIDICISession::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MIDICISession::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MIDICISession::load() -> Unit
+pub fn MIDICISession::max_property_requests(Self) -> @Foundation.NSNumber
+pub fn MIDICISession::max_sys_ex_size(Self) -> @Foundation.NSNumber
+pub fn MIDICISession::midi_destination(Self) -> UInt32
+pub fn MIDICISession::new() -> Self
+pub fn MIDICISession::new_with_discovered_node(MIDICIDiscoveredNode, data_ready_handler~ : () -> Unit, disconnect_handler~ : (Self, @Objc2Runtime.CocoaError) -> Unit) -> Self
+pub fn MIDICISession::new_with_discovered_node_data_ready_handler_disconnect_handler_raw(MIDICIDiscoveredNode, @Objc2Runtime.Block, @Objc2Runtime.Block) -> Self
+pub fn MIDICISession::not_equal(Self, Self) -> Bool
+pub fn MIDICISession::output(Self, &Logger) -> Unit
+pub fn MIDICISession::profile_changed_callback(Self) -> @Objc2Runtime.Block?
+pub fn MIDICISession::profile_specific_data_handler(Self) -> @Objc2Runtime.Block?
+pub fn MIDICISession::profile_state_for_channel(Self, Int32) -> MIDICIProfileState
+pub fn MIDICISession::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MIDICISession::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn MIDICISession::send_profile(Self, MIDICIProfile, on_channel~ : Int32, profile_data~ : @Foundation.NSData) -> Bool
+pub fn[S : @Foundation.ToNSString] MIDICISession::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MIDICISession::set_profile_changed_callback(Self, (Self, Byte, MIDICIProfile, Bool) -> Unit) -> Unit
+pub fn MIDICISession::set_profile_changed_callback_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn MIDICISession::set_profile_specific_data_handler(Self, (Self, Byte, MIDICIProfile, @Foundation.NSData) -> Unit) -> Unit
+pub fn MIDICISession::set_profile_specific_data_handler_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn MIDICISession::set_version(Int64) -> Unit
+pub fn MIDICISession::static_class() -> @Objc2Runtime.Class?
+pub fn MIDICISession::superclass() -> @Objc2Runtime.Class
+pub fn MIDICISession::supports_profile_capability(Self) -> Bool
+pub fn MIDICISession::supports_property_capability(Self) -> Bool
+pub fn MIDICISession::tap(Self, (Self) -> Unit) -> Self
+pub fn MIDICISession::to_string(Self) -> String
+pub fn MIDICISession::use_stored_accessor() -> Bool
+pub fn MIDICISession::version() -> Int64
+pub impl Eq for MIDICISession
+pub impl Hash for MIDICISession
+pub impl Show for MIDICISession
+pub impl IsMIDICISession for MIDICISession
+pub impl @Foundation.IsNSObject for MIDICISession
+pub impl @Objc2Runtime.ObjCObject for MIDICISession
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct MIDICVStatus(UInt32)
+pub fn MIDICVStatus::assignable_control() -> Self
+pub fn MIDICVStatus::assignable_pnc() -> Self
+pub fn MIDICVStatus::channel_pressure() -> Self
+pub fn MIDICVStatus::compare(Self, Self) -> Int32
+pub fn MIDICVStatus::control_change() -> Self
+pub fn MIDICVStatus::equal(Self, Self) -> Bool
+pub fn MIDICVStatus::from_raw(Int64) -> Self
+pub fn MIDICVStatus::hash(Self) -> Int32
+pub fn MIDICVStatus::hash_combine(Self, Hasher) -> Unit
+pub fn MIDICVStatus::not_equal(Self, Self) -> Bool
+pub fn MIDICVStatus::note_off() -> Self
+pub fn MIDICVStatus::note_on() -> Self
+pub fn MIDICVStatus::op_ge(Self, Self) -> Bool
+pub fn MIDICVStatus::op_gt(Self, Self) -> Bool
+pub fn MIDICVStatus::op_le(Self, Self) -> Bool
+pub fn MIDICVStatus::op_lt(Self, Self) -> Bool
+pub fn MIDICVStatus::output(Self, &Logger) -> Unit
+pub fn MIDICVStatus::per_note_mgmt() -> Self
+pub fn MIDICVStatus::per_note_pitch_bend() -> Self
+pub fn MIDICVStatus::pitch_bend() -> Self
+pub fn MIDICVStatus::poly_pressure() -> Self
+pub fn MIDICVStatus::program_change() -> Self
+pub fn MIDICVStatus::registered_control() -> Self
+pub fn MIDICVStatus::registered_pnc() -> Self
+pub fn MIDICVStatus::rel_assignable_control() -> Self
+pub fn MIDICVStatus::rel_registered_control() -> Self
+pub fn MIDICVStatus::to_raw(Self) -> Int64
+pub fn MIDICVStatus::to_repr(Self) -> @debug.Repr
+pub fn MIDICVStatus::to_string(Self) -> String
+pub impl Show for MIDICVStatus
+pub impl @Objc2Runtime.CEnum for MIDICVStatus
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct MIDIMessageType(UInt32)
+pub fn MIDIMessageType::channel_voice1() -> Self
+pub fn MIDIMessageType::channel_voice2() -> Self
+pub fn MIDIMessageType::compare(Self, Self) -> Int32
+pub fn MIDIMessageType::data128() -> Self
+pub fn MIDIMessageType::equal(Self, Self) -> Bool
+pub fn MIDIMessageType::flex_data() -> Self
+pub fn MIDIMessageType::from_raw(Int64) -> Self
+pub fn MIDIMessageType::hash(Self) -> Int32
+pub fn MIDIMessageType::hash_combine(Self, Hasher) -> Unit
+pub fn MIDIMessageType::invalid() -> Self
+pub fn MIDIMessageType::not_equal(Self, Self) -> Bool
+pub fn MIDIMessageType::op_ge(Self, Self) -> Bool
+pub fn MIDIMessageType::op_gt(Self, Self) -> Bool
+pub fn MIDIMessageType::op_le(Self, Self) -> Bool
+pub fn MIDIMessageType::op_lt(Self, Self) -> Bool
+pub fn MIDIMessageType::output(Self, &Logger) -> Unit
+pub fn MIDIMessageType::stream() -> Self
+pub fn MIDIMessageType::sys_ex() -> Self
+pub fn MIDIMessageType::system() -> Self
+pub fn MIDIMessageType::to_raw(Self) -> Int64
+pub fn MIDIMessageType::to_repr(Self) -> @debug.Repr
+pub fn MIDIMessageType::to_string(Self) -> String
+pub fn MIDIMessageType::unknown_f() -> Self
+pub fn MIDIMessageType::utility() -> Self
+pub impl Show for MIDIMessageType
+pub impl @Objc2Runtime.CEnum for MIDIMessageType
+
+pub struct MIDINetworkConnection(@Objc2Runtime.Object)
+pub fn MIDINetworkConnection::access_instance_variables_directly() -> Bool
+pub fn MIDINetworkConnection::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MIDINetworkConnection::alloc() -> Self
+pub fn MIDINetworkConnection::as_midinetworkconnection(Self) -> Self
+pub fn MIDINetworkConnection::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MIDINetworkConnection::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MIDINetworkConnection::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MIDINetworkConnection::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MIDINetworkConnection::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MIDINetworkConnection::cast(S) -> Self?
+pub fn MIDINetworkConnection::class() -> @Objc2Runtime.Class
+pub fn MIDINetworkConnection::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MIDINetworkConnection::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MIDINetworkConnection::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MIDINetworkConnection::connection_with_host(MIDINetworkHost) -> Self
+pub fn MIDINetworkConnection::debug_description() -> String?
+pub fn MIDINetworkConnection::description() -> String?
+pub fn MIDINetworkConnection::equal(Self, Self) -> Bool
+pub fn MIDINetworkConnection::from_object(@Objc2Runtime.Object) -> Self
+pub fn MIDINetworkConnection::hash() -> UInt64
+pub fn MIDINetworkConnection::hash_combine(Self, Hasher) -> Unit
+pub fn MIDINetworkConnection::host(Self) -> MIDINetworkHost
+pub fn MIDINetworkConnection::init(Self) -> Self
+pub fn MIDINetworkConnection::initialize() -> Unit
+pub fn MIDINetworkConnection::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MIDINetworkConnection::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MIDINetworkConnection::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MIDINetworkConnection::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MIDINetworkConnection::load() -> Unit
+pub fn MIDINetworkConnection::new() -> Self
+pub fn MIDINetworkConnection::not_equal(Self, Self) -> Bool
+pub fn MIDINetworkConnection::output(Self, &Logger) -> Unit
+pub fn MIDINetworkConnection::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MIDINetworkConnection::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] MIDINetworkConnection::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MIDINetworkConnection::set_version(Int64) -> Unit
+pub fn MIDINetworkConnection::static_class() -> @Objc2Runtime.Class?
+pub fn MIDINetworkConnection::superclass() -> @Objc2Runtime.Class
+pub fn MIDINetworkConnection::tap(Self, (Self) -> Unit) -> Self
+pub fn MIDINetworkConnection::to_string(Self) -> String
+pub fn MIDINetworkConnection::use_stored_accessor() -> Bool
+pub fn MIDINetworkConnection::version() -> Int64
+pub impl Eq for MIDINetworkConnection
+pub impl Hash for MIDINetworkConnection
+pub impl Show for MIDINetworkConnection
+pub impl IsMIDINetworkConnection for MIDINetworkConnection
+pub impl @Foundation.IsNSObject for MIDINetworkConnection
+pub impl @Objc2Runtime.ObjCObject for MIDINetworkConnection
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct MIDINetworkConnectionPolicy(UInt64)
+pub fn MIDINetworkConnectionPolicy::anyone() -> Self
+pub fn MIDINetworkConnectionPolicy::compare(Self, Self) -> Int32
+pub fn MIDINetworkConnectionPolicy::equal(Self, Self) -> Bool
+pub fn MIDINetworkConnectionPolicy::from_raw(Int64) -> Self
+pub fn MIDINetworkConnectionPolicy::hash(Self) -> Int32
+pub fn MIDINetworkConnectionPolicy::hash_combine(Self, Hasher) -> Unit
+pub fn MIDINetworkConnectionPolicy::hosts_in_contact_list() -> Self
+pub fn MIDINetworkConnectionPolicy::no_one() -> Self
+pub fn MIDINetworkConnectionPolicy::not_equal(Self, Self) -> Bool
+pub fn MIDINetworkConnectionPolicy::op_ge(Self, Self) -> Bool
+pub fn MIDINetworkConnectionPolicy::op_gt(Self, Self) -> Bool
+pub fn MIDINetworkConnectionPolicy::op_le(Self, Self) -> Bool
+pub fn MIDINetworkConnectionPolicy::op_lt(Self, Self) -> Bool
+pub fn MIDINetworkConnectionPolicy::output(Self, &Logger) -> Unit
+pub fn MIDINetworkConnectionPolicy::to_raw(Self) -> Int64
+pub fn MIDINetworkConnectionPolicy::to_repr(Self) -> @debug.Repr
+pub fn MIDINetworkConnectionPolicy::to_string(Self) -> String
+pub impl Show for MIDINetworkConnectionPolicy
+pub impl @Objc2Runtime.CEnum for MIDINetworkConnectionPolicy
+
+pub struct MIDINetworkHost(@Objc2Runtime.Object)
+pub fn MIDINetworkHost::access_instance_variables_directly() -> Bool
+pub fn MIDINetworkHost::address(Self) -> String
+pub fn MIDINetworkHost::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MIDINetworkHost::alloc() -> Self
+pub fn MIDINetworkHost::as_midinetworkhost(Self) -> Self
+pub fn MIDINetworkHost::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MIDINetworkHost::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MIDINetworkHost::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MIDINetworkHost::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MIDINetworkHost::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MIDINetworkHost::cast(S) -> Self?
+pub fn MIDINetworkHost::class() -> @Objc2Runtime.Class
+pub fn MIDINetworkHost::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MIDINetworkHost::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MIDINetworkHost::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MIDINetworkHost::debug_description() -> String?
+pub fn MIDINetworkHost::description() -> String?
+pub fn MIDINetworkHost::equal(Self, Self) -> Bool
+pub fn MIDINetworkHost::from_object(@Objc2Runtime.Object) -> Self
+pub fn MIDINetworkHost::has_same_address_as(Self, Self) -> Bool
+pub fn MIDINetworkHost::hash() -> UInt64
+pub fn MIDINetworkHost::hash_combine(Self, Hasher) -> Unit
+pub fn[S : @Foundation.ToNSString] MIDINetworkHost::host_with_name(S, net_service~ : @Foundation.NSNetService) -> Self
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] MIDINetworkHost::host_with_name_address(S, S2, port~ : UInt64) -> Self?
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString, S3 : @Foundation.ToNSString] MIDINetworkHost::host_with_name_net_service_name(S, S2, net_service_domain~ : S3) -> Self?
+pub fn MIDINetworkHost::init(Self) -> Self
+pub fn MIDINetworkHost::initialize() -> Unit
+pub fn MIDINetworkHost::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MIDINetworkHost::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MIDINetworkHost::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MIDINetworkHost::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MIDINetworkHost::load() -> Unit
+pub fn MIDINetworkHost::name(Self) -> String
+pub fn MIDINetworkHost::net_service_domain(Self) -> String?
+pub fn MIDINetworkHost::net_service_name(Self) -> String?
+pub fn MIDINetworkHost::new() -> Self
+pub fn MIDINetworkHost::not_equal(Self, Self) -> Bool
+pub fn MIDINetworkHost::output(Self, &Logger) -> Unit
+pub fn MIDINetworkHost::port(Self) -> UInt64
+pub fn MIDINetworkHost::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MIDINetworkHost::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] MIDINetworkHost::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MIDINetworkHost::set_version(Int64) -> Unit
+pub fn MIDINetworkHost::static_class() -> @Objc2Runtime.Class?
+pub fn MIDINetworkHost::superclass() -> @Objc2Runtime.Class
+pub fn MIDINetworkHost::tap(Self, (Self) -> Unit) -> Self
+pub fn MIDINetworkHost::to_string(Self) -> String
+pub fn MIDINetworkHost::use_stored_accessor() -> Bool
+pub fn MIDINetworkHost::version() -> Int64
+pub impl Eq for MIDINetworkHost
+pub impl Hash for MIDINetworkHost
+pub impl Show for MIDINetworkHost
+pub impl IsMIDINetworkHost for MIDINetworkHost
+pub impl @Foundation.IsNSObject for MIDINetworkHost
+pub impl @Objc2Runtime.ObjCObject for MIDINetworkHost
+
+pub struct MIDINetworkSession(@Objc2Runtime.Object)
+pub fn MIDINetworkSession::access_instance_variables_directly() -> Bool
+pub fn MIDINetworkSession::add_connection(Self, MIDINetworkConnection) -> Bool
+pub fn MIDINetworkSession::add_contact(Self, MIDINetworkHost) -> Bool
+pub fn MIDINetworkSession::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MIDINetworkSession::alloc() -> Self
+pub fn MIDINetworkSession::as_midinetworksession(Self) -> Self
+pub fn MIDINetworkSession::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MIDINetworkSession::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MIDINetworkSession::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MIDINetworkSession::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MIDINetworkSession::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MIDINetworkSession::cast(S) -> Self?
+pub fn MIDINetworkSession::class() -> @Objc2Runtime.Class
+pub fn MIDINetworkSession::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MIDINetworkSession::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MIDINetworkSession::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MIDINetworkSession::connection_policy(Self) -> MIDINetworkConnectionPolicy
+pub fn MIDINetworkSession::connections(Self) -> @Foundation.NSSetOf[MIDINetworkConnection]
+pub fn MIDINetworkSession::contacts(Self) -> @Foundation.NSSetOf[MIDINetworkHost]
+pub fn MIDINetworkSession::debug_description() -> String?
+pub fn MIDINetworkSession::default_session() -> Self
+pub fn MIDINetworkSession::description() -> String?
+pub fn MIDINetworkSession::destination_endpoint(Self) -> UInt32
+pub fn MIDINetworkSession::equal(Self, Self) -> Bool
+pub fn MIDINetworkSession::from_object(@Objc2Runtime.Object) -> Self
+pub fn MIDINetworkSession::hash() -> UInt64
+pub fn MIDINetworkSession::hash_combine(Self, Hasher) -> Unit
+pub fn MIDINetworkSession::init(Self) -> Self
+pub fn MIDINetworkSession::initialize() -> Unit
+pub fn MIDINetworkSession::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MIDINetworkSession::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MIDINetworkSession::is_enabled(Self) -> Bool
+pub fn MIDINetworkSession::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MIDINetworkSession::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MIDINetworkSession::load() -> Unit
+pub fn MIDINetworkSession::local_name(Self) -> String
+pub fn MIDINetworkSession::network_name(Self) -> String
+pub fn MIDINetworkSession::network_port(Self) -> UInt64
+pub fn MIDINetworkSession::new() -> Self
+pub fn MIDINetworkSession::not_equal(Self, Self) -> Bool
+pub fn MIDINetworkSession::output(Self, &Logger) -> Unit
+pub fn MIDINetworkSession::remove_connection(Self, MIDINetworkConnection) -> Bool
+pub fn MIDINetworkSession::remove_contact(Self, MIDINetworkHost) -> Bool
+pub fn MIDINetworkSession::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MIDINetworkSession::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn MIDINetworkSession::set_connection_policy(Self, MIDINetworkConnectionPolicy) -> Unit
+pub fn MIDINetworkSession::set_enabled(Self, Bool) -> Unit
+pub fn[S : @Foundation.ToNSString] MIDINetworkSession::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MIDINetworkSession::set_version(Int64) -> Unit
+pub fn MIDINetworkSession::source_endpoint(Self) -> UInt32
+pub fn MIDINetworkSession::static_class() -> @Objc2Runtime.Class?
+pub fn MIDINetworkSession::superclass() -> @Objc2Runtime.Class
+pub fn MIDINetworkSession::tap(Self, (Self) -> Unit) -> Self
+pub fn MIDINetworkSession::to_string(Self) -> String
+pub fn MIDINetworkSession::use_stored_accessor() -> Bool
+pub fn MIDINetworkSession::version() -> Int64
+pub impl Eq for MIDINetworkSession
+pub impl Hash for MIDINetworkSession
+pub impl Show for MIDINetworkSession
+pub impl IsMIDINetworkSession for MIDINetworkSession
+pub impl @Foundation.IsNSObject for MIDINetworkSession
+pub impl @Objc2Runtime.ObjCObject for MIDINetworkSession
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct MIDINotificationMessageID(Int32)
+pub fn MIDINotificationMessageID::compare(Self, Self) -> Int32
+pub fn MIDINotificationMessageID::equal(Self, Self) -> Bool
+pub fn MIDINotificationMessageID::from_raw(Int64) -> Self
+pub fn MIDINotificationMessageID::hash(Self) -> Int32
+pub fn MIDINotificationMessageID::hash_combine(Self, Hasher) -> Unit
+pub fn MIDINotificationMessageID::msg_internal_start() -> Self
+pub fn MIDINotificationMessageID::msg_io_error() -> Self
+pub fn MIDINotificationMessageID::msg_object_added() -> Self
+pub fn MIDINotificationMessageID::msg_object_removed() -> Self
+pub fn MIDINotificationMessageID::msg_property_changed() -> Self
+pub fn MIDINotificationMessageID::msg_serial_port_owner_changed() -> Self
+pub fn MIDINotificationMessageID::msg_setup_changed() -> Self
+pub fn MIDINotificationMessageID::msg_thru_connections_changed() -> Self
+pub fn MIDINotificationMessageID::not_equal(Self, Self) -> Bool
+pub fn MIDINotificationMessageID::op_ge(Self, Self) -> Bool
+pub fn MIDINotificationMessageID::op_gt(Self, Self) -> Bool
+pub fn MIDINotificationMessageID::op_le(Self, Self) -> Bool
+pub fn MIDINotificationMessageID::op_lt(Self, Self) -> Bool
+pub fn MIDINotificationMessageID::output(Self, &Logger) -> Unit
+pub fn MIDINotificationMessageID::to_raw(Self) -> Int64
+pub fn MIDINotificationMessageID::to_repr(Self) -> @debug.Repr
+pub fn MIDINotificationMessageID::to_string(Self) -> String
+pub impl Show for MIDINotificationMessageID
+pub impl @Objc2Runtime.CEnum for MIDINotificationMessageID
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct MIDIObjectType(Int32)
+pub fn MIDIObjectType::compare(Self, Self) -> Int32
+pub fn MIDIObjectType::destination() -> Self
+pub fn MIDIObjectType::device() -> Self
+pub fn MIDIObjectType::entity() -> Self
+pub fn MIDIObjectType::equal(Self, Self) -> Bool
+pub fn MIDIObjectType::external_destination() -> Self
+pub fn MIDIObjectType::external_device() -> Self
+pub fn MIDIObjectType::external_entity() -> Self
+pub fn MIDIObjectType::external_source() -> Self
+pub fn MIDIObjectType::from_raw(Int64) -> Self
+pub fn MIDIObjectType::hash(Self) -> Int32
+pub fn MIDIObjectType::hash_combine(Self, Hasher) -> Unit
+pub fn MIDIObjectType::not_equal(Self, Self) -> Bool
+pub fn MIDIObjectType::op_ge(Self, Self) -> Bool
+pub fn MIDIObjectType::op_gt(Self, Self) -> Bool
+pub fn MIDIObjectType::op_le(Self, Self) -> Bool
+pub fn MIDIObjectType::op_lt(Self, Self) -> Bool
+pub fn MIDIObjectType::other() -> Self
+pub fn MIDIObjectType::output(Self, &Logger) -> Unit
+pub fn MIDIObjectType::source() -> Self
+pub fn MIDIObjectType::to_raw(Self) -> Int64
+pub fn MIDIObjectType::to_repr(Self) -> @debug.Repr
+pub fn MIDIObjectType::to_string(Self) -> String
+pub impl Show for MIDIObjectType
+pub impl @Objc2Runtime.CEnum for MIDIObjectType
+
+pub enum MIDIPerNoteManagementOptions {
+}
+pub fn MIDIPerNoteManagementOptions::detach() -> @Objc2Runtime.Bitflags[Self]
+pub fn MIDIPerNoteManagementOptions::reset() -> @Objc2Runtime.Bitflags[Self]
+
+pub enum MIDIProgramChangeOptions {
+}
+pub fn MIDIProgramChangeOptions::bank_valid() -> @Objc2Runtime.Bitflags[Self]
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct MIDIProtocolID(Int32)
+pub fn MIDIProtocolID::compare(Self, Self) -> Int32
+pub fn MIDIProtocolID::equal(Self, Self) -> Bool
+pub fn MIDIProtocolID::from_raw(Int64) -> Self
+pub fn MIDIProtocolID::hash(Self) -> Int32
+pub fn MIDIProtocolID::hash_combine(Self, Hasher) -> Unit
+pub fn MIDIProtocolID::k_midi_protocol_1_0() -> Self
+pub fn MIDIProtocolID::k_midi_protocol_2_0() -> Self
+pub fn MIDIProtocolID::not_equal(Self, Self) -> Bool
+pub fn MIDIProtocolID::op_ge(Self, Self) -> Bool
+pub fn MIDIProtocolID::op_gt(Self, Self) -> Bool
+pub fn MIDIProtocolID::op_le(Self, Self) -> Bool
+pub fn MIDIProtocolID::op_lt(Self, Self) -> Bool
+pub fn MIDIProtocolID::output(Self, &Logger) -> Unit
+pub fn MIDIProtocolID::to_raw(Self) -> Int64
+pub fn MIDIProtocolID::to_repr(Self) -> @debug.Repr
+pub fn MIDIProtocolID::to_string(Self) -> String
+pub impl Show for MIDIProtocolID
+pub impl @Objc2Runtime.CEnum for MIDIProtocolID
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct MIDISysExStatus(UInt32)
+pub fn MIDISysExStatus::compare(Self, Self) -> Int32
+pub fn MIDISysExStatus::complete() -> Self
+pub fn MIDISysExStatus::continue_() -> Self
+pub fn MIDISysExStatus::end() -> Self
+pub fn MIDISysExStatus::equal(Self, Self) -> Bool
+pub fn MIDISysExStatus::from_raw(Int64) -> Self
+pub fn MIDISysExStatus::hash(Self) -> Int32
+pub fn MIDISysExStatus::hash_combine(Self, Hasher) -> Unit
+pub fn MIDISysExStatus::mixed_data_set_header() -> Self
+pub fn MIDISysExStatus::mixed_data_set_payload() -> Self
+pub fn MIDISysExStatus::not_equal(Self, Self) -> Bool
+pub fn MIDISysExStatus::op_ge(Self, Self) -> Bool
+pub fn MIDISysExStatus::op_gt(Self, Self) -> Bool
+pub fn MIDISysExStatus::op_le(Self, Self) -> Bool
+pub fn MIDISysExStatus::op_lt(Self, Self) -> Bool
+pub fn MIDISysExStatus::output(Self, &Logger) -> Unit
+pub fn MIDISysExStatus::start() -> Self
+pub fn MIDISysExStatus::to_raw(Self) -> Int64
+pub fn MIDISysExStatus::to_repr(Self) -> @debug.Repr
+pub fn MIDISysExStatus::to_string(Self) -> String
+pub impl Show for MIDISysExStatus
+pub impl @Objc2Runtime.CEnum for MIDISysExStatus
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct MIDISystemStatus(UInt32)
+pub fn MIDISystemStatus::compare(Self, Self) -> Int32
+pub fn MIDISystemStatus::equal(Self, Self) -> Bool
+pub fn MIDISystemStatus::from_raw(Int64) -> Self
+pub fn MIDISystemStatus::hash(Self) -> Int32
+pub fn MIDISystemStatus::hash_combine(Self, Hasher) -> Unit
+pub fn MIDISystemStatus::not_equal(Self, Self) -> Bool
+pub fn MIDISystemStatus::op_ge(Self, Self) -> Bool
+pub fn MIDISystemStatus::op_gt(Self, Self) -> Bool
+pub fn MIDISystemStatus::op_le(Self, Self) -> Bool
+pub fn MIDISystemStatus::op_lt(Self, Self) -> Bool
+pub fn MIDISystemStatus::output(Self, &Logger) -> Unit
+pub fn MIDISystemStatus::status_active_sending() -> Self
+pub fn MIDISystemStatus::status_active_sensing() -> Self
+pub fn MIDISystemStatus::status_continue() -> Self
+pub fn MIDISystemStatus::status_end_of_exclusive() -> Self
+pub fn MIDISystemStatus::status_mtc() -> Self
+pub fn MIDISystemStatus::status_song_pos_pointer() -> Self
+pub fn MIDISystemStatus::status_song_select() -> Self
+pub fn MIDISystemStatus::status_start() -> Self
+pub fn MIDISystemStatus::status_start_of_exclusive() -> Self
+pub fn MIDISystemStatus::status_stop() -> Self
+pub fn MIDISystemStatus::status_system_reset() -> Self
+pub fn MIDISystemStatus::status_timing_clock() -> Self
+pub fn MIDISystemStatus::status_tune_request() -> Self
+pub fn MIDISystemStatus::to_raw(Self) -> Int64
+pub fn MIDISystemStatus::to_repr(Self) -> @debug.Repr
+pub fn MIDISystemStatus::to_string(Self) -> String
+pub impl Show for MIDISystemStatus
+pub impl @Objc2Runtime.CEnum for MIDISystemStatus
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct MIDITransformType(UInt16)
+pub fn MIDITransformType::add() -> Self
+pub fn MIDITransformType::compare(Self, Self) -> Int32
+pub fn MIDITransformType::equal(Self, Self) -> Bool
+pub fn MIDITransformType::filter_out() -> Self
+pub fn MIDITransformType::from_raw(Int64) -> Self
+pub fn MIDITransformType::hash(Self) -> Int32
+pub fn MIDITransformType::hash_combine(Self, Hasher) -> Unit
+pub fn MIDITransformType::map_control() -> Self
+pub fn MIDITransformType::map_value() -> Self
+pub fn MIDITransformType::max_value() -> Self
+pub fn MIDITransformType::min_value() -> Self
+pub fn MIDITransformType::none() -> Self
+pub fn MIDITransformType::not_equal(Self, Self) -> Bool
+pub fn MIDITransformType::op_ge(Self, Self) -> Bool
+pub fn MIDITransformType::op_gt(Self, Self) -> Bool
+pub fn MIDITransformType::op_le(Self, Self) -> Bool
+pub fn MIDITransformType::op_lt(Self, Self) -> Bool
+pub fn MIDITransformType::output(Self, &Logger) -> Unit
+pub fn MIDITransformType::scale() -> Self
+pub fn MIDITransformType::to_raw(Self) -> Int64
+pub fn MIDITransformType::to_repr(Self) -> @debug.Repr
+pub fn MIDITransformType::to_string(Self) -> String
+pub impl Show for MIDITransformType
+pub impl @Objc2Runtime.CEnum for MIDITransformType
+
+pub struct MIDIUMPCIProfile(@Objc2Runtime.Object)
+pub fn MIDIUMPCIProfile::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPCIProfile::access_instance_variables_directly_available() -> Bool
+pub fn MIDIUMPCIProfile::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MIDIUMPCIProfile::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPCIProfile::alloc_available() -> Bool
+pub fn MIDIUMPCIProfile::as_midiumpciprofile(Self) -> Self
+pub fn MIDIUMPCIProfile::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MIDIUMPCIProfile::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MIDIUMPCIProfile::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPCIProfile::automatically_notifies_observers_for_key_available() -> Bool
+pub fn MIDIUMPCIProfile::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPCIProfile::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn MIDIUMPCIProfile::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPCIProfile::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] MIDIUMPCIProfile::cast(S) -> Self?
+pub fn MIDIUMPCIProfile::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPCIProfile::class_available() -> Bool
+pub fn MIDIUMPCIProfile::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPCIProfile::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn MIDIUMPCIProfile::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPCIProfile::class_for_keyed_unarchiver_available() -> Bool
+pub fn MIDIUMPCIProfile::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPCIProfile::conforms_to_protocol_available() -> Bool
+pub fn MIDIUMPCIProfile::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPCIProfile::debug_description_available() -> Bool
+pub fn MIDIUMPCIProfile::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPCIProfile::description_available() -> Bool
+pub fn MIDIUMPCIProfile::enabled_channel_count(Self) -> UInt16 raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPCIProfile::enabled_channel_count_available() -> Bool
+pub fn MIDIUMPCIProfile::equal(Self, Self) -> Bool
+pub fn MIDIUMPCIProfile::first_channel(Self) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPCIProfile::first_channel_available() -> Bool
+pub fn MIDIUMPCIProfile::from_object(@Objc2Runtime.Object) -> Self
+pub fn MIDIUMPCIProfile::group_offset(Self) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPCIProfile::group_offset_available() -> Bool
+pub fn MIDIUMPCIProfile::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPCIProfile::hash_available() -> Bool
+pub fn MIDIUMPCIProfile::hash_combine(Self, Hasher) -> Unit
+pub fn MIDIUMPCIProfile::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPCIProfile::initialize_available() -> Bool
+pub fn MIDIUMPCIProfile::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPCIProfile::instance_method_signature_for_selector_available() -> Bool
+pub fn MIDIUMPCIProfile::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPCIProfile::instances_respond_to_selector_available() -> Bool
+pub fn MIDIUMPCIProfile::is_enabled(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPCIProfile::is_enabled_available() -> Bool
+pub fn MIDIUMPCIProfile::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPCIProfile::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] MIDIUMPCIProfile::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPCIProfile::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn MIDIUMPCIProfile::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPCIProfile::load_available() -> Bool
+pub fn MIDIUMPCIProfile::name(Self) -> String raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPCIProfile::name_available() -> Bool
+pub fn MIDIUMPCIProfile::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPCIProfile::new_available() -> Bool
+pub fn MIDIUMPCIProfile::not_equal(Self, Self) -> Bool
+pub fn MIDIUMPCIProfile::output(Self, &Logger) -> Unit
+pub fn MIDIUMPCIProfile::profile_type(Self) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPCIProfile::profile_type_available() -> Bool
+pub fn MIDIUMPCIProfile::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPCIProfile::resolve_class_method_available() -> Bool
+pub fn MIDIUMPCIProfile::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPCIProfile::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] MIDIUMPCIProfile::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPCIProfile::set_keys_available() -> Bool
+pub fn MIDIUMPCIProfile::set_profile_state(Self, Bool, enabled_channel_count~ : UInt16) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPCIProfile::set_profile_state_available() -> Bool
+pub fn MIDIUMPCIProfile::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPCIProfile::set_version_available() -> Bool
+pub fn MIDIUMPCIProfile::static_class() -> @Objc2Runtime.Class?
+pub fn MIDIUMPCIProfile::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPCIProfile::superclass_available() -> Bool
+pub fn MIDIUMPCIProfile::tap(Self, (Self) -> Unit) -> Self
+pub fn MIDIUMPCIProfile::to_string(Self) -> String
+pub fn MIDIUMPCIProfile::total_channel_count(Self) -> UInt16 raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPCIProfile::total_channel_count_available() -> Bool
+pub fn MIDIUMPCIProfile::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPCIProfile::use_stored_accessor_available() -> Bool
+pub fn MIDIUMPCIProfile::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPCIProfile::version_available() -> Bool
+pub impl Eq for MIDIUMPCIProfile
+pub impl Hash for MIDIUMPCIProfile
+pub impl Show for MIDIUMPCIProfile
+pub impl IsMIDIUMPCIProfile for MIDIUMPCIProfile
+pub impl @Foundation.IsNSObject for MIDIUMPCIProfile
+pub impl @Objc2Runtime.ObjCObject for MIDIUMPCIProfile
+
+pub struct MIDIUMPEndpoint(@Objc2Runtime.Object)
+pub fn MIDIUMPEndpoint::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPEndpoint::access_instance_variables_directly_available() -> Bool
+pub fn MIDIUMPEndpoint::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MIDIUMPEndpoint::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPEndpoint::alloc_available() -> Bool
+pub fn MIDIUMPEndpoint::as_midiumpendpoint(Self) -> Self
+pub fn MIDIUMPEndpoint::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MIDIUMPEndpoint::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MIDIUMPEndpoint::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPEndpoint::automatically_notifies_observers_for_key_available() -> Bool
+pub fn MIDIUMPEndpoint::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPEndpoint::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn MIDIUMPEndpoint::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPEndpoint::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] MIDIUMPEndpoint::cast(S) -> Self?
+pub fn MIDIUMPEndpoint::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPEndpoint::class_available() -> Bool
+pub fn MIDIUMPEndpoint::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPEndpoint::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn MIDIUMPEndpoint::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPEndpoint::class_for_keyed_unarchiver_available() -> Bool
+pub fn MIDIUMPEndpoint::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPEndpoint::conforms_to_protocol_available() -> Bool
+pub fn MIDIUMPEndpoint::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPEndpoint::debug_description_available() -> Bool
+pub fn MIDIUMPEndpoint::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPEndpoint::description_available() -> Bool
+pub fn MIDIUMPEndpoint::device_info(Self) -> MIDI2DeviceInfo raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPEndpoint::device_info_available() -> Bool
+pub fn MIDIUMPEndpoint::endpoint_type(Self) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPEndpoint::endpoint_type_available() -> Bool
+pub fn MIDIUMPEndpoint::equal(Self, Self) -> Bool
+pub fn MIDIUMPEndpoint::from_object(@Objc2Runtime.Object) -> Self
+pub fn MIDIUMPEndpoint::function_blocks(Self) -> @Foundation.NSArrayOf[MIDIUMPFunctionBlock] raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPEndpoint::function_blocks_available() -> Bool
+pub fn MIDIUMPEndpoint::has_jrts_receive_capability(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPEndpoint::has_jrts_receive_capability_available() -> Bool
+pub fn MIDIUMPEndpoint::has_jrts_transmit_capability(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPEndpoint::has_jrts_transmit_capability_available() -> Bool
+pub fn MIDIUMPEndpoint::has_static_function_blocks(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPEndpoint::has_static_function_blocks_available() -> Bool
+pub fn MIDIUMPEndpoint::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPEndpoint::hash_available() -> Bool
+pub fn MIDIUMPEndpoint::hash_combine(Self, Hasher) -> Unit
+pub fn MIDIUMPEndpoint::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPEndpoint::initialize_available() -> Bool
+pub fn MIDIUMPEndpoint::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPEndpoint::instance_method_signature_for_selector_available() -> Bool
+pub fn MIDIUMPEndpoint::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPEndpoint::instances_respond_to_selector_available() -> Bool
+pub fn MIDIUMPEndpoint::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPEndpoint::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] MIDIUMPEndpoint::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPEndpoint::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn MIDIUMPEndpoint::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPEndpoint::load_available() -> Bool
+pub fn MIDIUMPEndpoint::midi_destination(Self) -> UInt32 raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPEndpoint::midi_destination_available() -> Bool
+pub fn MIDIUMPEndpoint::midi_protocol(Self) -> MIDIProtocolID raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPEndpoint::midi_protocol_available() -> Bool
+pub fn MIDIUMPEndpoint::midi_source(Self) -> UInt32 raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPEndpoint::midi_source_available() -> Bool
+pub fn MIDIUMPEndpoint::name(Self) -> String raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPEndpoint::name_available() -> Bool
+pub fn MIDIUMPEndpoint::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPEndpoint::new_available() -> Bool
+pub fn MIDIUMPEndpoint::not_equal(Self, Self) -> Bool
+pub fn MIDIUMPEndpoint::output(Self, &Logger) -> Unit
+pub fn MIDIUMPEndpoint::product_instance_id(Self) -> String raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPEndpoint::product_instance_id_available() -> Bool
+pub fn MIDIUMPEndpoint::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPEndpoint::resolve_class_method_available() -> Bool
+pub fn MIDIUMPEndpoint::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPEndpoint::resolve_instance_method_available() -> Bool
+pub fn MIDIUMPEndpoint::set_function_blocks(Self, @Foundation.NSArrayOf[MIDIUMPFunctionBlock]) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPEndpoint::set_function_blocks_available() -> Bool
+pub fn[S : @Foundation.ToNSString] MIDIUMPEndpoint::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPEndpoint::set_keys_available() -> Bool
+pub fn MIDIUMPEndpoint::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPEndpoint::set_version_available() -> Bool
+pub fn MIDIUMPEndpoint::static_class() -> @Objc2Runtime.Class?
+pub fn MIDIUMPEndpoint::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPEndpoint::superclass_available() -> Bool
+pub fn MIDIUMPEndpoint::supported_midi_protocols(Self) -> @Objc2Runtime.Bitflags[MIDIUMPProtocolOptions] raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPEndpoint::supported_midi_protocols_available() -> Bool
+pub fn MIDIUMPEndpoint::tap(Self, (Self) -> Unit) -> Self
+pub fn MIDIUMPEndpoint::to_string(Self) -> String
+pub fn MIDIUMPEndpoint::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPEndpoint::use_stored_accessor_available() -> Bool
+pub fn MIDIUMPEndpoint::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPEndpoint::version_available() -> Bool
+pub impl Eq for MIDIUMPEndpoint
+pub impl Hash for MIDIUMPEndpoint
+pub impl Show for MIDIUMPEndpoint
+pub impl IsMIDIUMPEndpoint for MIDIUMPEndpoint
+pub impl @Foundation.IsNSObject for MIDIUMPEndpoint
+pub impl @Objc2Runtime.ObjCObject for MIDIUMPEndpoint
+
+pub struct MIDIUMPEndpointManager(@Objc2Runtime.Object)
+pub fn MIDIUMPEndpointManager::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPEndpointManager::access_instance_variables_directly_available() -> Bool
+pub fn MIDIUMPEndpointManager::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MIDIUMPEndpointManager::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPEndpointManager::alloc_available() -> Bool
+pub fn MIDIUMPEndpointManager::as_midiumpendpointmanager(Self) -> Self
+pub fn MIDIUMPEndpointManager::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MIDIUMPEndpointManager::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MIDIUMPEndpointManager::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPEndpointManager::automatically_notifies_observers_for_key_available() -> Bool
+pub fn MIDIUMPEndpointManager::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPEndpointManager::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn MIDIUMPEndpointManager::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPEndpointManager::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] MIDIUMPEndpointManager::cast(S) -> Self?
+pub fn MIDIUMPEndpointManager::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPEndpointManager::class_available() -> Bool
+pub fn MIDIUMPEndpointManager::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPEndpointManager::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn MIDIUMPEndpointManager::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPEndpointManager::class_for_keyed_unarchiver_available() -> Bool
+pub fn MIDIUMPEndpointManager::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPEndpointManager::conforms_to_protocol_available() -> Bool
+pub fn MIDIUMPEndpointManager::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPEndpointManager::debug_description_available() -> Bool
+pub fn MIDIUMPEndpointManager::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPEndpointManager::description_available() -> Bool
+pub fn MIDIUMPEndpointManager::equal(Self, Self) -> Bool
+pub fn MIDIUMPEndpointManager::from_object(@Objc2Runtime.Object) -> Self
+pub fn MIDIUMPEndpointManager::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPEndpointManager::hash_available() -> Bool
+pub fn MIDIUMPEndpointManager::hash_combine(Self, Hasher) -> Unit
+pub fn MIDIUMPEndpointManager::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPEndpointManager::init_available() -> Bool
+pub fn MIDIUMPEndpointManager::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPEndpointManager::initialize_available() -> Bool
+pub fn MIDIUMPEndpointManager::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPEndpointManager::instance_method_signature_for_selector_available() -> Bool
+pub fn MIDIUMPEndpointManager::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPEndpointManager::instances_respond_to_selector_available() -> Bool
+pub fn MIDIUMPEndpointManager::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPEndpointManager::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] MIDIUMPEndpointManager::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPEndpointManager::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn MIDIUMPEndpointManager::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPEndpointManager::load_available() -> Bool
+pub fn MIDIUMPEndpointManager::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPEndpointManager::new_available() -> Bool
+pub fn MIDIUMPEndpointManager::not_equal(Self, Self) -> Bool
+pub fn MIDIUMPEndpointManager::output(Self, &Logger) -> Unit
+pub fn MIDIUMPEndpointManager::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPEndpointManager::resolve_class_method_available() -> Bool
+pub fn MIDIUMPEndpointManager::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPEndpointManager::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] MIDIUMPEndpointManager::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPEndpointManager::set_keys_available() -> Bool
+pub fn MIDIUMPEndpointManager::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPEndpointManager::set_version_available() -> Bool
+pub fn MIDIUMPEndpointManager::shared_instance() -> Self raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPEndpointManager::shared_instance_available() -> Bool
+pub fn MIDIUMPEndpointManager::static_class() -> @Objc2Runtime.Class?
+pub fn MIDIUMPEndpointManager::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPEndpointManager::superclass_available() -> Bool
+pub fn MIDIUMPEndpointManager::tap(Self, (Self) -> Unit) -> Self
+pub fn MIDIUMPEndpointManager::to_string(Self) -> String
+pub fn MIDIUMPEndpointManager::ump_endpoints(Self) -> @Foundation.NSArrayOf[MIDIUMPEndpoint] raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPEndpointManager::ump_endpoints_available() -> Bool
+pub fn MIDIUMPEndpointManager::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPEndpointManager::use_stored_accessor_available() -> Bool
+pub fn MIDIUMPEndpointManager::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPEndpointManager::version_available() -> Bool
+pub impl Eq for MIDIUMPEndpointManager
+pub impl Hash for MIDIUMPEndpointManager
+pub impl Show for MIDIUMPEndpointManager
+pub impl IsMIDIUMPEndpointManager for MIDIUMPEndpointManager
+pub impl @Foundation.IsNSObject for MIDIUMPEndpointManager
+pub impl @Objc2Runtime.ObjCObject for MIDIUMPEndpointManager
+
+pub struct MIDIUMPFunctionBlock(@Objc2Runtime.Object)
+pub fn MIDIUMPFunctionBlock::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPFunctionBlock::access_instance_variables_directly_available() -> Bool
+pub fn MIDIUMPFunctionBlock::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MIDIUMPFunctionBlock::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPFunctionBlock::alloc_available() -> Bool
+pub fn MIDIUMPFunctionBlock::as_midiumpfunctionblock(Self) -> Self
+pub fn MIDIUMPFunctionBlock::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MIDIUMPFunctionBlock::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MIDIUMPFunctionBlock::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPFunctionBlock::automatically_notifies_observers_for_key_available() -> Bool
+pub fn MIDIUMPFunctionBlock::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPFunctionBlock::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn MIDIUMPFunctionBlock::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPFunctionBlock::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] MIDIUMPFunctionBlock::cast(S) -> Self?
+pub fn MIDIUMPFunctionBlock::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPFunctionBlock::class_available() -> Bool
+pub fn MIDIUMPFunctionBlock::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPFunctionBlock::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn MIDIUMPFunctionBlock::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPFunctionBlock::class_for_keyed_unarchiver_available() -> Bool
+pub fn MIDIUMPFunctionBlock::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPFunctionBlock::conforms_to_protocol_available() -> Bool
+pub fn MIDIUMPFunctionBlock::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPFunctionBlock::debug_description_available() -> Bool
+pub fn MIDIUMPFunctionBlock::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPFunctionBlock::description_available() -> Bool
+pub fn MIDIUMPFunctionBlock::direction(Self) -> MIDIUMPFunctionBlockDirection raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPFunctionBlock::direction_available() -> Bool
+pub fn MIDIUMPFunctionBlock::equal(Self, Self) -> Bool
+pub fn MIDIUMPFunctionBlock::first_group(Self) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPFunctionBlock::first_group_available() -> Bool
+pub fn MIDIUMPFunctionBlock::from_object(@Objc2Runtime.Object) -> Self
+pub fn MIDIUMPFunctionBlock::function_block_id(Self) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPFunctionBlock::function_block_id_available() -> Bool
+pub fn MIDIUMPFunctionBlock::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPFunctionBlock::hash_available() -> Bool
+pub fn MIDIUMPFunctionBlock::hash_combine(Self, Hasher) -> Unit
+pub fn MIDIUMPFunctionBlock::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPFunctionBlock::initialize_available() -> Bool
+pub fn MIDIUMPFunctionBlock::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPFunctionBlock::instance_method_signature_for_selector_available() -> Bool
+pub fn MIDIUMPFunctionBlock::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPFunctionBlock::instances_respond_to_selector_available() -> Bool
+pub fn MIDIUMPFunctionBlock::is_enabled(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPFunctionBlock::is_enabled_available() -> Bool
+pub fn MIDIUMPFunctionBlock::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPFunctionBlock::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] MIDIUMPFunctionBlock::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPFunctionBlock::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn MIDIUMPFunctionBlock::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPFunctionBlock::load_available() -> Bool
+pub fn MIDIUMPFunctionBlock::max_sys_ex8_streams(Self) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPFunctionBlock::max_sys_ex8_streams_available() -> Bool
+pub fn MIDIUMPFunctionBlock::midi1_info(Self) -> MIDIUMPFunctionBlockMIDI1Info raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPFunctionBlock::midi1_info_available() -> Bool
+pub fn MIDIUMPFunctionBlock::midi_ci_device(Self) -> MIDICIDevice? raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPFunctionBlock::midi_ci_device_available() -> Bool
+pub fn MIDIUMPFunctionBlock::name(Self) -> String raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPFunctionBlock::name_available() -> Bool
+pub fn MIDIUMPFunctionBlock::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPFunctionBlock::new_available() -> Bool
+pub fn MIDIUMPFunctionBlock::not_equal(Self, Self) -> Bool
+pub fn MIDIUMPFunctionBlock::output(Self, &Logger) -> Unit
+pub fn MIDIUMPFunctionBlock::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPFunctionBlock::resolve_class_method_available() -> Bool
+pub fn MIDIUMPFunctionBlock::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPFunctionBlock::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] MIDIUMPFunctionBlock::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPFunctionBlock::set_keys_available() -> Bool
+pub fn MIDIUMPFunctionBlock::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPFunctionBlock::set_version_available() -> Bool
+pub fn MIDIUMPFunctionBlock::static_class() -> @Objc2Runtime.Class?
+pub fn MIDIUMPFunctionBlock::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPFunctionBlock::superclass_available() -> Bool
+pub fn MIDIUMPFunctionBlock::tap(Self, (Self) -> Unit) -> Self
+pub fn MIDIUMPFunctionBlock::to_string(Self) -> String
+pub fn MIDIUMPFunctionBlock::total_groups_spanned(Self) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPFunctionBlock::total_groups_spanned_available() -> Bool
+pub fn MIDIUMPFunctionBlock::ui_hint(Self) -> MIDIUMPFunctionBlockUIHint raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPFunctionBlock::ui_hint_available() -> Bool
+pub fn MIDIUMPFunctionBlock::ump_endpoint(Self) -> MIDIUMPEndpoint? raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPFunctionBlock::ump_endpoint_available() -> Bool
+pub fn MIDIUMPFunctionBlock::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPFunctionBlock::use_stored_accessor_available() -> Bool
+pub fn MIDIUMPFunctionBlock::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPFunctionBlock::version_available() -> Bool
+pub impl Eq for MIDIUMPFunctionBlock
+pub impl Hash for MIDIUMPFunctionBlock
+pub impl Show for MIDIUMPFunctionBlock
+pub impl IsMIDIUMPFunctionBlock for MIDIUMPFunctionBlock
+pub impl @Foundation.IsNSObject for MIDIUMPFunctionBlock
+pub impl @Objc2Runtime.ObjCObject for MIDIUMPFunctionBlock
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct MIDIUMPFunctionBlockDirection(Int32)
+pub fn MIDIUMPFunctionBlockDirection::bidirectional() -> Self
+pub fn MIDIUMPFunctionBlockDirection::compare(Self, Self) -> Int32
+pub fn MIDIUMPFunctionBlockDirection::equal(Self, Self) -> Bool
+pub fn MIDIUMPFunctionBlockDirection::from_raw(Int64) -> Self
+pub fn MIDIUMPFunctionBlockDirection::hash(Self) -> Int32
+pub fn MIDIUMPFunctionBlockDirection::hash_combine(Self, Hasher) -> Unit
+pub fn MIDIUMPFunctionBlockDirection::input() -> Self
+pub fn MIDIUMPFunctionBlockDirection::not_equal(Self, Self) -> Bool
+pub fn MIDIUMPFunctionBlockDirection::op_ge(Self, Self) -> Bool
+pub fn MIDIUMPFunctionBlockDirection::op_gt(Self, Self) -> Bool
+pub fn MIDIUMPFunctionBlockDirection::op_le(Self, Self) -> Bool
+pub fn MIDIUMPFunctionBlockDirection::op_lt(Self, Self) -> Bool
+pub fn MIDIUMPFunctionBlockDirection::output(Self, &Logger) -> Unit
+pub fn MIDIUMPFunctionBlockDirection::output_2() -> Self
+pub fn MIDIUMPFunctionBlockDirection::to_raw(Self) -> Int64
+pub fn MIDIUMPFunctionBlockDirection::to_repr(Self) -> @debug.Repr
+pub fn MIDIUMPFunctionBlockDirection::to_string(Self) -> String
+pub fn MIDIUMPFunctionBlockDirection::unknown() -> Self
+pub impl Show for MIDIUMPFunctionBlockDirection
+pub impl @Objc2Runtime.CEnum for MIDIUMPFunctionBlockDirection
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct MIDIUMPFunctionBlockMIDI1Info(Int32)
+pub fn MIDIUMPFunctionBlockMIDI1Info::compare(Self, Self) -> Int32
+pub fn MIDIUMPFunctionBlockMIDI1Info::equal(Self, Self) -> Bool
+pub fn MIDIUMPFunctionBlockMIDI1Info::from_raw(Int64) -> Self
+pub fn MIDIUMPFunctionBlockMIDI1Info::hash(Self) -> Int32
+pub fn MIDIUMPFunctionBlockMIDI1Info::hash_combine(Self, Hasher) -> Unit
+pub fn MIDIUMPFunctionBlockMIDI1Info::not_equal(Self, Self) -> Bool
+pub fn MIDIUMPFunctionBlockMIDI1Info::not_midi1() -> Self
+pub fn MIDIUMPFunctionBlockMIDI1Info::op_ge(Self, Self) -> Bool
+pub fn MIDIUMPFunctionBlockMIDI1Info::op_gt(Self, Self) -> Bool
+pub fn MIDIUMPFunctionBlockMIDI1Info::op_le(Self, Self) -> Bool
+pub fn MIDIUMPFunctionBlockMIDI1Info::op_lt(Self, Self) -> Bool
+pub fn MIDIUMPFunctionBlockMIDI1Info::output(Self, &Logger) -> Unit
+pub fn MIDIUMPFunctionBlockMIDI1Info::restricted_bandwidth() -> Self
+pub fn MIDIUMPFunctionBlockMIDI1Info::to_raw(Self) -> Int64
+pub fn MIDIUMPFunctionBlockMIDI1Info::to_repr(Self) -> @debug.Repr
+pub fn MIDIUMPFunctionBlockMIDI1Info::to_string(Self) -> String
+pub fn MIDIUMPFunctionBlockMIDI1Info::unrestricted_bandwidth() -> Self
+pub impl Show for MIDIUMPFunctionBlockMIDI1Info
+pub impl @Objc2Runtime.CEnum for MIDIUMPFunctionBlockMIDI1Info
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct MIDIUMPFunctionBlockUIHint(Int32)
+pub fn MIDIUMPFunctionBlockUIHint::compare(Self, Self) -> Int32
+pub fn MIDIUMPFunctionBlockUIHint::equal(Self, Self) -> Bool
+pub fn MIDIUMPFunctionBlockUIHint::from_raw(Int64) -> Self
+pub fn MIDIUMPFunctionBlockUIHint::hash(Self) -> Int32
+pub fn MIDIUMPFunctionBlockUIHint::hash_combine(Self, Hasher) -> Unit
+pub fn MIDIUMPFunctionBlockUIHint::not_equal(Self, Self) -> Bool
+pub fn MIDIUMPFunctionBlockUIHint::op_ge(Self, Self) -> Bool
+pub fn MIDIUMPFunctionBlockUIHint::op_gt(Self, Self) -> Bool
+pub fn MIDIUMPFunctionBlockUIHint::op_le(Self, Self) -> Bool
+pub fn MIDIUMPFunctionBlockUIHint::op_lt(Self, Self) -> Bool
+pub fn MIDIUMPFunctionBlockUIHint::output(Self, &Logger) -> Unit
+pub fn MIDIUMPFunctionBlockUIHint::receiver() -> Self
+pub fn MIDIUMPFunctionBlockUIHint::sender() -> Self
+pub fn MIDIUMPFunctionBlockUIHint::sender_receiver() -> Self
+pub fn MIDIUMPFunctionBlockUIHint::to_raw(Self) -> Int64
+pub fn MIDIUMPFunctionBlockUIHint::to_repr(Self) -> @debug.Repr
+pub fn MIDIUMPFunctionBlockUIHint::to_string(Self) -> String
+pub fn MIDIUMPFunctionBlockUIHint::unknown() -> Self
+pub impl Show for MIDIUMPFunctionBlockUIHint
+pub impl @Objc2Runtime.CEnum for MIDIUMPFunctionBlockUIHint
+
+pub struct MIDIUMPMutableEndpoint(@Objc2Runtime.Object)
+pub fn MIDIUMPMutableEndpoint::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPMutableEndpoint::access_instance_variables_directly_available() -> Bool
+pub fn MIDIUMPMutableEndpoint::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MIDIUMPMutableEndpoint::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPMutableEndpoint::alloc_available() -> Bool
+pub fn MIDIUMPMutableEndpoint::as_midiumpendpoint(Self) -> MIDIUMPEndpoint
+pub fn MIDIUMPMutableEndpoint::as_midiumpmutableendpoint(Self) -> Self
+pub fn MIDIUMPMutableEndpoint::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MIDIUMPMutableEndpoint::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MIDIUMPMutableEndpoint::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPMutableEndpoint::automatically_notifies_observers_for_key_available() -> Bool
+pub fn MIDIUMPMutableEndpoint::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPMutableEndpoint::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn MIDIUMPMutableEndpoint::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPMutableEndpoint::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] MIDIUMPMutableEndpoint::cast(S) -> Self?
+pub fn MIDIUMPMutableEndpoint::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPMutableEndpoint::class_available() -> Bool
+pub fn MIDIUMPMutableEndpoint::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPMutableEndpoint::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn MIDIUMPMutableEndpoint::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPMutableEndpoint::class_for_keyed_unarchiver_available() -> Bool
+pub fn MIDIUMPMutableEndpoint::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPMutableEndpoint::conforms_to_protocol_available() -> Bool
+pub fn MIDIUMPMutableEndpoint::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPMutableEndpoint::debug_description_available() -> Bool
+pub fn MIDIUMPMutableEndpoint::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPMutableEndpoint::description_available() -> Bool
+pub fn MIDIUMPMutableEndpoint::equal(Self, Self) -> Bool
+pub fn MIDIUMPMutableEndpoint::from_object(@Objc2Runtime.Object) -> Self
+pub fn MIDIUMPMutableEndpoint::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPMutableEndpoint::hash_available() -> Bool
+pub fn MIDIUMPMutableEndpoint::hash_combine(Self, Hasher) -> Unit
+pub fn MIDIUMPMutableEndpoint::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPMutableEndpoint::init_available() -> Bool
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] MIDIUMPMutableEndpoint::init_with_name(Self, S, device_info~ : MIDI2DeviceInfo, product_instance_id~ : S2, midi_protocol~ : MIDIProtocolID, destination_callback~ : (@Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit) -> Self? raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] MIDIUMPMutableEndpoint::init_with_name_raw(Self, S, device_info~ : MIDI2DeviceInfo, product_instance_id~ : S2, midi_protocol~ : MIDIProtocolID, destination_callback~ : @Objc2Runtime.Block) -> Self? raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPMutableEndpoint::init_with_name_raw_available() -> Bool
+pub fn MIDIUMPMutableEndpoint::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPMutableEndpoint::initialize_available() -> Bool
+pub fn MIDIUMPMutableEndpoint::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPMutableEndpoint::instance_method_signature_for_selector_available() -> Bool
+pub fn MIDIUMPMutableEndpoint::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPMutableEndpoint::instances_respond_to_selector_available() -> Bool
+pub fn MIDIUMPMutableEndpoint::is_enabled(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPMutableEndpoint::is_enabled_available() -> Bool
+pub fn MIDIUMPMutableEndpoint::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPMutableEndpoint::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] MIDIUMPMutableEndpoint::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPMutableEndpoint::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn MIDIUMPMutableEndpoint::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPMutableEndpoint::load_available() -> Bool
+pub fn MIDIUMPMutableEndpoint::mutable_function_blocks(Self) -> @Foundation.NSArrayOf[MIDIUMPMutableFunctionBlock] raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPMutableEndpoint::mutable_function_blocks_available() -> Bool
+pub fn MIDIUMPMutableEndpoint::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPMutableEndpoint::new_available() -> Bool
+pub fn MIDIUMPMutableEndpoint::not_equal(Self, Self) -> Bool
+pub fn MIDIUMPMutableEndpoint::output(Self, &Logger) -> Unit
+pub fn MIDIUMPMutableEndpoint::register_function_blocks(Self, @Foundation.NSArrayOf[MIDIUMPMutableFunctionBlock], mark_as_static~ : Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPMutableEndpoint::register_function_blocks_available() -> Bool
+pub fn MIDIUMPMutableEndpoint::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPMutableEndpoint::resolve_class_method_available() -> Bool
+pub fn MIDIUMPMutableEndpoint::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPMutableEndpoint::resolve_instance_method_available() -> Bool
+pub fn MIDIUMPMutableEndpoint::set_enabled(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPMutableEndpoint::set_enabled_available() -> Bool
+pub fn[S : @Foundation.ToNSString] MIDIUMPMutableEndpoint::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPMutableEndpoint::set_keys_available() -> Bool
+pub fn MIDIUMPMutableEndpoint::set_mutable_function_blocks(Self, @Foundation.NSArrayOf[MIDIUMPMutableFunctionBlock]) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPMutableEndpoint::set_mutable_function_blocks_available() -> Bool
+pub fn[S : @Foundation.ToNSString] MIDIUMPMutableEndpoint::set_name(Self, S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPMutableEndpoint::set_name_available() -> Bool
+pub fn MIDIUMPMutableEndpoint::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPMutableEndpoint::set_version_available() -> Bool
+pub fn MIDIUMPMutableEndpoint::static_class() -> @Objc2Runtime.Class?
+pub fn MIDIUMPMutableEndpoint::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPMutableEndpoint::superclass_available() -> Bool
+pub fn MIDIUMPMutableEndpoint::tap(Self, (Self) -> Unit) -> Self
+pub fn MIDIUMPMutableEndpoint::to_string(Self) -> String
+pub fn MIDIUMPMutableEndpoint::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPMutableEndpoint::use_stored_accessor_available() -> Bool
+pub fn MIDIUMPMutableEndpoint::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPMutableEndpoint::version_available() -> Bool
+pub impl Eq for MIDIUMPMutableEndpoint
+pub impl Hash for MIDIUMPMutableEndpoint
+pub impl Show for MIDIUMPMutableEndpoint
+pub impl IsMIDIUMPEndpoint for MIDIUMPMutableEndpoint
+pub impl IsMIDIUMPMutableEndpoint for MIDIUMPMutableEndpoint
+pub impl @Foundation.IsNSObject for MIDIUMPMutableEndpoint
+pub impl @Objc2Runtime.ObjCObject for MIDIUMPMutableEndpoint
+
+pub struct MIDIUMPMutableFunctionBlock(@Objc2Runtime.Object)
+pub fn MIDIUMPMutableFunctionBlock::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPMutableFunctionBlock::access_instance_variables_directly_available() -> Bool
+pub fn MIDIUMPMutableFunctionBlock::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MIDIUMPMutableFunctionBlock::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPMutableFunctionBlock::alloc_available() -> Bool
+pub fn MIDIUMPMutableFunctionBlock::as_midiumpfunctionblock(Self) -> MIDIUMPFunctionBlock
+pub fn MIDIUMPMutableFunctionBlock::as_midiumpmutablefunctionblock(Self) -> Self
+pub fn MIDIUMPMutableFunctionBlock::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MIDIUMPMutableFunctionBlock::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MIDIUMPMutableFunctionBlock::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPMutableFunctionBlock::automatically_notifies_observers_for_key_available() -> Bool
+pub fn MIDIUMPMutableFunctionBlock::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPMutableFunctionBlock::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn MIDIUMPMutableFunctionBlock::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPMutableFunctionBlock::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] MIDIUMPMutableFunctionBlock::cast(S) -> Self?
+pub fn MIDIUMPMutableFunctionBlock::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPMutableFunctionBlock::class_available() -> Bool
+pub fn MIDIUMPMutableFunctionBlock::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPMutableFunctionBlock::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn MIDIUMPMutableFunctionBlock::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPMutableFunctionBlock::class_for_keyed_unarchiver_available() -> Bool
+pub fn MIDIUMPMutableFunctionBlock::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPMutableFunctionBlock::conforms_to_protocol_available() -> Bool
+pub fn MIDIUMPMutableFunctionBlock::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPMutableFunctionBlock::debug_description_available() -> Bool
+pub fn MIDIUMPMutableFunctionBlock::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPMutableFunctionBlock::description_available() -> Bool
+pub fn MIDIUMPMutableFunctionBlock::equal(Self, Self) -> Bool
+pub fn MIDIUMPMutableFunctionBlock::from_object(@Objc2Runtime.Object) -> Self
+pub fn MIDIUMPMutableFunctionBlock::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPMutableFunctionBlock::hash_available() -> Bool
+pub fn MIDIUMPMutableFunctionBlock::hash_combine(Self, Hasher) -> Unit
+pub fn[S : @Foundation.ToNSString] MIDIUMPMutableFunctionBlock::init_with_name(Self, S, direction~ : MIDIUMPFunctionBlockDirection, first_group~ : Int32, total_groups_spanned~ : Int32, max_sys_ex8_streams~ : Int32, midi1_info~ : MIDIUMPFunctionBlockMIDI1Info, ui_hint~ : MIDIUMPFunctionBlockUIHint, is_enabled~ : Bool) -> Self? raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPMutableFunctionBlock::init_with_name_available() -> Bool
+pub fn MIDIUMPMutableFunctionBlock::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPMutableFunctionBlock::initialize_available() -> Bool
+pub fn MIDIUMPMutableFunctionBlock::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPMutableFunctionBlock::instance_method_signature_for_selector_available() -> Bool
+pub fn MIDIUMPMutableFunctionBlock::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPMutableFunctionBlock::instances_respond_to_selector_available() -> Bool
+pub fn MIDIUMPMutableFunctionBlock::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPMutableFunctionBlock::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] MIDIUMPMutableFunctionBlock::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPMutableFunctionBlock::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn MIDIUMPMutableFunctionBlock::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPMutableFunctionBlock::load_available() -> Bool
+pub fn MIDIUMPMutableFunctionBlock::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPMutableFunctionBlock::new_available() -> Bool
+pub fn MIDIUMPMutableFunctionBlock::not_equal(Self, Self) -> Bool
+pub fn MIDIUMPMutableFunctionBlock::output(Self, &Logger) -> Unit
+pub fn MIDIUMPMutableFunctionBlock::reconfigure_with_first_group(Self, Int32, direction~ : MIDIUMPFunctionBlockDirection, midi1_info~ : MIDIUMPFunctionBlockMIDI1Info, ui_hint~ : MIDIUMPFunctionBlockUIHint) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPMutableFunctionBlock::reconfigure_with_first_group_available() -> Bool
+pub fn MIDIUMPMutableFunctionBlock::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPMutableFunctionBlock::resolve_class_method_available() -> Bool
+pub fn MIDIUMPMutableFunctionBlock::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPMutableFunctionBlock::resolve_instance_method_available() -> Bool
+pub fn MIDIUMPMutableFunctionBlock::set_enabled(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPMutableFunctionBlock::set_enabled_available() -> Bool
+pub fn[S : @Foundation.ToNSString] MIDIUMPMutableFunctionBlock::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPMutableFunctionBlock::set_keys_available() -> Bool
+pub fn[S : @Foundation.ToNSString] MIDIUMPMutableFunctionBlock::set_name(Self, S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPMutableFunctionBlock::set_name_available() -> Bool
+pub fn MIDIUMPMutableFunctionBlock::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPMutableFunctionBlock::set_version_available() -> Bool
+pub fn MIDIUMPMutableFunctionBlock::static_class() -> @Objc2Runtime.Class?
+pub fn MIDIUMPMutableFunctionBlock::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPMutableFunctionBlock::superclass_available() -> Bool
+pub fn MIDIUMPMutableFunctionBlock::tap(Self, (Self) -> Unit) -> Self
+pub fn MIDIUMPMutableFunctionBlock::to_string(Self) -> String
+pub fn MIDIUMPMutableFunctionBlock::ump_endpoint(Self) -> MIDIUMPMutableEndpoint? raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPMutableFunctionBlock::ump_endpoint_available() -> Bool
+pub fn MIDIUMPMutableFunctionBlock::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPMutableFunctionBlock::use_stored_accessor_available() -> Bool
+pub fn MIDIUMPMutableFunctionBlock::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn MIDIUMPMutableFunctionBlock::version_available() -> Bool
+pub impl Eq for MIDIUMPMutableFunctionBlock
+pub impl Hash for MIDIUMPMutableFunctionBlock
+pub impl Show for MIDIUMPMutableFunctionBlock
+pub impl IsMIDIUMPFunctionBlock for MIDIUMPMutableFunctionBlock
+pub impl IsMIDIUMPMutableFunctionBlock for MIDIUMPMutableFunctionBlock
+pub impl @Foundation.IsNSObject for MIDIUMPMutableFunctionBlock
+pub impl @Objc2Runtime.ObjCObject for MIDIUMPMutableFunctionBlock
+
+pub enum MIDIUMPProtocolOptions {
+}
+pub fn MIDIUMPProtocolOptions::midi1() -> @Objc2Runtime.Bitflags[Self]
+pub fn MIDIUMPProtocolOptions::midi2() -> @Objc2Runtime.Bitflags[Self]
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct MIDIUtilityStatus(UInt32)
+pub fn MIDIUtilityStatus::compare(Self, Self) -> Int32
+pub fn MIDIUtilityStatus::delta_clockstamp_ticks_per_quarter_note() -> Self
+pub fn MIDIUtilityStatus::equal(Self, Self) -> Bool
+pub fn MIDIUtilityStatus::from_raw(Int64) -> Self
+pub fn MIDIUtilityStatus::hash(Self) -> Int32
+pub fn MIDIUtilityStatus::hash_combine(Self, Hasher) -> Unit
+pub fn MIDIUtilityStatus::jitter_reduction_clock() -> Self
+pub fn MIDIUtilityStatus::jitter_reduction_timestamp() -> Self
+pub fn MIDIUtilityStatus::noop() -> Self
+pub fn MIDIUtilityStatus::not_equal(Self, Self) -> Bool
+pub fn MIDIUtilityStatus::op_ge(Self, Self) -> Bool
+pub fn MIDIUtilityStatus::op_gt(Self, Self) -> Bool
+pub fn MIDIUtilityStatus::op_le(Self, Self) -> Bool
+pub fn MIDIUtilityStatus::op_lt(Self, Self) -> Bool
+pub fn MIDIUtilityStatus::output(Self, &Logger) -> Unit
+pub fn MIDIUtilityStatus::ticks_since_last_event() -> Self
+pub fn MIDIUtilityStatus::to_raw(Self) -> Int64
+pub fn MIDIUtilityStatus::to_repr(Self) -> @debug.Repr
+pub fn MIDIUtilityStatus::to_string(Self) -> String
+pub impl Show for MIDIUtilityStatus
+pub impl @Objc2Runtime.CEnum for MIDIUtilityStatus
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct UMPStreamMessageStatus(UInt32)
+pub fn UMPStreamMessageStatus::compare(Self, Self) -> Int32
+pub fn UMPStreamMessageStatus::device_identity_notification() -> Self
+pub fn UMPStreamMessageStatus::end_of_clip() -> Self
+pub fn UMPStreamMessageStatus::endpoint_discovery() -> Self
+pub fn UMPStreamMessageStatus::endpoint_info_notification() -> Self
+pub fn UMPStreamMessageStatus::endpoint_name_notification() -> Self
+pub fn UMPStreamMessageStatus::equal(Self, Self) -> Bool
+pub fn UMPStreamMessageStatus::from_raw(Int64) -> Self
+pub fn UMPStreamMessageStatus::function_block_discovery() -> Self
+pub fn UMPStreamMessageStatus::function_block_info_notification() -> Self
+pub fn UMPStreamMessageStatus::function_block_name_notification() -> Self
+pub fn UMPStreamMessageStatus::hash(Self) -> Int32
+pub fn UMPStreamMessageStatus::hash_combine(Self, Hasher) -> Unit
+pub fn UMPStreamMessageStatus::not_equal(Self, Self) -> Bool
+pub fn UMPStreamMessageStatus::op_ge(Self, Self) -> Bool
+pub fn UMPStreamMessageStatus::op_gt(Self, Self) -> Bool
+pub fn UMPStreamMessageStatus::op_le(Self, Self) -> Bool
+pub fn UMPStreamMessageStatus::op_lt(Self, Self) -> Bool
+pub fn UMPStreamMessageStatus::output(Self, &Logger) -> Unit
+pub fn UMPStreamMessageStatus::product_instance_id_notification() -> Self
+pub fn UMPStreamMessageStatus::start_of_clip() -> Self
+pub fn UMPStreamMessageStatus::stream_configuration_notification() -> Self
+pub fn UMPStreamMessageStatus::stream_configuration_request() -> Self
+pub fn UMPStreamMessageStatus::to_raw(Self) -> Int64
+pub fn UMPStreamMessageStatus::to_repr(Self) -> @debug.Repr
+pub fn UMPStreamMessageStatus::to_string(Self) -> String
+pub impl Show for UMPStreamMessageStatus
+pub impl @Objc2Runtime.CEnum for UMPStreamMessageStatus
+
+// Type aliases
+pub using @Objc2Runtime {type CFType}
+
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsMIDI2DeviceInfo {
+  fn as_midi2deviceinfo(Self) -> MIDI2DeviceInfo
+}
+
+pub(open) trait IsMIDICIDevice {
+  fn as_midicidevice(Self) -> MIDICIDevice
+}
+
+pub(open) trait IsMIDICIDeviceInfo {
+  fn as_midicideviceinfo(Self) -> MIDICIDeviceInfo
+}
+
+pub(open) trait IsMIDICIDeviceManager {
+  fn as_midicidevicemanager(Self) -> MIDICIDeviceManager
+}
+
+pub(open) trait IsMIDICIDiscoveredNode {
+  fn as_midicidiscoverednode(Self) -> MIDICIDiscoveredNode
+}
+
+pub(open) trait IsMIDICIDiscoveryManager {
+  fn as_midicidiscoverymanager(Self) -> MIDICIDiscoveryManager
+}
+
+pub(open) trait IsMIDICIProfile {
+  fn as_midiciprofile(Self) -> MIDICIProfile
+}
+
+pub(open) trait IsMIDICIProfileResponderDelegate {
+  fn as_midiciprofileresponderdelegate(Self) -> MIDICIProfileResponderDelegate
+}
+
+pub(open) trait IsMIDICIProfileState {
+  fn as_midiciprofilestate(Self) -> MIDICIProfileState
+}
+
+pub(open) trait IsMIDICIResponder {
+  fn as_midiciresponder(Self) -> MIDICIResponder
+}
+
+pub(open) trait IsMIDICISession {
+  fn as_midicisession(Self) -> MIDICISession
+}
+
+pub(open) trait IsMIDINetworkConnection {
+  fn as_midinetworkconnection(Self) -> MIDINetworkConnection
+}
+
+pub(open) trait IsMIDINetworkHost {
+  fn as_midinetworkhost(Self) -> MIDINetworkHost
+}
+
+pub(open) trait IsMIDINetworkSession {
+  fn as_midinetworksession(Self) -> MIDINetworkSession
+}
+
+pub(open) trait IsMIDIUMPCIProfile {
+  fn as_midiumpciprofile(Self) -> MIDIUMPCIProfile
+}
+
+pub(open) trait IsMIDIUMPEndpoint {
+  fn as_midiumpendpoint(Self) -> MIDIUMPEndpoint
+}
+
+pub(open) trait IsMIDIUMPEndpointManager {
+  fn as_midiumpendpointmanager(Self) -> MIDIUMPEndpointManager
+}
+
+pub(open) trait IsMIDIUMPFunctionBlock {
+  fn as_midiumpfunctionblock(Self) -> MIDIUMPFunctionBlock
+}
+
+pub(open) trait IsMIDIUMPMutableEndpoint {
+  fn as_midiumpmutableendpoint(Self) -> MIDIUMPMutableEndpoint
+}
+
+pub(open) trait IsMIDIUMPMutableFunctionBlock {
+  fn as_midiumpmutablefunctionblock(Self) -> MIDIUMPMutableFunctionBlock
+}

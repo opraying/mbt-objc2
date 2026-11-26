@@ -1,0 +1,699 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/MultipeerConnectivity"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/objc2/AppKit",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Objc2Runtime",
+  "opraying/objc2/UIKit",
+}
+
+// Values
+pub const MCEncryptionNone : Int64 = 2
+
+pub const MCEncryptionOptional : Int64 = 0
+
+pub const MCEncryptionRequired : Int64 = 1
+
+pub const MCErrorCancelled : Int64 = 5
+
+pub const MCErrorInvalidParameter : Int64 = 2
+
+pub const MCErrorNotConnected : Int64 = 1
+
+pub const MCErrorTimedOut : Int64 = 4
+
+pub const MCErrorUnavailable : Int64 = 6
+
+pub const MCErrorUnknown : Int64 = 0
+
+pub const MCErrorUnsupported : Int64 = 3
+
+pub const MCSessionSendDataReliable : Int64 = 0
+
+pub const MCSessionSendDataUnreliable : Int64 = 1
+
+pub const MCSessionStateConnected : Int64 = 2
+
+pub const MCSessionStateConnecting : Int64 = 1
+
+pub const MCSessionStateNotConnected : Int64 = 0
+
+pub fn k_mc_session_maximum_number_of_peers() -> Int64
+
+pub fn k_mc_session_minimum_number_of_peers() -> Int64
+
+pub fn mc_error_domain() -> String?
+
+// Errors
+
+// Types and methods
+pub struct MCAdvertiserAssistant(@Objc2Runtime.Object)
+pub fn MCAdvertiserAssistant::access_instance_variables_directly() -> Bool
+pub fn MCAdvertiserAssistant::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MCAdvertiserAssistant::alloc() -> Self
+pub fn MCAdvertiserAssistant::as_mcadvertiserassistant(Self) -> Self
+pub fn MCAdvertiserAssistant::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MCAdvertiserAssistant::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MCAdvertiserAssistant::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MCAdvertiserAssistant::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MCAdvertiserAssistant::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MCAdvertiserAssistant::cast(S) -> Self?
+pub fn MCAdvertiserAssistant::class() -> @Objc2Runtime.Class
+pub fn MCAdvertiserAssistant::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MCAdvertiserAssistant::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MCAdvertiserAssistant::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MCAdvertiserAssistant::debug_description() -> String?
+pub fn MCAdvertiserAssistant::delegate(Self) -> MCAdvertiserAssistantDelegate?
+pub fn MCAdvertiserAssistant::description() -> String?
+pub fn MCAdvertiserAssistant::discovery_info(Self) -> @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSString]?
+pub fn MCAdvertiserAssistant::equal(Self, Self) -> Bool
+pub fn MCAdvertiserAssistant::from_object(@Objc2Runtime.Object) -> Self
+pub fn MCAdvertiserAssistant::hash() -> UInt64
+pub fn MCAdvertiserAssistant::hash_combine(Self, Hasher) -> Unit
+pub fn MCAdvertiserAssistant::init(Self) -> Self
+pub fn[S : @Foundation.ToNSString] MCAdvertiserAssistant::init_with_service_type(Self, S, discovery_info~ : @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSString]?, session~ : MCSession) -> Self
+pub fn MCAdvertiserAssistant::initialize() -> Unit
+pub fn MCAdvertiserAssistant::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MCAdvertiserAssistant::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MCAdvertiserAssistant::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MCAdvertiserAssistant::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MCAdvertiserAssistant::load() -> Unit
+pub fn MCAdvertiserAssistant::new() -> Self
+pub fn[S : @Foundation.ToNSString] MCAdvertiserAssistant::new_with_service_type(S, discovery_info~ : @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSString]?, session~ : MCSession) -> Self
+pub fn MCAdvertiserAssistant::not_equal(Self, Self) -> Bool
+pub fn MCAdvertiserAssistant::output(Self, &Logger) -> Unit
+pub fn MCAdvertiserAssistant::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MCAdvertiserAssistant::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn MCAdvertiserAssistant::service_type(Self) -> String
+pub fn MCAdvertiserAssistant::session(Self) -> MCSession
+pub fn MCAdvertiserAssistant::set_delegate(Self, MCAdvertiserAssistantDelegate?) -> Unit
+pub fn[S : @Foundation.ToNSString] MCAdvertiserAssistant::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MCAdvertiserAssistant::set_version(Int64) -> Unit
+pub fn MCAdvertiserAssistant::start(Self) -> Unit
+pub fn MCAdvertiserAssistant::static_class() -> @Objc2Runtime.Class?
+pub fn MCAdvertiserAssistant::stop(Self) -> Unit
+pub fn MCAdvertiserAssistant::superclass() -> @Objc2Runtime.Class
+pub fn MCAdvertiserAssistant::tap(Self, (Self) -> Unit) -> Self
+pub fn MCAdvertiserAssistant::to_string(Self) -> String
+pub fn MCAdvertiserAssistant::use_stored_accessor() -> Bool
+pub fn MCAdvertiserAssistant::version() -> Int64
+pub impl Eq for MCAdvertiserAssistant
+pub impl Hash for MCAdvertiserAssistant
+pub impl Show for MCAdvertiserAssistant
+pub impl @Foundation.IsNSObject for MCAdvertiserAssistant
+pub impl IsMCAdvertiserAssistant for MCAdvertiserAssistant
+pub impl @Objc2Runtime.ObjCObject for MCAdvertiserAssistant
+
+pub struct MCAdvertiserAssistantDelegate(@Objc2Runtime.Object)
+pub fn MCAdvertiserAssistantDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MCAdvertiserAssistantDelegate::advertiser_assistant_did_dismiss_invitation(Self, MCAdvertiserAssistant) -> Unit
+pub fn MCAdvertiserAssistantDelegate::advertiser_assistant_will_present_invitation(Self, MCAdvertiserAssistant) -> Unit
+pub fn MCAdvertiserAssistantDelegate::as_mcadvertiserassistantdelegate(Self) -> Self
+pub fn MCAdvertiserAssistantDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] MCAdvertiserAssistantDelegate::cast(S) -> Self?
+pub fn MCAdvertiserAssistantDelegate::equal(Self, Self) -> Bool
+pub fn MCAdvertiserAssistantDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn MCAdvertiserAssistantDelegate::hash(Self) -> Int32
+pub fn MCAdvertiserAssistantDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn MCAdvertiserAssistantDelegate::not_equal(Self, Self) -> Bool
+pub fn MCAdvertiserAssistantDelegate::on_advertiser_assistant_did_dismiss_invitation(@Objc2Runtime.ClassDecl, (Self, MCAdvertiserAssistant) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MCAdvertiserAssistantDelegate::on_advertiser_assistant_will_present_invitation(@Objc2Runtime.ClassDecl, (Self, MCAdvertiserAssistant) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MCAdvertiserAssistantDelegate::output(Self, &Logger) -> Unit
+pub fn MCAdvertiserAssistantDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn MCAdvertiserAssistantDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn MCAdvertiserAssistantDelegate::to_string(Self) -> String
+pub impl Eq for MCAdvertiserAssistantDelegate
+pub impl Hash for MCAdvertiserAssistantDelegate
+pub impl Show for MCAdvertiserAssistantDelegate
+pub impl IsMCAdvertiserAssistantDelegate for MCAdvertiserAssistantDelegate
+pub impl @Objc2Runtime.ObjCObject for MCAdvertiserAssistantDelegate
+
+pub struct MCBrowserViewController(@Objc2Runtime.Object)
+pub fn MCBrowserViewController::access_instance_variables_directly() -> Bool
+pub fn MCBrowserViewController::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MCBrowserViewController::alloc() -> Self
+pub fn MCBrowserViewController::alloc_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn[S : @Foundation.ToNSString] MCBrowserViewController::allowed_classes_for_restorable_state_key_path(S) -> @Foundation.NSArray
+pub fn MCBrowserViewController::as_mcbrowserviewcontroller(Self) -> Self
+pub fn MCBrowserViewController::as_mcnearbyservicebrowserdelegate(Self) -> MCNearbyServiceBrowserDelegate
+pub fn MCBrowserViewController::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MCBrowserViewController::as_nsresponder(Self) -> @AppKit.NSResponder
+pub fn MCBrowserViewController::as_nsviewcontroller(Self) -> @AppKit.NSViewController
+pub fn MCBrowserViewController::as_object(Self) -> @Objc2Runtime.Object
+pub fn MCBrowserViewController::as_uiresponder(Self) -> @UIKit.UIResponder
+pub fn MCBrowserViewController::as_uiviewcontroller(Self) -> @UIKit.UIViewController
+pub fn[S : @Foundation.ToNSString] MCBrowserViewController::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MCBrowserViewController::browser(Self) -> MCNearbyServiceBrowser?
+pub fn MCBrowserViewController::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MCBrowserViewController::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MCBrowserViewController::cast(S) -> Self?
+pub fn MCBrowserViewController::class() -> @Objc2Runtime.Class
+pub fn MCBrowserViewController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MCBrowserViewController::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MCBrowserViewController::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MCBrowserViewController::debug_description() -> String?
+pub fn MCBrowserViewController::delegate(Self) -> MCBrowserViewControllerDelegate?
+pub fn MCBrowserViewController::description() -> String?
+pub fn MCBrowserViewController::equal(Self, Self) -> Bool
+pub fn MCBrowserViewController::from_object(@Objc2Runtime.Object) -> Self
+pub fn MCBrowserViewController::hash() -> UInt64
+pub fn MCBrowserViewController::hash_combine(Self, Hasher) -> Unit
+pub fn MCBrowserViewController::init(Self) -> Self
+pub fn MCBrowserViewController::init_with_browser(Self, MCNearbyServiceBrowser, session~ : MCSession) -> Self
+pub fn MCBrowserViewController::init_with_coder(Self, @Foundation.NSCoder) -> Self?
+pub fn MCBrowserViewController::init_with_nib_name(Self, nib_name_or_nil? : @Foundation.NSString, bundle? : @Foundation.NSBundle) -> Self
+pub fn[S : @Foundation.ToNSString] MCBrowserViewController::init_with_service_type(Self, S, session~ : MCSession) -> Self
+pub fn MCBrowserViewController::initialize() -> Unit
+pub fn MCBrowserViewController::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MCBrowserViewController::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MCBrowserViewController::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MCBrowserViewController::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MCBrowserViewController::load() -> Unit
+pub fn MCBrowserViewController::maximum_number_of_peers(Self) -> UInt64
+pub fn MCBrowserViewController::minimum_number_of_peers(Self) -> UInt64
+pub fn MCBrowserViewController::mtm(Self) -> @Objc2Runtime.MainThreadMarker
+pub fn MCBrowserViewController::new() -> Self
+pub fn MCBrowserViewController::new_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn MCBrowserViewController::new_with_browser(MCNearbyServiceBrowser, session~ : MCSession) -> Self
+pub fn MCBrowserViewController::new_with_coder(@Foundation.NSCoder) -> Self?
+pub fn MCBrowserViewController::new_with_nib_name(nib_name_or_nil? : @Foundation.NSString, bundle? : @Foundation.NSBundle) -> Self
+pub fn[S : @Foundation.ToNSString] MCBrowserViewController::new_with_service_type(S, session~ : MCSession) -> Self
+pub fn MCBrowserViewController::not_equal(Self, Self) -> Bool
+pub fn MCBrowserViewController::output(Self, &Logger) -> Unit
+pub fn MCBrowserViewController::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MCBrowserViewController::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn MCBrowserViewController::restorable_state_key_paths() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MCBrowserViewController::session(Self) -> MCSession
+pub fn MCBrowserViewController::set_delegate(Self, MCBrowserViewControllerDelegate?) -> Unit
+pub fn[S : @Foundation.ToNSString] MCBrowserViewController::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MCBrowserViewController::set_maximum_number_of_peers(Self, UInt64) -> Unit
+pub fn MCBrowserViewController::set_minimum_number_of_peers(Self, UInt64) -> Unit
+pub fn MCBrowserViewController::set_version(Int64) -> Unit
+pub fn MCBrowserViewController::static_class() -> @Objc2Runtime.Class?
+pub fn MCBrowserViewController::superclass() -> @Objc2Runtime.Class
+pub fn MCBrowserViewController::tap(Self, (Self) -> Unit) -> Self
+pub fn MCBrowserViewController::to_string(Self) -> String
+pub fn MCBrowserViewController::use_stored_accessor() -> Bool
+pub fn MCBrowserViewController::version() -> Int64
+pub impl Eq for MCBrowserViewController
+pub impl Hash for MCBrowserViewController
+pub impl Show for MCBrowserViewController
+pub impl @AppKit.IsNSResponder for MCBrowserViewController
+pub impl @AppKit.IsNSViewController for MCBrowserViewController
+pub impl @Foundation.IsNSObject for MCBrowserViewController
+pub impl IsMCBrowserViewController for MCBrowserViewController
+pub impl @Objc2Runtime.MainThreadOnly for MCBrowserViewController
+pub impl @Objc2Runtime.ObjCObject for MCBrowserViewController
+
+pub struct MCBrowserViewControllerDelegate(@Objc2Runtime.Object)
+pub fn MCBrowserViewControllerDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MCBrowserViewControllerDelegate::as_mcbrowserviewcontrollerdelegate(Self) -> Self
+pub fn MCBrowserViewControllerDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn MCBrowserViewControllerDelegate::browser_view_controller(Self, MCBrowserViewController, should_present_nearby_peer~ : MCPeerID, with_discovery_info? : @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSString]) -> Bool
+pub fn MCBrowserViewControllerDelegate::browser_view_controller_did_finish(Self, MCBrowserViewController) -> Unit
+pub fn MCBrowserViewControllerDelegate::browser_view_controller_was_cancelled(Self, MCBrowserViewController) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MCBrowserViewControllerDelegate::cast(S) -> Self?
+pub fn MCBrowserViewControllerDelegate::equal(Self, Self) -> Bool
+pub fn MCBrowserViewControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn MCBrowserViewControllerDelegate::hash(Self) -> Int32
+pub fn MCBrowserViewControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn MCBrowserViewControllerDelegate::not_equal(Self, Self) -> Bool
+pub fn MCBrowserViewControllerDelegate::on_browser_view_controller_did_finish(@Objc2Runtime.ClassDecl, (Self, MCBrowserViewController) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MCBrowserViewControllerDelegate::on_browser_view_controller_was_cancelled(@Objc2Runtime.ClassDecl, (Self, MCBrowserViewController) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MCBrowserViewControllerDelegate::on_should_present_nearby_peer(@Objc2Runtime.ClassDecl, (Self, MCBrowserViewController, MCPeerID, @Foundation.NSDictionary?) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn MCBrowserViewControllerDelegate::output(Self, &Logger) -> Unit
+pub fn MCBrowserViewControllerDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn MCBrowserViewControllerDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn MCBrowserViewControllerDelegate::to_string(Self) -> String
+pub impl Eq for MCBrowserViewControllerDelegate
+pub impl Hash for MCBrowserViewControllerDelegate
+pub impl Show for MCBrowserViewControllerDelegate
+pub impl IsMCBrowserViewControllerDelegate for MCBrowserViewControllerDelegate
+pub impl @Objc2Runtime.ObjCObject for MCBrowserViewControllerDelegate
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct MCEncryptionPreference(Int64)
+pub fn MCEncryptionPreference::compare(Self, Self) -> Int32
+pub fn MCEncryptionPreference::equal(Self, Self) -> Bool
+pub fn MCEncryptionPreference::from_raw(Int64) -> Self
+pub fn MCEncryptionPreference::hash(Self) -> Int32
+pub fn MCEncryptionPreference::hash_combine(Self, Hasher) -> Unit
+pub fn MCEncryptionPreference::none() -> Self
+pub fn MCEncryptionPreference::not_equal(Self, Self) -> Bool
+pub fn MCEncryptionPreference::op_ge(Self, Self) -> Bool
+pub fn MCEncryptionPreference::op_gt(Self, Self) -> Bool
+pub fn MCEncryptionPreference::op_le(Self, Self) -> Bool
+pub fn MCEncryptionPreference::op_lt(Self, Self) -> Bool
+pub fn MCEncryptionPreference::optional() -> Self
+pub fn MCEncryptionPreference::output(Self, &Logger) -> Unit
+pub fn MCEncryptionPreference::required() -> Self
+pub fn MCEncryptionPreference::to_raw(Self) -> Int64
+pub fn MCEncryptionPreference::to_repr(Self) -> @debug.Repr
+pub fn MCEncryptionPreference::to_string(Self) -> String
+pub impl Show for MCEncryptionPreference
+pub impl @Objc2Runtime.CEnum for MCEncryptionPreference
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct MCErrorCode(Int64)
+pub fn MCErrorCode::cancelled() -> Self
+pub fn MCErrorCode::compare(Self, Self) -> Int32
+pub fn MCErrorCode::equal(Self, Self) -> Bool
+pub fn MCErrorCode::from_raw(Int64) -> Self
+pub fn MCErrorCode::hash(Self) -> Int32
+pub fn MCErrorCode::hash_combine(Self, Hasher) -> Unit
+pub fn MCErrorCode::invalid_parameter() -> Self
+pub fn MCErrorCode::not_connected() -> Self
+pub fn MCErrorCode::not_equal(Self, Self) -> Bool
+pub fn MCErrorCode::op_ge(Self, Self) -> Bool
+pub fn MCErrorCode::op_gt(Self, Self) -> Bool
+pub fn MCErrorCode::op_le(Self, Self) -> Bool
+pub fn MCErrorCode::op_lt(Self, Self) -> Bool
+pub fn MCErrorCode::output(Self, &Logger) -> Unit
+pub fn MCErrorCode::timed_out() -> Self
+pub fn MCErrorCode::to_raw(Self) -> Int64
+pub fn MCErrorCode::to_repr(Self) -> @debug.Repr
+pub fn MCErrorCode::to_string(Self) -> String
+pub fn MCErrorCode::unavailable() -> Self
+pub fn MCErrorCode::unknown() -> Self
+pub fn MCErrorCode::unsupported() -> Self
+pub impl Show for MCErrorCode
+pub impl @Objc2Runtime.CEnum for MCErrorCode
+
+pub struct MCNearbyServiceAdvertiser(@Objc2Runtime.Object)
+pub fn MCNearbyServiceAdvertiser::access_instance_variables_directly() -> Bool
+pub fn MCNearbyServiceAdvertiser::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MCNearbyServiceAdvertiser::alloc() -> Self
+pub fn MCNearbyServiceAdvertiser::as_mcnearbyserviceadvertiser(Self) -> Self
+pub fn MCNearbyServiceAdvertiser::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MCNearbyServiceAdvertiser::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MCNearbyServiceAdvertiser::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MCNearbyServiceAdvertiser::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MCNearbyServiceAdvertiser::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MCNearbyServiceAdvertiser::cast(S) -> Self?
+pub fn MCNearbyServiceAdvertiser::class() -> @Objc2Runtime.Class
+pub fn MCNearbyServiceAdvertiser::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MCNearbyServiceAdvertiser::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MCNearbyServiceAdvertiser::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MCNearbyServiceAdvertiser::debug_description() -> String?
+pub fn MCNearbyServiceAdvertiser::delegate(Self) -> MCNearbyServiceAdvertiserDelegate?
+pub fn MCNearbyServiceAdvertiser::description() -> String?
+pub fn MCNearbyServiceAdvertiser::discovery_info(Self) -> @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSString]?
+pub fn MCNearbyServiceAdvertiser::equal(Self, Self) -> Bool
+pub fn MCNearbyServiceAdvertiser::from_object(@Objc2Runtime.Object) -> Self
+pub fn MCNearbyServiceAdvertiser::hash() -> UInt64
+pub fn MCNearbyServiceAdvertiser::hash_combine(Self, Hasher) -> Unit
+pub fn MCNearbyServiceAdvertiser::init(Self) -> Self
+pub fn[S : @Foundation.ToNSString] MCNearbyServiceAdvertiser::init_with_peer(Self, MCPeerID, discovery_info~ : @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSString]?, service_type~ : S) -> Self
+pub fn MCNearbyServiceAdvertiser::initialize() -> Unit
+pub fn MCNearbyServiceAdvertiser::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MCNearbyServiceAdvertiser::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MCNearbyServiceAdvertiser::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MCNearbyServiceAdvertiser::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MCNearbyServiceAdvertiser::load() -> Unit
+pub fn MCNearbyServiceAdvertiser::my_peer_id(Self) -> MCPeerID
+pub fn MCNearbyServiceAdvertiser::new() -> Self
+pub fn[S : @Foundation.ToNSString] MCNearbyServiceAdvertiser::new_with_peer(MCPeerID, discovery_info~ : @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSString]?, service_type~ : S) -> Self
+pub fn MCNearbyServiceAdvertiser::not_equal(Self, Self) -> Bool
+pub fn MCNearbyServiceAdvertiser::output(Self, &Logger) -> Unit
+pub fn MCNearbyServiceAdvertiser::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MCNearbyServiceAdvertiser::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn MCNearbyServiceAdvertiser::service_type(Self) -> String
+pub fn MCNearbyServiceAdvertiser::set_delegate(Self, MCNearbyServiceAdvertiserDelegate?) -> Unit
+pub fn[S : @Foundation.ToNSString] MCNearbyServiceAdvertiser::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MCNearbyServiceAdvertiser::set_version(Int64) -> Unit
+pub fn MCNearbyServiceAdvertiser::start_advertising_peer(Self) -> Unit
+pub fn MCNearbyServiceAdvertiser::static_class() -> @Objc2Runtime.Class?
+pub fn MCNearbyServiceAdvertiser::stop_advertising_peer(Self) -> Unit
+pub fn MCNearbyServiceAdvertiser::superclass() -> @Objc2Runtime.Class
+pub fn MCNearbyServiceAdvertiser::tap(Self, (Self) -> Unit) -> Self
+pub fn MCNearbyServiceAdvertiser::to_string(Self) -> String
+pub fn MCNearbyServiceAdvertiser::use_stored_accessor() -> Bool
+pub fn MCNearbyServiceAdvertiser::version() -> Int64
+pub impl Eq for MCNearbyServiceAdvertiser
+pub impl Hash for MCNearbyServiceAdvertiser
+pub impl Show for MCNearbyServiceAdvertiser
+pub impl @Foundation.IsNSObject for MCNearbyServiceAdvertiser
+pub impl IsMCNearbyServiceAdvertiser for MCNearbyServiceAdvertiser
+pub impl @Objc2Runtime.ObjCObject for MCNearbyServiceAdvertiser
+
+pub struct MCNearbyServiceAdvertiserDelegate(@Objc2Runtime.Object)
+pub fn MCNearbyServiceAdvertiserDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MCNearbyServiceAdvertiserDelegate::advertiser(Self, MCNearbyServiceAdvertiser, did_not_start_advertising_peer~ : @Foundation.NSError) -> Unit
+pub fn MCNearbyServiceAdvertiserDelegate::advertiser_did_receive_invitation_from_peer(Self, MCNearbyServiceAdvertiser, MCPeerID, with_context~ : @Foundation.NSData?, invitation_handler~ : (Bool, MCSession?) -> Unit) -> Unit
+pub fn MCNearbyServiceAdvertiserDelegate::advertiser_did_receive_invitation_from_peer_with_context_invitation_handler_raw(Self, MCNearbyServiceAdvertiser, MCPeerID, @Foundation.NSData?, @Objc2Runtime.Block) -> Unit
+pub fn MCNearbyServiceAdvertiserDelegate::as_mcnearbyserviceadvertiserdelegate(Self) -> Self
+pub fn MCNearbyServiceAdvertiserDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] MCNearbyServiceAdvertiserDelegate::cast(S) -> Self?
+pub fn MCNearbyServiceAdvertiserDelegate::equal(Self, Self) -> Bool
+pub fn MCNearbyServiceAdvertiserDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn MCNearbyServiceAdvertiserDelegate::hash(Self) -> Int32
+pub fn MCNearbyServiceAdvertiserDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn MCNearbyServiceAdvertiserDelegate::not_equal(Self, Self) -> Bool
+pub fn MCNearbyServiceAdvertiserDelegate::on_did_not_start_advertising_peer(@Objc2Runtime.ClassDecl, (Self, MCNearbyServiceAdvertiser, @Foundation.NSError) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MCNearbyServiceAdvertiserDelegate::on_did_receive_invitation_from_peer(@Objc2Runtime.ClassDecl, (Self, MCNearbyServiceAdvertiser, MCPeerID, @Foundation.NSData?, (Bool, MCSession?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MCNearbyServiceAdvertiserDelegate::output(Self, &Logger) -> Unit
+pub fn MCNearbyServiceAdvertiserDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn MCNearbyServiceAdvertiserDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn MCNearbyServiceAdvertiserDelegate::to_string(Self) -> String
+pub impl Eq for MCNearbyServiceAdvertiserDelegate
+pub impl Hash for MCNearbyServiceAdvertiserDelegate
+pub impl Show for MCNearbyServiceAdvertiserDelegate
+pub impl IsMCNearbyServiceAdvertiserDelegate for MCNearbyServiceAdvertiserDelegate
+pub impl @Objc2Runtime.ObjCObject for MCNearbyServiceAdvertiserDelegate
+
+pub struct MCNearbyServiceBrowser(@Objc2Runtime.Object)
+pub fn MCNearbyServiceBrowser::access_instance_variables_directly() -> Bool
+pub fn MCNearbyServiceBrowser::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MCNearbyServiceBrowser::alloc() -> Self
+pub fn MCNearbyServiceBrowser::as_mcnearbyservicebrowser(Self) -> Self
+pub fn MCNearbyServiceBrowser::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MCNearbyServiceBrowser::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MCNearbyServiceBrowser::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MCNearbyServiceBrowser::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MCNearbyServiceBrowser::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MCNearbyServiceBrowser::cast(S) -> Self?
+pub fn MCNearbyServiceBrowser::class() -> @Objc2Runtime.Class
+pub fn MCNearbyServiceBrowser::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MCNearbyServiceBrowser::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MCNearbyServiceBrowser::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MCNearbyServiceBrowser::debug_description() -> String?
+pub fn MCNearbyServiceBrowser::delegate(Self) -> MCNearbyServiceBrowserDelegate?
+pub fn MCNearbyServiceBrowser::description() -> String?
+pub fn MCNearbyServiceBrowser::equal(Self, Self) -> Bool
+pub fn MCNearbyServiceBrowser::from_object(@Objc2Runtime.Object) -> Self
+pub fn MCNearbyServiceBrowser::hash() -> UInt64
+pub fn MCNearbyServiceBrowser::hash_combine(Self, Hasher) -> Unit
+pub fn MCNearbyServiceBrowser::init(Self) -> Self
+pub fn[S : @Foundation.ToNSString] MCNearbyServiceBrowser::init_with_peer(Self, MCPeerID, service_type~ : S) -> Self
+pub fn MCNearbyServiceBrowser::initialize() -> Unit
+pub fn MCNearbyServiceBrowser::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MCNearbyServiceBrowser::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MCNearbyServiceBrowser::invite_peer(Self, MCPeerID, to_session~ : MCSession, with_context~ : @Foundation.NSData?, timeout~ : Double) -> Unit
+pub fn MCNearbyServiceBrowser::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MCNearbyServiceBrowser::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MCNearbyServiceBrowser::load() -> Unit
+pub fn MCNearbyServiceBrowser::my_peer_id(Self) -> MCPeerID
+pub fn MCNearbyServiceBrowser::new() -> Self
+pub fn[S : @Foundation.ToNSString] MCNearbyServiceBrowser::new_with_peer(MCPeerID, service_type~ : S) -> Self
+pub fn MCNearbyServiceBrowser::not_equal(Self, Self) -> Bool
+pub fn MCNearbyServiceBrowser::output(Self, &Logger) -> Unit
+pub fn MCNearbyServiceBrowser::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MCNearbyServiceBrowser::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn MCNearbyServiceBrowser::service_type(Self) -> String
+pub fn MCNearbyServiceBrowser::set_delegate(Self, MCNearbyServiceBrowserDelegate?) -> Unit
+pub fn[S : @Foundation.ToNSString] MCNearbyServiceBrowser::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MCNearbyServiceBrowser::set_version(Int64) -> Unit
+pub fn MCNearbyServiceBrowser::start_browsing_for_peers(Self) -> Unit
+pub fn MCNearbyServiceBrowser::static_class() -> @Objc2Runtime.Class?
+pub fn MCNearbyServiceBrowser::stop_browsing_for_peers(Self) -> Unit
+pub fn MCNearbyServiceBrowser::superclass() -> @Objc2Runtime.Class
+pub fn MCNearbyServiceBrowser::tap(Self, (Self) -> Unit) -> Self
+pub fn MCNearbyServiceBrowser::to_string(Self) -> String
+pub fn MCNearbyServiceBrowser::use_stored_accessor() -> Bool
+pub fn MCNearbyServiceBrowser::version() -> Int64
+pub impl Eq for MCNearbyServiceBrowser
+pub impl Hash for MCNearbyServiceBrowser
+pub impl Show for MCNearbyServiceBrowser
+pub impl @Foundation.IsNSObject for MCNearbyServiceBrowser
+pub impl IsMCNearbyServiceBrowser for MCNearbyServiceBrowser
+pub impl @Objc2Runtime.ObjCObject for MCNearbyServiceBrowser
+
+pub struct MCNearbyServiceBrowserDelegate(@Objc2Runtime.Object)
+pub fn MCNearbyServiceBrowserDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MCNearbyServiceBrowserDelegate::as_mcnearbyservicebrowserdelegate(Self) -> Self
+pub fn MCNearbyServiceBrowserDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn MCNearbyServiceBrowserDelegate::browser_did_not_start_browsing_for_peers(Self, MCNearbyServiceBrowser, @Foundation.NSError) -> Unit
+pub fn MCNearbyServiceBrowserDelegate::browser_found_peer(Self, MCNearbyServiceBrowser, MCPeerID, with_discovery_info? : @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSString]) -> Unit
+pub fn MCNearbyServiceBrowserDelegate::browser_lost_peer(Self, MCNearbyServiceBrowser, MCPeerID) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MCNearbyServiceBrowserDelegate::cast(S) -> Self?
+pub fn MCNearbyServiceBrowserDelegate::equal(Self, Self) -> Bool
+pub fn MCNearbyServiceBrowserDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn MCNearbyServiceBrowserDelegate::hash(Self) -> Int32
+pub fn MCNearbyServiceBrowserDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn MCNearbyServiceBrowserDelegate::not_equal(Self, Self) -> Bool
+pub fn MCNearbyServiceBrowserDelegate::on_did_not_start_browsing_for_peers(@Objc2Runtime.ClassDecl, (Self, MCNearbyServiceBrowser, @Foundation.NSError) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MCNearbyServiceBrowserDelegate::on_found_peer(@Objc2Runtime.ClassDecl, (Self, MCNearbyServiceBrowser, MCPeerID, @Foundation.NSDictionary?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MCNearbyServiceBrowserDelegate::on_lost_peer(@Objc2Runtime.ClassDecl, (Self, MCNearbyServiceBrowser, MCPeerID) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MCNearbyServiceBrowserDelegate::output(Self, &Logger) -> Unit
+pub fn MCNearbyServiceBrowserDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn MCNearbyServiceBrowserDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn MCNearbyServiceBrowserDelegate::to_string(Self) -> String
+pub impl Eq for MCNearbyServiceBrowserDelegate
+pub impl Hash for MCNearbyServiceBrowserDelegate
+pub impl Show for MCNearbyServiceBrowserDelegate
+pub impl IsMCNearbyServiceBrowserDelegate for MCNearbyServiceBrowserDelegate
+pub impl @Objc2Runtime.ObjCObject for MCNearbyServiceBrowserDelegate
+
+pub struct MCPeerID(@Objc2Runtime.Object)
+pub fn MCPeerID::access_instance_variables_directly() -> Bool
+pub fn MCPeerID::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MCPeerID::alloc() -> Self
+pub fn MCPeerID::as_mcpeerid(Self) -> Self
+pub fn MCPeerID::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MCPeerID::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn MCPeerID::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MCPeerID::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MCPeerID::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MCPeerID::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MCPeerID::cast(S) -> Self?
+pub fn MCPeerID::class() -> @Objc2Runtime.Class
+pub fn MCPeerID::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MCPeerID::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MCPeerID::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MCPeerID::debug_description() -> String?
+pub fn MCPeerID::description() -> String?
+pub fn MCPeerID::display_name(Self) -> String
+pub fn MCPeerID::equal(Self, Self) -> Bool
+pub fn MCPeerID::from_object(@Objc2Runtime.Object) -> Self
+pub fn MCPeerID::hash() -> UInt64
+pub fn MCPeerID::hash_combine(Self, Hasher) -> Unit
+pub fn MCPeerID::init(Self) -> Self
+pub fn[S : @Foundation.ToNSString] MCPeerID::init_with_display_name(Self, S) -> Self
+pub fn MCPeerID::initialize() -> Unit
+pub fn MCPeerID::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MCPeerID::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MCPeerID::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MCPeerID::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MCPeerID::load() -> Unit
+pub fn MCPeerID::new() -> Self
+pub fn[S : @Foundation.ToNSString] MCPeerID::new_with_display_name(S) -> Self
+pub fn MCPeerID::not_equal(Self, Self) -> Bool
+pub fn MCPeerID::output(Self, &Logger) -> Unit
+pub fn MCPeerID::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MCPeerID::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] MCPeerID::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MCPeerID::set_version(Int64) -> Unit
+pub fn MCPeerID::static_class() -> @Objc2Runtime.Class?
+pub fn MCPeerID::superclass() -> @Objc2Runtime.Class
+pub fn MCPeerID::supports_secure_coding() -> Bool
+pub fn MCPeerID::tap(Self, (Self) -> Unit) -> Self
+pub fn MCPeerID::to_string(Self) -> String
+pub fn MCPeerID::use_stored_accessor() -> Bool
+pub fn MCPeerID::version() -> Int64
+pub impl Eq for MCPeerID
+pub impl Hash for MCPeerID
+pub impl Show for MCPeerID
+pub impl @Foundation.IsNSObject for MCPeerID
+pub impl IsMCPeerID for MCPeerID
+pub impl @Objc2Runtime.ObjCObject for MCPeerID
+
+pub struct MCSession(@Objc2Runtime.Object)
+pub fn MCSession::access_instance_variables_directly() -> Bool
+pub fn MCSession::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MCSession::alloc() -> Self
+pub fn MCSession::as_mcsession(Self) -> Self
+pub fn MCSession::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MCSession::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MCSession::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MCSession::cancel_connect_peer(Self, MCPeerID) -> Unit
+pub fn MCSession::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MCSession::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MCSession::cast(S) -> Self?
+pub fn MCSession::class() -> @Objc2Runtime.Class
+pub fn MCSession::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MCSession::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MCSession::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MCSession::connect_peer(Self, MCPeerID, with_nearby_connection_data~ : @Foundation.NSData) -> Unit
+pub fn MCSession::connected_peers(Self) -> @Foundation.NSArrayOf[MCPeerID]
+pub fn MCSession::debug_description() -> String?
+pub fn MCSession::delegate(Self) -> MCSessionDelegate?
+pub fn MCSession::description() -> String?
+pub fn MCSession::disconnect(Self) -> Unit
+pub fn MCSession::encryption_preference(Self) -> MCEncryptionPreference
+pub fn MCSession::equal(Self, Self) -> Bool
+pub fn MCSession::from_object(@Objc2Runtime.Object) -> Self
+pub fn MCSession::hash() -> UInt64
+pub fn MCSession::hash_combine(Self, Hasher) -> Unit
+pub fn MCSession::init(Self) -> Self
+pub fn MCSession::init_with_peer(Self, MCPeerID) -> Self
+pub fn MCSession::init_with_peer_security_identity(Self, MCPeerID, @Foundation.NSArray?, encryption_preference~ : MCEncryptionPreference) -> Self
+pub fn MCSession::initialize() -> Unit
+pub fn MCSession::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MCSession::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MCSession::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MCSession::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MCSession::load() -> Unit
+pub fn MCSession::my_peer_id(Self) -> MCPeerID
+pub fn MCSession::nearby_connection_data_for_peer(Self, MCPeerID, (@Foundation.NSData?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn MCSession::nearby_connection_data_for_peer_async(Self, MCPeerID) -> @Foundation.NSData? raise @Objc2Runtime.CocoaError
+pub fn MCSession::nearby_connection_data_for_peer_raw(Self, MCPeerID, @Objc2Runtime.Block) -> Unit
+pub fn MCSession::new() -> Self
+pub fn MCSession::new_with_peer(MCPeerID) -> Self
+pub fn MCSession::new_with_peer_security_identity(MCPeerID, @Foundation.NSArray?, encryption_preference~ : MCEncryptionPreference) -> Self
+pub fn MCSession::not_equal(Self, Self) -> Bool
+pub fn MCSession::output(Self, &Logger) -> Unit
+pub fn MCSession::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MCSession::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn MCSession::security_identity(Self) -> @Foundation.NSArray?
+pub fn MCSession::send_data(Self, @Foundation.NSData, to_peers~ : @Foundation.NSArrayOf[MCPeerID], with_mode~ : MCSessionSendDataMode) -> Unit raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] MCSession::send_resource_at_url(Self, @Foundation.NSURL, with_name~ : S, to_peer~ : MCPeerID, with_completion_handler~ : (@Objc2Runtime.CocoaError?) -> Unit) -> @Foundation.NSProgress?
+pub async fn[S : @Foundation.ToNSString] MCSession::send_resource_at_url_async(Self, @Foundation.NSURL, with_name~ : S, to_peer~ : MCPeerID) -> Unit raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] MCSession::send_resource_at_url_raw(Self, @Foundation.NSURL, with_name~ : S, to_peer~ : MCPeerID, with_completion_handler~ : @Objc2Runtime.Block) -> @Foundation.NSProgress?
+pub fn MCSession::set_delegate(Self, MCSessionDelegate?) -> Unit
+pub fn[S : @Foundation.ToNSString] MCSession::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MCSession::set_version(Int64) -> Unit
+pub fn[S : @Foundation.ToNSString] MCSession::start_stream_with_name(Self, S, to_peer~ : MCPeerID) -> @Foundation.NSOutputStream raise @Objc2Runtime.CocoaError
+pub fn MCSession::static_class() -> @Objc2Runtime.Class?
+pub fn MCSession::superclass() -> @Objc2Runtime.Class
+pub fn MCSession::tap(Self, (Self) -> Unit) -> Self
+pub fn MCSession::to_string(Self) -> String
+pub fn MCSession::use_stored_accessor() -> Bool
+pub fn MCSession::version() -> Int64
+pub impl Eq for MCSession
+pub impl Hash for MCSession
+pub impl Show for MCSession
+pub impl @Foundation.IsNSObject for MCSession
+pub impl IsMCSession for MCSession
+pub impl @Objc2Runtime.ObjCObject for MCSession
+
+pub struct MCSessionDelegate(@Objc2Runtime.Object)
+pub fn MCSessionDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MCSessionDelegate::as_mcsessiondelegate(Self) -> Self
+pub fn MCSessionDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] MCSessionDelegate::cast(S) -> Self?
+pub fn MCSessionDelegate::equal(Self, Self) -> Bool
+pub fn MCSessionDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn MCSessionDelegate::hash(Self) -> Int32
+pub fn MCSessionDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn MCSessionDelegate::not_equal(Self, Self) -> Bool
+pub fn MCSessionDelegate::on_did_finish_receiving_resource_with_name(@Objc2Runtime.ClassDecl, (Self, MCSession, @Foundation.NSString, MCPeerID, @Foundation.NSURL?, @Foundation.NSError?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MCSessionDelegate::on_did_receive_certificate(@Objc2Runtime.ClassDecl, (Self, MCSession, @Foundation.NSArray?, MCPeerID, (Bool) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MCSessionDelegate::on_did_receive_data(@Objc2Runtime.ClassDecl, (Self, MCSession, @Foundation.NSData, MCPeerID) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MCSessionDelegate::on_did_receive_stream(@Objc2Runtime.ClassDecl, (Self, MCSession, @Foundation.NSInputStream, @Foundation.NSString, MCPeerID) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MCSessionDelegate::on_did_start_receiving_resource_with_name(@Objc2Runtime.ClassDecl, (Self, MCSession, @Foundation.NSString, MCPeerID, @Foundation.NSProgress) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MCSessionDelegate::on_peer(@Objc2Runtime.ClassDecl, (Self, MCSession, MCPeerID, MCSessionState) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MCSessionDelegate::output(Self, &Logger) -> Unit
+pub fn[S : @Foundation.ToNSString] MCSessionDelegate::session_did_finish_receiving_resource_with_name(Self, MCSession, S, from_peer~ : MCPeerID, at_url? : @Foundation.NSURL, with_error? : @Foundation.NSError) -> Unit
+pub fn MCSessionDelegate::session_did_receive_certificate(Self, MCSession, @Foundation.NSArray?, from_peer~ : MCPeerID, certificate_handler~ : (Bool) -> Unit) -> Unit
+pub fn MCSessionDelegate::session_did_receive_certificate_from_peer_certificate_handler_raw(Self, MCSession, @Foundation.NSArray?, MCPeerID, @Objc2Runtime.Block) -> Unit
+pub fn MCSessionDelegate::session_did_receive_data(Self, MCSession, @Foundation.NSData, from_peer~ : MCPeerID) -> Unit
+pub fn[S : @Foundation.ToNSString] MCSessionDelegate::session_did_receive_stream(Self, MCSession, @Foundation.NSInputStream, with_name~ : S, from_peer~ : MCPeerID) -> Unit
+pub fn[S : @Foundation.ToNSString] MCSessionDelegate::session_did_start_receiving_resource_with_name(Self, MCSession, S, from_peer~ : MCPeerID, with_progress~ : @Foundation.NSProgress) -> Unit
+pub fn MCSessionDelegate::session_peer(Self, MCSession, MCPeerID, did_change_state~ : MCSessionState) -> Unit
+pub fn MCSessionDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn MCSessionDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn MCSessionDelegate::to_string(Self) -> String
+pub impl Eq for MCSessionDelegate
+pub impl Hash for MCSessionDelegate
+pub impl Show for MCSessionDelegate
+pub impl IsMCSessionDelegate for MCSessionDelegate
+pub impl @Objc2Runtime.ObjCObject for MCSessionDelegate
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct MCSessionSendDataMode(Int64)
+pub fn MCSessionSendDataMode::compare(Self, Self) -> Int32
+pub fn MCSessionSendDataMode::equal(Self, Self) -> Bool
+pub fn MCSessionSendDataMode::from_raw(Int64) -> Self
+pub fn MCSessionSendDataMode::hash(Self) -> Int32
+pub fn MCSessionSendDataMode::hash_combine(Self, Hasher) -> Unit
+pub fn MCSessionSendDataMode::not_equal(Self, Self) -> Bool
+pub fn MCSessionSendDataMode::op_ge(Self, Self) -> Bool
+pub fn MCSessionSendDataMode::op_gt(Self, Self) -> Bool
+pub fn MCSessionSendDataMode::op_le(Self, Self) -> Bool
+pub fn MCSessionSendDataMode::op_lt(Self, Self) -> Bool
+pub fn MCSessionSendDataMode::output(Self, &Logger) -> Unit
+pub fn MCSessionSendDataMode::reliable() -> Self
+pub fn MCSessionSendDataMode::to_raw(Self) -> Int64
+pub fn MCSessionSendDataMode::to_repr(Self) -> @debug.Repr
+pub fn MCSessionSendDataMode::to_string(Self) -> String
+pub fn MCSessionSendDataMode::unreliable() -> Self
+pub impl Show for MCSessionSendDataMode
+pub impl @Objc2Runtime.CEnum for MCSessionSendDataMode
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct MCSessionState(Int64)
+pub fn MCSessionState::compare(Self, Self) -> Int32
+pub fn MCSessionState::connected() -> Self
+pub fn MCSessionState::connecting() -> Self
+pub fn MCSessionState::equal(Self, Self) -> Bool
+pub fn MCSessionState::from_raw(Int64) -> Self
+pub fn MCSessionState::hash(Self) -> Int32
+pub fn MCSessionState::hash_combine(Self, Hasher) -> Unit
+pub fn MCSessionState::not_connected() -> Self
+pub fn MCSessionState::not_equal(Self, Self) -> Bool
+pub fn MCSessionState::op_ge(Self, Self) -> Bool
+pub fn MCSessionState::op_gt(Self, Self) -> Bool
+pub fn MCSessionState::op_le(Self, Self) -> Bool
+pub fn MCSessionState::op_lt(Self, Self) -> Bool
+pub fn MCSessionState::output(Self, &Logger) -> Unit
+pub fn MCSessionState::to_raw(Self) -> Int64
+pub fn MCSessionState::to_repr(Self) -> @debug.Repr
+pub fn MCSessionState::to_string(Self) -> String
+pub impl Show for MCSessionState
+pub impl @Objc2Runtime.CEnum for MCSessionState
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsMCAdvertiserAssistant {
+  fn as_mcadvertiserassistant(Self) -> MCAdvertiserAssistant
+}
+
+pub(open) trait IsMCAdvertiserAssistantDelegate {
+  fn as_mcadvertiserassistantdelegate(Self) -> MCAdvertiserAssistantDelegate
+}
+
+pub(open) trait IsMCBrowserViewController {
+  fn as_mcbrowserviewcontroller(Self) -> MCBrowserViewController
+}
+
+pub(open) trait IsMCBrowserViewControllerDelegate {
+  fn as_mcbrowserviewcontrollerdelegate(Self) -> MCBrowserViewControllerDelegate
+}
+
+pub(open) trait IsMCNearbyServiceAdvertiser {
+  fn as_mcnearbyserviceadvertiser(Self) -> MCNearbyServiceAdvertiser
+}
+
+pub(open) trait IsMCNearbyServiceAdvertiserDelegate {
+  fn as_mcnearbyserviceadvertiserdelegate(Self) -> MCNearbyServiceAdvertiserDelegate
+}
+
+pub(open) trait IsMCNearbyServiceBrowser {
+  fn as_mcnearbyservicebrowser(Self) -> MCNearbyServiceBrowser
+}
+
+pub(open) trait IsMCNearbyServiceBrowserDelegate {
+  fn as_mcnearbyservicebrowserdelegate(Self) -> MCNearbyServiceBrowserDelegate
+}
+
+pub(open) trait IsMCPeerID {
+  fn as_mcpeerid(Self) -> MCPeerID
+}
+
+pub(open) trait IsMCSession {
+  fn as_mcsession(Self) -> MCSession
+}
+
+pub(open) trait IsMCSessionDelegate {
+  fn as_mcsessiondelegate(Self) -> MCSessionDelegate
+}

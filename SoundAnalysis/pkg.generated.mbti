@@ -1,0 +1,459 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/SoundAnalysis"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/objc2/AVFAudio",
+  "opraying/objc2/CoreML",
+  "opraying/objc2/CoreMedia",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Objc2Runtime",
+}
+
+// Values
+pub const SNErrorCodeInvalidFile : Int64 = 5
+
+pub const SNErrorCodeInvalidFormat : Int64 = 3
+
+pub const SNErrorCodeInvalidModel : Int64 = 4
+
+pub const SNErrorCodeOperationFailed : Int64 = 2
+
+pub const SNErrorCodeUnknownError : Int64 = 1
+
+pub const SNTimeDurationConstraintTypeEnumerated : Int64 = 1
+
+pub const SNTimeDurationConstraintTypeRange : Int64 = 2
+
+pub fn sn_classifier_identifier_version1() -> String?
+
+pub fn sn_error_domain() -> String?
+
+// Errors
+
+// Types and methods
+pub struct SNAudioFileAnalyzer(@Objc2Runtime.Object)
+pub fn SNAudioFileAnalyzer::access_instance_variables_directly() -> Bool
+pub fn SNAudioFileAnalyzer::add_request(Self, @Foundation.NSObject, with_observer~ : SNResultsObserving) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SNAudioFileAnalyzer::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SNAudioFileAnalyzer::alloc() -> Self
+pub fn SNAudioFileAnalyzer::analyze(Self) -> Unit
+pub async fn SNAudioFileAnalyzer::analyze_async(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SNAudioFileAnalyzer::analyze_with_completion_handler(Self, (Bool) -> Unit) -> Unit
+pub fn SNAudioFileAnalyzer::analyze_with_completion_handler_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn SNAudioFileAnalyzer::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SNAudioFileAnalyzer::as_object(Self) -> @Objc2Runtime.Object
+pub fn SNAudioFileAnalyzer::as_snaudiofileanalyzer(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SNAudioFileAnalyzer::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SNAudioFileAnalyzer::cancel_analysis(Self) -> Unit
+pub fn SNAudioFileAnalyzer::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SNAudioFileAnalyzer::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SNAudioFileAnalyzer::cast(S) -> Self?
+pub fn SNAudioFileAnalyzer::class() -> @Objc2Runtime.Class
+pub fn SNAudioFileAnalyzer::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SNAudioFileAnalyzer::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SNAudioFileAnalyzer::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SNAudioFileAnalyzer::debug_description() -> String?
+pub fn SNAudioFileAnalyzer::description() -> String?
+pub fn SNAudioFileAnalyzer::equal(Self, Self) -> Bool
+pub fn SNAudioFileAnalyzer::from_object(@Objc2Runtime.Object) -> Self
+pub fn SNAudioFileAnalyzer::hash() -> UInt64
+pub fn SNAudioFileAnalyzer::hash_combine(Self, Hasher) -> Unit
+pub fn SNAudioFileAnalyzer::init_with_url(Self, @Foundation.NSURL) -> Self raise @Objc2Runtime.CocoaError
+pub fn SNAudioFileAnalyzer::initialize() -> Unit
+pub fn SNAudioFileAnalyzer::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SNAudioFileAnalyzer::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SNAudioFileAnalyzer::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SNAudioFileAnalyzer::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SNAudioFileAnalyzer::load() -> Unit
+pub fn SNAudioFileAnalyzer::new() -> Self
+pub fn SNAudioFileAnalyzer::new_with_url(@Foundation.NSURL) -> Self raise @Objc2Runtime.CocoaError
+pub fn SNAudioFileAnalyzer::not_equal(Self, Self) -> Bool
+pub fn SNAudioFileAnalyzer::output(Self, &Logger) -> Unit
+pub fn SNAudioFileAnalyzer::remove_all_requests(Self) -> Unit
+pub fn SNAudioFileAnalyzer::remove_request(Self, @Foundation.NSObject) -> Unit
+pub fn SNAudioFileAnalyzer::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SNAudioFileAnalyzer::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] SNAudioFileAnalyzer::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SNAudioFileAnalyzer::set_version(Int64) -> Unit
+pub fn SNAudioFileAnalyzer::static_class() -> @Objc2Runtime.Class?
+pub fn SNAudioFileAnalyzer::superclass() -> @Objc2Runtime.Class
+pub fn SNAudioFileAnalyzer::tap(Self, (Self) -> Unit) -> Self
+pub fn SNAudioFileAnalyzer::to_string(Self) -> String
+pub fn SNAudioFileAnalyzer::use_stored_accessor() -> Bool
+pub fn SNAudioFileAnalyzer::version() -> Int64
+pub impl Eq for SNAudioFileAnalyzer
+pub impl Hash for SNAudioFileAnalyzer
+pub impl Show for SNAudioFileAnalyzer
+pub impl @Foundation.IsNSObject for SNAudioFileAnalyzer
+pub impl @Objc2Runtime.ObjCObject for SNAudioFileAnalyzer
+pub impl IsSNAudioFileAnalyzer for SNAudioFileAnalyzer
+
+pub struct SNAudioStreamAnalyzer(@Objc2Runtime.Object)
+pub fn SNAudioStreamAnalyzer::access_instance_variables_directly() -> Bool
+pub fn SNAudioStreamAnalyzer::add_request(Self, @Foundation.NSObject, with_observer~ : SNResultsObserving) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SNAudioStreamAnalyzer::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SNAudioStreamAnalyzer::alloc() -> Self
+pub fn SNAudioStreamAnalyzer::analyze_audio_buffer(Self, @AVFAudio.AVAudioBuffer, at_audio_frame_position~ : Int64) -> Unit
+pub fn SNAudioStreamAnalyzer::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SNAudioStreamAnalyzer::as_object(Self) -> @Objc2Runtime.Object
+pub fn SNAudioStreamAnalyzer::as_snaudiostreamanalyzer(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SNAudioStreamAnalyzer::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SNAudioStreamAnalyzer::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SNAudioStreamAnalyzer::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SNAudioStreamAnalyzer::cast(S) -> Self?
+pub fn SNAudioStreamAnalyzer::class() -> @Objc2Runtime.Class
+pub fn SNAudioStreamAnalyzer::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SNAudioStreamAnalyzer::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SNAudioStreamAnalyzer::complete_analysis(Self) -> Unit
+pub fn SNAudioStreamAnalyzer::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SNAudioStreamAnalyzer::debug_description() -> String?
+pub fn SNAudioStreamAnalyzer::description() -> String?
+pub fn SNAudioStreamAnalyzer::equal(Self, Self) -> Bool
+pub fn SNAudioStreamAnalyzer::from_object(@Objc2Runtime.Object) -> Self
+pub fn SNAudioStreamAnalyzer::hash() -> UInt64
+pub fn SNAudioStreamAnalyzer::hash_combine(Self, Hasher) -> Unit
+pub fn SNAudioStreamAnalyzer::init_with_format(Self, @AVFAudio.AVAudioFormat) -> Self
+pub fn SNAudioStreamAnalyzer::initialize() -> Unit
+pub fn SNAudioStreamAnalyzer::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SNAudioStreamAnalyzer::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SNAudioStreamAnalyzer::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SNAudioStreamAnalyzer::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SNAudioStreamAnalyzer::load() -> Unit
+pub fn SNAudioStreamAnalyzer::new() -> Self
+pub fn SNAudioStreamAnalyzer::new_with_format(@AVFAudio.AVAudioFormat) -> Self
+pub fn SNAudioStreamAnalyzer::not_equal(Self, Self) -> Bool
+pub fn SNAudioStreamAnalyzer::output(Self, &Logger) -> Unit
+pub fn SNAudioStreamAnalyzer::remove_all_requests(Self) -> Unit
+pub fn SNAudioStreamAnalyzer::remove_request(Self, @Foundation.NSObject) -> Unit
+pub fn SNAudioStreamAnalyzer::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SNAudioStreamAnalyzer::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] SNAudioStreamAnalyzer::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SNAudioStreamAnalyzer::set_version(Int64) -> Unit
+pub fn SNAudioStreamAnalyzer::static_class() -> @Objc2Runtime.Class?
+pub fn SNAudioStreamAnalyzer::superclass() -> @Objc2Runtime.Class
+pub fn SNAudioStreamAnalyzer::tap(Self, (Self) -> Unit) -> Self
+pub fn SNAudioStreamAnalyzer::to_string(Self) -> String
+pub fn SNAudioStreamAnalyzer::use_stored_accessor() -> Bool
+pub fn SNAudioStreamAnalyzer::version() -> Int64
+pub impl Eq for SNAudioStreamAnalyzer
+pub impl Hash for SNAudioStreamAnalyzer
+pub impl Show for SNAudioStreamAnalyzer
+pub impl @Foundation.IsNSObject for SNAudioStreamAnalyzer
+pub impl @Objc2Runtime.ObjCObject for SNAudioStreamAnalyzer
+pub impl IsSNAudioStreamAnalyzer for SNAudioStreamAnalyzer
+
+pub struct SNClassification(@Objc2Runtime.Object)
+pub fn SNClassification::access_instance_variables_directly() -> Bool
+pub fn SNClassification::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SNClassification::alloc() -> Self
+pub fn SNClassification::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SNClassification::as_object(Self) -> @Objc2Runtime.Object
+pub fn SNClassification::as_snclassification(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SNClassification::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SNClassification::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SNClassification::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SNClassification::cast(S) -> Self?
+pub fn SNClassification::class() -> @Objc2Runtime.Class
+pub fn SNClassification::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SNClassification::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SNClassification::confidence(Self) -> Double
+pub fn SNClassification::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SNClassification::debug_description() -> String?
+pub fn SNClassification::description() -> String?
+pub fn SNClassification::equal(Self, Self) -> Bool
+pub fn SNClassification::from_object(@Objc2Runtime.Object) -> Self
+pub fn SNClassification::hash() -> UInt64
+pub fn SNClassification::hash_combine(Self, Hasher) -> Unit
+pub fn SNClassification::identifier(Self) -> String
+pub fn SNClassification::initialize() -> Unit
+pub fn SNClassification::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SNClassification::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SNClassification::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SNClassification::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SNClassification::load() -> Unit
+pub fn SNClassification::not_equal(Self, Self) -> Bool
+pub fn SNClassification::output(Self, &Logger) -> Unit
+pub fn SNClassification::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SNClassification::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] SNClassification::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SNClassification::set_version(Int64) -> Unit
+pub fn SNClassification::static_class() -> @Objc2Runtime.Class?
+pub fn SNClassification::superclass() -> @Objc2Runtime.Class
+pub fn SNClassification::tap(Self, (Self) -> Unit) -> Self
+pub fn SNClassification::to_string(Self) -> String
+pub fn SNClassification::use_stored_accessor() -> Bool
+pub fn SNClassification::version() -> Int64
+pub impl Eq for SNClassification
+pub impl Hash for SNClassification
+pub impl Show for SNClassification
+pub impl @Foundation.IsNSObject for SNClassification
+pub impl @Objc2Runtime.ObjCObject for SNClassification
+pub impl IsSNClassification for SNClassification
+
+pub struct SNClassificationResult(@Objc2Runtime.Object)
+pub fn SNClassificationResult::access_instance_variables_directly() -> Bool
+pub fn SNClassificationResult::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SNClassificationResult::alloc() -> Self
+pub fn SNClassificationResult::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SNClassificationResult::as_object(Self) -> @Objc2Runtime.Object
+pub fn SNClassificationResult::as_snclassificationresult(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SNClassificationResult::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SNClassificationResult::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SNClassificationResult::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SNClassificationResult::cast(S) -> Self?
+pub fn SNClassificationResult::class() -> @Objc2Runtime.Class
+pub fn SNClassificationResult::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SNClassificationResult::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn[S : @Foundation.ToNSString] SNClassificationResult::classification_for_identifier(Self, S) -> SNClassification?
+pub fn SNClassificationResult::classifications(Self) -> @Foundation.NSArrayOf[SNClassification]
+pub fn SNClassificationResult::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SNClassificationResult::debug_description() -> String?
+pub fn SNClassificationResult::description() -> String?
+pub fn SNClassificationResult::equal(Self, Self) -> Bool
+pub fn SNClassificationResult::from_object(@Objc2Runtime.Object) -> Self
+pub fn SNClassificationResult::hash() -> UInt64
+pub fn SNClassificationResult::hash_combine(Self, Hasher) -> Unit
+pub fn SNClassificationResult::initialize() -> Unit
+pub fn SNClassificationResult::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SNClassificationResult::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SNClassificationResult::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SNClassificationResult::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SNClassificationResult::load() -> Unit
+pub fn SNClassificationResult::not_equal(Self, Self) -> Bool
+pub fn SNClassificationResult::output(Self, &Logger) -> Unit
+pub fn SNClassificationResult::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SNClassificationResult::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] SNClassificationResult::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SNClassificationResult::set_version(Int64) -> Unit
+pub fn SNClassificationResult::static_class() -> @Objc2Runtime.Class?
+pub fn SNClassificationResult::superclass() -> @Objc2Runtime.Class
+pub fn SNClassificationResult::tap(Self, (Self) -> Unit) -> Self
+pub fn SNClassificationResult::time_range(Self) -> @CoreMedia.CMTimeRange
+pub fn SNClassificationResult::to_string(Self) -> String
+pub fn SNClassificationResult::use_stored_accessor() -> Bool
+pub fn SNClassificationResult::version() -> Int64
+pub impl Eq for SNClassificationResult
+pub impl Hash for SNClassificationResult
+pub impl Show for SNClassificationResult
+pub impl @Foundation.IsNSObject for SNClassificationResult
+pub impl @Objc2Runtime.ObjCObject for SNClassificationResult
+pub impl IsSNClassificationResult for SNClassificationResult
+
+pub struct SNClassifySoundRequest(@Objc2Runtime.Object)
+pub fn SNClassifySoundRequest::access_instance_variables_directly() -> Bool
+pub fn SNClassifySoundRequest::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SNClassifySoundRequest::alloc() -> Self
+pub fn SNClassifySoundRequest::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SNClassifySoundRequest::as_object(Self) -> @Objc2Runtime.Object
+pub fn SNClassifySoundRequest::as_snclassifysoundrequest(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SNClassifySoundRequest::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SNClassifySoundRequest::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SNClassifySoundRequest::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SNClassifySoundRequest::cast(S) -> Self?
+pub fn SNClassifySoundRequest::class() -> @Objc2Runtime.Class
+pub fn SNClassifySoundRequest::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SNClassifySoundRequest::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SNClassifySoundRequest::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SNClassifySoundRequest::debug_description() -> String?
+pub fn SNClassifySoundRequest::description() -> String?
+pub fn SNClassifySoundRequest::equal(Self, Self) -> Bool
+pub fn SNClassifySoundRequest::from_object(@Objc2Runtime.Object) -> Self
+pub fn SNClassifySoundRequest::hash() -> UInt64
+pub fn SNClassifySoundRequest::hash_combine(Self, Hasher) -> Unit
+pub fn[S : @Foundation.ToNSString] SNClassifySoundRequest::init_with_classifier_identifier(Self, S) -> Self raise @Objc2Runtime.CocoaError
+pub fn SNClassifySoundRequest::init_with_ml_model(Self, @CoreML.MLModel) -> Self raise @Objc2Runtime.CocoaError
+pub fn SNClassifySoundRequest::initialize() -> Unit
+pub fn SNClassifySoundRequest::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SNClassifySoundRequest::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SNClassifySoundRequest::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SNClassifySoundRequest::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SNClassifySoundRequest::known_classifications(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SNClassifySoundRequest::load() -> Unit
+pub fn[S : @Foundation.ToNSString] SNClassifySoundRequest::new_with_classifier_identifier(S) -> Self raise @Objc2Runtime.CocoaError
+pub fn SNClassifySoundRequest::new_with_ml_model(@CoreML.MLModel) -> Self raise @Objc2Runtime.CocoaError
+pub fn SNClassifySoundRequest::not_equal(Self, Self) -> Bool
+pub fn SNClassifySoundRequest::output(Self, &Logger) -> Unit
+pub fn SNClassifySoundRequest::overlap_factor(Self) -> Double
+pub fn SNClassifySoundRequest::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SNClassifySoundRequest::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] SNClassifySoundRequest::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SNClassifySoundRequest::set_overlap_factor(Self, Double) -> Unit
+pub fn SNClassifySoundRequest::set_version(Int64) -> Unit
+pub fn SNClassifySoundRequest::set_window_duration(Self, @CoreMedia.CMTime) -> Unit
+pub fn SNClassifySoundRequest::static_class() -> @Objc2Runtime.Class?
+pub fn SNClassifySoundRequest::superclass() -> @Objc2Runtime.Class
+pub fn SNClassifySoundRequest::tap(Self, (Self) -> Unit) -> Self
+pub fn SNClassifySoundRequest::to_string(Self) -> String
+pub fn SNClassifySoundRequest::use_stored_accessor() -> Bool
+pub fn SNClassifySoundRequest::version() -> Int64
+pub fn SNClassifySoundRequest::window_duration(Self) -> @CoreMedia.CMTime
+pub fn SNClassifySoundRequest::window_duration_constraint(Self) -> SNTimeDurationConstraint
+pub impl Eq for SNClassifySoundRequest
+pub impl Hash for SNClassifySoundRequest
+pub impl Show for SNClassifySoundRequest
+pub impl @Foundation.IsNSObject for SNClassifySoundRequest
+pub impl @Objc2Runtime.ObjCObject for SNClassifySoundRequest
+pub impl IsSNClassifySoundRequest for SNClassifySoundRequest
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct SNErrorCode(Int64)
+pub fn SNErrorCode::compare(Self, Self) -> Int32
+pub fn SNErrorCode::equal(Self, Self) -> Bool
+pub fn SNErrorCode::from_raw(Int64) -> Self
+pub fn SNErrorCode::hash(Self) -> Int32
+pub fn SNErrorCode::hash_combine(Self, Hasher) -> Unit
+pub fn SNErrorCode::invalid_file() -> Self
+pub fn SNErrorCode::invalid_format() -> Self
+pub fn SNErrorCode::invalid_model() -> Self
+pub fn SNErrorCode::not_equal(Self, Self) -> Bool
+pub fn SNErrorCode::op_ge(Self, Self) -> Bool
+pub fn SNErrorCode::op_gt(Self, Self) -> Bool
+pub fn SNErrorCode::op_le(Self, Self) -> Bool
+pub fn SNErrorCode::op_lt(Self, Self) -> Bool
+pub fn SNErrorCode::operation_failed() -> Self
+pub fn SNErrorCode::output(Self, &Logger) -> Unit
+pub fn SNErrorCode::to_raw(Self) -> Int64
+pub fn SNErrorCode::to_repr(Self) -> @debug.Repr
+pub fn SNErrorCode::to_string(Self) -> String
+pub fn SNErrorCode::unknown_error() -> Self
+pub impl Show for SNErrorCode
+pub impl @Objc2Runtime.CEnum for SNErrorCode
+
+pub struct SNResultsObserving(@Objc2Runtime.Object)
+pub fn SNResultsObserving::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SNResultsObserving::as_object(Self) -> @Objc2Runtime.Object
+pub fn SNResultsObserving::as_snresultsobserving(Self) -> Self
+pub fn[S : @Objc2Runtime.ObjCObject] SNResultsObserving::cast(S) -> Self?
+pub fn SNResultsObserving::equal(Self, Self) -> Bool
+pub fn SNResultsObserving::from_object(@Objc2Runtime.Object) -> Self
+pub fn SNResultsObserving::hash(Self) -> Int32
+pub fn SNResultsObserving::hash_combine(Self, Hasher) -> Unit
+pub fn SNResultsObserving::not_equal(Self, Self) -> Bool
+pub fn SNResultsObserving::on_request_did_complete(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSObject) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn SNResultsObserving::on_request_did_fail_with_error(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSObject, @Foundation.NSError) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn SNResultsObserving::on_request_did_produce_result(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSObject, @Foundation.NSObject) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn SNResultsObserving::output(Self, &Logger) -> Unit
+pub fn SNResultsObserving::request_did_complete(Self, @Foundation.NSObject) -> Unit
+pub fn SNResultsObserving::request_did_fail_with_error(Self, @Foundation.NSObject, @Foundation.NSError) -> Unit
+pub fn SNResultsObserving::request_did_produce_result(Self, @Foundation.NSObject, @Foundation.NSObject) -> Unit
+pub fn SNResultsObserving::static_class() -> @Objc2Runtime.Class?
+pub fn SNResultsObserving::tap(Self, (Self) -> Unit) -> Self
+pub fn SNResultsObserving::to_string(Self) -> String
+pub impl Eq for SNResultsObserving
+pub impl Hash for SNResultsObserving
+pub impl Show for SNResultsObserving
+pub impl @Objc2Runtime.ObjCObject for SNResultsObserving
+pub impl IsSNResultsObserving for SNResultsObserving
+
+pub struct SNTimeDurationConstraint(@Objc2Runtime.Object)
+pub fn SNTimeDurationConstraint::access_instance_variables_directly() -> Bool
+pub fn SNTimeDurationConstraint::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SNTimeDurationConstraint::alloc() -> Self
+pub fn SNTimeDurationConstraint::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SNTimeDurationConstraint::as_object(Self) -> @Objc2Runtime.Object
+pub fn SNTimeDurationConstraint::as_sntimedurationconstraint(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SNTimeDurationConstraint::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SNTimeDurationConstraint::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SNTimeDurationConstraint::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SNTimeDurationConstraint::cast(S) -> Self?
+pub fn SNTimeDurationConstraint::class() -> @Objc2Runtime.Class
+pub fn SNTimeDurationConstraint::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SNTimeDurationConstraint::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SNTimeDurationConstraint::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SNTimeDurationConstraint::debug_description() -> String?
+pub fn SNTimeDurationConstraint::description() -> String?
+pub fn SNTimeDurationConstraint::duration_range(Self) -> @CoreMedia.CMTimeRange
+pub fn SNTimeDurationConstraint::enumerated_durations(Self) -> @Foundation.NSArrayOf[@Foundation.NSValue]
+pub fn SNTimeDurationConstraint::equal(Self, Self) -> Bool
+pub fn SNTimeDurationConstraint::from_object(@Objc2Runtime.Object) -> Self
+pub fn SNTimeDurationConstraint::hash() -> UInt64
+pub fn SNTimeDurationConstraint::hash_combine(Self, Hasher) -> Unit
+pub fn SNTimeDurationConstraint::init_with_duration_range(Self, @CoreMedia.CMTimeRange) -> Self
+pub fn SNTimeDurationConstraint::init_with_enumerated_durations(Self, @Foundation.NSArrayOf[@Foundation.NSValue]) -> Self
+pub fn SNTimeDurationConstraint::initialize() -> Unit
+pub fn SNTimeDurationConstraint::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SNTimeDurationConstraint::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SNTimeDurationConstraint::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SNTimeDurationConstraint::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SNTimeDurationConstraint::load() -> Unit
+pub fn SNTimeDurationConstraint::new_with_duration_range(@CoreMedia.CMTimeRange) -> Self
+pub fn SNTimeDurationConstraint::new_with_enumerated_durations(@Foundation.NSArrayOf[@Foundation.NSValue]) -> Self
+pub fn SNTimeDurationConstraint::not_equal(Self, Self) -> Bool
+pub fn SNTimeDurationConstraint::output(Self, &Logger) -> Unit
+pub fn SNTimeDurationConstraint::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SNTimeDurationConstraint::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] SNTimeDurationConstraint::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SNTimeDurationConstraint::set_version(Int64) -> Unit
+pub fn SNTimeDurationConstraint::static_class() -> @Objc2Runtime.Class?
+pub fn SNTimeDurationConstraint::superclass() -> @Objc2Runtime.Class
+pub fn SNTimeDurationConstraint::tap(Self, (Self) -> Unit) -> Self
+pub fn SNTimeDurationConstraint::to_string(Self) -> String
+pub fn SNTimeDurationConstraint::type_(Self) -> SNTimeDurationConstraintType
+pub fn SNTimeDurationConstraint::use_stored_accessor() -> Bool
+pub fn SNTimeDurationConstraint::version() -> Int64
+pub impl Eq for SNTimeDurationConstraint
+pub impl Hash for SNTimeDurationConstraint
+pub impl Show for SNTimeDurationConstraint
+pub impl @Foundation.IsNSObject for SNTimeDurationConstraint
+pub impl @Objc2Runtime.ObjCObject for SNTimeDurationConstraint
+pub impl IsSNTimeDurationConstraint for SNTimeDurationConstraint
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct SNTimeDurationConstraintType(Int64)
+pub fn SNTimeDurationConstraintType::compare(Self, Self) -> Int32
+pub fn SNTimeDurationConstraintType::enumerated() -> Self
+pub fn SNTimeDurationConstraintType::equal(Self, Self) -> Bool
+pub fn SNTimeDurationConstraintType::from_raw(Int64) -> Self
+pub fn SNTimeDurationConstraintType::hash(Self) -> Int32
+pub fn SNTimeDurationConstraintType::hash_combine(Self, Hasher) -> Unit
+pub fn SNTimeDurationConstraintType::not_equal(Self, Self) -> Bool
+pub fn SNTimeDurationConstraintType::op_ge(Self, Self) -> Bool
+pub fn SNTimeDurationConstraintType::op_gt(Self, Self) -> Bool
+pub fn SNTimeDurationConstraintType::op_le(Self, Self) -> Bool
+pub fn SNTimeDurationConstraintType::op_lt(Self, Self) -> Bool
+pub fn SNTimeDurationConstraintType::output(Self, &Logger) -> Unit
+pub fn SNTimeDurationConstraintType::range() -> Self
+pub fn SNTimeDurationConstraintType::to_raw(Self) -> Int64
+pub fn SNTimeDurationConstraintType::to_repr(Self) -> @debug.Repr
+pub fn SNTimeDurationConstraintType::to_string(Self) -> String
+pub impl Show for SNTimeDurationConstraintType
+pub impl @Objc2Runtime.CEnum for SNTimeDurationConstraintType
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsSNAudioFileAnalyzer {
+  fn as_snaudiofileanalyzer(Self) -> SNAudioFileAnalyzer
+}
+
+pub(open) trait IsSNAudioStreamAnalyzer {
+  fn as_snaudiostreamanalyzer(Self) -> SNAudioStreamAnalyzer
+}
+
+pub(open) trait IsSNClassification {
+  fn as_snclassification(Self) -> SNClassification
+}
+
+pub(open) trait IsSNClassificationResult {
+  fn as_snclassificationresult(Self) -> SNClassificationResult
+}
+
+pub(open) trait IsSNClassifySoundRequest {
+  fn as_snclassifysoundrequest(Self) -> SNClassifySoundRequest
+}
+
+pub(open) trait IsSNResultsObserving {
+  fn as_snresultsobserving(Self) -> SNResultsObserving
+}
+
+pub(open) trait IsSNTimeDurationConstraint {
+  fn as_sntimedurationconstraint(Self) -> SNTimeDurationConstraint
+}

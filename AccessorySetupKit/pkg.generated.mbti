@@ -1,0 +1,1292 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/AccessorySetupKit"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/objc2/CoreBluetooth",
+  "opraying/objc2/Dispatch",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Objc2Runtime",
+  "opraying/objc2/UIKit",
+}
+
+// Values
+pub const ASAccessoryEventTypeAccessoryAdded : Int64 = 30
+
+pub const ASAccessoryEventTypeAccessoryChanged : Int64 = 32
+
+pub const ASAccessoryEventTypeAccessoryDiscovered : Int64 = 33
+
+pub const ASAccessoryEventTypeAccessoryRemoved : Int64 = 31
+
+pub const ASAccessoryEventTypeActivated : Int64 = 10
+
+pub const ASAccessoryEventTypeInvalidated : Int64 = 11
+
+pub const ASAccessoryEventTypeMigrationComplete : Int64 = 20
+
+pub const ASAccessoryEventTypePickerDidDismiss : Int64 = 50
+
+pub const ASAccessoryEventTypePickerDidPresent : Int64 = 40
+
+pub const ASAccessoryEventTypePickerSetupBridging : Int64 = 60
+
+pub const ASAccessoryEventTypePickerSetupFailed : Int64 = 70
+
+pub const ASAccessoryEventTypePickerSetupPairing : Int64 = 80
+
+pub const ASAccessoryEventTypePickerSetupRename : Int64 = 90
+
+pub const ASAccessoryEventTypeUnknown : Int64 = 0
+
+pub const ASAccessoryStateAuthorized : Int64 = 20
+
+pub const ASAccessoryStateAwaitingAuthorization : Int64 = 10
+
+pub const ASAccessoryStateUnauthorized : Int64 = 0
+
+pub const ASDiscoveryDescriptorRangeDefault : Int64 = 0
+
+pub const ASDiscoveryDescriptorRangeImmediate : Int64 = 10
+
+pub const ASDiscoveryDescriptorWiFiAwareServiceRolePublisher : Int64 = 20
+
+pub const ASDiscoveryDescriptorWiFiAwareServiceRoleSubscriber : Int64 = 10
+
+pub const ASErrorCodeActivationFailed : Int64 = 100
+
+pub const ASErrorCodeConnectionFailed : Int64 = 150
+
+pub const ASErrorCodeDiscoveryTimeout : Int64 = 200
+
+pub const ASErrorCodeExtensionNotFound : Int64 = 300
+
+pub const ASErrorCodeInvalidRequest : Int64 = 450
+
+pub const ASErrorCodeInvalidated : Int64 = 400
+
+pub const ASErrorCodePickerAlreadyActive : Int64 = 500
+
+pub const ASErrorCodePickerRestricted : Int64 = 550
+
+pub const ASErrorCodeSuccess : Int64 = 0
+
+pub const ASErrorCodeUnknown : Int64 = 1
+
+pub const ASErrorCodeUserCancelled : Int64 = 700
+
+pub const ASErrorCodeUserRestricted : Int64 = 750
+
+pub fn as_error_domain() -> String?
+
+pub fn as_picker_display_settings_discovery_timeout_long() -> Double
+
+pub fn as_picker_display_settings_discovery_timeout_medium() -> Double
+
+pub fn as_picker_display_settings_discovery_timeout_short() -> Double
+
+pub fn as_picker_display_settings_discovery_timeout_unbounded() -> Double
+
+// Errors
+
+// Types and methods
+pub struct ASAccessory(@Objc2Runtime.Object)
+pub fn ASAccessory::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASAccessory::access_instance_variables_directly_available() -> Bool
+pub fn ASAccessory::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn ASAccessory::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn ASAccessory::alloc_available() -> Bool
+pub fn ASAccessory::as_asaccessory(Self) -> Self
+pub fn ASAccessory::as_nsobject(Self) -> @Foundation.NSObject
+pub fn ASAccessory::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] ASAccessory::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASAccessory::automatically_notifies_observers_for_key_available() -> Bool
+pub fn ASAccessory::bluetooth_identifier(Self) -> @Foundation.NSUUID? raise @Objc2Runtime.CocoaError
+pub fn ASAccessory::bluetooth_identifier_available() -> Bool
+pub fn ASAccessory::bluetooth_transport_bridging_identifier(Self) -> @Foundation.NSData? raise @Objc2Runtime.CocoaError
+pub fn ASAccessory::bluetooth_transport_bridging_identifier_available() -> Bool
+pub fn ASAccessory::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASAccessory::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn ASAccessory::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASAccessory::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] ASAccessory::cast(S) -> Self?
+pub fn ASAccessory::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn ASAccessory::class_available() -> Bool
+pub fn ASAccessory::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn ASAccessory::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn ASAccessory::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn ASAccessory::class_for_keyed_unarchiver_available() -> Bool
+pub fn ASAccessory::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASAccessory::conforms_to_protocol_available() -> Bool
+pub fn ASAccessory::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn ASAccessory::debug_description_available() -> Bool
+pub fn ASAccessory::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn ASAccessory::description_available() -> Bool
+pub fn ASAccessory::descriptor(Self) -> ASDiscoveryDescriptor raise @Objc2Runtime.CocoaError
+pub fn ASAccessory::descriptor_available() -> Bool
+pub fn ASAccessory::display_name(Self) -> String raise @Objc2Runtime.CocoaError
+pub fn ASAccessory::display_name_available() -> Bool
+pub fn ASAccessory::equal(Self, Self) -> Bool
+pub fn ASAccessory::from_object(@Objc2Runtime.Object) -> Self
+pub fn ASAccessory::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn ASAccessory::hash_available() -> Bool
+pub fn ASAccessory::hash_combine(Self, Hasher) -> Unit
+pub fn ASAccessory::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn ASAccessory::init_available() -> Bool
+pub fn ASAccessory::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASAccessory::initialize_available() -> Bool
+pub fn ASAccessory::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn ASAccessory::instance_method_signature_for_selector_available() -> Bool
+pub fn ASAccessory::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASAccessory::instances_respond_to_selector_available() -> Bool
+pub fn ASAccessory::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASAccessory::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] ASAccessory::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn ASAccessory::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn ASAccessory::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASAccessory::load_available() -> Bool
+pub fn ASAccessory::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn ASAccessory::new_available() -> Bool
+pub fn ASAccessory::not_equal(Self, Self) -> Bool
+pub fn ASAccessory::output(Self, &Logger) -> Unit
+pub fn ASAccessory::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASAccessory::resolve_class_method_available() -> Bool
+pub fn ASAccessory::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASAccessory::resolve_instance_method_available() -> Bool
+pub fn ASAccessory::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASAccessory::set_version_available() -> Bool
+pub fn ASAccessory::ssid(Self) -> String? raise @Objc2Runtime.CocoaError
+pub fn ASAccessory::ssid_available() -> Bool
+pub fn ASAccessory::state(Self) -> ASAccessoryState raise @Objc2Runtime.CocoaError
+pub fn ASAccessory::state_available() -> Bool
+pub fn ASAccessory::static_class() -> @Objc2Runtime.Class?
+pub fn ASAccessory::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn ASAccessory::superclass_available() -> Bool
+pub fn ASAccessory::tap(Self, (Self) -> Unit) -> Self
+pub fn ASAccessory::to_string(Self) -> String
+pub fn ASAccessory::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASAccessory::use_stored_accessor_available() -> Bool
+pub fn ASAccessory::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn ASAccessory::version_available() -> Bool
+pub fn ASAccessory::wifi_aware_paired_device_id(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn ASAccessory::wifi_aware_paired_device_id_available() -> Bool
+pub impl Eq for ASAccessory
+pub impl Hash for ASAccessory
+pub impl Show for ASAccessory
+pub impl IsASAccessory for ASAccessory
+pub impl @Foundation.IsNSObject for ASAccessory
+pub impl @Objc2Runtime.ObjCObject for ASAccessory
+
+pub struct ASAccessoryEvent(@Objc2Runtime.Object)
+pub fn ASAccessoryEvent::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASAccessoryEvent::access_instance_variables_directly_available() -> Bool
+pub fn ASAccessoryEvent::accessory(Self) -> ASAccessory? raise @Objc2Runtime.CocoaError
+pub fn ASAccessoryEvent::accessory_available() -> Bool
+pub fn ASAccessoryEvent::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn ASAccessoryEvent::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn ASAccessoryEvent::alloc_available() -> Bool
+pub fn ASAccessoryEvent::as_asaccessoryevent(Self) -> Self
+pub fn ASAccessoryEvent::as_nsobject(Self) -> @Foundation.NSObject
+pub fn ASAccessoryEvent::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] ASAccessoryEvent::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASAccessoryEvent::automatically_notifies_observers_for_key_available() -> Bool
+pub fn ASAccessoryEvent::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASAccessoryEvent::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn ASAccessoryEvent::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASAccessoryEvent::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] ASAccessoryEvent::cast(S) -> Self?
+pub fn ASAccessoryEvent::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn ASAccessoryEvent::class_available() -> Bool
+pub fn ASAccessoryEvent::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn ASAccessoryEvent::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn ASAccessoryEvent::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn ASAccessoryEvent::class_for_keyed_unarchiver_available() -> Bool
+pub fn ASAccessoryEvent::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASAccessoryEvent::conforms_to_protocol_available() -> Bool
+pub fn ASAccessoryEvent::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn ASAccessoryEvent::debug_description_available() -> Bool
+pub fn ASAccessoryEvent::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn ASAccessoryEvent::description_available() -> Bool
+pub fn ASAccessoryEvent::equal(Self, Self) -> Bool
+pub fn ASAccessoryEvent::error(Self) -> @Foundation.NSError? raise @Objc2Runtime.CocoaError
+pub fn ASAccessoryEvent::error_available() -> Bool
+pub fn ASAccessoryEvent::event_type(Self) -> ASAccessoryEventType raise @Objc2Runtime.CocoaError
+pub fn ASAccessoryEvent::event_type_available() -> Bool
+pub fn ASAccessoryEvent::from_object(@Objc2Runtime.Object) -> Self
+pub fn ASAccessoryEvent::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn ASAccessoryEvent::hash_available() -> Bool
+pub fn ASAccessoryEvent::hash_combine(Self, Hasher) -> Unit
+pub fn ASAccessoryEvent::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASAccessoryEvent::initialize_available() -> Bool
+pub fn ASAccessoryEvent::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn ASAccessoryEvent::instance_method_signature_for_selector_available() -> Bool
+pub fn ASAccessoryEvent::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASAccessoryEvent::instances_respond_to_selector_available() -> Bool
+pub fn ASAccessoryEvent::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASAccessoryEvent::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] ASAccessoryEvent::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn ASAccessoryEvent::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn ASAccessoryEvent::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASAccessoryEvent::load_available() -> Bool
+pub fn ASAccessoryEvent::not_equal(Self, Self) -> Bool
+pub fn ASAccessoryEvent::output(Self, &Logger) -> Unit
+pub fn ASAccessoryEvent::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASAccessoryEvent::resolve_class_method_available() -> Bool
+pub fn ASAccessoryEvent::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASAccessoryEvent::resolve_instance_method_available() -> Bool
+pub fn ASAccessoryEvent::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASAccessoryEvent::set_version_available() -> Bool
+pub fn ASAccessoryEvent::static_class() -> @Objc2Runtime.Class?
+pub fn ASAccessoryEvent::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn ASAccessoryEvent::superclass_available() -> Bool
+pub fn ASAccessoryEvent::tap(Self, (Self) -> Unit) -> Self
+pub fn ASAccessoryEvent::to_string(Self) -> String
+pub fn ASAccessoryEvent::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASAccessoryEvent::use_stored_accessor_available() -> Bool
+pub fn ASAccessoryEvent::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn ASAccessoryEvent::version_available() -> Bool
+pub impl Eq for ASAccessoryEvent
+pub impl Hash for ASAccessoryEvent
+pub impl Show for ASAccessoryEvent
+pub impl IsASAccessoryEvent for ASAccessoryEvent
+pub impl @Foundation.IsNSObject for ASAccessoryEvent
+pub impl @Objc2Runtime.ObjCObject for ASAccessoryEvent
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct ASAccessoryEventType(Int64)
+pub fn ASAccessoryEventType::accessory_added() -> Self
+pub fn ASAccessoryEventType::accessory_changed() -> Self
+pub fn ASAccessoryEventType::accessory_discovered() -> Self
+pub fn ASAccessoryEventType::accessory_removed() -> Self
+pub fn ASAccessoryEventType::activated() -> Self
+pub fn ASAccessoryEventType::compare(Self, Self) -> Int32
+pub fn ASAccessoryEventType::equal(Self, Self) -> Bool
+pub fn ASAccessoryEventType::from_raw(Int64) -> Self
+pub fn ASAccessoryEventType::hash(Self) -> Int32
+pub fn ASAccessoryEventType::hash_combine(Self, Hasher) -> Unit
+pub fn ASAccessoryEventType::invalidated() -> Self
+pub fn ASAccessoryEventType::migration_complete() -> Self
+pub fn ASAccessoryEventType::not_equal(Self, Self) -> Bool
+pub fn ASAccessoryEventType::op_ge(Self, Self) -> Bool
+pub fn ASAccessoryEventType::op_gt(Self, Self) -> Bool
+pub fn ASAccessoryEventType::op_le(Self, Self) -> Bool
+pub fn ASAccessoryEventType::op_lt(Self, Self) -> Bool
+pub fn ASAccessoryEventType::output(Self, &Logger) -> Unit
+pub fn ASAccessoryEventType::picker_did_dismiss() -> Self
+pub fn ASAccessoryEventType::picker_did_present() -> Self
+pub fn ASAccessoryEventType::picker_setup_bridging() -> Self
+pub fn ASAccessoryEventType::picker_setup_failed() -> Self
+pub fn ASAccessoryEventType::picker_setup_pairing() -> Self
+pub fn ASAccessoryEventType::picker_setup_rename() -> Self
+pub fn ASAccessoryEventType::to_raw(Self) -> Int64
+pub fn ASAccessoryEventType::to_repr(Self) -> @debug.Repr
+pub fn ASAccessoryEventType::to_string(Self) -> String
+pub fn ASAccessoryEventType::unknown() -> Self
+pub impl Show for ASAccessoryEventType
+pub impl @Objc2Runtime.CEnum for ASAccessoryEventType
+
+pub enum ASAccessoryRenameOptions {
+}
+pub fn ASAccessoryRenameOptions::ssid() -> @Objc2Runtime.Bitflags[Self]
+
+pub struct ASAccessorySession(@Objc2Runtime.Object)
+pub fn ASAccessorySession::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASAccessorySession::access_instance_variables_directly_available() -> Bool
+pub fn ASAccessorySession::accessories(Self) -> @Foundation.NSArrayOf[ASAccessory] raise @Objc2Runtime.CocoaError
+pub fn ASAccessorySession::accessories_available() -> Bool
+pub fn ASAccessorySession::activate_with_queue(Self, @Dispatch.DispatchQueue, event_handler~ : (ASAccessoryEvent) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASAccessorySession::activate_with_queue_raw(Self, @Dispatch.DispatchQueue, event_handler~ : @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASAccessorySession::activate_with_queue_raw_available() -> Bool
+pub fn ASAccessorySession::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn ASAccessorySession::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn ASAccessorySession::alloc_available() -> Bool
+pub fn ASAccessorySession::as_asaccessorysession(Self) -> Self
+pub fn ASAccessorySession::as_nsobject(Self) -> @Foundation.NSObject
+pub fn ASAccessorySession::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] ASAccessorySession::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASAccessorySession::automatically_notifies_observers_for_key_available() -> Bool
+pub fn ASAccessorySession::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASAccessorySession::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn ASAccessorySession::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASAccessorySession::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] ASAccessorySession::cast(S) -> Self?
+pub fn ASAccessorySession::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn ASAccessorySession::class_available() -> Bool
+pub fn ASAccessorySession::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn ASAccessorySession::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn ASAccessorySession::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn ASAccessorySession::class_for_keyed_unarchiver_available() -> Bool
+pub fn ASAccessorySession::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASAccessorySession::conforms_to_protocol_available() -> Bool
+pub fn ASAccessorySession::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn ASAccessorySession::debug_description_available() -> Bool
+pub fn ASAccessorySession::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn ASAccessorySession::description_available() -> Bool
+pub fn ASAccessorySession::equal(Self, Self) -> Bool
+pub fn ASAccessorySession::fail_authorization(Self, ASAccessory, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn ASAccessorySession::fail_authorization_async(Self, ASAccessory) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASAccessorySession::fail_authorization_async_available() -> Bool
+pub fn ASAccessorySession::fail_authorization_raw(Self, ASAccessory, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASAccessorySession::fail_authorization_raw_available() -> Bool
+pub fn ASAccessorySession::finish_authorization(Self, ASAccessory, settings~ : ASAccessorySettings, completion_handler~ : (@Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn ASAccessorySession::finish_authorization_async(Self, ASAccessory, settings~ : ASAccessorySettings) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASAccessorySession::finish_authorization_async_available() -> Bool
+pub fn ASAccessorySession::finish_authorization_raw(Self, ASAccessory, settings~ : ASAccessorySettings, completion_handler~ : @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASAccessorySession::finish_authorization_raw_available() -> Bool
+pub fn ASAccessorySession::finish_picker_discovery(Self, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn ASAccessorySession::finish_picker_discovery_async(Self) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASAccessorySession::finish_picker_discovery_async_available() -> Bool
+pub fn ASAccessorySession::finish_picker_discovery_raw(Self, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASAccessorySession::finish_picker_discovery_raw_available() -> Bool
+pub fn ASAccessorySession::from_object(@Objc2Runtime.Object) -> Self
+pub fn ASAccessorySession::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn ASAccessorySession::hash_available() -> Bool
+pub fn ASAccessorySession::hash_combine(Self, Hasher) -> Unit
+pub fn ASAccessorySession::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn ASAccessorySession::init_available() -> Bool
+pub fn ASAccessorySession::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASAccessorySession::initialize_available() -> Bool
+pub fn ASAccessorySession::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn ASAccessorySession::instance_method_signature_for_selector_available() -> Bool
+pub fn ASAccessorySession::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASAccessorySession::instances_respond_to_selector_available() -> Bool
+pub fn ASAccessorySession::invalidate(Self) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASAccessorySession::invalidate_available() -> Bool
+pub fn ASAccessorySession::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASAccessorySession::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] ASAccessorySession::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn ASAccessorySession::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn ASAccessorySession::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASAccessorySession::load_available() -> Bool
+pub fn ASAccessorySession::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn ASAccessorySession::new_available() -> Bool
+pub fn ASAccessorySession::not_equal(Self, Self) -> Bool
+pub fn ASAccessorySession::output(Self, &Logger) -> Unit
+pub fn ASAccessorySession::picker_display_settings(Self) -> ASPickerDisplaySettings? raise @Objc2Runtime.CocoaError
+pub fn ASAccessorySession::picker_display_settings_available() -> Bool
+pub fn ASAccessorySession::remove_accessory(Self, ASAccessory, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn ASAccessorySession::remove_accessory_async(Self, ASAccessory) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASAccessorySession::remove_accessory_async_available() -> Bool
+pub fn ASAccessorySession::remove_accessory_raw(Self, ASAccessory, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASAccessorySession::remove_accessory_raw_available() -> Bool
+pub fn ASAccessorySession::rename_accessory(Self, ASAccessory, options~ : @Objc2Runtime.Bitflags[ASAccessoryRenameOptions], completion_handler~ : (@Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn ASAccessorySession::rename_accessory_async(Self, ASAccessory, options? : @Objc2Runtime.Bitflags[ASAccessoryRenameOptions]) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASAccessorySession::rename_accessory_async_available() -> Bool
+pub fn ASAccessorySession::rename_accessory_raw(Self, ASAccessory, options~ : @Objc2Runtime.Bitflags[ASAccessoryRenameOptions], completion_handler~ : @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASAccessorySession::rename_accessory_raw_available() -> Bool
+pub fn ASAccessorySession::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASAccessorySession::resolve_class_method_available() -> Bool
+pub fn ASAccessorySession::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASAccessorySession::resolve_instance_method_available() -> Bool
+pub fn ASAccessorySession::set_picker_display_settings(Self, ASPickerDisplaySettings?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASAccessorySession::set_picker_display_settings_available() -> Bool
+pub fn ASAccessorySession::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASAccessorySession::set_version_available() -> Bool
+pub fn ASAccessorySession::show_picker(Self, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn ASAccessorySession::show_picker_async(Self) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASAccessorySession::show_picker_async_available() -> Bool
+pub fn ASAccessorySession::show_picker_for_display_items(Self, @Foundation.NSArrayOf[ASPickerDisplayItem], (@Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn ASAccessorySession::show_picker_for_display_items_async(Self, @Foundation.NSArrayOf[ASPickerDisplayItem]) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASAccessorySession::show_picker_for_display_items_async_available() -> Bool
+pub fn ASAccessorySession::show_picker_for_display_items_raw(Self, @Foundation.NSArrayOf[ASPickerDisplayItem], @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASAccessorySession::show_picker_for_display_items_raw_available() -> Bool
+pub fn ASAccessorySession::show_picker_raw(Self, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASAccessorySession::show_picker_raw_available() -> Bool
+pub fn ASAccessorySession::static_class() -> @Objc2Runtime.Class?
+pub fn ASAccessorySession::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn ASAccessorySession::superclass_available() -> Bool
+pub fn ASAccessorySession::tap(Self, (Self) -> Unit) -> Self
+pub fn ASAccessorySession::to_string(Self) -> String
+pub fn ASAccessorySession::update_authorization(Self, ASAccessory, descriptor~ : ASDiscoveryDescriptor, completion_handler~ : (@Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn ASAccessorySession::update_authorization_async(Self, ASAccessory, descriptor~ : ASDiscoveryDescriptor) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASAccessorySession::update_authorization_async_available() -> Bool
+pub fn ASAccessorySession::update_authorization_raw(Self, ASAccessory, descriptor~ : ASDiscoveryDescriptor, completion_handler~ : @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASAccessorySession::update_authorization_raw_available() -> Bool
+pub fn ASAccessorySession::update_picker_showing_discovered_display_items(Self, @Foundation.NSArrayOf[ASDiscoveredDisplayItem], (@Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn ASAccessorySession::update_picker_showing_discovered_display_items_async(Self, @Foundation.NSArrayOf[ASDiscoveredDisplayItem]) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASAccessorySession::update_picker_showing_discovered_display_items_async_available() -> Bool
+pub fn ASAccessorySession::update_picker_showing_discovered_display_items_raw(Self, @Foundation.NSArrayOf[ASDiscoveredDisplayItem], @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASAccessorySession::update_picker_showing_discovered_display_items_raw_available() -> Bool
+pub fn ASAccessorySession::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASAccessorySession::use_stored_accessor_available() -> Bool
+pub fn ASAccessorySession::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn ASAccessorySession::version_available() -> Bool
+pub impl Eq for ASAccessorySession
+pub impl Hash for ASAccessorySession
+pub impl Show for ASAccessorySession
+pub impl IsASAccessorySession for ASAccessorySession
+pub impl @Foundation.IsNSObject for ASAccessorySession
+pub impl @Objc2Runtime.ObjCObject for ASAccessorySession
+
+pub struct ASAccessorySettings(@Objc2Runtime.Object)
+pub fn ASAccessorySettings::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASAccessorySettings::access_instance_variables_directly_available() -> Bool
+pub fn ASAccessorySettings::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn ASAccessorySettings::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn ASAccessorySettings::alloc_available() -> Bool
+pub fn ASAccessorySettings::as_asaccessorysettings(Self) -> Self
+pub fn ASAccessorySettings::as_nsobject(Self) -> @Foundation.NSObject
+pub fn ASAccessorySettings::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] ASAccessorySettings::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASAccessorySettings::automatically_notifies_observers_for_key_available() -> Bool
+pub fn ASAccessorySettings::bluetooth_transport_bridging_identifier(Self) -> @Foundation.NSData? raise @Objc2Runtime.CocoaError
+pub fn ASAccessorySettings::bluetooth_transport_bridging_identifier_available() -> Bool
+pub fn ASAccessorySettings::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASAccessorySettings::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn ASAccessorySettings::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASAccessorySettings::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] ASAccessorySettings::cast(S) -> Self?
+pub fn ASAccessorySettings::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn ASAccessorySettings::class_available() -> Bool
+pub fn ASAccessorySettings::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn ASAccessorySettings::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn ASAccessorySettings::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn ASAccessorySettings::class_for_keyed_unarchiver_available() -> Bool
+pub fn ASAccessorySettings::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASAccessorySettings::conforms_to_protocol_available() -> Bool
+pub fn ASAccessorySettings::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn ASAccessorySettings::debug_description_available() -> Bool
+pub fn ASAccessorySettings::default_settings() -> Self raise @Objc2Runtime.CocoaError
+pub fn ASAccessorySettings::default_settings_available() -> Bool
+pub fn ASAccessorySettings::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn ASAccessorySettings::description_available() -> Bool
+pub fn ASAccessorySettings::equal(Self, Self) -> Bool
+pub fn ASAccessorySettings::from_object(@Objc2Runtime.Object) -> Self
+pub fn ASAccessorySettings::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn ASAccessorySettings::hash_available() -> Bool
+pub fn ASAccessorySettings::hash_combine(Self, Hasher) -> Unit
+pub fn ASAccessorySettings::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn ASAccessorySettings::init_available() -> Bool
+pub fn ASAccessorySettings::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASAccessorySettings::initialize_available() -> Bool
+pub fn ASAccessorySettings::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn ASAccessorySettings::instance_method_signature_for_selector_available() -> Bool
+pub fn ASAccessorySettings::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASAccessorySettings::instances_respond_to_selector_available() -> Bool
+pub fn ASAccessorySettings::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASAccessorySettings::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] ASAccessorySettings::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn ASAccessorySettings::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn ASAccessorySettings::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASAccessorySettings::load_available() -> Bool
+pub fn ASAccessorySettings::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn ASAccessorySettings::new_available() -> Bool
+pub fn ASAccessorySettings::not_equal(Self, Self) -> Bool
+pub fn ASAccessorySettings::output(Self, &Logger) -> Unit
+pub fn ASAccessorySettings::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASAccessorySettings::resolve_class_method_available() -> Bool
+pub fn ASAccessorySettings::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASAccessorySettings::resolve_instance_method_available() -> Bool
+pub fn ASAccessorySettings::set_bluetooth_transport_bridging_identifier(Self, @Foundation.NSData?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASAccessorySettings::set_bluetooth_transport_bridging_identifier_available() -> Bool
+pub fn ASAccessorySettings::set_ssid(Self, @Foundation.NSString?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASAccessorySettings::set_ssid_available() -> Bool
+pub fn ASAccessorySettings::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASAccessorySettings::set_version_available() -> Bool
+pub fn ASAccessorySettings::ssid(Self) -> String? raise @Objc2Runtime.CocoaError
+pub fn ASAccessorySettings::ssid_available() -> Bool
+pub fn ASAccessorySettings::static_class() -> @Objc2Runtime.Class?
+pub fn ASAccessorySettings::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn ASAccessorySettings::superclass_available() -> Bool
+pub fn ASAccessorySettings::tap(Self, (Self) -> Unit) -> Self
+pub fn ASAccessorySettings::to_string(Self) -> String
+pub fn ASAccessorySettings::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASAccessorySettings::use_stored_accessor_available() -> Bool
+pub fn ASAccessorySettings::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn ASAccessorySettings::version_available() -> Bool
+pub impl Eq for ASAccessorySettings
+pub impl Hash for ASAccessorySettings
+pub impl Show for ASAccessorySettings
+pub impl IsASAccessorySettings for ASAccessorySettings
+pub impl @Foundation.IsNSObject for ASAccessorySettings
+pub impl @Objc2Runtime.ObjCObject for ASAccessorySettings
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct ASAccessoryState(Int64)
+pub fn ASAccessoryState::authorized() -> Self
+pub fn ASAccessoryState::awaiting_authorization() -> Self
+pub fn ASAccessoryState::compare(Self, Self) -> Int32
+pub fn ASAccessoryState::equal(Self, Self) -> Bool
+pub fn ASAccessoryState::from_raw(Int64) -> Self
+pub fn ASAccessoryState::hash(Self) -> Int32
+pub fn ASAccessoryState::hash_combine(Self, Hasher) -> Unit
+pub fn ASAccessoryState::not_equal(Self, Self) -> Bool
+pub fn ASAccessoryState::op_ge(Self, Self) -> Bool
+pub fn ASAccessoryState::op_gt(Self, Self) -> Bool
+pub fn ASAccessoryState::op_le(Self, Self) -> Bool
+pub fn ASAccessoryState::op_lt(Self, Self) -> Bool
+pub fn ASAccessoryState::output(Self, &Logger) -> Unit
+pub fn ASAccessoryState::to_raw(Self) -> Int64
+pub fn ASAccessoryState::to_repr(Self) -> @debug.Repr
+pub fn ASAccessoryState::to_string(Self) -> String
+pub fn ASAccessoryState::unauthorized() -> Self
+pub impl Show for ASAccessoryState
+pub impl @Objc2Runtime.CEnum for ASAccessoryState
+
+pub enum ASAccessorySupportOptions {
+}
+pub fn ASAccessorySupportOptions::bluetooth_hid() -> @Objc2Runtime.Bitflags[Self]
+pub fn ASAccessorySupportOptions::bluetooth_pairing_le() -> @Objc2Runtime.Bitflags[Self]
+pub fn ASAccessorySupportOptions::bluetooth_transport_bridging() -> @Objc2Runtime.Bitflags[Self]
+
+pub struct ASDiscoveredAccessory(@Objc2Runtime.Object)
+pub fn ASDiscoveredAccessory::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveredAccessory::access_instance_variables_directly_available() -> Bool
+pub fn ASDiscoveredAccessory::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn ASDiscoveredAccessory::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveredAccessory::alloc_available() -> Bool
+pub fn ASDiscoveredAccessory::as_asaccessory(Self) -> ASAccessory
+pub fn ASDiscoveredAccessory::as_asdiscoveredaccessory(Self) -> Self
+pub fn ASDiscoveredAccessory::as_nsobject(Self) -> @Foundation.NSObject
+pub fn ASDiscoveredAccessory::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] ASDiscoveredAccessory::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveredAccessory::automatically_notifies_observers_for_key_available() -> Bool
+pub fn ASDiscoveredAccessory::bluetooth_advertisement_data(Self) -> @Foundation.NSDictionary? raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveredAccessory::bluetooth_advertisement_data_available() -> Bool
+pub fn ASDiscoveredAccessory::bluetooth_rssi(Self) -> @Foundation.NSNumber? raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveredAccessory::bluetooth_rssi_available() -> Bool
+pub fn ASDiscoveredAccessory::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveredAccessory::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn ASDiscoveredAccessory::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveredAccessory::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] ASDiscoveredAccessory::cast(S) -> Self?
+pub fn ASDiscoveredAccessory::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveredAccessory::class_available() -> Bool
+pub fn ASDiscoveredAccessory::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveredAccessory::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn ASDiscoveredAccessory::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveredAccessory::class_for_keyed_unarchiver_available() -> Bool
+pub fn ASDiscoveredAccessory::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveredAccessory::conforms_to_protocol_available() -> Bool
+pub fn ASDiscoveredAccessory::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveredAccessory::debug_description_available() -> Bool
+pub fn ASDiscoveredAccessory::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveredAccessory::description_available() -> Bool
+pub fn ASDiscoveredAccessory::equal(Self, Self) -> Bool
+pub fn ASDiscoveredAccessory::from_object(@Objc2Runtime.Object) -> Self
+pub fn ASDiscoveredAccessory::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveredAccessory::hash_available() -> Bool
+pub fn ASDiscoveredAccessory::hash_combine(Self, Hasher) -> Unit
+pub fn ASDiscoveredAccessory::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveredAccessory::init_available() -> Bool
+pub fn ASDiscoveredAccessory::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveredAccessory::initialize_available() -> Bool
+pub fn ASDiscoveredAccessory::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveredAccessory::instance_method_signature_for_selector_available() -> Bool
+pub fn ASDiscoveredAccessory::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveredAccessory::instances_respond_to_selector_available() -> Bool
+pub fn ASDiscoveredAccessory::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveredAccessory::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] ASDiscoveredAccessory::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveredAccessory::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn ASDiscoveredAccessory::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveredAccessory::load_available() -> Bool
+pub fn ASDiscoveredAccessory::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveredAccessory::new_available() -> Bool
+pub fn ASDiscoveredAccessory::not_equal(Self, Self) -> Bool
+pub fn ASDiscoveredAccessory::output(Self, &Logger) -> Unit
+pub fn ASDiscoveredAccessory::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveredAccessory::resolve_class_method_available() -> Bool
+pub fn ASDiscoveredAccessory::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveredAccessory::resolve_instance_method_available() -> Bool
+pub fn ASDiscoveredAccessory::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveredAccessory::set_version_available() -> Bool
+pub fn ASDiscoveredAccessory::static_class() -> @Objc2Runtime.Class?
+pub fn ASDiscoveredAccessory::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveredAccessory::superclass_available() -> Bool
+pub fn ASDiscoveredAccessory::tap(Self, (Self) -> Unit) -> Self
+pub fn ASDiscoveredAccessory::to_string(Self) -> String
+pub fn ASDiscoveredAccessory::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveredAccessory::use_stored_accessor_available() -> Bool
+pub fn ASDiscoveredAccessory::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveredAccessory::version_available() -> Bool
+pub impl Eq for ASDiscoveredAccessory
+pub impl Hash for ASDiscoveredAccessory
+pub impl Show for ASDiscoveredAccessory
+pub impl IsASAccessory for ASDiscoveredAccessory
+pub impl IsASDiscoveredAccessory for ASDiscoveredAccessory
+pub impl @Foundation.IsNSObject for ASDiscoveredAccessory
+pub impl @Objc2Runtime.ObjCObject for ASDiscoveredAccessory
+
+pub struct ASDiscoveredDisplayItem(@Objc2Runtime.Object)
+pub fn ASDiscoveredDisplayItem::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveredDisplayItem::access_instance_variables_directly_available() -> Bool
+pub fn ASDiscoveredDisplayItem::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn ASDiscoveredDisplayItem::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveredDisplayItem::alloc_available() -> Bool
+pub fn ASDiscoveredDisplayItem::as_asdiscovereddisplayitem(Self) -> Self
+pub fn ASDiscoveredDisplayItem::as_aspickerdisplayitem(Self) -> ASPickerDisplayItem
+pub fn ASDiscoveredDisplayItem::as_nsobject(Self) -> @Foundation.NSObject
+pub fn ASDiscoveredDisplayItem::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] ASDiscoveredDisplayItem::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveredDisplayItem::automatically_notifies_observers_for_key_available() -> Bool
+pub fn ASDiscoveredDisplayItem::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveredDisplayItem::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn ASDiscoveredDisplayItem::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveredDisplayItem::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] ASDiscoveredDisplayItem::cast(S) -> Self?
+pub fn ASDiscoveredDisplayItem::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveredDisplayItem::class_available() -> Bool
+pub fn ASDiscoveredDisplayItem::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveredDisplayItem::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn ASDiscoveredDisplayItem::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveredDisplayItem::class_for_keyed_unarchiver_available() -> Bool
+pub fn ASDiscoveredDisplayItem::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveredDisplayItem::conforms_to_protocol_available() -> Bool
+pub fn ASDiscoveredDisplayItem::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveredDisplayItem::debug_description_available() -> Bool
+pub fn ASDiscoveredDisplayItem::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveredDisplayItem::description_available() -> Bool
+pub fn ASDiscoveredDisplayItem::equal(Self, Self) -> Bool
+pub fn ASDiscoveredDisplayItem::from_object(@Objc2Runtime.Object) -> Self
+pub fn ASDiscoveredDisplayItem::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveredDisplayItem::hash_available() -> Bool
+pub fn ASDiscoveredDisplayItem::hash_combine(Self, Hasher) -> Unit
+pub fn ASDiscoveredDisplayItem::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveredDisplayItem::init_available() -> Bool
+pub fn[S : @Foundation.ToNSString] ASDiscoveredDisplayItem::init_with_name(Self, S, product_image~ : @UIKit.UIImage, accessory~ : ASDiscoveredAccessory) -> Self raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveredDisplayItem::init_with_name_available() -> Bool
+pub fn ASDiscoveredDisplayItem::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveredDisplayItem::initialize_available() -> Bool
+pub fn ASDiscoveredDisplayItem::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveredDisplayItem::instance_method_signature_for_selector_available() -> Bool
+pub fn ASDiscoveredDisplayItem::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveredDisplayItem::instances_respond_to_selector_available() -> Bool
+pub fn ASDiscoveredDisplayItem::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveredDisplayItem::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] ASDiscoveredDisplayItem::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveredDisplayItem::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn ASDiscoveredDisplayItem::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveredDisplayItem::load_available() -> Bool
+pub fn ASDiscoveredDisplayItem::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveredDisplayItem::new_available() -> Bool
+pub fn ASDiscoveredDisplayItem::not_equal(Self, Self) -> Bool
+pub fn ASDiscoveredDisplayItem::output(Self, &Logger) -> Unit
+pub fn ASDiscoveredDisplayItem::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveredDisplayItem::resolve_class_method_available() -> Bool
+pub fn ASDiscoveredDisplayItem::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveredDisplayItem::resolve_instance_method_available() -> Bool
+pub fn ASDiscoveredDisplayItem::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveredDisplayItem::set_version_available() -> Bool
+pub fn ASDiscoveredDisplayItem::static_class() -> @Objc2Runtime.Class?
+pub fn ASDiscoveredDisplayItem::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveredDisplayItem::superclass_available() -> Bool
+pub fn ASDiscoveredDisplayItem::tap(Self, (Self) -> Unit) -> Self
+pub fn ASDiscoveredDisplayItem::to_string(Self) -> String
+pub fn ASDiscoveredDisplayItem::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveredDisplayItem::use_stored_accessor_available() -> Bool
+pub fn ASDiscoveredDisplayItem::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveredDisplayItem::version_available() -> Bool
+pub impl Eq for ASDiscoveredDisplayItem
+pub impl Hash for ASDiscoveredDisplayItem
+pub impl Show for ASDiscoveredDisplayItem
+pub impl IsASDiscoveredDisplayItem for ASDiscoveredDisplayItem
+pub impl IsASPickerDisplayItem for ASDiscoveredDisplayItem
+pub impl @Foundation.IsNSObject for ASDiscoveredDisplayItem
+pub impl @Objc2Runtime.ObjCObject for ASDiscoveredDisplayItem
+
+pub struct ASDiscoveryDescriptor(@Objc2Runtime.Object)
+pub fn ASDiscoveryDescriptor::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveryDescriptor::access_instance_variables_directly_available() -> Bool
+pub fn ASDiscoveryDescriptor::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn ASDiscoveryDescriptor::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveryDescriptor::alloc_available() -> Bool
+pub fn ASDiscoveryDescriptor::as_asdiscoverydescriptor(Self) -> Self
+pub fn ASDiscoveryDescriptor::as_nsobject(Self) -> @Foundation.NSObject
+pub fn ASDiscoveryDescriptor::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] ASDiscoveryDescriptor::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveryDescriptor::automatically_notifies_observers_for_key_available() -> Bool
+pub fn ASDiscoveryDescriptor::bluetooth_company_identifier(Self) -> UInt16 raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveryDescriptor::bluetooth_company_identifier_available() -> Bool
+pub fn ASDiscoveryDescriptor::bluetooth_manufacturer_data_blob(Self) -> @Foundation.NSData? raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveryDescriptor::bluetooth_manufacturer_data_blob_available() -> Bool
+pub fn ASDiscoveryDescriptor::bluetooth_manufacturer_data_mask(Self) -> @Foundation.NSData? raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveryDescriptor::bluetooth_manufacturer_data_mask_available() -> Bool
+pub fn ASDiscoveryDescriptor::bluetooth_name_substring(Self) -> String? raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveryDescriptor::bluetooth_name_substring_available() -> Bool
+pub fn ASDiscoveryDescriptor::bluetooth_name_substring_compare_options(Self) -> @Objc2Runtime.Bitflags[@Foundation.NSStringCompareOptions] raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveryDescriptor::bluetooth_name_substring_compare_options_available() -> Bool
+pub fn ASDiscoveryDescriptor::bluetooth_range(Self) -> ASDiscoveryDescriptorRange raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveryDescriptor::bluetooth_range_available() -> Bool
+pub fn ASDiscoveryDescriptor::bluetooth_service_data_blob(Self) -> @Foundation.NSData? raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveryDescriptor::bluetooth_service_data_blob_available() -> Bool
+pub fn ASDiscoveryDescriptor::bluetooth_service_data_mask(Self) -> @Foundation.NSData? raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveryDescriptor::bluetooth_service_data_mask_available() -> Bool
+pub fn ASDiscoveryDescriptor::bluetooth_service_uuid(Self) -> @CoreBluetooth.CBUUID? raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveryDescriptor::bluetooth_service_uuid_available() -> Bool
+pub fn ASDiscoveryDescriptor::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveryDescriptor::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn ASDiscoveryDescriptor::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveryDescriptor::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] ASDiscoveryDescriptor::cast(S) -> Self?
+pub fn ASDiscoveryDescriptor::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveryDescriptor::class_available() -> Bool
+pub fn ASDiscoveryDescriptor::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveryDescriptor::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn ASDiscoveryDescriptor::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveryDescriptor::class_for_keyed_unarchiver_available() -> Bool
+pub fn ASDiscoveryDescriptor::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveryDescriptor::conforms_to_protocol_available() -> Bool
+pub fn ASDiscoveryDescriptor::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveryDescriptor::debug_description_available() -> Bool
+pub fn ASDiscoveryDescriptor::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveryDescriptor::description_available() -> Bool
+pub fn ASDiscoveryDescriptor::equal(Self, Self) -> Bool
+pub fn ASDiscoveryDescriptor::from_object(@Objc2Runtime.Object) -> Self
+pub fn ASDiscoveryDescriptor::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveryDescriptor::hash_available() -> Bool
+pub fn ASDiscoveryDescriptor::hash_combine(Self, Hasher) -> Unit
+pub fn ASDiscoveryDescriptor::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveryDescriptor::init_available() -> Bool
+pub fn ASDiscoveryDescriptor::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveryDescriptor::initialize_available() -> Bool
+pub fn ASDiscoveryDescriptor::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveryDescriptor::instance_method_signature_for_selector_available() -> Bool
+pub fn ASDiscoveryDescriptor::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveryDescriptor::instances_respond_to_selector_available() -> Bool
+pub fn ASDiscoveryDescriptor::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveryDescriptor::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] ASDiscoveryDescriptor::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveryDescriptor::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn ASDiscoveryDescriptor::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveryDescriptor::load_available() -> Bool
+pub fn ASDiscoveryDescriptor::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveryDescriptor::new_available() -> Bool
+pub fn ASDiscoveryDescriptor::not_equal(Self, Self) -> Bool
+pub fn ASDiscoveryDescriptor::output(Self, &Logger) -> Unit
+pub fn ASDiscoveryDescriptor::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveryDescriptor::resolve_class_method_available() -> Bool
+pub fn ASDiscoveryDescriptor::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveryDescriptor::resolve_instance_method_available() -> Bool
+pub fn ASDiscoveryDescriptor::set_bluetooth_company_identifier(Self, UInt16) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveryDescriptor::set_bluetooth_company_identifier_available() -> Bool
+pub fn ASDiscoveryDescriptor::set_bluetooth_manufacturer_data_blob(Self, @Foundation.NSData?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveryDescriptor::set_bluetooth_manufacturer_data_blob_available() -> Bool
+pub fn ASDiscoveryDescriptor::set_bluetooth_manufacturer_data_mask(Self, @Foundation.NSData?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveryDescriptor::set_bluetooth_manufacturer_data_mask_available() -> Bool
+pub fn ASDiscoveryDescriptor::set_bluetooth_name_substring(Self, @Foundation.NSString?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveryDescriptor::set_bluetooth_name_substring_available() -> Bool
+pub fn ASDiscoveryDescriptor::set_bluetooth_name_substring_compare_options(Self, @Objc2Runtime.Bitflags[@Foundation.NSStringCompareOptions]) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveryDescriptor::set_bluetooth_name_substring_compare_options_available() -> Bool
+pub fn ASDiscoveryDescriptor::set_bluetooth_range(Self, ASDiscoveryDescriptorRange) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveryDescriptor::set_bluetooth_range_available() -> Bool
+pub fn ASDiscoveryDescriptor::set_bluetooth_service_data_blob(Self, @Foundation.NSData?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveryDescriptor::set_bluetooth_service_data_blob_available() -> Bool
+pub fn ASDiscoveryDescriptor::set_bluetooth_service_data_mask(Self, @Foundation.NSData?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveryDescriptor::set_bluetooth_service_data_mask_available() -> Bool
+pub fn ASDiscoveryDescriptor::set_bluetooth_service_uuid(Self, @CoreBluetooth.CBUUID?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveryDescriptor::set_bluetooth_service_uuid_available() -> Bool
+pub fn ASDiscoveryDescriptor::set_ssid(Self, @Foundation.NSString?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveryDescriptor::set_ssid_available() -> Bool
+pub fn ASDiscoveryDescriptor::set_ssid_prefix(Self, @Foundation.NSString?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveryDescriptor::set_ssid_prefix_available() -> Bool
+pub fn ASDiscoveryDescriptor::set_supported_options(Self, @Objc2Runtime.Bitflags[ASAccessorySupportOptions]) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveryDescriptor::set_supported_options_available() -> Bool
+pub fn ASDiscoveryDescriptor::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveryDescriptor::set_version_available() -> Bool
+pub fn ASDiscoveryDescriptor::set_wifi_aware_model_name_match(Self, ASPropertyCompareString?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveryDescriptor::set_wifi_aware_model_name_match_available() -> Bool
+pub fn ASDiscoveryDescriptor::set_wifi_aware_service_name(Self, @Foundation.NSString?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveryDescriptor::set_wifi_aware_service_name_available() -> Bool
+pub fn ASDiscoveryDescriptor::set_wifi_aware_service_role(Self, ASDiscoveryDescriptorWiFiAwareServiceRole) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveryDescriptor::set_wifi_aware_service_role_available() -> Bool
+pub fn ASDiscoveryDescriptor::set_wifi_aware_vendor_name_match(Self, ASPropertyCompareString?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveryDescriptor::set_wifi_aware_vendor_name_match_available() -> Bool
+pub fn ASDiscoveryDescriptor::ssid(Self) -> String? raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveryDescriptor::ssid_available() -> Bool
+pub fn ASDiscoveryDescriptor::ssid_prefix(Self) -> String? raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveryDescriptor::ssid_prefix_available() -> Bool
+pub fn ASDiscoveryDescriptor::static_class() -> @Objc2Runtime.Class?
+pub fn ASDiscoveryDescriptor::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveryDescriptor::superclass_available() -> Bool
+pub fn ASDiscoveryDescriptor::supported_options(Self) -> @Objc2Runtime.Bitflags[ASAccessorySupportOptions] raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveryDescriptor::supported_options_available() -> Bool
+pub fn ASDiscoveryDescriptor::tap(Self, (Self) -> Unit) -> Self
+pub fn ASDiscoveryDescriptor::to_string(Self) -> String
+pub fn ASDiscoveryDescriptor::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveryDescriptor::use_stored_accessor_available() -> Bool
+pub fn ASDiscoveryDescriptor::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveryDescriptor::version_available() -> Bool
+pub fn ASDiscoveryDescriptor::wifi_aware_model_name_match(Self) -> ASPropertyCompareString? raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveryDescriptor::wifi_aware_model_name_match_available() -> Bool
+pub fn ASDiscoveryDescriptor::wifi_aware_service_name(Self) -> String? raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveryDescriptor::wifi_aware_service_name_available() -> Bool
+pub fn ASDiscoveryDescriptor::wifi_aware_service_role(Self) -> ASDiscoveryDescriptorWiFiAwareServiceRole raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveryDescriptor::wifi_aware_service_role_available() -> Bool
+pub fn ASDiscoveryDescriptor::wifi_aware_vendor_name_match(Self) -> ASPropertyCompareString? raise @Objc2Runtime.CocoaError
+pub fn ASDiscoveryDescriptor::wifi_aware_vendor_name_match_available() -> Bool
+pub impl Eq for ASDiscoveryDescriptor
+pub impl Hash for ASDiscoveryDescriptor
+pub impl Show for ASDiscoveryDescriptor
+pub impl IsASDiscoveryDescriptor for ASDiscoveryDescriptor
+pub impl @Foundation.IsNSObject for ASDiscoveryDescriptor
+pub impl @Objc2Runtime.ObjCObject for ASDiscoveryDescriptor
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct ASDiscoveryDescriptorRange(Int64)
+pub fn ASDiscoveryDescriptorRange::compare(Self, Self) -> Int32
+pub fn ASDiscoveryDescriptorRange::default() -> Self
+pub fn ASDiscoveryDescriptorRange::equal(Self, Self) -> Bool
+pub fn ASDiscoveryDescriptorRange::from_raw(Int64) -> Self
+pub fn ASDiscoveryDescriptorRange::hash(Self) -> Int32
+pub fn ASDiscoveryDescriptorRange::hash_combine(Self, Hasher) -> Unit
+pub fn ASDiscoveryDescriptorRange::immediate() -> Self
+pub fn ASDiscoveryDescriptorRange::not_equal(Self, Self) -> Bool
+pub fn ASDiscoveryDescriptorRange::op_ge(Self, Self) -> Bool
+pub fn ASDiscoveryDescriptorRange::op_gt(Self, Self) -> Bool
+pub fn ASDiscoveryDescriptorRange::op_le(Self, Self) -> Bool
+pub fn ASDiscoveryDescriptorRange::op_lt(Self, Self) -> Bool
+pub fn ASDiscoveryDescriptorRange::output(Self, &Logger) -> Unit
+pub fn ASDiscoveryDescriptorRange::to_raw(Self) -> Int64
+pub fn ASDiscoveryDescriptorRange::to_repr(Self) -> @debug.Repr
+pub fn ASDiscoveryDescriptorRange::to_string(Self) -> String
+pub impl Show for ASDiscoveryDescriptorRange
+pub impl @Objc2Runtime.CEnum for ASDiscoveryDescriptorRange
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct ASDiscoveryDescriptorWiFiAwareServiceRole(Int64)
+pub fn ASDiscoveryDescriptorWiFiAwareServiceRole::compare(Self, Self) -> Int32
+pub fn ASDiscoveryDescriptorWiFiAwareServiceRole::equal(Self, Self) -> Bool
+pub fn ASDiscoveryDescriptorWiFiAwareServiceRole::from_raw(Int64) -> Self
+pub fn ASDiscoveryDescriptorWiFiAwareServiceRole::hash(Self) -> Int32
+pub fn ASDiscoveryDescriptorWiFiAwareServiceRole::hash_combine(Self, Hasher) -> Unit
+pub fn ASDiscoveryDescriptorWiFiAwareServiceRole::not_equal(Self, Self) -> Bool
+pub fn ASDiscoveryDescriptorWiFiAwareServiceRole::op_ge(Self, Self) -> Bool
+pub fn ASDiscoveryDescriptorWiFiAwareServiceRole::op_gt(Self, Self) -> Bool
+pub fn ASDiscoveryDescriptorWiFiAwareServiceRole::op_le(Self, Self) -> Bool
+pub fn ASDiscoveryDescriptorWiFiAwareServiceRole::op_lt(Self, Self) -> Bool
+pub fn ASDiscoveryDescriptorWiFiAwareServiceRole::output(Self, &Logger) -> Unit
+pub fn ASDiscoveryDescriptorWiFiAwareServiceRole::publisher() -> Self
+pub fn ASDiscoveryDescriptorWiFiAwareServiceRole::subscriber() -> Self
+pub fn ASDiscoveryDescriptorWiFiAwareServiceRole::to_raw(Self) -> Int64
+pub fn ASDiscoveryDescriptorWiFiAwareServiceRole::to_repr(Self) -> @debug.Repr
+pub fn ASDiscoveryDescriptorWiFiAwareServiceRole::to_string(Self) -> String
+pub impl Show for ASDiscoveryDescriptorWiFiAwareServiceRole
+pub impl @Objc2Runtime.CEnum for ASDiscoveryDescriptorWiFiAwareServiceRole
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct ASErrorCode(Int64)
+pub fn ASErrorCode::activation_failed() -> Self
+pub fn ASErrorCode::compare(Self, Self) -> Int32
+pub fn ASErrorCode::connection_failed() -> Self
+pub fn ASErrorCode::discovery_timeout() -> Self
+pub fn ASErrorCode::equal(Self, Self) -> Bool
+pub fn ASErrorCode::extension_not_found() -> Self
+pub fn ASErrorCode::from_raw(Int64) -> Self
+pub fn ASErrorCode::hash(Self) -> Int32
+pub fn ASErrorCode::hash_combine(Self, Hasher) -> Unit
+pub fn ASErrorCode::invalid_request() -> Self
+pub fn ASErrorCode::invalidated() -> Self
+pub fn ASErrorCode::not_equal(Self, Self) -> Bool
+pub fn ASErrorCode::op_ge(Self, Self) -> Bool
+pub fn ASErrorCode::op_gt(Self, Self) -> Bool
+pub fn ASErrorCode::op_le(Self, Self) -> Bool
+pub fn ASErrorCode::op_lt(Self, Self) -> Bool
+pub fn ASErrorCode::output(Self, &Logger) -> Unit
+pub fn ASErrorCode::picker_already_active() -> Self
+pub fn ASErrorCode::picker_restricted() -> Self
+pub fn ASErrorCode::success() -> Self
+pub fn ASErrorCode::to_raw(Self) -> Int64
+pub fn ASErrorCode::to_repr(Self) -> @debug.Repr
+pub fn ASErrorCode::to_string(Self) -> String
+pub fn ASErrorCode::unknown() -> Self
+pub fn ASErrorCode::user_cancelled() -> Self
+pub fn ASErrorCode::user_restricted() -> Self
+pub impl Show for ASErrorCode
+pub impl @Objc2Runtime.CEnum for ASErrorCode
+
+pub struct ASMigrationDisplayItem(@Objc2Runtime.Object)
+pub fn ASMigrationDisplayItem::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASMigrationDisplayItem::access_instance_variables_directly_available() -> Bool
+pub fn ASMigrationDisplayItem::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn ASMigrationDisplayItem::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn ASMigrationDisplayItem::alloc_available() -> Bool
+pub fn ASMigrationDisplayItem::as_asmigrationdisplayitem(Self) -> Self
+pub fn ASMigrationDisplayItem::as_aspickerdisplayitem(Self) -> ASPickerDisplayItem
+pub fn ASMigrationDisplayItem::as_nsobject(Self) -> @Foundation.NSObject
+pub fn ASMigrationDisplayItem::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] ASMigrationDisplayItem::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASMigrationDisplayItem::automatically_notifies_observers_for_key_available() -> Bool
+pub fn ASMigrationDisplayItem::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASMigrationDisplayItem::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn ASMigrationDisplayItem::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASMigrationDisplayItem::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] ASMigrationDisplayItem::cast(S) -> Self?
+pub fn ASMigrationDisplayItem::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn ASMigrationDisplayItem::class_available() -> Bool
+pub fn ASMigrationDisplayItem::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn ASMigrationDisplayItem::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn ASMigrationDisplayItem::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn ASMigrationDisplayItem::class_for_keyed_unarchiver_available() -> Bool
+pub fn ASMigrationDisplayItem::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASMigrationDisplayItem::conforms_to_protocol_available() -> Bool
+pub fn ASMigrationDisplayItem::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn ASMigrationDisplayItem::debug_description_available() -> Bool
+pub fn ASMigrationDisplayItem::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn ASMigrationDisplayItem::description_available() -> Bool
+pub fn ASMigrationDisplayItem::equal(Self, Self) -> Bool
+pub fn ASMigrationDisplayItem::from_object(@Objc2Runtime.Object) -> Self
+pub fn ASMigrationDisplayItem::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn ASMigrationDisplayItem::hash_available() -> Bool
+pub fn ASMigrationDisplayItem::hash_combine(Self, Hasher) -> Unit
+pub fn ASMigrationDisplayItem::hotspot_ssid(Self) -> String? raise @Objc2Runtime.CocoaError
+pub fn ASMigrationDisplayItem::hotspot_ssid_available() -> Bool
+pub fn ASMigrationDisplayItem::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn ASMigrationDisplayItem::init_available() -> Bool
+pub fn[S : @Foundation.ToNSString] ASMigrationDisplayItem::init_with_name(Self, S, product_image~ : @UIKit.UIImage, descriptor~ : ASDiscoveryDescriptor) -> Self raise @Objc2Runtime.CocoaError
+pub fn ASMigrationDisplayItem::init_with_name_available() -> Bool
+pub fn ASMigrationDisplayItem::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASMigrationDisplayItem::initialize_available() -> Bool
+pub fn ASMigrationDisplayItem::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn ASMigrationDisplayItem::instance_method_signature_for_selector_available() -> Bool
+pub fn ASMigrationDisplayItem::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASMigrationDisplayItem::instances_respond_to_selector_available() -> Bool
+pub fn ASMigrationDisplayItem::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASMigrationDisplayItem::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] ASMigrationDisplayItem::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn ASMigrationDisplayItem::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn ASMigrationDisplayItem::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASMigrationDisplayItem::load_available() -> Bool
+pub fn ASMigrationDisplayItem::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn ASMigrationDisplayItem::new_available() -> Bool
+pub fn ASMigrationDisplayItem::not_equal(Self, Self) -> Bool
+pub fn ASMigrationDisplayItem::output(Self, &Logger) -> Unit
+pub fn ASMigrationDisplayItem::peripheral_identifier(Self) -> @Foundation.NSUUID? raise @Objc2Runtime.CocoaError
+pub fn ASMigrationDisplayItem::peripheral_identifier_available() -> Bool
+pub fn ASMigrationDisplayItem::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASMigrationDisplayItem::resolve_class_method_available() -> Bool
+pub fn ASMigrationDisplayItem::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASMigrationDisplayItem::resolve_instance_method_available() -> Bool
+pub fn ASMigrationDisplayItem::set_hotspot_ssid(Self, @Foundation.NSString?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASMigrationDisplayItem::set_hotspot_ssid_available() -> Bool
+pub fn ASMigrationDisplayItem::set_peripheral_identifier(Self, @Foundation.NSUUID?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASMigrationDisplayItem::set_peripheral_identifier_available() -> Bool
+pub fn ASMigrationDisplayItem::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASMigrationDisplayItem::set_version_available() -> Bool
+pub fn ASMigrationDisplayItem::set_wifi_aware_paired_device_id(Self, UInt64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASMigrationDisplayItem::set_wifi_aware_paired_device_id_available() -> Bool
+pub fn ASMigrationDisplayItem::static_class() -> @Objc2Runtime.Class?
+pub fn ASMigrationDisplayItem::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn ASMigrationDisplayItem::superclass_available() -> Bool
+pub fn ASMigrationDisplayItem::tap(Self, (Self) -> Unit) -> Self
+pub fn ASMigrationDisplayItem::to_string(Self) -> String
+pub fn ASMigrationDisplayItem::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASMigrationDisplayItem::use_stored_accessor_available() -> Bool
+pub fn ASMigrationDisplayItem::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn ASMigrationDisplayItem::version_available() -> Bool
+pub fn ASMigrationDisplayItem::wifi_aware_paired_device_id(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn ASMigrationDisplayItem::wifi_aware_paired_device_id_available() -> Bool
+pub impl Eq for ASMigrationDisplayItem
+pub impl Hash for ASMigrationDisplayItem
+pub impl Show for ASMigrationDisplayItem
+pub impl IsASMigrationDisplayItem for ASMigrationDisplayItem
+pub impl IsASPickerDisplayItem for ASMigrationDisplayItem
+pub impl @Foundation.IsNSObject for ASMigrationDisplayItem
+pub impl @Objc2Runtime.ObjCObject for ASMigrationDisplayItem
+
+pub struct ASPickerDisplayItem(@Objc2Runtime.Object)
+pub fn ASPickerDisplayItem::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASPickerDisplayItem::access_instance_variables_directly_available() -> Bool
+pub fn ASPickerDisplayItem::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn ASPickerDisplayItem::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn ASPickerDisplayItem::alloc_available() -> Bool
+pub fn ASPickerDisplayItem::as_aspickerdisplayitem(Self) -> Self
+pub fn ASPickerDisplayItem::as_nsobject(Self) -> @Foundation.NSObject
+pub fn ASPickerDisplayItem::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] ASPickerDisplayItem::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASPickerDisplayItem::automatically_notifies_observers_for_key_available() -> Bool
+pub fn ASPickerDisplayItem::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASPickerDisplayItem::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn ASPickerDisplayItem::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASPickerDisplayItem::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] ASPickerDisplayItem::cast(S) -> Self?
+pub fn ASPickerDisplayItem::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn ASPickerDisplayItem::class_available() -> Bool
+pub fn ASPickerDisplayItem::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn ASPickerDisplayItem::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn ASPickerDisplayItem::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn ASPickerDisplayItem::class_for_keyed_unarchiver_available() -> Bool
+pub fn ASPickerDisplayItem::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASPickerDisplayItem::conforms_to_protocol_available() -> Bool
+pub fn ASPickerDisplayItem::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn ASPickerDisplayItem::debug_description_available() -> Bool
+pub fn ASPickerDisplayItem::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn ASPickerDisplayItem::description_available() -> Bool
+pub fn ASPickerDisplayItem::descriptor(Self) -> ASDiscoveryDescriptor raise @Objc2Runtime.CocoaError
+pub fn ASPickerDisplayItem::descriptor_available() -> Bool
+pub fn ASPickerDisplayItem::equal(Self, Self) -> Bool
+pub fn ASPickerDisplayItem::from_object(@Objc2Runtime.Object) -> Self
+pub fn ASPickerDisplayItem::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn ASPickerDisplayItem::hash_available() -> Bool
+pub fn ASPickerDisplayItem::hash_combine(Self, Hasher) -> Unit
+pub fn[S : @Foundation.ToNSString] ASPickerDisplayItem::init_with_name(Self, S, product_image~ : @UIKit.UIImage, descriptor~ : ASDiscoveryDescriptor) -> Self raise @Objc2Runtime.CocoaError
+pub fn ASPickerDisplayItem::init_with_name_available() -> Bool
+pub fn ASPickerDisplayItem::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASPickerDisplayItem::initialize_available() -> Bool
+pub fn ASPickerDisplayItem::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn ASPickerDisplayItem::instance_method_signature_for_selector_available() -> Bool
+pub fn ASPickerDisplayItem::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASPickerDisplayItem::instances_respond_to_selector_available() -> Bool
+pub fn ASPickerDisplayItem::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASPickerDisplayItem::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] ASPickerDisplayItem::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn ASPickerDisplayItem::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn ASPickerDisplayItem::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASPickerDisplayItem::load_available() -> Bool
+pub fn ASPickerDisplayItem::name(Self) -> String raise @Objc2Runtime.CocoaError
+pub fn ASPickerDisplayItem::name_available() -> Bool
+pub fn ASPickerDisplayItem::not_equal(Self, Self) -> Bool
+pub fn ASPickerDisplayItem::output(Self, &Logger) -> Unit
+pub fn ASPickerDisplayItem::product_image(Self) -> @UIKit.UIImage raise @Objc2Runtime.CocoaError
+pub fn ASPickerDisplayItem::product_image_available() -> Bool
+pub fn ASPickerDisplayItem::rename_options(Self) -> @Objc2Runtime.Bitflags[ASAccessoryRenameOptions] raise @Objc2Runtime.CocoaError
+pub fn ASPickerDisplayItem::rename_options_available() -> Bool
+pub fn ASPickerDisplayItem::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASPickerDisplayItem::resolve_class_method_available() -> Bool
+pub fn ASPickerDisplayItem::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASPickerDisplayItem::resolve_instance_method_available() -> Bool
+pub fn ASPickerDisplayItem::set_rename_options(Self, @Objc2Runtime.Bitflags[ASAccessoryRenameOptions]) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASPickerDisplayItem::set_rename_options_available() -> Bool
+pub fn ASPickerDisplayItem::set_setup_options(Self, @Objc2Runtime.Bitflags[ASPickerDisplayItemSetupOptions]) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASPickerDisplayItem::set_setup_options_available() -> Bool
+pub fn ASPickerDisplayItem::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASPickerDisplayItem::set_version_available() -> Bool
+pub fn ASPickerDisplayItem::setup_options(Self) -> @Objc2Runtime.Bitflags[ASPickerDisplayItemSetupOptions] raise @Objc2Runtime.CocoaError
+pub fn ASPickerDisplayItem::setup_options_available() -> Bool
+pub fn ASPickerDisplayItem::static_class() -> @Objc2Runtime.Class?
+pub fn ASPickerDisplayItem::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn ASPickerDisplayItem::superclass_available() -> Bool
+pub fn ASPickerDisplayItem::tap(Self, (Self) -> Unit) -> Self
+pub fn ASPickerDisplayItem::to_string(Self) -> String
+pub fn ASPickerDisplayItem::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASPickerDisplayItem::use_stored_accessor_available() -> Bool
+pub fn ASPickerDisplayItem::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn ASPickerDisplayItem::version_available() -> Bool
+pub impl Eq for ASPickerDisplayItem
+pub impl Hash for ASPickerDisplayItem
+pub impl Show for ASPickerDisplayItem
+pub impl IsASPickerDisplayItem for ASPickerDisplayItem
+pub impl @Foundation.IsNSObject for ASPickerDisplayItem
+pub impl @Objc2Runtime.ObjCObject for ASPickerDisplayItem
+
+pub enum ASPickerDisplayItemSetupOptions {
+}
+pub fn ASPickerDisplayItemSetupOptions::confirm_authorization() -> @Objc2Runtime.Bitflags[Self]
+pub fn ASPickerDisplayItemSetupOptions::finish_in_app() -> @Objc2Runtime.Bitflags[Self]
+pub fn ASPickerDisplayItemSetupOptions::rename() -> @Objc2Runtime.Bitflags[Self]
+
+pub struct ASPickerDisplaySettings(@Objc2Runtime.Object)
+pub fn ASPickerDisplaySettings::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASPickerDisplaySettings::access_instance_variables_directly_available() -> Bool
+pub fn ASPickerDisplaySettings::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn ASPickerDisplaySettings::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn ASPickerDisplaySettings::alloc_available() -> Bool
+pub fn ASPickerDisplaySettings::as_aspickerdisplaysettings(Self) -> Self
+pub fn ASPickerDisplaySettings::as_nsobject(Self) -> @Foundation.NSObject
+pub fn ASPickerDisplaySettings::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] ASPickerDisplaySettings::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASPickerDisplaySettings::automatically_notifies_observers_for_key_available() -> Bool
+pub fn ASPickerDisplaySettings::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASPickerDisplaySettings::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn ASPickerDisplaySettings::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASPickerDisplaySettings::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] ASPickerDisplaySettings::cast(S) -> Self?
+pub fn ASPickerDisplaySettings::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn ASPickerDisplaySettings::class_available() -> Bool
+pub fn ASPickerDisplaySettings::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn ASPickerDisplaySettings::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn ASPickerDisplaySettings::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn ASPickerDisplaySettings::class_for_keyed_unarchiver_available() -> Bool
+pub fn ASPickerDisplaySettings::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASPickerDisplaySettings::conforms_to_protocol_available() -> Bool
+pub fn ASPickerDisplaySettings::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn ASPickerDisplaySettings::debug_description_available() -> Bool
+pub fn ASPickerDisplaySettings::default_settings() -> Self raise @Objc2Runtime.CocoaError
+pub fn ASPickerDisplaySettings::default_settings_available() -> Bool
+pub fn ASPickerDisplaySettings::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn ASPickerDisplaySettings::description_available() -> Bool
+pub fn ASPickerDisplaySettings::discovery_timeout(Self) -> Double raise @Objc2Runtime.CocoaError
+pub fn ASPickerDisplaySettings::discovery_timeout_available() -> Bool
+pub fn ASPickerDisplaySettings::equal(Self, Self) -> Bool
+pub fn ASPickerDisplaySettings::from_object(@Objc2Runtime.Object) -> Self
+pub fn ASPickerDisplaySettings::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn ASPickerDisplaySettings::hash_available() -> Bool
+pub fn ASPickerDisplaySettings::hash_combine(Self, Hasher) -> Unit
+pub fn ASPickerDisplaySettings::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn ASPickerDisplaySettings::init_available() -> Bool
+pub fn ASPickerDisplaySettings::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASPickerDisplaySettings::initialize_available() -> Bool
+pub fn ASPickerDisplaySettings::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn ASPickerDisplaySettings::instance_method_signature_for_selector_available() -> Bool
+pub fn ASPickerDisplaySettings::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASPickerDisplaySettings::instances_respond_to_selector_available() -> Bool
+pub fn ASPickerDisplaySettings::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASPickerDisplaySettings::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] ASPickerDisplaySettings::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn ASPickerDisplaySettings::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn ASPickerDisplaySettings::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASPickerDisplaySettings::load_available() -> Bool
+pub fn ASPickerDisplaySettings::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn ASPickerDisplaySettings::new_available() -> Bool
+pub fn ASPickerDisplaySettings::not_equal(Self, Self) -> Bool
+pub fn ASPickerDisplaySettings::options(Self) -> @Objc2Runtime.Bitflags[ASPickerDisplaySettingsOptions] raise @Objc2Runtime.CocoaError
+pub fn ASPickerDisplaySettings::options_available() -> Bool
+pub fn ASPickerDisplaySettings::output(Self, &Logger) -> Unit
+pub fn ASPickerDisplaySettings::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASPickerDisplaySettings::resolve_class_method_available() -> Bool
+pub fn ASPickerDisplaySettings::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASPickerDisplaySettings::resolve_instance_method_available() -> Bool
+pub fn ASPickerDisplaySettings::set_discovery_timeout(Self, Double) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASPickerDisplaySettings::set_discovery_timeout_available() -> Bool
+pub fn ASPickerDisplaySettings::set_options(Self, @Objc2Runtime.Bitflags[ASPickerDisplaySettingsOptions]) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASPickerDisplaySettings::set_options_available() -> Bool
+pub fn ASPickerDisplaySettings::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASPickerDisplaySettings::set_version_available() -> Bool
+pub fn ASPickerDisplaySettings::static_class() -> @Objc2Runtime.Class?
+pub fn ASPickerDisplaySettings::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn ASPickerDisplaySettings::superclass_available() -> Bool
+pub fn ASPickerDisplaySettings::tap(Self, (Self) -> Unit) -> Self
+pub fn ASPickerDisplaySettings::to_string(Self) -> String
+pub fn ASPickerDisplaySettings::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASPickerDisplaySettings::use_stored_accessor_available() -> Bool
+pub fn ASPickerDisplaySettings::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn ASPickerDisplaySettings::version_available() -> Bool
+pub impl Eq for ASPickerDisplaySettings
+pub impl Hash for ASPickerDisplaySettings
+pub impl Show for ASPickerDisplaySettings
+pub impl IsASPickerDisplaySettings for ASPickerDisplaySettings
+pub impl @Foundation.IsNSObject for ASPickerDisplaySettings
+pub impl @Objc2Runtime.ObjCObject for ASPickerDisplaySettings
+
+pub enum ASPickerDisplaySettingsOptions {
+}
+pub fn ASPickerDisplaySettingsOptions::filter_discovery_results() -> @Objc2Runtime.Bitflags[Self]
+
+pub struct ASPropertyCompareString(@Objc2Runtime.Object)
+pub fn ASPropertyCompareString::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASPropertyCompareString::access_instance_variables_directly_available() -> Bool
+pub fn ASPropertyCompareString::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn ASPropertyCompareString::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn ASPropertyCompareString::alloc_available() -> Bool
+pub fn ASPropertyCompareString::as_aspropertycomparestring(Self) -> Self
+pub fn ASPropertyCompareString::as_nsobject(Self) -> @Foundation.NSObject
+pub fn ASPropertyCompareString::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] ASPropertyCompareString::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASPropertyCompareString::automatically_notifies_observers_for_key_available() -> Bool
+pub fn ASPropertyCompareString::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASPropertyCompareString::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn ASPropertyCompareString::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASPropertyCompareString::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] ASPropertyCompareString::cast(S) -> Self?
+pub fn ASPropertyCompareString::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn ASPropertyCompareString::class_available() -> Bool
+pub fn ASPropertyCompareString::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn ASPropertyCompareString::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn ASPropertyCompareString::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn ASPropertyCompareString::class_for_keyed_unarchiver_available() -> Bool
+pub fn ASPropertyCompareString::compare_options(Self) -> @Objc2Runtime.Bitflags[@Foundation.NSStringCompareOptions] raise @Objc2Runtime.CocoaError
+pub fn ASPropertyCompareString::compare_options_available() -> Bool
+pub fn ASPropertyCompareString::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASPropertyCompareString::conforms_to_protocol_available() -> Bool
+pub fn ASPropertyCompareString::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn ASPropertyCompareString::debug_description_available() -> Bool
+pub fn ASPropertyCompareString::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn ASPropertyCompareString::description_available() -> Bool
+pub fn ASPropertyCompareString::equal(Self, Self) -> Bool
+pub fn ASPropertyCompareString::from_object(@Objc2Runtime.Object) -> Self
+pub fn ASPropertyCompareString::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn ASPropertyCompareString::hash_available() -> Bool
+pub fn ASPropertyCompareString::hash_combine(Self, Hasher) -> Unit
+pub fn[S : @Foundation.ToNSString] ASPropertyCompareString::init_with_string(Self, S, compare_options? : @Objc2Runtime.Bitflags[@Foundation.NSStringCompareOptions]) -> Self raise @Objc2Runtime.CocoaError
+pub fn ASPropertyCompareString::init_with_string_available() -> Bool
+pub fn ASPropertyCompareString::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASPropertyCompareString::initialize_available() -> Bool
+pub fn ASPropertyCompareString::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn ASPropertyCompareString::instance_method_signature_for_selector_available() -> Bool
+pub fn ASPropertyCompareString::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASPropertyCompareString::instances_respond_to_selector_available() -> Bool
+pub fn ASPropertyCompareString::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASPropertyCompareString::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] ASPropertyCompareString::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn ASPropertyCompareString::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn ASPropertyCompareString::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASPropertyCompareString::load_available() -> Bool
+pub fn ASPropertyCompareString::not_equal(Self, Self) -> Bool
+pub fn ASPropertyCompareString::output(Self, &Logger) -> Unit
+pub fn ASPropertyCompareString::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASPropertyCompareString::resolve_class_method_available() -> Bool
+pub fn ASPropertyCompareString::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASPropertyCompareString::resolve_instance_method_available() -> Bool
+pub fn ASPropertyCompareString::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ASPropertyCompareString::set_version_available() -> Bool
+pub fn ASPropertyCompareString::static_class() -> @Objc2Runtime.Class?
+pub fn ASPropertyCompareString::string(Self) -> String raise @Objc2Runtime.CocoaError
+pub fn ASPropertyCompareString::string_available() -> Bool
+pub fn ASPropertyCompareString::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn ASPropertyCompareString::superclass_available() -> Bool
+pub fn ASPropertyCompareString::tap(Self, (Self) -> Unit) -> Self
+pub fn ASPropertyCompareString::to_string(Self) -> String
+pub fn ASPropertyCompareString::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn ASPropertyCompareString::use_stored_accessor_available() -> Bool
+pub fn ASPropertyCompareString::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn ASPropertyCompareString::version_available() -> Bool
+pub impl Eq for ASPropertyCompareString
+pub impl Hash for ASPropertyCompareString
+pub impl Show for ASPropertyCompareString
+pub impl IsASPropertyCompareString for ASPropertyCompareString
+pub impl @Foundation.IsNSObject for ASPropertyCompareString
+pub impl @Objc2Runtime.ObjCObject for ASPropertyCompareString
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsASAccessory {
+  fn as_asaccessory(Self) -> ASAccessory
+}
+
+pub(open) trait IsASAccessoryEvent {
+  fn as_asaccessoryevent(Self) -> ASAccessoryEvent
+}
+
+pub(open) trait IsASAccessorySession {
+  fn as_asaccessorysession(Self) -> ASAccessorySession
+}
+
+pub(open) trait IsASAccessorySettings {
+  fn as_asaccessorysettings(Self) -> ASAccessorySettings
+}
+
+pub(open) trait IsASDiscoveredAccessory {
+  fn as_asdiscoveredaccessory(Self) -> ASDiscoveredAccessory
+}
+
+pub(open) trait IsASDiscoveredDisplayItem {
+  fn as_asdiscovereddisplayitem(Self) -> ASDiscoveredDisplayItem
+}
+
+pub(open) trait IsASDiscoveryDescriptor {
+  fn as_asdiscoverydescriptor(Self) -> ASDiscoveryDescriptor
+}
+
+pub(open) trait IsASMigrationDisplayItem {
+  fn as_asmigrationdisplayitem(Self) -> ASMigrationDisplayItem
+}
+
+pub(open) trait IsASPickerDisplayItem {
+  fn as_aspickerdisplayitem(Self) -> ASPickerDisplayItem
+}
+
+pub(open) trait IsASPickerDisplaySettings {
+  fn as_aspickerdisplaysettings(Self) -> ASPickerDisplaySettings
+}
+
+pub(open) trait IsASPropertyCompareString {
+  fn as_aspropertycomparestring(Self) -> ASPropertyCompareString
+}

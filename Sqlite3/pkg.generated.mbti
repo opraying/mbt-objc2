@@ -1,0 +1,64 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/Sqlite3"
+
+// Values
+pub const SQLITE_BLOB : Int32 = 4
+
+pub const SQLITE_FLOAT : Int32 = 2
+
+pub const SQLITE_INTEGER : Int32 = 1
+
+pub const SQLITE_NULL : Int32 = 5
+
+pub const SQLITE_TEXT : Int32 = 3
+
+pub fn sqlite_version() -> String
+
+// Errors
+pub suberror SqliteError {
+  SqliteError(code~ : Int32, message~ : String)
+}
+pub fn SqliteError::output(Self, &Logger) -> Unit
+pub fn SqliteError::to_string(Self) -> String
+pub impl Show for SqliteError
+
+// Types and methods
+pub struct Database {
+  // private fields
+}
+pub fn Database::changes(Self) -> Int32
+pub fn Database::close(Self) -> Unit
+pub fn Database::errmsg(Self) -> String
+pub fn Database::exec(Self, String) -> Unit raise SqliteError
+pub fn Database::last_insert_rowid(Self) -> Int64
+pub fn Database::open(String) -> Self raise SqliteError
+pub fn Database::open_memory() -> Self raise SqliteError
+pub fn Database::open_readonly(String) -> Self raise SqliteError
+pub fn Database::prepare(Self, String) -> Statement raise SqliteError
+
+type RawDb
+
+type RawStmt
+
+pub struct Statement {
+  // private fields
+}
+pub fn Statement::bind_blob(Self, Int32, Bytes) -> Unit raise SqliteError
+pub fn Statement::bind_double(Self, Int32, Double) -> Unit raise SqliteError
+pub fn Statement::bind_int64(Self, Int32, Int64) -> Unit raise SqliteError
+pub fn Statement::bind_null(Self, Int32) -> Unit raise SqliteError
+pub fn Statement::bind_text(Self, Int32, String) -> Unit raise SqliteError
+pub fn Statement::column_blob(Self, Int32) -> Bytes
+pub fn Statement::column_count(Self) -> Int32
+pub fn Statement::column_double(Self, Int32) -> Double
+pub fn Statement::column_int64(Self, Int32) -> Int64
+pub fn Statement::column_name(Self, Int32) -> String
+pub fn Statement::column_text(Self, Int32) -> String
+pub fn Statement::column_type(Self, Int32) -> Int32
+pub fn Statement::finalize(Self) -> Unit
+pub fn Statement::reset(Self) -> Unit raise SqliteError
+pub fn Statement::step(Self) -> Bool raise SqliteError
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,344 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/Collaboration"
+
+import {
+  "opraying/objc2/AppKit",
+  "opraying/objc2/CoreServices",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Objc2Runtime",
+  "opraying/objc2/Security",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct CBGroupIdentity(@Objc2Runtime.Object)
+pub fn CBGroupIdentity::access_instance_variables_directly() -> Bool
+pub fn CBGroupIdentity::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CBGroupIdentity::alloc() -> Self
+pub fn CBGroupIdentity::as_cbgroupidentity(Self) -> Self
+pub fn CBGroupIdentity::as_cbidentity(Self) -> CBIdentity
+pub fn CBGroupIdentity::as_nscoding(Self) -> @Foundation.NSCoding
+pub fn CBGroupIdentity::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CBGroupIdentity::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CBGroupIdentity::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CBGroupIdentity::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CBGroupIdentity::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CBGroupIdentity::cast(S) -> Self?
+pub fn CBGroupIdentity::class() -> @Objc2Runtime.Class
+pub fn CBGroupIdentity::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CBGroupIdentity::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CBGroupIdentity::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CBGroupIdentity::debug_description() -> String?
+pub fn CBGroupIdentity::description() -> String?
+pub fn CBGroupIdentity::equal(Self, Self) -> Bool
+pub fn CBGroupIdentity::from_object(@Objc2Runtime.Object) -> Self
+pub fn CBGroupIdentity::group_identity_with_posix_gid(UInt32, authority~ : CBIdentityAuthority) -> Self?
+pub fn CBGroupIdentity::hash() -> UInt64
+pub fn CBGroupIdentity::hash_combine(Self, Hasher) -> Unit
+pub fn CBGroupIdentity::identity_with_cs_identity(@CoreServices.CSIdentity) -> CBIdentity
+pub fn[S : @Foundation.ToNSString] CBGroupIdentity::identity_with_name(S, authority~ : CBIdentityAuthority) -> CBIdentity?
+pub fn CBGroupIdentity::identity_with_persistent_reference(@Foundation.NSData) -> CBIdentity?
+pub fn CBGroupIdentity::identity_with_unique_identifier(@Foundation.NSUUID, authority~ : CBIdentityAuthority) -> CBIdentity?
+pub fn[S : @Foundation.ToNSString] CBGroupIdentity::identity_with_uuid_string(S, authority~ : CBIdentityAuthority) -> CBIdentity?
+pub fn CBGroupIdentity::init(Self) -> Self
+pub fn CBGroupIdentity::initialize() -> Unit
+pub fn CBGroupIdentity::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CBGroupIdentity::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CBGroupIdentity::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CBGroupIdentity::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CBGroupIdentity::load() -> Unit
+pub fn CBGroupIdentity::member_identities(Self) -> @Foundation.NSArrayOf[CBIdentity]
+pub fn CBGroupIdentity::members(Self) -> @Foundation.NSArray?
+pub fn CBGroupIdentity::new() -> Self
+pub fn CBGroupIdentity::not_equal(Self, Self) -> Bool
+pub fn CBGroupIdentity::output(Self, &Logger) -> Unit
+pub fn CBGroupIdentity::posix_gid(Self) -> UInt32
+pub fn CBGroupIdentity::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CBGroupIdentity::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CBGroupIdentity::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CBGroupIdentity::set_version(Int64) -> Unit
+pub fn CBGroupIdentity::static_class() -> @Objc2Runtime.Class?
+pub fn CBGroupIdentity::superclass() -> @Objc2Runtime.Class
+pub fn CBGroupIdentity::tap(Self, (Self) -> Unit) -> Self
+pub fn CBGroupIdentity::to_string(Self) -> String
+pub fn CBGroupIdentity::use_stored_accessor() -> Bool
+pub fn CBGroupIdentity::version() -> Int64
+pub impl Eq for CBGroupIdentity
+pub impl Hash for CBGroupIdentity
+pub impl Show for CBGroupIdentity
+pub impl IsCBGroupIdentity for CBGroupIdentity
+pub impl IsCBIdentity for CBGroupIdentity
+pub impl @Foundation.IsNSObject for CBGroupIdentity
+pub impl @Objc2Runtime.ObjCObject for CBGroupIdentity
+
+pub struct CBIdentity(@Objc2Runtime.Object)
+pub fn CBIdentity::access_instance_variables_directly() -> Bool
+pub fn CBIdentity::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CBIdentity::aliases(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CBIdentity::alloc() -> Self
+pub fn CBIdentity::as_cbidentity(Self) -> Self
+pub fn CBIdentity::as_nscoding(Self) -> @Foundation.NSCoding
+pub fn CBIdentity::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CBIdentity::as_object(Self) -> @Objc2Runtime.Object
+pub fn CBIdentity::authority(Self) -> CBIdentityAuthority
+pub fn[S : @Foundation.ToNSString] CBIdentity::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CBIdentity::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CBIdentity::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CBIdentity::cast(S) -> Self?
+pub fn CBIdentity::class() -> @Objc2Runtime.Class
+pub fn CBIdentity::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CBIdentity::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CBIdentity::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CBIdentity::cs_identity(Self) -> @CoreServices.CSIdentity
+pub fn CBIdentity::debug_description() -> String?
+pub fn CBIdentity::description() -> String?
+pub fn CBIdentity::email_address(Self) -> String?
+pub fn CBIdentity::equal(Self, Self) -> Bool
+pub fn CBIdentity::from_object(@Objc2Runtime.Object) -> Self
+pub fn CBIdentity::full_name(Self) -> String
+pub fn CBIdentity::hash() -> UInt64
+pub fn CBIdentity::hash_combine(Self, Hasher) -> Unit
+pub fn CBIdentity::identity_with_cs_identity(@CoreServices.CSIdentity) -> Self
+pub fn[S : @Foundation.ToNSString] CBIdentity::identity_with_name(S, authority~ : CBIdentityAuthority) -> Self?
+pub fn CBIdentity::identity_with_persistent_reference(@Foundation.NSData) -> Self?
+pub fn CBIdentity::identity_with_unique_identifier(@Foundation.NSUUID, authority~ : CBIdentityAuthority) -> Self?
+pub fn[S : @Foundation.ToNSString] CBIdentity::identity_with_uuid_string(S, authority~ : CBIdentityAuthority) -> Self?
+pub fn CBIdentity::image(Self) -> @AppKit.NSImage?
+pub fn CBIdentity::init(Self) -> Self
+pub fn CBIdentity::initialize() -> Unit
+pub fn CBIdentity::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CBIdentity::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CBIdentity::is_hidden(Self) -> Bool
+pub fn CBIdentity::is_member_of_group(Self, CBGroupIdentity) -> Bool
+pub fn CBIdentity::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CBIdentity::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CBIdentity::load() -> Unit
+pub fn CBIdentity::new() -> Self
+pub fn CBIdentity::not_equal(Self, Self) -> Bool
+pub fn CBIdentity::output(Self, &Logger) -> Unit
+pub fn CBIdentity::persistent_reference(Self) -> @Foundation.NSData?
+pub fn CBIdentity::posix_name(Self) -> String
+pub fn CBIdentity::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CBIdentity::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CBIdentity::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CBIdentity::set_version(Int64) -> Unit
+pub fn CBIdentity::static_class() -> @Objc2Runtime.Class?
+pub fn CBIdentity::superclass() -> @Objc2Runtime.Class
+pub fn CBIdentity::tap(Self, (Self) -> Unit) -> Self
+pub fn CBIdentity::to_string(Self) -> String
+pub fn CBIdentity::unique_identifier(Self) -> @Foundation.NSUUID
+pub fn CBIdentity::use_stored_accessor() -> Bool
+pub fn CBIdentity::uuid_string(Self) -> String
+pub fn CBIdentity::version() -> Int64
+pub impl Eq for CBIdentity
+pub impl Hash for CBIdentity
+pub impl Show for CBIdentity
+pub impl IsCBIdentity for CBIdentity
+pub impl @Foundation.IsNSObject for CBIdentity
+pub impl @Objc2Runtime.ObjCObject for CBIdentity
+
+pub struct CBIdentityAuthority(@Objc2Runtime.Object)
+pub fn CBIdentityAuthority::access_instance_variables_directly() -> Bool
+pub fn CBIdentityAuthority::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CBIdentityAuthority::alloc() -> Self
+pub fn CBIdentityAuthority::as_cbidentityauthority(Self) -> Self
+pub fn CBIdentityAuthority::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CBIdentityAuthority::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CBIdentityAuthority::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CBIdentityAuthority::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CBIdentityAuthority::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CBIdentityAuthority::cast(S) -> Self?
+pub fn CBIdentityAuthority::class() -> @Objc2Runtime.Class
+pub fn CBIdentityAuthority::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CBIdentityAuthority::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CBIdentityAuthority::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CBIdentityAuthority::cs_identity_authority(Self) -> @CoreServices.CSIdentityAuthority
+pub fn CBIdentityAuthority::debug_description() -> String?
+pub fn CBIdentityAuthority::default_identity_authority() -> Self
+pub fn CBIdentityAuthority::description() -> String?
+pub fn CBIdentityAuthority::equal(Self, Self) -> Bool
+pub fn CBIdentityAuthority::from_object(@Objc2Runtime.Object) -> Self
+pub fn CBIdentityAuthority::hash() -> UInt64
+pub fn CBIdentityAuthority::hash_combine(Self, Hasher) -> Unit
+pub fn CBIdentityAuthority::identity_authority_with_cs_identity_authority(@CoreServices.CSIdentityAuthority) -> Self
+pub fn CBIdentityAuthority::init(Self) -> Self
+pub fn CBIdentityAuthority::initialize() -> Unit
+pub fn CBIdentityAuthority::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CBIdentityAuthority::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CBIdentityAuthority::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CBIdentityAuthority::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CBIdentityAuthority::load() -> Unit
+pub fn CBIdentityAuthority::local_identity_authority() -> Self
+pub fn CBIdentityAuthority::localized_name(Self) -> String
+pub fn CBIdentityAuthority::managed_identity_authority() -> Self
+pub fn CBIdentityAuthority::new() -> Self
+pub fn CBIdentityAuthority::not_equal(Self, Self) -> Bool
+pub fn CBIdentityAuthority::output(Self, &Logger) -> Unit
+pub fn CBIdentityAuthority::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CBIdentityAuthority::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CBIdentityAuthority::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CBIdentityAuthority::set_version(Int64) -> Unit
+pub fn CBIdentityAuthority::static_class() -> @Objc2Runtime.Class?
+pub fn CBIdentityAuthority::superclass() -> @Objc2Runtime.Class
+pub fn CBIdentityAuthority::tap(Self, (Self) -> Unit) -> Self
+pub fn CBIdentityAuthority::to_string(Self) -> String
+pub fn CBIdentityAuthority::use_stored_accessor() -> Bool
+pub fn CBIdentityAuthority::version() -> Int64
+pub impl Eq for CBIdentityAuthority
+pub impl Hash for CBIdentityAuthority
+pub impl Show for CBIdentityAuthority
+pub impl IsCBIdentityAuthority for CBIdentityAuthority
+pub impl @Foundation.IsNSObject for CBIdentityAuthority
+pub impl @Objc2Runtime.ObjCObject for CBIdentityAuthority
+
+pub struct CBIdentityPicker(@Objc2Runtime.Object)
+pub fn CBIdentityPicker::access_instance_variables_directly() -> Bool
+pub fn CBIdentityPicker::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CBIdentityPicker::alloc() -> Self
+pub fn CBIdentityPicker::allows_multiple_selection(Self) -> Bool
+pub fn CBIdentityPicker::as_cbidentitypicker(Self) -> Self
+pub fn CBIdentityPicker::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CBIdentityPicker::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CBIdentityPicker::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CBIdentityPicker::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CBIdentityPicker::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CBIdentityPicker::cast(S) -> Self?
+pub fn CBIdentityPicker::class() -> @Objc2Runtime.Class
+pub fn CBIdentityPicker::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CBIdentityPicker::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CBIdentityPicker::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CBIdentityPicker::debug_description() -> String?
+pub fn CBIdentityPicker::description() -> String?
+pub fn CBIdentityPicker::equal(Self, Self) -> Bool
+pub fn CBIdentityPicker::from_object(@Objc2Runtime.Object) -> Self
+pub fn CBIdentityPicker::hash() -> UInt64
+pub fn CBIdentityPicker::hash_combine(Self, Hasher) -> Unit
+pub fn CBIdentityPicker::identities(Self) -> @Foundation.NSArrayOf[CBIdentity]
+pub fn CBIdentityPicker::init(Self) -> Self
+pub fn CBIdentityPicker::initialize() -> Unit
+pub fn CBIdentityPicker::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CBIdentityPicker::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CBIdentityPicker::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CBIdentityPicker::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CBIdentityPicker::load() -> Unit
+pub fn CBIdentityPicker::new() -> Self
+pub fn CBIdentityPicker::not_equal(Self, Self) -> Bool
+pub fn CBIdentityPicker::output(Self, &Logger) -> Unit
+pub fn CBIdentityPicker::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CBIdentityPicker::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn CBIdentityPicker::run_modal(Self) -> Int64
+pub fn CBIdentityPicker::run_modal_for_window(Self, @AppKit.NSWindow, (Int64) -> Unit) -> Unit
+pub async fn CBIdentityPicker::run_modal_for_window_async(Self, @AppKit.NSWindow) -> Int64 raise @Objc2Runtime.CocoaError
+pub fn CBIdentityPicker::run_modal_for_window_modal_delegate(Self, @AppKit.NSWindow, @Foundation.NSObject?, did_end_selector~ : @Objc2Runtime.Sel?, context_info~ : Bytes) -> Unit
+pub fn CBIdentityPicker::run_modal_for_window_raw(Self, @AppKit.NSWindow, @Objc2Runtime.Block) -> Unit
+pub fn CBIdentityPicker::set_allows_multiple_selection(Self, Bool) -> Unit
+pub fn[S : @Foundation.ToNSString] CBIdentityPicker::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CBIdentityPicker::set_title(Self, @Foundation.NSString?) -> Unit
+pub fn CBIdentityPicker::set_version(Int64) -> Unit
+pub fn CBIdentityPicker::static_class() -> @Objc2Runtime.Class?
+pub fn CBIdentityPicker::superclass() -> @Objc2Runtime.Class
+pub fn CBIdentityPicker::tap(Self, (Self) -> Unit) -> Self
+pub fn CBIdentityPicker::title(Self) -> String?
+pub fn CBIdentityPicker::to_string(Self) -> String
+pub fn CBIdentityPicker::use_stored_accessor() -> Bool
+pub fn CBIdentityPicker::version() -> Int64
+pub impl Eq for CBIdentityPicker
+pub impl Hash for CBIdentityPicker
+pub impl Show for CBIdentityPicker
+pub impl IsCBIdentityPicker for CBIdentityPicker
+pub impl @Foundation.IsNSObject for CBIdentityPicker
+pub impl @Objc2Runtime.ObjCObject for CBIdentityPicker
+
+pub struct CBUserIdentity(@Objc2Runtime.Object)
+pub fn CBUserIdentity::access_instance_variables_directly() -> Bool
+pub fn CBUserIdentity::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CBUserIdentity::alloc() -> Self
+pub fn CBUserIdentity::as_cbidentity(Self) -> CBIdentity
+pub fn CBUserIdentity::as_cbuseridentity(Self) -> Self
+pub fn CBUserIdentity::as_nscoding(Self) -> @Foundation.NSCoding
+pub fn CBUserIdentity::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CBUserIdentity::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CBUserIdentity::authenticate_with_password(Self, S) -> Bool
+pub fn[S : @Foundation.ToNSString] CBUserIdentity::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CBUserIdentity::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CBUserIdentity::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CBUserIdentity::cast(S) -> Self?
+pub fn CBUserIdentity::certificate(Self) -> @Security.SecCertificate
+pub fn CBUserIdentity::class() -> @Objc2Runtime.Class
+pub fn CBUserIdentity::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CBUserIdentity::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CBUserIdentity::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CBUserIdentity::debug_description() -> String?
+pub fn CBUserIdentity::description() -> String?
+pub fn CBUserIdentity::equal(Self, Self) -> Bool
+pub fn CBUserIdentity::from_object(@Objc2Runtime.Object) -> Self
+pub fn CBUserIdentity::hash() -> UInt64
+pub fn CBUserIdentity::hash_combine(Self, Hasher) -> Unit
+pub fn CBUserIdentity::identity_with_cs_identity(@CoreServices.CSIdentity) -> CBIdentity
+pub fn[S : @Foundation.ToNSString] CBUserIdentity::identity_with_name(S, authority~ : CBIdentityAuthority) -> CBIdentity?
+pub fn CBUserIdentity::identity_with_persistent_reference(@Foundation.NSData) -> CBIdentity?
+pub fn CBUserIdentity::identity_with_unique_identifier(@Foundation.NSUUID, authority~ : CBIdentityAuthority) -> CBIdentity?
+pub fn[S : @Foundation.ToNSString] CBUserIdentity::identity_with_uuid_string(S, authority~ : CBIdentityAuthority) -> CBIdentity?
+pub fn CBUserIdentity::init(Self) -> Self
+pub fn CBUserIdentity::initialize() -> Unit
+pub fn CBUserIdentity::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CBUserIdentity::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CBUserIdentity::is_enabled(Self) -> Bool
+pub fn CBUserIdentity::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CBUserIdentity::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CBUserIdentity::load() -> Unit
+pub fn CBUserIdentity::new() -> Self
+pub fn CBUserIdentity::not_equal(Self, Self) -> Bool
+pub fn CBUserIdentity::output(Self, &Logger) -> Unit
+pub fn CBUserIdentity::posix_uid(Self) -> UInt32
+pub fn CBUserIdentity::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CBUserIdentity::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CBUserIdentity::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CBUserIdentity::set_version(Int64) -> Unit
+pub fn CBUserIdentity::static_class() -> @Objc2Runtime.Class?
+pub fn CBUserIdentity::superclass() -> @Objc2Runtime.Class
+pub fn CBUserIdentity::tap(Self, (Self) -> Unit) -> Self
+pub fn CBUserIdentity::to_string(Self) -> String
+pub fn CBUserIdentity::use_stored_accessor() -> Bool
+pub fn CBUserIdentity::user_identity_with_posix_uid(UInt32, authority~ : CBIdentityAuthority) -> Self?
+pub fn CBUserIdentity::version() -> Int64
+pub impl Eq for CBUserIdentity
+pub impl Hash for CBUserIdentity
+pub impl Show for CBUserIdentity
+pub impl IsCBIdentity for CBUserIdentity
+pub impl IsCBUserIdentity for CBUserIdentity
+pub impl @Foundation.IsNSObject for CBUserIdentity
+pub impl @Objc2Runtime.ObjCObject for CBUserIdentity
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsCBGroupIdentity {
+  fn as_cbgroupidentity(Self) -> CBGroupIdentity
+}
+
+pub(open) trait IsCBIdentity {
+  fn as_cbidentity(Self) -> CBIdentity
+}
+
+pub(open) trait IsCBIdentityAuthority {
+  fn as_cbidentityauthority(Self) -> CBIdentityAuthority
+}
+
+pub(open) trait IsCBIdentityPicker {
+  fn as_cbidentitypicker(Self) -> CBIdentityPicker
+}
+
+pub(open) trait IsCBUserIdentity {
+  fn as_cbuseridentity(Self) -> CBUserIdentity
+}

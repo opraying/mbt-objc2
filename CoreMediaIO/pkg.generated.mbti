@@ -1,0 +1,1712 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/CoreMediaIO"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/ref",
+  "opraying/objc2/CoreFoundation",
+  "opraying/objc2/CoreMedia",
+  "opraying/objc2/Dispatch",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Objc2Runtime",
+}
+
+// Values
+pub const CMIOExtensionStreamClockTypeCustom : Int64 = 2
+
+pub const CMIOExtensionStreamClockTypeHostTime : Int64 = 0
+
+pub const CMIOExtensionStreamClockTypeLinkedCoreAudioDeviceUID : Int64 = 1
+
+pub const CMIOExtensionStreamDirectionSink : Int64 = 1
+
+pub const CMIOExtensionStreamDirectionSource : Int64 = 0
+
+pub fn cmio_device_process_avc_command(UInt32, @Objc2Runtime.Ptr) -> Unit raise
+
+pub fn cmio_device_process_avc_command_available() -> Bool
+
+pub fn cmio_device_process_avc_command_status(UInt32, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn cmio_device_process_avc_command_status_available() -> Bool
+
+pub fn cmio_device_process_rs422_command(UInt32, @Objc2Runtime.Ptr) -> Unit raise
+
+pub fn cmio_device_process_rs422_command_available() -> Bool
+
+pub fn cmio_device_process_rs422_command_status(UInt32, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn cmio_device_process_rs422_command_status_available() -> Bool
+
+pub fn cmio_device_start_stream(UInt32, UInt32) -> Unit raise
+
+pub fn cmio_device_start_stream_available() -> Bool
+
+pub fn cmio_device_start_stream_status(UInt32, UInt32) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn cmio_device_start_stream_status_available() -> Bool
+
+pub fn cmio_device_stop_stream(UInt32, UInt32) -> Unit raise
+
+pub fn cmio_device_stop_stream_available() -> Bool
+
+pub fn cmio_device_stop_stream_status(UInt32, UInt32) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn cmio_device_stop_stream_status_available() -> Bool
+
+pub fn cmio_extension_info_dictionary_key() -> String?
+
+pub fn cmio_extension_mach_service_name_key() -> String?
+
+pub fn cmio_extension_property_device_can_be_default_input_device() -> String?
+
+pub fn cmio_extension_property_device_can_be_default_output_device() -> String?
+
+pub fn cmio_extension_property_device_is_suspended() -> String?
+
+pub fn cmio_extension_property_device_latency() -> String?
+
+pub fn cmio_extension_property_device_linked_core_audio_device_uid() -> String?
+
+pub fn cmio_extension_property_device_model() -> String?
+
+pub fn cmio_extension_property_device_transport_type() -> String?
+
+pub fn cmio_extension_property_provider_manufacturer() -> String?
+
+pub fn cmio_extension_property_provider_name() -> String?
+
+pub fn cmio_extension_property_stream_active_format_index() -> String?
+
+pub fn cmio_extension_property_stream_frame_duration() -> String?
+
+pub fn cmio_extension_property_stream_latency() -> String?
+
+pub fn cmio_extension_property_stream_max_frame_duration() -> String?
+
+pub fn cmio_extension_property_stream_sink_buffer_queue_size() -> String?
+
+pub fn cmio_extension_property_stream_sink_buffer_underrun_count() -> String?
+
+pub fn cmio_extension_property_stream_sink_buffers_required_for_startup() -> String?
+
+pub fn cmio_extension_property_stream_sink_end_of_data() -> String?
+
+pub fn cmio_object_add_property_listener(UInt32, (UInt32, UInt32, UInt32), @Objc2Runtime.Ptr, Bytes) -> Unit raise
+
+pub fn cmio_object_add_property_listener_available() -> Bool
+
+pub fn cmio_object_add_property_listener_block(UInt32, (UInt32, UInt32, UInt32), @Dispatch.DispatchQueue, (UInt32, @Objc2Runtime.Ptr) -> Unit) -> Unit raise
+
+pub fn cmio_object_add_property_listener_block_available() -> Bool
+
+pub fn cmio_object_add_property_listener_block_raw(UInt32, (UInt32, UInt32, UInt32), @Dispatch.DispatchQueue, @Objc2Runtime.Block) -> Unit raise
+
+pub fn cmio_object_add_property_listener_block_raw_available() -> Bool
+
+pub fn cmio_object_add_property_listener_block_raw_status(UInt32, (UInt32, UInt32, UInt32), @Dispatch.DispatchQueue, @Objc2Runtime.Block) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn cmio_object_add_property_listener_block_raw_status_available() -> Bool
+
+pub fn cmio_object_add_property_listener_status(UInt32, (UInt32, UInt32, UInt32), @Objc2Runtime.Ptr, Bytes) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn cmio_object_add_property_listener_status_available() -> Bool
+
+pub fn cmio_object_get_property_data(UInt32, (UInt32, UInt32, UInt32), UInt32, Bytes, UInt32, Bytes, Bytes) -> Unit raise
+
+pub fn cmio_object_get_property_data_available() -> Bool
+
+pub fn cmio_object_get_property_data_size(UInt32, (UInt32, UInt32, UInt32), UInt32, Bytes, @ref.Ref[UInt32]) -> Unit raise
+
+pub fn cmio_object_get_property_data_size_available() -> Bool
+
+pub fn cmio_object_get_property_data_size_status(UInt32, (UInt32, UInt32, UInt32), UInt32, Bytes, @ref.Ref[UInt32]) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn cmio_object_get_property_data_size_status_available() -> Bool
+
+pub fn cmio_object_get_property_data_status(UInt32, (UInt32, UInt32, UInt32), UInt32, Bytes, UInt32, Bytes, Bytes) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn cmio_object_get_property_data_status_available() -> Bool
+
+pub fn cmio_object_has_property(UInt32, (UInt32, UInt32, UInt32)) -> Bool raise @Objc2Runtime.CocoaError
+
+pub fn cmio_object_has_property_available() -> Bool
+
+pub fn cmio_object_is_property_settable(UInt32, (UInt32, UInt32, UInt32)) -> Bool raise
+
+pub fn cmio_object_is_property_settable_available() -> Bool
+
+pub fn cmio_object_is_property_settable_status(UInt32, (UInt32, UInt32, UInt32)) -> (Int32, Bool) raise @Objc2Runtime.CocoaError
+
+pub fn cmio_object_is_property_settable_status_available() -> Bool
+
+pub fn cmio_object_remove_property_listener(UInt32, (UInt32, UInt32, UInt32), @Objc2Runtime.Ptr, Bytes) -> Unit raise
+
+pub fn cmio_object_remove_property_listener_available() -> Bool
+
+pub fn cmio_object_remove_property_listener_block(UInt32, (UInt32, UInt32, UInt32), @Dispatch.DispatchQueue, (UInt32, @Objc2Runtime.Ptr) -> Unit) -> Unit raise
+
+pub fn cmio_object_remove_property_listener_block_available() -> Bool
+
+pub fn cmio_object_remove_property_listener_block_raw(UInt32, (UInt32, UInt32, UInt32), @Dispatch.DispatchQueue, @Objc2Runtime.Block) -> Unit raise
+
+pub fn cmio_object_remove_property_listener_block_raw_available() -> Bool
+
+pub fn cmio_object_remove_property_listener_block_raw_status(UInt32, (UInt32, UInt32, UInt32), @Dispatch.DispatchQueue, @Objc2Runtime.Block) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn cmio_object_remove_property_listener_block_raw_status_available() -> Bool
+
+pub fn cmio_object_remove_property_listener_status(UInt32, (UInt32, UInt32, UInt32), @Objc2Runtime.Ptr, Bytes) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn cmio_object_remove_property_listener_status_available() -> Bool
+
+pub fn cmio_object_set_property_data(UInt32, (UInt32, UInt32, UInt32), UInt32, Bytes, UInt32, Bytes) -> Unit raise
+
+pub fn cmio_object_set_property_data_available() -> Bool
+
+pub fn cmio_object_set_property_data_status(UInt32, (UInt32, UInt32, UInt32), UInt32, Bytes, UInt32, Bytes) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn cmio_object_set_property_data_status_available() -> Bool
+
+pub fn cmio_object_show(UInt32) -> Unit raise @Objc2Runtime.CocoaError
+
+pub fn cmio_object_show_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType] cmio_stream_clock_convert_host_time_to_device_time(UInt64, S) -> @CoreMedia.CMTime raise @Objc2Runtime.CocoaError
+
+pub fn cmio_stream_clock_convert_host_time_to_device_time_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString] cmio_stream_clock_create(S, S2, @Objc2Runtime.Ptr, @CoreMedia.CMTime, UInt32, UInt32) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]? raise
+
+pub fn cmio_stream_clock_create_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString] cmio_stream_clock_create_status(S, S2, @Objc2Runtime.Ptr, @CoreMedia.CMTime, UInt32, UInt32) -> (Int32, @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?) raise @Objc2Runtime.CocoaError
+
+pub fn cmio_stream_clock_create_status_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType] cmio_stream_clock_invalidate(S) -> Unit raise
+
+pub fn cmio_stream_clock_invalidate_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType] cmio_stream_clock_invalidate_status(S) -> Int32
+
+pub fn[S : @Objc2Runtime.IsCFType] cmio_stream_clock_post_timing_event(@CoreMedia.CMTime, UInt64, Bool, S) -> Unit raise
+
+pub fn cmio_stream_clock_post_timing_event_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType] cmio_stream_clock_post_timing_event_status(@CoreMedia.CMTime, UInt64, Bool, S) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn cmio_stream_clock_post_timing_event_status_available() -> Bool
+
+pub fn cmio_stream_copy_buffer_queue(UInt32, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[@CoreMedia.CMSimpleQueue]? raise
+
+pub fn cmio_stream_copy_buffer_queue_available() -> Bool
+
+pub fn cmio_stream_copy_buffer_queue_status(UInt32, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> (Int32, @Objc2Runtime.CFRetained[@CoreMedia.CMSimpleQueue]?) raise @Objc2Runtime.CocoaError
+
+pub fn cmio_stream_copy_buffer_queue_status_available() -> Bool
+
+pub fn cmio_stream_deck_cue_to(UInt32, UInt64, Bool) -> Unit raise
+
+pub fn cmio_stream_deck_cue_to_available() -> Bool
+
+pub fn cmio_stream_deck_cue_to_status(UInt32, UInt64, Bool) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn cmio_stream_deck_cue_to_status_available() -> Bool
+
+pub fn cmio_stream_deck_jog(UInt32, Int32) -> Unit raise
+
+pub fn cmio_stream_deck_jog_available() -> Bool
+
+pub fn cmio_stream_deck_jog_status(UInt32, Int32) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn cmio_stream_deck_jog_status_available() -> Bool
+
+pub fn cmio_stream_deck_play(UInt32) -> Unit raise
+
+pub fn cmio_stream_deck_play_available() -> Bool
+
+pub fn cmio_stream_deck_play_status(UInt32) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn cmio_stream_deck_play_status_available() -> Bool
+
+pub fn cmio_stream_deck_stop(UInt32) -> Unit raise
+
+pub fn cmio_stream_deck_stop_available() -> Bool
+
+pub fn cmio_stream_deck_stop_status(UInt32) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn cmio_stream_deck_stop_status_available() -> Bool
+
+pub let kCMIOAVCDeviceType_DVCPro100_720p : UInt32
+
+pub let kCMIOAVCDeviceType_DVCPro100_NTSC : UInt32
+
+pub let kCMIOAVCDeviceType_DVCPro100_PAL : UInt32
+
+pub let kCMIOAVCDeviceType_DVCPro50_NTSC : UInt32
+
+pub let kCMIOAVCDeviceType_DVCPro50_PAL : UInt32
+
+pub let kCMIOAVCDeviceType_DVCProHD_1080i50 : UInt32
+
+pub let kCMIOAVCDeviceType_DVCProHD_1080i60 : UInt32
+
+pub let kCMIOAVCDeviceType_DVCPro_NTSC : UInt32
+
+pub let kCMIOAVCDeviceType_DVCPro_PAL : UInt32
+
+pub let kCMIOAVCDeviceType_DV_NTSC : UInt32
+
+pub let kCMIOAVCDeviceType_DV_PAL : UInt32
+
+pub let kCMIOAVCDeviceType_MPEG2 : UInt32
+
+pub let kCMIOAVCDeviceType_Unknown : UInt32
+
+pub let kCMIOBacklightCompensationControlClassID : UInt32
+
+pub let kCMIOBlackLevelControlClassID : UInt32
+
+pub let kCMIOBooleanControlClassID : UInt32
+
+pub let kCMIOBooleanControlPropertyValue : UInt32
+
+pub let kCMIOBrightnessControlClassID : UInt32
+
+pub let kCMIOContrastControlClassID : UInt32
+
+pub let kCMIOControlClassID : UInt32
+
+pub let kCMIOControlPropertyElement : UInt32
+
+pub let kCMIOControlPropertyScope : UInt32
+
+pub let kCMIOControlPropertyVariant : UInt32
+
+pub let kCMIODataDestinationControlClassID : UInt32
+
+pub let kCMIODataSourceControlClassID : UInt32
+
+pub let kCMIODeckShuttlePause : Int32
+
+pub let kCMIODeckShuttlePlay1x : Int32
+
+pub let kCMIODeckShuttlePlayFast : Int32
+
+pub let kCMIODeckShuttlePlayFaster : Int32
+
+pub let kCMIODeckShuttlePlayFastest : Int32
+
+pub let kCMIODeckShuttlePlayHighSpeed : Int32
+
+pub let kCMIODeckShuttlePlayNextFrame : Int32
+
+pub let kCMIODeckShuttlePlayPreviousFrame : Int32
+
+pub let kCMIODeckShuttlePlaySlow1 : Int32
+
+pub let kCMIODeckShuttlePlaySlow2 : Int32
+
+pub let kCMIODeckShuttlePlaySlow3 : Int32
+
+pub let kCMIODeckShuttlePlaySlowest : Int32
+
+pub let kCMIODeckShuttleReverse1x : Int32
+
+pub let kCMIODeckShuttleReverseFast : Int32
+
+pub let kCMIODeckShuttleReverseFaster : Int32
+
+pub let kCMIODeckShuttleReverseFastest : Int32
+
+pub let kCMIODeckShuttleReverseHighSpeed : Int32
+
+pub let kCMIODeckShuttleReverseSlow1 : Int32
+
+pub let kCMIODeckShuttleReverseSlow2 : Int32
+
+pub let kCMIODeckShuttleReverseSlow3 : Int32
+
+pub let kCMIODeckShuttleReverseSlowest : Int32
+
+pub let kCMIODeckStateFastForward : UInt32
+
+pub let kCMIODeckStateFastRewind : UInt32
+
+pub let kCMIODeckStatePause : UInt32
+
+pub let kCMIODeckStatePlay : UInt32
+
+pub let kCMIODeckStatePlayReverse : UInt32
+
+pub let kCMIODeckStatePlaySlow : UInt32
+
+pub let kCMIODeckStateReverseSlow : UInt32
+
+pub let kCMIODeckStateStop : UInt32
+
+pub let kCMIODeckStatusBusy : UInt32
+
+pub let kCMIODeckStatusLocal : UInt32
+
+pub let kCMIODeckStatusNoDevice : UInt32
+
+pub let kCMIODeckStatusNotThreaded : UInt32
+
+pub let kCMIODeckStatusOpcode : UInt32
+
+pub let kCMIODeckStatusSearchingForDevice : UInt32
+
+pub let kCMIODeckStatusTapeInserted : UInt32
+
+pub let kCMIODeviceAVCSignalMode8mmNTSC : UInt32
+
+pub let kCMIODeviceAVCSignalMode8mmPAL : UInt32
+
+pub let kCMIODeviceAVCSignalModeAudio : UInt32
+
+pub let kCMIODeviceAVCSignalModeDVCPro100_50 : UInt32
+
+pub let kCMIODeviceAVCSignalModeDVCPro100_60 : UInt32
+
+pub let kCMIODeviceAVCSignalModeDVCPro25_525_60 : UInt32
+
+pub let kCMIODeviceAVCSignalModeDVCPro25_625_50 : UInt32
+
+pub let kCMIODeviceAVCSignalModeDVCPro50_525_60 : UInt32
+
+pub let kCMIODeviceAVCSignalModeDVCPro50_625_50 : UInt32
+
+pub let kCMIODeviceAVCSignalModeDVHS : UInt32
+
+pub let kCMIODeviceAVCSignalModeHD1125_60 : UInt32
+
+pub let kCMIODeviceAVCSignalModeHD1250_50 : UInt32
+
+pub let kCMIODeviceAVCSignalModeHDV1_50 : UInt32
+
+pub let kCMIODeviceAVCSignalModeHDV1_60 : UInt32
+
+pub let kCMIODeviceAVCSignalModeHDV2_50 : UInt32
+
+pub let kCMIODeviceAVCSignalModeHDV2_60 : UInt32
+
+pub let kCMIODeviceAVCSignalModeHi8NTSC : UInt32
+
+pub let kCMIODeviceAVCSignalModeHi8PAL : UInt32
+
+pub let kCMIODeviceAVCSignalModeMPEG12Mbps_50 : UInt32
+
+pub let kCMIODeviceAVCSignalModeMPEG12Mbps_60 : UInt32
+
+pub let kCMIODeviceAVCSignalModeMPEG25Mbps_50 : UInt32
+
+pub let kCMIODeviceAVCSignalModeMPEG25Mbps_60 : UInt32
+
+pub let kCMIODeviceAVCSignalModeMPEG6Mbps_50 : UInt32
+
+pub let kCMIODeviceAVCSignalModeMPEG6Mbps_60 : UInt32
+
+pub let kCMIODeviceAVCSignalModeMicroMV12Mbps_50 : UInt32
+
+pub let kCMIODeviceAVCSignalModeMicroMV12Mbps_60 : UInt32
+
+pub let kCMIODeviceAVCSignalModeMicroMV6Mbps_50 : UInt32
+
+pub let kCMIODeviceAVCSignalModeMicroMV6Mbps_60 : UInt32
+
+pub let kCMIODeviceAVCSignalModeSD525_60 : UInt32
+
+pub let kCMIODeviceAVCSignalModeSD625_50 : UInt32
+
+pub let kCMIODeviceAVCSignalModeSDL525_60 : UInt32
+
+pub let kCMIODeviceAVCSignalModeSDL625_50 : UInt32
+
+pub let kCMIODeviceAVCSignalModeSVHS525_60 : UInt32
+
+pub let kCMIODeviceAVCSignalModeSVHS625_50 : UInt32
+
+pub let kCMIODeviceAVCSignalModeVHSMESECAM : UInt32
+
+pub let kCMIODeviceAVCSignalModeVHSMPAL : UInt32
+
+pub let kCMIODeviceAVCSignalModeVHSNPAL : UInt32
+
+pub let kCMIODeviceAVCSignalModeVHSNTSC : UInt32
+
+pub let kCMIODeviceAVCSignalModeVHSPAL : UInt32
+
+pub let kCMIODeviceAVCSignalModeVHSSECAM : UInt32
+
+pub let kCMIODeviceClassID : UInt32
+
+pub let kCMIODevicePermissionsError : UInt32
+
+pub let kCMIODevicePropertyAVCDeviceSignalMode : UInt32
+
+pub let kCMIODevicePropertyAVCDeviceType : UInt32
+
+pub let kCMIODevicePropertyCanProcessAVCCommand : UInt32
+
+pub let kCMIODevicePropertyCanProcessRS422Command : UInt32
+
+pub let kCMIODevicePropertyCanSwitchFrameRatesWithoutFrameDrops : UInt32
+
+pub let kCMIODevicePropertyClientSyncDiscontinuity : UInt32
+
+pub let kCMIODevicePropertyDeviceCanBeDefaultDevice : UInt32
+
+pub let kCMIODevicePropertyDeviceControl : UInt32
+
+pub let kCMIODevicePropertyDeviceHasChanged : UInt32
+
+pub let kCMIODevicePropertyDeviceHasStreamingError : UInt32
+
+pub let kCMIODevicePropertyDeviceIsAlive : UInt32
+
+pub let kCMIODevicePropertyDeviceIsRunning : UInt32
+
+pub let kCMIODevicePropertyDeviceIsRunningSomewhere : UInt32
+
+pub let kCMIODevicePropertyDeviceMaster : UInt32
+
+pub let kCMIODevicePropertyDeviceUID : UInt32
+
+pub let kCMIODevicePropertyExcludeNonDALAccess : UInt32
+
+pub let kCMIODevicePropertyHogMode : UInt32
+
+pub let kCMIODevicePropertyIIDCCSRData : UInt32
+
+pub let kCMIODevicePropertyIIDCInitialUnitSpace : UInt32
+
+pub let kCMIODevicePropertyLatency : UInt32
+
+pub let kCMIODevicePropertyLinkedAndSyncedCoreAudioDeviceUID : UInt32
+
+pub let kCMIODevicePropertyLinkedCoreAudioDeviceUID : UInt32
+
+pub let kCMIODevicePropertyLocation : UInt32
+
+pub let kCMIODevicePropertyLocationBuiltInDisplay : UInt32
+
+pub let kCMIODevicePropertyLocationExternalDevice : UInt32
+
+pub let kCMIODevicePropertyLocationExternalDisplay : UInt32
+
+pub let kCMIODevicePropertyLocationExternalWirelessDevice : UInt32
+
+pub let kCMIODevicePropertyLocationUnknown : UInt32
+
+pub let kCMIODevicePropertyModelUID : UInt32
+
+pub let kCMIODevicePropertyPlugIn : UInt32
+
+pub let kCMIODevicePropertySMPTETimeCallback : UInt32
+
+pub let kCMIODevicePropertyScopeInput : UInt32
+
+pub let kCMIODevicePropertyScopeOutput : UInt32
+
+pub let kCMIODevicePropertyScopePlayThrough : UInt32
+
+pub let kCMIODevicePropertyStreamConfiguration : UInt32
+
+pub let kCMIODevicePropertyStreams : UInt32
+
+pub let kCMIODevicePropertySuspendedByUser : UInt32
+
+pub let kCMIODevicePropertyTransportType : UInt32
+
+pub let kCMIODevicePropertyVideoDigitizerComponents : UInt32
+
+pub let kCMIODeviceUnknown : UInt32
+
+pub let kCMIODeviceUnsupportedFormatError : UInt32
+
+pub let kCMIODirectionControlClassID : UInt32
+
+pub let kCMIOExposureControlClassID : UInt32
+
+pub let kCMIOExposureControlPropertyConvergenceSpeed : UInt32
+
+pub let kCMIOExposureControlPropertyIntegrationTime : UInt32
+
+pub let kCMIOExposureControlPropertyLockThreshold : UInt32
+
+pub let kCMIOExposureControlPropertyMaximumGain : UInt32
+
+pub let kCMIOExposureControlPropertyRegionOfInterest : UInt32
+
+pub let kCMIOExposureControlPropertyStability : UInt32
+
+pub let kCMIOExposureControlPropertyStable : UInt32
+
+pub let kCMIOExposureControlPropertyTarget : UInt32
+
+pub let kCMIOExposureControlPropertyUnlockThreshold : UInt32
+
+pub let kCMIOFeatureControlClassID : UInt32
+
+pub let kCMIOFeatureControlPropertyAbsoluteNative : UInt32
+
+pub let kCMIOFeatureControlPropertyAbsoluteRange : UInt32
+
+pub let kCMIOFeatureControlPropertyAbsoluteUnitName : UInt32
+
+pub let kCMIOFeatureControlPropertyAbsoluteValue : UInt32
+
+pub let kCMIOFeatureControlPropertyAutomaticManual : UInt32
+
+pub let kCMIOFeatureControlPropertyConvertAbsoluteToNative : UInt32
+
+pub let kCMIOFeatureControlPropertyConvertNativeToAbsolute : UInt32
+
+pub let kCMIOFeatureControlPropertyNativeData : UInt32
+
+pub let kCMIOFeatureControlPropertyNativeDataRange : UInt32
+
+pub let kCMIOFeatureControlPropertyNativeRange : UInt32
+
+pub let kCMIOFeatureControlPropertyNativeValue : UInt32
+
+pub let kCMIOFeatureControlPropertyOnOff : UInt32
+
+pub let kCMIOFeatureControlPropertyTune : UInt32
+
+pub let kCMIOFocusControlClassID : UInt32
+
+pub let kCMIOGainControlClassID : UInt32
+
+pub let kCMIOGammaControlClassID : UInt32
+
+pub let kCMIOHardwareBadDeviceError : UInt32
+
+pub let kCMIOHardwareBadObjectError : UInt32
+
+pub let kCMIOHardwareBadPropertySizeError : UInt32
+
+pub let kCMIOHardwareBadStreamError : UInt32
+
+pub let kCMIOHardwareIllegalOperationError : UInt32
+
+pub let kCMIOHardwareNoError : UInt32
+
+pub let kCMIOHardwareNotRunningError : UInt32
+
+pub let kCMIOHardwareNotStoppedError : UInt32
+
+pub let kCMIOHardwarePropertyAllowScreenCaptureDevices : UInt32
+
+pub let kCMIOHardwarePropertyAllowWirelessScreenCaptureDevices : UInt32
+
+pub let kCMIOHardwarePropertyDefaultInputDevice : UInt32
+
+pub let kCMIOHardwarePropertyDefaultOutputDevice : UInt32
+
+pub let kCMIOHardwarePropertyDeviceForUID : UInt32
+
+pub let kCMIOHardwarePropertyDevices : UInt32
+
+pub let kCMIOHardwarePropertyIsInitingOrExiting : UInt32
+
+pub let kCMIOHardwarePropertyPlugInForBundleID : UInt32
+
+pub let kCMIOHardwarePropertyProcessIsMain : UInt32
+
+pub let kCMIOHardwarePropertyProcessIsMaster : UInt32
+
+pub let kCMIOHardwarePropertySleepingIsAllowed : UInt32
+
+pub let kCMIOHardwarePropertySuspendedBySystem : UInt32
+
+pub let kCMIOHardwarePropertyUnloadingIsAllowed : UInt32
+
+pub let kCMIOHardwarePropertyUserSessionIsActiveOrHeadless : UInt32
+
+pub let kCMIOHardwareSuspendedBySystemError : UInt32
+
+pub let kCMIOHardwareUnknownPropertyError : UInt32
+
+pub let kCMIOHardwareUnspecifiedError : UInt32
+
+pub let kCMIOHardwareUnsupportedOperationError : UInt32
+
+pub let kCMIOHueControlClassID : UInt32
+
+pub let kCMIOIrisControlClassID : UInt32
+
+pub let kCMIOJackControlClassID : UInt32
+
+pub let kCMIONoiseReductionControlClassID : UInt32
+
+pub let kCMIOObjectClassID : UInt32
+
+pub let kCMIOObjectClassIDWildcard : UInt32
+
+pub let kCMIOObjectPropertyClass : UInt32
+
+pub let kCMIOObjectPropertyCreator : UInt32
+
+pub let kCMIOObjectPropertyElementCategoryName : UInt32
+
+pub let kCMIOObjectPropertyElementMain : UInt32
+
+pub let kCMIOObjectPropertyElementMaster : UInt32
+
+pub let kCMIOObjectPropertyElementName : UInt32
+
+pub let kCMIOObjectPropertyElementNumberName : UInt32
+
+pub let kCMIOObjectPropertyElementWildcard : UInt32
+
+pub let kCMIOObjectPropertyListenerAdded : UInt32
+
+pub let kCMIOObjectPropertyListenerRemoved : UInt32
+
+pub let kCMIOObjectPropertyManufacturer : UInt32
+
+pub let kCMIOObjectPropertyName : UInt32
+
+pub let kCMIOObjectPropertyOwnedObjects : UInt32
+
+pub let kCMIOObjectPropertyOwner : UInt32
+
+pub let kCMIOObjectPropertyScopeGlobal : UInt32
+
+pub let kCMIOObjectPropertyScopeWildcard : UInt32
+
+pub let kCMIOObjectPropertySelectorWildcard : UInt32
+
+pub let kCMIOObjectSystemObject : UInt32
+
+pub let kCMIOObjectUnknown : UInt32
+
+pub let kCMIOOpticalFilterClassID : UInt32
+
+pub let kCMIOPanControlClassID : UInt32
+
+pub let kCMIOPanTiltAbsoluteControlClassID : UInt32
+
+pub let kCMIOPanTiltRelativeControlClassID : UInt32
+
+pub let kCMIOPlugInClassID : UInt32
+
+pub let kCMIOPlugInPropertyBundleID : UInt32
+
+pub let kCMIOPlugInPropertyIsExtension : UInt32
+
+pub let kCMIOPowerLineFrequencyControlClassID : UInt32
+
+pub let kCMIORollAbsoluteControlClassID : UInt32
+
+pub let kCMIOSaturationControlClassID : UInt32
+
+pub let kCMIOSelectorControlClassID : UInt32
+
+pub let kCMIOSelectorControlPropertyAvailableItemNames : UInt32
+
+pub let kCMIOSelectorControlPropertyAvailableItems : UInt32
+
+pub let kCMIOSelectorControlPropertyCurrentItem : UInt32
+
+pub let kCMIOSelectorControlPropertyItemName : UInt32
+
+pub let kCMIOSharpnessControlClassID : UInt32
+
+pub let kCMIOShutterControlClassID : UInt32
+
+pub let kCMIOStreamClassID : UInt32
+
+pub let kCMIOStreamPropertyCanProcessDeckCommand : UInt32
+
+pub let kCMIOStreamPropertyClock : UInt32
+
+pub let kCMIOStreamPropertyDeck : UInt32
+
+pub let kCMIOStreamPropertyDeckCueing : UInt32
+
+pub let kCMIOStreamPropertyDeckDropness : UInt32
+
+pub let kCMIOStreamPropertyDeckFrameNumber : UInt32
+
+pub let kCMIOStreamPropertyDeckLocal : UInt32
+
+pub let kCMIOStreamPropertyDeckThreaded : UInt32
+
+pub let kCMIOStreamPropertyDeviceSyncTimeoutInMSec : UInt32
+
+pub let kCMIOStreamPropertyDirection : UInt32
+
+pub let kCMIOStreamPropertyEndOfData : UInt32
+
+pub let kCMIOStreamPropertyFirstOutputPresentationTimeStamp : UInt32
+
+pub let kCMIOStreamPropertyFormatDescription : UInt32
+
+pub let kCMIOStreamPropertyFormatDescriptions : UInt32
+
+pub let kCMIOStreamPropertyFrameRate : UInt32
+
+pub let kCMIOStreamPropertyFrameRateRanges : UInt32
+
+pub let kCMIOStreamPropertyFrameRates : UInt32
+
+pub let kCMIOStreamPropertyInitialPresentationTimeStampForLinkedAndSyncedAudio : UInt32
+
+pub let kCMIOStreamPropertyLatency : UInt32
+
+pub let kCMIOStreamPropertyMinimumFrameRate : UInt32
+
+pub let kCMIOStreamPropertyNoDataEventCount : UInt32
+
+pub let kCMIOStreamPropertyNoDataTimeoutInMSec : UInt32
+
+pub let kCMIOStreamPropertyOutputBufferQueueSize : UInt32
+
+pub let kCMIOStreamPropertyOutputBufferRepeatCount : UInt32
+
+pub let kCMIOStreamPropertyOutputBufferUnderrunCount : UInt32
+
+pub let kCMIOStreamPropertyOutputBuffersNeededForThrottledPlayback : UInt32
+
+pub let kCMIOStreamPropertyOutputBuffersRequiredForStartup : UInt32
+
+pub let kCMIOStreamPropertyPreferredFormatDescription : UInt32
+
+pub let kCMIOStreamPropertyPreferredFrameRate : UInt32
+
+pub let kCMIOStreamPropertyScheduledOutputNotificationProc : UInt32
+
+pub let kCMIOStreamPropertyStartingChannel : UInt32
+
+pub let kCMIOStreamPropertyStillImage : UInt32
+
+pub let kCMIOStreamPropertyStillImageFormatDescriptions : UInt32
+
+pub let kCMIOStreamPropertyTerminalType : UInt32
+
+pub let kCMIOStreamUnknown : UInt32
+
+pub let kCMIOSystemObjectClassID : UInt32
+
+pub let kCMIOTemperatureControlClassID : UInt32
+
+pub let kCMIOTiltControlClassID : UInt32
+
+pub let kCMIOWhiteBalanceControlClassID : UInt32
+
+pub let kCMIOWhiteBalanceUControlClassID : UInt32
+
+pub let kCMIOWhiteBalanceVControlClassID : UInt32
+
+pub let kCMIOWhiteLevelControlClassID : UInt32
+
+pub let kCMIOZoomControlClassID : UInt32
+
+pub let kCMIOZoomRelativeControlClassID : UInt32
+
+// Errors
+
+// Types and methods
+pub struct CMIOExtensionClient(@Objc2Runtime.Object)
+pub fn CMIOExtensionClient::access_instance_variables_directly() -> Bool
+pub fn CMIOExtensionClient::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CMIOExtensionClient::alloc() -> Self
+pub fn CMIOExtensionClient::as_cmioextensionclient(Self) -> Self
+pub fn CMIOExtensionClient::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CMIOExtensionClient::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CMIOExtensionClient::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CMIOExtensionClient::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CMIOExtensionClient::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CMIOExtensionClient::cast(S) -> Self?
+pub fn CMIOExtensionClient::class() -> @Objc2Runtime.Class
+pub fn CMIOExtensionClient::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CMIOExtensionClient::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CMIOExtensionClient::client_id(Self) -> @Foundation.NSUUID
+pub fn CMIOExtensionClient::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CMIOExtensionClient::debug_description() -> String?
+pub fn CMIOExtensionClient::description() -> String?
+pub fn CMIOExtensionClient::equal(Self, Self) -> Bool
+pub fn CMIOExtensionClient::from_object(@Objc2Runtime.Object) -> Self
+pub fn CMIOExtensionClient::hash() -> UInt64
+pub fn CMIOExtensionClient::hash_combine(Self, Hasher) -> Unit
+pub fn CMIOExtensionClient::initialize() -> Unit
+pub fn CMIOExtensionClient::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CMIOExtensionClient::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CMIOExtensionClient::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CMIOExtensionClient::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CMIOExtensionClient::load() -> Unit
+pub fn CMIOExtensionClient::not_equal(Self, Self) -> Bool
+pub fn CMIOExtensionClient::output(Self, &Logger) -> Unit
+pub fn CMIOExtensionClient::pid(Self) -> Int32
+pub fn CMIOExtensionClient::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CMIOExtensionClient::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CMIOExtensionClient::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CMIOExtensionClient::set_version(Int64) -> Unit
+pub fn CMIOExtensionClient::signing_id(Self) -> String?
+pub fn CMIOExtensionClient::static_class() -> @Objc2Runtime.Class?
+pub fn CMIOExtensionClient::superclass() -> @Objc2Runtime.Class
+pub fn CMIOExtensionClient::tap(Self, (Self) -> Unit) -> Self
+pub fn CMIOExtensionClient::to_string(Self) -> String
+pub fn CMIOExtensionClient::use_stored_accessor() -> Bool
+pub fn CMIOExtensionClient::version() -> Int64
+pub impl Eq for CMIOExtensionClient
+pub impl Hash for CMIOExtensionClient
+pub impl Show for CMIOExtensionClient
+pub impl IsCMIOExtensionClient for CMIOExtensionClient
+pub impl @Foundation.IsNSObject for CMIOExtensionClient
+pub impl @Objc2Runtime.ObjCObject for CMIOExtensionClient
+
+pub struct CMIOExtensionDevice(@Objc2Runtime.Object)
+pub fn CMIOExtensionDevice::access_instance_variables_directly() -> Bool
+pub fn CMIOExtensionDevice::add_stream(Self, CMIOExtensionStream) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CMIOExtensionDevice::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CMIOExtensionDevice::alloc() -> Self
+pub fn CMIOExtensionDevice::as_cmioextensiondevice(Self) -> Self
+pub fn CMIOExtensionDevice::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CMIOExtensionDevice::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CMIOExtensionDevice::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CMIOExtensionDevice::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CMIOExtensionDevice::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CMIOExtensionDevice::cast(S) -> Self?
+pub fn CMIOExtensionDevice::class() -> @Objc2Runtime.Class
+pub fn CMIOExtensionDevice::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CMIOExtensionDevice::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CMIOExtensionDevice::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CMIOExtensionDevice::debug_description() -> String?
+pub fn CMIOExtensionDevice::description() -> String?
+pub fn CMIOExtensionDevice::device_id(Self) -> @Foundation.NSUUID
+pub fn[S : @Foundation.ToNSString] CMIOExtensionDevice::device_with_localized_name(S, device_id~ : @Foundation.NSUUID, legacy_device_id~ : @Foundation.NSString?, source~ : CMIOExtensionDeviceSource) -> Self
+pub fn CMIOExtensionDevice::equal(Self, Self) -> Bool
+pub fn CMIOExtensionDevice::from_object(@Objc2Runtime.Object) -> Self
+pub fn CMIOExtensionDevice::hash() -> UInt64
+pub fn CMIOExtensionDevice::hash_combine(Self, Hasher) -> Unit
+pub fn[S : @Foundation.ToNSString] CMIOExtensionDevice::init_with_localized_name(Self, S, device_id~ : @Foundation.NSUUID, legacy_device_id~ : @Foundation.NSString?, source~ : CMIOExtensionDeviceSource) -> Self
+pub fn CMIOExtensionDevice::initialize() -> Unit
+pub fn CMIOExtensionDevice::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CMIOExtensionDevice::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CMIOExtensionDevice::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CMIOExtensionDevice::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CMIOExtensionDevice::legacy_device_id(Self) -> String
+pub fn CMIOExtensionDevice::load() -> Unit
+pub fn CMIOExtensionDevice::localized_name(Self) -> String
+pub fn[S : @Foundation.ToNSString] CMIOExtensionDevice::new_with_localized_name(S, device_id~ : @Foundation.NSUUID, legacy_device_id~ : @Foundation.NSString?, source~ : CMIOExtensionDeviceSource) -> Self
+pub fn CMIOExtensionDevice::not_equal(Self, Self) -> Bool
+pub fn CMIOExtensionDevice::notify_properties_changed(Self, @Foundation.NSDictionaryOf[@Foundation.NSString, CMIOExtensionPropertyState]) -> Unit
+pub fn CMIOExtensionDevice::output(Self, &Logger) -> Unit
+pub fn CMIOExtensionDevice::remove_stream(Self, CMIOExtensionStream) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CMIOExtensionDevice::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CMIOExtensionDevice::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CMIOExtensionDevice::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CMIOExtensionDevice::set_version(Int64) -> Unit
+pub fn CMIOExtensionDevice::source(Self) -> CMIOExtensionDeviceSource?
+pub fn CMIOExtensionDevice::static_class() -> @Objc2Runtime.Class?
+pub fn CMIOExtensionDevice::streams(Self) -> @Foundation.NSArrayOf[CMIOExtensionStream]
+pub fn CMIOExtensionDevice::superclass() -> @Objc2Runtime.Class
+pub fn CMIOExtensionDevice::tap(Self, (Self) -> Unit) -> Self
+pub fn CMIOExtensionDevice::to_string(Self) -> String
+pub fn CMIOExtensionDevice::use_stored_accessor() -> Bool
+pub fn CMIOExtensionDevice::version() -> Int64
+pub impl Eq for CMIOExtensionDevice
+pub impl Hash for CMIOExtensionDevice
+pub impl Show for CMIOExtensionDevice
+pub impl IsCMIOExtensionDevice for CMIOExtensionDevice
+pub impl @Foundation.IsNSObject for CMIOExtensionDevice
+pub impl @Objc2Runtime.ObjCObject for CMIOExtensionDevice
+
+pub struct CMIOExtensionDeviceProperties(@Objc2Runtime.Object)
+pub fn CMIOExtensionDeviceProperties::access_instance_variables_directly() -> Bool
+pub fn CMIOExtensionDeviceProperties::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CMIOExtensionDeviceProperties::alloc() -> Self
+pub fn CMIOExtensionDeviceProperties::as_cmioextensiondeviceproperties(Self) -> Self
+pub fn CMIOExtensionDeviceProperties::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CMIOExtensionDeviceProperties::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CMIOExtensionDeviceProperties::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CMIOExtensionDeviceProperties::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CMIOExtensionDeviceProperties::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CMIOExtensionDeviceProperties::cast(S) -> Self?
+pub fn CMIOExtensionDeviceProperties::class() -> @Objc2Runtime.Class
+pub fn CMIOExtensionDeviceProperties::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CMIOExtensionDeviceProperties::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CMIOExtensionDeviceProperties::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CMIOExtensionDeviceProperties::debug_description() -> String?
+pub fn CMIOExtensionDeviceProperties::description() -> String?
+pub fn CMIOExtensionDeviceProperties::device_properties_with_dictionary(@Foundation.NSDictionaryOf[@Foundation.NSString, CMIOExtensionPropertyState]) -> Self
+pub fn CMIOExtensionDeviceProperties::equal(Self, Self) -> Bool
+pub fn CMIOExtensionDeviceProperties::from_object(@Objc2Runtime.Object) -> Self
+pub fn CMIOExtensionDeviceProperties::hash() -> UInt64
+pub fn CMIOExtensionDeviceProperties::hash_combine(Self, Hasher) -> Unit
+pub fn CMIOExtensionDeviceProperties::init_with_dictionary(Self, @Foundation.NSDictionaryOf[@Foundation.NSString, CMIOExtensionPropertyState]) -> Self
+pub fn CMIOExtensionDeviceProperties::initialize() -> Unit
+pub fn CMIOExtensionDeviceProperties::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CMIOExtensionDeviceProperties::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CMIOExtensionDeviceProperties::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CMIOExtensionDeviceProperties::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CMIOExtensionDeviceProperties::linked_core_audio_device_uid(Self) -> String?
+pub fn CMIOExtensionDeviceProperties::load() -> Unit
+pub fn CMIOExtensionDeviceProperties::model(Self) -> String?
+pub fn CMIOExtensionDeviceProperties::new_with_dictionary(@Foundation.NSDictionaryOf[@Foundation.NSString, CMIOExtensionPropertyState]) -> Self
+pub fn CMIOExtensionDeviceProperties::not_equal(Self, Self) -> Bool
+pub fn CMIOExtensionDeviceProperties::output(Self, &Logger) -> Unit
+pub fn CMIOExtensionDeviceProperties::properties_dictionary(Self) -> @Foundation.NSDictionaryOf[@Foundation.NSString, CMIOExtensionPropertyState]
+pub fn CMIOExtensionDeviceProperties::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CMIOExtensionDeviceProperties::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CMIOExtensionDeviceProperties::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CMIOExtensionDeviceProperties::set_linked_core_audio_device_uid(Self, @Foundation.NSString?) -> Unit
+pub fn CMIOExtensionDeviceProperties::set_model(Self, @Foundation.NSString?) -> Unit
+pub fn CMIOExtensionDeviceProperties::set_properties_dictionary(Self, @Foundation.NSDictionaryOf[@Foundation.NSString, CMIOExtensionPropertyState]) -> Unit
+pub fn[S : @Foundation.ToNSString] CMIOExtensionDeviceProperties::set_property_state(Self, CMIOExtensionPropertyState?, for_property~ : S) -> Unit
+pub fn CMIOExtensionDeviceProperties::set_suspended(Self, @Foundation.NSNumber?) -> Unit
+pub fn CMIOExtensionDeviceProperties::set_transport_type(Self, @Foundation.NSNumber?) -> Unit
+pub fn CMIOExtensionDeviceProperties::set_version(Int64) -> Unit
+pub fn CMIOExtensionDeviceProperties::static_class() -> @Objc2Runtime.Class?
+pub fn CMIOExtensionDeviceProperties::superclass() -> @Objc2Runtime.Class
+pub fn CMIOExtensionDeviceProperties::suspended(Self) -> @Foundation.NSNumber?
+pub fn CMIOExtensionDeviceProperties::tap(Self, (Self) -> Unit) -> Self
+pub fn CMIOExtensionDeviceProperties::to_string(Self) -> String
+pub fn CMIOExtensionDeviceProperties::transport_type(Self) -> @Foundation.NSNumber?
+pub fn CMIOExtensionDeviceProperties::use_stored_accessor() -> Bool
+pub fn CMIOExtensionDeviceProperties::version() -> Int64
+pub impl Eq for CMIOExtensionDeviceProperties
+pub impl Hash for CMIOExtensionDeviceProperties
+pub impl Show for CMIOExtensionDeviceProperties
+pub impl IsCMIOExtensionDeviceProperties for CMIOExtensionDeviceProperties
+pub impl @Foundation.IsNSObject for CMIOExtensionDeviceProperties
+pub impl @Objc2Runtime.ObjCObject for CMIOExtensionDeviceProperties
+
+pub struct CMIOExtensionDeviceSource(@Objc2Runtime.Object)
+pub fn CMIOExtensionDeviceSource::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CMIOExtensionDeviceSource::as_cmioextensiondevicesource(Self) -> Self
+pub fn CMIOExtensionDeviceSource::as_object(Self) -> @Objc2Runtime.Object
+pub fn CMIOExtensionDeviceSource::available_properties(Self) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn[S : @Objc2Runtime.ObjCObject] CMIOExtensionDeviceSource::cast(S) -> Self?
+pub fn CMIOExtensionDeviceSource::device_properties_for_properties(Self, @Foundation.NSSetOf[@Foundation.NSString]) -> CMIOExtensionDeviceProperties raise @Objc2Runtime.CocoaError
+pub fn CMIOExtensionDeviceSource::equal(Self, Self) -> Bool
+pub fn CMIOExtensionDeviceSource::from_object(@Objc2Runtime.Object) -> Self
+pub fn CMIOExtensionDeviceSource::hash(Self) -> Int32
+pub fn CMIOExtensionDeviceSource::hash_combine(Self, Hasher) -> Unit
+pub fn CMIOExtensionDeviceSource::not_equal(Self, Self) -> Bool
+pub fn CMIOExtensionDeviceSource::on_available_properties(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSSet?) -> @Objc2Runtime.ClassDecl
+pub fn CMIOExtensionDeviceSource::on_device_properties_for_properties(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSSet, @Objc2Runtime.Ptr) -> CMIOExtensionDeviceProperties?) -> @Objc2Runtime.ClassDecl
+pub fn CMIOExtensionDeviceSource::on_set_device_properties(@Objc2Runtime.ClassDecl, (Self, CMIOExtensionDeviceProperties, @Objc2Runtime.Ptr) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn CMIOExtensionDeviceSource::output(Self, &Logger) -> Unit
+pub fn CMIOExtensionDeviceSource::set_device_properties(Self, CMIOExtensionDeviceProperties) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CMIOExtensionDeviceSource::static_class() -> @Objc2Runtime.Class?
+pub fn CMIOExtensionDeviceSource::tap(Self, (Self) -> Unit) -> Self
+pub fn CMIOExtensionDeviceSource::to_string(Self) -> String
+pub impl Eq for CMIOExtensionDeviceSource
+pub impl Hash for CMIOExtensionDeviceSource
+pub impl Show for CMIOExtensionDeviceSource
+pub impl IsCMIOExtensionDeviceSource for CMIOExtensionDeviceSource
+pub impl @Objc2Runtime.ObjCObject for CMIOExtensionDeviceSource
+
+pub struct CMIOExtensionPropertyAttributes(@Objc2Runtime.Object)
+pub fn CMIOExtensionPropertyAttributes::access_instance_variables_directly() -> Bool
+pub fn CMIOExtensionPropertyAttributes::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CMIOExtensionPropertyAttributes::alloc() -> Self
+pub fn CMIOExtensionPropertyAttributes::as_cmioextensionpropertyattributes(Self) -> Self
+pub fn CMIOExtensionPropertyAttributes::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CMIOExtensionPropertyAttributes::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CMIOExtensionPropertyAttributes::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CMIOExtensionPropertyAttributes::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CMIOExtensionPropertyAttributes::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CMIOExtensionPropertyAttributes::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CMIOExtensionPropertyAttributes::cast(S) -> Self?
+pub fn CMIOExtensionPropertyAttributes::class() -> @Objc2Runtime.Class
+pub fn CMIOExtensionPropertyAttributes::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CMIOExtensionPropertyAttributes::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CMIOExtensionPropertyAttributes::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CMIOExtensionPropertyAttributes::debug_description() -> String?
+pub fn CMIOExtensionPropertyAttributes::description() -> String?
+pub fn CMIOExtensionPropertyAttributes::equal(Self, Self) -> Bool
+pub fn CMIOExtensionPropertyAttributes::from_object(@Objc2Runtime.Object) -> Self
+pub fn CMIOExtensionPropertyAttributes::hash() -> UInt64
+pub fn CMIOExtensionPropertyAttributes::hash_combine(Self, Hasher) -> Unit
+pub fn CMIOExtensionPropertyAttributes::init_with_min_value(Self, @Foundation.NSObject?, max_value~ : @Foundation.NSObject?, valid_values~ : @Foundation.NSArray?, read_only~ : Bool) -> Self
+pub fn CMIOExtensionPropertyAttributes::initialize() -> Unit
+pub fn CMIOExtensionPropertyAttributes::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CMIOExtensionPropertyAttributes::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CMIOExtensionPropertyAttributes::is_read_only(Self) -> Bool
+pub fn CMIOExtensionPropertyAttributes::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CMIOExtensionPropertyAttributes::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CMIOExtensionPropertyAttributes::load() -> Unit
+pub fn CMIOExtensionPropertyAttributes::max_value(Self) -> @Foundation.NSObject?
+pub fn CMIOExtensionPropertyAttributes::min_value(Self) -> @Foundation.NSObject?
+pub fn CMIOExtensionPropertyAttributes::new_with_min_value(@Foundation.NSObject?, max_value~ : @Foundation.NSObject?, valid_values~ : @Foundation.NSArray?, read_only~ : Bool) -> Self
+pub fn CMIOExtensionPropertyAttributes::not_equal(Self, Self) -> Bool
+pub fn CMIOExtensionPropertyAttributes::output(Self, &Logger) -> Unit
+pub fn CMIOExtensionPropertyAttributes::property_attributes_with_min_value(@Foundation.NSObject?, max_value~ : @Foundation.NSObject?, valid_values~ : @Foundation.NSArray?, read_only~ : Bool) -> Self
+pub fn CMIOExtensionPropertyAttributes::read_only_property_attribute() -> Self
+pub fn CMIOExtensionPropertyAttributes::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CMIOExtensionPropertyAttributes::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CMIOExtensionPropertyAttributes::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CMIOExtensionPropertyAttributes::set_version(Int64) -> Unit
+pub fn CMIOExtensionPropertyAttributes::static_class() -> @Objc2Runtime.Class?
+pub fn CMIOExtensionPropertyAttributes::superclass() -> @Objc2Runtime.Class
+pub fn CMIOExtensionPropertyAttributes::supports_secure_coding() -> Bool
+pub fn CMIOExtensionPropertyAttributes::tap(Self, (Self) -> Unit) -> Self
+pub fn CMIOExtensionPropertyAttributes::to_string(Self) -> String
+pub fn CMIOExtensionPropertyAttributes::use_stored_accessor() -> Bool
+pub fn CMIOExtensionPropertyAttributes::valid_values(Self) -> @Foundation.NSArrayOf[@Foundation.NSObject]?
+pub fn CMIOExtensionPropertyAttributes::version() -> Int64
+pub impl Eq for CMIOExtensionPropertyAttributes
+pub impl Hash for CMIOExtensionPropertyAttributes
+pub impl Show for CMIOExtensionPropertyAttributes
+pub impl IsCMIOExtensionPropertyAttributes for CMIOExtensionPropertyAttributes
+pub impl @Foundation.IsNSObject for CMIOExtensionPropertyAttributes
+pub impl @Objc2Runtime.ObjCObject for CMIOExtensionPropertyAttributes
+
+pub struct CMIOExtensionPropertyState(@Objc2Runtime.Object)
+pub fn CMIOExtensionPropertyState::access_instance_variables_directly() -> Bool
+pub fn CMIOExtensionPropertyState::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CMIOExtensionPropertyState::alloc() -> Self
+pub fn CMIOExtensionPropertyState::as_cmioextensionpropertystate(Self) -> Self
+pub fn CMIOExtensionPropertyState::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CMIOExtensionPropertyState::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CMIOExtensionPropertyState::as_object(Self) -> @Objc2Runtime.Object
+pub fn CMIOExtensionPropertyState::attributes(Self) -> CMIOExtensionPropertyAttributes?
+pub fn[S : @Foundation.ToNSString] CMIOExtensionPropertyState::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CMIOExtensionPropertyState::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CMIOExtensionPropertyState::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CMIOExtensionPropertyState::cast(S) -> Self?
+pub fn CMIOExtensionPropertyState::class() -> @Objc2Runtime.Class
+pub fn CMIOExtensionPropertyState::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CMIOExtensionPropertyState::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CMIOExtensionPropertyState::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CMIOExtensionPropertyState::debug_description() -> String?
+pub fn CMIOExtensionPropertyState::description() -> String?
+pub fn CMIOExtensionPropertyState::equal(Self, Self) -> Bool
+pub fn CMIOExtensionPropertyState::from_object(@Objc2Runtime.Object) -> Self
+pub fn CMIOExtensionPropertyState::hash() -> UInt64
+pub fn CMIOExtensionPropertyState::hash_combine(Self, Hasher) -> Unit
+pub fn CMIOExtensionPropertyState::init_with_value(Self, @Foundation.NSObject?) -> Self
+pub fn CMIOExtensionPropertyState::init_with_value_attributes(Self, value? : @Foundation.NSObject, attributes? : CMIOExtensionPropertyAttributes) -> Self
+pub fn CMIOExtensionPropertyState::initialize() -> Unit
+pub fn CMIOExtensionPropertyState::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CMIOExtensionPropertyState::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CMIOExtensionPropertyState::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CMIOExtensionPropertyState::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CMIOExtensionPropertyState::load() -> Unit
+pub fn CMIOExtensionPropertyState::new_with_value(@Foundation.NSObject?) -> Self
+pub fn CMIOExtensionPropertyState::new_with_value_attributes(value? : @Foundation.NSObject, attributes? : CMIOExtensionPropertyAttributes) -> Self
+pub fn CMIOExtensionPropertyState::not_equal(Self, Self) -> Bool
+pub fn CMIOExtensionPropertyState::output(Self, &Logger) -> Unit
+pub fn CMIOExtensionPropertyState::property_state_with_value(@Foundation.NSObject?) -> Self
+pub fn CMIOExtensionPropertyState::property_state_with_value_attributes(value? : @Foundation.NSObject, attributes? : CMIOExtensionPropertyAttributes) -> Self
+pub fn CMIOExtensionPropertyState::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CMIOExtensionPropertyState::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CMIOExtensionPropertyState::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CMIOExtensionPropertyState::set_version(Int64) -> Unit
+pub fn CMIOExtensionPropertyState::static_class() -> @Objc2Runtime.Class?
+pub fn CMIOExtensionPropertyState::superclass() -> @Objc2Runtime.Class
+pub fn CMIOExtensionPropertyState::supports_secure_coding() -> Bool
+pub fn CMIOExtensionPropertyState::tap(Self, (Self) -> Unit) -> Self
+pub fn CMIOExtensionPropertyState::to_string(Self) -> String
+pub fn CMIOExtensionPropertyState::use_stored_accessor() -> Bool
+pub fn CMIOExtensionPropertyState::value(Self) -> @Foundation.NSObject?
+pub fn CMIOExtensionPropertyState::version() -> Int64
+pub impl Eq for CMIOExtensionPropertyState
+pub impl Hash for CMIOExtensionPropertyState
+pub impl Show for CMIOExtensionPropertyState
+pub impl IsCMIOExtensionPropertyState for CMIOExtensionPropertyState
+pub impl @Foundation.IsNSObject for CMIOExtensionPropertyState
+pub impl @Objc2Runtime.ObjCObject for CMIOExtensionPropertyState
+
+pub struct CMIOExtensionProvider(@Objc2Runtime.Object)
+pub fn CMIOExtensionProvider::access_instance_variables_directly() -> Bool
+pub fn CMIOExtensionProvider::add_device(Self, CMIOExtensionDevice) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CMIOExtensionProvider::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CMIOExtensionProvider::alloc() -> Self
+pub fn CMIOExtensionProvider::as_cmioextensionprovider(Self) -> Self
+pub fn CMIOExtensionProvider::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CMIOExtensionProvider::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CMIOExtensionProvider::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CMIOExtensionProvider::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CMIOExtensionProvider::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CMIOExtensionProvider::cast(S) -> Self?
+pub fn CMIOExtensionProvider::class() -> @Objc2Runtime.Class
+pub fn CMIOExtensionProvider::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CMIOExtensionProvider::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CMIOExtensionProvider::client_queue(Self) -> @Dispatch.DispatchQueue
+pub fn CMIOExtensionProvider::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CMIOExtensionProvider::connected_clients(Self) -> @Foundation.NSArrayOf[CMIOExtensionClient]
+pub fn CMIOExtensionProvider::debug_description() -> String?
+pub fn CMIOExtensionProvider::description() -> String?
+pub fn CMIOExtensionProvider::devices(Self) -> @Foundation.NSArrayOf[CMIOExtensionDevice]
+pub fn CMIOExtensionProvider::equal(Self, Self) -> Bool
+pub fn CMIOExtensionProvider::from_object(@Objc2Runtime.Object) -> Self
+pub fn CMIOExtensionProvider::hash() -> UInt64
+pub fn CMIOExtensionProvider::hash_combine(Self, Hasher) -> Unit
+pub fn CMIOExtensionProvider::ignore_sigterm() -> Unit
+pub fn CMIOExtensionProvider::init_with_source(Self, CMIOExtensionProviderSource, client_queue? : @Dispatch.DispatchQueue) -> Self
+pub fn CMIOExtensionProvider::initialize() -> Unit
+pub fn CMIOExtensionProvider::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CMIOExtensionProvider::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CMIOExtensionProvider::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CMIOExtensionProvider::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CMIOExtensionProvider::load() -> Unit
+pub fn CMIOExtensionProvider::new_with_source(CMIOExtensionProviderSource, client_queue? : @Dispatch.DispatchQueue) -> Self
+pub fn CMIOExtensionProvider::not_equal(Self, Self) -> Bool
+pub fn CMIOExtensionProvider::notify_properties_changed(Self, @Foundation.NSDictionaryOf[@Foundation.NSString, CMIOExtensionPropertyState]) -> Unit
+pub fn CMIOExtensionProvider::output(Self, &Logger) -> Unit
+pub fn CMIOExtensionProvider::provider_with_source(CMIOExtensionProviderSource, client_queue? : @Dispatch.DispatchQueue) -> Self
+pub fn CMIOExtensionProvider::remove_device(Self, CMIOExtensionDevice) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CMIOExtensionProvider::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CMIOExtensionProvider::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CMIOExtensionProvider::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CMIOExtensionProvider::set_version(Int64) -> Unit
+pub fn CMIOExtensionProvider::source(Self) -> CMIOExtensionProviderSource?
+pub fn CMIOExtensionProvider::start_service_with_provider(Self) -> Unit
+pub fn CMIOExtensionProvider::static_class() -> @Objc2Runtime.Class?
+pub fn CMIOExtensionProvider::stop_service_with_provider(Self) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CMIOExtensionProvider::stop_service_with_provider_available() -> Bool
+pub fn CMIOExtensionProvider::superclass() -> @Objc2Runtime.Class
+pub fn CMIOExtensionProvider::tap(Self, (Self) -> Unit) -> Self
+pub fn CMIOExtensionProvider::to_string(Self) -> String
+pub fn CMIOExtensionProvider::use_stored_accessor() -> Bool
+pub fn CMIOExtensionProvider::version() -> Int64
+pub impl Eq for CMIOExtensionProvider
+pub impl Hash for CMIOExtensionProvider
+pub impl Show for CMIOExtensionProvider
+pub impl IsCMIOExtensionProvider for CMIOExtensionProvider
+pub impl @Foundation.IsNSObject for CMIOExtensionProvider
+pub impl @Objc2Runtime.ObjCObject for CMIOExtensionProvider
+
+pub struct CMIOExtensionProviderProperties(@Objc2Runtime.Object)
+pub fn CMIOExtensionProviderProperties::access_instance_variables_directly() -> Bool
+pub fn CMIOExtensionProviderProperties::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CMIOExtensionProviderProperties::alloc() -> Self
+pub fn CMIOExtensionProviderProperties::as_cmioextensionproviderproperties(Self) -> Self
+pub fn CMIOExtensionProviderProperties::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CMIOExtensionProviderProperties::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CMIOExtensionProviderProperties::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CMIOExtensionProviderProperties::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CMIOExtensionProviderProperties::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CMIOExtensionProviderProperties::cast(S) -> Self?
+pub fn CMIOExtensionProviderProperties::class() -> @Objc2Runtime.Class
+pub fn CMIOExtensionProviderProperties::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CMIOExtensionProviderProperties::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CMIOExtensionProviderProperties::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CMIOExtensionProviderProperties::debug_description() -> String?
+pub fn CMIOExtensionProviderProperties::description() -> String?
+pub fn CMIOExtensionProviderProperties::equal(Self, Self) -> Bool
+pub fn CMIOExtensionProviderProperties::from_object(@Objc2Runtime.Object) -> Self
+pub fn CMIOExtensionProviderProperties::hash() -> UInt64
+pub fn CMIOExtensionProviderProperties::hash_combine(Self, Hasher) -> Unit
+pub fn CMIOExtensionProviderProperties::init_with_dictionary(Self, @Foundation.NSDictionaryOf[@Foundation.NSString, CMIOExtensionPropertyState]) -> Self
+pub fn CMIOExtensionProviderProperties::initialize() -> Unit
+pub fn CMIOExtensionProviderProperties::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CMIOExtensionProviderProperties::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CMIOExtensionProviderProperties::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CMIOExtensionProviderProperties::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CMIOExtensionProviderProperties::load() -> Unit
+pub fn CMIOExtensionProviderProperties::manufacturer(Self) -> String?
+pub fn CMIOExtensionProviderProperties::name(Self) -> String?
+pub fn CMIOExtensionProviderProperties::new_with_dictionary(@Foundation.NSDictionaryOf[@Foundation.NSString, CMIOExtensionPropertyState]) -> Self
+pub fn CMIOExtensionProviderProperties::not_equal(Self, Self) -> Bool
+pub fn CMIOExtensionProviderProperties::output(Self, &Logger) -> Unit
+pub fn CMIOExtensionProviderProperties::properties_dictionary(Self) -> @Foundation.NSDictionaryOf[@Foundation.NSString, CMIOExtensionPropertyState]
+pub fn CMIOExtensionProviderProperties::provider_properties_with_dictionary(@Foundation.NSDictionaryOf[@Foundation.NSString, CMIOExtensionPropertyState]) -> Self
+pub fn CMIOExtensionProviderProperties::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CMIOExtensionProviderProperties::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CMIOExtensionProviderProperties::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CMIOExtensionProviderProperties::set_manufacturer(Self, @Foundation.NSString?) -> Unit
+pub fn CMIOExtensionProviderProperties::set_name(Self, @Foundation.NSString?) -> Unit
+pub fn CMIOExtensionProviderProperties::set_properties_dictionary(Self, @Foundation.NSDictionaryOf[@Foundation.NSString, CMIOExtensionPropertyState]) -> Unit
+pub fn[S : @Foundation.ToNSString] CMIOExtensionProviderProperties::set_property_state(Self, CMIOExtensionPropertyState?, for_property~ : S) -> Unit
+pub fn CMIOExtensionProviderProperties::set_version(Int64) -> Unit
+pub fn CMIOExtensionProviderProperties::static_class() -> @Objc2Runtime.Class?
+pub fn CMIOExtensionProviderProperties::superclass() -> @Objc2Runtime.Class
+pub fn CMIOExtensionProviderProperties::tap(Self, (Self) -> Unit) -> Self
+pub fn CMIOExtensionProviderProperties::to_string(Self) -> String
+pub fn CMIOExtensionProviderProperties::use_stored_accessor() -> Bool
+pub fn CMIOExtensionProviderProperties::version() -> Int64
+pub impl Eq for CMIOExtensionProviderProperties
+pub impl Hash for CMIOExtensionProviderProperties
+pub impl Show for CMIOExtensionProviderProperties
+pub impl IsCMIOExtensionProviderProperties for CMIOExtensionProviderProperties
+pub impl @Foundation.IsNSObject for CMIOExtensionProviderProperties
+pub impl @Objc2Runtime.ObjCObject for CMIOExtensionProviderProperties
+
+pub struct CMIOExtensionProviderSource(@Objc2Runtime.Object)
+pub fn CMIOExtensionProviderSource::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CMIOExtensionProviderSource::as_cmioextensionprovidersource(Self) -> Self
+pub fn CMIOExtensionProviderSource::as_object(Self) -> @Objc2Runtime.Object
+pub fn CMIOExtensionProviderSource::available_properties(Self) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn[S : @Objc2Runtime.ObjCObject] CMIOExtensionProviderSource::cast(S) -> Self?
+pub fn CMIOExtensionProviderSource::connect_client(Self, CMIOExtensionClient) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CMIOExtensionProviderSource::disconnect_client(Self, CMIOExtensionClient) -> Unit
+pub fn CMIOExtensionProviderSource::equal(Self, Self) -> Bool
+pub fn CMIOExtensionProviderSource::from_object(@Objc2Runtime.Object) -> Self
+pub fn CMIOExtensionProviderSource::hash(Self) -> Int32
+pub fn CMIOExtensionProviderSource::hash_combine(Self, Hasher) -> Unit
+pub fn CMIOExtensionProviderSource::not_equal(Self, Self) -> Bool
+pub fn CMIOExtensionProviderSource::on_available_properties(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSSet?) -> @Objc2Runtime.ClassDecl
+pub fn CMIOExtensionProviderSource::on_connect_client(@Objc2Runtime.ClassDecl, (Self, CMIOExtensionClient, @Objc2Runtime.Ptr) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn CMIOExtensionProviderSource::on_disconnect_client(@Objc2Runtime.ClassDecl, (Self, CMIOExtensionClient) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CMIOExtensionProviderSource::on_provider_properties_for_properties(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSSet, @Objc2Runtime.Ptr) -> CMIOExtensionProviderProperties?) -> @Objc2Runtime.ClassDecl
+pub fn CMIOExtensionProviderSource::on_set_provider_properties(@Objc2Runtime.ClassDecl, (Self, CMIOExtensionProviderProperties, @Objc2Runtime.Ptr) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn CMIOExtensionProviderSource::output(Self, &Logger) -> Unit
+pub fn CMIOExtensionProviderSource::provider_properties_for_properties(Self, @Foundation.NSSetOf[@Foundation.NSString]) -> CMIOExtensionProviderProperties raise @Objc2Runtime.CocoaError
+pub fn CMIOExtensionProviderSource::set_provider_properties(Self, CMIOExtensionProviderProperties) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CMIOExtensionProviderSource::static_class() -> @Objc2Runtime.Class?
+pub fn CMIOExtensionProviderSource::tap(Self, (Self) -> Unit) -> Self
+pub fn CMIOExtensionProviderSource::to_string(Self) -> String
+pub impl Eq for CMIOExtensionProviderSource
+pub impl Hash for CMIOExtensionProviderSource
+pub impl Show for CMIOExtensionProviderSource
+pub impl IsCMIOExtensionProviderSource for CMIOExtensionProviderSource
+pub impl @Objc2Runtime.ObjCObject for CMIOExtensionProviderSource
+
+pub struct CMIOExtensionScheduledOutput(@Objc2Runtime.Object)
+pub fn CMIOExtensionScheduledOutput::access_instance_variables_directly() -> Bool
+pub fn CMIOExtensionScheduledOutput::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CMIOExtensionScheduledOutput::alloc() -> Self
+pub fn CMIOExtensionScheduledOutput::as_cmioextensionscheduledoutput(Self) -> Self
+pub fn CMIOExtensionScheduledOutput::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CMIOExtensionScheduledOutput::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CMIOExtensionScheduledOutput::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CMIOExtensionScheduledOutput::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CMIOExtensionScheduledOutput::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CMIOExtensionScheduledOutput::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CMIOExtensionScheduledOutput::cast(S) -> Self?
+pub fn CMIOExtensionScheduledOutput::class() -> @Objc2Runtime.Class
+pub fn CMIOExtensionScheduledOutput::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CMIOExtensionScheduledOutput::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CMIOExtensionScheduledOutput::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CMIOExtensionScheduledOutput::debug_description() -> String?
+pub fn CMIOExtensionScheduledOutput::description() -> String?
+pub fn CMIOExtensionScheduledOutput::equal(Self, Self) -> Bool
+pub fn CMIOExtensionScheduledOutput::from_object(@Objc2Runtime.Object) -> Self
+pub fn CMIOExtensionScheduledOutput::hash() -> UInt64
+pub fn CMIOExtensionScheduledOutput::hash_combine(Self, Hasher) -> Unit
+pub fn CMIOExtensionScheduledOutput::host_time_in_nanoseconds(Self) -> UInt64
+pub fn CMIOExtensionScheduledOutput::init_with_sequence_number(Self, UInt64, host_time_in_nanoseconds~ : UInt64) -> Self
+pub fn CMIOExtensionScheduledOutput::initialize() -> Unit
+pub fn CMIOExtensionScheduledOutput::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CMIOExtensionScheduledOutput::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CMIOExtensionScheduledOutput::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CMIOExtensionScheduledOutput::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CMIOExtensionScheduledOutput::load() -> Unit
+pub fn CMIOExtensionScheduledOutput::new_with_sequence_number(UInt64, host_time_in_nanoseconds~ : UInt64) -> Self
+pub fn CMIOExtensionScheduledOutput::not_equal(Self, Self) -> Bool
+pub fn CMIOExtensionScheduledOutput::output(Self, &Logger) -> Unit
+pub fn CMIOExtensionScheduledOutput::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CMIOExtensionScheduledOutput::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn CMIOExtensionScheduledOutput::scheduled_output_with_sequence_number(UInt64, host_time_in_nanoseconds~ : UInt64) -> Self
+pub fn CMIOExtensionScheduledOutput::sequence_number(Self) -> UInt64
+pub fn[S : @Foundation.ToNSString] CMIOExtensionScheduledOutput::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CMIOExtensionScheduledOutput::set_version(Int64) -> Unit
+pub fn CMIOExtensionScheduledOutput::static_class() -> @Objc2Runtime.Class?
+pub fn CMIOExtensionScheduledOutput::superclass() -> @Objc2Runtime.Class
+pub fn CMIOExtensionScheduledOutput::supports_secure_coding() -> Bool
+pub fn CMIOExtensionScheduledOutput::tap(Self, (Self) -> Unit) -> Self
+pub fn CMIOExtensionScheduledOutput::to_string(Self) -> String
+pub fn CMIOExtensionScheduledOutput::use_stored_accessor() -> Bool
+pub fn CMIOExtensionScheduledOutput::version() -> Int64
+pub impl Eq for CMIOExtensionScheduledOutput
+pub impl Hash for CMIOExtensionScheduledOutput
+pub impl Show for CMIOExtensionScheduledOutput
+pub impl IsCMIOExtensionScheduledOutput for CMIOExtensionScheduledOutput
+pub impl @Foundation.IsNSObject for CMIOExtensionScheduledOutput
+pub impl @Objc2Runtime.ObjCObject for CMIOExtensionScheduledOutput
+
+pub struct CMIOExtensionStream(@Objc2Runtime.Object)
+pub fn CMIOExtensionStream::access_instance_variables_directly() -> Bool
+pub fn CMIOExtensionStream::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CMIOExtensionStream::alloc() -> Self
+pub fn CMIOExtensionStream::as_cmioextensionstream(Self) -> Self
+pub fn CMIOExtensionStream::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CMIOExtensionStream::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CMIOExtensionStream::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CMIOExtensionStream::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CMIOExtensionStream::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CMIOExtensionStream::cast(S) -> Self?
+pub fn CMIOExtensionStream::class() -> @Objc2Runtime.Class
+pub fn CMIOExtensionStream::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CMIOExtensionStream::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CMIOExtensionStream::clock_type(Self) -> CMIOExtensionStreamClockType
+pub fn CMIOExtensionStream::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CMIOExtensionStream::consume_sample_buffer_from_client(Self, CMIOExtensionClient, (@CoreMedia.CMSampleBuffer, UInt64, @Objc2Runtime.Bitflags[CMIOExtensionStreamDiscontinuityFlags], Bool, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub fn CMIOExtensionStream::consume_sample_buffer_from_client_raw(Self, CMIOExtensionClient, @Objc2Runtime.Block) -> Unit
+pub fn CMIOExtensionStream::custom_clock_configuration(Self) -> CMIOExtensionStreamCustomClockConfiguration?
+pub fn CMIOExtensionStream::debug_description() -> String?
+pub fn CMIOExtensionStream::description() -> String?
+pub fn CMIOExtensionStream::direction(Self) -> CMIOExtensionStreamDirection
+pub fn CMIOExtensionStream::equal(Self, Self) -> Bool
+pub fn CMIOExtensionStream::from_object(@Objc2Runtime.Object) -> Self
+pub fn CMIOExtensionStream::hash() -> UInt64
+pub fn CMIOExtensionStream::hash_combine(Self, Hasher) -> Unit
+pub fn[S : @Foundation.ToNSString] CMIOExtensionStream::init_with_localized_name_stream_id_direction_clock_type_source(Self, S, @Foundation.NSUUID, CMIOExtensionStreamDirection, CMIOExtensionStreamClockType, CMIOExtensionStreamSource) -> Self
+pub fn[S : @Foundation.ToNSString] CMIOExtensionStream::init_with_localized_name_stream_id_direction_custom_clock_configuration_source(Self, S, @Foundation.NSUUID, CMIOExtensionStreamDirection, CMIOExtensionStreamCustomClockConfiguration, CMIOExtensionStreamSource) -> Self
+pub fn CMIOExtensionStream::initialize() -> Unit
+pub fn CMIOExtensionStream::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CMIOExtensionStream::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CMIOExtensionStream::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CMIOExtensionStream::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CMIOExtensionStream::load() -> Unit
+pub fn CMIOExtensionStream::localized_name(Self) -> String
+pub fn[S : @Foundation.ToNSString] CMIOExtensionStream::new_with_localized_name_stream_id_direction_clock_type_source(S, @Foundation.NSUUID, CMIOExtensionStreamDirection, CMIOExtensionStreamClockType, CMIOExtensionStreamSource) -> Self
+pub fn[S : @Foundation.ToNSString] CMIOExtensionStream::new_with_localized_name_stream_id_direction_custom_clock_configuration_source(S, @Foundation.NSUUID, CMIOExtensionStreamDirection, CMIOExtensionStreamCustomClockConfiguration, CMIOExtensionStreamSource) -> Self
+pub fn CMIOExtensionStream::not_equal(Self, Self) -> Bool
+pub fn CMIOExtensionStream::notify_properties_changed(Self, @Foundation.NSDictionaryOf[@Foundation.NSString, CMIOExtensionPropertyState]) -> Unit
+pub fn CMIOExtensionStream::notify_scheduled_output_changed(Self, CMIOExtensionScheduledOutput) -> Unit
+pub fn CMIOExtensionStream::output(Self, &Logger) -> Unit
+pub fn CMIOExtensionStream::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CMIOExtensionStream::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn CMIOExtensionStream::send_sample_buffer(Self, @CoreMedia.CMSampleBuffer, discontinuity~ : @Objc2Runtime.Bitflags[CMIOExtensionStreamDiscontinuityFlags], host_time_in_nanoseconds~ : UInt64) -> Unit
+pub fn[S : @Foundation.ToNSString] CMIOExtensionStream::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CMIOExtensionStream::set_version(Int64) -> Unit
+pub fn CMIOExtensionStream::source(Self) -> CMIOExtensionStreamSource?
+pub fn CMIOExtensionStream::static_class() -> @Objc2Runtime.Class?
+pub fn CMIOExtensionStream::stream_id(Self) -> @Foundation.NSUUID
+pub fn[S : @Foundation.ToNSString] CMIOExtensionStream::stream_with_localized_name_stream_id_direction_clock_type_source(S, @Foundation.NSUUID, CMIOExtensionStreamDirection, CMIOExtensionStreamClockType, CMIOExtensionStreamSource) -> Self
+pub fn[S : @Foundation.ToNSString] CMIOExtensionStream::stream_with_localized_name_stream_id_direction_custom_clock_configuration_source(S, @Foundation.NSUUID, CMIOExtensionStreamDirection, CMIOExtensionStreamCustomClockConfiguration, CMIOExtensionStreamSource) -> Self
+pub fn CMIOExtensionStream::streaming_clients(Self) -> @Foundation.NSArrayOf[CMIOExtensionClient]
+pub fn CMIOExtensionStream::superclass() -> @Objc2Runtime.Class
+pub fn CMIOExtensionStream::tap(Self, (Self) -> Unit) -> Self
+pub fn CMIOExtensionStream::to_string(Self) -> String
+pub fn CMIOExtensionStream::use_stored_accessor() -> Bool
+pub fn CMIOExtensionStream::version() -> Int64
+pub impl Eq for CMIOExtensionStream
+pub impl Hash for CMIOExtensionStream
+pub impl Show for CMIOExtensionStream
+pub impl IsCMIOExtensionStream for CMIOExtensionStream
+pub impl @Foundation.IsNSObject for CMIOExtensionStream
+pub impl @Objc2Runtime.ObjCObject for CMIOExtensionStream
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CMIOExtensionStreamClockType(Int64)
+pub fn CMIOExtensionStreamClockType::compare(Self, Self) -> Int32
+pub fn CMIOExtensionStreamClockType::custom() -> Self
+pub fn CMIOExtensionStreamClockType::equal(Self, Self) -> Bool
+pub fn CMIOExtensionStreamClockType::from_raw(Int64) -> Self
+pub fn CMIOExtensionStreamClockType::hash(Self) -> Int32
+pub fn CMIOExtensionStreamClockType::hash_combine(Self, Hasher) -> Unit
+pub fn CMIOExtensionStreamClockType::host_time() -> Self
+pub fn CMIOExtensionStreamClockType::linked_core_audio_device_uid() -> Self
+pub fn CMIOExtensionStreamClockType::not_equal(Self, Self) -> Bool
+pub fn CMIOExtensionStreamClockType::op_ge(Self, Self) -> Bool
+pub fn CMIOExtensionStreamClockType::op_gt(Self, Self) -> Bool
+pub fn CMIOExtensionStreamClockType::op_le(Self, Self) -> Bool
+pub fn CMIOExtensionStreamClockType::op_lt(Self, Self) -> Bool
+pub fn CMIOExtensionStreamClockType::output(Self, &Logger) -> Unit
+pub fn CMIOExtensionStreamClockType::to_raw(Self) -> Int64
+pub fn CMIOExtensionStreamClockType::to_repr(Self) -> @debug.Repr
+pub fn CMIOExtensionStreamClockType::to_string(Self) -> String
+pub impl Show for CMIOExtensionStreamClockType
+pub impl @Objc2Runtime.CEnum for CMIOExtensionStreamClockType
+
+pub struct CMIOExtensionStreamCustomClockConfiguration(@Objc2Runtime.Object)
+pub fn CMIOExtensionStreamCustomClockConfiguration::access_instance_variables_directly() -> Bool
+pub fn CMIOExtensionStreamCustomClockConfiguration::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CMIOExtensionStreamCustomClockConfiguration::alloc() -> Self
+pub fn CMIOExtensionStreamCustomClockConfiguration::as_cmioextensionstreamcustomclockconfiguration(Self) -> Self
+pub fn CMIOExtensionStreamCustomClockConfiguration::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CMIOExtensionStreamCustomClockConfiguration::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CMIOExtensionStreamCustomClockConfiguration::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CMIOExtensionStreamCustomClockConfiguration::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CMIOExtensionStreamCustomClockConfiguration::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CMIOExtensionStreamCustomClockConfiguration::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CMIOExtensionStreamCustomClockConfiguration::cast(S) -> Self?
+pub fn CMIOExtensionStreamCustomClockConfiguration::class() -> @Objc2Runtime.Class
+pub fn CMIOExtensionStreamCustomClockConfiguration::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CMIOExtensionStreamCustomClockConfiguration::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CMIOExtensionStreamCustomClockConfiguration::clock_name(Self) -> String
+pub fn CMIOExtensionStreamCustomClockConfiguration::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn[S : @Foundation.ToNSString] CMIOExtensionStreamCustomClockConfiguration::custom_clock_configuration_with_clock_name(S, source_identifier~ : @Foundation.NSUUID, get_time_call_minimum_interval~ : @CoreMedia.CMTime, number_of_events_for_rate_smoothing~ : UInt32, number_of_averages_for_rate_smoothing~ : UInt32) -> Self
+pub fn CMIOExtensionStreamCustomClockConfiguration::debug_description() -> String?
+pub fn CMIOExtensionStreamCustomClockConfiguration::description() -> String?
+pub fn CMIOExtensionStreamCustomClockConfiguration::equal(Self, Self) -> Bool
+pub fn CMIOExtensionStreamCustomClockConfiguration::from_object(@Objc2Runtime.Object) -> Self
+pub fn CMIOExtensionStreamCustomClockConfiguration::get_time_call_minimum_interval(Self) -> @CoreMedia.CMTime
+pub fn CMIOExtensionStreamCustomClockConfiguration::hash() -> UInt64
+pub fn CMIOExtensionStreamCustomClockConfiguration::hash_combine(Self, Hasher) -> Unit
+pub fn[S : @Foundation.ToNSString] CMIOExtensionStreamCustomClockConfiguration::init_with_clock_name(Self, S, source_identifier~ : @Foundation.NSUUID, get_time_call_minimum_interval~ : @CoreMedia.CMTime, number_of_events_for_rate_smoothing~ : UInt32, number_of_averages_for_rate_smoothing~ : UInt32) -> Self
+pub fn CMIOExtensionStreamCustomClockConfiguration::initialize() -> Unit
+pub fn CMIOExtensionStreamCustomClockConfiguration::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CMIOExtensionStreamCustomClockConfiguration::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CMIOExtensionStreamCustomClockConfiguration::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CMIOExtensionStreamCustomClockConfiguration::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CMIOExtensionStreamCustomClockConfiguration::load() -> Unit
+pub fn[S : @Foundation.ToNSString] CMIOExtensionStreamCustomClockConfiguration::new_with_clock_name(S, source_identifier~ : @Foundation.NSUUID, get_time_call_minimum_interval~ : @CoreMedia.CMTime, number_of_events_for_rate_smoothing~ : UInt32, number_of_averages_for_rate_smoothing~ : UInt32) -> Self
+pub fn CMIOExtensionStreamCustomClockConfiguration::not_equal(Self, Self) -> Bool
+pub fn CMIOExtensionStreamCustomClockConfiguration::number_of_averages_for_rate_smoothing(Self) -> UInt32
+pub fn CMIOExtensionStreamCustomClockConfiguration::number_of_events_for_rate_smoothing(Self) -> UInt32
+pub fn CMIOExtensionStreamCustomClockConfiguration::output(Self, &Logger) -> Unit
+pub fn CMIOExtensionStreamCustomClockConfiguration::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CMIOExtensionStreamCustomClockConfiguration::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CMIOExtensionStreamCustomClockConfiguration::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CMIOExtensionStreamCustomClockConfiguration::set_version(Int64) -> Unit
+pub fn CMIOExtensionStreamCustomClockConfiguration::source_identifier(Self) -> @Foundation.NSUUID
+pub fn CMIOExtensionStreamCustomClockConfiguration::static_class() -> @Objc2Runtime.Class?
+pub fn CMIOExtensionStreamCustomClockConfiguration::superclass() -> @Objc2Runtime.Class
+pub fn CMIOExtensionStreamCustomClockConfiguration::supports_secure_coding() -> Bool
+pub fn CMIOExtensionStreamCustomClockConfiguration::tap(Self, (Self) -> Unit) -> Self
+pub fn CMIOExtensionStreamCustomClockConfiguration::to_string(Self) -> String
+pub fn CMIOExtensionStreamCustomClockConfiguration::use_stored_accessor() -> Bool
+pub fn CMIOExtensionStreamCustomClockConfiguration::version() -> Int64
+pub impl Eq for CMIOExtensionStreamCustomClockConfiguration
+pub impl Hash for CMIOExtensionStreamCustomClockConfiguration
+pub impl Show for CMIOExtensionStreamCustomClockConfiguration
+pub impl IsCMIOExtensionStreamCustomClockConfiguration for CMIOExtensionStreamCustomClockConfiguration
+pub impl @Foundation.IsNSObject for CMIOExtensionStreamCustomClockConfiguration
+pub impl @Objc2Runtime.ObjCObject for CMIOExtensionStreamCustomClockConfiguration
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CMIOExtensionStreamDirection(Int64)
+pub fn CMIOExtensionStreamDirection::compare(Self, Self) -> Int32
+pub fn CMIOExtensionStreamDirection::equal(Self, Self) -> Bool
+pub fn CMIOExtensionStreamDirection::from_raw(Int64) -> Self
+pub fn CMIOExtensionStreamDirection::hash(Self) -> Int32
+pub fn CMIOExtensionStreamDirection::hash_combine(Self, Hasher) -> Unit
+pub fn CMIOExtensionStreamDirection::not_equal(Self, Self) -> Bool
+pub fn CMIOExtensionStreamDirection::op_ge(Self, Self) -> Bool
+pub fn CMIOExtensionStreamDirection::op_gt(Self, Self) -> Bool
+pub fn CMIOExtensionStreamDirection::op_le(Self, Self) -> Bool
+pub fn CMIOExtensionStreamDirection::op_lt(Self, Self) -> Bool
+pub fn CMIOExtensionStreamDirection::output(Self, &Logger) -> Unit
+pub fn CMIOExtensionStreamDirection::sink() -> Self
+pub fn CMIOExtensionStreamDirection::source() -> Self
+pub fn CMIOExtensionStreamDirection::to_raw(Self) -> Int64
+pub fn CMIOExtensionStreamDirection::to_repr(Self) -> @debug.Repr
+pub fn CMIOExtensionStreamDirection::to_string(Self) -> String
+pub impl Show for CMIOExtensionStreamDirection
+pub impl @Objc2Runtime.CEnum for CMIOExtensionStreamDirection
+
+pub enum CMIOExtensionStreamDiscontinuityFlags {
+}
+pub fn CMIOExtensionStreamDiscontinuityFlags::none() -> @Objc2Runtime.Bitflags[Self]
+pub fn CMIOExtensionStreamDiscontinuityFlags::sample_dropped() -> @Objc2Runtime.Bitflags[Self]
+pub fn CMIOExtensionStreamDiscontinuityFlags::time() -> @Objc2Runtime.Bitflags[Self]
+pub fn CMIOExtensionStreamDiscontinuityFlags::unknown() -> @Objc2Runtime.Bitflags[Self]
+
+pub struct CMIOExtensionStreamFormat(@Objc2Runtime.Object)
+pub fn CMIOExtensionStreamFormat::access_instance_variables_directly() -> Bool
+pub fn CMIOExtensionStreamFormat::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CMIOExtensionStreamFormat::alloc() -> Self
+pub fn CMIOExtensionStreamFormat::as_cmioextensionstreamformat(Self) -> Self
+pub fn CMIOExtensionStreamFormat::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CMIOExtensionStreamFormat::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CMIOExtensionStreamFormat::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CMIOExtensionStreamFormat::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CMIOExtensionStreamFormat::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CMIOExtensionStreamFormat::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CMIOExtensionStreamFormat::cast(S) -> Self?
+pub fn CMIOExtensionStreamFormat::class() -> @Objc2Runtime.Class
+pub fn CMIOExtensionStreamFormat::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CMIOExtensionStreamFormat::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CMIOExtensionStreamFormat::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CMIOExtensionStreamFormat::debug_description() -> String?
+pub fn CMIOExtensionStreamFormat::description() -> String?
+pub fn CMIOExtensionStreamFormat::equal(Self, Self) -> Bool
+pub fn CMIOExtensionStreamFormat::format_description(Self) -> @CoreMedia.CMFormatDescription
+pub fn CMIOExtensionStreamFormat::from_object(@Objc2Runtime.Object) -> Self
+pub fn CMIOExtensionStreamFormat::hash() -> UInt64
+pub fn CMIOExtensionStreamFormat::hash_combine(Self, Hasher) -> Unit
+pub fn CMIOExtensionStreamFormat::init_with_format_description(Self, @CoreMedia.CMFormatDescription, max_frame_duration~ : @CoreMedia.CMTime, min_frame_duration~ : @CoreMedia.CMTime, valid_frame_durations? : @Foundation.NSArrayOf[@Foundation.NSDictionary]) -> Self
+pub fn CMIOExtensionStreamFormat::initialize() -> Unit
+pub fn CMIOExtensionStreamFormat::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CMIOExtensionStreamFormat::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CMIOExtensionStreamFormat::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CMIOExtensionStreamFormat::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CMIOExtensionStreamFormat::load() -> Unit
+pub fn CMIOExtensionStreamFormat::max_frame_duration(Self) -> @CoreMedia.CMTime
+pub fn CMIOExtensionStreamFormat::min_frame_duration(Self) -> @CoreMedia.CMTime
+pub fn CMIOExtensionStreamFormat::new_with_format_description(@CoreMedia.CMFormatDescription, max_frame_duration~ : @CoreMedia.CMTime, min_frame_duration~ : @CoreMedia.CMTime, valid_frame_durations? : @Foundation.NSArrayOf[@Foundation.NSDictionary]) -> Self
+pub fn CMIOExtensionStreamFormat::not_equal(Self, Self) -> Bool
+pub fn CMIOExtensionStreamFormat::output(Self, &Logger) -> Unit
+pub fn CMIOExtensionStreamFormat::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CMIOExtensionStreamFormat::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CMIOExtensionStreamFormat::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CMIOExtensionStreamFormat::set_version(Int64) -> Unit
+pub fn CMIOExtensionStreamFormat::static_class() -> @Objc2Runtime.Class?
+pub fn CMIOExtensionStreamFormat::stream_format_with_format_description(@CoreMedia.CMFormatDescription, max_frame_duration~ : @CoreMedia.CMTime, min_frame_duration~ : @CoreMedia.CMTime, valid_frame_durations? : @Foundation.NSArrayOf[@Foundation.NSDictionary]) -> Self
+pub fn CMIOExtensionStreamFormat::superclass() -> @Objc2Runtime.Class
+pub fn CMIOExtensionStreamFormat::supports_secure_coding() -> Bool
+pub fn CMIOExtensionStreamFormat::tap(Self, (Self) -> Unit) -> Self
+pub fn CMIOExtensionStreamFormat::to_string(Self) -> String
+pub fn CMIOExtensionStreamFormat::use_stored_accessor() -> Bool
+pub fn CMIOExtensionStreamFormat::valid_frame_durations(Self) -> @Foundation.NSArrayOf[@Foundation.NSDictionary]?
+pub fn CMIOExtensionStreamFormat::version() -> Int64
+pub impl Eq for CMIOExtensionStreamFormat
+pub impl Hash for CMIOExtensionStreamFormat
+pub impl Show for CMIOExtensionStreamFormat
+pub impl IsCMIOExtensionStreamFormat for CMIOExtensionStreamFormat
+pub impl @Foundation.IsNSObject for CMIOExtensionStreamFormat
+pub impl @Objc2Runtime.ObjCObject for CMIOExtensionStreamFormat
+
+pub struct CMIOExtensionStreamProperties(@Objc2Runtime.Object)
+pub fn CMIOExtensionStreamProperties::access_instance_variables_directly() -> Bool
+pub fn CMIOExtensionStreamProperties::active_format_index(Self) -> @Foundation.NSNumber?
+pub fn CMIOExtensionStreamProperties::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CMIOExtensionStreamProperties::alloc() -> Self
+pub fn CMIOExtensionStreamProperties::as_cmioextensionstreamproperties(Self) -> Self
+pub fn CMIOExtensionStreamProperties::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CMIOExtensionStreamProperties::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CMIOExtensionStreamProperties::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CMIOExtensionStreamProperties::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CMIOExtensionStreamProperties::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CMIOExtensionStreamProperties::cast(S) -> Self?
+pub fn CMIOExtensionStreamProperties::class() -> @Objc2Runtime.Class
+pub fn CMIOExtensionStreamProperties::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CMIOExtensionStreamProperties::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CMIOExtensionStreamProperties::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CMIOExtensionStreamProperties::debug_description() -> String?
+pub fn CMIOExtensionStreamProperties::description() -> String?
+pub fn CMIOExtensionStreamProperties::equal(Self, Self) -> Bool
+pub fn CMIOExtensionStreamProperties::frame_duration(Self) -> @Foundation.NSDictionary?
+pub fn CMIOExtensionStreamProperties::from_object(@Objc2Runtime.Object) -> Self
+pub fn CMIOExtensionStreamProperties::hash() -> UInt64
+pub fn CMIOExtensionStreamProperties::hash_combine(Self, Hasher) -> Unit
+pub fn CMIOExtensionStreamProperties::init_with_dictionary(Self, @Foundation.NSDictionaryOf[@Foundation.NSString, CMIOExtensionPropertyState]) -> Self
+pub fn CMIOExtensionStreamProperties::initialize() -> Unit
+pub fn CMIOExtensionStreamProperties::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CMIOExtensionStreamProperties::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CMIOExtensionStreamProperties::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CMIOExtensionStreamProperties::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CMIOExtensionStreamProperties::load() -> Unit
+pub fn CMIOExtensionStreamProperties::max_frame_duration(Self) -> @Foundation.NSDictionary?
+pub fn CMIOExtensionStreamProperties::new_with_dictionary(@Foundation.NSDictionaryOf[@Foundation.NSString, CMIOExtensionPropertyState]) -> Self
+pub fn CMIOExtensionStreamProperties::not_equal(Self, Self) -> Bool
+pub fn CMIOExtensionStreamProperties::output(Self, &Logger) -> Unit
+pub fn CMIOExtensionStreamProperties::properties_dictionary(Self) -> @Foundation.NSDictionaryOf[@Foundation.NSString, CMIOExtensionPropertyState]
+pub fn CMIOExtensionStreamProperties::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CMIOExtensionStreamProperties::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn CMIOExtensionStreamProperties::set_active_format_index(Self, @Foundation.NSNumber?) -> Unit
+pub fn CMIOExtensionStreamProperties::set_frame_duration(Self, @Foundation.NSDictionary?) -> Unit
+pub fn[S : @Foundation.ToNSString] CMIOExtensionStreamProperties::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CMIOExtensionStreamProperties::set_max_frame_duration(Self, @Foundation.NSDictionary?) -> Unit
+pub fn CMIOExtensionStreamProperties::set_properties_dictionary(Self, @Foundation.NSDictionaryOf[@Foundation.NSString, CMIOExtensionPropertyState]) -> Unit
+pub fn[S : @Foundation.ToNSString] CMIOExtensionStreamProperties::set_property_state(Self, CMIOExtensionPropertyState?, for_property~ : S) -> Unit
+pub fn CMIOExtensionStreamProperties::set_sink_buffer_queue_size(Self, @Foundation.NSNumber?) -> Unit
+pub fn CMIOExtensionStreamProperties::set_sink_buffer_underrun_count(Self, @Foundation.NSNumber?) -> Unit
+pub fn CMIOExtensionStreamProperties::set_sink_buffers_required_for_startup(Self, @Foundation.NSNumber?) -> Unit
+pub fn CMIOExtensionStreamProperties::set_sink_end_of_data(Self, @Foundation.NSNumber?) -> Unit
+pub fn CMIOExtensionStreamProperties::set_version(Int64) -> Unit
+pub fn CMIOExtensionStreamProperties::sink_buffer_queue_size(Self) -> @Foundation.NSNumber?
+pub fn CMIOExtensionStreamProperties::sink_buffer_underrun_count(Self) -> @Foundation.NSNumber?
+pub fn CMIOExtensionStreamProperties::sink_buffers_required_for_startup(Self) -> @Foundation.NSNumber?
+pub fn CMIOExtensionStreamProperties::sink_end_of_data(Self) -> @Foundation.NSNumber?
+pub fn CMIOExtensionStreamProperties::static_class() -> @Objc2Runtime.Class?
+pub fn CMIOExtensionStreamProperties::stream_properties_with_dictionary(@Foundation.NSDictionaryOf[@Foundation.NSString, CMIOExtensionPropertyState]) -> Self
+pub fn CMIOExtensionStreamProperties::superclass() -> @Objc2Runtime.Class
+pub fn CMIOExtensionStreamProperties::tap(Self, (Self) -> Unit) -> Self
+pub fn CMIOExtensionStreamProperties::to_string(Self) -> String
+pub fn CMIOExtensionStreamProperties::use_stored_accessor() -> Bool
+pub fn CMIOExtensionStreamProperties::version() -> Int64
+pub impl Eq for CMIOExtensionStreamProperties
+pub impl Hash for CMIOExtensionStreamProperties
+pub impl Show for CMIOExtensionStreamProperties
+pub impl IsCMIOExtensionStreamProperties for CMIOExtensionStreamProperties
+pub impl @Foundation.IsNSObject for CMIOExtensionStreamProperties
+pub impl @Objc2Runtime.ObjCObject for CMIOExtensionStreamProperties
+
+pub struct CMIOExtensionStreamSource(@Objc2Runtime.Object)
+pub fn CMIOExtensionStreamSource::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CMIOExtensionStreamSource::as_cmioextensionstreamsource(Self) -> Self
+pub fn CMIOExtensionStreamSource::as_object(Self) -> @Objc2Runtime.Object
+pub fn CMIOExtensionStreamSource::authorized_to_start_stream_for_client(Self, CMIOExtensionClient) -> Bool
+pub fn CMIOExtensionStreamSource::available_properties(Self) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn[S : @Objc2Runtime.ObjCObject] CMIOExtensionStreamSource::cast(S) -> Self?
+pub fn CMIOExtensionStreamSource::equal(Self, Self) -> Bool
+pub fn CMIOExtensionStreamSource::formats(Self) -> @Foundation.NSArrayOf[CMIOExtensionStreamFormat]
+pub fn CMIOExtensionStreamSource::from_object(@Objc2Runtime.Object) -> Self
+pub fn CMIOExtensionStreamSource::hash(Self) -> Int32
+pub fn CMIOExtensionStreamSource::hash_combine(Self, Hasher) -> Unit
+pub fn CMIOExtensionStreamSource::not_equal(Self, Self) -> Bool
+pub fn CMIOExtensionStreamSource::on_authorized_to_start_stream_for_client(@Objc2Runtime.ClassDecl, (Self, CMIOExtensionClient) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn CMIOExtensionStreamSource::on_available_properties(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSSet?) -> @Objc2Runtime.ClassDecl
+pub fn CMIOExtensionStreamSource::on_formats(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSArray?) -> @Objc2Runtime.ClassDecl
+pub fn CMIOExtensionStreamSource::on_set_stream_properties(@Objc2Runtime.ClassDecl, (Self, CMIOExtensionStreamProperties, @Objc2Runtime.Ptr) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn CMIOExtensionStreamSource::on_start_stream_and_return_error(@Objc2Runtime.ClassDecl, (Self, @Objc2Runtime.Ptr) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn CMIOExtensionStreamSource::on_stop_stream_and_return_error(@Objc2Runtime.ClassDecl, (Self, @Objc2Runtime.Ptr) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn CMIOExtensionStreamSource::on_stream_properties_for_properties(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSSet, @Objc2Runtime.Ptr) -> CMIOExtensionStreamProperties?) -> @Objc2Runtime.ClassDecl
+pub fn CMIOExtensionStreamSource::output(Self, &Logger) -> Unit
+pub fn CMIOExtensionStreamSource::set_stream_properties(Self, CMIOExtensionStreamProperties) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CMIOExtensionStreamSource::start_stream(Self) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CMIOExtensionStreamSource::static_class() -> @Objc2Runtime.Class?
+pub fn CMIOExtensionStreamSource::stop_stream(Self) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CMIOExtensionStreamSource::stream_properties_for_properties(Self, @Foundation.NSSetOf[@Foundation.NSString]) -> CMIOExtensionStreamProperties raise @Objc2Runtime.CocoaError
+pub fn CMIOExtensionStreamSource::tap(Self, (Self) -> Unit) -> Self
+pub fn CMIOExtensionStreamSource::to_string(Self) -> String
+pub impl Eq for CMIOExtensionStreamSource
+pub impl Hash for CMIOExtensionStreamSource
+pub impl Show for CMIOExtensionStreamSource
+pub impl IsCMIOExtensionStreamSource for CMIOExtensionStreamSource
+pub impl @Objc2Runtime.ObjCObject for CMIOExtensionStreamSource
+
+// Type aliases
+pub using @Objc2Runtime {type CFType}
+
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsCMIOExtensionClient {
+  fn as_cmioextensionclient(Self) -> CMIOExtensionClient
+}
+
+pub(open) trait IsCMIOExtensionDevice {
+  fn as_cmioextensiondevice(Self) -> CMIOExtensionDevice
+}
+
+pub(open) trait IsCMIOExtensionDeviceProperties {
+  fn as_cmioextensiondeviceproperties(Self) -> CMIOExtensionDeviceProperties
+}
+
+pub(open) trait IsCMIOExtensionDeviceSource {
+  fn as_cmioextensiondevicesource(Self) -> CMIOExtensionDeviceSource
+}
+
+pub(open) trait IsCMIOExtensionPropertyAttributes {
+  fn as_cmioextensionpropertyattributes(Self) -> CMIOExtensionPropertyAttributes
+}
+
+pub(open) trait IsCMIOExtensionPropertyState {
+  fn as_cmioextensionpropertystate(Self) -> CMIOExtensionPropertyState
+}
+
+pub(open) trait IsCMIOExtensionProvider {
+  fn as_cmioextensionprovider(Self) -> CMIOExtensionProvider
+}
+
+pub(open) trait IsCMIOExtensionProviderProperties {
+  fn as_cmioextensionproviderproperties(Self) -> CMIOExtensionProviderProperties
+}
+
+pub(open) trait IsCMIOExtensionProviderSource {
+  fn as_cmioextensionprovidersource(Self) -> CMIOExtensionProviderSource
+}
+
+pub(open) trait IsCMIOExtensionScheduledOutput {
+  fn as_cmioextensionscheduledoutput(Self) -> CMIOExtensionScheduledOutput
+}
+
+pub(open) trait IsCMIOExtensionStream {
+  fn as_cmioextensionstream(Self) -> CMIOExtensionStream
+}
+
+pub(open) trait IsCMIOExtensionStreamCustomClockConfiguration {
+  fn as_cmioextensionstreamcustomclockconfiguration(Self) -> CMIOExtensionStreamCustomClockConfiguration
+}
+
+pub(open) trait IsCMIOExtensionStreamFormat {
+  fn as_cmioextensionstreamformat(Self) -> CMIOExtensionStreamFormat
+}
+
+pub(open) trait IsCMIOExtensionStreamProperties {
+  fn as_cmioextensionstreamproperties(Self) -> CMIOExtensionStreamProperties
+}
+
+pub(open) trait IsCMIOExtensionStreamSource {
+  fn as_cmioextensionstreamsource(Self) -> CMIOExtensionStreamSource
+}

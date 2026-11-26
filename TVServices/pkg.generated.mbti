@@ -1,0 +1,1093 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/TVServices"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/objc2/CoreFoundation",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Objc2Runtime",
+}
+
+// Values
+pub const TVContentItemImageShapeExtraWide : Int64 = 6
+
+pub const TVContentItemImageShapeHDTV : Int64 = 4
+
+pub const TVContentItemImageShapeNone : Int64 = 0
+
+pub const TVContentItemImageShapePoster : Int64 = 1
+
+pub const TVContentItemImageShapeSDTV : Int64 = 3
+
+pub const TVContentItemImageShapeSquare : Int64 = 2
+
+pub const TVContentItemImageShapeWide : Int64 = 5
+
+pub const TVTopShelfCarouselContentStyleActions : Int64 = 0
+
+pub const TVTopShelfCarouselContentStyleDetails : Int64 = 1
+
+pub const TVTopShelfContentStyleInset : Int64 = 1
+
+pub const TVTopShelfContentStyleSectioned : Int64 = 2
+
+pub const TVTopShelfSectionedItemImageShapeHDTV : Int64 = 2
+
+pub const TVTopShelfSectionedItemImageShapePoster : Int64 = 1
+
+pub const TVTopShelfSectionedItemImageShapeSquare : Int64 = 0
+
+pub fn tv_top_shelf_image_size_for_shape(TVContentItemImageShape, TVTopShelfContentStyle) -> @CoreFoundation.CGSize raise @Objc2Runtime.CocoaError
+
+pub fn tv_top_shelf_image_size_for_shape_available() -> Bool
+
+pub fn tv_top_shelf_items_did_change_notification() -> String?
+
+pub fn tv_user_activity_type_browsing_channel_guide() -> String?
+
+pub fn tv_user_activity_type_browsing_entertainment_content() -> String?
+
+pub fn tv_user_manager_current_user_identifier_did_change_notification() -> String?
+
+// Errors
+
+// Types and methods
+pub struct TVAppProfileDescriptor(@Objc2Runtime.Object)
+pub fn TVAppProfileDescriptor::access_instance_variables_directly() -> Bool
+pub fn TVAppProfileDescriptor::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn TVAppProfileDescriptor::alloc() -> Self
+pub fn TVAppProfileDescriptor::as_nsobject(Self) -> @Foundation.NSObject
+pub fn TVAppProfileDescriptor::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn TVAppProfileDescriptor::as_object(Self) -> @Objc2Runtime.Object
+pub fn TVAppProfileDescriptor::as_tvappprofiledescriptor(Self) -> Self
+pub fn[S : @Foundation.ToNSString] TVAppProfileDescriptor::automatically_notifies_observers_for_key(S) -> Bool
+pub fn TVAppProfileDescriptor::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn TVAppProfileDescriptor::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] TVAppProfileDescriptor::cast(S) -> Self?
+pub fn TVAppProfileDescriptor::class() -> @Objc2Runtime.Class
+pub fn TVAppProfileDescriptor::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn TVAppProfileDescriptor::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn TVAppProfileDescriptor::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn TVAppProfileDescriptor::debug_description() -> String?
+pub fn TVAppProfileDescriptor::description() -> String?
+pub fn TVAppProfileDescriptor::equal(Self, Self) -> Bool
+pub fn TVAppProfileDescriptor::from_object(@Objc2Runtime.Object) -> Self
+pub fn TVAppProfileDescriptor::hash() -> UInt64
+pub fn TVAppProfileDescriptor::hash_combine(Self, Hasher) -> Unit
+pub fn TVAppProfileDescriptor::init(Self) -> Self
+pub fn[S : @Foundation.ToNSString] TVAppProfileDescriptor::init_with_name(Self, S) -> Self
+pub fn TVAppProfileDescriptor::initialize() -> Unit
+pub fn TVAppProfileDescriptor::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn TVAppProfileDescriptor::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn TVAppProfileDescriptor::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] TVAppProfileDescriptor::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn TVAppProfileDescriptor::load() -> Unit
+pub fn TVAppProfileDescriptor::name(Self) -> String
+pub fn TVAppProfileDescriptor::new() -> Self
+pub fn[S : @Foundation.ToNSString] TVAppProfileDescriptor::new_with_name(S) -> Self
+pub fn TVAppProfileDescriptor::not_equal(Self, Self) -> Bool
+pub fn TVAppProfileDescriptor::output(Self, &Logger) -> Unit
+pub fn TVAppProfileDescriptor::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn TVAppProfileDescriptor::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] TVAppProfileDescriptor::set_name(Self, S) -> Unit
+pub fn TVAppProfileDescriptor::set_version(Int64) -> Unit
+pub fn TVAppProfileDescriptor::static_class() -> @Objc2Runtime.Class?
+pub fn TVAppProfileDescriptor::superclass() -> @Objc2Runtime.Class
+pub fn TVAppProfileDescriptor::supports_secure_coding() -> Bool
+pub fn TVAppProfileDescriptor::tap(Self, (Self) -> Unit) -> Self
+pub fn TVAppProfileDescriptor::to_string(Self) -> String
+pub fn TVAppProfileDescriptor::use_stored_accessor() -> Bool
+pub fn TVAppProfileDescriptor::version() -> Int64
+pub impl Eq for TVAppProfileDescriptor
+pub impl Hash for TVAppProfileDescriptor
+pub impl Show for TVAppProfileDescriptor
+pub impl @Foundation.IsNSObject for TVAppProfileDescriptor
+pub impl @Objc2Runtime.ObjCObject for TVAppProfileDescriptor
+pub impl IsTVAppProfileDescriptor for TVAppProfileDescriptor
+
+pub struct TVContentIdentifier(@Objc2Runtime.Object)
+pub fn TVContentIdentifier::access_instance_variables_directly() -> Bool
+pub fn TVContentIdentifier::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn TVContentIdentifier::alloc() -> Self
+pub fn TVContentIdentifier::as_nsobject(Self) -> @Foundation.NSObject
+pub fn TVContentIdentifier::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn TVContentIdentifier::as_object(Self) -> @Objc2Runtime.Object
+pub fn TVContentIdentifier::as_tvcontentidentifier(Self) -> Self
+pub fn[S : @Foundation.ToNSString] TVContentIdentifier::automatically_notifies_observers_for_key(S) -> Bool
+pub fn TVContentIdentifier::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn TVContentIdentifier::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] TVContentIdentifier::cast(S) -> Self?
+pub fn TVContentIdentifier::class() -> @Objc2Runtime.Class
+pub fn TVContentIdentifier::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn TVContentIdentifier::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn TVContentIdentifier::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn TVContentIdentifier::container(Self) -> Self?
+pub fn TVContentIdentifier::debug_description() -> String?
+pub fn TVContentIdentifier::description() -> String?
+pub fn TVContentIdentifier::equal(Self, Self) -> Bool
+pub fn TVContentIdentifier::from_object(@Objc2Runtime.Object) -> Self
+pub fn TVContentIdentifier::hash() -> UInt64
+pub fn TVContentIdentifier::hash_combine(Self, Hasher) -> Unit
+pub fn TVContentIdentifier::identifier(Self) -> String
+pub fn TVContentIdentifier::init_with_coder(Self, @Foundation.NSCoder) -> Self?
+pub fn[S : @Foundation.ToNSString] TVContentIdentifier::init_with_identifier(Self, S, container? : Self) -> Self
+pub fn TVContentIdentifier::initialize() -> Unit
+pub fn TVContentIdentifier::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn TVContentIdentifier::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn TVContentIdentifier::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] TVContentIdentifier::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn TVContentIdentifier::load() -> Unit
+pub fn TVContentIdentifier::new() -> Self
+pub fn TVContentIdentifier::new_with_coder(@Foundation.NSCoder) -> Self?
+pub fn[S : @Foundation.ToNSString] TVContentIdentifier::new_with_identifier(S, container? : Self) -> Self
+pub fn TVContentIdentifier::not_equal(Self, Self) -> Bool
+pub fn TVContentIdentifier::output(Self, &Logger) -> Unit
+pub fn TVContentIdentifier::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn TVContentIdentifier::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn TVContentIdentifier::set_version(Int64) -> Unit
+pub fn TVContentIdentifier::static_class() -> @Objc2Runtime.Class?
+pub fn TVContentIdentifier::superclass() -> @Objc2Runtime.Class
+pub fn TVContentIdentifier::supports_secure_coding() -> Bool
+pub fn TVContentIdentifier::tap(Self, (Self) -> Unit) -> Self
+pub fn TVContentIdentifier::to_string(Self) -> String
+pub fn TVContentIdentifier::use_stored_accessor() -> Bool
+pub fn TVContentIdentifier::version() -> Int64
+pub impl Eq for TVContentIdentifier
+pub impl Hash for TVContentIdentifier
+pub impl Show for TVContentIdentifier
+pub impl @Foundation.IsNSObject for TVContentIdentifier
+pub impl @Objc2Runtime.ObjCObject for TVContentIdentifier
+pub impl IsTVContentIdentifier for TVContentIdentifier
+
+pub struct TVContentItem(@Objc2Runtime.Object)
+pub fn TVContentItem::access_instance_variables_directly() -> Bool
+pub fn TVContentItem::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn TVContentItem::alloc() -> Self
+pub fn TVContentItem::as_nsobject(Self) -> @Foundation.NSObject
+pub fn TVContentItem::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn TVContentItem::as_object(Self) -> @Objc2Runtime.Object
+pub fn TVContentItem::as_tvcontentitem(Self) -> Self
+pub fn[S : @Foundation.ToNSString] TVContentItem::automatically_notifies_observers_for_key(S) -> Bool
+pub fn TVContentItem::badge_count(Self) -> @Foundation.NSNumber?
+pub fn TVContentItem::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn TVContentItem::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] TVContentItem::cast(S) -> Self?
+pub fn TVContentItem::class() -> @Objc2Runtime.Class
+pub fn TVContentItem::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn TVContentItem::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn TVContentItem::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn TVContentItem::content_identifier(Self) -> TVContentIdentifier
+pub fn TVContentItem::creation_date(Self) -> @Foundation.NSDate?
+pub fn TVContentItem::current_position(Self) -> @Foundation.NSNumber?
+pub fn TVContentItem::debug_description() -> String?
+pub fn TVContentItem::description() -> String?
+pub fn TVContentItem::display_url(Self) -> @Foundation.NSURL?
+pub fn TVContentItem::duration(Self) -> @Foundation.NSNumber?
+pub fn TVContentItem::equal(Self, Self) -> Bool
+pub fn TVContentItem::expiration_date(Self) -> @Foundation.NSDate?
+pub fn TVContentItem::from_object(@Objc2Runtime.Object) -> Self
+pub fn TVContentItem::has_played_to_end(Self) -> @Foundation.NSNumber?
+pub fn TVContentItem::hash() -> UInt64
+pub fn TVContentItem::hash_combine(Self, Hasher) -> Unit
+pub fn TVContentItem::image_shape(Self) -> TVContentItemImageShape
+pub fn TVContentItem::image_url(Self) -> @Foundation.NSURL?
+pub fn TVContentItem::image_url_for_traits(Self, @Objc2Runtime.Bitflags[TVContentItemImageTrait]) -> @Foundation.NSURL?
+pub fn TVContentItem::init_with_coder(Self, @Foundation.NSCoder) -> Self?
+pub fn TVContentItem::init_with_content_identifier(Self, TVContentIdentifier) -> Self
+pub fn TVContentItem::initialize() -> Unit
+pub fn TVContentItem::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn TVContentItem::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn TVContentItem::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] TVContentItem::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn TVContentItem::last_accessed_date(Self) -> @Foundation.NSDate?
+pub fn TVContentItem::load() -> Unit
+pub fn TVContentItem::new() -> Self
+pub fn TVContentItem::new_with_coder(@Foundation.NSCoder) -> Self?
+pub fn TVContentItem::new_with_content_identifier(TVContentIdentifier) -> Self
+pub fn TVContentItem::not_equal(Self, Self) -> Bool
+pub fn TVContentItem::output(Self, &Logger) -> Unit
+pub fn TVContentItem::play_url(Self) -> @Foundation.NSURL?
+pub fn TVContentItem::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn TVContentItem::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn TVContentItem::set_badge_count(Self, @Foundation.NSNumber?) -> Unit
+pub fn TVContentItem::set_creation_date(Self, @Foundation.NSDate?) -> Unit
+pub fn TVContentItem::set_current_position(Self, @Foundation.NSNumber?) -> Unit
+pub fn TVContentItem::set_display_url(Self, @Foundation.NSURL?) -> Unit
+pub fn TVContentItem::set_duration(Self, @Foundation.NSNumber?) -> Unit
+pub fn TVContentItem::set_expiration_date(Self, @Foundation.NSDate?) -> Unit
+pub fn TVContentItem::set_has_played_to_end(Self, @Foundation.NSNumber?) -> Unit
+pub fn TVContentItem::set_image_shape(Self, TVContentItemImageShape) -> Unit
+pub fn TVContentItem::set_image_url(Self, @Foundation.NSURL?) -> Unit
+pub fn TVContentItem::set_image_url_for_traits(Self, a_url? : @Foundation.NSURL, traits? : @Objc2Runtime.Bitflags[TVContentItemImageTrait]) -> Unit
+pub fn TVContentItem::set_last_accessed_date(Self, @Foundation.NSDate?) -> Unit
+pub fn TVContentItem::set_play_url(Self, @Foundation.NSURL?) -> Unit
+pub fn TVContentItem::set_title(Self, @Foundation.NSString?) -> Unit
+pub fn TVContentItem::set_top_shelf_items(Self, @Foundation.NSArrayOf[Self]?) -> Unit
+pub fn TVContentItem::set_version(Int64) -> Unit
+pub fn TVContentItem::static_class() -> @Objc2Runtime.Class?
+pub fn TVContentItem::superclass() -> @Objc2Runtime.Class
+pub fn TVContentItem::supports_secure_coding() -> Bool
+pub fn TVContentItem::tap(Self, (Self) -> Unit) -> Self
+pub fn TVContentItem::title(Self) -> String?
+pub fn TVContentItem::to_string(Self) -> String
+pub fn TVContentItem::top_shelf_items(Self) -> @Foundation.NSArrayOf[Self]?
+pub fn TVContentItem::use_stored_accessor() -> Bool
+pub fn TVContentItem::version() -> Int64
+pub impl Eq for TVContentItem
+pub impl Hash for TVContentItem
+pub impl Show for TVContentItem
+pub impl @Foundation.IsNSObject for TVContentItem
+pub impl @Objc2Runtime.ObjCObject for TVContentItem
+pub impl IsTVContentItem for TVContentItem
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct TVContentItemImageShape(Int64)
+pub fn TVContentItemImageShape::compare(Self, Self) -> Int32
+pub fn TVContentItemImageShape::equal(Self, Self) -> Bool
+pub fn TVContentItemImageShape::extra_wide() -> Self
+pub fn TVContentItemImageShape::from_raw(Int64) -> Self
+pub fn TVContentItemImageShape::hash(Self) -> Int32
+pub fn TVContentItemImageShape::hash_combine(Self, Hasher) -> Unit
+pub fn TVContentItemImageShape::hdtv() -> Self
+pub fn TVContentItemImageShape::none() -> Self
+pub fn TVContentItemImageShape::not_equal(Self, Self) -> Bool
+pub fn TVContentItemImageShape::op_ge(Self, Self) -> Bool
+pub fn TVContentItemImageShape::op_gt(Self, Self) -> Bool
+pub fn TVContentItemImageShape::op_le(Self, Self) -> Bool
+pub fn TVContentItemImageShape::op_lt(Self, Self) -> Bool
+pub fn TVContentItemImageShape::output(Self, &Logger) -> Unit
+pub fn TVContentItemImageShape::poster() -> Self
+pub fn TVContentItemImageShape::sdtv() -> Self
+pub fn TVContentItemImageShape::square() -> Self
+pub fn TVContentItemImageShape::to_raw(Self) -> Int64
+pub fn TVContentItemImageShape::to_repr(Self) -> @debug.Repr
+pub fn TVContentItemImageShape::to_string(Self) -> String
+pub fn TVContentItemImageShape::wide() -> Self
+pub impl Show for TVContentItemImageShape
+pub impl @Objc2Runtime.CEnum for TVContentItemImageShape
+
+pub enum TVContentItemImageTrait {
+}
+pub fn TVContentItemImageTrait::screen_scale1x() -> @Objc2Runtime.Bitflags[Self]
+pub fn TVContentItemImageTrait::screen_scale2x() -> @Objc2Runtime.Bitflags[Self]
+pub fn TVContentItemImageTrait::user_interface_style_dark() -> @Objc2Runtime.Bitflags[Self]
+pub fn TVContentItemImageTrait::user_interface_style_light() -> @Objc2Runtime.Bitflags[Self]
+
+pub struct TVTopShelfAction(@Objc2Runtime.Object)
+pub fn TVTopShelfAction::access_instance_variables_directly() -> Bool
+pub fn TVTopShelfAction::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn TVTopShelfAction::alloc() -> Self
+pub fn TVTopShelfAction::as_nsobject(Self) -> @Foundation.NSObject
+pub fn TVTopShelfAction::as_object(Self) -> @Objc2Runtime.Object
+pub fn TVTopShelfAction::as_tvtopshelfaction(Self) -> Self
+pub fn[S : @Foundation.ToNSString] TVTopShelfAction::automatically_notifies_observers_for_key(S) -> Bool
+pub fn TVTopShelfAction::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn TVTopShelfAction::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] TVTopShelfAction::cast(S) -> Self?
+pub fn TVTopShelfAction::class() -> @Objc2Runtime.Class
+pub fn TVTopShelfAction::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn TVTopShelfAction::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn TVTopShelfAction::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn TVTopShelfAction::debug_description() -> String?
+pub fn TVTopShelfAction::description() -> String?
+pub fn TVTopShelfAction::equal(Self, Self) -> Bool
+pub fn TVTopShelfAction::from_object(@Objc2Runtime.Object) -> Self
+pub fn TVTopShelfAction::hash() -> UInt64
+pub fn TVTopShelfAction::hash_combine(Self, Hasher) -> Unit
+pub fn TVTopShelfAction::init_with_url(Self, @Foundation.NSURL) -> Self
+pub fn TVTopShelfAction::initialize() -> Unit
+pub fn TVTopShelfAction::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn TVTopShelfAction::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn TVTopShelfAction::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] TVTopShelfAction::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn TVTopShelfAction::load() -> Unit
+pub fn TVTopShelfAction::new_with_url(@Foundation.NSURL) -> Self
+pub fn TVTopShelfAction::not_equal(Self, Self) -> Bool
+pub fn TVTopShelfAction::output(Self, &Logger) -> Unit
+pub fn TVTopShelfAction::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn TVTopShelfAction::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn TVTopShelfAction::set_version(Int64) -> Unit
+pub fn TVTopShelfAction::static_class() -> @Objc2Runtime.Class?
+pub fn TVTopShelfAction::superclass() -> @Objc2Runtime.Class
+pub fn TVTopShelfAction::tap(Self, (Self) -> Unit) -> Self
+pub fn TVTopShelfAction::to_string(Self) -> String
+pub fn TVTopShelfAction::url(Self) -> @Foundation.NSURL
+pub fn TVTopShelfAction::use_stored_accessor() -> Bool
+pub fn TVTopShelfAction::version() -> Int64
+pub impl Eq for TVTopShelfAction
+pub impl Hash for TVTopShelfAction
+pub impl Show for TVTopShelfAction
+pub impl @Foundation.IsNSObject for TVTopShelfAction
+pub impl @Objc2Runtime.ObjCObject for TVTopShelfAction
+pub impl IsTVTopShelfAction for TVTopShelfAction
+
+pub struct TVTopShelfCarouselContent(@Objc2Runtime.Object)
+pub fn TVTopShelfCarouselContent::access_instance_variables_directly() -> Bool
+pub fn TVTopShelfCarouselContent::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn TVTopShelfCarouselContent::alloc() -> Self
+pub fn TVTopShelfCarouselContent::as_nsobject(Self) -> @Foundation.NSObject
+pub fn TVTopShelfCarouselContent::as_object(Self) -> @Objc2Runtime.Object
+pub fn TVTopShelfCarouselContent::as_tvtopshelfcarouselcontent(Self) -> Self
+pub fn[S : @Foundation.ToNSString] TVTopShelfCarouselContent::automatically_notifies_observers_for_key(S) -> Bool
+pub fn TVTopShelfCarouselContent::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn TVTopShelfCarouselContent::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] TVTopShelfCarouselContent::cast(S) -> Self?
+pub fn TVTopShelfCarouselContent::class() -> @Objc2Runtime.Class
+pub fn TVTopShelfCarouselContent::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn TVTopShelfCarouselContent::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn TVTopShelfCarouselContent::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn TVTopShelfCarouselContent::debug_description() -> String?
+pub fn TVTopShelfCarouselContent::description() -> String?
+pub fn TVTopShelfCarouselContent::equal(Self, Self) -> Bool
+pub fn TVTopShelfCarouselContent::from_object(@Objc2Runtime.Object) -> Self
+pub fn TVTopShelfCarouselContent::hash() -> UInt64
+pub fn TVTopShelfCarouselContent::hash_combine(Self, Hasher) -> Unit
+pub fn TVTopShelfCarouselContent::init_with_style(Self, TVTopShelfCarouselContentStyle, items~ : @Foundation.NSArrayOf[TVTopShelfCarouselItem]) -> Self
+pub fn TVTopShelfCarouselContent::initialize() -> Unit
+pub fn TVTopShelfCarouselContent::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn TVTopShelfCarouselContent::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn TVTopShelfCarouselContent::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn TVTopShelfCarouselContent::items(Self) -> @Foundation.NSArrayOf[TVTopShelfCarouselItem]
+pub fn[S : @Foundation.ToNSString] TVTopShelfCarouselContent::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn TVTopShelfCarouselContent::load() -> Unit
+pub fn TVTopShelfCarouselContent::new_with_style(TVTopShelfCarouselContentStyle, items~ : @Foundation.NSArrayOf[TVTopShelfCarouselItem]) -> Self
+pub fn TVTopShelfCarouselContent::not_equal(Self, Self) -> Bool
+pub fn TVTopShelfCarouselContent::output(Self, &Logger) -> Unit
+pub fn TVTopShelfCarouselContent::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn TVTopShelfCarouselContent::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn TVTopShelfCarouselContent::set_version(Int64) -> Unit
+pub fn TVTopShelfCarouselContent::static_class() -> @Objc2Runtime.Class?
+pub fn TVTopShelfCarouselContent::style(Self) -> TVTopShelfCarouselContentStyle
+pub fn TVTopShelfCarouselContent::superclass() -> @Objc2Runtime.Class
+pub fn TVTopShelfCarouselContent::tap(Self, (Self) -> Unit) -> Self
+pub fn TVTopShelfCarouselContent::to_string(Self) -> String
+pub fn TVTopShelfCarouselContent::use_stored_accessor() -> Bool
+pub fn TVTopShelfCarouselContent::version() -> Int64
+pub impl Eq for TVTopShelfCarouselContent
+pub impl Hash for TVTopShelfCarouselContent
+pub impl Show for TVTopShelfCarouselContent
+pub impl @Foundation.IsNSObject for TVTopShelfCarouselContent
+pub impl @Objc2Runtime.ObjCObject for TVTopShelfCarouselContent
+pub impl IsTVTopShelfCarouselContent for TVTopShelfCarouselContent
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct TVTopShelfCarouselContentStyle(Int64)
+pub fn TVTopShelfCarouselContentStyle::actions() -> Self
+pub fn TVTopShelfCarouselContentStyle::compare(Self, Self) -> Int32
+pub fn TVTopShelfCarouselContentStyle::details() -> Self
+pub fn TVTopShelfCarouselContentStyle::equal(Self, Self) -> Bool
+pub fn TVTopShelfCarouselContentStyle::from_raw(Int64) -> Self
+pub fn TVTopShelfCarouselContentStyle::hash(Self) -> Int32
+pub fn TVTopShelfCarouselContentStyle::hash_combine(Self, Hasher) -> Unit
+pub fn TVTopShelfCarouselContentStyle::not_equal(Self, Self) -> Bool
+pub fn TVTopShelfCarouselContentStyle::op_ge(Self, Self) -> Bool
+pub fn TVTopShelfCarouselContentStyle::op_gt(Self, Self) -> Bool
+pub fn TVTopShelfCarouselContentStyle::op_le(Self, Self) -> Bool
+pub fn TVTopShelfCarouselContentStyle::op_lt(Self, Self) -> Bool
+pub fn TVTopShelfCarouselContentStyle::output(Self, &Logger) -> Unit
+pub fn TVTopShelfCarouselContentStyle::to_raw(Self) -> Int64
+pub fn TVTopShelfCarouselContentStyle::to_repr(Self) -> @debug.Repr
+pub fn TVTopShelfCarouselContentStyle::to_string(Self) -> String
+pub impl Show for TVTopShelfCarouselContentStyle
+pub impl @Objc2Runtime.CEnum for TVTopShelfCarouselContentStyle
+
+pub struct TVTopShelfCarouselItem(@Objc2Runtime.Object)
+pub fn TVTopShelfCarouselItem::access_instance_variables_directly() -> Bool
+pub fn TVTopShelfCarouselItem::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn TVTopShelfCarouselItem::alloc() -> Self
+pub fn TVTopShelfCarouselItem::as_nsobject(Self) -> @Foundation.NSObject
+pub fn TVTopShelfCarouselItem::as_object(Self) -> @Objc2Runtime.Object
+pub fn TVTopShelfCarouselItem::as_tvtopshelfcarouselitem(Self) -> Self
+pub fn TVTopShelfCarouselItem::as_tvtopshelfitem(Self) -> TVTopShelfItem
+pub fn TVTopShelfCarouselItem::as_tvtopshelfobject(Self) -> TVTopShelfObject
+pub fn[S : @Foundation.ToNSString] TVTopShelfCarouselItem::automatically_notifies_observers_for_key(S) -> Bool
+pub fn TVTopShelfCarouselItem::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn TVTopShelfCarouselItem::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] TVTopShelfCarouselItem::cast(S) -> Self?
+pub fn TVTopShelfCarouselItem::cinemagraph_url(Self) -> @Foundation.NSURL?
+pub fn TVTopShelfCarouselItem::class() -> @Objc2Runtime.Class
+pub fn TVTopShelfCarouselItem::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn TVTopShelfCarouselItem::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn TVTopShelfCarouselItem::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn TVTopShelfCarouselItem::context_title(Self) -> String?
+pub fn TVTopShelfCarouselItem::creation_date(Self) -> @Foundation.NSDate?
+pub fn TVTopShelfCarouselItem::debug_description() -> String?
+pub fn TVTopShelfCarouselItem::description() -> String?
+pub fn TVTopShelfCarouselItem::duration(Self) -> Double
+pub fn TVTopShelfCarouselItem::equal(Self, Self) -> Bool
+pub fn TVTopShelfCarouselItem::from_object(@Objc2Runtime.Object) -> Self
+pub fn TVTopShelfCarouselItem::genre(Self) -> String?
+pub fn TVTopShelfCarouselItem::hash() -> UInt64
+pub fn TVTopShelfCarouselItem::hash_combine(Self, Hasher) -> Unit
+pub fn TVTopShelfCarouselItem::init(Self) -> Self
+pub fn[S : @Foundation.ToNSString] TVTopShelfCarouselItem::init_with_identifier(Self, S) -> Self
+pub fn TVTopShelfCarouselItem::initialize() -> Unit
+pub fn TVTopShelfCarouselItem::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn TVTopShelfCarouselItem::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn TVTopShelfCarouselItem::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] TVTopShelfCarouselItem::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn TVTopShelfCarouselItem::load() -> Unit
+pub fn TVTopShelfCarouselItem::media_options(Self) -> @Objc2Runtime.Bitflags[TVTopShelfCarouselItemMediaOptions]
+pub fn TVTopShelfCarouselItem::named_attributes(Self) -> @Foundation.NSArrayOf[TVTopShelfNamedAttribute]
+pub fn TVTopShelfCarouselItem::new() -> Self
+pub fn[S : @Foundation.ToNSString] TVTopShelfCarouselItem::new_with_identifier(S) -> Self
+pub fn TVTopShelfCarouselItem::not_equal(Self, Self) -> Bool
+pub fn TVTopShelfCarouselItem::output(Self, &Logger) -> Unit
+pub fn TVTopShelfCarouselItem::preview_video_url(Self) -> @Foundation.NSURL?
+pub fn TVTopShelfCarouselItem::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn TVTopShelfCarouselItem::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn TVTopShelfCarouselItem::set_cinemagraph_url(Self, @Foundation.NSURL?) -> Unit
+pub fn TVTopShelfCarouselItem::set_context_title(Self, @Foundation.NSString?) -> Unit
+pub fn TVTopShelfCarouselItem::set_creation_date(Self, @Foundation.NSDate?) -> Unit
+pub fn TVTopShelfCarouselItem::set_duration(Self, Double) -> Unit
+pub fn TVTopShelfCarouselItem::set_genre(Self, @Foundation.NSString?) -> Unit
+pub fn TVTopShelfCarouselItem::set_media_options(Self, @Objc2Runtime.Bitflags[TVTopShelfCarouselItemMediaOptions]) -> Unit
+pub fn TVTopShelfCarouselItem::set_named_attributes(Self, @Foundation.NSArrayOf[TVTopShelfNamedAttribute]) -> Unit
+pub fn TVTopShelfCarouselItem::set_preview_video_url(Self, @Foundation.NSURL?) -> Unit
+pub fn TVTopShelfCarouselItem::set_summary(Self, @Foundation.NSString?) -> Unit
+pub fn TVTopShelfCarouselItem::set_version(Int64) -> Unit
+pub fn TVTopShelfCarouselItem::static_class() -> @Objc2Runtime.Class?
+pub fn TVTopShelfCarouselItem::summary(Self) -> String?
+pub fn TVTopShelfCarouselItem::superclass() -> @Objc2Runtime.Class
+pub fn TVTopShelfCarouselItem::tap(Self, (Self) -> Unit) -> Self
+pub fn TVTopShelfCarouselItem::to_string(Self) -> String
+pub fn TVTopShelfCarouselItem::use_stored_accessor() -> Bool
+pub fn TVTopShelfCarouselItem::version() -> Int64
+pub impl Eq for TVTopShelfCarouselItem
+pub impl Hash for TVTopShelfCarouselItem
+pub impl Show for TVTopShelfCarouselItem
+pub impl @Foundation.IsNSObject for TVTopShelfCarouselItem
+pub impl @Objc2Runtime.ObjCObject for TVTopShelfCarouselItem
+pub impl IsTVTopShelfCarouselItem for TVTopShelfCarouselItem
+pub impl IsTVTopShelfItem for TVTopShelfCarouselItem
+pub impl IsTVTopShelfObject for TVTopShelfCarouselItem
+
+pub enum TVTopShelfCarouselItemMediaOptions {
+}
+pub fn TVTopShelfCarouselItemMediaOptions::audio_description() -> @Objc2Runtime.Bitflags[Self]
+pub fn TVTopShelfCarouselItemMediaOptions::audio_dolby_atmos() -> @Objc2Runtime.Bitflags[Self]
+pub fn TVTopShelfCarouselItemMediaOptions::audio_transcription_closed_captioning() -> @Objc2Runtime.Bitflags[Self]
+pub fn TVTopShelfCarouselItemMediaOptions::audio_transcription_sdh() -> @Objc2Runtime.Bitflags[Self]
+pub fn TVTopShelfCarouselItemMediaOptions::video_color_space_dolby_vision() -> @Objc2Runtime.Bitflags[Self]
+pub fn TVTopShelfCarouselItemMediaOptions::video_color_space_hdr() -> @Objc2Runtime.Bitflags[Self]
+pub fn TVTopShelfCarouselItemMediaOptions::video_resolution4_k() -> @Objc2Runtime.Bitflags[Self]
+pub fn TVTopShelfCarouselItemMediaOptions::video_resolution_hd() -> @Objc2Runtime.Bitflags[Self]
+
+pub struct TVTopShelfContentProvider(@Objc2Runtime.Object)
+pub fn TVTopShelfContentProvider::access_instance_variables_directly() -> Bool
+pub fn TVTopShelfContentProvider::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn TVTopShelfContentProvider::alloc() -> Self
+pub fn TVTopShelfContentProvider::as_nsobject(Self) -> @Foundation.NSObject
+pub fn TVTopShelfContentProvider::as_object(Self) -> @Objc2Runtime.Object
+pub fn TVTopShelfContentProvider::as_tvtopshelfcontentprovider(Self) -> Self
+pub fn[S : @Foundation.ToNSString] TVTopShelfContentProvider::automatically_notifies_observers_for_key(S) -> Bool
+pub fn TVTopShelfContentProvider::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn TVTopShelfContentProvider::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] TVTopShelfContentProvider::cast(S) -> Self?
+pub fn TVTopShelfContentProvider::class() -> @Objc2Runtime.Class
+pub fn TVTopShelfContentProvider::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn TVTopShelfContentProvider::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn TVTopShelfContentProvider::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn TVTopShelfContentProvider::debug_description() -> String?
+pub fn TVTopShelfContentProvider::description() -> String?
+pub fn TVTopShelfContentProvider::equal(Self, Self) -> Bool
+pub fn TVTopShelfContentProvider::from_object(@Objc2Runtime.Object) -> Self
+pub fn TVTopShelfContentProvider::hash() -> UInt64
+pub fn TVTopShelfContentProvider::hash_combine(Self, Hasher) -> Unit
+pub fn TVTopShelfContentProvider::init(Self) -> Self
+pub fn TVTopShelfContentProvider::initialize() -> Unit
+pub fn TVTopShelfContentProvider::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn TVTopShelfContentProvider::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn TVTopShelfContentProvider::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] TVTopShelfContentProvider::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn TVTopShelfContentProvider::load() -> Unit
+pub fn TVTopShelfContentProvider::load_top_shelf_content(Self, (@Objc2Runtime.Object?) -> Unit) -> Unit
+pub async fn TVTopShelfContentProvider::load_top_shelf_content_async(Self) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError
+pub fn TVTopShelfContentProvider::load_top_shelf_content_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn TVTopShelfContentProvider::new() -> Self
+pub fn TVTopShelfContentProvider::not_equal(Self, Self) -> Bool
+pub fn TVTopShelfContentProvider::output(Self, &Logger) -> Unit
+pub fn TVTopShelfContentProvider::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn TVTopShelfContentProvider::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn TVTopShelfContentProvider::set_version(Int64) -> Unit
+pub fn TVTopShelfContentProvider::static_class() -> @Objc2Runtime.Class?
+pub fn TVTopShelfContentProvider::superclass() -> @Objc2Runtime.Class
+pub fn TVTopShelfContentProvider::tap(Self, (Self) -> Unit) -> Self
+pub fn TVTopShelfContentProvider::to_string(Self) -> String
+pub fn TVTopShelfContentProvider::top_shelf_content_did_change() -> Unit
+pub fn TVTopShelfContentProvider::use_stored_accessor() -> Bool
+pub fn TVTopShelfContentProvider::version() -> Int64
+pub impl Eq for TVTopShelfContentProvider
+pub impl Hash for TVTopShelfContentProvider
+pub impl Show for TVTopShelfContentProvider
+pub impl @Foundation.IsNSObject for TVTopShelfContentProvider
+pub impl @Objc2Runtime.ObjCObject for TVTopShelfContentProvider
+pub impl IsTVTopShelfContentProvider for TVTopShelfContentProvider
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct TVTopShelfContentStyle(Int64)
+pub fn TVTopShelfContentStyle::compare(Self, Self) -> Int32
+pub fn TVTopShelfContentStyle::equal(Self, Self) -> Bool
+pub fn TVTopShelfContentStyle::from_raw(Int64) -> Self
+pub fn TVTopShelfContentStyle::hash(Self) -> Int32
+pub fn TVTopShelfContentStyle::hash_combine(Self, Hasher) -> Unit
+pub fn TVTopShelfContentStyle::inset() -> Self
+pub fn TVTopShelfContentStyle::not_equal(Self, Self) -> Bool
+pub fn TVTopShelfContentStyle::op_ge(Self, Self) -> Bool
+pub fn TVTopShelfContentStyle::op_gt(Self, Self) -> Bool
+pub fn TVTopShelfContentStyle::op_le(Self, Self) -> Bool
+pub fn TVTopShelfContentStyle::op_lt(Self, Self) -> Bool
+pub fn TVTopShelfContentStyle::output(Self, &Logger) -> Unit
+pub fn TVTopShelfContentStyle::sectioned() -> Self
+pub fn TVTopShelfContentStyle::to_raw(Self) -> Int64
+pub fn TVTopShelfContentStyle::to_repr(Self) -> @debug.Repr
+pub fn TVTopShelfContentStyle::to_string(Self) -> String
+pub impl Show for TVTopShelfContentStyle
+pub impl @Objc2Runtime.CEnum for TVTopShelfContentStyle
+
+pub struct TVTopShelfInsetContent(@Objc2Runtime.Object)
+pub fn TVTopShelfInsetContent::access_instance_variables_directly() -> Bool
+pub fn TVTopShelfInsetContent::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn TVTopShelfInsetContent::alloc() -> Self
+pub fn TVTopShelfInsetContent::as_nsobject(Self) -> @Foundation.NSObject
+pub fn TVTopShelfInsetContent::as_object(Self) -> @Objc2Runtime.Object
+pub fn TVTopShelfInsetContent::as_tvtopshelfinsetcontent(Self) -> Self
+pub fn[S : @Foundation.ToNSString] TVTopShelfInsetContent::automatically_notifies_observers_for_key(S) -> Bool
+pub fn TVTopShelfInsetContent::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn TVTopShelfInsetContent::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] TVTopShelfInsetContent::cast(S) -> Self?
+pub fn TVTopShelfInsetContent::class() -> @Objc2Runtime.Class
+pub fn TVTopShelfInsetContent::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn TVTopShelfInsetContent::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn TVTopShelfInsetContent::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn TVTopShelfInsetContent::debug_description() -> String?
+pub fn TVTopShelfInsetContent::description() -> String?
+pub fn TVTopShelfInsetContent::equal(Self, Self) -> Bool
+pub fn TVTopShelfInsetContent::from_object(@Objc2Runtime.Object) -> Self
+pub fn TVTopShelfInsetContent::hash() -> UInt64
+pub fn TVTopShelfInsetContent::hash_combine(Self, Hasher) -> Unit
+pub fn TVTopShelfInsetContent::image_size() -> @CoreFoundation.CGSize
+pub fn TVTopShelfInsetContent::init_with_items(Self, @Foundation.NSArrayOf[TVTopShelfItem]) -> Self
+pub fn TVTopShelfInsetContent::initialize() -> Unit
+pub fn TVTopShelfInsetContent::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn TVTopShelfInsetContent::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn TVTopShelfInsetContent::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn TVTopShelfInsetContent::items(Self) -> @Foundation.NSArrayOf[TVTopShelfItem]
+pub fn[S : @Foundation.ToNSString] TVTopShelfInsetContent::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn TVTopShelfInsetContent::load() -> Unit
+pub fn TVTopShelfInsetContent::new_with_items(@Foundation.NSArrayOf[TVTopShelfItem]) -> Self
+pub fn TVTopShelfInsetContent::not_equal(Self, Self) -> Bool
+pub fn TVTopShelfInsetContent::output(Self, &Logger) -> Unit
+pub fn TVTopShelfInsetContent::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn TVTopShelfInsetContent::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn TVTopShelfInsetContent::set_version(Int64) -> Unit
+pub fn TVTopShelfInsetContent::static_class() -> @Objc2Runtime.Class?
+pub fn TVTopShelfInsetContent::superclass() -> @Objc2Runtime.Class
+pub fn TVTopShelfInsetContent::tap(Self, (Self) -> Unit) -> Self
+pub fn TVTopShelfInsetContent::to_string(Self) -> String
+pub fn TVTopShelfInsetContent::use_stored_accessor() -> Bool
+pub fn TVTopShelfInsetContent::version() -> Int64
+pub impl Eq for TVTopShelfInsetContent
+pub impl Hash for TVTopShelfInsetContent
+pub impl Show for TVTopShelfInsetContent
+pub impl @Foundation.IsNSObject for TVTopShelfInsetContent
+pub impl @Objc2Runtime.ObjCObject for TVTopShelfInsetContent
+pub impl IsTVTopShelfInsetContent for TVTopShelfInsetContent
+
+pub struct TVTopShelfItem(@Objc2Runtime.Object)
+pub fn TVTopShelfItem::access_instance_variables_directly() -> Bool
+pub fn TVTopShelfItem::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn TVTopShelfItem::alloc() -> Self
+pub fn TVTopShelfItem::as_nsobject(Self) -> @Foundation.NSObject
+pub fn TVTopShelfItem::as_object(Self) -> @Objc2Runtime.Object
+pub fn TVTopShelfItem::as_tvtopshelfitem(Self) -> Self
+pub fn TVTopShelfItem::as_tvtopshelfobject(Self) -> TVTopShelfObject
+pub fn[S : @Foundation.ToNSString] TVTopShelfItem::automatically_notifies_observers_for_key(S) -> Bool
+pub fn TVTopShelfItem::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn TVTopShelfItem::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] TVTopShelfItem::cast(S) -> Self?
+pub fn TVTopShelfItem::class() -> @Objc2Runtime.Class
+pub fn TVTopShelfItem::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn TVTopShelfItem::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn TVTopShelfItem::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn TVTopShelfItem::debug_description() -> String?
+pub fn TVTopShelfItem::description() -> String?
+pub fn TVTopShelfItem::display_action(Self) -> TVTopShelfAction?
+pub fn TVTopShelfItem::equal(Self, Self) -> Bool
+pub fn TVTopShelfItem::expiration_date(Self) -> @Foundation.NSDate?
+pub fn TVTopShelfItem::from_object(@Objc2Runtime.Object) -> Self
+pub fn TVTopShelfItem::hash() -> UInt64
+pub fn TVTopShelfItem::hash_combine(Self, Hasher) -> Unit
+pub fn TVTopShelfItem::identifier(Self) -> String
+pub fn TVTopShelfItem::image_url_for_traits(Self, @Objc2Runtime.Bitflags[TVTopShelfItemImageTraits]) -> @Foundation.NSURL?
+pub fn TVTopShelfItem::init(Self) -> Self
+pub fn[S : @Foundation.ToNSString] TVTopShelfItem::init_with_identifier(Self, S) -> Self
+pub fn TVTopShelfItem::initialize() -> Unit
+pub fn TVTopShelfItem::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn TVTopShelfItem::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn TVTopShelfItem::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] TVTopShelfItem::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn TVTopShelfItem::load() -> Unit
+pub fn TVTopShelfItem::new() -> Self
+pub fn[S : @Foundation.ToNSString] TVTopShelfItem::new_with_identifier(S) -> Self
+pub fn TVTopShelfItem::not_equal(Self, Self) -> Bool
+pub fn TVTopShelfItem::output(Self, &Logger) -> Unit
+pub fn TVTopShelfItem::play_action(Self) -> TVTopShelfAction?
+pub fn TVTopShelfItem::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn TVTopShelfItem::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn TVTopShelfItem::set_display_action(Self, TVTopShelfAction?) -> Unit
+pub fn TVTopShelfItem::set_expiration_date(Self, @Foundation.NSDate?) -> Unit
+pub fn TVTopShelfItem::set_image_url(Self, image_url? : @Foundation.NSURL, for_traits? : @Objc2Runtime.Bitflags[TVTopShelfItemImageTraits]) -> Unit
+pub fn TVTopShelfItem::set_play_action(Self, TVTopShelfAction?) -> Unit
+pub fn TVTopShelfItem::set_version(Int64) -> Unit
+pub fn TVTopShelfItem::static_class() -> @Objc2Runtime.Class?
+pub fn TVTopShelfItem::superclass() -> @Objc2Runtime.Class
+pub fn TVTopShelfItem::tap(Self, (Self) -> Unit) -> Self
+pub fn TVTopShelfItem::to_string(Self) -> String
+pub fn TVTopShelfItem::use_stored_accessor() -> Bool
+pub fn TVTopShelfItem::version() -> Int64
+pub impl Eq for TVTopShelfItem
+pub impl Hash for TVTopShelfItem
+pub impl Show for TVTopShelfItem
+pub impl @Foundation.IsNSObject for TVTopShelfItem
+pub impl @Objc2Runtime.ObjCObject for TVTopShelfItem
+pub impl IsTVTopShelfItem for TVTopShelfItem
+pub impl IsTVTopShelfObject for TVTopShelfItem
+
+pub struct TVTopShelfItemCollection(@Objc2Runtime.Object)
+pub fn TVTopShelfItemCollection::access_instance_variables_directly() -> Bool
+pub fn TVTopShelfItemCollection::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn TVTopShelfItemCollection::alloc() -> Self
+pub fn TVTopShelfItemCollection::as_nsobject(Self) -> @Foundation.NSObject
+pub fn TVTopShelfItemCollection::as_object(Self) -> @Objc2Runtime.Object
+pub fn TVTopShelfItemCollection::as_tvtopshelfitemcollection(Self) -> Self
+pub fn TVTopShelfItemCollection::as_tvtopshelfobject(Self) -> TVTopShelfObject
+pub fn[S : @Foundation.ToNSString] TVTopShelfItemCollection::automatically_notifies_observers_for_key(S) -> Bool
+pub fn TVTopShelfItemCollection::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn TVTopShelfItemCollection::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] TVTopShelfItemCollection::cast(S) -> Self?
+pub fn TVTopShelfItemCollection::class() -> @Objc2Runtime.Class
+pub fn TVTopShelfItemCollection::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn TVTopShelfItemCollection::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn TVTopShelfItemCollection::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn TVTopShelfItemCollection::debug_description() -> String?
+pub fn TVTopShelfItemCollection::description() -> String?
+pub fn TVTopShelfItemCollection::equal(Self, Self) -> Bool
+pub fn TVTopShelfItemCollection::from_object(@Objc2Runtime.Object) -> Self
+pub fn TVTopShelfItemCollection::hash() -> UInt64
+pub fn TVTopShelfItemCollection::hash_combine(Self, Hasher) -> Unit
+pub fn TVTopShelfItemCollection::init(Self) -> Self
+pub fn TVTopShelfItemCollection::init_with_items(Self, @Foundation.NSArrayOf[TVTopShelfItem]) -> Self
+pub fn TVTopShelfItemCollection::initialize() -> Unit
+pub fn TVTopShelfItemCollection::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn TVTopShelfItemCollection::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn TVTopShelfItemCollection::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn TVTopShelfItemCollection::items(Self) -> @Foundation.NSArrayOf[TVTopShelfItem]
+pub fn[S : @Foundation.ToNSString] TVTopShelfItemCollection::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn TVTopShelfItemCollection::load() -> Unit
+pub fn TVTopShelfItemCollection::new() -> Self
+pub fn TVTopShelfItemCollection::new_with_items(@Foundation.NSArrayOf[TVTopShelfItem]) -> Self
+pub fn TVTopShelfItemCollection::not_equal(Self, Self) -> Bool
+pub fn TVTopShelfItemCollection::output(Self, &Logger) -> Unit
+pub fn TVTopShelfItemCollection::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn TVTopShelfItemCollection::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn TVTopShelfItemCollection::set_version(Int64) -> Unit
+pub fn TVTopShelfItemCollection::static_class() -> @Objc2Runtime.Class?
+pub fn TVTopShelfItemCollection::superclass() -> @Objc2Runtime.Class
+pub fn TVTopShelfItemCollection::tap(Self, (Self) -> Unit) -> Self
+pub fn TVTopShelfItemCollection::to_string(Self) -> String
+pub fn TVTopShelfItemCollection::use_stored_accessor() -> Bool
+pub fn TVTopShelfItemCollection::version() -> Int64
+pub impl Eq for TVTopShelfItemCollection
+pub impl Hash for TVTopShelfItemCollection
+pub impl Show for TVTopShelfItemCollection
+pub impl @Foundation.IsNSObject for TVTopShelfItemCollection
+pub impl @Objc2Runtime.ObjCObject for TVTopShelfItemCollection
+pub impl IsTVTopShelfItemCollection for TVTopShelfItemCollection
+pub impl IsTVTopShelfObject for TVTopShelfItemCollection
+
+pub enum TVTopShelfItemImageTraits {
+}
+pub fn TVTopShelfItemImageTraits::screen_scale1x() -> @Objc2Runtime.Bitflags[Self]
+pub fn TVTopShelfItemImageTraits::screen_scale2x() -> @Objc2Runtime.Bitflags[Self]
+
+pub struct TVTopShelfNamedAttribute(@Objc2Runtime.Object)
+pub fn TVTopShelfNamedAttribute::access_instance_variables_directly() -> Bool
+pub fn TVTopShelfNamedAttribute::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn TVTopShelfNamedAttribute::alloc() -> Self
+pub fn TVTopShelfNamedAttribute::as_nsobject(Self) -> @Foundation.NSObject
+pub fn TVTopShelfNamedAttribute::as_object(Self) -> @Objc2Runtime.Object
+pub fn TVTopShelfNamedAttribute::as_tvtopshelfnamedattribute(Self) -> Self
+pub fn[S : @Foundation.ToNSString] TVTopShelfNamedAttribute::automatically_notifies_observers_for_key(S) -> Bool
+pub fn TVTopShelfNamedAttribute::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn TVTopShelfNamedAttribute::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] TVTopShelfNamedAttribute::cast(S) -> Self?
+pub fn TVTopShelfNamedAttribute::class() -> @Objc2Runtime.Class
+pub fn TVTopShelfNamedAttribute::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn TVTopShelfNamedAttribute::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn TVTopShelfNamedAttribute::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn TVTopShelfNamedAttribute::debug_description() -> String?
+pub fn TVTopShelfNamedAttribute::description() -> String?
+pub fn TVTopShelfNamedAttribute::equal(Self, Self) -> Bool
+pub fn TVTopShelfNamedAttribute::from_object(@Objc2Runtime.Object) -> Self
+pub fn TVTopShelfNamedAttribute::hash() -> UInt64
+pub fn TVTopShelfNamedAttribute::hash_combine(Self, Hasher) -> Unit
+pub fn[S : @Foundation.ToNSString] TVTopShelfNamedAttribute::init_with_name(Self, S, values~ : @Foundation.NSArrayOf[@Foundation.NSString]) -> Self
+pub fn TVTopShelfNamedAttribute::initialize() -> Unit
+pub fn TVTopShelfNamedAttribute::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn TVTopShelfNamedAttribute::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn TVTopShelfNamedAttribute::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] TVTopShelfNamedAttribute::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn TVTopShelfNamedAttribute::load() -> Unit
+pub fn TVTopShelfNamedAttribute::name(Self) -> String
+pub fn[S : @Foundation.ToNSString] TVTopShelfNamedAttribute::new_with_name(S, values~ : @Foundation.NSArrayOf[@Foundation.NSString]) -> Self
+pub fn TVTopShelfNamedAttribute::not_equal(Self, Self) -> Bool
+pub fn TVTopShelfNamedAttribute::output(Self, &Logger) -> Unit
+pub fn TVTopShelfNamedAttribute::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn TVTopShelfNamedAttribute::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn TVTopShelfNamedAttribute::set_version(Int64) -> Unit
+pub fn TVTopShelfNamedAttribute::static_class() -> @Objc2Runtime.Class?
+pub fn TVTopShelfNamedAttribute::superclass() -> @Objc2Runtime.Class
+pub fn TVTopShelfNamedAttribute::tap(Self, (Self) -> Unit) -> Self
+pub fn TVTopShelfNamedAttribute::to_string(Self) -> String
+pub fn TVTopShelfNamedAttribute::use_stored_accessor() -> Bool
+pub fn TVTopShelfNamedAttribute::values(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn TVTopShelfNamedAttribute::version() -> Int64
+pub impl Eq for TVTopShelfNamedAttribute
+pub impl Hash for TVTopShelfNamedAttribute
+pub impl Show for TVTopShelfNamedAttribute
+pub impl @Foundation.IsNSObject for TVTopShelfNamedAttribute
+pub impl @Objc2Runtime.ObjCObject for TVTopShelfNamedAttribute
+pub impl IsTVTopShelfNamedAttribute for TVTopShelfNamedAttribute
+
+pub struct TVTopShelfObject(@Objc2Runtime.Object)
+pub fn TVTopShelfObject::access_instance_variables_directly() -> Bool
+pub fn TVTopShelfObject::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn TVTopShelfObject::alloc() -> Self
+pub fn TVTopShelfObject::as_nsobject(Self) -> @Foundation.NSObject
+pub fn TVTopShelfObject::as_object(Self) -> @Objc2Runtime.Object
+pub fn TVTopShelfObject::as_tvtopshelfobject(Self) -> Self
+pub fn[S : @Foundation.ToNSString] TVTopShelfObject::automatically_notifies_observers_for_key(S) -> Bool
+pub fn TVTopShelfObject::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn TVTopShelfObject::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] TVTopShelfObject::cast(S) -> Self?
+pub fn TVTopShelfObject::class() -> @Objc2Runtime.Class
+pub fn TVTopShelfObject::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn TVTopShelfObject::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn TVTopShelfObject::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn TVTopShelfObject::debug_description() -> String?
+pub fn TVTopShelfObject::description() -> String?
+pub fn TVTopShelfObject::equal(Self, Self) -> Bool
+pub fn TVTopShelfObject::from_object(@Objc2Runtime.Object) -> Self
+pub fn TVTopShelfObject::hash() -> UInt64
+pub fn TVTopShelfObject::hash_combine(Self, Hasher) -> Unit
+pub fn TVTopShelfObject::initialize() -> Unit
+pub fn TVTopShelfObject::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn TVTopShelfObject::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn TVTopShelfObject::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] TVTopShelfObject::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn TVTopShelfObject::load() -> Unit
+pub fn TVTopShelfObject::not_equal(Self, Self) -> Bool
+pub fn TVTopShelfObject::output(Self, &Logger) -> Unit
+pub fn TVTopShelfObject::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn TVTopShelfObject::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn TVTopShelfObject::set_title(Self, @Foundation.NSString?) -> Unit
+pub fn TVTopShelfObject::set_version(Int64) -> Unit
+pub fn TVTopShelfObject::static_class() -> @Objc2Runtime.Class?
+pub fn TVTopShelfObject::superclass() -> @Objc2Runtime.Class
+pub fn TVTopShelfObject::tap(Self, (Self) -> Unit) -> Self
+pub fn TVTopShelfObject::title(Self) -> String?
+pub fn TVTopShelfObject::to_string(Self) -> String
+pub fn TVTopShelfObject::use_stored_accessor() -> Bool
+pub fn TVTopShelfObject::version() -> Int64
+pub impl Eq for TVTopShelfObject
+pub impl Hash for TVTopShelfObject
+pub impl Show for TVTopShelfObject
+pub impl @Foundation.IsNSObject for TVTopShelfObject
+pub impl @Objc2Runtime.ObjCObject for TVTopShelfObject
+pub impl IsTVTopShelfObject for TVTopShelfObject
+
+pub struct TVTopShelfProvider(@Objc2Runtime.Object)
+pub fn TVTopShelfProvider::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn TVTopShelfProvider::as_object(Self) -> @Objc2Runtime.Object
+pub fn TVTopShelfProvider::as_tvtopshelfprovider(Self) -> Self
+pub fn[S : @Objc2Runtime.ObjCObject] TVTopShelfProvider::cast(S) -> Self?
+pub fn TVTopShelfProvider::equal(Self, Self) -> Bool
+pub fn TVTopShelfProvider::from_object(@Objc2Runtime.Object) -> Self
+pub fn TVTopShelfProvider::hash(Self) -> Int32
+pub fn TVTopShelfProvider::hash_combine(Self, Hasher) -> Unit
+pub fn TVTopShelfProvider::not_equal(Self, Self) -> Bool
+pub fn TVTopShelfProvider::on_top_shelf_items(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSArray?) -> @Objc2Runtime.ClassDecl
+pub fn TVTopShelfProvider::on_top_shelf_style(@Objc2Runtime.ClassDecl, (Self) -> TVTopShelfContentStyle) -> @Objc2Runtime.ClassDecl
+pub fn TVTopShelfProvider::output(Self, &Logger) -> Unit
+pub fn TVTopShelfProvider::static_class() -> @Objc2Runtime.Class?
+pub fn TVTopShelfProvider::tap(Self, (Self) -> Unit) -> Self
+pub fn TVTopShelfProvider::to_string(Self) -> String
+pub fn TVTopShelfProvider::top_shelf_items(Self) -> @Foundation.NSArrayOf[TVContentItem]
+pub fn TVTopShelfProvider::top_shelf_style(Self) -> TVTopShelfContentStyle
+pub impl Eq for TVTopShelfProvider
+pub impl Hash for TVTopShelfProvider
+pub impl Show for TVTopShelfProvider
+pub impl @Objc2Runtime.ObjCObject for TVTopShelfProvider
+pub impl IsTVTopShelfProvider for TVTopShelfProvider
+
+pub struct TVTopShelfSectionedContent(@Objc2Runtime.Object)
+pub fn TVTopShelfSectionedContent::access_instance_variables_directly() -> Bool
+pub fn TVTopShelfSectionedContent::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn TVTopShelfSectionedContent::alloc() -> Self
+pub fn TVTopShelfSectionedContent::as_nsobject(Self) -> @Foundation.NSObject
+pub fn TVTopShelfSectionedContent::as_object(Self) -> @Objc2Runtime.Object
+pub fn TVTopShelfSectionedContent::as_tvtopshelfsectionedcontent(Self) -> Self
+pub fn[S : @Foundation.ToNSString] TVTopShelfSectionedContent::automatically_notifies_observers_for_key(S) -> Bool
+pub fn TVTopShelfSectionedContent::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn TVTopShelfSectionedContent::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] TVTopShelfSectionedContent::cast(S) -> Self?
+pub fn TVTopShelfSectionedContent::class() -> @Objc2Runtime.Class
+pub fn TVTopShelfSectionedContent::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn TVTopShelfSectionedContent::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn TVTopShelfSectionedContent::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn TVTopShelfSectionedContent::debug_description() -> String?
+pub fn TVTopShelfSectionedContent::description() -> String?
+pub fn TVTopShelfSectionedContent::equal(Self, Self) -> Bool
+pub fn TVTopShelfSectionedContent::from_object(@Objc2Runtime.Object) -> Self
+pub fn TVTopShelfSectionedContent::hash() -> UInt64
+pub fn TVTopShelfSectionedContent::hash_combine(Self, Hasher) -> Unit
+pub fn TVTopShelfSectionedContent::image_size_for_image_shape(TVTopShelfSectionedItemImageShape) -> @CoreFoundation.CGSize
+pub fn TVTopShelfSectionedContent::init_with_sections(Self, @Foundation.NSArray) -> Self
+pub fn TVTopShelfSectionedContent::initialize() -> Unit
+pub fn TVTopShelfSectionedContent::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn TVTopShelfSectionedContent::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn TVTopShelfSectionedContent::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] TVTopShelfSectionedContent::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn TVTopShelfSectionedContent::load() -> Unit
+pub fn TVTopShelfSectionedContent::new_with_sections(@Foundation.NSArray) -> Self
+pub fn TVTopShelfSectionedContent::not_equal(Self, Self) -> Bool
+pub fn TVTopShelfSectionedContent::output(Self, &Logger) -> Unit
+pub fn TVTopShelfSectionedContent::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn TVTopShelfSectionedContent::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn TVTopShelfSectionedContent::sections(Self) -> @Foundation.NSArray
+pub fn TVTopShelfSectionedContent::set_version(Int64) -> Unit
+pub fn TVTopShelfSectionedContent::static_class() -> @Objc2Runtime.Class?
+pub fn TVTopShelfSectionedContent::superclass() -> @Objc2Runtime.Class
+pub fn TVTopShelfSectionedContent::tap(Self, (Self) -> Unit) -> Self
+pub fn TVTopShelfSectionedContent::to_string(Self) -> String
+pub fn TVTopShelfSectionedContent::use_stored_accessor() -> Bool
+pub fn TVTopShelfSectionedContent::version() -> Int64
+pub impl Eq for TVTopShelfSectionedContent
+pub impl Hash for TVTopShelfSectionedContent
+pub impl Show for TVTopShelfSectionedContent
+pub impl @Foundation.IsNSObject for TVTopShelfSectionedContent
+pub impl @Objc2Runtime.ObjCObject for TVTopShelfSectionedContent
+pub impl IsTVTopShelfSectionedContent for TVTopShelfSectionedContent
+
+pub struct TVTopShelfSectionedItem(@Objc2Runtime.Object)
+pub fn TVTopShelfSectionedItem::access_instance_variables_directly() -> Bool
+pub fn TVTopShelfSectionedItem::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn TVTopShelfSectionedItem::alloc() -> Self
+pub fn TVTopShelfSectionedItem::as_nsobject(Self) -> @Foundation.NSObject
+pub fn TVTopShelfSectionedItem::as_object(Self) -> @Objc2Runtime.Object
+pub fn TVTopShelfSectionedItem::as_tvtopshelfitem(Self) -> TVTopShelfItem
+pub fn TVTopShelfSectionedItem::as_tvtopshelfobject(Self) -> TVTopShelfObject
+pub fn TVTopShelfSectionedItem::as_tvtopshelfsectioneditem(Self) -> Self
+pub fn[S : @Foundation.ToNSString] TVTopShelfSectionedItem::automatically_notifies_observers_for_key(S) -> Bool
+pub fn TVTopShelfSectionedItem::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn TVTopShelfSectionedItem::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] TVTopShelfSectionedItem::cast(S) -> Self?
+pub fn TVTopShelfSectionedItem::class() -> @Objc2Runtime.Class
+pub fn TVTopShelfSectionedItem::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn TVTopShelfSectionedItem::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn TVTopShelfSectionedItem::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn TVTopShelfSectionedItem::debug_description() -> String?
+pub fn TVTopShelfSectionedItem::description() -> String?
+pub fn TVTopShelfSectionedItem::equal(Self, Self) -> Bool
+pub fn TVTopShelfSectionedItem::from_object(@Objc2Runtime.Object) -> Self
+pub fn TVTopShelfSectionedItem::hash() -> UInt64
+pub fn TVTopShelfSectionedItem::hash_combine(Self, Hasher) -> Unit
+pub fn TVTopShelfSectionedItem::image_shape(Self) -> TVTopShelfSectionedItemImageShape
+pub fn TVTopShelfSectionedItem::init(Self) -> Self
+pub fn[S : @Foundation.ToNSString] TVTopShelfSectionedItem::init_with_identifier(Self, S) -> Self
+pub fn TVTopShelfSectionedItem::initialize() -> Unit
+pub fn TVTopShelfSectionedItem::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn TVTopShelfSectionedItem::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn TVTopShelfSectionedItem::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] TVTopShelfSectionedItem::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn TVTopShelfSectionedItem::load() -> Unit
+pub fn TVTopShelfSectionedItem::new() -> Self
+pub fn[S : @Foundation.ToNSString] TVTopShelfSectionedItem::new_with_identifier(S) -> Self
+pub fn TVTopShelfSectionedItem::not_equal(Self, Self) -> Bool
+pub fn TVTopShelfSectionedItem::output(Self, &Logger) -> Unit
+pub fn TVTopShelfSectionedItem::playback_progress(Self) -> Double
+pub fn TVTopShelfSectionedItem::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn TVTopShelfSectionedItem::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn TVTopShelfSectionedItem::set_image_shape(Self, TVTopShelfSectionedItemImageShape) -> Unit
+pub fn TVTopShelfSectionedItem::set_playback_progress(Self, Double) -> Unit
+pub fn TVTopShelfSectionedItem::set_version(Int64) -> Unit
+pub fn TVTopShelfSectionedItem::static_class() -> @Objc2Runtime.Class?
+pub fn TVTopShelfSectionedItem::superclass() -> @Objc2Runtime.Class
+pub fn TVTopShelfSectionedItem::tap(Self, (Self) -> Unit) -> Self
+pub fn TVTopShelfSectionedItem::to_string(Self) -> String
+pub fn TVTopShelfSectionedItem::use_stored_accessor() -> Bool
+pub fn TVTopShelfSectionedItem::version() -> Int64
+pub impl Eq for TVTopShelfSectionedItem
+pub impl Hash for TVTopShelfSectionedItem
+pub impl Show for TVTopShelfSectionedItem
+pub impl @Foundation.IsNSObject for TVTopShelfSectionedItem
+pub impl @Objc2Runtime.ObjCObject for TVTopShelfSectionedItem
+pub impl IsTVTopShelfItem for TVTopShelfSectionedItem
+pub impl IsTVTopShelfObject for TVTopShelfSectionedItem
+pub impl IsTVTopShelfSectionedItem for TVTopShelfSectionedItem
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct TVTopShelfSectionedItemImageShape(Int64)
+pub fn TVTopShelfSectionedItemImageShape::compare(Self, Self) -> Int32
+pub fn TVTopShelfSectionedItemImageShape::equal(Self, Self) -> Bool
+pub fn TVTopShelfSectionedItemImageShape::from_raw(Int64) -> Self
+pub fn TVTopShelfSectionedItemImageShape::hash(Self) -> Int32
+pub fn TVTopShelfSectionedItemImageShape::hash_combine(Self, Hasher) -> Unit
+pub fn TVTopShelfSectionedItemImageShape::hdtv() -> Self
+pub fn TVTopShelfSectionedItemImageShape::not_equal(Self, Self) -> Bool
+pub fn TVTopShelfSectionedItemImageShape::op_ge(Self, Self) -> Bool
+pub fn TVTopShelfSectionedItemImageShape::op_gt(Self, Self) -> Bool
+pub fn TVTopShelfSectionedItemImageShape::op_le(Self, Self) -> Bool
+pub fn TVTopShelfSectionedItemImageShape::op_lt(Self, Self) -> Bool
+pub fn TVTopShelfSectionedItemImageShape::output(Self, &Logger) -> Unit
+pub fn TVTopShelfSectionedItemImageShape::poster() -> Self
+pub fn TVTopShelfSectionedItemImageShape::square() -> Self
+pub fn TVTopShelfSectionedItemImageShape::to_raw(Self) -> Int64
+pub fn TVTopShelfSectionedItemImageShape::to_repr(Self) -> @debug.Repr
+pub fn TVTopShelfSectionedItemImageShape::to_string(Self) -> String
+pub impl Show for TVTopShelfSectionedItemImageShape
+pub impl @Objc2Runtime.CEnum for TVTopShelfSectionedItemImageShape
+
+pub struct TVUserManager(@Objc2Runtime.Object)
+pub fn TVUserManager::access_instance_variables_directly() -> Bool
+pub fn TVUserManager::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn TVUserManager::alloc() -> Self
+pub fn TVUserManager::as_nsobject(Self) -> @Foundation.NSObject
+pub fn TVUserManager::as_object(Self) -> @Objc2Runtime.Object
+pub fn TVUserManager::as_tvusermanager(Self) -> Self
+pub fn[S : @Foundation.ToNSString] TVUserManager::automatically_notifies_observers_for_key(S) -> Bool
+pub fn TVUserManager::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn TVUserManager::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] TVUserManager::cast(S) -> Self?
+pub fn TVUserManager::class() -> @Objc2Runtime.Class
+pub fn TVUserManager::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn TVUserManager::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn TVUserManager::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn TVUserManager::current_user_identifier(Self) -> String?
+pub fn TVUserManager::debug_description() -> String?
+pub fn TVUserManager::description() -> String?
+pub fn TVUserManager::equal(Self, Self) -> Bool
+pub fn TVUserManager::from_object(@Objc2Runtime.Object) -> Self
+pub fn TVUserManager::hash() -> UInt64
+pub fn TVUserManager::hash_combine(Self, Hasher) -> Unit
+pub fn TVUserManager::init(Self) -> Self
+pub fn TVUserManager::initialize() -> Unit
+pub fn TVUserManager::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn TVUserManager::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn TVUserManager::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] TVUserManager::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn TVUserManager::load() -> Unit
+pub fn TVUserManager::new() -> Self
+pub fn TVUserManager::not_equal(Self, Self) -> Bool
+pub fn TVUserManager::output(Self, &Logger) -> Unit
+pub fn TVUserManager::present_profile_preference_panel_with_current_settings(Self, @Foundation.NSDictionaryOf[@Foundation.NSString, TVAppProfileDescriptor], available_profiles~ : @Foundation.NSArrayOf[TVAppProfileDescriptor], completion~ : (@Foundation.NSDictionary) -> Unit) -> Unit
+pub async fn TVUserManager::present_profile_preference_panel_with_current_settings_async(Self, @Foundation.NSDictionaryOf[@Foundation.NSString, TVAppProfileDescriptor], available_profiles~ : @Foundation.NSArrayOf[TVAppProfileDescriptor]) -> @Foundation.NSDictionary? raise @Objc2Runtime.CocoaError
+pub fn TVUserManager::present_profile_preference_panel_with_current_settings_raw(Self, @Foundation.NSDictionaryOf[@Foundation.NSString, TVAppProfileDescriptor], available_profiles~ : @Foundation.NSArrayOf[TVAppProfileDescriptor], completion~ : @Objc2Runtime.Block) -> Unit
+pub fn TVUserManager::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn TVUserManager::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn TVUserManager::set_user_identifiers_for_current_profile(Self, @Foundation.NSArrayOf[@Foundation.NSString]) -> Unit
+pub fn TVUserManager::set_version(Int64) -> Unit
+pub fn TVUserManager::should_store_preference_for_current_user_to_profile(Self, TVAppProfileDescriptor, (Bool) -> Unit) -> Unit
+pub async fn TVUserManager::should_store_preference_for_current_user_to_profile_async(Self, TVAppProfileDescriptor) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TVUserManager::should_store_preference_for_current_user_to_profile_raw(Self, TVAppProfileDescriptor, @Objc2Runtime.Block) -> Unit
+pub fn TVUserManager::should_store_preferences_for_current_user(Self) -> Bool
+pub fn TVUserManager::static_class() -> @Objc2Runtime.Class?
+pub fn TVUserManager::superclass() -> @Objc2Runtime.Class
+pub fn TVUserManager::tap(Self, (Self) -> Unit) -> Self
+pub fn TVUserManager::to_string(Self) -> String
+pub fn TVUserManager::use_stored_accessor() -> Bool
+pub fn TVUserManager::user_identifiers_for_current_profile(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn TVUserManager::version() -> Int64
+pub impl Eq for TVUserManager
+pub impl Hash for TVUserManager
+pub impl Show for TVUserManager
+pub impl @Foundation.IsNSObject for TVUserManager
+pub impl @Objc2Runtime.ObjCObject for TVUserManager
+pub impl IsTVUserManager for TVUserManager
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Foundation {type NSObject}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsTVAppProfileDescriptor {
+  fn as_tvappprofiledescriptor(Self) -> TVAppProfileDescriptor
+}
+
+pub(open) trait IsTVContentIdentifier {
+  fn as_tvcontentidentifier(Self) -> TVContentIdentifier
+}
+
+pub(open) trait IsTVContentItem {
+  fn as_tvcontentitem(Self) -> TVContentItem
+}
+
+pub(open) trait IsTVTopShelfAction {
+  fn as_tvtopshelfaction(Self) -> TVTopShelfAction
+}
+
+pub(open) trait IsTVTopShelfCarouselContent {
+  fn as_tvtopshelfcarouselcontent(Self) -> TVTopShelfCarouselContent
+}
+
+pub(open) trait IsTVTopShelfCarouselItem {
+  fn as_tvtopshelfcarouselitem(Self) -> TVTopShelfCarouselItem
+}
+
+pub(open) trait IsTVTopShelfContentProvider {
+  fn as_tvtopshelfcontentprovider(Self) -> TVTopShelfContentProvider
+}
+
+pub(open) trait IsTVTopShelfInsetContent {
+  fn as_tvtopshelfinsetcontent(Self) -> TVTopShelfInsetContent
+}
+
+pub(open) trait IsTVTopShelfItem {
+  fn as_tvtopshelfitem(Self) -> TVTopShelfItem
+}
+
+pub(open) trait IsTVTopShelfItemCollection {
+  fn as_tvtopshelfitemcollection(Self) -> TVTopShelfItemCollection
+}
+
+pub(open) trait IsTVTopShelfNamedAttribute {
+  fn as_tvtopshelfnamedattribute(Self) -> TVTopShelfNamedAttribute
+}
+
+pub(open) trait IsTVTopShelfObject {
+  fn as_tvtopshelfobject(Self) -> TVTopShelfObject
+}
+
+pub(open) trait IsTVTopShelfProvider {
+  fn as_tvtopshelfprovider(Self) -> TVTopShelfProvider
+}
+
+pub(open) trait IsTVTopShelfSectionedContent {
+  fn as_tvtopshelfsectionedcontent(Self) -> TVTopShelfSectionedContent
+}
+
+pub(open) trait IsTVTopShelfSectionedItem {
+  fn as_tvtopshelfsectioneditem(Self) -> TVTopShelfSectionedItem
+}
+
+pub(open) trait IsTVUserManager {
+  fn as_tvusermanager(Self) -> TVUserManager
+}

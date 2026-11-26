@@ -1,0 +1,1860 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/EventKit"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/objc2/AppKit",
+  "opraying/objc2/CoreGraphics",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/MapKit",
+  "opraying/objc2/Objc2Runtime",
+}
+
+// Values
+pub const EKAlarmProximityEnter : Int64 = 1
+
+pub const EKAlarmProximityLeave : Int64 = 2
+
+pub const EKAlarmProximityNone : Int64 = 0
+
+pub const EKAlarmTypeAudio : Int64 = 1
+
+pub const EKAlarmTypeDisplay : Int64 = 0
+
+pub const EKAlarmTypeEmail : Int64 = 3
+
+pub const EKAlarmTypeProcedure : Int64 = 2
+
+pub const EKAuthorizationStatusAuthorized : Int64 = 3
+
+pub const EKAuthorizationStatusDenied : Int64 = 2
+
+pub const EKAuthorizationStatusFullAccess : Int64 = 3
+
+pub const EKAuthorizationStatusNotDetermined : Int64 = 0
+
+pub const EKAuthorizationStatusRestricted : Int64 = 1
+
+pub const EKAuthorizationStatusWriteOnly : Int64 = 4
+
+pub const EKCalendarTypeBirthday : Int64 = 4
+
+pub const EKCalendarTypeCalDAV : Int64 = 1
+
+pub const EKCalendarTypeExchange : Int64 = 2
+
+pub const EKCalendarTypeLocal : Int64 = 0
+
+pub const EKCalendarTypeSubscription : Int64 = 3
+
+pub const EKEntityTypeEvent : UInt64 = 0
+
+pub const EKEntityTypeReminder : UInt64 = 1
+
+pub const EKErrorAlarmGreaterThanRecurrence : Int64 = 8
+
+pub const EKErrorAlarmProximityNotSupported : Int64 = 21
+
+pub const EKErrorCalendarDoesNotAllowEvents : Int64 = 22
+
+pub const EKErrorCalendarDoesNotAllowReminders : Int64 = 23
+
+pub const EKErrorCalendarHasNoSource : Int64 = 14
+
+pub const EKErrorCalendarIsImmutable : Int64 = 16
+
+pub const EKErrorCalendarReadOnly : Int64 = 6
+
+pub const EKErrorCalendarSourceCannotBeModified : Int64 = 15
+
+pub const EKErrorDatesInverted : Int64 = 4
+
+pub const EKErrorDurationGreaterThanRecurrence : Int64 = 7
+
+pub const EKErrorEventNotMutable : Int64 = 0
+
+pub const EKErrorEventStoreNotAuthorized : Int64 = 29
+
+pub const EKErrorInternalFailure : Int64 = 5
+
+pub const EKErrorInvalidEntityType : Int64 = 27
+
+pub const EKErrorInvalidInviteReplyCalendar : Int64 = 31
+
+pub const EKErrorInvalidSpan : Int64 = 13
+
+pub const EKErrorInvitesCannotBeMoved : Int64 = 12
+
+pub const EKErrorLast : Int64 = 37
+
+pub const EKErrorNoCalendar : Int64 = 1
+
+pub const EKErrorNoEndDate : Int64 = 3
+
+pub const EKErrorNoStartDate : Int64 = 2
+
+pub const EKErrorNotificationCollectionMismatch : Int64 = 34
+
+pub const EKErrorNotificationSavedWithoutCollection : Int64 = 35
+
+pub const EKErrorNotificationsCollectionFlagNotSet : Int64 = 32
+
+pub const EKErrorOSNotSupported : Int64 = 30
+
+pub const EKErrorObjectBelongsToDifferentStore : Int64 = 11
+
+pub const EKErrorPriorityIsInvalid : Int64 = 26
+
+pub const EKErrorProcedureAlarmsNotMutable : Int64 = 28
+
+pub const EKErrorRecurringReminderRequiresDueDate : Int64 = 18
+
+pub const EKErrorReminderAlarmContainsEmailOrUrl : Int64 = 36
+
+pub const EKErrorReminderLocationsNotSupported : Int64 = 20
+
+pub const EKErrorSourceDoesNotAllowCalendarAddDelete : Int64 = 17
+
+pub const EKErrorSourceDoesNotAllowEvents : Int64 = 25
+
+pub const EKErrorSourceDoesNotAllowReminders : Int64 = 24
+
+pub const EKErrorSourceMismatch : Int64 = 33
+
+pub const EKErrorStartDateCollidesWithOtherOccurrence : Int64 = 10
+
+pub const EKErrorStartDateTooFarInFuture : Int64 = 9
+
+pub const EKErrorStructuredLocationsNotSupported : Int64 = 19
+
+pub const EKEventAvailabilityBusy : Int64 = 0
+
+pub const EKEventAvailabilityFree : Int64 = 1
+
+pub const EKEventAvailabilityNotSupported : Int64 = -1
+
+pub const EKEventAvailabilityTentative : Int64 = 2
+
+pub const EKEventAvailabilityUnavailable : Int64 = 3
+
+pub const EKEventStatusCanceled : Int64 = 3
+
+pub const EKEventStatusConfirmed : Int64 = 1
+
+pub const EKEventStatusNone : Int64 = 0
+
+pub const EKEventStatusTentative : Int64 = 2
+
+pub const EKFriday : Int64 = 6
+
+pub const EKMonday : Int64 = 2
+
+pub const EKParticipantRoleChair : Int64 = 3
+
+pub const EKParticipantRoleNonParticipant : Int64 = 4
+
+pub const EKParticipantRoleOptional : Int64 = 2
+
+pub const EKParticipantRoleRequired : Int64 = 1
+
+pub const EKParticipantRoleUnknown : Int64 = 0
+
+pub const EKParticipantScheduleStatusCannotDeliver : Int64 = 7
+
+pub const EKParticipantScheduleStatusDelivered : Int64 = 3
+
+pub const EKParticipantScheduleStatusDeliveryFailed : Int64 = 6
+
+pub const EKParticipantScheduleStatusNoPrivileges : Int64 = 5
+
+pub const EKParticipantScheduleStatusNone : Int64 = 0
+
+pub const EKParticipantScheduleStatusPending : Int64 = 1
+
+pub const EKParticipantScheduleStatusRecipientNotAllowed : Int64 = 8
+
+pub const EKParticipantScheduleStatusRecipientNotRecognized : Int64 = 4
+
+pub const EKParticipantScheduleStatusSent : Int64 = 2
+
+pub const EKParticipantStatusAccepted : Int64 = 2
+
+pub const EKParticipantStatusCompleted : Int64 = 6
+
+pub const EKParticipantStatusDeclined : Int64 = 3
+
+pub const EKParticipantStatusDelegated : Int64 = 5
+
+pub const EKParticipantStatusInProcess : Int64 = 7
+
+pub const EKParticipantStatusPending : Int64 = 1
+
+pub const EKParticipantStatusTentative : Int64 = 4
+
+pub const EKParticipantStatusUnknown : Int64 = 0
+
+pub const EKParticipantTypeGroup : Int64 = 4
+
+pub const EKParticipantTypePerson : Int64 = 1
+
+pub const EKParticipantTypeResource : Int64 = 3
+
+pub const EKParticipantTypeRoom : Int64 = 2
+
+pub const EKParticipantTypeUnknown : Int64 = 0
+
+pub const EKRecurrenceFrequencyDaily : Int64 = 0
+
+pub const EKRecurrenceFrequencyMonthly : Int64 = 2
+
+pub const EKRecurrenceFrequencyWeekly : Int64 = 1
+
+pub const EKRecurrenceFrequencyYearly : Int64 = 3
+
+pub const EKReminderPriorityHigh : UInt64 = 1
+
+pub const EKReminderPriorityLow : UInt64 = 9
+
+pub const EKReminderPriorityMedium : UInt64 = 5
+
+pub const EKReminderPriorityNone : UInt64 = 0
+
+pub const EKSaturday : Int64 = 7
+
+pub const EKSourceTypeBirthdays : Int64 = 5
+
+pub const EKSourceTypeCalDAV : Int64 = 2
+
+pub const EKSourceTypeExchange : Int64 = 1
+
+pub const EKSourceTypeLocal : Int64 = 0
+
+pub const EKSourceTypeMobileMe : Int64 = 3
+
+pub const EKSourceTypeSubscribed : Int64 = 4
+
+pub const EKSpanFutureEvents : Int64 = 1
+
+pub const EKSpanThisEvent : Int64 = 0
+
+pub const EKSunday : Int64 = 1
+
+pub const EKThursday : Int64 = 5
+
+pub const EKTuesday : Int64 = 3
+
+pub const EKWednesday : Int64 = 4
+
+pub const EKWeekdayFriday : Int64 = 6
+
+pub const EKWeekdayMonday : Int64 = 2
+
+pub const EKWeekdaySaturday : Int64 = 7
+
+pub const EKWeekdaySunday : Int64 = 1
+
+pub const EKWeekdayThursday : Int64 = 5
+
+pub const EKWeekdayTuesday : Int64 = 3
+
+pub const EKWeekdayWednesday : Int64 = 4
+
+pub fn ek_error_domain() -> String?
+
+pub fn ek_event_store_changed_notification() -> String?
+
+// Errors
+
+// Types and methods
+pub struct EKAlarm(@Objc2Runtime.Object)
+pub fn EKAlarm::absolute_date(Self) -> @Foundation.NSDate?
+pub fn EKAlarm::access_instance_variables_directly() -> Bool
+pub fn EKAlarm::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn EKAlarm::alarm_with_absolute_date(@Foundation.NSDate) -> Self
+pub fn EKAlarm::alarm_with_relative_offset(Double) -> Self
+pub fn EKAlarm::alloc() -> Self
+pub fn EKAlarm::as_ekalarm(Self) -> Self
+pub fn EKAlarm::as_ekobject(Self) -> EKObject
+pub fn EKAlarm::as_nsobject(Self) -> @Foundation.NSObject
+pub fn EKAlarm::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] EKAlarm::automatically_notifies_observers_for_key(S) -> Bool
+pub fn EKAlarm::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn EKAlarm::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] EKAlarm::cast(S) -> Self?
+pub fn EKAlarm::class() -> @Objc2Runtime.Class
+pub fn EKAlarm::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn EKAlarm::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn EKAlarm::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn EKAlarm::debug_description() -> String?
+pub fn EKAlarm::description() -> String?
+pub fn EKAlarm::email_address(Self) -> String?
+pub fn EKAlarm::equal(Self, Self) -> Bool
+pub fn EKAlarm::from_object(@Objc2Runtime.Object) -> Self
+pub fn EKAlarm::hash() -> UInt64
+pub fn EKAlarm::hash_combine(Self, Hasher) -> Unit
+pub fn EKAlarm::init(Self) -> Self
+pub fn EKAlarm::initialize() -> Unit
+pub fn EKAlarm::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn EKAlarm::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn EKAlarm::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] EKAlarm::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn EKAlarm::load() -> Unit
+pub fn EKAlarm::new() -> Self
+pub fn EKAlarm::not_equal(Self, Self) -> Bool
+pub fn EKAlarm::output(Self, &Logger) -> Unit
+pub fn EKAlarm::proximity(Self) -> EKAlarmProximity
+pub fn EKAlarm::relative_offset(Self) -> Double
+pub fn EKAlarm::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn EKAlarm::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn EKAlarm::set_absolute_date(Self, @Foundation.NSDate?) -> Unit
+pub fn EKAlarm::set_email_address(Self, @Foundation.NSString?) -> Unit
+pub fn[S : @Foundation.ToNSString] EKAlarm::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn EKAlarm::set_proximity(Self, EKAlarmProximity) -> Unit
+pub fn EKAlarm::set_relative_offset(Self, Double) -> Unit
+pub fn EKAlarm::set_sound_name(Self, @Foundation.NSString?) -> Unit
+pub fn EKAlarm::set_structured_location(Self, EKStructuredLocation?) -> Unit
+pub fn EKAlarm::set_url(Self, @Foundation.NSURL?) -> Unit
+pub fn EKAlarm::set_version(Int64) -> Unit
+pub fn EKAlarm::sound_name(Self) -> String?
+pub fn EKAlarm::static_class() -> @Objc2Runtime.Class?
+pub fn EKAlarm::structured_location(Self) -> EKStructuredLocation?
+pub fn EKAlarm::superclass() -> @Objc2Runtime.Class
+pub fn EKAlarm::tap(Self, (Self) -> Unit) -> Self
+pub fn EKAlarm::to_string(Self) -> String
+pub fn EKAlarm::type_(Self) -> EKAlarmType
+pub fn EKAlarm::url(Self) -> @Foundation.NSURL?
+pub fn EKAlarm::use_stored_accessor() -> Bool
+pub fn EKAlarm::version() -> Int64
+pub impl Eq for EKAlarm
+pub impl Hash for EKAlarm
+pub impl Show for EKAlarm
+pub impl IsEKAlarm for EKAlarm
+pub impl IsEKObject for EKAlarm
+pub impl @Foundation.IsNSObject for EKAlarm
+pub impl @Objc2Runtime.ObjCObject for EKAlarm
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct EKAlarmProximity(Int64)
+pub fn EKAlarmProximity::compare(Self, Self) -> Int32
+pub fn EKAlarmProximity::enter() -> Self
+pub fn EKAlarmProximity::equal(Self, Self) -> Bool
+pub fn EKAlarmProximity::from_raw(Int64) -> Self
+pub fn EKAlarmProximity::hash(Self) -> Int32
+pub fn EKAlarmProximity::hash_combine(Self, Hasher) -> Unit
+pub fn EKAlarmProximity::leave() -> Self
+pub fn EKAlarmProximity::none() -> Self
+pub fn EKAlarmProximity::not_equal(Self, Self) -> Bool
+pub fn EKAlarmProximity::op_ge(Self, Self) -> Bool
+pub fn EKAlarmProximity::op_gt(Self, Self) -> Bool
+pub fn EKAlarmProximity::op_le(Self, Self) -> Bool
+pub fn EKAlarmProximity::op_lt(Self, Self) -> Bool
+pub fn EKAlarmProximity::output(Self, &Logger) -> Unit
+pub fn EKAlarmProximity::to_raw(Self) -> Int64
+pub fn EKAlarmProximity::to_repr(Self) -> @debug.Repr
+pub fn EKAlarmProximity::to_string(Self) -> String
+pub impl Show for EKAlarmProximity
+pub impl @Objc2Runtime.CEnum for EKAlarmProximity
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct EKAlarmType(Int64)
+pub fn EKAlarmType::audio() -> Self
+pub fn EKAlarmType::compare(Self, Self) -> Int32
+pub fn EKAlarmType::display() -> Self
+pub fn EKAlarmType::email() -> Self
+pub fn EKAlarmType::equal(Self, Self) -> Bool
+pub fn EKAlarmType::from_raw(Int64) -> Self
+pub fn EKAlarmType::hash(Self) -> Int32
+pub fn EKAlarmType::hash_combine(Self, Hasher) -> Unit
+pub fn EKAlarmType::not_equal(Self, Self) -> Bool
+pub fn EKAlarmType::op_ge(Self, Self) -> Bool
+pub fn EKAlarmType::op_gt(Self, Self) -> Bool
+pub fn EKAlarmType::op_le(Self, Self) -> Bool
+pub fn EKAlarmType::op_lt(Self, Self) -> Bool
+pub fn EKAlarmType::output(Self, &Logger) -> Unit
+pub fn EKAlarmType::procedure() -> Self
+pub fn EKAlarmType::to_raw(Self) -> Int64
+pub fn EKAlarmType::to_repr(Self) -> @debug.Repr
+pub fn EKAlarmType::to_string(Self) -> String
+pub impl Show for EKAlarmType
+pub impl @Objc2Runtime.CEnum for EKAlarmType
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct EKAuthorizationStatus(Int64)
+pub fn EKAuthorizationStatus::authorized() -> Self
+pub fn EKAuthorizationStatus::compare(Self, Self) -> Int32
+pub fn EKAuthorizationStatus::denied() -> Self
+pub fn EKAuthorizationStatus::equal(Self, Self) -> Bool
+pub fn EKAuthorizationStatus::from_raw(Int64) -> Self
+pub fn EKAuthorizationStatus::full_access() -> Self
+pub fn EKAuthorizationStatus::hash(Self) -> Int32
+pub fn EKAuthorizationStatus::hash_combine(Self, Hasher) -> Unit
+pub fn EKAuthorizationStatus::not_determined() -> Self
+pub fn EKAuthorizationStatus::not_equal(Self, Self) -> Bool
+pub fn EKAuthorizationStatus::op_ge(Self, Self) -> Bool
+pub fn EKAuthorizationStatus::op_gt(Self, Self) -> Bool
+pub fn EKAuthorizationStatus::op_le(Self, Self) -> Bool
+pub fn EKAuthorizationStatus::op_lt(Self, Self) -> Bool
+pub fn EKAuthorizationStatus::output(Self, &Logger) -> Unit
+pub fn EKAuthorizationStatus::restricted() -> Self
+pub fn EKAuthorizationStatus::to_raw(Self) -> Int64
+pub fn EKAuthorizationStatus::to_repr(Self) -> @debug.Repr
+pub fn EKAuthorizationStatus::to_string(Self) -> String
+pub fn EKAuthorizationStatus::write_only() -> Self
+pub impl Show for EKAuthorizationStatus
+pub impl @Objc2Runtime.CEnum for EKAuthorizationStatus
+
+pub struct EKCalendar(@Objc2Runtime.Object)
+pub fn EKCalendar::access_instance_variables_directly() -> Bool
+pub fn EKCalendar::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn EKCalendar::alloc() -> Self
+pub fn EKCalendar::allowed_entity_types(Self) -> @Objc2Runtime.Bitflags[EKEntityMask]
+pub fn EKCalendar::allows_content_modifications(Self) -> Bool
+pub fn EKCalendar::as_ekcalendar(Self) -> Self
+pub fn EKCalendar::as_ekobject(Self) -> EKObject
+pub fn EKCalendar::as_nsobject(Self) -> @Foundation.NSObject
+pub fn EKCalendar::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] EKCalendar::automatically_notifies_observers_for_key(S) -> Bool
+pub fn EKCalendar::calendar_for_entity_type(EKEntityType, event_store~ : EKEventStore) -> Self
+pub fn EKCalendar::calendar_identifier(Self) -> String
+pub fn EKCalendar::calendar_with_event_store(EKEventStore) -> Self
+pub fn EKCalendar::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn EKCalendar::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] EKCalendar::cast(S) -> Self?
+pub fn EKCalendar::cg_color(Self) -> @CoreGraphics.CGColor
+pub fn EKCalendar::class() -> @Objc2Runtime.Class
+pub fn EKCalendar::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn EKCalendar::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn EKCalendar::color(Self) -> @AppKit.NSColor?
+pub fn EKCalendar::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn EKCalendar::debug_description() -> String?
+pub fn EKCalendar::description() -> String?
+pub fn EKCalendar::equal(Self, Self) -> Bool
+pub fn EKCalendar::from_object(@Objc2Runtime.Object) -> Self
+pub fn EKCalendar::hash() -> UInt64
+pub fn EKCalendar::hash_combine(Self, Hasher) -> Unit
+pub fn EKCalendar::init(Self) -> Self
+pub fn EKCalendar::initialize() -> Unit
+pub fn EKCalendar::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn EKCalendar::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn EKCalendar::is_immutable(Self) -> Bool
+pub fn EKCalendar::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn EKCalendar::is_subscribed(Self) -> Bool
+pub fn[S : @Foundation.ToNSString] EKCalendar::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn EKCalendar::load() -> Unit
+pub fn EKCalendar::new() -> Self
+pub fn EKCalendar::not_equal(Self, Self) -> Bool
+pub fn EKCalendar::output(Self, &Logger) -> Unit
+pub fn EKCalendar::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn EKCalendar::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn EKCalendar::set_cg_color(Self, @CoreGraphics.CGColor) -> Unit
+pub fn EKCalendar::set_color(Self, @AppKit.NSColor) -> Unit
+pub fn[S : @Foundation.ToNSString] EKCalendar::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn EKCalendar::set_source(Self, EKSource) -> Unit
+pub fn[S : @Foundation.ToNSString] EKCalendar::set_title(Self, S) -> Unit
+pub fn EKCalendar::set_version(Int64) -> Unit
+pub fn EKCalendar::source(Self) -> EKSource?
+pub fn EKCalendar::static_class() -> @Objc2Runtime.Class?
+pub fn EKCalendar::superclass() -> @Objc2Runtime.Class
+pub fn EKCalendar::supported_event_availabilities(Self) -> @Objc2Runtime.Bitflags[EKCalendarEventAvailabilityMask]
+pub fn EKCalendar::tap(Self, (Self) -> Unit) -> Self
+pub fn EKCalendar::title(Self) -> String
+pub fn EKCalendar::to_string(Self) -> String
+pub fn EKCalendar::type_(Self) -> EKCalendarType
+pub fn EKCalendar::use_stored_accessor() -> Bool
+pub fn EKCalendar::version() -> Int64
+pub impl Eq for EKCalendar
+pub impl Hash for EKCalendar
+pub impl Show for EKCalendar
+pub impl IsEKCalendar for EKCalendar
+pub impl IsEKObject for EKCalendar
+pub impl @Foundation.IsNSObject for EKCalendar
+pub impl @Objc2Runtime.ObjCObject for EKCalendar
+
+pub enum EKCalendarEventAvailabilityMask {
+}
+pub fn EKCalendarEventAvailabilityMask::busy() -> @Objc2Runtime.Bitflags[Self]
+pub fn EKCalendarEventAvailabilityMask::free() -> @Objc2Runtime.Bitflags[Self]
+pub fn EKCalendarEventAvailabilityMask::none() -> @Objc2Runtime.Bitflags[Self]
+pub fn EKCalendarEventAvailabilityMask::tentative() -> @Objc2Runtime.Bitflags[Self]
+pub fn EKCalendarEventAvailabilityMask::unavailable() -> @Objc2Runtime.Bitflags[Self]
+
+pub struct EKCalendarItem(@Objc2Runtime.Object)
+pub fn EKCalendarItem::access_instance_variables_directly() -> Bool
+pub fn EKCalendarItem::add_alarm(Self, EKAlarm) -> Unit
+pub fn EKCalendarItem::add_recurrence_rule(Self, EKRecurrenceRule) -> Unit
+pub fn EKCalendarItem::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn EKCalendarItem::alarms(Self) -> @Foundation.NSArrayOf[EKAlarm]?
+pub fn EKCalendarItem::alloc() -> Self
+pub fn EKCalendarItem::as_ekcalendaritem(Self) -> Self
+pub fn EKCalendarItem::as_ekobject(Self) -> EKObject
+pub fn EKCalendarItem::as_nsobject(Self) -> @Foundation.NSObject
+pub fn EKCalendarItem::as_object(Self) -> @Objc2Runtime.Object
+pub fn EKCalendarItem::attendees(Self) -> @Foundation.NSArrayOf[EKParticipant]?
+pub fn[S : @Foundation.ToNSString] EKCalendarItem::automatically_notifies_observers_for_key(S) -> Bool
+pub fn EKCalendarItem::calendar(Self) -> EKCalendar?
+pub fn EKCalendarItem::calendar_item_external_identifier(Self) -> String?
+pub fn EKCalendarItem::calendar_item_identifier(Self) -> String
+pub fn EKCalendarItem::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn EKCalendarItem::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] EKCalendarItem::cast(S) -> Self?
+pub fn EKCalendarItem::class() -> @Objc2Runtime.Class
+pub fn EKCalendarItem::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn EKCalendarItem::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn EKCalendarItem::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn EKCalendarItem::creation_date(Self) -> @Foundation.NSDate?
+pub fn EKCalendarItem::debug_description() -> String?
+pub fn EKCalendarItem::description() -> String?
+pub fn EKCalendarItem::equal(Self, Self) -> Bool
+pub fn EKCalendarItem::from_object(@Objc2Runtime.Object) -> Self
+pub fn EKCalendarItem::has_alarms(Self) -> Bool
+pub fn EKCalendarItem::has_attendees(Self) -> Bool
+pub fn EKCalendarItem::has_notes(Self) -> Bool
+pub fn EKCalendarItem::has_recurrence_rules(Self) -> Bool
+pub fn EKCalendarItem::hash() -> UInt64
+pub fn EKCalendarItem::hash_combine(Self, Hasher) -> Unit
+pub fn EKCalendarItem::init(Self) -> Self
+pub fn EKCalendarItem::initialize() -> Unit
+pub fn EKCalendarItem::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn EKCalendarItem::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn EKCalendarItem::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] EKCalendarItem::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn EKCalendarItem::last_modified_date(Self) -> @Foundation.NSDate?
+pub fn EKCalendarItem::load() -> Unit
+pub fn EKCalendarItem::location(Self) -> String?
+pub fn EKCalendarItem::new() -> Self
+pub fn EKCalendarItem::not_equal(Self, Self) -> Bool
+pub fn EKCalendarItem::notes(Self) -> String?
+pub fn EKCalendarItem::output(Self, &Logger) -> Unit
+pub fn EKCalendarItem::recurrence_rules(Self) -> @Foundation.NSArrayOf[EKRecurrenceRule]?
+pub fn EKCalendarItem::remove_alarm(Self, EKAlarm) -> Unit
+pub fn EKCalendarItem::remove_recurrence_rule(Self, EKRecurrenceRule) -> Unit
+pub fn EKCalendarItem::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn EKCalendarItem::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn EKCalendarItem::set_alarms(Self, @Foundation.NSArrayOf[EKAlarm]?) -> Unit
+pub fn EKCalendarItem::set_calendar(Self, EKCalendar) -> Unit
+pub fn[S : @Foundation.ToNSString] EKCalendarItem::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn EKCalendarItem::set_location(Self, @Foundation.NSString?) -> Unit
+pub fn EKCalendarItem::set_notes(Self, @Foundation.NSString?) -> Unit
+pub fn EKCalendarItem::set_recurrence_rules(Self, @Foundation.NSArrayOf[EKRecurrenceRule]?) -> Unit
+pub fn EKCalendarItem::set_time_zone(Self, @Foundation.NSTimeZone?) -> Unit
+pub fn[S : @Foundation.ToNSString] EKCalendarItem::set_title(Self, S) -> Unit
+pub fn EKCalendarItem::set_url(Self, @Foundation.NSURL?) -> Unit
+pub fn EKCalendarItem::set_version(Int64) -> Unit
+pub fn EKCalendarItem::static_class() -> @Objc2Runtime.Class?
+pub fn EKCalendarItem::superclass() -> @Objc2Runtime.Class
+pub fn EKCalendarItem::tap(Self, (Self) -> Unit) -> Self
+pub fn EKCalendarItem::time_zone(Self) -> @Foundation.NSTimeZone?
+pub fn EKCalendarItem::title(Self) -> String?
+pub fn EKCalendarItem::to_string(Self) -> String
+pub fn EKCalendarItem::url(Self) -> @Foundation.NSURL?
+pub fn EKCalendarItem::use_stored_accessor() -> Bool
+pub fn EKCalendarItem::uuid(Self) -> String
+pub fn EKCalendarItem::version() -> Int64
+pub impl Eq for EKCalendarItem
+pub impl Hash for EKCalendarItem
+pub impl Show for EKCalendarItem
+pub impl IsEKCalendarItem for EKCalendarItem
+pub impl IsEKObject for EKCalendarItem
+pub impl @Foundation.IsNSObject for EKCalendarItem
+pub impl @Objc2Runtime.ObjCObject for EKCalendarItem
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct EKCalendarType(Int64)
+pub fn EKCalendarType::birthday() -> Self
+pub fn EKCalendarType::cal_dav() -> Self
+pub fn EKCalendarType::compare(Self, Self) -> Int32
+pub fn EKCalendarType::equal(Self, Self) -> Bool
+pub fn EKCalendarType::exchange() -> Self
+pub fn EKCalendarType::from_raw(Int64) -> Self
+pub fn EKCalendarType::hash(Self) -> Int32
+pub fn EKCalendarType::hash_combine(Self, Hasher) -> Unit
+pub fn EKCalendarType::local_() -> Self
+pub fn EKCalendarType::not_equal(Self, Self) -> Bool
+pub fn EKCalendarType::op_ge(Self, Self) -> Bool
+pub fn EKCalendarType::op_gt(Self, Self) -> Bool
+pub fn EKCalendarType::op_le(Self, Self) -> Bool
+pub fn EKCalendarType::op_lt(Self, Self) -> Bool
+pub fn EKCalendarType::output(Self, &Logger) -> Unit
+pub fn EKCalendarType::subscription() -> Self
+pub fn EKCalendarType::to_raw(Self) -> Int64
+pub fn EKCalendarType::to_repr(Self) -> @debug.Repr
+pub fn EKCalendarType::to_string(Self) -> String
+pub impl Show for EKCalendarType
+pub impl @Objc2Runtime.CEnum for EKCalendarType
+
+pub enum EKEntityMask {
+}
+pub fn EKEntityMask::event() -> @Objc2Runtime.Bitflags[Self]
+pub fn EKEntityMask::reminder() -> @Objc2Runtime.Bitflags[Self]
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct EKEntityType(UInt64)
+pub fn EKEntityType::compare(Self, Self) -> Int32
+pub fn EKEntityType::equal(Self, Self) -> Bool
+pub fn EKEntityType::event() -> Self
+pub fn EKEntityType::from_raw(Int64) -> Self
+pub fn EKEntityType::hash(Self) -> Int32
+pub fn EKEntityType::hash_combine(Self, Hasher) -> Unit
+pub fn EKEntityType::not_equal(Self, Self) -> Bool
+pub fn EKEntityType::op_ge(Self, Self) -> Bool
+pub fn EKEntityType::op_gt(Self, Self) -> Bool
+pub fn EKEntityType::op_le(Self, Self) -> Bool
+pub fn EKEntityType::op_lt(Self, Self) -> Bool
+pub fn EKEntityType::output(Self, &Logger) -> Unit
+pub fn EKEntityType::reminder() -> Self
+pub fn EKEntityType::to_raw(Self) -> Int64
+pub fn EKEntityType::to_repr(Self) -> @debug.Repr
+pub fn EKEntityType::to_string(Self) -> String
+pub impl Show for EKEntityType
+pub impl @Objc2Runtime.CEnum for EKEntityType
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct EKErrorCode(Int64)
+pub fn EKErrorCode::alarm_greater_than_recurrence() -> Self
+pub fn EKErrorCode::alarm_proximity_not_supported() -> Self
+pub fn EKErrorCode::calendar_does_not_allow_events() -> Self
+pub fn EKErrorCode::calendar_does_not_allow_reminders() -> Self
+pub fn EKErrorCode::calendar_has_no_source() -> Self
+pub fn EKErrorCode::calendar_is_immutable() -> Self
+pub fn EKErrorCode::calendar_read_only() -> Self
+pub fn EKErrorCode::calendar_source_cannot_be_modified() -> Self
+pub fn EKErrorCode::compare(Self, Self) -> Int32
+pub fn EKErrorCode::dates_inverted() -> Self
+pub fn EKErrorCode::duration_greater_than_recurrence() -> Self
+pub fn EKErrorCode::equal(Self, Self) -> Bool
+pub fn EKErrorCode::event_not_mutable() -> Self
+pub fn EKErrorCode::event_store_not_authorized() -> Self
+pub fn EKErrorCode::from_raw(Int64) -> Self
+pub fn EKErrorCode::hash(Self) -> Int32
+pub fn EKErrorCode::hash_combine(Self, Hasher) -> Unit
+pub fn EKErrorCode::internal_failure() -> Self
+pub fn EKErrorCode::invalid_entity_type() -> Self
+pub fn EKErrorCode::invalid_invite_reply_calendar() -> Self
+pub fn EKErrorCode::invalid_span() -> Self
+pub fn EKErrorCode::invites_cannot_be_moved() -> Self
+pub fn EKErrorCode::last() -> Self
+pub fn EKErrorCode::no_calendar() -> Self
+pub fn EKErrorCode::no_end_date() -> Self
+pub fn EKErrorCode::no_start_date() -> Self
+pub fn EKErrorCode::not_equal(Self, Self) -> Bool
+pub fn EKErrorCode::notification_collection_mismatch() -> Self
+pub fn EKErrorCode::notification_saved_without_collection() -> Self
+pub fn EKErrorCode::notifications_collection_flag_not_set() -> Self
+pub fn EKErrorCode::object_belongs_to_different_store() -> Self
+pub fn EKErrorCode::op_ge(Self, Self) -> Bool
+pub fn EKErrorCode::op_gt(Self, Self) -> Bool
+pub fn EKErrorCode::op_le(Self, Self) -> Bool
+pub fn EKErrorCode::op_lt(Self, Self) -> Bool
+pub fn EKErrorCode::os_not_supported() -> Self
+pub fn EKErrorCode::output(Self, &Logger) -> Unit
+pub fn EKErrorCode::priority_is_invalid() -> Self
+pub fn EKErrorCode::procedure_alarms_not_mutable() -> Self
+pub fn EKErrorCode::recurring_reminder_requires_due_date() -> Self
+pub fn EKErrorCode::reminder_alarm_contains_email_or_url() -> Self
+pub fn EKErrorCode::reminder_locations_not_supported() -> Self
+pub fn EKErrorCode::source_does_not_allow_calendar_add_delete() -> Self
+pub fn EKErrorCode::source_does_not_allow_events() -> Self
+pub fn EKErrorCode::source_does_not_allow_reminders() -> Self
+pub fn EKErrorCode::source_mismatch() -> Self
+pub fn EKErrorCode::start_date_collides_with_other_occurrence() -> Self
+pub fn EKErrorCode::start_date_too_far_in_future() -> Self
+pub fn EKErrorCode::structured_locations_not_supported() -> Self
+pub fn EKErrorCode::to_raw(Self) -> Int64
+pub fn EKErrorCode::to_repr(Self) -> @debug.Repr
+pub fn EKErrorCode::to_string(Self) -> String
+pub impl Show for EKErrorCode
+pub impl @Objc2Runtime.CEnum for EKErrorCode
+
+pub struct EKEvent(@Objc2Runtime.Object)
+pub fn EKEvent::access_instance_variables_directly() -> Bool
+pub fn EKEvent::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn EKEvent::alloc() -> Self
+pub fn EKEvent::as_ekcalendaritem(Self) -> EKCalendarItem
+pub fn EKEvent::as_ekevent(Self) -> Self
+pub fn EKEvent::as_ekobject(Self) -> EKObject
+pub fn EKEvent::as_nsobject(Self) -> @Foundation.NSObject
+pub fn EKEvent::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] EKEvent::automatically_notifies_observers_for_key(S) -> Bool
+pub fn EKEvent::availability(Self) -> EKEventAvailability
+pub fn EKEvent::birthday_contact_identifier(Self) -> String?
+pub fn EKEvent::birthday_person_id(Self) -> Int64
+pub fn EKEvent::birthday_person_unique_id(Self) -> String?
+pub fn EKEvent::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn EKEvent::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] EKEvent::cast(S) -> Self?
+pub fn EKEvent::class() -> @Objc2Runtime.Class
+pub fn EKEvent::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn EKEvent::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn EKEvent::compare_start_date_with_event(Self, Self) -> @Foundation.NSComparisonResult
+pub fn EKEvent::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn EKEvent::debug_description() -> String?
+pub fn EKEvent::description() -> String?
+pub fn EKEvent::end_date(Self) -> @Foundation.NSDate?
+pub fn EKEvent::equal(Self, Self) -> Bool
+pub fn EKEvent::event_identifier(Self) -> String?
+pub fn EKEvent::event_with_event_store(EKEventStore) -> Self
+pub fn EKEvent::from_object(@Objc2Runtime.Object) -> Self
+pub fn EKEvent::hash() -> UInt64
+pub fn EKEvent::hash_combine(Self, Hasher) -> Unit
+pub fn EKEvent::init(Self) -> Self
+pub fn EKEvent::initialize() -> Unit
+pub fn EKEvent::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn EKEvent::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn EKEvent::is_all_day(Self) -> Bool
+pub fn EKEvent::is_detached(Self) -> Bool
+pub fn EKEvent::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] EKEvent::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn EKEvent::load() -> Unit
+pub fn EKEvent::new() -> Self
+pub fn EKEvent::not_equal(Self, Self) -> Bool
+pub fn EKEvent::occurrence_date(Self) -> @Foundation.NSDate?
+pub fn EKEvent::organizer(Self) -> EKParticipant?
+pub fn EKEvent::output(Self, &Logger) -> Unit
+pub fn EKEvent::refresh(Self) -> Bool
+pub fn EKEvent::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn EKEvent::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn EKEvent::set_all_day(Self, Bool) -> Unit
+pub fn EKEvent::set_availability(Self, EKEventAvailability) -> Unit
+pub fn EKEvent::set_end_date(Self, @Foundation.NSDate) -> Unit
+pub fn[S : @Foundation.ToNSString] EKEvent::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn EKEvent::set_start_date(Self, @Foundation.NSDate) -> Unit
+pub fn EKEvent::set_structured_location(Self, EKStructuredLocation?) -> Unit
+pub fn EKEvent::set_version(Int64) -> Unit
+pub fn EKEvent::start_date(Self) -> @Foundation.NSDate?
+pub fn EKEvent::static_class() -> @Objc2Runtime.Class?
+pub fn EKEvent::status(Self) -> EKEventStatus
+pub fn EKEvent::structured_location(Self) -> EKStructuredLocation?
+pub fn EKEvent::superclass() -> @Objc2Runtime.Class
+pub fn EKEvent::tap(Self, (Self) -> Unit) -> Self
+pub fn EKEvent::to_string(Self) -> String
+pub fn EKEvent::use_stored_accessor() -> Bool
+pub fn EKEvent::version() -> Int64
+pub impl Eq for EKEvent
+pub impl Hash for EKEvent
+pub impl Show for EKEvent
+pub impl IsEKCalendarItem for EKEvent
+pub impl IsEKEvent for EKEvent
+pub impl IsEKObject for EKEvent
+pub impl @Foundation.IsNSObject for EKEvent
+pub impl @Objc2Runtime.ObjCObject for EKEvent
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct EKEventAvailability(Int64)
+pub fn EKEventAvailability::busy() -> Self
+pub fn EKEventAvailability::compare(Self, Self) -> Int32
+pub fn EKEventAvailability::equal(Self, Self) -> Bool
+pub fn EKEventAvailability::free() -> Self
+pub fn EKEventAvailability::from_raw(Int64) -> Self
+pub fn EKEventAvailability::hash(Self) -> Int32
+pub fn EKEventAvailability::hash_combine(Self, Hasher) -> Unit
+pub fn EKEventAvailability::not_equal(Self, Self) -> Bool
+pub fn EKEventAvailability::not_supported() -> Self
+pub fn EKEventAvailability::op_ge(Self, Self) -> Bool
+pub fn EKEventAvailability::op_gt(Self, Self) -> Bool
+pub fn EKEventAvailability::op_le(Self, Self) -> Bool
+pub fn EKEventAvailability::op_lt(Self, Self) -> Bool
+pub fn EKEventAvailability::output(Self, &Logger) -> Unit
+pub fn EKEventAvailability::tentative() -> Self
+pub fn EKEventAvailability::to_raw(Self) -> Int64
+pub fn EKEventAvailability::to_repr(Self) -> @debug.Repr
+pub fn EKEventAvailability::to_string(Self) -> String
+pub fn EKEventAvailability::unavailable() -> Self
+pub impl Show for EKEventAvailability
+pub impl @Objc2Runtime.CEnum for EKEventAvailability
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct EKEventStatus(Int64)
+pub fn EKEventStatus::canceled() -> Self
+pub fn EKEventStatus::compare(Self, Self) -> Int32
+pub fn EKEventStatus::confirmed() -> Self
+pub fn EKEventStatus::equal(Self, Self) -> Bool
+pub fn EKEventStatus::from_raw(Int64) -> Self
+pub fn EKEventStatus::hash(Self) -> Int32
+pub fn EKEventStatus::hash_combine(Self, Hasher) -> Unit
+pub fn EKEventStatus::none() -> Self
+pub fn EKEventStatus::not_equal(Self, Self) -> Bool
+pub fn EKEventStatus::op_ge(Self, Self) -> Bool
+pub fn EKEventStatus::op_gt(Self, Self) -> Bool
+pub fn EKEventStatus::op_le(Self, Self) -> Bool
+pub fn EKEventStatus::op_lt(Self, Self) -> Bool
+pub fn EKEventStatus::output(Self, &Logger) -> Unit
+pub fn EKEventStatus::tentative() -> Self
+pub fn EKEventStatus::to_raw(Self) -> Int64
+pub fn EKEventStatus::to_repr(Self) -> @debug.Repr
+pub fn EKEventStatus::to_string(Self) -> String
+pub impl Show for EKEventStatus
+pub impl @Objc2Runtime.CEnum for EKEventStatus
+
+pub struct EKEventStore(@Objc2Runtime.Object)
+pub fn EKEventStore::access_instance_variables_directly() -> Bool
+pub fn EKEventStore::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn EKEventStore::alloc() -> Self
+pub fn EKEventStore::as_ekeventstore(Self) -> Self
+pub fn EKEventStore::as_nsobject(Self) -> @Foundation.NSObject
+pub fn EKEventStore::as_object(Self) -> @Objc2Runtime.Object
+pub fn EKEventStore::authorization_status_for_entity_type(EKEntityType) -> EKAuthorizationStatus
+pub fn[S : @Foundation.ToNSString] EKEventStore::automatically_notifies_observers_for_key(S) -> Bool
+pub fn[S : @Foundation.ToNSString] EKEventStore::calendar_item_with_identifier(Self, S) -> EKCalendarItem?
+pub fn[S : @Foundation.ToNSString] EKEventStore::calendar_items_with_external_identifier(Self, S) -> @Foundation.NSArrayOf[EKCalendarItem]
+pub fn[S : @Foundation.ToNSString] EKEventStore::calendar_with_identifier(Self, S) -> EKCalendar?
+pub fn EKEventStore::calendars(Self) -> @Foundation.NSArrayOf[EKCalendar]
+pub fn EKEventStore::calendars_for_entity_type(Self, EKEntityType) -> @Foundation.NSArrayOf[EKCalendar]
+pub fn EKEventStore::cancel_fetch_request(Self, @Foundation.NSObject) -> Unit
+pub fn EKEventStore::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn EKEventStore::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] EKEventStore::cast(S) -> Self?
+pub fn EKEventStore::class() -> @Objc2Runtime.Class
+pub fn EKEventStore::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn EKEventStore::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn EKEventStore::commit(Self) -> Unit raise @Objc2Runtime.CocoaError
+pub fn EKEventStore::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn EKEventStore::debug_description() -> String?
+pub fn EKEventStore::default_calendar_for_new_events(Self) -> EKCalendar?
+pub fn EKEventStore::default_calendar_for_new_reminders(Self) -> EKCalendar?
+pub fn EKEventStore::delegate_sources(Self) -> @Foundation.NSArrayOf[EKSource]
+pub fn EKEventStore::description() -> String?
+pub fn EKEventStore::enumerate_events_matching_predicate(Self, @Foundation.NSPredicate, using_block~ : (EKEvent) -> Bool) -> Unit
+pub fn EKEventStore::enumerate_events_matching_predicate_raw(Self, @Foundation.NSPredicate, using_block~ : @Objc2Runtime.Block) -> Unit
+pub fn EKEventStore::equal(Self, Self) -> Bool
+pub fn EKEventStore::event_store_identifier(Self) -> String
+pub fn[S : @Foundation.ToNSString] EKEventStore::event_with_identifier(Self, S) -> EKEvent?
+pub fn EKEventStore::events_matching_predicate(Self, @Foundation.NSPredicate) -> @Foundation.NSArrayOf[EKEvent]
+pub fn EKEventStore::fetch_reminders_matching_predicate(Self, @Foundation.NSPredicate, (@Foundation.NSArray?) -> Unit) -> @Foundation.NSObject
+pub fn EKEventStore::fetch_reminders_matching_predicate_raw(Self, @Foundation.NSPredicate, @Objc2Runtime.Block) -> @Foundation.NSObject
+pub fn EKEventStore::from_object(@Objc2Runtime.Object) -> Self
+pub fn EKEventStore::hash() -> UInt64
+pub fn EKEventStore::hash_combine(Self, Hasher) -> Unit
+pub fn EKEventStore::init(Self) -> Self
+pub fn EKEventStore::init_with_access_to_entity_types(Self, @Objc2Runtime.Bitflags[EKEntityMask]) -> Self
+pub fn EKEventStore::init_with_sources(Self, @Foundation.NSArrayOf[EKSource]) -> Self
+pub fn EKEventStore::initialize() -> Unit
+pub fn EKEventStore::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn EKEventStore::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn EKEventStore::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] EKEventStore::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn EKEventStore::load() -> Unit
+pub fn EKEventStore::new() -> Self
+pub fn EKEventStore::new_with_access_to_entity_types(@Objc2Runtime.Bitflags[EKEntityMask]) -> Self
+pub fn EKEventStore::new_with_sources(@Foundation.NSArrayOf[EKSource]) -> Self
+pub fn EKEventStore::not_equal(Self, Self) -> Bool
+pub fn EKEventStore::output(Self, &Logger) -> Unit
+pub fn EKEventStore::predicate_for_completed_reminders_with_completion_date_starting(Self, start_date? : @Foundation.NSDate, ending? : @Foundation.NSDate, calendars? : @Foundation.NSArrayOf[EKCalendar]) -> @Foundation.NSPredicate
+pub fn EKEventStore::predicate_for_events_with_start_date(Self, @Foundation.NSDate, end_date~ : @Foundation.NSDate, calendars? : @Foundation.NSArrayOf[EKCalendar]) -> @Foundation.NSPredicate
+pub fn EKEventStore::predicate_for_incomplete_reminders_with_due_date_starting(Self, start_date? : @Foundation.NSDate, ending? : @Foundation.NSDate, calendars? : @Foundation.NSArrayOf[EKCalendar]) -> @Foundation.NSPredicate
+pub fn EKEventStore::predicate_for_reminders_in_calendars(Self, @Foundation.NSArrayOf[EKCalendar]?) -> @Foundation.NSPredicate
+pub fn EKEventStore::refresh_sources_if_necessary(Self) -> Unit
+pub fn EKEventStore::remove_calendar(Self, EKCalendar, commit~ : Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn EKEventStore::remove_event(Self, EKEvent, span~ : EKSpan) -> Unit raise @Objc2Runtime.CocoaError
+pub fn EKEventStore::remove_event_span_commit(Self, EKEvent, EKSpan, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn EKEventStore::remove_reminder(Self, EKReminder, commit~ : Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn EKEventStore::request_access_to_entity_type(Self, EKEntityType, (Bool, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn EKEventStore::request_access_to_entity_type_async(Self, EKEntityType) -> Bool raise @Objc2Runtime.CocoaError
+pub fn EKEventStore::request_access_to_entity_type_raw(Self, EKEntityType, @Objc2Runtime.Block) -> Unit
+pub fn EKEventStore::request_full_access_to_events(Self, (Bool, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn EKEventStore::request_full_access_to_events_async(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn EKEventStore::request_full_access_to_events_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn EKEventStore::request_full_access_to_reminders(Self, (Bool, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn EKEventStore::request_full_access_to_reminders_async(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn EKEventStore::request_full_access_to_reminders_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn EKEventStore::request_write_only_access_to_events(Self, (Bool, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn EKEventStore::request_write_only_access_to_events_async(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn EKEventStore::request_write_only_access_to_events_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn EKEventStore::reset(Self) -> Unit
+pub fn EKEventStore::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn EKEventStore::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn EKEventStore::save_calendar(Self, EKCalendar, commit~ : Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn EKEventStore::save_event(Self, EKEvent, span~ : EKSpan) -> Unit raise @Objc2Runtime.CocoaError
+pub fn EKEventStore::save_event_span_commit(Self, EKEvent, EKSpan, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn EKEventStore::save_reminder(Self, EKReminder, commit~ : Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] EKEventStore::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn EKEventStore::set_version(Int64) -> Unit
+pub fn[S : @Foundation.ToNSString] EKEventStore::source_with_identifier(Self, S) -> EKSource?
+pub fn EKEventStore::sources(Self) -> @Foundation.NSArrayOf[EKSource]
+pub fn EKEventStore::static_class() -> @Objc2Runtime.Class?
+pub fn EKEventStore::superclass() -> @Objc2Runtime.Class
+pub fn EKEventStore::tap(Self, (Self) -> Unit) -> Self
+pub fn EKEventStore::to_string(Self) -> String
+pub fn EKEventStore::use_stored_accessor() -> Bool
+pub fn EKEventStore::version() -> Int64
+pub impl Eq for EKEventStore
+pub impl Hash for EKEventStore
+pub impl Show for EKEventStore
+pub impl IsEKEventStore for EKEventStore
+pub impl @Foundation.IsNSObject for EKEventStore
+pub impl @Objc2Runtime.ObjCObject for EKEventStore
+
+pub struct EKObject(@Objc2Runtime.Object)
+pub fn EKObject::access_instance_variables_directly() -> Bool
+pub fn EKObject::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn EKObject::alloc() -> Self
+pub fn EKObject::as_ekobject(Self) -> Self
+pub fn EKObject::as_nsobject(Self) -> @Foundation.NSObject
+pub fn EKObject::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] EKObject::automatically_notifies_observers_for_key(S) -> Bool
+pub fn EKObject::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn EKObject::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] EKObject::cast(S) -> Self?
+pub fn EKObject::class() -> @Objc2Runtime.Class
+pub fn EKObject::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn EKObject::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn EKObject::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn EKObject::debug_description() -> String?
+pub fn EKObject::description() -> String?
+pub fn EKObject::equal(Self, Self) -> Bool
+pub fn EKObject::from_object(@Objc2Runtime.Object) -> Self
+pub fn EKObject::has_changes(Self) -> Bool
+pub fn EKObject::hash() -> UInt64
+pub fn EKObject::hash_combine(Self, Hasher) -> Unit
+pub fn EKObject::init(Self) -> Self
+pub fn EKObject::initialize() -> Unit
+pub fn EKObject::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn EKObject::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn EKObject::is_new(Self) -> Bool
+pub fn EKObject::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] EKObject::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn EKObject::load() -> Unit
+pub fn EKObject::new() -> Self
+pub fn EKObject::not_equal(Self, Self) -> Bool
+pub fn EKObject::output(Self, &Logger) -> Unit
+pub fn EKObject::refresh(Self) -> Bool
+pub fn EKObject::reset(Self) -> Unit
+pub fn EKObject::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn EKObject::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn EKObject::rollback(Self) -> Unit
+pub fn[S : @Foundation.ToNSString] EKObject::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn EKObject::set_version(Int64) -> Unit
+pub fn EKObject::static_class() -> @Objc2Runtime.Class?
+pub fn EKObject::superclass() -> @Objc2Runtime.Class
+pub fn EKObject::tap(Self, (Self) -> Unit) -> Self
+pub fn EKObject::to_string(Self) -> String
+pub fn EKObject::use_stored_accessor() -> Bool
+pub fn EKObject::version() -> Int64
+pub impl Eq for EKObject
+pub impl Hash for EKObject
+pub impl Show for EKObject
+pub impl IsEKObject for EKObject
+pub impl @Foundation.IsNSObject for EKObject
+pub impl @Objc2Runtime.ObjCObject for EKObject
+
+pub struct EKParticipant(@Objc2Runtime.Object)
+pub fn EKParticipant::ab_record_with_address_book(Self, @Objc2Runtime.ABAddressBook) -> @Objc2Runtime.ABRecord
+pub fn EKParticipant::access_instance_variables_directly() -> Bool
+pub fn EKParticipant::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn EKParticipant::alloc() -> Self
+pub fn EKParticipant::as_ekobject(Self) -> EKObject
+pub fn EKParticipant::as_ekparticipant(Self) -> Self
+pub fn EKParticipant::as_nsobject(Self) -> @Foundation.NSObject
+pub fn EKParticipant::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] EKParticipant::automatically_notifies_observers_for_key(S) -> Bool
+pub fn EKParticipant::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn EKParticipant::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] EKParticipant::cast(S) -> Self?
+pub fn EKParticipant::class() -> @Objc2Runtime.Class
+pub fn EKParticipant::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn EKParticipant::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn EKParticipant::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn EKParticipant::contact_predicate(Self) -> @Foundation.NSPredicate
+pub fn EKParticipant::debug_description() -> String?
+pub fn EKParticipant::description() -> String?
+pub fn EKParticipant::equal(Self, Self) -> Bool
+pub fn EKParticipant::from_object(@Objc2Runtime.Object) -> Self
+pub fn EKParticipant::hash() -> UInt64
+pub fn EKParticipant::hash_combine(Self, Hasher) -> Unit
+pub fn EKParticipant::init(Self) -> Self
+pub fn EKParticipant::initialize() -> Unit
+pub fn EKParticipant::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn EKParticipant::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn EKParticipant::is_current_user(Self) -> Bool
+pub fn EKParticipant::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] EKParticipant::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn EKParticipant::load() -> Unit
+pub fn EKParticipant::name(Self) -> String?
+pub fn EKParticipant::new() -> Self
+pub fn EKParticipant::not_equal(Self, Self) -> Bool
+pub fn EKParticipant::output(Self, &Logger) -> Unit
+pub fn EKParticipant::participant_role(Self) -> EKParticipantRole
+pub fn EKParticipant::participant_status(Self) -> EKParticipantStatus
+pub fn EKParticipant::participant_type(Self) -> EKParticipantType
+pub fn EKParticipant::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn EKParticipant::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] EKParticipant::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn EKParticipant::set_version(Int64) -> Unit
+pub fn EKParticipant::static_class() -> @Objc2Runtime.Class?
+pub fn EKParticipant::superclass() -> @Objc2Runtime.Class
+pub fn EKParticipant::tap(Self, (Self) -> Unit) -> Self
+pub fn EKParticipant::to_string(Self) -> String
+pub fn EKParticipant::url(Self) -> @Foundation.NSURL
+pub fn EKParticipant::use_stored_accessor() -> Bool
+pub fn EKParticipant::version() -> Int64
+pub impl Eq for EKParticipant
+pub impl Hash for EKParticipant
+pub impl Show for EKParticipant
+pub impl IsEKObject for EKParticipant
+pub impl IsEKParticipant for EKParticipant
+pub impl @Foundation.IsNSObject for EKParticipant
+pub impl @Objc2Runtime.ObjCObject for EKParticipant
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct EKParticipantRole(Int64)
+pub fn EKParticipantRole::chair() -> Self
+pub fn EKParticipantRole::compare(Self, Self) -> Int32
+pub fn EKParticipantRole::equal(Self, Self) -> Bool
+pub fn EKParticipantRole::from_raw(Int64) -> Self
+pub fn EKParticipantRole::hash(Self) -> Int32
+pub fn EKParticipantRole::hash_combine(Self, Hasher) -> Unit
+pub fn EKParticipantRole::non_participant() -> Self
+pub fn EKParticipantRole::not_equal(Self, Self) -> Bool
+pub fn EKParticipantRole::op_ge(Self, Self) -> Bool
+pub fn EKParticipantRole::op_gt(Self, Self) -> Bool
+pub fn EKParticipantRole::op_le(Self, Self) -> Bool
+pub fn EKParticipantRole::op_lt(Self, Self) -> Bool
+pub fn EKParticipantRole::optional() -> Self
+pub fn EKParticipantRole::output(Self, &Logger) -> Unit
+pub fn EKParticipantRole::required() -> Self
+pub fn EKParticipantRole::to_raw(Self) -> Int64
+pub fn EKParticipantRole::to_repr(Self) -> @debug.Repr
+pub fn EKParticipantRole::to_string(Self) -> String
+pub fn EKParticipantRole::unknown() -> Self
+pub impl Show for EKParticipantRole
+pub impl @Objc2Runtime.CEnum for EKParticipantRole
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct EKParticipantScheduleStatus(Int64)
+pub fn EKParticipantScheduleStatus::cannot_deliver() -> Self
+pub fn EKParticipantScheduleStatus::compare(Self, Self) -> Int32
+pub fn EKParticipantScheduleStatus::delivered() -> Self
+pub fn EKParticipantScheduleStatus::delivery_failed() -> Self
+pub fn EKParticipantScheduleStatus::equal(Self, Self) -> Bool
+pub fn EKParticipantScheduleStatus::from_raw(Int64) -> Self
+pub fn EKParticipantScheduleStatus::hash(Self) -> Int32
+pub fn EKParticipantScheduleStatus::hash_combine(Self, Hasher) -> Unit
+pub fn EKParticipantScheduleStatus::no_privileges() -> Self
+pub fn EKParticipantScheduleStatus::none() -> Self
+pub fn EKParticipantScheduleStatus::not_equal(Self, Self) -> Bool
+pub fn EKParticipantScheduleStatus::op_ge(Self, Self) -> Bool
+pub fn EKParticipantScheduleStatus::op_gt(Self, Self) -> Bool
+pub fn EKParticipantScheduleStatus::op_le(Self, Self) -> Bool
+pub fn EKParticipantScheduleStatus::op_lt(Self, Self) -> Bool
+pub fn EKParticipantScheduleStatus::output(Self, &Logger) -> Unit
+pub fn EKParticipantScheduleStatus::pending() -> Self
+pub fn EKParticipantScheduleStatus::recipient_not_allowed() -> Self
+pub fn EKParticipantScheduleStatus::recipient_not_recognized() -> Self
+pub fn EKParticipantScheduleStatus::sent() -> Self
+pub fn EKParticipantScheduleStatus::to_raw(Self) -> Int64
+pub fn EKParticipantScheduleStatus::to_repr(Self) -> @debug.Repr
+pub fn EKParticipantScheduleStatus::to_string(Self) -> String
+pub impl Show for EKParticipantScheduleStatus
+pub impl @Objc2Runtime.CEnum for EKParticipantScheduleStatus
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct EKParticipantStatus(Int64)
+pub fn EKParticipantStatus::accepted() -> Self
+pub fn EKParticipantStatus::compare(Self, Self) -> Int32
+pub fn EKParticipantStatus::completed() -> Self
+pub fn EKParticipantStatus::declined() -> Self
+pub fn EKParticipantStatus::delegated() -> Self
+pub fn EKParticipantStatus::equal(Self, Self) -> Bool
+pub fn EKParticipantStatus::from_raw(Int64) -> Self
+pub fn EKParticipantStatus::hash(Self) -> Int32
+pub fn EKParticipantStatus::hash_combine(Self, Hasher) -> Unit
+pub fn EKParticipantStatus::in_process() -> Self
+pub fn EKParticipantStatus::not_equal(Self, Self) -> Bool
+pub fn EKParticipantStatus::op_ge(Self, Self) -> Bool
+pub fn EKParticipantStatus::op_gt(Self, Self) -> Bool
+pub fn EKParticipantStatus::op_le(Self, Self) -> Bool
+pub fn EKParticipantStatus::op_lt(Self, Self) -> Bool
+pub fn EKParticipantStatus::output(Self, &Logger) -> Unit
+pub fn EKParticipantStatus::pending() -> Self
+pub fn EKParticipantStatus::tentative() -> Self
+pub fn EKParticipantStatus::to_raw(Self) -> Int64
+pub fn EKParticipantStatus::to_repr(Self) -> @debug.Repr
+pub fn EKParticipantStatus::to_string(Self) -> String
+pub fn EKParticipantStatus::unknown() -> Self
+pub impl Show for EKParticipantStatus
+pub impl @Objc2Runtime.CEnum for EKParticipantStatus
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct EKParticipantType(Int64)
+pub fn EKParticipantType::compare(Self, Self) -> Int32
+pub fn EKParticipantType::equal(Self, Self) -> Bool
+pub fn EKParticipantType::from_raw(Int64) -> Self
+pub fn EKParticipantType::group() -> Self
+pub fn EKParticipantType::hash(Self) -> Int32
+pub fn EKParticipantType::hash_combine(Self, Hasher) -> Unit
+pub fn EKParticipantType::not_equal(Self, Self) -> Bool
+pub fn EKParticipantType::op_ge(Self, Self) -> Bool
+pub fn EKParticipantType::op_gt(Self, Self) -> Bool
+pub fn EKParticipantType::op_le(Self, Self) -> Bool
+pub fn EKParticipantType::op_lt(Self, Self) -> Bool
+pub fn EKParticipantType::output(Self, &Logger) -> Unit
+pub fn EKParticipantType::person() -> Self
+pub fn EKParticipantType::resource() -> Self
+pub fn EKParticipantType::room() -> Self
+pub fn EKParticipantType::to_raw(Self) -> Int64
+pub fn EKParticipantType::to_repr(Self) -> @debug.Repr
+pub fn EKParticipantType::to_string(Self) -> String
+pub fn EKParticipantType::unknown() -> Self
+pub impl Show for EKParticipantType
+pub impl @Objc2Runtime.CEnum for EKParticipantType
+
+pub struct EKRecurrenceDayOfWeek(@Objc2Runtime.Object)
+pub fn EKRecurrenceDayOfWeek::access_instance_variables_directly() -> Bool
+pub fn EKRecurrenceDayOfWeek::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn EKRecurrenceDayOfWeek::alloc() -> Self
+pub fn EKRecurrenceDayOfWeek::as_ekrecurrencedayofweek(Self) -> Self
+pub fn EKRecurrenceDayOfWeek::as_nsobject(Self) -> @Foundation.NSObject
+pub fn EKRecurrenceDayOfWeek::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn EKRecurrenceDayOfWeek::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] EKRecurrenceDayOfWeek::automatically_notifies_observers_for_key(S) -> Bool
+pub fn EKRecurrenceDayOfWeek::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn EKRecurrenceDayOfWeek::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] EKRecurrenceDayOfWeek::cast(S) -> Self?
+pub fn EKRecurrenceDayOfWeek::class() -> @Objc2Runtime.Class
+pub fn EKRecurrenceDayOfWeek::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn EKRecurrenceDayOfWeek::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn EKRecurrenceDayOfWeek::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn EKRecurrenceDayOfWeek::day_of_the_week(Self) -> EKWeekday
+pub fn EKRecurrenceDayOfWeek::day_of_week(EKWeekday) -> Self
+pub fn EKRecurrenceDayOfWeek::day_of_week_week_number(EKWeekday, Int64) -> Self
+pub fn EKRecurrenceDayOfWeek::debug_description() -> String?
+pub fn EKRecurrenceDayOfWeek::description() -> String?
+pub fn EKRecurrenceDayOfWeek::equal(Self, Self) -> Bool
+pub fn EKRecurrenceDayOfWeek::from_object(@Objc2Runtime.Object) -> Self
+pub fn EKRecurrenceDayOfWeek::hash() -> UInt64
+pub fn EKRecurrenceDayOfWeek::hash_combine(Self, Hasher) -> Unit
+pub fn EKRecurrenceDayOfWeek::init(Self) -> Self
+pub fn EKRecurrenceDayOfWeek::init_with_day_of_the_week(Self, EKWeekday, week_number~ : Int64) -> Self
+pub fn EKRecurrenceDayOfWeek::initialize() -> Unit
+pub fn EKRecurrenceDayOfWeek::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn EKRecurrenceDayOfWeek::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn EKRecurrenceDayOfWeek::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] EKRecurrenceDayOfWeek::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn EKRecurrenceDayOfWeek::load() -> Unit
+pub fn EKRecurrenceDayOfWeek::new() -> Self
+pub fn EKRecurrenceDayOfWeek::new_with_day_of_the_week(EKWeekday, week_number~ : Int64) -> Self
+pub fn EKRecurrenceDayOfWeek::not_equal(Self, Self) -> Bool
+pub fn EKRecurrenceDayOfWeek::output(Self, &Logger) -> Unit
+pub fn EKRecurrenceDayOfWeek::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn EKRecurrenceDayOfWeek::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] EKRecurrenceDayOfWeek::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn EKRecurrenceDayOfWeek::set_version(Int64) -> Unit
+pub fn EKRecurrenceDayOfWeek::static_class() -> @Objc2Runtime.Class?
+pub fn EKRecurrenceDayOfWeek::superclass() -> @Objc2Runtime.Class
+pub fn EKRecurrenceDayOfWeek::supports_secure_coding() -> Bool
+pub fn EKRecurrenceDayOfWeek::tap(Self, (Self) -> Unit) -> Self
+pub fn EKRecurrenceDayOfWeek::to_string(Self) -> String
+pub fn EKRecurrenceDayOfWeek::use_stored_accessor() -> Bool
+pub fn EKRecurrenceDayOfWeek::version() -> Int64
+pub fn EKRecurrenceDayOfWeek::week_number(Self) -> Int64
+pub impl Eq for EKRecurrenceDayOfWeek
+pub impl Hash for EKRecurrenceDayOfWeek
+pub impl Show for EKRecurrenceDayOfWeek
+pub impl IsEKRecurrenceDayOfWeek for EKRecurrenceDayOfWeek
+pub impl @Foundation.IsNSObject for EKRecurrenceDayOfWeek
+pub impl @Objc2Runtime.ObjCObject for EKRecurrenceDayOfWeek
+
+pub struct EKRecurrenceEnd(@Objc2Runtime.Object)
+pub fn EKRecurrenceEnd::access_instance_variables_directly() -> Bool
+pub fn EKRecurrenceEnd::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn EKRecurrenceEnd::alloc() -> Self
+pub fn EKRecurrenceEnd::as_ekrecurrenceend(Self) -> Self
+pub fn EKRecurrenceEnd::as_nsobject(Self) -> @Foundation.NSObject
+pub fn EKRecurrenceEnd::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn EKRecurrenceEnd::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] EKRecurrenceEnd::automatically_notifies_observers_for_key(S) -> Bool
+pub fn EKRecurrenceEnd::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn EKRecurrenceEnd::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] EKRecurrenceEnd::cast(S) -> Self?
+pub fn EKRecurrenceEnd::class() -> @Objc2Runtime.Class
+pub fn EKRecurrenceEnd::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn EKRecurrenceEnd::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn EKRecurrenceEnd::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn EKRecurrenceEnd::debug_description() -> String?
+pub fn EKRecurrenceEnd::description() -> String?
+pub fn EKRecurrenceEnd::end_date(Self) -> @Foundation.NSDate?
+pub fn EKRecurrenceEnd::equal(Self, Self) -> Bool
+pub fn EKRecurrenceEnd::from_object(@Objc2Runtime.Object) -> Self
+pub fn EKRecurrenceEnd::hash() -> UInt64
+pub fn EKRecurrenceEnd::hash_combine(Self, Hasher) -> Unit
+pub fn EKRecurrenceEnd::init(Self) -> Self
+pub fn EKRecurrenceEnd::initialize() -> Unit
+pub fn EKRecurrenceEnd::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn EKRecurrenceEnd::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn EKRecurrenceEnd::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] EKRecurrenceEnd::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn EKRecurrenceEnd::load() -> Unit
+pub fn EKRecurrenceEnd::new() -> Self
+pub fn EKRecurrenceEnd::not_equal(Self, Self) -> Bool
+pub fn EKRecurrenceEnd::occurrence_count(Self) -> UInt64
+pub fn EKRecurrenceEnd::output(Self, &Logger) -> Unit
+pub fn EKRecurrenceEnd::recurrence_end_with_end_date(@Foundation.NSDate) -> Self
+pub fn EKRecurrenceEnd::recurrence_end_with_occurrence_count(UInt64) -> Self
+pub fn EKRecurrenceEnd::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn EKRecurrenceEnd::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] EKRecurrenceEnd::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn EKRecurrenceEnd::set_version(Int64) -> Unit
+pub fn EKRecurrenceEnd::static_class() -> @Objc2Runtime.Class?
+pub fn EKRecurrenceEnd::superclass() -> @Objc2Runtime.Class
+pub fn EKRecurrenceEnd::supports_secure_coding() -> Bool
+pub fn EKRecurrenceEnd::tap(Self, (Self) -> Unit) -> Self
+pub fn EKRecurrenceEnd::to_string(Self) -> String
+pub fn EKRecurrenceEnd::use_stored_accessor() -> Bool
+pub fn EKRecurrenceEnd::version() -> Int64
+pub impl Eq for EKRecurrenceEnd
+pub impl Hash for EKRecurrenceEnd
+pub impl Show for EKRecurrenceEnd
+pub impl IsEKRecurrenceEnd for EKRecurrenceEnd
+pub impl @Foundation.IsNSObject for EKRecurrenceEnd
+pub impl @Objc2Runtime.ObjCObject for EKRecurrenceEnd
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct EKRecurrenceFrequency(Int64)
+pub fn EKRecurrenceFrequency::compare(Self, Self) -> Int32
+pub fn EKRecurrenceFrequency::daily() -> Self
+pub fn EKRecurrenceFrequency::equal(Self, Self) -> Bool
+pub fn EKRecurrenceFrequency::from_raw(Int64) -> Self
+pub fn EKRecurrenceFrequency::hash(Self) -> Int32
+pub fn EKRecurrenceFrequency::hash_combine(Self, Hasher) -> Unit
+pub fn EKRecurrenceFrequency::monthly() -> Self
+pub fn EKRecurrenceFrequency::not_equal(Self, Self) -> Bool
+pub fn EKRecurrenceFrequency::op_ge(Self, Self) -> Bool
+pub fn EKRecurrenceFrequency::op_gt(Self, Self) -> Bool
+pub fn EKRecurrenceFrequency::op_le(Self, Self) -> Bool
+pub fn EKRecurrenceFrequency::op_lt(Self, Self) -> Bool
+pub fn EKRecurrenceFrequency::output(Self, &Logger) -> Unit
+pub fn EKRecurrenceFrequency::to_raw(Self) -> Int64
+pub fn EKRecurrenceFrequency::to_repr(Self) -> @debug.Repr
+pub fn EKRecurrenceFrequency::to_string(Self) -> String
+pub fn EKRecurrenceFrequency::weekly() -> Self
+pub fn EKRecurrenceFrequency::yearly() -> Self
+pub impl Show for EKRecurrenceFrequency
+pub impl @Objc2Runtime.CEnum for EKRecurrenceFrequency
+
+pub struct EKRecurrenceRule(@Objc2Runtime.Object)
+pub fn EKRecurrenceRule::access_instance_variables_directly() -> Bool
+pub fn EKRecurrenceRule::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn EKRecurrenceRule::alloc() -> Self
+pub fn EKRecurrenceRule::as_ekobject(Self) -> EKObject
+pub fn EKRecurrenceRule::as_ekrecurrencerule(Self) -> Self
+pub fn EKRecurrenceRule::as_nsobject(Self) -> @Foundation.NSObject
+pub fn EKRecurrenceRule::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] EKRecurrenceRule::automatically_notifies_observers_for_key(S) -> Bool
+pub fn EKRecurrenceRule::calendar_identifier(Self) -> String
+pub fn EKRecurrenceRule::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn EKRecurrenceRule::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] EKRecurrenceRule::cast(S) -> Self?
+pub fn EKRecurrenceRule::class() -> @Objc2Runtime.Class
+pub fn EKRecurrenceRule::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn EKRecurrenceRule::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn EKRecurrenceRule::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn EKRecurrenceRule::days_of_the_month(Self) -> @Foundation.NSArrayOf[@Foundation.NSNumber]?
+pub fn EKRecurrenceRule::days_of_the_week(Self) -> @Foundation.NSArrayOf[EKRecurrenceDayOfWeek]?
+pub fn EKRecurrenceRule::days_of_the_year(Self) -> @Foundation.NSArrayOf[@Foundation.NSNumber]?
+pub fn EKRecurrenceRule::debug_description() -> String?
+pub fn EKRecurrenceRule::description() -> String?
+pub fn EKRecurrenceRule::equal(Self, Self) -> Bool
+pub fn EKRecurrenceRule::first_day_of_the_week(Self) -> Int64
+pub fn EKRecurrenceRule::frequency(Self) -> EKRecurrenceFrequency
+pub fn EKRecurrenceRule::from_object(@Objc2Runtime.Object) -> Self
+pub fn EKRecurrenceRule::hash() -> UInt64
+pub fn EKRecurrenceRule::hash_combine(Self, Hasher) -> Unit
+pub fn EKRecurrenceRule::init(Self) -> Self
+pub fn EKRecurrenceRule::init_recurrence_with_frequency(Self, EKRecurrenceFrequency, interval~ : Int64, end? : EKRecurrenceEnd) -> Self
+pub fn EKRecurrenceRule::init_recurrence_with_frequency_interval(Self, EKRecurrenceFrequency, Int64, days_of_the_week? : @Foundation.NSArrayOf[EKRecurrenceDayOfWeek], days_of_the_month? : @Foundation.NSArrayOf[@Foundation.NSNumber], months_of_the_year? : @Foundation.NSArrayOf[@Foundation.NSNumber], weeks_of_the_year? : @Foundation.NSArrayOf[@Foundation.NSNumber], days_of_the_year? : @Foundation.NSArrayOf[@Foundation.NSNumber], set_positions? : @Foundation.NSArrayOf[@Foundation.NSNumber], end? : EKRecurrenceEnd) -> Self
+pub fn EKRecurrenceRule::initialize() -> Unit
+pub fn EKRecurrenceRule::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn EKRecurrenceRule::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn EKRecurrenceRule::interval(Self) -> Int64
+pub fn EKRecurrenceRule::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] EKRecurrenceRule::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn EKRecurrenceRule::load() -> Unit
+pub fn EKRecurrenceRule::months_of_the_year(Self) -> @Foundation.NSArrayOf[@Foundation.NSNumber]?
+pub fn EKRecurrenceRule::new() -> Self
+pub fn EKRecurrenceRule::new_recurrence_with_frequency_interval_days_of_the_week_days_of_the_month_months_of_the_year_weeks_of_the_year_days_of_the_year_set_positions_end(EKRecurrenceFrequency, Int64, days? : @Foundation.NSArrayOf[EKRecurrenceDayOfWeek], month_days? : @Foundation.NSArrayOf[@Foundation.NSNumber], months? : @Foundation.NSArrayOf[@Foundation.NSNumber], weeks_of_the_year? : @Foundation.NSArrayOf[@Foundation.NSNumber], days_of_the_year? : @Foundation.NSArrayOf[@Foundation.NSNumber], set_positions? : @Foundation.NSArrayOf[@Foundation.NSNumber], end? : EKRecurrenceEnd) -> Self
+pub fn EKRecurrenceRule::new_recurrence_with_frequency_interval_end(EKRecurrenceFrequency, Int64, end? : EKRecurrenceEnd) -> Self
+pub fn EKRecurrenceRule::not_equal(Self, Self) -> Bool
+pub fn EKRecurrenceRule::output(Self, &Logger) -> Unit
+pub fn EKRecurrenceRule::recurrence_end(Self) -> EKRecurrenceEnd?
+pub fn EKRecurrenceRule::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn EKRecurrenceRule::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] EKRecurrenceRule::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn EKRecurrenceRule::set_positions(Self) -> @Foundation.NSArrayOf[@Foundation.NSNumber]?
+pub fn EKRecurrenceRule::set_recurrence_end(Self, EKRecurrenceEnd?) -> Unit
+pub fn EKRecurrenceRule::set_version(Int64) -> Unit
+pub fn EKRecurrenceRule::static_class() -> @Objc2Runtime.Class?
+pub fn EKRecurrenceRule::superclass() -> @Objc2Runtime.Class
+pub fn EKRecurrenceRule::tap(Self, (Self) -> Unit) -> Self
+pub fn EKRecurrenceRule::to_string(Self) -> String
+pub fn EKRecurrenceRule::use_stored_accessor() -> Bool
+pub fn EKRecurrenceRule::version() -> Int64
+pub fn EKRecurrenceRule::weeks_of_the_year(Self) -> @Foundation.NSArrayOf[@Foundation.NSNumber]?
+pub impl Eq for EKRecurrenceRule
+pub impl Hash for EKRecurrenceRule
+pub impl Show for EKRecurrenceRule
+pub impl IsEKObject for EKRecurrenceRule
+pub impl IsEKRecurrenceRule for EKRecurrenceRule
+pub impl @Foundation.IsNSObject for EKRecurrenceRule
+pub impl @Objc2Runtime.ObjCObject for EKRecurrenceRule
+
+pub struct EKReminder(@Objc2Runtime.Object)
+pub fn EKReminder::access_instance_variables_directly() -> Bool
+pub fn EKReminder::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn EKReminder::alloc() -> Self
+pub fn EKReminder::as_ekcalendaritem(Self) -> EKCalendarItem
+pub fn EKReminder::as_ekobject(Self) -> EKObject
+pub fn EKReminder::as_ekreminder(Self) -> Self
+pub fn EKReminder::as_nsobject(Self) -> @Foundation.NSObject
+pub fn EKReminder::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] EKReminder::automatically_notifies_observers_for_key(S) -> Bool
+pub fn EKReminder::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn EKReminder::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] EKReminder::cast(S) -> Self?
+pub fn EKReminder::class() -> @Objc2Runtime.Class
+pub fn EKReminder::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn EKReminder::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn EKReminder::completion_date(Self) -> @Foundation.NSDate?
+pub fn EKReminder::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn EKReminder::debug_description() -> String?
+pub fn EKReminder::description() -> String?
+pub fn EKReminder::due_date_components(Self) -> @Foundation.NSDateComponents?
+pub fn EKReminder::equal(Self, Self) -> Bool
+pub fn EKReminder::from_object(@Objc2Runtime.Object) -> Self
+pub fn EKReminder::hash() -> UInt64
+pub fn EKReminder::hash_combine(Self, Hasher) -> Unit
+pub fn EKReminder::init(Self) -> Self
+pub fn EKReminder::initialize() -> Unit
+pub fn EKReminder::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn EKReminder::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn EKReminder::is_completed(Self) -> Bool
+pub fn EKReminder::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] EKReminder::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn EKReminder::load() -> Unit
+pub fn EKReminder::new() -> Self
+pub fn EKReminder::not_equal(Self, Self) -> Bool
+pub fn EKReminder::output(Self, &Logger) -> Unit
+pub fn EKReminder::priority(Self) -> UInt64
+pub fn EKReminder::reminder_with_event_store(EKEventStore) -> Self
+pub fn EKReminder::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn EKReminder::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn EKReminder::set_completed(Self, Bool) -> Unit
+pub fn EKReminder::set_completion_date(Self, @Foundation.NSDate?) -> Unit
+pub fn EKReminder::set_due_date_components(Self, @Foundation.NSDateComponents?) -> Unit
+pub fn[S : @Foundation.ToNSString] EKReminder::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn EKReminder::set_priority(Self, UInt64) -> Unit
+pub fn EKReminder::set_start_date_components(Self, @Foundation.NSDateComponents?) -> Unit
+pub fn EKReminder::set_version(Int64) -> Unit
+pub fn EKReminder::start_date_components(Self) -> @Foundation.NSDateComponents?
+pub fn EKReminder::static_class() -> @Objc2Runtime.Class?
+pub fn EKReminder::superclass() -> @Objc2Runtime.Class
+pub fn EKReminder::tap(Self, (Self) -> Unit) -> Self
+pub fn EKReminder::to_string(Self) -> String
+pub fn EKReminder::use_stored_accessor() -> Bool
+pub fn EKReminder::version() -> Int64
+pub impl Eq for EKReminder
+pub impl Hash for EKReminder
+pub impl Show for EKReminder
+pub impl IsEKCalendarItem for EKReminder
+pub impl IsEKObject for EKReminder
+pub impl IsEKReminder for EKReminder
+pub impl @Foundation.IsNSObject for EKReminder
+pub impl @Objc2Runtime.ObjCObject for EKReminder
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct EKReminderPriority(UInt64)
+pub fn EKReminderPriority::compare(Self, Self) -> Int32
+pub fn EKReminderPriority::equal(Self, Self) -> Bool
+pub fn EKReminderPriority::from_raw(Int64) -> Self
+pub fn EKReminderPriority::hash(Self) -> Int32
+pub fn EKReminderPriority::hash_combine(Self, Hasher) -> Unit
+pub fn EKReminderPriority::high() -> Self
+pub fn EKReminderPriority::low() -> Self
+pub fn EKReminderPriority::medium() -> Self
+pub fn EKReminderPriority::none() -> Self
+pub fn EKReminderPriority::not_equal(Self, Self) -> Bool
+pub fn EKReminderPriority::op_ge(Self, Self) -> Bool
+pub fn EKReminderPriority::op_gt(Self, Self) -> Bool
+pub fn EKReminderPriority::op_le(Self, Self) -> Bool
+pub fn EKReminderPriority::op_lt(Self, Self) -> Bool
+pub fn EKReminderPriority::output(Self, &Logger) -> Unit
+pub fn EKReminderPriority::to_raw(Self) -> Int64
+pub fn EKReminderPriority::to_repr(Self) -> @debug.Repr
+pub fn EKReminderPriority::to_string(Self) -> String
+pub impl Show for EKReminderPriority
+pub impl @Objc2Runtime.CEnum for EKReminderPriority
+
+pub struct EKSource(@Objc2Runtime.Object)
+pub fn EKSource::access_instance_variables_directly() -> Bool
+pub fn EKSource::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn EKSource::alloc() -> Self
+pub fn EKSource::as_ekobject(Self) -> EKObject
+pub fn EKSource::as_eksource(Self) -> Self
+pub fn EKSource::as_nsobject(Self) -> @Foundation.NSObject
+pub fn EKSource::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] EKSource::automatically_notifies_observers_for_key(S) -> Bool
+pub fn EKSource::calendars(Self) -> @Foundation.NSSetOf[EKCalendar]
+pub fn EKSource::calendars_for_entity_type(Self, EKEntityType) -> @Foundation.NSSetOf[EKCalendar]
+pub fn EKSource::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn EKSource::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] EKSource::cast(S) -> Self?
+pub fn EKSource::class() -> @Objc2Runtime.Class
+pub fn EKSource::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn EKSource::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn EKSource::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn EKSource::debug_description() -> String?
+pub fn EKSource::description() -> String?
+pub fn EKSource::equal(Self, Self) -> Bool
+pub fn EKSource::from_object(@Objc2Runtime.Object) -> Self
+pub fn EKSource::hash() -> UInt64
+pub fn EKSource::hash_combine(Self, Hasher) -> Unit
+pub fn EKSource::init(Self) -> Self
+pub fn EKSource::initialize() -> Unit
+pub fn EKSource::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn EKSource::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn EKSource::is_delegate(Self) -> Bool
+pub fn EKSource::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] EKSource::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn EKSource::load() -> Unit
+pub fn EKSource::new() -> Self
+pub fn EKSource::not_equal(Self, Self) -> Bool
+pub fn EKSource::output(Self, &Logger) -> Unit
+pub fn EKSource::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn EKSource::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] EKSource::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn EKSource::set_version(Int64) -> Unit
+pub fn EKSource::source_identifier(Self) -> String
+pub fn EKSource::source_type(Self) -> EKSourceType
+pub fn EKSource::static_class() -> @Objc2Runtime.Class?
+pub fn EKSource::superclass() -> @Objc2Runtime.Class
+pub fn EKSource::tap(Self, (Self) -> Unit) -> Self
+pub fn EKSource::title(Self) -> String
+pub fn EKSource::to_string(Self) -> String
+pub fn EKSource::use_stored_accessor() -> Bool
+pub fn EKSource::version() -> Int64
+pub impl Eq for EKSource
+pub impl Hash for EKSource
+pub impl Show for EKSource
+pub impl IsEKObject for EKSource
+pub impl IsEKSource for EKSource
+pub impl @Foundation.IsNSObject for EKSource
+pub impl @Objc2Runtime.ObjCObject for EKSource
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct EKSourceType(Int64)
+pub fn EKSourceType::birthdays() -> Self
+pub fn EKSourceType::cal_dav() -> Self
+pub fn EKSourceType::compare(Self, Self) -> Int32
+pub fn EKSourceType::equal(Self, Self) -> Bool
+pub fn EKSourceType::exchange() -> Self
+pub fn EKSourceType::from_raw(Int64) -> Self
+pub fn EKSourceType::hash(Self) -> Int32
+pub fn EKSourceType::hash_combine(Self, Hasher) -> Unit
+pub fn EKSourceType::local_() -> Self
+pub fn EKSourceType::mobile_me() -> Self
+pub fn EKSourceType::not_equal(Self, Self) -> Bool
+pub fn EKSourceType::op_ge(Self, Self) -> Bool
+pub fn EKSourceType::op_gt(Self, Self) -> Bool
+pub fn EKSourceType::op_le(Self, Self) -> Bool
+pub fn EKSourceType::op_lt(Self, Self) -> Bool
+pub fn EKSourceType::output(Self, &Logger) -> Unit
+pub fn EKSourceType::subscribed() -> Self
+pub fn EKSourceType::to_raw(Self) -> Int64
+pub fn EKSourceType::to_repr(Self) -> @debug.Repr
+pub fn EKSourceType::to_string(Self) -> String
+pub impl Show for EKSourceType
+pub impl @Objc2Runtime.CEnum for EKSourceType
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct EKSpan(Int64)
+pub fn EKSpan::compare(Self, Self) -> Int32
+pub fn EKSpan::equal(Self, Self) -> Bool
+pub fn EKSpan::from_raw(Int64) -> Self
+pub fn EKSpan::future_events() -> Self
+pub fn EKSpan::hash(Self) -> Int32
+pub fn EKSpan::hash_combine(Self, Hasher) -> Unit
+pub fn EKSpan::not_equal(Self, Self) -> Bool
+pub fn EKSpan::op_ge(Self, Self) -> Bool
+pub fn EKSpan::op_gt(Self, Self) -> Bool
+pub fn EKSpan::op_le(Self, Self) -> Bool
+pub fn EKSpan::op_lt(Self, Self) -> Bool
+pub fn EKSpan::output(Self, &Logger) -> Unit
+pub fn EKSpan::this_event() -> Self
+pub fn EKSpan::to_raw(Self) -> Int64
+pub fn EKSpan::to_repr(Self) -> @debug.Repr
+pub fn EKSpan::to_string(Self) -> String
+pub impl Show for EKSpan
+pub impl @Objc2Runtime.CEnum for EKSpan
+
+pub struct EKStructuredLocation(@Objc2Runtime.Object)
+pub fn EKStructuredLocation::access_instance_variables_directly() -> Bool
+pub fn EKStructuredLocation::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn EKStructuredLocation::alloc() -> Self
+pub fn EKStructuredLocation::as_ekobject(Self) -> EKObject
+pub fn EKStructuredLocation::as_ekstructuredlocation(Self) -> Self
+pub fn EKStructuredLocation::as_nsobject(Self) -> @Foundation.NSObject
+pub fn EKStructuredLocation::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] EKStructuredLocation::automatically_notifies_observers_for_key(S) -> Bool
+pub fn EKStructuredLocation::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn EKStructuredLocation::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] EKStructuredLocation::cast(S) -> Self?
+pub fn EKStructuredLocation::class() -> @Objc2Runtime.Class
+pub fn EKStructuredLocation::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn EKStructuredLocation::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn EKStructuredLocation::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn EKStructuredLocation::debug_description() -> String?
+pub fn EKStructuredLocation::description() -> String?
+pub fn EKStructuredLocation::equal(Self, Self) -> Bool
+pub fn EKStructuredLocation::from_object(@Objc2Runtime.Object) -> Self
+pub fn EKStructuredLocation::geo_location(Self) -> @Foundation.NSObject?
+pub fn EKStructuredLocation::hash() -> UInt64
+pub fn EKStructuredLocation::hash_combine(Self, Hasher) -> Unit
+pub fn EKStructuredLocation::init(Self) -> Self
+pub fn EKStructuredLocation::initialize() -> Unit
+pub fn EKStructuredLocation::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn EKStructuredLocation::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn EKStructuredLocation::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] EKStructuredLocation::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn EKStructuredLocation::load() -> Unit
+pub fn EKStructuredLocation::location_with_map_item(@MapKit.MKMapItem) -> Self
+pub fn[S : @Foundation.ToNSString] EKStructuredLocation::location_with_title(S) -> Self
+pub fn EKStructuredLocation::new() -> Self
+pub fn EKStructuredLocation::not_equal(Self, Self) -> Bool
+pub fn EKStructuredLocation::output(Self, &Logger) -> Unit
+pub fn EKStructuredLocation::radius(Self) -> Double
+pub fn EKStructuredLocation::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn EKStructuredLocation::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn EKStructuredLocation::set_geo_location(Self, @Foundation.NSObject?) -> Unit
+pub fn[S : @Foundation.ToNSString] EKStructuredLocation::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn EKStructuredLocation::set_radius(Self, Double) -> Unit
+pub fn EKStructuredLocation::set_title(Self, @Foundation.NSString?) -> Unit
+pub fn EKStructuredLocation::set_version(Int64) -> Unit
+pub fn EKStructuredLocation::static_class() -> @Objc2Runtime.Class?
+pub fn EKStructuredLocation::superclass() -> @Objc2Runtime.Class
+pub fn EKStructuredLocation::tap(Self, (Self) -> Unit) -> Self
+pub fn EKStructuredLocation::title(Self) -> String?
+pub fn EKStructuredLocation::to_string(Self) -> String
+pub fn EKStructuredLocation::use_stored_accessor() -> Bool
+pub fn EKStructuredLocation::version() -> Int64
+pub impl Eq for EKStructuredLocation
+pub impl Hash for EKStructuredLocation
+pub impl Show for EKStructuredLocation
+pub impl IsEKObject for EKStructuredLocation
+pub impl IsEKStructuredLocation for EKStructuredLocation
+pub impl @Foundation.IsNSObject for EKStructuredLocation
+pub impl @Objc2Runtime.ObjCObject for EKStructuredLocation
+
+pub struct EKVirtualConferenceDescriptor(@Objc2Runtime.Object)
+pub fn EKVirtualConferenceDescriptor::access_instance_variables_directly() -> Bool
+pub fn EKVirtualConferenceDescriptor::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn EKVirtualConferenceDescriptor::alloc() -> Self
+pub fn EKVirtualConferenceDescriptor::as_ekvirtualconferencedescriptor(Self) -> Self
+pub fn EKVirtualConferenceDescriptor::as_nsobject(Self) -> @Foundation.NSObject
+pub fn EKVirtualConferenceDescriptor::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] EKVirtualConferenceDescriptor::automatically_notifies_observers_for_key(S) -> Bool
+pub fn EKVirtualConferenceDescriptor::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn EKVirtualConferenceDescriptor::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] EKVirtualConferenceDescriptor::cast(S) -> Self?
+pub fn EKVirtualConferenceDescriptor::class() -> @Objc2Runtime.Class
+pub fn EKVirtualConferenceDescriptor::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn EKVirtualConferenceDescriptor::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn EKVirtualConferenceDescriptor::conference_details(Self) -> String?
+pub fn EKVirtualConferenceDescriptor::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn EKVirtualConferenceDescriptor::debug_description() -> String?
+pub fn EKVirtualConferenceDescriptor::description() -> String?
+pub fn EKVirtualConferenceDescriptor::equal(Self, Self) -> Bool
+pub fn EKVirtualConferenceDescriptor::from_object(@Objc2Runtime.Object) -> Self
+pub fn EKVirtualConferenceDescriptor::hash() -> UInt64
+pub fn EKVirtualConferenceDescriptor::hash_combine(Self, Hasher) -> Unit
+pub fn EKVirtualConferenceDescriptor::init_with_title(Self, @Foundation.NSString?, url_descriptors~ : @Foundation.NSArrayOf[EKVirtualConferenceURLDescriptor], conference_details? : @Foundation.NSString) -> Self
+pub fn EKVirtualConferenceDescriptor::initialize() -> Unit
+pub fn EKVirtualConferenceDescriptor::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn EKVirtualConferenceDescriptor::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn EKVirtualConferenceDescriptor::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] EKVirtualConferenceDescriptor::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn EKVirtualConferenceDescriptor::load() -> Unit
+pub fn EKVirtualConferenceDescriptor::new_with_title(@Foundation.NSString?, url_descriptors~ : @Foundation.NSArrayOf[EKVirtualConferenceURLDescriptor], conference_details? : @Foundation.NSString) -> Self
+pub fn EKVirtualConferenceDescriptor::not_equal(Self, Self) -> Bool
+pub fn EKVirtualConferenceDescriptor::output(Self, &Logger) -> Unit
+pub fn EKVirtualConferenceDescriptor::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn EKVirtualConferenceDescriptor::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] EKVirtualConferenceDescriptor::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn EKVirtualConferenceDescriptor::set_version(Int64) -> Unit
+pub fn EKVirtualConferenceDescriptor::static_class() -> @Objc2Runtime.Class?
+pub fn EKVirtualConferenceDescriptor::superclass() -> @Objc2Runtime.Class
+pub fn EKVirtualConferenceDescriptor::tap(Self, (Self) -> Unit) -> Self
+pub fn EKVirtualConferenceDescriptor::title(Self) -> String?
+pub fn EKVirtualConferenceDescriptor::to_string(Self) -> String
+pub fn EKVirtualConferenceDescriptor::url_descriptors(Self) -> @Foundation.NSArrayOf[EKVirtualConferenceURLDescriptor]
+pub fn EKVirtualConferenceDescriptor::use_stored_accessor() -> Bool
+pub fn EKVirtualConferenceDescriptor::version() -> Int64
+pub impl Eq for EKVirtualConferenceDescriptor
+pub impl Hash for EKVirtualConferenceDescriptor
+pub impl Show for EKVirtualConferenceDescriptor
+pub impl IsEKVirtualConferenceDescriptor for EKVirtualConferenceDescriptor
+pub impl @Foundation.IsNSObject for EKVirtualConferenceDescriptor
+pub impl @Objc2Runtime.ObjCObject for EKVirtualConferenceDescriptor
+
+pub struct EKVirtualConferenceProvider(@Objc2Runtime.Object)
+pub fn EKVirtualConferenceProvider::access_instance_variables_directly() -> Bool
+pub fn EKVirtualConferenceProvider::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn EKVirtualConferenceProvider::alloc() -> Self
+pub fn EKVirtualConferenceProvider::as_ekvirtualconferenceprovider(Self) -> Self
+pub fn EKVirtualConferenceProvider::as_nsextensionrequesthandling(Self) -> @Foundation.NSExtensionRequestHandling
+pub fn EKVirtualConferenceProvider::as_nsobject(Self) -> @Foundation.NSObject
+pub fn EKVirtualConferenceProvider::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] EKVirtualConferenceProvider::automatically_notifies_observers_for_key(S) -> Bool
+pub fn EKVirtualConferenceProvider::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn EKVirtualConferenceProvider::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] EKVirtualConferenceProvider::cast(S) -> Self?
+pub fn EKVirtualConferenceProvider::class() -> @Objc2Runtime.Class
+pub fn EKVirtualConferenceProvider::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn EKVirtualConferenceProvider::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn EKVirtualConferenceProvider::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn EKVirtualConferenceProvider::debug_description() -> String?
+pub fn EKVirtualConferenceProvider::description() -> String?
+pub fn EKVirtualConferenceProvider::equal(Self, Self) -> Bool
+pub fn EKVirtualConferenceProvider::fetch_available_room_types(Self, (@Foundation.NSArray?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn EKVirtualConferenceProvider::fetch_available_room_types_async(Self) -> @Foundation.NSArray? raise @Objc2Runtime.CocoaError
+pub fn EKVirtualConferenceProvider::fetch_available_room_types_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn[S : @Foundation.ToNSString] EKVirtualConferenceProvider::fetch_virtual_conference_for_identifier(Self, S, (EKVirtualConferenceDescriptor?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn[S : @Foundation.ToNSString] EKVirtualConferenceProvider::fetch_virtual_conference_for_identifier_async(Self, S) -> EKVirtualConferenceDescriptor? raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] EKVirtualConferenceProvider::fetch_virtual_conference_for_identifier_raw(Self, S, @Objc2Runtime.Block) -> Unit
+pub fn EKVirtualConferenceProvider::from_object(@Objc2Runtime.Object) -> Self
+pub fn EKVirtualConferenceProvider::hash() -> UInt64
+pub fn EKVirtualConferenceProvider::hash_combine(Self, Hasher) -> Unit
+pub fn EKVirtualConferenceProvider::init(Self) -> Self
+pub fn EKVirtualConferenceProvider::initialize() -> Unit
+pub fn EKVirtualConferenceProvider::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn EKVirtualConferenceProvider::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn EKVirtualConferenceProvider::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] EKVirtualConferenceProvider::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn EKVirtualConferenceProvider::load() -> Unit
+pub fn EKVirtualConferenceProvider::new() -> Self
+pub fn EKVirtualConferenceProvider::not_equal(Self, Self) -> Bool
+pub fn EKVirtualConferenceProvider::output(Self, &Logger) -> Unit
+pub fn EKVirtualConferenceProvider::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn EKVirtualConferenceProvider::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] EKVirtualConferenceProvider::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn EKVirtualConferenceProvider::set_version(Int64) -> Unit
+pub fn EKVirtualConferenceProvider::static_class() -> @Objc2Runtime.Class?
+pub fn EKVirtualConferenceProvider::superclass() -> @Objc2Runtime.Class
+pub fn EKVirtualConferenceProvider::tap(Self, (Self) -> Unit) -> Self
+pub fn EKVirtualConferenceProvider::to_string(Self) -> String
+pub fn EKVirtualConferenceProvider::use_stored_accessor() -> Bool
+pub fn EKVirtualConferenceProvider::version() -> Int64
+pub impl Eq for EKVirtualConferenceProvider
+pub impl Hash for EKVirtualConferenceProvider
+pub impl Show for EKVirtualConferenceProvider
+pub impl IsEKVirtualConferenceProvider for EKVirtualConferenceProvider
+pub impl @Foundation.IsNSObject for EKVirtualConferenceProvider
+pub impl @Objc2Runtime.ObjCObject for EKVirtualConferenceProvider
+
+pub struct EKVirtualConferenceRoomTypeDescriptor(@Objc2Runtime.Object)
+pub fn EKVirtualConferenceRoomTypeDescriptor::access_instance_variables_directly() -> Bool
+pub fn EKVirtualConferenceRoomTypeDescriptor::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn EKVirtualConferenceRoomTypeDescriptor::alloc() -> Self
+pub fn EKVirtualConferenceRoomTypeDescriptor::as_ekvirtualconferenceroomtypedescriptor(Self) -> Self
+pub fn EKVirtualConferenceRoomTypeDescriptor::as_nsobject(Self) -> @Foundation.NSObject
+pub fn EKVirtualConferenceRoomTypeDescriptor::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] EKVirtualConferenceRoomTypeDescriptor::automatically_notifies_observers_for_key(S) -> Bool
+pub fn EKVirtualConferenceRoomTypeDescriptor::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn EKVirtualConferenceRoomTypeDescriptor::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] EKVirtualConferenceRoomTypeDescriptor::cast(S) -> Self?
+pub fn EKVirtualConferenceRoomTypeDescriptor::class() -> @Objc2Runtime.Class
+pub fn EKVirtualConferenceRoomTypeDescriptor::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn EKVirtualConferenceRoomTypeDescriptor::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn EKVirtualConferenceRoomTypeDescriptor::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn EKVirtualConferenceRoomTypeDescriptor::debug_description() -> String?
+pub fn EKVirtualConferenceRoomTypeDescriptor::description() -> String?
+pub fn EKVirtualConferenceRoomTypeDescriptor::equal(Self, Self) -> Bool
+pub fn EKVirtualConferenceRoomTypeDescriptor::from_object(@Objc2Runtime.Object) -> Self
+pub fn EKVirtualConferenceRoomTypeDescriptor::hash() -> UInt64
+pub fn EKVirtualConferenceRoomTypeDescriptor::hash_combine(Self, Hasher) -> Unit
+pub fn EKVirtualConferenceRoomTypeDescriptor::identifier(Self) -> String
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] EKVirtualConferenceRoomTypeDescriptor::init_with_title(Self, S, identifier~ : S2) -> Self
+pub fn EKVirtualConferenceRoomTypeDescriptor::initialize() -> Unit
+pub fn EKVirtualConferenceRoomTypeDescriptor::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn EKVirtualConferenceRoomTypeDescriptor::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn EKVirtualConferenceRoomTypeDescriptor::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] EKVirtualConferenceRoomTypeDescriptor::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn EKVirtualConferenceRoomTypeDescriptor::load() -> Unit
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] EKVirtualConferenceRoomTypeDescriptor::new_with_title(S, identifier~ : S2) -> Self
+pub fn EKVirtualConferenceRoomTypeDescriptor::not_equal(Self, Self) -> Bool
+pub fn EKVirtualConferenceRoomTypeDescriptor::output(Self, &Logger) -> Unit
+pub fn EKVirtualConferenceRoomTypeDescriptor::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn EKVirtualConferenceRoomTypeDescriptor::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] EKVirtualConferenceRoomTypeDescriptor::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn EKVirtualConferenceRoomTypeDescriptor::set_version(Int64) -> Unit
+pub fn EKVirtualConferenceRoomTypeDescriptor::static_class() -> @Objc2Runtime.Class?
+pub fn EKVirtualConferenceRoomTypeDescriptor::superclass() -> @Objc2Runtime.Class
+pub fn EKVirtualConferenceRoomTypeDescriptor::tap(Self, (Self) -> Unit) -> Self
+pub fn EKVirtualConferenceRoomTypeDescriptor::title(Self) -> String
+pub fn EKVirtualConferenceRoomTypeDescriptor::to_string(Self) -> String
+pub fn EKVirtualConferenceRoomTypeDescriptor::use_stored_accessor() -> Bool
+pub fn EKVirtualConferenceRoomTypeDescriptor::version() -> Int64
+pub impl Eq for EKVirtualConferenceRoomTypeDescriptor
+pub impl Hash for EKVirtualConferenceRoomTypeDescriptor
+pub impl Show for EKVirtualConferenceRoomTypeDescriptor
+pub impl IsEKVirtualConferenceRoomTypeDescriptor for EKVirtualConferenceRoomTypeDescriptor
+pub impl @Foundation.IsNSObject for EKVirtualConferenceRoomTypeDescriptor
+pub impl @Objc2Runtime.ObjCObject for EKVirtualConferenceRoomTypeDescriptor
+
+pub struct EKVirtualConferenceURLDescriptor(@Objc2Runtime.Object)
+pub fn EKVirtualConferenceURLDescriptor::access_instance_variables_directly() -> Bool
+pub fn EKVirtualConferenceURLDescriptor::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn EKVirtualConferenceURLDescriptor::alloc() -> Self
+pub fn EKVirtualConferenceURLDescriptor::as_ekvirtualconferenceurldescriptor(Self) -> Self
+pub fn EKVirtualConferenceURLDescriptor::as_nsobject(Self) -> @Foundation.NSObject
+pub fn EKVirtualConferenceURLDescriptor::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] EKVirtualConferenceURLDescriptor::automatically_notifies_observers_for_key(S) -> Bool
+pub fn EKVirtualConferenceURLDescriptor::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn EKVirtualConferenceURLDescriptor::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] EKVirtualConferenceURLDescriptor::cast(S) -> Self?
+pub fn EKVirtualConferenceURLDescriptor::class() -> @Objc2Runtime.Class
+pub fn EKVirtualConferenceURLDescriptor::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn EKVirtualConferenceURLDescriptor::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn EKVirtualConferenceURLDescriptor::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn EKVirtualConferenceURLDescriptor::debug_description() -> String?
+pub fn EKVirtualConferenceURLDescriptor::description() -> String?
+pub fn EKVirtualConferenceURLDescriptor::equal(Self, Self) -> Bool
+pub fn EKVirtualConferenceURLDescriptor::from_object(@Objc2Runtime.Object) -> Self
+pub fn EKVirtualConferenceURLDescriptor::hash() -> UInt64
+pub fn EKVirtualConferenceURLDescriptor::hash_combine(Self, Hasher) -> Unit
+pub fn EKVirtualConferenceURLDescriptor::init_with_title(Self, @Foundation.NSString?, url~ : @Foundation.NSURL) -> Self
+pub fn EKVirtualConferenceURLDescriptor::initialize() -> Unit
+pub fn EKVirtualConferenceURLDescriptor::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn EKVirtualConferenceURLDescriptor::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn EKVirtualConferenceURLDescriptor::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] EKVirtualConferenceURLDescriptor::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn EKVirtualConferenceURLDescriptor::load() -> Unit
+pub fn EKVirtualConferenceURLDescriptor::new_with_title(@Foundation.NSString?, url~ : @Foundation.NSURL) -> Self
+pub fn EKVirtualConferenceURLDescriptor::not_equal(Self, Self) -> Bool
+pub fn EKVirtualConferenceURLDescriptor::output(Self, &Logger) -> Unit
+pub fn EKVirtualConferenceURLDescriptor::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn EKVirtualConferenceURLDescriptor::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] EKVirtualConferenceURLDescriptor::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn EKVirtualConferenceURLDescriptor::set_version(Int64) -> Unit
+pub fn EKVirtualConferenceURLDescriptor::static_class() -> @Objc2Runtime.Class?
+pub fn EKVirtualConferenceURLDescriptor::superclass() -> @Objc2Runtime.Class
+pub fn EKVirtualConferenceURLDescriptor::tap(Self, (Self) -> Unit) -> Self
+pub fn EKVirtualConferenceURLDescriptor::title(Self) -> String?
+pub fn EKVirtualConferenceURLDescriptor::to_string(Self) -> String
+pub fn EKVirtualConferenceURLDescriptor::url(Self) -> @Foundation.NSURL
+pub fn EKVirtualConferenceURLDescriptor::use_stored_accessor() -> Bool
+pub fn EKVirtualConferenceURLDescriptor::version() -> Int64
+pub impl Eq for EKVirtualConferenceURLDescriptor
+pub impl Hash for EKVirtualConferenceURLDescriptor
+pub impl Show for EKVirtualConferenceURLDescriptor
+pub impl IsEKVirtualConferenceURLDescriptor for EKVirtualConferenceURLDescriptor
+pub impl @Foundation.IsNSObject for EKVirtualConferenceURLDescriptor
+pub impl @Objc2Runtime.ObjCObject for EKVirtualConferenceURLDescriptor
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct EKWeekday(Int64)
+pub fn EKWeekday::compare(Self, Self) -> Int32
+pub fn EKWeekday::equal(Self, Self) -> Bool
+pub fn EKWeekday::friday() -> Self
+pub fn EKWeekday::friday_2() -> Self
+pub fn EKWeekday::from_raw(Int64) -> Self
+pub fn EKWeekday::hash(Self) -> Int32
+pub fn EKWeekday::hash_combine(Self, Hasher) -> Unit
+pub fn EKWeekday::monday() -> Self
+pub fn EKWeekday::monday_2() -> Self
+pub fn EKWeekday::not_equal(Self, Self) -> Bool
+pub fn EKWeekday::op_ge(Self, Self) -> Bool
+pub fn EKWeekday::op_gt(Self, Self) -> Bool
+pub fn EKWeekday::op_le(Self, Self) -> Bool
+pub fn EKWeekday::op_lt(Self, Self) -> Bool
+pub fn EKWeekday::output(Self, &Logger) -> Unit
+pub fn EKWeekday::saturday() -> Self
+pub fn EKWeekday::saturday_2() -> Self
+pub fn EKWeekday::sunday() -> Self
+pub fn EKWeekday::sunday_2() -> Self
+pub fn EKWeekday::thursday() -> Self
+pub fn EKWeekday::thursday_2() -> Self
+pub fn EKWeekday::to_raw(Self) -> Int64
+pub fn EKWeekday::to_repr(Self) -> @debug.Repr
+pub fn EKWeekday::to_string(Self) -> String
+pub fn EKWeekday::tuesday() -> Self
+pub fn EKWeekday::tuesday_2() -> Self
+pub fn EKWeekday::wednesday() -> Self
+pub fn EKWeekday::wednesday_2() -> Self
+pub impl Show for EKWeekday
+pub impl @Objc2Runtime.CEnum for EKWeekday
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsEKAlarm {
+  fn as_ekalarm(Self) -> EKAlarm
+}
+
+pub(open) trait IsEKCalendar {
+  fn as_ekcalendar(Self) -> EKCalendar
+}
+
+pub(open) trait IsEKCalendarItem {
+  fn as_ekcalendaritem(Self) -> EKCalendarItem
+}
+
+pub(open) trait IsEKEvent {
+  fn as_ekevent(Self) -> EKEvent
+}
+
+pub(open) trait IsEKEventStore {
+  fn as_ekeventstore(Self) -> EKEventStore
+}
+
+pub(open) trait IsEKObject {
+  fn as_ekobject(Self) -> EKObject
+}
+
+pub(open) trait IsEKParticipant {
+  fn as_ekparticipant(Self) -> EKParticipant
+}
+
+pub(open) trait IsEKRecurrenceDayOfWeek {
+  fn as_ekrecurrencedayofweek(Self) -> EKRecurrenceDayOfWeek
+}
+
+pub(open) trait IsEKRecurrenceEnd {
+  fn as_ekrecurrenceend(Self) -> EKRecurrenceEnd
+}
+
+pub(open) trait IsEKRecurrenceRule {
+  fn as_ekrecurrencerule(Self) -> EKRecurrenceRule
+}
+
+pub(open) trait IsEKReminder {
+  fn as_ekreminder(Self) -> EKReminder
+}
+
+pub(open) trait IsEKSource {
+  fn as_eksource(Self) -> EKSource
+}
+
+pub(open) trait IsEKStructuredLocation {
+  fn as_ekstructuredlocation(Self) -> EKStructuredLocation
+}
+
+pub(open) trait IsEKVirtualConferenceDescriptor {
+  fn as_ekvirtualconferencedescriptor(Self) -> EKVirtualConferenceDescriptor
+}
+
+pub(open) trait IsEKVirtualConferenceProvider {
+  fn as_ekvirtualconferenceprovider(Self) -> EKVirtualConferenceProvider
+}
+
+pub(open) trait IsEKVirtualConferenceRoomTypeDescriptor {
+  fn as_ekvirtualconferenceroomtypedescriptor(Self) -> EKVirtualConferenceRoomTypeDescriptor
+}
+
+pub(open) trait IsEKVirtualConferenceURLDescriptor {
+  fn as_ekvirtualconferenceurldescriptor(Self) -> EKVirtualConferenceURLDescriptor
+}

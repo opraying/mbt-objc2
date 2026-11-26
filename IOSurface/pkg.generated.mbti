@@ -1,0 +1,563 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/IOSurface"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/ref",
+  "opraying/objc2/CoreFoundation",
+  "opraying/objc2/Objc2Runtime",
+}
+
+// Values
+pub const IOSURFACE_API_H : Int64 = 1
+
+pub const IOSURFACE_H : Int64 = 1
+
+pub const IOSURFACE_OBJC_H : Int64 = 1
+
+pub const IOSURFACE_REF_H : Int64 = 1
+
+pub const IO_SURFACE_PIXEL_FORMAT_BGRA : UInt32 = 1111970369
+
+pub const IO_SURFACE_PIXEL_FORMAT_RGBA : UInt32 = 0x52474241
+
+pub const IO_SURFACE_PLANE_0 : Int64 = 0
+
+pub fn adopt_iosurface(IOSurface) -> IOSurface?
+
+pub fn adopt_iosurface_retained(IOSurface) -> @Objc2Runtime.CFRetained[IOSurface]?
+
+pub fn[S : @CoreFoundation.AsCFString] io_surface_align_property(S, UInt64) -> UInt64
+
+pub fn io_surface_allows_pixel_size_casting(IOSurface) -> Bool
+
+pub fn io_surface_copy_all_values(IOSurface) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]?
+
+pub fn[S : @CoreFoundation.AsCFString] io_surface_copy_value(IOSurface, S) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?
+
+pub fn[S : @CoreFoundation.AsCFDictionary] io_surface_create(S) -> @Objc2Runtime.CFRetained[IOSurface]?
+
+pub fn io_surface_create_mach_port(IOSurface) -> UInt32
+
+pub fn io_surface_decrement_use_count(IOSurface) -> Unit
+
+pub fn io_surface_get_alloc_size(IOSurface) -> UInt64
+
+pub fn io_surface_get_base_address(IOSurface) -> @Objc2Runtime.Ptr
+
+pub fn io_surface_get_base_address_of_plane(IOSurface, UInt64) -> @Objc2Runtime.Ptr
+
+pub fn io_surface_get_bit_depth_of_component_of_plane(IOSurface, UInt64, UInt64) -> UInt64
+
+pub fn io_surface_get_bit_offset_of_component_of_plane(IOSurface, UInt64, UInt64) -> UInt64
+
+pub fn io_surface_get_bytes_per_element(IOSurface) -> UInt64
+
+pub fn io_surface_get_bytes_per_element_of_plane(IOSurface, UInt64) -> UInt64
+
+pub fn io_surface_get_bytes_per_row(IOSurface) -> UInt64
+
+pub fn io_surface_get_bytes_per_row_of_plane(IOSurface, UInt64) -> UInt64
+
+pub fn io_surface_get_element_height(IOSurface) -> UInt64
+
+pub fn io_surface_get_element_height_of_plane(IOSurface, UInt64) -> UInt64
+
+pub fn io_surface_get_element_width(IOSurface) -> UInt64
+
+pub fn io_surface_get_element_width_of_plane(IOSurface, UInt64) -> UInt64
+
+pub fn io_surface_get_height(IOSurface) -> UInt64
+
+pub fn io_surface_get_height_of_plane(IOSurface, UInt64) -> UInt64
+
+pub fn io_surface_get_id(IOSurface) -> UInt32
+
+pub fn io_surface_get_name_of_component_of_plane(IOSurface, UInt64, UInt64) -> IOSurfaceComponentName
+
+pub fn io_surface_get_number_of_components_of_plane(IOSurface, UInt64) -> UInt64
+
+pub fn io_surface_get_pixel_format(IOSurface) -> UInt32
+
+pub fn io_surface_get_plane_count(IOSurface) -> UInt64
+
+pub fn[S : @CoreFoundation.AsCFString] io_surface_get_property_alignment(S) -> UInt64
+
+pub fn[S : @CoreFoundation.AsCFString] io_surface_get_property_maximum(S) -> UInt64
+
+pub fn io_surface_get_range_of_component_of_plane(IOSurface, UInt64, UInt64) -> IOSurfaceComponentRange
+
+pub fn io_surface_get_seed(IOSurface) -> UInt32
+
+pub fn io_surface_get_subsampling(IOSurface) -> IOSurfaceSubsampling
+
+pub fn io_surface_get_type_id() -> UInt64
+
+pub fn io_surface_get_type_of_component_of_plane(IOSurface, UInt64, UInt64) -> IOSurfaceComponentType
+
+pub fn io_surface_get_use_count(IOSurface) -> Int32
+
+pub fn io_surface_get_width(IOSurface) -> UInt64
+
+pub fn io_surface_get_width_of_plane(IOSurface, UInt64) -> UInt64
+
+pub fn io_surface_increment_use_count(IOSurface) -> Unit
+
+pub fn io_surface_is_in_use(IOSurface) -> Bool
+
+pub fn io_surface_lock(IOSurface, @Objc2Runtime.Bitflags[IOSurfaceLockOptions], @ref.Ref[UInt32]?) -> Unit raise @Objc2Runtime.StatusError
+
+pub fn io_surface_lock_status(IOSurface, @Objc2Runtime.Bitflags[IOSurfaceLockOptions], @ref.Ref[UInt32]?) -> Int32
+
+pub fn io_surface_lookup(UInt32) -> IOSurface
+
+pub fn io_surface_lookup_from_mach_port(UInt32) -> IOSurface
+
+pub fn io_surface_property_alloc_size_key() -> String?
+
+pub fn io_surface_property_key_alloc_size() -> String?
+
+pub fn io_surface_property_key_bytes_per_element() -> String?
+
+pub fn io_surface_property_key_bytes_per_row() -> String?
+
+pub fn io_surface_property_key_cache_mode() -> String?
+
+pub fn io_surface_property_key_element_height() -> String?
+
+pub fn io_surface_property_key_element_width() -> String?
+
+pub fn io_surface_property_key_height() -> String?
+
+pub fn io_surface_property_key_name() -> String?
+
+pub fn io_surface_property_key_offset() -> String?
+
+pub fn io_surface_property_key_pixel_format() -> String?
+
+pub fn io_surface_property_key_pixel_size_casting_allowed() -> String?
+
+pub fn io_surface_property_key_plane_base() -> String?
+
+pub fn io_surface_property_key_plane_bytes_per_element() -> String?
+
+pub fn io_surface_property_key_plane_bytes_per_row() -> String?
+
+pub fn io_surface_property_key_plane_element_height() -> String?
+
+pub fn io_surface_property_key_plane_element_width() -> String?
+
+pub fn io_surface_property_key_plane_height() -> String?
+
+pub fn io_surface_property_key_plane_info() -> String?
+
+pub fn io_surface_property_key_plane_offset() -> String?
+
+pub fn io_surface_property_key_plane_size() -> String?
+
+pub fn io_surface_property_key_plane_width() -> String?
+
+pub fn io_surface_property_key_width() -> String?
+
+pub fn io_surface_remove_all_values(IOSurface) -> Unit
+
+pub fn[S : @CoreFoundation.AsCFString] io_surface_remove_value(IOSurface, S) -> Unit
+
+pub fn io_surface_set_ownership_identity(IOSurface, UInt32, Int32, UInt32) -> Unit raise
+
+pub fn io_surface_set_ownership_identity_available() -> Bool
+
+pub fn io_surface_set_ownership_identity_status(IOSurface, UInt32, Int32, UInt32) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn io_surface_set_ownership_identity_status_available() -> Bool
+
+pub fn io_surface_set_purgeable(IOSurface, UInt32, @ref.Ref[UInt32]?) -> Unit raise @Objc2Runtime.StatusError
+
+pub fn io_surface_set_purgeable_status(IOSurface, UInt32, @ref.Ref[UInt32]?) -> Int32
+
+pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] io_surface_set_value(IOSurface, S, S2) -> Unit
+
+pub fn[S : @CoreFoundation.AsCFDictionary] io_surface_set_values(IOSurface, S) -> Unit
+
+pub fn io_surface_unlock(IOSurface, @Objc2Runtime.Bitflags[IOSurfaceLockOptions], @ref.Ref[UInt32]?) -> Unit raise @Objc2Runtime.StatusError
+
+pub fn io_surface_unlock_status(IOSurface, @Objc2Runtime.Bitflags[IOSurfaceLockOptions], @ref.Ref[UInt32]?) -> Int32
+
+pub fn iosurface_as_cftype(IOSurface) -> @Objc2Runtime.CFType
+
+pub fn iosurface_create_bgra8(Int32, Int32) -> @Objc2Runtime.CFRetained[IOSurface]?
+
+pub fn iosurface_create_rgba8(Int32, Int32) -> @Objc2Runtime.CFRetained[IOSurface]?
+
+pub fn iosurface_plane_size(@Objc2Runtime.CFType, Int64) -> (Int64, Int64)
+
+pub let kIOSurfaceComponentNameAlpha : Int32
+
+pub let kIOSurfaceComponentNameBlue : Int32
+
+pub let kIOSurfaceComponentNameChromaBlue : Int32
+
+pub let kIOSurfaceComponentNameChromaRed : Int32
+
+pub let kIOSurfaceComponentNameGreen : Int32
+
+pub let kIOSurfaceComponentNameLuma : Int32
+
+pub let kIOSurfaceComponentNameRed : Int32
+
+pub let kIOSurfaceComponentNameUnknown : Int32
+
+pub let kIOSurfaceComponentRangeFullRange : Int32
+
+pub let kIOSurfaceComponentRangeUnknown : Int32
+
+pub let kIOSurfaceComponentRangeVideoRange : Int32
+
+pub let kIOSurfaceComponentRangeWideRange : Int32
+
+pub let kIOSurfaceComponentTypeFloat : Int32
+
+pub let kIOSurfaceComponentTypeSignedInteger : Int32
+
+pub let kIOSurfaceComponentTypeSignedNormalized : Int32
+
+pub let kIOSurfaceComponentTypeUnknown : Int32
+
+pub let kIOSurfaceComponentTypeUnsignedInteger : Int32
+
+pub let kIOSurfaceCopybackCache : UInt32
+
+pub let kIOSurfaceCopybackInnerCache : UInt32
+
+pub let kIOSurfaceDefaultCache : UInt32
+
+pub let kIOSurfaceInhibitCache : UInt32
+
+pub let kIOSurfaceMapCacheShift : UInt32
+
+pub let kIOSurfaceMapCopybackCache : UInt32
+
+pub let kIOSurfaceMapCopybackInnerCache : UInt32
+
+pub let kIOSurfaceMapDefaultCache : UInt32
+
+pub let kIOSurfaceMapInhibitCache : UInt32
+
+pub let kIOSurfaceMapWriteCombineCache : UInt32
+
+pub let kIOSurfaceMapWriteThruCache : UInt32
+
+pub let kIOSurfaceMemoryLedgerTagDefault : Int32
+
+pub let kIOSurfaceMemoryLedgerTagGraphics : Int32
+
+pub let kIOSurfaceMemoryLedgerTagMedia : Int32
+
+pub let kIOSurfaceMemoryLedgerTagNetwork : Int32
+
+pub let kIOSurfaceMemoryLedgerTagNeural : Int32
+
+pub let kIOSurfaceSubsampling411 : Int32
+
+pub let kIOSurfaceSubsampling420 : Int32
+
+pub let kIOSurfaceSubsampling422 : Int32
+
+pub let kIOSurfaceSubsamplingNone : Int32
+
+pub let kIOSurfaceSubsamplingUnknown : Int32
+
+pub let kIOSurfaceWriteCombineCache : UInt32
+
+pub let kIOSurfaceWriteThruCache : UInt32
+
+pub fn k_io_surface_alloc_size() -> @CoreFoundation.CFString?
+
+pub fn k_io_surface_bytes_per_element() -> @CoreFoundation.CFString?
+
+pub fn k_io_surface_bytes_per_row() -> @CoreFoundation.CFString?
+
+pub fn k_io_surface_cache_mode() -> @CoreFoundation.CFString?
+
+pub fn k_io_surface_color_space() -> @CoreFoundation.CFString?
+
+pub fn k_io_surface_content_headroom() -> @CoreFoundation.CFString?
+
+pub fn k_io_surface_element_height() -> @CoreFoundation.CFString?
+
+pub fn k_io_surface_element_width() -> @CoreFoundation.CFString?
+
+pub fn k_io_surface_height() -> @CoreFoundation.CFString?
+
+pub fn k_io_surface_icc_profile() -> @CoreFoundation.CFString?
+
+pub fn k_io_surface_is_global() -> @CoreFoundation.CFString?
+
+pub fn k_io_surface_name() -> @CoreFoundation.CFString?
+
+pub fn k_io_surface_offset() -> @CoreFoundation.CFString?
+
+pub fn k_io_surface_pixel_format() -> @CoreFoundation.CFString?
+
+pub fn k_io_surface_pixel_size_casting_allowed() -> @CoreFoundation.CFString?
+
+pub fn k_io_surface_plane_base() -> @CoreFoundation.CFString?
+
+pub fn k_io_surface_plane_bits_per_element() -> @CoreFoundation.CFString?
+
+pub fn k_io_surface_plane_bytes_per_element() -> @CoreFoundation.CFString?
+
+pub fn k_io_surface_plane_bytes_per_row() -> @CoreFoundation.CFString?
+
+pub fn k_io_surface_plane_component_bit_depths() -> @CoreFoundation.CFString?
+
+pub fn k_io_surface_plane_component_bit_offsets() -> @CoreFoundation.CFString?
+
+pub fn k_io_surface_plane_component_names() -> @CoreFoundation.CFString?
+
+pub fn k_io_surface_plane_component_ranges() -> @CoreFoundation.CFString?
+
+pub fn k_io_surface_plane_component_types() -> @CoreFoundation.CFString?
+
+pub fn k_io_surface_plane_element_height() -> @CoreFoundation.CFString?
+
+pub fn k_io_surface_plane_element_width() -> @CoreFoundation.CFString?
+
+pub fn k_io_surface_plane_height() -> @CoreFoundation.CFString?
+
+pub fn k_io_surface_plane_info() -> @CoreFoundation.CFString?
+
+pub fn k_io_surface_plane_offset() -> @CoreFoundation.CFString?
+
+pub fn k_io_surface_plane_size() -> @CoreFoundation.CFString?
+
+pub fn k_io_surface_plane_width() -> @CoreFoundation.CFString?
+
+pub fn k_io_surface_subsampling() -> @CoreFoundation.CFString?
+
+pub fn k_io_surface_width() -> @CoreFoundation.CFString?
+
+pub fn k_iosurface_bytes_per_element() -> @Objc2Runtime.CFType
+
+pub fn k_iosurface_height() -> @Objc2Runtime.CFType
+
+pub fn k_iosurface_pixel_format() -> @Objc2Runtime.CFType
+
+pub fn k_iosurface_width() -> @Objc2Runtime.CFType
+
+pub fn null_iosurface() -> IOSurface
+
+pub fn retain_iosurface(IOSurface) -> @Objc2Runtime.CFRetained[IOSurface]?
+
+// Errors
+
+// Types and methods
+#external
+pub type IOSurface
+pub fn IOSurface::alloc_size(Self) -> UInt64
+pub fn IOSurface::allows_pixel_size_casting(Self) -> Bool
+pub fn IOSurface::as_cftype(Self) -> @Objc2Runtime.CFType
+pub fn IOSurface::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn IOSurface::base_address(Self) -> @Objc2Runtime.Ptr
+pub fn IOSurface::base_address_of_plane(Self, UInt64) -> @Objc2Runtime.Ptr
+pub fn IOSurface::bit_depth_of_component_of_plane(Self, UInt64, UInt64) -> UInt64
+pub fn IOSurface::bit_offset_of_component_of_plane(Self, UInt64, UInt64) -> UInt64
+pub fn IOSurface::bytes_per_element(Self) -> UInt64
+pub fn IOSurface::bytes_per_element_of_plane(Self, UInt64) -> UInt64
+pub fn IOSurface::bytes_per_row(Self) -> UInt64
+pub fn IOSurface::bytes_per_row_of_plane(Self, UInt64) -> UInt64
+pub fn IOSurface::copy_all_values(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]?
+pub fn[S : @CoreFoundation.AsCFString] IOSurface::copy_value(Self, S) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?
+pub fn IOSurface::create_bgra8(Int32, Int32) -> @Objc2Runtime.CFRetained[Self]?
+pub fn IOSurface::create_mach_port(Self) -> UInt32
+pub fn IOSurface::create_rgba8(Int32, Int32) -> @Objc2Runtime.CFRetained[Self]?
+pub fn IOSurface::decrement_use_count(Self) -> Unit
+pub fn IOSurface::element_height(Self) -> UInt64
+pub fn IOSurface::element_height_of_plane(Self, UInt64) -> UInt64
+pub fn IOSurface::element_width(Self) -> UInt64
+pub fn IOSurface::element_width_of_plane(Self, UInt64) -> UInt64
+pub fn IOSurface::equal(Self, Self) -> Bool
+pub fn IOSurface::from_cftype(@Objc2Runtime.CFType) -> Self
+pub fn IOSurface::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn IOSurface::height(Self) -> UInt64
+pub fn IOSurface::height_of_plane(Self, UInt64) -> UInt64
+pub fn IOSurface::id(Self) -> UInt32
+pub fn IOSurface::increment_use_count(Self) -> Unit
+pub fn IOSurface::is_in_use(Self) -> Bool
+pub fn IOSurface::lock(Self, @Objc2Runtime.Bitflags[IOSurfaceLockOptions], @ref.Ref[UInt32]?) -> Unit raise @Objc2Runtime.StatusError
+pub fn IOSurface::name_of_component_of_plane(Self, UInt64, UInt64) -> IOSurfaceComponentName
+pub fn IOSurface::not_equal(Self, Self) -> Bool
+pub fn IOSurface::number_of_components_of_plane(Self, UInt64) -> UInt64
+pub fn IOSurface::pixel_format(Self) -> UInt32
+pub fn IOSurface::plane_count(Self) -> UInt64
+pub fn IOSurface::range_of_component_of_plane(Self, UInt64, UInt64) -> IOSurfaceComponentRange
+pub fn IOSurface::read_pixels(Self, swizzle_rb? : Bool) -> (Int32, Int32, Bytes)?
+pub fn IOSurface::remove_all_values(Self) -> Unit
+pub fn[S : @CoreFoundation.AsCFString] IOSurface::remove_value(Self, S) -> Unit
+pub fn IOSurface::seed(Self) -> UInt32
+pub fn IOSurface::set_ownership_identity(Self, UInt32, Int32, UInt32) -> Unit raise
+pub fn IOSurface::set_purgeable(Self, UInt32, @ref.Ref[UInt32]?) -> Unit raise @Objc2Runtime.StatusError
+pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] IOSurface::set_value(Self, S, S2) -> Unit
+pub fn[S : @CoreFoundation.AsCFDictionary] IOSurface::set_values(Self, S) -> Unit
+pub fn IOSurface::subsampling(Self) -> IOSurfaceSubsampling
+pub fn IOSurface::try_from_cftype(@Objc2Runtime.CFType) -> Self?
+pub fn IOSurface::type_of_component_of_plane(Self, UInt64, UInt64) -> IOSurfaceComponentType
+pub fn IOSurface::unlock(Self, @Objc2Runtime.Bitflags[IOSurfaceLockOptions], @ref.Ref[UInt32]?) -> Unit raise @Objc2Runtime.StatusError
+pub fn IOSurface::upload_pixels(Self, Int32, Int32, Bytes, offset? : Int32, bytes_per_row? : Int32, dst_x? : Int32, dst_y? : Int32, swizzle_rb? : Bool) -> Bool
+pub fn IOSurface::use_count(Self) -> Int32
+pub fn IOSurface::width(Self) -> UInt64
+pub fn IOSurface::width_of_plane(Self, UInt64) -> UInt64
+pub fn[T] IOSurface::with_locked_bytes(Self, read_only? : Bool, (@Objc2Runtime.Ptr, Int32, Int32, Int32) -> T) -> T?
+pub impl Eq for IOSurface
+pub impl @Objc2Runtime.IsCFType for IOSurface
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct IOSurfaceComponentName(Int32)
+pub fn IOSurfaceComponentName::alpha() -> Self
+pub fn IOSurfaceComponentName::blue() -> Self
+pub fn IOSurfaceComponentName::chroma_blue() -> Self
+pub fn IOSurfaceComponentName::chroma_red() -> Self
+pub fn IOSurfaceComponentName::compare(Self, Self) -> Int32
+pub fn IOSurfaceComponentName::equal(Self, Self) -> Bool
+pub fn IOSurfaceComponentName::from_raw(Int64) -> Self
+pub fn IOSurfaceComponentName::green() -> Self
+pub fn IOSurfaceComponentName::hash(Self) -> Int32
+pub fn IOSurfaceComponentName::hash_combine(Self, Hasher) -> Unit
+pub fn IOSurfaceComponentName::luma() -> Self
+pub fn IOSurfaceComponentName::not_equal(Self, Self) -> Bool
+pub fn IOSurfaceComponentName::op_ge(Self, Self) -> Bool
+pub fn IOSurfaceComponentName::op_gt(Self, Self) -> Bool
+pub fn IOSurfaceComponentName::op_le(Self, Self) -> Bool
+pub fn IOSurfaceComponentName::op_lt(Self, Self) -> Bool
+pub fn IOSurfaceComponentName::output(Self, &Logger) -> Unit
+pub fn IOSurfaceComponentName::red() -> Self
+pub fn IOSurfaceComponentName::to_raw(Self) -> Int64
+pub fn IOSurfaceComponentName::to_repr(Self) -> @debug.Repr
+pub fn IOSurfaceComponentName::to_string(Self) -> String
+pub fn IOSurfaceComponentName::unknown() -> Self
+pub impl Show for IOSurfaceComponentName
+pub impl @Objc2Runtime.CEnum for IOSurfaceComponentName
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct IOSurfaceComponentRange(Int32)
+pub fn IOSurfaceComponentRange::compare(Self, Self) -> Int32
+pub fn IOSurfaceComponentRange::equal(Self, Self) -> Bool
+pub fn IOSurfaceComponentRange::from_raw(Int64) -> Self
+pub fn IOSurfaceComponentRange::full_range() -> Self
+pub fn IOSurfaceComponentRange::hash(Self) -> Int32
+pub fn IOSurfaceComponentRange::hash_combine(Self, Hasher) -> Unit
+pub fn IOSurfaceComponentRange::not_equal(Self, Self) -> Bool
+pub fn IOSurfaceComponentRange::op_ge(Self, Self) -> Bool
+pub fn IOSurfaceComponentRange::op_gt(Self, Self) -> Bool
+pub fn IOSurfaceComponentRange::op_le(Self, Self) -> Bool
+pub fn IOSurfaceComponentRange::op_lt(Self, Self) -> Bool
+pub fn IOSurfaceComponentRange::output(Self, &Logger) -> Unit
+pub fn IOSurfaceComponentRange::to_raw(Self) -> Int64
+pub fn IOSurfaceComponentRange::to_repr(Self) -> @debug.Repr
+pub fn IOSurfaceComponentRange::to_string(Self) -> String
+pub fn IOSurfaceComponentRange::unknown() -> Self
+pub fn IOSurfaceComponentRange::video_range() -> Self
+pub fn IOSurfaceComponentRange::wide_range() -> Self
+pub impl Show for IOSurfaceComponentRange
+pub impl @Objc2Runtime.CEnum for IOSurfaceComponentRange
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct IOSurfaceComponentType(Int32)
+pub fn IOSurfaceComponentType::compare(Self, Self) -> Int32
+pub fn IOSurfaceComponentType::equal(Self, Self) -> Bool
+pub fn IOSurfaceComponentType::float() -> Self
+pub fn IOSurfaceComponentType::from_raw(Int64) -> Self
+pub fn IOSurfaceComponentType::hash(Self) -> Int32
+pub fn IOSurfaceComponentType::hash_combine(Self, Hasher) -> Unit
+pub fn IOSurfaceComponentType::not_equal(Self, Self) -> Bool
+pub fn IOSurfaceComponentType::op_ge(Self, Self) -> Bool
+pub fn IOSurfaceComponentType::op_gt(Self, Self) -> Bool
+pub fn IOSurfaceComponentType::op_le(Self, Self) -> Bool
+pub fn IOSurfaceComponentType::op_lt(Self, Self) -> Bool
+pub fn IOSurfaceComponentType::output(Self, &Logger) -> Unit
+pub fn IOSurfaceComponentType::signed_integer() -> Self
+pub fn IOSurfaceComponentType::signed_normalized() -> Self
+pub fn IOSurfaceComponentType::to_raw(Self) -> Int64
+pub fn IOSurfaceComponentType::to_repr(Self) -> @debug.Repr
+pub fn IOSurfaceComponentType::to_string(Self) -> String
+pub fn IOSurfaceComponentType::unknown() -> Self
+pub fn IOSurfaceComponentType::unsigned_integer() -> Self
+pub impl Show for IOSurfaceComponentType
+pub impl @Objc2Runtime.CEnum for IOSurfaceComponentType
+
+pub enum IOSurfaceLockOptions {
+}
+pub fn IOSurfaceLockOptions::avoid_sync() -> @Objc2Runtime.Bitflags[Self]
+pub fn IOSurfaceLockOptions::read_only() -> @Objc2Runtime.Bitflags[Self]
+
+pub enum IOSurfaceMemoryLedgerFlags {
+}
+pub fn IOSurfaceMemoryLedgerFlags::no_footprint() -> @Objc2Runtime.Bitflags[Self]
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct IOSurfaceMemoryLedgerTags(Int32)
+pub fn IOSurfaceMemoryLedgerTags::compare(Self, Self) -> Int32
+pub fn IOSurfaceMemoryLedgerTags::default() -> Self
+pub fn IOSurfaceMemoryLedgerTags::equal(Self, Self) -> Bool
+pub fn IOSurfaceMemoryLedgerTags::from_raw(Int64) -> Self
+pub fn IOSurfaceMemoryLedgerTags::graphics() -> Self
+pub fn IOSurfaceMemoryLedgerTags::hash(Self) -> Int32
+pub fn IOSurfaceMemoryLedgerTags::hash_combine(Self, Hasher) -> Unit
+pub fn IOSurfaceMemoryLedgerTags::media() -> Self
+pub fn IOSurfaceMemoryLedgerTags::network() -> Self
+pub fn IOSurfaceMemoryLedgerTags::neural() -> Self
+pub fn IOSurfaceMemoryLedgerTags::not_equal(Self, Self) -> Bool
+pub fn IOSurfaceMemoryLedgerTags::op_ge(Self, Self) -> Bool
+pub fn IOSurfaceMemoryLedgerTags::op_gt(Self, Self) -> Bool
+pub fn IOSurfaceMemoryLedgerTags::op_le(Self, Self) -> Bool
+pub fn IOSurfaceMemoryLedgerTags::op_lt(Self, Self) -> Bool
+pub fn IOSurfaceMemoryLedgerTags::output(Self, &Logger) -> Unit
+pub fn IOSurfaceMemoryLedgerTags::to_raw(Self) -> Int64
+pub fn IOSurfaceMemoryLedgerTags::to_repr(Self) -> @debug.Repr
+pub fn IOSurfaceMemoryLedgerTags::to_string(Self) -> String
+pub impl Show for IOSurfaceMemoryLedgerTags
+pub impl @Objc2Runtime.CEnum for IOSurfaceMemoryLedgerTags
+
+pub enum IOSurfacePurgeabilityState {
+}
+pub fn IOSurfacePurgeabilityState::purgeable_empty() -> @Objc2Runtime.Bitflags[Self]
+pub fn IOSurfacePurgeabilityState::purgeable_keep_current() -> @Objc2Runtime.Bitflags[Self]
+pub fn IOSurfacePurgeabilityState::purgeable_non_volatile() -> @Objc2Runtime.Bitflags[Self]
+pub fn IOSurfacePurgeabilityState::purgeable_volatile() -> @Objc2Runtime.Bitflags[Self]
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct IOSurfaceSubsampling(Int32)
+pub fn IOSurfaceSubsampling::compare(Self, Self) -> Int32
+pub fn IOSurfaceSubsampling::equal(Self, Self) -> Bool
+pub fn IOSurfaceSubsampling::from_raw(Int64) -> Self
+pub fn IOSurfaceSubsampling::hash(Self) -> Int32
+pub fn IOSurfaceSubsampling::hash_combine(Self, Hasher) -> Unit
+pub fn IOSurfaceSubsampling::none() -> Self
+pub fn IOSurfaceSubsampling::not_equal(Self, Self) -> Bool
+pub fn IOSurfaceSubsampling::op_ge(Self, Self) -> Bool
+pub fn IOSurfaceSubsampling::op_gt(Self, Self) -> Bool
+pub fn IOSurfaceSubsampling::op_le(Self, Self) -> Bool
+pub fn IOSurfaceSubsampling::op_lt(Self, Self) -> Bool
+pub fn IOSurfaceSubsampling::output(Self, &Logger) -> Unit
+pub fn IOSurfaceSubsampling::subsampling411() -> Self
+pub fn IOSurfaceSubsampling::subsampling420() -> Self
+pub fn IOSurfaceSubsampling::subsampling422() -> Self
+pub fn IOSurfaceSubsampling::to_raw(Self) -> Int64
+pub fn IOSurfaceSubsampling::to_repr(Self) -> @debug.Repr
+pub fn IOSurfaceSubsampling::to_string(Self) -> String
+pub fn IOSurfaceSubsampling::unknown() -> Self
+pub impl Show for IOSurfaceSubsampling
+pub impl @Objc2Runtime.CEnum for IOSurfaceSubsampling
+
+// Type aliases
+pub using @Objc2Runtime {type CFType}
+
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits

@@ -1,0 +1,190 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/FinderSync"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/objc2/AppKit",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Objc2Runtime",
+}
+
+// Values
+pub const FIMenuKindContextualMenuForContainer : UInt64 = 1
+
+pub const FIMenuKindContextualMenuForItems : UInt64 = 0
+
+pub const FIMenuKindContextualMenuForSidebar : UInt64 = 2
+
+pub const FIMenuKindToolbarItemMenu : UInt64 = 3
+
+// Errors
+
+// Types and methods
+pub struct FIFinderSync(@Objc2Runtime.Object)
+pub fn FIFinderSync::access_instance_variables_directly() -> Bool
+pub fn FIFinderSync::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn FIFinderSync::alloc() -> Self
+pub fn FIFinderSync::as_fifindersync(Self) -> Self
+pub fn FIFinderSync::as_nsextensionrequesthandling(Self) -> @Foundation.NSExtensionRequestHandling
+pub fn FIFinderSync::as_nsobject(Self) -> @Foundation.NSObject
+pub fn FIFinderSync::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] FIFinderSync::automatically_notifies_observers_for_key(S) -> Bool
+pub fn FIFinderSync::begin_observing_directory_at_url(Self, @Foundation.NSURL) -> Unit
+pub fn FIFinderSync::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn FIFinderSync::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] FIFinderSync::cast(S) -> Self?
+pub fn FIFinderSync::class() -> @Objc2Runtime.Class
+pub fn FIFinderSync::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn FIFinderSync::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn FIFinderSync::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn FIFinderSync::debug_description() -> String?
+pub fn FIFinderSync::description() -> String?
+pub fn FIFinderSync::end_observing_directory_at_url(Self, @Foundation.NSURL) -> Unit
+pub fn FIFinderSync::equal(Self, Self) -> Bool
+pub fn FIFinderSync::from_object(@Objc2Runtime.Object) -> Self
+pub fn FIFinderSync::hash() -> UInt64
+pub fn FIFinderSync::hash_combine(Self, Hasher) -> Unit
+pub fn FIFinderSync::init(Self) -> Self
+pub fn FIFinderSync::initialize() -> Unit
+pub fn FIFinderSync::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn FIFinderSync::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn FIFinderSync::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] FIFinderSync::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn FIFinderSync::load() -> Unit
+pub fn[S : @Foundation.ToNSString] FIFinderSync::make_listener_endpoint_for_service_name_item_url(Self, S, @Foundation.NSURL) -> @Foundation.NSXPCListenerEndpoint raise @Objc2Runtime.CocoaError
+pub fn FIFinderSync::menu_for_menu_kind(Self, FIMenuKind) -> @AppKit.NSMenu?
+pub fn FIFinderSync::new() -> Self
+pub fn FIFinderSync::not_equal(Self, Self) -> Bool
+pub fn FIFinderSync::output(Self, &Logger) -> Unit
+pub fn FIFinderSync::request_badge_identifier_for_url(Self, @Foundation.NSURL) -> Unit
+pub fn FIFinderSync::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn FIFinderSync::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] FIFinderSync::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn FIFinderSync::set_version(Int64) -> Unit
+pub fn FIFinderSync::static_class() -> @Objc2Runtime.Class?
+pub fn FIFinderSync::superclass() -> @Objc2Runtime.Class
+pub fn FIFinderSync::supported_service_names_for_item_with_url(Self, @Foundation.NSURL) -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn FIFinderSync::tap(Self, (Self) -> Unit) -> Self
+pub fn FIFinderSync::to_string(Self) -> String
+pub fn FIFinderSync::toolbar_item_image(Self) -> @AppKit.NSImage
+pub fn FIFinderSync::toolbar_item_name(Self) -> String
+pub fn FIFinderSync::toolbar_item_tool_tip(Self) -> String
+pub fn FIFinderSync::use_stored_accessor() -> Bool
+pub fn FIFinderSync::values_for_attributes(Self, @Foundation.NSArrayOf[@Foundation.NSString], for_item_with_url~ : @Foundation.NSURL, completion~ : (@Foundation.NSDictionary, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn FIFinderSync::values_for_attributes_async(Self, @Foundation.NSArrayOf[@Foundation.NSString], for_item_with_url~ : @Foundation.NSURL) -> @Foundation.NSDictionary? raise @Objc2Runtime.CocoaError
+pub fn FIFinderSync::values_for_attributes_raw(Self, @Foundation.NSArrayOf[@Foundation.NSString], for_item_with_url~ : @Foundation.NSURL, completion~ : @Objc2Runtime.Block) -> Unit
+pub fn FIFinderSync::version() -> Int64
+pub impl Eq for FIFinderSync
+pub impl Hash for FIFinderSync
+pub impl Show for FIFinderSync
+pub impl IsFIFinderSync for FIFinderSync
+pub impl @Foundation.IsNSObject for FIFinderSync
+pub impl @Objc2Runtime.ObjCObject for FIFinderSync
+
+pub struct FIFinderSyncController(@Objc2Runtime.Object)
+pub fn FIFinderSyncController::access_instance_variables_directly() -> Bool
+pub fn FIFinderSyncController::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn FIFinderSyncController::alloc() -> Self
+pub fn FIFinderSyncController::as_fifindersynccontroller(Self) -> Self
+pub fn FIFinderSyncController::as_nsextensioncontext(Self) -> @Foundation.NSExtensionContext
+pub fn FIFinderSyncController::as_nsobject(Self) -> @Foundation.NSObject
+pub fn FIFinderSyncController::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] FIFinderSyncController::automatically_notifies_observers_for_key(S) -> Bool
+pub fn FIFinderSyncController::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn FIFinderSyncController::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] FIFinderSyncController::cast(S) -> Self?
+pub fn FIFinderSyncController::class() -> @Objc2Runtime.Class
+pub fn FIFinderSyncController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn FIFinderSyncController::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn FIFinderSyncController::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn FIFinderSyncController::debug_description() -> String?
+pub fn FIFinderSyncController::default_controller() -> Self?
+pub fn FIFinderSyncController::description() -> String?
+pub fn FIFinderSyncController::directory_urls(Self) -> @Foundation.NSSetOf[@Foundation.NSURL]?
+pub fn FIFinderSyncController::equal(Self, Self) -> Bool
+pub fn FIFinderSyncController::from_object(@Objc2Runtime.Object) -> Self
+pub fn FIFinderSyncController::hash() -> UInt64
+pub fn FIFinderSyncController::hash_combine(Self, Hasher) -> Unit
+pub fn FIFinderSyncController::init(Self) -> Self
+pub fn FIFinderSyncController::initialize() -> Unit
+pub fn FIFinderSyncController::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn FIFinderSyncController::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn FIFinderSyncController::is_extension_enabled() -> Bool
+pub fn FIFinderSyncController::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] FIFinderSyncController::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn FIFinderSyncController::last_used_date_for_item_with_url(Self, @Foundation.NSURL) -> @Foundation.NSDate?
+pub fn FIFinderSyncController::load() -> Unit
+pub fn FIFinderSyncController::new() -> Self
+pub fn FIFinderSyncController::not_equal(Self, Self) -> Bool
+pub fn FIFinderSyncController::output(Self, &Logger) -> Unit
+pub fn FIFinderSyncController::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn FIFinderSyncController::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn FIFinderSyncController::selected_item_urls(Self) -> @Foundation.NSArrayOf[@Foundation.NSURL]?
+pub fn[S : @Foundation.ToNSString] FIFinderSyncController::set_badge_identifier(Self, S, for_url~ : @Foundation.NSURL) -> Unit
+pub fn[S : @Foundation.ToNSString] FIFinderSyncController::set_badge_image(Self, @AppKit.NSImage, label~ : @Foundation.NSString?, for_badge_identifier~ : S) -> Unit
+pub fn FIFinderSyncController::set_directory_urls(Self, @Foundation.NSSetOf[@Foundation.NSURL]) -> Unit
+pub fn[S : @Foundation.ToNSString] FIFinderSyncController::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn FIFinderSyncController::set_last_used_date(Self, @Foundation.NSDate, for_item_with_url~ : @Foundation.NSURL, completion~ : (@Objc2Runtime.CocoaError) -> Unit) -> Unit
+pub async fn FIFinderSyncController::set_last_used_date_async(Self, @Foundation.NSDate, for_item_with_url~ : @Foundation.NSURL) -> Unit raise @Objc2Runtime.CocoaError
+pub fn FIFinderSyncController::set_last_used_date_raw(Self, @Foundation.NSDate, for_item_with_url~ : @Foundation.NSURL, completion~ : @Objc2Runtime.Block) -> Unit
+pub fn FIFinderSyncController::set_tag_data(Self, @Foundation.NSData?, for_item_with_url~ : @Foundation.NSURL, completion~ : (@Objc2Runtime.CocoaError) -> Unit) -> Unit
+pub async fn FIFinderSyncController::set_tag_data_async(Self, @Foundation.NSData?, for_item_with_url~ : @Foundation.NSURL) -> Unit raise @Objc2Runtime.CocoaError
+pub fn FIFinderSyncController::set_tag_data_raw(Self, @Foundation.NSData?, for_item_with_url~ : @Foundation.NSURL, completion~ : @Objc2Runtime.Block) -> Unit
+pub fn FIFinderSyncController::set_version(Int64) -> Unit
+pub fn FIFinderSyncController::show_extension_management_interface() -> Unit
+pub fn FIFinderSyncController::static_class() -> @Objc2Runtime.Class?
+pub fn FIFinderSyncController::superclass() -> @Objc2Runtime.Class
+pub fn FIFinderSyncController::tag_data_for_item_with_url(Self, @Foundation.NSURL) -> @Foundation.NSData?
+pub fn FIFinderSyncController::tap(Self, (Self) -> Unit) -> Self
+pub fn FIFinderSyncController::targeted_url(Self) -> @Foundation.NSURL?
+pub fn FIFinderSyncController::to_string(Self) -> String
+pub fn FIFinderSyncController::use_stored_accessor() -> Bool
+pub fn FIFinderSyncController::version() -> Int64
+pub impl Eq for FIFinderSyncController
+pub impl Hash for FIFinderSyncController
+pub impl Show for FIFinderSyncController
+pub impl IsFIFinderSyncController for FIFinderSyncController
+pub impl @Foundation.IsNSExtensionContext for FIFinderSyncController
+pub impl @Foundation.IsNSObject for FIFinderSyncController
+pub impl @Objc2Runtime.ObjCObject for FIFinderSyncController
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct FIMenuKind(UInt64)
+pub fn FIMenuKind::compare(Self, Self) -> Int32
+pub fn FIMenuKind::contextual_menu_for_container() -> Self
+pub fn FIMenuKind::contextual_menu_for_items() -> Self
+pub fn FIMenuKind::contextual_menu_for_sidebar() -> Self
+pub fn FIMenuKind::equal(Self, Self) -> Bool
+pub fn FIMenuKind::from_raw(Int64) -> Self
+pub fn FIMenuKind::hash(Self) -> Int32
+pub fn FIMenuKind::hash_combine(Self, Hasher) -> Unit
+pub fn FIMenuKind::not_equal(Self, Self) -> Bool
+pub fn FIMenuKind::op_ge(Self, Self) -> Bool
+pub fn FIMenuKind::op_gt(Self, Self) -> Bool
+pub fn FIMenuKind::op_le(Self, Self) -> Bool
+pub fn FIMenuKind::op_lt(Self, Self) -> Bool
+pub fn FIMenuKind::output(Self, &Logger) -> Unit
+pub fn FIMenuKind::to_raw(Self) -> Int64
+pub fn FIMenuKind::to_repr(Self) -> @debug.Repr
+pub fn FIMenuKind::to_string(Self) -> String
+pub fn FIMenuKind::toolbar_item_menu() -> Self
+pub impl Show for FIMenuKind
+pub impl @Objc2Runtime.CEnum for FIMenuKind
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsFIFinderSync {
+  fn as_fifindersync(Self) -> FIFinderSync
+}
+
+pub(open) trait IsFIFinderSyncController {
+  fn as_fifindersynccontroller(Self) -> FIFinderSyncController
+}

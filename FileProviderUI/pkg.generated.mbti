@@ -1,0 +1,179 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/FileProviderUI"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/objc2/AppKit",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Objc2Runtime",
+  "opraying/objc2/UIKit",
+}
+
+// Values
+pub const FPUIExtensionErrorCodeFailed : UInt64 = 1
+
+pub const FPUIExtensionErrorCodeUserCancelled : UInt64 = 0
+
+pub fn fpui_error_domain() -> String?
+
+// Errors
+
+// Types and methods
+pub struct FPUIActionExtensionContext(@Objc2Runtime.Object)
+pub fn FPUIActionExtensionContext::access_instance_variables_directly() -> Bool
+pub fn FPUIActionExtensionContext::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn FPUIActionExtensionContext::alloc() -> Self
+pub fn FPUIActionExtensionContext::as_fpuiactionextensioncontext(Self) -> Self
+pub fn FPUIActionExtensionContext::as_nsextensioncontext(Self) -> @Foundation.NSExtensionContext
+pub fn FPUIActionExtensionContext::as_nsobject(Self) -> @Foundation.NSObject
+pub fn FPUIActionExtensionContext::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] FPUIActionExtensionContext::automatically_notifies_observers_for_key(S) -> Bool
+pub fn FPUIActionExtensionContext::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn FPUIActionExtensionContext::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn FPUIActionExtensionContext::cancel_request_with_error(Self, @Foundation.NSError) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] FPUIActionExtensionContext::cast(S) -> Self?
+pub fn FPUIActionExtensionContext::class() -> @Objc2Runtime.Class
+pub fn FPUIActionExtensionContext::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn FPUIActionExtensionContext::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn FPUIActionExtensionContext::complete_request(Self) -> Unit
+pub fn FPUIActionExtensionContext::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn FPUIActionExtensionContext::debug_description() -> String?
+pub fn FPUIActionExtensionContext::description() -> String?
+pub fn FPUIActionExtensionContext::domain_identifier(Self) -> String?
+pub fn FPUIActionExtensionContext::equal(Self, Self) -> Bool
+pub fn FPUIActionExtensionContext::from_object(@Objc2Runtime.Object) -> Self
+pub fn FPUIActionExtensionContext::hash() -> UInt64
+pub fn FPUIActionExtensionContext::hash_combine(Self, Hasher) -> Unit
+pub fn FPUIActionExtensionContext::init(Self) -> Self
+pub fn FPUIActionExtensionContext::initialize() -> Unit
+pub fn FPUIActionExtensionContext::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn FPUIActionExtensionContext::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn FPUIActionExtensionContext::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] FPUIActionExtensionContext::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn FPUIActionExtensionContext::load() -> Unit
+pub fn FPUIActionExtensionContext::new() -> Self
+pub fn FPUIActionExtensionContext::not_equal(Self, Self) -> Bool
+pub fn FPUIActionExtensionContext::output(Self, &Logger) -> Unit
+pub fn FPUIActionExtensionContext::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn FPUIActionExtensionContext::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] FPUIActionExtensionContext::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn FPUIActionExtensionContext::set_version(Int64) -> Unit
+pub fn FPUIActionExtensionContext::static_class() -> @Objc2Runtime.Class?
+pub fn FPUIActionExtensionContext::superclass() -> @Objc2Runtime.Class
+pub fn FPUIActionExtensionContext::tap(Self, (Self) -> Unit) -> Self
+pub fn FPUIActionExtensionContext::to_string(Self) -> String
+pub fn FPUIActionExtensionContext::use_stored_accessor() -> Bool
+pub fn FPUIActionExtensionContext::version() -> Int64
+pub impl Eq for FPUIActionExtensionContext
+pub impl Hash for FPUIActionExtensionContext
+pub impl Show for FPUIActionExtensionContext
+pub impl IsFPUIActionExtensionContext for FPUIActionExtensionContext
+pub impl @Foundation.IsNSExtensionContext for FPUIActionExtensionContext
+pub impl @Foundation.IsNSObject for FPUIActionExtensionContext
+pub impl @Objc2Runtime.ObjCObject for FPUIActionExtensionContext
+
+pub struct FPUIActionExtensionViewController(@Objc2Runtime.Object)
+pub fn FPUIActionExtensionViewController::access_instance_variables_directly() -> Bool
+pub fn FPUIActionExtensionViewController::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn FPUIActionExtensionViewController::alloc() -> Self
+pub fn FPUIActionExtensionViewController::alloc_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn[S : @Foundation.ToNSString] FPUIActionExtensionViewController::allowed_classes_for_restorable_state_key_path(S) -> @Foundation.NSArray
+pub fn FPUIActionExtensionViewController::as_fpuiactionextensionviewcontroller(Self) -> Self
+pub fn FPUIActionExtensionViewController::as_nsobject(Self) -> @Foundation.NSObject
+pub fn FPUIActionExtensionViewController::as_nsresponder(Self) -> @AppKit.NSResponder
+pub fn FPUIActionExtensionViewController::as_nsviewcontroller(Self) -> @AppKit.NSViewController
+pub fn FPUIActionExtensionViewController::as_object(Self) -> @Objc2Runtime.Object
+pub fn FPUIActionExtensionViewController::as_uiresponder(Self) -> @UIKit.UIResponder
+pub fn FPUIActionExtensionViewController::as_uiviewcontroller(Self) -> @UIKit.UIViewController
+pub fn[S : @Foundation.ToNSString] FPUIActionExtensionViewController::automatically_notifies_observers_for_key(S) -> Bool
+pub fn FPUIActionExtensionViewController::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn FPUIActionExtensionViewController::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] FPUIActionExtensionViewController::cast(S) -> Self?
+pub fn FPUIActionExtensionViewController::class() -> @Objc2Runtime.Class
+pub fn FPUIActionExtensionViewController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn FPUIActionExtensionViewController::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn FPUIActionExtensionViewController::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn FPUIActionExtensionViewController::debug_description() -> String?
+pub fn FPUIActionExtensionViewController::description() -> String?
+pub fn FPUIActionExtensionViewController::equal(Self, Self) -> Bool
+pub fn FPUIActionExtensionViewController::extension_context(Self) -> FPUIActionExtensionContext?
+pub fn FPUIActionExtensionViewController::from_object(@Objc2Runtime.Object) -> Self
+pub fn FPUIActionExtensionViewController::hash() -> UInt64
+pub fn FPUIActionExtensionViewController::hash_combine(Self, Hasher) -> Unit
+pub fn FPUIActionExtensionViewController::init(Self) -> Self
+pub fn FPUIActionExtensionViewController::init_with_coder(Self, @Foundation.NSCoder) -> Self?
+pub fn FPUIActionExtensionViewController::init_with_nib_name(Self, nib_name_or_nil? : @Foundation.NSString, bundle? : @Foundation.NSBundle) -> Self
+pub fn FPUIActionExtensionViewController::initialize() -> Unit
+pub fn FPUIActionExtensionViewController::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn FPUIActionExtensionViewController::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn FPUIActionExtensionViewController::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] FPUIActionExtensionViewController::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn FPUIActionExtensionViewController::load() -> Unit
+pub fn FPUIActionExtensionViewController::mtm(Self) -> @Objc2Runtime.MainThreadMarker
+pub fn FPUIActionExtensionViewController::new() -> Self
+pub fn FPUIActionExtensionViewController::new_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn FPUIActionExtensionViewController::new_with_coder(@Foundation.NSCoder) -> Self?
+pub fn FPUIActionExtensionViewController::new_with_nib_name(nib_name_or_nil? : @Foundation.NSString, bundle? : @Foundation.NSBundle) -> Self
+pub fn FPUIActionExtensionViewController::not_equal(Self, Self) -> Bool
+pub fn FPUIActionExtensionViewController::output(Self, &Logger) -> Unit
+pub fn[S : @Foundation.ToNSString] FPUIActionExtensionViewController::prepare_for_action_with_identifier(Self, S, item_identifiers~ : @Foundation.NSArrayOf[@Foundation.NSString]) -> Unit
+pub fn FPUIActionExtensionViewController::prepare_for_error(Self, @Foundation.NSError) -> Unit
+pub fn FPUIActionExtensionViewController::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn FPUIActionExtensionViewController::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn FPUIActionExtensionViewController::restorable_state_key_paths() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn[S : @Foundation.ToNSString] FPUIActionExtensionViewController::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn FPUIActionExtensionViewController::set_version(Int64) -> Unit
+pub fn FPUIActionExtensionViewController::static_class() -> @Objc2Runtime.Class?
+pub fn FPUIActionExtensionViewController::superclass() -> @Objc2Runtime.Class
+pub fn FPUIActionExtensionViewController::tap(Self, (Self) -> Unit) -> Self
+pub fn FPUIActionExtensionViewController::to_string(Self) -> String
+pub fn FPUIActionExtensionViewController::use_stored_accessor() -> Bool
+pub fn FPUIActionExtensionViewController::version() -> Int64
+pub impl Eq for FPUIActionExtensionViewController
+pub impl Hash for FPUIActionExtensionViewController
+pub impl Show for FPUIActionExtensionViewController
+pub impl @AppKit.IsNSResponder for FPUIActionExtensionViewController
+pub impl @AppKit.IsNSViewController for FPUIActionExtensionViewController
+pub impl IsFPUIActionExtensionViewController for FPUIActionExtensionViewController
+pub impl @Foundation.IsNSObject for FPUIActionExtensionViewController
+pub impl @Objc2Runtime.MainThreadOnly for FPUIActionExtensionViewController
+pub impl @Objc2Runtime.ObjCObject for FPUIActionExtensionViewController
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct FPUIExtensionErrorCode(UInt64)
+pub fn FPUIExtensionErrorCode::compare(Self, Self) -> Int32
+pub fn FPUIExtensionErrorCode::equal(Self, Self) -> Bool
+pub fn FPUIExtensionErrorCode::failed() -> Self
+pub fn FPUIExtensionErrorCode::from_raw(Int64) -> Self
+pub fn FPUIExtensionErrorCode::hash(Self) -> Int32
+pub fn FPUIExtensionErrorCode::hash_combine(Self, Hasher) -> Unit
+pub fn FPUIExtensionErrorCode::not_equal(Self, Self) -> Bool
+pub fn FPUIExtensionErrorCode::op_ge(Self, Self) -> Bool
+pub fn FPUIExtensionErrorCode::op_gt(Self, Self) -> Bool
+pub fn FPUIExtensionErrorCode::op_le(Self, Self) -> Bool
+pub fn FPUIExtensionErrorCode::op_lt(Self, Self) -> Bool
+pub fn FPUIExtensionErrorCode::output(Self, &Logger) -> Unit
+pub fn FPUIExtensionErrorCode::to_raw(Self) -> Int64
+pub fn FPUIExtensionErrorCode::to_repr(Self) -> @debug.Repr
+pub fn FPUIExtensionErrorCode::to_string(Self) -> String
+pub fn FPUIExtensionErrorCode::user_cancelled() -> Self
+pub impl Show for FPUIExtensionErrorCode
+pub impl @Objc2Runtime.CEnum for FPUIExtensionErrorCode
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsFPUIActionExtensionContext {
+  fn as_fpuiactionextensioncontext(Self) -> FPUIActionExtensionContext
+}
+
+pub(open) trait IsFPUIActionExtensionViewController {
+  fn as_fpuiactionextensionviewcontroller(Self) -> FPUIActionExtensionViewController
+}

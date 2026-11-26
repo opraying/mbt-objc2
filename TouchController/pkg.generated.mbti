@@ -1,0 +1,2301 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/TouchController"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/objc2/CoreFoundation",
+  "opraying/objc2/CoreGraphics",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/GameController",
+  "opraying/objc2/Metal",
+  "opraying/objc2/Objc2Runtime",
+  "opraying/objc2/UIKit",
+}
+
+// Values
+pub const TCColliderShapeCircle : Int64 = 0
+
+pub const TCColliderShapeLeftSide : Int64 = 2
+
+pub const TCColliderShapeRect : Int64 = 1
+
+pub const TCColliderShapeRightSide : Int64 = 3
+
+pub const TCControlContentsButtonShapeCircle : Int64 = 0
+
+pub const TCControlContentsButtonShapeRect : Int64 = 1
+
+pub const TCControlContentsDpadDirectionDown : Int64 = 1
+
+pub const TCControlContentsDpadDirectionLeft : Int64 = 2
+
+pub const TCControlContentsDpadDirectionRight : Int64 = 3
+
+pub const TCControlContentsDpadDirectionUp : Int64 = 0
+
+pub const TCControlContentsDpadElementStyleCircle : Int64 = 0
+
+pub const TCControlContentsDpadElementStylePentagon : Int64 = 1
+
+pub const TCControlLabelRoleButton : Int64 = 0
+
+pub const TCControlLabelRoleDirectionPad : Int64 = 1
+
+pub const TCControlLayoutAnchorBottomCenter : Int64 = 7
+
+pub const TCControlLayoutAnchorBottomLeft : Int64 = 6
+
+pub const TCControlLayoutAnchorBottomRight : Int64 = 8
+
+pub const TCControlLayoutAnchorCenter : Int64 = 4
+
+pub const TCControlLayoutAnchorCenterLeft : Int64 = 3
+
+pub const TCControlLayoutAnchorCenterRight : Int64 = 5
+
+pub const TCControlLayoutAnchorCoordinateSystemAbsolute : Int64 = 1
+
+pub const TCControlLayoutAnchorCoordinateSystemRelative : Int64 = 0
+
+pub const TCControlLayoutAnchorTopCenter : Int64 = 1
+
+pub const TCControlLayoutAnchorTopLeft : Int64 = 0
+
+pub const TCControlLayoutAnchorTopRight : Int64 = 2
+
+pub const TCThrottleOrientationHorizontal : Int64 = 1
+
+pub const TCThrottleOrientationVertical : Int64 = 0
+
+pub fn tc_game_controller_product_category_touch_controller() -> String?
+
+// Errors
+
+// Types and methods
+pub struct TCButton(@Objc2Runtime.Object)
+pub fn TCButton::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCButton::access_instance_variables_directly_available() -> Bool
+pub fn TCButton::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn TCButton::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn TCButton::alloc_available() -> Bool
+pub fn TCButton::as_nsobject(Self) -> @Foundation.NSObject
+pub fn TCButton::as_object(Self) -> @Objc2Runtime.Object
+pub fn TCButton::as_tcbutton(Self) -> Self
+pub fn TCButton::as_tccontrol(Self) -> TCControl
+pub fn TCButton::as_tccontrollayout(Self) -> TCControlLayout
+pub fn[S : @Foundation.ToNSString] TCButton::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCButton::automatically_notifies_observers_for_key_available() -> Bool
+pub fn TCButton::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCButton::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn TCButton::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCButton::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] TCButton::cast(S) -> Self?
+pub fn TCButton::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn TCButton::class_available() -> Bool
+pub fn TCButton::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn TCButton::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn TCButton::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn TCButton::class_for_keyed_unarchiver_available() -> Bool
+pub fn TCButton::collider_shape(Self) -> TCColliderShape raise @Objc2Runtime.CocoaError
+pub fn TCButton::collider_shape_available() -> Bool
+pub fn TCButton::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCButton::conforms_to_protocol_available() -> Bool
+pub fn TCButton::contents(Self) -> TCControlContents? raise @Objc2Runtime.CocoaError
+pub fn TCButton::contents_available() -> Bool
+pub fn TCButton::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn TCButton::debug_description_available() -> Bool
+pub fn TCButton::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn TCButton::description_available() -> Bool
+pub fn TCButton::equal(Self, Self) -> Bool
+pub fn TCButton::from_object(@Objc2Runtime.Object) -> Self
+pub fn TCButton::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn TCButton::hash_available() -> Bool
+pub fn TCButton::hash_combine(Self, Hasher) -> Unit
+pub fn TCButton::highlight_duration(Self) -> Double raise @Objc2Runtime.CocoaError
+pub fn TCButton::highlight_duration_available() -> Bool
+pub fn TCButton::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCButton::initialize_available() -> Bool
+pub fn TCButton::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn TCButton::instance_method_signature_for_selector_available() -> Bool
+pub fn TCButton::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCButton::instances_respond_to_selector_available() -> Bool
+pub fn TCButton::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCButton::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] TCButton::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn TCButton::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn TCButton::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCButton::load_available() -> Bool
+pub fn TCButton::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn TCButton::new_available() -> Bool
+pub fn TCButton::not_equal(Self, Self) -> Bool
+pub fn TCButton::output(Self, &Logger) -> Unit
+pub fn TCButton::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCButton::resolve_class_method_available() -> Bool
+pub fn TCButton::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCButton::resolve_instance_method_available() -> Bool
+pub fn TCButton::set_contents(Self, TCControlContents?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCButton::set_contents_available() -> Bool
+pub fn TCButton::set_highlight_duration(Self, Double) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCButton::set_highlight_duration_available() -> Bool
+pub fn TCButton::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCButton::set_version_available() -> Bool
+pub fn TCButton::static_class() -> @Objc2Runtime.Class?
+pub fn TCButton::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn TCButton::superclass_available() -> Bool
+pub fn TCButton::tap(Self, (Self) -> Unit) -> Self
+pub fn TCButton::to_string(Self) -> String
+pub fn TCButton::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCButton::use_stored_accessor_available() -> Bool
+pub fn TCButton::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn TCButton::version_available() -> Bool
+pub impl Eq for TCButton
+pub impl Hash for TCButton
+pub impl Show for TCButton
+pub impl @Foundation.IsNSObject for TCButton
+pub impl @Objc2Runtime.ObjCObject for TCButton
+pub impl IsTCButton for TCButton
+
+pub struct TCButtonDescriptor(@Objc2Runtime.Object)
+pub fn TCButtonDescriptor::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCButtonDescriptor::access_instance_variables_directly_available() -> Bool
+pub fn TCButtonDescriptor::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn TCButtonDescriptor::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn TCButtonDescriptor::alloc_available() -> Bool
+pub fn TCButtonDescriptor::anchor(Self) -> TCControlLayoutAnchor raise @Objc2Runtime.CocoaError
+pub fn TCButtonDescriptor::anchor_available() -> Bool
+pub fn TCButtonDescriptor::anchor_coordinate_system(Self) -> TCControlLayoutAnchorCoordinateSystem raise @Objc2Runtime.CocoaError
+pub fn TCButtonDescriptor::anchor_coordinate_system_available() -> Bool
+pub fn TCButtonDescriptor::as_nsobject(Self) -> @Foundation.NSObject
+pub fn TCButtonDescriptor::as_object(Self) -> @Objc2Runtime.Object
+pub fn TCButtonDescriptor::as_tcbuttondescriptor(Self) -> Self
+pub fn[S : @Foundation.ToNSString] TCButtonDescriptor::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCButtonDescriptor::automatically_notifies_observers_for_key_available() -> Bool
+pub fn TCButtonDescriptor::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCButtonDescriptor::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn TCButtonDescriptor::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCButtonDescriptor::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] TCButtonDescriptor::cast(S) -> Self?
+pub fn TCButtonDescriptor::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn TCButtonDescriptor::class_available() -> Bool
+pub fn TCButtonDescriptor::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn TCButtonDescriptor::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn TCButtonDescriptor::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn TCButtonDescriptor::class_for_keyed_unarchiver_available() -> Bool
+pub fn TCButtonDescriptor::collider_shape(Self) -> TCColliderShape raise @Objc2Runtime.CocoaError
+pub fn TCButtonDescriptor::collider_shape_available() -> Bool
+pub fn TCButtonDescriptor::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCButtonDescriptor::conforms_to_protocol_available() -> Bool
+pub fn TCButtonDescriptor::contents(Self) -> TCControlContents? raise @Objc2Runtime.CocoaError
+pub fn TCButtonDescriptor::contents_available() -> Bool
+pub fn TCButtonDescriptor::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn TCButtonDescriptor::debug_description_available() -> Bool
+pub fn TCButtonDescriptor::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn TCButtonDescriptor::description_available() -> Bool
+pub fn TCButtonDescriptor::equal(Self, Self) -> Bool
+pub fn TCButtonDescriptor::from_object(@Objc2Runtime.Object) -> Self
+pub fn TCButtonDescriptor::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn TCButtonDescriptor::hash_available() -> Bool
+pub fn TCButtonDescriptor::hash_combine(Self, Hasher) -> Unit
+pub fn TCButtonDescriptor::highlight_duration(Self) -> Double raise @Objc2Runtime.CocoaError
+pub fn TCButtonDescriptor::highlight_duration_available() -> Bool
+pub fn TCButtonDescriptor::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn TCButtonDescriptor::init_available() -> Bool
+pub fn TCButtonDescriptor::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCButtonDescriptor::initialize_available() -> Bool
+pub fn TCButtonDescriptor::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn TCButtonDescriptor::instance_method_signature_for_selector_available() -> Bool
+pub fn TCButtonDescriptor::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCButtonDescriptor::instances_respond_to_selector_available() -> Bool
+pub fn TCButtonDescriptor::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCButtonDescriptor::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] TCButtonDescriptor::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn TCButtonDescriptor::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn TCButtonDescriptor::label(Self) -> TCControlLabel? raise @Objc2Runtime.CocoaError
+pub fn TCButtonDescriptor::label_available() -> Bool
+pub fn TCButtonDescriptor::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCButtonDescriptor::load_available() -> Bool
+pub fn TCButtonDescriptor::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn TCButtonDescriptor::new_available() -> Bool
+pub fn TCButtonDescriptor::not_equal(Self, Self) -> Bool
+pub fn TCButtonDescriptor::offset(Self) -> @CoreFoundation.CGPoint raise @Objc2Runtime.CocoaError
+pub fn TCButtonDescriptor::offset_available() -> Bool
+pub fn TCButtonDescriptor::output(Self, &Logger) -> Unit
+pub fn TCButtonDescriptor::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCButtonDescriptor::resolve_class_method_available() -> Bool
+pub fn TCButtonDescriptor::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCButtonDescriptor::resolve_instance_method_available() -> Bool
+pub fn TCButtonDescriptor::set_anchor(Self, TCControlLayoutAnchor) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCButtonDescriptor::set_anchor_available() -> Bool
+pub fn TCButtonDescriptor::set_anchor_coordinate_system(Self, TCControlLayoutAnchorCoordinateSystem) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCButtonDescriptor::set_anchor_coordinate_system_available() -> Bool
+pub fn TCButtonDescriptor::set_collider_shape(Self, TCColliderShape) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCButtonDescriptor::set_collider_shape_available() -> Bool
+pub fn TCButtonDescriptor::set_contents(Self, TCControlContents?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCButtonDescriptor::set_contents_available() -> Bool
+pub fn TCButtonDescriptor::set_highlight_duration(Self, Double) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCButtonDescriptor::set_highlight_duration_available() -> Bool
+pub fn TCButtonDescriptor::set_label(Self, TCControlLabel) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCButtonDescriptor::set_label_available() -> Bool
+pub fn TCButtonDescriptor::set_offset(Self, @CoreFoundation.CGPoint) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCButtonDescriptor::set_offset_available() -> Bool
+pub fn TCButtonDescriptor::set_size(Self, @CoreFoundation.CGSize) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCButtonDescriptor::set_size_available() -> Bool
+pub fn TCButtonDescriptor::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCButtonDescriptor::set_version_available() -> Bool
+pub fn TCButtonDescriptor::set_z_index(Self, Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCButtonDescriptor::set_z_index_available() -> Bool
+pub fn TCButtonDescriptor::size(Self) -> @CoreFoundation.CGSize raise @Objc2Runtime.CocoaError
+pub fn TCButtonDescriptor::size_available() -> Bool
+pub fn TCButtonDescriptor::static_class() -> @Objc2Runtime.Class?
+pub fn TCButtonDescriptor::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn TCButtonDescriptor::superclass_available() -> Bool
+pub fn TCButtonDescriptor::tap(Self, (Self) -> Unit) -> Self
+pub fn TCButtonDescriptor::to_string(Self) -> String
+pub fn TCButtonDescriptor::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCButtonDescriptor::use_stored_accessor_available() -> Bool
+pub fn TCButtonDescriptor::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn TCButtonDescriptor::version_available() -> Bool
+pub fn TCButtonDescriptor::z_index(Self) -> Int64 raise @Objc2Runtime.CocoaError
+pub fn TCButtonDescriptor::z_index_available() -> Bool
+pub impl Eq for TCButtonDescriptor
+pub impl Hash for TCButtonDescriptor
+pub impl Show for TCButtonDescriptor
+pub impl @Foundation.IsNSObject for TCButtonDescriptor
+pub impl @Objc2Runtime.ObjCObject for TCButtonDescriptor
+pub impl IsTCButtonDescriptor for TCButtonDescriptor
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct TCColliderShape(Int64)
+pub fn TCColliderShape::circle() -> Self
+pub fn TCColliderShape::compare(Self, Self) -> Int32
+pub fn TCColliderShape::equal(Self, Self) -> Bool
+pub fn TCColliderShape::from_raw(Int64) -> Self
+pub fn TCColliderShape::hash(Self) -> Int32
+pub fn TCColliderShape::hash_combine(Self, Hasher) -> Unit
+pub fn TCColliderShape::left_side() -> Self
+pub fn TCColliderShape::not_equal(Self, Self) -> Bool
+pub fn TCColliderShape::op_ge(Self, Self) -> Bool
+pub fn TCColliderShape::op_gt(Self, Self) -> Bool
+pub fn TCColliderShape::op_le(Self, Self) -> Bool
+pub fn TCColliderShape::op_lt(Self, Self) -> Bool
+pub fn TCColliderShape::output(Self, &Logger) -> Unit
+pub fn TCColliderShape::rect() -> Self
+pub fn TCColliderShape::right_side() -> Self
+pub fn TCColliderShape::to_raw(Self) -> Int64
+pub fn TCColliderShape::to_repr(Self) -> @debug.Repr
+pub fn TCColliderShape::to_string(Self) -> String
+pub impl Show for TCColliderShape
+pub impl @Objc2Runtime.CEnum for TCColliderShape
+
+pub struct TCControl(@Objc2Runtime.Object)
+pub fn TCControl::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn TCControl::as_object(Self) -> @Objc2Runtime.Object
+pub fn TCControl::as_tccontrol(Self) -> Self
+pub fn TCControl::as_tccontrollayout(Self) -> TCControlLayout
+pub fn[S : @Objc2Runtime.ObjCObject] TCControl::cast(S) -> Self?
+pub fn TCControl::collider_shape(Self) -> TCColliderShape raise @Objc2Runtime.CocoaError
+pub fn TCControl::collider_shape_available() -> Bool
+pub fn TCControl::equal(Self, Self) -> Bool
+pub fn TCControl::from_object(@Objc2Runtime.Object) -> Self
+pub fn TCControl::handle_touch_began_at_point(Self, @CoreFoundation.CGPoint) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCControl::handle_touch_began_at_point_available() -> Bool
+pub fn TCControl::handle_touch_ended_at_point(Self, @CoreFoundation.CGPoint) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCControl::handle_touch_ended_at_point_available() -> Bool
+pub fn TCControl::handle_touch_moved_at_point(Self, @CoreFoundation.CGPoint) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCControl::handle_touch_moved_at_point_available() -> Bool
+pub fn TCControl::hash(Self) -> Int32
+pub fn TCControl::hash_combine(Self, Hasher) -> Unit
+pub fn TCControl::highlight_duration(Self) -> Double raise @Objc2Runtime.CocoaError
+pub fn TCControl::highlight_duration_available() -> Bool
+pub fn TCControl::is_enabled(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCControl::is_enabled_available() -> Bool
+pub fn TCControl::is_pressed(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCControl::is_pressed_available() -> Bool
+pub fn TCControl::label(Self) -> TCControlLabel raise @Objc2Runtime.CocoaError
+pub fn TCControl::label_available() -> Bool
+pub fn TCControl::not_equal(Self, Self) -> Bool
+pub fn TCControl::on_collider_shape(@Objc2Runtime.ClassDecl, (Self) -> TCColliderShape) -> @Objc2Runtime.ClassDecl
+pub fn TCControl::on_handle_touch_began_at_point(@Objc2Runtime.ClassDecl, (Self, @CoreFoundation.CGPoint) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn TCControl::on_handle_touch_ended_at_point(@Objc2Runtime.ClassDecl, (Self, @CoreFoundation.CGPoint) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn TCControl::on_handle_touch_moved_at_point(@Objc2Runtime.ClassDecl, (Self, @CoreFoundation.CGPoint) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn TCControl::on_highlight_duration(@Objc2Runtime.ClassDecl, (Self) -> Double) -> @Objc2Runtime.ClassDecl
+pub fn TCControl::on_is_enabled(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn TCControl::on_is_pressed(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn TCControl::on_label(@Objc2Runtime.ClassDecl, (Self) -> TCControlLabel?) -> @Objc2Runtime.ClassDecl
+pub fn TCControl::on_set_enabled(@Objc2Runtime.ClassDecl, (Self, Bool) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn TCControl::on_set_highlight_duration(@Objc2Runtime.ClassDecl, (Self, Double) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn TCControl::output(Self, &Logger) -> Unit
+pub fn TCControl::set_enabled(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCControl::set_enabled_available() -> Bool
+pub fn TCControl::set_highlight_duration(Self, Double) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCControl::set_highlight_duration_available() -> Bool
+pub fn TCControl::static_class() -> @Objc2Runtime.Class?
+pub fn TCControl::tap(Self, (Self) -> Unit) -> Self
+pub fn TCControl::to_string(Self) -> String
+pub impl Eq for TCControl
+pub impl Hash for TCControl
+pub impl Show for TCControl
+pub impl @Objc2Runtime.ObjCObject for TCControl
+pub impl IsTCControl for TCControl
+
+pub struct TCControlContents(@Objc2Runtime.Object)
+pub fn TCControlContents::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCControlContents::access_instance_variables_directly_available() -> Bool
+pub fn TCControlContents::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn TCControlContents::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn TCControlContents::alloc_available() -> Bool
+pub fn TCControlContents::as_nsobject(Self) -> @Foundation.NSObject
+pub fn TCControlContents::as_object(Self) -> @Objc2Runtime.Object
+pub fn TCControlContents::as_tccontrolcontents(Self) -> Self
+pub fn[S : @Foundation.ToNSString] TCControlContents::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCControlContents::automatically_notifies_observers_for_key_available() -> Bool
+pub fn[S : @Foundation.ToNSString] TCControlContents::button_contents_for_system_image_named(S, size~ : @CoreFoundation.CGSize, shape~ : TCControlContentsButtonShape, controller~ : TCTouchController) -> Self raise @Objc2Runtime.CocoaError
+pub fn TCControlContents::button_contents_for_system_image_named_available() -> Bool
+pub fn TCControlContents::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCControlContents::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn TCControlContents::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCControlContents::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] TCControlContents::cast(S) -> Self?
+pub fn TCControlContents::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn TCControlContents::class_available() -> Bool
+pub fn TCControlContents::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn TCControlContents::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn TCControlContents::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn TCControlContents::class_for_keyed_unarchiver_available() -> Bool
+pub fn TCControlContents::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCControlContents::conforms_to_protocol_available() -> Bool
+pub fn TCControlContents::contents_with_images(@Foundation.NSArrayOf[TCControlImage]) -> Self raise @Objc2Runtime.CocoaError
+pub fn TCControlContents::contents_with_images_available() -> Bool
+pub fn TCControlContents::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn TCControlContents::debug_description_available() -> Bool
+pub fn TCControlContents::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn TCControlContents::description_available() -> Bool
+pub fn TCControlContents::direction_pad_contents_for_label(TCControlLabel, size~ : @CoreFoundation.CGSize, style~ : TCControlContentsDpadElementStyle, direction~ : TCControlContentsDpadDirection, controller~ : TCTouchController) -> Self raise @Objc2Runtime.CocoaError
+pub fn TCControlContents::direction_pad_contents_for_label_available() -> Bool
+pub fn TCControlContents::equal(Self, Self) -> Bool
+pub fn TCControlContents::from_object(@Objc2Runtime.Object) -> Self
+pub fn TCControlContents::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn TCControlContents::hash_available() -> Bool
+pub fn TCControlContents::hash_combine(Self, Hasher) -> Unit
+pub fn TCControlContents::images(Self) -> @Foundation.NSArrayOf[TCControlImage] raise @Objc2Runtime.CocoaError
+pub fn TCControlContents::images_available() -> Bool
+pub fn TCControlContents::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCControlContents::initialize_available() -> Bool
+pub fn TCControlContents::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn TCControlContents::instance_method_signature_for_selector_available() -> Bool
+pub fn TCControlContents::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCControlContents::instances_respond_to_selector_available() -> Bool
+pub fn TCControlContents::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCControlContents::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] TCControlContents::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn TCControlContents::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn TCControlContents::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCControlContents::load_available() -> Bool
+pub fn TCControlContents::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn TCControlContents::new_available() -> Bool
+pub fn TCControlContents::not_equal(Self, Self) -> Bool
+pub fn TCControlContents::output(Self, &Logger) -> Unit
+pub fn TCControlContents::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCControlContents::resolve_class_method_available() -> Bool
+pub fn TCControlContents::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCControlContents::resolve_instance_method_available() -> Bool
+pub fn TCControlContents::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCControlContents::set_version_available() -> Bool
+pub fn TCControlContents::static_class() -> @Objc2Runtime.Class?
+pub fn TCControlContents::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn TCControlContents::superclass_available() -> Bool
+pub fn[S : @Foundation.ToNSString] TCControlContents::switched_on_contents_for_system_image_named(S, size~ : @CoreFoundation.CGSize, shape~ : TCControlContentsButtonShape, controller~ : TCTouchController) -> Self raise @Objc2Runtime.CocoaError
+pub fn TCControlContents::switched_on_contents_for_system_image_named_available() -> Bool
+pub fn TCControlContents::tap(Self, (Self) -> Unit) -> Self
+pub fn TCControlContents::throttle_background_contents_of_size(@CoreFoundation.CGSize, controller~ : TCTouchController) -> Self raise @Objc2Runtime.CocoaError
+pub fn TCControlContents::throttle_background_contents_of_size_available() -> Bool
+pub fn TCControlContents::throttle_indicator_contents_of_size(@CoreFoundation.CGSize, controller~ : TCTouchController) -> Self raise @Objc2Runtime.CocoaError
+pub fn TCControlContents::throttle_indicator_contents_of_size_available() -> Bool
+pub fn TCControlContents::thumbstick_background_contents_of_size(@CoreFoundation.CGSize, controller~ : TCTouchController) -> Self raise @Objc2Runtime.CocoaError
+pub fn TCControlContents::thumbstick_background_contents_of_size_available() -> Bool
+pub fn TCControlContents::thumbstick_stick_contents_of_size(@CoreFoundation.CGSize, controller~ : TCTouchController) -> Self raise @Objc2Runtime.CocoaError
+pub fn TCControlContents::thumbstick_stick_contents_of_size_available() -> Bool
+pub fn TCControlContents::to_string(Self) -> String
+pub fn TCControlContents::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCControlContents::use_stored_accessor_available() -> Bool
+pub fn TCControlContents::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn TCControlContents::version_available() -> Bool
+pub impl Eq for TCControlContents
+pub impl Hash for TCControlContents
+pub impl Show for TCControlContents
+pub impl @Foundation.IsNSObject for TCControlContents
+pub impl @Objc2Runtime.ObjCObject for TCControlContents
+pub impl IsTCControlContents for TCControlContents
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct TCControlContentsButtonShape(Int64)
+pub fn TCControlContentsButtonShape::circle() -> Self
+pub fn TCControlContentsButtonShape::compare(Self, Self) -> Int32
+pub fn TCControlContentsButtonShape::equal(Self, Self) -> Bool
+pub fn TCControlContentsButtonShape::from_raw(Int64) -> Self
+pub fn TCControlContentsButtonShape::hash(Self) -> Int32
+pub fn TCControlContentsButtonShape::hash_combine(Self, Hasher) -> Unit
+pub fn TCControlContentsButtonShape::not_equal(Self, Self) -> Bool
+pub fn TCControlContentsButtonShape::op_ge(Self, Self) -> Bool
+pub fn TCControlContentsButtonShape::op_gt(Self, Self) -> Bool
+pub fn TCControlContentsButtonShape::op_le(Self, Self) -> Bool
+pub fn TCControlContentsButtonShape::op_lt(Self, Self) -> Bool
+pub fn TCControlContentsButtonShape::output(Self, &Logger) -> Unit
+pub fn TCControlContentsButtonShape::rect() -> Self
+pub fn TCControlContentsButtonShape::to_raw(Self) -> Int64
+pub fn TCControlContentsButtonShape::to_repr(Self) -> @debug.Repr
+pub fn TCControlContentsButtonShape::to_string(Self) -> String
+pub impl Show for TCControlContentsButtonShape
+pub impl @Objc2Runtime.CEnum for TCControlContentsButtonShape
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct TCControlContentsDpadDirection(Int64)
+pub fn TCControlContentsDpadDirection::compare(Self, Self) -> Int32
+pub fn TCControlContentsDpadDirection::down() -> Self
+pub fn TCControlContentsDpadDirection::equal(Self, Self) -> Bool
+pub fn TCControlContentsDpadDirection::from_raw(Int64) -> Self
+pub fn TCControlContentsDpadDirection::hash(Self) -> Int32
+pub fn TCControlContentsDpadDirection::hash_combine(Self, Hasher) -> Unit
+pub fn TCControlContentsDpadDirection::left() -> Self
+pub fn TCControlContentsDpadDirection::not_equal(Self, Self) -> Bool
+pub fn TCControlContentsDpadDirection::op_ge(Self, Self) -> Bool
+pub fn TCControlContentsDpadDirection::op_gt(Self, Self) -> Bool
+pub fn TCControlContentsDpadDirection::op_le(Self, Self) -> Bool
+pub fn TCControlContentsDpadDirection::op_lt(Self, Self) -> Bool
+pub fn TCControlContentsDpadDirection::output(Self, &Logger) -> Unit
+pub fn TCControlContentsDpadDirection::right() -> Self
+pub fn TCControlContentsDpadDirection::to_raw(Self) -> Int64
+pub fn TCControlContentsDpadDirection::to_repr(Self) -> @debug.Repr
+pub fn TCControlContentsDpadDirection::to_string(Self) -> String
+pub fn TCControlContentsDpadDirection::up() -> Self
+pub impl Show for TCControlContentsDpadDirection
+pub impl @Objc2Runtime.CEnum for TCControlContentsDpadDirection
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct TCControlContentsDpadElementStyle(Int64)
+pub fn TCControlContentsDpadElementStyle::circle() -> Self
+pub fn TCControlContentsDpadElementStyle::compare(Self, Self) -> Int32
+pub fn TCControlContentsDpadElementStyle::equal(Self, Self) -> Bool
+pub fn TCControlContentsDpadElementStyle::from_raw(Int64) -> Self
+pub fn TCControlContentsDpadElementStyle::hash(Self) -> Int32
+pub fn TCControlContentsDpadElementStyle::hash_combine(Self, Hasher) -> Unit
+pub fn TCControlContentsDpadElementStyle::not_equal(Self, Self) -> Bool
+pub fn TCControlContentsDpadElementStyle::op_ge(Self, Self) -> Bool
+pub fn TCControlContentsDpadElementStyle::op_gt(Self, Self) -> Bool
+pub fn TCControlContentsDpadElementStyle::op_le(Self, Self) -> Bool
+pub fn TCControlContentsDpadElementStyle::op_lt(Self, Self) -> Bool
+pub fn TCControlContentsDpadElementStyle::output(Self, &Logger) -> Unit
+pub fn TCControlContentsDpadElementStyle::pentagon() -> Self
+pub fn TCControlContentsDpadElementStyle::to_raw(Self) -> Int64
+pub fn TCControlContentsDpadElementStyle::to_repr(Self) -> @debug.Repr
+pub fn TCControlContentsDpadElementStyle::to_string(Self) -> String
+pub impl Show for TCControlContentsDpadElementStyle
+pub impl @Objc2Runtime.CEnum for TCControlContentsDpadElementStyle
+
+pub struct TCControlImage(@Objc2Runtime.Object)
+pub fn TCControlImage::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCControlImage::access_instance_variables_directly_available() -> Bool
+pub fn TCControlImage::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn TCControlImage::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn TCControlImage::alloc_available() -> Bool
+pub fn TCControlImage::as_nsobject(Self) -> @Foundation.NSObject
+pub fn TCControlImage::as_object(Self) -> @Objc2Runtime.Object
+pub fn TCControlImage::as_tccontrolimage(Self) -> Self
+pub fn[S : @Foundation.ToNSString] TCControlImage::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCControlImage::automatically_notifies_observers_for_key_available() -> Bool
+pub fn TCControlImage::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCControlImage::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn TCControlImage::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCControlImage::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] TCControlImage::cast(S) -> Self?
+pub fn TCControlImage::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn TCControlImage::class_available() -> Bool
+pub fn TCControlImage::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn TCControlImage::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn TCControlImage::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn TCControlImage::class_for_keyed_unarchiver_available() -> Bool
+pub fn TCControlImage::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCControlImage::conforms_to_protocol_available() -> Bool
+pub fn TCControlImage::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn TCControlImage::debug_description_available() -> Bool
+pub fn TCControlImage::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn TCControlImage::description_available() -> Bool
+pub fn TCControlImage::equal(Self, Self) -> Bool
+pub fn TCControlImage::from_object(@Objc2Runtime.Object) -> Self
+pub fn TCControlImage::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn TCControlImage::hash_available() -> Bool
+pub fn TCControlImage::hash_combine(Self, Hasher) -> Unit
+pub fn TCControlImage::highlight_texture(Self) -> @Metal.MTLTexture? raise @Objc2Runtime.CocoaError
+pub fn TCControlImage::highlight_texture_available() -> Bool
+pub fn TCControlImage::init_with_cg_image(Self, @CoreGraphics.CGImage, size~ : @CoreFoundation.CGSize, device~ : @Metal.MTLDevice) -> Self? raise @Objc2Runtime.CocoaError
+pub fn TCControlImage::init_with_cg_image_available() -> Bool
+pub fn TCControlImage::init_with_texture(Self, @Metal.MTLTexture, size~ : @CoreFoundation.CGSize) -> Self raise @Objc2Runtime.CocoaError
+pub fn TCControlImage::init_with_texture_available() -> Bool
+pub fn TCControlImage::init_with_texture_size_highlight_texture(Self, @Metal.MTLTexture, @CoreFoundation.CGSize, @Metal.MTLTexture?, offset~ : @CoreFoundation.CGPoint, tint_color~ : @CoreGraphics.CGColor) -> Self raise @Objc2Runtime.CocoaError
+pub fn TCControlImage::init_with_texture_size_highlight_texture_available() -> Bool
+pub fn TCControlImage::init_with_ui_image(Self, @UIKit.UIImage, size~ : @CoreFoundation.CGSize, device~ : @Metal.MTLDevice) -> Self? raise @Objc2Runtime.CocoaError
+pub fn TCControlImage::init_with_ui_image_available() -> Bool
+pub fn TCControlImage::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCControlImage::initialize_available() -> Bool
+pub fn TCControlImage::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn TCControlImage::instance_method_signature_for_selector_available() -> Bool
+pub fn TCControlImage::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCControlImage::instances_respond_to_selector_available() -> Bool
+pub fn TCControlImage::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCControlImage::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] TCControlImage::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn TCControlImage::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn TCControlImage::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCControlImage::load_available() -> Bool
+pub fn TCControlImage::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn TCControlImage::new_available() -> Bool
+pub fn TCControlImage::not_equal(Self, Self) -> Bool
+pub fn TCControlImage::offset(Self) -> @CoreFoundation.CGPoint raise @Objc2Runtime.CocoaError
+pub fn TCControlImage::offset_available() -> Bool
+pub fn TCControlImage::output(Self, &Logger) -> Unit
+pub fn TCControlImage::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCControlImage::resolve_class_method_available() -> Bool
+pub fn TCControlImage::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCControlImage::resolve_instance_method_available() -> Bool
+pub fn TCControlImage::set_highlight_texture(Self, @Metal.MTLTexture?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCControlImage::set_highlight_texture_available() -> Bool
+pub fn TCControlImage::set_offset(Self, @CoreFoundation.CGPoint) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCControlImage::set_offset_available() -> Bool
+pub fn TCControlImage::set_size(Self, @CoreFoundation.CGSize) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCControlImage::set_size_available() -> Bool
+pub fn TCControlImage::set_texture(Self, @Metal.MTLTexture) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCControlImage::set_texture_available() -> Bool
+pub fn TCControlImage::set_tint_color(Self, @CoreGraphics.CGColor) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCControlImage::set_tint_color_available() -> Bool
+pub fn TCControlImage::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCControlImage::set_version_available() -> Bool
+pub fn TCControlImage::size(Self) -> @CoreFoundation.CGSize raise @Objc2Runtime.CocoaError
+pub fn TCControlImage::size_available() -> Bool
+pub fn TCControlImage::static_class() -> @Objc2Runtime.Class?
+pub fn TCControlImage::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn TCControlImage::superclass_available() -> Bool
+pub fn TCControlImage::tap(Self, (Self) -> Unit) -> Self
+pub fn TCControlImage::texture(Self) -> @Metal.MTLTexture raise @Objc2Runtime.CocoaError
+pub fn TCControlImage::texture_available() -> Bool
+pub fn TCControlImage::tint_color(Self) -> @CoreGraphics.CGColor raise @Objc2Runtime.CocoaError
+pub fn TCControlImage::tint_color_available() -> Bool
+pub fn TCControlImage::to_string(Self) -> String
+pub fn TCControlImage::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCControlImage::use_stored_accessor_available() -> Bool
+pub fn TCControlImage::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn TCControlImage::version_available() -> Bool
+pub impl Eq for TCControlImage
+pub impl Hash for TCControlImage
+pub impl Show for TCControlImage
+pub impl @Foundation.IsNSObject for TCControlImage
+pub impl @Objc2Runtime.ObjCObject for TCControlImage
+pub impl IsTCControlImage for TCControlImage
+
+pub struct TCControlLabel(@Objc2Runtime.Object)
+pub fn TCControlLabel::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCControlLabel::access_instance_variables_directly_available() -> Bool
+pub fn TCControlLabel::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn TCControlLabel::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn TCControlLabel::alloc_available() -> Bool
+pub fn TCControlLabel::as_nsobject(Self) -> @Foundation.NSObject
+pub fn TCControlLabel::as_object(Self) -> @Objc2Runtime.Object
+pub fn TCControlLabel::as_tccontrollabel(Self) -> Self
+pub fn[S : @Foundation.ToNSString] TCControlLabel::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCControlLabel::automatically_notifies_observers_for_key_available() -> Bool
+pub fn TCControlLabel::button_a() -> Self raise @Objc2Runtime.CocoaError
+pub fn TCControlLabel::button_a_available() -> Bool
+pub fn TCControlLabel::button_b() -> Self raise @Objc2Runtime.CocoaError
+pub fn TCControlLabel::button_b_available() -> Bool
+pub fn TCControlLabel::button_left_shoulder() -> Self raise @Objc2Runtime.CocoaError
+pub fn TCControlLabel::button_left_shoulder_available() -> Bool
+pub fn TCControlLabel::button_left_trigger() -> Self raise @Objc2Runtime.CocoaError
+pub fn TCControlLabel::button_left_trigger_available() -> Bool
+pub fn TCControlLabel::button_menu() -> Self raise @Objc2Runtime.CocoaError
+pub fn TCControlLabel::button_menu_available() -> Bool
+pub fn TCControlLabel::button_options() -> Self raise @Objc2Runtime.CocoaError
+pub fn TCControlLabel::button_options_available() -> Bool
+pub fn TCControlLabel::button_right_shoulder() -> Self raise @Objc2Runtime.CocoaError
+pub fn TCControlLabel::button_right_shoulder_available() -> Bool
+pub fn TCControlLabel::button_right_trigger() -> Self raise @Objc2Runtime.CocoaError
+pub fn TCControlLabel::button_right_trigger_available() -> Bool
+pub fn TCControlLabel::button_x() -> Self raise @Objc2Runtime.CocoaError
+pub fn TCControlLabel::button_x_available() -> Bool
+pub fn TCControlLabel::button_y() -> Self raise @Objc2Runtime.CocoaError
+pub fn TCControlLabel::button_y_available() -> Bool
+pub fn TCControlLabel::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCControlLabel::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn TCControlLabel::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCControlLabel::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] TCControlLabel::cast(S) -> Self?
+pub fn TCControlLabel::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn TCControlLabel::class_available() -> Bool
+pub fn TCControlLabel::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn TCControlLabel::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn TCControlLabel::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn TCControlLabel::class_for_keyed_unarchiver_available() -> Bool
+pub fn TCControlLabel::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCControlLabel::conforms_to_protocol_available() -> Bool
+pub fn TCControlLabel::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn TCControlLabel::debug_description_available() -> Bool
+pub fn TCControlLabel::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn TCControlLabel::description_available() -> Bool
+pub fn TCControlLabel::direction_pad() -> Self raise @Objc2Runtime.CocoaError
+pub fn TCControlLabel::direction_pad_available() -> Bool
+pub fn TCControlLabel::equal(Self, Self) -> Bool
+pub fn TCControlLabel::from_object(@Objc2Runtime.Object) -> Self
+pub fn TCControlLabel::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn TCControlLabel::hash_available() -> Bool
+pub fn TCControlLabel::hash_combine(Self, Hasher) -> Unit
+pub fn[S : @Foundation.ToNSString] TCControlLabel::init_with_name(Self, S, role~ : TCControlLabelRole) -> Self raise @Objc2Runtime.CocoaError
+pub fn TCControlLabel::init_with_name_available() -> Bool
+pub fn TCControlLabel::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCControlLabel::initialize_available() -> Bool
+pub fn TCControlLabel::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn TCControlLabel::instance_method_signature_for_selector_available() -> Bool
+pub fn TCControlLabel::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCControlLabel::instances_respond_to_selector_available() -> Bool
+pub fn TCControlLabel::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCControlLabel::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] TCControlLabel::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn TCControlLabel::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn TCControlLabel::left_thumbstick() -> Self raise @Objc2Runtime.CocoaError
+pub fn TCControlLabel::left_thumbstick_available() -> Bool
+pub fn TCControlLabel::left_thumbstick_button() -> Self raise @Objc2Runtime.CocoaError
+pub fn TCControlLabel::left_thumbstick_button_available() -> Bool
+pub fn TCControlLabel::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCControlLabel::load_available() -> Bool
+pub fn TCControlLabel::name(Self) -> String raise @Objc2Runtime.CocoaError
+pub fn TCControlLabel::name_available() -> Bool
+pub fn TCControlLabel::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn TCControlLabel::new_available() -> Bool
+pub fn TCControlLabel::not_equal(Self, Self) -> Bool
+pub fn TCControlLabel::output(Self, &Logger) -> Unit
+pub fn TCControlLabel::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCControlLabel::resolve_class_method_available() -> Bool
+pub fn TCControlLabel::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCControlLabel::resolve_instance_method_available() -> Bool
+pub fn TCControlLabel::right_thumbstick() -> Self raise @Objc2Runtime.CocoaError
+pub fn TCControlLabel::right_thumbstick_available() -> Bool
+pub fn TCControlLabel::right_thumbstick_button() -> Self raise @Objc2Runtime.CocoaError
+pub fn TCControlLabel::right_thumbstick_button_available() -> Bool
+pub fn TCControlLabel::role(Self) -> TCControlLabelRole raise @Objc2Runtime.CocoaError
+pub fn TCControlLabel::role_available() -> Bool
+pub fn TCControlLabel::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCControlLabel::set_version_available() -> Bool
+pub fn TCControlLabel::static_class() -> @Objc2Runtime.Class?
+pub fn TCControlLabel::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn TCControlLabel::superclass_available() -> Bool
+pub fn TCControlLabel::tap(Self, (Self) -> Unit) -> Self
+pub fn TCControlLabel::to_string(Self) -> String
+pub fn TCControlLabel::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCControlLabel::use_stored_accessor_available() -> Bool
+pub fn TCControlLabel::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn TCControlLabel::version_available() -> Bool
+pub impl Eq for TCControlLabel
+pub impl Hash for TCControlLabel
+pub impl Show for TCControlLabel
+pub impl @Foundation.IsNSObject for TCControlLabel
+pub impl @Objc2Runtime.ObjCObject for TCControlLabel
+pub impl IsTCControlLabel for TCControlLabel
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct TCControlLabelRole(Int64)
+pub fn TCControlLabelRole::button() -> Self
+pub fn TCControlLabelRole::compare(Self, Self) -> Int32
+pub fn TCControlLabelRole::direction_pad() -> Self
+pub fn TCControlLabelRole::equal(Self, Self) -> Bool
+pub fn TCControlLabelRole::from_raw(Int64) -> Self
+pub fn TCControlLabelRole::hash(Self) -> Int32
+pub fn TCControlLabelRole::hash_combine(Self, Hasher) -> Unit
+pub fn TCControlLabelRole::not_equal(Self, Self) -> Bool
+pub fn TCControlLabelRole::op_ge(Self, Self) -> Bool
+pub fn TCControlLabelRole::op_gt(Self, Self) -> Bool
+pub fn TCControlLabelRole::op_le(Self, Self) -> Bool
+pub fn TCControlLabelRole::op_lt(Self, Self) -> Bool
+pub fn TCControlLabelRole::output(Self, &Logger) -> Unit
+pub fn TCControlLabelRole::to_raw(Self) -> Int64
+pub fn TCControlLabelRole::to_repr(Self) -> @debug.Repr
+pub fn TCControlLabelRole::to_string(Self) -> String
+pub impl Show for TCControlLabelRole
+pub impl @Objc2Runtime.CEnum for TCControlLabelRole
+
+pub struct TCControlLayout(@Objc2Runtime.Object)
+pub fn TCControlLayout::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn TCControlLayout::anchor(Self) -> TCControlLayoutAnchor raise @Objc2Runtime.CocoaError
+pub fn TCControlLayout::anchor_available() -> Bool
+pub fn TCControlLayout::anchor_coordinate_system(Self) -> TCControlLayoutAnchorCoordinateSystem raise @Objc2Runtime.CocoaError
+pub fn TCControlLayout::anchor_coordinate_system_available() -> Bool
+pub fn TCControlLayout::as_object(Self) -> @Objc2Runtime.Object
+pub fn TCControlLayout::as_tccontrollayout(Self) -> Self
+pub fn[S : @Objc2Runtime.ObjCObject] TCControlLayout::cast(S) -> Self?
+pub fn TCControlLayout::equal(Self, Self) -> Bool
+pub fn TCControlLayout::from_object(@Objc2Runtime.Object) -> Self
+pub fn TCControlLayout::hash(Self) -> Int32
+pub fn TCControlLayout::hash_combine(Self, Hasher) -> Unit
+pub fn TCControlLayout::not_equal(Self, Self) -> Bool
+pub fn TCControlLayout::offset(Self) -> @CoreFoundation.CGPoint raise @Objc2Runtime.CocoaError
+pub fn TCControlLayout::offset_available() -> Bool
+pub fn TCControlLayout::on_anchor(@Objc2Runtime.ClassDecl, (Self) -> TCControlLayoutAnchor) -> @Objc2Runtime.ClassDecl
+pub fn TCControlLayout::on_anchor_coordinate_system(@Objc2Runtime.ClassDecl, (Self) -> TCControlLayoutAnchorCoordinateSystem) -> @Objc2Runtime.ClassDecl
+pub fn TCControlLayout::on_offset(@Objc2Runtime.ClassDecl, (Self) -> @CoreFoundation.CGPoint) -> @Objc2Runtime.ClassDecl
+pub fn TCControlLayout::on_position(@Objc2Runtime.ClassDecl, (Self) -> @CoreFoundation.CGPoint) -> @Objc2Runtime.ClassDecl
+pub fn TCControlLayout::on_set_anchor(@Objc2Runtime.ClassDecl, (Self, TCControlLayoutAnchor) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn TCControlLayout::on_set_anchor_coordinate_system(@Objc2Runtime.ClassDecl, (Self, TCControlLayoutAnchorCoordinateSystem) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn TCControlLayout::on_set_offset(@Objc2Runtime.ClassDecl, (Self, @CoreFoundation.CGPoint) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn TCControlLayout::on_set_size(@Objc2Runtime.ClassDecl, (Self, @CoreFoundation.CGSize) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn TCControlLayout::on_set_z_index(@Objc2Runtime.ClassDecl, (Self, Int64) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn TCControlLayout::on_size(@Objc2Runtime.ClassDecl, (Self) -> @CoreFoundation.CGSize) -> @Objc2Runtime.ClassDecl
+pub fn TCControlLayout::on_z_index(@Objc2Runtime.ClassDecl, (Self) -> Int64) -> @Objc2Runtime.ClassDecl
+pub fn TCControlLayout::output(Self, &Logger) -> Unit
+pub fn TCControlLayout::position(Self) -> @CoreFoundation.CGPoint raise @Objc2Runtime.CocoaError
+pub fn TCControlLayout::position_available() -> Bool
+pub fn TCControlLayout::set_anchor(Self, TCControlLayoutAnchor) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCControlLayout::set_anchor_available() -> Bool
+pub fn TCControlLayout::set_anchor_coordinate_system(Self, TCControlLayoutAnchorCoordinateSystem) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCControlLayout::set_anchor_coordinate_system_available() -> Bool
+pub fn TCControlLayout::set_offset(Self, @CoreFoundation.CGPoint) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCControlLayout::set_offset_available() -> Bool
+pub fn TCControlLayout::set_size(Self, @CoreFoundation.CGSize) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCControlLayout::set_size_available() -> Bool
+pub fn TCControlLayout::set_z_index(Self, Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCControlLayout::set_z_index_available() -> Bool
+pub fn TCControlLayout::size(Self) -> @CoreFoundation.CGSize raise @Objc2Runtime.CocoaError
+pub fn TCControlLayout::size_available() -> Bool
+pub fn TCControlLayout::static_class() -> @Objc2Runtime.Class?
+pub fn TCControlLayout::tap(Self, (Self) -> Unit) -> Self
+pub fn TCControlLayout::to_string(Self) -> String
+pub fn TCControlLayout::z_index(Self) -> Int64 raise @Objc2Runtime.CocoaError
+pub fn TCControlLayout::z_index_available() -> Bool
+pub impl Eq for TCControlLayout
+pub impl Hash for TCControlLayout
+pub impl Show for TCControlLayout
+pub impl @Objc2Runtime.ObjCObject for TCControlLayout
+pub impl IsTCControlLayout for TCControlLayout
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct TCControlLayoutAnchor(Int64)
+pub fn TCControlLayoutAnchor::bottom_center() -> Self
+pub fn TCControlLayoutAnchor::bottom_left() -> Self
+pub fn TCControlLayoutAnchor::bottom_right() -> Self
+pub fn TCControlLayoutAnchor::center() -> Self
+pub fn TCControlLayoutAnchor::center_left() -> Self
+pub fn TCControlLayoutAnchor::center_right() -> Self
+pub fn TCControlLayoutAnchor::compare(Self, Self) -> Int32
+pub fn TCControlLayoutAnchor::equal(Self, Self) -> Bool
+pub fn TCControlLayoutAnchor::from_raw(Int64) -> Self
+pub fn TCControlLayoutAnchor::hash(Self) -> Int32
+pub fn TCControlLayoutAnchor::hash_combine(Self, Hasher) -> Unit
+pub fn TCControlLayoutAnchor::not_equal(Self, Self) -> Bool
+pub fn TCControlLayoutAnchor::op_ge(Self, Self) -> Bool
+pub fn TCControlLayoutAnchor::op_gt(Self, Self) -> Bool
+pub fn TCControlLayoutAnchor::op_le(Self, Self) -> Bool
+pub fn TCControlLayoutAnchor::op_lt(Self, Self) -> Bool
+pub fn TCControlLayoutAnchor::output(Self, &Logger) -> Unit
+pub fn TCControlLayoutAnchor::to_raw(Self) -> Int64
+pub fn TCControlLayoutAnchor::to_repr(Self) -> @debug.Repr
+pub fn TCControlLayoutAnchor::to_string(Self) -> String
+pub fn TCControlLayoutAnchor::top_center() -> Self
+pub fn TCControlLayoutAnchor::top_left() -> Self
+pub fn TCControlLayoutAnchor::top_right() -> Self
+pub impl Show for TCControlLayoutAnchor
+pub impl @Objc2Runtime.CEnum for TCControlLayoutAnchor
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct TCControlLayoutAnchorCoordinateSystem(Int64)
+pub fn TCControlLayoutAnchorCoordinateSystem::absolute() -> Self
+pub fn TCControlLayoutAnchorCoordinateSystem::compare(Self, Self) -> Int32
+pub fn TCControlLayoutAnchorCoordinateSystem::equal(Self, Self) -> Bool
+pub fn TCControlLayoutAnchorCoordinateSystem::from_raw(Int64) -> Self
+pub fn TCControlLayoutAnchorCoordinateSystem::hash(Self) -> Int32
+pub fn TCControlLayoutAnchorCoordinateSystem::hash_combine(Self, Hasher) -> Unit
+pub fn TCControlLayoutAnchorCoordinateSystem::not_equal(Self, Self) -> Bool
+pub fn TCControlLayoutAnchorCoordinateSystem::op_ge(Self, Self) -> Bool
+pub fn TCControlLayoutAnchorCoordinateSystem::op_gt(Self, Self) -> Bool
+pub fn TCControlLayoutAnchorCoordinateSystem::op_le(Self, Self) -> Bool
+pub fn TCControlLayoutAnchorCoordinateSystem::op_lt(Self, Self) -> Bool
+pub fn TCControlLayoutAnchorCoordinateSystem::output(Self, &Logger) -> Unit
+pub fn TCControlLayoutAnchorCoordinateSystem::relative() -> Self
+pub fn TCControlLayoutAnchorCoordinateSystem::to_raw(Self) -> Int64
+pub fn TCControlLayoutAnchorCoordinateSystem::to_repr(Self) -> @debug.Repr
+pub fn TCControlLayoutAnchorCoordinateSystem::to_string(Self) -> String
+pub impl Show for TCControlLayoutAnchorCoordinateSystem
+pub impl @Objc2Runtime.CEnum for TCControlLayoutAnchorCoordinateSystem
+
+pub struct TCDirectionPad(@Objc2Runtime.Object)
+pub fn TCDirectionPad::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPad::access_instance_variables_directly_available() -> Bool
+pub fn TCDirectionPad::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn TCDirectionPad::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPad::alloc_available() -> Bool
+pub fn TCDirectionPad::as_nsobject(Self) -> @Foundation.NSObject
+pub fn TCDirectionPad::as_object(Self) -> @Objc2Runtime.Object
+pub fn TCDirectionPad::as_tccontrol(Self) -> TCControl
+pub fn TCDirectionPad::as_tccontrollayout(Self) -> TCControlLayout
+pub fn TCDirectionPad::as_tcdirectionpad(Self) -> Self
+pub fn[S : @Foundation.ToNSString] TCDirectionPad::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPad::automatically_notifies_observers_for_key_available() -> Bool
+pub fn TCDirectionPad::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPad::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn TCDirectionPad::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPad::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] TCDirectionPad::cast(S) -> Self?
+pub fn TCDirectionPad::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPad::class_available() -> Bool
+pub fn TCDirectionPad::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPad::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn TCDirectionPad::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPad::class_for_keyed_unarchiver_available() -> Bool
+pub fn TCDirectionPad::collider_shape(Self) -> TCColliderShape raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPad::collider_shape_available() -> Bool
+pub fn TCDirectionPad::composite_label(Self) -> TCControlLabel? raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPad::composite_label_available() -> Bool
+pub fn TCDirectionPad::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPad::conforms_to_protocol_available() -> Bool
+pub fn TCDirectionPad::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPad::debug_description_available() -> Bool
+pub fn TCDirectionPad::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPad::description_available() -> Bool
+pub fn TCDirectionPad::down_contents(Self) -> TCControlContents? raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPad::down_contents_available() -> Bool
+pub fn TCDirectionPad::down_label(Self) -> TCControlLabel? raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPad::down_label_available() -> Bool
+pub fn TCDirectionPad::equal(Self, Self) -> Bool
+pub fn TCDirectionPad::from_object(@Objc2Runtime.Object) -> Self
+pub fn TCDirectionPad::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPad::hash_available() -> Bool
+pub fn TCDirectionPad::hash_combine(Self, Hasher) -> Unit
+pub fn TCDirectionPad::highlight_duration(Self) -> Double raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPad::highlight_duration_available() -> Bool
+pub fn TCDirectionPad::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPad::initialize_available() -> Bool
+pub fn TCDirectionPad::input_is_mutually_exclusive(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPad::input_is_mutually_exclusive_available() -> Bool
+pub fn TCDirectionPad::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPad::instance_method_signature_for_selector_available() -> Bool
+pub fn TCDirectionPad::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPad::instances_respond_to_selector_available() -> Bool
+pub fn TCDirectionPad::is_digital(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPad::is_digital_available() -> Bool
+pub fn TCDirectionPad::is_radial(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPad::is_radial_available() -> Bool
+pub fn TCDirectionPad::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPad::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] TCDirectionPad::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPad::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn TCDirectionPad::left_contents(Self) -> TCControlContents? raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPad::left_contents_available() -> Bool
+pub fn TCDirectionPad::left_label(Self) -> TCControlLabel? raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPad::left_label_available() -> Bool
+pub fn TCDirectionPad::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPad::load_available() -> Bool
+pub fn TCDirectionPad::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPad::new_available() -> Bool
+pub fn TCDirectionPad::not_equal(Self, Self) -> Bool
+pub fn TCDirectionPad::output(Self, &Logger) -> Unit
+pub fn TCDirectionPad::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPad::resolve_class_method_available() -> Bool
+pub fn TCDirectionPad::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPad::resolve_instance_method_available() -> Bool
+pub fn TCDirectionPad::right_contents(Self) -> TCControlContents? raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPad::right_contents_available() -> Bool
+pub fn TCDirectionPad::right_label(Self) -> TCControlLabel? raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPad::right_label_available() -> Bool
+pub fn TCDirectionPad::set_composite_label(Self, TCControlLabel?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPad::set_composite_label_available() -> Bool
+pub fn TCDirectionPad::set_digital(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPad::set_digital_available() -> Bool
+pub fn TCDirectionPad::set_down_contents(Self, TCControlContents?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPad::set_down_contents_available() -> Bool
+pub fn TCDirectionPad::set_down_label(Self, TCControlLabel?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPad::set_down_label_available() -> Bool
+pub fn TCDirectionPad::set_highlight_duration(Self, Double) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPad::set_highlight_duration_available() -> Bool
+pub fn TCDirectionPad::set_left_contents(Self, TCControlContents?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPad::set_left_contents_available() -> Bool
+pub fn TCDirectionPad::set_left_label(Self, TCControlLabel?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPad::set_left_label_available() -> Bool
+pub fn TCDirectionPad::set_mutually_exclusive_input(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPad::set_mutually_exclusive_input_available() -> Bool
+pub fn TCDirectionPad::set_radial(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPad::set_radial_available() -> Bool
+pub fn TCDirectionPad::set_right_contents(Self, TCControlContents?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPad::set_right_contents_available() -> Bool
+pub fn TCDirectionPad::set_right_label(Self, TCControlLabel?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPad::set_right_label_available() -> Bool
+pub fn TCDirectionPad::set_up_contents(Self, TCControlContents?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPad::set_up_contents_available() -> Bool
+pub fn TCDirectionPad::set_up_label(Self, TCControlLabel?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPad::set_up_label_available() -> Bool
+pub fn TCDirectionPad::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPad::set_version_available() -> Bool
+pub fn TCDirectionPad::static_class() -> @Objc2Runtime.Class?
+pub fn TCDirectionPad::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPad::superclass_available() -> Bool
+pub fn TCDirectionPad::tap(Self, (Self) -> Unit) -> Self
+pub fn TCDirectionPad::to_string(Self) -> String
+pub fn TCDirectionPad::up_contents(Self) -> TCControlContents? raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPad::up_contents_available() -> Bool
+pub fn TCDirectionPad::up_label(Self) -> TCControlLabel? raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPad::up_label_available() -> Bool
+pub fn TCDirectionPad::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPad::use_stored_accessor_available() -> Bool
+pub fn TCDirectionPad::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPad::version_available() -> Bool
+pub impl Eq for TCDirectionPad
+pub impl Hash for TCDirectionPad
+pub impl Show for TCDirectionPad
+pub impl @Foundation.IsNSObject for TCDirectionPad
+pub impl @Objc2Runtime.ObjCObject for TCDirectionPad
+pub impl IsTCDirectionPad for TCDirectionPad
+
+pub struct TCDirectionPadDescriptor(@Objc2Runtime.Object)
+pub fn TCDirectionPadDescriptor::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPadDescriptor::access_instance_variables_directly_available() -> Bool
+pub fn TCDirectionPadDescriptor::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn TCDirectionPadDescriptor::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPadDescriptor::alloc_available() -> Bool
+pub fn TCDirectionPadDescriptor::anchor(Self) -> TCControlLayoutAnchor raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPadDescriptor::anchor_available() -> Bool
+pub fn TCDirectionPadDescriptor::anchor_coordinate_system(Self) -> TCControlLayoutAnchorCoordinateSystem raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPadDescriptor::anchor_coordinate_system_available() -> Bool
+pub fn TCDirectionPadDescriptor::as_nsobject(Self) -> @Foundation.NSObject
+pub fn TCDirectionPadDescriptor::as_object(Self) -> @Objc2Runtime.Object
+pub fn TCDirectionPadDescriptor::as_tcdirectionpaddescriptor(Self) -> Self
+pub fn[S : @Foundation.ToNSString] TCDirectionPadDescriptor::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPadDescriptor::automatically_notifies_observers_for_key_available() -> Bool
+pub fn TCDirectionPadDescriptor::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPadDescriptor::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn TCDirectionPadDescriptor::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPadDescriptor::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] TCDirectionPadDescriptor::cast(S) -> Self?
+pub fn TCDirectionPadDescriptor::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPadDescriptor::class_available() -> Bool
+pub fn TCDirectionPadDescriptor::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPadDescriptor::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn TCDirectionPadDescriptor::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPadDescriptor::class_for_keyed_unarchiver_available() -> Bool
+pub fn TCDirectionPadDescriptor::collider_shape(Self) -> TCColliderShape raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPadDescriptor::collider_shape_available() -> Bool
+pub fn TCDirectionPadDescriptor::composite_label(Self) -> TCControlLabel? raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPadDescriptor::composite_label_available() -> Bool
+pub fn TCDirectionPadDescriptor::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPadDescriptor::conforms_to_protocol_available() -> Bool
+pub fn TCDirectionPadDescriptor::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPadDescriptor::debug_description_available() -> Bool
+pub fn TCDirectionPadDescriptor::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPadDescriptor::description_available() -> Bool
+pub fn TCDirectionPadDescriptor::down_contents(Self) -> TCControlContents? raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPadDescriptor::down_contents_available() -> Bool
+pub fn TCDirectionPadDescriptor::down_label(Self) -> TCControlLabel? raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPadDescriptor::down_label_available() -> Bool
+pub fn TCDirectionPadDescriptor::equal(Self, Self) -> Bool
+pub fn TCDirectionPadDescriptor::from_object(@Objc2Runtime.Object) -> Self
+pub fn TCDirectionPadDescriptor::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPadDescriptor::hash_available() -> Bool
+pub fn TCDirectionPadDescriptor::hash_combine(Self, Hasher) -> Unit
+pub fn TCDirectionPadDescriptor::highlight_duration(Self) -> Double raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPadDescriptor::highlight_duration_available() -> Bool
+pub fn TCDirectionPadDescriptor::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPadDescriptor::init_available() -> Bool
+pub fn TCDirectionPadDescriptor::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPadDescriptor::initialize_available() -> Bool
+pub fn TCDirectionPadDescriptor::input_is_mutually_exclusive(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPadDescriptor::input_is_mutually_exclusive_available() -> Bool
+pub fn TCDirectionPadDescriptor::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPadDescriptor::instance_method_signature_for_selector_available() -> Bool
+pub fn TCDirectionPadDescriptor::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPadDescriptor::instances_respond_to_selector_available() -> Bool
+pub fn TCDirectionPadDescriptor::is_digital(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPadDescriptor::is_digital_available() -> Bool
+pub fn TCDirectionPadDescriptor::is_radial(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPadDescriptor::is_radial_available() -> Bool
+pub fn TCDirectionPadDescriptor::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPadDescriptor::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] TCDirectionPadDescriptor::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPadDescriptor::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn TCDirectionPadDescriptor::left_contents(Self) -> TCControlContents? raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPadDescriptor::left_contents_available() -> Bool
+pub fn TCDirectionPadDescriptor::left_label(Self) -> TCControlLabel? raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPadDescriptor::left_label_available() -> Bool
+pub fn TCDirectionPadDescriptor::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPadDescriptor::load_available() -> Bool
+pub fn TCDirectionPadDescriptor::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPadDescriptor::new_available() -> Bool
+pub fn TCDirectionPadDescriptor::not_equal(Self, Self) -> Bool
+pub fn TCDirectionPadDescriptor::offset(Self) -> @CoreFoundation.CGPoint raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPadDescriptor::offset_available() -> Bool
+pub fn TCDirectionPadDescriptor::output(Self, &Logger) -> Unit
+pub fn TCDirectionPadDescriptor::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPadDescriptor::resolve_class_method_available() -> Bool
+pub fn TCDirectionPadDescriptor::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPadDescriptor::resolve_instance_method_available() -> Bool
+pub fn TCDirectionPadDescriptor::right_contents(Self) -> TCControlContents? raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPadDescriptor::right_contents_available() -> Bool
+pub fn TCDirectionPadDescriptor::right_label(Self) -> TCControlLabel? raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPadDescriptor::right_label_available() -> Bool
+pub fn TCDirectionPadDescriptor::set_anchor(Self, TCControlLayoutAnchor) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPadDescriptor::set_anchor_available() -> Bool
+pub fn TCDirectionPadDescriptor::set_anchor_coordinate_system(Self, TCControlLayoutAnchorCoordinateSystem) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPadDescriptor::set_anchor_coordinate_system_available() -> Bool
+pub fn TCDirectionPadDescriptor::set_collider_shape(Self, TCColliderShape) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPadDescriptor::set_collider_shape_available() -> Bool
+pub fn TCDirectionPadDescriptor::set_composite_label(Self, TCControlLabel?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPadDescriptor::set_composite_label_available() -> Bool
+pub fn TCDirectionPadDescriptor::set_digital(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPadDescriptor::set_digital_available() -> Bool
+pub fn TCDirectionPadDescriptor::set_down_contents(Self, TCControlContents?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPadDescriptor::set_down_contents_available() -> Bool
+pub fn TCDirectionPadDescriptor::set_down_label(Self, TCControlLabel?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPadDescriptor::set_down_label_available() -> Bool
+pub fn TCDirectionPadDescriptor::set_highlight_duration(Self, Double) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPadDescriptor::set_highlight_duration_available() -> Bool
+pub fn TCDirectionPadDescriptor::set_left_contents(Self, TCControlContents?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPadDescriptor::set_left_contents_available() -> Bool
+pub fn TCDirectionPadDescriptor::set_left_label(Self, TCControlLabel?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPadDescriptor::set_left_label_available() -> Bool
+pub fn TCDirectionPadDescriptor::set_mutually_exclusive_input(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPadDescriptor::set_mutually_exclusive_input_available() -> Bool
+pub fn TCDirectionPadDescriptor::set_offset(Self, @CoreFoundation.CGPoint) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPadDescriptor::set_offset_available() -> Bool
+pub fn TCDirectionPadDescriptor::set_radial(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPadDescriptor::set_radial_available() -> Bool
+pub fn TCDirectionPadDescriptor::set_right_contents(Self, TCControlContents?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPadDescriptor::set_right_contents_available() -> Bool
+pub fn TCDirectionPadDescriptor::set_right_label(Self, TCControlLabel?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPadDescriptor::set_right_label_available() -> Bool
+pub fn TCDirectionPadDescriptor::set_size(Self, @CoreFoundation.CGSize) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPadDescriptor::set_size_available() -> Bool
+pub fn TCDirectionPadDescriptor::set_up_contents(Self, TCControlContents?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPadDescriptor::set_up_contents_available() -> Bool
+pub fn TCDirectionPadDescriptor::set_up_label(Self, TCControlLabel?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPadDescriptor::set_up_label_available() -> Bool
+pub fn TCDirectionPadDescriptor::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPadDescriptor::set_version_available() -> Bool
+pub fn TCDirectionPadDescriptor::set_z_index(Self, Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPadDescriptor::set_z_index_available() -> Bool
+pub fn TCDirectionPadDescriptor::size(Self) -> @CoreFoundation.CGSize raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPadDescriptor::size_available() -> Bool
+pub fn TCDirectionPadDescriptor::static_class() -> @Objc2Runtime.Class?
+pub fn TCDirectionPadDescriptor::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPadDescriptor::superclass_available() -> Bool
+pub fn TCDirectionPadDescriptor::tap(Self, (Self) -> Unit) -> Self
+pub fn TCDirectionPadDescriptor::to_string(Self) -> String
+pub fn TCDirectionPadDescriptor::up_contents(Self) -> TCControlContents? raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPadDescriptor::up_contents_available() -> Bool
+pub fn TCDirectionPadDescriptor::up_label(Self) -> TCControlLabel? raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPadDescriptor::up_label_available() -> Bool
+pub fn TCDirectionPadDescriptor::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPadDescriptor::use_stored_accessor_available() -> Bool
+pub fn TCDirectionPadDescriptor::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPadDescriptor::version_available() -> Bool
+pub fn TCDirectionPadDescriptor::z_index(Self) -> Int64 raise @Objc2Runtime.CocoaError
+pub fn TCDirectionPadDescriptor::z_index_available() -> Bool
+pub impl Eq for TCDirectionPadDescriptor
+pub impl Hash for TCDirectionPadDescriptor
+pub impl Show for TCDirectionPadDescriptor
+pub impl @Foundation.IsNSObject for TCDirectionPadDescriptor
+pub impl @Objc2Runtime.ObjCObject for TCDirectionPadDescriptor
+pub impl IsTCDirectionPadDescriptor for TCDirectionPadDescriptor
+
+pub struct TCSwitch(@Objc2Runtime.Object)
+pub fn TCSwitch::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCSwitch::access_instance_variables_directly_available() -> Bool
+pub fn TCSwitch::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn TCSwitch::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn TCSwitch::alloc_available() -> Bool
+pub fn TCSwitch::as_nsobject(Self) -> @Foundation.NSObject
+pub fn TCSwitch::as_object(Self) -> @Objc2Runtime.Object
+pub fn TCSwitch::as_tccontrol(Self) -> TCControl
+pub fn TCSwitch::as_tccontrollayout(Self) -> TCControlLayout
+pub fn TCSwitch::as_tcswitch(Self) -> Self
+pub fn[S : @Foundation.ToNSString] TCSwitch::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCSwitch::automatically_notifies_observers_for_key_available() -> Bool
+pub fn TCSwitch::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCSwitch::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn TCSwitch::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCSwitch::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] TCSwitch::cast(S) -> Self?
+pub fn TCSwitch::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn TCSwitch::class_available() -> Bool
+pub fn TCSwitch::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn TCSwitch::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn TCSwitch::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn TCSwitch::class_for_keyed_unarchiver_available() -> Bool
+pub fn TCSwitch::collider_shape(Self) -> TCColliderShape raise @Objc2Runtime.CocoaError
+pub fn TCSwitch::collider_shape_available() -> Bool
+pub fn TCSwitch::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCSwitch::conforms_to_protocol_available() -> Bool
+pub fn TCSwitch::contents(Self) -> TCControlContents? raise @Objc2Runtime.CocoaError
+pub fn TCSwitch::contents_available() -> Bool
+pub fn TCSwitch::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn TCSwitch::debug_description_available() -> Bool
+pub fn TCSwitch::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn TCSwitch::description_available() -> Bool
+pub fn TCSwitch::equal(Self, Self) -> Bool
+pub fn TCSwitch::from_object(@Objc2Runtime.Object) -> Self
+pub fn TCSwitch::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn TCSwitch::hash_available() -> Bool
+pub fn TCSwitch::hash_combine(Self, Hasher) -> Unit
+pub fn TCSwitch::highlight_duration(Self) -> Double raise @Objc2Runtime.CocoaError
+pub fn TCSwitch::highlight_duration_available() -> Bool
+pub fn TCSwitch::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCSwitch::initialize_available() -> Bool
+pub fn TCSwitch::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn TCSwitch::instance_method_signature_for_selector_available() -> Bool
+pub fn TCSwitch::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCSwitch::instances_respond_to_selector_available() -> Bool
+pub fn TCSwitch::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCSwitch::is_subclass_of_class_available() -> Bool
+pub fn TCSwitch::is_switched_on(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCSwitch::is_switched_on_available() -> Bool
+pub fn[S : @Foundation.ToNSString] TCSwitch::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn TCSwitch::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn TCSwitch::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCSwitch::load_available() -> Bool
+pub fn TCSwitch::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn TCSwitch::new_available() -> Bool
+pub fn TCSwitch::not_equal(Self, Self) -> Bool
+pub fn TCSwitch::output(Self, &Logger) -> Unit
+pub fn TCSwitch::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCSwitch::resolve_class_method_available() -> Bool
+pub fn TCSwitch::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCSwitch::resolve_instance_method_available() -> Bool
+pub fn TCSwitch::set_contents(Self, TCControlContents?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCSwitch::set_contents_available() -> Bool
+pub fn TCSwitch::set_highlight_duration(Self, Double) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCSwitch::set_highlight_duration_available() -> Bool
+pub fn TCSwitch::set_switched_on_contents(Self, TCControlContents?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCSwitch::set_switched_on_contents_available() -> Bool
+pub fn TCSwitch::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCSwitch::set_version_available() -> Bool
+pub fn TCSwitch::static_class() -> @Objc2Runtime.Class?
+pub fn TCSwitch::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn TCSwitch::superclass_available() -> Bool
+pub fn TCSwitch::switched_on_contents(Self) -> TCControlContents? raise @Objc2Runtime.CocoaError
+pub fn TCSwitch::switched_on_contents_available() -> Bool
+pub fn TCSwitch::tap(Self, (Self) -> Unit) -> Self
+pub fn TCSwitch::to_string(Self) -> String
+pub fn TCSwitch::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCSwitch::use_stored_accessor_available() -> Bool
+pub fn TCSwitch::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn TCSwitch::version_available() -> Bool
+pub impl Eq for TCSwitch
+pub impl Hash for TCSwitch
+pub impl Show for TCSwitch
+pub impl @Foundation.IsNSObject for TCSwitch
+pub impl @Objc2Runtime.ObjCObject for TCSwitch
+pub impl IsTCSwitch for TCSwitch
+
+pub struct TCSwitchDescriptor(@Objc2Runtime.Object)
+pub fn TCSwitchDescriptor::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCSwitchDescriptor::access_instance_variables_directly_available() -> Bool
+pub fn TCSwitchDescriptor::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn TCSwitchDescriptor::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn TCSwitchDescriptor::alloc_available() -> Bool
+pub fn TCSwitchDescriptor::anchor(Self) -> TCControlLayoutAnchor raise @Objc2Runtime.CocoaError
+pub fn TCSwitchDescriptor::anchor_available() -> Bool
+pub fn TCSwitchDescriptor::anchor_coordinate_system(Self) -> TCControlLayoutAnchorCoordinateSystem raise @Objc2Runtime.CocoaError
+pub fn TCSwitchDescriptor::anchor_coordinate_system_available() -> Bool
+pub fn TCSwitchDescriptor::as_nsobject(Self) -> @Foundation.NSObject
+pub fn TCSwitchDescriptor::as_object(Self) -> @Objc2Runtime.Object
+pub fn TCSwitchDescriptor::as_tcswitchdescriptor(Self) -> Self
+pub fn[S : @Foundation.ToNSString] TCSwitchDescriptor::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCSwitchDescriptor::automatically_notifies_observers_for_key_available() -> Bool
+pub fn TCSwitchDescriptor::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCSwitchDescriptor::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn TCSwitchDescriptor::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCSwitchDescriptor::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] TCSwitchDescriptor::cast(S) -> Self?
+pub fn TCSwitchDescriptor::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn TCSwitchDescriptor::class_available() -> Bool
+pub fn TCSwitchDescriptor::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn TCSwitchDescriptor::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn TCSwitchDescriptor::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn TCSwitchDescriptor::class_for_keyed_unarchiver_available() -> Bool
+pub fn TCSwitchDescriptor::collider_shape(Self) -> TCColliderShape raise @Objc2Runtime.CocoaError
+pub fn TCSwitchDescriptor::collider_shape_available() -> Bool
+pub fn TCSwitchDescriptor::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCSwitchDescriptor::conforms_to_protocol_available() -> Bool
+pub fn TCSwitchDescriptor::contents(Self) -> TCControlContents? raise @Objc2Runtime.CocoaError
+pub fn TCSwitchDescriptor::contents_available() -> Bool
+pub fn TCSwitchDescriptor::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn TCSwitchDescriptor::debug_description_available() -> Bool
+pub fn TCSwitchDescriptor::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn TCSwitchDescriptor::description_available() -> Bool
+pub fn TCSwitchDescriptor::equal(Self, Self) -> Bool
+pub fn TCSwitchDescriptor::from_object(@Objc2Runtime.Object) -> Self
+pub fn TCSwitchDescriptor::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn TCSwitchDescriptor::hash_available() -> Bool
+pub fn TCSwitchDescriptor::hash_combine(Self, Hasher) -> Unit
+pub fn TCSwitchDescriptor::highlight_duration(Self) -> Double raise @Objc2Runtime.CocoaError
+pub fn TCSwitchDescriptor::highlight_duration_available() -> Bool
+pub fn TCSwitchDescriptor::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn TCSwitchDescriptor::init_available() -> Bool
+pub fn TCSwitchDescriptor::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCSwitchDescriptor::initialize_available() -> Bool
+pub fn TCSwitchDescriptor::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn TCSwitchDescriptor::instance_method_signature_for_selector_available() -> Bool
+pub fn TCSwitchDescriptor::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCSwitchDescriptor::instances_respond_to_selector_available() -> Bool
+pub fn TCSwitchDescriptor::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCSwitchDescriptor::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] TCSwitchDescriptor::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn TCSwitchDescriptor::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn TCSwitchDescriptor::label(Self) -> TCControlLabel raise @Objc2Runtime.CocoaError
+pub fn TCSwitchDescriptor::label_available() -> Bool
+pub fn TCSwitchDescriptor::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCSwitchDescriptor::load_available() -> Bool
+pub fn TCSwitchDescriptor::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn TCSwitchDescriptor::new_available() -> Bool
+pub fn TCSwitchDescriptor::not_equal(Self, Self) -> Bool
+pub fn TCSwitchDescriptor::offset(Self) -> @CoreFoundation.CGPoint raise @Objc2Runtime.CocoaError
+pub fn TCSwitchDescriptor::offset_available() -> Bool
+pub fn TCSwitchDescriptor::output(Self, &Logger) -> Unit
+pub fn TCSwitchDescriptor::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCSwitchDescriptor::resolve_class_method_available() -> Bool
+pub fn TCSwitchDescriptor::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCSwitchDescriptor::resolve_instance_method_available() -> Bool
+pub fn TCSwitchDescriptor::set_anchor(Self, TCControlLayoutAnchor) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCSwitchDescriptor::set_anchor_available() -> Bool
+pub fn TCSwitchDescriptor::set_anchor_coordinate_system(Self, TCControlLayoutAnchorCoordinateSystem) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCSwitchDescriptor::set_anchor_coordinate_system_available() -> Bool
+pub fn TCSwitchDescriptor::set_collider_shape(Self, TCColliderShape) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCSwitchDescriptor::set_collider_shape_available() -> Bool
+pub fn TCSwitchDescriptor::set_contents(Self, TCControlContents?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCSwitchDescriptor::set_contents_available() -> Bool
+pub fn TCSwitchDescriptor::set_highlight_duration(Self, Double) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCSwitchDescriptor::set_highlight_duration_available() -> Bool
+pub fn TCSwitchDescriptor::set_label(Self, TCControlLabel) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCSwitchDescriptor::set_label_available() -> Bool
+pub fn TCSwitchDescriptor::set_offset(Self, @CoreFoundation.CGPoint) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCSwitchDescriptor::set_offset_available() -> Bool
+pub fn TCSwitchDescriptor::set_size(Self, @CoreFoundation.CGSize) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCSwitchDescriptor::set_size_available() -> Bool
+pub fn TCSwitchDescriptor::set_switched_on_contents(Self, TCControlContents?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCSwitchDescriptor::set_switched_on_contents_available() -> Bool
+pub fn TCSwitchDescriptor::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCSwitchDescriptor::set_version_available() -> Bool
+pub fn TCSwitchDescriptor::set_z_index(Self, Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCSwitchDescriptor::set_z_index_available() -> Bool
+pub fn TCSwitchDescriptor::size(Self) -> @CoreFoundation.CGSize raise @Objc2Runtime.CocoaError
+pub fn TCSwitchDescriptor::size_available() -> Bool
+pub fn TCSwitchDescriptor::static_class() -> @Objc2Runtime.Class?
+pub fn TCSwitchDescriptor::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn TCSwitchDescriptor::superclass_available() -> Bool
+pub fn TCSwitchDescriptor::switched_on_contents(Self) -> TCControlContents? raise @Objc2Runtime.CocoaError
+pub fn TCSwitchDescriptor::switched_on_contents_available() -> Bool
+pub fn TCSwitchDescriptor::tap(Self, (Self) -> Unit) -> Self
+pub fn TCSwitchDescriptor::to_string(Self) -> String
+pub fn TCSwitchDescriptor::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCSwitchDescriptor::use_stored_accessor_available() -> Bool
+pub fn TCSwitchDescriptor::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn TCSwitchDescriptor::version_available() -> Bool
+pub fn TCSwitchDescriptor::z_index(Self) -> Int64 raise @Objc2Runtime.CocoaError
+pub fn TCSwitchDescriptor::z_index_available() -> Bool
+pub impl Eq for TCSwitchDescriptor
+pub impl Hash for TCSwitchDescriptor
+pub impl Show for TCSwitchDescriptor
+pub impl @Foundation.IsNSObject for TCSwitchDescriptor
+pub impl @Objc2Runtime.ObjCObject for TCSwitchDescriptor
+pub impl IsTCSwitchDescriptor for TCSwitchDescriptor
+
+pub struct TCThrottle(@Objc2Runtime.Object)
+pub fn TCThrottle::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCThrottle::access_instance_variables_directly_available() -> Bool
+pub fn TCThrottle::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn TCThrottle::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn TCThrottle::alloc_available() -> Bool
+pub fn TCThrottle::as_nsobject(Self) -> @Foundation.NSObject
+pub fn TCThrottle::as_object(Self) -> @Objc2Runtime.Object
+pub fn TCThrottle::as_tccontrol(Self) -> TCControl
+pub fn TCThrottle::as_tccontrollayout(Self) -> TCControlLayout
+pub fn TCThrottle::as_tcthrottle(Self) -> Self
+pub fn[S : @Foundation.ToNSString] TCThrottle::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCThrottle::automatically_notifies_observers_for_key_available() -> Bool
+pub fn TCThrottle::background_contents(Self) -> TCControlContents? raise @Objc2Runtime.CocoaError
+pub fn TCThrottle::background_contents_available() -> Bool
+pub fn TCThrottle::base_value(Self) -> Double raise @Objc2Runtime.CocoaError
+pub fn TCThrottle::base_value_available() -> Bool
+pub fn TCThrottle::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCThrottle::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn TCThrottle::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCThrottle::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] TCThrottle::cast(S) -> Self?
+pub fn TCThrottle::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn TCThrottle::class_available() -> Bool
+pub fn TCThrottle::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn TCThrottle::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn TCThrottle::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn TCThrottle::class_for_keyed_unarchiver_available() -> Bool
+pub fn TCThrottle::collider_shape(Self) -> TCColliderShape raise @Objc2Runtime.CocoaError
+pub fn TCThrottle::collider_shape_available() -> Bool
+pub fn TCThrottle::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCThrottle::conforms_to_protocol_available() -> Bool
+pub fn TCThrottle::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn TCThrottle::debug_description_available() -> Bool
+pub fn TCThrottle::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn TCThrottle::description_available() -> Bool
+pub fn TCThrottle::equal(Self, Self) -> Bool
+pub fn TCThrottle::from_object(@Objc2Runtime.Object) -> Self
+pub fn TCThrottle::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn TCThrottle::hash_available() -> Bool
+pub fn TCThrottle::hash_combine(Self, Hasher) -> Unit
+pub fn TCThrottle::highlight_duration(Self) -> Double raise @Objc2Runtime.CocoaError
+pub fn TCThrottle::highlight_duration_available() -> Bool
+pub fn TCThrottle::indicator_contents(Self) -> TCControlContents? raise @Objc2Runtime.CocoaError
+pub fn TCThrottle::indicator_contents_available() -> Bool
+pub fn TCThrottle::indicator_size(Self) -> @CoreFoundation.CGSize raise @Objc2Runtime.CocoaError
+pub fn TCThrottle::indicator_size_available() -> Bool
+pub fn TCThrottle::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCThrottle::initialize_available() -> Bool
+pub fn TCThrottle::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn TCThrottle::instance_method_signature_for_selector_available() -> Bool
+pub fn TCThrottle::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCThrottle::instances_respond_to_selector_available() -> Bool
+pub fn TCThrottle::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCThrottle::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] TCThrottle::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn TCThrottle::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn TCThrottle::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCThrottle::load_available() -> Bool
+pub fn TCThrottle::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn TCThrottle::new_available() -> Bool
+pub fn TCThrottle::not_equal(Self, Self) -> Bool
+pub fn TCThrottle::orientation(Self) -> TCThrottleOrientation raise @Objc2Runtime.CocoaError
+pub fn TCThrottle::orientation_available() -> Bool
+pub fn TCThrottle::output(Self, &Logger) -> Unit
+pub fn TCThrottle::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCThrottle::resolve_class_method_available() -> Bool
+pub fn TCThrottle::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCThrottle::resolve_instance_method_available() -> Bool
+pub fn TCThrottle::set_background_contents(Self, TCControlContents?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCThrottle::set_background_contents_available() -> Bool
+pub fn TCThrottle::set_base_value(Self, Double) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCThrottle::set_base_value_available() -> Bool
+pub fn TCThrottle::set_highlight_duration(Self, Double) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCThrottle::set_highlight_duration_available() -> Bool
+pub fn TCThrottle::set_indicator_contents(Self, TCControlContents?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCThrottle::set_indicator_contents_available() -> Bool
+pub fn TCThrottle::set_indicator_size(Self, @CoreFoundation.CGSize) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCThrottle::set_indicator_size_available() -> Bool
+pub fn TCThrottle::set_snaps_to_base_value(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCThrottle::set_snaps_to_base_value_available() -> Bool
+pub fn TCThrottle::set_throttle_size(Self, @CoreFoundation.CGSize) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCThrottle::set_throttle_size_available() -> Bool
+pub fn TCThrottle::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCThrottle::set_version_available() -> Bool
+pub fn TCThrottle::snaps_to_base_value(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCThrottle::snaps_to_base_value_available() -> Bool
+pub fn TCThrottle::static_class() -> @Objc2Runtime.Class?
+pub fn TCThrottle::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn TCThrottle::superclass_available() -> Bool
+pub fn TCThrottle::tap(Self, (Self) -> Unit) -> Self
+pub fn TCThrottle::throttle_size(Self) -> @CoreFoundation.CGSize raise @Objc2Runtime.CocoaError
+pub fn TCThrottle::throttle_size_available() -> Bool
+pub fn TCThrottle::to_string(Self) -> String
+pub fn TCThrottle::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCThrottle::use_stored_accessor_available() -> Bool
+pub fn TCThrottle::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn TCThrottle::version_available() -> Bool
+pub impl Eq for TCThrottle
+pub impl Hash for TCThrottle
+pub impl Show for TCThrottle
+pub impl @Foundation.IsNSObject for TCThrottle
+pub impl @Objc2Runtime.ObjCObject for TCThrottle
+pub impl IsTCThrottle for TCThrottle
+
+pub struct TCThrottleDescriptor(@Objc2Runtime.Object)
+pub fn TCThrottleDescriptor::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCThrottleDescriptor::access_instance_variables_directly_available() -> Bool
+pub fn TCThrottleDescriptor::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn TCThrottleDescriptor::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn TCThrottleDescriptor::alloc_available() -> Bool
+pub fn TCThrottleDescriptor::anchor(Self) -> TCControlLayoutAnchor raise @Objc2Runtime.CocoaError
+pub fn TCThrottleDescriptor::anchor_available() -> Bool
+pub fn TCThrottleDescriptor::anchor_coordinate_system(Self) -> TCControlLayoutAnchorCoordinateSystem raise @Objc2Runtime.CocoaError
+pub fn TCThrottleDescriptor::anchor_coordinate_system_available() -> Bool
+pub fn TCThrottleDescriptor::as_nsobject(Self) -> @Foundation.NSObject
+pub fn TCThrottleDescriptor::as_object(Self) -> @Objc2Runtime.Object
+pub fn TCThrottleDescriptor::as_tcthrottledescriptor(Self) -> Self
+pub fn[S : @Foundation.ToNSString] TCThrottleDescriptor::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCThrottleDescriptor::automatically_notifies_observers_for_key_available() -> Bool
+pub fn TCThrottleDescriptor::background_contents(Self) -> TCControlContents? raise @Objc2Runtime.CocoaError
+pub fn TCThrottleDescriptor::background_contents_available() -> Bool
+pub fn TCThrottleDescriptor::base_value(Self) -> Double raise @Objc2Runtime.CocoaError
+pub fn TCThrottleDescriptor::base_value_available() -> Bool
+pub fn TCThrottleDescriptor::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCThrottleDescriptor::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn TCThrottleDescriptor::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCThrottleDescriptor::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] TCThrottleDescriptor::cast(S) -> Self?
+pub fn TCThrottleDescriptor::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn TCThrottleDescriptor::class_available() -> Bool
+pub fn TCThrottleDescriptor::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn TCThrottleDescriptor::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn TCThrottleDescriptor::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn TCThrottleDescriptor::class_for_keyed_unarchiver_available() -> Bool
+pub fn TCThrottleDescriptor::collider_shape(Self) -> TCColliderShape raise @Objc2Runtime.CocoaError
+pub fn TCThrottleDescriptor::collider_shape_available() -> Bool
+pub fn TCThrottleDescriptor::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCThrottleDescriptor::conforms_to_protocol_available() -> Bool
+pub fn TCThrottleDescriptor::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn TCThrottleDescriptor::debug_description_available() -> Bool
+pub fn TCThrottleDescriptor::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn TCThrottleDescriptor::description_available() -> Bool
+pub fn TCThrottleDescriptor::equal(Self, Self) -> Bool
+pub fn TCThrottleDescriptor::from_object(@Objc2Runtime.Object) -> Self
+pub fn TCThrottleDescriptor::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn TCThrottleDescriptor::hash_available() -> Bool
+pub fn TCThrottleDescriptor::hash_combine(Self, Hasher) -> Unit
+pub fn TCThrottleDescriptor::highlight_duration(Self) -> Double raise @Objc2Runtime.CocoaError
+pub fn TCThrottleDescriptor::highlight_duration_available() -> Bool
+pub fn TCThrottleDescriptor::indicator_contents(Self) -> TCControlContents? raise @Objc2Runtime.CocoaError
+pub fn TCThrottleDescriptor::indicator_contents_available() -> Bool
+pub fn TCThrottleDescriptor::indicator_size(Self) -> @CoreFoundation.CGSize raise @Objc2Runtime.CocoaError
+pub fn TCThrottleDescriptor::indicator_size_available() -> Bool
+pub fn TCThrottleDescriptor::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn TCThrottleDescriptor::init_available() -> Bool
+pub fn TCThrottleDescriptor::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCThrottleDescriptor::initialize_available() -> Bool
+pub fn TCThrottleDescriptor::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn TCThrottleDescriptor::instance_method_signature_for_selector_available() -> Bool
+pub fn TCThrottleDescriptor::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCThrottleDescriptor::instances_respond_to_selector_available() -> Bool
+pub fn TCThrottleDescriptor::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCThrottleDescriptor::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] TCThrottleDescriptor::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn TCThrottleDescriptor::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn TCThrottleDescriptor::label(Self) -> TCControlLabel raise @Objc2Runtime.CocoaError
+pub fn TCThrottleDescriptor::label_available() -> Bool
+pub fn TCThrottleDescriptor::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCThrottleDescriptor::load_available() -> Bool
+pub fn TCThrottleDescriptor::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn TCThrottleDescriptor::new_available() -> Bool
+pub fn TCThrottleDescriptor::not_equal(Self, Self) -> Bool
+pub fn TCThrottleDescriptor::offset(Self) -> @CoreFoundation.CGPoint raise @Objc2Runtime.CocoaError
+pub fn TCThrottleDescriptor::offset_available() -> Bool
+pub fn TCThrottleDescriptor::orientation(Self) -> TCThrottleOrientation raise @Objc2Runtime.CocoaError
+pub fn TCThrottleDescriptor::orientation_available() -> Bool
+pub fn TCThrottleDescriptor::output(Self, &Logger) -> Unit
+pub fn TCThrottleDescriptor::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCThrottleDescriptor::resolve_class_method_available() -> Bool
+pub fn TCThrottleDescriptor::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCThrottleDescriptor::resolve_instance_method_available() -> Bool
+pub fn TCThrottleDescriptor::set_anchor(Self, TCControlLayoutAnchor) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCThrottleDescriptor::set_anchor_available() -> Bool
+pub fn TCThrottleDescriptor::set_anchor_coordinate_system(Self, TCControlLayoutAnchorCoordinateSystem) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCThrottleDescriptor::set_anchor_coordinate_system_available() -> Bool
+pub fn TCThrottleDescriptor::set_background_contents(Self, TCControlContents?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCThrottleDescriptor::set_background_contents_available() -> Bool
+pub fn TCThrottleDescriptor::set_base_value(Self, Double) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCThrottleDescriptor::set_base_value_available() -> Bool
+pub fn TCThrottleDescriptor::set_collider_shape(Self, TCColliderShape) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCThrottleDescriptor::set_collider_shape_available() -> Bool
+pub fn TCThrottleDescriptor::set_highlight_duration(Self, Double) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCThrottleDescriptor::set_highlight_duration_available() -> Bool
+pub fn TCThrottleDescriptor::set_indicator_contents(Self, TCControlContents?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCThrottleDescriptor::set_indicator_contents_available() -> Bool
+pub fn TCThrottleDescriptor::set_indicator_size(Self, @CoreFoundation.CGSize) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCThrottleDescriptor::set_indicator_size_available() -> Bool
+pub fn TCThrottleDescriptor::set_label(Self, TCControlLabel) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCThrottleDescriptor::set_label_available() -> Bool
+pub fn TCThrottleDescriptor::set_offset(Self, @CoreFoundation.CGPoint) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCThrottleDescriptor::set_offset_available() -> Bool
+pub fn TCThrottleDescriptor::set_orientation(Self, TCThrottleOrientation) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCThrottleDescriptor::set_orientation_available() -> Bool
+pub fn TCThrottleDescriptor::set_size(Self, @CoreFoundation.CGSize) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCThrottleDescriptor::set_size_available() -> Bool
+pub fn TCThrottleDescriptor::set_snaps_to_base_value(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCThrottleDescriptor::set_snaps_to_base_value_available() -> Bool
+pub fn TCThrottleDescriptor::set_throttle_size(Self, @CoreFoundation.CGSize) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCThrottleDescriptor::set_throttle_size_available() -> Bool
+pub fn TCThrottleDescriptor::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCThrottleDescriptor::set_version_available() -> Bool
+pub fn TCThrottleDescriptor::set_z_index(Self, Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCThrottleDescriptor::set_z_index_available() -> Bool
+pub fn TCThrottleDescriptor::size(Self) -> @CoreFoundation.CGSize raise @Objc2Runtime.CocoaError
+pub fn TCThrottleDescriptor::size_available() -> Bool
+pub fn TCThrottleDescriptor::snaps_to_base_value(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCThrottleDescriptor::snaps_to_base_value_available() -> Bool
+pub fn TCThrottleDescriptor::static_class() -> @Objc2Runtime.Class?
+pub fn TCThrottleDescriptor::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn TCThrottleDescriptor::superclass_available() -> Bool
+pub fn TCThrottleDescriptor::tap(Self, (Self) -> Unit) -> Self
+pub fn TCThrottleDescriptor::throttle_size(Self) -> @CoreFoundation.CGSize raise @Objc2Runtime.CocoaError
+pub fn TCThrottleDescriptor::throttle_size_available() -> Bool
+pub fn TCThrottleDescriptor::to_string(Self) -> String
+pub fn TCThrottleDescriptor::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCThrottleDescriptor::use_stored_accessor_available() -> Bool
+pub fn TCThrottleDescriptor::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn TCThrottleDescriptor::version_available() -> Bool
+pub fn TCThrottleDescriptor::z_index(Self) -> Int64 raise @Objc2Runtime.CocoaError
+pub fn TCThrottleDescriptor::z_index_available() -> Bool
+pub impl Eq for TCThrottleDescriptor
+pub impl Hash for TCThrottleDescriptor
+pub impl Show for TCThrottleDescriptor
+pub impl @Foundation.IsNSObject for TCThrottleDescriptor
+pub impl @Objc2Runtime.ObjCObject for TCThrottleDescriptor
+pub impl IsTCThrottleDescriptor for TCThrottleDescriptor
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct TCThrottleOrientation(Int64)
+pub fn TCThrottleOrientation::compare(Self, Self) -> Int32
+pub fn TCThrottleOrientation::equal(Self, Self) -> Bool
+pub fn TCThrottleOrientation::from_raw(Int64) -> Self
+pub fn TCThrottleOrientation::hash(Self) -> Int32
+pub fn TCThrottleOrientation::hash_combine(Self, Hasher) -> Unit
+pub fn TCThrottleOrientation::horizontal() -> Self
+pub fn TCThrottleOrientation::not_equal(Self, Self) -> Bool
+pub fn TCThrottleOrientation::op_ge(Self, Self) -> Bool
+pub fn TCThrottleOrientation::op_gt(Self, Self) -> Bool
+pub fn TCThrottleOrientation::op_le(Self, Self) -> Bool
+pub fn TCThrottleOrientation::op_lt(Self, Self) -> Bool
+pub fn TCThrottleOrientation::output(Self, &Logger) -> Unit
+pub fn TCThrottleOrientation::to_raw(Self) -> Int64
+pub fn TCThrottleOrientation::to_repr(Self) -> @debug.Repr
+pub fn TCThrottleOrientation::to_string(Self) -> String
+pub fn TCThrottleOrientation::vertical() -> Self
+pub impl Show for TCThrottleOrientation
+pub impl @Objc2Runtime.CEnum for TCThrottleOrientation
+
+pub struct TCThumbstick(@Objc2Runtime.Object)
+pub fn TCThumbstick::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCThumbstick::access_instance_variables_directly_available() -> Bool
+pub fn TCThumbstick::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn TCThumbstick::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn TCThumbstick::alloc_available() -> Bool
+pub fn TCThumbstick::as_nsobject(Self) -> @Foundation.NSObject
+pub fn TCThumbstick::as_object(Self) -> @Objc2Runtime.Object
+pub fn TCThumbstick::as_tccontrol(Self) -> TCControl
+pub fn TCThumbstick::as_tccontrollayout(Self) -> TCControlLayout
+pub fn TCThumbstick::as_tcthumbstick(Self) -> Self
+pub fn[S : @Foundation.ToNSString] TCThumbstick::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCThumbstick::automatically_notifies_observers_for_key_available() -> Bool
+pub fn TCThumbstick::background_contents(Self) -> TCControlContents? raise @Objc2Runtime.CocoaError
+pub fn TCThumbstick::background_contents_available() -> Bool
+pub fn TCThumbstick::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCThumbstick::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn TCThumbstick::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCThumbstick::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] TCThumbstick::cast(S) -> Self?
+pub fn TCThumbstick::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn TCThumbstick::class_available() -> Bool
+pub fn TCThumbstick::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn TCThumbstick::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn TCThumbstick::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn TCThumbstick::class_for_keyed_unarchiver_available() -> Bool
+pub fn TCThumbstick::collider_shape(Self) -> TCColliderShape raise @Objc2Runtime.CocoaError
+pub fn TCThumbstick::collider_shape_available() -> Bool
+pub fn TCThumbstick::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCThumbstick::conforms_to_protocol_available() -> Bool
+pub fn TCThumbstick::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn TCThumbstick::debug_description_available() -> Bool
+pub fn TCThumbstick::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn TCThumbstick::description_available() -> Bool
+pub fn TCThumbstick::equal(Self, Self) -> Bool
+pub fn TCThumbstick::from_object(@Objc2Runtime.Object) -> Self
+pub fn TCThumbstick::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn TCThumbstick::hash_available() -> Bool
+pub fn TCThumbstick::hash_combine(Self, Hasher) -> Unit
+pub fn TCThumbstick::hides_when_not_pressed(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCThumbstick::hides_when_not_pressed_available() -> Bool
+pub fn TCThumbstick::highlight_duration(Self) -> Double raise @Objc2Runtime.CocoaError
+pub fn TCThumbstick::highlight_duration_available() -> Bool
+pub fn TCThumbstick::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCThumbstick::initialize_available() -> Bool
+pub fn TCThumbstick::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn TCThumbstick::instance_method_signature_for_selector_available() -> Bool
+pub fn TCThumbstick::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCThumbstick::instances_respond_to_selector_available() -> Bool
+pub fn TCThumbstick::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCThumbstick::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] TCThumbstick::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn TCThumbstick::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn TCThumbstick::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCThumbstick::load_available() -> Bool
+pub fn TCThumbstick::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn TCThumbstick::new_available() -> Bool
+pub fn TCThumbstick::not_equal(Self, Self) -> Bool
+pub fn TCThumbstick::output(Self, &Logger) -> Unit
+pub fn TCThumbstick::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCThumbstick::resolve_class_method_available() -> Bool
+pub fn TCThumbstick::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCThumbstick::resolve_instance_method_available() -> Bool
+pub fn TCThumbstick::set_background_contents(Self, TCControlContents?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCThumbstick::set_background_contents_available() -> Bool
+pub fn TCThumbstick::set_hides_when_not_pressed(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCThumbstick::set_hides_when_not_pressed_available() -> Bool
+pub fn TCThumbstick::set_highlight_duration(Self, Double) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCThumbstick::set_highlight_duration_available() -> Bool
+pub fn TCThumbstick::set_stick_contents(Self, TCControlContents?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCThumbstick::set_stick_contents_available() -> Bool
+pub fn TCThumbstick::set_stick_size(Self, @CoreFoundation.CGSize) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCThumbstick::set_stick_size_available() -> Bool
+pub fn TCThumbstick::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCThumbstick::set_version_available() -> Bool
+pub fn TCThumbstick::static_class() -> @Objc2Runtime.Class?
+pub fn TCThumbstick::stick_contents(Self) -> TCControlContents? raise @Objc2Runtime.CocoaError
+pub fn TCThumbstick::stick_contents_available() -> Bool
+pub fn TCThumbstick::stick_size(Self) -> @CoreFoundation.CGSize raise @Objc2Runtime.CocoaError
+pub fn TCThumbstick::stick_size_available() -> Bool
+pub fn TCThumbstick::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn TCThumbstick::superclass_available() -> Bool
+pub fn TCThumbstick::tap(Self, (Self) -> Unit) -> Self
+pub fn TCThumbstick::to_string(Self) -> String
+pub fn TCThumbstick::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCThumbstick::use_stored_accessor_available() -> Bool
+pub fn TCThumbstick::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn TCThumbstick::version_available() -> Bool
+pub impl Eq for TCThumbstick
+pub impl Hash for TCThumbstick
+pub impl Show for TCThumbstick
+pub impl @Foundation.IsNSObject for TCThumbstick
+pub impl @Objc2Runtime.ObjCObject for TCThumbstick
+pub impl IsTCThumbstick for TCThumbstick
+
+pub struct TCThumbstickDescriptor(@Objc2Runtime.Object)
+pub fn TCThumbstickDescriptor::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCThumbstickDescriptor::access_instance_variables_directly_available() -> Bool
+pub fn TCThumbstickDescriptor::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn TCThumbstickDescriptor::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn TCThumbstickDescriptor::alloc_available() -> Bool
+pub fn TCThumbstickDescriptor::anchor(Self) -> TCControlLayoutAnchor raise @Objc2Runtime.CocoaError
+pub fn TCThumbstickDescriptor::anchor_available() -> Bool
+pub fn TCThumbstickDescriptor::anchor_coordinate_system(Self) -> TCControlLayoutAnchorCoordinateSystem raise @Objc2Runtime.CocoaError
+pub fn TCThumbstickDescriptor::anchor_coordinate_system_available() -> Bool
+pub fn TCThumbstickDescriptor::as_nsobject(Self) -> @Foundation.NSObject
+pub fn TCThumbstickDescriptor::as_object(Self) -> @Objc2Runtime.Object
+pub fn TCThumbstickDescriptor::as_tcthumbstickdescriptor(Self) -> Self
+pub fn[S : @Foundation.ToNSString] TCThumbstickDescriptor::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCThumbstickDescriptor::automatically_notifies_observers_for_key_available() -> Bool
+pub fn TCThumbstickDescriptor::background_contents(Self) -> TCControlContents? raise @Objc2Runtime.CocoaError
+pub fn TCThumbstickDescriptor::background_contents_available() -> Bool
+pub fn TCThumbstickDescriptor::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCThumbstickDescriptor::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn TCThumbstickDescriptor::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCThumbstickDescriptor::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] TCThumbstickDescriptor::cast(S) -> Self?
+pub fn TCThumbstickDescriptor::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn TCThumbstickDescriptor::class_available() -> Bool
+pub fn TCThumbstickDescriptor::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn TCThumbstickDescriptor::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn TCThumbstickDescriptor::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn TCThumbstickDescriptor::class_for_keyed_unarchiver_available() -> Bool
+pub fn TCThumbstickDescriptor::collider_shape(Self) -> TCColliderShape raise @Objc2Runtime.CocoaError
+pub fn TCThumbstickDescriptor::collider_shape_available() -> Bool
+pub fn TCThumbstickDescriptor::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCThumbstickDescriptor::conforms_to_protocol_available() -> Bool
+pub fn TCThumbstickDescriptor::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn TCThumbstickDescriptor::debug_description_available() -> Bool
+pub fn TCThumbstickDescriptor::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn TCThumbstickDescriptor::description_available() -> Bool
+pub fn TCThumbstickDescriptor::equal(Self, Self) -> Bool
+pub fn TCThumbstickDescriptor::from_object(@Objc2Runtime.Object) -> Self
+pub fn TCThumbstickDescriptor::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn TCThumbstickDescriptor::hash_available() -> Bool
+pub fn TCThumbstickDescriptor::hash_combine(Self, Hasher) -> Unit
+pub fn TCThumbstickDescriptor::hides_when_not_pressed(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCThumbstickDescriptor::hides_when_not_pressed_available() -> Bool
+pub fn TCThumbstickDescriptor::highlight_duration(Self) -> Double raise @Objc2Runtime.CocoaError
+pub fn TCThumbstickDescriptor::highlight_duration_available() -> Bool
+pub fn TCThumbstickDescriptor::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn TCThumbstickDescriptor::init_available() -> Bool
+pub fn TCThumbstickDescriptor::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCThumbstickDescriptor::initialize_available() -> Bool
+pub fn TCThumbstickDescriptor::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn TCThumbstickDescriptor::instance_method_signature_for_selector_available() -> Bool
+pub fn TCThumbstickDescriptor::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCThumbstickDescriptor::instances_respond_to_selector_available() -> Bool
+pub fn TCThumbstickDescriptor::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCThumbstickDescriptor::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] TCThumbstickDescriptor::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn TCThumbstickDescriptor::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn TCThumbstickDescriptor::label(Self) -> TCControlLabel raise @Objc2Runtime.CocoaError
+pub fn TCThumbstickDescriptor::label_available() -> Bool
+pub fn TCThumbstickDescriptor::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCThumbstickDescriptor::load_available() -> Bool
+pub fn TCThumbstickDescriptor::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn TCThumbstickDescriptor::new_available() -> Bool
+pub fn TCThumbstickDescriptor::not_equal(Self, Self) -> Bool
+pub fn TCThumbstickDescriptor::offset(Self) -> @CoreFoundation.CGPoint raise @Objc2Runtime.CocoaError
+pub fn TCThumbstickDescriptor::offset_available() -> Bool
+pub fn TCThumbstickDescriptor::output(Self, &Logger) -> Unit
+pub fn TCThumbstickDescriptor::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCThumbstickDescriptor::resolve_class_method_available() -> Bool
+pub fn TCThumbstickDescriptor::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCThumbstickDescriptor::resolve_instance_method_available() -> Bool
+pub fn TCThumbstickDescriptor::set_anchor(Self, TCControlLayoutAnchor) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCThumbstickDescriptor::set_anchor_available() -> Bool
+pub fn TCThumbstickDescriptor::set_anchor_coordinate_system(Self, TCControlLayoutAnchorCoordinateSystem) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCThumbstickDescriptor::set_anchor_coordinate_system_available() -> Bool
+pub fn TCThumbstickDescriptor::set_background_contents(Self, TCControlContents?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCThumbstickDescriptor::set_background_contents_available() -> Bool
+pub fn TCThumbstickDescriptor::set_collider_shape(Self, TCColliderShape) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCThumbstickDescriptor::set_collider_shape_available() -> Bool
+pub fn TCThumbstickDescriptor::set_hides_when_not_pressed(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCThumbstickDescriptor::set_hides_when_not_pressed_available() -> Bool
+pub fn TCThumbstickDescriptor::set_highlight_duration(Self, Double) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCThumbstickDescriptor::set_highlight_duration_available() -> Bool
+pub fn TCThumbstickDescriptor::set_label(Self, TCControlLabel) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCThumbstickDescriptor::set_label_available() -> Bool
+pub fn TCThumbstickDescriptor::set_offset(Self, @CoreFoundation.CGPoint) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCThumbstickDescriptor::set_offset_available() -> Bool
+pub fn TCThumbstickDescriptor::set_size(Self, @CoreFoundation.CGSize) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCThumbstickDescriptor::set_size_available() -> Bool
+pub fn TCThumbstickDescriptor::set_stick_contents(Self, TCControlContents?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCThumbstickDescriptor::set_stick_contents_available() -> Bool
+pub fn TCThumbstickDescriptor::set_stick_size(Self, @CoreFoundation.CGSize) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCThumbstickDescriptor::set_stick_size_available() -> Bool
+pub fn TCThumbstickDescriptor::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCThumbstickDescriptor::set_version_available() -> Bool
+pub fn TCThumbstickDescriptor::set_z_index(Self, Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCThumbstickDescriptor::set_z_index_available() -> Bool
+pub fn TCThumbstickDescriptor::size(Self) -> @CoreFoundation.CGSize raise @Objc2Runtime.CocoaError
+pub fn TCThumbstickDescriptor::size_available() -> Bool
+pub fn TCThumbstickDescriptor::static_class() -> @Objc2Runtime.Class?
+pub fn TCThumbstickDescriptor::stick_contents(Self) -> TCControlContents? raise @Objc2Runtime.CocoaError
+pub fn TCThumbstickDescriptor::stick_contents_available() -> Bool
+pub fn TCThumbstickDescriptor::stick_size(Self) -> @CoreFoundation.CGSize raise @Objc2Runtime.CocoaError
+pub fn TCThumbstickDescriptor::stick_size_available() -> Bool
+pub fn TCThumbstickDescriptor::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn TCThumbstickDescriptor::superclass_available() -> Bool
+pub fn TCThumbstickDescriptor::tap(Self, (Self) -> Unit) -> Self
+pub fn TCThumbstickDescriptor::to_string(Self) -> String
+pub fn TCThumbstickDescriptor::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCThumbstickDescriptor::use_stored_accessor_available() -> Bool
+pub fn TCThumbstickDescriptor::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn TCThumbstickDescriptor::version_available() -> Bool
+pub fn TCThumbstickDescriptor::z_index(Self) -> Int64 raise @Objc2Runtime.CocoaError
+pub fn TCThumbstickDescriptor::z_index_available() -> Bool
+pub impl Eq for TCThumbstickDescriptor
+pub impl Hash for TCThumbstickDescriptor
+pub impl Show for TCThumbstickDescriptor
+pub impl @Foundation.IsNSObject for TCThumbstickDescriptor
+pub impl @Objc2Runtime.ObjCObject for TCThumbstickDescriptor
+pub impl IsTCThumbstickDescriptor for TCThumbstickDescriptor
+
+pub struct TCTouchController(@Objc2Runtime.Object)
+pub fn TCTouchController::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCTouchController::access_instance_variables_directly_available() -> Bool
+pub fn TCTouchController::add_button_with_descriptor(Self, TCButtonDescriptor) -> TCButton raise @Objc2Runtime.CocoaError
+pub fn TCTouchController::add_button_with_descriptor_available() -> Bool
+pub fn TCTouchController::add_direction_pad_with_descriptor(Self, TCDirectionPadDescriptor) -> TCDirectionPad raise @Objc2Runtime.CocoaError
+pub fn TCTouchController::add_direction_pad_with_descriptor_available() -> Bool
+pub fn TCTouchController::add_switch_with_descriptor(Self, TCSwitchDescriptor) -> TCSwitch raise @Objc2Runtime.CocoaError
+pub fn TCTouchController::add_switch_with_descriptor_available() -> Bool
+pub fn TCTouchController::add_throttle_with_descriptor(Self, TCThrottleDescriptor) -> TCThrottle raise @Objc2Runtime.CocoaError
+pub fn TCTouchController::add_throttle_with_descriptor_available() -> Bool
+pub fn TCTouchController::add_thumbstick_with_descriptor(Self, TCThumbstickDescriptor) -> TCThumbstick raise @Objc2Runtime.CocoaError
+pub fn TCTouchController::add_thumbstick_with_descriptor_available() -> Bool
+pub fn TCTouchController::add_touchpad_with_descriptor(Self, TCTouchpadDescriptor) -> TCTouchpad raise @Objc2Runtime.CocoaError
+pub fn TCTouchController::add_touchpad_with_descriptor_available() -> Bool
+pub fn TCTouchController::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn TCTouchController::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn TCTouchController::alloc_available() -> Bool
+pub fn TCTouchController::as_nsobject(Self) -> @Foundation.NSObject
+pub fn TCTouchController::as_object(Self) -> @Objc2Runtime.Object
+pub fn TCTouchController::as_tctouchcontroller(Self) -> Self
+pub fn TCTouchController::automatically_layout_controls_for_labels(Self, @Foundation.NSArrayOf[TCControlLabel]) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCTouchController::automatically_layout_controls_for_labels_available() -> Bool
+pub fn[S : @Foundation.ToNSString] TCTouchController::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCTouchController::automatically_notifies_observers_for_key_available() -> Bool
+pub fn TCTouchController::buttons(Self) -> @Foundation.NSArrayOf[TCButton] raise @Objc2Runtime.CocoaError
+pub fn TCTouchController::buttons_available() -> Bool
+pub fn TCTouchController::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCTouchController::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn TCTouchController::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCTouchController::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] TCTouchController::cast(S) -> Self?
+pub fn TCTouchController::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn TCTouchController::class_available() -> Bool
+pub fn TCTouchController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn TCTouchController::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn TCTouchController::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn TCTouchController::class_for_keyed_unarchiver_available() -> Bool
+pub fn TCTouchController::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCTouchController::conforms_to_protocol_available() -> Bool
+pub fn TCTouchController::connect(Self) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCTouchController::connect_available() -> Bool
+pub fn TCTouchController::control_at_point(Self, @CoreFoundation.CGPoint) -> TCControl? raise @Objc2Runtime.CocoaError
+pub fn TCTouchController::control_at_point_available() -> Bool
+pub fn TCTouchController::controller(Self) -> @GameController.GCController raise @Objc2Runtime.CocoaError
+pub fn TCTouchController::controller_available() -> Bool
+pub fn TCTouchController::controls(Self) -> @Foundation.NSArrayOf[TCControl] raise @Objc2Runtime.CocoaError
+pub fn TCTouchController::controls_available() -> Bool
+pub fn TCTouchController::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn TCTouchController::debug_description_available() -> Bool
+pub fn TCTouchController::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn TCTouchController::description_available() -> Bool
+pub fn TCTouchController::device(Self) -> @Metal.MTLDevice raise @Objc2Runtime.CocoaError
+pub fn TCTouchController::device_available() -> Bool
+pub fn TCTouchController::direction_pads(Self) -> @Foundation.NSArrayOf[TCDirectionPad] raise @Objc2Runtime.CocoaError
+pub fn TCTouchController::direction_pads_available() -> Bool
+pub fn TCTouchController::disconnect(Self) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCTouchController::disconnect_available() -> Bool
+pub fn TCTouchController::drawable_size(Self) -> @CoreFoundation.CGSize raise @Objc2Runtime.CocoaError
+pub fn TCTouchController::drawable_size_available() -> Bool
+pub fn TCTouchController::equal(Self, Self) -> Bool
+pub fn TCTouchController::from_object(@Objc2Runtime.Object) -> Self
+pub fn TCTouchController::handle_touch_began_at_point(Self, @CoreFoundation.CGPoint, index~ : Int64) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCTouchController::handle_touch_began_at_point_available() -> Bool
+pub fn TCTouchController::handle_touch_ended_at_point(Self, @CoreFoundation.CGPoint, index~ : Int64) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCTouchController::handle_touch_ended_at_point_available() -> Bool
+pub fn TCTouchController::handle_touch_moved_at_point(Self, @CoreFoundation.CGPoint, index~ : Int64) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCTouchController::handle_touch_moved_at_point_available() -> Bool
+pub fn TCTouchController::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn TCTouchController::hash_available() -> Bool
+pub fn TCTouchController::hash_combine(Self, Hasher) -> Unit
+pub fn TCTouchController::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn TCTouchController::init_available() -> Bool
+pub fn TCTouchController::init_with_descriptor(Self, TCTouchControllerDescriptor) -> Self raise @Objc2Runtime.CocoaError
+pub fn TCTouchController::init_with_descriptor_available() -> Bool
+pub fn TCTouchController::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCTouchController::initialize_available() -> Bool
+pub fn TCTouchController::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn TCTouchController::instance_method_signature_for_selector_available() -> Bool
+pub fn TCTouchController::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCTouchController::instances_respond_to_selector_available() -> Bool
+pub fn TCTouchController::is_connected(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCTouchController::is_connected_available() -> Bool
+pub fn TCTouchController::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCTouchController::is_subclass_of_class_available() -> Bool
+pub fn TCTouchController::is_supported() -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCTouchController::is_supported_available() -> Bool
+pub fn[S : @Foundation.ToNSString] TCTouchController::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn TCTouchController::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn TCTouchController::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCTouchController::load_available() -> Bool
+pub fn TCTouchController::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn TCTouchController::new_available() -> Bool
+pub fn TCTouchController::not_equal(Self, Self) -> Bool
+pub fn TCTouchController::output(Self, &Logger) -> Unit
+pub fn TCTouchController::remove_all_controls(Self) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCTouchController::remove_all_controls_available() -> Bool
+pub fn TCTouchController::remove_control(Self, TCControl) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCTouchController::remove_control_available() -> Bool
+pub fn TCTouchController::render_using_render_command_encoder(Self, @Metal.MTLRenderCommandEncoder) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCTouchController::render_using_render_command_encoder_available() -> Bool
+pub fn TCTouchController::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCTouchController::resolve_class_method_available() -> Bool
+pub fn TCTouchController::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCTouchController::resolve_instance_method_available() -> Bool
+pub fn TCTouchController::set_drawable_size(Self, @CoreFoundation.CGSize) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCTouchController::set_drawable_size_available() -> Bool
+pub fn TCTouchController::set_size(Self, @CoreFoundation.CGSize) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCTouchController::set_size_available() -> Bool
+pub fn TCTouchController::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCTouchController::set_version_available() -> Bool
+pub fn TCTouchController::size(Self) -> @CoreFoundation.CGSize raise @Objc2Runtime.CocoaError
+pub fn TCTouchController::size_available() -> Bool
+pub fn TCTouchController::static_class() -> @Objc2Runtime.Class?
+pub fn TCTouchController::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn TCTouchController::superclass_available() -> Bool
+pub fn TCTouchController::switches(Self) -> @Foundation.NSArrayOf[TCSwitch] raise @Objc2Runtime.CocoaError
+pub fn TCTouchController::switches_available() -> Bool
+pub fn TCTouchController::tap(Self, (Self) -> Unit) -> Self
+pub fn TCTouchController::throttles(Self) -> @Foundation.NSArrayOf[TCThrottle] raise @Objc2Runtime.CocoaError
+pub fn TCTouchController::throttles_available() -> Bool
+pub fn TCTouchController::thumbsticks(Self) -> @Foundation.NSArrayOf[TCThumbstick] raise @Objc2Runtime.CocoaError
+pub fn TCTouchController::thumbsticks_available() -> Bool
+pub fn TCTouchController::to_string(Self) -> String
+pub fn TCTouchController::touchpads(Self) -> @Foundation.NSArrayOf[TCTouchpad] raise @Objc2Runtime.CocoaError
+pub fn TCTouchController::touchpads_available() -> Bool
+pub fn TCTouchController::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCTouchController::use_stored_accessor_available() -> Bool
+pub fn TCTouchController::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn TCTouchController::version_available() -> Bool
+pub impl Eq for TCTouchController
+pub impl Hash for TCTouchController
+pub impl Show for TCTouchController
+pub impl @Foundation.IsNSObject for TCTouchController
+pub impl @Objc2Runtime.ObjCObject for TCTouchController
+pub impl IsTCTouchController for TCTouchController
+
+pub struct TCTouchControllerDescriptor(@Objc2Runtime.Object)
+pub fn TCTouchControllerDescriptor::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCTouchControllerDescriptor::access_instance_variables_directly_available() -> Bool
+pub fn TCTouchControllerDescriptor::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn TCTouchControllerDescriptor::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn TCTouchControllerDescriptor::alloc_available() -> Bool
+pub fn TCTouchControllerDescriptor::as_nsobject(Self) -> @Foundation.NSObject
+pub fn TCTouchControllerDescriptor::as_object(Self) -> @Objc2Runtime.Object
+pub fn TCTouchControllerDescriptor::as_tctouchcontrollerdescriptor(Self) -> Self
+pub fn[S : @Foundation.ToNSString] TCTouchControllerDescriptor::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCTouchControllerDescriptor::automatically_notifies_observers_for_key_available() -> Bool
+pub fn TCTouchControllerDescriptor::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCTouchControllerDescriptor::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn TCTouchControllerDescriptor::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCTouchControllerDescriptor::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] TCTouchControllerDescriptor::cast(S) -> Self?
+pub fn TCTouchControllerDescriptor::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn TCTouchControllerDescriptor::class_available() -> Bool
+pub fn TCTouchControllerDescriptor::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn TCTouchControllerDescriptor::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn TCTouchControllerDescriptor::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn TCTouchControllerDescriptor::class_for_keyed_unarchiver_available() -> Bool
+pub fn TCTouchControllerDescriptor::color_pixel_format(Self) -> @Metal.MTLPixelFormat raise @Objc2Runtime.CocoaError
+pub fn TCTouchControllerDescriptor::color_pixel_format_available() -> Bool
+pub fn TCTouchControllerDescriptor::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCTouchControllerDescriptor::conforms_to_protocol_available() -> Bool
+pub fn TCTouchControllerDescriptor::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn TCTouchControllerDescriptor::debug_description_available() -> Bool
+pub fn TCTouchControllerDescriptor::depth_attachment_pixel_format(Self) -> @Metal.MTLPixelFormat raise @Objc2Runtime.CocoaError
+pub fn TCTouchControllerDescriptor::depth_attachment_pixel_format_available() -> Bool
+pub fn TCTouchControllerDescriptor::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn TCTouchControllerDescriptor::description_available() -> Bool
+pub fn TCTouchControllerDescriptor::device(Self) -> @Metal.MTLDevice? raise @Objc2Runtime.CocoaError
+pub fn TCTouchControllerDescriptor::device_available() -> Bool
+pub fn TCTouchControllerDescriptor::drawable_size(Self) -> @CoreFoundation.CGSize raise @Objc2Runtime.CocoaError
+pub fn TCTouchControllerDescriptor::drawable_size_available() -> Bool
+pub fn TCTouchControllerDescriptor::equal(Self, Self) -> Bool
+pub fn TCTouchControllerDescriptor::from_object(@Objc2Runtime.Object) -> Self
+pub fn TCTouchControllerDescriptor::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn TCTouchControllerDescriptor::hash_available() -> Bool
+pub fn TCTouchControllerDescriptor::hash_combine(Self, Hasher) -> Unit
+pub fn TCTouchControllerDescriptor::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn TCTouchControllerDescriptor::init_available() -> Bool
+pub fn TCTouchControllerDescriptor::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCTouchControllerDescriptor::initialize_available() -> Bool
+pub fn TCTouchControllerDescriptor::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn TCTouchControllerDescriptor::instance_method_signature_for_selector_available() -> Bool
+pub fn TCTouchControllerDescriptor::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCTouchControllerDescriptor::instances_respond_to_selector_available() -> Bool
+pub fn TCTouchControllerDescriptor::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCTouchControllerDescriptor::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] TCTouchControllerDescriptor::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn TCTouchControllerDescriptor::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn TCTouchControllerDescriptor::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCTouchControllerDescriptor::load_available() -> Bool
+pub fn TCTouchControllerDescriptor::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn TCTouchControllerDescriptor::new_available() -> Bool
+pub fn TCTouchControllerDescriptor::not_equal(Self, Self) -> Bool
+pub fn TCTouchControllerDescriptor::output(Self, &Logger) -> Unit
+pub fn TCTouchControllerDescriptor::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCTouchControllerDescriptor::resolve_class_method_available() -> Bool
+pub fn TCTouchControllerDescriptor::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCTouchControllerDescriptor::resolve_instance_method_available() -> Bool
+pub fn TCTouchControllerDescriptor::sample_count(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn TCTouchControllerDescriptor::sample_count_available() -> Bool
+pub fn TCTouchControllerDescriptor::set_color_pixel_format(Self, @Metal.MTLPixelFormat) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCTouchControllerDescriptor::set_color_pixel_format_available() -> Bool
+pub fn TCTouchControllerDescriptor::set_depth_attachment_pixel_format(Self, @Metal.MTLPixelFormat) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCTouchControllerDescriptor::set_depth_attachment_pixel_format_available() -> Bool
+pub fn TCTouchControllerDescriptor::set_device(Self, @Metal.MTLDevice) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCTouchControllerDescriptor::set_device_available() -> Bool
+pub fn TCTouchControllerDescriptor::set_drawable_size(Self, @CoreFoundation.CGSize) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCTouchControllerDescriptor::set_drawable_size_available() -> Bool
+pub fn TCTouchControllerDescriptor::set_sample_count(Self, UInt64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCTouchControllerDescriptor::set_sample_count_available() -> Bool
+pub fn TCTouchControllerDescriptor::set_size(Self, @CoreFoundation.CGSize) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCTouchControllerDescriptor::set_size_available() -> Bool
+pub fn TCTouchControllerDescriptor::set_stencil_attachment_pixel_format(Self, @Metal.MTLPixelFormat) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCTouchControllerDescriptor::set_stencil_attachment_pixel_format_available() -> Bool
+pub fn TCTouchControllerDescriptor::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCTouchControllerDescriptor::set_version_available() -> Bool
+pub fn TCTouchControllerDescriptor::size(Self) -> @CoreFoundation.CGSize raise @Objc2Runtime.CocoaError
+pub fn TCTouchControllerDescriptor::size_available() -> Bool
+pub fn TCTouchControllerDescriptor::static_class() -> @Objc2Runtime.Class?
+pub fn TCTouchControllerDescriptor::stencil_attachment_pixel_format(Self) -> @Metal.MTLPixelFormat raise @Objc2Runtime.CocoaError
+pub fn TCTouchControllerDescriptor::stencil_attachment_pixel_format_available() -> Bool
+pub fn TCTouchControllerDescriptor::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn TCTouchControllerDescriptor::superclass_available() -> Bool
+pub fn TCTouchControllerDescriptor::tap(Self, (Self) -> Unit) -> Self
+pub fn TCTouchControllerDescriptor::to_string(Self) -> String
+pub fn TCTouchControllerDescriptor::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCTouchControllerDescriptor::use_stored_accessor_available() -> Bool
+pub fn TCTouchControllerDescriptor::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn TCTouchControllerDescriptor::version_available() -> Bool
+pub impl Eq for TCTouchControllerDescriptor
+pub impl Hash for TCTouchControllerDescriptor
+pub impl Show for TCTouchControllerDescriptor
+pub impl @Foundation.IsNSObject for TCTouchControllerDescriptor
+pub impl @Objc2Runtime.ObjCObject for TCTouchControllerDescriptor
+pub impl IsTCTouchControllerDescriptor for TCTouchControllerDescriptor
+
+pub struct TCTouchpad(@Objc2Runtime.Object)
+pub fn TCTouchpad::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCTouchpad::access_instance_variables_directly_available() -> Bool
+pub fn TCTouchpad::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn TCTouchpad::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn TCTouchpad::alloc_available() -> Bool
+pub fn TCTouchpad::as_nsobject(Self) -> @Foundation.NSObject
+pub fn TCTouchpad::as_object(Self) -> @Objc2Runtime.Object
+pub fn TCTouchpad::as_tccontrol(Self) -> TCControl
+pub fn TCTouchpad::as_tccontrollayout(Self) -> TCControlLayout
+pub fn TCTouchpad::as_tctouchpad(Self) -> Self
+pub fn[S : @Foundation.ToNSString] TCTouchpad::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCTouchpad::automatically_notifies_observers_for_key_available() -> Bool
+pub fn TCTouchpad::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCTouchpad::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn TCTouchpad::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCTouchpad::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] TCTouchpad::cast(S) -> Self?
+pub fn TCTouchpad::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn TCTouchpad::class_available() -> Bool
+pub fn TCTouchpad::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn TCTouchpad::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn TCTouchpad::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn TCTouchpad::class_for_keyed_unarchiver_available() -> Bool
+pub fn TCTouchpad::collider_shape(Self) -> TCColliderShape raise @Objc2Runtime.CocoaError
+pub fn TCTouchpad::collider_shape_available() -> Bool
+pub fn TCTouchpad::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCTouchpad::conforms_to_protocol_available() -> Bool
+pub fn TCTouchpad::contents(Self) -> TCControlContents? raise @Objc2Runtime.CocoaError
+pub fn TCTouchpad::contents_available() -> Bool
+pub fn TCTouchpad::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn TCTouchpad::debug_description_available() -> Bool
+pub fn TCTouchpad::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn TCTouchpad::description_available() -> Bool
+pub fn TCTouchpad::equal(Self, Self) -> Bool
+pub fn TCTouchpad::from_object(@Objc2Runtime.Object) -> Self
+pub fn TCTouchpad::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn TCTouchpad::hash_available() -> Bool
+pub fn TCTouchpad::hash_combine(Self, Hasher) -> Unit
+pub fn TCTouchpad::highlight_duration(Self) -> Double raise @Objc2Runtime.CocoaError
+pub fn TCTouchpad::highlight_duration_available() -> Bool
+pub fn TCTouchpad::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCTouchpad::initialize_available() -> Bool
+pub fn TCTouchpad::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn TCTouchpad::instance_method_signature_for_selector_available() -> Bool
+pub fn TCTouchpad::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCTouchpad::instances_respond_to_selector_available() -> Bool
+pub fn TCTouchpad::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCTouchpad::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] TCTouchpad::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn TCTouchpad::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn TCTouchpad::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCTouchpad::load_available() -> Bool
+pub fn TCTouchpad::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn TCTouchpad::new_available() -> Bool
+pub fn TCTouchpad::not_equal(Self, Self) -> Bool
+pub fn TCTouchpad::output(Self, &Logger) -> Unit
+pub fn TCTouchpad::reports_relative_values(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCTouchpad::reports_relative_values_available() -> Bool
+pub fn TCTouchpad::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCTouchpad::resolve_class_method_available() -> Bool
+pub fn TCTouchpad::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCTouchpad::resolve_instance_method_available() -> Bool
+pub fn TCTouchpad::set_contents(Self, TCControlContents?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCTouchpad::set_contents_available() -> Bool
+pub fn TCTouchpad::set_highlight_duration(Self, Double) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCTouchpad::set_highlight_duration_available() -> Bool
+pub fn TCTouchpad::set_reports_relative_values(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCTouchpad::set_reports_relative_values_available() -> Bool
+pub fn TCTouchpad::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCTouchpad::set_version_available() -> Bool
+pub fn TCTouchpad::static_class() -> @Objc2Runtime.Class?
+pub fn TCTouchpad::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn TCTouchpad::superclass_available() -> Bool
+pub fn TCTouchpad::tap(Self, (Self) -> Unit) -> Self
+pub fn TCTouchpad::to_string(Self) -> String
+pub fn TCTouchpad::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCTouchpad::use_stored_accessor_available() -> Bool
+pub fn TCTouchpad::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn TCTouchpad::version_available() -> Bool
+pub impl Eq for TCTouchpad
+pub impl Hash for TCTouchpad
+pub impl Show for TCTouchpad
+pub impl @Foundation.IsNSObject for TCTouchpad
+pub impl @Objc2Runtime.ObjCObject for TCTouchpad
+pub impl IsTCTouchpad for TCTouchpad
+
+pub struct TCTouchpadDescriptor(@Objc2Runtime.Object)
+pub fn TCTouchpadDescriptor::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCTouchpadDescriptor::access_instance_variables_directly_available() -> Bool
+pub fn TCTouchpadDescriptor::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn TCTouchpadDescriptor::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn TCTouchpadDescriptor::alloc_available() -> Bool
+pub fn TCTouchpadDescriptor::anchor(Self) -> TCControlLayoutAnchor raise @Objc2Runtime.CocoaError
+pub fn TCTouchpadDescriptor::anchor_available() -> Bool
+pub fn TCTouchpadDescriptor::anchor_coordinate_system(Self) -> TCControlLayoutAnchorCoordinateSystem raise @Objc2Runtime.CocoaError
+pub fn TCTouchpadDescriptor::anchor_coordinate_system_available() -> Bool
+pub fn TCTouchpadDescriptor::as_nsobject(Self) -> @Foundation.NSObject
+pub fn TCTouchpadDescriptor::as_object(Self) -> @Objc2Runtime.Object
+pub fn TCTouchpadDescriptor::as_tctouchpaddescriptor(Self) -> Self
+pub fn[S : @Foundation.ToNSString] TCTouchpadDescriptor::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCTouchpadDescriptor::automatically_notifies_observers_for_key_available() -> Bool
+pub fn TCTouchpadDescriptor::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCTouchpadDescriptor::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn TCTouchpadDescriptor::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCTouchpadDescriptor::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] TCTouchpadDescriptor::cast(S) -> Self?
+pub fn TCTouchpadDescriptor::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn TCTouchpadDescriptor::class_available() -> Bool
+pub fn TCTouchpadDescriptor::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn TCTouchpadDescriptor::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn TCTouchpadDescriptor::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn TCTouchpadDescriptor::class_for_keyed_unarchiver_available() -> Bool
+pub fn TCTouchpadDescriptor::collider_shape(Self) -> TCColliderShape raise @Objc2Runtime.CocoaError
+pub fn TCTouchpadDescriptor::collider_shape_available() -> Bool
+pub fn TCTouchpadDescriptor::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCTouchpadDescriptor::conforms_to_protocol_available() -> Bool
+pub fn TCTouchpadDescriptor::contents(Self) -> TCControlContents? raise @Objc2Runtime.CocoaError
+pub fn TCTouchpadDescriptor::contents_available() -> Bool
+pub fn TCTouchpadDescriptor::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn TCTouchpadDescriptor::debug_description_available() -> Bool
+pub fn TCTouchpadDescriptor::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn TCTouchpadDescriptor::description_available() -> Bool
+pub fn TCTouchpadDescriptor::equal(Self, Self) -> Bool
+pub fn TCTouchpadDescriptor::from_object(@Objc2Runtime.Object) -> Self
+pub fn TCTouchpadDescriptor::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn TCTouchpadDescriptor::hash_available() -> Bool
+pub fn TCTouchpadDescriptor::hash_combine(Self, Hasher) -> Unit
+pub fn TCTouchpadDescriptor::highlight_duration(Self) -> Double raise @Objc2Runtime.CocoaError
+pub fn TCTouchpadDescriptor::highlight_duration_available() -> Bool
+pub fn TCTouchpadDescriptor::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn TCTouchpadDescriptor::init_available() -> Bool
+pub fn TCTouchpadDescriptor::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCTouchpadDescriptor::initialize_available() -> Bool
+pub fn TCTouchpadDescriptor::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn TCTouchpadDescriptor::instance_method_signature_for_selector_available() -> Bool
+pub fn TCTouchpadDescriptor::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCTouchpadDescriptor::instances_respond_to_selector_available() -> Bool
+pub fn TCTouchpadDescriptor::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCTouchpadDescriptor::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] TCTouchpadDescriptor::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn TCTouchpadDescriptor::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn TCTouchpadDescriptor::label(Self) -> TCControlLabel raise @Objc2Runtime.CocoaError
+pub fn TCTouchpadDescriptor::label_available() -> Bool
+pub fn TCTouchpadDescriptor::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCTouchpadDescriptor::load_available() -> Bool
+pub fn TCTouchpadDescriptor::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn TCTouchpadDescriptor::new_available() -> Bool
+pub fn TCTouchpadDescriptor::not_equal(Self, Self) -> Bool
+pub fn TCTouchpadDescriptor::offset(Self) -> @CoreFoundation.CGPoint raise @Objc2Runtime.CocoaError
+pub fn TCTouchpadDescriptor::offset_available() -> Bool
+pub fn TCTouchpadDescriptor::output(Self, &Logger) -> Unit
+pub fn TCTouchpadDescriptor::reports_relative_values(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCTouchpadDescriptor::reports_relative_values_available() -> Bool
+pub fn TCTouchpadDescriptor::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCTouchpadDescriptor::resolve_class_method_available() -> Bool
+pub fn TCTouchpadDescriptor::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCTouchpadDescriptor::resolve_instance_method_available() -> Bool
+pub fn TCTouchpadDescriptor::set_anchor(Self, TCControlLayoutAnchor) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCTouchpadDescriptor::set_anchor_available() -> Bool
+pub fn TCTouchpadDescriptor::set_anchor_coordinate_system(Self, TCControlLayoutAnchorCoordinateSystem) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCTouchpadDescriptor::set_anchor_coordinate_system_available() -> Bool
+pub fn TCTouchpadDescriptor::set_collider_shape(Self, TCColliderShape) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCTouchpadDescriptor::set_collider_shape_available() -> Bool
+pub fn TCTouchpadDescriptor::set_contents(Self, TCControlContents?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCTouchpadDescriptor::set_contents_available() -> Bool
+pub fn TCTouchpadDescriptor::set_highlight_duration(Self, Double) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCTouchpadDescriptor::set_highlight_duration_available() -> Bool
+pub fn TCTouchpadDescriptor::set_label(Self, TCControlLabel) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCTouchpadDescriptor::set_label_available() -> Bool
+pub fn TCTouchpadDescriptor::set_offset(Self, @CoreFoundation.CGPoint) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCTouchpadDescriptor::set_offset_available() -> Bool
+pub fn TCTouchpadDescriptor::set_reports_relative_values(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCTouchpadDescriptor::set_reports_relative_values_available() -> Bool
+pub fn TCTouchpadDescriptor::set_size(Self, @CoreFoundation.CGSize) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCTouchpadDescriptor::set_size_available() -> Bool
+pub fn TCTouchpadDescriptor::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCTouchpadDescriptor::set_version_available() -> Bool
+pub fn TCTouchpadDescriptor::set_z_index(Self, Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn TCTouchpadDescriptor::set_z_index_available() -> Bool
+pub fn TCTouchpadDescriptor::size(Self) -> @CoreFoundation.CGSize raise @Objc2Runtime.CocoaError
+pub fn TCTouchpadDescriptor::size_available() -> Bool
+pub fn TCTouchpadDescriptor::static_class() -> @Objc2Runtime.Class?
+pub fn TCTouchpadDescriptor::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn TCTouchpadDescriptor::superclass_available() -> Bool
+pub fn TCTouchpadDescriptor::tap(Self, (Self) -> Unit) -> Self
+pub fn TCTouchpadDescriptor::to_string(Self) -> String
+pub fn TCTouchpadDescriptor::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn TCTouchpadDescriptor::use_stored_accessor_available() -> Bool
+pub fn TCTouchpadDescriptor::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn TCTouchpadDescriptor::version_available() -> Bool
+pub fn TCTouchpadDescriptor::z_index(Self) -> Int64 raise @Objc2Runtime.CocoaError
+pub fn TCTouchpadDescriptor::z_index_available() -> Bool
+pub impl Eq for TCTouchpadDescriptor
+pub impl Hash for TCTouchpadDescriptor
+pub impl Show for TCTouchpadDescriptor
+pub impl @Foundation.IsNSObject for TCTouchpadDescriptor
+pub impl @Objc2Runtime.ObjCObject for TCTouchpadDescriptor
+pub impl IsTCTouchpadDescriptor for TCTouchpadDescriptor
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Foundation {type NSObject}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsTCButton {
+  fn as_tcbutton(Self) -> TCButton
+}
+
+pub(open) trait IsTCButtonDescriptor {
+  fn as_tcbuttondescriptor(Self) -> TCButtonDescriptor
+}
+
+pub(open) trait IsTCControl {
+  fn as_tccontrol(Self) -> TCControl
+}
+
+pub(open) trait IsTCControlContents {
+  fn as_tccontrolcontents(Self) -> TCControlContents
+}
+
+pub(open) trait IsTCControlImage {
+  fn as_tccontrolimage(Self) -> TCControlImage
+}
+
+pub(open) trait IsTCControlLabel {
+  fn as_tccontrollabel(Self) -> TCControlLabel
+}
+
+pub(open) trait IsTCControlLayout {
+  fn as_tccontrollayout(Self) -> TCControlLayout
+}
+
+pub(open) trait IsTCDirectionPad {
+  fn as_tcdirectionpad(Self) -> TCDirectionPad
+}
+
+pub(open) trait IsTCDirectionPadDescriptor {
+  fn as_tcdirectionpaddescriptor(Self) -> TCDirectionPadDescriptor
+}
+
+pub(open) trait IsTCSwitch {
+  fn as_tcswitch(Self) -> TCSwitch
+}
+
+pub(open) trait IsTCSwitchDescriptor {
+  fn as_tcswitchdescriptor(Self) -> TCSwitchDescriptor
+}
+
+pub(open) trait IsTCThrottle {
+  fn as_tcthrottle(Self) -> TCThrottle
+}
+
+pub(open) trait IsTCThrottleDescriptor {
+  fn as_tcthrottledescriptor(Self) -> TCThrottleDescriptor
+}
+
+pub(open) trait IsTCThumbstick {
+  fn as_tcthumbstick(Self) -> TCThumbstick
+}
+
+pub(open) trait IsTCThumbstickDescriptor {
+  fn as_tcthumbstickdescriptor(Self) -> TCThumbstickDescriptor
+}
+
+pub(open) trait IsTCTouchController {
+  fn as_tctouchcontroller(Self) -> TCTouchController
+}
+
+pub(open) trait IsTCTouchControllerDescriptor {
+  fn as_tctouchcontrollerdescriptor(Self) -> TCTouchControllerDescriptor
+}
+
+pub(open) trait IsTCTouchpad {
+  fn as_tctouchpad(Self) -> TCTouchpad
+}
+
+pub(open) trait IsTCTouchpadDescriptor {
+  fn as_tctouchpaddescriptor(Self) -> TCTouchpadDescriptor
+}

@@ -1,0 +1,472 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/MediaAccessibility"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/ref",
+  "opraying/objc2/CoreFoundation",
+  "opraying/objc2/CoreGraphics",
+  "opraying/objc2/CoreText",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/IOSurface",
+  "opraying/objc2/Objc2Runtime",
+}
+
+// Values
+pub let kMACaptionAppearanceBehaviorUseContentIfAvailable : Int64
+
+pub let kMACaptionAppearanceBehaviorUseValue : Int64
+
+pub let kMACaptionAppearanceDisplayTypeAlwaysOn : Int64
+
+pub let kMACaptionAppearanceDisplayTypeAutomatic : Int64
+
+pub let kMACaptionAppearanceDisplayTypeForcedOnly : Int64
+
+pub let kMACaptionAppearanceDomainDefault : Int64
+
+pub let kMACaptionAppearanceDomainUser : Int64
+
+pub let kMACaptionAppearanceDomainVideoConferencing : Int64
+
+pub let kMACaptionAppearanceFontStyleCasual : Int64
+
+pub let kMACaptionAppearanceFontStyleCursive : Int64
+
+pub let kMACaptionAppearanceFontStyleDefault : Int64
+
+pub let kMACaptionAppearanceFontStyleMonospacedWithSerif : Int64
+
+pub let kMACaptionAppearanceFontStyleMonospacedWithoutSerif : Int64
+
+pub let kMACaptionAppearanceFontStyleProportionalWithSerif : Int64
+
+pub let kMACaptionAppearanceFontStyleProportionalWithoutSerif : Int64
+
+pub let kMACaptionAppearanceFontStyleSmallCapital : Int64
+
+pub let kMACaptionAppearanceTextEdgeStyleDepressed : Int64
+
+pub let kMACaptionAppearanceTextEdgeStyleDropShadow : Int64
+
+pub let kMACaptionAppearanceTextEdgeStyleNone : Int64
+
+pub let kMACaptionAppearanceTextEdgeStyleRaised : Int64
+
+pub let kMACaptionAppearanceTextEdgeStyleUndefined : Int64
+
+pub let kMACaptionAppearanceTextEdgeStyleUniform : Int64
+
+pub fn k_ma_audible_media_settings_changed_notification() -> @CoreFoundation.CFString?
+
+pub fn k_ma_caption_appearance_settings_changed_notification() -> @CoreFoundation.CFString?
+
+pub fn k_ma_dim_flashing_lights_changed_notification() -> @CoreFoundation.CFString?
+
+pub fn ma_audible_media_copy_preferred_characteristics() -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]?
+
+pub fn[S : @CoreFoundation.AsCFString] ma_caption_appearance_add_selected_language(MACaptionAppearanceDomain, S) -> Bool
+
+pub fn ma_caption_appearance_copy_active_profile_id() -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError
+
+pub fn ma_caption_appearance_copy_active_profile_id_available() -> Bool
+
+pub fn ma_caption_appearance_copy_background_color(MACaptionAppearanceDomain, @ref.Ref[MACaptionAppearanceBehavior]?) -> @Objc2Runtime.CFRetained[@CoreGraphics.CGColor]?
+
+pub fn ma_caption_appearance_copy_font_descriptor_for_style(MACaptionAppearanceDomain, @ref.Ref[MACaptionAppearanceBehavior]?, MACaptionAppearanceFontStyle) -> @Objc2Runtime.CFRetained[@CoreText.CTFontDescriptor]?
+
+pub fn ma_caption_appearance_copy_foreground_color(MACaptionAppearanceDomain, @ref.Ref[MACaptionAppearanceBehavior]?) -> @Objc2Runtime.CFRetained[@CoreGraphics.CGColor]?
+
+pub fn ma_caption_appearance_copy_preferred_captioning_media_characteristics(MACaptionAppearanceDomain) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]?
+
+pub fn ma_caption_appearance_copy_profile_ids() -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError
+
+pub fn ma_caption_appearance_copy_profile_ids_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] ma_caption_appearance_copy_profile_name(S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError
+
+pub fn ma_caption_appearance_copy_profile_name_available() -> Bool
+
+pub fn ma_caption_appearance_copy_selected_languages(MACaptionAppearanceDomain) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]?
+
+pub fn ma_caption_appearance_copy_window_color(MACaptionAppearanceDomain, @ref.Ref[MACaptionAppearanceBehavior]?) -> @Objc2Runtime.CFRetained[@CoreGraphics.CGColor]?
+
+pub fn[S : @CoreFoundation.AsCFArray] ma_caption_appearance_did_display_captions(S) -> Unit
+
+pub fn[S : @CoreFoundation.AsCFString] ma_caption_appearance_execute_block_for_profile_id(S, () -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+
+pub fn ma_caption_appearance_execute_block_for_profile_id_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] ma_caption_appearance_execute_block_for_profile_id_raw(S, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+
+pub fn ma_caption_appearance_execute_block_for_profile_id_raw_available() -> Bool
+
+pub fn ma_caption_appearance_get_background_opacity(MACaptionAppearanceDomain, @ref.Ref[MACaptionAppearanceBehavior]?) -> Double
+
+pub fn ma_caption_appearance_get_display_type(MACaptionAppearanceDomain) -> MACaptionAppearanceDisplayType
+
+pub fn ma_caption_appearance_get_foreground_opacity(MACaptionAppearanceDomain, @ref.Ref[MACaptionAppearanceBehavior]?) -> Double
+
+pub fn ma_caption_appearance_get_relative_character_size(MACaptionAppearanceDomain, @ref.Ref[MACaptionAppearanceBehavior]?) -> Double
+
+pub fn ma_caption_appearance_get_text_edge_style(MACaptionAppearanceDomain, @ref.Ref[MACaptionAppearanceBehavior]?) -> MACaptionAppearanceTextEdgeStyle
+
+pub fn ma_caption_appearance_get_window_opacity(MACaptionAppearanceDomain, @ref.Ref[MACaptionAppearanceBehavior]?) -> Double
+
+pub fn ma_caption_appearance_get_window_rounded_corner_radius(MACaptionAppearanceDomain, @ref.Ref[MACaptionAppearanceBehavior]?) -> Double
+
+pub fn ma_caption_appearance_is_customized(MACaptionAppearanceDomain) -> Bool raise @Objc2Runtime.CocoaError
+
+pub fn ma_caption_appearance_is_customized_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] ma_caption_appearance_set_active_profile_id(S) -> Unit raise @Objc2Runtime.CocoaError
+
+pub fn ma_caption_appearance_set_active_profile_id_available() -> Bool
+
+pub fn ma_caption_appearance_set_display_type(MACaptionAppearanceDomain, MACaptionAppearanceDisplayType) -> Unit
+
+pub fn ma_dim_flashing_lights_enabled() -> Bool
+
+pub fn ma_image_captioning_copy_caption(@CoreFoundation.CFURL) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError
+
+pub fn ma_image_captioning_copy_metadata_tag_path() -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]?
+
+pub fn ma_image_captioning_set_caption(@CoreFoundation.CFURL, @CoreFoundation.CFString?) -> Bool raise @Objc2Runtime.CocoaError
+
+pub fn ma_media_characteristic_describes_music_and_sound_for_accessibility() -> @CoreFoundation.CFString?
+
+pub fn ma_media_characteristic_describes_video_for_accessibility() -> @CoreFoundation.CFString?
+
+pub fn ma_media_characteristic_transcribes_spoken_dialog_for_accessibility() -> @CoreFoundation.CFString?
+
+pub fn ma_music_haptics_manager_active_status_did_change_notification() -> String?
+
+// Errors
+
+// Types and methods
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct MACaptionAppearanceBehavior(Int64)
+pub fn MACaptionAppearanceBehavior::compare(Self, Self) -> Int32
+pub fn MACaptionAppearanceBehavior::equal(Self, Self) -> Bool
+pub fn MACaptionAppearanceBehavior::from_raw(Int64) -> Self
+pub fn MACaptionAppearanceBehavior::hash(Self) -> Int32
+pub fn MACaptionAppearanceBehavior::hash_combine(Self, Hasher) -> Unit
+pub fn MACaptionAppearanceBehavior::not_equal(Self, Self) -> Bool
+pub fn MACaptionAppearanceBehavior::op_ge(Self, Self) -> Bool
+pub fn MACaptionAppearanceBehavior::op_gt(Self, Self) -> Bool
+pub fn MACaptionAppearanceBehavior::op_le(Self, Self) -> Bool
+pub fn MACaptionAppearanceBehavior::op_lt(Self, Self) -> Bool
+pub fn MACaptionAppearanceBehavior::output(Self, &Logger) -> Unit
+pub fn MACaptionAppearanceBehavior::to_raw(Self) -> Int64
+pub fn MACaptionAppearanceBehavior::to_repr(Self) -> @debug.Repr
+pub fn MACaptionAppearanceBehavior::to_string(Self) -> String
+pub fn MACaptionAppearanceBehavior::use_content_if_available() -> Self
+pub fn MACaptionAppearanceBehavior::use_value() -> Self
+pub impl Show for MACaptionAppearanceBehavior
+pub impl @Objc2Runtime.CEnum for MACaptionAppearanceBehavior
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct MACaptionAppearanceDisplayType(Int64)
+pub fn MACaptionAppearanceDisplayType::always_on() -> Self
+pub fn MACaptionAppearanceDisplayType::automatic() -> Self
+pub fn MACaptionAppearanceDisplayType::compare(Self, Self) -> Int32
+pub fn MACaptionAppearanceDisplayType::equal(Self, Self) -> Bool
+pub fn MACaptionAppearanceDisplayType::forced_only() -> Self
+pub fn MACaptionAppearanceDisplayType::from_raw(Int64) -> Self
+pub fn MACaptionAppearanceDisplayType::hash(Self) -> Int32
+pub fn MACaptionAppearanceDisplayType::hash_combine(Self, Hasher) -> Unit
+pub fn MACaptionAppearanceDisplayType::not_equal(Self, Self) -> Bool
+pub fn MACaptionAppearanceDisplayType::op_ge(Self, Self) -> Bool
+pub fn MACaptionAppearanceDisplayType::op_gt(Self, Self) -> Bool
+pub fn MACaptionAppearanceDisplayType::op_le(Self, Self) -> Bool
+pub fn MACaptionAppearanceDisplayType::op_lt(Self, Self) -> Bool
+pub fn MACaptionAppearanceDisplayType::output(Self, &Logger) -> Unit
+pub fn MACaptionAppearanceDisplayType::to_raw(Self) -> Int64
+pub fn MACaptionAppearanceDisplayType::to_repr(Self) -> @debug.Repr
+pub fn MACaptionAppearanceDisplayType::to_string(Self) -> String
+pub impl Show for MACaptionAppearanceDisplayType
+pub impl @Objc2Runtime.CEnum for MACaptionAppearanceDisplayType
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct MACaptionAppearanceDomain(Int64)
+pub fn MACaptionAppearanceDomain::compare(Self, Self) -> Int32
+pub fn MACaptionAppearanceDomain::default() -> Self
+pub fn MACaptionAppearanceDomain::equal(Self, Self) -> Bool
+pub fn MACaptionAppearanceDomain::from_raw(Int64) -> Self
+pub fn MACaptionAppearanceDomain::hash(Self) -> Int32
+pub fn MACaptionAppearanceDomain::hash_combine(Self, Hasher) -> Unit
+pub fn MACaptionAppearanceDomain::not_equal(Self, Self) -> Bool
+pub fn MACaptionAppearanceDomain::op_ge(Self, Self) -> Bool
+pub fn MACaptionAppearanceDomain::op_gt(Self, Self) -> Bool
+pub fn MACaptionAppearanceDomain::op_le(Self, Self) -> Bool
+pub fn MACaptionAppearanceDomain::op_lt(Self, Self) -> Bool
+pub fn MACaptionAppearanceDomain::output(Self, &Logger) -> Unit
+pub fn MACaptionAppearanceDomain::to_raw(Self) -> Int64
+pub fn MACaptionAppearanceDomain::to_repr(Self) -> @debug.Repr
+pub fn MACaptionAppearanceDomain::to_string(Self) -> String
+pub fn MACaptionAppearanceDomain::user() -> Self
+pub fn MACaptionAppearanceDomain::video_conferencing() -> Self
+pub impl Show for MACaptionAppearanceDomain
+pub impl @Objc2Runtime.CEnum for MACaptionAppearanceDomain
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct MACaptionAppearanceFontStyle(Int64)
+pub fn MACaptionAppearanceFontStyle::casual() -> Self
+pub fn MACaptionAppearanceFontStyle::compare(Self, Self) -> Int32
+pub fn MACaptionAppearanceFontStyle::cursive() -> Self
+pub fn MACaptionAppearanceFontStyle::default() -> Self
+pub fn MACaptionAppearanceFontStyle::equal(Self, Self) -> Bool
+pub fn MACaptionAppearanceFontStyle::from_raw(Int64) -> Self
+pub fn MACaptionAppearanceFontStyle::hash(Self) -> Int32
+pub fn MACaptionAppearanceFontStyle::hash_combine(Self, Hasher) -> Unit
+pub fn MACaptionAppearanceFontStyle::monospaced_with_serif() -> Self
+pub fn MACaptionAppearanceFontStyle::monospaced_without_serif() -> Self
+pub fn MACaptionAppearanceFontStyle::not_equal(Self, Self) -> Bool
+pub fn MACaptionAppearanceFontStyle::op_ge(Self, Self) -> Bool
+pub fn MACaptionAppearanceFontStyle::op_gt(Self, Self) -> Bool
+pub fn MACaptionAppearanceFontStyle::op_le(Self, Self) -> Bool
+pub fn MACaptionAppearanceFontStyle::op_lt(Self, Self) -> Bool
+pub fn MACaptionAppearanceFontStyle::output(Self, &Logger) -> Unit
+pub fn MACaptionAppearanceFontStyle::proportional_with_serif() -> Self
+pub fn MACaptionAppearanceFontStyle::proportional_without_serif() -> Self
+pub fn MACaptionAppearanceFontStyle::small_capital() -> Self
+pub fn MACaptionAppearanceFontStyle::to_raw(Self) -> Int64
+pub fn MACaptionAppearanceFontStyle::to_repr(Self) -> @debug.Repr
+pub fn MACaptionAppearanceFontStyle::to_string(Self) -> String
+pub impl Show for MACaptionAppearanceFontStyle
+pub impl @Objc2Runtime.CEnum for MACaptionAppearanceFontStyle
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct MACaptionAppearanceTextEdgeStyle(Int64)
+pub fn MACaptionAppearanceTextEdgeStyle::compare(Self, Self) -> Int32
+pub fn MACaptionAppearanceTextEdgeStyle::depressed() -> Self
+pub fn MACaptionAppearanceTextEdgeStyle::drop_shadow() -> Self
+pub fn MACaptionAppearanceTextEdgeStyle::equal(Self, Self) -> Bool
+pub fn MACaptionAppearanceTextEdgeStyle::from_raw(Int64) -> Self
+pub fn MACaptionAppearanceTextEdgeStyle::hash(Self) -> Int32
+pub fn MACaptionAppearanceTextEdgeStyle::hash_combine(Self, Hasher) -> Unit
+pub fn MACaptionAppearanceTextEdgeStyle::none() -> Self
+pub fn MACaptionAppearanceTextEdgeStyle::not_equal(Self, Self) -> Bool
+pub fn MACaptionAppearanceTextEdgeStyle::op_ge(Self, Self) -> Bool
+pub fn MACaptionAppearanceTextEdgeStyle::op_gt(Self, Self) -> Bool
+pub fn MACaptionAppearanceTextEdgeStyle::op_le(Self, Self) -> Bool
+pub fn MACaptionAppearanceTextEdgeStyle::op_lt(Self, Self) -> Bool
+pub fn MACaptionAppearanceTextEdgeStyle::output(Self, &Logger) -> Unit
+pub fn MACaptionAppearanceTextEdgeStyle::raised() -> Self
+pub fn MACaptionAppearanceTextEdgeStyle::to_raw(Self) -> Int64
+pub fn MACaptionAppearanceTextEdgeStyle::to_repr(Self) -> @debug.Repr
+pub fn MACaptionAppearanceTextEdgeStyle::to_string(Self) -> String
+pub fn MACaptionAppearanceTextEdgeStyle::undefined() -> Self
+pub fn MACaptionAppearanceTextEdgeStyle::uniform() -> Self
+pub impl Show for MACaptionAppearanceTextEdgeStyle
+pub impl @Objc2Runtime.CEnum for MACaptionAppearanceTextEdgeStyle
+
+pub struct MAFlashingLightsProcessor(@Objc2Runtime.Object)
+pub fn MAFlashingLightsProcessor::access_instance_variables_directly() -> Bool
+pub fn MAFlashingLightsProcessor::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MAFlashingLightsProcessor::alloc() -> Self
+pub fn MAFlashingLightsProcessor::as_maflashinglightsprocessor(Self) -> Self
+pub fn MAFlashingLightsProcessor::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MAFlashingLightsProcessor::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MAFlashingLightsProcessor::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MAFlashingLightsProcessor::can_process_surface(Self, @IOSurface.IOSurface) -> Bool
+pub fn MAFlashingLightsProcessor::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MAFlashingLightsProcessor::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MAFlashingLightsProcessor::cast(S) -> Self?
+pub fn MAFlashingLightsProcessor::class() -> @Objc2Runtime.Class
+pub fn MAFlashingLightsProcessor::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MAFlashingLightsProcessor::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MAFlashingLightsProcessor::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MAFlashingLightsProcessor::debug_description() -> String?
+pub fn MAFlashingLightsProcessor::description() -> String?
+pub fn MAFlashingLightsProcessor::equal(Self, Self) -> Bool
+pub fn MAFlashingLightsProcessor::from_object(@Objc2Runtime.Object) -> Self
+pub fn MAFlashingLightsProcessor::hash() -> UInt64
+pub fn MAFlashingLightsProcessor::hash_combine(Self, Hasher) -> Unit
+pub fn MAFlashingLightsProcessor::init(Self) -> Self
+pub fn MAFlashingLightsProcessor::initialize() -> Unit
+pub fn MAFlashingLightsProcessor::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MAFlashingLightsProcessor::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MAFlashingLightsProcessor::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MAFlashingLightsProcessor::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MAFlashingLightsProcessor::load() -> Unit
+pub fn MAFlashingLightsProcessor::new() -> Self
+pub fn MAFlashingLightsProcessor::not_equal(Self, Self) -> Bool
+pub fn MAFlashingLightsProcessor::output(Self, &Logger) -> Unit
+pub fn MAFlashingLightsProcessor::process_surface(Self, @IOSurface.IOSurface, out_surface~ : @IOSurface.IOSurface, timestamp~ : Double, options? : @Foundation.NSDictionary) -> MAFlashingLightsProcessorResult
+pub fn MAFlashingLightsProcessor::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MAFlashingLightsProcessor::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] MAFlashingLightsProcessor::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MAFlashingLightsProcessor::set_version(Int64) -> Unit
+pub fn MAFlashingLightsProcessor::static_class() -> @Objc2Runtime.Class?
+pub fn MAFlashingLightsProcessor::superclass() -> @Objc2Runtime.Class
+pub fn MAFlashingLightsProcessor::tap(Self, (Self) -> Unit) -> Self
+pub fn MAFlashingLightsProcessor::to_string(Self) -> String
+pub fn MAFlashingLightsProcessor::use_stored_accessor() -> Bool
+pub fn MAFlashingLightsProcessor::version() -> Int64
+pub impl Eq for MAFlashingLightsProcessor
+pub impl Hash for MAFlashingLightsProcessor
+pub impl Show for MAFlashingLightsProcessor
+pub impl @Foundation.IsNSObject for MAFlashingLightsProcessor
+pub impl IsMAFlashingLightsProcessor for MAFlashingLightsProcessor
+pub impl @Objc2Runtime.ObjCObject for MAFlashingLightsProcessor
+
+pub struct MAFlashingLightsProcessorResult(@Objc2Runtime.Object)
+pub fn MAFlashingLightsProcessorResult::access_instance_variables_directly() -> Bool
+pub fn MAFlashingLightsProcessorResult::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MAFlashingLightsProcessorResult::alloc() -> Self
+pub fn MAFlashingLightsProcessorResult::as_maflashinglightsprocessorresult(Self) -> Self
+pub fn MAFlashingLightsProcessorResult::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MAFlashingLightsProcessorResult::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MAFlashingLightsProcessorResult::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MAFlashingLightsProcessorResult::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MAFlashingLightsProcessorResult::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MAFlashingLightsProcessorResult::cast(S) -> Self?
+pub fn MAFlashingLightsProcessorResult::class() -> @Objc2Runtime.Class
+pub fn MAFlashingLightsProcessorResult::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MAFlashingLightsProcessorResult::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MAFlashingLightsProcessorResult::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MAFlashingLightsProcessorResult::debug_description() -> String?
+pub fn MAFlashingLightsProcessorResult::description() -> String?
+pub fn MAFlashingLightsProcessorResult::equal(Self, Self) -> Bool
+pub fn MAFlashingLightsProcessorResult::from_object(@Objc2Runtime.Object) -> Self
+pub fn MAFlashingLightsProcessorResult::hash() -> UInt64
+pub fn MAFlashingLightsProcessorResult::hash_combine(Self, Hasher) -> Unit
+pub fn MAFlashingLightsProcessorResult::init(Self) -> Self
+pub fn MAFlashingLightsProcessorResult::initialize() -> Unit
+pub fn MAFlashingLightsProcessorResult::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MAFlashingLightsProcessorResult::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MAFlashingLightsProcessorResult::intensity_level(Self) -> Double
+pub fn MAFlashingLightsProcessorResult::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MAFlashingLightsProcessorResult::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MAFlashingLightsProcessorResult::load() -> Unit
+pub fn MAFlashingLightsProcessorResult::mitigation_level(Self) -> Double
+pub fn MAFlashingLightsProcessorResult::new() -> Self
+pub fn MAFlashingLightsProcessorResult::not_equal(Self, Self) -> Bool
+pub fn MAFlashingLightsProcessorResult::output(Self, &Logger) -> Unit
+pub fn MAFlashingLightsProcessorResult::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MAFlashingLightsProcessorResult::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] MAFlashingLightsProcessorResult::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MAFlashingLightsProcessorResult::set_version(Int64) -> Unit
+pub fn MAFlashingLightsProcessorResult::static_class() -> @Objc2Runtime.Class?
+pub fn MAFlashingLightsProcessorResult::superclass() -> @Objc2Runtime.Class
+pub fn MAFlashingLightsProcessorResult::surface_processed(Self) -> Bool
+pub fn MAFlashingLightsProcessorResult::tap(Self, (Self) -> Unit) -> Self
+pub fn MAFlashingLightsProcessorResult::to_string(Self) -> String
+pub fn MAFlashingLightsProcessorResult::use_stored_accessor() -> Bool
+pub fn MAFlashingLightsProcessorResult::version() -> Int64
+pub impl Eq for MAFlashingLightsProcessorResult
+pub impl Hash for MAFlashingLightsProcessorResult
+pub impl Show for MAFlashingLightsProcessorResult
+pub impl @Foundation.IsNSObject for MAFlashingLightsProcessorResult
+pub impl IsMAFlashingLightsProcessorResult for MAFlashingLightsProcessorResult
+pub impl @Objc2Runtime.ObjCObject for MAFlashingLightsProcessorResult
+
+pub struct MAMusicHapticsManager(@Objc2Runtime.Object)
+pub fn MAMusicHapticsManager::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn MAMusicHapticsManager::access_instance_variables_directly_available() -> Bool
+pub fn MAMusicHapticsManager::add_status_observer(Self, (@Foundation.NSString, Bool) -> Unit) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError
+pub fn MAMusicHapticsManager::add_status_observer_raw(Self, @Objc2Runtime.Block) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError
+pub fn MAMusicHapticsManager::add_status_observer_raw_available() -> Bool
+pub fn MAMusicHapticsManager::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MAMusicHapticsManager::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn MAMusicHapticsManager::alloc_available() -> Bool
+pub fn MAMusicHapticsManager::as_mamusichapticsmanager(Self) -> Self
+pub fn MAMusicHapticsManager::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MAMusicHapticsManager::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MAMusicHapticsManager::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MAMusicHapticsManager::automatically_notifies_observers_for_key_available() -> Bool
+pub fn MAMusicHapticsManager::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MAMusicHapticsManager::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn MAMusicHapticsManager::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MAMusicHapticsManager::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] MAMusicHapticsManager::cast(S) -> Self?
+pub fn[S : @Foundation.ToNSString] MAMusicHapticsManager::check_haptic_track_availability_for_media_matching_code(Self, S, (Bool) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn[S : @Foundation.ToNSString] MAMusicHapticsManager::check_haptic_track_availability_for_media_matching_code_async(Self, S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MAMusicHapticsManager::check_haptic_track_availability_for_media_matching_code_async_available() -> Bool
+pub fn[S : @Foundation.ToNSString] MAMusicHapticsManager::check_haptic_track_availability_for_media_matching_code_raw(Self, S, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MAMusicHapticsManager::check_haptic_track_availability_for_media_matching_code_raw_available() -> Bool
+pub fn MAMusicHapticsManager::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn MAMusicHapticsManager::class_available() -> Bool
+pub fn MAMusicHapticsManager::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn MAMusicHapticsManager::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn MAMusicHapticsManager::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn MAMusicHapticsManager::class_for_keyed_unarchiver_available() -> Bool
+pub fn MAMusicHapticsManager::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MAMusicHapticsManager::conforms_to_protocol_available() -> Bool
+pub fn MAMusicHapticsManager::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn MAMusicHapticsManager::debug_description_available() -> Bool
+pub fn MAMusicHapticsManager::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn MAMusicHapticsManager::description_available() -> Bool
+pub fn MAMusicHapticsManager::equal(Self, Self) -> Bool
+pub fn MAMusicHapticsManager::from_object(@Objc2Runtime.Object) -> Self
+pub fn MAMusicHapticsManager::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn MAMusicHapticsManager::hash_available() -> Bool
+pub fn MAMusicHapticsManager::hash_combine(Self, Hasher) -> Unit
+pub fn MAMusicHapticsManager::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn MAMusicHapticsManager::initialize_available() -> Bool
+pub fn MAMusicHapticsManager::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn MAMusicHapticsManager::instance_method_signature_for_selector_available() -> Bool
+pub fn MAMusicHapticsManager::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MAMusicHapticsManager::instances_respond_to_selector_available() -> Bool
+pub fn MAMusicHapticsManager::is_active(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MAMusicHapticsManager::is_active_available() -> Bool
+pub fn MAMusicHapticsManager::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MAMusicHapticsManager::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] MAMusicHapticsManager::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn MAMusicHapticsManager::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn MAMusicHapticsManager::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn MAMusicHapticsManager::load_available() -> Bool
+pub fn MAMusicHapticsManager::not_equal(Self, Self) -> Bool
+pub fn MAMusicHapticsManager::output(Self, &Logger) -> Unit
+pub fn MAMusicHapticsManager::remove_status_observer(Self, @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MAMusicHapticsManager::remove_status_observer_available() -> Bool
+pub fn MAMusicHapticsManager::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MAMusicHapticsManager::resolve_class_method_available() -> Bool
+pub fn MAMusicHapticsManager::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MAMusicHapticsManager::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] MAMusicHapticsManager::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MAMusicHapticsManager::set_keys_available() -> Bool
+pub fn MAMusicHapticsManager::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MAMusicHapticsManager::set_version_available() -> Bool
+pub fn MAMusicHapticsManager::shared_manager() -> Self raise @Objc2Runtime.CocoaError
+pub fn MAMusicHapticsManager::shared_manager_available() -> Bool
+pub fn MAMusicHapticsManager::static_class() -> @Objc2Runtime.Class?
+pub fn MAMusicHapticsManager::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn MAMusicHapticsManager::superclass_available() -> Bool
+pub fn MAMusicHapticsManager::tap(Self, (Self) -> Unit) -> Self
+pub fn MAMusicHapticsManager::to_string(Self) -> String
+pub fn MAMusicHapticsManager::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn MAMusicHapticsManager::use_stored_accessor_available() -> Bool
+pub fn MAMusicHapticsManager::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn MAMusicHapticsManager::version_available() -> Bool
+pub impl Eq for MAMusicHapticsManager
+pub impl Hash for MAMusicHapticsManager
+pub impl Show for MAMusicHapticsManager
+pub impl @Foundation.IsNSObject for MAMusicHapticsManager
+pub impl IsMAMusicHapticsManager for MAMusicHapticsManager
+pub impl @Objc2Runtime.ObjCObject for MAMusicHapticsManager
+
+// Type aliases
+pub using @Objc2Runtime {type CFType}
+
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsMAFlashingLightsProcessor {
+  fn as_maflashinglightsprocessor(Self) -> MAFlashingLightsProcessor
+}
+
+pub(open) trait IsMAFlashingLightsProcessorResult {
+  fn as_maflashinglightsprocessorresult(Self) -> MAFlashingLightsProcessorResult
+}
+
+pub(open) trait IsMAMusicHapticsManager {
+  fn as_mamusichapticsmanager(Self) -> MAMusicHapticsManager
+}

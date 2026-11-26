@@ -1,0 +1,824 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/SharedWithYouCore"
+
+import {
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Objc2Runtime",
+}
+
+// Values
+pub fn shared_with_you_core_version_number() -> Double
+
+pub fn shared_with_you_core_version_string() -> Bytes
+
+pub fn ut_collaboration_options_type_identifier() -> String?
+
+// Errors
+
+// Types and methods
+pub struct SWAction(@Objc2Runtime.Object)
+pub fn SWAction::access_instance_variables_directly() -> Bool
+pub fn SWAction::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SWAction::alloc() -> Self
+pub fn SWAction::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SWAction::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn SWAction::as_object(Self) -> @Objc2Runtime.Object
+pub fn SWAction::as_swaction(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SWAction::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SWAction::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SWAction::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SWAction::cast(S) -> Self?
+pub fn SWAction::class() -> @Objc2Runtime.Class
+pub fn SWAction::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SWAction::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SWAction::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SWAction::debug_description() -> String?
+pub fn SWAction::description() -> String?
+pub fn SWAction::equal(Self, Self) -> Bool
+pub fn SWAction::fail(Self) -> Unit
+pub fn SWAction::from_object(@Objc2Runtime.Object) -> Self
+pub fn SWAction::fulfill(Self) -> Unit
+pub fn SWAction::hash() -> UInt64
+pub fn SWAction::hash_combine(Self, Hasher) -> Unit
+pub fn SWAction::init(Self) -> Self
+pub fn SWAction::initialize() -> Unit
+pub fn SWAction::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SWAction::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SWAction::is_complete(Self) -> Bool
+pub fn SWAction::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SWAction::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SWAction::load() -> Unit
+pub fn SWAction::new() -> Self
+pub fn SWAction::not_equal(Self, Self) -> Bool
+pub fn SWAction::output(Self, &Logger) -> Unit
+pub fn SWAction::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SWAction::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] SWAction::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SWAction::set_version(Int64) -> Unit
+pub fn SWAction::static_class() -> @Objc2Runtime.Class?
+pub fn SWAction::superclass() -> @Objc2Runtime.Class
+pub fn SWAction::supports_secure_coding() -> Bool
+pub fn SWAction::tap(Self, (Self) -> Unit) -> Self
+pub fn SWAction::to_string(Self) -> String
+pub fn SWAction::use_stored_accessor() -> Bool
+pub fn SWAction::uuid(Self) -> @Foundation.NSUUID
+pub fn SWAction::version() -> Int64
+pub impl Eq for SWAction
+pub impl Hash for SWAction
+pub impl Show for SWAction
+pub impl @Foundation.IsNSObject for SWAction
+pub impl @Objc2Runtime.ObjCObject for SWAction
+pub impl IsSWAction for SWAction
+
+pub struct SWCollaborationActionHandler(@Objc2Runtime.Object)
+pub fn SWCollaborationActionHandler::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SWCollaborationActionHandler::as_object(Self) -> @Objc2Runtime.Object
+pub fn SWCollaborationActionHandler::as_swcollaborationactionhandler(Self) -> Self
+pub fn[S : @Objc2Runtime.ObjCObject] SWCollaborationActionHandler::cast(S) -> Self?
+pub fn SWCollaborationActionHandler::collaboration_coordinator_handle_start_collaboration_action(Self, SWCollaborationCoordinator, SWStartCollaborationAction) -> Unit
+pub fn SWCollaborationActionHandler::collaboration_coordinator_handle_update_collaboration_participants_action(Self, SWCollaborationCoordinator, SWUpdateCollaborationParticipantsAction) -> Unit
+pub fn SWCollaborationActionHandler::equal(Self, Self) -> Bool
+pub fn SWCollaborationActionHandler::from_object(@Objc2Runtime.Object) -> Self
+pub fn SWCollaborationActionHandler::hash(Self) -> Int32
+pub fn SWCollaborationActionHandler::hash_combine(Self, Hasher) -> Unit
+pub fn SWCollaborationActionHandler::not_equal(Self, Self) -> Bool
+pub fn SWCollaborationActionHandler::on_handle_start_collaboration_action(@Objc2Runtime.ClassDecl, (Self, SWCollaborationCoordinator, SWStartCollaborationAction) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn SWCollaborationActionHandler::on_handle_update_collaboration_participants_action(@Objc2Runtime.ClassDecl, (Self, SWCollaborationCoordinator, SWUpdateCollaborationParticipantsAction) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn SWCollaborationActionHandler::output(Self, &Logger) -> Unit
+pub fn SWCollaborationActionHandler::static_class() -> @Objc2Runtime.Class?
+pub fn SWCollaborationActionHandler::tap(Self, (Self) -> Unit) -> Self
+pub fn SWCollaborationActionHandler::to_string(Self) -> String
+pub impl Eq for SWCollaborationActionHandler
+pub impl Hash for SWCollaborationActionHandler
+pub impl Show for SWCollaborationActionHandler
+pub impl @Objc2Runtime.ObjCObject for SWCollaborationActionHandler
+pub impl IsSWCollaborationActionHandler for SWCollaborationActionHandler
+
+pub struct SWCollaborationCoordinator(@Objc2Runtime.Object)
+pub fn SWCollaborationCoordinator::access_instance_variables_directly() -> Bool
+pub fn SWCollaborationCoordinator::action_handler(Self) -> SWCollaborationActionHandler?
+pub fn SWCollaborationCoordinator::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SWCollaborationCoordinator::alloc() -> Self
+pub fn SWCollaborationCoordinator::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SWCollaborationCoordinator::as_object(Self) -> @Objc2Runtime.Object
+pub fn SWCollaborationCoordinator::as_swcollaborationcoordinator(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SWCollaborationCoordinator::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SWCollaborationCoordinator::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SWCollaborationCoordinator::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SWCollaborationCoordinator::cast(S) -> Self?
+pub fn SWCollaborationCoordinator::class() -> @Objc2Runtime.Class
+pub fn SWCollaborationCoordinator::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SWCollaborationCoordinator::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SWCollaborationCoordinator::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SWCollaborationCoordinator::debug_description() -> String?
+pub fn SWCollaborationCoordinator::description() -> String?
+pub fn SWCollaborationCoordinator::equal(Self, Self) -> Bool
+pub fn SWCollaborationCoordinator::from_object(@Objc2Runtime.Object) -> Self
+pub fn SWCollaborationCoordinator::hash() -> UInt64
+pub fn SWCollaborationCoordinator::hash_combine(Self, Hasher) -> Unit
+pub fn SWCollaborationCoordinator::init(Self) -> Self
+pub fn SWCollaborationCoordinator::initialize() -> Unit
+pub fn SWCollaborationCoordinator::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SWCollaborationCoordinator::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SWCollaborationCoordinator::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SWCollaborationCoordinator::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SWCollaborationCoordinator::load() -> Unit
+pub fn SWCollaborationCoordinator::new() -> Self
+pub fn SWCollaborationCoordinator::not_equal(Self, Self) -> Bool
+pub fn SWCollaborationCoordinator::output(Self, &Logger) -> Unit
+pub fn SWCollaborationCoordinator::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SWCollaborationCoordinator::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn SWCollaborationCoordinator::set_action_handler(Self, SWCollaborationActionHandler?) -> Unit
+pub fn[S : @Foundation.ToNSString] SWCollaborationCoordinator::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SWCollaborationCoordinator::set_version(Int64) -> Unit
+pub fn SWCollaborationCoordinator::shared_coordinator() -> Self
+pub fn SWCollaborationCoordinator::static_class() -> @Objc2Runtime.Class?
+pub fn SWCollaborationCoordinator::superclass() -> @Objc2Runtime.Class
+pub fn SWCollaborationCoordinator::tap(Self, (Self) -> Unit) -> Self
+pub fn SWCollaborationCoordinator::to_string(Self) -> String
+pub fn SWCollaborationCoordinator::use_stored_accessor() -> Bool
+pub fn SWCollaborationCoordinator::version() -> Int64
+pub impl Eq for SWCollaborationCoordinator
+pub impl Hash for SWCollaborationCoordinator
+pub impl Show for SWCollaborationCoordinator
+pub impl @Foundation.IsNSObject for SWCollaborationCoordinator
+pub impl @Objc2Runtime.ObjCObject for SWCollaborationCoordinator
+pub impl IsSWCollaborationCoordinator for SWCollaborationCoordinator
+
+pub struct SWCollaborationMetadata(@Objc2Runtime.Object)
+pub fn SWCollaborationMetadata::access_instance_variables_directly() -> Bool
+pub fn SWCollaborationMetadata::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SWCollaborationMetadata::alloc() -> Self
+pub fn SWCollaborationMetadata::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SWCollaborationMetadata::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn SWCollaborationMetadata::as_object(Self) -> @Objc2Runtime.Object
+pub fn SWCollaborationMetadata::as_swcollaborationmetadata(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SWCollaborationMetadata::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SWCollaborationMetadata::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SWCollaborationMetadata::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SWCollaborationMetadata::cast(S) -> Self?
+pub fn SWCollaborationMetadata::class() -> @Objc2Runtime.Class
+pub fn SWCollaborationMetadata::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SWCollaborationMetadata::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SWCollaborationMetadata::collaboration_identifier(Self) -> String
+pub fn SWCollaborationMetadata::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SWCollaborationMetadata::debug_description() -> String?
+pub fn SWCollaborationMetadata::default_share_options(Self) -> SWCollaborationShareOptions?
+pub fn SWCollaborationMetadata::description() -> String?
+pub fn SWCollaborationMetadata::equal(Self, Self) -> Bool
+pub fn SWCollaborationMetadata::from_object(@Objc2Runtime.Object) -> Self
+pub fn SWCollaborationMetadata::hash() -> UInt64
+pub fn SWCollaborationMetadata::hash_combine(Self, Hasher) -> Unit
+pub fn[S : @Foundation.ToNSString] SWCollaborationMetadata::init_with_collaboration_identifier(Self, S) -> Self
+pub fn[S : @Foundation.ToNSString] SWCollaborationMetadata::init_with_local_identifier(Self, S) -> Self
+pub fn SWCollaborationMetadata::initialize() -> Unit
+pub fn SWCollaborationMetadata::initiator_handle(Self) -> String?
+pub fn SWCollaborationMetadata::initiator_name_components(Self) -> @Foundation.NSPersonNameComponents?
+pub fn SWCollaborationMetadata::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SWCollaborationMetadata::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SWCollaborationMetadata::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SWCollaborationMetadata::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SWCollaborationMetadata::load() -> Unit
+pub fn SWCollaborationMetadata::local_identifier(Self) -> String
+pub fn[S : @Foundation.ToNSString] SWCollaborationMetadata::new_with_collaboration_identifier(S) -> Self
+pub fn[S : @Foundation.ToNSString] SWCollaborationMetadata::new_with_local_identifier(S) -> Self
+pub fn SWCollaborationMetadata::not_equal(Self, Self) -> Bool
+pub fn SWCollaborationMetadata::output(Self, &Logger) -> Unit
+pub fn SWCollaborationMetadata::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SWCollaborationMetadata::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn SWCollaborationMetadata::set_default_share_options(Self, SWCollaborationShareOptions?) -> Unit
+pub fn SWCollaborationMetadata::set_initiator_handle(Self, @Foundation.NSString?) -> Unit
+pub fn SWCollaborationMetadata::set_initiator_name_components(Self, @Foundation.NSPersonNameComponents?) -> Unit
+pub fn[S : @Foundation.ToNSString] SWCollaborationMetadata::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SWCollaborationMetadata::set_title(Self, @Foundation.NSString?) -> Unit
+pub fn SWCollaborationMetadata::set_user_selected_share_options(Self, SWCollaborationShareOptions?) -> Unit
+pub fn SWCollaborationMetadata::set_version(Int64) -> Unit
+pub fn SWCollaborationMetadata::static_class() -> @Objc2Runtime.Class?
+pub fn SWCollaborationMetadata::superclass() -> @Objc2Runtime.Class
+pub fn SWCollaborationMetadata::supports_secure_coding() -> Bool
+pub fn SWCollaborationMetadata::tap(Self, (Self) -> Unit) -> Self
+pub fn SWCollaborationMetadata::title(Self) -> String?
+pub fn SWCollaborationMetadata::to_string(Self) -> String
+pub fn SWCollaborationMetadata::use_stored_accessor() -> Bool
+pub fn SWCollaborationMetadata::user_selected_share_options(Self) -> SWCollaborationShareOptions?
+pub fn SWCollaborationMetadata::version() -> Int64
+pub impl Eq for SWCollaborationMetadata
+pub impl Hash for SWCollaborationMetadata
+pub impl Show for SWCollaborationMetadata
+pub impl @Foundation.IsNSObject for SWCollaborationMetadata
+pub impl @Objc2Runtime.ObjCObject for SWCollaborationMetadata
+pub impl IsSWCollaborationMetadata for SWCollaborationMetadata
+
+pub struct SWCollaborationOption(@Objc2Runtime.Object)
+pub fn SWCollaborationOption::access_instance_variables_directly() -> Bool
+pub fn SWCollaborationOption::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SWCollaborationOption::alloc() -> Self
+pub fn SWCollaborationOption::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SWCollaborationOption::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn SWCollaborationOption::as_object(Self) -> @Objc2Runtime.Object
+pub fn SWCollaborationOption::as_swcollaborationoption(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SWCollaborationOption::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SWCollaborationOption::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SWCollaborationOption::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SWCollaborationOption::cast(S) -> Self?
+pub fn SWCollaborationOption::class() -> @Objc2Runtime.Class
+pub fn SWCollaborationOption::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SWCollaborationOption::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SWCollaborationOption::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SWCollaborationOption::debug_description() -> String?
+pub fn SWCollaborationOption::description() -> String?
+pub fn SWCollaborationOption::equal(Self, Self) -> Bool
+pub fn SWCollaborationOption::from_object(@Objc2Runtime.Object) -> Self
+pub fn SWCollaborationOption::hash() -> UInt64
+pub fn SWCollaborationOption::hash_combine(Self, Hasher) -> Unit
+pub fn SWCollaborationOption::identifier(Self) -> String
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] SWCollaborationOption::init_with_title(Self, S, identifier~ : S2) -> Self
+pub fn SWCollaborationOption::initialize() -> Unit
+pub fn SWCollaborationOption::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SWCollaborationOption::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SWCollaborationOption::is_selected(Self) -> Bool
+pub fn SWCollaborationOption::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SWCollaborationOption::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SWCollaborationOption::load() -> Unit
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] SWCollaborationOption::new_with_title(S, identifier~ : S2) -> Self
+pub fn SWCollaborationOption::not_equal(Self, Self) -> Bool
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] SWCollaborationOption::option_with_title(S, identifier~ : S2) -> Self
+pub fn SWCollaborationOption::output(Self, &Logger) -> Unit
+pub fn SWCollaborationOption::required_options_identifiers(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SWCollaborationOption::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SWCollaborationOption::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] SWCollaborationOption::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SWCollaborationOption::set_required_options_identifiers(Self, @Foundation.NSArrayOf[@Foundation.NSString]) -> Unit
+pub fn SWCollaborationOption::set_selected(Self, Bool) -> Unit
+pub fn[S : @Foundation.ToNSString] SWCollaborationOption::set_subtitle(Self, S) -> Unit
+pub fn[S : @Foundation.ToNSString] SWCollaborationOption::set_title(Self, S) -> Unit
+pub fn SWCollaborationOption::set_version(Int64) -> Unit
+pub fn SWCollaborationOption::static_class() -> @Objc2Runtime.Class?
+pub fn SWCollaborationOption::subtitle(Self) -> String
+pub fn SWCollaborationOption::superclass() -> @Objc2Runtime.Class
+pub fn SWCollaborationOption::supports_secure_coding() -> Bool
+pub fn SWCollaborationOption::tap(Self, (Self) -> Unit) -> Self
+pub fn SWCollaborationOption::title(Self) -> String
+pub fn SWCollaborationOption::to_string(Self) -> String
+pub fn SWCollaborationOption::use_stored_accessor() -> Bool
+pub fn SWCollaborationOption::version() -> Int64
+pub impl Eq for SWCollaborationOption
+pub impl Hash for SWCollaborationOption
+pub impl Show for SWCollaborationOption
+pub impl @Foundation.IsNSObject for SWCollaborationOption
+pub impl @Objc2Runtime.ObjCObject for SWCollaborationOption
+pub impl IsSWCollaborationOption for SWCollaborationOption
+
+pub struct SWCollaborationOptionsGroup(@Objc2Runtime.Object)
+pub fn SWCollaborationOptionsGroup::access_instance_variables_directly() -> Bool
+pub fn SWCollaborationOptionsGroup::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SWCollaborationOptionsGroup::alloc() -> Self
+pub fn SWCollaborationOptionsGroup::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SWCollaborationOptionsGroup::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn SWCollaborationOptionsGroup::as_object(Self) -> @Objc2Runtime.Object
+pub fn SWCollaborationOptionsGroup::as_swcollaborationoptionsgroup(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SWCollaborationOptionsGroup::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SWCollaborationOptionsGroup::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SWCollaborationOptionsGroup::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SWCollaborationOptionsGroup::cast(S) -> Self?
+pub fn SWCollaborationOptionsGroup::class() -> @Objc2Runtime.Class
+pub fn SWCollaborationOptionsGroup::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SWCollaborationOptionsGroup::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SWCollaborationOptionsGroup::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SWCollaborationOptionsGroup::debug_description() -> String?
+pub fn SWCollaborationOptionsGroup::description() -> String?
+pub fn SWCollaborationOptionsGroup::equal(Self, Self) -> Bool
+pub fn SWCollaborationOptionsGroup::footer(Self) -> String
+pub fn SWCollaborationOptionsGroup::from_object(@Objc2Runtime.Object) -> Self
+pub fn SWCollaborationOptionsGroup::hash() -> UInt64
+pub fn SWCollaborationOptionsGroup::hash_combine(Self, Hasher) -> Unit
+pub fn SWCollaborationOptionsGroup::identifier(Self) -> String
+pub fn[S : @Foundation.ToNSString] SWCollaborationOptionsGroup::init_with_identifier(Self, S, options~ : @Foundation.NSArrayOf[SWCollaborationOption]) -> Self
+pub fn SWCollaborationOptionsGroup::initialize() -> Unit
+pub fn SWCollaborationOptionsGroup::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SWCollaborationOptionsGroup::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SWCollaborationOptionsGroup::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SWCollaborationOptionsGroup::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SWCollaborationOptionsGroup::load() -> Unit
+pub fn[S : @Foundation.ToNSString] SWCollaborationOptionsGroup::new_with_identifier(S, options~ : @Foundation.NSArrayOf[SWCollaborationOption]) -> Self
+pub fn SWCollaborationOptionsGroup::not_equal(Self, Self) -> Bool
+pub fn SWCollaborationOptionsGroup::options(Self) -> @Foundation.NSArrayOf[SWCollaborationOption]
+pub fn[S : @Foundation.ToNSString] SWCollaborationOptionsGroup::options_group_with_identifier(S, options~ : @Foundation.NSArrayOf[SWCollaborationOption]) -> Self
+pub fn SWCollaborationOptionsGroup::output(Self, &Logger) -> Unit
+pub fn SWCollaborationOptionsGroup::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SWCollaborationOptionsGroup::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] SWCollaborationOptionsGroup::set_footer(Self, S) -> Unit
+pub fn[S : @Foundation.ToNSString] SWCollaborationOptionsGroup::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SWCollaborationOptionsGroup::set_options(Self, @Foundation.NSArrayOf[SWCollaborationOption]) -> Unit
+pub fn[S : @Foundation.ToNSString] SWCollaborationOptionsGroup::set_title(Self, S) -> Unit
+pub fn SWCollaborationOptionsGroup::set_version(Int64) -> Unit
+pub fn SWCollaborationOptionsGroup::static_class() -> @Objc2Runtime.Class?
+pub fn SWCollaborationOptionsGroup::superclass() -> @Objc2Runtime.Class
+pub fn SWCollaborationOptionsGroup::supports_secure_coding() -> Bool
+pub fn SWCollaborationOptionsGroup::tap(Self, (Self) -> Unit) -> Self
+pub fn SWCollaborationOptionsGroup::title(Self) -> String
+pub fn SWCollaborationOptionsGroup::to_string(Self) -> String
+pub fn SWCollaborationOptionsGroup::use_stored_accessor() -> Bool
+pub fn SWCollaborationOptionsGroup::version() -> Int64
+pub impl Eq for SWCollaborationOptionsGroup
+pub impl Hash for SWCollaborationOptionsGroup
+pub impl Show for SWCollaborationOptionsGroup
+pub impl @Foundation.IsNSObject for SWCollaborationOptionsGroup
+pub impl @Objc2Runtime.ObjCObject for SWCollaborationOptionsGroup
+pub impl IsSWCollaborationOptionsGroup for SWCollaborationOptionsGroup
+
+pub struct SWCollaborationOptionsPickerGroup(@Objc2Runtime.Object)
+pub fn SWCollaborationOptionsPickerGroup::access_instance_variables_directly() -> Bool
+pub fn SWCollaborationOptionsPickerGroup::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SWCollaborationOptionsPickerGroup::alloc() -> Self
+pub fn SWCollaborationOptionsPickerGroup::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SWCollaborationOptionsPickerGroup::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn SWCollaborationOptionsPickerGroup::as_object(Self) -> @Objc2Runtime.Object
+pub fn SWCollaborationOptionsPickerGroup::as_swcollaborationoptionsgroup(Self) -> SWCollaborationOptionsGroup
+pub fn SWCollaborationOptionsPickerGroup::as_swcollaborationoptionspickergroup(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SWCollaborationOptionsPickerGroup::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SWCollaborationOptionsPickerGroup::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SWCollaborationOptionsPickerGroup::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SWCollaborationOptionsPickerGroup::cast(S) -> Self?
+pub fn SWCollaborationOptionsPickerGroup::class() -> @Objc2Runtime.Class
+pub fn SWCollaborationOptionsPickerGroup::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SWCollaborationOptionsPickerGroup::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SWCollaborationOptionsPickerGroup::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SWCollaborationOptionsPickerGroup::debug_description() -> String?
+pub fn SWCollaborationOptionsPickerGroup::description() -> String?
+pub fn SWCollaborationOptionsPickerGroup::equal(Self, Self) -> Bool
+pub fn SWCollaborationOptionsPickerGroup::from_object(@Objc2Runtime.Object) -> Self
+pub fn SWCollaborationOptionsPickerGroup::hash() -> UInt64
+pub fn SWCollaborationOptionsPickerGroup::hash_combine(Self, Hasher) -> Unit
+pub fn SWCollaborationOptionsPickerGroup::init(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SWCollaborationOptionsPickerGroup::init_with_identifier(Self, S, options~ : @Foundation.NSArrayOf[SWCollaborationOption]) -> Self
+pub fn SWCollaborationOptionsPickerGroup::initialize() -> Unit
+pub fn SWCollaborationOptionsPickerGroup::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SWCollaborationOptionsPickerGroup::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SWCollaborationOptionsPickerGroup::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SWCollaborationOptionsPickerGroup::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SWCollaborationOptionsPickerGroup::load() -> Unit
+pub fn SWCollaborationOptionsPickerGroup::new() -> Self
+pub fn[S : @Foundation.ToNSString] SWCollaborationOptionsPickerGroup::new_with_identifier(S, options~ : @Foundation.NSArrayOf[SWCollaborationOption]) -> Self
+pub fn SWCollaborationOptionsPickerGroup::not_equal(Self, Self) -> Bool
+pub fn[S : @Foundation.ToNSString] SWCollaborationOptionsPickerGroup::options_group_with_identifier(S, options~ : @Foundation.NSArrayOf[SWCollaborationOption]) -> SWCollaborationOptionsGroup
+pub fn SWCollaborationOptionsPickerGroup::output(Self, &Logger) -> Unit
+pub fn SWCollaborationOptionsPickerGroup::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SWCollaborationOptionsPickerGroup::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn SWCollaborationOptionsPickerGroup::selected_option_identifier(Self) -> String
+pub fn[S : @Foundation.ToNSString] SWCollaborationOptionsPickerGroup::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn[S : @Foundation.ToNSString] SWCollaborationOptionsPickerGroup::set_selected_option_identifier(Self, S) -> Unit
+pub fn SWCollaborationOptionsPickerGroup::set_version(Int64) -> Unit
+pub fn SWCollaborationOptionsPickerGroup::static_class() -> @Objc2Runtime.Class?
+pub fn SWCollaborationOptionsPickerGroup::superclass() -> @Objc2Runtime.Class
+pub fn SWCollaborationOptionsPickerGroup::supports_secure_coding() -> Bool
+pub fn SWCollaborationOptionsPickerGroup::tap(Self, (Self) -> Unit) -> Self
+pub fn SWCollaborationOptionsPickerGroup::to_string(Self) -> String
+pub fn SWCollaborationOptionsPickerGroup::use_stored_accessor() -> Bool
+pub fn SWCollaborationOptionsPickerGroup::version() -> Int64
+pub impl Eq for SWCollaborationOptionsPickerGroup
+pub impl Hash for SWCollaborationOptionsPickerGroup
+pub impl Show for SWCollaborationOptionsPickerGroup
+pub impl @Foundation.IsNSObject for SWCollaborationOptionsPickerGroup
+pub impl @Objc2Runtime.ObjCObject for SWCollaborationOptionsPickerGroup
+pub impl IsSWCollaborationOptionsGroup for SWCollaborationOptionsPickerGroup
+pub impl IsSWCollaborationOptionsPickerGroup for SWCollaborationOptionsPickerGroup
+
+pub struct SWCollaborationShareOptions(@Objc2Runtime.Object)
+pub fn SWCollaborationShareOptions::access_instance_variables_directly() -> Bool
+pub fn SWCollaborationShareOptions::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SWCollaborationShareOptions::alloc() -> Self
+pub fn SWCollaborationShareOptions::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SWCollaborationShareOptions::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn SWCollaborationShareOptions::as_object(Self) -> @Objc2Runtime.Object
+pub fn SWCollaborationShareOptions::as_swcollaborationshareoptions(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SWCollaborationShareOptions::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SWCollaborationShareOptions::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SWCollaborationShareOptions::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SWCollaborationShareOptions::cast(S) -> Self?
+pub fn SWCollaborationShareOptions::class() -> @Objc2Runtime.Class
+pub fn SWCollaborationShareOptions::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SWCollaborationShareOptions::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SWCollaborationShareOptions::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SWCollaborationShareOptions::debug_description() -> String?
+pub fn SWCollaborationShareOptions::description() -> String?
+pub fn SWCollaborationShareOptions::equal(Self, Self) -> Bool
+pub fn SWCollaborationShareOptions::from_object(@Objc2Runtime.Object) -> Self
+pub fn SWCollaborationShareOptions::hash() -> UInt64
+pub fn SWCollaborationShareOptions::hash_combine(Self, Hasher) -> Unit
+pub fn SWCollaborationShareOptions::init_with_coder(Self, @Foundation.NSCoder) -> Self
+pub fn SWCollaborationShareOptions::init_with_options_groups(Self, @Foundation.NSArrayOf[SWCollaborationOptionsGroup]) -> Self
+pub fn[S : @Foundation.ToNSString] SWCollaborationShareOptions::init_with_options_groups_summary(Self, @Foundation.NSArrayOf[SWCollaborationOptionsGroup], S) -> Self
+pub fn SWCollaborationShareOptions::initialize() -> Unit
+pub fn SWCollaborationShareOptions::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SWCollaborationShareOptions::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SWCollaborationShareOptions::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SWCollaborationShareOptions::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SWCollaborationShareOptions::load() -> Unit
+pub fn SWCollaborationShareOptions::new() -> Self
+pub fn SWCollaborationShareOptions::new_with_coder(@Foundation.NSCoder) -> Self
+pub fn SWCollaborationShareOptions::new_with_options_groups(@Foundation.NSArrayOf[SWCollaborationOptionsGroup]) -> Self
+pub fn[S : @Foundation.ToNSString] SWCollaborationShareOptions::new_with_options_groups_summary(@Foundation.NSArrayOf[SWCollaborationOptionsGroup], S) -> Self
+pub fn SWCollaborationShareOptions::not_equal(Self, Self) -> Bool
+pub fn SWCollaborationShareOptions::options_groups(Self) -> @Foundation.NSArrayOf[SWCollaborationOptionsGroup]
+pub fn SWCollaborationShareOptions::output(Self, &Logger) -> Unit
+pub fn SWCollaborationShareOptions::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SWCollaborationShareOptions::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] SWCollaborationShareOptions::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SWCollaborationShareOptions::set_options_groups(Self, @Foundation.NSArrayOf[SWCollaborationOptionsGroup]) -> Unit
+pub fn[S : @Foundation.ToNSString] SWCollaborationShareOptions::set_summary(Self, S) -> Unit
+pub fn SWCollaborationShareOptions::set_version(Int64) -> Unit
+pub fn SWCollaborationShareOptions::share_options_with_options_groups(@Foundation.NSArrayOf[SWCollaborationOptionsGroup]) -> Self
+pub fn[S : @Foundation.ToNSString] SWCollaborationShareOptions::share_options_with_options_groups_summary(@Foundation.NSArrayOf[SWCollaborationOptionsGroup], S) -> Self
+pub fn SWCollaborationShareOptions::static_class() -> @Objc2Runtime.Class?
+pub fn SWCollaborationShareOptions::summary(Self) -> String
+pub fn SWCollaborationShareOptions::superclass() -> @Objc2Runtime.Class
+pub fn SWCollaborationShareOptions::supports_secure_coding() -> Bool
+pub fn SWCollaborationShareOptions::tap(Self, (Self) -> Unit) -> Self
+pub fn SWCollaborationShareOptions::to_string(Self) -> String
+pub fn SWCollaborationShareOptions::use_stored_accessor() -> Bool
+pub fn SWCollaborationShareOptions::version() -> Int64
+pub impl Eq for SWCollaborationShareOptions
+pub impl Hash for SWCollaborationShareOptions
+pub impl Show for SWCollaborationShareOptions
+pub impl @Foundation.IsNSObject for SWCollaborationShareOptions
+pub impl @Objc2Runtime.ObjCObject for SWCollaborationShareOptions
+pub impl IsSWCollaborationShareOptions for SWCollaborationShareOptions
+
+pub struct SWPerson(@Objc2Runtime.Object)
+pub fn SWPerson::access_instance_variables_directly() -> Bool
+pub fn SWPerson::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SWPerson::alloc() -> Self
+pub fn SWPerson::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SWPerson::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn SWPerson::as_object(Self) -> @Objc2Runtime.Object
+pub fn SWPerson::as_swperson(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SWPerson::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SWPerson::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SWPerson::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SWPerson::cast(S) -> Self?
+pub fn SWPerson::class() -> @Objc2Runtime.Class
+pub fn SWPerson::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SWPerson::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SWPerson::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SWPerson::debug_description() -> String?
+pub fn SWPerson::description() -> String?
+pub fn SWPerson::equal(Self, Self) -> Bool
+pub fn SWPerson::from_object(@Objc2Runtime.Object) -> Self
+pub fn SWPerson::hash() -> UInt64
+pub fn SWPerson::hash_combine(Self, Hasher) -> Unit
+pub fn[S : @Foundation.ToNSString] SWPerson::init_with_handle(Self, @Foundation.NSString?, identity~ : SWPersonIdentity?, display_name~ : S, thumbnail_image_data? : @Foundation.NSData) -> Self
+pub fn SWPerson::initialize() -> Unit
+pub fn SWPerson::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SWPerson::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SWPerson::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SWPerson::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SWPerson::load() -> Unit
+pub fn[S : @Foundation.ToNSString] SWPerson::new_with_handle(@Foundation.NSString?, identity~ : SWPersonIdentity?, display_name~ : S, thumbnail_image_data? : @Foundation.NSData) -> Self
+pub fn SWPerson::not_equal(Self, Self) -> Bool
+pub fn SWPerson::output(Self, &Logger) -> Unit
+pub fn SWPerson::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SWPerson::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] SWPerson::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SWPerson::set_version(Int64) -> Unit
+pub fn SWPerson::static_class() -> @Objc2Runtime.Class?
+pub fn SWPerson::superclass() -> @Objc2Runtime.Class
+pub fn SWPerson::supports_secure_coding() -> Bool
+pub fn SWPerson::tap(Self, (Self) -> Unit) -> Self
+pub fn SWPerson::to_string(Self) -> String
+pub fn SWPerson::use_stored_accessor() -> Bool
+pub fn SWPerson::version() -> Int64
+pub impl Eq for SWPerson
+pub impl Hash for SWPerson
+pub impl Show for SWPerson
+pub impl @Foundation.IsNSObject for SWPerson
+pub impl @Objc2Runtime.ObjCObject for SWPerson
+pub impl IsSWPerson for SWPerson
+
+pub struct SWPersonIdentity(@Objc2Runtime.Object)
+pub fn SWPersonIdentity::access_instance_variables_directly() -> Bool
+pub fn SWPersonIdentity::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SWPersonIdentity::alloc() -> Self
+pub fn SWPersonIdentity::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SWPersonIdentity::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn SWPersonIdentity::as_object(Self) -> @Objc2Runtime.Object
+pub fn SWPersonIdentity::as_swpersonidentity(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SWPersonIdentity::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SWPersonIdentity::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SWPersonIdentity::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SWPersonIdentity::cast(S) -> Self?
+pub fn SWPersonIdentity::class() -> @Objc2Runtime.Class
+pub fn SWPersonIdentity::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SWPersonIdentity::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SWPersonIdentity::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SWPersonIdentity::debug_description() -> String?
+pub fn SWPersonIdentity::description() -> String?
+pub fn SWPersonIdentity::equal(Self, Self) -> Bool
+pub fn SWPersonIdentity::from_object(@Objc2Runtime.Object) -> Self
+pub fn SWPersonIdentity::hash() -> UInt64
+pub fn SWPersonIdentity::hash_combine(Self, Hasher) -> Unit
+pub fn SWPersonIdentity::init_with_root_hash(Self, @Foundation.NSData) -> Self
+pub fn SWPersonIdentity::initialize() -> Unit
+pub fn SWPersonIdentity::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SWPersonIdentity::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SWPersonIdentity::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SWPersonIdentity::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SWPersonIdentity::load() -> Unit
+pub fn SWPersonIdentity::new_with_root_hash(@Foundation.NSData) -> Self
+pub fn SWPersonIdentity::not_equal(Self, Self) -> Bool
+pub fn SWPersonIdentity::output(Self, &Logger) -> Unit
+pub fn SWPersonIdentity::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SWPersonIdentity::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn SWPersonIdentity::root_hash(Self) -> @Foundation.NSData
+pub fn[S : @Foundation.ToNSString] SWPersonIdentity::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SWPersonIdentity::set_version(Int64) -> Unit
+pub fn SWPersonIdentity::static_class() -> @Objc2Runtime.Class?
+pub fn SWPersonIdentity::superclass() -> @Objc2Runtime.Class
+pub fn SWPersonIdentity::supports_secure_coding() -> Bool
+pub fn SWPersonIdentity::tap(Self, (Self) -> Unit) -> Self
+pub fn SWPersonIdentity::to_string(Self) -> String
+pub fn SWPersonIdentity::use_stored_accessor() -> Bool
+pub fn SWPersonIdentity::version() -> Int64
+pub impl Eq for SWPersonIdentity
+pub impl Hash for SWPersonIdentity
+pub impl Show for SWPersonIdentity
+pub impl @Foundation.IsNSObject for SWPersonIdentity
+pub impl @Objc2Runtime.ObjCObject for SWPersonIdentity
+pub impl IsSWPersonIdentity for SWPersonIdentity
+
+pub struct SWPersonIdentityProof(@Objc2Runtime.Object)
+pub fn SWPersonIdentityProof::access_instance_variables_directly() -> Bool
+pub fn SWPersonIdentityProof::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SWPersonIdentityProof::alloc() -> Self
+pub fn SWPersonIdentityProof::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SWPersonIdentityProof::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn SWPersonIdentityProof::as_object(Self) -> @Objc2Runtime.Object
+pub fn SWPersonIdentityProof::as_swpersonidentityproof(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SWPersonIdentityProof::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SWPersonIdentityProof::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SWPersonIdentityProof::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SWPersonIdentityProof::cast(S) -> Self?
+pub fn SWPersonIdentityProof::class() -> @Objc2Runtime.Class
+pub fn SWPersonIdentityProof::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SWPersonIdentityProof::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SWPersonIdentityProof::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SWPersonIdentityProof::debug_description() -> String?
+pub fn SWPersonIdentityProof::description() -> String?
+pub fn SWPersonIdentityProof::equal(Self, Self) -> Bool
+pub fn SWPersonIdentityProof::from_object(@Objc2Runtime.Object) -> Self
+pub fn SWPersonIdentityProof::hash() -> UInt64
+pub fn SWPersonIdentityProof::hash_combine(Self, Hasher) -> Unit
+pub fn SWPersonIdentityProof::inclusion_hashes(Self) -> @Foundation.NSArrayOf[@Foundation.NSData]
+pub fn SWPersonIdentityProof::initialize() -> Unit
+pub fn SWPersonIdentityProof::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SWPersonIdentityProof::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SWPersonIdentityProof::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SWPersonIdentityProof::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SWPersonIdentityProof::load() -> Unit
+pub fn SWPersonIdentityProof::not_equal(Self, Self) -> Bool
+pub fn SWPersonIdentityProof::output(Self, &Logger) -> Unit
+pub fn SWPersonIdentityProof::public_key(Self) -> @Foundation.NSData
+pub fn SWPersonIdentityProof::public_key_index(Self) -> UInt64
+pub fn SWPersonIdentityProof::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SWPersonIdentityProof::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] SWPersonIdentityProof::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SWPersonIdentityProof::set_version(Int64) -> Unit
+pub fn SWPersonIdentityProof::static_class() -> @Objc2Runtime.Class?
+pub fn SWPersonIdentityProof::superclass() -> @Objc2Runtime.Class
+pub fn SWPersonIdentityProof::supports_secure_coding() -> Bool
+pub fn SWPersonIdentityProof::tap(Self, (Self) -> Unit) -> Self
+pub fn SWPersonIdentityProof::to_string(Self) -> String
+pub fn SWPersonIdentityProof::use_stored_accessor() -> Bool
+pub fn SWPersonIdentityProof::version() -> Int64
+pub impl Eq for SWPersonIdentityProof
+pub impl Hash for SWPersonIdentityProof
+pub impl Show for SWPersonIdentityProof
+pub impl @Foundation.IsNSObject for SWPersonIdentityProof
+pub impl @Objc2Runtime.ObjCObject for SWPersonIdentityProof
+pub impl IsSWPersonIdentityProof for SWPersonIdentityProof
+
+pub struct SWSignedPersonIdentityProof(@Objc2Runtime.Object)
+pub fn SWSignedPersonIdentityProof::access_instance_variables_directly() -> Bool
+pub fn SWSignedPersonIdentityProof::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SWSignedPersonIdentityProof::alloc() -> Self
+pub fn SWSignedPersonIdentityProof::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SWSignedPersonIdentityProof::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn SWSignedPersonIdentityProof::as_object(Self) -> @Objc2Runtime.Object
+pub fn SWSignedPersonIdentityProof::as_swpersonidentityproof(Self) -> SWPersonIdentityProof
+pub fn SWSignedPersonIdentityProof::as_swsignedpersonidentityproof(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SWSignedPersonIdentityProof::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SWSignedPersonIdentityProof::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SWSignedPersonIdentityProof::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SWSignedPersonIdentityProof::cast(S) -> Self?
+pub fn SWSignedPersonIdentityProof::class() -> @Objc2Runtime.Class
+pub fn SWSignedPersonIdentityProof::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SWSignedPersonIdentityProof::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SWSignedPersonIdentityProof::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SWSignedPersonIdentityProof::debug_description() -> String?
+pub fn SWSignedPersonIdentityProof::description() -> String?
+pub fn SWSignedPersonIdentityProof::equal(Self, Self) -> Bool
+pub fn SWSignedPersonIdentityProof::from_object(@Objc2Runtime.Object) -> Self
+pub fn SWSignedPersonIdentityProof::hash() -> UInt64
+pub fn SWSignedPersonIdentityProof::hash_combine(Self, Hasher) -> Unit
+pub fn SWSignedPersonIdentityProof::init(Self) -> Self
+pub fn SWSignedPersonIdentityProof::init_with_person_identity_proof(Self, SWPersonIdentityProof, signature_data~ : @Foundation.NSData) -> Self
+pub fn SWSignedPersonIdentityProof::initialize() -> Unit
+pub fn SWSignedPersonIdentityProof::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SWSignedPersonIdentityProof::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SWSignedPersonIdentityProof::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SWSignedPersonIdentityProof::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SWSignedPersonIdentityProof::load() -> Unit
+pub fn SWSignedPersonIdentityProof::new() -> Self
+pub fn SWSignedPersonIdentityProof::new_with_person_identity_proof(SWPersonIdentityProof, signature_data~ : @Foundation.NSData) -> Self
+pub fn SWSignedPersonIdentityProof::not_equal(Self, Self) -> Bool
+pub fn SWSignedPersonIdentityProof::output(Self, &Logger) -> Unit
+pub fn SWSignedPersonIdentityProof::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SWSignedPersonIdentityProof::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] SWSignedPersonIdentityProof::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SWSignedPersonIdentityProof::set_version(Int64) -> Unit
+pub fn SWSignedPersonIdentityProof::signature_data(Self) -> @Foundation.NSData
+pub fn SWSignedPersonIdentityProof::static_class() -> @Objc2Runtime.Class?
+pub fn SWSignedPersonIdentityProof::superclass() -> @Objc2Runtime.Class
+pub fn SWSignedPersonIdentityProof::supports_secure_coding() -> Bool
+pub fn SWSignedPersonIdentityProof::tap(Self, (Self) -> Unit) -> Self
+pub fn SWSignedPersonIdentityProof::to_string(Self) -> String
+pub fn SWSignedPersonIdentityProof::use_stored_accessor() -> Bool
+pub fn SWSignedPersonIdentityProof::version() -> Int64
+pub impl Eq for SWSignedPersonIdentityProof
+pub impl Hash for SWSignedPersonIdentityProof
+pub impl Show for SWSignedPersonIdentityProof
+pub impl @Foundation.IsNSObject for SWSignedPersonIdentityProof
+pub impl @Objc2Runtime.ObjCObject for SWSignedPersonIdentityProof
+pub impl IsSWPersonIdentityProof for SWSignedPersonIdentityProof
+pub impl IsSWSignedPersonIdentityProof for SWSignedPersonIdentityProof
+
+pub struct SWStartCollaborationAction(@Objc2Runtime.Object)
+pub fn SWStartCollaborationAction::access_instance_variables_directly() -> Bool
+pub fn SWStartCollaborationAction::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SWStartCollaborationAction::alloc() -> Self
+pub fn SWStartCollaborationAction::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SWStartCollaborationAction::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn SWStartCollaborationAction::as_object(Self) -> @Objc2Runtime.Object
+pub fn SWStartCollaborationAction::as_swaction(Self) -> SWAction
+pub fn SWStartCollaborationAction::as_swstartcollaborationaction(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SWStartCollaborationAction::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SWStartCollaborationAction::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SWStartCollaborationAction::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SWStartCollaborationAction::cast(S) -> Self?
+pub fn SWStartCollaborationAction::class() -> @Objc2Runtime.Class
+pub fn SWStartCollaborationAction::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SWStartCollaborationAction::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SWStartCollaborationAction::collaboration_metadata(Self) -> SWCollaborationMetadata
+pub fn SWStartCollaborationAction::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SWStartCollaborationAction::debug_description() -> String?
+pub fn SWStartCollaborationAction::description() -> String?
+pub fn SWStartCollaborationAction::equal(Self, Self) -> Bool
+pub fn SWStartCollaborationAction::from_object(@Objc2Runtime.Object) -> Self
+pub fn[S : @Foundation.ToNSString] SWStartCollaborationAction::fulfill_using_url(Self, @Foundation.NSURL, collaboration_identifier~ : S) -> Unit
+pub fn SWStartCollaborationAction::hash() -> UInt64
+pub fn SWStartCollaborationAction::hash_combine(Self, Hasher) -> Unit
+pub fn SWStartCollaborationAction::initialize() -> Unit
+pub fn SWStartCollaborationAction::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SWStartCollaborationAction::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SWStartCollaborationAction::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SWStartCollaborationAction::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SWStartCollaborationAction::load() -> Unit
+pub fn SWStartCollaborationAction::not_equal(Self, Self) -> Bool
+pub fn SWStartCollaborationAction::output(Self, &Logger) -> Unit
+pub fn SWStartCollaborationAction::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SWStartCollaborationAction::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] SWStartCollaborationAction::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SWStartCollaborationAction::set_version(Int64) -> Unit
+pub fn SWStartCollaborationAction::static_class() -> @Objc2Runtime.Class?
+pub fn SWStartCollaborationAction::superclass() -> @Objc2Runtime.Class
+pub fn SWStartCollaborationAction::supports_secure_coding() -> Bool
+pub fn SWStartCollaborationAction::tap(Self, (Self) -> Unit) -> Self
+pub fn SWStartCollaborationAction::to_string(Self) -> String
+pub fn SWStartCollaborationAction::use_stored_accessor() -> Bool
+pub fn SWStartCollaborationAction::version() -> Int64
+pub impl Eq for SWStartCollaborationAction
+pub impl Hash for SWStartCollaborationAction
+pub impl Show for SWStartCollaborationAction
+pub impl @Foundation.IsNSObject for SWStartCollaborationAction
+pub impl @Objc2Runtime.ObjCObject for SWStartCollaborationAction
+pub impl IsSWAction for SWStartCollaborationAction
+pub impl IsSWStartCollaborationAction for SWStartCollaborationAction
+
+pub struct SWUpdateCollaborationParticipantsAction(@Objc2Runtime.Object)
+pub fn SWUpdateCollaborationParticipantsAction::access_instance_variables_directly() -> Bool
+pub fn SWUpdateCollaborationParticipantsAction::added_identities(Self) -> @Foundation.NSArrayOf[SWPersonIdentity]
+pub fn SWUpdateCollaborationParticipantsAction::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SWUpdateCollaborationParticipantsAction::alloc() -> Self
+pub fn SWUpdateCollaborationParticipantsAction::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SWUpdateCollaborationParticipantsAction::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn SWUpdateCollaborationParticipantsAction::as_object(Self) -> @Objc2Runtime.Object
+pub fn SWUpdateCollaborationParticipantsAction::as_swaction(Self) -> SWAction
+pub fn SWUpdateCollaborationParticipantsAction::as_swupdatecollaborationparticipantsaction(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SWUpdateCollaborationParticipantsAction::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SWUpdateCollaborationParticipantsAction::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SWUpdateCollaborationParticipantsAction::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SWUpdateCollaborationParticipantsAction::cast(S) -> Self?
+pub fn SWUpdateCollaborationParticipantsAction::class() -> @Objc2Runtime.Class
+pub fn SWUpdateCollaborationParticipantsAction::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SWUpdateCollaborationParticipantsAction::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SWUpdateCollaborationParticipantsAction::collaboration_metadata(Self) -> SWCollaborationMetadata
+pub fn SWUpdateCollaborationParticipantsAction::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SWUpdateCollaborationParticipantsAction::debug_description() -> String?
+pub fn SWUpdateCollaborationParticipantsAction::description() -> String?
+pub fn SWUpdateCollaborationParticipantsAction::equal(Self, Self) -> Bool
+pub fn SWUpdateCollaborationParticipantsAction::from_object(@Objc2Runtime.Object) -> Self
+pub fn SWUpdateCollaborationParticipantsAction::hash() -> UInt64
+pub fn SWUpdateCollaborationParticipantsAction::hash_combine(Self, Hasher) -> Unit
+pub fn SWUpdateCollaborationParticipantsAction::initialize() -> Unit
+pub fn SWUpdateCollaborationParticipantsAction::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SWUpdateCollaborationParticipantsAction::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SWUpdateCollaborationParticipantsAction::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SWUpdateCollaborationParticipantsAction::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SWUpdateCollaborationParticipantsAction::load() -> Unit
+pub fn SWUpdateCollaborationParticipantsAction::not_equal(Self, Self) -> Bool
+pub fn SWUpdateCollaborationParticipantsAction::output(Self, &Logger) -> Unit
+pub fn SWUpdateCollaborationParticipantsAction::removed_identities(Self) -> @Foundation.NSArrayOf[SWPersonIdentity]
+pub fn SWUpdateCollaborationParticipantsAction::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SWUpdateCollaborationParticipantsAction::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] SWUpdateCollaborationParticipantsAction::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SWUpdateCollaborationParticipantsAction::set_version(Int64) -> Unit
+pub fn SWUpdateCollaborationParticipantsAction::static_class() -> @Objc2Runtime.Class?
+pub fn SWUpdateCollaborationParticipantsAction::superclass() -> @Objc2Runtime.Class
+pub fn SWUpdateCollaborationParticipantsAction::supports_secure_coding() -> Bool
+pub fn SWUpdateCollaborationParticipantsAction::tap(Self, (Self) -> Unit) -> Self
+pub fn SWUpdateCollaborationParticipantsAction::to_string(Self) -> String
+pub fn SWUpdateCollaborationParticipantsAction::use_stored_accessor() -> Bool
+pub fn SWUpdateCollaborationParticipantsAction::version() -> Int64
+pub impl Eq for SWUpdateCollaborationParticipantsAction
+pub impl Hash for SWUpdateCollaborationParticipantsAction
+pub impl Show for SWUpdateCollaborationParticipantsAction
+pub impl @Foundation.IsNSObject for SWUpdateCollaborationParticipantsAction
+pub impl @Objc2Runtime.ObjCObject for SWUpdateCollaborationParticipantsAction
+pub impl IsSWAction for SWUpdateCollaborationParticipantsAction
+pub impl IsSWUpdateCollaborationParticipantsAction for SWUpdateCollaborationParticipantsAction
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsSWAction {
+  fn as_swaction(Self) -> SWAction
+}
+
+pub(open) trait IsSWCollaborationActionHandler {
+  fn as_swcollaborationactionhandler(Self) -> SWCollaborationActionHandler
+}
+
+pub(open) trait IsSWCollaborationCoordinator {
+  fn as_swcollaborationcoordinator(Self) -> SWCollaborationCoordinator
+}
+
+pub(open) trait IsSWCollaborationMetadata {
+  fn as_swcollaborationmetadata(Self) -> SWCollaborationMetadata
+}
+
+pub(open) trait IsSWCollaborationOption {
+  fn as_swcollaborationoption(Self) -> SWCollaborationOption
+}
+
+pub(open) trait IsSWCollaborationOptionsGroup {
+  fn as_swcollaborationoptionsgroup(Self) -> SWCollaborationOptionsGroup
+}
+
+pub(open) trait IsSWCollaborationOptionsPickerGroup {
+  fn as_swcollaborationoptionspickergroup(Self) -> SWCollaborationOptionsPickerGroup
+}
+
+pub(open) trait IsSWCollaborationShareOptions {
+  fn as_swcollaborationshareoptions(Self) -> SWCollaborationShareOptions
+}
+
+pub(open) trait IsSWPerson {
+  fn as_swperson(Self) -> SWPerson
+}
+
+pub(open) trait IsSWPersonIdentity {
+  fn as_swpersonidentity(Self) -> SWPersonIdentity
+}
+
+pub(open) trait IsSWPersonIdentityProof {
+  fn as_swpersonidentityproof(Self) -> SWPersonIdentityProof
+}
+
+pub(open) trait IsSWSignedPersonIdentityProof {
+  fn as_swsignedpersonidentityproof(Self) -> SWSignedPersonIdentityProof
+}
+
+pub(open) trait IsSWStartCollaborationAction {
+  fn as_swstartcollaborationaction(Self) -> SWStartCollaborationAction
+}
+
+pub(open) trait IsSWUpdateCollaborationParticipantsAction {
+  fn as_swupdatecollaborationparticipantsaction(Self) -> SWUpdateCollaborationParticipantsAction
+}

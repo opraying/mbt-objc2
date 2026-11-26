@@ -1,0 +1,1216 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/BrowserKit"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Objc2Runtime",
+  "opraying/objc2/UIKit",
+}
+
+// Values
+pub const BEBrowserDataDataExchangeErrorExport : Int64 = 1
+
+pub const BEBrowserDataDataExchangeErrorImport : Int64 = 2
+
+pub const BEBrowserDataDataExchangeErrorUnknown : Int64 = 0
+
+pub const BEEligibilityContextWebBrowser : Int64 = 0
+
+pub fn be_browser_data_exchange_error_domain() -> String?
+
+pub fn be_browser_data_exchange_export_activity() -> String?
+
+pub fn be_browser_data_exchange_export_token() -> String?
+
+pub fn be_browser_data_exchange_import_activity() -> String?
+
+pub fn be_browser_data_exchange_import_token() -> String?
+
+// Errors
+
+// Types and methods
+pub struct BEAvailability(@Objc2Runtime.Object)
+pub fn BEAvailability::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEAvailability::access_instance_variables_directly_available() -> Bool
+pub fn BEAvailability::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn BEAvailability::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn BEAvailability::alloc_available() -> Bool
+pub fn BEAvailability::as_beavailability(Self) -> Self
+pub fn BEAvailability::as_nsobject(Self) -> @Foundation.NSObject
+pub fn BEAvailability::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] BEAvailability::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEAvailability::automatically_notifies_observers_for_key_available() -> Bool
+pub fn BEAvailability::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BEAvailability::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn BEAvailability::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BEAvailability::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] BEAvailability::cast(S) -> Self?
+pub fn BEAvailability::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn BEAvailability::class_available() -> Bool
+pub fn BEAvailability::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn BEAvailability::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn BEAvailability::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn BEAvailability::class_for_keyed_unarchiver_available() -> Bool
+pub fn BEAvailability::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEAvailability::conforms_to_protocol_available() -> Bool
+pub fn BEAvailability::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn BEAvailability::debug_description_available() -> Bool
+pub fn BEAvailability::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn BEAvailability::description_available() -> Bool
+pub fn BEAvailability::equal(Self, Self) -> Bool
+pub fn BEAvailability::from_object(@Objc2Runtime.Object) -> Self
+pub fn BEAvailability::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn BEAvailability::hash_available() -> Bool
+pub fn BEAvailability::hash_combine(Self, Hasher) -> Unit
+pub fn BEAvailability::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn BEAvailability::init_available() -> Bool
+pub fn BEAvailability::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn BEAvailability::initialize_available() -> Bool
+pub fn BEAvailability::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn BEAvailability::instance_method_signature_for_selector_available() -> Bool
+pub fn BEAvailability::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEAvailability::instances_respond_to_selector_available() -> Bool
+pub fn BEAvailability::is_eligible_for_context(BEEligibilityContext, (Bool, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn BEAvailability::is_eligible_for_context_async(BEEligibilityContext) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEAvailability::is_eligible_for_context_async_available() -> Bool
+pub fn BEAvailability::is_eligible_for_context_raw(BEEligibilityContext, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BEAvailability::is_eligible_for_context_raw_available() -> Bool
+pub fn BEAvailability::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEAvailability::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] BEAvailability::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn BEAvailability::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn BEAvailability::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn BEAvailability::load_available() -> Bool
+pub fn BEAvailability::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn BEAvailability::new_available() -> Bool
+pub fn BEAvailability::not_equal(Self, Self) -> Bool
+pub fn BEAvailability::output(Self, &Logger) -> Unit
+pub fn BEAvailability::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEAvailability::resolve_class_method_available() -> Bool
+pub fn BEAvailability::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEAvailability::resolve_instance_method_available() -> Bool
+pub fn BEAvailability::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BEAvailability::set_version_available() -> Bool
+pub fn BEAvailability::static_class() -> @Objc2Runtime.Class?
+pub fn BEAvailability::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn BEAvailability::superclass_available() -> Bool
+pub fn BEAvailability::tap(Self, (Self) -> Unit) -> Self
+pub fn BEAvailability::to_string(Self) -> String
+pub fn BEAvailability::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEAvailability::use_stored_accessor_available() -> Bool
+pub fn BEAvailability::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn BEAvailability::version_available() -> Bool
+pub impl Eq for BEAvailability
+pub impl Hash for BEAvailability
+pub impl Show for BEAvailability
+pub impl IsBEAvailability for BEAvailability
+pub impl @Foundation.IsNSObject for BEAvailability
+pub impl @Objc2Runtime.ObjCObject for BEAvailability
+
+pub struct BEBrowserContentFilter(@Objc2Runtime.Object)
+pub fn BEBrowserContentFilter::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEBrowserContentFilter::access_instance_variables_directly_available() -> Bool
+pub fn BEBrowserContentFilter::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn BEBrowserContentFilter::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn BEBrowserContentFilter::alloc_available() -> Bool
+pub fn BEBrowserContentFilter::as_bebrowsercontentfilter(Self) -> Self
+pub fn BEBrowserContentFilter::as_nsobject(Self) -> @Foundation.NSObject
+pub fn BEBrowserContentFilter::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] BEBrowserContentFilter::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEBrowserContentFilter::automatically_notifies_observers_for_key_available() -> Bool
+pub fn BEBrowserContentFilter::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BEBrowserContentFilter::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn BEBrowserContentFilter::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BEBrowserContentFilter::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] BEBrowserContentFilter::cast(S) -> Self?
+pub fn BEBrowserContentFilter::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn BEBrowserContentFilter::class_available() -> Bool
+pub fn BEBrowserContentFilter::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn BEBrowserContentFilter::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn BEBrowserContentFilter::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn BEBrowserContentFilter::class_for_keyed_unarchiver_available() -> Bool
+pub fn BEBrowserContentFilter::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEBrowserContentFilter::conforms_to_protocol_available() -> Bool
+pub fn BEBrowserContentFilter::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn BEBrowserContentFilter::debug_description_available() -> Bool
+pub fn BEBrowserContentFilter::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn BEBrowserContentFilter::description_available() -> Bool
+pub fn BEBrowserContentFilter::equal(Self, Self) -> Bool
+pub fn BEBrowserContentFilter::evaluate_url(Self, @Foundation.NSURL, (Bool) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn BEBrowserContentFilter::evaluate_url_async(Self, @Foundation.NSURL) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEBrowserContentFilter::evaluate_url_async_available() -> Bool
+pub fn BEBrowserContentFilter::evaluate_url_raw(Self, @Foundation.NSURL, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BEBrowserContentFilter::evaluate_url_raw_available() -> Bool
+pub fn BEBrowserContentFilter::from_object(@Objc2Runtime.Object) -> Self
+pub fn BEBrowserContentFilter::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn BEBrowserContentFilter::hash_available() -> Bool
+pub fn BEBrowserContentFilter::hash_combine(Self, Hasher) -> Unit
+pub fn BEBrowserContentFilter::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn BEBrowserContentFilter::init_available() -> Bool
+pub fn BEBrowserContentFilter::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn BEBrowserContentFilter::initialize_available() -> Bool
+pub fn BEBrowserContentFilter::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn BEBrowserContentFilter::instance_method_signature_for_selector_available() -> Bool
+pub fn BEBrowserContentFilter::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEBrowserContentFilter::instances_respond_to_selector_available() -> Bool
+pub fn BEBrowserContentFilter::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEBrowserContentFilter::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] BEBrowserContentFilter::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn BEBrowserContentFilter::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn BEBrowserContentFilter::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn BEBrowserContentFilter::load_available() -> Bool
+pub fn BEBrowserContentFilter::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn BEBrowserContentFilter::new_available() -> Bool
+pub fn BEBrowserContentFilter::not_equal(Self, Self) -> Bool
+pub fn BEBrowserContentFilter::output(Self, &Logger) -> Unit
+pub fn BEBrowserContentFilter::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEBrowserContentFilter::resolve_class_method_available() -> Bool
+pub fn BEBrowserContentFilter::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEBrowserContentFilter::resolve_instance_method_available() -> Bool
+pub fn BEBrowserContentFilter::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BEBrowserContentFilter::set_version_available() -> Bool
+pub fn BEBrowserContentFilter::static_class() -> @Objc2Runtime.Class?
+pub fn BEBrowserContentFilter::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn BEBrowserContentFilter::superclass_available() -> Bool
+pub fn BEBrowserContentFilter::tap(Self, (Self) -> Unit) -> Self
+pub fn BEBrowserContentFilter::to_string(Self) -> String
+pub fn BEBrowserContentFilter::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEBrowserContentFilter::use_stored_accessor_available() -> Bool
+pub fn BEBrowserContentFilter::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn BEBrowserContentFilter::version_available() -> Bool
+pub impl Eq for BEBrowserContentFilter
+pub impl Hash for BEBrowserContentFilter
+pub impl Show for BEBrowserContentFilter
+pub impl IsBEBrowserContentFilter for BEBrowserContentFilter
+pub impl @Foundation.IsNSObject for BEBrowserContentFilter
+pub impl @Objc2Runtime.ObjCObject for BEBrowserContentFilter
+
+pub struct BEBrowserData(@Objc2Runtime.Object)
+pub fn BEBrowserData::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEBrowserData::access_instance_variables_directly_available() -> Bool
+pub fn BEBrowserData::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn BEBrowserData::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn BEBrowserData::alloc_available() -> Bool
+pub fn BEBrowserData::as_bebrowserdata(Self) -> Self
+pub fn BEBrowserData::as_nsobject(Self) -> @Foundation.NSObject
+pub fn BEBrowserData::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn BEBrowserData::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] BEBrowserData::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEBrowserData::automatically_notifies_observers_for_key_available() -> Bool
+pub fn BEBrowserData::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BEBrowserData::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn BEBrowserData::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BEBrowserData::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] BEBrowserData::cast(S) -> Self?
+pub fn BEBrowserData::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn BEBrowserData::class_available() -> Bool
+pub fn BEBrowserData::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn BEBrowserData::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn BEBrowserData::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn BEBrowserData::class_for_keyed_unarchiver_available() -> Bool
+pub fn BEBrowserData::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEBrowserData::conforms_to_protocol_available() -> Bool
+pub fn BEBrowserData::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn BEBrowserData::debug_description_available() -> Bool
+pub fn BEBrowserData::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn BEBrowserData::description_available() -> Bool
+pub fn BEBrowserData::equal(Self, Self) -> Bool
+pub fn BEBrowserData::from_object(@Objc2Runtime.Object) -> Self
+pub fn BEBrowserData::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn BEBrowserData::hash_available() -> Bool
+pub fn BEBrowserData::hash_combine(Self, Hasher) -> Unit
+pub fn BEBrowserData::init_with_source_application_bundle_identifier(Self, source_application_bundle_identifier? : @Foundation.NSString, source_application_localized_name? : @Foundation.NSString) -> Self raise @Objc2Runtime.CocoaError
+pub fn BEBrowserData::init_with_source_application_bundle_identifier_available() -> Bool
+pub fn BEBrowserData::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn BEBrowserData::initialize_available() -> Bool
+pub fn BEBrowserData::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn BEBrowserData::instance_method_signature_for_selector_available() -> Bool
+pub fn BEBrowserData::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEBrowserData::instances_respond_to_selector_available() -> Bool
+pub fn BEBrowserData::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEBrowserData::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] BEBrowserData::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn BEBrowserData::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn BEBrowserData::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn BEBrowserData::load_available() -> Bool
+pub fn BEBrowserData::not_equal(Self, Self) -> Bool
+pub fn BEBrowserData::output(Self, &Logger) -> Unit
+pub fn BEBrowserData::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEBrowserData::resolve_class_method_available() -> Bool
+pub fn BEBrowserData::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEBrowserData::resolve_instance_method_available() -> Bool
+pub fn BEBrowserData::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BEBrowserData::set_version_available() -> Bool
+pub fn BEBrowserData::source_application_bundle_identifier(Self) -> String? raise @Objc2Runtime.CocoaError
+pub fn BEBrowserData::source_application_bundle_identifier_available() -> Bool
+pub fn BEBrowserData::source_application_localized_name(Self) -> String? raise @Objc2Runtime.CocoaError
+pub fn BEBrowserData::source_application_localized_name_available() -> Bool
+pub fn BEBrowserData::static_class() -> @Objc2Runtime.Class?
+pub fn BEBrowserData::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn BEBrowserData::superclass_available() -> Bool
+pub fn BEBrowserData::supports_secure_coding() -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEBrowserData::supports_secure_coding_available() -> Bool
+pub fn BEBrowserData::tap(Self, (Self) -> Unit) -> Self
+pub fn BEBrowserData::to_string(Self) -> String
+pub fn BEBrowserData::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEBrowserData::use_stored_accessor_available() -> Bool
+pub fn BEBrowserData::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn BEBrowserData::version_available() -> Bool
+pub impl Eq for BEBrowserData
+pub impl Hash for BEBrowserData
+pub impl Show for BEBrowserData
+pub impl IsBEBrowserData for BEBrowserData
+pub impl @Foundation.IsNSObject for BEBrowserData
+pub impl @Objc2Runtime.ObjCObject for BEBrowserData
+
+pub struct BEBrowserDataBookmark(@Objc2Runtime.Object)
+pub fn BEBrowserDataBookmark::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataBookmark::access_instance_variables_directly_available() -> Bool
+pub fn BEBrowserDataBookmark::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn BEBrowserDataBookmark::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataBookmark::alloc_available() -> Bool
+pub fn BEBrowserDataBookmark::as_bebrowserdata(Self) -> BEBrowserData
+pub fn BEBrowserDataBookmark::as_bebrowserdatabookmark(Self) -> Self
+pub fn BEBrowserDataBookmark::as_nsobject(Self) -> @Foundation.NSObject
+pub fn BEBrowserDataBookmark::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn BEBrowserDataBookmark::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] BEBrowserDataBookmark::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataBookmark::automatically_notifies_observers_for_key_available() -> Bool
+pub fn BEBrowserDataBookmark::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataBookmark::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn BEBrowserDataBookmark::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataBookmark::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] BEBrowserDataBookmark::cast(S) -> Self?
+pub fn BEBrowserDataBookmark::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataBookmark::class_available() -> Bool
+pub fn BEBrowserDataBookmark::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataBookmark::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn BEBrowserDataBookmark::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataBookmark::class_for_keyed_unarchiver_available() -> Bool
+pub fn BEBrowserDataBookmark::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataBookmark::conforms_to_protocol_available() -> Bool
+pub fn BEBrowserDataBookmark::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataBookmark::debug_description_available() -> Bool
+pub fn BEBrowserDataBookmark::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataBookmark::description_available() -> Bool
+pub fn BEBrowserDataBookmark::equal(Self, Self) -> Bool
+pub fn BEBrowserDataBookmark::from_object(@Objc2Runtime.Object) -> Self
+pub fn BEBrowserDataBookmark::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataBookmark::hash_available() -> Bool
+pub fn BEBrowserDataBookmark::hash_combine(Self, Hasher) -> Unit
+pub fn BEBrowserDataBookmark::identifier(Self) -> String raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataBookmark::identifier_available() -> Bool
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] BEBrowserDataBookmark::init_as_folder(Self, Bool, title~ : S, identifier~ : S2, url? : @Foundation.NSURL, parent_identifier? : @Foundation.NSString) -> Self raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataBookmark::init_as_folder_available() -> Bool
+pub fn BEBrowserDataBookmark::init_with_source_application_bundle_identifier(Self, source_application_bundle_identifier? : @Foundation.NSString, source_application_localized_name? : @Foundation.NSString) -> Self raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataBookmark::init_with_source_application_bundle_identifier_available() -> Bool
+pub fn BEBrowserDataBookmark::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataBookmark::initialize_available() -> Bool
+pub fn BEBrowserDataBookmark::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataBookmark::instance_method_signature_for_selector_available() -> Bool
+pub fn BEBrowserDataBookmark::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataBookmark::instances_respond_to_selector_available() -> Bool
+pub fn BEBrowserDataBookmark::is_folder(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataBookmark::is_folder_available() -> Bool
+pub fn BEBrowserDataBookmark::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataBookmark::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] BEBrowserDataBookmark::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataBookmark::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn BEBrowserDataBookmark::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataBookmark::load_available() -> Bool
+pub fn BEBrowserDataBookmark::not_equal(Self, Self) -> Bool
+pub fn BEBrowserDataBookmark::output(Self, &Logger) -> Unit
+pub fn BEBrowserDataBookmark::parent_identifier(Self) -> String? raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataBookmark::parent_identifier_available() -> Bool
+pub fn BEBrowserDataBookmark::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataBookmark::resolve_class_method_available() -> Bool
+pub fn BEBrowserDataBookmark::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataBookmark::resolve_instance_method_available() -> Bool
+pub fn BEBrowserDataBookmark::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataBookmark::set_version_available() -> Bool
+pub fn BEBrowserDataBookmark::static_class() -> @Objc2Runtime.Class?
+pub fn BEBrowserDataBookmark::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataBookmark::superclass_available() -> Bool
+pub fn BEBrowserDataBookmark::supports_secure_coding() -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataBookmark::supports_secure_coding_available() -> Bool
+pub fn BEBrowserDataBookmark::tap(Self, (Self) -> Unit) -> Self
+pub fn BEBrowserDataBookmark::title(Self) -> String raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataBookmark::title_available() -> Bool
+pub fn BEBrowserDataBookmark::to_string(Self) -> String
+pub fn BEBrowserDataBookmark::url(Self) -> @Foundation.NSURL? raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataBookmark::url_available() -> Bool
+pub fn BEBrowserDataBookmark::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataBookmark::use_stored_accessor_available() -> Bool
+pub fn BEBrowserDataBookmark::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataBookmark::version_available() -> Bool
+pub impl Eq for BEBrowserDataBookmark
+pub impl Hash for BEBrowserDataBookmark
+pub impl Show for BEBrowserDataBookmark
+pub impl IsBEBrowserData for BEBrowserDataBookmark
+pub impl IsBEBrowserDataBookmark for BEBrowserDataBookmark
+pub impl @Foundation.IsNSObject for BEBrowserDataBookmark
+pub impl @Objc2Runtime.ObjCObject for BEBrowserDataBookmark
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct BEBrowserDataExchangeError(Int64)
+pub fn BEBrowserDataExchangeError::compare(Self, Self) -> Int32
+pub fn BEBrowserDataExchangeError::data_exchange_error_export() -> Self
+pub fn BEBrowserDataExchangeError::data_exchange_error_import() -> Self
+pub fn BEBrowserDataExchangeError::data_exchange_error_unknown() -> Self
+pub fn BEBrowserDataExchangeError::equal(Self, Self) -> Bool
+pub fn BEBrowserDataExchangeError::from_raw(Int64) -> Self
+pub fn BEBrowserDataExchangeError::hash(Self) -> Int32
+pub fn BEBrowserDataExchangeError::hash_combine(Self, Hasher) -> Unit
+pub fn BEBrowserDataExchangeError::not_equal(Self, Self) -> Bool
+pub fn BEBrowserDataExchangeError::op_ge(Self, Self) -> Bool
+pub fn BEBrowserDataExchangeError::op_gt(Self, Self) -> Bool
+pub fn BEBrowserDataExchangeError::op_le(Self, Self) -> Bool
+pub fn BEBrowserDataExchangeError::op_lt(Self, Self) -> Bool
+pub fn BEBrowserDataExchangeError::output(Self, &Logger) -> Unit
+pub fn BEBrowserDataExchangeError::to_raw(Self) -> Int64
+pub fn BEBrowserDataExchangeError::to_repr(Self) -> @debug.Repr
+pub fn BEBrowserDataExchangeError::to_string(Self) -> String
+pub impl Show for BEBrowserDataExchangeError
+pub impl @Objc2Runtime.CEnum for BEBrowserDataExchangeError
+
+pub struct BEBrowserDataExportManager(@Objc2Runtime.Object)
+pub fn BEBrowserDataExportManager::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataExportManager::access_instance_variables_directly_available() -> Bool
+pub fn BEBrowserDataExportManager::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn BEBrowserDataExportManager::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataExportManager::alloc_available() -> Bool
+pub fn BEBrowserDataExportManager::as_bebrowserdataexportmanager(Self) -> Self
+pub fn BEBrowserDataExportManager::as_nsobject(Self) -> @Foundation.NSObject
+pub fn BEBrowserDataExportManager::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] BEBrowserDataExportManager::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataExportManager::automatically_notifies_observers_for_key_available() -> Bool
+pub fn BEBrowserDataExportManager::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataExportManager::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn BEBrowserDataExportManager::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataExportManager::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] BEBrowserDataExportManager::cast(S) -> Self?
+pub fn BEBrowserDataExportManager::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataExportManager::class_available() -> Bool
+pub fn BEBrowserDataExportManager::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataExportManager::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn BEBrowserDataExportManager::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataExportManager::class_for_keyed_unarchiver_available() -> Bool
+pub fn BEBrowserDataExportManager::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataExportManager::conforms_to_protocol_available() -> Bool
+pub fn BEBrowserDataExportManager::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataExportManager::debug_description_available() -> Bool
+pub fn BEBrowserDataExportManager::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataExportManager::description_available() -> Bool
+pub fn BEBrowserDataExportManager::equal(Self, Self) -> Bool
+pub fn BEBrowserDataExportManager::export_browser_data(Self, BEBrowserData, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn BEBrowserDataExportManager::export_browser_data_async(Self, BEBrowserData) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataExportManager::export_browser_data_async_available() -> Bool
+pub fn BEBrowserDataExportManager::export_browser_data_raw(Self, BEBrowserData, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataExportManager::export_browser_data_raw_available() -> Bool
+pub fn BEBrowserDataExportManager::export_finished(Self, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn BEBrowserDataExportManager::export_finished_async(Self) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataExportManager::export_finished_async_available() -> Bool
+pub fn BEBrowserDataExportManager::export_finished_raw(Self, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataExportManager::export_finished_raw_available() -> Bool
+pub fn BEBrowserDataExportManager::from_object(@Objc2Runtime.Object) -> Self
+pub fn BEBrowserDataExportManager::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataExportManager::hash_available() -> Bool
+pub fn BEBrowserDataExportManager::hash_combine(Self, Hasher) -> Unit
+pub fn BEBrowserDataExportManager::init_with_scene(Self, @UIKit.UIWindowScene) -> Self raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataExportManager::init_with_scene_available() -> Bool
+pub fn BEBrowserDataExportManager::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataExportManager::initialize_available() -> Bool
+pub fn BEBrowserDataExportManager::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataExportManager::instance_method_signature_for_selector_available() -> Bool
+pub fn BEBrowserDataExportManager::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataExportManager::instances_respond_to_selector_available() -> Bool
+pub fn BEBrowserDataExportManager::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataExportManager::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] BEBrowserDataExportManager::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataExportManager::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn BEBrowserDataExportManager::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataExportManager::load_available() -> Bool
+pub fn BEBrowserDataExportManager::not_equal(Self, Self) -> Bool
+pub fn BEBrowserDataExportManager::output(Self, &Logger) -> Unit
+pub fn BEBrowserDataExportManager::request_export_for_metadata(Self, BEExportMetadata, token~ : @Foundation.NSUUID?, completion_handler~ : (BEExportOptions?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn BEBrowserDataExportManager::request_export_for_metadata_async(Self, BEExportMetadata, token? : @Foundation.NSUUID) -> BEExportOptions? raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataExportManager::request_export_for_metadata_async_available() -> Bool
+pub fn BEBrowserDataExportManager::request_export_for_metadata_raw(Self, BEExportMetadata, token~ : @Foundation.NSUUID?, completion_handler~ : @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataExportManager::request_export_for_metadata_raw_available() -> Bool
+pub fn BEBrowserDataExportManager::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataExportManager::resolve_class_method_available() -> Bool
+pub fn BEBrowserDataExportManager::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataExportManager::resolve_instance_method_available() -> Bool
+pub fn BEBrowserDataExportManager::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataExportManager::set_version_available() -> Bool
+pub fn BEBrowserDataExportManager::static_class() -> @Objc2Runtime.Class?
+pub fn BEBrowserDataExportManager::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataExportManager::superclass_available() -> Bool
+pub fn BEBrowserDataExportManager::tap(Self, (Self) -> Unit) -> Self
+pub fn BEBrowserDataExportManager::to_string(Self) -> String
+pub fn BEBrowserDataExportManager::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataExportManager::use_stored_accessor_available() -> Bool
+pub fn BEBrowserDataExportManager::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataExportManager::version_available() -> Bool
+pub impl Eq for BEBrowserDataExportManager
+pub impl Hash for BEBrowserDataExportManager
+pub impl Show for BEBrowserDataExportManager
+pub impl IsBEBrowserDataExportManager for BEBrowserDataExportManager
+pub impl @Foundation.IsNSObject for BEBrowserDataExportManager
+pub impl @Objc2Runtime.ObjCObject for BEBrowserDataExportManager
+
+pub struct BEBrowserDataExtension(@Objc2Runtime.Object)
+pub fn BEBrowserDataExtension::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataExtension::access_instance_variables_directly_available() -> Bool
+pub fn BEBrowserDataExtension::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn BEBrowserDataExtension::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataExtension::alloc_available() -> Bool
+pub fn BEBrowserDataExtension::as_bebrowserdata(Self) -> BEBrowserData
+pub fn BEBrowserDataExtension::as_bebrowserdataextension(Self) -> Self
+pub fn BEBrowserDataExtension::as_nsobject(Self) -> @Foundation.NSObject
+pub fn BEBrowserDataExtension::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn BEBrowserDataExtension::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] BEBrowserDataExtension::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataExtension::automatically_notifies_observers_for_key_available() -> Bool
+pub fn BEBrowserDataExtension::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataExtension::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn BEBrowserDataExtension::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataExtension::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] BEBrowserDataExtension::cast(S) -> Self?
+pub fn BEBrowserDataExtension::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataExtension::class_available() -> Bool
+pub fn BEBrowserDataExtension::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataExtension::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn BEBrowserDataExtension::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataExtension::class_for_keyed_unarchiver_available() -> Bool
+pub fn BEBrowserDataExtension::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataExtension::conforms_to_protocol_available() -> Bool
+pub fn BEBrowserDataExtension::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataExtension::debug_description_available() -> Bool
+pub fn BEBrowserDataExtension::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataExtension::description_available() -> Bool
+pub fn BEBrowserDataExtension::developer_name(Self) -> String raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataExtension::developer_name_available() -> Bool
+pub fn BEBrowserDataExtension::display_name(Self) -> String raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataExtension::display_name_available() -> Bool
+pub fn BEBrowserDataExtension::equal(Self, Self) -> Bool
+pub fn BEBrowserDataExtension::from_object(@Objc2Runtime.Object) -> Self
+pub fn BEBrowserDataExtension::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataExtension::hash_available() -> Bool
+pub fn BEBrowserDataExtension::hash_combine(Self, Hasher) -> Unit
+pub fn BEBrowserDataExtension::identifier(Self) -> String raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataExtension::identifier_available() -> Bool
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString, S3 : @Foundation.ToNSString, S4 : @Foundation.ToNSString] BEBrowserDataExtension::init_with_display_name(Self, S, developer_name~ : S2, identifier~ : S3, store_identifier~ : S4) -> Self raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataExtension::init_with_display_name_available() -> Bool
+pub fn BEBrowserDataExtension::init_with_source_application_bundle_identifier(Self, source_application_bundle_identifier? : @Foundation.NSString, source_application_localized_name? : @Foundation.NSString) -> Self raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataExtension::init_with_source_application_bundle_identifier_available() -> Bool
+pub fn BEBrowserDataExtension::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataExtension::initialize_available() -> Bool
+pub fn BEBrowserDataExtension::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataExtension::instance_method_signature_for_selector_available() -> Bool
+pub fn BEBrowserDataExtension::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataExtension::instances_respond_to_selector_available() -> Bool
+pub fn BEBrowserDataExtension::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataExtension::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] BEBrowserDataExtension::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataExtension::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn BEBrowserDataExtension::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataExtension::load_available() -> Bool
+pub fn BEBrowserDataExtension::not_equal(Self, Self) -> Bool
+pub fn BEBrowserDataExtension::output(Self, &Logger) -> Unit
+pub fn BEBrowserDataExtension::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataExtension::resolve_class_method_available() -> Bool
+pub fn BEBrowserDataExtension::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataExtension::resolve_instance_method_available() -> Bool
+pub fn BEBrowserDataExtension::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataExtension::set_version_available() -> Bool
+pub fn BEBrowserDataExtension::static_class() -> @Objc2Runtime.Class?
+pub fn BEBrowserDataExtension::store_identifier(Self) -> String raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataExtension::store_identifier_available() -> Bool
+pub fn BEBrowserDataExtension::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataExtension::superclass_available() -> Bool
+pub fn BEBrowserDataExtension::supports_secure_coding() -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataExtension::supports_secure_coding_available() -> Bool
+pub fn BEBrowserDataExtension::tap(Self, (Self) -> Unit) -> Self
+pub fn BEBrowserDataExtension::to_string(Self) -> String
+pub fn BEBrowserDataExtension::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataExtension::use_stored_accessor_available() -> Bool
+pub fn BEBrowserDataExtension::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataExtension::version_available() -> Bool
+pub impl Eq for BEBrowserDataExtension
+pub impl Hash for BEBrowserDataExtension
+pub impl Show for BEBrowserDataExtension
+pub impl IsBEBrowserData for BEBrowserDataExtension
+pub impl IsBEBrowserDataExtension for BEBrowserDataExtension
+pub impl @Foundation.IsNSObject for BEBrowserDataExtension
+pub impl @Objc2Runtime.ObjCObject for BEBrowserDataExtension
+
+pub struct BEBrowserDataHistoryVisit(@Objc2Runtime.Object)
+pub fn BEBrowserDataHistoryVisit::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataHistoryVisit::access_instance_variables_directly_available() -> Bool
+pub fn BEBrowserDataHistoryVisit::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn BEBrowserDataHistoryVisit::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataHistoryVisit::alloc_available() -> Bool
+pub fn BEBrowserDataHistoryVisit::as_bebrowserdata(Self) -> BEBrowserData
+pub fn BEBrowserDataHistoryVisit::as_bebrowserdatahistoryvisit(Self) -> Self
+pub fn BEBrowserDataHistoryVisit::as_nsobject(Self) -> @Foundation.NSObject
+pub fn BEBrowserDataHistoryVisit::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn BEBrowserDataHistoryVisit::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] BEBrowserDataHistoryVisit::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataHistoryVisit::automatically_notifies_observers_for_key_available() -> Bool
+pub fn BEBrowserDataHistoryVisit::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataHistoryVisit::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn BEBrowserDataHistoryVisit::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataHistoryVisit::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] BEBrowserDataHistoryVisit::cast(S) -> Self?
+pub fn BEBrowserDataHistoryVisit::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataHistoryVisit::class_available() -> Bool
+pub fn BEBrowserDataHistoryVisit::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataHistoryVisit::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn BEBrowserDataHistoryVisit::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataHistoryVisit::class_for_keyed_unarchiver_available() -> Bool
+pub fn BEBrowserDataHistoryVisit::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataHistoryVisit::conforms_to_protocol_available() -> Bool
+pub fn BEBrowserDataHistoryVisit::date_of_last_visit(Self) -> @Foundation.NSDate raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataHistoryVisit::date_of_last_visit_available() -> Bool
+pub fn BEBrowserDataHistoryVisit::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataHistoryVisit::debug_description_available() -> Bool
+pub fn BEBrowserDataHistoryVisit::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataHistoryVisit::description_available() -> Bool
+pub fn BEBrowserDataHistoryVisit::equal(Self, Self) -> Bool
+pub fn BEBrowserDataHistoryVisit::from_object(@Objc2Runtime.Object) -> Self
+pub fn BEBrowserDataHistoryVisit::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataHistoryVisit::hash_available() -> Bool
+pub fn BEBrowserDataHistoryVisit::hash_combine(Self, Hasher) -> Unit
+pub fn BEBrowserDataHistoryVisit::http_get(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataHistoryVisit::http_get_available() -> Bool
+pub fn BEBrowserDataHistoryVisit::init_with_source_application_bundle_identifier(Self, source_application_bundle_identifier? : @Foundation.NSString, source_application_localized_name? : @Foundation.NSString) -> Self raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataHistoryVisit::init_with_source_application_bundle_identifier_available() -> Bool
+pub fn BEBrowserDataHistoryVisit::init_with_url(Self, @Foundation.NSURL, date_of_last_visit~ : @Foundation.NSDate, title~ : @Foundation.NSString?, loaded_successfully~ : Bool, http_get~ : Bool, redirect_source_url~ : @Foundation.NSURL?, redirect_source_date_of_visit~ : @Foundation.NSDate?, redirect_destination_url~ : @Foundation.NSURL?, redirect_destination_date_of_visit~ : @Foundation.NSDate?, visit_count~ : UInt64) -> Self raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataHistoryVisit::init_with_url_available() -> Bool
+pub fn BEBrowserDataHistoryVisit::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataHistoryVisit::initialize_available() -> Bool
+pub fn BEBrowserDataHistoryVisit::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataHistoryVisit::instance_method_signature_for_selector_available() -> Bool
+pub fn BEBrowserDataHistoryVisit::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataHistoryVisit::instances_respond_to_selector_available() -> Bool
+pub fn BEBrowserDataHistoryVisit::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataHistoryVisit::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] BEBrowserDataHistoryVisit::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataHistoryVisit::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn BEBrowserDataHistoryVisit::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataHistoryVisit::load_available() -> Bool
+pub fn BEBrowserDataHistoryVisit::loaded_successfully(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataHistoryVisit::loaded_successfully_available() -> Bool
+pub fn BEBrowserDataHistoryVisit::not_equal(Self, Self) -> Bool
+pub fn BEBrowserDataHistoryVisit::output(Self, &Logger) -> Unit
+pub fn BEBrowserDataHistoryVisit::redirect_destination_date_of_visit(Self) -> @Foundation.NSDate? raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataHistoryVisit::redirect_destination_date_of_visit_available() -> Bool
+pub fn BEBrowserDataHistoryVisit::redirect_destination_url(Self) -> @Foundation.NSURL? raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataHistoryVisit::redirect_destination_url_available() -> Bool
+pub fn BEBrowserDataHistoryVisit::redirect_source_date_of_visit(Self) -> @Foundation.NSDate? raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataHistoryVisit::redirect_source_date_of_visit_available() -> Bool
+pub fn BEBrowserDataHistoryVisit::redirect_source_url(Self) -> @Foundation.NSURL? raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataHistoryVisit::redirect_source_url_available() -> Bool
+pub fn BEBrowserDataHistoryVisit::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataHistoryVisit::resolve_class_method_available() -> Bool
+pub fn BEBrowserDataHistoryVisit::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataHistoryVisit::resolve_instance_method_available() -> Bool
+pub fn BEBrowserDataHistoryVisit::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataHistoryVisit::set_version_available() -> Bool
+pub fn BEBrowserDataHistoryVisit::static_class() -> @Objc2Runtime.Class?
+pub fn BEBrowserDataHistoryVisit::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataHistoryVisit::superclass_available() -> Bool
+pub fn BEBrowserDataHistoryVisit::supports_secure_coding() -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataHistoryVisit::supports_secure_coding_available() -> Bool
+pub fn BEBrowserDataHistoryVisit::tap(Self, (Self) -> Unit) -> Self
+pub fn BEBrowserDataHistoryVisit::title(Self) -> String? raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataHistoryVisit::title_available() -> Bool
+pub fn BEBrowserDataHistoryVisit::to_string(Self) -> String
+pub fn BEBrowserDataHistoryVisit::url(Self) -> @Foundation.NSURL raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataHistoryVisit::url_available() -> Bool
+pub fn BEBrowserDataHistoryVisit::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataHistoryVisit::use_stored_accessor_available() -> Bool
+pub fn BEBrowserDataHistoryVisit::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataHistoryVisit::version_available() -> Bool
+pub fn BEBrowserDataHistoryVisit::visit_count(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataHistoryVisit::visit_count_available() -> Bool
+pub impl Eq for BEBrowserDataHistoryVisit
+pub impl Hash for BEBrowserDataHistoryVisit
+pub impl Show for BEBrowserDataHistoryVisit
+pub impl IsBEBrowserData for BEBrowserDataHistoryVisit
+pub impl IsBEBrowserDataHistoryVisit for BEBrowserDataHistoryVisit
+pub impl @Foundation.IsNSObject for BEBrowserDataHistoryVisit
+pub impl @Objc2Runtime.ObjCObject for BEBrowserDataHistoryVisit
+
+pub struct BEBrowserDataImportManager(@Objc2Runtime.Object)
+pub fn BEBrowserDataImportManager::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataImportManager::access_instance_variables_directly_available() -> Bool
+pub fn BEBrowserDataImportManager::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn BEBrowserDataImportManager::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataImportManager::alloc_available() -> Bool
+pub fn BEBrowserDataImportManager::as_bebrowserdataimportmanager(Self) -> Self
+pub fn BEBrowserDataImportManager::as_nsobject(Self) -> @Foundation.NSObject
+pub fn BEBrowserDataImportManager::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] BEBrowserDataImportManager::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataImportManager::automatically_notifies_observers_for_key_available() -> Bool
+pub fn BEBrowserDataImportManager::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataImportManager::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn BEBrowserDataImportManager::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataImportManager::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] BEBrowserDataImportManager::cast(S) -> Self?
+pub fn BEBrowserDataImportManager::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataImportManager::class_available() -> Bool
+pub fn BEBrowserDataImportManager::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataImportManager::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn BEBrowserDataImportManager::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataImportManager::class_for_keyed_unarchiver_available() -> Bool
+pub fn BEBrowserDataImportManager::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataImportManager::conforms_to_protocol_available() -> Bool
+pub fn BEBrowserDataImportManager::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataImportManager::debug_description_available() -> Bool
+pub fn BEBrowserDataImportManager::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataImportManager::description_available() -> Bool
+pub fn BEBrowserDataImportManager::equal(Self, Self) -> Bool
+pub fn BEBrowserDataImportManager::from_object(@Objc2Runtime.Object) -> Self
+pub fn BEBrowserDataImportManager::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataImportManager::hash_available() -> Bool
+pub fn BEBrowserDataImportManager::hash_combine(Self, Hasher) -> Unit
+pub fn BEBrowserDataImportManager::import_browser_data_with_token(Self, @Foundation.NSUUID, import_block~ : (BEBrowserData?, Bool, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataImportManager::import_browser_data_with_token_raw(Self, @Foundation.NSUUID, import_block~ : @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataImportManager::import_browser_data_with_token_raw_available() -> Bool
+pub fn BEBrowserDataImportManager::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataImportManager::init_available() -> Bool
+pub fn BEBrowserDataImportManager::init_with_scene(Self, @UIKit.UIWindowScene?) -> Self raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataImportManager::init_with_scene_available() -> Bool
+pub fn BEBrowserDataImportManager::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataImportManager::initialize_available() -> Bool
+pub fn BEBrowserDataImportManager::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataImportManager::instance_method_signature_for_selector_available() -> Bool
+pub fn BEBrowserDataImportManager::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataImportManager::instances_respond_to_selector_available() -> Bool
+pub fn BEBrowserDataImportManager::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataImportManager::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] BEBrowserDataImportManager::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataImportManager::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn BEBrowserDataImportManager::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataImportManager::load_available() -> Bool
+pub fn BEBrowserDataImportManager::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataImportManager::new_available() -> Bool
+pub fn BEBrowserDataImportManager::not_equal(Self, Self) -> Bool
+pub fn BEBrowserDataImportManager::output(Self, &Logger) -> Unit
+pub fn BEBrowserDataImportManager::request_import_for_metadata(Self, BEImportMetadata, (BEImportOptions?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn BEBrowserDataImportManager::request_import_for_metadata_async(Self, BEImportMetadata) -> BEImportOptions? raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataImportManager::request_import_for_metadata_async_available() -> Bool
+pub fn BEBrowserDataImportManager::request_import_for_metadata_raw(Self, BEImportMetadata, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataImportManager::request_import_for_metadata_raw_available() -> Bool
+pub fn BEBrowserDataImportManager::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataImportManager::resolve_class_method_available() -> Bool
+pub fn BEBrowserDataImportManager::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataImportManager::resolve_instance_method_available() -> Bool
+pub fn BEBrowserDataImportManager::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataImportManager::set_version_available() -> Bool
+pub fn BEBrowserDataImportManager::static_class() -> @Objc2Runtime.Class?
+pub fn BEBrowserDataImportManager::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataImportManager::superclass_available() -> Bool
+pub fn BEBrowserDataImportManager::tap(Self, (Self) -> Unit) -> Self
+pub fn BEBrowserDataImportManager::to_string(Self) -> String
+pub fn BEBrowserDataImportManager::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataImportManager::use_stored_accessor_available() -> Bool
+pub fn BEBrowserDataImportManager::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataImportManager::version_available() -> Bool
+pub impl Eq for BEBrowserDataImportManager
+pub impl Hash for BEBrowserDataImportManager
+pub impl Show for BEBrowserDataImportManager
+pub impl IsBEBrowserDataImportManager for BEBrowserDataImportManager
+pub impl @Foundation.IsNSObject for BEBrowserDataImportManager
+pub impl @Objc2Runtime.ObjCObject for BEBrowserDataImportManager
+
+pub struct BEBrowserDataReadingListItem(@Objc2Runtime.Object)
+pub fn BEBrowserDataReadingListItem::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataReadingListItem::access_instance_variables_directly_available() -> Bool
+pub fn BEBrowserDataReadingListItem::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn BEBrowserDataReadingListItem::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataReadingListItem::alloc_available() -> Bool
+pub fn BEBrowserDataReadingListItem::as_bebrowserdata(Self) -> BEBrowserData
+pub fn BEBrowserDataReadingListItem::as_bebrowserdatareadinglistitem(Self) -> Self
+pub fn BEBrowserDataReadingListItem::as_nsobject(Self) -> @Foundation.NSObject
+pub fn BEBrowserDataReadingListItem::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn BEBrowserDataReadingListItem::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] BEBrowserDataReadingListItem::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataReadingListItem::automatically_notifies_observers_for_key_available() -> Bool
+pub fn BEBrowserDataReadingListItem::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataReadingListItem::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn BEBrowserDataReadingListItem::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataReadingListItem::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] BEBrowserDataReadingListItem::cast(S) -> Self?
+pub fn BEBrowserDataReadingListItem::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataReadingListItem::class_available() -> Bool
+pub fn BEBrowserDataReadingListItem::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataReadingListItem::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn BEBrowserDataReadingListItem::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataReadingListItem::class_for_keyed_unarchiver_available() -> Bool
+pub fn BEBrowserDataReadingListItem::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataReadingListItem::conforms_to_protocol_available() -> Bool
+pub fn BEBrowserDataReadingListItem::date_of_last_visit(Self) -> @Foundation.NSDate? raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataReadingListItem::date_of_last_visit_available() -> Bool
+pub fn BEBrowserDataReadingListItem::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataReadingListItem::debug_description_available() -> Bool
+pub fn BEBrowserDataReadingListItem::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataReadingListItem::description_available() -> Bool
+pub fn BEBrowserDataReadingListItem::equal(Self, Self) -> Bool
+pub fn BEBrowserDataReadingListItem::from_object(@Objc2Runtime.Object) -> Self
+pub fn BEBrowserDataReadingListItem::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataReadingListItem::hash_available() -> Bool
+pub fn BEBrowserDataReadingListItem::hash_combine(Self, Hasher) -> Unit
+pub fn BEBrowserDataReadingListItem::init_with_source_application_bundle_identifier(Self, source_application_bundle_identifier? : @Foundation.NSString, source_application_localized_name? : @Foundation.NSString) -> Self raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataReadingListItem::init_with_source_application_bundle_identifier_available() -> Bool
+pub fn[S : @Foundation.ToNSString] BEBrowserDataReadingListItem::init_with_title(Self, S, url~ : @Foundation.NSURL, date_of_last_visit? : @Foundation.NSDate) -> Self raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataReadingListItem::init_with_title_available() -> Bool
+pub fn BEBrowserDataReadingListItem::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataReadingListItem::initialize_available() -> Bool
+pub fn BEBrowserDataReadingListItem::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataReadingListItem::instance_method_signature_for_selector_available() -> Bool
+pub fn BEBrowserDataReadingListItem::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataReadingListItem::instances_respond_to_selector_available() -> Bool
+pub fn BEBrowserDataReadingListItem::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataReadingListItem::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] BEBrowserDataReadingListItem::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataReadingListItem::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn BEBrowserDataReadingListItem::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataReadingListItem::load_available() -> Bool
+pub fn BEBrowserDataReadingListItem::not_equal(Self, Self) -> Bool
+pub fn BEBrowserDataReadingListItem::output(Self, &Logger) -> Unit
+pub fn BEBrowserDataReadingListItem::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataReadingListItem::resolve_class_method_available() -> Bool
+pub fn BEBrowserDataReadingListItem::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataReadingListItem::resolve_instance_method_available() -> Bool
+pub fn BEBrowserDataReadingListItem::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataReadingListItem::set_version_available() -> Bool
+pub fn BEBrowserDataReadingListItem::static_class() -> @Objc2Runtime.Class?
+pub fn BEBrowserDataReadingListItem::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataReadingListItem::superclass_available() -> Bool
+pub fn BEBrowserDataReadingListItem::supports_secure_coding() -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataReadingListItem::supports_secure_coding_available() -> Bool
+pub fn BEBrowserDataReadingListItem::tap(Self, (Self) -> Unit) -> Self
+pub fn BEBrowserDataReadingListItem::title(Self) -> String raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataReadingListItem::title_available() -> Bool
+pub fn BEBrowserDataReadingListItem::to_string(Self) -> String
+pub fn BEBrowserDataReadingListItem::url(Self) -> @Foundation.NSURL raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataReadingListItem::url_available() -> Bool
+pub fn BEBrowserDataReadingListItem::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataReadingListItem::use_stored_accessor_available() -> Bool
+pub fn BEBrowserDataReadingListItem::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn BEBrowserDataReadingListItem::version_available() -> Bool
+pub impl Eq for BEBrowserDataReadingListItem
+pub impl Hash for BEBrowserDataReadingListItem
+pub impl Show for BEBrowserDataReadingListItem
+pub impl IsBEBrowserData for BEBrowserDataReadingListItem
+pub impl IsBEBrowserDataReadingListItem for BEBrowserDataReadingListItem
+pub impl @Foundation.IsNSObject for BEBrowserDataReadingListItem
+pub impl @Objc2Runtime.ObjCObject for BEBrowserDataReadingListItem
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct BEEligibilityContext(Int64)
+pub fn BEEligibilityContext::compare(Self, Self) -> Int32
+pub fn BEEligibilityContext::equal(Self, Self) -> Bool
+pub fn BEEligibilityContext::from_raw(Int64) -> Self
+pub fn BEEligibilityContext::hash(Self) -> Int32
+pub fn BEEligibilityContext::hash_combine(Self, Hasher) -> Unit
+pub fn BEEligibilityContext::not_equal(Self, Self) -> Bool
+pub fn BEEligibilityContext::op_ge(Self, Self) -> Bool
+pub fn BEEligibilityContext::op_gt(Self, Self) -> Bool
+pub fn BEEligibilityContext::op_le(Self, Self) -> Bool
+pub fn BEEligibilityContext::op_lt(Self, Self) -> Bool
+pub fn BEEligibilityContext::output(Self, &Logger) -> Unit
+pub fn BEEligibilityContext::to_raw(Self) -> Int64
+pub fn BEEligibilityContext::to_repr(Self) -> @debug.Repr
+pub fn BEEligibilityContext::to_string(Self) -> String
+pub fn BEEligibilityContext::web_browser() -> Self
+pub impl Show for BEEligibilityContext
+pub impl @Objc2Runtime.CEnum for BEEligibilityContext
+
+pub enum BEExportDataTypes {
+}
+pub fn BEExportDataTypes::bookmarks() -> @Objc2Runtime.Bitflags[Self]
+pub fn BEExportDataTypes::extensions() -> @Objc2Runtime.Bitflags[Self]
+pub fn BEExportDataTypes::history() -> @Objc2Runtime.Bitflags[Self]
+pub fn BEExportDataTypes::none() -> @Objc2Runtime.Bitflags[Self]
+pub fn BEExportDataTypes::reading_list() -> @Objc2Runtime.Bitflags[Self]
+
+pub struct BEExportMetadata(@Objc2Runtime.Object)
+pub fn BEExportMetadata::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEExportMetadata::access_instance_variables_directly_available() -> Bool
+pub fn BEExportMetadata::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn BEExportMetadata::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn BEExportMetadata::alloc_available() -> Bool
+pub fn BEExportMetadata::as_beexportmetadata(Self) -> Self
+pub fn BEExportMetadata::as_nsobject(Self) -> @Foundation.NSObject
+pub fn BEExportMetadata::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn BEExportMetadata::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] BEExportMetadata::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEExportMetadata::automatically_notifies_observers_for_key_available() -> Bool
+pub fn BEExportMetadata::bookmarks_count(Self) -> Int64 raise @Objc2Runtime.CocoaError
+pub fn BEExportMetadata::bookmarks_count_available() -> Bool
+pub fn BEExportMetadata::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BEExportMetadata::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn BEExportMetadata::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BEExportMetadata::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] BEExportMetadata::cast(S) -> Self?
+pub fn BEExportMetadata::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn BEExportMetadata::class_available() -> Bool
+pub fn BEExportMetadata::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn BEExportMetadata::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn BEExportMetadata::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn BEExportMetadata::class_for_keyed_unarchiver_available() -> Bool
+pub fn BEExportMetadata::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEExportMetadata::conforms_to_protocol_available() -> Bool
+pub fn BEExportMetadata::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn BEExportMetadata::debug_description_available() -> Bool
+pub fn BEExportMetadata::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn BEExportMetadata::description_available() -> Bool
+pub fn BEExportMetadata::equal(Self, Self) -> Bool
+pub fn BEExportMetadata::extensions_count(Self) -> Int64 raise @Objc2Runtime.CocoaError
+pub fn BEExportMetadata::extensions_count_available() -> Bool
+pub fn BEExportMetadata::from_object(@Objc2Runtime.Object) -> Self
+pub fn BEExportMetadata::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn BEExportMetadata::hash_available() -> Bool
+pub fn BEExportMetadata::hash_combine(Self, Hasher) -> Unit
+pub fn BEExportMetadata::history_count(Self) -> Int64 raise @Objc2Runtime.CocoaError
+pub fn BEExportMetadata::history_count_available() -> Bool
+pub fn BEExportMetadata::init_with_support_for_export_to_files(Self, Bool, bookmarks_count~ : Int64, reading_list_count~ : Int64, history_count~ : Int64, extensions_count~ : Int64) -> Self raise @Objc2Runtime.CocoaError
+pub fn BEExportMetadata::init_with_support_for_export_to_files_available() -> Bool
+pub fn BEExportMetadata::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn BEExportMetadata::initialize_available() -> Bool
+pub fn BEExportMetadata::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn BEExportMetadata::instance_method_signature_for_selector_available() -> Bool
+pub fn BEExportMetadata::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEExportMetadata::instances_respond_to_selector_available() -> Bool
+pub fn BEExportMetadata::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEExportMetadata::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] BEExportMetadata::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn BEExportMetadata::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn BEExportMetadata::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn BEExportMetadata::load_available() -> Bool
+pub fn BEExportMetadata::not_equal(Self, Self) -> Bool
+pub fn BEExportMetadata::output(Self, &Logger) -> Unit
+pub fn BEExportMetadata::reading_list_count(Self) -> Int64 raise @Objc2Runtime.CocoaError
+pub fn BEExportMetadata::reading_list_count_available() -> Bool
+pub fn BEExportMetadata::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEExportMetadata::resolve_class_method_available() -> Bool
+pub fn BEExportMetadata::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEExportMetadata::resolve_instance_method_available() -> Bool
+pub fn BEExportMetadata::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BEExportMetadata::set_version_available() -> Bool
+pub fn BEExportMetadata::static_class() -> @Objc2Runtime.Class?
+pub fn BEExportMetadata::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn BEExportMetadata::superclass_available() -> Bool
+pub fn BEExportMetadata::support_export_to_files(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEExportMetadata::support_export_to_files_available() -> Bool
+pub fn BEExportMetadata::supports_secure_coding() -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEExportMetadata::supports_secure_coding_available() -> Bool
+pub fn BEExportMetadata::tap(Self, (Self) -> Unit) -> Self
+pub fn BEExportMetadata::to_string(Self) -> String
+pub fn BEExportMetadata::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEExportMetadata::use_stored_accessor_available() -> Bool
+pub fn BEExportMetadata::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn BEExportMetadata::version_available() -> Bool
+pub impl Eq for BEExportMetadata
+pub impl Hash for BEExportMetadata
+pub impl Show for BEExportMetadata
+pub impl IsBEExportMetadata for BEExportMetadata
+pub impl @Foundation.IsNSObject for BEExportMetadata
+pub impl @Objc2Runtime.ObjCObject for BEExportMetadata
+
+pub struct BEExportOptions(@Objc2Runtime.Object)
+pub fn BEExportOptions::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEExportOptions::access_instance_variables_directly_available() -> Bool
+pub fn BEExportOptions::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn BEExportOptions::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn BEExportOptions::alloc_available() -> Bool
+pub fn BEExportOptions::as_beexportoptions(Self) -> Self
+pub fn BEExportOptions::as_nsobject(Self) -> @Foundation.NSObject
+pub fn BEExportOptions::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn BEExportOptions::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] BEExportOptions::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEExportOptions::automatically_notifies_observers_for_key_available() -> Bool
+pub fn BEExportOptions::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BEExportOptions::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn BEExportOptions::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BEExportOptions::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] BEExportOptions::cast(S) -> Self?
+pub fn BEExportOptions::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn BEExportOptions::class_available() -> Bool
+pub fn BEExportOptions::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn BEExportOptions::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn BEExportOptions::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn BEExportOptions::class_for_keyed_unarchiver_available() -> Bool
+pub fn BEExportOptions::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEExportOptions::conforms_to_protocol_available() -> Bool
+pub fn BEExportOptions::data_types(Self) -> @Objc2Runtime.Bitflags[BEExportDataTypes] raise @Objc2Runtime.CocoaError
+pub fn BEExportOptions::data_types_available() -> Bool
+pub fn BEExportOptions::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn BEExportOptions::debug_description_available() -> Bool
+pub fn BEExportOptions::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn BEExportOptions::description_available() -> Bool
+pub fn BEExportOptions::equal(Self, Self) -> Bool
+pub fn BEExportOptions::export_to_files(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEExportOptions::export_to_files_available() -> Bool
+pub fn BEExportOptions::from_object(@Objc2Runtime.Object) -> Self
+pub fn BEExportOptions::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn BEExportOptions::hash_available() -> Bool
+pub fn BEExportOptions::hash_combine(Self, Hasher) -> Unit
+pub fn BEExportOptions::init_with_export_to_files(Self, Bool, data_types? : @Objc2Runtime.Bitflags[BEExportDataTypes]) -> Self raise @Objc2Runtime.CocoaError
+pub fn BEExportOptions::init_with_export_to_files_available() -> Bool
+pub fn BEExportOptions::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn BEExportOptions::initialize_available() -> Bool
+pub fn BEExportOptions::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn BEExportOptions::instance_method_signature_for_selector_available() -> Bool
+pub fn BEExportOptions::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEExportOptions::instances_respond_to_selector_available() -> Bool
+pub fn BEExportOptions::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEExportOptions::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] BEExportOptions::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn BEExportOptions::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn BEExportOptions::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn BEExportOptions::load_available() -> Bool
+pub fn BEExportOptions::not_equal(Self, Self) -> Bool
+pub fn BEExportOptions::output(Self, &Logger) -> Unit
+pub fn BEExportOptions::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEExportOptions::resolve_class_method_available() -> Bool
+pub fn BEExportOptions::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEExportOptions::resolve_instance_method_available() -> Bool
+pub fn BEExportOptions::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BEExportOptions::set_version_available() -> Bool
+pub fn BEExportOptions::static_class() -> @Objc2Runtime.Class?
+pub fn BEExportOptions::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn BEExportOptions::superclass_available() -> Bool
+pub fn BEExportOptions::supports_secure_coding() -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEExportOptions::supports_secure_coding_available() -> Bool
+pub fn BEExportOptions::tap(Self, (Self) -> Unit) -> Self
+pub fn BEExportOptions::to_string(Self) -> String
+pub fn BEExportOptions::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEExportOptions::use_stored_accessor_available() -> Bool
+pub fn BEExportOptions::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn BEExportOptions::version_available() -> Bool
+pub impl Eq for BEExportOptions
+pub impl Hash for BEExportOptions
+pub impl Show for BEExportOptions
+pub impl IsBEExportOptions for BEExportOptions
+pub impl @Foundation.IsNSObject for BEExportOptions
+pub impl @Objc2Runtime.ObjCObject for BEExportOptions
+
+pub struct BEImportMetadata(@Objc2Runtime.Object)
+pub fn BEImportMetadata::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEImportMetadata::access_instance_variables_directly_available() -> Bool
+pub fn BEImportMetadata::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn BEImportMetadata::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn BEImportMetadata::alloc_available() -> Bool
+pub fn BEImportMetadata::as_beimportmetadata(Self) -> Self
+pub fn BEImportMetadata::as_nsobject(Self) -> @Foundation.NSObject
+pub fn BEImportMetadata::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn BEImportMetadata::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] BEImportMetadata::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEImportMetadata::automatically_notifies_observers_for_key_available() -> Bool
+pub fn BEImportMetadata::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BEImportMetadata::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn BEImportMetadata::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BEImportMetadata::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] BEImportMetadata::cast(S) -> Self?
+pub fn BEImportMetadata::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn BEImportMetadata::class_available() -> Bool
+pub fn BEImportMetadata::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn BEImportMetadata::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn BEImportMetadata::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn BEImportMetadata::class_for_keyed_unarchiver_available() -> Bool
+pub fn BEImportMetadata::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEImportMetadata::conforms_to_protocol_available() -> Bool
+pub fn BEImportMetadata::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn BEImportMetadata::debug_description_available() -> Bool
+pub fn BEImportMetadata::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn BEImportMetadata::description_available() -> Bool
+pub fn BEImportMetadata::equal(Self, Self) -> Bool
+pub fn BEImportMetadata::from_object(@Objc2Runtime.Object) -> Self
+pub fn BEImportMetadata::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn BEImportMetadata::hash_available() -> Bool
+pub fn BEImportMetadata::hash_combine(Self, Hasher) -> Unit
+pub fn BEImportMetadata::init_with_support_for_import_from_files(Self, Bool) -> Self raise @Objc2Runtime.CocoaError
+pub fn BEImportMetadata::init_with_support_for_import_from_files_available() -> Bool
+pub fn BEImportMetadata::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn BEImportMetadata::initialize_available() -> Bool
+pub fn BEImportMetadata::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn BEImportMetadata::instance_method_signature_for_selector_available() -> Bool
+pub fn BEImportMetadata::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEImportMetadata::instances_respond_to_selector_available() -> Bool
+pub fn BEImportMetadata::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEImportMetadata::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] BEImportMetadata::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn BEImportMetadata::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn BEImportMetadata::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn BEImportMetadata::load_available() -> Bool
+pub fn BEImportMetadata::not_equal(Self, Self) -> Bool
+pub fn BEImportMetadata::output(Self, &Logger) -> Unit
+pub fn BEImportMetadata::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEImportMetadata::resolve_class_method_available() -> Bool
+pub fn BEImportMetadata::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEImportMetadata::resolve_instance_method_available() -> Bool
+pub fn BEImportMetadata::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BEImportMetadata::set_version_available() -> Bool
+pub fn BEImportMetadata::static_class() -> @Objc2Runtime.Class?
+pub fn BEImportMetadata::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn BEImportMetadata::superclass_available() -> Bool
+pub fn BEImportMetadata::support_import_from_files(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEImportMetadata::support_import_from_files_available() -> Bool
+pub fn BEImportMetadata::supports_secure_coding() -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEImportMetadata::supports_secure_coding_available() -> Bool
+pub fn BEImportMetadata::tap(Self, (Self) -> Unit) -> Self
+pub fn BEImportMetadata::to_string(Self) -> String
+pub fn BEImportMetadata::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEImportMetadata::use_stored_accessor_available() -> Bool
+pub fn BEImportMetadata::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn BEImportMetadata::version_available() -> Bool
+pub impl Eq for BEImportMetadata
+pub impl Hash for BEImportMetadata
+pub impl Show for BEImportMetadata
+pub impl IsBEImportMetadata for BEImportMetadata
+pub impl @Foundation.IsNSObject for BEImportMetadata
+pub impl @Objc2Runtime.ObjCObject for BEImportMetadata
+
+pub struct BEImportOptions(@Objc2Runtime.Object)
+pub fn BEImportOptions::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEImportOptions::access_instance_variables_directly_available() -> Bool
+pub fn BEImportOptions::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn BEImportOptions::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn BEImportOptions::alloc_available() -> Bool
+pub fn BEImportOptions::as_beimportoptions(Self) -> Self
+pub fn BEImportOptions::as_nsobject(Self) -> @Foundation.NSObject
+pub fn BEImportOptions::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn BEImportOptions::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] BEImportOptions::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEImportOptions::automatically_notifies_observers_for_key_available() -> Bool
+pub fn BEImportOptions::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BEImportOptions::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn BEImportOptions::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BEImportOptions::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] BEImportOptions::cast(S) -> Self?
+pub fn BEImportOptions::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn BEImportOptions::class_available() -> Bool
+pub fn BEImportOptions::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn BEImportOptions::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn BEImportOptions::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn BEImportOptions::class_for_keyed_unarchiver_available() -> Bool
+pub fn BEImportOptions::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEImportOptions::conforms_to_protocol_available() -> Bool
+pub fn BEImportOptions::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn BEImportOptions::debug_description_available() -> Bool
+pub fn BEImportOptions::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn BEImportOptions::description_available() -> Bool
+pub fn BEImportOptions::equal(Self, Self) -> Bool
+pub fn BEImportOptions::from_object(@Objc2Runtime.Object) -> Self
+pub fn BEImportOptions::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn BEImportOptions::hash_available() -> Bool
+pub fn BEImportOptions::hash_combine(Self, Hasher) -> Unit
+pub fn BEImportOptions::import_from_files(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEImportOptions::import_from_files_available() -> Bool
+pub fn BEImportOptions::init_with_import_from_files(Self, Bool) -> Self raise @Objc2Runtime.CocoaError
+pub fn BEImportOptions::init_with_import_from_files_available() -> Bool
+pub fn BEImportOptions::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn BEImportOptions::initialize_available() -> Bool
+pub fn BEImportOptions::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn BEImportOptions::instance_method_signature_for_selector_available() -> Bool
+pub fn BEImportOptions::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEImportOptions::instances_respond_to_selector_available() -> Bool
+pub fn BEImportOptions::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEImportOptions::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] BEImportOptions::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn BEImportOptions::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn BEImportOptions::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn BEImportOptions::load_available() -> Bool
+pub fn BEImportOptions::not_equal(Self, Self) -> Bool
+pub fn BEImportOptions::output(Self, &Logger) -> Unit
+pub fn BEImportOptions::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEImportOptions::resolve_class_method_available() -> Bool
+pub fn BEImportOptions::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEImportOptions::resolve_instance_method_available() -> Bool
+pub fn BEImportOptions::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BEImportOptions::set_version_available() -> Bool
+pub fn BEImportOptions::static_class() -> @Objc2Runtime.Class?
+pub fn BEImportOptions::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn BEImportOptions::superclass_available() -> Bool
+pub fn BEImportOptions::supports_secure_coding() -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEImportOptions::supports_secure_coding_available() -> Bool
+pub fn BEImportOptions::tap(Self, (Self) -> Unit) -> Self
+pub fn BEImportOptions::to_string(Self) -> String
+pub fn BEImportOptions::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn BEImportOptions::use_stored_accessor_available() -> Bool
+pub fn BEImportOptions::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn BEImportOptions::version_available() -> Bool
+pub impl Eq for BEImportOptions
+pub impl Hash for BEImportOptions
+pub impl Show for BEImportOptions
+pub impl IsBEImportOptions for BEImportOptions
+pub impl @Foundation.IsNSObject for BEImportOptions
+pub impl @Objc2Runtime.ObjCObject for BEImportOptions
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsBEAvailability {
+  fn as_beavailability(Self) -> BEAvailability
+}
+
+pub(open) trait IsBEBrowserContentFilter {
+  fn as_bebrowsercontentfilter(Self) -> BEBrowserContentFilter
+}
+
+pub(open) trait IsBEBrowserData {
+  fn as_bebrowserdata(Self) -> BEBrowserData
+}
+
+pub(open) trait IsBEBrowserDataBookmark {
+  fn as_bebrowserdatabookmark(Self) -> BEBrowserDataBookmark
+}
+
+pub(open) trait IsBEBrowserDataExportManager {
+  fn as_bebrowserdataexportmanager(Self) -> BEBrowserDataExportManager
+}
+
+pub(open) trait IsBEBrowserDataExtension {
+  fn as_bebrowserdataextension(Self) -> BEBrowserDataExtension
+}
+
+pub(open) trait IsBEBrowserDataHistoryVisit {
+  fn as_bebrowserdatahistoryvisit(Self) -> BEBrowserDataHistoryVisit
+}
+
+pub(open) trait IsBEBrowserDataImportManager {
+  fn as_bebrowserdataimportmanager(Self) -> BEBrowserDataImportManager
+}
+
+pub(open) trait IsBEBrowserDataReadingListItem {
+  fn as_bebrowserdatareadinglistitem(Self) -> BEBrowserDataReadingListItem
+}
+
+pub(open) trait IsBEExportMetadata {
+  fn as_beexportmetadata(Self) -> BEExportMetadata
+}
+
+pub(open) trait IsBEExportOptions {
+  fn as_beexportoptions(Self) -> BEExportOptions
+}
+
+pub(open) trait IsBEImportMetadata {
+  fn as_beimportmetadata(Self) -> BEImportMetadata
+}
+
+pub(open) trait IsBEImportOptions {
+  fn as_beimportoptions(Self) -> BEImportOptions
+}

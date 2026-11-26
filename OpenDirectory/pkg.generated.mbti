@@ -1,0 +1,2223 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/OpenDirectory"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/objc2/CoreFoundation",
+  "opraying/objc2/Dispatch",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Objc2Runtime",
+  "opraying/objc2/SecurityFoundation",
+}
+
+// Values
+pub const ODPacketEncryptionAllow : UInt32 = 1
+
+pub const ODPacketEncryptionDisabled : UInt32 = 0
+
+pub const ODPacketEncryptionRequired : UInt32 = 2
+
+pub const ODPacketEncryptionSSL : UInt32 = 3
+
+pub const ODPacketSigningAllow : UInt32 = 1
+
+pub const ODPacketSigningDisabled : UInt32 = 0
+
+pub const ODPacketSigningRequired : UInt32 = 2
+
+pub fn adopt_odcontextref(ODContextRef) -> ODContextRef?
+
+pub fn adopt_odcontextref_retained(ODContextRef) -> @Objc2Runtime.CFRetained[ODContextRef]?
+
+pub fn adopt_odnoderef(ODNodeRef) -> ODNodeRef?
+
+pub fn adopt_odnoderef_retained(ODNodeRef) -> @Objc2Runtime.CFRetained[ODNodeRef]?
+
+pub fn adopt_odqueryref(ODQueryRef) -> ODQueryRef?
+
+pub fn adopt_odqueryref_retained(ODQueryRef) -> @Objc2Runtime.CFRetained[ODQueryRef]?
+
+pub fn adopt_odrecordref(ODRecordRef) -> ODRecordRef?
+
+pub fn adopt_odrecordref_retained(ODRecordRef) -> @Objc2Runtime.CFRetained[ODRecordRef]?
+
+pub fn adopt_odsessionref(ODSessionRef) -> ODSessionRef?
+
+pub fn adopt_odsessionref_retained(ODSessionRef) -> @Objc2Runtime.CFRetained[ODSessionRef]?
+
+pub let kODErrorCredentialsAccountDisabled : UInt32
+
+pub let kODErrorCredentialsAccountExpired : UInt32
+
+pub let kODErrorCredentialsAccountInactive : UInt32
+
+pub let kODErrorCredentialsAccountLocked : UInt32
+
+pub let kODErrorCredentialsAccountNotFound : UInt32
+
+pub let kODErrorCredentialsAccountTemporarilyLocked : UInt32
+
+pub let kODErrorCredentialsContactMaster : UInt32
+
+pub let kODErrorCredentialsContactPrimary : UInt32
+
+pub let kODErrorCredentialsInvalid : UInt32
+
+pub let kODErrorCredentialsInvalidComputer : UInt32
+
+pub let kODErrorCredentialsInvalidLogonHours : UInt32
+
+pub let kODErrorCredentialsMethodNotSupported : UInt32
+
+pub let kODErrorCredentialsNotAuthorized : UInt32
+
+pub let kODErrorCredentialsOperationFailed : UInt32
+
+pub let kODErrorCredentialsParameterError : UInt32
+
+pub let kODErrorCredentialsPasswordChangeRequired : UInt32
+
+pub let kODErrorCredentialsPasswordChangeTooSoon : UInt32
+
+pub let kODErrorCredentialsPasswordExpired : UInt32
+
+pub let kODErrorCredentialsPasswordNeedsDigit : UInt32
+
+pub let kODErrorCredentialsPasswordNeedsLetter : UInt32
+
+pub let kODErrorCredentialsPasswordQualityFailed : UInt32
+
+pub let kODErrorCredentialsPasswordTooLong : UInt32
+
+pub let kODErrorCredentialsPasswordTooShort : UInt32
+
+pub let kODErrorCredentialsPasswordUnrecoverable : UInt32
+
+pub let kODErrorCredentialsServerCommunicationError : UInt32
+
+pub let kODErrorCredentialsServerError : UInt32
+
+pub let kODErrorCredentialsServerNotFound : UInt32
+
+pub let kODErrorCredentialsServerTimeout : UInt32
+
+pub let kODErrorCredentialsServerUnreachable : UInt32
+
+pub let kODErrorDaemonError : UInt32
+
+pub let kODErrorNodeConnectionFailed : UInt32
+
+pub let kODErrorNodeDisabled : UInt32
+
+pub let kODErrorNodeUnknownHost : UInt32
+
+pub let kODErrorNodeUnknownName : UInt32
+
+pub let kODErrorNodeUnknownType : UInt32
+
+pub let kODErrorPluginError : UInt32
+
+pub let kODErrorPluginOperationNotSupported : UInt32
+
+pub let kODErrorPluginOperationTimeout : UInt32
+
+pub let kODErrorPolicyOutOfRange : UInt32
+
+pub let kODErrorPolicyUnsupported : UInt32
+
+pub let kODErrorQueryInvalidMatchType : UInt32
+
+pub let kODErrorQuerySynchronize : UInt32
+
+pub let kODErrorQueryTimeout : UInt32
+
+pub let kODErrorQueryUnsupportedMatchType : UInt32
+
+pub let kODErrorRecordAlreadyExists : UInt32
+
+pub let kODErrorRecordAttributeNotFound : UInt32
+
+pub let kODErrorRecordAttributeUnknownType : UInt32
+
+pub let kODErrorRecordAttributeValueNotFound : UInt32
+
+pub let kODErrorRecordAttributeValueSchemaError : UInt32
+
+pub let kODErrorRecordInvalidType : UInt32
+
+pub let kODErrorRecordNoLongerExists : UInt32
+
+pub let kODErrorRecordParameterError : UInt32
+
+pub let kODErrorRecordPermissionError : UInt32
+
+pub let kODErrorRecordReadOnlyNode : UInt32
+
+pub let kODErrorRecordTypeDisabled : UInt32
+
+pub let kODErrorSessionDaemonNotRunning : UInt32
+
+pub let kODErrorSessionDaemonRefused : UInt32
+
+pub let kODErrorSessionLocalOnlyDaemonInUse : UInt32
+
+pub let kODErrorSessionNormalDaemonInUse : UInt32
+
+pub let kODErrorSessionProxyCommunicationError : UInt32
+
+pub let kODErrorSessionProxyIPUnreachable : UInt32
+
+pub let kODErrorSessionProxyUnknownHost : UInt32
+
+pub let kODErrorSessionProxyVersionMismatch : UInt32
+
+pub let kODErrorSuccess : UInt32
+
+pub let kODExpirationTimeExpired : Int32
+
+pub let kODExpirationTimeNeverExpires : Int32
+
+pub let kODMatchAny : UInt32
+
+pub let kODMatchBeginsWith : UInt32
+
+pub let kODMatchContains : UInt32
+
+pub let kODMatchEndsWith : UInt32
+
+pub let kODMatchEqualTo : UInt32
+
+pub let kODMatchGreaterThan : UInt32
+
+pub let kODMatchInsensitiveBeginsWith : UInt32
+
+pub let kODMatchInsensitiveContains : UInt32
+
+pub let kODMatchInsensitiveEndsWith : UInt32
+
+pub let kODMatchInsensitiveEqualTo : UInt32
+
+pub let kODMatchLessThan : UInt32
+
+pub let kODNodeTypeAuthentication : UInt32
+
+pub let kODNodeTypeConfigure : UInt32
+
+pub let kODNodeTypeContacts : UInt32
+
+pub let kODNodeTypeLocalNodes : UInt32
+
+pub let kODNodeTypeNetwork : UInt32
+
+pub fn k_od_attribute_type_access_control_entry() -> String?
+
+pub fn k_od_attribute_type_address_line1() -> String?
+
+pub fn k_od_attribute_type_address_line2() -> String?
+
+pub fn k_od_attribute_type_address_line3() -> String?
+
+pub fn k_od_attribute_type_admin_limits() -> String?
+
+pub fn k_od_attribute_type_advertised_services() -> String?
+
+pub fn k_od_attribute_type_alias() -> String?
+
+pub fn k_od_attribute_type_all_attributes() -> String?
+
+pub fn k_od_attribute_type_all_types() -> String?
+
+pub fn k_od_attribute_type_alt_security_identities() -> String?
+
+pub fn k_od_attribute_type_area_code() -> String?
+
+pub fn k_od_attribute_type_attr_list_ref_count() -> String?
+
+pub fn k_od_attribute_type_attr_list_refs() -> String?
+
+pub fn k_od_attribute_type_attr_list_value_ref_count() -> String?
+
+pub fn k_od_attribute_type_attr_list_value_refs() -> String?
+
+pub fn k_od_attribute_type_auth_credential() -> String?
+
+pub fn k_od_attribute_type_auth_method() -> String?
+
+pub fn k_od_attribute_type_authentication_authority() -> String?
+
+pub fn k_od_attribute_type_authentication_hint() -> String?
+
+pub fn k_od_attribute_type_authority_revocation_list() -> String?
+
+pub fn k_od_attribute_type_automatic_search_path() -> String?
+
+pub fn k_od_attribute_type_automount_information() -> String?
+
+pub fn k_od_attribute_type_birthday() -> String?
+
+pub fn k_od_attribute_type_boot_params() -> String?
+
+pub fn k_od_attribute_type_build_version() -> String?
+
+pub fn k_od_attribute_type_building() -> String?
+
+pub fn k_od_attribute_type_ca_certificate() -> String?
+
+pub fn k_od_attribute_type_capacity() -> String?
+
+pub fn k_od_attribute_type_certificate_revocation_list() -> String?
+
+pub fn k_od_attribute_type_city() -> String?
+
+pub fn k_od_attribute_type_comment() -> String?
+
+pub fn k_od_attribute_type_company() -> String?
+
+pub fn k_od_attribute_type_computers() -> String?
+
+pub fn k_od_attribute_type_config_available() -> String?
+
+pub fn k_od_attribute_type_config_file() -> String?
+
+pub fn k_od_attribute_type_contact_guid() -> String?
+
+pub fn k_od_attribute_type_contact_person() -> String?
+
+pub fn k_od_attribute_type_copy_timestamp() -> String?
+
+pub fn k_od_attribute_type_core_fw_version() -> String?
+
+pub fn k_od_attribute_type_country() -> String?
+
+pub fn k_od_attribute_type_creation_timestamp() -> String?
+
+pub fn k_od_attribute_type_cross_certificate_pair() -> String?
+
+pub fn k_od_attribute_type_custom_search_path() -> String?
+
+pub fn k_od_attribute_type_data_stamp() -> String?
+
+pub fn k_od_attribute_type_date_record_created() -> String?
+
+pub fn k_od_attribute_type_department() -> String?
+
+pub fn k_od_attribute_type_dir_ref_count() -> String?
+
+pub fn k_od_attribute_type_dir_refs() -> String?
+
+pub fn k_od_attribute_type_dns_domain() -> String?
+
+pub fn k_od_attribute_type_dns_name() -> String?
+
+pub fn k_od_attribute_type_dns_name_server() -> String?
+
+pub fn k_od_attribute_type_e_mail_address() -> String?
+
+pub fn k_od_attribute_type_e_mail_contacts() -> String?
+
+pub fn k_od_attribute_type_e_net_address() -> String?
+
+pub fn k_od_attribute_type_expire() -> String?
+
+pub fn k_od_attribute_type_fax_number() -> String?
+
+pub fn k_od_attribute_type_first_name() -> String?
+
+pub fn k_od_attribute_type_full_name() -> String?
+
+pub fn k_od_attribute_type_functional_state() -> String?
+
+pub fn k_od_attribute_type_fw_version() -> String?
+
+pub fn k_od_attribute_type_group() -> String?
+
+pub fn k_od_attribute_type_group_members() -> String?
+
+pub fn k_od_attribute_type_group_membership() -> String?
+
+pub fn k_od_attribute_type_group_services() -> String?
+
+pub fn k_od_attribute_type_guid() -> String?
+
+pub fn k_od_attribute_type_hardware_uuid() -> String?
+
+pub fn k_od_attribute_type_home_directory() -> String?
+
+pub fn k_od_attribute_type_home_directory_quota() -> String?
+
+pub fn k_od_attribute_type_home_directory_soft_quota() -> String?
+
+pub fn k_od_attribute_type_home_loc_owner() -> String?
+
+pub fn k_od_attribute_type_home_phone_number() -> String?
+
+pub fn k_od_attribute_type_html() -> String?
+
+pub fn k_od_attribute_type_i_pv6_address() -> String?
+
+pub fn k_od_attribute_type_im_handle() -> String?
+
+pub fn k_od_attribute_type_internet_alias() -> String?
+
+pub fn k_od_attribute_type_ip_address() -> String?
+
+pub fn k_od_attribute_type_ip_address_and_e_net_address() -> String?
+
+pub fn k_od_attribute_type_job_title() -> String?
+
+pub fn k_od_attribute_type_jpeg_photo() -> String?
+
+pub fn k_od_attribute_type_kdc_auth_key() -> String?
+
+pub fn k_od_attribute_type_kdc_config_data() -> String?
+
+pub fn k_od_attribute_type_kerberos_realm() -> String?
+
+pub fn k_od_attribute_type_kerberos_services() -> String?
+
+pub fn k_od_attribute_type_keywords() -> String?
+
+pub fn k_od_attribute_type_last_name() -> String?
+
+pub fn k_od_attribute_type_ldap_read_replicas() -> String?
+
+pub fn k_od_attribute_type_ldap_search_base_suffix() -> String?
+
+pub fn k_od_attribute_type_ldap_write_replicas() -> String?
+
+pub fn k_od_attribute_type_local_only_search_path() -> String?
+
+pub fn k_od_attribute_type_locale_relay() -> String?
+
+pub fn k_od_attribute_type_locale_subnets() -> String?
+
+pub fn k_od_attribute_type_location() -> String?
+
+pub fn k_od_attribute_type_mail_attribute() -> String?
+
+pub fn k_od_attribute_type_map_coordinates() -> String?
+
+pub fn k_od_attribute_type_map_guid() -> String?
+
+pub fn k_od_attribute_type_map_uri() -> String?
+
+pub fn k_od_attribute_type_mcx_flags() -> String?
+
+pub fn k_od_attribute_type_mcx_settings() -> String?
+
+pub fn k_od_attribute_type_meta_ambiguous_name() -> String?
+
+pub fn k_od_attribute_type_meta_augmented_attributes() -> String?
+
+pub fn k_od_attribute_type_meta_automount_map() -> String?
+
+pub fn k_od_attribute_type_meta_node_location() -> String?
+
+pub fn k_od_attribute_type_meta_record_name() -> String?
+
+pub fn k_od_attribute_type_middle_name() -> String?
+
+pub fn k_od_attribute_type_mime() -> String?
+
+pub fn k_od_attribute_type_mobile_number() -> String?
+
+pub fn k_od_attribute_type_modification_timestamp() -> String?
+
+pub fn k_od_attribute_type_name_prefix() -> String?
+
+pub fn k_od_attribute_type_name_suffix() -> String?
+
+pub fn k_od_attribute_type_native_only() -> String?
+
+pub fn k_od_attribute_type_nested_groups() -> String?
+
+pub fn k_od_attribute_type_net_group_triplet() -> String?
+
+pub fn k_od_attribute_type_net_groups() -> String?
+
+pub fn k_od_attribute_type_network_interfaces() -> String?
+
+pub fn k_od_attribute_type_network_number() -> String?
+
+pub fn k_od_attribute_type_nfs_home_directory() -> String?
+
+pub fn k_od_attribute_type_nick_name() -> String?
+
+pub fn k_od_attribute_type_node_options() -> String?
+
+pub fn k_od_attribute_type_node_path() -> String?
+
+pub fn k_od_attribute_type_node_ref_count() -> String?
+
+pub fn k_od_attribute_type_node_refs() -> String?
+
+pub fn k_od_attribute_type_node_sasl_realm() -> String?
+
+pub fn k_od_attribute_type_note() -> String?
+
+pub fn k_od_attribute_type_nt_domain_computer_account() -> String?
+
+pub fn k_od_attribute_type_num_table_list() -> String?
+
+pub fn k_od_attribute_type_operating_system() -> String?
+
+pub fn k_od_attribute_type_operating_system_version() -> String?
+
+pub fn k_od_attribute_type_organization_info() -> String?
+
+pub fn k_od_attribute_type_organization_name() -> String?
+
+pub fn k_od_attribute_type_original_home_directory() -> String?
+
+pub fn k_od_attribute_type_original_nfs_home_directory() -> String?
+
+pub fn k_od_attribute_type_original_node_name() -> String?
+
+pub fn k_od_attribute_type_owner() -> String?
+
+pub fn k_od_attribute_type_owner_guid() -> String?
+
+pub fn k_od_attribute_type_pager_number() -> String?
+
+pub fn k_od_attribute_type_parent_locales() -> String?
+
+pub fn k_od_attribute_type_password() -> String?
+
+pub fn k_od_attribute_type_password_plus() -> String?
+
+pub fn k_od_attribute_type_password_policy_options() -> String?
+
+pub fn k_od_attribute_type_password_server_list() -> String?
+
+pub fn k_od_attribute_type_password_server_location() -> String?
+
+pub fn k_od_attribute_type_pgp_public_key() -> String?
+
+pub fn k_od_attribute_type_phone_contacts() -> String?
+
+pub fn k_od_attribute_type_phone_number() -> String?
+
+pub fn k_od_attribute_type_picture() -> String?
+
+pub fn k_od_attribute_type_pid_value() -> String?
+
+pub fn k_od_attribute_type_plug_in_info() -> String?
+
+pub fn k_od_attribute_type_plugin_index() -> String?
+
+pub fn k_od_attribute_type_port() -> String?
+
+pub fn k_od_attribute_type_postal_address() -> String?
+
+pub fn k_od_attribute_type_postal_address_contacts() -> String?
+
+pub fn k_od_attribute_type_postal_code() -> String?
+
+pub fn k_od_attribute_type_preset_user_is_admin() -> String?
+
+pub fn k_od_attribute_type_primary_computer_guid() -> String?
+
+pub fn k_od_attribute_type_primary_computer_list() -> String?
+
+pub fn k_od_attribute_type_primary_group_id() -> String?
+
+pub fn k_od_attribute_type_primary_locale() -> String?
+
+pub fn k_od_attribute_type_primary_nt_domain() -> String?
+
+pub fn k_od_attribute_type_print_service_info_text() -> String?
+
+pub fn k_od_attribute_type_print_service_info_xml() -> String?
+
+pub fn k_od_attribute_type_print_service_user_data() -> String?
+
+pub fn k_od_attribute_type_printer1284_device_id() -> String?
+
+pub fn k_od_attribute_type_printer_lpr_host() -> String?
+
+pub fn k_od_attribute_type_printer_lpr_queue() -> String?
+
+pub fn k_od_attribute_type_printer_make_and_model() -> String?
+
+pub fn k_od_attribute_type_printer_type() -> String?
+
+pub fn k_od_attribute_type_printer_uri() -> String?
+
+pub fn k_od_attribute_type_printer_xri_supported() -> String?
+
+pub fn k_od_attribute_type_process_name() -> String?
+
+pub fn k_od_attribute_type_profiles() -> String?
+
+pub fn k_od_attribute_type_profiles_timestamp() -> String?
+
+pub fn k_od_attribute_type_protocol_number() -> String?
+
+pub fn k_od_attribute_type_protocols() -> String?
+
+pub fn k_od_attribute_type_pwd_aging_policy() -> String?
+
+pub fn k_od_attribute_type_read_only_node() -> String?
+
+pub fn k_od_attribute_type_real_user_id() -> String?
+
+pub fn k_od_attribute_type_rec_ref_count() -> String?
+
+pub fn k_od_attribute_type_rec_refs() -> String?
+
+pub fn k_od_attribute_type_record_name() -> String?
+
+pub fn k_od_attribute_type_record_type() -> String?
+
+pub fn k_od_attribute_type_relationships() -> String?
+
+pub fn k_od_attribute_type_relative_dn_prefix() -> String?
+
+pub fn k_od_attribute_type_resource_info() -> String?
+
+pub fn k_od_attribute_type_resource_type() -> String?
+
+pub fn k_od_attribute_type_rpc_number() -> String?
+
+pub fn k_od_attribute_type_schema() -> String?
+
+pub fn k_od_attribute_type_search_path() -> String?
+
+pub fn k_od_attribute_type_search_policy() -> String?
+
+pub fn k_od_attribute_type_service_type() -> String?
+
+pub fn k_od_attribute_type_services_locator() -> String?
+
+pub fn k_od_attribute_type_setup_advertising() -> String?
+
+pub fn k_od_attribute_type_setup_auto_register() -> String?
+
+pub fn k_od_attribute_type_setup_location() -> String?
+
+pub fn k_od_attribute_type_setup_occupation() -> String?
+
+pub fn k_od_attribute_type_smb_acct_flags() -> String?
+
+pub fn k_od_attribute_type_smb_group_rid() -> String?
+
+pub fn k_od_attribute_type_smb_home() -> String?
+
+pub fn k_od_attribute_type_smb_home_drive() -> String?
+
+pub fn k_od_attribute_type_smb_kickoff_time() -> String?
+
+pub fn k_od_attribute_type_smb_logoff_time() -> String?
+
+pub fn k_od_attribute_type_smb_logon_time() -> String?
+
+pub fn k_od_attribute_type_smb_primary_group_sid() -> String?
+
+pub fn k_od_attribute_type_smb_profile_path() -> String?
+
+pub fn k_od_attribute_type_smb_script_path() -> String?
+
+pub fn k_od_attribute_type_smb_user_workstations() -> String?
+
+pub fn k_od_attribute_type_smbpwd_last_set() -> String?
+
+pub fn k_od_attribute_type_smbrid() -> String?
+
+pub fn k_od_attribute_type_smbsid() -> String?
+
+pub fn k_od_attribute_type_standard_only() -> String?
+
+pub fn k_od_attribute_type_state() -> String?
+
+pub fn k_od_attribute_type_street() -> String?
+
+pub fn k_od_attribute_type_sub_nodes() -> String?
+
+pub fn k_od_attribute_type_time_package() -> String?
+
+pub fn k_od_attribute_type_time_to_live() -> String?
+
+pub fn k_od_attribute_type_total_ref_count() -> String?
+
+pub fn k_od_attribute_type_total_size() -> String?
+
+pub fn k_od_attribute_type_trust_information() -> String?
+
+pub fn k_od_attribute_type_unique_id() -> String?
+
+pub fn k_od_attribute_type_url() -> String?
+
+pub fn k_od_attribute_type_user_certificate() -> String?
+
+pub fn k_od_attribute_type_user_pkcs12_data() -> String?
+
+pub fn k_od_attribute_type_user_shell() -> String?
+
+pub fn k_od_attribute_type_user_smime_certificate() -> String?
+
+pub fn k_od_attribute_type_version() -> String?
+
+pub fn k_od_attribute_type_vfs_dump_freq() -> String?
+
+pub fn k_od_attribute_type_vfs_link_dir() -> String?
+
+pub fn k_od_attribute_type_vfs_opts() -> String?
+
+pub fn k_od_attribute_type_vfs_pass_no() -> String?
+
+pub fn k_od_attribute_type_vfs_type() -> String?
+
+pub fn k_od_attribute_type_weblog_uri() -> String?
+
+pub fn k_od_attribute_type_xml_plist() -> String?
+
+pub fn k_od_authentication_type2_way_random() -> String?
+
+pub fn k_od_authentication_type2_way_random_change_passwd() -> String?
+
+pub fn k_od_authentication_type_apop() -> String?
+
+pub fn k_od_authentication_type_change_passwd() -> String?
+
+pub fn k_od_authentication_type_clear_text() -> String?
+
+pub fn k_od_authentication_type_clear_text_read_only() -> String?
+
+pub fn k_od_authentication_type_cram_md5() -> String?
+
+pub fn k_od_authentication_type_crypt() -> String?
+
+pub fn k_od_authentication_type_delete_user() -> String?
+
+pub fn k_od_authentication_type_digest_md5() -> String?
+
+pub fn k_od_authentication_type_get_effective_policy() -> String?
+
+pub fn k_od_authentication_type_get_global_policy() -> String?
+
+pub fn k_od_authentication_type_get_kerberos_principal() -> String?
+
+pub fn k_od_authentication_type_get_policy() -> String?
+
+pub fn k_od_authentication_type_get_user_data() -> String?
+
+pub fn k_od_authentication_type_get_user_name() -> String?
+
+pub fn k_od_authentication_type_kerberos_tickets() -> String?
+
+pub fn k_od_authentication_type_mppe_master_keys() -> String?
+
+pub fn k_od_authentication_type_mppe_primary_keys() -> String?
+
+pub fn k_od_authentication_type_mschap2() -> String?
+
+pub fn k_od_authentication_type_new_user() -> String?
+
+pub fn k_od_authentication_type_new_user_with_policy() -> String?
+
+pub fn k_od_authentication_type_node_native_clear_text_ok() -> String?
+
+pub fn k_od_authentication_type_node_native_no_clear_text() -> String?
+
+pub fn k_od_authentication_type_ntl_mv2() -> String?
+
+pub fn k_od_authentication_type_ntl_mv2_with_session_key() -> String?
+
+pub fn k_od_authentication_type_read_secure_hash() -> String?
+
+pub fn k_od_authentication_type_secure_hash() -> String?
+
+pub fn k_od_authentication_type_set_certificate_hash_as_current() -> String?
+
+pub fn k_od_authentication_type_set_global_policy() -> String?
+
+pub fn k_od_authentication_type_set_lm_hash() -> String?
+
+pub fn k_od_authentication_type_set_nt_hash() -> String?
+
+pub fn k_od_authentication_type_set_password() -> String?
+
+pub fn k_od_authentication_type_set_password_as_current() -> String?
+
+pub fn k_od_authentication_type_set_policy() -> String?
+
+pub fn k_od_authentication_type_set_policy_as_current() -> String?
+
+pub fn k_od_authentication_type_set_user_data() -> String?
+
+pub fn k_od_authentication_type_set_user_name() -> String?
+
+pub fn k_od_authentication_type_set_workstation_password() -> String?
+
+pub fn k_od_authentication_type_smb_lm_key() -> String?
+
+pub fn k_od_authentication_type_smb_nt_key() -> String?
+
+pub fn k_od_authentication_type_smb_nt_user_session_key() -> String?
+
+pub fn k_od_authentication_type_smb_nt_with_user_session_key() -> String?
+
+pub fn k_od_authentication_type_smb_workstation_credential_session_key() -> String?
+
+pub fn k_od_authentication_type_smbn_tv2_user_session_key() -> String?
+
+pub fn k_od_authentication_type_with_authorization_ref() -> String?
+
+pub fn k_od_authentication_type_write_secure_hash() -> String?
+
+pub fn k_od_back_off_seconds() -> String?
+
+pub fn k_od_error_domain_framework() -> @CoreFoundation.CFString?
+
+pub fn k_od_module_config_option_connection_idle_disconnect() -> @CoreFoundation.CFString?
+
+pub fn k_od_module_config_option_connection_setup_timeout() -> @CoreFoundation.CFString?
+
+pub fn k_od_module_config_option_man_in_the_middle() -> @CoreFoundation.CFString?
+
+pub fn k_od_module_config_option_packet_encryption() -> @CoreFoundation.CFString?
+
+pub fn k_od_module_config_option_packet_signing() -> @CoreFoundation.CFString?
+
+pub fn k_od_module_config_option_query_timeout() -> @CoreFoundation.CFString?
+
+pub fn k_od_node_options_query_skipped_subnode() -> @CoreFoundation.CFString?
+
+pub fn k_od_policy_attribute_creation_time() -> String?
+
+pub fn k_od_policy_attribute_current_date() -> String?
+
+pub fn k_od_policy_attribute_current_day_of_week() -> String?
+
+pub fn k_od_policy_attribute_current_time() -> String?
+
+pub fn k_od_policy_attribute_current_time_of_day() -> String?
+
+pub fn k_od_policy_attribute_days_until_expiration() -> String?
+
+pub fn k_od_policy_attribute_enable_at_time_of_day() -> String?
+
+pub fn k_od_policy_attribute_enable_on_date() -> String?
+
+pub fn k_od_policy_attribute_enable_on_day_of_week() -> String?
+
+pub fn k_od_policy_attribute_expires_at_time_of_day() -> String?
+
+pub fn k_od_policy_attribute_expires_every_n_days() -> String?
+
+pub fn k_od_policy_attribute_expires_on_date() -> String?
+
+pub fn k_od_policy_attribute_expires_on_day_of_week() -> String?
+
+pub fn k_od_policy_attribute_failed_authentications() -> String?
+
+pub fn k_od_policy_attribute_last_authentication_time() -> String?
+
+pub fn k_od_policy_attribute_last_failed_authentication_time() -> String?
+
+pub fn k_od_policy_attribute_last_password_change_time() -> String?
+
+pub fn k_od_policy_attribute_maximum_failed_authentications() -> String?
+
+pub fn k_od_policy_attribute_new_password_required_time() -> String?
+
+pub fn k_od_policy_attribute_password() -> String?
+
+pub fn k_od_policy_attribute_password_hashes() -> String?
+
+pub fn k_od_policy_attribute_password_history() -> String?
+
+pub fn k_od_policy_attribute_password_history_depth() -> String?
+
+pub fn k_od_policy_attribute_record_name() -> String?
+
+pub fn k_od_policy_attribute_record_type() -> String?
+
+pub fn k_od_policy_category_authentication() -> String?
+
+pub fn k_od_policy_category_password_change() -> String?
+
+pub fn k_od_policy_category_password_content() -> String?
+
+pub fn k_od_policy_key_content() -> String?
+
+pub fn k_od_policy_key_content_description() -> String?
+
+pub fn k_od_policy_key_evaluation_details() -> String?
+
+pub fn k_od_policy_key_identifier() -> String?
+
+pub fn k_od_policy_key_parameters() -> String?
+
+pub fn k_od_policy_key_policy_satisfied() -> String?
+
+pub fn k_od_policy_type_account_expires_on_date() -> String?
+
+pub fn k_od_policy_type_account_maximum_failed_logins() -> String?
+
+pub fn k_od_policy_type_account_maximum_minutes_of_non_use() -> String?
+
+pub fn k_od_policy_type_account_maximum_minutes_until_disabled() -> String?
+
+pub fn k_od_policy_type_account_minutes_until_failed_login_reset() -> String?
+
+pub fn k_od_policy_type_password_cannot_be_account_name() -> String?
+
+pub fn k_od_policy_type_password_change_required() -> String?
+
+pub fn k_od_policy_type_password_history() -> String?
+
+pub fn k_od_policy_type_password_maximum_age_in_minutes() -> String?
+
+pub fn k_od_policy_type_password_maximum_number_of_characters() -> String?
+
+pub fn k_od_policy_type_password_minimum_number_of_characters() -> String?
+
+pub fn k_od_policy_type_password_requires_alpha() -> String?
+
+pub fn k_od_policy_type_password_requires_mixed_case() -> String?
+
+pub fn k_od_policy_type_password_requires_numeric() -> String?
+
+pub fn k_od_policy_type_password_requires_symbol() -> String?
+
+pub fn k_od_policy_type_password_self_modification() -> String?
+
+pub fn k_od_record_type_afp_server() -> String?
+
+pub fn k_od_record_type_aliases() -> String?
+
+pub fn k_od_record_type_attribute_types() -> String?
+
+pub fn k_od_record_type_augments() -> String?
+
+pub fn k_od_record_type_auto_server_setup() -> String?
+
+pub fn k_od_record_type_automount() -> String?
+
+pub fn k_od_record_type_automount_map() -> String?
+
+pub fn k_od_record_type_bootp() -> String?
+
+pub fn k_od_record_type_certificate_authorities() -> String?
+
+pub fn k_od_record_type_computer_groups() -> String?
+
+pub fn k_od_record_type_computer_lists() -> String?
+
+pub fn k_od_record_type_computers() -> String?
+
+pub fn k_od_record_type_configuration() -> String?
+
+pub fn k_od_record_type_ethernets() -> String?
+
+pub fn k_od_record_type_file_maker_servers() -> String?
+
+pub fn k_od_record_type_ftp_server() -> String?
+
+pub fn k_od_record_type_groups() -> String?
+
+pub fn k_od_record_type_host_services() -> String?
+
+pub fn k_od_record_type_hosts() -> String?
+
+pub fn k_od_record_type_ldap_server() -> String?
+
+pub fn k_od_record_type_locations() -> String?
+
+pub fn k_od_record_type_mounts() -> String?
+
+pub fn k_od_record_type_net_domains() -> String?
+
+pub fn k_od_record_type_net_groups() -> String?
+
+pub fn k_od_record_type_networks() -> String?
+
+pub fn k_od_record_type_nfs() -> String?
+
+pub fn k_od_record_type_people() -> String?
+
+pub fn k_od_record_type_preset_computer_groups() -> String?
+
+pub fn k_od_record_type_preset_computer_lists() -> String?
+
+pub fn k_od_record_type_preset_computers() -> String?
+
+pub fn k_od_record_type_preset_groups() -> String?
+
+pub fn k_od_record_type_preset_users() -> String?
+
+pub fn k_od_record_type_print_service() -> String?
+
+pub fn k_od_record_type_print_service_user() -> String?
+
+pub fn k_od_record_type_printers() -> String?
+
+pub fn k_od_record_type_protocols() -> String?
+
+pub fn k_od_record_type_qts_server() -> String?
+
+pub fn k_od_record_type_query_information() -> String?
+
+pub fn k_od_record_type_record_types() -> String?
+
+pub fn k_od_record_type_resources() -> String?
+
+pub fn k_od_record_type_rpc() -> String?
+
+pub fn k_od_record_type_server() -> String?
+
+pub fn k_od_record_type_services() -> String?
+
+pub fn k_od_record_type_share_points() -> String?
+
+pub fn k_od_record_type_smb_server() -> String?
+
+pub fn k_od_record_type_users() -> String?
+
+pub fn k_od_record_type_web_server() -> String?
+
+pub fn k_od_session_default() -> ODSessionRef?
+
+pub fn k_od_session_proxy_address() -> @CoreFoundation.CFString?
+
+pub fn k_od_session_proxy_password() -> @CoreFoundation.CFString?
+
+pub fn k_od_session_proxy_port() -> @CoreFoundation.CFString?
+
+pub fn k_od_session_proxy_username() -> @CoreFoundation.CFString?
+
+pub fn null_odcontextref() -> ODContextRef
+
+pub fn null_odnoderef() -> ODNodeRef
+
+pub fn null_odqueryref() -> ODQueryRef
+
+pub fn null_odrecordref() -> ODRecordRef
+
+pub fn null_odsessionref() -> ODSessionRef
+
+pub fn od_context_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError
+
+pub fn od_context_get_type_id_available() -> Bool
+
+pub fn od_framework_error_domain() -> String?
+
+pub fn[S : @Foundation.ToNSString, S2 : @CoreFoundation.AsCFDictionary] od_node_add_account_policy(ODNodeRef, S2, S) -> Bool raise @Objc2Runtime.CocoaError
+
+pub fn od_node_add_account_policy_available() -> Bool
+
+pub fn od_node_copy_account_policies(ODNodeRef) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError
+
+pub fn od_node_copy_account_policies_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFArray] od_node_copy_details(ODNodeRef, S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError
+
+pub fn od_node_copy_details_available() -> Bool
+
+pub fn od_node_copy_policies(ODNodeRef) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError
+
+pub fn od_node_copy_policies_available() -> Bool
+
+pub fn[S : @Foundation.ToNSString, S2 : @CoreFoundation.AsCFString, S3 : @Objc2Runtime.IsCFType] od_node_copy_record(ODNodeRef, S, S2, S3) -> @Objc2Runtime.CFRetained[ODRecordRef]? raise @Objc2Runtime.CocoaError
+
+pub fn od_node_copy_record_available() -> Bool
+
+pub fn od_node_copy_subnode_names(ODNodeRef) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError
+
+pub fn od_node_copy_subnode_names_available() -> Bool
+
+pub fn[S : @Foundation.ToNSString] od_node_copy_supported_attributes(ODNodeRef, S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError
+
+pub fn od_node_copy_supported_attributes_available() -> Bool
+
+pub fn od_node_copy_supported_policies(ODNodeRef) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError
+
+pub fn od_node_copy_supported_policies_available() -> Bool
+
+pub fn od_node_copy_supported_record_types(ODNodeRef) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError
+
+pub fn od_node_copy_supported_record_types_available() -> Bool
+
+pub fn od_node_copy_unreachable_subnode_names(ODNodeRef) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError
+
+pub fn od_node_copy_unreachable_subnode_names_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType] od_node_create_copy(S, ODNodeRef) -> @Objc2Runtime.CFRetained[ODNodeRef]? raise @Objc2Runtime.CocoaError
+
+pub fn od_node_create_copy_available() -> Bool
+
+pub fn[S : @Foundation.ToNSString, S2 : @CoreFoundation.AsCFString, S3 : @CoreFoundation.AsCFDictionary] od_node_create_record(ODNodeRef, S, S2, S3) -> @Objc2Runtime.CFRetained[ODRecordRef]? raise @Objc2Runtime.CocoaError
+
+pub fn od_node_create_record_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString] od_node_create_with_name(S, ODSessionRef, S2) -> @Objc2Runtime.CFRetained[ODNodeRef]? raise @Objc2Runtime.CocoaError
+
+pub fn od_node_create_with_name_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType] od_node_create_with_node_type(S, ODSessionRef, ODNodeType) -> @Objc2Runtime.CFRetained[ODNodeRef]? raise @Objc2Runtime.CocoaError
+
+pub fn od_node_create_with_node_type_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFData] od_node_custom_call(ODNodeRef, Int64, S) -> @CoreFoundation.CFData raise @Objc2Runtime.CocoaError
+
+pub fn od_node_custom_call_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] od_node_custom_function(ODNodeRef, S, S2) -> @Objc2Runtime.CFType raise @Objc2Runtime.CocoaError
+
+pub fn od_node_custom_function_available() -> Bool
+
+pub fn od_node_get_name(ODNodeRef) -> @CoreFoundation.CFString
+
+pub fn od_node_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError
+
+pub fn od_node_get_type_id_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] od_node_password_content_check(ODNodeRef, S, S2) -> Bool raise @Objc2Runtime.CocoaError
+
+pub fn od_node_password_content_check_available() -> Bool
+
+pub fn[S : @Foundation.ToNSString, S2 : @CoreFoundation.AsCFDictionary] od_node_remove_account_policy(ODNodeRef, S2, S) -> Bool raise @Objc2Runtime.CocoaError
+
+pub fn od_node_remove_account_policy_available() -> Bool
+
+pub fn[S : @Foundation.ToNSString] od_node_remove_policy(ODNodeRef, S) -> Bool raise @Objc2Runtime.CocoaError
+
+pub fn od_node_remove_policy_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFDictionary] od_node_set_account_policies(ODNodeRef, S) -> Bool raise @Objc2Runtime.CocoaError
+
+pub fn od_node_set_account_policies_available() -> Bool
+
+pub fn[S : @Foundation.ToNSString, S2 : @CoreFoundation.AsCFString, S3 : @CoreFoundation.AsCFString] od_node_set_credentials(ODNodeRef, S, S2, S3) -> Bool raise @Objc2Runtime.CocoaError
+
+pub fn od_node_set_credentials_available() -> Bool
+
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString, S3 : @CoreFoundation.AsCFArray] od_node_set_credentials_extended(ODNodeRef, S, S2, S3) -> (@CoreFoundation.CFArray, ODContextRef) raise @Objc2Runtime.CocoaError
+
+pub fn od_node_set_credentials_extended_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] od_node_set_credentials_using_kerberos_cache(ODNodeRef, S) -> Bool raise @Objc2Runtime.CocoaError
+
+pub fn od_node_set_credentials_using_kerberos_cache_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFDictionary] od_node_set_policies(ODNodeRef, S) -> Bool raise @Objc2Runtime.CocoaError
+
+pub fn od_node_set_policies_available() -> Bool
+
+pub fn[S : @Foundation.ToNSString, S2 : @Objc2Runtime.IsCFType] od_node_set_policy(ODNodeRef, S, S2) -> Bool raise @Objc2Runtime.CocoaError
+
+pub fn od_node_set_policy_available() -> Bool
+
+pub fn od_query_copy_results(ODQueryRef, Bool) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError
+
+pub fn od_query_copy_results_available() -> Bool
+
+pub fn[S : @Foundation.ToNSString, S2 : @Objc2Runtime.IsCFType, S3 : @Objc2Runtime.IsCFType, S4 : @Objc2Runtime.IsCFType, S5 : @Objc2Runtime.IsCFType] od_query_create_with_node(S2, ODNodeRef, S3, S, UInt32, S4, S5, Int64) -> @Objc2Runtime.CFRetained[ODQueryRef]? raise @Objc2Runtime.CocoaError
+
+pub fn od_query_create_with_node_available() -> Bool
+
+pub fn[S : @Foundation.ToNSString, S2 : @Objc2Runtime.IsCFType, S3 : @Objc2Runtime.IsCFType, S4 : @Objc2Runtime.IsCFType, S5 : @Objc2Runtime.IsCFType] od_query_create_with_node_type(S2, ODNodeType, S3, S, UInt32, S4, S5, Int64) -> @Objc2Runtime.CFRetained[ODQueryRef]? raise @Objc2Runtime.CocoaError
+
+pub fn od_query_create_with_node_type_available() -> Bool
+
+pub fn od_query_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError
+
+pub fn od_query_get_type_id_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] od_query_schedule_with_run_loop(ODQueryRef, @CoreFoundation.CFRunLoop, S) -> Unit
+
+pub fn od_query_set_callback(ODQueryRef, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit
+
+pub fn od_query_set_dispatch_queue(ODQueryRef, @Dispatch.DispatchQueue) -> Unit raise @Objc2Runtime.CocoaError
+
+pub fn od_query_set_dispatch_queue_available() -> Bool
+
+pub fn od_query_synchronize(ODQueryRef) -> Unit
+
+pub fn[S : @CoreFoundation.AsCFString] od_query_unschedule_from_run_loop(ODQueryRef, @CoreFoundation.CFRunLoop, S) -> Unit
+
+pub fn[S : @Foundation.ToNSString, S2 : @CoreFoundation.AsCFDictionary] od_record_add_account_policy(ODRecordRef, S2, S) -> Bool raise @Objc2Runtime.CocoaError
+
+pub fn od_record_add_account_policy_available() -> Bool
+
+pub fn od_record_add_member(ODRecordRef, ODRecordRef) -> Bool raise @Objc2Runtime.CocoaError
+
+pub fn od_record_add_member_available() -> Bool
+
+pub fn[S : @Foundation.ToNSString, S2 : @Objc2Runtime.IsCFType] od_record_add_value(ODRecordRef, S, S2) -> Bool raise @Objc2Runtime.CocoaError
+
+pub fn od_record_add_value_available() -> Bool
+
+pub fn od_record_authentication_allowed(ODRecordRef) -> Bool raise @Objc2Runtime.CocoaError
+
+pub fn od_record_authentication_allowed_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] od_record_change_password(ODRecordRef, S, S2) -> Bool raise @Objc2Runtime.CocoaError
+
+pub fn od_record_change_password_available() -> Bool
+
+pub fn od_record_contains_member(ODRecordRef, ODRecordRef) -> Bool raise @Objc2Runtime.CocoaError
+
+pub fn od_record_contains_member_available() -> Bool
+
+pub fn od_record_copy_account_policies(ODRecordRef) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError
+
+pub fn od_record_copy_account_policies_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFArray] od_record_copy_details(ODRecordRef, S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError
+
+pub fn od_record_copy_details_available() -> Bool
+
+pub fn od_record_copy_effective_policies(ODRecordRef) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError
+
+pub fn od_record_copy_effective_policies_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType] od_record_copy_password_policy(S, ODRecordRef) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError
+
+pub fn od_record_copy_password_policy_available() -> Bool
+
+pub fn od_record_copy_policies(ODRecordRef) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError
+
+pub fn od_record_copy_policies_available() -> Bool
+
+pub fn od_record_copy_supported_policies(ODRecordRef) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError
+
+pub fn od_record_copy_supported_policies_available() -> Bool
+
+pub fn[S : @Foundation.ToNSString] od_record_copy_values(ODRecordRef, S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError
+
+pub fn od_record_copy_values_available() -> Bool
+
+pub fn od_record_delete(ODRecordRef) -> Bool raise @Objc2Runtime.CocoaError
+
+pub fn od_record_delete_available() -> Bool
+
+pub fn od_record_get_record_name(ODRecordRef) -> @CoreFoundation.CFString
+
+pub fn od_record_get_record_type(ODRecordRef) -> @CoreFoundation.CFString
+
+pub fn od_record_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError
+
+pub fn od_record_get_type_id_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] od_record_password_change_allowed(ODRecordRef, S) -> Bool raise @Objc2Runtime.CocoaError
+
+pub fn od_record_password_change_allowed_available() -> Bool
+
+pub fn[S : @Foundation.ToNSString, S2 : @CoreFoundation.AsCFDictionary] od_record_remove_account_policy(ODRecordRef, S2, S) -> Bool raise @Objc2Runtime.CocoaError
+
+pub fn od_record_remove_account_policy_available() -> Bool
+
+pub fn od_record_remove_member(ODRecordRef, ODRecordRef) -> Bool raise @Objc2Runtime.CocoaError
+
+pub fn od_record_remove_member_available() -> Bool
+
+pub fn[S : @Foundation.ToNSString] od_record_remove_policy(ODRecordRef, S) -> Bool raise @Objc2Runtime.CocoaError
+
+pub fn od_record_remove_policy_available() -> Bool
+
+pub fn[S : @Foundation.ToNSString, S2 : @Objc2Runtime.IsCFType] od_record_remove_value(ODRecordRef, S, S2) -> Bool raise @Objc2Runtime.CocoaError
+
+pub fn od_record_remove_value_available() -> Bool
+
+pub fn od_record_seconds_until_authentications_expire(ODRecordRef) -> Int64
+
+pub fn od_record_seconds_until_password_expires(ODRecordRef) -> Int64
+
+pub fn[S : @CoreFoundation.AsCFDictionary] od_record_set_account_policies(ODRecordRef, S) -> Bool raise @Objc2Runtime.CocoaError
+
+pub fn od_record_set_account_policies_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] od_record_set_node_credentials(ODRecordRef, S, S2) -> Bool raise @Objc2Runtime.CocoaError
+
+pub fn od_record_set_node_credentials_available() -> Bool
+
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString, S3 : @CoreFoundation.AsCFArray] od_record_set_node_credentials_extended(ODRecordRef, S, S2, S3) -> (@CoreFoundation.CFArray, ODContextRef) raise @Objc2Runtime.CocoaError
+
+pub fn od_record_set_node_credentials_extended_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] od_record_set_node_credentials_using_kerberos_cache(ODRecordRef, S) -> Bool raise @Objc2Runtime.CocoaError
+
+pub fn od_record_set_node_credentials_using_kerberos_cache_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFDictionary] od_record_set_policies(ODRecordRef, S) -> Bool raise @Objc2Runtime.CocoaError
+
+pub fn od_record_set_policies_available() -> Bool
+
+pub fn[S : @Foundation.ToNSString, S2 : @Objc2Runtime.IsCFType] od_record_set_policy(ODRecordRef, S, S2) -> Bool raise @Objc2Runtime.CocoaError
+
+pub fn od_record_set_policy_available() -> Bool
+
+pub fn[S : @Foundation.ToNSString, S2 : @Objc2Runtime.IsCFType] od_record_set_value(ODRecordRef, S, S2) -> Bool raise @Objc2Runtime.CocoaError
+
+pub fn od_record_set_value_available() -> Bool
+
+pub fn od_record_synchronize(ODRecordRef) -> Bool raise @Objc2Runtime.CocoaError
+
+pub fn od_record_synchronize_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] od_record_verify_password(ODRecordRef, S) -> Bool raise @Objc2Runtime.CocoaError
+
+pub fn od_record_verify_password_available() -> Bool
+
+pub fn[S : @Foundation.ToNSString, S2 : @CoreFoundation.AsCFArray] od_record_verify_password_extended(ODRecordRef, S, S2) -> (@CoreFoundation.CFArray, ODContextRef) raise @Objc2Runtime.CocoaError
+
+pub fn od_record_verify_password_extended_available() -> Bool
+
+pub fn od_record_will_authentications_expire(ODRecordRef, UInt64) -> Bool raise @Objc2Runtime.CocoaError
+
+pub fn od_record_will_authentications_expire_available() -> Bool
+
+pub fn od_record_will_password_expire(ODRecordRef, UInt64) -> Bool raise @Objc2Runtime.CocoaError
+
+pub fn od_record_will_password_expire_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType] od_session_copy_node_names(S, ODSessionRef) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError
+
+pub fn od_session_copy_node_names_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFDictionary] od_session_create(S, S2) -> @Objc2Runtime.CFRetained[ODSessionRef]? raise @Objc2Runtime.CocoaError
+
+pub fn od_session_create_available() -> Bool
+
+pub fn od_session_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError
+
+pub fn od_session_get_type_id_available() -> Bool
+
+pub fn od_session_proxy_address() -> String?
+
+pub fn od_session_proxy_password() -> String?
+
+pub fn od_session_proxy_port() -> String?
+
+pub fn od_session_proxy_username() -> String?
+
+pub fn od_trust_type_anonymous() -> String?
+
+pub fn od_trust_type_joined() -> String?
+
+pub fn od_trust_type_using_credentials() -> String?
+
+pub fn retain_odcontextref(ODContextRef) -> @Objc2Runtime.CFRetained[ODContextRef]?
+
+pub fn retain_odnoderef(ODNodeRef) -> @Objc2Runtime.CFRetained[ODNodeRef]?
+
+pub fn retain_odqueryref(ODQueryRef) -> @Objc2Runtime.CFRetained[ODQueryRef]?
+
+pub fn retain_odrecordref(ODRecordRef) -> @Objc2Runtime.CFRetained[ODRecordRef]?
+
+pub fn retain_odsessionref(ODSessionRef) -> @Objc2Runtime.CFRetained[ODSessionRef]?
+
+// Errors
+
+// Types and methods
+pub struct ODAttributeMap(@Objc2Runtime.Object)
+pub fn ODAttributeMap::access_instance_variables_directly() -> Bool
+pub fn ODAttributeMap::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn ODAttributeMap::alloc() -> Self
+pub fn ODAttributeMap::as_nsobject(Self) -> @Foundation.NSObject
+pub fn ODAttributeMap::as_object(Self) -> @Objc2Runtime.Object
+pub fn ODAttributeMap::as_odattributemap(Self) -> Self
+pub fn[S : @Foundation.ToNSString] ODAttributeMap::attribute_map_with_static_value(S) -> Self?
+pub fn[S : @Foundation.ToNSString] ODAttributeMap::attribute_map_with_value(S) -> Self?
+pub fn[S : @Foundation.ToNSString] ODAttributeMap::automatically_notifies_observers_for_key(S) -> Bool
+pub fn ODAttributeMap::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn ODAttributeMap::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] ODAttributeMap::cast(S) -> Self?
+pub fn ODAttributeMap::class() -> @Objc2Runtime.Class
+pub fn ODAttributeMap::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn ODAttributeMap::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn ODAttributeMap::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn ODAttributeMap::custom_attributes(Self) -> @Foundation.NSArray?
+pub fn ODAttributeMap::custom_query_function(Self) -> String?
+pub fn ODAttributeMap::custom_translation_function(Self) -> String?
+pub fn ODAttributeMap::debug_description() -> String?
+pub fn ODAttributeMap::description() -> String?
+pub fn ODAttributeMap::equal(Self, Self) -> Bool
+pub fn ODAttributeMap::from_object(@Objc2Runtime.Object) -> Self
+pub fn ODAttributeMap::hash() -> UInt64
+pub fn ODAttributeMap::hash_combine(Self, Hasher) -> Unit
+pub fn ODAttributeMap::init(Self) -> Self
+pub fn ODAttributeMap::initialize() -> Unit
+pub fn ODAttributeMap::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn ODAttributeMap::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn ODAttributeMap::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] ODAttributeMap::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn ODAttributeMap::load() -> Unit
+pub fn ODAttributeMap::new() -> Self
+pub fn ODAttributeMap::not_equal(Self, Self) -> Bool
+pub fn ODAttributeMap::output(Self, &Logger) -> Unit
+pub fn ODAttributeMap::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn ODAttributeMap::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn ODAttributeMap::set_custom_attributes(Self, @Foundation.NSArray) -> Unit
+pub fn[S : @Foundation.ToNSString] ODAttributeMap::set_custom_query_function(Self, S) -> Unit
+pub fn[S : @Foundation.ToNSString] ODAttributeMap::set_custom_translation_function(Self, S) -> Unit
+pub fn[S : @Foundation.ToNSString] ODAttributeMap::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn[S : @Foundation.ToNSString] ODAttributeMap::set_static_value(Self, S) -> Unit
+pub fn[S : @Foundation.ToNSString] ODAttributeMap::set_value(Self, S) -> Unit
+pub fn[S : @Foundation.ToNSString] ODAttributeMap::set_variable_substitution(Self, S) -> Unit
+pub fn ODAttributeMap::set_version(Int64) -> Unit
+pub fn ODAttributeMap::static_class() -> @Objc2Runtime.Class?
+pub fn ODAttributeMap::superclass() -> @Objc2Runtime.Class
+pub fn ODAttributeMap::tap(Self, (Self) -> Unit) -> Self
+pub fn ODAttributeMap::to_string(Self) -> String
+pub fn ODAttributeMap::use_stored_accessor() -> Bool
+pub fn ODAttributeMap::value(Self) -> String?
+pub fn ODAttributeMap::version() -> Int64
+pub impl Eq for ODAttributeMap
+pub impl Hash for ODAttributeMap
+pub impl Show for ODAttributeMap
+pub impl @Foundation.IsNSObject for ODAttributeMap
+pub impl @Objc2Runtime.ObjCObject for ODAttributeMap
+pub impl IsODAttributeMap for ODAttributeMap
+
+pub struct ODConfiguration(@Objc2Runtime.Object)
+pub fn ODConfiguration::access_instance_variables_directly() -> Bool
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString, S3 : @Foundation.ToNSString, S4 : @Foundation.ToNSString, S5 : @Foundation.ToNSString] ODConfiguration::add_trust_type(Self, S, trust_account~ : S2, trust_password~ : S3, username~ : S4, password~ : S5, join_existing~ : Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ODConfiguration::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn ODConfiguration::alloc() -> Self
+pub fn ODConfiguration::as_nsobject(Self) -> @Foundation.NSObject
+pub fn ODConfiguration::as_object(Self) -> @Objc2Runtime.Object
+pub fn ODConfiguration::as_odconfiguration(Self) -> Self
+pub fn ODConfiguration::authentication_module_entries(Self) -> @Foundation.NSArray?
+pub fn[S : @Foundation.ToNSString] ODConfiguration::automatically_notifies_observers_for_key(S) -> Bool
+pub fn ODConfiguration::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn ODConfiguration::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] ODConfiguration::cast(S) -> Self?
+pub fn ODConfiguration::class() -> @Objc2Runtime.Class
+pub fn ODConfiguration::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn ODConfiguration::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn ODConfiguration::comment(Self) -> String?
+pub fn ODConfiguration::configuration() -> Self?
+pub fn ODConfiguration::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn ODConfiguration::connection_idle_timeout_in_seconds(Self) -> Int64
+pub fn ODConfiguration::connection_setup_timeout_in_seconds(Self) -> Int64
+pub fn ODConfiguration::debug_description() -> String?
+pub fn ODConfiguration::default_mappings(Self) -> ODMappings?
+pub fn ODConfiguration::default_module_entries(Self) -> @Foundation.NSArray?
+pub fn ODConfiguration::description() -> String?
+pub fn ODConfiguration::discovery_module_entries(Self) -> @Foundation.NSArray?
+pub fn ODConfiguration::equal(Self, Self) -> Bool
+pub fn ODConfiguration::from_object(@Objc2Runtime.Object) -> Self
+pub fn ODConfiguration::general_module_entries(Self) -> @Foundation.NSArray?
+pub fn ODConfiguration::hash() -> UInt64
+pub fn ODConfiguration::hash_combine(Self, Hasher) -> Unit
+pub fn ODConfiguration::hide_registration(Self) -> Bool
+pub fn ODConfiguration::init(Self) -> Self
+pub fn ODConfiguration::initialize() -> Unit
+pub fn ODConfiguration::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn ODConfiguration::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn ODConfiguration::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] ODConfiguration::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn ODConfiguration::load() -> Unit
+pub fn ODConfiguration::man_in_the_middle_protection(Self) -> Bool
+pub fn ODConfiguration::new() -> Self
+pub fn ODConfiguration::node_name(Self) -> String?
+pub fn ODConfiguration::not_equal(Self, Self) -> Bool
+pub fn ODConfiguration::output(Self, &Logger) -> Unit
+pub fn ODConfiguration::packet_encryption(Self) -> Int64
+pub fn ODConfiguration::packet_signing(Self) -> Int64
+pub fn ODConfiguration::preferred_destination_host_name(Self) -> String?
+pub fn ODConfiguration::preferred_destination_host_port(Self) -> UInt16
+pub fn ODConfiguration::query_timeout_in_seconds(Self) -> Int64
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] ODConfiguration::remove_trust_using_username(Self, S, password~ : S2, delete_trust_account~ : Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ODConfiguration::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn ODConfiguration::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn ODConfiguration::save_using_authorization(Self, @SecurityFoundation.SFAuthorization) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ODConfiguration::set_authentication_module_entries(Self, @Foundation.NSArray) -> Unit
+pub fn[S : @Foundation.ToNSString] ODConfiguration::set_comment(Self, S) -> Unit
+pub fn ODConfiguration::set_connection_idle_timeout_in_seconds(Self, Int64) -> Unit
+pub fn ODConfiguration::set_connection_setup_timeout_in_seconds(Self, Int64) -> Unit
+pub fn ODConfiguration::set_default_mappings(Self, ODMappings) -> Unit
+pub fn ODConfiguration::set_default_module_entries(Self, @Foundation.NSArray) -> Unit
+pub fn ODConfiguration::set_discovery_module_entries(Self, @Foundation.NSArray) -> Unit
+pub fn ODConfiguration::set_general_module_entries(Self, @Foundation.NSArray) -> Unit
+pub fn ODConfiguration::set_hide_registration(Self, Bool) -> Unit
+pub fn[S : @Foundation.ToNSString] ODConfiguration::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn ODConfiguration::set_man_in_the_middle_protection(Self, Bool) -> Unit
+pub fn[S : @Foundation.ToNSString] ODConfiguration::set_node_name(Self, S) -> Unit
+pub fn ODConfiguration::set_packet_encryption(Self, Int64) -> Unit
+pub fn ODConfiguration::set_packet_signing(Self, Int64) -> Unit
+pub fn[S : @Foundation.ToNSString] ODConfiguration::set_preferred_destination_host_name(Self, S) -> Unit
+pub fn ODConfiguration::set_preferred_destination_host_port(Self, UInt16) -> Unit
+pub fn ODConfiguration::set_query_timeout_in_seconds(Self, Int64) -> Unit
+pub fn[S : @Foundation.ToNSString] ODConfiguration::set_template_name(Self, S) -> Unit
+pub fn ODConfiguration::set_version(Int64) -> Unit
+pub fn ODConfiguration::set_virtual_subnodes(Self, @Foundation.NSArray) -> Unit
+pub fn ODConfiguration::static_class() -> @Objc2Runtime.Class?
+pub fn[S : @Foundation.ToNSString] ODConfiguration::suggested_trust_account(S) -> String?
+pub fn ODConfiguration::suggested_trust_password(UInt64) -> String?
+pub fn ODConfiguration::superclass() -> @Objc2Runtime.Class
+pub fn ODConfiguration::tap(Self, (Self) -> Unit) -> Self
+pub fn ODConfiguration::template_name(Self) -> String?
+pub fn ODConfiguration::to_string(Self) -> String
+pub fn ODConfiguration::trust_account(Self) -> String?
+pub fn ODConfiguration::trust_kerberos_principal(Self) -> String?
+pub fn ODConfiguration::trust_meta_account(Self) -> String?
+pub fn ODConfiguration::trust_type(Self) -> String?
+pub fn ODConfiguration::trust_uses_kerberos_keytab(Self) -> Bool
+pub fn ODConfiguration::trust_uses_mutual_authentication(Self) -> Bool
+pub fn ODConfiguration::trust_uses_system_keychain(Self) -> Bool
+pub fn ODConfiguration::use_stored_accessor() -> Bool
+pub fn ODConfiguration::version() -> Int64
+pub fn ODConfiguration::virtual_subnodes(Self) -> @Foundation.NSArray?
+pub impl Eq for ODConfiguration
+pub impl Hash for ODConfiguration
+pub impl Show for ODConfiguration
+pub impl @Foundation.IsNSObject for ODConfiguration
+pub impl @Objc2Runtime.ObjCObject for ODConfiguration
+pub impl IsODConfiguration for ODConfiguration
+
+pub struct ODContext(@Objc2Runtime.Object)
+pub fn ODContext::access_instance_variables_directly() -> Bool
+pub fn ODContext::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn ODContext::alloc() -> Self
+pub fn ODContext::as_nsobject(Self) -> @Foundation.NSObject
+pub fn ODContext::as_object(Self) -> @Objc2Runtime.Object
+pub fn ODContext::as_odcontext(Self) -> Self
+pub fn[S : @Foundation.ToNSString] ODContext::automatically_notifies_observers_for_key(S) -> Bool
+pub fn ODContext::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn ODContext::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] ODContext::cast(S) -> Self?
+pub fn ODContext::class() -> @Objc2Runtime.Class
+pub fn ODContext::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn ODContext::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn ODContext::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn ODContext::debug_description() -> String?
+pub fn ODContext::description() -> String?
+pub fn ODContext::equal(Self, Self) -> Bool
+pub fn ODContext::from_object(@Objc2Runtime.Object) -> Self
+pub fn ODContext::hash() -> UInt64
+pub fn ODContext::hash_combine(Self, Hasher) -> Unit
+pub fn ODContext::init(Self) -> Self
+pub fn ODContext::initialize() -> Unit
+pub fn ODContext::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn ODContext::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn ODContext::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] ODContext::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn ODContext::load() -> Unit
+pub fn ODContext::new() -> Self
+pub fn ODContext::not_equal(Self, Self) -> Bool
+pub fn ODContext::output(Self, &Logger) -> Unit
+pub fn ODContext::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn ODContext::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] ODContext::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn ODContext::set_version(Int64) -> Unit
+pub fn ODContext::static_class() -> @Objc2Runtime.Class?
+pub fn ODContext::superclass() -> @Objc2Runtime.Class
+pub fn ODContext::tap(Self, (Self) -> Unit) -> Self
+pub fn ODContext::to_string(Self) -> String
+pub fn ODContext::use_stored_accessor() -> Bool
+pub fn ODContext::version() -> Int64
+pub impl Eq for ODContext
+pub impl Hash for ODContext
+pub impl Show for ODContext
+pub impl @Foundation.IsNSObject for ODContext
+pub impl @Objc2Runtime.ObjCObject for ODContext
+pub impl IsODContext for ODContext
+
+#external
+pub type ODContextRef
+pub fn ODContextRef::as_cftype(Self) -> @Objc2Runtime.CFType
+pub fn ODContextRef::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn ODContextRef::equal(Self, Self) -> Bool
+pub fn ODContextRef::from_cftype(@Objc2Runtime.CFType) -> Self
+pub fn ODContextRef::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn ODContextRef::not_equal(Self, Self) -> Bool
+pub fn ODContextRef::try_from_cftype(@Objc2Runtime.CFType) -> Self?
+pub impl Eq for ODContextRef
+pub impl @Objc2Runtime.IsCFType for ODContextRef
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct ODFrameworkErrors(UInt32)
+pub fn ODFrameworkErrors::compare(Self, Self) -> Int32
+pub fn ODFrameworkErrors::equal(Self, Self) -> Bool
+pub fn ODFrameworkErrors::error_credentials_account_disabled() -> Self
+pub fn ODFrameworkErrors::error_credentials_account_expired() -> Self
+pub fn ODFrameworkErrors::error_credentials_account_inactive() -> Self
+pub fn ODFrameworkErrors::error_credentials_account_locked() -> Self
+pub fn ODFrameworkErrors::error_credentials_account_not_found() -> Self
+pub fn ODFrameworkErrors::error_credentials_account_temporarily_locked() -> Self
+pub fn ODFrameworkErrors::error_credentials_contact_master() -> Self
+pub fn ODFrameworkErrors::error_credentials_contact_primary() -> Self
+pub fn ODFrameworkErrors::error_credentials_invalid() -> Self
+pub fn ODFrameworkErrors::error_credentials_invalid_computer() -> Self
+pub fn ODFrameworkErrors::error_credentials_invalid_logon_hours() -> Self
+pub fn ODFrameworkErrors::error_credentials_method_not_supported() -> Self
+pub fn ODFrameworkErrors::error_credentials_not_authorized() -> Self
+pub fn ODFrameworkErrors::error_credentials_operation_failed() -> Self
+pub fn ODFrameworkErrors::error_credentials_parameter_error() -> Self
+pub fn ODFrameworkErrors::error_credentials_password_change_required() -> Self
+pub fn ODFrameworkErrors::error_credentials_password_change_too_soon() -> Self
+pub fn ODFrameworkErrors::error_credentials_password_expired() -> Self
+pub fn ODFrameworkErrors::error_credentials_password_needs_digit() -> Self
+pub fn ODFrameworkErrors::error_credentials_password_needs_letter() -> Self
+pub fn ODFrameworkErrors::error_credentials_password_quality_failed() -> Self
+pub fn ODFrameworkErrors::error_credentials_password_too_long() -> Self
+pub fn ODFrameworkErrors::error_credentials_password_too_short() -> Self
+pub fn ODFrameworkErrors::error_credentials_password_unrecoverable() -> Self
+pub fn ODFrameworkErrors::error_credentials_server_communication_error() -> Self
+pub fn ODFrameworkErrors::error_credentials_server_error() -> Self
+pub fn ODFrameworkErrors::error_credentials_server_not_found() -> Self
+pub fn ODFrameworkErrors::error_credentials_server_timeout() -> Self
+pub fn ODFrameworkErrors::error_credentials_server_unreachable() -> Self
+pub fn ODFrameworkErrors::error_daemon_error() -> Self
+pub fn ODFrameworkErrors::error_node_connection_failed() -> Self
+pub fn ODFrameworkErrors::error_node_disabled() -> Self
+pub fn ODFrameworkErrors::error_node_unknown_host() -> Self
+pub fn ODFrameworkErrors::error_node_unknown_name() -> Self
+pub fn ODFrameworkErrors::error_node_unknown_type() -> Self
+pub fn ODFrameworkErrors::error_plugin_error() -> Self
+pub fn ODFrameworkErrors::error_plugin_operation_not_supported() -> Self
+pub fn ODFrameworkErrors::error_plugin_operation_timeout() -> Self
+pub fn ODFrameworkErrors::error_policy_out_of_range() -> Self
+pub fn ODFrameworkErrors::error_policy_unsupported() -> Self
+pub fn ODFrameworkErrors::error_query_invalid_match_type() -> Self
+pub fn ODFrameworkErrors::error_query_synchronize() -> Self
+pub fn ODFrameworkErrors::error_query_timeout() -> Self
+pub fn ODFrameworkErrors::error_query_unsupported_match_type() -> Self
+pub fn ODFrameworkErrors::error_record_already_exists() -> Self
+pub fn ODFrameworkErrors::error_record_attribute_not_found() -> Self
+pub fn ODFrameworkErrors::error_record_attribute_unknown_type() -> Self
+pub fn ODFrameworkErrors::error_record_attribute_value_not_found() -> Self
+pub fn ODFrameworkErrors::error_record_attribute_value_schema_error() -> Self
+pub fn ODFrameworkErrors::error_record_invalid_type() -> Self
+pub fn ODFrameworkErrors::error_record_no_longer_exists() -> Self
+pub fn ODFrameworkErrors::error_record_parameter_error() -> Self
+pub fn ODFrameworkErrors::error_record_permission_error() -> Self
+pub fn ODFrameworkErrors::error_record_read_only_node() -> Self
+pub fn ODFrameworkErrors::error_record_type_disabled() -> Self
+pub fn ODFrameworkErrors::error_session_daemon_not_running() -> Self
+pub fn ODFrameworkErrors::error_session_daemon_refused() -> Self
+pub fn ODFrameworkErrors::error_session_local_only_daemon_in_use() -> Self
+pub fn ODFrameworkErrors::error_session_normal_daemon_in_use() -> Self
+pub fn ODFrameworkErrors::error_session_proxy_communication_error() -> Self
+pub fn ODFrameworkErrors::error_session_proxy_ip_unreachable() -> Self
+pub fn ODFrameworkErrors::error_session_proxy_unknown_host() -> Self
+pub fn ODFrameworkErrors::error_session_proxy_version_mismatch() -> Self
+pub fn ODFrameworkErrors::error_success() -> Self
+pub fn ODFrameworkErrors::from_raw(Int64) -> Self
+pub fn ODFrameworkErrors::hash(Self) -> Int32
+pub fn ODFrameworkErrors::hash_combine(Self, Hasher) -> Unit
+pub fn ODFrameworkErrors::not_equal(Self, Self) -> Bool
+pub fn ODFrameworkErrors::op_ge(Self, Self) -> Bool
+pub fn ODFrameworkErrors::op_gt(Self, Self) -> Bool
+pub fn ODFrameworkErrors::op_le(Self, Self) -> Bool
+pub fn ODFrameworkErrors::op_lt(Self, Self) -> Bool
+pub fn ODFrameworkErrors::output(Self, &Logger) -> Unit
+pub fn ODFrameworkErrors::to_raw(Self) -> Int64
+pub fn ODFrameworkErrors::to_repr(Self) -> @debug.Repr
+pub fn ODFrameworkErrors::to_string(Self) -> String
+pub impl Show for ODFrameworkErrors
+pub impl @Objc2Runtime.CEnum for ODFrameworkErrors
+
+pub struct ODMappings(@Objc2Runtime.Object)
+pub fn ODMappings::access_instance_variables_directly() -> Bool
+pub fn ODMappings::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn ODMappings::alloc() -> Self
+pub fn ODMappings::as_nsobject(Self) -> @Foundation.NSObject
+pub fn ODMappings::as_object(Self) -> @Objc2Runtime.Object
+pub fn ODMappings::as_odmappings(Self) -> Self
+pub fn[S : @Foundation.ToNSString] ODMappings::automatically_notifies_observers_for_key(S) -> Bool
+pub fn ODMappings::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn ODMappings::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] ODMappings::cast(S) -> Self?
+pub fn ODMappings::class() -> @Objc2Runtime.Class
+pub fn ODMappings::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn ODMappings::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn ODMappings::comment(Self) -> String?
+pub fn ODMappings::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn ODMappings::debug_description() -> String?
+pub fn ODMappings::description() -> String?
+pub fn ODMappings::equal(Self, Self) -> Bool
+pub fn ODMappings::from_object(@Objc2Runtime.Object) -> Self
+pub fn ODMappings::function(Self) -> String?
+pub fn ODMappings::function_attributes(Self) -> @Foundation.NSArray?
+pub fn ODMappings::hash() -> UInt64
+pub fn ODMappings::hash_combine(Self, Hasher) -> Unit
+pub fn ODMappings::identifier(Self) -> String?
+pub fn ODMappings::init(Self) -> Self
+pub fn ODMappings::initialize() -> Unit
+pub fn ODMappings::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn ODMappings::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn ODMappings::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] ODMappings::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn ODMappings::load() -> Unit
+pub fn ODMappings::mappings() -> Self?
+pub fn ODMappings::new() -> Self
+pub fn ODMappings::not_equal(Self, Self) -> Bool
+pub fn ODMappings::output(Self, &Logger) -> Unit
+pub fn[S : @Foundation.ToNSString] ODMappings::record_map_for_standard_record_type(Self, S) -> ODRecordMap?
+pub fn ODMappings::record_types(Self) -> @Foundation.NSArray?
+pub fn ODMappings::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn ODMappings::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] ODMappings::set_comment(Self, S) -> Unit
+pub fn[S : @Foundation.ToNSString] ODMappings::set_function(Self, S) -> Unit
+pub fn ODMappings::set_function_attributes(Self, @Foundation.NSArray) -> Unit
+pub fn[S : @Foundation.ToNSString] ODMappings::set_identifier(Self, S) -> Unit
+pub fn[S : @Foundation.ToNSString] ODMappings::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn[S : @Foundation.ToNSString] ODMappings::set_record_map(Self, ODRecordMap, for_standard_record_type~ : S) -> Unit
+pub fn[S : @Foundation.ToNSString] ODMappings::set_template_name(Self, S) -> Unit
+pub fn ODMappings::set_version(Int64) -> Unit
+pub fn ODMappings::static_class() -> @Objc2Runtime.Class?
+pub fn ODMappings::superclass() -> @Objc2Runtime.Class
+pub fn ODMappings::tap(Self, (Self) -> Unit) -> Self
+pub fn ODMappings::template_name(Self) -> String?
+pub fn ODMappings::to_string(Self) -> String
+pub fn ODMappings::use_stored_accessor() -> Bool
+pub fn ODMappings::version() -> Int64
+pub impl Eq for ODMappings
+pub impl Hash for ODMappings
+pub impl Show for ODMappings
+pub impl @Foundation.IsNSObject for ODMappings
+pub impl @Objc2Runtime.ObjCObject for ODMappings
+pub impl IsODMappings for ODMappings
+
+pub struct ODModuleEntry(@Objc2Runtime.Object)
+pub fn ODModuleEntry::access_instance_variables_directly() -> Bool
+pub fn ODModuleEntry::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn ODModuleEntry::alloc() -> Self
+pub fn ODModuleEntry::as_nsobject(Self) -> @Foundation.NSObject
+pub fn ODModuleEntry::as_object(Self) -> @Objc2Runtime.Object
+pub fn ODModuleEntry::as_odmoduleentry(Self) -> Self
+pub fn[S : @Foundation.ToNSString] ODModuleEntry::automatically_notifies_observers_for_key(S) -> Bool
+pub fn ODModuleEntry::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn ODModuleEntry::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] ODModuleEntry::cast(S) -> Self?
+pub fn ODModuleEntry::class() -> @Objc2Runtime.Class
+pub fn ODModuleEntry::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn ODModuleEntry::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn ODModuleEntry::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn ODModuleEntry::debug_description() -> String?
+pub fn ODModuleEntry::description() -> String?
+pub fn ODModuleEntry::equal(Self, Self) -> Bool
+pub fn ODModuleEntry::from_object(@Objc2Runtime.Object) -> Self
+pub fn ODModuleEntry::hash() -> UInt64
+pub fn ODModuleEntry::hash_combine(Self, Hasher) -> Unit
+pub fn ODModuleEntry::init(Self) -> Self
+pub fn ODModuleEntry::initialize() -> Unit
+pub fn ODModuleEntry::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn ODModuleEntry::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn ODModuleEntry::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] ODModuleEntry::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn ODModuleEntry::load() -> Unit
+pub fn ODModuleEntry::mappings(Self) -> ODMappings?
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] ODModuleEntry::module_entry_with_name(S, xpc_service_name~ : S2) -> Self?
+pub fn ODModuleEntry::name(Self) -> String?
+pub fn ODModuleEntry::new() -> Self
+pub fn ODModuleEntry::not_equal(Self, Self) -> Bool
+pub fn[S : @Foundation.ToNSString] ODModuleEntry::option(Self, S) -> @Foundation.NSObject?
+pub fn ODModuleEntry::output(Self, &Logger) -> Unit
+pub fn ODModuleEntry::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn ODModuleEntry::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] ODModuleEntry::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn ODModuleEntry::set_mappings(Self, ODMappings) -> Unit
+pub fn[S : @Foundation.ToNSString] ODModuleEntry::set_name(Self, S) -> Unit
+pub fn[S : @Foundation.ToNSString] ODModuleEntry::set_option(Self, S, value~ : @Foundation.NSObject) -> Unit
+pub fn[S : @Foundation.ToNSString] ODModuleEntry::set_uuid_string(Self, S) -> Unit
+pub fn ODModuleEntry::set_version(Int64) -> Unit
+pub fn[S : @Foundation.ToNSString] ODModuleEntry::set_xpc_service_name(Self, S) -> Unit
+pub fn ODModuleEntry::static_class() -> @Objc2Runtime.Class?
+pub fn ODModuleEntry::superclass() -> @Objc2Runtime.Class
+pub fn ODModuleEntry::supported_options(Self) -> @Foundation.NSArray?
+pub fn ODModuleEntry::tap(Self, (Self) -> Unit) -> Self
+pub fn ODModuleEntry::to_string(Self) -> String
+pub fn ODModuleEntry::use_stored_accessor() -> Bool
+pub fn ODModuleEntry::uuid_string(Self) -> String?
+pub fn ODModuleEntry::version() -> Int64
+pub fn ODModuleEntry::xpc_service_name(Self) -> String?
+pub impl Eq for ODModuleEntry
+pub impl Hash for ODModuleEntry
+pub impl Show for ODModuleEntry
+pub impl @Foundation.IsNSObject for ODModuleEntry
+pub impl @Objc2Runtime.ObjCObject for ODModuleEntry
+pub impl IsODModuleEntry for ODModuleEntry
+
+pub struct ODNode(@Objc2Runtime.Object)
+pub fn ODNode::access_instance_variables_directly() -> Bool
+pub fn ODNode::account_policies(Self) -> @Foundation.NSDictionary raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] ODNode::add_account_policy(Self, @Foundation.NSDictionary, to_category~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ODNode::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn ODNode::alloc() -> Self
+pub fn ODNode::as_nsobject(Self) -> @Foundation.NSObject
+pub fn ODNode::as_object(Self) -> @Objc2Runtime.Object
+pub fn ODNode::as_odnode(Self) -> Self
+pub fn[S : @Foundation.ToNSString] ODNode::automatically_notifies_observers_for_key(S) -> Bool
+pub fn ODNode::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn ODNode::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] ODNode::cast(S) -> Self?
+pub fn ODNode::class() -> @Objc2Runtime.Class
+pub fn ODNode::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn ODNode::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn ODNode::configuration(Self) -> ODConfiguration?
+pub fn ODNode::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] ODNode::create_record_with_record_type(Self, S, name~ : S2, attributes~ : @Foundation.NSDictionary) -> ODRecord raise @Objc2Runtime.CocoaError
+pub fn ODNode::custom_call(Self, Int64, send_data~ : @Foundation.NSData) -> @Foundation.NSData raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] ODNode::custom_function(Self, S, payload~ : @Foundation.NSObject) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
+pub fn ODNode::debug_description() -> String?
+pub fn ODNode::description() -> String?
+pub fn ODNode::equal(Self, Self) -> Bool
+pub fn ODNode::from_object(@Objc2Runtime.Object) -> Self
+pub fn ODNode::hash() -> UInt64
+pub fn ODNode::hash_combine(Self, Hasher) -> Unit
+pub fn ODNode::init(Self) -> Self
+pub fn[S : @Foundation.ToNSString] ODNode::init_with_session_name(Self, ODSession, S) -> Self raise @Objc2Runtime.CocoaError
+pub fn ODNode::init_with_session_type(Self, ODSession, ODNodeType) -> Self raise @Objc2Runtime.CocoaError
+pub fn ODNode::initialize() -> Unit
+pub fn ODNode::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn ODNode::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn ODNode::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] ODNode::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn ODNode::load() -> Unit
+pub fn ODNode::new() -> Self
+pub fn[S : @Foundation.ToNSString] ODNode::new_with_session_name(ODSession, S) -> Self raise @Objc2Runtime.CocoaError
+pub fn ODNode::new_with_session_type(ODSession, ODNodeType) -> Self raise @Objc2Runtime.CocoaError
+pub fn ODNode::node_details_for_keys(Self, @Foundation.NSArray) -> @Foundation.NSDictionary raise @Objc2Runtime.CocoaError
+pub fn ODNode::node_name(Self) -> String?
+pub fn[S : @Foundation.ToNSString] ODNode::node_with_session_name(ODSession, S) -> Self raise @Objc2Runtime.CocoaError
+pub fn ODNode::node_with_session_type(ODSession, ODNodeType) -> Self raise @Objc2Runtime.CocoaError
+pub fn ODNode::not_equal(Self, Self) -> Bool
+pub fn ODNode::output(Self, &Logger) -> Unit
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] ODNode::password_content_check(Self, S, for_record_name~ : S2) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ODNode::policies(Self) -> @Foundation.NSDictionary raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] ODNode::record_with_record_type(Self, S, name~ : S2, attributes~ : @Foundation.NSObject) -> ODRecord raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] ODNode::remove_account_policy(Self, @Foundation.NSDictionary, from_category~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] ODNode::remove_policy(Self, S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ODNode::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn ODNode::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn ODNode::set_account_policies(Self, @Foundation.NSDictionary) -> Unit raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] ODNode::set_credentials_using_kerberos_cache(Self, S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString, S3 : @Foundation.ToNSString] ODNode::set_credentials_with_record_type(Self, S, record_name~ : S2, password~ : S3) -> Unit raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] ODNode::set_credentials_with_record_type_authentication_type(Self, S, S2, authentication_items~ : @Foundation.NSArray, continue_items~ : @Objc2Runtime.Out[@Foundation.NSArray], context~ : @Objc2Runtime.Out[@Foundation.NSObject]) -> Unit raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] ODNode::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn ODNode::set_policies(Self, @Foundation.NSDictionary) -> Unit raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] ODNode::set_policy(Self, S, value~ : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ODNode::set_version(Int64) -> Unit
+pub fn ODNode::static_class() -> @Objc2Runtime.Class?
+pub fn ODNode::subnode_names(Self) -> @Foundation.NSArray raise @Objc2Runtime.CocoaError
+pub fn ODNode::superclass() -> @Objc2Runtime.Class
+pub fn[S : @Foundation.ToNSString] ODNode::supported_attributes_for_record_type(Self, S) -> @Foundation.NSArray raise @Objc2Runtime.CocoaError
+pub fn ODNode::supported_policies(Self) -> @Foundation.NSDictionary raise @Objc2Runtime.CocoaError
+pub fn ODNode::supported_record_types(Self) -> @Foundation.NSArray raise @Objc2Runtime.CocoaError
+pub fn ODNode::tap(Self, (Self) -> Unit) -> Self
+pub fn ODNode::to_string(Self) -> String
+pub fn ODNode::unreachable_subnode_names(Self) -> @Foundation.NSArray raise @Objc2Runtime.CocoaError
+pub fn ODNode::use_stored_accessor() -> Bool
+pub fn ODNode::version() -> Int64
+pub impl Eq for ODNode
+pub impl Hash for ODNode
+pub impl Show for ODNode
+pub impl @Foundation.IsNSObject for ODNode
+pub impl @Objc2Runtime.ObjCObject for ODNode
+pub impl IsODNode for ODNode
+
+#external
+pub type ODNodeRef
+pub fn ODNodeRef::as_cftype(Self) -> @Objc2Runtime.CFType
+pub fn ODNodeRef::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn ODNodeRef::equal(Self, Self) -> Bool
+pub fn ODNodeRef::from_cftype(@Objc2Runtime.CFType) -> Self
+pub fn ODNodeRef::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn ODNodeRef::not_equal(Self, Self) -> Bool
+pub fn ODNodeRef::try_from_cftype(@Objc2Runtime.CFType) -> Self?
+pub impl Eq for ODNodeRef
+pub impl @Objc2Runtime.IsCFType for ODNodeRef
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct ODNodeType(UInt32)
+pub fn ODNodeType::authentication() -> Self
+pub fn ODNodeType::compare(Self, Self) -> Int32
+pub fn ODNodeType::configure() -> Self
+pub fn ODNodeType::contacts() -> Self
+pub fn ODNodeType::equal(Self, Self) -> Bool
+pub fn ODNodeType::from_raw(Int64) -> Self
+pub fn ODNodeType::hash(Self) -> Int32
+pub fn ODNodeType::hash_combine(Self, Hasher) -> Unit
+pub fn ODNodeType::local_nodes() -> Self
+pub fn ODNodeType::network() -> Self
+pub fn ODNodeType::not_equal(Self, Self) -> Bool
+pub fn ODNodeType::op_ge(Self, Self) -> Bool
+pub fn ODNodeType::op_gt(Self, Self) -> Bool
+pub fn ODNodeType::op_le(Self, Self) -> Bool
+pub fn ODNodeType::op_lt(Self, Self) -> Bool
+pub fn ODNodeType::output(Self, &Logger) -> Unit
+pub fn ODNodeType::to_raw(Self) -> Int64
+pub fn ODNodeType::to_repr(Self) -> @debug.Repr
+pub fn ODNodeType::to_string(Self) -> String
+pub impl Show for ODNodeType
+pub impl @Objc2Runtime.CEnum for ODNodeType
+
+pub struct ODQuery(@Objc2Runtime.Object)
+pub fn ODQuery::access_instance_variables_directly() -> Bool
+pub fn ODQuery::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn ODQuery::alloc() -> Self
+pub fn ODQuery::as_nsobject(Self) -> @Foundation.NSObject
+pub fn ODQuery::as_object(Self) -> @Objc2Runtime.Object
+pub fn ODQuery::as_odquery(Self) -> Self
+pub fn[S : @Foundation.ToNSString] ODQuery::automatically_notifies_observers_for_key(S) -> Bool
+pub fn ODQuery::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn ODQuery::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] ODQuery::cast(S) -> Self?
+pub fn ODQuery::class() -> @Objc2Runtime.Class
+pub fn ODQuery::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn ODQuery::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn ODQuery::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn ODQuery::debug_description() -> String?
+pub fn ODQuery::delegate(Self) -> ODQueryDelegate?
+pub fn ODQuery::description() -> String?
+pub fn ODQuery::equal(Self, Self) -> Bool
+pub fn ODQuery::from_object(@Objc2Runtime.Object) -> Self
+pub fn ODQuery::hash() -> UInt64
+pub fn ODQuery::hash_combine(Self, Hasher) -> Unit
+pub fn ODQuery::init(Self) -> Self
+pub fn[S : @Foundation.ToNSString] ODQuery::init_with_node(Self, ODNode, for_record_types~ : @Foundation.NSObject, attribute~ : S, match_type~ : UInt32, query_values~ : @Foundation.NSObject, return_attributes~ : @Foundation.NSObject, maximum_results~ : Int64) -> Self raise @Objc2Runtime.CocoaError
+pub fn ODQuery::initialize() -> Unit
+pub fn ODQuery::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn ODQuery::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn ODQuery::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] ODQuery::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn ODQuery::load() -> Unit
+pub fn ODQuery::new() -> Self
+pub fn[S : @Foundation.ToNSString] ODQuery::new_with_node(ODNode, for_record_types~ : @Foundation.NSObject, attribute~ : S, match_type~ : UInt32, query_values~ : @Foundation.NSObject, return_attributes~ : @Foundation.NSObject, maximum_results~ : Int64) -> Self raise @Objc2Runtime.CocoaError
+pub fn ODQuery::not_equal(Self, Self) -> Bool
+pub fn ODQuery::operation_queue(Self) -> @Foundation.NSOperationQueue?
+pub fn ODQuery::output(Self, &Logger) -> Unit
+pub fn[S : @Foundation.ToNSString] ODQuery::query_with_node(ODNode, for_record_types~ : @Foundation.NSObject, attribute~ : S, match_type~ : UInt32, query_values~ : @Foundation.NSObject, return_attributes~ : @Foundation.NSObject, maximum_results~ : Int64) -> Self raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] ODQuery::remove_from_run_loop(Self, @Foundation.NSRunLoop, for_mode~ : S) -> Unit
+pub fn ODQuery::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn ODQuery::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn ODQuery::results_allowing_partial(Self, Bool) -> @Foundation.NSArray raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] ODQuery::schedule_in_run_loop(Self, @Foundation.NSRunLoop, for_mode~ : S) -> Unit
+pub fn ODQuery::set_delegate(Self, ODQueryDelegate) -> Unit
+pub fn[S : @Foundation.ToNSString] ODQuery::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn ODQuery::set_operation_queue(Self, @Foundation.NSOperationQueue) -> Unit
+pub fn ODQuery::set_version(Int64) -> Unit
+pub fn ODQuery::static_class() -> @Objc2Runtime.Class?
+pub fn ODQuery::superclass() -> @Objc2Runtime.Class
+pub fn ODQuery::synchronize(Self) -> Unit
+pub fn ODQuery::tap(Self, (Self) -> Unit) -> Self
+pub fn ODQuery::to_string(Self) -> String
+pub fn ODQuery::use_stored_accessor() -> Bool
+pub fn ODQuery::version() -> Int64
+pub impl Eq for ODQuery
+pub impl Hash for ODQuery
+pub impl Show for ODQuery
+pub impl @Foundation.IsNSObject for ODQuery
+pub impl @Objc2Runtime.ObjCObject for ODQuery
+pub impl IsODQuery for ODQuery
+
+pub struct ODQueryDelegate(@Objc2Runtime.Object)
+pub fn ODQueryDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn ODQueryDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn ODQueryDelegate::as_odquerydelegate(Self) -> Self
+pub fn[S : @Objc2Runtime.ObjCObject] ODQueryDelegate::cast(S) -> Self?
+pub fn ODQueryDelegate::equal(Self, Self) -> Bool
+pub fn ODQueryDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn ODQueryDelegate::hash(Self) -> Int32
+pub fn ODQueryDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn ODQueryDelegate::not_equal(Self, Self) -> Bool
+pub fn ODQueryDelegate::on_found_results(@Objc2Runtime.ClassDecl, (Self, ODQuery, @Foundation.NSArray, @Foundation.NSError) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn ODQueryDelegate::output(Self, &Logger) -> Unit
+pub fn ODQueryDelegate::query(Self, ODQuery, found_results~ : @Foundation.NSArray, error~ : @Foundation.NSError) -> Unit
+pub fn ODQueryDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn ODQueryDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn ODQueryDelegate::to_string(Self) -> String
+pub impl Eq for ODQueryDelegate
+pub impl Hash for ODQueryDelegate
+pub impl Show for ODQueryDelegate
+pub impl @Objc2Runtime.ObjCObject for ODQueryDelegate
+pub impl IsODQueryDelegate for ODQueryDelegate
+
+#external
+pub type ODQueryRef
+pub fn ODQueryRef::as_cftype(Self) -> @Objc2Runtime.CFType
+pub fn ODQueryRef::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn ODQueryRef::equal(Self, Self) -> Bool
+pub fn ODQueryRef::from_cftype(@Objc2Runtime.CFType) -> Self
+pub fn ODQueryRef::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn ODQueryRef::not_equal(Self, Self) -> Bool
+pub fn ODQueryRef::try_from_cftype(@Objc2Runtime.CFType) -> Self?
+pub impl Eq for ODQueryRef
+pub impl @Objc2Runtime.IsCFType for ODQueryRef
+
+pub struct ODRecord(@Objc2Runtime.Object)
+pub fn ODRecord::access_instance_variables_directly() -> Bool
+pub fn ODRecord::account_policies(Self) -> @Foundation.NSDictionary raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] ODRecord::add_account_policy(Self, @Foundation.NSDictionary, to_category~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ODRecord::add_member_record(Self, Self) -> Unit raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] ODRecord::add_value(Self, @Foundation.NSObject, to_attribute~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ODRecord::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn ODRecord::alloc() -> Self
+pub fn ODRecord::as_nsobject(Self) -> @Foundation.NSObject
+pub fn ODRecord::as_object(Self) -> @Objc2Runtime.Object
+pub fn ODRecord::as_odrecord(Self) -> Self
+pub fn ODRecord::authentication_allowed(Self) -> Unit raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] ODRecord::automatically_notifies_observers_for_key(S) -> Bool
+pub fn ODRecord::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn ODRecord::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] ODRecord::cast(S) -> Self?
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] ODRecord::change_password(Self, S, to_password~ : S2) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ODRecord::class() -> @Objc2Runtime.Class
+pub fn ODRecord::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn ODRecord::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn ODRecord::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn ODRecord::debug_description() -> String?
+pub fn ODRecord::delete_record(Self) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ODRecord::description() -> String?
+pub fn ODRecord::effective_policies(Self) -> @Foundation.NSDictionary raise @Objc2Runtime.CocoaError
+pub fn ODRecord::equal(Self, Self) -> Bool
+pub fn ODRecord::from_object(@Objc2Runtime.Object) -> Self
+pub fn ODRecord::hash() -> UInt64
+pub fn ODRecord::hash_combine(Self, Hasher) -> Unit
+pub fn ODRecord::init(Self) -> Self
+pub fn ODRecord::initialize() -> Unit
+pub fn ODRecord::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn ODRecord::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn ODRecord::is_member_record(Self, Self) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ODRecord::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] ODRecord::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn ODRecord::load() -> Unit
+pub fn ODRecord::new() -> Self
+pub fn ODRecord::not_equal(Self, Self) -> Bool
+pub fn ODRecord::output(Self, &Logger) -> Unit
+pub fn[S : @Foundation.ToNSString] ODRecord::password_change_allowed(Self, S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ODRecord::password_policy(Self) -> @Foundation.NSDictionary raise @Objc2Runtime.CocoaError
+pub fn ODRecord::policies(Self) -> @Foundation.NSDictionary raise @Objc2Runtime.CocoaError
+pub fn ODRecord::record_details_for_attributes(Self, @Foundation.NSArray) -> @Foundation.NSDictionary raise @Objc2Runtime.CocoaError
+pub fn ODRecord::record_name(Self) -> String?
+pub fn ODRecord::record_type(Self) -> String?
+pub fn[S : @Foundation.ToNSString] ODRecord::remove_account_policy(Self, @Foundation.NSDictionary, from_category~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ODRecord::remove_member_record(Self, Self) -> Unit raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] ODRecord::remove_policy(Self, S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] ODRecord::remove_value(Self, @Foundation.NSObject, from_attribute~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] ODRecord::remove_values_for_attribute(Self, S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ODRecord::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn ODRecord::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn ODRecord::seconds_until_authentications_expire(Self) -> Int64
+pub fn ODRecord::seconds_until_password_expires(Self) -> Int64
+pub fn ODRecord::set_account_policies(Self, @Foundation.NSDictionary) -> Unit raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] ODRecord::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] ODRecord::set_node_credentials(Self, S, password~ : S2) -> Unit raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] ODRecord::set_node_credentials_using_kerberos_cache(Self, S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] ODRecord::set_node_credentials_with_record_type(Self, S, authentication_type~ : S2, authentication_items~ : @Foundation.NSArray, continue_items~ : @Objc2Runtime.Out[@Foundation.NSArray], context~ : @Objc2Runtime.Out[@Foundation.NSObject]) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ODRecord::set_policies(Self, @Foundation.NSDictionary) -> Unit raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] ODRecord::set_policy(Self, S, value~ : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] ODRecord::set_value(Self, @Foundation.NSObject, for_attribute~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ODRecord::set_version(Int64) -> Unit
+pub fn ODRecord::static_class() -> @Objc2Runtime.Class?
+pub fn ODRecord::superclass() -> @Objc2Runtime.Class
+pub fn ODRecord::supported_policies(Self) -> @Foundation.NSDictionary raise @Objc2Runtime.CocoaError
+pub fn ODRecord::synchronize(Self) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ODRecord::tap(Self, (Self) -> Unit) -> Self
+pub fn ODRecord::to_string(Self) -> String
+pub fn ODRecord::use_stored_accessor() -> Bool
+pub fn[S : @Foundation.ToNSString] ODRecord::values_for_attribute(Self, S) -> @Foundation.NSArray raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] ODRecord::verify_extended_with_authentication_type(Self, S, authentication_items~ : @Foundation.NSArray, continue_items~ : @Objc2Runtime.Out[@Foundation.NSArray], context~ : @Objc2Runtime.Out[@Foundation.NSObject]) -> Unit raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] ODRecord::verify_password(Self, S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ODRecord::version() -> Int64
+pub fn ODRecord::will_authentications_expire(Self, UInt64) -> Bool
+pub fn ODRecord::will_password_expire(Self, UInt64) -> Bool
+pub impl Eq for ODRecord
+pub impl Hash for ODRecord
+pub impl Show for ODRecord
+pub impl @Foundation.IsNSObject for ODRecord
+pub impl @Objc2Runtime.ObjCObject for ODRecord
+pub impl IsODRecord for ODRecord
+
+pub struct ODRecordMap(@Objc2Runtime.Object)
+pub fn ODRecordMap::access_instance_variables_directly() -> Bool
+pub fn ODRecordMap::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn ODRecordMap::alloc() -> Self
+pub fn ODRecordMap::as_nsobject(Self) -> @Foundation.NSObject
+pub fn ODRecordMap::as_object(Self) -> @Objc2Runtime.Object
+pub fn ODRecordMap::as_odrecordmap(Self) -> Self
+pub fn[S : @Foundation.ToNSString] ODRecordMap::attribute_map_for_standard_attribute(Self, S) -> ODAttributeMap?
+pub fn ODRecordMap::attributes(Self) -> @Foundation.NSDictionary?
+pub fn[S : @Foundation.ToNSString] ODRecordMap::automatically_notifies_observers_for_key(S) -> Bool
+pub fn ODRecordMap::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn ODRecordMap::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] ODRecordMap::cast(S) -> Self?
+pub fn ODRecordMap::class() -> @Objc2Runtime.Class
+pub fn ODRecordMap::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn ODRecordMap::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn ODRecordMap::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn ODRecordMap::debug_description() -> String?
+pub fn ODRecordMap::description() -> String?
+pub fn ODRecordMap::equal(Self, Self) -> Bool
+pub fn ODRecordMap::from_object(@Objc2Runtime.Object) -> Self
+pub fn ODRecordMap::hash() -> UInt64
+pub fn ODRecordMap::hash_combine(Self, Hasher) -> Unit
+pub fn ODRecordMap::init(Self) -> Self
+pub fn ODRecordMap::initialize() -> Unit
+pub fn ODRecordMap::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn ODRecordMap::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn ODRecordMap::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] ODRecordMap::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn ODRecordMap::load() -> Unit
+pub fn ODRecordMap::native(Self) -> String?
+pub fn ODRecordMap::new() -> Self
+pub fn ODRecordMap::not_equal(Self, Self) -> Bool
+pub fn ODRecordMap::od_predicate(Self) -> @Foundation.NSDictionary?
+pub fn ODRecordMap::output(Self, &Logger) -> Unit
+pub fn ODRecordMap::record_map() -> Self?
+pub fn ODRecordMap::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn ODRecordMap::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] ODRecordMap::set_attribute_map(Self, ODAttributeMap, for_standard_attribute~ : S) -> Unit
+pub fn[S : @Foundation.ToNSString] ODRecordMap::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn[S : @Foundation.ToNSString] ODRecordMap::set_native(Self, S) -> Unit
+pub fn ODRecordMap::set_od_predicate(Self, @Foundation.NSDictionary) -> Unit
+pub fn ODRecordMap::set_version(Int64) -> Unit
+pub fn ODRecordMap::standard_attribute_types(Self) -> @Foundation.NSArray?
+pub fn ODRecordMap::static_class() -> @Objc2Runtime.Class?
+pub fn ODRecordMap::superclass() -> @Objc2Runtime.Class
+pub fn ODRecordMap::tap(Self, (Self) -> Unit) -> Self
+pub fn ODRecordMap::to_string(Self) -> String
+pub fn ODRecordMap::use_stored_accessor() -> Bool
+pub fn ODRecordMap::version() -> Int64
+pub impl Eq for ODRecordMap
+pub impl Hash for ODRecordMap
+pub impl Show for ODRecordMap
+pub impl @Foundation.IsNSObject for ODRecordMap
+pub impl @Objc2Runtime.ObjCObject for ODRecordMap
+pub impl IsODRecordMap for ODRecordMap
+
+#external
+pub type ODRecordRef
+pub fn ODRecordRef::as_cftype(Self) -> @Objc2Runtime.CFType
+pub fn ODRecordRef::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn ODRecordRef::equal(Self, Self) -> Bool
+pub fn ODRecordRef::from_cftype(@Objc2Runtime.CFType) -> Self
+pub fn ODRecordRef::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn ODRecordRef::not_equal(Self, Self) -> Bool
+pub fn ODRecordRef::try_from_cftype(@Objc2Runtime.CFType) -> Self?
+pub impl Eq for ODRecordRef
+pub impl @Objc2Runtime.IsCFType for ODRecordRef
+
+pub struct ODSession(@Objc2Runtime.Object)
+pub fn ODSession::access_instance_variables_directly() -> Bool
+pub fn ODSession::add_configuration(Self, ODConfiguration, authorization~ : @SecurityFoundation.SFAuthorization) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ODSession::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn ODSession::alloc() -> Self
+pub fn ODSession::as_nsobject(Self) -> @Foundation.NSObject
+pub fn ODSession::as_object(Self) -> @Objc2Runtime.Object
+pub fn ODSession::as_odsession(Self) -> Self
+pub fn[S : @Foundation.ToNSString] ODSession::automatically_notifies_observers_for_key(S) -> Bool
+pub fn ODSession::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn ODSession::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] ODSession::cast(S) -> Self?
+pub fn ODSession::class() -> @Objc2Runtime.Class
+pub fn ODSession::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn ODSession::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn ODSession::configuration_authorization_allowing_user_interaction(Self, Bool) -> @SecurityFoundation.SFAuthorization raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] ODSession::configuration_for_nodename(Self, S) -> ODConfiguration?
+pub fn ODSession::configuration_template_names(Self) -> @Foundation.NSArray?
+pub fn ODSession::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn ODSession::debug_description() -> String?
+pub fn ODSession::default_session() -> Self?
+pub fn ODSession::delete_configuration(Self, ODConfiguration, authorization~ : @SecurityFoundation.SFAuthorization) -> Unit raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] ODSession::delete_configuration_with_nodename(Self, S, authorization~ : @SecurityFoundation.SFAuthorization) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ODSession::description() -> String?
+pub fn ODSession::equal(Self, Self) -> Bool
+pub fn ODSession::from_object(@Objc2Runtime.Object) -> Self
+pub fn ODSession::hash() -> UInt64
+pub fn ODSession::hash_combine(Self, Hasher) -> Unit
+pub fn ODSession::init(Self) -> Self
+pub fn ODSession::init_with_options(Self, @Foundation.NSDictionary) -> Self raise @Objc2Runtime.CocoaError
+pub fn ODSession::initialize() -> Unit
+pub fn ODSession::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn ODSession::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn ODSession::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] ODSession::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn ODSession::load() -> Unit
+pub fn ODSession::mapping_template_names(Self) -> @Foundation.NSArray?
+pub fn ODSession::new() -> Self
+pub fn ODSession::new_with_options(@Foundation.NSDictionary) -> Self raise @Objc2Runtime.CocoaError
+pub fn ODSession::node_names(Self) -> @Foundation.NSArray raise @Objc2Runtime.CocoaError
+pub fn ODSession::not_equal(Self, Self) -> Bool
+pub fn ODSession::output(Self, &Logger) -> Unit
+pub fn ODSession::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn ODSession::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn ODSession::session_with_options(@Foundation.NSDictionary) -> Self raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] ODSession::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn ODSession::set_version(Int64) -> Unit
+pub fn ODSession::static_class() -> @Objc2Runtime.Class?
+pub fn ODSession::superclass() -> @Objc2Runtime.Class
+pub fn ODSession::tap(Self, (Self) -> Unit) -> Self
+pub fn ODSession::to_string(Self) -> String
+pub fn ODSession::use_stored_accessor() -> Bool
+pub fn ODSession::version() -> Int64
+pub impl Eq for ODSession
+pub impl Hash for ODSession
+pub impl Show for ODSession
+pub impl @Foundation.IsNSObject for ODSession
+pub impl @Objc2Runtime.ObjCObject for ODSession
+pub impl IsODSession for ODSession
+
+#external
+pub type ODSessionRef
+pub fn ODSessionRef::as_cftype(Self) -> @Objc2Runtime.CFType
+pub fn ODSessionRef::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn ODSessionRef::equal(Self, Self) -> Bool
+pub fn ODSessionRef::from_cftype(@Objc2Runtime.CFType) -> Self
+pub fn ODSessionRef::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn ODSessionRef::not_equal(Self, Self) -> Bool
+pub fn ODSessionRef::try_from_cftype(@Objc2Runtime.CFType) -> Self?
+pub impl Eq for ODSessionRef
+pub impl @Objc2Runtime.IsCFType for ODSessionRef
+
+// Type aliases
+pub using @Objc2Runtime {type CFType}
+
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsODAttributeMap {
+  fn as_odattributemap(Self) -> ODAttributeMap
+}
+
+pub(open) trait IsODConfiguration {
+  fn as_odconfiguration(Self) -> ODConfiguration
+}
+
+pub(open) trait IsODContext {
+  fn as_odcontext(Self) -> ODContext
+}
+
+pub(open) trait IsODMappings {
+  fn as_odmappings(Self) -> ODMappings
+}
+
+pub(open) trait IsODModuleEntry {
+  fn as_odmoduleentry(Self) -> ODModuleEntry
+}
+
+pub(open) trait IsODNode {
+  fn as_odnode(Self) -> ODNode
+}
+
+pub(open) trait IsODQuery {
+  fn as_odquery(Self) -> ODQuery
+}
+
+pub(open) trait IsODQueryDelegate {
+  fn as_odquerydelegate(Self) -> ODQueryDelegate
+}
+
+pub(open) trait IsODRecord {
+  fn as_odrecord(Self) -> ODRecord
+}
+
+pub(open) trait IsODRecordMap {
+  fn as_odrecordmap(Self) -> ODRecordMap
+}
+
+pub(open) trait IsODSession {
+  fn as_odsession(Self) -> ODSession
+}

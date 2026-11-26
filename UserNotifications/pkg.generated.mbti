@@ -1,0 +1,1620 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/UserNotifications"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/objc2/CoreLocation",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Objc2Runtime",
+}
+
+// Values
+pub const UNAlertStyleAlert : Int64 = 2
+
+pub const UNAlertStyleBanner : Int64 = 1
+
+pub const UNAlertStyleNone : Int64 = 0
+
+pub const UNAuthorizationStatusAuthorized : Int64 = 2
+
+pub const UNAuthorizationStatusDenied : Int64 = 1
+
+pub const UNAuthorizationStatusEphemeral : Int64 = 4
+
+pub const UNAuthorizationStatusNotDetermined : Int64 = 0
+
+pub const UNAuthorizationStatusProvisional : Int64 = 3
+
+pub const UNErrorCodeAttachmentCorrupt : Int64 = 105
+
+pub const UNErrorCodeAttachmentInvalidFileSize : Int64 = 102
+
+pub const UNErrorCodeAttachmentInvalidURL : Int64 = 100
+
+pub const UNErrorCodeAttachmentMoveIntoDataStoreFailed : Int64 = 104
+
+pub const UNErrorCodeAttachmentNotInDataStore : Int64 = 103
+
+pub const UNErrorCodeAttachmentUnrecognizedType : Int64 = 101
+
+pub const UNErrorCodeBadgeInputInvalid : Int64 = 1600
+
+pub const UNErrorCodeContentProvidingInvalid : Int64 = 1501
+
+pub const UNErrorCodeContentProvidingObjectNotAllowed : Int64 = 1500
+
+pub const UNErrorCodeNotificationInvalidNoContent : Int64 = 1401
+
+pub const UNErrorCodeNotificationInvalidNoDate : Int64 = 1400
+
+pub const UNErrorCodeNotificationsNotAllowed : Int64 = 1
+
+pub const UNNotificationInterruptionLevelActive : UInt64 = 1
+
+pub const UNNotificationInterruptionLevelCritical : UInt64 = 3
+
+pub const UNNotificationInterruptionLevelPassive : UInt64 = 0
+
+pub const UNNotificationInterruptionLevelTimeSensitive : UInt64 = 2
+
+pub const UNNotificationSettingDisabled : Int64 = 1
+
+pub const UNNotificationSettingEnabled : Int64 = 2
+
+pub const UNNotificationSettingNotSupported : Int64 = 0
+
+pub const UNShowPreviewsSettingAlways : Int64 = 0
+
+pub const UNShowPreviewsSettingNever : Int64 = 2
+
+pub const UNShowPreviewsSettingWhenAuthenticated : Int64 = 1
+
+pub fn main_bundle_has_identifier() -> Bool
+
+pub fn[S : @Foundation.ToNSString] ns_string_localized_user_notification_string_for_key_arguments(S, @Foundation.NSArray?) -> String
+
+pub fn un_error_domain() -> String?
+
+pub fn un_notification_attachment_options_thumbnail_clipping_rect_key() -> String?
+
+pub fn un_notification_attachment_options_thumbnail_hidden_key() -> String?
+
+pub fn un_notification_attachment_options_thumbnail_time_key() -> String?
+
+pub fn un_notification_attachment_options_type_hint_key() -> String?
+
+pub fn un_notification_default_action_identifier() -> String?
+
+pub fn un_notification_dismiss_action_identifier() -> String?
+
+// Errors
+
+// Types and methods
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct UNAlertStyle(Int64)
+pub fn UNAlertStyle::alert() -> Self
+pub fn UNAlertStyle::banner() -> Self
+pub fn UNAlertStyle::compare(Self, Self) -> Int32
+pub fn UNAlertStyle::equal(Self, Self) -> Bool
+pub fn UNAlertStyle::from_raw(Int64) -> Self
+pub fn UNAlertStyle::hash(Self) -> Int32
+pub fn UNAlertStyle::hash_combine(Self, Hasher) -> Unit
+pub fn UNAlertStyle::none() -> Self
+pub fn UNAlertStyle::not_equal(Self, Self) -> Bool
+pub fn UNAlertStyle::op_ge(Self, Self) -> Bool
+pub fn UNAlertStyle::op_gt(Self, Self) -> Bool
+pub fn UNAlertStyle::op_le(Self, Self) -> Bool
+pub fn UNAlertStyle::op_lt(Self, Self) -> Bool
+pub fn UNAlertStyle::output(Self, &Logger) -> Unit
+pub fn UNAlertStyle::to_raw(Self) -> Int64
+pub fn UNAlertStyle::to_repr(Self) -> @debug.Repr
+pub fn UNAlertStyle::to_string(Self) -> String
+pub impl Show for UNAlertStyle
+pub impl @Objc2Runtime.CEnum for UNAlertStyle
+
+pub enum UNAuthorizationOptions {
+}
+pub fn UNAuthorizationOptions::alert() -> @Objc2Runtime.Bitflags[Self]
+pub fn UNAuthorizationOptions::announcement() -> @Objc2Runtime.Bitflags[Self]
+pub fn UNAuthorizationOptions::badge() -> @Objc2Runtime.Bitflags[Self]
+pub fn UNAuthorizationOptions::car_play() -> @Objc2Runtime.Bitflags[Self]
+pub fn UNAuthorizationOptions::critical_alert() -> @Objc2Runtime.Bitflags[Self]
+pub fn UNAuthorizationOptions::provides_app_notification_settings() -> @Objc2Runtime.Bitflags[Self]
+pub fn UNAuthorizationOptions::provisional() -> @Objc2Runtime.Bitflags[Self]
+pub fn UNAuthorizationOptions::sound() -> @Objc2Runtime.Bitflags[Self]
+pub fn UNAuthorizationOptions::time_sensitive() -> @Objc2Runtime.Bitflags[Self]
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct UNAuthorizationStatus(Int64)
+pub fn UNAuthorizationStatus::authorized() -> Self
+pub fn UNAuthorizationStatus::compare(Self, Self) -> Int32
+pub fn UNAuthorizationStatus::denied() -> Self
+pub fn UNAuthorizationStatus::ephemeral() -> Self
+pub fn UNAuthorizationStatus::equal(Self, Self) -> Bool
+pub fn UNAuthorizationStatus::from_raw(Int64) -> Self
+pub fn UNAuthorizationStatus::hash(Self) -> Int32
+pub fn UNAuthorizationStatus::hash_combine(Self, Hasher) -> Unit
+pub fn UNAuthorizationStatus::not_determined() -> Self
+pub fn UNAuthorizationStatus::not_equal(Self, Self) -> Bool
+pub fn UNAuthorizationStatus::op_ge(Self, Self) -> Bool
+pub fn UNAuthorizationStatus::op_gt(Self, Self) -> Bool
+pub fn UNAuthorizationStatus::op_le(Self, Self) -> Bool
+pub fn UNAuthorizationStatus::op_lt(Self, Self) -> Bool
+pub fn UNAuthorizationStatus::output(Self, &Logger) -> Unit
+pub fn UNAuthorizationStatus::provisional() -> Self
+pub fn UNAuthorizationStatus::to_raw(Self) -> Int64
+pub fn UNAuthorizationStatus::to_repr(Self) -> @debug.Repr
+pub fn UNAuthorizationStatus::to_string(Self) -> String
+pub impl Show for UNAuthorizationStatus
+pub impl @Objc2Runtime.CEnum for UNAuthorizationStatus
+
+pub struct UNCalendarNotificationTrigger(@Objc2Runtime.Object)
+pub fn UNCalendarNotificationTrigger::access_instance_variables_directly() -> Bool
+pub fn UNCalendarNotificationTrigger::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn UNCalendarNotificationTrigger::alloc() -> Self
+pub fn UNCalendarNotificationTrigger::as_nsobject(Self) -> @Foundation.NSObject
+pub fn UNCalendarNotificationTrigger::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn UNCalendarNotificationTrigger::as_object(Self) -> @Objc2Runtime.Object
+pub fn UNCalendarNotificationTrigger::as_uncalendarnotificationtrigger(Self) -> Self
+pub fn UNCalendarNotificationTrigger::as_unnotificationtrigger(Self) -> UNNotificationTrigger
+pub fn[S : @Foundation.ToNSString] UNCalendarNotificationTrigger::automatically_notifies_observers_for_key(S) -> Bool
+pub fn UNCalendarNotificationTrigger::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn UNCalendarNotificationTrigger::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] UNCalendarNotificationTrigger::cast(S) -> Self?
+pub fn UNCalendarNotificationTrigger::class() -> @Objc2Runtime.Class
+pub fn UNCalendarNotificationTrigger::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn UNCalendarNotificationTrigger::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn UNCalendarNotificationTrigger::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn UNCalendarNotificationTrigger::date_components(Self) -> @Foundation.NSDateComponents
+pub fn UNCalendarNotificationTrigger::debug_description() -> String?
+pub fn UNCalendarNotificationTrigger::description() -> String?
+pub fn UNCalendarNotificationTrigger::equal(Self, Self) -> Bool
+pub fn UNCalendarNotificationTrigger::from_object(@Objc2Runtime.Object) -> Self
+pub fn UNCalendarNotificationTrigger::hash() -> UInt64
+pub fn UNCalendarNotificationTrigger::hash_combine(Self, Hasher) -> Unit
+pub fn UNCalendarNotificationTrigger::init(Self) -> Self
+pub fn UNCalendarNotificationTrigger::initialize() -> Unit
+pub fn UNCalendarNotificationTrigger::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn UNCalendarNotificationTrigger::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn UNCalendarNotificationTrigger::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] UNCalendarNotificationTrigger::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn UNCalendarNotificationTrigger::load() -> Unit
+pub fn UNCalendarNotificationTrigger::new() -> Self
+pub fn UNCalendarNotificationTrigger::next_trigger_date(Self) -> @Foundation.NSDate?
+pub fn UNCalendarNotificationTrigger::not_equal(Self, Self) -> Bool
+pub fn UNCalendarNotificationTrigger::output(Self, &Logger) -> Unit
+pub fn UNCalendarNotificationTrigger::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn UNCalendarNotificationTrigger::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] UNCalendarNotificationTrigger::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn UNCalendarNotificationTrigger::set_version(Int64) -> Unit
+pub fn UNCalendarNotificationTrigger::static_class() -> @Objc2Runtime.Class?
+pub fn UNCalendarNotificationTrigger::superclass() -> @Objc2Runtime.Class
+pub fn UNCalendarNotificationTrigger::supports_secure_coding() -> Bool
+pub fn UNCalendarNotificationTrigger::tap(Self, (Self) -> Unit) -> Self
+pub fn UNCalendarNotificationTrigger::to_string(Self) -> String
+pub fn UNCalendarNotificationTrigger::trigger_with_date_matching_components(@Foundation.NSDateComponents, repeats~ : Bool) -> Self
+pub fn UNCalendarNotificationTrigger::use_stored_accessor() -> Bool
+pub fn UNCalendarNotificationTrigger::version() -> Int64
+pub impl Eq for UNCalendarNotificationTrigger
+pub impl Hash for UNCalendarNotificationTrigger
+pub impl Show for UNCalendarNotificationTrigger
+pub impl @Foundation.IsNSObject for UNCalendarNotificationTrigger
+pub impl @Objc2Runtime.ObjCObject for UNCalendarNotificationTrigger
+pub impl IsUNCalendarNotificationTrigger for UNCalendarNotificationTrigger
+pub impl IsUNNotificationTrigger for UNCalendarNotificationTrigger
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct UNErrorCode(Int64)
+pub fn UNErrorCode::attachment_corrupt() -> Self
+pub fn UNErrorCode::attachment_invalid_file_size() -> Self
+pub fn UNErrorCode::attachment_invalid_url() -> Self
+pub fn UNErrorCode::attachment_move_into_data_store_failed() -> Self
+pub fn UNErrorCode::attachment_not_in_data_store() -> Self
+pub fn UNErrorCode::attachment_unrecognized_type() -> Self
+pub fn UNErrorCode::badge_input_invalid() -> Self
+pub fn UNErrorCode::compare(Self, Self) -> Int32
+pub fn UNErrorCode::content_providing_invalid() -> Self
+pub fn UNErrorCode::content_providing_object_not_allowed() -> Self
+pub fn UNErrorCode::equal(Self, Self) -> Bool
+pub fn UNErrorCode::from_raw(Int64) -> Self
+pub fn UNErrorCode::hash(Self) -> Int32
+pub fn UNErrorCode::hash_combine(Self, Hasher) -> Unit
+pub fn UNErrorCode::not_equal(Self, Self) -> Bool
+pub fn UNErrorCode::notification_invalid_no_content() -> Self
+pub fn UNErrorCode::notification_invalid_no_date() -> Self
+pub fn UNErrorCode::notifications_not_allowed() -> Self
+pub fn UNErrorCode::op_ge(Self, Self) -> Bool
+pub fn UNErrorCode::op_gt(Self, Self) -> Bool
+pub fn UNErrorCode::op_le(Self, Self) -> Bool
+pub fn UNErrorCode::op_lt(Self, Self) -> Bool
+pub fn UNErrorCode::output(Self, &Logger) -> Unit
+pub fn UNErrorCode::to_raw(Self) -> Int64
+pub fn UNErrorCode::to_repr(Self) -> @debug.Repr
+pub fn UNErrorCode::to_string(Self) -> String
+pub impl Show for UNErrorCode
+pub impl @Objc2Runtime.CEnum for UNErrorCode
+
+pub struct UNLocationNotificationTrigger(@Objc2Runtime.Object)
+pub fn UNLocationNotificationTrigger::access_instance_variables_directly() -> Bool
+pub fn UNLocationNotificationTrigger::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn UNLocationNotificationTrigger::alloc() -> Self
+pub fn UNLocationNotificationTrigger::as_nsobject(Self) -> @Foundation.NSObject
+pub fn UNLocationNotificationTrigger::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn UNLocationNotificationTrigger::as_object(Self) -> @Objc2Runtime.Object
+pub fn UNLocationNotificationTrigger::as_unlocationnotificationtrigger(Self) -> Self
+pub fn UNLocationNotificationTrigger::as_unnotificationtrigger(Self) -> UNNotificationTrigger
+pub fn[S : @Foundation.ToNSString] UNLocationNotificationTrigger::automatically_notifies_observers_for_key(S) -> Bool
+pub fn UNLocationNotificationTrigger::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn UNLocationNotificationTrigger::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] UNLocationNotificationTrigger::cast(S) -> Self?
+pub fn UNLocationNotificationTrigger::class() -> @Objc2Runtime.Class
+pub fn UNLocationNotificationTrigger::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn UNLocationNotificationTrigger::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn UNLocationNotificationTrigger::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn UNLocationNotificationTrigger::debug_description() -> String?
+pub fn UNLocationNotificationTrigger::description() -> String?
+pub fn UNLocationNotificationTrigger::equal(Self, Self) -> Bool
+pub fn UNLocationNotificationTrigger::from_object(@Objc2Runtime.Object) -> Self
+pub fn UNLocationNotificationTrigger::hash() -> UInt64
+pub fn UNLocationNotificationTrigger::hash_combine(Self, Hasher) -> Unit
+pub fn UNLocationNotificationTrigger::init(Self) -> Self
+pub fn UNLocationNotificationTrigger::initialize() -> Unit
+pub fn UNLocationNotificationTrigger::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn UNLocationNotificationTrigger::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn UNLocationNotificationTrigger::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] UNLocationNotificationTrigger::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn UNLocationNotificationTrigger::load() -> Unit
+pub fn UNLocationNotificationTrigger::new() -> Self
+pub fn UNLocationNotificationTrigger::not_equal(Self, Self) -> Bool
+pub fn UNLocationNotificationTrigger::output(Self, &Logger) -> Unit
+pub fn UNLocationNotificationTrigger::region(Self) -> @CoreLocation.CLRegion
+pub fn UNLocationNotificationTrigger::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn UNLocationNotificationTrigger::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] UNLocationNotificationTrigger::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn UNLocationNotificationTrigger::set_version(Int64) -> Unit
+pub fn UNLocationNotificationTrigger::static_class() -> @Objc2Runtime.Class?
+pub fn UNLocationNotificationTrigger::superclass() -> @Objc2Runtime.Class
+pub fn UNLocationNotificationTrigger::supports_secure_coding() -> Bool
+pub fn UNLocationNotificationTrigger::tap(Self, (Self) -> Unit) -> Self
+pub fn UNLocationNotificationTrigger::to_string(Self) -> String
+pub fn UNLocationNotificationTrigger::trigger_with_region(@CoreLocation.CLRegion, repeats~ : Bool) -> Self
+pub fn UNLocationNotificationTrigger::use_stored_accessor() -> Bool
+pub fn UNLocationNotificationTrigger::version() -> Int64
+pub impl Eq for UNLocationNotificationTrigger
+pub impl Hash for UNLocationNotificationTrigger
+pub impl Show for UNLocationNotificationTrigger
+pub impl @Foundation.IsNSObject for UNLocationNotificationTrigger
+pub impl @Objc2Runtime.ObjCObject for UNLocationNotificationTrigger
+pub impl IsUNLocationNotificationTrigger for UNLocationNotificationTrigger
+pub impl IsUNNotificationTrigger for UNLocationNotificationTrigger
+
+pub struct UNMutableNotificationContent(@Objc2Runtime.Object)
+pub fn UNMutableNotificationContent::access_instance_variables_directly() -> Bool
+pub fn UNMutableNotificationContent::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn UNMutableNotificationContent::alloc() -> Self
+pub fn UNMutableNotificationContent::as_nsobject(Self) -> @Foundation.NSObject
+pub fn UNMutableNotificationContent::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn UNMutableNotificationContent::as_object(Self) -> @Objc2Runtime.Object
+pub fn UNMutableNotificationContent::as_unmutablenotificationcontent(Self) -> Self
+pub fn UNMutableNotificationContent::as_unnotificationcontent(Self) -> UNNotificationContent
+pub fn UNMutableNotificationContent::attachments(Self) -> @Foundation.NSArrayOf[UNNotificationAttachment]
+pub fn[S : @Foundation.ToNSString] UNMutableNotificationContent::automatically_notifies_observers_for_key(S) -> Bool
+pub fn UNMutableNotificationContent::badge(Self) -> @Foundation.NSNumber?
+pub fn UNMutableNotificationContent::body(Self) -> String
+pub fn UNMutableNotificationContent::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn UNMutableNotificationContent::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] UNMutableNotificationContent::cast(S) -> Self?
+pub fn UNMutableNotificationContent::category_identifier(Self) -> String
+pub fn UNMutableNotificationContent::class() -> @Objc2Runtime.Class
+pub fn UNMutableNotificationContent::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn UNMutableNotificationContent::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn UNMutableNotificationContent::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn UNMutableNotificationContent::debug_description() -> String?
+pub fn UNMutableNotificationContent::description() -> String?
+pub fn UNMutableNotificationContent::equal(Self, Self) -> Bool
+pub fn UNMutableNotificationContent::filter_criteria(Self) -> String?
+pub fn UNMutableNotificationContent::from_object(@Objc2Runtime.Object) -> Self
+pub fn UNMutableNotificationContent::hash() -> UInt64
+pub fn UNMutableNotificationContent::hash_combine(Self, Hasher) -> Unit
+pub fn UNMutableNotificationContent::init(Self) -> Self
+pub fn UNMutableNotificationContent::initialize() -> Unit
+pub fn UNMutableNotificationContent::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn UNMutableNotificationContent::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn UNMutableNotificationContent::interruption_level(Self) -> UNNotificationInterruptionLevel
+pub fn UNMutableNotificationContent::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] UNMutableNotificationContent::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn UNMutableNotificationContent::launch_image_name(Self) -> String
+pub fn UNMutableNotificationContent::load() -> Unit
+pub fn UNMutableNotificationContent::new() -> Self
+pub fn UNMutableNotificationContent::not_equal(Self, Self) -> Bool
+pub fn UNMutableNotificationContent::output(Self, &Logger) -> Unit
+pub fn UNMutableNotificationContent::relevance_score(Self) -> Double
+pub fn UNMutableNotificationContent::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn UNMutableNotificationContent::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn UNMutableNotificationContent::set_attachments(Self, @Foundation.NSArrayOf[UNNotificationAttachment]) -> Unit
+pub fn UNMutableNotificationContent::set_badge(Self, @Foundation.NSNumber?) -> Unit
+pub fn[S : @Foundation.ToNSString] UNMutableNotificationContent::set_body(Self, S) -> Unit
+pub fn[S : @Foundation.ToNSString] UNMutableNotificationContent::set_category_identifier(Self, S) -> Unit
+pub fn UNMutableNotificationContent::set_filter_criteria(Self, @Foundation.NSString?) -> Unit
+pub fn UNMutableNotificationContent::set_interruption_level(Self, UNNotificationInterruptionLevel) -> Unit
+pub fn[S : @Foundation.ToNSString] UNMutableNotificationContent::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn[S : @Foundation.ToNSString] UNMutableNotificationContent::set_launch_image_name(Self, S) -> Unit
+pub fn UNMutableNotificationContent::set_relevance_score(Self, Double) -> Unit
+pub fn UNMutableNotificationContent::set_sound(Self, UNNotificationSound?) -> Unit
+pub fn[S : @Foundation.ToNSString] UNMutableNotificationContent::set_subtitle(Self, S) -> Unit
+pub fn[S : @Foundation.ToNSString] UNMutableNotificationContent::set_summary_argument(Self, S) -> Unit
+pub fn UNMutableNotificationContent::set_summary_argument_count(Self, UInt64) -> Unit
+pub fn UNMutableNotificationContent::set_target_content_identifier(Self, @Foundation.NSString?) -> Unit
+pub fn[S : @Foundation.ToNSString] UNMutableNotificationContent::set_thread_identifier(Self, S) -> Unit
+pub fn[S : @Foundation.ToNSString] UNMutableNotificationContent::set_title(Self, S) -> Unit
+pub fn UNMutableNotificationContent::set_user_info(Self, @Foundation.NSDictionary) -> Unit
+pub fn UNMutableNotificationContent::set_version(Int64) -> Unit
+pub fn UNMutableNotificationContent::sound(Self) -> UNNotificationSound?
+pub fn UNMutableNotificationContent::static_class() -> @Objc2Runtime.Class?
+pub fn UNMutableNotificationContent::subtitle(Self) -> String
+pub fn UNMutableNotificationContent::summary_argument(Self) -> String
+pub fn UNMutableNotificationContent::summary_argument_count(Self) -> UInt64
+pub fn UNMutableNotificationContent::superclass() -> @Objc2Runtime.Class
+pub fn UNMutableNotificationContent::supports_secure_coding() -> Bool
+pub fn UNMutableNotificationContent::tap(Self, (Self) -> Unit) -> Self
+pub fn UNMutableNotificationContent::target_content_identifier(Self) -> String?
+pub fn UNMutableNotificationContent::thread_identifier(Self) -> String
+pub fn UNMutableNotificationContent::title(Self) -> String
+pub fn UNMutableNotificationContent::to_string(Self) -> String
+pub fn UNMutableNotificationContent::use_stored_accessor() -> Bool
+pub fn UNMutableNotificationContent::user_info(Self) -> @Foundation.NSDictionary
+pub fn UNMutableNotificationContent::version() -> Int64
+pub impl Eq for UNMutableNotificationContent
+pub impl Hash for UNMutableNotificationContent
+pub impl Show for UNMutableNotificationContent
+pub impl @Foundation.IsNSObject for UNMutableNotificationContent
+pub impl @Objc2Runtime.ObjCObject for UNMutableNotificationContent
+pub impl IsUNMutableNotificationContent for UNMutableNotificationContent
+pub impl IsUNNotificationContent for UNMutableNotificationContent
+
+pub struct UNNotification(@Objc2Runtime.Object)
+pub fn UNNotification::access_instance_variables_directly() -> Bool
+pub fn UNNotification::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn UNNotification::alloc() -> Self
+pub fn UNNotification::as_nsobject(Self) -> @Foundation.NSObject
+pub fn UNNotification::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn UNNotification::as_object(Self) -> @Objc2Runtime.Object
+pub fn UNNotification::as_unnotification(Self) -> Self
+pub fn[S : @Foundation.ToNSString] UNNotification::automatically_notifies_observers_for_key(S) -> Bool
+pub fn UNNotification::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn UNNotification::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] UNNotification::cast(S) -> Self?
+pub fn UNNotification::class() -> @Objc2Runtime.Class
+pub fn UNNotification::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn UNNotification::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn UNNotification::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn UNNotification::date(Self) -> @Foundation.NSDate
+pub fn UNNotification::debug_description() -> String?
+pub fn UNNotification::description() -> String?
+pub fn UNNotification::equal(Self, Self) -> Bool
+pub fn UNNotification::from_object(@Objc2Runtime.Object) -> Self
+pub fn UNNotification::hash() -> UInt64
+pub fn UNNotification::hash_combine(Self, Hasher) -> Unit
+pub fn UNNotification::initialize() -> Unit
+pub fn UNNotification::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn UNNotification::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn UNNotification::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] UNNotification::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn UNNotification::load() -> Unit
+pub fn UNNotification::new() -> Self
+pub fn UNNotification::not_equal(Self, Self) -> Bool
+pub fn UNNotification::output(Self, &Logger) -> Unit
+pub fn UNNotification::request(Self) -> UNNotificationRequest
+pub fn UNNotification::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn UNNotification::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] UNNotification::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn UNNotification::set_version(Int64) -> Unit
+pub fn UNNotification::static_class() -> @Objc2Runtime.Class?
+pub fn UNNotification::superclass() -> @Objc2Runtime.Class
+pub fn UNNotification::supports_secure_coding() -> Bool
+pub fn UNNotification::tap(Self, (Self) -> Unit) -> Self
+pub fn UNNotification::to_string(Self) -> String
+pub fn UNNotification::use_stored_accessor() -> Bool
+pub fn UNNotification::version() -> Int64
+pub impl Eq for UNNotification
+pub impl Hash for UNNotification
+pub impl Show for UNNotification
+pub impl @Foundation.IsNSObject for UNNotification
+pub impl @Objc2Runtime.ObjCObject for UNNotification
+pub impl IsUNNotification for UNNotification
+
+pub struct UNNotificationAction(@Objc2Runtime.Object)
+pub fn UNNotificationAction::access_instance_variables_directly() -> Bool
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] UNNotificationAction::action_with_identifier(S, title~ : S2, options? : @Objc2Runtime.Bitflags[UNNotificationActionOptions], icon? : UNNotificationActionIcon) -> Self
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] UNNotificationAction::action_with_identifier_title_options(S, S2, options? : @Objc2Runtime.Bitflags[UNNotificationActionOptions]) -> Self
+pub fn UNNotificationAction::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn UNNotificationAction::alloc() -> Self
+pub fn UNNotificationAction::as_nsobject(Self) -> @Foundation.NSObject
+pub fn UNNotificationAction::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn UNNotificationAction::as_object(Self) -> @Objc2Runtime.Object
+pub fn UNNotificationAction::as_unnotificationaction(Self) -> Self
+pub fn[S : @Foundation.ToNSString] UNNotificationAction::automatically_notifies_observers_for_key(S) -> Bool
+pub fn UNNotificationAction::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn UNNotificationAction::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] UNNotificationAction::cast(S) -> Self?
+pub fn UNNotificationAction::class() -> @Objc2Runtime.Class
+pub fn UNNotificationAction::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn UNNotificationAction::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn UNNotificationAction::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn UNNotificationAction::debug_description() -> String?
+pub fn UNNotificationAction::description() -> String?
+pub fn UNNotificationAction::equal(Self, Self) -> Bool
+pub fn UNNotificationAction::from_object(@Objc2Runtime.Object) -> Self
+pub fn UNNotificationAction::hash() -> UInt64
+pub fn UNNotificationAction::hash_combine(Self, Hasher) -> Unit
+pub fn UNNotificationAction::icon(Self) -> UNNotificationActionIcon?
+pub fn UNNotificationAction::identifier(Self) -> String
+pub fn UNNotificationAction::initialize() -> Unit
+pub fn UNNotificationAction::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn UNNotificationAction::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn UNNotificationAction::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] UNNotificationAction::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn UNNotificationAction::load() -> Unit
+pub fn UNNotificationAction::new() -> Self
+pub fn UNNotificationAction::not_equal(Self, Self) -> Bool
+pub fn UNNotificationAction::options(Self) -> @Objc2Runtime.Bitflags[UNNotificationActionOptions]
+pub fn UNNotificationAction::output(Self, &Logger) -> Unit
+pub fn UNNotificationAction::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn UNNotificationAction::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] UNNotificationAction::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn UNNotificationAction::set_version(Int64) -> Unit
+pub fn UNNotificationAction::static_class() -> @Objc2Runtime.Class?
+pub fn UNNotificationAction::superclass() -> @Objc2Runtime.Class
+pub fn UNNotificationAction::supports_secure_coding() -> Bool
+pub fn UNNotificationAction::tap(Self, (Self) -> Unit) -> Self
+pub fn UNNotificationAction::title(Self) -> String
+pub fn UNNotificationAction::to_string(Self) -> String
+pub fn UNNotificationAction::use_stored_accessor() -> Bool
+pub fn UNNotificationAction::version() -> Int64
+pub impl Eq for UNNotificationAction
+pub impl Hash for UNNotificationAction
+pub impl Show for UNNotificationAction
+pub impl @Foundation.IsNSObject for UNNotificationAction
+pub impl @Objc2Runtime.ObjCObject for UNNotificationAction
+pub impl IsUNNotificationAction for UNNotificationAction
+
+pub struct UNNotificationActionIcon(@Objc2Runtime.Object)
+pub fn UNNotificationActionIcon::access_instance_variables_directly() -> Bool
+pub fn UNNotificationActionIcon::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn UNNotificationActionIcon::alloc() -> Self
+pub fn UNNotificationActionIcon::as_nsobject(Self) -> @Foundation.NSObject
+pub fn UNNotificationActionIcon::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn UNNotificationActionIcon::as_object(Self) -> @Objc2Runtime.Object
+pub fn UNNotificationActionIcon::as_unnotificationactionicon(Self) -> Self
+pub fn[S : @Foundation.ToNSString] UNNotificationActionIcon::automatically_notifies_observers_for_key(S) -> Bool
+pub fn UNNotificationActionIcon::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn UNNotificationActionIcon::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] UNNotificationActionIcon::cast(S) -> Self?
+pub fn UNNotificationActionIcon::class() -> @Objc2Runtime.Class
+pub fn UNNotificationActionIcon::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn UNNotificationActionIcon::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn UNNotificationActionIcon::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn UNNotificationActionIcon::debug_description() -> String?
+pub fn UNNotificationActionIcon::description() -> String?
+pub fn UNNotificationActionIcon::equal(Self, Self) -> Bool
+pub fn UNNotificationActionIcon::from_object(@Objc2Runtime.Object) -> Self
+pub fn UNNotificationActionIcon::hash() -> UInt64
+pub fn UNNotificationActionIcon::hash_combine(Self, Hasher) -> Unit
+pub fn[S : @Foundation.ToNSString] UNNotificationActionIcon::icon_with_system_image_name(S) -> Self
+pub fn[S : @Foundation.ToNSString] UNNotificationActionIcon::icon_with_template_image_name(S) -> Self
+pub fn UNNotificationActionIcon::initialize() -> Unit
+pub fn UNNotificationActionIcon::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn UNNotificationActionIcon::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn UNNotificationActionIcon::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] UNNotificationActionIcon::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn UNNotificationActionIcon::load() -> Unit
+pub fn UNNotificationActionIcon::new() -> Self
+pub fn UNNotificationActionIcon::not_equal(Self, Self) -> Bool
+pub fn UNNotificationActionIcon::output(Self, &Logger) -> Unit
+pub fn UNNotificationActionIcon::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn UNNotificationActionIcon::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] UNNotificationActionIcon::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn UNNotificationActionIcon::set_version(Int64) -> Unit
+pub fn UNNotificationActionIcon::static_class() -> @Objc2Runtime.Class?
+pub fn UNNotificationActionIcon::superclass() -> @Objc2Runtime.Class
+pub fn UNNotificationActionIcon::supports_secure_coding() -> Bool
+pub fn UNNotificationActionIcon::tap(Self, (Self) -> Unit) -> Self
+pub fn UNNotificationActionIcon::to_string(Self) -> String
+pub fn UNNotificationActionIcon::use_stored_accessor() -> Bool
+pub fn UNNotificationActionIcon::version() -> Int64
+pub impl Eq for UNNotificationActionIcon
+pub impl Hash for UNNotificationActionIcon
+pub impl Show for UNNotificationActionIcon
+pub impl @Foundation.IsNSObject for UNNotificationActionIcon
+pub impl @Objc2Runtime.ObjCObject for UNNotificationActionIcon
+pub impl IsUNNotificationActionIcon for UNNotificationActionIcon
+
+pub enum UNNotificationActionOptions {
+}
+pub fn UNNotificationActionOptions::authentication_required() -> @Objc2Runtime.Bitflags[Self]
+pub fn UNNotificationActionOptions::destructive() -> @Objc2Runtime.Bitflags[Self]
+pub fn UNNotificationActionOptions::foreground() -> @Objc2Runtime.Bitflags[Self]
+
+pub struct UNNotificationAttachment(@Objc2Runtime.Object)
+pub fn UNNotificationAttachment::access_instance_variables_directly() -> Bool
+pub fn UNNotificationAttachment::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn UNNotificationAttachment::alloc() -> Self
+pub fn UNNotificationAttachment::as_nsobject(Self) -> @Foundation.NSObject
+pub fn UNNotificationAttachment::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn UNNotificationAttachment::as_object(Self) -> @Objc2Runtime.Object
+pub fn UNNotificationAttachment::as_unnotificationattachment(Self) -> Self
+pub fn[S : @Foundation.ToNSString] UNNotificationAttachment::attachment_with_identifier(S, url~ : @Foundation.NSURL, options? : @Foundation.NSDictionary) -> Self raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] UNNotificationAttachment::automatically_notifies_observers_for_key(S) -> Bool
+pub fn UNNotificationAttachment::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn UNNotificationAttachment::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] UNNotificationAttachment::cast(S) -> Self?
+pub fn UNNotificationAttachment::class() -> @Objc2Runtime.Class
+pub fn UNNotificationAttachment::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn UNNotificationAttachment::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn UNNotificationAttachment::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn UNNotificationAttachment::debug_description() -> String?
+pub fn UNNotificationAttachment::description() -> String?
+pub fn UNNotificationAttachment::equal(Self, Self) -> Bool
+pub fn UNNotificationAttachment::from_object(@Objc2Runtime.Object) -> Self
+pub fn UNNotificationAttachment::hash() -> UInt64
+pub fn UNNotificationAttachment::hash_combine(Self, Hasher) -> Unit
+pub fn UNNotificationAttachment::identifier(Self) -> String
+pub fn UNNotificationAttachment::initialize() -> Unit
+pub fn UNNotificationAttachment::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn UNNotificationAttachment::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn UNNotificationAttachment::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] UNNotificationAttachment::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn UNNotificationAttachment::load() -> Unit
+pub fn UNNotificationAttachment::new() -> Self
+pub fn UNNotificationAttachment::not_equal(Self, Self) -> Bool
+pub fn UNNotificationAttachment::output(Self, &Logger) -> Unit
+pub fn UNNotificationAttachment::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn UNNotificationAttachment::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] UNNotificationAttachment::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn UNNotificationAttachment::set_version(Int64) -> Unit
+pub fn UNNotificationAttachment::static_class() -> @Objc2Runtime.Class?
+pub fn UNNotificationAttachment::superclass() -> @Objc2Runtime.Class
+pub fn UNNotificationAttachment::supports_secure_coding() -> Bool
+pub fn UNNotificationAttachment::tap(Self, (Self) -> Unit) -> Self
+pub fn UNNotificationAttachment::to_string(Self) -> String
+pub fn UNNotificationAttachment::type_(Self) -> String
+pub fn UNNotificationAttachment::url(Self) -> @Foundation.NSURL
+pub fn UNNotificationAttachment::use_stored_accessor() -> Bool
+pub fn UNNotificationAttachment::version() -> Int64
+pub impl Eq for UNNotificationAttachment
+pub impl Hash for UNNotificationAttachment
+pub impl Show for UNNotificationAttachment
+pub impl @Foundation.IsNSObject for UNNotificationAttachment
+pub impl @Objc2Runtime.ObjCObject for UNNotificationAttachment
+pub impl IsUNNotificationAttachment for UNNotificationAttachment
+
+pub struct UNNotificationAttributedMessageContext(@Objc2Runtime.Object)
+pub fn UNNotificationAttributedMessageContext::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn UNNotificationAttributedMessageContext::access_instance_variables_directly_available() -> Bool
+pub fn UNNotificationAttributedMessageContext::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn UNNotificationAttributedMessageContext::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn UNNotificationAttributedMessageContext::alloc_available() -> Bool
+pub fn UNNotificationAttributedMessageContext::as_nsobject(Self) -> @Foundation.NSObject
+pub fn UNNotificationAttributedMessageContext::as_object(Self) -> @Objc2Runtime.Object
+pub fn UNNotificationAttributedMessageContext::as_unnotificationattributedmessagecontext(Self) -> Self
+pub fn[S : @Foundation.ToNSString] UNNotificationAttributedMessageContext::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn UNNotificationAttributedMessageContext::automatically_notifies_observers_for_key_available() -> Bool
+pub fn UNNotificationAttributedMessageContext::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn UNNotificationAttributedMessageContext::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn UNNotificationAttributedMessageContext::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn UNNotificationAttributedMessageContext::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] UNNotificationAttributedMessageContext::cast(S) -> Self?
+pub fn UNNotificationAttributedMessageContext::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn UNNotificationAttributedMessageContext::class_available() -> Bool
+pub fn UNNotificationAttributedMessageContext::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn UNNotificationAttributedMessageContext::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn UNNotificationAttributedMessageContext::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn UNNotificationAttributedMessageContext::class_for_keyed_unarchiver_available() -> Bool
+pub fn UNNotificationAttributedMessageContext::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn UNNotificationAttributedMessageContext::conforms_to_protocol_available() -> Bool
+pub fn UNNotificationAttributedMessageContext::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn UNNotificationAttributedMessageContext::debug_description_available() -> Bool
+pub fn UNNotificationAttributedMessageContext::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn UNNotificationAttributedMessageContext::description_available() -> Bool
+pub fn UNNotificationAttributedMessageContext::equal(Self, Self) -> Bool
+pub fn UNNotificationAttributedMessageContext::from_object(@Objc2Runtime.Object) -> Self
+pub fn UNNotificationAttributedMessageContext::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn UNNotificationAttributedMessageContext::hash_available() -> Bool
+pub fn UNNotificationAttributedMessageContext::hash_combine(Self, Hasher) -> Unit
+pub fn UNNotificationAttributedMessageContext::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn UNNotificationAttributedMessageContext::initialize_available() -> Bool
+pub fn UNNotificationAttributedMessageContext::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn UNNotificationAttributedMessageContext::instance_method_signature_for_selector_available() -> Bool
+pub fn UNNotificationAttributedMessageContext::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn UNNotificationAttributedMessageContext::instances_respond_to_selector_available() -> Bool
+pub fn UNNotificationAttributedMessageContext::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn UNNotificationAttributedMessageContext::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] UNNotificationAttributedMessageContext::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn UNNotificationAttributedMessageContext::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn UNNotificationAttributedMessageContext::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn UNNotificationAttributedMessageContext::load_available() -> Bool
+pub fn UNNotificationAttributedMessageContext::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn UNNotificationAttributedMessageContext::new_available() -> Bool
+pub fn UNNotificationAttributedMessageContext::not_equal(Self, Self) -> Bool
+pub fn UNNotificationAttributedMessageContext::output(Self, &Logger) -> Unit
+pub fn UNNotificationAttributedMessageContext::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn UNNotificationAttributedMessageContext::resolve_class_method_available() -> Bool
+pub fn UNNotificationAttributedMessageContext::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn UNNotificationAttributedMessageContext::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] UNNotificationAttributedMessageContext::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn UNNotificationAttributedMessageContext::set_keys_available() -> Bool
+pub fn UNNotificationAttributedMessageContext::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn UNNotificationAttributedMessageContext::set_version_available() -> Bool
+pub fn UNNotificationAttributedMessageContext::static_class() -> @Objc2Runtime.Class?
+pub fn UNNotificationAttributedMessageContext::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn UNNotificationAttributedMessageContext::superclass_available() -> Bool
+pub fn UNNotificationAttributedMessageContext::tap(Self, (Self) -> Unit) -> Self
+pub fn UNNotificationAttributedMessageContext::to_string(Self) -> String
+pub fn UNNotificationAttributedMessageContext::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn UNNotificationAttributedMessageContext::use_stored_accessor_available() -> Bool
+pub fn UNNotificationAttributedMessageContext::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn UNNotificationAttributedMessageContext::version_available() -> Bool
+pub impl Eq for UNNotificationAttributedMessageContext
+pub impl Hash for UNNotificationAttributedMessageContext
+pub impl Show for UNNotificationAttributedMessageContext
+pub impl @Foundation.IsNSObject for UNNotificationAttributedMessageContext
+pub impl @Objc2Runtime.ObjCObject for UNNotificationAttributedMessageContext
+pub impl IsUNNotificationAttributedMessageContext for UNNotificationAttributedMessageContext
+
+pub struct UNNotificationCategory(@Objc2Runtime.Object)
+pub fn UNNotificationCategory::access_instance_variables_directly() -> Bool
+pub fn UNNotificationCategory::actions(Self) -> @Foundation.NSArrayOf[UNNotificationAction]
+pub fn UNNotificationCategory::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn UNNotificationCategory::alloc() -> Self
+pub fn UNNotificationCategory::as_nsobject(Self) -> @Foundation.NSObject
+pub fn UNNotificationCategory::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn UNNotificationCategory::as_object(Self) -> @Objc2Runtime.Object
+pub fn UNNotificationCategory::as_unnotificationcategory(Self) -> Self
+pub fn[S : @Foundation.ToNSString] UNNotificationCategory::automatically_notifies_observers_for_key(S) -> Bool
+pub fn UNNotificationCategory::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn UNNotificationCategory::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] UNNotificationCategory::cast(S) -> Self?
+pub fn UNNotificationCategory::category_summary_format(Self) -> String
+pub fn[S : @Foundation.ToNSString] UNNotificationCategory::category_with_identifier(S, actions~ : @Foundation.NSArrayOf[UNNotificationAction], intent_identifiers~ : @Foundation.NSArrayOf[@Foundation.NSString], options? : @Objc2Runtime.Bitflags[UNNotificationCategoryOptions]) -> Self
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] UNNotificationCategory::category_with_identifier_actions(S, @Foundation.NSArrayOf[UNNotificationAction], intent_identifiers~ : @Foundation.NSArrayOf[@Foundation.NSString], hidden_previews_body_placeholder~ : S2, options? : @Objc2Runtime.Bitflags[UNNotificationCategoryOptions]) -> Self
+pub fn[S : @Foundation.ToNSString] UNNotificationCategory::category_with_identifier_actions_intent_identifiers(S, @Foundation.NSArrayOf[UNNotificationAction], @Foundation.NSArrayOf[@Foundation.NSString], hidden_previews_body_placeholder? : @Foundation.NSString, category_summary_format? : @Foundation.NSString, options? : @Objc2Runtime.Bitflags[UNNotificationCategoryOptions]) -> Self
+pub fn UNNotificationCategory::class() -> @Objc2Runtime.Class
+pub fn UNNotificationCategory::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn UNNotificationCategory::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn UNNotificationCategory::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn UNNotificationCategory::debug_description() -> String?
+pub fn UNNotificationCategory::description() -> String?
+pub fn UNNotificationCategory::equal(Self, Self) -> Bool
+pub fn UNNotificationCategory::from_object(@Objc2Runtime.Object) -> Self
+pub fn UNNotificationCategory::hash() -> UInt64
+pub fn UNNotificationCategory::hash_combine(Self, Hasher) -> Unit
+pub fn UNNotificationCategory::hidden_previews_body_placeholder(Self) -> String
+pub fn UNNotificationCategory::identifier(Self) -> String
+pub fn UNNotificationCategory::initialize() -> Unit
+pub fn UNNotificationCategory::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn UNNotificationCategory::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn UNNotificationCategory::intent_identifiers(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn UNNotificationCategory::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] UNNotificationCategory::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn UNNotificationCategory::load() -> Unit
+pub fn UNNotificationCategory::new() -> Self
+pub fn UNNotificationCategory::not_equal(Self, Self) -> Bool
+pub fn UNNotificationCategory::options(Self) -> @Objc2Runtime.Bitflags[UNNotificationCategoryOptions]
+pub fn UNNotificationCategory::output(Self, &Logger) -> Unit
+pub fn UNNotificationCategory::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn UNNotificationCategory::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] UNNotificationCategory::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn UNNotificationCategory::set_version(Int64) -> Unit
+pub fn UNNotificationCategory::static_class() -> @Objc2Runtime.Class?
+pub fn UNNotificationCategory::superclass() -> @Objc2Runtime.Class
+pub fn UNNotificationCategory::supports_secure_coding() -> Bool
+pub fn UNNotificationCategory::tap(Self, (Self) -> Unit) -> Self
+pub fn UNNotificationCategory::to_string(Self) -> String
+pub fn UNNotificationCategory::use_stored_accessor() -> Bool
+pub fn UNNotificationCategory::version() -> Int64
+pub impl Eq for UNNotificationCategory
+pub impl Hash for UNNotificationCategory
+pub impl Show for UNNotificationCategory
+pub impl @Foundation.IsNSObject for UNNotificationCategory
+pub impl @Objc2Runtime.ObjCObject for UNNotificationCategory
+pub impl IsUNNotificationCategory for UNNotificationCategory
+
+pub enum UNNotificationCategoryOptions {
+}
+pub fn UNNotificationCategoryOptions::allow_announcement() -> @Objc2Runtime.Bitflags[Self]
+pub fn UNNotificationCategoryOptions::allow_in_car_play() -> @Objc2Runtime.Bitflags[Self]
+pub fn UNNotificationCategoryOptions::custom_dismiss_action() -> @Objc2Runtime.Bitflags[Self]
+pub fn UNNotificationCategoryOptions::hidden_previews_show_subtitle() -> @Objc2Runtime.Bitflags[Self]
+pub fn UNNotificationCategoryOptions::hidden_previews_show_title() -> @Objc2Runtime.Bitflags[Self]
+
+pub struct UNNotificationContent(@Objc2Runtime.Object)
+pub fn UNNotificationContent::access_instance_variables_directly() -> Bool
+pub fn UNNotificationContent::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn UNNotificationContent::alloc() -> Self
+pub fn UNNotificationContent::as_nsobject(Self) -> @Foundation.NSObject
+pub fn UNNotificationContent::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn UNNotificationContent::as_object(Self) -> @Objc2Runtime.Object
+pub fn UNNotificationContent::as_unnotificationcontent(Self) -> Self
+pub fn UNNotificationContent::attachments(Self) -> @Foundation.NSArrayOf[UNNotificationAttachment]
+pub fn[S : @Foundation.ToNSString] UNNotificationContent::automatically_notifies_observers_for_key(S) -> Bool
+pub fn UNNotificationContent::badge(Self) -> @Foundation.NSNumber?
+pub fn UNNotificationContent::body(Self) -> String
+pub fn UNNotificationContent::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn UNNotificationContent::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] UNNotificationContent::cast(S) -> Self?
+pub fn UNNotificationContent::category_identifier(Self) -> String
+pub fn UNNotificationContent::class() -> @Objc2Runtime.Class
+pub fn UNNotificationContent::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn UNNotificationContent::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn UNNotificationContent::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn UNNotificationContent::content_by_updating_with_provider(Self, @Foundation.NSObject) -> Self raise @Objc2Runtime.CocoaError
+pub fn UNNotificationContent::debug_description() -> String?
+pub fn UNNotificationContent::description() -> String?
+pub fn UNNotificationContent::equal(Self, Self) -> Bool
+pub fn UNNotificationContent::filter_criteria(Self) -> String?
+pub fn UNNotificationContent::from_object(@Objc2Runtime.Object) -> Self
+pub fn UNNotificationContent::hash() -> UInt64
+pub fn UNNotificationContent::hash_combine(Self, Hasher) -> Unit
+pub fn UNNotificationContent::init(Self) -> Self
+pub fn UNNotificationContent::initialize() -> Unit
+pub fn UNNotificationContent::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn UNNotificationContent::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn UNNotificationContent::interruption_level(Self) -> UNNotificationInterruptionLevel
+pub fn UNNotificationContent::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] UNNotificationContent::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn UNNotificationContent::launch_image_name(Self) -> String
+pub fn UNNotificationContent::load() -> Unit
+pub fn UNNotificationContent::new() -> Self
+pub fn UNNotificationContent::not_equal(Self, Self) -> Bool
+pub fn UNNotificationContent::output(Self, &Logger) -> Unit
+pub fn UNNotificationContent::relevance_score(Self) -> Double
+pub fn UNNotificationContent::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn UNNotificationContent::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] UNNotificationContent::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn UNNotificationContent::set_version(Int64) -> Unit
+pub fn UNNotificationContent::sound(Self) -> UNNotificationSound?
+pub fn UNNotificationContent::static_class() -> @Objc2Runtime.Class?
+pub fn UNNotificationContent::subtitle(Self) -> String
+pub fn UNNotificationContent::summary_argument(Self) -> String
+pub fn UNNotificationContent::summary_argument_count(Self) -> UInt64
+pub fn UNNotificationContent::superclass() -> @Objc2Runtime.Class
+pub fn UNNotificationContent::supports_secure_coding() -> Bool
+pub fn UNNotificationContent::tap(Self, (Self) -> Unit) -> Self
+pub fn UNNotificationContent::target_content_identifier(Self) -> String?
+pub fn UNNotificationContent::thread_identifier(Self) -> String
+pub fn UNNotificationContent::title(Self) -> String
+pub fn UNNotificationContent::to_string(Self) -> String
+pub fn UNNotificationContent::use_stored_accessor() -> Bool
+pub fn UNNotificationContent::user_info(Self) -> @Foundation.NSDictionary
+pub fn UNNotificationContent::version() -> Int64
+pub impl Eq for UNNotificationContent
+pub impl Hash for UNNotificationContent
+pub impl Show for UNNotificationContent
+pub impl @Foundation.IsNSObject for UNNotificationContent
+pub impl @Objc2Runtime.ObjCObject for UNNotificationContent
+pub impl IsUNNotificationContent for UNNotificationContent
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct UNNotificationInterruptionLevel(UInt64)
+pub fn UNNotificationInterruptionLevel::active() -> Self
+pub fn UNNotificationInterruptionLevel::compare(Self, Self) -> Int32
+pub fn UNNotificationInterruptionLevel::critical() -> Self
+pub fn UNNotificationInterruptionLevel::equal(Self, Self) -> Bool
+pub fn UNNotificationInterruptionLevel::from_raw(Int64) -> Self
+pub fn UNNotificationInterruptionLevel::hash(Self) -> Int32
+pub fn UNNotificationInterruptionLevel::hash_combine(Self, Hasher) -> Unit
+pub fn UNNotificationInterruptionLevel::not_equal(Self, Self) -> Bool
+pub fn UNNotificationInterruptionLevel::op_ge(Self, Self) -> Bool
+pub fn UNNotificationInterruptionLevel::op_gt(Self, Self) -> Bool
+pub fn UNNotificationInterruptionLevel::op_le(Self, Self) -> Bool
+pub fn UNNotificationInterruptionLevel::op_lt(Self, Self) -> Bool
+pub fn UNNotificationInterruptionLevel::output(Self, &Logger) -> Unit
+pub fn UNNotificationInterruptionLevel::passive() -> Self
+pub fn UNNotificationInterruptionLevel::time_sensitive() -> Self
+pub fn UNNotificationInterruptionLevel::to_raw(Self) -> Int64
+pub fn UNNotificationInterruptionLevel::to_repr(Self) -> @debug.Repr
+pub fn UNNotificationInterruptionLevel::to_string(Self) -> String
+pub impl Show for UNNotificationInterruptionLevel
+pub impl @Objc2Runtime.CEnum for UNNotificationInterruptionLevel
+
+pub enum UNNotificationPresentationOptions {
+}
+pub fn UNNotificationPresentationOptions::alert() -> @Objc2Runtime.Bitflags[Self]
+pub fn UNNotificationPresentationOptions::badge() -> @Objc2Runtime.Bitflags[Self]
+pub fn UNNotificationPresentationOptions::banner() -> @Objc2Runtime.Bitflags[Self]
+pub fn UNNotificationPresentationOptions::list() -> @Objc2Runtime.Bitflags[Self]
+pub fn UNNotificationPresentationOptions::sound() -> @Objc2Runtime.Bitflags[Self]
+
+pub struct UNNotificationRequest(@Objc2Runtime.Object)
+pub fn UNNotificationRequest::access_instance_variables_directly() -> Bool
+pub fn UNNotificationRequest::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn UNNotificationRequest::alloc() -> Self
+pub fn UNNotificationRequest::as_nsobject(Self) -> @Foundation.NSObject
+pub fn UNNotificationRequest::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn UNNotificationRequest::as_object(Self) -> @Objc2Runtime.Object
+pub fn UNNotificationRequest::as_unnotificationrequest(Self) -> Self
+pub fn[S : @Foundation.ToNSString] UNNotificationRequest::automatically_notifies_observers_for_key(S) -> Bool
+pub fn UNNotificationRequest::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn UNNotificationRequest::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] UNNotificationRequest::cast(S) -> Self?
+pub fn UNNotificationRequest::class() -> @Objc2Runtime.Class
+pub fn UNNotificationRequest::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn UNNotificationRequest::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn UNNotificationRequest::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn UNNotificationRequest::content(Self) -> UNNotificationContent
+pub fn UNNotificationRequest::debug_description() -> String?
+pub fn UNNotificationRequest::description() -> String?
+pub fn UNNotificationRequest::equal(Self, Self) -> Bool
+pub fn UNNotificationRequest::from_object(@Objc2Runtime.Object) -> Self
+pub fn UNNotificationRequest::hash() -> UInt64
+pub fn UNNotificationRequest::hash_combine(Self, Hasher) -> Unit
+pub fn UNNotificationRequest::identifier(Self) -> String
+pub fn UNNotificationRequest::initialize() -> Unit
+pub fn UNNotificationRequest::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn UNNotificationRequest::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn UNNotificationRequest::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] UNNotificationRequest::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn UNNotificationRequest::load() -> Unit
+pub fn UNNotificationRequest::new() -> Self
+pub fn UNNotificationRequest::not_equal(Self, Self) -> Bool
+pub fn UNNotificationRequest::output(Self, &Logger) -> Unit
+pub fn[S : @Foundation.ToNSString] UNNotificationRequest::request_with_identifier(S, content~ : UNNotificationContent, trigger? : UNNotificationTrigger) -> Self
+pub fn UNNotificationRequest::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn UNNotificationRequest::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] UNNotificationRequest::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn UNNotificationRequest::set_version(Int64) -> Unit
+pub fn UNNotificationRequest::static_class() -> @Objc2Runtime.Class?
+pub fn UNNotificationRequest::superclass() -> @Objc2Runtime.Class
+pub fn UNNotificationRequest::supports_secure_coding() -> Bool
+pub fn UNNotificationRequest::tap(Self, (Self) -> Unit) -> Self
+pub fn UNNotificationRequest::to_string(Self) -> String
+pub fn UNNotificationRequest::trigger(Self) -> UNNotificationTrigger?
+pub fn UNNotificationRequest::use_stored_accessor() -> Bool
+pub fn UNNotificationRequest::version() -> Int64
+pub impl Eq for UNNotificationRequest
+pub impl Hash for UNNotificationRequest
+pub impl Show for UNNotificationRequest
+pub impl @Foundation.IsNSObject for UNNotificationRequest
+pub impl @Objc2Runtime.ObjCObject for UNNotificationRequest
+pub impl IsUNNotificationRequest for UNNotificationRequest
+
+pub struct UNNotificationResponse(@Objc2Runtime.Object)
+pub fn UNNotificationResponse::access_instance_variables_directly() -> Bool
+pub fn UNNotificationResponse::action_identifier(Self) -> String
+pub fn UNNotificationResponse::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn UNNotificationResponse::alloc() -> Self
+pub fn UNNotificationResponse::as_nsobject(Self) -> @Foundation.NSObject
+pub fn UNNotificationResponse::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn UNNotificationResponse::as_object(Self) -> @Objc2Runtime.Object
+pub fn UNNotificationResponse::as_unnotificationresponse(Self) -> Self
+pub fn[S : @Foundation.ToNSString] UNNotificationResponse::automatically_notifies_observers_for_key(S) -> Bool
+pub fn UNNotificationResponse::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn UNNotificationResponse::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] UNNotificationResponse::cast(S) -> Self?
+pub fn UNNotificationResponse::class() -> @Objc2Runtime.Class
+pub fn UNNotificationResponse::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn UNNotificationResponse::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn UNNotificationResponse::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn UNNotificationResponse::debug_description() -> String?
+pub fn UNNotificationResponse::description() -> String?
+pub fn UNNotificationResponse::equal(Self, Self) -> Bool
+pub fn UNNotificationResponse::from_object(@Objc2Runtime.Object) -> Self
+pub fn UNNotificationResponse::hash() -> UInt64
+pub fn UNNotificationResponse::hash_combine(Self, Hasher) -> Unit
+pub fn UNNotificationResponse::initialize() -> Unit
+pub fn UNNotificationResponse::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn UNNotificationResponse::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn UNNotificationResponse::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] UNNotificationResponse::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn UNNotificationResponse::load() -> Unit
+pub fn UNNotificationResponse::new() -> Self
+pub fn UNNotificationResponse::not_equal(Self, Self) -> Bool
+pub fn UNNotificationResponse::notification(Self) -> UNNotification
+pub fn UNNotificationResponse::output(Self, &Logger) -> Unit
+pub fn UNNotificationResponse::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn UNNotificationResponse::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] UNNotificationResponse::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn UNNotificationResponse::set_version(Int64) -> Unit
+pub fn UNNotificationResponse::static_class() -> @Objc2Runtime.Class?
+pub fn UNNotificationResponse::superclass() -> @Objc2Runtime.Class
+pub fn UNNotificationResponse::supports_secure_coding() -> Bool
+pub fn UNNotificationResponse::tap(Self, (Self) -> Unit) -> Self
+pub fn UNNotificationResponse::to_string(Self) -> String
+pub fn UNNotificationResponse::use_stored_accessor() -> Bool
+pub fn UNNotificationResponse::version() -> Int64
+pub impl Eq for UNNotificationResponse
+pub impl Hash for UNNotificationResponse
+pub impl Show for UNNotificationResponse
+pub impl @Foundation.IsNSObject for UNNotificationResponse
+pub impl @Objc2Runtime.ObjCObject for UNNotificationResponse
+pub impl IsUNNotificationResponse for UNNotificationResponse
+
+pub struct UNNotificationServiceExtension(@Objc2Runtime.Object)
+pub fn UNNotificationServiceExtension::access_instance_variables_directly() -> Bool
+pub fn UNNotificationServiceExtension::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn UNNotificationServiceExtension::alloc() -> Self
+pub fn UNNotificationServiceExtension::as_nsobject(Self) -> @Foundation.NSObject
+pub fn UNNotificationServiceExtension::as_object(Self) -> @Objc2Runtime.Object
+pub fn UNNotificationServiceExtension::as_unnotificationserviceextension(Self) -> Self
+pub fn[S : @Foundation.ToNSString] UNNotificationServiceExtension::automatically_notifies_observers_for_key(S) -> Bool
+pub fn UNNotificationServiceExtension::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn UNNotificationServiceExtension::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] UNNotificationServiceExtension::cast(S) -> Self?
+pub fn UNNotificationServiceExtension::class() -> @Objc2Runtime.Class
+pub fn UNNotificationServiceExtension::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn UNNotificationServiceExtension::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn UNNotificationServiceExtension::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn UNNotificationServiceExtension::debug_description() -> String?
+pub fn UNNotificationServiceExtension::description() -> String?
+pub fn UNNotificationServiceExtension::did_receive_notification_request(Self, UNNotificationRequest, with_content_handler~ : (UNNotificationContent) -> Unit) -> Unit
+pub fn UNNotificationServiceExtension::did_receive_notification_request_raw(Self, UNNotificationRequest, with_content_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn UNNotificationServiceExtension::equal(Self, Self) -> Bool
+pub fn UNNotificationServiceExtension::from_object(@Objc2Runtime.Object) -> Self
+pub fn UNNotificationServiceExtension::hash() -> UInt64
+pub fn UNNotificationServiceExtension::hash_combine(Self, Hasher) -> Unit
+pub fn UNNotificationServiceExtension::init(Self) -> Self
+pub fn UNNotificationServiceExtension::initialize() -> Unit
+pub fn UNNotificationServiceExtension::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn UNNotificationServiceExtension::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn UNNotificationServiceExtension::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] UNNotificationServiceExtension::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn UNNotificationServiceExtension::load() -> Unit
+pub fn UNNotificationServiceExtension::new() -> Self
+pub fn UNNotificationServiceExtension::not_equal(Self, Self) -> Bool
+pub fn UNNotificationServiceExtension::output(Self, &Logger) -> Unit
+pub fn UNNotificationServiceExtension::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn UNNotificationServiceExtension::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn UNNotificationServiceExtension::service_extension_time_will_expire(Self) -> Unit
+pub fn[S : @Foundation.ToNSString] UNNotificationServiceExtension::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn UNNotificationServiceExtension::set_version(Int64) -> Unit
+pub fn UNNotificationServiceExtension::static_class() -> @Objc2Runtime.Class?
+pub fn UNNotificationServiceExtension::superclass() -> @Objc2Runtime.Class
+pub fn UNNotificationServiceExtension::tap(Self, (Self) -> Unit) -> Self
+pub fn UNNotificationServiceExtension::to_string(Self) -> String
+pub fn UNNotificationServiceExtension::use_stored_accessor() -> Bool
+pub fn UNNotificationServiceExtension::version() -> Int64
+pub impl Eq for UNNotificationServiceExtension
+pub impl Hash for UNNotificationServiceExtension
+pub impl Show for UNNotificationServiceExtension
+pub impl @Foundation.IsNSObject for UNNotificationServiceExtension
+pub impl @Objc2Runtime.ObjCObject for UNNotificationServiceExtension
+pub impl IsUNNotificationServiceExtension for UNNotificationServiceExtension
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct UNNotificationSetting(Int64)
+pub fn UNNotificationSetting::compare(Self, Self) -> Int32
+pub fn UNNotificationSetting::disabled() -> Self
+pub fn UNNotificationSetting::enabled() -> Self
+pub fn UNNotificationSetting::equal(Self, Self) -> Bool
+pub fn UNNotificationSetting::from_raw(Int64) -> Self
+pub fn UNNotificationSetting::hash(Self) -> Int32
+pub fn UNNotificationSetting::hash_combine(Self, Hasher) -> Unit
+pub fn UNNotificationSetting::not_equal(Self, Self) -> Bool
+pub fn UNNotificationSetting::not_supported() -> Self
+pub fn UNNotificationSetting::op_ge(Self, Self) -> Bool
+pub fn UNNotificationSetting::op_gt(Self, Self) -> Bool
+pub fn UNNotificationSetting::op_le(Self, Self) -> Bool
+pub fn UNNotificationSetting::op_lt(Self, Self) -> Bool
+pub fn UNNotificationSetting::output(Self, &Logger) -> Unit
+pub fn UNNotificationSetting::to_raw(Self) -> Int64
+pub fn UNNotificationSetting::to_repr(Self) -> @debug.Repr
+pub fn UNNotificationSetting::to_string(Self) -> String
+pub impl Show for UNNotificationSetting
+pub impl @Objc2Runtime.CEnum for UNNotificationSetting
+
+pub struct UNNotificationSettings(@Objc2Runtime.Object)
+pub fn UNNotificationSettings::access_instance_variables_directly() -> Bool
+pub fn UNNotificationSettings::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn UNNotificationSettings::alert_setting(Self) -> UNNotificationSetting
+pub fn UNNotificationSettings::alert_style(Self) -> UNAlertStyle
+pub fn UNNotificationSettings::alloc() -> Self
+pub fn UNNotificationSettings::announcement_setting(Self) -> UNNotificationSetting
+pub fn UNNotificationSettings::as_nsobject(Self) -> @Foundation.NSObject
+pub fn UNNotificationSettings::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn UNNotificationSettings::as_object(Self) -> @Objc2Runtime.Object
+pub fn UNNotificationSettings::as_unnotificationsettings(Self) -> Self
+pub fn UNNotificationSettings::authorization_status(Self) -> UNAuthorizationStatus
+pub fn[S : @Foundation.ToNSString] UNNotificationSettings::automatically_notifies_observers_for_key(S) -> Bool
+pub fn UNNotificationSettings::badge_setting(Self) -> UNNotificationSetting
+pub fn UNNotificationSettings::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn UNNotificationSettings::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn UNNotificationSettings::car_play_setting(Self) -> UNNotificationSetting
+pub fn[S : @Objc2Runtime.ObjCObject] UNNotificationSettings::cast(S) -> Self?
+pub fn UNNotificationSettings::class() -> @Objc2Runtime.Class
+pub fn UNNotificationSettings::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn UNNotificationSettings::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn UNNotificationSettings::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn UNNotificationSettings::critical_alert_setting(Self) -> UNNotificationSetting
+pub fn UNNotificationSettings::debug_description() -> String?
+pub fn UNNotificationSettings::description() -> String?
+pub fn UNNotificationSettings::direct_messages_setting(Self) -> UNNotificationSetting
+pub fn UNNotificationSettings::equal(Self, Self) -> Bool
+pub fn UNNotificationSettings::from_object(@Objc2Runtime.Object) -> Self
+pub fn UNNotificationSettings::hash() -> UInt64
+pub fn UNNotificationSettings::hash_combine(Self, Hasher) -> Unit
+pub fn UNNotificationSettings::initialize() -> Unit
+pub fn UNNotificationSettings::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn UNNotificationSettings::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn UNNotificationSettings::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] UNNotificationSettings::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn UNNotificationSettings::load() -> Unit
+pub fn UNNotificationSettings::lock_screen_setting(Self) -> UNNotificationSetting
+pub fn UNNotificationSettings::new() -> Self
+pub fn UNNotificationSettings::not_equal(Self, Self) -> Bool
+pub fn UNNotificationSettings::notification_center_setting(Self) -> UNNotificationSetting
+pub fn UNNotificationSettings::output(Self, &Logger) -> Unit
+pub fn UNNotificationSettings::provides_app_notification_settings(Self) -> Bool
+pub fn UNNotificationSettings::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn UNNotificationSettings::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn UNNotificationSettings::scheduled_delivery_setting(Self) -> UNNotificationSetting
+pub fn[S : @Foundation.ToNSString] UNNotificationSettings::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn UNNotificationSettings::set_version(Int64) -> Unit
+pub fn UNNotificationSettings::show_previews_setting(Self) -> UNShowPreviewsSetting
+pub fn UNNotificationSettings::sound_setting(Self) -> UNNotificationSetting
+pub fn UNNotificationSettings::static_class() -> @Objc2Runtime.Class?
+pub fn UNNotificationSettings::superclass() -> @Objc2Runtime.Class
+pub fn UNNotificationSettings::supports_secure_coding() -> Bool
+pub fn UNNotificationSettings::tap(Self, (Self) -> Unit) -> Self
+pub fn UNNotificationSettings::time_sensitive_setting(Self) -> UNNotificationSetting
+pub fn UNNotificationSettings::to_string(Self) -> String
+pub fn UNNotificationSettings::use_stored_accessor() -> Bool
+pub fn UNNotificationSettings::version() -> Int64
+pub impl Eq for UNNotificationSettings
+pub impl Hash for UNNotificationSettings
+pub impl Show for UNNotificationSettings
+pub impl @Foundation.IsNSObject for UNNotificationSettings
+pub impl @Objc2Runtime.ObjCObject for UNNotificationSettings
+pub impl IsUNNotificationSettings for UNNotificationSettings
+
+pub struct UNNotificationSound(@Objc2Runtime.Object)
+pub fn UNNotificationSound::access_instance_variables_directly() -> Bool
+pub fn UNNotificationSound::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn UNNotificationSound::alloc() -> Self
+pub fn UNNotificationSound::as_nsobject(Self) -> @Foundation.NSObject
+pub fn UNNotificationSound::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn UNNotificationSound::as_object(Self) -> @Objc2Runtime.Object
+pub fn UNNotificationSound::as_unnotificationsound(Self) -> Self
+pub fn[S : @Foundation.ToNSString] UNNotificationSound::automatically_notifies_observers_for_key(S) -> Bool
+pub fn UNNotificationSound::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn UNNotificationSound::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] UNNotificationSound::cast(S) -> Self?
+pub fn UNNotificationSound::class() -> @Objc2Runtime.Class
+pub fn UNNotificationSound::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn UNNotificationSound::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn UNNotificationSound::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn[S : @Foundation.ToNSString] UNNotificationSound::critical_sound_named(S) -> Self
+pub fn[S : @Foundation.ToNSString] UNNotificationSound::critical_sound_named_with_audio_volume(S, Double) -> Self
+pub fn UNNotificationSound::debug_description() -> String?
+pub fn UNNotificationSound::default_critical_sound() -> Self
+pub fn UNNotificationSound::default_critical_sound_with_audio_volume(Double) -> Self
+pub fn UNNotificationSound::default_ringtone_sound() -> Self
+pub fn UNNotificationSound::default_sound() -> Self
+pub fn UNNotificationSound::description() -> String?
+pub fn UNNotificationSound::equal(Self, Self) -> Bool
+pub fn UNNotificationSound::from_object(@Objc2Runtime.Object) -> Self
+pub fn UNNotificationSound::hash() -> UInt64
+pub fn UNNotificationSound::hash_combine(Self, Hasher) -> Unit
+pub fn UNNotificationSound::initialize() -> Unit
+pub fn UNNotificationSound::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn UNNotificationSound::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn UNNotificationSound::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] UNNotificationSound::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn UNNotificationSound::load() -> Unit
+pub fn UNNotificationSound::new() -> Self
+pub fn UNNotificationSound::not_equal(Self, Self) -> Bool
+pub fn UNNotificationSound::output(Self, &Logger) -> Unit
+pub fn UNNotificationSound::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn UNNotificationSound::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] UNNotificationSound::ringtone_sound_named(S) -> Self
+pub fn[S : @Foundation.ToNSString] UNNotificationSound::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn UNNotificationSound::set_version(Int64) -> Unit
+pub fn[S : @Foundation.ToNSString] UNNotificationSound::sound_named(S) -> Self
+pub fn UNNotificationSound::static_class() -> @Objc2Runtime.Class?
+pub fn UNNotificationSound::superclass() -> @Objc2Runtime.Class
+pub fn UNNotificationSound::supports_secure_coding() -> Bool
+pub fn UNNotificationSound::tap(Self, (Self) -> Unit) -> Self
+pub fn UNNotificationSound::to_string(Self) -> String
+pub fn UNNotificationSound::use_stored_accessor() -> Bool
+pub fn UNNotificationSound::version() -> Int64
+pub impl Eq for UNNotificationSound
+pub impl Hash for UNNotificationSound
+pub impl Show for UNNotificationSound
+pub impl @Foundation.IsNSObject for UNNotificationSound
+pub impl @Objc2Runtime.ObjCObject for UNNotificationSound
+pub impl IsUNNotificationSound for UNNotificationSound
+
+pub struct UNNotificationTrigger(@Objc2Runtime.Object)
+pub fn UNNotificationTrigger::access_instance_variables_directly() -> Bool
+pub fn UNNotificationTrigger::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn UNNotificationTrigger::alloc() -> Self
+pub fn UNNotificationTrigger::as_nsobject(Self) -> @Foundation.NSObject
+pub fn UNNotificationTrigger::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn UNNotificationTrigger::as_object(Self) -> @Objc2Runtime.Object
+pub fn UNNotificationTrigger::as_unnotificationtrigger(Self) -> Self
+pub fn[S : @Foundation.ToNSString] UNNotificationTrigger::automatically_notifies_observers_for_key(S) -> Bool
+pub fn UNNotificationTrigger::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn UNNotificationTrigger::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] UNNotificationTrigger::cast(S) -> Self?
+pub fn UNNotificationTrigger::class() -> @Objc2Runtime.Class
+pub fn UNNotificationTrigger::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn UNNotificationTrigger::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn UNNotificationTrigger::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn UNNotificationTrigger::debug_description() -> String?
+pub fn UNNotificationTrigger::description() -> String?
+pub fn UNNotificationTrigger::equal(Self, Self) -> Bool
+pub fn UNNotificationTrigger::from_object(@Objc2Runtime.Object) -> Self
+pub fn UNNotificationTrigger::hash() -> UInt64
+pub fn UNNotificationTrigger::hash_combine(Self, Hasher) -> Unit
+pub fn UNNotificationTrigger::initialize() -> Unit
+pub fn UNNotificationTrigger::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn UNNotificationTrigger::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn UNNotificationTrigger::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] UNNotificationTrigger::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn UNNotificationTrigger::load() -> Unit
+pub fn UNNotificationTrigger::new() -> Self
+pub fn UNNotificationTrigger::not_equal(Self, Self) -> Bool
+pub fn UNNotificationTrigger::output(Self, &Logger) -> Unit
+pub fn UNNotificationTrigger::repeats(Self) -> Bool
+pub fn UNNotificationTrigger::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn UNNotificationTrigger::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] UNNotificationTrigger::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn UNNotificationTrigger::set_version(Int64) -> Unit
+pub fn UNNotificationTrigger::static_class() -> @Objc2Runtime.Class?
+pub fn UNNotificationTrigger::superclass() -> @Objc2Runtime.Class
+pub fn UNNotificationTrigger::supports_secure_coding() -> Bool
+pub fn UNNotificationTrigger::tap(Self, (Self) -> Unit) -> Self
+pub fn UNNotificationTrigger::to_string(Self) -> String
+pub fn UNNotificationTrigger::use_stored_accessor() -> Bool
+pub fn UNNotificationTrigger::version() -> Int64
+pub impl Eq for UNNotificationTrigger
+pub impl Hash for UNNotificationTrigger
+pub impl Show for UNNotificationTrigger
+pub impl @Foundation.IsNSObject for UNNotificationTrigger
+pub impl @Objc2Runtime.ObjCObject for UNNotificationTrigger
+pub impl IsUNNotificationTrigger for UNNotificationTrigger
+
+pub struct UNPushNotificationTrigger(@Objc2Runtime.Object)
+pub fn UNPushNotificationTrigger::access_instance_variables_directly() -> Bool
+pub fn UNPushNotificationTrigger::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn UNPushNotificationTrigger::alloc() -> Self
+pub fn UNPushNotificationTrigger::as_nsobject(Self) -> @Foundation.NSObject
+pub fn UNPushNotificationTrigger::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn UNPushNotificationTrigger::as_object(Self) -> @Objc2Runtime.Object
+pub fn UNPushNotificationTrigger::as_unnotificationtrigger(Self) -> UNNotificationTrigger
+pub fn UNPushNotificationTrigger::as_unpushnotificationtrigger(Self) -> Self
+pub fn[S : @Foundation.ToNSString] UNPushNotificationTrigger::automatically_notifies_observers_for_key(S) -> Bool
+pub fn UNPushNotificationTrigger::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn UNPushNotificationTrigger::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] UNPushNotificationTrigger::cast(S) -> Self?
+pub fn UNPushNotificationTrigger::class() -> @Objc2Runtime.Class
+pub fn UNPushNotificationTrigger::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn UNPushNotificationTrigger::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn UNPushNotificationTrigger::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn UNPushNotificationTrigger::debug_description() -> String?
+pub fn UNPushNotificationTrigger::description() -> String?
+pub fn UNPushNotificationTrigger::equal(Self, Self) -> Bool
+pub fn UNPushNotificationTrigger::from_object(@Objc2Runtime.Object) -> Self
+pub fn UNPushNotificationTrigger::hash() -> UInt64
+pub fn UNPushNotificationTrigger::hash_combine(Self, Hasher) -> Unit
+pub fn UNPushNotificationTrigger::init(Self) -> Self
+pub fn UNPushNotificationTrigger::initialize() -> Unit
+pub fn UNPushNotificationTrigger::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn UNPushNotificationTrigger::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn UNPushNotificationTrigger::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] UNPushNotificationTrigger::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn UNPushNotificationTrigger::load() -> Unit
+pub fn UNPushNotificationTrigger::new() -> Self
+pub fn UNPushNotificationTrigger::not_equal(Self, Self) -> Bool
+pub fn UNPushNotificationTrigger::output(Self, &Logger) -> Unit
+pub fn UNPushNotificationTrigger::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn UNPushNotificationTrigger::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] UNPushNotificationTrigger::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn UNPushNotificationTrigger::set_version(Int64) -> Unit
+pub fn UNPushNotificationTrigger::static_class() -> @Objc2Runtime.Class?
+pub fn UNPushNotificationTrigger::superclass() -> @Objc2Runtime.Class
+pub fn UNPushNotificationTrigger::supports_secure_coding() -> Bool
+pub fn UNPushNotificationTrigger::tap(Self, (Self) -> Unit) -> Self
+pub fn UNPushNotificationTrigger::to_string(Self) -> String
+pub fn UNPushNotificationTrigger::use_stored_accessor() -> Bool
+pub fn UNPushNotificationTrigger::version() -> Int64
+pub impl Eq for UNPushNotificationTrigger
+pub impl Hash for UNPushNotificationTrigger
+pub impl Show for UNPushNotificationTrigger
+pub impl @Foundation.IsNSObject for UNPushNotificationTrigger
+pub impl @Objc2Runtime.ObjCObject for UNPushNotificationTrigger
+pub impl IsUNNotificationTrigger for UNPushNotificationTrigger
+pub impl IsUNPushNotificationTrigger for UNPushNotificationTrigger
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct UNShowPreviewsSetting(Int64)
+pub fn UNShowPreviewsSetting::always() -> Self
+pub fn UNShowPreviewsSetting::compare(Self, Self) -> Int32
+pub fn UNShowPreviewsSetting::equal(Self, Self) -> Bool
+pub fn UNShowPreviewsSetting::from_raw(Int64) -> Self
+pub fn UNShowPreviewsSetting::hash(Self) -> Int32
+pub fn UNShowPreviewsSetting::hash_combine(Self, Hasher) -> Unit
+pub fn UNShowPreviewsSetting::never() -> Self
+pub fn UNShowPreviewsSetting::not_equal(Self, Self) -> Bool
+pub fn UNShowPreviewsSetting::op_ge(Self, Self) -> Bool
+pub fn UNShowPreviewsSetting::op_gt(Self, Self) -> Bool
+pub fn UNShowPreviewsSetting::op_le(Self, Self) -> Bool
+pub fn UNShowPreviewsSetting::op_lt(Self, Self) -> Bool
+pub fn UNShowPreviewsSetting::output(Self, &Logger) -> Unit
+pub fn UNShowPreviewsSetting::to_raw(Self) -> Int64
+pub fn UNShowPreviewsSetting::to_repr(Self) -> @debug.Repr
+pub fn UNShowPreviewsSetting::to_string(Self) -> String
+pub fn UNShowPreviewsSetting::when_authenticated() -> Self
+pub impl Show for UNShowPreviewsSetting
+pub impl @Objc2Runtime.CEnum for UNShowPreviewsSetting
+
+pub struct UNTextInputNotificationAction(@Objc2Runtime.Object)
+pub fn UNTextInputNotificationAction::access_instance_variables_directly() -> Bool
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] UNTextInputNotificationAction::action_with_identifier(S, title~ : S2, options? : @Objc2Runtime.Bitflags[UNNotificationActionOptions]) -> Self
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] UNTextInputNotificationAction::action_with_identifier_title(S, S2, options? : @Objc2Runtime.Bitflags[UNNotificationActionOptions], icon? : UNNotificationActionIcon) -> Self
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString, S3 : @Foundation.ToNSString, S4 : @Foundation.ToNSString] UNTextInputNotificationAction::action_with_identifier_title_options_icon_text_input_button_title_text_input_placeholder(S, S2, @Objc2Runtime.Bitflags[UNNotificationActionOptions], UNNotificationActionIcon?, S3, S4) -> Self
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString, S3 : @Foundation.ToNSString, S4 : @Foundation.ToNSString] UNTextInputNotificationAction::action_with_identifier_title_options_text_input_button_title_text_input_placeholder(S, S2, @Objc2Runtime.Bitflags[UNNotificationActionOptions], S3, S4) -> Self
+pub fn UNTextInputNotificationAction::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn UNTextInputNotificationAction::alloc() -> Self
+pub fn UNTextInputNotificationAction::as_nsobject(Self) -> @Foundation.NSObject
+pub fn UNTextInputNotificationAction::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn UNTextInputNotificationAction::as_object(Self) -> @Objc2Runtime.Object
+pub fn UNTextInputNotificationAction::as_unnotificationaction(Self) -> UNNotificationAction
+pub fn UNTextInputNotificationAction::as_untextinputnotificationaction(Self) -> Self
+pub fn[S : @Foundation.ToNSString] UNTextInputNotificationAction::automatically_notifies_observers_for_key(S) -> Bool
+pub fn UNTextInputNotificationAction::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn UNTextInputNotificationAction::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] UNTextInputNotificationAction::cast(S) -> Self?
+pub fn UNTextInputNotificationAction::class() -> @Objc2Runtime.Class
+pub fn UNTextInputNotificationAction::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn UNTextInputNotificationAction::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn UNTextInputNotificationAction::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn UNTextInputNotificationAction::debug_description() -> String?
+pub fn UNTextInputNotificationAction::description() -> String?
+pub fn UNTextInputNotificationAction::equal(Self, Self) -> Bool
+pub fn UNTextInputNotificationAction::from_object(@Objc2Runtime.Object) -> Self
+pub fn UNTextInputNotificationAction::hash() -> UInt64
+pub fn UNTextInputNotificationAction::hash_combine(Self, Hasher) -> Unit
+pub fn UNTextInputNotificationAction::init(Self) -> Self
+pub fn UNTextInputNotificationAction::initialize() -> Unit
+pub fn UNTextInputNotificationAction::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn UNTextInputNotificationAction::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn UNTextInputNotificationAction::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] UNTextInputNotificationAction::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn UNTextInputNotificationAction::load() -> Unit
+pub fn UNTextInputNotificationAction::new() -> Self
+pub fn UNTextInputNotificationAction::not_equal(Self, Self) -> Bool
+pub fn UNTextInputNotificationAction::output(Self, &Logger) -> Unit
+pub fn UNTextInputNotificationAction::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn UNTextInputNotificationAction::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] UNTextInputNotificationAction::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn UNTextInputNotificationAction::set_version(Int64) -> Unit
+pub fn UNTextInputNotificationAction::static_class() -> @Objc2Runtime.Class?
+pub fn UNTextInputNotificationAction::superclass() -> @Objc2Runtime.Class
+pub fn UNTextInputNotificationAction::supports_secure_coding() -> Bool
+pub fn UNTextInputNotificationAction::tap(Self, (Self) -> Unit) -> Self
+pub fn UNTextInputNotificationAction::text_input_button_title(Self) -> String
+pub fn UNTextInputNotificationAction::text_input_placeholder(Self) -> String
+pub fn UNTextInputNotificationAction::to_string(Self) -> String
+pub fn UNTextInputNotificationAction::use_stored_accessor() -> Bool
+pub fn UNTextInputNotificationAction::version() -> Int64
+pub impl Eq for UNTextInputNotificationAction
+pub impl Hash for UNTextInputNotificationAction
+pub impl Show for UNTextInputNotificationAction
+pub impl @Foundation.IsNSObject for UNTextInputNotificationAction
+pub impl @Objc2Runtime.ObjCObject for UNTextInputNotificationAction
+pub impl IsUNNotificationAction for UNTextInputNotificationAction
+pub impl IsUNTextInputNotificationAction for UNTextInputNotificationAction
+
+pub struct UNTextInputNotificationResponse(@Objc2Runtime.Object)
+pub fn UNTextInputNotificationResponse::access_instance_variables_directly() -> Bool
+pub fn UNTextInputNotificationResponse::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn UNTextInputNotificationResponse::alloc() -> Self
+pub fn UNTextInputNotificationResponse::as_nsobject(Self) -> @Foundation.NSObject
+pub fn UNTextInputNotificationResponse::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn UNTextInputNotificationResponse::as_object(Self) -> @Objc2Runtime.Object
+pub fn UNTextInputNotificationResponse::as_unnotificationresponse(Self) -> UNNotificationResponse
+pub fn UNTextInputNotificationResponse::as_untextinputnotificationresponse(Self) -> Self
+pub fn[S : @Foundation.ToNSString] UNTextInputNotificationResponse::automatically_notifies_observers_for_key(S) -> Bool
+pub fn UNTextInputNotificationResponse::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn UNTextInputNotificationResponse::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] UNTextInputNotificationResponse::cast(S) -> Self?
+pub fn UNTextInputNotificationResponse::class() -> @Objc2Runtime.Class
+pub fn UNTextInputNotificationResponse::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn UNTextInputNotificationResponse::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn UNTextInputNotificationResponse::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn UNTextInputNotificationResponse::debug_description() -> String?
+pub fn UNTextInputNotificationResponse::description() -> String?
+pub fn UNTextInputNotificationResponse::equal(Self, Self) -> Bool
+pub fn UNTextInputNotificationResponse::from_object(@Objc2Runtime.Object) -> Self
+pub fn UNTextInputNotificationResponse::hash() -> UInt64
+pub fn UNTextInputNotificationResponse::hash_combine(Self, Hasher) -> Unit
+pub fn UNTextInputNotificationResponse::init(Self) -> Self
+pub fn UNTextInputNotificationResponse::initialize() -> Unit
+pub fn UNTextInputNotificationResponse::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn UNTextInputNotificationResponse::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn UNTextInputNotificationResponse::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] UNTextInputNotificationResponse::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn UNTextInputNotificationResponse::load() -> Unit
+pub fn UNTextInputNotificationResponse::new() -> Self
+pub fn UNTextInputNotificationResponse::not_equal(Self, Self) -> Bool
+pub fn UNTextInputNotificationResponse::output(Self, &Logger) -> Unit
+pub fn UNTextInputNotificationResponse::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn UNTextInputNotificationResponse::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] UNTextInputNotificationResponse::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn UNTextInputNotificationResponse::set_version(Int64) -> Unit
+pub fn UNTextInputNotificationResponse::static_class() -> @Objc2Runtime.Class?
+pub fn UNTextInputNotificationResponse::superclass() -> @Objc2Runtime.Class
+pub fn UNTextInputNotificationResponse::supports_secure_coding() -> Bool
+pub fn UNTextInputNotificationResponse::tap(Self, (Self) -> Unit) -> Self
+pub fn UNTextInputNotificationResponse::to_string(Self) -> String
+pub fn UNTextInputNotificationResponse::use_stored_accessor() -> Bool
+pub fn UNTextInputNotificationResponse::user_text(Self) -> String
+pub fn UNTextInputNotificationResponse::version() -> Int64
+pub impl Eq for UNTextInputNotificationResponse
+pub impl Hash for UNTextInputNotificationResponse
+pub impl Show for UNTextInputNotificationResponse
+pub impl @Foundation.IsNSObject for UNTextInputNotificationResponse
+pub impl @Objc2Runtime.ObjCObject for UNTextInputNotificationResponse
+pub impl IsUNNotificationResponse for UNTextInputNotificationResponse
+pub impl IsUNTextInputNotificationResponse for UNTextInputNotificationResponse
+
+pub struct UNTimeIntervalNotificationTrigger(@Objc2Runtime.Object)
+pub fn UNTimeIntervalNotificationTrigger::access_instance_variables_directly() -> Bool
+pub fn UNTimeIntervalNotificationTrigger::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn UNTimeIntervalNotificationTrigger::alloc() -> Self
+pub fn UNTimeIntervalNotificationTrigger::as_nsobject(Self) -> @Foundation.NSObject
+pub fn UNTimeIntervalNotificationTrigger::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn UNTimeIntervalNotificationTrigger::as_object(Self) -> @Objc2Runtime.Object
+pub fn UNTimeIntervalNotificationTrigger::as_unnotificationtrigger(Self) -> UNNotificationTrigger
+pub fn UNTimeIntervalNotificationTrigger::as_untimeintervalnotificationtrigger(Self) -> Self
+pub fn[S : @Foundation.ToNSString] UNTimeIntervalNotificationTrigger::automatically_notifies_observers_for_key(S) -> Bool
+pub fn UNTimeIntervalNotificationTrigger::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn UNTimeIntervalNotificationTrigger::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] UNTimeIntervalNotificationTrigger::cast(S) -> Self?
+pub fn UNTimeIntervalNotificationTrigger::class() -> @Objc2Runtime.Class
+pub fn UNTimeIntervalNotificationTrigger::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn UNTimeIntervalNotificationTrigger::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn UNTimeIntervalNotificationTrigger::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn UNTimeIntervalNotificationTrigger::debug_description() -> String?
+pub fn UNTimeIntervalNotificationTrigger::description() -> String?
+pub fn UNTimeIntervalNotificationTrigger::equal(Self, Self) -> Bool
+pub fn UNTimeIntervalNotificationTrigger::from_object(@Objc2Runtime.Object) -> Self
+pub fn UNTimeIntervalNotificationTrigger::hash() -> UInt64
+pub fn UNTimeIntervalNotificationTrigger::hash_combine(Self, Hasher) -> Unit
+pub fn UNTimeIntervalNotificationTrigger::init(Self) -> Self
+pub fn UNTimeIntervalNotificationTrigger::initialize() -> Unit
+pub fn UNTimeIntervalNotificationTrigger::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn UNTimeIntervalNotificationTrigger::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn UNTimeIntervalNotificationTrigger::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] UNTimeIntervalNotificationTrigger::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn UNTimeIntervalNotificationTrigger::load() -> Unit
+pub fn UNTimeIntervalNotificationTrigger::new() -> Self
+pub fn UNTimeIntervalNotificationTrigger::next_trigger_date(Self) -> @Foundation.NSDate?
+pub fn UNTimeIntervalNotificationTrigger::not_equal(Self, Self) -> Bool
+pub fn UNTimeIntervalNotificationTrigger::output(Self, &Logger) -> Unit
+pub fn UNTimeIntervalNotificationTrigger::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn UNTimeIntervalNotificationTrigger::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] UNTimeIntervalNotificationTrigger::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn UNTimeIntervalNotificationTrigger::set_version(Int64) -> Unit
+pub fn UNTimeIntervalNotificationTrigger::static_class() -> @Objc2Runtime.Class?
+pub fn UNTimeIntervalNotificationTrigger::superclass() -> @Objc2Runtime.Class
+pub fn UNTimeIntervalNotificationTrigger::supports_secure_coding() -> Bool
+pub fn UNTimeIntervalNotificationTrigger::tap(Self, (Self) -> Unit) -> Self
+pub fn UNTimeIntervalNotificationTrigger::time_interval(Self) -> Double
+pub fn UNTimeIntervalNotificationTrigger::to_string(Self) -> String
+pub fn UNTimeIntervalNotificationTrigger::trigger_with_time_interval(Double, repeats~ : Bool) -> Self
+pub fn UNTimeIntervalNotificationTrigger::use_stored_accessor() -> Bool
+pub fn UNTimeIntervalNotificationTrigger::version() -> Int64
+pub impl Eq for UNTimeIntervalNotificationTrigger
+pub impl Hash for UNTimeIntervalNotificationTrigger
+pub impl Show for UNTimeIntervalNotificationTrigger
+pub impl @Foundation.IsNSObject for UNTimeIntervalNotificationTrigger
+pub impl @Objc2Runtime.ObjCObject for UNTimeIntervalNotificationTrigger
+pub impl IsUNNotificationTrigger for UNTimeIntervalNotificationTrigger
+pub impl IsUNTimeIntervalNotificationTrigger for UNTimeIntervalNotificationTrigger
+
+pub struct UNUserNotificationCenter(@Objc2Runtime.Object)
+pub fn UNUserNotificationCenter::access_instance_variables_directly() -> Bool
+pub fn UNUserNotificationCenter::add_notification_request(Self, UNNotificationRequest, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn UNUserNotificationCenter::add_notification_request_async(Self, UNNotificationRequest) -> Unit raise @Objc2Runtime.CocoaError
+pub fn UNUserNotificationCenter::add_notification_request_raw(Self, UNNotificationRequest, @Objc2Runtime.Block) -> Unit
+pub fn UNUserNotificationCenter::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn UNUserNotificationCenter::alloc() -> Self
+pub fn UNUserNotificationCenter::as_nsobject(Self) -> @Foundation.NSObject
+pub fn UNUserNotificationCenter::as_object(Self) -> @Objc2Runtime.Object
+pub fn UNUserNotificationCenter::as_unusernotificationcenter(Self) -> Self
+pub fn[S : @Foundation.ToNSString] UNUserNotificationCenter::automatically_notifies_observers_for_key(S) -> Bool
+pub fn UNUserNotificationCenter::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn UNUserNotificationCenter::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] UNUserNotificationCenter::cast(S) -> Self?
+pub fn UNUserNotificationCenter::class() -> @Objc2Runtime.Class
+pub fn UNUserNotificationCenter::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn UNUserNotificationCenter::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn UNUserNotificationCenter::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn UNUserNotificationCenter::current_checked() -> Self?
+pub fn UNUserNotificationCenter::current_notification_center() -> Self
+pub fn UNUserNotificationCenter::debug_description() -> String?
+pub fn UNUserNotificationCenter::delegate(Self) -> UNUserNotificationCenterDelegate?
+pub fn UNUserNotificationCenter::description() -> String?
+pub fn UNUserNotificationCenter::equal(Self, Self) -> Bool
+pub fn UNUserNotificationCenter::from_object(@Objc2Runtime.Object) -> Self
+pub fn UNUserNotificationCenter::get_delivered_notifications(Self, (@Foundation.NSArray) -> Unit) -> Unit
+pub async fn UNUserNotificationCenter::get_delivered_notifications_async(Self) -> @Foundation.NSArray? raise @Objc2Runtime.CocoaError
+pub fn UNUserNotificationCenter::get_delivered_notifications_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn UNUserNotificationCenter::get_notification_categories(Self, (@Foundation.NSSet) -> Unit) -> Unit
+pub async fn UNUserNotificationCenter::get_notification_categories_async(Self) -> @Foundation.NSSet? raise @Objc2Runtime.CocoaError
+pub fn UNUserNotificationCenter::get_notification_categories_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn UNUserNotificationCenter::get_notification_settings(Self, (UNNotificationSettings) -> Unit) -> Unit
+pub async fn UNUserNotificationCenter::get_notification_settings_async(Self) -> UNNotificationSettings? raise @Objc2Runtime.CocoaError
+pub fn UNUserNotificationCenter::get_notification_settings_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn UNUserNotificationCenter::get_pending_notification_requests(Self, (@Foundation.NSArray) -> Unit) -> Unit
+pub async fn UNUserNotificationCenter::get_pending_notification_requests_async(Self) -> @Foundation.NSArray? raise @Objc2Runtime.CocoaError
+pub fn UNUserNotificationCenter::get_pending_notification_requests_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn UNUserNotificationCenter::hash() -> UInt64
+pub fn UNUserNotificationCenter::hash_combine(Self, Hasher) -> Unit
+pub fn UNUserNotificationCenter::initialize() -> Unit
+pub fn UNUserNotificationCenter::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn UNUserNotificationCenter::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn UNUserNotificationCenter::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] UNUserNotificationCenter::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn UNUserNotificationCenter::load() -> Unit
+pub fn UNUserNotificationCenter::new() -> Self
+pub fn UNUserNotificationCenter::not_equal(Self, Self) -> Bool
+pub fn UNUserNotificationCenter::output(Self, &Logger) -> Unit
+pub fn UNUserNotificationCenter::remove_all_delivered_notifications(Self) -> Unit
+pub fn UNUserNotificationCenter::remove_all_pending_notification_requests(Self) -> Unit
+pub fn UNUserNotificationCenter::remove_delivered_notifications_with_identifiers(Self, @Foundation.NSArrayOf[@Foundation.NSString]) -> Unit
+pub fn UNUserNotificationCenter::remove_pending_notification_requests_with_identifiers(Self, @Foundation.NSArrayOf[@Foundation.NSString]) -> Unit
+pub fn UNUserNotificationCenter::request_authorization_with_options(Self, @Objc2Runtime.Bitflags[UNAuthorizationOptions], (Bool, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn UNUserNotificationCenter::request_authorization_with_options_async(Self, @Objc2Runtime.Bitflags[UNAuthorizationOptions]) -> Bool raise @Objc2Runtime.CocoaError
+pub fn UNUserNotificationCenter::request_authorization_with_options_raw(Self, @Objc2Runtime.Bitflags[UNAuthorizationOptions], @Objc2Runtime.Block) -> Unit
+pub fn UNUserNotificationCenter::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn UNUserNotificationCenter::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn UNUserNotificationCenter::set_badge_count(Self, Int64, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn UNUserNotificationCenter::set_badge_count_async(Self, Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn UNUserNotificationCenter::set_badge_count_raw(Self, Int64, @Objc2Runtime.Block) -> Unit
+pub fn UNUserNotificationCenter::set_delegate(Self, UNUserNotificationCenterDelegate?) -> Unit
+pub fn[S : @Foundation.ToNSString] UNUserNotificationCenter::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn UNUserNotificationCenter::set_notification_categories(Self, @Foundation.NSSetOf[UNNotificationCategory]) -> Unit
+pub fn UNUserNotificationCenter::set_version(Int64) -> Unit
+pub fn UNUserNotificationCenter::static_class() -> @Objc2Runtime.Class?
+pub fn UNUserNotificationCenter::superclass() -> @Objc2Runtime.Class
+pub fn UNUserNotificationCenter::supports_content_extensions(Self) -> Bool
+pub fn UNUserNotificationCenter::tap(Self, (Self) -> Unit) -> Self
+pub fn UNUserNotificationCenter::to_string(Self) -> String
+pub fn UNUserNotificationCenter::use_stored_accessor() -> Bool
+pub fn UNUserNotificationCenter::version() -> Int64
+pub impl Eq for UNUserNotificationCenter
+pub impl Hash for UNUserNotificationCenter
+pub impl Show for UNUserNotificationCenter
+pub impl @Foundation.IsNSObject for UNUserNotificationCenter
+pub impl @Objc2Runtime.ObjCObject for UNUserNotificationCenter
+pub impl IsUNUserNotificationCenter for UNUserNotificationCenter
+
+pub struct UNUserNotificationCenterDelegate(@Objc2Runtime.Object)
+pub fn UNUserNotificationCenterDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn UNUserNotificationCenterDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn UNUserNotificationCenterDelegate::as_unusernotificationcenterdelegate(Self) -> Self
+pub fn[S : @Objc2Runtime.ObjCObject] UNUserNotificationCenterDelegate::cast(S) -> Self?
+pub fn UNUserNotificationCenterDelegate::equal(Self, Self) -> Bool
+pub fn UNUserNotificationCenterDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn UNUserNotificationCenterDelegate::hash(Self) -> Int32
+pub fn UNUserNotificationCenterDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn UNUserNotificationCenterDelegate::not_equal(Self, Self) -> Bool
+pub fn UNUserNotificationCenterDelegate::on_did_receive_notification_response(@Objc2Runtime.ClassDecl, (Self, UNUserNotificationCenter, UNNotificationResponse, () -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn UNUserNotificationCenterDelegate::on_open_settings_for_notification(@Objc2Runtime.ClassDecl, (Self, UNUserNotificationCenter, UNNotification?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn UNUserNotificationCenterDelegate::on_will_present_notification(@Objc2Runtime.ClassDecl, (Self, UNUserNotificationCenter, UNNotification, (@Objc2Runtime.Bitflags[UNNotificationPresentationOptions]) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn UNUserNotificationCenterDelegate::output(Self, &Logger) -> Unit
+pub fn UNUserNotificationCenterDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn UNUserNotificationCenterDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn UNUserNotificationCenterDelegate::to_string(Self) -> String
+pub fn UNUserNotificationCenterDelegate::user_notification_center(Self, UNUserNotificationCenter, open_settings_for_notification? : UNNotification) -> Unit
+pub fn UNUserNotificationCenterDelegate::user_notification_center_did_receive_notification_response(Self, UNUserNotificationCenter, UNNotificationResponse, () -> Unit) -> Unit
+pub async fn UNUserNotificationCenterDelegate::user_notification_center_did_receive_notification_response_async(Self, UNUserNotificationCenter, UNNotificationResponse) -> Unit raise @Objc2Runtime.CocoaError
+pub fn UNUserNotificationCenterDelegate::user_notification_center_did_receive_notification_response_raw(Self, UNUserNotificationCenter, UNNotificationResponse, @Objc2Runtime.Block) -> Unit
+pub fn UNUserNotificationCenterDelegate::user_notification_center_will_present_notification(Self, UNUserNotificationCenter, UNNotification, (@Objc2Runtime.Bitflags[UNNotificationPresentationOptions]) -> Unit) -> Unit
+pub async fn UNUserNotificationCenterDelegate::user_notification_center_will_present_notification_async(Self, UNUserNotificationCenter, UNNotification) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn UNUserNotificationCenterDelegate::user_notification_center_will_present_notification_raw(Self, UNUserNotificationCenter, UNNotification, @Objc2Runtime.Block) -> Unit
+pub impl Eq for UNUserNotificationCenterDelegate
+pub impl Hash for UNUserNotificationCenterDelegate
+pub impl Show for UNUserNotificationCenterDelegate
+pub impl @Objc2Runtime.ObjCObject for UNUserNotificationCenterDelegate
+pub impl IsUNUserNotificationCenterDelegate for UNUserNotificationCenterDelegate
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsUNCalendarNotificationTrigger {
+  fn as_uncalendarnotificationtrigger(Self) -> UNCalendarNotificationTrigger
+}
+
+pub(open) trait IsUNLocationNotificationTrigger {
+  fn as_unlocationnotificationtrigger(Self) -> UNLocationNotificationTrigger
+}
+
+pub(open) trait IsUNMutableNotificationContent {
+  fn as_unmutablenotificationcontent(Self) -> UNMutableNotificationContent
+}
+
+pub(open) trait IsUNNotification {
+  fn as_unnotification(Self) -> UNNotification
+}
+
+pub(open) trait IsUNNotificationAction {
+  fn as_unnotificationaction(Self) -> UNNotificationAction
+}
+
+pub(open) trait IsUNNotificationActionIcon {
+  fn as_unnotificationactionicon(Self) -> UNNotificationActionIcon
+}
+
+pub(open) trait IsUNNotificationAttachment {
+  fn as_unnotificationattachment(Self) -> UNNotificationAttachment
+}
+
+pub(open) trait IsUNNotificationAttributedMessageContext {
+  fn as_unnotificationattributedmessagecontext(Self) -> UNNotificationAttributedMessageContext
+}
+
+pub(open) trait IsUNNotificationCategory {
+  fn as_unnotificationcategory(Self) -> UNNotificationCategory
+}
+
+pub(open) trait IsUNNotificationContent {
+  fn as_unnotificationcontent(Self) -> UNNotificationContent
+}
+
+pub(open) trait IsUNNotificationRequest {
+  fn as_unnotificationrequest(Self) -> UNNotificationRequest
+}
+
+pub(open) trait IsUNNotificationResponse {
+  fn as_unnotificationresponse(Self) -> UNNotificationResponse
+}
+
+pub(open) trait IsUNNotificationServiceExtension {
+  fn as_unnotificationserviceextension(Self) -> UNNotificationServiceExtension
+}
+
+pub(open) trait IsUNNotificationSettings {
+  fn as_unnotificationsettings(Self) -> UNNotificationSettings
+}
+
+pub(open) trait IsUNNotificationSound {
+  fn as_unnotificationsound(Self) -> UNNotificationSound
+}
+
+pub(open) trait IsUNNotificationTrigger {
+  fn as_unnotificationtrigger(Self) -> UNNotificationTrigger
+}
+
+pub(open) trait IsUNPushNotificationTrigger {
+  fn as_unpushnotificationtrigger(Self) -> UNPushNotificationTrigger
+}
+
+pub(open) trait IsUNTextInputNotificationAction {
+  fn as_untextinputnotificationaction(Self) -> UNTextInputNotificationAction
+}
+
+pub(open) trait IsUNTextInputNotificationResponse {
+  fn as_untextinputnotificationresponse(Self) -> UNTextInputNotificationResponse
+}
+
+pub(open) trait IsUNTimeIntervalNotificationTrigger {
+  fn as_untimeintervalnotificationtrigger(Self) -> UNTimeIntervalNotificationTrigger
+}
+
+pub(open) trait IsUNUserNotificationCenter {
+  fn as_unusernotificationcenter(Self) -> UNUserNotificationCenter
+}
+
+pub(open) trait IsUNUserNotificationCenterDelegate {
+  fn as_unusernotificationcenterdelegate(Self) -> UNUserNotificationCenterDelegate
+}

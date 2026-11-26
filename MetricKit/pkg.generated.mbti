@@ -1,0 +1,2347 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/MetricKit"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Objc2Runtime",
+}
+
+// Values
+pub const MXErrorLaunchTaskDuplicated : Int64 = 3
+
+pub const MXErrorLaunchTaskInternalFailure : Int64 = 5
+
+pub const MXErrorLaunchTaskInvalidID : Int64 = 0
+
+pub const MXErrorLaunchTaskMaxCount : Int64 = 1
+
+pub const MXErrorLaunchTaskPastDeadline : Int64 = 2
+
+pub const MXErrorLaunchTaskUnknown : Int64 = 4
+
+pub fn mx_error_domain() -> String?
+
+// Errors
+
+// Types and methods
+pub struct MXAnimationMetric(@Objc2Runtime.Object)
+pub fn MXAnimationMetric::access_instance_variables_directly() -> Bool
+pub fn MXAnimationMetric::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MXAnimationMetric::alloc() -> Self
+pub fn MXAnimationMetric::as_mxanimationmetric(Self) -> Self
+pub fn MXAnimationMetric::as_mxmetric(Self) -> MXMetric
+pub fn MXAnimationMetric::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MXAnimationMetric::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn MXAnimationMetric::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MXAnimationMetric::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MXAnimationMetric::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MXAnimationMetric::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MXAnimationMetric::cast(S) -> Self?
+pub fn MXAnimationMetric::class() -> @Objc2Runtime.Class
+pub fn MXAnimationMetric::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MXAnimationMetric::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MXAnimationMetric::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MXAnimationMetric::debug_description() -> String?
+pub fn MXAnimationMetric::description() -> String?
+pub fn MXAnimationMetric::equal(Self, Self) -> Bool
+pub fn MXAnimationMetric::from_object(@Objc2Runtime.Object) -> Self
+pub fn MXAnimationMetric::hash() -> UInt64
+pub fn MXAnimationMetric::hash_combine(Self, Hasher) -> Unit
+pub fn MXAnimationMetric::hitch_time_ratio(Self) -> @Foundation.NSMeasurement raise @Objc2Runtime.CocoaError
+pub fn MXAnimationMetric::hitch_time_ratio_available() -> Bool
+pub fn MXAnimationMetric::init(Self) -> Self
+pub fn MXAnimationMetric::initialize() -> Unit
+pub fn MXAnimationMetric::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MXAnimationMetric::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MXAnimationMetric::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MXAnimationMetric::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MXAnimationMetric::load() -> Unit
+pub fn MXAnimationMetric::new() -> Self
+pub fn MXAnimationMetric::not_equal(Self, Self) -> Bool
+pub fn MXAnimationMetric::output(Self, &Logger) -> Unit
+pub fn MXAnimationMetric::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MXAnimationMetric::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn MXAnimationMetric::scroll_hitch_time_ratio(Self) -> @Foundation.NSMeasurement
+pub fn[S : @Foundation.ToNSString] MXAnimationMetric::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MXAnimationMetric::set_version(Int64) -> Unit
+pub fn MXAnimationMetric::static_class() -> @Objc2Runtime.Class?
+pub fn MXAnimationMetric::superclass() -> @Objc2Runtime.Class
+pub fn MXAnimationMetric::supports_secure_coding() -> Bool
+pub fn MXAnimationMetric::tap(Self, (Self) -> Unit) -> Self
+pub fn MXAnimationMetric::to_string(Self) -> String
+pub fn MXAnimationMetric::use_stored_accessor() -> Bool
+pub fn MXAnimationMetric::version() -> Int64
+pub impl Eq for MXAnimationMetric
+pub impl Hash for MXAnimationMetric
+pub impl Show for MXAnimationMetric
+pub impl @Foundation.IsNSObject for MXAnimationMetric
+pub impl IsMXAnimationMetric for MXAnimationMetric
+pub impl IsMXMetric for MXAnimationMetric
+pub impl @Objc2Runtime.ObjCObject for MXAnimationMetric
+
+pub struct MXAppExitMetric(@Objc2Runtime.Object)
+pub fn MXAppExitMetric::access_instance_variables_directly() -> Bool
+pub fn MXAppExitMetric::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MXAppExitMetric::alloc() -> Self
+pub fn MXAppExitMetric::as_mxappexitmetric(Self) -> Self
+pub fn MXAppExitMetric::as_mxmetric(Self) -> MXMetric
+pub fn MXAppExitMetric::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MXAppExitMetric::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn MXAppExitMetric::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MXAppExitMetric::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MXAppExitMetric::background_exit_data(Self) -> MXBackgroundExitData
+pub fn MXAppExitMetric::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MXAppExitMetric::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MXAppExitMetric::cast(S) -> Self?
+pub fn MXAppExitMetric::class() -> @Objc2Runtime.Class
+pub fn MXAppExitMetric::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MXAppExitMetric::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MXAppExitMetric::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MXAppExitMetric::debug_description() -> String?
+pub fn MXAppExitMetric::description() -> String?
+pub fn MXAppExitMetric::equal(Self, Self) -> Bool
+pub fn MXAppExitMetric::foreground_exit_data(Self) -> MXForegroundExitData
+pub fn MXAppExitMetric::from_object(@Objc2Runtime.Object) -> Self
+pub fn MXAppExitMetric::hash() -> UInt64
+pub fn MXAppExitMetric::hash_combine(Self, Hasher) -> Unit
+pub fn MXAppExitMetric::init(Self) -> Self
+pub fn MXAppExitMetric::initialize() -> Unit
+pub fn MXAppExitMetric::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MXAppExitMetric::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MXAppExitMetric::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MXAppExitMetric::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MXAppExitMetric::load() -> Unit
+pub fn MXAppExitMetric::new() -> Self
+pub fn MXAppExitMetric::not_equal(Self, Self) -> Bool
+pub fn MXAppExitMetric::output(Self, &Logger) -> Unit
+pub fn MXAppExitMetric::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MXAppExitMetric::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] MXAppExitMetric::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MXAppExitMetric::set_version(Int64) -> Unit
+pub fn MXAppExitMetric::static_class() -> @Objc2Runtime.Class?
+pub fn MXAppExitMetric::superclass() -> @Objc2Runtime.Class
+pub fn MXAppExitMetric::supports_secure_coding() -> Bool
+pub fn MXAppExitMetric::tap(Self, (Self) -> Unit) -> Self
+pub fn MXAppExitMetric::to_string(Self) -> String
+pub fn MXAppExitMetric::use_stored_accessor() -> Bool
+pub fn MXAppExitMetric::version() -> Int64
+pub impl Eq for MXAppExitMetric
+pub impl Hash for MXAppExitMetric
+pub impl Show for MXAppExitMetric
+pub impl @Foundation.IsNSObject for MXAppExitMetric
+pub impl IsMXAppExitMetric for MXAppExitMetric
+pub impl IsMXMetric for MXAppExitMetric
+pub impl @Objc2Runtime.ObjCObject for MXAppExitMetric
+
+pub struct MXAppLaunchDiagnostic(@Objc2Runtime.Object)
+pub fn MXAppLaunchDiagnostic::access_instance_variables_directly() -> Bool
+pub fn MXAppLaunchDiagnostic::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MXAppLaunchDiagnostic::alloc() -> Self
+pub fn MXAppLaunchDiagnostic::as_mxapplaunchdiagnostic(Self) -> Self
+pub fn MXAppLaunchDiagnostic::as_mxdiagnostic(Self) -> MXDiagnostic
+pub fn MXAppLaunchDiagnostic::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MXAppLaunchDiagnostic::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn MXAppLaunchDiagnostic::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MXAppLaunchDiagnostic::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MXAppLaunchDiagnostic::call_stack_tree(Self) -> MXCallStackTree
+pub fn MXAppLaunchDiagnostic::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MXAppLaunchDiagnostic::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MXAppLaunchDiagnostic::cast(S) -> Self?
+pub fn MXAppLaunchDiagnostic::class() -> @Objc2Runtime.Class
+pub fn MXAppLaunchDiagnostic::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MXAppLaunchDiagnostic::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MXAppLaunchDiagnostic::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MXAppLaunchDiagnostic::debug_description() -> String?
+pub fn MXAppLaunchDiagnostic::description() -> String?
+pub fn MXAppLaunchDiagnostic::equal(Self, Self) -> Bool
+pub fn MXAppLaunchDiagnostic::from_object(@Objc2Runtime.Object) -> Self
+pub fn MXAppLaunchDiagnostic::hash() -> UInt64
+pub fn MXAppLaunchDiagnostic::hash_combine(Self, Hasher) -> Unit
+pub fn MXAppLaunchDiagnostic::init(Self) -> Self
+pub fn MXAppLaunchDiagnostic::initialize() -> Unit
+pub fn MXAppLaunchDiagnostic::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MXAppLaunchDiagnostic::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MXAppLaunchDiagnostic::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MXAppLaunchDiagnostic::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MXAppLaunchDiagnostic::launch_duration(Self) -> @Foundation.NSMeasurement
+pub fn MXAppLaunchDiagnostic::load() -> Unit
+pub fn MXAppLaunchDiagnostic::new() -> Self
+pub fn MXAppLaunchDiagnostic::not_equal(Self, Self) -> Bool
+pub fn MXAppLaunchDiagnostic::output(Self, &Logger) -> Unit
+pub fn MXAppLaunchDiagnostic::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MXAppLaunchDiagnostic::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] MXAppLaunchDiagnostic::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MXAppLaunchDiagnostic::set_version(Int64) -> Unit
+pub fn MXAppLaunchDiagnostic::static_class() -> @Objc2Runtime.Class?
+pub fn MXAppLaunchDiagnostic::superclass() -> @Objc2Runtime.Class
+pub fn MXAppLaunchDiagnostic::supports_secure_coding() -> Bool
+pub fn MXAppLaunchDiagnostic::tap(Self, (Self) -> Unit) -> Self
+pub fn MXAppLaunchDiagnostic::to_string(Self) -> String
+pub fn MXAppLaunchDiagnostic::use_stored_accessor() -> Bool
+pub fn MXAppLaunchDiagnostic::version() -> Int64
+pub impl Eq for MXAppLaunchDiagnostic
+pub impl Hash for MXAppLaunchDiagnostic
+pub impl Show for MXAppLaunchDiagnostic
+pub impl @Foundation.IsNSObject for MXAppLaunchDiagnostic
+pub impl IsMXAppLaunchDiagnostic for MXAppLaunchDiagnostic
+pub impl IsMXDiagnostic for MXAppLaunchDiagnostic
+pub impl @Objc2Runtime.ObjCObject for MXAppLaunchDiagnostic
+
+pub struct MXAppLaunchMetric(@Objc2Runtime.Object)
+pub fn MXAppLaunchMetric::access_instance_variables_directly() -> Bool
+pub fn MXAppLaunchMetric::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MXAppLaunchMetric::alloc() -> Self
+pub fn MXAppLaunchMetric::as_mxapplaunchmetric(Self) -> Self
+pub fn MXAppLaunchMetric::as_mxmetric(Self) -> MXMetric
+pub fn MXAppLaunchMetric::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MXAppLaunchMetric::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn MXAppLaunchMetric::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MXAppLaunchMetric::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MXAppLaunchMetric::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MXAppLaunchMetric::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MXAppLaunchMetric::cast(S) -> Self?
+pub fn MXAppLaunchMetric::class() -> @Objc2Runtime.Class
+pub fn MXAppLaunchMetric::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MXAppLaunchMetric::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MXAppLaunchMetric::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MXAppLaunchMetric::debug_description() -> String?
+pub fn MXAppLaunchMetric::description() -> String?
+pub fn MXAppLaunchMetric::equal(Self, Self) -> Bool
+pub fn MXAppLaunchMetric::from_object(@Objc2Runtime.Object) -> Self
+pub fn MXAppLaunchMetric::hash() -> UInt64
+pub fn MXAppLaunchMetric::hash_combine(Self, Hasher) -> Unit
+pub fn MXAppLaunchMetric::histogrammed_application_resume_time(Self) -> MXHistogram
+pub fn MXAppLaunchMetric::histogrammed_extended_launch(Self) -> MXHistogram
+pub fn MXAppLaunchMetric::histogrammed_optimized_time_to_first_draw(Self) -> MXHistogram
+pub fn MXAppLaunchMetric::histogrammed_time_to_first_draw(Self) -> MXHistogram
+pub fn MXAppLaunchMetric::init(Self) -> Self
+pub fn MXAppLaunchMetric::initialize() -> Unit
+pub fn MXAppLaunchMetric::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MXAppLaunchMetric::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MXAppLaunchMetric::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MXAppLaunchMetric::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MXAppLaunchMetric::load() -> Unit
+pub fn MXAppLaunchMetric::new() -> Self
+pub fn MXAppLaunchMetric::not_equal(Self, Self) -> Bool
+pub fn MXAppLaunchMetric::output(Self, &Logger) -> Unit
+pub fn MXAppLaunchMetric::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MXAppLaunchMetric::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] MXAppLaunchMetric::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MXAppLaunchMetric::set_version(Int64) -> Unit
+pub fn MXAppLaunchMetric::static_class() -> @Objc2Runtime.Class?
+pub fn MXAppLaunchMetric::superclass() -> @Objc2Runtime.Class
+pub fn MXAppLaunchMetric::supports_secure_coding() -> Bool
+pub fn MXAppLaunchMetric::tap(Self, (Self) -> Unit) -> Self
+pub fn MXAppLaunchMetric::to_string(Self) -> String
+pub fn MXAppLaunchMetric::use_stored_accessor() -> Bool
+pub fn MXAppLaunchMetric::version() -> Int64
+pub impl Eq for MXAppLaunchMetric
+pub impl Hash for MXAppLaunchMetric
+pub impl Show for MXAppLaunchMetric
+pub impl @Foundation.IsNSObject for MXAppLaunchMetric
+pub impl IsMXAppLaunchMetric for MXAppLaunchMetric
+pub impl IsMXMetric for MXAppLaunchMetric
+pub impl @Objc2Runtime.ObjCObject for MXAppLaunchMetric
+
+pub struct MXAppResponsivenessMetric(@Objc2Runtime.Object)
+pub fn MXAppResponsivenessMetric::access_instance_variables_directly() -> Bool
+pub fn MXAppResponsivenessMetric::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MXAppResponsivenessMetric::alloc() -> Self
+pub fn MXAppResponsivenessMetric::as_mxappresponsivenessmetric(Self) -> Self
+pub fn MXAppResponsivenessMetric::as_mxmetric(Self) -> MXMetric
+pub fn MXAppResponsivenessMetric::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MXAppResponsivenessMetric::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn MXAppResponsivenessMetric::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MXAppResponsivenessMetric::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MXAppResponsivenessMetric::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MXAppResponsivenessMetric::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MXAppResponsivenessMetric::cast(S) -> Self?
+pub fn MXAppResponsivenessMetric::class() -> @Objc2Runtime.Class
+pub fn MXAppResponsivenessMetric::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MXAppResponsivenessMetric::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MXAppResponsivenessMetric::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MXAppResponsivenessMetric::debug_description() -> String?
+pub fn MXAppResponsivenessMetric::description() -> String?
+pub fn MXAppResponsivenessMetric::equal(Self, Self) -> Bool
+pub fn MXAppResponsivenessMetric::from_object(@Objc2Runtime.Object) -> Self
+pub fn MXAppResponsivenessMetric::hash() -> UInt64
+pub fn MXAppResponsivenessMetric::hash_combine(Self, Hasher) -> Unit
+pub fn MXAppResponsivenessMetric::histogrammed_application_hang_time(Self) -> MXHistogram
+pub fn MXAppResponsivenessMetric::init(Self) -> Self
+pub fn MXAppResponsivenessMetric::initialize() -> Unit
+pub fn MXAppResponsivenessMetric::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MXAppResponsivenessMetric::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MXAppResponsivenessMetric::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MXAppResponsivenessMetric::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MXAppResponsivenessMetric::load() -> Unit
+pub fn MXAppResponsivenessMetric::new() -> Self
+pub fn MXAppResponsivenessMetric::not_equal(Self, Self) -> Bool
+pub fn MXAppResponsivenessMetric::output(Self, &Logger) -> Unit
+pub fn MXAppResponsivenessMetric::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MXAppResponsivenessMetric::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] MXAppResponsivenessMetric::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MXAppResponsivenessMetric::set_version(Int64) -> Unit
+pub fn MXAppResponsivenessMetric::static_class() -> @Objc2Runtime.Class?
+pub fn MXAppResponsivenessMetric::superclass() -> @Objc2Runtime.Class
+pub fn MXAppResponsivenessMetric::supports_secure_coding() -> Bool
+pub fn MXAppResponsivenessMetric::tap(Self, (Self) -> Unit) -> Self
+pub fn MXAppResponsivenessMetric::to_string(Self) -> String
+pub fn MXAppResponsivenessMetric::use_stored_accessor() -> Bool
+pub fn MXAppResponsivenessMetric::version() -> Int64
+pub impl Eq for MXAppResponsivenessMetric
+pub impl Hash for MXAppResponsivenessMetric
+pub impl Show for MXAppResponsivenessMetric
+pub impl @Foundation.IsNSObject for MXAppResponsivenessMetric
+pub impl IsMXAppResponsivenessMetric for MXAppResponsivenessMetric
+pub impl IsMXMetric for MXAppResponsivenessMetric
+pub impl @Objc2Runtime.ObjCObject for MXAppResponsivenessMetric
+
+pub struct MXAppRunTimeMetric(@Objc2Runtime.Object)
+pub fn MXAppRunTimeMetric::access_instance_variables_directly() -> Bool
+pub fn MXAppRunTimeMetric::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MXAppRunTimeMetric::alloc() -> Self
+pub fn MXAppRunTimeMetric::as_mxappruntimemetric(Self) -> Self
+pub fn MXAppRunTimeMetric::as_mxmetric(Self) -> MXMetric
+pub fn MXAppRunTimeMetric::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MXAppRunTimeMetric::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn MXAppRunTimeMetric::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MXAppRunTimeMetric::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MXAppRunTimeMetric::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MXAppRunTimeMetric::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MXAppRunTimeMetric::cast(S) -> Self?
+pub fn MXAppRunTimeMetric::class() -> @Objc2Runtime.Class
+pub fn MXAppRunTimeMetric::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MXAppRunTimeMetric::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MXAppRunTimeMetric::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MXAppRunTimeMetric::cumulative_background_audio_time(Self) -> @Foundation.NSMeasurement
+pub fn MXAppRunTimeMetric::cumulative_background_location_time(Self) -> @Foundation.NSMeasurement
+pub fn MXAppRunTimeMetric::cumulative_background_time(Self) -> @Foundation.NSMeasurement
+pub fn MXAppRunTimeMetric::cumulative_foreground_time(Self) -> @Foundation.NSMeasurement
+pub fn MXAppRunTimeMetric::debug_description() -> String?
+pub fn MXAppRunTimeMetric::description() -> String?
+pub fn MXAppRunTimeMetric::equal(Self, Self) -> Bool
+pub fn MXAppRunTimeMetric::from_object(@Objc2Runtime.Object) -> Self
+pub fn MXAppRunTimeMetric::hash() -> UInt64
+pub fn MXAppRunTimeMetric::hash_combine(Self, Hasher) -> Unit
+pub fn MXAppRunTimeMetric::init(Self) -> Self
+pub fn MXAppRunTimeMetric::initialize() -> Unit
+pub fn MXAppRunTimeMetric::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MXAppRunTimeMetric::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MXAppRunTimeMetric::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MXAppRunTimeMetric::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MXAppRunTimeMetric::load() -> Unit
+pub fn MXAppRunTimeMetric::new() -> Self
+pub fn MXAppRunTimeMetric::not_equal(Self, Self) -> Bool
+pub fn MXAppRunTimeMetric::output(Self, &Logger) -> Unit
+pub fn MXAppRunTimeMetric::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MXAppRunTimeMetric::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] MXAppRunTimeMetric::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MXAppRunTimeMetric::set_version(Int64) -> Unit
+pub fn MXAppRunTimeMetric::static_class() -> @Objc2Runtime.Class?
+pub fn MXAppRunTimeMetric::superclass() -> @Objc2Runtime.Class
+pub fn MXAppRunTimeMetric::supports_secure_coding() -> Bool
+pub fn MXAppRunTimeMetric::tap(Self, (Self) -> Unit) -> Self
+pub fn MXAppRunTimeMetric::to_string(Self) -> String
+pub fn MXAppRunTimeMetric::use_stored_accessor() -> Bool
+pub fn MXAppRunTimeMetric::version() -> Int64
+pub impl Eq for MXAppRunTimeMetric
+pub impl Hash for MXAppRunTimeMetric
+pub impl Show for MXAppRunTimeMetric
+pub impl @Foundation.IsNSObject for MXAppRunTimeMetric
+pub impl IsMXAppRunTimeMetric for MXAppRunTimeMetric
+pub impl IsMXMetric for MXAppRunTimeMetric
+pub impl @Objc2Runtime.ObjCObject for MXAppRunTimeMetric
+
+pub struct MXAverage(@Objc2Runtime.Object)
+pub fn MXAverage::access_instance_variables_directly() -> Bool
+pub fn MXAverage::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MXAverage::alloc() -> Self
+pub fn MXAverage::as_mxaverage(Self) -> Self
+pub fn MXAverage::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MXAverage::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn MXAverage::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MXAverage::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MXAverage::average_measurement(Self) -> @Foundation.NSMeasurement
+pub fn MXAverage::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MXAverage::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MXAverage::cast(S) -> Self?
+pub fn MXAverage::class() -> @Objc2Runtime.Class
+pub fn MXAverage::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MXAverage::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MXAverage::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MXAverage::debug_description() -> String?
+pub fn MXAverage::description() -> String?
+pub fn MXAverage::equal(Self, Self) -> Bool
+pub fn MXAverage::from_object(@Objc2Runtime.Object) -> Self
+pub fn MXAverage::hash() -> UInt64
+pub fn MXAverage::hash_combine(Self, Hasher) -> Unit
+pub fn MXAverage::init(Self) -> Self
+pub fn MXAverage::initialize() -> Unit
+pub fn MXAverage::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MXAverage::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MXAverage::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MXAverage::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MXAverage::load() -> Unit
+pub fn MXAverage::new() -> Self
+pub fn MXAverage::not_equal(Self, Self) -> Bool
+pub fn MXAverage::output(Self, &Logger) -> Unit
+pub fn MXAverage::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MXAverage::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn MXAverage::sample_count(Self) -> Int64
+pub fn[S : @Foundation.ToNSString] MXAverage::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MXAverage::set_version(Int64) -> Unit
+pub fn MXAverage::standard_deviation(Self) -> Double
+pub fn MXAverage::static_class() -> @Objc2Runtime.Class?
+pub fn MXAverage::superclass() -> @Objc2Runtime.Class
+pub fn MXAverage::supports_secure_coding() -> Bool
+pub fn MXAverage::tap(Self, (Self) -> Unit) -> Self
+pub fn MXAverage::to_string(Self) -> String
+pub fn MXAverage::use_stored_accessor() -> Bool
+pub fn MXAverage::version() -> Int64
+pub impl Eq for MXAverage
+pub impl Hash for MXAverage
+pub impl Show for MXAverage
+pub impl @Foundation.IsNSObject for MXAverage
+pub impl IsMXAverage for MXAverage
+pub impl @Objc2Runtime.ObjCObject for MXAverage
+
+pub struct MXBackgroundExitData(@Objc2Runtime.Object)
+pub fn MXBackgroundExitData::access_instance_variables_directly() -> Bool
+pub fn MXBackgroundExitData::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MXBackgroundExitData::alloc() -> Self
+pub fn MXBackgroundExitData::as_mxbackgroundexitdata(Self) -> Self
+pub fn MXBackgroundExitData::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MXBackgroundExitData::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn MXBackgroundExitData::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MXBackgroundExitData::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MXBackgroundExitData::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MXBackgroundExitData::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MXBackgroundExitData::cast(S) -> Self?
+pub fn MXBackgroundExitData::class() -> @Objc2Runtime.Class
+pub fn MXBackgroundExitData::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MXBackgroundExitData::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MXBackgroundExitData::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MXBackgroundExitData::cumulative_abnormal_exit_count(Self) -> UInt64
+pub fn MXBackgroundExitData::cumulative_app_watchdog_exit_count(Self) -> UInt64
+pub fn MXBackgroundExitData::cumulative_background_task_assertion_timeout_exit_count(Self) -> UInt64
+pub fn MXBackgroundExitData::cumulative_bad_access_exit_count(Self) -> UInt64
+pub fn MXBackgroundExitData::cumulative_cpu_resource_limit_exit_count(Self) -> UInt64
+pub fn MXBackgroundExitData::cumulative_illegal_instruction_exit_count(Self) -> UInt64
+pub fn MXBackgroundExitData::cumulative_memory_pressure_exit_count(Self) -> UInt64
+pub fn MXBackgroundExitData::cumulative_memory_resource_limit_exit_count(Self) -> UInt64
+pub fn MXBackgroundExitData::cumulative_normal_app_exit_count(Self) -> UInt64
+pub fn MXBackgroundExitData::cumulative_suspended_with_locked_file_exit_count(Self) -> UInt64
+pub fn MXBackgroundExitData::debug_description() -> String?
+pub fn MXBackgroundExitData::description() -> String?
+pub fn MXBackgroundExitData::equal(Self, Self) -> Bool
+pub fn MXBackgroundExitData::from_object(@Objc2Runtime.Object) -> Self
+pub fn MXBackgroundExitData::hash() -> UInt64
+pub fn MXBackgroundExitData::hash_combine(Self, Hasher) -> Unit
+pub fn MXBackgroundExitData::init(Self) -> Self
+pub fn MXBackgroundExitData::initialize() -> Unit
+pub fn MXBackgroundExitData::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MXBackgroundExitData::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MXBackgroundExitData::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MXBackgroundExitData::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MXBackgroundExitData::load() -> Unit
+pub fn MXBackgroundExitData::new() -> Self
+pub fn MXBackgroundExitData::not_equal(Self, Self) -> Bool
+pub fn MXBackgroundExitData::output(Self, &Logger) -> Unit
+pub fn MXBackgroundExitData::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MXBackgroundExitData::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] MXBackgroundExitData::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MXBackgroundExitData::set_version(Int64) -> Unit
+pub fn MXBackgroundExitData::static_class() -> @Objc2Runtime.Class?
+pub fn MXBackgroundExitData::superclass() -> @Objc2Runtime.Class
+pub fn MXBackgroundExitData::supports_secure_coding() -> Bool
+pub fn MXBackgroundExitData::tap(Self, (Self) -> Unit) -> Self
+pub fn MXBackgroundExitData::to_string(Self) -> String
+pub fn MXBackgroundExitData::use_stored_accessor() -> Bool
+pub fn MXBackgroundExitData::version() -> Int64
+pub impl Eq for MXBackgroundExitData
+pub impl Hash for MXBackgroundExitData
+pub impl Show for MXBackgroundExitData
+pub impl @Foundation.IsNSObject for MXBackgroundExitData
+pub impl IsMXBackgroundExitData for MXBackgroundExitData
+pub impl @Objc2Runtime.ObjCObject for MXBackgroundExitData
+
+pub struct MXCPUExceptionDiagnostic(@Objc2Runtime.Object)
+pub fn MXCPUExceptionDiagnostic::access_instance_variables_directly() -> Bool
+pub fn MXCPUExceptionDiagnostic::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MXCPUExceptionDiagnostic::alloc() -> Self
+pub fn MXCPUExceptionDiagnostic::as_mxcpuexceptiondiagnostic(Self) -> Self
+pub fn MXCPUExceptionDiagnostic::as_mxdiagnostic(Self) -> MXDiagnostic
+pub fn MXCPUExceptionDiagnostic::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MXCPUExceptionDiagnostic::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn MXCPUExceptionDiagnostic::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MXCPUExceptionDiagnostic::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MXCPUExceptionDiagnostic::call_stack_tree(Self) -> MXCallStackTree
+pub fn MXCPUExceptionDiagnostic::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MXCPUExceptionDiagnostic::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MXCPUExceptionDiagnostic::cast(S) -> Self?
+pub fn MXCPUExceptionDiagnostic::class() -> @Objc2Runtime.Class
+pub fn MXCPUExceptionDiagnostic::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MXCPUExceptionDiagnostic::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MXCPUExceptionDiagnostic::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MXCPUExceptionDiagnostic::debug_description() -> String?
+pub fn MXCPUExceptionDiagnostic::description() -> String?
+pub fn MXCPUExceptionDiagnostic::equal(Self, Self) -> Bool
+pub fn MXCPUExceptionDiagnostic::from_object(@Objc2Runtime.Object) -> Self
+pub fn MXCPUExceptionDiagnostic::hash() -> UInt64
+pub fn MXCPUExceptionDiagnostic::hash_combine(Self, Hasher) -> Unit
+pub fn MXCPUExceptionDiagnostic::init(Self) -> Self
+pub fn MXCPUExceptionDiagnostic::initialize() -> Unit
+pub fn MXCPUExceptionDiagnostic::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MXCPUExceptionDiagnostic::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MXCPUExceptionDiagnostic::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MXCPUExceptionDiagnostic::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MXCPUExceptionDiagnostic::load() -> Unit
+pub fn MXCPUExceptionDiagnostic::new() -> Self
+pub fn MXCPUExceptionDiagnostic::not_equal(Self, Self) -> Bool
+pub fn MXCPUExceptionDiagnostic::output(Self, &Logger) -> Unit
+pub fn MXCPUExceptionDiagnostic::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MXCPUExceptionDiagnostic::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] MXCPUExceptionDiagnostic::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MXCPUExceptionDiagnostic::set_version(Int64) -> Unit
+pub fn MXCPUExceptionDiagnostic::static_class() -> @Objc2Runtime.Class?
+pub fn MXCPUExceptionDiagnostic::superclass() -> @Objc2Runtime.Class
+pub fn MXCPUExceptionDiagnostic::supports_secure_coding() -> Bool
+pub fn MXCPUExceptionDiagnostic::tap(Self, (Self) -> Unit) -> Self
+pub fn MXCPUExceptionDiagnostic::to_string(Self) -> String
+pub fn MXCPUExceptionDiagnostic::total_cpu_time(Self) -> @Foundation.NSMeasurement
+pub fn MXCPUExceptionDiagnostic::total_sampled_time(Self) -> @Foundation.NSMeasurement
+pub fn MXCPUExceptionDiagnostic::use_stored_accessor() -> Bool
+pub fn MXCPUExceptionDiagnostic::version() -> Int64
+pub impl Eq for MXCPUExceptionDiagnostic
+pub impl Hash for MXCPUExceptionDiagnostic
+pub impl Show for MXCPUExceptionDiagnostic
+pub impl @Foundation.IsNSObject for MXCPUExceptionDiagnostic
+pub impl IsMXCPUExceptionDiagnostic for MXCPUExceptionDiagnostic
+pub impl IsMXDiagnostic for MXCPUExceptionDiagnostic
+pub impl @Objc2Runtime.ObjCObject for MXCPUExceptionDiagnostic
+
+pub struct MXCPUMetric(@Objc2Runtime.Object)
+pub fn MXCPUMetric::access_instance_variables_directly() -> Bool
+pub fn MXCPUMetric::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MXCPUMetric::alloc() -> Self
+pub fn MXCPUMetric::as_mxcpumetric(Self) -> Self
+pub fn MXCPUMetric::as_mxmetric(Self) -> MXMetric
+pub fn MXCPUMetric::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MXCPUMetric::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn MXCPUMetric::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MXCPUMetric::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MXCPUMetric::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MXCPUMetric::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MXCPUMetric::cast(S) -> Self?
+pub fn MXCPUMetric::class() -> @Objc2Runtime.Class
+pub fn MXCPUMetric::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MXCPUMetric::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MXCPUMetric::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MXCPUMetric::cumulative_cpu_instructions(Self) -> @Foundation.NSMeasurement
+pub fn MXCPUMetric::cumulative_cpu_time(Self) -> @Foundation.NSMeasurement
+pub fn MXCPUMetric::debug_description() -> String?
+pub fn MXCPUMetric::description() -> String?
+pub fn MXCPUMetric::equal(Self, Self) -> Bool
+pub fn MXCPUMetric::from_object(@Objc2Runtime.Object) -> Self
+pub fn MXCPUMetric::hash() -> UInt64
+pub fn MXCPUMetric::hash_combine(Self, Hasher) -> Unit
+pub fn MXCPUMetric::init(Self) -> Self
+pub fn MXCPUMetric::initialize() -> Unit
+pub fn MXCPUMetric::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MXCPUMetric::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MXCPUMetric::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MXCPUMetric::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MXCPUMetric::load() -> Unit
+pub fn MXCPUMetric::new() -> Self
+pub fn MXCPUMetric::not_equal(Self, Self) -> Bool
+pub fn MXCPUMetric::output(Self, &Logger) -> Unit
+pub fn MXCPUMetric::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MXCPUMetric::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] MXCPUMetric::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MXCPUMetric::set_version(Int64) -> Unit
+pub fn MXCPUMetric::static_class() -> @Objc2Runtime.Class?
+pub fn MXCPUMetric::superclass() -> @Objc2Runtime.Class
+pub fn MXCPUMetric::supports_secure_coding() -> Bool
+pub fn MXCPUMetric::tap(Self, (Self) -> Unit) -> Self
+pub fn MXCPUMetric::to_string(Self) -> String
+pub fn MXCPUMetric::use_stored_accessor() -> Bool
+pub fn MXCPUMetric::version() -> Int64
+pub impl Eq for MXCPUMetric
+pub impl Hash for MXCPUMetric
+pub impl Show for MXCPUMetric
+pub impl @Foundation.IsNSObject for MXCPUMetric
+pub impl IsMXCPUMetric for MXCPUMetric
+pub impl IsMXMetric for MXCPUMetric
+pub impl @Objc2Runtime.ObjCObject for MXCPUMetric
+
+pub struct MXCallStackTree(@Objc2Runtime.Object)
+pub fn MXCallStackTree::access_instance_variables_directly() -> Bool
+pub fn MXCallStackTree::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MXCallStackTree::alloc() -> Self
+pub fn MXCallStackTree::as_mxcallstacktree(Self) -> Self
+pub fn MXCallStackTree::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MXCallStackTree::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn MXCallStackTree::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MXCallStackTree::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MXCallStackTree::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MXCallStackTree::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MXCallStackTree::cast(S) -> Self?
+pub fn MXCallStackTree::class() -> @Objc2Runtime.Class
+pub fn MXCallStackTree::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MXCallStackTree::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MXCallStackTree::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MXCallStackTree::debug_description() -> String?
+pub fn MXCallStackTree::description() -> String?
+pub fn MXCallStackTree::equal(Self, Self) -> Bool
+pub fn MXCallStackTree::from_object(@Objc2Runtime.Object) -> Self
+pub fn MXCallStackTree::hash() -> UInt64
+pub fn MXCallStackTree::hash_combine(Self, Hasher) -> Unit
+pub fn MXCallStackTree::init(Self) -> Self
+pub fn MXCallStackTree::initialize() -> Unit
+pub fn MXCallStackTree::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MXCallStackTree::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MXCallStackTree::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn MXCallStackTree::json_representation(Self) -> @Foundation.NSData
+pub fn[S : @Foundation.ToNSString] MXCallStackTree::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MXCallStackTree::load() -> Unit
+pub fn MXCallStackTree::new() -> Self
+pub fn MXCallStackTree::not_equal(Self, Self) -> Bool
+pub fn MXCallStackTree::output(Self, &Logger) -> Unit
+pub fn MXCallStackTree::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MXCallStackTree::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] MXCallStackTree::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MXCallStackTree::set_version(Int64) -> Unit
+pub fn MXCallStackTree::static_class() -> @Objc2Runtime.Class?
+pub fn MXCallStackTree::superclass() -> @Objc2Runtime.Class
+pub fn MXCallStackTree::supports_secure_coding() -> Bool
+pub fn MXCallStackTree::tap(Self, (Self) -> Unit) -> Self
+pub fn MXCallStackTree::to_string(Self) -> String
+pub fn MXCallStackTree::use_stored_accessor() -> Bool
+pub fn MXCallStackTree::version() -> Int64
+pub impl Eq for MXCallStackTree
+pub impl Hash for MXCallStackTree
+pub impl Show for MXCallStackTree
+pub impl @Foundation.IsNSObject for MXCallStackTree
+pub impl IsMXCallStackTree for MXCallStackTree
+pub impl @Objc2Runtime.ObjCObject for MXCallStackTree
+
+pub struct MXCellularConditionMetric(@Objc2Runtime.Object)
+pub fn MXCellularConditionMetric::access_instance_variables_directly() -> Bool
+pub fn MXCellularConditionMetric::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MXCellularConditionMetric::alloc() -> Self
+pub fn MXCellularConditionMetric::as_mxcellularconditionmetric(Self) -> Self
+pub fn MXCellularConditionMetric::as_mxmetric(Self) -> MXMetric
+pub fn MXCellularConditionMetric::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MXCellularConditionMetric::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn MXCellularConditionMetric::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MXCellularConditionMetric::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MXCellularConditionMetric::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MXCellularConditionMetric::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MXCellularConditionMetric::cast(S) -> Self?
+pub fn MXCellularConditionMetric::class() -> @Objc2Runtime.Class
+pub fn MXCellularConditionMetric::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MXCellularConditionMetric::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MXCellularConditionMetric::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MXCellularConditionMetric::debug_description() -> String?
+pub fn MXCellularConditionMetric::description() -> String?
+pub fn MXCellularConditionMetric::equal(Self, Self) -> Bool
+pub fn MXCellularConditionMetric::from_object(@Objc2Runtime.Object) -> Self
+pub fn MXCellularConditionMetric::hash() -> UInt64
+pub fn MXCellularConditionMetric::hash_combine(Self, Hasher) -> Unit
+pub fn MXCellularConditionMetric::histogrammed_cellular_condition_time(Self) -> MXHistogram
+pub fn MXCellularConditionMetric::init(Self) -> Self
+pub fn MXCellularConditionMetric::initialize() -> Unit
+pub fn MXCellularConditionMetric::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MXCellularConditionMetric::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MXCellularConditionMetric::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MXCellularConditionMetric::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MXCellularConditionMetric::load() -> Unit
+pub fn MXCellularConditionMetric::new() -> Self
+pub fn MXCellularConditionMetric::not_equal(Self, Self) -> Bool
+pub fn MXCellularConditionMetric::output(Self, &Logger) -> Unit
+pub fn MXCellularConditionMetric::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MXCellularConditionMetric::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] MXCellularConditionMetric::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MXCellularConditionMetric::set_version(Int64) -> Unit
+pub fn MXCellularConditionMetric::static_class() -> @Objc2Runtime.Class?
+pub fn MXCellularConditionMetric::superclass() -> @Objc2Runtime.Class
+pub fn MXCellularConditionMetric::supports_secure_coding() -> Bool
+pub fn MXCellularConditionMetric::tap(Self, (Self) -> Unit) -> Self
+pub fn MXCellularConditionMetric::to_string(Self) -> String
+pub fn MXCellularConditionMetric::use_stored_accessor() -> Bool
+pub fn MXCellularConditionMetric::version() -> Int64
+pub impl Eq for MXCellularConditionMetric
+pub impl Hash for MXCellularConditionMetric
+pub impl Show for MXCellularConditionMetric
+pub impl @Foundation.IsNSObject for MXCellularConditionMetric
+pub impl IsMXCellularConditionMetric for MXCellularConditionMetric
+pub impl IsMXMetric for MXCellularConditionMetric
+pub impl @Objc2Runtime.ObjCObject for MXCellularConditionMetric
+
+pub struct MXCrashDiagnostic(@Objc2Runtime.Object)
+pub fn MXCrashDiagnostic::access_instance_variables_directly() -> Bool
+pub fn MXCrashDiagnostic::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MXCrashDiagnostic::alloc() -> Self
+pub fn MXCrashDiagnostic::as_mxcrashdiagnostic(Self) -> Self
+pub fn MXCrashDiagnostic::as_mxdiagnostic(Self) -> MXDiagnostic
+pub fn MXCrashDiagnostic::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MXCrashDiagnostic::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn MXCrashDiagnostic::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MXCrashDiagnostic::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MXCrashDiagnostic::call_stack_tree(Self) -> MXCallStackTree
+pub fn MXCrashDiagnostic::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MXCrashDiagnostic::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MXCrashDiagnostic::cast(S) -> Self?
+pub fn MXCrashDiagnostic::class() -> @Objc2Runtime.Class
+pub fn MXCrashDiagnostic::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MXCrashDiagnostic::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MXCrashDiagnostic::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MXCrashDiagnostic::debug_description() -> String?
+pub fn MXCrashDiagnostic::description() -> String?
+pub fn MXCrashDiagnostic::equal(Self, Self) -> Bool
+pub fn MXCrashDiagnostic::exception_code(Self) -> @Foundation.NSNumber?
+pub fn MXCrashDiagnostic::exception_reason(Self) -> MXCrashDiagnosticObjectiveCExceptionReason?
+pub fn MXCrashDiagnostic::exception_type(Self) -> @Foundation.NSNumber?
+pub fn MXCrashDiagnostic::from_object(@Objc2Runtime.Object) -> Self
+pub fn MXCrashDiagnostic::hash() -> UInt64
+pub fn MXCrashDiagnostic::hash_combine(Self, Hasher) -> Unit
+pub fn MXCrashDiagnostic::init(Self) -> Self
+pub fn MXCrashDiagnostic::initialize() -> Unit
+pub fn MXCrashDiagnostic::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MXCrashDiagnostic::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MXCrashDiagnostic::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MXCrashDiagnostic::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MXCrashDiagnostic::load() -> Unit
+pub fn MXCrashDiagnostic::new() -> Self
+pub fn MXCrashDiagnostic::not_equal(Self, Self) -> Bool
+pub fn MXCrashDiagnostic::output(Self, &Logger) -> Unit
+pub fn MXCrashDiagnostic::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MXCrashDiagnostic::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] MXCrashDiagnostic::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MXCrashDiagnostic::set_version(Int64) -> Unit
+pub fn MXCrashDiagnostic::signal(Self) -> @Foundation.NSNumber?
+pub fn MXCrashDiagnostic::static_class() -> @Objc2Runtime.Class?
+pub fn MXCrashDiagnostic::superclass() -> @Objc2Runtime.Class
+pub fn MXCrashDiagnostic::supports_secure_coding() -> Bool
+pub fn MXCrashDiagnostic::tap(Self, (Self) -> Unit) -> Self
+pub fn MXCrashDiagnostic::termination_reason(Self) -> String?
+pub fn MXCrashDiagnostic::to_string(Self) -> String
+pub fn MXCrashDiagnostic::use_stored_accessor() -> Bool
+pub fn MXCrashDiagnostic::version() -> Int64
+pub fn MXCrashDiagnostic::virtual_memory_region_info(Self) -> String?
+pub impl Eq for MXCrashDiagnostic
+pub impl Hash for MXCrashDiagnostic
+pub impl Show for MXCrashDiagnostic
+pub impl @Foundation.IsNSObject for MXCrashDiagnostic
+pub impl IsMXCrashDiagnostic for MXCrashDiagnostic
+pub impl IsMXDiagnostic for MXCrashDiagnostic
+pub impl @Objc2Runtime.ObjCObject for MXCrashDiagnostic
+
+pub struct MXCrashDiagnosticObjectiveCExceptionReason(@Objc2Runtime.Object)
+pub fn MXCrashDiagnosticObjectiveCExceptionReason::access_instance_variables_directly() -> Bool
+pub fn MXCrashDiagnosticObjectiveCExceptionReason::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MXCrashDiagnosticObjectiveCExceptionReason::alloc() -> Self
+pub fn MXCrashDiagnosticObjectiveCExceptionReason::arguments(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MXCrashDiagnosticObjectiveCExceptionReason::as_mxcrashdiagnosticobjectivecexceptionreason(Self) -> Self
+pub fn MXCrashDiagnosticObjectiveCExceptionReason::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MXCrashDiagnosticObjectiveCExceptionReason::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn MXCrashDiagnosticObjectiveCExceptionReason::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MXCrashDiagnosticObjectiveCExceptionReason::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MXCrashDiagnosticObjectiveCExceptionReason::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MXCrashDiagnosticObjectiveCExceptionReason::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MXCrashDiagnosticObjectiveCExceptionReason::cast(S) -> Self?
+pub fn MXCrashDiagnosticObjectiveCExceptionReason::class() -> @Objc2Runtime.Class
+pub fn MXCrashDiagnosticObjectiveCExceptionReason::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MXCrashDiagnosticObjectiveCExceptionReason::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MXCrashDiagnosticObjectiveCExceptionReason::class_name(Self) -> String
+pub fn MXCrashDiagnosticObjectiveCExceptionReason::composed_message(Self) -> String
+pub fn MXCrashDiagnosticObjectiveCExceptionReason::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MXCrashDiagnosticObjectiveCExceptionReason::debug_description() -> String?
+pub fn MXCrashDiagnosticObjectiveCExceptionReason::description() -> String?
+pub fn MXCrashDiagnosticObjectiveCExceptionReason::dictionary_representation(Self) -> @Foundation.NSDictionary
+pub fn MXCrashDiagnosticObjectiveCExceptionReason::equal(Self, Self) -> Bool
+pub fn MXCrashDiagnosticObjectiveCExceptionReason::exception_name(Self) -> String
+pub fn MXCrashDiagnosticObjectiveCExceptionReason::exception_type(Self) -> String
+pub fn MXCrashDiagnosticObjectiveCExceptionReason::format_string(Self) -> String
+pub fn MXCrashDiagnosticObjectiveCExceptionReason::from_object(@Objc2Runtime.Object) -> Self
+pub fn MXCrashDiagnosticObjectiveCExceptionReason::hash() -> UInt64
+pub fn MXCrashDiagnosticObjectiveCExceptionReason::hash_combine(Self, Hasher) -> Unit
+pub fn MXCrashDiagnosticObjectiveCExceptionReason::init(Self) -> Self
+pub fn MXCrashDiagnosticObjectiveCExceptionReason::initialize() -> Unit
+pub fn MXCrashDiagnosticObjectiveCExceptionReason::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MXCrashDiagnosticObjectiveCExceptionReason::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MXCrashDiagnosticObjectiveCExceptionReason::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn MXCrashDiagnosticObjectiveCExceptionReason::json_representation(Self) -> @Foundation.NSData
+pub fn[S : @Foundation.ToNSString] MXCrashDiagnosticObjectiveCExceptionReason::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MXCrashDiagnosticObjectiveCExceptionReason::load() -> Unit
+pub fn MXCrashDiagnosticObjectiveCExceptionReason::new() -> Self
+pub fn MXCrashDiagnosticObjectiveCExceptionReason::not_equal(Self, Self) -> Bool
+pub fn MXCrashDiagnosticObjectiveCExceptionReason::output(Self, &Logger) -> Unit
+pub fn MXCrashDiagnosticObjectiveCExceptionReason::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MXCrashDiagnosticObjectiveCExceptionReason::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] MXCrashDiagnosticObjectiveCExceptionReason::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MXCrashDiagnosticObjectiveCExceptionReason::set_version(Int64) -> Unit
+pub fn MXCrashDiagnosticObjectiveCExceptionReason::static_class() -> @Objc2Runtime.Class?
+pub fn MXCrashDiagnosticObjectiveCExceptionReason::superclass() -> @Objc2Runtime.Class
+pub fn MXCrashDiagnosticObjectiveCExceptionReason::supports_secure_coding() -> Bool
+pub fn MXCrashDiagnosticObjectiveCExceptionReason::tap(Self, (Self) -> Unit) -> Self
+pub fn MXCrashDiagnosticObjectiveCExceptionReason::to_string(Self) -> String
+pub fn MXCrashDiagnosticObjectiveCExceptionReason::use_stored_accessor() -> Bool
+pub fn MXCrashDiagnosticObjectiveCExceptionReason::version() -> Int64
+pub impl Eq for MXCrashDiagnosticObjectiveCExceptionReason
+pub impl Hash for MXCrashDiagnosticObjectiveCExceptionReason
+pub impl Show for MXCrashDiagnosticObjectiveCExceptionReason
+pub impl @Foundation.IsNSObject for MXCrashDiagnosticObjectiveCExceptionReason
+pub impl IsMXCrashDiagnosticObjectiveCExceptionReason for MXCrashDiagnosticObjectiveCExceptionReason
+pub impl @Objc2Runtime.ObjCObject for MXCrashDiagnosticObjectiveCExceptionReason
+
+pub struct MXDiagnostic(@Objc2Runtime.Object)
+pub fn MXDiagnostic::access_instance_variables_directly() -> Bool
+pub fn MXDiagnostic::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MXDiagnostic::alloc() -> Self
+pub fn MXDiagnostic::application_version(Self) -> String
+pub fn MXDiagnostic::as_mxdiagnostic(Self) -> Self
+pub fn MXDiagnostic::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MXDiagnostic::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn MXDiagnostic::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MXDiagnostic::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MXDiagnostic::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MXDiagnostic::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MXDiagnostic::cast(S) -> Self?
+pub fn MXDiagnostic::class() -> @Objc2Runtime.Class
+pub fn MXDiagnostic::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MXDiagnostic::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MXDiagnostic::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MXDiagnostic::debug_description() -> String?
+pub fn MXDiagnostic::description() -> String?
+pub fn MXDiagnostic::dictionary_representation(Self) -> @Foundation.NSDictionary
+pub fn MXDiagnostic::equal(Self, Self) -> Bool
+pub fn MXDiagnostic::from_object(@Objc2Runtime.Object) -> Self
+pub fn MXDiagnostic::hash() -> UInt64
+pub fn MXDiagnostic::hash_combine(Self, Hasher) -> Unit
+pub fn MXDiagnostic::init(Self) -> Self
+pub fn MXDiagnostic::initialize() -> Unit
+pub fn MXDiagnostic::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MXDiagnostic::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MXDiagnostic::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn MXDiagnostic::json_representation(Self) -> @Foundation.NSData
+pub fn[S : @Foundation.ToNSString] MXDiagnostic::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MXDiagnostic::load() -> Unit
+pub fn MXDiagnostic::meta_data(Self) -> MXMetaData
+pub fn MXDiagnostic::new() -> Self
+pub fn MXDiagnostic::not_equal(Self, Self) -> Bool
+pub fn MXDiagnostic::output(Self, &Logger) -> Unit
+pub fn MXDiagnostic::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MXDiagnostic::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] MXDiagnostic::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MXDiagnostic::set_version(Int64) -> Unit
+pub fn MXDiagnostic::signpost_data(Self) -> @Foundation.NSArrayOf[MXSignpostRecord]?
+pub fn MXDiagnostic::static_class() -> @Objc2Runtime.Class?
+pub fn MXDiagnostic::superclass() -> @Objc2Runtime.Class
+pub fn MXDiagnostic::supports_secure_coding() -> Bool
+pub fn MXDiagnostic::tap(Self, (Self) -> Unit) -> Self
+pub fn MXDiagnostic::to_string(Self) -> String
+pub fn MXDiagnostic::use_stored_accessor() -> Bool
+pub fn MXDiagnostic::version() -> Int64
+pub impl Eq for MXDiagnostic
+pub impl Hash for MXDiagnostic
+pub impl Show for MXDiagnostic
+pub impl @Foundation.IsNSObject for MXDiagnostic
+pub impl IsMXDiagnostic for MXDiagnostic
+pub impl @Objc2Runtime.ObjCObject for MXDiagnostic
+
+pub struct MXDiagnosticPayload(@Objc2Runtime.Object)
+pub fn MXDiagnosticPayload::access_instance_variables_directly() -> Bool
+pub fn MXDiagnosticPayload::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MXDiagnosticPayload::alloc() -> Self
+pub fn MXDiagnosticPayload::app_launch_diagnostics(Self) -> @Foundation.NSArrayOf[MXAppLaunchDiagnostic]?
+pub fn MXDiagnosticPayload::as_mxdiagnosticpayload(Self) -> Self
+pub fn MXDiagnosticPayload::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MXDiagnosticPayload::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn MXDiagnosticPayload::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MXDiagnosticPayload::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MXDiagnosticPayload::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MXDiagnosticPayload::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MXDiagnosticPayload::cast(S) -> Self?
+pub fn MXDiagnosticPayload::class() -> @Objc2Runtime.Class
+pub fn MXDiagnosticPayload::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MXDiagnosticPayload::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MXDiagnosticPayload::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MXDiagnosticPayload::cpu_exception_diagnostics(Self) -> @Foundation.NSArrayOf[MXCPUExceptionDiagnostic]?
+pub fn MXDiagnosticPayload::crash_diagnostics(Self) -> @Foundation.NSArrayOf[MXCrashDiagnostic]?
+pub fn MXDiagnosticPayload::debug_description() -> String?
+pub fn MXDiagnosticPayload::description() -> String?
+pub fn MXDiagnosticPayload::dictionary_representation(Self) -> @Foundation.NSDictionary
+pub fn MXDiagnosticPayload::disk_write_exception_diagnostics(Self) -> @Foundation.NSArrayOf[MXDiskWriteExceptionDiagnostic]?
+pub fn MXDiagnosticPayload::equal(Self, Self) -> Bool
+pub fn MXDiagnosticPayload::from_object(@Objc2Runtime.Object) -> Self
+pub fn MXDiagnosticPayload::hang_diagnostics(Self) -> @Foundation.NSArrayOf[MXHangDiagnostic]?
+pub fn MXDiagnosticPayload::hash() -> UInt64
+pub fn MXDiagnosticPayload::hash_combine(Self, Hasher) -> Unit
+pub fn MXDiagnosticPayload::init(Self) -> Self
+pub fn MXDiagnosticPayload::initialize() -> Unit
+pub fn MXDiagnosticPayload::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MXDiagnosticPayload::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MXDiagnosticPayload::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn MXDiagnosticPayload::json_representation(Self) -> @Foundation.NSData
+pub fn[S : @Foundation.ToNSString] MXDiagnosticPayload::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MXDiagnosticPayload::load() -> Unit
+pub fn MXDiagnosticPayload::new() -> Self
+pub fn MXDiagnosticPayload::not_equal(Self, Self) -> Bool
+pub fn MXDiagnosticPayload::output(Self, &Logger) -> Unit
+pub fn MXDiagnosticPayload::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MXDiagnosticPayload::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] MXDiagnosticPayload::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MXDiagnosticPayload::set_version(Int64) -> Unit
+pub fn MXDiagnosticPayload::static_class() -> @Objc2Runtime.Class?
+pub fn MXDiagnosticPayload::superclass() -> @Objc2Runtime.Class
+pub fn MXDiagnosticPayload::supports_secure_coding() -> Bool
+pub fn MXDiagnosticPayload::tap(Self, (Self) -> Unit) -> Self
+pub fn MXDiagnosticPayload::time_stamp_begin(Self) -> @Foundation.NSDate
+pub fn MXDiagnosticPayload::time_stamp_end(Self) -> @Foundation.NSDate
+pub fn MXDiagnosticPayload::to_string(Self) -> String
+pub fn MXDiagnosticPayload::use_stored_accessor() -> Bool
+pub fn MXDiagnosticPayload::version() -> Int64
+pub impl Eq for MXDiagnosticPayload
+pub impl Hash for MXDiagnosticPayload
+pub impl Show for MXDiagnosticPayload
+pub impl @Foundation.IsNSObject for MXDiagnosticPayload
+pub impl IsMXDiagnosticPayload for MXDiagnosticPayload
+pub impl @Objc2Runtime.ObjCObject for MXDiagnosticPayload
+
+pub struct MXDiskIOMetric(@Objc2Runtime.Object)
+pub fn MXDiskIOMetric::access_instance_variables_directly() -> Bool
+pub fn MXDiskIOMetric::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MXDiskIOMetric::alloc() -> Self
+pub fn MXDiskIOMetric::as_mxdiskiometric(Self) -> Self
+pub fn MXDiskIOMetric::as_mxmetric(Self) -> MXMetric
+pub fn MXDiskIOMetric::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MXDiskIOMetric::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn MXDiskIOMetric::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MXDiskIOMetric::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MXDiskIOMetric::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MXDiskIOMetric::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MXDiskIOMetric::cast(S) -> Self?
+pub fn MXDiskIOMetric::class() -> @Objc2Runtime.Class
+pub fn MXDiskIOMetric::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MXDiskIOMetric::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MXDiskIOMetric::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MXDiskIOMetric::cumulative_logical_writes(Self) -> @Foundation.NSMeasurement
+pub fn MXDiskIOMetric::debug_description() -> String?
+pub fn MXDiskIOMetric::description() -> String?
+pub fn MXDiskIOMetric::equal(Self, Self) -> Bool
+pub fn MXDiskIOMetric::from_object(@Objc2Runtime.Object) -> Self
+pub fn MXDiskIOMetric::hash() -> UInt64
+pub fn MXDiskIOMetric::hash_combine(Self, Hasher) -> Unit
+pub fn MXDiskIOMetric::init(Self) -> Self
+pub fn MXDiskIOMetric::initialize() -> Unit
+pub fn MXDiskIOMetric::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MXDiskIOMetric::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MXDiskIOMetric::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MXDiskIOMetric::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MXDiskIOMetric::load() -> Unit
+pub fn MXDiskIOMetric::new() -> Self
+pub fn MXDiskIOMetric::not_equal(Self, Self) -> Bool
+pub fn MXDiskIOMetric::output(Self, &Logger) -> Unit
+pub fn MXDiskIOMetric::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MXDiskIOMetric::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] MXDiskIOMetric::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MXDiskIOMetric::set_version(Int64) -> Unit
+pub fn MXDiskIOMetric::static_class() -> @Objc2Runtime.Class?
+pub fn MXDiskIOMetric::superclass() -> @Objc2Runtime.Class
+pub fn MXDiskIOMetric::supports_secure_coding() -> Bool
+pub fn MXDiskIOMetric::tap(Self, (Self) -> Unit) -> Self
+pub fn MXDiskIOMetric::to_string(Self) -> String
+pub fn MXDiskIOMetric::use_stored_accessor() -> Bool
+pub fn MXDiskIOMetric::version() -> Int64
+pub impl Eq for MXDiskIOMetric
+pub impl Hash for MXDiskIOMetric
+pub impl Show for MXDiskIOMetric
+pub impl @Foundation.IsNSObject for MXDiskIOMetric
+pub impl IsMXDiskIOMetric for MXDiskIOMetric
+pub impl IsMXMetric for MXDiskIOMetric
+pub impl @Objc2Runtime.ObjCObject for MXDiskIOMetric
+
+pub struct MXDiskSpaceUsageMetric(@Objc2Runtime.Object)
+pub fn MXDiskSpaceUsageMetric::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn MXDiskSpaceUsageMetric::access_instance_variables_directly_available() -> Bool
+pub fn MXDiskSpaceUsageMetric::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MXDiskSpaceUsageMetric::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn MXDiskSpaceUsageMetric::alloc_available() -> Bool
+pub fn MXDiskSpaceUsageMetric::as_mxdiskspaceusagemetric(Self) -> Self
+pub fn MXDiskSpaceUsageMetric::as_mxmetric(Self) -> MXMetric
+pub fn MXDiskSpaceUsageMetric::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MXDiskSpaceUsageMetric::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn MXDiskSpaceUsageMetric::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MXDiskSpaceUsageMetric::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MXDiskSpaceUsageMetric::automatically_notifies_observers_for_key_available() -> Bool
+pub fn MXDiskSpaceUsageMetric::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MXDiskSpaceUsageMetric::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn MXDiskSpaceUsageMetric::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MXDiskSpaceUsageMetric::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] MXDiskSpaceUsageMetric::cast(S) -> Self?
+pub fn MXDiskSpaceUsageMetric::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn MXDiskSpaceUsageMetric::class_available() -> Bool
+pub fn MXDiskSpaceUsageMetric::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn MXDiskSpaceUsageMetric::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn MXDiskSpaceUsageMetric::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn MXDiskSpaceUsageMetric::class_for_keyed_unarchiver_available() -> Bool
+pub fn MXDiskSpaceUsageMetric::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MXDiskSpaceUsageMetric::conforms_to_protocol_available() -> Bool
+pub fn MXDiskSpaceUsageMetric::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn MXDiskSpaceUsageMetric::debug_description_available() -> Bool
+pub fn MXDiskSpaceUsageMetric::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn MXDiskSpaceUsageMetric::description_available() -> Bool
+pub fn MXDiskSpaceUsageMetric::equal(Self, Self) -> Bool
+pub fn MXDiskSpaceUsageMetric::from_object(@Objc2Runtime.Object) -> Self
+pub fn MXDiskSpaceUsageMetric::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn MXDiskSpaceUsageMetric::hash_available() -> Bool
+pub fn MXDiskSpaceUsageMetric::hash_combine(Self, Hasher) -> Unit
+pub fn MXDiskSpaceUsageMetric::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn MXDiskSpaceUsageMetric::init_available() -> Bool
+pub fn MXDiskSpaceUsageMetric::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn MXDiskSpaceUsageMetric::initialize_available() -> Bool
+pub fn MXDiskSpaceUsageMetric::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn MXDiskSpaceUsageMetric::instance_method_signature_for_selector_available() -> Bool
+pub fn MXDiskSpaceUsageMetric::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MXDiskSpaceUsageMetric::instances_respond_to_selector_available() -> Bool
+pub fn MXDiskSpaceUsageMetric::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MXDiskSpaceUsageMetric::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] MXDiskSpaceUsageMetric::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn MXDiskSpaceUsageMetric::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn MXDiskSpaceUsageMetric::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn MXDiskSpaceUsageMetric::load_available() -> Bool
+pub fn MXDiskSpaceUsageMetric::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn MXDiskSpaceUsageMetric::new_available() -> Bool
+pub fn MXDiskSpaceUsageMetric::not_equal(Self, Self) -> Bool
+pub fn MXDiskSpaceUsageMetric::output(Self, &Logger) -> Unit
+pub fn MXDiskSpaceUsageMetric::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MXDiskSpaceUsageMetric::resolve_class_method_available() -> Bool
+pub fn MXDiskSpaceUsageMetric::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MXDiskSpaceUsageMetric::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] MXDiskSpaceUsageMetric::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MXDiskSpaceUsageMetric::set_keys_available() -> Bool
+pub fn MXDiskSpaceUsageMetric::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MXDiskSpaceUsageMetric::set_version_available() -> Bool
+pub fn MXDiskSpaceUsageMetric::static_class() -> @Objc2Runtime.Class?
+pub fn MXDiskSpaceUsageMetric::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn MXDiskSpaceUsageMetric::superclass_available() -> Bool
+pub fn MXDiskSpaceUsageMetric::supports_secure_coding() -> Bool raise @Objc2Runtime.CocoaError
+pub fn MXDiskSpaceUsageMetric::supports_secure_coding_available() -> Bool
+pub fn MXDiskSpaceUsageMetric::tap(Self, (Self) -> Unit) -> Self
+pub fn MXDiskSpaceUsageMetric::to_string(Self) -> String
+pub fn MXDiskSpaceUsageMetric::total_binary_file_count(Self) -> Int64 raise @Objc2Runtime.CocoaError
+pub fn MXDiskSpaceUsageMetric::total_binary_file_count_available() -> Bool
+pub fn MXDiskSpaceUsageMetric::total_binary_file_size(Self) -> @Foundation.NSMeasurement raise @Objc2Runtime.CocoaError
+pub fn MXDiskSpaceUsageMetric::total_binary_file_size_available() -> Bool
+pub fn MXDiskSpaceUsageMetric::total_cache_folder_size(Self) -> @Foundation.NSMeasurement raise @Objc2Runtime.CocoaError
+pub fn MXDiskSpaceUsageMetric::total_cache_folder_size_available() -> Bool
+pub fn MXDiskSpaceUsageMetric::total_clone_size(Self) -> @Foundation.NSMeasurement raise @Objc2Runtime.CocoaError
+pub fn MXDiskSpaceUsageMetric::total_clone_size_available() -> Bool
+pub fn MXDiskSpaceUsageMetric::total_data_file_count(Self) -> Int64 raise @Objc2Runtime.CocoaError
+pub fn MXDiskSpaceUsageMetric::total_data_file_count_available() -> Bool
+pub fn MXDiskSpaceUsageMetric::total_data_file_size(Self) -> @Foundation.NSMeasurement raise @Objc2Runtime.CocoaError
+pub fn MXDiskSpaceUsageMetric::total_data_file_size_available() -> Bool
+pub fn MXDiskSpaceUsageMetric::total_disk_space_capacity(Self) -> @Foundation.NSMeasurement raise @Objc2Runtime.CocoaError
+pub fn MXDiskSpaceUsageMetric::total_disk_space_capacity_available() -> Bool
+pub fn MXDiskSpaceUsageMetric::total_disk_space_used_size(Self) -> @Foundation.NSMeasurement raise @Objc2Runtime.CocoaError
+pub fn MXDiskSpaceUsageMetric::total_disk_space_used_size_available() -> Bool
+pub fn MXDiskSpaceUsageMetric::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn MXDiskSpaceUsageMetric::use_stored_accessor_available() -> Bool
+pub fn MXDiskSpaceUsageMetric::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn MXDiskSpaceUsageMetric::version_available() -> Bool
+pub impl Eq for MXDiskSpaceUsageMetric
+pub impl Hash for MXDiskSpaceUsageMetric
+pub impl Show for MXDiskSpaceUsageMetric
+pub impl @Foundation.IsNSObject for MXDiskSpaceUsageMetric
+pub impl IsMXDiskSpaceUsageMetric for MXDiskSpaceUsageMetric
+pub impl IsMXMetric for MXDiskSpaceUsageMetric
+pub impl @Objc2Runtime.ObjCObject for MXDiskSpaceUsageMetric
+
+pub struct MXDiskWriteExceptionDiagnostic(@Objc2Runtime.Object)
+pub fn MXDiskWriteExceptionDiagnostic::access_instance_variables_directly() -> Bool
+pub fn MXDiskWriteExceptionDiagnostic::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MXDiskWriteExceptionDiagnostic::alloc() -> Self
+pub fn MXDiskWriteExceptionDiagnostic::as_mxdiagnostic(Self) -> MXDiagnostic
+pub fn MXDiskWriteExceptionDiagnostic::as_mxdiskwriteexceptiondiagnostic(Self) -> Self
+pub fn MXDiskWriteExceptionDiagnostic::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MXDiskWriteExceptionDiagnostic::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn MXDiskWriteExceptionDiagnostic::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MXDiskWriteExceptionDiagnostic::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MXDiskWriteExceptionDiagnostic::call_stack_tree(Self) -> MXCallStackTree
+pub fn MXDiskWriteExceptionDiagnostic::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MXDiskWriteExceptionDiagnostic::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MXDiskWriteExceptionDiagnostic::cast(S) -> Self?
+pub fn MXDiskWriteExceptionDiagnostic::class() -> @Objc2Runtime.Class
+pub fn MXDiskWriteExceptionDiagnostic::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MXDiskWriteExceptionDiagnostic::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MXDiskWriteExceptionDiagnostic::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MXDiskWriteExceptionDiagnostic::debug_description() -> String?
+pub fn MXDiskWriteExceptionDiagnostic::description() -> String?
+pub fn MXDiskWriteExceptionDiagnostic::equal(Self, Self) -> Bool
+pub fn MXDiskWriteExceptionDiagnostic::from_object(@Objc2Runtime.Object) -> Self
+pub fn MXDiskWriteExceptionDiagnostic::hash() -> UInt64
+pub fn MXDiskWriteExceptionDiagnostic::hash_combine(Self, Hasher) -> Unit
+pub fn MXDiskWriteExceptionDiagnostic::init(Self) -> Self
+pub fn MXDiskWriteExceptionDiagnostic::initialize() -> Unit
+pub fn MXDiskWriteExceptionDiagnostic::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MXDiskWriteExceptionDiagnostic::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MXDiskWriteExceptionDiagnostic::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MXDiskWriteExceptionDiagnostic::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MXDiskWriteExceptionDiagnostic::load() -> Unit
+pub fn MXDiskWriteExceptionDiagnostic::new() -> Self
+pub fn MXDiskWriteExceptionDiagnostic::not_equal(Self, Self) -> Bool
+pub fn MXDiskWriteExceptionDiagnostic::output(Self, &Logger) -> Unit
+pub fn MXDiskWriteExceptionDiagnostic::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MXDiskWriteExceptionDiagnostic::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] MXDiskWriteExceptionDiagnostic::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MXDiskWriteExceptionDiagnostic::set_version(Int64) -> Unit
+pub fn MXDiskWriteExceptionDiagnostic::static_class() -> @Objc2Runtime.Class?
+pub fn MXDiskWriteExceptionDiagnostic::superclass() -> @Objc2Runtime.Class
+pub fn MXDiskWriteExceptionDiagnostic::supports_secure_coding() -> Bool
+pub fn MXDiskWriteExceptionDiagnostic::tap(Self, (Self) -> Unit) -> Self
+pub fn MXDiskWriteExceptionDiagnostic::to_string(Self) -> String
+pub fn MXDiskWriteExceptionDiagnostic::total_writes_caused(Self) -> @Foundation.NSMeasurement
+pub fn MXDiskWriteExceptionDiagnostic::use_stored_accessor() -> Bool
+pub fn MXDiskWriteExceptionDiagnostic::version() -> Int64
+pub impl Eq for MXDiskWriteExceptionDiagnostic
+pub impl Hash for MXDiskWriteExceptionDiagnostic
+pub impl Show for MXDiskWriteExceptionDiagnostic
+pub impl @Foundation.IsNSObject for MXDiskWriteExceptionDiagnostic
+pub impl IsMXDiagnostic for MXDiskWriteExceptionDiagnostic
+pub impl IsMXDiskWriteExceptionDiagnostic for MXDiskWriteExceptionDiagnostic
+pub impl @Objc2Runtime.ObjCObject for MXDiskWriteExceptionDiagnostic
+
+pub struct MXDisplayMetric(@Objc2Runtime.Object)
+pub fn MXDisplayMetric::access_instance_variables_directly() -> Bool
+pub fn MXDisplayMetric::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MXDisplayMetric::alloc() -> Self
+pub fn MXDisplayMetric::as_mxdisplaymetric(Self) -> Self
+pub fn MXDisplayMetric::as_mxmetric(Self) -> MXMetric
+pub fn MXDisplayMetric::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MXDisplayMetric::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn MXDisplayMetric::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MXDisplayMetric::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MXDisplayMetric::average_pixel_luminance(Self) -> MXAverage?
+pub fn MXDisplayMetric::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MXDisplayMetric::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MXDisplayMetric::cast(S) -> Self?
+pub fn MXDisplayMetric::class() -> @Objc2Runtime.Class
+pub fn MXDisplayMetric::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MXDisplayMetric::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MXDisplayMetric::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MXDisplayMetric::debug_description() -> String?
+pub fn MXDisplayMetric::description() -> String?
+pub fn MXDisplayMetric::equal(Self, Self) -> Bool
+pub fn MXDisplayMetric::from_object(@Objc2Runtime.Object) -> Self
+pub fn MXDisplayMetric::hash() -> UInt64
+pub fn MXDisplayMetric::hash_combine(Self, Hasher) -> Unit
+pub fn MXDisplayMetric::init(Self) -> Self
+pub fn MXDisplayMetric::initialize() -> Unit
+pub fn MXDisplayMetric::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MXDisplayMetric::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MXDisplayMetric::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MXDisplayMetric::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MXDisplayMetric::load() -> Unit
+pub fn MXDisplayMetric::new() -> Self
+pub fn MXDisplayMetric::not_equal(Self, Self) -> Bool
+pub fn MXDisplayMetric::output(Self, &Logger) -> Unit
+pub fn MXDisplayMetric::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MXDisplayMetric::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] MXDisplayMetric::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MXDisplayMetric::set_version(Int64) -> Unit
+pub fn MXDisplayMetric::static_class() -> @Objc2Runtime.Class?
+pub fn MXDisplayMetric::superclass() -> @Objc2Runtime.Class
+pub fn MXDisplayMetric::supports_secure_coding() -> Bool
+pub fn MXDisplayMetric::tap(Self, (Self) -> Unit) -> Self
+pub fn MXDisplayMetric::to_string(Self) -> String
+pub fn MXDisplayMetric::use_stored_accessor() -> Bool
+pub fn MXDisplayMetric::version() -> Int64
+pub impl Eq for MXDisplayMetric
+pub impl Hash for MXDisplayMetric
+pub impl Show for MXDisplayMetric
+pub impl @Foundation.IsNSObject for MXDisplayMetric
+pub impl IsMXDisplayMetric for MXDisplayMetric
+pub impl IsMXMetric for MXDisplayMetric
+pub impl @Objc2Runtime.ObjCObject for MXDisplayMetric
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct MXErrorCode(Int64)
+pub fn MXErrorCode::compare(Self, Self) -> Int32
+pub fn MXErrorCode::equal(Self, Self) -> Bool
+pub fn MXErrorCode::from_raw(Int64) -> Self
+pub fn MXErrorCode::hash(Self) -> Int32
+pub fn MXErrorCode::hash_combine(Self, Hasher) -> Unit
+pub fn MXErrorCode::launch_task_duplicated() -> Self
+pub fn MXErrorCode::launch_task_internal_failure() -> Self
+pub fn MXErrorCode::launch_task_invalid_id() -> Self
+pub fn MXErrorCode::launch_task_max_count() -> Self
+pub fn MXErrorCode::launch_task_past_deadline() -> Self
+pub fn MXErrorCode::launch_task_unknown() -> Self
+pub fn MXErrorCode::not_equal(Self, Self) -> Bool
+pub fn MXErrorCode::op_ge(Self, Self) -> Bool
+pub fn MXErrorCode::op_gt(Self, Self) -> Bool
+pub fn MXErrorCode::op_le(Self, Self) -> Bool
+pub fn MXErrorCode::op_lt(Self, Self) -> Bool
+pub fn MXErrorCode::output(Self, &Logger) -> Unit
+pub fn MXErrorCode::to_raw(Self) -> Int64
+pub fn MXErrorCode::to_repr(Self) -> @debug.Repr
+pub fn MXErrorCode::to_string(Self) -> String
+pub impl Show for MXErrorCode
+pub impl @Objc2Runtime.CEnum for MXErrorCode
+
+pub struct MXForegroundExitData(@Objc2Runtime.Object)
+pub fn MXForegroundExitData::access_instance_variables_directly() -> Bool
+pub fn MXForegroundExitData::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MXForegroundExitData::alloc() -> Self
+pub fn MXForegroundExitData::as_mxforegroundexitdata(Self) -> Self
+pub fn MXForegroundExitData::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MXForegroundExitData::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn MXForegroundExitData::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MXForegroundExitData::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MXForegroundExitData::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MXForegroundExitData::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MXForegroundExitData::cast(S) -> Self?
+pub fn MXForegroundExitData::class() -> @Objc2Runtime.Class
+pub fn MXForegroundExitData::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MXForegroundExitData::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MXForegroundExitData::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MXForegroundExitData::cumulative_abnormal_exit_count(Self) -> UInt64
+pub fn MXForegroundExitData::cumulative_app_watchdog_exit_count(Self) -> UInt64
+pub fn MXForegroundExitData::cumulative_bad_access_exit_count(Self) -> UInt64
+pub fn MXForegroundExitData::cumulative_illegal_instruction_exit_count(Self) -> UInt64
+pub fn MXForegroundExitData::cumulative_memory_resource_limit_exit_count(Self) -> UInt64
+pub fn MXForegroundExitData::cumulative_normal_app_exit_count(Self) -> UInt64
+pub fn MXForegroundExitData::debug_description() -> String?
+pub fn MXForegroundExitData::description() -> String?
+pub fn MXForegroundExitData::equal(Self, Self) -> Bool
+pub fn MXForegroundExitData::from_object(@Objc2Runtime.Object) -> Self
+pub fn MXForegroundExitData::hash() -> UInt64
+pub fn MXForegroundExitData::hash_combine(Self, Hasher) -> Unit
+pub fn MXForegroundExitData::init(Self) -> Self
+pub fn MXForegroundExitData::initialize() -> Unit
+pub fn MXForegroundExitData::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MXForegroundExitData::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MXForegroundExitData::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MXForegroundExitData::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MXForegroundExitData::load() -> Unit
+pub fn MXForegroundExitData::new() -> Self
+pub fn MXForegroundExitData::not_equal(Self, Self) -> Bool
+pub fn MXForegroundExitData::output(Self, &Logger) -> Unit
+pub fn MXForegroundExitData::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MXForegroundExitData::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] MXForegroundExitData::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MXForegroundExitData::set_version(Int64) -> Unit
+pub fn MXForegroundExitData::static_class() -> @Objc2Runtime.Class?
+pub fn MXForegroundExitData::superclass() -> @Objc2Runtime.Class
+pub fn MXForegroundExitData::supports_secure_coding() -> Bool
+pub fn MXForegroundExitData::tap(Self, (Self) -> Unit) -> Self
+pub fn MXForegroundExitData::to_string(Self) -> String
+pub fn MXForegroundExitData::use_stored_accessor() -> Bool
+pub fn MXForegroundExitData::version() -> Int64
+pub impl Eq for MXForegroundExitData
+pub impl Hash for MXForegroundExitData
+pub impl Show for MXForegroundExitData
+pub impl @Foundation.IsNSObject for MXForegroundExitData
+pub impl IsMXForegroundExitData for MXForegroundExitData
+pub impl @Objc2Runtime.ObjCObject for MXForegroundExitData
+
+pub struct MXGPUMetric(@Objc2Runtime.Object)
+pub fn MXGPUMetric::access_instance_variables_directly() -> Bool
+pub fn MXGPUMetric::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MXGPUMetric::alloc() -> Self
+pub fn MXGPUMetric::as_mxgpumetric(Self) -> Self
+pub fn MXGPUMetric::as_mxmetric(Self) -> MXMetric
+pub fn MXGPUMetric::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MXGPUMetric::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn MXGPUMetric::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MXGPUMetric::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MXGPUMetric::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MXGPUMetric::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MXGPUMetric::cast(S) -> Self?
+pub fn MXGPUMetric::class() -> @Objc2Runtime.Class
+pub fn MXGPUMetric::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MXGPUMetric::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MXGPUMetric::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MXGPUMetric::cumulative_gpu_time(Self) -> @Foundation.NSMeasurement
+pub fn MXGPUMetric::debug_description() -> String?
+pub fn MXGPUMetric::description() -> String?
+pub fn MXGPUMetric::equal(Self, Self) -> Bool
+pub fn MXGPUMetric::from_object(@Objc2Runtime.Object) -> Self
+pub fn MXGPUMetric::hash() -> UInt64
+pub fn MXGPUMetric::hash_combine(Self, Hasher) -> Unit
+pub fn MXGPUMetric::init(Self) -> Self
+pub fn MXGPUMetric::initialize() -> Unit
+pub fn MXGPUMetric::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MXGPUMetric::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MXGPUMetric::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MXGPUMetric::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MXGPUMetric::load() -> Unit
+pub fn MXGPUMetric::new() -> Self
+pub fn MXGPUMetric::not_equal(Self, Self) -> Bool
+pub fn MXGPUMetric::output(Self, &Logger) -> Unit
+pub fn MXGPUMetric::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MXGPUMetric::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] MXGPUMetric::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MXGPUMetric::set_version(Int64) -> Unit
+pub fn MXGPUMetric::static_class() -> @Objc2Runtime.Class?
+pub fn MXGPUMetric::superclass() -> @Objc2Runtime.Class
+pub fn MXGPUMetric::supports_secure_coding() -> Bool
+pub fn MXGPUMetric::tap(Self, (Self) -> Unit) -> Self
+pub fn MXGPUMetric::to_string(Self) -> String
+pub fn MXGPUMetric::use_stored_accessor() -> Bool
+pub fn MXGPUMetric::version() -> Int64
+pub impl Eq for MXGPUMetric
+pub impl Hash for MXGPUMetric
+pub impl Show for MXGPUMetric
+pub impl @Foundation.IsNSObject for MXGPUMetric
+pub impl IsMXGPUMetric for MXGPUMetric
+pub impl IsMXMetric for MXGPUMetric
+pub impl @Objc2Runtime.ObjCObject for MXGPUMetric
+
+pub struct MXHangDiagnostic(@Objc2Runtime.Object)
+pub fn MXHangDiagnostic::access_instance_variables_directly() -> Bool
+pub fn MXHangDiagnostic::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MXHangDiagnostic::alloc() -> Self
+pub fn MXHangDiagnostic::as_mxdiagnostic(Self) -> MXDiagnostic
+pub fn MXHangDiagnostic::as_mxhangdiagnostic(Self) -> Self
+pub fn MXHangDiagnostic::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MXHangDiagnostic::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn MXHangDiagnostic::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MXHangDiagnostic::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MXHangDiagnostic::call_stack_tree(Self) -> MXCallStackTree
+pub fn MXHangDiagnostic::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MXHangDiagnostic::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MXHangDiagnostic::cast(S) -> Self?
+pub fn MXHangDiagnostic::class() -> @Objc2Runtime.Class
+pub fn MXHangDiagnostic::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MXHangDiagnostic::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MXHangDiagnostic::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MXHangDiagnostic::debug_description() -> String?
+pub fn MXHangDiagnostic::description() -> String?
+pub fn MXHangDiagnostic::equal(Self, Self) -> Bool
+pub fn MXHangDiagnostic::from_object(@Objc2Runtime.Object) -> Self
+pub fn MXHangDiagnostic::hang_duration(Self) -> @Foundation.NSMeasurement
+pub fn MXHangDiagnostic::hash() -> UInt64
+pub fn MXHangDiagnostic::hash_combine(Self, Hasher) -> Unit
+pub fn MXHangDiagnostic::init(Self) -> Self
+pub fn MXHangDiagnostic::initialize() -> Unit
+pub fn MXHangDiagnostic::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MXHangDiagnostic::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MXHangDiagnostic::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MXHangDiagnostic::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MXHangDiagnostic::load() -> Unit
+pub fn MXHangDiagnostic::new() -> Self
+pub fn MXHangDiagnostic::not_equal(Self, Self) -> Bool
+pub fn MXHangDiagnostic::output(Self, &Logger) -> Unit
+pub fn MXHangDiagnostic::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MXHangDiagnostic::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] MXHangDiagnostic::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MXHangDiagnostic::set_version(Int64) -> Unit
+pub fn MXHangDiagnostic::static_class() -> @Objc2Runtime.Class?
+pub fn MXHangDiagnostic::superclass() -> @Objc2Runtime.Class
+pub fn MXHangDiagnostic::supports_secure_coding() -> Bool
+pub fn MXHangDiagnostic::tap(Self, (Self) -> Unit) -> Self
+pub fn MXHangDiagnostic::to_string(Self) -> String
+pub fn MXHangDiagnostic::use_stored_accessor() -> Bool
+pub fn MXHangDiagnostic::version() -> Int64
+pub impl Eq for MXHangDiagnostic
+pub impl Hash for MXHangDiagnostic
+pub impl Show for MXHangDiagnostic
+pub impl @Foundation.IsNSObject for MXHangDiagnostic
+pub impl IsMXDiagnostic for MXHangDiagnostic
+pub impl IsMXHangDiagnostic for MXHangDiagnostic
+pub impl @Objc2Runtime.ObjCObject for MXHangDiagnostic
+
+pub struct MXHistogram(@Objc2Runtime.Object)
+pub fn MXHistogram::access_instance_variables_directly() -> Bool
+pub fn MXHistogram::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MXHistogram::alloc() -> Self
+pub fn MXHistogram::as_mxhistogram(Self) -> Self
+pub fn MXHistogram::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MXHistogram::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn MXHistogram::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MXHistogram::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MXHistogram::bucket_enumerator(Self) -> @Foundation.NSEnumerator
+pub fn MXHistogram::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MXHistogram::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MXHistogram::cast(S) -> Self?
+pub fn MXHistogram::class() -> @Objc2Runtime.Class
+pub fn MXHistogram::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MXHistogram::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MXHistogram::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MXHistogram::debug_description() -> String?
+pub fn MXHistogram::description() -> String?
+pub fn MXHistogram::equal(Self, Self) -> Bool
+pub fn MXHistogram::from_object(@Objc2Runtime.Object) -> Self
+pub fn MXHistogram::hash() -> UInt64
+pub fn MXHistogram::hash_combine(Self, Hasher) -> Unit
+pub fn MXHistogram::init(Self) -> Self
+pub fn MXHistogram::initialize() -> Unit
+pub fn MXHistogram::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MXHistogram::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MXHistogram::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MXHistogram::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MXHistogram::load() -> Unit
+pub fn MXHistogram::new() -> Self
+pub fn MXHistogram::not_equal(Self, Self) -> Bool
+pub fn MXHistogram::output(Self, &Logger) -> Unit
+pub fn MXHistogram::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MXHistogram::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] MXHistogram::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MXHistogram::set_version(Int64) -> Unit
+pub fn MXHistogram::static_class() -> @Objc2Runtime.Class?
+pub fn MXHistogram::superclass() -> @Objc2Runtime.Class
+pub fn MXHistogram::supports_secure_coding() -> Bool
+pub fn MXHistogram::tap(Self, (Self) -> Unit) -> Self
+pub fn MXHistogram::to_string(Self) -> String
+pub fn MXHistogram::total_bucket_count(Self) -> UInt64
+pub fn MXHistogram::use_stored_accessor() -> Bool
+pub fn MXHistogram::version() -> Int64
+pub impl Eq for MXHistogram
+pub impl Hash for MXHistogram
+pub impl Show for MXHistogram
+pub impl @Foundation.IsNSObject for MXHistogram
+pub impl IsMXHistogram for MXHistogram
+pub impl @Objc2Runtime.ObjCObject for MXHistogram
+
+pub struct MXHistogramBucket(@Objc2Runtime.Object)
+pub fn MXHistogramBucket::access_instance_variables_directly() -> Bool
+pub fn MXHistogramBucket::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MXHistogramBucket::alloc() -> Self
+pub fn MXHistogramBucket::as_mxhistogrambucket(Self) -> Self
+pub fn MXHistogramBucket::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MXHistogramBucket::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn MXHistogramBucket::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MXHistogramBucket::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MXHistogramBucket::bucket_count(Self) -> UInt64
+pub fn MXHistogramBucket::bucket_end(Self) -> @Foundation.NSMeasurement
+pub fn MXHistogramBucket::bucket_start(Self) -> @Foundation.NSMeasurement
+pub fn MXHistogramBucket::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MXHistogramBucket::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MXHistogramBucket::cast(S) -> Self?
+pub fn MXHistogramBucket::class() -> @Objc2Runtime.Class
+pub fn MXHistogramBucket::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MXHistogramBucket::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MXHistogramBucket::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MXHistogramBucket::debug_description() -> String?
+pub fn MXHistogramBucket::description() -> String?
+pub fn MXHistogramBucket::equal(Self, Self) -> Bool
+pub fn MXHistogramBucket::from_object(@Objc2Runtime.Object) -> Self
+pub fn MXHistogramBucket::hash() -> UInt64
+pub fn MXHistogramBucket::hash_combine(Self, Hasher) -> Unit
+pub fn MXHistogramBucket::init(Self) -> Self
+pub fn MXHistogramBucket::initialize() -> Unit
+pub fn MXHistogramBucket::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MXHistogramBucket::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MXHistogramBucket::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MXHistogramBucket::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MXHistogramBucket::load() -> Unit
+pub fn MXHistogramBucket::new() -> Self
+pub fn MXHistogramBucket::not_equal(Self, Self) -> Bool
+pub fn MXHistogramBucket::output(Self, &Logger) -> Unit
+pub fn MXHistogramBucket::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MXHistogramBucket::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] MXHistogramBucket::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MXHistogramBucket::set_version(Int64) -> Unit
+pub fn MXHistogramBucket::static_class() -> @Objc2Runtime.Class?
+pub fn MXHistogramBucket::superclass() -> @Objc2Runtime.Class
+pub fn MXHistogramBucket::supports_secure_coding() -> Bool
+pub fn MXHistogramBucket::tap(Self, (Self) -> Unit) -> Self
+pub fn MXHistogramBucket::to_string(Self) -> String
+pub fn MXHistogramBucket::use_stored_accessor() -> Bool
+pub fn MXHistogramBucket::version() -> Int64
+pub impl Eq for MXHistogramBucket
+pub impl Hash for MXHistogramBucket
+pub impl Show for MXHistogramBucket
+pub impl @Foundation.IsNSObject for MXHistogramBucket
+pub impl IsMXHistogramBucket for MXHistogramBucket
+pub impl @Objc2Runtime.ObjCObject for MXHistogramBucket
+
+pub struct MXLocationActivityMetric(@Objc2Runtime.Object)
+pub fn MXLocationActivityMetric::access_instance_variables_directly() -> Bool
+pub fn MXLocationActivityMetric::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MXLocationActivityMetric::alloc() -> Self
+pub fn MXLocationActivityMetric::as_mxlocationactivitymetric(Self) -> Self
+pub fn MXLocationActivityMetric::as_mxmetric(Self) -> MXMetric
+pub fn MXLocationActivityMetric::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MXLocationActivityMetric::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn MXLocationActivityMetric::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MXLocationActivityMetric::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MXLocationActivityMetric::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MXLocationActivityMetric::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MXLocationActivityMetric::cast(S) -> Self?
+pub fn MXLocationActivityMetric::class() -> @Objc2Runtime.Class
+pub fn MXLocationActivityMetric::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MXLocationActivityMetric::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MXLocationActivityMetric::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MXLocationActivityMetric::cumulative_best_accuracy_for_navigation_time(Self) -> @Foundation.NSMeasurement
+pub fn MXLocationActivityMetric::cumulative_best_accuracy_time(Self) -> @Foundation.NSMeasurement
+pub fn MXLocationActivityMetric::cumulative_hundred_meters_accuracy_time(Self) -> @Foundation.NSMeasurement
+pub fn MXLocationActivityMetric::cumulative_kilometer_accuracy_time(Self) -> @Foundation.NSMeasurement
+pub fn MXLocationActivityMetric::cumulative_nearest_ten_meters_accuracy_time(Self) -> @Foundation.NSMeasurement
+pub fn MXLocationActivityMetric::cumulative_three_kilometers_accuracy_time(Self) -> @Foundation.NSMeasurement
+pub fn MXLocationActivityMetric::debug_description() -> String?
+pub fn MXLocationActivityMetric::description() -> String?
+pub fn MXLocationActivityMetric::equal(Self, Self) -> Bool
+pub fn MXLocationActivityMetric::from_object(@Objc2Runtime.Object) -> Self
+pub fn MXLocationActivityMetric::hash() -> UInt64
+pub fn MXLocationActivityMetric::hash_combine(Self, Hasher) -> Unit
+pub fn MXLocationActivityMetric::init(Self) -> Self
+pub fn MXLocationActivityMetric::initialize() -> Unit
+pub fn MXLocationActivityMetric::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MXLocationActivityMetric::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MXLocationActivityMetric::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MXLocationActivityMetric::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MXLocationActivityMetric::load() -> Unit
+pub fn MXLocationActivityMetric::new() -> Self
+pub fn MXLocationActivityMetric::not_equal(Self, Self) -> Bool
+pub fn MXLocationActivityMetric::output(Self, &Logger) -> Unit
+pub fn MXLocationActivityMetric::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MXLocationActivityMetric::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] MXLocationActivityMetric::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MXLocationActivityMetric::set_version(Int64) -> Unit
+pub fn MXLocationActivityMetric::static_class() -> @Objc2Runtime.Class?
+pub fn MXLocationActivityMetric::superclass() -> @Objc2Runtime.Class
+pub fn MXLocationActivityMetric::supports_secure_coding() -> Bool
+pub fn MXLocationActivityMetric::tap(Self, (Self) -> Unit) -> Self
+pub fn MXLocationActivityMetric::to_string(Self) -> String
+pub fn MXLocationActivityMetric::use_stored_accessor() -> Bool
+pub fn MXLocationActivityMetric::version() -> Int64
+pub impl Eq for MXLocationActivityMetric
+pub impl Hash for MXLocationActivityMetric
+pub impl Show for MXLocationActivityMetric
+pub impl @Foundation.IsNSObject for MXLocationActivityMetric
+pub impl IsMXLocationActivityMetric for MXLocationActivityMetric
+pub impl IsMXMetric for MXLocationActivityMetric
+pub impl @Objc2Runtime.ObjCObject for MXLocationActivityMetric
+
+pub struct MXMemoryMetric(@Objc2Runtime.Object)
+pub fn MXMemoryMetric::access_instance_variables_directly() -> Bool
+pub fn MXMemoryMetric::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MXMemoryMetric::alloc() -> Self
+pub fn MXMemoryMetric::as_mxmemorymetric(Self) -> Self
+pub fn MXMemoryMetric::as_mxmetric(Self) -> MXMetric
+pub fn MXMemoryMetric::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MXMemoryMetric::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn MXMemoryMetric::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MXMemoryMetric::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MXMemoryMetric::average_suspended_memory(Self) -> MXAverage
+pub fn MXMemoryMetric::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MXMemoryMetric::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MXMemoryMetric::cast(S) -> Self?
+pub fn MXMemoryMetric::class() -> @Objc2Runtime.Class
+pub fn MXMemoryMetric::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MXMemoryMetric::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MXMemoryMetric::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MXMemoryMetric::debug_description() -> String?
+pub fn MXMemoryMetric::description() -> String?
+pub fn MXMemoryMetric::equal(Self, Self) -> Bool
+pub fn MXMemoryMetric::from_object(@Objc2Runtime.Object) -> Self
+pub fn MXMemoryMetric::hash() -> UInt64
+pub fn MXMemoryMetric::hash_combine(Self, Hasher) -> Unit
+pub fn MXMemoryMetric::init(Self) -> Self
+pub fn MXMemoryMetric::initialize() -> Unit
+pub fn MXMemoryMetric::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MXMemoryMetric::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MXMemoryMetric::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MXMemoryMetric::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MXMemoryMetric::load() -> Unit
+pub fn MXMemoryMetric::new() -> Self
+pub fn MXMemoryMetric::not_equal(Self, Self) -> Bool
+pub fn MXMemoryMetric::output(Self, &Logger) -> Unit
+pub fn MXMemoryMetric::peak_memory_usage(Self) -> @Foundation.NSMeasurement
+pub fn MXMemoryMetric::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MXMemoryMetric::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] MXMemoryMetric::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MXMemoryMetric::set_version(Int64) -> Unit
+pub fn MXMemoryMetric::static_class() -> @Objc2Runtime.Class?
+pub fn MXMemoryMetric::superclass() -> @Objc2Runtime.Class
+pub fn MXMemoryMetric::supports_secure_coding() -> Bool
+pub fn MXMemoryMetric::tap(Self, (Self) -> Unit) -> Self
+pub fn MXMemoryMetric::to_string(Self) -> String
+pub fn MXMemoryMetric::use_stored_accessor() -> Bool
+pub fn MXMemoryMetric::version() -> Int64
+pub impl Eq for MXMemoryMetric
+pub impl Hash for MXMemoryMetric
+pub impl Show for MXMemoryMetric
+pub impl @Foundation.IsNSObject for MXMemoryMetric
+pub impl IsMXMemoryMetric for MXMemoryMetric
+pub impl IsMXMetric for MXMemoryMetric
+pub impl @Objc2Runtime.ObjCObject for MXMemoryMetric
+
+pub struct MXMetaData(@Objc2Runtime.Object)
+pub fn MXMetaData::access_instance_variables_directly() -> Bool
+pub fn MXMetaData::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MXMetaData::alloc() -> Self
+pub fn MXMetaData::application_build_version(Self) -> String
+pub fn MXMetaData::as_mxmetadata(Self) -> Self
+pub fn MXMetaData::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MXMetaData::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn MXMetaData::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MXMetaData::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MXMetaData::bundle_identifier(Self) -> String raise @Objc2Runtime.CocoaError
+pub fn MXMetaData::bundle_identifier_available() -> Bool
+pub fn MXMetaData::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MXMetaData::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MXMetaData::cast(S) -> Self?
+pub fn MXMetaData::class() -> @Objc2Runtime.Class
+pub fn MXMetaData::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MXMetaData::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MXMetaData::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MXMetaData::debug_description() -> String?
+pub fn MXMetaData::description() -> String?
+pub fn MXMetaData::device_type(Self) -> String
+pub fn MXMetaData::dictionary_representation(Self) -> @Foundation.NSDictionary
+pub fn MXMetaData::dictionary_representation_2(Self) -> @Foundation.NSDictionary
+pub fn MXMetaData::equal(Self, Self) -> Bool
+pub fn MXMetaData::from_object(@Objc2Runtime.Object) -> Self
+pub fn MXMetaData::hash() -> UInt64
+pub fn MXMetaData::hash_combine(Self, Hasher) -> Unit
+pub fn MXMetaData::init(Self) -> Self
+pub fn MXMetaData::initialize() -> Unit
+pub fn MXMetaData::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MXMetaData::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MXMetaData::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn MXMetaData::is_test_flight_app(Self) -> Bool
+pub fn MXMetaData::json_representation(Self) -> @Foundation.NSData
+pub fn[S : @Foundation.ToNSString] MXMetaData::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MXMetaData::load() -> Unit
+pub fn MXMetaData::low_power_mode_enabled(Self) -> Bool
+pub fn MXMetaData::new() -> Self
+pub fn MXMetaData::not_equal(Self, Self) -> Bool
+pub fn MXMetaData::os_version(Self) -> String
+pub fn MXMetaData::output(Self, &Logger) -> Unit
+pub fn MXMetaData::pid(Self) -> Int32
+pub fn MXMetaData::platform_architecture(Self) -> String
+pub fn MXMetaData::region_format(Self) -> String
+pub fn MXMetaData::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MXMetaData::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] MXMetaData::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MXMetaData::set_version(Int64) -> Unit
+pub fn MXMetaData::static_class() -> @Objc2Runtime.Class?
+pub fn MXMetaData::superclass() -> @Objc2Runtime.Class
+pub fn MXMetaData::supports_secure_coding() -> Bool
+pub fn MXMetaData::tap(Self, (Self) -> Unit) -> Self
+pub fn MXMetaData::to_string(Self) -> String
+pub fn MXMetaData::use_stored_accessor() -> Bool
+pub fn MXMetaData::version() -> Int64
+pub impl Eq for MXMetaData
+pub impl Hash for MXMetaData
+pub impl Show for MXMetaData
+pub impl @Foundation.IsNSObject for MXMetaData
+pub impl IsMXMetaData for MXMetaData
+pub impl @Objc2Runtime.ObjCObject for MXMetaData
+
+pub struct MXMetric(@Objc2Runtime.Object)
+pub fn MXMetric::access_instance_variables_directly() -> Bool
+pub fn MXMetric::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MXMetric::alloc() -> Self
+pub fn MXMetric::as_mxmetric(Self) -> Self
+pub fn MXMetric::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MXMetric::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn MXMetric::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MXMetric::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MXMetric::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MXMetric::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MXMetric::cast(S) -> Self?
+pub fn MXMetric::class() -> @Objc2Runtime.Class
+pub fn MXMetric::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MXMetric::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MXMetric::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MXMetric::debug_description() -> String?
+pub fn MXMetric::description() -> String?
+pub fn MXMetric::dictionary_representation(Self) -> @Foundation.NSDictionary
+pub fn MXMetric::dictionary_representation_2(Self) -> @Foundation.NSDictionary
+pub fn MXMetric::equal(Self, Self) -> Bool
+pub fn MXMetric::from_object(@Objc2Runtime.Object) -> Self
+pub fn MXMetric::hash() -> UInt64
+pub fn MXMetric::hash_combine(Self, Hasher) -> Unit
+pub fn MXMetric::init(Self) -> Self
+pub fn MXMetric::initialize() -> Unit
+pub fn MXMetric::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MXMetric::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MXMetric::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn MXMetric::json_representation(Self) -> @Foundation.NSData
+pub fn[S : @Foundation.ToNSString] MXMetric::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MXMetric::load() -> Unit
+pub fn MXMetric::new() -> Self
+pub fn MXMetric::not_equal(Self, Self) -> Bool
+pub fn MXMetric::output(Self, &Logger) -> Unit
+pub fn MXMetric::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MXMetric::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] MXMetric::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MXMetric::set_version(Int64) -> Unit
+pub fn MXMetric::static_class() -> @Objc2Runtime.Class?
+pub fn MXMetric::superclass() -> @Objc2Runtime.Class
+pub fn MXMetric::supports_secure_coding() -> Bool
+pub fn MXMetric::tap(Self, (Self) -> Unit) -> Self
+pub fn MXMetric::to_string(Self) -> String
+pub fn MXMetric::use_stored_accessor() -> Bool
+pub fn MXMetric::version() -> Int64
+pub impl Eq for MXMetric
+pub impl Hash for MXMetric
+pub impl Show for MXMetric
+pub impl @Foundation.IsNSObject for MXMetric
+pub impl IsMXMetric for MXMetric
+pub impl @Objc2Runtime.ObjCObject for MXMetric
+
+pub struct MXMetricManager(@Objc2Runtime.Object)
+pub fn MXMetricManager::access_instance_variables_directly() -> Bool
+pub fn MXMetricManager::add_subscriber(Self, MXMetricManagerSubscriber) -> Unit
+pub fn MXMetricManager::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MXMetricManager::alloc() -> Self
+pub fn MXMetricManager::as_mxmetricmanager(Self) -> Self
+pub fn MXMetricManager::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MXMetricManager::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MXMetricManager::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MXMetricManager::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MXMetricManager::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MXMetricManager::cast(S) -> Self?
+pub fn MXMetricManager::class() -> @Objc2Runtime.Class
+pub fn MXMetricManager::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MXMetricManager::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MXMetricManager::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MXMetricManager::debug_description() -> String?
+pub fn MXMetricManager::description() -> String?
+pub fn MXMetricManager::equal(Self, Self) -> Bool
+pub fn[S : @Foundation.ToNSString] MXMetricManager::extend_launch_measurement_for_task_id(S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] MXMetricManager::finish_extended_launch_measurement_for_task_id(S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MXMetricManager::from_object(@Objc2Runtime.Object) -> Self
+pub fn MXMetricManager::hash() -> UInt64
+pub fn MXMetricManager::hash_combine(Self, Hasher) -> Unit
+pub fn MXMetricManager::init(Self) -> Self
+pub fn MXMetricManager::initialize() -> Unit
+pub fn MXMetricManager::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MXMetricManager::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MXMetricManager::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MXMetricManager::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MXMetricManager::load() -> Unit
+pub fn MXMetricManager::new() -> Self
+pub fn MXMetricManager::not_equal(Self, Self) -> Bool
+pub fn MXMetricManager::output(Self, &Logger) -> Unit
+pub fn MXMetricManager::past_diagnostic_payloads(Self) -> @Foundation.NSArrayOf[MXDiagnosticPayload]
+pub fn MXMetricManager::past_payloads(Self) -> @Foundation.NSArrayOf[MXMetricPayload]
+pub fn MXMetricManager::remove_subscriber(Self, MXMetricManagerSubscriber) -> Unit
+pub fn MXMetricManager::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MXMetricManager::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] MXMetricManager::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MXMetricManager::set_version(Int64) -> Unit
+pub fn MXMetricManager::shared_manager() -> Self
+pub fn MXMetricManager::static_class() -> @Objc2Runtime.Class?
+pub fn MXMetricManager::superclass() -> @Objc2Runtime.Class
+pub fn MXMetricManager::tap(Self, (Self) -> Unit) -> Self
+pub fn MXMetricManager::to_string(Self) -> String
+pub fn MXMetricManager::use_stored_accessor() -> Bool
+pub fn MXMetricManager::version() -> Int64
+pub impl Eq for MXMetricManager
+pub impl Hash for MXMetricManager
+pub impl Show for MXMetricManager
+pub impl @Foundation.IsNSObject for MXMetricManager
+pub impl IsMXMetricManager for MXMetricManager
+pub impl @Objc2Runtime.ObjCObject for MXMetricManager
+
+pub struct MXMetricManagerSubscriber(@Objc2Runtime.Object)
+pub fn MXMetricManagerSubscriber::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MXMetricManagerSubscriber::as_mxmetricmanagersubscriber(Self) -> Self
+pub fn MXMetricManagerSubscriber::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] MXMetricManagerSubscriber::cast(S) -> Self?
+pub fn MXMetricManagerSubscriber::did_receive_diagnostic_payloads(Self, @Foundation.NSArrayOf[MXDiagnosticPayload]) -> Unit
+pub fn MXMetricManagerSubscriber::did_receive_metric_payloads(Self, @Foundation.NSArrayOf[MXMetricPayload]) -> Unit
+pub fn MXMetricManagerSubscriber::equal(Self, Self) -> Bool
+pub fn MXMetricManagerSubscriber::from_object(@Objc2Runtime.Object) -> Self
+pub fn MXMetricManagerSubscriber::hash(Self) -> Int32
+pub fn MXMetricManagerSubscriber::hash_combine(Self, Hasher) -> Unit
+pub fn MXMetricManagerSubscriber::not_equal(Self, Self) -> Bool
+pub fn MXMetricManagerSubscriber::on_did_receive_diagnostic_payloads(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSArray) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MXMetricManagerSubscriber::on_did_receive_metric_payloads(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSArray) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MXMetricManagerSubscriber::output(Self, &Logger) -> Unit
+pub fn MXMetricManagerSubscriber::static_class() -> @Objc2Runtime.Class?
+pub fn MXMetricManagerSubscriber::tap(Self, (Self) -> Unit) -> Self
+pub fn MXMetricManagerSubscriber::to_string(Self) -> String
+pub impl Eq for MXMetricManagerSubscriber
+pub impl Hash for MXMetricManagerSubscriber
+pub impl Show for MXMetricManagerSubscriber
+pub impl IsMXMetricManagerSubscriber for MXMetricManagerSubscriber
+pub impl @Objc2Runtime.ObjCObject for MXMetricManagerSubscriber
+
+pub struct MXMetricPayload(@Objc2Runtime.Object)
+pub fn MXMetricPayload::access_instance_variables_directly() -> Bool
+pub fn MXMetricPayload::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MXMetricPayload::alloc() -> Self
+pub fn MXMetricPayload::animation_metrics(Self) -> MXAnimationMetric?
+pub fn MXMetricPayload::application_exit_metrics(Self) -> MXAppExitMetric?
+pub fn MXMetricPayload::application_launch_metrics(Self) -> MXAppLaunchMetric?
+pub fn MXMetricPayload::application_responsiveness_metrics(Self) -> MXAppResponsivenessMetric?
+pub fn MXMetricPayload::application_time_metrics(Self) -> MXAppRunTimeMetric?
+pub fn MXMetricPayload::as_mxmetricpayload(Self) -> Self
+pub fn MXMetricPayload::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MXMetricPayload::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn MXMetricPayload::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MXMetricPayload::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MXMetricPayload::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MXMetricPayload::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MXMetricPayload::cast(S) -> Self?
+pub fn MXMetricPayload::cellular_condition_metrics(Self) -> MXCellularConditionMetric?
+pub fn MXMetricPayload::class() -> @Objc2Runtime.Class
+pub fn MXMetricPayload::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MXMetricPayload::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MXMetricPayload::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MXMetricPayload::cpu_metrics(Self) -> MXCPUMetric?
+pub fn MXMetricPayload::debug_description() -> String?
+pub fn MXMetricPayload::description() -> String?
+pub fn MXMetricPayload::dictionary_representation(Self) -> @Foundation.NSDictionary
+pub fn MXMetricPayload::dictionary_representation_2(Self) -> @Foundation.NSDictionary
+pub fn MXMetricPayload::disk_io_metrics(Self) -> MXDiskIOMetric?
+pub fn MXMetricPayload::disk_space_usage_metrics(Self) -> MXDiskSpaceUsageMetric? raise @Objc2Runtime.CocoaError
+pub fn MXMetricPayload::disk_space_usage_metrics_available() -> Bool
+pub fn MXMetricPayload::display_metrics(Self) -> MXDisplayMetric?
+pub fn MXMetricPayload::equal(Self, Self) -> Bool
+pub fn MXMetricPayload::from_object(@Objc2Runtime.Object) -> Self
+pub fn MXMetricPayload::gpu_metrics(Self) -> MXGPUMetric?
+pub fn MXMetricPayload::hash() -> UInt64
+pub fn MXMetricPayload::hash_combine(Self, Hasher) -> Unit
+pub fn MXMetricPayload::includes_multiple_application_versions(Self) -> Bool
+pub fn MXMetricPayload::init(Self) -> Self
+pub fn MXMetricPayload::initialize() -> Unit
+pub fn MXMetricPayload::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MXMetricPayload::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MXMetricPayload::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn MXMetricPayload::json_representation(Self) -> @Foundation.NSData
+pub fn[S : @Foundation.ToNSString] MXMetricPayload::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MXMetricPayload::latest_application_version(Self) -> String
+pub fn MXMetricPayload::load() -> Unit
+pub fn MXMetricPayload::location_activity_metrics(Self) -> MXLocationActivityMetric?
+pub fn MXMetricPayload::memory_metrics(Self) -> MXMemoryMetric?
+pub fn MXMetricPayload::meta_data(Self) -> MXMetaData?
+pub fn MXMetricPayload::network_transfer_metrics(Self) -> MXNetworkTransferMetric?
+pub fn MXMetricPayload::new() -> Self
+pub fn MXMetricPayload::not_equal(Self, Self) -> Bool
+pub fn MXMetricPayload::output(Self, &Logger) -> Unit
+pub fn MXMetricPayload::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MXMetricPayload::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] MXMetricPayload::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MXMetricPayload::set_version(Int64) -> Unit
+pub fn MXMetricPayload::signpost_metrics(Self) -> @Foundation.NSArrayOf[MXSignpostMetric]?
+pub fn MXMetricPayload::static_class() -> @Objc2Runtime.Class?
+pub fn MXMetricPayload::superclass() -> @Objc2Runtime.Class
+pub fn MXMetricPayload::supports_secure_coding() -> Bool
+pub fn MXMetricPayload::tap(Self, (Self) -> Unit) -> Self
+pub fn MXMetricPayload::time_stamp_begin(Self) -> @Foundation.NSDate
+pub fn MXMetricPayload::time_stamp_end(Self) -> @Foundation.NSDate
+pub fn MXMetricPayload::to_string(Self) -> String
+pub fn MXMetricPayload::use_stored_accessor() -> Bool
+pub fn MXMetricPayload::version() -> Int64
+pub impl Eq for MXMetricPayload
+pub impl Hash for MXMetricPayload
+pub impl Show for MXMetricPayload
+pub impl @Foundation.IsNSObject for MXMetricPayload
+pub impl IsMXMetricPayload for MXMetricPayload
+pub impl @Objc2Runtime.ObjCObject for MXMetricPayload
+
+pub struct MXNetworkTransferMetric(@Objc2Runtime.Object)
+pub fn MXNetworkTransferMetric::access_instance_variables_directly() -> Bool
+pub fn MXNetworkTransferMetric::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MXNetworkTransferMetric::alloc() -> Self
+pub fn MXNetworkTransferMetric::as_mxmetric(Self) -> MXMetric
+pub fn MXNetworkTransferMetric::as_mxnetworktransfermetric(Self) -> Self
+pub fn MXNetworkTransferMetric::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MXNetworkTransferMetric::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn MXNetworkTransferMetric::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MXNetworkTransferMetric::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MXNetworkTransferMetric::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MXNetworkTransferMetric::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MXNetworkTransferMetric::cast(S) -> Self?
+pub fn MXNetworkTransferMetric::class() -> @Objc2Runtime.Class
+pub fn MXNetworkTransferMetric::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MXNetworkTransferMetric::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MXNetworkTransferMetric::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MXNetworkTransferMetric::cumulative_cellular_download(Self) -> @Foundation.NSMeasurement
+pub fn MXNetworkTransferMetric::cumulative_cellular_upload(Self) -> @Foundation.NSMeasurement
+pub fn MXNetworkTransferMetric::cumulative_wifi_download(Self) -> @Foundation.NSMeasurement
+pub fn MXNetworkTransferMetric::cumulative_wifi_upload(Self) -> @Foundation.NSMeasurement
+pub fn MXNetworkTransferMetric::debug_description() -> String?
+pub fn MXNetworkTransferMetric::description() -> String?
+pub fn MXNetworkTransferMetric::equal(Self, Self) -> Bool
+pub fn MXNetworkTransferMetric::from_object(@Objc2Runtime.Object) -> Self
+pub fn MXNetworkTransferMetric::hash() -> UInt64
+pub fn MXNetworkTransferMetric::hash_combine(Self, Hasher) -> Unit
+pub fn MXNetworkTransferMetric::init(Self) -> Self
+pub fn MXNetworkTransferMetric::initialize() -> Unit
+pub fn MXNetworkTransferMetric::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MXNetworkTransferMetric::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MXNetworkTransferMetric::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MXNetworkTransferMetric::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MXNetworkTransferMetric::load() -> Unit
+pub fn MXNetworkTransferMetric::new() -> Self
+pub fn MXNetworkTransferMetric::not_equal(Self, Self) -> Bool
+pub fn MXNetworkTransferMetric::output(Self, &Logger) -> Unit
+pub fn MXNetworkTransferMetric::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MXNetworkTransferMetric::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] MXNetworkTransferMetric::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MXNetworkTransferMetric::set_version(Int64) -> Unit
+pub fn MXNetworkTransferMetric::static_class() -> @Objc2Runtime.Class?
+pub fn MXNetworkTransferMetric::superclass() -> @Objc2Runtime.Class
+pub fn MXNetworkTransferMetric::supports_secure_coding() -> Bool
+pub fn MXNetworkTransferMetric::tap(Self, (Self) -> Unit) -> Self
+pub fn MXNetworkTransferMetric::to_string(Self) -> String
+pub fn MXNetworkTransferMetric::use_stored_accessor() -> Bool
+pub fn MXNetworkTransferMetric::version() -> Int64
+pub impl Eq for MXNetworkTransferMetric
+pub impl Hash for MXNetworkTransferMetric
+pub impl Show for MXNetworkTransferMetric
+pub impl @Foundation.IsNSObject for MXNetworkTransferMetric
+pub impl IsMXMetric for MXNetworkTransferMetric
+pub impl IsMXNetworkTransferMetric for MXNetworkTransferMetric
+pub impl @Objc2Runtime.ObjCObject for MXNetworkTransferMetric
+
+pub struct MXSignpostIntervalData(@Objc2Runtime.Object)
+pub fn MXSignpostIntervalData::access_instance_variables_directly() -> Bool
+pub fn MXSignpostIntervalData::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MXSignpostIntervalData::alloc() -> Self
+pub fn MXSignpostIntervalData::as_mxsignpostintervaldata(Self) -> Self
+pub fn MXSignpostIntervalData::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MXSignpostIntervalData::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn MXSignpostIntervalData::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MXSignpostIntervalData::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MXSignpostIntervalData::average_memory(Self) -> MXAverage?
+pub fn MXSignpostIntervalData::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MXSignpostIntervalData::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MXSignpostIntervalData::cast(S) -> Self?
+pub fn MXSignpostIntervalData::class() -> @Objc2Runtime.Class
+pub fn MXSignpostIntervalData::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MXSignpostIntervalData::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MXSignpostIntervalData::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MXSignpostIntervalData::cumulative_cpu_time(Self) -> @Foundation.NSMeasurement?
+pub fn MXSignpostIntervalData::cumulative_hitch_time_ratio(Self) -> @Foundation.NSMeasurement?
+pub fn MXSignpostIntervalData::cumulative_logical_writes(Self) -> @Foundation.NSMeasurement?
+pub fn MXSignpostIntervalData::debug_description() -> String?
+pub fn MXSignpostIntervalData::description() -> String?
+pub fn MXSignpostIntervalData::equal(Self, Self) -> Bool
+pub fn MXSignpostIntervalData::from_object(@Objc2Runtime.Object) -> Self
+pub fn MXSignpostIntervalData::hash() -> UInt64
+pub fn MXSignpostIntervalData::hash_combine(Self, Hasher) -> Unit
+pub fn MXSignpostIntervalData::histogrammed_signpost_duration(Self) -> MXHistogram
+pub fn MXSignpostIntervalData::init(Self) -> Self
+pub fn MXSignpostIntervalData::initialize() -> Unit
+pub fn MXSignpostIntervalData::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MXSignpostIntervalData::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MXSignpostIntervalData::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MXSignpostIntervalData::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MXSignpostIntervalData::load() -> Unit
+pub fn MXSignpostIntervalData::new() -> Self
+pub fn MXSignpostIntervalData::not_equal(Self, Self) -> Bool
+pub fn MXSignpostIntervalData::output(Self, &Logger) -> Unit
+pub fn MXSignpostIntervalData::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MXSignpostIntervalData::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] MXSignpostIntervalData::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MXSignpostIntervalData::set_version(Int64) -> Unit
+pub fn MXSignpostIntervalData::static_class() -> @Objc2Runtime.Class?
+pub fn MXSignpostIntervalData::superclass() -> @Objc2Runtime.Class
+pub fn MXSignpostIntervalData::supports_secure_coding() -> Bool
+pub fn MXSignpostIntervalData::tap(Self, (Self) -> Unit) -> Self
+pub fn MXSignpostIntervalData::to_string(Self) -> String
+pub fn MXSignpostIntervalData::use_stored_accessor() -> Bool
+pub fn MXSignpostIntervalData::version() -> Int64
+pub impl Eq for MXSignpostIntervalData
+pub impl Hash for MXSignpostIntervalData
+pub impl Show for MXSignpostIntervalData
+pub impl @Foundation.IsNSObject for MXSignpostIntervalData
+pub impl IsMXSignpostIntervalData for MXSignpostIntervalData
+pub impl @Objc2Runtime.ObjCObject for MXSignpostIntervalData
+
+pub struct MXSignpostMetric(@Objc2Runtime.Object)
+pub fn MXSignpostMetric::access_instance_variables_directly() -> Bool
+pub fn MXSignpostMetric::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MXSignpostMetric::alloc() -> Self
+pub fn MXSignpostMetric::as_mxmetric(Self) -> MXMetric
+pub fn MXSignpostMetric::as_mxsignpostmetric(Self) -> Self
+pub fn MXSignpostMetric::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MXSignpostMetric::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn MXSignpostMetric::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MXSignpostMetric::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MXSignpostMetric::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MXSignpostMetric::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MXSignpostMetric::cast(S) -> Self?
+pub fn MXSignpostMetric::class() -> @Objc2Runtime.Class
+pub fn MXSignpostMetric::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MXSignpostMetric::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MXSignpostMetric::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MXSignpostMetric::debug_description() -> String?
+pub fn MXSignpostMetric::description() -> String?
+pub fn MXSignpostMetric::equal(Self, Self) -> Bool
+pub fn MXSignpostMetric::from_object(@Objc2Runtime.Object) -> Self
+pub fn MXSignpostMetric::hash() -> UInt64
+pub fn MXSignpostMetric::hash_combine(Self, Hasher) -> Unit
+pub fn MXSignpostMetric::init(Self) -> Self
+pub fn MXSignpostMetric::initialize() -> Unit
+pub fn MXSignpostMetric::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MXSignpostMetric::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MXSignpostMetric::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MXSignpostMetric::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MXSignpostMetric::load() -> Unit
+pub fn MXSignpostMetric::new() -> Self
+pub fn MXSignpostMetric::not_equal(Self, Self) -> Bool
+pub fn MXSignpostMetric::output(Self, &Logger) -> Unit
+pub fn MXSignpostMetric::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MXSignpostMetric::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] MXSignpostMetric::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MXSignpostMetric::set_version(Int64) -> Unit
+pub fn MXSignpostMetric::signpost_category(Self) -> String
+pub fn MXSignpostMetric::signpost_interval_data(Self) -> MXSignpostIntervalData?
+pub fn MXSignpostMetric::signpost_name(Self) -> String
+pub fn MXSignpostMetric::static_class() -> @Objc2Runtime.Class?
+pub fn MXSignpostMetric::superclass() -> @Objc2Runtime.Class
+pub fn MXSignpostMetric::supports_secure_coding() -> Bool
+pub fn MXSignpostMetric::tap(Self, (Self) -> Unit) -> Self
+pub fn MXSignpostMetric::to_string(Self) -> String
+pub fn MXSignpostMetric::total_count(Self) -> UInt64
+pub fn MXSignpostMetric::use_stored_accessor() -> Bool
+pub fn MXSignpostMetric::version() -> Int64
+pub impl Eq for MXSignpostMetric
+pub impl Hash for MXSignpostMetric
+pub impl Show for MXSignpostMetric
+pub impl @Foundation.IsNSObject for MXSignpostMetric
+pub impl IsMXMetric for MXSignpostMetric
+pub impl IsMXSignpostMetric for MXSignpostMetric
+pub impl @Objc2Runtime.ObjCObject for MXSignpostMetric
+
+pub struct MXSignpostRecord(@Objc2Runtime.Object)
+pub fn MXSignpostRecord::access_instance_variables_directly() -> Bool
+pub fn MXSignpostRecord::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MXSignpostRecord::alloc() -> Self
+pub fn MXSignpostRecord::as_mxsignpostrecord(Self) -> Self
+pub fn MXSignpostRecord::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MXSignpostRecord::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn MXSignpostRecord::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MXSignpostRecord::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MXSignpostRecord::begin_time_stamp(Self) -> @Foundation.NSDate
+pub fn MXSignpostRecord::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MXSignpostRecord::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MXSignpostRecord::cast(S) -> Self?
+pub fn MXSignpostRecord::category(Self) -> String
+pub fn MXSignpostRecord::class() -> @Objc2Runtime.Class
+pub fn MXSignpostRecord::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MXSignpostRecord::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MXSignpostRecord::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MXSignpostRecord::debug_description() -> String?
+pub fn MXSignpostRecord::description() -> String?
+pub fn MXSignpostRecord::dictionary_representation(Self) -> @Foundation.NSDictionary
+pub fn MXSignpostRecord::duration(Self) -> @Foundation.NSMeasurement?
+pub fn MXSignpostRecord::end_time_stamp(Self) -> @Foundation.NSDate?
+pub fn MXSignpostRecord::equal(Self, Self) -> Bool
+pub fn MXSignpostRecord::from_object(@Objc2Runtime.Object) -> Self
+pub fn MXSignpostRecord::hash() -> UInt64
+pub fn MXSignpostRecord::hash_combine(Self, Hasher) -> Unit
+pub fn MXSignpostRecord::init(Self) -> Self
+pub fn MXSignpostRecord::initialize() -> Unit
+pub fn MXSignpostRecord::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MXSignpostRecord::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MXSignpostRecord::is_interval(Self) -> Bool
+pub fn MXSignpostRecord::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn MXSignpostRecord::json_representation(Self) -> @Foundation.NSData
+pub fn[S : @Foundation.ToNSString] MXSignpostRecord::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MXSignpostRecord::load() -> Unit
+pub fn MXSignpostRecord::name(Self) -> String
+pub fn MXSignpostRecord::new() -> Self
+pub fn MXSignpostRecord::not_equal(Self, Self) -> Bool
+pub fn MXSignpostRecord::output(Self, &Logger) -> Unit
+pub fn MXSignpostRecord::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MXSignpostRecord::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] MXSignpostRecord::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MXSignpostRecord::set_version(Int64) -> Unit
+pub fn MXSignpostRecord::static_class() -> @Objc2Runtime.Class?
+pub fn MXSignpostRecord::subsystem(Self) -> String
+pub fn MXSignpostRecord::superclass() -> @Objc2Runtime.Class
+pub fn MXSignpostRecord::supports_secure_coding() -> Bool
+pub fn MXSignpostRecord::tap(Self, (Self) -> Unit) -> Self
+pub fn MXSignpostRecord::to_string(Self) -> String
+pub fn MXSignpostRecord::use_stored_accessor() -> Bool
+pub fn MXSignpostRecord::version() -> Int64
+pub impl Eq for MXSignpostRecord
+pub impl Hash for MXSignpostRecord
+pub impl Show for MXSignpostRecord
+pub impl @Foundation.IsNSObject for MXSignpostRecord
+pub impl IsMXSignpostRecord for MXSignpostRecord
+pub impl @Objc2Runtime.ObjCObject for MXSignpostRecord
+
+pub struct MXUnitAveragePixelLuminance(@Objc2Runtime.Object)
+pub fn MXUnitAveragePixelLuminance::access_instance_variables_directly() -> Bool
+pub fn MXUnitAveragePixelLuminance::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MXUnitAveragePixelLuminance::alloc() -> Self
+pub fn MXUnitAveragePixelLuminance::apl() -> Self
+pub fn MXUnitAveragePixelLuminance::as_mxunitaveragepixelluminance(Self) -> Self
+pub fn MXUnitAveragePixelLuminance::as_nsdimension(Self) -> @Foundation.NSDimension
+pub fn MXUnitAveragePixelLuminance::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MXUnitAveragePixelLuminance::as_nsunit(Self) -> @Foundation.NSUnit
+pub fn MXUnitAveragePixelLuminance::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MXUnitAveragePixelLuminance::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MXUnitAveragePixelLuminance::base_unit() -> Self
+pub fn MXUnitAveragePixelLuminance::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MXUnitAveragePixelLuminance::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MXUnitAveragePixelLuminance::cast(S) -> Self?
+pub fn MXUnitAveragePixelLuminance::class() -> @Objc2Runtime.Class
+pub fn MXUnitAveragePixelLuminance::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MXUnitAveragePixelLuminance::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MXUnitAveragePixelLuminance::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MXUnitAveragePixelLuminance::debug_description() -> String?
+pub fn MXUnitAveragePixelLuminance::description() -> String?
+pub fn MXUnitAveragePixelLuminance::equal(Self, Self) -> Bool
+pub fn MXUnitAveragePixelLuminance::from_object(@Objc2Runtime.Object) -> Self
+pub fn MXUnitAveragePixelLuminance::hash() -> UInt64
+pub fn MXUnitAveragePixelLuminance::hash_combine(Self, Hasher) -> Unit
+pub fn MXUnitAveragePixelLuminance::init(Self) -> Self
+pub fn[S : @Foundation.ToNSString] MXUnitAveragePixelLuminance::init_with_symbol(Self, S) -> Self
+pub fn[S : @Foundation.ToNSString] MXUnitAveragePixelLuminance::init_with_symbol_converter(Self, S, @Foundation.NSUnitConverter) -> Self
+pub fn MXUnitAveragePixelLuminance::initialize() -> Unit
+pub fn MXUnitAveragePixelLuminance::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MXUnitAveragePixelLuminance::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MXUnitAveragePixelLuminance::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MXUnitAveragePixelLuminance::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MXUnitAveragePixelLuminance::load() -> Unit
+pub fn MXUnitAveragePixelLuminance::new() -> Self
+pub fn[S : @Foundation.ToNSString] MXUnitAveragePixelLuminance::new_with_symbol(S) -> Self
+pub fn[S : @Foundation.ToNSString] MXUnitAveragePixelLuminance::new_with_symbol_converter(S, @Foundation.NSUnitConverter) -> Self
+pub fn MXUnitAveragePixelLuminance::not_equal(Self, Self) -> Bool
+pub fn MXUnitAveragePixelLuminance::output(Self, &Logger) -> Unit
+pub fn MXUnitAveragePixelLuminance::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MXUnitAveragePixelLuminance::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] MXUnitAveragePixelLuminance::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MXUnitAveragePixelLuminance::set_version(Int64) -> Unit
+pub fn MXUnitAveragePixelLuminance::static_class() -> @Objc2Runtime.Class?
+pub fn MXUnitAveragePixelLuminance::superclass() -> @Objc2Runtime.Class
+pub fn MXUnitAveragePixelLuminance::supports_secure_coding() -> Bool
+pub fn MXUnitAveragePixelLuminance::tap(Self, (Self) -> Unit) -> Self
+pub fn MXUnitAveragePixelLuminance::to_string(Self) -> String
+pub fn MXUnitAveragePixelLuminance::use_stored_accessor() -> Bool
+pub fn MXUnitAveragePixelLuminance::version() -> Int64
+pub impl Eq for MXUnitAveragePixelLuminance
+pub impl Hash for MXUnitAveragePixelLuminance
+pub impl Show for MXUnitAveragePixelLuminance
+pub impl @Foundation.IsNSDimension for MXUnitAveragePixelLuminance
+pub impl @Foundation.IsNSObject for MXUnitAveragePixelLuminance
+pub impl @Foundation.IsNSUnit for MXUnitAveragePixelLuminance
+pub impl IsMXUnitAveragePixelLuminance for MXUnitAveragePixelLuminance
+pub impl @Objc2Runtime.ObjCObject for MXUnitAveragePixelLuminance
+
+pub struct MXUnitSignalBars(@Objc2Runtime.Object)
+pub fn MXUnitSignalBars::access_instance_variables_directly() -> Bool
+pub fn MXUnitSignalBars::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MXUnitSignalBars::alloc() -> Self
+pub fn MXUnitSignalBars::as_mxunitsignalbars(Self) -> Self
+pub fn MXUnitSignalBars::as_nsdimension(Self) -> @Foundation.NSDimension
+pub fn MXUnitSignalBars::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MXUnitSignalBars::as_nsunit(Self) -> @Foundation.NSUnit
+pub fn MXUnitSignalBars::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MXUnitSignalBars::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MXUnitSignalBars::bars() -> Self
+pub fn MXUnitSignalBars::base_unit() -> Self
+pub fn MXUnitSignalBars::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MXUnitSignalBars::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MXUnitSignalBars::cast(S) -> Self?
+pub fn MXUnitSignalBars::class() -> @Objc2Runtime.Class
+pub fn MXUnitSignalBars::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MXUnitSignalBars::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MXUnitSignalBars::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MXUnitSignalBars::debug_description() -> String?
+pub fn MXUnitSignalBars::description() -> String?
+pub fn MXUnitSignalBars::equal(Self, Self) -> Bool
+pub fn MXUnitSignalBars::from_object(@Objc2Runtime.Object) -> Self
+pub fn MXUnitSignalBars::hash() -> UInt64
+pub fn MXUnitSignalBars::hash_combine(Self, Hasher) -> Unit
+pub fn MXUnitSignalBars::init(Self) -> Self
+pub fn[S : @Foundation.ToNSString] MXUnitSignalBars::init_with_symbol(Self, S) -> Self
+pub fn[S : @Foundation.ToNSString] MXUnitSignalBars::init_with_symbol_converter(Self, S, @Foundation.NSUnitConverter) -> Self
+pub fn MXUnitSignalBars::initialize() -> Unit
+pub fn MXUnitSignalBars::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MXUnitSignalBars::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MXUnitSignalBars::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MXUnitSignalBars::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MXUnitSignalBars::load() -> Unit
+pub fn MXUnitSignalBars::new() -> Self
+pub fn[S : @Foundation.ToNSString] MXUnitSignalBars::new_with_symbol(S) -> Self
+pub fn[S : @Foundation.ToNSString] MXUnitSignalBars::new_with_symbol_converter(S, @Foundation.NSUnitConverter) -> Self
+pub fn MXUnitSignalBars::not_equal(Self, Self) -> Bool
+pub fn MXUnitSignalBars::output(Self, &Logger) -> Unit
+pub fn MXUnitSignalBars::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MXUnitSignalBars::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] MXUnitSignalBars::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn MXUnitSignalBars::set_version(Int64) -> Unit
+pub fn MXUnitSignalBars::static_class() -> @Objc2Runtime.Class?
+pub fn MXUnitSignalBars::superclass() -> @Objc2Runtime.Class
+pub fn MXUnitSignalBars::supports_secure_coding() -> Bool
+pub fn MXUnitSignalBars::tap(Self, (Self) -> Unit) -> Self
+pub fn MXUnitSignalBars::to_string(Self) -> String
+pub fn MXUnitSignalBars::use_stored_accessor() -> Bool
+pub fn MXUnitSignalBars::version() -> Int64
+pub impl Eq for MXUnitSignalBars
+pub impl Hash for MXUnitSignalBars
+pub impl Show for MXUnitSignalBars
+pub impl @Foundation.IsNSDimension for MXUnitSignalBars
+pub impl @Foundation.IsNSObject for MXUnitSignalBars
+pub impl @Foundation.IsNSUnit for MXUnitSignalBars
+pub impl IsMXUnitSignalBars for MXUnitSignalBars
+pub impl @Objc2Runtime.ObjCObject for MXUnitSignalBars
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsMXAnimationMetric {
+  fn as_mxanimationmetric(Self) -> MXAnimationMetric
+}
+
+pub(open) trait IsMXAppExitMetric {
+  fn as_mxappexitmetric(Self) -> MXAppExitMetric
+}
+
+pub(open) trait IsMXAppLaunchDiagnostic {
+  fn as_mxapplaunchdiagnostic(Self) -> MXAppLaunchDiagnostic
+}
+
+pub(open) trait IsMXAppLaunchMetric {
+  fn as_mxapplaunchmetric(Self) -> MXAppLaunchMetric
+}
+
+pub(open) trait IsMXAppResponsivenessMetric {
+  fn as_mxappresponsivenessmetric(Self) -> MXAppResponsivenessMetric
+}
+
+pub(open) trait IsMXAppRunTimeMetric {
+  fn as_mxappruntimemetric(Self) -> MXAppRunTimeMetric
+}
+
+pub(open) trait IsMXAverage {
+  fn as_mxaverage(Self) -> MXAverage
+}
+
+pub(open) trait IsMXBackgroundExitData {
+  fn as_mxbackgroundexitdata(Self) -> MXBackgroundExitData
+}
+
+pub(open) trait IsMXCPUExceptionDiagnostic {
+  fn as_mxcpuexceptiondiagnostic(Self) -> MXCPUExceptionDiagnostic
+}
+
+pub(open) trait IsMXCPUMetric {
+  fn as_mxcpumetric(Self) -> MXCPUMetric
+}
+
+pub(open) trait IsMXCallStackTree {
+  fn as_mxcallstacktree(Self) -> MXCallStackTree
+}
+
+pub(open) trait IsMXCellularConditionMetric {
+  fn as_mxcellularconditionmetric(Self) -> MXCellularConditionMetric
+}
+
+pub(open) trait IsMXCrashDiagnostic {
+  fn as_mxcrashdiagnostic(Self) -> MXCrashDiagnostic
+}
+
+pub(open) trait IsMXCrashDiagnosticObjectiveCExceptionReason {
+  fn as_mxcrashdiagnosticobjectivecexceptionreason(Self) -> MXCrashDiagnosticObjectiveCExceptionReason
+}
+
+pub(open) trait IsMXDiagnostic {
+  fn as_mxdiagnostic(Self) -> MXDiagnostic
+}
+
+pub(open) trait IsMXDiagnosticPayload {
+  fn as_mxdiagnosticpayload(Self) -> MXDiagnosticPayload
+}
+
+pub(open) trait IsMXDiskIOMetric {
+  fn as_mxdiskiometric(Self) -> MXDiskIOMetric
+}
+
+pub(open) trait IsMXDiskSpaceUsageMetric {
+  fn as_mxdiskspaceusagemetric(Self) -> MXDiskSpaceUsageMetric
+}
+
+pub(open) trait IsMXDiskWriteExceptionDiagnostic {
+  fn as_mxdiskwriteexceptiondiagnostic(Self) -> MXDiskWriteExceptionDiagnostic
+}
+
+pub(open) trait IsMXDisplayMetric {
+  fn as_mxdisplaymetric(Self) -> MXDisplayMetric
+}
+
+pub(open) trait IsMXForegroundExitData {
+  fn as_mxforegroundexitdata(Self) -> MXForegroundExitData
+}
+
+pub(open) trait IsMXGPUMetric {
+  fn as_mxgpumetric(Self) -> MXGPUMetric
+}
+
+pub(open) trait IsMXHangDiagnostic {
+  fn as_mxhangdiagnostic(Self) -> MXHangDiagnostic
+}
+
+pub(open) trait IsMXHistogram {
+  fn as_mxhistogram(Self) -> MXHistogram
+}
+
+pub(open) trait IsMXHistogramBucket {
+  fn as_mxhistogrambucket(Self) -> MXHistogramBucket
+}
+
+pub(open) trait IsMXLocationActivityMetric {
+  fn as_mxlocationactivitymetric(Self) -> MXLocationActivityMetric
+}
+
+pub(open) trait IsMXMemoryMetric {
+  fn as_mxmemorymetric(Self) -> MXMemoryMetric
+}
+
+pub(open) trait IsMXMetaData {
+  fn as_mxmetadata(Self) -> MXMetaData
+}
+
+pub(open) trait IsMXMetric {
+  fn as_mxmetric(Self) -> MXMetric
+}
+
+pub(open) trait IsMXMetricManager {
+  fn as_mxmetricmanager(Self) -> MXMetricManager
+}
+
+pub(open) trait IsMXMetricManagerSubscriber {
+  fn as_mxmetricmanagersubscriber(Self) -> MXMetricManagerSubscriber
+}
+
+pub(open) trait IsMXMetricPayload {
+  fn as_mxmetricpayload(Self) -> MXMetricPayload
+}
+
+pub(open) trait IsMXNetworkTransferMetric {
+  fn as_mxnetworktransfermetric(Self) -> MXNetworkTransferMetric
+}
+
+pub(open) trait IsMXSignpostIntervalData {
+  fn as_mxsignpostintervaldata(Self) -> MXSignpostIntervalData
+}
+
+pub(open) trait IsMXSignpostMetric {
+  fn as_mxsignpostmetric(Self) -> MXSignpostMetric
+}
+
+pub(open) trait IsMXSignpostRecord {
+  fn as_mxsignpostrecord(Self) -> MXSignpostRecord
+}
+
+pub(open) trait IsMXUnitAveragePixelLuminance {
+  fn as_mxunitaveragepixelluminance(Self) -> MXUnitAveragePixelLuminance
+}
+
+pub(open) trait IsMXUnitSignalBars {
+  fn as_mxunitsignalbars(Self) -> MXUnitSignalBars
+}

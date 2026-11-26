@@ -1,0 +1,84 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/MediaToolbox"
+
+import {
+  "moonbitlang/core/ref",
+  "opraying/objc2/CoreFoundation",
+  "opraying/objc2/CoreMedia",
+  "opraying/objc2/Objc2Runtime",
+}
+
+// Values
+pub fn adopt_mtaudioprocessingtap(MTAudioProcessingTap) -> MTAudioProcessingTap?
+
+pub fn adopt_mtaudioprocessingtap_retained(MTAudioProcessingTap) -> @Objc2Runtime.CFRetained[MTAudioProcessingTap]?
+
+pub let kMTAudioProcessingTapCallbacksVersion_0 : Int32
+
+pub let kMTAudioProcessingTapCreationFlag_PostEffects : UInt32
+
+pub let kMTAudioProcessingTapCreationFlag_PreEffects : UInt32
+
+pub let kMTAudioProcessingTapFlag_EndOfStream : UInt32
+
+pub let kMTAudioProcessingTapFlag_StartOfStream : UInt32
+
+pub fn[S : @Objc2Runtime.IsCFType] mt_audio_processing_tap_create(S, @Objc2Runtime.Ptr, UInt32) -> @Objc2Runtime.CFRetained[MTAudioProcessingTap]? raise @Objc2Runtime.StatusError
+
+pub fn[S : @Objc2Runtime.IsCFType] mt_audio_processing_tap_create_status(S, @Objc2Runtime.Ptr, UInt32) -> (Int32, @Objc2Runtime.CFRetained[MTAudioProcessingTap]?)
+
+pub fn[S : @Objc2Runtime.IsCFType] mt_audio_processing_tap_create_with_preferred_format(S, @Objc2Runtime.Ptr, UInt32, @CoreMedia.CMAudioFormatDescription?) -> @Objc2Runtime.CFRetained[MTAudioProcessingTap]? raise
+
+pub fn mt_audio_processing_tap_create_with_preferred_format_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType] mt_audio_processing_tap_create_with_preferred_format_status(S, @Objc2Runtime.Ptr, UInt32, @CoreMedia.CMAudioFormatDescription?) -> (Int32, @Objc2Runtime.CFRetained[MTAudioProcessingTap]?) raise @Objc2Runtime.CocoaError
+
+pub fn mt_audio_processing_tap_create_with_preferred_format_status_available() -> Bool
+
+pub fn mt_audio_processing_tap_get_source_audio(MTAudioProcessingTap, Int64, @Objc2Runtime.Ptr, @ref.Ref[UInt32]?, @ref.Ref[Int64]?) -> @CoreMedia.CMTimeRange raise @Objc2Runtime.StatusError
+
+pub fn mt_audio_processing_tap_get_source_audio_status(MTAudioProcessingTap, Int64, @Objc2Runtime.Ptr, @ref.Ref[UInt32]?, @ref.Ref[Int64]?) -> (Int32, @CoreMedia.CMTimeRange)
+
+pub fn mt_audio_processing_tap_get_storage(MTAudioProcessingTap) -> @Objc2Runtime.Ptr
+
+pub fn mt_audio_processing_tap_get_type_id() -> UInt64
+
+pub fn mt_copy_localized_name_for_media_sub_type(@CoreMedia.CMMediaType, UInt32) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]?
+
+pub fn mt_copy_localized_name_for_media_type(@CoreMedia.CMMediaType) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]?
+
+pub fn mt_register_professional_video_workflow_format_readers() -> Unit
+
+pub fn null_mtaudioprocessingtap() -> MTAudioProcessingTap
+
+pub fn retain_mtaudioprocessingtap(MTAudioProcessingTap) -> @Objc2Runtime.CFRetained[MTAudioProcessingTap]?
+
+// Errors
+
+// Types and methods
+#external
+pub type MTAudioProcessingTap
+pub fn MTAudioProcessingTap::as_cftype(Self) -> @Objc2Runtime.CFType
+pub fn MTAudioProcessingTap::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn MTAudioProcessingTap::equal(Self, Self) -> Bool
+pub fn MTAudioProcessingTap::from_cftype(@Objc2Runtime.CFType) -> Self
+pub fn MTAudioProcessingTap::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn MTAudioProcessingTap::not_equal(Self, Self) -> Bool
+pub fn MTAudioProcessingTap::source_audio(Self, Int64, @Objc2Runtime.Ptr, @ref.Ref[UInt32]?, @ref.Ref[Int64]?) -> @CoreMedia.CMTimeRange raise @Objc2Runtime.StatusError
+pub fn MTAudioProcessingTap::storage(Self) -> @Objc2Runtime.Ptr
+pub fn MTAudioProcessingTap::try_from_cftype(@Objc2Runtime.CFType) -> Self?
+pub impl Eq for MTAudioProcessingTap
+pub impl @Objc2Runtime.IsCFType for MTAudioProcessingTap
+
+// Type aliases
+pub using @Objc2Runtime {type CFType}
+
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits

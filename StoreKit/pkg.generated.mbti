@@ -1,0 +1,2377 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/StoreKit"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/objc2/AppKit",
+  "opraying/objc2/CoreFoundation",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Objc2Runtime",
+  "opraying/objc2/UIKit",
+}
+
+// Values
+pub const SKANErrorAdNetworkIdMissing : Int64 = 2
+
+pub const SKANErrorImpressionMissingRequiredValue : Int64 = 0
+
+pub const SKANErrorImpressionNotFound : Int64 = 4
+
+pub const SKANErrorImpressionTooShort : Int64 = 11
+
+pub const SKANErrorInvalidAdvertisedAppId : Int64 = 8
+
+pub const SKANErrorInvalidCampaignId : Int64 = 5
+
+pub const SKANErrorInvalidConversionValue : Int64 = 6
+
+pub const SKANErrorInvalidSourceAppId : Int64 = 7
+
+pub const SKANErrorInvalidVersion : Int64 = 9
+
+pub const SKANErrorMismatchedSourceAppId : Int64 = 3
+
+pub const SKANErrorUnknown : Int64 = 10
+
+pub const SKANErrorUnsupported : Int64 = 1
+
+pub const SKCloudServiceAuthorizationStatusAuthorized : Int64 = 3
+
+pub const SKCloudServiceAuthorizationStatusDenied : Int64 = 1
+
+pub const SKCloudServiceAuthorizationStatusNotDetermined : Int64 = 0
+
+pub const SKCloudServiceAuthorizationStatusRestricted : Int64 = 2
+
+pub const SKDownloadStateActive : Int64 = 1
+
+pub const SKDownloadStateCancelled : Int64 = 5
+
+pub const SKDownloadStateFailed : Int64 = 4
+
+pub const SKDownloadStateFinished : Int64 = 3
+
+pub const SKDownloadStatePaused : Int64 = 2
+
+pub const SKDownloadStateWaiting : Int64 = 0
+
+pub const SKErrorClientInvalid : Int64 = 1
+
+pub const SKErrorCloudServiceNetworkConnectionFailed : Int64 = 7
+
+pub const SKErrorCloudServicePermissionDenied : Int64 = 6
+
+pub const SKErrorCloudServiceRevoked : Int64 = 8
+
+pub const SKErrorIneligibleForOffer : Int64 = 18
+
+pub const SKErrorInvalidOfferIdentifier : Int64 = 11
+
+pub const SKErrorInvalidOfferPrice : Int64 = 14
+
+pub const SKErrorInvalidSignature : Int64 = 12
+
+pub const SKErrorMissingOfferParams : Int64 = 13
+
+pub const SKErrorOverlayCancelled : Int64 = 15
+
+pub const SKErrorOverlayInvalidConfiguration : Int64 = 16
+
+pub const SKErrorOverlayPresentedInBackgroundScene : Int64 = 20
+
+pub const SKErrorOverlayTimeout : Int64 = 17
+
+pub const SKErrorPaymentCancelled : Int64 = 2
+
+pub const SKErrorPaymentInvalid : Int64 = 3
+
+pub const SKErrorPaymentMethodBindingConfigurationRequired : Int64 = 21
+
+pub const SKErrorPaymentNotAllowed : Int64 = 4
+
+pub const SKErrorPrivacyAcknowledgementRequired : Int64 = 9
+
+pub const SKErrorStoreProductNotAvailable : Int64 = 5
+
+pub const SKErrorUnauthorizedRequestData : Int64 = 10
+
+pub const SKErrorUnknown : Int64 = 0
+
+pub const SKErrorUnsupportedPlatform : Int64 = 19
+
+pub const SKOverlayPositionBottom : Int64 = 0
+
+pub const SKOverlayPositionBottomRaised : Int64 = 1
+
+pub const SKPaymentTransactionStateDeferred : Int64 = 4
+
+pub const SKPaymentTransactionStateFailed : Int64 = 2
+
+pub const SKPaymentTransactionStatePurchased : Int64 = 1
+
+pub const SKPaymentTransactionStatePurchasing : Int64 = 0
+
+pub const SKPaymentTransactionStateRestored : Int64 = 3
+
+pub const SKProductDiscountPaymentModeFreeTrial : UInt64 = 2
+
+pub const SKProductDiscountPaymentModePayAsYouGo : UInt64 = 0
+
+pub const SKProductDiscountPaymentModePayUpFront : UInt64 = 1
+
+pub const SKProductDiscountTypeIntroductory : UInt64 = 0
+
+pub const SKProductDiscountTypeSubscription : UInt64 = 1
+
+pub const SKProductPeriodUnitDay : UInt64 = 0
+
+pub const SKProductPeriodUnitMonth : UInt64 = 2
+
+pub const SKProductPeriodUnitWeek : UInt64 = 1
+
+pub const SKProductPeriodUnitYear : UInt64 = 3
+
+pub const SKProductStorePromotionVisibilityDefault : Int64 = 0
+
+pub const SKProductStorePromotionVisibilityHide : Int64 = 2
+
+pub const SKProductStorePromotionVisibilityShow : Int64 = 1
+
+pub fn sk_ad_network_coarse_conversion_value_high() -> String?
+
+pub fn sk_ad_network_coarse_conversion_value_low() -> String?
+
+pub fn sk_ad_network_coarse_conversion_value_medium() -> String?
+
+pub fn sk_cloud_service_capabilities_did_change_notification() -> String?
+
+pub fn sk_cloud_service_setup_action_subscribe() -> String?
+
+pub fn sk_cloud_service_setup_message_identifier_add_music() -> String?
+
+pub fn sk_cloud_service_setup_message_identifier_connect() -> String?
+
+pub fn sk_cloud_service_setup_message_identifier_join() -> String?
+
+pub fn sk_cloud_service_setup_message_identifier_play_music() -> String?
+
+pub fn sk_cloud_service_setup_options_action_key() -> String?
+
+pub fn sk_cloud_service_setup_options_affiliate_token_key() -> String?
+
+pub fn sk_cloud_service_setup_options_campaign_token_key() -> String?
+
+pub fn sk_cloud_service_setup_options_i_tunes_item_identifier_key() -> String?
+
+pub fn sk_cloud_service_setup_options_message_identifier_key() -> String?
+
+pub fn sk_download_time_remaining_unknown() -> Double
+
+pub fn sk_error_domain() -> String?
+
+pub fn sk_receipt_property_is_expired() -> String?
+
+pub fn sk_receipt_property_is_revoked() -> String?
+
+pub fn sk_receipt_property_is_volume_purchase() -> String?
+
+pub fn sk_store_product_parameter_ad_network_attribution_signature() -> String?
+
+pub fn sk_store_product_parameter_ad_network_campaign_identifier() -> String?
+
+pub fn sk_store_product_parameter_ad_network_identifier() -> String?
+
+pub fn sk_store_product_parameter_ad_network_nonce() -> String?
+
+pub fn sk_store_product_parameter_ad_network_source_app_store_identifier() -> String?
+
+pub fn sk_store_product_parameter_ad_network_source_identifier() -> String?
+
+pub fn sk_store_product_parameter_ad_network_timestamp() -> String?
+
+pub fn sk_store_product_parameter_ad_network_version() -> String?
+
+pub fn sk_store_product_parameter_advertising_partner_token() -> String?
+
+pub fn sk_store_product_parameter_affiliate_token() -> String?
+
+pub fn sk_store_product_parameter_campaign_token() -> String?
+
+pub fn sk_store_product_parameter_custom_product_page_identifier() -> String?
+
+pub fn sk_store_product_parameter_i_tunes_item_identifier() -> String?
+
+pub fn sk_store_product_parameter_product_identifier() -> String?
+
+pub fn sk_store_product_parameter_provider_token() -> String?
+
+pub fn sk_storefront_country_code_did_change_notification() -> String?
+
+pub fn sk_storefront_identifier_did_change_notification() -> String?
+
+pub fn sk_terminate_for_invalid_receipt() -> Unit
+
+pub fn skan_error_domain() -> String?
+
+// Errors
+
+// Types and methods
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct SKANError(Int64)
+pub fn SKANError::ad_network_id_missing() -> Self
+pub fn SKANError::compare(Self, Self) -> Int32
+pub fn SKANError::equal(Self, Self) -> Bool
+pub fn SKANError::from_raw(Int64) -> Self
+pub fn SKANError::hash(Self) -> Int32
+pub fn SKANError::hash_combine(Self, Hasher) -> Unit
+pub fn SKANError::impression_missing_required_value() -> Self
+pub fn SKANError::impression_not_found() -> Self
+pub fn SKANError::impression_too_short() -> Self
+pub fn SKANError::invalid_advertised_app_id() -> Self
+pub fn SKANError::invalid_campaign_id() -> Self
+pub fn SKANError::invalid_conversion_value() -> Self
+pub fn SKANError::invalid_source_app_id() -> Self
+pub fn SKANError::invalid_version() -> Self
+pub fn SKANError::mismatched_source_app_id() -> Self
+pub fn SKANError::not_equal(Self, Self) -> Bool
+pub fn SKANError::op_ge(Self, Self) -> Bool
+pub fn SKANError::op_gt(Self, Self) -> Bool
+pub fn SKANError::op_le(Self, Self) -> Bool
+pub fn SKANError::op_lt(Self, Self) -> Bool
+pub fn SKANError::output(Self, &Logger) -> Unit
+pub fn SKANError::to_raw(Self) -> Int64
+pub fn SKANError::to_repr(Self) -> @debug.Repr
+pub fn SKANError::to_string(Self) -> String
+pub fn SKANError::unknown() -> Self
+pub fn SKANError::unsupported() -> Self
+pub impl Show for SKANError
+pub impl @Objc2Runtime.CEnum for SKANError
+
+pub struct SKAdImpression(@Objc2Runtime.Object)
+pub fn SKAdImpression::access_instance_variables_directly() -> Bool
+pub fn SKAdImpression::ad_campaign_identifier(Self) -> @Foundation.NSNumber
+pub fn SKAdImpression::ad_description(Self) -> String?
+pub fn SKAdImpression::ad_impression_identifier(Self) -> String
+pub fn SKAdImpression::ad_network_identifier(Self) -> String
+pub fn SKAdImpression::ad_purchaser_name(Self) -> String?
+pub fn SKAdImpression::ad_type(Self) -> String?
+pub fn SKAdImpression::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SKAdImpression::advertised_app_store_item_identifier(Self) -> @Foundation.NSNumber
+pub fn SKAdImpression::alloc() -> Self
+pub fn SKAdImpression::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SKAdImpression::as_object(Self) -> @Objc2Runtime.Object
+pub fn SKAdImpression::as_skadimpression(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SKAdImpression::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SKAdImpression::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SKAdImpression::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SKAdImpression::cast(S) -> Self?
+pub fn SKAdImpression::class() -> @Objc2Runtime.Class
+pub fn SKAdImpression::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SKAdImpression::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SKAdImpression::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SKAdImpression::debug_description() -> String?
+pub fn SKAdImpression::description() -> String?
+pub fn SKAdImpression::equal(Self, Self) -> Bool
+pub fn SKAdImpression::from_object(@Objc2Runtime.Object) -> Self
+pub fn SKAdImpression::hash() -> UInt64
+pub fn SKAdImpression::hash_combine(Self, Hasher) -> Unit
+pub fn SKAdImpression::init(Self) -> Self
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString, S3 : @Foundation.ToNSString, S4 : @Foundation.ToNSString] SKAdImpression::init_with_source_app_store_item_identifier(Self, @Foundation.NSNumber, advertised_app_store_item_identifier~ : @Foundation.NSNumber, ad_network_identifier~ : S, ad_campaign_identifier~ : @Foundation.NSNumber, ad_impression_identifier~ : S2, timestamp~ : @Foundation.NSNumber, signature~ : S3, version~ : S4) -> Self
+pub fn SKAdImpression::initialize() -> Unit
+pub fn SKAdImpression::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SKAdImpression::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SKAdImpression::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SKAdImpression::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SKAdImpression::load() -> Unit
+pub fn SKAdImpression::new() -> Self
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString, S3 : @Foundation.ToNSString, S4 : @Foundation.ToNSString] SKAdImpression::new_with_source_app_store_item_identifier(@Foundation.NSNumber, advertised_app_store_item_identifier~ : @Foundation.NSNumber, ad_network_identifier~ : S, ad_campaign_identifier~ : @Foundation.NSNumber, ad_impression_identifier~ : S2, timestamp~ : @Foundation.NSNumber, signature~ : S3, version~ : S4) -> Self
+pub fn SKAdImpression::not_equal(Self, Self) -> Bool
+pub fn SKAdImpression::output(Self, &Logger) -> Unit
+pub fn SKAdImpression::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SKAdImpression::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn SKAdImpression::set_ad_campaign_identifier(Self, @Foundation.NSNumber) -> Unit
+pub fn SKAdImpression::set_ad_description(Self, @Foundation.NSString?) -> Unit
+pub fn[S : @Foundation.ToNSString] SKAdImpression::set_ad_impression_identifier(Self, S) -> Unit
+pub fn[S : @Foundation.ToNSString] SKAdImpression::set_ad_network_identifier(Self, S) -> Unit
+pub fn SKAdImpression::set_ad_purchaser_name(Self, @Foundation.NSString?) -> Unit
+pub fn SKAdImpression::set_ad_type(Self, @Foundation.NSString?) -> Unit
+pub fn SKAdImpression::set_advertised_app_store_item_identifier(Self, @Foundation.NSNumber) -> Unit
+pub fn[S : @Foundation.ToNSString] SKAdImpression::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn[S : @Foundation.ToNSString] SKAdImpression::set_signature(Self, S) -> Unit
+pub fn SKAdImpression::set_source_app_store_item_identifier(Self, @Foundation.NSNumber) -> Unit
+pub fn SKAdImpression::set_source_identifier(Self, @Foundation.NSNumber) -> Unit
+pub fn SKAdImpression::set_timestamp(Self, @Foundation.NSNumber) -> Unit
+pub fn[S : @Foundation.ToNSString] SKAdImpression::set_version(Self, S) -> Unit
+pub fn SKAdImpression::signature(Self) -> String
+pub fn SKAdImpression::source_app_store_item_identifier(Self) -> @Foundation.NSNumber
+pub fn SKAdImpression::source_identifier(Self) -> @Foundation.NSNumber
+pub fn SKAdImpression::static_class() -> @Objc2Runtime.Class?
+pub fn SKAdImpression::superclass() -> @Objc2Runtime.Class
+pub fn SKAdImpression::tap(Self, (Self) -> Unit) -> Self
+pub fn SKAdImpression::timestamp(Self) -> @Foundation.NSNumber
+pub fn SKAdImpression::to_string(Self) -> String
+pub fn SKAdImpression::use_stored_accessor() -> Bool
+pub fn SKAdImpression::version(Self) -> String
+pub impl Eq for SKAdImpression
+pub impl Hash for SKAdImpression
+pub impl Show for SKAdImpression
+pub impl @Foundation.IsNSObject for SKAdImpression
+pub impl @Objc2Runtime.ObjCObject for SKAdImpression
+pub impl IsSKAdImpression for SKAdImpression
+
+pub struct SKAdNetwork(@Objc2Runtime.Object)
+pub fn SKAdNetwork::access_instance_variables_directly() -> Bool
+pub fn SKAdNetwork::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SKAdNetwork::alloc() -> Self
+pub fn SKAdNetwork::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SKAdNetwork::as_object(Self) -> @Objc2Runtime.Object
+pub fn SKAdNetwork::as_skadnetwork(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SKAdNetwork::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SKAdNetwork::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SKAdNetwork::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SKAdNetwork::cast(S) -> Self?
+pub fn SKAdNetwork::class() -> @Objc2Runtime.Class
+pub fn SKAdNetwork::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SKAdNetwork::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SKAdNetwork::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SKAdNetwork::debug_description() -> String?
+pub fn SKAdNetwork::description() -> String?
+pub fn SKAdNetwork::end_impression(SKAdImpression, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn SKAdNetwork::end_impression_async(SKAdImpression) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SKAdNetwork::end_impression_raw(SKAdImpression, @Objc2Runtime.Block) -> Unit
+pub fn SKAdNetwork::equal(Self, Self) -> Bool
+pub fn SKAdNetwork::from_object(@Objc2Runtime.Object) -> Self
+pub fn SKAdNetwork::hash() -> UInt64
+pub fn SKAdNetwork::hash_combine(Self, Hasher) -> Unit
+pub fn SKAdNetwork::init(Self) -> Self
+pub fn SKAdNetwork::initialize() -> Unit
+pub fn SKAdNetwork::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SKAdNetwork::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SKAdNetwork::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SKAdNetwork::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SKAdNetwork::load() -> Unit
+pub fn SKAdNetwork::new() -> Self
+pub fn SKAdNetwork::not_equal(Self, Self) -> Bool
+pub fn SKAdNetwork::output(Self, &Logger) -> Unit
+pub fn SKAdNetwork::register_app_for_ad_network_attribution() -> Unit
+pub fn SKAdNetwork::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SKAdNetwork::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] SKAdNetwork::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SKAdNetwork::set_version(Int64) -> Unit
+pub fn SKAdNetwork::start_impression(SKAdImpression, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn SKAdNetwork::start_impression_async(SKAdImpression) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SKAdNetwork::start_impression_raw(SKAdImpression, @Objc2Runtime.Block) -> Unit
+pub fn SKAdNetwork::static_class() -> @Objc2Runtime.Class?
+pub fn SKAdNetwork::superclass() -> @Objc2Runtime.Class
+pub fn SKAdNetwork::tap(Self, (Self) -> Unit) -> Self
+pub fn SKAdNetwork::to_string(Self) -> String
+pub fn SKAdNetwork::update_conversion_value(Int64) -> Unit
+pub fn SKAdNetwork::update_postback_conversion_value(Int64, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn SKAdNetwork::update_postback_conversion_value_async(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] SKAdNetwork::update_postback_conversion_value_coarse_value(Int64, S, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn[S : @Foundation.ToNSString] SKAdNetwork::update_postback_conversion_value_coarse_value_async(Int64, S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] SKAdNetwork::update_postback_conversion_value_coarse_value_lock_window(Int64, S, Bool, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn[S : @Foundation.ToNSString] SKAdNetwork::update_postback_conversion_value_coarse_value_lock_window_async(Int64, S, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] SKAdNetwork::update_postback_conversion_value_coarse_value_lock_window_raw(Int64, S, Bool, @Objc2Runtime.Block) -> Unit
+pub fn[S : @Foundation.ToNSString] SKAdNetwork::update_postback_conversion_value_coarse_value_raw(Int64, S, @Objc2Runtime.Block) -> Unit
+pub fn SKAdNetwork::update_postback_conversion_value_raw(Int64, @Objc2Runtime.Block) -> Unit
+pub fn SKAdNetwork::use_stored_accessor() -> Bool
+pub fn SKAdNetwork::version() -> Int64
+pub impl Eq for SKAdNetwork
+pub impl Hash for SKAdNetwork
+pub impl Show for SKAdNetwork
+pub impl @Foundation.IsNSObject for SKAdNetwork
+pub impl @Objc2Runtime.ObjCObject for SKAdNetwork
+pub impl IsSKAdNetwork for SKAdNetwork
+
+pub struct SKArcadeService(@Objc2Runtime.Object)
+pub fn SKArcadeService::access_instance_variables_directly() -> Bool
+pub fn SKArcadeService::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SKArcadeService::alloc() -> Self
+pub fn SKArcadeService::arcade_subscription_status_with_nonce(UInt64, result_handler~ : (@Foundation.NSData?, UInt32, @Foundation.NSData?, UInt32, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub fn SKArcadeService::arcade_subscription_status_with_nonce_raw(UInt64, result_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn SKArcadeService::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SKArcadeService::as_object(Self) -> @Objc2Runtime.Object
+pub fn SKArcadeService::as_skarcadeservice(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SKArcadeService::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SKArcadeService::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SKArcadeService::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SKArcadeService::cast(S) -> Self?
+pub fn SKArcadeService::class() -> @Objc2Runtime.Class
+pub fn SKArcadeService::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SKArcadeService::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SKArcadeService::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SKArcadeService::debug_description() -> String?
+pub fn SKArcadeService::description() -> String?
+pub fn SKArcadeService::equal(Self, Self) -> Bool
+pub fn SKArcadeService::from_object(@Objc2Runtime.Object) -> Self
+pub fn SKArcadeService::hash() -> UInt64
+pub fn SKArcadeService::hash_combine(Self, Hasher) -> Unit
+pub fn SKArcadeService::init(Self) -> Self
+pub fn SKArcadeService::initialize() -> Unit
+pub fn SKArcadeService::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SKArcadeService::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SKArcadeService::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SKArcadeService::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SKArcadeService::load() -> Unit
+pub fn SKArcadeService::new() -> Self
+pub fn SKArcadeService::not_equal(Self, Self) -> Bool
+pub fn SKArcadeService::output(Self, &Logger) -> Unit
+pub fn SKArcadeService::register_arcade_app_with_random_from_lib(@Foundation.NSData, random_from_lib_length~ : UInt32, result_handler~ : (@Foundation.NSData?, UInt32, @Foundation.NSData?, UInt32, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub fn SKArcadeService::register_arcade_app_with_random_from_lib_raw(@Foundation.NSData, random_from_lib_length~ : UInt32, result_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn SKArcadeService::repair_arcade_app() -> Unit
+pub fn SKArcadeService::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SKArcadeService::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] SKArcadeService::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SKArcadeService::set_version(Int64) -> Unit
+pub fn SKArcadeService::static_class() -> @Objc2Runtime.Class?
+pub fn SKArcadeService::superclass() -> @Objc2Runtime.Class
+pub fn SKArcadeService::tap(Self, (Self) -> Unit) -> Self
+pub fn SKArcadeService::to_string(Self) -> String
+pub fn SKArcadeService::use_stored_accessor() -> Bool
+pub fn SKArcadeService::version() -> Int64
+pub impl Eq for SKArcadeService
+pub impl Hash for SKArcadeService
+pub impl Show for SKArcadeService
+pub impl @Foundation.IsNSObject for SKArcadeService
+pub impl @Objc2Runtime.ObjCObject for SKArcadeService
+pub impl IsSKArcadeService for SKArcadeService
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct SKCloudServiceAuthorizationStatus(Int64)
+pub fn SKCloudServiceAuthorizationStatus::authorized() -> Self
+pub fn SKCloudServiceAuthorizationStatus::compare(Self, Self) -> Int32
+pub fn SKCloudServiceAuthorizationStatus::denied() -> Self
+pub fn SKCloudServiceAuthorizationStatus::equal(Self, Self) -> Bool
+pub fn SKCloudServiceAuthorizationStatus::from_raw(Int64) -> Self
+pub fn SKCloudServiceAuthorizationStatus::hash(Self) -> Int32
+pub fn SKCloudServiceAuthorizationStatus::hash_combine(Self, Hasher) -> Unit
+pub fn SKCloudServiceAuthorizationStatus::not_determined() -> Self
+pub fn SKCloudServiceAuthorizationStatus::not_equal(Self, Self) -> Bool
+pub fn SKCloudServiceAuthorizationStatus::op_ge(Self, Self) -> Bool
+pub fn SKCloudServiceAuthorizationStatus::op_gt(Self, Self) -> Bool
+pub fn SKCloudServiceAuthorizationStatus::op_le(Self, Self) -> Bool
+pub fn SKCloudServiceAuthorizationStatus::op_lt(Self, Self) -> Bool
+pub fn SKCloudServiceAuthorizationStatus::output(Self, &Logger) -> Unit
+pub fn SKCloudServiceAuthorizationStatus::restricted() -> Self
+pub fn SKCloudServiceAuthorizationStatus::to_raw(Self) -> Int64
+pub fn SKCloudServiceAuthorizationStatus::to_repr(Self) -> @debug.Repr
+pub fn SKCloudServiceAuthorizationStatus::to_string(Self) -> String
+pub impl Show for SKCloudServiceAuthorizationStatus
+pub impl @Objc2Runtime.CEnum for SKCloudServiceAuthorizationStatus
+
+pub enum SKCloudServiceCapability {
+}
+pub fn SKCloudServiceCapability::add_to_cloud_music_library() -> @Objc2Runtime.Bitflags[Self]
+pub fn SKCloudServiceCapability::music_catalog_playback() -> @Objc2Runtime.Bitflags[Self]
+pub fn SKCloudServiceCapability::music_catalog_subscription_eligible() -> @Objc2Runtime.Bitflags[Self]
+pub fn SKCloudServiceCapability::none() -> @Objc2Runtime.Bitflags[Self]
+
+pub struct SKCloudServiceController(@Objc2Runtime.Object)
+pub fn SKCloudServiceController::access_instance_variables_directly() -> Bool
+pub fn SKCloudServiceController::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SKCloudServiceController::alloc() -> Self
+pub fn SKCloudServiceController::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SKCloudServiceController::as_object(Self) -> @Objc2Runtime.Object
+pub fn SKCloudServiceController::as_skcloudservicecontroller(Self) -> Self
+pub fn SKCloudServiceController::authorization_status() -> SKCloudServiceAuthorizationStatus
+pub fn[S : @Foundation.ToNSString] SKCloudServiceController::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SKCloudServiceController::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SKCloudServiceController::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SKCloudServiceController::cast(S) -> Self?
+pub fn SKCloudServiceController::class() -> @Objc2Runtime.Class
+pub fn SKCloudServiceController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SKCloudServiceController::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SKCloudServiceController::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SKCloudServiceController::debug_description() -> String?
+pub fn SKCloudServiceController::description() -> String?
+pub fn SKCloudServiceController::equal(Self, Self) -> Bool
+pub fn SKCloudServiceController::from_object(@Objc2Runtime.Object) -> Self
+pub fn SKCloudServiceController::hash() -> UInt64
+pub fn SKCloudServiceController::hash_combine(Self, Hasher) -> Unit
+pub fn SKCloudServiceController::init(Self) -> Self
+pub fn SKCloudServiceController::initialize() -> Unit
+pub fn SKCloudServiceController::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SKCloudServiceController::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SKCloudServiceController::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SKCloudServiceController::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SKCloudServiceController::load() -> Unit
+pub fn SKCloudServiceController::new() -> Self
+pub fn SKCloudServiceController::not_equal(Self, Self) -> Bool
+pub fn SKCloudServiceController::output(Self, &Logger) -> Unit
+pub fn SKCloudServiceController::request_authorization((SKCloudServiceAuthorizationStatus) -> Unit) -> Unit
+pub async fn SKCloudServiceController::request_authorization_async() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn SKCloudServiceController::request_authorization_raw(@Objc2Runtime.Block) -> Unit
+pub fn SKCloudServiceController::request_capabilities(Self, (@Objc2Runtime.Bitflags[SKCloudServiceCapability], @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn SKCloudServiceController::request_capabilities_async(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn SKCloudServiceController::request_capabilities_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn[S : @Foundation.ToNSString] SKCloudServiceController::request_personalization_token_for_client_token(Self, S, (@Foundation.NSString?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn[S : @Foundation.ToNSString] SKCloudServiceController::request_personalization_token_for_client_token_async(Self, S) -> String? raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] SKCloudServiceController::request_personalization_token_for_client_token_raw(Self, S, @Objc2Runtime.Block) -> Unit
+pub fn SKCloudServiceController::request_storefront_country_code(Self, (@Foundation.NSString?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn SKCloudServiceController::request_storefront_country_code_async(Self) -> String? raise @Objc2Runtime.CocoaError
+pub fn SKCloudServiceController::request_storefront_country_code_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn SKCloudServiceController::request_storefront_identifier(Self, (@Foundation.NSString?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn SKCloudServiceController::request_storefront_identifier_async(Self) -> String? raise @Objc2Runtime.CocoaError
+pub fn SKCloudServiceController::request_storefront_identifier_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn[S : @Foundation.ToNSString] SKCloudServiceController::request_user_token_for_developer_token(Self, S, (@Foundation.NSString?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn[S : @Foundation.ToNSString] SKCloudServiceController::request_user_token_for_developer_token_async(Self, S) -> String? raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] SKCloudServiceController::request_user_token_for_developer_token_raw(Self, S, @Objc2Runtime.Block) -> Unit
+pub fn SKCloudServiceController::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SKCloudServiceController::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] SKCloudServiceController::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SKCloudServiceController::set_version(Int64) -> Unit
+pub fn SKCloudServiceController::static_class() -> @Objc2Runtime.Class?
+pub fn SKCloudServiceController::superclass() -> @Objc2Runtime.Class
+pub fn SKCloudServiceController::tap(Self, (Self) -> Unit) -> Self
+pub fn SKCloudServiceController::to_string(Self) -> String
+pub fn SKCloudServiceController::use_stored_accessor() -> Bool
+pub fn SKCloudServiceController::version() -> Int64
+pub impl Eq for SKCloudServiceController
+pub impl Hash for SKCloudServiceController
+pub impl Show for SKCloudServiceController
+pub impl @Foundation.IsNSObject for SKCloudServiceController
+pub impl @Objc2Runtime.ObjCObject for SKCloudServiceController
+pub impl IsSKCloudServiceController for SKCloudServiceController
+
+pub struct SKCloudServiceSetupViewController(@Objc2Runtime.Object)
+pub fn SKCloudServiceSetupViewController::access_instance_variables_directly() -> Bool
+pub fn SKCloudServiceSetupViewController::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SKCloudServiceSetupViewController::alloc() -> Self
+pub fn SKCloudServiceSetupViewController::alloc_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn[S : @Foundation.ToNSString] SKCloudServiceSetupViewController::allowed_classes_for_restorable_state_key_path(S) -> @Foundation.NSArray
+pub fn SKCloudServiceSetupViewController::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SKCloudServiceSetupViewController::as_nsresponder(Self) -> @AppKit.NSResponder
+pub fn SKCloudServiceSetupViewController::as_nsviewcontroller(Self) -> @AppKit.NSViewController
+pub fn SKCloudServiceSetupViewController::as_object(Self) -> @Objc2Runtime.Object
+pub fn SKCloudServiceSetupViewController::as_skcloudservicesetupviewcontroller(Self) -> Self
+pub fn SKCloudServiceSetupViewController::as_uiresponder(Self) -> @UIKit.UIResponder
+pub fn SKCloudServiceSetupViewController::as_uiviewcontroller(Self) -> @UIKit.UIViewController
+pub fn[S : @Foundation.ToNSString] SKCloudServiceSetupViewController::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SKCloudServiceSetupViewController::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SKCloudServiceSetupViewController::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SKCloudServiceSetupViewController::cast(S) -> Self?
+pub fn SKCloudServiceSetupViewController::class() -> @Objc2Runtime.Class
+pub fn SKCloudServiceSetupViewController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SKCloudServiceSetupViewController::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SKCloudServiceSetupViewController::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SKCloudServiceSetupViewController::debug_description() -> String?
+pub fn SKCloudServiceSetupViewController::delegate(Self) -> SKCloudServiceSetupViewControllerDelegate?
+pub fn SKCloudServiceSetupViewController::description() -> String?
+pub fn SKCloudServiceSetupViewController::equal(Self, Self) -> Bool
+pub fn SKCloudServiceSetupViewController::from_object(@Objc2Runtime.Object) -> Self
+pub fn SKCloudServiceSetupViewController::hash() -> UInt64
+pub fn SKCloudServiceSetupViewController::hash_combine(Self, Hasher) -> Unit
+pub fn SKCloudServiceSetupViewController::init(Self) -> Self
+pub fn SKCloudServiceSetupViewController::init_with_coder(Self, @Foundation.NSCoder) -> Self?
+pub fn SKCloudServiceSetupViewController::init_with_nib_name(Self, nib_name_or_nil? : @Foundation.NSString, bundle? : @Foundation.NSBundle) -> Self
+pub fn SKCloudServiceSetupViewController::initialize() -> Unit
+pub fn SKCloudServiceSetupViewController::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SKCloudServiceSetupViewController::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SKCloudServiceSetupViewController::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SKCloudServiceSetupViewController::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SKCloudServiceSetupViewController::load() -> Unit
+pub fn SKCloudServiceSetupViewController::load_with_options(Self, @Foundation.NSDictionary, (Bool, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn SKCloudServiceSetupViewController::load_with_options_async(Self, @Foundation.NSDictionary) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SKCloudServiceSetupViewController::load_with_options_raw(Self, @Foundation.NSDictionary, @Objc2Runtime.Block) -> Unit
+pub fn SKCloudServiceSetupViewController::mtm(Self) -> @Objc2Runtime.MainThreadMarker
+pub fn SKCloudServiceSetupViewController::new() -> Self
+pub fn SKCloudServiceSetupViewController::new_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn SKCloudServiceSetupViewController::new_with_coder(@Foundation.NSCoder) -> Self?
+pub fn SKCloudServiceSetupViewController::new_with_nib_name(nib_name_or_nil? : @Foundation.NSString, bundle? : @Foundation.NSBundle) -> Self
+pub fn SKCloudServiceSetupViewController::not_equal(Self, Self) -> Bool
+pub fn SKCloudServiceSetupViewController::output(Self, &Logger) -> Unit
+pub fn SKCloudServiceSetupViewController::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SKCloudServiceSetupViewController::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn SKCloudServiceSetupViewController::restorable_state_key_paths() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SKCloudServiceSetupViewController::set_delegate(Self, SKCloudServiceSetupViewControllerDelegate?) -> Unit
+pub fn[S : @Foundation.ToNSString] SKCloudServiceSetupViewController::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SKCloudServiceSetupViewController::set_version(Int64) -> Unit
+pub fn SKCloudServiceSetupViewController::static_class() -> @Objc2Runtime.Class?
+pub fn SKCloudServiceSetupViewController::superclass() -> @Objc2Runtime.Class
+pub fn SKCloudServiceSetupViewController::tap(Self, (Self) -> Unit) -> Self
+pub fn SKCloudServiceSetupViewController::to_string(Self) -> String
+pub fn SKCloudServiceSetupViewController::use_stored_accessor() -> Bool
+pub fn SKCloudServiceSetupViewController::version() -> Int64
+pub impl Eq for SKCloudServiceSetupViewController
+pub impl Hash for SKCloudServiceSetupViewController
+pub impl Show for SKCloudServiceSetupViewController
+pub impl @AppKit.IsNSResponder for SKCloudServiceSetupViewController
+pub impl @AppKit.IsNSViewController for SKCloudServiceSetupViewController
+pub impl @Foundation.IsNSObject for SKCloudServiceSetupViewController
+pub impl @Objc2Runtime.MainThreadOnly for SKCloudServiceSetupViewController
+pub impl @Objc2Runtime.ObjCObject for SKCloudServiceSetupViewController
+pub impl IsSKCloudServiceSetupViewController for SKCloudServiceSetupViewController
+
+pub struct SKCloudServiceSetupViewControllerDelegate(@Objc2Runtime.Object)
+pub fn SKCloudServiceSetupViewControllerDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SKCloudServiceSetupViewControllerDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn SKCloudServiceSetupViewControllerDelegate::as_skcloudservicesetupviewcontrollerdelegate(Self) -> Self
+pub fn[S : @Objc2Runtime.ObjCObject] SKCloudServiceSetupViewControllerDelegate::cast(S) -> Self?
+pub fn SKCloudServiceSetupViewControllerDelegate::cloud_service_setup_view_controller_did_dismiss(Self, SKCloudServiceSetupViewController) -> Unit
+pub fn SKCloudServiceSetupViewControllerDelegate::equal(Self, Self) -> Bool
+pub fn SKCloudServiceSetupViewControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn SKCloudServiceSetupViewControllerDelegate::hash(Self) -> Int32
+pub fn SKCloudServiceSetupViewControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn SKCloudServiceSetupViewControllerDelegate::not_equal(Self, Self) -> Bool
+pub fn SKCloudServiceSetupViewControllerDelegate::on_cloud_service_setup_view_controller_did_dismiss(@Objc2Runtime.ClassDecl, (Self, SKCloudServiceSetupViewController) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn SKCloudServiceSetupViewControllerDelegate::output(Self, &Logger) -> Unit
+pub fn SKCloudServiceSetupViewControllerDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn SKCloudServiceSetupViewControllerDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn SKCloudServiceSetupViewControllerDelegate::to_string(Self) -> String
+pub impl Eq for SKCloudServiceSetupViewControllerDelegate
+pub impl Hash for SKCloudServiceSetupViewControllerDelegate
+pub impl Show for SKCloudServiceSetupViewControllerDelegate
+pub impl @Objc2Runtime.ObjCObject for SKCloudServiceSetupViewControllerDelegate
+pub impl IsSKCloudServiceSetupViewControllerDelegate for SKCloudServiceSetupViewControllerDelegate
+
+pub struct SKDownload(@Objc2Runtime.Object)
+pub fn SKDownload::access_instance_variables_directly() -> Bool
+pub fn SKDownload::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SKDownload::alloc() -> Self
+pub fn SKDownload::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SKDownload::as_object(Self) -> @Objc2Runtime.Object
+pub fn SKDownload::as_skdownload(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SKDownload::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SKDownload::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SKDownload::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SKDownload::cast(S) -> Self?
+pub fn SKDownload::class() -> @Objc2Runtime.Class
+pub fn SKDownload::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SKDownload::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SKDownload::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SKDownload::content_identifier(Self) -> String
+pub fn SKDownload::content_url(Self) -> @Foundation.NSURL?
+pub fn[S : @Foundation.ToNSString] SKDownload::content_url_for_product_id(S) -> @Foundation.NSURL?
+pub fn SKDownload::content_version(Self) -> String
+pub fn SKDownload::debug_description() -> String?
+pub fn[S : @Foundation.ToNSString] SKDownload::delete_content_for_product_id(S) -> Unit
+pub fn SKDownload::description() -> String?
+pub fn SKDownload::download_state(Self) -> SKDownloadState
+pub fn SKDownload::equal(Self, Self) -> Bool
+pub fn SKDownload::error(Self) -> @Foundation.NSError?
+pub fn SKDownload::expected_content_length(Self) -> Int64
+pub fn SKDownload::from_object(@Objc2Runtime.Object) -> Self
+pub fn SKDownload::hash() -> UInt64
+pub fn SKDownload::hash_combine(Self, Hasher) -> Unit
+pub fn SKDownload::init(Self) -> Self
+pub fn SKDownload::initialize() -> Unit
+pub fn SKDownload::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SKDownload::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SKDownload::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SKDownload::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SKDownload::load() -> Unit
+pub fn SKDownload::new() -> Self
+pub fn SKDownload::not_equal(Self, Self) -> Bool
+pub fn SKDownload::output(Self, &Logger) -> Unit
+pub fn SKDownload::progress(Self) -> Double
+pub fn SKDownload::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SKDownload::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] SKDownload::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SKDownload::set_version(Int64) -> Unit
+pub fn SKDownload::state(Self) -> SKDownloadState
+pub fn SKDownload::static_class() -> @Objc2Runtime.Class?
+pub fn SKDownload::superclass() -> @Objc2Runtime.Class
+pub fn SKDownload::tap(Self, (Self) -> Unit) -> Self
+pub fn SKDownload::time_remaining(Self) -> Double
+pub fn SKDownload::to_string(Self) -> String
+pub fn SKDownload::transaction(Self) -> SKPaymentTransaction
+pub fn SKDownload::use_stored_accessor() -> Bool
+pub fn SKDownload::version() -> Int64
+pub impl Eq for SKDownload
+pub impl Hash for SKDownload
+pub impl Show for SKDownload
+pub impl @Foundation.IsNSObject for SKDownload
+pub impl @Objc2Runtime.ObjCObject for SKDownload
+pub impl IsSKDownload for SKDownload
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct SKDownloadState(Int64)
+pub fn SKDownloadState::active() -> Self
+pub fn SKDownloadState::cancelled() -> Self
+pub fn SKDownloadState::compare(Self, Self) -> Int32
+pub fn SKDownloadState::equal(Self, Self) -> Bool
+pub fn SKDownloadState::failed() -> Self
+pub fn SKDownloadState::finished() -> Self
+pub fn SKDownloadState::from_raw(Int64) -> Self
+pub fn SKDownloadState::hash(Self) -> Int32
+pub fn SKDownloadState::hash_combine(Self, Hasher) -> Unit
+pub fn SKDownloadState::not_equal(Self, Self) -> Bool
+pub fn SKDownloadState::op_ge(Self, Self) -> Bool
+pub fn SKDownloadState::op_gt(Self, Self) -> Bool
+pub fn SKDownloadState::op_le(Self, Self) -> Bool
+pub fn SKDownloadState::op_lt(Self, Self) -> Bool
+pub fn SKDownloadState::output(Self, &Logger) -> Unit
+pub fn SKDownloadState::paused() -> Self
+pub fn SKDownloadState::to_raw(Self) -> Int64
+pub fn SKDownloadState::to_repr(Self) -> @debug.Repr
+pub fn SKDownloadState::to_string(Self) -> String
+pub fn SKDownloadState::waiting() -> Self
+pub impl Show for SKDownloadState
+pub impl @Objc2Runtime.CEnum for SKDownloadState
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct SKErrorCode(Int64)
+pub fn SKErrorCode::client_invalid() -> Self
+pub fn SKErrorCode::cloud_service_network_connection_failed() -> Self
+pub fn SKErrorCode::cloud_service_permission_denied() -> Self
+pub fn SKErrorCode::cloud_service_revoked() -> Self
+pub fn SKErrorCode::compare(Self, Self) -> Int32
+pub fn SKErrorCode::equal(Self, Self) -> Bool
+pub fn SKErrorCode::from_raw(Int64) -> Self
+pub fn SKErrorCode::hash(Self) -> Int32
+pub fn SKErrorCode::hash_combine(Self, Hasher) -> Unit
+pub fn SKErrorCode::ineligible_for_offer() -> Self
+pub fn SKErrorCode::invalid_offer_identifier() -> Self
+pub fn SKErrorCode::invalid_offer_price() -> Self
+pub fn SKErrorCode::invalid_signature() -> Self
+pub fn SKErrorCode::missing_offer_params() -> Self
+pub fn SKErrorCode::not_equal(Self, Self) -> Bool
+pub fn SKErrorCode::op_ge(Self, Self) -> Bool
+pub fn SKErrorCode::op_gt(Self, Self) -> Bool
+pub fn SKErrorCode::op_le(Self, Self) -> Bool
+pub fn SKErrorCode::op_lt(Self, Self) -> Bool
+pub fn SKErrorCode::output(Self, &Logger) -> Unit
+pub fn SKErrorCode::overlay_cancelled() -> Self
+pub fn SKErrorCode::overlay_invalid_configuration() -> Self
+pub fn SKErrorCode::overlay_presented_in_background_scene() -> Self
+pub fn SKErrorCode::overlay_timeout() -> Self
+pub fn SKErrorCode::payment_cancelled() -> Self
+pub fn SKErrorCode::payment_invalid() -> Self
+pub fn SKErrorCode::payment_method_binding_configuration_required() -> Self
+pub fn SKErrorCode::payment_not_allowed() -> Self
+pub fn SKErrorCode::privacy_acknowledgement_required() -> Self
+pub fn SKErrorCode::store_product_not_available() -> Self
+pub fn SKErrorCode::to_raw(Self) -> Int64
+pub fn SKErrorCode::to_repr(Self) -> @debug.Repr
+pub fn SKErrorCode::to_string(Self) -> String
+pub fn SKErrorCode::unauthorized_request_data() -> Self
+pub fn SKErrorCode::unknown() -> Self
+pub fn SKErrorCode::unsupported_platform() -> Self
+pub impl Show for SKErrorCode
+pub impl @Objc2Runtime.CEnum for SKErrorCode
+
+pub struct SKMutablePayment(@Objc2Runtime.Object)
+pub fn SKMutablePayment::access_instance_variables_directly() -> Bool
+pub fn SKMutablePayment::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SKMutablePayment::alloc() -> Self
+pub fn SKMutablePayment::application_username(Self) -> String?
+pub fn SKMutablePayment::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SKMutablePayment::as_object(Self) -> @Objc2Runtime.Object
+pub fn SKMutablePayment::as_skmutablepayment(Self) -> Self
+pub fn SKMutablePayment::as_skpayment(Self) -> SKPayment
+pub fn[S : @Foundation.ToNSString] SKMutablePayment::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SKMutablePayment::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SKMutablePayment::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SKMutablePayment::cast(S) -> Self?
+pub fn SKMutablePayment::class() -> @Objc2Runtime.Class
+pub fn SKMutablePayment::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SKMutablePayment::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SKMutablePayment::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SKMutablePayment::debug_description() -> String?
+pub fn SKMutablePayment::description() -> String?
+pub fn SKMutablePayment::equal(Self, Self) -> Bool
+pub fn SKMutablePayment::from_object(@Objc2Runtime.Object) -> Self
+pub fn SKMutablePayment::hash() -> UInt64
+pub fn SKMutablePayment::hash_combine(Self, Hasher) -> Unit
+pub fn SKMutablePayment::init(Self) -> Self
+pub fn SKMutablePayment::initialize() -> Unit
+pub fn SKMutablePayment::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SKMutablePayment::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SKMutablePayment::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SKMutablePayment::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SKMutablePayment::load() -> Unit
+pub fn SKMutablePayment::new() -> Self
+pub fn SKMutablePayment::not_equal(Self, Self) -> Bool
+pub fn SKMutablePayment::output(Self, &Logger) -> Unit
+pub fn SKMutablePayment::payment_discount(Self) -> SKPaymentDiscount?
+pub fn SKMutablePayment::payment_with_product(SKProduct) -> Self
+pub fn[S : @Foundation.ToNSString] SKMutablePayment::payment_with_product_identifier(S) -> @Foundation.NSObject
+pub fn SKMutablePayment::product_identifier(Self) -> String
+pub fn SKMutablePayment::quantity(Self) -> Int64
+pub fn SKMutablePayment::request_data(Self) -> @Foundation.NSData?
+pub fn SKMutablePayment::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SKMutablePayment::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn SKMutablePayment::set_application_username(Self, @Foundation.NSString?) -> Unit
+pub fn[S : @Foundation.ToNSString] SKMutablePayment::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SKMutablePayment::set_payment_discount(Self, SKPaymentDiscount?) -> Unit
+pub fn[S : @Foundation.ToNSString] SKMutablePayment::set_product_identifier(Self, S) -> Unit
+pub fn SKMutablePayment::set_quantity(Self, Int64) -> Unit
+pub fn SKMutablePayment::set_request_data(Self, @Foundation.NSData?) -> Unit
+pub fn SKMutablePayment::set_simulates_ask_to_buy_in_sandbox(Self, Bool) -> Unit
+pub fn SKMutablePayment::set_version(Int64) -> Unit
+pub fn SKMutablePayment::simulates_ask_to_buy_in_sandbox(Self) -> Bool
+pub fn SKMutablePayment::static_class() -> @Objc2Runtime.Class?
+pub fn SKMutablePayment::superclass() -> @Objc2Runtime.Class
+pub fn SKMutablePayment::tap(Self, (Self) -> Unit) -> Self
+pub fn SKMutablePayment::to_string(Self) -> String
+pub fn SKMutablePayment::use_stored_accessor() -> Bool
+pub fn SKMutablePayment::version() -> Int64
+pub impl Eq for SKMutablePayment
+pub impl Hash for SKMutablePayment
+pub impl Show for SKMutablePayment
+pub impl @Foundation.IsNSObject for SKMutablePayment
+pub impl @Objc2Runtime.ObjCObject for SKMutablePayment
+pub impl IsSKMutablePayment for SKMutablePayment
+pub impl IsSKPayment for SKMutablePayment
+
+pub struct SKOverlay(@Objc2Runtime.Object)
+pub fn SKOverlay::access_instance_variables_directly() -> Bool
+pub fn SKOverlay::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SKOverlay::alloc() -> Self
+pub fn SKOverlay::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SKOverlay::as_object(Self) -> @Objc2Runtime.Object
+pub fn SKOverlay::as_skoverlay(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SKOverlay::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SKOverlay::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SKOverlay::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SKOverlay::cast(S) -> Self?
+pub fn SKOverlay::class() -> @Objc2Runtime.Class
+pub fn SKOverlay::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SKOverlay::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SKOverlay::configuration(Self) -> SKOverlayConfiguration
+pub fn SKOverlay::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SKOverlay::debug_description() -> String?
+pub fn SKOverlay::delegate(Self) -> SKOverlayDelegate?
+pub fn SKOverlay::description() -> String?
+pub fn SKOverlay::dismiss_overlay_in_scene(@UIKit.UIWindowScene) -> Unit
+pub fn SKOverlay::equal(Self, Self) -> Bool
+pub fn SKOverlay::from_object(@Objc2Runtime.Object) -> Self
+pub fn SKOverlay::hash() -> UInt64
+pub fn SKOverlay::hash_combine(Self, Hasher) -> Unit
+pub fn SKOverlay::init_with_configuration(Self, SKOverlayConfiguration) -> Self
+pub fn SKOverlay::initialize() -> Unit
+pub fn SKOverlay::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SKOverlay::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SKOverlay::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SKOverlay::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SKOverlay::load() -> Unit
+pub fn SKOverlay::new_with_configuration(SKOverlayConfiguration) -> Self
+pub fn SKOverlay::not_equal(Self, Self) -> Bool
+pub fn SKOverlay::output(Self, &Logger) -> Unit
+pub fn SKOverlay::present_in_scene(Self, @UIKit.UIWindowScene) -> Unit
+pub fn SKOverlay::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SKOverlay::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn SKOverlay::set_delegate(Self, SKOverlayDelegate?) -> Unit
+pub fn[S : @Foundation.ToNSString] SKOverlay::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SKOverlay::set_version(Int64) -> Unit
+pub fn SKOverlay::static_class() -> @Objc2Runtime.Class?
+pub fn SKOverlay::superclass() -> @Objc2Runtime.Class
+pub fn SKOverlay::tap(Self, (Self) -> Unit) -> Self
+pub fn SKOverlay::to_string(Self) -> String
+pub fn SKOverlay::use_stored_accessor() -> Bool
+pub fn SKOverlay::version() -> Int64
+pub impl Eq for SKOverlay
+pub impl Hash for SKOverlay
+pub impl Show for SKOverlay
+pub impl @Foundation.IsNSObject for SKOverlay
+pub impl @Objc2Runtime.ObjCObject for SKOverlay
+pub impl IsSKOverlay for SKOverlay
+
+pub struct SKOverlayAppClipConfiguration(@Objc2Runtime.Object)
+pub fn SKOverlayAppClipConfiguration::access_instance_variables_directly() -> Bool
+pub fn[S : @Foundation.ToNSString] SKOverlayAppClipConfiguration::additional_value_for_key(Self, S) -> @Foundation.NSObject?
+pub fn SKOverlayAppClipConfiguration::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SKOverlayAppClipConfiguration::alloc() -> Self
+pub fn SKOverlayAppClipConfiguration::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SKOverlayAppClipConfiguration::as_object(Self) -> @Objc2Runtime.Object
+pub fn SKOverlayAppClipConfiguration::as_skoverlayappclipconfiguration(Self) -> Self
+pub fn SKOverlayAppClipConfiguration::as_skoverlayconfiguration(Self) -> SKOverlayConfiguration
+pub fn[S : @Foundation.ToNSString] SKOverlayAppClipConfiguration::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SKOverlayAppClipConfiguration::campaign_token(Self) -> String?
+pub fn SKOverlayAppClipConfiguration::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SKOverlayAppClipConfiguration::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SKOverlayAppClipConfiguration::cast(S) -> Self?
+pub fn SKOverlayAppClipConfiguration::class() -> @Objc2Runtime.Class
+pub fn SKOverlayAppClipConfiguration::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SKOverlayAppClipConfiguration::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SKOverlayAppClipConfiguration::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SKOverlayAppClipConfiguration::custom_product_page_identifier(Self) -> String?
+pub fn SKOverlayAppClipConfiguration::debug_description() -> String?
+pub fn SKOverlayAppClipConfiguration::description() -> String?
+pub fn SKOverlayAppClipConfiguration::equal(Self, Self) -> Bool
+pub fn SKOverlayAppClipConfiguration::from_object(@Objc2Runtime.Object) -> Self
+pub fn SKOverlayAppClipConfiguration::hash() -> UInt64
+pub fn SKOverlayAppClipConfiguration::hash_combine(Self, Hasher) -> Unit
+pub fn SKOverlayAppClipConfiguration::init_with_position(Self, SKOverlayPosition) -> Self
+pub fn SKOverlayAppClipConfiguration::initialize() -> Unit
+pub fn SKOverlayAppClipConfiguration::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SKOverlayAppClipConfiguration::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SKOverlayAppClipConfiguration::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SKOverlayAppClipConfiguration::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SKOverlayAppClipConfiguration::latest_release_id(Self) -> String?
+pub fn SKOverlayAppClipConfiguration::load() -> Unit
+pub fn SKOverlayAppClipConfiguration::new_with_position(SKOverlayPosition) -> Self
+pub fn SKOverlayAppClipConfiguration::not_equal(Self, Self) -> Bool
+pub fn SKOverlayAppClipConfiguration::output(Self, &Logger) -> Unit
+pub fn SKOverlayAppClipConfiguration::position(Self) -> SKOverlayPosition
+pub fn SKOverlayAppClipConfiguration::provider_token(Self) -> String?
+pub fn SKOverlayAppClipConfiguration::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SKOverlayAppClipConfiguration::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] SKOverlayAppClipConfiguration::set_additional_value(Self, @Foundation.NSObject?, for_key~ : S) -> Unit
+pub fn SKOverlayAppClipConfiguration::set_campaign_token(Self, @Foundation.NSString?) -> Unit
+pub fn SKOverlayAppClipConfiguration::set_custom_product_page_identifier(Self, @Foundation.NSString?) -> Unit
+pub fn[S : @Foundation.ToNSString] SKOverlayAppClipConfiguration::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SKOverlayAppClipConfiguration::set_latest_release_id(Self, @Foundation.NSString?) -> Unit
+pub fn SKOverlayAppClipConfiguration::set_position(Self, SKOverlayPosition) -> Unit
+pub fn SKOverlayAppClipConfiguration::set_provider_token(Self, @Foundation.NSString?) -> Unit
+pub fn SKOverlayAppClipConfiguration::set_version(Int64) -> Unit
+pub fn SKOverlayAppClipConfiguration::static_class() -> @Objc2Runtime.Class?
+pub fn SKOverlayAppClipConfiguration::superclass() -> @Objc2Runtime.Class
+pub fn SKOverlayAppClipConfiguration::tap(Self, (Self) -> Unit) -> Self
+pub fn SKOverlayAppClipConfiguration::to_string(Self) -> String
+pub fn SKOverlayAppClipConfiguration::use_stored_accessor() -> Bool
+pub fn SKOverlayAppClipConfiguration::version() -> Int64
+pub impl Eq for SKOverlayAppClipConfiguration
+pub impl Hash for SKOverlayAppClipConfiguration
+pub impl Show for SKOverlayAppClipConfiguration
+pub impl @Foundation.IsNSObject for SKOverlayAppClipConfiguration
+pub impl @Objc2Runtime.ObjCObject for SKOverlayAppClipConfiguration
+pub impl IsSKOverlayAppClipConfiguration for SKOverlayAppClipConfiguration
+pub impl IsSKOverlayConfiguration for SKOverlayAppClipConfiguration
+
+pub struct SKOverlayAppConfiguration(@Objc2Runtime.Object)
+pub fn SKOverlayAppConfiguration::access_instance_variables_directly() -> Bool
+pub fn[S : @Foundation.ToNSString] SKOverlayAppConfiguration::additional_value_for_key(Self, S) -> @Foundation.NSObject?
+pub fn SKOverlayAppConfiguration::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SKOverlayAppConfiguration::alloc() -> Self
+pub fn SKOverlayAppConfiguration::app_identifier(Self) -> String
+pub fn SKOverlayAppConfiguration::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SKOverlayAppConfiguration::as_object(Self) -> @Objc2Runtime.Object
+pub fn SKOverlayAppConfiguration::as_skoverlayappconfiguration(Self) -> Self
+pub fn SKOverlayAppConfiguration::as_skoverlayconfiguration(Self) -> SKOverlayConfiguration
+pub fn[S : @Foundation.ToNSString] SKOverlayAppConfiguration::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SKOverlayAppConfiguration::campaign_token(Self) -> String?
+pub fn SKOverlayAppConfiguration::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SKOverlayAppConfiguration::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SKOverlayAppConfiguration::cast(S) -> Self?
+pub fn SKOverlayAppConfiguration::class() -> @Objc2Runtime.Class
+pub fn SKOverlayAppConfiguration::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SKOverlayAppConfiguration::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SKOverlayAppConfiguration::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SKOverlayAppConfiguration::custom_product_page_identifier(Self) -> String?
+pub fn SKOverlayAppConfiguration::debug_description() -> String?
+pub fn SKOverlayAppConfiguration::description() -> String?
+pub fn SKOverlayAppConfiguration::equal(Self, Self) -> Bool
+pub fn SKOverlayAppConfiguration::from_object(@Objc2Runtime.Object) -> Self
+pub fn SKOverlayAppConfiguration::hash() -> UInt64
+pub fn SKOverlayAppConfiguration::hash_combine(Self, Hasher) -> Unit
+pub fn[S : @Foundation.ToNSString] SKOverlayAppConfiguration::init_with_app_identifier(Self, S, position~ : SKOverlayPosition) -> Self
+pub fn SKOverlayAppConfiguration::initialize() -> Unit
+pub fn SKOverlayAppConfiguration::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SKOverlayAppConfiguration::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SKOverlayAppConfiguration::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SKOverlayAppConfiguration::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SKOverlayAppConfiguration::latest_release_id(Self) -> String?
+pub fn SKOverlayAppConfiguration::load() -> Unit
+pub fn[S : @Foundation.ToNSString] SKOverlayAppConfiguration::new_with_app_identifier(S, position~ : SKOverlayPosition) -> Self
+pub fn SKOverlayAppConfiguration::not_equal(Self, Self) -> Bool
+pub fn SKOverlayAppConfiguration::output(Self, &Logger) -> Unit
+pub fn SKOverlayAppConfiguration::position(Self) -> SKOverlayPosition
+pub fn SKOverlayAppConfiguration::provider_token(Self) -> String?
+pub fn SKOverlayAppConfiguration::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SKOverlayAppConfiguration::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn SKOverlayAppConfiguration::set_ad_impression(Self, SKAdImpression) -> Unit
+pub fn[S : @Foundation.ToNSString] SKOverlayAppConfiguration::set_additional_value(Self, @Foundation.NSObject?, for_key~ : S) -> Unit
+pub fn[S : @Foundation.ToNSString] SKOverlayAppConfiguration::set_app_identifier(Self, S) -> Unit
+pub fn SKOverlayAppConfiguration::set_campaign_token(Self, @Foundation.NSString?) -> Unit
+pub fn SKOverlayAppConfiguration::set_custom_product_page_identifier(Self, @Foundation.NSString?) -> Unit
+pub fn[S : @Foundation.ToNSString] SKOverlayAppConfiguration::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SKOverlayAppConfiguration::set_latest_release_id(Self, @Foundation.NSString?) -> Unit
+pub fn SKOverlayAppConfiguration::set_position(Self, SKOverlayPosition) -> Unit
+pub fn SKOverlayAppConfiguration::set_provider_token(Self, @Foundation.NSString?) -> Unit
+pub fn SKOverlayAppConfiguration::set_user_dismissible(Self, Bool) -> Unit
+pub fn SKOverlayAppConfiguration::set_version(Int64) -> Unit
+pub fn SKOverlayAppConfiguration::static_class() -> @Objc2Runtime.Class?
+pub fn SKOverlayAppConfiguration::superclass() -> @Objc2Runtime.Class
+pub fn SKOverlayAppConfiguration::tap(Self, (Self) -> Unit) -> Self
+pub fn SKOverlayAppConfiguration::to_string(Self) -> String
+pub fn SKOverlayAppConfiguration::use_stored_accessor() -> Bool
+pub fn SKOverlayAppConfiguration::user_dismissible(Self) -> Bool
+pub fn SKOverlayAppConfiguration::version() -> Int64
+pub impl Eq for SKOverlayAppConfiguration
+pub impl Hash for SKOverlayAppConfiguration
+pub impl Show for SKOverlayAppConfiguration
+pub impl @Foundation.IsNSObject for SKOverlayAppConfiguration
+pub impl @Objc2Runtime.ObjCObject for SKOverlayAppConfiguration
+pub impl IsSKOverlayAppConfiguration for SKOverlayAppConfiguration
+pub impl IsSKOverlayConfiguration for SKOverlayAppConfiguration
+
+pub struct SKOverlayConfiguration(@Objc2Runtime.Object)
+pub fn SKOverlayConfiguration::access_instance_variables_directly() -> Bool
+pub fn SKOverlayConfiguration::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SKOverlayConfiguration::alloc() -> Self
+pub fn SKOverlayConfiguration::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SKOverlayConfiguration::as_object(Self) -> @Objc2Runtime.Object
+pub fn SKOverlayConfiguration::as_skoverlayconfiguration(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SKOverlayConfiguration::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SKOverlayConfiguration::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SKOverlayConfiguration::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SKOverlayConfiguration::cast(S) -> Self?
+pub fn SKOverlayConfiguration::class() -> @Objc2Runtime.Class
+pub fn SKOverlayConfiguration::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SKOverlayConfiguration::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SKOverlayConfiguration::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SKOverlayConfiguration::debug_description() -> String?
+pub fn SKOverlayConfiguration::description() -> String?
+pub fn SKOverlayConfiguration::equal(Self, Self) -> Bool
+pub fn SKOverlayConfiguration::from_object(@Objc2Runtime.Object) -> Self
+pub fn SKOverlayConfiguration::hash() -> UInt64
+pub fn SKOverlayConfiguration::hash_combine(Self, Hasher) -> Unit
+pub fn SKOverlayConfiguration::initialize() -> Unit
+pub fn SKOverlayConfiguration::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SKOverlayConfiguration::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SKOverlayConfiguration::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SKOverlayConfiguration::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SKOverlayConfiguration::load() -> Unit
+pub fn SKOverlayConfiguration::not_equal(Self, Self) -> Bool
+pub fn SKOverlayConfiguration::output(Self, &Logger) -> Unit
+pub fn SKOverlayConfiguration::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SKOverlayConfiguration::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] SKOverlayConfiguration::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SKOverlayConfiguration::set_version(Int64) -> Unit
+pub fn SKOverlayConfiguration::static_class() -> @Objc2Runtime.Class?
+pub fn SKOverlayConfiguration::superclass() -> @Objc2Runtime.Class
+pub fn SKOverlayConfiguration::tap(Self, (Self) -> Unit) -> Self
+pub fn SKOverlayConfiguration::to_string(Self) -> String
+pub fn SKOverlayConfiguration::use_stored_accessor() -> Bool
+pub fn SKOverlayConfiguration::version() -> Int64
+pub impl Eq for SKOverlayConfiguration
+pub impl Hash for SKOverlayConfiguration
+pub impl Show for SKOverlayConfiguration
+pub impl @Foundation.IsNSObject for SKOverlayConfiguration
+pub impl @Objc2Runtime.ObjCObject for SKOverlayConfiguration
+pub impl IsSKOverlayConfiguration for SKOverlayConfiguration
+
+pub struct SKOverlayDelegate(@Objc2Runtime.Object)
+pub fn SKOverlayDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SKOverlayDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn SKOverlayDelegate::as_skoverlaydelegate(Self) -> Self
+pub fn[S : @Objc2Runtime.ObjCObject] SKOverlayDelegate::cast(S) -> Self?
+pub fn SKOverlayDelegate::equal(Self, Self) -> Bool
+pub fn SKOverlayDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn SKOverlayDelegate::hash(Self) -> Int32
+pub fn SKOverlayDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn SKOverlayDelegate::not_equal(Self, Self) -> Bool
+pub fn SKOverlayDelegate::on_store_overlay_did_fail_to_load_with_error(@Objc2Runtime.ClassDecl, (Self, SKOverlay, @Foundation.NSError) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn SKOverlayDelegate::on_store_overlay_did_finish_dismissal(@Objc2Runtime.ClassDecl, (Self, SKOverlay, SKOverlayTransitionContext) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn SKOverlayDelegate::on_store_overlay_did_finish_presentation(@Objc2Runtime.ClassDecl, (Self, SKOverlay, SKOverlayTransitionContext) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn SKOverlayDelegate::on_store_overlay_will_start_dismissal(@Objc2Runtime.ClassDecl, (Self, SKOverlay, SKOverlayTransitionContext) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn SKOverlayDelegate::on_store_overlay_will_start_presentation(@Objc2Runtime.ClassDecl, (Self, SKOverlay, SKOverlayTransitionContext) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn SKOverlayDelegate::output(Self, &Logger) -> Unit
+pub fn SKOverlayDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn SKOverlayDelegate::store_overlay_did_fail_to_load_with_error(Self, SKOverlay, @Foundation.NSError) -> Unit
+pub fn SKOverlayDelegate::store_overlay_did_finish_dismissal(Self, SKOverlay, SKOverlayTransitionContext) -> Unit
+pub fn SKOverlayDelegate::store_overlay_did_finish_presentation(Self, SKOverlay, SKOverlayTransitionContext) -> Unit
+pub fn SKOverlayDelegate::store_overlay_will_start_dismissal(Self, SKOverlay, SKOverlayTransitionContext) -> Unit
+pub fn SKOverlayDelegate::store_overlay_will_start_presentation(Self, SKOverlay, SKOverlayTransitionContext) -> Unit
+pub fn SKOverlayDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn SKOverlayDelegate::to_string(Self) -> String
+pub impl Eq for SKOverlayDelegate
+pub impl Hash for SKOverlayDelegate
+pub impl Show for SKOverlayDelegate
+pub impl @Objc2Runtime.ObjCObject for SKOverlayDelegate
+pub impl IsSKOverlayDelegate for SKOverlayDelegate
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct SKOverlayPosition(Int64)
+pub fn SKOverlayPosition::bottom() -> Self
+pub fn SKOverlayPosition::bottom_raised() -> Self
+pub fn SKOverlayPosition::compare(Self, Self) -> Int32
+pub fn SKOverlayPosition::equal(Self, Self) -> Bool
+pub fn SKOverlayPosition::from_raw(Int64) -> Self
+pub fn SKOverlayPosition::hash(Self) -> Int32
+pub fn SKOverlayPosition::hash_combine(Self, Hasher) -> Unit
+pub fn SKOverlayPosition::not_equal(Self, Self) -> Bool
+pub fn SKOverlayPosition::op_ge(Self, Self) -> Bool
+pub fn SKOverlayPosition::op_gt(Self, Self) -> Bool
+pub fn SKOverlayPosition::op_le(Self, Self) -> Bool
+pub fn SKOverlayPosition::op_lt(Self, Self) -> Bool
+pub fn SKOverlayPosition::output(Self, &Logger) -> Unit
+pub fn SKOverlayPosition::to_raw(Self) -> Int64
+pub fn SKOverlayPosition::to_repr(Self) -> @debug.Repr
+pub fn SKOverlayPosition::to_string(Self) -> String
+pub impl Show for SKOverlayPosition
+pub impl @Objc2Runtime.CEnum for SKOverlayPosition
+
+pub struct SKOverlayTransitionContext(@Objc2Runtime.Object)
+pub fn SKOverlayTransitionContext::access_instance_variables_directly() -> Bool
+pub fn SKOverlayTransitionContext::add_animation_block(Self, () -> Unit) -> Unit
+pub fn SKOverlayTransitionContext::add_animation_block_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn SKOverlayTransitionContext::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SKOverlayTransitionContext::alloc() -> Self
+pub fn SKOverlayTransitionContext::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SKOverlayTransitionContext::as_object(Self) -> @Objc2Runtime.Object
+pub fn SKOverlayTransitionContext::as_skoverlaytransitioncontext(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SKOverlayTransitionContext::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SKOverlayTransitionContext::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SKOverlayTransitionContext::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SKOverlayTransitionContext::cast(S) -> Self?
+pub fn SKOverlayTransitionContext::class() -> @Objc2Runtime.Class
+pub fn SKOverlayTransitionContext::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SKOverlayTransitionContext::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SKOverlayTransitionContext::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SKOverlayTransitionContext::debug_description() -> String?
+pub fn SKOverlayTransitionContext::description() -> String?
+pub fn SKOverlayTransitionContext::end_frame(Self) -> @CoreFoundation.CGRect
+pub fn SKOverlayTransitionContext::equal(Self, Self) -> Bool
+pub fn SKOverlayTransitionContext::from_object(@Objc2Runtime.Object) -> Self
+pub fn SKOverlayTransitionContext::hash() -> UInt64
+pub fn SKOverlayTransitionContext::hash_combine(Self, Hasher) -> Unit
+pub fn SKOverlayTransitionContext::initialize() -> Unit
+pub fn SKOverlayTransitionContext::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SKOverlayTransitionContext::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SKOverlayTransitionContext::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SKOverlayTransitionContext::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SKOverlayTransitionContext::load() -> Unit
+pub fn SKOverlayTransitionContext::not_equal(Self, Self) -> Bool
+pub fn SKOverlayTransitionContext::output(Self, &Logger) -> Unit
+pub fn SKOverlayTransitionContext::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SKOverlayTransitionContext::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] SKOverlayTransitionContext::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SKOverlayTransitionContext::set_version(Int64) -> Unit
+pub fn SKOverlayTransitionContext::start_frame(Self) -> @CoreFoundation.CGRect
+pub fn SKOverlayTransitionContext::static_class() -> @Objc2Runtime.Class?
+pub fn SKOverlayTransitionContext::superclass() -> @Objc2Runtime.Class
+pub fn SKOverlayTransitionContext::tap(Self, (Self) -> Unit) -> Self
+pub fn SKOverlayTransitionContext::to_string(Self) -> String
+pub fn SKOverlayTransitionContext::use_stored_accessor() -> Bool
+pub fn SKOverlayTransitionContext::version() -> Int64
+pub impl Eq for SKOverlayTransitionContext
+pub impl Hash for SKOverlayTransitionContext
+pub impl Show for SKOverlayTransitionContext
+pub impl @Foundation.IsNSObject for SKOverlayTransitionContext
+pub impl @Objc2Runtime.ObjCObject for SKOverlayTransitionContext
+pub impl IsSKOverlayTransitionContext for SKOverlayTransitionContext
+
+pub struct SKPayment(@Objc2Runtime.Object)
+pub fn SKPayment::access_instance_variables_directly() -> Bool
+pub fn SKPayment::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SKPayment::alloc() -> Self
+pub fn SKPayment::application_username(Self) -> String?
+pub fn SKPayment::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SKPayment::as_object(Self) -> @Objc2Runtime.Object
+pub fn SKPayment::as_skpayment(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SKPayment::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SKPayment::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SKPayment::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SKPayment::cast(S) -> Self?
+pub fn SKPayment::class() -> @Objc2Runtime.Class
+pub fn SKPayment::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SKPayment::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SKPayment::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SKPayment::debug_description() -> String?
+pub fn SKPayment::description() -> String?
+pub fn SKPayment::equal(Self, Self) -> Bool
+pub fn SKPayment::from_object(@Objc2Runtime.Object) -> Self
+pub fn SKPayment::hash() -> UInt64
+pub fn SKPayment::hash_combine(Self, Hasher) -> Unit
+pub fn SKPayment::init(Self) -> Self
+pub fn SKPayment::initialize() -> Unit
+pub fn SKPayment::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SKPayment::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SKPayment::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SKPayment::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SKPayment::load() -> Unit
+pub fn SKPayment::new() -> Self
+pub fn SKPayment::not_equal(Self, Self) -> Bool
+pub fn SKPayment::output(Self, &Logger) -> Unit
+pub fn SKPayment::payment_discount(Self) -> SKPaymentDiscount?
+pub fn SKPayment::payment_with_product(SKProduct) -> Self
+pub fn[S : @Foundation.ToNSString] SKPayment::payment_with_product_identifier(S) -> @Foundation.NSObject
+pub fn SKPayment::product_identifier(Self) -> String
+pub fn SKPayment::quantity(Self) -> Int64
+pub fn SKPayment::request_data(Self) -> @Foundation.NSData?
+pub fn SKPayment::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SKPayment::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] SKPayment::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SKPayment::set_version(Int64) -> Unit
+pub fn SKPayment::simulates_ask_to_buy_in_sandbox(Self) -> Bool
+pub fn SKPayment::static_class() -> @Objc2Runtime.Class?
+pub fn SKPayment::superclass() -> @Objc2Runtime.Class
+pub fn SKPayment::tap(Self, (Self) -> Unit) -> Self
+pub fn SKPayment::to_string(Self) -> String
+pub fn SKPayment::use_stored_accessor() -> Bool
+pub fn SKPayment::version() -> Int64
+pub impl Eq for SKPayment
+pub impl Hash for SKPayment
+pub impl Show for SKPayment
+pub impl @Foundation.IsNSObject for SKPayment
+pub impl @Objc2Runtime.ObjCObject for SKPayment
+pub impl IsSKPayment for SKPayment
+
+pub struct SKPaymentDiscount(@Objc2Runtime.Object)
+pub fn SKPaymentDiscount::access_instance_variables_directly() -> Bool
+pub fn SKPaymentDiscount::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SKPaymentDiscount::alloc() -> Self
+pub fn SKPaymentDiscount::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SKPaymentDiscount::as_object(Self) -> @Objc2Runtime.Object
+pub fn SKPaymentDiscount::as_skpaymentdiscount(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SKPaymentDiscount::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SKPaymentDiscount::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SKPaymentDiscount::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SKPaymentDiscount::cast(S) -> Self?
+pub fn SKPaymentDiscount::class() -> @Objc2Runtime.Class
+pub fn SKPaymentDiscount::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SKPaymentDiscount::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SKPaymentDiscount::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SKPaymentDiscount::debug_description() -> String?
+pub fn SKPaymentDiscount::description() -> String?
+pub fn SKPaymentDiscount::equal(Self, Self) -> Bool
+pub fn SKPaymentDiscount::from_object(@Objc2Runtime.Object) -> Self
+pub fn SKPaymentDiscount::hash() -> UInt64
+pub fn SKPaymentDiscount::hash_combine(Self, Hasher) -> Unit
+pub fn SKPaymentDiscount::identifier(Self) -> String
+pub fn SKPaymentDiscount::init(Self) -> Self
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString, S3 : @Foundation.ToNSString] SKPaymentDiscount::init_with_identifier(Self, S, key_identifier~ : S2, nonce~ : @Foundation.NSUUID, signature~ : S3, timestamp~ : @Foundation.NSNumber) -> Self
+pub fn SKPaymentDiscount::initialize() -> Unit
+pub fn SKPaymentDiscount::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SKPaymentDiscount::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SKPaymentDiscount::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn SKPaymentDiscount::key_identifier(Self) -> String
+pub fn[S : @Foundation.ToNSString] SKPaymentDiscount::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SKPaymentDiscount::load() -> Unit
+pub fn SKPaymentDiscount::new() -> Self
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString, S3 : @Foundation.ToNSString] SKPaymentDiscount::new_with_identifier(S, key_identifier~ : S2, nonce~ : @Foundation.NSUUID, signature~ : S3, timestamp~ : @Foundation.NSNumber) -> Self
+pub fn SKPaymentDiscount::nonce(Self) -> @Foundation.NSUUID
+pub fn SKPaymentDiscount::not_equal(Self, Self) -> Bool
+pub fn SKPaymentDiscount::output(Self, &Logger) -> Unit
+pub fn SKPaymentDiscount::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SKPaymentDiscount::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] SKPaymentDiscount::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SKPaymentDiscount::set_version(Int64) -> Unit
+pub fn SKPaymentDiscount::signature(Self) -> String
+pub fn SKPaymentDiscount::static_class() -> @Objc2Runtime.Class?
+pub fn SKPaymentDiscount::superclass() -> @Objc2Runtime.Class
+pub fn SKPaymentDiscount::tap(Self, (Self) -> Unit) -> Self
+pub fn SKPaymentDiscount::timestamp(Self) -> @Foundation.NSNumber
+pub fn SKPaymentDiscount::to_string(Self) -> String
+pub fn SKPaymentDiscount::use_stored_accessor() -> Bool
+pub fn SKPaymentDiscount::version() -> Int64
+pub impl Eq for SKPaymentDiscount
+pub impl Hash for SKPaymentDiscount
+pub impl Show for SKPaymentDiscount
+pub impl @Foundation.IsNSObject for SKPaymentDiscount
+pub impl @Objc2Runtime.ObjCObject for SKPaymentDiscount
+pub impl IsSKPaymentDiscount for SKPaymentDiscount
+
+pub struct SKPaymentQueue(@Objc2Runtime.Object)
+pub fn SKPaymentQueue::access_instance_variables_directly() -> Bool
+pub fn SKPaymentQueue::add_payment(Self, SKPayment) -> Unit
+pub fn SKPaymentQueue::add_transaction_observer(Self, SKPaymentTransactionObserver) -> Unit
+pub fn SKPaymentQueue::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SKPaymentQueue::alloc() -> Self
+pub fn SKPaymentQueue::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SKPaymentQueue::as_object(Self) -> @Objc2Runtime.Object
+pub fn SKPaymentQueue::as_skpaymentqueue(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SKPaymentQueue::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SKPaymentQueue::can_make_payments() -> Bool
+pub fn SKPaymentQueue::cancel_downloads(Self, @Foundation.NSArrayOf[SKDownload]) -> Unit
+pub fn SKPaymentQueue::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SKPaymentQueue::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SKPaymentQueue::cast(S) -> Self?
+pub fn SKPaymentQueue::class() -> @Objc2Runtime.Class
+pub fn SKPaymentQueue::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SKPaymentQueue::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SKPaymentQueue::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SKPaymentQueue::debug_description() -> String?
+pub fn SKPaymentQueue::default_queue() -> Self
+pub fn SKPaymentQueue::delegate(Self) -> SKPaymentQueueDelegate?
+pub fn SKPaymentQueue::description() -> String?
+pub fn SKPaymentQueue::equal(Self, Self) -> Bool
+pub fn SKPaymentQueue::finish_transaction(Self, SKPaymentTransaction) -> Unit
+pub fn SKPaymentQueue::from_object(@Objc2Runtime.Object) -> Self
+pub fn SKPaymentQueue::hash() -> UInt64
+pub fn SKPaymentQueue::hash_combine(Self, Hasher) -> Unit
+pub fn SKPaymentQueue::init(Self) -> Self
+pub fn SKPaymentQueue::initialize() -> Unit
+pub fn SKPaymentQueue::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SKPaymentQueue::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SKPaymentQueue::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SKPaymentQueue::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SKPaymentQueue::load() -> Unit
+pub fn SKPaymentQueue::new() -> Self
+pub fn SKPaymentQueue::not_equal(Self, Self) -> Bool
+pub fn SKPaymentQueue::output(Self, &Logger) -> Unit
+pub fn SKPaymentQueue::pause_downloads(Self, @Foundation.NSArrayOf[SKDownload]) -> Unit
+pub fn SKPaymentQueue::present_code_redemption_sheet(Self) -> Unit
+pub fn SKPaymentQueue::remove_transaction_observer(Self, SKPaymentTransactionObserver) -> Unit
+pub fn SKPaymentQueue::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SKPaymentQueue::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn SKPaymentQueue::restore_completed_transactions(Self) -> Unit
+pub fn SKPaymentQueue::restore_completed_transactions_with_application_username(Self, @Foundation.NSString?) -> Unit
+pub fn SKPaymentQueue::resume_downloads(Self, @Foundation.NSArrayOf[SKDownload]) -> Unit
+pub fn SKPaymentQueue::set_delegate(Self, SKPaymentQueueDelegate?) -> Unit
+pub fn[S : @Foundation.ToNSString] SKPaymentQueue::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SKPaymentQueue::set_version(Int64) -> Unit
+pub fn SKPaymentQueue::show_price_consent_if_needed(Self) -> Unit
+pub fn SKPaymentQueue::start_downloads(Self, @Foundation.NSArrayOf[SKDownload]) -> Unit
+pub fn SKPaymentQueue::static_class() -> @Objc2Runtime.Class?
+pub fn SKPaymentQueue::storefront(Self) -> SKStorefront?
+pub fn SKPaymentQueue::superclass() -> @Objc2Runtime.Class
+pub fn SKPaymentQueue::tap(Self, (Self) -> Unit) -> Self
+pub fn SKPaymentQueue::to_string(Self) -> String
+pub fn SKPaymentQueue::transaction_observers(Self) -> @Foundation.NSArrayOf[SKPaymentTransactionObserver]
+pub fn SKPaymentQueue::transactions(Self) -> @Foundation.NSArrayOf[SKPaymentTransaction]
+pub fn SKPaymentQueue::use_stored_accessor() -> Bool
+pub fn SKPaymentQueue::version() -> Int64
+pub impl Eq for SKPaymentQueue
+pub impl Hash for SKPaymentQueue
+pub impl Show for SKPaymentQueue
+pub impl @Foundation.IsNSObject for SKPaymentQueue
+pub impl @Objc2Runtime.ObjCObject for SKPaymentQueue
+pub impl IsSKPaymentQueue for SKPaymentQueue
+
+pub struct SKPaymentQueueDelegate(@Objc2Runtime.Object)
+pub fn SKPaymentQueueDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SKPaymentQueueDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn SKPaymentQueueDelegate::as_skpaymentqueuedelegate(Self) -> Self
+pub fn[S : @Objc2Runtime.ObjCObject] SKPaymentQueueDelegate::cast(S) -> Self?
+pub fn SKPaymentQueueDelegate::equal(Self, Self) -> Bool
+pub fn SKPaymentQueueDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn SKPaymentQueueDelegate::hash(Self) -> Int32
+pub fn SKPaymentQueueDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn SKPaymentQueueDelegate::not_equal(Self, Self) -> Bool
+pub fn SKPaymentQueueDelegate::on_payment_queue_should_show_price_consent(@Objc2Runtime.ClassDecl, (Self, SKPaymentQueue) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn SKPaymentQueueDelegate::on_should_continue_transaction(@Objc2Runtime.ClassDecl, (Self, SKPaymentQueue, SKPaymentTransaction, SKStorefront) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn SKPaymentQueueDelegate::output(Self, &Logger) -> Unit
+pub fn SKPaymentQueueDelegate::payment_queue(Self, SKPaymentQueue, should_continue_transaction~ : SKPaymentTransaction, in_storefront~ : SKStorefront) -> Bool
+pub fn SKPaymentQueueDelegate::payment_queue_should_show_price_consent(Self, SKPaymentQueue) -> Bool
+pub fn SKPaymentQueueDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn SKPaymentQueueDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn SKPaymentQueueDelegate::to_string(Self) -> String
+pub impl Eq for SKPaymentQueueDelegate
+pub impl Hash for SKPaymentQueueDelegate
+pub impl Show for SKPaymentQueueDelegate
+pub impl @Objc2Runtime.ObjCObject for SKPaymentQueueDelegate
+pub impl IsSKPaymentQueueDelegate for SKPaymentQueueDelegate
+
+pub struct SKPaymentTransaction(@Objc2Runtime.Object)
+pub fn SKPaymentTransaction::access_instance_variables_directly() -> Bool
+pub fn SKPaymentTransaction::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SKPaymentTransaction::alloc() -> Self
+pub fn SKPaymentTransaction::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SKPaymentTransaction::as_object(Self) -> @Objc2Runtime.Object
+pub fn SKPaymentTransaction::as_skpaymenttransaction(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SKPaymentTransaction::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SKPaymentTransaction::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SKPaymentTransaction::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SKPaymentTransaction::cast(S) -> Self?
+pub fn SKPaymentTransaction::class() -> @Objc2Runtime.Class
+pub fn SKPaymentTransaction::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SKPaymentTransaction::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SKPaymentTransaction::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SKPaymentTransaction::debug_description() -> String?
+pub fn SKPaymentTransaction::description() -> String?
+pub fn SKPaymentTransaction::downloads(Self) -> @Foundation.NSArrayOf[SKDownload]
+pub fn SKPaymentTransaction::equal(Self, Self) -> Bool
+pub fn SKPaymentTransaction::error(Self) -> @Foundation.NSError?
+pub fn SKPaymentTransaction::from_object(@Objc2Runtime.Object) -> Self
+pub fn SKPaymentTransaction::hash() -> UInt64
+pub fn SKPaymentTransaction::hash_combine(Self, Hasher) -> Unit
+pub fn SKPaymentTransaction::init(Self) -> Self
+pub fn SKPaymentTransaction::initialize() -> Unit
+pub fn SKPaymentTransaction::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SKPaymentTransaction::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SKPaymentTransaction::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SKPaymentTransaction::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SKPaymentTransaction::load() -> Unit
+pub fn SKPaymentTransaction::new() -> Self
+pub fn SKPaymentTransaction::not_equal(Self, Self) -> Bool
+pub fn SKPaymentTransaction::original_transaction(Self) -> Self?
+pub fn SKPaymentTransaction::output(Self, &Logger) -> Unit
+pub fn SKPaymentTransaction::payment(Self) -> SKPayment
+pub fn SKPaymentTransaction::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SKPaymentTransaction::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] SKPaymentTransaction::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SKPaymentTransaction::set_version(Int64) -> Unit
+pub fn SKPaymentTransaction::static_class() -> @Objc2Runtime.Class?
+pub fn SKPaymentTransaction::superclass() -> @Objc2Runtime.Class
+pub fn SKPaymentTransaction::tap(Self, (Self) -> Unit) -> Self
+pub fn SKPaymentTransaction::to_string(Self) -> String
+pub fn SKPaymentTransaction::transaction_date(Self) -> @Foundation.NSDate?
+pub fn SKPaymentTransaction::transaction_identifier(Self) -> String?
+pub fn SKPaymentTransaction::transaction_receipt(Self) -> @Foundation.NSData?
+pub fn SKPaymentTransaction::transaction_state(Self) -> SKPaymentTransactionState
+pub fn SKPaymentTransaction::use_stored_accessor() -> Bool
+pub fn SKPaymentTransaction::version() -> Int64
+pub impl Eq for SKPaymentTransaction
+pub impl Hash for SKPaymentTransaction
+pub impl Show for SKPaymentTransaction
+pub impl @Foundation.IsNSObject for SKPaymentTransaction
+pub impl @Objc2Runtime.ObjCObject for SKPaymentTransaction
+pub impl IsSKPaymentTransaction for SKPaymentTransaction
+
+pub struct SKPaymentTransactionObserver(@Objc2Runtime.Object)
+pub fn SKPaymentTransactionObserver::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SKPaymentTransactionObserver::as_object(Self) -> @Objc2Runtime.Object
+pub fn SKPaymentTransactionObserver::as_skpaymenttransactionobserver(Self) -> Self
+pub fn[S : @Objc2Runtime.ObjCObject] SKPaymentTransactionObserver::cast(S) -> Self?
+pub fn SKPaymentTransactionObserver::equal(Self, Self) -> Bool
+pub fn SKPaymentTransactionObserver::from_object(@Objc2Runtime.Object) -> Self
+pub fn SKPaymentTransactionObserver::hash(Self) -> Int32
+pub fn SKPaymentTransactionObserver::hash_combine(Self, Hasher) -> Unit
+pub fn SKPaymentTransactionObserver::not_equal(Self, Self) -> Bool
+pub fn SKPaymentTransactionObserver::on_did_revoke_entitlements_for_product_identifiers(@Objc2Runtime.ClassDecl, (Self, SKPaymentQueue, @Foundation.NSArray) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn SKPaymentTransactionObserver::on_payment_queue_did_change_storefront(@Objc2Runtime.ClassDecl, (Self, SKPaymentQueue) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn SKPaymentTransactionObserver::on_payment_queue_restore_completed_transactions_finished(@Objc2Runtime.ClassDecl, (Self, SKPaymentQueue) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn SKPaymentTransactionObserver::on_removed_transactions(@Objc2Runtime.ClassDecl, (Self, SKPaymentQueue, @Foundation.NSArray) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn SKPaymentTransactionObserver::on_restore_completed_transactions_failed_with_error(@Objc2Runtime.ClassDecl, (Self, SKPaymentQueue, @Foundation.NSError) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn SKPaymentTransactionObserver::on_should_add_store_payment(@Objc2Runtime.ClassDecl, (Self, SKPaymentQueue, SKPayment, SKProduct) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn SKPaymentTransactionObserver::on_updated_downloads(@Objc2Runtime.ClassDecl, (Self, SKPaymentQueue, @Foundation.NSArray) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn SKPaymentTransactionObserver::on_updated_transactions(@Objc2Runtime.ClassDecl, (Self, SKPaymentQueue, @Foundation.NSArray) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn SKPaymentTransactionObserver::output(Self, &Logger) -> Unit
+pub fn SKPaymentTransactionObserver::payment_queue_did_change_storefront(Self, SKPaymentQueue) -> Unit
+pub fn SKPaymentTransactionObserver::payment_queue_did_revoke_entitlements_for_product_identifiers(Self, SKPaymentQueue, @Foundation.NSArrayOf[@Foundation.NSString]) -> Unit
+pub fn SKPaymentTransactionObserver::payment_queue_removed_transactions(Self, SKPaymentQueue, @Foundation.NSArrayOf[SKPaymentTransaction]) -> Unit
+pub fn SKPaymentTransactionObserver::payment_queue_restore_completed_transactions_failed_with_error(Self, SKPaymentQueue, @Foundation.NSError) -> Unit
+pub fn SKPaymentTransactionObserver::payment_queue_restore_completed_transactions_finished(Self, SKPaymentQueue) -> Unit
+pub fn SKPaymentTransactionObserver::payment_queue_should_add_store_payment(Self, SKPaymentQueue, SKPayment, for_product~ : SKProduct) -> Bool
+pub fn SKPaymentTransactionObserver::payment_queue_updated_downloads(Self, SKPaymentQueue, @Foundation.NSArrayOf[SKDownload]) -> Unit
+pub fn SKPaymentTransactionObserver::payment_queue_updated_transactions(Self, SKPaymentQueue, @Foundation.NSArrayOf[SKPaymentTransaction]) -> Unit
+pub fn SKPaymentTransactionObserver::static_class() -> @Objc2Runtime.Class?
+pub fn SKPaymentTransactionObserver::tap(Self, (Self) -> Unit) -> Self
+pub fn SKPaymentTransactionObserver::to_string(Self) -> String
+pub impl Eq for SKPaymentTransactionObserver
+pub impl Hash for SKPaymentTransactionObserver
+pub impl Show for SKPaymentTransactionObserver
+pub impl @Objc2Runtime.ObjCObject for SKPaymentTransactionObserver
+pub impl IsSKPaymentTransactionObserver for SKPaymentTransactionObserver
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct SKPaymentTransactionState(Int64)
+pub fn SKPaymentTransactionState::compare(Self, Self) -> Int32
+pub fn SKPaymentTransactionState::deferred() -> Self
+pub fn SKPaymentTransactionState::equal(Self, Self) -> Bool
+pub fn SKPaymentTransactionState::failed() -> Self
+pub fn SKPaymentTransactionState::from_raw(Int64) -> Self
+pub fn SKPaymentTransactionState::hash(Self) -> Int32
+pub fn SKPaymentTransactionState::hash_combine(Self, Hasher) -> Unit
+pub fn SKPaymentTransactionState::not_equal(Self, Self) -> Bool
+pub fn SKPaymentTransactionState::op_ge(Self, Self) -> Bool
+pub fn SKPaymentTransactionState::op_gt(Self, Self) -> Bool
+pub fn SKPaymentTransactionState::op_le(Self, Self) -> Bool
+pub fn SKPaymentTransactionState::op_lt(Self, Self) -> Bool
+pub fn SKPaymentTransactionState::output(Self, &Logger) -> Unit
+pub fn SKPaymentTransactionState::purchased() -> Self
+pub fn SKPaymentTransactionState::purchasing() -> Self
+pub fn SKPaymentTransactionState::restored() -> Self
+pub fn SKPaymentTransactionState::to_raw(Self) -> Int64
+pub fn SKPaymentTransactionState::to_repr(Self) -> @debug.Repr
+pub fn SKPaymentTransactionState::to_string(Self) -> String
+pub impl Show for SKPaymentTransactionState
+pub impl @Objc2Runtime.CEnum for SKPaymentTransactionState
+
+pub struct SKProduct(@Objc2Runtime.Object)
+pub fn SKProduct::access_instance_variables_directly() -> Bool
+pub fn SKProduct::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SKProduct::alloc() -> Self
+pub fn SKProduct::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SKProduct::as_object(Self) -> @Objc2Runtime.Object
+pub fn SKProduct::as_skproduct(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SKProduct::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SKProduct::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SKProduct::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SKProduct::cast(S) -> Self?
+pub fn SKProduct::class() -> @Objc2Runtime.Class
+pub fn SKProduct::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SKProduct::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SKProduct::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SKProduct::content_lengths(Self) -> @Foundation.NSArrayOf[@Foundation.NSNumber]
+pub fn SKProduct::content_version(Self) -> String
+pub fn SKProduct::debug_description() -> String?
+pub fn SKProduct::description() -> String?
+pub fn SKProduct::discounts(Self) -> @Foundation.NSArrayOf[SKProductDiscount]
+pub fn SKProduct::download_content_lengths(Self) -> @Foundation.NSArrayOf[@Foundation.NSNumber]
+pub fn SKProduct::download_content_version(Self) -> String
+pub fn SKProduct::downloadable(Self) -> Bool
+pub fn SKProduct::equal(Self, Self) -> Bool
+pub fn SKProduct::from_object(@Objc2Runtime.Object) -> Self
+pub fn SKProduct::hash() -> UInt64
+pub fn SKProduct::hash_combine(Self, Hasher) -> Unit
+pub fn SKProduct::init(Self) -> Self
+pub fn SKProduct::initialize() -> Unit
+pub fn SKProduct::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SKProduct::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SKProduct::introductory_price(Self) -> SKProductDiscount?
+pub fn SKProduct::is_downloadable(Self) -> Bool
+pub fn SKProduct::is_family_shareable(Self) -> Bool
+pub fn SKProduct::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SKProduct::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SKProduct::load() -> Unit
+pub fn SKProduct::localized_description(Self) -> String
+pub fn SKProduct::localized_title(Self) -> String
+pub fn SKProduct::new() -> Self
+pub fn SKProduct::not_equal(Self, Self) -> Bool
+pub fn SKProduct::output(Self, &Logger) -> Unit
+pub fn SKProduct::price(Self) -> @Foundation.NSDecimalNumber
+pub fn SKProduct::price_locale(Self) -> @Foundation.NSLocale
+pub fn SKProduct::product_identifier(Self) -> String
+pub fn SKProduct::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SKProduct::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] SKProduct::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SKProduct::set_version(Int64) -> Unit
+pub fn SKProduct::static_class() -> @Objc2Runtime.Class?
+pub fn SKProduct::subscription_group_identifier(Self) -> String?
+pub fn SKProduct::subscription_period(Self) -> SKProductSubscriptionPeriod?
+pub fn SKProduct::superclass() -> @Objc2Runtime.Class
+pub fn SKProduct::tap(Self, (Self) -> Unit) -> Self
+pub fn SKProduct::to_string(Self) -> String
+pub fn SKProduct::use_stored_accessor() -> Bool
+pub fn SKProduct::version() -> Int64
+pub impl Eq for SKProduct
+pub impl Hash for SKProduct
+pub impl Show for SKProduct
+pub impl @Foundation.IsNSObject for SKProduct
+pub impl @Objc2Runtime.ObjCObject for SKProduct
+pub impl IsSKProduct for SKProduct
+
+pub struct SKProductDiscount(@Objc2Runtime.Object)
+pub fn SKProductDiscount::access_instance_variables_directly() -> Bool
+pub fn SKProductDiscount::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SKProductDiscount::alloc() -> Self
+pub fn SKProductDiscount::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SKProductDiscount::as_object(Self) -> @Objc2Runtime.Object
+pub fn SKProductDiscount::as_skproductdiscount(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SKProductDiscount::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SKProductDiscount::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SKProductDiscount::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SKProductDiscount::cast(S) -> Self?
+pub fn SKProductDiscount::class() -> @Objc2Runtime.Class
+pub fn SKProductDiscount::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SKProductDiscount::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SKProductDiscount::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SKProductDiscount::debug_description() -> String?
+pub fn SKProductDiscount::description() -> String?
+pub fn SKProductDiscount::equal(Self, Self) -> Bool
+pub fn SKProductDiscount::from_object(@Objc2Runtime.Object) -> Self
+pub fn SKProductDiscount::hash() -> UInt64
+pub fn SKProductDiscount::hash_combine(Self, Hasher) -> Unit
+pub fn SKProductDiscount::identifier(Self) -> String?
+pub fn SKProductDiscount::init(Self) -> Self
+pub fn SKProductDiscount::initialize() -> Unit
+pub fn SKProductDiscount::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SKProductDiscount::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SKProductDiscount::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SKProductDiscount::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SKProductDiscount::load() -> Unit
+pub fn SKProductDiscount::new() -> Self
+pub fn SKProductDiscount::not_equal(Self, Self) -> Bool
+pub fn SKProductDiscount::number_of_periods(Self) -> UInt64
+pub fn SKProductDiscount::output(Self, &Logger) -> Unit
+pub fn SKProductDiscount::payment_mode(Self) -> SKProductDiscountPaymentMode
+pub fn SKProductDiscount::price(Self) -> @Foundation.NSDecimalNumber
+pub fn SKProductDiscount::price_locale(Self) -> @Foundation.NSLocale
+pub fn SKProductDiscount::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SKProductDiscount::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] SKProductDiscount::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SKProductDiscount::set_version(Int64) -> Unit
+pub fn SKProductDiscount::static_class() -> @Objc2Runtime.Class?
+pub fn SKProductDiscount::subscription_period(Self) -> SKProductSubscriptionPeriod
+pub fn SKProductDiscount::superclass() -> @Objc2Runtime.Class
+pub fn SKProductDiscount::tap(Self, (Self) -> Unit) -> Self
+pub fn SKProductDiscount::to_string(Self) -> String
+pub fn SKProductDiscount::type_(Self) -> SKProductDiscountType
+pub fn SKProductDiscount::use_stored_accessor() -> Bool
+pub fn SKProductDiscount::version() -> Int64
+pub impl Eq for SKProductDiscount
+pub impl Hash for SKProductDiscount
+pub impl Show for SKProductDiscount
+pub impl @Foundation.IsNSObject for SKProductDiscount
+pub impl @Objc2Runtime.ObjCObject for SKProductDiscount
+pub impl IsSKProductDiscount for SKProductDiscount
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct SKProductDiscountPaymentMode(UInt64)
+pub fn SKProductDiscountPaymentMode::compare(Self, Self) -> Int32
+pub fn SKProductDiscountPaymentMode::equal(Self, Self) -> Bool
+pub fn SKProductDiscountPaymentMode::free_trial() -> Self
+pub fn SKProductDiscountPaymentMode::from_raw(Int64) -> Self
+pub fn SKProductDiscountPaymentMode::hash(Self) -> Int32
+pub fn SKProductDiscountPaymentMode::hash_combine(Self, Hasher) -> Unit
+pub fn SKProductDiscountPaymentMode::not_equal(Self, Self) -> Bool
+pub fn SKProductDiscountPaymentMode::op_ge(Self, Self) -> Bool
+pub fn SKProductDiscountPaymentMode::op_gt(Self, Self) -> Bool
+pub fn SKProductDiscountPaymentMode::op_le(Self, Self) -> Bool
+pub fn SKProductDiscountPaymentMode::op_lt(Self, Self) -> Bool
+pub fn SKProductDiscountPaymentMode::output(Self, &Logger) -> Unit
+pub fn SKProductDiscountPaymentMode::pay_as_you_go() -> Self
+pub fn SKProductDiscountPaymentMode::pay_up_front() -> Self
+pub fn SKProductDiscountPaymentMode::to_raw(Self) -> Int64
+pub fn SKProductDiscountPaymentMode::to_repr(Self) -> @debug.Repr
+pub fn SKProductDiscountPaymentMode::to_string(Self) -> String
+pub impl Show for SKProductDiscountPaymentMode
+pub impl @Objc2Runtime.CEnum for SKProductDiscountPaymentMode
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct SKProductDiscountType(UInt64)
+pub fn SKProductDiscountType::compare(Self, Self) -> Int32
+pub fn SKProductDiscountType::equal(Self, Self) -> Bool
+pub fn SKProductDiscountType::from_raw(Int64) -> Self
+pub fn SKProductDiscountType::hash(Self) -> Int32
+pub fn SKProductDiscountType::hash_combine(Self, Hasher) -> Unit
+pub fn SKProductDiscountType::introductory() -> Self
+pub fn SKProductDiscountType::not_equal(Self, Self) -> Bool
+pub fn SKProductDiscountType::op_ge(Self, Self) -> Bool
+pub fn SKProductDiscountType::op_gt(Self, Self) -> Bool
+pub fn SKProductDiscountType::op_le(Self, Self) -> Bool
+pub fn SKProductDiscountType::op_lt(Self, Self) -> Bool
+pub fn SKProductDiscountType::output(Self, &Logger) -> Unit
+pub fn SKProductDiscountType::subscription() -> Self
+pub fn SKProductDiscountType::to_raw(Self) -> Int64
+pub fn SKProductDiscountType::to_repr(Self) -> @debug.Repr
+pub fn SKProductDiscountType::to_string(Self) -> String
+pub impl Show for SKProductDiscountType
+pub impl @Objc2Runtime.CEnum for SKProductDiscountType
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct SKProductPeriodUnit(UInt64)
+pub fn SKProductPeriodUnit::compare(Self, Self) -> Int32
+pub fn SKProductPeriodUnit::day() -> Self
+pub fn SKProductPeriodUnit::equal(Self, Self) -> Bool
+pub fn SKProductPeriodUnit::from_raw(Int64) -> Self
+pub fn SKProductPeriodUnit::hash(Self) -> Int32
+pub fn SKProductPeriodUnit::hash_combine(Self, Hasher) -> Unit
+pub fn SKProductPeriodUnit::month() -> Self
+pub fn SKProductPeriodUnit::not_equal(Self, Self) -> Bool
+pub fn SKProductPeriodUnit::op_ge(Self, Self) -> Bool
+pub fn SKProductPeriodUnit::op_gt(Self, Self) -> Bool
+pub fn SKProductPeriodUnit::op_le(Self, Self) -> Bool
+pub fn SKProductPeriodUnit::op_lt(Self, Self) -> Bool
+pub fn SKProductPeriodUnit::output(Self, &Logger) -> Unit
+pub fn SKProductPeriodUnit::to_raw(Self) -> Int64
+pub fn SKProductPeriodUnit::to_repr(Self) -> @debug.Repr
+pub fn SKProductPeriodUnit::to_string(Self) -> String
+pub fn SKProductPeriodUnit::week() -> Self
+pub fn SKProductPeriodUnit::year() -> Self
+pub impl Show for SKProductPeriodUnit
+pub impl @Objc2Runtime.CEnum for SKProductPeriodUnit
+
+pub struct SKProductStorePromotionController(@Objc2Runtime.Object)
+pub fn SKProductStorePromotionController::access_instance_variables_directly() -> Bool
+pub fn SKProductStorePromotionController::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SKProductStorePromotionController::alloc() -> Self
+pub fn SKProductStorePromotionController::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SKProductStorePromotionController::as_object(Self) -> @Objc2Runtime.Object
+pub fn SKProductStorePromotionController::as_skproductstorepromotioncontroller(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SKProductStorePromotionController::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SKProductStorePromotionController::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SKProductStorePromotionController::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SKProductStorePromotionController::cast(S) -> Self?
+pub fn SKProductStorePromotionController::class() -> @Objc2Runtime.Class
+pub fn SKProductStorePromotionController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SKProductStorePromotionController::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SKProductStorePromotionController::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SKProductStorePromotionController::debug_description() -> String?
+pub fn SKProductStorePromotionController::default_controller() -> Self
+pub fn SKProductStorePromotionController::description() -> String?
+pub fn SKProductStorePromotionController::equal(Self, Self) -> Bool
+pub fn SKProductStorePromotionController::fetch_store_promotion_order(Self, (@Foundation.NSArray, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn SKProductStorePromotionController::fetch_store_promotion_order_async(Self) -> @Foundation.NSArray? raise @Objc2Runtime.CocoaError
+pub fn SKProductStorePromotionController::fetch_store_promotion_order_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn SKProductStorePromotionController::fetch_store_promotion_visibility_for_product(Self, SKProduct, (SKProductStorePromotionVisibility, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn SKProductStorePromotionController::fetch_store_promotion_visibility_for_product_async(Self, SKProduct) -> Int64 raise @Objc2Runtime.CocoaError
+pub fn SKProductStorePromotionController::fetch_store_promotion_visibility_for_product_raw(Self, SKProduct, @Objc2Runtime.Block) -> Unit
+pub fn SKProductStorePromotionController::from_object(@Objc2Runtime.Object) -> Self
+pub fn SKProductStorePromotionController::hash() -> UInt64
+pub fn SKProductStorePromotionController::hash_combine(Self, Hasher) -> Unit
+pub fn SKProductStorePromotionController::init(Self) -> Self
+pub fn SKProductStorePromotionController::initialize() -> Unit
+pub fn SKProductStorePromotionController::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SKProductStorePromotionController::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SKProductStorePromotionController::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SKProductStorePromotionController::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SKProductStorePromotionController::load() -> Unit
+pub fn SKProductStorePromotionController::new() -> Self
+pub fn SKProductStorePromotionController::not_equal(Self, Self) -> Bool
+pub fn SKProductStorePromotionController::output(Self, &Logger) -> Unit
+pub fn SKProductStorePromotionController::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SKProductStorePromotionController::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] SKProductStorePromotionController::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SKProductStorePromotionController::set_version(Int64) -> Unit
+pub fn SKProductStorePromotionController::static_class() -> @Objc2Runtime.Class?
+pub fn SKProductStorePromotionController::superclass() -> @Objc2Runtime.Class
+pub fn SKProductStorePromotionController::tap(Self, (Self) -> Unit) -> Self
+pub fn SKProductStorePromotionController::to_string(Self) -> String
+pub fn SKProductStorePromotionController::update_store_promotion_order(Self, @Foundation.NSArrayOf[SKProduct], (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn SKProductStorePromotionController::update_store_promotion_order_async(Self, @Foundation.NSArrayOf[SKProduct]) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SKProductStorePromotionController::update_store_promotion_order_raw(Self, @Foundation.NSArrayOf[SKProduct], @Objc2Runtime.Block) -> Unit
+pub fn SKProductStorePromotionController::update_store_promotion_visibility(Self, SKProductStorePromotionVisibility, for_product~ : SKProduct, completion_handler~ : (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn SKProductStorePromotionController::update_store_promotion_visibility_async(Self, SKProductStorePromotionVisibility, for_product~ : SKProduct) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SKProductStorePromotionController::update_store_promotion_visibility_raw(Self, SKProductStorePromotionVisibility, for_product~ : SKProduct, completion_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn SKProductStorePromotionController::use_stored_accessor() -> Bool
+pub fn SKProductStorePromotionController::version() -> Int64
+pub impl Eq for SKProductStorePromotionController
+pub impl Hash for SKProductStorePromotionController
+pub impl Show for SKProductStorePromotionController
+pub impl @Foundation.IsNSObject for SKProductStorePromotionController
+pub impl @Objc2Runtime.ObjCObject for SKProductStorePromotionController
+pub impl IsSKProductStorePromotionController for SKProductStorePromotionController
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct SKProductStorePromotionVisibility(Int64)
+pub fn SKProductStorePromotionVisibility::compare(Self, Self) -> Int32
+pub fn SKProductStorePromotionVisibility::default() -> Self
+pub fn SKProductStorePromotionVisibility::equal(Self, Self) -> Bool
+pub fn SKProductStorePromotionVisibility::from_raw(Int64) -> Self
+pub fn SKProductStorePromotionVisibility::hash(Self) -> Int32
+pub fn SKProductStorePromotionVisibility::hash_combine(Self, Hasher) -> Unit
+pub fn SKProductStorePromotionVisibility::hide() -> Self
+pub fn SKProductStorePromotionVisibility::not_equal(Self, Self) -> Bool
+pub fn SKProductStorePromotionVisibility::op_ge(Self, Self) -> Bool
+pub fn SKProductStorePromotionVisibility::op_gt(Self, Self) -> Bool
+pub fn SKProductStorePromotionVisibility::op_le(Self, Self) -> Bool
+pub fn SKProductStorePromotionVisibility::op_lt(Self, Self) -> Bool
+pub fn SKProductStorePromotionVisibility::output(Self, &Logger) -> Unit
+pub fn SKProductStorePromotionVisibility::show() -> Self
+pub fn SKProductStorePromotionVisibility::to_raw(Self) -> Int64
+pub fn SKProductStorePromotionVisibility::to_repr(Self) -> @debug.Repr
+pub fn SKProductStorePromotionVisibility::to_string(Self) -> String
+pub impl Show for SKProductStorePromotionVisibility
+pub impl @Objc2Runtime.CEnum for SKProductStorePromotionVisibility
+
+pub struct SKProductSubscriptionPeriod(@Objc2Runtime.Object)
+pub fn SKProductSubscriptionPeriod::access_instance_variables_directly() -> Bool
+pub fn SKProductSubscriptionPeriod::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SKProductSubscriptionPeriod::alloc() -> Self
+pub fn SKProductSubscriptionPeriod::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SKProductSubscriptionPeriod::as_object(Self) -> @Objc2Runtime.Object
+pub fn SKProductSubscriptionPeriod::as_skproductsubscriptionperiod(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SKProductSubscriptionPeriod::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SKProductSubscriptionPeriod::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SKProductSubscriptionPeriod::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SKProductSubscriptionPeriod::cast(S) -> Self?
+pub fn SKProductSubscriptionPeriod::class() -> @Objc2Runtime.Class
+pub fn SKProductSubscriptionPeriod::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SKProductSubscriptionPeriod::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SKProductSubscriptionPeriod::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SKProductSubscriptionPeriod::debug_description() -> String?
+pub fn SKProductSubscriptionPeriod::description() -> String?
+pub fn SKProductSubscriptionPeriod::equal(Self, Self) -> Bool
+pub fn SKProductSubscriptionPeriod::from_object(@Objc2Runtime.Object) -> Self
+pub fn SKProductSubscriptionPeriod::hash() -> UInt64
+pub fn SKProductSubscriptionPeriod::hash_combine(Self, Hasher) -> Unit
+pub fn SKProductSubscriptionPeriod::init(Self) -> Self
+pub fn SKProductSubscriptionPeriod::initialize() -> Unit
+pub fn SKProductSubscriptionPeriod::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SKProductSubscriptionPeriod::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SKProductSubscriptionPeriod::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SKProductSubscriptionPeriod::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SKProductSubscriptionPeriod::load() -> Unit
+pub fn SKProductSubscriptionPeriod::new() -> Self
+pub fn SKProductSubscriptionPeriod::not_equal(Self, Self) -> Bool
+pub fn SKProductSubscriptionPeriod::number_of_units(Self) -> UInt64
+pub fn SKProductSubscriptionPeriod::output(Self, &Logger) -> Unit
+pub fn SKProductSubscriptionPeriod::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SKProductSubscriptionPeriod::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] SKProductSubscriptionPeriod::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SKProductSubscriptionPeriod::set_version(Int64) -> Unit
+pub fn SKProductSubscriptionPeriod::static_class() -> @Objc2Runtime.Class?
+pub fn SKProductSubscriptionPeriod::superclass() -> @Objc2Runtime.Class
+pub fn SKProductSubscriptionPeriod::tap(Self, (Self) -> Unit) -> Self
+pub fn SKProductSubscriptionPeriod::to_string(Self) -> String
+pub fn SKProductSubscriptionPeriod::unit(Self) -> SKProductPeriodUnit
+pub fn SKProductSubscriptionPeriod::use_stored_accessor() -> Bool
+pub fn SKProductSubscriptionPeriod::version() -> Int64
+pub impl Eq for SKProductSubscriptionPeriod
+pub impl Hash for SKProductSubscriptionPeriod
+pub impl Show for SKProductSubscriptionPeriod
+pub impl @Foundation.IsNSObject for SKProductSubscriptionPeriod
+pub impl @Objc2Runtime.ObjCObject for SKProductSubscriptionPeriod
+pub impl IsSKProductSubscriptionPeriod for SKProductSubscriptionPeriod
+
+pub struct SKProductsRequest(@Objc2Runtime.Object)
+pub fn SKProductsRequest::access_instance_variables_directly() -> Bool
+pub fn SKProductsRequest::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SKProductsRequest::alloc() -> Self
+pub fn SKProductsRequest::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SKProductsRequest::as_object(Self) -> @Objc2Runtime.Object
+pub fn SKProductsRequest::as_skproductsrequest(Self) -> Self
+pub fn SKProductsRequest::as_skrequest(Self) -> SKRequest
+pub fn[S : @Foundation.ToNSString] SKProductsRequest::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SKProductsRequest::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SKProductsRequest::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SKProductsRequest::cast(S) -> Self?
+pub fn SKProductsRequest::class() -> @Objc2Runtime.Class
+pub fn SKProductsRequest::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SKProductsRequest::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SKProductsRequest::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SKProductsRequest::debug_description() -> String?
+pub fn SKProductsRequest::delegate(Self) -> SKProductsRequestDelegate?
+pub fn SKProductsRequest::description() -> String?
+pub fn SKProductsRequest::equal(Self, Self) -> Bool
+pub fn SKProductsRequest::from_object(@Objc2Runtime.Object) -> Self
+pub fn SKProductsRequest::hash() -> UInt64
+pub fn SKProductsRequest::hash_combine(Self, Hasher) -> Unit
+pub fn SKProductsRequest::init(Self) -> Self
+pub fn SKProductsRequest::init_with_product_identifiers(Self, @Foundation.NSSetOf[@Foundation.NSString]) -> Self
+pub fn SKProductsRequest::initialize() -> Unit
+pub fn SKProductsRequest::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SKProductsRequest::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SKProductsRequest::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SKProductsRequest::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SKProductsRequest::load() -> Unit
+pub fn SKProductsRequest::new() -> Self
+pub fn SKProductsRequest::new_with_product_identifiers(@Foundation.NSSetOf[@Foundation.NSString]) -> Self
+pub fn SKProductsRequest::not_equal(Self, Self) -> Bool
+pub fn SKProductsRequest::output(Self, &Logger) -> Unit
+pub fn SKProductsRequest::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SKProductsRequest::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn SKProductsRequest::set_delegate(Self, SKProductsRequestDelegate?) -> Unit
+pub fn[S : @Foundation.ToNSString] SKProductsRequest::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SKProductsRequest::set_version(Int64) -> Unit
+pub fn SKProductsRequest::static_class() -> @Objc2Runtime.Class?
+pub fn SKProductsRequest::superclass() -> @Objc2Runtime.Class
+pub fn SKProductsRequest::tap(Self, (Self) -> Unit) -> Self
+pub fn SKProductsRequest::to_string(Self) -> String
+pub fn SKProductsRequest::use_stored_accessor() -> Bool
+pub fn SKProductsRequest::version() -> Int64
+pub impl Eq for SKProductsRequest
+pub impl Hash for SKProductsRequest
+pub impl Show for SKProductsRequest
+pub impl @Foundation.IsNSObject for SKProductsRequest
+pub impl @Objc2Runtime.ObjCObject for SKProductsRequest
+pub impl IsSKProductsRequest for SKProductsRequest
+pub impl IsSKRequest for SKProductsRequest
+
+pub struct SKProductsRequestDelegate(@Objc2Runtime.Object)
+pub fn SKProductsRequestDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SKProductsRequestDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn SKProductsRequestDelegate::as_skproductsrequestdelegate(Self) -> Self
+pub fn SKProductsRequestDelegate::as_skrequestdelegate(Self) -> SKRequestDelegate
+pub fn[S : @Objc2Runtime.ObjCObject] SKProductsRequestDelegate::cast(S) -> Self?
+pub fn SKProductsRequestDelegate::equal(Self, Self) -> Bool
+pub fn SKProductsRequestDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn SKProductsRequestDelegate::hash(Self) -> Int32
+pub fn SKProductsRequestDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn SKProductsRequestDelegate::not_equal(Self, Self) -> Bool
+pub fn SKProductsRequestDelegate::on_did_receive_response(@Objc2Runtime.ClassDecl, (Self, SKProductsRequest, SKProductsResponse) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn SKProductsRequestDelegate::output(Self, &Logger) -> Unit
+pub fn SKProductsRequestDelegate::products_request(Self, SKProductsRequest, did_receive_response~ : SKProductsResponse) -> Unit
+pub fn SKProductsRequestDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn SKProductsRequestDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn SKProductsRequestDelegate::to_string(Self) -> String
+pub impl Eq for SKProductsRequestDelegate
+pub impl Hash for SKProductsRequestDelegate
+pub impl Show for SKProductsRequestDelegate
+pub impl @Objc2Runtime.ObjCObject for SKProductsRequestDelegate
+pub impl IsSKProductsRequestDelegate for SKProductsRequestDelegate
+
+pub struct SKProductsResponse(@Objc2Runtime.Object)
+pub fn SKProductsResponse::access_instance_variables_directly() -> Bool
+pub fn SKProductsResponse::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SKProductsResponse::alloc() -> Self
+pub fn SKProductsResponse::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SKProductsResponse::as_object(Self) -> @Objc2Runtime.Object
+pub fn SKProductsResponse::as_skproductsresponse(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SKProductsResponse::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SKProductsResponse::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SKProductsResponse::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SKProductsResponse::cast(S) -> Self?
+pub fn SKProductsResponse::class() -> @Objc2Runtime.Class
+pub fn SKProductsResponse::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SKProductsResponse::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SKProductsResponse::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SKProductsResponse::debug_description() -> String?
+pub fn SKProductsResponse::description() -> String?
+pub fn SKProductsResponse::equal(Self, Self) -> Bool
+pub fn SKProductsResponse::from_object(@Objc2Runtime.Object) -> Self
+pub fn SKProductsResponse::hash() -> UInt64
+pub fn SKProductsResponse::hash_combine(Self, Hasher) -> Unit
+pub fn SKProductsResponse::init(Self) -> Self
+pub fn SKProductsResponse::initialize() -> Unit
+pub fn SKProductsResponse::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SKProductsResponse::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SKProductsResponse::invalid_product_identifiers(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SKProductsResponse::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SKProductsResponse::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SKProductsResponse::load() -> Unit
+pub fn SKProductsResponse::new() -> Self
+pub fn SKProductsResponse::not_equal(Self, Self) -> Bool
+pub fn SKProductsResponse::output(Self, &Logger) -> Unit
+pub fn SKProductsResponse::products(Self) -> @Foundation.NSArrayOf[SKProduct]
+pub fn SKProductsResponse::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SKProductsResponse::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] SKProductsResponse::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SKProductsResponse::set_version(Int64) -> Unit
+pub fn SKProductsResponse::static_class() -> @Objc2Runtime.Class?
+pub fn SKProductsResponse::superclass() -> @Objc2Runtime.Class
+pub fn SKProductsResponse::tap(Self, (Self) -> Unit) -> Self
+pub fn SKProductsResponse::to_string(Self) -> String
+pub fn SKProductsResponse::use_stored_accessor() -> Bool
+pub fn SKProductsResponse::version() -> Int64
+pub impl Eq for SKProductsResponse
+pub impl Hash for SKProductsResponse
+pub impl Show for SKProductsResponse
+pub impl @Foundation.IsNSObject for SKProductsResponse
+pub impl @Objc2Runtime.ObjCObject for SKProductsResponse
+pub impl IsSKProductsResponse for SKProductsResponse
+
+pub struct SKReceiptRefreshRequest(@Objc2Runtime.Object)
+pub fn SKReceiptRefreshRequest::access_instance_variables_directly() -> Bool
+pub fn SKReceiptRefreshRequest::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SKReceiptRefreshRequest::alloc() -> Self
+pub fn SKReceiptRefreshRequest::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SKReceiptRefreshRequest::as_object(Self) -> @Objc2Runtime.Object
+pub fn SKReceiptRefreshRequest::as_skreceiptrefreshrequest(Self) -> Self
+pub fn SKReceiptRefreshRequest::as_skrequest(Self) -> SKRequest
+pub fn[S : @Foundation.ToNSString] SKReceiptRefreshRequest::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SKReceiptRefreshRequest::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SKReceiptRefreshRequest::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SKReceiptRefreshRequest::cast(S) -> Self?
+pub fn SKReceiptRefreshRequest::class() -> @Objc2Runtime.Class
+pub fn SKReceiptRefreshRequest::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SKReceiptRefreshRequest::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SKReceiptRefreshRequest::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SKReceiptRefreshRequest::debug_description() -> String?
+pub fn SKReceiptRefreshRequest::description() -> String?
+pub fn SKReceiptRefreshRequest::equal(Self, Self) -> Bool
+pub fn SKReceiptRefreshRequest::from_object(@Objc2Runtime.Object) -> Self
+pub fn SKReceiptRefreshRequest::hash() -> UInt64
+pub fn SKReceiptRefreshRequest::hash_combine(Self, Hasher) -> Unit
+pub fn SKReceiptRefreshRequest::init(Self) -> Self
+pub fn SKReceiptRefreshRequest::init_with_receipt_properties(Self, @Foundation.NSDictionary?) -> Self
+pub fn SKReceiptRefreshRequest::initialize() -> Unit
+pub fn SKReceiptRefreshRequest::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SKReceiptRefreshRequest::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SKReceiptRefreshRequest::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SKReceiptRefreshRequest::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SKReceiptRefreshRequest::load() -> Unit
+pub fn SKReceiptRefreshRequest::new() -> Self
+pub fn SKReceiptRefreshRequest::new_with_receipt_properties(@Foundation.NSDictionary?) -> Self
+pub fn SKReceiptRefreshRequest::not_equal(Self, Self) -> Bool
+pub fn SKReceiptRefreshRequest::output(Self, &Logger) -> Unit
+pub fn SKReceiptRefreshRequest::receipt_properties(Self) -> @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSObject]?
+pub fn SKReceiptRefreshRequest::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SKReceiptRefreshRequest::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] SKReceiptRefreshRequest::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SKReceiptRefreshRequest::set_version(Int64) -> Unit
+pub fn SKReceiptRefreshRequest::static_class() -> @Objc2Runtime.Class?
+pub fn SKReceiptRefreshRequest::superclass() -> @Objc2Runtime.Class
+pub fn SKReceiptRefreshRequest::tap(Self, (Self) -> Unit) -> Self
+pub fn SKReceiptRefreshRequest::to_string(Self) -> String
+pub fn SKReceiptRefreshRequest::use_stored_accessor() -> Bool
+pub fn SKReceiptRefreshRequest::version() -> Int64
+pub impl Eq for SKReceiptRefreshRequest
+pub impl Hash for SKReceiptRefreshRequest
+pub impl Show for SKReceiptRefreshRequest
+pub impl @Foundation.IsNSObject for SKReceiptRefreshRequest
+pub impl @Objc2Runtime.ObjCObject for SKReceiptRefreshRequest
+pub impl IsSKReceiptRefreshRequest for SKReceiptRefreshRequest
+pub impl IsSKRequest for SKReceiptRefreshRequest
+
+pub struct SKRequest(@Objc2Runtime.Object)
+pub fn SKRequest::access_instance_variables_directly() -> Bool
+pub fn SKRequest::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SKRequest::alloc() -> Self
+pub fn SKRequest::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SKRequest::as_object(Self) -> @Objc2Runtime.Object
+pub fn SKRequest::as_skrequest(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SKRequest::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SKRequest::cancel(Self) -> Unit
+pub fn SKRequest::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SKRequest::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SKRequest::cast(S) -> Self?
+pub fn SKRequest::class() -> @Objc2Runtime.Class
+pub fn SKRequest::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SKRequest::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SKRequest::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SKRequest::debug_description() -> String?
+pub fn SKRequest::delegate(Self) -> SKRequestDelegate?
+pub fn SKRequest::description() -> String?
+pub fn SKRequest::equal(Self, Self) -> Bool
+pub fn SKRequest::from_object(@Objc2Runtime.Object) -> Self
+pub fn SKRequest::hash() -> UInt64
+pub fn SKRequest::hash_combine(Self, Hasher) -> Unit
+pub fn SKRequest::init(Self) -> Self
+pub fn SKRequest::initialize() -> Unit
+pub fn SKRequest::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SKRequest::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SKRequest::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SKRequest::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SKRequest::load() -> Unit
+pub fn SKRequest::new() -> Self
+pub fn SKRequest::not_equal(Self, Self) -> Bool
+pub fn SKRequest::output(Self, &Logger) -> Unit
+pub fn SKRequest::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SKRequest::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn SKRequest::set_delegate(Self, SKRequestDelegate?) -> Unit
+pub fn[S : @Foundation.ToNSString] SKRequest::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SKRequest::set_version(Int64) -> Unit
+pub fn SKRequest::start(Self) -> Unit
+pub fn SKRequest::static_class() -> @Objc2Runtime.Class?
+pub fn SKRequest::superclass() -> @Objc2Runtime.Class
+pub fn SKRequest::tap(Self, (Self) -> Unit) -> Self
+pub fn SKRequest::to_string(Self) -> String
+pub fn SKRequest::use_stored_accessor() -> Bool
+pub fn SKRequest::version() -> Int64
+pub impl Eq for SKRequest
+pub impl Hash for SKRequest
+pub impl Show for SKRequest
+pub impl @Foundation.IsNSObject for SKRequest
+pub impl @Objc2Runtime.ObjCObject for SKRequest
+pub impl IsSKRequest for SKRequest
+
+pub struct SKRequestDelegate(@Objc2Runtime.Object)
+pub fn SKRequestDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SKRequestDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn SKRequestDelegate::as_skrequestdelegate(Self) -> Self
+pub fn[S : @Objc2Runtime.ObjCObject] SKRequestDelegate::cast(S) -> Self?
+pub fn SKRequestDelegate::equal(Self, Self) -> Bool
+pub fn SKRequestDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn SKRequestDelegate::hash(Self) -> Int32
+pub fn SKRequestDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn SKRequestDelegate::not_equal(Self, Self) -> Bool
+pub fn SKRequestDelegate::on_did_fail_with_error(@Objc2Runtime.ClassDecl, (Self, SKRequest, @Foundation.NSError) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn SKRequestDelegate::on_request_did_finish(@Objc2Runtime.ClassDecl, (Self, SKRequest) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn SKRequestDelegate::output(Self, &Logger) -> Unit
+pub fn SKRequestDelegate::request(Self, SKRequest, did_fail_with_error~ : @Foundation.NSError) -> Unit
+pub fn SKRequestDelegate::request_did_finish(Self, SKRequest) -> Unit
+pub fn SKRequestDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn SKRequestDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn SKRequestDelegate::to_string(Self) -> String
+pub impl Eq for SKRequestDelegate
+pub impl Hash for SKRequestDelegate
+pub impl Show for SKRequestDelegate
+pub impl @Objc2Runtime.ObjCObject for SKRequestDelegate
+pub impl IsSKRequestDelegate for SKRequestDelegate
+
+pub struct SKStoreProductViewController(@Objc2Runtime.Object)
+pub fn SKStoreProductViewController::access_instance_variables_directly() -> Bool
+pub fn SKStoreProductViewController::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SKStoreProductViewController::alloc() -> Self
+pub fn SKStoreProductViewController::alloc_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn[S : @Foundation.ToNSString] SKStoreProductViewController::allowed_classes_for_restorable_state_key_path(S) -> @Foundation.NSArray
+pub fn SKStoreProductViewController::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SKStoreProductViewController::as_nsresponder(Self) -> @AppKit.NSResponder
+pub fn SKStoreProductViewController::as_nsviewcontroller(Self) -> @AppKit.NSViewController
+pub fn SKStoreProductViewController::as_object(Self) -> @Objc2Runtime.Object
+pub fn SKStoreProductViewController::as_skstoreproductviewcontroller(Self) -> Self
+pub fn SKStoreProductViewController::as_uiresponder(Self) -> @UIKit.UIResponder
+pub fn SKStoreProductViewController::as_uiviewcontroller(Self) -> @UIKit.UIViewController
+pub fn[S : @Foundation.ToNSString] SKStoreProductViewController::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SKStoreProductViewController::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SKStoreProductViewController::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SKStoreProductViewController::cast(S) -> Self?
+pub fn SKStoreProductViewController::class() -> @Objc2Runtime.Class
+pub fn SKStoreProductViewController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SKStoreProductViewController::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SKStoreProductViewController::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SKStoreProductViewController::debug_description() -> String?
+pub fn SKStoreProductViewController::delegate(Self) -> SKStoreProductViewControllerDelegate?
+pub fn SKStoreProductViewController::description() -> String?
+pub fn SKStoreProductViewController::equal(Self, Self) -> Bool
+pub fn SKStoreProductViewController::from_object(@Objc2Runtime.Object) -> Self
+pub fn SKStoreProductViewController::hash() -> UInt64
+pub fn SKStoreProductViewController::hash_combine(Self, Hasher) -> Unit
+pub fn SKStoreProductViewController::init(Self) -> Self
+pub fn SKStoreProductViewController::init_with_coder(Self, @Foundation.NSCoder) -> Self?
+pub fn SKStoreProductViewController::init_with_nib_name(Self, nib_name_or_nil? : @Foundation.NSString, bundle? : @Foundation.NSBundle) -> Self
+pub fn SKStoreProductViewController::initialize() -> Unit
+pub fn SKStoreProductViewController::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SKStoreProductViewController::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SKStoreProductViewController::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SKStoreProductViewController::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SKStoreProductViewController::load() -> Unit
+pub fn SKStoreProductViewController::load_product_with_parameters(Self, @Foundation.NSDictionary, (Bool, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn SKStoreProductViewController::load_product_with_parameters_async(Self, @Foundation.NSDictionary) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SKStoreProductViewController::load_product_with_parameters_impression(Self, @Foundation.NSDictionary, SKAdImpression, (Bool, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn SKStoreProductViewController::load_product_with_parameters_impression_async(Self, @Foundation.NSDictionary, SKAdImpression) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SKStoreProductViewController::load_product_with_parameters_impression_raw(Self, @Foundation.NSDictionary, SKAdImpression, @Objc2Runtime.Block) -> Unit
+pub fn SKStoreProductViewController::load_product_with_parameters_raw(Self, @Foundation.NSDictionary, @Objc2Runtime.Block) -> Unit
+pub fn SKStoreProductViewController::mtm(Self) -> @Objc2Runtime.MainThreadMarker
+pub fn SKStoreProductViewController::new() -> Self
+pub fn SKStoreProductViewController::new_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn SKStoreProductViewController::new_with_coder(@Foundation.NSCoder) -> Self?
+pub fn SKStoreProductViewController::new_with_nib_name(nib_name_or_nil? : @Foundation.NSString, bundle? : @Foundation.NSBundle) -> Self
+pub fn SKStoreProductViewController::not_equal(Self, Self) -> Bool
+pub fn SKStoreProductViewController::output(Self, &Logger) -> Unit
+pub fn SKStoreProductViewController::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SKStoreProductViewController::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn SKStoreProductViewController::restorable_state_key_paths() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SKStoreProductViewController::set_delegate(Self, SKStoreProductViewControllerDelegate?) -> Unit
+pub fn[S : @Foundation.ToNSString] SKStoreProductViewController::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SKStoreProductViewController::set_version(Int64) -> Unit
+pub fn SKStoreProductViewController::static_class() -> @Objc2Runtime.Class?
+pub fn SKStoreProductViewController::superclass() -> @Objc2Runtime.Class
+pub fn SKStoreProductViewController::tap(Self, (Self) -> Unit) -> Self
+pub fn SKStoreProductViewController::to_string(Self) -> String
+pub fn SKStoreProductViewController::use_stored_accessor() -> Bool
+pub fn SKStoreProductViewController::version() -> Int64
+pub impl Eq for SKStoreProductViewController
+pub impl Hash for SKStoreProductViewController
+pub impl Show for SKStoreProductViewController
+pub impl @AppKit.IsNSResponder for SKStoreProductViewController
+pub impl @AppKit.IsNSViewController for SKStoreProductViewController
+pub impl @Foundation.IsNSObject for SKStoreProductViewController
+pub impl @Objc2Runtime.MainThreadOnly for SKStoreProductViewController
+pub impl @Objc2Runtime.ObjCObject for SKStoreProductViewController
+pub impl IsSKStoreProductViewController for SKStoreProductViewController
+
+pub struct SKStoreProductViewControllerDelegate(@Objc2Runtime.Object)
+pub fn SKStoreProductViewControllerDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SKStoreProductViewControllerDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn SKStoreProductViewControllerDelegate::as_skstoreproductviewcontrollerdelegate(Self) -> Self
+pub fn[S : @Objc2Runtime.ObjCObject] SKStoreProductViewControllerDelegate::cast(S) -> Self?
+pub fn SKStoreProductViewControllerDelegate::equal(Self, Self) -> Bool
+pub fn SKStoreProductViewControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn SKStoreProductViewControllerDelegate::hash(Self) -> Int32
+pub fn SKStoreProductViewControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn SKStoreProductViewControllerDelegate::not_equal(Self, Self) -> Bool
+pub fn SKStoreProductViewControllerDelegate::on_product_view_controller_did_finish(@Objc2Runtime.ClassDecl, (Self, SKStoreProductViewController) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn SKStoreProductViewControllerDelegate::output(Self, &Logger) -> Unit
+pub fn SKStoreProductViewControllerDelegate::product_view_controller_did_finish(Self, SKStoreProductViewController) -> Unit
+pub fn SKStoreProductViewControllerDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn SKStoreProductViewControllerDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn SKStoreProductViewControllerDelegate::to_string(Self) -> String
+pub impl Eq for SKStoreProductViewControllerDelegate
+pub impl Hash for SKStoreProductViewControllerDelegate
+pub impl Show for SKStoreProductViewControllerDelegate
+pub impl @Objc2Runtime.ObjCObject for SKStoreProductViewControllerDelegate
+pub impl IsSKStoreProductViewControllerDelegate for SKStoreProductViewControllerDelegate
+
+pub struct SKStoreReviewController(@Objc2Runtime.Object)
+pub fn SKStoreReviewController::access_instance_variables_directly() -> Bool
+pub fn SKStoreReviewController::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SKStoreReviewController::alloc() -> Self
+pub fn SKStoreReviewController::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SKStoreReviewController::as_object(Self) -> @Objc2Runtime.Object
+pub fn SKStoreReviewController::as_skstorereviewcontroller(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SKStoreReviewController::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SKStoreReviewController::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SKStoreReviewController::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SKStoreReviewController::cast(S) -> Self?
+pub fn SKStoreReviewController::class() -> @Objc2Runtime.Class
+pub fn SKStoreReviewController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SKStoreReviewController::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SKStoreReviewController::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SKStoreReviewController::debug_description() -> String?
+pub fn SKStoreReviewController::description() -> String?
+pub fn SKStoreReviewController::equal(Self, Self) -> Bool
+pub fn SKStoreReviewController::from_object(@Objc2Runtime.Object) -> Self
+pub fn SKStoreReviewController::hash() -> UInt64
+pub fn SKStoreReviewController::hash_combine(Self, Hasher) -> Unit
+pub fn SKStoreReviewController::init(Self) -> Self
+pub fn SKStoreReviewController::initialize() -> Unit
+pub fn SKStoreReviewController::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SKStoreReviewController::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SKStoreReviewController::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SKStoreReviewController::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SKStoreReviewController::load() -> Unit
+pub fn SKStoreReviewController::new() -> Self
+pub fn SKStoreReviewController::not_equal(Self, Self) -> Bool
+pub fn SKStoreReviewController::output(Self, &Logger) -> Unit
+pub fn SKStoreReviewController::request_review() -> Unit
+pub fn SKStoreReviewController::request_review_in_scene(@UIKit.UIWindowScene) -> Unit
+pub fn SKStoreReviewController::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SKStoreReviewController::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] SKStoreReviewController::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SKStoreReviewController::set_version(Int64) -> Unit
+pub fn SKStoreReviewController::static_class() -> @Objc2Runtime.Class?
+pub fn SKStoreReviewController::superclass() -> @Objc2Runtime.Class
+pub fn SKStoreReviewController::tap(Self, (Self) -> Unit) -> Self
+pub fn SKStoreReviewController::to_string(Self) -> String
+pub fn SKStoreReviewController::use_stored_accessor() -> Bool
+pub fn SKStoreReviewController::version() -> Int64
+pub impl Eq for SKStoreReviewController
+pub impl Hash for SKStoreReviewController
+pub impl Show for SKStoreReviewController
+pub impl @Foundation.IsNSObject for SKStoreReviewController
+pub impl @Objc2Runtime.ObjCObject for SKStoreReviewController
+pub impl IsSKStoreReviewController for SKStoreReviewController
+
+pub struct SKStorefront(@Objc2Runtime.Object)
+pub fn SKStorefront::access_instance_variables_directly() -> Bool
+pub fn SKStorefront::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SKStorefront::alloc() -> Self
+pub fn SKStorefront::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SKStorefront::as_object(Self) -> @Objc2Runtime.Object
+pub fn SKStorefront::as_skstorefront(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SKStorefront::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SKStorefront::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SKStorefront::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SKStorefront::cast(S) -> Self?
+pub fn SKStorefront::class() -> @Objc2Runtime.Class
+pub fn SKStorefront::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SKStorefront::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SKStorefront::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SKStorefront::country_code(Self) -> String
+pub fn SKStorefront::debug_description() -> String?
+pub fn SKStorefront::description() -> String?
+pub fn SKStorefront::equal(Self, Self) -> Bool
+pub fn SKStorefront::from_object(@Objc2Runtime.Object) -> Self
+pub fn SKStorefront::hash() -> UInt64
+pub fn SKStorefront::hash_combine(Self, Hasher) -> Unit
+pub fn SKStorefront::identifier(Self) -> String
+pub fn SKStorefront::init(Self) -> Self
+pub fn SKStorefront::initialize() -> Unit
+pub fn SKStorefront::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SKStorefront::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SKStorefront::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SKStorefront::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SKStorefront::load() -> Unit
+pub fn SKStorefront::new() -> Self
+pub fn SKStorefront::not_equal(Self, Self) -> Bool
+pub fn SKStorefront::output(Self, &Logger) -> Unit
+pub fn SKStorefront::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SKStorefront::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] SKStorefront::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SKStorefront::set_version(Int64) -> Unit
+pub fn SKStorefront::static_class() -> @Objc2Runtime.Class?
+pub fn SKStorefront::superclass() -> @Objc2Runtime.Class
+pub fn SKStorefront::tap(Self, (Self) -> Unit) -> Self
+pub fn SKStorefront::to_string(Self) -> String
+pub fn SKStorefront::use_stored_accessor() -> Bool
+pub fn SKStorefront::version() -> Int64
+pub impl Eq for SKStorefront
+pub impl Hash for SKStorefront
+pub impl Show for SKStorefront
+pub impl @Foundation.IsNSObject for SKStorefront
+pub impl @Objc2Runtime.ObjCObject for SKStorefront
+pub impl IsSKStorefront for SKStorefront
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsSKAdImpression {
+  fn as_skadimpression(Self) -> SKAdImpression
+}
+
+pub(open) trait IsSKAdNetwork {
+  fn as_skadnetwork(Self) -> SKAdNetwork
+}
+
+pub(open) trait IsSKArcadeService {
+  fn as_skarcadeservice(Self) -> SKArcadeService
+}
+
+pub(open) trait IsSKCloudServiceController {
+  fn as_skcloudservicecontroller(Self) -> SKCloudServiceController
+}
+
+pub(open) trait IsSKCloudServiceSetupViewController {
+  fn as_skcloudservicesetupviewcontroller(Self) -> SKCloudServiceSetupViewController
+}
+
+pub(open) trait IsSKCloudServiceSetupViewControllerDelegate {
+  fn as_skcloudservicesetupviewcontrollerdelegate(Self) -> SKCloudServiceSetupViewControllerDelegate
+}
+
+pub(open) trait IsSKDownload {
+  fn as_skdownload(Self) -> SKDownload
+}
+
+pub(open) trait IsSKMutablePayment {
+  fn as_skmutablepayment(Self) -> SKMutablePayment
+}
+
+pub(open) trait IsSKOverlay {
+  fn as_skoverlay(Self) -> SKOverlay
+}
+
+pub(open) trait IsSKOverlayAppClipConfiguration {
+  fn as_skoverlayappclipconfiguration(Self) -> SKOverlayAppClipConfiguration
+}
+
+pub(open) trait IsSKOverlayAppConfiguration {
+  fn as_skoverlayappconfiguration(Self) -> SKOverlayAppConfiguration
+}
+
+pub(open) trait IsSKOverlayConfiguration {
+  fn as_skoverlayconfiguration(Self) -> SKOverlayConfiguration
+}
+
+pub(open) trait IsSKOverlayDelegate {
+  fn as_skoverlaydelegate(Self) -> SKOverlayDelegate
+}
+
+pub(open) trait IsSKOverlayTransitionContext {
+  fn as_skoverlaytransitioncontext(Self) -> SKOverlayTransitionContext
+}
+
+pub(open) trait IsSKPayment {
+  fn as_skpayment(Self) -> SKPayment
+}
+
+pub(open) trait IsSKPaymentDiscount {
+  fn as_skpaymentdiscount(Self) -> SKPaymentDiscount
+}
+
+pub(open) trait IsSKPaymentQueue {
+  fn as_skpaymentqueue(Self) -> SKPaymentQueue
+}
+
+pub(open) trait IsSKPaymentQueueDelegate {
+  fn as_skpaymentqueuedelegate(Self) -> SKPaymentQueueDelegate
+}
+
+pub(open) trait IsSKPaymentTransaction {
+  fn as_skpaymenttransaction(Self) -> SKPaymentTransaction
+}
+
+pub(open) trait IsSKPaymentTransactionObserver {
+  fn as_skpaymenttransactionobserver(Self) -> SKPaymentTransactionObserver
+}
+
+pub(open) trait IsSKProduct {
+  fn as_skproduct(Self) -> SKProduct
+}
+
+pub(open) trait IsSKProductDiscount {
+  fn as_skproductdiscount(Self) -> SKProductDiscount
+}
+
+pub(open) trait IsSKProductStorePromotionController {
+  fn as_skproductstorepromotioncontroller(Self) -> SKProductStorePromotionController
+}
+
+pub(open) trait IsSKProductSubscriptionPeriod {
+  fn as_skproductsubscriptionperiod(Self) -> SKProductSubscriptionPeriod
+}
+
+pub(open) trait IsSKProductsRequest {
+  fn as_skproductsrequest(Self) -> SKProductsRequest
+}
+
+pub(open) trait IsSKProductsRequestDelegate {
+  fn as_skproductsrequestdelegate(Self) -> SKProductsRequestDelegate
+}
+
+pub(open) trait IsSKProductsResponse {
+  fn as_skproductsresponse(Self) -> SKProductsResponse
+}
+
+pub(open) trait IsSKReceiptRefreshRequest {
+  fn as_skreceiptrefreshrequest(Self) -> SKReceiptRefreshRequest
+}
+
+pub(open) trait IsSKRequest {
+  fn as_skrequest(Self) -> SKRequest
+}
+
+pub(open) trait IsSKRequestDelegate {
+  fn as_skrequestdelegate(Self) -> SKRequestDelegate
+}
+
+pub(open) trait IsSKStoreProductViewController {
+  fn as_skstoreproductviewcontroller(Self) -> SKStoreProductViewController
+}
+
+pub(open) trait IsSKStoreProductViewControllerDelegate {
+  fn as_skstoreproductviewcontrollerdelegate(Self) -> SKStoreProductViewControllerDelegate
+}
+
+pub(open) trait IsSKStoreReviewController {
+  fn as_skstorereviewcontroller(Self) -> SKStoreReviewController
+}
+
+pub(open) trait IsSKStorefront {
+  fn as_skstorefront(Self) -> SKStorefront
+}

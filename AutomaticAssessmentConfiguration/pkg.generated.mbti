@@ -1,0 +1,798 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/AutomaticAssessmentConfiguration"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Objc2Runtime",
+}
+
+// Values
+pub const AEAssessmentErrorConfigurationUpdatesNotSupported : Int64 = 4
+
+pub const AEAssessmentErrorMultipleParticipantsNotSupported : Int64 = 3
+
+pub const AEAssessmentErrorRequiredParticipantsNotAvailable : Int64 = 5
+
+pub const AEAssessmentErrorUnknown : Int64 = 1
+
+pub const AEAssessmentErrorUnsupportedPlatform : Int64 = 2
+
+pub const AEAutocorrectModeNone : UInt64 = 0
+
+pub const AEAutocorrectModePunctuation : UInt64 = 2
+
+pub const AEAutocorrectModeSpelling : UInt64 = 1
+
+pub const AEUserAccountTypeAny : Int64 = 0
+
+pub const AEUserAccountTypeGuest : Int64 = 2
+
+pub const AEUserAccountTypeStandard : Int64 = 1
+
+pub fn ae_apple_menu_item_about_this_mac() -> String?
+
+pub fn ae_apple_menu_item_app_store() -> String?
+
+pub fn ae_apple_menu_item_force_quit() -> String?
+
+pub fn ae_apple_menu_item_location() -> String?
+
+pub fn ae_apple_menu_item_lock_screen() -> String?
+
+pub fn ae_apple_menu_item_logout() -> String?
+
+pub fn ae_apple_menu_item_recent() -> String?
+
+pub fn ae_apple_menu_item_restart() -> String?
+
+pub fn ae_apple_menu_item_shut_down() -> String?
+
+pub fn ae_apple_menu_item_sleep() -> String?
+
+pub fn ae_apple_menu_item_system_information() -> String?
+
+pub fn ae_apple_menu_item_system_settings() -> String?
+
+pub fn ae_assessment_error_domain() -> String?
+
+pub fn ae_menu_bar_item_battery() -> String?
+
+pub fn ae_menu_bar_item_bluetooth() -> String?
+
+pub fn ae_menu_bar_item_clock() -> String?
+
+pub fn ae_menu_bar_item_displays() -> String?
+
+pub fn ae_menu_bar_item_keyboard() -> String?
+
+pub fn ae_menu_bar_item_volume() -> String?
+
+pub fn ae_menu_bar_item_wifi() -> String?
+
+pub fn ae_not_installed_participants_key() -> String?
+
+pub fn ae_restricted_system_participants_key() -> String?
+
+// Errors
+
+// Types and methods
+pub struct AEAssessmentApplication(@Objc2Runtime.Object)
+pub fn AEAssessmentApplication::access_instance_variables_directly() -> Bool
+pub fn AEAssessmentApplication::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn AEAssessmentApplication::alloc() -> Self
+pub fn AEAssessmentApplication::as_aeassessmentapplication(Self) -> Self
+pub fn AEAssessmentApplication::as_nsobject(Self) -> @Foundation.NSObject
+pub fn AEAssessmentApplication::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] AEAssessmentApplication::automatically_notifies_observers_for_key(S) -> Bool
+pub fn AEAssessmentApplication::bundle_identifier(Self) -> String raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentApplication::bundle_identifier_available() -> Bool
+pub fn AEAssessmentApplication::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn AEAssessmentApplication::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] AEAssessmentApplication::cast(S) -> Self?
+pub fn AEAssessmentApplication::class() -> @Objc2Runtime.Class
+pub fn AEAssessmentApplication::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn AEAssessmentApplication::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn AEAssessmentApplication::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn AEAssessmentApplication::debug_description() -> String?
+pub fn AEAssessmentApplication::description() -> String?
+pub fn AEAssessmentApplication::equal(Self, Self) -> Bool
+pub fn AEAssessmentApplication::from_object(@Objc2Runtime.Object) -> Self
+pub fn AEAssessmentApplication::hash() -> UInt64
+pub fn AEAssessmentApplication::hash_combine(Self, Hasher) -> Unit
+pub fn[S : @Foundation.ToNSString] AEAssessmentApplication::init_with_bundle_identifier(Self, S) -> Self raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentApplication::init_with_bundle_identifier_available() -> Bool
+pub fn[S : @Foundation.ToNSString] AEAssessmentApplication::init_with_bundle_identifier_team_identifier(Self, S, team_identifier? : @Foundation.NSString) -> Self raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentApplication::init_with_bundle_identifier_team_identifier_available() -> Bool
+pub fn AEAssessmentApplication::initialize() -> Unit
+pub fn AEAssessmentApplication::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn AEAssessmentApplication::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn AEAssessmentApplication::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] AEAssessmentApplication::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn AEAssessmentApplication::load() -> Unit
+pub fn[S : @Foundation.ToNSString] AEAssessmentApplication::new_with_bundle_identifier(S) -> Self raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentApplication::new_with_bundle_identifier_available() -> Bool
+pub fn[S : @Foundation.ToNSString] AEAssessmentApplication::new_with_bundle_identifier_team_identifier(S, team_identifier? : @Foundation.NSString) -> Self raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentApplication::new_with_bundle_identifier_team_identifier_available() -> Bool
+pub fn AEAssessmentApplication::not_equal(Self, Self) -> Bool
+pub fn AEAssessmentApplication::output(Self, &Logger) -> Unit
+pub fn AEAssessmentApplication::requires_signature_validation(Self) -> Bool
+pub fn AEAssessmentApplication::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn AEAssessmentApplication::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] AEAssessmentApplication::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn AEAssessmentApplication::set_requires_signature_validation(Self, Bool) -> Unit
+pub fn AEAssessmentApplication::set_version(Int64) -> Unit
+pub fn AEAssessmentApplication::static_class() -> @Objc2Runtime.Class?
+pub fn AEAssessmentApplication::superclass() -> @Objc2Runtime.Class
+pub fn AEAssessmentApplication::tap(Self, (Self) -> Unit) -> Self
+pub fn AEAssessmentApplication::team_identifier(Self) -> String? raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentApplication::team_identifier_available() -> Bool
+pub fn AEAssessmentApplication::to_string(Self) -> String
+pub fn AEAssessmentApplication::use_stored_accessor() -> Bool
+pub fn AEAssessmentApplication::version() -> Int64
+pub impl Eq for AEAssessmentApplication
+pub impl Hash for AEAssessmentApplication
+pub impl Show for AEAssessmentApplication
+pub impl IsAEAssessmentApplication for AEAssessmentApplication
+pub impl @Foundation.IsNSObject for AEAssessmentApplication
+pub impl @Objc2Runtime.ObjCObject for AEAssessmentApplication
+
+pub struct AEAssessmentBinaryExecutable(@Objc2Runtime.Object)
+pub fn AEAssessmentBinaryExecutable::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentBinaryExecutable::access_instance_variables_directly_available() -> Bool
+pub fn AEAssessmentBinaryExecutable::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn AEAssessmentBinaryExecutable::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentBinaryExecutable::alloc_available() -> Bool
+pub fn AEAssessmentBinaryExecutable::as_aeassessmentbinaryexecutable(Self) -> Self
+pub fn AEAssessmentBinaryExecutable::as_nsobject(Self) -> @Foundation.NSObject
+pub fn AEAssessmentBinaryExecutable::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] AEAssessmentBinaryExecutable::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentBinaryExecutable::automatically_notifies_observers_for_key_available() -> Bool
+pub fn AEAssessmentBinaryExecutable::binary_executable_url(Self) -> @Foundation.NSURL raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentBinaryExecutable::binary_executable_url_available() -> Bool
+pub fn AEAssessmentBinaryExecutable::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentBinaryExecutable::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn AEAssessmentBinaryExecutable::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentBinaryExecutable::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] AEAssessmentBinaryExecutable::cast(S) -> Self?
+pub fn AEAssessmentBinaryExecutable::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentBinaryExecutable::class_available() -> Bool
+pub fn AEAssessmentBinaryExecutable::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentBinaryExecutable::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn AEAssessmentBinaryExecutable::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentBinaryExecutable::class_for_keyed_unarchiver_available() -> Bool
+pub fn AEAssessmentBinaryExecutable::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentBinaryExecutable::conforms_to_protocol_available() -> Bool
+pub fn AEAssessmentBinaryExecutable::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentBinaryExecutable::debug_description_available() -> Bool
+pub fn AEAssessmentBinaryExecutable::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentBinaryExecutable::description_available() -> Bool
+pub fn AEAssessmentBinaryExecutable::equal(Self, Self) -> Bool
+pub fn AEAssessmentBinaryExecutable::from_object(@Objc2Runtime.Object) -> Self
+pub fn AEAssessmentBinaryExecutable::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentBinaryExecutable::hash_available() -> Bool
+pub fn AEAssessmentBinaryExecutable::hash_combine(Self, Hasher) -> Unit
+pub fn AEAssessmentBinaryExecutable::init_with_binary_executable_url(Self, @Foundation.NSURL) -> Self raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentBinaryExecutable::init_with_binary_executable_url_available() -> Bool
+pub fn AEAssessmentBinaryExecutable::init_with_binary_executable_url_team_identifier(Self, @Foundation.NSURL, team_identifier? : @Foundation.NSString) -> Self raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentBinaryExecutable::init_with_binary_executable_url_team_identifier_available() -> Bool
+pub fn AEAssessmentBinaryExecutable::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentBinaryExecutable::initialize_available() -> Bool
+pub fn AEAssessmentBinaryExecutable::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentBinaryExecutable::instance_method_signature_for_selector_available() -> Bool
+pub fn AEAssessmentBinaryExecutable::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentBinaryExecutable::instances_respond_to_selector_available() -> Bool
+pub fn AEAssessmentBinaryExecutable::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentBinaryExecutable::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] AEAssessmentBinaryExecutable::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentBinaryExecutable::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn AEAssessmentBinaryExecutable::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentBinaryExecutable::load_available() -> Bool
+pub fn AEAssessmentBinaryExecutable::not_equal(Self, Self) -> Bool
+pub fn AEAssessmentBinaryExecutable::output(Self, &Logger) -> Unit
+pub fn AEAssessmentBinaryExecutable::requires_signature_validation(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentBinaryExecutable::requires_signature_validation_available() -> Bool
+pub fn AEAssessmentBinaryExecutable::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentBinaryExecutable::resolve_class_method_available() -> Bool
+pub fn AEAssessmentBinaryExecutable::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentBinaryExecutable::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] AEAssessmentBinaryExecutable::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentBinaryExecutable::set_keys_available() -> Bool
+pub fn AEAssessmentBinaryExecutable::set_requires_signature_validation(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentBinaryExecutable::set_requires_signature_validation_available() -> Bool
+pub fn AEAssessmentBinaryExecutable::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentBinaryExecutable::set_version_available() -> Bool
+pub fn AEAssessmentBinaryExecutable::static_class() -> @Objc2Runtime.Class?
+pub fn AEAssessmentBinaryExecutable::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentBinaryExecutable::superclass_available() -> Bool
+pub fn AEAssessmentBinaryExecutable::tap(Self, (Self) -> Unit) -> Self
+pub fn AEAssessmentBinaryExecutable::team_identifier(Self) -> String? raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentBinaryExecutable::team_identifier_available() -> Bool
+pub fn AEAssessmentBinaryExecutable::to_string(Self) -> String
+pub fn AEAssessmentBinaryExecutable::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentBinaryExecutable::use_stored_accessor_available() -> Bool
+pub fn AEAssessmentBinaryExecutable::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentBinaryExecutable::version_available() -> Bool
+pub impl Eq for AEAssessmentBinaryExecutable
+pub impl Hash for AEAssessmentBinaryExecutable
+pub impl Show for AEAssessmentBinaryExecutable
+pub impl IsAEAssessmentBinaryExecutable for AEAssessmentBinaryExecutable
+pub impl @Foundation.IsNSObject for AEAssessmentBinaryExecutable
+pub impl @Objc2Runtime.ObjCObject for AEAssessmentBinaryExecutable
+
+pub struct AEAssessmentBinaryExecutableConfiguration(@Objc2Runtime.Object)
+pub fn AEAssessmentBinaryExecutableConfiguration::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentBinaryExecutableConfiguration::access_instance_variables_directly_available() -> Bool
+pub fn AEAssessmentBinaryExecutableConfiguration::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn AEAssessmentBinaryExecutableConfiguration::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentBinaryExecutableConfiguration::alloc_available() -> Bool
+pub fn AEAssessmentBinaryExecutableConfiguration::allows_network_access(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentBinaryExecutableConfiguration::allows_network_access_available() -> Bool
+pub fn AEAssessmentBinaryExecutableConfiguration::as_aeassessmentbinaryexecutableconfiguration(Self) -> Self
+pub fn AEAssessmentBinaryExecutableConfiguration::as_nsobject(Self) -> @Foundation.NSObject
+pub fn AEAssessmentBinaryExecutableConfiguration::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] AEAssessmentBinaryExecutableConfiguration::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentBinaryExecutableConfiguration::automatically_notifies_observers_for_key_available() -> Bool
+pub fn AEAssessmentBinaryExecutableConfiguration::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentBinaryExecutableConfiguration::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn AEAssessmentBinaryExecutableConfiguration::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentBinaryExecutableConfiguration::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] AEAssessmentBinaryExecutableConfiguration::cast(S) -> Self?
+pub fn AEAssessmentBinaryExecutableConfiguration::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentBinaryExecutableConfiguration::class_available() -> Bool
+pub fn AEAssessmentBinaryExecutableConfiguration::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentBinaryExecutableConfiguration::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn AEAssessmentBinaryExecutableConfiguration::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentBinaryExecutableConfiguration::class_for_keyed_unarchiver_available() -> Bool
+pub fn AEAssessmentBinaryExecutableConfiguration::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentBinaryExecutableConfiguration::conforms_to_protocol_available() -> Bool
+pub fn AEAssessmentBinaryExecutableConfiguration::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentBinaryExecutableConfiguration::debug_description_available() -> Bool
+pub fn AEAssessmentBinaryExecutableConfiguration::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentBinaryExecutableConfiguration::description_available() -> Bool
+pub fn AEAssessmentBinaryExecutableConfiguration::equal(Self, Self) -> Bool
+pub fn AEAssessmentBinaryExecutableConfiguration::from_object(@Objc2Runtime.Object) -> Self
+pub fn AEAssessmentBinaryExecutableConfiguration::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentBinaryExecutableConfiguration::hash_available() -> Bool
+pub fn AEAssessmentBinaryExecutableConfiguration::hash_combine(Self, Hasher) -> Unit
+pub fn AEAssessmentBinaryExecutableConfiguration::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentBinaryExecutableConfiguration::init_available() -> Bool
+pub fn AEAssessmentBinaryExecutableConfiguration::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentBinaryExecutableConfiguration::initialize_available() -> Bool
+pub fn AEAssessmentBinaryExecutableConfiguration::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentBinaryExecutableConfiguration::instance_method_signature_for_selector_available() -> Bool
+pub fn AEAssessmentBinaryExecutableConfiguration::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentBinaryExecutableConfiguration::instances_respond_to_selector_available() -> Bool
+pub fn AEAssessmentBinaryExecutableConfiguration::is_required(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentBinaryExecutableConfiguration::is_required_available() -> Bool
+pub fn AEAssessmentBinaryExecutableConfiguration::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentBinaryExecutableConfiguration::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] AEAssessmentBinaryExecutableConfiguration::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentBinaryExecutableConfiguration::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn AEAssessmentBinaryExecutableConfiguration::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentBinaryExecutableConfiguration::load_available() -> Bool
+pub fn AEAssessmentBinaryExecutableConfiguration::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentBinaryExecutableConfiguration::new_available() -> Bool
+pub fn AEAssessmentBinaryExecutableConfiguration::not_equal(Self, Self) -> Bool
+pub fn AEAssessmentBinaryExecutableConfiguration::output(Self, &Logger) -> Unit
+pub fn AEAssessmentBinaryExecutableConfiguration::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentBinaryExecutableConfiguration::resolve_class_method_available() -> Bool
+pub fn AEAssessmentBinaryExecutableConfiguration::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentBinaryExecutableConfiguration::resolve_instance_method_available() -> Bool
+pub fn AEAssessmentBinaryExecutableConfiguration::set_allows_network_access(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentBinaryExecutableConfiguration::set_allows_network_access_available() -> Bool
+pub fn[S : @Foundation.ToNSString] AEAssessmentBinaryExecutableConfiguration::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentBinaryExecutableConfiguration::set_keys_available() -> Bool
+pub fn AEAssessmentBinaryExecutableConfiguration::set_required(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentBinaryExecutableConfiguration::set_required_available() -> Bool
+pub fn AEAssessmentBinaryExecutableConfiguration::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentBinaryExecutableConfiguration::set_version_available() -> Bool
+pub fn AEAssessmentBinaryExecutableConfiguration::static_class() -> @Objc2Runtime.Class?
+pub fn AEAssessmentBinaryExecutableConfiguration::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentBinaryExecutableConfiguration::superclass_available() -> Bool
+pub fn AEAssessmentBinaryExecutableConfiguration::tap(Self, (Self) -> Unit) -> Self
+pub fn AEAssessmentBinaryExecutableConfiguration::to_string(Self) -> String
+pub fn AEAssessmentBinaryExecutableConfiguration::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentBinaryExecutableConfiguration::use_stored_accessor_available() -> Bool
+pub fn AEAssessmentBinaryExecutableConfiguration::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentBinaryExecutableConfiguration::version_available() -> Bool
+pub impl Eq for AEAssessmentBinaryExecutableConfiguration
+pub impl Hash for AEAssessmentBinaryExecutableConfiguration
+pub impl Show for AEAssessmentBinaryExecutableConfiguration
+pub impl IsAEAssessmentBinaryExecutableConfiguration for AEAssessmentBinaryExecutableConfiguration
+pub impl @Foundation.IsNSObject for AEAssessmentBinaryExecutableConfiguration
+pub impl @Objc2Runtime.ObjCObject for AEAssessmentBinaryExecutableConfiguration
+
+pub struct AEAssessmentConfiguration(@Objc2Runtime.Object)
+pub fn AEAssessmentConfiguration::access_instance_variables_directly() -> Bool
+pub fn AEAssessmentConfiguration::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn AEAssessmentConfiguration::alloc() -> Self
+pub fn AEAssessmentConfiguration::allowed_apple_menu_items(Self) -> @Foundation.NSSetOf[@Foundation.NSString]? raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::allowed_apple_menu_items_available() -> Bool
+pub fn AEAssessmentConfiguration::allowed_directories_and_files(Self) -> @Foundation.NSSetOf[@Foundation.NSURL]? raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::allowed_directories_and_files_available() -> Bool
+pub fn AEAssessmentConfiguration::allowed_menu_bar_items(Self) -> @Foundation.NSSetOf[@Foundation.NSString]? raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::allowed_menu_bar_items_available() -> Bool
+pub fn AEAssessmentConfiguration::allows_accessibility_alternative_input_methods(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::allows_accessibility_alternative_input_methods_available() -> Bool
+pub fn AEAssessmentConfiguration::allows_accessibility_background_sounds(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::allows_accessibility_background_sounds_available() -> Bool
+pub fn AEAssessmentConfiguration::allows_accessibility_full_keyboard_access(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::allows_accessibility_full_keyboard_access_available() -> Bool
+pub fn AEAssessmentConfiguration::allows_accessibility_hover_text(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::allows_accessibility_hover_text_available() -> Bool
+pub fn AEAssessmentConfiguration::allows_accessibility_keyboard(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::allows_accessibility_keyboard_available() -> Bool
+pub fn AEAssessmentConfiguration::allows_accessibility_live_captions(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::allows_accessibility_live_captions_available() -> Bool
+pub fn AEAssessmentConfiguration::allows_accessibility_live_speech(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::allows_accessibility_live_speech_available() -> Bool
+pub fn AEAssessmentConfiguration::allows_accessibility_reader(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::allows_accessibility_reader_available() -> Bool
+pub fn AEAssessmentConfiguration::allows_accessibility_speech(Self) -> Bool
+pub fn AEAssessmentConfiguration::allows_accessibility_spoken_content(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::allows_accessibility_spoken_content_available() -> Bool
+pub fn AEAssessmentConfiguration::allows_accessibility_switch_control(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::allows_accessibility_switch_control_available() -> Bool
+pub fn AEAssessmentConfiguration::allows_accessibility_typing_feedback(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::allows_accessibility_typing_feedback_available() -> Bool
+pub fn AEAssessmentConfiguration::allows_accessibility_voice_control(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::allows_accessibility_voice_control_available() -> Bool
+pub fn AEAssessmentConfiguration::allows_accessibility_voice_over(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::allows_accessibility_voice_over_available() -> Bool
+pub fn AEAssessmentConfiguration::allows_accessibility_zoom(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::allows_accessibility_zoom_available() -> Bool
+pub fn AEAssessmentConfiguration::allows_activity_continuation(Self) -> Bool
+pub fn AEAssessmentConfiguration::allows_auto_fill(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::allows_auto_fill_available() -> Bool
+pub fn AEAssessmentConfiguration::allows_continuous_path_keyboard(Self) -> Bool
+pub fn AEAssessmentConfiguration::allows_dictation(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::allows_dictation_available() -> Bool
+pub fn AEAssessmentConfiguration::allows_dock(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::allows_dock_available() -> Bool
+pub fn AEAssessmentConfiguration::allows_emoji_keyboard(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::allows_emoji_keyboard_available() -> Bool
+pub fn AEAssessmentConfiguration::allows_force_quit_keyboard_shortcuts(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::allows_force_quit_keyboard_shortcuts_available() -> Bool
+pub fn AEAssessmentConfiguration::allows_keyboard_shortcuts(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::allows_keyboard_shortcuts_available() -> Bool
+pub fn AEAssessmentConfiguration::allows_lockdown_mode(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::allows_lockdown_mode_available() -> Bool
+pub fn AEAssessmentConfiguration::allows_menu_bar(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::allows_menu_bar_available() -> Bool
+pub fn AEAssessmentConfiguration::allows_only_participants_to_run(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::allows_only_participants_to_run_available() -> Bool
+pub fn AEAssessmentConfiguration::allows_password_auto_fill(Self) -> Bool
+pub fn AEAssessmentConfiguration::allows_predictive_keyboard(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::allows_predictive_keyboard_available() -> Bool
+pub fn AEAssessmentConfiguration::allows_private_relay(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::allows_private_relay_available() -> Bool
+pub fn AEAssessmentConfiguration::allows_screenshots(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::allows_screenshots_available() -> Bool
+pub fn AEAssessmentConfiguration::allows_spell_check(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::allows_spell_check_available() -> Bool
+pub fn AEAssessmentConfiguration::allows_structural_input(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::allows_structural_input_available() -> Bool
+pub fn AEAssessmentConfiguration::allows_user_script_execution(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::allows_user_script_execution_available() -> Bool
+pub fn AEAssessmentConfiguration::allows_virtual_machine(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::allows_virtual_machine_available() -> Bool
+pub fn AEAssessmentConfiguration::as_aeassessmentconfiguration(Self) -> Self
+pub fn AEAssessmentConfiguration::as_nsobject(Self) -> @Foundation.NSObject
+pub fn AEAssessmentConfiguration::as_object(Self) -> @Objc2Runtime.Object
+pub fn AEAssessmentConfiguration::autocorrect_mode(Self) -> AEAutocorrectMode raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::autocorrect_mode_available() -> Bool
+pub fn[S : @Foundation.ToNSString] AEAssessmentConfiguration::automatically_notifies_observers_for_key(S) -> Bool
+pub fn AEAssessmentConfiguration::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn AEAssessmentConfiguration::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] AEAssessmentConfiguration::cast(S) -> Self?
+pub fn AEAssessmentConfiguration::class() -> @Objc2Runtime.Class
+pub fn AEAssessmentConfiguration::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn AEAssessmentConfiguration::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn AEAssessmentConfiguration::configurations_by_application(Self) -> @Foundation.NSDictionaryOf[AEAssessmentApplication, AEAssessmentParticipantConfiguration] raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::configurations_by_application_available() -> Bool
+pub fn AEAssessmentConfiguration::configurations_by_binary_executable(Self) -> @Foundation.NSDictionaryOf[AEAssessmentBinaryExecutable, AEAssessmentBinaryExecutableConfiguration] raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::configurations_by_binary_executable_available() -> Bool
+pub fn AEAssessmentConfiguration::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn AEAssessmentConfiguration::debug_description() -> String?
+pub fn AEAssessmentConfiguration::description() -> String?
+pub fn AEAssessmentConfiguration::equal(Self, Self) -> Bool
+pub fn AEAssessmentConfiguration::from_object(@Objc2Runtime.Object) -> Self
+pub fn AEAssessmentConfiguration::hash() -> UInt64
+pub fn AEAssessmentConfiguration::hash_combine(Self, Hasher) -> Unit
+pub fn AEAssessmentConfiguration::init(Self) -> Self
+pub fn AEAssessmentConfiguration::initialize() -> Unit
+pub fn AEAssessmentConfiguration::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn AEAssessmentConfiguration::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn AEAssessmentConfiguration::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] AEAssessmentConfiguration::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn AEAssessmentConfiguration::load() -> Unit
+pub fn AEAssessmentConfiguration::main_participant_configuration(Self) -> AEAssessmentParticipantConfiguration raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::main_participant_configuration_available() -> Bool
+pub fn AEAssessmentConfiguration::new() -> Self
+pub fn AEAssessmentConfiguration::not_equal(Self, Self) -> Bool
+pub fn AEAssessmentConfiguration::output(Self, &Logger) -> Unit
+pub fn AEAssessmentConfiguration::remove_application(Self, AEAssessmentApplication) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::remove_application_available() -> Bool
+pub fn AEAssessmentConfiguration::remove_binary_executable(Self, AEAssessmentBinaryExecutable) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::remove_binary_executable_available() -> Bool
+pub fn AEAssessmentConfiguration::requires_managed_device(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::requires_managed_device_available() -> Bool
+pub fn AEAssessmentConfiguration::requires_release_os(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::requires_release_os_available() -> Bool
+pub fn AEAssessmentConfiguration::requires_single_user(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::requires_single_user_available() -> Bool
+pub fn AEAssessmentConfiguration::requires_sip(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::requires_sip_available() -> Bool
+pub fn AEAssessmentConfiguration::requires_user_account_type(Self) -> AEUserAccountType raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::requires_user_account_type_available() -> Bool
+pub fn AEAssessmentConfiguration::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn AEAssessmentConfiguration::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn AEAssessmentConfiguration::set_allowed_apple_menu_items(Self, @Foundation.NSSetOf[@Foundation.NSString]?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::set_allowed_apple_menu_items_available() -> Bool
+pub fn AEAssessmentConfiguration::set_allowed_directories_and_files(Self, @Foundation.NSSetOf[@Foundation.NSURL]?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::set_allowed_directories_and_files_available() -> Bool
+pub fn AEAssessmentConfiguration::set_allowed_menu_bar_items(Self, @Foundation.NSSetOf[@Foundation.NSString]?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::set_allowed_menu_bar_items_available() -> Bool
+pub fn AEAssessmentConfiguration::set_allows_accessibility_alternative_input_methods(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::set_allows_accessibility_alternative_input_methods_available() -> Bool
+pub fn AEAssessmentConfiguration::set_allows_accessibility_background_sounds(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::set_allows_accessibility_background_sounds_available() -> Bool
+pub fn AEAssessmentConfiguration::set_allows_accessibility_full_keyboard_access(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::set_allows_accessibility_full_keyboard_access_available() -> Bool
+pub fn AEAssessmentConfiguration::set_allows_accessibility_hover_text(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::set_allows_accessibility_hover_text_available() -> Bool
+pub fn AEAssessmentConfiguration::set_allows_accessibility_keyboard(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::set_allows_accessibility_keyboard_available() -> Bool
+pub fn AEAssessmentConfiguration::set_allows_accessibility_live_captions(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::set_allows_accessibility_live_captions_available() -> Bool
+pub fn AEAssessmentConfiguration::set_allows_accessibility_live_speech(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::set_allows_accessibility_live_speech_available() -> Bool
+pub fn AEAssessmentConfiguration::set_allows_accessibility_reader(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::set_allows_accessibility_reader_available() -> Bool
+pub fn AEAssessmentConfiguration::set_allows_accessibility_speech(Self, Bool) -> Unit
+pub fn AEAssessmentConfiguration::set_allows_accessibility_spoken_content(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::set_allows_accessibility_spoken_content_available() -> Bool
+pub fn AEAssessmentConfiguration::set_allows_accessibility_switch_control(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::set_allows_accessibility_switch_control_available() -> Bool
+pub fn AEAssessmentConfiguration::set_allows_accessibility_typing_feedback(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::set_allows_accessibility_typing_feedback_available() -> Bool
+pub fn AEAssessmentConfiguration::set_allows_accessibility_voice_control(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::set_allows_accessibility_voice_control_available() -> Bool
+pub fn AEAssessmentConfiguration::set_allows_accessibility_voice_over(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::set_allows_accessibility_voice_over_available() -> Bool
+pub fn AEAssessmentConfiguration::set_allows_accessibility_zoom(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::set_allows_accessibility_zoom_available() -> Bool
+pub fn AEAssessmentConfiguration::set_allows_activity_continuation(Self, Bool) -> Unit
+pub fn AEAssessmentConfiguration::set_allows_auto_fill(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::set_allows_auto_fill_available() -> Bool
+pub fn AEAssessmentConfiguration::set_allows_continuous_path_keyboard(Self, Bool) -> Unit
+pub fn AEAssessmentConfiguration::set_allows_dictation(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::set_allows_dictation_available() -> Bool
+pub fn AEAssessmentConfiguration::set_allows_dock(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::set_allows_dock_available() -> Bool
+pub fn AEAssessmentConfiguration::set_allows_emoji_keyboard(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::set_allows_emoji_keyboard_available() -> Bool
+pub fn AEAssessmentConfiguration::set_allows_force_quit_keyboard_shortcuts(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::set_allows_force_quit_keyboard_shortcuts_available() -> Bool
+pub fn AEAssessmentConfiguration::set_allows_keyboard_shortcuts(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::set_allows_keyboard_shortcuts_available() -> Bool
+pub fn AEAssessmentConfiguration::set_allows_lockdown_mode(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::set_allows_lockdown_mode_available() -> Bool
+pub fn AEAssessmentConfiguration::set_allows_menu_bar(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::set_allows_menu_bar_available() -> Bool
+pub fn AEAssessmentConfiguration::set_allows_only_participants_to_run(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::set_allows_only_participants_to_run_available() -> Bool
+pub fn AEAssessmentConfiguration::set_allows_password_auto_fill(Self, Bool) -> Unit
+pub fn AEAssessmentConfiguration::set_allows_predictive_keyboard(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::set_allows_predictive_keyboard_available() -> Bool
+pub fn AEAssessmentConfiguration::set_allows_private_relay(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::set_allows_private_relay_available() -> Bool
+pub fn AEAssessmentConfiguration::set_allows_screenshots(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::set_allows_screenshots_available() -> Bool
+pub fn AEAssessmentConfiguration::set_allows_spell_check(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::set_allows_spell_check_available() -> Bool
+pub fn AEAssessmentConfiguration::set_allows_structural_input(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::set_allows_structural_input_available() -> Bool
+pub fn AEAssessmentConfiguration::set_allows_user_script_execution(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::set_allows_user_script_execution_available() -> Bool
+pub fn AEAssessmentConfiguration::set_allows_virtual_machine(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::set_allows_virtual_machine_available() -> Bool
+pub fn AEAssessmentConfiguration::set_autocorrect_mode(Self, AEAutocorrectMode) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::set_autocorrect_mode_available() -> Bool
+pub fn AEAssessmentConfiguration::set_configuration_for_application(Self, AEAssessmentParticipantConfiguration, AEAssessmentApplication) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::set_configuration_for_application_available() -> Bool
+pub fn AEAssessmentConfiguration::set_configuration_for_binary_executable(Self, AEAssessmentBinaryExecutableConfiguration, AEAssessmentBinaryExecutable) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::set_configuration_for_binary_executable_available() -> Bool
+pub fn[S : @Foundation.ToNSString] AEAssessmentConfiguration::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn AEAssessmentConfiguration::set_requires_managed_device(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::set_requires_managed_device_available() -> Bool
+pub fn AEAssessmentConfiguration::set_requires_release_os(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::set_requires_release_os_available() -> Bool
+pub fn AEAssessmentConfiguration::set_requires_single_user(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::set_requires_single_user_available() -> Bool
+pub fn AEAssessmentConfiguration::set_requires_sip(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::set_requires_sip_available() -> Bool
+pub fn AEAssessmentConfiguration::set_requires_user_account_type(Self, AEUserAccountType) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentConfiguration::set_requires_user_account_type_available() -> Bool
+pub fn AEAssessmentConfiguration::set_version(Int64) -> Unit
+pub fn AEAssessmentConfiguration::static_class() -> @Objc2Runtime.Class?
+pub fn AEAssessmentConfiguration::superclass() -> @Objc2Runtime.Class
+pub fn AEAssessmentConfiguration::tap(Self, (Self) -> Unit) -> Self
+pub fn AEAssessmentConfiguration::to_string(Self) -> String
+pub fn AEAssessmentConfiguration::use_stored_accessor() -> Bool
+pub fn AEAssessmentConfiguration::version() -> Int64
+pub impl Eq for AEAssessmentConfiguration
+pub impl Hash for AEAssessmentConfiguration
+pub impl Show for AEAssessmentConfiguration
+pub impl IsAEAssessmentConfiguration for AEAssessmentConfiguration
+pub impl @Foundation.IsNSObject for AEAssessmentConfiguration
+pub impl @Objc2Runtime.ObjCObject for AEAssessmentConfiguration
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct AEAssessmentErrorCode(Int64)
+pub fn AEAssessmentErrorCode::compare(Self, Self) -> Int32
+pub fn AEAssessmentErrorCode::configuration_updates_not_supported() -> Self
+pub fn AEAssessmentErrorCode::equal(Self, Self) -> Bool
+pub fn AEAssessmentErrorCode::from_raw(Int64) -> Self
+pub fn AEAssessmentErrorCode::hash(Self) -> Int32
+pub fn AEAssessmentErrorCode::hash_combine(Self, Hasher) -> Unit
+pub fn AEAssessmentErrorCode::multiple_participants_not_supported() -> Self
+pub fn AEAssessmentErrorCode::not_equal(Self, Self) -> Bool
+pub fn AEAssessmentErrorCode::op_ge(Self, Self) -> Bool
+pub fn AEAssessmentErrorCode::op_gt(Self, Self) -> Bool
+pub fn AEAssessmentErrorCode::op_le(Self, Self) -> Bool
+pub fn AEAssessmentErrorCode::op_lt(Self, Self) -> Bool
+pub fn AEAssessmentErrorCode::output(Self, &Logger) -> Unit
+pub fn AEAssessmentErrorCode::required_participants_not_available() -> Self
+pub fn AEAssessmentErrorCode::to_raw(Self) -> Int64
+pub fn AEAssessmentErrorCode::to_repr(Self) -> @debug.Repr
+pub fn AEAssessmentErrorCode::to_string(Self) -> String
+pub fn AEAssessmentErrorCode::unknown() -> Self
+pub fn AEAssessmentErrorCode::unsupported_platform() -> Self
+pub impl Show for AEAssessmentErrorCode
+pub impl @Objc2Runtime.CEnum for AEAssessmentErrorCode
+
+pub struct AEAssessmentParticipantConfiguration(@Objc2Runtime.Object)
+pub fn AEAssessmentParticipantConfiguration::access_instance_variables_directly() -> Bool
+pub fn AEAssessmentParticipantConfiguration::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn AEAssessmentParticipantConfiguration::alloc() -> Self
+pub fn AEAssessmentParticipantConfiguration::allowed_menu_item_language_identifiers(Self) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentParticipantConfiguration::allowed_menu_item_language_identifiers_available() -> Bool
+pub fn[S : @Foundation.ToNSString] AEAssessmentParticipantConfiguration::allowed_menu_items_for_language_identifier(Self, S) -> @Foundation.NSSetOf[@Foundation.NSString]? raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentParticipantConfiguration::allowed_menu_items_for_language_identifier_available() -> Bool
+pub fn AEAssessmentParticipantConfiguration::allows_network_access(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentParticipantConfiguration::allows_network_access_available() -> Bool
+pub fn AEAssessmentParticipantConfiguration::as_aeassessmentparticipantconfiguration(Self) -> Self
+pub fn AEAssessmentParticipantConfiguration::as_nsobject(Self) -> @Foundation.NSObject
+pub fn AEAssessmentParticipantConfiguration::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] AEAssessmentParticipantConfiguration::automatically_notifies_observers_for_key(S) -> Bool
+pub fn AEAssessmentParticipantConfiguration::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn AEAssessmentParticipantConfiguration::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] AEAssessmentParticipantConfiguration::cast(S) -> Self?
+pub fn AEAssessmentParticipantConfiguration::class() -> @Objc2Runtime.Class
+pub fn AEAssessmentParticipantConfiguration::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn AEAssessmentParticipantConfiguration::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn AEAssessmentParticipantConfiguration::configuration_info(Self) -> @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSObject] raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentParticipantConfiguration::configuration_info_available() -> Bool
+pub fn AEAssessmentParticipantConfiguration::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn AEAssessmentParticipantConfiguration::debug_description() -> String?
+pub fn AEAssessmentParticipantConfiguration::description() -> String?
+pub fn AEAssessmentParticipantConfiguration::equal(Self, Self) -> Bool
+pub fn AEAssessmentParticipantConfiguration::from_object(@Objc2Runtime.Object) -> Self
+pub fn AEAssessmentParticipantConfiguration::hash() -> UInt64
+pub fn AEAssessmentParticipantConfiguration::hash_combine(Self, Hasher) -> Unit
+pub fn AEAssessmentParticipantConfiguration::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentParticipantConfiguration::init_available() -> Bool
+pub fn AEAssessmentParticipantConfiguration::initialize() -> Unit
+pub fn AEAssessmentParticipantConfiguration::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn AEAssessmentParticipantConfiguration::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn AEAssessmentParticipantConfiguration::is_required(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentParticipantConfiguration::is_required_available() -> Bool
+pub fn AEAssessmentParticipantConfiguration::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] AEAssessmentParticipantConfiguration::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn AEAssessmentParticipantConfiguration::load() -> Unit
+pub fn AEAssessmentParticipantConfiguration::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentParticipantConfiguration::new_available() -> Bool
+pub fn AEAssessmentParticipantConfiguration::not_equal(Self, Self) -> Bool
+pub fn AEAssessmentParticipantConfiguration::output(Self, &Logger) -> Unit
+pub fn AEAssessmentParticipantConfiguration::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn AEAssessmentParticipantConfiguration::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] AEAssessmentParticipantConfiguration::set_allowed_menu_items(Self, @Foundation.NSSetOf[@Foundation.NSString]?, for_language_identifier~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentParticipantConfiguration::set_allowed_menu_items_available() -> Bool
+pub fn AEAssessmentParticipantConfiguration::set_allows_network_access(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentParticipantConfiguration::set_allows_network_access_available() -> Bool
+pub fn AEAssessmentParticipantConfiguration::set_configuration_info(Self, @Foundation.NSDictionary) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentParticipantConfiguration::set_configuration_info_available() -> Bool
+pub fn[S : @Foundation.ToNSString] AEAssessmentParticipantConfiguration::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn AEAssessmentParticipantConfiguration::set_required(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentParticipantConfiguration::set_required_available() -> Bool
+pub fn AEAssessmentParticipantConfiguration::set_version(Int64) -> Unit
+pub fn AEAssessmentParticipantConfiguration::static_class() -> @Objc2Runtime.Class?
+pub fn AEAssessmentParticipantConfiguration::superclass() -> @Objc2Runtime.Class
+pub fn AEAssessmentParticipantConfiguration::tap(Self, (Self) -> Unit) -> Self
+pub fn AEAssessmentParticipantConfiguration::to_string(Self) -> String
+pub fn AEAssessmentParticipantConfiguration::use_stored_accessor() -> Bool
+pub fn AEAssessmentParticipantConfiguration::version() -> Int64
+pub impl Eq for AEAssessmentParticipantConfiguration
+pub impl Hash for AEAssessmentParticipantConfiguration
+pub impl Show for AEAssessmentParticipantConfiguration
+pub impl IsAEAssessmentParticipantConfiguration for AEAssessmentParticipantConfiguration
+pub impl @Foundation.IsNSObject for AEAssessmentParticipantConfiguration
+pub impl @Objc2Runtime.ObjCObject for AEAssessmentParticipantConfiguration
+
+pub struct AEAssessmentSession(@Objc2Runtime.Object)
+pub fn AEAssessmentSession::access_instance_variables_directly() -> Bool
+pub fn AEAssessmentSession::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn AEAssessmentSession::alloc() -> Self
+pub fn AEAssessmentSession::as_aeassessmentsession(Self) -> Self
+pub fn AEAssessmentSession::as_nsobject(Self) -> @Foundation.NSObject
+pub fn AEAssessmentSession::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] AEAssessmentSession::automatically_notifies_observers_for_key(S) -> Bool
+pub fn AEAssessmentSession::begin(Self) -> Unit
+pub fn AEAssessmentSession::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn AEAssessmentSession::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] AEAssessmentSession::cast(S) -> Self?
+pub fn AEAssessmentSession::class() -> @Objc2Runtime.Class
+pub fn AEAssessmentSession::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn AEAssessmentSession::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn AEAssessmentSession::configuration(Self) -> AEAssessmentConfiguration
+pub fn AEAssessmentSession::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn AEAssessmentSession::debug_description() -> String?
+pub fn AEAssessmentSession::delegate(Self) -> AEAssessmentSessionDelegate?
+pub fn AEAssessmentSession::description() -> String?
+pub fn AEAssessmentSession::end(Self) -> Unit
+pub fn AEAssessmentSession::equal(Self, Self) -> Bool
+pub fn AEAssessmentSession::from_object(@Objc2Runtime.Object) -> Self
+pub fn AEAssessmentSession::hash() -> UInt64
+pub fn AEAssessmentSession::hash_combine(Self, Hasher) -> Unit
+pub fn AEAssessmentSession::init_with_configuration(Self, AEAssessmentConfiguration) -> Self
+pub fn AEAssessmentSession::initialize() -> Unit
+pub fn AEAssessmentSession::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn AEAssessmentSession::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn AEAssessmentSession::is_active(Self) -> Bool
+pub fn AEAssessmentSession::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] AEAssessmentSession::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn AEAssessmentSession::load() -> Unit
+pub fn AEAssessmentSession::new_with_configuration(AEAssessmentConfiguration) -> Self
+pub fn AEAssessmentSession::not_equal(Self, Self) -> Bool
+pub fn AEAssessmentSession::output(Self, &Logger) -> Unit
+pub fn AEAssessmentSession::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn AEAssessmentSession::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn AEAssessmentSession::set_delegate(Self, AEAssessmentSessionDelegate?) -> Unit
+pub fn[S : @Foundation.ToNSString] AEAssessmentSession::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn AEAssessmentSession::set_version(Int64) -> Unit
+pub fn AEAssessmentSession::static_class() -> @Objc2Runtime.Class?
+pub fn AEAssessmentSession::superclass() -> @Objc2Runtime.Class
+pub fn AEAssessmentSession::supports_configuration_updates() -> Bool raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentSession::supports_configuration_updates_available() -> Bool
+pub fn AEAssessmentSession::supports_multiple_participants() -> Bool raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentSession::supports_multiple_participants_available() -> Bool
+pub fn AEAssessmentSession::tap(Self, (Self) -> Unit) -> Self
+pub fn AEAssessmentSession::to_string(Self) -> String
+pub fn AEAssessmentSession::update_to_configuration(Self, AEAssessmentConfiguration) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentSession::update_to_configuration_available() -> Bool
+pub fn AEAssessmentSession::use_stored_accessor() -> Bool
+pub fn AEAssessmentSession::version() -> Int64
+pub impl Eq for AEAssessmentSession
+pub impl Hash for AEAssessmentSession
+pub impl Show for AEAssessmentSession
+pub impl IsAEAssessmentSession for AEAssessmentSession
+pub impl @Foundation.IsNSObject for AEAssessmentSession
+pub impl @Objc2Runtime.ObjCObject for AEAssessmentSession
+
+pub struct AEAssessmentSessionDelegate(@Objc2Runtime.Object)
+pub fn AEAssessmentSessionDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn AEAssessmentSessionDelegate::as_aeassessmentsessiondelegate(Self) -> Self
+pub fn AEAssessmentSessionDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn AEAssessmentSessionDelegate::assessment_session_did_begin(Self, AEAssessmentSession) -> Unit
+pub fn AEAssessmentSessionDelegate::assessment_session_did_end(Self, AEAssessmentSession) -> Unit
+pub fn AEAssessmentSessionDelegate::assessment_session_did_update(Self, AEAssessmentSession) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentSessionDelegate::assessment_session_did_update_available() -> Bool
+pub fn AEAssessmentSessionDelegate::assessment_session_failed_to_begin_with_error(Self, AEAssessmentSession, @Foundation.NSError) -> Unit
+pub fn AEAssessmentSessionDelegate::assessment_session_failed_to_update_to_configuration(Self, AEAssessmentSession, AEAssessmentConfiguration, error~ : @Foundation.NSError) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AEAssessmentSessionDelegate::assessment_session_failed_to_update_to_configuration_available() -> Bool
+pub fn AEAssessmentSessionDelegate::assessment_session_was_interrupted_with_error(Self, AEAssessmentSession, @Foundation.NSError) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] AEAssessmentSessionDelegate::cast(S) -> Self?
+pub fn AEAssessmentSessionDelegate::equal(Self, Self) -> Bool
+pub fn AEAssessmentSessionDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn AEAssessmentSessionDelegate::hash(Self) -> Int32
+pub fn AEAssessmentSessionDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn AEAssessmentSessionDelegate::not_equal(Self, Self) -> Bool
+pub fn AEAssessmentSessionDelegate::on_assessment_session_did_begin(@Objc2Runtime.ClassDecl, (Self, AEAssessmentSession) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn AEAssessmentSessionDelegate::on_assessment_session_did_end(@Objc2Runtime.ClassDecl, (Self, AEAssessmentSession) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn AEAssessmentSessionDelegate::on_assessment_session_did_update(@Objc2Runtime.ClassDecl, (Self, AEAssessmentSession) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn AEAssessmentSessionDelegate::on_failed_to_begin_with_error(@Objc2Runtime.ClassDecl, (Self, AEAssessmentSession, @Foundation.NSError) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn AEAssessmentSessionDelegate::on_failed_to_update_to_configuration(@Objc2Runtime.ClassDecl, (Self, AEAssessmentSession, AEAssessmentConfiguration, @Foundation.NSError) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn AEAssessmentSessionDelegate::on_was_interrupted_with_error(@Objc2Runtime.ClassDecl, (Self, AEAssessmentSession, @Foundation.NSError) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn AEAssessmentSessionDelegate::output(Self, &Logger) -> Unit
+pub fn AEAssessmentSessionDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn AEAssessmentSessionDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn AEAssessmentSessionDelegate::to_string(Self) -> String
+pub impl Eq for AEAssessmentSessionDelegate
+pub impl Hash for AEAssessmentSessionDelegate
+pub impl Show for AEAssessmentSessionDelegate
+pub impl IsAEAssessmentSessionDelegate for AEAssessmentSessionDelegate
+pub impl @Objc2Runtime.ObjCObject for AEAssessmentSessionDelegate
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct AEAutocorrectMode(UInt64)
+pub fn AEAutocorrectMode::compare(Self, Self) -> Int32
+pub fn AEAutocorrectMode::equal(Self, Self) -> Bool
+pub fn AEAutocorrectMode::from_raw(Int64) -> Self
+pub fn AEAutocorrectMode::hash(Self) -> Int32
+pub fn AEAutocorrectMode::hash_combine(Self, Hasher) -> Unit
+pub fn AEAutocorrectMode::none() -> Self
+pub fn AEAutocorrectMode::not_equal(Self, Self) -> Bool
+pub fn AEAutocorrectMode::op_ge(Self, Self) -> Bool
+pub fn AEAutocorrectMode::op_gt(Self, Self) -> Bool
+pub fn AEAutocorrectMode::op_le(Self, Self) -> Bool
+pub fn AEAutocorrectMode::op_lt(Self, Self) -> Bool
+pub fn AEAutocorrectMode::output(Self, &Logger) -> Unit
+pub fn AEAutocorrectMode::punctuation() -> Self
+pub fn AEAutocorrectMode::spelling() -> Self
+pub fn AEAutocorrectMode::to_raw(Self) -> Int64
+pub fn AEAutocorrectMode::to_repr(Self) -> @debug.Repr
+pub fn AEAutocorrectMode::to_string(Self) -> String
+pub impl Show for AEAutocorrectMode
+pub impl @Objc2Runtime.CEnum for AEAutocorrectMode
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct AEUserAccountType(Int64)
+pub fn AEUserAccountType::any() -> Self
+pub fn AEUserAccountType::compare(Self, Self) -> Int32
+pub fn AEUserAccountType::equal(Self, Self) -> Bool
+pub fn AEUserAccountType::from_raw(Int64) -> Self
+pub fn AEUserAccountType::guest() -> Self
+pub fn AEUserAccountType::hash(Self) -> Int32
+pub fn AEUserAccountType::hash_combine(Self, Hasher) -> Unit
+pub fn AEUserAccountType::not_equal(Self, Self) -> Bool
+pub fn AEUserAccountType::op_ge(Self, Self) -> Bool
+pub fn AEUserAccountType::op_gt(Self, Self) -> Bool
+pub fn AEUserAccountType::op_le(Self, Self) -> Bool
+pub fn AEUserAccountType::op_lt(Self, Self) -> Bool
+pub fn AEUserAccountType::output(Self, &Logger) -> Unit
+pub fn AEUserAccountType::standard() -> Self
+pub fn AEUserAccountType::to_raw(Self) -> Int64
+pub fn AEUserAccountType::to_repr(Self) -> @debug.Repr
+pub fn AEUserAccountType::to_string(Self) -> String
+pub impl Show for AEUserAccountType
+pub impl @Objc2Runtime.CEnum for AEUserAccountType
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsAEAssessmentApplication {
+  fn as_aeassessmentapplication(Self) -> AEAssessmentApplication
+}
+
+pub(open) trait IsAEAssessmentBinaryExecutable {
+  fn as_aeassessmentbinaryexecutable(Self) -> AEAssessmentBinaryExecutable
+}
+
+pub(open) trait IsAEAssessmentBinaryExecutableConfiguration {
+  fn as_aeassessmentbinaryexecutableconfiguration(Self) -> AEAssessmentBinaryExecutableConfiguration
+}
+
+pub(open) trait IsAEAssessmentConfiguration {
+  fn as_aeassessmentconfiguration(Self) -> AEAssessmentConfiguration
+}
+
+pub(open) trait IsAEAssessmentParticipantConfiguration {
+  fn as_aeassessmentparticipantconfiguration(Self) -> AEAssessmentParticipantConfiguration
+}
+
+pub(open) trait IsAEAssessmentSession {
+  fn as_aeassessmentsession(Self) -> AEAssessmentSession
+}
+
+pub(open) trait IsAEAssessmentSessionDelegate {
+  fn as_aeassessmentsessiondelegate(Self) -> AEAssessmentSessionDelegate
+}

@@ -1,0 +1,362 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/DiskArbitration"
+
+import {
+  "opraying/objc2/CoreFoundation",
+  "opraying/objc2/Dispatch",
+  "opraying/objc2/Objc2Runtime",
+}
+
+// Values
+pub fn adopt_daapprovalsession(DAApprovalSession) -> DAApprovalSession?
+
+pub fn adopt_daapprovalsession_retained(DAApprovalSession) -> @Objc2Runtime.CFRetained[DAApprovalSession]?
+
+pub fn adopt_dadisk(DADisk) -> DADisk?
+
+pub fn adopt_dadisk_retained(DADisk) -> @Objc2Runtime.CFRetained[DADisk]?
+
+pub fn adopt_dadissenter(DADissenter) -> DADissenter?
+
+pub fn adopt_dasession(DASession) -> DASession?
+
+pub fn adopt_dasession_retained(DASession) -> @Objc2Runtime.CFRetained[DASession]?
+
+pub fn[S : @Objc2Runtime.IsCFType] da_approval_session_create(S) -> @Objc2Runtime.CFRetained[DAApprovalSession]? raise @Objc2Runtime.CocoaError
+
+pub fn da_approval_session_create_available() -> Bool
+
+pub fn da_approval_session_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError
+
+pub fn da_approval_session_get_type_id_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] da_approval_session_schedule_with_run_loop(DAApprovalSession, @CoreFoundation.CFRunLoop, S) -> Unit
+
+pub fn[S : @CoreFoundation.AsCFString] da_approval_session_unschedule_from_run_loop(DAApprovalSession, @CoreFoundation.CFRunLoop, S) -> Unit
+
+pub fn da_disk_claim(DADisk, UInt32, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError
+
+pub fn da_disk_claim_available() -> Bool
+
+pub fn da_disk_copy_description(DADisk) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError
+
+pub fn da_disk_copy_description_available() -> Bool
+
+pub fn da_disk_copy_whole_disk(DADisk) -> @Objc2Runtime.CFRetained[DADisk]? raise @Objc2Runtime.CocoaError
+
+pub fn da_disk_copy_whole_disk_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType] da_disk_create_from_bsd_name(S, DASession, String) -> @Objc2Runtime.CFRetained[DADisk]? raise @Objc2Runtime.CocoaError
+
+pub fn da_disk_create_from_bsd_name_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType] da_disk_create_from_volume_path(S, DASession, @CoreFoundation.CFURL) -> @Objc2Runtime.CFRetained[DADisk]? raise @Objc2Runtime.CocoaError
+
+pub fn da_disk_create_from_volume_path_available() -> Bool
+
+pub fn da_disk_eject(DADisk, UInt32, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError
+
+pub fn da_disk_eject_available() -> Bool
+
+pub fn da_disk_get_bsd_name(DADisk) -> Bytes
+
+pub fn da_disk_get_options(DADisk) -> UInt32 raise @Objc2Runtime.CocoaError
+
+pub fn da_disk_get_options_available() -> Bool
+
+pub fn da_disk_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError
+
+pub fn da_disk_get_type_id_available() -> Bool
+
+pub fn da_disk_is_claimed(DADisk) -> Bool
+
+pub fn da_disk_mount(DADisk, @CoreFoundation.CFURL?, UInt32, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError
+
+pub fn da_disk_mount_available() -> Bool
+
+pub fn da_disk_mount_with_arguments(DADisk, @CoreFoundation.CFURL?, UInt32, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @CoreFoundation.CFString?) -> Unit raise @Objc2Runtime.CocoaError
+
+pub fn da_disk_mount_with_arguments_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] da_disk_rename(DADisk, S, UInt32, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError
+
+pub fn da_disk_rename_available() -> Bool
+
+pub fn da_disk_set_options(DADisk, UInt32, Bool) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn da_disk_set_options_available() -> Bool
+
+pub fn da_disk_unclaim(DADisk) -> Unit
+
+pub fn da_disk_unmount(DADisk, UInt32, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError
+
+pub fn da_disk_unmount_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType] da_dissenter_create(S, Int32, @CoreFoundation.CFString?) -> DADissenter raise @Objc2Runtime.CocoaError
+
+pub fn da_dissenter_create_available() -> Bool
+
+pub fn da_dissenter_get_status(DADissenter) -> Int32
+
+pub fn da_dissenter_get_status_string(DADissenter) -> @CoreFoundation.CFString? raise @Objc2Runtime.CocoaError
+
+pub fn da_dissenter_get_status_string_available() -> Bool
+
+pub fn da_register_disk_appeared_callback(DASession, @CoreFoundation.CFDictionary?, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError
+
+pub fn da_register_disk_appeared_callback_available() -> Bool
+
+pub fn da_register_disk_description_changed_callback(DASession, @CoreFoundation.CFDictionary?, @CoreFoundation.CFArray?, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError
+
+pub fn da_register_disk_description_changed_callback_available() -> Bool
+
+pub fn da_register_disk_disappeared_callback(DASession, @CoreFoundation.CFDictionary?, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError
+
+pub fn da_register_disk_disappeared_callback_available() -> Bool
+
+pub fn da_register_disk_eject_approval_callback(DASession, @CoreFoundation.CFDictionary?, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError
+
+pub fn da_register_disk_eject_approval_callback_available() -> Bool
+
+pub fn da_register_disk_mount_approval_callback(DASession, @CoreFoundation.CFDictionary?, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError
+
+pub fn da_register_disk_mount_approval_callback_available() -> Bool
+
+pub fn da_register_disk_peek_callback(DASession, @CoreFoundation.CFDictionary?, Int64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError
+
+pub fn da_register_disk_peek_callback_available() -> Bool
+
+pub fn da_register_disk_unmount_approval_callback(DASession, @CoreFoundation.CFDictionary?, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError
+
+pub fn da_register_disk_unmount_approval_callback_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType] da_session_create(S) -> @Objc2Runtime.CFRetained[DASession]? raise @Objc2Runtime.CocoaError
+
+pub fn da_session_create_available() -> Bool
+
+pub fn da_session_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError
+
+pub fn da_session_get_type_id_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] da_session_schedule_with_run_loop(DASession, @CoreFoundation.CFRunLoop, S) -> Unit
+
+pub fn da_session_set_dispatch_queue(DASession, @Dispatch.DispatchQueue?) -> Unit raise @Objc2Runtime.CocoaError
+
+pub fn da_session_set_dispatch_queue_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] da_session_unschedule_from_run_loop(DASession, @CoreFoundation.CFRunLoop, S) -> Unit
+
+pub fn da_unregister_approval_callback(DASession, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit
+
+pub fn da_unregister_callback(DASession, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit
+
+pub fn dadissenter_as_cftype(DADissenter) -> @Objc2Runtime.CFType
+
+pub fn dasession_as_cftype(DASession) -> @Objc2Runtime.CFType
+
+pub let kDADiskClaimOptionDefault : UInt32
+
+pub let kDADiskEjectOptionDefault : UInt32
+
+pub let kDADiskMountOptionDefault : UInt32
+
+pub let kDADiskMountOptionNoFollow : UInt32
+
+pub let kDADiskMountOptionWhole : UInt32
+
+pub let kDADiskOptionDefault : UInt32
+
+pub let kDADiskRenameOptionDefault : UInt32
+
+pub let kDADiskUnmountOptionDefault : UInt32
+
+pub let kDADiskUnmountOptionForce : UInt32
+
+pub let kDADiskUnmountOptionWhole : UInt32
+
+pub fn k_da_disk_description_bus_name_key() -> @CoreFoundation.CFString?
+
+pub fn k_da_disk_description_bus_path_key() -> @CoreFoundation.CFString?
+
+pub fn k_da_disk_description_device_guid_key() -> @CoreFoundation.CFString?
+
+pub fn k_da_disk_description_device_internal_key() -> @CoreFoundation.CFString?
+
+pub fn k_da_disk_description_device_model_key() -> @CoreFoundation.CFString?
+
+pub fn k_da_disk_description_device_path_key() -> @CoreFoundation.CFString?
+
+pub fn k_da_disk_description_device_protocol_key() -> @CoreFoundation.CFString?
+
+pub fn k_da_disk_description_device_revision_key() -> @CoreFoundation.CFString?
+
+pub fn k_da_disk_description_device_tdm_locked_key() -> @CoreFoundation.CFString?
+
+pub fn k_da_disk_description_device_unit_key() -> @CoreFoundation.CFString?
+
+pub fn k_da_disk_description_device_vendor_key() -> @CoreFoundation.CFString?
+
+pub fn k_da_disk_description_fs_kit_prefix() -> @CoreFoundation.CFString?
+
+pub fn k_da_disk_description_match_media_unformatted() -> @CoreFoundation.CFDictionary?
+
+pub fn k_da_disk_description_match_media_whole() -> @CoreFoundation.CFDictionary?
+
+pub fn k_da_disk_description_match_volume_mountable() -> @CoreFoundation.CFDictionary?
+
+pub fn k_da_disk_description_match_volume_unrecognized() -> @CoreFoundation.CFDictionary?
+
+pub fn k_da_disk_description_media_block_size_key() -> @CoreFoundation.CFString?
+
+pub fn k_da_disk_description_media_bsd_major_key() -> @CoreFoundation.CFString?
+
+pub fn k_da_disk_description_media_bsd_minor_key() -> @CoreFoundation.CFString?
+
+pub fn k_da_disk_description_media_bsd_name_key() -> @CoreFoundation.CFString?
+
+pub fn k_da_disk_description_media_bsd_unit_key() -> @CoreFoundation.CFString?
+
+pub fn k_da_disk_description_media_content_key() -> @CoreFoundation.CFString?
+
+pub fn k_da_disk_description_media_ejectable_key() -> @CoreFoundation.CFString?
+
+pub fn k_da_disk_description_media_encrypted_key() -> @CoreFoundation.CFString?
+
+pub fn k_da_disk_description_media_encryption_detail_key() -> @CoreFoundation.CFString?
+
+pub fn k_da_disk_description_media_icon_key() -> @CoreFoundation.CFString?
+
+pub fn k_da_disk_description_media_kind_key() -> @CoreFoundation.CFString?
+
+pub fn k_da_disk_description_media_leaf_key() -> @CoreFoundation.CFString?
+
+pub fn k_da_disk_description_media_name_key() -> @CoreFoundation.CFString?
+
+pub fn k_da_disk_description_media_path_key() -> @CoreFoundation.CFString?
+
+pub fn k_da_disk_description_media_removable_key() -> @CoreFoundation.CFString?
+
+pub fn k_da_disk_description_media_size_key() -> @CoreFoundation.CFString?
+
+pub fn k_da_disk_description_media_type_key() -> @CoreFoundation.CFString?
+
+pub fn k_da_disk_description_media_uuid_key() -> @CoreFoundation.CFString?
+
+pub fn k_da_disk_description_media_whole_key() -> @CoreFoundation.CFString?
+
+pub fn k_da_disk_description_media_writable_key() -> @CoreFoundation.CFString?
+
+pub fn k_da_disk_description_repair_running_key() -> @CoreFoundation.CFString?
+
+pub fn k_da_disk_description_volume_kind_key() -> @CoreFoundation.CFString?
+
+pub fn k_da_disk_description_volume_mountable_key() -> @CoreFoundation.CFString?
+
+pub fn k_da_disk_description_volume_name_key() -> @CoreFoundation.CFString?
+
+pub fn k_da_disk_description_volume_network_key() -> @CoreFoundation.CFString?
+
+pub fn k_da_disk_description_volume_path_key() -> @CoreFoundation.CFString?
+
+pub fn k_da_disk_description_volume_type_key() -> @CoreFoundation.CFString?
+
+pub fn k_da_disk_description_volume_uuid_key() -> @CoreFoundation.CFString?
+
+pub fn k_da_disk_description_watch_volume_name() -> @CoreFoundation.CFArray?
+
+pub fn k_da_disk_description_watch_volume_path() -> @CoreFoundation.CFArray?
+
+pub fn null_daapprovalsession() -> DAApprovalSession
+
+pub fn null_dadisk() -> DADisk
+
+pub fn null_dadissenter() -> DADissenter
+
+pub fn null_dasession() -> DASession
+
+pub fn retain_daapprovalsession(DAApprovalSession) -> @Objc2Runtime.CFRetained[DAApprovalSession]?
+
+pub fn retain_dadisk(DADisk) -> @Objc2Runtime.CFRetained[DADisk]?
+
+pub fn retain_dasession(DASession) -> @Objc2Runtime.CFRetained[DASession]?
+
+// Errors
+
+// Types and methods
+#external
+pub type DAApprovalSession
+pub fn DAApprovalSession::as_cftype(Self) -> @Objc2Runtime.CFType
+pub fn DAApprovalSession::as_dasession(Self) -> DASession
+pub fn DAApprovalSession::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn DAApprovalSession::equal(Self, Self) -> Bool
+pub fn DAApprovalSession::from_cftype(@Objc2Runtime.CFType) -> Self
+pub fn DAApprovalSession::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn DAApprovalSession::not_equal(Self, Self) -> Bool
+pub fn[S : @CoreFoundation.AsCFString] DAApprovalSession::schedule_with_run_loop(Self, @CoreFoundation.CFRunLoop, S) -> Unit
+pub fn DAApprovalSession::try_from_cftype(@Objc2Runtime.CFType) -> Self?
+pub fn[S : @CoreFoundation.AsCFString] DAApprovalSession::unschedule_from_run_loop(Self, @CoreFoundation.CFRunLoop, S) -> Unit
+pub impl Eq for DAApprovalSession
+pub impl @Objc2Runtime.IsCFType for DAApprovalSession
+
+#external
+pub type DADisk
+pub fn DADisk::as_cftype(Self) -> @Objc2Runtime.CFType
+pub fn DADisk::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn DADisk::bsd_name(Self) -> Bytes
+pub fn DADisk::claim(Self, UInt32, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError
+pub fn DADisk::copy_description(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError
+pub fn DADisk::copy_whole_disk(Self) -> @Objc2Runtime.CFRetained[Self]? raise @Objc2Runtime.CocoaError
+pub fn DADisk::eject(Self, UInt32, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError
+pub fn DADisk::equal(Self, Self) -> Bool
+pub fn DADisk::from_cftype(@Objc2Runtime.CFType) -> Self
+pub fn DADisk::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn DADisk::is_claimed(Self) -> Bool
+pub fn DADisk::mount(Self, @CoreFoundation.CFURL?, UInt32, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError
+pub fn DADisk::mount_with_arguments(Self, @CoreFoundation.CFURL?, UInt32, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @CoreFoundation.CFString?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn DADisk::not_equal(Self, Self) -> Bool
+pub fn DADisk::options(Self) -> UInt32 raise @Objc2Runtime.CocoaError
+pub fn[S : @CoreFoundation.AsCFString] DADisk::rename(Self, S, UInt32, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError
+pub fn DADisk::set_options(Self, UInt32, Bool) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn DADisk::try_from_cftype(@Objc2Runtime.CFType) -> Self?
+pub fn DADisk::unclaim(Self) -> Unit
+pub fn DADisk::unmount(Self, UInt32, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError
+pub impl Eq for DADisk
+pub impl @Objc2Runtime.IsCFType for DADisk
+
+#external
+pub type DADissenter
+pub fn DADissenter::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn DADissenter::equal(Self, Self) -> Bool
+pub fn DADissenter::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn DADissenter::not_equal(Self, Self) -> Bool
+pub fn DADissenter::status(Self) -> Int32
+pub fn DADissenter::status_string(Self) -> @CoreFoundation.CFString? raise @Objc2Runtime.CocoaError
+pub impl Eq for DADissenter
+
+#external
+pub type DASession
+pub fn DASession::as_cftype(Self) -> @Objc2Runtime.CFType
+pub fn DASession::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn DASession::equal(Self, Self) -> Bool
+pub fn DASession::from_cftype(@Objc2Runtime.CFType) -> Self
+pub fn DASession::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn DASession::not_equal(Self, Self) -> Bool
+pub fn[S : @CoreFoundation.AsCFString] DASession::schedule_with_run_loop(Self, @CoreFoundation.CFRunLoop, S) -> Unit
+pub fn DASession::set_dispatch_queue(Self, @Dispatch.DispatchQueue?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn DASession::try_from_cftype(@Objc2Runtime.CFType) -> Self?
+pub fn[S : @CoreFoundation.AsCFString] DASession::unschedule_from_run_loop(Self, @CoreFoundation.CFRunLoop, S) -> Unit
+pub impl Eq for DASession
+pub impl @Objc2Runtime.IsCFType for DASession
+
+// Type aliases
+pub using @Objc2Runtime {type CFType}
+
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits

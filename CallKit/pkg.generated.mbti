@@ -1,0 +1,1831 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/CallKit"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/objc2/AVFAudio",
+  "opraying/objc2/Dispatch",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Objc2Runtime",
+}
+
+// Values
+pub const CXCallDirectoryEnabledStatusDisabled : Int64 = 1
+
+pub const CXCallDirectoryEnabledStatusEnabled : Int64 = 2
+
+pub const CXCallDirectoryEnabledStatusUnknown : Int64 = 0
+
+pub const CXCallEndedReasonAnsweredElsewhere : Int64 = 4
+
+pub const CXCallEndedReasonDeclinedElsewhere : Int64 = 5
+
+pub const CXCallEndedReasonFailed : Int64 = 1
+
+pub const CXCallEndedReasonRemoteEnded : Int64 = 2
+
+pub const CXCallEndedReasonUnanswered : Int64 = 3
+
+pub const CXErrorCodeCallDirectoryManagerErrorCurrentlyLoading : Int64 = 7
+
+pub const CXErrorCodeCallDirectoryManagerErrorDuplicateEntries : Int64 = 4
+
+pub const CXErrorCodeCallDirectoryManagerErrorEntriesOutOfOrder : Int64 = 3
+
+pub const CXErrorCodeCallDirectoryManagerErrorExtensionDisabled : Int64 = 6
+
+pub const CXErrorCodeCallDirectoryManagerErrorLoadingInterrupted : Int64 = 2
+
+pub const CXErrorCodeCallDirectoryManagerErrorMaximumEntriesExceeded : Int64 = 5
+
+pub const CXErrorCodeCallDirectoryManagerErrorNoExtensionFound : Int64 = 1
+
+pub const CXErrorCodeCallDirectoryManagerErrorUnexpectedIncrementalRemoval : Int64 = 8
+
+pub const CXErrorCodeCallDirectoryManagerErrorUnknown : Int64 = 0
+
+pub const CXErrorCodeIncomingCallErrorCallIsProtected : Int64 = 6
+
+pub const CXErrorCodeIncomingCallErrorCallUUIDAlreadyExists : Int64 = 2
+
+pub const CXErrorCodeIncomingCallErrorFilteredByBlockList : Int64 = 4
+
+pub const CXErrorCodeIncomingCallErrorFilteredByDoNotDisturb : Int64 = 3
+
+pub const CXErrorCodeIncomingCallErrorFilteredBySensitiveParticipants : Int64 = 7
+
+pub const CXErrorCodeIncomingCallErrorFilteredDuringRestrictedSharingMode : Int64 = 5
+
+pub const CXErrorCodeIncomingCallErrorUnentitled : Int64 = 1
+
+pub const CXErrorCodeIncomingCallErrorUnknown : Int64 = 0
+
+pub const CXErrorCodeInvalidArgument : Int64 = 2
+
+pub const CXErrorCodeMissingVoIPBackgroundMode : Int64 = 3
+
+pub const CXErrorCodeNotificationServiceExtensionErrorInvalidClientProcess : Int64 = 1
+
+pub const CXErrorCodeNotificationServiceExtensionErrorMissingNotificationFilteringEntitlement : Int64 = 2
+
+pub const CXErrorCodeNotificationServiceExtensionErrorUnknown : Int64 = 0
+
+pub const CXErrorCodeRequestTransactionErrorCallIsProtected : Int64 = 8
+
+pub const CXErrorCodeRequestTransactionErrorCallUUIDAlreadyExists : Int64 = 5
+
+pub const CXErrorCodeRequestTransactionErrorEmptyTransaction : Int64 = 3
+
+pub const CXErrorCodeRequestTransactionErrorInvalidAction : Int64 = 6
+
+pub const CXErrorCodeRequestTransactionErrorMaximumCallGroupsReached : Int64 = 7
+
+pub const CXErrorCodeRequestTransactionErrorUnentitled : Int64 = 1
+
+pub const CXErrorCodeRequestTransactionErrorUnknown : Int64 = 0
+
+pub const CXErrorCodeRequestTransactionErrorUnknownCallProvider : Int64 = 2
+
+pub const CXErrorCodeRequestTransactionErrorUnknownCallUUID : Int64 = 4
+
+pub const CXErrorCodeUnentitled : Int64 = 1
+
+pub const CXErrorCodeUnknownError : Int64 = 0
+
+pub const CXHandleTypeEmailAddress : Int64 = 3
+
+pub const CXHandleTypeGeneric : Int64 = 1
+
+pub const CXHandleTypePhoneNumber : Int64 = 2
+
+pub const CXPlayDTMFCallActionTypeHardPause : Int64 = 3
+
+pub const CXPlayDTMFCallActionTypeSingleTone : Int64 = 1
+
+pub const CXPlayDTMFCallActionTypeSoftPause : Int64 = 2
+
+pub const CXTranslationEngineCustom : Int64 = 1
+
+pub const CXTranslationEngineDefault : Int64 = 0
+
+pub fn cx_error_domain() -> String?
+
+pub fn cx_error_domain_call_directory_manager() -> String?
+
+pub fn cx_error_domain_incoming_call() -> String?
+
+pub fn cx_error_domain_notification_service_extension() -> String?
+
+pub fn cx_error_domain_request_transaction() -> String?
+
+// Errors
+
+// Types and methods
+pub struct CXAction(@Objc2Runtime.Object)
+pub fn CXAction::access_instance_variables_directly() -> Bool
+pub fn CXAction::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CXAction::alloc() -> Self
+pub fn CXAction::as_cxaction(Self) -> Self
+pub fn CXAction::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CXAction::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CXAction::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CXAction::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CXAction::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CXAction::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CXAction::cast(S) -> Self?
+pub fn CXAction::class() -> @Objc2Runtime.Class
+pub fn CXAction::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CXAction::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CXAction::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CXAction::debug_description() -> String?
+pub fn CXAction::description() -> String?
+pub fn CXAction::equal(Self, Self) -> Bool
+pub fn CXAction::fail(Self) -> Unit
+pub fn CXAction::from_object(@Objc2Runtime.Object) -> Self
+pub fn CXAction::fulfill(Self) -> Unit
+pub fn CXAction::hash() -> UInt64
+pub fn CXAction::hash_combine(Self, Hasher) -> Unit
+pub fn CXAction::init(Self) -> Self
+pub fn CXAction::init_with_coder(Self, @Foundation.NSCoder) -> Self?
+pub fn CXAction::initialize() -> Unit
+pub fn CXAction::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CXAction::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CXAction::is_complete(Self) -> Bool
+pub fn CXAction::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CXAction::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CXAction::load() -> Unit
+pub fn CXAction::new() -> Self
+pub fn CXAction::new_with_coder(@Foundation.NSCoder) -> Self?
+pub fn CXAction::not_equal(Self, Self) -> Bool
+pub fn CXAction::output(Self, &Logger) -> Unit
+pub fn CXAction::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CXAction::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CXAction::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CXAction::set_version(Int64) -> Unit
+pub fn CXAction::static_class() -> @Objc2Runtime.Class?
+pub fn CXAction::superclass() -> @Objc2Runtime.Class
+pub fn CXAction::supports_secure_coding() -> Bool
+pub fn CXAction::tap(Self, (Self) -> Unit) -> Self
+pub fn CXAction::timeout_date(Self) -> @Foundation.NSDate
+pub fn CXAction::to_string(Self) -> String
+pub fn CXAction::use_stored_accessor() -> Bool
+pub fn CXAction::uuid(Self) -> @Foundation.NSUUID
+pub fn CXAction::version() -> Int64
+pub impl Eq for CXAction
+pub impl Hash for CXAction
+pub impl Show for CXAction
+pub impl IsCXAction for CXAction
+pub impl @Foundation.IsNSObject for CXAction
+pub impl @Objc2Runtime.ObjCObject for CXAction
+
+pub struct CXAnswerCallAction(@Objc2Runtime.Object)
+pub fn CXAnswerCallAction::access_instance_variables_directly() -> Bool
+pub fn CXAnswerCallAction::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CXAnswerCallAction::alloc() -> Self
+pub fn CXAnswerCallAction::as_cxaction(Self) -> CXAction
+pub fn CXAnswerCallAction::as_cxanswercallaction(Self) -> Self
+pub fn CXAnswerCallAction::as_cxcallaction(Self) -> CXCallAction
+pub fn CXAnswerCallAction::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CXAnswerCallAction::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CXAnswerCallAction::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CXAnswerCallAction::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CXAnswerCallAction::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CXAnswerCallAction::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CXAnswerCallAction::cast(S) -> Self?
+pub fn CXAnswerCallAction::class() -> @Objc2Runtime.Class
+pub fn CXAnswerCallAction::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CXAnswerCallAction::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CXAnswerCallAction::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CXAnswerCallAction::debug_description() -> String?
+pub fn CXAnswerCallAction::description() -> String?
+pub fn CXAnswerCallAction::equal(Self, Self) -> Bool
+pub fn CXAnswerCallAction::from_object(@Objc2Runtime.Object) -> Self
+pub fn CXAnswerCallAction::fulfill_with_date_connected(Self, @Foundation.NSDate) -> Unit
+pub fn CXAnswerCallAction::hash() -> UInt64
+pub fn CXAnswerCallAction::hash_combine(Self, Hasher) -> Unit
+pub fn CXAnswerCallAction::init(Self) -> Self
+pub fn CXAnswerCallAction::init_with_call_uuid(Self, @Foundation.NSUUID) -> Self
+pub fn CXAnswerCallAction::init_with_coder(Self, @Foundation.NSCoder) -> Self?
+pub fn CXAnswerCallAction::initialize() -> Unit
+pub fn CXAnswerCallAction::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CXAnswerCallAction::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CXAnswerCallAction::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CXAnswerCallAction::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CXAnswerCallAction::load() -> Unit
+pub fn CXAnswerCallAction::new() -> Self
+pub fn CXAnswerCallAction::new_with_call_uuid(@Foundation.NSUUID) -> Self
+pub fn CXAnswerCallAction::new_with_coder(@Foundation.NSCoder) -> Self?
+pub fn CXAnswerCallAction::not_equal(Self, Self) -> Bool
+pub fn CXAnswerCallAction::output(Self, &Logger) -> Unit
+pub fn CXAnswerCallAction::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CXAnswerCallAction::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CXAnswerCallAction::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CXAnswerCallAction::set_version(Int64) -> Unit
+pub fn CXAnswerCallAction::static_class() -> @Objc2Runtime.Class?
+pub fn CXAnswerCallAction::superclass() -> @Objc2Runtime.Class
+pub fn CXAnswerCallAction::supports_secure_coding() -> Bool
+pub fn CXAnswerCallAction::tap(Self, (Self) -> Unit) -> Self
+pub fn CXAnswerCallAction::to_string(Self) -> String
+pub fn CXAnswerCallAction::use_stored_accessor() -> Bool
+pub fn CXAnswerCallAction::version() -> Int64
+pub impl Eq for CXAnswerCallAction
+pub impl Hash for CXAnswerCallAction
+pub impl Show for CXAnswerCallAction
+pub impl IsCXAction for CXAnswerCallAction
+pub impl IsCXAnswerCallAction for CXAnswerCallAction
+pub impl IsCXCallAction for CXAnswerCallAction
+pub impl @Foundation.IsNSObject for CXAnswerCallAction
+pub impl @Objc2Runtime.ObjCObject for CXAnswerCallAction
+
+pub struct CXCall(@Objc2Runtime.Object)
+pub fn CXCall::access_instance_variables_directly() -> Bool
+pub fn CXCall::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CXCall::alloc() -> Self
+pub fn CXCall::as_cxcall(Self) -> Self
+pub fn CXCall::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CXCall::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CXCall::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CXCall::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CXCall::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CXCall::cast(S) -> Self?
+pub fn CXCall::class() -> @Objc2Runtime.Class
+pub fn CXCall::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CXCall::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CXCall::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CXCall::debug_description() -> String?
+pub fn CXCall::description() -> String?
+pub fn CXCall::equal(Self, Self) -> Bool
+pub fn CXCall::from_object(@Objc2Runtime.Object) -> Self
+pub fn CXCall::has_connected(Self) -> Bool
+pub fn CXCall::has_ended(Self) -> Bool
+pub fn CXCall::hash() -> UInt64
+pub fn CXCall::hash_combine(Self, Hasher) -> Unit
+pub fn CXCall::initialize() -> Unit
+pub fn CXCall::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CXCall::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CXCall::is_equal_to_call(Self, Self) -> Bool
+pub fn CXCall::is_on_hold(Self) -> Bool
+pub fn CXCall::is_outgoing(Self) -> Bool
+pub fn CXCall::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CXCall::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CXCall::load() -> Unit
+pub fn CXCall::new() -> Self
+pub fn CXCall::not_equal(Self, Self) -> Bool
+pub fn CXCall::output(Self, &Logger) -> Unit
+pub fn CXCall::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CXCall::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CXCall::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CXCall::set_version(Int64) -> Unit
+pub fn CXCall::static_class() -> @Objc2Runtime.Class?
+pub fn CXCall::superclass() -> @Objc2Runtime.Class
+pub fn CXCall::tap(Self, (Self) -> Unit) -> Self
+pub fn CXCall::to_string(Self) -> String
+pub fn CXCall::use_stored_accessor() -> Bool
+pub fn CXCall::uuid(Self) -> @Foundation.NSUUID
+pub fn CXCall::version() -> Int64
+pub impl Eq for CXCall
+pub impl Hash for CXCall
+pub impl Show for CXCall
+pub impl IsCXCall for CXCall
+pub impl @Foundation.IsNSObject for CXCall
+pub impl @Objc2Runtime.ObjCObject for CXCall
+
+pub struct CXCallAction(@Objc2Runtime.Object)
+pub fn CXCallAction::access_instance_variables_directly() -> Bool
+pub fn CXCallAction::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CXCallAction::alloc() -> Self
+pub fn CXCallAction::as_cxaction(Self) -> CXAction
+pub fn CXCallAction::as_cxcallaction(Self) -> Self
+pub fn CXCallAction::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CXCallAction::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CXCallAction::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CXCallAction::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CXCallAction::call_uuid(Self) -> @Foundation.NSUUID
+pub fn CXCallAction::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CXCallAction::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CXCallAction::cast(S) -> Self?
+pub fn CXCallAction::class() -> @Objc2Runtime.Class
+pub fn CXCallAction::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CXCallAction::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CXCallAction::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CXCallAction::debug_description() -> String?
+pub fn CXCallAction::description() -> String?
+pub fn CXCallAction::equal(Self, Self) -> Bool
+pub fn CXCallAction::from_object(@Objc2Runtime.Object) -> Self
+pub fn CXCallAction::hash() -> UInt64
+pub fn CXCallAction::hash_combine(Self, Hasher) -> Unit
+pub fn CXCallAction::init_with_call_uuid(Self, @Foundation.NSUUID) -> Self
+pub fn CXCallAction::init_with_coder(Self, @Foundation.NSCoder) -> Self?
+pub fn CXCallAction::initialize() -> Unit
+pub fn CXCallAction::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CXCallAction::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CXCallAction::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CXCallAction::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CXCallAction::load() -> Unit
+pub fn CXCallAction::new() -> Self
+pub fn CXCallAction::new_with_call_uuid(@Foundation.NSUUID) -> Self
+pub fn CXCallAction::new_with_coder(@Foundation.NSCoder) -> Self?
+pub fn CXCallAction::not_equal(Self, Self) -> Bool
+pub fn CXCallAction::output(Self, &Logger) -> Unit
+pub fn CXCallAction::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CXCallAction::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CXCallAction::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CXCallAction::set_version(Int64) -> Unit
+pub fn CXCallAction::static_class() -> @Objc2Runtime.Class?
+pub fn CXCallAction::superclass() -> @Objc2Runtime.Class
+pub fn CXCallAction::supports_secure_coding() -> Bool
+pub fn CXCallAction::tap(Self, (Self) -> Unit) -> Self
+pub fn CXCallAction::to_string(Self) -> String
+pub fn CXCallAction::use_stored_accessor() -> Bool
+pub fn CXCallAction::version() -> Int64
+pub impl Eq for CXCallAction
+pub impl Hash for CXCallAction
+pub impl Show for CXCallAction
+pub impl IsCXAction for CXCallAction
+pub impl IsCXCallAction for CXCallAction
+pub impl @Foundation.IsNSObject for CXCallAction
+pub impl @Objc2Runtime.ObjCObject for CXCallAction
+
+pub struct CXCallController(@Objc2Runtime.Object)
+pub fn CXCallController::access_instance_variables_directly() -> Bool
+pub fn CXCallController::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CXCallController::alloc() -> Self
+pub fn CXCallController::as_cxcallcontroller(Self) -> Self
+pub fn CXCallController::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CXCallController::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CXCallController::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CXCallController::call_observer(Self) -> CXCallObserver
+pub fn CXCallController::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CXCallController::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CXCallController::cast(S) -> Self?
+pub fn CXCallController::class() -> @Objc2Runtime.Class
+pub fn CXCallController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CXCallController::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CXCallController::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CXCallController::debug_description() -> String?
+pub fn CXCallController::description() -> String?
+pub fn CXCallController::equal(Self, Self) -> Bool
+pub fn CXCallController::from_object(@Objc2Runtime.Object) -> Self
+pub fn CXCallController::hash() -> UInt64
+pub fn CXCallController::hash_combine(Self, Hasher) -> Unit
+pub fn CXCallController::init(Self) -> Self
+pub fn CXCallController::init_with_queue(Self, @Dispatch.DispatchQueue) -> Self
+pub fn CXCallController::initialize() -> Unit
+pub fn CXCallController::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CXCallController::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CXCallController::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CXCallController::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CXCallController::load() -> Unit
+pub fn CXCallController::new() -> Self
+pub fn CXCallController::new_with_queue(@Dispatch.DispatchQueue) -> Self
+pub fn CXCallController::not_equal(Self, Self) -> Bool
+pub fn CXCallController::output(Self, &Logger) -> Unit
+pub fn CXCallController::request_transaction(Self, CXTransaction, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn CXCallController::request_transaction_async(Self, CXTransaction) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CXCallController::request_transaction_raw(Self, CXTransaction, @Objc2Runtime.Block) -> Unit
+pub fn CXCallController::request_transaction_with_action(Self, CXAction, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn CXCallController::request_transaction_with_action_async(Self, CXAction) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CXCallController::request_transaction_with_action_raw(Self, CXAction, @Objc2Runtime.Block) -> Unit
+pub fn CXCallController::request_transaction_with_actions(Self, @Foundation.NSArrayOf[CXAction], (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn CXCallController::request_transaction_with_actions_async(Self, @Foundation.NSArrayOf[CXAction]) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CXCallController::request_transaction_with_actions_raw(Self, @Foundation.NSArrayOf[CXAction], @Objc2Runtime.Block) -> Unit
+pub fn CXCallController::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CXCallController::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CXCallController::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CXCallController::set_version(Int64) -> Unit
+pub fn CXCallController::static_class() -> @Objc2Runtime.Class?
+pub fn CXCallController::superclass() -> @Objc2Runtime.Class
+pub fn CXCallController::tap(Self, (Self) -> Unit) -> Self
+pub fn CXCallController::to_string(Self) -> String
+pub fn CXCallController::use_stored_accessor() -> Bool
+pub fn CXCallController::version() -> Int64
+pub impl Eq for CXCallController
+pub impl Hash for CXCallController
+pub impl Show for CXCallController
+pub impl IsCXCallController for CXCallController
+pub impl @Foundation.IsNSObject for CXCallController
+pub impl @Objc2Runtime.ObjCObject for CXCallController
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CXCallDirectoryEnabledStatus(Int64)
+pub fn CXCallDirectoryEnabledStatus::compare(Self, Self) -> Int32
+pub fn CXCallDirectoryEnabledStatus::disabled() -> Self
+pub fn CXCallDirectoryEnabledStatus::enabled() -> Self
+pub fn CXCallDirectoryEnabledStatus::equal(Self, Self) -> Bool
+pub fn CXCallDirectoryEnabledStatus::from_raw(Int64) -> Self
+pub fn CXCallDirectoryEnabledStatus::hash(Self) -> Int32
+pub fn CXCallDirectoryEnabledStatus::hash_combine(Self, Hasher) -> Unit
+pub fn CXCallDirectoryEnabledStatus::not_equal(Self, Self) -> Bool
+pub fn CXCallDirectoryEnabledStatus::op_ge(Self, Self) -> Bool
+pub fn CXCallDirectoryEnabledStatus::op_gt(Self, Self) -> Bool
+pub fn CXCallDirectoryEnabledStatus::op_le(Self, Self) -> Bool
+pub fn CXCallDirectoryEnabledStatus::op_lt(Self, Self) -> Bool
+pub fn CXCallDirectoryEnabledStatus::output(Self, &Logger) -> Unit
+pub fn CXCallDirectoryEnabledStatus::to_raw(Self) -> Int64
+pub fn CXCallDirectoryEnabledStatus::to_repr(Self) -> @debug.Repr
+pub fn CXCallDirectoryEnabledStatus::to_string(Self) -> String
+pub fn CXCallDirectoryEnabledStatus::unknown() -> Self
+pub impl Show for CXCallDirectoryEnabledStatus
+pub impl @Objc2Runtime.CEnum for CXCallDirectoryEnabledStatus
+
+pub struct CXCallDirectoryExtensionContext(@Objc2Runtime.Object)
+pub fn CXCallDirectoryExtensionContext::access_instance_variables_directly() -> Bool
+pub fn CXCallDirectoryExtensionContext::add_blocking_entry_with_next_sequential_phone_number(Self, Int64) -> Unit
+pub fn[S : @Foundation.ToNSString] CXCallDirectoryExtensionContext::add_identification_entry_with_next_sequential_phone_number(Self, Int64, label~ : S) -> Unit
+pub fn CXCallDirectoryExtensionContext::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CXCallDirectoryExtensionContext::alloc() -> Self
+pub fn CXCallDirectoryExtensionContext::as_cxcalldirectoryextensioncontext(Self) -> Self
+pub fn CXCallDirectoryExtensionContext::as_nsextensioncontext(Self) -> @Foundation.NSExtensionContext
+pub fn CXCallDirectoryExtensionContext::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CXCallDirectoryExtensionContext::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CXCallDirectoryExtensionContext::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CXCallDirectoryExtensionContext::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CXCallDirectoryExtensionContext::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CXCallDirectoryExtensionContext::cast(S) -> Self?
+pub fn CXCallDirectoryExtensionContext::class() -> @Objc2Runtime.Class
+pub fn CXCallDirectoryExtensionContext::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CXCallDirectoryExtensionContext::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CXCallDirectoryExtensionContext::complete_request(Self, (Bool) -> Unit) -> Unit
+pub async fn CXCallDirectoryExtensionContext::complete_request_async(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CXCallDirectoryExtensionContext::complete_request_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn CXCallDirectoryExtensionContext::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CXCallDirectoryExtensionContext::debug_description() -> String?
+pub fn CXCallDirectoryExtensionContext::delegate(Self) -> CXCallDirectoryExtensionContextDelegate?
+pub fn CXCallDirectoryExtensionContext::description() -> String?
+pub fn CXCallDirectoryExtensionContext::equal(Self, Self) -> Bool
+pub fn CXCallDirectoryExtensionContext::from_object(@Objc2Runtime.Object) -> Self
+pub fn CXCallDirectoryExtensionContext::hash() -> UInt64
+pub fn CXCallDirectoryExtensionContext::hash_combine(Self, Hasher) -> Unit
+pub fn CXCallDirectoryExtensionContext::init(Self) -> Self
+pub fn CXCallDirectoryExtensionContext::initialize() -> Unit
+pub fn CXCallDirectoryExtensionContext::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CXCallDirectoryExtensionContext::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CXCallDirectoryExtensionContext::is_incremental(Self) -> Bool
+pub fn CXCallDirectoryExtensionContext::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CXCallDirectoryExtensionContext::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CXCallDirectoryExtensionContext::load() -> Unit
+pub fn CXCallDirectoryExtensionContext::new() -> Self
+pub fn CXCallDirectoryExtensionContext::not_equal(Self, Self) -> Bool
+pub fn CXCallDirectoryExtensionContext::output(Self, &Logger) -> Unit
+pub fn CXCallDirectoryExtensionContext::remove_all_blocking_entries(Self) -> Unit
+pub fn CXCallDirectoryExtensionContext::remove_all_identification_entries(Self) -> Unit
+pub fn CXCallDirectoryExtensionContext::remove_blocking_entry_with_phone_number(Self, Int64) -> Unit
+pub fn CXCallDirectoryExtensionContext::remove_identification_entry_with_phone_number(Self, Int64) -> Unit
+pub fn CXCallDirectoryExtensionContext::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CXCallDirectoryExtensionContext::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn CXCallDirectoryExtensionContext::set_delegate(Self, CXCallDirectoryExtensionContextDelegate?) -> Unit
+pub fn[S : @Foundation.ToNSString] CXCallDirectoryExtensionContext::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CXCallDirectoryExtensionContext::set_version(Int64) -> Unit
+pub fn CXCallDirectoryExtensionContext::static_class() -> @Objc2Runtime.Class?
+pub fn CXCallDirectoryExtensionContext::superclass() -> @Objc2Runtime.Class
+pub fn CXCallDirectoryExtensionContext::tap(Self, (Self) -> Unit) -> Self
+pub fn CXCallDirectoryExtensionContext::to_string(Self) -> String
+pub fn CXCallDirectoryExtensionContext::use_stored_accessor() -> Bool
+pub fn CXCallDirectoryExtensionContext::version() -> Int64
+pub impl Eq for CXCallDirectoryExtensionContext
+pub impl Hash for CXCallDirectoryExtensionContext
+pub impl Show for CXCallDirectoryExtensionContext
+pub impl IsCXCallDirectoryExtensionContext for CXCallDirectoryExtensionContext
+pub impl @Foundation.IsNSExtensionContext for CXCallDirectoryExtensionContext
+pub impl @Foundation.IsNSObject for CXCallDirectoryExtensionContext
+pub impl @Objc2Runtime.ObjCObject for CXCallDirectoryExtensionContext
+
+pub struct CXCallDirectoryExtensionContextDelegate(@Objc2Runtime.Object)
+pub fn CXCallDirectoryExtensionContextDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CXCallDirectoryExtensionContextDelegate::as_cxcalldirectoryextensioncontextdelegate(Self) -> Self
+pub fn CXCallDirectoryExtensionContextDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] CXCallDirectoryExtensionContextDelegate::cast(S) -> Self?
+pub fn CXCallDirectoryExtensionContextDelegate::equal(Self, Self) -> Bool
+pub fn CXCallDirectoryExtensionContextDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn CXCallDirectoryExtensionContextDelegate::hash(Self) -> Int32
+pub fn CXCallDirectoryExtensionContextDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn CXCallDirectoryExtensionContextDelegate::not_equal(Self, Self) -> Bool
+pub fn CXCallDirectoryExtensionContextDelegate::on_request_failed_for_extension_context(@Objc2Runtime.ClassDecl, (Self, CXCallDirectoryExtensionContext, @Foundation.NSError) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CXCallDirectoryExtensionContextDelegate::output(Self, &Logger) -> Unit
+pub fn CXCallDirectoryExtensionContextDelegate::request_failed_for_extension_context(Self, CXCallDirectoryExtensionContext, with_error~ : @Foundation.NSError) -> Unit
+pub fn CXCallDirectoryExtensionContextDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn CXCallDirectoryExtensionContextDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn CXCallDirectoryExtensionContextDelegate::to_string(Self) -> String
+pub impl Eq for CXCallDirectoryExtensionContextDelegate
+pub impl Hash for CXCallDirectoryExtensionContextDelegate
+pub impl Show for CXCallDirectoryExtensionContextDelegate
+pub impl IsCXCallDirectoryExtensionContextDelegate for CXCallDirectoryExtensionContextDelegate
+pub impl @Objc2Runtime.ObjCObject for CXCallDirectoryExtensionContextDelegate
+
+pub struct CXCallDirectoryManager(@Objc2Runtime.Object)
+pub fn CXCallDirectoryManager::access_instance_variables_directly() -> Bool
+pub fn CXCallDirectoryManager::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CXCallDirectoryManager::alloc() -> Self
+pub fn CXCallDirectoryManager::as_cxcalldirectorymanager(Self) -> Self
+pub fn CXCallDirectoryManager::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CXCallDirectoryManager::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CXCallDirectoryManager::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CXCallDirectoryManager::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CXCallDirectoryManager::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CXCallDirectoryManager::cast(S) -> Self?
+pub fn CXCallDirectoryManager::class() -> @Objc2Runtime.Class
+pub fn CXCallDirectoryManager::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CXCallDirectoryManager::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CXCallDirectoryManager::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CXCallDirectoryManager::debug_description() -> String?
+pub fn CXCallDirectoryManager::description() -> String?
+pub fn CXCallDirectoryManager::equal(Self, Self) -> Bool
+pub fn CXCallDirectoryManager::from_object(@Objc2Runtime.Object) -> Self
+pub fn[S : @Foundation.ToNSString] CXCallDirectoryManager::get_enabled_status_for_extension_with_identifier(Self, S, (CXCallDirectoryEnabledStatus, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn[S : @Foundation.ToNSString] CXCallDirectoryManager::get_enabled_status_for_extension_with_identifier_async(Self, S) -> Int64 raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] CXCallDirectoryManager::get_enabled_status_for_extension_with_identifier_raw(Self, S, @Objc2Runtime.Block) -> Unit
+pub fn CXCallDirectoryManager::hash() -> UInt64
+pub fn CXCallDirectoryManager::hash_combine(Self, Hasher) -> Unit
+pub fn CXCallDirectoryManager::init(Self) -> Self
+pub fn CXCallDirectoryManager::initialize() -> Unit
+pub fn CXCallDirectoryManager::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CXCallDirectoryManager::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CXCallDirectoryManager::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CXCallDirectoryManager::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CXCallDirectoryManager::load() -> Unit
+pub fn CXCallDirectoryManager::new() -> Self
+pub fn CXCallDirectoryManager::not_equal(Self, Self) -> Bool
+pub fn CXCallDirectoryManager::open_settings(Self, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn CXCallDirectoryManager::open_settings_async(Self) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CXCallDirectoryManager::open_settings_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn CXCallDirectoryManager::output(Self, &Logger) -> Unit
+pub fn[S : @Foundation.ToNSString] CXCallDirectoryManager::reload_extension_with_identifier(Self, S, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn[S : @Foundation.ToNSString] CXCallDirectoryManager::reload_extension_with_identifier_async(Self, S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] CXCallDirectoryManager::reload_extension_with_identifier_raw(Self, S, @Objc2Runtime.Block) -> Unit
+pub fn CXCallDirectoryManager::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CXCallDirectoryManager::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CXCallDirectoryManager::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CXCallDirectoryManager::set_version(Int64) -> Unit
+pub fn CXCallDirectoryManager::shared_instance() -> Self
+pub fn CXCallDirectoryManager::static_class() -> @Objc2Runtime.Class?
+pub fn CXCallDirectoryManager::superclass() -> @Objc2Runtime.Class
+pub fn CXCallDirectoryManager::tap(Self, (Self) -> Unit) -> Self
+pub fn CXCallDirectoryManager::to_string(Self) -> String
+pub fn CXCallDirectoryManager::use_stored_accessor() -> Bool
+pub fn CXCallDirectoryManager::version() -> Int64
+pub impl Eq for CXCallDirectoryManager
+pub impl Hash for CXCallDirectoryManager
+pub impl Show for CXCallDirectoryManager
+pub impl IsCXCallDirectoryManager for CXCallDirectoryManager
+pub impl @Foundation.IsNSObject for CXCallDirectoryManager
+pub impl @Objc2Runtime.ObjCObject for CXCallDirectoryManager
+
+pub struct CXCallDirectoryProvider(@Objc2Runtime.Object)
+pub fn CXCallDirectoryProvider::access_instance_variables_directly() -> Bool
+pub fn CXCallDirectoryProvider::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CXCallDirectoryProvider::alloc() -> Self
+pub fn CXCallDirectoryProvider::as_cxcalldirectoryprovider(Self) -> Self
+pub fn CXCallDirectoryProvider::as_nsextensionrequesthandling(Self) -> @Foundation.NSExtensionRequestHandling
+pub fn CXCallDirectoryProvider::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CXCallDirectoryProvider::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CXCallDirectoryProvider::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CXCallDirectoryProvider::begin_request_with_extension_context(Self, CXCallDirectoryExtensionContext) -> Unit
+pub fn CXCallDirectoryProvider::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CXCallDirectoryProvider::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CXCallDirectoryProvider::cast(S) -> Self?
+pub fn CXCallDirectoryProvider::class() -> @Objc2Runtime.Class
+pub fn CXCallDirectoryProvider::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CXCallDirectoryProvider::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CXCallDirectoryProvider::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CXCallDirectoryProvider::debug_description() -> String?
+pub fn CXCallDirectoryProvider::description() -> String?
+pub fn CXCallDirectoryProvider::equal(Self, Self) -> Bool
+pub fn CXCallDirectoryProvider::from_object(@Objc2Runtime.Object) -> Self
+pub fn CXCallDirectoryProvider::hash() -> UInt64
+pub fn CXCallDirectoryProvider::hash_combine(Self, Hasher) -> Unit
+pub fn CXCallDirectoryProvider::init(Self) -> Self
+pub fn CXCallDirectoryProvider::initialize() -> Unit
+pub fn CXCallDirectoryProvider::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CXCallDirectoryProvider::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CXCallDirectoryProvider::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CXCallDirectoryProvider::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CXCallDirectoryProvider::load() -> Unit
+pub fn CXCallDirectoryProvider::new() -> Self
+pub fn CXCallDirectoryProvider::not_equal(Self, Self) -> Bool
+pub fn CXCallDirectoryProvider::output(Self, &Logger) -> Unit
+pub fn CXCallDirectoryProvider::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CXCallDirectoryProvider::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CXCallDirectoryProvider::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CXCallDirectoryProvider::set_version(Int64) -> Unit
+pub fn CXCallDirectoryProvider::static_class() -> @Objc2Runtime.Class?
+pub fn CXCallDirectoryProvider::superclass() -> @Objc2Runtime.Class
+pub fn CXCallDirectoryProvider::tap(Self, (Self) -> Unit) -> Self
+pub fn CXCallDirectoryProvider::to_string(Self) -> String
+pub fn CXCallDirectoryProvider::use_stored_accessor() -> Bool
+pub fn CXCallDirectoryProvider::version() -> Int64
+pub impl Eq for CXCallDirectoryProvider
+pub impl Hash for CXCallDirectoryProvider
+pub impl Show for CXCallDirectoryProvider
+pub impl IsCXCallDirectoryProvider for CXCallDirectoryProvider
+pub impl @Foundation.IsNSObject for CXCallDirectoryProvider
+pub impl @Objc2Runtime.ObjCObject for CXCallDirectoryProvider
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CXCallEndedReason(Int64)
+pub fn CXCallEndedReason::answered_elsewhere() -> Self
+pub fn CXCallEndedReason::compare(Self, Self) -> Int32
+pub fn CXCallEndedReason::declined_elsewhere() -> Self
+pub fn CXCallEndedReason::equal(Self, Self) -> Bool
+pub fn CXCallEndedReason::failed() -> Self
+pub fn CXCallEndedReason::from_raw(Int64) -> Self
+pub fn CXCallEndedReason::hash(Self) -> Int32
+pub fn CXCallEndedReason::hash_combine(Self, Hasher) -> Unit
+pub fn CXCallEndedReason::not_equal(Self, Self) -> Bool
+pub fn CXCallEndedReason::op_ge(Self, Self) -> Bool
+pub fn CXCallEndedReason::op_gt(Self, Self) -> Bool
+pub fn CXCallEndedReason::op_le(Self, Self) -> Bool
+pub fn CXCallEndedReason::op_lt(Self, Self) -> Bool
+pub fn CXCallEndedReason::output(Self, &Logger) -> Unit
+pub fn CXCallEndedReason::remote_ended() -> Self
+pub fn CXCallEndedReason::to_raw(Self) -> Int64
+pub fn CXCallEndedReason::to_repr(Self) -> @debug.Repr
+pub fn CXCallEndedReason::to_string(Self) -> String
+pub fn CXCallEndedReason::unanswered() -> Self
+pub impl Show for CXCallEndedReason
+pub impl @Objc2Runtime.CEnum for CXCallEndedReason
+
+pub struct CXCallObserver(@Objc2Runtime.Object)
+pub fn CXCallObserver::access_instance_variables_directly() -> Bool
+pub fn CXCallObserver::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CXCallObserver::alloc() -> Self
+pub fn CXCallObserver::as_cxcallobserver(Self) -> Self
+pub fn CXCallObserver::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CXCallObserver::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CXCallObserver::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CXCallObserver::calls(Self) -> @Foundation.NSArrayOf[CXCall]
+pub fn CXCallObserver::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CXCallObserver::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CXCallObserver::cast(S) -> Self?
+pub fn CXCallObserver::class() -> @Objc2Runtime.Class
+pub fn CXCallObserver::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CXCallObserver::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CXCallObserver::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CXCallObserver::debug_description() -> String?
+pub fn CXCallObserver::description() -> String?
+pub fn CXCallObserver::equal(Self, Self) -> Bool
+pub fn CXCallObserver::from_object(@Objc2Runtime.Object) -> Self
+pub fn CXCallObserver::hash() -> UInt64
+pub fn CXCallObserver::hash_combine(Self, Hasher) -> Unit
+pub fn CXCallObserver::init(Self) -> Self
+pub fn CXCallObserver::initialize() -> Unit
+pub fn CXCallObserver::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CXCallObserver::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CXCallObserver::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CXCallObserver::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CXCallObserver::load() -> Unit
+pub fn CXCallObserver::new() -> Self
+pub fn CXCallObserver::not_equal(Self, Self) -> Bool
+pub fn CXCallObserver::output(Self, &Logger) -> Unit
+pub fn CXCallObserver::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CXCallObserver::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn CXCallObserver::set_delegate(Self, delegate? : CXCallObserverDelegate, queue? : @Dispatch.DispatchQueue) -> Unit
+pub fn[S : @Foundation.ToNSString] CXCallObserver::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CXCallObserver::set_version(Int64) -> Unit
+pub fn CXCallObserver::static_class() -> @Objc2Runtime.Class?
+pub fn CXCallObserver::superclass() -> @Objc2Runtime.Class
+pub fn CXCallObserver::tap(Self, (Self) -> Unit) -> Self
+pub fn CXCallObserver::to_string(Self) -> String
+pub fn CXCallObserver::use_stored_accessor() -> Bool
+pub fn CXCallObserver::version() -> Int64
+pub impl Eq for CXCallObserver
+pub impl Hash for CXCallObserver
+pub impl Show for CXCallObserver
+pub impl IsCXCallObserver for CXCallObserver
+pub impl @Foundation.IsNSObject for CXCallObserver
+pub impl @Objc2Runtime.ObjCObject for CXCallObserver
+
+pub struct CXCallObserverDelegate(@Objc2Runtime.Object)
+pub fn CXCallObserverDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CXCallObserverDelegate::as_cxcallobserverdelegate(Self) -> Self
+pub fn CXCallObserverDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn CXCallObserverDelegate::call_observer(Self, CXCallObserver, call_changed~ : CXCall) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CXCallObserverDelegate::cast(S) -> Self?
+pub fn CXCallObserverDelegate::equal(Self, Self) -> Bool
+pub fn CXCallObserverDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn CXCallObserverDelegate::hash(Self) -> Int32
+pub fn CXCallObserverDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn CXCallObserverDelegate::not_equal(Self, Self) -> Bool
+pub fn CXCallObserverDelegate::on_call_changed(@Objc2Runtime.ClassDecl, (Self, CXCallObserver, CXCall) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CXCallObserverDelegate::output(Self, &Logger) -> Unit
+pub fn CXCallObserverDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn CXCallObserverDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn CXCallObserverDelegate::to_string(Self) -> String
+pub impl Eq for CXCallObserverDelegate
+pub impl Hash for CXCallObserverDelegate
+pub impl Show for CXCallObserverDelegate
+pub impl IsCXCallObserverDelegate for CXCallObserverDelegate
+pub impl @Objc2Runtime.ObjCObject for CXCallObserverDelegate
+
+pub struct CXCallUpdate(@Objc2Runtime.Object)
+pub fn CXCallUpdate::access_instance_variables_directly() -> Bool
+pub fn CXCallUpdate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CXCallUpdate::alloc() -> Self
+pub fn CXCallUpdate::as_cxcallupdate(Self) -> Self
+pub fn CXCallUpdate::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CXCallUpdate::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CXCallUpdate::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CXCallUpdate::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CXCallUpdate::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CXCallUpdate::cast(S) -> Self?
+pub fn CXCallUpdate::class() -> @Objc2Runtime.Class
+pub fn CXCallUpdate::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CXCallUpdate::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CXCallUpdate::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CXCallUpdate::debug_description() -> String?
+pub fn CXCallUpdate::description() -> String?
+pub fn CXCallUpdate::equal(Self, Self) -> Bool
+pub fn CXCallUpdate::from_object(@Objc2Runtime.Object) -> Self
+pub fn CXCallUpdate::has_video(Self) -> Bool
+pub fn CXCallUpdate::hash() -> UInt64
+pub fn CXCallUpdate::hash_combine(Self, Hasher) -> Unit
+pub fn CXCallUpdate::init(Self) -> Self
+pub fn CXCallUpdate::initialize() -> Unit
+pub fn CXCallUpdate::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CXCallUpdate::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CXCallUpdate::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CXCallUpdate::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CXCallUpdate::load() -> Unit
+pub fn CXCallUpdate::localized_caller_name(Self) -> String?
+pub fn CXCallUpdate::new() -> Self
+pub fn CXCallUpdate::not_equal(Self, Self) -> Bool
+pub fn CXCallUpdate::output(Self, &Logger) -> Unit
+pub fn CXCallUpdate::remote_handle(Self) -> CXHandle?
+pub fn CXCallUpdate::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CXCallUpdate::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn CXCallUpdate::set_has_video(Self, Bool) -> Unit
+pub fn[S : @Foundation.ToNSString] CXCallUpdate::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CXCallUpdate::set_localized_caller_name(Self, @Foundation.NSString?) -> Unit
+pub fn CXCallUpdate::set_remote_handle(Self, CXHandle?) -> Unit
+pub fn CXCallUpdate::set_supports_dtmf(Self, Bool) -> Unit
+pub fn CXCallUpdate::set_supports_grouping(Self, Bool) -> Unit
+pub fn CXCallUpdate::set_supports_holding(Self, Bool) -> Unit
+pub fn CXCallUpdate::set_supports_ungrouping(Self, Bool) -> Unit
+pub fn CXCallUpdate::set_version(Int64) -> Unit
+pub fn CXCallUpdate::static_class() -> @Objc2Runtime.Class?
+pub fn CXCallUpdate::superclass() -> @Objc2Runtime.Class
+pub fn CXCallUpdate::supports_dtmf(Self) -> Bool
+pub fn CXCallUpdate::supports_grouping(Self) -> Bool
+pub fn CXCallUpdate::supports_holding(Self) -> Bool
+pub fn CXCallUpdate::supports_ungrouping(Self) -> Bool
+pub fn CXCallUpdate::tap(Self, (Self) -> Unit) -> Self
+pub fn CXCallUpdate::to_string(Self) -> String
+pub fn CXCallUpdate::use_stored_accessor() -> Bool
+pub fn CXCallUpdate::version() -> Int64
+pub impl Eq for CXCallUpdate
+pub impl Hash for CXCallUpdate
+pub impl Show for CXCallUpdate
+pub impl IsCXCallUpdate for CXCallUpdate
+pub impl @Foundation.IsNSObject for CXCallUpdate
+pub impl @Objc2Runtime.ObjCObject for CXCallUpdate
+
+pub struct CXEndCallAction(@Objc2Runtime.Object)
+pub fn CXEndCallAction::access_instance_variables_directly() -> Bool
+pub fn CXEndCallAction::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CXEndCallAction::alloc() -> Self
+pub fn CXEndCallAction::as_cxaction(Self) -> CXAction
+pub fn CXEndCallAction::as_cxcallaction(Self) -> CXCallAction
+pub fn CXEndCallAction::as_cxendcallaction(Self) -> Self
+pub fn CXEndCallAction::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CXEndCallAction::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CXEndCallAction::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CXEndCallAction::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CXEndCallAction::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CXEndCallAction::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CXEndCallAction::cast(S) -> Self?
+pub fn CXEndCallAction::class() -> @Objc2Runtime.Class
+pub fn CXEndCallAction::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CXEndCallAction::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CXEndCallAction::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CXEndCallAction::debug_description() -> String?
+pub fn CXEndCallAction::description() -> String?
+pub fn CXEndCallAction::equal(Self, Self) -> Bool
+pub fn CXEndCallAction::from_object(@Objc2Runtime.Object) -> Self
+pub fn CXEndCallAction::fulfill_with_date_ended(Self, @Foundation.NSDate) -> Unit
+pub fn CXEndCallAction::hash() -> UInt64
+pub fn CXEndCallAction::hash_combine(Self, Hasher) -> Unit
+pub fn CXEndCallAction::init(Self) -> Self
+pub fn CXEndCallAction::init_with_call_uuid(Self, @Foundation.NSUUID) -> Self
+pub fn CXEndCallAction::init_with_coder(Self, @Foundation.NSCoder) -> Self?
+pub fn CXEndCallAction::initialize() -> Unit
+pub fn CXEndCallAction::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CXEndCallAction::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CXEndCallAction::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CXEndCallAction::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CXEndCallAction::load() -> Unit
+pub fn CXEndCallAction::new() -> Self
+pub fn CXEndCallAction::new_with_call_uuid(@Foundation.NSUUID) -> Self
+pub fn CXEndCallAction::new_with_coder(@Foundation.NSCoder) -> Self?
+pub fn CXEndCallAction::not_equal(Self, Self) -> Bool
+pub fn CXEndCallAction::output(Self, &Logger) -> Unit
+pub fn CXEndCallAction::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CXEndCallAction::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CXEndCallAction::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CXEndCallAction::set_version(Int64) -> Unit
+pub fn CXEndCallAction::static_class() -> @Objc2Runtime.Class?
+pub fn CXEndCallAction::superclass() -> @Objc2Runtime.Class
+pub fn CXEndCallAction::supports_secure_coding() -> Bool
+pub fn CXEndCallAction::tap(Self, (Self) -> Unit) -> Self
+pub fn CXEndCallAction::to_string(Self) -> String
+pub fn CXEndCallAction::use_stored_accessor() -> Bool
+pub fn CXEndCallAction::version() -> Int64
+pub impl Eq for CXEndCallAction
+pub impl Hash for CXEndCallAction
+pub impl Show for CXEndCallAction
+pub impl IsCXAction for CXEndCallAction
+pub impl IsCXCallAction for CXEndCallAction
+pub impl IsCXEndCallAction for CXEndCallAction
+pub impl @Foundation.IsNSObject for CXEndCallAction
+pub impl @Objc2Runtime.ObjCObject for CXEndCallAction
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CXErrorCode(Int64)
+pub fn CXErrorCode::compare(Self, Self) -> Int32
+pub fn CXErrorCode::equal(Self, Self) -> Bool
+pub fn CXErrorCode::from_raw(Int64) -> Self
+pub fn CXErrorCode::hash(Self) -> Int32
+pub fn CXErrorCode::hash_combine(Self, Hasher) -> Unit
+pub fn CXErrorCode::invalid_argument() -> Self
+pub fn CXErrorCode::missing_vo_ip_background_mode() -> Self
+pub fn CXErrorCode::not_equal(Self, Self) -> Bool
+pub fn CXErrorCode::op_ge(Self, Self) -> Bool
+pub fn CXErrorCode::op_gt(Self, Self) -> Bool
+pub fn CXErrorCode::op_le(Self, Self) -> Bool
+pub fn CXErrorCode::op_lt(Self, Self) -> Bool
+pub fn CXErrorCode::output(Self, &Logger) -> Unit
+pub fn CXErrorCode::to_raw(Self) -> Int64
+pub fn CXErrorCode::to_repr(Self) -> @debug.Repr
+pub fn CXErrorCode::to_string(Self) -> String
+pub fn CXErrorCode::unentitled() -> Self
+pub fn CXErrorCode::unknown_error() -> Self
+pub impl Show for CXErrorCode
+pub impl @Objc2Runtime.CEnum for CXErrorCode
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CXErrorCodeCallDirectoryManagerError(Int64)
+pub fn CXErrorCodeCallDirectoryManagerError::compare(Self, Self) -> Int32
+pub fn CXErrorCodeCallDirectoryManagerError::currently_loading() -> Self
+pub fn CXErrorCodeCallDirectoryManagerError::duplicate_entries() -> Self
+pub fn CXErrorCodeCallDirectoryManagerError::entries_out_of_order() -> Self
+pub fn CXErrorCodeCallDirectoryManagerError::equal(Self, Self) -> Bool
+pub fn CXErrorCodeCallDirectoryManagerError::extension_disabled() -> Self
+pub fn CXErrorCodeCallDirectoryManagerError::from_raw(Int64) -> Self
+pub fn CXErrorCodeCallDirectoryManagerError::hash(Self) -> Int32
+pub fn CXErrorCodeCallDirectoryManagerError::hash_combine(Self, Hasher) -> Unit
+pub fn CXErrorCodeCallDirectoryManagerError::loading_interrupted() -> Self
+pub fn CXErrorCodeCallDirectoryManagerError::maximum_entries_exceeded() -> Self
+pub fn CXErrorCodeCallDirectoryManagerError::no_extension_found() -> Self
+pub fn CXErrorCodeCallDirectoryManagerError::not_equal(Self, Self) -> Bool
+pub fn CXErrorCodeCallDirectoryManagerError::op_ge(Self, Self) -> Bool
+pub fn CXErrorCodeCallDirectoryManagerError::op_gt(Self, Self) -> Bool
+pub fn CXErrorCodeCallDirectoryManagerError::op_le(Self, Self) -> Bool
+pub fn CXErrorCodeCallDirectoryManagerError::op_lt(Self, Self) -> Bool
+pub fn CXErrorCodeCallDirectoryManagerError::output(Self, &Logger) -> Unit
+pub fn CXErrorCodeCallDirectoryManagerError::to_raw(Self) -> Int64
+pub fn CXErrorCodeCallDirectoryManagerError::to_repr(Self) -> @debug.Repr
+pub fn CXErrorCodeCallDirectoryManagerError::to_string(Self) -> String
+pub fn CXErrorCodeCallDirectoryManagerError::unexpected_incremental_removal() -> Self
+pub fn CXErrorCodeCallDirectoryManagerError::unknown() -> Self
+pub impl Show for CXErrorCodeCallDirectoryManagerError
+pub impl @Objc2Runtime.CEnum for CXErrorCodeCallDirectoryManagerError
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CXErrorCodeIncomingCallError(Int64)
+pub fn CXErrorCodeIncomingCallError::call_is_protected() -> Self
+pub fn CXErrorCodeIncomingCallError::call_uuid_already_exists() -> Self
+pub fn CXErrorCodeIncomingCallError::compare(Self, Self) -> Int32
+pub fn CXErrorCodeIncomingCallError::equal(Self, Self) -> Bool
+pub fn CXErrorCodeIncomingCallError::filtered_by_block_list() -> Self
+pub fn CXErrorCodeIncomingCallError::filtered_by_do_not_disturb() -> Self
+pub fn CXErrorCodeIncomingCallError::filtered_by_sensitive_participants() -> Self
+pub fn CXErrorCodeIncomingCallError::filtered_during_restricted_sharing_mode() -> Self
+pub fn CXErrorCodeIncomingCallError::from_raw(Int64) -> Self
+pub fn CXErrorCodeIncomingCallError::hash(Self) -> Int32
+pub fn CXErrorCodeIncomingCallError::hash_combine(Self, Hasher) -> Unit
+pub fn CXErrorCodeIncomingCallError::not_equal(Self, Self) -> Bool
+pub fn CXErrorCodeIncomingCallError::op_ge(Self, Self) -> Bool
+pub fn CXErrorCodeIncomingCallError::op_gt(Self, Self) -> Bool
+pub fn CXErrorCodeIncomingCallError::op_le(Self, Self) -> Bool
+pub fn CXErrorCodeIncomingCallError::op_lt(Self, Self) -> Bool
+pub fn CXErrorCodeIncomingCallError::output(Self, &Logger) -> Unit
+pub fn CXErrorCodeIncomingCallError::to_raw(Self) -> Int64
+pub fn CXErrorCodeIncomingCallError::to_repr(Self) -> @debug.Repr
+pub fn CXErrorCodeIncomingCallError::to_string(Self) -> String
+pub fn CXErrorCodeIncomingCallError::unentitled() -> Self
+pub fn CXErrorCodeIncomingCallError::unknown() -> Self
+pub impl Show for CXErrorCodeIncomingCallError
+pub impl @Objc2Runtime.CEnum for CXErrorCodeIncomingCallError
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CXErrorCodeNotificationServiceExtensionError(Int64)
+pub fn CXErrorCodeNotificationServiceExtensionError::compare(Self, Self) -> Int32
+pub fn CXErrorCodeNotificationServiceExtensionError::equal(Self, Self) -> Bool
+pub fn CXErrorCodeNotificationServiceExtensionError::from_raw(Int64) -> Self
+pub fn CXErrorCodeNotificationServiceExtensionError::hash(Self) -> Int32
+pub fn CXErrorCodeNotificationServiceExtensionError::hash_combine(Self, Hasher) -> Unit
+pub fn CXErrorCodeNotificationServiceExtensionError::invalid_client_process() -> Self
+pub fn CXErrorCodeNotificationServiceExtensionError::missing_notification_filtering_entitlement() -> Self
+pub fn CXErrorCodeNotificationServiceExtensionError::not_equal(Self, Self) -> Bool
+pub fn CXErrorCodeNotificationServiceExtensionError::op_ge(Self, Self) -> Bool
+pub fn CXErrorCodeNotificationServiceExtensionError::op_gt(Self, Self) -> Bool
+pub fn CXErrorCodeNotificationServiceExtensionError::op_le(Self, Self) -> Bool
+pub fn CXErrorCodeNotificationServiceExtensionError::op_lt(Self, Self) -> Bool
+pub fn CXErrorCodeNotificationServiceExtensionError::output(Self, &Logger) -> Unit
+pub fn CXErrorCodeNotificationServiceExtensionError::to_raw(Self) -> Int64
+pub fn CXErrorCodeNotificationServiceExtensionError::to_repr(Self) -> @debug.Repr
+pub fn CXErrorCodeNotificationServiceExtensionError::to_string(Self) -> String
+pub fn CXErrorCodeNotificationServiceExtensionError::unknown() -> Self
+pub impl Show for CXErrorCodeNotificationServiceExtensionError
+pub impl @Objc2Runtime.CEnum for CXErrorCodeNotificationServiceExtensionError
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CXErrorCodeRequestTransactionError(Int64)
+pub fn CXErrorCodeRequestTransactionError::call_is_protected() -> Self
+pub fn CXErrorCodeRequestTransactionError::call_uuid_already_exists() -> Self
+pub fn CXErrorCodeRequestTransactionError::compare(Self, Self) -> Int32
+pub fn CXErrorCodeRequestTransactionError::empty_transaction() -> Self
+pub fn CXErrorCodeRequestTransactionError::equal(Self, Self) -> Bool
+pub fn CXErrorCodeRequestTransactionError::from_raw(Int64) -> Self
+pub fn CXErrorCodeRequestTransactionError::hash(Self) -> Int32
+pub fn CXErrorCodeRequestTransactionError::hash_combine(Self, Hasher) -> Unit
+pub fn CXErrorCodeRequestTransactionError::invalid_action() -> Self
+pub fn CXErrorCodeRequestTransactionError::maximum_call_groups_reached() -> Self
+pub fn CXErrorCodeRequestTransactionError::not_equal(Self, Self) -> Bool
+pub fn CXErrorCodeRequestTransactionError::op_ge(Self, Self) -> Bool
+pub fn CXErrorCodeRequestTransactionError::op_gt(Self, Self) -> Bool
+pub fn CXErrorCodeRequestTransactionError::op_le(Self, Self) -> Bool
+pub fn CXErrorCodeRequestTransactionError::op_lt(Self, Self) -> Bool
+pub fn CXErrorCodeRequestTransactionError::output(Self, &Logger) -> Unit
+pub fn CXErrorCodeRequestTransactionError::to_raw(Self) -> Int64
+pub fn CXErrorCodeRequestTransactionError::to_repr(Self) -> @debug.Repr
+pub fn CXErrorCodeRequestTransactionError::to_string(Self) -> String
+pub fn CXErrorCodeRequestTransactionError::unentitled() -> Self
+pub fn CXErrorCodeRequestTransactionError::unknown() -> Self
+pub fn CXErrorCodeRequestTransactionError::unknown_call_provider() -> Self
+pub fn CXErrorCodeRequestTransactionError::unknown_call_uuid() -> Self
+pub impl Show for CXErrorCodeRequestTransactionError
+pub impl @Objc2Runtime.CEnum for CXErrorCodeRequestTransactionError
+
+pub struct CXHandle(@Objc2Runtime.Object)
+pub fn CXHandle::access_instance_variables_directly() -> Bool
+pub fn CXHandle::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CXHandle::alloc() -> Self
+pub fn CXHandle::as_cxhandle(Self) -> Self
+pub fn CXHandle::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CXHandle::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CXHandle::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CXHandle::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CXHandle::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CXHandle::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CXHandle::cast(S) -> Self?
+pub fn CXHandle::class() -> @Objc2Runtime.Class
+pub fn CXHandle::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CXHandle::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CXHandle::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CXHandle::debug_description() -> String?
+pub fn CXHandle::description() -> String?
+pub fn CXHandle::equal(Self, Self) -> Bool
+pub fn CXHandle::from_object(@Objc2Runtime.Object) -> Self
+pub fn CXHandle::hash() -> UInt64
+pub fn CXHandle::hash_combine(Self, Hasher) -> Unit
+pub fn[S : @Foundation.ToNSString] CXHandle::init_with_type(Self, CXHandleType, value~ : S) -> Self
+pub fn CXHandle::initialize() -> Unit
+pub fn CXHandle::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CXHandle::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CXHandle::is_equal_to_handle(Self, Self) -> Bool
+pub fn CXHandle::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CXHandle::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CXHandle::load() -> Unit
+pub fn CXHandle::new() -> Self
+pub fn[S : @Foundation.ToNSString] CXHandle::new_with_type(CXHandleType, value~ : S) -> Self
+pub fn CXHandle::not_equal(Self, Self) -> Bool
+pub fn CXHandle::output(Self, &Logger) -> Unit
+pub fn CXHandle::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CXHandle::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CXHandle::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CXHandle::set_version(Int64) -> Unit
+pub fn CXHandle::static_class() -> @Objc2Runtime.Class?
+pub fn CXHandle::superclass() -> @Objc2Runtime.Class
+pub fn CXHandle::supports_secure_coding() -> Bool
+pub fn CXHandle::tap(Self, (Self) -> Unit) -> Self
+pub fn CXHandle::to_string(Self) -> String
+pub fn CXHandle::type_(Self) -> CXHandleType
+pub fn CXHandle::use_stored_accessor() -> Bool
+pub fn CXHandle::value(Self) -> String
+pub fn CXHandle::version() -> Int64
+pub impl Eq for CXHandle
+pub impl Hash for CXHandle
+pub impl Show for CXHandle
+pub impl IsCXHandle for CXHandle
+pub impl @Foundation.IsNSObject for CXHandle
+pub impl @Objc2Runtime.ObjCObject for CXHandle
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CXHandleType(Int64)
+pub fn CXHandleType::compare(Self, Self) -> Int32
+pub fn CXHandleType::email_address() -> Self
+pub fn CXHandleType::equal(Self, Self) -> Bool
+pub fn CXHandleType::from_raw(Int64) -> Self
+pub fn CXHandleType::generic() -> Self
+pub fn CXHandleType::hash(Self) -> Int32
+pub fn CXHandleType::hash_combine(Self, Hasher) -> Unit
+pub fn CXHandleType::not_equal(Self, Self) -> Bool
+pub fn CXHandleType::op_ge(Self, Self) -> Bool
+pub fn CXHandleType::op_gt(Self, Self) -> Bool
+pub fn CXHandleType::op_le(Self, Self) -> Bool
+pub fn CXHandleType::op_lt(Self, Self) -> Bool
+pub fn CXHandleType::output(Self, &Logger) -> Unit
+pub fn CXHandleType::phone_number() -> Self
+pub fn CXHandleType::to_raw(Self) -> Int64
+pub fn CXHandleType::to_repr(Self) -> @debug.Repr
+pub fn CXHandleType::to_string(Self) -> String
+pub impl Show for CXHandleType
+pub impl @Objc2Runtime.CEnum for CXHandleType
+
+pub struct CXPlayDTMFCallAction(@Objc2Runtime.Object)
+pub fn CXPlayDTMFCallAction::access_instance_variables_directly() -> Bool
+pub fn CXPlayDTMFCallAction::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CXPlayDTMFCallAction::alloc() -> Self
+pub fn CXPlayDTMFCallAction::as_cxaction(Self) -> CXAction
+pub fn CXPlayDTMFCallAction::as_cxcallaction(Self) -> CXCallAction
+pub fn CXPlayDTMFCallAction::as_cxplaydtmfcallaction(Self) -> Self
+pub fn CXPlayDTMFCallAction::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CXPlayDTMFCallAction::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CXPlayDTMFCallAction::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CXPlayDTMFCallAction::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CXPlayDTMFCallAction::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CXPlayDTMFCallAction::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CXPlayDTMFCallAction::cast(S) -> Self?
+pub fn CXPlayDTMFCallAction::class() -> @Objc2Runtime.Class
+pub fn CXPlayDTMFCallAction::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CXPlayDTMFCallAction::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CXPlayDTMFCallAction::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CXPlayDTMFCallAction::debug_description() -> String?
+pub fn CXPlayDTMFCallAction::description() -> String?
+pub fn CXPlayDTMFCallAction::digits(Self) -> String
+pub fn CXPlayDTMFCallAction::equal(Self, Self) -> Bool
+pub fn CXPlayDTMFCallAction::from_object(@Objc2Runtime.Object) -> Self
+pub fn CXPlayDTMFCallAction::hash() -> UInt64
+pub fn CXPlayDTMFCallAction::hash_combine(Self, Hasher) -> Unit
+pub fn CXPlayDTMFCallAction::init(Self) -> Self
+pub fn[S : @Foundation.ToNSString] CXPlayDTMFCallAction::init_with_call_uuid(Self, @Foundation.NSUUID, digits~ : S, type_~ : CXPlayDTMFCallActionType) -> Self
+pub fn CXPlayDTMFCallAction::init_with_coder(Self, @Foundation.NSCoder) -> Self?
+pub fn CXPlayDTMFCallAction::initialize() -> Unit
+pub fn CXPlayDTMFCallAction::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CXPlayDTMFCallAction::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CXPlayDTMFCallAction::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CXPlayDTMFCallAction::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CXPlayDTMFCallAction::load() -> Unit
+pub fn CXPlayDTMFCallAction::new() -> Self
+pub fn[S : @Foundation.ToNSString] CXPlayDTMFCallAction::new_with_call_uuid(@Foundation.NSUUID, digits~ : S, type_~ : CXPlayDTMFCallActionType) -> Self
+pub fn CXPlayDTMFCallAction::new_with_coder(@Foundation.NSCoder) -> Self?
+pub fn CXPlayDTMFCallAction::not_equal(Self, Self) -> Bool
+pub fn CXPlayDTMFCallAction::output(Self, &Logger) -> Unit
+pub fn CXPlayDTMFCallAction::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CXPlayDTMFCallAction::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CXPlayDTMFCallAction::set_digits(Self, S) -> Unit
+pub fn[S : @Foundation.ToNSString] CXPlayDTMFCallAction::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CXPlayDTMFCallAction::set_type(Self, CXPlayDTMFCallActionType) -> Unit
+pub fn CXPlayDTMFCallAction::set_version(Int64) -> Unit
+pub fn CXPlayDTMFCallAction::static_class() -> @Objc2Runtime.Class?
+pub fn CXPlayDTMFCallAction::superclass() -> @Objc2Runtime.Class
+pub fn CXPlayDTMFCallAction::supports_secure_coding() -> Bool
+pub fn CXPlayDTMFCallAction::tap(Self, (Self) -> Unit) -> Self
+pub fn CXPlayDTMFCallAction::to_string(Self) -> String
+pub fn CXPlayDTMFCallAction::type_(Self) -> CXPlayDTMFCallActionType
+pub fn CXPlayDTMFCallAction::use_stored_accessor() -> Bool
+pub fn CXPlayDTMFCallAction::version() -> Int64
+pub impl Eq for CXPlayDTMFCallAction
+pub impl Hash for CXPlayDTMFCallAction
+pub impl Show for CXPlayDTMFCallAction
+pub impl IsCXAction for CXPlayDTMFCallAction
+pub impl IsCXCallAction for CXPlayDTMFCallAction
+pub impl IsCXPlayDTMFCallAction for CXPlayDTMFCallAction
+pub impl @Foundation.IsNSObject for CXPlayDTMFCallAction
+pub impl @Objc2Runtime.ObjCObject for CXPlayDTMFCallAction
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CXPlayDTMFCallActionType(Int64)
+pub fn CXPlayDTMFCallActionType::compare(Self, Self) -> Int32
+pub fn CXPlayDTMFCallActionType::equal(Self, Self) -> Bool
+pub fn CXPlayDTMFCallActionType::from_raw(Int64) -> Self
+pub fn CXPlayDTMFCallActionType::hard_pause() -> Self
+pub fn CXPlayDTMFCallActionType::hash(Self) -> Int32
+pub fn CXPlayDTMFCallActionType::hash_combine(Self, Hasher) -> Unit
+pub fn CXPlayDTMFCallActionType::not_equal(Self, Self) -> Bool
+pub fn CXPlayDTMFCallActionType::op_ge(Self, Self) -> Bool
+pub fn CXPlayDTMFCallActionType::op_gt(Self, Self) -> Bool
+pub fn CXPlayDTMFCallActionType::op_le(Self, Self) -> Bool
+pub fn CXPlayDTMFCallActionType::op_lt(Self, Self) -> Bool
+pub fn CXPlayDTMFCallActionType::output(Self, &Logger) -> Unit
+pub fn CXPlayDTMFCallActionType::single_tone() -> Self
+pub fn CXPlayDTMFCallActionType::soft_pause() -> Self
+pub fn CXPlayDTMFCallActionType::to_raw(Self) -> Int64
+pub fn CXPlayDTMFCallActionType::to_repr(Self) -> @debug.Repr
+pub fn CXPlayDTMFCallActionType::to_string(Self) -> String
+pub impl Show for CXPlayDTMFCallActionType
+pub impl @Objc2Runtime.CEnum for CXPlayDTMFCallActionType
+
+pub struct CXProvider(@Objc2Runtime.Object)
+pub fn CXProvider::access_instance_variables_directly() -> Bool
+pub fn CXProvider::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CXProvider::alloc() -> Self
+pub fn CXProvider::as_cxprovider(Self) -> Self
+pub fn CXProvider::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CXProvider::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CXProvider::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CXProvider::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CXProvider::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CXProvider::cast(S) -> Self?
+pub fn CXProvider::class() -> @Objc2Runtime.Class
+pub fn CXProvider::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CXProvider::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CXProvider::configuration(Self) -> CXProviderConfiguration
+pub fn CXProvider::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CXProvider::debug_description() -> String?
+pub fn CXProvider::description() -> String?
+pub fn CXProvider::equal(Self, Self) -> Bool
+pub fn CXProvider::from_object(@Objc2Runtime.Object) -> Self
+pub fn CXProvider::hash() -> UInt64
+pub fn CXProvider::hash_combine(Self, Hasher) -> Unit
+pub fn CXProvider::init_with_configuration(Self, CXProviderConfiguration) -> Self
+pub fn CXProvider::initialize() -> Unit
+pub fn CXProvider::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CXProvider::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CXProvider::invalidate(Self) -> Unit
+pub fn CXProvider::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CXProvider::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CXProvider::load() -> Unit
+pub fn CXProvider::new_with_configuration(CXProviderConfiguration) -> Self
+pub fn CXProvider::not_equal(Self, Self) -> Bool
+pub fn CXProvider::output(Self, &Logger) -> Unit
+pub fn CXProvider::pending_call_actions_of_class(Self, @Objc2Runtime.Class, with_call_uuid~ : @Foundation.NSUUID) -> @Foundation.NSArrayOf[CXCallAction]
+pub fn CXProvider::pending_transactions(Self) -> @Foundation.NSArrayOf[CXTransaction]
+pub fn CXProvider::report_call_with_uuid(Self, @Foundation.NSUUID, updated~ : CXCallUpdate) -> Unit
+pub fn CXProvider::report_call_with_uuid_ended_at_date(Self, @Foundation.NSUUID, @Foundation.NSDate?, reason~ : CXCallEndedReason) -> Unit
+pub fn CXProvider::report_new_incoming_call_with_uuid(Self, @Foundation.NSUUID, update~ : CXCallUpdate, completion~ : (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn CXProvider::report_new_incoming_call_with_uuid_async(Self, @Foundation.NSUUID, update~ : CXCallUpdate) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CXProvider::report_new_incoming_call_with_uuid_raw(Self, @Foundation.NSUUID, update~ : CXCallUpdate, completion~ : @Objc2Runtime.Block) -> Unit
+pub fn CXProvider::report_new_incoming_vo_ip_push_payload(@Foundation.NSDictionary, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn CXProvider::report_new_incoming_vo_ip_push_payload_async(@Foundation.NSDictionary) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CXProvider::report_new_incoming_vo_ip_push_payload_raw(@Foundation.NSDictionary, @Objc2Runtime.Block) -> Unit
+pub fn CXProvider::report_outgoing_call_with_uuid_connected_at_date(Self, @Foundation.NSUUID, date_connected? : @Foundation.NSDate) -> Unit
+pub fn CXProvider::report_outgoing_call_with_uuid_started_connecting_at_date(Self, @Foundation.NSUUID, date_started_connecting? : @Foundation.NSDate) -> Unit
+pub fn CXProvider::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CXProvider::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn CXProvider::set_configuration(Self, CXProviderConfiguration) -> Unit
+pub fn CXProvider::set_delegate(Self, delegate? : CXProviderDelegate, queue? : @Dispatch.DispatchQueue) -> Unit
+pub fn[S : @Foundation.ToNSString] CXProvider::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CXProvider::set_version(Int64) -> Unit
+pub fn CXProvider::static_class() -> @Objc2Runtime.Class?
+pub fn CXProvider::superclass() -> @Objc2Runtime.Class
+pub fn CXProvider::tap(Self, (Self) -> Unit) -> Self
+pub fn CXProvider::to_string(Self) -> String
+pub fn CXProvider::use_stored_accessor() -> Bool
+pub fn CXProvider::version() -> Int64
+pub impl Eq for CXProvider
+pub impl Hash for CXProvider
+pub impl Show for CXProvider
+pub impl IsCXProvider for CXProvider
+pub impl @Foundation.IsNSObject for CXProvider
+pub impl @Objc2Runtime.ObjCObject for CXProvider
+
+pub struct CXProviderConfiguration(@Objc2Runtime.Object)
+pub fn CXProviderConfiguration::access_instance_variables_directly() -> Bool
+pub fn CXProviderConfiguration::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CXProviderConfiguration::alloc() -> Self
+pub fn CXProviderConfiguration::as_cxproviderconfiguration(Self) -> Self
+pub fn CXProviderConfiguration::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CXProviderConfiguration::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CXProviderConfiguration::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CXProviderConfiguration::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CXProviderConfiguration::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CXProviderConfiguration::cast(S) -> Self?
+pub fn CXProviderConfiguration::class() -> @Objc2Runtime.Class
+pub fn CXProviderConfiguration::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CXProviderConfiguration::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CXProviderConfiguration::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CXProviderConfiguration::debug_description() -> String?
+pub fn CXProviderConfiguration::description() -> String?
+pub fn CXProviderConfiguration::equal(Self, Self) -> Bool
+pub fn CXProviderConfiguration::from_object(@Objc2Runtime.Object) -> Self
+pub fn CXProviderConfiguration::hash() -> UInt64
+pub fn CXProviderConfiguration::hash_combine(Self, Hasher) -> Unit
+pub fn CXProviderConfiguration::icon_template_image_data(Self) -> @Foundation.NSData?
+pub fn CXProviderConfiguration::includes_calls_in_recents(Self) -> Bool
+pub fn CXProviderConfiguration::init(Self) -> Self
+pub fn[S : @Foundation.ToNSString] CXProviderConfiguration::init_with_localized_name(Self, S) -> Self
+pub fn CXProviderConfiguration::initialize() -> Unit
+pub fn CXProviderConfiguration::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CXProviderConfiguration::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CXProviderConfiguration::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CXProviderConfiguration::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CXProviderConfiguration::load() -> Unit
+pub fn CXProviderConfiguration::localized_name(Self) -> String?
+pub fn CXProviderConfiguration::maximum_call_groups(Self) -> UInt64
+pub fn CXProviderConfiguration::maximum_calls_per_call_group(Self) -> UInt64
+pub fn CXProviderConfiguration::new() -> Self
+pub fn[S : @Foundation.ToNSString] CXProviderConfiguration::new_with_localized_name(S) -> Self
+pub fn CXProviderConfiguration::not_equal(Self, Self) -> Bool
+pub fn CXProviderConfiguration::output(Self, &Logger) -> Unit
+pub fn CXProviderConfiguration::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CXProviderConfiguration::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn CXProviderConfiguration::ringtone_sound(Self) -> String?
+pub fn CXProviderConfiguration::set_icon_template_image_data(Self, @Foundation.NSData?) -> Unit
+pub fn CXProviderConfiguration::set_includes_calls_in_recents(Self, Bool) -> Unit
+pub fn[S : @Foundation.ToNSString] CXProviderConfiguration::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CXProviderConfiguration::set_maximum_call_groups(Self, UInt64) -> Unit
+pub fn CXProviderConfiguration::set_maximum_calls_per_call_group(Self, UInt64) -> Unit
+pub fn CXProviderConfiguration::set_ringtone_sound(Self, @Foundation.NSString?) -> Unit
+pub fn CXProviderConfiguration::set_supported_handle_types(Self, @Foundation.NSSetOf[@Foundation.NSNumber]) -> Unit
+pub fn CXProviderConfiguration::set_supports_audio_translation(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CXProviderConfiguration::set_supports_audio_translation_available() -> Bool
+pub fn CXProviderConfiguration::set_supports_video(Self, Bool) -> Unit
+pub fn CXProviderConfiguration::set_version(Int64) -> Unit
+pub fn CXProviderConfiguration::static_class() -> @Objc2Runtime.Class?
+pub fn CXProviderConfiguration::superclass() -> @Objc2Runtime.Class
+pub fn CXProviderConfiguration::supported_handle_types(Self) -> @Foundation.NSSetOf[@Foundation.NSNumber]
+pub fn CXProviderConfiguration::supports_audio_translation(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CXProviderConfiguration::supports_audio_translation_available() -> Bool
+pub fn CXProviderConfiguration::supports_video(Self) -> Bool
+pub fn CXProviderConfiguration::tap(Self, (Self) -> Unit) -> Self
+pub fn CXProviderConfiguration::to_string(Self) -> String
+pub fn CXProviderConfiguration::use_stored_accessor() -> Bool
+pub fn CXProviderConfiguration::version() -> Int64
+pub impl Eq for CXProviderConfiguration
+pub impl Hash for CXProviderConfiguration
+pub impl Show for CXProviderConfiguration
+pub impl IsCXProviderConfiguration for CXProviderConfiguration
+pub impl @Foundation.IsNSObject for CXProviderConfiguration
+pub impl @Objc2Runtime.ObjCObject for CXProviderConfiguration
+
+pub struct CXProviderDelegate(@Objc2Runtime.Object)
+pub fn CXProviderDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CXProviderDelegate::as_cxproviderdelegate(Self) -> Self
+pub fn CXProviderDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] CXProviderDelegate::cast(S) -> Self?
+pub fn CXProviderDelegate::equal(Self, Self) -> Bool
+pub fn CXProviderDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn CXProviderDelegate::hash(Self) -> Int32
+pub fn CXProviderDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn CXProviderDelegate::not_equal(Self, Self) -> Bool
+pub fn CXProviderDelegate::on_did_activate_audio_session(@Objc2Runtime.ClassDecl, (Self, CXProvider, @AVFAudio.AVAudioSession) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CXProviderDelegate::on_did_deactivate_audio_session(@Objc2Runtime.ClassDecl, (Self, CXProvider, @AVFAudio.AVAudioSession) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CXProviderDelegate::on_execute_transaction(@Objc2Runtime.ClassDecl, (Self, CXProvider, CXTransaction) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn CXProviderDelegate::on_perform_answer_call_action(@Objc2Runtime.ClassDecl, (Self, CXProvider, CXAnswerCallAction) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CXProviderDelegate::on_perform_end_call_action(@Objc2Runtime.ClassDecl, (Self, CXProvider, CXEndCallAction) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CXProviderDelegate::on_perform_play_dtmf_call_action(@Objc2Runtime.ClassDecl, (Self, CXProvider, CXPlayDTMFCallAction) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CXProviderDelegate::on_perform_set_group_call_action(@Objc2Runtime.ClassDecl, (Self, CXProvider, CXSetGroupCallAction) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CXProviderDelegate::on_perform_set_held_call_action(@Objc2Runtime.ClassDecl, (Self, CXProvider, CXSetHeldCallAction) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CXProviderDelegate::on_perform_set_muted_call_action(@Objc2Runtime.ClassDecl, (Self, CXProvider, CXSetMutedCallAction) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CXProviderDelegate::on_perform_set_translating_call_action(@Objc2Runtime.ClassDecl, (Self, CXProvider, CXSetTranslatingCallAction) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CXProviderDelegate::on_perform_start_call_action(@Objc2Runtime.ClassDecl, (Self, CXProvider, CXStartCallAction) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CXProviderDelegate::on_provider_did_begin(@Objc2Runtime.ClassDecl, (Self, CXProvider) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CXProviderDelegate::on_provider_did_reset(@Objc2Runtime.ClassDecl, (Self, CXProvider) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CXProviderDelegate::on_timed_out_performing_action(@Objc2Runtime.ClassDecl, (Self, CXProvider, CXAction) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CXProviderDelegate::output(Self, &Logger) -> Unit
+pub fn CXProviderDelegate::provider_did_activate_audio_session(Self, CXProvider, @AVFAudio.AVAudioSession) -> Unit
+pub fn CXProviderDelegate::provider_did_begin(Self, CXProvider) -> Unit
+pub fn CXProviderDelegate::provider_did_deactivate_audio_session(Self, CXProvider, @AVFAudio.AVAudioSession) -> Unit
+pub fn CXProviderDelegate::provider_did_reset(Self, CXProvider) -> Unit
+pub fn CXProviderDelegate::provider_execute_transaction(Self, CXProvider, CXTransaction) -> Bool
+pub fn CXProviderDelegate::provider_perform_answer_call_action(Self, CXProvider, CXAnswerCallAction) -> Unit
+pub fn CXProviderDelegate::provider_perform_end_call_action(Self, CXProvider, CXEndCallAction) -> Unit
+pub fn CXProviderDelegate::provider_perform_play_dtmf_call_action(Self, CXProvider, CXPlayDTMFCallAction) -> Unit
+pub fn CXProviderDelegate::provider_perform_set_group_call_action(Self, CXProvider, CXSetGroupCallAction) -> Unit
+pub fn CXProviderDelegate::provider_perform_set_held_call_action(Self, CXProvider, CXSetHeldCallAction) -> Unit
+pub fn CXProviderDelegate::provider_perform_set_muted_call_action(Self, CXProvider, CXSetMutedCallAction) -> Unit
+pub fn CXProviderDelegate::provider_perform_set_translating_call_action(Self, CXProvider, CXSetTranslatingCallAction) -> Unit
+pub fn CXProviderDelegate::provider_perform_start_call_action(Self, CXProvider, CXStartCallAction) -> Unit
+pub fn CXProviderDelegate::provider_timed_out_performing_action(Self, CXProvider, CXAction) -> Unit
+pub fn CXProviderDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn CXProviderDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn CXProviderDelegate::to_string(Self) -> String
+pub impl Eq for CXProviderDelegate
+pub impl Hash for CXProviderDelegate
+pub impl Show for CXProviderDelegate
+pub impl IsCXProviderDelegate for CXProviderDelegate
+pub impl @Objc2Runtime.ObjCObject for CXProviderDelegate
+
+pub struct CXSetGroupCallAction(@Objc2Runtime.Object)
+pub fn CXSetGroupCallAction::access_instance_variables_directly() -> Bool
+pub fn CXSetGroupCallAction::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CXSetGroupCallAction::alloc() -> Self
+pub fn CXSetGroupCallAction::as_cxaction(Self) -> CXAction
+pub fn CXSetGroupCallAction::as_cxcallaction(Self) -> CXCallAction
+pub fn CXSetGroupCallAction::as_cxsetgroupcallaction(Self) -> Self
+pub fn CXSetGroupCallAction::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CXSetGroupCallAction::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CXSetGroupCallAction::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CXSetGroupCallAction::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CXSetGroupCallAction::call_uuid_to_group_with(Self) -> @Foundation.NSUUID?
+pub fn CXSetGroupCallAction::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CXSetGroupCallAction::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CXSetGroupCallAction::cast(S) -> Self?
+pub fn CXSetGroupCallAction::class() -> @Objc2Runtime.Class
+pub fn CXSetGroupCallAction::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CXSetGroupCallAction::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CXSetGroupCallAction::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CXSetGroupCallAction::debug_description() -> String?
+pub fn CXSetGroupCallAction::description() -> String?
+pub fn CXSetGroupCallAction::equal(Self, Self) -> Bool
+pub fn CXSetGroupCallAction::from_object(@Objc2Runtime.Object) -> Self
+pub fn CXSetGroupCallAction::hash() -> UInt64
+pub fn CXSetGroupCallAction::hash_combine(Self, Hasher) -> Unit
+pub fn CXSetGroupCallAction::init(Self) -> Self
+pub fn CXSetGroupCallAction::init_with_call_uuid(Self, @Foundation.NSUUID, call_uuid_to_group_with? : @Foundation.NSUUID) -> Self
+pub fn CXSetGroupCallAction::init_with_coder(Self, @Foundation.NSCoder) -> Self?
+pub fn CXSetGroupCallAction::initialize() -> Unit
+pub fn CXSetGroupCallAction::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CXSetGroupCallAction::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CXSetGroupCallAction::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CXSetGroupCallAction::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CXSetGroupCallAction::load() -> Unit
+pub fn CXSetGroupCallAction::new() -> Self
+pub fn CXSetGroupCallAction::new_with_call_uuid(@Foundation.NSUUID, call_uuid_to_group_with? : @Foundation.NSUUID) -> Self
+pub fn CXSetGroupCallAction::new_with_coder(@Foundation.NSCoder) -> Self?
+pub fn CXSetGroupCallAction::not_equal(Self, Self) -> Bool
+pub fn CXSetGroupCallAction::output(Self, &Logger) -> Unit
+pub fn CXSetGroupCallAction::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CXSetGroupCallAction::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn CXSetGroupCallAction::set_call_uuid_to_group_with(Self, @Foundation.NSUUID?) -> Unit
+pub fn[S : @Foundation.ToNSString] CXSetGroupCallAction::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CXSetGroupCallAction::set_version(Int64) -> Unit
+pub fn CXSetGroupCallAction::static_class() -> @Objc2Runtime.Class?
+pub fn CXSetGroupCallAction::superclass() -> @Objc2Runtime.Class
+pub fn CXSetGroupCallAction::supports_secure_coding() -> Bool
+pub fn CXSetGroupCallAction::tap(Self, (Self) -> Unit) -> Self
+pub fn CXSetGroupCallAction::to_string(Self) -> String
+pub fn CXSetGroupCallAction::use_stored_accessor() -> Bool
+pub fn CXSetGroupCallAction::version() -> Int64
+pub impl Eq for CXSetGroupCallAction
+pub impl Hash for CXSetGroupCallAction
+pub impl Show for CXSetGroupCallAction
+pub impl IsCXAction for CXSetGroupCallAction
+pub impl IsCXCallAction for CXSetGroupCallAction
+pub impl IsCXSetGroupCallAction for CXSetGroupCallAction
+pub impl @Foundation.IsNSObject for CXSetGroupCallAction
+pub impl @Objc2Runtime.ObjCObject for CXSetGroupCallAction
+
+pub struct CXSetHeldCallAction(@Objc2Runtime.Object)
+pub fn CXSetHeldCallAction::access_instance_variables_directly() -> Bool
+pub fn CXSetHeldCallAction::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CXSetHeldCallAction::alloc() -> Self
+pub fn CXSetHeldCallAction::as_cxaction(Self) -> CXAction
+pub fn CXSetHeldCallAction::as_cxcallaction(Self) -> CXCallAction
+pub fn CXSetHeldCallAction::as_cxsetheldcallaction(Self) -> Self
+pub fn CXSetHeldCallAction::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CXSetHeldCallAction::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CXSetHeldCallAction::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CXSetHeldCallAction::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CXSetHeldCallAction::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CXSetHeldCallAction::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CXSetHeldCallAction::cast(S) -> Self?
+pub fn CXSetHeldCallAction::class() -> @Objc2Runtime.Class
+pub fn CXSetHeldCallAction::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CXSetHeldCallAction::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CXSetHeldCallAction::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CXSetHeldCallAction::debug_description() -> String?
+pub fn CXSetHeldCallAction::description() -> String?
+pub fn CXSetHeldCallAction::equal(Self, Self) -> Bool
+pub fn CXSetHeldCallAction::from_object(@Objc2Runtime.Object) -> Self
+pub fn CXSetHeldCallAction::hash() -> UInt64
+pub fn CXSetHeldCallAction::hash_combine(Self, Hasher) -> Unit
+pub fn CXSetHeldCallAction::init(Self) -> Self
+pub fn CXSetHeldCallAction::init_with_call_uuid(Self, @Foundation.NSUUID, on_hold~ : Bool) -> Self
+pub fn CXSetHeldCallAction::init_with_coder(Self, @Foundation.NSCoder) -> Self?
+pub fn CXSetHeldCallAction::initialize() -> Unit
+pub fn CXSetHeldCallAction::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CXSetHeldCallAction::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CXSetHeldCallAction::is_on_hold(Self) -> Bool
+pub fn CXSetHeldCallAction::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CXSetHeldCallAction::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CXSetHeldCallAction::load() -> Unit
+pub fn CXSetHeldCallAction::new() -> Self
+pub fn CXSetHeldCallAction::new_with_call_uuid(@Foundation.NSUUID, on_hold~ : Bool) -> Self
+pub fn CXSetHeldCallAction::new_with_coder(@Foundation.NSCoder) -> Self?
+pub fn CXSetHeldCallAction::not_equal(Self, Self) -> Bool
+pub fn CXSetHeldCallAction::output(Self, &Logger) -> Unit
+pub fn CXSetHeldCallAction::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CXSetHeldCallAction::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CXSetHeldCallAction::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CXSetHeldCallAction::set_on_hold(Self, Bool) -> Unit
+pub fn CXSetHeldCallAction::set_version(Int64) -> Unit
+pub fn CXSetHeldCallAction::static_class() -> @Objc2Runtime.Class?
+pub fn CXSetHeldCallAction::superclass() -> @Objc2Runtime.Class
+pub fn CXSetHeldCallAction::supports_secure_coding() -> Bool
+pub fn CXSetHeldCallAction::tap(Self, (Self) -> Unit) -> Self
+pub fn CXSetHeldCallAction::to_string(Self) -> String
+pub fn CXSetHeldCallAction::use_stored_accessor() -> Bool
+pub fn CXSetHeldCallAction::version() -> Int64
+pub impl Eq for CXSetHeldCallAction
+pub impl Hash for CXSetHeldCallAction
+pub impl Show for CXSetHeldCallAction
+pub impl IsCXAction for CXSetHeldCallAction
+pub impl IsCXCallAction for CXSetHeldCallAction
+pub impl IsCXSetHeldCallAction for CXSetHeldCallAction
+pub impl @Foundation.IsNSObject for CXSetHeldCallAction
+pub impl @Objc2Runtime.ObjCObject for CXSetHeldCallAction
+
+pub struct CXSetMutedCallAction(@Objc2Runtime.Object)
+pub fn CXSetMutedCallAction::access_instance_variables_directly() -> Bool
+pub fn CXSetMutedCallAction::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CXSetMutedCallAction::alloc() -> Self
+pub fn CXSetMutedCallAction::as_cxaction(Self) -> CXAction
+pub fn CXSetMutedCallAction::as_cxcallaction(Self) -> CXCallAction
+pub fn CXSetMutedCallAction::as_cxsetmutedcallaction(Self) -> Self
+pub fn CXSetMutedCallAction::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CXSetMutedCallAction::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CXSetMutedCallAction::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CXSetMutedCallAction::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CXSetMutedCallAction::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CXSetMutedCallAction::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CXSetMutedCallAction::cast(S) -> Self?
+pub fn CXSetMutedCallAction::class() -> @Objc2Runtime.Class
+pub fn CXSetMutedCallAction::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CXSetMutedCallAction::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CXSetMutedCallAction::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CXSetMutedCallAction::debug_description() -> String?
+pub fn CXSetMutedCallAction::description() -> String?
+pub fn CXSetMutedCallAction::equal(Self, Self) -> Bool
+pub fn CXSetMutedCallAction::from_object(@Objc2Runtime.Object) -> Self
+pub fn CXSetMutedCallAction::hash() -> UInt64
+pub fn CXSetMutedCallAction::hash_combine(Self, Hasher) -> Unit
+pub fn CXSetMutedCallAction::init(Self) -> Self
+pub fn CXSetMutedCallAction::init_with_call_uuid(Self, @Foundation.NSUUID, muted~ : Bool) -> Self
+pub fn CXSetMutedCallAction::init_with_coder(Self, @Foundation.NSCoder) -> Self?
+pub fn CXSetMutedCallAction::initialize() -> Unit
+pub fn CXSetMutedCallAction::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CXSetMutedCallAction::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CXSetMutedCallAction::is_muted(Self) -> Bool
+pub fn CXSetMutedCallAction::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CXSetMutedCallAction::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CXSetMutedCallAction::load() -> Unit
+pub fn CXSetMutedCallAction::new() -> Self
+pub fn CXSetMutedCallAction::new_with_call_uuid(@Foundation.NSUUID, muted~ : Bool) -> Self
+pub fn CXSetMutedCallAction::new_with_coder(@Foundation.NSCoder) -> Self?
+pub fn CXSetMutedCallAction::not_equal(Self, Self) -> Bool
+pub fn CXSetMutedCallAction::output(Self, &Logger) -> Unit
+pub fn CXSetMutedCallAction::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CXSetMutedCallAction::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CXSetMutedCallAction::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CXSetMutedCallAction::set_muted(Self, Bool) -> Unit
+pub fn CXSetMutedCallAction::set_version(Int64) -> Unit
+pub fn CXSetMutedCallAction::static_class() -> @Objc2Runtime.Class?
+pub fn CXSetMutedCallAction::superclass() -> @Objc2Runtime.Class
+pub fn CXSetMutedCallAction::supports_secure_coding() -> Bool
+pub fn CXSetMutedCallAction::tap(Self, (Self) -> Unit) -> Self
+pub fn CXSetMutedCallAction::to_string(Self) -> String
+pub fn CXSetMutedCallAction::use_stored_accessor() -> Bool
+pub fn CXSetMutedCallAction::version() -> Int64
+pub impl Eq for CXSetMutedCallAction
+pub impl Hash for CXSetMutedCallAction
+pub impl Show for CXSetMutedCallAction
+pub impl IsCXAction for CXSetMutedCallAction
+pub impl IsCXCallAction for CXSetMutedCallAction
+pub impl IsCXSetMutedCallAction for CXSetMutedCallAction
+pub impl @Foundation.IsNSObject for CXSetMutedCallAction
+pub impl @Objc2Runtime.ObjCObject for CXSetMutedCallAction
+
+pub struct CXSetTranslatingCallAction(@Objc2Runtime.Object)
+pub fn CXSetTranslatingCallAction::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn CXSetTranslatingCallAction::access_instance_variables_directly_available() -> Bool
+pub fn CXSetTranslatingCallAction::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CXSetTranslatingCallAction::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn CXSetTranslatingCallAction::alloc_available() -> Bool
+pub fn CXSetTranslatingCallAction::as_cxaction(Self) -> CXAction
+pub fn CXSetTranslatingCallAction::as_cxcallaction(Self) -> CXCallAction
+pub fn CXSetTranslatingCallAction::as_cxsettranslatingcallaction(Self) -> Self
+pub fn CXSetTranslatingCallAction::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CXSetTranslatingCallAction::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CXSetTranslatingCallAction::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CXSetTranslatingCallAction::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CXSetTranslatingCallAction::automatically_notifies_observers_for_key_available() -> Bool
+pub fn CXSetTranslatingCallAction::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CXSetTranslatingCallAction::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn CXSetTranslatingCallAction::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CXSetTranslatingCallAction::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] CXSetTranslatingCallAction::cast(S) -> Self?
+pub fn CXSetTranslatingCallAction::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn CXSetTranslatingCallAction::class_available() -> Bool
+pub fn CXSetTranslatingCallAction::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn CXSetTranslatingCallAction::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn CXSetTranslatingCallAction::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn CXSetTranslatingCallAction::class_for_keyed_unarchiver_available() -> Bool
+pub fn CXSetTranslatingCallAction::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CXSetTranslatingCallAction::conforms_to_protocol_available() -> Bool
+pub fn CXSetTranslatingCallAction::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn CXSetTranslatingCallAction::debug_description_available() -> Bool
+pub fn CXSetTranslatingCallAction::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn CXSetTranslatingCallAction::description_available() -> Bool
+pub fn CXSetTranslatingCallAction::equal(Self, Self) -> Bool
+pub fn CXSetTranslatingCallAction::from_object(@Objc2Runtime.Object) -> Self
+pub fn CXSetTranslatingCallAction::fulfill_using_translation_engine(Self, CXTranslationEngine) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CXSetTranslatingCallAction::fulfill_using_translation_engine_available() -> Bool
+pub fn CXSetTranslatingCallAction::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn CXSetTranslatingCallAction::hash_available() -> Bool
+pub fn CXSetTranslatingCallAction::hash_combine(Self, Hasher) -> Unit
+pub fn CXSetTranslatingCallAction::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn CXSetTranslatingCallAction::init_available() -> Bool
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] CXSetTranslatingCallAction::init_with_call_uuid(Self, @Foundation.NSUUID, is_translating~ : Bool, local_language~ : S, remote_language~ : S2) -> Self raise @Objc2Runtime.CocoaError
+pub fn CXSetTranslatingCallAction::init_with_call_uuid_available() -> Bool
+pub fn CXSetTranslatingCallAction::init_with_coder(Self, @Foundation.NSCoder) -> Self? raise @Objc2Runtime.CocoaError
+pub fn CXSetTranslatingCallAction::init_with_coder_available() -> Bool
+pub fn CXSetTranslatingCallAction::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn CXSetTranslatingCallAction::initialize_available() -> Bool
+pub fn CXSetTranslatingCallAction::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn CXSetTranslatingCallAction::instance_method_signature_for_selector_available() -> Bool
+pub fn CXSetTranslatingCallAction::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CXSetTranslatingCallAction::instances_respond_to_selector_available() -> Bool
+pub fn CXSetTranslatingCallAction::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CXSetTranslatingCallAction::is_subclass_of_class_available() -> Bool
+pub fn CXSetTranslatingCallAction::is_translating(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CXSetTranslatingCallAction::is_translating_available() -> Bool
+pub fn[S : @Foundation.ToNSString] CXSetTranslatingCallAction::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn CXSetTranslatingCallAction::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn CXSetTranslatingCallAction::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn CXSetTranslatingCallAction::load_available() -> Bool
+pub fn CXSetTranslatingCallAction::local_language(Self) -> String raise @Objc2Runtime.CocoaError
+pub fn CXSetTranslatingCallAction::local_language_available() -> Bool
+pub fn CXSetTranslatingCallAction::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn CXSetTranslatingCallAction::new_available() -> Bool
+pub fn CXSetTranslatingCallAction::not_equal(Self, Self) -> Bool
+pub fn CXSetTranslatingCallAction::output(Self, &Logger) -> Unit
+pub fn CXSetTranslatingCallAction::remote_language(Self) -> String raise @Objc2Runtime.CocoaError
+pub fn CXSetTranslatingCallAction::remote_language_available() -> Bool
+pub fn CXSetTranslatingCallAction::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CXSetTranslatingCallAction::resolve_class_method_available() -> Bool
+pub fn CXSetTranslatingCallAction::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CXSetTranslatingCallAction::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] CXSetTranslatingCallAction::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CXSetTranslatingCallAction::set_keys_available() -> Bool
+pub fn CXSetTranslatingCallAction::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CXSetTranslatingCallAction::set_version_available() -> Bool
+pub fn CXSetTranslatingCallAction::static_class() -> @Objc2Runtime.Class?
+pub fn CXSetTranslatingCallAction::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn CXSetTranslatingCallAction::superclass_available() -> Bool
+pub fn CXSetTranslatingCallAction::supports_secure_coding() -> Bool raise @Objc2Runtime.CocoaError
+pub fn CXSetTranslatingCallAction::supports_secure_coding_available() -> Bool
+pub fn CXSetTranslatingCallAction::tap(Self, (Self) -> Unit) -> Self
+pub fn CXSetTranslatingCallAction::to_string(Self) -> String
+pub fn CXSetTranslatingCallAction::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn CXSetTranslatingCallAction::use_stored_accessor_available() -> Bool
+pub fn CXSetTranslatingCallAction::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn CXSetTranslatingCallAction::version_available() -> Bool
+pub impl Eq for CXSetTranslatingCallAction
+pub impl Hash for CXSetTranslatingCallAction
+pub impl Show for CXSetTranslatingCallAction
+pub impl IsCXAction for CXSetTranslatingCallAction
+pub impl IsCXCallAction for CXSetTranslatingCallAction
+pub impl IsCXSetTranslatingCallAction for CXSetTranslatingCallAction
+pub impl @Foundation.IsNSObject for CXSetTranslatingCallAction
+pub impl @Objc2Runtime.ObjCObject for CXSetTranslatingCallAction
+
+pub struct CXStartCallAction(@Objc2Runtime.Object)
+pub fn CXStartCallAction::access_instance_variables_directly() -> Bool
+pub fn CXStartCallAction::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CXStartCallAction::alloc() -> Self
+pub fn CXStartCallAction::as_cxaction(Self) -> CXAction
+pub fn CXStartCallAction::as_cxcallaction(Self) -> CXCallAction
+pub fn CXStartCallAction::as_cxstartcallaction(Self) -> Self
+pub fn CXStartCallAction::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CXStartCallAction::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CXStartCallAction::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CXStartCallAction::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CXStartCallAction::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CXStartCallAction::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CXStartCallAction::cast(S) -> Self?
+pub fn CXStartCallAction::class() -> @Objc2Runtime.Class
+pub fn CXStartCallAction::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CXStartCallAction::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CXStartCallAction::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CXStartCallAction::contact_identifier(Self) -> String?
+pub fn CXStartCallAction::debug_description() -> String?
+pub fn CXStartCallAction::description() -> String?
+pub fn CXStartCallAction::equal(Self, Self) -> Bool
+pub fn CXStartCallAction::from_object(@Objc2Runtime.Object) -> Self
+pub fn CXStartCallAction::fulfill_with_date_started(Self, @Foundation.NSDate) -> Unit
+pub fn CXStartCallAction::handle(Self) -> CXHandle
+pub fn CXStartCallAction::hash() -> UInt64
+pub fn CXStartCallAction::hash_combine(Self, Hasher) -> Unit
+pub fn CXStartCallAction::init(Self) -> Self
+pub fn CXStartCallAction::init_with_call_uuid(Self, @Foundation.NSUUID, handle~ : CXHandle) -> Self
+pub fn CXStartCallAction::init_with_coder(Self, @Foundation.NSCoder) -> Self?
+pub fn CXStartCallAction::initialize() -> Unit
+pub fn CXStartCallAction::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CXStartCallAction::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CXStartCallAction::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn CXStartCallAction::is_video(Self) -> Bool
+pub fn[S : @Foundation.ToNSString] CXStartCallAction::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CXStartCallAction::load() -> Unit
+pub fn CXStartCallAction::new() -> Self
+pub fn CXStartCallAction::new_with_call_uuid(@Foundation.NSUUID, handle~ : CXHandle) -> Self
+pub fn CXStartCallAction::new_with_coder(@Foundation.NSCoder) -> Self?
+pub fn CXStartCallAction::not_equal(Self, Self) -> Bool
+pub fn CXStartCallAction::output(Self, &Logger) -> Unit
+pub fn CXStartCallAction::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CXStartCallAction::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn CXStartCallAction::set_contact_identifier(Self, @Foundation.NSString?) -> Unit
+pub fn CXStartCallAction::set_handle(Self, CXHandle) -> Unit
+pub fn[S : @Foundation.ToNSString] CXStartCallAction::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CXStartCallAction::set_version(Int64) -> Unit
+pub fn CXStartCallAction::set_video(Self, Bool) -> Unit
+pub fn CXStartCallAction::static_class() -> @Objc2Runtime.Class?
+pub fn CXStartCallAction::superclass() -> @Objc2Runtime.Class
+pub fn CXStartCallAction::supports_secure_coding() -> Bool
+pub fn CXStartCallAction::tap(Self, (Self) -> Unit) -> Self
+pub fn CXStartCallAction::to_string(Self) -> String
+pub fn CXStartCallAction::use_stored_accessor() -> Bool
+pub fn CXStartCallAction::version() -> Int64
+pub impl Eq for CXStartCallAction
+pub impl Hash for CXStartCallAction
+pub impl Show for CXStartCallAction
+pub impl IsCXAction for CXStartCallAction
+pub impl IsCXCallAction for CXStartCallAction
+pub impl IsCXStartCallAction for CXStartCallAction
+pub impl @Foundation.IsNSObject for CXStartCallAction
+pub impl @Objc2Runtime.ObjCObject for CXStartCallAction
+
+pub struct CXTransaction(@Objc2Runtime.Object)
+pub fn CXTransaction::access_instance_variables_directly() -> Bool
+pub fn CXTransaction::actions(Self) -> @Foundation.NSArrayOf[CXAction]
+pub fn CXTransaction::add_action(Self, CXAction) -> Unit
+pub fn CXTransaction::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CXTransaction::alloc() -> Self
+pub fn CXTransaction::as_cxtransaction(Self) -> Self
+pub fn CXTransaction::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CXTransaction::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CXTransaction::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CXTransaction::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CXTransaction::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CXTransaction::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CXTransaction::cast(S) -> Self?
+pub fn CXTransaction::class() -> @Objc2Runtime.Class
+pub fn CXTransaction::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CXTransaction::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CXTransaction::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CXTransaction::debug_description() -> String?
+pub fn CXTransaction::description() -> String?
+pub fn CXTransaction::equal(Self, Self) -> Bool
+pub fn CXTransaction::from_object(@Objc2Runtime.Object) -> Self
+pub fn CXTransaction::hash() -> UInt64
+pub fn CXTransaction::hash_combine(Self, Hasher) -> Unit
+pub fn CXTransaction::init(Self) -> Self
+pub fn CXTransaction::init_with_action(Self, CXAction) -> Self
+pub fn CXTransaction::init_with_actions(Self, @Foundation.NSArrayOf[CXAction]) -> Self
+pub fn CXTransaction::initialize() -> Unit
+pub fn CXTransaction::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CXTransaction::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CXTransaction::is_complete(Self) -> Bool
+pub fn CXTransaction::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CXTransaction::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CXTransaction::load() -> Unit
+pub fn CXTransaction::new() -> Self
+pub fn CXTransaction::new_with_action(CXAction) -> Self
+pub fn CXTransaction::new_with_actions(@Foundation.NSArrayOf[CXAction]) -> Self
+pub fn CXTransaction::not_equal(Self, Self) -> Bool
+pub fn CXTransaction::output(Self, &Logger) -> Unit
+pub fn CXTransaction::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CXTransaction::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CXTransaction::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CXTransaction::set_version(Int64) -> Unit
+pub fn CXTransaction::static_class() -> @Objc2Runtime.Class?
+pub fn CXTransaction::superclass() -> @Objc2Runtime.Class
+pub fn CXTransaction::supports_secure_coding() -> Bool
+pub fn CXTransaction::tap(Self, (Self) -> Unit) -> Self
+pub fn CXTransaction::to_string(Self) -> String
+pub fn CXTransaction::use_stored_accessor() -> Bool
+pub fn CXTransaction::uuid(Self) -> @Foundation.NSUUID
+pub fn CXTransaction::version() -> Int64
+pub impl Eq for CXTransaction
+pub impl Hash for CXTransaction
+pub impl Show for CXTransaction
+pub impl IsCXTransaction for CXTransaction
+pub impl @Foundation.IsNSObject for CXTransaction
+pub impl @Objc2Runtime.ObjCObject for CXTransaction
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CXTranslationEngine(Int64)
+pub fn CXTranslationEngine::compare(Self, Self) -> Int32
+pub fn CXTranslationEngine::custom() -> Self
+pub fn CXTranslationEngine::default() -> Self
+pub fn CXTranslationEngine::equal(Self, Self) -> Bool
+pub fn CXTranslationEngine::from_raw(Int64) -> Self
+pub fn CXTranslationEngine::hash(Self) -> Int32
+pub fn CXTranslationEngine::hash_combine(Self, Hasher) -> Unit
+pub fn CXTranslationEngine::not_equal(Self, Self) -> Bool
+pub fn CXTranslationEngine::op_ge(Self, Self) -> Bool
+pub fn CXTranslationEngine::op_gt(Self, Self) -> Bool
+pub fn CXTranslationEngine::op_le(Self, Self) -> Bool
+pub fn CXTranslationEngine::op_lt(Self, Self) -> Bool
+pub fn CXTranslationEngine::output(Self, &Logger) -> Unit
+pub fn CXTranslationEngine::to_raw(Self) -> Int64
+pub fn CXTranslationEngine::to_repr(Self) -> @debug.Repr
+pub fn CXTranslationEngine::to_string(Self) -> String
+pub impl Show for CXTranslationEngine
+pub impl @Objc2Runtime.CEnum for CXTranslationEngine
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsCXAction {
+  fn as_cxaction(Self) -> CXAction
+}
+
+pub(open) trait IsCXAnswerCallAction {
+  fn as_cxanswercallaction(Self) -> CXAnswerCallAction
+}
+
+pub(open) trait IsCXCall {
+  fn as_cxcall(Self) -> CXCall
+}
+
+pub(open) trait IsCXCallAction {
+  fn as_cxcallaction(Self) -> CXCallAction
+}
+
+pub(open) trait IsCXCallController {
+  fn as_cxcallcontroller(Self) -> CXCallController
+}
+
+pub(open) trait IsCXCallDirectoryExtensionContext {
+  fn as_cxcalldirectoryextensioncontext(Self) -> CXCallDirectoryExtensionContext
+}
+
+pub(open) trait IsCXCallDirectoryExtensionContextDelegate {
+  fn as_cxcalldirectoryextensioncontextdelegate(Self) -> CXCallDirectoryExtensionContextDelegate
+}
+
+pub(open) trait IsCXCallDirectoryManager {
+  fn as_cxcalldirectorymanager(Self) -> CXCallDirectoryManager
+}
+
+pub(open) trait IsCXCallDirectoryProvider {
+  fn as_cxcalldirectoryprovider(Self) -> CXCallDirectoryProvider
+}
+
+pub(open) trait IsCXCallObserver {
+  fn as_cxcallobserver(Self) -> CXCallObserver
+}
+
+pub(open) trait IsCXCallObserverDelegate {
+  fn as_cxcallobserverdelegate(Self) -> CXCallObserverDelegate
+}
+
+pub(open) trait IsCXCallUpdate {
+  fn as_cxcallupdate(Self) -> CXCallUpdate
+}
+
+pub(open) trait IsCXEndCallAction {
+  fn as_cxendcallaction(Self) -> CXEndCallAction
+}
+
+pub(open) trait IsCXHandle {
+  fn as_cxhandle(Self) -> CXHandle
+}
+
+pub(open) trait IsCXPlayDTMFCallAction {
+  fn as_cxplaydtmfcallaction(Self) -> CXPlayDTMFCallAction
+}
+
+pub(open) trait IsCXProvider {
+  fn as_cxprovider(Self) -> CXProvider
+}
+
+pub(open) trait IsCXProviderConfiguration {
+  fn as_cxproviderconfiguration(Self) -> CXProviderConfiguration
+}
+
+pub(open) trait IsCXProviderDelegate {
+  fn as_cxproviderdelegate(Self) -> CXProviderDelegate
+}
+
+pub(open) trait IsCXSetGroupCallAction {
+  fn as_cxsetgroupcallaction(Self) -> CXSetGroupCallAction
+}
+
+pub(open) trait IsCXSetHeldCallAction {
+  fn as_cxsetheldcallaction(Self) -> CXSetHeldCallAction
+}
+
+pub(open) trait IsCXSetMutedCallAction {
+  fn as_cxsetmutedcallaction(Self) -> CXSetMutedCallAction
+}
+
+pub(open) trait IsCXSetTranslatingCallAction {
+  fn as_cxsettranslatingcallaction(Self) -> CXSetTranslatingCallAction
+}
+
+pub(open) trait IsCXStartCallAction {
+  fn as_cxstartcallaction(Self) -> CXStartCallAction
+}
+
+pub(open) trait IsCXTransaction {
+  fn as_cxtransaction(Self) -> CXTransaction
+}

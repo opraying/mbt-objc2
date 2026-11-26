@@ -1,0 +1,765 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/ColorSync"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/ref",
+  "opraying/objc2/CoreFoundation",
+  "opraying/objc2/Objc2Runtime",
+}
+
+// Values
+pub const COLORSYNC_API_VERSION : Int64 = 452984832
+
+pub const COLORSYNC_MD5_LENGTH : Int64 = 16
+
+pub const COLORSYNC_PROFILE_INSTALL_ENTITLEMENT : String = "com.apple.developer.ColorSync.profile.install"
+
+pub const COLORSYNC_SRGB_PROFILE : Bytes = b"com.apple.ColorSync.sRGB"
+
+pub fn adopt_colorsynccmm(ColorSyncCMM) -> ColorSyncCMM?
+
+pub fn adopt_colorsynccmm_retained(ColorSyncCMM) -> @Objc2Runtime.CFRetained[ColorSyncCMM]?
+
+pub fn adopt_colorsyncmutableprofile(ColorSyncMutableProfile) -> ColorSyncMutableProfile?
+
+pub fn adopt_colorsyncmutableprofile_retained(ColorSyncMutableProfile) -> @Objc2Runtime.CFRetained[ColorSyncMutableProfile]?
+
+pub fn adopt_colorsyncprofile(ColorSyncProfile) -> ColorSyncProfile?
+
+pub fn adopt_colorsyncprofile_retained(ColorSyncProfile) -> @Objc2Runtime.CFRetained[ColorSyncProfile]?
+
+pub fn adopt_colorsynctransform(ColorSyncTransform) -> ColorSyncTransform?
+
+pub fn adopt_colorsynctransform_retained(ColorSyncTransform) -> @Objc2Runtime.CFRetained[ColorSyncTransform]?
+
+pub fn cg_display_create_uuid_from_display_id(UInt32) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFUUID]? raise @Objc2Runtime.CocoaError
+
+pub fn cg_display_create_uuid_from_display_id_available() -> Bool
+
+pub fn cg_display_get_display_id_from_uuid(@CoreFoundation.CFUUID) -> UInt32 raise @Objc2Runtime.CocoaError
+
+pub fn cg_display_get_display_id_from_uuid_available() -> Bool
+
+pub fn color_sync_api_version() -> UInt32
+
+pub fn color_sync_cmm_copy_cmm_identifier(ColorSyncCMM) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError
+
+pub fn color_sync_cmm_copy_cmm_identifier_available() -> Bool
+
+pub fn color_sync_cmm_copy_localized_name(ColorSyncCMM) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError
+
+pub fn color_sync_cmm_copy_localized_name_available() -> Bool
+
+pub fn color_sync_cmm_create(@CoreFoundation.CFBundle) -> @Objc2Runtime.CFRetained[ColorSyncCMM]? raise @Objc2Runtime.CocoaError
+
+pub fn color_sync_cmm_create_available() -> Bool
+
+pub fn color_sync_cmm_get_bundle(ColorSyncCMM) -> @CoreFoundation.CFBundle? raise @Objc2Runtime.CocoaError
+
+pub fn color_sync_cmm_get_bundle_available() -> Bool
+
+pub fn color_sync_cmm_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError
+
+pub fn color_sync_cmm_get_type_id_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFArray, S2 : @CoreFoundation.AsCFDictionary] color_sync_create_code_fragment(S, S2) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?
+
+pub fn[S : @CoreFoundation.AsCFString] color_sync_device_copy_device_info(S, @CoreFoundation.CFUUID) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError
+
+pub fn color_sync_device_copy_device_info_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFDictionary] color_sync_device_set_custom_profiles(S, @CoreFoundation.CFUUID, S2) -> Bool
+
+pub fn color_sync_iterate_device_profiles(@Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit
+
+pub fn color_sync_iterate_installed_cmms(@Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit
+
+pub fn color_sync_iterate_installed_profiles(@Objc2Runtime.Ptr, @ref.Ref[UInt32]?, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError
+
+pub fn color_sync_iterate_installed_profiles_with_options(@Objc2Runtime.Ptr, @ref.Ref[UInt32]?, @Objc2Runtime.Ptr, @CoreFoundation.CFDictionary?) -> Unit raise @Objc2Runtime.CocoaError
+
+pub fn color_sync_iterate_installed_profiles_with_options_available() -> Bool
+
+pub fn color_sync_profile_contains_headroom_adaptive_gain_curve(ColorSyncProfile) -> Bool raise @Objc2Runtime.CocoaError
+
+pub fn color_sync_profile_contains_headroom_adaptive_gain_curve_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] color_sync_profile_contains_tag(ColorSyncProfile, S) -> Bool
+
+pub fn color_sync_profile_copy_data(ColorSyncProfile) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise @Objc2Runtime.CocoaError
+
+pub fn color_sync_profile_copy_description_string(ColorSyncProfile) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]?
+
+pub fn color_sync_profile_copy_header(ColorSyncProfile) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]?
+
+pub fn color_sync_profile_copy_headroom_adaptive_gain_curve_info_dictionary(ColorSyncProfile) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError
+
+pub fn color_sync_profile_copy_headroom_adaptive_gain_curve_info_dictionary_available() -> Bool
+
+pub fn color_sync_profile_copy_headroom_adaptive_gain_curve_metadata(ColorSyncProfile) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise @Objc2Runtime.CocoaError
+
+pub fn color_sync_profile_copy_headroom_adaptive_gain_curve_metadata_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] color_sync_profile_copy_tag(ColorSyncProfile, S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]?
+
+pub fn color_sync_profile_copy_tag_signatures(ColorSyncProfile) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]?
+
+pub fn[S : @CoreFoundation.AsCFData] color_sync_profile_create(S) -> @Objc2Runtime.CFRetained[ColorSyncProfile]? raise @Objc2Runtime.CocoaError
+
+pub fn[S : @CoreFoundation.AsCFDictionary] color_sync_profile_create_copy_with_headroom_adaptive_gain_curve_info_dictionary(ColorSyncProfile, S) -> @Objc2Runtime.CFRetained[ColorSyncProfile]? raise @Objc2Runtime.CocoaError
+
+pub fn color_sync_profile_create_copy_with_headroom_adaptive_gain_curve_info_dictionary_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFData] color_sync_profile_create_copy_with_headroom_adaptive_gain_curve_metadata(ColorSyncProfile, S, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[ColorSyncProfile]? raise @Objc2Runtime.CocoaError
+
+pub fn color_sync_profile_create_copy_with_headroom_adaptive_gain_curve_metadata_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] color_sync_profile_create_device_profile(S, @CoreFoundation.CFUUID, S2) -> @Objc2Runtime.CFRetained[ColorSyncProfile]? raise @Objc2Runtime.CocoaError
+
+pub fn color_sync_profile_create_device_profile_available() -> Bool
+
+pub fn color_sync_profile_create_display_transfer_tables_from_vcgt(ColorSyncProfile, Bytes) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise @Objc2Runtime.CocoaError
+
+pub fn color_sync_profile_create_display_transfer_tables_from_vcgt_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFArray] color_sync_profile_create_link(S, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[ColorSyncProfile]?
+
+pub fn color_sync_profile_create_mutable() -> @Objc2Runtime.CFRetained[ColorSyncMutableProfile]?
+
+pub fn color_sync_profile_create_mutable_copy(ColorSyncProfile) -> @Objc2Runtime.CFRetained[ColorSyncMutableProfile]?
+
+pub fn color_sync_profile_create_with_display_id(UInt32) -> @Objc2Runtime.CFRetained[ColorSyncProfile]? raise @Objc2Runtime.CocoaError
+
+pub fn color_sync_profile_create_with_display_id_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] color_sync_profile_create_with_name(S) -> @Objc2Runtime.CFRetained[ColorSyncProfile]?
+
+pub fn color_sync_profile_create_with_url(@CoreFoundation.CFURL) -> @Objc2Runtime.CFRetained[ColorSyncProfile]? raise @Objc2Runtime.CocoaError
+
+pub fn color_sync_profile_create_with_url_and_options(@CoreFoundation.CFURL, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[ColorSyncProfile]? raise @Objc2Runtime.CocoaError
+
+pub fn color_sync_profile_create_with_url_and_options_available() -> Bool
+
+pub fn color_sync_profile_estimate_gamma(ColorSyncProfile) -> Double raise @Objc2Runtime.CocoaError
+
+pub fn color_sync_profile_estimate_gamma_available() -> Bool
+
+pub fn color_sync_profile_estimate_gamma_with_display_id(Int32) -> Double raise @Objc2Runtime.CocoaError
+
+pub fn color_sync_profile_estimate_gamma_with_display_id_available() -> Bool
+
+pub fn color_sync_profile_get_display_transfer_formula_from_vcgt(ColorSyncProfile) -> (Bool, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
+
+pub fn color_sync_profile_get_display_transfer_formula_from_vcgt_available() -> Bool
+
+pub fn color_sync_profile_get_md5(ColorSyncProfile) -> (Byte, Byte, Byte, Byte, Byte, Byte, Byte, Byte, Byte, Byte, Byte, Byte, Byte, Byte, Byte, Byte)
+
+pub fn color_sync_profile_get_type_id() -> UInt64
+
+pub fn color_sync_profile_get_url(ColorSyncProfile) -> @CoreFoundation.CFURL raise @Objc2Runtime.CocoaError
+
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] color_sync_profile_install(ColorSyncProfile, S, S2) -> Bool raise @Objc2Runtime.CocoaError
+
+pub fn color_sync_profile_install_available() -> Bool
+
+pub fn color_sync_profile_is_hlg_based(ColorSyncProfile) -> Bool
+
+pub fn color_sync_profile_is_matrix_based(ColorSyncProfile) -> Bool
+
+pub fn color_sync_profile_is_pq_based(ColorSyncProfile) -> Bool
+
+pub fn color_sync_profile_is_wide_gamut(ColorSyncProfile) -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString] color_sync_profile_remove_tag(ColorSyncMutableProfile, S) -> Unit
+
+pub fn[S : @CoreFoundation.AsCFData] color_sync_profile_set_header(ColorSyncMutableProfile, S) -> Unit
+
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFData] color_sync_profile_set_tag(ColorSyncMutableProfile, S, S2) -> Unit
+
+pub fn color_sync_profile_uninstall(ColorSyncProfile) -> Bool raise @Objc2Runtime.CocoaError
+
+pub fn color_sync_profile_uninstall_available() -> Bool
+
+pub fn color_sync_profile_verify(ColorSyncProfile) -> Bool raise @Objc2Runtime.CocoaError
+
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFDictionary] color_sync_register_device(S, @CoreFoundation.CFUUID, S2) -> Bool
+
+pub fn color_sync_srgb_profile() -> @Objc2Runtime.CFRetained[ColorSyncProfile]?
+
+pub fn color_sync_transform_convert(ColorSyncTransform, UInt64, UInt64, Bytes, ColorSyncDataDepth, UInt32, UInt64, Bytes, ColorSyncDataDepth, UInt32, UInt64, @CoreFoundation.CFDictionary?) -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType] color_sync_transform_copy_property(ColorSyncTransform, S, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?
+
+pub fn color_sync_transform_create(@CoreFoundation.CFArray?, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[ColorSyncTransform]?
+
+pub fn color_sync_transform_get_profile_sequence(ColorSyncTransform) -> @CoreFoundation.CFArray?
+
+pub fn color_sync_transform_get_type_id() -> UInt64
+
+pub fn[S : @Objc2Runtime.IsCFType] color_sync_transform_set_property(ColorSyncTransform, S, @Objc2Runtime.CFType?) -> Unit
+
+pub fn[S : @CoreFoundation.AsCFString] color_sync_unregister_device(S, @CoreFoundation.CFUUID) -> Bool
+
+pub let icVersion4Number : Int64
+
+pub let icVersion4Point4Number : Int64
+
+pub let kColorSync10BitInteger : UInt32
+
+pub let kColorSync16BitFloat : UInt32
+
+pub let kColorSync16BitInteger : UInt32
+
+pub let kColorSync1BitGamut : UInt32
+
+pub let kColorSync32BitFloat : UInt32
+
+pub let kColorSync32BitInteger : UInt32
+
+pub let kColorSync32BitNamedColorIndex : UInt32
+
+pub let kColorSync8BitInteger : UInt32
+
+pub let kColorSyncAlphaFirst : UInt32
+
+pub let kColorSyncAlphaInfoMask : UInt32
+
+pub let kColorSyncAlphaLast : UInt32
+
+pub let kColorSyncAlphaNone : UInt32
+
+pub let kColorSyncAlphaNoneSkipFirst : UInt32
+
+pub let kColorSyncAlphaNoneSkipLast : UInt32
+
+pub let kColorSyncAlphaPremultipliedFirst : UInt32
+
+pub let kColorSyncAlphaPremultipliedLast : UInt32
+
+pub let kColorSyncByteOrder16Big : UInt32
+
+pub let kColorSyncByteOrder16Little : UInt32
+
+pub let kColorSyncByteOrder32Big : UInt32
+
+pub let kColorSyncByteOrder32Little : UInt32
+
+pub let kColorSyncByteOrderDefault : UInt32
+
+pub let kColorSyncByteOrderMask : UInt32
+
+pub fn k_cmm_apply_transform_proc_name() -> @CoreFoundation.CFString?
+
+pub fn k_cmm_create_transform_property_proc_name() -> @CoreFoundation.CFString?
+
+pub fn k_cmm_initialize_link_profile_proc_name() -> @CoreFoundation.CFString?
+
+pub fn k_cmm_initialize_transform_proc_name() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_acescg_linear_profile() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_adobe_rgb1998_profile() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_alternate_curve_count() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_alternate_curve_headroom_stops() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_alternate_gain_curve_info() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_baseline_headroom_stops() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_best_quality() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_black_point_compensation() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_camera_device_class() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_coefficient_blue() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_coefficient_component() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_coefficient_green() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_coefficient_max_rgb() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_coefficient_min_rgb() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_coefficient_red() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_common_component_mixing() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_common_curve_parameters() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_component_coefficients() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_component_mix() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_control_point_slopes() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_control_points_x() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_control_points_y() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_conversion1_d_lut() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_conversion3_d_lut() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_conversion_bpc() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_conversion_channel_id() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_conversion_grid_points() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_conversion_inp_chan() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_conversion_matrix() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_conversion_nd_lut() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_conversion_out_chan() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_conversion_param_curve0() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_conversion_param_curve1() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_conversion_param_curve2() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_conversion_param_curve3() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_conversion_param_curve4() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_convert_quality() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_convert_use_extended_range() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_custom_hdr_reference_white() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_custom_profiles() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_dcip3_profile() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_device_class() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_device_default_profile_id() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_device_description() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_device_descriptions() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_device_host_scope() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_device_id() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_device_mode_description() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_device_mode_descriptions() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_device_profile_id() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_device_profile_is_current() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_device_profile_is_default() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_device_profile_is_factory() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_device_profile_url() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_device_profiles_notification() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_device_registered_notification() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_device_unregistered_notification() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_device_user_scope() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_display_device_class() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_display_device_profiles_notification() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_display_p3_profile() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_do_not_substitute_profiles() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_draft_quality() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_extended_range() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_factory_profiles() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_fixed_point_range() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_gain_curve_chromaticities() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_generic_cmyk_profile() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_generic_gray_gamma22_profile() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_generic_gray_profile() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_generic_lab_profile() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_generic_rgb_profile() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_generic_xyz_profile() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_hdr_derivative() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_headroom_adaptive_gain_curve_application_version() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_headroom_adaptive_gain_curve_color_volume_transform() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_headroom_adaptive_gain_curve_info() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_headroom_adaptive_tone_mapping_info() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_hlg_derivative() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_interpolate_slopes() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_itur2020_profile() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_itur709_profile() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_max_control_point_index() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_normal_quality() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_pq_derivative() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_preferred_cmm() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_printer_device_class() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_profile() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_profile_cache_seed() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_profile_class() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_profile_color_space() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_profile_computer_domain() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_profile_description() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_profile_header() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_profile_host_scope() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_profile_is_valid() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_profile_md5_digest() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_profile_pcs() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_profile_repository_change_notification() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_profile_url() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_profile_user_domain() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_profile_user_scope() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_registration_update_window_server() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_rendering_intent() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_rendering_intent_absolute() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_rendering_intent_perceptual() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_rendering_intent_relative() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_rendering_intent_saturation() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_rendering_intent_use_profile_header() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_rommrgb_profile() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_scanner_device_class() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_sig_a_to_b0_tag() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_sig_a_to_b1_tag() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_sig_a_to_b2_tag() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_sig_abstract_class() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_sig_b_to_a0_tag() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_sig_b_to_a1_tag() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_sig_b_to_a2_tag() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_sig_blue_colorant_tag() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_sig_blue_trc_tag() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_sig_cmyk_data() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_sig_color_space_class() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_sig_copyright_tag() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_sig_device_mfg_desc_tag() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_sig_device_model_desc_tag() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_sig_display_class() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_sig_gamut_tag() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_sig_gray_data() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_sig_gray_trc_tag() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_sig_green_colorant_tag() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_sig_green_trc_tag() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_sig_input_class() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_sig_lab_data() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_sig_link_class() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_sig_media_black_point_tag() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_sig_media_white_point_tag() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_sig_named_color2_tag() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_sig_named_color_class() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_sig_output_class() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_sig_preview0_tag() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_sig_preview1_tag() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_sig_preview2_tag() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_sig_profile_description_tag() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_sig_profile_sequence_desc_tag() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_sig_red_colorant_tag() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_sig_red_trc_tag() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_sig_rgb_data() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_sig_technology_tag() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_sig_viewing_cond_desc_tag() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_sig_viewing_conditions_tag() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_sig_xyz_data() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_srgb_profile() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_transform_code_fragment_md5() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_transform_code_fragment_type() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_transform_creator() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_transform_device_to_device() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_transform_device_to_pcs() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_transform_dst_space() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_transform_full_conversion_data() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_transform_gamut_check() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_transform_info() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_transform_parametric_conversion_data() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_transform_pcs_to_device() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_transform_pcs_to_pcs() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_transform_profile_sequnce() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_transform_simplified_conversion_data() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_transform_src_space() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_transform_tag() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_transform_use_itu709_oetf() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_wait_for_cache_reply() -> @CoreFoundation.CFString?
+
+pub fn k_color_sync_web_safe_colors_profile() -> @CoreFoundation.CFString?
+
+pub fn null_colorsynccmm() -> ColorSyncCMM
+
+pub fn null_colorsyncmutableprofile() -> ColorSyncMutableProfile
+
+pub fn null_colorsyncprofile() -> ColorSyncProfile
+
+pub fn null_colorsynctransform() -> ColorSyncTransform
+
+pub fn retain_colorsynccmm(ColorSyncCMM) -> @Objc2Runtime.CFRetained[ColorSyncCMM]?
+
+pub fn retain_colorsyncmutableprofile(ColorSyncMutableProfile) -> @Objc2Runtime.CFRetained[ColorSyncMutableProfile]?
+
+pub fn retain_colorsyncprofile(ColorSyncProfile) -> @Objc2Runtime.CFRetained[ColorSyncProfile]?
+
+pub fn retain_colorsynctransform(ColorSyncTransform) -> @Objc2Runtime.CFRetained[ColorSyncTransform]?
+
+// Errors
+
+// Types and methods
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct ColorSyncAlphaInfo(UInt32)
+pub fn ColorSyncAlphaInfo::compare(Self, Self) -> Int32
+pub fn ColorSyncAlphaInfo::equal(Self, Self) -> Bool
+pub fn ColorSyncAlphaInfo::first() -> Self
+pub fn ColorSyncAlphaInfo::from_raw(Int64) -> Self
+pub fn ColorSyncAlphaInfo::hash(Self) -> Int32
+pub fn ColorSyncAlphaInfo::hash_combine(Self, Hasher) -> Unit
+pub fn ColorSyncAlphaInfo::last() -> Self
+pub fn ColorSyncAlphaInfo::none() -> Self
+pub fn ColorSyncAlphaInfo::none_skip_first() -> Self
+pub fn ColorSyncAlphaInfo::none_skip_last() -> Self
+pub fn ColorSyncAlphaInfo::not_equal(Self, Self) -> Bool
+pub fn ColorSyncAlphaInfo::op_ge(Self, Self) -> Bool
+pub fn ColorSyncAlphaInfo::op_gt(Self, Self) -> Bool
+pub fn ColorSyncAlphaInfo::op_le(Self, Self) -> Bool
+pub fn ColorSyncAlphaInfo::op_lt(Self, Self) -> Bool
+pub fn ColorSyncAlphaInfo::output(Self, &Logger) -> Unit
+pub fn ColorSyncAlphaInfo::premultiplied_first() -> Self
+pub fn ColorSyncAlphaInfo::premultiplied_last() -> Self
+pub fn ColorSyncAlphaInfo::to_raw(Self) -> Int64
+pub fn ColorSyncAlphaInfo::to_repr(Self) -> @debug.Repr
+pub fn ColorSyncAlphaInfo::to_string(Self) -> String
+pub impl Show for ColorSyncAlphaInfo
+pub impl @Objc2Runtime.CEnum for ColorSyncAlphaInfo
+
+#external
+pub type ColorSyncCMM
+pub fn ColorSyncCMM::as_cftype(Self) -> @Objc2Runtime.CFType
+pub fn ColorSyncCMM::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn ColorSyncCMM::bundle(Self) -> @CoreFoundation.CFBundle? raise @Objc2Runtime.CocoaError
+pub fn ColorSyncCMM::copy_cmm_identifier(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError
+pub fn ColorSyncCMM::copy_localized_name(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError
+pub fn ColorSyncCMM::equal(Self, Self) -> Bool
+pub fn ColorSyncCMM::from_cftype(@Objc2Runtime.CFType) -> Self
+pub fn ColorSyncCMM::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn ColorSyncCMM::not_equal(Self, Self) -> Bool
+pub fn ColorSyncCMM::try_from_cftype(@Objc2Runtime.CFType) -> Self?
+pub impl Eq for ColorSyncCMM
+pub impl @Objc2Runtime.IsCFType for ColorSyncCMM
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct ColorSyncDataDepth(UInt32)
+pub fn ColorSyncDataDepth::compare(Self, Self) -> Int32
+pub fn ColorSyncDataDepth::equal(Self, Self) -> Bool
+pub fn ColorSyncDataDepth::from_raw(Int64) -> Self
+pub fn ColorSyncDataDepth::hash(Self) -> Int32
+pub fn ColorSyncDataDepth::hash_combine(Self, Hasher) -> Unit
+pub fn ColorSyncDataDepth::not_equal(Self, Self) -> Bool
+pub fn ColorSyncDataDepth::op_ge(Self, Self) -> Bool
+pub fn ColorSyncDataDepth::op_gt(Self, Self) -> Bool
+pub fn ColorSyncDataDepth::op_le(Self, Self) -> Bool
+pub fn ColorSyncDataDepth::op_lt(Self, Self) -> Bool
+pub fn ColorSyncDataDepth::output(Self, &Logger) -> Unit
+pub fn ColorSyncDataDepth::sync10_bit_integer() -> Self
+pub fn ColorSyncDataDepth::sync16_bit_float() -> Self
+pub fn ColorSyncDataDepth::sync16_bit_integer() -> Self
+pub fn ColorSyncDataDepth::sync1_bit_gamut() -> Self
+pub fn ColorSyncDataDepth::sync32_bit_float() -> Self
+pub fn ColorSyncDataDepth::sync32_bit_integer() -> Self
+pub fn ColorSyncDataDepth::sync32_bit_named_color_index() -> Self
+pub fn ColorSyncDataDepth::sync8_bit_integer() -> Self
+pub fn ColorSyncDataDepth::to_raw(Self) -> Int64
+pub fn ColorSyncDataDepth::to_repr(Self) -> @debug.Repr
+pub fn ColorSyncDataDepth::to_string(Self) -> String
+pub impl Show for ColorSyncDataDepth
+pub impl @Objc2Runtime.CEnum for ColorSyncDataDepth
+
+#external
+pub type ColorSyncMutableProfile
+pub fn ColorSyncMutableProfile::as_cftype(Self) -> @Objc2Runtime.CFType
+pub fn ColorSyncMutableProfile::as_colorsyncprofile(Self) -> ColorSyncProfile
+pub fn ColorSyncMutableProfile::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn ColorSyncMutableProfile::equal(Self, Self) -> Bool
+pub fn ColorSyncMutableProfile::from_cftype(@Objc2Runtime.CFType) -> Self
+pub fn ColorSyncMutableProfile::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn ColorSyncMutableProfile::not_equal(Self, Self) -> Bool
+pub fn ColorSyncMutableProfile::try_from_cftype(@Objc2Runtime.CFType) -> Self?
+pub impl Eq for ColorSyncMutableProfile
+pub impl @Objc2Runtime.IsCFType for ColorSyncMutableProfile
+
+#external
+pub type ColorSyncProfile
+pub fn ColorSyncProfile::as_cftype(Self) -> @Objc2Runtime.CFType
+pub fn ColorSyncProfile::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn ColorSyncProfile::contains_headroom_adaptive_gain_curve(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn[S : @CoreFoundation.AsCFString] ColorSyncProfile::contains_tag(Self, S) -> Bool
+pub fn ColorSyncProfile::copy_data(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise @Objc2Runtime.CocoaError
+pub fn ColorSyncProfile::copy_description_string(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]?
+pub fn ColorSyncProfile::copy_header(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]?
+pub fn ColorSyncProfile::copy_headroom_adaptive_gain_curve_info_dictionary(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError
+pub fn ColorSyncProfile::copy_headroom_adaptive_gain_curve_metadata(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise @Objc2Runtime.CocoaError
+pub fn[S : @CoreFoundation.AsCFString] ColorSyncProfile::copy_tag(Self, S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]?
+pub fn ColorSyncProfile::copy_tag_signatures(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]?
+pub fn[S : @CoreFoundation.AsCFDictionary] ColorSyncProfile::create_copy_with_headroom_adaptive_gain_curve_info_dictionary(Self, S) -> @Objc2Runtime.CFRetained[Self]? raise @Objc2Runtime.CocoaError
+pub fn[S : @CoreFoundation.AsCFData] ColorSyncProfile::create_copy_with_headroom_adaptive_gain_curve_metadata(Self, S, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[Self]? raise @Objc2Runtime.CocoaError
+pub fn ColorSyncProfile::create_display_transfer_tables_from_vcgt(Self, Bytes) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise @Objc2Runtime.CocoaError
+pub fn ColorSyncProfile::create_mutable_copy(Self) -> @Objc2Runtime.CFRetained[ColorSyncMutableProfile]?
+pub fn ColorSyncProfile::display_transfer_formula_from_vcgt(Self) -> (Bool, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
+pub fn ColorSyncProfile::equal(Self, Self) -> Bool
+pub fn ColorSyncProfile::estimate_gamma(Self) -> Double raise @Objc2Runtime.CocoaError
+pub fn ColorSyncProfile::from_cftype(@Objc2Runtime.CFType) -> Self
+pub fn ColorSyncProfile::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] ColorSyncProfile::install(Self, S, S2) -> Bool raise @Objc2Runtime.CocoaError
+pub fn ColorSyncProfile::is_hlg_based(Self) -> Bool
+pub fn ColorSyncProfile::is_matrix_based(Self) -> Bool
+pub fn ColorSyncProfile::is_pq_based(Self) -> Bool
+pub fn ColorSyncProfile::is_wide_gamut(Self) -> Bool
+pub fn ColorSyncProfile::md5(Self) -> (Byte, Byte, Byte, Byte, Byte, Byte, Byte, Byte, Byte, Byte, Byte, Byte, Byte, Byte, Byte, Byte)
+pub fn ColorSyncProfile::not_equal(Self, Self) -> Bool
+pub fn ColorSyncProfile::try_from_cftype(@Objc2Runtime.CFType) -> Self?
+pub fn ColorSyncProfile::uninstall(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn ColorSyncProfile::url(Self) -> @CoreFoundation.CFURL raise @Objc2Runtime.CocoaError
+pub fn ColorSyncProfile::verify(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub impl Eq for ColorSyncProfile
+pub impl @Objc2Runtime.IsCFType for ColorSyncProfile
+
+#external
+pub type ColorSyncTransform
+pub fn ColorSyncTransform::as_cftype(Self) -> @Objc2Runtime.CFType
+pub fn ColorSyncTransform::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn ColorSyncTransform::convert(Self, UInt64, UInt64, Bytes, ColorSyncDataDepth, UInt32, UInt64, Bytes, ColorSyncDataDepth, UInt32, UInt64, @CoreFoundation.CFDictionary?) -> Bool
+pub fn[S : @Objc2Runtime.IsCFType] ColorSyncTransform::copy_property(Self, S, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?
+pub fn ColorSyncTransform::equal(Self, Self) -> Bool
+pub fn ColorSyncTransform::from_cftype(@Objc2Runtime.CFType) -> Self
+pub fn ColorSyncTransform::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn ColorSyncTransform::not_equal(Self, Self) -> Bool
+pub fn ColorSyncTransform::profile_sequence(Self) -> @CoreFoundation.CFArray?
+pub fn[S : @Objc2Runtime.IsCFType] ColorSyncTransform::set_property(Self, S, @Objc2Runtime.CFType?) -> Unit
+pub fn ColorSyncTransform::try_from_cftype(@Objc2Runtime.CFType) -> Self?
+pub impl Eq for ColorSyncTransform
+pub impl @Objc2Runtime.IsCFType for ColorSyncTransform
+
+// Type aliases
+pub using @Objc2Runtime {type CFType}
+
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits

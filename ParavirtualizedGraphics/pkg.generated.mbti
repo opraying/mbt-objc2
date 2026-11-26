@@ -1,0 +1,393 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/ParavirtualizedGraphics"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/objc2/AppKit",
+  "opraying/objc2/CoreFoundation",
+  "opraying/objc2/Dispatch",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Metal",
+  "opraying/objc2/Objc2Runtime",
+}
+
+// Values
+pub const HAS_NS_BITMAP_HEADER : Int64 = 1
+
+pub const PGResumeErrorCodeIncompatibleDevice : UInt64 = 4
+
+pub const PGResumeErrorCodeInternalFault : UInt64 = 0
+
+pub const PGResumeErrorCodeInvalidContent : UInt64 = 2
+
+pub const PGResumeErrorCodeInvalidDisplayPortCount : UInt64 = 5
+
+pub const PGResumeErrorCodeInvalidGuestVersion : UInt64 = 3
+
+pub const PGResumeErrorCodeInvalidSuspendStateVersion : UInt64 = 1
+
+pub const PG_PCI_BAR_MMIO : Int64 = 0
+
+pub const PG_PCI_DEVICE_ID : Int64 = 61166
+
+pub const PG_PCI_MAX_MSI_VECTORS : Int64 = 1
+
+pub const PG_PCI_VENDOR_ID : Int64 = 4203
+
+pub const PG_SUPPORT_CREATE_DEVICE : Int64 = 1
+
+pub const PG_SUPPORT_CURSOR_GLYPH_HANDLER2 : Int64 = 1
+
+pub const PG_SUPPORT_DISPLAY_PORT_COUNT : Int64 = 1
+
+pub const PG_SUPPORT_DISPLAY_SLEEP_HANDLER : Int64 = 1
+
+pub const PG_SUPPORT_EFI : Int64 = 1
+
+pub const PG_SUPPORT_MODELIST_RESPONSIVENESS_HANDLER : Int64 = 1
+
+pub const PG_SUPPORT_PAUSE_UNPAUSE : Int64 = 1
+
+pub const PG_SUPPORT_RESET : Int64 = 1
+
+pub fn pg_copy_option_romurl() -> @Foundation.NSURL raise @Objc2Runtime.CocoaError
+
+pub fn pg_copy_option_romurl_available() -> Bool
+
+pub fn pg_create_device_with_descriptor(PGDeviceDescriptor) -> PGDevice? raise @Objc2Runtime.CocoaError
+
+pub fn pg_create_device_with_descriptor_available() -> Bool
+
+pub fn pg_max_display_port_count() -> UInt32 raise @Objc2Runtime.CocoaError
+
+pub fn pg_max_display_port_count_available() -> Bool
+
+pub fn pg_new_device_with_descriptor(PGDeviceDescriptor) -> PGDevice? raise @Objc2Runtime.CocoaError
+
+pub fn pg_new_device_with_descriptor_available() -> Bool
+
+pub fn pg_resume_error_domain() -> String?
+
+// Errors
+
+// Types and methods
+pub struct PGDevice(@Objc2Runtime.Object)
+pub fn PGDevice::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PGDevice::as_object(Self) -> @Objc2Runtime.Object
+pub fn PGDevice::as_pgdevice(Self) -> Self
+pub fn[S : @Objc2Runtime.ObjCObject] PGDevice::cast(S) -> Self?
+pub fn PGDevice::did_resume(Self) -> Unit
+pub fn PGDevice::equal(Self, Self) -> Bool
+pub fn PGDevice::finish_suspend(Self) -> @Foundation.NSData?
+pub fn PGDevice::from_object(@Objc2Runtime.Object) -> Self
+pub fn PGDevice::hash(Self) -> Int32
+pub fn PGDevice::hash_combine(Self, Hasher) -> Unit
+pub fn PGDevice::mmio_read_at_offset(Self, UInt64) -> UInt32
+pub fn PGDevice::mmio_write_at_offset(Self, UInt64, value~ : UInt32) -> Unit
+pub fn PGDevice::new_display_with_descriptor(Self, PGDisplayDescriptor, port~ : UInt64, serial_num~ : UInt32) -> PGDisplay?
+pub fn PGDevice::not_equal(Self, Self) -> Bool
+pub fn PGDevice::on_did_resume(@Objc2Runtime.ClassDecl, (Self) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn PGDevice::on_finish_suspend(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSData?) -> @Objc2Runtime.ClassDecl
+pub fn PGDevice::on_mmio_read_at_offset(@Objc2Runtime.ClassDecl, (Self, UInt64) -> UInt32) -> @Objc2Runtime.ClassDecl
+pub fn PGDevice::on_mmio_write_at_offset(@Objc2Runtime.ClassDecl, (Self, UInt64, UInt32) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn PGDevice::on_pause(@Objc2Runtime.ClassDecl, (Self) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn PGDevice::on_reset(@Objc2Runtime.ClassDecl, (Self) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn PGDevice::on_stop(@Objc2Runtime.ClassDecl, (Self) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn PGDevice::on_unpause(@Objc2Runtime.ClassDecl, (Self) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn PGDevice::on_will_resume_with_suspend_state(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSData, @Objc2Runtime.Ptr) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn PGDevice::on_will_suspend(@Objc2Runtime.ClassDecl, (Self) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn PGDevice::output(Self, &Logger) -> Unit
+pub fn PGDevice::pause(Self) -> Unit
+pub fn PGDevice::reset(Self) -> Unit
+pub fn PGDevice::static_class() -> @Objc2Runtime.Class?
+pub fn PGDevice::stop(Self) -> Unit
+pub fn PGDevice::tap(Self, (Self) -> Unit) -> Self
+pub fn PGDevice::to_string(Self) -> String
+pub fn PGDevice::unpause(Self) -> Unit
+pub fn PGDevice::will_resume_with_suspend_state(Self, @Foundation.NSData) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PGDevice::will_suspend(Self) -> Unit
+pub impl Eq for PGDevice
+pub impl Hash for PGDevice
+pub impl Show for PGDevice
+pub impl @Objc2Runtime.ObjCObject for PGDevice
+pub impl IsPGDevice for PGDevice
+
+pub struct PGDeviceDescriptor(@Objc2Runtime.Object)
+pub fn PGDeviceDescriptor::access_instance_variables_directly() -> Bool
+pub fn PGDeviceDescriptor::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PGDeviceDescriptor::alloc() -> Self
+pub fn PGDeviceDescriptor::as_nsobject(Self) -> @Foundation.NSObject
+pub fn PGDeviceDescriptor::as_object(Self) -> @Objc2Runtime.Object
+pub fn PGDeviceDescriptor::as_pgdevicedescriptor(Self) -> Self
+pub fn[S : @Foundation.ToNSString] PGDeviceDescriptor::automatically_notifies_observers_for_key(S) -> Bool
+pub fn PGDeviceDescriptor::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn PGDeviceDescriptor::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] PGDeviceDescriptor::cast(S) -> Self?
+pub fn PGDeviceDescriptor::class() -> @Objc2Runtime.Class
+pub fn PGDeviceDescriptor::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn PGDeviceDescriptor::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn PGDeviceDescriptor::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn PGDeviceDescriptor::debug_description() -> String?
+pub fn PGDeviceDescriptor::description() -> String?
+pub fn PGDeviceDescriptor::device(Self) -> @Metal.MTLDevice?
+pub fn PGDeviceDescriptor::display_port_count(Self) -> UInt32
+pub fn PGDeviceDescriptor::equal(Self, Self) -> Bool
+pub fn PGDeviceDescriptor::from_object(@Objc2Runtime.Object) -> Self
+pub fn PGDeviceDescriptor::hash() -> UInt64
+pub fn PGDeviceDescriptor::hash_combine(Self, Hasher) -> Unit
+pub fn PGDeviceDescriptor::init(Self) -> Self
+pub fn PGDeviceDescriptor::initialize() -> Unit
+pub fn PGDeviceDescriptor::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn PGDeviceDescriptor::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn PGDeviceDescriptor::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] PGDeviceDescriptor::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn PGDeviceDescriptor::load() -> Unit
+pub fn PGDeviceDescriptor::mmio_length(Self) -> UInt64
+pub fn PGDeviceDescriptor::new() -> Self
+pub fn PGDeviceDescriptor::not_equal(Self, Self) -> Bool
+pub fn PGDeviceDescriptor::output(Self, &Logger) -> Unit
+pub fn PGDeviceDescriptor::raise_interrupt(Self) -> @Objc2Runtime.Block?
+pub fn PGDeviceDescriptor::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn PGDeviceDescriptor::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn PGDeviceDescriptor::set_device(Self, @Metal.MTLDevice?) -> Unit
+pub fn PGDeviceDescriptor::set_display_port_count(Self, UInt32) -> Unit
+pub fn[S : @Foundation.ToNSString] PGDeviceDescriptor::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn PGDeviceDescriptor::set_mmio_length(Self, UInt64) -> Unit
+pub fn PGDeviceDescriptor::set_raise_interrupt(Self, (UInt32) -> Unit) -> Unit
+pub fn PGDeviceDescriptor::set_raise_interrupt_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn PGDeviceDescriptor::set_version(Int64) -> Unit
+pub fn PGDeviceDescriptor::static_class() -> @Objc2Runtime.Class?
+pub fn PGDeviceDescriptor::superclass() -> @Objc2Runtime.Class
+pub fn PGDeviceDescriptor::tap(Self, (Self) -> Unit) -> Self
+pub fn PGDeviceDescriptor::to_string(Self) -> String
+pub fn PGDeviceDescriptor::use_stored_accessor() -> Bool
+pub fn PGDeviceDescriptor::version() -> Int64
+pub impl Eq for PGDeviceDescriptor
+pub impl Hash for PGDeviceDescriptor
+pub impl Show for PGDeviceDescriptor
+pub impl @Foundation.IsNSObject for PGDeviceDescriptor
+pub impl @Objc2Runtime.ObjCObject for PGDeviceDescriptor
+pub impl IsPGDeviceDescriptor for PGDeviceDescriptor
+
+pub struct PGDisplay(@Objc2Runtime.Object)
+pub fn PGDisplay::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PGDisplay::as_object(Self) -> @Objc2Runtime.Object
+pub fn PGDisplay::as_pgdisplay(Self) -> Self
+pub fn[S : @Objc2Runtime.ObjCObject] PGDisplay::cast(S) -> Self?
+pub fn PGDisplay::cursor_glyph_handler(Self) -> @Objc2Runtime.Block?
+pub fn PGDisplay::cursor_move_handler(Self) -> @Objc2Runtime.Block?
+pub fn PGDisplay::cursor_position(Self) -> (UInt16, UInt16)
+pub fn PGDisplay::cursor_show_handler(Self) -> @Objc2Runtime.Block?
+pub fn PGDisplay::encode_current_frame_to_command_buffer(Self, @Metal.MTLCommandBuffer, texture~ : @Metal.MTLTexture, region~ : @Metal.MTLRegion) -> Bool
+pub fn PGDisplay::equal(Self, Self) -> Bool
+pub fn PGDisplay::from_object(@Objc2Runtime.Object) -> Self
+pub fn PGDisplay::guest_present_count(Self) -> UInt64
+pub fn PGDisplay::hash(Self) -> Int32
+pub fn PGDisplay::hash_combine(Self, Hasher) -> Unit
+pub fn PGDisplay::host_present_count(Self) -> UInt64
+pub fn PGDisplay::minimum_texture_usage(Self) -> @Objc2Runtime.Bitflags[@Metal.MTLTextureUsage]
+pub fn PGDisplay::mode_change_handler(Self) -> @Objc2Runtime.Block?
+pub fn PGDisplay::mode_list(Self) -> @Foundation.NSArrayOf[PGDisplayMode]
+pub fn PGDisplay::name(Self) -> String?
+pub fn PGDisplay::new_frame_event_handler(Self) -> @Objc2Runtime.Block?
+pub fn PGDisplay::not_equal(Self, Self) -> Bool
+pub fn PGDisplay::on_guest_present_count(@Objc2Runtime.ClassDecl, (Self) -> UInt64) -> @Objc2Runtime.ClassDecl
+pub fn PGDisplay::on_host_present_count(@Objc2Runtime.ClassDecl, (Self) -> UInt64) -> @Objc2Runtime.ClassDecl
+pub fn PGDisplay::on_minimum_texture_usage(@Objc2Runtime.ClassDecl, (Self) -> @Objc2Runtime.Bitflags[@Metal.MTLTextureUsage]) -> @Objc2Runtime.ClassDecl
+pub fn PGDisplay::on_mode_list(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSArray?) -> @Objc2Runtime.ClassDecl
+pub fn PGDisplay::on_name(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSString?) -> @Objc2Runtime.ClassDecl
+pub fn PGDisplay::on_port(@Objc2Runtime.ClassDecl, (Self) -> UInt64) -> @Objc2Runtime.ClassDecl
+pub fn PGDisplay::on_queue(@Objc2Runtime.ClassDecl, (Self) -> @Dispatch.DispatchQueue?) -> @Objc2Runtime.ClassDecl
+pub fn PGDisplay::on_serial_num(@Objc2Runtime.ClassDecl, (Self) -> UInt32) -> @Objc2Runtime.ClassDecl
+pub fn PGDisplay::on_set_mode_list(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSArray) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn PGDisplay::on_size_in_millimeters(@Objc2Runtime.ClassDecl, (Self) -> @CoreFoundation.CGSize) -> @Objc2Runtime.ClassDecl
+pub fn PGDisplay::output(Self, &Logger) -> Unit
+pub fn PGDisplay::port(Self) -> UInt64
+pub fn PGDisplay::queue(Self) -> @Dispatch.DispatchQueue?
+pub fn PGDisplay::serial_num(Self) -> UInt32
+pub fn PGDisplay::set_mode_list(Self, @Foundation.NSArrayOf[PGDisplayMode]) -> Unit
+pub fn PGDisplay::size_in_millimeters(Self) -> @CoreFoundation.CGSize
+pub fn PGDisplay::static_class() -> @Objc2Runtime.Class?
+pub fn PGDisplay::tap(Self, (Self) -> Unit) -> Self
+pub fn PGDisplay::to_string(Self) -> String
+pub impl Eq for PGDisplay
+pub impl Hash for PGDisplay
+pub impl Show for PGDisplay
+pub impl @Objc2Runtime.ObjCObject for PGDisplay
+pub impl IsPGDisplay for PGDisplay
+
+pub struct PGDisplayDescriptor(@Objc2Runtime.Object)
+pub fn PGDisplayDescriptor::access_instance_variables_directly() -> Bool
+pub fn PGDisplayDescriptor::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PGDisplayDescriptor::alloc() -> Self
+pub fn PGDisplayDescriptor::as_nsobject(Self) -> @Foundation.NSObject
+pub fn PGDisplayDescriptor::as_object(Self) -> @Objc2Runtime.Object
+pub fn PGDisplayDescriptor::as_pgdisplaydescriptor(Self) -> Self
+pub fn[S : @Foundation.ToNSString] PGDisplayDescriptor::automatically_notifies_observers_for_key(S) -> Bool
+pub fn PGDisplayDescriptor::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn PGDisplayDescriptor::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] PGDisplayDescriptor::cast(S) -> Self?
+pub fn PGDisplayDescriptor::class() -> @Objc2Runtime.Class
+pub fn PGDisplayDescriptor::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn PGDisplayDescriptor::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn PGDisplayDescriptor::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn PGDisplayDescriptor::cursor_glyph_handler(Self) -> @Objc2Runtime.Block?
+pub fn PGDisplayDescriptor::cursor_move_handler(Self) -> @Objc2Runtime.Block?
+pub fn PGDisplayDescriptor::cursor_show_handler(Self) -> @Objc2Runtime.Block?
+pub fn PGDisplayDescriptor::debug_description() -> String?
+pub fn PGDisplayDescriptor::description() -> String?
+pub fn PGDisplayDescriptor::equal(Self, Self) -> Bool
+pub fn PGDisplayDescriptor::from_object(@Objc2Runtime.Object) -> Self
+pub fn PGDisplayDescriptor::hash() -> UInt64
+pub fn PGDisplayDescriptor::hash_combine(Self, Hasher) -> Unit
+pub fn PGDisplayDescriptor::init(Self) -> Self
+pub fn PGDisplayDescriptor::initialize() -> Unit
+pub fn PGDisplayDescriptor::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn PGDisplayDescriptor::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn PGDisplayDescriptor::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] PGDisplayDescriptor::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn PGDisplayDescriptor::load() -> Unit
+pub fn PGDisplayDescriptor::mode_change_handler(Self) -> @Objc2Runtime.Block?
+pub fn PGDisplayDescriptor::name(Self) -> String?
+pub fn PGDisplayDescriptor::new() -> Self
+pub fn PGDisplayDescriptor::new_frame_event_handler(Self) -> @Objc2Runtime.Block?
+pub fn PGDisplayDescriptor::not_equal(Self, Self) -> Bool
+pub fn PGDisplayDescriptor::output(Self, &Logger) -> Unit
+pub fn PGDisplayDescriptor::queue(Self) -> @Dispatch.DispatchQueue?
+pub fn PGDisplayDescriptor::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn PGDisplayDescriptor::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn PGDisplayDescriptor::set_cursor_glyph_handler(Self, (@AppKit.NSBitmapImageRep, (UInt16, UInt16)) -> Unit) -> Unit
+pub fn PGDisplayDescriptor::set_cursor_glyph_handler_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn PGDisplayDescriptor::set_cursor_move_handler(Self, () -> Unit) -> Unit
+pub fn PGDisplayDescriptor::set_cursor_move_handler_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn PGDisplayDescriptor::set_cursor_show_handler(Self, (Bool) -> Unit) -> Unit
+pub fn PGDisplayDescriptor::set_cursor_show_handler_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn[S : @Foundation.ToNSString] PGDisplayDescriptor::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn PGDisplayDescriptor::set_mode_change_handler(Self, ((UInt16, UInt16), UInt32) -> Unit) -> Unit
+pub fn PGDisplayDescriptor::set_mode_change_handler_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn PGDisplayDescriptor::set_name(Self, @Foundation.NSString?) -> Unit
+pub fn PGDisplayDescriptor::set_new_frame_event_handler(Self, () -> Unit) -> Unit
+pub fn PGDisplayDescriptor::set_new_frame_event_handler_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn PGDisplayDescriptor::set_queue(Self, @Dispatch.DispatchQueue?) -> Unit
+pub fn PGDisplayDescriptor::set_size_in_millimeters(Self, @CoreFoundation.CGSize) -> Unit
+pub fn PGDisplayDescriptor::set_version(Int64) -> Unit
+pub fn PGDisplayDescriptor::size_in_millimeters(Self) -> @CoreFoundation.CGSize
+pub fn PGDisplayDescriptor::static_class() -> @Objc2Runtime.Class?
+pub fn PGDisplayDescriptor::superclass() -> @Objc2Runtime.Class
+pub fn PGDisplayDescriptor::tap(Self, (Self) -> Unit) -> Self
+pub fn PGDisplayDescriptor::to_string(Self) -> String
+pub fn PGDisplayDescriptor::use_stored_accessor() -> Bool
+pub fn PGDisplayDescriptor::version() -> Int64
+pub impl Eq for PGDisplayDescriptor
+pub impl Hash for PGDisplayDescriptor
+pub impl Show for PGDisplayDescriptor
+pub impl @Foundation.IsNSObject for PGDisplayDescriptor
+pub impl @Objc2Runtime.ObjCObject for PGDisplayDescriptor
+pub impl IsPGDisplayDescriptor for PGDisplayDescriptor
+
+pub struct PGDisplayMode(@Objc2Runtime.Object)
+pub fn PGDisplayMode::access_instance_variables_directly() -> Bool
+pub fn PGDisplayMode::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn PGDisplayMode::alloc() -> Self
+pub fn PGDisplayMode::as_nsobject(Self) -> @Foundation.NSObject
+pub fn PGDisplayMode::as_object(Self) -> @Objc2Runtime.Object
+pub fn PGDisplayMode::as_pgdisplaymode(Self) -> Self
+pub fn[S : @Foundation.ToNSString] PGDisplayMode::automatically_notifies_observers_for_key(S) -> Bool
+pub fn PGDisplayMode::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn PGDisplayMode::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] PGDisplayMode::cast(S) -> Self?
+pub fn PGDisplayMode::class() -> @Objc2Runtime.Class
+pub fn PGDisplayMode::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn PGDisplayMode::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn PGDisplayMode::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn PGDisplayMode::debug_description() -> String?
+pub fn PGDisplayMode::description() -> String?
+pub fn PGDisplayMode::equal(Self, Self) -> Bool
+pub fn PGDisplayMode::from_object(@Objc2Runtime.Object) -> Self
+pub fn PGDisplayMode::hash() -> UInt64
+pub fn PGDisplayMode::hash_combine(Self, Hasher) -> Unit
+pub fn PGDisplayMode::init(Self) -> Self
+pub fn PGDisplayMode::init_with_size_in_pixels(Self, (UInt16, UInt16), refresh_rate_in_hz~ : Double) -> Self?
+pub fn PGDisplayMode::initialize() -> Unit
+pub fn PGDisplayMode::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn PGDisplayMode::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn PGDisplayMode::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] PGDisplayMode::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn PGDisplayMode::load() -> Unit
+pub fn PGDisplayMode::new() -> Self
+pub fn PGDisplayMode::new_with_size_in_pixels((UInt16, UInt16), refresh_rate_in_hz~ : Double) -> Self?
+pub fn PGDisplayMode::not_equal(Self, Self) -> Bool
+pub fn PGDisplayMode::output(Self, &Logger) -> Unit
+pub fn PGDisplayMode::refresh_rate(Self) -> Double
+pub fn PGDisplayMode::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn PGDisplayMode::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] PGDisplayMode::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn PGDisplayMode::set_version(Int64) -> Unit
+pub fn PGDisplayMode::size_in_pixels(Self) -> (UInt16, UInt16)
+pub fn PGDisplayMode::static_class() -> @Objc2Runtime.Class?
+pub fn PGDisplayMode::superclass() -> @Objc2Runtime.Class
+pub fn PGDisplayMode::tap(Self, (Self) -> Unit) -> Self
+pub fn PGDisplayMode::to_string(Self) -> String
+pub fn PGDisplayMode::use_stored_accessor() -> Bool
+pub fn PGDisplayMode::version() -> Int64
+pub impl Eq for PGDisplayMode
+pub impl Hash for PGDisplayMode
+pub impl Show for PGDisplayMode
+pub impl @Foundation.IsNSObject for PGDisplayMode
+pub impl @Objc2Runtime.ObjCObject for PGDisplayMode
+pub impl IsPGDisplayMode for PGDisplayMode
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct PGResumeErrorCode(UInt64)
+pub fn PGResumeErrorCode::compare(Self, Self) -> Int32
+pub fn PGResumeErrorCode::equal(Self, Self) -> Bool
+pub fn PGResumeErrorCode::from_raw(Int64) -> Self
+pub fn PGResumeErrorCode::hash(Self) -> Int32
+pub fn PGResumeErrorCode::hash_combine(Self, Hasher) -> Unit
+pub fn PGResumeErrorCode::incompatible_device() -> Self
+pub fn PGResumeErrorCode::internal_fault() -> Self
+pub fn PGResumeErrorCode::invalid_content() -> Self
+pub fn PGResumeErrorCode::invalid_display_port_count() -> Self
+pub fn PGResumeErrorCode::invalid_guest_version() -> Self
+pub fn PGResumeErrorCode::invalid_suspend_state_version() -> Self
+pub fn PGResumeErrorCode::not_equal(Self, Self) -> Bool
+pub fn PGResumeErrorCode::op_ge(Self, Self) -> Bool
+pub fn PGResumeErrorCode::op_gt(Self, Self) -> Bool
+pub fn PGResumeErrorCode::op_le(Self, Self) -> Bool
+pub fn PGResumeErrorCode::op_lt(Self, Self) -> Bool
+pub fn PGResumeErrorCode::output(Self, &Logger) -> Unit
+pub fn PGResumeErrorCode::to_raw(Self) -> Int64
+pub fn PGResumeErrorCode::to_repr(Self) -> @debug.Repr
+pub fn PGResumeErrorCode::to_string(Self) -> String
+pub impl Show for PGResumeErrorCode
+pub impl @Objc2Runtime.CEnum for PGResumeErrorCode
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsPGDevice {
+  fn as_pgdevice(Self) -> PGDevice
+}
+
+pub(open) trait IsPGDeviceDescriptor {
+  fn as_pgdevicedescriptor(Self) -> PGDeviceDescriptor
+}
+
+pub(open) trait IsPGDisplay {
+  fn as_pgdisplay(Self) -> PGDisplay
+}
+
+pub(open) trait IsPGDisplayDescriptor {
+  fn as_pgdisplaydescriptor(Self) -> PGDisplayDescriptor
+}
+
+pub(open) trait IsPGDisplayMode {
+  fn as_pgdisplaymode(Self) -> PGDisplayMode
+}

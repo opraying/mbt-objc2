@@ -1,0 +1,362 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/SensitiveContentAnalysis"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/objc2/AVFoundation",
+  "opraying/objc2/CoreGraphics",
+  "opraying/objc2/CoreVideo",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Objc2Runtime",
+  "opraying/objc2/VideoToolbox",
+}
+
+// Values
+pub const SCSensitivityAnalysisPolicyDescriptiveInterventions : Int64 = 2
+
+pub const SCSensitivityAnalysisPolicyDisabled : Int64 = 0
+
+pub const SCSensitivityAnalysisPolicySimpleInterventions : Int64 = 1
+
+pub const SCVideoStreamAnalyzerStreamDirectionIncoming : Int64 = 2
+
+pub const SCVideoStreamAnalyzerStreamDirectionOutgoing : Int64 = 1
+
+pub fn sc_sensitive_content_type_gore_or_violence() -> String?
+
+pub fn sc_sensitive_content_type_sexually_explicit() -> String?
+
+// Errors
+
+// Types and methods
+pub struct SCSensitivityAnalysis(@Objc2Runtime.Object)
+pub fn SCSensitivityAnalysis::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCSensitivityAnalysis::access_instance_variables_directly_available() -> Bool
+pub fn SCSensitivityAnalysis::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SCSensitivityAnalysis::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn SCSensitivityAnalysis::alloc_available() -> Bool
+pub fn SCSensitivityAnalysis::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SCSensitivityAnalysis::as_object(Self) -> @Objc2Runtime.Object
+pub fn SCSensitivityAnalysis::as_scsensitivityanalysis(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SCSensitivityAnalysis::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCSensitivityAnalysis::automatically_notifies_observers_for_key_available() -> Bool
+pub fn SCSensitivityAnalysis::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCSensitivityAnalysis::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn SCSensitivityAnalysis::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCSensitivityAnalysis::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] SCSensitivityAnalysis::cast(S) -> Self?
+pub fn SCSensitivityAnalysis::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SCSensitivityAnalysis::class_available() -> Bool
+pub fn SCSensitivityAnalysis::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn SCSensitivityAnalysis::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn SCSensitivityAnalysis::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SCSensitivityAnalysis::class_for_keyed_unarchiver_available() -> Bool
+pub fn SCSensitivityAnalysis::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCSensitivityAnalysis::conforms_to_protocol_available() -> Bool
+pub fn SCSensitivityAnalysis::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn SCSensitivityAnalysis::debug_description_available() -> Bool
+pub fn SCSensitivityAnalysis::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn SCSensitivityAnalysis::description_available() -> Bool
+pub fn SCSensitivityAnalysis::detected_types(Self) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn SCSensitivityAnalysis::detected_types_available() -> Bool
+pub fn SCSensitivityAnalysis::equal(Self, Self) -> Bool
+pub fn SCSensitivityAnalysis::from_object(@Objc2Runtime.Object) -> Self
+pub fn SCSensitivityAnalysis::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn SCSensitivityAnalysis::hash_available() -> Bool
+pub fn SCSensitivityAnalysis::hash_combine(Self, Hasher) -> Unit
+pub fn SCSensitivityAnalysis::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn SCSensitivityAnalysis::init_available() -> Bool
+pub fn SCSensitivityAnalysis::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCSensitivityAnalysis::initialize_available() -> Bool
+pub fn SCSensitivityAnalysis::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn SCSensitivityAnalysis::instance_method_signature_for_selector_available() -> Bool
+pub fn SCSensitivityAnalysis::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCSensitivityAnalysis::instances_respond_to_selector_available() -> Bool
+pub fn SCSensitivityAnalysis::is_sensitive(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCSensitivityAnalysis::is_sensitive_available() -> Bool
+pub fn SCSensitivityAnalysis::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCSensitivityAnalysis::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] SCSensitivityAnalysis::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn SCSensitivityAnalysis::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn SCSensitivityAnalysis::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCSensitivityAnalysis::load_available() -> Bool
+pub fn SCSensitivityAnalysis::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn SCSensitivityAnalysis::new_available() -> Bool
+pub fn SCSensitivityAnalysis::not_equal(Self, Self) -> Bool
+pub fn SCSensitivityAnalysis::output(Self, &Logger) -> Unit
+pub fn SCSensitivityAnalysis::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCSensitivityAnalysis::resolve_class_method_available() -> Bool
+pub fn SCSensitivityAnalysis::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCSensitivityAnalysis::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] SCSensitivityAnalysis::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCSensitivityAnalysis::set_keys_available() -> Bool
+pub fn SCSensitivityAnalysis::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCSensitivityAnalysis::set_version_available() -> Bool
+pub fn SCSensitivityAnalysis::should_indicate_sensitivity(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCSensitivityAnalysis::should_indicate_sensitivity_available() -> Bool
+pub fn SCSensitivityAnalysis::should_interrupt_video(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCSensitivityAnalysis::should_interrupt_video_available() -> Bool
+pub fn SCSensitivityAnalysis::should_mute_audio(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCSensitivityAnalysis::should_mute_audio_available() -> Bool
+pub fn SCSensitivityAnalysis::static_class() -> @Objc2Runtime.Class?
+pub fn SCSensitivityAnalysis::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SCSensitivityAnalysis::superclass_available() -> Bool
+pub fn SCSensitivityAnalysis::tap(Self, (Self) -> Unit) -> Self
+pub fn SCSensitivityAnalysis::to_string(Self) -> String
+pub fn SCSensitivityAnalysis::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCSensitivityAnalysis::use_stored_accessor_available() -> Bool
+pub fn SCSensitivityAnalysis::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn SCSensitivityAnalysis::version_available() -> Bool
+pub impl Eq for SCSensitivityAnalysis
+pub impl Hash for SCSensitivityAnalysis
+pub impl Show for SCSensitivityAnalysis
+pub impl @Foundation.IsNSObject for SCSensitivityAnalysis
+pub impl @Objc2Runtime.ObjCObject for SCSensitivityAnalysis
+pub impl IsSCSensitivityAnalysis for SCSensitivityAnalysis
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct SCSensitivityAnalysisPolicy(Int64)
+pub fn SCSensitivityAnalysisPolicy::compare(Self, Self) -> Int32
+pub fn SCSensitivityAnalysisPolicy::descriptive_interventions() -> Self
+pub fn SCSensitivityAnalysisPolicy::disabled() -> Self
+pub fn SCSensitivityAnalysisPolicy::equal(Self, Self) -> Bool
+pub fn SCSensitivityAnalysisPolicy::from_raw(Int64) -> Self
+pub fn SCSensitivityAnalysisPolicy::hash(Self) -> Int32
+pub fn SCSensitivityAnalysisPolicy::hash_combine(Self, Hasher) -> Unit
+pub fn SCSensitivityAnalysisPolicy::not_equal(Self, Self) -> Bool
+pub fn SCSensitivityAnalysisPolicy::op_ge(Self, Self) -> Bool
+pub fn SCSensitivityAnalysisPolicy::op_gt(Self, Self) -> Bool
+pub fn SCSensitivityAnalysisPolicy::op_le(Self, Self) -> Bool
+pub fn SCSensitivityAnalysisPolicy::op_lt(Self, Self) -> Bool
+pub fn SCSensitivityAnalysisPolicy::output(Self, &Logger) -> Unit
+pub fn SCSensitivityAnalysisPolicy::simple_interventions() -> Self
+pub fn SCSensitivityAnalysisPolicy::to_raw(Self) -> Int64
+pub fn SCSensitivityAnalysisPolicy::to_repr(Self) -> @debug.Repr
+pub fn SCSensitivityAnalysisPolicy::to_string(Self) -> String
+pub impl Show for SCSensitivityAnalysisPolicy
+pub impl @Objc2Runtime.CEnum for SCSensitivityAnalysisPolicy
+
+pub struct SCSensitivityAnalyzer(@Objc2Runtime.Object)
+pub fn SCSensitivityAnalyzer::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCSensitivityAnalyzer::access_instance_variables_directly_available() -> Bool
+pub fn SCSensitivityAnalyzer::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SCSensitivityAnalyzer::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn SCSensitivityAnalyzer::alloc_available() -> Bool
+pub fn SCSensitivityAnalyzer::analysis_policy(Self) -> SCSensitivityAnalysisPolicy raise @Objc2Runtime.CocoaError
+pub fn SCSensitivityAnalyzer::analysis_policy_available() -> Bool
+pub fn SCSensitivityAnalyzer::analyze_cg_image(Self, @CoreGraphics.CGImage, (SCSensitivityAnalysis?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn SCSensitivityAnalyzer::analyze_cg_image_async(Self, @CoreGraphics.CGImage) -> SCSensitivityAnalysis? raise @Objc2Runtime.CocoaError
+pub fn SCSensitivityAnalyzer::analyze_cg_image_async_available() -> Bool
+pub fn SCSensitivityAnalyzer::analyze_cg_image_raw(Self, @CoreGraphics.CGImage, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCSensitivityAnalyzer::analyze_cg_image_raw_available() -> Bool
+pub fn SCSensitivityAnalyzer::analyze_image_file(Self, @Foundation.NSURL, (SCSensitivityAnalysis?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn SCSensitivityAnalyzer::analyze_image_file_async(Self, @Foundation.NSURL) -> SCSensitivityAnalysis? raise @Objc2Runtime.CocoaError
+pub fn SCSensitivityAnalyzer::analyze_image_file_async_available() -> Bool
+pub fn SCSensitivityAnalyzer::analyze_image_file_raw(Self, @Foundation.NSURL, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCSensitivityAnalyzer::analyze_image_file_raw_available() -> Bool
+pub fn SCSensitivityAnalyzer::analyze_video_file(Self, @Foundation.NSURL, (SCSensitivityAnalysis?, @Objc2Runtime.CocoaError?) -> Unit) -> @Foundation.NSProgress raise @Objc2Runtime.CocoaError
+pub async fn SCSensitivityAnalyzer::analyze_video_file_async(Self, @Foundation.NSURL) -> SCSensitivityAnalysis? raise @Objc2Runtime.CocoaError
+pub fn SCSensitivityAnalyzer::analyze_video_file_async_available() -> Bool
+pub fn SCSensitivityAnalyzer::analyze_video_file_raw(Self, @Foundation.NSURL, @Objc2Runtime.Block) -> @Foundation.NSProgress raise @Objc2Runtime.CocoaError
+pub fn SCSensitivityAnalyzer::analyze_video_file_raw_available() -> Bool
+pub fn SCSensitivityAnalyzer::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SCSensitivityAnalyzer::as_object(Self) -> @Objc2Runtime.Object
+pub fn SCSensitivityAnalyzer::as_scsensitivityanalyzer(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SCSensitivityAnalyzer::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCSensitivityAnalyzer::automatically_notifies_observers_for_key_available() -> Bool
+pub fn SCSensitivityAnalyzer::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCSensitivityAnalyzer::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn SCSensitivityAnalyzer::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCSensitivityAnalyzer::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] SCSensitivityAnalyzer::cast(S) -> Self?
+pub fn SCSensitivityAnalyzer::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SCSensitivityAnalyzer::class_available() -> Bool
+pub fn SCSensitivityAnalyzer::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn SCSensitivityAnalyzer::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn SCSensitivityAnalyzer::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SCSensitivityAnalyzer::class_for_keyed_unarchiver_available() -> Bool
+pub fn SCSensitivityAnalyzer::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCSensitivityAnalyzer::conforms_to_protocol_available() -> Bool
+pub fn SCSensitivityAnalyzer::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn SCSensitivityAnalyzer::debug_description_available() -> Bool
+pub fn SCSensitivityAnalyzer::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn SCSensitivityAnalyzer::description_available() -> Bool
+pub fn SCSensitivityAnalyzer::equal(Self, Self) -> Bool
+pub fn SCSensitivityAnalyzer::from_object(@Objc2Runtime.Object) -> Self
+pub fn SCSensitivityAnalyzer::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn SCSensitivityAnalyzer::hash_available() -> Bool
+pub fn SCSensitivityAnalyzer::hash_combine(Self, Hasher) -> Unit
+pub fn SCSensitivityAnalyzer::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn SCSensitivityAnalyzer::init_available() -> Bool
+pub fn SCSensitivityAnalyzer::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCSensitivityAnalyzer::initialize_available() -> Bool
+pub fn SCSensitivityAnalyzer::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn SCSensitivityAnalyzer::instance_method_signature_for_selector_available() -> Bool
+pub fn SCSensitivityAnalyzer::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCSensitivityAnalyzer::instances_respond_to_selector_available() -> Bool
+pub fn SCSensitivityAnalyzer::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCSensitivityAnalyzer::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] SCSensitivityAnalyzer::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn SCSensitivityAnalyzer::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn SCSensitivityAnalyzer::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCSensitivityAnalyzer::load_available() -> Bool
+pub fn SCSensitivityAnalyzer::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn SCSensitivityAnalyzer::new_available() -> Bool
+pub fn SCSensitivityAnalyzer::not_equal(Self, Self) -> Bool
+pub fn SCSensitivityAnalyzer::output(Self, &Logger) -> Unit
+pub fn SCSensitivityAnalyzer::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCSensitivityAnalyzer::resolve_class_method_available() -> Bool
+pub fn SCSensitivityAnalyzer::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCSensitivityAnalyzer::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] SCSensitivityAnalyzer::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCSensitivityAnalyzer::set_keys_available() -> Bool
+pub fn SCSensitivityAnalyzer::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCSensitivityAnalyzer::set_version_available() -> Bool
+pub fn SCSensitivityAnalyzer::static_class() -> @Objc2Runtime.Class?
+pub fn SCSensitivityAnalyzer::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SCSensitivityAnalyzer::superclass_available() -> Bool
+pub fn SCSensitivityAnalyzer::tap(Self, (Self) -> Unit) -> Self
+pub fn SCSensitivityAnalyzer::to_string(Self) -> String
+pub fn SCSensitivityAnalyzer::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCSensitivityAnalyzer::use_stored_accessor_available() -> Bool
+pub fn SCSensitivityAnalyzer::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn SCSensitivityAnalyzer::version_available() -> Bool
+pub impl Eq for SCSensitivityAnalyzer
+pub impl Hash for SCSensitivityAnalyzer
+pub impl Show for SCSensitivityAnalyzer
+pub impl @Foundation.IsNSObject for SCSensitivityAnalyzer
+pub impl @Objc2Runtime.ObjCObject for SCSensitivityAnalyzer
+pub impl IsSCSensitivityAnalyzer for SCSensitivityAnalyzer
+
+pub struct SCVideoStreamAnalyzer(@Objc2Runtime.Object)
+pub fn SCVideoStreamAnalyzer::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCVideoStreamAnalyzer::access_instance_variables_directly_available() -> Bool
+pub fn SCVideoStreamAnalyzer::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SCVideoStreamAnalyzer::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn SCVideoStreamAnalyzer::alloc_available() -> Bool
+pub fn SCVideoStreamAnalyzer::analysis(Self) -> SCSensitivityAnalysis? raise @Objc2Runtime.CocoaError
+pub fn SCVideoStreamAnalyzer::analysis_available() -> Bool
+pub fn SCVideoStreamAnalyzer::analysis_changed_handler(Self) -> @Objc2Runtime.Block? raise @Objc2Runtime.CocoaError
+pub fn SCVideoStreamAnalyzer::analysis_changed_handler_available() -> Bool
+pub fn SCVideoStreamAnalyzer::analyze_pixel_buffer(Self, @CoreVideo.CVPixelBuffer) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCVideoStreamAnalyzer::analyze_pixel_buffer_available() -> Bool
+pub fn SCVideoStreamAnalyzer::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SCVideoStreamAnalyzer::as_object(Self) -> @Objc2Runtime.Object
+pub fn SCVideoStreamAnalyzer::as_scvideostreamanalyzer(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SCVideoStreamAnalyzer::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCVideoStreamAnalyzer::automatically_notifies_observers_for_key_available() -> Bool
+pub fn SCVideoStreamAnalyzer::begin_analysis_of_capture_device_input(Self, @AVFoundation.AVCaptureDeviceInput) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCVideoStreamAnalyzer::begin_analysis_of_capture_device_input_available() -> Bool
+pub fn SCVideoStreamAnalyzer::begin_analysis_of_decompression_session(Self, @VideoToolbox.VTDecompressionSession) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCVideoStreamAnalyzer::begin_analysis_of_decompression_session_available() -> Bool
+pub fn SCVideoStreamAnalyzer::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCVideoStreamAnalyzer::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn SCVideoStreamAnalyzer::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCVideoStreamAnalyzer::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] SCVideoStreamAnalyzer::cast(S) -> Self?
+pub fn SCVideoStreamAnalyzer::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SCVideoStreamAnalyzer::class_available() -> Bool
+pub fn SCVideoStreamAnalyzer::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn SCVideoStreamAnalyzer::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn SCVideoStreamAnalyzer::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SCVideoStreamAnalyzer::class_for_keyed_unarchiver_available() -> Bool
+pub fn SCVideoStreamAnalyzer::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCVideoStreamAnalyzer::conforms_to_protocol_available() -> Bool
+pub fn SCVideoStreamAnalyzer::continue_stream(Self) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCVideoStreamAnalyzer::continue_stream_available() -> Bool
+pub fn SCVideoStreamAnalyzer::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn SCVideoStreamAnalyzer::debug_description_available() -> Bool
+pub fn SCVideoStreamAnalyzer::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn SCVideoStreamAnalyzer::description_available() -> Bool
+pub fn SCVideoStreamAnalyzer::end_analysis(Self) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCVideoStreamAnalyzer::end_analysis_available() -> Bool
+pub fn SCVideoStreamAnalyzer::equal(Self, Self) -> Bool
+pub fn SCVideoStreamAnalyzer::from_object(@Objc2Runtime.Object) -> Self
+pub fn SCVideoStreamAnalyzer::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn SCVideoStreamAnalyzer::hash_available() -> Bool
+pub fn SCVideoStreamAnalyzer::hash_combine(Self, Hasher) -> Unit
+pub fn[S : @Foundation.ToNSString] SCVideoStreamAnalyzer::init_with_participant_uuid(Self, S, stream_direction~ : SCVideoStreamAnalyzerStreamDirection) -> Self raise @Objc2Runtime.CocoaError
+pub fn SCVideoStreamAnalyzer::init_with_participant_uuid_available() -> Bool
+pub fn SCVideoStreamAnalyzer::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCVideoStreamAnalyzer::initialize_available() -> Bool
+pub fn SCVideoStreamAnalyzer::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn SCVideoStreamAnalyzer::instance_method_signature_for_selector_available() -> Bool
+pub fn SCVideoStreamAnalyzer::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCVideoStreamAnalyzer::instances_respond_to_selector_available() -> Bool
+pub fn SCVideoStreamAnalyzer::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCVideoStreamAnalyzer::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] SCVideoStreamAnalyzer::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn SCVideoStreamAnalyzer::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn SCVideoStreamAnalyzer::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCVideoStreamAnalyzer::load_available() -> Bool
+pub fn SCVideoStreamAnalyzer::not_equal(Self, Self) -> Bool
+pub fn SCVideoStreamAnalyzer::output(Self, &Logger) -> Unit
+pub fn SCVideoStreamAnalyzer::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCVideoStreamAnalyzer::resolve_class_method_available() -> Bool
+pub fn SCVideoStreamAnalyzer::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCVideoStreamAnalyzer::resolve_instance_method_available() -> Bool
+pub fn SCVideoStreamAnalyzer::set_analysis_changed_handler(Self, (SCSensitivityAnalysis?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCVideoStreamAnalyzer::set_analysis_changed_handler_raw(Self, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCVideoStreamAnalyzer::set_analysis_changed_handler_raw_available() -> Bool
+pub fn[S : @Foundation.ToNSString] SCVideoStreamAnalyzer::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCVideoStreamAnalyzer::set_keys_available() -> Bool
+pub fn SCVideoStreamAnalyzer::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SCVideoStreamAnalyzer::set_version_available() -> Bool
+pub fn SCVideoStreamAnalyzer::static_class() -> @Objc2Runtime.Class?
+pub fn SCVideoStreamAnalyzer::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SCVideoStreamAnalyzer::superclass_available() -> Bool
+pub fn SCVideoStreamAnalyzer::tap(Self, (Self) -> Unit) -> Self
+pub fn SCVideoStreamAnalyzer::to_string(Self) -> String
+pub fn SCVideoStreamAnalyzer::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn SCVideoStreamAnalyzer::use_stored_accessor_available() -> Bool
+pub fn SCVideoStreamAnalyzer::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn SCVideoStreamAnalyzer::version_available() -> Bool
+pub impl Eq for SCVideoStreamAnalyzer
+pub impl Hash for SCVideoStreamAnalyzer
+pub impl Show for SCVideoStreamAnalyzer
+pub impl @Foundation.IsNSObject for SCVideoStreamAnalyzer
+pub impl @Objc2Runtime.ObjCObject for SCVideoStreamAnalyzer
+pub impl IsSCVideoStreamAnalyzer for SCVideoStreamAnalyzer
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct SCVideoStreamAnalyzerStreamDirection(Int64)
+pub fn SCVideoStreamAnalyzerStreamDirection::compare(Self, Self) -> Int32
+pub fn SCVideoStreamAnalyzerStreamDirection::equal(Self, Self) -> Bool
+pub fn SCVideoStreamAnalyzerStreamDirection::from_raw(Int64) -> Self
+pub fn SCVideoStreamAnalyzerStreamDirection::hash(Self) -> Int32
+pub fn SCVideoStreamAnalyzerStreamDirection::hash_combine(Self, Hasher) -> Unit
+pub fn SCVideoStreamAnalyzerStreamDirection::incoming() -> Self
+pub fn SCVideoStreamAnalyzerStreamDirection::not_equal(Self, Self) -> Bool
+pub fn SCVideoStreamAnalyzerStreamDirection::op_ge(Self, Self) -> Bool
+pub fn SCVideoStreamAnalyzerStreamDirection::op_gt(Self, Self) -> Bool
+pub fn SCVideoStreamAnalyzerStreamDirection::op_le(Self, Self) -> Bool
+pub fn SCVideoStreamAnalyzerStreamDirection::op_lt(Self, Self) -> Bool
+pub fn SCVideoStreamAnalyzerStreamDirection::outgoing() -> Self
+pub fn SCVideoStreamAnalyzerStreamDirection::output(Self, &Logger) -> Unit
+pub fn SCVideoStreamAnalyzerStreamDirection::to_raw(Self) -> Int64
+pub fn SCVideoStreamAnalyzerStreamDirection::to_repr(Self) -> @debug.Repr
+pub fn SCVideoStreamAnalyzerStreamDirection::to_string(Self) -> String
+pub impl Show for SCVideoStreamAnalyzerStreamDirection
+pub impl @Objc2Runtime.CEnum for SCVideoStreamAnalyzerStreamDirection
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsSCSensitivityAnalysis {
+  fn as_scsensitivityanalysis(Self) -> SCSensitivityAnalysis
+}
+
+pub(open) trait IsSCSensitivityAnalyzer {
+  fn as_scsensitivityanalyzer(Self) -> SCSensitivityAnalyzer
+}
+
+pub(open) trait IsSCVideoStreamAnalyzer {
+  fn as_scvideostreamanalyzer(Self) -> SCVideoStreamAnalyzer
+}

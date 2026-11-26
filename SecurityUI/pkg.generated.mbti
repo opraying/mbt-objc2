@@ -1,0 +1,124 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/SecurityUI"
+
+import {
+  "opraying/objc2/AppKit",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Objc2Runtime",
+  "opraying/objc2/Security",
+  "opraying/objc2/UIKit",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct SFCertificatePresentation(@Objc2Runtime.Object)
+pub fn SFCertificatePresentation::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn SFCertificatePresentation::access_instance_variables_directly_available() -> Bool
+pub fn SFCertificatePresentation::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SFCertificatePresentation::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn SFCertificatePresentation::alloc_available() -> Bool
+pub fn SFCertificatePresentation::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SFCertificatePresentation::as_object(Self) -> @Objc2Runtime.Object
+pub fn SFCertificatePresentation::as_sfcertificatepresentation(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SFCertificatePresentation::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SFCertificatePresentation::automatically_notifies_observers_for_key_available() -> Bool
+pub fn SFCertificatePresentation::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SFCertificatePresentation::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn SFCertificatePresentation::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SFCertificatePresentation::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] SFCertificatePresentation::cast(S) -> Self?
+pub fn SFCertificatePresentation::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SFCertificatePresentation::class_available() -> Bool
+pub fn SFCertificatePresentation::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn SFCertificatePresentation::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn SFCertificatePresentation::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SFCertificatePresentation::class_for_keyed_unarchiver_available() -> Bool
+pub fn SFCertificatePresentation::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SFCertificatePresentation::conforms_to_protocol_available() -> Bool
+pub fn SFCertificatePresentation::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn SFCertificatePresentation::debug_description_available() -> Bool
+pub fn SFCertificatePresentation::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn SFCertificatePresentation::description_available() -> Bool
+pub fn SFCertificatePresentation::dismiss_sheet(Self) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SFCertificatePresentation::dismiss_sheet_available() -> Bool
+pub fn SFCertificatePresentation::equal(Self, Self) -> Bool
+pub fn SFCertificatePresentation::from_object(@Objc2Runtime.Object) -> Self
+pub fn SFCertificatePresentation::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn SFCertificatePresentation::hash_available() -> Bool
+pub fn SFCertificatePresentation::hash_combine(Self, Hasher) -> Unit
+pub fn SFCertificatePresentation::help_url(Self) -> @Foundation.NSURL? raise @Objc2Runtime.CocoaError
+pub fn SFCertificatePresentation::help_url_available() -> Bool
+pub fn SFCertificatePresentation::init_with_trust(Self, @Security.SecTrust) -> Self raise @Objc2Runtime.CocoaError
+pub fn SFCertificatePresentation::init_with_trust_available() -> Bool
+pub fn SFCertificatePresentation::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn SFCertificatePresentation::initialize_available() -> Bool
+pub fn SFCertificatePresentation::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn SFCertificatePresentation::instance_method_signature_for_selector_available() -> Bool
+pub fn SFCertificatePresentation::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SFCertificatePresentation::instances_respond_to_selector_available() -> Bool
+pub fn SFCertificatePresentation::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SFCertificatePresentation::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] SFCertificatePresentation::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn SFCertificatePresentation::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn SFCertificatePresentation::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn SFCertificatePresentation::load_available() -> Bool
+pub fn SFCertificatePresentation::message(Self) -> String? raise @Objc2Runtime.CocoaError
+pub fn SFCertificatePresentation::message_available() -> Bool
+pub fn SFCertificatePresentation::not_equal(Self, Self) -> Bool
+pub fn SFCertificatePresentation::output(Self, &Logger) -> Unit
+pub fn SFCertificatePresentation::present_sheet_in_view_controller(Self, @UIKit.UIViewController, dismiss_handler~ : () -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SFCertificatePresentation::present_sheet_in_view_controller_raw(Self, @UIKit.UIViewController, dismiss_handler~ : @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SFCertificatePresentation::present_sheet_in_view_controller_raw_available() -> Bool
+pub fn SFCertificatePresentation::present_sheet_in_window(Self, @AppKit.NSWindow, dismiss_handler~ : () -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SFCertificatePresentation::present_sheet_in_window_raw(Self, @AppKit.NSWindow, dismiss_handler~ : @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SFCertificatePresentation::present_sheet_in_window_raw_available() -> Bool
+pub fn SFCertificatePresentation::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SFCertificatePresentation::resolve_class_method_available() -> Bool
+pub fn SFCertificatePresentation::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SFCertificatePresentation::resolve_instance_method_available() -> Bool
+pub fn SFCertificatePresentation::set_help_url(Self, @Foundation.NSURL?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SFCertificatePresentation::set_help_url_available() -> Bool
+pub fn[S : @Foundation.ToNSString] SFCertificatePresentation::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SFCertificatePresentation::set_keys_available() -> Bool
+pub fn SFCertificatePresentation::set_message(Self, @Foundation.NSString?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SFCertificatePresentation::set_message_available() -> Bool
+pub fn SFCertificatePresentation::set_title(Self, @Foundation.NSString?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SFCertificatePresentation::set_title_available() -> Bool
+pub fn SFCertificatePresentation::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SFCertificatePresentation::set_version_available() -> Bool
+pub fn SFCertificatePresentation::static_class() -> @Objc2Runtime.Class?
+pub fn SFCertificatePresentation::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn SFCertificatePresentation::superclass_available() -> Bool
+pub fn SFCertificatePresentation::tap(Self, (Self) -> Unit) -> Self
+pub fn SFCertificatePresentation::title(Self) -> String? raise @Objc2Runtime.CocoaError
+pub fn SFCertificatePresentation::title_available() -> Bool
+pub fn SFCertificatePresentation::to_string(Self) -> String
+pub fn SFCertificatePresentation::trust(Self) -> @Security.SecTrust raise @Objc2Runtime.CocoaError
+pub fn SFCertificatePresentation::trust_available() -> Bool
+pub fn SFCertificatePresentation::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn SFCertificatePresentation::use_stored_accessor_available() -> Bool
+pub fn SFCertificatePresentation::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn SFCertificatePresentation::version_available() -> Bool
+pub impl Eq for SFCertificatePresentation
+pub impl Hash for SFCertificatePresentation
+pub impl Show for SFCertificatePresentation
+pub impl @Foundation.IsNSObject for SFCertificatePresentation
+pub impl @Objc2Runtime.ObjCObject for SFCertificatePresentation
+pub impl IsSFCertificatePresentation for SFCertificatePresentation
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsSFCertificatePresentation {
+  fn as_sfcertificatepresentation(Self) -> SFCertificatePresentation
+}

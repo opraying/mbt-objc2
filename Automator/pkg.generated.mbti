@@ -1,0 +1,774 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/Automator"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/objc2/AppKit",
+  "opraying/objc2/CoreFoundation",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/OSAKit",
+  "opraying/objc2/Objc2Runtime",
+}
+
+// Values
+pub const AMActionApplicationResourceError : Int64 = -206
+
+pub const AMActionApplicationVersionResourceError : Int64 = -207
+
+pub const AMActionArchitectureMismatchError : Int64 = -202
+
+pub const AMActionExceptionError : Int64 = -213
+
+pub const AMActionExecutionError : Int64 = -212
+
+pub const AMActionFailedGatekeeperError : Int64 = -217
+
+pub const AMActionFileResourceError : Int64 = -208
+
+pub const AMActionInitializationError : Int64 = -211
+
+pub const AMActionInsufficientDataError : Int64 = -215
+
+pub const AMActionIsDeprecatedError : Int64 = -216
+
+pub const AMActionLicenseResourceError : Int64 = -209
+
+pub const AMActionLinkError : Int64 = -205
+
+pub const AMActionLoadError : Int64 = -204
+
+pub const AMActionMalwareError : Int64 = -221
+
+pub const AMActionNotLoadableError : Int64 = -201
+
+pub const AMActionPropertyListInvalidError : Int64 = -214
+
+pub const AMActionQuarantineError : Int64 = -219
+
+pub const AMActionRequiredActionResourceError : Int64 = -210
+
+pub const AMActionRuntimeMismatchError : Int64 = -203
+
+pub const AMActionSignatureCorruptError : Int64 = -218
+
+pub const AMActionThirdPartyActionsNotAllowedError : Int64 = -222
+
+pub const AMActionXPCError : Int64 = -223
+
+pub const AMActionXProtectError : Int64 = -220
+
+pub const AMConversionFailedError : Int64 = -302
+
+pub const AMConversionNoDataError : Int64 = -301
+
+pub const AMConversionNotPossibleError : Int64 = -300
+
+pub const AMLogLevelDebug : UInt64 = 0
+
+pub const AMLogLevelError : UInt64 = 3
+
+pub const AMLogLevelInfo : UInt64 = 1
+
+pub const AMLogLevelWarn : UInt64 = 2
+
+pub const AMNoSuchActionError : Int64 = -200
+
+pub const AMUserCanceledError : Int64 = -128
+
+pub const AMWorkflowActionsNotLoadedError : Int64 = -113
+
+pub const AMWorkflowNewerActionVersionError : Int64 = -111
+
+pub const AMWorkflowNewerVersionError : Int64 = -100
+
+pub const AMWorkflowNoEnabledActionsError : Int64 = -114
+
+pub const AMWorkflowOlderActionVersionError : Int64 = -112
+
+pub const AMWorkflowPropertyListInvalidError : Int64 = -101
+
+pub fn ns_object_workflow_controller_did_error(@Foundation.NSObject, AMWorkflowController, @Foundation.NSError) -> Unit
+
+pub fn ns_object_workflow_controller_did_run(@Foundation.NSObject, AMWorkflowController) -> Unit
+
+pub fn ns_object_workflow_controller_did_run_action(@Foundation.NSObject, AMWorkflowController, AMAction) -> Unit
+
+pub fn ns_object_workflow_controller_did_stop(@Foundation.NSObject, AMWorkflowController) -> Unit
+
+pub fn ns_object_workflow_controller_will_run(@Foundation.NSObject, AMWorkflowController) -> Unit
+
+pub fn ns_object_workflow_controller_will_run_action(@Foundation.NSObject, AMWorkflowController, AMAction) -> Unit
+
+pub fn ns_object_workflow_controller_will_stop(@Foundation.NSObject, AMWorkflowController) -> Unit
+
+// Errors
+
+// Types and methods
+pub struct AMAction(@Objc2Runtime.Object)
+pub fn AMAction::access_instance_variables_directly() -> Bool
+pub fn AMAction::activated(Self) -> Unit
+pub fn AMAction::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn AMAction::alloc() -> Self
+pub fn AMAction::as_amaction(Self) -> Self
+pub fn AMAction::as_nsobject(Self) -> @Foundation.NSObject
+pub fn AMAction::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] AMAction::automatically_notifies_observers_for_key(S) -> Bool
+pub fn AMAction::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn AMAction::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] AMAction::cast(S) -> Self?
+pub fn AMAction::class() -> @Objc2Runtime.Class
+pub fn AMAction::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn AMAction::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn AMAction::closed(Self) -> Unit
+pub fn AMAction::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn AMAction::debug_description() -> String?
+pub fn AMAction::description() -> String?
+pub fn AMAction::did_finish_running_with_error(Self, error_info? : @Foundation.NSDictionary) -> Unit
+pub fn AMAction::equal(Self, Self) -> Bool
+pub fn AMAction::finish_running_with_error(Self, @Foundation.NSError?) -> Unit
+pub fn AMAction::from_object(@Objc2Runtime.Object) -> Self
+pub fn AMAction::hash() -> UInt64
+pub fn AMAction::hash_combine(Self, Hasher) -> Unit
+pub fn AMAction::ignores_input(Self) -> Bool
+pub fn AMAction::init(Self) -> Self
+pub fn AMAction::init_with_contents_of_url(Self, @Foundation.NSURL) -> Self raise @Objc2Runtime.CocoaError
+pub fn AMAction::init_with_definition(Self, @Foundation.NSDictionary?, from_archive~ : Bool) -> Self?
+pub fn AMAction::initialize() -> Unit
+pub fn AMAction::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn AMAction::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn AMAction::is_stopped(Self) -> Bool
+pub fn AMAction::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] AMAction::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn AMAction::load() -> Unit
+pub fn AMAction::name(Self) -> String
+pub fn AMAction::new() -> Self
+pub fn AMAction::new_with_contents_of_url(@Foundation.NSURL) -> Self raise @Objc2Runtime.CocoaError
+pub fn AMAction::new_with_definition(@Foundation.NSDictionary?, from_archive~ : Bool) -> Self?
+pub fn AMAction::not_equal(Self, Self) -> Bool
+pub fn AMAction::opened(Self) -> Unit
+pub fn AMAction::output(Self) -> @Foundation.NSObject?
+pub fn AMAction::parameters_updated(Self) -> Unit
+pub fn AMAction::progress_value(Self) -> Double
+pub fn AMAction::reset(Self) -> Unit
+pub fn AMAction::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn AMAction::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn AMAction::run_asynchronously_with_input(Self, @Foundation.NSObject?) -> Unit
+pub fn AMAction::run_with_input(Self, @Foundation.NSObject?) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
+pub fn AMAction::run_with_input_from_action(Self, @Foundation.NSObject?, Self?, error~ : @Objc2Runtime.Out[@Foundation.NSDictionary]) -> @Foundation.NSObject?
+pub fn AMAction::selected_input_type(Self) -> String?
+pub fn AMAction::selected_output_type(Self) -> String?
+pub fn[S : @Foundation.ToNSString] AMAction::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn AMAction::set_output(Self, @Foundation.NSObject?) -> Unit
+pub fn AMAction::set_progress_value(Self, Double) -> Unit
+pub fn AMAction::set_selected_input_type(Self, @Foundation.NSString?) -> Unit
+pub fn AMAction::set_selected_output_type(Self, @Foundation.NSString?) -> Unit
+pub fn AMAction::set_version(Int64) -> Unit
+pub fn AMAction::static_class() -> @Objc2Runtime.Class?
+pub fn AMAction::stop(Self) -> Unit
+pub fn AMAction::superclass() -> @Objc2Runtime.Class
+pub fn AMAction::tap(Self, (Self) -> Unit) -> Self
+pub fn AMAction::to_string(Self) -> String
+pub fn AMAction::update_parameters(Self) -> Unit
+pub fn AMAction::use_stored_accessor() -> Bool
+pub fn AMAction::version() -> Int64
+pub fn AMAction::will_finish_running(Self) -> Unit
+pub fn AMAction::write_to_dictionary(Self, @Foundation.NSMutableDictionary) -> Unit
+pub impl Eq for AMAction
+pub impl Hash for AMAction
+pub impl Show for AMAction
+pub impl IsAMAction for AMAction
+pub impl @Foundation.IsNSObject for AMAction
+pub impl @Objc2Runtime.ObjCObject for AMAction
+
+pub struct AMAppleScriptAction(@Objc2Runtime.Object)
+pub fn AMAppleScriptAction::access_instance_variables_directly() -> Bool
+pub fn AMAppleScriptAction::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn AMAppleScriptAction::alloc() -> Self
+pub fn AMAppleScriptAction::as_amaction(Self) -> AMAction
+pub fn AMAppleScriptAction::as_amapplescriptaction(Self) -> Self
+pub fn AMAppleScriptAction::as_ambundleaction(Self) -> AMBundleAction
+pub fn AMAppleScriptAction::as_nsobject(Self) -> @Foundation.NSObject
+pub fn AMAppleScriptAction::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn AMAppleScriptAction::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] AMAppleScriptAction::automatically_notifies_observers_for_key(S) -> Bool
+pub fn AMAppleScriptAction::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn AMAppleScriptAction::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] AMAppleScriptAction::cast(S) -> Self?
+pub fn AMAppleScriptAction::class() -> @Objc2Runtime.Class
+pub fn AMAppleScriptAction::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn AMAppleScriptAction::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn AMAppleScriptAction::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn AMAppleScriptAction::debug_description() -> String?
+pub fn AMAppleScriptAction::description() -> String?
+pub fn AMAppleScriptAction::equal(Self, Self) -> Bool
+pub fn AMAppleScriptAction::from_object(@Objc2Runtime.Object) -> Self
+pub fn AMAppleScriptAction::hash() -> UInt64
+pub fn AMAppleScriptAction::hash_combine(Self, Hasher) -> Unit
+pub fn AMAppleScriptAction::init(Self) -> Self
+pub fn AMAppleScriptAction::init_with_contents_of_url(Self, @Foundation.NSURL) -> Self raise @Objc2Runtime.CocoaError
+pub fn AMAppleScriptAction::init_with_definition(Self, @Foundation.NSDictionary?, from_archive~ : Bool) -> Self?
+pub fn AMAppleScriptAction::initialize() -> Unit
+pub fn AMAppleScriptAction::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn AMAppleScriptAction::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn AMAppleScriptAction::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] AMAppleScriptAction::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn AMAppleScriptAction::load() -> Unit
+pub fn AMAppleScriptAction::new() -> Self
+pub fn AMAppleScriptAction::new_with_contents_of_url(@Foundation.NSURL) -> Self raise @Objc2Runtime.CocoaError
+pub fn AMAppleScriptAction::new_with_definition(@Foundation.NSDictionary?, from_archive~ : Bool) -> Self?
+pub fn AMAppleScriptAction::not_equal(Self, Self) -> Bool
+pub fn AMAppleScriptAction::output(Self, &Logger) -> Unit
+pub fn AMAppleScriptAction::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn AMAppleScriptAction::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn AMAppleScriptAction::script(Self) -> @OSAKit.OSAScript?
+pub fn[S : @Foundation.ToNSString] AMAppleScriptAction::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn AMAppleScriptAction::set_script(Self, @OSAKit.OSAScript?) -> Unit
+pub fn AMAppleScriptAction::set_version(Int64) -> Unit
+pub fn AMAppleScriptAction::static_class() -> @Objc2Runtime.Class?
+pub fn AMAppleScriptAction::superclass() -> @Objc2Runtime.Class
+pub fn AMAppleScriptAction::supports_secure_coding() -> Bool
+pub fn AMAppleScriptAction::tap(Self, (Self) -> Unit) -> Self
+pub fn AMAppleScriptAction::to_string(Self) -> String
+pub fn AMAppleScriptAction::use_stored_accessor() -> Bool
+pub fn AMAppleScriptAction::version() -> Int64
+pub impl Eq for AMAppleScriptAction
+pub impl Hash for AMAppleScriptAction
+pub impl Show for AMAppleScriptAction
+pub impl IsAMAction for AMAppleScriptAction
+pub impl IsAMAppleScriptAction for AMAppleScriptAction
+pub impl IsAMBundleAction for AMAppleScriptAction
+pub impl @Foundation.IsNSObject for AMAppleScriptAction
+pub impl @Objc2Runtime.ObjCObject for AMAppleScriptAction
+
+pub struct AMBundleAction(@Objc2Runtime.Object)
+pub fn AMBundleAction::access_instance_variables_directly() -> Bool
+pub fn AMBundleAction::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn AMBundleAction::alloc() -> Self
+pub fn AMBundleAction::as_amaction(Self) -> AMAction
+pub fn AMBundleAction::as_ambundleaction(Self) -> Self
+pub fn AMBundleAction::as_nsobject(Self) -> @Foundation.NSObject
+pub fn AMBundleAction::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn AMBundleAction::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] AMBundleAction::automatically_notifies_observers_for_key(S) -> Bool
+pub fn AMBundleAction::awake_from_bundle(Self) -> Unit
+pub fn AMBundleAction::bundle(Self) -> @Foundation.NSBundle
+pub fn AMBundleAction::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn AMBundleAction::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] AMBundleAction::cast(S) -> Self?
+pub fn AMBundleAction::class() -> @Objc2Runtime.Class
+pub fn AMBundleAction::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn AMBundleAction::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn AMBundleAction::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn AMBundleAction::debug_description() -> String?
+pub fn AMBundleAction::description() -> String?
+pub fn AMBundleAction::equal(Self, Self) -> Bool
+pub fn AMBundleAction::from_object(@Objc2Runtime.Object) -> Self
+pub fn AMBundleAction::has_view(Self) -> Bool
+pub fn AMBundleAction::hash() -> UInt64
+pub fn AMBundleAction::hash_combine(Self, Hasher) -> Unit
+pub fn AMBundleAction::init(Self) -> Self
+pub fn AMBundleAction::init_with_contents_of_url(Self, @Foundation.NSURL) -> Self raise @Objc2Runtime.CocoaError
+pub fn AMBundleAction::init_with_definition(Self, @Foundation.NSDictionary?, from_archive~ : Bool) -> Self?
+pub fn AMBundleAction::initialize() -> Unit
+pub fn AMBundleAction::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn AMBundleAction::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn AMBundleAction::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] AMBundleAction::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn AMBundleAction::load() -> Unit
+pub fn AMBundleAction::new() -> Self
+pub fn AMBundleAction::new_with_contents_of_url(@Foundation.NSURL) -> Self raise @Objc2Runtime.CocoaError
+pub fn AMBundleAction::new_with_definition(@Foundation.NSDictionary?, from_archive~ : Bool) -> Self?
+pub fn AMBundleAction::not_equal(Self, Self) -> Bool
+pub fn AMBundleAction::output(Self, &Logger) -> Unit
+pub fn AMBundleAction::parameters(Self) -> @Foundation.NSMutableDictionaryOf[@Foundation.NSString, @Foundation.NSObject]?
+pub fn AMBundleAction::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn AMBundleAction::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] AMBundleAction::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn AMBundleAction::set_parameters(Self, @Foundation.NSMutableDictionary?) -> Unit
+pub fn AMBundleAction::set_version(Int64) -> Unit
+pub fn AMBundleAction::static_class() -> @Objc2Runtime.Class?
+pub fn AMBundleAction::superclass() -> @Objc2Runtime.Class
+pub fn AMBundleAction::supports_secure_coding() -> Bool
+pub fn AMBundleAction::tap(Self, (Self) -> Unit) -> Self
+pub fn AMBundleAction::to_string(Self) -> String
+pub fn AMBundleAction::use_stored_accessor() -> Bool
+pub fn AMBundleAction::version() -> Int64
+pub fn AMBundleAction::view(Self) -> @AppKit.NSView?
+pub impl Eq for AMBundleAction
+pub impl Hash for AMBundleAction
+pub impl Show for AMBundleAction
+pub impl IsAMAction for AMBundleAction
+pub impl IsAMBundleAction for AMBundleAction
+pub impl @Foundation.IsNSObject for AMBundleAction
+pub impl @Objc2Runtime.ObjCObject for AMBundleAction
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct AMErrorCode(Int64)
+pub fn AMErrorCode::action_application_resource_error() -> Self
+pub fn AMErrorCode::action_application_version_resource_error() -> Self
+pub fn AMErrorCode::action_architecture_mismatch_error() -> Self
+pub fn AMErrorCode::action_exception_error() -> Self
+pub fn AMErrorCode::action_execution_error() -> Self
+pub fn AMErrorCode::action_failed_gatekeeper_error() -> Self
+pub fn AMErrorCode::action_file_resource_error() -> Self
+pub fn AMErrorCode::action_initialization_error() -> Self
+pub fn AMErrorCode::action_insufficient_data_error() -> Self
+pub fn AMErrorCode::action_is_deprecated_error() -> Self
+pub fn AMErrorCode::action_license_resource_error() -> Self
+pub fn AMErrorCode::action_link_error() -> Self
+pub fn AMErrorCode::action_load_error() -> Self
+pub fn AMErrorCode::action_malware_error() -> Self
+pub fn AMErrorCode::action_not_loadable_error() -> Self
+pub fn AMErrorCode::action_property_list_invalid_error() -> Self
+pub fn AMErrorCode::action_quarantine_error() -> Self
+pub fn AMErrorCode::action_required_action_resource_error() -> Self
+pub fn AMErrorCode::action_runtime_mismatch_error() -> Self
+pub fn AMErrorCode::action_signature_corrupt_error() -> Self
+pub fn AMErrorCode::action_third_party_actions_not_allowed_error() -> Self
+pub fn AMErrorCode::action_x_protect_error() -> Self
+pub fn AMErrorCode::action_xpc_error() -> Self
+pub fn AMErrorCode::compare(Self, Self) -> Int32
+pub fn AMErrorCode::conversion_failed_error() -> Self
+pub fn AMErrorCode::conversion_no_data_error() -> Self
+pub fn AMErrorCode::conversion_not_possible_error() -> Self
+pub fn AMErrorCode::equal(Self, Self) -> Bool
+pub fn AMErrorCode::from_raw(Int64) -> Self
+pub fn AMErrorCode::hash(Self) -> Int32
+pub fn AMErrorCode::hash_combine(Self, Hasher) -> Unit
+pub fn AMErrorCode::no_such_action_error() -> Self
+pub fn AMErrorCode::not_equal(Self, Self) -> Bool
+pub fn AMErrorCode::op_ge(Self, Self) -> Bool
+pub fn AMErrorCode::op_gt(Self, Self) -> Bool
+pub fn AMErrorCode::op_le(Self, Self) -> Bool
+pub fn AMErrorCode::op_lt(Self, Self) -> Bool
+pub fn AMErrorCode::output(Self, &Logger) -> Unit
+pub fn AMErrorCode::to_raw(Self) -> Int64
+pub fn AMErrorCode::to_repr(Self) -> @debug.Repr
+pub fn AMErrorCode::to_string(Self) -> String
+pub fn AMErrorCode::user_canceled_error() -> Self
+pub fn AMErrorCode::workflow_actions_not_loaded_error() -> Self
+pub fn AMErrorCode::workflow_newer_action_version_error() -> Self
+pub fn AMErrorCode::workflow_newer_version_error() -> Self
+pub fn AMErrorCode::workflow_no_enabled_actions_error() -> Self
+pub fn AMErrorCode::workflow_older_action_version_error() -> Self
+pub fn AMErrorCode::workflow_property_list_invalid_error() -> Self
+pub impl Show for AMErrorCode
+pub impl @Objc2Runtime.CEnum for AMErrorCode
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct AMLogLevel(UInt64)
+pub fn AMLogLevel::compare(Self, Self) -> Int32
+pub fn AMLogLevel::debug() -> Self
+pub fn AMLogLevel::equal(Self, Self) -> Bool
+pub fn AMLogLevel::error() -> Self
+pub fn AMLogLevel::from_raw(Int64) -> Self
+pub fn AMLogLevel::hash(Self) -> Int32
+pub fn AMLogLevel::hash_combine(Self, Hasher) -> Unit
+pub fn AMLogLevel::info() -> Self
+pub fn AMLogLevel::not_equal(Self, Self) -> Bool
+pub fn AMLogLevel::op_ge(Self, Self) -> Bool
+pub fn AMLogLevel::op_gt(Self, Self) -> Bool
+pub fn AMLogLevel::op_le(Self, Self) -> Bool
+pub fn AMLogLevel::op_lt(Self, Self) -> Bool
+pub fn AMLogLevel::output(Self, &Logger) -> Unit
+pub fn AMLogLevel::to_raw(Self) -> Int64
+pub fn AMLogLevel::to_repr(Self) -> @debug.Repr
+pub fn AMLogLevel::to_string(Self) -> String
+pub fn AMLogLevel::warn() -> Self
+pub impl Show for AMLogLevel
+pub impl @Objc2Runtime.CEnum for AMLogLevel
+
+pub struct AMShellScriptAction(@Objc2Runtime.Object)
+pub fn AMShellScriptAction::access_instance_variables_directly() -> Bool
+pub fn AMShellScriptAction::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn AMShellScriptAction::alloc() -> Self
+pub fn AMShellScriptAction::as_amaction(Self) -> AMAction
+pub fn AMShellScriptAction::as_ambundleaction(Self) -> AMBundleAction
+pub fn AMShellScriptAction::as_amshellscriptaction(Self) -> Self
+pub fn AMShellScriptAction::as_nsobject(Self) -> @Foundation.NSObject
+pub fn AMShellScriptAction::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn AMShellScriptAction::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] AMShellScriptAction::automatically_notifies_observers_for_key(S) -> Bool
+pub fn AMShellScriptAction::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn AMShellScriptAction::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] AMShellScriptAction::cast(S) -> Self?
+pub fn AMShellScriptAction::class() -> @Objc2Runtime.Class
+pub fn AMShellScriptAction::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn AMShellScriptAction::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn AMShellScriptAction::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn AMShellScriptAction::debug_description() -> String?
+pub fn AMShellScriptAction::description() -> String?
+pub fn AMShellScriptAction::equal(Self, Self) -> Bool
+pub fn AMShellScriptAction::from_object(@Objc2Runtime.Object) -> Self
+pub fn AMShellScriptAction::hash() -> UInt64
+pub fn AMShellScriptAction::hash_combine(Self, Hasher) -> Unit
+pub fn AMShellScriptAction::init(Self) -> Self
+pub fn AMShellScriptAction::init_with_contents_of_url(Self, @Foundation.NSURL) -> Self raise @Objc2Runtime.CocoaError
+pub fn AMShellScriptAction::init_with_definition(Self, @Foundation.NSDictionary?, from_archive~ : Bool) -> Self?
+pub fn AMShellScriptAction::initialize() -> Unit
+pub fn AMShellScriptAction::input_field_separator(Self) -> String
+pub fn AMShellScriptAction::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn AMShellScriptAction::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn AMShellScriptAction::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] AMShellScriptAction::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn AMShellScriptAction::load() -> Unit
+pub fn AMShellScriptAction::new() -> Self
+pub fn AMShellScriptAction::new_with_contents_of_url(@Foundation.NSURL) -> Self raise @Objc2Runtime.CocoaError
+pub fn AMShellScriptAction::new_with_definition(@Foundation.NSDictionary?, from_archive~ : Bool) -> Self?
+pub fn AMShellScriptAction::not_equal(Self, Self) -> Bool
+pub fn AMShellScriptAction::output(Self, &Logger) -> Unit
+pub fn AMShellScriptAction::output_field_separator(Self) -> String
+pub fn AMShellScriptAction::remap_line_endings(Self) -> Bool
+pub fn AMShellScriptAction::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn AMShellScriptAction::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] AMShellScriptAction::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn AMShellScriptAction::set_version(Int64) -> Unit
+pub fn AMShellScriptAction::static_class() -> @Objc2Runtime.Class?
+pub fn AMShellScriptAction::superclass() -> @Objc2Runtime.Class
+pub fn AMShellScriptAction::supports_secure_coding() -> Bool
+pub fn AMShellScriptAction::tap(Self, (Self) -> Unit) -> Self
+pub fn AMShellScriptAction::to_string(Self) -> String
+pub fn AMShellScriptAction::use_stored_accessor() -> Bool
+pub fn AMShellScriptAction::version() -> Int64
+pub impl Eq for AMShellScriptAction
+pub impl Hash for AMShellScriptAction
+pub impl Show for AMShellScriptAction
+pub impl IsAMAction for AMShellScriptAction
+pub impl IsAMBundleAction for AMShellScriptAction
+pub impl IsAMShellScriptAction for AMShellScriptAction
+pub impl @Foundation.IsNSObject for AMShellScriptAction
+pub impl @Objc2Runtime.ObjCObject for AMShellScriptAction
+
+pub struct AMWorkflow(@Objc2Runtime.Object)
+pub fn AMWorkflow::access_instance_variables_directly() -> Bool
+pub fn AMWorkflow::actions(Self) -> @Foundation.NSArrayOf[AMAction]
+pub fn AMWorkflow::add_action(Self, AMAction) -> Unit
+pub fn AMWorkflow::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn AMWorkflow::alloc() -> Self
+pub fn AMWorkflow::as_amworkflow(Self) -> Self
+pub fn AMWorkflow::as_nsobject(Self) -> @Foundation.NSObject
+pub fn AMWorkflow::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] AMWorkflow::automatically_notifies_observers_for_key(S) -> Bool
+pub fn AMWorkflow::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn AMWorkflow::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] AMWorkflow::cast(S) -> Self?
+pub fn AMWorkflow::class() -> @Objc2Runtime.Class
+pub fn AMWorkflow::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn AMWorkflow::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn AMWorkflow::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn AMWorkflow::debug_description() -> String?
+pub fn AMWorkflow::description() -> String?
+pub fn AMWorkflow::equal(Self, Self) -> Bool
+pub fn AMWorkflow::file_url(Self) -> @Foundation.NSURL?
+pub fn AMWorkflow::from_object(@Objc2Runtime.Object) -> Self
+pub fn AMWorkflow::hash() -> UInt64
+pub fn AMWorkflow::hash_combine(Self, Hasher) -> Unit
+pub fn AMWorkflow::init(Self) -> Self
+pub fn AMWorkflow::init_with_contents_of_url(Self, @Foundation.NSURL) -> Self raise @Objc2Runtime.CocoaError
+pub fn AMWorkflow::initialize() -> Unit
+pub fn AMWorkflow::input(Self) -> @Foundation.NSObject?
+pub fn AMWorkflow::insert_action(Self, AMAction, at_index~ : UInt64) -> Unit
+pub fn AMWorkflow::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn AMWorkflow::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn AMWorkflow::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] AMWorkflow::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn AMWorkflow::load() -> Unit
+pub fn AMWorkflow::move_action_at_index(Self, UInt64, to_index~ : UInt64) -> Unit
+pub fn AMWorkflow::new() -> Self
+pub fn AMWorkflow::new_with_contents_of_url(@Foundation.NSURL) -> Self raise @Objc2Runtime.CocoaError
+pub fn AMWorkflow::not_equal(Self, Self) -> Bool
+pub fn AMWorkflow::output(Self) -> @Foundation.NSObject?
+pub fn AMWorkflow::remove_action(Self, AMAction) -> Unit
+pub fn AMWorkflow::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn AMWorkflow::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn AMWorkflow::run_workflow_at_url(@Foundation.NSURL, with_input? : @Foundation.NSObject) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
+pub fn AMWorkflow::set_input(Self, @Foundation.NSObject?) -> Unit
+pub fn[S : @Foundation.ToNSString] AMWorkflow::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn[S : @Foundation.ToNSString] AMWorkflow::set_value(Self, @Foundation.NSObject?, for_variable_with_name~ : S) -> Bool
+pub fn AMWorkflow::set_version(Int64) -> Unit
+pub fn AMWorkflow::static_class() -> @Objc2Runtime.Class?
+pub fn AMWorkflow::superclass() -> @Objc2Runtime.Class
+pub fn AMWorkflow::tap(Self, (Self) -> Unit) -> Self
+pub fn AMWorkflow::to_string(Self) -> String
+pub fn AMWorkflow::use_stored_accessor() -> Bool
+pub fn[S : @Foundation.ToNSString] AMWorkflow::value_for_variable_with_name(Self, S) -> @Foundation.NSObject?
+pub fn AMWorkflow::version() -> Int64
+pub fn AMWorkflow::write_to_url(Self, @Foundation.NSURL) -> Unit raise @Objc2Runtime.CocoaError
+pub impl Eq for AMWorkflow
+pub impl Hash for AMWorkflow
+pub impl Show for AMWorkflow
+pub impl IsAMWorkflow for AMWorkflow
+pub impl @Foundation.IsNSObject for AMWorkflow
+pub impl @Objc2Runtime.ObjCObject for AMWorkflow
+
+pub struct AMWorkflowController(@Objc2Runtime.Object)
+pub fn AMWorkflowController::access_instance_variables_directly() -> Bool
+pub fn AMWorkflowController::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn AMWorkflowController::alloc() -> Self
+pub fn AMWorkflowController::alloc_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn AMWorkflowController::as_amworkflowcontroller(Self) -> Self
+pub fn AMWorkflowController::as_nscontroller(Self) -> @AppKit.NSController
+pub fn AMWorkflowController::as_nsobject(Self) -> @Foundation.NSObject
+pub fn AMWorkflowController::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] AMWorkflowController::automatically_notifies_observers_for_key(S) -> Bool
+pub fn AMWorkflowController::can_run(Self) -> Bool
+pub fn AMWorkflowController::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn AMWorkflowController::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] AMWorkflowController::cast(S) -> Self?
+pub fn AMWorkflowController::class() -> @Objc2Runtime.Class
+pub fn AMWorkflowController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn AMWorkflowController::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn AMWorkflowController::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn AMWorkflowController::debug_description() -> String?
+pub fn AMWorkflowController::delegate(Self) -> AMWorkflowControllerDelegate?
+pub fn AMWorkflowController::description() -> String?
+pub fn AMWorkflowController::equal(Self, Self) -> Bool
+pub fn AMWorkflowController::from_object(@Objc2Runtime.Object) -> Self
+pub fn AMWorkflowController::hash() -> UInt64
+pub fn AMWorkflowController::hash_combine(Self, Hasher) -> Unit
+pub fn AMWorkflowController::init(Self) -> Self
+pub fn AMWorkflowController::init_with_coder(Self, @Foundation.NSCoder) -> Self?
+pub fn AMWorkflowController::initialize() -> Unit
+pub fn AMWorkflowController::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn AMWorkflowController::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn AMWorkflowController::is_paused(Self) -> Bool
+pub fn AMWorkflowController::is_running(Self) -> Bool
+pub fn AMWorkflowController::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] AMWorkflowController::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn AMWorkflowController::load() -> Unit
+pub fn AMWorkflowController::mtm(Self) -> @Objc2Runtime.MainThreadMarker
+pub fn AMWorkflowController::new() -> Self
+pub fn AMWorkflowController::new_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn AMWorkflowController::new_with_coder(@Foundation.NSCoder) -> Self?
+pub fn AMWorkflowController::not_equal(Self, Self) -> Bool
+pub fn AMWorkflowController::output(Self, &Logger) -> Unit
+pub fn AMWorkflowController::pause(Self, @Foundation.NSObject) -> Unit
+pub fn AMWorkflowController::reset(Self, @Foundation.NSObject) -> Unit
+pub fn AMWorkflowController::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn AMWorkflowController::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn AMWorkflowController::run(Self, @Foundation.NSObject) -> Unit
+pub fn AMWorkflowController::set_delegate(Self, AMWorkflowControllerDelegate?) -> Unit
+pub fn[S : @Foundation.ToNSString] AMWorkflowController::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn AMWorkflowController::set_version(Int64) -> Unit
+pub fn AMWorkflowController::set_workflow(Self, AMWorkflow?) -> Unit
+pub fn AMWorkflowController::set_workflow_view(Self, AMWorkflowView?) -> Unit
+pub fn AMWorkflowController::static_class() -> @Objc2Runtime.Class?
+pub fn AMWorkflowController::step(Self, @Foundation.NSObject) -> Unit
+pub fn AMWorkflowController::stop(Self, @Foundation.NSObject) -> Unit
+pub fn AMWorkflowController::superclass() -> @Objc2Runtime.Class
+pub fn AMWorkflowController::tap(Self, (Self) -> Unit) -> Self
+pub fn AMWorkflowController::to_string(Self) -> String
+pub fn AMWorkflowController::use_stored_accessor() -> Bool
+pub fn AMWorkflowController::version() -> Int64
+pub fn AMWorkflowController::workflow(Self) -> AMWorkflow?
+pub fn AMWorkflowController::workflow_view(Self) -> AMWorkflowView?
+pub impl Eq for AMWorkflowController
+pub impl Hash for AMWorkflowController
+pub impl Show for AMWorkflowController
+pub impl @AppKit.IsNSController for AMWorkflowController
+pub impl IsAMWorkflowController for AMWorkflowController
+pub impl @Foundation.IsNSObject for AMWorkflowController
+pub impl @Objc2Runtime.MainThreadOnly for AMWorkflowController
+pub impl @Objc2Runtime.ObjCObject for AMWorkflowController
+
+pub struct AMWorkflowControllerDelegate(@Objc2Runtime.Object)
+pub fn AMWorkflowControllerDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn AMWorkflowControllerDelegate::as_amworkflowcontrollerdelegate(Self) -> Self
+pub fn AMWorkflowControllerDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] AMWorkflowControllerDelegate::cast(S) -> Self?
+pub fn AMWorkflowControllerDelegate::equal(Self, Self) -> Bool
+pub fn AMWorkflowControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn AMWorkflowControllerDelegate::hash(Self) -> Int32
+pub fn AMWorkflowControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn AMWorkflowControllerDelegate::not_equal(Self, Self) -> Bool
+pub fn AMWorkflowControllerDelegate::on_did_error(@Objc2Runtime.ClassDecl, (Self, AMWorkflowController, @Foundation.NSError) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn AMWorkflowControllerDelegate::on_did_run_action(@Objc2Runtime.ClassDecl, (Self, AMWorkflowController, AMAction) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn AMWorkflowControllerDelegate::on_will_run_action(@Objc2Runtime.ClassDecl, (Self, AMWorkflowController, AMAction) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn AMWorkflowControllerDelegate::on_workflow_controller_did_run(@Objc2Runtime.ClassDecl, (Self, AMWorkflowController) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn AMWorkflowControllerDelegate::on_workflow_controller_did_stop(@Objc2Runtime.ClassDecl, (Self, AMWorkflowController) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn AMWorkflowControllerDelegate::on_workflow_controller_will_run(@Objc2Runtime.ClassDecl, (Self, AMWorkflowController) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn AMWorkflowControllerDelegate::on_workflow_controller_will_stop(@Objc2Runtime.ClassDecl, (Self, AMWorkflowController) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn AMWorkflowControllerDelegate::output(Self, &Logger) -> Unit
+pub fn AMWorkflowControllerDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn AMWorkflowControllerDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn AMWorkflowControllerDelegate::to_string(Self) -> String
+pub fn AMWorkflowControllerDelegate::workflow_controller_did_error(Self, AMWorkflowController, @Foundation.NSError) -> Unit
+pub fn AMWorkflowControllerDelegate::workflow_controller_did_run(Self, AMWorkflowController) -> Unit
+pub fn AMWorkflowControllerDelegate::workflow_controller_did_run_action(Self, AMWorkflowController, AMAction) -> Unit
+pub fn AMWorkflowControllerDelegate::workflow_controller_did_stop(Self, AMWorkflowController) -> Unit
+pub fn AMWorkflowControllerDelegate::workflow_controller_will_run(Self, AMWorkflowController) -> Unit
+pub fn AMWorkflowControllerDelegate::workflow_controller_will_run_action(Self, AMWorkflowController, AMAction) -> Unit
+pub fn AMWorkflowControllerDelegate::workflow_controller_will_stop(Self, AMWorkflowController) -> Unit
+pub impl Eq for AMWorkflowControllerDelegate
+pub impl Hash for AMWorkflowControllerDelegate
+pub impl Show for AMWorkflowControllerDelegate
+pub impl IsAMWorkflowControllerDelegate for AMWorkflowControllerDelegate
+pub impl @Objc2Runtime.ObjCObject for AMWorkflowControllerDelegate
+
+pub struct AMWorkflowView(@Objc2Runtime.Object)
+pub fn AMWorkflowView::access_instance_variables_directly() -> Bool
+pub fn AMWorkflowView::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn AMWorkflowView::alloc() -> Self
+pub fn AMWorkflowView::alloc_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn[S : @Foundation.ToNSString] AMWorkflowView::allowed_classes_for_restorable_state_key_path(S) -> @Foundation.NSArray
+pub fn AMWorkflowView::as_amworkflowview(Self) -> Self
+pub fn AMWorkflowView::as_nsobject(Self) -> @Foundation.NSObject
+pub fn AMWorkflowView::as_nsresponder(Self) -> @AppKit.NSResponder
+pub fn AMWorkflowView::as_nsview(Self) -> @AppKit.NSView
+pub fn AMWorkflowView::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] AMWorkflowView::automatically_notifies_observers_for_key(S) -> Bool
+pub fn AMWorkflowView::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn AMWorkflowView::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] AMWorkflowView::cast(S) -> Self?
+pub fn AMWorkflowView::class() -> @Objc2Runtime.Class
+pub fn AMWorkflowView::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn AMWorkflowView::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn AMWorkflowView::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn AMWorkflowView::debug_description() -> String?
+pub fn[S : @Foundation.ToNSString] AMWorkflowView::default_animation_for_key(S) -> @Foundation.NSObject?
+pub fn AMWorkflowView::default_focus_ring_type() -> @AppKit.NSFocusRingType
+pub fn AMWorkflowView::default_menu() -> @AppKit.NSMenu?
+pub fn AMWorkflowView::description() -> String?
+pub fn AMWorkflowView::equal(Self, Self) -> Bool
+pub fn AMWorkflowView::focus_view() -> @AppKit.NSView?
+pub fn AMWorkflowView::from_object(@Objc2Runtime.Object) -> Self
+pub fn AMWorkflowView::hash() -> UInt64
+pub fn AMWorkflowView::hash_combine(Self, Hasher) -> Unit
+pub fn AMWorkflowView::init(Self) -> Self
+pub fn AMWorkflowView::init_with_coder(Self, @Foundation.NSCoder) -> Self?
+pub fn AMWorkflowView::init_with_frame(Self, @CoreFoundation.CGRect) -> Self
+pub fn AMWorkflowView::initialize() -> Unit
+pub fn AMWorkflowView::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn AMWorkflowView::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn AMWorkflowView::is_compatible_with_responsive_scrolling() -> Bool
+pub fn AMWorkflowView::is_editable(Self) -> Bool
+pub fn AMWorkflowView::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] AMWorkflowView::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn AMWorkflowView::load() -> Unit
+pub fn AMWorkflowView::mtm(Self) -> @Objc2Runtime.MainThreadMarker
+pub fn AMWorkflowView::new() -> Self
+pub fn AMWorkflowView::new_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn AMWorkflowView::new_with_coder(@Foundation.NSCoder) -> Self?
+pub fn AMWorkflowView::new_with_frame(@CoreFoundation.CGRect) -> Self
+pub fn AMWorkflowView::not_equal(Self, Self) -> Bool
+pub fn AMWorkflowView::output(Self, &Logger) -> Unit
+pub fn AMWorkflowView::requires_constraint_based_layout() -> Bool
+pub fn AMWorkflowView::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn AMWorkflowView::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn AMWorkflowView::restorable_state_key_paths() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn AMWorkflowView::set_editable(Self, Bool) -> Unit
+pub fn[S : @Foundation.ToNSString] AMWorkflowView::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn AMWorkflowView::set_version(Int64) -> Unit
+pub fn AMWorkflowView::set_workflow_controller(Self, AMWorkflowController?) -> Unit
+pub fn AMWorkflowView::static_class() -> @Objc2Runtime.Class?
+pub fn AMWorkflowView::superclass() -> @Objc2Runtime.Class
+pub fn AMWorkflowView::tap(Self, (Self) -> Unit) -> Self
+pub fn AMWorkflowView::to_string(Self) -> String
+pub fn AMWorkflowView::use_stored_accessor() -> Bool
+pub fn AMWorkflowView::version() -> Int64
+pub fn AMWorkflowView::workflow_controller(Self) -> AMWorkflowController?
+pub impl Eq for AMWorkflowView
+pub impl Hash for AMWorkflowView
+pub impl Show for AMWorkflowView
+pub impl @AppKit.IsNSResponder for AMWorkflowView
+pub impl @AppKit.IsNSView for AMWorkflowView
+pub impl IsAMWorkflowView for AMWorkflowView
+pub impl @Foundation.IsNSObject for AMWorkflowView
+pub impl @Objc2Runtime.MainThreadOnly for AMWorkflowView
+pub impl @Objc2Runtime.ObjCObject for AMWorkflowView
+
+pub struct AMWorkspace(@Objc2Runtime.Object)
+pub fn AMWorkspace::access_instance_variables_directly() -> Bool
+pub fn AMWorkspace::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn AMWorkspace::alloc() -> Self
+pub fn AMWorkspace::as_amworkspace(Self) -> Self
+pub fn AMWorkspace::as_nsobject(Self) -> @Foundation.NSObject
+pub fn AMWorkspace::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] AMWorkspace::automatically_notifies_observers_for_key(S) -> Bool
+pub fn AMWorkspace::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn AMWorkspace::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] AMWorkspace::cast(S) -> Self?
+pub fn AMWorkspace::class() -> @Objc2Runtime.Class
+pub fn AMWorkspace::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn AMWorkspace::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn AMWorkspace::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn AMWorkspace::debug_description() -> String?
+pub fn AMWorkspace::description() -> String?
+pub fn AMWorkspace::equal(Self, Self) -> Bool
+pub fn AMWorkspace::from_object(@Objc2Runtime.Object) -> Self
+pub fn AMWorkspace::hash() -> UInt64
+pub fn AMWorkspace::hash_combine(Self, Hasher) -> Unit
+pub fn AMWorkspace::init(Self) -> Self
+pub fn AMWorkspace::initialize() -> Unit
+pub fn AMWorkspace::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn AMWorkspace::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn AMWorkspace::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] AMWorkspace::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn AMWorkspace::load() -> Unit
+pub fn AMWorkspace::new() -> Self
+pub fn AMWorkspace::not_equal(Self, Self) -> Bool
+pub fn AMWorkspace::output(Self, &Logger) -> Unit
+pub fn AMWorkspace::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn AMWorkspace::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] AMWorkspace::run_workflow_at_path(Self, S, with_input~ : @Foundation.NSObject) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] AMWorkspace::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn AMWorkspace::set_version(Int64) -> Unit
+pub fn AMWorkspace::shared_workspace() -> Self?
+pub fn AMWorkspace::static_class() -> @Objc2Runtime.Class?
+pub fn AMWorkspace::superclass() -> @Objc2Runtime.Class
+pub fn AMWorkspace::tap(Self, (Self) -> Unit) -> Self
+pub fn AMWorkspace::to_string(Self) -> String
+pub fn AMWorkspace::use_stored_accessor() -> Bool
+pub fn AMWorkspace::version() -> Int64
+pub impl Eq for AMWorkspace
+pub impl Hash for AMWorkspace
+pub impl Show for AMWorkspace
+pub impl IsAMWorkspace for AMWorkspace
+pub impl @Foundation.IsNSObject for AMWorkspace
+pub impl @Objc2Runtime.ObjCObject for AMWorkspace
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsAMAction {
+  fn as_amaction(Self) -> AMAction
+}
+
+pub(open) trait IsAMAppleScriptAction {
+  fn as_amapplescriptaction(Self) -> AMAppleScriptAction
+}
+
+pub(open) trait IsAMBundleAction {
+  fn as_ambundleaction(Self) -> AMBundleAction
+}
+
+pub(open) trait IsAMShellScriptAction {
+  fn as_amshellscriptaction(Self) -> AMShellScriptAction
+}
+
+pub(open) trait IsAMWorkflow {
+  fn as_amworkflow(Self) -> AMWorkflow
+}
+
+pub(open) trait IsAMWorkflowController {
+  fn as_amworkflowcontroller(Self) -> AMWorkflowController
+}
+
+pub(open) trait IsAMWorkflowControllerDelegate {
+  fn as_amworkflowcontrollerdelegate(Self) -> AMWorkflowControllerDelegate
+}
+
+pub(open) trait IsAMWorkflowView {
+  fn as_amworkflowview(Self) -> AMWorkflowView
+}
+
+pub(open) trait IsAMWorkspace {
+  fn as_amworkspace(Self) -> AMWorkspace
+}

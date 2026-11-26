@@ -1,0 +1,1016 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/Speech"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/objc2/AVFAudio",
+  "opraying/objc2/CoreMedia",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Objc2Runtime",
+}
+
+// Values
+pub const SFSpeechErrorCodeAudioReadFailed : Int64 = 2
+
+pub const SFSpeechErrorCodeInternalServiceError : Int64 = 1
+
+pub const SFSpeechErrorCodeMalformedSupplementalModel : Int64 = 8
+
+pub const SFSpeechErrorCodeMissingParameter : Int64 = 13
+
+pub const SFSpeechErrorCodeTimeout : Int64 = 12
+
+pub const SFSpeechErrorCodeUndefinedTemplateClassName : Int64 = 7
+
+pub const SFSpeechRecognitionTaskHintConfirmation : Int64 = 3
+
+pub const SFSpeechRecognitionTaskHintDictation : Int64 = 1
+
+pub const SFSpeechRecognitionTaskHintSearch : Int64 = 2
+
+pub const SFSpeechRecognitionTaskHintUnspecified : Int64 = 0
+
+pub const SFSpeechRecognitionTaskStateCanceling : Int64 = 3
+
+pub const SFSpeechRecognitionTaskStateCompleted : Int64 = 4
+
+pub const SFSpeechRecognitionTaskStateFinishing : Int64 = 2
+
+pub const SFSpeechRecognitionTaskStateRunning : Int64 = 1
+
+pub const SFSpeechRecognitionTaskStateStarting : Int64 = 0
+
+pub const SFSpeechRecognizerAuthorizationStatusAuthorized : Int64 = 3
+
+pub const SFSpeechRecognizerAuthorizationStatusDenied : Int64 = 1
+
+pub const SFSpeechRecognizerAuthorizationStatusNotDetermined : Int64 = 0
+
+pub const SFSpeechRecognizerAuthorizationStatusRestricted : Int64 = 2
+
+pub fn sf_speech_error_domain() -> String?
+
+// Errors
+
+// Types and methods
+pub struct SFAcousticFeature(@Objc2Runtime.Object)
+pub fn SFAcousticFeature::access_instance_variables_directly() -> Bool
+pub fn SFAcousticFeature::acoustic_feature_value_per_frame(Self) -> @Foundation.NSArrayOf[@Foundation.NSNumber]
+pub fn SFAcousticFeature::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SFAcousticFeature::alloc() -> Self
+pub fn SFAcousticFeature::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SFAcousticFeature::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn SFAcousticFeature::as_object(Self) -> @Objc2Runtime.Object
+pub fn SFAcousticFeature::as_sfacousticfeature(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SFAcousticFeature::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SFAcousticFeature::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SFAcousticFeature::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SFAcousticFeature::cast(S) -> Self?
+pub fn SFAcousticFeature::class() -> @Objc2Runtime.Class
+pub fn SFAcousticFeature::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SFAcousticFeature::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SFAcousticFeature::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SFAcousticFeature::debug_description() -> String?
+pub fn SFAcousticFeature::description() -> String?
+pub fn SFAcousticFeature::equal(Self, Self) -> Bool
+pub fn SFAcousticFeature::frame_duration(Self) -> Double
+pub fn SFAcousticFeature::from_object(@Objc2Runtime.Object) -> Self
+pub fn SFAcousticFeature::hash() -> UInt64
+pub fn SFAcousticFeature::hash_combine(Self, Hasher) -> Unit
+pub fn SFAcousticFeature::init(Self) -> Self
+pub fn SFAcousticFeature::initialize() -> Unit
+pub fn SFAcousticFeature::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SFAcousticFeature::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SFAcousticFeature::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SFAcousticFeature::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SFAcousticFeature::load() -> Unit
+pub fn SFAcousticFeature::new() -> Self
+pub fn SFAcousticFeature::not_equal(Self, Self) -> Bool
+pub fn SFAcousticFeature::output(Self, &Logger) -> Unit
+pub fn SFAcousticFeature::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SFAcousticFeature::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] SFAcousticFeature::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SFAcousticFeature::set_version(Int64) -> Unit
+pub fn SFAcousticFeature::static_class() -> @Objc2Runtime.Class?
+pub fn SFAcousticFeature::superclass() -> @Objc2Runtime.Class
+pub fn SFAcousticFeature::supports_secure_coding() -> Bool
+pub fn SFAcousticFeature::tap(Self, (Self) -> Unit) -> Self
+pub fn SFAcousticFeature::to_string(Self) -> String
+pub fn SFAcousticFeature::use_stored_accessor() -> Bool
+pub fn SFAcousticFeature::version() -> Int64
+pub impl Eq for SFAcousticFeature
+pub impl Hash for SFAcousticFeature
+pub impl Show for SFAcousticFeature
+pub impl @Foundation.IsNSObject for SFAcousticFeature
+pub impl @Objc2Runtime.ObjCObject for SFAcousticFeature
+pub impl IsSFAcousticFeature for SFAcousticFeature
+
+pub struct SFSpeechAudioBufferRecognitionRequest(@Objc2Runtime.Object)
+pub fn SFSpeechAudioBufferRecognitionRequest::access_instance_variables_directly() -> Bool
+pub fn SFSpeechAudioBufferRecognitionRequest::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SFSpeechAudioBufferRecognitionRequest::alloc() -> Self
+pub fn SFSpeechAudioBufferRecognitionRequest::append_audio_pcm_buffer(Self, @AVFAudio.AVAudioPCMBuffer) -> Unit
+pub fn SFSpeechAudioBufferRecognitionRequest::append_audio_sample_buffer(Self, @CoreMedia.CMSampleBuffer) -> Unit
+pub fn SFSpeechAudioBufferRecognitionRequest::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SFSpeechAudioBufferRecognitionRequest::as_object(Self) -> @Objc2Runtime.Object
+pub fn SFSpeechAudioBufferRecognitionRequest::as_sfspeechaudiobufferrecognitionrequest(Self) -> Self
+pub fn SFSpeechAudioBufferRecognitionRequest::as_sfspeechrecognitionrequest(Self) -> SFSpeechRecognitionRequest
+pub fn[S : @Foundation.ToNSString] SFSpeechAudioBufferRecognitionRequest::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SFSpeechAudioBufferRecognitionRequest::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SFSpeechAudioBufferRecognitionRequest::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SFSpeechAudioBufferRecognitionRequest::cast(S) -> Self?
+pub fn SFSpeechAudioBufferRecognitionRequest::class() -> @Objc2Runtime.Class
+pub fn SFSpeechAudioBufferRecognitionRequest::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SFSpeechAudioBufferRecognitionRequest::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SFSpeechAudioBufferRecognitionRequest::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SFSpeechAudioBufferRecognitionRequest::debug_description() -> String?
+pub fn SFSpeechAudioBufferRecognitionRequest::description() -> String?
+pub fn SFSpeechAudioBufferRecognitionRequest::end_audio(Self) -> Unit
+pub fn SFSpeechAudioBufferRecognitionRequest::equal(Self, Self) -> Bool
+pub fn SFSpeechAudioBufferRecognitionRequest::from_object(@Objc2Runtime.Object) -> Self
+pub fn SFSpeechAudioBufferRecognitionRequest::hash() -> UInt64
+pub fn SFSpeechAudioBufferRecognitionRequest::hash_combine(Self, Hasher) -> Unit
+pub fn SFSpeechAudioBufferRecognitionRequest::init(Self) -> Self
+pub fn SFSpeechAudioBufferRecognitionRequest::initialize() -> Unit
+pub fn SFSpeechAudioBufferRecognitionRequest::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SFSpeechAudioBufferRecognitionRequest::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SFSpeechAudioBufferRecognitionRequest::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SFSpeechAudioBufferRecognitionRequest::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SFSpeechAudioBufferRecognitionRequest::load() -> Unit
+pub fn SFSpeechAudioBufferRecognitionRequest::native_audio_format(Self) -> @AVFAudio.AVAudioFormat
+pub fn SFSpeechAudioBufferRecognitionRequest::new() -> Self
+pub fn SFSpeechAudioBufferRecognitionRequest::not_equal(Self, Self) -> Bool
+pub fn SFSpeechAudioBufferRecognitionRequest::output(Self, &Logger) -> Unit
+pub fn SFSpeechAudioBufferRecognitionRequest::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SFSpeechAudioBufferRecognitionRequest::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] SFSpeechAudioBufferRecognitionRequest::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SFSpeechAudioBufferRecognitionRequest::set_version(Int64) -> Unit
+pub fn SFSpeechAudioBufferRecognitionRequest::static_class() -> @Objc2Runtime.Class?
+pub fn SFSpeechAudioBufferRecognitionRequest::superclass() -> @Objc2Runtime.Class
+pub fn SFSpeechAudioBufferRecognitionRequest::tap(Self, (Self) -> Unit) -> Self
+pub fn SFSpeechAudioBufferRecognitionRequest::to_string(Self) -> String
+pub fn SFSpeechAudioBufferRecognitionRequest::use_stored_accessor() -> Bool
+pub fn SFSpeechAudioBufferRecognitionRequest::version() -> Int64
+pub impl Eq for SFSpeechAudioBufferRecognitionRequest
+pub impl Hash for SFSpeechAudioBufferRecognitionRequest
+pub impl Show for SFSpeechAudioBufferRecognitionRequest
+pub impl @Foundation.IsNSObject for SFSpeechAudioBufferRecognitionRequest
+pub impl @Objc2Runtime.ObjCObject for SFSpeechAudioBufferRecognitionRequest
+pub impl IsSFSpeechAudioBufferRecognitionRequest for SFSpeechAudioBufferRecognitionRequest
+pub impl IsSFSpeechRecognitionRequest for SFSpeechAudioBufferRecognitionRequest
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct SFSpeechErrorCode(Int64)
+pub fn SFSpeechErrorCode::audio_read_failed() -> Self
+pub fn SFSpeechErrorCode::compare(Self, Self) -> Int32
+pub fn SFSpeechErrorCode::equal(Self, Self) -> Bool
+pub fn SFSpeechErrorCode::from_raw(Int64) -> Self
+pub fn SFSpeechErrorCode::hash(Self) -> Int32
+pub fn SFSpeechErrorCode::hash_combine(Self, Hasher) -> Unit
+pub fn SFSpeechErrorCode::internal_service_error() -> Self
+pub fn SFSpeechErrorCode::malformed_supplemental_model() -> Self
+pub fn SFSpeechErrorCode::missing_parameter() -> Self
+pub fn SFSpeechErrorCode::not_equal(Self, Self) -> Bool
+pub fn SFSpeechErrorCode::op_ge(Self, Self) -> Bool
+pub fn SFSpeechErrorCode::op_gt(Self, Self) -> Bool
+pub fn SFSpeechErrorCode::op_le(Self, Self) -> Bool
+pub fn SFSpeechErrorCode::op_lt(Self, Self) -> Bool
+pub fn SFSpeechErrorCode::output(Self, &Logger) -> Unit
+pub fn SFSpeechErrorCode::timeout() -> Self
+pub fn SFSpeechErrorCode::to_raw(Self) -> Int64
+pub fn SFSpeechErrorCode::to_repr(Self) -> @debug.Repr
+pub fn SFSpeechErrorCode::to_string(Self) -> String
+pub fn SFSpeechErrorCode::undefined_template_class_name() -> Self
+pub impl Show for SFSpeechErrorCode
+pub impl @Objc2Runtime.CEnum for SFSpeechErrorCode
+
+pub struct SFSpeechLanguageModel(@Objc2Runtime.Object)
+pub fn SFSpeechLanguageModel::access_instance_variables_directly() -> Bool
+pub fn SFSpeechLanguageModel::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SFSpeechLanguageModel::alloc() -> Self
+pub fn SFSpeechLanguageModel::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SFSpeechLanguageModel::as_object(Self) -> @Objc2Runtime.Object
+pub fn SFSpeechLanguageModel::as_sfspeechlanguagemodel(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SFSpeechLanguageModel::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SFSpeechLanguageModel::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SFSpeechLanguageModel::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SFSpeechLanguageModel::cast(S) -> Self?
+pub fn SFSpeechLanguageModel::class() -> @Objc2Runtime.Class
+pub fn SFSpeechLanguageModel::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SFSpeechLanguageModel::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SFSpeechLanguageModel::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SFSpeechLanguageModel::debug_description() -> String?
+pub fn SFSpeechLanguageModel::description() -> String?
+pub fn SFSpeechLanguageModel::equal(Self, Self) -> Bool
+pub fn SFSpeechLanguageModel::from_object(@Objc2Runtime.Object) -> Self
+pub fn SFSpeechLanguageModel::hash() -> UInt64
+pub fn SFSpeechLanguageModel::hash_combine(Self, Hasher) -> Unit
+pub fn SFSpeechLanguageModel::init(Self) -> Self
+pub fn SFSpeechLanguageModel::initialize() -> Unit
+pub fn SFSpeechLanguageModel::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SFSpeechLanguageModel::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SFSpeechLanguageModel::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SFSpeechLanguageModel::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SFSpeechLanguageModel::load() -> Unit
+pub fn SFSpeechLanguageModel::new() -> Self
+pub fn SFSpeechLanguageModel::not_equal(Self, Self) -> Bool
+pub fn SFSpeechLanguageModel::output(Self, &Logger) -> Unit
+pub fn SFSpeechLanguageModel::prepare_custom_language_model_for_url(@Foundation.NSURL, configuration~ : SFSpeechLanguageModelConfiguration, completion~ : (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn SFSpeechLanguageModel::prepare_custom_language_model_for_url_async(@Foundation.NSURL, configuration~ : SFSpeechLanguageModelConfiguration) -> Unit raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] SFSpeechLanguageModel::prepare_custom_language_model_for_url_client_identifier(@Foundation.NSURL, S, configuration~ : SFSpeechLanguageModelConfiguration, completion~ : (@Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn[S : @Foundation.ToNSString] SFSpeechLanguageModel::prepare_custom_language_model_for_url_client_identifier_async(@Foundation.NSURL, S, configuration~ : SFSpeechLanguageModelConfiguration) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SFSpeechLanguageModel::prepare_custom_language_model_for_url_client_identifier_async_available() -> Bool
+pub fn[S : @Foundation.ToNSString] SFSpeechLanguageModel::prepare_custom_language_model_for_url_client_identifier_configuration_ignores_cache(@Foundation.NSURL, S, SFSpeechLanguageModelConfiguration, Bool, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn[S : @Foundation.ToNSString] SFSpeechLanguageModel::prepare_custom_language_model_for_url_client_identifier_configuration_ignores_cache_async(@Foundation.NSURL, S, SFSpeechLanguageModelConfiguration, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SFSpeechLanguageModel::prepare_custom_language_model_for_url_client_identifier_configuration_ignores_cache_async_available() -> Bool
+pub fn[S : @Foundation.ToNSString] SFSpeechLanguageModel::prepare_custom_language_model_for_url_client_identifier_configuration_ignores_cache_raw(@Foundation.NSURL, S, SFSpeechLanguageModelConfiguration, Bool, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SFSpeechLanguageModel::prepare_custom_language_model_for_url_client_identifier_configuration_ignores_cache_raw_available() -> Bool
+pub fn[S : @Foundation.ToNSString] SFSpeechLanguageModel::prepare_custom_language_model_for_url_client_identifier_raw(@Foundation.NSURL, S, configuration~ : SFSpeechLanguageModelConfiguration, completion~ : @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SFSpeechLanguageModel::prepare_custom_language_model_for_url_client_identifier_raw_available() -> Bool
+pub fn SFSpeechLanguageModel::prepare_custom_language_model_for_url_configuration_ignores_cache(@Foundation.NSURL, SFSpeechLanguageModelConfiguration, Bool, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn SFSpeechLanguageModel::prepare_custom_language_model_for_url_configuration_ignores_cache_async(@Foundation.NSURL, SFSpeechLanguageModelConfiguration, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SFSpeechLanguageModel::prepare_custom_language_model_for_url_configuration_ignores_cache_raw(@Foundation.NSURL, SFSpeechLanguageModelConfiguration, Bool, @Objc2Runtime.Block) -> Unit
+pub fn SFSpeechLanguageModel::prepare_custom_language_model_for_url_raw(@Foundation.NSURL, configuration~ : SFSpeechLanguageModelConfiguration, completion~ : @Objc2Runtime.Block) -> Unit
+pub fn SFSpeechLanguageModel::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SFSpeechLanguageModel::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] SFSpeechLanguageModel::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SFSpeechLanguageModel::set_version(Int64) -> Unit
+pub fn SFSpeechLanguageModel::static_class() -> @Objc2Runtime.Class?
+pub fn SFSpeechLanguageModel::superclass() -> @Objc2Runtime.Class
+pub fn SFSpeechLanguageModel::tap(Self, (Self) -> Unit) -> Self
+pub fn SFSpeechLanguageModel::to_string(Self) -> String
+pub fn SFSpeechLanguageModel::use_stored_accessor() -> Bool
+pub fn SFSpeechLanguageModel::version() -> Int64
+pub impl Eq for SFSpeechLanguageModel
+pub impl Hash for SFSpeechLanguageModel
+pub impl Show for SFSpeechLanguageModel
+pub impl @Foundation.IsNSObject for SFSpeechLanguageModel
+pub impl @Objc2Runtime.ObjCObject for SFSpeechLanguageModel
+pub impl IsSFSpeechLanguageModel for SFSpeechLanguageModel
+
+pub struct SFSpeechLanguageModelConfiguration(@Objc2Runtime.Object)
+pub fn SFSpeechLanguageModelConfiguration::access_instance_variables_directly() -> Bool
+pub fn SFSpeechLanguageModelConfiguration::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SFSpeechLanguageModelConfiguration::alloc() -> Self
+pub fn SFSpeechLanguageModelConfiguration::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SFSpeechLanguageModelConfiguration::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn SFSpeechLanguageModelConfiguration::as_object(Self) -> @Objc2Runtime.Object
+pub fn SFSpeechLanguageModelConfiguration::as_sfspeechlanguagemodelconfiguration(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SFSpeechLanguageModelConfiguration::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SFSpeechLanguageModelConfiguration::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SFSpeechLanguageModelConfiguration::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SFSpeechLanguageModelConfiguration::cast(S) -> Self?
+pub fn SFSpeechLanguageModelConfiguration::class() -> @Objc2Runtime.Class
+pub fn SFSpeechLanguageModelConfiguration::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SFSpeechLanguageModelConfiguration::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SFSpeechLanguageModelConfiguration::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SFSpeechLanguageModelConfiguration::debug_description() -> String?
+pub fn SFSpeechLanguageModelConfiguration::description() -> String?
+pub fn SFSpeechLanguageModelConfiguration::equal(Self, Self) -> Bool
+pub fn SFSpeechLanguageModelConfiguration::from_object(@Objc2Runtime.Object) -> Self
+pub fn SFSpeechLanguageModelConfiguration::hash() -> UInt64
+pub fn SFSpeechLanguageModelConfiguration::hash_combine(Self, Hasher) -> Unit
+pub fn SFSpeechLanguageModelConfiguration::init(Self) -> Self
+pub fn SFSpeechLanguageModelConfiguration::init_with_language_model(Self, @Foundation.NSURL) -> Self
+pub fn SFSpeechLanguageModelConfiguration::init_with_language_model_vocabulary(Self, @Foundation.NSURL, vocabulary? : @Foundation.NSURL) -> Self
+pub fn SFSpeechLanguageModelConfiguration::init_with_language_model_vocabulary_weight(Self, @Foundation.NSURL, vocabulary? : @Foundation.NSURL, weight? : @Foundation.NSNumber) -> Self raise @Objc2Runtime.CocoaError
+pub fn SFSpeechLanguageModelConfiguration::init_with_language_model_vocabulary_weight_available() -> Bool
+pub fn SFSpeechLanguageModelConfiguration::initialize() -> Unit
+pub fn SFSpeechLanguageModelConfiguration::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SFSpeechLanguageModelConfiguration::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SFSpeechLanguageModelConfiguration::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SFSpeechLanguageModelConfiguration::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SFSpeechLanguageModelConfiguration::language_model(Self) -> @Foundation.NSURL
+pub fn SFSpeechLanguageModelConfiguration::load() -> Unit
+pub fn SFSpeechLanguageModelConfiguration::new() -> Self
+pub fn SFSpeechLanguageModelConfiguration::new_with_language_model(@Foundation.NSURL) -> Self
+pub fn SFSpeechLanguageModelConfiguration::new_with_language_model_vocabulary(@Foundation.NSURL, vocabulary? : @Foundation.NSURL) -> Self
+pub fn SFSpeechLanguageModelConfiguration::new_with_language_model_vocabulary_weight(@Foundation.NSURL, vocabulary? : @Foundation.NSURL, weight? : @Foundation.NSNumber) -> Self raise @Objc2Runtime.CocoaError
+pub fn SFSpeechLanguageModelConfiguration::new_with_language_model_vocabulary_weight_available() -> Bool
+pub fn SFSpeechLanguageModelConfiguration::not_equal(Self, Self) -> Bool
+pub fn SFSpeechLanguageModelConfiguration::output(Self, &Logger) -> Unit
+pub fn SFSpeechLanguageModelConfiguration::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SFSpeechLanguageModelConfiguration::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] SFSpeechLanguageModelConfiguration::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SFSpeechLanguageModelConfiguration::set_version(Int64) -> Unit
+pub fn SFSpeechLanguageModelConfiguration::static_class() -> @Objc2Runtime.Class?
+pub fn SFSpeechLanguageModelConfiguration::superclass() -> @Objc2Runtime.Class
+pub fn SFSpeechLanguageModelConfiguration::supports_secure_coding() -> Bool
+pub fn SFSpeechLanguageModelConfiguration::tap(Self, (Self) -> Unit) -> Self
+pub fn SFSpeechLanguageModelConfiguration::to_string(Self) -> String
+pub fn SFSpeechLanguageModelConfiguration::use_stored_accessor() -> Bool
+pub fn SFSpeechLanguageModelConfiguration::version() -> Int64
+pub fn SFSpeechLanguageModelConfiguration::vocabulary(Self) -> @Foundation.NSURL?
+pub fn SFSpeechLanguageModelConfiguration::weight(Self) -> @Foundation.NSNumber? raise @Objc2Runtime.CocoaError
+pub fn SFSpeechLanguageModelConfiguration::weight_available() -> Bool
+pub impl Eq for SFSpeechLanguageModelConfiguration
+pub impl Hash for SFSpeechLanguageModelConfiguration
+pub impl Show for SFSpeechLanguageModelConfiguration
+pub impl @Foundation.IsNSObject for SFSpeechLanguageModelConfiguration
+pub impl @Objc2Runtime.ObjCObject for SFSpeechLanguageModelConfiguration
+pub impl IsSFSpeechLanguageModelConfiguration for SFSpeechLanguageModelConfiguration
+
+pub struct SFSpeechRecognitionMetadata(@Objc2Runtime.Object)
+pub fn SFSpeechRecognitionMetadata::access_instance_variables_directly() -> Bool
+pub fn SFSpeechRecognitionMetadata::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SFSpeechRecognitionMetadata::alloc() -> Self
+pub fn SFSpeechRecognitionMetadata::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SFSpeechRecognitionMetadata::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn SFSpeechRecognitionMetadata::as_object(Self) -> @Objc2Runtime.Object
+pub fn SFSpeechRecognitionMetadata::as_sfspeechrecognitionmetadata(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SFSpeechRecognitionMetadata::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SFSpeechRecognitionMetadata::average_pause_duration(Self) -> Double
+pub fn SFSpeechRecognitionMetadata::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SFSpeechRecognitionMetadata::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SFSpeechRecognitionMetadata::cast(S) -> Self?
+pub fn SFSpeechRecognitionMetadata::class() -> @Objc2Runtime.Class
+pub fn SFSpeechRecognitionMetadata::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SFSpeechRecognitionMetadata::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SFSpeechRecognitionMetadata::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SFSpeechRecognitionMetadata::debug_description() -> String?
+pub fn SFSpeechRecognitionMetadata::description() -> String?
+pub fn SFSpeechRecognitionMetadata::equal(Self, Self) -> Bool
+pub fn SFSpeechRecognitionMetadata::from_object(@Objc2Runtime.Object) -> Self
+pub fn SFSpeechRecognitionMetadata::hash() -> UInt64
+pub fn SFSpeechRecognitionMetadata::hash_combine(Self, Hasher) -> Unit
+pub fn SFSpeechRecognitionMetadata::init(Self) -> Self
+pub fn SFSpeechRecognitionMetadata::initialize() -> Unit
+pub fn SFSpeechRecognitionMetadata::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SFSpeechRecognitionMetadata::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SFSpeechRecognitionMetadata::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SFSpeechRecognitionMetadata::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SFSpeechRecognitionMetadata::load() -> Unit
+pub fn SFSpeechRecognitionMetadata::new() -> Self
+pub fn SFSpeechRecognitionMetadata::not_equal(Self, Self) -> Bool
+pub fn SFSpeechRecognitionMetadata::output(Self, &Logger) -> Unit
+pub fn SFSpeechRecognitionMetadata::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SFSpeechRecognitionMetadata::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] SFSpeechRecognitionMetadata::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SFSpeechRecognitionMetadata::set_version(Int64) -> Unit
+pub fn SFSpeechRecognitionMetadata::speaking_rate(Self) -> Double
+pub fn SFSpeechRecognitionMetadata::speech_duration(Self) -> Double
+pub fn SFSpeechRecognitionMetadata::speech_start_timestamp(Self) -> Double
+pub fn SFSpeechRecognitionMetadata::static_class() -> @Objc2Runtime.Class?
+pub fn SFSpeechRecognitionMetadata::superclass() -> @Objc2Runtime.Class
+pub fn SFSpeechRecognitionMetadata::supports_secure_coding() -> Bool
+pub fn SFSpeechRecognitionMetadata::tap(Self, (Self) -> Unit) -> Self
+pub fn SFSpeechRecognitionMetadata::to_string(Self) -> String
+pub fn SFSpeechRecognitionMetadata::use_stored_accessor() -> Bool
+pub fn SFSpeechRecognitionMetadata::version() -> Int64
+pub fn SFSpeechRecognitionMetadata::voice_analytics(Self) -> SFVoiceAnalytics?
+pub impl Eq for SFSpeechRecognitionMetadata
+pub impl Hash for SFSpeechRecognitionMetadata
+pub impl Show for SFSpeechRecognitionMetadata
+pub impl @Foundation.IsNSObject for SFSpeechRecognitionMetadata
+pub impl @Objc2Runtime.ObjCObject for SFSpeechRecognitionMetadata
+pub impl IsSFSpeechRecognitionMetadata for SFSpeechRecognitionMetadata
+
+pub struct SFSpeechRecognitionRequest(@Objc2Runtime.Object)
+pub fn SFSpeechRecognitionRequest::access_instance_variables_directly() -> Bool
+pub fn SFSpeechRecognitionRequest::adds_punctuation(Self) -> Bool
+pub fn SFSpeechRecognitionRequest::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SFSpeechRecognitionRequest::alloc() -> Self
+pub fn SFSpeechRecognitionRequest::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SFSpeechRecognitionRequest::as_object(Self) -> @Objc2Runtime.Object
+pub fn SFSpeechRecognitionRequest::as_sfspeechrecognitionrequest(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SFSpeechRecognitionRequest::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SFSpeechRecognitionRequest::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SFSpeechRecognitionRequest::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SFSpeechRecognitionRequest::cast(S) -> Self?
+pub fn SFSpeechRecognitionRequest::class() -> @Objc2Runtime.Class
+pub fn SFSpeechRecognitionRequest::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SFSpeechRecognitionRequest::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SFSpeechRecognitionRequest::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SFSpeechRecognitionRequest::contextual_strings(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SFSpeechRecognitionRequest::customized_language_model(Self) -> SFSpeechLanguageModelConfiguration?
+pub fn SFSpeechRecognitionRequest::debug_description() -> String?
+pub fn SFSpeechRecognitionRequest::description() -> String?
+pub fn SFSpeechRecognitionRequest::equal(Self, Self) -> Bool
+pub fn SFSpeechRecognitionRequest::from_object(@Objc2Runtime.Object) -> Self
+pub fn SFSpeechRecognitionRequest::hash() -> UInt64
+pub fn SFSpeechRecognitionRequest::hash_combine(Self, Hasher) -> Unit
+pub fn SFSpeechRecognitionRequest::init(Self) -> Self
+pub fn SFSpeechRecognitionRequest::initialize() -> Unit
+pub fn SFSpeechRecognitionRequest::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SFSpeechRecognitionRequest::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SFSpeechRecognitionRequest::interaction_identifier(Self) -> String?
+pub fn SFSpeechRecognitionRequest::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SFSpeechRecognitionRequest::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SFSpeechRecognitionRequest::load() -> Unit
+pub fn SFSpeechRecognitionRequest::new() -> Self
+pub fn SFSpeechRecognitionRequest::not_equal(Self, Self) -> Bool
+pub fn SFSpeechRecognitionRequest::output(Self, &Logger) -> Unit
+pub fn SFSpeechRecognitionRequest::requires_on_device_recognition(Self) -> Bool
+pub fn SFSpeechRecognitionRequest::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SFSpeechRecognitionRequest::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn SFSpeechRecognitionRequest::set_adds_punctuation(Self, Bool) -> Unit
+pub fn SFSpeechRecognitionRequest::set_contextual_strings(Self, @Foundation.NSArrayOf[@Foundation.NSString]) -> Unit
+pub fn SFSpeechRecognitionRequest::set_customized_language_model(Self, SFSpeechLanguageModelConfiguration?) -> Unit
+pub fn SFSpeechRecognitionRequest::set_interaction_identifier(Self, @Foundation.NSString?) -> Unit
+pub fn[S : @Foundation.ToNSString] SFSpeechRecognitionRequest::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SFSpeechRecognitionRequest::set_requires_on_device_recognition(Self, Bool) -> Unit
+pub fn SFSpeechRecognitionRequest::set_should_report_partial_results(Self, Bool) -> Unit
+pub fn SFSpeechRecognitionRequest::set_task_hint(Self, SFSpeechRecognitionTaskHint) -> Unit
+pub fn SFSpeechRecognitionRequest::set_version(Int64) -> Unit
+pub fn SFSpeechRecognitionRequest::should_report_partial_results(Self) -> Bool
+pub fn SFSpeechRecognitionRequest::static_class() -> @Objc2Runtime.Class?
+pub fn SFSpeechRecognitionRequest::superclass() -> @Objc2Runtime.Class
+pub fn SFSpeechRecognitionRequest::tap(Self, (Self) -> Unit) -> Self
+pub fn SFSpeechRecognitionRequest::task_hint(Self) -> SFSpeechRecognitionTaskHint
+pub fn SFSpeechRecognitionRequest::to_string(Self) -> String
+pub fn SFSpeechRecognitionRequest::use_stored_accessor() -> Bool
+pub fn SFSpeechRecognitionRequest::version() -> Int64
+pub impl Eq for SFSpeechRecognitionRequest
+pub impl Hash for SFSpeechRecognitionRequest
+pub impl Show for SFSpeechRecognitionRequest
+pub impl @Foundation.IsNSObject for SFSpeechRecognitionRequest
+pub impl @Objc2Runtime.ObjCObject for SFSpeechRecognitionRequest
+pub impl IsSFSpeechRecognitionRequest for SFSpeechRecognitionRequest
+
+pub struct SFSpeechRecognitionResult(@Objc2Runtime.Object)
+pub fn SFSpeechRecognitionResult::access_instance_variables_directly() -> Bool
+pub fn SFSpeechRecognitionResult::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SFSpeechRecognitionResult::alloc() -> Self
+pub fn SFSpeechRecognitionResult::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SFSpeechRecognitionResult::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn SFSpeechRecognitionResult::as_object(Self) -> @Objc2Runtime.Object
+pub fn SFSpeechRecognitionResult::as_sfspeechrecognitionresult(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SFSpeechRecognitionResult::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SFSpeechRecognitionResult::best_transcription(Self) -> SFTranscription
+pub fn SFSpeechRecognitionResult::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SFSpeechRecognitionResult::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SFSpeechRecognitionResult::cast(S) -> Self?
+pub fn SFSpeechRecognitionResult::class() -> @Objc2Runtime.Class
+pub fn SFSpeechRecognitionResult::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SFSpeechRecognitionResult::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SFSpeechRecognitionResult::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SFSpeechRecognitionResult::debug_description() -> String?
+pub fn SFSpeechRecognitionResult::description() -> String?
+pub fn SFSpeechRecognitionResult::equal(Self, Self) -> Bool
+pub fn SFSpeechRecognitionResult::from_object(@Objc2Runtime.Object) -> Self
+pub fn SFSpeechRecognitionResult::hash() -> UInt64
+pub fn SFSpeechRecognitionResult::hash_combine(Self, Hasher) -> Unit
+pub fn SFSpeechRecognitionResult::init(Self) -> Self
+pub fn SFSpeechRecognitionResult::initialize() -> Unit
+pub fn SFSpeechRecognitionResult::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SFSpeechRecognitionResult::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SFSpeechRecognitionResult::is_final(Self) -> Bool
+pub fn SFSpeechRecognitionResult::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SFSpeechRecognitionResult::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SFSpeechRecognitionResult::load() -> Unit
+pub fn SFSpeechRecognitionResult::new() -> Self
+pub fn SFSpeechRecognitionResult::not_equal(Self, Self) -> Bool
+pub fn SFSpeechRecognitionResult::output(Self, &Logger) -> Unit
+pub fn SFSpeechRecognitionResult::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SFSpeechRecognitionResult::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] SFSpeechRecognitionResult::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SFSpeechRecognitionResult::set_version(Int64) -> Unit
+pub fn SFSpeechRecognitionResult::speech_recognition_metadata(Self) -> SFSpeechRecognitionMetadata?
+pub fn SFSpeechRecognitionResult::static_class() -> @Objc2Runtime.Class?
+pub fn SFSpeechRecognitionResult::superclass() -> @Objc2Runtime.Class
+pub fn SFSpeechRecognitionResult::supports_secure_coding() -> Bool
+pub fn SFSpeechRecognitionResult::tap(Self, (Self) -> Unit) -> Self
+pub fn SFSpeechRecognitionResult::to_string(Self) -> String
+pub fn SFSpeechRecognitionResult::transcriptions(Self) -> @Foundation.NSArrayOf[SFTranscription]
+pub fn SFSpeechRecognitionResult::use_stored_accessor() -> Bool
+pub fn SFSpeechRecognitionResult::version() -> Int64
+pub impl Eq for SFSpeechRecognitionResult
+pub impl Hash for SFSpeechRecognitionResult
+pub impl Show for SFSpeechRecognitionResult
+pub impl @Foundation.IsNSObject for SFSpeechRecognitionResult
+pub impl @Objc2Runtime.ObjCObject for SFSpeechRecognitionResult
+pub impl IsSFSpeechRecognitionResult for SFSpeechRecognitionResult
+
+pub struct SFSpeechRecognitionTask(@Objc2Runtime.Object)
+pub fn SFSpeechRecognitionTask::access_instance_variables_directly() -> Bool
+pub fn SFSpeechRecognitionTask::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SFSpeechRecognitionTask::alloc() -> Self
+pub fn SFSpeechRecognitionTask::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SFSpeechRecognitionTask::as_object(Self) -> @Objc2Runtime.Object
+pub fn SFSpeechRecognitionTask::as_sfspeechrecognitiontask(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SFSpeechRecognitionTask::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SFSpeechRecognitionTask::cancel(Self) -> Unit
+pub fn SFSpeechRecognitionTask::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SFSpeechRecognitionTask::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SFSpeechRecognitionTask::cast(S) -> Self?
+pub fn SFSpeechRecognitionTask::class() -> @Objc2Runtime.Class
+pub fn SFSpeechRecognitionTask::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SFSpeechRecognitionTask::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SFSpeechRecognitionTask::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SFSpeechRecognitionTask::debug_description() -> String?
+pub fn SFSpeechRecognitionTask::description() -> String?
+pub fn SFSpeechRecognitionTask::equal(Self, Self) -> Bool
+pub fn SFSpeechRecognitionTask::error(Self) -> @Foundation.NSError?
+pub fn SFSpeechRecognitionTask::finish(Self) -> Unit
+pub fn SFSpeechRecognitionTask::from_object(@Objc2Runtime.Object) -> Self
+pub fn SFSpeechRecognitionTask::hash() -> UInt64
+pub fn SFSpeechRecognitionTask::hash_combine(Self, Hasher) -> Unit
+pub fn SFSpeechRecognitionTask::init(Self) -> Self
+pub fn SFSpeechRecognitionTask::initialize() -> Unit
+pub fn SFSpeechRecognitionTask::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SFSpeechRecognitionTask::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SFSpeechRecognitionTask::is_cancelled(Self) -> Bool
+pub fn SFSpeechRecognitionTask::is_finishing(Self) -> Bool
+pub fn SFSpeechRecognitionTask::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SFSpeechRecognitionTask::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SFSpeechRecognitionTask::load() -> Unit
+pub fn SFSpeechRecognitionTask::new() -> Self
+pub fn SFSpeechRecognitionTask::not_equal(Self, Self) -> Bool
+pub fn SFSpeechRecognitionTask::output(Self, &Logger) -> Unit
+pub fn SFSpeechRecognitionTask::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SFSpeechRecognitionTask::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] SFSpeechRecognitionTask::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SFSpeechRecognitionTask::set_version(Int64) -> Unit
+pub fn SFSpeechRecognitionTask::state(Self) -> SFSpeechRecognitionTaskState
+pub fn SFSpeechRecognitionTask::static_class() -> @Objc2Runtime.Class?
+pub fn SFSpeechRecognitionTask::superclass() -> @Objc2Runtime.Class
+pub fn SFSpeechRecognitionTask::tap(Self, (Self) -> Unit) -> Self
+pub fn SFSpeechRecognitionTask::to_string(Self) -> String
+pub fn SFSpeechRecognitionTask::use_stored_accessor() -> Bool
+pub fn SFSpeechRecognitionTask::version() -> Int64
+pub impl Eq for SFSpeechRecognitionTask
+pub impl Hash for SFSpeechRecognitionTask
+pub impl Show for SFSpeechRecognitionTask
+pub impl @Foundation.IsNSObject for SFSpeechRecognitionTask
+pub impl @Objc2Runtime.ObjCObject for SFSpeechRecognitionTask
+pub impl IsSFSpeechRecognitionTask for SFSpeechRecognitionTask
+
+pub struct SFSpeechRecognitionTaskDelegate(@Objc2Runtime.Object)
+pub fn SFSpeechRecognitionTaskDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SFSpeechRecognitionTaskDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn SFSpeechRecognitionTaskDelegate::as_sfspeechrecognitiontaskdelegate(Self) -> Self
+pub fn[S : @Objc2Runtime.ObjCObject] SFSpeechRecognitionTaskDelegate::cast(S) -> Self?
+pub fn SFSpeechRecognitionTaskDelegate::equal(Self, Self) -> Bool
+pub fn SFSpeechRecognitionTaskDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn SFSpeechRecognitionTaskDelegate::hash(Self) -> Int32
+pub fn SFSpeechRecognitionTaskDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn SFSpeechRecognitionTaskDelegate::not_equal(Self, Self) -> Bool
+pub fn SFSpeechRecognitionTaskDelegate::on_did_finish_recognition(@Objc2Runtime.ClassDecl, (Self, SFSpeechRecognitionTask, SFSpeechRecognitionResult) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn SFSpeechRecognitionTaskDelegate::on_did_finish_successfully(@Objc2Runtime.ClassDecl, (Self, SFSpeechRecognitionTask, Bool) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn SFSpeechRecognitionTaskDelegate::on_did_hypothesize_transcription(@Objc2Runtime.ClassDecl, (Self, SFSpeechRecognitionTask, SFTranscription) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn SFSpeechRecognitionTaskDelegate::on_did_process_audio_duration(@Objc2Runtime.ClassDecl, (Self, SFSpeechRecognitionTask, Double) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn SFSpeechRecognitionTaskDelegate::on_speech_recognition_did_detect_speech(@Objc2Runtime.ClassDecl, (Self, SFSpeechRecognitionTask) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn SFSpeechRecognitionTaskDelegate::on_speech_recognition_task_finished_reading_audio(@Objc2Runtime.ClassDecl, (Self, SFSpeechRecognitionTask) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn SFSpeechRecognitionTaskDelegate::on_speech_recognition_task_was_cancelled(@Objc2Runtime.ClassDecl, (Self, SFSpeechRecognitionTask) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn SFSpeechRecognitionTaskDelegate::output(Self, &Logger) -> Unit
+pub fn SFSpeechRecognitionTaskDelegate::speech_recognition_did_detect_speech(Self, SFSpeechRecognitionTask) -> Unit
+pub fn SFSpeechRecognitionTaskDelegate::speech_recognition_task_did_finish_recognition(Self, SFSpeechRecognitionTask, SFSpeechRecognitionResult) -> Unit
+pub fn SFSpeechRecognitionTaskDelegate::speech_recognition_task_did_finish_successfully(Self, SFSpeechRecognitionTask, Bool) -> Unit
+pub fn SFSpeechRecognitionTaskDelegate::speech_recognition_task_did_hypothesize_transcription(Self, SFSpeechRecognitionTask, SFTranscription) -> Unit
+pub fn SFSpeechRecognitionTaskDelegate::speech_recognition_task_did_process_audio_duration(Self, SFSpeechRecognitionTask, Double) -> Unit
+pub fn SFSpeechRecognitionTaskDelegate::speech_recognition_task_finished_reading_audio(Self, SFSpeechRecognitionTask) -> Unit
+pub fn SFSpeechRecognitionTaskDelegate::speech_recognition_task_was_cancelled(Self, SFSpeechRecognitionTask) -> Unit
+pub fn SFSpeechRecognitionTaskDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn SFSpeechRecognitionTaskDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn SFSpeechRecognitionTaskDelegate::to_string(Self) -> String
+pub impl Eq for SFSpeechRecognitionTaskDelegate
+pub impl Hash for SFSpeechRecognitionTaskDelegate
+pub impl Show for SFSpeechRecognitionTaskDelegate
+pub impl @Objc2Runtime.ObjCObject for SFSpeechRecognitionTaskDelegate
+pub impl IsSFSpeechRecognitionTaskDelegate for SFSpeechRecognitionTaskDelegate
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct SFSpeechRecognitionTaskHint(Int64)
+pub fn SFSpeechRecognitionTaskHint::compare(Self, Self) -> Int32
+pub fn SFSpeechRecognitionTaskHint::confirmation() -> Self
+pub fn SFSpeechRecognitionTaskHint::dictation() -> Self
+pub fn SFSpeechRecognitionTaskHint::equal(Self, Self) -> Bool
+pub fn SFSpeechRecognitionTaskHint::from_raw(Int64) -> Self
+pub fn SFSpeechRecognitionTaskHint::hash(Self) -> Int32
+pub fn SFSpeechRecognitionTaskHint::hash_combine(Self, Hasher) -> Unit
+pub fn SFSpeechRecognitionTaskHint::not_equal(Self, Self) -> Bool
+pub fn SFSpeechRecognitionTaskHint::op_ge(Self, Self) -> Bool
+pub fn SFSpeechRecognitionTaskHint::op_gt(Self, Self) -> Bool
+pub fn SFSpeechRecognitionTaskHint::op_le(Self, Self) -> Bool
+pub fn SFSpeechRecognitionTaskHint::op_lt(Self, Self) -> Bool
+pub fn SFSpeechRecognitionTaskHint::output(Self, &Logger) -> Unit
+pub fn SFSpeechRecognitionTaskHint::search() -> Self
+pub fn SFSpeechRecognitionTaskHint::to_raw(Self) -> Int64
+pub fn SFSpeechRecognitionTaskHint::to_repr(Self) -> @debug.Repr
+pub fn SFSpeechRecognitionTaskHint::to_string(Self) -> String
+pub fn SFSpeechRecognitionTaskHint::unspecified() -> Self
+pub impl Show for SFSpeechRecognitionTaskHint
+pub impl @Objc2Runtime.CEnum for SFSpeechRecognitionTaskHint
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct SFSpeechRecognitionTaskState(Int64)
+pub fn SFSpeechRecognitionTaskState::canceling() -> Self
+pub fn SFSpeechRecognitionTaskState::compare(Self, Self) -> Int32
+pub fn SFSpeechRecognitionTaskState::completed() -> Self
+pub fn SFSpeechRecognitionTaskState::equal(Self, Self) -> Bool
+pub fn SFSpeechRecognitionTaskState::finishing() -> Self
+pub fn SFSpeechRecognitionTaskState::from_raw(Int64) -> Self
+pub fn SFSpeechRecognitionTaskState::hash(Self) -> Int32
+pub fn SFSpeechRecognitionTaskState::hash_combine(Self, Hasher) -> Unit
+pub fn SFSpeechRecognitionTaskState::not_equal(Self, Self) -> Bool
+pub fn SFSpeechRecognitionTaskState::op_ge(Self, Self) -> Bool
+pub fn SFSpeechRecognitionTaskState::op_gt(Self, Self) -> Bool
+pub fn SFSpeechRecognitionTaskState::op_le(Self, Self) -> Bool
+pub fn SFSpeechRecognitionTaskState::op_lt(Self, Self) -> Bool
+pub fn SFSpeechRecognitionTaskState::output(Self, &Logger) -> Unit
+pub fn SFSpeechRecognitionTaskState::running() -> Self
+pub fn SFSpeechRecognitionTaskState::starting() -> Self
+pub fn SFSpeechRecognitionTaskState::to_raw(Self) -> Int64
+pub fn SFSpeechRecognitionTaskState::to_repr(Self) -> @debug.Repr
+pub fn SFSpeechRecognitionTaskState::to_string(Self) -> String
+pub impl Show for SFSpeechRecognitionTaskState
+pub impl @Objc2Runtime.CEnum for SFSpeechRecognitionTaskState
+
+pub struct SFSpeechRecognizer(@Objc2Runtime.Object)
+pub fn SFSpeechRecognizer::access_instance_variables_directly() -> Bool
+pub fn SFSpeechRecognizer::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SFSpeechRecognizer::alloc() -> Self
+pub fn SFSpeechRecognizer::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SFSpeechRecognizer::as_object(Self) -> @Objc2Runtime.Object
+pub fn SFSpeechRecognizer::as_sfspeechrecognizer(Self) -> Self
+pub fn SFSpeechRecognizer::authorization_status() -> SFSpeechRecognizerAuthorizationStatus
+pub fn[S : @Foundation.ToNSString] SFSpeechRecognizer::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SFSpeechRecognizer::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SFSpeechRecognizer::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SFSpeechRecognizer::cast(S) -> Self?
+pub fn SFSpeechRecognizer::class() -> @Objc2Runtime.Class
+pub fn SFSpeechRecognizer::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SFSpeechRecognizer::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SFSpeechRecognizer::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SFSpeechRecognizer::debug_description() -> String?
+pub fn SFSpeechRecognizer::default_task_hint(Self) -> SFSpeechRecognitionTaskHint
+pub fn SFSpeechRecognizer::delegate(Self) -> SFSpeechRecognizerDelegate?
+pub fn SFSpeechRecognizer::description() -> String?
+pub fn SFSpeechRecognizer::equal(Self, Self) -> Bool
+pub fn SFSpeechRecognizer::from_object(@Objc2Runtime.Object) -> Self
+pub fn SFSpeechRecognizer::hash() -> UInt64
+pub fn SFSpeechRecognizer::hash_combine(Self, Hasher) -> Unit
+pub fn SFSpeechRecognizer::init(Self) -> Self?
+pub fn SFSpeechRecognizer::init_with_locale(Self, @Foundation.NSLocale) -> Self?
+pub fn SFSpeechRecognizer::initialize() -> Unit
+pub fn SFSpeechRecognizer::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SFSpeechRecognizer::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SFSpeechRecognizer::is_available(Self) -> Bool
+pub fn SFSpeechRecognizer::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SFSpeechRecognizer::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SFSpeechRecognizer::load() -> Unit
+pub fn SFSpeechRecognizer::locale(Self) -> @Foundation.NSLocale
+pub fn SFSpeechRecognizer::new() -> Self
+pub fn SFSpeechRecognizer::new_with_locale(@Foundation.NSLocale) -> Self?
+pub fn SFSpeechRecognizer::not_equal(Self, Self) -> Bool
+pub fn SFSpeechRecognizer::output(Self, &Logger) -> Unit
+pub fn SFSpeechRecognizer::queue(Self) -> @Foundation.NSOperationQueue
+pub fn SFSpeechRecognizer::recognition_task_with_request_delegate(Self, SFSpeechRecognitionRequest, SFSpeechRecognitionTaskDelegate) -> SFSpeechRecognitionTask
+pub fn SFSpeechRecognizer::recognition_task_with_request_result_handler(Self, SFSpeechRecognitionRequest, (SFSpeechRecognitionResult?, @Objc2Runtime.CocoaError?) -> Unit) -> SFSpeechRecognitionTask
+pub fn SFSpeechRecognizer::recognition_task_with_request_result_handler_raw(Self, SFSpeechRecognitionRequest, @Objc2Runtime.Block) -> SFSpeechRecognitionTask
+pub fn SFSpeechRecognizer::request_authorization((SFSpeechRecognizerAuthorizationStatus) -> Unit) -> Unit
+pub fn SFSpeechRecognizer::request_authorization_raw(@Objc2Runtime.Block) -> Unit
+pub fn SFSpeechRecognizer::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SFSpeechRecognizer::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn SFSpeechRecognizer::set_default_task_hint(Self, SFSpeechRecognitionTaskHint) -> Unit
+pub fn SFSpeechRecognizer::set_delegate(Self, SFSpeechRecognizerDelegate?) -> Unit
+pub fn[S : @Foundation.ToNSString] SFSpeechRecognizer::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SFSpeechRecognizer::set_queue(Self, @Foundation.NSOperationQueue) -> Unit
+pub fn SFSpeechRecognizer::set_supports_on_device_recognition(Self, Bool) -> Unit
+pub fn SFSpeechRecognizer::set_version(Int64) -> Unit
+pub fn SFSpeechRecognizer::static_class() -> @Objc2Runtime.Class?
+pub fn SFSpeechRecognizer::superclass() -> @Objc2Runtime.Class
+pub fn SFSpeechRecognizer::supported_locales() -> @Foundation.NSSetOf[@Foundation.NSLocale]
+pub fn SFSpeechRecognizer::supports_on_device_recognition(Self) -> Bool
+pub fn SFSpeechRecognizer::tap(Self, (Self) -> Unit) -> Self
+pub fn SFSpeechRecognizer::to_string(Self) -> String
+pub fn SFSpeechRecognizer::use_stored_accessor() -> Bool
+pub fn SFSpeechRecognizer::version() -> Int64
+pub impl Eq for SFSpeechRecognizer
+pub impl Hash for SFSpeechRecognizer
+pub impl Show for SFSpeechRecognizer
+pub impl @Foundation.IsNSObject for SFSpeechRecognizer
+pub impl @Objc2Runtime.ObjCObject for SFSpeechRecognizer
+pub impl IsSFSpeechRecognizer for SFSpeechRecognizer
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct SFSpeechRecognizerAuthorizationStatus(Int64)
+pub fn SFSpeechRecognizerAuthorizationStatus::authorized() -> Self
+pub fn SFSpeechRecognizerAuthorizationStatus::compare(Self, Self) -> Int32
+pub fn SFSpeechRecognizerAuthorizationStatus::denied() -> Self
+pub fn SFSpeechRecognizerAuthorizationStatus::equal(Self, Self) -> Bool
+pub fn SFSpeechRecognizerAuthorizationStatus::from_raw(Int64) -> Self
+pub fn SFSpeechRecognizerAuthorizationStatus::hash(Self) -> Int32
+pub fn SFSpeechRecognizerAuthorizationStatus::hash_combine(Self, Hasher) -> Unit
+pub fn SFSpeechRecognizerAuthorizationStatus::not_determined() -> Self
+pub fn SFSpeechRecognizerAuthorizationStatus::not_equal(Self, Self) -> Bool
+pub fn SFSpeechRecognizerAuthorizationStatus::op_ge(Self, Self) -> Bool
+pub fn SFSpeechRecognizerAuthorizationStatus::op_gt(Self, Self) -> Bool
+pub fn SFSpeechRecognizerAuthorizationStatus::op_le(Self, Self) -> Bool
+pub fn SFSpeechRecognizerAuthorizationStatus::op_lt(Self, Self) -> Bool
+pub fn SFSpeechRecognizerAuthorizationStatus::output(Self, &Logger) -> Unit
+pub fn SFSpeechRecognizerAuthorizationStatus::restricted() -> Self
+pub fn SFSpeechRecognizerAuthorizationStatus::to_raw(Self) -> Int64
+pub fn SFSpeechRecognizerAuthorizationStatus::to_repr(Self) -> @debug.Repr
+pub fn SFSpeechRecognizerAuthorizationStatus::to_string(Self) -> String
+pub impl Show for SFSpeechRecognizerAuthorizationStatus
+pub impl @Objc2Runtime.CEnum for SFSpeechRecognizerAuthorizationStatus
+
+pub struct SFSpeechRecognizerDelegate(@Objc2Runtime.Object)
+pub fn SFSpeechRecognizerDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SFSpeechRecognizerDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn SFSpeechRecognizerDelegate::as_sfspeechrecognizerdelegate(Self) -> Self
+pub fn[S : @Objc2Runtime.ObjCObject] SFSpeechRecognizerDelegate::cast(S) -> Self?
+pub fn SFSpeechRecognizerDelegate::equal(Self, Self) -> Bool
+pub fn SFSpeechRecognizerDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn SFSpeechRecognizerDelegate::hash(Self) -> Int32
+pub fn SFSpeechRecognizerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn SFSpeechRecognizerDelegate::not_equal(Self, Self) -> Bool
+pub fn SFSpeechRecognizerDelegate::on_availability_did_change(@Objc2Runtime.ClassDecl, (Self, SFSpeechRecognizer, Bool) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn SFSpeechRecognizerDelegate::output(Self, &Logger) -> Unit
+pub fn SFSpeechRecognizerDelegate::speech_recognizer(Self, SFSpeechRecognizer, availability_did_change~ : Bool) -> Unit
+pub fn SFSpeechRecognizerDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn SFSpeechRecognizerDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn SFSpeechRecognizerDelegate::to_string(Self) -> String
+pub impl Eq for SFSpeechRecognizerDelegate
+pub impl Hash for SFSpeechRecognizerDelegate
+pub impl Show for SFSpeechRecognizerDelegate
+pub impl @Objc2Runtime.ObjCObject for SFSpeechRecognizerDelegate
+pub impl IsSFSpeechRecognizerDelegate for SFSpeechRecognizerDelegate
+
+pub struct SFSpeechURLRecognitionRequest(@Objc2Runtime.Object)
+pub fn SFSpeechURLRecognitionRequest::access_instance_variables_directly() -> Bool
+pub fn SFSpeechURLRecognitionRequest::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SFSpeechURLRecognitionRequest::alloc() -> Self
+pub fn SFSpeechURLRecognitionRequest::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SFSpeechURLRecognitionRequest::as_object(Self) -> @Objc2Runtime.Object
+pub fn SFSpeechURLRecognitionRequest::as_sfspeechrecognitionrequest(Self) -> SFSpeechRecognitionRequest
+pub fn SFSpeechURLRecognitionRequest::as_sfspeechurlrecognitionrequest(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SFSpeechURLRecognitionRequest::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SFSpeechURLRecognitionRequest::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SFSpeechURLRecognitionRequest::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SFSpeechURLRecognitionRequest::cast(S) -> Self?
+pub fn SFSpeechURLRecognitionRequest::class() -> @Objc2Runtime.Class
+pub fn SFSpeechURLRecognitionRequest::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SFSpeechURLRecognitionRequest::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SFSpeechURLRecognitionRequest::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SFSpeechURLRecognitionRequest::debug_description() -> String?
+pub fn SFSpeechURLRecognitionRequest::description() -> String?
+pub fn SFSpeechURLRecognitionRequest::equal(Self, Self) -> Bool
+pub fn SFSpeechURLRecognitionRequest::from_object(@Objc2Runtime.Object) -> Self
+pub fn SFSpeechURLRecognitionRequest::hash() -> UInt64
+pub fn SFSpeechURLRecognitionRequest::hash_combine(Self, Hasher) -> Unit
+pub fn SFSpeechURLRecognitionRequest::init_with_url(Self, @Foundation.NSURL) -> Self
+pub fn SFSpeechURLRecognitionRequest::initialize() -> Unit
+pub fn SFSpeechURLRecognitionRequest::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SFSpeechURLRecognitionRequest::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SFSpeechURLRecognitionRequest::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SFSpeechURLRecognitionRequest::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SFSpeechURLRecognitionRequest::load() -> Unit
+pub fn SFSpeechURLRecognitionRequest::new() -> Self
+pub fn SFSpeechURLRecognitionRequest::new_with_url(@Foundation.NSURL) -> Self
+pub fn SFSpeechURLRecognitionRequest::not_equal(Self, Self) -> Bool
+pub fn SFSpeechURLRecognitionRequest::output(Self, &Logger) -> Unit
+pub fn SFSpeechURLRecognitionRequest::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SFSpeechURLRecognitionRequest::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] SFSpeechURLRecognitionRequest::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SFSpeechURLRecognitionRequest::set_version(Int64) -> Unit
+pub fn SFSpeechURLRecognitionRequest::static_class() -> @Objc2Runtime.Class?
+pub fn SFSpeechURLRecognitionRequest::superclass() -> @Objc2Runtime.Class
+pub fn SFSpeechURLRecognitionRequest::tap(Self, (Self) -> Unit) -> Self
+pub fn SFSpeechURLRecognitionRequest::to_string(Self) -> String
+pub fn SFSpeechURLRecognitionRequest::url(Self) -> @Foundation.NSURL
+pub fn SFSpeechURLRecognitionRequest::use_stored_accessor() -> Bool
+pub fn SFSpeechURLRecognitionRequest::version() -> Int64
+pub impl Eq for SFSpeechURLRecognitionRequest
+pub impl Hash for SFSpeechURLRecognitionRequest
+pub impl Show for SFSpeechURLRecognitionRequest
+pub impl @Foundation.IsNSObject for SFSpeechURLRecognitionRequest
+pub impl @Objc2Runtime.ObjCObject for SFSpeechURLRecognitionRequest
+pub impl IsSFSpeechRecognitionRequest for SFSpeechURLRecognitionRequest
+pub impl IsSFSpeechURLRecognitionRequest for SFSpeechURLRecognitionRequest
+
+pub struct SFTranscription(@Objc2Runtime.Object)
+pub fn SFTranscription::access_instance_variables_directly() -> Bool
+pub fn SFTranscription::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SFTranscription::alloc() -> Self
+pub fn SFTranscription::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SFTranscription::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn SFTranscription::as_object(Self) -> @Objc2Runtime.Object
+pub fn SFTranscription::as_sftranscription(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SFTranscription::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SFTranscription::average_pause_duration(Self) -> Double
+pub fn SFTranscription::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SFTranscription::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SFTranscription::cast(S) -> Self?
+pub fn SFTranscription::class() -> @Objc2Runtime.Class
+pub fn SFTranscription::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SFTranscription::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SFTranscription::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SFTranscription::debug_description() -> String?
+pub fn SFTranscription::description() -> String?
+pub fn SFTranscription::equal(Self, Self) -> Bool
+pub fn SFTranscription::formatted_string(Self) -> String
+pub fn SFTranscription::from_object(@Objc2Runtime.Object) -> Self
+pub fn SFTranscription::hash() -> UInt64
+pub fn SFTranscription::hash_combine(Self, Hasher) -> Unit
+pub fn SFTranscription::init(Self) -> Self
+pub fn SFTranscription::initialize() -> Unit
+pub fn SFTranscription::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SFTranscription::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SFTranscription::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SFTranscription::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SFTranscription::load() -> Unit
+pub fn SFTranscription::new() -> Self
+pub fn SFTranscription::not_equal(Self, Self) -> Bool
+pub fn SFTranscription::output(Self, &Logger) -> Unit
+pub fn SFTranscription::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SFTranscription::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn SFTranscription::segments(Self) -> @Foundation.NSArrayOf[SFTranscriptionSegment]
+pub fn[S : @Foundation.ToNSString] SFTranscription::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SFTranscription::set_version(Int64) -> Unit
+pub fn SFTranscription::speaking_rate(Self) -> Double
+pub fn SFTranscription::static_class() -> @Objc2Runtime.Class?
+pub fn SFTranscription::superclass() -> @Objc2Runtime.Class
+pub fn SFTranscription::supports_secure_coding() -> Bool
+pub fn SFTranscription::tap(Self, (Self) -> Unit) -> Self
+pub fn SFTranscription::to_string(Self) -> String
+pub fn SFTranscription::use_stored_accessor() -> Bool
+pub fn SFTranscription::version() -> Int64
+pub impl Eq for SFTranscription
+pub impl Hash for SFTranscription
+pub impl Show for SFTranscription
+pub impl @Foundation.IsNSObject for SFTranscription
+pub impl @Objc2Runtime.ObjCObject for SFTranscription
+pub impl IsSFTranscription for SFTranscription
+
+pub struct SFTranscriptionSegment(@Objc2Runtime.Object)
+pub fn SFTranscriptionSegment::access_instance_variables_directly() -> Bool
+pub fn SFTranscriptionSegment::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SFTranscriptionSegment::alloc() -> Self
+pub fn SFTranscriptionSegment::alternative_substrings(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SFTranscriptionSegment::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SFTranscriptionSegment::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn SFTranscriptionSegment::as_object(Self) -> @Objc2Runtime.Object
+pub fn SFTranscriptionSegment::as_sftranscriptionsegment(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SFTranscriptionSegment::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SFTranscriptionSegment::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SFTranscriptionSegment::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SFTranscriptionSegment::cast(S) -> Self?
+pub fn SFTranscriptionSegment::class() -> @Objc2Runtime.Class
+pub fn SFTranscriptionSegment::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SFTranscriptionSegment::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SFTranscriptionSegment::confidence(Self) -> Double
+pub fn SFTranscriptionSegment::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SFTranscriptionSegment::debug_description() -> String?
+pub fn SFTranscriptionSegment::description() -> String?
+pub fn SFTranscriptionSegment::duration(Self) -> Double
+pub fn SFTranscriptionSegment::equal(Self, Self) -> Bool
+pub fn SFTranscriptionSegment::from_object(@Objc2Runtime.Object) -> Self
+pub fn SFTranscriptionSegment::hash() -> UInt64
+pub fn SFTranscriptionSegment::hash_combine(Self, Hasher) -> Unit
+pub fn SFTranscriptionSegment::init(Self) -> Self
+pub fn SFTranscriptionSegment::initialize() -> Unit
+pub fn SFTranscriptionSegment::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SFTranscriptionSegment::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SFTranscriptionSegment::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] SFTranscriptionSegment::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SFTranscriptionSegment::load() -> Unit
+pub fn SFTranscriptionSegment::new() -> Self
+pub fn SFTranscriptionSegment::not_equal(Self, Self) -> Bool
+pub fn SFTranscriptionSegment::output(Self, &Logger) -> Unit
+pub fn SFTranscriptionSegment::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SFTranscriptionSegment::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] SFTranscriptionSegment::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SFTranscriptionSegment::set_version(Int64) -> Unit
+pub fn SFTranscriptionSegment::static_class() -> @Objc2Runtime.Class?
+pub fn SFTranscriptionSegment::substring(Self) -> String
+pub fn SFTranscriptionSegment::substring_range(Self) -> @Foundation.NSRange
+pub fn SFTranscriptionSegment::superclass() -> @Objc2Runtime.Class
+pub fn SFTranscriptionSegment::supports_secure_coding() -> Bool
+pub fn SFTranscriptionSegment::tap(Self, (Self) -> Unit) -> Self
+pub fn SFTranscriptionSegment::timestamp(Self) -> Double
+pub fn SFTranscriptionSegment::to_string(Self) -> String
+pub fn SFTranscriptionSegment::use_stored_accessor() -> Bool
+pub fn SFTranscriptionSegment::version() -> Int64
+pub fn SFTranscriptionSegment::voice_analytics(Self) -> SFVoiceAnalytics?
+pub impl Eq for SFTranscriptionSegment
+pub impl Hash for SFTranscriptionSegment
+pub impl Show for SFTranscriptionSegment
+pub impl @Foundation.IsNSObject for SFTranscriptionSegment
+pub impl @Objc2Runtime.ObjCObject for SFTranscriptionSegment
+pub impl IsSFTranscriptionSegment for SFTranscriptionSegment
+
+pub struct SFVoiceAnalytics(@Objc2Runtime.Object)
+pub fn SFVoiceAnalytics::access_instance_variables_directly() -> Bool
+pub fn SFVoiceAnalytics::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn SFVoiceAnalytics::alloc() -> Self
+pub fn SFVoiceAnalytics::as_nsobject(Self) -> @Foundation.NSObject
+pub fn SFVoiceAnalytics::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn SFVoiceAnalytics::as_object(Self) -> @Objc2Runtime.Object
+pub fn SFVoiceAnalytics::as_sfvoiceanalytics(Self) -> Self
+pub fn[S : @Foundation.ToNSString] SFVoiceAnalytics::automatically_notifies_observers_for_key(S) -> Bool
+pub fn SFVoiceAnalytics::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn SFVoiceAnalytics::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] SFVoiceAnalytics::cast(S) -> Self?
+pub fn SFVoiceAnalytics::class() -> @Objc2Runtime.Class
+pub fn SFVoiceAnalytics::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn SFVoiceAnalytics::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn SFVoiceAnalytics::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn SFVoiceAnalytics::debug_description() -> String?
+pub fn SFVoiceAnalytics::description() -> String?
+pub fn SFVoiceAnalytics::equal(Self, Self) -> Bool
+pub fn SFVoiceAnalytics::from_object(@Objc2Runtime.Object) -> Self
+pub fn SFVoiceAnalytics::hash() -> UInt64
+pub fn SFVoiceAnalytics::hash_combine(Self, Hasher) -> Unit
+pub fn SFVoiceAnalytics::init(Self) -> Self
+pub fn SFVoiceAnalytics::initialize() -> Unit
+pub fn SFVoiceAnalytics::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn SFVoiceAnalytics::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn SFVoiceAnalytics::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn SFVoiceAnalytics::jitter(Self) -> SFAcousticFeature
+pub fn[S : @Foundation.ToNSString] SFVoiceAnalytics::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn SFVoiceAnalytics::load() -> Unit
+pub fn SFVoiceAnalytics::new() -> Self
+pub fn SFVoiceAnalytics::not_equal(Self, Self) -> Bool
+pub fn SFVoiceAnalytics::output(Self, &Logger) -> Unit
+pub fn SFVoiceAnalytics::pitch(Self) -> SFAcousticFeature
+pub fn SFVoiceAnalytics::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn SFVoiceAnalytics::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] SFVoiceAnalytics::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn SFVoiceAnalytics::set_version(Int64) -> Unit
+pub fn SFVoiceAnalytics::shimmer(Self) -> SFAcousticFeature
+pub fn SFVoiceAnalytics::static_class() -> @Objc2Runtime.Class?
+pub fn SFVoiceAnalytics::superclass() -> @Objc2Runtime.Class
+pub fn SFVoiceAnalytics::supports_secure_coding() -> Bool
+pub fn SFVoiceAnalytics::tap(Self, (Self) -> Unit) -> Self
+pub fn SFVoiceAnalytics::to_string(Self) -> String
+pub fn SFVoiceAnalytics::use_stored_accessor() -> Bool
+pub fn SFVoiceAnalytics::version() -> Int64
+pub fn SFVoiceAnalytics::voicing(Self) -> SFAcousticFeature
+pub impl Eq for SFVoiceAnalytics
+pub impl Hash for SFVoiceAnalytics
+pub impl Show for SFVoiceAnalytics
+pub impl @Foundation.IsNSObject for SFVoiceAnalytics
+pub impl @Objc2Runtime.ObjCObject for SFVoiceAnalytics
+pub impl IsSFVoiceAnalytics for SFVoiceAnalytics
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsSFAcousticFeature {
+  fn as_sfacousticfeature(Self) -> SFAcousticFeature
+}
+
+pub(open) trait IsSFSpeechAudioBufferRecognitionRequest {
+  fn as_sfspeechaudiobufferrecognitionrequest(Self) -> SFSpeechAudioBufferRecognitionRequest
+}
+
+pub(open) trait IsSFSpeechLanguageModel {
+  fn as_sfspeechlanguagemodel(Self) -> SFSpeechLanguageModel
+}
+
+pub(open) trait IsSFSpeechLanguageModelConfiguration {
+  fn as_sfspeechlanguagemodelconfiguration(Self) -> SFSpeechLanguageModelConfiguration
+}
+
+pub(open) trait IsSFSpeechRecognitionMetadata {
+  fn as_sfspeechrecognitionmetadata(Self) -> SFSpeechRecognitionMetadata
+}
+
+pub(open) trait IsSFSpeechRecognitionRequest {
+  fn as_sfspeechrecognitionrequest(Self) -> SFSpeechRecognitionRequest
+}
+
+pub(open) trait IsSFSpeechRecognitionResult {
+  fn as_sfspeechrecognitionresult(Self) -> SFSpeechRecognitionResult
+}
+
+pub(open) trait IsSFSpeechRecognitionTask {
+  fn as_sfspeechrecognitiontask(Self) -> SFSpeechRecognitionTask
+}
+
+pub(open) trait IsSFSpeechRecognitionTaskDelegate {
+  fn as_sfspeechrecognitiontaskdelegate(Self) -> SFSpeechRecognitionTaskDelegate
+}
+
+pub(open) trait IsSFSpeechRecognizer {
+  fn as_sfspeechrecognizer(Self) -> SFSpeechRecognizer
+}
+
+pub(open) trait IsSFSpeechRecognizerDelegate {
+  fn as_sfspeechrecognizerdelegate(Self) -> SFSpeechRecognizerDelegate
+}
+
+pub(open) trait IsSFSpeechURLRecognitionRequest {
+  fn as_sfspeechurlrecognitionrequest(Self) -> SFSpeechURLRecognitionRequest
+}
+
+pub(open) trait IsSFTranscription {
+  fn as_sftranscription(Self) -> SFTranscription
+}
+
+pub(open) trait IsSFTranscriptionSegment {
+  fn as_sftranscriptionsegment(Self) -> SFTranscriptionSegment
+}
+
+pub(open) trait IsSFVoiceAnalytics {
+  fn as_sfvoiceanalytics(Self) -> SFVoiceAnalytics
+}

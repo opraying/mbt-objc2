@@ -1,0 +1,1622 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/CoreSpotlight"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/ref",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Objc2Runtime",
+  "opraying/objc2/UniformTypeIdentifiers",
+}
+
+// Values
+pub const CSIndexErrorCodeIndexUnavailableError : Int64 = -1000
+
+pub const CSIndexErrorCodeIndexingUnsupported : Int64 = -1005
+
+pub const CSIndexErrorCodeInvalidClientStateError : Int64 = -1002
+
+pub const CSIndexErrorCodeInvalidItemError : Int64 = -1001
+
+pub const CSIndexErrorCodeMismatchedClientState : Int64 = -1006
+
+pub const CSIndexErrorCodeQuotaExceeded : Int64 = -1004
+
+pub const CSIndexErrorCodeRemoteConnectionError : Int64 = -1003
+
+pub const CSIndexErrorCodeUnknownError : Int64 = -1
+
+pub const CSSearchQueryErrorCodeCancelled : Int64 = -2003
+
+pub const CSSearchQueryErrorCodeIndexUnreachable : Int64 = -2001
+
+pub const CSSearchQueryErrorCodeInvalidQuery : Int64 = -2002
+
+pub const CSSearchQueryErrorCodeUnknown : Int64 = -2000
+
+pub const CSSuggestionKindCustom : Int64 = 1
+
+pub const CSSuggestionKindDefault : Int64 = 2
+
+pub const CSSuggestionKindNone : Int64 = 0
+
+pub const CSUserInteractionDefault : Int64 = 0
+
+pub const CSUserInteractionFocus : Int64 = 1
+
+pub const CSUserInteractionSelect : Int64 = 0
+
+pub const CoreSpotlightAPIVersion : Int64 = 40
+
+pub fn core_spotlight_version_number() -> Double
+
+pub fn core_spotlight_version_string() -> Bytes
+
+pub fn cs_action_identifier() -> String?
+
+pub fn cs_index_error_domain() -> String?
+
+pub fn cs_mailbox_archive() -> String?
+
+pub fn cs_mailbox_drafts() -> String?
+
+pub fn cs_mailbox_inbox() -> String?
+
+pub fn cs_mailbox_junk() -> String?
+
+pub fn cs_mailbox_sent() -> String?
+
+pub fn cs_mailbox_trash() -> String?
+
+pub fn cs_query_continuation_action_type() -> String?
+
+pub fn cs_search_query_error_domain() -> String?
+
+pub fn cs_search_query_string() -> String?
+
+pub fn cs_searchable_item_action_type() -> String?
+
+pub fn cs_searchable_item_activity_identifier() -> String?
+
+pub fn cs_suggestion_highlight_attribute_name() -> String?
+
+pub fn ns_user_activity_content_attribute_set(@Foundation.NSUserActivity) -> CSSearchableItemAttributeSet?
+
+pub fn ns_user_activity_set_content_attribute_set(@Foundation.NSUserActivity, CSSearchableItemAttributeSet?) -> Unit
+
+// Errors
+
+// Types and methods
+pub struct CSCustomAttributeKey(@Objc2Runtime.Object)
+pub fn CSCustomAttributeKey::access_instance_variables_directly() -> Bool
+pub fn CSCustomAttributeKey::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CSCustomAttributeKey::alloc() -> Self
+pub fn CSCustomAttributeKey::as_cscustomattributekey(Self) -> Self
+pub fn CSCustomAttributeKey::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CSCustomAttributeKey::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CSCustomAttributeKey::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CSCustomAttributeKey::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CSCustomAttributeKey::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CSCustomAttributeKey::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CSCustomAttributeKey::cast(S) -> Self?
+pub fn CSCustomAttributeKey::class() -> @Objc2Runtime.Class
+pub fn CSCustomAttributeKey::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CSCustomAttributeKey::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CSCustomAttributeKey::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CSCustomAttributeKey::debug_description() -> String?
+pub fn CSCustomAttributeKey::description() -> String?
+pub fn CSCustomAttributeKey::equal(Self, Self) -> Bool
+pub fn CSCustomAttributeKey::from_object(@Objc2Runtime.Object) -> Self
+pub fn CSCustomAttributeKey::hash() -> UInt64
+pub fn CSCustomAttributeKey::hash_combine(Self, Hasher) -> Unit
+pub fn[S : @Foundation.ToNSString] CSCustomAttributeKey::init_with_key_name(Self, S) -> Self?
+pub fn[S : @Foundation.ToNSString] CSCustomAttributeKey::init_with_key_name_searchable(Self, S, Bool, searchable_by_default~ : Bool, unique~ : Bool, multi_valued~ : Bool) -> Self?
+pub fn CSCustomAttributeKey::initialize() -> Unit
+pub fn CSCustomAttributeKey::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CSCustomAttributeKey::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CSCustomAttributeKey::is_multi_valued(Self) -> Bool
+pub fn CSCustomAttributeKey::is_searchable(Self) -> Bool
+pub fn CSCustomAttributeKey::is_searchable_by_default(Self) -> Bool
+pub fn CSCustomAttributeKey::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn CSCustomAttributeKey::is_unique(Self) -> Bool
+pub fn CSCustomAttributeKey::key_name(Self) -> String
+pub fn[S : @Foundation.ToNSString] CSCustomAttributeKey::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CSCustomAttributeKey::load() -> Unit
+pub fn CSCustomAttributeKey::new() -> Self
+pub fn[S : @Foundation.ToNSString] CSCustomAttributeKey::new_with_key_name(S) -> Self?
+pub fn[S : @Foundation.ToNSString] CSCustomAttributeKey::new_with_key_name_searchable(S, Bool, searchable_by_default~ : Bool, unique~ : Bool, multi_valued~ : Bool) -> Self?
+pub fn CSCustomAttributeKey::not_equal(Self, Self) -> Bool
+pub fn CSCustomAttributeKey::output(Self, &Logger) -> Unit
+pub fn CSCustomAttributeKey::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CSCustomAttributeKey::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CSCustomAttributeKey::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CSCustomAttributeKey::set_version(Int64) -> Unit
+pub fn CSCustomAttributeKey::static_class() -> @Objc2Runtime.Class?
+pub fn CSCustomAttributeKey::superclass() -> @Objc2Runtime.Class
+pub fn CSCustomAttributeKey::supports_secure_coding() -> Bool
+pub fn CSCustomAttributeKey::tap(Self, (Self) -> Unit) -> Self
+pub fn CSCustomAttributeKey::to_string(Self) -> String
+pub fn CSCustomAttributeKey::use_stored_accessor() -> Bool
+pub fn CSCustomAttributeKey::version() -> Int64
+pub impl Eq for CSCustomAttributeKey
+pub impl Hash for CSCustomAttributeKey
+pub impl Show for CSCustomAttributeKey
+pub impl IsCSCustomAttributeKey for CSCustomAttributeKey
+pub impl @Foundation.IsNSObject for CSCustomAttributeKey
+pub impl @Objc2Runtime.ObjCObject for CSCustomAttributeKey
+
+pub struct CSImportExtension(@Objc2Runtime.Object)
+pub fn CSImportExtension::access_instance_variables_directly() -> Bool
+pub fn CSImportExtension::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CSImportExtension::alloc() -> Self
+pub fn CSImportExtension::as_csimportextension(Self) -> Self
+pub fn CSImportExtension::as_nsextensionrequesthandling(Self) -> @Foundation.NSExtensionRequestHandling
+pub fn CSImportExtension::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CSImportExtension::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CSImportExtension::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CSImportExtension::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CSImportExtension::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CSImportExtension::cast(S) -> Self?
+pub fn CSImportExtension::class() -> @Objc2Runtime.Class
+pub fn CSImportExtension::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CSImportExtension::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CSImportExtension::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CSImportExtension::debug_description() -> String?
+pub fn CSImportExtension::description() -> String?
+pub fn CSImportExtension::equal(Self, Self) -> Bool
+pub fn CSImportExtension::from_object(@Objc2Runtime.Object) -> Self
+pub fn CSImportExtension::hash() -> UInt64
+pub fn CSImportExtension::hash_combine(Self, Hasher) -> Unit
+pub fn CSImportExtension::init(Self) -> Self
+pub fn CSImportExtension::initialize() -> Unit
+pub fn CSImportExtension::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CSImportExtension::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CSImportExtension::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CSImportExtension::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CSImportExtension::load() -> Unit
+pub fn CSImportExtension::new() -> Self
+pub fn CSImportExtension::not_equal(Self, Self) -> Bool
+pub fn CSImportExtension::output(Self, &Logger) -> Unit
+pub fn CSImportExtension::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CSImportExtension::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CSImportExtension::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CSImportExtension::set_version(Int64) -> Unit
+pub fn CSImportExtension::static_class() -> @Objc2Runtime.Class?
+pub fn CSImportExtension::superclass() -> @Objc2Runtime.Class
+pub fn CSImportExtension::tap(Self, (Self) -> Unit) -> Self
+pub fn CSImportExtension::to_string(Self) -> String
+pub fn CSImportExtension::update_attributes(Self, CSSearchableItemAttributeSet, for_file_at_url~ : @Foundation.NSURL) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CSImportExtension::use_stored_accessor() -> Bool
+pub fn CSImportExtension::version() -> Int64
+pub impl Eq for CSImportExtension
+pub impl Hash for CSImportExtension
+pub impl Show for CSImportExtension
+pub impl IsCSImportExtension for CSImportExtension
+pub impl @Foundation.IsNSObject for CSImportExtension
+pub impl @Objc2Runtime.ObjCObject for CSImportExtension
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CSIndexErrorCode(Int64)
+pub fn CSIndexErrorCode::compare(Self, Self) -> Int32
+pub fn CSIndexErrorCode::equal(Self, Self) -> Bool
+pub fn CSIndexErrorCode::from_raw(Int64) -> Self
+pub fn CSIndexErrorCode::hash(Self) -> Int32
+pub fn CSIndexErrorCode::hash_combine(Self, Hasher) -> Unit
+pub fn CSIndexErrorCode::index_unavailable_error() -> Self
+pub fn CSIndexErrorCode::indexing_unsupported() -> Self
+pub fn CSIndexErrorCode::invalid_client_state_error() -> Self
+pub fn CSIndexErrorCode::invalid_item_error() -> Self
+pub fn CSIndexErrorCode::mismatched_client_state() -> Self
+pub fn CSIndexErrorCode::not_equal(Self, Self) -> Bool
+pub fn CSIndexErrorCode::op_ge(Self, Self) -> Bool
+pub fn CSIndexErrorCode::op_gt(Self, Self) -> Bool
+pub fn CSIndexErrorCode::op_le(Self, Self) -> Bool
+pub fn CSIndexErrorCode::op_lt(Self, Self) -> Bool
+pub fn CSIndexErrorCode::output(Self, &Logger) -> Unit
+pub fn CSIndexErrorCode::quota_exceeded() -> Self
+pub fn CSIndexErrorCode::remote_connection_error() -> Self
+pub fn CSIndexErrorCode::to_raw(Self) -> Int64
+pub fn CSIndexErrorCode::to_repr(Self) -> @debug.Repr
+pub fn CSIndexErrorCode::to_string(Self) -> String
+pub fn CSIndexErrorCode::unknown_error() -> Self
+pub impl Show for CSIndexErrorCode
+pub impl @Objc2Runtime.CEnum for CSIndexErrorCode
+
+pub struct CSIndexExtensionRequestHandler(@Objc2Runtime.Object)
+pub fn CSIndexExtensionRequestHandler::access_instance_variables_directly() -> Bool
+pub fn CSIndexExtensionRequestHandler::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CSIndexExtensionRequestHandler::alloc() -> Self
+pub fn CSIndexExtensionRequestHandler::as_csindexextensionrequesthandler(Self) -> Self
+pub fn CSIndexExtensionRequestHandler::as_cssearchableindexdelegate(Self) -> CSSearchableIndexDelegate
+pub fn CSIndexExtensionRequestHandler::as_nsextensionrequesthandling(Self) -> @Foundation.NSExtensionRequestHandling
+pub fn CSIndexExtensionRequestHandler::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CSIndexExtensionRequestHandler::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CSIndexExtensionRequestHandler::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CSIndexExtensionRequestHandler::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CSIndexExtensionRequestHandler::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CSIndexExtensionRequestHandler::cast(S) -> Self?
+pub fn CSIndexExtensionRequestHandler::class() -> @Objc2Runtime.Class
+pub fn CSIndexExtensionRequestHandler::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CSIndexExtensionRequestHandler::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CSIndexExtensionRequestHandler::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CSIndexExtensionRequestHandler::debug_description() -> String?
+pub fn CSIndexExtensionRequestHandler::description() -> String?
+pub fn CSIndexExtensionRequestHandler::equal(Self, Self) -> Bool
+pub fn CSIndexExtensionRequestHandler::from_object(@Objc2Runtime.Object) -> Self
+pub fn CSIndexExtensionRequestHandler::hash() -> UInt64
+pub fn CSIndexExtensionRequestHandler::hash_combine(Self, Hasher) -> Unit
+pub fn CSIndexExtensionRequestHandler::init(Self) -> Self
+pub fn CSIndexExtensionRequestHandler::initialize() -> Unit
+pub fn CSIndexExtensionRequestHandler::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CSIndexExtensionRequestHandler::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CSIndexExtensionRequestHandler::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CSIndexExtensionRequestHandler::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CSIndexExtensionRequestHandler::load() -> Unit
+pub fn CSIndexExtensionRequestHandler::new() -> Self
+pub fn CSIndexExtensionRequestHandler::not_equal(Self, Self) -> Bool
+pub fn CSIndexExtensionRequestHandler::output(Self, &Logger) -> Unit
+pub fn CSIndexExtensionRequestHandler::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CSIndexExtensionRequestHandler::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CSIndexExtensionRequestHandler::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CSIndexExtensionRequestHandler::set_version(Int64) -> Unit
+pub fn CSIndexExtensionRequestHandler::static_class() -> @Objc2Runtime.Class?
+pub fn CSIndexExtensionRequestHandler::superclass() -> @Objc2Runtime.Class
+pub fn CSIndexExtensionRequestHandler::tap(Self, (Self) -> Unit) -> Self
+pub fn CSIndexExtensionRequestHandler::to_string(Self) -> String
+pub fn CSIndexExtensionRequestHandler::use_stored_accessor() -> Bool
+pub fn CSIndexExtensionRequestHandler::version() -> Int64
+pub impl Eq for CSIndexExtensionRequestHandler
+pub impl Hash for CSIndexExtensionRequestHandler
+pub impl Show for CSIndexExtensionRequestHandler
+pub impl IsCSIndexExtensionRequestHandler for CSIndexExtensionRequestHandler
+pub impl @Foundation.IsNSObject for CSIndexExtensionRequestHandler
+pub impl @Objc2Runtime.ObjCObject for CSIndexExtensionRequestHandler
+
+pub struct CSLocalizedString(@Objc2Runtime.Object)
+pub fn CSLocalizedString::access_instance_variables_directly() -> Bool
+pub fn CSLocalizedString::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CSLocalizedString::alloc() -> Self
+pub fn CSLocalizedString::as_cslocalizedstring(Self) -> Self
+pub fn CSLocalizedString::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CSLocalizedString::as_nsstring(Self) -> @Foundation.NSString
+pub fn CSLocalizedString::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CSLocalizedString::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CSLocalizedString::available_string_encodings() -> @Objc2Runtime.Ptr
+pub fn CSLocalizedString::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CSLocalizedString::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CSLocalizedString::cast(S) -> Self?
+pub fn CSLocalizedString::class() -> @Objc2Runtime.Class
+pub fn CSLocalizedString::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CSLocalizedString::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CSLocalizedString::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CSLocalizedString::debug_description() -> String?
+pub fn CSLocalizedString::default_c_string_encoding() -> UInt64
+pub fn CSLocalizedString::description() -> String?
+pub fn CSLocalizedString::equal(Self, Self) -> Bool
+pub fn CSLocalizedString::from_object(@Objc2Runtime.Object) -> Self
+pub fn CSLocalizedString::hash() -> UInt64
+pub fn CSLocalizedString::hash_combine(Self, Hasher) -> Unit
+pub fn CSLocalizedString::init(Self) -> Self
+pub fn CSLocalizedString::init_with_bytes(Self, Bytes, length~ : UInt64, encoding~ : UInt64) -> Self?
+pub fn CSLocalizedString::init_with_bytes_no_copy_length_encoding_deallocator(Self, Bytes, UInt64, UInt64, (@Objc2Runtime.Ptr, UInt64) -> Unit) -> Self?
+pub fn CSLocalizedString::init_with_bytes_no_copy_length_encoding_deallocator_raw(Self, Bytes, UInt64, UInt64, @Objc2Runtime.Block) -> Self?
+pub fn CSLocalizedString::init_with_bytes_no_copy_length_encoding_free_when_done(Self, Bytes, UInt64, UInt64, Bool) -> Self?
+pub fn CSLocalizedString::init_with_c_string(Self, Bytes, encoding~ : UInt64) -> Self?
+pub fn CSLocalizedString::init_with_characters(Self, Bytes, length~ : UInt64) -> Self
+pub fn CSLocalizedString::init_with_characters_no_copy_length_deallocator(Self, Bytes, UInt64, (@Objc2Runtime.Ptr, UInt64) -> Unit) -> Self
+pub fn CSLocalizedString::init_with_characters_no_copy_length_deallocator_raw(Self, Bytes, UInt64, @Objc2Runtime.Block) -> Self
+pub fn CSLocalizedString::init_with_characters_no_copy_length_free_when_done(Self, Bytes, UInt64, Bool) -> Self
+pub fn CSLocalizedString::init_with_coder(Self, @Foundation.NSCoder) -> Self?
+pub fn[S : @Foundation.ToNSString] CSLocalizedString::init_with_contents_of_file_encoding(Self, S, UInt64) -> Self raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] CSLocalizedString::init_with_contents_of_file_used_encoding(Self, S, @ref.Ref[UInt64]) -> Self raise @Objc2Runtime.CocoaError
+pub fn CSLocalizedString::init_with_contents_of_url_encoding(Self, @Foundation.NSURL, UInt64) -> Self raise @Objc2Runtime.CocoaError
+pub fn CSLocalizedString::init_with_contents_of_url_used_encoding(Self, @Foundation.NSURL, @ref.Ref[UInt64]) -> Self raise @Objc2Runtime.CocoaError
+pub fn CSLocalizedString::init_with_data(Self, @Foundation.NSData, encoding~ : UInt64) -> Self?
+pub fn[S : @Foundation.ToNSString] CSLocalizedString::init_with_format(Self, S, arguments~ : Bytes) -> Self
+pub fn[S : @Foundation.ToNSString] CSLocalizedString::init_with_format_locale(Self, S, @Foundation.NSObject?, arguments~ : Bytes) -> Self
+pub fn CSLocalizedString::init_with_localized_strings(Self, @Foundation.NSDictionary) -> Self
+pub fn[S : @Foundation.ToNSString] CSLocalizedString::init_with_string(Self, S) -> Self
+pub fn CSLocalizedString::init_with_utf8_string(Self, String) -> Self?
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] CSLocalizedString::init_with_validated_format(Self, S, valid_format_specifiers~ : S2, arguments~ : Bytes) -> Self raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] CSLocalizedString::init_with_validated_format_valid_format_specifiers(Self, S, S2, locale~ : @Foundation.NSObject?, arguments~ : Bytes) -> Self raise @Objc2Runtime.CocoaError
+pub fn CSLocalizedString::initialize() -> Unit
+pub fn CSLocalizedString::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CSLocalizedString::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CSLocalizedString::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CSLocalizedString::item_provider_visibility_for_representation_with_type_identifier(S) -> @Foundation.NSItemProviderRepresentationVisibility
+pub fn[S : @Foundation.ToNSString] CSLocalizedString::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CSLocalizedString::load() -> Unit
+pub fn CSLocalizedString::localized_name_of_string_encoding(UInt64) -> String
+pub fn CSLocalizedString::localized_string(Self) -> String
+pub fn CSLocalizedString::new() -> Self
+pub fn CSLocalizedString::new_with_bytes(Bytes, length~ : UInt64, encoding~ : UInt64) -> Self?
+pub fn CSLocalizedString::new_with_bytes_no_copy_length_encoding_deallocator(Bytes, UInt64, UInt64, (@Objc2Runtime.Ptr, UInt64) -> Unit) -> Self?
+pub fn CSLocalizedString::new_with_bytes_no_copy_length_encoding_deallocator_raw(Bytes, UInt64, UInt64, @Objc2Runtime.Block) -> Self?
+pub fn CSLocalizedString::new_with_bytes_no_copy_length_encoding_free_when_done(Bytes, UInt64, UInt64, Bool) -> Self?
+pub fn CSLocalizedString::new_with_c_string(Bytes, encoding~ : UInt64) -> Self?
+pub fn CSLocalizedString::new_with_characters(Bytes, length~ : UInt64) -> Self
+pub fn CSLocalizedString::new_with_characters_no_copy_length_deallocator(Bytes, UInt64, (@Objc2Runtime.Ptr, UInt64) -> Unit) -> Self
+pub fn CSLocalizedString::new_with_characters_no_copy_length_deallocator_raw(Bytes, UInt64, @Objc2Runtime.Block) -> Self
+pub fn CSLocalizedString::new_with_characters_no_copy_length_free_when_done(Bytes, UInt64, Bool) -> Self
+pub fn CSLocalizedString::new_with_coder(@Foundation.NSCoder) -> Self?
+pub fn[S : @Foundation.ToNSString] CSLocalizedString::new_with_contents_of_file_encoding(S, UInt64) -> Self raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] CSLocalizedString::new_with_contents_of_file_used_encoding(S, @ref.Ref[UInt64]) -> Self raise @Objc2Runtime.CocoaError
+pub fn CSLocalizedString::new_with_contents_of_url_encoding(@Foundation.NSURL, UInt64) -> Self raise @Objc2Runtime.CocoaError
+pub fn CSLocalizedString::new_with_contents_of_url_used_encoding(@Foundation.NSURL, @ref.Ref[UInt64]) -> Self raise @Objc2Runtime.CocoaError
+pub fn CSLocalizedString::new_with_data(@Foundation.NSData, encoding~ : UInt64) -> Self?
+pub fn[S : @Foundation.ToNSString] CSLocalizedString::new_with_format(S, arguments~ : Bytes) -> Self
+pub fn[S : @Foundation.ToNSString] CSLocalizedString::new_with_format_locale(S, @Foundation.NSObject?, arguments~ : Bytes) -> Self
+pub fn CSLocalizedString::new_with_localized_strings(@Foundation.NSDictionary) -> Self
+pub fn[S : @Foundation.ToNSString] CSLocalizedString::new_with_string(S) -> Self
+pub fn CSLocalizedString::new_with_utf8_string(String) -> Self?
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] CSLocalizedString::new_with_validated_format(S, valid_format_specifiers~ : S2, arguments~ : Bytes) -> Self raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] CSLocalizedString::new_with_validated_format_valid_format_specifiers(S, S2, locale~ : @Foundation.NSObject?, arguments~ : Bytes) -> Self raise @Objc2Runtime.CocoaError
+pub fn CSLocalizedString::not_equal(Self, Self) -> Bool
+pub fn[S : @Foundation.ToNSString] CSLocalizedString::object_with_item_provider_data(@Foundation.NSData, type_identifier~ : S) -> Self raise @Objc2Runtime.CocoaError
+pub fn CSLocalizedString::output(Self, &Logger) -> Unit
+pub fn CSLocalizedString::path_with_components(@Foundation.NSArrayOf[@Foundation.NSString]) -> String
+pub fn CSLocalizedString::readable_type_identifiers_for_item_provider() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CSLocalizedString::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CSLocalizedString::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CSLocalizedString::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CSLocalizedString::set_version(Int64) -> Unit
+pub fn CSLocalizedString::static_class() -> @Objc2Runtime.Class?
+pub fn CSLocalizedString::string() -> Self
+pub fn CSLocalizedString::string_encoding_for_data_encoding_options_converted_string_used_lossy_conversion(@Foundation.NSData, @Foundation.NSDictionary?, @Objc2Runtime.Out[@Foundation.NSString]) -> (UInt64, Bool)
+pub fn CSLocalizedString::string_with_c_string(String) -> @Foundation.NSObject?
+pub fn CSLocalizedString::string_with_c_string_encoding(Bytes, UInt64) -> Self?
+pub fn CSLocalizedString::string_with_c_string_length(Bytes, UInt64) -> @Foundation.NSObject?
+pub fn CSLocalizedString::string_with_characters(Bytes, length~ : UInt64) -> Self
+pub fn[S : @Foundation.ToNSString] CSLocalizedString::string_with_contents_of_file(S) -> @Foundation.NSObject?
+pub fn[S : @Foundation.ToNSString] CSLocalizedString::string_with_contents_of_file_encoding(S, UInt64) -> Self raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] CSLocalizedString::string_with_contents_of_file_used_encoding(S, @ref.Ref[UInt64]) -> Self raise @Objc2Runtime.CocoaError
+pub fn CSLocalizedString::string_with_contents_of_url(@Foundation.NSURL) -> @Foundation.NSObject?
+pub fn CSLocalizedString::string_with_contents_of_url_encoding(@Foundation.NSURL, UInt64) -> Self raise @Objc2Runtime.CocoaError
+pub fn CSLocalizedString::string_with_contents_of_url_used_encoding(@Foundation.NSURL, @ref.Ref[UInt64]) -> Self raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] CSLocalizedString::string_with_string(S) -> Self
+pub fn CSLocalizedString::string_with_utf8_string(String) -> Self?
+pub fn CSLocalizedString::superclass() -> @Objc2Runtime.Class
+pub fn CSLocalizedString::supports_secure_coding() -> Bool
+pub fn CSLocalizedString::tap(Self, (Self) -> Unit) -> Self
+pub fn CSLocalizedString::to_string(Self) -> String
+pub fn CSLocalizedString::use_stored_accessor() -> Bool
+pub fn CSLocalizedString::version() -> Int64
+pub fn CSLocalizedString::writable_type_identifiers_for_item_provider() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub impl Eq for CSLocalizedString
+pub impl Hash for CSLocalizedString
+pub impl Show for CSLocalizedString
+pub impl IsCSLocalizedString for CSLocalizedString
+pub impl @Foundation.IsNSObject for CSLocalizedString
+pub impl @Foundation.IsNSString for CSLocalizedString
+pub impl @Objc2Runtime.ObjCObject for CSLocalizedString
+
+pub struct CSPerson(@Objc2Runtime.Object)
+pub fn CSPerson::access_instance_variables_directly() -> Bool
+pub fn CSPerson::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CSPerson::alloc() -> Self
+pub fn CSPerson::as_csperson(Self) -> Self
+pub fn CSPerson::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CSPerson::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CSPerson::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CSPerson::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CSPerson::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CSPerson::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CSPerson::cast(S) -> Self?
+pub fn CSPerson::class() -> @Objc2Runtime.Class
+pub fn CSPerson::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CSPerson::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CSPerson::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CSPerson::contact_identifier(Self) -> String?
+pub fn CSPerson::debug_description() -> String?
+pub fn CSPerson::description() -> String?
+pub fn CSPerson::display_name(Self) -> String?
+pub fn CSPerson::equal(Self, Self) -> Bool
+pub fn CSPerson::from_object(@Objc2Runtime.Object) -> Self
+pub fn CSPerson::handle_identifier(Self) -> String
+pub fn CSPerson::handles(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CSPerson::hash() -> UInt64
+pub fn CSPerson::hash_combine(Self, Hasher) -> Unit
+pub fn CSPerson::init(Self) -> Self
+pub fn[S : @Foundation.ToNSString] CSPerson::init_with_display_name(Self, @Foundation.NSString?, handles~ : @Foundation.NSArrayOf[@Foundation.NSString], handle_identifier~ : S) -> Self
+pub fn CSPerson::initialize() -> Unit
+pub fn CSPerson::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CSPerson::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CSPerson::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CSPerson::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CSPerson::load() -> Unit
+pub fn CSPerson::new() -> Self
+pub fn[S : @Foundation.ToNSString] CSPerson::new_with_display_name(@Foundation.NSString?, handles~ : @Foundation.NSArrayOf[@Foundation.NSString], handle_identifier~ : S) -> Self
+pub fn CSPerson::not_equal(Self, Self) -> Bool
+pub fn CSPerson::output(Self, &Logger) -> Unit
+pub fn CSPerson::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CSPerson::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn CSPerson::set_contact_identifier(Self, @Foundation.NSString?) -> Unit
+pub fn[S : @Foundation.ToNSString] CSPerson::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CSPerson::set_version(Int64) -> Unit
+pub fn CSPerson::static_class() -> @Objc2Runtime.Class?
+pub fn CSPerson::superclass() -> @Objc2Runtime.Class
+pub fn CSPerson::supports_secure_coding() -> Bool
+pub fn CSPerson::tap(Self, (Self) -> Unit) -> Self
+pub fn CSPerson::to_string(Self) -> String
+pub fn CSPerson::use_stored_accessor() -> Bool
+pub fn CSPerson::version() -> Int64
+pub impl Eq for CSPerson
+pub impl Hash for CSPerson
+pub impl Show for CSPerson
+pub impl IsCSPerson for CSPerson
+pub impl @Foundation.IsNSObject for CSPerson
+pub impl @Objc2Runtime.ObjCObject for CSPerson
+
+pub struct CSSearchQuery(@Objc2Runtime.Object)
+pub fn CSSearchQuery::access_instance_variables_directly() -> Bool
+pub fn CSSearchQuery::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CSSearchQuery::alloc() -> Self
+pub fn CSSearchQuery::as_cssearchquery(Self) -> Self
+pub fn CSSearchQuery::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CSSearchQuery::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CSSearchQuery::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CSSearchQuery::cancel(Self) -> Unit
+pub fn CSSearchQuery::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CSSearchQuery::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CSSearchQuery::cast(S) -> Self?
+pub fn CSSearchQuery::class() -> @Objc2Runtime.Class
+pub fn CSSearchQuery::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CSSearchQuery::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CSSearchQuery::completion_handler(Self) -> @Objc2Runtime.Block?
+pub fn CSSearchQuery::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CSSearchQuery::debug_description() -> String?
+pub fn CSSearchQuery::description() -> String?
+pub fn CSSearchQuery::equal(Self, Self) -> Bool
+pub fn CSSearchQuery::found_item_count(Self) -> UInt64
+pub fn CSSearchQuery::found_items_handler(Self) -> @Objc2Runtime.Block?
+pub fn CSSearchQuery::from_object(@Objc2Runtime.Object) -> Self
+pub fn CSSearchQuery::hash() -> UInt64
+pub fn CSSearchQuery::hash_combine(Self, Hasher) -> Unit
+pub fn[S : @Foundation.ToNSString] CSSearchQuery::init_with_query_string_attributes(Self, S, attributes? : @Foundation.NSArrayOf[@Foundation.NSString]) -> Self
+pub fn[S : @Foundation.ToNSString] CSSearchQuery::init_with_query_string_query_context(Self, S, query_context? : CSSearchQueryContext) -> Self
+pub fn CSSearchQuery::initialize() -> Unit
+pub fn CSSearchQuery::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CSSearchQuery::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CSSearchQuery::is_cancelled(Self) -> Bool
+pub fn CSSearchQuery::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CSSearchQuery::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CSSearchQuery::load() -> Unit
+pub fn CSSearchQuery::new() -> Self
+pub fn[S : @Foundation.ToNSString] CSSearchQuery::new_with_query_string_attributes(S, attributes? : @Foundation.NSArrayOf[@Foundation.NSString]) -> Self
+pub fn[S : @Foundation.ToNSString] CSSearchQuery::new_with_query_string_query_context(S, query_context? : CSSearchQueryContext) -> Self
+pub fn CSSearchQuery::not_equal(Self, Self) -> Bool
+pub fn CSSearchQuery::output(Self, &Logger) -> Unit
+pub fn CSSearchQuery::protection_classes(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CSSearchQuery::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CSSearchQuery::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn CSSearchQuery::set(Self, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub fn CSSearchQuery::set_found_items_handler(Self, (@Foundation.NSArray) -> Unit) -> Unit
+pub fn CSSearchQuery::set_found_items_handler_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn[S : @Foundation.ToNSString] CSSearchQuery::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CSSearchQuery::set_protection_classes(Self, @Foundation.NSArrayOf[@Foundation.NSString]) -> Unit
+pub fn CSSearchQuery::set_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn CSSearchQuery::set_version(Int64) -> Unit
+pub fn CSSearchQuery::start(Self) -> Unit
+pub fn CSSearchQuery::static_class() -> @Objc2Runtime.Class?
+pub fn CSSearchQuery::superclass() -> @Objc2Runtime.Class
+pub fn CSSearchQuery::tap(Self, (Self) -> Unit) -> Self
+pub fn CSSearchQuery::to_string(Self) -> String
+pub fn CSSearchQuery::use_stored_accessor() -> Bool
+pub fn CSSearchQuery::version() -> Int64
+pub impl Eq for CSSearchQuery
+pub impl Hash for CSSearchQuery
+pub impl Show for CSSearchQuery
+pub impl IsCSSearchQuery for CSSearchQuery
+pub impl @Foundation.IsNSObject for CSSearchQuery
+pub impl @Objc2Runtime.ObjCObject for CSSearchQuery
+
+pub struct CSSearchQueryContext(@Objc2Runtime.Object)
+pub fn CSSearchQueryContext::access_instance_variables_directly() -> Bool
+pub fn CSSearchQueryContext::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CSSearchQueryContext::alloc() -> Self
+pub fn CSSearchQueryContext::as_cssearchquerycontext(Self) -> Self
+pub fn CSSearchQueryContext::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CSSearchQueryContext::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CSSearchQueryContext::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CSSearchQueryContext::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CSSearchQueryContext::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CSSearchQueryContext::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CSSearchQueryContext::cast(S) -> Self?
+pub fn CSSearchQueryContext::class() -> @Objc2Runtime.Class
+pub fn CSSearchQueryContext::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CSSearchQueryContext::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CSSearchQueryContext::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CSSearchQueryContext::debug_description() -> String?
+pub fn CSSearchQueryContext::description() -> String?
+pub fn CSSearchQueryContext::equal(Self, Self) -> Bool
+pub fn CSSearchQueryContext::fetch_attributes(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CSSearchQueryContext::filter_queries(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CSSearchQueryContext::from_object(@Objc2Runtime.Object) -> Self
+pub fn CSSearchQueryContext::hash() -> UInt64
+pub fn CSSearchQueryContext::hash_combine(Self, Hasher) -> Unit
+pub fn CSSearchQueryContext::init(Self) -> Self
+pub fn CSSearchQueryContext::initialize() -> Unit
+pub fn CSSearchQueryContext::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CSSearchQueryContext::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CSSearchQueryContext::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CSSearchQueryContext::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CSSearchQueryContext::keyboard_language(Self) -> String?
+pub fn CSSearchQueryContext::load() -> Unit
+pub fn CSSearchQueryContext::new() -> Self
+pub fn CSSearchQueryContext::not_equal(Self, Self) -> Bool
+pub fn CSSearchQueryContext::output(Self, &Logger) -> Unit
+pub fn CSSearchQueryContext::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CSSearchQueryContext::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn CSSearchQueryContext::set_fetch_attributes(Self, @Foundation.NSArrayOf[@Foundation.NSString]) -> Unit
+pub fn CSSearchQueryContext::set_filter_queries(Self, @Foundation.NSArrayOf[@Foundation.NSString]) -> Unit
+pub fn CSSearchQueryContext::set_keyboard_language(Self, @Foundation.NSString?) -> Unit
+pub fn[S : @Foundation.ToNSString] CSSearchQueryContext::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CSSearchQueryContext::set_source_options(Self, @Objc2Runtime.Bitflags[CSSearchQuerySourceOptions]) -> Unit
+pub fn CSSearchQueryContext::set_version(Int64) -> Unit
+pub fn CSSearchQueryContext::source_options(Self) -> @Objc2Runtime.Bitflags[CSSearchQuerySourceOptions]
+pub fn CSSearchQueryContext::static_class() -> @Objc2Runtime.Class?
+pub fn CSSearchQueryContext::superclass() -> @Objc2Runtime.Class
+pub fn CSSearchQueryContext::supports_secure_coding() -> Bool
+pub fn CSSearchQueryContext::tap(Self, (Self) -> Unit) -> Self
+pub fn CSSearchQueryContext::to_string(Self) -> String
+pub fn CSSearchQueryContext::use_stored_accessor() -> Bool
+pub fn CSSearchQueryContext::version() -> Int64
+pub impl Eq for CSSearchQueryContext
+pub impl Hash for CSSearchQueryContext
+pub impl Show for CSSearchQueryContext
+pub impl IsCSSearchQueryContext for CSSearchQueryContext
+pub impl @Foundation.IsNSObject for CSSearchQueryContext
+pub impl @Objc2Runtime.ObjCObject for CSSearchQueryContext
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CSSearchQueryErrorCode(Int64)
+pub fn CSSearchQueryErrorCode::cancelled() -> Self
+pub fn CSSearchQueryErrorCode::compare(Self, Self) -> Int32
+pub fn CSSearchQueryErrorCode::equal(Self, Self) -> Bool
+pub fn CSSearchQueryErrorCode::from_raw(Int64) -> Self
+pub fn CSSearchQueryErrorCode::hash(Self) -> Int32
+pub fn CSSearchQueryErrorCode::hash_combine(Self, Hasher) -> Unit
+pub fn CSSearchQueryErrorCode::index_unreachable() -> Self
+pub fn CSSearchQueryErrorCode::invalid_query() -> Self
+pub fn CSSearchQueryErrorCode::not_equal(Self, Self) -> Bool
+pub fn CSSearchQueryErrorCode::op_ge(Self, Self) -> Bool
+pub fn CSSearchQueryErrorCode::op_gt(Self, Self) -> Bool
+pub fn CSSearchQueryErrorCode::op_le(Self, Self) -> Bool
+pub fn CSSearchQueryErrorCode::op_lt(Self, Self) -> Bool
+pub fn CSSearchQueryErrorCode::output(Self, &Logger) -> Unit
+pub fn CSSearchQueryErrorCode::to_raw(Self) -> Int64
+pub fn CSSearchQueryErrorCode::to_repr(Self) -> @debug.Repr
+pub fn CSSearchQueryErrorCode::to_string(Self) -> String
+pub fn CSSearchQueryErrorCode::unknown() -> Self
+pub impl Show for CSSearchQueryErrorCode
+pub impl @Objc2Runtime.CEnum for CSSearchQueryErrorCode
+
+pub enum CSSearchQuerySourceOptions {
+}
+pub fn CSSearchQuerySourceOptions::allow_mail() -> @Objc2Runtime.Bitflags[Self]
+pub fn CSSearchQuerySourceOptions::default() -> @Objc2Runtime.Bitflags[Self]
+
+pub struct CSSearchableIndex(@Objc2Runtime.Object)
+pub fn CSSearchableIndex::access_instance_variables_directly() -> Bool
+pub fn CSSearchableIndex::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CSSearchableIndex::alloc() -> Self
+pub fn CSSearchableIndex::as_cssearchableindex(Self) -> Self
+pub fn CSSearchableIndex::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CSSearchableIndex::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CSSearchableIndex::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CSSearchableIndex::begin_index_batch(Self) -> Unit
+pub fn CSSearchableIndex::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CSSearchableIndex::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CSSearchableIndex::cast(S) -> Self?
+pub fn CSSearchableIndex::class() -> @Objc2Runtime.Class
+pub fn CSSearchableIndex::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CSSearchableIndex::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CSSearchableIndex::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CSSearchableIndex::debug_description() -> String?
+pub fn CSSearchableIndex::default_searchable_index() -> Self
+pub fn CSSearchableIndex::delete_all_searchable_items(Self, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn CSSearchableIndex::delete_all_searchable_items_async(Self) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CSSearchableIndex::delete_all_searchable_items_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn CSSearchableIndex::delete_searchable_items_with_domain_identifiers(Self, @Foundation.NSArrayOf[@Foundation.NSString], (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn CSSearchableIndex::delete_searchable_items_with_domain_identifiers_async(Self, @Foundation.NSArrayOf[@Foundation.NSString]) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CSSearchableIndex::delete_searchable_items_with_domain_identifiers_raw(Self, @Foundation.NSArrayOf[@Foundation.NSString], @Objc2Runtime.Block) -> Unit
+pub fn CSSearchableIndex::delete_searchable_items_with_identifiers(Self, @Foundation.NSArrayOf[@Foundation.NSString], (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn CSSearchableIndex::delete_searchable_items_with_identifiers_async(Self, @Foundation.NSArrayOf[@Foundation.NSString]) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CSSearchableIndex::delete_searchable_items_with_identifiers_raw(Self, @Foundation.NSArrayOf[@Foundation.NSString], @Objc2Runtime.Block) -> Unit
+pub fn CSSearchableIndex::description() -> String?
+pub fn CSSearchableIndex::end_index_batch_with_client_state(Self, @Foundation.NSData, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn CSSearchableIndex::end_index_batch_with_client_state_async(Self, @Foundation.NSData) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CSSearchableIndex::end_index_batch_with_client_state_raw(Self, @Foundation.NSData, @Objc2Runtime.Block) -> Unit
+pub fn CSSearchableIndex::end_index_batch_with_expected_client_state(Self, @Foundation.NSData?, new_client_state~ : @Foundation.NSData, completion_handler~ : (@Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn CSSearchableIndex::end_index_batch_with_expected_client_state_async(Self, @Foundation.NSData?, new_client_state~ : @Foundation.NSData) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CSSearchableIndex::end_index_batch_with_expected_client_state_async_available() -> Bool
+pub fn CSSearchableIndex::end_index_batch_with_expected_client_state_raw(Self, @Foundation.NSData?, new_client_state~ : @Foundation.NSData, completion_handler~ : @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CSSearchableIndex::end_index_batch_with_expected_client_state_raw_available() -> Bool
+pub fn CSSearchableIndex::equal(Self, Self) -> Bool
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] CSSearchableIndex::fetch_data_for_bundle_identifier(Self, S, item_identifier~ : S2, content_type~ : @UniformTypeIdentifiers.UTType, completion_handler~ : (@Foundation.NSData?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] CSSearchableIndex::fetch_data_for_bundle_identifier_async(Self, S, item_identifier~ : S2, content_type~ : @UniformTypeIdentifiers.UTType) -> @Foundation.NSData? raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] CSSearchableIndex::fetch_data_for_bundle_identifier_raw(Self, S, item_identifier~ : S2, content_type~ : @UniformTypeIdentifiers.UTType, completion_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn CSSearchableIndex::fetch_last_client_state(Self, (@Foundation.NSData?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn CSSearchableIndex::fetch_last_client_state_async(Self) -> @Foundation.NSData? raise @Objc2Runtime.CocoaError
+pub fn CSSearchableIndex::fetch_last_client_state_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn CSSearchableIndex::from_object(@Objc2Runtime.Object) -> Self
+pub fn CSSearchableIndex::hash() -> UInt64
+pub fn CSSearchableIndex::hash_combine(Self, Hasher) -> Unit
+pub fn CSSearchableIndex::index_delegate(Self) -> CSSearchableIndexDelegate?
+pub fn CSSearchableIndex::index_searchable_items(Self, @Foundation.NSArrayOf[CSSearchableItem], (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn CSSearchableIndex::index_searchable_items_async(Self, @Foundation.NSArrayOf[CSSearchableItem]) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CSSearchableIndex::index_searchable_items_raw(Self, @Foundation.NSArrayOf[CSSearchableItem], @Objc2Runtime.Block) -> Unit
+pub fn CSSearchableIndex::init(Self) -> Self
+pub fn[S : @Foundation.ToNSString] CSSearchableIndex::init_with_name(Self, S) -> Self
+pub fn[S : @Foundation.ToNSString] CSSearchableIndex::init_with_name_protection_class(Self, S, protection_class? : @Foundation.NSString) -> Self
+pub fn CSSearchableIndex::initialize() -> Unit
+pub fn CSSearchableIndex::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CSSearchableIndex::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CSSearchableIndex::is_indexing_available() -> Bool
+pub fn CSSearchableIndex::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CSSearchableIndex::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CSSearchableIndex::load() -> Unit
+pub fn CSSearchableIndex::new() -> Self
+pub fn[S : @Foundation.ToNSString] CSSearchableIndex::new_with_name(S) -> Self
+pub fn[S : @Foundation.ToNSString] CSSearchableIndex::new_with_name_protection_class(S, protection_class? : @Foundation.NSString) -> Self
+pub fn CSSearchableIndex::not_equal(Self, Self) -> Bool
+pub fn CSSearchableIndex::output(Self, &Logger) -> Unit
+pub fn CSSearchableIndex::protection_class(Self) -> String raise @Objc2Runtime.CocoaError
+pub fn CSSearchableIndex::protection_class_available() -> Bool
+pub fn CSSearchableIndex::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CSSearchableIndex::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn CSSearchableIndex::set_index_delegate(Self, CSSearchableIndexDelegate?) -> Unit
+pub fn[S : @Foundation.ToNSString] CSSearchableIndex::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CSSearchableIndex::set_version(Int64) -> Unit
+pub fn CSSearchableIndex::static_class() -> @Objc2Runtime.Class?
+pub fn CSSearchableIndex::superclass() -> @Objc2Runtime.Class
+pub fn CSSearchableIndex::tap(Self, (Self) -> Unit) -> Self
+pub fn CSSearchableIndex::to_string(Self) -> String
+pub fn CSSearchableIndex::use_stored_accessor() -> Bool
+pub fn CSSearchableIndex::version() -> Int64
+pub impl Eq for CSSearchableIndex
+pub impl Hash for CSSearchableIndex
+pub impl Show for CSSearchableIndex
+pub impl IsCSSearchableIndex for CSSearchableIndex
+pub impl @Foundation.IsNSObject for CSSearchableIndex
+pub impl @Objc2Runtime.ObjCObject for CSSearchableIndex
+
+pub struct CSSearchableIndexDelegate(@Objc2Runtime.Object)
+pub fn CSSearchableIndexDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CSSearchableIndexDelegate::as_cssearchableindexdelegate(Self) -> Self
+pub fn CSSearchableIndexDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] CSSearchableIndexDelegate::cast(S) -> Self?
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] CSSearchableIndexDelegate::data_for_searchable_index(Self, CSSearchableIndex, item_identifier~ : S, type_identifier~ : S2) -> @Foundation.NSData raise @Objc2Runtime.CocoaError
+pub fn CSSearchableIndexDelegate::equal(Self, Self) -> Bool
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] CSSearchableIndexDelegate::file_url_for_searchable_index(Self, CSSearchableIndex, item_identifier~ : S, type_identifier~ : S2, in_place~ : Bool) -> @Foundation.NSURL raise @Objc2Runtime.CocoaError
+pub fn CSSearchableIndexDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn CSSearchableIndexDelegate::hash(Self) -> Int32
+pub fn CSSearchableIndexDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn CSSearchableIndexDelegate::not_equal(Self, Self) -> Bool
+pub fn CSSearchableIndexDelegate::on_data_for_searchable_index(@Objc2Runtime.ClassDecl, (Self, CSSearchableIndex, @Foundation.NSString, @Foundation.NSString, @Objc2Runtime.Ptr) -> @Foundation.NSData?) -> @Objc2Runtime.ClassDecl
+pub fn CSSearchableIndexDelegate::on_file_url_for_searchable_index(@Objc2Runtime.ClassDecl, (Self, CSSearchableIndex, @Foundation.NSString, @Foundation.NSString, Bool, @Objc2Runtime.Ptr) -> @Foundation.NSURL?) -> @Objc2Runtime.ClassDecl
+pub fn CSSearchableIndexDelegate::on_reindex_all_searchable_items_with_acknowledgement(@Objc2Runtime.ClassDecl, (Self, CSSearchableIndex, () -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CSSearchableIndexDelegate::on_reindex_searchable_items_with_identifiers(@Objc2Runtime.ClassDecl, (Self, CSSearchableIndex, @Foundation.NSArray, () -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CSSearchableIndexDelegate::on_searchable_index_did_finish_throttle(@Objc2Runtime.ClassDecl, (Self, CSSearchableIndex) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CSSearchableIndexDelegate::on_searchable_index_did_throttle(@Objc2Runtime.ClassDecl, (Self, CSSearchableIndex) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CSSearchableIndexDelegate::on_searchable_items_did_update(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSArray) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CSSearchableIndexDelegate::on_searchable_items_for_identifiers_protection_class(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSArray, @Foundation.NSString, (@Foundation.NSArray?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CSSearchableIndexDelegate::on_searchable_items_for_identifiers_searchable_items(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSArray, (@Foundation.NSArray?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CSSearchableIndexDelegate::output(Self, &Logger) -> Unit
+pub fn CSSearchableIndexDelegate::searchable_index(Self, CSSearchableIndex, reindex_all_searchable_items_with_acknowledgement_handler~ : () -> Unit) -> Unit
+pub fn CSSearchableIndexDelegate::searchable_index_did_finish_throttle(Self, CSSearchableIndex) -> Unit
+pub fn CSSearchableIndexDelegate::searchable_index_did_throttle(Self, CSSearchableIndex) -> Unit
+pub fn CSSearchableIndexDelegate::searchable_index_raw(Self, CSSearchableIndex, reindex_all_searchable_items_with_acknowledgement_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn CSSearchableIndexDelegate::searchable_index_reindex_searchable_items_with_identifiers(Self, CSSearchableIndex, @Foundation.NSArrayOf[@Foundation.NSString], acknowledgement_handler~ : () -> Unit) -> Unit
+pub fn CSSearchableIndexDelegate::searchable_index_reindex_searchable_items_with_identifiers_raw(Self, CSSearchableIndex, @Foundation.NSArrayOf[@Foundation.NSString], acknowledgement_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn CSSearchableIndexDelegate::searchable_items_did_update(Self, @Foundation.NSArrayOf[CSSearchableItem]) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CSSearchableIndexDelegate::searchable_items_did_update_available() -> Bool
+pub fn CSSearchableIndexDelegate::searchable_items_for_identifiers(Self, @Foundation.NSArrayOf[@Foundation.NSString], searchable_items_handler~ : (@Foundation.NSArray) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] CSSearchableIndexDelegate::searchable_items_for_identifiers_protection_class(Self, @Foundation.NSArrayOf[@Foundation.NSString], S, searchable_items_handler~ : (@Foundation.NSArray) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] CSSearchableIndexDelegate::searchable_items_for_identifiers_protection_class_raw(Self, @Foundation.NSArrayOf[@Foundation.NSString], S, searchable_items_handler~ : @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CSSearchableIndexDelegate::searchable_items_for_identifiers_protection_class_raw_available() -> Bool
+pub fn CSSearchableIndexDelegate::searchable_items_for_identifiers_raw(Self, @Foundation.NSArrayOf[@Foundation.NSString], searchable_items_handler~ : @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CSSearchableIndexDelegate::searchable_items_for_identifiers_raw_available() -> Bool
+pub fn CSSearchableIndexDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn CSSearchableIndexDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn CSSearchableIndexDelegate::to_string(Self) -> String
+pub impl Eq for CSSearchableIndexDelegate
+pub impl Hash for CSSearchableIndexDelegate
+pub impl Show for CSSearchableIndexDelegate
+pub impl IsCSSearchableIndexDelegate for CSSearchableIndexDelegate
+pub impl @Objc2Runtime.ObjCObject for CSSearchableIndexDelegate
+
+pub struct CSSearchableIndexDescription(@Objc2Runtime.Object)
+pub fn CSSearchableIndexDescription::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn CSSearchableIndexDescription::access_instance_variables_directly_available() -> Bool
+pub fn CSSearchableIndexDescription::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CSSearchableIndexDescription::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn CSSearchableIndexDescription::alloc_available() -> Bool
+pub fn CSSearchableIndexDescription::as_cssearchableindexdescription(Self) -> Self
+pub fn CSSearchableIndexDescription::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CSSearchableIndexDescription::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CSSearchableIndexDescription::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CSSearchableIndexDescription::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CSSearchableIndexDescription::automatically_notifies_observers_for_key_available() -> Bool
+pub fn CSSearchableIndexDescription::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CSSearchableIndexDescription::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn CSSearchableIndexDescription::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CSSearchableIndexDescription::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] CSSearchableIndexDescription::cast(S) -> Self?
+pub fn CSSearchableIndexDescription::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn CSSearchableIndexDescription::class_available() -> Bool
+pub fn CSSearchableIndexDescription::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn CSSearchableIndexDescription::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn CSSearchableIndexDescription::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn CSSearchableIndexDescription::class_for_keyed_unarchiver_available() -> Bool
+pub fn CSSearchableIndexDescription::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CSSearchableIndexDescription::conforms_to_protocol_available() -> Bool
+pub fn CSSearchableIndexDescription::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn CSSearchableIndexDescription::debug_description_available() -> Bool
+pub fn CSSearchableIndexDescription::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn CSSearchableIndexDescription::description_available() -> Bool
+pub fn CSSearchableIndexDescription::equal(Self, Self) -> Bool
+pub fn CSSearchableIndexDescription::from_object(@Objc2Runtime.Object) -> Self
+pub fn CSSearchableIndexDescription::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn CSSearchableIndexDescription::hash_available() -> Bool
+pub fn CSSearchableIndexDescription::hash_combine(Self, Hasher) -> Unit
+pub fn CSSearchableIndexDescription::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn CSSearchableIndexDescription::init_available() -> Bool
+pub fn CSSearchableIndexDescription::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn CSSearchableIndexDescription::initialize_available() -> Bool
+pub fn CSSearchableIndexDescription::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn CSSearchableIndexDescription::instance_method_signature_for_selector_available() -> Bool
+pub fn CSSearchableIndexDescription::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CSSearchableIndexDescription::instances_respond_to_selector_available() -> Bool
+pub fn CSSearchableIndexDescription::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CSSearchableIndexDescription::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] CSSearchableIndexDescription::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn CSSearchableIndexDescription::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn CSSearchableIndexDescription::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn CSSearchableIndexDescription::load_available() -> Bool
+pub fn CSSearchableIndexDescription::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn CSSearchableIndexDescription::new_available() -> Bool
+pub fn CSSearchableIndexDescription::not_equal(Self, Self) -> Bool
+pub fn CSSearchableIndexDescription::output(Self, &Logger) -> Unit
+pub fn CSSearchableIndexDescription::protection_class(Self) -> String? raise @Objc2Runtime.CocoaError
+pub fn CSSearchableIndexDescription::protection_class_available() -> Bool
+pub fn CSSearchableIndexDescription::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CSSearchableIndexDescription::resolve_class_method_available() -> Bool
+pub fn CSSearchableIndexDescription::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CSSearchableIndexDescription::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] CSSearchableIndexDescription::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CSSearchableIndexDescription::set_keys_available() -> Bool
+pub fn CSSearchableIndexDescription::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CSSearchableIndexDescription::set_version_available() -> Bool
+pub fn CSSearchableIndexDescription::static_class() -> @Objc2Runtime.Class?
+pub fn CSSearchableIndexDescription::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn CSSearchableIndexDescription::superclass_available() -> Bool
+pub fn CSSearchableIndexDescription::supports_secure_coding() -> Bool raise @Objc2Runtime.CocoaError
+pub fn CSSearchableIndexDescription::supports_secure_coding_available() -> Bool
+pub fn CSSearchableIndexDescription::tap(Self, (Self) -> Unit) -> Self
+pub fn CSSearchableIndexDescription::to_string(Self) -> String
+pub fn CSSearchableIndexDescription::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn CSSearchableIndexDescription::use_stored_accessor_available() -> Bool
+pub fn CSSearchableIndexDescription::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn CSSearchableIndexDescription::version_available() -> Bool
+pub impl Eq for CSSearchableIndexDescription
+pub impl Hash for CSSearchableIndexDescription
+pub impl Show for CSSearchableIndexDescription
+pub impl IsCSSearchableIndexDescription for CSSearchableIndexDescription
+pub impl @Foundation.IsNSObject for CSSearchableIndexDescription
+pub impl @Objc2Runtime.ObjCObject for CSSearchableIndexDescription
+
+pub struct CSSearchableItem(@Objc2Runtime.Object)
+pub fn CSSearchableItem::access_instance_variables_directly() -> Bool
+pub fn CSSearchableItem::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CSSearchableItem::alloc() -> Self
+pub fn CSSearchableItem::as_cssearchableitem(Self) -> Self
+pub fn CSSearchableItem::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CSSearchableItem::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CSSearchableItem::as_object(Self) -> @Objc2Runtime.Object
+pub fn CSSearchableItem::attribute_set(Self) -> CSSearchableItemAttributeSet
+pub fn[S : @Foundation.ToNSString] CSSearchableItem::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CSSearchableItem::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CSSearchableItem::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CSSearchableItem::cast(S) -> Self?
+pub fn CSSearchableItem::class() -> @Objc2Runtime.Class
+pub fn CSSearchableItem::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CSSearchableItem::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CSSearchableItem::compare_by_rank(Self, Self) -> @Foundation.NSComparisonResult
+pub fn CSSearchableItem::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CSSearchableItem::debug_description() -> String?
+pub fn CSSearchableItem::description() -> String?
+pub fn CSSearchableItem::domain_identifier(Self) -> String?
+pub fn CSSearchableItem::equal(Self, Self) -> Bool
+pub fn CSSearchableItem::expiration_date(Self) -> @Foundation.NSDate?
+pub fn CSSearchableItem::from_object(@Objc2Runtime.Object) -> Self
+pub fn CSSearchableItem::hash() -> UInt64
+pub fn CSSearchableItem::hash_combine(Self, Hasher) -> Unit
+pub fn CSSearchableItem::init(Self) -> Self
+pub fn CSSearchableItem::init_with_unique_identifier(Self, @Foundation.NSString?, domain_identifier~ : @Foundation.NSString?, attribute_set~ : CSSearchableItemAttributeSet) -> Self
+pub fn CSSearchableItem::initialize() -> Unit
+pub fn CSSearchableItem::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CSSearchableItem::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CSSearchableItem::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn CSSearchableItem::is_update(Self) -> Bool
+pub fn[S : @Foundation.ToNSString] CSSearchableItem::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CSSearchableItem::load() -> Unit
+pub fn CSSearchableItem::new() -> Self
+pub fn CSSearchableItem::new_with_unique_identifier(@Foundation.NSString?, domain_identifier~ : @Foundation.NSString?, attribute_set~ : CSSearchableItemAttributeSet) -> Self
+pub fn CSSearchableItem::not_equal(Self, Self) -> Bool
+pub fn CSSearchableItem::output(Self, &Logger) -> Unit
+pub fn CSSearchableItem::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CSSearchableItem::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn CSSearchableItem::set_attribute_set(Self, CSSearchableItemAttributeSet) -> Unit
+pub fn CSSearchableItem::set_domain_identifier(Self, @Foundation.NSString?) -> Unit
+pub fn CSSearchableItem::set_expiration_date(Self, @Foundation.NSDate) -> Unit
+pub fn CSSearchableItem::set_is_update(Self, Bool) -> Unit
+pub fn[S : @Foundation.ToNSString] CSSearchableItem::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn[S : @Foundation.ToNSString] CSSearchableItem::set_unique_identifier(Self, S) -> Unit
+pub fn CSSearchableItem::set_update_listener_options(Self, @Objc2Runtime.Bitflags[CSSearchableItemUpdateListenerOptions]) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CSSearchableItem::set_update_listener_options_available() -> Bool
+pub fn CSSearchableItem::set_version(Int64) -> Unit
+pub fn CSSearchableItem::static_class() -> @Objc2Runtime.Class?
+pub fn CSSearchableItem::superclass() -> @Objc2Runtime.Class
+pub fn CSSearchableItem::supports_secure_coding() -> Bool
+pub fn CSSearchableItem::tap(Self, (Self) -> Unit) -> Self
+pub fn CSSearchableItem::to_string(Self) -> String
+pub fn CSSearchableItem::unique_identifier(Self) -> String
+pub fn CSSearchableItem::update_listener_options(Self) -> @Objc2Runtime.Bitflags[CSSearchableItemUpdateListenerOptions] raise @Objc2Runtime.CocoaError
+pub fn CSSearchableItem::update_listener_options_available() -> Bool
+pub fn CSSearchableItem::use_stored_accessor() -> Bool
+pub fn CSSearchableItem::version() -> Int64
+pub impl Eq for CSSearchableItem
+pub impl Hash for CSSearchableItem
+pub impl Show for CSSearchableItem
+pub impl IsCSSearchableItem for CSSearchableItem
+pub impl @Foundation.IsNSObject for CSSearchableItem
+pub impl @Objc2Runtime.ObjCObject for CSSearchableItem
+
+pub struct CSSearchableItemAttributeSet(@Objc2Runtime.Object)
+pub fn CSSearchableItemAttributeSet::access_instance_variables_directly() -> Bool
+pub fn CSSearchableItemAttributeSet::account_handles(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]?
+pub fn CSSearchableItemAttributeSet::account_identifier(Self) -> String?
+pub fn CSSearchableItemAttributeSet::acquisition_make(Self) -> String?
+pub fn CSSearchableItemAttributeSet::acquisition_model(Self) -> String?
+pub fn CSSearchableItemAttributeSet::action_identifiers(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CSSearchableItemAttributeSet::added_date(Self) -> @Foundation.NSDate?
+pub fn CSSearchableItemAttributeSet::additional_recipients(Self) -> @Foundation.NSArrayOf[CSPerson]?
+pub fn CSSearchableItemAttributeSet::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CSSearchableItemAttributeSet::album(Self) -> String?
+pub fn CSSearchableItemAttributeSet::all_day(Self) -> @Foundation.NSNumber?
+pub fn CSSearchableItemAttributeSet::alloc() -> Self
+pub fn CSSearchableItemAttributeSet::alternate_names(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]?
+pub fn CSSearchableItemAttributeSet::altitude(Self) -> @Foundation.NSNumber?
+pub fn CSSearchableItemAttributeSet::aperture(Self) -> @Foundation.NSNumber?
+pub fn CSSearchableItemAttributeSet::artist(Self) -> String?
+pub fn CSSearchableItemAttributeSet::as_cssearchableitemattributeset(Self) -> Self
+pub fn CSSearchableItemAttributeSet::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CSSearchableItemAttributeSet::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CSSearchableItemAttributeSet::as_object(Self) -> @Objc2Runtime.Object
+pub fn CSSearchableItemAttributeSet::audiences(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]?
+pub fn CSSearchableItemAttributeSet::audio_bit_rate(Self) -> @Foundation.NSNumber?
+pub fn CSSearchableItemAttributeSet::audio_channel_count(Self) -> @Foundation.NSNumber?
+pub fn CSSearchableItemAttributeSet::audio_encoding_application(Self) -> String?
+pub fn CSSearchableItemAttributeSet::audio_sample_rate(Self) -> @Foundation.NSNumber?
+pub fn CSSearchableItemAttributeSet::audio_track_number(Self) -> @Foundation.NSNumber?
+pub fn CSSearchableItemAttributeSet::author_addresses(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]?
+pub fn CSSearchableItemAttributeSet::author_email_addresses(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]?
+pub fn CSSearchableItemAttributeSet::author_names(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]?
+pub fn CSSearchableItemAttributeSet::authors(Self) -> @Foundation.NSArrayOf[CSPerson]?
+pub fn[S : @Foundation.ToNSString] CSSearchableItemAttributeSet::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CSSearchableItemAttributeSet::bits_per_sample(Self) -> @Foundation.NSNumber?
+pub fn CSSearchableItemAttributeSet::camera_owner(Self) -> String?
+pub fn CSSearchableItemAttributeSet::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CSSearchableItemAttributeSet::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CSSearchableItemAttributeSet::cast(S) -> Self?
+pub fn CSSearchableItemAttributeSet::city(Self) -> String?
+pub fn CSSearchableItemAttributeSet::class() -> @Objc2Runtime.Class
+pub fn CSSearchableItemAttributeSet::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CSSearchableItemAttributeSet::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CSSearchableItemAttributeSet::codecs(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]?
+pub fn CSSearchableItemAttributeSet::color_space(Self) -> String?
+pub fn CSSearchableItemAttributeSet::comment(Self) -> String?
+pub fn CSSearchableItemAttributeSet::completion_date(Self) -> @Foundation.NSDate?
+pub fn CSSearchableItemAttributeSet::composer(Self) -> String?
+pub fn CSSearchableItemAttributeSet::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CSSearchableItemAttributeSet::contact_keywords(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]?
+pub fn CSSearchableItemAttributeSet::container_display_name(Self) -> String?
+pub fn CSSearchableItemAttributeSet::container_identifier(Self) -> String?
+pub fn CSSearchableItemAttributeSet::container_order(Self) -> @Foundation.NSNumber?
+pub fn CSSearchableItemAttributeSet::container_title(Self) -> String?
+pub fn CSSearchableItemAttributeSet::content_creation_date(Self) -> @Foundation.NSDate?
+pub fn CSSearchableItemAttributeSet::content_description(Self) -> String?
+pub fn CSSearchableItemAttributeSet::content_modification_date(Self) -> @Foundation.NSDate?
+pub fn CSSearchableItemAttributeSet::content_rating(Self) -> @Foundation.NSNumber?
+pub fn CSSearchableItemAttributeSet::content_sources(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]?
+pub fn CSSearchableItemAttributeSet::content_type(Self) -> String?
+pub fn CSSearchableItemAttributeSet::content_type_tree(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]?
+pub fn CSSearchableItemAttributeSet::content_url(Self) -> @Foundation.NSURL?
+pub fn CSSearchableItemAttributeSet::contributors(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]?
+pub fn CSSearchableItemAttributeSet::copyright(Self) -> String?
+pub fn CSSearchableItemAttributeSet::country(Self) -> String?
+pub fn CSSearchableItemAttributeSet::coverage(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]?
+pub fn CSSearchableItemAttributeSet::creator(Self) -> String?
+pub fn CSSearchableItemAttributeSet::dark_thumbnail_url(Self) -> @Foundation.NSURL?
+pub fn CSSearchableItemAttributeSet::debug_description() -> String?
+pub fn CSSearchableItemAttributeSet::delivery_type(Self) -> @Foundation.NSNumber?
+pub fn CSSearchableItemAttributeSet::description() -> String?
+pub fn CSSearchableItemAttributeSet::director(Self) -> String?
+pub fn CSSearchableItemAttributeSet::display_name(Self) -> String?
+pub fn CSSearchableItemAttributeSet::domain_identifier(Self) -> String?
+pub fn CSSearchableItemAttributeSet::downloaded_date(Self) -> @Foundation.NSDate?
+pub fn CSSearchableItemAttributeSet::due_date(Self) -> @Foundation.NSDate?
+pub fn CSSearchableItemAttributeSet::duration(Self) -> @Foundation.NSNumber?
+pub fn CSSearchableItemAttributeSet::editors(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]?
+pub fn CSSearchableItemAttributeSet::email_addresses(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]?
+pub fn CSSearchableItemAttributeSet::email_headers(Self) -> @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSArray]?
+pub fn CSSearchableItemAttributeSet::encoding_applications(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]?
+pub fn CSSearchableItemAttributeSet::end_date(Self) -> @Foundation.NSDate?
+pub fn CSSearchableItemAttributeSet::equal(Self, Self) -> Bool
+pub fn CSSearchableItemAttributeSet::exif_version(Self) -> String?
+pub fn CSSearchableItemAttributeSet::exifgps_version(Self) -> String?
+pub fn CSSearchableItemAttributeSet::exposure_mode(Self) -> @Foundation.NSNumber?
+pub fn CSSearchableItemAttributeSet::exposure_program(Self) -> String?
+pub fn CSSearchableItemAttributeSet::exposure_time(Self) -> @Foundation.NSNumber?
+pub fn CSSearchableItemAttributeSet::exposure_time_string(Self) -> String?
+pub fn CSSearchableItemAttributeSet::f_number(Self) -> @Foundation.NSNumber?
+pub fn CSSearchableItemAttributeSet::file_size(Self) -> @Foundation.NSNumber?
+pub fn CSSearchableItemAttributeSet::focal_length(Self) -> @Foundation.NSNumber?
+pub fn CSSearchableItemAttributeSet::font_names(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]?
+pub fn CSSearchableItemAttributeSet::from_object(@Objc2Runtime.Object) -> Self
+pub fn CSSearchableItemAttributeSet::fully_formatted_address(Self) -> String?
+pub fn CSSearchableItemAttributeSet::genre(Self) -> String?
+pub fn CSSearchableItemAttributeSet::gps_area_information(Self) -> String?
+pub fn CSSearchableItemAttributeSet::gps_date_stamp(Self) -> @Foundation.NSDate?
+pub fn CSSearchableItemAttributeSet::gps_dest_bearing(Self) -> @Foundation.NSNumber?
+pub fn CSSearchableItemAttributeSet::gps_dest_distance(Self) -> @Foundation.NSNumber?
+pub fn CSSearchableItemAttributeSet::gps_dest_latitude(Self) -> @Foundation.NSNumber?
+pub fn CSSearchableItemAttributeSet::gps_dest_longitude(Self) -> @Foundation.NSNumber?
+pub fn CSSearchableItemAttributeSet::gps_differental(Self) -> @Foundation.NSNumber?
+pub fn CSSearchableItemAttributeSet::gps_map_datum(Self) -> String?
+pub fn CSSearchableItemAttributeSet::gps_measure_mode(Self) -> String?
+pub fn CSSearchableItemAttributeSet::gps_processing_method(Self) -> String?
+pub fn CSSearchableItemAttributeSet::gps_status(Self) -> String?
+pub fn CSSearchableItemAttributeSet::gps_track(Self) -> @Foundation.NSNumber?
+pub fn CSSearchableItemAttributeSet::gpsdop(Self) -> @Foundation.NSNumber?
+pub fn CSSearchableItemAttributeSet::has_alpha_channel(Self) -> @Foundation.NSNumber?
+pub fn CSSearchableItemAttributeSet::hash() -> UInt64
+pub fn CSSearchableItemAttributeSet::hash_combine(Self, Hasher) -> Unit
+pub fn CSSearchableItemAttributeSet::headline(Self) -> String?
+pub fn CSSearchableItemAttributeSet::hidden_additional_recipients(Self) -> @Foundation.NSArrayOf[CSPerson]?
+pub fn CSSearchableItemAttributeSet::html_content_data(Self) -> @Foundation.NSData?
+pub fn CSSearchableItemAttributeSet::identifier(Self) -> String?
+pub fn CSSearchableItemAttributeSet::image_direction(Self) -> @Foundation.NSNumber?
+pub fn CSSearchableItemAttributeSet::important_dates(Self) -> @Foundation.NSArrayOf[@Foundation.NSDate]?
+pub fn CSSearchableItemAttributeSet::information(Self) -> String?
+pub fn CSSearchableItemAttributeSet::init(Self) -> Self
+pub fn CSSearchableItemAttributeSet::init_with_content_type(Self, @UniformTypeIdentifiers.UTType) -> Self
+pub fn[S : @Foundation.ToNSString] CSSearchableItemAttributeSet::init_with_item_content_type(Self, S) -> Self
+pub fn CSSearchableItemAttributeSet::initialize() -> Unit
+pub fn CSSearchableItemAttributeSet::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CSSearchableItemAttributeSet::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CSSearchableItemAttributeSet::instant_message_addresses(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]?
+pub fn CSSearchableItemAttributeSet::instructions(Self) -> String?
+pub fn CSSearchableItemAttributeSet::is_flash_on(Self) -> @Foundation.NSNumber?
+pub fn CSSearchableItemAttributeSet::is_focal_length35mm(Self) -> @Foundation.NSNumber?
+pub fn CSSearchableItemAttributeSet::is_general_midi_sequence(Self) -> @Foundation.NSNumber?
+pub fn CSSearchableItemAttributeSet::is_likely_junk(Self) -> @Foundation.NSNumber
+pub fn CSSearchableItemAttributeSet::is_local(Self) -> @Foundation.NSNumber?
+pub fn CSSearchableItemAttributeSet::is_priority(Self) -> @Foundation.NSNumber? raise @Objc2Runtime.CocoaError
+pub fn CSSearchableItemAttributeSet::is_priority_available() -> Bool
+pub fn CSSearchableItemAttributeSet::is_red_eye_on(Self) -> @Foundation.NSNumber?
+pub fn CSSearchableItemAttributeSet::is_streamable(Self) -> @Foundation.NSNumber?
+pub fn CSSearchableItemAttributeSet::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn CSSearchableItemAttributeSet::is_user_created(Self) -> @Foundation.NSNumber?
+pub fn CSSearchableItemAttributeSet::is_user_curated(Self) -> @Foundation.NSNumber?
+pub fn CSSearchableItemAttributeSet::is_user_owned(Self) -> @Foundation.NSNumber?
+pub fn CSSearchableItemAttributeSet::iso_speed(Self) -> @Foundation.NSNumber?
+pub fn[S : @Foundation.ToNSString] CSSearchableItemAttributeSet::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CSSearchableItemAttributeSet::key_signature(Self) -> String?
+pub fn CSSearchableItemAttributeSet::keywords(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]?
+pub fn CSSearchableItemAttributeSet::kind(Self) -> String?
+pub fn CSSearchableItemAttributeSet::languages(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]?
+pub fn CSSearchableItemAttributeSet::last_used_date(Self) -> @Foundation.NSDate?
+pub fn CSSearchableItemAttributeSet::latitude(Self) -> @Foundation.NSNumber?
+pub fn CSSearchableItemAttributeSet::layer_names(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]?
+pub fn CSSearchableItemAttributeSet::lens_model(Self) -> String?
+pub fn CSSearchableItemAttributeSet::load() -> Unit
+pub fn CSSearchableItemAttributeSet::longitude(Self) -> @Foundation.NSNumber?
+pub fn CSSearchableItemAttributeSet::lyricist(Self) -> String?
+pub fn CSSearchableItemAttributeSet::mailbox_identifiers(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]?
+pub fn CSSearchableItemAttributeSet::max_aperture(Self) -> @Foundation.NSNumber?
+pub fn CSSearchableItemAttributeSet::media_types(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]?
+pub fn CSSearchableItemAttributeSet::metadata_modification_date(Self) -> @Foundation.NSDate?
+pub fn CSSearchableItemAttributeSet::metering_mode(Self) -> String?
+pub fn CSSearchableItemAttributeSet::musical_genre(Self) -> String?
+pub fn CSSearchableItemAttributeSet::musical_instrument_category(Self) -> String?
+pub fn CSSearchableItemAttributeSet::musical_instrument_name(Self) -> String?
+pub fn CSSearchableItemAttributeSet::named_location(Self) -> String?
+pub fn CSSearchableItemAttributeSet::new() -> Self
+pub fn CSSearchableItemAttributeSet::new_with_content_type(@UniformTypeIdentifiers.UTType) -> Self
+pub fn[S : @Foundation.ToNSString] CSSearchableItemAttributeSet::new_with_item_content_type(S) -> Self
+pub fn CSSearchableItemAttributeSet::not_equal(Self, Self) -> Bool
+pub fn CSSearchableItemAttributeSet::organizations(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]?
+pub fn CSSearchableItemAttributeSet::orientation(Self) -> @Foundation.NSNumber?
+pub fn CSSearchableItemAttributeSet::original_format(Self) -> String?
+pub fn CSSearchableItemAttributeSet::original_source(Self) -> String?
+pub fn CSSearchableItemAttributeSet::output(Self, &Logger) -> Unit
+pub fn CSSearchableItemAttributeSet::page_count(Self) -> @Foundation.NSNumber?
+pub fn CSSearchableItemAttributeSet::page_height(Self) -> @Foundation.NSNumber?
+pub fn CSSearchableItemAttributeSet::page_width(Self) -> @Foundation.NSNumber?
+pub fn CSSearchableItemAttributeSet::participants(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]?
+pub fn CSSearchableItemAttributeSet::path(Self) -> String?
+pub fn CSSearchableItemAttributeSet::performers(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]?
+pub fn CSSearchableItemAttributeSet::phone_numbers(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]?
+pub fn CSSearchableItemAttributeSet::pixel_count(Self) -> @Foundation.NSNumber?
+pub fn CSSearchableItemAttributeSet::pixel_height(Self) -> @Foundation.NSNumber?
+pub fn CSSearchableItemAttributeSet::pixel_width(Self) -> @Foundation.NSNumber?
+pub fn CSSearchableItemAttributeSet::play_count(Self) -> @Foundation.NSNumber?
+pub fn CSSearchableItemAttributeSet::postal_code(Self) -> String?
+pub fn CSSearchableItemAttributeSet::primary_recipients(Self) -> @Foundation.NSArrayOf[CSPerson]?
+pub fn CSSearchableItemAttributeSet::producer(Self) -> String?
+pub fn CSSearchableItemAttributeSet::profile_name(Self) -> String?
+pub fn CSSearchableItemAttributeSet::projects(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]?
+pub fn CSSearchableItemAttributeSet::provider_data_type_identifiers(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]?
+pub fn CSSearchableItemAttributeSet::provider_file_type_identifiers(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]?
+pub fn CSSearchableItemAttributeSet::provider_in_place_file_type_identifiers(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]?
+pub fn CSSearchableItemAttributeSet::publishers(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]?
+pub fn CSSearchableItemAttributeSet::ranking_hint(Self) -> @Foundation.NSNumber?
+pub fn CSSearchableItemAttributeSet::rating(Self) -> @Foundation.NSNumber?
+pub fn CSSearchableItemAttributeSet::rating_description(Self) -> String?
+pub fn CSSearchableItemAttributeSet::recipient_addresses(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]?
+pub fn CSSearchableItemAttributeSet::recipient_email_addresses(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]?
+pub fn CSSearchableItemAttributeSet::recipient_names(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]?
+pub fn CSSearchableItemAttributeSet::recording_date(Self) -> @Foundation.NSDate?
+pub fn CSSearchableItemAttributeSet::related_unique_identifier(Self) -> String?
+pub fn CSSearchableItemAttributeSet::resolution_height_dpi(Self) -> @Foundation.NSNumber?
+pub fn CSSearchableItemAttributeSet::resolution_width_dpi(Self) -> @Foundation.NSNumber?
+pub fn CSSearchableItemAttributeSet::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CSSearchableItemAttributeSet::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn CSSearchableItemAttributeSet::rights(Self) -> String?
+pub fn CSSearchableItemAttributeSet::role(Self) -> String?
+pub fn CSSearchableItemAttributeSet::security_method(Self) -> String?
+pub fn CSSearchableItemAttributeSet::set_account_handles(Self, @Foundation.NSArrayOf[@Foundation.NSString]?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_account_identifier(Self, @Foundation.NSString?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_acquisition_make(Self, @Foundation.NSString?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_acquisition_model(Self, @Foundation.NSString?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_action_identifiers(Self, @Foundation.NSArrayOf[@Foundation.NSString]) -> Unit
+pub fn CSSearchableItemAttributeSet::set_added_date(Self, @Foundation.NSDate?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_additional_recipients(Self, @Foundation.NSArrayOf[CSPerson]?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_album(Self, @Foundation.NSString?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_all_day(Self, @Foundation.NSNumber?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_alternate_names(Self, @Foundation.NSArrayOf[@Foundation.NSString]?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_altitude(Self, @Foundation.NSNumber?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_aperture(Self, @Foundation.NSNumber?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_artist(Self, @Foundation.NSString?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_audiences(Self, @Foundation.NSArrayOf[@Foundation.NSString]?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_audio_bit_rate(Self, @Foundation.NSNumber?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_audio_channel_count(Self, @Foundation.NSNumber?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_audio_encoding_application(Self, @Foundation.NSString?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_audio_sample_rate(Self, @Foundation.NSNumber?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_audio_track_number(Self, @Foundation.NSNumber?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_author_addresses(Self, @Foundation.NSArrayOf[@Foundation.NSString]?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_author_email_addresses(Self, @Foundation.NSArrayOf[@Foundation.NSString]?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_author_names(Self, @Foundation.NSArrayOf[@Foundation.NSString]?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_authors(Self, @Foundation.NSArrayOf[CSPerson]?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_bits_per_sample(Self, @Foundation.NSNumber?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_camera_owner(Self, @Foundation.NSString?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_city(Self, @Foundation.NSString?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_codecs(Self, @Foundation.NSArrayOf[@Foundation.NSString]?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_color_space(Self, @Foundation.NSString?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_comment(Self, @Foundation.NSString?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_completion_date(Self, @Foundation.NSDate?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_composer(Self, @Foundation.NSString?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_contact_keywords(Self, @Foundation.NSArrayOf[@Foundation.NSString]?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_container_display_name(Self, @Foundation.NSString?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_container_identifier(Self, @Foundation.NSString?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_container_order(Self, @Foundation.NSNumber?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_container_title(Self, @Foundation.NSString?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_content_creation_date(Self, @Foundation.NSDate?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_content_description(Self, @Foundation.NSString?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_content_modification_date(Self, @Foundation.NSDate?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_content_rating(Self, @Foundation.NSNumber?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_content_sources(Self, @Foundation.NSArrayOf[@Foundation.NSString]?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_content_type(Self, @Foundation.NSString?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_content_type_tree(Self, @Foundation.NSArrayOf[@Foundation.NSString]?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_content_url(Self, @Foundation.NSURL?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_contributors(Self, @Foundation.NSArrayOf[@Foundation.NSString]?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_copyright(Self, @Foundation.NSString?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_country(Self, @Foundation.NSString?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_coverage(Self, @Foundation.NSArrayOf[@Foundation.NSString]?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_creator(Self, @Foundation.NSString?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_dark_thumbnail_url(Self, @Foundation.NSURL?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_delivery_type(Self, @Foundation.NSNumber?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_director(Self, @Foundation.NSString?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_display_name(Self, @Foundation.NSString?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_domain_identifier(Self, @Foundation.NSString?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_downloaded_date(Self, @Foundation.NSDate?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_due_date(Self, @Foundation.NSDate?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_duration(Self, @Foundation.NSNumber?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_editors(Self, @Foundation.NSArrayOf[@Foundation.NSString]?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_email_addresses(Self, @Foundation.NSArrayOf[@Foundation.NSString]?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_email_headers(Self, @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSArray]?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_encoding_applications(Self, @Foundation.NSArrayOf[@Foundation.NSString]?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_end_date(Self, @Foundation.NSDate?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_exif_version(Self, @Foundation.NSString?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_exifgps_version(Self, @Foundation.NSString?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_exposure_mode(Self, @Foundation.NSNumber?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_exposure_program(Self, @Foundation.NSString?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_exposure_time(Self, @Foundation.NSNumber?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_exposure_time_string(Self, @Foundation.NSString?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_f_number(Self, @Foundation.NSNumber?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_file_size(Self, @Foundation.NSNumber?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_flash_on(Self, @Foundation.NSNumber?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_focal_length(Self, @Foundation.NSNumber?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_focal_length35mm(Self, @Foundation.NSNumber?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_font_names(Self, @Foundation.NSArrayOf[@Foundation.NSString]?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_fully_formatted_address(Self, @Foundation.NSString?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_general_midi_sequence(Self, @Foundation.NSNumber?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_genre(Self, @Foundation.NSString?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_gps_area_information(Self, @Foundation.NSString?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_gps_date_stamp(Self, @Foundation.NSDate?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_gps_dest_bearing(Self, @Foundation.NSNumber?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_gps_dest_distance(Self, @Foundation.NSNumber?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_gps_dest_latitude(Self, @Foundation.NSNumber?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_gps_dest_longitude(Self, @Foundation.NSNumber?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_gps_differental(Self, @Foundation.NSNumber?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_gps_map_datum(Self, @Foundation.NSString?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_gps_measure_mode(Self, @Foundation.NSString?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_gps_processing_method(Self, @Foundation.NSString?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_gps_status(Self, @Foundation.NSString?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_gps_track(Self, @Foundation.NSNumber?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_gpsdop(Self, @Foundation.NSNumber?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_has_alpha_channel(Self, @Foundation.NSNumber?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_headline(Self, @Foundation.NSString?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_hidden_additional_recipients(Self, @Foundation.NSArrayOf[CSPerson]?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_html_content_data(Self, @Foundation.NSData?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_identifier(Self, @Foundation.NSString?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_image_direction(Self, @Foundation.NSNumber?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_important_dates(Self, @Foundation.NSArrayOf[@Foundation.NSDate]?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_information(Self, @Foundation.NSString?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_instant_message_addresses(Self, @Foundation.NSArrayOf[@Foundation.NSString]?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_instructions(Self, @Foundation.NSString?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_iso_speed(Self, @Foundation.NSNumber?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_key_signature(Self, @Foundation.NSString?) -> Unit
+pub fn[S : @Foundation.ToNSString] CSSearchableItemAttributeSet::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CSSearchableItemAttributeSet::set_keywords(Self, @Foundation.NSArrayOf[@Foundation.NSString]?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_kind(Self, @Foundation.NSString?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_languages(Self, @Foundation.NSArrayOf[@Foundation.NSString]?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_last_used_date(Self, @Foundation.NSDate?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_latitude(Self, @Foundation.NSNumber?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_layer_names(Self, @Foundation.NSArrayOf[@Foundation.NSString]?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_lens_model(Self, @Foundation.NSString?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_likely_junk(Self, @Foundation.NSNumber) -> Unit
+pub fn CSSearchableItemAttributeSet::set_local(Self, @Foundation.NSNumber?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_longitude(Self, @Foundation.NSNumber?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_lyricist(Self, @Foundation.NSString?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_mailbox_identifiers(Self, @Foundation.NSArrayOf[@Foundation.NSString]?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_max_aperture(Self, @Foundation.NSNumber?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_media_types(Self, @Foundation.NSArrayOf[@Foundation.NSString]?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_metadata_modification_date(Self, @Foundation.NSDate?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_metering_mode(Self, @Foundation.NSString?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_musical_genre(Self, @Foundation.NSString?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_musical_instrument_category(Self, @Foundation.NSString?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_musical_instrument_name(Self, @Foundation.NSString?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_named_location(Self, @Foundation.NSString?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_organizations(Self, @Foundation.NSArrayOf[@Foundation.NSString]?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_orientation(Self, @Foundation.NSNumber?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_original_format(Self, @Foundation.NSString?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_original_source(Self, @Foundation.NSString?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_page_count(Self, @Foundation.NSNumber?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_page_height(Self, @Foundation.NSNumber?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_page_width(Self, @Foundation.NSNumber?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_participants(Self, @Foundation.NSArrayOf[@Foundation.NSString]?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_path(Self, @Foundation.NSString?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_performers(Self, @Foundation.NSArrayOf[@Foundation.NSString]?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_phone_numbers(Self, @Foundation.NSArrayOf[@Foundation.NSString]?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_pixel_count(Self, @Foundation.NSNumber?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_pixel_height(Self, @Foundation.NSNumber?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_pixel_width(Self, @Foundation.NSNumber?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_play_count(Self, @Foundation.NSNumber?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_postal_code(Self, @Foundation.NSString?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_primary_recipients(Self, @Foundation.NSArrayOf[CSPerson]?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_producer(Self, @Foundation.NSString?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_profile_name(Self, @Foundation.NSString?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_projects(Self, @Foundation.NSArrayOf[@Foundation.NSString]?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_provider_data_type_identifiers(Self, @Foundation.NSArrayOf[@Foundation.NSString]?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_provider_file_type_identifiers(Self, @Foundation.NSArrayOf[@Foundation.NSString]?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_provider_in_place_file_type_identifiers(Self, @Foundation.NSArrayOf[@Foundation.NSString]?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_publishers(Self, @Foundation.NSArrayOf[@Foundation.NSString]?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_ranking_hint(Self, @Foundation.NSNumber?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_rating(Self, @Foundation.NSNumber?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_rating_description(Self, @Foundation.NSString?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_recipient_addresses(Self, @Foundation.NSArrayOf[@Foundation.NSString]?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_recipient_email_addresses(Self, @Foundation.NSArrayOf[@Foundation.NSString]?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_recipient_names(Self, @Foundation.NSArrayOf[@Foundation.NSString]?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_recording_date(Self, @Foundation.NSDate?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_red_eye_on(Self, @Foundation.NSNumber?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_related_unique_identifier(Self, @Foundation.NSString?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_resolution_height_dpi(Self, @Foundation.NSNumber?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_resolution_width_dpi(Self, @Foundation.NSNumber?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_rights(Self, @Foundation.NSString?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_role(Self, @Foundation.NSString?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_security_method(Self, @Foundation.NSString?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_shared_item_content_type(Self, @UniformTypeIdentifiers.UTType?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_speed(Self, @Foundation.NSNumber?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_start_date(Self, @Foundation.NSDate?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_state_or_province(Self, @Foundation.NSString?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_streamable(Self, @Foundation.NSNumber?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_sub_thoroughfare(Self, @Foundation.NSString?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_subject(Self, @Foundation.NSString?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_supports_navigation(Self, @Foundation.NSNumber?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_supports_phone_call(Self, @Foundation.NSNumber?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_tempo(Self, @Foundation.NSNumber?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_text_content(Self, @Foundation.NSString?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_theme(Self, @Foundation.NSString?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_thoroughfare(Self, @Foundation.NSString?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_thumbnail_data(Self, @Foundation.NSData?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_thumbnail_url(Self, @Foundation.NSURL?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_time_signature(Self, @Foundation.NSString?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_timestamp(Self, @Foundation.NSDate?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_title(Self, @Foundation.NSString?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_total_bit_rate(Self, @Foundation.NSNumber?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_transcribed_text_content(Self, @Foundation.NSString?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CSSearchableItemAttributeSet::set_transcribed_text_content_available() -> Bool
+pub fn CSSearchableItemAttributeSet::set_url(Self, @Foundation.NSURL?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_user_created(Self, @Foundation.NSNumber?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_user_curated(Self, @Foundation.NSNumber?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_user_owned(Self, @Foundation.NSNumber?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_value(Self, @Foundation.NSObject?, for_custom_key~ : CSCustomAttributeKey) -> Unit
+pub fn CSSearchableItemAttributeSet::set_version(Self, @Foundation.NSString?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_video_bit_rate(Self, @Foundation.NSNumber?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_weak_related_unique_identifier(Self, @Foundation.NSString?) -> Unit
+pub fn CSSearchableItemAttributeSet::set_white_balance(Self, @Foundation.NSNumber?) -> Unit
+pub fn CSSearchableItemAttributeSet::shared_item_content_type(Self) -> @UniformTypeIdentifiers.UTType?
+pub fn CSSearchableItemAttributeSet::speed(Self) -> @Foundation.NSNumber?
+pub fn CSSearchableItemAttributeSet::start_date(Self) -> @Foundation.NSDate?
+pub fn CSSearchableItemAttributeSet::state_or_province(Self) -> String?
+pub fn CSSearchableItemAttributeSet::static_class() -> @Objc2Runtime.Class?
+pub fn CSSearchableItemAttributeSet::sub_thoroughfare(Self) -> String?
+pub fn CSSearchableItemAttributeSet::subject(Self) -> String?
+pub fn CSSearchableItemAttributeSet::superclass() -> @Objc2Runtime.Class
+pub fn CSSearchableItemAttributeSet::supports_navigation(Self) -> @Foundation.NSNumber?
+pub fn CSSearchableItemAttributeSet::supports_phone_call(Self) -> @Foundation.NSNumber?
+pub fn CSSearchableItemAttributeSet::supports_secure_coding() -> Bool
+pub fn CSSearchableItemAttributeSet::tap(Self, (Self) -> Unit) -> Self
+pub fn CSSearchableItemAttributeSet::tempo(Self) -> @Foundation.NSNumber?
+pub fn CSSearchableItemAttributeSet::text_content(Self) -> String?
+pub fn CSSearchableItemAttributeSet::text_content_summary(Self) -> String? raise @Objc2Runtime.CocoaError
+pub fn CSSearchableItemAttributeSet::text_content_summary_available() -> Bool
+pub fn CSSearchableItemAttributeSet::theme(Self) -> String?
+pub fn CSSearchableItemAttributeSet::thoroughfare(Self) -> String?
+pub fn CSSearchableItemAttributeSet::thumbnail_data(Self) -> @Foundation.NSData?
+pub fn CSSearchableItemAttributeSet::thumbnail_url(Self) -> @Foundation.NSURL?
+pub fn CSSearchableItemAttributeSet::time_signature(Self) -> String?
+pub fn CSSearchableItemAttributeSet::timestamp(Self) -> @Foundation.NSDate?
+pub fn CSSearchableItemAttributeSet::title(Self) -> String?
+pub fn CSSearchableItemAttributeSet::to_string(Self) -> String
+pub fn CSSearchableItemAttributeSet::total_bit_rate(Self) -> @Foundation.NSNumber?
+pub fn CSSearchableItemAttributeSet::transcribed_text_content(Self) -> String? raise @Objc2Runtime.CocoaError
+pub fn CSSearchableItemAttributeSet::transcribed_text_content_available() -> Bool
+pub fn CSSearchableItemAttributeSet::url(Self) -> @Foundation.NSURL?
+pub fn CSSearchableItemAttributeSet::use_stored_accessor() -> Bool
+pub fn CSSearchableItemAttributeSet::value_for_custom_key(Self, CSCustomAttributeKey) -> @Foundation.NSObject?
+pub fn CSSearchableItemAttributeSet::version(Self) -> String?
+pub fn CSSearchableItemAttributeSet::video_bit_rate(Self) -> @Foundation.NSNumber?
+pub fn CSSearchableItemAttributeSet::weak_related_unique_identifier(Self) -> String?
+pub fn CSSearchableItemAttributeSet::white_balance(Self) -> @Foundation.NSNumber?
+pub impl Eq for CSSearchableItemAttributeSet
+pub impl Hash for CSSearchableItemAttributeSet
+pub impl Show for CSSearchableItemAttributeSet
+pub impl IsCSSearchableItemAttributeSet for CSSearchableItemAttributeSet
+pub impl @Foundation.IsNSObject for CSSearchableItemAttributeSet
+pub impl @Objc2Runtime.ObjCObject for CSSearchableItemAttributeSet
+
+pub enum CSSearchableItemUpdateListenerOptions {
+}
+pub fn CSSearchableItemUpdateListenerOptions::default() -> @Objc2Runtime.Bitflags[Self]
+pub fn CSSearchableItemUpdateListenerOptions::priority() -> @Objc2Runtime.Bitflags[Self]
+pub fn CSSearchableItemUpdateListenerOptions::summarization() -> @Objc2Runtime.Bitflags[Self]
+
+pub struct CSSuggestion(@Objc2Runtime.Object)
+pub fn CSSuggestion::access_instance_variables_directly() -> Bool
+pub fn CSSuggestion::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CSSuggestion::alloc() -> Self
+pub fn CSSuggestion::as_cssuggestion(Self) -> Self
+pub fn CSSuggestion::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CSSuggestion::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CSSuggestion::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CSSuggestion::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CSSuggestion::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CSSuggestion::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CSSuggestion::cast(S) -> Self?
+pub fn CSSuggestion::class() -> @Objc2Runtime.Class
+pub fn CSSuggestion::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CSSuggestion::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CSSuggestion::compare(Self, Self) -> @Foundation.NSComparisonResult
+pub fn CSSuggestion::compare_by_rank(Self, Self) -> @Foundation.NSComparisonResult
+pub fn CSSuggestion::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CSSuggestion::debug_description() -> String?
+pub fn CSSuggestion::description() -> String?
+pub fn CSSuggestion::equal(Self, Self) -> Bool
+pub fn CSSuggestion::from_object(@Objc2Runtime.Object) -> Self
+pub fn CSSuggestion::hash() -> UInt64
+pub fn CSSuggestion::hash_combine(Self, Hasher) -> Unit
+pub fn CSSuggestion::init(Self) -> Self
+pub fn CSSuggestion::initialize() -> Unit
+pub fn CSSuggestion::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CSSuggestion::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CSSuggestion::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CSSuggestion::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CSSuggestion::load() -> Unit
+pub fn CSSuggestion::localized_attributed_suggestion(Self) -> @Foundation.NSAttributedString
+pub fn CSSuggestion::new() -> Self
+pub fn CSSuggestion::not_equal(Self, Self) -> Bool
+pub fn CSSuggestion::output(Self, &Logger) -> Unit
+pub fn CSSuggestion::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CSSuggestion::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CSSuggestion::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CSSuggestion::set_version(Int64) -> Unit
+pub fn CSSuggestion::static_class() -> @Objc2Runtime.Class?
+pub fn CSSuggestion::suggestion_kind(Self) -> CSSuggestionKind
+pub fn CSSuggestion::superclass() -> @Objc2Runtime.Class
+pub fn CSSuggestion::supports_secure_coding() -> Bool
+pub fn CSSuggestion::tap(Self, (Self) -> Unit) -> Self
+pub fn CSSuggestion::to_string(Self) -> String
+pub fn CSSuggestion::use_stored_accessor() -> Bool
+pub fn CSSuggestion::version() -> Int64
+pub impl Eq for CSSuggestion
+pub impl Hash for CSSuggestion
+pub impl Show for CSSuggestion
+pub impl IsCSSuggestion for CSSuggestion
+pub impl @Foundation.IsNSObject for CSSuggestion
+pub impl @Objc2Runtime.ObjCObject for CSSuggestion
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CSSuggestionKind(Int64)
+pub fn CSSuggestionKind::compare(Self, Self) -> Int32
+pub fn CSSuggestionKind::custom() -> Self
+pub fn CSSuggestionKind::default() -> Self
+pub fn CSSuggestionKind::equal(Self, Self) -> Bool
+pub fn CSSuggestionKind::from_raw(Int64) -> Self
+pub fn CSSuggestionKind::hash(Self) -> Int32
+pub fn CSSuggestionKind::hash_combine(Self, Hasher) -> Unit
+pub fn CSSuggestionKind::none() -> Self
+pub fn CSSuggestionKind::not_equal(Self, Self) -> Bool
+pub fn CSSuggestionKind::op_ge(Self, Self) -> Bool
+pub fn CSSuggestionKind::op_gt(Self, Self) -> Bool
+pub fn CSSuggestionKind::op_le(Self, Self) -> Bool
+pub fn CSSuggestionKind::op_lt(Self, Self) -> Bool
+pub fn CSSuggestionKind::output(Self, &Logger) -> Unit
+pub fn CSSuggestionKind::to_raw(Self) -> Int64
+pub fn CSSuggestionKind::to_repr(Self) -> @debug.Repr
+pub fn CSSuggestionKind::to_string(Self) -> String
+pub impl Show for CSSuggestionKind
+pub impl @Objc2Runtime.CEnum for CSSuggestionKind
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CSUserInteraction(Int64)
+pub fn CSUserInteraction::compare(Self, Self) -> Int32
+pub fn CSUserInteraction::default() -> Self
+pub fn CSUserInteraction::equal(Self, Self) -> Bool
+pub fn CSUserInteraction::focus() -> Self
+pub fn CSUserInteraction::from_raw(Int64) -> Self
+pub fn CSUserInteraction::hash(Self) -> Int32
+pub fn CSUserInteraction::hash_combine(Self, Hasher) -> Unit
+pub fn CSUserInteraction::not_equal(Self, Self) -> Bool
+pub fn CSUserInteraction::op_ge(Self, Self) -> Bool
+pub fn CSUserInteraction::op_gt(Self, Self) -> Bool
+pub fn CSUserInteraction::op_le(Self, Self) -> Bool
+pub fn CSUserInteraction::op_lt(Self, Self) -> Bool
+pub fn CSUserInteraction::output(Self, &Logger) -> Unit
+pub fn CSUserInteraction::select() -> Self
+pub fn CSUserInteraction::to_raw(Self) -> Int64
+pub fn CSUserInteraction::to_repr(Self) -> @debug.Repr
+pub fn CSUserInteraction::to_string(Self) -> String
+pub impl Show for CSUserInteraction
+pub impl @Objc2Runtime.CEnum for CSUserInteraction
+
+pub struct CSUserQuery(@Objc2Runtime.Object)
+pub fn CSUserQuery::access_instance_variables_directly() -> Bool
+pub fn CSUserQuery::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CSUserQuery::alloc() -> Self
+pub fn CSUserQuery::as_cssearchquery(Self) -> CSSearchQuery
+pub fn CSUserQuery::as_csuserquery(Self) -> Self
+pub fn CSUserQuery::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CSUserQuery::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CSUserQuery::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CSUserQuery::cancel(Self) -> Unit
+pub fn CSUserQuery::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CSUserQuery::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CSUserQuery::cast(S) -> Self?
+pub fn CSUserQuery::class() -> @Objc2Runtime.Class
+pub fn CSUserQuery::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CSUserQuery::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CSUserQuery::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CSUserQuery::debug_description() -> String?
+pub fn CSUserQuery::description() -> String?
+pub fn CSUserQuery::equal(Self, Self) -> Bool
+pub fn CSUserQuery::found_suggestion_count(Self) -> Int64
+pub fn CSUserQuery::found_suggestions_handler(Self) -> @Objc2Runtime.Block?
+pub fn CSUserQuery::from_object(@Objc2Runtime.Object) -> Self
+pub fn CSUserQuery::hash() -> UInt64
+pub fn CSUserQuery::hash_combine(Self, Hasher) -> Unit
+pub fn CSUserQuery::init(Self) -> Self
+pub fn[S : @Foundation.ToNSString] CSUserQuery::init_with_query_string_attributes(Self, S, attributes? : @Foundation.NSArrayOf[@Foundation.NSString]) -> Self
+pub fn[S : @Foundation.ToNSString] CSUserQuery::init_with_query_string_query_context(Self, S, query_context? : CSSearchQueryContext) -> Self
+pub fn CSUserQuery::init_with_user_query_string(Self, user_query_string? : @Foundation.NSString, user_query_context? : CSUserQueryContext) -> Self
+pub fn CSUserQuery::initialize() -> Unit
+pub fn CSUserQuery::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CSUserQuery::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CSUserQuery::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CSUserQuery::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CSUserQuery::load() -> Unit
+pub fn CSUserQuery::new() -> Self
+pub fn[S : @Foundation.ToNSString] CSUserQuery::new_with_query_string_attributes(S, attributes? : @Foundation.NSArrayOf[@Foundation.NSString]) -> Self
+pub fn[S : @Foundation.ToNSString] CSUserQuery::new_with_query_string_query_context(S, query_context? : CSSearchQueryContext) -> Self
+pub fn CSUserQuery::new_with_user_query_string(user_query_string? : @Foundation.NSString, user_query_context? : CSUserQueryContext) -> Self
+pub fn CSUserQuery::not_equal(Self, Self) -> Bool
+pub fn CSUserQuery::output(Self, &Logger) -> Unit
+pub fn CSUserQuery::prepare() -> Unit raise @Objc2Runtime.CocoaError
+pub fn CSUserQuery::prepare_available() -> Bool
+pub fn CSUserQuery::prepare_protection_classes(@Foundation.NSArrayOf[@Foundation.NSString]) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CSUserQuery::prepare_protection_classes_available() -> Bool
+pub fn CSUserQuery::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CSUserQuery::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn CSUserQuery::set_found_suggestions_handler(Self, (@Foundation.NSArray) -> Unit) -> Unit
+pub fn CSUserQuery::set_found_suggestions_handler_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn[S : @Foundation.ToNSString] CSUserQuery::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CSUserQuery::set_version(Int64) -> Unit
+pub fn CSUserQuery::start(Self) -> Unit
+pub fn CSUserQuery::static_class() -> @Objc2Runtime.Class?
+pub fn CSUserQuery::superclass() -> @Objc2Runtime.Class
+pub fn CSUserQuery::tap(Self, (Self) -> Unit) -> Self
+pub fn CSUserQuery::to_string(Self) -> String
+pub fn CSUserQuery::use_stored_accessor() -> Bool
+pub fn CSUserQuery::user_engaged_with_item(Self, CSSearchableItem, visible_items~ : @Foundation.NSArrayOf[CSSearchableItem], user_interaction_type~ : CSUserInteraction) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CSUserQuery::user_engaged_with_item_available() -> Bool
+pub fn CSUserQuery::user_engaged_with_suggestion(Self, CSSuggestion, visible_suggestions~ : @Foundation.NSArrayOf[CSSuggestion], user_interaction_type~ : CSUserInteraction) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CSUserQuery::user_engaged_with_suggestion_available() -> Bool
+pub fn CSUserQuery::version() -> Int64
+pub impl Eq for CSUserQuery
+pub impl Hash for CSUserQuery
+pub impl Show for CSUserQuery
+pub impl IsCSSearchQuery for CSUserQuery
+pub impl IsCSUserQuery for CSUserQuery
+pub impl @Foundation.IsNSObject for CSUserQuery
+pub impl @Objc2Runtime.ObjCObject for CSUserQuery
+
+pub struct CSUserQueryContext(@Objc2Runtime.Object)
+pub fn CSUserQueryContext::access_instance_variables_directly() -> Bool
+pub fn CSUserQueryContext::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CSUserQueryContext::alloc() -> Self
+pub fn CSUserQueryContext::as_cssearchquerycontext(Self) -> CSSearchQueryContext
+pub fn CSUserQueryContext::as_csuserquerycontext(Self) -> Self
+pub fn CSUserQueryContext::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CSUserQueryContext::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CSUserQueryContext::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CSUserQueryContext::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CSUserQueryContext::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CSUserQueryContext::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CSUserQueryContext::cast(S) -> Self?
+pub fn CSUserQueryContext::class() -> @Objc2Runtime.Class
+pub fn CSUserQueryContext::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CSUserQueryContext::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CSUserQueryContext::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CSUserQueryContext::debug_description() -> String?
+pub fn CSUserQueryContext::description() -> String?
+pub fn CSUserQueryContext::disable_semantic_search(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CSUserQueryContext::disable_semantic_search_available() -> Bool
+pub fn CSUserQueryContext::enable_ranked_results(Self) -> Bool
+pub fn CSUserQueryContext::equal(Self, Self) -> Bool
+pub fn CSUserQueryContext::from_object(@Objc2Runtime.Object) -> Self
+pub fn CSUserQueryContext::hash() -> UInt64
+pub fn CSUserQueryContext::hash_combine(Self, Hasher) -> Unit
+pub fn CSUserQueryContext::init(Self) -> Self
+pub fn CSUserQueryContext::initialize() -> Unit
+pub fn CSUserQueryContext::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CSUserQueryContext::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CSUserQueryContext::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CSUserQueryContext::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CSUserQueryContext::load() -> Unit
+pub fn CSUserQueryContext::max_ranked_result_count(Self) -> Int64 raise @Objc2Runtime.CocoaError
+pub fn CSUserQueryContext::max_ranked_result_count_available() -> Bool
+pub fn CSUserQueryContext::max_result_count(Self) -> Int64
+pub fn CSUserQueryContext::max_suggestion_count(Self) -> Int64
+pub fn CSUserQueryContext::new() -> Self
+pub fn CSUserQueryContext::not_equal(Self, Self) -> Bool
+pub fn CSUserQueryContext::output(Self, &Logger) -> Unit
+pub fn CSUserQueryContext::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CSUserQueryContext::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn CSUserQueryContext::set_disable_semantic_search(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CSUserQueryContext::set_disable_semantic_search_available() -> Bool
+pub fn CSUserQueryContext::set_enable_ranked_results(Self, Bool) -> Unit
+pub fn[S : @Foundation.ToNSString] CSUserQueryContext::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CSUserQueryContext::set_max_ranked_result_count(Self, Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CSUserQueryContext::set_max_ranked_result_count_available() -> Bool
+pub fn CSUserQueryContext::set_max_result_count(Self, Int64) -> Unit
+pub fn CSUserQueryContext::set_max_suggestion_count(Self, Int64) -> Unit
+pub fn CSUserQueryContext::set_version(Int64) -> Unit
+pub fn CSUserQueryContext::static_class() -> @Objc2Runtime.Class?
+pub fn CSUserQueryContext::superclass() -> @Objc2Runtime.Class
+pub fn CSUserQueryContext::supports_secure_coding() -> Bool
+pub fn CSUserQueryContext::tap(Self, (Self) -> Unit) -> Self
+pub fn CSUserQueryContext::to_string(Self) -> String
+pub fn CSUserQueryContext::use_stored_accessor() -> Bool
+pub fn CSUserQueryContext::user_query_context() -> Self
+pub fn CSUserQueryContext::user_query_context_with_current_suggestion(CSSuggestion?) -> Self
+pub fn CSUserQueryContext::version() -> Int64
+pub impl Eq for CSUserQueryContext
+pub impl Hash for CSUserQueryContext
+pub impl Show for CSUserQueryContext
+pub impl IsCSSearchQueryContext for CSUserQueryContext
+pub impl IsCSUserQueryContext for CSUserQueryContext
+pub impl @Foundation.IsNSObject for CSUserQueryContext
+pub impl @Objc2Runtime.ObjCObject for CSUserQueryContext
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsCSCustomAttributeKey {
+  fn as_cscustomattributekey(Self) -> CSCustomAttributeKey
+}
+
+pub(open) trait IsCSImportExtension {
+  fn as_csimportextension(Self) -> CSImportExtension
+}
+
+pub(open) trait IsCSIndexExtensionRequestHandler {
+  fn as_csindexextensionrequesthandler(Self) -> CSIndexExtensionRequestHandler
+}
+
+pub(open) trait IsCSLocalizedString {
+  fn as_cslocalizedstring(Self) -> CSLocalizedString
+}
+
+pub(open) trait IsCSPerson {
+  fn as_csperson(Self) -> CSPerson
+}
+
+pub(open) trait IsCSSearchQuery {
+  fn as_cssearchquery(Self) -> CSSearchQuery
+}
+
+pub(open) trait IsCSSearchQueryContext {
+  fn as_cssearchquerycontext(Self) -> CSSearchQueryContext
+}
+
+pub(open) trait IsCSSearchableIndex {
+  fn as_cssearchableindex(Self) -> CSSearchableIndex
+}
+
+pub(open) trait IsCSSearchableIndexDelegate {
+  fn as_cssearchableindexdelegate(Self) -> CSSearchableIndexDelegate
+}
+
+pub(open) trait IsCSSearchableIndexDescription {
+  fn as_cssearchableindexdescription(Self) -> CSSearchableIndexDescription
+}
+
+pub(open) trait IsCSSearchableItem {
+  fn as_cssearchableitem(Self) -> CSSearchableItem
+}
+
+pub(open) trait IsCSSearchableItemAttributeSet {
+  fn as_cssearchableitemattributeset(Self) -> CSSearchableItemAttributeSet
+}
+
+pub(open) trait IsCSSuggestion {
+  fn as_cssuggestion(Self) -> CSSuggestion
+}
+
+pub(open) trait IsCSUserQuery {
+  fn as_csuserquery(Self) -> CSUserQuery
+}
+
+pub(open) trait IsCSUserQueryContext {
+  fn as_csuserquerycontext(Self) -> CSUserQueryContext
+}

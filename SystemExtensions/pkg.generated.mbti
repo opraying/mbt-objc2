@@ -1,0 +1,578 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/SystemExtensions"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/objc2/Dispatch",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Objc2Runtime",
+}
+
+// Values
+pub const OSSystemExtensionErrorAuthorizationRequired : Int64 = 13
+
+pub const OSSystemExtensionErrorCodeSignatureInvalid : Int64 = 8
+
+pub const OSSystemExtensionErrorDuplicateExtensionIdentifer : Int64 = 6
+
+pub const OSSystemExtensionErrorExtensionMissingIdentifier : Int64 = 5
+
+pub const OSSystemExtensionErrorExtensionNotFound : Int64 = 4
+
+pub const OSSystemExtensionErrorForbiddenBySystemPolicy : Int64 = 10
+
+pub const OSSystemExtensionErrorMissingEntitlement : Int64 = 2
+
+pub const OSSystemExtensionErrorRequestCanceled : Int64 = 11
+
+pub const OSSystemExtensionErrorRequestSuperseded : Int64 = 12
+
+pub const OSSystemExtensionErrorUnknown : Int64 = 1
+
+pub const OSSystemExtensionErrorUnknownExtensionCategory : Int64 = 7
+
+pub const OSSystemExtensionErrorUnsupportedParentBundleLocation : Int64 = 3
+
+pub const OSSystemExtensionErrorValidationFailed : Int64 = 9
+
+pub const OSSystemExtensionReplacementActionCancel : Int64 = 0
+
+pub const OSSystemExtensionReplacementActionReplace : Int64 = 1
+
+pub const OSSystemExtensionRequestCompleted : Int64 = 0
+
+pub const OSSystemExtensionRequestWillCompleteAfterReboot : Int64 = 1
+
+pub fn ns_system_extension_usage_description_key() -> String?
+
+pub fn os_bundle_usage_description_key() -> String?
+
+pub fn os_related_kernel_extension_key() -> String?
+
+pub fn os_system_extension_error_domain() -> String?
+
+// Errors
+
+// Types and methods
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct OSSystemExtensionErrorCode(Int64)
+pub fn OSSystemExtensionErrorCode::authorization_required() -> Self
+pub fn OSSystemExtensionErrorCode::compare(Self, Self) -> Int32
+pub fn OSSystemExtensionErrorCode::duplicate_extension_identifer() -> Self
+pub fn OSSystemExtensionErrorCode::equal(Self, Self) -> Bool
+pub fn OSSystemExtensionErrorCode::extension_missing_identifier() -> Self
+pub fn OSSystemExtensionErrorCode::extension_not_found() -> Self
+pub fn OSSystemExtensionErrorCode::forbidden_by_system_policy() -> Self
+pub fn OSSystemExtensionErrorCode::from_raw(Int64) -> Self
+pub fn OSSystemExtensionErrorCode::hash(Self) -> Int32
+pub fn OSSystemExtensionErrorCode::hash_combine(Self, Hasher) -> Unit
+pub fn OSSystemExtensionErrorCode::missing_entitlement() -> Self
+pub fn OSSystemExtensionErrorCode::not_equal(Self, Self) -> Bool
+pub fn OSSystemExtensionErrorCode::op_ge(Self, Self) -> Bool
+pub fn OSSystemExtensionErrorCode::op_gt(Self, Self) -> Bool
+pub fn OSSystemExtensionErrorCode::op_le(Self, Self) -> Bool
+pub fn OSSystemExtensionErrorCode::op_lt(Self, Self) -> Bool
+pub fn OSSystemExtensionErrorCode::output(Self, &Logger) -> Unit
+pub fn OSSystemExtensionErrorCode::request_canceled() -> Self
+pub fn OSSystemExtensionErrorCode::request_superseded() -> Self
+pub fn OSSystemExtensionErrorCode::signature_invalid() -> Self
+pub fn OSSystemExtensionErrorCode::to_raw(Self) -> Int64
+pub fn OSSystemExtensionErrorCode::to_repr(Self) -> @debug.Repr
+pub fn OSSystemExtensionErrorCode::to_string(Self) -> String
+pub fn OSSystemExtensionErrorCode::unknown() -> Self
+pub fn OSSystemExtensionErrorCode::unknown_extension_category() -> Self
+pub fn OSSystemExtensionErrorCode::unsupported_parent_bundle_location() -> Self
+pub fn OSSystemExtensionErrorCode::validation_failed() -> Self
+pub impl Show for OSSystemExtensionErrorCode
+pub impl @Objc2Runtime.CEnum for OSSystemExtensionErrorCode
+
+pub struct OSSystemExtensionInfo(@Objc2Runtime.Object)
+pub fn OSSystemExtensionInfo::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionInfo::access_instance_variables_directly_available() -> Bool
+pub fn OSSystemExtensionInfo::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn OSSystemExtensionInfo::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionInfo::alloc_available() -> Bool
+pub fn OSSystemExtensionInfo::as_nsobject(Self) -> @Foundation.NSObject
+pub fn OSSystemExtensionInfo::as_object(Self) -> @Objc2Runtime.Object
+pub fn OSSystemExtensionInfo::as_ossystemextensioninfo(Self) -> Self
+pub fn[S : @Foundation.ToNSString] OSSystemExtensionInfo::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionInfo::automatically_notifies_observers_for_key_available() -> Bool
+pub fn OSSystemExtensionInfo::bundle_identifier(Self) -> String raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionInfo::bundle_identifier_available() -> Bool
+pub fn OSSystemExtensionInfo::bundle_short_version(Self) -> String raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionInfo::bundle_short_version_available() -> Bool
+pub fn OSSystemExtensionInfo::bundle_version(Self) -> String raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionInfo::bundle_version_available() -> Bool
+pub fn OSSystemExtensionInfo::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionInfo::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn OSSystemExtensionInfo::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionInfo::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] OSSystemExtensionInfo::cast(S) -> Self?
+pub fn OSSystemExtensionInfo::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionInfo::class_available() -> Bool
+pub fn OSSystemExtensionInfo::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionInfo::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn OSSystemExtensionInfo::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionInfo::class_for_keyed_unarchiver_available() -> Bool
+pub fn OSSystemExtensionInfo::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionInfo::conforms_to_protocol_available() -> Bool
+pub fn OSSystemExtensionInfo::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionInfo::debug_description_available() -> Bool
+pub fn OSSystemExtensionInfo::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionInfo::description_available() -> Bool
+pub fn OSSystemExtensionInfo::equal(Self, Self) -> Bool
+pub fn OSSystemExtensionInfo::from_object(@Objc2Runtime.Object) -> Self
+pub fn OSSystemExtensionInfo::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionInfo::hash_available() -> Bool
+pub fn OSSystemExtensionInfo::hash_combine(Self, Hasher) -> Unit
+pub fn OSSystemExtensionInfo::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionInfo::init_available() -> Bool
+pub fn OSSystemExtensionInfo::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionInfo::initialize_available() -> Bool
+pub fn OSSystemExtensionInfo::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionInfo::instance_method_signature_for_selector_available() -> Bool
+pub fn OSSystemExtensionInfo::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionInfo::instances_respond_to_selector_available() -> Bool
+pub fn OSSystemExtensionInfo::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionInfo::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] OSSystemExtensionInfo::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionInfo::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn OSSystemExtensionInfo::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionInfo::load_available() -> Bool
+pub fn OSSystemExtensionInfo::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionInfo::new_available() -> Bool
+pub fn OSSystemExtensionInfo::not_equal(Self, Self) -> Bool
+pub fn OSSystemExtensionInfo::output(Self, &Logger) -> Unit
+pub fn OSSystemExtensionInfo::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionInfo::resolve_class_method_available() -> Bool
+pub fn OSSystemExtensionInfo::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionInfo::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] OSSystemExtensionInfo::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionInfo::set_keys_available() -> Bool
+pub fn OSSystemExtensionInfo::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionInfo::set_version_available() -> Bool
+pub fn OSSystemExtensionInfo::static_class() -> @Objc2Runtime.Class?
+pub fn OSSystemExtensionInfo::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionInfo::superclass_available() -> Bool
+pub fn OSSystemExtensionInfo::tap(Self, (Self) -> Unit) -> Self
+pub fn OSSystemExtensionInfo::to_string(Self) -> String
+pub fn OSSystemExtensionInfo::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionInfo::use_stored_accessor_available() -> Bool
+pub fn OSSystemExtensionInfo::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionInfo::version_available() -> Bool
+pub impl Eq for OSSystemExtensionInfo
+pub impl Hash for OSSystemExtensionInfo
+pub impl Show for OSSystemExtensionInfo
+pub impl @Foundation.IsNSObject for OSSystemExtensionInfo
+pub impl @Objc2Runtime.ObjCObject for OSSystemExtensionInfo
+pub impl IsOSSystemExtensionInfo for OSSystemExtensionInfo
+
+pub struct OSSystemExtensionManager(@Objc2Runtime.Object)
+pub fn OSSystemExtensionManager::access_instance_variables_directly() -> Bool
+pub fn OSSystemExtensionManager::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn OSSystemExtensionManager::alloc() -> Self
+pub fn OSSystemExtensionManager::as_nsobject(Self) -> @Foundation.NSObject
+pub fn OSSystemExtensionManager::as_object(Self) -> @Objc2Runtime.Object
+pub fn OSSystemExtensionManager::as_ossystemextensionmanager(Self) -> Self
+pub fn[S : @Foundation.ToNSString] OSSystemExtensionManager::automatically_notifies_observers_for_key(S) -> Bool
+pub fn OSSystemExtensionManager::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn OSSystemExtensionManager::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] OSSystemExtensionManager::cast(S) -> Self?
+pub fn OSSystemExtensionManager::class() -> @Objc2Runtime.Class
+pub fn OSSystemExtensionManager::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn OSSystemExtensionManager::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn OSSystemExtensionManager::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn OSSystemExtensionManager::debug_description() -> String?
+pub fn OSSystemExtensionManager::description() -> String?
+pub fn OSSystemExtensionManager::equal(Self, Self) -> Bool
+pub fn OSSystemExtensionManager::from_object(@Objc2Runtime.Object) -> Self
+pub fn OSSystemExtensionManager::hash() -> UInt64
+pub fn OSSystemExtensionManager::hash_combine(Self, Hasher) -> Unit
+pub fn OSSystemExtensionManager::initialize() -> Unit
+pub fn OSSystemExtensionManager::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn OSSystemExtensionManager::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn OSSystemExtensionManager::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] OSSystemExtensionManager::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn OSSystemExtensionManager::load() -> Unit
+pub fn OSSystemExtensionManager::not_equal(Self, Self) -> Bool
+pub fn OSSystemExtensionManager::output(Self, &Logger) -> Unit
+pub fn OSSystemExtensionManager::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn OSSystemExtensionManager::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] OSSystemExtensionManager::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn OSSystemExtensionManager::set_version(Int64) -> Unit
+pub fn OSSystemExtensionManager::shared_manager() -> Self
+pub fn OSSystemExtensionManager::static_class() -> @Objc2Runtime.Class?
+pub fn OSSystemExtensionManager::submit_request(Self, OSSystemExtensionRequest) -> Unit
+pub fn OSSystemExtensionManager::superclass() -> @Objc2Runtime.Class
+pub fn OSSystemExtensionManager::tap(Self, (Self) -> Unit) -> Self
+pub fn OSSystemExtensionManager::to_string(Self) -> String
+pub fn OSSystemExtensionManager::use_stored_accessor() -> Bool
+pub fn OSSystemExtensionManager::version() -> Int64
+pub impl Eq for OSSystemExtensionManager
+pub impl Hash for OSSystemExtensionManager
+pub impl Show for OSSystemExtensionManager
+pub impl @Foundation.IsNSObject for OSSystemExtensionManager
+pub impl @Objc2Runtime.ObjCObject for OSSystemExtensionManager
+pub impl IsOSSystemExtensionManager for OSSystemExtensionManager
+
+pub struct OSSystemExtensionProperties(@Objc2Runtime.Object)
+pub fn OSSystemExtensionProperties::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionProperties::access_instance_variables_directly_available() -> Bool
+pub fn OSSystemExtensionProperties::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn OSSystemExtensionProperties::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionProperties::alloc_available() -> Bool
+pub fn OSSystemExtensionProperties::as_nsobject(Self) -> @Foundation.NSObject
+pub fn OSSystemExtensionProperties::as_object(Self) -> @Objc2Runtime.Object
+pub fn OSSystemExtensionProperties::as_ossystemextensionproperties(Self) -> Self
+pub fn[S : @Foundation.ToNSString] OSSystemExtensionProperties::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionProperties::automatically_notifies_observers_for_key_available() -> Bool
+pub fn OSSystemExtensionProperties::bundle_identifier(Self) -> String raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionProperties::bundle_identifier_available() -> Bool
+pub fn OSSystemExtensionProperties::bundle_short_version(Self) -> String raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionProperties::bundle_short_version_available() -> Bool
+pub fn OSSystemExtensionProperties::bundle_version(Self) -> String raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionProperties::bundle_version_available() -> Bool
+pub fn OSSystemExtensionProperties::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionProperties::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn OSSystemExtensionProperties::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionProperties::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] OSSystemExtensionProperties::cast(S) -> Self?
+pub fn OSSystemExtensionProperties::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionProperties::class_available() -> Bool
+pub fn OSSystemExtensionProperties::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionProperties::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn OSSystemExtensionProperties::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionProperties::class_for_keyed_unarchiver_available() -> Bool
+pub fn OSSystemExtensionProperties::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionProperties::conforms_to_protocol_available() -> Bool
+pub fn OSSystemExtensionProperties::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionProperties::debug_description_available() -> Bool
+pub fn OSSystemExtensionProperties::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionProperties::description_available() -> Bool
+pub fn OSSystemExtensionProperties::equal(Self, Self) -> Bool
+pub fn OSSystemExtensionProperties::from_object(@Objc2Runtime.Object) -> Self
+pub fn OSSystemExtensionProperties::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionProperties::hash_available() -> Bool
+pub fn OSSystemExtensionProperties::hash_combine(Self, Hasher) -> Unit
+pub fn OSSystemExtensionProperties::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionProperties::init_available() -> Bool
+pub fn OSSystemExtensionProperties::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionProperties::initialize_available() -> Bool
+pub fn OSSystemExtensionProperties::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionProperties::instance_method_signature_for_selector_available() -> Bool
+pub fn OSSystemExtensionProperties::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionProperties::instances_respond_to_selector_available() -> Bool
+pub fn OSSystemExtensionProperties::is_awaiting_user_approval(Self) -> Bool
+pub fn OSSystemExtensionProperties::is_enabled(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionProperties::is_enabled_available() -> Bool
+pub fn OSSystemExtensionProperties::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionProperties::is_subclass_of_class_available() -> Bool
+pub fn OSSystemExtensionProperties::is_uninstalling(Self) -> Bool
+pub fn[S : @Foundation.ToNSString] OSSystemExtensionProperties::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionProperties::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn OSSystemExtensionProperties::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionProperties::load_available() -> Bool
+pub fn OSSystemExtensionProperties::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionProperties::new_available() -> Bool
+pub fn OSSystemExtensionProperties::not_equal(Self, Self) -> Bool
+pub fn OSSystemExtensionProperties::output(Self, &Logger) -> Unit
+pub fn OSSystemExtensionProperties::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionProperties::resolve_class_method_available() -> Bool
+pub fn OSSystemExtensionProperties::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionProperties::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] OSSystemExtensionProperties::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionProperties::set_keys_available() -> Bool
+pub fn OSSystemExtensionProperties::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionProperties::set_version_available() -> Bool
+pub fn OSSystemExtensionProperties::static_class() -> @Objc2Runtime.Class?
+pub fn OSSystemExtensionProperties::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionProperties::superclass_available() -> Bool
+pub fn OSSystemExtensionProperties::tap(Self, (Self) -> Unit) -> Self
+pub fn OSSystemExtensionProperties::to_string(Self) -> String
+pub fn OSSystemExtensionProperties::url(Self) -> @Foundation.NSURL
+pub fn OSSystemExtensionProperties::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionProperties::use_stored_accessor_available() -> Bool
+pub fn OSSystemExtensionProperties::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionProperties::version_available() -> Bool
+pub impl Eq for OSSystemExtensionProperties
+pub impl Hash for OSSystemExtensionProperties
+pub impl Show for OSSystemExtensionProperties
+pub impl @Foundation.IsNSObject for OSSystemExtensionProperties
+pub impl @Objc2Runtime.ObjCObject for OSSystemExtensionProperties
+pub impl IsOSSystemExtensionProperties for OSSystemExtensionProperties
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct OSSystemExtensionReplacementAction(Int64)
+pub fn OSSystemExtensionReplacementAction::cancel() -> Self
+pub fn OSSystemExtensionReplacementAction::compare(Self, Self) -> Int32
+pub fn OSSystemExtensionReplacementAction::equal(Self, Self) -> Bool
+pub fn OSSystemExtensionReplacementAction::from_raw(Int64) -> Self
+pub fn OSSystemExtensionReplacementAction::hash(Self) -> Int32
+pub fn OSSystemExtensionReplacementAction::hash_combine(Self, Hasher) -> Unit
+pub fn OSSystemExtensionReplacementAction::not_equal(Self, Self) -> Bool
+pub fn OSSystemExtensionReplacementAction::op_ge(Self, Self) -> Bool
+pub fn OSSystemExtensionReplacementAction::op_gt(Self, Self) -> Bool
+pub fn OSSystemExtensionReplacementAction::op_le(Self, Self) -> Bool
+pub fn OSSystemExtensionReplacementAction::op_lt(Self, Self) -> Bool
+pub fn OSSystemExtensionReplacementAction::output(Self, &Logger) -> Unit
+pub fn OSSystemExtensionReplacementAction::replace() -> Self
+pub fn OSSystemExtensionReplacementAction::to_raw(Self) -> Int64
+pub fn OSSystemExtensionReplacementAction::to_repr(Self) -> @debug.Repr
+pub fn OSSystemExtensionReplacementAction::to_string(Self) -> String
+pub impl Show for OSSystemExtensionReplacementAction
+pub impl @Objc2Runtime.CEnum for OSSystemExtensionReplacementAction
+
+pub struct OSSystemExtensionRequest(@Objc2Runtime.Object)
+pub fn OSSystemExtensionRequest::access_instance_variables_directly() -> Bool
+pub fn[S : @Foundation.ToNSString] OSSystemExtensionRequest::activation_request_for_extension(S, queue~ : @Dispatch.DispatchQueue) -> Self
+pub fn OSSystemExtensionRequest::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn OSSystemExtensionRequest::alloc() -> Self
+pub fn OSSystemExtensionRequest::as_nsobject(Self) -> @Foundation.NSObject
+pub fn OSSystemExtensionRequest::as_object(Self) -> @Objc2Runtime.Object
+pub fn OSSystemExtensionRequest::as_ossystemextensionrequest(Self) -> Self
+pub fn[S : @Foundation.ToNSString] OSSystemExtensionRequest::automatically_notifies_observers_for_key(S) -> Bool
+pub fn OSSystemExtensionRequest::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn OSSystemExtensionRequest::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] OSSystemExtensionRequest::cast(S) -> Self?
+pub fn OSSystemExtensionRequest::class() -> @Objc2Runtime.Class
+pub fn OSSystemExtensionRequest::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn OSSystemExtensionRequest::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn OSSystemExtensionRequest::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn[S : @Foundation.ToNSString] OSSystemExtensionRequest::deactivation_request_for_extension(S, queue~ : @Dispatch.DispatchQueue) -> Self
+pub fn OSSystemExtensionRequest::debug_description() -> String?
+pub fn OSSystemExtensionRequest::delegate(Self) -> OSSystemExtensionRequestDelegate?
+pub fn OSSystemExtensionRequest::description() -> String?
+pub fn OSSystemExtensionRequest::equal(Self, Self) -> Bool
+pub fn OSSystemExtensionRequest::from_object(@Objc2Runtime.Object) -> Self
+pub fn OSSystemExtensionRequest::hash() -> UInt64
+pub fn OSSystemExtensionRequest::hash_combine(Self, Hasher) -> Unit
+pub fn OSSystemExtensionRequest::identifier(Self) -> String
+pub fn OSSystemExtensionRequest::init(Self) -> Self
+pub fn OSSystemExtensionRequest::initialize() -> Unit
+pub fn OSSystemExtensionRequest::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn OSSystemExtensionRequest::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn OSSystemExtensionRequest::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] OSSystemExtensionRequest::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn OSSystemExtensionRequest::load() -> Unit
+pub fn OSSystemExtensionRequest::new() -> Self
+pub fn OSSystemExtensionRequest::not_equal(Self, Self) -> Bool
+pub fn OSSystemExtensionRequest::output(Self, &Logger) -> Unit
+pub fn[S : @Foundation.ToNSString] OSSystemExtensionRequest::properties_request_for_extension(S, queue~ : @Dispatch.DispatchQueue) -> Self
+pub fn OSSystemExtensionRequest::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn OSSystemExtensionRequest::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn OSSystemExtensionRequest::set_delegate(Self, OSSystemExtensionRequestDelegate?) -> Unit
+pub fn[S : @Foundation.ToNSString] OSSystemExtensionRequest::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn OSSystemExtensionRequest::set_version(Int64) -> Unit
+pub fn OSSystemExtensionRequest::static_class() -> @Objc2Runtime.Class?
+pub fn OSSystemExtensionRequest::superclass() -> @Objc2Runtime.Class
+pub fn OSSystemExtensionRequest::tap(Self, (Self) -> Unit) -> Self
+pub fn OSSystemExtensionRequest::to_string(Self) -> String
+pub fn OSSystemExtensionRequest::use_stored_accessor() -> Bool
+pub fn OSSystemExtensionRequest::version() -> Int64
+pub impl Eq for OSSystemExtensionRequest
+pub impl Hash for OSSystemExtensionRequest
+pub impl Show for OSSystemExtensionRequest
+pub impl @Foundation.IsNSObject for OSSystemExtensionRequest
+pub impl @Objc2Runtime.ObjCObject for OSSystemExtensionRequest
+pub impl IsOSSystemExtensionRequest for OSSystemExtensionRequest
+
+pub struct OSSystemExtensionRequestDelegate(@Objc2Runtime.Object)
+pub fn OSSystemExtensionRequestDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn OSSystemExtensionRequestDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn OSSystemExtensionRequestDelegate::as_ossystemextensionrequestdelegate(Self) -> Self
+pub fn[S : @Objc2Runtime.ObjCObject] OSSystemExtensionRequestDelegate::cast(S) -> Self?
+pub fn OSSystemExtensionRequestDelegate::equal(Self, Self) -> Bool
+pub fn OSSystemExtensionRequestDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn OSSystemExtensionRequestDelegate::hash(Self) -> Int32
+pub fn OSSystemExtensionRequestDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn OSSystemExtensionRequestDelegate::not_equal(Self, Self) -> Bool
+pub fn OSSystemExtensionRequestDelegate::on_action_for_replacing_extension(@Objc2Runtime.ClassDecl, (Self, OSSystemExtensionRequest, OSSystemExtensionProperties, OSSystemExtensionProperties) -> OSSystemExtensionReplacementAction) -> @Objc2Runtime.ClassDecl
+pub fn OSSystemExtensionRequestDelegate::on_did_fail_with_error(@Objc2Runtime.ClassDecl, (Self, OSSystemExtensionRequest, @Foundation.NSError) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn OSSystemExtensionRequestDelegate::on_did_finish_with_result(@Objc2Runtime.ClassDecl, (Self, OSSystemExtensionRequest, OSSystemExtensionRequestResult) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn OSSystemExtensionRequestDelegate::on_found_properties(@Objc2Runtime.ClassDecl, (Self, OSSystemExtensionRequest, @Foundation.NSArray) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn OSSystemExtensionRequestDelegate::on_request_needs_user_approval(@Objc2Runtime.ClassDecl, (Self, OSSystemExtensionRequest) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn OSSystemExtensionRequestDelegate::output(Self, &Logger) -> Unit
+pub fn OSSystemExtensionRequestDelegate::request_action_for_replacing_extension(Self, OSSystemExtensionRequest, OSSystemExtensionProperties, with_extension~ : OSSystemExtensionProperties) -> OSSystemExtensionReplacementAction
+pub fn OSSystemExtensionRequestDelegate::request_did_fail_with_error(Self, OSSystemExtensionRequest, @Foundation.NSError) -> Unit
+pub fn OSSystemExtensionRequestDelegate::request_did_finish_with_result(Self, OSSystemExtensionRequest, OSSystemExtensionRequestResult) -> Unit
+pub fn OSSystemExtensionRequestDelegate::request_found_properties(Self, OSSystemExtensionRequest, @Foundation.NSArrayOf[OSSystemExtensionProperties]) -> Unit
+pub fn OSSystemExtensionRequestDelegate::request_needs_user_approval(Self, OSSystemExtensionRequest) -> Unit
+pub fn OSSystemExtensionRequestDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn OSSystemExtensionRequestDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn OSSystemExtensionRequestDelegate::to_string(Self) -> String
+pub impl Eq for OSSystemExtensionRequestDelegate
+pub impl Hash for OSSystemExtensionRequestDelegate
+pub impl Show for OSSystemExtensionRequestDelegate
+pub impl @Objc2Runtime.ObjCObject for OSSystemExtensionRequestDelegate
+pub impl IsOSSystemExtensionRequestDelegate for OSSystemExtensionRequestDelegate
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct OSSystemExtensionRequestResult(Int64)
+pub fn OSSystemExtensionRequestResult::compare(Self, Self) -> Int32
+pub fn OSSystemExtensionRequestResult::completed() -> Self
+pub fn OSSystemExtensionRequestResult::equal(Self, Self) -> Bool
+pub fn OSSystemExtensionRequestResult::from_raw(Int64) -> Self
+pub fn OSSystemExtensionRequestResult::hash(Self) -> Int32
+pub fn OSSystemExtensionRequestResult::hash_combine(Self, Hasher) -> Unit
+pub fn OSSystemExtensionRequestResult::not_equal(Self, Self) -> Bool
+pub fn OSSystemExtensionRequestResult::op_ge(Self, Self) -> Bool
+pub fn OSSystemExtensionRequestResult::op_gt(Self, Self) -> Bool
+pub fn OSSystemExtensionRequestResult::op_le(Self, Self) -> Bool
+pub fn OSSystemExtensionRequestResult::op_lt(Self, Self) -> Bool
+pub fn OSSystemExtensionRequestResult::output(Self, &Logger) -> Unit
+pub fn OSSystemExtensionRequestResult::to_raw(Self) -> Int64
+pub fn OSSystemExtensionRequestResult::to_repr(Self) -> @debug.Repr
+pub fn OSSystemExtensionRequestResult::to_string(Self) -> String
+pub fn OSSystemExtensionRequestResult::will_complete_after_reboot() -> Self
+pub impl Show for OSSystemExtensionRequestResult
+pub impl @Objc2Runtime.CEnum for OSSystemExtensionRequestResult
+
+pub struct OSSystemExtensionsWorkspace(@Objc2Runtime.Object)
+pub fn OSSystemExtensionsWorkspace::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionsWorkspace::access_instance_variables_directly_available() -> Bool
+pub fn OSSystemExtensionsWorkspace::add_observer(Self, OSSystemExtensionsWorkspaceObserver) -> Unit raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionsWorkspace::add_observer_available() -> Bool
+pub fn OSSystemExtensionsWorkspace::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn OSSystemExtensionsWorkspace::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionsWorkspace::alloc_available() -> Bool
+pub fn OSSystemExtensionsWorkspace::as_nsobject(Self) -> @Foundation.NSObject
+pub fn OSSystemExtensionsWorkspace::as_object(Self) -> @Objc2Runtime.Object
+pub fn OSSystemExtensionsWorkspace::as_ossystemextensionsworkspace(Self) -> Self
+pub fn[S : @Foundation.ToNSString] OSSystemExtensionsWorkspace::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionsWorkspace::automatically_notifies_observers_for_key_available() -> Bool
+pub fn OSSystemExtensionsWorkspace::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionsWorkspace::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn OSSystemExtensionsWorkspace::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionsWorkspace::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] OSSystemExtensionsWorkspace::cast(S) -> Self?
+pub fn OSSystemExtensionsWorkspace::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionsWorkspace::class_available() -> Bool
+pub fn OSSystemExtensionsWorkspace::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionsWorkspace::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn OSSystemExtensionsWorkspace::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionsWorkspace::class_for_keyed_unarchiver_available() -> Bool
+pub fn OSSystemExtensionsWorkspace::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionsWorkspace::conforms_to_protocol_available() -> Bool
+pub fn OSSystemExtensionsWorkspace::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionsWorkspace::debug_description_available() -> Bool
+pub fn OSSystemExtensionsWorkspace::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionsWorkspace::description_available() -> Bool
+pub fn OSSystemExtensionsWorkspace::equal(Self, Self) -> Bool
+pub fn OSSystemExtensionsWorkspace::from_object(@Objc2Runtime.Object) -> Self
+pub fn OSSystemExtensionsWorkspace::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionsWorkspace::hash_available() -> Bool
+pub fn OSSystemExtensionsWorkspace::hash_combine(Self, Hasher) -> Unit
+pub fn OSSystemExtensionsWorkspace::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionsWorkspace::init_available() -> Bool
+pub fn OSSystemExtensionsWorkspace::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionsWorkspace::initialize_available() -> Bool
+pub fn OSSystemExtensionsWorkspace::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionsWorkspace::instance_method_signature_for_selector_available() -> Bool
+pub fn OSSystemExtensionsWorkspace::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionsWorkspace::instances_respond_to_selector_available() -> Bool
+pub fn OSSystemExtensionsWorkspace::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionsWorkspace::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] OSSystemExtensionsWorkspace::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionsWorkspace::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn OSSystemExtensionsWorkspace::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionsWorkspace::load_available() -> Bool
+pub fn OSSystemExtensionsWorkspace::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionsWorkspace::new_available() -> Bool
+pub fn OSSystemExtensionsWorkspace::not_equal(Self, Self) -> Bool
+pub fn OSSystemExtensionsWorkspace::output(Self, &Logger) -> Unit
+pub fn OSSystemExtensionsWorkspace::remove_observer(Self, OSSystemExtensionsWorkspaceObserver) -> Unit raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionsWorkspace::remove_observer_available() -> Bool
+pub fn OSSystemExtensionsWorkspace::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionsWorkspace::resolve_class_method_available() -> Bool
+pub fn OSSystemExtensionsWorkspace::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionsWorkspace::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] OSSystemExtensionsWorkspace::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionsWorkspace::set_keys_available() -> Bool
+pub fn OSSystemExtensionsWorkspace::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionsWorkspace::set_version_available() -> Bool
+pub fn OSSystemExtensionsWorkspace::shared_workspace() -> Self raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionsWorkspace::shared_workspace_available() -> Bool
+pub fn OSSystemExtensionsWorkspace::static_class() -> @Objc2Runtime.Class?
+pub fn OSSystemExtensionsWorkspace::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionsWorkspace::superclass_available() -> Bool
+pub fn[S : @Foundation.ToNSString] OSSystemExtensionsWorkspace::system_extensions_for_application_with_bundle_id(Self, S) -> @Foundation.NSSetOf[OSSystemExtensionProperties] raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionsWorkspace::system_extensions_for_application_with_bundle_id_available() -> Bool
+pub fn OSSystemExtensionsWorkspace::tap(Self, (Self) -> Unit) -> Self
+pub fn OSSystemExtensionsWorkspace::to_string(Self) -> String
+pub fn OSSystemExtensionsWorkspace::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionsWorkspace::use_stored_accessor_available() -> Bool
+pub fn OSSystemExtensionsWorkspace::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionsWorkspace::version_available() -> Bool
+pub impl Eq for OSSystemExtensionsWorkspace
+pub impl Hash for OSSystemExtensionsWorkspace
+pub impl Show for OSSystemExtensionsWorkspace
+pub impl @Foundation.IsNSObject for OSSystemExtensionsWorkspace
+pub impl @Objc2Runtime.ObjCObject for OSSystemExtensionsWorkspace
+pub impl IsOSSystemExtensionsWorkspace for OSSystemExtensionsWorkspace
+
+pub struct OSSystemExtensionsWorkspaceObserver(@Objc2Runtime.Object)
+pub fn OSSystemExtensionsWorkspaceObserver::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn OSSystemExtensionsWorkspaceObserver::as_object(Self) -> @Objc2Runtime.Object
+pub fn OSSystemExtensionsWorkspaceObserver::as_ossystemextensionsworkspaceobserver(Self) -> Self
+pub fn[S : @Objc2Runtime.ObjCObject] OSSystemExtensionsWorkspaceObserver::cast(S) -> Self?
+pub fn OSSystemExtensionsWorkspaceObserver::equal(Self, Self) -> Bool
+pub fn OSSystemExtensionsWorkspaceObserver::from_object(@Objc2Runtime.Object) -> Self
+pub fn OSSystemExtensionsWorkspaceObserver::hash(Self) -> Int32
+pub fn OSSystemExtensionsWorkspaceObserver::hash_combine(Self, Hasher) -> Unit
+pub fn OSSystemExtensionsWorkspaceObserver::not_equal(Self, Self) -> Bool
+pub fn OSSystemExtensionsWorkspaceObserver::on_system_extension_will_become_disabled(@Objc2Runtime.ClassDecl, (Self, OSSystemExtensionInfo) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn OSSystemExtensionsWorkspaceObserver::on_system_extension_will_become_enabled(@Objc2Runtime.ClassDecl, (Self, OSSystemExtensionInfo) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn OSSystemExtensionsWorkspaceObserver::on_system_extension_will_become_inactive(@Objc2Runtime.ClassDecl, (Self, OSSystemExtensionInfo) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn OSSystemExtensionsWorkspaceObserver::output(Self, &Logger) -> Unit
+pub fn OSSystemExtensionsWorkspaceObserver::static_class() -> @Objc2Runtime.Class?
+pub fn OSSystemExtensionsWorkspaceObserver::system_extension_will_become_disabled(Self, OSSystemExtensionInfo) -> Unit raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionsWorkspaceObserver::system_extension_will_become_disabled_available() -> Bool
+pub fn OSSystemExtensionsWorkspaceObserver::system_extension_will_become_enabled(Self, OSSystemExtensionInfo) -> Unit raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionsWorkspaceObserver::system_extension_will_become_enabled_available() -> Bool
+pub fn OSSystemExtensionsWorkspaceObserver::system_extension_will_become_inactive(Self, OSSystemExtensionInfo) -> Unit raise @Objc2Runtime.CocoaError
+pub fn OSSystemExtensionsWorkspaceObserver::system_extension_will_become_inactive_available() -> Bool
+pub fn OSSystemExtensionsWorkspaceObserver::tap(Self, (Self) -> Unit) -> Self
+pub fn OSSystemExtensionsWorkspaceObserver::to_string(Self) -> String
+pub impl Eq for OSSystemExtensionsWorkspaceObserver
+pub impl Hash for OSSystemExtensionsWorkspaceObserver
+pub impl Show for OSSystemExtensionsWorkspaceObserver
+pub impl @Objc2Runtime.ObjCObject for OSSystemExtensionsWorkspaceObserver
+pub impl IsOSSystemExtensionsWorkspaceObserver for OSSystemExtensionsWorkspaceObserver
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsOSSystemExtensionInfo {
+  fn as_ossystemextensioninfo(Self) -> OSSystemExtensionInfo
+}
+
+pub(open) trait IsOSSystemExtensionManager {
+  fn as_ossystemextensionmanager(Self) -> OSSystemExtensionManager
+}
+
+pub(open) trait IsOSSystemExtensionProperties {
+  fn as_ossystemextensionproperties(Self) -> OSSystemExtensionProperties
+}
+
+pub(open) trait IsOSSystemExtensionRequest {
+  fn as_ossystemextensionrequest(Self) -> OSSystemExtensionRequest
+}
+
+pub(open) trait IsOSSystemExtensionRequestDelegate {
+  fn as_ossystemextensionrequestdelegate(Self) -> OSSystemExtensionRequestDelegate
+}
+
+pub(open) trait IsOSSystemExtensionsWorkspace {
+  fn as_ossystemextensionsworkspace(Self) -> OSSystemExtensionsWorkspace
+}
+
+pub(open) trait IsOSSystemExtensionsWorkspaceObserver {
+  fn as_ossystemextensionsworkspaceobserver(Self) -> OSSystemExtensionsWorkspaceObserver
+}

@@ -1,0 +1,493 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/OSAKit"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/objc2/AppKit",
+  "opraying/objc2/CoreFoundation",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Objc2Runtime",
+}
+
+// Values
+pub const OSAScriptRecording : Int64 = 2
+
+pub const OSAScriptRunning : Int64 = 1
+
+pub const OSAScriptStopped : Int64 = 0
+
+pub fn osa_script_error_app_address_key() -> String?
+
+pub fn osa_script_error_app_name() -> String?
+
+pub fn osa_script_error_app_name_key() -> String?
+
+pub fn osa_script_error_brief_message() -> String?
+
+pub fn osa_script_error_brief_message_key() -> String?
+
+pub fn osa_script_error_expected_type_key() -> String?
+
+pub fn osa_script_error_message() -> String?
+
+pub fn osa_script_error_message_key() -> String?
+
+pub fn osa_script_error_number() -> String?
+
+pub fn osa_script_error_number_key() -> String?
+
+pub fn osa_script_error_offending_object_key() -> String?
+
+pub fn osa_script_error_partial_result_key() -> String?
+
+pub fn osa_script_error_range() -> String?
+
+pub fn osa_script_error_range_key() -> String?
+
+pub fn osa_storage_application_bundle_type() -> String?
+
+pub fn osa_storage_application_type() -> String?
+
+pub fn osa_storage_script_bundle_type() -> String?
+
+pub fn osa_storage_script_type() -> String?
+
+pub fn osa_storage_text_type() -> String?
+
+// Errors
+
+// Types and methods
+pub struct OSALanguage(@Objc2Runtime.Object)
+pub fn OSALanguage::access_instance_variables_directly() -> Bool
+pub fn OSALanguage::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn OSALanguage::alloc() -> Self
+pub fn OSALanguage::as_nsobject(Self) -> @Foundation.NSObject
+pub fn OSALanguage::as_object(Self) -> @Objc2Runtime.Object
+pub fn OSALanguage::as_osalanguage(Self) -> Self
+pub fn[S : @Foundation.ToNSString] OSALanguage::automatically_notifies_observers_for_key(S) -> Bool
+pub fn OSALanguage::available_languages() -> @Foundation.NSArrayOf[Self]
+pub fn OSALanguage::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn OSALanguage::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] OSALanguage::cast(S) -> Self?
+pub fn OSALanguage::class() -> @Objc2Runtime.Class
+pub fn OSALanguage::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn OSALanguage::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn OSALanguage::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn OSALanguage::debug_description() -> String?
+pub fn OSALanguage::default_language() -> Self?
+pub fn OSALanguage::description() -> String?
+pub fn OSALanguage::equal(Self, Self) -> Bool
+pub fn OSALanguage::features(Self) -> @Objc2Runtime.Bitflags[OSALanguageFeatures]
+pub fn OSALanguage::from_object(@Objc2Runtime.Object) -> Self
+pub fn OSALanguage::hash() -> UInt64
+pub fn OSALanguage::hash_combine(Self, Hasher) -> Unit
+pub fn OSALanguage::info(Self) -> String?
+pub fn OSALanguage::init(Self) -> Self
+pub fn OSALanguage::initialize() -> Unit
+pub fn OSALanguage::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn OSALanguage::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn OSALanguage::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn OSALanguage::is_thread_safe(Self) -> Bool
+pub fn[S : @Foundation.ToNSString] OSALanguage::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn[S : @Foundation.ToNSString] OSALanguage::language_for_name(S) -> Self?
+pub fn OSALanguage::language_for_script_data_descriptor(@Foundation.NSAppleEventDescriptor) -> Self?
+pub fn OSALanguage::load() -> Unit
+pub fn OSALanguage::manufacturer(Self) -> UInt32
+pub fn OSALanguage::name(Self) -> String?
+pub fn OSALanguage::new() -> Self
+pub fn OSALanguage::not_equal(Self, Self) -> Bool
+pub fn OSALanguage::output(Self, &Logger) -> Unit
+pub fn OSALanguage::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn OSALanguage::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn OSALanguage::set_default_language(Self) -> Unit
+pub fn[S : @Foundation.ToNSString] OSALanguage::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn OSALanguage::set_version(Int64) -> Unit
+pub fn OSALanguage::shared_language_instance(Self) -> OSALanguageInstance
+pub fn OSALanguage::static_class() -> @Objc2Runtime.Class?
+pub fn OSALanguage::sub_type(Self) -> UInt32
+pub fn OSALanguage::superclass() -> @Objc2Runtime.Class
+pub fn OSALanguage::tap(Self, (Self) -> Unit) -> Self
+pub fn OSALanguage::to_string(Self) -> String
+pub fn OSALanguage::type_(Self) -> UInt32
+pub fn OSALanguage::use_stored_accessor() -> Bool
+pub fn OSALanguage::version(Self) -> String?
+pub impl Eq for OSALanguage
+pub impl Hash for OSALanguage
+pub impl Show for OSALanguage
+pub impl @Foundation.IsNSObject for OSALanguage
+pub impl IsOSALanguage for OSALanguage
+pub impl @Objc2Runtime.ObjCObject for OSALanguage
+
+pub enum OSALanguageFeatures {
+}
+pub fn OSALanguageFeatures::supports_ae_coercion() -> @Objc2Runtime.Bitflags[Self]
+pub fn OSALanguageFeatures::supports_ae_sending() -> @Objc2Runtime.Bitflags[Self]
+pub fn OSALanguageFeatures::supports_compiling() -> @Objc2Runtime.Bitflags[Self]
+pub fn OSALanguageFeatures::supports_convenience() -> @Objc2Runtime.Bitflags[Self]
+pub fn OSALanguageFeatures::supports_dialects() -> @Objc2Runtime.Bitflags[Self]
+pub fn OSALanguageFeatures::supports_event_handling() -> @Objc2Runtime.Bitflags[Self]
+pub fn OSALanguageFeatures::supports_get_source() -> @Objc2Runtime.Bitflags[Self]
+pub fn OSALanguageFeatures::supports_recording() -> @Objc2Runtime.Bitflags[Self]
+
+pub struct OSALanguageInstance(@Objc2Runtime.Object)
+pub fn OSALanguageInstance::access_instance_variables_directly() -> Bool
+pub fn OSALanguageInstance::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn OSALanguageInstance::alloc() -> Self
+pub fn OSALanguageInstance::as_nsobject(Self) -> @Foundation.NSObject
+pub fn OSALanguageInstance::as_object(Self) -> @Objc2Runtime.Object
+pub fn OSALanguageInstance::as_osalanguageinstance(Self) -> Self
+pub fn[S : @Foundation.ToNSString] OSALanguageInstance::automatically_notifies_observers_for_key(S) -> Bool
+pub fn OSALanguageInstance::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn OSALanguageInstance::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] OSALanguageInstance::cast(S) -> Self?
+pub fn OSALanguageInstance::class() -> @Objc2Runtime.Class
+pub fn OSALanguageInstance::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn OSALanguageInstance::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn OSALanguageInstance::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn OSALanguageInstance::debug_description() -> String?
+pub fn OSALanguageInstance::default_target(Self) -> @Foundation.NSAppleEventDescriptor?
+pub fn OSALanguageInstance::description() -> String?
+pub fn OSALanguageInstance::equal(Self, Self) -> Bool
+pub fn OSALanguageInstance::from_object(@Objc2Runtime.Object) -> Self
+pub fn OSALanguageInstance::hash() -> UInt64
+pub fn OSALanguageInstance::hash_combine(Self, Hasher) -> Unit
+pub fn OSALanguageInstance::init(Self) -> Self
+pub fn OSALanguageInstance::init_with_language(Self, OSALanguage) -> Self
+pub fn OSALanguageInstance::initialize() -> Unit
+pub fn OSALanguageInstance::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn OSALanguageInstance::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn OSALanguageInstance::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] OSALanguageInstance::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn OSALanguageInstance::language(Self) -> OSALanguage
+pub fn OSALanguageInstance::language_instance_with_language(OSALanguage) -> Self
+pub fn OSALanguageInstance::load() -> Unit
+pub fn OSALanguageInstance::new() -> Self
+pub fn OSALanguageInstance::new_with_language(OSALanguage) -> Self
+pub fn OSALanguageInstance::not_equal(Self, Self) -> Bool
+pub fn OSALanguageInstance::output(Self, &Logger) -> Unit
+pub fn OSALanguageInstance::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn OSALanguageInstance::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn OSALanguageInstance::rich_text_from_descriptor(Self, @Foundation.NSAppleEventDescriptor) -> @Foundation.NSAttributedString?
+pub fn OSALanguageInstance::set_default_target(Self, @Foundation.NSAppleEventDescriptor?) -> Unit
+pub fn[S : @Foundation.ToNSString] OSALanguageInstance::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn OSALanguageInstance::set_version(Int64) -> Unit
+pub fn OSALanguageInstance::static_class() -> @Objc2Runtime.Class?
+pub fn OSALanguageInstance::superclass() -> @Objc2Runtime.Class
+pub fn OSALanguageInstance::tap(Self, (Self) -> Unit) -> Self
+pub fn OSALanguageInstance::to_string(Self) -> String
+pub fn OSALanguageInstance::use_stored_accessor() -> Bool
+pub fn OSALanguageInstance::version() -> Int64
+pub impl Eq for OSALanguageInstance
+pub impl Hash for OSALanguageInstance
+pub impl Show for OSALanguageInstance
+pub impl @Foundation.IsNSObject for OSALanguageInstance
+pub impl IsOSALanguageInstance for OSALanguageInstance
+pub impl @Objc2Runtime.ObjCObject for OSALanguageInstance
+
+pub struct OSAScript(@Objc2Runtime.Object)
+pub fn OSAScript::access_instance_variables_directly() -> Bool
+pub fn OSAScript::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn OSAScript::alloc() -> Self
+pub fn OSAScript::as_nsobject(Self) -> @Foundation.NSObject
+pub fn OSAScript::as_object(Self) -> @Objc2Runtime.Object
+pub fn OSAScript::as_osascript(Self) -> Self
+pub fn[S : @Foundation.ToNSString] OSAScript::automatically_notifies_observers_for_key(S) -> Bool
+pub fn OSAScript::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn OSAScript::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] OSAScript::cast(S) -> Self?
+pub fn OSAScript::class() -> @Objc2Runtime.Class
+pub fn OSAScript::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn OSAScript::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn OSAScript::compile_and_return_error(Self, @Objc2Runtime.Out[@Foundation.NSDictionary]) -> Bool
+pub fn[S : @Foundation.ToNSString] OSAScript::compiled_data_for_type(Self, S, using_storage_options~ : @Objc2Runtime.Bitflags[OSAStorageOptions], error~ : @Objc2Runtime.Out[@Foundation.NSDictionary]) -> @Foundation.NSData?
+pub fn OSAScript::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn OSAScript::debug_description() -> String?
+pub fn OSAScript::description() -> String?
+pub fn OSAScript::equal(Self, Self) -> Bool
+pub fn OSAScript::execute_and_return_display_value(Self, @Objc2Runtime.Out[@Foundation.NSAttributedString], error~ : @Objc2Runtime.Out[@Foundation.NSDictionary]) -> @Foundation.NSAppleEventDescriptor?
+pub fn OSAScript::execute_and_return_error(Self, @Objc2Runtime.Out[@Foundation.NSDictionary]) -> @Foundation.NSAppleEventDescriptor?
+pub fn OSAScript::execute_apple_event(Self, @Foundation.NSAppleEventDescriptor, error~ : @Objc2Runtime.Out[@Foundation.NSDictionary]) -> @Foundation.NSAppleEventDescriptor?
+pub fn[S : @Foundation.ToNSString] OSAScript::execute_handler_with_name(Self, S, arguments~ : @Foundation.NSArray, error~ : @Objc2Runtime.Out[@Foundation.NSDictionary]) -> @Foundation.NSAppleEventDescriptor?
+pub fn OSAScript::from_object(@Objc2Runtime.Object) -> Self
+pub fn OSAScript::hash() -> UInt64
+pub fn OSAScript::hash_combine(Self, Hasher) -> Unit
+pub fn OSAScript::init(Self) -> Self
+pub fn OSAScript::init_with_compiled_data(Self, @Foundation.NSData, error~ : @Objc2Runtime.Out[@Foundation.NSDictionary]) -> Self
+pub fn OSAScript::init_with_compiled_data_from_url(Self, @Foundation.NSData, url? : @Foundation.NSURL, using_storage_options? : @Objc2Runtime.Bitflags[OSAStorageOptions]) -> Self raise @Objc2Runtime.CocoaError
+pub fn OSAScript::init_with_contents_of_url(Self, @Foundation.NSURL, error~ : @Objc2Runtime.Out[@Foundation.NSDictionary]) -> Self?
+pub fn OSAScript::init_with_contents_of_url_language(Self, @Foundation.NSURL, OSALanguage, error~ : @Objc2Runtime.Out[@Foundation.NSDictionary]) -> Self
+pub fn OSAScript::init_with_contents_of_url_language_instance(Self, @Foundation.NSURL, instance? : OSALanguageInstance, using_storage_options? : @Objc2Runtime.Bitflags[OSAStorageOptions]) -> Self raise @Objc2Runtime.CocoaError
+pub fn OSAScript::init_with_script_data_descriptor(Self, @Foundation.NSAppleEventDescriptor, from_url? : @Foundation.NSURL, language_instance? : OSALanguageInstance, using_storage_options? : @Objc2Runtime.Bitflags[OSAStorageOptions]) -> Self raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] OSAScript::init_with_source(Self, S) -> Self
+pub fn[S : @Foundation.ToNSString] OSAScript::init_with_source_from_url(Self, S, url? : @Foundation.NSURL, language_instance? : OSALanguageInstance, using_storage_options? : @Objc2Runtime.Bitflags[OSAStorageOptions]) -> Self
+pub fn[S : @Foundation.ToNSString] OSAScript::init_with_source_language(Self, S, language? : OSALanguage) -> Self
+pub fn OSAScript::initialize() -> Unit
+pub fn OSAScript::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn OSAScript::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn OSAScript::is_compiled(Self) -> Bool
+pub fn OSAScript::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] OSAScript::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn OSAScript::language(Self) -> OSALanguage
+pub fn OSAScript::language_instance(Self) -> OSALanguageInstance
+pub fn OSAScript::load() -> Unit
+pub fn OSAScript::new() -> Self
+pub fn OSAScript::new_with_compiled_data(@Foundation.NSData, error~ : @Objc2Runtime.Out[@Foundation.NSDictionary]) -> Self
+pub fn OSAScript::new_with_compiled_data_from_url(@Foundation.NSData, url? : @Foundation.NSURL, using_storage_options? : @Objc2Runtime.Bitflags[OSAStorageOptions]) -> Self raise @Objc2Runtime.CocoaError
+pub fn OSAScript::new_with_contents_of_url(@Foundation.NSURL, error~ : @Objc2Runtime.Out[@Foundation.NSDictionary]) -> Self?
+pub fn OSAScript::new_with_contents_of_url_language(@Foundation.NSURL, OSALanguage, error~ : @Objc2Runtime.Out[@Foundation.NSDictionary]) -> Self
+pub fn OSAScript::new_with_contents_of_url_language_instance(@Foundation.NSURL, instance? : OSALanguageInstance, using_storage_options? : @Objc2Runtime.Bitflags[OSAStorageOptions]) -> Self raise @Objc2Runtime.CocoaError
+pub fn OSAScript::new_with_script_data_descriptor(@Foundation.NSAppleEventDescriptor, from_url? : @Foundation.NSURL, language_instance? : OSALanguageInstance, using_storage_options? : @Objc2Runtime.Bitflags[OSAStorageOptions]) -> Self raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] OSAScript::new_with_source(S) -> Self
+pub fn[S : @Foundation.ToNSString] OSAScript::new_with_source_from_url(S, url? : @Foundation.NSURL, language_instance? : OSALanguageInstance, using_storage_options? : @Objc2Runtime.Bitflags[OSAStorageOptions]) -> Self
+pub fn[S : @Foundation.ToNSString] OSAScript::new_with_source_language(S, language? : OSALanguage) -> Self
+pub fn OSAScript::not_equal(Self, Self) -> Bool
+pub fn OSAScript::output(Self, &Logger) -> Unit
+pub fn OSAScript::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn OSAScript::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn OSAScript::rich_text_from_descriptor(Self, @Foundation.NSAppleEventDescriptor) -> @Foundation.NSAttributedString?
+pub fn OSAScript::rich_text_source(Self) -> @Foundation.NSAttributedString?
+pub fn OSAScript::script_data_descriptor_with_contents_of_url(@Foundation.NSURL) -> @Foundation.NSAppleEventDescriptor?
+pub fn[S : @Foundation.ToNSString] OSAScript::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn OSAScript::set_language(Self, OSALanguage) -> Unit
+pub fn OSAScript::set_language_instance(Self, OSALanguageInstance) -> Unit
+pub fn OSAScript::set_version(Int64) -> Unit
+pub fn OSAScript::source(Self) -> String
+pub fn OSAScript::static_class() -> @Objc2Runtime.Class?
+pub fn OSAScript::superclass() -> @Objc2Runtime.Class
+pub fn OSAScript::tap(Self, (Self) -> Unit) -> Self
+pub fn OSAScript::to_string(Self) -> String
+pub fn OSAScript::url(Self) -> @Foundation.NSURL?
+pub fn OSAScript::use_stored_accessor() -> Bool
+pub fn OSAScript::version() -> Int64
+pub fn[S : @Foundation.ToNSString] OSAScript::write_to_url(Self, @Foundation.NSURL, of_type~ : S, error~ : @Objc2Runtime.Out[@Foundation.NSDictionary]) -> Bool
+pub fn[S : @Foundation.ToNSString] OSAScript::write_to_url_of_type(Self, @Foundation.NSURL, S, using_storage_options~ : @Objc2Runtime.Bitflags[OSAStorageOptions], error~ : @Objc2Runtime.Out[@Foundation.NSDictionary]) -> Bool
+pub impl Eq for OSAScript
+pub impl Hash for OSAScript
+pub impl Show for OSAScript
+pub impl @Foundation.IsNSObject for OSAScript
+pub impl IsOSAScript for OSAScript
+pub impl @Objc2Runtime.ObjCObject for OSAScript
+
+pub struct OSAScriptController(@Objc2Runtime.Object)
+pub fn OSAScriptController::access_instance_variables_directly() -> Bool
+pub fn OSAScriptController::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn OSAScriptController::alloc() -> Self
+pub fn OSAScriptController::as_nscontroller(Self) -> @AppKit.NSController
+pub fn OSAScriptController::as_nsobject(Self) -> @Foundation.NSObject
+pub fn OSAScriptController::as_object(Self) -> @Objc2Runtime.Object
+pub fn OSAScriptController::as_osascriptcontroller(Self) -> Self
+pub fn[S : @Foundation.ToNSString] OSAScriptController::automatically_notifies_observers_for_key(S) -> Bool
+pub fn OSAScriptController::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn OSAScriptController::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] OSAScriptController::cast(S) -> Self?
+pub fn OSAScriptController::class() -> @Objc2Runtime.Class
+pub fn OSAScriptController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn OSAScriptController::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn OSAScriptController::compile_script(Self, sender? : @Foundation.NSObject) -> Unit
+pub fn OSAScriptController::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn OSAScriptController::debug_description() -> String?
+pub fn OSAScriptController::description() -> String?
+pub fn OSAScriptController::equal(Self, Self) -> Bool
+pub fn OSAScriptController::from_object(@Objc2Runtime.Object) -> Self
+pub fn OSAScriptController::hash() -> UInt64
+pub fn OSAScriptController::hash_combine(Self, Hasher) -> Unit
+pub fn OSAScriptController::init(Self) -> Self
+pub fn OSAScriptController::init_with_coder(Self, @Foundation.NSCoder) -> Self?
+pub fn OSAScriptController::initialize() -> Unit
+pub fn OSAScriptController::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn OSAScriptController::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn OSAScriptController::is_compiling(Self) -> Bool
+pub fn OSAScriptController::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] OSAScriptController::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn OSAScriptController::language(Self) -> OSALanguage?
+pub fn OSAScriptController::load() -> Unit
+pub fn OSAScriptController::new() -> Self
+pub fn OSAScriptController::new_with_coder(@Foundation.NSCoder) -> Self?
+pub fn OSAScriptController::not_equal(Self, Self) -> Bool
+pub fn OSAScriptController::output(Self, &Logger) -> Unit
+pub fn OSAScriptController::record_script(Self, sender? : @Foundation.NSObject) -> Unit
+pub fn OSAScriptController::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn OSAScriptController::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn OSAScriptController::result_view(Self) -> @AppKit.NSTextView?
+pub fn OSAScriptController::run_script(Self, sender? : @Foundation.NSObject) -> Unit
+pub fn OSAScriptController::script(Self) -> OSAScript?
+pub fn OSAScriptController::script_state(Self) -> OSAScriptState
+pub fn OSAScriptController::script_view(Self) -> OSAScriptView?
+pub fn[S : @Foundation.ToNSString] OSAScriptController::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn OSAScriptController::set_language(Self, OSALanguage?) -> Unit
+pub fn OSAScriptController::set_result_view(Self, @AppKit.NSTextView?) -> Unit
+pub fn OSAScriptController::set_script(Self, OSAScript?) -> Unit
+pub fn OSAScriptController::set_script_view(Self, OSAScriptView?) -> Unit
+pub fn OSAScriptController::set_version(Int64) -> Unit
+pub fn OSAScriptController::static_class() -> @Objc2Runtime.Class?
+pub fn OSAScriptController::stop_script(Self, sender? : @Foundation.NSObject) -> Unit
+pub fn OSAScriptController::superclass() -> @Objc2Runtime.Class
+pub fn OSAScriptController::tap(Self, (Self) -> Unit) -> Self
+pub fn OSAScriptController::to_string(Self) -> String
+pub fn OSAScriptController::use_stored_accessor() -> Bool
+pub fn OSAScriptController::version() -> Int64
+pub impl Eq for OSAScriptController
+pub impl Hash for OSAScriptController
+pub impl Show for OSAScriptController
+pub impl @AppKit.IsNSController for OSAScriptController
+pub impl @Foundation.IsNSObject for OSAScriptController
+pub impl IsOSAScriptController for OSAScriptController
+pub impl @Objc2Runtime.ObjCObject for OSAScriptController
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct OSAScriptState(Int64)
+pub fn OSAScriptState::compare(Self, Self) -> Int32
+pub fn OSAScriptState::equal(Self, Self) -> Bool
+pub fn OSAScriptState::from_raw(Int64) -> Self
+pub fn OSAScriptState::hash(Self) -> Int32
+pub fn OSAScriptState::hash_combine(Self, Hasher) -> Unit
+pub fn OSAScriptState::not_equal(Self, Self) -> Bool
+pub fn OSAScriptState::op_ge(Self, Self) -> Bool
+pub fn OSAScriptState::op_gt(Self, Self) -> Bool
+pub fn OSAScriptState::op_le(Self, Self) -> Bool
+pub fn OSAScriptState::op_lt(Self, Self) -> Bool
+pub fn OSAScriptState::output(Self, &Logger) -> Unit
+pub fn OSAScriptState::recording() -> Self
+pub fn OSAScriptState::running() -> Self
+pub fn OSAScriptState::stopped() -> Self
+pub fn OSAScriptState::to_raw(Self) -> Int64
+pub fn OSAScriptState::to_repr(Self) -> @debug.Repr
+pub fn OSAScriptState::to_string(Self) -> String
+pub impl Show for OSAScriptState
+pub impl @Objc2Runtime.CEnum for OSAScriptState
+
+pub struct OSAScriptView(@Objc2Runtime.Object)
+pub fn OSAScriptView::access_instance_variables_directly() -> Bool
+pub fn OSAScriptView::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn OSAScriptView::alloc() -> Self
+pub fn OSAScriptView::alloc_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn[S : @Foundation.ToNSString] OSAScriptView::allowed_classes_for_restorable_state_key_path(S) -> @Foundation.NSArray
+pub fn OSAScriptView::as_nsobject(Self) -> @Foundation.NSObject
+pub fn OSAScriptView::as_nsresponder(Self) -> @AppKit.NSResponder
+pub fn OSAScriptView::as_nstext(Self) -> @AppKit.NSText
+pub fn OSAScriptView::as_nstextview(Self) -> @AppKit.NSTextView
+pub fn OSAScriptView::as_nsview(Self) -> @AppKit.NSView
+pub fn OSAScriptView::as_object(Self) -> @Objc2Runtime.Object
+pub fn OSAScriptView::as_osascriptview(Self) -> Self
+pub fn[S : @Foundation.ToNSString] OSAScriptView::automatically_notifies_observers_for_key(S) -> Bool
+pub fn OSAScriptView::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn OSAScriptView::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] OSAScriptView::cast(S) -> Self?
+pub fn OSAScriptView::class() -> @Objc2Runtime.Class
+pub fn OSAScriptView::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn OSAScriptView::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn OSAScriptView::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn OSAScriptView::debug_description() -> String?
+pub fn[S : @Foundation.ToNSString] OSAScriptView::default_animation_for_key(S) -> @Foundation.NSObject?
+pub fn OSAScriptView::default_focus_ring_type() -> @AppKit.NSFocusRingType
+pub fn OSAScriptView::default_menu() -> @AppKit.NSMenu?
+pub fn OSAScriptView::description() -> String?
+pub fn OSAScriptView::equal(Self, Self) -> Bool
+pub fn OSAScriptView::field_editor() -> Self
+pub fn OSAScriptView::focus_view() -> @AppKit.NSView?
+pub fn OSAScriptView::from_object(@Objc2Runtime.Object) -> Self
+pub fn OSAScriptView::hash() -> UInt64
+pub fn OSAScriptView::hash_combine(Self, Hasher) -> Unit
+pub fn OSAScriptView::indent_width(Self) -> UInt64
+pub fn OSAScriptView::indents_wrapped_lines(Self) -> Bool
+pub fn OSAScriptView::init(Self) -> Self
+pub fn OSAScriptView::init_using_text_layout_manager(Self, Bool) -> Self
+pub fn OSAScriptView::init_with_coder(Self, @Foundation.NSCoder) -> Self?
+pub fn OSAScriptView::init_with_frame(Self, @CoreFoundation.CGRect) -> Self
+pub fn OSAScriptView::init_with_frame_text_container(Self, @CoreFoundation.CGRect, container? : @AppKit.NSTextContainer) -> Self
+pub fn OSAScriptView::initialize() -> Unit
+pub fn OSAScriptView::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn OSAScriptView::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn OSAScriptView::is_compatible_with_responsive_scrolling() -> Bool
+pub fn OSAScriptView::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] OSAScriptView::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn OSAScriptView::load() -> Unit
+pub fn OSAScriptView::mtm(Self) -> @Objc2Runtime.MainThreadMarker
+pub fn OSAScriptView::new() -> Self
+pub fn OSAScriptView::new_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn OSAScriptView::new_using_text_layout_manager(Bool) -> Self
+pub fn OSAScriptView::new_with_coder(@Foundation.NSCoder) -> Self?
+pub fn OSAScriptView::new_with_frame(@CoreFoundation.CGRect) -> Self
+pub fn OSAScriptView::new_with_frame_text_container(@CoreFoundation.CGRect, container? : @AppKit.NSTextContainer) -> Self
+pub fn OSAScriptView::not_equal(Self, Self) -> Bool
+pub fn OSAScriptView::output(Self, &Logger) -> Unit
+pub fn OSAScriptView::register_for_services() -> Unit
+pub fn OSAScriptView::requires_constraint_based_layout() -> Bool
+pub fn OSAScriptView::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn OSAScriptView::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn OSAScriptView::restorable_state_key_paths() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn OSAScriptView::scrollable_document_content_text_view() -> @AppKit.NSScrollView
+pub fn OSAScriptView::scrollable_plain_document_content_text_view() -> @AppKit.NSScrollView
+pub fn OSAScriptView::scrollable_text_view() -> @AppKit.NSScrollView
+pub fn OSAScriptView::set_indent_width(Self, UInt64) -> Unit
+pub fn OSAScriptView::set_indents_wrapped_lines(Self, Bool) -> Unit
+pub fn[S : @Foundation.ToNSString] OSAScriptView::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn OSAScriptView::set_source(Self, @Foundation.NSString?) -> Unit
+pub fn OSAScriptView::set_tab_width(Self, UInt64) -> Unit
+pub fn OSAScriptView::set_uses_script_assistant(Self, Bool) -> Unit
+pub fn OSAScriptView::set_uses_tabs(Self, Bool) -> Unit
+pub fn OSAScriptView::set_version(Int64) -> Unit
+pub fn OSAScriptView::set_wraps_lines(Self, Bool) -> Unit
+pub fn OSAScriptView::source(Self) -> String?
+pub fn OSAScriptView::static_class() -> @Objc2Runtime.Class?
+pub fn OSAScriptView::strongly_references_text_storage() -> Bool
+pub fn OSAScriptView::superclass() -> @Objc2Runtime.Class
+pub fn OSAScriptView::tab_width(Self) -> UInt64
+pub fn OSAScriptView::tap(Self, (Self) -> Unit) -> Self
+pub fn OSAScriptView::text_view_using_text_layout_manager(Bool) -> Self
+pub fn OSAScriptView::to_string(Self) -> String
+pub fn OSAScriptView::use_stored_accessor() -> Bool
+pub fn OSAScriptView::uses_script_assistant(Self) -> Bool
+pub fn OSAScriptView::uses_tabs(Self) -> Bool
+pub fn OSAScriptView::version() -> Int64
+pub fn OSAScriptView::wraps_lines(Self) -> Bool
+pub impl Eq for OSAScriptView
+pub impl Hash for OSAScriptView
+pub impl Show for OSAScriptView
+pub impl @AppKit.IsNSResponder for OSAScriptView
+pub impl @AppKit.IsNSText for OSAScriptView
+pub impl @AppKit.IsNSTextView for OSAScriptView
+pub impl @AppKit.IsNSView for OSAScriptView
+pub impl @Foundation.IsNSObject for OSAScriptView
+pub impl IsOSAScriptView for OSAScriptView
+pub impl @Objc2Runtime.MainThreadOnly for OSAScriptView
+pub impl @Objc2Runtime.ObjCObject for OSAScriptView
+
+pub enum OSAStorageOptions {
+}
+pub fn OSAStorageOptions::compile_into_context() -> @Objc2Runtime.Bitflags[Self]
+pub fn OSAStorageOptions::dont_set_script_location() -> @Objc2Runtime.Bitflags[Self]
+pub fn OSAStorageOptions::null() -> @Objc2Runtime.Bitflags[Self]
+pub fn OSAStorageOptions::prevent_get_source() -> @Objc2Runtime.Bitflags[Self]
+pub fn OSAStorageOptions::show_startup_screen() -> @Objc2Runtime.Bitflags[Self]
+pub fn OSAStorageOptions::stay_open_applet() -> @Objc2Runtime.Bitflags[Self]
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsOSALanguage {
+  fn as_osalanguage(Self) -> OSALanguage
+}
+
+pub(open) trait IsOSALanguageInstance {
+  fn as_osalanguageinstance(Self) -> OSALanguageInstance
+}
+
+pub(open) trait IsOSAScript {
+  fn as_osascript(Self) -> OSAScript
+}
+
+pub(open) trait IsOSAScriptController {
+  fn as_osascriptcontroller(Self) -> OSAScriptController
+}
+
+pub(open) trait IsOSAScriptView {
+  fn as_osascriptview(Self) -> OSAScriptView
+}

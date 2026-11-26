@@ -1,0 +1,418 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/Accounts"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Objc2Runtime",
+}
+
+// Values
+pub const ACAccountCredentialRenewResultFailed : Int64 = 2
+
+pub const ACAccountCredentialRenewResultRejected : Int64 = 1
+
+pub const ACAccountCredentialRenewResultRenewed : Int64 = 0
+
+pub const ACErrorAccessDeniedByProtectionPolicy : UInt32 = 10
+
+pub const ACErrorAccessInfoInvalid : UInt32 = 8
+
+pub const ACErrorAccountAlreadyExists : UInt32 = 5
+
+pub const ACErrorAccountAuthenticationFailed : UInt32 = 3
+
+pub const ACErrorAccountMissingRequiredProperty : UInt32 = 2
+
+pub const ACErrorAccountNotFound : UInt32 = 6
+
+pub const ACErrorAccountTypeInvalid : UInt32 = 4
+
+pub const ACErrorClientPermissionDenied : UInt32 = 9
+
+pub const ACErrorCoreDataSaveFailed : UInt32 = 18
+
+pub const ACErrorCredentialItemNotExpired : UInt32 = 23
+
+pub const ACErrorCredentialItemNotFound : UInt32 = 22
+
+pub const ACErrorCredentialNotFound : UInt32 = 11
+
+pub const ACErrorDeniedByPlugin : UInt32 = 17
+
+pub const ACErrorFailedSerializingAccountInfo : UInt32 = 19
+
+pub const ACErrorFetchCredentialFailed : UInt32 = 12
+
+pub const ACErrorInvalidClientBundleID : UInt32 = 16
+
+pub const ACErrorInvalidCommand : UInt32 = 20
+
+pub const ACErrorMissingTransportMessageID : UInt32 = 21
+
+pub const ACErrorPermissionDenied : UInt32 = 7
+
+pub const ACErrorRemoveCredentialFailed : UInt32 = 14
+
+pub const ACErrorStoreCredentialFailed : UInt32 = 13
+
+pub const ACErrorUnknown : UInt32 = 1
+
+pub const ACErrorUpdatingNonexistentAccount : UInt32 = 15
+
+pub fn ac_account_store_did_change_notification() -> String?
+
+pub fn ac_account_type_identifier_facebook() -> String?
+
+pub fn ac_account_type_identifier_linked_in() -> String?
+
+pub fn ac_account_type_identifier_sina_weibo() -> String?
+
+pub fn ac_account_type_identifier_tencent_weibo() -> String?
+
+pub fn ac_account_type_identifier_twitter() -> String?
+
+pub fn ac_error_domain() -> String?
+
+pub fn ac_facebook_app_id_key() -> String?
+
+pub fn ac_facebook_audience_everyone() -> String?
+
+pub fn ac_facebook_audience_friends() -> String?
+
+pub fn ac_facebook_audience_key() -> String?
+
+pub fn ac_facebook_audience_only_me() -> String?
+
+pub fn ac_facebook_permissions_key() -> String?
+
+pub fn ac_linked_in_app_id_key() -> String?
+
+pub fn ac_linked_in_permissions_key() -> String?
+
+pub fn ac_tencent_weibo_app_id_key() -> String?
+
+// Errors
+
+// Types and methods
+pub struct ACAccount(@Objc2Runtime.Object)
+pub fn ACAccount::access_instance_variables_directly() -> Bool
+pub fn ACAccount::account_description(Self) -> String?
+pub fn ACAccount::account_type(Self) -> ACAccountType?
+pub fn ACAccount::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn ACAccount::alloc() -> Self
+pub fn ACAccount::as_acaccount(Self) -> Self
+pub fn ACAccount::as_nsobject(Self) -> @Foundation.NSObject
+pub fn ACAccount::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] ACAccount::automatically_notifies_observers_for_key(S) -> Bool
+pub fn ACAccount::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn ACAccount::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] ACAccount::cast(S) -> Self?
+pub fn ACAccount::class() -> @Objc2Runtime.Class
+pub fn ACAccount::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn ACAccount::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn ACAccount::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn ACAccount::credential(Self) -> ACAccountCredential?
+pub fn ACAccount::debug_description() -> String?
+pub fn ACAccount::description() -> String?
+pub fn ACAccount::equal(Self, Self) -> Bool
+pub fn ACAccount::from_object(@Objc2Runtime.Object) -> Self
+pub fn ACAccount::hash() -> UInt64
+pub fn ACAccount::hash_combine(Self, Hasher) -> Unit
+pub fn ACAccount::identifier(Self) -> String?
+pub fn ACAccount::init(Self) -> Self
+pub fn ACAccount::init_with_account_type(Self, ACAccountType) -> Self
+pub fn ACAccount::initialize() -> Unit
+pub fn ACAccount::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn ACAccount::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn ACAccount::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] ACAccount::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn ACAccount::load() -> Unit
+pub fn ACAccount::new() -> Self
+pub fn ACAccount::new_with_account_type(ACAccountType) -> Self
+pub fn ACAccount::not_equal(Self, Self) -> Bool
+pub fn ACAccount::output(Self, &Logger) -> Unit
+pub fn ACAccount::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn ACAccount::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] ACAccount::set_account_description(Self, S) -> Unit
+pub fn ACAccount::set_account_type(Self, ACAccountType) -> Unit
+pub fn ACAccount::set_credential(Self, ACAccountCredential) -> Unit
+pub fn[S : @Foundation.ToNSString] ACAccount::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn[S : @Foundation.ToNSString] ACAccount::set_username(Self, S) -> Unit
+pub fn ACAccount::set_version(Int64) -> Unit
+pub fn ACAccount::static_class() -> @Objc2Runtime.Class?
+pub fn ACAccount::superclass() -> @Objc2Runtime.Class
+pub fn ACAccount::tap(Self, (Self) -> Unit) -> Self
+pub fn ACAccount::to_string(Self) -> String
+pub fn ACAccount::use_stored_accessor() -> Bool
+pub fn ACAccount::user_full_name(Self) -> String?
+pub fn ACAccount::username(Self) -> String?
+pub fn ACAccount::version() -> Int64
+pub impl Eq for ACAccount
+pub impl Hash for ACAccount
+pub impl Show for ACAccount
+pub impl IsACAccount for ACAccount
+pub impl @Foundation.IsNSObject for ACAccount
+pub impl @Objc2Runtime.ObjCObject for ACAccount
+
+pub struct ACAccountCredential(@Objc2Runtime.Object)
+pub fn ACAccountCredential::access_instance_variables_directly() -> Bool
+pub fn ACAccountCredential::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn ACAccountCredential::alloc() -> Self
+pub fn ACAccountCredential::as_acaccountcredential(Self) -> Self
+pub fn ACAccountCredential::as_nsobject(Self) -> @Foundation.NSObject
+pub fn ACAccountCredential::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] ACAccountCredential::automatically_notifies_observers_for_key(S) -> Bool
+pub fn ACAccountCredential::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn ACAccountCredential::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] ACAccountCredential::cast(S) -> Self?
+pub fn ACAccountCredential::class() -> @Objc2Runtime.Class
+pub fn ACAccountCredential::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn ACAccountCredential::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn ACAccountCredential::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn ACAccountCredential::debug_description() -> String?
+pub fn ACAccountCredential::description() -> String?
+pub fn ACAccountCredential::equal(Self, Self) -> Bool
+pub fn ACAccountCredential::from_object(@Objc2Runtime.Object) -> Self
+pub fn ACAccountCredential::hash() -> UInt64
+pub fn ACAccountCredential::hash_combine(Self, Hasher) -> Unit
+pub fn ACAccountCredential::init(Self) -> Self
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] ACAccountCredential::init_with_o_auth2_token(Self, S, refresh_token~ : S2, expiry_date~ : @Foundation.NSDate) -> Self
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] ACAccountCredential::init_with_o_auth_token(Self, S, token_secret~ : S2) -> Self
+pub fn ACAccountCredential::initialize() -> Unit
+pub fn ACAccountCredential::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn ACAccountCredential::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn ACAccountCredential::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] ACAccountCredential::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn ACAccountCredential::load() -> Unit
+pub fn ACAccountCredential::new() -> Self
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] ACAccountCredential::new_with_o_auth2_token(S, refresh_token~ : S2, expiry_date~ : @Foundation.NSDate) -> Self
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] ACAccountCredential::new_with_o_auth_token(S, token_secret~ : S2) -> Self
+pub fn ACAccountCredential::not_equal(Self, Self) -> Bool
+pub fn ACAccountCredential::oauth_token(Self) -> String?
+pub fn ACAccountCredential::output(Self, &Logger) -> Unit
+pub fn ACAccountCredential::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn ACAccountCredential::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] ACAccountCredential::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn[S : @Foundation.ToNSString] ACAccountCredential::set_oauth_token(Self, S) -> Unit
+pub fn ACAccountCredential::set_version(Int64) -> Unit
+pub fn ACAccountCredential::static_class() -> @Objc2Runtime.Class?
+pub fn ACAccountCredential::superclass() -> @Objc2Runtime.Class
+pub fn ACAccountCredential::tap(Self, (Self) -> Unit) -> Self
+pub fn ACAccountCredential::to_string(Self) -> String
+pub fn ACAccountCredential::use_stored_accessor() -> Bool
+pub fn ACAccountCredential::version() -> Int64
+pub impl Eq for ACAccountCredential
+pub impl Hash for ACAccountCredential
+pub impl Show for ACAccountCredential
+pub impl IsACAccountCredential for ACAccountCredential
+pub impl @Foundation.IsNSObject for ACAccountCredential
+pub impl @Objc2Runtime.ObjCObject for ACAccountCredential
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct ACAccountCredentialRenewResult(Int64)
+pub fn ACAccountCredentialRenewResult::compare(Self, Self) -> Int32
+pub fn ACAccountCredentialRenewResult::equal(Self, Self) -> Bool
+pub fn ACAccountCredentialRenewResult::failed() -> Self
+pub fn ACAccountCredentialRenewResult::from_raw(Int64) -> Self
+pub fn ACAccountCredentialRenewResult::hash(Self) -> Int32
+pub fn ACAccountCredentialRenewResult::hash_combine(Self, Hasher) -> Unit
+pub fn ACAccountCredentialRenewResult::not_equal(Self, Self) -> Bool
+pub fn ACAccountCredentialRenewResult::op_ge(Self, Self) -> Bool
+pub fn ACAccountCredentialRenewResult::op_gt(Self, Self) -> Bool
+pub fn ACAccountCredentialRenewResult::op_le(Self, Self) -> Bool
+pub fn ACAccountCredentialRenewResult::op_lt(Self, Self) -> Bool
+pub fn ACAccountCredentialRenewResult::output(Self, &Logger) -> Unit
+pub fn ACAccountCredentialRenewResult::rejected() -> Self
+pub fn ACAccountCredentialRenewResult::renewed() -> Self
+pub fn ACAccountCredentialRenewResult::to_raw(Self) -> Int64
+pub fn ACAccountCredentialRenewResult::to_repr(Self) -> @debug.Repr
+pub fn ACAccountCredentialRenewResult::to_string(Self) -> String
+pub impl Show for ACAccountCredentialRenewResult
+pub impl @Objc2Runtime.CEnum for ACAccountCredentialRenewResult
+
+pub struct ACAccountStore(@Objc2Runtime.Object)
+pub fn ACAccountStore::access_instance_variables_directly() -> Bool
+pub fn[S : @Foundation.ToNSString] ACAccountStore::account_type_with_account_type_identifier(Self, S) -> ACAccountType?
+pub fn[S : @Foundation.ToNSString] ACAccountStore::account_with_identifier(Self, S) -> ACAccount?
+pub fn ACAccountStore::accounts(Self) -> @Foundation.NSArray?
+pub fn ACAccountStore::accounts_with_account_type(Self, ACAccountType) -> @Foundation.NSArray?
+pub fn ACAccountStore::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn ACAccountStore::alloc() -> Self
+pub fn ACAccountStore::as_acaccountstore(Self) -> Self
+pub fn ACAccountStore::as_nsobject(Self) -> @Foundation.NSObject
+pub fn ACAccountStore::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] ACAccountStore::automatically_notifies_observers_for_key(S) -> Bool
+pub fn ACAccountStore::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn ACAccountStore::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] ACAccountStore::cast(S) -> Self?
+pub fn ACAccountStore::class() -> @Objc2Runtime.Class
+pub fn ACAccountStore::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn ACAccountStore::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn ACAccountStore::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn ACAccountStore::debug_description() -> String?
+pub fn ACAccountStore::description() -> String?
+pub fn ACAccountStore::equal(Self, Self) -> Bool
+pub fn ACAccountStore::from_object(@Objc2Runtime.Object) -> Self
+pub fn ACAccountStore::hash() -> UInt64
+pub fn ACAccountStore::hash_combine(Self, Hasher) -> Unit
+pub fn ACAccountStore::init(Self) -> Self
+pub fn ACAccountStore::initialize() -> Unit
+pub fn ACAccountStore::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn ACAccountStore::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn ACAccountStore::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] ACAccountStore::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn ACAccountStore::load() -> Unit
+pub fn ACAccountStore::new() -> Self
+pub fn ACAccountStore::not_equal(Self, Self) -> Bool
+pub fn ACAccountStore::output(Self, &Logger) -> Unit
+pub fn ACAccountStore::remove_account(Self, ACAccount, (Bool, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn ACAccountStore::remove_account_async(Self, ACAccount) -> Bool raise @Objc2Runtime.CocoaError
+pub fn ACAccountStore::remove_account_raw(Self, ACAccount, @Objc2Runtime.Block) -> Unit
+pub fn ACAccountStore::renew_credentials_for_account(Self, ACAccount, (ACAccountCredentialRenewResult, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn ACAccountStore::renew_credentials_for_account_async(Self, ACAccount) -> Int64 raise @Objc2Runtime.CocoaError
+pub fn ACAccountStore::renew_credentials_for_account_raw(Self, ACAccount, @Objc2Runtime.Block) -> Unit
+pub fn ACAccountStore::request_access_to_accounts_with_type(Self, ACAccountType, (Bool, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn ACAccountStore::request_access_to_accounts_with_type_async(Self, ACAccountType) -> Bool raise @Objc2Runtime.CocoaError
+pub fn ACAccountStore::request_access_to_accounts_with_type_options(Self, ACAccountType, @Foundation.NSDictionary, (Bool, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn ACAccountStore::request_access_to_accounts_with_type_options_async(Self, ACAccountType, @Foundation.NSDictionary) -> Bool raise @Objc2Runtime.CocoaError
+pub fn ACAccountStore::request_access_to_accounts_with_type_options_raw(Self, ACAccountType, @Foundation.NSDictionary, @Objc2Runtime.Block) -> Unit
+pub fn ACAccountStore::request_access_to_accounts_with_type_raw(Self, ACAccountType, @Objc2Runtime.Block) -> Unit
+pub fn ACAccountStore::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn ACAccountStore::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn ACAccountStore::save_account(Self, ACAccount, (Bool, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn ACAccountStore::save_account_async(Self, ACAccount) -> Bool raise @Objc2Runtime.CocoaError
+pub fn ACAccountStore::save_account_raw(Self, ACAccount, @Objc2Runtime.Block) -> Unit
+pub fn[S : @Foundation.ToNSString] ACAccountStore::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn ACAccountStore::set_version(Int64) -> Unit
+pub fn ACAccountStore::static_class() -> @Objc2Runtime.Class?
+pub fn ACAccountStore::superclass() -> @Objc2Runtime.Class
+pub fn ACAccountStore::tap(Self, (Self) -> Unit) -> Self
+pub fn ACAccountStore::to_string(Self) -> String
+pub fn ACAccountStore::use_stored_accessor() -> Bool
+pub fn ACAccountStore::version() -> Int64
+pub impl Eq for ACAccountStore
+pub impl Hash for ACAccountStore
+pub impl Show for ACAccountStore
+pub impl IsACAccountStore for ACAccountStore
+pub impl @Foundation.IsNSObject for ACAccountStore
+pub impl @Objc2Runtime.ObjCObject for ACAccountStore
+
+pub struct ACAccountType(@Objc2Runtime.Object)
+pub fn ACAccountType::access_granted(Self) -> Bool
+pub fn ACAccountType::access_instance_variables_directly() -> Bool
+pub fn ACAccountType::account_type_description(Self) -> String?
+pub fn ACAccountType::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn ACAccountType::alloc() -> Self
+pub fn ACAccountType::as_acaccounttype(Self) -> Self
+pub fn ACAccountType::as_nsobject(Self) -> @Foundation.NSObject
+pub fn ACAccountType::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] ACAccountType::automatically_notifies_observers_for_key(S) -> Bool
+pub fn ACAccountType::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn ACAccountType::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] ACAccountType::cast(S) -> Self?
+pub fn ACAccountType::class() -> @Objc2Runtime.Class
+pub fn ACAccountType::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn ACAccountType::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn ACAccountType::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn ACAccountType::debug_description() -> String?
+pub fn ACAccountType::description() -> String?
+pub fn ACAccountType::equal(Self, Self) -> Bool
+pub fn ACAccountType::from_object(@Objc2Runtime.Object) -> Self
+pub fn ACAccountType::hash() -> UInt64
+pub fn ACAccountType::hash_combine(Self, Hasher) -> Unit
+pub fn ACAccountType::identifier(Self) -> String?
+pub fn ACAccountType::init(Self) -> Self
+pub fn ACAccountType::initialize() -> Unit
+pub fn ACAccountType::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn ACAccountType::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn ACAccountType::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] ACAccountType::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn ACAccountType::load() -> Unit
+pub fn ACAccountType::new() -> Self
+pub fn ACAccountType::not_equal(Self, Self) -> Bool
+pub fn ACAccountType::output(Self, &Logger) -> Unit
+pub fn ACAccountType::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn ACAccountType::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] ACAccountType::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn ACAccountType::set_version(Int64) -> Unit
+pub fn ACAccountType::static_class() -> @Objc2Runtime.Class?
+pub fn ACAccountType::superclass() -> @Objc2Runtime.Class
+pub fn ACAccountType::tap(Self, (Self) -> Unit) -> Self
+pub fn ACAccountType::to_string(Self) -> String
+pub fn ACAccountType::use_stored_accessor() -> Bool
+pub fn ACAccountType::version() -> Int64
+pub impl Eq for ACAccountType
+pub impl Hash for ACAccountType
+pub impl Show for ACAccountType
+pub impl IsACAccountType for ACAccountType
+pub impl @Foundation.IsNSObject for ACAccountType
+pub impl @Objc2Runtime.ObjCObject for ACAccountType
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct ACErrorCode(UInt32)
+pub fn ACErrorCode::access_denied_by_protection_policy() -> Self
+pub fn ACErrorCode::access_info_invalid() -> Self
+pub fn ACErrorCode::account_already_exists() -> Self
+pub fn ACErrorCode::account_authentication_failed() -> Self
+pub fn ACErrorCode::account_missing_required_property() -> Self
+pub fn ACErrorCode::account_not_found() -> Self
+pub fn ACErrorCode::account_type_invalid() -> Self
+pub fn ACErrorCode::client_permission_denied() -> Self
+pub fn ACErrorCode::compare(Self, Self) -> Int32
+pub fn ACErrorCode::core_data_save_failed() -> Self
+pub fn ACErrorCode::credential_item_not_expired() -> Self
+pub fn ACErrorCode::credential_item_not_found() -> Self
+pub fn ACErrorCode::credential_not_found() -> Self
+pub fn ACErrorCode::denied_by_plugin() -> Self
+pub fn ACErrorCode::equal(Self, Self) -> Bool
+pub fn ACErrorCode::failed_serializing_account_info() -> Self
+pub fn ACErrorCode::fetch_credential_failed() -> Self
+pub fn ACErrorCode::from_raw(Int64) -> Self
+pub fn ACErrorCode::hash(Self) -> Int32
+pub fn ACErrorCode::hash_combine(Self, Hasher) -> Unit
+pub fn ACErrorCode::invalid_client_bundle_id() -> Self
+pub fn ACErrorCode::invalid_command() -> Self
+pub fn ACErrorCode::missing_transport_message_id() -> Self
+pub fn ACErrorCode::not_equal(Self, Self) -> Bool
+pub fn ACErrorCode::op_ge(Self, Self) -> Bool
+pub fn ACErrorCode::op_gt(Self, Self) -> Bool
+pub fn ACErrorCode::op_le(Self, Self) -> Bool
+pub fn ACErrorCode::op_lt(Self, Self) -> Bool
+pub fn ACErrorCode::output(Self, &Logger) -> Unit
+pub fn ACErrorCode::permission_denied() -> Self
+pub fn ACErrorCode::remove_credential_failed() -> Self
+pub fn ACErrorCode::store_credential_failed() -> Self
+pub fn ACErrorCode::to_raw(Self) -> Int64
+pub fn ACErrorCode::to_repr(Self) -> @debug.Repr
+pub fn ACErrorCode::to_string(Self) -> String
+pub fn ACErrorCode::unknown() -> Self
+pub fn ACErrorCode::updating_nonexistent_account() -> Self
+pub impl Show for ACErrorCode
+pub impl @Objc2Runtime.CEnum for ACErrorCode
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsACAccount {
+  fn as_acaccount(Self) -> ACAccount
+}
+
+pub(open) trait IsACAccountCredential {
+  fn as_acaccountcredential(Self) -> ACAccountCredential
+}
+
+pub(open) trait IsACAccountStore {
+  fn as_acaccountstore(Self) -> ACAccountStore
+}
+
+pub(open) trait IsACAccountType {
+  fn as_acaccounttype(Self) -> ACAccountType
+}

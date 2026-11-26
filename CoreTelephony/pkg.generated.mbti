@@ -1,0 +1,1268 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/CoreTelephony"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Objc2Runtime",
+}
+
+// Values
+pub const CTCellularPlanCapabilityDataAndVoice : Int64 = 1
+
+pub const CTCellularPlanCapabilityDataOnly : Int64 = 0
+
+pub const CTCellularPlanProvisioningAddPlanResultCancel : UInt64 = 3
+
+pub const CTCellularPlanProvisioningAddPlanResultFail : UInt64 = 1
+
+pub const CTCellularPlanProvisioningAddPlanResultSuccess : UInt64 = 2
+
+pub const CTCellularPlanProvisioningAddPlanResultUnknown : UInt64 = 0
+
+pub const CTCellularPlanStatusAuthorizationAuthorized : Int64 = 1
+
+pub const CTCellularPlanStatusAuthorizationNotAuthorized : Int64 = 0
+
+pub const CTCellularPlanStatusAuthorizationNotSupported : Int64 = 3
+
+pub const CTCellularPlanStatusAuthorizationRestricted : Int64 = 2
+
+pub const CTCellularPlanStatusAvailabilityAvailable : Int64 = 1
+
+pub const CTCellularPlanStatusAvailabilityConfidenceHigh : Int64 = 1
+
+pub const CTCellularPlanStatusAvailabilityConfidenceLow : Int64 = 0
+
+pub const CTCellularPlanStatusAvailabilityUnavailable : Int64 = 0
+
+pub const CTQuickSwitchStateActive : Int64 = 2
+
+pub const CTQuickSwitchStateFailed : Int64 = 0
+
+pub const CTQuickSwitchStateNotEnrolled : Int64 = 1
+
+pub const CTQuickSwitchStatePassive : Int64 = 3
+
+pub fn ct_call_state_connected() -> String?
+
+pub fn ct_call_state_dialing() -> String?
+
+pub fn ct_call_state_disconnected() -> String?
+
+pub fn ct_call_state_incoming() -> String?
+
+pub fn ct_radio_access_technology_cdma1x() -> String?
+
+pub fn ct_radio_access_technology_cdmaevdo_rev0() -> String?
+
+pub fn ct_radio_access_technology_cdmaevdo_rev_a() -> String?
+
+pub fn ct_radio_access_technology_cdmaevdo_rev_b() -> String?
+
+pub fn ct_radio_access_technology_did_change_notification() -> String?
+
+pub fn ct_radio_access_technology_edge() -> String?
+
+pub fn ct_radio_access_technology_gprs() -> String?
+
+pub fn ct_radio_access_technology_hsdpa() -> String?
+
+pub fn ct_radio_access_technology_hsupa() -> String?
+
+pub fn ct_radio_access_technology_lte() -> String?
+
+pub fn ct_radio_access_technology_nr() -> String?
+
+pub fn ct_radio_access_technology_nrnsa() -> String?
+
+pub fn ct_radio_access_technology_wcdma() -> String?
+
+pub fn ct_radio_access_technologye_hrpd() -> String?
+
+pub fn ct_service_radio_access_technology_did_change_notification() -> String?
+
+pub fn ct_subscriber_token_refreshed() -> String?
+
+pub let kCTCellularDataNotRestricted : UInt64
+
+pub let kCTCellularDataRestricted : UInt64
+
+pub let kCTCellularDataRestrictedStateUnknown : UInt64
+
+pub let kCTErrorDomainMach : UInt32
+
+pub let kCTErrorDomainNoError : UInt32
+
+pub let kCTErrorDomainPOSIX : UInt32
+
+// Errors
+
+// Types and methods
+pub struct CTCall(@Objc2Runtime.Object)
+pub fn CTCall::access_instance_variables_directly() -> Bool
+pub fn CTCall::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CTCall::alloc() -> Self
+pub fn CTCall::as_ctcall(Self) -> Self
+pub fn CTCall::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CTCall::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CTCall::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CTCall::call_id(Self) -> String
+pub fn CTCall::call_state(Self) -> String
+pub fn CTCall::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CTCall::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CTCall::cast(S) -> Self?
+pub fn CTCall::class() -> @Objc2Runtime.Class
+pub fn CTCall::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CTCall::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CTCall::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CTCall::debug_description() -> String?
+pub fn CTCall::description() -> String?
+pub fn CTCall::equal(Self, Self) -> Bool
+pub fn CTCall::from_object(@Objc2Runtime.Object) -> Self
+pub fn CTCall::hash() -> UInt64
+pub fn CTCall::hash_combine(Self, Hasher) -> Unit
+pub fn CTCall::init(Self) -> Self
+pub fn CTCall::initialize() -> Unit
+pub fn CTCall::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CTCall::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CTCall::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CTCall::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CTCall::load() -> Unit
+pub fn CTCall::new() -> Self
+pub fn CTCall::not_equal(Self, Self) -> Bool
+pub fn CTCall::output(Self, &Logger) -> Unit
+pub fn CTCall::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CTCall::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CTCall::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CTCall::set_version(Int64) -> Unit
+pub fn CTCall::static_class() -> @Objc2Runtime.Class?
+pub fn CTCall::superclass() -> @Objc2Runtime.Class
+pub fn CTCall::tap(Self, (Self) -> Unit) -> Self
+pub fn CTCall::to_string(Self) -> String
+pub fn CTCall::use_stored_accessor() -> Bool
+pub fn CTCall::version() -> Int64
+pub impl Eq for CTCall
+pub impl Hash for CTCall
+pub impl Show for CTCall
+pub impl IsCTCall for CTCall
+pub impl @Foundation.IsNSObject for CTCall
+pub impl @Objc2Runtime.ObjCObject for CTCall
+
+pub struct CTCallCenter(@Objc2Runtime.Object)
+pub fn CTCallCenter::access_instance_variables_directly() -> Bool
+pub fn CTCallCenter::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CTCallCenter::alloc() -> Self
+pub fn CTCallCenter::as_ctcallcenter(Self) -> Self
+pub fn CTCallCenter::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CTCallCenter::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CTCallCenter::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CTCallCenter::call_event_handler(Self) -> @Objc2Runtime.Block?
+pub fn CTCallCenter::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CTCallCenter::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CTCallCenter::cast(S) -> Self?
+pub fn CTCallCenter::class() -> @Objc2Runtime.Class
+pub fn CTCallCenter::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CTCallCenter::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CTCallCenter::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CTCallCenter::current_calls(Self) -> @Foundation.NSSetOf[CTCall]?
+pub fn CTCallCenter::debug_description() -> String?
+pub fn CTCallCenter::description() -> String?
+pub fn CTCallCenter::equal(Self, Self) -> Bool
+pub fn CTCallCenter::from_object(@Objc2Runtime.Object) -> Self
+pub fn CTCallCenter::hash() -> UInt64
+pub fn CTCallCenter::hash_combine(Self, Hasher) -> Unit
+pub fn CTCallCenter::init(Self) -> Self
+pub fn CTCallCenter::initialize() -> Unit
+pub fn CTCallCenter::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CTCallCenter::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CTCallCenter::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CTCallCenter::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CTCallCenter::load() -> Unit
+pub fn CTCallCenter::new() -> Self
+pub fn CTCallCenter::not_equal(Self, Self) -> Bool
+pub fn CTCallCenter::output(Self, &Logger) -> Unit
+pub fn CTCallCenter::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CTCallCenter::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn CTCallCenter::set_call_event_handler(Self, (CTCall) -> Unit) -> Unit
+pub fn CTCallCenter::set_call_event_handler_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn[S : @Foundation.ToNSString] CTCallCenter::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CTCallCenter::set_version(Int64) -> Unit
+pub fn CTCallCenter::static_class() -> @Objc2Runtime.Class?
+pub fn CTCallCenter::superclass() -> @Objc2Runtime.Class
+pub fn CTCallCenter::tap(Self, (Self) -> Unit) -> Self
+pub fn CTCallCenter::to_string(Self) -> String
+pub fn CTCallCenter::use_stored_accessor() -> Bool
+pub fn CTCallCenter::version() -> Int64
+pub impl Eq for CTCallCenter
+pub impl Hash for CTCallCenter
+pub impl Show for CTCallCenter
+pub impl IsCTCallCenter for CTCallCenter
+pub impl @Foundation.IsNSObject for CTCallCenter
+pub impl @Objc2Runtime.ObjCObject for CTCallCenter
+
+pub struct CTCarrier(@Objc2Runtime.Object)
+pub fn CTCarrier::access_instance_variables_directly() -> Bool
+pub fn CTCarrier::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CTCarrier::alloc() -> Self
+pub fn CTCarrier::allows_voip(Self) -> Bool
+pub fn CTCarrier::as_ctcarrier(Self) -> Self
+pub fn CTCarrier::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CTCarrier::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CTCarrier::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CTCarrier::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CTCarrier::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn CTCarrier::carrier_name(Self) -> String?
+pub fn[S : @Objc2Runtime.ObjCObject] CTCarrier::cast(S) -> Self?
+pub fn CTCarrier::class() -> @Objc2Runtime.Class
+pub fn CTCarrier::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CTCarrier::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CTCarrier::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CTCarrier::debug_description() -> String?
+pub fn CTCarrier::description() -> String?
+pub fn CTCarrier::equal(Self, Self) -> Bool
+pub fn CTCarrier::from_object(@Objc2Runtime.Object) -> Self
+pub fn CTCarrier::hash() -> UInt64
+pub fn CTCarrier::hash_combine(Self, Hasher) -> Unit
+pub fn CTCarrier::init(Self) -> Self
+pub fn CTCarrier::initialize() -> Unit
+pub fn CTCarrier::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CTCarrier::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CTCarrier::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn CTCarrier::iso_country_code(Self) -> String?
+pub fn[S : @Foundation.ToNSString] CTCarrier::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CTCarrier::load() -> Unit
+pub fn CTCarrier::mobile_country_code(Self) -> String?
+pub fn CTCarrier::mobile_network_code(Self) -> String?
+pub fn CTCarrier::new() -> Self
+pub fn CTCarrier::not_equal(Self, Self) -> Bool
+pub fn CTCarrier::output(Self, &Logger) -> Unit
+pub fn CTCarrier::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CTCarrier::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CTCarrier::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CTCarrier::set_version(Int64) -> Unit
+pub fn CTCarrier::static_class() -> @Objc2Runtime.Class?
+pub fn CTCarrier::superclass() -> @Objc2Runtime.Class
+pub fn CTCarrier::tap(Self, (Self) -> Unit) -> Self
+pub fn CTCarrier::to_string(Self) -> String
+pub fn CTCarrier::use_stored_accessor() -> Bool
+pub fn CTCarrier::version() -> Int64
+pub impl Eq for CTCarrier
+pub impl Hash for CTCarrier
+pub impl Show for CTCarrier
+pub impl IsCTCarrier for CTCarrier
+pub impl @Foundation.IsNSObject for CTCarrier
+pub impl @Objc2Runtime.ObjCObject for CTCarrier
+
+pub struct CTCellularData(@Objc2Runtime.Object)
+pub fn CTCellularData::access_instance_variables_directly() -> Bool
+pub fn CTCellularData::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CTCellularData::alloc() -> Self
+pub fn CTCellularData::as_ctcellulardata(Self) -> Self
+pub fn CTCellularData::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CTCellularData::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CTCellularData::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CTCellularData::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CTCellularData::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CTCellularData::cast(S) -> Self?
+pub fn CTCellularData::cellular_data_restriction_did_update_notifier(Self) -> @Objc2Runtime.Block?
+pub fn CTCellularData::class() -> @Objc2Runtime.Class
+pub fn CTCellularData::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CTCellularData::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CTCellularData::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CTCellularData::debug_description() -> String?
+pub fn CTCellularData::description() -> String?
+pub fn CTCellularData::equal(Self, Self) -> Bool
+pub fn CTCellularData::from_object(@Objc2Runtime.Object) -> Self
+pub fn CTCellularData::hash() -> UInt64
+pub fn CTCellularData::hash_combine(Self, Hasher) -> Unit
+pub fn CTCellularData::init(Self) -> Self
+pub fn CTCellularData::initialize() -> Unit
+pub fn CTCellularData::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CTCellularData::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CTCellularData::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CTCellularData::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CTCellularData::load() -> Unit
+pub fn CTCellularData::new() -> Self
+pub fn CTCellularData::not_equal(Self, Self) -> Bool
+pub fn CTCellularData::output(Self, &Logger) -> Unit
+pub fn CTCellularData::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CTCellularData::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn CTCellularData::restricted_state(Self) -> CTCellularDataRestrictedState
+pub fn CTCellularData::set_cellular_data_restriction_did_update_notifier(Self, (CTCellularDataRestrictedState) -> Unit) -> Unit
+pub fn CTCellularData::set_cellular_data_restriction_did_update_notifier_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn[S : @Foundation.ToNSString] CTCellularData::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CTCellularData::set_version(Int64) -> Unit
+pub fn CTCellularData::static_class() -> @Objc2Runtime.Class?
+pub fn CTCellularData::superclass() -> @Objc2Runtime.Class
+pub fn CTCellularData::tap(Self, (Self) -> Unit) -> Self
+pub fn CTCellularData::to_string(Self) -> String
+pub fn CTCellularData::use_stored_accessor() -> Bool
+pub fn CTCellularData::version() -> Int64
+pub impl Eq for CTCellularData
+pub impl Hash for CTCellularData
+pub impl Show for CTCellularData
+pub impl IsCTCellularData for CTCellularData
+pub impl @Foundation.IsNSObject for CTCellularData
+pub impl @Objc2Runtime.ObjCObject for CTCellularData
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CTCellularDataRestrictedState(UInt64)
+pub fn CTCellularDataRestrictedState::compare(Self, Self) -> Int32
+pub fn CTCellularDataRestrictedState::equal(Self, Self) -> Bool
+pub fn CTCellularDataRestrictedState::from_raw(Int64) -> Self
+pub fn CTCellularDataRestrictedState::hash(Self) -> Int32
+pub fn CTCellularDataRestrictedState::hash_combine(Self, Hasher) -> Unit
+pub fn CTCellularDataRestrictedState::not_equal(Self, Self) -> Bool
+pub fn CTCellularDataRestrictedState::not_restricted() -> Self
+pub fn CTCellularDataRestrictedState::op_ge(Self, Self) -> Bool
+pub fn CTCellularDataRestrictedState::op_gt(Self, Self) -> Bool
+pub fn CTCellularDataRestrictedState::op_le(Self, Self) -> Bool
+pub fn CTCellularDataRestrictedState::op_lt(Self, Self) -> Bool
+pub fn CTCellularDataRestrictedState::output(Self, &Logger) -> Unit
+pub fn CTCellularDataRestrictedState::restricted() -> Self
+pub fn CTCellularDataRestrictedState::to_raw(Self) -> Int64
+pub fn CTCellularDataRestrictedState::to_repr(Self) -> @debug.Repr
+pub fn CTCellularDataRestrictedState::to_string(Self) -> String
+pub fn CTCellularDataRestrictedState::unknown() -> Self
+pub impl Show for CTCellularDataRestrictedState
+pub impl @Objc2Runtime.CEnum for CTCellularDataRestrictedState
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CTCellularPlanCapability(Int64)
+pub fn CTCellularPlanCapability::compare(Self, Self) -> Int32
+pub fn CTCellularPlanCapability::data_and_voice() -> Self
+pub fn CTCellularPlanCapability::data_only() -> Self
+pub fn CTCellularPlanCapability::equal(Self, Self) -> Bool
+pub fn CTCellularPlanCapability::from_raw(Int64) -> Self
+pub fn CTCellularPlanCapability::hash(Self) -> Int32
+pub fn CTCellularPlanCapability::hash_combine(Self, Hasher) -> Unit
+pub fn CTCellularPlanCapability::not_equal(Self, Self) -> Bool
+pub fn CTCellularPlanCapability::op_ge(Self, Self) -> Bool
+pub fn CTCellularPlanCapability::op_gt(Self, Self) -> Bool
+pub fn CTCellularPlanCapability::op_le(Self, Self) -> Bool
+pub fn CTCellularPlanCapability::op_lt(Self, Self) -> Bool
+pub fn CTCellularPlanCapability::output(Self, &Logger) -> Unit
+pub fn CTCellularPlanCapability::to_raw(Self) -> Int64
+pub fn CTCellularPlanCapability::to_repr(Self) -> @debug.Repr
+pub fn CTCellularPlanCapability::to_string(Self) -> String
+pub impl Show for CTCellularPlanCapability
+pub impl @Objc2Runtime.CEnum for CTCellularPlanCapability
+
+pub struct CTCellularPlanLifecycleProperties(@Objc2Runtime.Object)
+pub fn CTCellularPlanLifecycleProperties::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanLifecycleProperties::access_instance_variables_directly_available() -> Bool
+pub fn CTCellularPlanLifecycleProperties::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CTCellularPlanLifecycleProperties::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanLifecycleProperties::alloc_available() -> Bool
+pub fn CTCellularPlanLifecycleProperties::as_ctcellularplanlifecycleproperties(Self) -> Self
+pub fn CTCellularPlanLifecycleProperties::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CTCellularPlanLifecycleProperties::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CTCellularPlanLifecycleProperties::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CTCellularPlanLifecycleProperties::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanLifecycleProperties::automatically_notifies_observers_for_key_available() -> Bool
+pub fn CTCellularPlanLifecycleProperties::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanLifecycleProperties::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn CTCellularPlanLifecycleProperties::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanLifecycleProperties::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] CTCellularPlanLifecycleProperties::cast(S) -> Self?
+pub fn CTCellularPlanLifecycleProperties::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanLifecycleProperties::class_available() -> Bool
+pub fn CTCellularPlanLifecycleProperties::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanLifecycleProperties::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn CTCellularPlanLifecycleProperties::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanLifecycleProperties::class_for_keyed_unarchiver_available() -> Bool
+pub fn CTCellularPlanLifecycleProperties::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanLifecycleProperties::conforms_to_protocol_available() -> Bool
+pub fn CTCellularPlanLifecycleProperties::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanLifecycleProperties::debug_description_available() -> Bool
+pub fn CTCellularPlanLifecycleProperties::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanLifecycleProperties::description_available() -> Bool
+pub fn CTCellularPlanLifecycleProperties::equal(Self, Self) -> Bool
+pub fn CTCellularPlanLifecycleProperties::expiration_date(Self) -> @Foundation.NSDateComponents raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanLifecycleProperties::expiration_date_available() -> Bool
+pub fn CTCellularPlanLifecycleProperties::from_object(@Objc2Runtime.Object) -> Self
+pub fn CTCellularPlanLifecycleProperties::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanLifecycleProperties::hash_available() -> Bool
+pub fn CTCellularPlanLifecycleProperties::hash_combine(Self, Hasher) -> Unit
+pub fn CTCellularPlanLifecycleProperties::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanLifecycleProperties::init_available() -> Bool
+pub fn CTCellularPlanLifecycleProperties::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanLifecycleProperties::initialize_available() -> Bool
+pub fn CTCellularPlanLifecycleProperties::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanLifecycleProperties::instance_method_signature_for_selector_available() -> Bool
+pub fn CTCellularPlanLifecycleProperties::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanLifecycleProperties::instances_respond_to_selector_available() -> Bool
+pub fn CTCellularPlanLifecycleProperties::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanLifecycleProperties::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] CTCellularPlanLifecycleProperties::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanLifecycleProperties::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn CTCellularPlanLifecycleProperties::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanLifecycleProperties::load_available() -> Bool
+pub fn CTCellularPlanLifecycleProperties::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanLifecycleProperties::new_available() -> Bool
+pub fn CTCellularPlanLifecycleProperties::not_equal(Self, Self) -> Bool
+pub fn CTCellularPlanLifecycleProperties::output(Self, &Logger) -> Unit
+pub fn CTCellularPlanLifecycleProperties::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanLifecycleProperties::resolve_class_method_available() -> Bool
+pub fn CTCellularPlanLifecycleProperties::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanLifecycleProperties::resolve_instance_method_available() -> Bool
+pub fn CTCellularPlanLifecycleProperties::set_expiration_date(Self, @Foundation.NSDateComponents) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanLifecycleProperties::set_expiration_date_available() -> Bool
+pub fn[S : @Foundation.ToNSString] CTCellularPlanLifecycleProperties::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanLifecycleProperties::set_keys_available() -> Bool
+pub fn CTCellularPlanLifecycleProperties::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanLifecycleProperties::set_version_available() -> Bool
+pub fn CTCellularPlanLifecycleProperties::static_class() -> @Objc2Runtime.Class?
+pub fn CTCellularPlanLifecycleProperties::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanLifecycleProperties::superclass_available() -> Bool
+pub fn CTCellularPlanLifecycleProperties::supports_secure_coding() -> Bool raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanLifecycleProperties::supports_secure_coding_available() -> Bool
+pub fn CTCellularPlanLifecycleProperties::tap(Self, (Self) -> Unit) -> Self
+pub fn CTCellularPlanLifecycleProperties::to_string(Self) -> String
+pub fn CTCellularPlanLifecycleProperties::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanLifecycleProperties::use_stored_accessor_available() -> Bool
+pub fn CTCellularPlanLifecycleProperties::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanLifecycleProperties::version_available() -> Bool
+pub impl Eq for CTCellularPlanLifecycleProperties
+pub impl Hash for CTCellularPlanLifecycleProperties
+pub impl Show for CTCellularPlanLifecycleProperties
+pub impl IsCTCellularPlanLifecycleProperties for CTCellularPlanLifecycleProperties
+pub impl @Foundation.IsNSObject for CTCellularPlanLifecycleProperties
+pub impl @Objc2Runtime.ObjCObject for CTCellularPlanLifecycleProperties
+
+pub struct CTCellularPlanProperties(@Objc2Runtime.Object)
+pub fn CTCellularPlanProperties::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanProperties::access_instance_variables_directly_available() -> Bool
+pub fn CTCellularPlanProperties::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CTCellularPlanProperties::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanProperties::alloc_available() -> Bool
+pub fn CTCellularPlanProperties::as_ctcellularplanproperties(Self) -> Self
+pub fn CTCellularPlanProperties::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CTCellularPlanProperties::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CTCellularPlanProperties::as_object(Self) -> @Objc2Runtime.Object
+pub fn CTCellularPlanProperties::associated_iccid(Self) -> String? raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanProperties::associated_iccid_available() -> Bool
+pub fn[S : @Foundation.ToNSString] CTCellularPlanProperties::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanProperties::automatically_notifies_observers_for_key_available() -> Bool
+pub fn CTCellularPlanProperties::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanProperties::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn CTCellularPlanProperties::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanProperties::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] CTCellularPlanProperties::cast(S) -> Self?
+pub fn CTCellularPlanProperties::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanProperties::class_available() -> Bool
+pub fn CTCellularPlanProperties::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanProperties::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn CTCellularPlanProperties::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanProperties::class_for_keyed_unarchiver_available() -> Bool
+pub fn CTCellularPlanProperties::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanProperties::conforms_to_protocol_available() -> Bool
+pub fn CTCellularPlanProperties::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanProperties::debug_description_available() -> Bool
+pub fn CTCellularPlanProperties::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanProperties::description_available() -> Bool
+pub fn CTCellularPlanProperties::equal(Self, Self) -> Bool
+pub fn CTCellularPlanProperties::from_object(@Objc2Runtime.Object) -> Self
+pub fn CTCellularPlanProperties::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanProperties::hash_available() -> Bool
+pub fn CTCellularPlanProperties::hash_combine(Self, Hasher) -> Unit
+pub fn CTCellularPlanProperties::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanProperties::init_available() -> Bool
+pub fn CTCellularPlanProperties::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanProperties::initialize_available() -> Bool
+pub fn CTCellularPlanProperties::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanProperties::instance_method_signature_for_selector_available() -> Bool
+pub fn CTCellularPlanProperties::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanProperties::instances_respond_to_selector_available() -> Bool
+pub fn CTCellularPlanProperties::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanProperties::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] CTCellularPlanProperties::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanProperties::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn CTCellularPlanProperties::lifecycle_properties(Self) -> CTCellularPlanLifecycleProperties? raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanProperties::lifecycle_properties_available() -> Bool
+pub fn CTCellularPlanProperties::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanProperties::load_available() -> Bool
+pub fn CTCellularPlanProperties::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanProperties::new_available() -> Bool
+pub fn CTCellularPlanProperties::not_equal(Self, Self) -> Bool
+pub fn CTCellularPlanProperties::output(Self, &Logger) -> Unit
+pub fn CTCellularPlanProperties::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanProperties::resolve_class_method_available() -> Bool
+pub fn CTCellularPlanProperties::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanProperties::resolve_instance_method_available() -> Bool
+pub fn CTCellularPlanProperties::set_associated_iccid(Self, @Foundation.NSString?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanProperties::set_associated_iccid_available() -> Bool
+pub fn[S : @Foundation.ToNSString] CTCellularPlanProperties::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanProperties::set_keys_available() -> Bool
+pub fn CTCellularPlanProperties::set_lifecycle_properties(Self, CTCellularPlanLifecycleProperties?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanProperties::set_lifecycle_properties_available() -> Bool
+pub fn CTCellularPlanProperties::set_sim_capability(Self, CTCellularPlanCapability) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanProperties::set_sim_capability_available() -> Bool
+pub fn CTCellularPlanProperties::set_supported_region_codes(Self, @Foundation.NSArrayOf[@Foundation.NSString]) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanProperties::set_supported_region_codes_available() -> Bool
+pub fn CTCellularPlanProperties::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanProperties::set_version_available() -> Bool
+pub fn CTCellularPlanProperties::sim_capability(Self) -> CTCellularPlanCapability raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanProperties::sim_capability_available() -> Bool
+pub fn CTCellularPlanProperties::static_class() -> @Objc2Runtime.Class?
+pub fn CTCellularPlanProperties::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanProperties::superclass_available() -> Bool
+pub fn CTCellularPlanProperties::supported_region_codes(Self) -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanProperties::supported_region_codes_available() -> Bool
+pub fn CTCellularPlanProperties::supports_secure_coding() -> Bool raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanProperties::supports_secure_coding_available() -> Bool
+pub fn CTCellularPlanProperties::tap(Self, (Self) -> Unit) -> Self
+pub fn CTCellularPlanProperties::to_string(Self) -> String
+pub fn CTCellularPlanProperties::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanProperties::use_stored_accessor_available() -> Bool
+pub fn CTCellularPlanProperties::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanProperties::version_available() -> Bool
+pub impl Eq for CTCellularPlanProperties
+pub impl Hash for CTCellularPlanProperties
+pub impl Show for CTCellularPlanProperties
+pub impl IsCTCellularPlanProperties for CTCellularPlanProperties
+pub impl @Foundation.IsNSObject for CTCellularPlanProperties
+pub impl @Objc2Runtime.ObjCObject for CTCellularPlanProperties
+
+pub struct CTCellularPlanProvisioning(@Objc2Runtime.Object)
+pub fn CTCellularPlanProvisioning::access_instance_variables_directly() -> Bool
+pub async fn CTCellularPlanProvisioning::add_plan_async(Self, CTCellularPlanProvisioningRequest) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanProvisioning::add_plan_with(Self, CTCellularPlanProvisioningRequest, completion_handler~ : (CTCellularPlanProvisioningAddPlanResult) -> Unit) -> Unit
+pub fn CTCellularPlanProvisioning::add_plan_with_raw(Self, CTCellularPlanProvisioningRequest, completion_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn CTCellularPlanProvisioning::add_plan_with_request(Self, CTCellularPlanProvisioningRequest, properties~ : CTCellularPlanProperties?, completion_handler~ : (CTCellularPlanProvisioningAddPlanResult) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn CTCellularPlanProvisioning::add_plan_with_request_async(Self, CTCellularPlanProvisioningRequest, properties? : CTCellularPlanProperties) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanProvisioning::add_plan_with_request_async_available() -> Bool
+pub fn CTCellularPlanProvisioning::add_plan_with_request_raw(Self, CTCellularPlanProvisioningRequest, properties~ : CTCellularPlanProperties?, completion_handler~ : @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanProvisioning::add_plan_with_request_raw_available() -> Bool
+pub fn CTCellularPlanProvisioning::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CTCellularPlanProvisioning::alloc() -> Self
+pub fn CTCellularPlanProvisioning::as_ctcellularplanprovisioning(Self) -> Self
+pub fn CTCellularPlanProvisioning::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CTCellularPlanProvisioning::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CTCellularPlanProvisioning::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CTCellularPlanProvisioning::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CTCellularPlanProvisioning::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CTCellularPlanProvisioning::cast(S) -> Self?
+pub fn CTCellularPlanProvisioning::class() -> @Objc2Runtime.Class
+pub fn CTCellularPlanProvisioning::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CTCellularPlanProvisioning::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CTCellularPlanProvisioning::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CTCellularPlanProvisioning::debug_description() -> String?
+pub fn CTCellularPlanProvisioning::description() -> String?
+pub fn CTCellularPlanProvisioning::equal(Self, Self) -> Bool
+pub fn CTCellularPlanProvisioning::from_object(@Objc2Runtime.Object) -> Self
+pub fn CTCellularPlanProvisioning::hash() -> UInt64
+pub fn CTCellularPlanProvisioning::hash_combine(Self, Hasher) -> Unit
+pub fn CTCellularPlanProvisioning::init(Self) -> Self
+pub fn CTCellularPlanProvisioning::initialize() -> Unit
+pub fn CTCellularPlanProvisioning::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CTCellularPlanProvisioning::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CTCellularPlanProvisioning::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CTCellularPlanProvisioning::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CTCellularPlanProvisioning::load() -> Unit
+pub fn CTCellularPlanProvisioning::new() -> Self
+pub fn CTCellularPlanProvisioning::not_equal(Self, Self) -> Bool
+pub fn CTCellularPlanProvisioning::output(Self, &Logger) -> Unit
+pub fn CTCellularPlanProvisioning::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CTCellularPlanProvisioning::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CTCellularPlanProvisioning::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CTCellularPlanProvisioning::set_version(Int64) -> Unit
+pub fn CTCellularPlanProvisioning::static_class() -> @Objc2Runtime.Class?
+pub fn CTCellularPlanProvisioning::superclass() -> @Objc2Runtime.Class
+pub fn CTCellularPlanProvisioning::supports_cellular_plan(Self) -> Bool
+pub fn CTCellularPlanProvisioning::supports_embedded_sim(Self) -> Bool
+pub fn CTCellularPlanProvisioning::tap(Self, (Self) -> Unit) -> Self
+pub fn CTCellularPlanProvisioning::to_string(Self) -> String
+pub fn CTCellularPlanProvisioning::update_cellular_plan_properties(Self, CTCellularPlanProperties, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn CTCellularPlanProvisioning::update_cellular_plan_properties_async(Self, CTCellularPlanProperties) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanProvisioning::update_cellular_plan_properties_async_available() -> Bool
+pub fn CTCellularPlanProvisioning::update_cellular_plan_properties_raw(Self, CTCellularPlanProperties, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanProvisioning::update_cellular_plan_properties_raw_available() -> Bool
+pub fn CTCellularPlanProvisioning::use_stored_accessor() -> Bool
+pub fn CTCellularPlanProvisioning::version() -> Int64
+pub impl Eq for CTCellularPlanProvisioning
+pub impl Hash for CTCellularPlanProvisioning
+pub impl Show for CTCellularPlanProvisioning
+pub impl IsCTCellularPlanProvisioning for CTCellularPlanProvisioning
+pub impl @Foundation.IsNSObject for CTCellularPlanProvisioning
+pub impl @Objc2Runtime.ObjCObject for CTCellularPlanProvisioning
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CTCellularPlanProvisioningAddPlanResult(UInt64)
+pub fn CTCellularPlanProvisioningAddPlanResult::cancel() -> Self
+pub fn CTCellularPlanProvisioningAddPlanResult::compare(Self, Self) -> Int32
+pub fn CTCellularPlanProvisioningAddPlanResult::equal(Self, Self) -> Bool
+pub fn CTCellularPlanProvisioningAddPlanResult::fail() -> Self
+pub fn CTCellularPlanProvisioningAddPlanResult::from_raw(Int64) -> Self
+pub fn CTCellularPlanProvisioningAddPlanResult::hash(Self) -> Int32
+pub fn CTCellularPlanProvisioningAddPlanResult::hash_combine(Self, Hasher) -> Unit
+pub fn CTCellularPlanProvisioningAddPlanResult::not_equal(Self, Self) -> Bool
+pub fn CTCellularPlanProvisioningAddPlanResult::op_ge(Self, Self) -> Bool
+pub fn CTCellularPlanProvisioningAddPlanResult::op_gt(Self, Self) -> Bool
+pub fn CTCellularPlanProvisioningAddPlanResult::op_le(Self, Self) -> Bool
+pub fn CTCellularPlanProvisioningAddPlanResult::op_lt(Self, Self) -> Bool
+pub fn CTCellularPlanProvisioningAddPlanResult::output(Self, &Logger) -> Unit
+pub fn CTCellularPlanProvisioningAddPlanResult::success() -> Self
+pub fn CTCellularPlanProvisioningAddPlanResult::to_raw(Self) -> Int64
+pub fn CTCellularPlanProvisioningAddPlanResult::to_repr(Self) -> @debug.Repr
+pub fn CTCellularPlanProvisioningAddPlanResult::to_string(Self) -> String
+pub fn CTCellularPlanProvisioningAddPlanResult::unknown() -> Self
+pub impl Show for CTCellularPlanProvisioningAddPlanResult
+pub impl @Objc2Runtime.CEnum for CTCellularPlanProvisioningAddPlanResult
+
+pub struct CTCellularPlanProvisioningRequest(@Objc2Runtime.Object)
+pub fn CTCellularPlanProvisioningRequest::access_instance_variables_directly() -> Bool
+pub fn CTCellularPlanProvisioningRequest::address(Self) -> String
+pub fn CTCellularPlanProvisioningRequest::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CTCellularPlanProvisioningRequest::alloc() -> Self
+pub fn CTCellularPlanProvisioningRequest::as_ctcellularplanprovisioningrequest(Self) -> Self
+pub fn CTCellularPlanProvisioningRequest::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CTCellularPlanProvisioningRequest::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn CTCellularPlanProvisioningRequest::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CTCellularPlanProvisioningRequest::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CTCellularPlanProvisioningRequest::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CTCellularPlanProvisioningRequest::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CTCellularPlanProvisioningRequest::cast(S) -> Self?
+pub fn CTCellularPlanProvisioningRequest::class() -> @Objc2Runtime.Class
+pub fn CTCellularPlanProvisioningRequest::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CTCellularPlanProvisioningRequest::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CTCellularPlanProvisioningRequest::confirmation_code(Self) -> String?
+pub fn CTCellularPlanProvisioningRequest::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CTCellularPlanProvisioningRequest::debug_description() -> String?
+pub fn CTCellularPlanProvisioningRequest::description() -> String?
+pub fn CTCellularPlanProvisioningRequest::eid(Self) -> String?
+pub fn CTCellularPlanProvisioningRequest::equal(Self, Self) -> Bool
+pub fn CTCellularPlanProvisioningRequest::from_object(@Objc2Runtime.Object) -> Self
+pub fn CTCellularPlanProvisioningRequest::hash() -> UInt64
+pub fn CTCellularPlanProvisioningRequest::hash_combine(Self, Hasher) -> Unit
+pub fn CTCellularPlanProvisioningRequest::iccid(Self) -> String?
+pub fn CTCellularPlanProvisioningRequest::init(Self) -> Self
+pub fn CTCellularPlanProvisioningRequest::initialize() -> Unit
+pub fn CTCellularPlanProvisioningRequest::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CTCellularPlanProvisioningRequest::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CTCellularPlanProvisioningRequest::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CTCellularPlanProvisioningRequest::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CTCellularPlanProvisioningRequest::load() -> Unit
+pub fn CTCellularPlanProvisioningRequest::matching_id(Self) -> String?
+pub fn CTCellularPlanProvisioningRequest::new() -> Self
+pub fn CTCellularPlanProvisioningRequest::not_equal(Self, Self) -> Bool
+pub fn CTCellularPlanProvisioningRequest::oid(Self) -> String?
+pub fn CTCellularPlanProvisioningRequest::output(Self, &Logger) -> Unit
+pub fn CTCellularPlanProvisioningRequest::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CTCellularPlanProvisioningRequest::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CTCellularPlanProvisioningRequest::set_address(Self, S) -> Unit
+pub fn CTCellularPlanProvisioningRequest::set_confirmation_code(Self, @Foundation.NSString?) -> Unit
+pub fn CTCellularPlanProvisioningRequest::set_eid(Self, @Foundation.NSString?) -> Unit
+pub fn CTCellularPlanProvisioningRequest::set_iccid(Self, @Foundation.NSString?) -> Unit
+pub fn[S : @Foundation.ToNSString] CTCellularPlanProvisioningRequest::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CTCellularPlanProvisioningRequest::set_matching_id(Self, @Foundation.NSString?) -> Unit
+pub fn CTCellularPlanProvisioningRequest::set_oid(Self, @Foundation.NSString?) -> Unit
+pub fn CTCellularPlanProvisioningRequest::set_version(Int64) -> Unit
+pub fn CTCellularPlanProvisioningRequest::static_class() -> @Objc2Runtime.Class?
+pub fn CTCellularPlanProvisioningRequest::superclass() -> @Objc2Runtime.Class
+pub fn CTCellularPlanProvisioningRequest::supports_secure_coding() -> Bool
+pub fn CTCellularPlanProvisioningRequest::tap(Self, (Self) -> Unit) -> Self
+pub fn CTCellularPlanProvisioningRequest::to_string(Self) -> String
+pub fn CTCellularPlanProvisioningRequest::use_stored_accessor() -> Bool
+pub fn CTCellularPlanProvisioningRequest::version() -> Int64
+pub impl Eq for CTCellularPlanProvisioningRequest
+pub impl Hash for CTCellularPlanProvisioningRequest
+pub impl Show for CTCellularPlanProvisioningRequest
+pub impl IsCTCellularPlanProvisioningRequest for CTCellularPlanProvisioningRequest
+pub impl @Foundation.IsNSObject for CTCellularPlanProvisioningRequest
+pub impl @Objc2Runtime.ObjCObject for CTCellularPlanProvisioningRequest
+
+pub struct CTCellularPlanStatus(@Objc2Runtime.Object)
+pub fn CTCellularPlanStatus::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanStatus::access_instance_variables_directly_available() -> Bool
+pub fn CTCellularPlanStatus::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CTCellularPlanStatus::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanStatus::alloc_available() -> Bool
+pub fn CTCellularPlanStatus::as_ctcellularplanstatus(Self) -> Self
+pub fn CTCellularPlanStatus::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CTCellularPlanStatus::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CTCellularPlanStatus::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanStatus::automatically_notifies_observers_for_key_available() -> Bool
+pub fn CTCellularPlanStatus::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanStatus::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn CTCellularPlanStatus::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanStatus::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] CTCellularPlanStatus::cast(S) -> Self?
+pub fn[S : @Foundation.ToNSString] CTCellularPlanStatus::check_validity_of_token(S, (Bool, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn[S : @Foundation.ToNSString] CTCellularPlanStatus::check_validity_of_token_async(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanStatus::check_validity_of_token_async_available() -> Bool
+pub fn[S : @Foundation.ToNSString] CTCellularPlanStatus::check_validity_of_token_raw(S, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanStatus::check_validity_of_token_raw_available() -> Bool
+pub fn CTCellularPlanStatus::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanStatus::class_available() -> Bool
+pub fn CTCellularPlanStatus::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanStatus::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn CTCellularPlanStatus::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanStatus::class_for_keyed_unarchiver_available() -> Bool
+pub fn CTCellularPlanStatus::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanStatus::conforms_to_protocol_available() -> Bool
+pub fn CTCellularPlanStatus::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanStatus::debug_description_available() -> Bool
+pub fn CTCellularPlanStatus::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanStatus::description_available() -> Bool
+pub fn CTCellularPlanStatus::equal(Self, Self) -> Bool
+pub fn CTCellularPlanStatus::from_object(@Objc2Runtime.Object) -> Self
+pub fn[S : @Foundation.ToNSString] CTCellularPlanStatus::get_authorization_status_for_phone_number(S, (CTCellularPlanStatusAuthorization, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn[S : @Foundation.ToNSString] CTCellularPlanStatus::get_authorization_status_for_phone_number_async(S) -> Int64 raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanStatus::get_authorization_status_for_phone_number_async_available() -> Bool
+pub fn[S : @Foundation.ToNSString] CTCellularPlanStatus::get_authorization_status_for_phone_number_raw(S, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanStatus::get_authorization_status_for_phone_number_raw_available() -> Bool
+pub fn[S : @Foundation.ToNSString] CTCellularPlanStatus::get_status_hint_for_phone_number(S, (CTCellularPlanStatusAvailability, CTCellularPlanStatusAvailabilityConfidence, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] CTCellularPlanStatus::get_status_hint_for_phone_number_raw(S, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanStatus::get_status_hint_for_phone_number_raw_available() -> Bool
+pub fn CTCellularPlanStatus::get_token((@Foundation.NSString?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn CTCellularPlanStatus::get_token_async() -> String? raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanStatus::get_token_async_available() -> Bool
+pub fn CTCellularPlanStatus::get_token_raw(@Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanStatus::get_token_raw_available() -> Bool
+pub fn CTCellularPlanStatus::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanStatus::hash_available() -> Bool
+pub fn CTCellularPlanStatus::hash_combine(Self, Hasher) -> Unit
+pub fn CTCellularPlanStatus::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanStatus::init_available() -> Bool
+pub fn CTCellularPlanStatus::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanStatus::initialize_available() -> Bool
+pub fn CTCellularPlanStatus::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanStatus::instance_method_signature_for_selector_available() -> Bool
+pub fn CTCellularPlanStatus::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanStatus::instances_respond_to_selector_available() -> Bool
+pub fn CTCellularPlanStatus::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanStatus::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] CTCellularPlanStatus::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanStatus::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn CTCellularPlanStatus::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanStatus::load_available() -> Bool
+pub fn CTCellularPlanStatus::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanStatus::new_available() -> Bool
+pub fn CTCellularPlanStatus::not_equal(Self, Self) -> Bool
+pub fn CTCellularPlanStatus::output(Self, &Logger) -> Unit
+pub fn[S : @Foundation.ToNSString] CTCellularPlanStatus::request_authorization_for_phone_number(S, (CTCellularPlanStatusAuthorization, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn[S : @Foundation.ToNSString] CTCellularPlanStatus::request_authorization_for_phone_number_async(S) -> Int64 raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanStatus::request_authorization_for_phone_number_async_available() -> Bool
+pub fn[S : @Foundation.ToNSString] CTCellularPlanStatus::request_authorization_for_phone_number_raw(S, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanStatus::request_authorization_for_phone_number_raw_available() -> Bool
+pub fn CTCellularPlanStatus::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanStatus::resolve_class_method_available() -> Bool
+pub fn CTCellularPlanStatus::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanStatus::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] CTCellularPlanStatus::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanStatus::set_keys_available() -> Bool
+pub fn CTCellularPlanStatus::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanStatus::set_version_available() -> Bool
+pub fn CTCellularPlanStatus::static_class() -> @Objc2Runtime.Class?
+pub fn CTCellularPlanStatus::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanStatus::superclass_available() -> Bool
+pub fn CTCellularPlanStatus::tap(Self, (Self) -> Unit) -> Self
+pub fn CTCellularPlanStatus::to_string(Self) -> String
+pub fn CTCellularPlanStatus::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanStatus::use_stored_accessor_available() -> Bool
+pub fn CTCellularPlanStatus::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn CTCellularPlanStatus::version_available() -> Bool
+pub impl Eq for CTCellularPlanStatus
+pub impl Hash for CTCellularPlanStatus
+pub impl Show for CTCellularPlanStatus
+pub impl IsCTCellularPlanStatus for CTCellularPlanStatus
+pub impl @Foundation.IsNSObject for CTCellularPlanStatus
+pub impl @Objc2Runtime.ObjCObject for CTCellularPlanStatus
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CTCellularPlanStatusAuthorization(Int64)
+pub fn CTCellularPlanStatusAuthorization::authorized() -> Self
+pub fn CTCellularPlanStatusAuthorization::compare(Self, Self) -> Int32
+pub fn CTCellularPlanStatusAuthorization::equal(Self, Self) -> Bool
+pub fn CTCellularPlanStatusAuthorization::from_raw(Int64) -> Self
+pub fn CTCellularPlanStatusAuthorization::hash(Self) -> Int32
+pub fn CTCellularPlanStatusAuthorization::hash_combine(Self, Hasher) -> Unit
+pub fn CTCellularPlanStatusAuthorization::not_authorized() -> Self
+pub fn CTCellularPlanStatusAuthorization::not_equal(Self, Self) -> Bool
+pub fn CTCellularPlanStatusAuthorization::not_supported() -> Self
+pub fn CTCellularPlanStatusAuthorization::op_ge(Self, Self) -> Bool
+pub fn CTCellularPlanStatusAuthorization::op_gt(Self, Self) -> Bool
+pub fn CTCellularPlanStatusAuthorization::op_le(Self, Self) -> Bool
+pub fn CTCellularPlanStatusAuthorization::op_lt(Self, Self) -> Bool
+pub fn CTCellularPlanStatusAuthorization::output(Self, &Logger) -> Unit
+pub fn CTCellularPlanStatusAuthorization::restricted() -> Self
+pub fn CTCellularPlanStatusAuthorization::to_raw(Self) -> Int64
+pub fn CTCellularPlanStatusAuthorization::to_repr(Self) -> @debug.Repr
+pub fn CTCellularPlanStatusAuthorization::to_string(Self) -> String
+pub impl Show for CTCellularPlanStatusAuthorization
+pub impl @Objc2Runtime.CEnum for CTCellularPlanStatusAuthorization
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CTCellularPlanStatusAvailability(Int64)
+pub fn CTCellularPlanStatusAvailability::available() -> Self
+pub fn CTCellularPlanStatusAvailability::compare(Self, Self) -> Int32
+pub fn CTCellularPlanStatusAvailability::equal(Self, Self) -> Bool
+pub fn CTCellularPlanStatusAvailability::from_raw(Int64) -> Self
+pub fn CTCellularPlanStatusAvailability::hash(Self) -> Int32
+pub fn CTCellularPlanStatusAvailability::hash_combine(Self, Hasher) -> Unit
+pub fn CTCellularPlanStatusAvailability::not_equal(Self, Self) -> Bool
+pub fn CTCellularPlanStatusAvailability::op_ge(Self, Self) -> Bool
+pub fn CTCellularPlanStatusAvailability::op_gt(Self, Self) -> Bool
+pub fn CTCellularPlanStatusAvailability::op_le(Self, Self) -> Bool
+pub fn CTCellularPlanStatusAvailability::op_lt(Self, Self) -> Bool
+pub fn CTCellularPlanStatusAvailability::output(Self, &Logger) -> Unit
+pub fn CTCellularPlanStatusAvailability::to_raw(Self) -> Int64
+pub fn CTCellularPlanStatusAvailability::to_repr(Self) -> @debug.Repr
+pub fn CTCellularPlanStatusAvailability::to_string(Self) -> String
+pub fn CTCellularPlanStatusAvailability::unavailable() -> Self
+pub impl Show for CTCellularPlanStatusAvailability
+pub impl @Objc2Runtime.CEnum for CTCellularPlanStatusAvailability
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CTCellularPlanStatusAvailabilityConfidence(Int64)
+pub fn CTCellularPlanStatusAvailabilityConfidence::compare(Self, Self) -> Int32
+pub fn CTCellularPlanStatusAvailabilityConfidence::equal(Self, Self) -> Bool
+pub fn CTCellularPlanStatusAvailabilityConfidence::from_raw(Int64) -> Self
+pub fn CTCellularPlanStatusAvailabilityConfidence::hash(Self) -> Int32
+pub fn CTCellularPlanStatusAvailabilityConfidence::hash_combine(Self, Hasher) -> Unit
+pub fn CTCellularPlanStatusAvailabilityConfidence::high() -> Self
+pub fn CTCellularPlanStatusAvailabilityConfidence::low() -> Self
+pub fn CTCellularPlanStatusAvailabilityConfidence::not_equal(Self, Self) -> Bool
+pub fn CTCellularPlanStatusAvailabilityConfidence::op_ge(Self, Self) -> Bool
+pub fn CTCellularPlanStatusAvailabilityConfidence::op_gt(Self, Self) -> Bool
+pub fn CTCellularPlanStatusAvailabilityConfidence::op_le(Self, Self) -> Bool
+pub fn CTCellularPlanStatusAvailabilityConfidence::op_lt(Self, Self) -> Bool
+pub fn CTCellularPlanStatusAvailabilityConfidence::output(Self, &Logger) -> Unit
+pub fn CTCellularPlanStatusAvailabilityConfidence::to_raw(Self) -> Int64
+pub fn CTCellularPlanStatusAvailabilityConfidence::to_repr(Self) -> @debug.Repr
+pub fn CTCellularPlanStatusAvailabilityConfidence::to_string(Self) -> String
+pub impl Show for CTCellularPlanStatusAvailabilityConfidence
+pub impl @Objc2Runtime.CEnum for CTCellularPlanStatusAvailabilityConfidence
+
+pub struct CTQuickSwitchManager(@Objc2Runtime.Object)
+pub fn CTQuickSwitchManager::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn CTQuickSwitchManager::access_instance_variables_directly_available() -> Bool
+pub fn CTQuickSwitchManager::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CTQuickSwitchManager::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn CTQuickSwitchManager::alloc_available() -> Bool
+pub fn CTQuickSwitchManager::as_ctquickswitchmanager(Self) -> Self
+pub fn CTQuickSwitchManager::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CTQuickSwitchManager::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CTQuickSwitchManager::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CTQuickSwitchManager::automatically_notifies_observers_for_key_available() -> Bool
+pub fn CTQuickSwitchManager::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CTQuickSwitchManager::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn CTQuickSwitchManager::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CTQuickSwitchManager::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] CTQuickSwitchManager::cast(S) -> Self?
+pub fn CTQuickSwitchManager::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn CTQuickSwitchManager::class_available() -> Bool
+pub fn CTQuickSwitchManager::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn CTQuickSwitchManager::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn CTQuickSwitchManager::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn CTQuickSwitchManager::class_for_keyed_unarchiver_available() -> Bool
+pub fn CTQuickSwitchManager::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CTQuickSwitchManager::conforms_to_protocol_available() -> Bool
+pub fn CTQuickSwitchManager::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn CTQuickSwitchManager::debug_description_available() -> Bool
+pub fn CTQuickSwitchManager::delegate(Self) -> CTQuickSwitchManagerDelegate? raise @Objc2Runtime.CocoaError
+pub fn CTQuickSwitchManager::delegate_available() -> Bool
+pub fn CTQuickSwitchManager::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn CTQuickSwitchManager::description_available() -> Bool
+pub fn CTQuickSwitchManager::equal(Self, Self) -> Bool
+pub fn CTQuickSwitchManager::from_object(@Objc2Runtime.Object) -> Self
+pub fn CTQuickSwitchManager::get_device_state(Self, (CTQuickSwitchState, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn CTQuickSwitchManager::get_device_state_async(Self) -> Int64 raise @Objc2Runtime.CocoaError
+pub fn CTQuickSwitchManager::get_device_state_async_available() -> Bool
+pub fn CTQuickSwitchManager::get_device_state_raw(Self, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CTQuickSwitchManager::get_device_state_raw_available() -> Bool
+pub fn[S : @Foundation.ToNSString] CTQuickSwitchManager::get_phone_number_state_for_suffix(Self, S, (CTQuickSwitchState, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn[S : @Foundation.ToNSString] CTQuickSwitchManager::get_phone_number_state_for_suffix_async(Self, S) -> Int64 raise @Objc2Runtime.CocoaError
+pub fn CTQuickSwitchManager::get_phone_number_state_for_suffix_async_available() -> Bool
+pub fn[S : @Foundation.ToNSString] CTQuickSwitchManager::get_phone_number_state_for_suffix_raw(Self, S, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CTQuickSwitchManager::get_phone_number_state_for_suffix_raw_available() -> Bool
+pub fn CTQuickSwitchManager::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn CTQuickSwitchManager::hash_available() -> Bool
+pub fn CTQuickSwitchManager::hash_combine(Self, Hasher) -> Unit
+pub fn CTQuickSwitchManager::init(Self) -> Self raise @Objc2Runtime.CocoaError
+pub fn CTQuickSwitchManager::init_available() -> Bool
+pub fn CTQuickSwitchManager::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn CTQuickSwitchManager::initialize_available() -> Bool
+pub fn CTQuickSwitchManager::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn CTQuickSwitchManager::instance_method_signature_for_selector_available() -> Bool
+pub fn CTQuickSwitchManager::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CTQuickSwitchManager::instances_respond_to_selector_available() -> Bool
+pub fn CTQuickSwitchManager::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CTQuickSwitchManager::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] CTQuickSwitchManager::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn CTQuickSwitchManager::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn CTQuickSwitchManager::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn CTQuickSwitchManager::load_available() -> Bool
+pub fn CTQuickSwitchManager::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn CTQuickSwitchManager::new_available() -> Bool
+pub fn CTQuickSwitchManager::not_equal(Self, Self) -> Bool
+pub fn CTQuickSwitchManager::output(Self, &Logger) -> Unit
+pub fn CTQuickSwitchManager::register_for_launch_on_quick_switch_state_events((@Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn CTQuickSwitchManager::register_for_launch_on_quick_switch_state_events_async() -> Unit raise @Objc2Runtime.CocoaError
+pub fn CTQuickSwitchManager::register_for_launch_on_quick_switch_state_events_async_available() -> Bool
+pub fn CTQuickSwitchManager::register_for_launch_on_quick_switch_state_events_raw(@Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CTQuickSwitchManager::register_for_launch_on_quick_switch_state_events_raw_available() -> Bool
+pub fn CTQuickSwitchManager::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CTQuickSwitchManager::resolve_class_method_available() -> Bool
+pub fn CTQuickSwitchManager::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CTQuickSwitchManager::resolve_instance_method_available() -> Bool
+pub fn CTQuickSwitchManager::set_delegate(Self, CTQuickSwitchManagerDelegate?) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CTQuickSwitchManager::set_delegate_available() -> Bool
+pub fn[S : @Foundation.ToNSString] CTQuickSwitchManager::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CTQuickSwitchManager::set_keys_available() -> Bool
+pub fn CTQuickSwitchManager::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CTQuickSwitchManager::set_version_available() -> Bool
+pub fn CTQuickSwitchManager::static_class() -> @Objc2Runtime.Class?
+pub fn CTQuickSwitchManager::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn CTQuickSwitchManager::superclass_available() -> Bool
+pub fn CTQuickSwitchManager::tap(Self, (Self) -> Unit) -> Self
+pub fn CTQuickSwitchManager::to_string(Self) -> String
+pub fn CTQuickSwitchManager::unregister_for_launch_on_quick_switch_state_events((@Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn CTQuickSwitchManager::unregister_for_launch_on_quick_switch_state_events_async() -> Unit raise @Objc2Runtime.CocoaError
+pub fn CTQuickSwitchManager::unregister_for_launch_on_quick_switch_state_events_async_available() -> Bool
+pub fn CTQuickSwitchManager::unregister_for_launch_on_quick_switch_state_events_raw(@Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CTQuickSwitchManager::unregister_for_launch_on_quick_switch_state_events_raw_available() -> Bool
+pub fn CTQuickSwitchManager::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn CTQuickSwitchManager::use_stored_accessor_available() -> Bool
+pub fn CTQuickSwitchManager::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn CTQuickSwitchManager::version_available() -> Bool
+pub impl Eq for CTQuickSwitchManager
+pub impl Hash for CTQuickSwitchManager
+pub impl Show for CTQuickSwitchManager
+pub impl IsCTQuickSwitchManager for CTQuickSwitchManager
+pub impl @Foundation.IsNSObject for CTQuickSwitchManager
+pub impl @Objc2Runtime.ObjCObject for CTQuickSwitchManager
+
+pub struct CTQuickSwitchManagerDelegate(@Objc2Runtime.Object)
+pub fn CTQuickSwitchManagerDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CTQuickSwitchManagerDelegate::as_ctquickswitchmanagerdelegate(Self) -> Self
+pub fn CTQuickSwitchManagerDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] CTQuickSwitchManagerDelegate::cast(S) -> Self?
+pub fn CTQuickSwitchManagerDelegate::equal(Self, Self) -> Bool
+pub fn CTQuickSwitchManagerDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn CTQuickSwitchManagerDelegate::hash(Self) -> Int32
+pub fn CTQuickSwitchManagerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn CTQuickSwitchManagerDelegate::not_equal(Self, Self) -> Bool
+pub fn CTQuickSwitchManagerDelegate::on_did_change_to_state(@Objc2Runtime.ClassDecl, (Self, CTQuickSwitchManager, CTQuickSwitchState) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CTQuickSwitchManagerDelegate::output(Self, &Logger) -> Unit
+pub fn CTQuickSwitchManagerDelegate::quick_switch_manager(Self, CTQuickSwitchManager, did_change_to_state~ : CTQuickSwitchState) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CTQuickSwitchManagerDelegate::quick_switch_manager_available() -> Bool
+pub fn CTQuickSwitchManagerDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn CTQuickSwitchManagerDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn CTQuickSwitchManagerDelegate::to_string(Self) -> String
+pub impl Eq for CTQuickSwitchManagerDelegate
+pub impl Hash for CTQuickSwitchManagerDelegate
+pub impl Show for CTQuickSwitchManagerDelegate
+pub impl IsCTQuickSwitchManagerDelegate for CTQuickSwitchManagerDelegate
+pub impl @Objc2Runtime.ObjCObject for CTQuickSwitchManagerDelegate
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CTQuickSwitchState(Int64)
+pub fn CTQuickSwitchState::active() -> Self
+pub fn CTQuickSwitchState::compare(Self, Self) -> Int32
+pub fn CTQuickSwitchState::equal(Self, Self) -> Bool
+pub fn CTQuickSwitchState::failed() -> Self
+pub fn CTQuickSwitchState::from_raw(Int64) -> Self
+pub fn CTQuickSwitchState::hash(Self) -> Int32
+pub fn CTQuickSwitchState::hash_combine(Self, Hasher) -> Unit
+pub fn CTQuickSwitchState::not_enrolled() -> Self
+pub fn CTQuickSwitchState::not_equal(Self, Self) -> Bool
+pub fn CTQuickSwitchState::op_ge(Self, Self) -> Bool
+pub fn CTQuickSwitchState::op_gt(Self, Self) -> Bool
+pub fn CTQuickSwitchState::op_le(Self, Self) -> Bool
+pub fn CTQuickSwitchState::op_lt(Self, Self) -> Bool
+pub fn CTQuickSwitchState::output(Self, &Logger) -> Unit
+pub fn CTQuickSwitchState::passive() -> Self
+pub fn CTQuickSwitchState::to_raw(Self) -> Int64
+pub fn CTQuickSwitchState::to_repr(Self) -> @debug.Repr
+pub fn CTQuickSwitchState::to_string(Self) -> String
+pub impl Show for CTQuickSwitchState
+pub impl @Objc2Runtime.CEnum for CTQuickSwitchState
+
+pub struct CTSubscriber(@Objc2Runtime.Object)
+pub fn CTSubscriber::access_instance_variables_directly() -> Bool
+pub fn CTSubscriber::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CTSubscriber::alloc() -> Self
+pub fn CTSubscriber::as_ctsubscriber(Self) -> Self
+pub fn CTSubscriber::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CTSubscriber::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CTSubscriber::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CTSubscriber::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CTSubscriber::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn CTSubscriber::carrier_token(Self) -> @Foundation.NSData? raise @Objc2Runtime.CocoaError
+pub fn CTSubscriber::carrier_token_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] CTSubscriber::cast(S) -> Self?
+pub fn CTSubscriber::class() -> @Objc2Runtime.Class
+pub fn CTSubscriber::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CTSubscriber::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CTSubscriber::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CTSubscriber::debug_description() -> String?
+pub fn CTSubscriber::delegate(Self) -> CTSubscriberDelegate?
+pub fn CTSubscriber::description() -> String?
+pub fn CTSubscriber::equal(Self, Self) -> Bool
+pub fn CTSubscriber::from_object(@Objc2Runtime.Object) -> Self
+pub fn CTSubscriber::hash() -> UInt64
+pub fn CTSubscriber::hash_combine(Self, Hasher) -> Unit
+pub fn CTSubscriber::identifier(Self) -> String
+pub fn CTSubscriber::init(Self) -> Self
+pub fn CTSubscriber::initialize() -> Unit
+pub fn CTSubscriber::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CTSubscriber::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CTSubscriber::is_sim_inserted(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CTSubscriber::is_sim_inserted_available() -> Bool
+pub fn CTSubscriber::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CTSubscriber::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CTSubscriber::load() -> Unit
+pub fn CTSubscriber::new() -> Self
+pub fn CTSubscriber::not_equal(Self, Self) -> Bool
+pub fn CTSubscriber::output(Self, &Logger) -> Unit
+pub fn CTSubscriber::refresh_carrier_token(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CTSubscriber::refresh_carrier_token_available() -> Bool
+pub fn CTSubscriber::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CTSubscriber::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn CTSubscriber::set_delegate(Self, CTSubscriberDelegate?) -> Unit
+pub fn[S : @Foundation.ToNSString] CTSubscriber::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CTSubscriber::set_version(Int64) -> Unit
+pub fn CTSubscriber::static_class() -> @Objc2Runtime.Class?
+pub fn CTSubscriber::superclass() -> @Objc2Runtime.Class
+pub fn CTSubscriber::tap(Self, (Self) -> Unit) -> Self
+pub fn CTSubscriber::to_string(Self) -> String
+pub fn CTSubscriber::use_stored_accessor() -> Bool
+pub fn CTSubscriber::version() -> Int64
+pub impl Eq for CTSubscriber
+pub impl Hash for CTSubscriber
+pub impl Show for CTSubscriber
+pub impl IsCTSubscriber for CTSubscriber
+pub impl @Foundation.IsNSObject for CTSubscriber
+pub impl @Objc2Runtime.ObjCObject for CTSubscriber
+
+pub struct CTSubscriberDelegate(@Objc2Runtime.Object)
+pub fn CTSubscriberDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CTSubscriberDelegate::as_ctsubscriberdelegate(Self) -> Self
+pub fn CTSubscriberDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] CTSubscriberDelegate::cast(S) -> Self?
+pub fn CTSubscriberDelegate::equal(Self, Self) -> Bool
+pub fn CTSubscriberDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn CTSubscriberDelegate::hash(Self) -> Int32
+pub fn CTSubscriberDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn CTSubscriberDelegate::not_equal(Self, Self) -> Bool
+pub fn CTSubscriberDelegate::on_subscriber_token_refreshed(@Objc2Runtime.ClassDecl, (Self, CTSubscriber) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CTSubscriberDelegate::output(Self, &Logger) -> Unit
+pub fn CTSubscriberDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn CTSubscriberDelegate::subscriber_token_refreshed(Self, CTSubscriber) -> Unit
+pub fn CTSubscriberDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn CTSubscriberDelegate::to_string(Self) -> String
+pub impl Eq for CTSubscriberDelegate
+pub impl Hash for CTSubscriberDelegate
+pub impl Show for CTSubscriberDelegate
+pub impl IsCTSubscriberDelegate for CTSubscriberDelegate
+pub impl @Objc2Runtime.ObjCObject for CTSubscriberDelegate
+
+pub struct CTSubscriberInfo(@Objc2Runtime.Object)
+pub fn CTSubscriberInfo::access_instance_variables_directly() -> Bool
+pub fn CTSubscriberInfo::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CTSubscriberInfo::alloc() -> Self
+pub fn CTSubscriberInfo::as_ctsubscriberinfo(Self) -> Self
+pub fn CTSubscriberInfo::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CTSubscriberInfo::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CTSubscriberInfo::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CTSubscriberInfo::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CTSubscriberInfo::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CTSubscriberInfo::cast(S) -> Self?
+pub fn CTSubscriberInfo::class() -> @Objc2Runtime.Class
+pub fn CTSubscriberInfo::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CTSubscriberInfo::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CTSubscriberInfo::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CTSubscriberInfo::debug_description() -> String?
+pub fn CTSubscriberInfo::description() -> String?
+pub fn CTSubscriberInfo::equal(Self, Self) -> Bool
+pub fn CTSubscriberInfo::from_object(@Objc2Runtime.Object) -> Self
+pub fn CTSubscriberInfo::hash() -> UInt64
+pub fn CTSubscriberInfo::hash_combine(Self, Hasher) -> Unit
+pub fn CTSubscriberInfo::init(Self) -> Self
+pub fn CTSubscriberInfo::initialize() -> Unit
+pub fn CTSubscriberInfo::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CTSubscriberInfo::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CTSubscriberInfo::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CTSubscriberInfo::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CTSubscriberInfo::load() -> Unit
+pub fn CTSubscriberInfo::new() -> Self
+pub fn CTSubscriberInfo::not_equal(Self, Self) -> Bool
+pub fn CTSubscriberInfo::output(Self, &Logger) -> Unit
+pub fn CTSubscriberInfo::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CTSubscriberInfo::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] CTSubscriberInfo::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CTSubscriberInfo::set_version(Int64) -> Unit
+pub fn CTSubscriberInfo::static_class() -> @Objc2Runtime.Class?
+pub fn CTSubscriberInfo::subscriber() -> CTSubscriber
+pub fn CTSubscriberInfo::subscribers() -> @Foundation.NSArrayOf[CTSubscriber]
+pub fn CTSubscriberInfo::superclass() -> @Objc2Runtime.Class
+pub fn CTSubscriberInfo::tap(Self, (Self) -> Unit) -> Self
+pub fn CTSubscriberInfo::to_string(Self) -> String
+pub fn CTSubscriberInfo::use_stored_accessor() -> Bool
+pub fn CTSubscriberInfo::version() -> Int64
+pub impl Eq for CTSubscriberInfo
+pub impl Hash for CTSubscriberInfo
+pub impl Show for CTSubscriberInfo
+pub impl IsCTSubscriberInfo for CTSubscriberInfo
+pub impl @Foundation.IsNSObject for CTSubscriberInfo
+pub impl @Objc2Runtime.ObjCObject for CTSubscriberInfo
+
+pub struct CTTelephonyNetworkInfo(@Objc2Runtime.Object)
+pub fn CTTelephonyNetworkInfo::access_instance_variables_directly() -> Bool
+pub fn CTTelephonyNetworkInfo::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CTTelephonyNetworkInfo::alloc() -> Self
+pub fn CTTelephonyNetworkInfo::as_cttelephonynetworkinfo(Self) -> Self
+pub fn CTTelephonyNetworkInfo::as_nsobject(Self) -> @Foundation.NSObject
+pub fn CTTelephonyNetworkInfo::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] CTTelephonyNetworkInfo::automatically_notifies_observers_for_key(S) -> Bool
+pub fn CTTelephonyNetworkInfo::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn CTTelephonyNetworkInfo::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] CTTelephonyNetworkInfo::cast(S) -> Self?
+pub fn CTTelephonyNetworkInfo::class() -> @Objc2Runtime.Class
+pub fn CTTelephonyNetworkInfo::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn CTTelephonyNetworkInfo::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn CTTelephonyNetworkInfo::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn CTTelephonyNetworkInfo::current_radio_access_technology(Self) -> String?
+pub fn CTTelephonyNetworkInfo::data_service_identifier(Self) -> String?
+pub fn CTTelephonyNetworkInfo::debug_description() -> String?
+pub fn CTTelephonyNetworkInfo::delegate(Self) -> CTTelephonyNetworkInfoDelegate?
+pub fn CTTelephonyNetworkInfo::description() -> String?
+pub fn CTTelephonyNetworkInfo::equal(Self, Self) -> Bool
+pub fn CTTelephonyNetworkInfo::from_object(@Objc2Runtime.Object) -> Self
+pub fn CTTelephonyNetworkInfo::hash() -> UInt64
+pub fn CTTelephonyNetworkInfo::hash_combine(Self, Hasher) -> Unit
+pub fn CTTelephonyNetworkInfo::init(Self) -> Self
+pub fn CTTelephonyNetworkInfo::initialize() -> Unit
+pub fn CTTelephonyNetworkInfo::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn CTTelephonyNetworkInfo::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn CTTelephonyNetworkInfo::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] CTTelephonyNetworkInfo::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn CTTelephonyNetworkInfo::load() -> Unit
+pub fn CTTelephonyNetworkInfo::new() -> Self
+pub fn CTTelephonyNetworkInfo::not_equal(Self, Self) -> Bool
+pub fn CTTelephonyNetworkInfo::output(Self, &Logger) -> Unit
+pub fn CTTelephonyNetworkInfo::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn CTTelephonyNetworkInfo::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn CTTelephonyNetworkInfo::service_current_radio_access_technology(Self) -> @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSString]?
+pub fn CTTelephonyNetworkInfo::service_subscriber_cellular_providers(Self) -> @Foundation.NSDictionaryOf[@Foundation.NSString, CTCarrier]?
+pub fn CTTelephonyNetworkInfo::service_subscriber_cellular_providers_did_update_notifier(Self) -> @Objc2Runtime.Block?
+pub fn CTTelephonyNetworkInfo::set_delegate(Self, CTTelephonyNetworkInfoDelegate?) -> Unit
+pub fn[S : @Foundation.ToNSString] CTTelephonyNetworkInfo::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn CTTelephonyNetworkInfo::set_service_subscriber_cellular_providers_did_update_notifier(Self, (@Foundation.NSString) -> Unit) -> Unit
+pub fn CTTelephonyNetworkInfo::set_service_subscriber_cellular_providers_did_update_notifier_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn CTTelephonyNetworkInfo::set_subscriber_cellular_provider_did_update_notifier(Self, (CTCarrier) -> Unit) -> Unit
+pub fn CTTelephonyNetworkInfo::set_subscriber_cellular_provider_did_update_notifier_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn CTTelephonyNetworkInfo::set_version(Int64) -> Unit
+pub fn CTTelephonyNetworkInfo::static_class() -> @Objc2Runtime.Class?
+pub fn CTTelephonyNetworkInfo::subscriber_cellular_provider(Self) -> CTCarrier?
+pub fn CTTelephonyNetworkInfo::subscriber_cellular_provider_did_update_notifier(Self) -> @Objc2Runtime.Block?
+pub fn CTTelephonyNetworkInfo::superclass() -> @Objc2Runtime.Class
+pub fn CTTelephonyNetworkInfo::tap(Self, (Self) -> Unit) -> Self
+pub fn CTTelephonyNetworkInfo::to_string(Self) -> String
+pub fn CTTelephonyNetworkInfo::use_stored_accessor() -> Bool
+pub fn CTTelephonyNetworkInfo::version() -> Int64
+pub impl Eq for CTTelephonyNetworkInfo
+pub impl Hash for CTTelephonyNetworkInfo
+pub impl Show for CTTelephonyNetworkInfo
+pub impl IsCTTelephonyNetworkInfo for CTTelephonyNetworkInfo
+pub impl @Foundation.IsNSObject for CTTelephonyNetworkInfo
+pub impl @Objc2Runtime.ObjCObject for CTTelephonyNetworkInfo
+
+pub struct CTTelephonyNetworkInfoDelegate(@Objc2Runtime.Object)
+pub fn CTTelephonyNetworkInfoDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn CTTelephonyNetworkInfoDelegate::as_cttelephonynetworkinfodelegate(Self) -> Self
+pub fn CTTelephonyNetworkInfoDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] CTTelephonyNetworkInfoDelegate::cast(S) -> Self?
+pub fn[S : @Foundation.ToNSString] CTTelephonyNetworkInfoDelegate::data_service_identifier_did_change(Self, S) -> Unit
+pub fn CTTelephonyNetworkInfoDelegate::equal(Self, Self) -> Bool
+pub fn CTTelephonyNetworkInfoDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn CTTelephonyNetworkInfoDelegate::hash(Self) -> Int32
+pub fn CTTelephonyNetworkInfoDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn CTTelephonyNetworkInfoDelegate::not_equal(Self, Self) -> Bool
+pub fn CTTelephonyNetworkInfoDelegate::on_data_service_identifier_did_change(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSString) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn CTTelephonyNetworkInfoDelegate::output(Self, &Logger) -> Unit
+pub fn CTTelephonyNetworkInfoDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn CTTelephonyNetworkInfoDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn CTTelephonyNetworkInfoDelegate::to_string(Self) -> String
+pub impl Eq for CTTelephonyNetworkInfoDelegate
+pub impl Hash for CTTelephonyNetworkInfoDelegate
+pub impl Show for CTTelephonyNetworkInfoDelegate
+pub impl IsCTTelephonyNetworkInfoDelegate for CTTelephonyNetworkInfoDelegate
+pub impl @Objc2Runtime.ObjCObject for CTTelephonyNetworkInfoDelegate
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsCTCall {
+  fn as_ctcall(Self) -> CTCall
+}
+
+pub(open) trait IsCTCallCenter {
+  fn as_ctcallcenter(Self) -> CTCallCenter
+}
+
+pub(open) trait IsCTCarrier {
+  fn as_ctcarrier(Self) -> CTCarrier
+}
+
+pub(open) trait IsCTCellularData {
+  fn as_ctcellulardata(Self) -> CTCellularData
+}
+
+pub(open) trait IsCTCellularPlanLifecycleProperties {
+  fn as_ctcellularplanlifecycleproperties(Self) -> CTCellularPlanLifecycleProperties
+}
+
+pub(open) trait IsCTCellularPlanProperties {
+  fn as_ctcellularplanproperties(Self) -> CTCellularPlanProperties
+}
+
+pub(open) trait IsCTCellularPlanProvisioning {
+  fn as_ctcellularplanprovisioning(Self) -> CTCellularPlanProvisioning
+}
+
+pub(open) trait IsCTCellularPlanProvisioningRequest {
+  fn as_ctcellularplanprovisioningrequest(Self) -> CTCellularPlanProvisioningRequest
+}
+
+pub(open) trait IsCTCellularPlanStatus {
+  fn as_ctcellularplanstatus(Self) -> CTCellularPlanStatus
+}
+
+pub(open) trait IsCTQuickSwitchManager {
+  fn as_ctquickswitchmanager(Self) -> CTQuickSwitchManager
+}
+
+pub(open) trait IsCTQuickSwitchManagerDelegate {
+  fn as_ctquickswitchmanagerdelegate(Self) -> CTQuickSwitchManagerDelegate
+}
+
+pub(open) trait IsCTSubscriber {
+  fn as_ctsubscriber(Self) -> CTSubscriber
+}
+
+pub(open) trait IsCTSubscriberDelegate {
+  fn as_ctsubscriberdelegate(Self) -> CTSubscriberDelegate
+}
+
+pub(open) trait IsCTSubscriberInfo {
+  fn as_ctsubscriberinfo(Self) -> CTSubscriberInfo
+}
+
+pub(open) trait IsCTTelephonyNetworkInfo {
+  fn as_cttelephonynetworkinfo(Self) -> CTTelephonyNetworkInfo
+}
+
+pub(open) trait IsCTTelephonyNetworkInfoDelegate {
+  fn as_cttelephonynetworkinfodelegate(Self) -> CTTelephonyNetworkInfoDelegate
+}

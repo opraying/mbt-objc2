@@ -1,0 +1,189 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/ExecutionPolicy"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Objc2Runtime",
+}
+
+// Values
+pub const EPDeveloperToolStatusAuthorized : Int64 = 3
+
+pub const EPDeveloperToolStatusDenied : Int64 = 2
+
+pub const EPDeveloperToolStatusNotDetermined : Int64 = 0
+
+pub const EPDeveloperToolStatusRestricted : Int64 = 1
+
+pub const EPErrorGeneric : Int64 = 1
+
+pub const EPErrorNotADeveloperTool : Int64 = 2
+
+pub fn ep_error_domain() -> String?
+
+// Errors
+
+// Types and methods
+pub struct EPDeveloperTool(@Objc2Runtime.Object)
+pub fn EPDeveloperTool::access_instance_variables_directly() -> Bool
+pub fn EPDeveloperTool::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn EPDeveloperTool::alloc() -> Self
+pub fn EPDeveloperTool::as_epdevelopertool(Self) -> Self
+pub fn EPDeveloperTool::as_nsobject(Self) -> @Foundation.NSObject
+pub fn EPDeveloperTool::as_object(Self) -> @Objc2Runtime.Object
+pub fn EPDeveloperTool::authorization_status(Self) -> EPDeveloperToolStatus
+pub fn[S : @Foundation.ToNSString] EPDeveloperTool::automatically_notifies_observers_for_key(S) -> Bool
+pub fn EPDeveloperTool::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn EPDeveloperTool::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] EPDeveloperTool::cast(S) -> Self?
+pub fn EPDeveloperTool::class() -> @Objc2Runtime.Class
+pub fn EPDeveloperTool::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn EPDeveloperTool::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn EPDeveloperTool::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn EPDeveloperTool::debug_description() -> String?
+pub fn EPDeveloperTool::description() -> String?
+pub fn EPDeveloperTool::equal(Self, Self) -> Bool
+pub fn EPDeveloperTool::from_object(@Objc2Runtime.Object) -> Self
+pub fn EPDeveloperTool::hash() -> UInt64
+pub fn EPDeveloperTool::hash_combine(Self, Hasher) -> Unit
+pub fn EPDeveloperTool::init(Self) -> Self
+pub fn EPDeveloperTool::initialize() -> Unit
+pub fn EPDeveloperTool::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn EPDeveloperTool::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn EPDeveloperTool::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] EPDeveloperTool::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn EPDeveloperTool::load() -> Unit
+pub fn EPDeveloperTool::new() -> Self
+pub fn EPDeveloperTool::not_equal(Self, Self) -> Bool
+pub fn EPDeveloperTool::output(Self, &Logger) -> Unit
+pub fn EPDeveloperTool::request_developer_tool_access(Self, (Bool) -> Unit) -> Unit
+pub async fn EPDeveloperTool::request_developer_tool_access_async(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn EPDeveloperTool::request_developer_tool_access_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn EPDeveloperTool::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn EPDeveloperTool::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] EPDeveloperTool::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn EPDeveloperTool::set_version(Int64) -> Unit
+pub fn EPDeveloperTool::static_class() -> @Objc2Runtime.Class?
+pub fn EPDeveloperTool::superclass() -> @Objc2Runtime.Class
+pub fn EPDeveloperTool::tap(Self, (Self) -> Unit) -> Self
+pub fn EPDeveloperTool::to_string(Self) -> String
+pub fn EPDeveloperTool::use_stored_accessor() -> Bool
+pub fn EPDeveloperTool::version() -> Int64
+pub impl Eq for EPDeveloperTool
+pub impl Hash for EPDeveloperTool
+pub impl Show for EPDeveloperTool
+pub impl IsEPDeveloperTool for EPDeveloperTool
+pub impl @Foundation.IsNSObject for EPDeveloperTool
+pub impl @Objc2Runtime.ObjCObject for EPDeveloperTool
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct EPDeveloperToolStatus(Int64)
+pub fn EPDeveloperToolStatus::authorized() -> Self
+pub fn EPDeveloperToolStatus::compare(Self, Self) -> Int32
+pub fn EPDeveloperToolStatus::denied() -> Self
+pub fn EPDeveloperToolStatus::equal(Self, Self) -> Bool
+pub fn EPDeveloperToolStatus::from_raw(Int64) -> Self
+pub fn EPDeveloperToolStatus::hash(Self) -> Int32
+pub fn EPDeveloperToolStatus::hash_combine(Self, Hasher) -> Unit
+pub fn EPDeveloperToolStatus::not_determined() -> Self
+pub fn EPDeveloperToolStatus::not_equal(Self, Self) -> Bool
+pub fn EPDeveloperToolStatus::op_ge(Self, Self) -> Bool
+pub fn EPDeveloperToolStatus::op_gt(Self, Self) -> Bool
+pub fn EPDeveloperToolStatus::op_le(Self, Self) -> Bool
+pub fn EPDeveloperToolStatus::op_lt(Self, Self) -> Bool
+pub fn EPDeveloperToolStatus::output(Self, &Logger) -> Unit
+pub fn EPDeveloperToolStatus::restricted() -> Self
+pub fn EPDeveloperToolStatus::to_raw(Self) -> Int64
+pub fn EPDeveloperToolStatus::to_repr(Self) -> @debug.Repr
+pub fn EPDeveloperToolStatus::to_string(Self) -> String
+pub impl Show for EPDeveloperToolStatus
+pub impl @Objc2Runtime.CEnum for EPDeveloperToolStatus
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct EPError(Int64)
+pub fn EPError::compare(Self, Self) -> Int32
+pub fn EPError::equal(Self, Self) -> Bool
+pub fn EPError::from_raw(Int64) -> Self
+pub fn EPError::generic() -> Self
+pub fn EPError::hash(Self) -> Int32
+pub fn EPError::hash_combine(Self, Hasher) -> Unit
+pub fn EPError::not_a_developer_tool() -> Self
+pub fn EPError::not_equal(Self, Self) -> Bool
+pub fn EPError::op_ge(Self, Self) -> Bool
+pub fn EPError::op_gt(Self, Self) -> Bool
+pub fn EPError::op_le(Self, Self) -> Bool
+pub fn EPError::op_lt(Self, Self) -> Bool
+pub fn EPError::output(Self, &Logger) -> Unit
+pub fn EPError::to_raw(Self) -> Int64
+pub fn EPError::to_repr(Self) -> @debug.Repr
+pub fn EPError::to_string(Self) -> String
+pub impl Show for EPError
+pub impl @Objc2Runtime.CEnum for EPError
+
+pub struct EPExecutionPolicy(@Objc2Runtime.Object)
+pub fn EPExecutionPolicy::access_instance_variables_directly() -> Bool
+pub fn EPExecutionPolicy::add_policy_exception_for_url(Self, @Foundation.NSURL) -> Unit raise @Objc2Runtime.CocoaError
+pub fn EPExecutionPolicy::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn EPExecutionPolicy::alloc() -> Self
+pub fn EPExecutionPolicy::as_epexecutionpolicy(Self) -> Self
+pub fn EPExecutionPolicy::as_nsobject(Self) -> @Foundation.NSObject
+pub fn EPExecutionPolicy::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] EPExecutionPolicy::automatically_notifies_observers_for_key(S) -> Bool
+pub fn EPExecutionPolicy::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn EPExecutionPolicy::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] EPExecutionPolicy::cast(S) -> Self?
+pub fn EPExecutionPolicy::class() -> @Objc2Runtime.Class
+pub fn EPExecutionPolicy::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn EPExecutionPolicy::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn EPExecutionPolicy::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn EPExecutionPolicy::debug_description() -> String?
+pub fn EPExecutionPolicy::description() -> String?
+pub fn EPExecutionPolicy::equal(Self, Self) -> Bool
+pub fn EPExecutionPolicy::from_object(@Objc2Runtime.Object) -> Self
+pub fn EPExecutionPolicy::hash() -> UInt64
+pub fn EPExecutionPolicy::hash_combine(Self, Hasher) -> Unit
+pub fn EPExecutionPolicy::init(Self) -> Self
+pub fn EPExecutionPolicy::initialize() -> Unit
+pub fn EPExecutionPolicy::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn EPExecutionPolicy::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn EPExecutionPolicy::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] EPExecutionPolicy::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn EPExecutionPolicy::load() -> Unit
+pub fn EPExecutionPolicy::new() -> Self
+pub fn EPExecutionPolicy::not_equal(Self, Self) -> Bool
+pub fn EPExecutionPolicy::output(Self, &Logger) -> Unit
+pub fn EPExecutionPolicy::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn EPExecutionPolicy::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] EPExecutionPolicy::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn EPExecutionPolicy::set_version(Int64) -> Unit
+pub fn EPExecutionPolicy::static_class() -> @Objc2Runtime.Class?
+pub fn EPExecutionPolicy::superclass() -> @Objc2Runtime.Class
+pub fn EPExecutionPolicy::tap(Self, (Self) -> Unit) -> Self
+pub fn EPExecutionPolicy::to_string(Self) -> String
+pub fn EPExecutionPolicy::use_stored_accessor() -> Bool
+pub fn EPExecutionPolicy::version() -> Int64
+pub impl Eq for EPExecutionPolicy
+pub impl Hash for EPExecutionPolicy
+pub impl Show for EPExecutionPolicy
+pub impl IsEPExecutionPolicy for EPExecutionPolicy
+pub impl @Foundation.IsNSObject for EPExecutionPolicy
+pub impl @Objc2Runtime.ObjCObject for EPExecutionPolicy
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsEPDeveloperTool {
+  fn as_epdevelopertool(Self) -> EPDeveloperTool
+}
+
+pub(open) trait IsEPExecutionPolicy {
+  fn as_epexecutionpolicy(Self) -> EPExecutionPolicy
+}

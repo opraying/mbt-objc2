@@ -1,0 +1,2656 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/XCTest"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Objc2Runtime",
+  "opraying/objc2/XCUIAutomation",
+}
+
+// Values
+pub const XCTAttachmentLifetimeDeleteOnSuccess : Int64 = 1
+
+pub const XCTAttachmentLifetimeKeepAlways : Int64 = 0
+
+pub const XCTImageQualityLow : Int64 = 2
+
+pub const XCTImageQualityMedium : Int64 = 1
+
+pub const XCTImageQualityOriginal : Int64 = 0
+
+pub const XCTIssueSeverityError : Int64 = 8
+
+pub const XCTIssueSeverityWarning : Int64 = 4
+
+pub const XCTIssueTypeAssertionFailure : Int64 = 0
+
+pub const XCTIssueTypePerformanceRegression : Int64 = 3
+
+pub const XCTIssueTypeSystem : Int64 = 4
+
+pub const XCTIssueTypeThrownError : Int64 = 1
+
+pub const XCTIssueTypeUncaughtException : Int64 = 2
+
+pub const XCTIssueTypeUnmatchedExpectedFailure : Int64 = 5
+
+pub const XCTPerformanceMeasurementPolarityPrefersLarger : Int64 = 1
+
+pub const XCTPerformanceMeasurementPolarityPrefersSmaller : Int64 = -1
+
+pub const XCTPerformanceMeasurementPolarityUnspecified : Int64 = 0
+
+pub const XCTWaiterResultCompleted : Int64 = 1
+
+pub const XCTWaiterResultIncorrectOrder : Int64 = 3
+
+pub const XCTWaiterResultInterrupted : Int64 = 5
+
+pub const XCTWaiterResultInvertedFulfillment : Int64 = 4
+
+pub const XCTWaiterResultTimedOut : Int64 = 2
+
+pub const XCT_UI_TESTING_AVAILABLE : Int64 = 1
+
+pub const XCTestErrorCodeFailureWhileWaiting : Int64 = 1
+
+pub const XCTestErrorCodeTimeoutWhileWaiting : Int64 = 0
+
+pub fn _xct_description_for_value(@Foundation.NSValue) -> String
+
+pub fn _xct_failure_format(UInt64, UInt64) -> String
+
+pub fn _xct_get_current_exception_reason_with_fallback(@Foundation.NSString?) -> String
+
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString, S3 : @Foundation.ToNSString] _xct_preformatted_failure_handler(XCTestCase?, Bool, S, UInt64, S2, S3) -> Unit
+
+pub fn xc_test_error_domain() -> String?
+
+pub fn xc_test_observer_class_key() -> String?
+
+pub fn xc_test_scope_all() -> String?
+
+pub fn xc_test_scope_key() -> String?
+
+pub fn xc_test_scope_none() -> String?
+
+pub fn xc_test_scope_self() -> String?
+
+pub fn xc_test_tool_key() -> String?
+
+pub fn xc_tested_unit_path() -> String?
+
+pub fn xct_expect_failure(@Foundation.NSString?) -> Unit
+
+pub fn xct_expect_failure_in_block(@Foundation.NSString?, () -> Unit) -> Unit
+
+pub fn xct_expect_failure_in_block_raw(@Foundation.NSString?, @Objc2Runtime.Block) -> Unit
+
+pub fn xct_expect_failure_with_options(@Foundation.NSString?, XCTExpectedFailureOptions) -> Unit
+
+pub fn xct_expect_failure_with_options_in_block(@Foundation.NSString?, XCTExpectedFailureOptions, () -> Unit) -> Unit
+
+pub fn xct_expect_failure_with_options_in_block_raw(@Foundation.NSString?, XCTExpectedFailureOptions, @Objc2Runtime.Block) -> Unit
+
+pub fn xct_performance_metric_wall_clock_time() -> String?
+
+pub fn xct_self_test_main() -> Int32
+
+pub fn xctest_case_class() -> @Objc2Runtime.Class?
+
+// Errors
+
+// Types and methods
+pub struct XCTActivity(@Objc2Runtime.Object)
+pub fn XCTActivity::add_attachment(Self, XCTAttachment) -> Unit
+pub fn XCTActivity::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn XCTActivity::as_object(Self) -> @Objc2Runtime.Object
+pub fn XCTActivity::as_xctactivity(Self) -> Self
+pub fn[S : @Objc2Runtime.ObjCObject] XCTActivity::cast(S) -> Self?
+pub fn XCTActivity::equal(Self, Self) -> Bool
+pub fn XCTActivity::from_object(@Objc2Runtime.Object) -> Self
+pub fn XCTActivity::hash(Self) -> Int32
+pub fn XCTActivity::hash_combine(Self, Hasher) -> Unit
+pub fn XCTActivity::name(Self) -> String
+pub fn XCTActivity::not_equal(Self, Self) -> Bool
+pub fn XCTActivity::on_add_attachment(@Objc2Runtime.ClassDecl, (Self, XCTAttachment) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn XCTActivity::on_name(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSString?) -> @Objc2Runtime.ClassDecl
+pub fn XCTActivity::output(Self, &Logger) -> Unit
+pub fn XCTActivity::static_class() -> @Objc2Runtime.Class?
+pub fn XCTActivity::tap(Self, (Self) -> Unit) -> Self
+pub fn XCTActivity::to_string(Self) -> String
+pub impl Eq for XCTActivity
+pub impl Hash for XCTActivity
+pub impl Show for XCTActivity
+pub impl @Objc2Runtime.ObjCObject for XCTActivity
+pub impl IsXCTActivity for XCTActivity
+
+pub struct XCTApplicationLaunchMetric(@Objc2Runtime.Object)
+pub fn XCTApplicationLaunchMetric::access_instance_variables_directly() -> Bool
+pub fn XCTApplicationLaunchMetric::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn XCTApplicationLaunchMetric::alloc() -> Self
+pub fn XCTApplicationLaunchMetric::as_nsobject(Self) -> @Foundation.NSObject
+pub fn XCTApplicationLaunchMetric::as_object(Self) -> @Objc2Runtime.Object
+pub fn XCTApplicationLaunchMetric::as_xctapplicationlaunchmetric(Self) -> Self
+pub fn XCTApplicationLaunchMetric::as_xctmetric(Self) -> XCTMetric
+pub fn[S : @Foundation.ToNSString] XCTApplicationLaunchMetric::automatically_notifies_observers_for_key(S) -> Bool
+pub fn XCTApplicationLaunchMetric::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn XCTApplicationLaunchMetric::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] XCTApplicationLaunchMetric::cast(S) -> Self?
+pub fn XCTApplicationLaunchMetric::class() -> @Objc2Runtime.Class
+pub fn XCTApplicationLaunchMetric::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn XCTApplicationLaunchMetric::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn XCTApplicationLaunchMetric::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn XCTApplicationLaunchMetric::debug_description() -> String?
+pub fn XCTApplicationLaunchMetric::description() -> String?
+pub fn XCTApplicationLaunchMetric::equal(Self, Self) -> Bool
+pub fn XCTApplicationLaunchMetric::from_object(@Objc2Runtime.Object) -> Self
+pub fn XCTApplicationLaunchMetric::hash() -> UInt64
+pub fn XCTApplicationLaunchMetric::hash_combine(Self, Hasher) -> Unit
+pub fn XCTApplicationLaunchMetric::init(Self) -> Self
+pub fn XCTApplicationLaunchMetric::init_with_wait_until_responsive(Self, Bool) -> Self
+pub fn XCTApplicationLaunchMetric::initialize() -> Unit
+pub fn XCTApplicationLaunchMetric::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn XCTApplicationLaunchMetric::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn XCTApplicationLaunchMetric::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] XCTApplicationLaunchMetric::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn XCTApplicationLaunchMetric::load() -> Unit
+pub fn XCTApplicationLaunchMetric::new() -> Self
+pub fn XCTApplicationLaunchMetric::new_with_wait_until_responsive(Bool) -> Self
+pub fn XCTApplicationLaunchMetric::not_equal(Self, Self) -> Bool
+pub fn XCTApplicationLaunchMetric::output(Self, &Logger) -> Unit
+pub fn XCTApplicationLaunchMetric::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn XCTApplicationLaunchMetric::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] XCTApplicationLaunchMetric::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn XCTApplicationLaunchMetric::set_version(Int64) -> Unit
+pub fn XCTApplicationLaunchMetric::static_class() -> @Objc2Runtime.Class?
+pub fn XCTApplicationLaunchMetric::superclass() -> @Objc2Runtime.Class
+pub fn XCTApplicationLaunchMetric::tap(Self, (Self) -> Unit) -> Self
+pub fn XCTApplicationLaunchMetric::to_string(Self) -> String
+pub fn XCTApplicationLaunchMetric::use_stored_accessor() -> Bool
+pub fn XCTApplicationLaunchMetric::version() -> Int64
+pub impl Eq for XCTApplicationLaunchMetric
+pub impl Hash for XCTApplicationLaunchMetric
+pub impl Show for XCTApplicationLaunchMetric
+pub impl @Foundation.IsNSObject for XCTApplicationLaunchMetric
+pub impl @Objc2Runtime.ObjCObject for XCTApplicationLaunchMetric
+pub impl IsXCTApplicationLaunchMetric for XCTApplicationLaunchMetric
+
+pub struct XCTAttachment(@Objc2Runtime.Object)
+pub fn XCTAttachment::access_instance_variables_directly() -> Bool
+pub fn XCTAttachment::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn XCTAttachment::alloc() -> Self
+pub fn XCTAttachment::as_nsobject(Self) -> @Foundation.NSObject
+pub fn XCTAttachment::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn XCTAttachment::as_object(Self) -> @Objc2Runtime.Object
+pub fn XCTAttachment::as_xctattachment(Self) -> Self
+pub fn XCTAttachment::attachment_with_archivable_object(@Foundation.NSObject) -> Self
+pub fn[S : @Foundation.ToNSString] XCTAttachment::attachment_with_archivable_object_uniform_type_identifier(@Foundation.NSObject, S) -> Self
+pub fn XCTAttachment::attachment_with_compressed_contents_of_directory_at_url(@Foundation.NSURL) -> Self
+pub fn XCTAttachment::attachment_with_contents_of_file_at_url(@Foundation.NSURL) -> Self
+pub fn[S : @Foundation.ToNSString] XCTAttachment::attachment_with_contents_of_file_at_url_uniform_type_identifier(@Foundation.NSURL, S) -> Self
+pub fn XCTAttachment::attachment_with_data(@Foundation.NSData) -> Self
+pub fn[S : @Foundation.ToNSString] XCTAttachment::attachment_with_data_uniform_type_identifier(@Foundation.NSData, S) -> Self
+pub fn XCTAttachment::attachment_with_image(@Foundation.NSObject) -> Self
+pub fn XCTAttachment::attachment_with_image_quality(@Foundation.NSObject, XCTImageQuality) -> Self
+pub fn XCTAttachment::attachment_with_plist_object(@Foundation.NSObject) -> Self
+pub fn XCTAttachment::attachment_with_screenshot(@XCUIAutomation.XCUIScreenshot) -> Self
+pub fn XCTAttachment::attachment_with_screenshot_quality(@XCUIAutomation.XCUIScreenshot, XCTImageQuality) -> Self
+pub fn[S : @Foundation.ToNSString] XCTAttachment::attachment_with_string(S) -> Self
+pub fn XCTAttachment::attachment_with_uniform_type_identifier(identifier? : @Foundation.NSString, name? : @Foundation.NSString, payload? : @Foundation.NSData, user_info? : @Foundation.NSDictionary) -> Self
+pub fn[S : @Foundation.ToNSString] XCTAttachment::automatically_notifies_observers_for_key(S) -> Bool
+pub fn XCTAttachment::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn XCTAttachment::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] XCTAttachment::cast(S) -> Self?
+pub fn XCTAttachment::class() -> @Objc2Runtime.Class
+pub fn XCTAttachment::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn XCTAttachment::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn XCTAttachment::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn XCTAttachment::debug_description() -> String?
+pub fn XCTAttachment::description() -> String?
+pub fn XCTAttachment::equal(Self, Self) -> Bool
+pub fn XCTAttachment::from_object(@Objc2Runtime.Object) -> Self
+pub fn XCTAttachment::hash() -> UInt64
+pub fn XCTAttachment::hash_combine(Self, Hasher) -> Unit
+pub fn XCTAttachment::init_with_uniform_type_identifier(Self, identifier? : @Foundation.NSString, name? : @Foundation.NSString, payload? : @Foundation.NSData, user_info? : @Foundation.NSDictionary) -> Self
+pub fn XCTAttachment::initialize() -> Unit
+pub fn XCTAttachment::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn XCTAttachment::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn XCTAttachment::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] XCTAttachment::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn XCTAttachment::lifetime(Self) -> XCTAttachmentLifetime
+pub fn XCTAttachment::load() -> Unit
+pub fn XCTAttachment::name(Self) -> String?
+pub fn XCTAttachment::new_with_uniform_type_identifier(identifier? : @Foundation.NSString, name? : @Foundation.NSString, payload? : @Foundation.NSData, user_info? : @Foundation.NSDictionary) -> Self
+pub fn XCTAttachment::not_equal(Self, Self) -> Bool
+pub fn XCTAttachment::output(Self, &Logger) -> Unit
+pub fn XCTAttachment::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn XCTAttachment::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] XCTAttachment::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn XCTAttachment::set_lifetime(Self, XCTAttachmentLifetime) -> Unit
+pub fn XCTAttachment::set_name(Self, @Foundation.NSString?) -> Unit
+pub fn XCTAttachment::set_user_info(Self, @Foundation.NSDictionary?) -> Unit
+pub fn XCTAttachment::set_version(Int64) -> Unit
+pub fn XCTAttachment::static_class() -> @Objc2Runtime.Class?
+pub fn XCTAttachment::superclass() -> @Objc2Runtime.Class
+pub fn XCTAttachment::supports_secure_coding() -> Bool
+pub fn XCTAttachment::tap(Self, (Self) -> Unit) -> Self
+pub fn XCTAttachment::to_string(Self) -> String
+pub fn XCTAttachment::uniform_type_identifier(Self) -> String
+pub fn XCTAttachment::use_stored_accessor() -> Bool
+pub fn XCTAttachment::user_info(Self) -> @Foundation.NSDictionary?
+pub fn XCTAttachment::version() -> Int64
+pub impl Eq for XCTAttachment
+pub impl Hash for XCTAttachment
+pub impl Show for XCTAttachment
+pub impl @Foundation.IsNSObject for XCTAttachment
+pub impl @Objc2Runtime.ObjCObject for XCTAttachment
+pub impl IsXCTAttachment for XCTAttachment
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct XCTAttachmentLifetime(Int64)
+pub fn XCTAttachmentLifetime::compare(Self, Self) -> Int32
+pub fn XCTAttachmentLifetime::delete_on_success() -> Self
+pub fn XCTAttachmentLifetime::equal(Self, Self) -> Bool
+pub fn XCTAttachmentLifetime::from_raw(Int64) -> Self
+pub fn XCTAttachmentLifetime::hash(Self) -> Int32
+pub fn XCTAttachmentLifetime::hash_combine(Self, Hasher) -> Unit
+pub fn XCTAttachmentLifetime::keep_always() -> Self
+pub fn XCTAttachmentLifetime::not_equal(Self, Self) -> Bool
+pub fn XCTAttachmentLifetime::op_ge(Self, Self) -> Bool
+pub fn XCTAttachmentLifetime::op_gt(Self, Self) -> Bool
+pub fn XCTAttachmentLifetime::op_le(Self, Self) -> Bool
+pub fn XCTAttachmentLifetime::op_lt(Self, Self) -> Bool
+pub fn XCTAttachmentLifetime::output(Self, &Logger) -> Unit
+pub fn XCTAttachmentLifetime::to_raw(Self) -> Int64
+pub fn XCTAttachmentLifetime::to_repr(Self) -> @debug.Repr
+pub fn XCTAttachmentLifetime::to_string(Self) -> String
+pub impl Show for XCTAttachmentLifetime
+pub impl @Objc2Runtime.CEnum for XCTAttachmentLifetime
+
+pub struct XCTCPUMetric(@Objc2Runtime.Object)
+pub fn XCTCPUMetric::access_instance_variables_directly() -> Bool
+pub fn XCTCPUMetric::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn XCTCPUMetric::alloc() -> Self
+pub fn XCTCPUMetric::as_nsobject(Self) -> @Foundation.NSObject
+pub fn XCTCPUMetric::as_object(Self) -> @Objc2Runtime.Object
+pub fn XCTCPUMetric::as_xctcpumetric(Self) -> Self
+pub fn XCTCPUMetric::as_xctmetric(Self) -> XCTMetric
+pub fn[S : @Foundation.ToNSString] XCTCPUMetric::automatically_notifies_observers_for_key(S) -> Bool
+pub fn XCTCPUMetric::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn XCTCPUMetric::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] XCTCPUMetric::cast(S) -> Self?
+pub fn XCTCPUMetric::class() -> @Objc2Runtime.Class
+pub fn XCTCPUMetric::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn XCTCPUMetric::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn XCTCPUMetric::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn XCTCPUMetric::debug_description() -> String?
+pub fn XCTCPUMetric::description() -> String?
+pub fn XCTCPUMetric::equal(Self, Self) -> Bool
+pub fn XCTCPUMetric::from_object(@Objc2Runtime.Object) -> Self
+pub fn XCTCPUMetric::hash() -> UInt64
+pub fn XCTCPUMetric::hash_combine(Self, Hasher) -> Unit
+pub fn XCTCPUMetric::init(Self) -> Self
+pub fn XCTCPUMetric::init_limiting_to_current_thread(Self, Bool) -> Self
+pub fn XCTCPUMetric::init_with_application(Self, @XCUIAutomation.XCUIApplication) -> Self
+pub fn XCTCPUMetric::initialize() -> Unit
+pub fn XCTCPUMetric::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn XCTCPUMetric::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn XCTCPUMetric::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] XCTCPUMetric::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn XCTCPUMetric::load() -> Unit
+pub fn XCTCPUMetric::new() -> Self
+pub fn XCTCPUMetric::new_limiting_to_current_thread(Bool) -> Self
+pub fn XCTCPUMetric::new_with_application(@XCUIAutomation.XCUIApplication) -> Self
+pub fn XCTCPUMetric::not_equal(Self, Self) -> Bool
+pub fn XCTCPUMetric::output(Self, &Logger) -> Unit
+pub fn XCTCPUMetric::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn XCTCPUMetric::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] XCTCPUMetric::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn XCTCPUMetric::set_version(Int64) -> Unit
+pub fn XCTCPUMetric::static_class() -> @Objc2Runtime.Class?
+pub fn XCTCPUMetric::superclass() -> @Objc2Runtime.Class
+pub fn XCTCPUMetric::tap(Self, (Self) -> Unit) -> Self
+pub fn XCTCPUMetric::to_string(Self) -> String
+pub fn XCTCPUMetric::use_stored_accessor() -> Bool
+pub fn XCTCPUMetric::version() -> Int64
+pub impl Eq for XCTCPUMetric
+pub impl Hash for XCTCPUMetric
+pub impl Show for XCTCPUMetric
+pub impl @Foundation.IsNSObject for XCTCPUMetric
+pub impl @Objc2Runtime.ObjCObject for XCTCPUMetric
+pub impl IsXCTCPUMetric for XCTCPUMetric
+
+pub struct XCTClockMetric(@Objc2Runtime.Object)
+pub fn XCTClockMetric::access_instance_variables_directly() -> Bool
+pub fn XCTClockMetric::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn XCTClockMetric::alloc() -> Self
+pub fn XCTClockMetric::as_nsobject(Self) -> @Foundation.NSObject
+pub fn XCTClockMetric::as_object(Self) -> @Objc2Runtime.Object
+pub fn XCTClockMetric::as_xctclockmetric(Self) -> Self
+pub fn XCTClockMetric::as_xctmetric(Self) -> XCTMetric
+pub fn[S : @Foundation.ToNSString] XCTClockMetric::automatically_notifies_observers_for_key(S) -> Bool
+pub fn XCTClockMetric::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn XCTClockMetric::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] XCTClockMetric::cast(S) -> Self?
+pub fn XCTClockMetric::class() -> @Objc2Runtime.Class
+pub fn XCTClockMetric::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn XCTClockMetric::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn XCTClockMetric::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn XCTClockMetric::debug_description() -> String?
+pub fn XCTClockMetric::description() -> String?
+pub fn XCTClockMetric::equal(Self, Self) -> Bool
+pub fn XCTClockMetric::from_object(@Objc2Runtime.Object) -> Self
+pub fn XCTClockMetric::hash() -> UInt64
+pub fn XCTClockMetric::hash_combine(Self, Hasher) -> Unit
+pub fn XCTClockMetric::init(Self) -> Self
+pub fn XCTClockMetric::initialize() -> Unit
+pub fn XCTClockMetric::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn XCTClockMetric::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn XCTClockMetric::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] XCTClockMetric::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn XCTClockMetric::load() -> Unit
+pub fn XCTClockMetric::new() -> Self
+pub fn XCTClockMetric::not_equal(Self, Self) -> Bool
+pub fn XCTClockMetric::output(Self, &Logger) -> Unit
+pub fn XCTClockMetric::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn XCTClockMetric::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] XCTClockMetric::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn XCTClockMetric::set_version(Int64) -> Unit
+pub fn XCTClockMetric::static_class() -> @Objc2Runtime.Class?
+pub fn XCTClockMetric::superclass() -> @Objc2Runtime.Class
+pub fn XCTClockMetric::tap(Self, (Self) -> Unit) -> Self
+pub fn XCTClockMetric::to_string(Self) -> String
+pub fn XCTClockMetric::use_stored_accessor() -> Bool
+pub fn XCTClockMetric::version() -> Int64
+pub impl Eq for XCTClockMetric
+pub impl Hash for XCTClockMetric
+pub impl Show for XCTClockMetric
+pub impl @Foundation.IsNSObject for XCTClockMetric
+pub impl @Objc2Runtime.ObjCObject for XCTClockMetric
+pub impl IsXCTClockMetric for XCTClockMetric
+
+pub struct XCTContext(@Objc2Runtime.Object)
+pub fn XCTContext::access_instance_variables_directly() -> Bool
+pub fn XCTContext::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn XCTContext::alloc() -> Self
+pub fn XCTContext::as_nsobject(Self) -> @Foundation.NSObject
+pub fn XCTContext::as_object(Self) -> @Objc2Runtime.Object
+pub fn XCTContext::as_xctcontext(Self) -> Self
+pub fn[S : @Foundation.ToNSString] XCTContext::automatically_notifies_observers_for_key(S) -> Bool
+pub fn XCTContext::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn XCTContext::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] XCTContext::cast(S) -> Self?
+pub fn XCTContext::class() -> @Objc2Runtime.Class
+pub fn XCTContext::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn XCTContext::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn XCTContext::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn XCTContext::debug_description() -> String?
+pub fn XCTContext::description() -> String?
+pub fn XCTContext::equal(Self, Self) -> Bool
+pub fn XCTContext::from_object(@Objc2Runtime.Object) -> Self
+pub fn XCTContext::hash() -> UInt64
+pub fn XCTContext::hash_combine(Self, Hasher) -> Unit
+pub fn XCTContext::initialize() -> Unit
+pub fn XCTContext::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn XCTContext::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn XCTContext::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] XCTContext::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn XCTContext::load() -> Unit
+pub fn XCTContext::not_equal(Self, Self) -> Bool
+pub fn XCTContext::output(Self, &Logger) -> Unit
+pub fn XCTContext::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn XCTContext::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] XCTContext::run_activity_named(S, block~ : (XCTActivity) -> Unit) -> Unit
+pub fn[S : @Foundation.ToNSString] XCTContext::run_activity_named_raw(S, block~ : @Objc2Runtime.Block) -> Unit
+pub fn[S : @Foundation.ToNSString] XCTContext::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn XCTContext::set_version(Int64) -> Unit
+pub fn XCTContext::static_class() -> @Objc2Runtime.Class?
+pub fn XCTContext::superclass() -> @Objc2Runtime.Class
+pub fn XCTContext::tap(Self, (Self) -> Unit) -> Self
+pub fn XCTContext::to_string(Self) -> String
+pub fn XCTContext::use_stored_accessor() -> Bool
+pub fn XCTContext::version() -> Int64
+pub impl Eq for XCTContext
+pub impl Hash for XCTContext
+pub impl Show for XCTContext
+pub impl @Foundation.IsNSObject for XCTContext
+pub impl @Objc2Runtime.ObjCObject for XCTContext
+pub impl IsXCTContext for XCTContext
+
+pub struct XCTDarwinNotificationExpectation(@Objc2Runtime.Object)
+pub fn XCTDarwinNotificationExpectation::access_instance_variables_directly() -> Bool
+pub fn XCTDarwinNotificationExpectation::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn XCTDarwinNotificationExpectation::alloc() -> Self
+pub fn XCTDarwinNotificationExpectation::as_nsobject(Self) -> @Foundation.NSObject
+pub fn XCTDarwinNotificationExpectation::as_object(Self) -> @Objc2Runtime.Object
+pub fn XCTDarwinNotificationExpectation::as_xctdarwinnotificationexpectation(Self) -> Self
+pub fn XCTDarwinNotificationExpectation::as_xctestexpectation(Self) -> XCTestExpectation
+pub fn[S : @Foundation.ToNSString] XCTDarwinNotificationExpectation::automatically_notifies_observers_for_key(S) -> Bool
+pub fn XCTDarwinNotificationExpectation::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn XCTDarwinNotificationExpectation::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] XCTDarwinNotificationExpectation::cast(S) -> Self?
+pub fn XCTDarwinNotificationExpectation::class() -> @Objc2Runtime.Class
+pub fn XCTDarwinNotificationExpectation::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn XCTDarwinNotificationExpectation::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn XCTDarwinNotificationExpectation::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn XCTDarwinNotificationExpectation::debug_description() -> String?
+pub fn XCTDarwinNotificationExpectation::description() -> String?
+pub fn XCTDarwinNotificationExpectation::equal(Self, Self) -> Bool
+pub fn XCTDarwinNotificationExpectation::from_object(@Objc2Runtime.Object) -> Self
+pub fn XCTDarwinNotificationExpectation::handler(Self) -> @Objc2Runtime.Block?
+pub fn XCTDarwinNotificationExpectation::hash() -> UInt64
+pub fn XCTDarwinNotificationExpectation::hash_combine(Self, Hasher) -> Unit
+pub fn[S : @Foundation.ToNSString] XCTDarwinNotificationExpectation::init_with_notification_name(Self, S) -> Self
+pub fn XCTDarwinNotificationExpectation::initialize() -> Unit
+pub fn XCTDarwinNotificationExpectation::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn XCTDarwinNotificationExpectation::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn XCTDarwinNotificationExpectation::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] XCTDarwinNotificationExpectation::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn XCTDarwinNotificationExpectation::load() -> Unit
+pub fn[S : @Foundation.ToNSString] XCTDarwinNotificationExpectation::new_with_notification_name(S) -> Self
+pub fn XCTDarwinNotificationExpectation::not_equal(Self, Self) -> Bool
+pub fn XCTDarwinNotificationExpectation::notification_name(Self) -> String
+pub fn XCTDarwinNotificationExpectation::output(Self, &Logger) -> Unit
+pub fn XCTDarwinNotificationExpectation::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn XCTDarwinNotificationExpectation::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn XCTDarwinNotificationExpectation::set_handler(Self, () -> Bool) -> Unit
+pub fn XCTDarwinNotificationExpectation::set_handler_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn[S : @Foundation.ToNSString] XCTDarwinNotificationExpectation::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn XCTDarwinNotificationExpectation::set_version(Int64) -> Unit
+pub fn XCTDarwinNotificationExpectation::static_class() -> @Objc2Runtime.Class?
+pub fn XCTDarwinNotificationExpectation::superclass() -> @Objc2Runtime.Class
+pub fn XCTDarwinNotificationExpectation::tap(Self, (Self) -> Unit) -> Self
+pub fn XCTDarwinNotificationExpectation::to_string(Self) -> String
+pub fn XCTDarwinNotificationExpectation::use_stored_accessor() -> Bool
+pub fn XCTDarwinNotificationExpectation::version() -> Int64
+pub impl Eq for XCTDarwinNotificationExpectation
+pub impl Hash for XCTDarwinNotificationExpectation
+pub impl Show for XCTDarwinNotificationExpectation
+pub impl @Foundation.IsNSObject for XCTDarwinNotificationExpectation
+pub impl @Objc2Runtime.ObjCObject for XCTDarwinNotificationExpectation
+pub impl IsXCTDarwinNotificationExpectation for XCTDarwinNotificationExpectation
+pub impl IsXCTestExpectation for XCTDarwinNotificationExpectation
+
+pub struct XCTExpectedFailure(@Objc2Runtime.Object)
+pub fn XCTExpectedFailure::access_instance_variables_directly() -> Bool
+pub fn XCTExpectedFailure::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn XCTExpectedFailure::alloc() -> Self
+pub fn XCTExpectedFailure::as_nsobject(Self) -> @Foundation.NSObject
+pub fn XCTExpectedFailure::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn XCTExpectedFailure::as_object(Self) -> @Objc2Runtime.Object
+pub fn XCTExpectedFailure::as_xctexpectedfailure(Self) -> Self
+pub fn[S : @Foundation.ToNSString] XCTExpectedFailure::automatically_notifies_observers_for_key(S) -> Bool
+pub fn XCTExpectedFailure::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn XCTExpectedFailure::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] XCTExpectedFailure::cast(S) -> Self?
+pub fn XCTExpectedFailure::class() -> @Objc2Runtime.Class
+pub fn XCTExpectedFailure::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn XCTExpectedFailure::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn XCTExpectedFailure::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn XCTExpectedFailure::debug_description() -> String?
+pub fn XCTExpectedFailure::description() -> String?
+pub fn XCTExpectedFailure::equal(Self, Self) -> Bool
+pub fn XCTExpectedFailure::failure_reason(Self) -> String?
+pub fn XCTExpectedFailure::from_object(@Objc2Runtime.Object) -> Self
+pub fn XCTExpectedFailure::hash() -> UInt64
+pub fn XCTExpectedFailure::hash_combine(Self, Hasher) -> Unit
+pub fn XCTExpectedFailure::initialize() -> Unit
+pub fn XCTExpectedFailure::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn XCTExpectedFailure::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn XCTExpectedFailure::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn XCTExpectedFailure::issue(Self) -> XCTIssue
+pub fn[S : @Foundation.ToNSString] XCTExpectedFailure::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn XCTExpectedFailure::load() -> Unit
+pub fn XCTExpectedFailure::not_equal(Self, Self) -> Bool
+pub fn XCTExpectedFailure::output(Self, &Logger) -> Unit
+pub fn XCTExpectedFailure::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn XCTExpectedFailure::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] XCTExpectedFailure::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn XCTExpectedFailure::set_version(Int64) -> Unit
+pub fn XCTExpectedFailure::static_class() -> @Objc2Runtime.Class?
+pub fn XCTExpectedFailure::superclass() -> @Objc2Runtime.Class
+pub fn XCTExpectedFailure::supports_secure_coding() -> Bool
+pub fn XCTExpectedFailure::tap(Self, (Self) -> Unit) -> Self
+pub fn XCTExpectedFailure::to_string(Self) -> String
+pub fn XCTExpectedFailure::use_stored_accessor() -> Bool
+pub fn XCTExpectedFailure::version() -> Int64
+pub impl Eq for XCTExpectedFailure
+pub impl Hash for XCTExpectedFailure
+pub impl Show for XCTExpectedFailure
+pub impl @Foundation.IsNSObject for XCTExpectedFailure
+pub impl @Objc2Runtime.ObjCObject for XCTExpectedFailure
+pub impl IsXCTExpectedFailure for XCTExpectedFailure
+
+pub struct XCTExpectedFailureOptions(@Objc2Runtime.Object)
+pub fn XCTExpectedFailureOptions::access_instance_variables_directly() -> Bool
+pub fn XCTExpectedFailureOptions::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn XCTExpectedFailureOptions::alloc() -> Self
+pub fn XCTExpectedFailureOptions::as_nsobject(Self) -> @Foundation.NSObject
+pub fn XCTExpectedFailureOptions::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn XCTExpectedFailureOptions::as_object(Self) -> @Objc2Runtime.Object
+pub fn XCTExpectedFailureOptions::as_xctexpectedfailureoptions(Self) -> Self
+pub fn[S : @Foundation.ToNSString] XCTExpectedFailureOptions::automatically_notifies_observers_for_key(S) -> Bool
+pub fn XCTExpectedFailureOptions::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn XCTExpectedFailureOptions::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] XCTExpectedFailureOptions::cast(S) -> Self?
+pub fn XCTExpectedFailureOptions::class() -> @Objc2Runtime.Class
+pub fn XCTExpectedFailureOptions::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn XCTExpectedFailureOptions::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn XCTExpectedFailureOptions::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn XCTExpectedFailureOptions::debug_description() -> String?
+pub fn XCTExpectedFailureOptions::description() -> String?
+pub fn XCTExpectedFailureOptions::equal(Self, Self) -> Bool
+pub fn XCTExpectedFailureOptions::from_object(@Objc2Runtime.Object) -> Self
+pub fn XCTExpectedFailureOptions::hash() -> UInt64
+pub fn XCTExpectedFailureOptions::hash_combine(Self, Hasher) -> Unit
+pub fn XCTExpectedFailureOptions::init(Self) -> Self
+pub fn XCTExpectedFailureOptions::initialize() -> Unit
+pub fn XCTExpectedFailureOptions::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn XCTExpectedFailureOptions::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn XCTExpectedFailureOptions::is_enabled(Self) -> Bool
+pub fn XCTExpectedFailureOptions::is_strict(Self) -> Bool
+pub fn XCTExpectedFailureOptions::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn XCTExpectedFailureOptions::issue_matcher(Self) -> @Objc2Runtime.Block?
+pub fn[S : @Foundation.ToNSString] XCTExpectedFailureOptions::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn XCTExpectedFailureOptions::load() -> Unit
+pub fn XCTExpectedFailureOptions::new() -> Self
+pub fn XCTExpectedFailureOptions::non_strict_options() -> Self
+pub fn XCTExpectedFailureOptions::not_equal(Self, Self) -> Bool
+pub fn XCTExpectedFailureOptions::output(Self, &Logger) -> Unit
+pub fn XCTExpectedFailureOptions::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn XCTExpectedFailureOptions::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn XCTExpectedFailureOptions::set_enabled(Self, Bool) -> Unit
+pub fn XCTExpectedFailureOptions::set_issue_matcher(Self, (XCTIssue) -> Bool) -> Unit
+pub fn XCTExpectedFailureOptions::set_issue_matcher_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn[S : @Foundation.ToNSString] XCTExpectedFailureOptions::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn XCTExpectedFailureOptions::set_strict(Self, Bool) -> Unit
+pub fn XCTExpectedFailureOptions::set_version(Int64) -> Unit
+pub fn XCTExpectedFailureOptions::static_class() -> @Objc2Runtime.Class?
+pub fn XCTExpectedFailureOptions::superclass() -> @Objc2Runtime.Class
+pub fn XCTExpectedFailureOptions::supports_secure_coding() -> Bool
+pub fn XCTExpectedFailureOptions::tap(Self, (Self) -> Unit) -> Self
+pub fn XCTExpectedFailureOptions::to_string(Self) -> String
+pub fn XCTExpectedFailureOptions::use_stored_accessor() -> Bool
+pub fn XCTExpectedFailureOptions::version() -> Int64
+pub impl Eq for XCTExpectedFailureOptions
+pub impl Hash for XCTExpectedFailureOptions
+pub impl Show for XCTExpectedFailureOptions
+pub impl @Foundation.IsNSObject for XCTExpectedFailureOptions
+pub impl @Objc2Runtime.ObjCObject for XCTExpectedFailureOptions
+pub impl IsXCTExpectedFailureOptions for XCTExpectedFailureOptions
+
+pub struct XCTHitchMetric(@Objc2Runtime.Object)
+pub fn XCTHitchMetric::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
+pub fn XCTHitchMetric::access_instance_variables_directly_available() -> Bool
+pub fn XCTHitchMetric::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn XCTHitchMetric::alloc() -> Self raise @Objc2Runtime.CocoaError
+pub fn XCTHitchMetric::alloc_available() -> Bool
+pub fn XCTHitchMetric::as_nsobject(Self) -> @Foundation.NSObject
+pub fn XCTHitchMetric::as_object(Self) -> @Objc2Runtime.Object
+pub fn XCTHitchMetric::as_xcthitchmetric(Self) -> Self
+pub fn XCTHitchMetric::as_xctmetric(Self) -> XCTMetric
+pub fn[S : @Foundation.ToNSString] XCTHitchMetric::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
+pub fn XCTHitchMetric::automatically_notifies_observers_for_key_available() -> Bool
+pub fn XCTHitchMetric::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn XCTHitchMetric::cancel_previous_perform_requests_with_target_available() -> Bool
+pub fn XCTHitchMetric::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn XCTHitchMetric::cancel_previous_perform_requests_with_target_selector_available() -> Bool
+pub fn[S : @Objc2Runtime.ObjCObject] XCTHitchMetric::cast(S) -> Self?
+pub fn XCTHitchMetric::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn XCTHitchMetric::class_available() -> Bool
+pub fn XCTHitchMetric::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn XCTHitchMetric::class_fallbacks_for_keyed_archiver_available() -> Bool
+pub fn XCTHitchMetric::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn XCTHitchMetric::class_for_keyed_unarchiver_available() -> Bool
+pub fn XCTHitchMetric::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
+pub fn XCTHitchMetric::conforms_to_protocol_available() -> Bool
+pub fn XCTHitchMetric::debug_description() -> String? raise @Objc2Runtime.CocoaError
+pub fn XCTHitchMetric::debug_description_available() -> Bool
+pub fn XCTHitchMetric::description() -> String? raise @Objc2Runtime.CocoaError
+pub fn XCTHitchMetric::description_available() -> Bool
+pub fn XCTHitchMetric::equal(Self, Self) -> Bool
+pub fn XCTHitchMetric::from_object(@Objc2Runtime.Object) -> Self
+pub fn XCTHitchMetric::hash() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn XCTHitchMetric::hash_available() -> Bool
+pub fn XCTHitchMetric::hash_combine(Self, Hasher) -> Unit
+pub fn XCTHitchMetric::init_with_application(Self, @XCUIAutomation.XCUIApplication) -> Self raise @Objc2Runtime.CocoaError
+pub fn XCTHitchMetric::init_with_application_available() -> Bool
+pub fn XCTHitchMetric::initialize() -> Unit raise @Objc2Runtime.CocoaError
+pub fn XCTHitchMetric::initialize_available() -> Bool
+pub fn XCTHitchMetric::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
+pub fn XCTHitchMetric::instance_method_signature_for_selector_available() -> Bool
+pub fn XCTHitchMetric::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn XCTHitchMetric::instances_respond_to_selector_available() -> Bool
+pub fn XCTHitchMetric::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
+pub fn XCTHitchMetric::is_subclass_of_class_available() -> Bool
+pub fn[S : @Foundation.ToNSString] XCTHitchMetric::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+pub fn XCTHitchMetric::key_paths_for_values_affecting_value_for_key_available() -> Bool
+pub fn XCTHitchMetric::load() -> Unit raise @Objc2Runtime.CocoaError
+pub fn XCTHitchMetric::load_available() -> Bool
+pub fn XCTHitchMetric::not_equal(Self, Self) -> Bool
+pub fn XCTHitchMetric::output(Self, &Logger) -> Unit
+pub fn XCTHitchMetric::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn XCTHitchMetric::resolve_class_method_available() -> Bool
+pub fn XCTHitchMetric::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
+pub fn XCTHitchMetric::resolve_instance_method_available() -> Bool
+pub fn[S : @Foundation.ToNSString] XCTHitchMetric::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
+pub fn XCTHitchMetric::set_keys_available() -> Bool
+pub fn XCTHitchMetric::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn XCTHitchMetric::set_version_available() -> Bool
+pub fn XCTHitchMetric::static_class() -> @Objc2Runtime.Class?
+pub fn XCTHitchMetric::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
+pub fn XCTHitchMetric::superclass_available() -> Bool
+pub fn XCTHitchMetric::tap(Self, (Self) -> Unit) -> Self
+pub fn XCTHitchMetric::to_string(Self) -> String
+pub fn XCTHitchMetric::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
+pub fn XCTHitchMetric::use_stored_accessor_available() -> Bool
+pub fn XCTHitchMetric::version() -> Int64 raise @Objc2Runtime.CocoaError
+pub fn XCTHitchMetric::version_available() -> Bool
+pub impl Eq for XCTHitchMetric
+pub impl Hash for XCTHitchMetric
+pub impl Show for XCTHitchMetric
+pub impl @Foundation.IsNSObject for XCTHitchMetric
+pub impl @Objc2Runtime.ObjCObject for XCTHitchMetric
+pub impl IsXCTHitchMetric for XCTHitchMetric
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct XCTImageQuality(Int64)
+pub fn XCTImageQuality::compare(Self, Self) -> Int32
+pub fn XCTImageQuality::equal(Self, Self) -> Bool
+pub fn XCTImageQuality::from_raw(Int64) -> Self
+pub fn XCTImageQuality::hash(Self) -> Int32
+pub fn XCTImageQuality::hash_combine(Self, Hasher) -> Unit
+pub fn XCTImageQuality::low() -> Self
+pub fn XCTImageQuality::medium() -> Self
+pub fn XCTImageQuality::not_equal(Self, Self) -> Bool
+pub fn XCTImageQuality::op_ge(Self, Self) -> Bool
+pub fn XCTImageQuality::op_gt(Self, Self) -> Bool
+pub fn XCTImageQuality::op_le(Self, Self) -> Bool
+pub fn XCTImageQuality::op_lt(Self, Self) -> Bool
+pub fn XCTImageQuality::original() -> Self
+pub fn XCTImageQuality::output(Self, &Logger) -> Unit
+pub fn XCTImageQuality::to_raw(Self) -> Int64
+pub fn XCTImageQuality::to_repr(Self) -> @debug.Repr
+pub fn XCTImageQuality::to_string(Self) -> String
+pub impl Show for XCTImageQuality
+pub impl @Objc2Runtime.CEnum for XCTImageQuality
+
+pub struct XCTIssue(@Objc2Runtime.Object)
+pub fn XCTIssue::access_instance_variables_directly() -> Bool
+pub fn XCTIssue::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn XCTIssue::alloc() -> Self
+pub fn XCTIssue::as_nsobject(Self) -> @Foundation.NSObject
+pub fn XCTIssue::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn XCTIssue::as_object(Self) -> @Objc2Runtime.Object
+pub fn XCTIssue::as_xctissue(Self) -> Self
+pub fn XCTIssue::associated_error(Self) -> @Foundation.NSError?
+pub fn XCTIssue::attachments(Self) -> @Foundation.NSArrayOf[XCTAttachment]
+pub fn[S : @Foundation.ToNSString] XCTIssue::automatically_notifies_observers_for_key(S) -> Bool
+pub fn XCTIssue::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn XCTIssue::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] XCTIssue::cast(S) -> Self?
+pub fn XCTIssue::class() -> @Objc2Runtime.Class
+pub fn XCTIssue::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn XCTIssue::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn XCTIssue::compact_description(Self) -> String
+pub fn XCTIssue::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn XCTIssue::debug_description() -> String?
+pub fn XCTIssue::description() -> String?
+pub fn XCTIssue::detailed_description(Self) -> String?
+pub fn XCTIssue::equal(Self, Self) -> Bool
+pub fn XCTIssue::from_object(@Objc2Runtime.Object) -> Self
+pub fn XCTIssue::hash() -> UInt64
+pub fn XCTIssue::hash_combine(Self, Hasher) -> Unit
+pub fn[S : @Foundation.ToNSString] XCTIssue::init_with_type(Self, XCTIssueType, compact_description~ : S) -> Self
+pub fn[S : @Foundation.ToNSString] XCTIssue::init_with_type_compact_description_detailed_description(Self, XCTIssueType, S, @Foundation.NSString?, source_code_context~ : XCTSourceCodeContext, associated_error~ : @Foundation.NSError?, attachments~ : @Foundation.NSArrayOf[XCTAttachment]) -> Self
+pub fn[S : @Foundation.ToNSString] XCTIssue::init_with_type_compact_description_detailed_description_source_code_context_associated_error_attachments_severity(Self, XCTIssueType, S, @Foundation.NSString?, XCTSourceCodeContext, @Foundation.NSError?, @Foundation.NSArrayOf[XCTAttachment], XCTIssueSeverity) -> Self
+pub fn[S : @Foundation.ToNSString] XCTIssue::init_with_type_compact_description_severity(Self, XCTIssueType, S, XCTIssueSeverity) -> Self
+pub fn XCTIssue::initialize() -> Unit
+pub fn XCTIssue::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn XCTIssue::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn XCTIssue::is_failure(Self) -> Bool
+pub fn XCTIssue::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] XCTIssue::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn XCTIssue::load() -> Unit
+pub fn[S : @Foundation.ToNSString] XCTIssue::new_with_type(XCTIssueType, compact_description~ : S) -> Self
+pub fn[S : @Foundation.ToNSString] XCTIssue::new_with_type_compact_description_detailed_description(XCTIssueType, S, @Foundation.NSString?, source_code_context~ : XCTSourceCodeContext, associated_error~ : @Foundation.NSError?, attachments~ : @Foundation.NSArrayOf[XCTAttachment]) -> Self
+pub fn[S : @Foundation.ToNSString] XCTIssue::new_with_type_compact_description_detailed_description_source_code_context_associated_error_attachments_severity(XCTIssueType, S, @Foundation.NSString?, XCTSourceCodeContext, @Foundation.NSError?, @Foundation.NSArrayOf[XCTAttachment], XCTIssueSeverity) -> Self
+pub fn[S : @Foundation.ToNSString] XCTIssue::new_with_type_compact_description_severity(XCTIssueType, S, XCTIssueSeverity) -> Self
+pub fn XCTIssue::not_equal(Self, Self) -> Bool
+pub fn XCTIssue::output(Self, &Logger) -> Unit
+pub fn XCTIssue::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn XCTIssue::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] XCTIssue::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn XCTIssue::set_version(Int64) -> Unit
+pub fn XCTIssue::severity(Self) -> XCTIssueSeverity
+pub fn XCTIssue::source_code_context(Self) -> XCTSourceCodeContext
+pub fn XCTIssue::static_class() -> @Objc2Runtime.Class?
+pub fn XCTIssue::superclass() -> @Objc2Runtime.Class
+pub fn XCTIssue::supports_secure_coding() -> Bool
+pub fn XCTIssue::tap(Self, (Self) -> Unit) -> Self
+pub fn XCTIssue::to_string(Self) -> String
+pub fn XCTIssue::type_(Self) -> XCTIssueType
+pub fn XCTIssue::use_stored_accessor() -> Bool
+pub fn XCTIssue::version() -> Int64
+pub impl Eq for XCTIssue
+pub impl Hash for XCTIssue
+pub impl Show for XCTIssue
+pub impl @Foundation.IsNSObject for XCTIssue
+pub impl @Objc2Runtime.ObjCObject for XCTIssue
+pub impl IsXCTIssue for XCTIssue
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct XCTIssueSeverity(Int64)
+pub fn XCTIssueSeverity::compare(Self, Self) -> Int32
+pub fn XCTIssueSeverity::equal(Self, Self) -> Bool
+pub fn XCTIssueSeverity::error() -> Self
+pub fn XCTIssueSeverity::from_raw(Int64) -> Self
+pub fn XCTIssueSeverity::hash(Self) -> Int32
+pub fn XCTIssueSeverity::hash_combine(Self, Hasher) -> Unit
+pub fn XCTIssueSeverity::not_equal(Self, Self) -> Bool
+pub fn XCTIssueSeverity::op_ge(Self, Self) -> Bool
+pub fn XCTIssueSeverity::op_gt(Self, Self) -> Bool
+pub fn XCTIssueSeverity::op_le(Self, Self) -> Bool
+pub fn XCTIssueSeverity::op_lt(Self, Self) -> Bool
+pub fn XCTIssueSeverity::output(Self, &Logger) -> Unit
+pub fn XCTIssueSeverity::to_raw(Self) -> Int64
+pub fn XCTIssueSeverity::to_repr(Self) -> @debug.Repr
+pub fn XCTIssueSeverity::to_string(Self) -> String
+pub fn XCTIssueSeverity::warning() -> Self
+pub impl Show for XCTIssueSeverity
+pub impl @Objc2Runtime.CEnum for XCTIssueSeverity
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct XCTIssueType(Int64)
+pub fn XCTIssueType::assertion_failure() -> Self
+pub fn XCTIssueType::compare(Self, Self) -> Int32
+pub fn XCTIssueType::equal(Self, Self) -> Bool
+pub fn XCTIssueType::from_raw(Int64) -> Self
+pub fn XCTIssueType::hash(Self) -> Int32
+pub fn XCTIssueType::hash_combine(Self, Hasher) -> Unit
+pub fn XCTIssueType::not_equal(Self, Self) -> Bool
+pub fn XCTIssueType::op_ge(Self, Self) -> Bool
+pub fn XCTIssueType::op_gt(Self, Self) -> Bool
+pub fn XCTIssueType::op_le(Self, Self) -> Bool
+pub fn XCTIssueType::op_lt(Self, Self) -> Bool
+pub fn XCTIssueType::output(Self, &Logger) -> Unit
+pub fn XCTIssueType::performance_regression() -> Self
+pub fn XCTIssueType::system() -> Self
+pub fn XCTIssueType::thrown_error() -> Self
+pub fn XCTIssueType::to_raw(Self) -> Int64
+pub fn XCTIssueType::to_repr(Self) -> @debug.Repr
+pub fn XCTIssueType::to_string(Self) -> String
+pub fn XCTIssueType::uncaught_exception() -> Self
+pub fn XCTIssueType::unmatched_expected_failure() -> Self
+pub impl Show for XCTIssueType
+pub impl @Objc2Runtime.CEnum for XCTIssueType
+
+pub struct XCTKVOExpectation(@Objc2Runtime.Object)
+pub fn XCTKVOExpectation::access_instance_variables_directly() -> Bool
+pub fn XCTKVOExpectation::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn XCTKVOExpectation::alloc() -> Self
+pub fn XCTKVOExpectation::as_nsobject(Self) -> @Foundation.NSObject
+pub fn XCTKVOExpectation::as_object(Self) -> @Objc2Runtime.Object
+pub fn XCTKVOExpectation::as_xctestexpectation(Self) -> XCTestExpectation
+pub fn XCTKVOExpectation::as_xctkvoexpectation(Self) -> Self
+pub fn[S : @Foundation.ToNSString] XCTKVOExpectation::automatically_notifies_observers_for_key(S) -> Bool
+pub fn XCTKVOExpectation::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn XCTKVOExpectation::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] XCTKVOExpectation::cast(S) -> Self?
+pub fn XCTKVOExpectation::class() -> @Objc2Runtime.Class
+pub fn XCTKVOExpectation::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn XCTKVOExpectation::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn XCTKVOExpectation::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn XCTKVOExpectation::debug_description() -> String?
+pub fn XCTKVOExpectation::description() -> String?
+pub fn XCTKVOExpectation::equal(Self, Self) -> Bool
+pub fn XCTKVOExpectation::expected_value(Self) -> @Foundation.NSObject?
+pub fn XCTKVOExpectation::from_object(@Objc2Runtime.Object) -> Self
+pub fn XCTKVOExpectation::handler(Self) -> @Objc2Runtime.Block?
+pub fn XCTKVOExpectation::hash() -> UInt64
+pub fn XCTKVOExpectation::hash_combine(Self, Hasher) -> Unit
+pub fn[S : @Foundation.ToNSString] XCTKVOExpectation::init_with_key_path(Self, S, object~ : @Foundation.NSObject, expected_value? : @Foundation.NSObject, options? : @Objc2Runtime.Bitflags[@Foundation.NSKeyValueObservingOptions]) -> Self
+pub fn[S : @Foundation.ToNSString] XCTKVOExpectation::init_with_key_path_object(Self, S, @Foundation.NSObject) -> Self
+pub fn[S : @Foundation.ToNSString] XCTKVOExpectation::init_with_key_path_object_expected_value(Self, S, @Foundation.NSObject, expected_value? : @Foundation.NSObject) -> Self
+pub fn XCTKVOExpectation::initialize() -> Unit
+pub fn XCTKVOExpectation::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn XCTKVOExpectation::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn XCTKVOExpectation::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn XCTKVOExpectation::key_path(Self) -> String
+pub fn[S : @Foundation.ToNSString] XCTKVOExpectation::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn XCTKVOExpectation::load() -> Unit
+pub fn[S : @Foundation.ToNSString] XCTKVOExpectation::new_with_key_path(S, object~ : @Foundation.NSObject, expected_value? : @Foundation.NSObject, options? : @Objc2Runtime.Bitflags[@Foundation.NSKeyValueObservingOptions]) -> Self
+pub fn[S : @Foundation.ToNSString] XCTKVOExpectation::new_with_key_path_object(S, @Foundation.NSObject) -> Self
+pub fn[S : @Foundation.ToNSString] XCTKVOExpectation::new_with_key_path_object_expected_value(S, @Foundation.NSObject, expected_value? : @Foundation.NSObject) -> Self
+pub fn XCTKVOExpectation::not_equal(Self, Self) -> Bool
+pub fn XCTKVOExpectation::observed_object(Self) -> @Foundation.NSObject
+pub fn XCTKVOExpectation::options(Self) -> @Objc2Runtime.Bitflags[@Foundation.NSKeyValueObservingOptions]
+pub fn XCTKVOExpectation::output(Self, &Logger) -> Unit
+pub fn XCTKVOExpectation::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn XCTKVOExpectation::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn XCTKVOExpectation::set_handler(Self, (@Objc2Runtime.Object, @Foundation.NSDictionary) -> Bool) -> Unit
+pub fn XCTKVOExpectation::set_handler_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn[S : @Foundation.ToNSString] XCTKVOExpectation::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn XCTKVOExpectation::set_version(Int64) -> Unit
+pub fn XCTKVOExpectation::static_class() -> @Objc2Runtime.Class?
+pub fn XCTKVOExpectation::superclass() -> @Objc2Runtime.Class
+pub fn XCTKVOExpectation::tap(Self, (Self) -> Unit) -> Self
+pub fn XCTKVOExpectation::to_string(Self) -> String
+pub fn XCTKVOExpectation::use_stored_accessor() -> Bool
+pub fn XCTKVOExpectation::version() -> Int64
+pub impl Eq for XCTKVOExpectation
+pub impl Hash for XCTKVOExpectation
+pub impl Show for XCTKVOExpectation
+pub impl @Foundation.IsNSObject for XCTKVOExpectation
+pub impl @Objc2Runtime.ObjCObject for XCTKVOExpectation
+pub impl IsXCTKVOExpectation for XCTKVOExpectation
+pub impl IsXCTestExpectation for XCTKVOExpectation
+
+pub struct XCTMeasureOptions(@Objc2Runtime.Object)
+pub fn XCTMeasureOptions::access_instance_variables_directly() -> Bool
+pub fn XCTMeasureOptions::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn XCTMeasureOptions::alloc() -> Self
+pub fn XCTMeasureOptions::as_nsobject(Self) -> @Foundation.NSObject
+pub fn XCTMeasureOptions::as_object(Self) -> @Objc2Runtime.Object
+pub fn XCTMeasureOptions::as_xctmeasureoptions(Self) -> Self
+pub fn[S : @Foundation.ToNSString] XCTMeasureOptions::automatically_notifies_observers_for_key(S) -> Bool
+pub fn XCTMeasureOptions::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn XCTMeasureOptions::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] XCTMeasureOptions::cast(S) -> Self?
+pub fn XCTMeasureOptions::class() -> @Objc2Runtime.Class
+pub fn XCTMeasureOptions::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn XCTMeasureOptions::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn XCTMeasureOptions::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn XCTMeasureOptions::debug_description() -> String?
+pub fn XCTMeasureOptions::default_options() -> Self
+pub fn XCTMeasureOptions::description() -> String?
+pub fn XCTMeasureOptions::equal(Self, Self) -> Bool
+pub fn XCTMeasureOptions::from_object(@Objc2Runtime.Object) -> Self
+pub fn XCTMeasureOptions::hash() -> UInt64
+pub fn XCTMeasureOptions::hash_combine(Self, Hasher) -> Unit
+pub fn XCTMeasureOptions::init(Self) -> Self
+pub fn XCTMeasureOptions::initialize() -> Unit
+pub fn XCTMeasureOptions::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn XCTMeasureOptions::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn XCTMeasureOptions::invocation_options(Self) -> @Objc2Runtime.Bitflags[XCTMeasurementInvocationOptions]
+pub fn XCTMeasureOptions::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn XCTMeasureOptions::iteration_count(Self) -> UInt64
+pub fn[S : @Foundation.ToNSString] XCTMeasureOptions::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn XCTMeasureOptions::load() -> Unit
+pub fn XCTMeasureOptions::new() -> Self
+pub fn XCTMeasureOptions::not_equal(Self, Self) -> Bool
+pub fn XCTMeasureOptions::output(Self, &Logger) -> Unit
+pub fn XCTMeasureOptions::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn XCTMeasureOptions::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn XCTMeasureOptions::set_invocation_options(Self, @Objc2Runtime.Bitflags[XCTMeasurementInvocationOptions]) -> Unit
+pub fn XCTMeasureOptions::set_iteration_count(Self, UInt64) -> Unit
+pub fn[S : @Foundation.ToNSString] XCTMeasureOptions::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn XCTMeasureOptions::set_version(Int64) -> Unit
+pub fn XCTMeasureOptions::static_class() -> @Objc2Runtime.Class?
+pub fn XCTMeasureOptions::superclass() -> @Objc2Runtime.Class
+pub fn XCTMeasureOptions::tap(Self, (Self) -> Unit) -> Self
+pub fn XCTMeasureOptions::to_string(Self) -> String
+pub fn XCTMeasureOptions::use_stored_accessor() -> Bool
+pub fn XCTMeasureOptions::version() -> Int64
+pub impl Eq for XCTMeasureOptions
+pub impl Hash for XCTMeasureOptions
+pub impl Show for XCTMeasureOptions
+pub impl @Foundation.IsNSObject for XCTMeasureOptions
+pub impl @Objc2Runtime.ObjCObject for XCTMeasureOptions
+pub impl IsXCTMeasureOptions for XCTMeasureOptions
+
+pub enum XCTMeasurementInvocationOptions {
+}
+pub fn XCTMeasurementInvocationOptions::manually_start() -> @Objc2Runtime.Bitflags[Self]
+pub fn XCTMeasurementInvocationOptions::manually_stop() -> @Objc2Runtime.Bitflags[Self]
+pub fn XCTMeasurementInvocationOptions::none() -> @Objc2Runtime.Bitflags[Self]
+
+pub struct XCTMemoryMetric(@Objc2Runtime.Object)
+pub fn XCTMemoryMetric::access_instance_variables_directly() -> Bool
+pub fn XCTMemoryMetric::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn XCTMemoryMetric::alloc() -> Self
+pub fn XCTMemoryMetric::as_nsobject(Self) -> @Foundation.NSObject
+pub fn XCTMemoryMetric::as_object(Self) -> @Objc2Runtime.Object
+pub fn XCTMemoryMetric::as_xctmemorymetric(Self) -> Self
+pub fn XCTMemoryMetric::as_xctmetric(Self) -> XCTMetric
+pub fn[S : @Foundation.ToNSString] XCTMemoryMetric::automatically_notifies_observers_for_key(S) -> Bool
+pub fn XCTMemoryMetric::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn XCTMemoryMetric::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] XCTMemoryMetric::cast(S) -> Self?
+pub fn XCTMemoryMetric::class() -> @Objc2Runtime.Class
+pub fn XCTMemoryMetric::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn XCTMemoryMetric::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn XCTMemoryMetric::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn XCTMemoryMetric::debug_description() -> String?
+pub fn XCTMemoryMetric::description() -> String?
+pub fn XCTMemoryMetric::equal(Self, Self) -> Bool
+pub fn XCTMemoryMetric::from_object(@Objc2Runtime.Object) -> Self
+pub fn XCTMemoryMetric::hash() -> UInt64
+pub fn XCTMemoryMetric::hash_combine(Self, Hasher) -> Unit
+pub fn XCTMemoryMetric::init(Self) -> Self
+pub fn XCTMemoryMetric::init_with_application(Self, @XCUIAutomation.XCUIApplication) -> Self
+pub fn XCTMemoryMetric::initialize() -> Unit
+pub fn XCTMemoryMetric::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn XCTMemoryMetric::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn XCTMemoryMetric::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] XCTMemoryMetric::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn XCTMemoryMetric::load() -> Unit
+pub fn XCTMemoryMetric::new() -> Self
+pub fn XCTMemoryMetric::new_with_application(@XCUIAutomation.XCUIApplication) -> Self
+pub fn XCTMemoryMetric::not_equal(Self, Self) -> Bool
+pub fn XCTMemoryMetric::output(Self, &Logger) -> Unit
+pub fn XCTMemoryMetric::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn XCTMemoryMetric::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] XCTMemoryMetric::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn XCTMemoryMetric::set_version(Int64) -> Unit
+pub fn XCTMemoryMetric::static_class() -> @Objc2Runtime.Class?
+pub fn XCTMemoryMetric::superclass() -> @Objc2Runtime.Class
+pub fn XCTMemoryMetric::tap(Self, (Self) -> Unit) -> Self
+pub fn XCTMemoryMetric::to_string(Self) -> String
+pub fn XCTMemoryMetric::use_stored_accessor() -> Bool
+pub fn XCTMemoryMetric::version() -> Int64
+pub impl Eq for XCTMemoryMetric
+pub impl Hash for XCTMemoryMetric
+pub impl Show for XCTMemoryMetric
+pub impl @Foundation.IsNSObject for XCTMemoryMetric
+pub impl @Objc2Runtime.ObjCObject for XCTMemoryMetric
+pub impl IsXCTMemoryMetric for XCTMemoryMetric
+
+pub struct XCTMetric(@Objc2Runtime.Object)
+pub fn XCTMetric::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn XCTMetric::as_object(Self) -> @Objc2Runtime.Object
+pub fn XCTMetric::as_xctmetric(Self) -> Self
+pub fn[S : @Objc2Runtime.ObjCObject] XCTMetric::cast(S) -> Self?
+pub fn XCTMetric::did_stop_measuring(Self) -> Unit
+pub fn XCTMetric::equal(Self, Self) -> Bool
+pub fn XCTMetric::from_object(@Objc2Runtime.Object) -> Self
+pub fn XCTMetric::hash(Self) -> Int32
+pub fn XCTMetric::hash_combine(Self, Hasher) -> Unit
+pub fn XCTMetric::not_equal(Self, Self) -> Bool
+pub fn XCTMetric::on_did_stop_measuring(@Objc2Runtime.ClassDecl, (Self) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn XCTMetric::on_report_measurements_from_start_time(@Objc2Runtime.ClassDecl, (Self, XCTPerformanceMeasurementTimestamp, XCTPerformanceMeasurementTimestamp, @Objc2Runtime.Ptr) -> @Foundation.NSArray?) -> @Objc2Runtime.ClassDecl
+pub fn XCTMetric::on_will_begin_measuring(@Objc2Runtime.ClassDecl, (Self) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn XCTMetric::output(Self, &Logger) -> Unit
+pub fn XCTMetric::report_measurements_from_start_time(Self, XCTPerformanceMeasurementTimestamp, to_end_time~ : XCTPerformanceMeasurementTimestamp) -> @Foundation.NSArrayOf[XCTPerformanceMeasurement] raise @Objc2Runtime.CocoaError
+pub fn XCTMetric::static_class() -> @Objc2Runtime.Class?
+pub fn XCTMetric::tap(Self, (Self) -> Unit) -> Self
+pub fn XCTMetric::to_string(Self) -> String
+pub fn XCTMetric::will_begin_measuring(Self) -> Unit
+pub impl Eq for XCTMetric
+pub impl Hash for XCTMetric
+pub impl Show for XCTMetric
+pub impl @Objc2Runtime.ObjCObject for XCTMetric
+pub impl IsXCTMetric for XCTMetric
+
+pub struct XCTMutableIssue(@Objc2Runtime.Object)
+pub fn XCTMutableIssue::access_instance_variables_directly() -> Bool
+pub fn XCTMutableIssue::add_attachment(Self, XCTAttachment) -> Unit
+pub fn XCTMutableIssue::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn XCTMutableIssue::alloc() -> Self
+pub fn XCTMutableIssue::as_nsobject(Self) -> @Foundation.NSObject
+pub fn XCTMutableIssue::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn XCTMutableIssue::as_object(Self) -> @Objc2Runtime.Object
+pub fn XCTMutableIssue::as_xctissue(Self) -> XCTIssue
+pub fn XCTMutableIssue::as_xctmutableissue(Self) -> Self
+pub fn XCTMutableIssue::associated_error(Self) -> @Foundation.NSError?
+pub fn XCTMutableIssue::attachments(Self) -> @Foundation.NSArrayOf[XCTAttachment]
+pub fn[S : @Foundation.ToNSString] XCTMutableIssue::automatically_notifies_observers_for_key(S) -> Bool
+pub fn XCTMutableIssue::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn XCTMutableIssue::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] XCTMutableIssue::cast(S) -> Self?
+pub fn XCTMutableIssue::class() -> @Objc2Runtime.Class
+pub fn XCTMutableIssue::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn XCTMutableIssue::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn XCTMutableIssue::compact_description(Self) -> String
+pub fn XCTMutableIssue::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn XCTMutableIssue::debug_description() -> String?
+pub fn XCTMutableIssue::description() -> String?
+pub fn XCTMutableIssue::detailed_description(Self) -> String?
+pub fn XCTMutableIssue::equal(Self, Self) -> Bool
+pub fn XCTMutableIssue::from_object(@Objc2Runtime.Object) -> Self
+pub fn XCTMutableIssue::hash() -> UInt64
+pub fn XCTMutableIssue::hash_combine(Self, Hasher) -> Unit
+pub fn XCTMutableIssue::init(Self) -> Self
+pub fn[S : @Foundation.ToNSString] XCTMutableIssue::init_with_type(Self, XCTIssueType, compact_description~ : S) -> Self
+pub fn[S : @Foundation.ToNSString] XCTMutableIssue::init_with_type_compact_description_detailed_description(Self, XCTIssueType, S, @Foundation.NSString?, source_code_context~ : XCTSourceCodeContext, associated_error~ : @Foundation.NSError?, attachments~ : @Foundation.NSArrayOf[XCTAttachment]) -> Self
+pub fn[S : @Foundation.ToNSString] XCTMutableIssue::init_with_type_compact_description_detailed_description_source_code_context_associated_error_attachments_severity(Self, XCTIssueType, S, @Foundation.NSString?, XCTSourceCodeContext, @Foundation.NSError?, @Foundation.NSArrayOf[XCTAttachment], XCTIssueSeverity) -> Self
+pub fn[S : @Foundation.ToNSString] XCTMutableIssue::init_with_type_compact_description_severity(Self, XCTIssueType, S, XCTIssueSeverity) -> Self
+pub fn XCTMutableIssue::initialize() -> Unit
+pub fn XCTMutableIssue::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn XCTMutableIssue::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn XCTMutableIssue::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] XCTMutableIssue::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn XCTMutableIssue::load() -> Unit
+pub fn XCTMutableIssue::new() -> Self
+pub fn[S : @Foundation.ToNSString] XCTMutableIssue::new_with_type(XCTIssueType, compact_description~ : S) -> Self
+pub fn[S : @Foundation.ToNSString] XCTMutableIssue::new_with_type_compact_description_detailed_description(XCTIssueType, S, @Foundation.NSString?, source_code_context~ : XCTSourceCodeContext, associated_error~ : @Foundation.NSError?, attachments~ : @Foundation.NSArrayOf[XCTAttachment]) -> Self
+pub fn[S : @Foundation.ToNSString] XCTMutableIssue::new_with_type_compact_description_detailed_description_source_code_context_associated_error_attachments_severity(XCTIssueType, S, @Foundation.NSString?, XCTSourceCodeContext, @Foundation.NSError?, @Foundation.NSArrayOf[XCTAttachment], XCTIssueSeverity) -> Self
+pub fn[S : @Foundation.ToNSString] XCTMutableIssue::new_with_type_compact_description_severity(XCTIssueType, S, XCTIssueSeverity) -> Self
+pub fn XCTMutableIssue::not_equal(Self, Self) -> Bool
+pub fn XCTMutableIssue::output(Self, &Logger) -> Unit
+pub fn XCTMutableIssue::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn XCTMutableIssue::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn XCTMutableIssue::set_associated_error(Self, @Foundation.NSError?) -> Unit
+pub fn XCTMutableIssue::set_attachments(Self, @Foundation.NSArrayOf[XCTAttachment]) -> Unit
+pub fn[S : @Foundation.ToNSString] XCTMutableIssue::set_compact_description(Self, S) -> Unit
+pub fn XCTMutableIssue::set_detailed_description(Self, @Foundation.NSString?) -> Unit
+pub fn[S : @Foundation.ToNSString] XCTMutableIssue::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn XCTMutableIssue::set_severity(Self, XCTIssueSeverity) -> Unit
+pub fn XCTMutableIssue::set_source_code_context(Self, XCTSourceCodeContext) -> Unit
+pub fn XCTMutableIssue::set_type(Self, XCTIssueType) -> Unit
+pub fn XCTMutableIssue::set_version(Int64) -> Unit
+pub fn XCTMutableIssue::severity(Self) -> XCTIssueSeverity
+pub fn XCTMutableIssue::source_code_context(Self) -> XCTSourceCodeContext
+pub fn XCTMutableIssue::static_class() -> @Objc2Runtime.Class?
+pub fn XCTMutableIssue::superclass() -> @Objc2Runtime.Class
+pub fn XCTMutableIssue::supports_secure_coding() -> Bool
+pub fn XCTMutableIssue::tap(Self, (Self) -> Unit) -> Self
+pub fn XCTMutableIssue::to_string(Self) -> String
+pub fn XCTMutableIssue::type_(Self) -> XCTIssueType
+pub fn XCTMutableIssue::use_stored_accessor() -> Bool
+pub fn XCTMutableIssue::version() -> Int64
+pub impl Eq for XCTMutableIssue
+pub impl Hash for XCTMutableIssue
+pub impl Show for XCTMutableIssue
+pub impl @Foundation.IsNSObject for XCTMutableIssue
+pub impl @Objc2Runtime.ObjCObject for XCTMutableIssue
+pub impl IsXCTIssue for XCTMutableIssue
+pub impl IsXCTMutableIssue for XCTMutableIssue
+
+pub struct XCTNSNotificationExpectation(@Objc2Runtime.Object)
+pub fn XCTNSNotificationExpectation::access_instance_variables_directly() -> Bool
+pub fn XCTNSNotificationExpectation::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn XCTNSNotificationExpectation::alloc() -> Self
+pub fn XCTNSNotificationExpectation::as_nsobject(Self) -> @Foundation.NSObject
+pub fn XCTNSNotificationExpectation::as_object(Self) -> @Objc2Runtime.Object
+pub fn XCTNSNotificationExpectation::as_xctestexpectation(Self) -> XCTestExpectation
+pub fn XCTNSNotificationExpectation::as_xctnsnotificationexpectation(Self) -> Self
+pub fn[S : @Foundation.ToNSString] XCTNSNotificationExpectation::automatically_notifies_observers_for_key(S) -> Bool
+pub fn XCTNSNotificationExpectation::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn XCTNSNotificationExpectation::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] XCTNSNotificationExpectation::cast(S) -> Self?
+pub fn XCTNSNotificationExpectation::class() -> @Objc2Runtime.Class
+pub fn XCTNSNotificationExpectation::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn XCTNSNotificationExpectation::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn XCTNSNotificationExpectation::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn XCTNSNotificationExpectation::debug_description() -> String?
+pub fn XCTNSNotificationExpectation::description() -> String?
+pub fn XCTNSNotificationExpectation::equal(Self, Self) -> Bool
+pub fn XCTNSNotificationExpectation::from_object(@Objc2Runtime.Object) -> Self
+pub fn XCTNSNotificationExpectation::handler(Self) -> @Objc2Runtime.Block?
+pub fn XCTNSNotificationExpectation::hash() -> UInt64
+pub fn XCTNSNotificationExpectation::hash_combine(Self, Hasher) -> Unit
+pub fn[S : @Foundation.ToNSString] XCTNSNotificationExpectation::init_with_name(Self, S) -> Self
+pub fn[S : @Foundation.ToNSString] XCTNSNotificationExpectation::init_with_name_object(Self, S, object? : @Foundation.NSObject) -> Self
+pub fn[S : @Foundation.ToNSString] XCTNSNotificationExpectation::init_with_name_object_notification_center(Self, S, @Foundation.NSObject?, @Foundation.NSNotificationCenter) -> Self
+pub fn XCTNSNotificationExpectation::initialize() -> Unit
+pub fn XCTNSNotificationExpectation::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn XCTNSNotificationExpectation::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn XCTNSNotificationExpectation::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] XCTNSNotificationExpectation::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn XCTNSNotificationExpectation::load() -> Unit
+pub fn[S : @Foundation.ToNSString] XCTNSNotificationExpectation::new_with_name(S) -> Self
+pub fn[S : @Foundation.ToNSString] XCTNSNotificationExpectation::new_with_name_object(S, object? : @Foundation.NSObject) -> Self
+pub fn[S : @Foundation.ToNSString] XCTNSNotificationExpectation::new_with_name_object_notification_center(S, @Foundation.NSObject?, @Foundation.NSNotificationCenter) -> Self
+pub fn XCTNSNotificationExpectation::not_equal(Self, Self) -> Bool
+pub fn XCTNSNotificationExpectation::notification_center(Self) -> @Foundation.NSNotificationCenter
+pub fn XCTNSNotificationExpectation::notification_name(Self) -> String
+pub fn XCTNSNotificationExpectation::observed_object(Self) -> @Foundation.NSObject?
+pub fn XCTNSNotificationExpectation::output(Self, &Logger) -> Unit
+pub fn XCTNSNotificationExpectation::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn XCTNSNotificationExpectation::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn XCTNSNotificationExpectation::set_handler(Self, (@Foundation.NSNotification) -> Bool) -> Unit
+pub fn XCTNSNotificationExpectation::set_handler_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn[S : @Foundation.ToNSString] XCTNSNotificationExpectation::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn XCTNSNotificationExpectation::set_version(Int64) -> Unit
+pub fn XCTNSNotificationExpectation::static_class() -> @Objc2Runtime.Class?
+pub fn XCTNSNotificationExpectation::superclass() -> @Objc2Runtime.Class
+pub fn XCTNSNotificationExpectation::tap(Self, (Self) -> Unit) -> Self
+pub fn XCTNSNotificationExpectation::to_string(Self) -> String
+pub fn XCTNSNotificationExpectation::use_stored_accessor() -> Bool
+pub fn XCTNSNotificationExpectation::version() -> Int64
+pub impl Eq for XCTNSNotificationExpectation
+pub impl Hash for XCTNSNotificationExpectation
+pub impl Show for XCTNSNotificationExpectation
+pub impl @Foundation.IsNSObject for XCTNSNotificationExpectation
+pub impl @Objc2Runtime.ObjCObject for XCTNSNotificationExpectation
+pub impl IsXCTNSNotificationExpectation for XCTNSNotificationExpectation
+pub impl IsXCTestExpectation for XCTNSNotificationExpectation
+
+pub struct XCTNSPredicateExpectation(@Objc2Runtime.Object)
+pub fn XCTNSPredicateExpectation::access_instance_variables_directly() -> Bool
+pub fn XCTNSPredicateExpectation::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn XCTNSPredicateExpectation::alloc() -> Self
+pub fn XCTNSPredicateExpectation::as_nsobject(Self) -> @Foundation.NSObject
+pub fn XCTNSPredicateExpectation::as_object(Self) -> @Objc2Runtime.Object
+pub fn XCTNSPredicateExpectation::as_xctestexpectation(Self) -> XCTestExpectation
+pub fn XCTNSPredicateExpectation::as_xctnspredicateexpectation(Self) -> Self
+pub fn[S : @Foundation.ToNSString] XCTNSPredicateExpectation::automatically_notifies_observers_for_key(S) -> Bool
+pub fn XCTNSPredicateExpectation::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn XCTNSPredicateExpectation::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] XCTNSPredicateExpectation::cast(S) -> Self?
+pub fn XCTNSPredicateExpectation::class() -> @Objc2Runtime.Class
+pub fn XCTNSPredicateExpectation::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn XCTNSPredicateExpectation::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn XCTNSPredicateExpectation::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn XCTNSPredicateExpectation::debug_description() -> String?
+pub fn XCTNSPredicateExpectation::description() -> String?
+pub fn XCTNSPredicateExpectation::equal(Self, Self) -> Bool
+pub fn XCTNSPredicateExpectation::from_object(@Objc2Runtime.Object) -> Self
+pub fn XCTNSPredicateExpectation::handler(Self) -> @Objc2Runtime.Block?
+pub fn XCTNSPredicateExpectation::hash() -> UInt64
+pub fn XCTNSPredicateExpectation::hash_combine(Self, Hasher) -> Unit
+pub fn XCTNSPredicateExpectation::init_with_predicate(Self, @Foundation.NSPredicate, object? : @Foundation.NSObject) -> Self
+pub fn XCTNSPredicateExpectation::initialize() -> Unit
+pub fn XCTNSPredicateExpectation::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn XCTNSPredicateExpectation::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn XCTNSPredicateExpectation::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] XCTNSPredicateExpectation::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn XCTNSPredicateExpectation::load() -> Unit
+pub fn XCTNSPredicateExpectation::new_with_predicate(@Foundation.NSPredicate, object? : @Foundation.NSObject) -> Self
+pub fn XCTNSPredicateExpectation::not_equal(Self, Self) -> Bool
+pub fn XCTNSPredicateExpectation::object(Self) -> @Foundation.NSObject?
+pub fn XCTNSPredicateExpectation::output(Self, &Logger) -> Unit
+pub fn XCTNSPredicateExpectation::predicate(Self) -> @Foundation.NSPredicate
+pub fn XCTNSPredicateExpectation::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn XCTNSPredicateExpectation::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn XCTNSPredicateExpectation::set_handler(Self, () -> Bool) -> Unit
+pub fn XCTNSPredicateExpectation::set_handler_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn[S : @Foundation.ToNSString] XCTNSPredicateExpectation::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn XCTNSPredicateExpectation::set_version(Int64) -> Unit
+pub fn XCTNSPredicateExpectation::static_class() -> @Objc2Runtime.Class?
+pub fn XCTNSPredicateExpectation::superclass() -> @Objc2Runtime.Class
+pub fn XCTNSPredicateExpectation::tap(Self, (Self) -> Unit) -> Self
+pub fn XCTNSPredicateExpectation::to_string(Self) -> String
+pub fn XCTNSPredicateExpectation::use_stored_accessor() -> Bool
+pub fn XCTNSPredicateExpectation::version() -> Int64
+pub impl Eq for XCTNSPredicateExpectation
+pub impl Hash for XCTNSPredicateExpectation
+pub impl Show for XCTNSPredicateExpectation
+pub impl @Foundation.IsNSObject for XCTNSPredicateExpectation
+pub impl @Objc2Runtime.ObjCObject for XCTNSPredicateExpectation
+pub impl IsXCTNSPredicateExpectation for XCTNSPredicateExpectation
+pub impl IsXCTestExpectation for XCTNSPredicateExpectation
+
+pub struct XCTOSSignpostMetric(@Objc2Runtime.Object)
+pub fn XCTOSSignpostMetric::access_instance_variables_directly() -> Bool
+pub fn XCTOSSignpostMetric::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn XCTOSSignpostMetric::alloc() -> Self
+pub fn XCTOSSignpostMetric::application_launch_metric() -> Self
+pub fn XCTOSSignpostMetric::as_nsobject(Self) -> @Foundation.NSObject
+pub fn XCTOSSignpostMetric::as_object(Self) -> @Objc2Runtime.Object
+pub fn XCTOSSignpostMetric::as_xctmetric(Self) -> XCTMetric
+pub fn XCTOSSignpostMetric::as_xctossignpostmetric(Self) -> Self
+pub fn[S : @Foundation.ToNSString] XCTOSSignpostMetric::automatically_notifies_observers_for_key(S) -> Bool
+pub fn XCTOSSignpostMetric::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn XCTOSSignpostMetric::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] XCTOSSignpostMetric::cast(S) -> Self?
+pub fn XCTOSSignpostMetric::class() -> @Objc2Runtime.Class
+pub fn XCTOSSignpostMetric::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn XCTOSSignpostMetric::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn XCTOSSignpostMetric::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn XCTOSSignpostMetric::custom_navigation_transition_metric() -> XCTMetric
+pub fn XCTOSSignpostMetric::debug_description() -> String?
+pub fn XCTOSSignpostMetric::description() -> String?
+pub fn XCTOSSignpostMetric::equal(Self, Self) -> Bool
+pub fn XCTOSSignpostMetric::from_object(@Objc2Runtime.Object) -> Self
+pub fn XCTOSSignpostMetric::hash() -> UInt64
+pub fn XCTOSSignpostMetric::hash_combine(Self, Hasher) -> Unit
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString, S3 : @Foundation.ToNSString] XCTOSSignpostMetric::init_with_subsystem(Self, S, category~ : S2, name~ : S3) -> Self
+pub fn XCTOSSignpostMetric::initialize() -> Unit
+pub fn XCTOSSignpostMetric::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn XCTOSSignpostMetric::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn XCTOSSignpostMetric::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] XCTOSSignpostMetric::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn XCTOSSignpostMetric::load() -> Unit
+pub fn XCTOSSignpostMetric::navigation_transition_metric() -> XCTMetric
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString, S3 : @Foundation.ToNSString] XCTOSSignpostMetric::new_with_subsystem(S, category~ : S2, name~ : S3) -> Self
+pub fn XCTOSSignpostMetric::not_equal(Self, Self) -> Bool
+pub fn XCTOSSignpostMetric::output(Self, &Logger) -> Unit
+pub fn XCTOSSignpostMetric::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn XCTOSSignpostMetric::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn XCTOSSignpostMetric::scroll_deceleration_metric() -> XCTMetric
+pub fn XCTOSSignpostMetric::scroll_dragging_metric() -> XCTMetric
+pub fn XCTOSSignpostMetric::scrolling_and_deceleration_metric() -> XCTMetric
+pub fn[S : @Foundation.ToNSString] XCTOSSignpostMetric::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn XCTOSSignpostMetric::set_version(Int64) -> Unit
+pub fn XCTOSSignpostMetric::static_class() -> @Objc2Runtime.Class?
+pub fn XCTOSSignpostMetric::superclass() -> @Objc2Runtime.Class
+pub fn XCTOSSignpostMetric::tap(Self, (Self) -> Unit) -> Self
+pub fn XCTOSSignpostMetric::to_string(Self) -> String
+pub fn XCTOSSignpostMetric::use_stored_accessor() -> Bool
+pub fn XCTOSSignpostMetric::version() -> Int64
+pub impl Eq for XCTOSSignpostMetric
+pub impl Hash for XCTOSSignpostMetric
+pub impl Show for XCTOSSignpostMetric
+pub impl @Foundation.IsNSObject for XCTOSSignpostMetric
+pub impl @Objc2Runtime.ObjCObject for XCTOSSignpostMetric
+pub impl IsXCTOSSignpostMetric for XCTOSSignpostMetric
+
+pub struct XCTPerformanceMeasurement(@Objc2Runtime.Object)
+pub fn XCTPerformanceMeasurement::access_instance_variables_directly() -> Bool
+pub fn XCTPerformanceMeasurement::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn XCTPerformanceMeasurement::alloc() -> Self
+pub fn XCTPerformanceMeasurement::as_nsobject(Self) -> @Foundation.NSObject
+pub fn XCTPerformanceMeasurement::as_object(Self) -> @Objc2Runtime.Object
+pub fn XCTPerformanceMeasurement::as_xctperformancemeasurement(Self) -> Self
+pub fn[S : @Foundation.ToNSString] XCTPerformanceMeasurement::automatically_notifies_observers_for_key(S) -> Bool
+pub fn XCTPerformanceMeasurement::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn XCTPerformanceMeasurement::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] XCTPerformanceMeasurement::cast(S) -> Self?
+pub fn XCTPerformanceMeasurement::class() -> @Objc2Runtime.Class
+pub fn XCTPerformanceMeasurement::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn XCTPerformanceMeasurement::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn XCTPerformanceMeasurement::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn XCTPerformanceMeasurement::debug_description() -> String?
+pub fn XCTPerformanceMeasurement::description() -> String?
+pub fn XCTPerformanceMeasurement::display_name(Self) -> String
+pub fn XCTPerformanceMeasurement::double_value(Self) -> Double
+pub fn XCTPerformanceMeasurement::equal(Self, Self) -> Bool
+pub fn XCTPerformanceMeasurement::from_object(@Objc2Runtime.Object) -> Self
+pub fn XCTPerformanceMeasurement::hash() -> UInt64
+pub fn XCTPerformanceMeasurement::hash_combine(Self, Hasher) -> Unit
+pub fn XCTPerformanceMeasurement::identifier(Self) -> String
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] XCTPerformanceMeasurement::init_with_identifier(Self, S, display_name~ : S2, value~ : @Foundation.NSMeasurement) -> Self
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString, S3 : @Foundation.ToNSString] XCTPerformanceMeasurement::init_with_identifier_display_name_double_value(Self, S, S2, Double, unit_symbol~ : S3) -> Self
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString, S3 : @Foundation.ToNSString] XCTPerformanceMeasurement::init_with_identifier_display_name_double_value_unit_symbol_polarity(Self, S, S2, Double, S3, XCTPerformanceMeasurementPolarity) -> Self
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] XCTPerformanceMeasurement::init_with_identifier_display_name_value_polarity(Self, S, S2, @Foundation.NSMeasurement, XCTPerformanceMeasurementPolarity) -> Self
+pub fn XCTPerformanceMeasurement::initialize() -> Unit
+pub fn XCTPerformanceMeasurement::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn XCTPerformanceMeasurement::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn XCTPerformanceMeasurement::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] XCTPerformanceMeasurement::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn XCTPerformanceMeasurement::load() -> Unit
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] XCTPerformanceMeasurement::new_with_identifier(S, display_name~ : S2, value~ : @Foundation.NSMeasurement) -> Self
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString, S3 : @Foundation.ToNSString] XCTPerformanceMeasurement::new_with_identifier_display_name_double_value(S, S2, Double, unit_symbol~ : S3) -> Self
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString, S3 : @Foundation.ToNSString] XCTPerformanceMeasurement::new_with_identifier_display_name_double_value_unit_symbol_polarity(S, S2, Double, S3, XCTPerformanceMeasurementPolarity) -> Self
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] XCTPerformanceMeasurement::new_with_identifier_display_name_value_polarity(S, S2, @Foundation.NSMeasurement, XCTPerformanceMeasurementPolarity) -> Self
+pub fn XCTPerformanceMeasurement::not_equal(Self, Self) -> Bool
+pub fn XCTPerformanceMeasurement::output(Self, &Logger) -> Unit
+pub fn XCTPerformanceMeasurement::polarity(Self) -> XCTPerformanceMeasurementPolarity
+pub fn XCTPerformanceMeasurement::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn XCTPerformanceMeasurement::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] XCTPerformanceMeasurement::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn XCTPerformanceMeasurement::set_version(Int64) -> Unit
+pub fn XCTPerformanceMeasurement::static_class() -> @Objc2Runtime.Class?
+pub fn XCTPerformanceMeasurement::superclass() -> @Objc2Runtime.Class
+pub fn XCTPerformanceMeasurement::tap(Self, (Self) -> Unit) -> Self
+pub fn XCTPerformanceMeasurement::to_string(Self) -> String
+pub fn XCTPerformanceMeasurement::unit_symbol(Self) -> String
+pub fn XCTPerformanceMeasurement::use_stored_accessor() -> Bool
+pub fn XCTPerformanceMeasurement::value(Self) -> @Foundation.NSMeasurement
+pub fn XCTPerformanceMeasurement::version() -> Int64
+pub impl Eq for XCTPerformanceMeasurement
+pub impl Hash for XCTPerformanceMeasurement
+pub impl Show for XCTPerformanceMeasurement
+pub impl @Foundation.IsNSObject for XCTPerformanceMeasurement
+pub impl @Objc2Runtime.ObjCObject for XCTPerformanceMeasurement
+pub impl IsXCTPerformanceMeasurement for XCTPerformanceMeasurement
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct XCTPerformanceMeasurementPolarity(Int64)
+pub fn XCTPerformanceMeasurementPolarity::compare(Self, Self) -> Int32
+pub fn XCTPerformanceMeasurementPolarity::equal(Self, Self) -> Bool
+pub fn XCTPerformanceMeasurementPolarity::from_raw(Int64) -> Self
+pub fn XCTPerformanceMeasurementPolarity::hash(Self) -> Int32
+pub fn XCTPerformanceMeasurementPolarity::hash_combine(Self, Hasher) -> Unit
+pub fn XCTPerformanceMeasurementPolarity::not_equal(Self, Self) -> Bool
+pub fn XCTPerformanceMeasurementPolarity::op_ge(Self, Self) -> Bool
+pub fn XCTPerformanceMeasurementPolarity::op_gt(Self, Self) -> Bool
+pub fn XCTPerformanceMeasurementPolarity::op_le(Self, Self) -> Bool
+pub fn XCTPerformanceMeasurementPolarity::op_lt(Self, Self) -> Bool
+pub fn XCTPerformanceMeasurementPolarity::output(Self, &Logger) -> Unit
+pub fn XCTPerformanceMeasurementPolarity::prefers_larger() -> Self
+pub fn XCTPerformanceMeasurementPolarity::prefers_smaller() -> Self
+pub fn XCTPerformanceMeasurementPolarity::to_raw(Self) -> Int64
+pub fn XCTPerformanceMeasurementPolarity::to_repr(Self) -> @debug.Repr
+pub fn XCTPerformanceMeasurementPolarity::to_string(Self) -> String
+pub fn XCTPerformanceMeasurementPolarity::unspecified() -> Self
+pub impl Show for XCTPerformanceMeasurementPolarity
+pub impl @Objc2Runtime.CEnum for XCTPerformanceMeasurementPolarity
+
+pub struct XCTPerformanceMeasurementTimestamp(@Objc2Runtime.Object)
+pub fn XCTPerformanceMeasurementTimestamp::absolute_time(Self) -> UInt64
+pub fn XCTPerformanceMeasurementTimestamp::absolute_time_nano_seconds(Self) -> UInt64
+pub fn XCTPerformanceMeasurementTimestamp::access_instance_variables_directly() -> Bool
+pub fn XCTPerformanceMeasurementTimestamp::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn XCTPerformanceMeasurementTimestamp::alloc() -> Self
+pub fn XCTPerformanceMeasurementTimestamp::as_nsobject(Self) -> @Foundation.NSObject
+pub fn XCTPerformanceMeasurementTimestamp::as_object(Self) -> @Objc2Runtime.Object
+pub fn XCTPerformanceMeasurementTimestamp::as_xctperformancemeasurementtimestamp(Self) -> Self
+pub fn[S : @Foundation.ToNSString] XCTPerformanceMeasurementTimestamp::automatically_notifies_observers_for_key(S) -> Bool
+pub fn XCTPerformanceMeasurementTimestamp::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn XCTPerformanceMeasurementTimestamp::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] XCTPerformanceMeasurementTimestamp::cast(S) -> Self?
+pub fn XCTPerformanceMeasurementTimestamp::class() -> @Objc2Runtime.Class
+pub fn XCTPerformanceMeasurementTimestamp::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn XCTPerformanceMeasurementTimestamp::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn XCTPerformanceMeasurementTimestamp::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn XCTPerformanceMeasurementTimestamp::date(Self) -> @Foundation.NSDate
+pub fn XCTPerformanceMeasurementTimestamp::debug_description() -> String?
+pub fn XCTPerformanceMeasurementTimestamp::description() -> String?
+pub fn XCTPerformanceMeasurementTimestamp::equal(Self, Self) -> Bool
+pub fn XCTPerformanceMeasurementTimestamp::from_object(@Objc2Runtime.Object) -> Self
+pub fn XCTPerformanceMeasurementTimestamp::hash() -> UInt64
+pub fn XCTPerformanceMeasurementTimestamp::hash_combine(Self, Hasher) -> Unit
+pub fn XCTPerformanceMeasurementTimestamp::init(Self) -> Self
+pub fn XCTPerformanceMeasurementTimestamp::init_with_absolute_time(Self, UInt64, date~ : @Foundation.NSDate) -> Self
+pub fn XCTPerformanceMeasurementTimestamp::initialize() -> Unit
+pub fn XCTPerformanceMeasurementTimestamp::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn XCTPerformanceMeasurementTimestamp::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn XCTPerformanceMeasurementTimestamp::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] XCTPerformanceMeasurementTimestamp::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn XCTPerformanceMeasurementTimestamp::load() -> Unit
+pub fn XCTPerformanceMeasurementTimestamp::new() -> Self
+pub fn XCTPerformanceMeasurementTimestamp::new_with_absolute_time(UInt64, date~ : @Foundation.NSDate) -> Self
+pub fn XCTPerformanceMeasurementTimestamp::not_equal(Self, Self) -> Bool
+pub fn XCTPerformanceMeasurementTimestamp::output(Self, &Logger) -> Unit
+pub fn XCTPerformanceMeasurementTimestamp::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn XCTPerformanceMeasurementTimestamp::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] XCTPerformanceMeasurementTimestamp::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn XCTPerformanceMeasurementTimestamp::set_version(Int64) -> Unit
+pub fn XCTPerformanceMeasurementTimestamp::static_class() -> @Objc2Runtime.Class?
+pub fn XCTPerformanceMeasurementTimestamp::superclass() -> @Objc2Runtime.Class
+pub fn XCTPerformanceMeasurementTimestamp::tap(Self, (Self) -> Unit) -> Self
+pub fn XCTPerformanceMeasurementTimestamp::to_string(Self) -> String
+pub fn XCTPerformanceMeasurementTimestamp::use_stored_accessor() -> Bool
+pub fn XCTPerformanceMeasurementTimestamp::version() -> Int64
+pub impl Eq for XCTPerformanceMeasurementTimestamp
+pub impl Hash for XCTPerformanceMeasurementTimestamp
+pub impl Show for XCTPerformanceMeasurementTimestamp
+pub impl @Foundation.IsNSObject for XCTPerformanceMeasurementTimestamp
+pub impl @Objc2Runtime.ObjCObject for XCTPerformanceMeasurementTimestamp
+pub impl IsXCTPerformanceMeasurementTimestamp for XCTPerformanceMeasurementTimestamp
+
+pub struct XCTSourceCodeContext(@Objc2Runtime.Object)
+pub fn XCTSourceCodeContext::access_instance_variables_directly() -> Bool
+pub fn XCTSourceCodeContext::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn XCTSourceCodeContext::alloc() -> Self
+pub fn XCTSourceCodeContext::as_nsobject(Self) -> @Foundation.NSObject
+pub fn XCTSourceCodeContext::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn XCTSourceCodeContext::as_object(Self) -> @Objc2Runtime.Object
+pub fn XCTSourceCodeContext::as_xctsourcecodecontext(Self) -> Self
+pub fn[S : @Foundation.ToNSString] XCTSourceCodeContext::automatically_notifies_observers_for_key(S) -> Bool
+pub fn XCTSourceCodeContext::call_stack(Self) -> @Foundation.NSArrayOf[XCTSourceCodeFrame]
+pub fn XCTSourceCodeContext::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn XCTSourceCodeContext::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] XCTSourceCodeContext::cast(S) -> Self?
+pub fn XCTSourceCodeContext::class() -> @Objc2Runtime.Class
+pub fn XCTSourceCodeContext::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn XCTSourceCodeContext::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn XCTSourceCodeContext::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn XCTSourceCodeContext::debug_description() -> String?
+pub fn XCTSourceCodeContext::description() -> String?
+pub fn XCTSourceCodeContext::equal(Self, Self) -> Bool
+pub fn XCTSourceCodeContext::from_object(@Objc2Runtime.Object) -> Self
+pub fn XCTSourceCodeContext::hash() -> UInt64
+pub fn XCTSourceCodeContext::hash_combine(Self, Hasher) -> Unit
+pub fn XCTSourceCodeContext::init(Self) -> Self
+pub fn XCTSourceCodeContext::init_with_call_stack(Self, @Foundation.NSArrayOf[XCTSourceCodeFrame], location? : XCTSourceCodeLocation) -> Self
+pub fn XCTSourceCodeContext::init_with_call_stack_addresses(Self, @Foundation.NSArrayOf[@Foundation.NSNumber], location? : XCTSourceCodeLocation) -> Self
+pub fn XCTSourceCodeContext::init_with_location(Self, XCTSourceCodeLocation?) -> Self
+pub fn XCTSourceCodeContext::initialize() -> Unit
+pub fn XCTSourceCodeContext::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn XCTSourceCodeContext::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn XCTSourceCodeContext::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] XCTSourceCodeContext::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn XCTSourceCodeContext::load() -> Unit
+pub fn XCTSourceCodeContext::location(Self) -> XCTSourceCodeLocation?
+pub fn XCTSourceCodeContext::new() -> Self
+pub fn XCTSourceCodeContext::new_with_call_stack(@Foundation.NSArrayOf[XCTSourceCodeFrame], location? : XCTSourceCodeLocation) -> Self
+pub fn XCTSourceCodeContext::new_with_call_stack_addresses(@Foundation.NSArrayOf[@Foundation.NSNumber], location? : XCTSourceCodeLocation) -> Self
+pub fn XCTSourceCodeContext::new_with_location(XCTSourceCodeLocation?) -> Self
+pub fn XCTSourceCodeContext::not_equal(Self, Self) -> Bool
+pub fn XCTSourceCodeContext::output(Self, &Logger) -> Unit
+pub fn XCTSourceCodeContext::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn XCTSourceCodeContext::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] XCTSourceCodeContext::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn XCTSourceCodeContext::set_version(Int64) -> Unit
+pub fn XCTSourceCodeContext::static_class() -> @Objc2Runtime.Class?
+pub fn XCTSourceCodeContext::superclass() -> @Objc2Runtime.Class
+pub fn XCTSourceCodeContext::supports_secure_coding() -> Bool
+pub fn XCTSourceCodeContext::tap(Self, (Self) -> Unit) -> Self
+pub fn XCTSourceCodeContext::to_string(Self) -> String
+pub fn XCTSourceCodeContext::use_stored_accessor() -> Bool
+pub fn XCTSourceCodeContext::version() -> Int64
+pub impl Eq for XCTSourceCodeContext
+pub impl Hash for XCTSourceCodeContext
+pub impl Show for XCTSourceCodeContext
+pub impl @Foundation.IsNSObject for XCTSourceCodeContext
+pub impl @Objc2Runtime.ObjCObject for XCTSourceCodeContext
+pub impl IsXCTSourceCodeContext for XCTSourceCodeContext
+
+pub struct XCTSourceCodeFrame(@Objc2Runtime.Object)
+pub fn XCTSourceCodeFrame::access_instance_variables_directly() -> Bool
+pub fn XCTSourceCodeFrame::address(Self) -> UInt64
+pub fn XCTSourceCodeFrame::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn XCTSourceCodeFrame::alloc() -> Self
+pub fn XCTSourceCodeFrame::as_nsobject(Self) -> @Foundation.NSObject
+pub fn XCTSourceCodeFrame::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn XCTSourceCodeFrame::as_object(Self) -> @Objc2Runtime.Object
+pub fn XCTSourceCodeFrame::as_xctsourcecodeframe(Self) -> Self
+pub fn[S : @Foundation.ToNSString] XCTSourceCodeFrame::automatically_notifies_observers_for_key(S) -> Bool
+pub fn XCTSourceCodeFrame::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn XCTSourceCodeFrame::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] XCTSourceCodeFrame::cast(S) -> Self?
+pub fn XCTSourceCodeFrame::class() -> @Objc2Runtime.Class
+pub fn XCTSourceCodeFrame::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn XCTSourceCodeFrame::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn XCTSourceCodeFrame::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn XCTSourceCodeFrame::debug_description() -> String?
+pub fn XCTSourceCodeFrame::description() -> String?
+pub fn XCTSourceCodeFrame::equal(Self, Self) -> Bool
+pub fn XCTSourceCodeFrame::from_object(@Objc2Runtime.Object) -> Self
+pub fn XCTSourceCodeFrame::hash() -> UInt64
+pub fn XCTSourceCodeFrame::hash_combine(Self, Hasher) -> Unit
+pub fn XCTSourceCodeFrame::init_with_address(Self, UInt64) -> Self
+pub fn XCTSourceCodeFrame::init_with_address_symbol_info(Self, UInt64, symbol_info? : XCTSourceCodeSymbolInfo) -> Self
+pub fn XCTSourceCodeFrame::initialize() -> Unit
+pub fn XCTSourceCodeFrame::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn XCTSourceCodeFrame::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn XCTSourceCodeFrame::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] XCTSourceCodeFrame::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn XCTSourceCodeFrame::load() -> Unit
+pub fn XCTSourceCodeFrame::new_with_address(UInt64) -> Self
+pub fn XCTSourceCodeFrame::new_with_address_symbol_info(UInt64, symbol_info? : XCTSourceCodeSymbolInfo) -> Self
+pub fn XCTSourceCodeFrame::not_equal(Self, Self) -> Bool
+pub fn XCTSourceCodeFrame::output(Self, &Logger) -> Unit
+pub fn XCTSourceCodeFrame::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn XCTSourceCodeFrame::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] XCTSourceCodeFrame::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn XCTSourceCodeFrame::set_version(Int64) -> Unit
+pub fn XCTSourceCodeFrame::static_class() -> @Objc2Runtime.Class?
+pub fn XCTSourceCodeFrame::superclass() -> @Objc2Runtime.Class
+pub fn XCTSourceCodeFrame::supports_secure_coding() -> Bool
+pub fn XCTSourceCodeFrame::symbol_info(Self) -> XCTSourceCodeSymbolInfo?
+pub fn XCTSourceCodeFrame::symbol_info_with(Self) -> XCTSourceCodeSymbolInfo raise @Objc2Runtime.CocoaError
+pub fn XCTSourceCodeFrame::symbolication_error(Self) -> @Foundation.NSError?
+pub fn XCTSourceCodeFrame::tap(Self, (Self) -> Unit) -> Self
+pub fn XCTSourceCodeFrame::to_string(Self) -> String
+pub fn XCTSourceCodeFrame::use_stored_accessor() -> Bool
+pub fn XCTSourceCodeFrame::version() -> Int64
+pub impl Eq for XCTSourceCodeFrame
+pub impl Hash for XCTSourceCodeFrame
+pub impl Show for XCTSourceCodeFrame
+pub impl @Foundation.IsNSObject for XCTSourceCodeFrame
+pub impl @Objc2Runtime.ObjCObject for XCTSourceCodeFrame
+pub impl IsXCTSourceCodeFrame for XCTSourceCodeFrame
+
+pub struct XCTSourceCodeLocation(@Objc2Runtime.Object)
+pub fn XCTSourceCodeLocation::access_instance_variables_directly() -> Bool
+pub fn XCTSourceCodeLocation::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn XCTSourceCodeLocation::alloc() -> Self
+pub fn XCTSourceCodeLocation::as_nsobject(Self) -> @Foundation.NSObject
+pub fn XCTSourceCodeLocation::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn XCTSourceCodeLocation::as_object(Self) -> @Objc2Runtime.Object
+pub fn XCTSourceCodeLocation::as_xctsourcecodelocation(Self) -> Self
+pub fn[S : @Foundation.ToNSString] XCTSourceCodeLocation::automatically_notifies_observers_for_key(S) -> Bool
+pub fn XCTSourceCodeLocation::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn XCTSourceCodeLocation::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] XCTSourceCodeLocation::cast(S) -> Self?
+pub fn XCTSourceCodeLocation::class() -> @Objc2Runtime.Class
+pub fn XCTSourceCodeLocation::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn XCTSourceCodeLocation::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn XCTSourceCodeLocation::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn XCTSourceCodeLocation::debug_description() -> String?
+pub fn XCTSourceCodeLocation::description() -> String?
+pub fn XCTSourceCodeLocation::equal(Self, Self) -> Bool
+pub fn XCTSourceCodeLocation::file_url(Self) -> @Foundation.NSURL
+pub fn XCTSourceCodeLocation::from_object(@Objc2Runtime.Object) -> Self
+pub fn XCTSourceCodeLocation::hash() -> UInt64
+pub fn XCTSourceCodeLocation::hash_combine(Self, Hasher) -> Unit
+pub fn[S : @Foundation.ToNSString] XCTSourceCodeLocation::init_with_file_path(Self, S, line_number~ : Int64) -> Self
+pub fn XCTSourceCodeLocation::init_with_file_url(Self, @Foundation.NSURL, line_number~ : Int64) -> Self
+pub fn XCTSourceCodeLocation::initialize() -> Unit
+pub fn XCTSourceCodeLocation::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn XCTSourceCodeLocation::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn XCTSourceCodeLocation::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] XCTSourceCodeLocation::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn XCTSourceCodeLocation::line_number(Self) -> Int64
+pub fn XCTSourceCodeLocation::load() -> Unit
+pub fn[S : @Foundation.ToNSString] XCTSourceCodeLocation::new_with_file_path(S, line_number~ : Int64) -> Self
+pub fn XCTSourceCodeLocation::new_with_file_url(@Foundation.NSURL, line_number~ : Int64) -> Self
+pub fn XCTSourceCodeLocation::not_equal(Self, Self) -> Bool
+pub fn XCTSourceCodeLocation::output(Self, &Logger) -> Unit
+pub fn XCTSourceCodeLocation::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn XCTSourceCodeLocation::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] XCTSourceCodeLocation::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn XCTSourceCodeLocation::set_version(Int64) -> Unit
+pub fn XCTSourceCodeLocation::static_class() -> @Objc2Runtime.Class?
+pub fn XCTSourceCodeLocation::superclass() -> @Objc2Runtime.Class
+pub fn XCTSourceCodeLocation::supports_secure_coding() -> Bool
+pub fn XCTSourceCodeLocation::tap(Self, (Self) -> Unit) -> Self
+pub fn XCTSourceCodeLocation::to_string(Self) -> String
+pub fn XCTSourceCodeLocation::use_stored_accessor() -> Bool
+pub fn XCTSourceCodeLocation::version() -> Int64
+pub impl Eq for XCTSourceCodeLocation
+pub impl Hash for XCTSourceCodeLocation
+pub impl Show for XCTSourceCodeLocation
+pub impl @Foundation.IsNSObject for XCTSourceCodeLocation
+pub impl @Objc2Runtime.ObjCObject for XCTSourceCodeLocation
+pub impl IsXCTSourceCodeLocation for XCTSourceCodeLocation
+
+pub struct XCTSourceCodeSymbolInfo(@Objc2Runtime.Object)
+pub fn XCTSourceCodeSymbolInfo::access_instance_variables_directly() -> Bool
+pub fn XCTSourceCodeSymbolInfo::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn XCTSourceCodeSymbolInfo::alloc() -> Self
+pub fn XCTSourceCodeSymbolInfo::as_nsobject(Self) -> @Foundation.NSObject
+pub fn XCTSourceCodeSymbolInfo::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
+pub fn XCTSourceCodeSymbolInfo::as_object(Self) -> @Objc2Runtime.Object
+pub fn XCTSourceCodeSymbolInfo::as_xctsourcecodesymbolinfo(Self) -> Self
+pub fn[S : @Foundation.ToNSString] XCTSourceCodeSymbolInfo::automatically_notifies_observers_for_key(S) -> Bool
+pub fn XCTSourceCodeSymbolInfo::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn XCTSourceCodeSymbolInfo::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] XCTSourceCodeSymbolInfo::cast(S) -> Self?
+pub fn XCTSourceCodeSymbolInfo::class() -> @Objc2Runtime.Class
+pub fn XCTSourceCodeSymbolInfo::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn XCTSourceCodeSymbolInfo::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn XCTSourceCodeSymbolInfo::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn XCTSourceCodeSymbolInfo::debug_description() -> String?
+pub fn XCTSourceCodeSymbolInfo::description() -> String?
+pub fn XCTSourceCodeSymbolInfo::equal(Self, Self) -> Bool
+pub fn XCTSourceCodeSymbolInfo::from_object(@Objc2Runtime.Object) -> Self
+pub fn XCTSourceCodeSymbolInfo::hash() -> UInt64
+pub fn XCTSourceCodeSymbolInfo::hash_combine(Self, Hasher) -> Unit
+pub fn XCTSourceCodeSymbolInfo::image_name(Self) -> String
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] XCTSourceCodeSymbolInfo::init_with_image_name(Self, S, symbol_name~ : S2, location? : XCTSourceCodeLocation) -> Self
+pub fn XCTSourceCodeSymbolInfo::initialize() -> Unit
+pub fn XCTSourceCodeSymbolInfo::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn XCTSourceCodeSymbolInfo::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn XCTSourceCodeSymbolInfo::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] XCTSourceCodeSymbolInfo::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn XCTSourceCodeSymbolInfo::load() -> Unit
+pub fn XCTSourceCodeSymbolInfo::location(Self) -> XCTSourceCodeLocation?
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] XCTSourceCodeSymbolInfo::new_with_image_name(S, symbol_name~ : S2, location? : XCTSourceCodeLocation) -> Self
+pub fn XCTSourceCodeSymbolInfo::not_equal(Self, Self) -> Bool
+pub fn XCTSourceCodeSymbolInfo::output(Self, &Logger) -> Unit
+pub fn XCTSourceCodeSymbolInfo::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn XCTSourceCodeSymbolInfo::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] XCTSourceCodeSymbolInfo::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn XCTSourceCodeSymbolInfo::set_version(Int64) -> Unit
+pub fn XCTSourceCodeSymbolInfo::static_class() -> @Objc2Runtime.Class?
+pub fn XCTSourceCodeSymbolInfo::superclass() -> @Objc2Runtime.Class
+pub fn XCTSourceCodeSymbolInfo::supports_secure_coding() -> Bool
+pub fn XCTSourceCodeSymbolInfo::symbol_name(Self) -> String
+pub fn XCTSourceCodeSymbolInfo::tap(Self, (Self) -> Unit) -> Self
+pub fn XCTSourceCodeSymbolInfo::to_string(Self) -> String
+pub fn XCTSourceCodeSymbolInfo::use_stored_accessor() -> Bool
+pub fn XCTSourceCodeSymbolInfo::version() -> Int64
+pub impl Eq for XCTSourceCodeSymbolInfo
+pub impl Hash for XCTSourceCodeSymbolInfo
+pub impl Show for XCTSourceCodeSymbolInfo
+pub impl @Foundation.IsNSObject for XCTSourceCodeSymbolInfo
+pub impl @Objc2Runtime.ObjCObject for XCTSourceCodeSymbolInfo
+pub impl IsXCTSourceCodeSymbolInfo for XCTSourceCodeSymbolInfo
+
+pub struct XCTStorageMetric(@Objc2Runtime.Object)
+pub fn XCTStorageMetric::access_instance_variables_directly() -> Bool
+pub fn XCTStorageMetric::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn XCTStorageMetric::alloc() -> Self
+pub fn XCTStorageMetric::as_nsobject(Self) -> @Foundation.NSObject
+pub fn XCTStorageMetric::as_object(Self) -> @Objc2Runtime.Object
+pub fn XCTStorageMetric::as_xctmetric(Self) -> XCTMetric
+pub fn XCTStorageMetric::as_xctstoragemetric(Self) -> Self
+pub fn[S : @Foundation.ToNSString] XCTStorageMetric::automatically_notifies_observers_for_key(S) -> Bool
+pub fn XCTStorageMetric::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn XCTStorageMetric::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] XCTStorageMetric::cast(S) -> Self?
+pub fn XCTStorageMetric::class() -> @Objc2Runtime.Class
+pub fn XCTStorageMetric::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn XCTStorageMetric::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn XCTStorageMetric::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn XCTStorageMetric::debug_description() -> String?
+pub fn XCTStorageMetric::description() -> String?
+pub fn XCTStorageMetric::equal(Self, Self) -> Bool
+pub fn XCTStorageMetric::from_object(@Objc2Runtime.Object) -> Self
+pub fn XCTStorageMetric::hash() -> UInt64
+pub fn XCTStorageMetric::hash_combine(Self, Hasher) -> Unit
+pub fn XCTStorageMetric::init(Self) -> Self
+pub fn XCTStorageMetric::init_with_application(Self, @XCUIAutomation.XCUIApplication) -> Self
+pub fn XCTStorageMetric::initialize() -> Unit
+pub fn XCTStorageMetric::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn XCTStorageMetric::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn XCTStorageMetric::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] XCTStorageMetric::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn XCTStorageMetric::load() -> Unit
+pub fn XCTStorageMetric::new() -> Self
+pub fn XCTStorageMetric::new_with_application(@XCUIAutomation.XCUIApplication) -> Self
+pub fn XCTStorageMetric::not_equal(Self, Self) -> Bool
+pub fn XCTStorageMetric::output(Self, &Logger) -> Unit
+pub fn XCTStorageMetric::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn XCTStorageMetric::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] XCTStorageMetric::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn XCTStorageMetric::set_version(Int64) -> Unit
+pub fn XCTStorageMetric::static_class() -> @Objc2Runtime.Class?
+pub fn XCTStorageMetric::superclass() -> @Objc2Runtime.Class
+pub fn XCTStorageMetric::tap(Self, (Self) -> Unit) -> Self
+pub fn XCTStorageMetric::to_string(Self) -> String
+pub fn XCTStorageMetric::use_stored_accessor() -> Bool
+pub fn XCTStorageMetric::version() -> Int64
+pub impl Eq for XCTStorageMetric
+pub impl Hash for XCTStorageMetric
+pub impl Show for XCTStorageMetric
+pub impl @Foundation.IsNSObject for XCTStorageMetric
+pub impl @Objc2Runtime.ObjCObject for XCTStorageMetric
+pub impl IsXCTStorageMetric for XCTStorageMetric
+
+pub struct XCTWaiter(@Objc2Runtime.Object)
+pub fn XCTWaiter::access_instance_variables_directly() -> Bool
+pub fn XCTWaiter::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn XCTWaiter::alloc() -> Self
+pub fn XCTWaiter::as_nsobject(Self) -> @Foundation.NSObject
+pub fn XCTWaiter::as_object(Self) -> @Objc2Runtime.Object
+pub fn XCTWaiter::as_xctwaiter(Self) -> Self
+pub fn[S : @Foundation.ToNSString] XCTWaiter::automatically_notifies_observers_for_key(S) -> Bool
+pub fn XCTWaiter::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn XCTWaiter::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] XCTWaiter::cast(S) -> Self?
+pub fn XCTWaiter::class() -> @Objc2Runtime.Class
+pub fn XCTWaiter::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn XCTWaiter::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn XCTWaiter::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn XCTWaiter::debug_description() -> String?
+pub fn XCTWaiter::delegate(Self) -> XCTWaiterDelegate?
+pub fn XCTWaiter::description() -> String?
+pub fn XCTWaiter::equal(Self, Self) -> Bool
+pub fn XCTWaiter::from_object(@Objc2Runtime.Object) -> Self
+pub fn XCTWaiter::fulfilled_expectations(Self) -> @Foundation.NSArrayOf[XCTestExpectation]
+pub fn XCTWaiter::hash() -> UInt64
+pub fn XCTWaiter::hash_combine(Self, Hasher) -> Unit
+pub fn XCTWaiter::init(Self) -> Self
+pub fn XCTWaiter::init_with_delegate(Self, XCTWaiterDelegate?) -> Self
+pub fn XCTWaiter::initialize() -> Unit
+pub fn XCTWaiter::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn XCTWaiter::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn XCTWaiter::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] XCTWaiter::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn XCTWaiter::load() -> Unit
+pub fn XCTWaiter::new() -> Self
+pub fn XCTWaiter::new_with_delegate(XCTWaiterDelegate?) -> Self
+pub fn XCTWaiter::not_equal(Self, Self) -> Bool
+pub fn XCTWaiter::output(Self, &Logger) -> Unit
+pub fn XCTWaiter::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn XCTWaiter::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn XCTWaiter::set_delegate(Self, XCTWaiterDelegate?) -> Unit
+pub fn[S : @Foundation.ToNSString] XCTWaiter::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn XCTWaiter::set_version(Int64) -> Unit
+pub fn XCTWaiter::static_class() -> @Objc2Runtime.Class?
+pub fn XCTWaiter::superclass() -> @Objc2Runtime.Class
+pub fn XCTWaiter::tap(Self, (Self) -> Unit) -> Self
+pub fn XCTWaiter::to_string(Self) -> String
+pub fn XCTWaiter::use_stored_accessor() -> Bool
+pub fn XCTWaiter::version() -> Int64
+pub fn XCTWaiter::wait_for_expectations(Self, @Foundation.NSArrayOf[XCTestExpectation]) -> XCTWaiterResult
+pub fn XCTWaiter::wait_for_expectations_cls(@Foundation.NSArrayOf[XCTestExpectation]) -> XCTWaiterResult
+pub fn XCTWaiter::wait_for_expectations_enforce_order(Self, @Foundation.NSArrayOf[XCTestExpectation], Bool) -> XCTWaiterResult
+pub fn XCTWaiter::wait_for_expectations_enforce_order_cls(@Foundation.NSArrayOf[XCTestExpectation], Bool) -> XCTWaiterResult
+pub fn XCTWaiter::wait_for_expectations_timeout(Self, @Foundation.NSArrayOf[XCTestExpectation], Double) -> XCTWaiterResult
+pub fn XCTWaiter::wait_for_expectations_timeout_cls(@Foundation.NSArrayOf[XCTestExpectation], Double) -> XCTWaiterResult
+pub fn XCTWaiter::wait_for_expectations_timeout_enforce_order(Self, @Foundation.NSArrayOf[XCTestExpectation], Double, Bool) -> XCTWaiterResult
+pub fn XCTWaiter::wait_for_expectations_timeout_enforce_order_cls(@Foundation.NSArrayOf[XCTestExpectation], Double, Bool) -> XCTWaiterResult
+pub impl Eq for XCTWaiter
+pub impl Hash for XCTWaiter
+pub impl Show for XCTWaiter
+pub impl @Foundation.IsNSObject for XCTWaiter
+pub impl @Objc2Runtime.ObjCObject for XCTWaiter
+pub impl IsXCTWaiter for XCTWaiter
+
+pub struct XCTWaiterDelegate(@Objc2Runtime.Object)
+pub fn XCTWaiterDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn XCTWaiterDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn XCTWaiterDelegate::as_xctwaiterdelegate(Self) -> Self
+pub fn[S : @Objc2Runtime.ObjCObject] XCTWaiterDelegate::cast(S) -> Self?
+pub fn XCTWaiterDelegate::equal(Self, Self) -> Bool
+pub fn XCTWaiterDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn XCTWaiterDelegate::hash(Self) -> Int32
+pub fn XCTWaiterDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn XCTWaiterDelegate::nested_waiter(Self, XCTWaiter, was_interrupted_by_timed_out_waiter~ : XCTWaiter) -> Unit
+pub fn XCTWaiterDelegate::not_equal(Self, Self) -> Bool
+pub fn XCTWaiterDelegate::on_did_fulfill_inverted_expectation(@Objc2Runtime.ClassDecl, (Self, XCTWaiter, XCTestExpectation) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn XCTWaiterDelegate::on_did_timeout_with_unfulfilled_expectations(@Objc2Runtime.ClassDecl, (Self, XCTWaiter, @Foundation.NSArray) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn XCTWaiterDelegate::on_fulfillment_did_violate_ordering_constraints_for_expectation(@Objc2Runtime.ClassDecl, (Self, XCTWaiter, XCTestExpectation, XCTestExpectation) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn XCTWaiterDelegate::on_nested_waiter(@Objc2Runtime.ClassDecl, (Self, XCTWaiter, XCTWaiter) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn XCTWaiterDelegate::output(Self, &Logger) -> Unit
+pub fn XCTWaiterDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn XCTWaiterDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn XCTWaiterDelegate::to_string(Self) -> String
+pub fn XCTWaiterDelegate::waiter_did_fulfill_inverted_expectation(Self, XCTWaiter, XCTestExpectation) -> Unit
+pub fn XCTWaiterDelegate::waiter_did_timeout_with_unfulfilled_expectations(Self, XCTWaiter, @Foundation.NSArrayOf[XCTestExpectation]) -> Unit
+pub fn XCTWaiterDelegate::waiter_fulfillment_did_violate_ordering_constraints_for_expectation(Self, XCTWaiter, XCTestExpectation, required_expectation~ : XCTestExpectation) -> Unit
+pub impl Eq for XCTWaiterDelegate
+pub impl Hash for XCTWaiterDelegate
+pub impl Show for XCTWaiterDelegate
+pub impl @Objc2Runtime.ObjCObject for XCTWaiterDelegate
+pub impl IsXCTWaiterDelegate for XCTWaiterDelegate
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct XCTWaiterResult(Int64)
+pub fn XCTWaiterResult::compare(Self, Self) -> Int32
+pub fn XCTWaiterResult::completed() -> Self
+pub fn XCTWaiterResult::equal(Self, Self) -> Bool
+pub fn XCTWaiterResult::from_raw(Int64) -> Self
+pub fn XCTWaiterResult::hash(Self) -> Int32
+pub fn XCTWaiterResult::hash_combine(Self, Hasher) -> Unit
+pub fn XCTWaiterResult::incorrect_order() -> Self
+pub fn XCTWaiterResult::interrupted() -> Self
+pub fn XCTWaiterResult::inverted_fulfillment() -> Self
+pub fn XCTWaiterResult::not_equal(Self, Self) -> Bool
+pub fn XCTWaiterResult::op_ge(Self, Self) -> Bool
+pub fn XCTWaiterResult::op_gt(Self, Self) -> Bool
+pub fn XCTWaiterResult::op_le(Self, Self) -> Bool
+pub fn XCTWaiterResult::op_lt(Self, Self) -> Bool
+pub fn XCTWaiterResult::output(Self, &Logger) -> Unit
+pub fn XCTWaiterResult::timed_out() -> Self
+pub fn XCTWaiterResult::to_raw(Self) -> Int64
+pub fn XCTWaiterResult::to_repr(Self) -> @debug.Repr
+pub fn XCTWaiterResult::to_string(Self) -> String
+pub impl Show for XCTWaiterResult
+pub impl @Objc2Runtime.CEnum for XCTWaiterResult
+
+pub struct XCTest(@Objc2Runtime.Object)
+pub fn XCTest::access_instance_variables_directly() -> Bool
+pub fn XCTest::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn XCTest::alloc() -> Self
+pub fn XCTest::as_nsobject(Self) -> @Foundation.NSObject
+pub fn XCTest::as_object(Self) -> @Objc2Runtime.Object
+pub fn XCTest::as_xctest(Self) -> Self
+pub fn[S : @Foundation.ToNSString] XCTest::automatically_notifies_observers_for_key(S) -> Bool
+pub fn XCTest::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn XCTest::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] XCTest::cast(S) -> Self?
+pub fn XCTest::class() -> @Objc2Runtime.Class
+pub fn XCTest::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn XCTest::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn XCTest::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn XCTest::debug_description() -> String?
+pub fn XCTest::description() -> String?
+pub fn XCTest::equal(Self, Self) -> Bool
+pub fn XCTest::from_object(@Objc2Runtime.Object) -> Self
+pub fn XCTest::hash() -> UInt64
+pub fn XCTest::hash_combine(Self, Hasher) -> Unit
+pub fn XCTest::init(Self) -> Self
+pub fn XCTest::initialize() -> Unit
+pub fn XCTest::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn XCTest::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn XCTest::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] XCTest::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn XCTest::load() -> Unit
+pub fn XCTest::name(Self) -> String
+pub fn XCTest::new() -> Self
+pub fn XCTest::not_equal(Self, Self) -> Bool
+pub fn XCTest::output(Self, &Logger) -> Unit
+pub fn XCTest::perform_test(Self, XCTestRun) -> Unit
+pub fn XCTest::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn XCTest::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn XCTest::run_test(Self) -> Unit
+pub fn[S : @Foundation.ToNSString] XCTest::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn XCTest::set_up(Self) -> Unit
+pub fn XCTest::set_up_with(Self) -> Unit raise @Objc2Runtime.CocoaError
+pub fn XCTest::set_up_with_completion_handler(Self, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub fn XCTest::set_up_with_completion_handler_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn XCTest::set_version(Int64) -> Unit
+pub fn XCTest::static_class() -> @Objc2Runtime.Class?
+pub fn XCTest::superclass() -> @Objc2Runtime.Class
+pub fn XCTest::tap(Self, (Self) -> Unit) -> Self
+pub fn XCTest::tear_down(Self) -> Unit
+pub async fn XCTest::tear_down_async(Self) -> Unit raise @Objc2Runtime.CocoaError
+pub fn XCTest::tear_down_with(Self) -> Unit raise @Objc2Runtime.CocoaError
+pub fn XCTest::tear_down_with_completion_handler(Self, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub fn XCTest::tear_down_with_completion_handler_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn XCTest::test_case_count(Self) -> UInt64
+pub fn XCTest::test_run(Self) -> XCTestRun?
+pub fn XCTest::test_run_class(Self) -> @Objc2Runtime.Class
+pub fn XCTest::to_string(Self) -> String
+pub fn XCTest::use_stored_accessor() -> Bool
+pub fn XCTest::version() -> Int64
+pub impl Eq for XCTest
+pub impl Hash for XCTest
+pub impl Show for XCTest
+pub impl @Foundation.IsNSObject for XCTest
+pub impl @Objc2Runtime.ObjCObject for XCTest
+pub impl IsXCTest for XCTest
+
+pub struct XCTestCase(@Objc2Runtime.Object)
+pub fn XCTestCase::access_instance_variables_directly() -> Bool
+pub fn XCTestCase::add_async_teardown_block(Self, @Objc2Runtime.Block) -> Unit
+pub fn XCTestCase::add_teardown_block(Self, () -> Unit) -> Unit
+pub fn XCTestCase::add_teardown_block_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn[S : @Foundation.ToNSString] XCTestCase::add_ui_interruption_monitor_with_description(Self, S, handler~ : (@XCUIAutomation.XCUIElement) -> Bool) -> @Foundation.NSObject
+pub fn[S : @Foundation.ToNSString] XCTestCase::add_ui_interruption_monitor_with_description_raw(Self, S, handler~ : @Objc2Runtime.Block) -> @Foundation.NSObject
+pub fn XCTestCase::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn XCTestCase::alloc() -> Self
+pub fn XCTestCase::as_nsobject(Self) -> @Foundation.NSObject
+pub fn XCTestCase::as_object(Self) -> @Objc2Runtime.Object
+pub fn XCTestCase::as_xctactivity(Self) -> XCTActivity
+pub fn XCTestCase::as_xctest(Self) -> XCTest
+pub fn XCTestCase::as_xctestcase(Self) -> Self
+pub fn XCTestCase::as_xctwaiterdelegate(Self) -> XCTWaiterDelegate
+pub fn[S : @Foundation.ToNSString] XCTestCase::automatically_notifies_observers_for_key(S) -> Bool
+pub fn XCTestCase::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn XCTestCase::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] XCTestCase::cast(S) -> Self?
+pub fn XCTestCase::class() -> @Objc2Runtime.Class
+pub fn XCTestCase::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn XCTestCase::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn XCTestCase::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn XCTestCase::continue_after_failure(Self) -> Bool
+pub fn XCTestCase::debug_description() -> String?
+pub fn XCTestCase::default_measure_options() -> XCTMeasureOptions
+pub fn XCTestCase::default_metrics() -> @Foundation.NSArrayOf[XCTMetric]
+pub fn XCTestCase::default_performance_metrics() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn XCTestCase::default_test_suite() -> XCTestSuite
+pub fn XCTestCase::description() -> String?
+pub fn XCTestCase::equal(Self, Self) -> Bool
+pub fn XCTestCase::execution_time_allowance(Self) -> Double
+pub fn[S : @Foundation.ToNSString] XCTestCase::expectation_for_notification(Self, S, object~ : @Foundation.NSObject?, handler~ : (@Foundation.NSNotification) -> Bool) -> XCTestExpectation
+pub fn[S : @Foundation.ToNSString] XCTestCase::expectation_for_notification_object(Self, S, @Foundation.NSObject?, notification_center~ : @Foundation.NSNotificationCenter, handler~ : (@Foundation.NSNotification) -> Bool) -> XCTestExpectation
+pub fn[S : @Foundation.ToNSString] XCTestCase::expectation_for_notification_object_raw(Self, S, @Foundation.NSObject?, notification_center~ : @Foundation.NSNotificationCenter, handler~ : @Objc2Runtime.Block) -> XCTestExpectation
+pub fn[S : @Foundation.ToNSString] XCTestCase::expectation_for_notification_raw(Self, S, object~ : @Foundation.NSObject?, handler~ : @Objc2Runtime.Block) -> XCTestExpectation
+pub fn XCTestCase::expectation_for_predicate(Self, @Foundation.NSPredicate, evaluated_with_object~ : @Foundation.NSObject?, handler~ : () -> Bool) -> XCTestExpectation
+pub fn XCTestCase::expectation_for_predicate_raw(Self, @Foundation.NSPredicate, evaluated_with_object~ : @Foundation.NSObject?, handler~ : @Objc2Runtime.Block) -> XCTestExpectation
+pub fn[S : @Foundation.ToNSString] XCTestCase::expectation_with_description(Self, S) -> XCTestExpectation
+pub fn XCTestCase::from_object(@Objc2Runtime.Object) -> Self
+pub fn XCTestCase::hash() -> UInt64
+pub fn XCTestCase::hash_combine(Self, Hasher) -> Unit
+pub fn XCTestCase::init(Self) -> Self
+pub fn XCTestCase::init_with_invocation(Self, @Foundation.NSInvocation?) -> Self
+pub fn XCTestCase::init_with_selector(Self, @Objc2Runtime.Sel) -> Self
+pub fn XCTestCase::initialize() -> Unit
+pub fn XCTestCase::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn XCTestCase::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn XCTestCase::invocation(Self) -> @Foundation.NSInvocation?
+pub fn XCTestCase::invoke_test(Self) -> Unit
+pub fn XCTestCase::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] XCTestCase::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn[S : @Foundation.ToNSString] XCTestCase::key_value_observing_expectation_for_object_key_path_expected_value(Self, @Foundation.NSObject, S, expected_value? : @Foundation.NSObject) -> XCTestExpectation
+pub fn[S : @Foundation.ToNSString] XCTestCase::key_value_observing_expectation_for_object_key_path_handler(Self, @Foundation.NSObject, S, (@Objc2Runtime.Object, @Foundation.NSDictionary) -> Bool) -> XCTestExpectation
+pub fn[S : @Foundation.ToNSString] XCTestCase::key_value_observing_expectation_for_object_key_path_handler_raw(Self, @Foundation.NSObject, S, @Objc2Runtime.Block) -> XCTestExpectation
+pub fn XCTestCase::load() -> Unit
+pub fn XCTestCase::measure_block(Self, () -> Unit) -> Unit
+pub fn XCTestCase::measure_block_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn XCTestCase::measure_metrics(Self, @Foundation.NSArrayOf[@Foundation.NSString], automatically_start_measuring~ : Bool, for_block~ : () -> Unit) -> Unit
+pub fn XCTestCase::measure_metrics_raw(Self, @Foundation.NSArrayOf[@Foundation.NSString], automatically_start_measuring~ : Bool, for_block~ : @Objc2Runtime.Block) -> Unit
+pub fn XCTestCase::measure_with_metrics(Self, @Foundation.NSArrayOf[XCTMetric], block~ : () -> Unit) -> Unit
+pub fn XCTestCase::measure_with_metrics_options(Self, @Foundation.NSArrayOf[XCTMetric], XCTMeasureOptions, block~ : () -> Unit) -> Unit
+pub fn XCTestCase::measure_with_metrics_options_raw(Self, @Foundation.NSArrayOf[XCTMetric], XCTMeasureOptions, block~ : @Objc2Runtime.Block) -> Unit
+pub fn XCTestCase::measure_with_metrics_raw(Self, @Foundation.NSArrayOf[XCTMetric], block~ : @Objc2Runtime.Block) -> Unit
+pub fn XCTestCase::measure_with_options(Self, XCTMeasureOptions, block~ : () -> Unit) -> Unit
+pub fn XCTestCase::measure_with_options_raw(Self, XCTMeasureOptions, block~ : @Objc2Runtime.Block) -> Unit
+pub fn XCTestCase::new() -> Self
+pub fn XCTestCase::new_with_invocation(@Foundation.NSInvocation?) -> Self
+pub fn XCTestCase::new_with_selector(@Objc2Runtime.Sel) -> Self
+pub fn XCTestCase::not_equal(Self, Self) -> Bool
+pub fn XCTestCase::output(Self, &Logger) -> Unit
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] XCTestCase::record_failure_with_description(Self, S, in_file~ : S2, at_line~ : UInt64, expected~ : Bool) -> Unit
+pub fn XCTestCase::record_issue(Self, XCTIssue) -> Unit
+pub fn XCTestCase::remove_ui_interruption_monitor(Self, @Foundation.NSObject) -> Unit
+pub fn XCTestCase::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn XCTestCase::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn XCTestCase::runs_for_each_target_application_ui_configuration() -> Bool
+pub fn XCTestCase::set_continue_after_failure(Self, Bool) -> Unit
+pub fn XCTestCase::set_execution_time_allowance(Self, Double) -> Unit
+pub fn XCTestCase::set_invocation(Self, @Foundation.NSInvocation?) -> Unit
+pub fn[S : @Foundation.ToNSString] XCTestCase::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn XCTestCase::set_up() -> Unit
+pub fn XCTestCase::set_version(Int64) -> Unit
+pub fn XCTestCase::start_measuring(Self) -> Unit
+pub fn XCTestCase::static_class() -> @Objc2Runtime.Class?
+pub fn XCTestCase::stop_measuring(Self) -> Unit
+pub fn XCTestCase::superclass() -> @Objc2Runtime.Class
+pub fn XCTestCase::tap(Self, (Self) -> Unit) -> Self
+pub fn XCTestCase::tear_down() -> Unit
+pub fn XCTestCase::test_case_with_invocation(@Foundation.NSInvocation?) -> Self
+pub fn XCTestCase::test_case_with_selector(@Objc2Runtime.Sel) -> Self?
+pub fn XCTestCase::test_invocations() -> @Foundation.NSArrayOf[@Foundation.NSInvocation]
+pub fn XCTestCase::to_string(Self) -> String
+pub fn XCTestCase::use_stored_accessor() -> Bool
+pub fn XCTestCase::version() -> Int64
+pub fn XCTestCase::wait_for_expectations(Self, @Foundation.NSArrayOf[XCTestExpectation]) -> Unit
+pub fn XCTestCase::wait_for_expectations_enforce_order(Self, @Foundation.NSArrayOf[XCTestExpectation], Bool) -> Unit
+pub fn XCTestCase::wait_for_expectations_timeout(Self, @Foundation.NSArrayOf[XCTestExpectation], Double) -> Unit
+pub fn XCTestCase::wait_for_expectations_timeout_enforce_order(Self, @Foundation.NSArrayOf[XCTestExpectation], Double, Bool) -> Unit
+pub fn XCTestCase::wait_for_expectations_with_timeout(Self, Double, handler~ : (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub fn XCTestCase::wait_for_expectations_with_timeout_raw(Self, Double, handler~ : @Objc2Runtime.Block) -> Unit
+pub impl Eq for XCTestCase
+pub impl Hash for XCTestCase
+pub impl Show for XCTestCase
+pub impl @Foundation.IsNSObject for XCTestCase
+pub impl @Objc2Runtime.ObjCObject for XCTestCase
+pub impl IsXCTest for XCTestCase
+pub impl IsXCTestCase for XCTestCase
+
+pub struct XCTestCaseRun(@Objc2Runtime.Object)
+pub fn XCTestCaseRun::access_instance_variables_directly() -> Bool
+pub fn XCTestCaseRun::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn XCTestCaseRun::alloc() -> Self
+pub fn XCTestCaseRun::as_nsobject(Self) -> @Foundation.NSObject
+pub fn XCTestCaseRun::as_object(Self) -> @Objc2Runtime.Object
+pub fn XCTestCaseRun::as_xctestcaserun(Self) -> Self
+pub fn XCTestCaseRun::as_xctestrun(Self) -> XCTestRun
+pub fn[S : @Foundation.ToNSString] XCTestCaseRun::automatically_notifies_observers_for_key(S) -> Bool
+pub fn XCTestCaseRun::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn XCTestCaseRun::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] XCTestCaseRun::cast(S) -> Self?
+pub fn XCTestCaseRun::class() -> @Objc2Runtime.Class
+pub fn XCTestCaseRun::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn XCTestCaseRun::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn XCTestCaseRun::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn XCTestCaseRun::debug_description() -> String?
+pub fn XCTestCaseRun::description() -> String?
+pub fn XCTestCaseRun::equal(Self, Self) -> Bool
+pub fn XCTestCaseRun::from_object(@Objc2Runtime.Object) -> Self
+pub fn XCTestCaseRun::hash() -> UInt64
+pub fn XCTestCaseRun::hash_combine(Self, Hasher) -> Unit
+pub fn XCTestCaseRun::init(Self) -> Self
+pub fn XCTestCaseRun::init_with_test(Self, XCTest) -> Self
+pub fn XCTestCaseRun::initialize() -> Unit
+pub fn XCTestCaseRun::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn XCTestCaseRun::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn XCTestCaseRun::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] XCTestCaseRun::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn XCTestCaseRun::load() -> Unit
+pub fn XCTestCaseRun::new() -> Self
+pub fn XCTestCaseRun::new_with_test(XCTest) -> Self
+pub fn XCTestCaseRun::not_equal(Self, Self) -> Bool
+pub fn XCTestCaseRun::output(Self, &Logger) -> Unit
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] XCTestCaseRun::record_failure_in_test(Self, XCTestCase, with_description~ : S, in_file~ : S2, at_line~ : UInt64, expected~ : Bool) -> Unit
+pub fn XCTestCaseRun::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn XCTestCaseRun::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] XCTestCaseRun::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn XCTestCaseRun::set_version(Int64) -> Unit
+pub fn XCTestCaseRun::static_class() -> @Objc2Runtime.Class?
+pub fn XCTestCaseRun::superclass() -> @Objc2Runtime.Class
+pub fn XCTestCaseRun::tap(Self, (Self) -> Unit) -> Self
+pub fn XCTestCaseRun::test_run_with_test(XCTest) -> Self
+pub fn XCTestCaseRun::to_string(Self) -> String
+pub fn XCTestCaseRun::use_stored_accessor() -> Bool
+pub fn XCTestCaseRun::version() -> Int64
+pub impl Eq for XCTestCaseRun
+pub impl Hash for XCTestCaseRun
+pub impl Show for XCTestCaseRun
+pub impl @Foundation.IsNSObject for XCTestCaseRun
+pub impl @Objc2Runtime.ObjCObject for XCTestCaseRun
+pub impl IsXCTestCaseRun for XCTestCaseRun
+pub impl IsXCTestRun for XCTestCaseRun
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct XCTestErrorCode(Int64)
+pub fn XCTestErrorCode::compare(Self, Self) -> Int32
+pub fn XCTestErrorCode::equal(Self, Self) -> Bool
+pub fn XCTestErrorCode::failure_while_waiting() -> Self
+pub fn XCTestErrorCode::from_raw(Int64) -> Self
+pub fn XCTestErrorCode::hash(Self) -> Int32
+pub fn XCTestErrorCode::hash_combine(Self, Hasher) -> Unit
+pub fn XCTestErrorCode::not_equal(Self, Self) -> Bool
+pub fn XCTestErrorCode::op_ge(Self, Self) -> Bool
+pub fn XCTestErrorCode::op_gt(Self, Self) -> Bool
+pub fn XCTestErrorCode::op_le(Self, Self) -> Bool
+pub fn XCTestErrorCode::op_lt(Self, Self) -> Bool
+pub fn XCTestErrorCode::output(Self, &Logger) -> Unit
+pub fn XCTestErrorCode::timeout_while_waiting() -> Self
+pub fn XCTestErrorCode::to_raw(Self) -> Int64
+pub fn XCTestErrorCode::to_repr(Self) -> @debug.Repr
+pub fn XCTestErrorCode::to_string(Self) -> String
+pub impl Show for XCTestErrorCode
+pub impl @Objc2Runtime.CEnum for XCTestErrorCode
+
+pub struct XCTestExpectation(@Objc2Runtime.Object)
+pub fn XCTestExpectation::access_instance_variables_directly() -> Bool
+pub fn XCTestExpectation::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn XCTestExpectation::alloc() -> Self
+pub fn XCTestExpectation::as_nsobject(Self) -> @Foundation.NSObject
+pub fn XCTestExpectation::as_object(Self) -> @Objc2Runtime.Object
+pub fn XCTestExpectation::as_xctestexpectation(Self) -> Self
+pub fn XCTestExpectation::assert_for_over_fulfill(Self) -> Bool
+pub fn[S : @Foundation.ToNSString] XCTestExpectation::automatically_notifies_observers_for_key(S) -> Bool
+pub fn XCTestExpectation::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn XCTestExpectation::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] XCTestExpectation::cast(S) -> Self?
+pub fn XCTestExpectation::class() -> @Objc2Runtime.Class
+pub fn XCTestExpectation::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn XCTestExpectation::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn XCTestExpectation::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn XCTestExpectation::debug_description() -> String?
+pub fn XCTestExpectation::description() -> String?
+pub fn XCTestExpectation::equal(Self, Self) -> Bool
+pub fn XCTestExpectation::expectation_description(Self) -> String
+pub fn XCTestExpectation::expected_fulfillment_count(Self) -> UInt64
+pub fn XCTestExpectation::from_object(@Objc2Runtime.Object) -> Self
+pub fn XCTestExpectation::fulfill(Self) -> Unit
+pub fn XCTestExpectation::hash() -> UInt64
+pub fn XCTestExpectation::hash_combine(Self, Hasher) -> Unit
+pub fn XCTestExpectation::init(Self) -> Self
+pub fn[S : @Foundation.ToNSString] XCTestExpectation::init_with_description(Self, S) -> Self
+pub fn XCTestExpectation::initialize() -> Unit
+pub fn XCTestExpectation::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn XCTestExpectation::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn XCTestExpectation::is_inverted(Self) -> Bool
+pub fn XCTestExpectation::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] XCTestExpectation::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn XCTestExpectation::load() -> Unit
+pub fn XCTestExpectation::new() -> Self
+pub fn[S : @Foundation.ToNSString] XCTestExpectation::new_with_description(S) -> Self
+pub fn XCTestExpectation::not_equal(Self, Self) -> Bool
+pub fn XCTestExpectation::output(Self, &Logger) -> Unit
+pub fn XCTestExpectation::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn XCTestExpectation::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn XCTestExpectation::set_assert_for_over_fulfill(Self, Bool) -> Unit
+pub fn[S : @Foundation.ToNSString] XCTestExpectation::set_expectation_description(Self, S) -> Unit
+pub fn XCTestExpectation::set_expected_fulfillment_count(Self, UInt64) -> Unit
+pub fn XCTestExpectation::set_inverted(Self, Bool) -> Unit
+pub fn[S : @Foundation.ToNSString] XCTestExpectation::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn XCTestExpectation::set_version(Int64) -> Unit
+pub fn XCTestExpectation::static_class() -> @Objc2Runtime.Class?
+pub fn XCTestExpectation::superclass() -> @Objc2Runtime.Class
+pub fn XCTestExpectation::tap(Self, (Self) -> Unit) -> Self
+pub fn XCTestExpectation::to_string(Self) -> String
+pub fn XCTestExpectation::use_stored_accessor() -> Bool
+pub fn XCTestExpectation::version() -> Int64
+pub impl Eq for XCTestExpectation
+pub impl Hash for XCTestExpectation
+pub impl Show for XCTestExpectation
+pub impl @Foundation.IsNSObject for XCTestExpectation
+pub impl @Objc2Runtime.ObjCObject for XCTestExpectation
+pub impl IsXCTestExpectation for XCTestExpectation
+
+pub struct XCTestLog(@Objc2Runtime.Object)
+pub fn XCTestLog::access_instance_variables_directly() -> Bool
+pub fn XCTestLog::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn XCTestLog::alloc() -> Self
+pub fn XCTestLog::as_nsobject(Self) -> @Foundation.NSObject
+pub fn XCTestLog::as_object(Self) -> @Objc2Runtime.Object
+pub fn XCTestLog::as_xctestlog(Self) -> Self
+pub fn XCTestLog::as_xctestobserver(Self) -> XCTestObserver
+pub fn[S : @Foundation.ToNSString] XCTestLog::automatically_notifies_observers_for_key(S) -> Bool
+pub fn XCTestLog::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn XCTestLog::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] XCTestLog::cast(S) -> Self?
+pub fn XCTestLog::class() -> @Objc2Runtime.Class
+pub fn XCTestLog::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn XCTestLog::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn XCTestLog::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn XCTestLog::debug_description() -> String?
+pub fn XCTestLog::description() -> String?
+pub fn XCTestLog::equal(Self, Self) -> Bool
+pub fn XCTestLog::from_object(@Objc2Runtime.Object) -> Self
+pub fn XCTestLog::hash() -> UInt64
+pub fn XCTestLog::hash_combine(Self, Hasher) -> Unit
+pub fn XCTestLog::init(Self) -> Self
+pub fn XCTestLog::initialize() -> Unit
+pub fn XCTestLog::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn XCTestLog::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn XCTestLog::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] XCTestLog::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn XCTestLog::load() -> Unit
+pub fn XCTestLog::log_file_handle(Self) -> @Foundation.NSFileHandle?
+pub fn XCTestLog::new() -> Self
+pub fn XCTestLog::not_equal(Self, Self) -> Bool
+pub fn XCTestLog::output(Self, &Logger) -> Unit
+pub fn XCTestLog::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn XCTestLog::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] XCTestLog::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn XCTestLog::set_version(Int64) -> Unit
+pub fn XCTestLog::static_class() -> @Objc2Runtime.Class?
+pub fn XCTestLog::superclass() -> @Objc2Runtime.Class
+pub fn XCTestLog::tap(Self, (Self) -> Unit) -> Self
+pub fn XCTestLog::to_string(Self) -> String
+pub fn XCTestLog::use_stored_accessor() -> Bool
+pub fn XCTestLog::version() -> Int64
+pub impl Eq for XCTestLog
+pub impl Hash for XCTestLog
+pub impl Show for XCTestLog
+pub impl @Foundation.IsNSObject for XCTestLog
+pub impl @Objc2Runtime.ObjCObject for XCTestLog
+pub impl IsXCTestLog for XCTestLog
+pub impl IsXCTestObserver for XCTestLog
+
+pub struct XCTestObservation(@Objc2Runtime.Object)
+pub fn XCTestObservation::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn XCTestObservation::as_object(Self) -> @Objc2Runtime.Object
+pub fn XCTestObservation::as_xctestobservation(Self) -> Self
+pub fn[S : @Objc2Runtime.ObjCObject] XCTestObservation::cast(S) -> Self?
+pub fn XCTestObservation::equal(Self, Self) -> Bool
+pub fn XCTestObservation::from_object(@Objc2Runtime.Object) -> Self
+pub fn XCTestObservation::hash(Self) -> Int32
+pub fn XCTestObservation::hash_combine(Self, Hasher) -> Unit
+pub fn XCTestObservation::not_equal(Self, Self) -> Bool
+pub fn XCTestObservation::on_test_bundle_did_finish(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSBundle) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn XCTestObservation::on_test_bundle_will_start(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSBundle) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn XCTestObservation::on_test_case_did_fail_with_description_in_file_at_line(@Objc2Runtime.ClassDecl, (Self, XCTestCase, @Foundation.NSString, @Foundation.NSString?, UInt64) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn XCTestObservation::on_test_case_did_finish(@Objc2Runtime.ClassDecl, (Self, XCTestCase) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn XCTestObservation::on_test_case_did_record_expected_failure(@Objc2Runtime.ClassDecl, (Self, XCTestCase, XCTExpectedFailure) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn XCTestObservation::on_test_case_did_record_issue(@Objc2Runtime.ClassDecl, (Self, XCTestCase, XCTIssue) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn XCTestObservation::on_test_case_will_start(@Objc2Runtime.ClassDecl, (Self, XCTestCase) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn XCTestObservation::on_test_suite_did_fail_with_description_in_file_at_line(@Objc2Runtime.ClassDecl, (Self, XCTestSuite, @Foundation.NSString, @Foundation.NSString?, UInt64) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn XCTestObservation::on_test_suite_did_finish(@Objc2Runtime.ClassDecl, (Self, XCTestSuite) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn XCTestObservation::on_test_suite_did_record_expected_failure(@Objc2Runtime.ClassDecl, (Self, XCTestSuite, XCTExpectedFailure) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn XCTestObservation::on_test_suite_did_record_issue(@Objc2Runtime.ClassDecl, (Self, XCTestSuite, XCTIssue) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn XCTestObservation::on_test_suite_will_start(@Objc2Runtime.ClassDecl, (Self, XCTestSuite) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn XCTestObservation::output(Self, &Logger) -> Unit
+pub fn XCTestObservation::static_class() -> @Objc2Runtime.Class?
+pub fn XCTestObservation::tap(Self, (Self) -> Unit) -> Self
+pub fn XCTestObservation::test_bundle_did_finish(Self, @Foundation.NSBundle) -> Unit
+pub fn XCTestObservation::test_bundle_will_start(Self, @Foundation.NSBundle) -> Unit
+pub fn[S : @Foundation.ToNSString] XCTestObservation::test_case_did_fail_with_description(Self, XCTestCase, S, in_file~ : @Foundation.NSString?, at_line~ : UInt64) -> Unit
+pub fn XCTestObservation::test_case_did_finish(Self, XCTestCase) -> Unit
+pub fn XCTestObservation::test_case_did_record_expected_failure(Self, XCTestCase, XCTExpectedFailure) -> Unit
+pub fn XCTestObservation::test_case_did_record_issue(Self, XCTestCase, XCTIssue) -> Unit
+pub fn XCTestObservation::test_case_will_start(Self, XCTestCase) -> Unit
+pub fn[S : @Foundation.ToNSString] XCTestObservation::test_suite_did_fail_with_description(Self, XCTestSuite, S, in_file~ : @Foundation.NSString?, at_line~ : UInt64) -> Unit
+pub fn XCTestObservation::test_suite_did_finish(Self, XCTestSuite) -> Unit
+pub fn XCTestObservation::test_suite_did_record_expected_failure(Self, XCTestSuite, XCTExpectedFailure) -> Unit
+pub fn XCTestObservation::test_suite_did_record_issue(Self, XCTestSuite, XCTIssue) -> Unit
+pub fn XCTestObservation::test_suite_will_start(Self, XCTestSuite) -> Unit
+pub fn XCTestObservation::to_string(Self) -> String
+pub impl Eq for XCTestObservation
+pub impl Hash for XCTestObservation
+pub impl Show for XCTestObservation
+pub impl @Objc2Runtime.ObjCObject for XCTestObservation
+pub impl IsXCTestObservation for XCTestObservation
+
+pub struct XCTestObservationCenter(@Objc2Runtime.Object)
+pub fn XCTestObservationCenter::access_instance_variables_directly() -> Bool
+pub fn XCTestObservationCenter::add_test_observer(Self, XCTestObservation) -> Unit
+pub fn XCTestObservationCenter::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn XCTestObservationCenter::alloc() -> Self
+pub fn XCTestObservationCenter::as_nsobject(Self) -> @Foundation.NSObject
+pub fn XCTestObservationCenter::as_object(Self) -> @Objc2Runtime.Object
+pub fn XCTestObservationCenter::as_xctestobservationcenter(Self) -> Self
+pub fn[S : @Foundation.ToNSString] XCTestObservationCenter::automatically_notifies_observers_for_key(S) -> Bool
+pub fn XCTestObservationCenter::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn XCTestObservationCenter::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] XCTestObservationCenter::cast(S) -> Self?
+pub fn XCTestObservationCenter::class() -> @Objc2Runtime.Class
+pub fn XCTestObservationCenter::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn XCTestObservationCenter::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn XCTestObservationCenter::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn XCTestObservationCenter::debug_description() -> String?
+pub fn XCTestObservationCenter::description() -> String?
+pub fn XCTestObservationCenter::equal(Self, Self) -> Bool
+pub fn XCTestObservationCenter::from_object(@Objc2Runtime.Object) -> Self
+pub fn XCTestObservationCenter::hash() -> UInt64
+pub fn XCTestObservationCenter::hash_combine(Self, Hasher) -> Unit
+pub fn XCTestObservationCenter::init(Self) -> Self
+pub fn XCTestObservationCenter::initialize() -> Unit
+pub fn XCTestObservationCenter::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn XCTestObservationCenter::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn XCTestObservationCenter::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] XCTestObservationCenter::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn XCTestObservationCenter::load() -> Unit
+pub fn XCTestObservationCenter::new() -> Self
+pub fn XCTestObservationCenter::not_equal(Self, Self) -> Bool
+pub fn XCTestObservationCenter::output(Self, &Logger) -> Unit
+pub fn XCTestObservationCenter::remove_test_observer(Self, XCTestObservation) -> Unit
+pub fn XCTestObservationCenter::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn XCTestObservationCenter::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] XCTestObservationCenter::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn XCTestObservationCenter::set_version(Int64) -> Unit
+pub fn XCTestObservationCenter::shared_test_observation_center() -> Self
+pub fn XCTestObservationCenter::static_class() -> @Objc2Runtime.Class?
+pub fn XCTestObservationCenter::superclass() -> @Objc2Runtime.Class
+pub fn XCTestObservationCenter::tap(Self, (Self) -> Unit) -> Self
+pub fn XCTestObservationCenter::to_string(Self) -> String
+pub fn XCTestObservationCenter::use_stored_accessor() -> Bool
+pub fn XCTestObservationCenter::version() -> Int64
+pub impl Eq for XCTestObservationCenter
+pub impl Hash for XCTestObservationCenter
+pub impl Show for XCTestObservationCenter
+pub impl @Foundation.IsNSObject for XCTestObservationCenter
+pub impl @Objc2Runtime.ObjCObject for XCTestObservationCenter
+pub impl IsXCTestObservationCenter for XCTestObservationCenter
+
+pub struct XCTestObserver(@Objc2Runtime.Object)
+pub fn XCTestObserver::access_instance_variables_directly() -> Bool
+pub fn XCTestObserver::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn XCTestObserver::alloc() -> Self
+pub fn XCTestObserver::as_nsobject(Self) -> @Foundation.NSObject
+pub fn XCTestObserver::as_object(Self) -> @Objc2Runtime.Object
+pub fn XCTestObserver::as_xctestobserver(Self) -> Self
+pub fn[S : @Foundation.ToNSString] XCTestObserver::automatically_notifies_observers_for_key(S) -> Bool
+pub fn XCTestObserver::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn XCTestObserver::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] XCTestObserver::cast(S) -> Self?
+pub fn XCTestObserver::class() -> @Objc2Runtime.Class
+pub fn XCTestObserver::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn XCTestObserver::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn XCTestObserver::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn XCTestObserver::debug_description() -> String?
+pub fn XCTestObserver::description() -> String?
+pub fn XCTestObserver::equal(Self, Self) -> Bool
+pub fn XCTestObserver::from_object(@Objc2Runtime.Object) -> Self
+pub fn XCTestObserver::hash() -> UInt64
+pub fn XCTestObserver::hash_combine(Self, Hasher) -> Unit
+pub fn XCTestObserver::init(Self) -> Self
+pub fn XCTestObserver::initialize() -> Unit
+pub fn XCTestObserver::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn XCTestObserver::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn XCTestObserver::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] XCTestObserver::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn XCTestObserver::load() -> Unit
+pub fn XCTestObserver::new() -> Self
+pub fn XCTestObserver::not_equal(Self, Self) -> Bool
+pub fn XCTestObserver::output(Self, &Logger) -> Unit
+pub fn XCTestObserver::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn XCTestObserver::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] XCTestObserver::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn XCTestObserver::set_version(Int64) -> Unit
+pub fn XCTestObserver::start_observing(Self) -> Unit
+pub fn XCTestObserver::static_class() -> @Objc2Runtime.Class?
+pub fn XCTestObserver::stop_observing(Self) -> Unit
+pub fn XCTestObserver::superclass() -> @Objc2Runtime.Class
+pub fn XCTestObserver::tap(Self, (Self) -> Unit) -> Self
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] XCTestObserver::test_case_did_fail(Self, XCTestRun, with_description~ : S, in_file~ : S2, at_line~ : UInt64) -> Unit
+pub fn XCTestObserver::test_case_did_start(Self, XCTestRun) -> Unit
+pub fn XCTestObserver::test_case_did_stop(Self, XCTestRun) -> Unit
+pub fn XCTestObserver::test_suite_did_start(Self, XCTestRun) -> Unit
+pub fn XCTestObserver::test_suite_did_stop(Self, XCTestRun) -> Unit
+pub fn XCTestObserver::to_string(Self) -> String
+pub fn XCTestObserver::use_stored_accessor() -> Bool
+pub fn XCTestObserver::version() -> Int64
+pub impl Eq for XCTestObserver
+pub impl Hash for XCTestObserver
+pub impl Show for XCTestObserver
+pub impl @Foundation.IsNSObject for XCTestObserver
+pub impl @Objc2Runtime.ObjCObject for XCTestObserver
+pub impl IsXCTestObserver for XCTestObserver
+
+pub struct XCTestProbe(@Objc2Runtime.Object)
+pub fn XCTestProbe::access_instance_variables_directly() -> Bool
+pub fn XCTestProbe::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn XCTestProbe::alloc() -> Self
+pub fn XCTestProbe::as_nsobject(Self) -> @Foundation.NSObject
+pub fn XCTestProbe::as_object(Self) -> @Objc2Runtime.Object
+pub fn XCTestProbe::as_xctestprobe(Self) -> Self
+pub fn[S : @Foundation.ToNSString] XCTestProbe::automatically_notifies_observers_for_key(S) -> Bool
+pub fn XCTestProbe::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn XCTestProbe::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] XCTestProbe::cast(S) -> Self?
+pub fn XCTestProbe::class() -> @Objc2Runtime.Class
+pub fn XCTestProbe::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn XCTestProbe::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn XCTestProbe::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn XCTestProbe::debug_description() -> String?
+pub fn XCTestProbe::description() -> String?
+pub fn XCTestProbe::equal(Self, Self) -> Bool
+pub fn XCTestProbe::from_object(@Objc2Runtime.Object) -> Self
+pub fn XCTestProbe::hash() -> UInt64
+pub fn XCTestProbe::hash_combine(Self, Hasher) -> Unit
+pub fn XCTestProbe::init(Self) -> Self
+pub fn XCTestProbe::initialize() -> Unit
+pub fn XCTestProbe::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn XCTestProbe::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn XCTestProbe::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn XCTestProbe::is_testing() -> Bool
+pub fn[S : @Foundation.ToNSString] XCTestProbe::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn XCTestProbe::load() -> Unit
+pub fn XCTestProbe::new() -> Self
+pub fn XCTestProbe::not_equal(Self, Self) -> Bool
+pub fn XCTestProbe::output(Self, &Logger) -> Unit
+pub fn XCTestProbe::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn XCTestProbe::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] XCTestProbe::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn XCTestProbe::set_version(Int64) -> Unit
+pub fn XCTestProbe::static_class() -> @Objc2Runtime.Class?
+pub fn XCTestProbe::superclass() -> @Objc2Runtime.Class
+pub fn XCTestProbe::tap(Self, (Self) -> Unit) -> Self
+pub fn XCTestProbe::to_string(Self) -> String
+pub fn XCTestProbe::use_stored_accessor() -> Bool
+pub fn XCTestProbe::version() -> Int64
+pub impl Eq for XCTestProbe
+pub impl Hash for XCTestProbe
+pub impl Show for XCTestProbe
+pub impl @Foundation.IsNSObject for XCTestProbe
+pub impl @Objc2Runtime.ObjCObject for XCTestProbe
+pub impl IsXCTestProbe for XCTestProbe
+
+pub struct XCTestRun(@Objc2Runtime.Object)
+pub fn XCTestRun::access_instance_variables_directly() -> Bool
+pub fn XCTestRun::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn XCTestRun::alloc() -> Self
+pub fn XCTestRun::as_nsobject(Self) -> @Foundation.NSObject
+pub fn XCTestRun::as_object(Self) -> @Objc2Runtime.Object
+pub fn XCTestRun::as_xctestrun(Self) -> Self
+pub fn[S : @Foundation.ToNSString] XCTestRun::automatically_notifies_observers_for_key(S) -> Bool
+pub fn XCTestRun::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn XCTestRun::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] XCTestRun::cast(S) -> Self?
+pub fn XCTestRun::class() -> @Objc2Runtime.Class
+pub fn XCTestRun::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn XCTestRun::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn XCTestRun::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn XCTestRun::debug_description() -> String?
+pub fn XCTestRun::description() -> String?
+pub fn XCTestRun::equal(Self, Self) -> Bool
+pub fn XCTestRun::execution_count(Self) -> UInt64
+pub fn XCTestRun::failure_count(Self) -> UInt64
+pub fn XCTestRun::from_object(@Objc2Runtime.Object) -> Self
+pub fn XCTestRun::has_been_skipped(Self) -> Bool
+pub fn XCTestRun::has_succeeded(Self) -> Bool
+pub fn XCTestRun::hash() -> UInt64
+pub fn XCTestRun::hash_combine(Self, Hasher) -> Unit
+pub fn XCTestRun::init_with_test(Self, XCTest) -> Self
+pub fn XCTestRun::initialize() -> Unit
+pub fn XCTestRun::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn XCTestRun::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn XCTestRun::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] XCTestRun::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn XCTestRun::load() -> Unit
+pub fn XCTestRun::new_with_test(XCTest) -> Self
+pub fn XCTestRun::not_equal(Self, Self) -> Bool
+pub fn XCTestRun::output(Self, &Logger) -> Unit
+pub fn[S : @Foundation.ToNSString] XCTestRun::record_failure_with_description(Self, S, in_file~ : @Foundation.NSString?, at_line~ : UInt64, expected~ : Bool) -> Unit
+pub fn XCTestRun::record_issue(Self, XCTIssue) -> Unit
+pub fn XCTestRun::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn XCTestRun::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] XCTestRun::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn XCTestRun::set_version(Int64) -> Unit
+pub fn XCTestRun::skip_count(Self) -> UInt64
+pub fn XCTestRun::start(Self) -> Unit
+pub fn XCTestRun::start_date(Self) -> @Foundation.NSDate?
+pub fn XCTestRun::static_class() -> @Objc2Runtime.Class?
+pub fn XCTestRun::stop(Self) -> Unit
+pub fn XCTestRun::stop_date(Self) -> @Foundation.NSDate?
+pub fn XCTestRun::superclass() -> @Objc2Runtime.Class
+pub fn XCTestRun::tap(Self, (Self) -> Unit) -> Self
+pub fn XCTestRun::test_(Self) -> XCTest
+pub fn XCTestRun::test_case_count(Self) -> UInt64
+pub fn XCTestRun::test_duration(Self) -> Double
+pub fn XCTestRun::test_run_with_test(XCTest) -> Self
+pub fn XCTestRun::to_string(Self) -> String
+pub fn XCTestRun::total_duration(Self) -> Double
+pub fn XCTestRun::total_failure_count(Self) -> UInt64
+pub fn XCTestRun::unexpected_exception_count(Self) -> UInt64
+pub fn XCTestRun::use_stored_accessor() -> Bool
+pub fn XCTestRun::version() -> Int64
+pub impl Eq for XCTestRun
+pub impl Hash for XCTestRun
+pub impl Show for XCTestRun
+pub impl @Foundation.IsNSObject for XCTestRun
+pub impl @Objc2Runtime.ObjCObject for XCTestRun
+pub impl IsXCTestRun for XCTestRun
+
+pub struct XCTestSuite(@Objc2Runtime.Object)
+pub fn XCTestSuite::access_instance_variables_directly() -> Bool
+pub fn XCTestSuite::add_test(Self, XCTest) -> Unit
+pub fn XCTestSuite::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn XCTestSuite::alloc() -> Self
+pub fn XCTestSuite::as_nsobject(Self) -> @Foundation.NSObject
+pub fn XCTestSuite::as_object(Self) -> @Objc2Runtime.Object
+pub fn XCTestSuite::as_xctest(Self) -> XCTest
+pub fn XCTestSuite::as_xctestsuite(Self) -> Self
+pub fn[S : @Foundation.ToNSString] XCTestSuite::automatically_notifies_observers_for_key(S) -> Bool
+pub fn XCTestSuite::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn XCTestSuite::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] XCTestSuite::cast(S) -> Self?
+pub fn XCTestSuite::class() -> @Objc2Runtime.Class
+pub fn XCTestSuite::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn XCTestSuite::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn XCTestSuite::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn XCTestSuite::debug_description() -> String?
+pub fn XCTestSuite::default_test_suite() -> Self
+pub fn XCTestSuite::description() -> String?
+pub fn XCTestSuite::equal(Self, Self) -> Bool
+pub fn XCTestSuite::from_object(@Objc2Runtime.Object) -> Self
+pub fn XCTestSuite::hash() -> UInt64
+pub fn XCTestSuite::hash_combine(Self, Hasher) -> Unit
+pub fn[S : @Foundation.ToNSString] XCTestSuite::init_with_name(Self, S) -> Self
+pub fn XCTestSuite::initialize() -> Unit
+pub fn XCTestSuite::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn XCTestSuite::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn XCTestSuite::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] XCTestSuite::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn XCTestSuite::load() -> Unit
+pub fn[S : @Foundation.ToNSString] XCTestSuite::new_with_name(S) -> Self
+pub fn XCTestSuite::not_equal(Self, Self) -> Bool
+pub fn XCTestSuite::output(Self, &Logger) -> Unit
+pub fn XCTestSuite::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn XCTestSuite::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] XCTestSuite::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn XCTestSuite::set_version(Int64) -> Unit
+pub fn XCTestSuite::static_class() -> @Objc2Runtime.Class?
+pub fn XCTestSuite::superclass() -> @Objc2Runtime.Class
+pub fn XCTestSuite::tap(Self, (Self) -> Unit) -> Self
+pub fn[S : @Foundation.ToNSString] XCTestSuite::test_suite_for_bundle_path(S) -> Self
+pub fn XCTestSuite::test_suite_for_test_case_class(@Objc2Runtime.Class) -> Self
+pub fn[S : @Foundation.ToNSString] XCTestSuite::test_suite_for_test_case_with_name(S) -> Self
+pub fn[S : @Foundation.ToNSString] XCTestSuite::test_suite_with_name(S) -> Self
+pub fn XCTestSuite::tests(Self) -> @Foundation.NSArrayOf[XCTest]
+pub fn XCTestSuite::to_string(Self) -> String
+pub fn XCTestSuite::use_stored_accessor() -> Bool
+pub fn XCTestSuite::version() -> Int64
+pub impl Eq for XCTestSuite
+pub impl Hash for XCTestSuite
+pub impl Show for XCTestSuite
+pub impl @Foundation.IsNSObject for XCTestSuite
+pub impl @Objc2Runtime.ObjCObject for XCTestSuite
+pub impl IsXCTest for XCTestSuite
+pub impl IsXCTestSuite for XCTestSuite
+
+pub struct XCTestSuiteRun(@Objc2Runtime.Object)
+pub fn XCTestSuiteRun::access_instance_variables_directly() -> Bool
+pub fn XCTestSuiteRun::add_test_run(Self, XCTestRun) -> Unit
+pub fn XCTestSuiteRun::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn XCTestSuiteRun::alloc() -> Self
+pub fn XCTestSuiteRun::as_nsobject(Self) -> @Foundation.NSObject
+pub fn XCTestSuiteRun::as_object(Self) -> @Objc2Runtime.Object
+pub fn XCTestSuiteRun::as_xctestrun(Self) -> XCTestRun
+pub fn XCTestSuiteRun::as_xctestsuiterun(Self) -> Self
+pub fn[S : @Foundation.ToNSString] XCTestSuiteRun::automatically_notifies_observers_for_key(S) -> Bool
+pub fn XCTestSuiteRun::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn XCTestSuiteRun::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] XCTestSuiteRun::cast(S) -> Self?
+pub fn XCTestSuiteRun::class() -> @Objc2Runtime.Class
+pub fn XCTestSuiteRun::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn XCTestSuiteRun::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn XCTestSuiteRun::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn XCTestSuiteRun::debug_description() -> String?
+pub fn XCTestSuiteRun::description() -> String?
+pub fn XCTestSuiteRun::equal(Self, Self) -> Bool
+pub fn XCTestSuiteRun::from_object(@Objc2Runtime.Object) -> Self
+pub fn XCTestSuiteRun::hash() -> UInt64
+pub fn XCTestSuiteRun::hash_combine(Self, Hasher) -> Unit
+pub fn XCTestSuiteRun::init(Self) -> Self
+pub fn XCTestSuiteRun::init_with_test(Self, XCTest) -> Self
+pub fn XCTestSuiteRun::initialize() -> Unit
+pub fn XCTestSuiteRun::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn XCTestSuiteRun::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn XCTestSuiteRun::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] XCTestSuiteRun::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn XCTestSuiteRun::load() -> Unit
+pub fn XCTestSuiteRun::new() -> Self
+pub fn XCTestSuiteRun::new_with_test(XCTest) -> Self
+pub fn XCTestSuiteRun::not_equal(Self, Self) -> Bool
+pub fn XCTestSuiteRun::output(Self, &Logger) -> Unit
+pub fn XCTestSuiteRun::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn XCTestSuiteRun::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] XCTestSuiteRun::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn XCTestSuiteRun::set_version(Int64) -> Unit
+pub fn XCTestSuiteRun::static_class() -> @Objc2Runtime.Class?
+pub fn XCTestSuiteRun::superclass() -> @Objc2Runtime.Class
+pub fn XCTestSuiteRun::tap(Self, (Self) -> Unit) -> Self
+pub fn XCTestSuiteRun::test_run_with_test(XCTest) -> Self
+pub fn XCTestSuiteRun::test_runs(Self) -> @Foundation.NSArrayOf[XCTestRun]
+pub fn XCTestSuiteRun::to_string(Self) -> String
+pub fn XCTestSuiteRun::use_stored_accessor() -> Bool
+pub fn XCTestSuiteRun::version() -> Int64
+pub impl Eq for XCTestSuiteRun
+pub impl Hash for XCTestSuiteRun
+pub impl Show for XCTestSuiteRun
+pub impl @Foundation.IsNSObject for XCTestSuiteRun
+pub impl @Objc2Runtime.ObjCObject for XCTestSuiteRun
+pub impl IsXCTestRun for XCTestSuiteRun
+pub impl IsXCTestSuiteRun for XCTestSuiteRun
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Foundation {type NSObject}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsXCTActivity {
+  fn as_xctactivity(Self) -> XCTActivity
+}
+
+pub(open) trait IsXCTApplicationLaunchMetric {
+  fn as_xctapplicationlaunchmetric(Self) -> XCTApplicationLaunchMetric
+}
+
+pub(open) trait IsXCTAttachment {
+  fn as_xctattachment(Self) -> XCTAttachment
+}
+
+pub(open) trait IsXCTCPUMetric {
+  fn as_xctcpumetric(Self) -> XCTCPUMetric
+}
+
+pub(open) trait IsXCTClockMetric {
+  fn as_xctclockmetric(Self) -> XCTClockMetric
+}
+
+pub(open) trait IsXCTContext {
+  fn as_xctcontext(Self) -> XCTContext
+}
+
+pub(open) trait IsXCTDarwinNotificationExpectation {
+  fn as_xctdarwinnotificationexpectation(Self) -> XCTDarwinNotificationExpectation
+}
+
+pub(open) trait IsXCTExpectedFailure {
+  fn as_xctexpectedfailure(Self) -> XCTExpectedFailure
+}
+
+pub(open) trait IsXCTExpectedFailureOptions {
+  fn as_xctexpectedfailureoptions(Self) -> XCTExpectedFailureOptions
+}
+
+pub(open) trait IsXCTHitchMetric {
+  fn as_xcthitchmetric(Self) -> XCTHitchMetric
+}
+
+pub(open) trait IsXCTIssue {
+  fn as_xctissue(Self) -> XCTIssue
+}
+
+pub(open) trait IsXCTKVOExpectation {
+  fn as_xctkvoexpectation(Self) -> XCTKVOExpectation
+}
+
+pub(open) trait IsXCTMeasureOptions {
+  fn as_xctmeasureoptions(Self) -> XCTMeasureOptions
+}
+
+pub(open) trait IsXCTMemoryMetric {
+  fn as_xctmemorymetric(Self) -> XCTMemoryMetric
+}
+
+pub(open) trait IsXCTMetric {
+  fn as_xctmetric(Self) -> XCTMetric
+}
+
+pub(open) trait IsXCTMutableIssue {
+  fn as_xctmutableissue(Self) -> XCTMutableIssue
+}
+
+pub(open) trait IsXCTNSNotificationExpectation {
+  fn as_xctnsnotificationexpectation(Self) -> XCTNSNotificationExpectation
+}
+
+pub(open) trait IsXCTNSPredicateExpectation {
+  fn as_xctnspredicateexpectation(Self) -> XCTNSPredicateExpectation
+}
+
+pub(open) trait IsXCTOSSignpostMetric {
+  fn as_xctossignpostmetric(Self) -> XCTOSSignpostMetric
+}
+
+pub(open) trait IsXCTPerformanceMeasurement {
+  fn as_xctperformancemeasurement(Self) -> XCTPerformanceMeasurement
+}
+
+pub(open) trait IsXCTPerformanceMeasurementTimestamp {
+  fn as_xctperformancemeasurementtimestamp(Self) -> XCTPerformanceMeasurementTimestamp
+}
+
+pub(open) trait IsXCTSourceCodeContext {
+  fn as_xctsourcecodecontext(Self) -> XCTSourceCodeContext
+}
+
+pub(open) trait IsXCTSourceCodeFrame {
+  fn as_xctsourcecodeframe(Self) -> XCTSourceCodeFrame
+}
+
+pub(open) trait IsXCTSourceCodeLocation {
+  fn as_xctsourcecodelocation(Self) -> XCTSourceCodeLocation
+}
+
+pub(open) trait IsXCTSourceCodeSymbolInfo {
+  fn as_xctsourcecodesymbolinfo(Self) -> XCTSourceCodeSymbolInfo
+}
+
+pub(open) trait IsXCTStorageMetric {
+  fn as_xctstoragemetric(Self) -> XCTStorageMetric
+}
+
+pub(open) trait IsXCTWaiter {
+  fn as_xctwaiter(Self) -> XCTWaiter
+}
+
+pub(open) trait IsXCTWaiterDelegate {
+  fn as_xctwaiterdelegate(Self) -> XCTWaiterDelegate
+}
+
+pub(open) trait IsXCTest {
+  fn as_xctest(Self) -> XCTest
+}
+
+pub(open) trait IsXCTestCase {
+  fn as_xctestcase(Self) -> XCTestCase
+}
+
+pub(open) trait IsXCTestCaseRun {
+  fn as_xctestcaserun(Self) -> XCTestCaseRun
+}
+
+pub(open) trait IsXCTestExpectation {
+  fn as_xctestexpectation(Self) -> XCTestExpectation
+}
+
+pub(open) trait IsXCTestLog {
+  fn as_xctestlog(Self) -> XCTestLog
+}
+
+pub(open) trait IsXCTestObservation {
+  fn as_xctestobservation(Self) -> XCTestObservation
+}
+
+pub(open) trait IsXCTestObservationCenter {
+  fn as_xctestobservationcenter(Self) -> XCTestObservationCenter
+}
+
+pub(open) trait IsXCTestObserver {
+  fn as_xctestobserver(Self) -> XCTestObserver
+}
+
+pub(open) trait IsXCTestProbe {
+  fn as_xctestprobe(Self) -> XCTestProbe
+}
+
+pub(open) trait IsXCTestRun {
+  fn as_xctestrun(Self) -> XCTestRun
+}
+
+pub(open) trait IsXCTestSuite {
+  fn as_xctestsuite(Self) -> XCTestSuite
+}
+
+pub(open) trait IsXCTestSuiteRun {
+  fn as_xctestsuiterun(Self) -> XCTestSuiteRun
+}

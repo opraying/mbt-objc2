@@ -1,0 +1,178 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/DeviceCheck"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Objc2Runtime",
+}
+
+// Values
+pub const DCErrorFeatureUnsupported : Int64 = 1
+
+pub const DCErrorInvalidInput : Int64 = 2
+
+pub const DCErrorInvalidKey : Int64 = 3
+
+pub const DCErrorServerUnavailable : Int64 = 4
+
+pub const DCErrorUnknownSystemFailure : Int64 = 0
+
+pub fn dc_error_domain() -> String?
+
+// Errors
+
+// Types and methods
+pub struct DCAppAttestService(@Objc2Runtime.Object)
+pub fn DCAppAttestService::access_instance_variables_directly() -> Bool
+pub fn DCAppAttestService::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn DCAppAttestService::alloc() -> Self
+pub fn DCAppAttestService::as_dcappattestservice(Self) -> Self
+pub fn DCAppAttestService::as_nsobject(Self) -> @Foundation.NSObject
+pub fn DCAppAttestService::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] DCAppAttestService::attest_key(Self, S, client_data_hash~ : @Foundation.NSData, completion_handler~ : (@Foundation.NSData?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn[S : @Foundation.ToNSString] DCAppAttestService::attest_key_async(Self, S, client_data_hash~ : @Foundation.NSData) -> @Foundation.NSData? raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] DCAppAttestService::attest_key_raw(Self, S, client_data_hash~ : @Foundation.NSData, completion_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn[S : @Foundation.ToNSString] DCAppAttestService::automatically_notifies_observers_for_key(S) -> Bool
+pub fn DCAppAttestService::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn DCAppAttestService::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] DCAppAttestService::cast(S) -> Self?
+pub fn DCAppAttestService::class() -> @Objc2Runtime.Class
+pub fn DCAppAttestService::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn DCAppAttestService::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn DCAppAttestService::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn DCAppAttestService::debug_description() -> String?
+pub fn DCAppAttestService::description() -> String?
+pub fn DCAppAttestService::equal(Self, Self) -> Bool
+pub fn DCAppAttestService::from_object(@Objc2Runtime.Object) -> Self
+pub fn[S : @Foundation.ToNSString] DCAppAttestService::generate_assertion(Self, S, client_data_hash~ : @Foundation.NSData, completion_handler~ : (@Foundation.NSData?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn[S : @Foundation.ToNSString] DCAppAttestService::generate_assertion_async(Self, S, client_data_hash~ : @Foundation.NSData) -> @Foundation.NSData? raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString] DCAppAttestService::generate_assertion_raw(Self, S, client_data_hash~ : @Foundation.NSData, completion_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn DCAppAttestService::generate_key(Self, (@Foundation.NSString?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn DCAppAttestService::generate_key_async(Self) -> String? raise @Objc2Runtime.CocoaError
+pub fn DCAppAttestService::generate_key_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn DCAppAttestService::hash() -> UInt64
+pub fn DCAppAttestService::hash_combine(Self, Hasher) -> Unit
+pub fn DCAppAttestService::init(Self) -> Self
+pub fn DCAppAttestService::initialize() -> Unit
+pub fn DCAppAttestService::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn DCAppAttestService::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn DCAppAttestService::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn DCAppAttestService::is_supported(Self) -> Bool
+pub fn[S : @Foundation.ToNSString] DCAppAttestService::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn DCAppAttestService::load() -> Unit
+pub fn DCAppAttestService::new() -> Self
+pub fn DCAppAttestService::not_equal(Self, Self) -> Bool
+pub fn DCAppAttestService::output(Self, &Logger) -> Unit
+pub fn DCAppAttestService::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn DCAppAttestService::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] DCAppAttestService::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn DCAppAttestService::set_version(Int64) -> Unit
+pub fn DCAppAttestService::shared_service() -> Self
+pub fn DCAppAttestService::static_class() -> @Objc2Runtime.Class?
+pub fn DCAppAttestService::superclass() -> @Objc2Runtime.Class
+pub fn DCAppAttestService::tap(Self, (Self) -> Unit) -> Self
+pub fn DCAppAttestService::to_string(Self) -> String
+pub fn DCAppAttestService::use_stored_accessor() -> Bool
+pub fn DCAppAttestService::version() -> Int64
+pub impl Eq for DCAppAttestService
+pub impl Hash for DCAppAttestService
+pub impl Show for DCAppAttestService
+pub impl IsDCAppAttestService for DCAppAttestService
+pub impl @Foundation.IsNSObject for DCAppAttestService
+pub impl @Objc2Runtime.ObjCObject for DCAppAttestService
+
+pub struct DCDevice(@Objc2Runtime.Object)
+pub fn DCDevice::access_instance_variables_directly() -> Bool
+pub fn DCDevice::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn DCDevice::alloc() -> Self
+pub fn DCDevice::as_dcdevice(Self) -> Self
+pub fn DCDevice::as_nsobject(Self) -> @Foundation.NSObject
+pub fn DCDevice::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] DCDevice::automatically_notifies_observers_for_key(S) -> Bool
+pub fn DCDevice::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn DCDevice::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] DCDevice::cast(S) -> Self?
+pub fn DCDevice::class() -> @Objc2Runtime.Class
+pub fn DCDevice::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn DCDevice::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn DCDevice::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn DCDevice::current_device() -> Self
+pub fn DCDevice::debug_description() -> String?
+pub fn DCDevice::description() -> String?
+pub fn DCDevice::equal(Self, Self) -> Bool
+pub fn DCDevice::from_object(@Objc2Runtime.Object) -> Self
+pub fn DCDevice::generate_token(Self, (@Foundation.NSData?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+pub async fn DCDevice::generate_token_async(Self) -> @Foundation.NSData? raise @Objc2Runtime.CocoaError
+pub fn DCDevice::generate_token_raw(Self, @Objc2Runtime.Block) -> Unit
+pub fn DCDevice::hash() -> UInt64
+pub fn DCDevice::hash_combine(Self, Hasher) -> Unit
+pub fn DCDevice::init(Self) -> Self
+pub fn DCDevice::initialize() -> Unit
+pub fn DCDevice::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn DCDevice::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn DCDevice::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn DCDevice::is_supported(Self) -> Bool
+pub fn[S : @Foundation.ToNSString] DCDevice::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn DCDevice::load() -> Unit
+pub fn DCDevice::new() -> Self
+pub fn DCDevice::not_equal(Self, Self) -> Bool
+pub fn DCDevice::output(Self, &Logger) -> Unit
+pub fn DCDevice::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn DCDevice::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] DCDevice::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn DCDevice::set_version(Int64) -> Unit
+pub fn DCDevice::static_class() -> @Objc2Runtime.Class?
+pub fn DCDevice::superclass() -> @Objc2Runtime.Class
+pub fn DCDevice::tap(Self, (Self) -> Unit) -> Self
+pub fn DCDevice::to_string(Self) -> String
+pub fn DCDevice::use_stored_accessor() -> Bool
+pub fn DCDevice::version() -> Int64
+pub impl Eq for DCDevice
+pub impl Hash for DCDevice
+pub impl Show for DCDevice
+pub impl IsDCDevice for DCDevice
+pub impl @Foundation.IsNSObject for DCDevice
+pub impl @Objc2Runtime.ObjCObject for DCDevice
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct DCError(Int64)
+pub fn DCError::compare(Self, Self) -> Int32
+pub fn DCError::equal(Self, Self) -> Bool
+pub fn DCError::feature_unsupported() -> Self
+pub fn DCError::from_raw(Int64) -> Self
+pub fn DCError::hash(Self) -> Int32
+pub fn DCError::hash_combine(Self, Hasher) -> Unit
+pub fn DCError::invalid_input() -> Self
+pub fn DCError::invalid_key() -> Self
+pub fn DCError::not_equal(Self, Self) -> Bool
+pub fn DCError::op_ge(Self, Self) -> Bool
+pub fn DCError::op_gt(Self, Self) -> Bool
+pub fn DCError::op_le(Self, Self) -> Bool
+pub fn DCError::op_lt(Self, Self) -> Bool
+pub fn DCError::output(Self, &Logger) -> Unit
+pub fn DCError::server_unavailable() -> Self
+pub fn DCError::to_raw(Self) -> Int64
+pub fn DCError::to_repr(Self) -> @debug.Repr
+pub fn DCError::to_string(Self) -> String
+pub fn DCError::unknown_system_failure() -> Self
+pub impl Show for DCError
+pub impl @Objc2Runtime.CEnum for DCError
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsDCAppAttestService {
+  fn as_dcappattestservice(Self) -> DCAppAttestService
+}
+
+pub(open) trait IsDCDevice {
+  fn as_dcdevice(Self) -> DCDevice
+}

@@ -1,0 +1,527 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/MessageUI"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Messages",
+  "opraying/objc2/Objc2Runtime",
+  "opraying/objc2/UIKit",
+}
+
+// Values
+pub const MFMailComposeControllerDeferredActionAddMissingRecipients : Int64 = 2
+
+pub const MFMailComposeControllerDeferredActionAdjustInsertionPoint : Int64 = 1
+
+pub const MFMailComposeControllerDeferredActionNone : Int64 = 0
+
+pub const MFMailComposeErrorCodeSaveFailed : Int64 = 0
+
+pub const MFMailComposeErrorCodeSendFailed : Int64 = 1
+
+pub const MFMailComposeResultCancelled : Int64 = 0
+
+pub const MFMailComposeResultFailed : Int64 = 3
+
+pub const MFMailComposeResultSaved : Int64 = 1
+
+pub const MFMailComposeResultSent : Int64 = 2
+
+pub const MessageComposeResultCancelled : Int64 = 0
+
+pub const MessageComposeResultFailed : Int64 = 2
+
+pub const MessageComposeResultSent : Int64 = 1
+
+pub fn mf_mail_compose_error_domain() -> String?
+
+pub fn mf_message_compose_view_controller_attachment_alternate_filename() -> String?
+
+pub fn mf_message_compose_view_controller_attachment_url() -> String?
+
+pub fn mf_message_compose_view_controller_text_message_availability_did_change_notification() -> String?
+
+pub fn mf_message_compose_view_controller_text_message_availability_key() -> String?
+
+// Errors
+
+// Types and methods
+pub struct MFComposeAssistantViewController(@Objc2Runtime.Object)
+pub fn MFComposeAssistantViewController::access_instance_variables_directly() -> Bool
+pub fn MFComposeAssistantViewController::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MFComposeAssistantViewController::alloc() -> Self
+pub fn MFComposeAssistantViewController::alloc_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn MFComposeAssistantViewController::as_mfcomposeassistantviewcontroller(Self) -> Self
+pub fn MFComposeAssistantViewController::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MFComposeAssistantViewController::as_object(Self) -> @Objc2Runtime.Object
+pub fn MFComposeAssistantViewController::as_uiresponder(Self) -> @UIKit.UIResponder
+pub fn MFComposeAssistantViewController::as_uiviewcontroller(Self) -> @UIKit.UIViewController
+pub fn MFComposeAssistantViewController::attempt_rotation_to_device_orientation() -> Unit
+pub fn[S : @Foundation.ToNSString] MFComposeAssistantViewController::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MFComposeAssistantViewController::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MFComposeAssistantViewController::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MFComposeAssistantViewController::cast(S) -> Self?
+pub fn MFComposeAssistantViewController::class() -> @Objc2Runtime.Class
+pub fn MFComposeAssistantViewController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MFComposeAssistantViewController::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn[S : @Foundation.ToNSString] MFComposeAssistantViewController::clear_text_input_context_identifier(S) -> Unit
+pub fn MFComposeAssistantViewController::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MFComposeAssistantViewController::debug_description() -> String?
+pub fn MFComposeAssistantViewController::description() -> String?
+pub fn MFComposeAssistantViewController::equal(Self, Self) -> Bool
+pub fn MFComposeAssistantViewController::from_object(@Objc2Runtime.Object) -> Self
+pub fn MFComposeAssistantViewController::hash() -> UInt64
+pub fn MFComposeAssistantViewController::hash_combine(Self, Hasher) -> Unit
+pub fn MFComposeAssistantViewController::init(Self) -> Self
+pub fn MFComposeAssistantViewController::init_with_coder(Self, @Foundation.NSCoder) -> Self?
+pub fn MFComposeAssistantViewController::init_with_delegate(Self, MFComposeAssistantViewControllerDelegate) -> Self
+pub fn MFComposeAssistantViewController::init_with_nib_name(Self, nib_name_or_nil? : @Foundation.NSString, bundle? : @Foundation.NSBundle) -> Self
+pub fn MFComposeAssistantViewController::initialize() -> Unit
+pub fn MFComposeAssistantViewController::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MFComposeAssistantViewController::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MFComposeAssistantViewController::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MFComposeAssistantViewController::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MFComposeAssistantViewController::load() -> Unit
+pub fn MFComposeAssistantViewController::mtm(Self) -> @Objc2Runtime.MainThreadMarker
+pub fn MFComposeAssistantViewController::new() -> Self
+pub fn MFComposeAssistantViewController::new_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn MFComposeAssistantViewController::new_with_coder(@Foundation.NSCoder) -> Self?
+pub fn MFComposeAssistantViewController::new_with_delegate(MFComposeAssistantViewControllerDelegate) -> Self
+pub fn MFComposeAssistantViewController::new_with_nib_name(nib_name_or_nil? : @Foundation.NSString, bundle? : @Foundation.NSBundle) -> Self
+pub fn MFComposeAssistantViewController::not_equal(Self, Self) -> Bool
+pub fn MFComposeAssistantViewController::output(Self, &Logger) -> Unit
+pub fn MFComposeAssistantViewController::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MFComposeAssistantViewController::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn MFComposeAssistantViewController::set_version(Int64) -> Unit
+pub fn MFComposeAssistantViewController::static_class() -> @Objc2Runtime.Class?
+pub fn MFComposeAssistantViewController::superclass() -> @Objc2Runtime.Class
+pub fn MFComposeAssistantViewController::tap(Self, (Self) -> Unit) -> Self
+pub fn MFComposeAssistantViewController::to_string(Self) -> String
+pub fn MFComposeAssistantViewController::use_stored_accessor() -> Bool
+pub fn MFComposeAssistantViewController::version() -> Int64
+pub impl Eq for MFComposeAssistantViewController
+pub impl Hash for MFComposeAssistantViewController
+pub impl Show for MFComposeAssistantViewController
+pub impl @Foundation.IsNSObject for MFComposeAssistantViewController
+pub impl IsMFComposeAssistantViewController for MFComposeAssistantViewController
+pub impl @Objc2Runtime.MainThreadOnly for MFComposeAssistantViewController
+pub impl @Objc2Runtime.ObjCObject for MFComposeAssistantViewController
+pub impl @UIKit.IsUIResponder for MFComposeAssistantViewController
+pub impl @UIKit.IsUIViewController for MFComposeAssistantViewController
+
+pub struct MFComposeAssistantViewControllerDelegate(@Objc2Runtime.Object)
+pub fn MFComposeAssistantViewControllerDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MFComposeAssistantViewControllerDelegate::as_mfcomposeassistantviewcontrollerdelegate(Self) -> Self
+pub fn MFComposeAssistantViewControllerDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] MFComposeAssistantViewControllerDelegate::cast(S) -> Self?
+pub fn MFComposeAssistantViewControllerDelegate::compose_assistant_view_controller(Self, MFComposeAssistantViewController, did_compose_draft~ : MFMailDraft) -> Unit
+pub fn MFComposeAssistantViewControllerDelegate::equal(Self, Self) -> Bool
+pub fn MFComposeAssistantViewControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn MFComposeAssistantViewControllerDelegate::hash(Self) -> Int32
+pub fn MFComposeAssistantViewControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn MFComposeAssistantViewControllerDelegate::not_equal(Self, Self) -> Bool
+pub fn MFComposeAssistantViewControllerDelegate::on_did_compose_draft(@Objc2Runtime.ClassDecl, (Self, MFComposeAssistantViewController, MFMailDraft) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MFComposeAssistantViewControllerDelegate::output(Self, &Logger) -> Unit
+pub fn MFComposeAssistantViewControllerDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn MFComposeAssistantViewControllerDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn MFComposeAssistantViewControllerDelegate::to_string(Self) -> String
+pub impl Eq for MFComposeAssistantViewControllerDelegate
+pub impl Hash for MFComposeAssistantViewControllerDelegate
+pub impl Show for MFComposeAssistantViewControllerDelegate
+pub impl IsMFComposeAssistantViewControllerDelegate for MFComposeAssistantViewControllerDelegate
+pub impl @Objc2Runtime.ObjCObject for MFComposeAssistantViewControllerDelegate
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct MFMailComposeControllerDeferredAction(Int64)
+pub fn MFMailComposeControllerDeferredAction::add_missing_recipients() -> Self
+pub fn MFMailComposeControllerDeferredAction::adjust_insertion_point() -> Self
+pub fn MFMailComposeControllerDeferredAction::compare(Self, Self) -> Int32
+pub fn MFMailComposeControllerDeferredAction::equal(Self, Self) -> Bool
+pub fn MFMailComposeControllerDeferredAction::from_raw(Int64) -> Self
+pub fn MFMailComposeControllerDeferredAction::hash(Self) -> Int32
+pub fn MFMailComposeControllerDeferredAction::hash_combine(Self, Hasher) -> Unit
+pub fn MFMailComposeControllerDeferredAction::none() -> Self
+pub fn MFMailComposeControllerDeferredAction::not_equal(Self, Self) -> Bool
+pub fn MFMailComposeControllerDeferredAction::op_ge(Self, Self) -> Bool
+pub fn MFMailComposeControllerDeferredAction::op_gt(Self, Self) -> Bool
+pub fn MFMailComposeControllerDeferredAction::op_le(Self, Self) -> Bool
+pub fn MFMailComposeControllerDeferredAction::op_lt(Self, Self) -> Bool
+pub fn MFMailComposeControllerDeferredAction::output(Self, &Logger) -> Unit
+pub fn MFMailComposeControllerDeferredAction::to_raw(Self) -> Int64
+pub fn MFMailComposeControllerDeferredAction::to_repr(Self) -> @debug.Repr
+pub fn MFMailComposeControllerDeferredAction::to_string(Self) -> String
+pub impl Show for MFMailComposeControllerDeferredAction
+pub impl @Objc2Runtime.CEnum for MFMailComposeControllerDeferredAction
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct MFMailComposeErrorCode(Int64)
+pub fn MFMailComposeErrorCode::compare(Self, Self) -> Int32
+pub fn MFMailComposeErrorCode::equal(Self, Self) -> Bool
+pub fn MFMailComposeErrorCode::from_raw(Int64) -> Self
+pub fn MFMailComposeErrorCode::hash(Self) -> Int32
+pub fn MFMailComposeErrorCode::hash_combine(Self, Hasher) -> Unit
+pub fn MFMailComposeErrorCode::not_equal(Self, Self) -> Bool
+pub fn MFMailComposeErrorCode::op_ge(Self, Self) -> Bool
+pub fn MFMailComposeErrorCode::op_gt(Self, Self) -> Bool
+pub fn MFMailComposeErrorCode::op_le(Self, Self) -> Bool
+pub fn MFMailComposeErrorCode::op_lt(Self, Self) -> Bool
+pub fn MFMailComposeErrorCode::output(Self, &Logger) -> Unit
+pub fn MFMailComposeErrorCode::save_failed() -> Self
+pub fn MFMailComposeErrorCode::send_failed() -> Self
+pub fn MFMailComposeErrorCode::to_raw(Self) -> Int64
+pub fn MFMailComposeErrorCode::to_repr(Self) -> @debug.Repr
+pub fn MFMailComposeErrorCode::to_string(Self) -> String
+pub impl Show for MFMailComposeErrorCode
+pub impl @Objc2Runtime.CEnum for MFMailComposeErrorCode
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct MFMailComposeResult(Int64)
+pub fn MFMailComposeResult::cancelled() -> Self
+pub fn MFMailComposeResult::compare(Self, Self) -> Int32
+pub fn MFMailComposeResult::equal(Self, Self) -> Bool
+pub fn MFMailComposeResult::failed() -> Self
+pub fn MFMailComposeResult::from_raw(Int64) -> Self
+pub fn MFMailComposeResult::hash(Self) -> Int32
+pub fn MFMailComposeResult::hash_combine(Self, Hasher) -> Unit
+pub fn MFMailComposeResult::not_equal(Self, Self) -> Bool
+pub fn MFMailComposeResult::op_ge(Self, Self) -> Bool
+pub fn MFMailComposeResult::op_gt(Self, Self) -> Bool
+pub fn MFMailComposeResult::op_le(Self, Self) -> Bool
+pub fn MFMailComposeResult::op_lt(Self, Self) -> Bool
+pub fn MFMailComposeResult::output(Self, &Logger) -> Unit
+pub fn MFMailComposeResult::saved() -> Self
+pub fn MFMailComposeResult::sent() -> Self
+pub fn MFMailComposeResult::to_raw(Self) -> Int64
+pub fn MFMailComposeResult::to_repr(Self) -> @debug.Repr
+pub fn MFMailComposeResult::to_string(Self) -> String
+pub impl Show for MFMailComposeResult
+pub impl @Objc2Runtime.CEnum for MFMailComposeResult
+
+pub struct MFMailComposeViewController(@Objc2Runtime.Object)
+pub fn MFMailComposeViewController::access_instance_variables_directly() -> Bool
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] MFMailComposeViewController::add_attachment_data(Self, @Foundation.NSData, mime_type~ : S, file_name~ : S2) -> Unit
+pub fn MFMailComposeViewController::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MFMailComposeViewController::alloc() -> Self
+pub fn MFMailComposeViewController::alloc_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn MFMailComposeViewController::as_mfmailcomposeviewcontroller(Self) -> Self
+pub fn MFMailComposeViewController::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MFMailComposeViewController::as_object(Self) -> @Objc2Runtime.Object
+pub fn MFMailComposeViewController::as_uinavigationcontroller(Self) -> @UIKit.UINavigationController
+pub fn MFMailComposeViewController::as_uiresponder(Self) -> @UIKit.UIResponder
+pub fn MFMailComposeViewController::as_uiviewcontroller(Self) -> @UIKit.UIViewController
+pub fn MFMailComposeViewController::attempt_rotation_to_device_orientation() -> Unit
+pub fn[S : @Foundation.ToNSString] MFMailComposeViewController::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MFMailComposeViewController::can_send_mail() -> Bool
+pub fn MFMailComposeViewController::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MFMailComposeViewController::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MFMailComposeViewController::cast(S) -> Self?
+pub fn MFMailComposeViewController::class() -> @Objc2Runtime.Class
+pub fn MFMailComposeViewController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MFMailComposeViewController::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn[S : @Foundation.ToNSString] MFMailComposeViewController::clear_text_input_context_identifier(S) -> Unit
+pub fn MFMailComposeViewController::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MFMailComposeViewController::debug_description() -> String?
+pub fn MFMailComposeViewController::description() -> String?
+pub fn MFMailComposeViewController::equal(Self, Self) -> Bool
+pub fn MFMailComposeViewController::from_object(@Objc2Runtime.Object) -> Self
+pub fn MFMailComposeViewController::hash() -> UInt64
+pub fn MFMailComposeViewController::hash_combine(Self, Hasher) -> Unit
+pub fn MFMailComposeViewController::init(Self) -> Self
+pub fn MFMailComposeViewController::init_with_coder(Self, @Foundation.NSCoder) -> Self?
+pub fn MFMailComposeViewController::init_with_navigation_bar_class(Self, @Objc2Runtime.Class, toolbar_class~ : @Objc2Runtime.Class) -> Self
+pub fn MFMailComposeViewController::init_with_nib_name(Self, nib_name_or_nil? : @Foundation.NSString, bundle? : @Foundation.NSBundle) -> Self
+pub fn MFMailComposeViewController::init_with_root_view_controller(Self, @UIKit.UIViewController) -> Self
+pub fn MFMailComposeViewController::initialize() -> Unit
+pub fn MFMailComposeViewController::insert_collaboration_item_provider(Self, @Foundation.NSItemProvider, (Bool) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub async fn MFMailComposeViewController::insert_collaboration_item_provider_async(Self, @Foundation.NSItemProvider) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MFMailComposeViewController::insert_collaboration_item_provider_async_available() -> Bool
+pub fn MFMailComposeViewController::insert_collaboration_item_provider_raw(Self, @Foundation.NSItemProvider, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MFMailComposeViewController::insert_collaboration_item_provider_raw_available() -> Bool
+pub fn MFMailComposeViewController::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MFMailComposeViewController::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MFMailComposeViewController::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MFMailComposeViewController::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MFMailComposeViewController::load() -> Unit
+pub fn MFMailComposeViewController::mail_compose_delegate(Self) -> MFMailComposeViewControllerDelegate?
+pub fn MFMailComposeViewController::mtm(Self) -> @Objc2Runtime.MainThreadMarker
+pub fn MFMailComposeViewController::new() -> Self
+pub fn MFMailComposeViewController::new_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn MFMailComposeViewController::new_with_coder(@Foundation.NSCoder) -> Self?
+pub fn MFMailComposeViewController::new_with_navigation_bar_class(@Objc2Runtime.Class, toolbar_class~ : @Objc2Runtime.Class) -> Self
+pub fn MFMailComposeViewController::new_with_nib_name(nib_name_or_nil? : @Foundation.NSString, bundle? : @Foundation.NSBundle) -> Self
+pub fn MFMailComposeViewController::new_with_root_view_controller(@UIKit.UIViewController) -> Self
+pub fn MFMailComposeViewController::not_equal(Self, Self) -> Bool
+pub fn MFMailComposeViewController::output(Self, &Logger) -> Unit
+pub fn MFMailComposeViewController::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MFMailComposeViewController::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn MFMailComposeViewController::set_bcc_recipients(Self, @Foundation.NSArrayOf[@Foundation.NSString]?) -> Unit
+pub fn MFMailComposeViewController::set_cc_recipients(Self, @Foundation.NSArrayOf[@Foundation.NSString]?) -> Unit
+pub fn MFMailComposeViewController::set_mail_compose_delegate(Self, MFMailComposeViewControllerDelegate?) -> Unit
+pub fn[S : @Foundation.ToNSString] MFMailComposeViewController::set_message_body(Self, S, is_html~ : Bool) -> Unit
+pub fn[S : @Foundation.ToNSString] MFMailComposeViewController::set_preferred_sending_email_address(Self, S) -> Unit
+pub fn[S : @Foundation.ToNSString] MFMailComposeViewController::set_subject(Self, S) -> Unit
+pub fn MFMailComposeViewController::set_to_recipients(Self, @Foundation.NSArrayOf[@Foundation.NSString]?) -> Unit
+pub fn MFMailComposeViewController::set_version(Int64) -> Unit
+pub fn MFMailComposeViewController::static_class() -> @Objc2Runtime.Class?
+pub fn MFMailComposeViewController::superclass() -> @Objc2Runtime.Class
+pub fn MFMailComposeViewController::tap(Self, (Self) -> Unit) -> Self
+pub fn MFMailComposeViewController::to_string(Self) -> String
+pub fn MFMailComposeViewController::use_stored_accessor() -> Bool
+pub fn MFMailComposeViewController::version() -> Int64
+pub impl Eq for MFMailComposeViewController
+pub impl Hash for MFMailComposeViewController
+pub impl Show for MFMailComposeViewController
+pub impl @Foundation.IsNSObject for MFMailComposeViewController
+pub impl IsMFMailComposeViewController for MFMailComposeViewController
+pub impl @Objc2Runtime.MainThreadOnly for MFMailComposeViewController
+pub impl @Objc2Runtime.ObjCObject for MFMailComposeViewController
+pub impl @UIKit.IsUINavigationController for MFMailComposeViewController
+pub impl @UIKit.IsUIResponder for MFMailComposeViewController
+pub impl @UIKit.IsUIViewController for MFMailComposeViewController
+
+pub struct MFMailComposeViewControllerDelegate(@Objc2Runtime.Object)
+pub fn MFMailComposeViewControllerDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MFMailComposeViewControllerDelegate::as_mfmailcomposeviewcontrollerdelegate(Self) -> Self
+pub fn MFMailComposeViewControllerDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] MFMailComposeViewControllerDelegate::cast(S) -> Self?
+pub fn MFMailComposeViewControllerDelegate::equal(Self, Self) -> Bool
+pub fn MFMailComposeViewControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn MFMailComposeViewControllerDelegate::hash(Self) -> Int32
+pub fn MFMailComposeViewControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn MFMailComposeViewControllerDelegate::mail_compose_controller(Self, MFMailComposeViewController, did_finish_with_result~ : MFMailComposeResult, error? : @Foundation.NSError) -> Unit
+pub fn MFMailComposeViewControllerDelegate::not_equal(Self, Self) -> Bool
+pub fn MFMailComposeViewControllerDelegate::on_mail_compose_controller(@Objc2Runtime.ClassDecl, (Self, MFMailComposeViewController, MFMailComposeResult, @Foundation.NSError?) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MFMailComposeViewControllerDelegate::output(Self, &Logger) -> Unit
+pub fn MFMailComposeViewControllerDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn MFMailComposeViewControllerDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn MFMailComposeViewControllerDelegate::to_string(Self) -> String
+pub impl Eq for MFMailComposeViewControllerDelegate
+pub impl Hash for MFMailComposeViewControllerDelegate
+pub impl Show for MFMailComposeViewControllerDelegate
+pub impl IsMFMailComposeViewControllerDelegate for MFMailComposeViewControllerDelegate
+pub impl @Objc2Runtime.ObjCObject for MFMailComposeViewControllerDelegate
+
+pub struct MFMailDraft(@Objc2Runtime.Object)
+pub fn MFMailDraft::access_instance_variables_directly() -> Bool
+pub fn MFMailDraft::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MFMailDraft::alloc() -> Self
+pub fn MFMailDraft::as_mfmaildraft(Self) -> Self
+pub fn MFMailDraft::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MFMailDraft::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] MFMailDraft::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MFMailDraft::body(Self) -> @Foundation.NSAttributedString
+pub fn MFMailDraft::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MFMailDraft::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MFMailDraft::cast(S) -> Self?
+pub fn MFMailDraft::cc(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MFMailDraft::class() -> @Objc2Runtime.Class
+pub fn MFMailDraft::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MFMailDraft::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn MFMailDraft::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MFMailDraft::debug_description() -> String?
+pub fn MFMailDraft::description() -> String?
+pub fn MFMailDraft::equal(Self, Self) -> Bool
+pub fn MFMailDraft::from(Self) -> String?
+pub fn MFMailDraft::from_object(@Objc2Runtime.Object) -> Self
+pub fn MFMailDraft::hash() -> UInt64
+pub fn MFMailDraft::hash_combine(Self, Hasher) -> Unit
+pub fn MFMailDraft::init(Self) -> Self
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] MFMailDraft::init_with_subject(Self, S, body~ : @Foundation.NSAttributedString, from~ : S2, to~ : @Foundation.NSArrayOf[@Foundation.NSString], cc~ : @Foundation.NSArrayOf[@Foundation.NSString]) -> Self
+pub fn MFMailDraft::initialize() -> Unit
+pub fn MFMailDraft::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MFMailDraft::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MFMailDraft::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MFMailDraft::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MFMailDraft::load() -> Unit
+pub fn MFMailDraft::new() -> Self
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] MFMailDraft::new_with_subject(S, body~ : @Foundation.NSAttributedString, from~ : S2, to~ : @Foundation.NSArrayOf[@Foundation.NSString], cc~ : @Foundation.NSArrayOf[@Foundation.NSString]) -> Self
+pub fn MFMailDraft::not_equal(Self, Self) -> Bool
+pub fn MFMailDraft::output(Self, &Logger) -> Unit
+pub fn MFMailDraft::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MFMailDraft::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn MFMailDraft::set_version(Int64) -> Unit
+pub fn MFMailDraft::static_class() -> @Objc2Runtime.Class?
+pub fn MFMailDraft::subject(Self) -> String
+pub fn MFMailDraft::superclass() -> @Objc2Runtime.Class
+pub fn MFMailDraft::tap(Self, (Self) -> Unit) -> Self
+pub fn MFMailDraft::to(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MFMailDraft::to_string(Self) -> String
+pub fn MFMailDraft::use_stored_accessor() -> Bool
+pub fn MFMailDraft::version() -> Int64
+pub impl Eq for MFMailDraft
+pub impl Hash for MFMailDraft
+pub impl Show for MFMailDraft
+pub impl @Foundation.IsNSObject for MFMailDraft
+pub impl IsMFMailDraft for MFMailDraft
+pub impl @Objc2Runtime.ObjCObject for MFMailDraft
+
+pub struct MFMessageComposeViewController(@Objc2Runtime.Object)
+pub fn MFMessageComposeViewController::access_instance_variables_directly() -> Bool
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] MFMessageComposeViewController::add_attachment_data(Self, @Foundation.NSData, type_identifier~ : S, filename~ : S2) -> Bool
+pub fn MFMessageComposeViewController::add_attachment_url(Self, @Foundation.NSURL, with_alternate_filename? : @Foundation.NSString) -> Bool
+pub fn MFMessageComposeViewController::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MFMessageComposeViewController::alloc() -> Self
+pub fn MFMessageComposeViewController::alloc_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn MFMessageComposeViewController::as_mfmessagecomposeviewcontroller(Self) -> Self
+pub fn MFMessageComposeViewController::as_nsobject(Self) -> @Foundation.NSObject
+pub fn MFMessageComposeViewController::as_object(Self) -> @Objc2Runtime.Object
+pub fn MFMessageComposeViewController::as_uinavigationcontroller(Self) -> @UIKit.UINavigationController
+pub fn MFMessageComposeViewController::as_uiresponder(Self) -> @UIKit.UIResponder
+pub fn MFMessageComposeViewController::as_uiviewcontroller(Self) -> @UIKit.UIViewController
+pub fn MFMessageComposeViewController::attachments(Self) -> @Foundation.NSArrayOf[@Foundation.NSDictionary]?
+pub fn MFMessageComposeViewController::attempt_rotation_to_device_orientation() -> Unit
+pub fn[S : @Foundation.ToNSString] MFMessageComposeViewController::automatically_notifies_observers_for_key(S) -> Bool
+pub fn MFMessageComposeViewController::body(Self) -> String?
+pub fn MFMessageComposeViewController::can_send_attachments() -> Bool
+pub fn MFMessageComposeViewController::can_send_subject() -> Bool
+pub fn MFMessageComposeViewController::can_send_text() -> Bool
+pub fn MFMessageComposeViewController::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn MFMessageComposeViewController::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] MFMessageComposeViewController::cast(S) -> Self?
+pub fn MFMessageComposeViewController::class() -> @Objc2Runtime.Class
+pub fn MFMessageComposeViewController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn MFMessageComposeViewController::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn[S : @Foundation.ToNSString] MFMessageComposeViewController::clear_text_input_context_identifier(S) -> Unit
+pub fn MFMessageComposeViewController::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn MFMessageComposeViewController::debug_description() -> String?
+pub fn MFMessageComposeViewController::description() -> String?
+pub fn MFMessageComposeViewController::disable_user_attachments(Self) -> Unit
+pub fn MFMessageComposeViewController::equal(Self, Self) -> Bool
+pub fn MFMessageComposeViewController::from_object(@Objc2Runtime.Object) -> Self
+pub fn MFMessageComposeViewController::hash() -> UInt64
+pub fn MFMessageComposeViewController::hash_combine(Self, Hasher) -> Unit
+pub fn MFMessageComposeViewController::init(Self) -> Self
+pub fn MFMessageComposeViewController::init_with_coder(Self, @Foundation.NSCoder) -> Self?
+pub fn MFMessageComposeViewController::init_with_navigation_bar_class(Self, @Objc2Runtime.Class, toolbar_class~ : @Objc2Runtime.Class) -> Self
+pub fn MFMessageComposeViewController::init_with_nib_name(Self, nib_name_or_nil? : @Foundation.NSString, bundle? : @Foundation.NSBundle) -> Self
+pub fn MFMessageComposeViewController::init_with_root_view_controller(Self, @UIKit.UIViewController) -> Self
+pub fn MFMessageComposeViewController::initialize() -> Unit
+pub fn MFMessageComposeViewController::insert_collaboration_item_provider(Self, @Foundation.NSItemProvider) -> Bool
+pub fn MFMessageComposeViewController::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn MFMessageComposeViewController::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn MFMessageComposeViewController::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] MFMessageComposeViewController::is_supported_attachment_uti(S) -> Bool
+pub fn[S : @Foundation.ToNSString] MFMessageComposeViewController::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn MFMessageComposeViewController::load() -> Unit
+pub fn MFMessageComposeViewController::message(Self) -> @Messages.MSMessage?
+pub fn MFMessageComposeViewController::message_compose_delegate(Self) -> MFMessageComposeViewControllerDelegate?
+pub fn MFMessageComposeViewController::mtm(Self) -> @Objc2Runtime.MainThreadMarker
+pub fn MFMessageComposeViewController::new() -> Self
+pub fn MFMessageComposeViewController::new_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+pub fn MFMessageComposeViewController::new_with_coder(@Foundation.NSCoder) -> Self?
+pub fn MFMessageComposeViewController::new_with_navigation_bar_class(@Objc2Runtime.Class, toolbar_class~ : @Objc2Runtime.Class) -> Self
+pub fn MFMessageComposeViewController::new_with_nib_name(nib_name_or_nil? : @Foundation.NSString, bundle? : @Foundation.NSBundle) -> Self
+pub fn MFMessageComposeViewController::new_with_root_view_controller(@UIKit.UIViewController) -> Self
+pub fn MFMessageComposeViewController::not_equal(Self, Self) -> Bool
+pub fn MFMessageComposeViewController::output(Self, &Logger) -> Unit
+pub fn MFMessageComposeViewController::recipients(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]?
+pub fn MFMessageComposeViewController::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn MFMessageComposeViewController::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn MFMessageComposeViewController::set_body(Self, @Foundation.NSString?) -> Unit
+pub fn MFMessageComposeViewController::set_message(Self, @Messages.MSMessage?) -> Unit
+pub fn MFMessageComposeViewController::set_message_compose_delegate(Self, MFMessageComposeViewControllerDelegate?) -> Unit
+pub fn MFMessageComposeViewController::set_recipients(Self, @Foundation.NSArrayOf[@Foundation.NSString]?) -> Unit
+pub fn MFMessageComposeViewController::set_subject(Self, @Foundation.NSString?) -> Unit
+pub fn MFMessageComposeViewController::set_version(Int64) -> Unit
+pub fn MFMessageComposeViewController::static_class() -> @Objc2Runtime.Class?
+pub fn MFMessageComposeViewController::subject(Self) -> String?
+pub fn MFMessageComposeViewController::superclass() -> @Objc2Runtime.Class
+pub fn MFMessageComposeViewController::tap(Self, (Self) -> Unit) -> Self
+pub fn MFMessageComposeViewController::to_string(Self) -> String
+pub fn MFMessageComposeViewController::use_stored_accessor() -> Bool
+pub fn MFMessageComposeViewController::version() -> Int64
+pub impl Eq for MFMessageComposeViewController
+pub impl Hash for MFMessageComposeViewController
+pub impl Show for MFMessageComposeViewController
+pub impl @Foundation.IsNSObject for MFMessageComposeViewController
+pub impl IsMFMessageComposeViewController for MFMessageComposeViewController
+pub impl @Objc2Runtime.MainThreadOnly for MFMessageComposeViewController
+pub impl @Objc2Runtime.ObjCObject for MFMessageComposeViewController
+pub impl @UIKit.IsUINavigationController for MFMessageComposeViewController
+pub impl @UIKit.IsUIResponder for MFMessageComposeViewController
+pub impl @UIKit.IsUIViewController for MFMessageComposeViewController
+
+pub struct MFMessageComposeViewControllerDelegate(@Objc2Runtime.Object)
+pub fn MFMessageComposeViewControllerDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn MFMessageComposeViewControllerDelegate::as_mfmessagecomposeviewcontrollerdelegate(Self) -> Self
+pub fn MFMessageComposeViewControllerDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] MFMessageComposeViewControllerDelegate::cast(S) -> Self?
+pub fn MFMessageComposeViewControllerDelegate::equal(Self, Self) -> Bool
+pub fn MFMessageComposeViewControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn MFMessageComposeViewControllerDelegate::hash(Self) -> Int32
+pub fn MFMessageComposeViewControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn MFMessageComposeViewControllerDelegate::message_compose_view_controller(Self, MFMessageComposeViewController, did_finish_with_result~ : MessageComposeResult) -> Unit
+pub fn MFMessageComposeViewControllerDelegate::not_equal(Self, Self) -> Bool
+pub fn MFMessageComposeViewControllerDelegate::on_did_finish_with_result(@Objc2Runtime.ClassDecl, (Self, MFMessageComposeViewController, MessageComposeResult) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn MFMessageComposeViewControllerDelegate::output(Self, &Logger) -> Unit
+pub fn MFMessageComposeViewControllerDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn MFMessageComposeViewControllerDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn MFMessageComposeViewControllerDelegate::to_string(Self) -> String
+pub impl Eq for MFMessageComposeViewControllerDelegate
+pub impl Hash for MFMessageComposeViewControllerDelegate
+pub impl Show for MFMessageComposeViewControllerDelegate
+pub impl IsMFMessageComposeViewControllerDelegate for MFMessageComposeViewControllerDelegate
+pub impl @Objc2Runtime.ObjCObject for MFMessageComposeViewControllerDelegate
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct MessageComposeResult(Int64)
+pub fn MessageComposeResult::cancelled() -> Self
+pub fn MessageComposeResult::compare(Self, Self) -> Int32
+pub fn MessageComposeResult::equal(Self, Self) -> Bool
+pub fn MessageComposeResult::failed() -> Self
+pub fn MessageComposeResult::from_raw(Int64) -> Self
+pub fn MessageComposeResult::hash(Self) -> Int32
+pub fn MessageComposeResult::hash_combine(Self, Hasher) -> Unit
+pub fn MessageComposeResult::not_equal(Self, Self) -> Bool
+pub fn MessageComposeResult::op_ge(Self, Self) -> Bool
+pub fn MessageComposeResult::op_gt(Self, Self) -> Bool
+pub fn MessageComposeResult::op_le(Self, Self) -> Bool
+pub fn MessageComposeResult::op_lt(Self, Self) -> Bool
+pub fn MessageComposeResult::output(Self, &Logger) -> Unit
+pub fn MessageComposeResult::sent() -> Self
+pub fn MessageComposeResult::to_raw(Self) -> Int64
+pub fn MessageComposeResult::to_repr(Self) -> @debug.Repr
+pub fn MessageComposeResult::to_string(Self) -> String
+pub impl Show for MessageComposeResult
+pub impl @Objc2Runtime.CEnum for MessageComposeResult
+
+// Type aliases
+pub using @Objc2Runtime {type Class}
+
+pub using @Foundation {type NSObject}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsMFComposeAssistantViewController {
+  fn as_mfcomposeassistantviewcontroller(Self) -> MFComposeAssistantViewController
+}
+
+pub(open) trait IsMFComposeAssistantViewControllerDelegate {
+  fn as_mfcomposeassistantviewcontrollerdelegate(Self) -> MFComposeAssistantViewControllerDelegate
+}
+
+pub(open) trait IsMFMailComposeViewController {
+  fn as_mfmailcomposeviewcontroller(Self) -> MFMailComposeViewController
+}
+
+pub(open) trait IsMFMailComposeViewControllerDelegate {
+  fn as_mfmailcomposeviewcontrollerdelegate(Self) -> MFMailComposeViewControllerDelegate
+}
+
+pub(open) trait IsMFMailDraft {
+  fn as_mfmaildraft(Self) -> MFMailDraft
+}
+
+pub(open) trait IsMFMessageComposeViewController {
+  fn as_mfmessagecomposeviewcontroller(Self) -> MFMessageComposeViewController
+}
+
+pub(open) trait IsMFMessageComposeViewControllerDelegate {
+  fn as_mfmessagecomposeviewcontrollerdelegate(Self) -> MFMessageComposeViewControllerDelegate
+}
