@@ -1,79 +1,53 @@
-# objc2
+# objc2 (`mbt-objc2`)
 
-MoonBit bindings to Apple's Objective-C runtime. **No Rust as a dependency.** libobjc, CoreFoundation, clang, and (later) libffi are the reusable C libraries. objc2 `framework-crates` are copied in (Rust kept) as the port reference.
+MoonBit bindings to Apple's Objective-C runtime (`opraying/objc2`, `native` target: macOS, iOS, tvOS, watchOS, visionOS, Mac Catalyst). **No Rust dependency.** Hand-written runtime + libclang translator; Apple frameworks are generated into the `generated/` submodule.
 
 ## Layout
 
 | Path | Role |
 | --- | --- |
-| `Objc2Runtime/` | Hand-written C/ObjC: wrap/unwrap, typed sends, Blocks, `define_class` |
+| `Objc2Runtime/` | Hand-written C/ObjC runtime: wrap/unwrap, typed sends, Blocks, `define_class`, `CocoaError`, scoped GIL |
 | `Objc2Encode/` | Apple `@encode` table |
-| `Objc2Tools/` | clang → `.generated.m` stub + `.mbt`; `moon run Objc2Tools` writes `generated/` (union of SDK slices) |
-| `scripts/prebuild.py` | moon prebuild: per-`OBJC2_TARGET` framework link flags |
-| `scripts/apple-cc/`, `scripts/objc2-build.sh` | `MOON_CC` cross compiler; per-target check / test / build front end |
-| `scripts/check-tree.sh`, `scripts/test-sdk-consumer.sh`, `scripts/new-app.sh` | Tree invariant check (symlinks + imports), packed-SDK consumer test, example app scaffold |
-| `Foundation/` `AppKit/` `AccessoryAccess/` … | Apple frameworks. Directory and `@` alias are the Apple name (`@AppKit`). Every pkg has `moon.pkg`. |
-| `generated/` | Translator output. Gitignored. `moon run Objc2Tools`. |
-| `examples/hello/` | macOS smoke (prints and exits; CI) |
-| `examples/showcase/` | macOS window: AppKit list/controls + Metal shader |
-| `BUILD.md` | Generate / test cookbook (incremental vs full) |
-| `README.md` | Human introduction. Not the command reference |
-| `Objc2Tools/TRANSLATOR.md` | What the emitter can and cannot do |
+| `Objc2Tools/` | libclang IR parser & generator (`Objc2Tools/TRANSLATOR.md`) |
+| `Dispatch/`, `Sqlite3/` | Hand-written GCD and SQLite wrappers |
+| `Foundation/`, `AppKit/`, `UIKit/`, ... | Apple frameworks (PascalCase `@Pkg`). Hand-written overlays live alongside `<Pkg>/*.generated.{m,mbt}` symlinks |
+| `generated/` | `opraying/mbt-generated` submodule (branch `objc2`); `<Pkg>/*.generated.{m,mbt}` are tracked relative symlinks |
+| `scripts/` | `objc2-build.sh`, `ci.sh`, `check-tree.sh`, `prebuild.py`, `prebuild.mjs`, `apple-cc/`, `min-os.env`, `pack-sdk.sh`, `test-sdk-consumer.sh`, `new-app.sh` |
+| `examples/` | `hello/` (headless smoke), `showcase/`, `menubar/`, `counter/`, `habits/` |
+| `BUILD.md`, `README.md` | Build/generate cookbook and human introduction (`Objc2Tools/TRANSLATOR.md` for translator contract) |
 
-MoonBit never calls `objc_msgSend` directly. Common ABIs share typed ObjC trampolines in `Objc2Runtime` (`msg_send_*`), and per-method long-tail stubs are emitted as Objective-C `.generated.m` files wrapped in `OBJC2_TRY` / `@catch` so Objective-C exceptions never unwind across MoonBit FFI. Every emitted class and protocol implements `ObjCObject` (`Eq`, `Hash`, `Show`, `@Objc2Runtime.cast[T, U]`), genuine CF types implement `IsCFType` (managed via `CFRetained[T]`), known Apple structs (`CGRect`, `NSRange`, `CMTime`, …) are named structs in `Objc2Runtime/values.mbt` (other structs are tuples), and `NSError **` methods `raise @Objc2Runtime.CocoaError`. Block args (`@?`) are `Block` and share the `id` trampoline ABI (`objc2_clone_gc_handle`). Block returns use `_Block_copy` (`msg_send_block` / `objc2_wrap_block_returned`). `-init*` methods retain `self` before send (`objc2_unwrap_init`) to balance Clang ARC `ns_consumes_self`. MoonBit's RC is single-threaded: a process-wide MoonBit lock (`objc2_gil_*`, `runtime.h`) is held while MoonBit runs; `OBJC2_TRY` / send.m trampolines and blocking C functions (`fn_releases_gil`) release it, callbacks (Blocks, IMPs) and heap-touching helpers take it (`OBJC2_GIL_HOLD_SCOPE`). New hand-written C that calls ObjC uses `OBJC2_TRY`; new C that touches the MoonBit heap takes the hold scope.
+## Invariants
 
-**Port loop:** what the translator can / cannot / has not yet done is `Objc2Tools/TRANSLATOR.md`. A crate that needs a new ABI or IR shape extends the translator (plus a tools test); it does not grow a private emitter.
+- **Generated bindings & package READMEs**: Stubs live in the `generated/` submodule (`opraying/mbt-generated`, branch `objc2`) and are linked as tracked `<Pkg>/*.generated.{m,mbt}` symlinks. Never edit `generated/` or `<Pkg>/README.md` by hand; after regenerating, commit inside `generated/` and bump the submodule pointer.
+- **No direct `objc_msgSend` from MoonBit**: Common ABIs share typed trampolines in `Objc2Runtime` (`msg_send_*`); long-tail stubs emit `.generated.m` wrapped in `OBJC2_TRY`/`@catch` so ObjC exceptions never unwind across FFI.
+- **Ownership & Scoped GIL**: Emitted classes/protocols implement `ObjCObject`, genuine CF types implement `IsCFType` (`CFRetained[T]`), `NSError **` raises `CocoaError`, `-init*` retains `self` (`objc2_unwrap_init`), and Block returns use `_Block_copy`. Single-threaded MoonBit RC is protected by `objc2_gil_*`: foreign/blocking C releases it, callbacks/heap-touching C take `OBJC2_GIL_HOLD_SCOPE`.
+- **Platform-neutral emit & link flags**: `generated/` and every `moon.pkg` are platform-neutral (union of SDK slices; no `-framework` flags in `moon.pkg`). `scripts/prebuild.py` emits link flags per `OBJC2_TARGET`; deployment floors live solely in `scripts/min-os.env`.
+- **Port loop & tests**: `/* skip */` in `generated/` is a triage list (`Objc2Tools/TRANSLATOR.md`). Do not add white-box `*_wbtest.mbt` next to an Apple `moon.pkg`.
+- **Single-process checking & loop bans**: Always run `./scripts/objc2-build.sh check` (one `moon check` process). Never loop `for p in ...; moon check "$p"` or `generate "$p"`, never wrap in `direnv exec`, never `rm -rf _build` / `_cache` to switch slices (`--target-dir _build/<slice>` isolates), and never run `ci.sh` per file save.
+- **No machine-local paths or credentials**: Resolve tools via `PATH` and env vars; `.m` stubs compile with Xcode clang (Nix clang stays off `PATH`).
 
-`/* skip */` in `generated/` is a **triage list**, not permission to ignore the API. For each skip: **Cannot** (NSZone, IMP, va_list, bitfields) → leave skipped; **Not yet** (multi-out `id *`, Block signatures) → extend emit / trampolines, then regenerate; do **not** rewrite tests to dodge a general hole. `NSRange` / CFRange / `CGRect` / `CMTime` (args, single-call tuple getters & C-function returns) / any-position `NSError **` / single-slot `id *` (`Out[T]`) / `@sym:` `extern` constants / SIMD vector pointers / Block args (`@?`) / Block returns / C-function `@` args (`dispatch_queue_t`, `nw_*`, `id`) / named CF opaques (`TRef` / `^{T=}`) / `f`/`s`/`S`/`C` already emit. Long-tail `.generated.m` (`numberWithDouble:`) is already emitted — add a `send_name` key if that ABI is common, do not skip it.
+## Forced Recipes
 
-Tests are black-box `*_test.mbt` and white-box `*_wbtest.mbt`. Do not add a white-box test next to an Apple `moon.pkg`. Generate/test recipes: **`BUILD.md`** (prefer incremental `generate <Pkg> --with-deps`; do not default to full `moon run Objc2Tools`).
-
-## Forced recipes (pick the closest row; do not invent moon loops)
-
-| # | Situation | Command (run from repo root) | Forbidden substitutes |
+| # | Situation | Command (from repo root) | Forbidden substitutes |
 | --- | --- | --- | --- |
-| R1 | Inner loop: one package after a translator / allowlist / `translation-config.toml` edit | `./scripts/objc2-build.sh generate <Pkg> --with-deps` then `./scripts/objc2-build.sh check` | `for p in …; generate $p`; raw `moon run Objc2Tools` without `--only`; `ci.sh` |
-| R2 | Emitter schema bump, IR schema bump, or regenerate everything | `./scripts/objc2-build.sh generate -j 8` then `./scripts/objc2-build.sh check` | serial `generate` with no `-j`; per-package generate; `rm -rf _cache` unless schema changed |
-| R3 | “Did I break types?” after a small MoonBit edit, no generate | `./scripts/objc2-build.sh check` | per-package `moon check` loop; whole `ci.sh` |
-| R4 | Host unit tests for Tools / Runtime / Foundation | `./scripts/objc2-build.sh test` | bare `moon test` (whole module) |
+| R1 | Inner loop: one package after translator / allowlist / `translation-config.toml` edit | `./scripts/objc2-build.sh generate <Pkg> --with-deps` then `./scripts/objc2-build.sh check` | `for p in ...; generate $p`; raw `moon run Objc2Tools` without `--only`; `ci.sh` |
+| R2 | Emitter/IR schema bump or regenerate everything | `./scripts/objc2-build.sh generate -j 8` then `./scripts/objc2-build.sh check` | serial `generate`; per-package generate; `rm -rf _cache` unless schema changed |
+| R3 | Whole-module 0-warning check after `.mbt` edit | `./scripts/objc2-build.sh check` | per-package `moon check` loop; `ci.sh` |
+| R4 | Host unit tests (`Objc2Tools`, `Objc2Runtime`, `Foundation`) | `./scripts/objc2-build.sh test` | bare whole-module `moon test` |
 | R5 | Tree / symlink / import invariants | `./scripts/check-tree.sh` | — |
-| R6 | PR / release gate (**once**, at the end) | `./scripts/ci.sh` (add `--apple` / `--sanitize` / `--all` only when needed) | `ci.sh` after every file save; booting simulators in inner loop |
-| R7 | Consumer SDK tarball | `./scripts/objc2-build.sh pack --check` | packing without `--check` when preparing a release |
-| R13 | Apple non-macOS slice | `./scripts/objc2-build.sh check --target ios-sim Foundation` | `rm -rf _build` to switch slices (`--target-dir _build/<slice>` isolates) |
-| R14 | Ignore generate caches (debug skip logic) | `./scripts/objc2-build.sh generate … --force` | deleting `_cache/` as the first move |
-| R15 | README-only refresh | `moon run Objc2Tools --target native -- --readmes` | a full generate |
+| R6 | PR / release gate (**once** at end) | `./scripts/ci.sh` (add `--apple` / `--sanitize` / `--all` as needed) | `ci.sh` per save; booting simulators in inner loop |
+| R7 | Consumer SDK tarball | `./scripts/objc2-build.sh pack --check` | packing without `--check` |
+| R13 | Apple non-macOS slice | `./scripts/objc2-build.sh check --target ios-sim Foundation` | `rm -rf _build` to switch slices |
+| R14 | Ignore generate caches | `./scripts/objc2-build.sh generate ... --force` | deleting `_cache/` first |
+| R15 | README-only refresh | `moon run Objc2Tools --target native -- --readmes` | full generate |
 
-Platform extras: `./scripts/objc2-build.sh env --target ios-sim`, `./scripts/objc2-build.sh test --target ios-sim Foundation UIKit`, `./scripts/objc2-build.sh run examples/hello`, `./scripts/new-app.sh <name>`, `./scripts/test-sdk-consumer.sh`.
+## Guardrails
 
-### Loop bans (do not)
+- **Write-if-changed**: `Objc2Tools` only writes `generated/<Pkg>/*`, `moon.pkg`, or `<Pkg>/README.md` when content differs, and checks `readlink` before touching `<Pkg>/*.generated.*` symlinks so warm `moon check` (~0.33s) stays incremental.
+- **`--release` Tools & stamps**: `scripts/objc2-build.sh generate` runs `Objc2Tools` with `--release` (`-j 8` waves on full runs); keep `_cache/run.stamp` and `_cache/emit-stamps/` intact.
+- **Regression check**: After editing `scripts/{objc2-build,ci,pack-sdk}.sh` or `Objc2Tools/`, run `../../mbt-platforms/verify-script-ux.sh` and `../../mbt-platforms/bench-platforms.py --only objc2 --compare ../../mbt-platforms/.bench/after-opt.json`.
 
-- Do **not** loop `for p in …; moon check "$p"` or `for p in …; generate "$p"`. `objc2-build.sh check` is ONE `moon check` process.
-- Do **not** wrap commands in `direnv exec <repo>` when `.envrc` is already allowed.
-- Do **not** `rm -rf _build` or `_cache` to “make sure”; slices already isolate via `--target-dir _build/<target>`.
-- Do **not** run `ci.sh` in a watch/save loop (run once at the end of a change).
-- Do **not** put `timeout 60` around a gate that cannot finish in 60 s.
+## Platform Notes
 
-### Emitter & performance guardrails (ongoing development)
-
-- **Write-if-changed & symlink preservation**: `Objc2Tools` must only write `generated/<Pkg>/*`, `moon.pkg`, or `<Pkg>/README.md` when content differs, and must check `readlink` before touching `<Pkg>/*.generated.*` symlinks so warm `moon check` stays incremental (~0.33s).
-- **`--release` Tools & stamps**: `scripts/objc2-build.sh generate` runs `Objc2Tools` with `moon run --target native --release` (and `--jobs 8` wave parallelism on full runs); keep `_cache/run.stamp` fast-path and `_cache/emit-stamps/` intact.
-- **Regression check**: After editing `scripts/{objc2-build,ci,pack-sdk}.sh` or `Objc2Tools/` emitters/caches, run `../../mbt-platforms/verify-script-ux.sh` and `../../mbt-platforms/bench-platforms.py --only objc2 --compare ../../mbt-platforms/.bench/after-opt.json`.
-- **Integration sessions**: Follow R1–R15 strictly; keep machine-local paths/credentials out of this repo.
-
-`.m` stubs compile with Xcode clang. Nix clang stays off `PATH` (see `flake.nix`).
-
-**Multi-platform:** `generated/` and every `moon.pkg` are platform-neutral (union of SDK slices; `Objc2Tools/union.mbt`). `moon.pkg` carries **no link flags**: `scripts/prebuild.py` (module prebuild, needs `python3`) emits per-package `-framework` flags for `OBJC2_TARGET` (default `macos`) and moon propagates them to executables and tests. Other platforms: `OBJC2_TARGET=<t>` + `MOON_CC=scripts/apple-cc/cc` + `--target-dir _build/<t>` (`scripts/objc2-build.sh` sets all three). Never regenerate to switch platforms. Deployment floors: `scripts/min-os.env` only (never hard-code a `-target …NN` / `-m*-version-min`); lowering one needs R2. Details: `BUILD.md`, `Objc2Tools/TRANSLATOR.md` § Multi-platform.
-
-## Cursor Cloud specific instructions (Ubuntu / no-SDK hosts ONLY)
-
-This section applies **only** on Ubuntu Cloud images without an Xcode SDK. **On a Mac with Xcode, the inner loop is R1/R3 (one whole-module `./scripts/objc2-build.sh check`) — never loop 199 packages on macOS.**
-
-- Verify with `moon version` and `./scripts/objc2-build.sh test` (on non-Darwin hosts this defaults to `Objc2Encode` + `Objc2Tools`).
-- Do **not** run `moon test` on Apple framework packages or `moon run examples/hello --target native` on Cloud: those compile `.m` stubs and link Apple frameworks (AppKit, UIKit, …) and require the Xcode SDK. (`moon check --target native` only type-checks `.mbt` and `scripts/prebuild.py` emits `link_configs: []` when no SDK is present, but Cloud has no `generated/` tree.)
-- `LIBCLANG_PATH` is set for the clang translator. There is no Apple SDK and no GNUstep in this image.
-- Do not install Rust or the objc2 crates.
-- `generated/` is gitignored; Cloud does not need it. Package `*.generated.{m,mbt}` are git symlinks (`core.symlinks=true`).
-
-## Package READMEs
-
-`Objc2Tools` writes `<Pkg>/README.md` for every framework with a `translation-config.toml`. `--readmes` refreshes them without parsing headers, and a generate of that package writes it again. Do not hand-edit those files. The root `README.md` is the human introduction; commands stay here and in `BUILD.md`.
+- **Ubuntu Cloud (no-SDK hosts ONLY)**: Verify with `moon version` and `./scripts/objc2-build.sh test` (defaults to `Objc2Encode` + `Objc2Tools`). Do not run `moon test` on Apple framework packages or `examples/hello` without Xcode SDK; `LIBCLANG_PATH` is set for the translator. Never install Rust or objc2 crates.
+- **Extras**: `./scripts/objc2-build.sh env --target ios-sim`, `./scripts/objc2-build.sh test --target ios-sim Foundation UIKit`, `./scripts/objc2-build.sh run examples/hello`, `./scripts/new-app.sh <name>`, `./scripts/test-sdk-consumer.sh`.
