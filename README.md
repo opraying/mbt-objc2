@@ -31,6 +31,17 @@ fn main {
 
 `Objc2Runtime` is the runtime: objects, blocks, dispatch, and errors. Generated framework packages are the raw selectors and C functions. Typed helpers, such as `NSString::of`, accept and return MoonBit strings.
 
+## Hand-written sources
+
+Most top-level framework directories are generated bindings linked from the [`generated/`](generated/) submodule (`opraying/mbt-generated`, branch `objc2`). Focus edits on the hand-written core and generator:
+
+- [Objc2Encode/](Objc2Encode/) — Objective-C type encoding (`@encode`).
+- [Objc2Runtime/](Objc2Runtime/) — runtime spine: objects, blocks, class declaration, `CocoaError`, and async bridges.
+- [Objc2Tools/](Objc2Tools/) — libclang IR parser and MoonBit/Objective-C binding generator (`TRANSLATOR.md`).
+- [Dispatch/](Dispatch/) and [Sqlite3/](Sqlite3/) — hand-written GCD and SQLite wrappers.
+- Primary typed overlays (non-`*.generated.*` files): [Foundation/](Foundation/), [AppKit/](AppKit/), [UIKit/](UIKit/), [CoreFoundation/](CoreFoundation/), [CoreGraphics/](CoreGraphics/), [CoreText/](CoreText/), [CoreVideo/](CoreVideo/), [IOSurface/](IOSurface/), [QuartzCore/](QuartzCore/), [Security/](Security/), [Network/](Network/).
+- [scripts/](scripts/) — build/CI entry points ([`objc2-build.sh`](scripts/objc2-build.sh), [`prebuild.mjs`](scripts/prebuild.mjs), [`min-os.env`](scripts/min-os.env)).
+
 ## License
 
 Apache-2.0. Copyright the opraying contributors.
