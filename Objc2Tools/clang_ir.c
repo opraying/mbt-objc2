@@ -136,11 +136,10 @@ typedef struct {
   size_t cap;
 } buf_t;
 
-typedef struct sel_node {
-  char sel[256];
+typedef struct {
+  char *sel;
   int class_method;
-  struct sel_node *next;
-} sel_node;
+} sel_slot;
 
 typedef struct class_entry {
   char name[256];
@@ -152,11 +151,66 @@ typedef struct class_entry {
   buf_t protos; /* adopted protocol names, '\n'-terminated */
   buf_t doc;    /* raw doc comment of the @interface / @protocol */
   buf_t avail;  /* `,"avail":…` of the @interface / @protocol */
-  sel_node *sels;
+  sel_slot *sels;
+  size_t sel_cap;
+  size_t sel_len;
   struct class_entry *next;
 } class_entry;
 
+#define FW_CACHE_CAP 2048
+typedef struct {
+  CXFile file;
+  char fw[128];
+} fw_cache_slot;
+
+typedef struct flag_node {
+  char name[128];
+  struct flag_node *next;
+} flag_node;
+
+typedef struct tu_ctx_s {
+  class_entry *classes;
+  class_entry *classes_tail;
+  class_entry **class_slots;
+  size_t class_cap;
+  size_t class_len;
+  buf_t functions;
+  int nfunctions;
+  buf_t constants;
+  int nconstants;
+  char **const_slots;
+  size_t const_cap;
+  size_t const_len;
+  flag_node *flag_enums;
+  fw_cache_slot *fw_cache;
+  int has_enum_parent;
+  CXCursor last_enum_parent;
+  char last_enum_group[128];
+  int last_enum_options;
+  const char *last_enum_enc;
+  const char *target_fw;
+  CXTranslationUnit tu;
+  int filter_unavailable;
+  int ok;
+} tu_ctx_t;
+
+static uint64_t str_hash(const char *s) {
+  uint64_t h = 14695981039346656037ULL;
+  while (*s) {
+    h ^= (uint8_t)(*s++);
+    h *= 1099511628211ULL;
+  }
+  return h;
+}
+
+static int is_foreign_fw(const tu_ctx_t *ctx, const char *fw) {
+  return ctx != NULL && ctx->target_fw != NULL && ctx->target_fw[0] != '\0' &&
+         strcmp(ctx->target_fw, "*") != 0 && fw != NULL && fw[0] != '\0' &&
+         strcmp(fw, ctx->target_fw) != 0;
+}
+
 static void *g_lib;
+static CXIndex g_idx;
 
 static CXIndex (*p_createIndex)(int, int);
 static void (*p_disposeIndex)(CXIndex);
@@ -980,14 +1034,48 @@ static void framework_from_path(const char *path, char *out, size_t outlen) {
   out[n] = '\0';
 }
 
-static void cursor_framework(CXCursor cursor, char *out, size_t outlen) {
+static void file_framework_cached(tu_ctx_t *ctx, CXFile file, char *out,
+                                  size_t outlen) {
+  out[0] = '\0';
+  if (file == NULL) {
+    return;
+  }
+  if (ctx != NULL && ctx->fw_cache != NULL) {
+    size_t mask = FW_CACHE_CAP - 1;
+    size_t idx = ((size_t)(uintptr_t)file >> 4) & mask;
+    size_t step;
+    for (step = 0; step < 32; step++) {
+      fw_cache_slot *slot = &ctx->fw_cache[(idx + step) & mask];
+      if (slot->file == file) {
+        snprintf(out, outlen, "%s", slot->fw);
+        return;
+      }
+      if (slot->file == NULL) {
+        CXString s = p_getFileName(file);
+        const char *path = p_getCString(s);
+        framework_from_path(path, slot->fw, sizeof slot->fw);
+        p_disposeString(s);
+        slot->file = file;
+        snprintf(out, outlen, "%s", slot->fw);
+        return;
+      }
+    }
+  }
+  {
+    CXString s = p_getFileName(file);
+    const char *path = p_getCString(s);
+    framework_from_path(path, out, outlen);
+    p_disposeString(s);
+  }
+}
+
+static void cursor_framework(tu_ctx_t *ctx, CXCursor cursor, char *out,
+                             size_t outlen) {
   CXSourceLocation loc;
   CXFile file = NULL;
   unsigned line = 0;
   unsigned col = 0;
   unsigned off = 0;
-  CXString s;
-  const char *path;
   out[0] = '\0';
   if (p_getCursorLocation == NULL || p_getSpellingLocation == NULL ||
       p_getFileName == NULL) {
@@ -996,10 +1084,7 @@ static void cursor_framework(CXCursor cursor, char *out, size_t outlen) {
   loc = p_getCursorLocation(cursor);
   p_getSpellingLocation(loc, &file, &line, &col, &off);
   if (file != NULL) {
-    s = p_getFileName(file);
-    path = p_getCString(s);
-    framework_from_path(path, out, outlen);
-    p_disposeString(s);
+    file_framework_cached(ctx, file, out, outlen);
   }
   /* A declaration a macro spells out (`CP_OBJECT_DECL(cp_drawable)`, whose
    * body lives in usr/include) belongs where the macro is used. */
@@ -1007,10 +1092,7 @@ static void cursor_framework(CXCursor cursor, char *out, size_t outlen) {
     file = NULL;
     p_getExpansionLocation(loc, &file, &line, &col, &off);
     if (file != NULL) {
-      s = p_getFileName(file);
-      path = p_getCString(s);
-      framework_from_path(path, out, outlen);
-      p_disposeString(s);
+      file_framework_cached(ctx, file, out, outlen);
     }
   }
 }
@@ -1176,18 +1258,20 @@ static int emit_avail(buf_t *b, CXCursor cursor) {
   return ok;
 }
 
-static int emit_function(buf_t *b, CXCursor cursor) {
+static int emit_function(tu_ctx_t *ctx, buf_t *b, CXCursor cursor) {
   char *name = cx_dup(p_getCursorSpelling(cursor));
   char framework[128];
   CXType ret = p_getCursorResultType(cursor);
   int nargs = p_cursorNumArguments(cursor);
   int i;
   int ok;
+  int foreign;
   if (name == NULL || name[0] == '\0') {
     free(name);
     return 1;
   }
-  cursor_framework(cursor, framework, sizeof framework);
+  cursor_framework(ctx, cursor, framework, sizeof framework);
+  foreign = is_foreign_fw(ctx, framework);
   ok = buf_puts(b, "{\"name\":") && buf_json_str(b, name) &&
        buf_puts(b, ",\"framework\":") && buf_json_str(b, framework) &&
        buf_puts(b, ",\"return\":") && emit_type(b, ret) &&
@@ -1203,13 +1287,15 @@ static int emit_function(buf_t *b, CXCursor cursor) {
          buf_putc(b, '}');
     free(arg_name);
   }
-  ok = ok && buf_putc(b, ']') && emit_doc(b, cursor) && emit_avail(b, cursor) && buf_putc(b, '}');
+  ok = ok && buf_putc(b, ']') &&
+       (foreign ? 1 : (emit_doc(b, cursor) && emit_avail(b, cursor))) &&
+       buf_putc(b, '}');
   free(name);
   return ok;
 }
 
 static int emit_method(buf_t *b, CXCursor cursor, int class_method,
-                       const char *sel_override) {
+                       const char *sel_override, int skip_meta) {
   char *sel = sel_override ? strdup(sel_override)
                            : cx_dup(p_getCursorSpelling(cursor));
   CXType ret = p_getCursorResultType(cursor);
@@ -1231,74 +1317,154 @@ static int emit_method(buf_t *b, CXCursor cursor, int class_method,
          buf_putc(b, '}');
     free(name);
   }
-  ok = ok && buf_putc(b, ']') && emit_doc(b, cursor) && emit_avail(b, cursor) && buf_putc(b, '}');
+  ok = ok && buf_putc(b, ']') &&
+       (skip_meta ? 1 : (emit_doc(b, cursor) && emit_avail(b, cursor))) &&
+       buf_putc(b, '}');
   free(sel);
   return ok;
 }
 
-static class_entry *class_find(class_entry *head, const char *name) {
-  for (; head; head = head->next) {
-    if (strcmp(head->name, name) == 0) {
-      return head;
-    }
+static class_entry *class_find(tu_ctx_t *ctx, const char *name) {
+  if (ctx->class_cap == 0 || ctx->class_slots == NULL) {
+    return NULL;
   }
-  return NULL;
+  size_t mask = ctx->class_cap - 1;
+  size_t idx = (size_t)str_hash(name) & mask;
+  for (;;) {
+    class_entry *e = ctx->class_slots[idx];
+    if (e == NULL) {
+      return NULL;
+    }
+    if (strcmp(e->name, name) == 0) {
+      return e;
+    }
+    idx = (idx + 1) & mask;
+  }
 }
 
-static class_entry *class_add(class_entry **head, const char *name) {
-  class_entry *e = class_find(*head, name);
-  class_entry *tail;
+static int class_table_grow(tu_ctx_t *ctx) {
+  size_t new_cap = ctx->class_cap ? ctx->class_cap * 2 : 1024;
+  class_entry **ns = (class_entry **)calloc(new_cap, sizeof(class_entry *));
+  if (ns == NULL) {
+    return 0;
+  }
+  size_t mask = new_cap - 1;
+  for (size_t i = 0; i < ctx->class_cap; i++) {
+    class_entry *e = ctx->class_slots[i];
+    if (e != NULL) {
+      size_t idx = (size_t)str_hash(e->name) & mask;
+      while (ns[idx] != NULL) {
+        idx = (idx + 1) & mask;
+      }
+      ns[idx] = e;
+    }
+  }
+  free(ctx->class_slots);
+  ctx->class_slots = ns;
+  ctx->class_cap = new_cap;
+  return 1;
+}
+
+static class_entry *class_add(tu_ctx_t *ctx, const char *name) {
+  class_entry *e = class_find(ctx, name);
   if (e) {
     return e;
+  }
+  if (ctx->class_cap == 0 || (ctx->class_len + 1) * 10 >= ctx->class_cap * 7) {
+    if (!class_table_grow(ctx)) {
+      return NULL;
+    }
   }
   e = (class_entry *)calloc(1, sizeof *e);
   if (e == NULL) {
     return NULL;
   }
   snprintf(e->name, sizeof e->name, "%s", name);
-  if (*head == NULL) {
-    *head = e;
-    return e;
+  if (ctx->classes == NULL) {
+    ctx->classes = e;
+    ctx->classes_tail = e;
+  } else {
+    ctx->classes_tail->next = e;
+    ctx->classes_tail = e;
   }
-  tail = *head;
-  while (tail->next) {
-    tail = tail->next;
+  {
+    size_t mask = ctx->class_cap - 1;
+    size_t idx = (size_t)str_hash(e->name) & mask;
+    while (ctx->class_slots[idx] != NULL) {
+      idx = (idx + 1) & mask;
+    }
+    ctx->class_slots[idx] = e;
+    ctx->class_len++;
   }
-  tail->next = e;
   return e;
 }
 
+static uint64_t sel_hash(const char *sel, int class_method) {
+  return str_hash(sel) ^ (class_method ? 0x9e3779b97f4a7c15ULL : 0ULL);
+}
+
 static int class_has_sel(class_entry *e, const char *sel, int class_method) {
-  sel_node *n;
-  for (n = e->sels; n; n = n->next) {
-    if (n->class_method == class_method && strcmp(n->sel, sel) == 0) {
+  if (e->sel_cap == 0 || e->sels == NULL) {
+    return 0;
+  }
+  size_t mask = e->sel_cap - 1;
+  size_t idx = (size_t)sel_hash(sel, class_method) & mask;
+  for (;;) {
+    sel_slot *s = &e->sels[idx];
+    if (s->sel == NULL) {
+      return 0;
+    }
+    if (s->class_method == class_method && strcmp(s->sel, sel) == 0) {
       return 1;
     }
+    idx = (idx + 1) & mask;
   }
-  return 0;
 }
 
 static int class_note_sel(class_entry *e, const char *sel, int class_method) {
-  sel_node *n = (sel_node *)calloc(1, sizeof *n);
-  if (n == NULL) {
+  if (e->sel_cap == 0 || (e->sel_len + 1) * 10 >= e->sel_cap * 7) {
+    size_t new_cap = e->sel_cap ? e->sel_cap * 2 : 32;
+    sel_slot *ns = (sel_slot *)calloc(new_cap, sizeof(sel_slot));
+    if (ns == NULL) {
+      return 0;
+    }
+    size_t mask = new_cap - 1;
+    for (size_t i = 0; i < e->sel_cap; i++) {
+      if (e->sels[i].sel != NULL) {
+        size_t idx =
+            (size_t)sel_hash(e->sels[i].sel, e->sels[i].class_method) & mask;
+        while (ns[idx].sel != NULL) {
+          idx = (idx + 1) & mask;
+        }
+        ns[idx] = e->sels[i];
+      }
+    }
+    free(e->sels);
+    e->sels = ns;
+    e->sel_cap = new_cap;
+  }
+  char *dup = strdup(sel);
+  if (dup == NULL) {
     return 0;
   }
-  snprintf(n->sel, sizeof n->sel, "%s", sel);
-  n->class_method = class_method;
-  n->next = e->sels;
-  e->sels = n;
+  size_t mask = e->sel_cap - 1;
+  size_t idx = (size_t)sel_hash(dup, class_method) & mask;
+  while (e->sels[idx].sel != NULL) {
+    idx = (idx + 1) & mask;
+  }
+  e->sels[idx].sel = dup;
+  e->sels[idx].class_method = class_method;
+  e->sel_len++;
   return 1;
 }
 
 static void class_free_all(class_entry *head) {
   while (head) {
     class_entry *n = head->next;
-    sel_node *s = head->sels;
-    while (s) {
-      sel_node *sn = s->next;
-      free(s);
-      s = sn;
+    for (size_t i = 0; i < head->sel_cap; i++) {
+      free(head->sels[i].sel);
     }
+    free(head->sels);
     buf_free(&head->methods);
     buf_free(&head->protos);
     buf_free(&head->doc);
@@ -1316,10 +1482,22 @@ static int cursor_unavailable(CXCursor cursor) {
          p_getCursorAvailability(cursor) >= CXAvailability_NotAvailable;
 }
 
-static int class_add_method(class_entry *e, CXCursor cursor, int class_method) {
+static int is_init_family_cstr(const char *sel) {
+  if (sel == NULL || strncmp(sel, "init", 4) != 0) {
+    return 0;
+  }
+  return sel[4] == '\0' || sel[4] == ':' || (sel[4] >= 'A' && sel[4] <= 'Z');
+}
+
+static int class_add_method(class_entry *e, CXCursor cursor, int class_method,
+                            int foreign) {
   char *raw = cx_dup(p_getCursorSpelling(cursor));
   char *sel = raw;
   int ok = 1;
+  if (foreign && !class_method && !is_init_family_cstr(raw)) {
+    free(raw);
+    return 1;
+  }
   if (raw != NULL && raw[0] != '\0' && cursor_unavailable(cursor)) {
     size_t n = strlen(raw);
     sel = (char *)malloc(n + 2);
@@ -1339,7 +1517,7 @@ static int class_add_method(class_entry *e, CXCursor cursor, int class_method) {
     ok = buf_putc(&e->methods, ',');
   }
   ok = ok && emit_method(&e->methods, cursor, class_method,
-                         sel[0] == '!' ? sel : NULL);
+                         sel[0] == '!' ? sel : NULL, foreign);
   ok = ok && class_note_sel(e, sel, class_method);
   e->nmethods++;
   free(sel);
@@ -1358,24 +1536,26 @@ static void setter_sel_from_name(const char *name, char *out, size_t outlen) {
            name + 1);
 }
 
-static int class_add_property(class_entry *e, CXCursor cursor) {
+static int class_add_property(class_entry *e, CXCursor cursor, int foreign) {
+  unsigned attrs = 0;
+  int class_prop = 0;
+  if (p_prop_attrs) {
+    attrs = p_prop_attrs(cursor, 0);
+  }
+  class_prop = (attrs & CXObjCPropertyAttr_class) != 0;
+  if (foreign && !class_prop) {
+    return 1;
+  }
   char *spelling = cx_dup(p_getCursorSpelling(cursor));
   char getter[256];
   char setter[256];
-  unsigned attrs = 0;
-  int class_prop = 0;
-  int readonly = 0;
+  int readonly = (attrs & CXObjCPropertyAttr_readonly) != 0;
   CXType ty = p_getCursorType(cursor);
   int ok = 1;
   if (spelling == NULL || spelling[0] == '\0') {
     free(spelling);
     return 1;
   }
-  if (p_prop_attrs) {
-    attrs = p_prop_attrs(cursor, 0);
-  }
-  readonly = (attrs & CXObjCPropertyAttr_readonly) != 0;
-  class_prop = (attrs & CXObjCPropertyAttr_class) != 0;
   getter[0] = '\0';
   if (p_prop_getter) {
     char *g = cx_dup(p_prop_getter(cursor));
@@ -1402,7 +1582,10 @@ static int class_add_property(class_entry *e, CXCursor cursor) {
          buf_json_str(&e->methods, getter) &&
          buf_puts(&e->methods, ",\"return\":") && emit_type(&e->methods, ty) &&
          buf_puts(&e->methods, ",\"args\":[]") &&
-         emit_doc(&e->methods, cursor) && emit_avail(&e->methods, cursor) && buf_putc(&e->methods, '}');
+         (foreign ? 1
+                  : (emit_doc(&e->methods, cursor) &&
+                     emit_avail(&e->methods, cursor))) &&
+         buf_putc(&e->methods, '}');
     ok = ok && class_note_sel(e, getter, class_prop);
     e->nmethods++;
   }
@@ -1436,7 +1619,10 @@ static int class_add_property(class_entry *e, CXCursor cursor) {
                     "\"nullability\":null},\"args\":[{\"name\":\"value\","
                     "\"type\":") &&
            emit_type(&e->methods, ty) && buf_puts(&e->methods, "}]") &&
-           emit_doc(&e->methods, cursor) && emit_avail(&e->methods, cursor) && buf_putc(&e->methods, '}');
+           (foreign ? 1
+                    : (emit_doc(&e->methods, cursor) &&
+                       emit_avail(&e->methods, cursor))) &&
+           buf_putc(&e->methods, '}');
       ok = ok && class_note_sel(e, setter, class_prop);
       e->nmethods++;
     }
@@ -1447,6 +1633,7 @@ static int class_add_property(class_entry *e, CXCursor cursor) {
 
 typedef struct {
   class_entry *cls;
+  int foreign;
   int ok;
 } iface_ctx_t;
 
@@ -1474,11 +1661,12 @@ static int visit_iface(CXCursor cursor, CXCursor parent,
     }
     ctx->ok = ctx->ok &&
               class_add_method(ctx->cls, cursor,
-                               kind == CXCursor_ObjCClassMethodDecl);
+                               kind == CXCursor_ObjCClassMethodDecl,
+                               ctx->foreign);
     return CXChildVisit_Continue;
   }
   if (kind == CXCursor_ObjCPropertyDecl) {
-    ctx->ok = ctx->ok && class_add_property(ctx->cls, cursor);
+    ctx->ok = ctx->ok && class_add_property(ctx->cls, cursor, ctx->foreign);
     return CXChildVisit_Continue;
   }
   if (kind == CXCursor_ObjCProtocolRef) {
@@ -1495,29 +1683,6 @@ static int visit_iface(CXCursor cursor, CXCursor parent,
   return CXChildVisit_Continue;
 }
 
-typedef struct const_node {
-  char name[256];
-  struct const_node *next;
-} const_node;
-
-typedef struct flag_node {
-  char name[128];
-  struct flag_node *next;
-} flag_node;
-
-typedef struct {
-  class_entry *classes;
-  buf_t functions;
-  int nfunctions;
-  buf_t constants;
-  int nconstants;
-  const_node *const_names;
-  flag_node *flag_enums;
-  CXTranslationUnit tu;
-  int filter_unavailable;
-  int ok;
-} tu_ctx_t;
-
 static int visit_category_class(CXCursor cursor, CXCursor parent,
                                 CXClientData client_data) {
   char *name;
@@ -1532,29 +1697,74 @@ static int visit_category_class(CXCursor cursor, CXCursor parent,
 }
 
 static int const_seen(tu_ctx_t *ctx, const char *name) {
-  const_node *n;
-  for (n = ctx->const_names; n; n = n->next) {
-    if (strcmp(n->name, name) == 0) {
+  if (ctx->const_cap == 0 || ctx->const_slots == NULL) {
+    return 0;
+  }
+  size_t mask = ctx->const_cap - 1;
+  size_t idx = (size_t)str_hash(name) & mask;
+  for (;;) {
+    char *s = ctx->const_slots[idx];
+    if (s == NULL) {
+      return 0;
+    }
+    if (strcmp(s, name) == 0) {
       return 1;
     }
+    idx = (idx + 1) & mask;
   }
-  return 0;
 }
 
 static int const_note(tu_ctx_t *ctx, const char *name) {
-  const_node *n = (const_node *)malloc(sizeof(const_node));
-  if (n == NULL) {
+  if (ctx->const_cap == 0 || (ctx->const_len + 1) * 10 >= ctx->const_cap * 7) {
+    size_t new_cap = ctx->const_cap ? ctx->const_cap * 2 : 4096;
+    char **ns = (char **)calloc(new_cap, sizeof(char *));
+    if (ns == NULL) {
+      return 0;
+    }
+    size_t mask = new_cap - 1;
+    for (size_t i = 0; i < ctx->const_cap; i++) {
+      if (ctx->const_slots[i] != NULL) {
+        size_t idx = (size_t)str_hash(ctx->const_slots[i]) & mask;
+        while (ns[idx] != NULL) {
+          idx = (idx + 1) & mask;
+        }
+        ns[idx] = ctx->const_slots[i];
+      }
+    }
+    free(ctx->const_slots);
+    ctx->const_slots = ns;
+    ctx->const_cap = new_cap;
+  }
+  size_t mask = ctx->const_cap - 1;
+  size_t idx = (size_t)str_hash(name) & mask;
+  while (ctx->const_slots[idx] != NULL) {
+    if (strcmp(ctx->const_slots[idx], name) == 0) {
+      return 1;
+    }
+    idx = (idx + 1) & mask;
+  }
+  char *dup = strdup(name);
+  if (dup == NULL) {
     return 0;
   }
-  snprintf(n->name, sizeof n->name, "%s", name);
-  n->next = ctx->const_names;
-  ctx->const_names = n;
+  ctx->const_slots[idx] = dup;
+  ctx->const_len++;
   return 1;
 }
 
-static void const_free_all(const_node *n) {
+static void const_free_all(tu_ctx_t *ctx) {
+  for (size_t i = 0; i < ctx->const_cap; i++) {
+    free(ctx->const_slots[i]);
+  }
+  free(ctx->const_slots);
+  ctx->const_slots = NULL;
+  ctx->const_cap = 0;
+  ctx->const_len = 0;
+}
+
+static void flag_free_all(flag_node *n) {
   while (n) {
-    const_node *next = n->next;
+    flag_node *next = n->next;
     free(n);
     n = next;
   }
@@ -1848,12 +2058,12 @@ static void enum_group_name(CXCursor en, char *out, size_t cap) {
   p_disposeString(s);
 }
 
-static int emit_constant(buf_t *b, CXCursor cursor, const char *name,
-                         long long value, const char *encode,
+static int emit_constant(tu_ctx_t *ctx, buf_t *b, CXCursor cursor,
+                         const char *name, long long value, const char *encode,
                          const char *group, int options) {
   char framework[128];
   char num[32];
-  cursor_framework(cursor, framework, sizeof framework);
+  cursor_framework(ctx, cursor, framework, sizeof framework);
   snprintf(num, sizeof num, "%lld", value);
   return buf_puts(b, "{\"name\":") && buf_json_str(b, name) &&
          buf_puts(b, ",\"value\":") && buf_json_str(b, num) &&
@@ -1868,10 +2078,11 @@ static int emit_constant(buf_t *b, CXCursor cursor, const char *name,
 
 /* String (`encode` "*") or floating (`"d"`) constant: `text` is the
  * value; `value` stays 0. */
-static int emit_text_constant(buf_t *b, CXCursor cursor, const char *name,
-                              const char *encode, const char *text) {
+static int emit_text_constant(tu_ctx_t *ctx, buf_t *b, CXCursor cursor,
+                              const char *name, const char *encode,
+                              const char *text) {
   char framework[128];
-  cursor_framework(cursor, framework, sizeof framework);
+  cursor_framework(ctx, cursor, framework, sizeof framework);
   return buf_puts(b, "{\"name\":") && buf_json_str(b, name) &&
          buf_puts(b, ",\"value\":\"0\",\"framework\":") &&
          buf_json_str(b, framework) && buf_puts(b, ",\"encode\":") &&
@@ -1962,7 +2173,8 @@ static int emit_var_symbol(tu_ctx_t *ctx, CXCursor cursor, const char *name) {
     emit_ty = p_getCanonicalType(ty);
   }
   free(enc);
-  cursor_framework(cursor, framework, sizeof framework);
+  cursor_framework(ctx, cursor, framework, sizeof framework);
+  int foreign = is_foreign_fw(ctx, framework);
   snprintf(sym_key, sizeof sym_key, "@sym:%s", name);
   ok = 1;
   if (ctx->nfunctions > 0) {
@@ -1979,8 +2191,10 @@ static int emit_var_symbol(tu_ctx_t *ctx, CXCursor cursor, const char *name) {
                        "\"nullability\":null}")
             : emit_type(&ctx->functions, emit_ty)) &&
        buf_puts(&ctx->functions, ",\"args\":[]") &&
-       emit_doc(&ctx->functions, cursor) && emit_avail(&ctx->functions, cursor) && buf_putc(&ctx->functions, '}') &&
-       const_note(ctx, name);
+       (foreign ? 1
+                : (emit_doc(&ctx->functions, cursor) &&
+                   emit_avail(&ctx->functions, cursor))) &&
+       buf_putc(&ctx->functions, '}') && const_note(ctx, name);
   if (ok) {
     ctx->nfunctions++;
   }
@@ -2045,7 +2259,7 @@ static int emit_typedef_alias(tu_ctx_t *ctx, CXCursor cursor) {
     free(enc);
     return 1;
   }
-  cursor_framework(cursor, framework, sizeof framework);
+  cursor_framework(ctx, cursor, framework, sizeof framework);
   if (ctx->nfunctions > 0) {
     ok = buf_putc(&ctx->functions, ',');
   }
@@ -2108,7 +2322,7 @@ static int emit_typedef_opaque(tu_ctx_t *ctx, CXCursor cursor) {
     free(enc);
     return 1;
   }
-  cursor_framework(cursor, framework, sizeof framework);
+  cursor_framework(ctx, cursor, framework, sizeof framework);
   if (ctx->nfunctions > 0) {
     ok = buf_putc(&ctx->functions, ',');
   }
@@ -2142,7 +2356,12 @@ static int visit_tu(CXCursor cursor, CXCursor parent, CXClientData client_data) 
       free(name);
       return CXChildVisit_Continue;
     }
-    cursor_framework(cursor, framework, sizeof framework);
+    cursor_framework(ctx, cursor, framework, sizeof framework);
+    if (is_foreign_fw(ctx, framework)) {
+      ctx->ok = ctx->ok && const_note(ctx, name);
+      free(name);
+      return CXChildVisit_Continue;
+    }
     if (p_isFromMainFile) {
       from_main = p_isFromMainFile(p_getCursorLocation(cursor));
     }
@@ -2157,7 +2376,7 @@ static int visit_tu(CXCursor cursor, CXCursor parent, CXClientData client_data) 
           ctx->ok = ctx->ok && buf_putc(&ctx->constants, ',');
         }
         ctx->ok = ctx->ok &&
-                  emit_text_constant(&ctx->constants, cursor, name, "*",
+                  emit_text_constant(ctx, &ctx->constants, cursor, name, "*",
                                      text) &&
                   const_note(ctx, name);
         ctx->nconstants++;
@@ -2169,7 +2388,8 @@ static int visit_tu(CXCursor cursor, CXCursor parent, CXClientData client_data) 
       ctx->ok = ctx->ok && buf_putc(&ctx->constants, ',');
     }
     ctx->ok = ctx->ok &&
-              emit_constant(&ctx->constants, cursor, name, value, "", "", 0) &&
+              emit_constant(ctx, &ctx->constants, cursor, name, value, "", "",
+                            0) &&
               const_note(ctx, name);
     ctx->nconstants++;
     free(name);
@@ -2177,40 +2397,61 @@ static int visit_tu(CXCursor cursor, CXCursor parent, CXClientData client_data) 
   }
   if (kind == CXCursor_EnumConstantDecl) {
     char *name = cx_dup(p_getCursorSpelling(cursor));
+    char framework[128];
     long long value;
     if (name == NULL || name[0] == '\0' ||
         (name[0] == '_' && name[1] == '_') || const_seen(ctx, name)) {
       free(name);
       return CXChildVisit_Continue;
     }
+    cursor_framework(ctx, cursor, framework, sizeof framework);
+    if (is_foreign_fw(ctx, framework)) {
+      ctx->ok = ctx->ok && const_note(ctx, name);
+      free(name);
+      return CXChildVisit_Continue;
+    }
     value = p_getEnumConstantDeclValue(cursor);
     {
-      CXCursor parent = p_getCursorSemanticParent != NULL
-                            ? p_getCursorSemanticParent(cursor)
-                            : cursor;
-      char group[128];
+      CXCursor ep = p_getCursorSemanticParent != NULL
+                        ? p_getCursorSemanticParent(cursor)
+                        : cursor;
+      const char *group;
       int options;
-      enum_group_name(parent, group, sizeof group);
-      options = enum_is_flag(ctx->tu, parent);
-      /* `flag_enum` sits on the forward declaration, not the definition. */
-      if (!options && p_getCanonicalCursor != NULL) {
-        options = enum_is_flag(ctx->tu, p_getCanonicalCursor(parent));
-      }
-      if (!options && group[0] != '\0') {
-        flag_node *fn;
-        for (fn = ctx->flag_enums; fn != NULL; fn = fn->next) {
-          if (strcmp(fn->name, group) == 0) {
-            options = 1;
-            break;
+      const char *enc;
+      if (ctx->has_enum_parent &&
+          memcmp(&ep, &ctx->last_enum_parent, sizeof(CXCursor)) == 0) {
+        group = ctx->last_enum_group;
+        options = ctx->last_enum_options;
+        enc = ctx->last_enum_enc;
+      } else {
+        enum_group_name(ep, ctx->last_enum_group, sizeof ctx->last_enum_group);
+        options = enum_is_flag(ctx->tu, ep);
+        /* `flag_enum` sits on the forward declaration, not the definition. */
+        if (!options && p_getCanonicalCursor != NULL) {
+          options = enum_is_flag(ctx->tu, p_getCanonicalCursor(ep));
+        }
+        if (!options && ctx->last_enum_group[0] != '\0') {
+          flag_node *fn;
+          for (fn = ctx->flag_enums; fn != NULL; fn = fn->next) {
+            if (strcmp(fn->name, ctx->last_enum_group) == 0) {
+              options = 1;
+              break;
+            }
           }
         }
+        ctx->last_enum_parent = ep;
+        ctx->last_enum_options = options;
+        ctx->last_enum_enc = enum_constant_encode(cursor);
+        ctx->has_enum_parent = 1;
+        group = ctx->last_enum_group;
+        enc = ctx->last_enum_enc;
       }
       if (ctx->nconstants > 0) {
         ctx->ok = ctx->ok && buf_putc(&ctx->constants, ',');
       }
       ctx->ok = ctx->ok &&
-                emit_constant(&ctx->constants, cursor, name, value,
-                              enum_constant_encode(cursor), group, options) &&
+                emit_constant(ctx, &ctx->constants, cursor, name, value, enc,
+                              group, options) &&
                 const_note(ctx, name);
     }
     ctx->nconstants++;
@@ -2238,7 +2479,7 @@ static int visit_tu(CXCursor cursor, CXCursor parent, CXClientData client_data) 
       if (ctx->nfunctions > 0) {
         ctx->ok = ctx->ok && buf_putc(&ctx->functions, ',');
       }
-      ctx->ok = ctx->ok && emit_function(&ctx->functions, cursor);
+      ctx->ok = ctx->ok && emit_function(ctx, &ctx->functions, cursor);
       ctx->nfunctions++;
     }
     free(name);
@@ -2246,7 +2487,9 @@ static int visit_tu(CXCursor cursor, CXCursor parent, CXClientData client_data) 
   }
   if (kind == CXCursor_TypedefDecl) {
     /* `flag_enum` is on this typedef, not on the later enum definition. */
-    if (enum_is_flag(ctx->tu, cursor)) {
+    char tdfw[128];
+    cursor_framework(ctx, cursor, tdfw, sizeof tdfw);
+    if (!is_foreign_fw(ctx, tdfw) && enum_is_flag(ctx->tu, cursor)) {
       char *tn = cx_dup(p_getCursorSpelling(cursor));
       if (tn != NULL && tn[0] != '\0') {
         flag_node *fn = (flag_node *)calloc(1, sizeof *fn);
@@ -2277,10 +2520,15 @@ static int visit_tu(CXCursor cursor, CXCursor parent, CXClientData client_data) 
         p_getCanonicalType != NULL) {
       /* Header `static const CGFloat X = -1.0;` has no symbol to bind;
        * publish the literal. */
-      CXType t = p_getCanonicalType(p_getCursorType(cursor));
       char framework[128];
+      cursor_framework(ctx, cursor, framework, sizeof framework);
+      if (is_foreign_fw(ctx, framework)) {
+        ctx->ok = ctx->ok && const_note(ctx, name);
+        free(name);
+        return CXChildVisit_Continue;
+      }
+      CXType t = p_getCanonicalType(p_getCursorType(cursor));
       char text[64];
-      cursor_framework(cursor, framework, sizeof framework);
       unsigned in_main =
           p_isFromMainFile ? p_isFromMainFile(p_getCursorLocation(cursor)) : 0;
       if ((t.kind == 21 || t.kind == 22) && (framework[0] != '\0' || in_main) &&
@@ -2289,7 +2537,7 @@ static int visit_tu(CXCursor cursor, CXCursor parent, CXClientData client_data) 
           ctx->ok = ctx->ok && buf_putc(&ctx->constants, ',');
         }
         ctx->ok = ctx->ok &&
-                  emit_text_constant(&ctx->constants, cursor, name, "d",
+                  emit_text_constant(ctx, &ctx->constants, cursor, name, "d",
                                      text) &&
                   const_note(ctx, name);
         ctx->nconstants++;
@@ -2315,6 +2563,7 @@ static int visit_tu(CXCursor cursor, CXCursor parent, CXClientData client_data) 
     class_entry *cls;
     iface_ctx_t iface;
     char owner[256];
+    int foreign_cls;
     owner[0] = '\0';
     if (kind == CXCursor_ObjCCategoryDecl) {
       class_entry *base;
@@ -2329,8 +2578,8 @@ static int visit_tu(CXCursor cursor, CXCursor parent, CXClientData client_data) 
        * entry `Owner(Framework)` with that framework, so the declaring
        * package emits it (as free functions on the foreign type) instead
        * of the framework filter dropping it with the owner. */
-      base = class_find(ctx->classes, owner);
-      cursor_framework(cursor, catfw, sizeof catfw);
+      base = class_find(ctx, owner);
+      cursor_framework(ctx, cursor, catfw, sizeof catfw);
       if (base != NULL && base->framework[0] != '\0' && catfw[0] != '\0' &&
           strcmp(base->framework, catfw) != 0 &&
           strlen(owner) + strlen(catfw) + 3 < sizeof owner) {
@@ -2340,7 +2589,7 @@ static int visit_tu(CXCursor cursor, CXCursor parent, CXClientData client_data) 
     } else {
       snprintf(owner, sizeof owner, "%s", name);
     }
-    cls = class_add(&ctx->classes, owner);
+    cls = class_add(ctx, owner);
     if (cls == NULL) {
       ctx->ok = 0;
       free(name);
@@ -2348,21 +2597,26 @@ static int visit_tu(CXCursor cursor, CXCursor parent, CXClientData client_data) 
     }
     if (kind == CXCursor_ObjCInterfaceDecl ||
         kind == CXCursor_ObjCProtocolDecl) {
-      cursor_framework(cursor, cls->framework, sizeof cls->framework);
-      if (cls->avail.len == 0) {
+      cursor_framework(ctx, cursor, cls->framework, sizeof cls->framework);
+      foreign_cls = is_foreign_fw(ctx, cls->framework);
+      if (!foreign_cls && cls->avail.len == 0) {
         ctx->ok = ctx->ok && emit_avail(&cls->avail, cursor);
       }
-      if (cls->doc.len == 0) {
+      if (!foreign_cls && cls->doc.len == 0) {
         char *doc = cursor_doc(cursor);
         if (doc != NULL) {
           ctx->ok = ctx->ok && buf_puts(&cls->doc, doc);
           free(doc);
         }
       }
-    } else if (cls->framework[0] == '\0') {
-      cursor_framework(cursor, cls->framework, sizeof cls->framework);
+    } else {
+      if (cls->framework[0] == '\0') {
+        cursor_framework(ctx, cursor, cls->framework, sizeof cls->framework);
+      }
+      foreign_cls = is_foreign_fw(ctx, cls->framework);
     }
     iface.cls = cls;
+    iface.foreign = foreign_cls;
     iface.ok = 1;
     p_visitChildren(cursor, visit_iface, &iface);
     ctx->ok = ctx->ok && iface.ok;
@@ -3256,27 +3510,29 @@ static int src_eligible_for_foundation_pch(const char *src) {
   return 1;
 }
 
-static int ensure_foundation_pch(CXIndex idx, const char *sdk,
-                                 const char *triple, int catalyst,
-                                 const char *ios_inc, const char *ios_fwork,
-                                 const char *fwork, const char *dev_fwork,
-                                 char *out_path, size_t out_cap) {
+static int ensure_umbrella_pch(CXIndex idx, const char *pch_name,
+                               const char *pch_src, const char *sdk,
+                               const char *triple, int catalyst,
+                               const char *ios_inc, const char *ios_fwork,
+                               const char *fwork, const char *dev_fwork,
+                               char *out_path, size_t out_cap) {
   struct stat st;
   uint64_t h = 14695981039346656037ULL;
   char tmp_path[1024];
+  char virt_name[128];
   const char *pch_args[32];
   int pch_nargs = 0;
   struct CXUnsavedFile pch_unsaved;
-  static const char pch_src[] = "#import <Foundation/Foundation.h>\n";
   CXTranslationUnit pch_tu;
   int save_rc;
 
   h = fnv1a_update(h, "v1");
+  h = fnv1a_update(h, pch_name);
   h = fnv1a_update(h, sdk);
   h = fnv1a_update(h, triple);
   h = fnv1a_update(h, catalyst ? "1" : "0");
   h = fnv1a_update(h, dev_fwork);
-  snprintf(out_path, out_cap, "_cache/clang-pch/foundation_%016llx.pch",
+  snprintf(out_path, out_cap, "_cache/clang-pch/%s_%016llx.pch", pch_name,
            (unsigned long long)h);
   if (stat(out_path, &st) == 0 && st.st_size > 0) {
     return 1;
@@ -3307,11 +3563,12 @@ static int ensure_foundation_pch(CXIndex idx, const char *sdk,
     pch_args[pch_nargs++] = dev_fwork;
   }
 
-  pch_unsaved.Filename = "objc2_foundation_pch.h";
+  snprintf(virt_name, sizeof virt_name, "objc2_%s_pch.h", pch_name);
+  pch_unsaved.Filename = virt_name;
   pch_unsaved.Contents = pch_src;
-  pch_unsaved.Length = (unsigned long)(sizeof(pch_src) - 1);
+  pch_unsaved.Length = (unsigned long)strlen(pch_src);
   pch_tu = p_parseTranslationUnit(
-      idx, "objc2_foundation_pch.h", pch_args, pch_nargs, &pch_unsaved, 1,
+      idx, virt_name, pch_args, pch_nargs, &pch_unsaved, 1,
       (unsigned)(CXTranslationUnit_ForSerialization |
                  CXTranslationUnit_DetailedPreprocessingRecord |
                  CXTranslationUnit_SkipFunctionBodies |
@@ -3335,12 +3592,67 @@ static int ensure_foundation_pch(CXIndex idx, const char *sdk,
   return 1;
 }
 
+static int is_base_fw_for_ui_pch(const char *fw) {
+  static const char *const skip[] = {
+      "Foundation",   "CoreFoundation", "AppKit",          "UIKit",
+      "CoreGraphics", "QuartzCore",     "ImageIO",         "CoreText",
+      "CoreVideo",    "IOSurface",      "Metal",           "Security",
+      "AudioToolbox", "CoreMedia",      "CoreAudio",       "CoreAudioTypes",
+      "Darwin",       "Dispatch",       "OpenGL",          "OpenGLES",
+      NULL};
+  if (fw == NULL || fw[0] == '\0' || strcmp(fw, "*") == 0) {
+    return 1;
+  }
+  for (int i = 0; skip[i] != NULL; i++) {
+    if (strcmp(fw, skip[i]) == 0) {
+      return 1;
+    }
+  }
+  return 0;
+}
+
+static void pick_pch_tier(const char *target_fw, const char *triple,
+                          int catalyst, const char *ios_fwork,
+                          const char *fwork, const char **pch_name_out,
+                          const char **pch_src_out) {
+  *pch_name_out = "foundation";
+  *pch_src_out = "#import <Foundation/Foundation.h>\n";
+  if (is_base_fw_for_ui_pch(target_fw)) {
+    return;
+  }
+  char hdr_path[1280];
+  char *hdr = NULL;
+  if (catalyst && ios_fwork && ios_fwork[0] != '\0') {
+    snprintf(hdr_path, sizeof hdr_path, "%s/%s.framework/Headers/%s.h",
+             ios_fwork, target_fw, target_fw);
+    hdr = read_file(hdr_path, NULL);
+  }
+  if (hdr == NULL && fwork && fwork[0] != '\0') {
+    snprintf(hdr_path, sizeof hdr_path, "%s/%s.framework/Headers/%s.h", fwork,
+             target_fw, target_fw);
+    hdr = read_file(hdr_path, NULL);
+  }
+  if (hdr == NULL) {
+    return;
+  }
+  int is_macos = (!catalyst && triple != NULL && strstr(triple, "macos") != NULL);
+  if (is_macos && strstr(hdr, "<AppKit/AppKit.h>") != NULL) {
+    *pch_name_out = "appkit";
+    *pch_src_out = "#import <AppKit/AppKit.h>\n";
+  } else if (!is_macos && strstr(hdr, "<UIKit/UIKit.h>") != NULL) {
+    *pch_name_out = "uikit";
+    *pch_src_out = "#import <UIKit/UIKit.h>\n";
+  }
+  free(hdr);
+}
+
 static moonbit_string_t clang_ir_json_impl(moonbit_string_t filename,
                                            moonbit_string_t source,
                                            const char *sdk,
                                            const char *target_triple,
                                            int catalyst,
-                                           char *extra_flags_buf) {
+                                           char *extra_flags_buf,
+                                           const char *target_fw) {
   char err[512];
   char *fname = NULL;
   char *src = NULL;
@@ -3458,7 +3770,10 @@ static moonbit_string_t clang_ir_json_impl(moonbit_string_t filename,
     }
   }
 
-  idx = p_createIndex(0, 0);
+  if (g_idx == NULL) {
+    g_idx = p_createIndex(0, 0);
+  }
+  idx = g_idx;
   {
     const char *pch_env = getenv("OBJC2_PCH");
     int use_pch = (pch_env == NULL || strcmp(pch_env, "0") != 0);
@@ -3466,9 +3781,13 @@ static moonbit_string_t clang_ir_json_impl(moonbit_string_t filename,
         (extra_flags_buf == NULL || extra_flags_buf[0] == '\0') &&
         p_saveTranslationUnit != NULL && p_defaultSaveOptions != NULL &&
         src_eligible_for_foundation_pch(src) && nargs + 2 <= 64) {
-      if (ensure_foundation_pch(idx, sdk, effective_triple, catalyst, ios_inc,
-                                ios_fwork, fwork, dev_fwork, pch_path,
-                                sizeof pch_path)) {
+      const char *pch_name = NULL;
+      const char *pch_src = NULL;
+      pick_pch_tier(target_fw, effective_triple, catalyst, ios_fwork, fwork,
+                    &pch_name, &pch_src);
+      if (ensure_umbrella_pch(idx, pch_name, pch_src, sdk, effective_triple,
+                              catalyst, ios_inc, ios_fwork, fwork, dev_fwork,
+                              pch_path, sizeof pch_path)) {
         args[nargs++] = "-include-pch";
         args[nargs++] = pch_path;
       }
@@ -3484,7 +3803,6 @@ static moonbit_string_t clang_ir_json_impl(moonbit_string_t filename,
                  CXTranslationUnit_KeepGoing |
                  CXTranslationUnit_IncludeAttributedTypes));
   if (tu == NULL) {
-    p_disposeIndex(idx);
     free(fname);
     free(src);
     return error_json("clang_parseTranslationUnit failed");
@@ -3493,6 +3811,8 @@ static moonbit_string_t clang_ir_json_impl(moonbit_string_t filename,
   memset(&ctx, 0, sizeof ctx);
   ctx.ok = 1;
   ctx.tu = tu;
+  ctx.target_fw = target_fw;
+  ctx.fw_cache = (fw_cache_slot *)calloc(FW_CACHE_CAP, sizeof(fw_cache_slot));
   ctx.filter_unavailable =
       (target_triple != NULL && target_triple[0] != '\0' &&
        strstr(target_triple, "macos") == NULL);
@@ -3573,10 +3893,12 @@ static moonbit_string_t clang_ir_json_impl(moonbit_string_t filename,
   ctx.ok = ctx.ok && buf_puts(&out, "]}");
   buf_free(&ctx.functions);
   buf_free(&ctx.constants);
-  const_free_all(ctx.const_names);
+  const_free_all(&ctx);
+  flag_free_all(ctx.flag_enums);
+  free(ctx.fw_cache);
+  free(ctx.class_slots);
   class_free_all(ctx.classes);
   p_disposeTranslationUnit(tu);
-  p_disposeIndex(idx);
   free(fname);
   free(src);
 
@@ -3592,7 +3914,7 @@ static moonbit_string_t clang_ir_json_impl(moonbit_string_t filename,
 moonbit_string_t objc2_clang_ir_json(moonbit_string_t filename,
                                      moonbit_string_t source) {
   return clang_ir_json_impl(filename, source, find_sdkroot_for("macosx"), NULL,
-                            0, NULL);
+                            0, NULL, NULL);
 }
 
 moonbit_string_t objc2_clang_ir_json_with_target(moonbit_string_t filename,
@@ -3604,11 +3926,28 @@ moonbit_string_t objc2_clang_ir_json_with_target(moonbit_string_t filename,
   char *sdk = mbt_string_to_utf8(sdk_root, NULL);
   char *triple = mbt_string_to_utf8(target_triple, NULL);
   char *flags = mbt_string_to_utf8(extra_flags, NULL);
-  moonbit_string_t res =
-      clang_ir_json_impl(filename, source, sdk, triple, catalyst != 0, flags);
+  moonbit_string_t res = clang_ir_json_impl(filename, source, sdk, triple,
+                                            catalyst != 0, flags, NULL);
   free(sdk);
   free(triple);
   free(flags);
+  return res;
+}
+
+moonbit_string_t objc2_clang_ir_json_with_target_fw(
+    moonbit_string_t filename, moonbit_string_t source,
+    moonbit_string_t sdk_root, moonbit_string_t target_triple, int32_t catalyst,
+    moonbit_string_t extra_flags, moonbit_string_t target_fw) {
+  char *sdk = mbt_string_to_utf8(sdk_root, NULL);
+  char *triple = mbt_string_to_utf8(target_triple, NULL);
+  char *flags = mbt_string_to_utf8(extra_flags, NULL);
+  char *fw = mbt_string_to_utf8(target_fw, NULL);
+  moonbit_string_t res = clang_ir_json_impl(filename, source, sdk, triple,
+                                            catalyst != 0, flags, fw);
+  free(sdk);
+  free(triple);
+  free(flags);
+  free(fw);
   return res;
 }
 

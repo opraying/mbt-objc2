@@ -488,6 +488,15 @@ extern "C" fn objc2_ptr_read_bytes(p : Ptr, len : Int32) -> Bytes = "objc2_ptr_r
 extern "C" fn objc2_ptr_write_bytes(dst : Ptr, src : Bytes) -> Unit = "objc2_ptr_write_bytes"
 
 ///|
+#borrow(dst, src)
+extern "C" fn objc2_ptr_write_bytes_slice(
+  dst : Ptr,
+  src : Bytes,
+  offset : Int32,
+  len : Int32,
+) -> Unit = "objc2_ptr_write_bytes_slice"
+
+///|
 /// Copy `len` bytes from an interior pointer into fresh MoonBit `Bytes`.
 /// Returns empty `Bytes` if `p` is NULL or `len <= 0`.
 pub fn ptr_read_bytes(p : Ptr, len : Int32) -> Bytes {
@@ -535,6 +544,15 @@ pub fn ptr_write_bytes(dst : Ptr, src : Bytes) -> Unit {
 }
 
 ///|
+/// Copy `src` slice directly into a mutable interior pointer with zero
+/// intermediate `Bytes` allocation. No-op if `dst` is NULL or `src` is empty.
+pub fn ptr_write_bytes_view(dst : Ptr, src : BytesView) -> Unit {
+  let raw = src.data()
+  defer keep_alive_bytes(raw)
+  objc2_ptr_write_bytes_slice(dst, raw, src.start_offset(), src.length())
+}
+
+///|
 /// The NULL `Ptr` (same as `null_ptr()`).
 pub fn Ptr::null() -> Ptr {
   null_ptr()
@@ -557,6 +575,12 @@ pub fn Ptr::read_bytes(self : Ptr, len : Int32) -> Bytes {
 /// Method form of `ptr_write_bytes`. No-op for NULL or empty `src`.
 pub fn Ptr::write_bytes(self : Ptr, src : Bytes) -> Unit {
   ptr_write_bytes(self, src)
+}
+
+///|
+/// Method form of `ptr_write_bytes_view`. No-op for NULL or empty `src`.
+pub fn Ptr::write_bytes_view(self : Ptr, src : BytesView) -> Unit {
+  ptr_write_bytes_view(self, src)
 }
 
 ///|
@@ -4051,6 +4075,23 @@ pub extend Exception with Show::{output, to_string}
 /// Zero-transcode UTF-16 MoonBit `String` (`uint16_t *`) ↔ `NSString` / `CFString`.
 #borrow(s)
 pub extern "C" fn nsstring_from_string(s : String) -> Object = "objc2_nsstring_from_mbt_string"
+
+///|
+#borrow(s)
+extern "C" fn objc2_nsstring_from_mbt_string_slice(
+  s : String,
+  offset : Int32,
+  len : Int32,
+) -> Object = "objc2_nsstring_from_mbt_string_slice"
+
+///|
+/// Zero-transcode UTF-16 `StringView` slice → `NSString` (`Object`, +1 owned)
+/// with zero intermediate MoonBit `String` allocation.
+pub fn nsstring_from_string_view(view : StringView) -> Object {
+  let raw = view.data()
+  defer keep_alive_string(raw)
+  objc2_nsstring_from_mbt_string_slice(raw, view.start_offset(), view.length())
+}
 
 ///|
 /// Zero-transcode `NSString` → MoonBit `String` (`getCharacters:range:`).

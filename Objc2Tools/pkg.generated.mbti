@@ -10,13 +10,13 @@ pub const CORE_VIDEO_SDK_SRC : String = "#import <CoreVideo/CVMetalTextureCache.
 
 pub const DOC_LINKS_PATH : String = "Objc2Tools/doc-links.tsv"
 
-pub const EMIT_SCHEMA : String = "142"
+pub const EMIT_SCHEMA : String = "143"
 
 pub const FOUNDATION_SDK_SRC : String = "#import <Foundation/Foundation.h>\n"
 
 pub const IO_SURFACE_SDK_SRC : String = "#import <IOSurface/IOSurfaceRef.h>\n"
 
-pub const IR_CACHE_SCHEMA : String = "hir27"
+pub const IR_CACHE_SCHEMA : String = "hir28"
 
 pub const METAL_SDK_SRC : String = "#import <Metal/Metal.h>\n"
 
@@ -122,7 +122,7 @@ pub fn ir_cache_note_hit(String) -> Unit
 
 pub fn ir_cache_note_miss(String) -> Unit
 
-pub fn ir_cache_path(String, String, String, String, Bool, String) -> String
+pub fn ir_cache_path(String, String, String, String, Bool, String, target_fw? : String) -> String
 
 pub fn ir_cache_reset_stats() -> Unit
 
@@ -194,7 +194,7 @@ pub fn parse_header(String, String) -> Result[HeaderIr, String]
 
 pub fn parse_header_file(String) -> Result[HeaderIr, String]
 
-pub fn parse_header_with_target(String, String, String, String, Bool, Array[String]) -> Result[HeaderIr, String]
+pub fn parse_header_with_target(String, String, String, String, Bool, Array[String], target_fw? : String) -> Result[HeaderIr, String]
 
 pub fn parse_opaque_table(String) -> (Map[String, String], Map[String, String], Map[String, String])
 

@@ -570,9 +570,46 @@ extern "C" fn objc2_gil_exit_ffi(acquired : Int32) -> Unit = "objc2_gil_exit"
 extern "C" fn objc2_keep_alive_bytes(b : Bytes) -> Unit = "objc2_keep_alive"
 
 ///|
+#borrow(o)
+extern "C" fn objc2_keep_alive_object(o : Object) -> Unit = "objc2_keep_alive"
+
+///|
+#borrow(s)
+extern "C" fn objc2_keep_alive_string(s : String) -> Unit = "objc2_keep_alive"
+
+///|
+#borrow(o)
+extern "C" fn objc2_is_cfboolean_ffi(o : Object) -> Int32 = "objc2_is_cfboolean"
+
+///|
 /// Ensure GC keeps `b`'s backing buffer alive until after the enclosing scope.
 pub fn keep_alive_bytes(b : Bytes) -> Unit {
   objc2_keep_alive_bytes(b)
+}
+
+///|
+/// Ensure Perceus/GC keeps `obj` alive at least until this call executes.
+/// Pair with `defer @Objc2Runtime.keep_alive(owner)` immediately after
+/// extracting an interior raw `Ptr` (`NSData::__bytes`, `MTLBuffer::contents`).
+pub fn[T : ObjCObject] keep_alive(obj : T) -> Unit {
+  objc2_keep_alive_object(obj.as_object())
+}
+
+///|
+/// Ensure GC keeps `s`'s backing UTF-16 buffer alive until after the enclosing scope.
+pub fn keep_alive_string(s : String) -> Unit {
+  objc2_keep_alive_string(s)
+}
+
+///|
+/// Check whether `obj` is a CoreFoundation boolean (`kCFBooleanTrue` / `kCFBooleanFalse`),
+/// distinct from integer `NSNumber` (`@(1)` / `@(0)`).
+pub fn is_cfboolean(obj : Object) -> Bool? {
+  match objc2_is_cfboolean_ffi(obj) {
+    1 => Some(true)
+    0 => Some(false)
+    _ => None
+  }
 }
 
 ///|

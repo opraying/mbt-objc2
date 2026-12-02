@@ -945,6 +945,23 @@ void objc2_ptr_write_bytes(void *dst, void *src) {
   }
 }
 
+void objc2_ptr_write_bytes_slice(void *dst, void *src, int32_t offset,
+                                 int32_t len) {
+  OBJC2_GIL_HOLD_SCOPE;
+  if (dst == NULL || src == NULL || offset < 0 || len <= 0) {
+    return;
+  }
+  int32_t total = (int32_t)Moonbit_array_length((moonbit_bytes_t)src);
+  if (offset > total) {
+    return;
+  }
+  int32_t avail = total - offset;
+  int32_t n = len < avail ? len : avail;
+  if (n > 0) {
+    memcpy(dst, (const uint8_t *)src + offset, (size_t)n);
+  }
+}
+
 void *objc2_wrap_returned(void *result, int32_t family) {
   id obj = (id)result;
   if (obj == nil) {
@@ -5222,6 +5239,18 @@ int32_t objc2_object_is_kind_of(void *a, void *cls) {
   OBJC2_CATCH_RET(0)
 }
 
+int32_t objc2_is_cfboolean(void *a) {
+  OBJC2_GIL_LEAF_SCOPE;
+  id ia = (id)objc2_unwrap(a);
+  if (ia == nil) {
+    return -1;
+  }
+  if (CFGetTypeID((CFTypeRef)ia) == CFBooleanGetTypeID()) {
+    return CFBooleanGetValue((CFBooleanRef)ia) ? 1 : 0;
+  }
+  return -1;
+}
+
 /* --- Zero-transcode UTF-16 MoonBit String ↔ NSString / CFString --- */
 
 void *objc2_nsstring_from_mbt_string(void *s) {
@@ -5232,6 +5261,22 @@ void *objc2_nsstring_from_mbt_string(void *s) {
   const UniChar *chars = len > 0 ? (const UniChar *)str : &empty_ch;
   CFStringRef cf =
       CFStringCreateWithCharacters(kCFAllocatorDefault, chars, (CFIndex)len);
+  NSString *ns = cf != NULL ? (NSString *)cf : [@"" retain];
+  return objc2_wrap(ns);
+}
+
+void *objc2_nsstring_from_mbt_string_slice(void *s, int32_t offset,
+                                           int32_t len) {
+  OBJC2_GIL_HOLD_SCOPE;
+  moonbit_string_t str = (moonbit_string_t)s;
+  int32_t total = str != NULL ? (int32_t)Moonbit_array_length(str) : 0;
+  int32_t off = offset < 0 ? 0 : (offset > total ? total : offset);
+  int32_t avail = total - off;
+  int32_t n = len <= 0 ? 0 : (len < avail ? len : avail);
+  static const UniChar empty_ch = 0;
+  const UniChar *chars = n > 0 ? (const UniChar *)str + off : &empty_ch;
+  CFStringRef cf =
+      CFStringCreateWithCharacters(kCFAllocatorDefault, chars, (CFIndex)n);
   NSString *ns = cf != NULL ? (NSString *)cf : [@"" retain];
   return objc2_wrap(ns);
 }

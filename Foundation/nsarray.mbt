@@ -353,6 +353,49 @@ pub fn[T : @Objc2Runtime.ObjCObject] NSArrayOf::iter(
 }
 
 ///|
+/// Transform each element of `self` with error-polymorphic closure `f` (`raise?`).
+pub fn[T : @Objc2Runtime.ObjCObject, U] NSArrayOf::map(
+  self : NSArrayOf[T],
+  f : (T) -> U raise?,
+) -> Array[U] raise? {
+  let out : Array[U] = Array(capacity=self.len())
+  for item in self.iter() {
+    out.push(f(item))
+  }
+  out
+}
+
+///|
+/// Return elements of `self` satisfying error-polymorphic predicate `pred` (`raise?`).
+pub fn[T : @Objc2Runtime.ObjCObject] NSArrayOf::filter(
+  self : NSArrayOf[T],
+  pred : (T) -> Bool raise?,
+) -> Array[T] raise? {
+  let out : Array[T] = []
+  for item in self.iter() {
+    if pred(item) {
+      out.push(item)
+    }
+  }
+  out
+}
+
+///|
+/// Transform and filter elements of `self` with error-polymorphic closure `f` (`raise?`).
+pub fn[T : @Objc2Runtime.ObjCObject, U] NSArrayOf::filter_map(
+  self : NSArrayOf[T],
+  f : (T) -> U? raise?,
+) -> Array[U] raise? {
+  let out : Array[U] = []
+  for item in self.iter() {
+    if f(item) is Some(v) {
+      out.push(v)
+    }
+  }
+  out
+}
+
+///|
 /// Statically-typed wrapper around `NSMutableArray` whose elements are of type `T`.
 #warnings("-unused_type_variable")
 pub struct NSMutableArrayOf[T](NSMutableArray)

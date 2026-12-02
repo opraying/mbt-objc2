@@ -119,6 +119,18 @@ extern "C" fn objc2_clang_ir_json_with_target(
 ) -> String = "objc2_clang_ir_json_with_target"
 
 ///|
+#borrow(filename, source, sdk_root, target_triple, extra_flags, target_fw)
+extern "C" fn objc2_clang_ir_json_with_target_fw(
+  filename : String,
+  source : String,
+  sdk_root : String,
+  target_triple : String,
+  catalyst : Int32,
+  extra_flags : String,
+  target_fw : String,
+) -> String = "objc2_clang_ir_json_with_target_fw"
+
+///|
 extern "C" fn objc2_host_arch() -> String = "objc2_host_arch"
 
 ///|
@@ -370,6 +382,7 @@ pub fn parse_header_with_target(
   target_triple : String,
   catalyst : Bool,
   extra_flags : Array[String],
+  target_fw~ : String = "",
 ) -> Result[HeaderIr, String] {
   let joined = StringBuilder()
   let mut i = 0
@@ -392,7 +405,13 @@ pub fn parse_header_with_target(
     source
   }
   let cache_path = ir_cache_path(
-    filename, key_source, sdk_root, target_triple, catalyst, flags,
+    filename,
+    key_source,
+    sdk_root,
+    target_triple,
+    catalyst,
+    flags,
+    target_fw~,
   )
   let t0 = @env.now()
   match ir_cache_load_hir(cache_path) {
@@ -413,9 +432,10 @@ pub fn parse_header_with_target(
   let json = if sdk_root.is_empty() &&
     target_triple.is_empty() &&
     !catalyst &&
-    flags.is_empty() {
+    flags.is_empty() &&
+    target_fw.is_empty() {
     objc2_clang_ir_json(filename, source)
-  } else {
+  } else if target_fw.is_empty() {
     objc2_clang_ir_json_with_target(
       filename,
       source,
@@ -427,6 +447,20 @@ pub fn parse_header_with_target(
         0
       },
       flags,
+    )
+  } else {
+    objc2_clang_ir_json_with_target_fw(
+      filename,
+      source,
+      sdk_root,
+      target_triple,
+      if catalyst {
+        1
+      } else {
+        0
+      },
+      flags,
+      target_fw,
     )
   }
   match HeaderIr::from_json_text(json) {

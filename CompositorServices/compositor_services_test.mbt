@@ -41,3 +41,13 @@ test "cp_layer_renderer_configuration_error_domain" {
     None => ()
   }
 }
+
+///|
+test "CompositorServices availability twins and CpDrawable handle wrapper" {
+  ignore(@CompositorServices.cp_drawable_get_state_available())
+  ignore(@CompositorServices.cp_drawable_get_target_available())
+  let p1 = @CompositorServices.CpDrawable::from_ptr(@Objc2Runtime.Ptr::null())
+  let p2 = @CompositorServices.CpDrawable::from_ptr(@Objc2Runtime.Ptr::null())
+  assert_true(p1 == p2)
+  assert_true(p1.as_ptr().is_null())
+}

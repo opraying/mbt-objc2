@@ -1,4 +1,6 @@
 ///|
+/// - **Overlay**: builder-values
+///
 /// Runtime `Object` so generated stubs typecheck in this package.
 ///
 /// Handwritten vs objc2 `src/*.rs`:
@@ -140,4 +142,70 @@ pub fn mtl_device_new_command_queue(device : Object) -> Object? {
     None => None
     Some(q) => Some(q.as_object())
   }
+}
+
+///|
+/// Borrow the CPU-accessible interior pointer `(ptr, len)` of a shared/managed
+/// `MTLBuffer` safely across `f`. Keeps `self` alive via
+/// `defer @Objc2Runtime.keep_alive(self)` so Perceus cannot release the buffer
+/// while `f` reads or writes `ptr`. Propagates any error raised by `f` (`raise?`).
+pub fn[R] MTLBuffer::with_contents_raw(
+  self : MTLBuffer,
+  f : (@Objc2Runtime.Ptr, Int32) -> R raise?,
+) -> R raise? {
+  let len = self.length().to_int()
+  let ptr = self.contents()
+  defer @Objc2Runtime.keep_alive(self)
+  f(ptr, len)
+}
+
+///|
+/// Copy a `BytesView` slice directly into a CPU-accessible `MTLBuffer` at `offset`
+/// with zero intermediate `Bytes` allocation. Bounds-checked and Perceus-safe.
+pub fn MTLBuffer::write_bytes(
+  self : MTLBuffer,
+  bytes : BytesView,
+  offset~ : Int32 = 0,
+) -> Unit {
+  let total = self.length()
+  let n = bytes.length()
+  if offset < 0 || offset.to_uint64() + n.to_uint64() > total {
+    abort(
+      "MTLBuffer::write_bytes: slice [\{offset}..\{offset + n}] out of bounds (len=\{total})",
+    )
+  }
+  if n == 0 {
+    return
+  }
+  self.with_contents_raw(fn(ptr, _) {
+    @Objc2Runtime.ptr_write_bytes_view(
+      @Objc2Runtime.ptr_offset(ptr, offset.to_int64()),
+      bytes,
+    )
+  })
+}
+
+///|
+/// Read `len` bytes starting at `offset` out of a CPU-accessible `MTLBuffer`.
+/// Bounds-checked and Perceus-safe.
+pub fn MTLBuffer::read_bytes(
+  self : MTLBuffer,
+  len : Int32,
+  offset~ : Int32 = 0,
+) -> Bytes {
+  let total = self.length()
+  if offset < 0 || len < 0 || offset.to_uint64() + len.to_uint64() > total {
+    abort(
+      "MTLBuffer::read_bytes: slice [\{offset}..\{offset + len}] out of bounds (len=\{total})",
+    )
+  }
+  if len == 0 {
+    return b""
+  }
+  self.with_contents_raw(fn(ptr, _) {
+    @Objc2Runtime.ptr_read_bytes(
+      @Objc2Runtime.ptr_offset(ptr, offset.to_int64()),
+      len,
+    )
+  })
 }

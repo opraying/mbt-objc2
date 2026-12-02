@@ -8837,6 +8837,7 @@ pub fn MTLBuffer::on_remote_storage_buffer(@Objc2Runtime.ClassDecl, (Self) -> Se
 pub fn MTLBuffer::on_remove_all_debug_markers(@Objc2Runtime.ClassDecl, (Self) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn MTLBuffer::on_sparse_buffer_tier(@Objc2Runtime.ClassDecl, (Self) -> MTLBufferSparseTier) -> @Objc2Runtime.ClassDecl
 pub fn MTLBuffer::output(Self, &Logger) -> Unit
+pub fn MTLBuffer::read_bytes(Self, Int32, offset? : Int32) -> Bytes
 pub fn MTLBuffer::remote_storage_buffer(Self) -> Self?
 pub fn MTLBuffer::remove_all_debug_markers(Self) -> Unit
 pub fn MTLBuffer::sparse_buffer_tier(Self) -> MTLBufferSparseTier raise @Objc2Runtime.CocoaError
@@ -8844,6 +8845,8 @@ pub fn MTLBuffer::sparse_buffer_tier_available() -> Bool
 pub fn MTLBuffer::static_class() -> @Objc2Runtime.Class?
 pub fn MTLBuffer::tap(Self, (Self) -> Unit) -> Self
 pub fn MTLBuffer::to_string(Self) -> String
+pub fn[R] MTLBuffer::with_contents_raw(Self, (@Objc2Runtime.Ptr, Int32) -> R raise?) -> R raise?
+pub fn MTLBuffer::write_bytes(Self, BytesView, offset? : Int32) -> Unit
 pub impl Eq for MTLBuffer
 pub impl Hash for MTLBuffer
 pub impl Show for MTLBuffer

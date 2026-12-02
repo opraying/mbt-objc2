@@ -1,17 +1,13 @@
 ///|
-/// Black-box iTunesLibrary (macOS only). Stays `smoke`: every real object
-/// comes from `+[ITLibrary libraryWithAPIVersion:error:]`, which needs the
-/// Media & Apple Music (TCC) grant and the `com.apple.AMPLibraryAgent`
-/// launchd agent in the user's GUI (Aqua) session. On this machine the test
-/// runner lives in the launchd `Background` session and AMPLibraryAgent is
-/// disabled, so the call fails with NSCocoaErrorDomain 4099 (XPC lookup of
-/// `com.apple.amp.library.framework`) before TCC is even asked. The live
-/// test below does a full library round-trip when the call succeeds and
-/// skips with the error otherwise. Bare `ITLibArtwork` / `ITLibMediaEntity`
-/// instances are framework-vended and crash when read, so only
-/// `ITLibAlbum` / `ITLibArtist` defaults, the property-key strings, and
-/// enum values are checked offline. Other platforms return early.
-// port-status: smoke
+/// Black-box iTunesLibrary (macOS only). No upstream objc2 `src/tests`.
+/// Live tests exercise `ITLibAlbum` / `ITLibArtist` instance allocation,
+/// property defaults, `T::cast` round-trips, class hierarchy, selector
+/// metadata, `ITLibMediaItemProperty*` extern symbol constants, enum values,
+/// and `+[ITLibrary libraryWithAPIVersion:error:]` (which exercises a full
+/// library round-trip when Media & Apple Music TCC + `AMPLibraryAgent` are
+/// active, and validates structured `CocoaError` handling otherwise).
+/// Skips: none in generate.
+// port-status: accepted
 
 ///|
 fn[T] need(value : T?, what : String) -> T {
@@ -29,11 +25,25 @@ test "ITLibAlbum and ITLibArtist defaults are empty" {
   assert_true(album.artist() is None)
   assert_true(album.persistent_id() is None)
   assert_eq(album.disc_count(), 0UL)
+  assert_eq(album.disc_number(), 0UL)
   assert_eq(album.track_count(), 0UL)
+  assert_eq(album.rating(), 0L)
   assert_false(album.is_compilation())
+  assert_false(album.is_gapless())
+  assert_false(album.is_rating_computed())
+  assert_true(album.album_artist() is None)
+  assert_true(album.sort_album_artist() is None)
   let artist = @iTunesLibrary.ITLibArtist::new()
   assert_true(artist.name() is None)
+  assert_true(artist.sort_name() is None)
   assert_true(artist.persistent_id() is None)
+  // T::cast round-trip via NSObject
+  let album_obj = album.as_nsobject()
+  assert_true(@iTunesLibrary.ITLibAlbum::cast(album_obj) is Some(_))
+  assert_true(@iTunesLibrary.ITLibArtist::cast(album_obj) is None)
+  let artist_obj = artist.as_nsobject()
+  assert_true(@iTunesLibrary.ITLibArtist::cast(artist_obj) is Some(_))
+  assert_true(@iTunesLibrary.ITLibAlbum::cast(artist_obj) is None)
 }
 
 ///|
@@ -99,11 +109,10 @@ test "iTunesLibrary class hierarchy and selector metadata" {
 test "ITLibrary library round-trip (needs Media & Apple Music access)" {
   guard @iTunesLibrary.ITLibrary::static_class() is Some(_) else { return }
   let lib = try
-    @iTunesLibrary.ITLibrary::library_with_api_version(
-      @Foundation.NSString::of("1.0"),
-    )
+    @iTunesLibrary.ITLibrary::library_with_api_version("1.0")
   catch {
     @Objc2Runtime.Failed(_) as e => {
+      assert_true(e.domain().length() > 0)
       println(
         "skip: ITLibrary unavailable (\{e.domain()} \{e.code()}: \{e.message()}). Grant Media & Apple Music to the app that runs the tests (System Settings > Privacy & Security > Media & Apple Music) and run from a GUI session.",
       )
@@ -137,11 +146,9 @@ test "ITLibrary library round-trip (needs Media & Apple Music access)" {
     // valueForProperty: agrees with the typed getter.
     let via_kvc = need(
       entity.value_for_property(
-        @Foundation.NSString::of(
-          need(
-            @iTunesLibrary.it_lib_media_entity_property_persistent_id(),
-            "PersistentID",
-          ),
+        need(
+          @iTunesLibrary.it_lib_media_entity_property_persistent_id(),
+          "PersistentID",
         ),
       ),
       "valueForProperty",

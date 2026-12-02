@@ -134,3 +134,18 @@ pub fn NotificationStream::close(self : NotificationStream) -> Unit {
 pub fn NotificationStream::is_closed(self : NotificationStream) -> Bool {
   self.stream.is_closed()
 }
+
+///|
+/// Scoped structured-async subscription to notifications matching `name` (and
+/// optional sender `object`). Automatically detaches the observer and closes
+/// the stream via `defer` when `f` returns, raises, or is cancelled.
+pub async fn[R] NSNotificationCenter::with_notifications(
+  self : NSNotificationCenter,
+  name : String,
+  object? : NSObject,
+  f : async (NotificationStream) -> R,
+) -> R {
+  let stream = self.notifications(name, object?)
+  defer stream.close()
+  f(stream)
+}

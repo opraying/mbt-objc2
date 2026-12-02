@@ -4213,6 +4213,8 @@ pub fn[T] NSArrayOf::count(Self[T]) -> UInt64
 pub fn[T : @Objc2Runtime.ObjCObject] NSArrayOf::each(Self[T], (T) -> Unit) -> Unit
 pub fn[T] NSArrayOf::empty() -> Self[T]
 pub fn[T] NSArrayOf::equal(Self[T], Self[T]) -> Bool
+pub fn[T : @Objc2Runtime.ObjCObject] NSArrayOf::filter(Self[T], (T) -> Bool raise?) -> Array[T] raise?
+pub fn[T : @Objc2Runtime.ObjCObject, U] NSArrayOf::filter_map(Self[T], (T) -> U? raise?) -> Array[U] raise?
 pub fn[T : @Objc2Runtime.ObjCObject] NSArrayOf::first(Self[T]) -> T?
 pub fn[T : @Objc2Runtime.ObjCObject] NSArrayOf::first_object(Self[T]) -> T?
 pub fn[T : @Objc2Runtime.ObjCObject] NSArrayOf::from_array(ArrayView[T]) -> Self[T]
@@ -4229,6 +4231,7 @@ pub fn[T : @Objc2Runtime.ObjCObject] NSArrayOf::iter(Self[T]) -> Iter[T]
 pub fn[T : @Objc2Runtime.ObjCObject] NSArrayOf::last(Self[T]) -> T?
 pub fn[T : @Objc2Runtime.ObjCObject] NSArrayOf::last_object(Self[T]) -> T?
 pub fn[T] NSArrayOf::len(Self[T]) -> Int32
+pub fn[T : @Objc2Runtime.ObjCObject, U] NSArrayOf::map(Self[T], (T) -> U raise?) -> Array[U] raise?
 pub fn[T] NSArrayOf::not_equal(Self[T], Self[T]) -> Bool
 pub fn[T : @Objc2Runtime.ObjCObject] NSArrayOf::object_at_index(Self[T], UInt64) -> T?
 pub fn[T] NSArrayOf::output(Self[T], &Logger) -> Unit
@@ -6731,8 +6734,12 @@ pub fn NSData::new_with_contents_of_url(NSURL) -> Self?
 pub fn NSData::new_with_contents_of_url_options(NSURL, read_options_mask? : @Objc2Runtime.Bitflags[NSDataReadingOptions]) -> Self raise @Objc2Runtime.CocoaError
 pub fn NSData::new_with_data(Self) -> Self
 pub fn NSData::not_equal(Self, Self) -> Bool
+pub fn NSData::of(BytesView) -> Self
 pub fn NSData::output(Self, &Logger) -> Unit
+pub fn NSData::parse_json(Self) -> ObjCValueView raise @Objc2Runtime.CocoaError
+pub fn NSData::parse_plist(Self) -> ObjCValueView raise @Objc2Runtime.CocoaError
 pub fn NSData::range_of_data(Self, Self, options~ : @Objc2Runtime.Bitflags[NSDataSearchOptions], range~ : NSRange) -> NSRange
+pub fn NSData::read_bytes(Self, Int32, offset? : Int32) -> Bytes
 pub fn NSData::resolve_class_method(@Objc2Runtime.Sel) -> Bool
 pub fn NSData::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
 pub fn[S : ToNSString] NSData::set_keys(NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
@@ -6747,6 +6754,7 @@ pub fn NSData::to_cf(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]
 pub fn NSData::to_string(Self) -> String
 pub fn NSData::use_stored_accessor() -> Bool
 pub fn NSData::version() -> Int64
+pub fn[R] NSData::with_bytes_raw(Self, (@Objc2Runtime.Ptr, Int32) -> R raise?) -> R raise?
 pub fn[S : ToNSString] NSData::write_to_file(Self, S, atomically? : Bool) -> Bool
 pub fn[S : ToNSString] NSData::write_to_file_atomically(Self, S, Bool) -> Bool
 pub fn[S : ToNSString] NSData::write_to_file_options(Self, S, write_options_mask? : @Objc2Runtime.Bitflags[NSDataWritingOptions]) -> Unit raise @Objc2Runtime.CocoaError
@@ -7904,6 +7912,7 @@ pub fn NSDictionary::supports_secure_coding() -> Bool
 pub fn NSDictionary::tap(Self, (Self) -> Unit) -> Self
 pub fn NSDictionary::to_cf(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]
 pub fn NSDictionary::to_string(Self) -> String
+pub fn NSDictionary::to_value_map(Self) -> Map[String, ObjCValueView]
 pub fn NSDictionary::use_stored_accessor() -> Bool
 pub fn[S : ToNSString] NSDictionary::value_for_key(Self, S) -> NSObject?
 pub fn NSDictionary::version() -> Int64
@@ -7931,6 +7940,7 @@ pub fn[K : @Objc2Runtime.ObjCObject, V : @Objc2Runtime.ObjCObject] NSDictionaryO
 pub fn[K : @Objc2Runtime.ObjCObject, V : @Objc2Runtime.ObjCObject] NSDictionaryOf::get(Self[K, V], K) -> V?
 pub fn[K, V, K2 : @Objc2Runtime.ObjCObject, U : @Objc2Runtime.ObjCObject] NSDictionaryOf::get_as(Self[K, V], K2) -> U?
 pub fn[K, V : @Objc2Runtime.ObjCObject] NSDictionaryOf::get_str(Self[K, V], String) -> V?
+pub fn[K, V : @Objc2Runtime.ObjCObject] NSDictionaryOf::get_str_view(Self[K, V], StringView) -> V?
 pub fn[K, V] NSDictionaryOf::hash(Self[K, V]) -> Int32
 pub fn[K, V] NSDictionaryOf::hash_combine(Self[K, V], Hasher) -> Unit
 pub fn[K, V] NSDictionaryOf::is_empty(Self[K, V]) -> Bool
@@ -14020,6 +14030,7 @@ pub fn NSMutableData::new_with_contents_of_url_options(NSURL, read_options_mask?
 pub fn NSMutableData::new_with_data(NSData) -> Self
 pub fn NSMutableData::new_with_length(UInt64) -> Self?
 pub fn NSMutableData::not_equal(Self, Self) -> Bool
+pub fn NSMutableData::of_length(Int32) -> Self
 pub fn NSMutableData::output(Self, &Logger) -> Unit
 pub fn NSMutableData::replace_bytes_in_range(Self, NSRange, with_bytes~ : Bytes) -> Unit
 pub fn NSMutableData::replace_bytes_in_range_with_bytes_length(Self, NSRange, Bytes, UInt64) -> Unit
@@ -14039,6 +14050,8 @@ pub fn NSMutableData::to_cf(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CF
 pub fn NSMutableData::to_string(Self) -> String
 pub fn NSMutableData::use_stored_accessor() -> Bool
 pub fn NSMutableData::version() -> Int64
+pub fn[R] NSMutableData::with_mutable_bytes_raw(Self, (@Objc2Runtime.Ptr, Int32) -> R raise?) -> R raise?
+pub fn NSMutableData::write_bytes(Self, BytesView, offset? : Int32) -> Unit
 pub impl Eq for NSMutableData
 pub impl Hash for NSMutableData
 pub impl Show for NSMutableData
@@ -15135,6 +15148,7 @@ pub fn NSNotificationCenter::tap(Self, (Self) -> Unit) -> Self
 pub fn NSNotificationCenter::to_string(Self) -> String
 pub fn NSNotificationCenter::use_stored_accessor() -> Bool
 pub fn NSNotificationCenter::version() -> Int64
+pub async fn[R] NSNotificationCenter::with_notifications(Self, String, object? : NSObject, async (NotificationStream) -> R) -> R
 pub impl Eq for NSNotificationCenter
 pub impl Hash for NSNotificationCenter
 pub impl Show for NSNotificationCenter
@@ -15821,6 +15835,7 @@ pub fn[S : ToNSString] NSObject::new_scripting_object_of_class(Self, @Objc2Runti
 pub fn NSObject::not_equal(Self, Self) -> Bool
 pub fn NSObject::object_specifier(Self) -> NSScriptObjectSpecifier?
 pub fn NSObject::observation_info(Self) -> @Objc2Runtime.Ptr
+pub fn[S : ToNSString] NSObject::observe_key_path(Self, S, initial? : Bool, (Self?) -> Unit) -> @Objc2Runtime.Subscription
 pub fn NSObject::observe_value_for_key_path(Self, NSString?, of_object~ : Self?, change~ : NSDictionary?, context~ : @Objc2Runtime.Ptr) -> Unit
 pub fn NSObject::on_observe_value_for_key_path(@Objc2Runtime.ClassDecl, (Self, NSString?, Self?, NSDictionary?, @Objc2Runtime.Ptr) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn NSObject::output(Self, &Logger) -> Unit
@@ -15882,6 +15897,7 @@ pub fn NSObject::tap(Self, (Self) -> Unit) -> Self
 pub fn NSObject::to_many_relationship_keys(Self) -> NSArrayOf[NSString]
 pub fn NSObject::to_one_relationship_keys(Self) -> NSArrayOf[NSString]
 pub fn NSObject::to_string(Self) -> String
+pub fn NSObject::to_value_view(Self) -> ObjCValueView
 pub fn[S : ToNSString] NSObject::unable_to_set_nil_for_key(Self, S) -> Unit
 pub fn NSObject::url_resource_data_did_become_available(Self, NSURL, NSData) -> Unit
 pub fn NSObject::url_resource_did_cancel_loading(Self, NSURL) -> Unit
@@ -20238,6 +20254,7 @@ pub fn NSString::from_object(@Objc2Runtime.Object) -> Self
 #deprecated
 pub fn NSString::from_str(Bytes) -> Self?
 pub fn NSString::from_utf8(Bytes) -> Self?
+pub fn NSString::from_view(StringView) -> Self
 pub fn NSString::get_bytes_max_length_used_length_encoding_options_range_remaining_range(Self, Bytes, UInt64, @ref.Ref[UInt64], NSStringEncoding, @Objc2Runtime.Bitflags[NSStringEncodingConversionOptions], NSRange) -> (Bool, NSRange)
 pub fn NSString::get_c_string(Self, Bytes) -> Unit
 pub fn NSString::get_c_string_max_length(Self, Bytes, UInt64) -> Unit
@@ -27882,6 +27899,39 @@ pub fn NotificationStream::close(Self) -> Unit
 pub fn NotificationStream::is_closed(Self) -> Bool
 pub async fn NotificationStream::next(Self) -> NSNotification?
 
+#derive(Eq)
+pub(all) enum ObjCValueView {
+  Null
+  Bool(Bool)
+  Int(Int64)
+  Float(Double)
+  Str(String)
+  Data(Bytes)
+  Date(Double)
+  Array(Array[ObjCValueView])
+  Dict(Map[String, ObjCValueView])
+  Object(NSObject)
+}
+pub fn ObjCValueView::as_bool(Self) -> Bool?
+pub fn ObjCValueView::as_bytes(Self) -> Bytes?
+pub fn ObjCValueView::as_float(Self) -> Double?
+pub fn ObjCValueView::as_int(Self) -> Int64?
+pub fn ObjCValueView::as_str(Self) -> String?
+pub fn ObjCValueView::at(Self, Int32) -> Self?
+pub fn ObjCValueView::equal(Self, Self) -> Bool
+#alias("_[_]")
+pub fn ObjCValueView::get_key(Self, StringView) -> Self?
+pub fn ObjCValueView::not_equal(Self, Self) -> Bool
+pub fn ObjCValueView::output(Self, &Logger) -> Unit
+pub fn ObjCValueView::to_json_data(Self, pretty? : Bool) -> NSData raise @Objc2Runtime.CocoaError
+pub fn ObjCValueView::to_json_string(Self, pretty? : Bool) -> String raise @Objc2Runtime.CocoaError
+pub fn ObjCValueView::to_nsobject(Self) -> NSObject
+pub fn ObjCValueView::to_plist_data(Self, binary? : Bool) -> NSData raise @Objc2Runtime.CocoaError
+pub fn ObjCValueView::to_repr(Self) -> @debug.Repr
+pub fn ObjCValueView::to_string(Self) -> String
+pub impl Show for ObjCValueView
+pub impl @debug.Debug for ObjCValueView
+
 #derive(Eq, @debug.Debug)
 pub(all) enum WsMessage {
   Text(String)
@@ -29182,3 +29232,4 @@ pub(open) trait ToNSString {
 pub impl ToNSString for String
 pub impl ToNSString for @CoreFoundation.CFMutableString
 pub impl ToNSString for @CoreFoundation.CFString
+pub impl ToNSString for StringView

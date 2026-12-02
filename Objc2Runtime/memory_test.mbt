@@ -564,3 +564,68 @@ test "cached symbol_id, symbol_cf, and objc_opt_isKindOfClass" {
   assert_false(@Objc2Runtime.cftype_is_null(cf1))
   assert_true(@Objc2Runtime.cf_equal(cf1, cf2))
 }
+
+///|
+test "keep_alive, ptr_write_bytes_view, nsstring_from_string_view, and is_cfboolean" {
+  let raw_str = "abc-HelloWorld-xyz"
+  let ns = @Objc2Runtime.nsstring_from_string_view(raw_str[4:14])
+  assert_eq(@Objc2Runtime.nsstring_to_string(ns), "HelloWorld")
+  @Objc2Runtime.keep_alive(ns)
+
+  // Verify is_cfboolean distinguishes kCFBooleanTrue/False from NSNumber(1)/NSNumber(0)
+  let cls_num = @Objc2Runtime.class_get(b"NSNumber")
+  let bool_true = need(
+    @Objc2Runtime.msg_send_id_bool_class(
+      cls_num,
+      @Objc2Runtime.sel_register(b"numberWithBool:"),
+      true,
+      @Objc2Runtime.Other,
+    ),
+    "bool true",
+  )
+  let bool_false = need(
+    @Objc2Runtime.msg_send_id_bool_class(
+      cls_num,
+      @Objc2Runtime.sel_register(b"numberWithBool:"),
+      false,
+      @Objc2Runtime.Other,
+    ),
+    "bool false",
+  )
+  let int_one = need(
+    @Objc2Runtime.msg_send_id_i64_class(
+      cls_num,
+      @Objc2Runtime.sel_register(b"numberWithLongLong:"),
+      1L,
+      @Objc2Runtime.Other,
+    ),
+    "int 1",
+  )
+  assert_eq(@Objc2Runtime.is_cfboolean(bool_true), Some(true))
+  assert_eq(@Objc2Runtime.is_cfboolean(bool_false), Some(false))
+  assert_eq(@Objc2Runtime.is_cfboolean(int_one), None)
+  assert_eq(@Objc2Runtime.is_cfboolean(ns), None)
+
+  // ptr_write_bytes_view copies a BytesView sub-slice into NSMutableData
+  let cls_data = @Objc2Runtime.class_get(b"NSMutableData")
+  let mdata = need(
+    @Objc2Runtime.msg_send_id_i64_class(
+      cls_data,
+      @Objc2Runtime.sel_register(b"dataWithLength:"),
+      8L,
+      @Objc2Runtime.Other,
+    ),
+    "NSMutableData",
+  )
+  let ptr = @Objc2Runtime.msg_send_ptr(
+    mdata,
+    @Objc2Runtime.sel_register(b"mutableBytes"),
+  )
+  let src = b"0123456789"
+  @Objc2Runtime.ptr_write_bytes_view(
+    @Objc2Runtime.ptr_offset(ptr, 2L),
+    src[4:8],
+  )
+  assert_eq(@Objc2Runtime.ptr_read_bytes(ptr, 8), b"\x00\x004567\x00\x00")
+  @Objc2Runtime.keep_alive(mdata)
+}

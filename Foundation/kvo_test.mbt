@@ -85,3 +85,30 @@ test "KVO: observeValueForKeyPath receives Ptr context and change dict until rem
   assert_eq(events[0], ("title", "<null>", "first", 0xCAFEBABEL))
   assert_eq(events[1], ("title", "first", "second", 0xCAFEBABEL))
 }
+
+///|
+test "KVO: 1-line NSObject::observe_key_path with initial and Subscription::cancel" {
+  let dict = @Foundation.NSMutableDictionary::dictionary()
+  dict.put_str("status", @Foundation.NSString::of("idle"))
+  let target = dict.as_nsobject()
+
+  let seen : Array[String] = []
+  let sub = target.observe_key_path("status", initial=true, fn(val) {
+    match val.bind(fn(v) { @Foundation.NSString::cast(v) }) {
+      Some(s) => seen.push(s.to_string())
+      None => seen.push("<none>")
+    }
+  })
+  assert_true(sub.is_active())
+  dict.put_str("status", @Foundation.NSString::of("running"))
+  dict.put_str("status", @Foundation.NSNull::null())
+  dict.put_str("status", @Foundation.NSString::of("done"))
+
+  sub.cancel()
+  assert_false(sub.is_active())
+  // Subsequent mutations must not trigger the cancelled handler.
+  dict.put_str("status", @Foundation.NSString::of("after-cancel"))
+  sub.cancel()
+
+  assert_eq(seen, ["idle", "running", "<none>", "done"])
+}

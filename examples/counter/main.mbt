@@ -7,8 +7,7 @@ fn smoke_requested() -> Bool {
       by_arg = true
     }
   }
-  let by_env = match
-    info.environment().get(@Foundation.NSString::of("OBJC2_SMOKE")) {
+  let by_env = match info.environment().get_str("OBJC2_SMOKE") {
     Some(v) => v.to_string() == "1"
     None => false
   }

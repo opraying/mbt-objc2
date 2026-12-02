@@ -297,6 +297,10 @@ fn note_unit_opaques(
       continue
     }
     let defines = if supported { cfg.header_defines() } else { [] }
+    let target_fw = match cfg.unit.get("framework") {
+      Some(fw) => fw
+      None => ""
+    }
     match
       parse_header_with_target(
         u.header,
@@ -305,6 +309,7 @@ fn note_unit_opaques(
         s.triple,
         s.target.is_catalyst(),
         defines,
+        target_fw~,
       ) {
       Err(_) => ()
       Ok(ir) => {
@@ -381,6 +386,10 @@ fn translate_sdk_unit(
       continue
     }
     let defines = if supported { cfg.header_defines() } else { [] }
+    let target_fw = match cfg.unit.get("framework") {
+      Some(fw) => fw
+      None => ""
+    }
     match
       parse_header_with_target(
         u.header,
@@ -389,6 +398,7 @@ fn translate_sdk_unit(
         s.triple,
         s.target.is_catalyst(),
         defines,
+        target_fw~,
       ) {
       Err(e) => {
         println("fail: \{u.c_out}: parse (\{s.target.name()}) \{e}")

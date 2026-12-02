@@ -143,3 +143,28 @@ test "NSNotificationCenter on_notification Subscription cancel is idempotent" {
   center.post_name(note_name, Some(sender))
   assert_eq(count.val, 1)
 }
+
+///|
+test "NSNotificationCenter::with_notifications auto-closes on scope exit" {
+  @Objc2Runtime.run_async(() => {
+    let center = @Foundation.NSNotificationCenter::default()
+    let uid = @Foundation.NSUUID::random().to_str()
+    let note_name = "com.objc2.test.with_notifications.\{uid}"
+    let captured : Ref[@Foundation.NotificationStream?] = Ref(None)
+    let got = center.with_notifications(note_name, async fn(stream) {
+      captured.val = Some(stream)
+      center.post_name(
+        note_name,
+        Some(@Foundation.NSString::of("scoped-ping").as_nsobject()),
+      )
+      let note = need(stream.next(), "expected scoped notification")
+      let s : @Foundation.NSString = need(
+        note.object().bind(fn(o) { @Foundation.NSString::cast(o) }),
+        "sender string",
+      )
+      s.to_string()
+    })
+    assert_eq(got, "scoped-ping")
+    assert_true(need(captured.val, "stream").is_closed())
+  })
+}

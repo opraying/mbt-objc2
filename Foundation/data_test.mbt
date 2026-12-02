@@ -137,4 +137,63 @@ test "NSData::clamped_view slice syntax and ObjCObject::tap" {
   assert_eq(tapped.to_bytes(), b"\x01\x02\x03")
 }
 
+///|
+suberror DataBorrowTestError {
+  Aborted(Int32)
+}
+
+///|
+test "NSData::with_bytes_raw, NSMutableData::with_mutable_bytes_raw, read_bytes, write_bytes" {
+  // Temporary NSData created inline: with_bytes_raw keeps it alive across pointer read
+  // even under Perceus early-drop + zero-pool ARC handoff.
+  let sum = @Foundation.NSData::of(b"\x01\x02\x03\x04\x05"[1:5]).with_bytes_raw((
+      ptr,
+      len,
+    ) => {
+      assert_eq(len, 4)
+      let bs = @Objc2Runtime.ptr_read_bytes(ptr, len)
+      let mut acc = 0
+      for i in 0..<bs.length() {
+        acc = acc + bs[i].to_int()
+      }
+      acc
+    },
+  )
+  assert_eq(sum, 14)
+
+  // Empty data passes NULL ptr and len 0 safely
+  let empty_ok = @Foundation.NSData::new().with_bytes_raw(fn(ptr, len) {
+    len == 0 && ptr.is_null()
+  })
+  assert_true(empty_ok)
+
+  // raise? error propagation
+  let err_res : Result[Int32, DataBorrowTestError] = Ok(
+    @Foundation.NSData::of(b"abcd"[:]).with_bytes_raw(fn(
+      _ptr,
+      len,
+    ) raise DataBorrowTestError {
+      raise Aborted(len)
+    }),
+  ) catch {
+    e => Err(e)
+  }
+  match err_res {
+    Err(Aborted(n)) => assert_eq(n, 4)
+    Ok(_) => fail("expected Aborted")
+  }
+
+  // Safe Ptr-free NSMutableData::of_length + write_bytes(BytesView, offset~) + read_bytes
+  let m = @Foundation.NSMutableData::of_length(8)
+  let src = b"0123456789"
+  m.write_bytes(src[2:6], offset=2)
+  assert_eq(m.as_nsdata().read_bytes(4, offset=2), b"2345")
+  assert_eq(m.to_bytes(), b"\x00\x002345\x00\x00")
+  m.with_mutable_bytes_raw((ptr, len) => {
+    assert_eq(len, 8)
+    @Objc2Runtime.ptr_write_bytes_view(ptr, src[0:2])
+  })
+  assert_eq(m.as_nsdata().read_bytes(6, offset=0), b"012345")
+}
+
 // ----------------------------------------------------- attributed_string.rs

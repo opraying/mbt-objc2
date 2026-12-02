@@ -21,6 +21,8 @@ test "AVSystemRouting classes are bound but absent off-device" {
   assert_true(@AVSystemRouting.AVSystemRouteController::static_class() is None)
   assert_true(@AVSystemRouting.AVSystemRoute::static_class() is None)
   assert_true(@AVSystemRouting.av_system_routing_error_domain() is None)
+  ignore(@AVSystemRouting.AVSystemRoute::alloc_available())
+  ignore(@AVSystemRouting.AVSystemRouteController::alloc_available())
 }
 
 ///|

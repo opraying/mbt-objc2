@@ -94,6 +94,13 @@ pub fn NSString::of(s : String) -> NSString {
 }
 
 ///|
+/// Zero-transcode UTF-16 MoonBit `StringView` slice → `NSString` with zero
+/// intermediate MoonBit `String` allocation.
+pub fn NSString::from_view(view : StringView) -> NSString {
+  NSString::from_object(@Objc2Runtime.nsstring_from_string_view(view))
+}
+
+///|
 /// Zero-transcode UTF-16 `NSString` → MoonBit `String`. Preserves interior NUL.
 #deprecated("Use `to_string()` instead.")
 pub fn NSString::to_str(self : NSString) -> String {
@@ -128,6 +135,11 @@ pub(open) trait ToNSString {
 ///|
 pub impl ToNSString for String with fn to_nsstring(self) {
   NSString::of(self)
+}
+
+///|
+pub impl ToNSString for StringView with fn to_nsstring(self) {
+  NSString::from_view(self)
 }
 
 ///|

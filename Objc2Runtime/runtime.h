@@ -145,6 +145,8 @@ void *objc2_class_name(void *cls);
 /* Interior Ptr memory access (`NSData.bytes`, `MTLBuffer.contents`, etc.). */
 void *objc2_ptr_read_bytes(void *p, int32_t len);
 void objc2_ptr_write_bytes(void *dst, void *src);
+void objc2_ptr_write_bytes_slice(void *dst, void *src, int32_t offset,
+                                 int32_t len);
 
 /* Copy a C string into MoonBit Bytes. NULL → empty. Used by generated
  * `-UTF8String` stubs and C-string free functions; `_free` frees malloc'd
@@ -414,9 +416,12 @@ int32_t objc2_object_is_equal(void *a, void *b);
 int32_t objc2_object_hash(void *a);
 void *objc2_object_description_str(void *a);
 int32_t objc2_object_is_kind_of(void *a, void *cls);
+int32_t objc2_is_cfboolean(void *a);
 
 /* Zero-transcode UTF-16 MoonBit `String` (`uint16_t *`) ↔ `NSString` / `CFString`. */
 void *objc2_nsstring_from_mbt_string(void *s);
+void *objc2_nsstring_from_mbt_string_slice(void *s, int32_t offset,
+                                           int32_t len);
 void *objc2_nsstring_to_mbt_string(void *obj);
 void *objc2_nsstring_copy_utf16(void *ns);
 void *objc2_nsstring_copy_utf16_held(void *ns);

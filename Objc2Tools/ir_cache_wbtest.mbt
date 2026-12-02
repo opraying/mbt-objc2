@@ -9,7 +9,7 @@ test "ir_cache_path is stable for same inputs" {
     "arm64-apple-macos11.0", false, "-DFOO=1",
   )
   inspect(a == b, content="true")
-  inspect(a.has_prefix("_cache/clang-ir/vhir27/"), content="true")
+  inspect(a.has_prefix("_cache/clang-ir/vhir28/"), content="true")
   inspect(a.has_suffix(".hir"), content="true")
 }
 
@@ -19,9 +19,19 @@ test "ir_cache_path changes with flags / triple / schema inputs" {
   let flags = ir_cache_path("h", "s", "/SDKs/MacOSX.sdk", "t1", false, "-DX")
   let trip = ir_cache_path("h", "s", "/SDKs/MacOSX.sdk", "t2", false, "")
   let cat = ir_cache_path("h", "s", "/SDKs/MacOSX.sdk", "t1", true, "")
+  let fw = ir_cache_path(
+    "h",
+    "s",
+    "/SDKs/MacOSX.sdk",
+    "t1",
+    false,
+    "",
+    target_fw="WebKit",
+  )
   inspect(base != flags, content="true")
   inspect(base != trip, content="true")
   inspect(base != cat, content="true")
+  inspect(base != fw, content="true")
 }
 
 ///|

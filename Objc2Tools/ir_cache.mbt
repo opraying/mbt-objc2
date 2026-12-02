@@ -9,7 +9,7 @@
 
 ///|
 /// Bump when `HeaderIr` / `.hir` layout or `clang_ir.c` extract shape changes.
-pub const IR_CACHE_SCHEMA : String = "hir27"
+pub const IR_CACHE_SCHEMA : String = "hir28"
 
 ///|
 let ir_cache_hits : Array[Int32] = [0]
@@ -202,6 +202,7 @@ pub fn ir_cache_path(
   target_triple : String,
   catalyst : Bool,
   extra_flags_joined : String,
+  target_fw~ : String = "",
 ) -> String {
   let material = StringBuilder()
   material.write_string(IR_CACHE_SCHEMA)
@@ -217,6 +218,8 @@ pub fn ir_cache_path(
   material.write_string(if catalyst { "1" } else { "0" })
   material.write_char('\n')
   material.write_string(extra_flags_joined)
+  material.write_char('\n')
+  material.write_string(target_fw)
   let digest = hash_key_material(material.to_string())
   let sdk = sanitize_path_part(sdk_label(sdk_root))
   let trip = sanitize_path_part(target_triple)

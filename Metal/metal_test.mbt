@@ -145,6 +145,48 @@ test "mtl_copy_all_devices non-empty on macOS" {
   let wrapped = need(@Metal.copy_all_devices(), "copy_all_devices")
   assert_eq(wrapped.len(), raw_arr.len())
 }
+
+///|
+suberror MetalBorrowTestError {
+  Stop(Int32)
+}
+
+///|
+test "MTLBuffer::write_bytes, read_bytes, and with_contents_raw Perceus-safe borrow" {
+  let device = system_device()
+  let buf_obj = need(
+    device.new_buffer_with_length(
+      64UL,
+      options=@Objc2Runtime.Bitflags::new(
+        @Metal.MTL_RESOURCE_STORAGE_MODE_SHARED.reinterpret_as_int64(),
+      ),
+    ),
+    "shared MTLBuffer",
+  )
+  let buf = @Metal.MTLBuffer::from_object(buf_obj.as_object())
+  let payload = b"XX_METAL_GPU_SLICE_YY"
+  buf.write_bytes(payload[3:18], offset=8)
+  assert_eq(buf.read_bytes(15, offset=8), b"METAL_GPU_SLICE")
+  assert_eq(buf.read_bytes(0, offset=8), b"")
+
+  let first_byte = buf.with_contents_raw((ptr, len) => {
+    assert_eq(len, 64)
+    @Objc2Runtime.ptr_read_bytes(@Objc2Runtime.ptr_offset(ptr, 8L), 5)
+  })
+  assert_eq(first_byte, b"METAL")
+
+  let err_res : Result[Unit, MetalBorrowTestError] = Ok(
+    buf.with_contents_raw(fn(_ptr, len) raise MetalBorrowTestError {
+      raise Stop(len)
+    }),
+  ) catch {
+    e => Err(e)
+  }
+  match err_res {
+    Err(Stop(n)) => assert_eq(n, 64)
+    Ok(_) => fail("expected Stop")
+  }
+}
 // objc2 test map
 // acceleration_structure_types::test_packed_float -> Objc2Encode "objc2 Metal encodings (...)" (encoding round trip)
 // types::encoding -> Objc2Encode "objc2 Metal encodings (...)" + Objc2Tools union widening (`{MTLResourceID=(?=QQ)}` -> `Q`) + "MTLDevice buffer and texture" (gpu_resource_id)

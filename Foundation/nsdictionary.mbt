@@ -268,6 +268,18 @@ pub fn[K : @Objc2Runtime.ObjCObject, V : @Objc2Runtime.ObjCObject] NSDictionaryO
 }
 
 ///|
+/// Look up an `NSString`-keyed entry from a zero-copy `StringView` slice.
+pub fn[K, V : @Objc2Runtime.ObjCObject] NSDictionaryOf::get_str_view(
+  self : NSDictionaryOf[K, V],
+  key : StringView,
+) -> V? {
+  match self.0.object_for_key(NSString::from_view(key).as_nsobject()) {
+    None => None
+    Some(obj) => Some(V::from_object(obj.as_object()))
+  }
+}
+
+///|
 /// True when `key` is present in the dictionary.
 pub fn[K : @Objc2Runtime.ObjCObject, V] NSDictionaryOf::contains_key(
   self : NSDictionaryOf[K, V],
