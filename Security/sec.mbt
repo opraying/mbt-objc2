@@ -78,7 +78,9 @@ pub fn sec_random_bytes(count : Int32) -> Result[Bytes, Int32] {
 pub fn sec_error_message(status : Int32) -> String? {
   match sec_copy_error_message_string(status, @Objc2Runtime.Ptr::null()) {
     Some(cf_msg) => {
-      let s = @CoreFoundation.cfstring_to_string(cf_msg.raw())
+      let s = cf_msg.with_raw(fn(raw) {
+        @CoreFoundation.cfstring_to_string(raw)
+      })
       cf_msg.release()
       Some(s)
     }
@@ -106,7 +108,9 @@ pub fn sec_policy_ssl(
     match @CoreFoundation.cfstring_from_string(hostname) {
       None => None
       Some(cf_host) => {
-        let pol = sec_policy_create_ssl(server, Some(cf_host.raw()))
+        let pol = cf_host.with_raw(fn(raw) {
+          sec_policy_create_ssl(server, Some(raw))
+        })
         cf_host.release()
         pol
       }

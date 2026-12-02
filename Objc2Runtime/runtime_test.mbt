@@ -303,7 +303,11 @@ test "Ptr read and write on NSMutableData" {
     data,
     @Objc2Runtime.sel_register(b"bytes"),
   )
-  assert_eq(@Objc2Runtime.ptr_read_bytes(ro_ptr, 4), b"OBC2")
+  let read_back = @Objc2Runtime.ptr_read_bytes(ro_ptr, 4)
+  // Keep `data` alive across the interior `ro_ptr` read (with zero-pool
+  // OBJC2_CLAIM_ARV, Perceus drops `data` immediately after its last use).
+  assert_true(@Objc2Runtime.retain_count(data) >= 1L)
+  assert_eq(read_back, b"OBC2")
 }
 
 ///|

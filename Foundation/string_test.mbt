@@ -407,7 +407,9 @@ test "NSString get_characters_range (^S scalar pointer) and NSData::__bytes ptr_
   let data = @Foundation.NSData::from_bytes(b"hello")
   let ptr = data.__bytes()
   assert_false(@Objc2Runtime.ptr_is_null(ptr))
-  assert_eq(@Objc2Runtime.ptr_read_bytes(ptr, 5), b"hello")
+  let got = @Objc2Runtime.ptr_read_bytes(ptr, 5)
+  assert_true(@Objc2Runtime.retain_count(data) >= 1L)
+  assert_eq(got, b"hello")
 }
 
 ///|

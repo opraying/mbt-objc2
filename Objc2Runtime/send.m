@@ -23,10 +23,25 @@
 #import <objc/runtime.h>
 
 #if defined(__x86_64__)
-#define OBJC2_MSGSEND_FPRET objc_msgSend_fpret
+#define OBJC2_SEND_STRET(RetTy, SendFnTy, r, op)                               \
+  ((sizeof(RetTy) > 16) ? ((SendFnTy)objc_msgSend_stret)((r), (op))            \
+                        : ((SendFnTy)objc_msgSend)((r), (op)))
 #else
-#define OBJC2_MSGSEND_FPRET objc_msgSend
+#define OBJC2_SEND_STRET(RetTy, SendFnTy, r, op)                               \
+  ((SendFnTy)objc_msgSend)((r), (op))
 #endif
+
+#define OBJC2_SEND_ID_ERROR_FAMILY(family, slot, call_expr)                    \
+  do {                                                                         \
+    if ((family) == OBJC2_FAMILY_OTHER) {                                      \
+      void *_got = (void *)OBJC2_CLAIM_ARV(call_expr);                         \
+      objc2_stash_nserror_failed(_got == 0 ? (slot) : 0, _got == 0 ? 1 : 0);   \
+      return objc2_wrap_claimed(_got);                                         \
+    }                                                                          \
+    void *_got = (void *)(call_expr);                                          \
+    objc2_stash_nserror_failed(_got == 0 ? (slot) : 0, _got == 0 ? 1 : 0);     \
+    return objc2_wrap_returned(_got, (family));                                \
+  } while (0)
 
 static inline int recv_obj(void *obj, void *sel, id *r, SEL *op) {
   *r = objc2_unwrap(obj);
@@ -248,10 +263,8 @@ void *objc2_msg_send_id_id_id(void *obj, void *sel, void *a, void *b,
   if (!recv_obj_family(obj, sel, family, &r, &op)) {
     return NULL;
   }
-  return objc2_wrap_returned(
-      ((id(*)(id, SEL, id, id))objc_msgSend)(r, op, objc2_unwrap(a),
-                                            objc2_unwrap(b)),
-      family);
+  return OBJC2_SEND_ID_FAMILY(family, ((id(*)(id, SEL, id, id))objc_msgSend)(r, op, objc2_unwrap(a),
+                                            objc2_unwrap(b)));
   }
   OBJC2_CATCH_RET(NULL)
 }
@@ -265,10 +278,8 @@ void *objc2_msg_send_id_id_id_class(void *cls, void *sel, void *a, void *b,
   if (!recv_cls(cls, sel, &r, &op)) {
     return NULL;
   }
-  return objc2_wrap_returned(
-      ((id(*)(id, SEL, id, id))objc_msgSend)(r, op, objc2_unwrap(a),
-                                            objc2_unwrap(b)),
-      family);
+  return OBJC2_SEND_ID_FAMILY(family, ((id(*)(id, SEL, id, id))objc_msgSend)(r, op, objc2_unwrap(a),
+                                            objc2_unwrap(b)));
   }
   OBJC2_CATCH_RET(NULL)
 }
@@ -282,8 +293,7 @@ void *objc2_msg_send_id_i64_class(void *cls, void *sel, int64_t x,
   if (!recv_cls(cls, sel, &r, &op)) {
     return NULL;
   }
-  return objc2_wrap_returned(
-      ((id(*)(id, SEL, int64_t))objc_msgSend)(r, op, x), family);
+  return OBJC2_SEND_ID_FAMILY(family, ((id(*)(id, SEL, int64_t))objc_msgSend)(r, op, x));
   }
   OBJC2_CATCH_RET(NULL)
 }
@@ -322,7 +332,7 @@ double objc2_msg_send_f64_id(void *obj, void *sel, void *arg) {
   if (!recv_obj(obj, sel, &r, &op)) {
     return 0.0;
   }
-  return ((double (*)(id, SEL, id))OBJC2_MSGSEND_FPRET)(r, op,
+  return ((double (*)(id, SEL, id))objc_msgSend)(r, op,
                                                         objc2_unwrap(arg));
   }
   OBJC2_CATCH_RET(0.0)
@@ -550,8 +560,7 @@ void *objc2_msg_send_id_sel_class(void *cls, void *sel, void *arg,
   if (!recv_cls(cls, sel, &r, &op)) {
     return NULL;
   }
-  return objc2_wrap_returned(
-      ((id(*)(id, SEL, SEL))objc_msgSend)(r, op, (SEL)arg), family);
+  return OBJC2_SEND_ID_FAMILY(family, ((id(*)(id, SEL, SEL))objc_msgSend)(r, op, (SEL)arg));
   }
   OBJC2_CATCH_RET(NULL)
 }
@@ -565,9 +574,8 @@ void *objc2_msg_send_id_id_i64_id_class(void *cls, void *sel, void *a,
   if (!recv_cls(cls, sel, &r, &op)) {
     return NULL;
   }
-  return objc2_wrap_returned(((id(*)(id, SEL, id, int64_t, id))objc_msgSend)(
-                                 r, op, objc2_unwrap(a), x, objc2_unwrap(b)),
-                             family);
+  return OBJC2_SEND_ID_FAMILY(family, ((id(*)(id, SEL, id, int64_t, id))objc_msgSend)(
+                                 r, op, objc2_unwrap(a), x, objc2_unwrap(b)));
   }
   OBJC2_CATCH_RET(NULL)
 }
@@ -581,9 +589,8 @@ void *objc2_msg_send_id_id_i64_id(void *obj, void *sel, void *a, int64_t x,
   if (!recv_obj_family(obj, sel, family, &r, &op)) {
     return NULL;
   }
-  return objc2_wrap_returned(((id(*)(id, SEL, id, int64_t, id))objc_msgSend)(
-                                 r, op, objc2_unwrap(a), x, objc2_unwrap(b)),
-                             family);
+  return OBJC2_SEND_ID_FAMILY(family, ((id(*)(id, SEL, id, int64_t, id))objc_msgSend)(
+                                 r, op, objc2_unwrap(a), x, objc2_unwrap(b)));
   }
   OBJC2_CATCH_RET(NULL)
 }
@@ -720,8 +727,7 @@ void *objc2_msg_send_id_f64_class(void *cls, void *sel, double x,
   if (!recv_cls(cls, sel, &r, &op)) {
     return NULL;
   }
-  return objc2_wrap_returned(
-      ((id(*)(id, SEL, double))objc_msgSend)(r, op, x), family);
+  return OBJC2_SEND_ID_FAMILY(family, ((id(*)(id, SEL, double))objc_msgSend)(r, op, x));
   }
   OBJC2_CATCH_RET(NULL)
 }
@@ -735,8 +741,7 @@ void *objc2_msg_send_id_f32_class(void *cls, void *sel, double x,
   if (!recv_cls(cls, sel, &r, &op)) {
     return NULL;
   }
-  return objc2_wrap_returned(
-      ((id(*)(id, SEL, float))objc_msgSend)(r, op, (float)x), family);
+  return OBJC2_SEND_ID_FAMILY(family, ((id(*)(id, SEL, float))objc_msgSend)(r, op, (float)x));
   }
   OBJC2_CATCH_RET(NULL)
 }
@@ -750,8 +755,7 @@ void *objc2_msg_send_id_bool_class(void *cls, void *sel, int32_t x,
   if (!recv_cls(cls, sel, &r, &op)) {
     return NULL;
   }
-  return objc2_wrap_returned(
-      ((id(*)(id, SEL, BOOL))objc_msgSend)(r, op, x ? YES : NO), family);
+  return OBJC2_SEND_ID_FAMILY(family, ((id(*)(id, SEL, BOOL))objc_msgSend)(r, op, x ? YES : NO));
   }
   OBJC2_CATCH_RET(NULL)
 }
@@ -764,7 +768,7 @@ double objc2_msg_send_f64_class(void *cls, void *sel) {
   if (!recv_cls(cls, sel, &r, &op)) {
     return 0.0;
   }
-  return ((double (*)(id, SEL))OBJC2_MSGSEND_FPRET)(r, op);
+  return ((double (*)(id, SEL))objc_msgSend)(r, op);
   }
   OBJC2_CATCH_RET(0.0)
 }
@@ -777,7 +781,7 @@ double objc2_msg_send_f32_class(void *cls, void *sel) {
   if (!recv_cls(cls, sel, &r, &op)) {
     return 0.0;
   }
-  return (double)((float (*)(id, SEL))OBJC2_MSGSEND_FPRET)(r, op);
+  return (double)((float (*)(id, SEL))objc_msgSend)(r, op);
   }
   OBJC2_CATCH_RET(0.0)
 }
@@ -847,7 +851,7 @@ double objc2_msg_send_d3_field(void *obj, void *sel, int32_t i) {
   if (!recv_obj(obj, sel, &r, &op) || i < 0 || i > 2) {
     return 0.0;
   }
-  objc2_d3 s = ((objc2_d3(*)(id, SEL))objc_msgSend)(r, op);
+  objc2_d3 s = OBJC2_SEND_STRET(objc2_d3, objc2_d3(*)(id, SEL), r, op);
   if (i == 0) {
     return s.f0;
   }
@@ -867,7 +871,7 @@ double objc2_msg_send_d4_field(void *obj, void *sel, int32_t i) {
   if (!recv_obj(obj, sel, &r, &op) || i < 0 || i > 3) {
     return 0.0;
   }
-  objc2_d4 s = ((objc2_d4(*)(id, SEL))objc_msgSend)(r, op);
+  objc2_d4 s = OBJC2_SEND_STRET(objc2_d4, objc2_d4(*)(id, SEL), r, op);
   if (i == 0) {
     return s.f0;
   }
@@ -890,7 +894,7 @@ double objc2_msg_send_d6_field(void *obj, void *sel, int32_t i) {
   if (!recv_obj(obj, sel, &r, &op) || i < 0 || i > 5) {
     return 0.0;
   }
-  objc2_d6 s = ((objc2_d6(*)(id, SEL))objc_msgSend)(r, op);
+  objc2_d6 s = OBJC2_SEND_STRET(objc2_d6, objc2_d6(*)(id, SEL), r, op);
   if (i == 0) {
     return s.f0;
   }
@@ -933,7 +937,7 @@ int64_t objc2_msg_send_q3_field(void *obj, void *sel, int32_t i) {
   if (!recv_obj(obj, sel, &r, &op) || i < 0 || i > 2) {
     return 0;
   }
-  objc2_q3 s = ((objc2_q3(*)(id, SEL))objc_msgSend)(r, op);
+  objc2_q3 s = OBJC2_SEND_STRET(objc2_q3, objc2_q3(*)(id, SEL), r, op);
   if (i == 0) {
     return s.f0;
   }
@@ -971,7 +975,7 @@ double objc2_msg_send_d3_pack(void *obj, void *sel) {
   if (!recv_obj(obj, sel, &r, &op)) {
     return 0.0;
   }
-  objc2_d3 s = ((objc2_d3(*)(id, SEL))objc_msgSend)(r, op);
+  objc2_d3 s = OBJC2_SEND_STRET(objc2_d3, objc2_d3(*)(id, SEL), r, op);
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_f64(2, s.f2);
   return s.f0;
@@ -990,7 +994,7 @@ double objc2_msg_send_d4_pack(void *obj, void *sel) {
   if (!recv_obj(obj, sel, &r, &op)) {
     return 0.0;
   }
-  objc2_d4 s = ((objc2_d4(*)(id, SEL))objc_msgSend)(r, op);
+  objc2_d4 s = OBJC2_SEND_STRET(objc2_d4, objc2_d4(*)(id, SEL), r, op);
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_f64(2, s.f2);
   objc2_set_lane_f64(3, s.f3);
@@ -1012,7 +1016,7 @@ double objc2_msg_send_d6_pack(void *obj, void *sel) {
   if (!recv_obj(obj, sel, &r, &op)) {
     return 0.0;
   }
-  objc2_d6 s = ((objc2_d6(*)(id, SEL))objc_msgSend)(r, op);
+  objc2_d6 s = OBJC2_SEND_STRET(objc2_d6, objc2_d6(*)(id, SEL), r, op);
   objc2_set_lane_f64(1, s.f1);
   objc2_set_lane_f64(2, s.f2);
   objc2_set_lane_f64(3, s.f3);
@@ -1049,7 +1053,7 @@ int64_t objc2_msg_send_q3_pack(void *obj, void *sel) {
   if (!recv_obj(obj, sel, &r, &op)) {
     return 0;
   }
-  objc2_q3 s = ((objc2_q3(*)(id, SEL))objc_msgSend)(r, op);
+  objc2_q3 s = OBJC2_SEND_STRET(objc2_q3, objc2_q3(*)(id, SEL), r, op);
   objc2_set_lane_i64(1, s.f1);
   objc2_set_lane_i64(2, s.f2);
   return s.f0;
@@ -1179,8 +1183,7 @@ void * objc2_msg_send_id_id_id_id(
   if (!recv_obj_family(obj, sel, family, &r, &op)) {
     return NULL;
   }
-  return objc2_wrap_returned(
-      ((id(*)(id, SEL, id, id, id))objc_msgSend)(r, op, objc2_unwrap(a), objc2_unwrap(b), objc2_unwrap(c)), family);
+  return OBJC2_SEND_ID_FAMILY(family, ((id(*)(id, SEL, id, id, id))objc_msgSend)(r, op, objc2_unwrap(a), objc2_unwrap(b), objc2_unwrap(c)));
   }
   OBJC2_CATCH_RET(NULL)
 }
@@ -1200,8 +1203,7 @@ void * objc2_msg_send_id_id_id_id_class(
   if (!recv_cls(cls, sel, &r, &op)) {
     return NULL;
   }
-  return objc2_wrap_returned(
-      ((id(*)(id, SEL, id, id, id))objc_msgSend)(r, op, objc2_unwrap(a), objc2_unwrap(b), objc2_unwrap(c)), family);
+  return OBJC2_SEND_ID_FAMILY(family, ((id(*)(id, SEL, id, id, id))objc_msgSend)(r, op, objc2_unwrap(a), objc2_unwrap(b), objc2_unwrap(c)));
   }
   OBJC2_CATCH_RET(NULL)
 }
@@ -1221,8 +1223,7 @@ void * objc2_msg_send_id_i64_id_id_class(
   if (!recv_cls(cls, sel, &r, &op)) {
     return NULL;
   }
-  return objc2_wrap_returned(
-      ((id(*)(id, SEL, int64_t, id, id))objc_msgSend)(r, op, a, objc2_unwrap(b), objc2_unwrap(c)), family);
+  return OBJC2_SEND_ID_FAMILY(family, ((id(*)(id, SEL, int64_t, id, id))objc_msgSend)(r, op, a, objc2_unwrap(b), objc2_unwrap(c)));
   }
   OBJC2_CATCH_RET(NULL)
 }
@@ -1241,8 +1242,7 @@ void * objc2_msg_send_id_id_i64_class(
   if (!recv_cls(cls, sel, &r, &op)) {
     return NULL;
   }
-  return objc2_wrap_returned(
-      ((id(*)(id, SEL, id, int64_t))objc_msgSend)(r, op, objc2_unwrap(a), b), family);
+  return OBJC2_SEND_ID_FAMILY(family, ((id(*)(id, SEL, id, int64_t))objc_msgSend)(r, op, objc2_unwrap(a), b));
   }
   OBJC2_CATCH_RET(NULL)
 }
@@ -1261,8 +1261,7 @@ void * objc2_msg_send_id_id_i64(
   if (!recv_obj_family(obj, sel, family, &r, &op)) {
     return NULL;
   }
-  return objc2_wrap_returned(
-      ((id(*)(id, SEL, id, int64_t))objc_msgSend)(r, op, objc2_unwrap(a), b), family);
+  return OBJC2_SEND_ID_FAMILY(family, ((id(*)(id, SEL, id, int64_t))objc_msgSend)(r, op, objc2_unwrap(a), b));
   }
   OBJC2_CATCH_RET(NULL)
 }
@@ -1281,8 +1280,7 @@ void * objc2_msg_send_id_i64_id_class(
   if (!recv_cls(cls, sel, &r, &op)) {
     return NULL;
   }
-  return objc2_wrap_returned(
-      ((id(*)(id, SEL, int64_t, id))objc_msgSend)(r, op, a, objc2_unwrap(b)), family);
+  return OBJC2_SEND_ID_FAMILY(family, ((id(*)(id, SEL, int64_t, id))objc_msgSend)(r, op, a, objc2_unwrap(b)));
   }
   OBJC2_CATCH_RET(NULL)
 }
@@ -1301,8 +1299,7 @@ void * objc2_msg_send_id_i64_id(
   if (!recv_obj_family(obj, sel, family, &r, &op)) {
     return NULL;
   }
-  return objc2_wrap_returned(
-      ((id(*)(id, SEL, int64_t, id))objc_msgSend)(r, op, a, objc2_unwrap(b)), family);
+  return OBJC2_SEND_ID_FAMILY(family, ((id(*)(id, SEL, int64_t, id))objc_msgSend)(r, op, a, objc2_unwrap(b)));
   }
   OBJC2_CATCH_RET(NULL)
 }
@@ -1315,8 +1312,7 @@ void * objc2_msg_send_id_i32(void *obj, void *sel, int32_t a, int32_t family) {
   if (!recv_obj_family(obj, sel, family, &r, &op)) {
     return NULL;
   }
-  return objc2_wrap_returned(
-      ((id(*)(id, SEL, int32_t))objc_msgSend)(r, op, a), family);
+  return OBJC2_SEND_ID_FAMILY(family, ((id(*)(id, SEL, int32_t))objc_msgSend)(r, op, a));
   }
   OBJC2_CATCH_RET(NULL)
 }
@@ -1334,8 +1330,7 @@ void * objc2_msg_send_id_i32_class(
   if (!recv_cls(cls, sel, &r, &op)) {
     return NULL;
   }
-  return objc2_wrap_returned(
-      ((id(*)(id, SEL, int32_t))objc_msgSend)(r, op, a), family);
+  return OBJC2_SEND_ID_FAMILY(family, ((id(*)(id, SEL, int32_t))objc_msgSend)(r, op, a));
   }
   OBJC2_CATCH_RET(NULL)
 }
@@ -1354,8 +1349,7 @@ void * objc2_msg_send_id_i64_i64_class(
   if (!recv_cls(cls, sel, &r, &op)) {
     return NULL;
   }
-  return objc2_wrap_returned(
-      ((id(*)(id, SEL, int64_t, int64_t))objc_msgSend)(r, op, a, b), family);
+  return OBJC2_SEND_ID_FAMILY(family, ((id(*)(id, SEL, int64_t, int64_t))objc_msgSend)(r, op, a, b));
   }
   OBJC2_CATCH_RET(NULL)
 }
@@ -1374,8 +1368,7 @@ void * objc2_msg_send_id_i64_i64(
   if (!recv_obj_family(obj, sel, family, &r, &op)) {
     return NULL;
   }
-  return objc2_wrap_returned(
-      ((id(*)(id, SEL, int64_t, int64_t))objc_msgSend)(r, op, a, b), family);
+  return OBJC2_SEND_ID_FAMILY(family, ((id(*)(id, SEL, int64_t, int64_t))objc_msgSend)(r, op, a, b));
   }
   OBJC2_CATCH_RET(NULL)
 }
@@ -1395,8 +1388,7 @@ void * objc2_msg_send_id_id_id_i64_class(
   if (!recv_cls(cls, sel, &r, &op)) {
     return NULL;
   }
-  return objc2_wrap_returned(
-      ((id(*)(id, SEL, id, id, int64_t))objc_msgSend)(r, op, objc2_unwrap(a), objc2_unwrap(b), c), family);
+  return OBJC2_SEND_ID_FAMILY(family, ((id(*)(id, SEL, id, id, int64_t))objc_msgSend)(r, op, objc2_unwrap(a), objc2_unwrap(b), c));
   }
   OBJC2_CATCH_RET(NULL)
 }
@@ -1415,8 +1407,7 @@ void * objc2_msg_send_id_f64_f64_class(
   if (!recv_cls(cls, sel, &r, &op)) {
     return NULL;
   }
-  return objc2_wrap_returned(
-      ((id(*)(id, SEL, double, double))objc_msgSend)(r, op, a, b), family);
+  return OBJC2_SEND_ID_FAMILY(family, ((id(*)(id, SEL, double, double))objc_msgSend)(r, op, a, b));
   }
   OBJC2_CATCH_RET(NULL)
 }
@@ -1435,8 +1426,7 @@ void * objc2_msg_send_id_id_bool(
   if (!recv_obj_family(obj, sel, family, &r, &op)) {
     return NULL;
   }
-  return objc2_wrap_returned(
-      ((id(*)(id, SEL, id, BOOL))objc_msgSend)(r, op, objc2_unwrap(a), b ? YES : NO), family);
+  return OBJC2_SEND_ID_FAMILY(family, ((id(*)(id, SEL, id, BOOL))objc_msgSend)(r, op, objc2_unwrap(a), b ? YES : NO));
   }
   OBJC2_CATCH_RET(NULL)
 }
@@ -1455,8 +1445,7 @@ void * objc2_msg_send_id_f64_f64(
   if (!recv_obj_family(obj, sel, family, &r, &op)) {
     return NULL;
   }
-  return objc2_wrap_returned(
-      ((id(*)(id, SEL, double, double))objc_msgSend)(r, op, a, b), family);
+  return OBJC2_SEND_ID_FAMILY(family, ((id(*)(id, SEL, double, double))objc_msgSend)(r, op, a, b));
   }
   OBJC2_CATCH_RET(NULL)
 }
@@ -1469,8 +1458,7 @@ void * objc2_msg_send_id_f64(void *obj, void *sel, double a, int32_t family) {
   if (!recv_obj_family(obj, sel, family, &r, &op)) {
     return NULL;
   }
-  return objc2_wrap_returned(
-      ((id(*)(id, SEL, double))objc_msgSend)(r, op, a), family);
+  return OBJC2_SEND_ID_FAMILY(family, ((id(*)(id, SEL, double))objc_msgSend)(r, op, a));
   }
   OBJC2_CATCH_RET(NULL)
 }
@@ -1483,8 +1471,7 @@ void *objc2_msg_send_id_f32(void *obj, void *sel, double a, int32_t family) {
   if (!recv_obj_family(obj, sel, family, &r, &op)) {
     return NULL;
   }
-  return objc2_wrap_returned(
-      ((id(*)(id, SEL, float))objc_msgSend)(r, op, (float)a), family);
+  return OBJC2_SEND_ID_FAMILY(family, ((id(*)(id, SEL, float))objc_msgSend)(r, op, (float)a));
   }
   OBJC2_CATCH_RET(NULL)
 }
@@ -1497,8 +1484,7 @@ void * objc2_msg_send_id_sel(void *obj, void *sel, void * a, int32_t family) {
   if (!recv_obj_family(obj, sel, family, &r, &op)) {
     return NULL;
   }
-  return objc2_wrap_returned(
-      ((id(*)(id, SEL, SEL))objc_msgSend)(r, op, (SEL)a), family);
+  return OBJC2_SEND_ID_FAMILY(family, ((id(*)(id, SEL, SEL))objc_msgSend)(r, op, (SEL)a));
   }
   OBJC2_CATCH_RET(NULL)
 }
@@ -1517,8 +1503,7 @@ void * objc2_msg_send_id_sel_id(
   if (!recv_obj_family(obj, sel, family, &r, &op)) {
     return NULL;
   }
-  return objc2_wrap_returned(
-      ((id(*)(id, SEL, SEL, id))objc_msgSend)(r, op, (SEL)a, objc2_unwrap(b)), family);
+  return OBJC2_SEND_ID_FAMILY(family, ((id(*)(id, SEL, SEL, id))objc_msgSend)(r, op, (SEL)a, objc2_unwrap(b)));
   }
   OBJC2_CATCH_RET(NULL)
 }
@@ -1538,8 +1523,7 @@ void * objc2_msg_send_id_sel_id_id(
   if (!recv_obj_family(obj, sel, family, &r, &op)) {
     return NULL;
   }
-  return objc2_wrap_returned(
-      ((id(*)(id, SEL, SEL, id, id))objc_msgSend)(r, op, (SEL)a, objc2_unwrap(b), objc2_unwrap(c)), family);
+  return OBJC2_SEND_ID_FAMILY(family, ((id(*)(id, SEL, SEL, id, id))objc_msgSend)(r, op, (SEL)a, objc2_unwrap(b), objc2_unwrap(c)));
   }
   OBJC2_CATCH_RET(NULL)
 }
@@ -1592,8 +1576,7 @@ void * objc2_msg_send_id_id_i64_i64(
   if (!recv_obj_family(obj, sel, family, &r, &op)) {
     return NULL;
   }
-  return objc2_wrap_returned(
-      ((id(*)(id, SEL, id, int64_t, int64_t))objc_msgSend)(r, op, objc2_unwrap(a), b, c), family);
+  return OBJC2_SEND_ID_FAMILY(family, ((id(*)(id, SEL, id, int64_t, int64_t))objc_msgSend)(r, op, objc2_unwrap(a), b, c));
   }
   OBJC2_CATCH_RET(NULL)
 }
@@ -1614,8 +1597,7 @@ void * objc2_msg_send_id_id_id_id_id(
   if (!recv_obj_family(obj, sel, family, &r, &op)) {
     return NULL;
   }
-  return objc2_wrap_returned(
-      ((id(*)(id, SEL, id, id, id, id))objc_msgSend)(r, op, objc2_unwrap(a), objc2_unwrap(b), objc2_unwrap(c), objc2_unwrap(d)), family);
+  return OBJC2_SEND_ID_FAMILY(family, ((id(*)(id, SEL, id, id, id, id))objc_msgSend)(r, op, objc2_unwrap(a), objc2_unwrap(b), objc2_unwrap(c), objc2_unwrap(d)));
   }
   OBJC2_CATCH_RET(NULL)
 }
@@ -1657,8 +1639,7 @@ void * objc2_msg_send_id_id_id_id_id_id(
   if (!recv_obj_family(obj, sel, family, &r, &op)) {
     return NULL;
   }
-  return objc2_wrap_returned(
-      ((id(*)(id, SEL, id, id, id, id, id))objc_msgSend)(r, op, objc2_unwrap(a), objc2_unwrap(b), objc2_unwrap(c), objc2_unwrap(d), objc2_unwrap(e)), family);
+  return OBJC2_SEND_ID_FAMILY(family, ((id(*)(id, SEL, id, id, id, id, id))objc_msgSend)(r, op, objc2_unwrap(a), objc2_unwrap(b), objc2_unwrap(c), objc2_unwrap(d), objc2_unwrap(e)));
   }
   OBJC2_CATCH_RET(NULL)
 }
@@ -1698,8 +1679,7 @@ void * objc2_msg_send_id_i64_f64_class(
   if (!recv_cls(cls, sel, &r, &op)) {
     return NULL;
   }
-  return objc2_wrap_returned(
-      ((id(*)(id, SEL, int64_t, double))objc_msgSend)(r, op, a, b), family);
+  return OBJC2_SEND_ID_FAMILY(family, ((id(*)(id, SEL, int64_t, double))objc_msgSend)(r, op, a, b));
   }
   OBJC2_CATCH_RET(NULL)
 }
@@ -1732,8 +1712,7 @@ void * objc2_msg_send_id_id_id_i64(
   if (!recv_obj_family(obj, sel, family, &r, &op)) {
     return NULL;
   }
-  return objc2_wrap_returned(
-      ((id(*)(id, SEL, id, id, int64_t))objc_msgSend)(r, op, objc2_unwrap(a), objc2_unwrap(b), c), family);
+  return OBJC2_SEND_ID_FAMILY(family, ((id(*)(id, SEL, id, id, int64_t))objc_msgSend)(r, op, objc2_unwrap(a), objc2_unwrap(b), c));
   }
   OBJC2_CATCH_RET(NULL)
 }
@@ -1790,8 +1769,7 @@ void * objc2_msg_send_id_id_i32_class(
   if (!recv_cls(cls, sel, &r, &op)) {
     return NULL;
   }
-  return objc2_wrap_returned(
-      ((id(*)(id, SEL, id, int32_t))objc_msgSend)(r, op, objc2_unwrap(a), b), family);
+  return OBJC2_SEND_ID_FAMILY(family, ((id(*)(id, SEL, id, int32_t))objc_msgSend)(r, op, objc2_unwrap(a), b));
   }
   OBJC2_CATCH_RET(NULL)
 }
@@ -1872,8 +1850,7 @@ void * objc2_msg_send_id_id_f64_class(
   if (!recv_cls(cls, sel, &r, &op)) {
     return NULL;
   }
-  return objc2_wrap_returned(
-      ((id(*)(id, SEL, id, double))objc_msgSend)(r, op, objc2_unwrap(a), b), family);
+  return OBJC2_SEND_ID_FAMILY(family, ((id(*)(id, SEL, id, double))objc_msgSend)(r, op, objc2_unwrap(a), b));
   }
   OBJC2_CATCH_RET(NULL)
 }
@@ -1894,8 +1871,7 @@ void * objc2_msg_send_id_id_id_id_id_class(
   if (!recv_cls(cls, sel, &r, &op)) {
     return NULL;
   }
-  return objc2_wrap_returned(
-      ((id(*)(id, SEL, id, id, id, id))objc_msgSend)(r, op, objc2_unwrap(a), objc2_unwrap(b), objc2_unwrap(c), objc2_unwrap(d)), family);
+  return OBJC2_SEND_ID_FAMILY(family, ((id(*)(id, SEL, id, id, id, id))objc_msgSend)(r, op, objc2_unwrap(a), objc2_unwrap(b), objc2_unwrap(c), objc2_unwrap(d)));
   }
   OBJC2_CATCH_RET(NULL)
 }
@@ -1915,8 +1891,7 @@ void * objc2_msg_send_id_id_id_sel_class(
   if (!recv_cls(cls, sel, &r, &op)) {
     return NULL;
   }
-  return objc2_wrap_returned(
-      ((id(*)(id, SEL, id, id, SEL))objc_msgSend)(r, op, objc2_unwrap(a), objc2_unwrap(b), (SEL)c), family);
+  return OBJC2_SEND_ID_FAMILY(family, ((id(*)(id, SEL, id, id, SEL))objc_msgSend)(r, op, objc2_unwrap(a), objc2_unwrap(b), (SEL)c));
   }
   OBJC2_CATCH_RET(NULL)
 }
@@ -1947,7 +1922,7 @@ double objc2_msg_send_f64_id_class(void *cls, void *sel, void * a) {
   if (!recv_cls(cls, sel, &r, &op)) {
     return 0.0;
   }
-  return ((double(*)(id, SEL, id))OBJC2_MSGSEND_FPRET)(r, op, objc2_unwrap(a));
+  return ((double(*)(id, SEL, id))objc_msgSend)(r, op, objc2_unwrap(a));
   }
   OBJC2_CATCH_RET(0.0)
 }
@@ -1966,8 +1941,7 @@ void * objc2_msg_send_id_id_f64(
   if (!recv_obj_family(obj, sel, family, &r, &op)) {
     return NULL;
   }
-  return objc2_wrap_returned(
-      ((id(*)(id, SEL, id, double))objc_msgSend)(r, op, objc2_unwrap(a), b), family);
+  return OBJC2_SEND_ID_FAMILY(family, ((id(*)(id, SEL, id, double))objc_msgSend)(r, op, objc2_unwrap(a), b));
   }
   OBJC2_CATCH_RET(NULL)
 }
@@ -2024,8 +1998,7 @@ void * objc2_msg_send_id_id_bool_class(
   if (!recv_cls(cls, sel, &r, &op)) {
     return NULL;
   }
-  return objc2_wrap_returned(
-      ((id(*)(id, SEL, id, BOOL))objc_msgSend)(r, op, objc2_unwrap(a), b ? YES : NO), family);
+  return OBJC2_SEND_ID_FAMILY(family, ((id(*)(id, SEL, id, BOOL))objc_msgSend)(r, op, objc2_unwrap(a), b ? YES : NO));
   }
   OBJC2_CATCH_RET(NULL)
 }
@@ -2044,8 +2017,7 @@ void * objc2_msg_send_id_i32_id_class(
   if (!recv_cls(cls, sel, &r, &op)) {
     return NULL;
   }
-  return objc2_wrap_returned(
-      ((id(*)(id, SEL, int32_t, id))objc_msgSend)(r, op, a, objc2_unwrap(b)), family);
+  return OBJC2_SEND_ID_FAMILY(family, ((id(*)(id, SEL, int32_t, id))objc_msgSend)(r, op, a, objc2_unwrap(b)));
   }
   OBJC2_CATCH_RET(NULL)
 }
@@ -2082,8 +2054,7 @@ void * objc2_msg_send_id_f64_i64_class(
   if (!recv_cls(cls, sel, &r, &op)) {
     return NULL;
   }
-  return objc2_wrap_returned(
-      ((id(*)(id, SEL, double, int64_t))objc_msgSend)(r, op, a, b), family);
+  return OBJC2_SEND_ID_FAMILY(family, ((id(*)(id, SEL, double, int64_t))objc_msgSend)(r, op, a, b));
   }
   OBJC2_CATCH_RET(NULL)
 }
@@ -2106,8 +2077,7 @@ void * objc2_msg_send_id_id_id_id_id_id_id(
   if (!recv_obj_family(obj, sel, family, &r, &op)) {
     return NULL;
   }
-  return objc2_wrap_returned(
-      ((id(*)(id, SEL, id, id, id, id, id, id))objc_msgSend)(r, op, objc2_unwrap(a), objc2_unwrap(b), objc2_unwrap(c), objc2_unwrap(d), objc2_unwrap(e), objc2_unwrap(f)), family);
+  return OBJC2_SEND_ID_FAMILY(family, ((id(*)(id, SEL, id, id, id, id, id, id))objc_msgSend)(r, op, objc2_unwrap(a), objc2_unwrap(b), objc2_unwrap(c), objc2_unwrap(d), objc2_unwrap(e), objc2_unwrap(f)));
   }
   OBJC2_CATCH_RET(NULL)
 }
@@ -2142,7 +2112,7 @@ double objc2_msg_send_f64_i64(
   if (!recv_obj(obj, sel, &r, &op)) {
     return 0.0;
   }
-  return ((double(*)(id, SEL, int64_t))OBJC2_MSGSEND_FPRET)(r, op, a);
+  return ((double(*)(id, SEL, int64_t))objc_msgSend)(r, op, a);
   }
   OBJC2_CATCH_RET(0.0)
 }
@@ -2160,7 +2130,7 @@ double objc2_msg_send_f64_id_i64_class(
   if (!recv_cls(cls, sel, &r, &op)) {
     return 0.0;
   }
-  return ((double(*)(id, SEL, id, int64_t))OBJC2_MSGSEND_FPRET)(r, op, objc2_unwrap(a), b);
+  return ((double(*)(id, SEL, id, int64_t))objc_msgSend)(r, op, objc2_unwrap(a), b);
   }
   OBJC2_CATCH_RET(0.0)
 }
@@ -2181,8 +2151,7 @@ void * objc2_msg_send_id_id_id_i64_id(
   if (!recv_obj_family(obj, sel, family, &r, &op)) {
     return NULL;
   }
-  return objc2_wrap_returned(
-      ((id(*)(id, SEL, id, id, int64_t, id))objc_msgSend)(r, op, objc2_unwrap(a), objc2_unwrap(b), c, objc2_unwrap(d)), family);
+  return OBJC2_SEND_ID_FAMILY(family, ((id(*)(id, SEL, id, id, int64_t, id))objc_msgSend)(r, op, objc2_unwrap(a), objc2_unwrap(b), c, objc2_unwrap(d)));
   }
   OBJC2_CATCH_RET(NULL)
 }
@@ -2200,8 +2169,7 @@ void * objc2_msg_send_id_bool(
   if (!recv_obj_family(obj, sel, family, &r, &op)) {
     return NULL;
   }
-  return objc2_wrap_returned(
-      ((id(*)(id, SEL, BOOL))objc_msgSend)(r, op, a ? YES : NO), family);
+  return OBJC2_SEND_ID_FAMILY(family, ((id(*)(id, SEL, BOOL))objc_msgSend)(r, op, a ? YES : NO));
   }
   OBJC2_CATCH_RET(NULL)
 }
@@ -2241,8 +2209,7 @@ void * objc2_msg_send_id_id_id_id_i64(
   if (!recv_obj_family(obj, sel, family, &r, &op)) {
     return NULL;
   }
-  return objc2_wrap_returned(
-      ((id(*)(id, SEL, id, id, id, int64_t))objc_msgSend)(r, op, objc2_unwrap(a), objc2_unwrap(b), objc2_unwrap(c), d), family);
+  return OBJC2_SEND_ID_FAMILY(family, ((id(*)(id, SEL, id, id, id, int64_t))objc_msgSend)(r, op, objc2_unwrap(a), objc2_unwrap(b), objc2_unwrap(c), d));
   }
   OBJC2_CATCH_RET(NULL)
 }
@@ -2282,8 +2249,7 @@ void * objc2_msg_send_id_f64_f64_f64_f64_class(
   if (!recv_cls(cls, sel, &r, &op)) {
     return NULL;
   }
-  return objc2_wrap_returned(
-      ((id(*)(id, SEL, double, double, double, double))objc_msgSend)(r, op, a, b, c, d), family);
+  return OBJC2_SEND_ID_FAMILY(family, ((id(*)(id, SEL, double, double, double, double))objc_msgSend)(r, op, a, b, c, d));
   }
   OBJC2_CATCH_RET(NULL)
 }
@@ -2325,8 +2291,7 @@ void * objc2_msg_send_id_id_id_bool(
   if (!recv_obj_family(obj, sel, family, &r, &op)) {
     return NULL;
   }
-  return objc2_wrap_returned(
-      ((id(*)(id, SEL, id, id, BOOL))objc_msgSend)(r, op, objc2_unwrap(a), objc2_unwrap(b), c ? YES : NO), family);
+  return OBJC2_SEND_ID_FAMILY(family, ((id(*)(id, SEL, id, id, BOOL))objc_msgSend)(r, op, objc2_unwrap(a), objc2_unwrap(b), c ? YES : NO));
   }
   OBJC2_CATCH_RET(NULL)
 }
@@ -2346,8 +2311,7 @@ void * objc2_msg_send_id_id_i32_id(
   if (!recv_obj_family(obj, sel, family, &r, &op)) {
     return NULL;
   }
-  return objc2_wrap_returned(
-      ((id(*)(id, SEL, id, int32_t, id))objc_msgSend)(r, op, objc2_unwrap(a), b, objc2_unwrap(c)), family);
+  return OBJC2_SEND_ID_FAMILY(family, ((id(*)(id, SEL, id, int32_t, id))objc_msgSend)(r, op, objc2_unwrap(a), b, objc2_unwrap(c)));
   }
   OBJC2_CATCH_RET(NULL)
 }
@@ -2369,8 +2333,7 @@ void * objc2_msg_send_id_id_i64_i64_i64_i64(
   if (!recv_obj_family(obj, sel, family, &r, &op)) {
     return NULL;
   }
-  return objc2_wrap_returned(
-      ((id(*)(id, SEL, id, int64_t, int64_t, int64_t, int64_t))objc_msgSend)(r, op, objc2_unwrap(a), b, c, d, e), family);
+  return OBJC2_SEND_ID_FAMILY(family, ((id(*)(id, SEL, id, int64_t, int64_t, int64_t, int64_t))objc_msgSend)(r, op, objc2_unwrap(a), b, c, d, e));
   }
   OBJC2_CATCH_RET(NULL)
 }
@@ -2436,6 +2399,12 @@ void * objc2_msg_send_id_cstr_i64_class(
     memcpy(cstr, a, (size_t)n);
   }
   cstr[n] = '\0';
+  if (family == OBJC2_FAMILY_OTHER) {
+    id result = OBJC2_CLAIM_ARV(
+        ((id(*)(id, SEL, const char *, int64_t))objc_msgSend)(r, op, cstr, b));
+    free(cstr);
+    return objc2_wrap_claimed(result);
+  }
   id result = ((id(*)(id, SEL, const char *, int64_t))objc_msgSend)(r, op, cstr, b);
   free(cstr);
   return objc2_wrap_returned(result, family);
@@ -2476,8 +2445,7 @@ void * objc2_msg_send_id_f64_f64_f64_class(
   if (!recv_cls(cls, sel, &r, &op)) {
     return NULL;
   }
-  return objc2_wrap_returned(
-      ((id(*)(id, SEL, double, double, double))objc_msgSend)(r, op, a, b, c), family);
+  return OBJC2_SEND_ID_FAMILY(family, ((id(*)(id, SEL, double, double, double))objc_msgSend)(r, op, a, b, c));
   }
   OBJC2_CATCH_RET(NULL)
 }
@@ -2494,7 +2462,7 @@ double objc2_msg_send_f64_f64(
   if (!recv_obj(obj, sel, &r, &op)) {
     return 0.0;
   }
-  return ((double(*)(id, SEL, double))OBJC2_MSGSEND_FPRET)(r, op, a);
+  return ((double(*)(id, SEL, double))objc_msgSend)(r, op, a);
   }
   OBJC2_CATCH_RET(0.0)
 }
@@ -2514,8 +2482,7 @@ void * objc2_msg_send_id_id_i64_i64_class(
   if (!recv_cls(cls, sel, &r, &op)) {
     return NULL;
   }
-  return objc2_wrap_returned(
-      ((id(*)(id, SEL, id, int64_t, int64_t))objc_msgSend)(r, op, objc2_unwrap(a), b, c), family);
+  return OBJC2_SEND_ID_FAMILY(family, ((id(*)(id, SEL, id, int64_t, int64_t))objc_msgSend)(r, op, objc2_unwrap(a), b, c));
   }
   OBJC2_CATCH_RET(NULL)
 }
@@ -2537,8 +2504,7 @@ void * objc2_msg_send_id_id_id_id_id_id_class(
   if (!recv_cls(cls, sel, &r, &op)) {
     return NULL;
   }
-  return objc2_wrap_returned(
-      ((id(*)(id, SEL, id, id, id, id, id))objc_msgSend)(r, op, objc2_unwrap(a), objc2_unwrap(b), objc2_unwrap(c), objc2_unwrap(d), objc2_unwrap(e)), family);
+  return OBJC2_SEND_ID_FAMILY(family, ((id(*)(id, SEL, id, id, id, id, id))objc_msgSend)(r, op, objc2_unwrap(a), objc2_unwrap(b), objc2_unwrap(c), objc2_unwrap(d), objc2_unwrap(e)));
   }
   OBJC2_CATCH_RET(NULL)
 }
@@ -2596,8 +2562,7 @@ void * objc2_msg_send_id_id_id_id_id_i64_id(
   if (!recv_obj_family(obj, sel, family, &r, &op)) {
     return NULL;
   }
-  return objc2_wrap_returned(
-      ((id(*)(id, SEL, id, id, id, id, int64_t, id))objc_msgSend)(r, op, objc2_unwrap(a), objc2_unwrap(b), objc2_unwrap(c), objc2_unwrap(d), e, objc2_unwrap(f)), family);
+  return OBJC2_SEND_ID_FAMILY(family, ((id(*)(id, SEL, id, id, id, id, int64_t, id))objc_msgSend)(r, op, objc2_unwrap(a), objc2_unwrap(b), objc2_unwrap(c), objc2_unwrap(d), e, objc2_unwrap(f)));
   }
   OBJC2_CATCH_RET(NULL)
 }
@@ -2638,8 +2603,7 @@ void * objc2_msg_send_id_i64_i64_i64(
   if (!recv_obj_family(obj, sel, family, &r, &op)) {
     return NULL;
   }
-  return objc2_wrap_returned(
-      ((id(*)(id, SEL, int64_t, int64_t, int64_t))objc_msgSend)(r, op, a, b, c), family);
+  return OBJC2_SEND_ID_FAMILY(family, ((id(*)(id, SEL, int64_t, int64_t, int64_t))objc_msgSend)(r, op, a, b, c));
   }
   OBJC2_CATCH_RET(NULL)
 }
@@ -2659,8 +2623,7 @@ void * objc2_msg_send_id_i64_id_id(
   if (!recv_obj_family(obj, sel, family, &r, &op)) {
     return NULL;
   }
-  return objc2_wrap_returned(
-      ((id(*)(id, SEL, int64_t, id, id))objc_msgSend)(r, op, a, objc2_unwrap(b), objc2_unwrap(c)), family);
+  return OBJC2_SEND_ID_FAMILY(family, ((id(*)(id, SEL, int64_t, id, id))objc_msgSend)(r, op, a, objc2_unwrap(b), objc2_unwrap(c)));
   }
   OBJC2_CATCH_RET(NULL)
 }
@@ -2681,8 +2644,7 @@ void * objc2_msg_send_id_i64_i64_i64_i64_class(
   if (!recv_cls(cls, sel, &r, &op)) {
     return NULL;
   }
-  return objc2_wrap_returned(
-      ((id(*)(id, SEL, int64_t, int64_t, int64_t, int64_t))objc_msgSend)(r, op, a, b, c, d), family);
+  return OBJC2_SEND_ID_FAMILY(family, ((id(*)(id, SEL, int64_t, int64_t, int64_t, int64_t))objc_msgSend)(r, op, a, b, c, d));
   }
   OBJC2_CATCH_RET(NULL)
 }
@@ -2776,8 +2738,7 @@ void * objc2_msg_send_id_id_id_id_sel_class(
   if (!recv_cls(cls, sel, &r, &op)) {
     return NULL;
   }
-  return objc2_wrap_returned(
-      ((id(*)(id, SEL, id, id, id, SEL))objc_msgSend)(r, op, objc2_unwrap(a), objc2_unwrap(b), objc2_unwrap(c), (SEL)d), family);
+  return OBJC2_SEND_ID_FAMILY(family, ((id(*)(id, SEL, id, id, id, SEL))objc_msgSend)(r, op, objc2_unwrap(a), objc2_unwrap(b), objc2_unwrap(c), (SEL)d));
   }
   OBJC2_CATCH_RET(NULL)
 }
@@ -2800,8 +2761,7 @@ void * objc2_msg_send_id_id_id_id_i64_i64_id(
   if (!recv_obj_family(obj, sel, family, &r, &op)) {
     return NULL;
   }
-  return objc2_wrap_returned(
-      ((id(*)(id, SEL, id, id, id, int64_t, int64_t, id))objc_msgSend)(r, op, objc2_unwrap(a), objc2_unwrap(b), objc2_unwrap(c), d, e, objc2_unwrap(f)), family);
+  return OBJC2_SEND_ID_FAMILY(family, ((id(*)(id, SEL, id, id, id, int64_t, int64_t, id))objc_msgSend)(r, op, objc2_unwrap(a), objc2_unwrap(b), objc2_unwrap(c), d, e, objc2_unwrap(f)));
   }
   OBJC2_CATCH_RET(NULL)
 }
@@ -2913,8 +2873,7 @@ void * objc2_msg_send_id_i32_i32(
   if (!recv_obj_family(obj, sel, family, &r, &op)) {
     return NULL;
   }
-  return objc2_wrap_returned(
-      ((id(*)(id, SEL, int32_t, int32_t))objc_msgSend)(r, op, a, b), family);
+  return OBJC2_SEND_ID_FAMILY(family, ((id(*)(id, SEL, int32_t, int32_t))objc_msgSend)(r, op, a, b));
   }
   OBJC2_CATCH_RET(NULL)
 }
@@ -2932,8 +2891,7 @@ void * objc2_msg_send_id_cls(
   if (!recv_obj_family(obj, sel, family, &r, &op)) {
     return NULL;
   }
-  return objc2_wrap_returned(
-      ((id(*)(id, SEL, Class))objc_msgSend)(r, op, (Class)a), family);
+  return OBJC2_SEND_ID_FAMILY(family, ((id(*)(id, SEL, Class))objc_msgSend)(r, op, (Class)a));
   }
   OBJC2_CATCH_RET(NULL)
 }
@@ -2954,8 +2912,7 @@ void * objc2_msg_send_id_id_i64_i64_i64(
   if (!recv_obj_family(obj, sel, family, &r, &op)) {
     return NULL;
   }
-  return objc2_wrap_returned(
-      ((id(*)(id, SEL, id, int64_t, int64_t, int64_t))objc_msgSend)(r, op, objc2_unwrap(a), b, c, d), family);
+  return OBJC2_SEND_ID_FAMILY(family, ((id(*)(id, SEL, id, int64_t, int64_t, int64_t))objc_msgSend)(r, op, objc2_unwrap(a), b, c, d));
   }
   OBJC2_CATCH_RET(NULL)
 }
@@ -2977,8 +2934,7 @@ void * objc2_msg_send_id_id_id_i64_i64_id(
   if (!recv_obj_family(obj, sel, family, &r, &op)) {
     return NULL;
   }
-  return objc2_wrap_returned(
-      ((id(*)(id, SEL, id, id, int64_t, int64_t, id))objc_msgSend)(r, op, objc2_unwrap(a), objc2_unwrap(b), c, d, objc2_unwrap(e)), family);
+  return OBJC2_SEND_ID_FAMILY(family, ((id(*)(id, SEL, id, id, int64_t, int64_t, id))objc_msgSend)(r, op, objc2_unwrap(a), objc2_unwrap(b), c, d, objc2_unwrap(e)));
   }
   OBJC2_CATCH_RET(NULL)
 }
@@ -2998,8 +2954,7 @@ void * objc2_msg_send_id_i64_i64_id_class(
   if (!recv_cls(cls, sel, &r, &op)) {
     return NULL;
   }
-  return objc2_wrap_returned(
-      ((id(*)(id, SEL, int64_t, int64_t, id))objc_msgSend)(r, op, a, b, objc2_unwrap(c)), family);
+  return OBJC2_SEND_ID_FAMILY(family, ((id(*)(id, SEL, int64_t, int64_t, id))objc_msgSend)(r, op, a, b, objc2_unwrap(c)));
   }
   OBJC2_CATCH_RET(NULL)
 }
@@ -3042,8 +2997,7 @@ void * objc2_msg_send_id_d2(
   objc2_d2 s0;
   s0.f0 = a;
   s0.f1 = b;
-  return objc2_wrap_returned(
-      ((id(*)(id, SEL, objc2_d2))objc_msgSend)(r, op, s0), family);
+  return OBJC2_SEND_ID_FAMILY(family, ((id(*)(id, SEL, objc2_d2))objc_msgSend)(r, op, s0));
   }
   OBJC2_CATCH_RET(NULL)
 }
@@ -3065,8 +3019,7 @@ void * objc2_msg_send_id_q2(
   objc2_q2 s0;
   s0.f0 = a;
   s0.f1 = b;
-  return objc2_wrap_returned(
-      ((id(*)(id, SEL, objc2_q2))objc_msgSend)(r, op, s0), family);
+  return OBJC2_SEND_ID_FAMILY(family, ((id(*)(id, SEL, objc2_q2))objc_msgSend)(r, op, s0));
   }
   OBJC2_CATCH_RET(NULL)
 }
@@ -3092,8 +3045,7 @@ void * objc2_msg_send_id_d4(
   s0.f1 = b;
   s0.f2 = c;
   s0.f3 = d;
-  return objc2_wrap_returned(
-      ((id(*)(id, SEL, objc2_d4))objc_msgSend)(r, op, s0), family);
+  return OBJC2_SEND_ID_FAMILY(family, ((id(*)(id, SEL, objc2_d4))objc_msgSend)(r, op, s0));
   }
   OBJC2_CATCH_RET(NULL)
 }
@@ -3120,8 +3072,7 @@ void * objc2_msg_send_id_d4_id(
   s0.f1 = b;
   s0.f2 = c;
   s0.f3 = d;
-  return objc2_wrap_returned(
-      ((id(*)(id, SEL, objc2_d4, id))objc_msgSend)(r, op, s0, objc2_unwrap(e)), family);
+  return OBJC2_SEND_ID_FAMILY(family, ((id(*)(id, SEL, objc2_d4, id))objc_msgSend)(r, op, s0, objc2_unwrap(e)));
   }
   OBJC2_CATCH_RET(NULL)
 }
@@ -3148,8 +3099,7 @@ void * objc2_msg_send_id_d4_f64(
   s0.f1 = b;
   s0.f2 = c;
   s0.f3 = d;
-  return objc2_wrap_returned(
-      ((id(*)(id, SEL, objc2_d4, double))objc_msgSend)(r, op, s0, e), family);
+  return OBJC2_SEND_ID_FAMILY(family, ((id(*)(id, SEL, objc2_d4, double))objc_msgSend)(r, op, s0, e));
   }
   OBJC2_CATCH_RET(NULL)
 }
@@ -3307,8 +3257,7 @@ void * objc2_msg_send_id_d2_class(
   objc2_d2 s0;
   s0.f0 = a;
   s0.f1 = b;
-  return objc2_wrap_returned(
-      ((id(*)(id, SEL, objc2_d2))objc_msgSend)(r, op, s0), family);
+  return OBJC2_SEND_ID_FAMILY(family, ((id(*)(id, SEL, objc2_d2))objc_msgSend)(r, op, s0));
   }
   OBJC2_CATCH_RET(NULL)
 }
@@ -3334,8 +3283,7 @@ void * objc2_msg_send_id_d4_class(
   s0.f1 = b;
   s0.f2 = c;
   s0.f3 = d;
-  return objc2_wrap_returned(
-      ((id(*)(id, SEL, objc2_d4))objc_msgSend)(r, op, s0), family);
+  return OBJC2_SEND_ID_FAMILY(family, ((id(*)(id, SEL, objc2_d4))objc_msgSend)(r, op, s0));
   }
   OBJC2_CATCH_RET(NULL)
 }
@@ -3357,8 +3305,7 @@ void * objc2_msg_send_id_q2_class(
   objc2_q2 s0;
   s0.f0 = a;
   s0.f1 = b;
-  return objc2_wrap_returned(
-      ((id(*)(id, SEL, objc2_q2))objc_msgSend)(r, op, s0), family);
+  return OBJC2_SEND_ID_FAMILY(family, ((id(*)(id, SEL, objc2_q2))objc_msgSend)(r, op, s0));
   }
   OBJC2_CATCH_RET(NULL)
 }
@@ -3381,8 +3328,7 @@ void * objc2_msg_send_id_d2_id_class(
   objc2_d2 s0;
   s0.f0 = a;
   s0.f1 = b;
-  return objc2_wrap_returned(
-      ((id(*)(id, SEL, objc2_d2, id))objc_msgSend)(r, op, s0, objc2_unwrap(c)), family);
+  return OBJC2_SEND_ID_FAMILY(family, ((id(*)(id, SEL, objc2_d2, id))objc_msgSend)(r, op, s0, objc2_unwrap(c)));
   }
   OBJC2_CATCH_RET(NULL)
 }
@@ -3409,8 +3355,7 @@ void * objc2_msg_send_id_d4_id_class(
   s0.f1 = b;
   s0.f2 = c;
   s0.f3 = d;
-  return objc2_wrap_returned(
-      ((id(*)(id, SEL, objc2_d4, id))objc_msgSend)(r, op, s0, objc2_unwrap(e)), family);
+  return OBJC2_SEND_ID_FAMILY(family, ((id(*)(id, SEL, objc2_d4, id))objc_msgSend)(r, op, s0, objc2_unwrap(e)));
   }
   OBJC2_CATCH_RET(NULL)
 }
@@ -3433,8 +3378,7 @@ void * objc2_msg_send_id_q2_id_class(
   objc2_q2 s0;
   s0.f0 = a;
   s0.f1 = b;
-  return objc2_wrap_returned(
-      ((id(*)(id, SEL, objc2_q2, id))objc_msgSend)(r, op, s0, objc2_unwrap(c)), family);
+  return OBJC2_SEND_ID_FAMILY(family, ((id(*)(id, SEL, objc2_q2, id))objc_msgSend)(r, op, s0, objc2_unwrap(c)));
   }
   OBJC2_CATCH_RET(NULL)
 }
@@ -3857,9 +3801,7 @@ void * objc2_msg_send_id_object_error(
     return NULL;
   }
   void *slot = 0;
-  void *got = ((id(*)(id, SEL, void **))objc_msgSend)(r, op, &slot);
-  objc2_stash_nserror_failed(got == 0 ? slot : 0, got == 0 ? 1 : 0);
-  return objc2_wrap_returned(got, family);
+  OBJC2_SEND_ID_ERROR_FAMILY(family, slot, ((id(*)(id, SEL, void **))objc_msgSend)(r, op, &slot));
   }
   OBJC2_CATCH_ERR_RET(NULL)
 }
@@ -3878,9 +3820,7 @@ void * objc2_msg_send_id_id_error(
     return NULL;
   }
   void *slot = 0;
-  void *got = ((id(*)(id, SEL, id, void **))objc_msgSend)(r, op, objc2_unwrap(a), &slot);
-  objc2_stash_nserror_failed(got == 0 ? slot : 0, got == 0 ? 1 : 0);
-  return objc2_wrap_returned(got, family);
+  OBJC2_SEND_ID_ERROR_FAMILY(family, slot, ((id(*)(id, SEL, id, void **))objc_msgSend)(r, op, objc2_unwrap(a), &slot));
   }
   OBJC2_CATCH_ERR_RET(NULL)
 }
@@ -3900,9 +3840,7 @@ void * objc2_msg_send_id_id_id_error(
     return NULL;
   }
   void *slot = 0;
-  void *got = ((id(*)(id, SEL, id, id, void **))objc_msgSend)(r, op, objc2_unwrap(a), objc2_unwrap(b), &slot);
-  objc2_stash_nserror_failed(got == 0 ? slot : 0, got == 0 ? 1 : 0);
-  return objc2_wrap_returned(got, family);
+  OBJC2_SEND_ID_ERROR_FAMILY(family, slot, ((id(*)(id, SEL, id, id, void **))objc_msgSend)(r, op, objc2_unwrap(a), objc2_unwrap(b), &slot));
   }
   OBJC2_CATCH_ERR_RET(NULL)
 }
@@ -3923,9 +3861,7 @@ void * objc2_msg_send_id_id_id_id_error(
     return NULL;
   }
   void *slot = 0;
-  void *got = ((id(*)(id, SEL, id, id, id, void **))objc_msgSend)(r, op, objc2_unwrap(a), objc2_unwrap(b), objc2_unwrap(c), &slot);
-  objc2_stash_nserror_failed(got == 0 ? slot : 0, got == 0 ? 1 : 0);
-  return objc2_wrap_returned(got, family);
+  OBJC2_SEND_ID_ERROR_FAMILY(family, slot, ((id(*)(id, SEL, id, id, id, void **))objc_msgSend)(r, op, objc2_unwrap(a), objc2_unwrap(b), objc2_unwrap(c), &slot));
   }
   OBJC2_CATCH_ERR_RET(NULL)
 }
@@ -3945,9 +3881,7 @@ void * objc2_msg_send_id_id_i64_error(
     return NULL;
   }
   void *slot = 0;
-  void *got = ((id(*)(id, SEL, id, int64_t, void **))objc_msgSend)(r, op, objc2_unwrap(a), b, &slot);
-  objc2_stash_nserror_failed(got == 0 ? slot : 0, got == 0 ? 1 : 0);
-  return objc2_wrap_returned(got, family);
+  OBJC2_SEND_ID_ERROR_FAMILY(family, slot, ((id(*)(id, SEL, id, int64_t, void **))objc_msgSend)(r, op, objc2_unwrap(a), b, &slot));
   }
   OBJC2_CATCH_ERR_RET(NULL)
 }
@@ -3966,9 +3900,7 @@ void * objc2_msg_send_id_i64_error(
     return NULL;
   }
   void *slot = 0;
-  void *got = ((id(*)(id, SEL, int64_t, void **))objc_msgSend)(r, op, a, &slot);
-  objc2_stash_nserror_failed(got == 0 ? slot : 0, got == 0 ? 1 : 0);
-  return objc2_wrap_returned(got, family);
+  OBJC2_SEND_ID_ERROR_FAMILY(family, slot, ((id(*)(id, SEL, int64_t, void **))objc_msgSend)(r, op, a, &slot));
   }
   OBJC2_CATCH_ERR_RET(NULL)
 }
@@ -3988,9 +3920,7 @@ void * objc2_msg_send_id_cls_id_error(
     return NULL;
   }
   void *slot = 0;
-  void *got = ((id(*)(id, SEL, Class, id, void **))objc_msgSend)(r, op, (Class)a, objc2_unwrap(b), &slot);
-  objc2_stash_nserror_failed(got == 0 ? slot : 0, got == 0 ? 1 : 0);
-  return objc2_wrap_returned(got, family);
+  OBJC2_SEND_ID_ERROR_FAMILY(family, slot, ((id(*)(id, SEL, Class, id, void **))objc_msgSend)(r, op, (Class)a, objc2_unwrap(b), &slot));
   }
   OBJC2_CATCH_ERR_RET(NULL)
 }
@@ -4011,9 +3941,7 @@ void * objc2_msg_send_id_id_id_i64_error(
     return NULL;
   }
   void *slot = 0;
-  void *got = ((id(*)(id, SEL, id, id, int64_t, void **))objc_msgSend)(r, op, objc2_unwrap(a), objc2_unwrap(b), c, &slot);
-  objc2_stash_nserror_failed(got == 0 ? slot : 0, got == 0 ? 1 : 0);
-  return objc2_wrap_returned(got, family);
+  OBJC2_SEND_ID_ERROR_FAMILY(family, slot, ((id(*)(id, SEL, id, id, int64_t, void **))objc_msgSend)(r, op, objc2_unwrap(a), objc2_unwrap(b), c, &slot));
   }
   OBJC2_CATCH_ERR_RET(NULL)
 }
@@ -4031,9 +3959,7 @@ void * objc2_msg_send_id_object_error_class(
     return NULL;
   }
   void *slot = 0;
-  void *got = ((id(*)(id, SEL, void **))objc_msgSend)(r, op, &slot);
-  objc2_stash_nserror_failed(got == 0 ? slot : 0, got == 0 ? 1 : 0);
-  return objc2_wrap_returned(got, family);
+  OBJC2_SEND_ID_ERROR_FAMILY(family, slot, ((id(*)(id, SEL, void **))objc_msgSend)(r, op, &slot));
   }
   OBJC2_CATCH_ERR_RET(NULL)
 }
@@ -4052,9 +3978,7 @@ void * objc2_msg_send_id_id_error_class(
     return NULL;
   }
   void *slot = 0;
-  void *got = ((id(*)(id, SEL, id, void **))objc_msgSend)(r, op, objc2_unwrap(a), &slot);
-  objc2_stash_nserror_failed(got == 0 ? slot : 0, got == 0 ? 1 : 0);
-  return objc2_wrap_returned(got, family);
+  OBJC2_SEND_ID_ERROR_FAMILY(family, slot, ((id(*)(id, SEL, id, void **))objc_msgSend)(r, op, objc2_unwrap(a), &slot));
   }
   OBJC2_CATCH_ERR_RET(NULL)
 }
@@ -4074,9 +3998,7 @@ void * objc2_msg_send_id_id_id_error_class(
     return NULL;
   }
   void *slot = 0;
-  void *got = ((id(*)(id, SEL, id, id, void **))objc_msgSend)(r, op, objc2_unwrap(a), objc2_unwrap(b), &slot);
-  objc2_stash_nserror_failed(got == 0 ? slot : 0, got == 0 ? 1 : 0);
-  return objc2_wrap_returned(got, family);
+  OBJC2_SEND_ID_ERROR_FAMILY(family, slot, ((id(*)(id, SEL, id, id, void **))objc_msgSend)(r, op, objc2_unwrap(a), objc2_unwrap(b), &slot));
   }
   OBJC2_CATCH_ERR_RET(NULL)
 }
@@ -4096,9 +4018,7 @@ void * objc2_msg_send_id_id_i64_error_class(
     return NULL;
   }
   void *slot = 0;
-  void *got = ((id(*)(id, SEL, id, int64_t, void **))objc_msgSend)(r, op, objc2_unwrap(a), b, &slot);
-  objc2_stash_nserror_failed(got == 0 ? slot : 0, got == 0 ? 1 : 0);
-  return objc2_wrap_returned(got, family);
+  OBJC2_SEND_ID_ERROR_FAMILY(family, slot, ((id(*)(id, SEL, id, int64_t, void **))objc_msgSend)(r, op, objc2_unwrap(a), b, &slot));
   }
   OBJC2_CATCH_ERR_RET(NULL)
 }
@@ -4376,9 +4296,7 @@ void * objc2_msg_send_id_i64_error_class(
     return NULL;
   }
   void *slot = 0;
-  void *got = ((id(*)(id, SEL, int64_t, void **))objc_msgSend)(r, op, a, &slot);
-  objc2_stash_nserror_failed(got == 0 ? slot : 0, got == 0 ? 1 : 0);
-  return objc2_wrap_returned(got, family);
+  OBJC2_SEND_ID_ERROR_FAMILY(family, slot, ((id(*)(id, SEL, int64_t, void **))objc_msgSend)(r, op, a, &slot));
   }
   OBJC2_CATCH_ERR_RET(NULL)
 }

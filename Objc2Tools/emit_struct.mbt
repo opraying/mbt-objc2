@@ -716,14 +716,8 @@ fn mixed_default_names(tags : String, n : Int32) -> Array[String] {
 /// scalars; pack before the Apple call so both ARM64 (HFA) and x86_64
 /// (System V AMD64 MEMORY class for >16B structs like `CGRect`) match ABI.
 fn struct_needs_pack(split : SplitStruct) -> Bool {
-  if split_uses_simd(split) || split_has_converted_lanes(split) {
-    return true
-  }
-  match split_uniform_c_ty(split) {
-    Some("double") => split.fields.length() > 2
-    Some("int64_t") => split.fields.length() > 2
-    _ => true
-  }
+  let _ = split
+  true
 }
 
 ///|
@@ -1333,15 +1327,15 @@ fn emit_struct_c_helpers(split : SplitStruct) -> String {
   let send = "objc2_send_struct_\{split.type_name}"
   let send_void = "objc2_send_void_struct_\{split.type_name}"
   let buf = StringBuilder()
-  buf.write_string("static \{ty} \{send}(void *obj, const char *sel) {\n")
+  buf.write_string("static \{ty} \{send}(void *obj, void *sel) {\n")
   buf.write_string("  OBJC2_TRY\n")
   buf.write_string("  typedef \{ty} (*Send)(void *, void *);\n")
   buf.write_string(
-    "  return ((Send)objc_msgSend)(objc2_unwrap(obj), sel_registerName(sel));\n",
+    "  return OBJC2_SEND_STRUCT(\{ty}, Send, objc2_unwrap(obj), sel);\n",
   )
   buf.write_string("  OBJC2_END_CATCH_ZERO(\{ty})\n")
   buf.write_string("}\n\n")
-  let params : Array[String] = ["void *obj", "const char *sel"]
+  let params : Array[String] = ["void *obj", "void *sel"]
   let assigns = StringBuilder()
   for f in split.fields {
     params.push("\{f.c_ty} \{f.name}")
@@ -1352,9 +1346,7 @@ fn emit_struct_c_helpers(split : SplitStruct) -> String {
   buf.write_string(assigns.to_string())
   buf.write_string("  OBJC2_TRY\n")
   buf.write_string("  typedef void (*Send)(void *, void *, \{ty});\n")
-  buf.write_string(
-    "  ((Send)objc_msgSend)(objc2_unwrap(obj), sel_registerName(sel), s);\n",
-  )
+  buf.write_string("  ((Send)objc_msgSend)(objc2_unwrap(obj), sel, s);\n")
   buf.write_string("  OBJC2_END_CATCH_VOID\n")
   buf.write_string("}\n")
   buf.to_string()
@@ -1367,7 +1359,7 @@ fn emit_c_struct_get(
   split : SplitStruct,
 ) -> String {
   let base = c_symbol(class_name, meth.selector)
-  let sel = c_string_literal(meth.selector)
+  let sel = c_sel_expr(meth.selector)
   let send = "objc2_send_struct_\{split.type_name}"
   let ty = split_pack_ty(split)
   let buf = StringBuilder()
@@ -1419,7 +1411,7 @@ fn emit_c_struct_ret(
 ) -> String {
   let base = c_symbol_ex(class_name, meth.selector, cls_suffix)
   let ty = split_pack_ty(split)
-  let invoke = "((Send)objc_msgSend)(\{join_comma(send_args)})"
+  let invoke = "OBJC2_SEND_STRUCT(\{ty}, Send, \{join_comma(send_args)})"
   let buf = StringBuilder()
   let mut i = 0
   for f in split.fields {
@@ -1759,7 +1751,7 @@ fn emit_c_struct_set(
   split : SplitStruct,
 ) -> String {
   let sym = c_symbol(class_name, meth.selector)
-  let sel = c_string_literal(meth.selector)
+  let sel = c_sel_expr(meth.selector)
   let send_void = "objc2_send_void_struct_\{split.type_name}"
   let params : Array[String] = ["void *obj"]
   let args : Array[String] = ["obj", sel]

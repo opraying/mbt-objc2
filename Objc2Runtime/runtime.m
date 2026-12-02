@@ -50,6 +50,9 @@
 extern id objc_initWeak(id *location, id val);
 extern id objc_loadWeakRetained(id *location);
 extern void objc_destroyWeak(id *location);
+extern Class objc_opt_class(id obj);
+extern BOOL objc_opt_isKindOfClass(id obj, Class cls);
+extern BOOL objc_opt_respondsToSelector(id obj, SEL sel);
 
 /*
  * MoonBit's native RC and cycle collector (`possible_roots`) are
@@ -820,7 +823,7 @@ void *objc2_on_dealloc(void *obj, void *box, void (*invoke)(void *)) {
 void objc2_dealloc_observer_disarm(void *obs_wrapper) {
   id obs = (id)objc2_unwrap(obs_wrapper);
   if (obs != nil && objc2_dealloc_cls != Nil &&
-      [obs isKindOfClass:objc2_dealloc_cls]) {
+      objc_opt_isKindOfClass(obs, objc2_dealloc_cls)) {
     objc2_dealloc_obs_disarm(obs, NULL);
   }
 }
@@ -958,6 +961,10 @@ void *objc2_wrap_returned(void *result, int32_t family) {
   default:
     return objc2_wrap([obj retain]);
   }
+}
+
+void *objc2_wrap_claimed(void *result) {
+  return objc2_wrap((id)result);
 }
 
 int32_t objc2_try(void (*f)(void *), void *ctx, void **error) {
@@ -1163,6 +1170,7 @@ typedef struct {
 
 static objc2_lookup_slot_t objc2_sel_cache[OBJC2_LOOKUP_CACHE_SIZE];
 static objc2_lookup_slot_t objc2_class_cache[OBJC2_LOOKUP_CACHE_SIZE];
+static objc2_lookup_slot_t objc2_sym_cache[OBJC2_LOOKUP_CACHE_SIZE];
 
 static inline int objc2_bytes_is_static(moonbit_bytes_t b) {
 #if defined(MOONBIT_STATIC_RC_COUNT) && defined(MOONBIT_RC_COUNT_SHIFT) &&     \
@@ -1284,6 +1292,27 @@ void *objc2_sel_register(moonbit_bytes_t name) {
   return objc2_sel_register_slow(name, cacheable);
 }
 
+__attribute__((noinline))
+static void *objc2_sym_lookup_slow(moonbit_bytes_t name, int cacheable) {
+  void *sym = NULL;
+  OBJC2_WITH_CSTR(name, cstr, sym = dlsym(RTLD_DEFAULT, cstr));
+  if (cacheable && sym != NULL) {
+    objc2_lookup_put(objc2_sym_cache, (uintptr_t)name, sym);
+  }
+  return sym;
+}
+
+static inline void *objc2_sym_lookup(moonbit_bytes_t name) {
+  int cacheable = objc2_bytes_is_static(name);
+  if (__builtin_expect(cacheable != 0, 1)) {
+    void *hit = objc2_lookup_get(objc2_sym_cache, (uintptr_t)name);
+    if (__builtin_expect(hit != NULL, 1)) {
+      return hit;
+    }
+  }
+  return objc2_sym_lookup_slow(name, cacheable);
+}
+
 void *objc2_sel_name(void *sel) {
   if (sel == NULL) {
     return objc2_cstr_to_bytes("");
@@ -1297,12 +1326,6 @@ void *objc2_class_name(void *cls) {
   }
   return objc2_cstr_to_bytes(class_getName((Class)cls));
 }
-
-#if defined(__x86_64__)
-#define OBJC2_MSGSEND_FPRET objc_msgSend_fpret
-#else
-#define OBJC2_MSGSEND_FPRET objc_msgSend
-#endif
 
 static int objc2_instance(void *obj, void *sel, id *receiver, SEL *op) {
   *receiver = objc2_unwrap(obj);
@@ -1327,7 +1350,7 @@ void *objc2_msg_send_id(void *receiver, void *sel, int32_t family) {
     return NULL;
   }
   OBJC2_GIL_RELEASE_SCOPE; @try {
-    return objc2_wrap_returned(((id(*)(id, SEL))objc_msgSend)(obj, op), family);
+    return OBJC2_SEND_ID_FAMILY(family, ((id(*)(id, SEL))objc_msgSend)(obj, op));
   }
   OBJC2_CATCH_RET(NULL)
 }
@@ -1395,7 +1418,7 @@ double objc2_msg_send_f64(void *obj, void *sel) {
     return 0.0;
   }
   OBJC2_GIL_RELEASE_SCOPE; @try {
-    return ((double (*)(id, SEL))OBJC2_MSGSEND_FPRET)(receiver, op);
+    return ((double (*)(id, SEL))objc_msgSend)(receiver, op);
   }
   OBJC2_CATCH_RET(0.0)
 }
@@ -1407,7 +1430,7 @@ double objc2_msg_send_f32(void *obj, void *sel) {
     return 0.0;
   }
   OBJC2_GIL_RELEASE_SCOPE; @try {
-    return (double)((float (*)(id, SEL))OBJC2_MSGSEND_FPRET)(receiver, op);
+    return (double)((float (*)(id, SEL))objc_msgSend)(receiver, op);
   }
   OBJC2_CATCH_RET(0.0)
 }
@@ -1419,9 +1442,9 @@ void *objc2_msg_send_id_id(void *obj, void *sel, void *arg, int32_t family) {
     return NULL;
   }
   OBJC2_GIL_RELEASE_SCOPE; @try {
-    return objc2_wrap_returned(
-        ((id(*)(id, SEL, id))objc_msgSend)(receiver, op, objc2_unwrap(arg)),
-        family);
+    return OBJC2_SEND_ID_FAMILY(
+        family,
+        ((id(*)(id, SEL, id))objc_msgSend)(receiver, op, objc2_unwrap(arg)));
   }
   OBJC2_CATCH_RET(NULL)
 }
@@ -1434,8 +1457,9 @@ void *objc2_msg_send_id_id_class(void *receiver, void *sel, void *arg,
     return NULL;
   }
   OBJC2_GIL_RELEASE_SCOPE; @try {
-    return objc2_wrap_returned(
-        ((id(*)(id, SEL, id))objc_msgSend)(obj, op, objc2_unwrap(arg)), family);
+    return OBJC2_SEND_ID_FAMILY(
+        family,
+        ((id(*)(id, SEL, id))objc_msgSend)(obj, op, objc2_unwrap(arg)));
   }
   OBJC2_CATCH_RET(NULL)
 }
@@ -1494,6 +1518,12 @@ void *objc2_msg_send_id_cstr(void *receiver, void *sel, void *bytes,
     return NULL;
   }
   OBJC2_GIL_RELEASE_SCOPE; @try {
+    if (family == OBJC2_FAMILY_OTHER) {
+      id result = OBJC2_CLAIM_ARV(
+          ((id(*)(id, SEL, const char *))objc_msgSend)(obj, op, cstr));
+      free(cstr);
+      return objc2_wrap_claimed(result);
+    }
     id result = ((id(*)(id, SEL, const char *))objc_msgSend)(obj, op, cstr);
     free(cstr);
     return objc2_wrap_returned(result, family);
@@ -1512,9 +1542,9 @@ void *objc2_msg_send_id_u64(void *obj, void *sel, int64_t index,
     return NULL;
   }
   OBJC2_GIL_RELEASE_SCOPE; @try {
-    return objc2_wrap_returned(
-        ((id(*)(id, SEL, uint64_t))objc_msgSend)(receiver, op, (uint64_t)index),
-        family);
+    return OBJC2_SEND_ID_FAMILY(
+        family,
+        ((id(*)(id, SEL, uint64_t))objc_msgSend)(receiver, op, (uint64_t)index));
   }
   OBJC2_CATCH_RET(NULL)
 }
@@ -1527,9 +1557,10 @@ void *objc2_msg_send_id_ptr_u64(void *receiver, void *sel, void *bytes,
     return NULL;
   }
   OBJC2_GIL_RELEASE_SCOPE; @try {
-    return objc2_wrap_returned(((id(*)(id, SEL, const void *, uint64_t))
-                                   objc_msgSend)(obj, op, bytes, (uint64_t)len),
-                               family);
+    return OBJC2_SEND_ID_FAMILY(
+        family,
+        ((id(*)(id, SEL, const void *, uint64_t))objc_msgSend)(
+            obj, op, bytes, (uint64_t)len));
   }
   OBJC2_CATCH_RET(NULL)
 }
@@ -3333,7 +3364,7 @@ static void *objc2_class_host_ptr_cmd(id self, SEL _cmd, id first_arg) {
   if (_cmd == fwd_sel && first_arg != nil) {
     SEL inv_sel = NULL;
     @try {
-      if ([first_arg isKindOfClass:[NSInvocation class]]) {
+      if (objc_opt_isKindOfClass(first_arg, [NSInvocation class])) {
         inv_sel = [(NSInvocation *)first_arg selector];
       }
     } @catch (id ignored) {
@@ -4321,12 +4352,7 @@ void *objc2_protocol_instance_encoding(void *proto, void *sel) {
  * The symbol is the address of the pointer; the string is retained for the
  * MoonBit wrapper. */
 void *objc2_cfstring_symbol(moonbit_bytes_t symbol) {
-  char *name = objc2_bytes_cstr(symbol);
-  if (name == NULL) {
-    return NULL;
-  }
-  void **slot = (void **)dlsym(RTLD_DEFAULT, name);
-  free(name);
+  void **slot = (void **)objc2_sym_lookup(symbol);
   if (slot == NULL || *slot == NULL) {
     return NULL;
   }
@@ -5145,12 +5171,12 @@ void *objc2_exception_user_info(void *exc) {
 void *objc2_dict_string_for_key(void *dict_obj, void *key_obj) {
   NSDictionary *d = objc2_unwrap(dict_obj);
   id k = objc2_unwrap(key_obj);
-  if (d == nil || k == nil || ![d isKindOfClass:[NSDictionary class]]) {
+  if (d == nil || k == nil || !objc_opt_isKindOfClass(d, [NSDictionary class])) {
     return NULL;
   }
   @try {
     id v = [d objectForKey:k];
-    if (v != nil && [v isKindOfClass:[NSString class]]) {
+    if (v != nil && objc_opt_isKindOfClass(v, [NSString class])) {
       return objc2_wrap_returned(v, OBJC2_FAMILY_OTHER);
     }
     return NULL;
@@ -5160,12 +5186,12 @@ void *objc2_dict_string_for_key(void *dict_obj, void *key_obj) {
 
 void *objc2_dict_underlying_nserror(void *dict_obj) {
   NSDictionary *d = objc2_unwrap(dict_obj);
-  if (d == nil || ![d isKindOfClass:[NSDictionary class]]) {
+  if (d == nil || !objc_opt_isKindOfClass(d, [NSDictionary class])) {
     return NULL;
   }
   @try {
     id u = [d objectForKey:NSUnderlyingErrorKey];
-    if (u != nil && [u isKindOfClass:[NSError class]]) {
+    if (u != nil && objc_opt_isKindOfClass(u, [NSError class])) {
       return objc2_wrap_returned(u, OBJC2_FAMILY_OTHER);
     }
     return NULL;
@@ -5190,8 +5216,8 @@ int32_t objc2_object_is_kind_of(void *a, void *cls) {
   if (ia == nil || cls == NULL) {
     return 0;
   }
-  OBJC2_GIL_RELEASE_SCOPE; @try {
-    return [ia isKindOfClass:(Class)cls] ? 1 : 0;
+  OBJC2_GIL_LEAF_SCOPE; @try {
+    return objc_opt_isKindOfClass(ia, (Class)cls) ? 1 : 0;
   }
   OBJC2_CATCH_RET(0)
 }
@@ -5202,15 +5228,12 @@ void *objc2_nsstring_from_mbt_string(void *s) {
   OBJC2_GIL_HOLD_SCOPE;
   moonbit_string_t str = (moonbit_string_t)s;
   int32_t len = str != NULL ? (int32_t)Moonbit_array_length(str) : 0;
-  @try {
-    NSString *ns = [[NSString alloc] initWithCharacters:(const unichar *)str
-                                                 length:(NSUInteger)len];
-    if (ns == nil) {
-      ns = [@"" retain];
-    }
-    return objc2_wrap(ns);
-  }
-  OBJC2_CATCH_RET(objc2_wrap([@"" retain]))
+  static const UniChar empty_ch = 0;
+  const UniChar *chars = len > 0 ? (const UniChar *)str : &empty_ch;
+  CFStringRef cf =
+      CFStringCreateWithCharacters(kCFAllocatorDefault, chars, (CFIndex)len);
+  NSString *ns = cf != NULL ? (NSString *)cf : [@"" retain];
+  return objc2_wrap(ns);
 }
 
 void *objc2_nsstring_to_mbt_string(void *obj) {
@@ -5723,13 +5746,7 @@ void objc2_cf_raw_release(void *cf) { objc2_do_cf_release(cf); }
 /* --- Dynamic extern symbol lookup (`extern NSString * const`, etc.) --- */
 
 void *objc2_symbol_id(void *name) {
-  OBJC2_GIL_HOLD_SCOPE;
-  char *cstr = objc2_bytes_cstr((moonbit_bytes_t)name);
-  if (cstr == NULL) {
-    return NULL;
-  }
-  void **sym = (void **)dlsym(RTLD_DEFAULT, cstr);
-  free(cstr);
+  void **sym = (void **)objc2_sym_lookup((moonbit_bytes_t)name);
   if (sym == NULL || *sym == NULL) {
     return NULL;
   }
@@ -5737,24 +5754,12 @@ void *objc2_symbol_id(void *name) {
 }
 
 void *objc2_symbol_cf(void *name) {
-  OBJC2_GIL_HOLD_SCOPE;
-  char *cstr = objc2_bytes_cstr((moonbit_bytes_t)name);
-  if (cstr == NULL) {
-    return NULL;
-  }
-  void **sym = (void **)dlsym(RTLD_DEFAULT, cstr);
-  free(cstr);
+  void **sym = (void **)objc2_sym_lookup((moonbit_bytes_t)name);
   return sym != NULL ? *sym : NULL;
 }
 
 double objc2_symbol_f64(void *name) {
-  OBJC2_GIL_HOLD_SCOPE;
-  char *cstr = objc2_bytes_cstr((moonbit_bytes_t)name);
-  if (cstr == NULL) {
-    return 0.0;
-  }
-  double *sym = (double *)dlsym(RTLD_DEFAULT, cstr);
-  free(cstr);
+  double *sym = (double *)objc2_sym_lookup((moonbit_bytes_t)name);
   return sym != NULL ? *sym : 0.0;
 }
 

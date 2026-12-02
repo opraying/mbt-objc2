@@ -15,7 +15,8 @@ pub fn[D : @CoreFoundation.AsCFData] cg_image_source_from_data(
 pub fn cg_image_source_from_bytes(bytes : Bytes) -> CFRetained[CGImageSource]? {
   match @CoreFoundation.cf_data_from_bytes(bytes) {
     None => None
-    Some(data) => cg_image_source_create_with_data(data.raw(), None)
+    Some(data) =>
+      data.with_raw(fn(raw) { cg_image_source_create_with_data(raw, None) })
   }
 }
 
@@ -50,24 +51,26 @@ pub fn cg_image_source_pixel_dimensions_at(
       k_cg_image_property_pixel_height(),
     ) {
     (Some(props), Some(w_key), Some(h_key)) =>
-      match
-        (
-          @CoreFoundation.cf_dictionary_get(props.raw(), w_key),
-          @CoreFoundation.cf_dictionary_get(props.raw(), h_key),
-        ) {
-        (Some(w_num), Some(h_num)) =>
-          Some(
-            (
-              @CoreFoundation.cf_number_get_i64(
-                @CoreFoundation.CFNumber::from_cftype(w_num),
+      props.with_raw(fn(p) {
+        match
+          (
+            @CoreFoundation.cf_dictionary_get(p, w_key),
+            @CoreFoundation.cf_dictionary_get(p, h_key),
+          ) {
+          (Some(w_num), Some(h_num)) =>
+            Some(
+              (
+                @CoreFoundation.cf_number_get_i64(
+                  @CoreFoundation.CFNumber::from_cftype(w_num),
+                ),
+                @CoreFoundation.cf_number_get_i64(
+                  @CoreFoundation.CFNumber::from_cftype(h_num),
+                ),
               ),
-              @CoreFoundation.cf_number_get_i64(
-                @CoreFoundation.CFNumber::from_cftype(h_num),
-              ),
-            ),
-          )
-        _ => None
-      }
+            )
+          _ => None
+        }
+      })
     _ => None
   }
 }
@@ -94,22 +97,24 @@ pub fn cg_image_encode_to_bytes(image : CGImage, uti : String) -> Bytes? {
     Some(s) => s
     None => return None
   }
-  let dest = match
-    cg_image_destination_create_with_data(
-      mut_data.raw(),
-      uti_cf.raw(),
-      1UL,
-      None,
-    ) {
-    Some(d) => d
-    None => return None
-  }
-  cg_image_destination_add_image(dest.raw(), image, None)
-  if cg_image_destination_finalize(dest.raw()) {
-    Some(@CoreFoundation.cf_data_to_bytes(mut_data.raw()))
-  } else {
-    None
-  }
+  mut_data.with_raw(fn(md) {
+    let dest = match
+      uti_cf.with_raw(fn(u) {
+        cg_image_destination_create_with_data(md, u, 1UL, None)
+      }) {
+      Some(d) => d
+      None => return None
+    }
+    let ok = dest.with_raw(fn(d) {
+      cg_image_destination_add_image(d, image, None)
+      cg_image_destination_finalize(d)
+    })
+    if ok {
+      Some(@CoreFoundation.cf_data_to_bytes(md))
+    } else {
+      None
+    }
+  })
 }
 
 ///|
@@ -181,24 +186,27 @@ pub fn cg_image_source_orientation_at(
     Some(p) => p
     None => return 1
   }
-  let mut ori = match k_cg_image_property_orientation() {
-    Some(k) => cf_dict_int(props.raw(), k).unwrap_or(0)
-    None => 0
-  }
-  if ori == 0 {
-    match
-      (
-        k_cg_image_property_tiff_dictionary(),
-        k_cg_image_property_tiff_orientation(),
-      ) {
-      (Some(tiff_key), Some(ori_key)) =>
-        match cf_dict_subdict(props.raw(), tiff_key) {
-          Some(tiff) => ori = cf_dict_int(tiff, ori_key).unwrap_or(1)
-          None => ()
-        }
-      _ => ()
+  let ori = props.with_raw(fn(p) {
+    let mut ori = match k_cg_image_property_orientation() {
+      Some(k) => cf_dict_int(p, k).unwrap_or(0)
+      None => 0
     }
-  }
+    if ori == 0 {
+      match
+        (
+          k_cg_image_property_tiff_dictionary(),
+          k_cg_image_property_tiff_orientation(),
+        ) {
+        (Some(tiff_key), Some(ori_key)) =>
+          match cf_dict_subdict(p, tiff_key) {
+            Some(tiff) => ori = cf_dict_int(tiff, ori_key).unwrap_or(1)
+            None => ()
+          }
+        _ => ()
+      }
+    }
+    ori
+  })
   if ori < 1 || ori > 8 {
     1
   } else {
@@ -267,7 +275,9 @@ pub fn cg_image_source_create_thumbnail(
   ]
   match @CoreFoundation.cf_dictionary_from_pairs(pairs) {
     Some(opts) =>
-      cg_image_source_create_thumbnail_at_index(src, index, Some(opts.raw()))
+      opts.with_raw(fn(o) {
+        cg_image_source_create_thumbnail_at_index(src, index, Some(o))
+      })
     None => None
   }
 }
@@ -289,40 +299,41 @@ pub fn cg_image_source_decode_rgba(
     Some(s) => s
     None => return None
   }
-  if cg_image_source_get_count(src.raw()) == 0UL {
-    return None
-  }
-  let (nat_w, nat_h) = match
-    cg_image_source_pixel_dimensions_at(src.raw(), 0UL) {
-    Some((w, h)) => (w.to_int(), h.to_int())
-    None => (0, 0)
-  }
-  let nat_longest = if nat_w > nat_h { nat_w } else { nat_h }
-  let target_max = if max_side > 0 {
-    if nat_longest > 0 && nat_longest < max_side {
-      nat_longest
+  src.with_raw(fn(s) {
+    if cg_image_source_get_count(s) == 0UL {
+      return None
+    }
+    let (nat_w, nat_h) = match cg_image_source_pixel_dimensions_at(s, 0UL) {
+      Some((w, h)) => (w.to_int(), h.to_int())
+      None => (0, 0)
+    }
+    let nat_longest = if nat_w > nat_h { nat_w } else { nat_h }
+    let target_max = if max_side > 0 {
+      if nat_longest > 0 && nat_longest < max_side {
+        nat_longest
+      } else {
+        max_side
+      }
     } else {
-      max_side
+      nat_longest
     }
-  } else {
-    nat_longest
-  }
-  let cg_img = if target_max > 0 {
-    match cg_image_source_create_thumbnail(src.raw(), 0UL, target_max) {
-      Some(img) => img
-      None =>
-        match cg_image_source_image_at(src.raw(), 0UL) {
-          Some(img) => img
-          None => return None
-        }
+    let cg_img = if target_max > 0 {
+      match cg_image_source_create_thumbnail(s, 0UL, target_max) {
+        Some(img) => img
+        None =>
+          match cg_image_source_image_at(s, 0UL) {
+            Some(img) => img
+            None => return None
+          }
+      }
+    } else {
+      match cg_image_source_image_at(s, 0UL) {
+        Some(img) => img
+        None => return None
+      }
     }
-  } else {
-    match cg_image_source_image_at(src.raw(), 0UL) {
-      Some(img) => img
-      None => return None
-    }
-  }
-  cg_img.raw().to_rgba_bytes(premultiplied~, srgb~)
+    cg_img.with_raw(fn(img) { img.to_rgba_bytes(premultiplied~, srgb~) })
+  })
 }
 
 ///|
@@ -336,50 +347,62 @@ pub fn cg_image_source_frame_delay_ms_at(
     Some(p) => p
     None => return 100
   }
-  let mut delay = -1.0
-  let read_pair = fn(
-    dict_key : @CoreFoundation.CFString?,
-    unclamped_key : @CoreFoundation.CFString?,
-    clamped_key : @CoreFoundation.CFString?,
-  ) {
-    match (dict_key, unclamped_key, clamped_key) {
-      (Some(dk), Some(uk), Some(ck)) =>
-        match cf_dict_subdict(props.raw(), dk) {
-          Some(sub) =>
-            match cf_dict_f64(sub, uk) {
-              Some(d) => delay = d
-              None =>
-                match cf_dict_f64(sub, ck) {
-                  Some(d) => delay = d
-                  None => ()
-                }
-            }
-          None => ()
-        }
-      _ => ()
+  let delay = props.with_raw(fn(p) {
+    let mut delay = -1.0
+    let read_pair = fn(
+      dict_key : @CoreFoundation.CFString?,
+      unclamped_key : @CoreFoundation.CFString?,
+      clamped_key : @CoreFoundation.CFString?,
+    ) {
+      match (dict_key, unclamped_key, clamped_key) {
+        (Some(dk), Some(uk), Some(ck)) =>
+          match cf_dict_subdict(p, dk) {
+            Some(sub) =>
+              match cf_dict_f64(sub, uk) {
+                Some(d) => delay = d
+                None =>
+                  match cf_dict_f64(sub, ck) {
+                    Some(d) => delay = d
+                    None => ()
+                  }
+              }
+            None => ()
+          }
+        _ => ()
+      }
     }
-  }
-  read_pair(
-    k_cg_image_property_gif_dictionary(),
-    k_cg_image_property_gif_unclamped_delay_time(),
-    k_cg_image_property_gif_delay_time(),
-  )
-  if delay < 0.0 {
     read_pair(
-      k_cg_image_property_png_dictionary(),
-      k_cg_image_property_apng_unclamped_delay_time(),
-      k_cg_image_property_apng_delay_time(),
+      k_cg_image_property_gif_dictionary(),
+      k_cg_image_property_gif_unclamped_delay_time(),
+      k_cg_image_property_gif_delay_time(),
     )
-  }
-  if delay < 0.0 {
-    read_pair(
-      @CoreFoundation.cfstring_from_string("{WebP}").map(fn(s) { s.raw() }),
-      @CoreFoundation.cfstring_from_string("UnclampedDelayTime").map(fn(s) {
-        s.raw()
-      }),
-      @CoreFoundation.cfstring_from_string("DelayTime").map(fn(s) { s.raw() }),
-    )
-  }
+    if delay < 0.0 {
+      read_pair(
+        k_cg_image_property_png_dictionary(),
+        k_cg_image_property_apng_unclamped_delay_time(),
+        k_cg_image_property_apng_delay_time(),
+      )
+    }
+    if delay < 0.0 {
+      match
+        (
+          @CoreFoundation.cfstring_from_string("{WebP}"),
+          @CoreFoundation.cfstring_from_string("UnclampedDelayTime"),
+          @CoreFoundation.cfstring_from_string("DelayTime"),
+        ) {
+        (Some(wk), Some(uk), Some(ck)) =>
+          wk.with_raw(fn(w_raw) {
+            uk.with_raw(fn(u_raw) {
+              ck.with_raw(fn(c_raw) {
+                read_pair(Some(w_raw), Some(u_raw), Some(c_raw))
+              })
+            })
+          })
+        _ => ()
+      }
+    }
+    delay
+  })
   if delay < 0.0 {
     return 100
   }

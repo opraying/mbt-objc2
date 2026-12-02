@@ -482,9 +482,26 @@ pub fn render_target_moon_pkg(
   let extra_imports : Array[String] = []
   let block : Array[String] = []
   let mut in_import = false
+  let native_stubs : Array[String] = []
+  let mut in_native_stub = false
   for raw in existing_moon_pkg.split("\n") {
     let line = raw.to_owned()
     let trimmed = line.trim().to_owned()
+    if in_native_stub {
+      if trimmed.has_prefix("]") {
+        in_native_stub = false
+        if native_stubs.length() > 0 {
+          let quoted = native_stubs.map(fn(s) { "\"\{s}\"" }).join(", ")
+          native_stub_line = "\"native-stub\": [ \{quoted} ],"
+        }
+      } else {
+        let item = trimmed.trim_end(chars=",").trim(chars="\"").to_owned()
+        if !item.is_empty() {
+          native_stubs.push(item)
+        }
+      }
+      continue
+    }
     if trimmed == "import {" {
       in_import = true
       block.clear()
@@ -520,7 +537,12 @@ pub fn render_target_moon_pkg(
       }
     }
     if trimmed.has_prefix("\"native-stub\":") {
-      native_stub_line = trimmed
+      if trimmed.contains("]") {
+        native_stub_line = trimmed
+      } else {
+        in_native_stub = true
+        native_stubs.clear()
+      }
     } else if trimmed.has_prefix("\"stub-cc-flags\":") {
       stub_cc_flags_line = trimmed
     } else if trimmed.has_prefix("\"allow-experimental-packages\":") {

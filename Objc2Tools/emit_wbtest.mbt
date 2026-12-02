@@ -4535,3 +4535,64 @@ test "A1 tighter is_cf_ref_type: non-opaque structs, ^^, ^*, ^[, void * getters 
   inspect(obs_line.contains("context : @Objc2Runtime.Ptr"), content="true")
   inspect(out.mbt.contains("[S : @Objc2Runtime.IsCFType]"), content="false")
 }
+
+///|
+test "ABI/perf codegen: STRET, no FPRET, OBJC2_CLAIM_ARV, OBJC2_SEL, objc2_BOOL" {
+  let hdr =
+    #|typedef struct MyRect { double x; double y; double w; double h; } MyRect;
+    #|@interface AbiBench
+    #|- (MyRect)rectForKey:(id)k flag:(_Bool)f;
+    #|- (double)doubleForKey:(id)k flag:(_Bool)f extra:(double)e;
+    #|- (id)otherForKey:(id)k flag:(_Bool)f extra:(double)e;
+    #|- (id)copyForKey:(id)k flag:(_Bool)f extra:(double)e;
+    #|@end
+  let ir = parse_header("AbiBench.h", hdr).unwrap()
+  let out = ir.emit("abi_bench.generated.m").unwrap()
+  // P0-1: >16B struct returns go through OBJC2_SEND_STRUCT (x86_64 stret + nil zero)
+  inspect(
+    out.c.contains("OBJC2_SEND_STRUCT(objc2_struct_MyRect, Send,"),
+    content="true",
+  )
+  // P0-2: OBJC2_MSGSEND_FPRET is completely removed
+  inspect(out.c.contains("OBJC2_MSGSEND_FPRET"), content="false")
+  inspect(out.c.contains("objc_msgSend_fpret"), content="false")
+  // P0-3: objc2_BOOL follows __OBJC_BOOL_IS_BOOL
+  inspect(out.c.contains("#if defined(__OBJC_BOOL_IS_BOOL)"), content="true")
+  // P1-1: Other family claims autoreleased return via OBJC2_CLAIM_ARV + objc2_wrap_claimed,
+  // while Copy family (+1) keeps objc2_wrap_returned(..., OBJC2_FAMILY_COPY).
+  inspect(out.c.contains("objc2_wrap_claimed(OBJC2_CLAIM_ARV("), content="true")
+  inspect(out.c.contains("OBJC2_FAMILY_COPY"), content="true")
+  // P1-3: Valid selectors emit OBJC2_SEL (@selector in __OBJC__)
+  inspect(
+    out.c.contains("OBJC2_SEL(\"rectForKey:flag:\", rectForKey:flag:)"),
+    content="true",
+  )
+}
+
+///|
+test "render_target_moon_pkg preserves multi-line native-stub lists" {
+  let existing =
+    #|// IOSurface.
+    #|
+    #|supported_targets = "native"
+    #|
+    #|options(
+    #|  "native-stub": [
+    #|    "iosurface.generated.m",
+    #|    "iosurface_keys.c",
+    #|    "iosurface_pixels.c",
+    #|  ],
+    #|)
+  let rendered = render_target_moon_pkg(
+    "IOSurface",
+    existing,
+    "iosurface.generated.m",
+    ["Objc2Runtime"],
+  )
+  inspect(
+    rendered.contains(
+      "\"native-stub\": [ \"iosurface.generated.m\", \"iosurface_keys.c\", \"iosurface_pixels.c\" ],",
+    ),
+    content="true",
+  )
+}

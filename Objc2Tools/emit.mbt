@@ -59,20 +59,51 @@ const C_PRELUDE : String =
   #|  OBJC2_FAMILY_OTHER = 5,
   #|};
   #|
+  #|#if defined(__OBJC_BOOL_IS_BOOL)
+  #|#if __OBJC_BOOL_IS_BOOL
+  #|typedef _Bool objc2_BOOL;
+  #|#else
   #|typedef signed char objc2_BOOL;
+  #|#endif
+  #|#elif defined(__arm64__)
+  #|typedef _Bool objc2_BOOL;
+  #|#else
+  #|typedef signed char objc2_BOOL;
+  #|#endif
   #|
   #|#ifdef __OBJC__
   #|id objc_getClass(const char *name);
   #|SEL sel_registerName(const char *name);
   #|id objc_msgSend(id self, SEL op, ...);
+  #|#if defined(__x86_64__)
+  #|void objc_msgSend_stret(void);
+  #|#endif
+  #|#define OBJC2_SEL(lit, tok) ({ SEL _objc2_s_ = @selector(tok); (void *)_objc2_s_; })
   #|#else
   #|void *objc_getClass(const char *name);
   #|void *sel_registerName(const char *name);
   #|void *objc_msgSend(void *self, void *op, ...);
+  #|#if defined(__x86_64__)
+  #|void objc_msgSend_stret(void);
+  #|#endif
+  #|#define OBJC2_SEL(lit, tok) ({ static void *_objc2_sel_ = 0; void *_objc2_s_ = __atomic_load_n(&_objc2_sel_, __ATOMIC_RELAXED); if (!_objc2_s_) { _objc2_s_ = (void *)sel_registerName(lit); __atomic_store_n(&_objc2_sel_, _objc2_s_, __ATOMIC_RELAXED); } _objc2_s_; })
+  #|#endif
+  #|#if defined(__x86_64__)
+  #|#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else if (sizeof(RetTy) > 16) { _objc2_out_ = ((SendFnTy)objc_msgSend_stret)(_objc2_r_, __VA_ARGS__); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
+  #|#else
+  #|#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ((SendFnTy)objc_msgSend)((recv), __VA_ARGS__)
+  #|#endif
+  #|#if defined(__arm64__)
+  #|void *objc_claimAutoreleasedReturnValue(void *val);
+  #|#define OBJC2_CLAIM_ARV(expr) objc_claimAutoreleasedReturnValue((void *)(expr))
+  #|#else
+  #|void *objc_retainAutoreleasedReturnValue(void *val);
+  #|#define OBJC2_CLAIM_ARV(expr) objc_retainAutoreleasedReturnValue((void *)(expr))
   #|#endif
   #|void *objc2_unwrap(void *p);
   #|void *objc2_unwrap_init(void *p);
   #|void *objc2_wrap_returned(void *result, int32_t family);
+  #|void *objc2_wrap_claimed(void *result);
   #|void *objc2_wrap_block_returned(void *block);
   #|void *objc2_cstr_to_bytes(const char *utf8);
   #|void *objc2_bytes_or_null(void *b);
@@ -100,13 +131,6 @@ const C_PRELUDE : String =
   #|#define OBJC2_END_CATCH_ERR_VOID }
   #|#define OBJC2_END_CATCH_ZERO(ty) }
   #|#define OBJC2_END_CATCH_VOID }
-  #|#endif
-  #|
-  #|#if defined(__x86_64__)
-  #|#define OBJC2_MSGSEND_FPRET objc_msgSend_fpret
-  #|double objc_msgSend_fpret(void *self, void *op, ...);
-  #|#else
-  #|#define OBJC2_MSGSEND_FPRET objc_msgSend
   #|#endif
   #|
 
@@ -1365,7 +1389,9 @@ fn c_send_arg_type(encode : String) -> Result[String, String] {
     "i" | "I" | "s" | "S" => Ok("int32_t")
     "d" => Ok("double")
     "f" => Ok("float")
-    "B" | "c" | "C" => Ok("objc2_BOOL")
+    "B" => Ok("objc2_BOOL")
+    "c" => Ok("signed char")
+    "C" => Ok("unsigned char")
     _ => Err("unsupported arg encode \{encode}")
   }
 }
@@ -1389,7 +1415,9 @@ fn c_send_ret_type(encode : String) -> Result[String, String] {
     "i" | "I" | "s" | "S" => Ok("int32_t")
     "d" => Ok("double")
     "f" => Ok("float")
-    "B" | "c" | "C" => Ok("objc2_BOOL")
+    "B" => Ok("objc2_BOOL")
+    "c" => Ok("signed char")
+    "C" => Ok("unsigned char")
     "v" => Ok("void")
     _ => Err("unsupported return encode \{encode}")
   }
@@ -1409,10 +1437,54 @@ fn c_send_arg_expr(a : ArgIr, name : String) -> Result[String, String] {
   match encode_key(a.ty.encode) {
     "@" => Ok("objc2_unwrap(\{name})")
     "Q" | "L" => Ok("(uint64_t)\{name}")
-    "B" | "c" | "C" => Ok("(objc2_BOOL)\{name}")
+    "B" => Ok("(objc2_BOOL)(\{name} != 0)")
+    "c" => Ok("(signed char)(\{name} != 0)")
+    "C" => Ok("(unsigned char)(\{name} != 0)")
     "f" => Ok("(float)\{name}")
     "*" | "#" | ":" | "q" | "l" | "i" | "I" | "s" | "S" | "d" => Ok(name)
     other => Err("unsupported arg encode \{other}")
+  }
+}
+
+///|
+
+///|
+fn is_valid_objc_selector_tok(sel : String) -> Bool {
+  if sel.is_empty() {
+    return false
+  }
+  let mut first = true
+  let mut prev_colon = false
+  for ch in sel {
+    let is_alpha = (ch >= 'a' && ch <= 'z') ||
+      (ch >= 'A' && ch <= 'Z') ||
+      ch == '_'
+    let is_digit = ch >= '0' && ch <= '9'
+    if first {
+      if !is_alpha {
+        return false
+      }
+      first = false
+    } else if ch == ':' {
+      if prev_colon {
+        return false
+      }
+      prev_colon = true
+    } else if is_alpha || is_digit {
+      prev_colon = false
+    } else {
+      return false
+    }
+  }
+  true
+}
+
+///|
+fn c_sel_expr(selector : String) -> String {
+  if is_valid_objc_selector_tok(selector) {
+    "OBJC2_SEL(\{c_string_literal(selector)}, \{selector})"
+  } else {
+    "((void *)sel_registerName(\{c_string_literal(selector)}))"
   }
 }
 
@@ -4971,9 +5043,15 @@ fn emit_c_fn(
   } else {
     send_args.push("objc2_unwrap(obj)")
   }
-  pack_buf.write_string(
-    "  static void *objc2_sel_ = 0;\n  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);\n  if (!objc2_s_) {\n    objc2_s_ = (void *)sel_registerName(\{c_string_literal(meth.selector)});\n    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);\n  }\n",
-  )
+  if is_valid_objc_selector_tok(meth.selector) {
+    pack_buf.write_string(
+      "  void *objc2_s_ = OBJC2_SEL(\{c_string_literal(meth.selector)}, \{meth.selector});\n",
+    )
+  } else {
+    pack_buf.write_string(
+      "  static void *objc2_sel_ = 0;\n  void *objc2_s_ = __atomic_load_n(&objc2_sel_, __ATOMIC_RELAXED);\n  if (!objc2_s_) {\n    objc2_s_ = (void *)sel_registerName(\{c_string_literal(meth.selector)});\n    __atomic_store_n(&objc2_sel_, objc2_s_, __ATOMIC_RELAXED);\n  }\n",
+    )
+  }
   send_args.push("objc2_s_")
   let err_i = error_out_index(meth)
   let out_init_buf = StringBuilder()
@@ -5134,12 +5212,7 @@ fn emit_c_fn(
     }
     None => ()
   }
-  let trampoline = if encode == "d" || encode == "f" {
-    "OBJC2_MSGSEND_FPRET"
-  } else {
-    "objc_msgSend"
-  }
-  let invoke = "((Send)\{trampoline})(\{join_comma(send_args)})"
+  let invoke = "((Send)objc_msgSend)(\{join_comma(send_args)})"
   let ty_space = if c_ret == "void *" { "" } else { " " }
   let zero = if c_ret == "double" { "0.0" } else { "0" }
   let out_inits = out_init_buf.to_string()
@@ -5174,10 +5247,21 @@ fn emit_c_fn(
         }
         buf.write_string("  OBJC2_END_CATCH_RET(0)\n")
       } else if encode == "@" {
+        let is_other = family == "OBJC2_FAMILY_OTHER"
         if out_stashes.is_empty() {
-          buf.write_string(
-            "  return objc2_wrap_returned(\{invoke}, \{family});\n",
-          )
+          if is_other {
+            buf.write_string(
+              "  return objc2_wrap_claimed(OBJC2_CLAIM_ARV(\{invoke}));\n",
+            )
+          } else {
+            buf.write_string(
+              "  return objc2_wrap_returned(\{invoke}, \{family});\n",
+            )
+          }
+        } else if is_other {
+          buf.write_string("  void *r = OBJC2_CLAIM_ARV(\{invoke});\n")
+          buf.write_string(out_stashes)
+          buf.write_string("  return objc2_wrap_claimed(r);\n")
         } else {
           buf.write_string("  void *r = \{invoke};\n")
           buf.write_string(out_stashes)
@@ -5238,12 +5322,21 @@ fn emit_c_fn(
         buf.write_string("  return objc2_wrap_block_returned(r);\n")
         buf.write_string("  OBJC2_END_CATCH_ERR_RET(0)\n")
       } else if encode == "@" {
-        buf.write_string("  void *r = \{invoke};\n")
+        let is_other = family == "OBJC2_FAMILY_OTHER"
+        if is_other {
+          buf.write_string("  void *r = OBJC2_CLAIM_ARV(\{invoke});\n")
+        } else {
+          buf.write_string("  void *r = \{invoke};\n")
+        }
         buf.write_string(out_stashes)
         buf.write_string(
           "  objc2_stash_nserror_failed(r == 0 ? slot : 0, r == 0 ? 1 : 0);\n",
         )
-        buf.write_string("  return objc2_wrap_returned(r, \{family});\n")
+        if is_other {
+          buf.write_string("  return objc2_wrap_claimed(r);\n")
+        } else {
+          buf.write_string("  return objc2_wrap_returned(r, \{family});\n")
+        }
         buf.write_string("  OBJC2_END_CATCH_ERR_RET(0)\n")
       } else if encode == "*" && !is_raw_byte_ptr_type(meth.return_ty) {
         buf.write_string("  const char *r = \{invoke};\n")

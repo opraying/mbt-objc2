@@ -525,3 +525,42 @@ test "CFRetained::with_raw supports non-raising and raising closures with keep_a
     Ok(_) => fail("expected Boom")
   }
 }
+
+///|
+test "Other-family factory claims autoreleased return without pool buildup" {
+  let cls = @Objc2Runtime.class_get(b"NSMutableData")
+  let sel = @Objc2Runtime.sel_register(b"dataWithLength:")
+  let mut deallocs = 0
+  @Objc2Runtime.autoreleasepool(() => {
+    // Verify single-object RC == 1 (not 2 from an extra outer-pool retain)
+    // and immediate deallocation via on_dealloc before the outer pool drains.
+    for _ in 0..<256 {
+      let d = need(
+        @Objc2Runtime.msg_send_id_i64_class(cls, sel, 32L, @Objc2Runtime.Other),
+        "NSMutableData",
+      )
+      assert_eq(@Objc2Runtime.retain_count(d), 1L)
+      let obs = @Objc2Runtime.on_dealloc(d, fn() { deallocs = deallocs + 1 })
+      ignore(obs)
+    }
+    // Every iteration's object must already have been deallocated before pool pop!
+    assert_eq(deallocs, 256)
+  })
+}
+
+///|
+test "cached symbol_id, symbol_cf, and objc_opt_isKindOfClass" {
+  let s1 = need(@Objc2Runtime.symbol_id(b"NSRunLoopCommonModes"), "sym1")
+  let s2 = need(@Objc2Runtime.symbol_id(b"NSRunLoopCommonModes"), "sym2")
+  assert_true(s1 == s2)
+  assert_true(
+    @Objc2Runtime.object_is_kind_of(s1, @Objc2Runtime.class_get(b"NSString")),
+  )
+  assert_false(
+    @Objc2Runtime.object_is_kind_of(s1, @Objc2Runtime.class_get(b"NSArray")),
+  )
+  let cf1 = @Objc2Runtime.symbol_cf(b"kCFBooleanTrue")
+  let cf2 = @Objc2Runtime.symbol_cf(b"kCFBooleanTrue")
+  assert_false(@Objc2Runtime.cftype_is_null(cf1))
+  assert_true(@Objc2Runtime.cf_equal(cf1, cf2))
+}

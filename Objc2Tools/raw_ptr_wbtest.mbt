@@ -77,7 +77,7 @@ test "pointer-to-pointer arguments: Ref[Ptr] slots, char ** tables stay Bytes" {
   )
   // Empty `Bytes` is NULL (`initWithBitmapDataPlanes:` allocates then).
   inspect(
-    out.c.contains("sel_registerName(\"getPlanes:\");") &&
+    out.c.contains("OBJC2_SEL(\"getPlanes:\", getPlanes:);") &&
     out.c.contains("objc2_s_, objc2_bytes_or_null(planes));"),
     content="true",
   )

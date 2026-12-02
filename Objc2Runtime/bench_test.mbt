@@ -123,12 +123,26 @@ test "bench: runtime hot paths" {
     @Objc2Runtime.ref_f64_back(@Objc2Runtime.ref_f64_buf(d), d)
   })
   let text = "The quick brown fox jumps over the lazy dog 0123456789"
+  let short_text = "hello42"
+  bench_case(verbose, "nsstring_from_string (7 chars tagged)", n, fn() {
+    ignore(@Objc2Runtime.nsstring_from_string(short_text))
+  })
   bench_case(verbose, "nsstring_from_string (54 chars)", n, fn() {
     ignore(@Objc2Runtime.nsstring_from_string(text))
   })
   let ns = @Objc2Runtime.nsstring_from_string(text)
   bench_case(verbose, "nsstring_to_string (54 chars)", n, fn() {
     ignore(@Objc2Runtime.nsstring_to_string(ns))
+  })
+  let nss_cls = @Objc2Runtime.class_get(b"NSString")
+  bench_case(verbose, "object_is_kind_of (objc_opt_isKindOfClass)", n, fn() {
+    ignore(@Objc2Runtime.object_is_kind_of(ns, nss_cls))
+  })
+  bench_case(verbose, "symbol_cf(\"kCFBooleanTrue\") (cached)", n, fn() {
+    ignore(@Objc2Runtime.symbol_cf(b"kCFBooleanTrue"))
+  })
+  bench_case(verbose, "symbol_id(\"NSRunLoopCommonModes\") (cached)", n, fn() {
+    ignore(@Objc2Runtime.symbol_id(b"NSRunLoopCommonModes"))
   })
   let utf8 = b"The quick brown fox jumps over the lazy dog 0123456789"
   bench_case(verbose, "nsstring_from_utf8 (54 bytes)", n, fn() {

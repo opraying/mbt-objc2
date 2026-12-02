@@ -18,6 +18,7 @@ enum {
  * `result` is void* so this header does not require objc.h.
  */
 void *objc2_wrap_returned(void *result, int32_t family);
+void *objc2_wrap_claimed(void *owned_or_nil);
 
 /*
  * Wrap a returned Block. Nil → NULL. `_Block_copy` then the Block
@@ -63,6 +64,17 @@ void objc2_gil_exit_ptr(int32_t *acquired);
                                         unused)) = objc2_gil_enter()
 
 #ifdef __OBJC__
+#if defined(__arm64__)
+id objc_claimAutoreleasedReturnValue(id val);
+#define OBJC2_CLAIM_ARV(expr) objc_claimAutoreleasedReturnValue((expr))
+#else
+id objc_retainAutoreleasedReturnValue(id val);
+#define OBJC2_CLAIM_ARV(expr) objc_retainAutoreleasedReturnValue((expr))
+#endif
+#define OBJC2_SEND_ID_FAMILY(family, call_expr)                                \
+  ((family) == OBJC2_FAMILY_OTHER                                              \
+       ? objc2_wrap_claimed((void *)OBJC2_CLAIM_ARV(call_expr))                \
+       : objc2_wrap_returned((void *)(call_expr), (family)))
 #define OBJC2_CATCH_RET(zero)                                                  \
   @catch (id objc2_caught) {                                                   \
     objc2_catch_store(objc2_caught);                                           \
