@@ -366,6 +366,8 @@ pub fn is_cfboolean(Object) -> Bool?
 
 pub fn is_main_thread() -> Bool
 
+pub fn is_realtime_thread() -> Bool
+
 pub fn[T : ObjCObject] keep_alive(T) -> Unit
 
 pub fn keep_alive_bytes(Bytes) -> Unit
@@ -1314,6 +1316,7 @@ pub fn CocoaError::is_unavailable(Self) -> Bool
 pub fn CocoaError::message(Self) -> String
 pub fn CocoaError::ns_error(Self) -> NSError?
 pub fn CocoaError::output(Self, &Logger) -> Unit
+pub fn CocoaError::posix(Int32, context? : StringView) -> Self
 pub fn CocoaError::recovery_suggestion(Self) -> String?
 pub fn CocoaError::to_string(Self) -> String
 pub fn CocoaError::underlying_error(Self) -> Self?

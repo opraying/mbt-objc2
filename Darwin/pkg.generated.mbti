@@ -1,0 +1,37 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/Darwin"
+
+import {
+  "opraying/objc2/Objc2Runtime",
+}
+
+// Values
+pub fn cpu_load_ticks() -> (UInt64, UInt64, UInt64, UInt64)?
+
+pub fn executable_path() -> String?
+
+pub fn host_name() -> String?
+
+pub fn host_uuid() -> Bytes?
+
+pub fn rename_excl(StringView, StringView) -> Unit raise @Objc2Runtime.CocoaError
+
+pub fn rename_swap(StringView, StringView) -> Unit raise @Objc2Runtime.CocoaError
+
+pub fn sysctl_bytes(StringView) -> Bytes?
+
+pub fn sysctl_i64(StringView) -> Int64?
+
+pub fn sysctl_string(StringView) -> String?
+
+pub fn task_memory_bytes() -> (UInt64, UInt64)?
+
+pub fn uptime_ns() -> UInt64
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

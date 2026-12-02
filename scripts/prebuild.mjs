@@ -93,6 +93,7 @@ const APPLE_MBT_TARGETS = {
 // everyone (every package imports it), so other packages never repeat them.
 const STATIC = {
   Objc2Runtime: ["-Wl,-dead_strip", "-framework", "Foundation", "-lobjc"],
+  Darwin: [],
   Dispatch: [],
   Sqlite3: ["-lsqlite3"],
 }

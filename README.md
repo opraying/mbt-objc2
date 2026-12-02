@@ -38,9 +38,13 @@ Most top-level framework directories are generated bindings linked from the [`ge
 - [Objc2Encode/](Objc2Encode/) — Objective-C type encoding (`@encode`).
 - [Objc2Runtime/](Objc2Runtime/) — runtime spine: objects, blocks, class declaration, `CocoaError`, and async bridges.
 - [Objc2Tools/](Objc2Tools/) — libclang IR parser and MoonBit/Objective-C binding generator (`TRANSLATOR.md`).
-- [Dispatch/](Dispatch/) and [Sqlite3/](Sqlite3/) — hand-written GCD and SQLite wrappers.
+- [Darwin/](Darwin/), [Dispatch/](Dispatch/), and [Sqlite3/](Sqlite3/) — hand-written Libsystem/Mach, GCD, and SQLite wrappers.
 - Primary typed overlays (non-`*.generated.*` files): [Foundation/](Foundation/), [AppKit/](AppKit/), [UIKit/](UIKit/), [CoreFoundation/](CoreFoundation/), [CoreGraphics/](CoreGraphics/), [CoreText/](CoreText/), [CoreVideo/](CoreVideo/), [IOSurface/](IOSurface/), [QuartzCore/](QuartzCore/), [Security/](Security/), [Network/](Network/).
 - [scripts/](scripts/) — build/CI entry points ([`objc2-build.sh`](scripts/objc2-build.sh), [`prebuild.mjs`](scripts/prebuild.mjs), [`min-os.env`](scripts/min-os.env)).
+
+## Real-Time Threads
+
+MoonBit's native reference-counting runtime uses a scoped GIL (`Objc2Runtime`) and must **never** be entered from a Mach real-time thread (`THREAD_TIME_CONSTRAINT_POLICY`, such as a CoreAudio / AudioUnit render callback). Call `@Objc2Runtime.is_realtime_thread()` to detect real-time threads, keep audio/DSP render callbacks in lock-free C/ObjC, and set `OBJC2_ABORT_ON_RT_GIL=1` during testing to fail loudly if any callback attempts to acquire the MoonBit GIL on a real-time thread.
 
 ## License
 

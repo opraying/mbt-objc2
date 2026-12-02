@@ -709,3 +709,41 @@ pub fn nsmutabledata_append_bytes_slice(
 ) -> Unit {
   objc2_nsmutabledata_append_bytes_slice_ffi(target, bytes, offset, len)
 }
+
+///|
+extern "C" fn objc2_is_realtime_thread_ffi() -> Int32 = "objc2_is_realtime_thread"
+
+///|
+/// Returns `true` when the current thread has Mach
+/// `THREAD_TIME_CONSTRAINT_POLICY` (for example a CoreAudio / AudioUnit
+/// real-time render thread). Never enter the MoonBit runtime or acquire the
+/// GIL on a real-time thread; set `OBJC2_ABORT_ON_RT_GIL=1` to abort loudly if
+/// a callback accidentally enters the GIL from a real-time thread.
+pub fn is_realtime_thread() -> Bool {
+  objc2_is_realtime_thread_ffi() != 0
+}
+
+///|
+#borrow(ctx)
+extern "C" fn objc2_posix_nserror_ffi(
+  errnum : Int32,
+  ctx : Bytes,
+) -> NullableObject = "objc2_posix_nserror"
+
+///|
+/// Construct a `CocoaError::Failed` in `NSPOSIXErrorDomain` for POSIX `errno`
+/// `code`, optionally prefixed with `context` in `localizedDescription`.
+pub fn CocoaError::posix(
+  code : Int32,
+  context? : StringView = "",
+) -> CocoaError {
+  let ctx = if context.length() == 0 {
+    b""
+  } else {
+    cstring(context.to_owned())
+  }
+  match adopt_nserror(objc2_posix_nserror_ffi(code, ctx)) {
+    Some(e) => Failed(e)
+    None => abort("NSError(NSPOSIXErrorDomain) returned nil")
+  }
+}

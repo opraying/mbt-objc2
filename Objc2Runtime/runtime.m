@@ -30,11 +30,14 @@
 #include <dlfcn.h>
 #include <mach/mach.h>
 #include <mach/mach_error.h>
+#include <mach/mach_time.h>
+#include <mach/thread_policy.h>
 #include <errno.h>
 #include <fcntl.h>
 #include <moonbit.h>
 #include <pthread.h>
 #include <stdatomic.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
@@ -86,6 +89,36 @@ typedef struct {
 static _Thread_local objc2_gil_tls_t objc2_gil_tls = {0, 0, 0, 0};
 static _Atomic int64_t objc2_gil_sources = 0;
 static _Atomic int32_t objc2_gil_waiters = 0;
+
+static dispatch_once_t objc2_rt_guard_once;
+static int32_t objc2_rt_guard_abort = 0;
+
+static void objc2_rt_guard_init_cb(void *ctx) {
+  (void)ctx;
+  const char *v = getenv("OBJC2_ABORT_ON_RT_GIL");
+  objc2_rt_guard_abort =
+      (v != NULL && v[0] != '\0' && !(v[0] == '0' && v[1] == '\0')) ? 1 : 0;
+}
+
+static inline int objc2_rt_guard_should_abort(void) {
+  dispatch_once_f(&objc2_rt_guard_once, NULL, objc2_rt_guard_init_cb);
+  return objc2_rt_guard_abort != 0;
+}
+
+int32_t objc2_is_realtime_thread(void) {
+  thread_time_constraint_policy_data_t policy;
+  mach_msg_type_number_t count = THREAD_TIME_CONSTRAINT_POLICY_COUNT;
+  boolean_t get_default = FALSE;
+  mach_port_t thread = mach_thread_self();
+  kern_return_t kr = thread_policy_get(
+      thread,
+      THREAD_TIME_CONSTRAINT_POLICY,
+      (thread_policy_t)&policy,
+      &count,
+      &get_default);
+  mach_port_deallocate(mach_task_self(), thread);
+  return (kr == KERN_SUCCESS && !get_default) ? 1 : 0;
+}
 
 static inline int objc2_is_main_thread_fast(objc2_gil_tls_t *tls) {
   if (__builtin_expect(tls->is_main == 0, 0)) {
@@ -191,6 +224,13 @@ int32_t objc2_gil_enter(void) {
   if (atomic_load_explicit(&objc2_gil_sources, memory_order_acquire) <= 0 &&
       objc2_is_main_thread_fast(t)) {
     return 2; /* single-threaded fast path */
+  }
+  if (__builtin_expect(objc2_rt_guard_should_abort(), 0) &&
+      objc2_is_realtime_thread()) {
+    fprintf(stderr,
+            "objc2: fatal: attempted to acquire MoonBit GIL on a real-time "
+            "(THREAD_TIME_CONSTRAINT_POLICY) thread (OBJC2_ABORT_ON_RT_GIL is set)\n");
+    abort();
   }
   objc2_gil_lock_raw();
   t->depth = 1;
@@ -6039,6 +6079,36 @@ void *objc2_timeout_nserror(int32_t ms) {
   }
 }
 
+/* +1 NSError (NSPOSIXErrorDomain, errno) for POSIX C wrappers (e.g. Darwin). */
+void *objc2_posix_nserror(int32_t errnum, void *ctx_bytes) {
+  @autoreleasepool {
+    char errbuf[256];
+    errbuf[0] = '\0';
+    if (strerror_r(errnum, errbuf, sizeof(errbuf)) != 0 || errbuf[0] == '\0') {
+      snprintf(errbuf, sizeof(errbuf), "POSIX error %d", errnum);
+    }
+    NSString *desc = nil;
+    if (ctx_bytes != NULL &&
+        Moonbit_array_length((moonbit_bytes_t)ctx_bytes) > 0) {
+      char *ctx = objc2_bytes_cstr((moonbit_bytes_t)ctx_bytes);
+      if (ctx != NULL) {
+        if (ctx[0] != '\0') {
+          desc = [NSString stringWithFormat:@"%s: %s", ctx, errbuf];
+        }
+        free(ctx);
+      }
+    }
+    if (desc == nil) {
+      desc = [NSString stringWithUTF8String:errbuf];
+    }
+    NSError *err = [NSError
+        errorWithDomain:NSPOSIXErrorDomain
+                   code:(NSInteger)errnum
+               userInfo:desc != nil ? @{NSLocalizedDescriptionKey : desc} : nil];
+    return objc2_wrap([err retain]);
+  }
+}
+
 int32_t objc2_target_simulator(void) {
 #if TARGET_OS_SIMULATOR
   return 1;
@@ -8733,4 +8803,53 @@ int32_t objc2_env_nonempty(void *name) {
 
 uint64_t objc2_uptime_ns(void) {
   return clock_gettime_nsec_np(CLOCK_UPTIME_RAW);
+}
+
+static void *objc2_rt_probe_worker(void *arg) {
+  int32_t *res = (int32_t *)arg;
+  int32_t flags = 0;
+  if (objc2_is_realtime_thread() == 0) {
+    flags |= 1;
+  }
+  mach_timebase_info_data_t tb = {1, 1};
+  mach_timebase_info(&tb);
+  double ns_to_abs =
+      (tb.numer > 0) ? ((double)tb.denom / (double)tb.numer) : 1.0;
+  thread_time_constraint_policy_data_t policy;
+  policy.period = 0;
+  policy.computation = (uint32_t)(500000.0 * ns_to_abs);
+  policy.constraint = (uint32_t)(1000000.0 * ns_to_abs);
+  if (policy.computation == 0) {
+    policy.computation = 10000;
+  }
+  if (policy.constraint < policy.computation) {
+    policy.constraint = policy.computation * 2;
+  }
+  policy.preemptible = TRUE;
+  mach_port_t self_thread = mach_thread_self();
+  kern_return_t kr = thread_policy_set(
+      self_thread,
+      THREAD_TIME_CONSTRAINT_POLICY,
+      (thread_policy_t)&policy,
+      THREAD_TIME_CONSTRAINT_POLICY_COUNT);
+  mach_port_deallocate(mach_task_self(), self_thread);
+  if (kr == KERN_SUCCESS) {
+    flags |= 2;
+    if (objc2_is_realtime_thread() == 1) {
+      flags |= 4;
+    }
+  }
+  *res = flags;
+  return NULL;
+}
+
+int32_t objc2_test_realtime_thread_probe(void) {
+  pthread_t th;
+  int32_t result = 0;
+  OBJC2_GIL_RELEASE_SCOPE;
+  if (pthread_create(&th, NULL, objc2_rt_probe_worker, &result) != 0) {
+    return 0;
+  }
+  pthread_join(th, NULL);
+  return result;
 }

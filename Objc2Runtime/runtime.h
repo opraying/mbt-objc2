@@ -53,6 +53,7 @@ void objc2_gil_restore_ptr(int32_t *token);
 int32_t objc2_gil_enter(void);
 void objc2_gil_exit(int32_t acquired);
 void objc2_gil_exit_ptr(int32_t *acquired);
+int32_t objc2_is_realtime_thread(void);
 #define OBJC2_GIL_RELEASE_SCOPE                                                \
   int32_t objc2_gil_tok_ __attribute__((cleanup(objc2_gil_restore_ptr),       \
                                         unused)) = objc2_gil_release()
@@ -669,5 +670,7 @@ void objc2_inv_ret_ptr(void *w, void *p);
  * collisions with `<stdlib.h>` / `<time.h>` across Apple SDKs). */
 int32_t objc2_env_nonempty(void *name);
 uint64_t objc2_uptime_ns(void);
+void *objc2_posix_nserror(int32_t errnum, void *ctx_bytes);
+int32_t objc2_test_realtime_thread_probe(void);
 
 #endif

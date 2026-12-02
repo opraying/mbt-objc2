@@ -666,3 +666,46 @@ test "ClassDecl::call_super_d4_d4 dispatches CGRect -> CGRect super call" {
   )
   assert_eq((x, y, w, h), (60.0, 80.0, 180.0, 260.0))
 }
+
+///|
+extern "C" fn objc2_test_realtime_thread_probe_ffi() -> Int32 = "objc2_test_realtime_thread_probe"
+
+///|
+test "is_realtime_thread returns false on main and GCD threads, true under THREAD_TIME_CONSTRAINT_POLICY" {
+  // Normal main/test thread is not a Mach real-time thread.
+  assert_false(@Objc2Runtime.is_realtime_thread())
+
+  // GCD global queue worker threads are not real-time threads either.
+  let worker_rt = Ref(false)
+  let worker_ran = Ref(0)
+  let blk = @Objc2Runtime.block_void(fn() {
+    if @Objc2Runtime.is_realtime_thread() {
+      worker_rt.val = true
+    }
+    worker_ran.val = worker_ran.val + 1
+  }).unwrap()
+  let group = @Objc2Runtime.stress_dispatch_start(blk, 2, 2)
+  @Objc2Runtime.stress_dispatch_wait(group)
+  assert_eq(worker_ran.val, 4)
+  assert_false(worker_rt.val)
+
+  // Spawn a short C pthread, verify non-RT before policy set, and RT after
+  // setting THREAD_TIME_CONSTRAINT_POLICY when permitted by the OS.
+  let flags = objc2_test_realtime_thread_probe_ffi()
+  assert_true((flags & 1) != 0)
+  if (flags & 2) != 0 {
+    assert_true((flags & 4) != 0)
+  }
+}
+
+///|
+test "CocoaError::posix wraps POSIX errno in NSPOSIXErrorDomain" {
+  let e = @Objc2Runtime.CocoaError::posix(2, context="open")
+  assert_eq(e.domain(), "NSPOSIXErrorDomain")
+  assert_eq(e.code(), 2L)
+  assert_true(e.message().contains("open"))
+  let e_plain = @Objc2Runtime.CocoaError::posix(17)
+  assert_eq(e_plain.domain(), "NSPOSIXErrorDomain")
+  assert_eq(e_plain.code(), 17L)
+  assert_true(e_plain.message().length() > 0)
+}

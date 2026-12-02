@@ -109,6 +109,7 @@ STATIC = {
     # (NSRectFill on macOS). Unreferenced stubs are stripped before ld64
     # resolves them; calling one on the wrong platform is still a link error.
     "Objc2Runtime": ["-Wl,-dead_strip", "-framework", "Foundation", "-lobjc"],
+    "Darwin": [],
     "Dispatch": [],
     "Sqlite3": ["-lsqlite3"],
 }
