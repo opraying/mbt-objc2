@@ -11777,6 +11777,7 @@ pub fn NSClickGestureRecognizer::new_with_target(target? : @Foundation.NSObject,
 pub fn NSClickGestureRecognizer::not_equal(Self, Self) -> Bool
 pub fn NSClickGestureRecognizer::number_of_clicks_required(Self) -> Int64
 pub fn NSClickGestureRecognizer::number_of_touches_required(Self) -> Int64
+pub fn NSClickGestureRecognizer::on_click(Self, (Self) -> Unit) -> @Objc2Runtime.Subscription
 pub fn NSClickGestureRecognizer::output(Self, &Logger) -> Unit
 pub fn NSClickGestureRecognizer::resolve_class_method(@Objc2Runtime.Sel) -> Bool
 pub fn NSClickGestureRecognizer::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
@@ -11846,6 +11847,7 @@ pub fn NSClipView::document_view(Self) -> NSView?
 pub fn NSClipView::document_visible_rect(Self) -> @CoreFoundation.CGRect
 pub fn NSClipView::draws_background(Self) -> Bool
 pub fn NSClipView::equal(Self, Self) -> Bool
+pub fn NSClipView::flipped() -> Self
 pub fn NSClipView::focus_view() -> NSView?
 pub fn NSClipView::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSClipView::hash() -> UInt64
@@ -19508,6 +19510,7 @@ pub fn NSGestureRecognizer::new() -> Self
 pub fn NSGestureRecognizer::new_with_coder(@Foundation.NSCoder) -> Self?
 pub fn NSGestureRecognizer::new_with_target(target? : @Foundation.NSObject, action? : @Objc2Runtime.Sel) -> Self
 pub fn NSGestureRecognizer::not_equal(Self, Self) -> Bool
+pub fn NSGestureRecognizer::on_action(Self, (Self) -> Unit) -> @Objc2Runtime.Subscription
 pub fn NSGestureRecognizer::other_mouse_down(Self, NSEvent) -> Unit
 pub fn NSGestureRecognizer::other_mouse_dragged(Self, NSEvent) -> Unit
 pub fn NSGestureRecognizer::other_mouse_up(Self, NSEvent) -> Unit
@@ -21034,6 +21037,7 @@ pub fn NSImage::static_class() -> @Objc2Runtime.Class?
 pub fn NSImage::superclass() -> @Objc2Runtime.Class
 pub fn NSImage::supports_secure_coding() -> Bool
 pub fn NSImage::symbol_configuration(Self) -> NSImageSymbolConfiguration
+pub fn[S : @Foundation.ToNSString] NSImage::system_symbol(S, description? : String, point_size? : Double) -> Self?
 pub fn NSImage::tap(Self, (Self) -> Unit) -> Self
 pub fn NSImage::tiff_representation(Self) -> @Foundation.NSData?
 pub fn NSImage::tiff_representation_using_compression(Self, NSTIFFCompression, factor~ : Double) -> @Foundation.NSData?
@@ -23114,6 +23118,7 @@ pub fn NSMagnificationGestureRecognizer::new() -> Self
 pub fn NSMagnificationGestureRecognizer::new_with_coder(@Foundation.NSCoder) -> Self?
 pub fn NSMagnificationGestureRecognizer::new_with_target(target? : @Foundation.NSObject, action? : @Objc2Runtime.Sel) -> Self
 pub fn NSMagnificationGestureRecognizer::not_equal(Self, Self) -> Bool
+pub fn NSMagnificationGestureRecognizer::on_magnify(Self, (Self) -> Unit) -> @Objc2Runtime.Subscription
 pub fn NSMagnificationGestureRecognizer::output(Self, &Logger) -> Unit
 pub fn NSMagnificationGestureRecognizer::resolve_class_method(@Objc2Runtime.Sel) -> Bool
 pub fn NSMagnificationGestureRecognizer::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
@@ -25922,6 +25927,7 @@ pub fn NSPanGestureRecognizer::new_with_coder(@Foundation.NSCoder) -> Self?
 pub fn NSPanGestureRecognizer::new_with_target(target? : @Foundation.NSObject, action? : @Objc2Runtime.Sel) -> Self
 pub fn NSPanGestureRecognizer::not_equal(Self, Self) -> Bool
 pub fn NSPanGestureRecognizer::number_of_touches_required(Self) -> Int64
+pub fn NSPanGestureRecognizer::on_pan(Self, (Self) -> Unit) -> @Objc2Runtime.Subscription
 pub fn NSPanGestureRecognizer::output(Self, &Logger) -> Unit
 pub fn NSPanGestureRecognizer::resolve_class_method(@Objc2Runtime.Sel) -> Bool
 pub fn NSPanGestureRecognizer::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
@@ -30063,6 +30069,7 @@ pub fn NSScrollView::on_background_color(@Objc2Runtime.ClassDecl, (Self) -> NSCo
 pub fn NSScrollView::on_border_type(@Objc2Runtime.ClassDecl, (Self) -> NSBorderType) -> @Objc2Runtime.ClassDecl
 pub fn NSScrollView::on_content_size(@Objc2Runtime.ClassDecl, (Self) -> @CoreFoundation.CGSize) -> @Objc2Runtime.ClassDecl
 pub fn NSScrollView::on_content_view(@Objc2Runtime.ClassDecl, (Self) -> NSClipView?) -> @Objc2Runtime.ClassDecl
+pub fn NSScrollView::on_did_scroll(Self, (Self) -> Unit) -> @Objc2Runtime.Subscription
 pub fn NSScrollView::on_document_cursor(@Objc2Runtime.ClassDecl, (Self) -> NSCursor?) -> @Objc2Runtime.ClassDecl
 pub fn NSScrollView::on_document_view(@Objc2Runtime.ClassDecl, (Self) -> NSView?) -> @Objc2Runtime.ClassDecl
 pub fn NSScrollView::on_document_visible_rect(@Objc2Runtime.ClassDecl, (Self) -> @CoreFoundation.CGRect) -> @Objc2Runtime.ClassDecl
@@ -44073,6 +44080,7 @@ pub fn NSView::fill_superview(Self) -> Unit
 pub fn NSView::first_baseline_anchor(Self) -> NSLayoutYAxisAnchor
 pub fn NSView::first_baseline_offset_from_top(Self) -> Double
 pub fn NSView::fitting_size(Self) -> @CoreFoundation.CGSize
+pub fn NSView::flipped_with_frame(@CoreFoundation.CGRect) -> Self
 pub fn NSView::focus_ring_mask_bounds(Self) -> @CoreFoundation.CGRect
 pub fn NSView::focus_ring_type(Self) -> NSFocusRingType
 pub fn NSView::focus_view() -> Self?

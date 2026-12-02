@@ -6,15 +6,15 @@
 ///   OBJC2_BENCH=1 moon test -p opraying/objc2/Objc2Runtime --target native -F "bench*"
 
 ///|
-extern "C" fn bench_clock_ns(clock : Int32) -> UInt64 = "clock_gettime_nsec_np"
+extern "C" fn bench_uptime_ns() -> UInt64 = "objc2_uptime_ns"
 
 ///|
 #borrow(name)
-extern "C" fn bench_getenv(name : Bytes) -> @Objc2Runtime.Ptr = "getenv"
+extern "C" fn bench_env_nonempty(name : Bytes) -> Bool = "objc2_env_nonempty"
 
 ///|
 fn bench_now() -> UInt64 {
-  bench_clock_ns(8) // CLOCK_UPTIME_RAW
+  bench_uptime_ns()
 }
 
 ///|
@@ -39,9 +39,7 @@ fn bench_case(
 
 ///|
 test "bench: runtime hot paths" {
-  let verbose = !@Objc2Runtime.ptr_is_null(
-    bench_getenv(@Objc2Runtime.cstring("OBJC2_BENCH")),
-  )
+  let verbose = bench_env_nonempty(b"OBJC2_BENCH")
   let n = if verbose { 200_000 } else { 2_000 }
   let nso = @Objc2Runtime.class_get(b"NSObject")
   let o = need(

@@ -6,11 +6,11 @@
 ///   OBJC2_BENCH=1 moon test -p opraying/objc2/Foundation --target native -F "bench*"
 
 ///|
-extern "C" fn bench_clock_ns(clock : Int32) -> UInt64 = "clock_gettime_nsec_np"
+extern "C" fn bench_uptime_ns() -> UInt64 = "objc2_uptime_ns"
 
 ///|
 #borrow(name)
-extern "C" fn bench_getenv(name : Bytes) -> @Objc2Runtime.Ptr = "getenv"
+extern "C" fn bench_env_nonempty(name : Bytes) -> Bool = "objc2_env_nonempty"
 
 ///|
 fn bench_case(
@@ -19,11 +19,11 @@ fn bench_case(
   n : Int32,
   f : () -> Unit,
 ) -> Unit {
-  let t0 = bench_clock_ns(8) // CLOCK_UPTIME_RAW
+  let t0 = bench_uptime_ns()
   for _ in 0..<n {
     f()
   }
-  let dt = bench_clock_ns(8) - t0
+  let dt = bench_uptime_ns() - t0
   if verbose {
     let per = dt.to_double() / n.to_double()
     let whole = per.to_int()
@@ -34,9 +34,7 @@ fn bench_case(
 
 ///|
 test "bench: typed collection iteration" {
-  let verbose = !@Objc2Runtime.ptr_is_null(
-    bench_getenv(@Objc2Runtime.cstring("OBJC2_BENCH")),
-  )
+  let verbose = bench_env_nonempty(b"OBJC2_BENCH")
   let n = if verbose { 2_000 } else { 20 }
   let items : Array[@Foundation.NSNumber] = []
   for i in 0..<1000 {

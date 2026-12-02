@@ -1367,6 +1367,7 @@ pub fn CVMetalTexture::equal(Self, Self) -> Bool
 pub fn CVMetalTexture::from_cftype(@Objc2Runtime.CFType) -> Self
 pub fn CVMetalTexture::from_ptr(@Objc2Runtime.Ptr) -> Self
 pub fn CVMetalTexture::is_flipped(Self) -> Bool
+pub fn CVMetalTexture::metal_texture(Self) -> @Metal.MTLTexture?
 pub fn CVMetalTexture::not_equal(Self, Self) -> Bool
 pub fn CVMetalTexture::texture(Self) -> @Metal.MTLTexture? raise @Objc2Runtime.CocoaError
 pub fn CVMetalTexture::try_from_cftype(@Objc2Runtime.CFType) -> Self?
@@ -1379,9 +1380,12 @@ pub fn CVMetalTextureCache::as_cftype(Self) -> @Objc2Runtime.CFType
 pub fn CVMetalTextureCache::as_ptr(Self) -> @Objc2Runtime.Ptr
 pub fn CVMetalTextureCache::equal(Self, Self) -> Bool
 pub fn CVMetalTextureCache::flush(Self, UInt64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CVMetalTextureCache::flush_unused(Self) -> Unit
 pub fn CVMetalTextureCache::from_cftype(@Objc2Runtime.CFType) -> Self
+pub fn CVMetalTextureCache::from_device(@Metal.MTLDevice) -> @Objc2Runtime.CFRetained[Self]?
 pub fn CVMetalTextureCache::from_ptr(@Objc2Runtime.Ptr) -> Self
 pub fn CVMetalTextureCache::not_equal(Self, Self) -> Bool
+pub fn CVMetalTextureCache::texture_from_pixel_buffer(Self, CVPixelBuffer, @Metal.MTLPixelFormat, Int32, Int32, plane? : Int32) -> @Objc2Runtime.CFRetained[CVMetalTexture]?
 pub fn CVMetalTextureCache::try_from_cftype(@Objc2Runtime.CFType) -> Self?
 pub impl Eq for CVMetalTextureCache
 pub impl @Objc2Runtime.IsCFType for CVMetalTextureCache
@@ -1489,6 +1493,7 @@ pub fn CVPixelBuffer::bytes_per_row_of_plane(Self, UInt64) -> UInt64
 pub fn CVPixelBuffer::copy_creation_attributes(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]?
 pub fn CVPixelBuffer::create_from_bytes_zero_copy(Int32, Int32, Bytes, pixel_format? : UInt32, offset? : Int32, bytes_per_row? : Int32) -> @Objc2Runtime.CFRetained[Self]?
 pub fn CVPixelBuffer::create_from_iosurface(@IOSurface.IOSurface) -> @Objc2Runtime.CFRetained[Self]?
+pub fn CVPixelBuffer::create_nv12(Int32, Int32, full_range? : Bool) -> @Objc2Runtime.CFRetained[Self]?
 pub fn CVPixelBuffer::data_size(Self) -> UInt64
 pub fn CVPixelBuffer::equal(Self, Self) -> Bool
 pub fn CVPixelBuffer::extended_pixels(Self) -> (UInt64, UInt64, UInt64, UInt64)
@@ -1498,12 +1503,14 @@ pub fn CVPixelBuffer::from_ptr(@Objc2Runtime.Ptr) -> Self
 pub fn CVPixelBuffer::height(Self) -> UInt64
 pub fn CVPixelBuffer::height_of_plane(Self, UInt64) -> UInt64
 pub fn CVPixelBuffer::io_surface(Self) -> @IOSurface.IOSurface raise @Objc2Runtime.CocoaError
+pub fn CVPixelBuffer::iosurface(Self) -> @IOSurface.IOSurface?
 pub fn CVPixelBuffer::is_compatible_with_attributes(Self, @CoreFoundation.CFDictionary?) -> Bool
 pub fn CVPixelBuffer::is_planar(Self) -> Bool
 pub fn CVPixelBuffer::lock_base_address(Self, @Objc2Runtime.Bitflags[CVPixelBufferLockFlags]) -> Unit raise @Objc2Runtime.StatusError
 pub fn CVPixelBuffer::not_equal(Self, Self) -> Bool
 pub fn CVPixelBuffer::pixel_format_type(Self) -> UInt32
 pub fn CVPixelBuffer::plane_count(Self) -> UInt64
+pub fn CVPixelBuffer::plane_size(Self, Int32) -> (Int32, Int32)
 pub fn CVPixelBuffer::read_rgba8(Self) -> (Int32, Int32, Bytes)?
 pub fn CVPixelBuffer::to_cgimage(Self, srgb? : Bool) -> @Objc2Runtime.CFRetained[@CoreGraphics.CGImage]?
 pub fn CVPixelBuffer::try_from_cftype(@Objc2Runtime.CFType) -> Self?
@@ -1511,6 +1518,7 @@ pub fn CVPixelBuffer::unlock_base_address(Self, @Objc2Runtime.Bitflags[CVPixelBu
 pub fn CVPixelBuffer::upload_rgba8(Self, Int32, Int32, Bytes, offset? : Int32, bytes_per_row? : Int32, dst_x? : Int32, dst_y? : Int32) -> Bool
 pub fn CVPixelBuffer::width(Self) -> UInt64
 pub fn CVPixelBuffer::width_of_plane(Self, UInt64) -> UInt64
+pub fn[T] CVPixelBuffer::with_locked_plane_raw(Self, plane? : Int32, read_only? : Bool, (@Objc2Runtime.Ptr, Int32, Int32, Int32) -> T raise?) -> T? raise?
 pub impl Eq for CVPixelBuffer
 pub impl @Objc2Runtime.IsCFType for CVPixelBuffer
 

@@ -12,22 +12,20 @@
 /// default CI runs a fast smoke-sized workload so `moon test` stays quick.
 
 ///|
-extern "C" fn stress_clock_ns(clock : Int32) -> UInt64 = "clock_gettime_nsec_np"
+extern "C" fn stress_uptime_ns() -> UInt64 = "objc2_uptime_ns"
 
 ///|
 #borrow(name)
-extern "C" fn stress_getenv(name : Bytes) -> @Objc2Runtime.Ptr = "getenv"
+extern "C" fn stress_env_nonempty(name : Bytes) -> Bool = "objc2_env_nonempty"
 
 ///|
 fn stress_high_load() -> Bool {
-  !@Objc2Runtime.ptr_is_null(
-    stress_getenv(@Objc2Runtime.cstring("OBJC2_STRESS")),
-  )
+  stress_env_nonempty(b"OBJC2_STRESS")
 }
 
 ///|
 fn stress_now_ns() -> UInt64 {
-  stress_clock_ns(8) // CLOCK_UPTIME_RAW
+  stress_uptime_ns()
 }
 
 ///|

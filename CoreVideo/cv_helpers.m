@@ -91,6 +91,32 @@ void *objc2_cv_texture_from_image(void *cache, void *image, int64_t pixelFormat,
 }
 
 MOONBIT_FFI_EXPORT
+void *objc2_cv_texture_from_image_plane(void *cache, void *image,
+                                        int64_t pixelFormat, int32_t width,
+                                        int32_t height, int32_t planeIndex) {
+  if (cache == NULL || image == NULL || width <= 0 || height <= 0 ||
+      planeIndex < 0) {
+    return NULL;
+  }
+  CVMetalTextureRef tex = NULL;
+  CVReturn status = CVMetalTextureCacheCreateTextureFromImage(
+      kCFAllocatorDefault, (CVMetalTextureCacheRef)cache,
+      (CVImageBufferRef)image, NULL, (MTLPixelFormat)pixelFormat,
+      (size_t)width, (size_t)height, (size_t)planeIndex, &tex);
+  if (status != kCVReturnSuccess) {
+    return NULL;
+  }
+  return (void *)tex;
+}
+
+MOONBIT_FFI_EXPORT
+void objc2_cv_cache_flush(void *cache) {
+  if (cache != NULL) {
+    CVMetalTextureCacheFlush((CVMetalTextureCacheRef)cache, 0);
+  }
+}
+
+MOONBIT_FFI_EXPORT
 void *objc2_cv_metal_texture_get_texture(void *cvTex) {
   if (cvTex == NULL) {
     return NULL;
@@ -162,6 +188,24 @@ void *objc2_cv_texture_from_image(void *cache, void *image, int64_t pixelFormat,
   (void)width;
   (void)height;
   return NULL;
+}
+
+MOONBIT_FFI_EXPORT
+void *objc2_cv_texture_from_image_plane(void *cache, void *image,
+                                        int64_t pixelFormat, int32_t width,
+                                        int32_t height, int32_t planeIndex) {
+  (void)cache;
+  (void)image;
+  (void)pixelFormat;
+  (void)width;
+  (void)height;
+  (void)planeIndex;
+  return NULL;
+}
+
+MOONBIT_FFI_EXPORT
+void objc2_cv_cache_flush(void *cache) {
+  (void)cache;
 }
 
 MOONBIT_FFI_EXPORT
@@ -492,4 +536,15 @@ void *objc2_cv_pixel_buffer_from_iosurface(void *surf) {
   (void)surf;
   return NULL;
 #endif
+}
+
+MOONBIT_FFI_EXPORT
+void *objc2_cv_pixel_buffer_create_nv12(int32_t width, int32_t height,
+                                        int32_t full_range) {
+  if (width <= 0 || height <= 0 || (width & 1) != 0 || (height & 1) != 0) {
+    return NULL;
+  }
+  OSType fmt = full_range ? kCVPixelFormatType_420YpCbCr8BiPlanarFullRange
+                          : kCVPixelFormatType_420YpCbCr8BiPlanarVideoRange;
+  return objc2_cv_pixel_buffer_create_fmt(width, height, (uint32_t)fmt);
 }

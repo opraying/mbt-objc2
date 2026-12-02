@@ -168,3 +168,55 @@ pub fn NSView::fill_superview(self : NSView) -> Unit {
 pub fn NSView::add_view(self : NSView, subview : &IsNSView) -> Unit {
   self.add_subview(subview.as_nsview())
 }
+
+///|
+let flipped_view_decl : Ref[@Objc2Runtime.ClassDecl?] = { val: None, }
+
+///|
+let flipped_clip_decl : Ref[@Objc2Runtime.ClassDecl?] = { val: None, }
+
+///|
+/// Allocate a top-left-origin (`isFlipped == true`) `NSView` with `frame`,
+/// reusing a single shared Objective-C subclass across all calls.
+pub fn NSView::flipped_with_frame(frame : @CoreFoundation.CGRect) -> NSView {
+  let decl = match flipped_view_decl.val {
+    Some(d) => d
+    None => {
+      let d = @Objc2Runtime.ClassDecl::deriving(
+          "Obc2AppKitFlippedView_\{@Objc2Runtime.image_id()}",
+          NSView::static_class(),
+        )
+        |> NSView::on_is_flipped(fn(_) { true })
+      flipped_view_decl.val = Some(d)
+      d
+    }
+  }
+  let v = match decl.instance() {
+    Some(obj) => NSView::from_object(obj)
+    None => NSView::with_frame(frame)
+  }
+  v.set_frame(frame)
+  v
+}
+
+///|
+/// Allocate a top-left-origin (`isFlipped == true`) `NSClipView` suitable for
+/// frame-driven `NSScrollView` content, reusing a single shared subclass.
+pub fn NSClipView::flipped() -> NSClipView {
+  let decl = match flipped_clip_decl.val {
+    Some(d) => d
+    None => {
+      let d = @Objc2Runtime.ClassDecl::deriving(
+          "Obc2AppKitFlippedClipView_\{@Objc2Runtime.image_id()}",
+          NSClipView::static_class(),
+        )
+        |> NSView::on_is_flipped(fn(_) { true })
+      flipped_clip_decl.val = Some(d)
+      d
+    }
+  }
+  match decl.instance() {
+    Some(obj) => NSClipView::from_object(obj)
+    None => NSClipView::alloc().init()
+  }
+}

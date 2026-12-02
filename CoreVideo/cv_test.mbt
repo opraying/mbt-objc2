@@ -637,3 +637,153 @@ test "Wave 22: CVPixelBuffer zero-copy bytes, upload_rgba8/read_rgba8, to_cgimag
     surf.release()
   }
 }
+
+///|
+suberror TestCvLockAbort {
+  AbortCvLock
+}
+
+///|
+test "Wave 3: typed IOSurface->CVPixelBuffer->CVMetalTextureCache (BGRA8 + bi-planar NV12) and planar lock" {
+  if @Objc2Runtime.target_os() is @Objc2Runtime.WatchOS {
+    return ()
+  }
+  // 1. IOSurface::lookup -> CVPixelBuffer::create_from_iosurface -> CVMetalTextureCache (BGRA8)
+  let surf = need(@IOSurface.IOSurface::create_bgra8(32, 16), "create_bgra8")
+  let looked = need(@IOSurface.IOSurface::lookup(surf.raw().id()), "lookup")
+  let bgra_pb = need(
+    @CoreVideo.CVPixelBuffer::create_from_iosurface(looked.raw()),
+    "create_from_iosurface",
+  )
+  assert_eq(bgra_pb.raw().plane_size(0), (32, 16))
+  assert_eq(bgra_pb.raw().plane_size(1), (0, 0))
+  let backing_surf = need(bgra_pb.raw().iosurface(), "iosurface")
+  assert_eq(backing_surf.id(), surf.raw().id())
+
+  match @CoreVideo.cv_default_metal_device() {
+    Some(dev) => {
+      let cache = need(
+        @CoreVideo.CVMetalTextureCache::from_device(dev),
+        "CVMetalTextureCache::from_device",
+      )
+      let cv_tex = need(
+        cache
+        .raw()
+        .texture_from_pixel_buffer(
+          bgra_pb.raw(),
+          @Metal.MTLPixelFormat::bgra8_unorm(),
+          32,
+          16,
+          plane=0,
+        ),
+        "texture_from_pixel_buffer bgra",
+      )
+      let mtl_tex = need(cv_tex.raw().metal_texture(), "metal_texture bgra")
+      assert_eq(mtl_tex.width(), 32UL)
+      assert_eq(mtl_tex.height(), 16UL)
+      cv_tex.release()
+
+      // 2. Bi-planar NV12 ('420v') zero-copy Metal import: plane 0 (R8Unorm 64x64) + plane 1 (RG8Unorm 32x32)
+      let nv12 = need(
+        @CoreVideo.CVPixelBuffer::create_nv12(64, 64),
+        "create_nv12",
+      )
+      assert_true(nv12.raw().is_planar())
+      assert_eq(nv12.raw().plane_count(), 2UL)
+      assert_eq(nv12.raw().plane_size(0), (64, 64))
+      assert_eq(nv12.raw().plane_size(1), (32, 32))
+      assert_eq(nv12.raw().plane_size(2), (0, 0))
+
+      // Write Y and CbCr test bytes through with_locked_plane_raw.
+      let y_ok = need(
+        nv12
+        .raw()
+        .with_locked_plane_raw(plane=0, read_only=false, (ptr, w, h, bpr) => {
+          assert_eq(w, 64)
+          assert_eq(h, 64)
+          assert_true(bpr >= 64)
+          ptr.write_bytes_view(b"\x10\x20\x30\x40"[:])
+          true
+        }),
+        "lock plane 0",
+      )
+      assert_true(y_ok)
+      let uv_ok = need(
+        nv12
+        .raw()
+        .with_locked_plane_raw(plane=1, read_only=false, (ptr, w, h, bpr) => {
+          assert_eq(w, 32)
+          assert_eq(h, 32)
+          assert_true(bpr >= 64)
+          ptr.write_bytes_view(b"\x80\x80"[:])
+          true
+        }),
+        "lock plane 1",
+      )
+      assert_true(uv_ok)
+
+      let y_cv = need(
+        cache
+        .raw()
+        .texture_from_pixel_buffer(
+          nv12.raw(),
+          @Metal.MTLPixelFormat::r8_unorm(),
+          64,
+          64,
+          plane=0,
+        ),
+        "nv12 plane 0",
+      )
+      let uv_cv = need(
+        cache
+        .raw()
+        .texture_from_pixel_buffer(
+          nv12.raw(),
+          @Metal.MTLPixelFormat::rg8_unorm(),
+          32,
+          32,
+          plane=1,
+        ),
+        "nv12 plane 1",
+      )
+      let y_mtl = need(y_cv.raw().metal_texture(), "y_mtl")
+      let uv_mtl = need(uv_cv.raw().metal_texture(), "uv_mtl")
+      assert_eq(y_mtl.width(), 64UL)
+      assert_eq(y_mtl.height(), 64UL)
+      assert_eq(uv_mtl.width(), 32UL)
+      assert_eq(uv_mtl.height(), 32UL)
+      uv_cv.release()
+      y_cv.release()
+      cache.raw().flush_unused()
+      cache.release()
+
+      // 3. Early-raise unlock guarantee on with_locked_plane_raw.
+      let mut raised = false
+      try {
+        let _ : Int32? = nv12
+          .raw()
+          .with_locked_plane_raw(plane=0, read_only=true, (_, _, _, _) => {
+            raise TestCvLockAbort::AbortCvLock
+          })
+        ()
+      } catch {
+        TestCvLockAbort::AbortCvLock => raised = true
+      }
+      assert_true(raised)
+      let y_bytes = need(
+        nv12
+        .raw()
+        .with_locked_plane_raw(plane=0, read_only=true, (ptr, _, _, _) => {
+          ptr.read_bytes(4)
+        }),
+        "read y after raise",
+      )
+      assert_eq(y_bytes, b"\x10\x20\x30\x40")
+      nv12.release()
+    }
+    None => ()
+  }
+  bgra_pb.release()
+  looked.release()
+  surf.release()
+}

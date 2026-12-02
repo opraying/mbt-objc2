@@ -1581,3 +1581,138 @@ test "IsNSView trait object helpers: NSWindow::set_view and NSView::add_view" {
   // Note: AppKit restores a default contentView when setContentView(nil) is called.
   ignore(win.content_view())
 }
+
+///|
+test "Wave 3: NSView::flipped_with_frame, NSClipView::flipped, NSImage::system_symbol, gesture & scroll subscriptions" {
+  ignore(@AppKit.ns_app())
+
+  // Flipped NSView & NSClipView share a single ObjC subclass across instances
+  let fv1 = @AppKit.NSView::flipped_with_frame(
+    @CoreFoundation.CGRect::new(10.0, 20.0, 120.0, 80.0),
+  )
+  let fv2 = @AppKit.NSView::flipped_with_frame(
+    @CoreFoundation.CGRect::new(0.0, 0.0, 60.0, 40.0),
+  )
+  assert_true(fv1.is_flipped())
+  assert_true(fv2.is_flipped())
+  assert_eq(fv1.frame_rect(), (10.0, 20.0, 120.0, 80.0))
+  assert_true(
+    @Objc2Runtime.object_is_equal(
+      need(
+        @Objc2Runtime.msg_send_id_object(
+          fv1.as_object(),
+          @Objc2Runtime.sel_register(b"class"),
+          @Objc2Runtime.Other,
+        ),
+        "fv1 class",
+      ),
+      need(
+        @Objc2Runtime.msg_send_id_object(
+          fv2.as_object(),
+          @Objc2Runtime.sel_register(b"class"),
+          @Objc2Runtime.Other,
+        ),
+        "fv2 class",
+      ),
+    ),
+  )
+
+  let clip1 = @AppKit.NSClipView::flipped()
+  let clip2 = @AppKit.NSClipView::flipped()
+  assert_true(clip1.as_nsview().is_flipped())
+  assert_true(
+    @Objc2Runtime.object_is_equal(
+      need(
+        @Objc2Runtime.msg_send_id_object(
+          clip1.as_object(),
+          @Objc2Runtime.sel_register(b"class"),
+          @Objc2Runtime.Other,
+        ),
+        "clip1 class",
+      ),
+      need(
+        @Objc2Runtime.msg_send_id_object(
+          clip2.as_object(),
+          @Objc2Runtime.sel_register(b"class"),
+          @Objc2Runtime.Other,
+        ),
+        "clip2 class",
+      ),
+    ),
+  )
+
+  // SF Symbol helper
+  let sym = @AppKit.NSImage::system_symbol("star.fill", point_size=14.0)
+  assert_true(sym is Some(_))
+  assert_true(
+    @AppKit.NSImage::system_symbol("nonexistent.symbol.objc2.xyz") is None,
+  )
+
+  // NSGestureRecognizer::on_action + typed wrappers share ONE target class with independent closures
+  let pan1 = @AppKit.NSPanGestureRecognizer::new()
+  let pan2 = @AppKit.NSPanGestureRecognizer::new()
+  let hits : Array[String] = []
+  let s1 = pan1.on_pan(fn(_p) { hits.push("pan1") })
+  let s2 = pan2.on_pan(fn(_p) { hits.push("pan2") })
+  let t1 = need(pan1.as_nsgesturerecognizer().target(), "pan1 target")
+  let t2 = need(pan2.as_nsgesturerecognizer().target(), "pan2 target")
+  assert_true(
+    @Objc2Runtime.object_is_equal(
+      need(
+        @Objc2Runtime.msg_send_id_object(
+          t1.as_object(),
+          @Objc2Runtime.sel_register(b"class"),
+          @Objc2Runtime.Other,
+        ),
+        "t1 class",
+      ),
+      need(
+        @Objc2Runtime.msg_send_id_object(
+          t2.as_object(),
+          @Objc2Runtime.sel_register(b"class"),
+          @Objc2Runtime.Other,
+        ),
+        "t2 class",
+      ),
+    ),
+  )
+  let inv_sel = @Objc2Runtime.sel_register(b"invokeAction:")
+  @Objc2Runtime.msg_send_void_id(t1.as_object(), inv_sel, pan1.as_object())
+  @Objc2Runtime.msg_send_void_id(t2.as_object(), inv_sel, pan2.as_object())
+  assert_eq(hits, ["pan1", "pan2"])
+  s1.cancel()
+  assert_true(pan1.as_nsgesturerecognizer().target() is None)
+  s2.cancel()
+
+  let click = @AppKit.NSClickGestureRecognizer::new()
+  let csub = click.on_click(fn(_c) { hits.push("click") })
+  let ct = need(click.as_nsgesturerecognizer().target(), "click target")
+  @Objc2Runtime.msg_send_void_id(ct.as_object(), inv_sel, click.as_object())
+  assert_eq(hits, ["pan1", "pan2", "click"])
+  csub.cancel()
+
+  let mag = @AppKit.NSMagnificationGestureRecognizer::new()
+  let msub = mag.on_magnify(fn(_m) { () })
+  assert_true(msub.is_active())
+  msub.cancel()
+
+  // NSScrollView::on_did_scroll fires on bounds change and stops after cancel
+  let sv = @AppKit.NSScrollView::alloc().init_with_frame(
+    @CoreFoundation.CGRect::new(0.0, 0.0, 200.0, 100.0),
+  )
+  sv.set_content_view(clip1)
+  let doc = @AppKit.NSView::flipped_with_frame(
+    @CoreFoundation.CGRect::new(0.0, 0.0, 200.0, 600.0),
+  )
+  sv.set_document_view(Some(doc))
+  let scroll_ys : Array[Double] = []
+  let sv_sub = sv.on_did_scroll(fn(s) {
+    scroll_ys.push(s.content_view().as_nsview().bounds().origin.y)
+  })
+  clip1.scroll_to_point(@CoreFoundation.CGPoint::new(0.0, 75.0))
+  assert_true(scroll_ys.length() >= 1)
+  let count_before_cancel = scroll_ys.length()
+  sv_sub.cancel()
+  clip1.scroll_to_point(@CoreFoundation.CGPoint::new(0.0, 150.0))
+  assert_eq(scroll_ys.length(), count_before_cancel)
+}

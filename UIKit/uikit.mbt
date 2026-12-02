@@ -546,20 +546,25 @@ pub fn UIControl::on_event(
   events : @Objc2Runtime.Bitflags[UIControlEvents],
   handler : (UIControl) -> Unit,
 ) -> @Objc2Runtime.Subscription {
+  guard is_uikit_available() else { return @Objc2Runtime.Subscription::empty() }
   let weak_self = @Objc2Runtime.WeakRef::new(self)
+  let active : Ref[Bool] = { val: true, }
   let action = UIAction::action_with_handler(fn(_action) {
-    match weak_self.get() {
-      Some(ctrl) => handler(ctrl)
-      None => ()
+    if active.val {
+      match weak_self.get() {
+        Some(ctrl) => handler(ctrl)
+        None => ()
+      }
     }
   })
+  let action_id = action.identifier()
   self.add_action(action, for_control_events=events)
-  let weak_action = @Objc2Runtime.WeakRef::new(action)
   @Objc2Runtime.Subscription::new(fn() {
-    match (weak_self.get(), weak_action.get()) {
-      (Some(ctrl), Some(act)) =>
-        ctrl.remove_action(act, for_control_events=events)
-      _ => ()
+    active.val = false
+    match weak_self.get() {
+      Some(ctrl) =>
+        ctrl.remove_action_for_identifier(action_id, for_control_events=events)
+      None => ()
     }
   })
 }
@@ -947,6 +952,233 @@ pub fn UIView::on_display_frame(
           Some(l) => {
             link_slot.val = None
             l.invalidate()
+          }
+          None => ()
+        }
+      })
+    }
+  }
+}
+
+///|
+let uikit_gesture_assoc_seq : Ref[Int64] = { val: 0x4F42325549475200L, }
+
+///|
+fn next_uikit_gesture_assoc_key() -> @Objc2Runtime.Ptr {
+  uikit_gesture_assoc_seq.val += 1L
+  @Objc2Runtime.Ptr::from_addr(uikit_gesture_assoc_seq.val)
+}
+
+///|
+fn uikit_scroll_delegate_assoc_key() -> @Objc2Runtime.Ptr {
+  @Objc2Runtime.Ptr::from_addr(0x4F42325549535601L)
+}
+
+///|
+/// `-[UIGestureRecognizer state]` (restores the getter skipped due to the
+/// duplicate readwrite redeclaration in `UIGestureRecognizerSubclass.h`).
+/// Returns `UIGestureRecognizerState::possible()` on macOS without UIKit.
+pub fn UIGestureRecognizer::state(
+  self : UIGestureRecognizer,
+) -> UIGestureRecognizerState {
+  guard is_uikit_available() else {
+    return UIGestureRecognizerState::possible()
+  }
+  UIGestureRecognizerState::from_raw(
+    @Objc2Runtime.msg_send_i64(
+      self.as_object(),
+      @Objc2Runtime.sel_register(b"state"),
+    ),
+  )
+}
+
+///|
+/// Load an SF Symbol via `[UIImage systemImageNamed:]`, optionally applying
+/// a point-size `UIImageSymbolConfiguration` and `alwaysTemplate` rendering.
+/// Returns `None` on macOS without UIKit or if the symbol does not exist.
+pub fn[S : @Foundation.ToNSString] UIImage::system_symbol(
+  name : S,
+  point_size~ : Double = 0.0,
+  always_template~ : Bool = false,
+) -> UIImage? {
+  guard is_uikit_available() else { return None }
+  match UIImage::system_image_named(name) {
+    None => None
+    Some(base) => {
+      let sized = if point_size > 0.0 {
+        let cfg = UIImageSymbolConfiguration::configuration_with_point_size(
+          point_size,
+        )
+        base.image_by_applying_symbol_configuration(cfg).unwrap_or(base)
+      } else {
+        base
+      }
+      if always_template {
+        Some(
+          sized.image_with_rendering_mode(
+            UIImageRenderingMode::always_template(),
+          ),
+        )
+      } else {
+        Some(sized)
+      }
+    }
+  }
+}
+
+///|
+/// Register a closure action on `self` using a single shared Objective-C
+/// target class (zero per-recognizer `objc_registerClassPair` growth) and
+/// unique associated-object retention so multiple handlers can coexist.
+/// `Subscription::cancel()` removes the target/action and clears the closure.
+pub fn UIGestureRecognizer::on_action(
+  self : UIGestureRecognizer,
+  handler : (UIGestureRecognizer) -> Unit,
+) -> @Objc2Runtime.Subscription {
+  guard is_uikit_available() else { return @Objc2Runtime.Subscription::empty() }
+  let weak_self = @Objc2Runtime.WeakRef::new(self)
+  let target_opt = @Objc2Runtime.ClassDecl::new(
+      "Obc2UIKitGestureTarget_\{@Objc2Runtime.image_id()}",
+    )
+    .action("onGesture:", fn(_me, sender) {
+      match sender {
+        Some(obj) => handler(UIGestureRecognizer::from_object(obj))
+        None =>
+          match weak_self.get() {
+            Some(gr) => handler(gr)
+            None => ()
+          }
+      }
+    })
+    .instance()
+  match target_opt {
+    None => @Objc2Runtime.Subscription::empty()
+    Some(target_obj) => {
+      let sel = @Objc2Runtime.sel_register(b"onGesture:")
+      let key = next_uikit_gesture_assoc_key()
+      @Objc2Runtime.set_associated_object(
+        self,
+        key,
+        Some(target_obj),
+        @Objc2Runtime.RetainNonatomic,
+      )
+      self.add_target(@Foundation.NSObject::from_object(target_obj), action=sel)
+      let weak_target = @Objc2Runtime.WeakRef::new(target_obj)
+      @Objc2Runtime.Subscription::new(fn() {
+        match weak_self.get() {
+          Some(gr) => {
+            match weak_target.get() {
+              Some(t) =>
+                gr.remove_target(
+                  target=@Foundation.NSObject::from_object(t),
+                  action=sel,
+                )
+              None => ()
+            }
+            @Objc2Runtime.set_associated_object(
+              gr,
+              key,
+              None,
+              @Objc2Runtime.RetainNonatomic,
+            )
+          }
+          None => ()
+        }
+      })
+    }
+  }
+}
+
+///|
+/// Register a typed tap handler on `self`.
+pub fn UITapGestureRecognizer::on_tap(
+  self : UITapGestureRecognizer,
+  handler : (UITapGestureRecognizer) -> Unit,
+) -> @Objc2Runtime.Subscription {
+  self
+  .as_uigesturerecognizer()
+  .on_action(fn(gr) {
+    handler(UITapGestureRecognizer::from_object(gr.as_object()))
+  })
+}
+
+///|
+/// Register a typed pan handler on `self`.
+pub fn UIPanGestureRecognizer::on_pan(
+  self : UIPanGestureRecognizer,
+  handler : (UIPanGestureRecognizer) -> Unit,
+) -> @Objc2Runtime.Subscription {
+  self
+  .as_uigesturerecognizer()
+  .on_action(fn(gr) {
+    handler(UIPanGestureRecognizer::from_object(gr.as_object()))
+  })
+}
+
+///|
+/// Register a typed long-press handler on `self`.
+pub fn UILongPressGestureRecognizer::on_long_press(
+  self : UILongPressGestureRecognizer,
+  handler : (UILongPressGestureRecognizer) -> Unit,
+) -> @Objc2Runtime.Subscription {
+  self
+  .as_uigesturerecognizer()
+  .on_action(fn(gr) {
+    handler(UILongPressGestureRecognizer::from_object(gr.as_object()))
+  })
+}
+
+///|
+/// Register a typed pinch handler on `self`.
+pub fn UIPinchGestureRecognizer::on_pinch(
+  self : UIPinchGestureRecognizer,
+  handler : (UIPinchGestureRecognizer) -> Unit,
+) -> @Objc2Runtime.Subscription {
+  self
+  .as_uigesturerecognizer()
+  .on_action(fn(gr) {
+    handler(UIPinchGestureRecognizer::from_object(gr.as_object()))
+  })
+}
+
+///|
+/// Subscribe to `scrollViewDidScroll:` on `self` via a single shared
+/// `UIScrollViewDelegate` class (zero per-scroll-view class registration).
+/// `Subscription::cancel()` clears `delegate` and releases the closure.
+pub fn UIScrollView::on_did_scroll(
+  self : UIScrollView,
+  handler : (UIScrollView) -> Unit,
+) -> @Objc2Runtime.Subscription {
+  guard is_uikit_available() else { return @Objc2Runtime.Subscription::empty() }
+  let weak_self = @Objc2Runtime.WeakRef::new(self)
+  let del_opt = @Objc2Runtime.ClassDecl::new(
+      "Obc2UIKitScrollDelegate_\{@Objc2Runtime.image_id()}",
+    )
+    |> UIScrollViewDelegate::on_scroll_view_did_scroll(fn(_me, sv) {
+      handler(sv)
+    })
+    |> @Objc2Runtime.ClassDecl::instance()
+  match del_opt {
+    None => @Objc2Runtime.Subscription::empty()
+    Some(del_obj) => {
+      let key = uikit_scroll_delegate_assoc_key()
+      @Objc2Runtime.set_associated_object(
+        self,
+        key,
+        Some(del_obj),
+        @Objc2Runtime.RetainNonatomic,
+      )
+      self.set_delegate(Some(UIScrollViewDelegate::from_object(del_obj)))
+      @Objc2Runtime.Subscription::new(fn() {
+        match weak_self.get() {
+          Some(sv) => {
+            sv.set_delegate(None)
+            @Objc2Runtime.set_associated_object(
+              sv,
+              key,
+              None,
+              @Objc2Runtime.RetainNonatomic,
+            )
           }
           None => ()
         }

@@ -112,14 +112,32 @@ for pkg in "${PKGS[@]}"; do
   rel_pkg="${pkg#opraying/objc2/}"
   rel_pkg="${rel_pkg#objc2/}"
   echo "==> Building ${pkg} for ${SIM_TARGET} (${TARGET_DIR})"
-  moon test --build-only -p "${pkg}" --target native --target-dir "${TARGET_DIR}"
+  build_out="$(moon test --build-only -p "${pkg}" --target native --target-dir "${TARGET_DIR}")"
+  printf '%s\n' "${build_out}"
 
-  # moon lays test artifacts out under the full package path
-  # (`test/opraying/objc2/Foundation`); older moon used `test/Foundation`. Prefer the
-  # full path so a stale tree from an older moon is never run.
-  pkg_test_dir="${REPO_ROOT}/${TARGET_DIR}/native/debug/test/${pkg}"
-  if [[ ! -d "${pkg_test_dir}" ]]; then
+  # Resolve the exact artifact directory emitted by `moon test --build-only`
+  # so a stale tree from an older `moon` layout is never executed.
+  pkg_test_dir="$(python3 - "${build_out}" <<'PY'
+import json, os, sys
+for line in reversed(sys.argv[1].splitlines()):
+    line = line.strip()
+    if not line.startswith("{"):
+        continue
+    try:
+        obj = json.loads(line)
+    except ValueError:
+        continue
+    paths = obj.get("artifacts_path")
+    if isinstance(paths, list) and paths:
+        print(os.path.dirname(paths[0]))
+        break
+PY
+)"
+  if [[ -z "${pkg_test_dir}" || ! -d "${pkg_test_dir}" ]]; then
     pkg_test_dir="${REPO_ROOT}/${TARGET_DIR}/native/debug/test/${rel_pkg}"
+  fi
+  if [[ ! -d "${pkg_test_dir}" ]]; then
+    pkg_test_dir="${REPO_ROOT}/${TARGET_DIR}/native/debug/test/${pkg}"
   fi
   ran_suite=0
   for kind in internal whitebox blackbox; do

@@ -191,6 +191,34 @@ pub fn NSImage::from_bytes(data : Bytes) -> NSImage? {
 }
 
 ///|
+/// Load an SF Symbol via `[NSImage imageWithSystemSymbolName:accessibilityDescription:]`,
+/// optionally applying a point-size `NSImageSymbolConfiguration`.
+pub fn[S : @Foundation.ToNSString] NSImage::system_symbol(
+  name : S,
+  description? : String,
+  point_size~ : Double = 0.0,
+) -> NSImage? {
+  let desc = description.map(fn(s) { @Foundation.NSString::of(s) })
+  match
+    NSImage::image_with_system_symbol_name(
+      name,
+      accessibility_description?=desc,
+    ) {
+    None => None
+    Some(base) =>
+      if point_size > 0.0 {
+        let cfg = NSImageSymbolConfiguration::configuration_with_point_size(
+          point_size,
+          weight=0.0,
+        )
+        Some(base.image_with_symbol_configuration(cfg).unwrap_or(base))
+      } else {
+        Some(base)
+      }
+  }
+}
+
+///|
 /// `[NSTextField labelWithString:]` from a MoonBit `String`.
 pub fn NSTextField::label(text : String) -> NSTextField {
   NSTextField::label_with_string(text)

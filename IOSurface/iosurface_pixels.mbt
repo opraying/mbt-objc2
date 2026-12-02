@@ -117,9 +117,33 @@ pub fn IOSurface::read_pixels(
 }
 
 ///|
+/// Look up a live `IOSurface` by its global `IOSurfaceID` (`IOSurfaceLookup`),
+/// adopting the `+1` `CF_RETURNS_RETAINED` reference into `CFRetained[IOSurface]`.
+/// Returns `None` if `csid == 0` or the surface no longer exists.
+pub fn IOSurface::lookup(csid : UInt32) -> @Objc2Runtime.CFRetained[IOSurface]? {
+  if csid == 0U {
+    return None
+  }
+  adopt_iosurface_retained(io_surface_lookup(csid))
+}
+
+///|
+/// Look up a live `IOSurface` from a Mach port (`IOSurfaceLookupFromMachPort`),
+/// adopting the `+1` `CF_RETURNS_RETAINED` reference into `CFRetained[IOSurface]`.
+/// Returns `None` if `port == 0` or the lookup fails.
+pub fn IOSurface::lookup_from_mach_port(
+  port : UInt32,
+) -> @Objc2Runtime.CFRetained[IOSurface]? {
+  if port == 0U {
+    return None
+  }
+  adopt_iosurface_retained(io_surface_lookup_from_mach_port(port))
+}
+
+///|
 /// Lock `self` for CPU access, pass `(base_address, width, height, bytes_per_row)`
-/// to `f`, and guarantee `io_surface_unlock` on return (even if `f` skips or
-/// completes early). Returns `None` if locking fails.
+/// to `f`, and guarantee `io_surface_unlock` + `keep_alive(self)` on return.
+/// Returns `None` if locking fails.
 pub fn[T] IOSurface::with_locked_bytes(
   self : IOSurface,
   read_only~ : Bool = false,
@@ -133,11 +157,61 @@ pub fn[T] IOSurface::with_locked_bytes(
   if io_surface_lock_status(self, opts, None) != 0 {
     return None
   }
+  defer ignore(io_surface_unlock_status(self, opts, None))
   let base = self.base_address()
   let w = self.width().to_int()
   let h = self.height().to_int()
   let bpr = self.bytes_per_row().to_int()
-  let res = f(base, w, h, bpr)
-  ignore(io_surface_unlock_status(self, opts, None))
-  Some(res)
+  Some(f(base, w, h, bpr))
+}
+
+///|
+/// Lock `self` for CPU access on `plane` (0 for single-plane surfaces or
+/// `0 ..< self.plane_count()` for multi-plane surfaces such as NV12), pass
+/// `(base_address, width, height, bytes_per_row)` to `f`, and guarantee
+/// `io_surface_unlock` + `keep_alive(self)` via `defer` even if `f` raises.
+/// Returns `None` when `plane` is out of range or locking fails.
+pub fn[T] IOSurface::with_locked_plane_raw(
+  self : IOSurface,
+  plane~ : Int32 = 0,
+  read_only~ : Bool = false,
+  f : (@Objc2Runtime.Ptr, Int32, Int32, Int32) -> T raise?,
+) -> T? raise? {
+  if plane < 0 {
+    return None
+  }
+  let planes = self.plane_count()
+  if planes > 0UL {
+    if plane.to_uint64() >= planes {
+      return None
+    }
+  } else if plane != 0 {
+    return None
+  }
+  let opts = if read_only {
+    IOSurfaceLockOptions::read_only()
+  } else {
+    @Objc2Runtime.Bitflags::empty()
+  }
+  if io_surface_lock_status(self, opts, None) != 0 {
+    return None
+  }
+  defer ignore(io_surface_unlock_status(self, opts, None))
+  let (base, w, h, bpr) = if planes > 0UL {
+    let idx = plane.to_uint64()
+    (
+      self.base_address_of_plane(idx),
+      self.width_of_plane(idx).to_int(),
+      self.height_of_plane(idx).to_int(),
+      self.bytes_per_row_of_plane(idx).to_int(),
+    )
+  } else {
+    (
+      self.base_address(),
+      self.width().to_int(),
+      self.height().to_int(),
+      self.bytes_per_row().to_int(),
+    )
+  }
+  Some(f(base, w, h, bpr))
 }

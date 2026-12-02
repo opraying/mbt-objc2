@@ -26416,6 +26416,7 @@ pub fn UIGestureRecognizer::new_with_coder(@Foundation.NSCoder) -> Self?
 pub fn UIGestureRecognizer::new_with_target(target? : @Foundation.NSObject, action? : @Objc2Runtime.Sel) -> Self
 pub fn UIGestureRecognizer::not_equal(Self, Self) -> Bool
 pub fn UIGestureRecognizer::number_of_touches(Self) -> UInt64
+pub fn UIGestureRecognizer::on_action(Self, (Self) -> Unit) -> @Objc2Runtime.Subscription
 pub fn UIGestureRecognizer::on_add_target(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSObject, @Objc2Runtime.Sel) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn UIGestureRecognizer::on_allowed_press_types(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSArray?) -> @Objc2Runtime.ClassDecl
 pub fn UIGestureRecognizer::on_allowed_touch_types(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSArray?) -> @Objc2Runtime.ClassDecl
@@ -26486,6 +26487,7 @@ pub fn UIGestureRecognizer::set_version(Int64) -> Unit
 pub fn UIGestureRecognizer::should_be_required_to_fail_by_gesture_recognizer(Self, Self) -> Bool
 pub fn UIGestureRecognizer::should_receive_event(Self, UIEvent) -> Bool
 pub fn UIGestureRecognizer::should_require_failure_of_gesture_recognizer(Self, Self) -> Bool
+pub fn UIGestureRecognizer::state(Self) -> UIGestureRecognizerState
 pub fn UIGestureRecognizer::static_class() -> @Objc2Runtime.Class?
 pub fn UIGestureRecognizer::subclass(String) -> @Objc2Runtime.ClassDecl
 pub fn UIGestureRecognizer::superclass() -> @Objc2Runtime.Class
@@ -28142,6 +28144,7 @@ pub fn[S : @Foundation.ToNSString] UIImage::system_image_named(S) -> Self?
 pub fn[S : @Foundation.ToNSString] UIImage::system_image_named_compatible_with_trait_collection(S, trait_collection? : UITraitCollection) -> Self?
 pub fn[S : @Foundation.ToNSString] UIImage::system_image_named_variable_value(S, Double, with_configuration? : UIImageConfiguration) -> Self?
 pub fn[S : @Foundation.ToNSString] UIImage::system_image_named_with_configuration(S, configuration? : UIImageConfiguration) -> Self?
+pub fn[S : @Foundation.ToNSString] UIImage::system_symbol(S, point_size? : Double, always_template? : Bool) -> Self?
 pub fn UIImage::tap(Self, (Self) -> Unit) -> Self
 pub fn UIImage::to_string(Self) -> String
 pub fn UIImage::top_cap_height(Self) -> Int64
@@ -31654,6 +31657,7 @@ pub fn UILongPressGestureRecognizer::new_with_target(target? : @Foundation.NSObj
 pub fn UILongPressGestureRecognizer::not_equal(Self, Self) -> Bool
 pub fn UILongPressGestureRecognizer::number_of_taps_required(Self) -> UInt64
 pub fn UILongPressGestureRecognizer::number_of_touches_required(Self) -> UInt64
+pub fn UILongPressGestureRecognizer::on_long_press(Self, (Self) -> Unit) -> @Objc2Runtime.Subscription
 pub fn UILongPressGestureRecognizer::output(Self, &Logger) -> Unit
 pub fn UILongPressGestureRecognizer::resolve_class_method(@Objc2Runtime.Sel) -> Bool
 pub fn UILongPressGestureRecognizer::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
@@ -35635,6 +35639,7 @@ pub fn UIPanGestureRecognizer::new() -> Self
 pub fn UIPanGestureRecognizer::new_with_coder(@Foundation.NSCoder) -> Self?
 pub fn UIPanGestureRecognizer::new_with_target(target? : @Foundation.NSObject, action? : @Objc2Runtime.Sel) -> Self
 pub fn UIPanGestureRecognizer::not_equal(Self, Self) -> Bool
+pub fn UIPanGestureRecognizer::on_pan(Self, (Self) -> Unit) -> @Objc2Runtime.Subscription
 pub fn UIPanGestureRecognizer::output(Self, &Logger) -> Unit
 pub fn UIPanGestureRecognizer::resolve_class_method(@Objc2Runtime.Sel) -> Bool
 pub fn UIPanGestureRecognizer::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
@@ -36891,6 +36896,7 @@ pub fn UIPinchGestureRecognizer::new() -> Self
 pub fn UIPinchGestureRecognizer::new_with_coder(@Foundation.NSCoder) -> Self?
 pub fn UIPinchGestureRecognizer::new_with_target(target? : @Foundation.NSObject, action? : @Objc2Runtime.Sel) -> Self
 pub fn UIPinchGestureRecognizer::not_equal(Self, Self) -> Bool
+pub fn UIPinchGestureRecognizer::on_pinch(Self, (Self) -> Unit) -> @Objc2Runtime.Subscription
 pub fn UIPinchGestureRecognizer::output(Self, &Logger) -> Unit
 pub fn UIPinchGestureRecognizer::resolve_class_method(@Objc2Runtime.Sel) -> Bool
 pub fn UIPinchGestureRecognizer::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
@@ -42276,6 +42282,7 @@ pub fn UIScrollView::on_content_size(@Objc2Runtime.ClassDecl, (Self) -> @CoreFou
 pub fn UIScrollView::on_deceleration_rate(@Objc2Runtime.ClassDecl, (Self) -> Double) -> @Objc2Runtime.ClassDecl
 pub fn UIScrollView::on_delays_content_touches(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
 pub fn UIScrollView::on_delegate(@Objc2Runtime.ClassDecl, (Self) -> UIScrollViewDelegate?) -> @Objc2Runtime.ClassDecl
+pub fn UIScrollView::on_did_scroll(Self, (Self) -> Unit) -> @Objc2Runtime.Subscription
 pub fn UIScrollView::on_directional_press_gesture_recognizer(@Objc2Runtime.ClassDecl, (Self) -> UIGestureRecognizer?) -> @Objc2Runtime.ClassDecl
 pub fn UIScrollView::on_flash_scroll_indicators(@Objc2Runtime.ClassDecl, (Self) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn UIScrollView::on_frame_layout_guide(@Objc2Runtime.ClassDecl, (Self) -> UILayoutGuide?) -> @Objc2Runtime.ClassDecl
@@ -50875,6 +50882,7 @@ pub fn UITapGestureRecognizer::new_with_target(target? : @Foundation.NSObject, a
 pub fn UITapGestureRecognizer::not_equal(Self, Self) -> Bool
 pub fn UITapGestureRecognizer::number_of_taps_required(Self) -> UInt64
 pub fn UITapGestureRecognizer::number_of_touches_required(Self) -> UInt64
+pub fn UITapGestureRecognizer::on_tap(Self, (Self) -> Unit) -> @Objc2Runtime.Subscription
 pub fn UITapGestureRecognizer::output(Self, &Logger) -> Unit
 pub fn UITapGestureRecognizer::resolve_class_method(@Objc2Runtime.Sel) -> Bool
 pub fn UITapGestureRecognizer::resolve_instance_method(@Objc2Runtime.Sel) -> Bool

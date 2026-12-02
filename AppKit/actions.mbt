@@ -300,3 +300,122 @@ pub fn NSTextView::set_selection_range(
   let text_len = self.as_nstext().string().length()
   self.set_selected_range(clamp_selection_nsrange(start, len, text_len))
 }
+
+///|
+/// Register a closure action on `self` using the shared `Obc2AppKitActionTarget`
+/// class (zero per-recognizer `objc_registerClassPair` growth).
+/// `Subscription::cancel()` clears `target`/`action` and detaches the closure.
+pub fn NSGestureRecognizer::on_action(
+  self : NSGestureRecognizer,
+  handler : (NSGestureRecognizer) -> Unit,
+) -> @Objc2Runtime.Subscription {
+  let weak_self = @Objc2Runtime.WeakRef::new(self)
+  let target = @Objc2Runtime.ClassDecl::new(
+      "Obc2AppKitActionTarget_\{@Objc2Runtime.image_id()}",
+    )
+    .action("invokeAction:", fn(_me, sender) {
+      match sender {
+        Some(obj) => handler(NSGestureRecognizer::from_object(obj))
+        None =>
+          match weak_self.get() {
+            Some(gr) => handler(gr)
+            None => ()
+          }
+      }
+    })
+    .instance()
+  match target {
+    None => @Objc2Runtime.Subscription::empty()
+    Some(target_obj) => {
+      let key = action_assoc_key()
+      @Objc2Runtime.set_associated_object(
+        self,
+        key,
+        Some(target_obj),
+        @Objc2Runtime.RetainNonatomic,
+      )
+      self.set_target(Some(@Foundation.NSObject::from_object(target_obj)))
+      self.set_action(Some(@Objc2Runtime.sel_register(b"invokeAction:")))
+      @Objc2Runtime.Subscription::new(fn() {
+        match weak_self.get() {
+          Some(gr) => {
+            gr.set_action(None)
+            gr.set_target(None)
+            @Objc2Runtime.set_associated_object(
+              gr,
+              key,
+              None,
+              @Objc2Runtime.RetainNonatomic,
+            )
+          }
+          None => ()
+        }
+      })
+    }
+  }
+}
+
+///|
+/// Register a typed click gesture handler on `self`.
+pub fn NSClickGestureRecognizer::on_click(
+  self : NSClickGestureRecognizer,
+  handler : (NSClickGestureRecognizer) -> Unit,
+) -> @Objc2Runtime.Subscription {
+  self
+  .as_nsgesturerecognizer()
+  .on_action(fn(gr) {
+    handler(NSClickGestureRecognizer::from_object(gr.as_object()))
+  })
+}
+
+///|
+/// Register a typed pan gesture handler on `self`.
+pub fn NSPanGestureRecognizer::on_pan(
+  self : NSPanGestureRecognizer,
+  handler : (NSPanGestureRecognizer) -> Unit,
+) -> @Objc2Runtime.Subscription {
+  self
+  .as_nsgesturerecognizer()
+  .on_action(fn(gr) {
+    handler(NSPanGestureRecognizer::from_object(gr.as_object()))
+  })
+}
+
+///|
+/// Register a typed magnification gesture handler on `self`.
+pub fn NSMagnificationGestureRecognizer::on_magnify(
+  self : NSMagnificationGestureRecognizer,
+  handler : (NSMagnificationGestureRecognizer) -> Unit,
+) -> @Objc2Runtime.Subscription {
+  self
+  .as_nsgesturerecognizer()
+  .on_action(fn(gr) {
+    handler(NSMagnificationGestureRecognizer::from_object(gr.as_object()))
+  })
+}
+
+///|
+/// Subscribe to `NSViewBoundsDidChangeNotification` on `self`'s clip view
+/// (automatically enabling `postsBoundsChangedNotifications`), invoking
+/// `handler(self)` on scroll until `Subscription::cancel()` is called.
+pub fn NSScrollView::on_did_scroll(
+  self : NSScrollView,
+  handler : (NSScrollView) -> Unit,
+) -> @Objc2Runtime.Subscription {
+  let clip = self.content_view()
+  clip.as_nsview().set_posts_bounds_changed_notifications(true)
+  let weak_self = @Objc2Runtime.WeakRef::new(self)
+  let name = ns_view_bounds_did_change_notification().unwrap_or(
+    "NSViewBoundsDidChangeNotification",
+  )
+  @Foundation.NSNotificationCenter::default_center().on_notification(
+    name,
+    object=clip.as_nsview().as_nsobject(),
+    fn(_note) {
+      match weak_self.get() {
+        Some(sv) => handler(sv)
+        None => ()
+      }
+    },
+  )
+}

@@ -665,4 +665,9 @@ void objc2_inv_ret_doubles(void *w, double *vals, int32_t n);
 void objc2_inv_ret_u64s(void *w, int64_t *vals, int32_t n);
 void objc2_inv_ret_ptr(void *w, void *p);
 
+/* Safe environment-flag and monotonic uptime helpers (avoids libc prototype
+ * collisions with `<stdlib.h>` / `<time.h>` across Apple SDKs). */
+int32_t objc2_env_nonempty(void *name);
+uint64_t objc2_uptime_ns(void);
+
 #endif

@@ -37,6 +37,7 @@
 #include <stdatomic.h>
 #include <stdlib.h>
 #include <string.h>
+#include <time.h>
 #include <unistd.h>
 #ifndef _WIN32
 #include <sys/ioctl.h>
@@ -8715,4 +8716,21 @@ void objc2_main_loop_waker_close(void *wrap_ptr) {
     OBJC2_GIL_RELEASE_SCOPE;
     objc2_cfrl_src_invalidate(w->source);
   }
+}
+
+int32_t objc2_env_nonempty(void *name) {
+  if (name == NULL) {
+    return 0;
+  }
+  char *key = objc2_bytes_cstr((moonbit_bytes_t)name);
+  if (key == NULL) {
+    return 0;
+  }
+  const char *val = getenv(key);
+  free(key);
+  return (val != NULL && val[0] != '\0') ? 1 : 0;
+}
+
+uint64_t objc2_uptime_ns(void) {
+  return clock_gettime_nsec_np(CLOCK_UPTIME_RAW);
 }

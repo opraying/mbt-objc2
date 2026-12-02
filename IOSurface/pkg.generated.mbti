@@ -385,6 +385,8 @@ pub fn IOSurface::id(Self) -> UInt32
 pub fn IOSurface::increment_use_count(Self) -> Unit
 pub fn IOSurface::is_in_use(Self) -> Bool
 pub fn IOSurface::lock(Self, @Objc2Runtime.Bitflags[IOSurfaceLockOptions], @ref.Ref[UInt32]?) -> Unit raise @Objc2Runtime.StatusError
+pub fn IOSurface::lookup(UInt32) -> @Objc2Runtime.CFRetained[Self]?
+pub fn IOSurface::lookup_from_mach_port(UInt32) -> @Objc2Runtime.CFRetained[Self]?
 pub fn IOSurface::name_of_component_of_plane(Self, UInt64, UInt64) -> IOSurfaceComponentName
 pub fn IOSurface::not_equal(Self, Self) -> Bool
 pub fn IOSurface::number_of_components_of_plane(Self, UInt64) -> UInt64
@@ -408,6 +410,7 @@ pub fn IOSurface::use_count(Self) -> Int32
 pub fn IOSurface::width(Self) -> UInt64
 pub fn IOSurface::width_of_plane(Self, UInt64) -> UInt64
 pub fn[T] IOSurface::with_locked_bytes(Self, read_only? : Bool, (@Objc2Runtime.Ptr, Int32, Int32, Int32) -> T) -> T?
+pub fn[T] IOSurface::with_locked_plane_raw(Self, plane? : Int32, read_only? : Bool, (@Objc2Runtime.Ptr, Int32, Int32, Int32) -> T raise?) -> T? raise?
 pub impl Eq for IOSurface
 pub impl @Objc2Runtime.IsCFType for IOSurface
 

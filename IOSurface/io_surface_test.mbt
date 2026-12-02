@@ -211,3 +211,79 @@ test "Wave 22: IOSurface::create_bgra8/rgba8, upload_pixels, read_pixels, and wi
   rgba_surf.release()
   surf.release()
 }
+
+///|
+suberror TestAbortLock {
+  AbortLock
+}
+
+///|
+test "Wave 3: IOSurface::lookup (+1 CFRetained) and with_locked_plane_raw defer unlock" {
+  // Invalid / zero IDs return None instead of wrapping NULL.
+  assert_true(@IOSurface.IOSurface::lookup(0U) is None)
+  assert_true(@IOSurface.IOSurface::lookup_from_mach_port(0U) is None)
+
+  let surf = need(@IOSurface.IOSurface::create_bgra8(16, 8), "create_bgra8")
+  let id = surf.raw().id()
+  assert_true(id != 0U)
+  // 500x +1 lookup round-trips adopt and release cleanly.
+  for _ in 0..<500 {
+    let looked = need(@IOSurface.IOSurface::lookup(id), "lookup")
+    assert_eq(looked.raw().id(), id)
+    assert_eq(looked.raw().width(), 16UL)
+    looked.release()
+  }
+  assert_eq(surf.raw().use_count(), 0)
+
+  // Out-of-range plane returns None.
+  assert_true(
+    surf.raw().with_locked_plane_raw(plane=1, read_only=true, (_, _, _, _) => 1)
+    is None,
+  )
+  assert_true(
+    surf
+    .raw()
+    .with_locked_plane_raw(plane=-1, read_only=true, (_, _, _, _) => 1)
+    is None,
+  )
+
+  // Write via plane 0, then verify early raise still unlocks cleanly.
+  let wrote = need(
+    surf
+    .raw()
+    .with_locked_plane_raw(plane=0, read_only=false, (ptr, w, h, bpr) => {
+      assert_eq(w, 16)
+      assert_eq(h, 8)
+      assert_true(bpr >= 64)
+      ptr.write_bytes_view(b"\x12\x34\x56\x78"[:])
+      true
+    }),
+    "write plane 0",
+  )
+  assert_true(wrote)
+
+  let mut raised = false
+  try {
+    let _ : Int32? = surf
+      .raw()
+      .with_locked_plane_raw(plane=0, read_only=true, (_ptr, _w, _h, _bpr) => {
+        raise TestAbortLock::AbortLock
+      })
+    ()
+  } catch {
+    TestAbortLock::AbortLock => raised = true
+  }
+  assert_true(raised)
+
+  // Subsequent lock succeeds and sees the written bytes.
+  let read_back = need(
+    surf
+    .raw()
+    .with_locked_plane_raw(plane=0, read_only=true, (ptr, _w, _h, _bpr) => {
+      ptr.read_bytes(4)
+    }),
+    "read after raise",
+  )
+  assert_eq(read_back, b"\x12\x34\x56\x78")
+  surf.release()
+}

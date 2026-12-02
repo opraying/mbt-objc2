@@ -424,3 +424,99 @@ test "IsUIView trait object helper: UIView::add_view" {
     ignore(views[0].as_uiview())
   }
 }
+
+///|
+test "Wave 3: UIGestureRecognizer::state/on_action, UIImage::system_symbol, UIScrollView::on_did_scroll" {
+  if @UIKit.is_uikit_available() {
+    // SF Symbol helper with point_size + always_template
+    let sym = @UIKit.UIImage::system_symbol(
+      "star.fill",
+      point_size=16.0,
+      always_template=true,
+    )
+    assert_true(sym is Some(_))
+    assert_true(
+      @UIKit.UIImage::system_symbol("nonexistent.symbol.objc2.xyz") is None,
+    )
+
+    // UIGestureRecognizer::state() + multi-listener on_action + typed wrappers
+    let pan = @UIKit.UIPanGestureRecognizer::new()
+    assert_eq(
+      pan.as_uigesturerecognizer().state(),
+      @UIKit.UIGestureRecognizerState::possible(),
+    )
+    let psub1 = pan.on_pan(fn(_p) { () })
+    let psub2 = pan.as_uigesturerecognizer().on_action(fn(_g) { () })
+    assert_true(psub1.is_active())
+    assert_true(psub2.is_active())
+    psub1.cancel()
+    psub2.cancel()
+    assert_false(psub1.is_active())
+    assert_false(psub2.is_active())
+
+    let tap = @UIKit.UITapGestureRecognizer::new()
+    let tsub = tap.on_tap(fn(_t) { () })
+    assert_true(tsub.is_active())
+    tsub.cancel()
+
+    let lp = @UIKit.UILongPressGestureRecognizer::new()
+    let lsub = lp.on_long_press(fn(_l) { () })
+    assert_true(lsub.is_active())
+    lsub.cancel()
+
+    let pinch = @UIKit.UIPinchGestureRecognizer::new()
+    let pin_sub = pinch.on_pinch(fn(_p) { () })
+    assert_true(pin_sub.is_active())
+    pin_sub.cancel()
+
+    // Two UIScrollViews share a single ObjC delegate Class with independent closures
+    let sv1 = @UIKit.UIScrollView::new_with_frame(
+      @CoreFoundation.CGRect::new(0.0, 0.0, 200.0, 200.0),
+    )
+    let sv2 = @UIKit.UIScrollView::new_with_frame(
+      @CoreFoundation.CGRect::new(0.0, 0.0, 200.0, 200.0),
+    )
+    let log1 : Array[Double] = []
+    let log2 : Array[Double] = []
+    let ssub1 = sv1.on_did_scroll(fn(s) { log1.push(s.content_offset().y) })
+    let ssub2 = sv2.on_did_scroll(fn(s) { log2.push(s.content_offset().y) })
+    let del1 = sv1.delegate().unwrap()
+    let del2 = sv2.delegate().unwrap()
+    assert_true(
+      @Objc2Runtime.object_is_equal(
+        @Objc2Runtime.msg_send_id_object(
+          del1.as_object(),
+          @Objc2Runtime.sel_register(b"class"),
+          @Objc2Runtime.Other,
+        ).unwrap(),
+        @Objc2Runtime.msg_send_id_object(
+          del2.as_object(),
+          @Objc2Runtime.sel_register(b"class"),
+          @Objc2Runtime.Other,
+        ).unwrap(),
+      ),
+    )
+    sv1.set_content_offset(@CoreFoundation.CGPoint::new(0.0, 42.0))
+    sv2.set_content_offset(@CoreFoundation.CGPoint::new(0.0, 99.0))
+    assert_eq(log1, [42.0])
+    assert_eq(log2, [99.0])
+    ssub1.cancel()
+    sv1.set_content_offset(@CoreFoundation.CGPoint::new(0.0, 120.0))
+    assert_eq(log1, [42.0])
+    assert_true(sv1.delegate() is None)
+    ssub2.cancel()
+  } else {
+    assert_true(@UIKit.UIImage::system_symbol("star.fill") is None)
+    let gr_stub = @UIKit.UIGestureRecognizer::from_object(
+      @Foundation.NSObject::new().as_object(),
+    )
+    assert_eq(gr_stub.state(), @UIKit.UIGestureRecognizerState::possible())
+    let gsub = gr_stub.on_action(fn(_g) { () })
+    assert_false(gsub.is_active())
+    let sv_stub = @UIKit.UIScrollView::from_object(
+      @Foundation.NSObject::new().as_object(),
+    )
+    let ssub = sv_stub.on_did_scroll(fn(_s) { () })
+    assert_false(ssub.is_active())
+  }
+}
