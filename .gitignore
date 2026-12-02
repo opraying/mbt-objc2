@@ -13,11 +13,9 @@ scratchpad/**
 !scratchpad/.gitkeep
 scripts/logs/
 
-# Translator emit. Local: `moon run Objc2Tools`. Git does not track stubs.
-# `moon package` uses `.moonignore`, which replaces this file and includes them.
-# Leading slash: only the repo-root tree, not `<Pkg>/src/generated`.
-/generated/*
-!/generated/README.md
+# Generated stubs live in the `generated/` git submodule (`opraying/mbt-generated`,
+# branch `objc2`). Package-level `<Pkg>/*.generated.{m,mbt}` are relative symlinks
+# into `../generated/<Pkg>/...` and ARE tracked by git.
 
 # libclang IR / emit-stamp cache (Objc2Tools). Local only; see BUILD.md.
 /_cache/
@@ -30,8 +28,9 @@ scripts/logs/
 **/tests/**/*.rs
 **/src/generated
 
-**/*.generated.c
-**/*.generated.m
-**/*.generated.mbt
+# Local test fixtures emitted by Objc2Tools tests.
+/Objc2Tools/testdata/*.generated.c
+/Objc2Tools/testdata/*.generated.m
+/Objc2Tools/testdata/*.generated.mbt
 # developer.apple.com symbol -> page map (scripts/fetch-doc-links.py)
 Objc2Tools/doc-links.tsv

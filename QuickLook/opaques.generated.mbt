@@ -1,0 +1,1 @@
+../generated/QuickLook/opaques.generated.mbt

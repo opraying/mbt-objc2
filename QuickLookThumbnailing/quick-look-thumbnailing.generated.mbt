@@ -1,0 +1,1 @@
+../generated/QuickLookThumbnailing/quick-look-thumbnailing.generated.mbt

@@ -1,0 +1,1 @@
+../generated/ScreenSaver/screen-saver.generated.mbt

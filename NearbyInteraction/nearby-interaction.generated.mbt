@@ -1,0 +1,1 @@
+../generated/NearbyInteraction/nearby-interaction.generated.mbt

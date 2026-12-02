@@ -1,0 +1,1 @@
+../generated/CoreMotion/core-motion.generated.mbt

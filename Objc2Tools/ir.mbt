@@ -310,6 +310,13 @@ pub fn file_exists_nonempty(path : String) -> Bool {
 extern "C" fn objc2_write_utf8_file(path : String, contents : String) -> Int32 = "objc2_write_utf8_file"
 
 ///|
+#borrow(link_path, target)
+extern "C" fn objc2_ensure_symlink(
+  link_path : String,
+  target : String,
+) -> Int32 = "objc2_ensure_symlink"
+
+///|
 /// Read a UTF-8 file from the module root (translator tests' cwd).
 pub fn read_utf8_file(path : String) -> Result[String, String] {
   let s = objc2_read_utf8_file(path)
@@ -328,6 +335,17 @@ pub fn write_utf8_file(
 ) -> Result[Unit, String] {
   if objc2_write_utf8_file(path, contents) != 0 {
     Err("cannot write \{path}")
+  } else {
+    Ok(())
+  }
+}
+
+///|
+/// Ensure `link_path` is a symlink pointing to `target` (replacing a regular
+/// file or mismatched symlink).
+fn ensure_symlink(link_path : String, target : String) -> Result[Unit, String] {
+  if objc2_ensure_symlink(link_path, target) != 0 {
+    Err("cannot symlink \{link_path} -> \{target}")
   } else {
     Ok(())
   }

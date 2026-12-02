@@ -1,0 +1,1 @@
+../generated/GameSave/game-save.generated.mbt

@@ -1,0 +1,1 @@
+../generated/UserNotificationsUI/user-notifications-ui.generated.mbt

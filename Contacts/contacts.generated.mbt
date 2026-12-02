@@ -1,0 +1,1 @@
+../generated/Contacts/contacts.generated.mbt

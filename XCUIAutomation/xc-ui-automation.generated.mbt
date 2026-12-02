@@ -1,0 +1,1 @@
+../generated/XCUIAutomation/xc-ui-automation.generated.mbt

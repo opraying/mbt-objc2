@@ -1,0 +1,1 @@
+../generated/BackgroundAssets/background-assets.generated.mbt

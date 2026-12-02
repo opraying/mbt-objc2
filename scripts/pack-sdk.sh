@@ -76,7 +76,7 @@ rsync -a \
   --exclude '/Objc2Tools/' \
   --exclude '/examples/' \
   --exclude '/moon.work' \
-  --exclude '.git/' \
+  --exclude '.git' \
   --exclude '.direnv/' \
   --exclude '_build/' \
   --exclude '_cache/' \

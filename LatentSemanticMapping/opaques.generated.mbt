@@ -1,0 +1,1 @@
+../generated/LatentSemanticMapping/opaques.generated.mbt

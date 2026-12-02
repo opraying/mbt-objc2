@@ -1,0 +1,1 @@
+../generated/PhotosUI/photos-ui.generated.mbt

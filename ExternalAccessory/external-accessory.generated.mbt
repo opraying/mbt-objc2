@@ -1,0 +1,1 @@
+../generated/ExternalAccessory/external-accessory.generated.mbt

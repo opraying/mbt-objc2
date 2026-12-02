@@ -1,0 +1,1 @@
+../generated/CoreHaptics/core-haptics.generated.m

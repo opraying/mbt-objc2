@@ -28,10 +28,9 @@
 **/Cargo.lock
 **/build.rs
 
-# Generated FFI ships. Negatives are here so a later exclude cannot drop them
-# by accident: re-including a directory does not re-include its children.
-!/generated/
-!/generated/**
+# Generated FFI ships via dereferenced `<Pkg>/*.generated.*` symlinks.
+# Exclude `/generated/` so the registry archive does not ship a duplicate ~213MB copy.
+/generated/
 !**/*.generated.c
 !**/*.generated.m
 !**/*.generated.mbt

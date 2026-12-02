@@ -1,0 +1,1 @@
+../generated/ContactsUI/contacts-ui.generated.mbt

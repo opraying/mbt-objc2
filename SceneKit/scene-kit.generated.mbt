@@ -1,0 +1,1 @@
+../generated/SceneKit/scene-kit.generated.mbt

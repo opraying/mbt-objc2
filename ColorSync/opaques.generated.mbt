@@ -1,0 +1,1 @@
+../generated/ColorSync/opaques.generated.mbt

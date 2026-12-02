@@ -2593,6 +2593,46 @@ done:
   return rc;
 }
 
+int32_t objc2_ensure_symlink(moonbit_string_t link_path,
+                             moonbit_string_t target) {
+  char *lpath = mbt_string_to_utf8(link_path, NULL);
+  char *tpath = mbt_string_to_utf8(target, NULL);
+  int32_t rc = 1;
+  struct stat st;
+
+  if (lpath == NULL || tpath == NULL || lpath[0] == '\0' || tpath[0] == '\0') {
+    goto done;
+  }
+  if (lstat(lpath, &st) == 0) {
+    if (S_ISLNK(st.st_mode)) {
+      char cur[4096];
+      ssize_t n = readlink(lpath, cur, sizeof(cur) - 1);
+      if (n >= 0 && (size_t)n < sizeof(cur)) {
+        cur[n] = '\0';
+        if (strcmp(cur, tpath) == 0) {
+          rc = 0;
+          goto done;
+        }
+      }
+    }
+    if (unlink(lpath) != 0) {
+      goto done;
+    }
+  }
+  if (!mkdir_parents(lpath)) {
+    goto done;
+  }
+  if (symlink(tpath, lpath) != 0) {
+    goto done;
+  }
+  rc = 0;
+
+done:
+  free(lpath);
+  free(tpath);
+  return rc;
+}
+
 moonbit_bytes_t objc2_read_bytes_file(moonbit_string_t path) {
   char *fname = mbt_string_to_utf8(path, NULL);
   size_t n = 0;

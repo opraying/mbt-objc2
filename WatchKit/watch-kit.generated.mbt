@@ -1,0 +1,1 @@
+../generated/WatchKit/watch-kit.generated.mbt

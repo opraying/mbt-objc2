@@ -1,0 +1,1 @@
+../generated/AppTrackingTransparency/app-tracking-transparency.generated.mbt
