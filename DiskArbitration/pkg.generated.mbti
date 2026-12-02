@@ -22,7 +22,7 @@ pub fn adopt_dasession(DASession) -> DASession?
 
 pub fn adopt_dasession_retained(DASession) -> @Objc2Runtime.CFRetained[DASession]?
 
-pub fn[S : @Objc2Runtime.IsCFType] da_approval_session_create(S) -> @Objc2Runtime.CFRetained[DAApprovalSession]? raise @Objc2Runtime.CocoaError
+pub fn da_approval_session_create(allocator? : @CoreFoundation.CFAllocator) -> @Objc2Runtime.CFRetained[DAApprovalSession]? raise @Objc2Runtime.CocoaError
 
 pub fn da_approval_session_create_available() -> Bool
 
@@ -46,11 +46,11 @@ pub fn da_disk_copy_whole_disk(DADisk) -> @Objc2Runtime.CFRetained[DADisk]? rais
 
 pub fn da_disk_copy_whole_disk_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] da_disk_create_from_bsd_name(S, DASession, String) -> @Objc2Runtime.CFRetained[DADisk]? raise @Objc2Runtime.CocoaError
+pub fn da_disk_create_from_bsd_name(allocator? : @CoreFoundation.CFAllocator, DASession, String) -> @Objc2Runtime.CFRetained[DADisk]? raise @Objc2Runtime.CocoaError
 
 pub fn da_disk_create_from_bsd_name_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] da_disk_create_from_volume_path(S, DASession, @CoreFoundation.CFURL) -> @Objc2Runtime.CFRetained[DADisk]? raise @Objc2Runtime.CocoaError
+pub fn da_disk_create_from_volume_path(allocator? : @CoreFoundation.CFAllocator, DASession, @CoreFoundation.CFURL) -> @Objc2Runtime.CFRetained[DADisk]? raise @Objc2Runtime.CocoaError
 
 pub fn da_disk_create_from_volume_path_available() -> Bool
 
@@ -92,7 +92,7 @@ pub fn da_disk_unmount(DADisk, UInt32, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> 
 
 pub fn da_disk_unmount_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] da_dissenter_create(S, Int32, @CoreFoundation.CFString?) -> DADissenter raise @Objc2Runtime.CocoaError
+pub fn da_dissenter_create(allocator? : @CoreFoundation.CFAllocator, Int32, @CoreFoundation.CFString?) -> DADissenter raise @Objc2Runtime.CocoaError
 
 pub fn da_dissenter_create_available() -> Bool
 
@@ -130,7 +130,7 @@ pub fn da_register_disk_unmount_approval_callback(DASession, @CoreFoundation.CFD
 
 pub fn da_register_disk_unmount_approval_callback_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] da_session_create(S) -> @Objc2Runtime.CFRetained[DASession]? raise @Objc2Runtime.CocoaError
+pub fn da_session_create(allocator? : @CoreFoundation.CFAllocator) -> @Objc2Runtime.CFRetained[DASession]? raise @Objc2Runtime.CocoaError
 
 pub fn da_session_create_available() -> Bool
 

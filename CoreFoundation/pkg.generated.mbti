@@ -63,6 +63,10 @@ pub const TOKENIZER_UNIT_WORD_BOUNDARY : UInt64 = 4
 
 pub const TRUE : Int64 = 1
 
+pub fn adopt_cfallocator(CFAllocator) -> CFAllocator?
+
+pub fn adopt_cfallocator_retained(CFAllocator) -> @Objc2Runtime.CFRetained[CFAllocator]?
+
 pub fn adopt_cfarray(CFArray) -> CFArray?
 
 pub fn adopt_cfarray_retained(CFArray) -> @Objc2Runtime.CFRetained[CFArray]?
@@ -291,43 +295,43 @@ pub fn cf_absolute_time_get_gregorian_date(Double, CFTimeZone) -> (Int32, Int32,
 
 pub fn cf_absolute_time_get_week_of_year(Double, CFTimeZone) -> Int32
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_allocator_allocate(S, Int64, UInt64) -> @Objc2Runtime.Ptr
+pub fn cf_allocator_allocate(allocator? : CFAllocator, Int64, UInt64) -> @Objc2Runtime.Ptr
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_allocator_allocate_bytes(S, Int64, UInt64) -> @Objc2Runtime.Ptr raise @Objc2Runtime.CocoaError
+pub fn cf_allocator_allocate_bytes(allocator? : CFAllocator, Int64, UInt64) -> @Objc2Runtime.Ptr raise @Objc2Runtime.CocoaError
 
 pub fn cf_allocator_allocate_bytes_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_allocator_allocate_typed(S, Int64, UInt64, UInt64) -> @Objc2Runtime.Ptr raise @Objc2Runtime.CocoaError
+pub fn cf_allocator_allocate_typed(allocator? : CFAllocator, Int64, UInt64, UInt64) -> @Objc2Runtime.Ptr raise @Objc2Runtime.CocoaError
 
 pub fn cf_allocator_allocate_typed_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_allocator_create(S, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?
+pub fn cf_allocator_create(allocator? : CFAllocator, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[CFAllocator]?
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] cf_allocator_create_with_zone(S, S2) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]? raise @Objc2Runtime.CocoaError
+pub fn[S : @Objc2Runtime.IsCFType] cf_allocator_create_with_zone(allocator? : CFAllocator, S) -> @Objc2Runtime.CFRetained[CFAllocator]? raise @Objc2Runtime.CocoaError
 
 pub fn cf_allocator_create_with_zone_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_allocator_deallocate(S, Bytes) -> Unit
+pub fn cf_allocator_deallocate(allocator? : CFAllocator, Bytes) -> Unit
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_allocator_get_context(S, @Objc2Runtime.Ptr) -> Unit
+pub fn cf_allocator_get_context(allocator? : CFAllocator, @Objc2Runtime.Ptr) -> Unit
 
-pub fn cf_allocator_get_default() -> @Objc2Runtime.CFType
+pub fn cf_allocator_get_default() -> CFAllocator
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_allocator_get_preferred_size_for_size(S, Int64, UInt64) -> Int64
+pub fn cf_allocator_get_preferred_size_for_size(allocator? : CFAllocator, Int64, UInt64) -> Int64
 
 pub fn cf_allocator_get_type_id() -> UInt64
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_allocator_reallocate(S, Bytes, Int64, UInt64) -> @Objc2Runtime.Ptr
+pub fn cf_allocator_reallocate(allocator? : CFAllocator, Bytes, Int64, UInt64) -> @Objc2Runtime.Ptr
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_allocator_reallocate_bytes(S, Bytes, Int64, UInt64) -> @Objc2Runtime.Ptr raise @Objc2Runtime.CocoaError
+pub fn cf_allocator_reallocate_bytes(allocator? : CFAllocator, Bytes, Int64, UInt64) -> @Objc2Runtime.Ptr raise @Objc2Runtime.CocoaError
 
 pub fn cf_allocator_reallocate_bytes_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_allocator_reallocate_typed(S, Bytes, Int64, UInt64, UInt64) -> @Objc2Runtime.Ptr raise @Objc2Runtime.CocoaError
+pub fn cf_allocator_reallocate_typed(allocator? : CFAllocator, Bytes, Int64, UInt64, UInt64) -> @Objc2Runtime.Ptr raise @Objc2Runtime.CocoaError
 
 pub fn cf_allocator_reallocate_typed_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_allocator_set_default(S) -> Unit
+pub fn cf_allocator_set_default(allocator? : CFAllocator) -> Unit
 
 pub fn[S : AsCFArray] cf_array_append_array(CFMutableArray, S, CFRange) -> Unit
 
@@ -341,13 +345,13 @@ pub fn[S : AsCFArray, S2 : @Objc2Runtime.IsCFType] cf_array_contains_value(S, CF
 
 pub fn[A : AsCFArray] cf_array_count(A) -> Int64
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_array_create(S, @Objc2Runtime.Ptr, Int64, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[CFArray]?
+pub fn cf_array_create(allocator? : CFAllocator, @Objc2Runtime.Ptr, Int64, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[CFArray]?
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFArray] cf_array_create_copy(S, S2) -> @Objc2Runtime.CFRetained[CFArray]?
+pub fn[S : AsCFArray] cf_array_create_copy(allocator? : CFAllocator, S) -> @Objc2Runtime.CFRetained[CFArray]?
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_array_create_mutable(S, Int64, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[CFMutableArray]?
+pub fn cf_array_create_mutable(allocator? : CFAllocator, Int64, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[CFMutableArray]?
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFArray] cf_array_create_mutable_copy(S, Int64, S2) -> @Objc2Runtime.CFRetained[CFMutableArray]?
+pub fn[S : AsCFArray] cf_array_create_mutable_copy(allocator? : CFAllocator, Int64, S) -> @Objc2Runtime.CFRetained[CFMutableArray]?
 
 pub fn cf_array_exchange_values_at_indices(CFMutableArray, Int64, Int64) -> Unit
 
@@ -385,15 +389,15 @@ pub fn cf_array_sort_values(CFMutableArray, CFRange, @Objc2Runtime.Ptr, @Objc2Ru
 
 pub fn cf_attributed_string_begin_editing(CFMutableAttributedString) -> Unit
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString, S3 : AsCFDictionary] cf_attributed_string_create(S, S2, S3) -> @Objc2Runtime.CFRetained[CFAttributedString]?
+pub fn[S : AsCFString, S2 : AsCFDictionary] cf_attributed_string_create(allocator? : CFAllocator, S, S2) -> @Objc2Runtime.CFRetained[CFAttributedString]?
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFAttributedString] cf_attributed_string_create_copy(S, S2) -> @Objc2Runtime.CFRetained[CFAttributedString]?
+pub fn[S : AsCFAttributedString] cf_attributed_string_create_copy(allocator? : CFAllocator, S) -> @Objc2Runtime.CFRetained[CFAttributedString]?
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_attributed_string_create_mutable(S, Int64) -> @Objc2Runtime.CFRetained[CFMutableAttributedString]?
+pub fn cf_attributed_string_create_mutable(allocator? : CFAllocator, Int64) -> @Objc2Runtime.CFRetained[CFMutableAttributedString]?
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFAttributedString] cf_attributed_string_create_mutable_copy(S, Int64, S2) -> @Objc2Runtime.CFRetained[CFMutableAttributedString]?
+pub fn[S : AsCFAttributedString] cf_attributed_string_create_mutable_copy(allocator? : CFAllocator, Int64, S) -> @Objc2Runtime.CFRetained[CFMutableAttributedString]?
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFAttributedString] cf_attributed_string_create_with_substring(S, S2, CFRange) -> @Objc2Runtime.CFRetained[CFAttributedString]?
+pub fn[S : AsCFAttributedString] cf_attributed_string_create_with_substring(allocator? : CFAllocator, S, CFRange) -> @Objc2Runtime.CFRetained[CFAttributedString]?
 
 pub fn cf_attributed_string_end_editing(CFMutableAttributedString) -> Unit
 
@@ -437,13 +441,13 @@ pub fn[S : AsCFBag] cf_bag_apply_function(S, @Objc2Runtime.Ptr, @Objc2Runtime.Pt
 
 pub fn[S : AsCFBag, S2 : @Objc2Runtime.IsCFType] cf_bag_contains_value(S, S2) -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_bag_create(S, @Objc2Runtime.Ptr, Int64, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[CFBag]?
+pub fn cf_bag_create(allocator? : CFAllocator, @Objc2Runtime.Ptr, Int64, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[CFBag]?
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFBag] cf_bag_create_copy(S, S2) -> @Objc2Runtime.CFRetained[CFBag]?
+pub fn[S : AsCFBag] cf_bag_create_copy(allocator? : CFAllocator, S) -> @Objc2Runtime.CFRetained[CFBag]?
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_bag_create_mutable(S, Int64, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[CFMutableBag]?
+pub fn cf_bag_create_mutable(allocator? : CFAllocator, Int64, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[CFMutableBag]?
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFBag] cf_bag_create_mutable_copy(S, Int64, S2) -> @Objc2Runtime.CFRetained[CFMutableBag]?
+pub fn[S : AsCFBag] cf_bag_create_mutable_copy(allocator? : CFAllocator, Int64, S) -> @Objc2Runtime.CFRetained[CFMutableBag]?
 
 pub fn[S : AsCFBag] cf_bag_get_count(S) -> Int64
 
@@ -471,9 +475,9 @@ pub fn cf_binary_heap_apply_function(CFBinaryHeap, @Objc2Runtime.Ptr, @Objc2Runt
 
 pub fn[S : @Objc2Runtime.IsCFType] cf_binary_heap_contains_value(CFBinaryHeap, S) -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_binary_heap_create(S, Int64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[CFBinaryHeap]?
+pub fn cf_binary_heap_create(allocator? : CFAllocator, Int64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[CFBinaryHeap]?
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_binary_heap_create_copy(S, Int64, CFBinaryHeap) -> @Objc2Runtime.CFRetained[CFBinaryHeap]?
+pub fn cf_binary_heap_create_copy(allocator? : CFAllocator, Int64, CFBinaryHeap) -> @Objc2Runtime.CFRetained[CFBinaryHeap]?
 
 pub fn cf_binary_heap_get_count(CFBinaryHeap) -> Int64
 
@@ -493,13 +497,13 @@ pub fn cf_binary_heap_remove_minimum_value(CFBinaryHeap) -> Unit
 
 pub fn[S : AsCFBitVector] cf_bit_vector_contains_bit(S, CFRange, UInt32) -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_bit_vector_create(S, Bytes, Int64) -> @Objc2Runtime.CFRetained[CFBitVector]?
+pub fn cf_bit_vector_create(allocator? : CFAllocator, Bytes, Int64) -> @Objc2Runtime.CFRetained[CFBitVector]?
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFBitVector] cf_bit_vector_create_copy(S, S2) -> @Objc2Runtime.CFRetained[CFBitVector]?
+pub fn[S : AsCFBitVector] cf_bit_vector_create_copy(allocator? : CFAllocator, S) -> @Objc2Runtime.CFRetained[CFBitVector]?
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_bit_vector_create_mutable(S, Int64) -> @Objc2Runtime.CFRetained[CFMutableBitVector]?
+pub fn cf_bit_vector_create_mutable(allocator? : CFAllocator, Int64) -> @Objc2Runtime.CFRetained[CFMutableBitVector]?
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFBitVector] cf_bit_vector_create_mutable_copy(S, Int64, S2) -> @Objc2Runtime.CFRetained[CFMutableBitVector]?
+pub fn[S : AsCFBitVector] cf_bit_vector_create_mutable_copy(allocator? : CFAllocator, Int64, S) -> @Objc2Runtime.CFRetained[CFMutableBitVector]?
 
 pub fn cf_bit_vector_flip_bit_at_index(CFMutableBitVector, Int64) -> Unit
 
@@ -587,9 +591,9 @@ pub fn cf_bundle_copy_shared_support_url(CFBundle) -> @Objc2Runtime.CFRetained[C
 
 pub fn cf_bundle_copy_support_files_directory_url(CFBundle) -> @Objc2Runtime.CFRetained[CFURL]?
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_bundle_create(S, CFURL) -> @Objc2Runtime.CFRetained[CFBundle]?
+pub fn cf_bundle_create(allocator? : CFAllocator, CFURL) -> @Objc2Runtime.CFRetained[CFBundle]?
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString] cf_bundle_create_bundles_from_directory(S, CFURL, S2) -> @Objc2Runtime.CFRetained[CFArray]?
+pub fn[S : AsCFString] cf_bundle_create_bundles_from_directory(allocator? : CFAllocator, CFURL, S) -> @Objc2Runtime.CFRetained[CFArray]?
 
 pub fn cf_bundle_get_all_bundles() -> CFArray
 
@@ -653,7 +657,7 @@ pub fn cf_calendar_copy_locale(CFCalendar) -> @Objc2Runtime.CFRetained[CFLocale]
 
 pub fn cf_calendar_copy_time_zone(CFCalendar) -> @Objc2Runtime.CFRetained[CFTimeZone]?
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] cf_calendar_create_with_identifier(S, S2) -> @Objc2Runtime.CFRetained[CFCalendar]?
+pub fn[S : @Objc2Runtime.IsCFType] cf_calendar_create_with_identifier(allocator? : CFAllocator, S) -> @Objc2Runtime.CFRetained[CFCalendar]?
 
 pub fn cf_calendar_get_first_weekday(CFCalendar) -> Int64
 
@@ -685,21 +689,21 @@ pub fn cf_character_set_add_characters_in_range(CFMutableCharacterSet, CFRange) 
 
 pub fn[S : AsCFString] cf_character_set_add_characters_in_string(CFMutableCharacterSet, S) -> Unit
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFCharacterSet] cf_character_set_create_bitmap_representation(S, S2) -> @Objc2Runtime.CFRetained[CFData]?
+pub fn[S : AsCFCharacterSet] cf_character_set_create_bitmap_representation(allocator? : CFAllocator, S) -> @Objc2Runtime.CFRetained[CFData]?
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFCharacterSet] cf_character_set_create_copy(S, S2) -> @Objc2Runtime.CFRetained[CFCharacterSet]?
+pub fn[S : AsCFCharacterSet] cf_character_set_create_copy(allocator? : CFAllocator, S) -> @Objc2Runtime.CFRetained[CFCharacterSet]?
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFCharacterSet] cf_character_set_create_inverted_set(S, S2) -> @Objc2Runtime.CFRetained[CFCharacterSet]?
+pub fn[S : AsCFCharacterSet] cf_character_set_create_inverted_set(allocator? : CFAllocator, S) -> @Objc2Runtime.CFRetained[CFCharacterSet]?
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_character_set_create_mutable(S) -> @Objc2Runtime.CFRetained[CFMutableCharacterSet]?
+pub fn cf_character_set_create_mutable(allocator? : CFAllocator) -> @Objc2Runtime.CFRetained[CFMutableCharacterSet]?
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFCharacterSet] cf_character_set_create_mutable_copy(S, S2) -> @Objc2Runtime.CFRetained[CFMutableCharacterSet]?
+pub fn[S : AsCFCharacterSet] cf_character_set_create_mutable_copy(allocator? : CFAllocator, S) -> @Objc2Runtime.CFRetained[CFMutableCharacterSet]?
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFData] cf_character_set_create_with_bitmap_representation(S, S2) -> @Objc2Runtime.CFRetained[CFCharacterSet]?
+pub fn[S : AsCFData] cf_character_set_create_with_bitmap_representation(allocator? : CFAllocator, S) -> @Objc2Runtime.CFRetained[CFCharacterSet]?
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_character_set_create_with_characters_in_range(S, CFRange) -> @Objc2Runtime.CFRetained[CFCharacterSet]?
+pub fn cf_character_set_create_with_characters_in_range(allocator? : CFAllocator, CFRange) -> @Objc2Runtime.CFRetained[CFCharacterSet]?
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString] cf_character_set_create_with_characters_in_string(S, S2) -> @Objc2Runtime.CFRetained[CFCharacterSet]?
+pub fn[S : AsCFString] cf_character_set_create_with_characters_in_string(allocator? : CFAllocator, S) -> @Objc2Runtime.CFRetained[CFCharacterSet]?
 
 pub fn cf_character_set_get_predefined(CFCharacterSetPredefinedSet) -> CFCharacterSet
 
@@ -731,15 +735,15 @@ pub fn cf_copy_type_id_description(UInt64) -> @Objc2Runtime.CFRetained[CFString]
 
 pub fn cf_data_append_bytes(CFMutableData, Bytes, Int64) -> Unit
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_data_create(S, Bytes, Int64) -> @Objc2Runtime.CFRetained[CFData]?
+pub fn cf_data_create(allocator? : CFAllocator, Bytes, Int64) -> @Objc2Runtime.CFRetained[CFData]?
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFData] cf_data_create_copy(S, S2) -> @Objc2Runtime.CFRetained[CFData]?
+pub fn[S : AsCFData] cf_data_create_copy(allocator? : CFAllocator, S) -> @Objc2Runtime.CFRetained[CFData]?
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_data_create_mutable(S, Int64) -> @Objc2Runtime.CFRetained[CFMutableData]?
+pub fn cf_data_create_mutable(allocator? : CFAllocator, Int64) -> @Objc2Runtime.CFRetained[CFMutableData]?
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFData] cf_data_create_mutable_copy(S, Int64, S2) -> @Objc2Runtime.CFRetained[CFMutableData]?
+pub fn[S : AsCFData] cf_data_create_mutable_copy(allocator? : CFAllocator, Int64, S) -> @Objc2Runtime.CFRetained[CFMutableData]?
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] cf_data_create_with_bytes_no_copy(S, Bytes, Int64, S2) -> @Objc2Runtime.CFRetained[CFData]?
+pub fn cf_data_create_with_bytes_no_copy(allocator? : CFAllocator, Bytes, Int64, bytes_deallocator? : CFAllocator) -> @Objc2Runtime.CFRetained[CFData]?
 
 pub fn cf_data_delete_bytes(CFMutableData, CFRange) -> Unit
 
@@ -769,21 +773,21 @@ pub fn[D : AsCFData] cf_data_to_bytes(D) -> Bytes
 
 pub fn cf_date_compare(CFDate, CFDate, @Objc2Runtime.Ptr) -> CFComparisonResult
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_date_create(S, Double) -> @Objc2Runtime.CFRetained[CFDate]?
+pub fn cf_date_create(allocator? : CFAllocator, Double) -> @Objc2Runtime.CFRetained[CFDate]?
 
 pub fn[S : @Objc2Runtime.IsCFType] cf_date_formatter_copy_property(CFDateFormatter, S) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_date_formatter_create(S, CFLocale, CFDateFormatterStyle, CFDateFormatterStyle) -> @Objc2Runtime.CFRetained[CFDateFormatter]?
+pub fn cf_date_formatter_create(allocator? : CFAllocator, CFLocale, CFDateFormatterStyle, CFDateFormatterStyle) -> @Objc2Runtime.CFRetained[CFDateFormatter]?
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString] cf_date_formatter_create_date_format_from_template(S, S2, UInt64, CFLocale) -> @Objc2Runtime.CFRetained[CFString]?
+pub fn[S : AsCFString] cf_date_formatter_create_date_format_from_template(allocator? : CFAllocator, S, UInt64, CFLocale) -> @Objc2Runtime.CFRetained[CFString]?
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString] cf_date_formatter_create_date_from_string(S, CFDateFormatter, S2) -> (CFDate, CFRange)
+pub fn[S : AsCFString] cf_date_formatter_create_date_from_string(allocator? : CFAllocator, CFDateFormatter, S) -> (CFDate, CFRange)
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_date_formatter_create_iso8601_formatter(S, @Objc2Runtime.Bitflags[CFISO8601DateFormatOptions]) -> @Objc2Runtime.CFRetained[CFDateFormatter]?
+pub fn cf_date_formatter_create_iso8601_formatter(allocator? : CFAllocator, @Objc2Runtime.Bitflags[CFISO8601DateFormatOptions]) -> @Objc2Runtime.CFRetained[CFDateFormatter]?
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_date_formatter_create_string_with_absolute_time(S, CFDateFormatter, Double) -> @Objc2Runtime.CFRetained[CFString]?
+pub fn cf_date_formatter_create_string_with_absolute_time(allocator? : CFAllocator, CFDateFormatter, Double) -> @Objc2Runtime.CFRetained[CFString]?
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_date_formatter_create_string_with_date(S, CFDateFormatter, CFDate) -> @Objc2Runtime.CFRetained[CFString]?
+pub fn cf_date_formatter_create_string_with_date(allocator? : CFAllocator, CFDateFormatter, CFDate) -> @Objc2Runtime.CFRetained[CFString]?
 
 pub fn[S : AsCFString] cf_date_formatter_get_absolute_time_from_string(CFDateFormatter, S, @ref.Ref[Double]) -> (Bool, CFRange)
 
@@ -819,13 +823,13 @@ pub fn[S : AsCFDictionary, S2 : @Objc2Runtime.IsCFType] cf_dictionary_contains_v
 
 pub fn[D : AsCFDictionary] cf_dictionary_count(D) -> Int64
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_dictionary_create(S, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, Int64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[CFDictionary]?
+pub fn cf_dictionary_create(allocator? : CFAllocator, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, Int64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[CFDictionary]?
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFDictionary] cf_dictionary_create_copy(S, S2) -> @Objc2Runtime.CFRetained[CFDictionary]?
+pub fn[S : AsCFDictionary] cf_dictionary_create_copy(allocator? : CFAllocator, S) -> @Objc2Runtime.CFRetained[CFDictionary]?
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_dictionary_create_mutable(S, Int64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[CFMutableDictionary]?
+pub fn cf_dictionary_create_mutable(allocator? : CFAllocator, Int64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[CFMutableDictionary]?
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFDictionary] cf_dictionary_create_mutable_copy(S, Int64, S2) -> @Objc2Runtime.CFRetained[CFMutableDictionary]?
+pub fn[S : AsCFDictionary] cf_dictionary_create_mutable_copy(allocator? : CFAllocator, Int64, S) -> @Objc2Runtime.CFRetained[CFMutableDictionary]?
 
 pub fn[K : @Objc2Runtime.IsCFType, V : @Objc2Runtime.IsCFType] cf_dictionary_from_pairs(Array[(K, V)]) -> @Objc2Runtime.CFRetained[CFDictionary]?
 
@@ -865,9 +869,9 @@ pub fn cf_error_copy_recovery_suggestion(CFError) -> @Objc2Runtime.CFRetained[CF
 
 pub fn cf_error_copy_user_info(CFError) -> @Objc2Runtime.CFRetained[CFDictionary]?
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType, S3 : AsCFDictionary] cf_error_create(S, S2, Int64, S3) -> @Objc2Runtime.CFRetained[CFError]?
+pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFDictionary] cf_error_create(allocator? : CFAllocator, S, Int64, S2) -> @Objc2Runtime.CFRetained[CFError]?
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] cf_error_create_with_user_info_keys_and_values(S, S2, Int64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, Int64) -> @Objc2Runtime.CFRetained[CFError]?
+pub fn[S : @Objc2Runtime.IsCFType] cf_error_create_with_user_info_keys_and_values(allocator? : CFAllocator, S, Int64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, Int64) -> @Objc2Runtime.CFRetained[CFError]?
 
 pub fn cf_error_get_code(CFError) -> Int64
 
@@ -877,9 +881,9 @@ pub fn cf_error_get_type_id() -> UInt64
 
 pub fn cf_error_new(CFString, Int64) -> @Objc2Runtime.CFRetained[CFError]?
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_file_descriptor_create(S, Int32, Bool, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[CFFileDescriptor]?
+pub fn cf_file_descriptor_create(allocator? : CFAllocator, Int32, Bool, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[CFFileDescriptor]?
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_file_descriptor_create_run_loop_source(S, CFFileDescriptor, Int64) -> @Objc2Runtime.CFRetained[CFRunLoopSource]?
+pub fn cf_file_descriptor_create_run_loop_source(allocator? : CFAllocator, CFFileDescriptor, Int64) -> @Objc2Runtime.CFRetained[CFRunLoopSource]?
 
 pub fn cf_file_descriptor_disable_call_backs(CFFileDescriptor, UInt64) -> Unit
 
@@ -901,9 +905,9 @@ pub fn cf_file_security_copy_group_uuid(CFFileSecurity) -> @Objc2Runtime.CFRetai
 
 pub fn cf_file_security_copy_owner_uuid(CFFileSecurity) -> @Objc2Runtime.CFRetained[CFUUID]?
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_file_security_create(S) -> @Objc2Runtime.CFRetained[CFFileSecurity]?
+pub fn cf_file_security_create(allocator? : CFAllocator) -> @Objc2Runtime.CFRetained[CFFileSecurity]?
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_file_security_create_copy(S, CFFileSecurity) -> @Objc2Runtime.CFRetained[CFFileSecurity]?
+pub fn cf_file_security_create_copy(allocator? : CFAllocator, CFFileSecurity) -> @Objc2Runtime.CFRetained[CFFileSecurity]?
 
 pub fn cf_file_security_get_group(CFFileSecurity, @ref.Ref[UInt32]) -> Bool
 
@@ -923,7 +927,7 @@ pub fn cf_file_security_set_owner(CFFileSecurity, UInt32) -> Bool
 
 pub fn cf_file_security_set_owner_uuid(CFFileSecurity, CFUUID) -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_get_allocator(S) -> @Objc2Runtime.CFType
+pub fn[S : @Objc2Runtime.IsCFType] cf_get_allocator(S) -> CFAllocator
 
 pub fn[S : @Objc2Runtime.IsCFType] cf_get_retain_count(S) -> Int64
 
@@ -951,21 +955,21 @@ pub fn cf_locale_copy_iso_language_codes() -> @Objc2Runtime.CFRetained[CFArray]?
 
 pub fn cf_locale_copy_preferred_languages() -> @Objc2Runtime.CFRetained[CFArray]?
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] cf_locale_create(S, S2) -> @Objc2Runtime.CFRetained[CFLocale]?
+pub fn[S : @Objc2Runtime.IsCFType] cf_locale_create(allocator? : CFAllocator, S) -> @Objc2Runtime.CFRetained[CFLocale]?
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString] cf_locale_create_canonical_language_identifier_from_string(S, S2) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?
+pub fn[S : AsCFString] cf_locale_create_canonical_language_identifier_from_string(allocator? : CFAllocator, S) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_locale_create_canonical_locale_identifier_from_script_manager_codes(S, Int32, Int32) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?
+pub fn cf_locale_create_canonical_locale_identifier_from_script_manager_codes(allocator? : CFAllocator, Int32, Int32) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString] cf_locale_create_canonical_locale_identifier_from_string(S, S2) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?
+pub fn[S : AsCFString] cf_locale_create_canonical_locale_identifier_from_string(allocator? : CFAllocator, S) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] cf_locale_create_components_from_locale_identifier(S, S2) -> @Objc2Runtime.CFRetained[CFDictionary]?
+pub fn[S : @Objc2Runtime.IsCFType] cf_locale_create_components_from_locale_identifier(allocator? : CFAllocator, S) -> @Objc2Runtime.CFRetained[CFDictionary]?
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_locale_create_copy(S, CFLocale) -> @Objc2Runtime.CFRetained[CFLocale]?
+pub fn cf_locale_create_copy(allocator? : CFAllocator, CFLocale) -> @Objc2Runtime.CFRetained[CFLocale]?
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFDictionary] cf_locale_create_locale_identifier_from_components(S, S2) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?
+pub fn[S : AsCFDictionary] cf_locale_create_locale_identifier_from_components(allocator? : CFAllocator, S) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_locale_create_locale_identifier_from_windows_locale_code(S, UInt32) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?
+pub fn cf_locale_create_locale_identifier_from_windows_locale_code(allocator? : CFAllocator, UInt32) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?
 
 pub fn cf_locale_get_identifier(CFLocale) -> @Objc2Runtime.CFType
 
@@ -981,11 +985,11 @@ pub fn[S : @Objc2Runtime.IsCFType] cf_locale_get_value(CFLocale, S) -> @Objc2Run
 
 pub fn[S : @Objc2Runtime.IsCFType] cf_locale_get_windows_locale_code_from_locale_identifier(S) -> UInt32
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_mach_port_create(S, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> (CFMachPort, Bool)
+pub fn cf_mach_port_create(allocator? : CFAllocator, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> (CFMachPort, Bool)
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_mach_port_create_run_loop_source(S, CFMachPort, Int64) -> @Objc2Runtime.CFRetained[CFRunLoopSource]?
+pub fn cf_mach_port_create_run_loop_source(allocator? : CFAllocator, CFMachPort, Int64) -> @Objc2Runtime.CFRetained[CFRunLoopSource]?
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_mach_port_create_with_port(S, UInt32, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> (CFMachPort, Bool)
+pub fn cf_mach_port_create_with_port(allocator? : CFAllocator, UInt32, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> (CFMachPort, Bool)
 
 pub fn cf_mach_port_get_context(CFMachPort, @Objc2Runtime.Ptr) -> Unit
 
@@ -1001,11 +1005,11 @@ pub fn cf_mach_port_is_valid(CFMachPort) -> Bool
 
 pub fn cf_mach_port_set_invalidation_call_back(CFMachPort, @Objc2Runtime.Ptr) -> Unit
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString] cf_message_port_create_local(S, S2, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> (CFMessagePort, Bool)
+pub fn[S : AsCFString] cf_message_port_create_local(allocator? : CFAllocator, S, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> (CFMessagePort, Bool)
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString] cf_message_port_create_remote(S, S2) -> @Objc2Runtime.CFRetained[CFMessagePort]?
+pub fn[S : AsCFString] cf_message_port_create_remote(allocator? : CFAllocator, S) -> @Objc2Runtime.CFRetained[CFMessagePort]?
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_message_port_create_run_loop_source(S, CFMessagePort, Int64) -> @Objc2Runtime.CFRetained[CFRunLoopSource]?
+pub fn cf_message_port_create_run_loop_source(allocator? : CFAllocator, CFMessagePort, Int64) -> @Objc2Runtime.CFRetained[CFRunLoopSource]?
 
 pub fn cf_message_port_get_context(CFMessagePort, @Objc2Runtime.Ptr) -> Unit
 
@@ -1057,19 +1061,19 @@ pub fn cf_null_get_type_id() -> UInt64
 
 pub fn cf_number_compare(CFNumber, CFNumber, @Objc2Runtime.Ptr) -> CFComparisonResult
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_number_create(S, CFNumberType, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[CFNumber]?
+pub fn cf_number_create(allocator? : CFAllocator, CFNumberType, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[CFNumber]?
 
 pub fn cf_number_f64(Double) -> @Objc2Runtime.CFRetained[CFNumber]?
 
 pub fn[S : @Objc2Runtime.IsCFType] cf_number_formatter_copy_property(CFNumberFormatter, S) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_number_formatter_create(S, CFLocale, CFNumberFormatterStyle) -> @Objc2Runtime.CFRetained[CFNumberFormatter]?
+pub fn cf_number_formatter_create(allocator? : CFAllocator, CFLocale, CFNumberFormatterStyle) -> @Objc2Runtime.CFRetained[CFNumberFormatter]?
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString] cf_number_formatter_create_number_from_string(S, CFNumberFormatter, S2, UInt64) -> (CFNumber, CFRange)
+pub fn[S : AsCFString] cf_number_formatter_create_number_from_string(allocator? : CFAllocator, CFNumberFormatter, S, UInt64) -> (CFNumber, CFRange)
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_number_formatter_create_string_with_number(S, CFNumberFormatter, CFNumber) -> @Objc2Runtime.CFRetained[CFString]?
+pub fn cf_number_formatter_create_string_with_number(allocator? : CFAllocator, CFNumberFormatter, CFNumber) -> @Objc2Runtime.CFRetained[CFString]?
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_number_formatter_create_string_with_value(S, CFNumberFormatter, CFNumberType, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[CFString]?
+pub fn cf_number_formatter_create_string_with_value(allocator? : CFAllocator, CFNumberFormatter, CFNumberType, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[CFString]?
 
 pub fn[S : AsCFString] cf_number_formatter_get_decimal_info_for_currency_code(S, Bytes, @ref.Ref[Double]) -> Bool
 
@@ -1107,21 +1111,21 @@ pub fn cf_number_is_float_type(CFNumber) -> Bool
 
 pub fn cf_plug_in_add_instance_for_factory(CFUUID) -> Unit
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_plug_in_create(S, CFURL) -> @Objc2Runtime.CFRetained[CFPlugIn]?
+pub fn cf_plug_in_create(allocator? : CFAllocator, CFURL) -> @Objc2Runtime.CFRetained[CFPlugIn]?
 
-pub fn cf_plug_in_find_factories_for_plug_in_type(CFUUID) -> CFArray
+pub fn cf_plug_in_find_factories_for_plug_in_type(CFUUID) -> @Objc2Runtime.CFRetained[CFArray]?
 
-pub fn cf_plug_in_find_factories_for_plug_in_type_in_plug_in(CFUUID, CFPlugIn) -> CFArray
+pub fn cf_plug_in_find_factories_for_plug_in_type_in_plug_in(CFUUID, CFPlugIn) -> @Objc2Runtime.CFRetained[CFArray]?
 
 pub fn cf_plug_in_get_bundle(CFPlugIn) -> CFBundle
 
 pub fn cf_plug_in_get_type_id() -> UInt64
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_plug_in_instance_create(S, CFUUID, CFUUID) -> @Objc2Runtime.Ptr
+pub fn cf_plug_in_instance_create(allocator? : CFAllocator, CFUUID, CFUUID) -> @Objc2Runtime.Ptr
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString] cf_plug_in_instance_create_with_instance_data_size(S, Int64, @Objc2Runtime.Ptr, S2, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[CFPlugInInstance]?
+pub fn[S : AsCFString] cf_plug_in_instance_create_with_instance_data_size(allocator? : CFAllocator, Int64, @Objc2Runtime.Ptr, S, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[CFPlugInInstance]?
 
-pub fn cf_plug_in_instance_get_factory_name(CFPlugInInstance) -> CFString
+pub fn cf_plug_in_instance_get_factory_name(CFPlugInInstance) -> @Objc2Runtime.CFRetained[CFString]?
 
 pub fn cf_plug_in_instance_get_instance_data(CFPlugInInstance) -> @Objc2Runtime.Ptr
 
@@ -1175,19 +1179,19 @@ pub fn[S : AsCFString, S2 : AsCFString, S3 : AsCFString, S4 : AsCFString] cf_pre
 
 pub fn[S : AsCFString, S2 : AsCFString, S3 : AsCFString] cf_preferences_synchronize(S, S2, S3) -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] cf_property_list_create_data(S, S2, CFPropertyListFormat, UInt64) -> @Objc2Runtime.CFRetained[CFData]? raise @Objc2Runtime.CocoaError
+pub fn[S : @Objc2Runtime.IsCFType] cf_property_list_create_data(allocator? : CFAllocator, S, CFPropertyListFormat, UInt64) -> @Objc2Runtime.CFRetained[CFData]? raise @Objc2Runtime.CocoaError
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] cf_property_list_create_deep_copy(S, S2, UInt64) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?
+pub fn[S : @Objc2Runtime.IsCFType] cf_property_list_create_deep_copy(allocator? : CFAllocator, S, UInt64) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_property_list_create_from_stream(S, CFReadStream, Int64, UInt64, @ref.Ref[CFPropertyListFormat]) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?
+pub fn cf_property_list_create_from_stream(allocator? : CFAllocator, CFReadStream, Int64, UInt64, @ref.Ref[CFPropertyListFormat]) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFData] cf_property_list_create_from_xml_data(S, S2, UInt64) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?
+pub fn[S : AsCFData] cf_property_list_create_from_xml_data(allocator? : CFAllocator, S, UInt64) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFData] cf_property_list_create_with_data(S, S2, UInt64, @ref.Ref[CFPropertyListFormat]) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]? raise @Objc2Runtime.CocoaError
+pub fn[S : AsCFData] cf_property_list_create_with_data(allocator? : CFAllocator, S, UInt64, @ref.Ref[CFPropertyListFormat]) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]? raise @Objc2Runtime.CocoaError
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_property_list_create_with_stream(S, CFReadStream, Int64, UInt64, @ref.Ref[CFPropertyListFormat]) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]? raise @Objc2Runtime.CocoaError
+pub fn cf_property_list_create_with_stream(allocator? : CFAllocator, CFReadStream, Int64, UInt64, @ref.Ref[CFPropertyListFormat]) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]? raise @Objc2Runtime.CocoaError
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] cf_property_list_create_xml_data(S, S2) -> @Objc2Runtime.CFRetained[CFData]?
+pub fn[S : @Objc2Runtime.IsCFType] cf_property_list_create_xml_data(allocator? : CFAllocator, S) -> @Objc2Runtime.CFRetained[CFData]?
 
 pub fn[S : @Objc2Runtime.IsCFType] cf_property_list_is_valid(S, CFPropertyListFormat) -> Bool
 
@@ -1203,9 +1207,9 @@ pub fn cf_read_stream_copy_error(CFReadStream) -> @Objc2Runtime.CFRetained[CFErr
 
 pub fn[S : @Objc2Runtime.IsCFType] cf_read_stream_copy_property(CFReadStream, S) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] cf_read_stream_create_with_bytes_no_copy(S, Bytes, Int64, S2) -> @Objc2Runtime.CFRetained[CFReadStream]?
+pub fn cf_read_stream_create_with_bytes_no_copy(allocator? : CFAllocator, Bytes, Int64, bytes_deallocator? : CFAllocator) -> @Objc2Runtime.CFRetained[CFReadStream]?
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_read_stream_create_with_file(S, CFURL) -> @Objc2Runtime.CFRetained[CFReadStream]?
+pub fn cf_read_stream_create_with_file(allocator? : CFAllocator, CFURL) -> @Objc2Runtime.CFRetained[CFReadStream]?
 
 pub fn cf_read_stream_get_buffer(CFReadStream, Int64, @ref.Ref[Int64]) -> @Objc2Runtime.Ptr
 
@@ -1265,11 +1269,11 @@ pub fn cf_run_loop_get_type_id() -> UInt64
 
 pub fn cf_run_loop_is_waiting(CFRunLoop) -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_run_loop_observer_create(S, UInt64, Bool, Int64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[CFRunLoopObserver]?
+pub fn cf_run_loop_observer_create(allocator? : CFAllocator, UInt64, Bool, Int64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[CFRunLoopObserver]?
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_run_loop_observer_create_with_handler(S, UInt64, Bool, Int64, (CFRunLoopObserver, @Objc2Runtime.Bitflags[CFRunLoopActivity]) -> Unit) -> @Objc2Runtime.CFRetained[CFRunLoopObserver]?
+pub fn cf_run_loop_observer_create_with_handler(allocator? : CFAllocator, UInt64, Bool, Int64, (CFRunLoopObserver, @Objc2Runtime.Bitflags[CFRunLoopActivity]) -> Unit) -> @Objc2Runtime.CFRetained[CFRunLoopObserver]?
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_run_loop_observer_create_with_handler_raw(S, UInt64, Bool, Int64, @Objc2Runtime.Block) -> @Objc2Runtime.CFRetained[CFRunLoopObserver]?
+pub fn cf_run_loop_observer_create_with_handler_raw(allocator? : CFAllocator, UInt64, Bool, Int64, @Objc2Runtime.Block) -> @Objc2Runtime.CFRetained[CFRunLoopObserver]?
 
 pub fn cf_run_loop_observer_does_repeat(CFRunLoopObserver) -> Bool
 
@@ -1299,7 +1303,7 @@ pub fn cf_run_loop_run() -> Unit
 
 pub fn[S : @Objc2Runtime.IsCFType] cf_run_loop_run_in_mode(S, Double, Bool) -> CFRunLoopRunResult
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_run_loop_source_create(S, Int64, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[CFRunLoopSource]?
+pub fn cf_run_loop_source_create(allocator? : CFAllocator, Int64, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[CFRunLoopSource]?
 
 pub fn cf_run_loop_source_get_context(CFRunLoopSource, @Objc2Runtime.Ptr) -> Unit
 
@@ -1315,11 +1319,11 @@ pub fn cf_run_loop_source_signal(CFRunLoopSource) -> Unit
 
 pub fn cf_run_loop_stop(CFRunLoop) -> Unit
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_run_loop_timer_create(S, Double, Double, UInt64, Int64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[CFRunLoopTimer]?
+pub fn cf_run_loop_timer_create(allocator? : CFAllocator, Double, Double, UInt64, Int64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[CFRunLoopTimer]?
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_run_loop_timer_create_with_handler(S, Double, Double, UInt64, Int64, (CFRunLoopTimer) -> Unit) -> @Objc2Runtime.CFRetained[CFRunLoopTimer]?
+pub fn cf_run_loop_timer_create_with_handler(allocator? : CFAllocator, Double, Double, UInt64, Int64, (CFRunLoopTimer) -> Unit) -> @Objc2Runtime.CFRetained[CFRunLoopTimer]?
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_run_loop_timer_create_with_handler_raw(S, Double, Double, UInt64, Int64, @Objc2Runtime.Block) -> @Objc2Runtime.CFRetained[CFRunLoopTimer]?
+pub fn cf_run_loop_timer_create_with_handler_raw(allocator? : CFAllocator, Double, Double, UInt64, Int64, @Objc2Runtime.Block) -> @Objc2Runtime.CFRetained[CFRunLoopTimer]?
 
 pub fn cf_run_loop_timer_does_repeat(CFRunLoopTimer) -> Bool
 
@@ -1351,13 +1355,13 @@ pub fn[S : AsCFSet] cf_set_apply_function(S, @Objc2Runtime.Ptr, @Objc2Runtime.Pt
 
 pub fn[S : AsCFSet, S2 : @Objc2Runtime.IsCFType] cf_set_contains_value(S, S2) -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_set_create(S, @Objc2Runtime.Ptr, Int64, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[CFSet]?
+pub fn cf_set_create(allocator? : CFAllocator, @Objc2Runtime.Ptr, Int64, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[CFSet]?
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFSet] cf_set_create_copy(S, S2) -> @Objc2Runtime.CFRetained[CFSet]?
+pub fn[S : AsCFSet] cf_set_create_copy(allocator? : CFAllocator, S) -> @Objc2Runtime.CFRetained[CFSet]?
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_set_create_mutable(S, Int64, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[CFMutableSet]?
+pub fn cf_set_create_mutable(allocator? : CFAllocator, Int64, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[CFMutableSet]?
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFSet] cf_set_create_mutable_copy(S, Int64, S2) -> @Objc2Runtime.CFRetained[CFMutableSet]?
+pub fn[S : AsCFSet] cf_set_create_mutable_copy(allocator? : CFAllocator, Int64, S) -> @Objc2Runtime.CFRetained[CFMutableSet]?
 
 pub fn[S : AsCFSet] cf_set_get_count(S) -> Int64
 
@@ -1393,15 +1397,15 @@ pub fn[S : AsCFString] cf_socket_copy_registered_socket_signature(@Objc2Runtime.
 
 pub fn[S : AsCFString] cf_socket_copy_registered_value(@Objc2Runtime.Ptr, Double, S) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_socket_create(S, Int32, Int32, Int32, UInt64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[CFSocket]?
+pub fn cf_socket_create(allocator? : CFAllocator, Int32, Int32, Int32, UInt64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[CFSocket]?
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_socket_create_connected_to_socket_signature(S, @Objc2Runtime.Ptr, UInt64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, Double) -> @Objc2Runtime.CFRetained[CFSocket]?
+pub fn cf_socket_create_connected_to_socket_signature(allocator? : CFAllocator, @Objc2Runtime.Ptr, UInt64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, Double) -> @Objc2Runtime.CFRetained[CFSocket]?
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_socket_create_run_loop_source(S, CFSocket, Int64) -> @Objc2Runtime.CFRetained[CFRunLoopSource]?
+pub fn cf_socket_create_run_loop_source(allocator? : CFAllocator, CFSocket, Int64) -> @Objc2Runtime.CFRetained[CFRunLoopSource]?
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_socket_create_with_native(S, Int32, UInt64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[CFSocket]?
+pub fn cf_socket_create_with_native(allocator? : CFAllocator, Int32, UInt64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[CFSocket]?
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_socket_create_with_socket_signature(S, @Objc2Runtime.Ptr, UInt64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[CFSocket]?
+pub fn cf_socket_create_with_socket_signature(allocator? : CFAllocator, @Objc2Runtime.Ptr, UInt64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[CFSocket]?
 
 pub fn cf_socket_disable_call_backs(CFSocket, UInt64) -> Unit
 
@@ -1435,13 +1439,13 @@ pub fn cf_socket_set_socket_flags(CFSocket, UInt64) -> Unit
 
 pub fn[S : AsCFString] cf_socket_unregister(@Objc2Runtime.Ptr, Double, S) -> CFSocketError
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_stream_create_bound_pair(S, Int64) -> (@Objc2Runtime.CFRetained[CFReadStream]?, @Objc2Runtime.CFRetained[CFWriteStream]?)
+pub fn cf_stream_create_bound_pair(allocator? : CFAllocator, Int64) -> (@Objc2Runtime.CFRetained[CFReadStream]?, @Objc2Runtime.CFRetained[CFWriteStream]?)
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_stream_create_pair_with_peer_socket_signature(S, @Objc2Runtime.Ptr) -> (@Objc2Runtime.CFRetained[CFReadStream]?, @Objc2Runtime.CFRetained[CFWriteStream]?)
+pub fn cf_stream_create_pair_with_peer_socket_signature(allocator? : CFAllocator, @Objc2Runtime.Ptr) -> (@Objc2Runtime.CFRetained[CFReadStream]?, @Objc2Runtime.CFRetained[CFWriteStream]?)
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_stream_create_pair_with_socket(S, Int32) -> (@Objc2Runtime.CFRetained[CFReadStream]?, @Objc2Runtime.CFRetained[CFWriteStream]?)
+pub fn cf_stream_create_pair_with_socket(allocator? : CFAllocator, Int32) -> (@Objc2Runtime.CFRetained[CFReadStream]?, @Objc2Runtime.CFRetained[CFWriteStream]?)
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString] cf_stream_create_pair_with_socket_to_host(S, S2, UInt32) -> (@Objc2Runtime.CFRetained[CFReadStream]?, @Objc2Runtime.CFRetained[CFWriteStream]?)
+pub fn[S : AsCFString] cf_stream_create_pair_with_socket_to_host(allocator? : CFAllocator, S, UInt32) -> (@Objc2Runtime.CFRetained[CFReadStream]?, @Objc2Runtime.CFRetained[CFWriteStream]?)
 
 pub fn[S : AsCFString] cf_string_append(CFMutableString, S) -> Unit
 
@@ -1471,43 +1475,43 @@ pub fn cf_string_convert_ns_string_encoding_to_encoding(UInt64) -> UInt32
 
 pub fn cf_string_convert_windows_codepage_to_encoding(UInt32) -> UInt32
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString, S3 : AsCFString] cf_string_create_array_by_separating_strings(S, S2, S3) -> @Objc2Runtime.CFRetained[CFArray]?
+pub fn[S : AsCFString, S2 : AsCFString] cf_string_create_array_by_separating_strings(allocator? : CFAllocator, S, S2) -> @Objc2Runtime.CFRetained[CFArray]?
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString, S3 : AsCFString] cf_string_create_array_with_find_results(S, S2, S3, CFRange, @Objc2Runtime.Bitflags[CFStringCompareFlags]) -> @Objc2Runtime.CFRetained[CFArray]?
+pub fn[S : AsCFString, S2 : AsCFString] cf_string_create_array_with_find_results(allocator? : CFAllocator, S, S2, CFRange, @Objc2Runtime.Bitflags[CFStringCompareFlags]) -> @Objc2Runtime.CFRetained[CFArray]?
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFArray, S3 : AsCFString] cf_string_create_by_combining_strings(S, S2, S3) -> @Objc2Runtime.CFRetained[CFString]?
+pub fn[S : AsCFArray, S2 : AsCFString] cf_string_create_by_combining_strings(allocator? : CFAllocator, S, S2) -> @Objc2Runtime.CFRetained[CFString]?
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString] cf_string_create_copy(S, S2) -> @Objc2Runtime.CFRetained[CFString]?
+pub fn[S : AsCFString] cf_string_create_copy(allocator? : CFAllocator, S) -> @Objc2Runtime.CFRetained[CFString]?
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString] cf_string_create_external_representation(S, S2, UInt32, Int32) -> @Objc2Runtime.CFRetained[CFData]?
+pub fn[S : AsCFString] cf_string_create_external_representation(allocator? : CFAllocator, S, UInt32, Int32) -> @Objc2Runtime.CFRetained[CFData]?
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFData] cf_string_create_from_external_representation(S, S2, UInt32) -> @Objc2Runtime.CFRetained[CFString]?
+pub fn[S : AsCFData] cf_string_create_from_external_representation(allocator? : CFAllocator, S, UInt32) -> @Objc2Runtime.CFRetained[CFString]?
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_string_create_mutable(S, Int64) -> @Objc2Runtime.CFRetained[CFMutableString]?
+pub fn cf_string_create_mutable(allocator? : CFAllocator, Int64) -> @Objc2Runtime.CFRetained[CFMutableString]?
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString] cf_string_create_mutable_copy(S, Int64, S2) -> @Objc2Runtime.CFRetained[CFMutableString]?
+pub fn[S : AsCFString] cf_string_create_mutable_copy(allocator? : CFAllocator, Int64, S) -> @Objc2Runtime.CFRetained[CFMutableString]?
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] cf_string_create_mutable_with_external_characters_no_copy(S, Bytes, Int64, Int64, S2) -> @Objc2Runtime.CFRetained[CFMutableString]?
+pub fn cf_string_create_mutable_with_external_characters_no_copy(allocator? : CFAllocator, Bytes, Int64, Int64, external_characters_allocator? : CFAllocator) -> @Objc2Runtime.CFRetained[CFMutableString]?
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_string_create_with_bytes(S, Bytes, Int64, UInt32, Bool) -> @Objc2Runtime.CFRetained[CFString]?
+pub fn cf_string_create_with_bytes(allocator? : CFAllocator, Bytes, Int64, UInt32, Bool) -> @Objc2Runtime.CFRetained[CFString]?
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] cf_string_create_with_bytes_no_copy(S, Bytes, Int64, UInt32, Bool, S2) -> @Objc2Runtime.CFRetained[CFString]?
+pub fn cf_string_create_with_bytes_no_copy(allocator? : CFAllocator, Bytes, Int64, UInt32, Bool, contents_deallocator? : CFAllocator) -> @Objc2Runtime.CFRetained[CFString]?
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_string_create_with_c_string(S, Bytes, UInt32) -> @Objc2Runtime.CFRetained[CFString]?
+pub fn cf_string_create_with_c_string(allocator? : CFAllocator, Bytes, UInt32) -> @Objc2Runtime.CFRetained[CFString]?
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] cf_string_create_with_c_string_no_copy(S, Bytes, UInt32, S2) -> @Objc2Runtime.CFRetained[CFString]?
+pub fn cf_string_create_with_c_string_no_copy(allocator? : CFAllocator, Bytes, UInt32, contents_deallocator? : CFAllocator) -> @Objc2Runtime.CFRetained[CFString]?
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_string_create_with_characters(S, ArrayView[Int32]) -> @Objc2Runtime.CFRetained[CFString]?
+pub fn cf_string_create_with_characters(allocator? : CFAllocator, ArrayView[Int32]) -> @Objc2Runtime.CFRetained[CFString]?
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] cf_string_create_with_characters_no_copy(S, ArrayView[Int32], S2) -> @Objc2Runtime.CFRetained[CFString]?
+pub fn cf_string_create_with_characters_no_copy(allocator? : CFAllocator, ArrayView[Int32], contents_deallocator? : CFAllocator) -> @Objc2Runtime.CFRetained[CFString]?
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_string_create_with_file_system_representation(S, String) -> @Objc2Runtime.CFRetained[CFString]?
+pub fn cf_string_create_with_file_system_representation(allocator? : CFAllocator, String) -> @Objc2Runtime.CFRetained[CFString]?
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_string_create_with_pascal_string(S, Bytes, UInt32) -> @Objc2Runtime.CFRetained[CFString]?
+pub fn cf_string_create_with_pascal_string(allocator? : CFAllocator, Bytes, UInt32) -> @Objc2Runtime.CFRetained[CFString]?
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] cf_string_create_with_pascal_string_no_copy(S, Bytes, UInt32, S2) -> @Objc2Runtime.CFRetained[CFString]?
+pub fn cf_string_create_with_pascal_string_no_copy(allocator? : CFAllocator, Bytes, UInt32, contents_deallocator? : CFAllocator) -> @Objc2Runtime.CFRetained[CFString]?
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString] cf_string_create_with_substring(S, S2, CFRange) -> @Objc2Runtime.CFRetained[CFString]?
+pub fn[S : AsCFString] cf_string_create_with_substring(allocator? : CFAllocator, S, CFRange) -> @Objc2Runtime.CFRetained[CFString]?
 
 pub fn cf_string_delete(CFMutableString, CFRange) -> Unit
 
@@ -1603,7 +1607,7 @@ pub fn[S : AsCFString] cf_string_tokenizer_copy_best_string_language(S, CFRange)
 
 pub fn cf_string_tokenizer_copy_current_token_attribute(CFStringTokenizer, UInt64) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString] cf_string_tokenizer_create(S, S2, CFRange, UInt64, CFLocale) -> @Objc2Runtime.CFRetained[CFStringTokenizer]?
+pub fn[S : AsCFString] cf_string_tokenizer_create(allocator? : CFAllocator, S, CFRange, UInt64, CFLocale) -> @Objc2Runtime.CFRetained[CFStringTokenizer]?
 
 pub fn cf_string_tokenizer_get_current_sub_tokens(CFStringTokenizer, @Objc2Runtime.Ptr, Int64, CFMutableArray) -> Int64
 
@@ -1635,11 +1639,11 @@ pub fn cf_time_zone_copy_localized_name(CFTimeZone, CFTimeZoneNameStyle, CFLocal
 
 pub fn cf_time_zone_copy_system() -> @Objc2Runtime.CFRetained[CFTimeZone]?
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString, S3 : AsCFData] cf_time_zone_create(S, S2, S3) -> @Objc2Runtime.CFRetained[CFTimeZone]?
+pub fn[S : AsCFString, S2 : AsCFData] cf_time_zone_create(allocator? : CFAllocator, S, S2) -> @Objc2Runtime.CFRetained[CFTimeZone]?
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString] cf_time_zone_create_with_name(S, S2, Bool) -> @Objc2Runtime.CFRetained[CFTimeZone]?
+pub fn[S : AsCFString] cf_time_zone_create_with_name(allocator? : CFAllocator, S, Bool) -> @Objc2Runtime.CFRetained[CFTimeZone]?
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_time_zone_create_with_time_interval_from_gmt(S, Double) -> @Objc2Runtime.CFRetained[CFTimeZone]?
+pub fn cf_time_zone_create_with_time_interval_from_gmt(allocator? : CFAllocator, Double) -> @Objc2Runtime.CFRetained[CFTimeZone]?
 
 pub fn cf_time_zone_get_data(CFTimeZone) -> CFData
 
@@ -1665,7 +1669,7 @@ pub fn cf_tree_append_child(CFTree, CFTree) -> Unit
 
 pub fn cf_tree_apply_function_to_children(CFTree, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_tree_create(S, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[CFTree]?
+pub fn cf_tree_create(allocator? : CFAllocator, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[CFTree]?
 
 pub fn cf_tree_find_root(CFTree) -> CFTree
 
@@ -1709,11 +1713,11 @@ pub fn cf_url_string(CFURL) -> String
 
 pub fn cf_user_notification_cancel(CFUserNotification) -> Int32
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFDictionary] cf_user_notification_create(S, Double, UInt64, @ref.Ref[Int32], S2) -> @Objc2Runtime.CFRetained[CFUserNotification]? raise @Objc2Runtime.CocoaError
+pub fn[S : AsCFDictionary] cf_user_notification_create(allocator? : CFAllocator, Double, UInt64, @ref.Ref[Int32], S) -> @Objc2Runtime.CFRetained[CFUserNotification]? raise @Objc2Runtime.CocoaError
 
 pub fn cf_user_notification_create_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_user_notification_create_run_loop_source(S, CFUserNotification, @Objc2Runtime.Ptr, Int64) -> @Objc2Runtime.CFRetained[CFRunLoopSource]? raise @Objc2Runtime.CocoaError
+pub fn cf_user_notification_create_run_loop_source(allocator? : CFAllocator, CFUserNotification, @Objc2Runtime.Ptr, Int64) -> @Objc2Runtime.CFRetained[CFRunLoopSource]? raise @Objc2Runtime.CocoaError
 
 pub fn cf_user_notification_create_run_loop_source_available() -> Bool
 
@@ -1749,11 +1753,11 @@ pub fn cf_write_stream_copy_error(CFWriteStream) -> @Objc2Runtime.CFRetained[CFE
 
 pub fn[S : @Objc2Runtime.IsCFType] cf_write_stream_copy_property(CFWriteStream, S) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] cf_write_stream_create_with_allocated_buffers(S, S2) -> @Objc2Runtime.CFRetained[CFWriteStream]?
+pub fn cf_write_stream_create_with_allocated_buffers(allocator? : CFAllocator, buffer_allocator? : CFAllocator) -> @Objc2Runtime.CFRetained[CFWriteStream]?
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_write_stream_create_with_buffer(S, Bytes, Int64) -> @Objc2Runtime.CFRetained[CFWriteStream]?
+pub fn cf_write_stream_create_with_buffer(allocator? : CFAllocator, Bytes, Int64) -> @Objc2Runtime.CFRetained[CFWriteStream]?
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_write_stream_create_with_file(S, CFURL) -> @Objc2Runtime.CFRetained[CFWriteStream]?
+pub fn cf_write_stream_create_with_file(allocator? : CFAllocator, CFURL) -> @Objc2Runtime.CFRetained[CFWriteStream]?
 
 pub fn cf_write_stream_get_error(CFWriteStream) -> (Int64, Int32)
 
@@ -1825,63 +1829,63 @@ pub fn cfurl_copy_strict_path(CFURL) -> (CFString, Bool)
 
 pub fn cfurl_copy_user_name(CFURL) -> @Objc2Runtime.CFRetained[CFString]?
 
-pub fn[S : @Objc2Runtime.IsCFType] cfurl_create_absolute_url_with_bytes(S, Bytes, Int64, UInt32, CFURL, Bool) -> @Objc2Runtime.CFRetained[CFURL]?
+pub fn cfurl_create_absolute_url_with_bytes(allocator? : CFAllocator, Bytes, Int64, UInt32, CFURL, Bool) -> @Objc2Runtime.CFRetained[CFURL]?
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFArray] cfurl_create_bookmark_data(S, CFURL, @Objc2Runtime.Bitflags[CFURLBookmarkCreationOptions], S2, CFURL) -> @Objc2Runtime.CFRetained[CFData]? raise @Objc2Runtime.CocoaError
+pub fn[S : AsCFArray] cfurl_create_bookmark_data(allocator? : CFAllocator, CFURL, @Objc2Runtime.Bitflags[CFURLBookmarkCreationOptions], S, CFURL) -> @Objc2Runtime.CFRetained[CFData]? raise @Objc2Runtime.CocoaError
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFData] cfurl_create_bookmark_data_from_alias_record(S, S2) -> @Objc2Runtime.CFRetained[CFData]? raise @Objc2Runtime.CocoaError
+pub fn[S : AsCFData] cfurl_create_bookmark_data_from_alias_record(allocator_ref? : CFAllocator, S) -> @Objc2Runtime.CFRetained[CFData]? raise @Objc2Runtime.CocoaError
 
 pub fn cfurl_create_bookmark_data_from_alias_record_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] cfurl_create_bookmark_data_from_file(S, CFURL) -> @Objc2Runtime.CFRetained[CFData]? raise @Objc2Runtime.CocoaError
+pub fn cfurl_create_bookmark_data_from_file(allocator? : CFAllocator, CFURL) -> @Objc2Runtime.CFRetained[CFData]? raise @Objc2Runtime.CocoaError
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFData, S3 : AsCFArray] cfurl_create_by_resolving_bookmark_data(S, S2, @Objc2Runtime.Bitflags[CFURLBookmarkResolutionOptions], CFURL, S3) -> (CFURL, Bool) raise @Objc2Runtime.CocoaError
+pub fn[S : AsCFData, S2 : AsCFArray] cfurl_create_by_resolving_bookmark_data(allocator? : CFAllocator, S, @Objc2Runtime.Bitflags[CFURLBookmarkResolutionOptions], CFURL, S2) -> (CFURL, Bool) raise @Objc2Runtime.CocoaError
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString] cfurl_create_copy_appending_path_component(S, CFURL, S2, Bool) -> @Objc2Runtime.CFRetained[CFURL]?
+pub fn[S : AsCFString] cfurl_create_copy_appending_path_component(allocator? : CFAllocator, CFURL, S, Bool) -> @Objc2Runtime.CFRetained[CFURL]?
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString] cfurl_create_copy_appending_path_extension(S, CFURL, S2) -> @Objc2Runtime.CFRetained[CFURL]?
+pub fn[S : AsCFString] cfurl_create_copy_appending_path_extension(allocator? : CFAllocator, CFURL, S) -> @Objc2Runtime.CFRetained[CFURL]?
 
-pub fn[S : @Objc2Runtime.IsCFType] cfurl_create_copy_deleting_last_path_component(S, CFURL) -> @Objc2Runtime.CFRetained[CFURL]?
+pub fn cfurl_create_copy_deleting_last_path_component(allocator? : CFAllocator, CFURL) -> @Objc2Runtime.CFRetained[CFURL]?
 
-pub fn[S : @Objc2Runtime.IsCFType] cfurl_create_copy_deleting_path_extension(S, CFURL) -> @Objc2Runtime.CFRetained[CFURL]?
+pub fn cfurl_create_copy_deleting_path_extension(allocator? : CFAllocator, CFURL) -> @Objc2Runtime.CFRetained[CFURL]?
 
-pub fn[S : @Objc2Runtime.IsCFType] cfurl_create_data(S, CFURL, UInt32, Bool) -> @Objc2Runtime.CFRetained[CFData]?
+pub fn cfurl_create_data(allocator? : CFAllocator, CFURL, UInt32, Bool) -> @Objc2Runtime.CFRetained[CFData]?
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFArray] cfurl_create_data_and_properties_from_resource(S, CFURL, S2, @ref.Ref[Int32]) -> (@Objc2Runtime.CFRetained[CFData]?, @Objc2Runtime.CFRetained[CFDictionary]?)
+pub fn[S : AsCFArray] cfurl_create_data_and_properties_from_resource(allocator? : CFAllocator, CFURL, S, @ref.Ref[Int32]) -> (@Objc2Runtime.CFRetained[CFData]?, @Objc2Runtime.CFRetained[CFDictionary]?)
 
-pub fn[S : @Objc2Runtime.IsCFType] cfurl_create_file_path_url(S, CFURL) -> @Objc2Runtime.CFRetained[CFURL]? raise @Objc2Runtime.CocoaError
+pub fn cfurl_create_file_path_url(allocator? : CFAllocator, CFURL) -> @Objc2Runtime.CFRetained[CFURL]? raise @Objc2Runtime.CocoaError
 
-pub fn[S : @Objc2Runtime.IsCFType] cfurl_create_file_reference_url(S, CFURL) -> @Objc2Runtime.CFRetained[CFURL]? raise @Objc2Runtime.CocoaError
+pub fn cfurl_create_file_reference_url(allocator? : CFAllocator, CFURL) -> @Objc2Runtime.CFRetained[CFURL]? raise @Objc2Runtime.CocoaError
 
-pub fn[S : @Objc2Runtime.IsCFType] cfurl_create_from_file_system_representation(S, Bytes, Int64, Bool) -> @Objc2Runtime.CFRetained[CFURL]?
+pub fn cfurl_create_from_file_system_representation(allocator? : CFAllocator, Bytes, Int64, Bool) -> @Objc2Runtime.CFRetained[CFURL]?
 
-pub fn[S : @Objc2Runtime.IsCFType] cfurl_create_from_file_system_representation_relative_to_base(S, Bytes, Int64, Bool, CFURL) -> @Objc2Runtime.CFRetained[CFURL]?
+pub fn cfurl_create_from_file_system_representation_relative_to_base(allocator? : CFAllocator, Bytes, Int64, Bool, CFURL) -> @Objc2Runtime.CFRetained[CFURL]?
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString] cfurl_create_property_from_resource(S, CFURL, S2, @ref.Ref[Int32]) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?
+pub fn[S : AsCFString] cfurl_create_property_from_resource(allocator? : CFAllocator, CFURL, S, @ref.Ref[Int32]) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFArray, S3 : AsCFData] cfurl_create_resource_properties_for_keys_from_bookmark_data(S, S2, S3) -> @Objc2Runtime.CFRetained[CFDictionary]?
+pub fn[S : AsCFArray, S2 : AsCFData] cfurl_create_resource_properties_for_keys_from_bookmark_data(allocator? : CFAllocator, S, S2) -> @Objc2Runtime.CFRetained[CFDictionary]?
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString, S3 : AsCFData] cfurl_create_resource_property_for_key_from_bookmark_data(S, S2, S3) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?
+pub fn[S : AsCFString, S2 : AsCFData] cfurl_create_resource_property_for_key_from_bookmark_data(allocator? : CFAllocator, S, S2) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString, S3 : AsCFString, S4 : AsCFString] cfurl_create_string_by_adding_percent_escapes(S, S2, S3, S4, UInt32) -> @Objc2Runtime.CFRetained[CFString]?
+pub fn[S : AsCFString, S2 : AsCFString, S3 : AsCFString] cfurl_create_string_by_adding_percent_escapes(allocator? : CFAllocator, S, S2, S3, UInt32) -> @Objc2Runtime.CFRetained[CFString]?
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString, S3 : AsCFString] cfurl_create_string_by_replacing_percent_escapes(S, S2, S3) -> @Objc2Runtime.CFRetained[CFString]?
+pub fn[S : AsCFString, S2 : AsCFString] cfurl_create_string_by_replacing_percent_escapes(allocator? : CFAllocator, S, S2) -> @Objc2Runtime.CFRetained[CFString]?
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString, S3 : AsCFString] cfurl_create_string_by_replacing_percent_escapes_using_encoding(S, S2, S3, UInt32) -> @Objc2Runtime.CFRetained[CFString]?
+pub fn[S : AsCFString, S2 : AsCFString] cfurl_create_string_by_replacing_percent_escapes_using_encoding(allocator? : CFAllocator, S, S2, UInt32) -> @Objc2Runtime.CFRetained[CFString]?
 
-pub fn[S : @Objc2Runtime.IsCFType] cfurl_create_with_bytes(S, Bytes, Int64, UInt32, CFURL) -> @Objc2Runtime.CFRetained[CFURL]?
+pub fn cfurl_create_with_bytes(allocator? : CFAllocator, Bytes, Int64, UInt32, CFURL) -> @Objc2Runtime.CFRetained[CFURL]?
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString] cfurl_create_with_file_system_path(S, S2, CFURLPathStyle, Bool) -> @Objc2Runtime.CFRetained[CFURL]?
+pub fn[S : AsCFString] cfurl_create_with_file_system_path(allocator? : CFAllocator, S, CFURLPathStyle, Bool) -> @Objc2Runtime.CFRetained[CFURL]?
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString] cfurl_create_with_file_system_path_relative_to_base(S, S2, CFURLPathStyle, Bool, CFURL) -> @Objc2Runtime.CFRetained[CFURL]?
+pub fn[S : AsCFString] cfurl_create_with_file_system_path_relative_to_base(allocator? : CFAllocator, S, CFURLPathStyle, Bool, CFURL) -> @Objc2Runtime.CFRetained[CFURL]?
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString] cfurl_create_with_string(S, S2, CFURL) -> @Objc2Runtime.CFRetained[CFURL]?
+pub fn[S : AsCFString] cfurl_create_with_string(allocator? : CFAllocator, S, CFURL) -> @Objc2Runtime.CFRetained[CFURL]?
 
 pub fn cfurl_destroy_resource(CFURL, @ref.Ref[Int32]) -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFArray] cfurl_enumerator_create_for_directory_url(S, CFURL, @Objc2Runtime.Bitflags[CFURLEnumeratorOptions], S2) -> @Objc2Runtime.CFRetained[CFURLEnumerator]?
+pub fn[S : AsCFArray] cfurl_enumerator_create_for_directory_url(allocator? : CFAllocator, CFURL, @Objc2Runtime.Bitflags[CFURLEnumeratorOptions], S) -> @Objc2Runtime.CFRetained[CFURLEnumerator]?
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFArray] cfurl_enumerator_create_for_mounted_volumes(S, @Objc2Runtime.Bitflags[CFURLEnumeratorOptions], S2) -> @Objc2Runtime.CFRetained[CFURLEnumerator]?
+pub fn[S : AsCFArray] cfurl_enumerator_create_for_mounted_volumes(allocator? : CFAllocator, @Objc2Runtime.Bitflags[CFURLEnumeratorOptions], S) -> @Objc2Runtime.CFRetained[CFURLEnumerator]?
 
 pub fn cfurl_enumerator_get_descendent_level(CFURLEnumerator) -> Int64
 
@@ -1927,35 +1931,35 @@ pub fn[S : AsCFData] cfurl_write_bookmark_data_to_file(S, CFURL, UInt64) -> Bool
 
 pub fn[S : AsCFData, S2 : AsCFDictionary] cfurl_write_data_and_properties_to_resource(CFURL, S, S2, @ref.Ref[Int32]) -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] cfuuid_create(S) -> @Objc2Runtime.CFRetained[CFUUID]?
+pub fn cfuuid_create(allocator? : CFAllocator) -> @Objc2Runtime.CFRetained[CFUUID]?
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString] cfuuid_create_from_string(S, S2) -> @Objc2Runtime.CFRetained[CFUUID]?
+pub fn[S : AsCFString] cfuuid_create_from_string(allocator? : CFAllocator, S) -> @Objc2Runtime.CFRetained[CFUUID]?
 
-pub fn[S : @Objc2Runtime.IsCFType] cfuuid_create_from_uuid_bytes(S, (Byte, Byte, Byte, Byte, Byte, Byte, Byte, Byte, Byte, Byte, Byte, Byte, Byte, Byte, Byte, Byte)) -> @Objc2Runtime.CFRetained[CFUUID]?
+pub fn cfuuid_create_from_uuid_bytes(allocator? : CFAllocator, (Byte, Byte, Byte, Byte, Byte, Byte, Byte, Byte, Byte, Byte, Byte, Byte, Byte, Byte, Byte, Byte)) -> @Objc2Runtime.CFRetained[CFUUID]?
 
-pub fn[S : @Objc2Runtime.IsCFType] cfuuid_create_string(S, CFUUID) -> @Objc2Runtime.CFRetained[CFString]?
+pub fn cfuuid_create_string(allocator? : CFAllocator, CFUUID) -> @Objc2Runtime.CFRetained[CFString]?
 
-pub fn[S : @Objc2Runtime.IsCFType] cfuuid_create_with_bytes(S, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32) -> @Objc2Runtime.CFRetained[CFUUID]?
+pub fn cfuuid_create_with_bytes(allocator? : CFAllocator, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32) -> @Objc2Runtime.CFRetained[CFUUID]?
 
-pub fn[S : @Objc2Runtime.IsCFType] cfuuid_get_constant_uuid_with_bytes(S, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32) -> CFUUID
+pub fn cfuuid_get_constant_uuid_with_bytes(allocator? : CFAllocator, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32) -> CFUUID
 
 pub fn cfuuid_get_type_id() -> UInt64
 
 pub fn cfuuid_get_uuid_bytes(CFUUID) -> (Byte, Byte, Byte, Byte, Byte, Byte, Byte, Byte, Byte, Byte, Byte, Byte, Byte, Byte, Byte, Byte)
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString, S3 : AsCFDictionary] cfxml_create_string_by_escaping_entities(S, S2, S3) -> @Objc2Runtime.CFRetained[CFString]? raise @Objc2Runtime.CocoaError
+pub fn[S : AsCFString, S2 : AsCFDictionary] cfxml_create_string_by_escaping_entities(allocator? : CFAllocator, S, S2) -> @Objc2Runtime.CFRetained[CFString]? raise @Objc2Runtime.CocoaError
 
 pub fn cfxml_create_string_by_escaping_entities_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString, S3 : AsCFDictionary] cfxml_create_string_by_unescaping_entities(S, S2, S3) -> @Objc2Runtime.CFRetained[CFString]? raise @Objc2Runtime.CocoaError
+pub fn[S : AsCFString, S2 : AsCFDictionary] cfxml_create_string_by_unescaping_entities(allocator? : CFAllocator, S, S2) -> @Objc2Runtime.CFRetained[CFString]? raise @Objc2Runtime.CocoaError
 
 pub fn cfxml_create_string_by_unescaping_entities_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString] cfxml_node_create(S, CFXMLNodeTypeCode, S2, @Objc2Runtime.Ptr, Int64) -> @Objc2Runtime.CFRetained[CFXMLNode]? raise @Objc2Runtime.CocoaError
+pub fn[S : AsCFString] cfxml_node_create(allocator? : CFAllocator, CFXMLNodeTypeCode, S, @Objc2Runtime.Ptr, Int64) -> @Objc2Runtime.CFRetained[CFXMLNode]? raise @Objc2Runtime.CocoaError
 
 pub fn cfxml_node_create_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] cfxml_node_create_copy(S, CFXMLNode) -> @Objc2Runtime.CFRetained[CFXMLNode]? raise @Objc2Runtime.CocoaError
+pub fn cfxml_node_create_copy(allocator? : CFAllocator, CFXMLNode) -> @Objc2Runtime.CFRetained[CFXMLNode]? raise @Objc2Runtime.CocoaError
 
 pub fn cfxml_node_create_copy_available() -> Bool
 
@@ -1981,11 +1985,11 @@ pub fn cfxml_parser_copy_error_description(CFXMLParser) -> @Objc2Runtime.CFRetai
 
 pub fn cfxml_parser_copy_error_description_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFData] cfxml_parser_create(S, S2, CFURL, UInt64, Int64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[CFXMLParser]? raise @Objc2Runtime.CocoaError
+pub fn[S : AsCFData] cfxml_parser_create(allocator? : CFAllocator, S, CFURL, UInt64, Int64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[CFXMLParser]? raise @Objc2Runtime.CocoaError
 
 pub fn cfxml_parser_create_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] cfxml_parser_create_with_data_from_url(S, CFURL, UInt64, Int64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[CFXMLParser]? raise @Objc2Runtime.CocoaError
+pub fn cfxml_parser_create_with_data_from_url(allocator? : CFAllocator, CFURL, UInt64, Int64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[CFXMLParser]? raise @Objc2Runtime.CocoaError
 
 pub fn cfxml_parser_create_with_data_from_url_available() -> Bool
 
@@ -2009,23 +2013,23 @@ pub fn cfxml_parser_get_type_id_available() -> Bool
 
 pub fn cfxml_parser_parse(CFXMLParser) -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFData] cfxml_tree_create_from_data(S, S2, CFURL, UInt64, Int64) -> @Objc2Runtime.CFRetained[CFXMLTree]? raise @Objc2Runtime.CocoaError
+pub fn[S : AsCFData] cfxml_tree_create_from_data(allocator? : CFAllocator, S, CFURL, UInt64, Int64) -> @Objc2Runtime.CFRetained[CFXMLTree]? raise @Objc2Runtime.CocoaError
 
 pub fn cfxml_tree_create_from_data_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFData] cfxml_tree_create_from_data_with_error(S, S2, CFURL, UInt64, Int64) -> @Objc2Runtime.CFRetained[CFXMLTree]? raise @Objc2Runtime.CocoaError
+pub fn[S : AsCFData] cfxml_tree_create_from_data_with_error(allocator? : CFAllocator, S, CFURL, UInt64, Int64) -> @Objc2Runtime.CFRetained[CFXMLTree]? raise @Objc2Runtime.CocoaError
 
 pub fn cfxml_tree_create_from_data_with_error_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] cfxml_tree_create_with_data_from_url(S, CFURL, UInt64, Int64) -> @Objc2Runtime.CFRetained[CFXMLTree]? raise @Objc2Runtime.CocoaError
+pub fn cfxml_tree_create_with_data_from_url(allocator? : CFAllocator, CFURL, UInt64, Int64) -> @Objc2Runtime.CFRetained[CFXMLTree]? raise @Objc2Runtime.CocoaError
 
 pub fn cfxml_tree_create_with_data_from_url_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] cfxml_tree_create_with_node(S, CFXMLNode) -> @Objc2Runtime.CFRetained[CFXMLTree]? raise @Objc2Runtime.CocoaError
+pub fn cfxml_tree_create_with_node(allocator? : CFAllocator, CFXMLNode) -> @Objc2Runtime.CFRetained[CFXMLTree]? raise @Objc2Runtime.CocoaError
 
 pub fn cfxml_tree_create_with_node_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] cfxml_tree_create_xml_data(S, CFXMLTree) -> @Objc2Runtime.CFRetained[CFData]? raise @Objc2Runtime.CocoaError
+pub fn cfxml_tree_create_xml_data(allocator? : CFAllocator, CFXMLTree) -> @Objc2Runtime.CFRetained[CFData]? raise @Objc2Runtime.CocoaError
 
 pub fn cfxml_tree_create_xml_data_available() -> Bool
 
@@ -2713,17 +2717,17 @@ pub fn k_cf_absolute_time_interval_since1904() -> Double
 
 pub fn k_cf_absolute_time_interval_since1970() -> Double
 
-pub fn k_cf_allocator_default() -> @Objc2Runtime.CFType?
+pub fn k_cf_allocator_default() -> CFAllocator?
 
-pub fn k_cf_allocator_malloc() -> @Objc2Runtime.CFType?
+pub fn k_cf_allocator_malloc() -> CFAllocator?
 
-pub fn k_cf_allocator_malloc_zone() -> @Objc2Runtime.CFType?
+pub fn k_cf_allocator_malloc_zone() -> CFAllocator?
 
-pub fn k_cf_allocator_null() -> @Objc2Runtime.CFType?
+pub fn k_cf_allocator_null() -> CFAllocator?
 
-pub fn k_cf_allocator_system_default() -> @Objc2Runtime.CFType?
+pub fn k_cf_allocator_system_default() -> CFAllocator?
 
-pub fn k_cf_allocator_use_context() -> @Objc2Runtime.CFType?
+pub fn k_cf_allocator_use_context() -> CFAllocator?
 
 pub fn k_cf_bangla_calendar() -> @Objc2Runtime.CFType?
 
@@ -3453,6 +3457,8 @@ pub fn k_cfxml_tree_error_location() -> CFString?
 
 pub fn k_cfxml_tree_error_status_code() -> CFString?
 
+pub fn null_cfallocator() -> CFAllocator
+
 pub fn null_cfarray() -> CFArray
 
 pub fn null_cfattributedstring() -> CFAttributedString
@@ -3558,6 +3564,8 @@ pub fn null_cfxmlnode() -> CFXMLNode
 pub fn null_cfxmlparser() -> CFXMLParser
 
 pub fn null_cfxmltree() -> CFXMLTree
+
+pub fn retain_cfallocator(CFAllocator) -> @Objc2Runtime.CFRetained[CFAllocator]?
 
 pub fn retain_cfarray(CFArray) -> @Objc2Runtime.CFRetained[CFArray]?
 
@@ -3670,6 +3678,30 @@ pub fn segment_utf16(String, unit? : UInt64, locale? : String) -> Array[(Int32, 
 // Errors
 
 // Types and methods
+#external
+pub type CFAllocator
+pub fn CFAllocator::allocate(Self, Int64, UInt64) -> @Objc2Runtime.Ptr
+pub fn CFAllocator::allocate_bytes(Self, Int64, UInt64) -> @Objc2Runtime.Ptr raise @Objc2Runtime.CocoaError
+pub fn CFAllocator::allocate_typed(Self, Int64, UInt64, UInt64) -> @Objc2Runtime.Ptr raise @Objc2Runtime.CocoaError
+pub fn CFAllocator::as_cftype(Self) -> @Objc2Runtime.CFType
+pub fn CFAllocator::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn CFAllocator::context(Self, @Objc2Runtime.Ptr) -> Unit
+pub fn CFAllocator::create(Self, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[Self]?
+pub fn[S : @Objc2Runtime.IsCFType] CFAllocator::create_with_zone(Self, S) -> @Objc2Runtime.CFRetained[Self]? raise @Objc2Runtime.CocoaError
+pub fn CFAllocator::deallocate(Self, Bytes) -> Unit
+pub fn CFAllocator::equal(Self, Self) -> Bool
+pub fn CFAllocator::from_cftype(@Objc2Runtime.CFType) -> Self
+pub fn CFAllocator::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn CFAllocator::not_equal(Self, Self) -> Bool
+pub fn CFAllocator::preferred_size_for_size(Self, Int64, UInt64) -> Int64
+pub fn CFAllocator::reallocate(Self, Bytes, Int64, UInt64) -> @Objc2Runtime.Ptr
+pub fn CFAllocator::reallocate_bytes(Self, Bytes, Int64, UInt64) -> @Objc2Runtime.Ptr raise @Objc2Runtime.CocoaError
+pub fn CFAllocator::reallocate_typed(Self, Bytes, Int64, UInt64, UInt64) -> @Objc2Runtime.Ptr raise @Objc2Runtime.CocoaError
+pub fn CFAllocator::set_default(Self) -> Unit
+pub fn CFAllocator::try_from_cftype(@Objc2Runtime.CFType) -> Self?
+pub impl Eq for CFAllocator
+pub impl @Objc2Runtime.IsCFType for CFAllocator
+
 #external
 pub type CFArray
 pub fn CFArray::apply_function(Self, CFRange, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit
@@ -4592,7 +4624,7 @@ pub type CFPlugInInstance
 pub fn CFPlugInInstance::as_cftype(Self) -> @Objc2Runtime.CFType
 pub fn CFPlugInInstance::as_ptr(Self) -> @Objc2Runtime.Ptr
 pub fn CFPlugInInstance::equal(Self, Self) -> Bool
-pub fn CFPlugInInstance::factory_name(Self) -> CFString
+pub fn CFPlugInInstance::factory_name(Self) -> @Objc2Runtime.CFRetained[CFString]?
 pub fn CFPlugInInstance::from_cftype(@Objc2Runtime.CFType) -> Self
 pub fn CFPlugInInstance::from_ptr(@Objc2Runtime.Ptr) -> Self
 pub fn CFPlugInInstance::instance_data(Self) -> @Objc2Runtime.Ptr

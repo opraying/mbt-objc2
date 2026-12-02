@@ -599,7 +599,7 @@ pub let controlKeyBit : UInt32
 
 pub fn copy_event(Event) -> Event
 
-pub fn[S : @Objc2Runtime.IsCFType] copy_event_as(S, Event, UInt32, UInt32) -> Event raise @Objc2Runtime.CocoaError
+pub fn copy_event_as(allocator? : @CoreFoundation.CFAllocator, Event, UInt32, UInt32) -> Event raise @Objc2Runtime.CocoaError
 
 pub fn copy_event_as_available() -> Bool
 
@@ -623,19 +623,19 @@ pub fn copy_theme_identifier_status() -> (Int32, @Objc2Runtime.CFRetained[@CoreF
 
 pub fn copy_theme_identifier_status_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] create_event(S, UInt32, UInt32, Double, UInt32) -> Event raise
+pub fn create_event(allocator? : @CoreFoundation.CFAllocator, UInt32, UInt32, Double, UInt32) -> Event raise
 
 pub fn create_event_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] create_event_status(S, UInt32, UInt32, Double, UInt32) -> (Int32, Event) raise @Objc2Runtime.CocoaError
+pub fn create_event_status(allocator? : @CoreFoundation.CFAllocator, UInt32, UInt32, Double, UInt32) -> (Int32, Event) raise @Objc2Runtime.CocoaError
 
 pub fn create_event_status_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] create_event_with_cg_event(S, @CoreGraphics.CGEvent, UInt32) -> Event raise
+pub fn create_event_with_cg_event(allocator? : @CoreFoundation.CFAllocator, @CoreGraphics.CGEvent, UInt32) -> Event raise
 
 pub fn create_event_with_cg_event_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] create_event_with_cg_event_status(S, @CoreGraphics.CGEvent, UInt32) -> (Int32, Event) raise @Objc2Runtime.CocoaError
+pub fn create_event_with_cg_event_status(allocator? : @CoreFoundation.CFAllocator, @CoreGraphics.CGEvent, UInt32) -> (Int32, Event) raise @Objc2Runtime.CocoaError
 
 pub fn create_event_with_cg_event_status_available() -> Bool
 

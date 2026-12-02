@@ -32,10 +32,7 @@ test "CFHost create copy type id" {
     "hostname",
   )
   let host = need(
-    @CFNetwork.cf_host_create_with_name(
-      @CoreFoundation.cf_null(),
-      hostname.raw(),
-    ),
+    @CFNetwork.cf_host_create_with_name(hostname.raw()),
     "CFHostCreateWithName",
   )
   assert_eq(
@@ -43,7 +40,7 @@ test "CFHost create copy type id" {
     @CFNetwork.cf_host_get_type_id(),
   )
   let copy = need(
-    @CFNetwork.cf_host_create_copy(@CoreFoundation.cf_null(), host.raw()),
+    @CFNetwork.cf_host_create_copy(host.raw()),
     "CFHostCreateCopy",
   )
   assert_eq(
@@ -62,7 +59,6 @@ test "CFHTTPMessage request build, serialize, and parse back" {
   assert_eq(@CoreFoundation.cfstring_to_string(version), "HTTP/1.1")
   let req = need(
     @CFNetwork.cfhttp_message_create_request(
-      @CoreFoundation.cf_null(),
       cfstr("POST").raw(),
       url.raw(),
       version,
@@ -111,7 +107,6 @@ test "CFHTTPMessage request build, serialize, and parse back" {
   let wire_bytes = @CoreFoundation.cf_data_to_bytes(wire.raw())
   let text_cf = need(
     @CoreFoundation.cf_string_create_with_bytes(
-      @CoreFoundation.cf_null(),
       wire_bytes,
       wire_bytes.length().to_int64(),
       0x08000100, // kCFStringEncodingUTF8
@@ -126,7 +121,7 @@ test "CFHTTPMessage request build, serialize, and parse back" {
 
   // Parse the wire form back into an empty request.
   let parsed = need(
-    @CFNetwork.cfhttp_message_create_empty(@CoreFoundation.cf_null(), true),
+    @CFNetwork.cfhttp_message_create_empty(true),
     "CFHTTPMessageCreateEmpty",
   )
   assert_false(@CFNetwork.cfhttp_message_is_header_complete(parsed.raw()))
@@ -158,10 +153,7 @@ test "CFHTTPMessage request build, serialize, and parse back" {
   )
   assert_eq(@CoreFoundation.cf_data_to_bytes(pbody.raw()), b"hello")
   let copy = need(
-    @CFNetwork.cfhttp_message_create_copy(
-      @CoreFoundation.cf_null(),
-      parsed.raw(),
-    ),
+    @CFNetwork.cfhttp_message_create_copy(parsed.raw()),
     "CFHTTPMessageCreateCopy",
   )
   assert_true(@CFNetwork.cfhttp_message_is_request(copy.raw()))
@@ -172,7 +164,6 @@ test "CFHTTPMessage response status code and status line" {
   let version = need(@CFNetwork.k_cfhttp_version1_0(), "kCFHTTPVersion1_0")
   let resp = need(
     @CFNetwork.cfhttp_message_create_response(
-      @CoreFoundation.cf_null(),
       404L,
       Some(cfstr("Not Found").raw()),
       version,
@@ -200,7 +191,6 @@ test "CFHTTPMessage response status code and status line" {
 test "CFNetService accessors and TXT record round-trip" {
   let svc = need(
     @CFNetwork.cf_net_service_create(
-      @CoreFoundation.cf_null(),
       cfstr("local.").raw(),
       cfstr("_http._tcp.").raw(),
       cfstr("MoonBit Test").raw(),
@@ -239,10 +229,7 @@ test "CFNetService accessors and TXT record round-trip" {
     "dict",
   )
   let txt = need(
-    @CFNetwork.cf_net_service_create_txt_data_with_dictionary(
-      @CoreFoundation.cf_null(),
-      dict.raw(),
-    ),
+    @CFNetwork.cf_net_service_create_txt_data_with_dictionary(dict.raw()),
     "CFNetServiceCreateTXTDataWithDictionary",
   )
   // One length-prefixed "path=/index.html" entry.
@@ -254,10 +241,7 @@ test "CFNetService accessors and TXT record round-trip" {
   assert_eq(@CoreFoundation.cf_data_to_bytes(stored), raw)
 
   let back = need(
-    @CFNetwork.cf_net_service_create_dictionary_with_txt_data(
-      @CoreFoundation.cf_null(),
-      txt.raw(),
-    ),
+    @CFNetwork.cf_net_service_create_dictionary_with_txt_data(txt.raw()),
     "CFNetServiceCreateDictionaryWithTXTData",
   )
   assert_eq(@CoreFoundation.cf_dictionary_count(back.raw()), 1L)
@@ -325,10 +309,7 @@ test "CFHost blocking resolution of localhost yields loopback addresses" {
     "hostname",
   )
   let host = need(
-    @CFNetwork.cf_host_create_with_name(
-      @CoreFoundation.cf_null(),
-      hostname.raw(),
-    ),
+    @CFNetwork.cf_host_create_with_name(hostname.raw()),
     "CFHostCreateWithName",
   )
   // Not started yet: no addressing, hasBeenResolved = false.
@@ -381,7 +362,6 @@ test "CFHTTPAuthentication from a 401 reports CFStreamError; AddAuthentication s
   let version = need(@CFNetwork.k_cfhttp_version1_1(), "kCFHTTPVersion1_1")
   let resp = need(
     @CFNetwork.cfhttp_message_create_response(
-      @CoreFoundation.cf_null(),
       401L,
       Some(cfstr("Unauthorized").raw()),
       version,
@@ -394,10 +374,7 @@ test "CFHTTPAuthentication from a 401 reports CFStreamError; AddAuthentication s
     Some(cfstr("Basic realm=\"moon\"").raw()),
   )
   let auth = need(
-    @CFNetwork.cfhttp_authentication_create_from_response(
-      @CoreFoundation.cf_null(),
-      resp.raw(),
-    ),
+    @CFNetwork.cfhttp_authentication_create_from_response(resp.raw()),
     "CFHTTPAuthenticationCreateFromResponse",
   )
   assert_eq(
@@ -422,7 +399,6 @@ test "CFHTTPAuthentication from a 401 reports CFStreamError; AddAuthentication s
 
   let req = need(
     @CFNetwork.cfhttp_message_create_request(
-      @CoreFoundation.cf_null(),
       cfstr("GET").raw(),
       url.raw(),
       version,
@@ -460,14 +436,10 @@ test "CFStreamCreatePairWithSocketToCFHost returns unopened streams" {
     "hostname",
   )
   let host = need(
-    @CFNetwork.cf_host_create_with_name(
-      @CoreFoundation.cf_null(),
-      hostname.raw(),
-    ),
+    @CFNetwork.cf_host_create_with_name(hostname.raw()),
     "CFHostCreateWithName",
   )
   let (rs, ws) = @CFNetwork.cf_stream_create_pair_with_socket_to_cf_host(
-    @CoreFoundation.cf_null(),
     host.raw(),
     9,
   )

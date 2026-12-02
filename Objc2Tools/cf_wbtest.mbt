@@ -17,8 +17,8 @@ fn cf_out() -> Emitted {
 test "CoreFoundation sdk-stubs parse CFRetain/CFRelease/CFString" {
   let ir = cf_ir()
   inspect(ir.classes.length(), content="0")
-  // Five functions plus the `@opaque:CFStringRef` typedef record.
-  inspect(ir.functions.length(), content="6")
+  // Five functions plus `@opaque:CFAllocatorRef` and `@opaque:CFStringRef`.
+  inspect(ir.functions.length(), content="7")
   inspect(ir.function("CFRetain").unwrap().name, content="CFRetain")
   inspect(ir.function("CFRelease").unwrap().name, content="CFRelease")
   inspect(
@@ -63,7 +63,7 @@ test "CoreFoundation IR encodings for allowlist types" {
 test "CoreFoundation skiplist default emits stub symbols" {
   let ir = cf_ir()
   let applied = cf_cfg().apply(ir)
-  inspect(applied.functions.length(), content="6")
+  inspect(applied.functions.length(), content="7")
   inspect(
     applied.function("CFNotAllowlisted").unwrap().name,
     content="CFNotAllowlisted",

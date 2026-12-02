@@ -92,6 +92,9 @@ enum {
   CXCursor_ObjCSuperClassRef = 40,
   CXCursor_ObjCProtocolRef = 41,
   CXCursor_ObjCClassRef = 42,
+  CXCursor_UnexposedAttr = 400,
+  CXCursor_NSReturnsRetained = 420,
+  CXCursor_NSReturnsNotRetained = 421,
   CXChildVisit_Break = 0,
   CXChildVisit_Continue = 1,
   CXChildVisit_Recurse = 2,
@@ -238,6 +241,7 @@ static CXString (*p_prop_getter)(CXCursor);
 static CXString (*p_prop_setter)(CXCursor);
 /* Optional: Apple header doc comments (block, HeaderDoc and `///`). */
 static CXString (*p_rawComment)(CXCursor);
+static CXString (*p_getCursorPrettyPrinted)(CXCursor, void *);
 static CXSourceLocation (*p_getCursorLocation)(CXCursor);
 static void (*p_getSpellingLocation)(CXSourceLocation, CXFile *, unsigned *,
                                      unsigned *, unsigned *);
@@ -598,6 +602,8 @@ static int load_syms(char *err, size_t errlen) {
       (CXString(*)(CXCursor))dlsym(g_lib, "clang_Cursor_getObjCPropertySetterName");
   p_rawComment =
       (CXString(*)(CXCursor))dlsym(g_lib, "clang_Cursor_getRawCommentText");
+  p_getCursorPrettyPrinted = (CXString (*)(CXCursor, void *))dlsym(
+      g_lib, "clang_getCursorPrettyPrinted");
   OBJC2_DLSYM(p_getCursorLocation, "clang_getCursorLocation");
   OBJC2_DLSYM(p_getSpellingLocation, "clang_getSpellingLocation");
   OBJC2_DLSYM(p_getExpansionLocation, "clang_getExpansionLocation");
@@ -1258,6 +1264,121 @@ static int emit_avail(buf_t *b, CXCursor cursor) {
   return ok;
 }
 
+typedef struct {
+  int ns_retained;
+  int ns_not_retained;
+  int has_unexposed_attr;
+} fn_attr_scan_t;
+
+static int visit_fn_attrs(CXCursor c, CXCursor parent, CXClientData data) {
+  (void)parent;
+  fn_attr_scan_t *st = (fn_attr_scan_t *)data;
+  int k = p_getCursorKind(c);
+  if (k == CXCursor_NSReturnsRetained) {
+    st->ns_retained = 1;
+  } else if (k == CXCursor_NSReturnsNotRetained) {
+    st->ns_not_retained = 1;
+  } else if (k == CXCursor_UnexposedAttr) {
+    st->has_unexposed_attr = 1;
+  }
+  return CXChildVisit_Continue;
+}
+
+static int is_c_ident_char(char c) {
+  return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') ||
+         (c >= '0' && c <= '9') || c == '_';
+}
+
+static int slice_contains(const char *s, size_t len, const char *needle) {
+  size_t nlen = strlen(needle);
+  size_t i;
+  if (nlen == 0 || len < nlen) {
+    return 0;
+  }
+  for (i = 0; i + nlen <= len; i++) {
+    if (memcmp(s + i, needle, nlen) == 0) {
+      return 1;
+    }
+  }
+  return 0;
+}
+
+/* Extract CF_RETURNS_RETAINED / NS_RETURNS_RETAINED / CF_RETURNS_NOT_RETAINED
+ * / NS_RETURNS_NOT_RETAINED attached to the FunctionDecl itself (never attrs
+ * inside parameter declarations such as CV_RETURNS_RETAINED_PARAMETER). */
+static void scan_fn_return_attrs(CXCursor cursor, const char *name,
+                                 int *out_retained, int *out_not_retained) {
+  fn_attr_scan_t st;
+  memset(&st, 0, sizeof st);
+  p_visitChildren(cursor, visit_fn_attrs, &st);
+  *out_retained = st.ns_retained;
+  *out_not_retained = st.ns_not_retained;
+  if (!st.has_unexposed_attr || p_getCursorPrettyPrinted == NULL ||
+      name == NULL || name[0] == '\0') {
+    return;
+  }
+  {
+    CXString pps = p_getCursorPrettyPrinted(cursor, NULL);
+    const char *pp = p_getCString(pps);
+    if (pp != NULL) {
+      size_t pplen = strlen(pp);
+      size_t nlen = strlen(name);
+      const char *param_open = NULL;
+      const char *param_close = NULL;
+      const char *p = pp;
+      while (*p != '\0') {
+        const char *hit = strstr(p, name);
+        if (hit == NULL) {
+          break;
+        }
+        if ((hit == pp || !is_c_ident_char(hit[-1])) &&
+            !is_c_ident_char(hit[nlen])) {
+          const char *q = hit + nlen;
+          while (*q == ' ' || *q == '\t') {
+            q++;
+          }
+          if (*q == '(') {
+            int depth = 1;
+            const char *r = q + 1;
+            while (*r != '\0' && depth > 0) {
+              if (*r == '(') {
+                depth++;
+              } else if (*r == ')') {
+                depth--;
+              }
+              r++;
+            }
+            if (depth == 0) {
+              param_open = q;
+              param_close = r - 1;
+              break;
+            }
+          }
+        }
+        p = hit + 1;
+      }
+      if (param_open != NULL && param_close != NULL) {
+        size_t pre_len = (size_t)(param_open - pp);
+        const char *suf = param_close + 1;
+        size_t suf_len = pplen - (size_t)(suf - pp);
+        if (slice_contains(pp, pre_len, "cf_returns_retained") ||
+            slice_contains(suf, suf_len, "cf_returns_retained") ||
+            slice_contains(pp, pre_len, "ns_returns_retained") ||
+            slice_contains(suf, suf_len, "ns_returns_retained")) {
+          *out_retained = 1;
+        }
+        if (slice_contains(pp, pre_len, "cf_returns_not_retained") ||
+            slice_contains(suf, suf_len, "cf_returns_not_retained") ||
+            slice_contains(pp, pre_len, "ns_returns_not_retained") ||
+            slice_contains(suf, suf_len, "ns_returns_not_retained")) {
+          *out_not_retained = 1;
+        }
+      }
+    }
+    p_disposeString(pps);
+  }
+}
+
 static int emit_function(tu_ctx_t *ctx, buf_t *b, CXCursor cursor) {
   char *name = cx_dup(p_getCursorSpelling(cursor));
   char framework[128];
@@ -1266,12 +1387,17 @@ static int emit_function(tu_ctx_t *ctx, buf_t *b, CXCursor cursor) {
   int i;
   int ok;
   int foreign;
+  int ret_retained = 0;
+  int ret_not_retained = 0;
   if (name == NULL || name[0] == '\0') {
     free(name);
     return 1;
   }
   cursor_framework(ctx, cursor, framework, sizeof framework);
   foreign = is_foreign_fw(ctx, framework);
+  if (!foreign) {
+    scan_fn_return_attrs(cursor, name, &ret_retained, &ret_not_retained);
+  }
   ok = buf_puts(b, "{\"name\":") && buf_json_str(b, name) &&
        buf_puts(b, ",\"framework\":") && buf_json_str(b, framework) &&
        buf_puts(b, ",\"return\":") && emit_type(b, ret) &&
@@ -1287,7 +1413,14 @@ static int emit_function(tu_ctx_t *ctx, buf_t *b, CXCursor cursor) {
          buf_putc(b, '}');
     free(arg_name);
   }
-  ok = ok && buf_putc(b, ']') &&
+  ok = ok && buf_putc(b, ']');
+  if (ret_retained) {
+    ok = ok && buf_puts(b, ",\"returns_retained\":true");
+  }
+  if (ret_not_retained) {
+    ok = ok && buf_puts(b, ",\"returns_not_retained\":true");
+  }
+  ok = ok &&
        (foreign ? 1 : (emit_doc(b, cursor) && emit_avail(b, cursor))) &&
        buf_putc(b, '}');
   free(name);
@@ -2298,7 +2431,7 @@ static int emit_typedef_opaque(tu_ctx_t *ctx, CXCursor cursor) {
   name = cx_dup(p_getCursorSpelling(cursor));
   if (name == NULL || name[0] == '\0' || name[0] == '_' ||
       strcmp(name, "CFTypeRef") == 0 || strcmp(name, "CFPropertyListRef") == 0 ||
-      strcmp(name, "CFAllocatorRef") == 0 || strlen(name) > 200) {
+      strlen(name) > 200) {
     free(name);
     return 1;
   }

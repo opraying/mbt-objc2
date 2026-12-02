@@ -4,10 +4,8 @@
 ///|
 test "date: system_time_roundtrip" {
   // SystemTime <-> CFDate maps to Unix seconds <-> CFDate (cf_date_from_unix).
-  let alloc = @CoreFoundation.cf_null()
   let date1 = need(
     @CoreFoundation.cf_date_create(
-      alloc,
       @CoreFoundation.cf_absolute_time_get_current(),
     ),
     "date1",

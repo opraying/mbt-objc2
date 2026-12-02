@@ -14,9 +14,7 @@ test "string: basic_conversion" {
 test "string: cstr_conversion" {
   let s = need(
     @CoreFoundation.cf_string_create_with_c_string(
-      @CoreFoundation.cf_null(),
-      b"abc\xf8xyz\x00",
-      @CoreFoundation.kCFStringEncodingISOLatin1,
+      b"abc\xf8xyz\x00", @CoreFoundation.kCFStringEncodingISOLatin1,
     ),
     "latin1",
   )
@@ -36,7 +34,6 @@ test "string: byte_conversion" {
     let (bytes, encoding, expected) = row
     let s = need(
       @CoreFoundation.cf_string_create_with_bytes(
-        @CoreFoundation.cf_null(),
         bytes,
         bytes.length().to_int64(),
         encoding,
@@ -53,11 +50,7 @@ test "string: byte_conversion" {
 test "string: from_incomplete" {
   let s = need(
     @CoreFoundation.cf_string_create_with_bytes(
-      @CoreFoundation.cf_null(),
-      b"\xd8\x3d\xde",
-      3L,
-      @CoreFoundation.kCFStringEncodingUTF16BE,
-      false,
+      b"\xd8\x3d\xde", 3L, @CoreFoundation.kCFStringEncodingUTF16BE, false,
     ),
     "incomplete",
   )

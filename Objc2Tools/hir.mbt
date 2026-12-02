@@ -2,7 +2,7 @@
 /// Compact binary `HeaderIr` cache (`.hir`). Hot path does not use JSON.
 ///
 /// Layout (little-endian):
-///   magic "HIR3"
+///   magic "HIR4"
 ///   u32 n_classes | classes…
 ///   u32 n_functions | functions…
 ///   u32 n_constants | constants…
@@ -130,6 +130,9 @@ fn HirBuf::put_fn(self : HirBuf, f : FnIr) -> Unit {
   self.put_str(f.name)
   self.put_str(f.framework)
   self.put_type(f.return_ty)
+  let flags = (if f.returns_retained { 1 } else { 0 }) |
+    (if f.returns_not_retained { 2 } else { 0 })
+  self.put_u8(flags)
   self.put_u32(f.args.length())
   for a in f.args {
     self.put_arg(a)
@@ -153,7 +156,7 @@ pub fn HeaderIr::to_hir_bytes(self : HeaderIr) -> Bytes {
   w.put_u8('H'.to_int())
   w.put_u8('I'.to_int())
   w.put_u8('R'.to_int())
-  w.put_u8('3'.to_int())
+  w.put_u8('4'.to_int())
   w.put_u32(self.classes.length())
   for c in self.classes {
     w.put_class(c)
@@ -354,20 +357,31 @@ fn HirReader::fn_(self : HirReader) -> Result[FnIr, String] {
           match self.ty() {
             Err(e) => Err(e)
             Ok(return_ty) =>
-              match self.u32() {
+              match self.u8() {
                 Err(e) => Err(e)
-                Ok(n) => {
-                  let args : Array[ArgIr] = []
-                  let mut k = 0
-                  while k < n {
-                    match self.arg() {
-                      Err(e) => return Err(e)
-                      Ok(a) => args.push(a)
+                Ok(flags) =>
+                  match self.u32() {
+                    Err(e) => Err(e)
+                    Ok(n) => {
+                      let args : Array[ArgIr] = []
+                      let mut k = 0
+                      while k < n {
+                        match self.arg() {
+                          Err(e) => return Err(e)
+                          Ok(a) => args.push(a)
+                        }
+                        k = k + 1
+                      }
+                      Ok({
+                        name,
+                        framework,
+                        return_ty,
+                        args,
+                        returns_retained: (flags & 1) != 0,
+                        returns_not_retained: (flags & 2) != 0,
+                      })
                     }
-                    k = k + 1
                   }
-                  Ok({ name, framework, return_ty, args, })
-                }
               }
           }
       }
@@ -433,7 +447,7 @@ pub fn HeaderIr::from_hir_bytes(data : Bytes) -> Result[HeaderIr, String] {
                   if !(b0 == 'H'.to_int() &&
                     b1 == 'I'.to_int() &&
                     b2 == 'R'.to_int() &&
-                    b3 == '3'.to_int()) {
+                    b3 == '4'.to_int()) {
                     return Err("bad hir magic")
                   }
               }

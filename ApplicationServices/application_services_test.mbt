@@ -146,28 +146,16 @@ test "PMPageFormat scale and orientation" {
 ///|
 test "AXTextMarker and AXTextMarkerRange from bytes" {
   let start = need(
-    @ApplicationServices.ax_text_marker_create(
-      @CoreFoundation.cf_null(),
-      b"hello",
-      5L,
-    ),
+    @ApplicationServices.ax_text_marker_create(b"hello", 5L),
     "AXTextMarkerCreate",
   )
   assert_eq(@ApplicationServices.ax_text_marker_get_length(start.raw()), 5L)
   let end_ = need(
-    @ApplicationServices.ax_text_marker_create(
-      @CoreFoundation.cf_null(),
-      b"world!!",
-      7L,
-    ),
+    @ApplicationServices.ax_text_marker_create(b"world!!", 7L),
     "AXTextMarkerCreate end",
   )
   let range = need(
-    @ApplicationServices.ax_text_marker_range_create(
-      @CoreFoundation.cf_null(),
-      start.raw(),
-      end_.raw(),
-    ),
+    @ApplicationServices.ax_text_marker_range_create(start.raw(), end_.raw()),
     "AXTextMarkerRangeCreate",
   )
   let s2 = need(
@@ -182,11 +170,7 @@ test "AXTextMarker and AXTextMarkerRange from bytes" {
   assert_eq(@ApplicationServices.ax_text_marker_get_length(e2.raw()), 7L)
   let range2 = need(
     @ApplicationServices.ax_text_marker_range_create_with_bytes(
-      @CoreFoundation.cf_null(),
-      b"ab",
-      2L,
-      b"abc",
-      3L,
+      b"ab", 2L, b"abc", 3L,
     ),
     "AXTextMarkerRangeCreateWithBytes",
   )

@@ -325,6 +325,14 @@ pub fn ar_accessory_anchor_is_tracked(@Objc2Runtime.Object) -> Bool raise @Objc2
 
 pub fn ar_accessory_anchor_is_tracked_available() -> Bool
 
+pub let ar_accessory_anchor_tracking_state_orientation_tracked : Int64
+
+pub let ar_accessory_anchor_tracking_state_position_orientation_tracked : Int64
+
+pub let ar_accessory_anchor_tracking_state_position_orientation_tracked_low_accuracy : Int64
+
+pub let ar_accessory_anchor_tracking_state_untracked : Int64
+
 pub fn ar_accessory_anchors_enumerate_anchors(@Objc2Runtime.Object, (@Objc2Runtime.Object) -> Bool) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn ar_accessory_anchors_enumerate_anchors_available() -> Bool
@@ -340,6 +348,12 @@ pub fn ar_accessory_anchors_enumerate_anchors_raw_available() -> Bool
 pub fn ar_accessory_anchors_get_count(@Objc2Runtime.Object) -> UInt64 raise @Objc2Runtime.CocoaError
 
 pub fn ar_accessory_anchors_get_count_available() -> Bool
+
+pub let ar_accessory_chirality_left : Int64
+
+pub let ar_accessory_chirality_right : Int64
+
+pub let ar_accessory_chirality_unspecified : Int64
 
 pub fn ar_accessory_copy_location_names(@Objc2Runtime.Object) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
 
@@ -391,6 +405,8 @@ pub fn ar_accessory_location_name_grip() -> Bytes
 
 pub fn ar_accessory_location_name_grip_surface() -> Bytes
 
+pub let ar_accessory_source_type_device : Int64
+
 pub fn ar_accessory_tracking_configuration_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
 
 pub fn ar_accessory_tracking_configuration_create_available() -> Bool
@@ -398,6 +414,10 @@ pub fn ar_accessory_tracking_configuration_create_available() -> Bool
 pub fn ar_accessory_tracking_configuration_set_accessories(@Objc2Runtime.Object, @Objc2Runtime.Object) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn ar_accessory_tracking_configuration_set_accessories_available() -> Bool
+
+pub let ar_accessory_tracking_error_code_accessory_loading_failed : Int64
+
+pub let ar_accessory_tracking_error_code_update_accessories_failed : Int64
 
 pub fn ar_accessory_tracking_provider_create(@Objc2Runtime.Object) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
 
@@ -481,6 +501,22 @@ pub fn ar_authorization_results_get_count(@Objc2Runtime.Object) -> UInt64 raise 
 
 pub fn ar_authorization_results_get_count_available() -> Bool
 
+pub let ar_authorization_status_allowed : Int64
+
+pub let ar_authorization_status_denied : Int64
+
+pub let ar_authorization_status_not_determined : Int64
+
+pub let ar_authorization_type_accessory_tracking : UInt64
+
+pub let ar_authorization_type_camera_access : UInt64
+
+pub let ar_authorization_type_hand_tracking : UInt64
+
+pub let ar_authorization_type_none : UInt64
+
+pub let ar_authorization_type_world_sensing : UInt64
+
 pub fn ar_barcode_anchor_copy_payload_data(@Objc2Runtime.Object) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
 
 pub fn ar_barcode_anchor_copy_payload_data_available() -> Bool
@@ -560,6 +596,56 @@ pub fn ar_barcode_detection_provider_set_update_handler_f_available() -> Bool
 pub fn ar_barcode_detection_provider_set_update_handler_raw(@Objc2Runtime.Object, @Dispatch.DispatchQueue?, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn ar_barcode_detection_provider_set_update_handler_raw_available() -> Bool
+
+pub let ar_barcode_detection_symbology_aztec : UInt64
+
+pub let ar_barcode_detection_symbology_codabar : UInt64
+
+pub let ar_barcode_detection_symbology_code_128 : UInt64
+
+pub let ar_barcode_detection_symbology_code_39 : UInt64
+
+pub let ar_barcode_detection_symbology_code_39_checksum : UInt64
+
+pub let ar_barcode_detection_symbology_code_39_full_ascii : UInt64
+
+pub let ar_barcode_detection_symbology_code_39_full_ascii_checksum : UInt64
+
+pub let ar_barcode_detection_symbology_code_93 : UInt64
+
+pub let ar_barcode_detection_symbology_code_93i : UInt64
+
+pub let ar_barcode_detection_symbology_data_matrix : UInt64
+
+pub let ar_barcode_detection_symbology_ean_13 : UInt64
+
+pub let ar_barcode_detection_symbology_ean_8 : UInt64
+
+pub let ar_barcode_detection_symbology_gs1_databar : UInt64
+
+pub let ar_barcode_detection_symbology_gs1_databar_expanded : UInt64
+
+pub let ar_barcode_detection_symbology_gs1_databar_limited : UInt64
+
+pub let ar_barcode_detection_symbology_itf : UInt64
+
+pub let ar_barcode_detection_symbology_itf_14 : UInt64
+
+pub let ar_barcode_detection_symbology_itf_checksum : UInt64
+
+pub let ar_barcode_detection_symbology_micropdf417 : UInt64
+
+pub let ar_barcode_detection_symbology_microqr : UInt64
+
+pub let ar_barcode_detection_symbology_msi_plessey : UInt64
+
+pub let ar_barcode_detection_symbology_none : UInt64
+
+pub let ar_barcode_detection_symbology_pdf417 : UInt64
+
+pub let ar_barcode_detection_symbology_qr : UInt64
+
+pub let ar_barcode_detection_symbology_upce : UInt64
 
 pub fn ar_blend_shape_location_brow_down_left() -> String?
 
@@ -769,6 +855,14 @@ pub fn ar_camera_frame_samples_get_count(@Objc2Runtime.Object) -> UInt64 raise @
 
 pub fn ar_camera_frame_samples_get_count_available() -> Bool
 
+pub let ar_camera_position_left : UInt16
+
+pub let ar_camera_position_right : UInt16
+
+pub let ar_camera_rectification_type_mono : Int64
+
+pub let ar_camera_rectification_type_stereo_corrected : Int64
+
 pub fn ar_camera_region_anchor_create_with_parameters((Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double), Double, Double, Int64) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
 
 pub fn ar_camera_region_anchor_create_with_parameters_available() -> Bool
@@ -829,6 +923,14 @@ pub fn ar_camera_region_configuration_create() -> @Foundation.NSObject raise @Ob
 
 pub fn ar_camera_region_configuration_create_available() -> Bool
 
+pub let ar_camera_region_contrast_and_vibrancy : Int64
+
+pub let ar_camera_region_error_code_add_anchor_failed : Int64
+
+pub let ar_camera_region_error_code_anchor_max_limit_reached : Int64
+
+pub let ar_camera_region_error_code_remove_anchor_failed : Int64
+
 pub fn ar_camera_region_provider_add_camera_region_anchor(@Objc2Runtime.Object, @Objc2Runtime.Object, (@Objc2Runtime.Object, Bool, @Objc2Runtime.Object?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn ar_camera_region_provider_add_camera_region_anchor_available() -> Bool
@@ -884,6 +986,10 @@ pub fn ar_camera_region_provider_set_update_handler_for_anchor_with_identifier_f
 pub fn ar_camera_region_provider_set_update_handler_for_anchor_with_identifier_raw(@Objc2Runtime.Object, Bytes, @Dispatch.DispatchQueue?, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn ar_camera_region_provider_set_update_handler_for_anchor_with_identifier_raw_available() -> Bool
+
+pub let ar_camera_region_stabilization : Int64
+
+pub let ar_camera_type_main : Int64
 
 pub fn ar_camera_video_format_copy_supported_video_formats(Int64, UInt16) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
 
@@ -969,6 +1075,14 @@ pub fn ar_data_provider_get_state(@Objc2Runtime.Object) -> Int64 raise @Objc2Run
 
 pub fn ar_data_provider_get_state_available() -> Bool
 
+pub let ar_data_provider_state_initialized : Int64
+
+pub let ar_data_provider_state_paused : Int64
+
+pub let ar_data_provider_state_running : Int64
+
+pub let ar_data_provider_state_stopped : Int64
+
 pub fn ar_data_providers_add_data_provider(@Objc2Runtime.Object, @Objc2Runtime.Object) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn ar_data_providers_add_data_provider_available() -> Bool
@@ -1032,6 +1146,16 @@ pub fn ar_device_anchor_get_tracking_state_available() -> Bool
 pub fn ar_device_anchor_is_tracked(@Objc2Runtime.Object) -> Bool raise @Objc2Runtime.CocoaError
 
 pub fn ar_device_anchor_is_tracked_available() -> Bool
+
+pub let ar_device_anchor_query_status_failure : Int64
+
+pub let ar_device_anchor_query_status_success : Int64
+
+pub let ar_device_anchor_tracking_state_orientation_tracked : Int64
+
+pub let ar_device_anchor_tracking_state_tracked : Int64
+
+pub let ar_device_anchor_tracking_state_untracked : Int64
 
 pub let ar_device_fit_status_eyes_above : Int64
 
@@ -1207,6 +1331,10 @@ pub fn ar_geometry_element_is_equal_to_geometry_element(@Objc2Runtime.Object?, @
 
 pub fn ar_geometry_element_is_equal_to_geometry_element_available() -> Bool
 
+pub let ar_geometry_primitive_type_line : Int64
+
+pub let ar_geometry_primitive_type_triangle : Int64
+
 pub fn ar_geometry_source_get_buffer(@Objc2Runtime.Object) -> @Metal.MTLBuffer raise @Objc2Runtime.CocoaError
 
 pub fn ar_geometry_source_get_buffer_available() -> Bool
@@ -1273,6 +1401,18 @@ pub fn ar_hand_anchor_is_tracked(@Objc2Runtime.Object) -> Bool raise @Objc2Runti
 
 pub fn ar_hand_anchor_is_tracked_available() -> Bool
 
+pub let ar_hand_anchor_query_status_failure : Int64
+
+pub let ar_hand_anchor_query_status_success : Int64
+
+pub let ar_hand_chirality_left : Int64
+
+pub let ar_hand_chirality_right : Int64
+
+pub let ar_hand_fidelity_high : Int64
+
+pub let ar_hand_fidelity_nominal : Int64
+
 pub fn ar_hand_skeleton_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
 
 pub fn ar_hand_skeleton_create_available() -> Bool
@@ -1296,6 +1436,60 @@ pub fn ar_hand_skeleton_get_joint_named_available() -> Bool
 pub fn ar_hand_skeleton_is_equal_to_hand_skeleton(@Objc2Runtime.Object?, @Objc2Runtime.Object?) -> Bool raise @Objc2Runtime.CocoaError
 
 pub fn ar_hand_skeleton_is_equal_to_hand_skeleton_available() -> Bool
+
+pub let ar_hand_skeleton_joint_name_forearm_arm : UInt64
+
+pub let ar_hand_skeleton_joint_name_forearm_wrist : UInt64
+
+pub let ar_hand_skeleton_joint_name_index_finger_intermediate_base : UInt64
+
+pub let ar_hand_skeleton_joint_name_index_finger_intermediate_tip : UInt64
+
+pub let ar_hand_skeleton_joint_name_index_finger_knuckle : UInt64
+
+pub let ar_hand_skeleton_joint_name_index_finger_metacarpal : UInt64
+
+pub let ar_hand_skeleton_joint_name_index_finger_tip : UInt64
+
+pub let ar_hand_skeleton_joint_name_little_finger_intermediate_base : UInt64
+
+pub let ar_hand_skeleton_joint_name_little_finger_intermediate_tip : UInt64
+
+pub let ar_hand_skeleton_joint_name_little_finger_knuckle : UInt64
+
+pub let ar_hand_skeleton_joint_name_little_finger_metacarpal : UInt64
+
+pub let ar_hand_skeleton_joint_name_little_finger_tip : UInt64
+
+pub let ar_hand_skeleton_joint_name_middle_finger_intermediate_base : UInt64
+
+pub let ar_hand_skeleton_joint_name_middle_finger_intermediate_tip : UInt64
+
+pub let ar_hand_skeleton_joint_name_middle_finger_knuckle : UInt64
+
+pub let ar_hand_skeleton_joint_name_middle_finger_metacarpal : UInt64
+
+pub let ar_hand_skeleton_joint_name_middle_finger_tip : UInt64
+
+pub let ar_hand_skeleton_joint_name_ring_finger_intermediate_base : UInt64
+
+pub let ar_hand_skeleton_joint_name_ring_finger_intermediate_tip : UInt64
+
+pub let ar_hand_skeleton_joint_name_ring_finger_knuckle : UInt64
+
+pub let ar_hand_skeleton_joint_name_ring_finger_metacarpal : UInt64
+
+pub let ar_hand_skeleton_joint_name_ring_finger_tip : UInt64
+
+pub let ar_hand_skeleton_joint_name_thumb_intermediate_base : UInt64
+
+pub let ar_hand_skeleton_joint_name_thumb_intermediate_tip : UInt64
+
+pub let ar_hand_skeleton_joint_name_thumb_knuckle : UInt64
+
+pub let ar_hand_skeleton_joint_name_thumb_tip : UInt64
+
+pub let ar_hand_skeleton_joint_name_wrist : UInt64
 
 pub fn ar_hand_tracking_configuration_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
 
@@ -1455,6 +1649,34 @@ pub fn ar_mesh_anchors_get_count(@Objc2Runtime.Object) -> UInt64 raise @Objc2Run
 
 pub fn ar_mesh_anchors_get_count_available() -> Bool
 
+pub let ar_mesh_classification_bed : Int64
+
+pub let ar_mesh_classification_cabinet : Int64
+
+pub let ar_mesh_classification_ceiling : Int64
+
+pub let ar_mesh_classification_door : Int64
+
+pub let ar_mesh_classification_floor : Int64
+
+pub let ar_mesh_classification_home_appliance : Int64
+
+pub let ar_mesh_classification_none : Int64
+
+pub let ar_mesh_classification_plant : Int64
+
+pub let ar_mesh_classification_seat : Int64
+
+pub let ar_mesh_classification_stairs : Int64
+
+pub let ar_mesh_classification_table : Int64
+
+pub let ar_mesh_classification_tv : Int64
+
+pub let ar_mesh_classification_wall : Int64
+
+pub let ar_mesh_classification_window : Int64
+
 pub fn ar_mesh_geometries_enumerate_geometries(@Objc2Runtime.Object, (@Objc2Runtime.Object) -> Bool) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn ar_mesh_geometries_enumerate_geometries_available() -> Bool
@@ -1607,6 +1829,8 @@ pub fn ar_object_tracking_configuration_set_stationary_object_tracking_rate(@Obj
 
 pub fn ar_object_tracking_configuration_set_stationary_object_tracking_rate_available() -> Bool
 
+pub let ar_object_tracking_error_code_reference_object_loading_failed : Int64
+
 pub fn ar_object_tracking_provider_copy_all_object_anchors(@Objc2Runtime.Object) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
 
 pub fn ar_object_tracking_provider_copy_all_object_anchors_available() -> Bool
@@ -1634,6 +1858,14 @@ pub fn ar_object_tracking_provider_set_update_handler_f_available() -> Bool
 pub fn ar_object_tracking_provider_set_update_handler_raw(@Objc2Runtime.Object, @Dispatch.DispatchQueue?, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn ar_object_tracking_provider_set_update_handler_raw_available() -> Bool
+
+pub let ar_plane_alignment_horizontal : Int64
+
+pub let ar_plane_alignment_none : Int64
+
+pub let ar_plane_alignment_slanted : Int64
+
+pub let ar_plane_alignment_vertical : Int64
 
 pub fn ar_plane_anchor_get_alignment(@Objc2Runtime.Object) -> Int64
 
@@ -1678,6 +1910,26 @@ pub fn ar_plane_anchors_enumerate_anchors_raw(@Objc2Runtime.Object, @Objc2Runtim
 pub fn ar_plane_anchors_get_count(@Objc2Runtime.Object) -> UInt64 raise @Objc2Runtime.CocoaError
 
 pub fn ar_plane_anchors_get_count_available() -> Bool
+
+pub let ar_plane_classification_ceiling : Int64
+
+pub let ar_plane_classification_door : Int64
+
+pub let ar_plane_classification_floor : Int64
+
+pub let ar_plane_classification_seat : Int64
+
+pub let ar_plane_classification_status_not_available : Int64
+
+pub let ar_plane_classification_status_undetermined : Int64
+
+pub let ar_plane_classification_status_unknown : Int64
+
+pub let ar_plane_classification_table : Int64
+
+pub let ar_plane_classification_wall : Int64
+
+pub let ar_plane_classification_window : Int64
 
 pub fn ar_plane_detection_configuration_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
 
@@ -2041,6 +2293,10 @@ pub fn ar_scene_reconstruction_configuration_set_scene_reconstruction_mode(@Objc
 
 pub fn ar_scene_reconstruction_configuration_set_scene_reconstruction_mode_available() -> Bool
 
+pub let ar_scene_reconstruction_mode_classification : UInt64
+
+pub let ar_scene_reconstruction_mode_default : UInt64
+
 pub fn ar_scene_reconstruction_provider_copy_all_mesh_anchors(@Objc2Runtime.Object) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
 
 pub fn ar_scene_reconstruction_provider_copy_all_mesh_anchors_available() -> Bool
@@ -2074,6 +2330,10 @@ pub fn ar_session_copy_data_providers_available() -> Bool
 pub fn ar_session_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
 
 pub fn ar_session_create_available() -> Bool
+
+pub let ar_session_error_code_data_provider_failed_to_run : Int64
+
+pub let ar_session_error_code_data_provider_not_authorized : Int64
 
 pub fn ar_session_query_authorization_results(@Objc2Runtime.Object, UInt64, (@Objc2Runtime.Object, @Objc2Runtime.Object?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
 
@@ -2277,9 +2537,41 @@ pub fn ar_strings_get_count(@Objc2Runtime.Object) -> UInt64 raise @Objc2Runtime.
 
 pub fn ar_strings_get_count_available() -> Bool
 
+pub let ar_surface_classification_bed : Int64
+
+pub let ar_surface_classification_cabinet : Int64
+
+pub let ar_surface_classification_ceiling : Int64
+
+pub let ar_surface_classification_door : Int64
+
+pub let ar_surface_classification_floor : Int64
+
+pub let ar_surface_classification_home_appliance : Int64
+
+pub let ar_surface_classification_none : Int64
+
+pub let ar_surface_classification_plant : Int64
+
+pub let ar_surface_classification_seat : Int64
+
+pub let ar_surface_classification_stairs : Int64
+
+pub let ar_surface_classification_table : Int64
+
+pub let ar_surface_classification_tv : Int64
+
+pub let ar_surface_classification_wall : Int64
+
+pub let ar_surface_classification_window : Int64
+
 pub fn ar_trackable_anchor_is_tracked(@Objc2Runtime.Object) -> Bool raise @Objc2Runtime.CocoaError
 
 pub fn ar_trackable_anchor_is_tracked_available() -> Bool
+
+pub let ar_transform_correction_none : Int64
+
+pub let ar_transform_correction_rendered : Int64
 
 pub fn ar_viewpoint_properties_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
 
@@ -2397,6 +2689,10 @@ pub fn ar_world_anchor_shared_with_nearby_participants_create((Double, Double, D
 
 pub fn ar_world_anchor_shared_with_nearby_participants_create_available() -> Bool
 
+pub let ar_world_anchor_sharing_availability_available : Int64
+
+pub let ar_world_anchor_sharing_availability_unavailable : Int64
+
 pub fn ar_world_anchors_enumerate_anchors(@Objc2Runtime.Object, (@Objc2Runtime.Object) -> Bool) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn ar_world_anchors_enumerate_anchors_available() -> Bool
@@ -2412,6 +2708,12 @@ pub fn ar_world_anchors_get_count_available() -> Bool
 pub fn ar_world_tracking_configuration_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
 
 pub fn ar_world_tracking_configuration_create_available() -> Bool
+
+pub let ar_world_tracking_error_code_add_anchor_failed : Int64
+
+pub let ar_world_tracking_error_code_anchor_max_limit_reached : Int64
+
+pub let ar_world_tracking_error_code_remove_anchor_failed : Int64
 
 pub fn ar_world_tracking_provider_add_anchor(@Objc2Runtime.Object, @Objc2Runtime.Object, (@Objc2Runtime.Object, Bool, @Objc2Runtime.Object?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
 

@@ -889,15 +889,15 @@ pub fn[S : @CoreFoundation.AsCFString] sc_dynamic_store_copy_value(SCDynamicStor
 
 pub fn sc_dynamic_store_copy_value_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString] sc_dynamic_store_create(S, S2, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[SCDynamicStore]? raise @Objc2Runtime.CocoaError
+pub fn[S : @CoreFoundation.AsCFString] sc_dynamic_store_create(allocator? : @CoreFoundation.CFAllocator, S, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[SCDynamicStore]? raise @Objc2Runtime.CocoaError
 
 pub fn sc_dynamic_store_create_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] sc_dynamic_store_create_run_loop_source(S, SCDynamicStore, Int64) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFRunLoopSource]? raise @Objc2Runtime.CocoaError
+pub fn sc_dynamic_store_create_run_loop_source(allocator? : @CoreFoundation.CFAllocator, SCDynamicStore, Int64) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFRunLoopSource]? raise @Objc2Runtime.CocoaError
 
 pub fn sc_dynamic_store_create_run_loop_source_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString] sc_dynamic_store_create_with_options(S, S2, @CoreFoundation.CFDictionary?, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[SCDynamicStore]? raise @Objc2Runtime.CocoaError
+pub fn[S : @CoreFoundation.AsCFString] sc_dynamic_store_create_with_options(allocator? : @CoreFoundation.CFAllocator, S, @CoreFoundation.CFDictionary?, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[SCDynamicStore]? raise @Objc2Runtime.CocoaError
 
 pub fn sc_dynamic_store_create_with_options_available() -> Bool
 
@@ -905,39 +905,39 @@ pub fn sc_dynamic_store_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError
 
 pub fn sc_dynamic_store_get_type_id_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] sc_dynamic_store_key_create_computer_name(S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError
+pub fn sc_dynamic_store_key_create_computer_name(allocator? : @CoreFoundation.CFAllocator) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError
 
 pub fn sc_dynamic_store_key_create_computer_name_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] sc_dynamic_store_key_create_console_user(S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError
+pub fn sc_dynamic_store_key_create_console_user(allocator? : @CoreFoundation.CFAllocator) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError
 
 pub fn sc_dynamic_store_key_create_console_user_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] sc_dynamic_store_key_create_host_names(S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError
+pub fn sc_dynamic_store_key_create_host_names(allocator? : @CoreFoundation.CFAllocator) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError
 
 pub fn sc_dynamic_store_key_create_host_names_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] sc_dynamic_store_key_create_location(S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError
+pub fn sc_dynamic_store_key_create_location(allocator? : @CoreFoundation.CFAllocator) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError
 
 pub fn sc_dynamic_store_key_create_location_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString, S3 : @CoreFoundation.AsCFString] sc_dynamic_store_key_create_network_global_entity(S, S2, S3) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] sc_dynamic_store_key_create_network_global_entity(allocator? : @CoreFoundation.CFAllocator, S, S2) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError
 
 pub fn sc_dynamic_store_key_create_network_global_entity_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString] sc_dynamic_store_key_create_network_interface(S, S2) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError
+pub fn[S : @CoreFoundation.AsCFString] sc_dynamic_store_key_create_network_interface(allocator? : @CoreFoundation.CFAllocator, S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError
 
 pub fn sc_dynamic_store_key_create_network_interface_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString, S3 : @CoreFoundation.AsCFString] sc_dynamic_store_key_create_network_interface_entity(S, S2, S3, @CoreFoundation.CFString?) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] sc_dynamic_store_key_create_network_interface_entity(allocator? : @CoreFoundation.CFAllocator, S, S2, @CoreFoundation.CFString?) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError
 
 pub fn sc_dynamic_store_key_create_network_interface_entity_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString, S3 : @CoreFoundation.AsCFString] sc_dynamic_store_key_create_network_service_entity(S, S2, S3, @CoreFoundation.CFString?) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] sc_dynamic_store_key_create_network_service_entity(allocator? : @CoreFoundation.CFAllocator, S, S2, @CoreFoundation.CFString?) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError
 
 pub fn sc_dynamic_store_key_create_network_service_entity_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] sc_dynamic_store_key_create_proxies(S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError
+pub fn sc_dynamic_store_key_create_proxies(allocator? : @CoreFoundation.CFAllocator) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError
 
 pub fn sc_dynamic_store_key_create_proxies_available() -> Bool
 
@@ -997,7 +997,7 @@ pub fn sc_network_connection_copy_user_preferences(@CoreFoundation.CFDictionary?
 
 pub fn sc_network_connection_copy_user_preferences_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString] sc_network_connection_create_with_service_id(S, S2, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[SCNetworkConnection]? raise @Objc2Runtime.CocoaError
+pub fn[S : @CoreFoundation.AsCFString] sc_network_connection_create_with_service_id(allocator? : @CoreFoundation.CFAllocator, S, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[SCNetworkConnection]? raise @Objc2Runtime.CocoaError
 
 pub fn sc_network_connection_create_with_service_id_available() -> Bool
 
@@ -1123,11 +1123,11 @@ pub fn sc_network_protocol_set_configuration_available() -> Bool
 
 pub fn sc_network_protocol_set_enabled(SCNetworkProtocol, Bool) -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] sc_network_reachability_create_with_address(S, (Byte, Byte, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32)) -> @Objc2Runtime.CFRetained[SCNetworkReachability]?
+pub fn sc_network_reachability_create_with_address(allocator? : @CoreFoundation.CFAllocator, (Byte, Byte, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32)) -> @Objc2Runtime.CFRetained[SCNetworkReachability]?
 
-pub fn[S : @Objc2Runtime.IsCFType] sc_network_reachability_create_with_address_pair(S, (Byte, Byte, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32)?, (Byte, Byte, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32)?) -> @Objc2Runtime.CFRetained[SCNetworkReachability]?
+pub fn sc_network_reachability_create_with_address_pair(allocator? : @CoreFoundation.CFAllocator, (Byte, Byte, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32)?, (Byte, Byte, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32)?) -> @Objc2Runtime.CFRetained[SCNetworkReachability]?
 
-pub fn[S : @Objc2Runtime.IsCFType] sc_network_reachability_create_with_name(S, String) -> @Objc2Runtime.CFRetained[SCNetworkReachability]?
+pub fn sc_network_reachability_create_with_name(allocator? : @CoreFoundation.CFAllocator, String) -> @Objc2Runtime.CFRetained[SCNetworkReachability]?
 
 pub fn sc_network_reachability_get_flags(SCNetworkReachability, Bytes) -> Bool
 
@@ -1253,11 +1253,11 @@ pub fn sc_preferences_copy_key_list(SCPreferences) -> @Objc2Runtime.CFRetained[@
 
 pub fn sc_preferences_copy_key_list_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString] sc_preferences_create(S, S2, @CoreFoundation.CFString?) -> @Objc2Runtime.CFRetained[SCPreferences]? raise @Objc2Runtime.CocoaError
+pub fn[S : @CoreFoundation.AsCFString] sc_preferences_create(allocator? : @CoreFoundation.CFAllocator, S, @CoreFoundation.CFString?) -> @Objc2Runtime.CFRetained[SCPreferences]? raise @Objc2Runtime.CocoaError
 
 pub fn sc_preferences_create_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString] sc_preferences_create_with_authorization(S, S2, @CoreFoundation.CFString?, @Security.Authorization?) -> @Objc2Runtime.CFRetained[SCPreferences]? raise @Objc2Runtime.CocoaError
+pub fn[S : @CoreFoundation.AsCFString] sc_preferences_create_with_authorization(allocator? : @CoreFoundation.CFAllocator, S, @CoreFoundation.CFString?, @Security.Authorization?) -> @Objc2Runtime.CFRetained[SCPreferences]? raise @Objc2Runtime.CocoaError
 
 pub fn sc_preferences_create_with_authorization_available() -> Bool
 

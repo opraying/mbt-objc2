@@ -326,7 +326,12 @@ pub fn add_object_handles(
         }
         _ => {
           params.push(p)
-          args.push(nm)
+          if nm.has_suffix("?") {
+            let base = nm[:nm.length() - 1].to_owned()
+            args.push("\{base}?=\{base}")
+          } else {
+            args.push(nm)
+          }
         }
       }
     }

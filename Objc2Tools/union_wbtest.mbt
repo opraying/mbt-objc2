@@ -117,6 +117,8 @@ test "union: merge_slices unions classes, methods, functions, constants" {
         framework: "WebKit",
         return_ty: obj_ty("NSView *"),
         args: [],
+        returns_retained: false,
+        returns_not_retained: false,
       },
     ],
     constants: [
@@ -157,12 +159,16 @@ test "union: merge_slices unions classes, methods, functions, constants" {
         framework: "WebKit",
         return_ty: obj_ty("UIView *"),
         args: [],
+        returns_retained: false,
+        returns_not_retained: false,
       },
       {
         name: "WKiOSFn",
         framework: "WebKit",
         return_ty: obj_ty("id"),
         args: [],
+        returns_retained: false,
+        returns_not_retained: false,
       },
     ],
     constants: [
@@ -543,6 +549,8 @@ test "blocking C functions get a stub that releases the MoonBit lock" {
     framework: "",
     return_ty: { spelling: "void", encode: "v", nullability: None, },
     args: [],
+    returns_retained: false,
+    returns_not_retained: false,
   }
   inspect(fn_binds_directly(f, TranslationConfig::empty()), content="false")
   let c = emit_c_free_fn(f, TranslationConfig::empty()).unwrap()

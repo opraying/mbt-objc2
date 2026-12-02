@@ -16,12 +16,7 @@ test "array: array_with_invalid_pointers" {
   )
   @Objc2Runtime.ptr_write_bytes(p, raw)
   let array = need(
-    @CoreFoundation.cf_array_create(
-      @CoreFoundation.cf_null(),
-      p,
-      1L,
-      @Objc2Runtime.Ptr::null(),
-    ),
+    @CoreFoundation.cf_array_create(p, 1L, @Objc2Runtime.Ptr::null()),
     "array",
   )
   assert_eq(@CoreFoundation.cf_array_get_count(array.raw()), 1L)

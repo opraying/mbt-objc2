@@ -187,7 +187,7 @@ pub fn js_property_name_array_release(JSPropertyNameArray) -> Unit
 
 pub fn js_property_name_array_retain(JSPropertyNameArray) -> JSPropertyNameArray
 
-pub fn[S : @Objc2Runtime.IsCFType] js_string_copy_cf_string(S, JSString) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]?
+pub fn js_string_copy_cf_string(allocator? : @CoreFoundation.CFAllocator, JSString) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]?
 
 pub fn[S : @CoreFoundation.AsCFString] js_string_create_with_cf_string(S) -> JSString
 

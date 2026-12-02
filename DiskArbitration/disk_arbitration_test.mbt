@@ -17,10 +17,7 @@ fn[T] need(value : T?, what : String) -> T {
 
 ///|
 test "DASession and DADissenter" {
-  let session = need(
-    @DiskArbitration.da_session_create(@CoreFoundation.cf_null()),
-    "DASessionCreate",
-  )
+  let session = need(@DiskArbitration.da_session_create(), "DASessionCreate")
   assert_eq(
     @CoreFoundation.cf_get_type_id(
       @DiskArbitration.dasession_as_cftype(session.raw()),
@@ -33,11 +30,7 @@ test "DASession and DADissenter" {
   )
   let dissenter = need(
     @DiskArbitration.adopt_dadissenter(
-      @DiskArbitration.da_dissenter_create(
-        @CoreFoundation.cf_null(),
-        0,
-        Some(reason.raw()),
-      ),
+      @DiskArbitration.da_dissenter_create(0, Some(reason.raw())),
     ),
     "DADissenterCreate",
   )
@@ -63,7 +56,7 @@ fn bytes_str(b : Bytes) -> String {
 ///|
 test "DAApprovalSession type id" {
   let s = need(
-    @DiskArbitration.da_approval_session_create(@CoreFoundation.cf_null()),
+    @DiskArbitration.da_approval_session_create(),
     "DAApprovalSessionCreate",
   )
   assert_eq(
@@ -80,20 +73,13 @@ test "DAApprovalSession type id" {
 
 ///|
 test "DADisk for root volume: BSD name, whole disk, description" {
-  let session = need(
-    @DiskArbitration.da_session_create(@CoreFoundation.cf_null()),
-    "DASessionCreate",
-  )
+  let session = need(@DiskArbitration.da_session_create(), "DASessionCreate")
   let root = need(
     @CoreFoundation.cf_url_from_file_path(b"/", is_directory=true),
     "root url",
   )
   let disk = need(
-    @DiskArbitration.da_disk_create_from_volume_path(
-      @CoreFoundation.cf_null(),
-      session.raw(),
-      root.raw(),
-    ),
+    @DiskArbitration.da_disk_create_from_volume_path(session.raw(), root.raw()),
     "DADiskCreateFromVolumePath",
   )
   assert_eq(
@@ -105,11 +91,7 @@ test "DADisk for root volume: BSD name, whole disk, description" {
 
   // Same BSD name through DADiskCreateFromBSDName.
   let again = need(
-    @DiskArbitration.da_disk_create_from_bsd_name(
-      @CoreFoundation.cf_null(),
-      session.raw(),
-      bsd,
-    ),
+    @DiskArbitration.da_disk_create_from_bsd_name(session.raw(), bsd),
     "DADiskCreateFromBSDName",
   )
   assert_eq(bytes_str(@DiskArbitration.da_disk_get_bsd_name(again.raw())), bsd)

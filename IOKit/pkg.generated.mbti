@@ -1178,11 +1178,11 @@ pub fn[S : @CoreFoundation.AsCFString] io_registry_entry_copy_from_path(UInt32, 
 
 pub fn io_registry_entry_copy_path(UInt32, Bytes) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]?
 
-pub fn[S : @Objc2Runtime.IsCFType] io_registry_entry_create_cf_properties(UInt32, S, UInt32) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFMutableDictionary]? raise @Objc2Runtime.StatusError
+pub fn io_registry_entry_create_cf_properties(UInt32, allocator? : @CoreFoundation.CFAllocator, UInt32) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFMutableDictionary]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType] io_registry_entry_create_cf_properties_status(UInt32, S, UInt32) -> (Int32, @Objc2Runtime.CFRetained[@CoreFoundation.CFMutableDictionary]?)
+pub fn io_registry_entry_create_cf_properties_status(UInt32, allocator? : @CoreFoundation.CFAllocator, UInt32) -> (Int32, @Objc2Runtime.CFRetained[@CoreFoundation.CFMutableDictionary]?)
 
-pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] io_registry_entry_create_cf_property(UInt32, S, S2, UInt32) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?
+pub fn[S : @CoreFoundation.AsCFString] io_registry_entry_create_cf_property(UInt32, S, allocator? : @CoreFoundation.CFAllocator, UInt32) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?
 
 pub fn io_registry_entry_create_iterator(UInt32, Bytes, UInt32, @ref.Ref[UInt32]) -> Unit raise @Objc2Runtime.StatusError
 
@@ -1234,11 +1234,11 @@ pub fn io_registry_entry_get_registry_entry_id(UInt32, @ref.Ref[UInt64]) -> Unit
 
 pub fn io_registry_entry_get_registry_entry_id_status(UInt32, @ref.Ref[UInt64]) -> Int32
 
-pub fn io_registry_entry_id_matching(UInt64) -> @CoreFoundation.CFMutableDictionary
+pub fn io_registry_entry_id_matching(UInt64) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFMutableDictionary]?
 
 pub fn io_registry_entry_in_plane(UInt32, Bytes) -> Int32
 
-pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] io_registry_entry_search_cf_property(UInt32, Bytes, S, S2, UInt32) -> @Objc2Runtime.CFType
+pub fn[S : @CoreFoundation.AsCFString] io_registry_entry_search_cf_property(UInt32, Bytes, S, allocator? : @CoreFoundation.CFAllocator, UInt32) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?
 
 pub fn[S : @Objc2Runtime.IsCFType] io_registry_entry_set_cf_properties(UInt32, S) -> Unit raise
 
@@ -1300,11 +1300,11 @@ pub fn[S : @CoreFoundation.AsCFDictionary] io_service_match_property_table(UInt3
 
 pub fn[S : @CoreFoundation.AsCFDictionary] io_service_match_property_table_status(UInt32, S, Bytes) -> Int32
 
-pub fn io_service_matching(String) -> @CoreFoundation.CFMutableDictionary
+pub fn io_service_matching(String) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFMutableDictionary]?
 
 pub fn io_service_matching_dict(String) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFMutableDictionary]?
 
-pub fn io_service_name_matching(String) -> @CoreFoundation.CFMutableDictionary
+pub fn io_service_name_matching(String) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFMutableDictionary]?
 
 pub fn io_service_of_path_to_bsd_name(UInt32, Bytes, Bytes) -> Unit raise
 
@@ -1330,15 +1330,15 @@ pub fn io_service_request_probe_status(UInt32, UInt32) -> Int32 raise @Objc2Runt
 
 pub fn io_service_request_probe_status_available() -> Bool
 
-pub fn iobsd_name_matching(UInt32, UInt32, String) -> @CoreFoundation.CFMutableDictionary
+pub fn iobsd_name_matching(UInt32, UInt32, String) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFMutableDictionary]?
 
-pub fn[S : @Objc2Runtime.IsCFType] iocf_serialize(S, UInt64) -> @CoreFoundation.CFData
+pub fn[S : @Objc2Runtime.IsCFType] iocf_serialize(S, UInt64) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]?
 
-pub fn[S : @Objc2Runtime.IsCFType] iocf_unserialize(String, S, UInt64) -> @Objc2Runtime.CFType
+pub fn iocf_unserialize(String, allocator? : @CoreFoundation.CFAllocator, UInt64) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?
 
-pub fn[S : @Objc2Runtime.IsCFType] iocf_unserialize_binary(Bytes, UInt64, S, UInt64) -> @Objc2Runtime.CFType
+pub fn iocf_unserialize_binary(Bytes, UInt64, allocator? : @CoreFoundation.CFAllocator, UInt64) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?
 
-pub fn[S : @Objc2Runtime.IsCFType] iocf_unserialize_with_size(Bytes, UInt64, S, UInt64) -> @Objc2Runtime.CFType
+pub fn iocf_unserialize_with_size(Bytes, UInt64, allocator? : @CoreFoundation.CFAllocator, UInt64) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?
 
 pub fn iohid_check_access(IOHIDRequestType) -> IOHIDAccessType raise @Objc2Runtime.CocoaError
 
@@ -1396,7 +1396,7 @@ pub fn[S : @CoreFoundation.AsCFArray] iohid_device_copy_value_multiple_with_call
 
 pub fn iohid_device_copy_value_multiple_with_callback_status_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] iohid_device_create(S, UInt32) -> @Objc2Runtime.CFRetained[IOHIDDevice]? raise @Objc2Runtime.CocoaError
+pub fn iohid_device_create(allocator? : @CoreFoundation.CFAllocator, UInt32) -> @Objc2Runtime.CFRetained[IOHIDDevice]? raise @Objc2Runtime.CocoaError
 
 pub fn iohid_device_create_available() -> Bool
 
@@ -1538,7 +1538,7 @@ pub fn iohid_element_copy_attached(IOHIDElement) -> @Objc2Runtime.CFRetained[@Co
 
 pub fn iohid_element_copy_attached_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFDictionary] iohid_element_create_with_dictionary(S, S2) -> @Objc2Runtime.CFRetained[IOHIDElement]? raise @Objc2Runtime.CocoaError
+pub fn[S : @CoreFoundation.AsCFDictionary] iohid_element_create_with_dictionary(allocator? : @CoreFoundation.CFAllocator, S) -> @Objc2Runtime.CFRetained[IOHIDElement]? raise @Objc2Runtime.CocoaError
 
 pub fn iohid_element_create_with_dictionary_available() -> Bool
 
@@ -1634,7 +1634,7 @@ pub fn iohid_event_system_client_copy_services(IOHIDEventSystemClient) -> @Objc2
 
 pub fn iohid_event_system_client_copy_services_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] iohid_event_system_client_create_simple_client(S) -> @Objc2Runtime.CFRetained[IOHIDEventSystemClient]? raise @Objc2Runtime.CocoaError
+pub fn iohid_event_system_client_create_simple_client(allocator? : @CoreFoundation.CFAllocator) -> @Objc2Runtime.CFRetained[IOHIDEventSystemClient]? raise @Objc2Runtime.CocoaError
 
 pub fn iohid_event_system_client_create_simple_client_available() -> Bool
 
@@ -1732,7 +1732,7 @@ pub fn iohid_manager_copy_devices(IOHIDManager) -> @Objc2Runtime.CFRetained[@Cor
 
 pub fn iohid_manager_copy_devices_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] iohid_manager_create(S, UInt32) -> @Objc2Runtime.CFRetained[IOHIDManager]? raise @Objc2Runtime.CocoaError
+pub fn iohid_manager_create(allocator? : @CoreFoundation.CFAllocator, UInt32) -> @Objc2Runtime.CFRetained[IOHIDManager]? raise @Objc2Runtime.CocoaError
 
 pub fn iohid_manager_create_available() -> Bool
 
@@ -1822,7 +1822,7 @@ pub fn iohid_queue_copy_next_value_with_timeout(IOHIDQueue, Double) -> @Objc2Run
 
 pub fn iohid_queue_copy_next_value_with_timeout_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] iohid_queue_create(S, IOHIDDevice, Int64, UInt32) -> @Objc2Runtime.CFRetained[IOHIDQueue]? raise @Objc2Runtime.CocoaError
+pub fn iohid_queue_create(allocator? : @CoreFoundation.CFAllocator, IOHIDDevice, Int64, UInt32) -> @Objc2Runtime.CFRetained[IOHIDQueue]? raise @Objc2Runtime.CocoaError
 
 pub fn iohid_queue_create_available() -> Bool
 
@@ -2000,7 +2000,7 @@ pub fn iohid_transaction_commit_with_callback_status(IOHIDTransaction, Double, @
 
 pub fn iohid_transaction_contains_element(IOHIDTransaction, IOHIDElement) -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] iohid_transaction_create(S, IOHIDDevice, IOHIDTransactionDirectionType, UInt32) -> @Objc2Runtime.CFRetained[IOHIDTransaction]? raise @Objc2Runtime.CocoaError
+pub fn iohid_transaction_create(allocator? : @CoreFoundation.CFAllocator, IOHIDDevice, IOHIDTransactionDirectionType, UInt32) -> @Objc2Runtime.CFRetained[IOHIDTransaction]? raise @Objc2Runtime.CocoaError
 
 pub fn iohid_transaction_create_available() -> Bool
 
@@ -2048,7 +2048,7 @@ pub fn[S : @CoreFoundation.AsCFString] iohid_user_device_copy_property(IOHIDUser
 
 pub fn iohid_user_device_copy_property_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFDictionary] iohid_user_device_create_with_properties(S, S2, UInt32) -> @Objc2Runtime.CFRetained[IOHIDUserDevice]? raise @Objc2Runtime.CocoaError
+pub fn[S : @CoreFoundation.AsCFDictionary] iohid_user_device_create_with_properties(allocator? : @CoreFoundation.CFAllocator, S, UInt32) -> @Objc2Runtime.CFRetained[IOHIDUserDevice]? raise @Objc2Runtime.CocoaError
 
 pub fn iohid_user_device_create_with_properties_available() -> Bool
 
@@ -2088,15 +2088,15 @@ pub fn iohid_user_device_set_dispatch_queue_available() -> Bool
 
 pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] iohid_user_device_set_property(IOHIDUserDevice, S, S2) -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] iohid_value_create_with_bytes(S, IOHIDElement, UInt64, Bytes, Int64) -> @Objc2Runtime.CFRetained[IOHIDValue]? raise @Objc2Runtime.CocoaError
+pub fn iohid_value_create_with_bytes(allocator? : @CoreFoundation.CFAllocator, IOHIDElement, UInt64, Bytes, Int64) -> @Objc2Runtime.CFRetained[IOHIDValue]? raise @Objc2Runtime.CocoaError
 
 pub fn iohid_value_create_with_bytes_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] iohid_value_create_with_bytes_no_copy(S, IOHIDElement, UInt64, Bytes, Int64) -> @Objc2Runtime.CFRetained[IOHIDValue]? raise @Objc2Runtime.CocoaError
+pub fn iohid_value_create_with_bytes_no_copy(allocator? : @CoreFoundation.CFAllocator, IOHIDElement, UInt64, Bytes, Int64) -> @Objc2Runtime.CFRetained[IOHIDValue]? raise @Objc2Runtime.CocoaError
 
 pub fn iohid_value_create_with_bytes_no_copy_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] iohid_value_create_with_integer_value(S, IOHIDElement, UInt64, Int64) -> @Objc2Runtime.CFRetained[IOHIDValue]? raise @Objc2Runtime.CocoaError
+pub fn iohid_value_create_with_integer_value(allocator? : @CoreFoundation.CFAllocator, IOHIDElement, UInt64, Int64) -> @Objc2Runtime.CFRetained[IOHIDValue]? raise @Objc2Runtime.CocoaError
 
 pub fn iohid_value_create_with_integer_value_available() -> Bool
 
@@ -2308,11 +2308,11 @@ pub fn iops_notification_create_run_loop_source(@Objc2Runtime.Ptr, @Objc2Runtime
 
 pub fn iops_notification_create_run_loop_source_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFArray] iourl_create_data_and_properties_from_resource(S, @CoreFoundation.CFURL, S2, @ref.Ref[Int32]) -> (@Objc2Runtime.CFRetained[@CoreFoundation.CFData]?, @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]?) raise @Objc2Runtime.CocoaError
+pub fn[S : @CoreFoundation.AsCFArray] iourl_create_data_and_properties_from_resource(allocator? : @CoreFoundation.CFAllocator, @CoreFoundation.CFURL, S, @ref.Ref[Int32]) -> (@Objc2Runtime.CFRetained[@CoreFoundation.CFData]?, @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]?) raise @Objc2Runtime.CocoaError
 
 pub fn iourl_create_data_and_properties_from_resource_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString] iourl_create_property_from_resource(S, @CoreFoundation.CFURL, S2, @ref.Ref[Int32]) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]? raise @Objc2Runtime.CocoaError
+pub fn[S : @CoreFoundation.AsCFString] iourl_create_property_from_resource(allocator? : @CoreFoundation.CFAllocator, @CoreFoundation.CFURL, S, @ref.Ref[Int32]) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]? raise @Objc2Runtime.CocoaError
 
 pub fn iourl_create_property_from_resource_available() -> Bool
 

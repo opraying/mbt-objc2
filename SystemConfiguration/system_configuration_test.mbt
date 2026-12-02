@@ -50,10 +50,7 @@ fn u32_le(b : Bytes) -> Int64 {
 fn reach_name(
   name : String,
 ) -> @Objc2Runtime.CFRetained[@SystemConfiguration.SCNetworkReachability]? {
-  @SystemConfiguration.sc_network_reachability_create_with_name(
-    @CoreFoundation.cf_null(),
-    name,
-  )
+  @SystemConfiguration.sc_network_reachability_create_with_name(name)
 }
 
 ///|
@@ -118,7 +115,6 @@ test "SCNetworkReachability name (upstream)" {
 test "SCNetworkReachability address pair (NULL, NULL)" {
   assert_true(
     @SystemConfiguration.sc_network_reachability_create_with_address_pair(
-      @CoreFoundation.cf_null(),
       None,
       None,
     )
@@ -146,7 +142,6 @@ test "SCDynamicStore local host name, IPv4 key" {
   guard is_macos() else { return }
   let store = need(
     @SystemConfiguration.sc_dynamic_store_create(
-      @CoreFoundation.cf_null(),
       cfs("objc2-test").raw(),
       @Objc2Runtime.Ptr::null(),
       @Objc2Runtime.Ptr::null(),
@@ -162,7 +157,6 @@ test "SCDynamicStore local host name, IPv4 key" {
   }
   let key = need(
     @SystemConfiguration.sc_dynamic_store_key_create_network_global_entity(
-      @CoreFoundation.cf_null(),
       need(@SystemConfiguration.k_sc_dynamic_store_domain_state(), "State:"),
       need(@SystemConfiguration.k_sc_ent_net_i_pv4(), "IPv4"),
     ),
@@ -188,11 +182,7 @@ test "SCDynamicStore local host name, IPv4 key" {
 test "SCPreferences read-only key list" {
   guard is_macos() else { return }
   let prefs = need(
-    @SystemConfiguration.sc_preferences_create(
-      @CoreFoundation.cf_null(),
-      cfs("objc2-test").raw(),
-      None,
-    ),
+    @SystemConfiguration.sc_preferences_create(cfs("objc2-test").raw(), None),
     "SCPreferencesCreate",
   )
   assert_eq(

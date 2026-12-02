@@ -1043,7 +1043,7 @@ pub fn od_node_copy_unreachable_subnode_names(ODNodeRef) -> @Objc2Runtime.CFReta
 
 pub fn od_node_copy_unreachable_subnode_names_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] od_node_create_copy(S, ODNodeRef) -> @Objc2Runtime.CFRetained[ODNodeRef]? raise @Objc2Runtime.CocoaError
+pub fn od_node_create_copy(allocator? : @CoreFoundation.CFAllocator, ODNodeRef) -> @Objc2Runtime.CFRetained[ODNodeRef]? raise @Objc2Runtime.CocoaError
 
 pub fn od_node_create_copy_available() -> Bool
 
@@ -1051,19 +1051,19 @@ pub fn[S : @Foundation.ToNSString, S2 : @CoreFoundation.AsCFString, S3 : @CoreFo
 
 pub fn od_node_create_record_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString] od_node_create_with_name(S, ODSessionRef, S2) -> @Objc2Runtime.CFRetained[ODNodeRef]? raise @Objc2Runtime.CocoaError
+pub fn[S : @CoreFoundation.AsCFString] od_node_create_with_name(allocator? : @CoreFoundation.CFAllocator, ODSessionRef, S) -> @Objc2Runtime.CFRetained[ODNodeRef]? raise @Objc2Runtime.CocoaError
 
 pub fn od_node_create_with_name_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] od_node_create_with_node_type(S, ODSessionRef, ODNodeType) -> @Objc2Runtime.CFRetained[ODNodeRef]? raise @Objc2Runtime.CocoaError
+pub fn od_node_create_with_node_type(allocator? : @CoreFoundation.CFAllocator, ODSessionRef, ODNodeType) -> @Objc2Runtime.CFRetained[ODNodeRef]? raise @Objc2Runtime.CocoaError
 
 pub fn od_node_create_with_node_type_available() -> Bool
 
-pub fn[S : @CoreFoundation.AsCFData] od_node_custom_call(ODNodeRef, Int64, S) -> @CoreFoundation.CFData raise @Objc2Runtime.CocoaError
+pub fn[S : @CoreFoundation.AsCFData] od_node_custom_call(ODNodeRef, Int64, S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise @Objc2Runtime.CocoaError
 
 pub fn od_node_custom_call_available() -> Bool
 
-pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] od_node_custom_function(ODNodeRef, S, S2) -> @Objc2Runtime.CFType raise @Objc2Runtime.CocoaError
+pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] od_node_custom_function(ODNodeRef, S, S2) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]? raise @Objc2Runtime.CocoaError
 
 pub fn od_node_custom_function_available() -> Bool
 
@@ -1113,11 +1113,11 @@ pub fn od_query_copy_results(ODQueryRef, Bool) -> @Objc2Runtime.CFRetained[@Core
 
 pub fn od_query_copy_results_available() -> Bool
 
-pub fn[S : @Foundation.ToNSString, S2 : @Objc2Runtime.IsCFType, S3 : @Objc2Runtime.IsCFType, S4 : @Objc2Runtime.IsCFType, S5 : @Objc2Runtime.IsCFType] od_query_create_with_node(S2, ODNodeRef, S3, S, UInt32, S4, S5, Int64) -> @Objc2Runtime.CFRetained[ODQueryRef]? raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString, S2 : @Objc2Runtime.IsCFType, S3 : @Objc2Runtime.IsCFType, S4 : @Objc2Runtime.IsCFType] od_query_create_with_node(allocator? : @CoreFoundation.CFAllocator, ODNodeRef, S2, S, UInt32, S3, S4, Int64) -> @Objc2Runtime.CFRetained[ODQueryRef]? raise @Objc2Runtime.CocoaError
 
 pub fn od_query_create_with_node_available() -> Bool
 
-pub fn[S : @Foundation.ToNSString, S2 : @Objc2Runtime.IsCFType, S3 : @Objc2Runtime.IsCFType, S4 : @Objc2Runtime.IsCFType, S5 : @Objc2Runtime.IsCFType] od_query_create_with_node_type(S2, ODNodeType, S3, S, UInt32, S4, S5, Int64) -> @Objc2Runtime.CFRetained[ODQueryRef]? raise @Objc2Runtime.CocoaError
+pub fn[S : @Foundation.ToNSString, S2 : @Objc2Runtime.IsCFType, S3 : @Objc2Runtime.IsCFType, S4 : @Objc2Runtime.IsCFType] od_query_create_with_node_type(allocator? : @CoreFoundation.CFAllocator, ODNodeType, S2, S, UInt32, S3, S4, Int64) -> @Objc2Runtime.CFRetained[ODQueryRef]? raise @Objc2Runtime.CocoaError
 
 pub fn od_query_create_with_node_type_available() -> Bool
 
@@ -1173,7 +1173,7 @@ pub fn od_record_copy_effective_policies(ODRecordRef) -> @Objc2Runtime.CFRetaine
 
 pub fn od_record_copy_effective_policies_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] od_record_copy_password_policy(S, ODRecordRef) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError
+pub fn od_record_copy_password_policy(allocator? : @CoreFoundation.CFAllocator, ODRecordRef) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError
 
 pub fn od_record_copy_password_policy_available() -> Bool
 
@@ -1273,11 +1273,11 @@ pub fn od_record_will_password_expire(ODRecordRef, UInt64) -> Bool raise @Objc2R
 
 pub fn od_record_will_password_expire_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] od_session_copy_node_names(S, ODSessionRef) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError
+pub fn od_session_copy_node_names(allocator? : @CoreFoundation.CFAllocator, ODSessionRef) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError
 
 pub fn od_session_copy_node_names_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFDictionary] od_session_create(S, S2) -> @Objc2Runtime.CFRetained[ODSessionRef]? raise @Objc2Runtime.CocoaError
+pub fn[S : @CoreFoundation.AsCFDictionary] od_session_create(allocator? : @CoreFoundation.CFAllocator, S) -> @Objc2Runtime.CFRetained[ODSessionRef]? raise @Objc2Runtime.CocoaError
 
 pub fn od_session_create_available() -> Bool
 

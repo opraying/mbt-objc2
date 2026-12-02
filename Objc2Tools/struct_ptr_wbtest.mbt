@@ -145,11 +145,11 @@ test "ObjC struct pointers: NSRangePointer out, nullable const in" {
 }
 
 ///|
-test "nullable CF arguments take an Option; allocators stay CFType" {
+test "nullable CF arguments take an Option; nonnull CFAllocator stays positional" {
   let out = sp_out()
   inspect(
     out.mbt.contains(
-      "pub fn cf_copy_maybe(allocator : CFType, s : @Objc2Runtime.CFString?, other : @Objc2Runtime.CFString) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFString]? {",
+      "pub fn cf_copy_maybe(allocator : @Objc2Runtime.CFAllocator, s : @Objc2Runtime.CFString?, other : @Objc2Runtime.CFString) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFString]? {",
     ),
     content="true",
   )

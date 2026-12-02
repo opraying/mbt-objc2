@@ -138,6 +138,8 @@ fn blk_ir() -> HeaderIr {
         framework: "Test",
         return_ty: unit,
         args: [blk_arg("block", "void (^)(long)", "@?\tv\tq\tlong")],
+        returns_retained: false,
+        returns_not_retained: false,
       },
     ],
     constants: [],

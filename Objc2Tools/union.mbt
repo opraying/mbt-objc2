@@ -402,7 +402,15 @@ fn merge_two(
           }
           match (ret, args) {
             (Some(return_ty), Some(args)) =>
-              functions.push({ name: fa.name, framework, return_ty, args, })
+              functions.push({
+                name: fa.name,
+                framework,
+                return_ty,
+                args,
+                returns_retained: fa.returns_retained || fb.returns_retained,
+                returns_not_retained: fa.returns_not_retained ||
+                fb.returns_not_retained,
+              })
             _ if fn_variants is Some(fv) &&
               float_width_variant(
                 {

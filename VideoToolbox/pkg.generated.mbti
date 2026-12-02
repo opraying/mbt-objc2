@@ -928,9 +928,9 @@ pub fn vt_compression_session_complete_frames(VTCompressionSession, @CoreMedia.C
 
 pub fn vt_compression_session_complete_frames_status(VTCompressionSession, @CoreMedia.CMTime) -> Int32
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] vt_compression_session_create(S, Int32, Int32, @CoreMedia.CMVideoCodecType, @CoreFoundation.CFDictionary?, @CoreFoundation.CFDictionary?, S2, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[VTCompressionSession]? raise @Objc2Runtime.StatusError
+pub fn vt_compression_session_create(allocator? : @CoreFoundation.CFAllocator, Int32, Int32, @CoreMedia.CMVideoCodecType, @CoreFoundation.CFDictionary?, @CoreFoundation.CFDictionary?, compressed_data_allocator? : @CoreFoundation.CFAllocator, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[VTCompressionSession]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] vt_compression_session_create_status(S, Int32, Int32, @CoreMedia.CMVideoCodecType, @CoreFoundation.CFDictionary?, @CoreFoundation.CFDictionary?, S2, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> (Int32, @Objc2Runtime.CFRetained[VTCompressionSession]?)
+pub fn vt_compression_session_create_status(allocator? : @CoreFoundation.CFAllocator, Int32, Int32, @CoreMedia.CMVideoCodecType, @CoreFoundation.CFDictionary?, @CoreFoundation.CFDictionary?, compressed_data_allocator? : @CoreFoundation.CFAllocator, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> (Int32, @Objc2Runtime.CFRetained[VTCompressionSession]?)
 
 pub fn vt_compression_session_encode_frame(VTCompressionSession, @CoreVideo.CVImageBuffer, @CoreMedia.CMTime, @CoreMedia.CMTime, @CoreFoundation.CFDictionary?, @Objc2Runtime.Ptr, @ref.Ref[@Objc2Runtime.Bitflags[VTEncodeInfoFlags]]?) -> Unit raise @Objc2Runtime.StatusError
 
@@ -1012,9 +1012,9 @@ pub fn vt_decompression_session_copy_black_pixel_buffer(VTDecompressionSession) 
 
 pub fn vt_decompression_session_copy_black_pixel_buffer_status(VTDecompressionSession) -> (Int32, @Objc2Runtime.CFRetained[@CoreVideo.CVPixelBuffer]?)
 
-pub fn[S : @Objc2Runtime.IsCFType] vt_decompression_session_create(S, @CoreMedia.CMVideoFormatDescription, @CoreFoundation.CFDictionary?, @CoreFoundation.CFDictionary?, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[VTDecompressionSession]? raise @Objc2Runtime.StatusError
+pub fn vt_decompression_session_create(allocator? : @CoreFoundation.CFAllocator, @CoreMedia.CMVideoFormatDescription, @CoreFoundation.CFDictionary?, @CoreFoundation.CFDictionary?, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[VTDecompressionSession]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType] vt_decompression_session_create_status(S, @CoreMedia.CMVideoFormatDescription, @CoreFoundation.CFDictionary?, @CoreFoundation.CFDictionary?, @Objc2Runtime.Ptr) -> (Int32, @Objc2Runtime.CFRetained[VTDecompressionSession]?)
+pub fn vt_decompression_session_create_status(allocator? : @CoreFoundation.CFAllocator, @CoreMedia.CMVideoFormatDescription, @CoreFoundation.CFDictionary?, @CoreFoundation.CFDictionary?, @Objc2Runtime.Ptr) -> (Int32, @Objc2Runtime.CFRetained[VTDecompressionSession]?)
 
 pub fn vt_decompression_session_decode_frame(VTDecompressionSession, @CoreMedia.CMSampleBuffer, @Objc2Runtime.Bitflags[VTDecodeFrameFlags], @Objc2Runtime.Ptr, @ref.Ref[@Objc2Runtime.Bitflags[VTDecodeInfoFlags]]?) -> Unit raise @Objc2Runtime.StatusError
 
@@ -1092,9 +1092,9 @@ pub fn vt_frame_silo_call_function_for_each_sample_buffer(VTFrameSilo, @CoreMedi
 
 pub fn vt_frame_silo_call_function_for_each_sample_buffer_status(VTFrameSilo, @CoreMedia.CMTimeRange, @Objc2Runtime.Ptr, @CoreMedia.CMSampleBuffer) -> Int32
 
-pub fn[S : @Objc2Runtime.IsCFType] vt_frame_silo_create(S, @CoreFoundation.CFURL?, @CoreMedia.CMTimeRange, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[VTFrameSilo]? raise @Objc2Runtime.StatusError
+pub fn vt_frame_silo_create(allocator? : @CoreFoundation.CFAllocator, @CoreFoundation.CFURL?, @CoreMedia.CMTimeRange, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[VTFrameSilo]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType] vt_frame_silo_create_status(S, @CoreFoundation.CFURL?, @CoreMedia.CMTimeRange, @CoreFoundation.CFDictionary?) -> (Int32, @Objc2Runtime.CFRetained[VTFrameSilo]?)
+pub fn vt_frame_silo_create_status(allocator? : @CoreFoundation.CFAllocator, @CoreFoundation.CFURL?, @CoreMedia.CMTimeRange, @CoreFoundation.CFDictionary?) -> (Int32, @Objc2Runtime.CFRetained[VTFrameSilo]?)
 
 pub fn vt_frame_silo_get_progress_of_current_pass(VTFrameSilo, @ref.Ref[Double]) -> Unit raise @Objc2Runtime.StatusError
 
@@ -1128,11 +1128,11 @@ pub fn vt_motion_estimation_session_copy_source_pixel_buffer_attributes_status(V
 
 pub fn vt_motion_estimation_session_copy_source_pixel_buffer_attributes_status_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] vt_motion_estimation_session_create(S, @CoreFoundation.CFDictionary?, UInt32, UInt32) -> @Objc2Runtime.CFRetained[VTMotionEstimationSession]? raise
+pub fn vt_motion_estimation_session_create(allocator? : @CoreFoundation.CFAllocator, @CoreFoundation.CFDictionary?, UInt32, UInt32) -> @Objc2Runtime.CFRetained[VTMotionEstimationSession]? raise
 
 pub fn vt_motion_estimation_session_create_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] vt_motion_estimation_session_create_status(S, @CoreFoundation.CFDictionary?, UInt32, UInt32) -> (Int32, @Objc2Runtime.CFRetained[VTMotionEstimationSession]?) raise @Objc2Runtime.CocoaError
+pub fn vt_motion_estimation_session_create_status(allocator? : @CoreFoundation.CFAllocator, @CoreFoundation.CFDictionary?, UInt32, UInt32) -> (Int32, @Objc2Runtime.CFRetained[VTMotionEstimationSession]?) raise @Objc2Runtime.CocoaError
 
 pub fn vt_motion_estimation_session_create_status_available() -> Bool
 
@@ -1160,15 +1160,15 @@ pub fn vt_multi_pass_storage_close(VTMultiPassStorage) -> Unit raise @Objc2Runti
 
 pub fn vt_multi_pass_storage_close_status(VTMultiPassStorage) -> Int32
 
-pub fn[S : @Objc2Runtime.IsCFType] vt_multi_pass_storage_create(S, @CoreFoundation.CFURL?, @CoreMedia.CMTimeRange, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[VTMultiPassStorage]? raise @Objc2Runtime.StatusError
+pub fn vt_multi_pass_storage_create(allocator? : @CoreFoundation.CFAllocator, @CoreFoundation.CFURL?, @CoreMedia.CMTimeRange, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[VTMultiPassStorage]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType] vt_multi_pass_storage_create_status(S, @CoreFoundation.CFURL?, @CoreMedia.CMTimeRange, @CoreFoundation.CFDictionary?) -> (Int32, @Objc2Runtime.CFRetained[VTMultiPassStorage]?)
+pub fn vt_multi_pass_storage_create_status(allocator? : @CoreFoundation.CFAllocator, @CoreFoundation.CFURL?, @CoreMedia.CMTimeRange, @CoreFoundation.CFDictionary?) -> (Int32, @Objc2Runtime.CFRetained[VTMultiPassStorage]?)
 
 pub fn vt_multi_pass_storage_get_type_id() -> UInt64
 
-pub fn[S : @Objc2Runtime.IsCFType] vt_pixel_rotation_session_create(S) -> @Objc2Runtime.CFRetained[VTPixelRotationSession]? raise @Objc2Runtime.StatusError
+pub fn vt_pixel_rotation_session_create(allocator? : @CoreFoundation.CFAllocator) -> @Objc2Runtime.CFRetained[VTPixelRotationSession]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType] vt_pixel_rotation_session_create_status(S) -> (Int32, @Objc2Runtime.CFRetained[VTPixelRotationSession]?)
+pub fn vt_pixel_rotation_session_create_status(allocator? : @CoreFoundation.CFAllocator) -> (Int32, @Objc2Runtime.CFRetained[VTPixelRotationSession]?)
 
 pub fn vt_pixel_rotation_session_get_type_id() -> UInt64
 
@@ -1178,9 +1178,9 @@ pub fn vt_pixel_rotation_session_rotate_image(VTPixelRotationSession, @CoreVideo
 
 pub fn vt_pixel_rotation_session_rotate_image_status(VTPixelRotationSession, @CoreVideo.CVPixelBuffer, @CoreVideo.CVPixelBuffer) -> Int32
 
-pub fn[S : @Objc2Runtime.IsCFType] vt_pixel_transfer_session_create(S) -> @Objc2Runtime.CFRetained[VTPixelTransferSession]? raise @Objc2Runtime.StatusError
+pub fn vt_pixel_transfer_session_create(allocator? : @CoreFoundation.CFAllocator) -> @Objc2Runtime.CFRetained[VTPixelTransferSession]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType] vt_pixel_transfer_session_create_status(S) -> (Int32, @Objc2Runtime.CFRetained[VTPixelTransferSession]?)
+pub fn vt_pixel_transfer_session_create_status(allocator? : @CoreFoundation.CFAllocator) -> (Int32, @Objc2Runtime.CFRetained[VTPixelTransferSession]?)
 
 pub fn vt_pixel_transfer_session_get_type_id() -> UInt64
 
@@ -1198,13 +1198,13 @@ pub fn vt_register_supplemental_video_decoder_if_available(@CoreMedia.CMVideoCod
 
 pub fn vt_register_supplemental_video_decoder_if_available_available() -> Bool
 
-pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] vt_session_copy_property(VTSession, S, S2) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]? raise @Objc2Runtime.StatusError
+pub fn[S : @CoreFoundation.AsCFString] vt_session_copy_property(VTSession, S, allocator? : @CoreFoundation.CFAllocator) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] vt_session_copy_property_status(VTSession, S, S2) -> (Int32, @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?)
+pub fn[S : @CoreFoundation.AsCFString] vt_session_copy_property_status(VTSession, S, allocator? : @CoreFoundation.CFAllocator) -> (Int32, @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?)
 
-pub fn[S : @Objc2Runtime.IsCFType] vt_session_copy_serializable_properties(VTSession, S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.StatusError
+pub fn vt_session_copy_serializable_properties(VTSession, allocator? : @CoreFoundation.CFAllocator) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType] vt_session_copy_serializable_properties_status(VTSession, S) -> (Int32, @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]?)
+pub fn vt_session_copy_serializable_properties_status(VTSession, allocator? : @CoreFoundation.CFAllocator) -> (Int32, @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]?)
 
 pub fn vt_session_copy_supported_property_dictionary(VTSession) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.StatusError
 
@@ -1226,11 +1226,11 @@ pub fn vthdr_per_frame_metadata_generation_session_attach_metadata_status(VTHDRP
 
 pub fn vthdr_per_frame_metadata_generation_session_attach_metadata_status_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] vthdr_per_frame_metadata_generation_session_create(S, Double, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[VTHDRPerFrameMetadataGenerationSession]? raise
+pub fn vthdr_per_frame_metadata_generation_session_create(allocator? : @CoreFoundation.CFAllocator, Double, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[VTHDRPerFrameMetadataGenerationSession]? raise
 
 pub fn vthdr_per_frame_metadata_generation_session_create_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] vthdr_per_frame_metadata_generation_session_create_status(S, Double, @CoreFoundation.CFDictionary?) -> (Int32, @Objc2Runtime.CFRetained[VTHDRPerFrameMetadataGenerationSession]?) raise @Objc2Runtime.CocoaError
+pub fn vthdr_per_frame_metadata_generation_session_create_status(allocator? : @CoreFoundation.CFAllocator, Double, @CoreFoundation.CFDictionary?) -> (Int32, @Objc2Runtime.CFRetained[VTHDRPerFrameMetadataGenerationSession]?) raise @Objc2Runtime.CocoaError
 
 pub fn vthdr_per_frame_metadata_generation_session_create_status_available() -> Bool
 
@@ -1256,11 +1256,11 @@ pub fn vtraw_processing_session_copy_processing_parameters_status(VTRAWProcessin
 
 pub fn vtraw_processing_session_copy_processing_parameters_status_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] vtraw_processing_session_create(S, @CoreMedia.CMVideoFormatDescription, @CoreFoundation.CFDictionary?, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[VTRAWProcessingSession]? raise
+pub fn vtraw_processing_session_create(allocator? : @CoreFoundation.CFAllocator, @CoreMedia.CMVideoFormatDescription, @CoreFoundation.CFDictionary?, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[VTRAWProcessingSession]? raise
 
 pub fn vtraw_processing_session_create_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] vtraw_processing_session_create_status(S, @CoreMedia.CMVideoFormatDescription, @CoreFoundation.CFDictionary?, @CoreFoundation.CFDictionary?) -> (Int32, @Objc2Runtime.CFRetained[VTRAWProcessingSession]?) raise @Objc2Runtime.CocoaError
+pub fn vtraw_processing_session_create_status(allocator? : @CoreFoundation.CFAllocator, @CoreMedia.CMVideoFormatDescription, @CoreFoundation.CFDictionary?, @CoreFoundation.CFDictionary?) -> (Int32, @Objc2Runtime.CFRetained[VTRAWProcessingSession]?) raise @Objc2Runtime.CocoaError
 
 pub fn vtraw_processing_session_create_status_available() -> Bool
 
@@ -2973,8 +2973,8 @@ pub impl @Objc2Runtime.IsCFType for VTRAWProcessingSession
 #external
 pub type VTSession
 pub fn VTSession::as_ptr(Self) -> @Objc2Runtime.Ptr
-pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] VTSession::copy_property(Self, S, S2) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]? raise @Objc2Runtime.StatusError
-pub fn[S : @Objc2Runtime.IsCFType] VTSession::copy_serializable_properties(Self, S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.StatusError
+pub fn[S : @CoreFoundation.AsCFString] VTSession::copy_property(Self, S, allocator? : @CoreFoundation.CFAllocator) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]? raise @Objc2Runtime.StatusError
+pub fn VTSession::copy_serializable_properties(Self, allocator? : @CoreFoundation.CFAllocator) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.StatusError
 pub fn VTSession::copy_supported_property_dictionary(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.StatusError
 pub fn VTSession::equal(Self, Self) -> Bool
 pub fn VTSession::from_ptr(@Objc2Runtime.Ptr) -> Self

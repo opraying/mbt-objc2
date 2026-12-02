@@ -10,13 +10,13 @@ pub const CORE_VIDEO_SDK_SRC : String = "#import <CoreVideo/CVMetalTextureCache.
 
 pub const DOC_LINKS_PATH : String = "Objc2Tools/doc-links.tsv"
 
-pub const EMIT_SCHEMA : String = "143"
+pub const EMIT_SCHEMA : String = "144"
 
 pub const FOUNDATION_SDK_SRC : String = "#import <Foundation/Foundation.h>\n"
 
 pub const IO_SURFACE_SDK_SRC : String = "#import <IOSurface/IOSurfaceRef.h>\n"
 
-pub const IR_CACHE_SCHEMA : String = "hir28"
+pub const IR_CACHE_SCHEMA : String = "hir29"
 
 pub const METAL_SDK_SRC : String = "#import <Metal/Metal.h>\n"
 
@@ -338,6 +338,8 @@ pub struct FnIr {
   framework : String
   return_ty : TypeIr
   args : Array[ArgIr]
+  returns_retained : Bool
+  returns_not_retained : Bool
 }
 pub fn FnIr::equal(Self, Self) -> Bool
 pub fn FnIr::not_equal(Self, Self) -> Bool

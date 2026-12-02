@@ -29,7 +29,6 @@ test "IOSurfaceCreate width height" {
     "format",
   )
   let dict = @CoreFoundation.cf_dictionary_create_mutable(
-    @CoreFoundation.cf_null(),
     0L,
     @Objc2Runtime.Ptr::null(),
     @Objc2Runtime.Ptr::null(),
@@ -83,12 +82,15 @@ test "IOSurfaceCreate width height" {
   @IOSurface.io_surface_increment_use_count(surf)
   assert_eq(@IOSurface.io_surface_get_use_count(surf), 1)
   @IOSurface.io_surface_decrement_use_count(surf)
-  let found = @IOSurface.io_surface_lookup(@IOSurface.io_surface_get_id(surf))
+  let found = need(
+    @IOSurface.io_surface_lookup(@IOSurface.io_surface_get_id(surf)),
+    "IOSurfaceLookup",
+  )
   assert_eq(
-    @IOSurface.io_surface_get_id(found),
+    @IOSurface.io_surface_get_id(found.raw()),
     @IOSurface.io_surface_get_id(surf),
   )
-  @CoreFoundation.cf_release_now(@IOSurface.iosurface_as_cftype(found))
+  found.release()
   let plane = @IOSurface.iosurface_plane_size(
     @IOSurface.iosurface_as_cftype(surf),
     @IOSurface.IO_SURFACE_PLANE_0,

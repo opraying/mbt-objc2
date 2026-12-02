@@ -532,7 +532,9 @@ pub fn ae_create_list_available() -> Bool
 
 pub fn ae_create_list_status(@Objc2Runtime.Ptr, Int64, Bool, @Objc2Runtime.Ptr) -> Int32
 
-pub fn[S : @Objc2Runtime.IsCFType] ae_create_remote_process_resolver(S, @CoreFoundation.CFURL) -> AERemoteProcessResolver
+pub fn ae_create_remote_process_resolver(allocator? : @CoreFoundation.CFAllocator, @CoreFoundation.CFURL) -> AERemoteProcessResolver raise @Objc2Runtime.CocoaError
+
+pub fn ae_create_remote_process_resolver_available() -> Bool
 
 pub fn ae_delete_item(@Objc2Runtime.Ptr, Int64) -> Unit raise
 
@@ -2346,19 +2348,19 @@ pub fn[S : @CoreFoundation.AsCFString] cs_identity_commit_asynchronously(CSIdent
 
 pub fn cs_identity_commit_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString, S3 : @CoreFoundation.AsCFString] cs_identity_create(S, Int64, S2, S3, UInt64, CSIdentityAuthority) -> @Objc2Runtime.CFRetained[CSIdentity]? raise @Objc2Runtime.CocoaError
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] cs_identity_create(allocator? : @CoreFoundation.CFAllocator, Int64, S, S2, UInt64, CSIdentityAuthority) -> @Objc2Runtime.CFRetained[CSIdentity]? raise @Objc2Runtime.CocoaError
 
 pub fn cs_identity_create_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] cs_identity_create_copy(S, CSIdentity) -> @Objc2Runtime.CFRetained[CSIdentity]? raise @Objc2Runtime.CocoaError
+pub fn cs_identity_create_copy(allocator? : @CoreFoundation.CFAllocator, CSIdentity) -> @Objc2Runtime.CFRetained[CSIdentity]? raise @Objc2Runtime.CocoaError
 
 pub fn cs_identity_create_copy_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] cs_identity_create_group_membership_query(S, CSIdentity) -> @Objc2Runtime.CFRetained[CSIdentityQuery]? raise @Objc2Runtime.CocoaError
+pub fn cs_identity_create_group_membership_query(allocator? : @CoreFoundation.CFAllocator, CSIdentity) -> @Objc2Runtime.CFRetained[CSIdentityQuery]? raise @Objc2Runtime.CocoaError
 
 pub fn cs_identity_create_group_membership_query_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] cs_identity_create_persistent_reference(S, CSIdentity) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise @Objc2Runtime.CocoaError
+pub fn cs_identity_create_persistent_reference(allocator? : @CoreFoundation.CFAllocator, CSIdentity) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise @Objc2Runtime.CocoaError
 
 pub fn cs_identity_create_persistent_reference_available() -> Bool
 
@@ -2406,27 +2408,27 @@ pub fn cs_identity_query_copy_results(CSIdentityQuery) -> @Objc2Runtime.CFRetain
 
 pub fn cs_identity_query_copy_results_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] cs_identity_query_create(S, Int64, CSIdentityAuthority) -> @Objc2Runtime.CFRetained[CSIdentityQuery]? raise @Objc2Runtime.CocoaError
+pub fn cs_identity_query_create(allocator? : @CoreFoundation.CFAllocator, Int64, CSIdentityAuthority) -> @Objc2Runtime.CFRetained[CSIdentityQuery]? raise @Objc2Runtime.CocoaError
 
 pub fn cs_identity_query_create_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] cs_identity_query_create_for_current_user(S) -> @Objc2Runtime.CFRetained[CSIdentityQuery]? raise @Objc2Runtime.CocoaError
+pub fn cs_identity_query_create_for_current_user(allocator? : @CoreFoundation.CFAllocator) -> @Objc2Runtime.CFRetained[CSIdentityQuery]? raise @Objc2Runtime.CocoaError
 
 pub fn cs_identity_query_create_for_current_user_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString] cs_identity_query_create_for_name(S, S2, Int64, Int64, CSIdentityAuthority) -> @Objc2Runtime.CFRetained[CSIdentityQuery]? raise @Objc2Runtime.CocoaError
+pub fn[S : @CoreFoundation.AsCFString] cs_identity_query_create_for_name(allocator? : @CoreFoundation.CFAllocator, S, Int64, Int64, CSIdentityAuthority) -> @Objc2Runtime.CFRetained[CSIdentityQuery]? raise @Objc2Runtime.CocoaError
 
 pub fn cs_identity_query_create_for_name_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFData] cs_identity_query_create_for_persistent_reference(S, S2) -> @Objc2Runtime.CFRetained[CSIdentityQuery]? raise @Objc2Runtime.CocoaError
+pub fn[S : @CoreFoundation.AsCFData] cs_identity_query_create_for_persistent_reference(allocator? : @CoreFoundation.CFAllocator, S) -> @Objc2Runtime.CFRetained[CSIdentityQuery]? raise @Objc2Runtime.CocoaError
 
 pub fn cs_identity_query_create_for_persistent_reference_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] cs_identity_query_create_for_posix_id(S, UInt32, Int64, CSIdentityAuthority) -> @Objc2Runtime.CFRetained[CSIdentityQuery]? raise @Objc2Runtime.CocoaError
+pub fn cs_identity_query_create_for_posix_id(allocator? : @CoreFoundation.CFAllocator, UInt32, Int64, CSIdentityAuthority) -> @Objc2Runtime.CFRetained[CSIdentityQuery]? raise @Objc2Runtime.CocoaError
 
 pub fn cs_identity_query_create_for_posix_id_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] cs_identity_query_create_for_uuid(S, @CoreFoundation.CFUUID, CSIdentityAuthority) -> @Objc2Runtime.CFRetained[CSIdentityQuery]? raise @Objc2Runtime.CocoaError
+pub fn cs_identity_query_create_for_uuid(allocator? : @CoreFoundation.CFAllocator, @CoreFoundation.CFUUID, CSIdentityAuthority) -> @Objc2Runtime.CFRetained[CSIdentityQuery]? raise @Objc2Runtime.CocoaError
 
 pub fn cs_identity_query_create_for_uuid_available() -> Bool
 
@@ -4410,7 +4412,7 @@ pub fn fs_create_resource_fork_status(@Objc2Runtime.Ptr, UInt64, Bytes, UInt32) 
 
 pub fn fs_create_resource_fork_status_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] fs_create_string_from_hfs_uni_str(S, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError
+pub fn fs_create_string_from_hfs_uni_str(allocator? : @CoreFoundation.CFAllocator, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError
 
 pub fn fs_create_string_from_hfs_uni_str_available() -> Bool
 
@@ -4474,11 +4476,11 @@ pub fn fs_event_stream_copy_paths_being_watched(ConstFSEventStream) -> @Objc2Run
 
 pub fn fs_event_stream_copy_paths_being_watched_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFArray] fs_event_stream_create(S, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, S2, UInt64, Double, UInt32) -> FSEventStream raise @Objc2Runtime.CocoaError
+pub fn[S : @CoreFoundation.AsCFArray] fs_event_stream_create(allocator? : @CoreFoundation.CFAllocator, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, S, UInt64, Double, UInt32) -> FSEventStream raise @Objc2Runtime.CocoaError
 
 pub fn fs_event_stream_create_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFArray] fs_event_stream_create_relative_to_device(S, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, Int32, S2, UInt64, Double, UInt32) -> FSEventStream raise @Objc2Runtime.CocoaError
+pub fn[S : @CoreFoundation.AsCFArray] fs_event_stream_create_relative_to_device(allocator? : @CoreFoundation.CFAllocator, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, Int32, S, UInt64, Double, UInt32) -> FSEventStream raise @Objc2Runtime.CocoaError
 
 pub fn fs_event_stream_create_relative_to_device_available() -> Bool
 
@@ -4548,7 +4550,7 @@ pub fn fs_file_operation_copy_status(FSFileOperation, @Objc2Runtime.Ptr) -> (@Ob
 
 pub fn fs_file_operation_copy_status_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] fs_file_operation_create(S) -> @Objc2Runtime.CFRetained[FSFileOperation]? raise @Objc2Runtime.CocoaError
+pub fn fs_file_operation_create(allocator? : @CoreFoundation.CFAllocator) -> @Objc2Runtime.CFRetained[FSFileOperation]? raise @Objc2Runtime.CocoaError
 
 pub fn fs_file_operation_create_available() -> Bool
 
@@ -4568,11 +4570,11 @@ pub fn fs_file_operation_unschedule_from_run_loop_available() -> Bool
 
 pub fn[S : @CoreFoundation.AsCFString] fs_file_operation_unschedule_from_run_loop_status(FSFileOperation, @CoreFoundation.CFRunLoop, S) -> Int32
 
-pub fn[S : @Objc2Runtime.IsCFType] fs_file_security_create(S) -> @Objc2Runtime.CFRetained[FSFileSecurity]? raise @Objc2Runtime.CocoaError
+pub fn fs_file_security_create(allocator? : @CoreFoundation.CFAllocator) -> @Objc2Runtime.CFRetained[FSFileSecurity]? raise @Objc2Runtime.CocoaError
 
 pub fn fs_file_security_create_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] fs_file_security_create_with_fs_permission_info(S, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[FSFileSecurity]? raise @Objc2Runtime.CocoaError
+pub fn fs_file_security_create_with_fs_permission_info(allocator? : @CoreFoundation.CFAllocator, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[FSFileSecurity]? raise @Objc2Runtime.CocoaError
 
 pub fn fs_file_security_create_with_fs_permission_info_available() -> Bool
 
@@ -4620,7 +4622,7 @@ pub fn fs_file_security_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError
 
 pub fn fs_file_security_get_type_id_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] fs_file_security_ref_create_copy(S, FSFileSecurity) -> @Objc2Runtime.CFRetained[FSFileSecurity]? raise @Objc2Runtime.CocoaError
+pub fn fs_file_security_ref_create_copy(allocator? : @CoreFoundation.CFAllocator, FSFileSecurity) -> @Objc2Runtime.CFRetained[FSFileSecurity]? raise @Objc2Runtime.CocoaError
 
 pub fn fs_file_security_ref_create_copy_available() -> Bool
 
@@ -16880,7 +16882,7 @@ pub fn ls_shared_file_list_copy_snapshot(LSSharedFileList) -> (@CoreFoundation.C
 
 pub fn ls_shared_file_list_copy_snapshot_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString] ls_shared_file_list_create(S, S2, @Objc2Runtime.CFType?) -> @Objc2Runtime.CFRetained[LSSharedFileList]? raise @Objc2Runtime.CocoaError
+pub fn[S : @CoreFoundation.AsCFString] ls_shared_file_list_create(allocator? : @CoreFoundation.CFAllocator, S, @Objc2Runtime.CFType?) -> @Objc2Runtime.CFRetained[LSSharedFileList]? raise @Objc2Runtime.CocoaError
 
 pub fn ls_shared_file_list_create_available() -> Bool
 
@@ -16892,11 +16894,11 @@ pub fn ls_shared_file_list_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaErro
 
 pub fn ls_shared_file_list_get_type_id_available() -> Bool
 
-pub fn ls_shared_file_list_insert_item_fs_ref(LSSharedFileList, LSSharedFileListItem, @CoreFoundation.CFString?, Icon?, @Objc2Runtime.Ptr, @CoreFoundation.CFDictionary?, @CoreFoundation.CFArray?) -> LSSharedFileListItem raise @Objc2Runtime.CocoaError
+pub fn ls_shared_file_list_insert_item_fs_ref(LSSharedFileList, LSSharedFileListItem, @CoreFoundation.CFString?, Icon?, @Objc2Runtime.Ptr, @CoreFoundation.CFDictionary?, @CoreFoundation.CFArray?) -> @Objc2Runtime.CFRetained[LSSharedFileListItem]? raise @Objc2Runtime.CocoaError
 
 pub fn ls_shared_file_list_insert_item_fs_ref_available() -> Bool
 
-pub fn ls_shared_file_list_insert_item_url(LSSharedFileList, LSSharedFileListItem, @CoreFoundation.CFString?, Icon?, @CoreFoundation.CFURL, @CoreFoundation.CFDictionary?, @CoreFoundation.CFArray?) -> LSSharedFileListItem raise @Objc2Runtime.CocoaError
+pub fn ls_shared_file_list_insert_item_url(LSSharedFileList, LSSharedFileListItem, @CoreFoundation.CFString?, Icon?, @CoreFoundation.CFURL, @CoreFoundation.CFDictionary?, @CoreFoundation.CFArray?) -> @Objc2Runtime.CFRetained[LSSharedFileListItem]? raise @Objc2Runtime.CocoaError
 
 pub fn ls_shared_file_list_insert_item_url_available() -> Bool
 
@@ -17032,11 +17034,11 @@ pub fn md_item_copy_labels(MDItem) -> @Objc2Runtime.CFRetained[@CoreFoundation.C
 
 pub fn md_item_copy_labels_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString] md_item_create(S, S2) -> @Objc2Runtime.CFRetained[MDItem]? raise @Objc2Runtime.CocoaError
+pub fn[S : @CoreFoundation.AsCFString] md_item_create(allocator? : @CoreFoundation.CFAllocator, S) -> @Objc2Runtime.CFRetained[MDItem]? raise @Objc2Runtime.CocoaError
 
 pub fn md_item_create_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] md_item_create_with_url(S, @CoreFoundation.CFURL) -> @Objc2Runtime.CFRetained[MDItem]? raise @Objc2Runtime.CocoaError
+pub fn md_item_create_with_url(allocator? : @CoreFoundation.CFAllocator, @CoreFoundation.CFURL) -> @Objc2Runtime.CFRetained[MDItem]? raise @Objc2Runtime.CocoaError
 
 pub fn md_item_create_with_url_available() -> Bool
 
@@ -17060,7 +17062,7 @@ pub fn[S : @CoreFoundation.AsCFArray, S2 : @CoreFoundation.AsCFArray] md_items_c
 
 pub fn md_items_copy_attributes_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFArray] md_items_create_with_urls(S, S2) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError
+pub fn[S : @CoreFoundation.AsCFArray] md_items_create_with_urls(allocator? : @CoreFoundation.CFAllocator, S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError
 
 pub fn md_items_create_with_urls_available() -> Bool
 
@@ -17072,7 +17074,7 @@ pub fn md_label_copy_attribute_name(MDLabel) -> @Objc2Runtime.CFRetained[@CoreFo
 
 pub fn md_label_copy_attribute_name_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString, S3 : @CoreFoundation.AsCFString] md_label_create(S, S2, S3, MDLabelDomain) -> @Objc2Runtime.CFRetained[MDLabel]? raise @Objc2Runtime.CocoaError
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] md_label_create(allocator? : @CoreFoundation.CFAllocator, S, S2, MDLabelDomain) -> @Objc2Runtime.CFRetained[MDLabel]? raise @Objc2Runtime.CocoaError
 
 pub fn md_label_create_available() -> Bool
 
@@ -17100,15 +17102,15 @@ pub fn[S : @CoreFoundation.AsCFString] md_query_copy_values_of_attribute(MDQuery
 
 pub fn md_query_copy_values_of_attribute_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString, S3 : @CoreFoundation.AsCFArray, S4 : @CoreFoundation.AsCFArray] md_query_create(S, S2, S3, S4) -> @Objc2Runtime.CFRetained[MDQuery]? raise @Objc2Runtime.CocoaError
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFArray, S3 : @CoreFoundation.AsCFArray] md_query_create(allocator? : @CoreFoundation.CFAllocator, S, S2, S3) -> @Objc2Runtime.CFRetained[MDQuery]? raise @Objc2Runtime.CocoaError
 
 pub fn md_query_create_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString, S3 : @CoreFoundation.AsCFArray, S4 : @CoreFoundation.AsCFArray, S5 : @CoreFoundation.AsCFArray] md_query_create_for_items(S, S2, S3, S4, S5) -> @Objc2Runtime.CFRetained[MDQuery]? raise @Objc2Runtime.CocoaError
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFArray, S3 : @CoreFoundation.AsCFArray, S4 : @CoreFoundation.AsCFArray] md_query_create_for_items(allocator? : @CoreFoundation.CFAllocator, S, S2, S3, S4) -> @Objc2Runtime.CFRetained[MDQuery]? raise @Objc2Runtime.CocoaError
 
 pub fn md_query_create_for_items_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString, S3 : @CoreFoundation.AsCFArray, S4 : @CoreFoundation.AsCFArray] md_query_create_subset(S, MDQuery, S2, S3, S4) -> @Objc2Runtime.CFRetained[MDQuery]? raise @Objc2Runtime.CocoaError
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFArray, S3 : @CoreFoundation.AsCFArray] md_query_create_subset(allocator? : @CoreFoundation.CFAllocator, MDQuery, S, S2, S3) -> @Objc2Runtime.CFRetained[MDQuery]? raise @Objc2Runtime.CocoaError
 
 pub fn md_query_create_subset_available() -> Bool
 
@@ -22472,7 +22474,9 @@ pub fn ws_method_invocation_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaErr
 
 pub fn ws_method_invocation_get_type_id_available() -> Bool
 
-pub fn ws_method_invocation_invoke(WSMethodInvocation) -> @CoreFoundation.CFDictionary
+pub fn ws_method_invocation_invoke(WSMethodInvocation) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError
+
+pub fn ws_method_invocation_invoke_available() -> Bool
 
 pub fn[S : @CoreFoundation.AsCFString] ws_method_invocation_schedule_with_run_loop(WSMethodInvocation, @CoreFoundation.CFRunLoop, S) -> Unit
 
@@ -22510,7 +22514,9 @@ pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFDictionary, S3 :
 
 pub fn ws_protocol_handler_copy_request_document_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString] ws_protocol_handler_create(S, S2) -> WSProtocolHandler
+pub fn[S : @CoreFoundation.AsCFString] ws_protocol_handler_create(allocator? : @CoreFoundation.CFAllocator, S) -> WSProtocolHandler raise @Objc2Runtime.CocoaError
+
+pub fn ws_protocol_handler_create_available() -> Bool
 
 pub fn ws_protocol_handler_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError
 
@@ -22956,8 +22962,8 @@ pub fn LSSharedFileList::copy_snapshot(Self) -> (@CoreFoundation.CFArray, UInt32
 pub fn LSSharedFileList::equal(Self, Self) -> Bool
 pub fn LSSharedFileList::from_cftype(@Objc2Runtime.CFType) -> Self
 pub fn LSSharedFileList::from_ptr(@Objc2Runtime.Ptr) -> Self
-pub fn LSSharedFileList::insert_item_fs_ref(Self, LSSharedFileListItem, @CoreFoundation.CFString?, Icon?, @Objc2Runtime.Ptr, @CoreFoundation.CFDictionary?, @CoreFoundation.CFArray?) -> LSSharedFileListItem raise @Objc2Runtime.CocoaError
-pub fn LSSharedFileList::insert_item_url(Self, LSSharedFileListItem, @CoreFoundation.CFString?, Icon?, @CoreFoundation.CFURL, @CoreFoundation.CFDictionary?, @CoreFoundation.CFArray?) -> LSSharedFileListItem raise @Objc2Runtime.CocoaError
+pub fn LSSharedFileList::insert_item_fs_ref(Self, LSSharedFileListItem, @CoreFoundation.CFString?, Icon?, @Objc2Runtime.Ptr, @CoreFoundation.CFDictionary?, @CoreFoundation.CFArray?) -> @Objc2Runtime.CFRetained[LSSharedFileListItem]? raise @Objc2Runtime.CocoaError
+pub fn LSSharedFileList::insert_item_url(Self, LSSharedFileListItem, @CoreFoundation.CFString?, Icon?, @CoreFoundation.CFURL, @CoreFoundation.CFDictionary?, @CoreFoundation.CFArray?) -> @Objc2Runtime.CFRetained[LSSharedFileListItem]? raise @Objc2Runtime.CocoaError
 pub fn LSSharedFileList::not_equal(Self, Self) -> Bool
 pub fn LSSharedFileList::remove_all_items(Self) -> Unit raise
 pub fn[S : @CoreFoundation.AsCFString] LSSharedFileList::remove_observer(Self, @CoreFoundation.CFRunLoop, S, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit
@@ -23697,7 +23703,7 @@ pub fn WSMethodInvocation::copy_serialization(Self) -> @Objc2Runtime.CFRetained[
 pub fn WSMethodInvocation::equal(Self, Self) -> Bool
 pub fn WSMethodInvocation::from_cftype(@Objc2Runtime.CFType) -> Self
 pub fn WSMethodInvocation::from_ptr(@Objc2Runtime.Ptr) -> Self
-pub fn WSMethodInvocation::invoke(Self) -> @CoreFoundation.CFDictionary
+pub fn WSMethodInvocation::invoke(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError
 pub fn WSMethodInvocation::not_equal(Self, Self) -> Bool
 pub fn[S : @CoreFoundation.AsCFString] WSMethodInvocation::schedule_with_run_loop(Self, @CoreFoundation.CFRunLoop, S) -> Unit
 pub fn WSMethodInvocation::set_call_back(Self, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit

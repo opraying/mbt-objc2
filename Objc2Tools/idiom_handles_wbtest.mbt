@@ -11,6 +11,8 @@ test "object handles: distinct types, receiver methods, typed closures" {
         framework: "Network",
         return_ty: obj("NSObject<OS_nw_thing> *", Some("nullable")),
         args: [{ name: "peer", ty: obj("NSObject<OS_nw_peer> *", None), }],
+        returns_retained: false,
+        returns_not_retained: false,
       },
     ),
     (
@@ -30,6 +32,8 @@ test "object handles: distinct types, receiver methods, typed closures" {
             },
           },
         ],
+        returns_retained: false,
+        returns_not_retained: false,
       },
     ),
     (
@@ -39,6 +43,8 @@ test "object handles: distinct types, receiver methods, typed closures" {
         framework: "Network",
         return_ty: obj("nw_peer_t", Some("nullable")),
         args: [{ name: "thing", ty: obj("nw_thing_t", None), }],
+        returns_retained: false,
+        returns_not_retained: false,
       },
     ),
   ])
@@ -109,6 +115,8 @@ test "object handles: never shadow a handwritten type" {
             ty: { spelling: "nw_thing_t", encode: "@", nullability: None, },
           },
         ],
+        returns_retained: false,
+        returns_not_retained: false,
       },
     ),
   ])

@@ -39,7 +39,6 @@ test "QLThumbnail create from system plist" {
   )
   let thumb = need(
     @QuickLook.ql_thumbnail_create(
-      @CoreFoundation.cf_null(),
       url.raw(),
       @CoreFoundation.CGSize::new(32.0, 32.0),
       @CoreFoundation.null_cfdictionary(),
@@ -80,7 +79,6 @@ test "QLThumbnailImageCreate renders a PNG thumbnail" {
     "png url",
   )
   let img = @QuickLook.ql_thumbnail_image_create(
-    @CoreFoundation.cf_null(),
     url.raw(),
     @CoreFoundation.CGSize::new(64.0, 64.0),
     @CoreFoundation.null_cfdictionary(),
@@ -96,7 +94,6 @@ test "QLThumbnailImageCreate renders a PNG thumbnail" {
   )
   assert_true(
     @QuickLook.ql_thumbnail_image_create(
-      @CoreFoundation.cf_null(),
       missing.raw(),
       @CoreFoundation.CGSize::new(64.0, 64.0),
       @CoreFoundation.null_cfdictionary(),

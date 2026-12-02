@@ -15,7 +15,7 @@ fn[T] need(value : T?, what : String) -> T {
 ///|
 test "CMBlockBuffer empty create" {
   let buf = need(
-    @CoreMedia.cm_block_buffer_create_empty(@CoreFoundation.cf_null(), 0, 0),
+    @CoreMedia.cm_block_buffer_create_empty(0, 0),
     "CMBlockBufferCreateEmpty",
   )
   assert_true(@CoreMedia.cm_block_buffer_is_empty(buf.raw()))

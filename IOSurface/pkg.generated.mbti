@@ -109,9 +109,9 @@ pub fn io_surface_lock(IOSurface, @Objc2Runtime.Bitflags[IOSurfaceLockOptions], 
 
 pub fn io_surface_lock_status(IOSurface, @Objc2Runtime.Bitflags[IOSurfaceLockOptions], @ref.Ref[UInt32]?) -> Int32
 
-pub fn io_surface_lookup(UInt32) -> IOSurface
+pub fn io_surface_lookup(UInt32) -> @Objc2Runtime.CFRetained[IOSurface]?
 
-pub fn io_surface_lookup_from_mach_port(UInt32) -> IOSurface
+pub fn io_surface_lookup_from_mach_port(UInt32) -> @Objc2Runtime.CFRetained[IOSurface]?
 
 pub fn io_surface_property_alloc_size_key() -> String?
 

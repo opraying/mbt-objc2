@@ -91,15 +91,15 @@ pub fn lsm_map_compile_available() -> Bool
 
 pub fn lsm_map_compile_status(LSMMap) -> Int32
 
-pub fn[S : @Objc2Runtime.IsCFType] lsm_map_create(S, UInt64) -> @Objc2Runtime.CFRetained[LSMMap]? raise @Objc2Runtime.CocoaError
+pub fn lsm_map_create(allocator? : @CoreFoundation.CFAllocator, UInt64) -> @Objc2Runtime.CFRetained[LSMMap]? raise @Objc2Runtime.CocoaError
 
 pub fn lsm_map_create_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] lsm_map_create_clusters(S, LSMMap, @CoreFoundation.CFArray?, Int64, UInt64) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError
+pub fn lsm_map_create_clusters(allocator? : @CoreFoundation.CFAllocator, LSMMap, @CoreFoundation.CFArray?, Int64, UInt64) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError
 
 pub fn lsm_map_create_clusters_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] lsm_map_create_from_url(S, @CoreFoundation.CFURL, UInt64) -> @Objc2Runtime.CFRetained[LSMMap]? raise @Objc2Runtime.CocoaError
+pub fn lsm_map_create_from_url(allocator? : @CoreFoundation.CFAllocator, @CoreFoundation.CFURL, UInt64) -> @Objc2Runtime.CFRetained[LSMMap]? raise @Objc2Runtime.CocoaError
 
 pub fn lsm_map_create_from_url_available() -> Bool
 
@@ -157,7 +157,7 @@ pub fn lsm_result_copy_word_cluster(LSMResult, Int64) -> @Objc2Runtime.CFRetaine
 
 pub fn lsm_result_copy_word_cluster_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] lsm_result_create(S, LSMMap, LSMText, Int64, UInt64) -> @Objc2Runtime.CFRetained[LSMResult]? raise @Objc2Runtime.CocoaError
+pub fn lsm_result_create(allocator? : @CoreFoundation.CFAllocator, LSMMap, LSMText, Int64, UInt64) -> @Objc2Runtime.CFRetained[LSMResult]? raise @Objc2Runtime.CocoaError
 
 pub fn lsm_result_create_available() -> Bool
 
@@ -193,7 +193,7 @@ pub fn[S : @CoreFoundation.AsCFString] lsm_text_add_words_status(LSMText, S, @Co
 
 pub fn lsm_text_add_words_status_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] lsm_text_create(S, LSMMap) -> @Objc2Runtime.CFRetained[LSMText]? raise @Objc2Runtime.CocoaError
+pub fn lsm_text_create(allocator? : @CoreFoundation.CFAllocator, LSMMap) -> @Objc2Runtime.CFRetained[LSMText]? raise @Objc2Runtime.CocoaError
 
 pub fn lsm_text_create_available() -> Bool
 

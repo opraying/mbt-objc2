@@ -104,11 +104,7 @@ pub fn ct_attributed_string_create(
   }
   cf_text.with_raw(fn(raw_text) {
     attrs.with_raw(fn(raw_attrs) {
-      @CoreFoundation.cf_attributed_string_create(
-        @CoreFoundation.cf_null(),
-        raw_text,
-        raw_attrs,
-      )
+      @CoreFoundation.cf_attributed_string_create(raw_text, raw_attrs)
     })
   })
 }

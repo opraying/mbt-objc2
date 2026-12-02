@@ -124,7 +124,7 @@ pub fn IOSurface::lookup(csid : UInt32) -> @Objc2Runtime.CFRetained[IOSurface]? 
   if csid == 0U {
     return None
   }
-  adopt_iosurface_retained(io_surface_lookup(csid))
+  io_surface_lookup(csid)
 }
 
 ///|
@@ -137,7 +137,7 @@ pub fn IOSurface::lookup_from_mach_port(
   if port == 0U {
     return None
   }
-  adopt_iosurface_retained(io_surface_lookup_from_mach_port(port))
+  io_surface_lookup_from_mach_port(port)
 }
 
 ///|

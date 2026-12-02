@@ -12,6 +12,8 @@ test "error model: status return without outs raises, raw form kept" {
     args: [
       { name: "inAQ", ty: em_ty("AudioQueueRef", "^{OpaqueAudioQueue=}"), },
     ],
+    returns_retained: false,
+    returns_not_retained: false,
   }
   let chunk =
     #|///|
@@ -51,6 +53,8 @@ test "error model: typed CGError enum unwraps .0" {
     framework: "CoreGraphics",
     return_ty: em_ty("CGError", "i"),
     args: [{ name: "display", ty: em_ty("CGDirectDisplayID", "I"), }],
+    returns_retained: false,
+    returns_not_retained: false,
   }
   let chunk =
     #|///|
@@ -96,6 +100,8 @@ test "error model: CFErrorRef out raises CocoaError" {
       { name: "key", ty: em_ty("SecKeyRef", "^{__SecKey=}"), },
       { name: "error", ty: em_ty("CFErrorRef *", "^^{__CFError=}"), },
     ],
+    returns_retained: false,
+    returns_not_retained: false,
   }
   inspect(captures_cferror(f), content="true")
   let chunk =
@@ -128,6 +134,8 @@ test "error model: other return types are left alone" {
     framework: "CoreGraphics",
     return_ty: em_ty("bool", "B"),
     args: [],
+    returns_retained: false,
+    returns_not_retained: false,
   }
   assert_true(
     apply_error_model(["pub fn x() -> Bool {\n}"], f, Map([])) ==

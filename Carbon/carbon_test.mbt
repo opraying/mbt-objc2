@@ -25,13 +25,7 @@ fn new_event(
 ) -> @Carbon.Event raise {
   need(
     @Carbon.adopt_event(
-      @Carbon.create_event(
-        @CoreFoundation.cf_null(),
-        class_,
-        kind,
-        when,
-        @Carbon.kEventAttributeUserEvent,
-      ),
+      @Carbon.create_event(class_, kind, when, @Carbon.kEventAttributeUserEvent),
     ),
     "CreateEvent",
   )
@@ -63,10 +57,7 @@ test "CopyEventAs, event time, and retain count" {
   let as_key = need(
     @Carbon.adopt_event(
       @Carbon.copy_event_as(
-        @CoreFoundation.cf_null(),
-        ev,
-        @Carbon.kEventClassKeyboard,
-        @Carbon.kEventRawKeyDown,
+        ev, @Carbon.kEventClassKeyboard, @Carbon.kEventRawKeyDown,
       ),
     ),
     "CopyEventAs",

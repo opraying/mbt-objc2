@@ -144,6 +144,11 @@ fn forward_args(h : FnHeader) -> Array[String]? {
       Some((n, _)) if is_plain_ident(n) => args.push(n)
       Some((n, _)) if n.has_suffix("~") &&
         is_plain_ident(n[:n.length() - 1].to_owned()) => args.push(n)
+      Some((n, _)) if n.has_suffix("?") &&
+        is_plain_ident(n[:n.length() - 1].to_owned()) => {
+        let base = n[:n.length() - 1].to_owned()
+        args.push("\{base}?=\{base}")
+      }
       _ => return None
     }
   }

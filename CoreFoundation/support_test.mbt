@@ -22,7 +22,6 @@ fn port_utf8_cf(
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString] {
   need(
     @CoreFoundation.cf_string_create_with_bytes(
-      @CoreFoundation.cf_null(),
       utf8,
       utf8.length().to_int64(),
       @CoreFoundation.kCFStringEncodingUTF8,
@@ -45,10 +44,7 @@ fn port_scratch(
   @Objc2Runtime.CFRetained[@CoreFoundation.CFMutableData],
   @Objc2Runtime.Ptr,
 ) {
-  let data = need(
-    @CoreFoundation.cf_data_create_mutable(@CoreFoundation.cf_null(), 0L),
-    "scratch",
-  )
+  let data = need(@CoreFoundation.cf_data_create_mutable(0L), "scratch")
   @CoreFoundation.cf_data_set_length(data.raw(), size.to_int64())
   (data, @CoreFoundation.cf_data_get_mutable_byte_ptr(data.raw()))
 }
@@ -71,10 +67,7 @@ fn port_number(
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFNumber] {
   let (buf, p) = port_scratch(16)
   @Objc2Runtime.ptr_write_bytes(p, raw)
-  let n = need(
-    @CoreFoundation.cf_number_create(@CoreFoundation.cf_null(), ty, p),
-    "CFNumber",
-  )
+  let n = need(@CoreFoundation.cf_number_create(ty, p), "CFNumber")
   buf.release()
   n
 }
@@ -179,7 +172,6 @@ fn port_url_unchecked(
   s : Bytes,
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFURL]? {
   @CoreFoundation.cfurl_create_with_bytes(
-    @CoreFoundation.cf_null(),
     s,
     s.length().to_int64(),
     @CoreFoundation.kCFStringEncodingUTF8,
@@ -202,7 +194,6 @@ fn port_dir_url(
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFURL] {
   need(
     @CoreFoundation.cfurl_create_with_file_system_path(
-      @CoreFoundation.cf_null(),
       port_str(path).raw(),
       @CoreFoundation.kCFURLPOSIXPathStyle,
       true,
@@ -224,7 +215,6 @@ fn port_url_relative(
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFURL] {
   need(
     @CoreFoundation.cfurl_create_from_file_system_representation_relative_to_base(
-      @CoreFoundation.cf_null(),
       path,
       path.length().to_int64(),
       false,
@@ -240,7 +230,6 @@ fn port_uuid_filled(
 ) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFUUID] {
   need(
     @CoreFoundation.cfuuid_create_from_uuid_bytes(
-      @CoreFoundation.cf_null(),
       (v, v, v, v, v, v, v, v, v, v, v, v, v, v, v, v),
     ),
     "uuid",

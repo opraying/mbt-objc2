@@ -507,8 +507,9 @@ public function / method; a private extern keeps the `CFType` / opaque FFI
 type and `None` becomes `@Objc2Runtime.null_cftype()` /
 `@Objc2Runtime.null_<t>()`. Directly bound C functions get a pure-MoonBit
 wrapper (`objc2_ffi_<name>` extern + `pub fn <name>`). `CFAllocatorRef`
-stays `CFType` (pass `cf_null()` for the default allocator); nonnull /
-unspecified CF args stay non-optional. Per-field struct-return accessors
+(when not `_Nonnull`) is emitted as an optional labelled parameter
+`allocator? : @CoreFoundation.CFAllocator` (`None` → `null_cfallocator()`);
+nonnull / unspecified CF args stay non-optional. Per-field struct-return accessors
 (`cg_path_get_bounding_box_f0`) keep the raw FFI types; the tuple form takes the
 `Option`. C-function `@` args are typed like method args: the class /
 first emitted protocol (`NSString`, `@Metal.MTLDevice`), `T?` when
@@ -602,14 +603,16 @@ call keep `Bytes`. `Boolean *` flags skip the array rules.
   `NSComparisonResult (^)(id, id)`, or the one `clang_ir.c` records for
   typedef'd Blocks such as `NSComparator`) types the closure result as the
   enum newtype / option set / class.
-- C functions whose name contains `Create` / `Copy` (or `_create` /
-  `_copy`) and whose result is spelled `…Ref` / `CF…` publish
-  `CFRetained[T]?` (adopted at +1; `T` the named opaque, `CFType` for
-  `CFTypeRef`); nullable Get results are `T?`. Raw `void *`, scalar,
-  non-opaque struct, fixed-array, and pointer-to-pointer returns/params
-  become `@Objc2Runtime.Ptr` (while CF `*Ref` / `CFTypeRef` /
-  `CFPropertyListRef` / `CFAllocatorRef` and CF container `const void *`
-  value/key parameters and element getters keep `CFType`/`IsCFType`).
+- C functions annotated `CF_RETURNS_RETAINED` / `NS_RETURNS_RETAINED`
+  (`IR_CACHE_SCHEMA` `hir29`, `EMIT_SCHEMA` `144`), or whose name contains
+  `Create` / `Copy` (or `_create` / `_copy`) without `CF_RETURNS_NOT_RETAINED`
+  and whose result is spelled `…Ref` / `CF…`, publish `CFRetained[T]?`
+  (adopted at +1; `T` the named opaque, `CFType` for `CFTypeRef`); nullable
+  Get results are `T?`. Raw `void *`, scalar, non-opaque struct, fixed-array,
+  and pointer-to-pointer returns/params become `@Objc2Runtime.Ptr` (while CF
+  `*Ref` / `CFTypeRef` / `CFPropertyListRef` and CF container `const void *`
+  value/key parameters and element getters keep `CFType`/`IsCFType`, and
+  `CFAllocatorRef` is `@CoreFoundation.CFAllocator`).
 - `SEL _Nullable` arguments are `Sel?` (IR keeps `:` argument nullability).
 - Every published `init…` (on a class that publishes `alloc()`) gets
   `Cls::new_with_…(args) -> Cls?` = `alloc` + `init…` (`emit_new_with.mbt`).
@@ -1188,8 +1191,10 @@ emits one `Owner::on_<name>(decl : @Objc2Runtime.ClassDecl, f : (Owner, …) -> 
 (`@CoreFoundation.CFString`; 60 names incl. CFNetwork's `CFHost`, …) like
 every other CF-style typedef: `clang_ir.c` records their `@opaque:` typedefs
 (`IR_CACHE_SCHEMA` `hir24`), `is_opaque_type_name` no longer excludes the
-`CF` prefix. Exceptions that stay `CFType`: `CFTypeRef`, `CFPropertyListRef`
-(any value) and `CFAllocatorRef` (almost always the NULL default). Every
+`CF` prefix. Exceptions that stay `CFType`: `CFTypeRef` and
+`CFPropertyListRef` (any value). `CFAllocatorRef` is `@CoreFoundation.CFAllocator`
+(`EMIT_SCHEMA` `144`, `IR_CACHE_SCHEMA` `hir29`) and optional labelled
+`allocator? : @CoreFoundation.CFAllocator` on C functions when not `_Nonnull`. Every
 `CF…` opaque is a genuine CF type (`IsCFType`, `CFRetained` for Create /
 Copy) even without a public `GetTypeID` (`CFNetDiagnostic`). Nullable +0
 returns are `CFString?` (as `CFType?` before). Typedefs spelled without
@@ -1309,7 +1314,7 @@ That is the usual gap a port hits.
 | leftover `#define` (aliases, floats, function-like) | integer object-like macros emit `pub const` / `pub let` | `kAliasMacro` / `256.0` / `PLUS(x)` stay out | typed bitflags later |
 | typedefs as distinct MoonBit types | — | spelling is only used to name classes | optional |
 | typed `DispatchQueue` | `@` args already unwrap as `Object` | spelling is not a distinct type | optional rename / package later |
-| leftover anonymous opaques | `TRef` / `^{T=}` are `@Owner.T` (declaring framework package; else `@Objc2Runtime.T`), `CFString` and friends included (`@CoreFoundation.CFString`) | `CFTypeRef` / `CFPropertyListRef` / `CFAllocatorRef` stay `CFType`; `{?=}` / `_NSZone` stay `Ptr` | only add a handwritten spine name if runtime must compile it without generate |
+| leftover anonymous opaques | `TRef` / `^{T=}` are `@Owner.T` (declaring framework package; else `@Objc2Runtime.T`), `CFString` / `CFAllocator` and friends included (`@CoreFoundation.CFString`, `@CoreFoundation.CFAllocator`) | `CFTypeRef` / `CFPropertyListRef` stay `CFType`; `{?=}` / `_NSZone` stay `Ptr` | only add a handwritten spine name if runtime must compile it without generate |
 | `NSArray<T>` / lightweight generics | `NSArrayOf[T]`, `NSMutableArrayOf[T]`, `NSDictionaryOf[K, V]`, `NSMutableDictionaryOf[K, V]`, `NSSetOf[T]`, `NSMutableSetOf[T]` in `Foundation` | generated arguments / returns use `NSArrayOf` / `NSDictionaryOf` / `NSSetOf` when every element is nameable; `id` elements, nested generics and mutable collections stay erased | wrap with `NSArrayOf::from_nsarray` / `NSDictionaryOf::from_nsdictionary` / `NSSetOf::from_nsset` |
 | protocols as MoonBit traits | protocol methods merge as a class | no `trait` | handwritten if a crate needs “is a Delegate” |
 | categories as separate types | own-framework categories are merged; foreign-framework categories are free functions (see IR) | — | done |

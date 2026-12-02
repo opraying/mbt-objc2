@@ -176,11 +176,11 @@ pub fn[S : @Objc2Runtime.IsCFType] cmio_stream_clock_convert_host_time_to_device
 
 pub fn cmio_stream_clock_convert_host_time_to_device_time_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString] cmio_stream_clock_create(S, S2, @Objc2Runtime.Ptr, @CoreMedia.CMTime, UInt32, UInt32) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]? raise
+pub fn[S : @CoreFoundation.AsCFString] cmio_stream_clock_create(allocator? : @CoreFoundation.CFAllocator, S, @Objc2Runtime.Ptr, @CoreMedia.CMTime, UInt32, UInt32) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]? raise
 
 pub fn cmio_stream_clock_create_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString] cmio_stream_clock_create_status(S, S2, @Objc2Runtime.Ptr, @CoreMedia.CMTime, UInt32, UInt32) -> (Int32, @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?) raise @Objc2Runtime.CocoaError
+pub fn[S : @CoreFoundation.AsCFString] cmio_stream_clock_create_status(allocator? : @CoreFoundation.CFAllocator, S, @Objc2Runtime.Ptr, @CoreMedia.CMTime, UInt32, UInt32) -> (Int32, @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?) raise @Objc2Runtime.CocoaError
 
 pub fn cmio_stream_clock_create_status_available() -> Bool
 

@@ -116,11 +116,8 @@ test "IORegistryEntryFromPath / GetPath round-trip" {
 
 ///|
 test "IOServiceMatching builds a matching dictionary" {
-  // IOServiceMatching follows the Create rule: the dictionary is +1.
-  match
-    @Objc2Runtime.CFRetained::adopt(
-      @IOKit.io_service_matching("IOEthernetInterface"),
-    ) {
+  // IOServiceMatching is CF_RETURNS_RETAINED: directly returns CFRetained.
+  match @IOKit.io_service_matching("IOEthernetInterface") {
     None => assert_false(is_macos())
     Some(dict) =>
       assert_eq(

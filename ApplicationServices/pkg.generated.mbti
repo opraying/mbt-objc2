@@ -422,7 +422,7 @@ pub fn[S : @CoreFoundation.AsCFString] ax_observer_remove_notification(AXObserve
 
 pub fn ax_observer_remove_notification_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] ax_text_marker_create(S, Bytes, Int64) -> @Objc2Runtime.CFRetained[AXTextMarker]? raise @Objc2Runtime.CocoaError
+pub fn ax_text_marker_create(allocator? : @CoreFoundation.CFAllocator, Bytes, Int64) -> @Objc2Runtime.CFRetained[AXTextMarker]? raise @Objc2Runtime.CocoaError
 
 pub fn ax_text_marker_create_available() -> Bool
 
@@ -442,11 +442,11 @@ pub fn ax_text_marker_range_copy_start_marker(AXTextMarkerRange) -> @Objc2Runtim
 
 pub fn ax_text_marker_range_copy_start_marker_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] ax_text_marker_range_create(S, AXTextMarker, AXTextMarker) -> @Objc2Runtime.CFRetained[AXTextMarkerRange]? raise @Objc2Runtime.CocoaError
+pub fn ax_text_marker_range_create(allocator? : @CoreFoundation.CFAllocator, AXTextMarker, AXTextMarker) -> @Objc2Runtime.CFRetained[AXTextMarkerRange]? raise @Objc2Runtime.CocoaError
 
 pub fn ax_text_marker_range_create_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] ax_text_marker_range_create_with_bytes(S, Bytes, Int64, Bytes, Int64) -> @Objc2Runtime.CFRetained[AXTextMarkerRange]? raise @Objc2Runtime.CocoaError
+pub fn ax_text_marker_range_create_with_bytes(allocator? : @CoreFoundation.CFAllocator, Bytes, Int64, Bytes, Int64) -> @Objc2Runtime.CFRetained[AXTextMarkerRange]? raise @Objc2Runtime.CocoaError
 
 pub fn ax_text_marker_range_create_with_bytes_available() -> Bool
 

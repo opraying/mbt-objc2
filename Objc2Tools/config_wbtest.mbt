@@ -208,6 +208,8 @@ test "sdk-scoped unit drops libc functions with no .framework" {
             ty: { spelling: "CFTypeRef", encode: "^v", nullability: None, },
           },
         ],
+        returns_retained: false,
+        returns_not_retained: false,
       },
       {
         name: "raise",
@@ -219,6 +221,8 @@ test "sdk-scoped unit drops libc functions with no .framework" {
             ty: { spelling: "int", encode: "i", nullability: None, },
           },
         ],
+        returns_retained: false,
+        returns_not_retained: false,
       },
     ],
     constants: [],

@@ -54,17 +54,14 @@ pub const CF_ABSOLUTE_TIME_INTERVAL_SINCE_1970 : Double = 978307200.0
 /// GC-managed `CFDate` from Unix seconds (`CFDateCreate`; objc2
 /// `from_system_time` without `SystemTime`).
 pub fn cf_date_from_unix(seconds : Double) -> CFRetained[CFDate]? {
-  cf_date_create(
-    objc2_cf_null(),
-    seconds - CF_ABSOLUTE_TIME_INTERVAL_SINCE_1970,
-  )
+  cf_date_create(seconds - CF_ABSOLUTE_TIME_INTERVAL_SINCE_1970)
 }
 
 ///|
 /// GC-managed `CFError` (`CFErrorCreate`, `userInfo` NULL; objc2
 /// `CFError::new`).
 pub fn cf_error_new(domain : CFString, code : Int64) -> CFRetained[CFError]? {
-  cf_error_create(objc2_cf_null(), domain, code, null_cfdictionary())
+  cf_error_create(domain, code, null_cfdictionary())
 }
 
 ///|
@@ -95,7 +92,6 @@ pub fn adopt_cftype(cf : CFType) -> CFType? {
 /// For a MoonBit `String` use `cfstring_from_string` (no transcode).
 pub fn cf_string_from_utf8(utf8 : Bytes) -> CFRetained[CFString]? {
   cf_string_create_with_bytes(
-    objc2_cf_null(),
     utf8,
     utf8.length().to_int64(),
     CF_STRING_ENCODING_UTF8,
@@ -118,7 +114,7 @@ pub fn cf_attributed_string_from_str(
     None => None
     Some(s) =>
       s.with_raw(fn(raw) {
-        cf_attributed_string_create(objc2_cf_null(), raw, null_cfdictionary())
+        cf_attributed_string_create(raw, null_cfdictionary())
       })
   }
 }
@@ -210,11 +206,7 @@ pub fn[A : AsCFArray] cf_array_get_retained(
 /// Create a mutable `CFArray` configured with `kCFTypeArrayCallBacks`
 /// (objc2 `CFMutableArray::with_capacity`).
 pub fn cf_mutable_array(capacity~ : Int64 = 0L) -> CFRetained[CFMutableArray]? {
-  cf_array_create_mutable(
-    objc2_cf_null(),
-    capacity,
-    objc2_cf_type_array_callbacks(),
-  )
+  cf_array_create_mutable(capacity, objc2_cf_type_array_callbacks())
 }
 
 ///|
@@ -271,7 +263,6 @@ pub fn cf_mutable_dictionary(
   capacity~ : Int64 = 0L,
 ) -> CFRetained[CFMutableDictionary]? {
   cf_dictionary_create_mutable(
-    objc2_cf_null(),
     capacity,
     objc2_cf_type_dictionary_key_callbacks(),
     objc2_cf_type_dictionary_value_callbacks(),
@@ -338,7 +329,7 @@ pub fn cf_number_get_f64(n : CFNumber) -> Double {
 /// GC-managed `CFData` copied from `Bytes` (`CFDataCreate`, objc2
 /// `CFData::from_bytes`).
 pub fn cf_data_from_bytes(bytes : Bytes) -> CFRetained[CFData]? {
-  cf_data_create(objc2_cf_null(), bytes, bytes.length().to_int64())
+  cf_data_create(bytes, bytes.length().to_int64())
 }
 
 ///|
@@ -369,9 +360,7 @@ pub fn cf_url_from_string(s : String) -> CFRetained[CFURL]? {
   match cfstring_from_string(s) {
     None => None
     Some(cf_s) =>
-      cf_s.with_raw(fn(raw) {
-        cfurl_create_with_string(objc2_cf_null(), raw, null_cfurl())
-      })
+      cf_s.with_raw(fn(raw) { cfurl_create_with_string(raw, null_cfurl()) })
   }
 }
 
@@ -383,7 +372,6 @@ pub fn cf_url_from_file_path(
   is_directory~ : Bool = false,
 ) -> CFRetained[CFURL]? {
   cfurl_create_from_file_system_representation(
-    objc2_cf_null(),
     path,
     path.length().to_int64(),
     is_directory,
@@ -402,10 +390,7 @@ pub fn cf_url_from_path_str(
     Some(cf_path) =>
       cf_path.with_raw(fn(raw) {
         cfurl_create_with_file_system_path(
-          objc2_cf_null(),
-          raw,
-          kCFURLPOSIXPathStyle,
-          is_directory,
+          raw, kCFURLPOSIXPathStyle, is_directory,
         )
       })
   }
@@ -470,9 +455,7 @@ pub fn segment_utf16(
       Some(loc_id) =>
         match cfstring_from_string(loc_id) {
           Some(cf_loc_id) =>
-            cf_loc_id.with_raw(fn(raw_id) {
-              cf_locale_create(objc2_cf_null(), raw_id)
-            })
+            cf_loc_id.with_raw(fn(raw_id) { cf_locale_create(raw_id) })
           None => cf_locale_copy_current()
         }
       None => cf_locale_copy_current()
@@ -481,7 +464,6 @@ pub fn segment_utf16(
       Some(cf_loc) =>
         cf_loc.with_raw(fn(raw_loc) {
           cf_string_tokenizer_create(
-            objc2_cf_null(),
             raw_text,
             { location: 0L, length: len, },
             unit,
@@ -490,7 +472,6 @@ pub fn segment_utf16(
         })
       None =>
         cf_string_tokenizer_create(
-          objc2_cf_null(),
           raw_text,
           { location: 0L, length: len, },
           unit,

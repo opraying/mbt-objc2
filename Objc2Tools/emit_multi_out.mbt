@@ -36,8 +36,11 @@ fn multi_out_primary_ty(f : FnIr) -> String? {
   if is_out_slot_return(f.return_ty.encode) ||
     is_wide_int_encode(f.return_ty.encode) ||
     !is_primary_result_return(f.return_ty) ||
-    f.name.contains("Create") ||
-    f.name.contains("Copy") {
+    f.returns_retained ||
+    (
+      !f.returns_not_retained &&
+      (f.name.contains("Create") || f.name.contains("Copy"))
+    ) {
     return None
   }
   match fn_mbt_return_type(f.return_ty) {
@@ -158,7 +161,7 @@ fn emit_mbt_multi_out(
     is_cf_ref_type(pt) &&
     !pt.spelling.has_prefix("void") &&
     !pt.spelling.has_prefix("const void") &&
-    is_owned_cf_create_copy_ty(f.name, pt) &&
+    is_owned_cf_return(f, pt) &&
     is_known_cf_opaque_mbt(t, cf_opaques)
   })
   match primary {

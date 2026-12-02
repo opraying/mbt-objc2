@@ -9,7 +9,14 @@ fn pty(spelling : String, encode : String) -> TypeIr {
 
 ///|
 fn cfn(name : String, ret : TypeIr, args : Array[ArgIr]) -> FnIr {
-  { name, framework: "", return_ty: ret, args, }
+  {
+    name,
+    framework: "",
+    return_ty: ret,
+    args,
+    returns_retained: false,
+    returns_not_retained: false,
+  }
 }
 
 ///|

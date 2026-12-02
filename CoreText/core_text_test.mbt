@@ -114,11 +114,7 @@ test "CTLine string range, typographic bounds, carets, and CTRun inspection" {
     "text",
   )
   let attr_str : @Objc2Runtime.CFRetained[@CoreFoundation.CFAttributedString] = need(
-    @CoreFoundation.cf_attributed_string_create(
-      @CoreFoundation.cf_null(),
-      text.raw(),
-      attrs.raw(),
-    ),
+    @CoreFoundation.cf_attributed_string_create(text.raw(), attrs.raw()),
     "attr_str",
   )
   let line : @Objc2Runtime.CFRetained[@CoreText.CTLine] = need(
@@ -248,11 +244,7 @@ test "CoreText out-buffer functions accept @Objc2Runtime.Ptr without IsCFType" {
   )
   let text = need(@CoreFoundation.cfstring_from_string("Hello"), "text")
   let attr_str = need(
-    @CoreFoundation.cf_attributed_string_create(
-      @CoreFoundation.cf_null(),
-      text.raw(),
-      attrs.raw(),
-    ),
+    @CoreFoundation.cf_attributed_string_create(text.raw(), attrs.raw()),
     "attr_str",
   )
   let fs = need(
@@ -282,7 +274,7 @@ test "CoreText out-buffer functions accept @Objc2Runtime.Ptr without IsCFType" {
 
   // ct_frame_get_line_origins writes CGPoint (16 bytes) via Ptr
   let origins_buf = need(
-    @CoreFoundation.cf_data_create_mutable(@CoreFoundation.cf_null(), 0L),
+    @CoreFoundation.cf_data_create_mutable(0L),
     "origins_buf",
   )
   @CoreFoundation.cf_data_set_length(origins_buf.raw(), 16L)
@@ -301,10 +293,7 @@ test "CoreText out-buffer functions accept @Objc2Runtime.Ptr without IsCFType" {
   let run = @CoreText.CTRun::from_cftype(
     need(@CoreFoundation.cf_array_get_value(runs, 0L), "run 0"),
   )
-  let pos_buf = need(
-    @CoreFoundation.cf_data_create_mutable(@CoreFoundation.cf_null(), 0L),
-    "pos_buf",
-  )
+  let pos_buf = need(@CoreFoundation.cf_data_create_mutable(0L), "pos_buf")
   @CoreFoundation.cf_data_set_length(pos_buf.raw(), 80L)
   let pos_ptr = @CoreFoundation.cf_data_get_mutable_byte_ptr(pos_buf.raw())
   @CoreText.ct_run_get_positions(
@@ -318,10 +307,7 @@ test "CoreText out-buffer functions accept @Objc2Runtime.Ptr without IsCFType" {
   // ct_font_get_bounding_rects_for_glyphs writes CGRect (32 bytes) via Ptr
   let glyphs = Bytes::make(2, b'\x00')
   @CoreText.ct_run_get_glyphs(run, @CoreFoundation.CFRange::new(0L, 1L), glyphs)
-  let rect_buf = need(
-    @CoreFoundation.cf_data_create_mutable(@CoreFoundation.cf_null(), 0L),
-    "rect_buf",
-  )
+  let rect_buf = need(@CoreFoundation.cf_data_create_mutable(0L), "rect_buf")
   @CoreFoundation.cf_data_set_length(rect_buf.raw(), 32L)
   let rect_ptr = @CoreFoundation.cf_data_get_mutable_byte_ptr(rect_buf.raw())
   let total_rect = @CoreText.ct_font_get_bounding_rects_for_glyphs(
@@ -354,11 +340,7 @@ test "OC-08: CTRunDelegate fixed metrics and closure-driven callbacks" {
   )
   let s1 = need(@CoreFoundation.cfstring_from_string(obj_replacement), "s1")
   let attr1 = need(
-    @CoreFoundation.cf_attributed_string_create(
-      @CoreFoundation.cf_null(),
-      s1.raw(),
-      attrs1.raw(),
-    ),
+    @CoreFoundation.cf_attributed_string_create(s1.raw(), attrs1.raw()),
     "attr1",
   )
   let line1 = need(
@@ -399,11 +381,7 @@ test "OC-08: CTRunDelegate fixed metrics and closure-driven callbacks" {
   )
   let s2 = need(@CoreFoundation.cfstring_from_string(obj_replacement), "s2")
   let attr2 = need(
-    @CoreFoundation.cf_attributed_string_create(
-      @CoreFoundation.cf_null(),
-      s2.raw(),
-      attrs2.raw(),
-    ),
+    @CoreFoundation.cf_attributed_string_create(s2.raw(), attrs2.raw()),
     "attr2",
   )
   let line2 = need(

@@ -1324,11 +1324,11 @@ pub fn cg_event_create_copy(CGEvent?) -> @Objc2Runtime.CFRetained[CGEvent]? rais
 
 pub fn cg_event_create_copy_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] cg_event_create_data(S, CGEvent?) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise @Objc2Runtime.CocoaError
+pub fn cg_event_create_data(allocator? : @CoreFoundation.CFAllocator, CGEvent?) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise @Objc2Runtime.CocoaError
 
 pub fn cg_event_create_data_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] cg_event_create_from_data(S, @CoreFoundation.CFData?) -> @Objc2Runtime.CFRetained[CGEvent]? raise @Objc2Runtime.CocoaError
+pub fn cg_event_create_from_data(allocator? : @CoreFoundation.CFAllocator, @CoreFoundation.CFData?) -> @Objc2Runtime.CFRetained[CGEvent]? raise @Objc2Runtime.CocoaError
 
 pub fn cg_event_create_from_data_available() -> Bool
 
@@ -2178,7 +2178,7 @@ pub fn[S : @CoreFoundation.AsCFArray] cg_window_list_create_image_from_array(@Co
 
 pub fn cg_window_list_create_image_from_array_available() -> Bool
 
-pub fn cg_window_server_cf_mach_port() -> @CoreFoundation.CFMachPort? raise @Objc2Runtime.CocoaError
+pub fn cg_window_server_cf_mach_port() -> @Objc2Runtime.CFRetained[@CoreFoundation.CFMachPort]? raise @Objc2Runtime.CocoaError
 
 pub fn cg_window_server_cf_mach_port_available() -> Bool
 

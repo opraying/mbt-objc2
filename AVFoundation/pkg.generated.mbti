@@ -2933,11 +2933,11 @@ pub fn avurl_asset_should_support_alias_data_references_key() -> String?
 
 pub fn avurl_asset_url_request_attribution_key() -> String?
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_tag_collection_create_with_video_output_preset(S, CMTagCollectionVideoOutputPreset) -> @Objc2Runtime.CFRetained[@CoreMedia.CMTagCollection]? raise
+pub fn cm_tag_collection_create_with_video_output_preset(allocator? : @CoreFoundation.CFAllocator, CMTagCollectionVideoOutputPreset) -> @Objc2Runtime.CFRetained[@CoreMedia.CMTagCollection]? raise
 
 pub fn cm_tag_collection_create_with_video_output_preset_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_tag_collection_create_with_video_output_preset_status(S, CMTagCollectionVideoOutputPreset) -> (Int32, @Objc2Runtime.CFRetained[@CoreMedia.CMTagCollection]?) raise @Objc2Runtime.CocoaError
+pub fn cm_tag_collection_create_with_video_output_preset_status(allocator? : @CoreFoundation.CFAllocator, CMTagCollectionVideoOutputPreset) -> (Int32, @Objc2Runtime.CFRetained[@CoreMedia.CMTagCollection]?) raise @Objc2Runtime.CocoaError
 
 pub fn cm_tag_collection_create_with_video_output_preset_status_available() -> Bool
 
@@ -20944,7 +20944,7 @@ pub fn AVPlannedVideoSegmentWritingRequest::class_for_keyed_unarchiver() -> @Obj
 pub fn AVPlannedVideoSegmentWritingRequest::class_for_keyed_unarchiver_available() -> Bool
 pub fn AVPlannedVideoSegmentWritingRequest::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
 pub fn AVPlannedVideoSegmentWritingRequest::conforms_to_protocol_available() -> Bool
-pub fn AVPlannedVideoSegmentWritingRequest::create_resumable_compression_session_with_allocator_width_height_codec_type_encoder_specification_source_image_buffer_attributes_compressed_data_allocator_output_callback_output_callback_ref_con_returning(Self, @Objc2Runtime.CFType?, Int32, Int32, @CoreMedia.CMVideoCodecType, @Foundation.NSDictionary?, @Foundation.NSDictionary?, @Objc2Runtime.CFType?, @Objc2Runtime.Ptr, Bytes) -> @VideoToolbox.VTCompressionSession raise @Objc2Runtime.CocoaError
+pub fn AVPlannedVideoSegmentWritingRequest::create_resumable_compression_session_with_allocator_width_height_codec_type_encoder_specification_source_image_buffer_attributes_compressed_data_allocator_output_callback_output_callback_ref_con_returning(Self, @CoreFoundation.CFAllocator?, Int32, Int32, @CoreMedia.CMVideoCodecType, @Foundation.NSDictionary?, @Foundation.NSDictionary?, @CoreFoundation.CFAllocator?, @Objc2Runtime.Ptr, Bytes) -> @VideoToolbox.VTCompressionSession raise @Objc2Runtime.CocoaError
 pub fn AVPlannedVideoSegmentWritingRequest::create_resumable_compression_session_with_allocator_width_height_codec_type_encoder_specification_source_image_buffer_attributes_compressed_data_allocator_output_callback_output_callback_ref_con_returning_available() -> Bool
 pub fn AVPlannedVideoSegmentWritingRequest::debug_description() -> String? raise @Objc2Runtime.CocoaError
 pub fn AVPlannedVideoSegmentWritingRequest::debug_description_available() -> Bool

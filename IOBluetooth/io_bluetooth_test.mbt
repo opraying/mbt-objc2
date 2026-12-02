@@ -130,8 +130,11 @@ test "OBEX headers serialise to bytes and parse back" {
   // (0x01) is length-prefixed null-terminated UTF-16BE: 3 + 2 * 10.
   assert_eq(bytes.length(), 5 + 5 + 3 + 20)
 
-  let parsed = @IOBluetooth.obex_get_headers(bytes, bytes.length().to_uint64())
-  assert_false(@Objc2Runtime.cftype_is_null(parsed))
+  let parsed_owned = need(
+    @IOBluetooth.obex_get_headers(bytes, bytes.length().to_uint64()),
+    "OBEXGetHeaders",
+  )
+  let parsed = parsed_owned.raw()
   let key_name = need(
     @IOBluetooth.k_obex_header_id_key_name(),
     "kOBEXHeaderIDKeyName",
@@ -167,6 +170,6 @@ test "OBEX headers serialise to bytes and parse back" {
     ),
     b"\x00\x04\x00\x00",
   )
-  @CoreFoundation.cf_release_now(parsed)
+  parsed_owned.release()
   @CoreFoundation.cf_release_now(raw)
 }

@@ -135,7 +135,7 @@ pub fn ql_thumbnail_copy_options(QLThumbnail) -> @Objc2Runtime.CFRetained[@CoreF
 
 pub fn ql_thumbnail_copy_options_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFDictionary] ql_thumbnail_create(S, @CoreFoundation.CFURL, @CoreFoundation.CGSize, S2) -> @Objc2Runtime.CFRetained[QLThumbnail]? raise @Objc2Runtime.CocoaError
+pub fn[S : @CoreFoundation.AsCFDictionary] ql_thumbnail_create(allocator? : @CoreFoundation.CFAllocator, @CoreFoundation.CFURL, @CoreFoundation.CGSize, S) -> @Objc2Runtime.CFRetained[QLThumbnail]? raise @Objc2Runtime.CocoaError
 
 pub fn ql_thumbnail_create_available() -> Bool
 
@@ -159,7 +159,7 @@ pub fn ql_thumbnail_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError
 
 pub fn ql_thumbnail_get_type_id_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFDictionary] ql_thumbnail_image_create(S, @CoreFoundation.CFURL, @CoreFoundation.CGSize, S2) -> @Objc2Runtime.CFRetained[@CoreGraphics.CGImage]? raise @Objc2Runtime.CocoaError
+pub fn[S : @CoreFoundation.AsCFDictionary] ql_thumbnail_image_create(allocator? : @CoreFoundation.CFAllocator, @CoreFoundation.CFURL, @CoreFoundation.CGSize, S) -> @Objc2Runtime.CFRetained[@CoreGraphics.CGImage]? raise @Objc2Runtime.CocoaError
 
 pub fn ql_thumbnail_image_create_available() -> Bool
 

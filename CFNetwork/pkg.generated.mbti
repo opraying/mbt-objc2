@@ -40,15 +40,15 @@ pub fn cf_host_cancel_info_resolution(CFHost, CFHostInfoType) -> Unit raise @Obj
 
 pub fn cf_host_cancel_info_resolution_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_host_create_copy(S, CFHost) -> @Objc2Runtime.CFRetained[CFHost]? raise @Objc2Runtime.CocoaError
+pub fn cf_host_create_copy(allocator? : @CoreFoundation.CFAllocator, CFHost) -> @Objc2Runtime.CFRetained[CFHost]? raise @Objc2Runtime.CocoaError
 
 pub fn cf_host_create_copy_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFData] cf_host_create_with_address(S, S2) -> @Objc2Runtime.CFRetained[CFHost]? raise @Objc2Runtime.CocoaError
+pub fn[S : @CoreFoundation.AsCFData] cf_host_create_with_address(allocator? : @CoreFoundation.CFAllocator, S) -> @Objc2Runtime.CFRetained[CFHost]? raise @Objc2Runtime.CocoaError
 
 pub fn cf_host_create_with_address_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString] cf_host_create_with_name(S, S2) -> @Objc2Runtime.CFRetained[CFHost]? raise @Objc2Runtime.CocoaError
+pub fn[S : @CoreFoundation.AsCFString] cf_host_create_with_name(allocator? : @CoreFoundation.CFAllocator, S) -> @Objc2Runtime.CFRetained[CFHost]? raise @Objc2Runtime.CocoaError
 
 pub fn cf_host_create_with_name_available() -> Bool
 
@@ -80,11 +80,11 @@ pub fn[S : @CoreFoundation.AsCFString] cf_host_unschedule_from_run_loop(CFHost, 
 
 pub fn cf_net_diagnostic_copy_network_status_passively(CFNetDiagnostic) -> Int64
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_net_diagnostic_create_with_streams(S, @CoreFoundation.CFReadStream?, @CoreFoundation.CFWriteStream?) -> @Objc2Runtime.CFRetained[CFNetDiagnostic]? raise @Objc2Runtime.CocoaError
+pub fn cf_net_diagnostic_create_with_streams(allocator? : @CoreFoundation.CFAllocator, @CoreFoundation.CFReadStream?, @CoreFoundation.CFWriteStream?) -> @Objc2Runtime.CFRetained[CFNetDiagnostic]? raise @Objc2Runtime.CocoaError
 
 pub fn cf_net_diagnostic_create_with_streams_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_net_diagnostic_create_with_url(S, @CoreFoundation.CFURL) -> @Objc2Runtime.CFRetained[CFNetDiagnostic]? raise @Objc2Runtime.CocoaError
+pub fn cf_net_diagnostic_create_with_url(@CoreFoundation.CFAllocator, @CoreFoundation.CFURL) -> @Objc2Runtime.CFRetained[CFNetDiagnostic]? raise @Objc2Runtime.CocoaError
 
 pub fn cf_net_diagnostic_create_with_url_available() -> Bool
 
@@ -92,7 +92,7 @@ pub fn cf_net_diagnostic_diagnose_problem_interactively(CFNetDiagnostic) -> Int6
 
 pub fn[S : @CoreFoundation.AsCFString] cf_net_diagnostic_set_name(CFNetDiagnostic, S) -> Unit
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_net_service_browser_create(S, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[CFNetServiceBrowser]? raise @Objc2Runtime.CocoaError
+pub fn cf_net_service_browser_create(allocator? : @CoreFoundation.CFAllocator, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[CFNetServiceBrowser]? raise @Objc2Runtime.CocoaError
 
 pub fn cf_net_service_browser_create_available() -> Bool
 
@@ -120,19 +120,19 @@ pub fn[S : @CoreFoundation.AsCFString] cf_net_service_browser_unschedule_from_ru
 
 pub fn cf_net_service_cancel(CFNetService) -> Unit
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString, S3 : @CoreFoundation.AsCFString, S4 : @CoreFoundation.AsCFString] cf_net_service_create(S, S2, S3, S4, Int32) -> @Objc2Runtime.CFRetained[CFNetService]? raise @Objc2Runtime.CocoaError
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString, S3 : @CoreFoundation.AsCFString] cf_net_service_create(allocator? : @CoreFoundation.CFAllocator, S, S2, S3, Int32) -> @Objc2Runtime.CFRetained[CFNetService]? raise @Objc2Runtime.CocoaError
 
 pub fn cf_net_service_create_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_net_service_create_copy(S, CFNetService) -> @Objc2Runtime.CFRetained[CFNetService]? raise @Objc2Runtime.CocoaError
+pub fn cf_net_service_create_copy(allocator? : @CoreFoundation.CFAllocator, CFNetService) -> @Objc2Runtime.CFRetained[CFNetService]? raise @Objc2Runtime.CocoaError
 
 pub fn cf_net_service_create_copy_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFData] cf_net_service_create_dictionary_with_txt_data(S, S2) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError
+pub fn[S : @CoreFoundation.AsCFData] cf_net_service_create_dictionary_with_txt_data(allocator? : @CoreFoundation.CFAllocator, S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError
 
 pub fn cf_net_service_create_dictionary_with_txt_data_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFDictionary] cf_net_service_create_txt_data_with_dictionary(S, S2) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise @Objc2Runtime.CocoaError
+pub fn[S : @CoreFoundation.AsCFDictionary] cf_net_service_create_txt_data_with_dictionary(allocator? : @CoreFoundation.CFAllocator, S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise @Objc2Runtime.CocoaError
 
 pub fn cf_net_service_create_txt_data_with_dictionary_available() -> Bool
 
@@ -160,7 +160,7 @@ pub fn cf_net_service_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError
 
 pub fn cf_net_service_get_type_id_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_net_service_monitor_create(S, CFNetService, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[CFNetServiceMonitor]? raise @Objc2Runtime.CocoaError
+pub fn cf_net_service_monitor_create(allocator? : @CoreFoundation.CFAllocator, CFNetService, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[CFNetServiceMonitor]? raise @Objc2Runtime.CocoaError
 
 pub fn cf_net_service_monitor_create_available() -> Bool
 
@@ -218,35 +218,39 @@ pub fn cf_network_copy_system_proxy_settings() -> @Objc2Runtime.CFRetained[@Core
 
 pub fn cf_network_copy_system_proxy_settings_available() -> Bool
 
-pub fn[S : @CoreFoundation.AsCFString] cf_network_execute_proxy_auto_configuration_script(S, @CoreFoundation.CFURL, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> @CoreFoundation.CFRunLoopSource
+pub fn[S : @CoreFoundation.AsCFString] cf_network_execute_proxy_auto_configuration_script(S, @CoreFoundation.CFURL, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFRunLoopSource]? raise @Objc2Runtime.CocoaError
 
-pub fn cf_network_execute_proxy_auto_configuration_url(@CoreFoundation.CFURL, @CoreFoundation.CFURL, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> @CoreFoundation.CFRunLoopSource
+pub fn cf_network_execute_proxy_auto_configuration_script_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_read_stream_create_for_http_request(S, CFHTTPMessage) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFReadStream]? raise @Objc2Runtime.CocoaError
+pub fn cf_network_execute_proxy_auto_configuration_url(@CoreFoundation.CFURL, @CoreFoundation.CFURL, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFRunLoopSource]? raise @Objc2Runtime.CocoaError
+
+pub fn cf_network_execute_proxy_auto_configuration_url_available() -> Bool
+
+pub fn cf_read_stream_create_for_http_request(allocator? : @CoreFoundation.CFAllocator, CFHTTPMessage) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFReadStream]? raise @Objc2Runtime.CocoaError
 
 pub fn cf_read_stream_create_for_http_request_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_read_stream_create_for_streamed_http_request(S, CFHTTPMessage, @CoreFoundation.CFReadStream) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFReadStream]? raise @Objc2Runtime.CocoaError
+pub fn cf_read_stream_create_for_streamed_http_request(allocator? : @CoreFoundation.CFAllocator, CFHTTPMessage, @CoreFoundation.CFReadStream) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFReadStream]? raise @Objc2Runtime.CocoaError
 
 pub fn cf_read_stream_create_for_streamed_http_request_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_read_stream_create_with_ftpurl(S, @CoreFoundation.CFURL) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFReadStream]? raise @Objc2Runtime.CocoaError
+pub fn cf_read_stream_create_with_ftpurl(allocator? : @CoreFoundation.CFAllocator, @CoreFoundation.CFURL) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFReadStream]? raise @Objc2Runtime.CocoaError
 
 pub fn cf_read_stream_create_with_ftpurl_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_stream_create_pair_with_socket_to_cf_host(S, CFHost, Int32) -> (@Objc2Runtime.CFRetained[@CoreFoundation.CFReadStream]?, @Objc2Runtime.CFRetained[@CoreFoundation.CFWriteStream]?) raise @Objc2Runtime.CocoaError
+pub fn cf_stream_create_pair_with_socket_to_cf_host(allocator? : @CoreFoundation.CFAllocator, CFHost, Int32) -> (@Objc2Runtime.CFRetained[@CoreFoundation.CFReadStream]?, @Objc2Runtime.CFRetained[@CoreFoundation.CFWriteStream]?) raise @Objc2Runtime.CocoaError
 
 pub fn cf_stream_create_pair_with_socket_to_cf_host_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_stream_create_pair_with_socket_to_net_service(S, CFNetService) -> (@Objc2Runtime.CFRetained[@CoreFoundation.CFReadStream]?, @Objc2Runtime.CFRetained[@CoreFoundation.CFWriteStream]?) raise @Objc2Runtime.CocoaError
+pub fn cf_stream_create_pair_with_socket_to_net_service(allocator? : @CoreFoundation.CFAllocator, CFNetService) -> (@Objc2Runtime.CFRetained[@CoreFoundation.CFReadStream]?, @Objc2Runtime.CFRetained[@CoreFoundation.CFWriteStream]?) raise @Objc2Runtime.CocoaError
 
 pub fn cf_stream_create_pair_with_socket_to_net_service_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_write_stream_create_with_ftpurl(S, @CoreFoundation.CFURL) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFWriteStream]? raise @Objc2Runtime.CocoaError
+pub fn cf_write_stream_create_with_ftpurl(allocator? : @CoreFoundation.CFAllocator, @CoreFoundation.CFURL) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFWriteStream]? raise @Objc2Runtime.CocoaError
 
 pub fn cf_write_stream_create_with_ftpurl_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] cfftp_create_parsed_resource_listing(S, Bytes, Int64) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError
+pub fn cfftp_create_parsed_resource_listing(allocator? : @CoreFoundation.CFAllocator, Bytes, Int64) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError
 
 pub fn cfftp_create_parsed_resource_listing_available() -> Bool
 
@@ -264,7 +268,7 @@ pub fn cfhttp_authentication_copy_realm(CFHTTPAuthentication) -> @Objc2Runtime.C
 
 pub fn cfhttp_authentication_copy_realm_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] cfhttp_authentication_create_from_response(S, CFHTTPMessage) -> @Objc2Runtime.CFRetained[CFHTTPAuthentication]? raise @Objc2Runtime.CocoaError
+pub fn cfhttp_authentication_create_from_response(allocator? : @CoreFoundation.CFAllocator, CFHTTPMessage) -> @Objc2Runtime.CFRetained[CFHTTPAuthentication]? raise @Objc2Runtime.CocoaError
 
 pub fn cfhttp_authentication_create_from_response_available() -> Bool
 
@@ -328,19 +332,19 @@ pub fn cfhttp_message_copy_version(CFHTTPMessage) -> @Objc2Runtime.CFRetained[@C
 
 pub fn cfhttp_message_copy_version_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] cfhttp_message_create_copy(S, CFHTTPMessage) -> @Objc2Runtime.CFRetained[CFHTTPMessage]? raise @Objc2Runtime.CocoaError
+pub fn cfhttp_message_create_copy(allocator? : @CoreFoundation.CFAllocator, CFHTTPMessage) -> @Objc2Runtime.CFRetained[CFHTTPMessage]? raise @Objc2Runtime.CocoaError
 
 pub fn cfhttp_message_create_copy_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] cfhttp_message_create_empty(S, Bool) -> @Objc2Runtime.CFRetained[CFHTTPMessage]? raise @Objc2Runtime.CocoaError
+pub fn cfhttp_message_create_empty(allocator? : @CoreFoundation.CFAllocator, Bool) -> @Objc2Runtime.CFRetained[CFHTTPMessage]? raise @Objc2Runtime.CocoaError
 
 pub fn cfhttp_message_create_empty_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString, S3 : @CoreFoundation.AsCFString] cfhttp_message_create_request(S, S2, @CoreFoundation.CFURL, S3) -> @Objc2Runtime.CFRetained[CFHTTPMessage]? raise @Objc2Runtime.CocoaError
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] cfhttp_message_create_request(allocator? : @CoreFoundation.CFAllocator, S, @CoreFoundation.CFURL, S2) -> @Objc2Runtime.CFRetained[CFHTTPMessage]? raise @Objc2Runtime.CocoaError
 
 pub fn cfhttp_message_create_request_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString] cfhttp_message_create_response(S, Int64, @CoreFoundation.CFString?, S2) -> @Objc2Runtime.CFRetained[CFHTTPMessage]? raise @Objc2Runtime.CocoaError
+pub fn[S : @CoreFoundation.AsCFString] cfhttp_message_create_response(allocator? : @CoreFoundation.CFAllocator, Int64, @CoreFoundation.CFString?, S) -> @Objc2Runtime.CFRetained[CFHTTPMessage]? raise @Objc2Runtime.CocoaError
 
 pub fn cfhttp_message_create_response_available() -> Bool
 

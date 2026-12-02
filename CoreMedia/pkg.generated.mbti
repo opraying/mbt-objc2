@@ -125,23 +125,23 @@ pub fn adopt_cmvideoformatdescription(CMVideoFormatDescription) -> CMVideoFormat
 
 pub fn adopt_cmvideoformatdescription_retained(CMVideoFormatDescription) -> @Objc2Runtime.CFRetained[CMVideoFormatDescription]?
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_audio_clock_create(S) -> @Objc2Runtime.CFRetained[CMClock]? raise @Objc2Runtime.StatusError
+pub fn cm_audio_clock_create(allocator? : @CoreFoundation.CFAllocator) -> @Objc2Runtime.CFRetained[CMClock]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_audio_clock_create_status(S) -> (Int32, @Objc2Runtime.CFRetained[CMClock]?)
+pub fn cm_audio_clock_create_status(allocator? : @CoreFoundation.CFAllocator) -> (Int32, @Objc2Runtime.CFRetained[CMClock]?)
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_audio_device_clock_create(S, @CoreFoundation.CFString?) -> @Objc2Runtime.CFRetained[CMClock]? raise
+pub fn cm_audio_device_clock_create(allocator? : @CoreFoundation.CFAllocator, @CoreFoundation.CFString?) -> @Objc2Runtime.CFRetained[CMClock]? raise
 
 pub fn cm_audio_device_clock_create_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_audio_device_clock_create_from_audio_device_id(S, UInt32) -> @Objc2Runtime.CFRetained[CMClock]? raise
+pub fn cm_audio_device_clock_create_from_audio_device_id(allocator? : @CoreFoundation.CFAllocator, UInt32) -> @Objc2Runtime.CFRetained[CMClock]? raise
 
 pub fn cm_audio_device_clock_create_from_audio_device_id_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_audio_device_clock_create_from_audio_device_id_status(S, UInt32) -> (Int32, @Objc2Runtime.CFRetained[CMClock]?) raise @Objc2Runtime.CocoaError
+pub fn cm_audio_device_clock_create_from_audio_device_id_status(allocator? : @CoreFoundation.CFAllocator, UInt32) -> (Int32, @Objc2Runtime.CFRetained[CMClock]?) raise @Objc2Runtime.CocoaError
 
 pub fn cm_audio_device_clock_create_from_audio_device_id_status_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_audio_device_clock_create_status(S, @CoreFoundation.CFString?) -> (Int32, @Objc2Runtime.CFRetained[CMClock]?) raise @Objc2Runtime.CocoaError
+pub fn cm_audio_device_clock_create_status(allocator? : @CoreFoundation.CFAllocator, @CoreFoundation.CFString?) -> (Int32, @Objc2Runtime.CFRetained[CMClock]?) raise @Objc2Runtime.CocoaError
 
 pub fn cm_audio_device_clock_create_status_available() -> Bool
 
@@ -169,25 +169,25 @@ pub fn cm_audio_device_clock_set_audio_device_uid_status(CMClock, @CoreFoundatio
 
 pub fn cm_audio_device_clock_set_audio_device_uid_status_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_audio_format_description_copy_as_big_endian_sound_description_block_buffer(S, CMAudioFormatDescription, CMSoundDescriptionFlavor?) -> @Objc2Runtime.CFRetained[CMBlockBuffer]? raise @Objc2Runtime.StatusError
+pub fn cm_audio_format_description_copy_as_big_endian_sound_description_block_buffer(allocator? : @CoreFoundation.CFAllocator, CMAudioFormatDescription, CMSoundDescriptionFlavor?) -> @Objc2Runtime.CFRetained[CMBlockBuffer]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_audio_format_description_copy_as_big_endian_sound_description_block_buffer_status(S, CMAudioFormatDescription, CMSoundDescriptionFlavor?) -> (Int32, @Objc2Runtime.CFRetained[CMBlockBuffer]?)
+pub fn cm_audio_format_description_copy_as_big_endian_sound_description_block_buffer_status(allocator? : @CoreFoundation.CFAllocator, CMAudioFormatDescription, CMSoundDescriptionFlavor?) -> (Int32, @Objc2Runtime.CFRetained[CMBlockBuffer]?)
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_audio_format_description_create(S, (Double, UInt32, UInt32, UInt32, UInt32, UInt32, UInt32, UInt32, UInt32), UInt64, (UInt32, UInt32, UInt32, UInt32, UInt32, Double, Double, Double)?, UInt64, @Objc2Runtime.Ptr, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CMAudioFormatDescription]? raise @Objc2Runtime.StatusError
+pub fn cm_audio_format_description_create(allocator? : @CoreFoundation.CFAllocator, (Double, UInt32, UInt32, UInt32, UInt32, UInt32, UInt32, UInt32, UInt32), UInt64, (UInt32, UInt32, UInt32, UInt32, UInt32, Double, Double, Double)?, UInt64, @Objc2Runtime.Ptr, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CMAudioFormatDescription]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_audio_format_description_create_from_big_endian_sound_description_block_buffer(S, CMBlockBuffer, CMSoundDescriptionFlavor?) -> @Objc2Runtime.CFRetained[CMAudioFormatDescription]? raise @Objc2Runtime.StatusError
+pub fn cm_audio_format_description_create_from_big_endian_sound_description_block_buffer(allocator? : @CoreFoundation.CFAllocator, CMBlockBuffer, CMSoundDescriptionFlavor?) -> @Objc2Runtime.CFRetained[CMAudioFormatDescription]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_audio_format_description_create_from_big_endian_sound_description_block_buffer_status(S, CMBlockBuffer, CMSoundDescriptionFlavor?) -> (Int32, @Objc2Runtime.CFRetained[CMAudioFormatDescription]?)
+pub fn cm_audio_format_description_create_from_big_endian_sound_description_block_buffer_status(allocator? : @CoreFoundation.CFAllocator, CMBlockBuffer, CMSoundDescriptionFlavor?) -> (Int32, @Objc2Runtime.CFRetained[CMAudioFormatDescription]?)
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_audio_format_description_create_from_big_endian_sound_description_data(S, Bytes, UInt64, CMSoundDescriptionFlavor?) -> @Objc2Runtime.CFRetained[CMAudioFormatDescription]? raise @Objc2Runtime.StatusError
+pub fn cm_audio_format_description_create_from_big_endian_sound_description_data(allocator? : @CoreFoundation.CFAllocator, Bytes, UInt64, CMSoundDescriptionFlavor?) -> @Objc2Runtime.CFRetained[CMAudioFormatDescription]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_audio_format_description_create_from_big_endian_sound_description_data_status(S, Bytes, UInt64, CMSoundDescriptionFlavor?) -> (Int32, @Objc2Runtime.CFRetained[CMAudioFormatDescription]?)
+pub fn cm_audio_format_description_create_from_big_endian_sound_description_data_status(allocator? : @CoreFoundation.CFAllocator, Bytes, UInt64, CMSoundDescriptionFlavor?) -> (Int32, @Objc2Runtime.CFRetained[CMAudioFormatDescription]?)
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_audio_format_description_create_status(S, (Double, UInt32, UInt32, UInt32, UInt32, UInt32, UInt32, UInt32, UInt32), UInt64, (UInt32, UInt32, UInt32, UInt32, UInt32, Double, Double, Double)?, UInt64, @Objc2Runtime.Ptr, @CoreFoundation.CFDictionary?) -> (Int32, @Objc2Runtime.CFRetained[CMAudioFormatDescription]?)
+pub fn cm_audio_format_description_create_status(allocator? : @CoreFoundation.CFAllocator, (Double, UInt32, UInt32, UInt32, UInt32, UInt32, UInt32, UInt32, UInt32), UInt64, (UInt32, UInt32, UInt32, UInt32, UInt32, Double, Double, Double)?, UInt64, @Objc2Runtime.Ptr, @CoreFoundation.CFDictionary?) -> (Int32, @Objc2Runtime.CFRetained[CMAudioFormatDescription]?)
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFArray] cm_audio_format_description_create_summary(S, S2, UInt32) -> @Objc2Runtime.CFRetained[CMAudioFormatDescription]? raise @Objc2Runtime.StatusError
+pub fn[S : @CoreFoundation.AsCFArray] cm_audio_format_description_create_summary(allocator? : @CoreFoundation.CFAllocator, S, UInt32) -> @Objc2Runtime.CFRetained[CMAudioFormatDescription]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFArray] cm_audio_format_description_create_summary_status(S, S2, UInt32) -> (Int32, @Objc2Runtime.CFRetained[CMAudioFormatDescription]?)
+pub fn[S : @CoreFoundation.AsCFArray] cm_audio_format_description_create_summary_status(allocator? : @CoreFoundation.CFAllocator, S, UInt32) -> (Int32, @Objc2Runtime.CFRetained[CMAudioFormatDescription]?)
 
 pub fn cm_audio_format_description_equal(CMAudioFormatDescription, CMAudioFormatDescription, CMAudioFormatDescriptionMask, @ref.Ref[CMAudioFormatDescriptionMask]?) -> Bool
 
@@ -203,19 +203,19 @@ pub fn cm_audio_format_description_get_richest_decodable_format(CMAudioFormatDes
 
 pub fn cm_audio_format_description_get_stream_basic_description(CMAudioFormatDescription) -> @Objc2Runtime.Ptr
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_audio_sample_buffer_create_ready_with_packet_descriptions(S, CMBlockBuffer, CMFormatDescription, Int64, CMTime, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[CMSampleBuffer]? raise @Objc2Runtime.StatusError
+pub fn cm_audio_sample_buffer_create_ready_with_packet_descriptions(allocator? : @CoreFoundation.CFAllocator, CMBlockBuffer, CMFormatDescription, Int64, CMTime, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[CMSampleBuffer]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_audio_sample_buffer_create_ready_with_packet_descriptions_status(S, CMBlockBuffer, CMFormatDescription, Int64, CMTime, @Objc2Runtime.Ptr) -> (Int32, @Objc2Runtime.CFRetained[CMSampleBuffer]?)
+pub fn cm_audio_sample_buffer_create_ready_with_packet_descriptions_status(allocator? : @CoreFoundation.CFAllocator, CMBlockBuffer, CMFormatDescription, Int64, CMTime, @Objc2Runtime.Ptr) -> (Int32, @Objc2Runtime.CFRetained[CMSampleBuffer]?)
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_audio_sample_buffer_create_with_packet_descriptions(S, CMBlockBuffer?, Bool, @Objc2Runtime.Ptr, Bytes, CMFormatDescription, Int64, CMTime, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[CMSampleBuffer]? raise @Objc2Runtime.StatusError
+pub fn cm_audio_sample_buffer_create_with_packet_descriptions(allocator? : @CoreFoundation.CFAllocator, CMBlockBuffer?, Bool, @Objc2Runtime.Ptr, Bytes, CMFormatDescription, Int64, CMTime, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[CMSampleBuffer]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_audio_sample_buffer_create_with_packet_descriptions_and_make_data_ready_handler(S, CMBlockBuffer?, Bool, CMFormatDescription, Int64, CMTime, @Objc2Runtime.Ptr, (CMSampleBuffer) -> Int32) -> @Objc2Runtime.CFRetained[CMSampleBuffer]? raise @Objc2Runtime.StatusError
+pub fn cm_audio_sample_buffer_create_with_packet_descriptions_and_make_data_ready_handler(allocator? : @CoreFoundation.CFAllocator, CMBlockBuffer?, Bool, CMFormatDescription, Int64, CMTime, @Objc2Runtime.Ptr, (CMSampleBuffer) -> Int32) -> @Objc2Runtime.CFRetained[CMSampleBuffer]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_audio_sample_buffer_create_with_packet_descriptions_and_make_data_ready_handler_raw(S, CMBlockBuffer?, Bool, CMFormatDescription, Int64, CMTime, @Objc2Runtime.Ptr, @Objc2Runtime.Block) -> @Objc2Runtime.CFRetained[CMSampleBuffer]? raise @Objc2Runtime.StatusError
+pub fn cm_audio_sample_buffer_create_with_packet_descriptions_and_make_data_ready_handler_raw(allocator? : @CoreFoundation.CFAllocator, CMBlockBuffer?, Bool, CMFormatDescription, Int64, CMTime, @Objc2Runtime.Ptr, @Objc2Runtime.Block) -> @Objc2Runtime.CFRetained[CMSampleBuffer]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_audio_sample_buffer_create_with_packet_descriptions_and_make_data_ready_handler_raw_status(S, CMBlockBuffer?, Bool, CMFormatDescription, Int64, CMTime, @Objc2Runtime.Ptr, @Objc2Runtime.Block) -> (Int32, @Objc2Runtime.CFRetained[CMSampleBuffer]?)
+pub fn cm_audio_sample_buffer_create_with_packet_descriptions_and_make_data_ready_handler_raw_status(allocator? : @CoreFoundation.CFAllocator, CMBlockBuffer?, Bool, CMFormatDescription, Int64, CMTime, @Objc2Runtime.Ptr, @Objc2Runtime.Block) -> (Int32, @Objc2Runtime.CFRetained[CMSampleBuffer]?)
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_audio_sample_buffer_create_with_packet_descriptions_status(S, CMBlockBuffer?, Bool, @Objc2Runtime.Ptr, Bytes, CMFormatDescription, Int64, CMTime, @Objc2Runtime.Ptr) -> (Int32, @Objc2Runtime.CFRetained[CMSampleBuffer]?)
+pub fn cm_audio_sample_buffer_create_with_packet_descriptions_status(allocator? : @CoreFoundation.CFAllocator, CMBlockBuffer?, Bool, @Objc2Runtime.Ptr, Bytes, CMFormatDescription, Int64, CMTime, @Objc2Runtime.Ptr) -> (Int32, @Objc2Runtime.CFRetained[CMSampleBuffer]?)
 
 pub fn cm_block_buffer_access_data_bytes(CMBlockBuffer, UInt64, UInt64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.StatusError
 
@@ -225,9 +225,9 @@ pub fn cm_block_buffer_append_buffer_reference(CMBlockBuffer, CMBlockBuffer, UIn
 
 pub fn cm_block_buffer_append_buffer_reference_status(CMBlockBuffer, CMBlockBuffer, UInt64, UInt64, UInt32) -> Int32
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_block_buffer_append_memory_block(CMBlockBuffer, Bytes, UInt64, S, @Objc2Runtime.Ptr, UInt64, UInt64, UInt32) -> Unit raise @Objc2Runtime.StatusError
+pub fn cm_block_buffer_append_memory_block(CMBlockBuffer, Bytes, UInt64, block_allocator? : @CoreFoundation.CFAllocator, @Objc2Runtime.Ptr, UInt64, UInt64, UInt32) -> Unit raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_block_buffer_append_memory_block_status(CMBlockBuffer, Bytes, UInt64, S, @Objc2Runtime.Ptr, UInt64, UInt64, UInt32) -> Int32
+pub fn cm_block_buffer_append_memory_block_status(CMBlockBuffer, Bytes, UInt64, block_allocator? : @CoreFoundation.CFAllocator, @Objc2Runtime.Ptr, UInt64, UInt64, UInt32) -> Int32
 
 pub fn cm_block_buffer_assure_block_memory(CMBlockBuffer) -> Unit raise @Objc2Runtime.StatusError
 
@@ -237,21 +237,21 @@ pub fn cm_block_buffer_copy_data_bytes(CMBlockBuffer, UInt64, UInt64, Bytes) -> 
 
 pub fn cm_block_buffer_copy_data_bytes_status(CMBlockBuffer, UInt64, UInt64, Bytes) -> Int32
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] cm_block_buffer_create_contiguous(S, CMBlockBuffer, S2, @Objc2Runtime.Ptr, UInt64, UInt64, UInt32) -> @Objc2Runtime.CFRetained[CMBlockBuffer]? raise @Objc2Runtime.StatusError
+pub fn cm_block_buffer_create_contiguous(structure_allocator? : @CoreFoundation.CFAllocator, CMBlockBuffer, block_allocator? : @CoreFoundation.CFAllocator, @Objc2Runtime.Ptr, UInt64, UInt64, UInt32) -> @Objc2Runtime.CFRetained[CMBlockBuffer]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] cm_block_buffer_create_contiguous_status(S, CMBlockBuffer, S2, @Objc2Runtime.Ptr, UInt64, UInt64, UInt32) -> (Int32, @Objc2Runtime.CFRetained[CMBlockBuffer]?)
+pub fn cm_block_buffer_create_contiguous_status(structure_allocator? : @CoreFoundation.CFAllocator, CMBlockBuffer, block_allocator? : @CoreFoundation.CFAllocator, @Objc2Runtime.Ptr, UInt64, UInt64, UInt32) -> (Int32, @Objc2Runtime.CFRetained[CMBlockBuffer]?)
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_block_buffer_create_empty(S, UInt32, UInt32) -> @Objc2Runtime.CFRetained[CMBlockBuffer]? raise @Objc2Runtime.StatusError
+pub fn cm_block_buffer_create_empty(structure_allocator? : @CoreFoundation.CFAllocator, UInt32, UInt32) -> @Objc2Runtime.CFRetained[CMBlockBuffer]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_block_buffer_create_empty_status(S, UInt32, UInt32) -> (Int32, @Objc2Runtime.CFRetained[CMBlockBuffer]?)
+pub fn cm_block_buffer_create_empty_status(structure_allocator? : @CoreFoundation.CFAllocator, UInt32, UInt32) -> (Int32, @Objc2Runtime.CFRetained[CMBlockBuffer]?)
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_block_buffer_create_with_buffer_reference(S, CMBlockBuffer, UInt64, UInt64, UInt32) -> @Objc2Runtime.CFRetained[CMBlockBuffer]? raise @Objc2Runtime.StatusError
+pub fn cm_block_buffer_create_with_buffer_reference(structure_allocator? : @CoreFoundation.CFAllocator, CMBlockBuffer, UInt64, UInt64, UInt32) -> @Objc2Runtime.CFRetained[CMBlockBuffer]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_block_buffer_create_with_buffer_reference_status(S, CMBlockBuffer, UInt64, UInt64, UInt32) -> (Int32, @Objc2Runtime.CFRetained[CMBlockBuffer]?)
+pub fn cm_block_buffer_create_with_buffer_reference_status(structure_allocator? : @CoreFoundation.CFAllocator, CMBlockBuffer, UInt64, UInt64, UInt32) -> (Int32, @Objc2Runtime.CFRetained[CMBlockBuffer]?)
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] cm_block_buffer_create_with_memory_block(S, Bytes, UInt64, S2, @Objc2Runtime.Ptr, UInt64, UInt64, UInt32) -> @Objc2Runtime.CFRetained[CMBlockBuffer]? raise @Objc2Runtime.StatusError
+pub fn cm_block_buffer_create_with_memory_block(structure_allocator? : @CoreFoundation.CFAllocator, Bytes, UInt64, block_allocator? : @CoreFoundation.CFAllocator, @Objc2Runtime.Ptr, UInt64, UInt64, UInt32) -> @Objc2Runtime.CFRetained[CMBlockBuffer]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] cm_block_buffer_create_with_memory_block_status(S, Bytes, UInt64, S2, @Objc2Runtime.Ptr, UInt64, UInt64, UInt32) -> (Int32, @Objc2Runtime.CFRetained[CMBlockBuffer]?)
+pub fn cm_block_buffer_create_with_memory_block_status(structure_allocator? : @CoreFoundation.CFAllocator, Bytes, UInt64, block_allocator? : @CoreFoundation.CFAllocator, @Objc2Runtime.Ptr, UInt64, UInt64, UInt32) -> (Int32, @Objc2Runtime.CFRetained[CMBlockBuffer]?)
 
 pub fn cm_block_buffer_fill_data_bytes(Int32, CMBlockBuffer, UInt64, UInt64) -> Unit raise @Objc2Runtime.StatusError
 
@@ -281,13 +281,13 @@ pub fn cm_buffer_queue_contains_end_of_data(CMBufferQueue) -> Bool
 
 pub fn cm_buffer_queue_copy_head(CMBufferQueue) -> CMBuffer
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_buffer_queue_create(S, Int64, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[CMBufferQueue]? raise @Objc2Runtime.StatusError
+pub fn cm_buffer_queue_create(allocator? : @CoreFoundation.CFAllocator, Int64, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[CMBufferQueue]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_buffer_queue_create_status(S, Int64, @Objc2Runtime.Ptr) -> (Int32, @Objc2Runtime.CFRetained[CMBufferQueue]?)
+pub fn cm_buffer_queue_create_status(allocator? : @CoreFoundation.CFAllocator, Int64, @Objc2Runtime.Ptr) -> (Int32, @Objc2Runtime.CFRetained[CMBufferQueue]?)
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_buffer_queue_create_with_handlers(S, Int64, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[CMBufferQueue]? raise @Objc2Runtime.StatusError
+pub fn cm_buffer_queue_create_with_handlers(allocator? : @CoreFoundation.CFAllocator, Int64, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[CMBufferQueue]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_buffer_queue_create_with_handlers_status(S, Int64, @Objc2Runtime.Ptr) -> (Int32, @Objc2Runtime.CFRetained[CMBufferQueue]?)
+pub fn cm_buffer_queue_create_with_handlers_status(allocator? : @CoreFoundation.CFAllocator, Int64, @Objc2Runtime.Ptr) -> (Int32, @Objc2Runtime.CFRetained[CMBufferQueue]?)
 
 pub fn cm_buffer_queue_dequeue_and_retain(CMBufferQueue) -> CMBuffer
 
@@ -405,25 +405,25 @@ pub fn cm_clock_make_host_time_from_system_units(UInt64) -> CMTime
 
 pub fn cm_clock_might_drift(CMClock, CMClock) -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_closed_caption_format_description_copy_as_big_endian_closed_caption_description_block_buffer(S, CMClosedCaptionFormatDescription, CMClosedCaptionDescriptionFlavor?) -> @Objc2Runtime.CFRetained[CMBlockBuffer]? raise @Objc2Runtime.StatusError
+pub fn cm_closed_caption_format_description_copy_as_big_endian_closed_caption_description_block_buffer(allocator? : @CoreFoundation.CFAllocator, CMClosedCaptionFormatDescription, CMClosedCaptionDescriptionFlavor?) -> @Objc2Runtime.CFRetained[CMBlockBuffer]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_closed_caption_format_description_copy_as_big_endian_closed_caption_description_block_buffer_status(S, CMClosedCaptionFormatDescription, CMClosedCaptionDescriptionFlavor?) -> (Int32, @Objc2Runtime.CFRetained[CMBlockBuffer]?)
+pub fn cm_closed_caption_format_description_copy_as_big_endian_closed_caption_description_block_buffer_status(allocator? : @CoreFoundation.CFAllocator, CMClosedCaptionFormatDescription, CMClosedCaptionDescriptionFlavor?) -> (Int32, @Objc2Runtime.CFRetained[CMBlockBuffer]?)
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_closed_caption_format_description_create_from_big_endian_closed_caption_description_block_buffer(S, CMBlockBuffer, CMClosedCaptionDescriptionFlavor?) -> @Objc2Runtime.CFRetained[CMClosedCaptionFormatDescription]? raise @Objc2Runtime.StatusError
+pub fn cm_closed_caption_format_description_create_from_big_endian_closed_caption_description_block_buffer(allocator? : @CoreFoundation.CFAllocator, CMBlockBuffer, CMClosedCaptionDescriptionFlavor?) -> @Objc2Runtime.CFRetained[CMClosedCaptionFormatDescription]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_closed_caption_format_description_create_from_big_endian_closed_caption_description_block_buffer_status(S, CMBlockBuffer, CMClosedCaptionDescriptionFlavor?) -> (Int32, @Objc2Runtime.CFRetained[CMClosedCaptionFormatDescription]?)
+pub fn cm_closed_caption_format_description_create_from_big_endian_closed_caption_description_block_buffer_status(allocator? : @CoreFoundation.CFAllocator, CMBlockBuffer, CMClosedCaptionDescriptionFlavor?) -> (Int32, @Objc2Runtime.CFRetained[CMClosedCaptionFormatDescription]?)
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_closed_caption_format_description_create_from_big_endian_closed_caption_description_data(S, Bytes, UInt64, CMClosedCaptionDescriptionFlavor?) -> @Objc2Runtime.CFRetained[CMClosedCaptionFormatDescription]? raise @Objc2Runtime.StatusError
+pub fn cm_closed_caption_format_description_create_from_big_endian_closed_caption_description_data(allocator? : @CoreFoundation.CFAllocator, Bytes, UInt64, CMClosedCaptionDescriptionFlavor?) -> @Objc2Runtime.CFRetained[CMClosedCaptionFormatDescription]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_closed_caption_format_description_create_from_big_endian_closed_caption_description_data_status(S, Bytes, UInt64, CMClosedCaptionDescriptionFlavor?) -> (Int32, @Objc2Runtime.CFRetained[CMClosedCaptionFormatDescription]?)
+pub fn cm_closed_caption_format_description_create_from_big_endian_closed_caption_description_data_status(allocator? : @CoreFoundation.CFAllocator, Bytes, UInt64, CMClosedCaptionDescriptionFlavor?) -> (Int32, @Objc2Runtime.CFRetained[CMClosedCaptionFormatDescription]?)
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_copy_dictionary_of_attachments(S, CMAttachmentBearer, CMAttachmentMode) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]?
+pub fn cm_copy_dictionary_of_attachments(allocator? : @CoreFoundation.CFAllocator, CMAttachmentBearer, CMAttachmentMode) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]?
 
 pub fn cm_does_big_endian_sound_description_require_legacy_cbr_sample_table_layout(CMBlockBuffer, CMSoundDescriptionFlavor?) -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_format_description_create(S, CMMediaType, UInt32, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CMFormatDescription]? raise @Objc2Runtime.StatusError
+pub fn cm_format_description_create(allocator? : @CoreFoundation.CFAllocator, CMMediaType, UInt32, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CMFormatDescription]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_format_description_create_status(S, CMMediaType, UInt32, @CoreFoundation.CFDictionary?) -> (Int32, @Objc2Runtime.CFRetained[CMFormatDescription]?)
+pub fn cm_format_description_create_status(allocator? : @CoreFoundation.CFAllocator, CMMediaType, UInt32, @CoreFoundation.CFDictionary?) -> (Int32, @Objc2Runtime.CFRetained[CMFormatDescription]?)
 
 pub fn cm_format_description_equal(CMFormatDescription?, CMFormatDescription?) -> Bool
 
@@ -445,27 +445,27 @@ pub fn cm_memory_pool_create(@CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFR
 
 pub fn cm_memory_pool_flush(CMMemoryPool) -> Unit
 
-pub fn cm_memory_pool_get_allocator(CMMemoryPool) -> @Objc2Runtime.CFType
+pub fn cm_memory_pool_get_allocator(CMMemoryPool) -> @CoreFoundation.CFAllocator
 
 pub fn cm_memory_pool_get_type_id() -> UInt64
 
 pub fn cm_memory_pool_invalidate(CMMemoryPool) -> Unit
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType, S3 : @CoreFoundation.AsCFString] cm_metadata_create_identifier_for_key_and_key_space(S, S2, S3) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.StatusError
+pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString] cm_metadata_create_identifier_for_key_and_key_space(allocator? : @CoreFoundation.CFAllocator, S, S2) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType, S3 : @CoreFoundation.AsCFString] cm_metadata_create_identifier_for_key_and_key_space_status(S, S2, S3) -> (Int32, @Objc2Runtime.CFRetained[@CoreFoundation.CFString]?)
+pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString] cm_metadata_create_identifier_for_key_and_key_space_status(allocator? : @CoreFoundation.CFAllocator, S, S2) -> (Int32, @Objc2Runtime.CFRetained[@CoreFoundation.CFString]?)
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString] cm_metadata_create_key_from_identifier(S, S2) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]? raise @Objc2Runtime.StatusError
+pub fn[S : @CoreFoundation.AsCFString] cm_metadata_create_key_from_identifier(allocator? : @CoreFoundation.CFAllocator, S) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString] cm_metadata_create_key_from_identifier_as_cf_data(S, S2) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise @Objc2Runtime.StatusError
+pub fn[S : @CoreFoundation.AsCFString] cm_metadata_create_key_from_identifier_as_cf_data(allocator? : @CoreFoundation.CFAllocator, S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString] cm_metadata_create_key_from_identifier_as_cf_data_status(S, S2) -> (Int32, @Objc2Runtime.CFRetained[@CoreFoundation.CFData]?)
+pub fn[S : @CoreFoundation.AsCFString] cm_metadata_create_key_from_identifier_as_cf_data_status(allocator? : @CoreFoundation.CFAllocator, S) -> (Int32, @Objc2Runtime.CFRetained[@CoreFoundation.CFData]?)
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString] cm_metadata_create_key_from_identifier_status(S, S2) -> (Int32, @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?)
+pub fn[S : @CoreFoundation.AsCFString] cm_metadata_create_key_from_identifier_status(allocator? : @CoreFoundation.CFAllocator, S) -> (Int32, @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?)
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString] cm_metadata_create_key_space_from_identifier(S, S2) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.StatusError
+pub fn[S : @CoreFoundation.AsCFString] cm_metadata_create_key_space_from_identifier(allocator? : @CoreFoundation.CFAllocator, S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFString] cm_metadata_create_key_space_from_identifier_status(S, S2) -> (Int32, @Objc2Runtime.CFRetained[@CoreFoundation.CFString]?)
+pub fn[S : @CoreFoundation.AsCFString] cm_metadata_create_key_space_from_identifier_status(allocator? : @CoreFoundation.CFAllocator, S) -> (Int32, @Objc2Runtime.CFRetained[@CoreFoundation.CFString]?)
 
 pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] cm_metadata_data_type_registry_data_type_conforms_to_data_type(S, S2) -> Bool
 
@@ -485,41 +485,41 @@ pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString, S3 : @Co
 
 pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString, S3 : @CoreFoundation.AsCFArray] cm_metadata_data_type_registry_register_data_type_status(S, S2, S3) -> Int32
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_metadata_format_description_copy_as_big_endian_metadata_description_block_buffer(S, CMMetadataFormatDescription, CMMetadataDescriptionFlavor?) -> @Objc2Runtime.CFRetained[CMBlockBuffer]? raise @Objc2Runtime.StatusError
+pub fn cm_metadata_format_description_copy_as_big_endian_metadata_description_block_buffer(allocator? : @CoreFoundation.CFAllocator, CMMetadataFormatDescription, CMMetadataDescriptionFlavor?) -> @Objc2Runtime.CFRetained[CMBlockBuffer]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_metadata_format_description_copy_as_big_endian_metadata_description_block_buffer_status(S, CMMetadataFormatDescription, CMMetadataDescriptionFlavor?) -> (Int32, @Objc2Runtime.CFRetained[CMBlockBuffer]?)
+pub fn cm_metadata_format_description_copy_as_big_endian_metadata_description_block_buffer_status(allocator? : @CoreFoundation.CFAllocator, CMMetadataFormatDescription, CMMetadataDescriptionFlavor?) -> (Int32, @Objc2Runtime.CFRetained[CMBlockBuffer]?)
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_metadata_format_description_create_by_merging_metadata_format_descriptions(S, CMMetadataFormatDescription, CMMetadataFormatDescription) -> @Objc2Runtime.CFRetained[CMMetadataFormatDescription]? raise @Objc2Runtime.StatusError
+pub fn cm_metadata_format_description_create_by_merging_metadata_format_descriptions(allocator? : @CoreFoundation.CFAllocator, CMMetadataFormatDescription, CMMetadataFormatDescription) -> @Objc2Runtime.CFRetained[CMMetadataFormatDescription]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_metadata_format_description_create_by_merging_metadata_format_descriptions_status(S, CMMetadataFormatDescription, CMMetadataFormatDescription) -> (Int32, @Objc2Runtime.CFRetained[CMMetadataFormatDescription]?)
+pub fn cm_metadata_format_description_create_by_merging_metadata_format_descriptions_status(allocator? : @CoreFoundation.CFAllocator, CMMetadataFormatDescription, CMMetadataFormatDescription) -> (Int32, @Objc2Runtime.CFRetained[CMMetadataFormatDescription]?)
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_metadata_format_description_create_from_big_endian_metadata_description_block_buffer(S, CMBlockBuffer, CMMetadataDescriptionFlavor?) -> @Objc2Runtime.CFRetained[CMMetadataFormatDescription]? raise @Objc2Runtime.StatusError
+pub fn cm_metadata_format_description_create_from_big_endian_metadata_description_block_buffer(allocator? : @CoreFoundation.CFAllocator, CMBlockBuffer, CMMetadataDescriptionFlavor?) -> @Objc2Runtime.CFRetained[CMMetadataFormatDescription]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_metadata_format_description_create_from_big_endian_metadata_description_block_buffer_status(S, CMBlockBuffer, CMMetadataDescriptionFlavor?) -> (Int32, @Objc2Runtime.CFRetained[CMMetadataFormatDescription]?)
+pub fn cm_metadata_format_description_create_from_big_endian_metadata_description_block_buffer_status(allocator? : @CoreFoundation.CFAllocator, CMBlockBuffer, CMMetadataDescriptionFlavor?) -> (Int32, @Objc2Runtime.CFRetained[CMMetadataFormatDescription]?)
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_metadata_format_description_create_from_big_endian_metadata_description_data(S, Bytes, UInt64, CMMetadataDescriptionFlavor?) -> @Objc2Runtime.CFRetained[CMMetadataFormatDescription]? raise @Objc2Runtime.StatusError
+pub fn cm_metadata_format_description_create_from_big_endian_metadata_description_data(allocator? : @CoreFoundation.CFAllocator, Bytes, UInt64, CMMetadataDescriptionFlavor?) -> @Objc2Runtime.CFRetained[CMMetadataFormatDescription]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_metadata_format_description_create_from_big_endian_metadata_description_data_status(S, Bytes, UInt64, CMMetadataDescriptionFlavor?) -> (Int32, @Objc2Runtime.CFRetained[CMMetadataFormatDescription]?)
+pub fn cm_metadata_format_description_create_from_big_endian_metadata_description_data_status(allocator? : @CoreFoundation.CFAllocator, Bytes, UInt64, CMMetadataDescriptionFlavor?) -> (Int32, @Objc2Runtime.CFRetained[CMMetadataFormatDescription]?)
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_metadata_format_description_create_with_keys(S, CMMetadataFormatType, @CoreFoundation.CFArray?) -> @Objc2Runtime.CFRetained[CMMetadataFormatDescription]? raise @Objc2Runtime.StatusError
+pub fn cm_metadata_format_description_create_with_keys(allocator? : @CoreFoundation.CFAllocator, CMMetadataFormatType, @CoreFoundation.CFArray?) -> @Objc2Runtime.CFRetained[CMMetadataFormatDescription]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_metadata_format_description_create_with_keys_status(S, CMMetadataFormatType, @CoreFoundation.CFArray?) -> (Int32, @Objc2Runtime.CFRetained[CMMetadataFormatDescription]?)
+pub fn cm_metadata_format_description_create_with_keys_status(allocator? : @CoreFoundation.CFAllocator, CMMetadataFormatType, @CoreFoundation.CFArray?) -> (Int32, @Objc2Runtime.CFRetained[CMMetadataFormatDescription]?)
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFArray] cm_metadata_format_description_create_with_metadata_format_description_and_metadata_specifications(S, CMMetadataFormatDescription, S2) -> @Objc2Runtime.CFRetained[CMMetadataFormatDescription]? raise @Objc2Runtime.StatusError
+pub fn[S : @CoreFoundation.AsCFArray] cm_metadata_format_description_create_with_metadata_format_description_and_metadata_specifications(allocator? : @CoreFoundation.CFAllocator, CMMetadataFormatDescription, S) -> @Objc2Runtime.CFRetained[CMMetadataFormatDescription]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFArray] cm_metadata_format_description_create_with_metadata_format_description_and_metadata_specifications_status(S, CMMetadataFormatDescription, S2) -> (Int32, @Objc2Runtime.CFRetained[CMMetadataFormatDescription]?)
+pub fn[S : @CoreFoundation.AsCFArray] cm_metadata_format_description_create_with_metadata_format_description_and_metadata_specifications_status(allocator? : @CoreFoundation.CFAllocator, CMMetadataFormatDescription, S) -> (Int32, @Objc2Runtime.CFRetained[CMMetadataFormatDescription]?)
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFArray] cm_metadata_format_description_create_with_metadata_specifications(S, CMMetadataFormatType, S2) -> @Objc2Runtime.CFRetained[CMMetadataFormatDescription]? raise @Objc2Runtime.StatusError
+pub fn[S : @CoreFoundation.AsCFArray] cm_metadata_format_description_create_with_metadata_specifications(allocator? : @CoreFoundation.CFAllocator, CMMetadataFormatType, S) -> @Objc2Runtime.CFRetained[CMMetadataFormatDescription]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFArray] cm_metadata_format_description_create_with_metadata_specifications_status(S, CMMetadataFormatType, S2) -> (Int32, @Objc2Runtime.CFRetained[CMMetadataFormatDescription]?)
+pub fn[S : @CoreFoundation.AsCFArray] cm_metadata_format_description_create_with_metadata_specifications_status(allocator? : @CoreFoundation.CFAllocator, CMMetadataFormatType, S) -> (Int32, @Objc2Runtime.CFRetained[CMMetadataFormatDescription]?)
 
 pub fn cm_metadata_format_description_get_identifiers(CMMetadataFormatDescription) -> @CoreFoundation.CFArray?
 
 pub fn cm_metadata_format_description_get_key_with_local_id(CMMetadataFormatDescription, UInt32) -> @CoreFoundation.CFDictionary?
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_muxed_format_description_create(S, CMMuxedStreamType, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CMMuxedFormatDescription]? raise @Objc2Runtime.StatusError
+pub fn cm_muxed_format_description_create(allocator? : @CoreFoundation.CFAllocator, CMMuxedStreamType, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CMMuxedFormatDescription]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_muxed_format_description_create_status(S, CMMuxedStreamType, @CoreFoundation.CFDictionary?) -> (Int32, @Objc2Runtime.CFRetained[CMMuxedFormatDescription]?)
+pub fn cm_muxed_format_description_create_status(allocator? : @CoreFoundation.CFAllocator, CMMuxedStreamType, @CoreFoundation.CFDictionary?) -> (Int32, @Objc2Runtime.CFRetained[CMMuxedFormatDescription]?)
 
 pub fn cm_propagate_attachments(CMAttachmentBearer, CMAttachmentBearer) -> Unit
 
@@ -541,55 +541,55 @@ pub fn cm_sample_buffer_copy_pcm_data_into_audio_buffer_list(CMSampleBuffer, Int
 
 pub fn cm_sample_buffer_copy_pcm_data_into_audio_buffer_list_status(CMSampleBuffer, Int32, Int32, @Objc2Runtime.Ptr) -> Int32
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_sample_buffer_copy_sample_buffer_for_range(S, CMSampleBuffer, @CoreFoundation.CFRange) -> @Objc2Runtime.CFRetained[CMSampleBuffer]? raise @Objc2Runtime.StatusError
+pub fn cm_sample_buffer_copy_sample_buffer_for_range(allocator? : @CoreFoundation.CFAllocator, CMSampleBuffer, @CoreFoundation.CFRange) -> @Objc2Runtime.CFRetained[CMSampleBuffer]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_sample_buffer_copy_sample_buffer_for_range_status(S, CMSampleBuffer, @CoreFoundation.CFRange) -> (Int32, @Objc2Runtime.CFRetained[CMSampleBuffer]?)
+pub fn cm_sample_buffer_copy_sample_buffer_for_range_status(allocator? : @CoreFoundation.CFAllocator, CMSampleBuffer, @CoreFoundation.CFRange) -> (Int32, @Objc2Runtime.CFRetained[CMSampleBuffer]?)
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_sample_buffer_create(S, CMBlockBuffer?, Bool, @Objc2Runtime.Ptr, Bytes, CMFormatDescription?, Int64, Int64, ArrayView[(Int64, Int32, UInt32, Int64, Int64, Int32, UInt32, Int64, Int64, Int32, UInt32, Int64)], Bytes) -> @Objc2Runtime.CFRetained[CMSampleBuffer]? raise @Objc2Runtime.StatusError
+pub fn cm_sample_buffer_create(allocator? : @CoreFoundation.CFAllocator, CMBlockBuffer?, Bool, @Objc2Runtime.Ptr, Bytes, CMFormatDescription?, Int64, Int64, ArrayView[(Int64, Int32, UInt32, Int64, Int64, Int32, UInt32, Int64, Int64, Int32, UInt32, Int64)], Bytes) -> @Objc2Runtime.CFRetained[CMSampleBuffer]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_sample_buffer_create_copy(S, CMSampleBuffer) -> @Objc2Runtime.CFRetained[CMSampleBuffer]? raise @Objc2Runtime.StatusError
+pub fn cm_sample_buffer_create_copy(allocator? : @CoreFoundation.CFAllocator, CMSampleBuffer) -> @Objc2Runtime.CFRetained[CMSampleBuffer]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_sample_buffer_create_copy_status(S, CMSampleBuffer) -> (Int32, @Objc2Runtime.CFRetained[CMSampleBuffer]?)
+pub fn cm_sample_buffer_create_copy_status(allocator? : @CoreFoundation.CFAllocator, CMSampleBuffer) -> (Int32, @Objc2Runtime.CFRetained[CMSampleBuffer]?)
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_sample_buffer_create_copy_with_new_timing(S, CMSampleBuffer, Int64, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[CMSampleBuffer]? raise @Objc2Runtime.StatusError
+pub fn cm_sample_buffer_create_copy_with_new_timing(allocator? : @CoreFoundation.CFAllocator, CMSampleBuffer, Int64, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[CMSampleBuffer]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_sample_buffer_create_copy_with_new_timing_status(S, CMSampleBuffer, Int64, @Objc2Runtime.Ptr) -> (Int32, @Objc2Runtime.CFRetained[CMSampleBuffer]?)
+pub fn cm_sample_buffer_create_copy_with_new_timing_status(allocator? : @CoreFoundation.CFAllocator, CMSampleBuffer, Int64, @Objc2Runtime.Ptr) -> (Int32, @Objc2Runtime.CFRetained[CMSampleBuffer]?)
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_sample_buffer_create_for_image_buffer(S, @CoreVideo.CVImageBuffer, Bool, @Objc2Runtime.Ptr, Bytes, CMVideoFormatDescription, (Int64, Int32, UInt32, Int64, Int64, Int32, UInt32, Int64, Int64, Int32, UInt32, Int64)) -> @Objc2Runtime.CFRetained[CMSampleBuffer]? raise @Objc2Runtime.StatusError
+pub fn cm_sample_buffer_create_for_image_buffer(allocator? : @CoreFoundation.CFAllocator, @CoreVideo.CVImageBuffer, Bool, @Objc2Runtime.Ptr, Bytes, CMVideoFormatDescription, (Int64, Int32, UInt32, Int64, Int64, Int32, UInt32, Int64, Int64, Int32, UInt32, Int64)) -> @Objc2Runtime.CFRetained[CMSampleBuffer]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_sample_buffer_create_for_image_buffer_status(S, @CoreVideo.CVImageBuffer, Bool, @Objc2Runtime.Ptr, Bytes, CMVideoFormatDescription, (Int64, Int32, UInt32, Int64, Int64, Int32, UInt32, Int64, Int64, Int32, UInt32, Int64)) -> (Int32, @Objc2Runtime.CFRetained[CMSampleBuffer]?)
+pub fn cm_sample_buffer_create_for_image_buffer_status(allocator? : @CoreFoundation.CFAllocator, @CoreVideo.CVImageBuffer, Bool, @Objc2Runtime.Ptr, Bytes, CMVideoFormatDescription, (Int64, Int32, UInt32, Int64, Int64, Int32, UInt32, Int64, Int64, Int32, UInt32, Int64)) -> (Int32, @Objc2Runtime.CFRetained[CMSampleBuffer]?)
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_sample_buffer_create_for_image_buffer_with_make_data_ready_handler(S, @CoreVideo.CVImageBuffer, Bool, CMVideoFormatDescription, (Int64, Int32, UInt32, Int64, Int64, Int32, UInt32, Int64, Int64, Int32, UInt32, Int64), (CMSampleBuffer) -> Int32) -> @Objc2Runtime.CFRetained[CMSampleBuffer]? raise @Objc2Runtime.StatusError
+pub fn cm_sample_buffer_create_for_image_buffer_with_make_data_ready_handler(allocator? : @CoreFoundation.CFAllocator, @CoreVideo.CVImageBuffer, Bool, CMVideoFormatDescription, (Int64, Int32, UInt32, Int64, Int64, Int32, UInt32, Int64, Int64, Int32, UInt32, Int64), (CMSampleBuffer) -> Int32) -> @Objc2Runtime.CFRetained[CMSampleBuffer]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_sample_buffer_create_for_image_buffer_with_make_data_ready_handler_raw(S, @CoreVideo.CVImageBuffer, Bool, CMVideoFormatDescription, (Int64, Int32, UInt32, Int64, Int64, Int32, UInt32, Int64, Int64, Int32, UInt32, Int64), @Objc2Runtime.Block) -> @Objc2Runtime.CFRetained[CMSampleBuffer]? raise @Objc2Runtime.StatusError
+pub fn cm_sample_buffer_create_for_image_buffer_with_make_data_ready_handler_raw(allocator? : @CoreFoundation.CFAllocator, @CoreVideo.CVImageBuffer, Bool, CMVideoFormatDescription, (Int64, Int32, UInt32, Int64, Int64, Int32, UInt32, Int64, Int64, Int32, UInt32, Int64), @Objc2Runtime.Block) -> @Objc2Runtime.CFRetained[CMSampleBuffer]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_sample_buffer_create_for_image_buffer_with_make_data_ready_handler_raw_status(S, @CoreVideo.CVImageBuffer, Bool, CMVideoFormatDescription, (Int64, Int32, UInt32, Int64, Int64, Int32, UInt32, Int64, Int64, Int32, UInt32, Int64), @Objc2Runtime.Block) -> (Int32, @Objc2Runtime.CFRetained[CMSampleBuffer]?)
+pub fn cm_sample_buffer_create_for_image_buffer_with_make_data_ready_handler_raw_status(allocator? : @CoreFoundation.CFAllocator, @CoreVideo.CVImageBuffer, Bool, CMVideoFormatDescription, (Int64, Int32, UInt32, Int64, Int64, Int32, UInt32, Int64, Int64, Int32, UInt32, Int64), @Objc2Runtime.Block) -> (Int32, @Objc2Runtime.CFRetained[CMSampleBuffer]?)
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_sample_buffer_create_for_tagged_buffer_group(S, CMTaggedBufferGroup, CMTime, CMTime, CMTaggedBufferGroupFormatDescription) -> @Objc2Runtime.CFRetained[CMSampleBuffer]? raise @Objc2Runtime.StatusError
+pub fn cm_sample_buffer_create_for_tagged_buffer_group(allocator? : @CoreFoundation.CFAllocator, CMTaggedBufferGroup, CMTime, CMTime, CMTaggedBufferGroupFormatDescription) -> @Objc2Runtime.CFRetained[CMSampleBuffer]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_sample_buffer_create_for_tagged_buffer_group_status(S, CMTaggedBufferGroup, CMTime, CMTime, CMTaggedBufferGroupFormatDescription) -> (Int32, @Objc2Runtime.CFRetained[CMSampleBuffer]?)
+pub fn cm_sample_buffer_create_for_tagged_buffer_group_status(allocator? : @CoreFoundation.CFAllocator, CMTaggedBufferGroup, CMTime, CMTime, CMTaggedBufferGroupFormatDescription) -> (Int32, @Objc2Runtime.CFRetained[CMSampleBuffer]?)
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_sample_buffer_create_ready(S, CMBlockBuffer?, CMFormatDescription?, Int64, Int64, ArrayView[(Int64, Int32, UInt32, Int64, Int64, Int32, UInt32, Int64, Int64, Int32, UInt32, Int64)], Bytes) -> @Objc2Runtime.CFRetained[CMSampleBuffer]? raise @Objc2Runtime.StatusError
+pub fn cm_sample_buffer_create_ready(allocator? : @CoreFoundation.CFAllocator, CMBlockBuffer?, CMFormatDescription?, Int64, Int64, ArrayView[(Int64, Int32, UInt32, Int64, Int64, Int32, UInt32, Int64, Int64, Int32, UInt32, Int64)], Bytes) -> @Objc2Runtime.CFRetained[CMSampleBuffer]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_sample_buffer_create_ready_status(S, CMBlockBuffer?, CMFormatDescription?, Int64, Int64, ArrayView[(Int64, Int32, UInt32, Int64, Int64, Int32, UInt32, Int64, Int64, Int32, UInt32, Int64)], Bytes) -> (Int32, @Objc2Runtime.CFRetained[CMSampleBuffer]?)
+pub fn cm_sample_buffer_create_ready_status(allocator? : @CoreFoundation.CFAllocator, CMBlockBuffer?, CMFormatDescription?, Int64, Int64, ArrayView[(Int64, Int32, UInt32, Int64, Int64, Int32, UInt32, Int64, Int64, Int32, UInt32, Int64)], Bytes) -> (Int32, @Objc2Runtime.CFRetained[CMSampleBuffer]?)
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_sample_buffer_create_ready_with_image_buffer(S, @CoreVideo.CVImageBuffer, CMVideoFormatDescription, (Int64, Int32, UInt32, Int64, Int64, Int32, UInt32, Int64, Int64, Int32, UInt32, Int64)) -> @Objc2Runtime.CFRetained[CMSampleBuffer]? raise @Objc2Runtime.StatusError
+pub fn cm_sample_buffer_create_ready_with_image_buffer(allocator? : @CoreFoundation.CFAllocator, @CoreVideo.CVImageBuffer, CMVideoFormatDescription, (Int64, Int32, UInt32, Int64, Int64, Int32, UInt32, Int64, Int64, Int32, UInt32, Int64)) -> @Objc2Runtime.CFRetained[CMSampleBuffer]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_sample_buffer_create_ready_with_image_buffer_status(S, @CoreVideo.CVImageBuffer, CMVideoFormatDescription, (Int64, Int32, UInt32, Int64, Int64, Int32, UInt32, Int64, Int64, Int32, UInt32, Int64)) -> (Int32, @Objc2Runtime.CFRetained[CMSampleBuffer]?)
+pub fn cm_sample_buffer_create_ready_with_image_buffer_status(allocator? : @CoreFoundation.CFAllocator, @CoreVideo.CVImageBuffer, CMVideoFormatDescription, (Int64, Int32, UInt32, Int64, Int64, Int32, UInt32, Int64, Int64, Int32, UInt32, Int64)) -> (Int32, @Objc2Runtime.CFRetained[CMSampleBuffer]?)
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_sample_buffer_create_status(S, CMBlockBuffer?, Bool, @Objc2Runtime.Ptr, Bytes, CMFormatDescription?, Int64, Int64, ArrayView[(Int64, Int32, UInt32, Int64, Int64, Int32, UInt32, Int64, Int64, Int32, UInt32, Int64)], Bytes) -> (Int32, @Objc2Runtime.CFRetained[CMSampleBuffer]?)
+pub fn cm_sample_buffer_create_status(allocator? : @CoreFoundation.CFAllocator, CMBlockBuffer?, Bool, @Objc2Runtime.Ptr, Bytes, CMFormatDescription?, Int64, Int64, ArrayView[(Int64, Int32, UInt32, Int64, Int64, Int32, UInt32, Int64, Int64, Int32, UInt32, Int64)], Bytes) -> (Int32, @Objc2Runtime.CFRetained[CMSampleBuffer]?)
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_sample_buffer_create_with_make_data_ready_handler(S, CMBlockBuffer?, Bool, CMFormatDescription?, Int64, Int64, ArrayView[(Int64, Int32, UInt32, Int64, Int64, Int32, UInt32, Int64, Int64, Int32, UInt32, Int64)], Bytes, (CMSampleBuffer) -> Int32) -> @Objc2Runtime.CFRetained[CMSampleBuffer]? raise @Objc2Runtime.StatusError
+pub fn cm_sample_buffer_create_with_make_data_ready_handler(allocator? : @CoreFoundation.CFAllocator, CMBlockBuffer?, Bool, CMFormatDescription?, Int64, Int64, ArrayView[(Int64, Int32, UInt32, Int64, Int64, Int32, UInt32, Int64, Int64, Int32, UInt32, Int64)], Bytes, (CMSampleBuffer) -> Int32) -> @Objc2Runtime.CFRetained[CMSampleBuffer]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_sample_buffer_create_with_make_data_ready_handler_raw(S, CMBlockBuffer?, Bool, CMFormatDescription?, Int64, Int64, ArrayView[(Int64, Int32, UInt32, Int64, Int64, Int32, UInt32, Int64, Int64, Int32, UInt32, Int64)], Bytes, @Objc2Runtime.Block) -> @Objc2Runtime.CFRetained[CMSampleBuffer]? raise @Objc2Runtime.StatusError
+pub fn cm_sample_buffer_create_with_make_data_ready_handler_raw(allocator? : @CoreFoundation.CFAllocator, CMBlockBuffer?, Bool, CMFormatDescription?, Int64, Int64, ArrayView[(Int64, Int32, UInt32, Int64, Int64, Int32, UInt32, Int64, Int64, Int32, UInt32, Int64)], Bytes, @Objc2Runtime.Block) -> @Objc2Runtime.CFRetained[CMSampleBuffer]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_sample_buffer_create_with_make_data_ready_handler_raw_status(S, CMBlockBuffer?, Bool, CMFormatDescription?, Int64, Int64, ArrayView[(Int64, Int32, UInt32, Int64, Int64, Int32, UInt32, Int64, Int64, Int32, UInt32, Int64)], Bytes, @Objc2Runtime.Block) -> (Int32, @Objc2Runtime.CFRetained[CMSampleBuffer]?)
+pub fn cm_sample_buffer_create_with_make_data_ready_handler_raw_status(allocator? : @CoreFoundation.CFAllocator, CMBlockBuffer?, Bool, CMFormatDescription?, Int64, Int64, ArrayView[(Int64, Int32, UInt32, Int64, Int64, Int32, UInt32, Int64, Int64, Int32, UInt32, Int64)], Bytes, @Objc2Runtime.Block) -> (Int32, @Objc2Runtime.CFRetained[CMSampleBuffer]?)
 
 pub fn cm_sample_buffer_data_is_ready(CMSampleBuffer) -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] cm_sample_buffer_get_audio_buffer_list_with_retained_block_buffer(CMSampleBuffer, Bytes, @Objc2Runtime.Ptr, UInt64, S, S2, UInt32) -> CMBlockBuffer raise @Objc2Runtime.StatusError
+pub fn cm_sample_buffer_get_audio_buffer_list_with_retained_block_buffer(CMSampleBuffer, Bytes, @Objc2Runtime.Ptr, UInt64, block_buffer_structure_allocator? : @CoreFoundation.CFAllocator, block_buffer_block_allocator? : @CoreFoundation.CFAllocator, UInt32) -> CMBlockBuffer raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] cm_sample_buffer_get_audio_buffer_list_with_retained_block_buffer_status(CMSampleBuffer, Bytes, @Objc2Runtime.Ptr, UInt64, S, S2, UInt32) -> (Int32, CMBlockBuffer)
+pub fn cm_sample_buffer_get_audio_buffer_list_with_retained_block_buffer_status(CMSampleBuffer, Bytes, @Objc2Runtime.Ptr, UInt64, block_buffer_structure_allocator? : @CoreFoundation.CFAllocator, block_buffer_block_allocator? : @CoreFoundation.CFAllocator, UInt32) -> (Int32, CMBlockBuffer)
 
 pub fn cm_sample_buffer_get_audio_stream_packet_descriptions(CMSampleBuffer, UInt64, @ref.Ref[UInt64]?) -> (Int64, UInt32, UInt32) raise @Objc2Runtime.StatusError
 
@@ -659,9 +659,9 @@ pub fn cm_sample_buffer_make_data_ready_status(CMSampleBuffer) -> Int32
 
 pub fn cm_sample_buffer_set_data_buffer(CMSampleBuffer, CMBlockBuffer) -> Unit raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] cm_sample_buffer_set_data_buffer_from_audio_buffer_list(CMSampleBuffer, S, S2, UInt32, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.StatusError
+pub fn cm_sample_buffer_set_data_buffer_from_audio_buffer_list(CMSampleBuffer, block_buffer_structure_allocator? : @CoreFoundation.CFAllocator, block_buffer_block_allocator? : @CoreFoundation.CFAllocator, UInt32, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] cm_sample_buffer_set_data_buffer_from_audio_buffer_list_status(CMSampleBuffer, S, S2, UInt32, @Objc2Runtime.Ptr) -> Int32
+pub fn cm_sample_buffer_set_data_buffer_from_audio_buffer_list_status(CMSampleBuffer, block_buffer_structure_allocator? : @CoreFoundation.CFAllocator, block_buffer_block_allocator? : @CoreFoundation.CFAllocator, UInt32, @Objc2Runtime.Ptr) -> Int32
 
 pub fn cm_sample_buffer_set_data_buffer_status(CMSampleBuffer, CMBlockBuffer) -> Int32
 
@@ -695,9 +695,9 @@ pub fn[S : @CoreFoundation.AsCFString] cm_set_attachment(CMAttachmentBearer, S, 
 
 pub fn[S : @CoreFoundation.AsCFDictionary] cm_set_attachments(CMAttachmentBearer, S, CMAttachmentMode) -> Unit
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_simple_queue_create(S, Int32) -> @Objc2Runtime.CFRetained[CMSimpleQueue]? raise @Objc2Runtime.StatusError
+pub fn cm_simple_queue_create(allocator? : @CoreFoundation.CFAllocator, Int32) -> @Objc2Runtime.CFRetained[CMSimpleQueue]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_simple_queue_create_status(S, Int32) -> (Int32, @Objc2Runtime.CFRetained[CMSimpleQueue]?)
+pub fn cm_simple_queue_create_status(allocator? : @CoreFoundation.CFAllocator, Int32) -> (Int32, @Objc2Runtime.CFRetained[CMSimpleQueue]?)
 
 pub fn cm_simple_queue_dequeue(CMSimpleQueue) -> @Objc2Runtime.Ptr
 
@@ -801,23 +801,23 @@ pub fn cm_tag_collection_contains_tag(CMTagCollection, (CMTagCategory, CMTagData
 
 pub fn cm_tag_collection_contains_tags_of_collection(CMTagCollection, CMTagCollection) -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_tag_collection_copy_as_data(CMTagCollection, S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]?
+pub fn cm_tag_collection_copy_as_data(CMTagCollection, allocator? : @CoreFoundation.CFAllocator) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]?
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_tag_collection_copy_as_dictionary(CMTagCollection, S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]?
+pub fn cm_tag_collection_copy_as_dictionary(CMTagCollection, allocator? : @CoreFoundation.CFAllocator) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]?
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_tag_collection_copy_description(S, CMTagCollection?) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]?
+pub fn cm_tag_collection_copy_description(allocator? : @CoreFoundation.CFAllocator, CMTagCollection?) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]?
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_tag_collection_copy_tags_of_categories(S, CMTagCollection, ArrayView[UInt32]) -> @Objc2Runtime.CFRetained[CMTagCollection]? raise @Objc2Runtime.StatusError
+pub fn cm_tag_collection_copy_tags_of_categories(allocator? : @CoreFoundation.CFAllocator, CMTagCollection, ArrayView[UInt32]) -> @Objc2Runtime.CFRetained[CMTagCollection]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_tag_collection_copy_tags_of_categories_status(S, CMTagCollection, ArrayView[UInt32]) -> (Int32, @Objc2Runtime.CFRetained[CMTagCollection]?)
+pub fn cm_tag_collection_copy_tags_of_categories_status(allocator? : @CoreFoundation.CFAllocator, CMTagCollection, ArrayView[UInt32]) -> (Int32, @Objc2Runtime.CFRetained[CMTagCollection]?)
 
 pub fn cm_tag_collection_count_tags_with_filter_function(CMTagCollection, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Int64
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_tag_collection_create(S, ArrayView[(UInt32, UInt32, UInt64)]) -> @Objc2Runtime.CFRetained[CMTagCollection]? raise @Objc2Runtime.StatusError
+pub fn cm_tag_collection_create(allocator? : @CoreFoundation.CFAllocator, ArrayView[(UInt32, UInt32, UInt64)]) -> @Objc2Runtime.CFRetained[CMTagCollection]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_tag_collection_create_copy(CMTagCollection, S) -> @Objc2Runtime.CFRetained[CMTagCollection]? raise @Objc2Runtime.StatusError
+pub fn cm_tag_collection_create_copy(CMTagCollection, allocator? : @CoreFoundation.CFAllocator) -> @Objc2Runtime.CFRetained[CMTagCollection]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_tag_collection_create_copy_status(CMTagCollection, S) -> (Int32, @Objc2Runtime.CFRetained[CMTagCollection]?)
+pub fn cm_tag_collection_create_copy_status(CMTagCollection, allocator? : @CoreFoundation.CFAllocator) -> (Int32, @Objc2Runtime.CFRetained[CMTagCollection]?)
 
 pub fn cm_tag_collection_create_difference(CMTagCollection?, CMTagCollection?) -> @Objc2Runtime.CFRetained[CMTagCollection]? raise @Objc2Runtime.StatusError
 
@@ -827,27 +827,27 @@ pub fn cm_tag_collection_create_exclusive_or(CMTagCollection?, CMTagCollection?)
 
 pub fn cm_tag_collection_create_exclusive_or_status(CMTagCollection?, CMTagCollection?) -> (Int32, @Objc2Runtime.CFRetained[CMTagCollection]?)
 
-pub fn[S : @CoreFoundation.AsCFData, S2 : @Objc2Runtime.IsCFType] cm_tag_collection_create_from_data(S, S2) -> @Objc2Runtime.CFRetained[CMTagCollection]? raise @Objc2Runtime.StatusError
+pub fn[S : @CoreFoundation.AsCFData] cm_tag_collection_create_from_data(S, allocator? : @CoreFoundation.CFAllocator) -> @Objc2Runtime.CFRetained[CMTagCollection]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @CoreFoundation.AsCFData, S2 : @Objc2Runtime.IsCFType] cm_tag_collection_create_from_data_status(S, S2) -> (Int32, @Objc2Runtime.CFRetained[CMTagCollection]?)
+pub fn[S : @CoreFoundation.AsCFData] cm_tag_collection_create_from_data_status(S, allocator? : @CoreFoundation.CFAllocator) -> (Int32, @Objc2Runtime.CFRetained[CMTagCollection]?)
 
-pub fn[S : @CoreFoundation.AsCFDictionary, S2 : @Objc2Runtime.IsCFType] cm_tag_collection_create_from_dictionary(S, S2) -> @Objc2Runtime.CFRetained[CMTagCollection]? raise @Objc2Runtime.StatusError
+pub fn[S : @CoreFoundation.AsCFDictionary] cm_tag_collection_create_from_dictionary(S, allocator? : @CoreFoundation.CFAllocator) -> @Objc2Runtime.CFRetained[CMTagCollection]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @CoreFoundation.AsCFDictionary, S2 : @Objc2Runtime.IsCFType] cm_tag_collection_create_from_dictionary_status(S, S2) -> (Int32, @Objc2Runtime.CFRetained[CMTagCollection]?)
+pub fn[S : @CoreFoundation.AsCFDictionary] cm_tag_collection_create_from_dictionary_status(S, allocator? : @CoreFoundation.CFAllocator) -> (Int32, @Objc2Runtime.CFRetained[CMTagCollection]?)
 
 pub fn cm_tag_collection_create_intersection(CMTagCollection?, CMTagCollection?) -> @Objc2Runtime.CFRetained[CMTagCollection]? raise @Objc2Runtime.StatusError
 
 pub fn cm_tag_collection_create_intersection_status(CMTagCollection?, CMTagCollection?) -> (Int32, @Objc2Runtime.CFRetained[CMTagCollection]?)
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_tag_collection_create_mutable(S, Int64) -> @Objc2Runtime.CFRetained[CMMutableTagCollection]? raise @Objc2Runtime.StatusError
+pub fn cm_tag_collection_create_mutable(allocator? : @CoreFoundation.CFAllocator, Int64) -> @Objc2Runtime.CFRetained[CMMutableTagCollection]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_tag_collection_create_mutable_copy(CMTagCollection, S) -> @Objc2Runtime.CFRetained[CMMutableTagCollection]? raise @Objc2Runtime.StatusError
+pub fn cm_tag_collection_create_mutable_copy(CMTagCollection, allocator? : @CoreFoundation.CFAllocator) -> @Objc2Runtime.CFRetained[CMMutableTagCollection]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_tag_collection_create_mutable_copy_status(CMTagCollection, S) -> (Int32, @Objc2Runtime.CFRetained[CMMutableTagCollection]?)
+pub fn cm_tag_collection_create_mutable_copy_status(CMTagCollection, allocator? : @CoreFoundation.CFAllocator) -> (Int32, @Objc2Runtime.CFRetained[CMMutableTagCollection]?)
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_tag_collection_create_mutable_status(S, Int64) -> (Int32, @Objc2Runtime.CFRetained[CMMutableTagCollection]?)
+pub fn cm_tag_collection_create_mutable_status(allocator? : @CoreFoundation.CFAllocator, Int64) -> (Int32, @Objc2Runtime.CFRetained[CMMutableTagCollection]?)
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_tag_collection_create_status(S, ArrayView[(UInt32, UInt32, UInt64)]) -> (Int32, @Objc2Runtime.CFRetained[CMTagCollection]?)
+pub fn cm_tag_collection_create_status(allocator? : @CoreFoundation.CFAllocator, ArrayView[(UInt32, UInt32, UInt64)]) -> (Int32, @Objc2Runtime.CFRetained[CMTagCollection]?)
 
 pub fn cm_tag_collection_create_union(CMTagCollection?, CMTagCollection?) -> @Objc2Runtime.CFRetained[CMTagCollection]? raise @Objc2Runtime.StatusError
 
@@ -887,9 +887,9 @@ pub fn cm_tag_collection_remove_tag_status(CMMutableTagCollection, (CMTagCategor
 
 pub fn cm_tag_compare((CMTagCategory, CMTagDataType, UInt64), (CMTagCategory, CMTagDataType, UInt64)) -> @CoreFoundation.CFComparisonResult
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_tag_copy_as_dictionary((CMTagCategory, CMTagDataType, UInt64), S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]?
+pub fn cm_tag_copy_as_dictionary((CMTagCategory, CMTagDataType, UInt64), allocator? : @CoreFoundation.CFAllocator) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]?
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_tag_copy_description(S, (CMTagCategory, CMTagDataType, UInt64)) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]?
+pub fn cm_tag_copy_description(allocator? : @CoreFoundation.CFAllocator, (CMTagCategory, CMTagDataType, UInt64)) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]?
 
 pub fn cm_tag_equal_to_tag((CMTagCategory, CMTagDataType, UInt64), (CMTagCategory, CMTagDataType, UInt64)) -> Bool
 
@@ -923,23 +923,23 @@ pub fn cm_tag_make_with_os_type_value(CMTagCategory, UInt32) -> (CMTagCategory, 
 
 pub fn cm_tag_make_with_s_int64_value(CMTagCategory, Int64) -> (CMTagCategory, CMTagDataType, UInt64)
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFArray, S3 : @CoreFoundation.AsCFArray] cm_tagged_buffer_group_create(S, S2, S3) -> @Objc2Runtime.CFRetained[CMTaggedBufferGroup]? raise @Objc2Runtime.StatusError
+pub fn[S : @CoreFoundation.AsCFArray, S2 : @CoreFoundation.AsCFArray] cm_tagged_buffer_group_create(allocator? : @CoreFoundation.CFAllocator, S, S2) -> @Objc2Runtime.CFRetained[CMTaggedBufferGroup]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFArray] cm_tagged_buffer_group_create_combined(S, S2) -> @Objc2Runtime.CFRetained[CMTaggedBufferGroup]? raise @Objc2Runtime.StatusError
+pub fn[S : @CoreFoundation.AsCFArray] cm_tagged_buffer_group_create_combined(allocator? : @CoreFoundation.CFAllocator, S) -> @Objc2Runtime.CFRetained[CMTaggedBufferGroup]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFArray] cm_tagged_buffer_group_create_combined_status(S, S2) -> (Int32, @Objc2Runtime.CFRetained[CMTaggedBufferGroup]?)
+pub fn[S : @CoreFoundation.AsCFArray] cm_tagged_buffer_group_create_combined_status(allocator? : @CoreFoundation.CFAllocator, S) -> (Int32, @Objc2Runtime.CFRetained[CMTaggedBufferGroup]?)
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFArray, S3 : @CoreFoundation.AsCFArray] cm_tagged_buffer_group_create_status(S, S2, S3) -> (Int32, @Objc2Runtime.CFRetained[CMTaggedBufferGroup]?)
+pub fn[S : @CoreFoundation.AsCFArray, S2 : @CoreFoundation.AsCFArray] cm_tagged_buffer_group_create_status(allocator? : @CoreFoundation.CFAllocator, S, S2) -> (Int32, @Objc2Runtime.CFRetained[CMTaggedBufferGroup]?)
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_tagged_buffer_group_format_description_create_for_tagged_buffer_group(S, CMTaggedBufferGroup) -> @Objc2Runtime.CFRetained[CMTaggedBufferGroupFormatDescription]? raise @Objc2Runtime.StatusError
+pub fn cm_tagged_buffer_group_format_description_create_for_tagged_buffer_group(allocator? : @CoreFoundation.CFAllocator, CMTaggedBufferGroup) -> @Objc2Runtime.CFRetained[CMTaggedBufferGroupFormatDescription]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_tagged_buffer_group_format_description_create_for_tagged_buffer_group_status(S, CMTaggedBufferGroup) -> (Int32, @Objc2Runtime.CFRetained[CMTaggedBufferGroupFormatDescription]?)
+pub fn cm_tagged_buffer_group_format_description_create_for_tagged_buffer_group_status(allocator? : @CoreFoundation.CFAllocator, CMTaggedBufferGroup) -> (Int32, @Objc2Runtime.CFRetained[CMTaggedBufferGroupFormatDescription]?)
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_tagged_buffer_group_format_description_create_for_tagged_buffer_group_with_extensions(S, CMTaggedBufferGroup, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CMTaggedBufferGroupFormatDescription]? raise
+pub fn cm_tagged_buffer_group_format_description_create_for_tagged_buffer_group_with_extensions(allocator? : @CoreFoundation.CFAllocator, CMTaggedBufferGroup, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CMTaggedBufferGroupFormatDescription]? raise
 
 pub fn cm_tagged_buffer_group_format_description_create_for_tagged_buffer_group_with_extensions_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_tagged_buffer_group_format_description_create_for_tagged_buffer_group_with_extensions_status(S, CMTaggedBufferGroup, @CoreFoundation.CFDictionary?) -> (Int32, @Objc2Runtime.CFRetained[CMTaggedBufferGroupFormatDescription]?) raise @Objc2Runtime.CocoaError
+pub fn cm_tagged_buffer_group_format_description_create_for_tagged_buffer_group_with_extensions_status(allocator? : @CoreFoundation.CFAllocator, CMTaggedBufferGroup, @CoreFoundation.CFDictionary?) -> (Int32, @Objc2Runtime.CFRetained[CMTaggedBufferGroupFormatDescription]?) raise @Objc2Runtime.CocoaError
 
 pub fn cm_tagged_buffer_group_format_description_create_for_tagged_buffer_group_with_extensions_status_available() -> Bool
 
@@ -965,17 +965,17 @@ pub fn cm_tagged_buffer_group_get_tag_collection_at_index(CMTaggedBufferGroup, I
 
 pub fn cm_tagged_buffer_group_get_type_id() -> UInt64
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_text_format_description_copy_as_big_endian_text_description_block_buffer(S, CMTextFormatDescription, CMTextDescriptionFlavor?) -> @Objc2Runtime.CFRetained[CMBlockBuffer]? raise @Objc2Runtime.StatusError
+pub fn cm_text_format_description_copy_as_big_endian_text_description_block_buffer(allocator? : @CoreFoundation.CFAllocator, CMTextFormatDescription, CMTextDescriptionFlavor?) -> @Objc2Runtime.CFRetained[CMBlockBuffer]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_text_format_description_copy_as_big_endian_text_description_block_buffer_status(S, CMTextFormatDescription, CMTextDescriptionFlavor?) -> (Int32, @Objc2Runtime.CFRetained[CMBlockBuffer]?)
+pub fn cm_text_format_description_copy_as_big_endian_text_description_block_buffer_status(allocator? : @CoreFoundation.CFAllocator, CMTextFormatDescription, CMTextDescriptionFlavor?) -> (Int32, @Objc2Runtime.CFRetained[CMBlockBuffer]?)
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_text_format_description_create_from_big_endian_text_description_block_buffer(S, CMBlockBuffer, CMTextDescriptionFlavor?, CMMediaType) -> @Objc2Runtime.CFRetained[CMTextFormatDescription]? raise @Objc2Runtime.StatusError
+pub fn cm_text_format_description_create_from_big_endian_text_description_block_buffer(allocator? : @CoreFoundation.CFAllocator, CMBlockBuffer, CMTextDescriptionFlavor?, CMMediaType) -> @Objc2Runtime.CFRetained[CMTextFormatDescription]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_text_format_description_create_from_big_endian_text_description_block_buffer_status(S, CMBlockBuffer, CMTextDescriptionFlavor?, CMMediaType) -> (Int32, @Objc2Runtime.CFRetained[CMTextFormatDescription]?)
+pub fn cm_text_format_description_create_from_big_endian_text_description_block_buffer_status(allocator? : @CoreFoundation.CFAllocator, CMBlockBuffer, CMTextDescriptionFlavor?, CMMediaType) -> (Int32, @Objc2Runtime.CFRetained[CMTextFormatDescription]?)
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_text_format_description_create_from_big_endian_text_description_data(S, Bytes, UInt64, CMTextDescriptionFlavor?, CMMediaType) -> @Objc2Runtime.CFRetained[CMTextFormatDescription]? raise @Objc2Runtime.StatusError
+pub fn cm_text_format_description_create_from_big_endian_text_description_data(allocator? : @CoreFoundation.CFAllocator, Bytes, UInt64, CMTextDescriptionFlavor?, CMMediaType) -> @Objc2Runtime.CFRetained[CMTextFormatDescription]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_text_format_description_create_from_big_endian_text_description_data_status(S, Bytes, UInt64, CMTextDescriptionFlavor?, CMMediaType) -> (Int32, @Objc2Runtime.CFRetained[CMTextFormatDescription]?)
+pub fn cm_text_format_description_create_from_big_endian_text_description_data_status(allocator? : @CoreFoundation.CFAllocator, Bytes, UInt64, CMTextDescriptionFlavor?, CMMediaType) -> (Int32, @Objc2Runtime.CFRetained[CMTextFormatDescription]?)
 
 pub fn cm_text_format_description_get_default_style(CMFormatDescription, @ref.Ref[UInt16]?, @ref.Ref[Bool]?, @ref.Ref[Bool]?, @ref.Ref[Bool]?, @ref.Ref[Double]?, Bytes) -> Unit raise @Objc2Runtime.StatusError
 
@@ -1003,21 +1003,21 @@ pub fn cm_time_add(CMTime, CMTime) -> CMTime
 
 pub fn cm_time_clamp_to_range(CMTime, CMTimeRange) -> CMTime
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_time_code_format_description_copy_as_big_endian_time_code_description_block_buffer(S, CMTimeCodeFormatDescription, CMTimeCodeDescriptionFlavor?) -> @Objc2Runtime.CFRetained[CMBlockBuffer]? raise @Objc2Runtime.StatusError
+pub fn cm_time_code_format_description_copy_as_big_endian_time_code_description_block_buffer(allocator? : @CoreFoundation.CFAllocator, CMTimeCodeFormatDescription, CMTimeCodeDescriptionFlavor?) -> @Objc2Runtime.CFRetained[CMBlockBuffer]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_time_code_format_description_copy_as_big_endian_time_code_description_block_buffer_status(S, CMTimeCodeFormatDescription, CMTimeCodeDescriptionFlavor?) -> (Int32, @Objc2Runtime.CFRetained[CMBlockBuffer]?)
+pub fn cm_time_code_format_description_copy_as_big_endian_time_code_description_block_buffer_status(allocator? : @CoreFoundation.CFAllocator, CMTimeCodeFormatDescription, CMTimeCodeDescriptionFlavor?) -> (Int32, @Objc2Runtime.CFRetained[CMBlockBuffer]?)
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_time_code_format_description_create(S, CMTimeCodeFormatType, CMTime, UInt32, UInt32, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CMTimeCodeFormatDescription]? raise @Objc2Runtime.StatusError
+pub fn cm_time_code_format_description_create(allocator? : @CoreFoundation.CFAllocator, CMTimeCodeFormatType, CMTime, UInt32, UInt32, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CMTimeCodeFormatDescription]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_time_code_format_description_create_from_big_endian_time_code_description_block_buffer(S, CMBlockBuffer, CMTimeCodeDescriptionFlavor?) -> @Objc2Runtime.CFRetained[CMTimeCodeFormatDescription]? raise @Objc2Runtime.StatusError
+pub fn cm_time_code_format_description_create_from_big_endian_time_code_description_block_buffer(allocator? : @CoreFoundation.CFAllocator, CMBlockBuffer, CMTimeCodeDescriptionFlavor?) -> @Objc2Runtime.CFRetained[CMTimeCodeFormatDescription]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_time_code_format_description_create_from_big_endian_time_code_description_block_buffer_status(S, CMBlockBuffer, CMTimeCodeDescriptionFlavor?) -> (Int32, @Objc2Runtime.CFRetained[CMTimeCodeFormatDescription]?)
+pub fn cm_time_code_format_description_create_from_big_endian_time_code_description_block_buffer_status(allocator? : @CoreFoundation.CFAllocator, CMBlockBuffer, CMTimeCodeDescriptionFlavor?) -> (Int32, @Objc2Runtime.CFRetained[CMTimeCodeFormatDescription]?)
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_time_code_format_description_create_from_big_endian_time_code_description_data(S, Bytes, UInt64, CMTimeCodeDescriptionFlavor?) -> @Objc2Runtime.CFRetained[CMTimeCodeFormatDescription]? raise @Objc2Runtime.StatusError
+pub fn cm_time_code_format_description_create_from_big_endian_time_code_description_data(allocator? : @CoreFoundation.CFAllocator, Bytes, UInt64, CMTimeCodeDescriptionFlavor?) -> @Objc2Runtime.CFRetained[CMTimeCodeFormatDescription]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_time_code_format_description_create_from_big_endian_time_code_description_data_status(S, Bytes, UInt64, CMTimeCodeDescriptionFlavor?) -> (Int32, @Objc2Runtime.CFRetained[CMTimeCodeFormatDescription]?)
+pub fn cm_time_code_format_description_create_from_big_endian_time_code_description_data_status(allocator? : @CoreFoundation.CFAllocator, Bytes, UInt64, CMTimeCodeDescriptionFlavor?) -> (Int32, @Objc2Runtime.CFRetained[CMTimeCodeFormatDescription]?)
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_time_code_format_description_create_status(S, CMTimeCodeFormatType, CMTime, UInt32, UInt32, @CoreFoundation.CFDictionary?) -> (Int32, @Objc2Runtime.CFRetained[CMTimeCodeFormatDescription]?)
+pub fn cm_time_code_format_description_create_status(allocator? : @CoreFoundation.CFAllocator, CMTimeCodeFormatType, CMTime, UInt32, UInt32, @CoreFoundation.CFDictionary?) -> (Int32, @Objc2Runtime.CFRetained[CMTimeCodeFormatDescription]?)
 
 pub fn cm_time_code_format_description_get_frame_duration(CMTimeCodeFormatDescription) -> CMTime
 
@@ -1029,9 +1029,9 @@ pub fn cm_time_compare(CMTime, CMTime) -> Int32
 
 pub fn cm_time_convert_scale(CMTime, Int32, CMTimeRoundingMethod) -> CMTime
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_time_copy_as_dictionary(CMTime, S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]?
+pub fn cm_time_copy_as_dictionary(CMTime, allocator? : @CoreFoundation.CFAllocator) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]?
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_time_copy_description(S, CMTime) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]?
+pub fn cm_time_copy_description(allocator? : @CoreFoundation.CFAllocator, CMTime) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]?
 
 pub fn cm_time_fold_into_range(CMTime, CMTimeRange) -> CMTime
 
@@ -1049,9 +1049,9 @@ pub fn cm_time_map_duration_from_range_to_range(CMTime, CMTimeRange, CMTimeRange
 
 pub fn cm_time_map_time_from_range_to_range(CMTime, CMTimeRange, CMTimeRange) -> CMTime
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_time_mapping_copy_as_dictionary((Int64, Int32, UInt32, Int64, Int64, Int32, UInt32, Int64, Int64, Int32, UInt32, Int64, Int64, Int32, UInt32, Int64), S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]?
+pub fn cm_time_mapping_copy_as_dictionary((Int64, Int32, UInt32, Int64, Int64, Int32, UInt32, Int64, Int64, Int32, UInt32, Int64, Int64, Int32, UInt32, Int64), allocator? : @CoreFoundation.CFAllocator) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]?
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_time_mapping_copy_description(S, (Int64, Int32, UInt32, Int64, Int64, Int32, UInt32, Int64, Int64, Int32, UInt32, Int64, Int64, Int32, UInt32, Int64)) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]?
+pub fn cm_time_mapping_copy_description(allocator? : @CoreFoundation.CFAllocator, (Int64, Int32, UInt32, Int64, Int64, Int32, UInt32, Int64, Int64, Int32, UInt32, Int64, Int64, Int32, UInt32, Int64)) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]?
 
 pub fn cm_time_mapping_make(CMTimeRange, CMTimeRange) -> (Int64, Int32, UInt32, Int64, Int64, Int32, UInt32, Int64, Int64, Int32, UInt32, Int64, Int64, Int32, UInt32, Int64)
 
@@ -1075,9 +1075,9 @@ pub fn cm_time_range_contains_time(CMTimeRange, CMTime) -> Bool
 
 pub fn cm_time_range_contains_time_range(CMTimeRange, CMTimeRange) -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_time_range_copy_as_dictionary(CMTimeRange, S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]?
+pub fn cm_time_range_copy_as_dictionary(CMTimeRange, allocator? : @CoreFoundation.CFAllocator) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]?
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_time_range_copy_description(S, CMTimeRange) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]?
+pub fn cm_time_range_copy_description(allocator? : @CoreFoundation.CFAllocator, CMTimeRange) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]?
 
 pub fn cm_time_range_equal(CMTimeRange, CMTimeRange) -> Bool
 
@@ -1115,13 +1115,13 @@ pub fn cm_timebase_copy_source_timebase(CMTimebase) -> @Objc2Runtime.CFRetained[
 
 pub fn cm_timebase_copy_ultimate_source_clock(CMTimebase) -> @Objc2Runtime.CFRetained[CMClock]?
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_timebase_create_with_source_clock(S, CMClock) -> @Objc2Runtime.CFRetained[CMTimebase]? raise @Objc2Runtime.StatusError
+pub fn cm_timebase_create_with_source_clock(allocator? : @CoreFoundation.CFAllocator, CMClock) -> @Objc2Runtime.CFRetained[CMTimebase]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_timebase_create_with_source_clock_status(S, CMClock) -> (Int32, @Objc2Runtime.CFRetained[CMTimebase]?)
+pub fn cm_timebase_create_with_source_clock_status(allocator? : @CoreFoundation.CFAllocator, CMClock) -> (Int32, @Objc2Runtime.CFRetained[CMTimebase]?)
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_timebase_create_with_source_timebase(S, CMTimebase) -> @Objc2Runtime.CFRetained[CMTimebase]? raise @Objc2Runtime.StatusError
+pub fn cm_timebase_create_with_source_timebase(allocator? : @CoreFoundation.CFAllocator, CMTimebase) -> @Objc2Runtime.CFRetained[CMTimebase]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_timebase_create_with_source_timebase_status(S, CMTimebase) -> (Int32, @Objc2Runtime.CFRetained[CMTimebase]?)
+pub fn cm_timebase_create_with_source_timebase_status(allocator? : @CoreFoundation.CFAllocator, CMTimebase) -> (Int32, @Objc2Runtime.CFRetained[CMTimebase]?)
 
 pub fn cm_timebase_get_effective_rate(CMTimebase) -> Double
 
@@ -1197,37 +1197,37 @@ pub fn cm_timebase_set_timer_to_fire_immediately(CMTimebase, @CoreFoundation.CFR
 
 pub fn cm_timebase_set_timer_to_fire_immediately_status(CMTimebase, @CoreFoundation.CFRunLoopTimer) -> Int32
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_video_format_description_copy_as_big_endian_image_description_block_buffer(S, CMVideoFormatDescription, UInt32, CMImageDescriptionFlavor?) -> @Objc2Runtime.CFRetained[CMBlockBuffer]? raise @Objc2Runtime.StatusError
+pub fn cm_video_format_description_copy_as_big_endian_image_description_block_buffer(allocator? : @CoreFoundation.CFAllocator, CMVideoFormatDescription, UInt32, CMImageDescriptionFlavor?) -> @Objc2Runtime.CFRetained[CMBlockBuffer]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_video_format_description_copy_as_big_endian_image_description_block_buffer_status(S, CMVideoFormatDescription, UInt32, CMImageDescriptionFlavor?) -> (Int32, @Objc2Runtime.CFRetained[CMBlockBuffer]?)
+pub fn cm_video_format_description_copy_as_big_endian_image_description_block_buffer_status(allocator? : @CoreFoundation.CFAllocator, CMVideoFormatDescription, UInt32, CMImageDescriptionFlavor?) -> (Int32, @Objc2Runtime.CFRetained[CMBlockBuffer]?)
 
 pub fn cm_video_format_description_copy_tag_collection_array(CMVideoFormatDescription) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.StatusError
 
 pub fn cm_video_format_description_copy_tag_collection_array_status(CMVideoFormatDescription) -> (Int32, @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]?)
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_video_format_description_create(S, CMVideoCodecType, Int32, Int32, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CMVideoFormatDescription]? raise @Objc2Runtime.StatusError
+pub fn cm_video_format_description_create(allocator? : @CoreFoundation.CFAllocator, CMVideoCodecType, Int32, Int32, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CMVideoFormatDescription]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_video_format_description_create_for_image_buffer(S, @CoreVideo.CVImageBuffer) -> @Objc2Runtime.CFRetained[CMVideoFormatDescription]? raise @Objc2Runtime.StatusError
+pub fn cm_video_format_description_create_for_image_buffer(allocator? : @CoreFoundation.CFAllocator, @CoreVideo.CVImageBuffer) -> @Objc2Runtime.CFRetained[CMVideoFormatDescription]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_video_format_description_create_for_image_buffer_status(S, @CoreVideo.CVImageBuffer) -> (Int32, @Objc2Runtime.CFRetained[CMVideoFormatDescription]?)
+pub fn cm_video_format_description_create_for_image_buffer_status(allocator? : @CoreFoundation.CFAllocator, @CoreVideo.CVImageBuffer) -> (Int32, @Objc2Runtime.CFRetained[CMVideoFormatDescription]?)
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_video_format_description_create_from_big_endian_image_description_block_buffer(S, CMBlockBuffer, UInt32, CMImageDescriptionFlavor?) -> @Objc2Runtime.CFRetained[CMVideoFormatDescription]? raise @Objc2Runtime.StatusError
+pub fn cm_video_format_description_create_from_big_endian_image_description_block_buffer(allocator? : @CoreFoundation.CFAllocator, CMBlockBuffer, UInt32, CMImageDescriptionFlavor?) -> @Objc2Runtime.CFRetained[CMVideoFormatDescription]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_video_format_description_create_from_big_endian_image_description_block_buffer_status(S, CMBlockBuffer, UInt32, CMImageDescriptionFlavor?) -> (Int32, @Objc2Runtime.CFRetained[CMVideoFormatDescription]?)
+pub fn cm_video_format_description_create_from_big_endian_image_description_block_buffer_status(allocator? : @CoreFoundation.CFAllocator, CMBlockBuffer, UInt32, CMImageDescriptionFlavor?) -> (Int32, @Objc2Runtime.CFRetained[CMVideoFormatDescription]?)
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_video_format_description_create_from_big_endian_image_description_data(S, Bytes, UInt64, UInt32, CMImageDescriptionFlavor?) -> @Objc2Runtime.CFRetained[CMVideoFormatDescription]? raise @Objc2Runtime.StatusError
+pub fn cm_video_format_description_create_from_big_endian_image_description_data(allocator? : @CoreFoundation.CFAllocator, Bytes, UInt64, UInt32, CMImageDescriptionFlavor?) -> @Objc2Runtime.CFRetained[CMVideoFormatDescription]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_video_format_description_create_from_big_endian_image_description_data_status(S, Bytes, UInt64, UInt32, CMImageDescriptionFlavor?) -> (Int32, @Objc2Runtime.CFRetained[CMVideoFormatDescription]?)
+pub fn cm_video_format_description_create_from_big_endian_image_description_data_status(allocator? : @CoreFoundation.CFAllocator, Bytes, UInt64, UInt32, CMImageDescriptionFlavor?) -> (Int32, @Objc2Runtime.CFRetained[CMVideoFormatDescription]?)
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_video_format_description_create_from_h264_parameter_sets(S, UInt64, @Objc2Runtime.Ptr, Bytes, Int32) -> @Objc2Runtime.CFRetained[CMFormatDescription]? raise @Objc2Runtime.StatusError
+pub fn cm_video_format_description_create_from_h264_parameter_sets(allocator? : @CoreFoundation.CFAllocator, UInt64, @Objc2Runtime.Ptr, Bytes, Int32) -> @Objc2Runtime.CFRetained[CMFormatDescription]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_video_format_description_create_from_h264_parameter_sets_status(S, UInt64, @Objc2Runtime.Ptr, Bytes, Int32) -> (Int32, @Objc2Runtime.CFRetained[CMFormatDescription]?)
+pub fn cm_video_format_description_create_from_h264_parameter_sets_status(allocator? : @CoreFoundation.CFAllocator, UInt64, @Objc2Runtime.Ptr, Bytes, Int32) -> (Int32, @Objc2Runtime.CFRetained[CMFormatDescription]?)
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_video_format_description_create_from_hevc_parameter_sets(S, UInt64, @Objc2Runtime.Ptr, Bytes, Int32, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CMFormatDescription]? raise @Objc2Runtime.StatusError
+pub fn cm_video_format_description_create_from_hevc_parameter_sets(allocator? : @CoreFoundation.CFAllocator, UInt64, @Objc2Runtime.Ptr, Bytes, Int32, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CMFormatDescription]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_video_format_description_create_from_hevc_parameter_sets_status(S, UInt64, @Objc2Runtime.Ptr, Bytes, Int32, @CoreFoundation.CFDictionary?) -> (Int32, @Objc2Runtime.CFRetained[CMFormatDescription]?)
+pub fn cm_video_format_description_create_from_hevc_parameter_sets_status(allocator? : @CoreFoundation.CFAllocator, UInt64, @Objc2Runtime.Ptr, Bytes, Int32, @CoreFoundation.CFDictionary?) -> (Int32, @Objc2Runtime.CFRetained[CMFormatDescription]?)
 
-pub fn[S : @Objc2Runtime.IsCFType] cm_video_format_description_create_status(S, CMVideoCodecType, Int32, Int32, @CoreFoundation.CFDictionary?) -> (Int32, @Objc2Runtime.CFRetained[CMVideoFormatDescription]?)
+pub fn cm_video_format_description_create_status(allocator? : @CoreFoundation.CFAllocator, CMVideoCodecType, Int32, Int32, @CoreFoundation.CFDictionary?) -> (Int32, @Objc2Runtime.CFRetained[CMVideoFormatDescription]?)
 
 pub fn cm_video_format_description_get_clean_aperture(CMVideoFormatDescription, Bool) -> @CoreFoundation.CGRect
 
@@ -2738,7 +2738,7 @@ pub impl @Objc2Runtime.CEnum for CMAudioFormatDescriptionMask
 pub type CMBlockBuffer
 pub fn CMBlockBuffer::access_data_bytes(Self, UInt64, UInt64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.StatusError
 pub fn CMBlockBuffer::append_buffer_reference(Self, Self, UInt64, UInt64, UInt32) -> Unit raise @Objc2Runtime.StatusError
-pub fn[S : @Objc2Runtime.IsCFType] CMBlockBuffer::append_memory_block(Self, Bytes, UInt64, S, @Objc2Runtime.Ptr, UInt64, UInt64, UInt32) -> Unit raise @Objc2Runtime.StatusError
+pub fn CMBlockBuffer::append_memory_block(Self, Bytes, UInt64, block_allocator? : @CoreFoundation.CFAllocator, @Objc2Runtime.Ptr, UInt64, UInt64, UInt32) -> Unit raise @Objc2Runtime.StatusError
 pub fn CMBlockBuffer::as_cftype(Self) -> @Objc2Runtime.CFType
 pub fn CMBlockBuffer::as_ptr(Self) -> @Objc2Runtime.Ptr
 pub fn CMBlockBuffer::assure_block_memory(Self) -> Unit raise @Objc2Runtime.StatusError
@@ -2928,7 +2928,7 @@ pub impl @Objc2Runtime.CEnum for CMMediaType
 
 #external
 pub type CMMemoryPool
-pub fn CMMemoryPool::allocator(Self) -> @Objc2Runtime.CFType
+pub fn CMMemoryPool::allocator(Self) -> @CoreFoundation.CFAllocator
 pub fn CMMemoryPool::as_cftype(Self) -> @Objc2Runtime.CFType
 pub fn CMMemoryPool::as_ptr(Self) -> @Objc2Runtime.Ptr
 pub fn CMMemoryPool::equal(Self, Self) -> Bool
@@ -3092,7 +3092,7 @@ pub impl @Objc2Runtime.CEnum for CMProjectionType
 pub type CMSampleBuffer
 pub fn CMSampleBuffer::as_cftype(Self) -> @Objc2Runtime.CFType
 pub fn CMSampleBuffer::as_ptr(Self) -> @Objc2Runtime.Ptr
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] CMSampleBuffer::audio_buffer_list_with_retained_block_buffer(Self, Bytes, @Objc2Runtime.Ptr, UInt64, S, S2, UInt32) -> CMBlockBuffer raise @Objc2Runtime.StatusError
+pub fn CMSampleBuffer::audio_buffer_list_with_retained_block_buffer(Self, Bytes, @Objc2Runtime.Ptr, UInt64, block_buffer_structure_allocator? : @CoreFoundation.CFAllocator, block_buffer_block_allocator? : @CoreFoundation.CFAllocator, UInt32) -> CMBlockBuffer raise @Objc2Runtime.StatusError
 pub fn CMSampleBuffer::audio_stream_packet_descriptions(Self, UInt64, @ref.Ref[UInt64]?) -> (Int64, UInt32, UInt32) raise @Objc2Runtime.StatusError
 pub fn CMSampleBuffer::audio_stream_packet_descriptions_ptr(Self, @Objc2Runtime.Ptr, @ref.Ref[UInt64]?) -> Unit raise @Objc2Runtime.StatusError
 pub fn CMSampleBuffer::call_block_for_each_sample(Self, (Self, Int64) -> Int32) -> Unit raise @Objc2Runtime.StatusError
@@ -3125,7 +3125,7 @@ pub fn CMSampleBuffer::sample_size_array(Self, Int64, Bytes, Bytes) -> Unit rais
 pub fn CMSampleBuffer::sample_timing_info(Self, Int64) -> (Int64, Int32, UInt32, Int64, Int64, Int32, UInt32, Int64, Int64, Int32, UInt32, Int64) raise @Objc2Runtime.StatusError
 pub fn CMSampleBuffer::sample_timing_info_array(Self, Int64, @Objc2Runtime.Ptr, Bytes) -> Unit raise @Objc2Runtime.StatusError
 pub fn CMSampleBuffer::set_data_buffer(Self, CMBlockBuffer) -> Unit raise @Objc2Runtime.StatusError
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] CMSampleBuffer::set_data_buffer_from_audio_buffer_list(Self, S, S2, UInt32, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.StatusError
+pub fn CMSampleBuffer::set_data_buffer_from_audio_buffer_list(Self, block_buffer_structure_allocator? : @CoreFoundation.CFAllocator, block_buffer_block_allocator? : @CoreFoundation.CFAllocator, UInt32, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.StatusError
 pub fn CMSampleBuffer::set_data_failed(Self, Int32) -> Unit raise @Objc2Runtime.StatusError
 pub fn CMSampleBuffer::set_data_ready(Self) -> Unit raise @Objc2Runtime.StatusError
 pub fn CMSampleBuffer::set_invalidate_callback(Self, @Objc2Runtime.Ptr, UInt64) -> Unit raise @Objc2Runtime.StatusError
@@ -3222,16 +3222,16 @@ pub fn CMTagCollection::contains_category(Self, CMTagCategory) -> Bool
 pub fn CMTagCollection::contains_specified_tags(Self, ArrayView[(UInt32, UInt32, UInt64)]) -> Bool
 pub fn CMTagCollection::contains_tag(Self, (CMTagCategory, CMTagDataType, UInt64)) -> Bool
 pub fn CMTagCollection::contains_tags_of_collection(Self, Self) -> Bool
-pub fn[S : @Objc2Runtime.IsCFType] CMTagCollection::copy_as_data(Self, S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]?
-pub fn[S : @Objc2Runtime.IsCFType] CMTagCollection::copy_as_dictionary(Self, S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]?
+pub fn CMTagCollection::copy_as_data(Self, allocator? : @CoreFoundation.CFAllocator) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]?
+pub fn CMTagCollection::copy_as_dictionary(Self, allocator? : @CoreFoundation.CFAllocator) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]?
 pub fn CMTagCollection::count(Self) -> Int64
 pub fn CMTagCollection::count_of_category(Self, CMTagCategory) -> Int64
 pub fn CMTagCollection::count_tags_with_filter_function(Self, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Int64
-pub fn[S : @Objc2Runtime.IsCFType] CMTagCollection::create_copy(Self, S) -> @Objc2Runtime.CFRetained[Self]? raise @Objc2Runtime.StatusError
+pub fn CMTagCollection::create_copy(Self, allocator? : @CoreFoundation.CFAllocator) -> @Objc2Runtime.CFRetained[Self]? raise @Objc2Runtime.StatusError
 pub fn CMTagCollection::create_difference(Self, Self?) -> @Objc2Runtime.CFRetained[Self]? raise @Objc2Runtime.StatusError
 pub fn CMTagCollection::create_exclusive_or(Self, Self?) -> @Objc2Runtime.CFRetained[Self]? raise @Objc2Runtime.StatusError
 pub fn CMTagCollection::create_intersection(Self, Self?) -> @Objc2Runtime.CFRetained[Self]? raise @Objc2Runtime.StatusError
-pub fn[S : @Objc2Runtime.IsCFType] CMTagCollection::create_mutable_copy(Self, S) -> @Objc2Runtime.CFRetained[CMMutableTagCollection]? raise @Objc2Runtime.StatusError
+pub fn CMTagCollection::create_mutable_copy(Self, allocator? : @CoreFoundation.CFAllocator) -> @Objc2Runtime.CFRetained[CMMutableTagCollection]? raise @Objc2Runtime.StatusError
 pub fn CMTagCollection::create_union(Self, Self?) -> @Objc2Runtime.CFRetained[Self]? raise @Objc2Runtime.StatusError
 pub fn CMTagCollection::equal(Self, Self) -> Bool
 pub fn CMTagCollection::from_cftype(@Objc2Runtime.CFType) -> Self

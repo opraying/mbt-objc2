@@ -1566,7 +1566,7 @@ fn opaque_struct_tag(encode : String) -> String? {
 /// `Objc2Tools/opaque-owners.tsv`), else in `Objc2Runtime`. Only **empty**
 /// `@encode` bodies (`^{CGContext=}`, not `^{CGRect=dddd}` / `FSRef`).
 /// Spelling `TRef` wins over encode (`CVPixelBufferRef` vs
-/// `^{__CVBuffer=}`). `CFAllocatorRef` stays `CFType`.
+/// `^{__CVBuffer=}`). `CFAllocatorRef` is `@CoreFoundation.CFAllocator`.
 fn named_opaque_mbt(ty : TypeIr) -> String? {
   if is_block_encode(ty.encode) {
     return None
@@ -1720,11 +1720,11 @@ fn map_opaque_bare(name : String?) -> String? {
 
 ///|
 /// PascalCase C identifier, not runtime builtins. CoreFoundation's own
-/// types are named opaques too (`CFStringRef` → `@CoreFoundation.CFString`),
-/// except `CFAllocatorRef` (almost always the default NULL allocator) and
-/// `CFPropertyListRef` (any plist value), which stay `CFType`.
+/// types are named opaques too (`CFStringRef` → `@CoreFoundation.CFString`,
+/// `CFAllocatorRef` → `@CoreFoundation.CFAllocator`), except
+/// `CFPropertyListRef` (any plist value), which stays `CFType`.
 fn is_opaque_type_name(name : String) -> Bool {
-  if name.is_empty() || name == "CFAllocator" || name == "CFPropertyList" {
+  if name.is_empty() || name == "CFPropertyList" {
     return false
   }
   let chars = name.to_array()
@@ -2819,6 +2819,16 @@ fn is_owned_cf_create_copy_ty(fn_name : String, ty : TypeIr) -> Bool {
 }
 
 ///|
+/// True when a C function returning a CF object transfers ownership (+1):
+/// either explicitly annotated `CF_RETURNS_RETAINED` / `NS_RETURNS_RETAINED`,
+/// or following the Create/Copy naming rule when not overridden by
+/// `CF_RETURNS_NOT_RETAINED` / `NS_RETURNS_NOT_RETAINED`.
+fn is_owned_cf_return(f : FnIr, ty : TypeIr) -> Bool {
+  f.returns_retained ||
+  (!f.returns_not_retained && is_owned_cf_create_copy_ty(f.name, ty))
+}
+
+///|
 /// True if `mbt_ty` is `CFType` or a named opaque proven to implement `IsCFType`
 /// (via own `<T>GetTypeID`, mutable base, or CF subtype ancestor).
 fn is_known_cf_opaque_mbt(
@@ -2841,8 +2851,8 @@ fn is_known_cf_opaque_mbt(
     return false
   }
   let raw = opaque_raw(ident)
-  // CoreFoundation's own types are all genuine CF types (`CFAllocator` stays
-  // `CFType`), whether or not this IR has their `GetTypeID`.
+  // CoreFoundation's own types are all genuine CF types, whether or not this
+  // IR has their `GetTypeID`.
   if raw.has_prefix("CF") && raw.length() > 2 {
     return true
   }
@@ -3203,6 +3213,17 @@ fn c_fn_id_family(name : String) -> RetainFamily {
     New
   } else {
     Other
+  }
+}
+
+///|
+fn c_fn_id_family_for(f : FnIr) -> RetainFamily {
+  if f.returns_retained {
+    New
+  } else if f.returns_not_retained {
+    Other
+  } else {
+    c_fn_id_family(f.name)
   }
 }
 
@@ -3748,7 +3769,7 @@ fn emit_c_free_fn_inner(
     let (raw_ty, ret_expr) = if encode == "v" {
       ("void", "")
     } else if is_id_encode(f.return_ty.encode) {
-      let family = family_c_macro(c_fn_id_family(f.name))
+      let family = family_c_macro(c_fn_id_family_for(f))
       ("void *", "objc2_wrap_returned(objc2_r, \{family})")
     } else if is_true_cstring_type(f.return_ty) {
       if c_fn_id_family(f.name) is Copy {
@@ -3772,7 +3793,7 @@ fn emit_c_free_fn_inner(
   } else if encode == "v" {
     buf.write_string("  \{call};\n")
   } else if is_id_encode(f.return_ty.encode) {
-    let family = family_c_macro(c_fn_id_family(f.name))
+    let family = family_c_macro(c_fn_id_family_for(f))
     buf.write_string("  return objc2_wrap_returned(\{call}, \{family});\n")
   } else if is_true_cstring_type(f.return_ty) {
     if c_fn_id_family(f.name) is Copy {
@@ -4422,6 +4443,44 @@ priv struct FnMbtPlan {
 }
 
 ///|
+/// True when a C function parameter is an optional `CFAllocatorRef`
+/// (not annotated `_Nonnull`), emitted as `allocator? : @CoreFoundation.CFAllocator`.
+fn is_optional_cf_allocator_arg(ty : TypeIr, mbt_ty : String) -> Bool {
+  if ty.nullability == Some("nonnull") {
+    return false
+  }
+  bare_c_spelling(ty.spelling) == "CFAllocatorRef" &&
+  qualified_opaque(mbt_ty) is Some((_, "CFAllocator"))
+}
+
+///|
+fn optional_allocator_param_name(
+  name : String,
+  idx : Int32,
+  ins : Array[ArgIr],
+  used_allocator : Bool,
+) -> String {
+  let generic = name == "alloc" ||
+    name == "allocator" ||
+    name == "the_allocator" ||
+    name == "in_allocator" ||
+    name == "arg0"
+  if generic && !used_allocator {
+    let mut other_has_allocator = false
+    for j, other in ins {
+      if j != idx && arg_ident(other, j) == "allocator" {
+        other_has_allocator = true
+        break
+      }
+    }
+    if !other_has_allocator {
+      return "allocator"
+    }
+  }
+  name
+}
+
+///|
 fn fn_mbt_plan(
   fn_name : String,
   ins : Array[ArgIr],
@@ -4438,6 +4497,7 @@ fn fn_mbt_plan(
   let out_exprs : Array[String] = []
   let lanes = LaneAlloc::starting(lane_base)
   let mut wrap = false
+  let mut used_allocator = false
   let mut i = 0
   for a in ins {
     let name = arg_ident(a, i)
@@ -4608,6 +4668,20 @@ fn fn_mbt_plan(
                 continue
               }
           }
+        }
+        if is_optional_cf_allocator_arg(a.ty, ty) {
+          let opt_name = optional_allocator_param_name(
+            name, i, ins, used_allocator,
+          )
+          if opt_name == "allocator" {
+            used_allocator = true
+          }
+          pub_params.push("\{opt_name}? : \{ty}")
+          pre.write_string(nullable_cf_unwrap_stmt(opt_name, ty))
+          call_args.push("objc2_\{opt_name}_raw")
+          wrap = true
+          i = i + 1
+          continue
         }
         match nullable_cf_public_ty(a.ty, ty) {
           Some(pt) => {
@@ -4845,7 +4919,7 @@ fn emit_mbt_free_fn(
     is_cf_ref_type(cf_ret_ty) &&
     !cf_ret_ty.spelling.has_prefix("void") &&
     !cf_ret_ty.spelling.has_prefix("const void") &&
-    is_owned_cf_create_copy_ty(f.name, cf_ret_ty) &&
+    is_owned_cf_return(f, cf_ret_ty) &&
     is_known_cf_opaque_mbt(mbt_ret, cf_opaques) {
     let ffi_fn = uniquify_ident("objc2_ffi_\{snake}", taken)
     if borrows.length() != 0 {

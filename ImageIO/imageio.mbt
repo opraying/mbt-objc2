@@ -88,8 +88,7 @@ pub fn cg_image_source_image_at(
 /// Encode a `CGImage` into fresh MoonBit `Bytes` for the given `uti`
 /// (e.g. `"public.png"`, `"public.tiff"`, `"public.jpeg"`) in memory.
 pub fn cg_image_encode_to_bytes(image : CGImage, uti : String) -> Bytes? {
-  let mut_data = match
-    @CoreFoundation.cf_data_create_mutable(@CoreFoundation.cf_null(), 0L) {
+  let mut_data = match @CoreFoundation.cf_data_create_mutable(0L) {
     Some(d) => d
     None => return None
   }

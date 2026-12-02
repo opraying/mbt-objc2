@@ -23,15 +23,15 @@ pub let kMTAudioProcessingTapFlag_EndOfStream : UInt32
 
 pub let kMTAudioProcessingTapFlag_StartOfStream : UInt32
 
-pub fn[S : @Objc2Runtime.IsCFType] mt_audio_processing_tap_create(S, @Objc2Runtime.Ptr, UInt32) -> @Objc2Runtime.CFRetained[MTAudioProcessingTap]? raise @Objc2Runtime.StatusError
+pub fn mt_audio_processing_tap_create(allocator? : @CoreFoundation.CFAllocator, @Objc2Runtime.Ptr, UInt32) -> @Objc2Runtime.CFRetained[MTAudioProcessingTap]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType] mt_audio_processing_tap_create_status(S, @Objc2Runtime.Ptr, UInt32) -> (Int32, @Objc2Runtime.CFRetained[MTAudioProcessingTap]?)
+pub fn mt_audio_processing_tap_create_status(allocator? : @CoreFoundation.CFAllocator, @Objc2Runtime.Ptr, UInt32) -> (Int32, @Objc2Runtime.CFRetained[MTAudioProcessingTap]?)
 
-pub fn[S : @Objc2Runtime.IsCFType] mt_audio_processing_tap_create_with_preferred_format(S, @Objc2Runtime.Ptr, UInt32, @CoreMedia.CMAudioFormatDescription?) -> @Objc2Runtime.CFRetained[MTAudioProcessingTap]? raise
+pub fn mt_audio_processing_tap_create_with_preferred_format(allocator? : @CoreFoundation.CFAllocator, @Objc2Runtime.Ptr, UInt32, @CoreMedia.CMAudioFormatDescription?) -> @Objc2Runtime.CFRetained[MTAudioProcessingTap]? raise
 
 pub fn mt_audio_processing_tap_create_with_preferred_format_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] mt_audio_processing_tap_create_with_preferred_format_status(S, @Objc2Runtime.Ptr, UInt32, @CoreMedia.CMAudioFormatDescription?) -> (Int32, @Objc2Runtime.CFRetained[MTAudioProcessingTap]?) raise @Objc2Runtime.CocoaError
+pub fn mt_audio_processing_tap_create_with_preferred_format_status(allocator? : @CoreFoundation.CFAllocator, @Objc2Runtime.Ptr, UInt32, @CoreMedia.CMAudioFormatDescription?) -> (Int32, @Objc2Runtime.CFRetained[MTAudioProcessingTap]?) raise @Objc2Runtime.CocoaError
 
 pub fn mt_audio_processing_tap_create_with_preferred_format_status_available() -> Bool
 

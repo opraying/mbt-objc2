@@ -95,7 +95,7 @@ test "in-memory PNG decode properties and CGImageDestination PNG/TIFF round-trip
 
   // 2. Re-encode CGImage into CFMutableData as PNG via CGImageDestinationCreateWithData
   let out_png_data = need(
-    @CoreFoundation.cf_data_create_mutable(@CoreFoundation.cf_null(), 0L),
+    @CoreFoundation.cf_data_create_mutable(0L),
     "CFMutableData",
   )
   let png_uti = need(

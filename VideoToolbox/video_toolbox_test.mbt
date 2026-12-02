@@ -106,13 +106,11 @@ test "VTCopySupportedPropertyDictionaryForEncoder returns both outs" {
 test "VTCompressionSession configure and prepare" {
   let session_owned = need(
     @VideoToolbox.vt_compression_session_create(
-      @CoreFoundation.cf_null(),
       640,
       480,
       AVC1,
       None,
       None,
-      @CoreFoundation.cf_null(),
       @Objc2Runtime.Ptr::null(),
       @Objc2Runtime.Ptr::null(),
     ),
@@ -180,7 +178,7 @@ test "VTCompressionSession configure and prepare" {
 ///|
 test "VTPixelTransferSession create" {
   let session = need(
-    @VideoToolbox.vt_pixel_transfer_session_create(@CoreFoundation.cf_null()),
+    @VideoToolbox.vt_pixel_transfer_session_create(),
     "VTPixelTransferSessionCreate",
   )
   assert_eq(
@@ -196,7 +194,7 @@ test "VTPixelTransferSession create" {
 ///|
 test "VTPixelRotationSession create" {
   let session = need(
-    @VideoToolbox.vt_pixel_rotation_session_create(@CoreFoundation.cf_null()),
+    @VideoToolbox.vt_pixel_rotation_session_create(),
     "VTPixelRotationSessionCreate",
   )
   let cf = @Objc2Runtime.CFType::from_ptr(session.raw().as_ptr())

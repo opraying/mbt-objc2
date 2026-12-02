@@ -57,6 +57,8 @@ test "unsigned scalars publish as UInt64 / UInt with signed FFI" {
           },
         ],
         framework: "",
+        returns_retained: false,
+        returns_not_retained: false,
       },
     ],
     constants: [

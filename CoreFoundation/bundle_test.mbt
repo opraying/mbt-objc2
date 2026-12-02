@@ -5,7 +5,7 @@
 test "bundle: safari_executable_url" {
   let path = port_dir_url("/Applications/Safari.app")
   let bundle = need(
-    @CoreFoundation.cf_bundle_create(@CoreFoundation.cf_null(), path.raw()),
+    @CoreFoundation.cf_bundle_create(path.raw()),
     "Safari not present",
   )
   let exe = need(
@@ -26,7 +26,7 @@ test "bundle: safari_executable_url" {
 test "bundle: safari_private_frameworks_url" {
   let path = port_dir_url("/Applications/Safari.app")
   let bundle = need(
-    @CoreFoundation.cf_bundle_create(@CoreFoundation.cf_null(), path.raw()),
+    @CoreFoundation.cf_bundle_create(path.raw()),
     "Safari not present",
   )
   let fw = need(
@@ -46,10 +46,7 @@ test "bundle: safari_private_frameworks_url" {
 ///|
 test "bundle: non_existent_bundle" {
   let path = port_dir_url("/usr/local/non_existent")
-  let bundle = @CoreFoundation.cf_bundle_create(
-    @CoreFoundation.cf_null(),
-    path.raw(),
-  )
+  let bundle = @CoreFoundation.cf_bundle_create(path.raw())
   assert_true(bundle is None)
 }
 
@@ -66,10 +63,7 @@ test "bundle: main" {
   let exe_path = need(port_file_path(exe.raw()), "exe path")
   assert_eq(exe_path[0], b'/')
   let parent = need(
-    @CoreFoundation.cfurl_create_copy_deleting_last_path_component(
-      @CoreFoundation.cf_null(),
-      exe.raw(),
-    ),
+    @CoreFoundation.cfurl_create_copy_deleting_last_path_component(exe.raw()),
     "parent",
   )
   let dir = need(@CoreFoundation.cf_bundle_copy_bundle_url(bundle), "dir")

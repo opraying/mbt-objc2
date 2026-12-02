@@ -19,7 +19,6 @@ test "CFString compare find substring prefix" {
   let he = need(@CoreFoundation.cf_string_from_utf8(b"he"), "he")
   let lo = need(@CoreFoundation.cf_string_from_utf8(b"lo"), "lo")
   let missing = need(@CoreFoundation.cf_string_from_utf8(b"xyz"), "xyz")
-  let alloc = @CoreFoundation.cf_null()
   let no_flags : @Objc2Runtime.Bitflags[@CoreFoundation.CFStringCompareFlags] = @Objc2Runtime.Bitflags::new(
     0L,
   )
@@ -40,7 +39,6 @@ test "CFString compare find substring prefix" {
   )
   let sub = need(
     @CoreFoundation.cf_string_create_with_substring(
-      alloc,
       hello.raw(),
       @CoreFoundation.CFRange::new(1L, 3L),
     ),
@@ -56,11 +54,7 @@ test "CFString compare find substring prefix" {
 test "CFArray countOfValue takes CFRange" {
   let s = need(@CoreFoundation.cf_string_from_utf8(b"x"), "s")
   let arr = need(
-    @CoreFoundation.cf_array_create_mutable(
-      @CoreFoundation.cf_null(),
-      0L,
-      @Objc2Runtime.Ptr::null(),
-    ),
+    @CoreFoundation.cf_array_create_mutable(0L, @Objc2Runtime.Ptr::null()),
     "arr",
   )
   @CoreFoundation.cf_array_append_value(arr.raw(), s.raw())
@@ -110,7 +104,6 @@ test "CFDictionary mutable set get" {
   let other = need(@CoreFoundation.cf_string_from_utf8(b"x"), "x")
   let dict = need(
     @CoreFoundation.cf_dictionary_create_mutable(
-      @CoreFoundation.cf_null(),
       0L,
       @Objc2Runtime.Ptr::null(),
       @Objc2Runtime.Ptr::null(),
@@ -133,17 +126,14 @@ test "CFDictionary mutable set get" {
 
 ///|
 test "CFDate create compare" {
-  let alloc = @CoreFoundation.cf_null()
   let now = need(
     @CoreFoundation.cf_date_create(
-      alloc,
       @CoreFoundation.cf_absolute_time_get_current(),
     ),
     "now",
   )
   let past = need(
     @CoreFoundation.cf_date_create(
-      alloc,
       @CoreFoundation.cf_date_get_absolute_time(now.raw()) - 1.0,
     ),
     "past",
@@ -225,15 +215,11 @@ test "CFError new" {
 
 ///|
 test "CFUUID create string roundtrip" {
-  let alloc = @CoreFoundation.cf_null()
-  let uuid = need(@CoreFoundation.cfuuid_create(alloc), "uuid")
-  let s = need(@CoreFoundation.cfuuid_create_string(alloc, uuid.raw()), "s")
-  let again = need(
-    @CoreFoundation.cfuuid_create_from_string(alloc, s.raw()),
-    "again",
-  )
+  let uuid = need(@CoreFoundation.cfuuid_create(), "uuid")
+  let s = need(@CoreFoundation.cfuuid_create_string(uuid.raw()), "s")
+  let again = need(@CoreFoundation.cfuuid_create_from_string(s.raw()), "again")
   assert_true(uuid == again)
-  let other = need(@CoreFoundation.cfuuid_create(alloc), "other")
+  let other = need(@CoreFoundation.cfuuid_create(), "other")
   assert_false(uuid == other)
 }
 
@@ -384,8 +370,7 @@ test "CFDataGetBytePtr returns Ptr and CFStringGetCStringPtr safely wraps const 
 
 ///|
 test "CFStreamCreateBoundPair: two out-params as a tuple, bytes round-trip" {
-  let alloc = @CoreFoundation.cf_null()
-  let (rd_opt, wr_opt) = @CoreFoundation.cf_stream_create_bound_pair(alloc, 64L)
+  let (rd_opt, wr_opt) = @CoreFoundation.cf_stream_create_bound_pair(64L)
   let rd = need(rd_opt, "read stream")
   let wr = need(wr_opt, "write stream")
   assert_eq(

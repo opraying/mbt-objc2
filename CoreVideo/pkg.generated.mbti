@@ -254,19 +254,19 @@ pub fn cv_iosurface_plane_size(@Objc2Runtime.CFType, Int64) -> (Int64, Int64)
 
 pub fn cv_is_compressed_pixel_format_available(UInt32) -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] cv_metal_buffer_cache_create(S, @CoreFoundation.CFDictionary?, @Metal.MTLDevice) -> @Objc2Runtime.CFRetained[CVMetalBufferCache]? raise
+pub fn cv_metal_buffer_cache_create(allocator? : @CoreFoundation.CFAllocator, @CoreFoundation.CFDictionary?, @Metal.MTLDevice) -> @Objc2Runtime.CFRetained[CVMetalBufferCache]? raise
 
 pub fn cv_metal_buffer_cache_create_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] cv_metal_buffer_cache_create_buffer_from_image(S, CVMetalBufferCache, CVImageBuffer) -> @Objc2Runtime.CFRetained[CVMetalBuffer]? raise
+pub fn cv_metal_buffer_cache_create_buffer_from_image(allocator? : @CoreFoundation.CFAllocator, CVMetalBufferCache, CVImageBuffer) -> @Objc2Runtime.CFRetained[CVMetalBuffer]? raise
 
 pub fn cv_metal_buffer_cache_create_buffer_from_image_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] cv_metal_buffer_cache_create_buffer_from_image_status(S, CVMetalBufferCache, CVImageBuffer) -> (Int32, @Objc2Runtime.CFRetained[CVMetalBuffer]?) raise @Objc2Runtime.CocoaError
+pub fn cv_metal_buffer_cache_create_buffer_from_image_status(allocator? : @CoreFoundation.CFAllocator, CVMetalBufferCache, CVImageBuffer) -> (Int32, @Objc2Runtime.CFRetained[CVMetalBuffer]?) raise @Objc2Runtime.CocoaError
 
 pub fn cv_metal_buffer_cache_create_buffer_from_image_status_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] cv_metal_buffer_cache_create_status(S, @CoreFoundation.CFDictionary?, @Metal.MTLDevice) -> (Int32, @Objc2Runtime.CFRetained[CVMetalBufferCache]?) raise @Objc2Runtime.CocoaError
+pub fn cv_metal_buffer_cache_create_status(allocator? : @CoreFoundation.CFAllocator, @CoreFoundation.CFDictionary?, @Metal.MTLDevice) -> (Int32, @Objc2Runtime.CFRetained[CVMetalBufferCache]?) raise @Objc2Runtime.CocoaError
 
 pub fn cv_metal_buffer_cache_create_status_available() -> Bool
 
@@ -288,19 +288,19 @@ pub fn cv_metal_buffer_get_type_id_available() -> Bool
 
 pub fn cv_metal_texture(@Objc2Runtime.CFType) -> @Objc2Runtime.Object?
 
-pub fn[S : @Objc2Runtime.IsCFType] cv_metal_texture_cache_create(S, @CoreFoundation.CFDictionary?, @Metal.MTLDevice, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CVMetalTextureCache]? raise
+pub fn cv_metal_texture_cache_create(allocator? : @CoreFoundation.CFAllocator, @CoreFoundation.CFDictionary?, @Metal.MTLDevice, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CVMetalTextureCache]? raise
 
 pub fn cv_metal_texture_cache_create_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] cv_metal_texture_cache_create_status(S, @CoreFoundation.CFDictionary?, @Metal.MTLDevice, @CoreFoundation.CFDictionary?) -> (Int32, @Objc2Runtime.CFRetained[CVMetalTextureCache]?) raise @Objc2Runtime.CocoaError
+pub fn cv_metal_texture_cache_create_status(allocator? : @CoreFoundation.CFAllocator, @CoreFoundation.CFDictionary?, @Metal.MTLDevice, @CoreFoundation.CFDictionary?) -> (Int32, @Objc2Runtime.CFRetained[CVMetalTextureCache]?) raise @Objc2Runtime.CocoaError
 
 pub fn cv_metal_texture_cache_create_status_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] cv_metal_texture_cache_create_texture_from_image(S, CVMetalTextureCache, CVImageBuffer, @CoreFoundation.CFDictionary?, @Metal.MTLPixelFormat, UInt64, UInt64, UInt64) -> @Objc2Runtime.CFRetained[CVMetalTexture]? raise
+pub fn cv_metal_texture_cache_create_texture_from_image(allocator? : @CoreFoundation.CFAllocator, CVMetalTextureCache, CVImageBuffer, @CoreFoundation.CFDictionary?, @Metal.MTLPixelFormat, UInt64, UInt64, UInt64) -> @Objc2Runtime.CFRetained[CVMetalTexture]? raise
 
 pub fn cv_metal_texture_cache_create_texture_from_image_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] cv_metal_texture_cache_create_texture_from_image_status(S, CVMetalTextureCache, CVImageBuffer, @CoreFoundation.CFDictionary?, @Metal.MTLPixelFormat, UInt64, UInt64, UInt64) -> (Int32, @Objc2Runtime.CFRetained[CVMetalTexture]?) raise @Objc2Runtime.CocoaError
+pub fn cv_metal_texture_cache_create_texture_from_image_status(allocator? : @CoreFoundation.CFAllocator, CVMetalTextureCache, CVImageBuffer, @CoreFoundation.CFDictionary?, @Metal.MTLPixelFormat, UInt64, UInt64, UInt64) -> (Int32, @Objc2Runtime.CFRetained[CVMetalTexture]?) raise @Objc2Runtime.CocoaError
 
 pub fn cv_metal_texture_cache_create_texture_from_image_status_available() -> Bool
 
@@ -330,11 +330,11 @@ pub fn cv_open_gl_buffer_attach_status(CVOpenGLBuffer, @OpenGL.CGLContextObj, UI
 
 pub fn cv_open_gl_buffer_attach_status_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] cv_open_gl_buffer_create(S, UInt64, UInt64, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CVOpenGLBuffer]? raise
+pub fn cv_open_gl_buffer_create(allocator? : @CoreFoundation.CFAllocator, UInt64, UInt64, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CVOpenGLBuffer]? raise
 
 pub fn cv_open_gl_buffer_create_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] cv_open_gl_buffer_create_status(S, UInt64, UInt64, @CoreFoundation.CFDictionary?) -> (Int32, @Objc2Runtime.CFRetained[CVOpenGLBuffer]?) raise @Objc2Runtime.CocoaError
+pub fn cv_open_gl_buffer_create_status(allocator? : @CoreFoundation.CFAllocator, UInt64, UInt64, @CoreFoundation.CFDictionary?) -> (Int32, @Objc2Runtime.CFRetained[CVOpenGLBuffer]?) raise @Objc2Runtime.CocoaError
 
 pub fn cv_open_gl_buffer_create_status_available() -> Bool
 
@@ -346,19 +346,19 @@ pub fn cv_open_gl_buffer_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError
 
 pub fn cv_open_gl_buffer_get_type_id_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] cv_open_gl_buffer_pool_create(S, @CoreFoundation.CFDictionary?, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CVOpenGLBufferPool]? raise
+pub fn cv_open_gl_buffer_pool_create(allocator? : @CoreFoundation.CFAllocator, @CoreFoundation.CFDictionary?, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CVOpenGLBufferPool]? raise
 
 pub fn cv_open_gl_buffer_pool_create_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] cv_open_gl_buffer_pool_create_open_gl_buffer(S, CVOpenGLBufferPool) -> @Objc2Runtime.CFRetained[CVOpenGLBuffer]? raise
+pub fn cv_open_gl_buffer_pool_create_open_gl_buffer(allocator? : @CoreFoundation.CFAllocator, CVOpenGLBufferPool) -> @Objc2Runtime.CFRetained[CVOpenGLBuffer]? raise
 
 pub fn cv_open_gl_buffer_pool_create_open_gl_buffer_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] cv_open_gl_buffer_pool_create_open_gl_buffer_status(S, CVOpenGLBufferPool) -> (Int32, @Objc2Runtime.CFRetained[CVOpenGLBuffer]?) raise @Objc2Runtime.CocoaError
+pub fn cv_open_gl_buffer_pool_create_open_gl_buffer_status(allocator? : @CoreFoundation.CFAllocator, CVOpenGLBufferPool) -> (Int32, @Objc2Runtime.CFRetained[CVOpenGLBuffer]?) raise @Objc2Runtime.CocoaError
 
 pub fn cv_open_gl_buffer_pool_create_open_gl_buffer_status_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] cv_open_gl_buffer_pool_create_status(S, @CoreFoundation.CFDictionary?, @CoreFoundation.CFDictionary?) -> (Int32, @Objc2Runtime.CFRetained[CVOpenGLBufferPool]?) raise @Objc2Runtime.CocoaError
+pub fn cv_open_gl_buffer_pool_create_status(allocator? : @CoreFoundation.CFAllocator, @CoreFoundation.CFDictionary?, @CoreFoundation.CFDictionary?) -> (Int32, @Objc2Runtime.CFRetained[CVOpenGLBufferPool]?) raise @Objc2Runtime.CocoaError
 
 pub fn cv_open_gl_buffer_pool_create_status_available() -> Bool
 
@@ -382,19 +382,19 @@ pub fn cv_open_gl_buffer_retain(CVOpenGLBuffer?) -> CVOpenGLBuffer raise @Objc2R
 
 pub fn cv_open_gl_buffer_retain_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] cv_open_gl_texture_cache_create(S, @CoreFoundation.CFDictionary?, @OpenGL.CGLContextObj, @OpenGL.CGLPixelFormatObj, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CVOpenGLTextureCache]? raise
+pub fn cv_open_gl_texture_cache_create(allocator? : @CoreFoundation.CFAllocator, @CoreFoundation.CFDictionary?, @OpenGL.CGLContextObj, @OpenGL.CGLPixelFormatObj, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CVOpenGLTextureCache]? raise
 
 pub fn cv_open_gl_texture_cache_create_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] cv_open_gl_texture_cache_create_status(S, @CoreFoundation.CFDictionary?, @OpenGL.CGLContextObj, @OpenGL.CGLPixelFormatObj, @CoreFoundation.CFDictionary?) -> (Int32, @Objc2Runtime.CFRetained[CVOpenGLTextureCache]?) raise @Objc2Runtime.CocoaError
+pub fn cv_open_gl_texture_cache_create_status(allocator? : @CoreFoundation.CFAllocator, @CoreFoundation.CFDictionary?, @OpenGL.CGLContextObj, @OpenGL.CGLPixelFormatObj, @CoreFoundation.CFDictionary?) -> (Int32, @Objc2Runtime.CFRetained[CVOpenGLTextureCache]?) raise @Objc2Runtime.CocoaError
 
 pub fn cv_open_gl_texture_cache_create_status_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] cv_open_gl_texture_cache_create_texture_from_image(S, CVOpenGLTextureCache, CVImageBuffer, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CVOpenGLTexture]? raise
+pub fn cv_open_gl_texture_cache_create_texture_from_image(allocator? : @CoreFoundation.CFAllocator, CVOpenGLTextureCache, CVImageBuffer, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CVOpenGLTexture]? raise
 
 pub fn cv_open_gl_texture_cache_create_texture_from_image_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] cv_open_gl_texture_cache_create_texture_from_image_status(S, CVOpenGLTextureCache, CVImageBuffer, @CoreFoundation.CFDictionary?) -> (Int32, @Objc2Runtime.CFRetained[CVOpenGLTexture]?) raise @Objc2Runtime.CocoaError
+pub fn cv_open_gl_texture_cache_create_texture_from_image_status(allocator? : @CoreFoundation.CFAllocator, CVOpenGLTextureCache, CVImageBuffer, @CoreFoundation.CFDictionary?) -> (Int32, @Objc2Runtime.CFRetained[CVOpenGLTexture]?) raise @Objc2Runtime.CocoaError
 
 pub fn cv_open_gl_texture_cache_create_texture_from_image_status_available() -> Bool
 
@@ -428,19 +428,19 @@ pub fn cv_open_gl_texture_retain(CVOpenGLTexture?) -> CVOpenGLTexture raise @Obj
 
 pub fn cv_open_gl_texture_retain_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] cv_open_gles_texture_cache_create(S, @CoreFoundation.CFDictionary?, @OpenGLES.EAGLContext, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CVOpenGLESTextureCache]? raise
+pub fn cv_open_gles_texture_cache_create(allocator? : @CoreFoundation.CFAllocator, @CoreFoundation.CFDictionary?, @OpenGLES.EAGLContext, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CVOpenGLESTextureCache]? raise
 
 pub fn cv_open_gles_texture_cache_create_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] cv_open_gles_texture_cache_create_status(S, @CoreFoundation.CFDictionary?, @OpenGLES.EAGLContext, @CoreFoundation.CFDictionary?) -> (Int32, @Objc2Runtime.CFRetained[CVOpenGLESTextureCache]?) raise @Objc2Runtime.CocoaError
+pub fn cv_open_gles_texture_cache_create_status(allocator? : @CoreFoundation.CFAllocator, @CoreFoundation.CFDictionary?, @OpenGLES.EAGLContext, @CoreFoundation.CFDictionary?) -> (Int32, @Objc2Runtime.CFRetained[CVOpenGLESTextureCache]?) raise @Objc2Runtime.CocoaError
 
 pub fn cv_open_gles_texture_cache_create_status_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] cv_open_gles_texture_cache_create_texture_from_image(S, CVOpenGLESTextureCache, CVImageBuffer, @CoreFoundation.CFDictionary?, UInt32, Int32, Int32, Int32, UInt32, UInt32, UInt64) -> @Objc2Runtime.CFRetained[CVOpenGLESTexture]? raise
+pub fn cv_open_gles_texture_cache_create_texture_from_image(allocator? : @CoreFoundation.CFAllocator, CVOpenGLESTextureCache, CVImageBuffer, @CoreFoundation.CFDictionary?, UInt32, Int32, Int32, Int32, UInt32, UInt32, UInt64) -> @Objc2Runtime.CFRetained[CVOpenGLESTexture]? raise
 
 pub fn cv_open_gles_texture_cache_create_texture_from_image_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] cv_open_gles_texture_cache_create_texture_from_image_status(S, CVOpenGLESTextureCache, CVImageBuffer, @CoreFoundation.CFDictionary?, UInt32, Int32, Int32, Int32, UInt32, UInt32, UInt64) -> (Int32, @Objc2Runtime.CFRetained[CVOpenGLESTexture]?) raise @Objc2Runtime.CocoaError
+pub fn cv_open_gles_texture_cache_create_texture_from_image_status(allocator? : @CoreFoundation.CFAllocator, CVOpenGLESTextureCache, CVImageBuffer, @CoreFoundation.CFDictionary?, UInt32, Int32, Int32, Int32, UInt32, UInt32, UInt64) -> (Int32, @Objc2Runtime.CFRetained[CVOpenGLESTexture]?) raise @Objc2Runtime.CocoaError
 
 pub fn cv_open_gles_texture_cache_create_texture_from_image_status_available() -> Bool
 
@@ -472,27 +472,27 @@ pub fn cv_pixel_buffer_bgra8(Int32, Int32) -> @Objc2Runtime.CFRetained[CVPixelBu
 
 pub fn cv_pixel_buffer_copy_creation_attributes(CVPixelBuffer) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]?
 
-pub fn[S : @Objc2Runtime.IsCFType] cv_pixel_buffer_create(S, UInt64, UInt64, UInt32, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CVPixelBuffer]? raise @Objc2Runtime.StatusError
+pub fn cv_pixel_buffer_create(allocator? : @CoreFoundation.CFAllocator, UInt64, UInt64, UInt32, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CVPixelBuffer]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType] cv_pixel_buffer_create_resolved_attributes_dictionary(S, @CoreFoundation.CFArray?) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.StatusError
+pub fn cv_pixel_buffer_create_resolved_attributes_dictionary(allocator? : @CoreFoundation.CFAllocator, @CoreFoundation.CFArray?) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType] cv_pixel_buffer_create_resolved_attributes_dictionary_status(S, @CoreFoundation.CFArray?) -> (Int32, @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]?)
+pub fn cv_pixel_buffer_create_resolved_attributes_dictionary_status(allocator? : @CoreFoundation.CFAllocator, @CoreFoundation.CFArray?) -> (Int32, @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]?)
 
-pub fn[S : @Objc2Runtime.IsCFType] cv_pixel_buffer_create_status(S, UInt64, UInt64, UInt32, @CoreFoundation.CFDictionary?) -> (Int32, @Objc2Runtime.CFRetained[CVPixelBuffer]?)
+pub fn cv_pixel_buffer_create_status(allocator? : @CoreFoundation.CFAllocator, UInt64, UInt64, UInt32, @CoreFoundation.CFDictionary?) -> (Int32, @Objc2Runtime.CFRetained[CVPixelBuffer]?)
 
-pub fn[S : @Objc2Runtime.IsCFType] cv_pixel_buffer_create_with_bytes(S, UInt64, UInt64, UInt32, Bytes, UInt64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CVPixelBuffer]? raise @Objc2Runtime.StatusError
+pub fn cv_pixel_buffer_create_with_bytes(allocator? : @CoreFoundation.CFAllocator, UInt64, UInt64, UInt32, Bytes, UInt64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CVPixelBuffer]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType] cv_pixel_buffer_create_with_bytes_status(S, UInt64, UInt64, UInt32, Bytes, UInt64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @CoreFoundation.CFDictionary?) -> (Int32, @Objc2Runtime.CFRetained[CVPixelBuffer]?)
+pub fn cv_pixel_buffer_create_with_bytes_status(allocator? : @CoreFoundation.CFAllocator, UInt64, UInt64, UInt32, Bytes, UInt64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @CoreFoundation.CFDictionary?) -> (Int32, @Objc2Runtime.CFRetained[CVPixelBuffer]?)
 
-pub fn[S : @Objc2Runtime.IsCFType] cv_pixel_buffer_create_with_io_surface(S, @IOSurface.IOSurface, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CVPixelBuffer]? raise
+pub fn cv_pixel_buffer_create_with_io_surface(allocator? : @CoreFoundation.CFAllocator, @IOSurface.IOSurface, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CVPixelBuffer]? raise
 
 pub fn cv_pixel_buffer_create_with_io_surface_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] cv_pixel_buffer_create_with_io_surface_status(S, @IOSurface.IOSurface, @CoreFoundation.CFDictionary?) -> (Int32, @Objc2Runtime.CFRetained[CVPixelBuffer]?) raise @Objc2Runtime.CocoaError
+pub fn cv_pixel_buffer_create_with_io_surface_status(allocator? : @CoreFoundation.CFAllocator, @IOSurface.IOSurface, @CoreFoundation.CFDictionary?) -> (Int32, @Objc2Runtime.CFRetained[CVPixelBuffer]?) raise @Objc2Runtime.CocoaError
 
 pub fn cv_pixel_buffer_create_with_io_surface_status_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] cv_pixel_buffer_create_with_planar_bytes(S, UInt64, UInt64, UInt32, Bytes, UInt64, UInt64, Bytes, Bytes, Bytes, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @CoreFoundation.CFDictionary?) -> (@Objc2Runtime.Ptr, @Objc2Runtime.CFRetained[CVPixelBuffer]?)
+pub fn cv_pixel_buffer_create_with_planar_bytes(allocator? : @CoreFoundation.CFAllocator, UInt64, UInt64, UInt32, Bytes, UInt64, UInt64, Bytes, Bytes, Bytes, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @CoreFoundation.CFDictionary?) -> (@Objc2Runtime.Ptr, @Objc2Runtime.CFRetained[CVPixelBuffer]?)
 
 pub fn cv_pixel_buffer_fill_extended_pixels(CVPixelBuffer) -> Unit raise @Objc2Runtime.StatusError
 
@@ -538,17 +538,17 @@ pub fn cv_pixel_buffer_lock_base_address(CVPixelBuffer, @Objc2Runtime.Bitflags[C
 
 pub fn cv_pixel_buffer_lock_base_address_status(CVPixelBuffer, @Objc2Runtime.Bitflags[CVPixelBufferLockFlags]) -> Int32
 
-pub fn[S : @Objc2Runtime.IsCFType] cv_pixel_buffer_pool_create(S, @CoreFoundation.CFDictionary?, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CVPixelBufferPool]? raise @Objc2Runtime.StatusError
+pub fn cv_pixel_buffer_pool_create(allocator? : @CoreFoundation.CFAllocator, @CoreFoundation.CFDictionary?, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CVPixelBufferPool]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType] cv_pixel_buffer_pool_create_pixel_buffer(S, CVPixelBufferPool) -> @Objc2Runtime.CFRetained[CVPixelBuffer]? raise @Objc2Runtime.StatusError
+pub fn cv_pixel_buffer_pool_create_pixel_buffer(allocator? : @CoreFoundation.CFAllocator, CVPixelBufferPool) -> @Objc2Runtime.CFRetained[CVPixelBuffer]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType] cv_pixel_buffer_pool_create_pixel_buffer_status(S, CVPixelBufferPool) -> (Int32, @Objc2Runtime.CFRetained[CVPixelBuffer]?)
+pub fn cv_pixel_buffer_pool_create_pixel_buffer_status(allocator? : @CoreFoundation.CFAllocator, CVPixelBufferPool) -> (Int32, @Objc2Runtime.CFRetained[CVPixelBuffer]?)
 
-pub fn[S : @Objc2Runtime.IsCFType] cv_pixel_buffer_pool_create_pixel_buffer_with_aux_attributes(S, CVPixelBufferPool, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CVPixelBuffer]? raise @Objc2Runtime.StatusError
+pub fn cv_pixel_buffer_pool_create_pixel_buffer_with_aux_attributes(allocator? : @CoreFoundation.CFAllocator, CVPixelBufferPool, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CVPixelBuffer]? raise @Objc2Runtime.StatusError
 
-pub fn[S : @Objc2Runtime.IsCFType] cv_pixel_buffer_pool_create_pixel_buffer_with_aux_attributes_status(S, CVPixelBufferPool, @CoreFoundation.CFDictionary?) -> (Int32, @Objc2Runtime.CFRetained[CVPixelBuffer]?)
+pub fn cv_pixel_buffer_pool_create_pixel_buffer_with_aux_attributes_status(allocator? : @CoreFoundation.CFAllocator, CVPixelBufferPool, @CoreFoundation.CFDictionary?) -> (Int32, @Objc2Runtime.CFRetained[CVPixelBuffer]?)
 
-pub fn[S : @Objc2Runtime.IsCFType] cv_pixel_buffer_pool_create_status(S, @CoreFoundation.CFDictionary?, @CoreFoundation.CFDictionary?) -> (Int32, @Objc2Runtime.CFRetained[CVPixelBufferPool]?)
+pub fn cv_pixel_buffer_pool_create_status(allocator? : @CoreFoundation.CFAllocator, @CoreFoundation.CFDictionary?, @CoreFoundation.CFDictionary?) -> (Int32, @Objc2Runtime.CFRetained[CVPixelBufferPool]?)
 
 pub fn cv_pixel_buffer_pool_flush(CVPixelBufferPool, @Objc2Runtime.Bitflags[CVPixelBufferPoolFlushFlags]) -> Unit
 
@@ -568,9 +568,9 @@ pub fn cv_pixel_buffer_unlock_base_address(CVPixelBuffer, @Objc2Runtime.Bitflags
 
 pub fn cv_pixel_buffer_unlock_base_address_status(CVPixelBuffer, @Objc2Runtime.Bitflags[CVPixelBufferLockFlags]) -> Int32
 
-pub fn[S : @Objc2Runtime.IsCFType] cv_pixel_format_description_array_create_with_all_pixel_format_types(S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]?
+pub fn cv_pixel_format_description_array_create_with_all_pixel_format_types(allocator? : @CoreFoundation.CFAllocator) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]?
 
-pub fn[S : @Objc2Runtime.IsCFType] cv_pixel_format_description_create_with_pixel_format_type(S, UInt32) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]?
+pub fn cv_pixel_format_description_create_with_pixel_format_type(allocator? : @CoreFoundation.CFAllocator, UInt32) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]?
 
 pub fn[S : @CoreFoundation.AsCFDictionary] cv_pixel_format_description_register_description_with_pixel_format_type(S, UInt32) -> Unit
 

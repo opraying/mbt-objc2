@@ -8413,7 +8413,7 @@ pub fn retain_sectrustedapplication(SecTrustedApplication) -> @Objc2Runtime.CFRe
 
 pub fn retain_sslcontext(SSLContext) -> @Objc2Runtime.CFRetained[SSLContext]?
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] sec_access_control_create_with_flags(S, S2, @Objc2Runtime.Bitflags[SecAccessControlCreateFlags]) -> @Objc2Runtime.CFRetained[SecAccessControl]? raise @Objc2Runtime.CocoaError
+pub fn[S : @Objc2Runtime.IsCFType] sec_access_control_create_with_flags(allocator? : @CoreFoundation.CFAllocator, S, @Objc2Runtime.Bitflags[SecAccessControlCreateFlags]) -> @Objc2Runtime.CFRetained[SecAccessControl]? raise @Objc2Runtime.CocoaError
 
 pub fn sec_access_control_get_type_id() -> UInt64
 
@@ -8585,7 +8585,7 @@ pub fn sec_certificate_copy_email_addresses_status(SecCertificate) -> (Int32, @O
 
 pub fn sec_certificate_copy_key(SecCertificate) -> @Objc2Runtime.CFRetained[SecKey]?
 
-pub fn[S : @Objc2Runtime.IsCFType] sec_certificate_copy_long_description(S, SecCertificate) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError
+pub fn sec_certificate_copy_long_description(allocator? : @CoreFoundation.CFAllocator, SecCertificate) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError
 
 pub fn sec_certificate_copy_long_description_available() -> Bool
 
@@ -8625,7 +8625,7 @@ pub fn sec_certificate_copy_ref(@Objc2Runtime.Object) -> @Objc2Runtime.CFRetaine
 
 pub fn sec_certificate_copy_serial_number_data(SecCertificate) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise @Objc2Runtime.CocoaError
 
-pub fn[S : @Objc2Runtime.IsCFType] sec_certificate_copy_short_description(S, SecCertificate) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError
+pub fn sec_certificate_copy_short_description(allocator? : @CoreFoundation.CFAllocator, SecCertificate) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError
 
 pub fn sec_certificate_copy_short_description_available() -> Bool
 
@@ -8645,7 +8645,7 @@ pub fn sec_certificate_create_from_data_status(@Objc2Runtime.Ptr, UInt32, CSSM_C
 
 pub fn sec_certificate_create_from_data_status_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @CoreFoundation.AsCFData] sec_certificate_create_with_data(S, S2) -> @Objc2Runtime.CFRetained[SecCertificate]?
+pub fn[S : @CoreFoundation.AsCFData] sec_certificate_create_with_data(allocator? : @CoreFoundation.CFAllocator, S) -> @Objc2Runtime.CFRetained[SecCertificate]?
 
 pub fn sec_certificate_get_algorithm_id(SecCertificate, @Objc2Runtime.Ptr) -> Unit raise
 
@@ -8921,7 +8921,7 @@ pub fn[S : @CoreFoundation.AsCFString] sec_identity_copy_system_identity(S) -> (
 
 pub fn sec_identity_copy_system_identity_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] sec_identity_create(S, SecCertificate, SecKey) -> @Objc2Runtime.CFRetained[SecIdentity]?
+pub fn sec_identity_create(allocator? : @CoreFoundation.CFAllocator, SecCertificate, SecKey) -> @Objc2Runtime.CFRetained[SecIdentity]?
 
 pub fn sec_identity_create_2(SecIdentity) -> @Objc2Runtime.Object?
 
@@ -9047,7 +9047,7 @@ pub fn sec_key_decrypt_status(SecKey, @Objc2Runtime.Bitflags[SecPadding], Bytes,
 
 pub fn sec_key_decrypt_status_available() -> Bool
 
-pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFDictionary] sec_key_derive_from_password(S, S2) -> SecKey raise @Objc2Runtime.CocoaError
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFDictionary] sec_key_derive_from_password(S, S2) -> @Objc2Runtime.CFRetained[SecKey]? raise @Objc2Runtime.CocoaError
 
 pub fn sec_key_derive_from_password_available() -> Bool
 
@@ -9069,7 +9069,7 @@ pub fn sec_key_generate_status(SecKeychain?, UInt32, UInt32, UInt64, CSSM_KEYUSE
 
 pub fn sec_key_generate_status_available() -> Bool
 
-pub fn[S : @CoreFoundation.AsCFDictionary] sec_key_generate_symmetric(S) -> SecKey raise @Objc2Runtime.CocoaError
+pub fn[S : @CoreFoundation.AsCFDictionary] sec_key_generate_symmetric(S) -> @Objc2Runtime.CFRetained[SecKey]? raise @Objc2Runtime.CocoaError
 
 pub fn sec_key_generate_symmetric_available() -> Bool
 
@@ -9827,7 +9827,7 @@ pub fn[S : @CoreFoundation.AsCFArray] sec_task_copy_values_for_entitlements(SecT
 
 pub fn sec_task_copy_values_for_entitlements_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] sec_task_create_from_self(S) -> @Objc2Runtime.CFRetained[SecTask]? raise @Objc2Runtime.CocoaError
+pub fn sec_task_create_from_self(allocator? : @CoreFoundation.CFAllocator) -> @Objc2Runtime.CFRetained[SecTask]? raise @Objc2Runtime.CocoaError
 
 pub fn sec_task_create_from_self_available() -> Bool
 
@@ -9871,7 +9871,7 @@ pub fn sec_transform_custom_set_attribute(SecTransformImplementation, SecTransfo
 
 pub fn sec_transform_custom_set_attribute_available() -> Bool
 
-pub fn sec_transform_execute(SecTransform) -> @Objc2Runtime.CFType raise @Objc2Runtime.CocoaError
+pub fn sec_transform_execute(SecTransform) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]? raise @Objc2Runtime.CocoaError
 
 pub fn sec_transform_execute_available() -> Bool
 
@@ -10255,7 +10255,7 @@ pub fn ssl_copy_trusted_roots_status(SSLContext) -> (Int32, @Objc2Runtime.CFReta
 
 pub fn ssl_copy_trusted_roots_status_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] ssl_create_context(S, SSLProtocolSide, SSLConnectionType) -> @Objc2Runtime.CFRetained[SSLContext]? raise @Objc2Runtime.CocoaError
+pub fn ssl_create_context(allocator? : @CoreFoundation.CFAllocator, SSLProtocolSide, SSLConnectionType) -> @Objc2Runtime.CFRetained[SSLContext]? raise @Objc2Runtime.CocoaError
 
 pub fn ssl_create_context_available() -> Bool
 
@@ -12256,7 +12256,7 @@ pub fn[S : @CoreFoundation.AsCFString] SecTransform::attribute(Self, S) -> @Objc
 pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] SecTransform::connect_transforms(Self, S, Self, S2, SecGroupTransform) -> SecGroupTransform raise @Objc2Runtime.CocoaError
 pub fn SecTransform::copy_external_representation(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError
 pub fn SecTransform::equal(Self, Self) -> Bool
-pub fn SecTransform::execute(Self) -> @Objc2Runtime.CFType raise @Objc2Runtime.CocoaError
+pub fn SecTransform::execute(Self) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]? raise @Objc2Runtime.CocoaError
 pub fn SecTransform::from_cftype(@Objc2Runtime.CFType) -> Self
 pub fn SecTransform::from_ptr(@Objc2Runtime.Ptr) -> Self
 pub fn SecTransform::not_equal(Self, Self) -> Bool

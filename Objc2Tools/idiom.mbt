@@ -661,7 +661,7 @@ pub fn add_cf_receiver_methods(
       text.contains("pub fn \{h.name[:h.name.length() - 7]}(") {
       continue
     }
-    let (_, p0_ty) = match split_param(h.params[0]) {
+    let (p0_name, p0_ty) = match split_param(h.params[0]) {
       None => continue
       Some(x) => x
     }
@@ -700,6 +700,12 @@ pub fn add_cf_receiver_methods(
         // `name~ : T` (labelled) forwards as `name~`.
         Some((n, _)) if n.has_suffix("~") &&
           is_plain_ident(n[:n.length() - 1].to_owned()) => names.push(n)
+        // `name? : T` (optional labelled) forwards as `name?=name`.
+        Some((n, _)) if n.has_suffix("?") &&
+          is_plain_ident(n[:n.length() - 1].to_owned()) => {
+          let base = n[:n.length() - 1].to_owned()
+          names.push("\{base}?=\{base}")
+        }
         _ => ok = false
       }
     }
@@ -726,7 +732,14 @@ pub fn add_cf_receiver_methods(
       continue
     }
     taken.set("\{ty}::\{meth}", true)
-    let self_arg = if nullable { "Some(self)" } else { "self" }
+    let self_arg = if p0_name.has_suffix("?") {
+      let base = p0_name[:p0_name.length() - 1].to_owned()
+      "\{base}=self"
+    } else if nullable {
+      "Some(self)"
+    } else {
+      "self"
+    }
     let params = ["self : \{bare}"]
     for p in h.params[1:] {
       params.push(p)

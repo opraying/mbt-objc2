@@ -6,12 +6,12 @@
 #   scripts/api-snapshot.sh save [DIR]   # copy current .mbti files to DIR
 #   scripts/api-snapshot.sh diff [DIR]   # report removed (breaking) / added lines
 #
-# DIR defaults to /Users/kee/Workspace/mbt-platforms/api-baselines/objc2/0.1.0. For a release, save after
+# DIR defaults to /Users/kee/Workspace/mbt-platforms/api-baselines/objc2/0.2.0. For a release, save after
 # `./scripts/objc2-build.sh check`; before the next release run `diff` against it.
 # Exit 1 when any line was removed or changed (a breaking change), 0 when only additions.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-cmd="${1:-}"; dir="${2:-${OBJC2_API_BASELINE:-/Users/kee/Workspace/mbt-platforms/api-baselines/objc2/0.1.0}}"
+cmd="${1:-}"; dir="${2:-${OBJC2_API_BASELINE:-/Users/kee/Workspace/mbt-platforms/api-baselines/objc2/0.2.0}}"
 pkgs() {
   for f in */pkg.generated.mbti; do
     local p="${f%%/*}"

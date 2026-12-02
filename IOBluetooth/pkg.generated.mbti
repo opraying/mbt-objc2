@@ -4423,7 +4423,7 @@ pub fn obex_create_v_event(Bytes, UInt32, Bytes, UInt32, Bytes, UInt32, Bytes, U
 
 pub fn obex_create_v_event_available() -> Bool
 
-pub fn obex_get_headers(Bytes, UInt64) -> @CoreFoundation.CFDictionary raise @Objc2Runtime.CocoaError
+pub fn obex_get_headers(Bytes, UInt64) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError
 
 pub fn obex_get_headers_available() -> Bool
 

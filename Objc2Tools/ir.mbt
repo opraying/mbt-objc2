@@ -32,6 +32,8 @@ pub struct FnIr {
   framework : String
   return_ty : TypeIr
   args : Array[ArgIr]
+  returns_retained : Bool
+  returns_not_retained : Bool
 }
 
 ///|
@@ -732,7 +734,24 @@ fn function_from_json(json : Json) -> Result[FnIr, String] {
         Some(String(s)) => s
         Some(_) => return Err("bad framework")
       }
-      Ok({ name, framework, return_ty, args, })
+      let returns_retained = match obj.get("returns_retained") {
+        None | Some(Null) | Some(False) => false
+        Some(True) => true
+        Some(_) => return Err("bad returns_retained")
+      }
+      let returns_not_retained = match obj.get("returns_not_retained") {
+        None | Some(Null) | Some(False) => false
+        Some(True) => true
+        Some(_) => return Err("bad returns_not_retained")
+      }
+      Ok({
+        name,
+        framework,
+        return_ty,
+        args,
+        returns_retained,
+        returns_not_retained,
+      })
     }
   }
 }

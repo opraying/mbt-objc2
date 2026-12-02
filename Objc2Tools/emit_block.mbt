@@ -655,7 +655,12 @@ fn typed_block_forms(
       }
     } else {
       new_params.push(p)
-      call_args.push(pname)
+      if pname.has_suffix("?") {
+        let base = pname[:pname.length() - 1].to_owned()
+        call_args.push("\{base}?=\{base}")
+      } else {
+        call_args.push(pname)
+      }
     }
   }
   if typed == 0 || bi != blocks.length() {

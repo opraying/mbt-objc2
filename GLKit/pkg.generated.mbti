@@ -136,7 +136,7 @@ pub fn glk_matrix4_invert((Double, Double, Double, Double, Double, Double, Doubl
 
 pub fn glk_matrix4_invert_and_transpose((Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double), Bytes) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double)
 
-pub fn[S : @Objc2Runtime.IsCFType] glk_matrix_stack_create(S) -> @Objc2Runtime.CFRetained[GLKMatrixStack]?
+pub fn glk_matrix_stack_create(allocator? : @CoreFoundation.CFAllocator) -> @Objc2Runtime.CFRetained[GLKMatrixStack]?
 
 pub fn glk_matrix_stack_get_matrix2(GLKMatrixStack) -> (Double, Double, Double, Double)
 

@@ -735,7 +735,7 @@ extern "C" fn objc2_posix_nserror_ffi(
 /// `code`, optionally prefixed with `context` in `localizedDescription`.
 pub fn CocoaError::posix(
   code : Int32,
-  context? : StringView = "",
+  context~ : StringView = "",
 ) -> CocoaError {
   let ctx = if context.length() == 0 {
     b""
