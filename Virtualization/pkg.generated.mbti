@@ -761,6 +761,7 @@ pub fn VZCustomVirtioDeviceConfigurationDelegate::equal(Self, Self) -> Bool
 pub fn VZCustomVirtioDeviceConfigurationDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn VZCustomVirtioDeviceConfigurationDelegate::hash(Self) -> Int32
 pub fn VZCustomVirtioDeviceConfigurationDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn VZCustomVirtioDeviceConfigurationDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn VZCustomVirtioDeviceConfigurationDelegate::not_equal(Self, Self) -> Bool
 pub fn VZCustomVirtioDeviceConfigurationDelegate::on_custom_virtio_configuration(@Objc2Runtime.ClassDecl, (Self, VZCustomVirtioDeviceConfiguration, VZCustomVirtioDevice) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn VZCustomVirtioDeviceConfigurationDelegate::output(Self, &Logger) -> Unit
@@ -798,6 +799,7 @@ pub fn VZCustomVirtioDeviceDelegate::equal(Self, Self) -> Bool
 pub fn VZCustomVirtioDeviceDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn VZCustomVirtioDeviceDelegate::hash(Self) -> Int32
 pub fn VZCustomVirtioDeviceDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn VZCustomVirtioDeviceDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn VZCustomVirtioDeviceDelegate::not_equal(Self, Self) -> Bool
 pub fn VZCustomVirtioDeviceDelegate::on_custom_virtio_device_did_accept_driver_ok(@Objc2Runtime.ClassDecl, (Self, VZCustomVirtioDevice) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn VZCustomVirtioDeviceDelegate::on_custom_virtio_device_save_state_for_restore(@Objc2Runtime.ClassDecl, (Self, VZCustomVirtioDevice) -> @Foundation.NSData?) -> @Objc2Runtime.ClassDecl
@@ -2355,6 +2357,7 @@ pub fn VZGraphicsDisplayObserver::equal(Self, Self) -> Bool
 pub fn VZGraphicsDisplayObserver::from_object(@Objc2Runtime.Object) -> Self
 pub fn VZGraphicsDisplayObserver::hash(Self) -> Int32
 pub fn VZGraphicsDisplayObserver::hash_combine(Self, Hasher) -> Unit
+pub fn VZGraphicsDisplayObserver::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn VZGraphicsDisplayObserver::not_equal(Self, Self) -> Bool
 pub fn VZGraphicsDisplayObserver::on_display_did_begin_reconfiguration(@Objc2Runtime.ClassDecl, (Self, VZGraphicsDisplay) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn VZGraphicsDisplayObserver::on_display_did_end_reconfiguration(@Objc2Runtime.ClassDecl, (Self, VZGraphicsDisplay) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -4297,6 +4300,7 @@ pub fn VZNetworkBlockDeviceStorageDeviceAttachmentDelegate::equal(Self, Self) ->
 pub fn VZNetworkBlockDeviceStorageDeviceAttachmentDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn VZNetworkBlockDeviceStorageDeviceAttachmentDelegate::hash(Self) -> Int32
 pub fn VZNetworkBlockDeviceStorageDeviceAttachmentDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn VZNetworkBlockDeviceStorageDeviceAttachmentDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn VZNetworkBlockDeviceStorageDeviceAttachmentDelegate::not_equal(Self, Self) -> Bool
 pub fn VZNetworkBlockDeviceStorageDeviceAttachmentDelegate::on_attachment_was_connected(@Objc2Runtime.ClassDecl, (Self, VZNetworkBlockDeviceStorageDeviceAttachment) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn VZNetworkBlockDeviceStorageDeviceAttachmentDelegate::on_did_encounter_error(@Objc2Runtime.ClassDecl, (Self, VZNetworkBlockDeviceStorageDeviceAttachment, @Foundation.NSError) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -5223,6 +5227,7 @@ pub fn VZUSBControllerDelegate::equal(Self, Self) -> Bool
 pub fn VZUSBControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn VZUSBControllerDelegate::hash(Self) -> Int32
 pub fn VZUSBControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn VZUSBControllerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn VZUSBControllerDelegate::not_equal(Self, Self) -> Bool
 pub fn VZUSBControllerDelegate::on_usb_passthrough_device_did_disconnect(@Objc2Runtime.ClassDecl, (Self, VZUSBController, VZUSBPassthroughDevice) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn VZUSBControllerDelegate::output(Self, &Logger) -> Unit
@@ -5246,6 +5251,7 @@ pub fn VZUSBDevice::equal(Self, Self) -> Bool
 pub fn VZUSBDevice::from_object(@Objc2Runtime.Object) -> Self
 pub fn VZUSBDevice::hash(Self) -> Int32
 pub fn VZUSBDevice::hash_combine(Self, Hasher) -> Unit
+pub fn VZUSBDevice::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn VZUSBDevice::not_equal(Self, Self) -> Bool
 pub fn VZUSBDevice::on_usb_controller(@Objc2Runtime.ClassDecl, (Self) -> VZUSBController?) -> @Objc2Runtime.ClassDecl
 pub fn VZUSBDevice::on_uuid(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSUUID?) -> @Objc2Runtime.ClassDecl
@@ -5272,6 +5278,7 @@ pub fn VZUSBDeviceConfiguration::equal(Self, Self) -> Bool
 pub fn VZUSBDeviceConfiguration::from_object(@Objc2Runtime.Object) -> Self
 pub fn VZUSBDeviceConfiguration::hash(Self) -> Int32
 pub fn VZUSBDeviceConfiguration::hash_combine(Self, Hasher) -> Unit
+pub fn VZUSBDeviceConfiguration::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn VZUSBDeviceConfiguration::not_equal(Self, Self) -> Bool
 pub fn VZUSBDeviceConfiguration::on_set_uuid(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSUUID) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn VZUSBDeviceConfiguration::on_uuid(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSUUID?) -> @Objc2Runtime.ClassDecl
@@ -5836,6 +5843,7 @@ pub fn VZVirtioConsoleDeviceDelegate::equal(Self, Self) -> Bool
 pub fn VZVirtioConsoleDeviceDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn VZVirtioConsoleDeviceDelegate::hash(Self) -> Int32
 pub fn VZVirtioConsoleDeviceDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn VZVirtioConsoleDeviceDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn VZVirtioConsoleDeviceDelegate::not_equal(Self, Self) -> Bool
 pub fn VZVirtioConsoleDeviceDelegate::on_did_close_port(@Objc2Runtime.ClassDecl, (Self, VZVirtioConsoleDevice, VZVirtioConsolePort) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn VZVirtioConsoleDeviceDelegate::on_did_open_port(@Objc2Runtime.ClassDecl, (Self, VZVirtioConsoleDevice, VZVirtioConsolePort) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -7219,6 +7227,7 @@ pub fn VZVirtioSocketListenerDelegate::equal(Self, Self) -> Bool
 pub fn VZVirtioSocketListenerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn VZVirtioSocketListenerDelegate::hash(Self) -> Int32
 pub fn VZVirtioSocketListenerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn VZVirtioSocketListenerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn VZVirtioSocketListenerDelegate::listener(Self, VZVirtioSocketListener, should_accept_new_connection~ : VZVirtioSocketConnection, from_socket_device~ : VZVirtioSocketDevice) -> Bool
 pub fn VZVirtioSocketListenerDelegate::not_equal(Self, Self) -> Bool
 pub fn VZVirtioSocketListenerDelegate::on_should_accept_new_connection(@Objc2Runtime.ClassDecl, (Self, VZVirtioSocketListener, VZVirtioSocketConnection, VZVirtioSocketDevice) -> Bool) -> @Objc2Runtime.ClassDecl
@@ -7733,6 +7742,7 @@ pub fn VZVirtualMachineDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn VZVirtualMachineDelegate::guest_did_stop_virtual_machine(Self, VZVirtualMachine) -> Unit
 pub fn VZVirtualMachineDelegate::hash(Self) -> Int32
 pub fn VZVirtualMachineDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn VZVirtualMachineDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn VZVirtualMachineDelegate::not_equal(Self, Self) -> Bool
 pub fn VZVirtualMachineDelegate::on_did_stop_with_error(@Objc2Runtime.ClassDecl, (Self, VZVirtualMachine, @Foundation.NSError) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn VZVirtualMachineDelegate::on_guest_did_stop_virtual_machine(@Objc2Runtime.ClassDecl, (Self, VZVirtualMachine) -> Unit) -> @Objc2Runtime.ClassDecl

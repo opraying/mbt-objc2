@@ -332,6 +332,7 @@ pub fn TVApplicationControllerDelegate::equal(Self, Self) -> Bool
 pub fn TVApplicationControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn TVApplicationControllerDelegate::hash(Self) -> Int32
 pub fn TVApplicationControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn TVApplicationControllerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn TVApplicationControllerDelegate::not_equal(Self, Self) -> Bool
 pub fn TVApplicationControllerDelegate::on_app_controller_did_fail_with_error(@Objc2Runtime.ClassDecl, (Self, TVApplicationController, @Foundation.NSError) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn TVApplicationControllerDelegate::on_app_controller_did_finish_launching_with_options(@Objc2Runtime.ClassDecl, (Self, TVApplicationController, @Foundation.NSDictionary?) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -480,6 +481,7 @@ pub fn TVBrowserViewControllerDataSource::equal(Self, Self) -> Bool
 pub fn TVBrowserViewControllerDataSource::from_object(@Objc2Runtime.Object) -> Self
 pub fn TVBrowserViewControllerDataSource::hash(Self) -> Int32
 pub fn TVBrowserViewControllerDataSource::hash_combine(Self, Hasher) -> Unit
+pub fn TVBrowserViewControllerDataSource::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn TVBrowserViewControllerDataSource::not_equal(Self, Self) -> Bool
 pub fn TVBrowserViewControllerDataSource::on_document_view_controller_for_element(@Objc2Runtime.ClassDecl, (Self, TVBrowserViewController, TVViewElement) -> TVDocumentViewController?) -> @Objc2Runtime.ClassDecl
 pub fn TVBrowserViewControllerDataSource::output(Self, &Logger) -> Unit
@@ -503,6 +505,7 @@ pub fn TVBrowserViewControllerDelegate::equal(Self, Self) -> Bool
 pub fn TVBrowserViewControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn TVBrowserViewControllerDelegate::hash(Self) -> Int32
 pub fn TVBrowserViewControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn TVBrowserViewControllerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn TVBrowserViewControllerDelegate::not_equal(Self, Self) -> Bool
 pub fn TVBrowserViewControllerDelegate::on_did_center_on_view_element(@Objc2Runtime.ClassDecl, (Self, TVBrowserViewController, TVViewElement) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn TVBrowserViewControllerDelegate::on_will_center_on_view_element(@Objc2Runtime.ClassDecl, (Self, TVBrowserViewController, TVViewElement) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -686,6 +689,7 @@ pub fn TVDocumentViewControllerDelegate::equal(Self, Self) -> Bool
 pub fn TVDocumentViewControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn TVDocumentViewControllerDelegate::hash(Self) -> Int32
 pub fn TVDocumentViewControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn TVDocumentViewControllerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn TVDocumentViewControllerDelegate::not_equal(Self, Self) -> Bool
 pub fn TVDocumentViewControllerDelegate::on_did_fail_update_with_error(@Objc2Runtime.ClassDecl, (Self, TVDocumentViewController, @Foundation.NSError) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn TVDocumentViewControllerDelegate::on_did_update_with_context(@Objc2Runtime.ClassDecl, (Self, TVDocumentViewController, @Foundation.NSDictionary) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -1090,6 +1094,7 @@ pub fn TVInterfaceCreating::from_object(@Objc2Runtime.Object) -> Self
 pub fn TVInterfaceCreating::hash(Self) -> Int32
 pub fn TVInterfaceCreating::hash_combine(Self, Hasher) -> Unit
 pub fn[S : @Foundation.ToNSString] TVInterfaceCreating::image_for_resource(Self, S) -> @UIKit.UIImage?
+pub fn TVInterfaceCreating::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn TVInterfaceCreating::not_equal(Self, Self) -> Bool
 pub fn TVInterfaceCreating::on_image_for_resource(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSString) -> @UIKit.UIImage?) -> @Objc2Runtime.ClassDecl
 pub fn TVInterfaceCreating::on_player_view_controller_for_player(@Objc2Runtime.ClassDecl, (Self, TVPlayer) -> @UIKit.UIViewController?) -> @Objc2Runtime.ClassDecl
@@ -1306,6 +1311,7 @@ pub fn TVPlaybackEventMarshaling::equal(Self, Self) -> Bool
 pub fn TVPlaybackEventMarshaling::from_object(@Objc2Runtime.Object) -> Self
 pub fn TVPlaybackEventMarshaling::hash(Self) -> Int32
 pub fn TVPlaybackEventMarshaling::hash_combine(Self, Hasher) -> Unit
+pub fn TVPlaybackEventMarshaling::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn TVPlaybackEventMarshaling::not_equal(Self, Self) -> Bool
 pub fn TVPlaybackEventMarshaling::on_process_return_js_value(@Objc2Runtime.ClassDecl, (Self, @JavaScriptCore.JSValue, @JavaScriptCore.JSContext) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn TVPlaybackEventMarshaling::on_properties(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSDictionary?) -> @Objc2Runtime.ClassDecl

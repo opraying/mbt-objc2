@@ -342,6 +342,7 @@ pub fn MEFormatReader::equal(Self, Self) -> Bool
 pub fn MEFormatReader::from_object(@Objc2Runtime.Object) -> Self
 pub fn MEFormatReader::hash(Self) -> Int32
 pub fn MEFormatReader::hash_combine(Self, Hasher) -> Unit
+pub fn MEFormatReader::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MEFormatReader::load_file_info(Self, (MEFileInfo?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
 pub async fn MEFormatReader::load_file_info_async(Self) -> MEFileInfo? raise @Objc2Runtime.CocoaError
 pub fn MEFormatReader::load_file_info_raw(Self, @Objc2Runtime.Block) -> Unit
@@ -379,6 +380,7 @@ pub fn MEFormatReaderExtension::format_reader_with_byte_source(Self, MEByteSourc
 pub fn MEFormatReaderExtension::from_object(@Objc2Runtime.Object) -> Self
 pub fn MEFormatReaderExtension::hash(Self) -> Int32
 pub fn MEFormatReaderExtension::hash_combine(Self, Hasher) -> Unit
+pub fn MEFormatReaderExtension::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MEFormatReaderExtension::init(Self) -> Self
 pub fn MEFormatReaderExtension::not_equal(Self, Self) -> Bool
 pub fn MEFormatReaderExtension::on_format_reader_with_byte_source(@Objc2Runtime.ClassDecl, (Self, MEByteSource, MEFormatReaderInstantiationOptions?, @Objc2Runtime.Ptr) -> MEFormatReader?) -> @Objc2Runtime.ClassDecl
@@ -1161,6 +1163,7 @@ pub fn MERAWProcessor::equal(Self, Self) -> Bool
 pub fn MERAWProcessor::from_object(@Objc2Runtime.Object) -> Self
 pub fn MERAWProcessor::hash(Self) -> Int32
 pub fn MERAWProcessor::hash_combine(Self, Hasher) -> Unit
+pub fn MERAWProcessor::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MERAWProcessor::is_ready_for_more_media_data(Self) -> Bool raise @Objc2Runtime.CocoaError
 pub fn MERAWProcessor::is_ready_for_more_media_data_available() -> Bool
 pub fn MERAWProcessor::metadata_for_sidecar_file(Self) -> @Foundation.NSData raise @Objc2Runtime.CocoaError
@@ -1203,6 +1206,7 @@ pub fn MERAWProcessorExtension::equal(Self, Self) -> Bool
 pub fn MERAWProcessorExtension::from_object(@Objc2Runtime.Object) -> Self
 pub fn MERAWProcessorExtension::hash(Self) -> Int32
 pub fn MERAWProcessorExtension::hash_combine(Self, Hasher) -> Unit
+pub fn MERAWProcessorExtension::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MERAWProcessorExtension::init(Self) -> Self raise @Objc2Runtime.CocoaError
 pub fn MERAWProcessorExtension::init_available() -> Bool
 pub fn MERAWProcessorExtension::not_equal(Self, Self) -> Bool
@@ -1317,6 +1321,7 @@ pub fn MESampleCursor::from_object(@Objc2Runtime.Object) -> Self
 pub fn MESampleCursor::hash(Self) -> Int32
 pub fn MESampleCursor::hash_combine(Self, Hasher) -> Unit
 pub fn MESampleCursor::hevc_dependency_info(Self) -> MEHEVCDependencyInfo
+pub fn MESampleCursor::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MESampleCursor::load_post_decode_processing_metadata(Self, (@Foundation.NSDictionary?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
 pub async fn MESampleCursor::load_post_decode_processing_metadata_async(Self) -> @Foundation.NSDictionary? raise @Objc2Runtime.CocoaError
 pub fn MESampleCursor::load_post_decode_processing_metadata_raw(Self, @Objc2Runtime.Block) -> Unit
@@ -1547,6 +1552,7 @@ pub async fn METrackReader::generate_sample_cursor_at_presentation_time_stamp_as
 pub fn METrackReader::generate_sample_cursor_at_presentation_time_stamp_raw(Self, @CoreMedia.CMTime, @Objc2Runtime.Block) -> Unit
 pub fn METrackReader::hash(Self) -> Int32
 pub fn METrackReader::hash_combine(Self, Hasher) -> Unit
+pub fn METrackReader::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn METrackReader::load_estimated_data_rate(Self, (Double, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
 pub fn METrackReader::load_estimated_data_rate_raw(Self, @Objc2Runtime.Block) -> Unit
 pub fn METrackReader::load_metadata(Self, (@Foundation.NSArray?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
@@ -1592,6 +1598,7 @@ pub fn MEVideoDecoder::equal(Self, Self) -> Bool
 pub fn MEVideoDecoder::from_object(@Objc2Runtime.Object) -> Self
 pub fn MEVideoDecoder::hash(Self) -> Int32
 pub fn MEVideoDecoder::hash_combine(Self, Hasher) -> Unit
+pub fn MEVideoDecoder::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MEVideoDecoder::is_ready_for_more_media_data(Self) -> Bool
 pub fn MEVideoDecoder::not_equal(Self, Self) -> Bool
 pub fn MEVideoDecoder::on_actual_thread_count(@Objc2Runtime.ClassDecl, (Self) -> Int64) -> @Objc2Runtime.ClassDecl
@@ -1632,6 +1639,7 @@ pub fn MEVideoDecoderExtension::equal(Self, Self) -> Bool
 pub fn MEVideoDecoderExtension::from_object(@Objc2Runtime.Object) -> Self
 pub fn MEVideoDecoderExtension::hash(Self) -> Int32
 pub fn MEVideoDecoderExtension::hash_combine(Self, Hasher) -> Unit
+pub fn MEVideoDecoderExtension::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MEVideoDecoderExtension::init(Self) -> Self
 pub fn MEVideoDecoderExtension::not_equal(Self, Self) -> Bool
 pub fn MEVideoDecoderExtension::on_video_decoder_with_codec_type(@Objc2Runtime.ClassDecl, (Self, @CoreMedia.CMVideoCodecType, @CoreMedia.CMVideoFormatDescription, @Foundation.NSDictionary, MEVideoDecoderPixelBufferManager, @Objc2Runtime.Ptr) -> MEVideoDecoder?) -> @Objc2Runtime.ClassDecl

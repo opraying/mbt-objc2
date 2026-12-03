@@ -84,6 +84,7 @@ pub fn QLPreviewItem::equal(Self, Self) -> Bool
 pub fn QLPreviewItem::from_object(@Objc2Runtime.Object) -> Self
 pub fn QLPreviewItem::hash(Self) -> Int32
 pub fn QLPreviewItem::hash_combine(Self, Hasher) -> Unit
+pub fn QLPreviewItem::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn QLPreviewItem::not_equal(Self, Self) -> Bool
 pub fn QLPreviewItem::on_preview_item_display_state(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSObject?) -> @Objc2Runtime.ClassDecl
 pub fn QLPreviewItem::on_preview_item_title(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSString?) -> @Objc2Runtime.ClassDecl
@@ -208,6 +209,7 @@ pub fn QLPreviewPanelDataSource::equal(Self, Self) -> Bool
 pub fn QLPreviewPanelDataSource::from_object(@Objc2Runtime.Object) -> Self
 pub fn QLPreviewPanelDataSource::hash(Self) -> Int32
 pub fn QLPreviewPanelDataSource::hash_combine(Self, Hasher) -> Unit
+pub fn QLPreviewPanelDataSource::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn QLPreviewPanelDataSource::not_equal(Self, Self) -> Bool
 pub fn QLPreviewPanelDataSource::number_of_preview_items_in_preview_panel(Self, QLPreviewPanel) -> Int64
 pub fn QLPreviewPanelDataSource::on_number_of_preview_items_in_preview_panel(@Objc2Runtime.ClassDecl, (Self, QLPreviewPanel) -> Int64) -> @Objc2Runtime.ClassDecl
@@ -233,6 +235,7 @@ pub fn QLPreviewPanelDelegate::equal(Self, Self) -> Bool
 pub fn QLPreviewPanelDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn QLPreviewPanelDelegate::hash(Self) -> Int32
 pub fn QLPreviewPanelDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn QLPreviewPanelDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn QLPreviewPanelDelegate::not_equal(Self, Self) -> Bool
 pub fn QLPreviewPanelDelegate::on_handle_event(@Objc2Runtime.ClassDecl, (Self, QLPreviewPanel, @AppKit.NSEvent) -> Bool) -> @Objc2Runtime.ClassDecl
 pub fn QLPreviewPanelDelegate::on_source_frame_on_screen_for_preview_item(@Objc2Runtime.ClassDecl, (Self, QLPreviewPanel, QLPreviewItem) -> @CoreFoundation.CGRect) -> @Objc2Runtime.ClassDecl
@@ -529,6 +532,7 @@ pub fn QLPreviewingController::equal(Self, Self) -> Bool
 pub fn QLPreviewingController::from_object(@Objc2Runtime.Object) -> Self
 pub fn QLPreviewingController::hash(Self) -> Int32
 pub fn QLPreviewingController::hash_combine(Self, Hasher) -> Unit
+pub fn QLPreviewingController::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn QLPreviewingController::not_equal(Self, Self) -> Bool
 pub fn QLPreviewingController::on_prepare_preview_of_file_at_url(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSURL, (@Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn QLPreviewingController::on_prepare_preview_of_searchable_item_with_identifier(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSString, @Foundation.NSString?, (@Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl

@@ -546,6 +546,7 @@ pub fn CPApplicationDelegate::equal(Self, Self) -> Bool
 pub fn CPApplicationDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn CPApplicationDelegate::hash(Self) -> Int32
 pub fn CPApplicationDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn CPApplicationDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn CPApplicationDelegate::not_equal(Self, Self) -> Bool
 pub fn CPApplicationDelegate::on_did_connect_car_interface_controller(@Objc2Runtime.ClassDecl, (Self, @UIKit.UIApplication, CPInterfaceController, CPWindow) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn CPApplicationDelegate::on_did_disconnect_car_interface_controller(@Objc2Runtime.ClassDecl, (Self, @UIKit.UIApplication, CPInterfaceController, CPWindow) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -757,6 +758,7 @@ pub fn CPBarButtonProviding::equal(Self, Self) -> Bool
 pub fn CPBarButtonProviding::from_object(@Objc2Runtime.Object) -> Self
 pub fn CPBarButtonProviding::hash(Self) -> Int32
 pub fn CPBarButtonProviding::hash_combine(Self, Hasher) -> Unit
+pub fn CPBarButtonProviding::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn CPBarButtonProviding::leading_navigation_bar_buttons(Self) -> @Foundation.NSArrayOf[CPBarButton]
 pub fn CPBarButtonProviding::not_equal(Self, Self) -> Bool
 pub fn CPBarButtonProviding::on_back_button(@Objc2Runtime.ClassDecl, (Self) -> CPBarButton?) -> @Objc2Runtime.ClassDecl
@@ -1905,6 +1907,7 @@ pub fn CPInstrumentClusterControllerDelegate::equal(Self, Self) -> Bool
 pub fn CPInstrumentClusterControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn CPInstrumentClusterControllerDelegate::hash(Self) -> Int32
 pub fn CPInstrumentClusterControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn CPInstrumentClusterControllerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn CPInstrumentClusterControllerDelegate::instrument_cluster_controller_did_change_compass_setting(Self, CPInstrumentClusterController, CPInstrumentClusterSetting) -> Unit
 pub fn CPInstrumentClusterControllerDelegate::instrument_cluster_controller_did_change_speed_limit_setting(Self, CPInstrumentClusterController, CPInstrumentClusterSetting) -> Unit
 pub fn CPInstrumentClusterControllerDelegate::instrument_cluster_controller_did_connect_window(Self, @UIKit.UIWindow) -> Unit
@@ -2052,6 +2055,7 @@ pub fn CPInterfaceControllerDelegate::equal(Self, Self) -> Bool
 pub fn CPInterfaceControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn CPInterfaceControllerDelegate::hash(Self) -> Int32
 pub fn CPInterfaceControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn CPInterfaceControllerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn CPInterfaceControllerDelegate::not_equal(Self, Self) -> Bool
 pub fn CPInterfaceControllerDelegate::on_template_did_appear(@Objc2Runtime.ClassDecl, (Self, CPTemplate, Bool) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn CPInterfaceControllerDelegate::on_template_did_disappear(@Objc2Runtime.ClassDecl, (Self, CPTemplate, Bool) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -3272,6 +3276,7 @@ pub fn CPListTemplateDelegate::equal(Self, Self) -> Bool
 pub fn CPListTemplateDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn CPListTemplateDelegate::hash(Self) -> Int32
 pub fn CPListTemplateDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn CPListTemplateDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn CPListTemplateDelegate::list_template(Self, CPListTemplate, did_select_list_item~ : CPListItem, completion_handler~ : () -> Unit) -> Unit
 pub async fn CPListTemplateDelegate::list_template_async(Self, CPListTemplate, did_select_list_item~ : CPListItem) -> Unit raise @Objc2Runtime.CocoaError
 pub fn CPListTemplateDelegate::list_template_raw(Self, CPListTemplate, did_select_list_item~ : CPListItem, completion_handler~ : @Objc2Runtime.Block) -> Unit
@@ -3405,6 +3410,7 @@ pub fn CPListTemplateItem::equal(Self, Self) -> Bool
 pub fn CPListTemplateItem::from_object(@Objc2Runtime.Object) -> Self
 pub fn CPListTemplateItem::hash(Self) -> Int32
 pub fn CPListTemplateItem::hash_combine(Self, Hasher) -> Unit
+pub fn CPListTemplateItem::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn CPListTemplateItem::is_enabled(Self) -> Bool
 pub fn CPListTemplateItem::not_equal(Self, Self) -> Bool
 pub fn CPListTemplateItem::on_is_enabled(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
@@ -3891,6 +3897,7 @@ pub fn CPMapPanelDelegate::equal(Self, Self) -> Bool
 pub fn CPMapPanelDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn CPMapPanelDelegate::hash(Self) -> Int32
 pub fn CPMapPanelDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn CPMapPanelDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn CPMapPanelDelegate::not_equal(Self, Self) -> Bool
 pub fn CPMapPanelDelegate::on_panel_did_hide(@Objc2Runtime.ClassDecl, (Self, CPMapPanel) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn CPMapPanelDelegate::on_panel_did_show(@Objc2Runtime.ClassDecl, (Self, CPMapPanel) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -4194,6 +4201,7 @@ pub fn CPMapTemplateDelegate::equal(Self, Self) -> Bool
 pub fn CPMapTemplateDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn CPMapTemplateDelegate::hash(Self) -> Int32
 pub fn CPMapTemplateDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn CPMapTemplateDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn CPMapTemplateDelegate::map_template_did_begin_pan_gesture(Self, CPMapTemplate) -> Unit
 pub fn CPMapTemplateDelegate::map_template_did_begin_pitch_gesture(Self, CPMapTemplate) -> Unit raise @Objc2Runtime.CocoaError
 pub fn CPMapTemplateDelegate::map_template_did_begin_pitch_gesture_available() -> Bool
@@ -6105,6 +6113,7 @@ pub fn CPNowPlayingTemplateObserver::equal(Self, Self) -> Bool
 pub fn CPNowPlayingTemplateObserver::from_object(@Objc2Runtime.Object) -> Self
 pub fn CPNowPlayingTemplateObserver::hash(Self) -> Int32
 pub fn CPNowPlayingTemplateObserver::hash_combine(Self, Hasher) -> Unit
+pub fn CPNowPlayingTemplateObserver::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn CPNowPlayingTemplateObserver::not_equal(Self, Self) -> Bool
 pub fn CPNowPlayingTemplateObserver::now_playing_template_album_artist_button_tapped(Self, CPNowPlayingTemplate) -> Unit
 pub fn CPNowPlayingTemplateObserver::now_playing_template_up_next_button_tapped(Self, CPNowPlayingTemplate) -> Unit
@@ -6389,6 +6398,7 @@ pub fn CPPlayableItem::equal(Self, Self) -> Bool
 pub fn CPPlayableItem::from_object(@Objc2Runtime.Object) -> Self
 pub fn CPPlayableItem::hash(Self) -> Int32
 pub fn CPPlayableItem::hash_combine(Self, Hasher) -> Unit
+pub fn CPPlayableItem::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn CPPlayableItem::not_equal(Self, Self) -> Bool
 pub fn CPPlayableItem::on_playback_configuration(@Objc2Runtime.ClassDecl, (Self) -> CPPlaybackConfiguration?) -> @Objc2Runtime.ClassDecl
 pub fn CPPlayableItem::on_set_playback_configuration(@Objc2Runtime.ClassDecl, (Self, CPPlaybackConfiguration?) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -6683,6 +6693,7 @@ pub fn CPPointOfInterestTemplateDelegate::equal(Self, Self) -> Bool
 pub fn CPPointOfInterestTemplateDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn CPPointOfInterestTemplateDelegate::hash(Self) -> Int32
 pub fn CPPointOfInterestTemplateDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn CPPointOfInterestTemplateDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn CPPointOfInterestTemplateDelegate::not_equal(Self, Self) -> Bool
 pub fn CPPointOfInterestTemplateDelegate::on_did_select_point_of_interest(@Objc2Runtime.ClassDecl, (Self, CPPointOfInterestTemplate, CPPointOfInterest) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn CPPointOfInterestTemplateDelegate::output(Self, &Logger) -> Unit
@@ -7157,6 +7168,7 @@ pub fn CPSearchTemplateDelegate::equal(Self, Self) -> Bool
 pub fn CPSearchTemplateDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn CPSearchTemplateDelegate::hash(Self) -> Int32
 pub fn CPSearchTemplateDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn CPSearchTemplateDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn CPSearchTemplateDelegate::not_equal(Self, Self) -> Bool
 pub fn CPSearchTemplateDelegate::on_search_template_search_button_pressed(@Objc2Runtime.ClassDecl, (Self, CPSearchTemplate) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn CPSearchTemplateDelegate::on_selected_result(@Objc2Runtime.ClassDecl, (Self, CPSearchTemplate, CPListItem, () -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -7189,6 +7201,7 @@ pub fn CPSelectableListItem::from_object(@Objc2Runtime.Object) -> Self
 pub fn CPSelectableListItem::handler(Self) -> @Objc2Runtime.Block?
 pub fn CPSelectableListItem::hash(Self) -> Int32
 pub fn CPSelectableListItem::hash_combine(Self, Hasher) -> Unit
+pub fn CPSelectableListItem::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn CPSelectableListItem::not_equal(Self, Self) -> Bool
 pub fn CPSelectableListItem::on_set(@Objc2Runtime.ClassDecl, (Self, @Objc2Runtime.Block) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn CPSelectableListItem::output(Self, &Logger) -> Unit
@@ -7264,6 +7277,7 @@ pub fn CPSessionConfigurationDelegate::equal(Self, Self) -> Bool
 pub fn CPSessionConfigurationDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn CPSessionConfigurationDelegate::hash(Self) -> Int32
 pub fn CPSessionConfigurationDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn CPSessionConfigurationDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn CPSessionConfigurationDelegate::not_equal(Self, Self) -> Bool
 pub fn CPSessionConfigurationDelegate::on_content_style_changed(@Objc2Runtime.ClassDecl, (Self, CPSessionConfiguration, @Objc2Runtime.Bitflags[CPContentStyle]) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn CPSessionConfigurationDelegate::on_limited_user_interfaces_changed(@Objc2Runtime.ClassDecl, (Self, CPSessionConfiguration, @Objc2Runtime.Bitflags[CPLimitableUserInterface]) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -7429,6 +7443,7 @@ pub fn CPTabBarTemplateDelegate::equal(Self, Self) -> Bool
 pub fn CPTabBarTemplateDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn CPTabBarTemplateDelegate::hash(Self) -> Int32
 pub fn CPTabBarTemplateDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn CPTabBarTemplateDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn CPTabBarTemplateDelegate::not_equal(Self, Self) -> Bool
 pub fn CPTabBarTemplateDelegate::on_did_select_template(@Objc2Runtime.ClassDecl, (Self, CPTabBarTemplate, CPTemplate) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn CPTabBarTemplateDelegate::output(Self, &Logger) -> Unit
@@ -7573,6 +7588,7 @@ pub fn CPTemplateApplicationDashboardSceneDelegate::equal(Self, Self) -> Bool
 pub fn CPTemplateApplicationDashboardSceneDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn CPTemplateApplicationDashboardSceneDelegate::hash(Self) -> Int32
 pub fn CPTemplateApplicationDashboardSceneDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn CPTemplateApplicationDashboardSceneDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn CPTemplateApplicationDashboardSceneDelegate::not_equal(Self, Self) -> Bool
 pub fn CPTemplateApplicationDashboardSceneDelegate::on_did_connect_dashboard_controller(@Objc2Runtime.ClassDecl, (Self, CPTemplateApplicationDashboardScene, CPDashboardController, @UIKit.UIWindow) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn CPTemplateApplicationDashboardSceneDelegate::on_did_disconnect_dashboard_controller(@Objc2Runtime.ClassDecl, (Self, CPTemplateApplicationDashboardScene, CPDashboardController, @UIKit.UIWindow) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -7661,6 +7677,7 @@ pub fn CPTemplateApplicationInstrumentClusterSceneDelegate::equal(Self, Self) ->
 pub fn CPTemplateApplicationInstrumentClusterSceneDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn CPTemplateApplicationInstrumentClusterSceneDelegate::hash(Self) -> Int32
 pub fn CPTemplateApplicationInstrumentClusterSceneDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn CPTemplateApplicationInstrumentClusterSceneDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn CPTemplateApplicationInstrumentClusterSceneDelegate::not_equal(Self, Self) -> Bool
 pub fn CPTemplateApplicationInstrumentClusterSceneDelegate::on_content_style_did_change(@Objc2Runtime.ClassDecl, (Self, @UIKit.UIUserInterfaceStyle) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn CPTemplateApplicationInstrumentClusterSceneDelegate::on_did_connect_instrument_cluster_controller(@Objc2Runtime.ClassDecl, (Self, CPTemplateApplicationInstrumentClusterScene, CPInstrumentClusterController) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -7751,6 +7768,7 @@ pub fn CPTemplateApplicationSceneDelegate::equal(Self, Self) -> Bool
 pub fn CPTemplateApplicationSceneDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn CPTemplateApplicationSceneDelegate::hash(Self) -> Int32
 pub fn CPTemplateApplicationSceneDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn CPTemplateApplicationSceneDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn CPTemplateApplicationSceneDelegate::not_equal(Self, Self) -> Bool
 pub fn CPTemplateApplicationSceneDelegate::on_content_style_did_change(@Objc2Runtime.ClassDecl, (Self, @UIKit.UIUserInterfaceStyle) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn CPTemplateApplicationSceneDelegate::on_did_connect_interface_controller(@Objc2Runtime.ClassDecl, (Self, CPTemplateApplicationScene, CPInterfaceController) -> Unit) -> @Objc2Runtime.ClassDecl

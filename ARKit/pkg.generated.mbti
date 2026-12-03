@@ -2905,6 +2905,7 @@ pub fn ARAnchorCopying::equal(Self, Self) -> Bool
 pub fn ARAnchorCopying::from_object(@Objc2Runtime.Object) -> Self
 pub fn ARAnchorCopying::hash(Self) -> Int32
 pub fn ARAnchorCopying::hash_combine(Self, Hasher) -> Unit
+pub fn ARAnchorCopying::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn ARAnchorCopying::init_with_anchor(Self, ARAnchor) -> Self
 pub fn ARAnchorCopying::not_equal(Self, Self) -> Bool
 pub fn ARAnchorCopying::output(Self, &Logger) -> Unit
@@ -3408,6 +3409,7 @@ pub fn ARCoachingOverlayViewDelegate::equal(Self, Self) -> Bool
 pub fn ARCoachingOverlayViewDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn ARCoachingOverlayViewDelegate::hash(Self) -> Int32
 pub fn ARCoachingOverlayViewDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn ARCoachingOverlayViewDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn ARCoachingOverlayViewDelegate::not_equal(Self, Self) -> Bool
 pub fn ARCoachingOverlayViewDelegate::on_coaching_overlay_view_did_deactivate(@Objc2Runtime.ClassDecl, (Self, ARCoachingOverlayView) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn ARCoachingOverlayViewDelegate::on_coaching_overlay_view_did_request_session_reset(@Objc2Runtime.ClassDecl, (Self, ARCoachingOverlayView) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -5872,6 +5874,7 @@ pub fn ARSCNViewDelegate::equal(Self, Self) -> Bool
 pub fn ARSCNViewDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn ARSCNViewDelegate::hash(Self) -> Int32
 pub fn ARSCNViewDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn ARSCNViewDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn ARSCNViewDelegate::not_equal(Self, Self) -> Bool
 pub fn ARSCNViewDelegate::on_renderer_did_add_node(@Objc2Runtime.ClassDecl, (Self, @SceneKit.SCNSceneRenderer, @SceneKit.SCNNode, ARAnchor) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn ARSCNViewDelegate::on_renderer_did_remove_node(@Objc2Runtime.ClassDecl, (Self, @SceneKit.SCNSceneRenderer, @SceneKit.SCNNode, ARAnchor) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -5996,6 +5999,7 @@ pub fn ARSessionDelegate::equal(Self, Self) -> Bool
 pub fn ARSessionDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn ARSessionDelegate::hash(Self) -> Int32
 pub fn ARSessionDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn ARSessionDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn ARSessionDelegate::not_equal(Self, Self) -> Bool
 pub fn ARSessionDelegate::on_did_add_anchors(@Objc2Runtime.ClassDecl, (Self, ARSession, @Foundation.NSArray) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn ARSessionDelegate::on_did_remove_anchors(@Objc2Runtime.ClassDecl, (Self, ARSession, @Foundation.NSArray) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -6024,6 +6028,7 @@ pub fn ARSessionObserver::equal(Self, Self) -> Bool
 pub fn ARSessionObserver::from_object(@Objc2Runtime.Object) -> Self
 pub fn ARSessionObserver::hash(Self) -> Int32
 pub fn ARSessionObserver::hash_combine(Self, Hasher) -> Unit
+pub fn ARSessionObserver::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn ARSessionObserver::not_equal(Self, Self) -> Bool
 pub fn ARSessionObserver::on_camera_did_change_tracking_state(@Objc2Runtime.ClassDecl, (Self, ARSession, ARCamera) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn ARSessionObserver::on_did_change_geo_tracking_status(@Objc2Runtime.ClassDecl, (Self, ARSession, ARGeoTrackingStatus) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -6063,6 +6068,7 @@ pub fn ARSessionProviding::equal(Self, Self) -> Bool
 pub fn ARSessionProviding::from_object(@Objc2Runtime.Object) -> Self
 pub fn ARSessionProviding::hash(Self) -> Int32
 pub fn ARSessionProviding::hash_combine(Self, Hasher) -> Unit
+pub fn ARSessionProviding::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn ARSessionProviding::not_equal(Self, Self) -> Bool
 pub fn ARSessionProviding::on_session(@Objc2Runtime.ClassDecl, (Self) -> ARSession?) -> @Objc2Runtime.ClassDecl
 pub fn ARSessionProviding::output(Self, &Logger) -> Unit
@@ -6296,6 +6302,7 @@ pub fn ARTrackable::equal(Self, Self) -> Bool
 pub fn ARTrackable::from_object(@Objc2Runtime.Object) -> Self
 pub fn ARTrackable::hash(Self) -> Int32
 pub fn ARTrackable::hash_combine(Self, Hasher) -> Unit
+pub fn ARTrackable::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn ARTrackable::is_tracked(Self) -> Bool
 pub fn ARTrackable::not_equal(Self, Self) -> Bool
 pub fn ARTrackable::on_is_tracked(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl

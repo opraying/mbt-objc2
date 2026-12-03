@@ -270,6 +270,7 @@ pub fn MEComposeSessionHandler::equal(Self, Self) -> Bool
 pub fn MEComposeSessionHandler::from_object(@Objc2Runtime.Object) -> Self
 pub fn MEComposeSessionHandler::hash(Self) -> Int32
 pub fn MEComposeSessionHandler::hash_combine(Self, Hasher) -> Unit
+pub fn MEComposeSessionHandler::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MEComposeSessionHandler::mail_compose_session_did_begin(Self, MEComposeSession) -> Unit
 pub fn MEComposeSessionHandler::mail_compose_session_did_end(Self, MEComposeSession) -> Unit
 pub fn MEComposeSessionHandler::not_equal(Self, Self) -> Bool
@@ -329,6 +330,7 @@ pub fn MEContentBlocker::equal(Self, Self) -> Bool
 pub fn MEContentBlocker::from_object(@Objc2Runtime.Object) -> Self
 pub fn MEContentBlocker::hash(Self) -> Int32
 pub fn MEContentBlocker::hash_combine(Self, Hasher) -> Unit
+pub fn MEContentBlocker::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MEContentBlocker::not_equal(Self, Self) -> Bool
 pub fn MEContentBlocker::on_content_rules_json(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSData?) -> @Objc2Runtime.ClassDecl
 pub fn MEContentBlocker::output(Self, &Logger) -> Unit
@@ -570,6 +572,7 @@ pub fn MEExtension::handler_for_message_actions(Self) -> MEMessageActionHandler
 pub fn MEExtension::handler_for_message_security(Self) -> MEMessageSecurityHandler
 pub fn MEExtension::hash(Self) -> Int32
 pub fn MEExtension::hash_combine(Self, Hasher) -> Unit
+pub fn MEExtension::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MEExtension::not_equal(Self, Self) -> Bool
 pub fn MEExtension::on_handler_for_compose_session(@Objc2Runtime.ClassDecl, (Self, MEComposeSession) -> MEComposeSessionHandler?) -> @Objc2Runtime.ClassDecl
 pub fn MEExtension::on_handler_for_content_blocker(@Objc2Runtime.ClassDecl, (Self) -> MEContentBlocker?) -> @Objc2Runtime.ClassDecl
@@ -906,6 +909,7 @@ pub fn MEMessageActionHandler::equal(Self, Self) -> Bool
 pub fn MEMessageActionHandler::from_object(@Objc2Runtime.Object) -> Self
 pub fn MEMessageActionHandler::hash(Self) -> Int32
 pub fn MEMessageActionHandler::hash_combine(Self, Hasher) -> Unit
+pub fn MEMessageActionHandler::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MEMessageActionHandler::not_equal(Self, Self) -> Bool
 pub fn MEMessageActionHandler::on_decide_action_for_message(@Objc2Runtime.ClassDecl, (Self, MEMessage, (MEMessageActionDecision?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn MEMessageActionHandler::on_required_headers(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSArray?) -> @Objc2Runtime.ClassDecl
@@ -957,6 +961,7 @@ pub fn MEMessageDecoder::equal(Self, Self) -> Bool
 pub fn MEMessageDecoder::from_object(@Objc2Runtime.Object) -> Self
 pub fn MEMessageDecoder::hash(Self) -> Int32
 pub fn MEMessageDecoder::hash_combine(Self, Hasher) -> Unit
+pub fn MEMessageDecoder::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MEMessageDecoder::not_equal(Self, Self) -> Bool
 pub fn MEMessageDecoder::on_decoded_message_for_message_data(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSData) -> MEDecodedMessage?) -> @Objc2Runtime.ClassDecl
 pub fn MEMessageDecoder::output(Self, &Logger) -> Unit
@@ -984,6 +989,7 @@ pub async fn MEMessageEncoder::get_encoding_status_for_message_async(Self, MEMes
 pub fn MEMessageEncoder::get_encoding_status_for_message_raw(Self, MEMessage, compose_context~ : MEComposeContext, completion_handler~ : @Objc2Runtime.Block) -> Unit
 pub fn MEMessageEncoder::hash(Self) -> Int32
 pub fn MEMessageEncoder::hash_combine(Self, Hasher) -> Unit
+pub fn MEMessageEncoder::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MEMessageEncoder::not_equal(Self, Self) -> Bool
 pub fn MEMessageEncoder::on_encode_message(@Objc2Runtime.ClassDecl, (Self, MEMessage, MEComposeContext, (MEMessageEncodingResult?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn MEMessageEncoder::on_get_encoding_status_for_message(@Objc2Runtime.ClassDecl, (Self, MEMessage, MEComposeContext, (MEOutgoingMessageEncodingStatus?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -1106,6 +1112,7 @@ pub fn MEMessageSecurityHandler::extension_view_controller_for_message_signers(S
 pub fn MEMessageSecurityHandler::from_object(@Objc2Runtime.Object) -> Self
 pub fn MEMessageSecurityHandler::hash(Self) -> Int32
 pub fn MEMessageSecurityHandler::hash_combine(Self, Hasher) -> Unit
+pub fn MEMessageSecurityHandler::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MEMessageSecurityHandler::not_equal(Self, Self) -> Bool
 pub fn MEMessageSecurityHandler::on_extension_view_controller_for_message_context(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSData) -> MEExtensionViewController?) -> @Objc2Runtime.ClassDecl
 pub fn MEMessageSecurityHandler::on_extension_view_controller_for_message_signers(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSArray) -> MEExtensionViewController?) -> @Objc2Runtime.ClassDecl

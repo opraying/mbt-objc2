@@ -336,6 +336,7 @@ pub fn ASAccountAuthenticationModificationControllerDelegate::equal(Self, Self) 
 pub fn ASAccountAuthenticationModificationControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn ASAccountAuthenticationModificationControllerDelegate::hash(Self) -> Int32
 pub fn ASAccountAuthenticationModificationControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn ASAccountAuthenticationModificationControllerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn ASAccountAuthenticationModificationControllerDelegate::not_equal(Self, Self) -> Bool
 pub fn ASAccountAuthenticationModificationControllerDelegate::on_did_fail_request(@Objc2Runtime.ClassDecl, (Self, ASAccountAuthenticationModificationController, ASAccountAuthenticationModificationRequest, @Foundation.NSError) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn ASAccountAuthenticationModificationControllerDelegate::on_did_successfully_complete_request(@Objc2Runtime.ClassDecl, (Self, ASAccountAuthenticationModificationController, ASAccountAuthenticationModificationRequest, @Foundation.NSDictionary?) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -358,6 +359,7 @@ pub fn ASAccountAuthenticationModificationControllerPresentationContextProviding
 pub fn ASAccountAuthenticationModificationControllerPresentationContextProviding::from_object(@Objc2Runtime.Object) -> Self
 pub fn ASAccountAuthenticationModificationControllerPresentationContextProviding::hash(Self) -> Int32
 pub fn ASAccountAuthenticationModificationControllerPresentationContextProviding::hash_combine(Self, Hasher) -> Unit
+pub fn ASAccountAuthenticationModificationControllerPresentationContextProviding::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn ASAccountAuthenticationModificationControllerPresentationContextProviding::not_equal(Self, Self) -> Bool
 pub fn ASAccountAuthenticationModificationControllerPresentationContextProviding::on_presentation_anchor_for_account_authentication_modification_controller(@Objc2Runtime.ClassDecl, (Self, ASAccountAuthenticationModificationController) -> @Foundation.NSObject?) -> @Objc2Runtime.ClassDecl
 pub fn ASAccountAuthenticationModificationControllerPresentationContextProviding::output(Self, &Logger) -> Unit
@@ -1089,6 +1091,7 @@ pub fn ASAuthorizationControllerDelegate::equal(Self, Self) -> Bool
 pub fn ASAuthorizationControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn ASAuthorizationControllerDelegate::hash(Self) -> Int32
 pub fn ASAuthorizationControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn ASAuthorizationControllerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn ASAuthorizationControllerDelegate::not_equal(Self, Self) -> Bool
 pub fn ASAuthorizationControllerDelegate::on_did_complete_with_authorization(@Objc2Runtime.ClassDecl, (Self, ASAuthorizationController, ASAuthorization) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn ASAuthorizationControllerDelegate::on_did_complete_with_custom_method(@Objc2Runtime.ClassDecl, (Self, ASAuthorizationController, @Foundation.NSString) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -1112,6 +1115,7 @@ pub fn ASAuthorizationControllerPresentationContextProviding::equal(Self, Self) 
 pub fn ASAuthorizationControllerPresentationContextProviding::from_object(@Objc2Runtime.Object) -> Self
 pub fn ASAuthorizationControllerPresentationContextProviding::hash(Self) -> Int32
 pub fn ASAuthorizationControllerPresentationContextProviding::hash_combine(Self, Hasher) -> Unit
+pub fn ASAuthorizationControllerPresentationContextProviding::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn ASAuthorizationControllerPresentationContextProviding::not_equal(Self, Self) -> Bool
 pub fn ASAuthorizationControllerPresentationContextProviding::on_presentation_anchor_for_authorization_controller(@Objc2Runtime.ClassDecl, (Self, ASAuthorizationController) -> @Foundation.NSObject?) -> @Objc2Runtime.ClassDecl
 pub fn ASAuthorizationControllerPresentationContextProviding::output(Self, &Logger) -> Unit
@@ -1139,6 +1143,7 @@ pub fn ASAuthorizationCredential::equal(Self, Self) -> Bool
 pub fn ASAuthorizationCredential::from_object(@Objc2Runtime.Object) -> Self
 pub fn ASAuthorizationCredential::hash(Self) -> Int32
 pub fn ASAuthorizationCredential::hash_combine(Self, Hasher) -> Unit
+pub fn ASAuthorizationCredential::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn ASAuthorizationCredential::not_equal(Self, Self) -> Bool
 pub fn ASAuthorizationCredential::output(Self, &Logger) -> Unit
 pub fn ASAuthorizationCredential::static_class() -> @Objc2Runtime.Class?
@@ -1800,6 +1805,7 @@ pub fn ASAuthorizationProviderExtensionAuthorizationRequestHandler::equal(Self, 
 pub fn ASAuthorizationProviderExtensionAuthorizationRequestHandler::from_object(@Objc2Runtime.Object) -> Self
 pub fn ASAuthorizationProviderExtensionAuthorizationRequestHandler::hash(Self) -> Int32
 pub fn ASAuthorizationProviderExtensionAuthorizationRequestHandler::hash_combine(Self, Hasher) -> Unit
+pub fn ASAuthorizationProviderExtensionAuthorizationRequestHandler::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn ASAuthorizationProviderExtensionAuthorizationRequestHandler::not_equal(Self, Self) -> Bool
 pub fn ASAuthorizationProviderExtensionAuthorizationRequestHandler::on_begin_authorization_with_request(@Objc2Runtime.ClassDecl, (Self, ASAuthorizationProviderExtensionAuthorizationRequest) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn ASAuthorizationProviderExtensionAuthorizationRequestHandler::on_cancel_authorization_with_request(@Objc2Runtime.ClassDecl, (Self, ASAuthorizationProviderExtensionAuthorizationRequest) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -2293,6 +2299,7 @@ pub fn ASAuthorizationProviderExtensionRegistrationHandler::equal(Self, Self) ->
 pub fn ASAuthorizationProviderExtensionRegistrationHandler::from_object(@Objc2Runtime.Object) -> Self
 pub fn ASAuthorizationProviderExtensionRegistrationHandler::hash(Self) -> Int32
 pub fn ASAuthorizationProviderExtensionRegistrationHandler::hash_combine(Self, Hasher) -> Unit
+pub fn ASAuthorizationProviderExtensionRegistrationHandler::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn ASAuthorizationProviderExtensionRegistrationHandler::key_will_rotate_for_key_type(Self, ASAuthorizationProviderExtensionKeyType, new_key~ : @Security.SecKey, login_manager~ : ASAuthorizationProviderExtensionLoginManager, completion~ : (Bool) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
 pub async fn ASAuthorizationProviderExtensionRegistrationHandler::key_will_rotate_for_key_type_async(Self, ASAuthorizationProviderExtensionKeyType, new_key~ : @Security.SecKey, login_manager~ : ASAuthorizationProviderExtensionLoginManager) -> Bool raise @Objc2Runtime.CocoaError
 pub fn ASAuthorizationProviderExtensionRegistrationHandler::key_will_rotate_for_key_type_async_available() -> Bool
@@ -2452,6 +2459,7 @@ pub fn ASAuthorizationPublicKeyCredentialAssertion::equal(Self, Self) -> Bool
 pub fn ASAuthorizationPublicKeyCredentialAssertion::from_object(@Objc2Runtime.Object) -> Self
 pub fn ASAuthorizationPublicKeyCredentialAssertion::hash(Self) -> Int32
 pub fn ASAuthorizationPublicKeyCredentialAssertion::hash_combine(Self, Hasher) -> Unit
+pub fn ASAuthorizationPublicKeyCredentialAssertion::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn ASAuthorizationPublicKeyCredentialAssertion::not_equal(Self, Self) -> Bool
 pub fn ASAuthorizationPublicKeyCredentialAssertion::on_raw_authenticator_data(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSData?) -> @Objc2Runtime.ClassDecl
 pub fn ASAuthorizationPublicKeyCredentialAssertion::on_signature(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSData?) -> @Objc2Runtime.ClassDecl
@@ -2482,6 +2490,7 @@ pub fn ASAuthorizationPublicKeyCredentialAssertionRequest::equal(Self, Self) -> 
 pub fn ASAuthorizationPublicKeyCredentialAssertionRequest::from_object(@Objc2Runtime.Object) -> Self
 pub fn ASAuthorizationPublicKeyCredentialAssertionRequest::hash(Self) -> Int32
 pub fn ASAuthorizationPublicKeyCredentialAssertionRequest::hash_combine(Self, Hasher) -> Unit
+pub fn ASAuthorizationPublicKeyCredentialAssertionRequest::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn ASAuthorizationPublicKeyCredentialAssertionRequest::not_equal(Self, Self) -> Bool
 pub fn ASAuthorizationPublicKeyCredentialAssertionRequest::on_allowed_credentials(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSArray?) -> @Objc2Runtime.ClassDecl
 pub fn ASAuthorizationPublicKeyCredentialAssertionRequest::on_challenge(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSData?) -> @Objc2Runtime.ClassDecl
@@ -2540,6 +2549,7 @@ pub fn ASAuthorizationPublicKeyCredentialDescriptor::equal(Self, Self) -> Bool
 pub fn ASAuthorizationPublicKeyCredentialDescriptor::from_object(@Objc2Runtime.Object) -> Self
 pub fn ASAuthorizationPublicKeyCredentialDescriptor::hash(Self) -> Int32
 pub fn ASAuthorizationPublicKeyCredentialDescriptor::hash_combine(Self, Hasher) -> Unit
+pub fn ASAuthorizationPublicKeyCredentialDescriptor::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn ASAuthorizationPublicKeyCredentialDescriptor::not_equal(Self, Self) -> Bool
 pub fn ASAuthorizationPublicKeyCredentialDescriptor::on_credential_id(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSData?) -> @Objc2Runtime.ClassDecl
 pub fn ASAuthorizationPublicKeyCredentialDescriptor::on_set_credential_id(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSData) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -3263,6 +3273,7 @@ pub fn ASAuthorizationPublicKeyCredentialRegistration::equal(Self, Self) -> Bool
 pub fn ASAuthorizationPublicKeyCredentialRegistration::from_object(@Objc2Runtime.Object) -> Self
 pub fn ASAuthorizationPublicKeyCredentialRegistration::hash(Self) -> Int32
 pub fn ASAuthorizationPublicKeyCredentialRegistration::hash_combine(Self, Hasher) -> Unit
+pub fn ASAuthorizationPublicKeyCredentialRegistration::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn ASAuthorizationPublicKeyCredentialRegistration::not_equal(Self, Self) -> Bool
 pub fn ASAuthorizationPublicKeyCredentialRegistration::on_raw_attestation_object(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSData?) -> @Objc2Runtime.ClassDecl
 pub fn ASAuthorizationPublicKeyCredentialRegistration::output(Self, &Logger) -> Unit
@@ -3290,6 +3301,7 @@ pub fn ASAuthorizationPublicKeyCredentialRegistrationRequest::equal(Self, Self) 
 pub fn ASAuthorizationPublicKeyCredentialRegistrationRequest::from_object(@Objc2Runtime.Object) -> Self
 pub fn ASAuthorizationPublicKeyCredentialRegistrationRequest::hash(Self) -> Int32
 pub fn ASAuthorizationPublicKeyCredentialRegistrationRequest::hash_combine(Self, Hasher) -> Unit
+pub fn ASAuthorizationPublicKeyCredentialRegistrationRequest::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn ASAuthorizationPublicKeyCredentialRegistrationRequest::name(Self) -> String
 pub fn ASAuthorizationPublicKeyCredentialRegistrationRequest::not_equal(Self, Self) -> Bool
 pub fn ASAuthorizationPublicKeyCredentialRegistrationRequest::on_attestation_preference(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSString?) -> @Objc2Runtime.ClassDecl
@@ -3882,6 +3894,7 @@ pub fn ASAuthorizationWebBrowserExternallyAuthenticatableRequest::equal(Self, Se
 pub fn ASAuthorizationWebBrowserExternallyAuthenticatableRequest::from_object(@Objc2Runtime.Object) -> Self
 pub fn ASAuthorizationWebBrowserExternallyAuthenticatableRequest::hash(Self) -> Int32
 pub fn ASAuthorizationWebBrowserExternallyAuthenticatableRequest::hash_combine(Self, Hasher) -> Unit
+pub fn ASAuthorizationWebBrowserExternallyAuthenticatableRequest::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn ASAuthorizationWebBrowserExternallyAuthenticatableRequest::not_equal(Self, Self) -> Bool
 pub fn ASAuthorizationWebBrowserExternallyAuthenticatableRequest::on_authenticated_context(@Objc2Runtime.ClassDecl, (Self) -> @LocalAuthentication.LAContext?) -> @Objc2Runtime.ClassDecl
 pub fn ASAuthorizationWebBrowserExternallyAuthenticatableRequest::on_set_authenticated_context(@Objc2Runtime.ClassDecl, (Self, @LocalAuthentication.LAContext?) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -3990,6 +4003,7 @@ pub fn ASAuthorizationWebBrowserPlatformPublicKeyCredentialAssertionRequest::equ
 pub fn ASAuthorizationWebBrowserPlatformPublicKeyCredentialAssertionRequest::from_object(@Objc2Runtime.Object) -> Self
 pub fn ASAuthorizationWebBrowserPlatformPublicKeyCredentialAssertionRequest::hash(Self) -> Int32
 pub fn ASAuthorizationWebBrowserPlatformPublicKeyCredentialAssertionRequest::hash_combine(Self, Hasher) -> Unit
+pub fn ASAuthorizationWebBrowserPlatformPublicKeyCredentialAssertionRequest::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn ASAuthorizationWebBrowserPlatformPublicKeyCredentialAssertionRequest::not_equal(Self, Self) -> Bool
 pub fn ASAuthorizationWebBrowserPlatformPublicKeyCredentialAssertionRequest::on_client_data(@Objc2Runtime.ClassDecl, (Self) -> ASPublicKeyCredentialClientData?) -> @Objc2Runtime.ClassDecl
 pub fn ASAuthorizationWebBrowserPlatformPublicKeyCredentialAssertionRequest::on_set_should_show_hybrid_transport(@Objc2Runtime.ClassDecl, (Self, Bool) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -4023,6 +4037,7 @@ pub fn ASAuthorizationWebBrowserPlatformPublicKeyCredentialProvider::equal(Self,
 pub fn ASAuthorizationWebBrowserPlatformPublicKeyCredentialProvider::from_object(@Objc2Runtime.Object) -> Self
 pub fn ASAuthorizationWebBrowserPlatformPublicKeyCredentialProvider::hash(Self) -> Int32
 pub fn ASAuthorizationWebBrowserPlatformPublicKeyCredentialProvider::hash_combine(Self, Hasher) -> Unit
+pub fn ASAuthorizationWebBrowserPlatformPublicKeyCredentialProvider::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn ASAuthorizationWebBrowserPlatformPublicKeyCredentialProvider::not_equal(Self, Self) -> Bool
 pub fn ASAuthorizationWebBrowserPlatformPublicKeyCredentialProvider::on_create_credential_assertion_request_with_client_data(@Objc2Runtime.ClassDecl, (Self, ASPublicKeyCredentialClientData) -> ASAuthorizationPlatformPublicKeyCredentialAssertionRequest?) -> @Objc2Runtime.ClassDecl
 pub fn ASAuthorizationWebBrowserPlatformPublicKeyCredentialProvider::on_create_credential_registration_request_with_client_data_name_user_id(@Objc2Runtime.ClassDecl, (Self, ASPublicKeyCredentialClientData, @Foundation.NSString, @Foundation.NSData) -> ASAuthorizationPlatformPublicKeyCredentialRegistrationRequest?) -> @Objc2Runtime.ClassDecl
@@ -4050,6 +4065,7 @@ pub fn ASAuthorizationWebBrowserPlatformPublicKeyCredentialRegistrationRequest::
 pub fn ASAuthorizationWebBrowserPlatformPublicKeyCredentialRegistrationRequest::from_object(@Objc2Runtime.Object) -> Self
 pub fn ASAuthorizationWebBrowserPlatformPublicKeyCredentialRegistrationRequest::hash(Self) -> Int32
 pub fn ASAuthorizationWebBrowserPlatformPublicKeyCredentialRegistrationRequest::hash_combine(Self, Hasher) -> Unit
+pub fn ASAuthorizationWebBrowserPlatformPublicKeyCredentialRegistrationRequest::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn ASAuthorizationWebBrowserPlatformPublicKeyCredentialRegistrationRequest::not_equal(Self, Self) -> Bool
 pub fn ASAuthorizationWebBrowserPlatformPublicKeyCredentialRegistrationRequest::on_client_data(@Objc2Runtime.ClassDecl, (Self) -> ASPublicKeyCredentialClientData?) -> @Objc2Runtime.ClassDecl
 pub fn ASAuthorizationWebBrowserPlatformPublicKeyCredentialRegistrationRequest::on_excluded_credentials(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSArray?) -> @Objc2Runtime.ClassDecl
@@ -4192,6 +4208,7 @@ pub fn ASAuthorizationWebBrowserSecurityKeyPublicKeyCredentialAssertionRequest::
 pub fn ASAuthorizationWebBrowserSecurityKeyPublicKeyCredentialAssertionRequest::from_object(@Objc2Runtime.Object) -> Self
 pub fn ASAuthorizationWebBrowserSecurityKeyPublicKeyCredentialAssertionRequest::hash(Self) -> Int32
 pub fn ASAuthorizationWebBrowserSecurityKeyPublicKeyCredentialAssertionRequest::hash_combine(Self, Hasher) -> Unit
+pub fn ASAuthorizationWebBrowserSecurityKeyPublicKeyCredentialAssertionRequest::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn ASAuthorizationWebBrowserSecurityKeyPublicKeyCredentialAssertionRequest::not_equal(Self, Self) -> Bool
 pub fn ASAuthorizationWebBrowserSecurityKeyPublicKeyCredentialAssertionRequest::on_client_data(@Objc2Runtime.ClassDecl, (Self) -> ASPublicKeyCredentialClientData?) -> @Objc2Runtime.ClassDecl
 pub fn ASAuthorizationWebBrowserSecurityKeyPublicKeyCredentialAssertionRequest::output(Self, &Logger) -> Unit
@@ -4217,6 +4234,7 @@ pub fn ASAuthorizationWebBrowserSecurityKeyPublicKeyCredentialProvider::equal(Se
 pub fn ASAuthorizationWebBrowserSecurityKeyPublicKeyCredentialProvider::from_object(@Objc2Runtime.Object) -> Self
 pub fn ASAuthorizationWebBrowserSecurityKeyPublicKeyCredentialProvider::hash(Self) -> Int32
 pub fn ASAuthorizationWebBrowserSecurityKeyPublicKeyCredentialProvider::hash_combine(Self, Hasher) -> Unit
+pub fn ASAuthorizationWebBrowserSecurityKeyPublicKeyCredentialProvider::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn ASAuthorizationWebBrowserSecurityKeyPublicKeyCredentialProvider::not_equal(Self, Self) -> Bool
 pub fn ASAuthorizationWebBrowserSecurityKeyPublicKeyCredentialProvider::on_create_credential_assertion_request_with_client_data(@Objc2Runtime.ClassDecl, (Self, ASPublicKeyCredentialClientData) -> ASAuthorizationSecurityKeyPublicKeyCredentialAssertionRequest?) -> @Objc2Runtime.ClassDecl
 pub fn ASAuthorizationWebBrowserSecurityKeyPublicKeyCredentialProvider::on_create_credential_registration_request_with_client_data(@Objc2Runtime.ClassDecl, (Self, ASPublicKeyCredentialClientData, @Foundation.NSString, @Foundation.NSString, @Foundation.NSData) -> ASAuthorizationSecurityKeyPublicKeyCredentialRegistrationRequest?) -> @Objc2Runtime.ClassDecl
@@ -4241,6 +4259,7 @@ pub fn ASAuthorizationWebBrowserSecurityKeyPublicKeyCredentialRegistrationReques
 pub fn ASAuthorizationWebBrowserSecurityKeyPublicKeyCredentialRegistrationRequest::from_object(@Objc2Runtime.Object) -> Self
 pub fn ASAuthorizationWebBrowserSecurityKeyPublicKeyCredentialRegistrationRequest::hash(Self) -> Int32
 pub fn ASAuthorizationWebBrowserSecurityKeyPublicKeyCredentialRegistrationRequest::hash_combine(Self, Hasher) -> Unit
+pub fn ASAuthorizationWebBrowserSecurityKeyPublicKeyCredentialRegistrationRequest::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn ASAuthorizationWebBrowserSecurityKeyPublicKeyCredentialRegistrationRequest::not_equal(Self, Self) -> Bool
 pub fn ASAuthorizationWebBrowserSecurityKeyPublicKeyCredentialRegistrationRequest::on_client_data(@Objc2Runtime.ClassDecl, (Self) -> ASPublicKeyCredentialClientData?) -> @Objc2Runtime.ClassDecl
 pub fn ASAuthorizationWebBrowserSecurityKeyPublicKeyCredentialRegistrationRequest::output(Self, &Logger) -> Unit
@@ -4262,6 +4281,7 @@ pub fn ASCredentialIdentity::equal(Self, Self) -> Bool
 pub fn ASCredentialIdentity::from_object(@Objc2Runtime.Object) -> Self
 pub fn ASCredentialIdentity::hash(Self) -> Int32
 pub fn ASCredentialIdentity::hash_combine(Self, Hasher) -> Unit
+pub fn ASCredentialIdentity::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn ASCredentialIdentity::not_equal(Self, Self) -> Bool
 pub fn ASCredentialIdentity::on_rank(@Objc2Runtime.ClassDecl, (Self) -> Int64) -> @Objc2Runtime.ClassDecl
 pub fn ASCredentialIdentity::on_record_identifier(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSString?) -> @Objc2Runtime.ClassDecl
@@ -4622,6 +4642,7 @@ pub fn ASCredentialRequest::equal(Self, Self) -> Bool
 pub fn ASCredentialRequest::from_object(@Objc2Runtime.Object) -> Self
 pub fn ASCredentialRequest::hash(Self) -> Int32
 pub fn ASCredentialRequest::hash_combine(Self, Hasher) -> Unit
+pub fn ASCredentialRequest::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn ASCredentialRequest::not_equal(Self, Self) -> Bool
 pub fn ASCredentialRequest::on_credential_identity(@Objc2Runtime.ClassDecl, (Self) -> ASCredentialIdentity?) -> @Objc2Runtime.ClassDecl
 pub fn ASCredentialRequest::on_type_(@Objc2Runtime.ClassDecl, (Self) -> ASCredentialRequestType) -> @Objc2Runtime.ClassDecl
@@ -5982,6 +6003,7 @@ pub fn ASPublicKeyCredential::equal(Self, Self) -> Bool
 pub fn ASPublicKeyCredential::from_object(@Objc2Runtime.Object) -> Self
 pub fn ASPublicKeyCredential::hash(Self) -> Int32
 pub fn ASPublicKeyCredential::hash_combine(Self, Hasher) -> Unit
+pub fn ASPublicKeyCredential::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn ASPublicKeyCredential::not_equal(Self, Self) -> Bool
 pub fn ASPublicKeyCredential::on_credential_id(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSData?) -> @Objc2Runtime.ClassDecl
 pub fn ASPublicKeyCredential::on_raw_client_data_json(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSData?) -> @Objc2Runtime.ClassDecl
@@ -6334,6 +6356,7 @@ pub fn ASWebAuthenticationPresentationContextProviding::equal(Self, Self) -> Boo
 pub fn ASWebAuthenticationPresentationContextProviding::from_object(@Objc2Runtime.Object) -> Self
 pub fn ASWebAuthenticationPresentationContextProviding::hash(Self) -> Int32
 pub fn ASWebAuthenticationPresentationContextProviding::hash_combine(Self, Hasher) -> Unit
+pub fn ASWebAuthenticationPresentationContextProviding::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn ASWebAuthenticationPresentationContextProviding::not_equal(Self, Self) -> Bool
 pub fn ASWebAuthenticationPresentationContextProviding::on_presentation_anchor_for_web_authentication_session(@Objc2Runtime.ClassDecl, (Self, ASWebAuthenticationSession) -> @Foundation.NSObject?) -> @Objc2Runtime.ClassDecl
 pub fn ASWebAuthenticationPresentationContextProviding::output(Self, &Logger) -> Unit
@@ -6584,6 +6607,7 @@ pub fn ASWebAuthenticationSessionRequestDelegate::equal(Self, Self) -> Bool
 pub fn ASWebAuthenticationSessionRequestDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn ASWebAuthenticationSessionRequestDelegate::hash(Self) -> Int32
 pub fn ASWebAuthenticationSessionRequestDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn ASWebAuthenticationSessionRequestDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn ASWebAuthenticationSessionRequestDelegate::not_equal(Self, Self) -> Bool
 pub fn ASWebAuthenticationSessionRequestDelegate::on_did_cancel_with_error(@Objc2Runtime.ClassDecl, (Self, ASWebAuthenticationSessionRequest, @Foundation.NSError) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn ASWebAuthenticationSessionRequestDelegate::on_did_complete_with_callback_url(@Objc2Runtime.ClassDecl, (Self, ASWebAuthenticationSessionRequest, @Foundation.NSURL) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -6608,6 +6632,7 @@ pub fn ASWebAuthenticationSessionWebBrowserSessionHandling::equal(Self, Self) ->
 pub fn ASWebAuthenticationSessionWebBrowserSessionHandling::from_object(@Objc2Runtime.Object) -> Self
 pub fn ASWebAuthenticationSessionWebBrowserSessionHandling::hash(Self) -> Int32
 pub fn ASWebAuthenticationSessionWebBrowserSessionHandling::hash_combine(Self, Hasher) -> Unit
+pub fn ASWebAuthenticationSessionWebBrowserSessionHandling::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn ASWebAuthenticationSessionWebBrowserSessionHandling::not_equal(Self, Self) -> Bool
 pub fn ASWebAuthenticationSessionWebBrowserSessionHandling::on_begin_handling_web_authentication_session_request(@Objc2Runtime.ClassDecl, (Self, ASWebAuthenticationSessionRequest) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn ASWebAuthenticationSessionWebBrowserSessionHandling::on_cancel_web_authentication_session_request(@Objc2Runtime.ClassDecl, (Self, ASWebAuthenticationSessionRequest) -> Unit) -> @Objc2Runtime.ClassDecl

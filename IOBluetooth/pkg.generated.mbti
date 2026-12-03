@@ -6915,6 +6915,7 @@ pub fn IOBluetoothDeviceAsyncCallbacks::equal(Self, Self) -> Bool
 pub fn IOBluetoothDeviceAsyncCallbacks::from_object(@Objc2Runtime.Object) -> Self
 pub fn IOBluetoothDeviceAsyncCallbacks::hash(Self) -> Int32
 pub fn IOBluetoothDeviceAsyncCallbacks::hash_combine(Self, Hasher) -> Unit
+pub fn IOBluetoothDeviceAsyncCallbacks::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn IOBluetoothDeviceAsyncCallbacks::not_equal(Self, Self) -> Bool
 pub fn IOBluetoothDeviceAsyncCallbacks::on_connection_complete(@Objc2Runtime.ClassDecl, (Self, IOBluetoothDevice, Int32) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn IOBluetoothDeviceAsyncCallbacks::on_remote_name_request_complete(@Objc2Runtime.ClassDecl, (Self, IOBluetoothDevice, Int32) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -7009,6 +7010,7 @@ pub fn IOBluetoothDeviceInquiryDelegate::equal(Self, Self) -> Bool
 pub fn IOBluetoothDeviceInquiryDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn IOBluetoothDeviceInquiryDelegate::hash(Self) -> Int32
 pub fn IOBluetoothDeviceInquiryDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn IOBluetoothDeviceInquiryDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn IOBluetoothDeviceInquiryDelegate::not_equal(Self, Self) -> Bool
 pub fn IOBluetoothDeviceInquiryDelegate::on_device_inquiry_complete(@Objc2Runtime.ClassDecl, (Self, IOBluetoothDeviceInquiry, Int32, Bool) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn IOBluetoothDeviceInquiryDelegate::on_device_inquiry_device_found(@Objc2Runtime.ClassDecl, (Self, IOBluetoothDeviceInquiry, IOBluetoothDevice) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -7100,6 +7102,7 @@ pub fn IOBluetoothDevicePairDelegate::equal(Self, Self) -> Bool
 pub fn IOBluetoothDevicePairDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn IOBluetoothDevicePairDelegate::hash(Self) -> Int32
 pub fn IOBluetoothDevicePairDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn IOBluetoothDevicePairDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn IOBluetoothDevicePairDelegate::not_equal(Self, Self) -> Bool
 pub fn IOBluetoothDevicePairDelegate::on_device_pairing_connected(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSObject) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn IOBluetoothDevicePairDelegate::on_device_pairing_connecting(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSObject) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -7314,6 +7317,7 @@ pub fn IOBluetoothHandsFreeAudioGatewayDelegate::hands_free_hangup(Self, IOBluet
 pub fn IOBluetoothHandsFreeAudioGatewayDelegate::hands_free_redial(Self, IOBluetoothHandsFreeAudioGateway, @Foundation.NSNumber) -> Unit
 pub fn IOBluetoothHandsFreeAudioGatewayDelegate::hash(Self) -> Int32
 pub fn IOBluetoothHandsFreeAudioGatewayDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn IOBluetoothHandsFreeAudioGatewayDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn IOBluetoothHandsFreeAudioGatewayDelegate::not_equal(Self, Self) -> Bool
 pub fn IOBluetoothHandsFreeAudioGatewayDelegate::on_hands_free_hangup(@Objc2Runtime.ClassDecl, (Self, IOBluetoothHandsFreeAudioGateway, @Foundation.NSNumber) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn IOBluetoothHandsFreeAudioGatewayDelegate::on_hands_free_redial(@Objc2Runtime.ClassDecl, (Self, IOBluetoothHandsFreeAudioGateway, @Foundation.NSNumber) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -7396,6 +7400,7 @@ pub fn IOBluetoothHandsFreeDelegate::hands_free_sco_connection_closed(Self, IOBl
 pub fn IOBluetoothHandsFreeDelegate::hands_free_sco_connection_opened(Self, IOBluetoothHandsFree, @Foundation.NSNumber) -> Unit
 pub fn IOBluetoothHandsFreeDelegate::hash(Self) -> Int32
 pub fn IOBluetoothHandsFreeDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn IOBluetoothHandsFreeDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn IOBluetoothHandsFreeDelegate::not_equal(Self, Self) -> Bool
 pub fn IOBluetoothHandsFreeDelegate::on_connected(@Objc2Runtime.ClassDecl, (Self, IOBluetoothHandsFree, @Foundation.NSNumber) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn IOBluetoothHandsFreeDelegate::on_disconnected(@Objc2Runtime.ClassDecl, (Self, IOBluetoothHandsFree, @Foundation.NSNumber) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -7507,6 +7512,7 @@ pub fn[S : @Foundation.ToNSString] IOBluetoothHandsFreeDeviceDelegate::hands_fre
 pub fn[S : @Foundation.ToNSString] IOBluetoothHandsFreeDeviceDelegate::hands_free_unhandled_result_code(Self, IOBluetoothHandsFreeDevice, S) -> Unit
 pub fn IOBluetoothHandsFreeDeviceDelegate::hash(Self) -> Int32
 pub fn IOBluetoothHandsFreeDeviceDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn IOBluetoothHandsFreeDeviceDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn IOBluetoothHandsFreeDeviceDelegate::not_equal(Self, Self) -> Bool
 pub fn IOBluetoothHandsFreeDeviceDelegate::on_hands_free_battery_charge(@Objc2Runtime.ClassDecl, (Self, IOBluetoothHandsFreeDevice, @Foundation.NSNumber) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn IOBluetoothHandsFreeDeviceDelegate::on_hands_free_call_hold_state(@Objc2Runtime.ClassDecl, (Self, IOBluetoothHandsFreeDevice, @Foundation.NSNumber) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -7748,6 +7754,7 @@ pub fn IOBluetoothL2CAPChannelDelegate::equal(Self, Self) -> Bool
 pub fn IOBluetoothL2CAPChannelDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn IOBluetoothL2CAPChannelDelegate::hash(Self) -> Int32
 pub fn IOBluetoothL2CAPChannelDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn IOBluetoothL2CAPChannelDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn IOBluetoothL2CAPChannelDelegate::l2cap_channel_closed(Self, IOBluetoothL2CAPChannel) -> Unit
 pub fn IOBluetoothL2CAPChannelDelegate::l2cap_channel_data(Self, IOBluetoothL2CAPChannel, data~ : Bytes, length~ : UInt64) -> Unit
 pub fn IOBluetoothL2CAPChannelDelegate::l2cap_channel_open_complete(Self, IOBluetoothL2CAPChannel, status~ : Int32) -> Unit
@@ -8006,6 +8013,7 @@ pub fn IOBluetoothRFCOMMChannelDelegate::equal(Self, Self) -> Bool
 pub fn IOBluetoothRFCOMMChannelDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn IOBluetoothRFCOMMChannelDelegate::hash(Self) -> Int32
 pub fn IOBluetoothRFCOMMChannelDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn IOBluetoothRFCOMMChannelDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn IOBluetoothRFCOMMChannelDelegate::not_equal(Self, Self) -> Bool
 pub fn IOBluetoothRFCOMMChannelDelegate::on_rfcomm_channel_closed(@Objc2Runtime.ClassDecl, (Self, IOBluetoothRFCOMMChannel) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn IOBluetoothRFCOMMChannelDelegate::on_rfcomm_channel_control_signals_changed(@Objc2Runtime.ClassDecl, (Self, IOBluetoothRFCOMMChannel) -> Unit) -> @Objc2Runtime.ClassDecl

@@ -928,6 +928,7 @@ pub fn NEAppPushDelegate::equal(Self, Self) -> Bool
 pub fn NEAppPushDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn NEAppPushDelegate::hash(Self) -> Int32
 pub fn NEAppPushDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn NEAppPushDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NEAppPushDelegate::not_equal(Self, Self) -> Bool
 pub fn NEAppPushDelegate::on_did_receive_incoming_call_with_user_info(@Objc2Runtime.ClassDecl, (Self, NEAppPushManager, @Foundation.NSDictionary) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn NEAppPushDelegate::output(Self, &Logger) -> Unit
@@ -6971,6 +6972,7 @@ pub fn NWTCPConnectionAuthenticationDelegate::evaluate_trust_for_connection_raw(
 pub fn NWTCPConnectionAuthenticationDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn NWTCPConnectionAuthenticationDelegate::hash(Self) -> Int32
 pub fn NWTCPConnectionAuthenticationDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn NWTCPConnectionAuthenticationDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NWTCPConnectionAuthenticationDelegate::not_equal(Self, Self) -> Bool
 pub fn NWTCPConnectionAuthenticationDelegate::on_evaluate_trust_for_connection(@Objc2Runtime.ClassDecl, (Self, NWTCPConnection, @Foundation.NSArray, @Objc2Runtime.Block) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn NWTCPConnectionAuthenticationDelegate::on_provide_identity_for_connection(@Objc2Runtime.ClassDecl, (Self, NWTCPConnection, @Objc2Runtime.Block) -> Unit) -> @Objc2Runtime.ClassDecl

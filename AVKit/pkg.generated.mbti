@@ -823,6 +823,7 @@ pub fn AVCaptureViewDelegate::equal(Self, Self) -> Bool
 pub fn AVCaptureViewDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn AVCaptureViewDelegate::hash(Self) -> Int32
 pub fn AVCaptureViewDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn AVCaptureViewDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn AVCaptureViewDelegate::not_equal(Self, Self) -> Bool
 pub fn AVCaptureViewDelegate::on_start_recording_to_file_output(@Objc2Runtime.ClassDecl, (Self, AVCaptureView, @AVFoundation.AVCaptureFileOutput) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn AVCaptureViewDelegate::output(Self, &Logger) -> Unit
@@ -1064,6 +1065,7 @@ pub fn AVContinuityDevicePickerViewControllerDelegate::equal(Self, Self) -> Bool
 pub fn AVContinuityDevicePickerViewControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn AVContinuityDevicePickerViewControllerDelegate::hash(Self) -> Int32
 pub fn AVContinuityDevicePickerViewControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn AVContinuityDevicePickerViewControllerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn AVContinuityDevicePickerViewControllerDelegate::not_equal(Self, Self) -> Bool
 pub fn AVContinuityDevicePickerViewControllerDelegate::on_continuity_device_picker(@Objc2Runtime.ClassDecl, (Self, AVContinuityDevicePickerViewController, @AVFoundation.AVContinuityDevice) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn AVContinuityDevicePickerViewControllerDelegate::on_continuity_device_picker_did_cancel(@Objc2Runtime.ClassDecl, (Self, AVContinuityDevicePickerViewController) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -1255,6 +1257,7 @@ pub fn AVInputPickerInteractionDelegate::equal(Self, Self) -> Bool
 pub fn AVInputPickerInteractionDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn AVInputPickerInteractionDelegate::hash(Self) -> Int32
 pub fn AVInputPickerInteractionDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn AVInputPickerInteractionDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn AVInputPickerInteractionDelegate::input_picker_interaction_did_end_dismissing(Self, AVInputPickerInteraction) -> Unit raise @Objc2Runtime.CocoaError
 pub fn AVInputPickerInteractionDelegate::input_picker_interaction_did_end_dismissing_available() -> Bool
 pub fn AVInputPickerInteractionDelegate::input_picker_interaction_did_end_presenting(Self, AVInputPickerInteraction) -> Unit raise @Objc2Runtime.CocoaError
@@ -1340,6 +1343,7 @@ pub fn AVInterfaceMediaSelectionControllable::equal(Self, Self) -> Bool
 pub fn AVInterfaceMediaSelectionControllable::from_object(@Objc2Runtime.Object) -> Self
 pub fn AVInterfaceMediaSelectionControllable::hash(Self) -> Int32
 pub fn AVInterfaceMediaSelectionControllable::hash_combine(Self, Hasher) -> Unit
+pub fn AVInterfaceMediaSelectionControllable::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn AVInterfaceMediaSelectionControllable::legible_options(Self) -> @Foundation.NSArrayOf[AVInterfaceMediaSelectionOptionSource]
 pub fn AVInterfaceMediaSelectionControllable::not_equal(Self, Self) -> Bool
 pub fn AVInterfaceMediaSelectionControllable::on_audio_options(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSArray?) -> @Objc2Runtime.ClassDecl
@@ -1479,6 +1483,7 @@ pub fn AVInterfaceMetadataProviding::equal(Self, Self) -> Bool
 pub fn AVInterfaceMetadataProviding::from_object(@Objc2Runtime.Object) -> Self
 pub fn AVInterfaceMetadataProviding::hash(Self) -> Int32
 pub fn AVInterfaceMetadataProviding::hash_combine(Self, Hasher) -> Unit
+pub fn AVInterfaceMetadataProviding::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn AVInterfaceMetadataProviding::metadata(Self) -> AVInterfaceMetadata
 pub fn AVInterfaceMetadataProviding::not_equal(Self, Self) -> Bool
 pub fn AVInterfaceMetadataProviding::on_metadata(@Objc2Runtime.ClassDecl, (Self) -> AVInterfaceMetadata?) -> @Objc2Runtime.ClassDecl
@@ -1562,6 +1567,7 @@ pub fn AVInterfacePlaybackControllable::equal(Self, Self) -> Bool
 pub fn AVInterfacePlaybackControllable::from_object(@Objc2Runtime.Object) -> Self
 pub fn AVInterfacePlaybackControllable::hash(Self) -> Int32
 pub fn AVInterfacePlaybackControllable::hash_combine(Self, Hasher) -> Unit
+pub fn AVInterfacePlaybackControllable::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn AVInterfacePlaybackControllable::is_buffering(Self) -> Bool
 pub fn AVInterfacePlaybackControllable::is_playing(Self) -> Bool
 pub fn AVInterfacePlaybackControllable::is_ready(Self) -> Bool
@@ -1638,6 +1644,7 @@ pub fn AVInterfaceTimeControllable::equal(Self, Self) -> Bool
 pub fn AVInterfaceTimeControllable::from_object(@Objc2Runtime.Object) -> Self
 pub fn AVInterfaceTimeControllable::hash(Self) -> Int32
 pub fn AVInterfaceTimeControllable::hash_combine(Self, Hasher) -> Unit
+pub fn AVInterfaceTimeControllable::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn AVInterfaceTimeControllable::not_equal(Self, Self) -> Bool
 pub fn AVInterfaceTimeControllable::on_current_segment(@Objc2Runtime.ClassDecl, (Self) -> AVInterfaceTimelineSegment?) -> @Objc2Runtime.ClassDecl
 pub fn AVInterfaceTimeControllable::on_seekable_time_ranges(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSArray?) -> @Objc2Runtime.ClassDecl
@@ -1774,6 +1781,7 @@ pub fn AVInterfaceVolumeControllable::from_object(@Objc2Runtime.Object) -> Self
 pub fn AVInterfaceVolumeControllable::has_audio(Self) -> Bool
 pub fn AVInterfaceVolumeControllable::hash(Self) -> Int32
 pub fn AVInterfaceVolumeControllable::hash_combine(Self, Hasher) -> Unit
+pub fn AVInterfaceVolumeControllable::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn AVInterfaceVolumeControllable::is_muted(Self) -> Bool
 pub fn AVInterfaceVolumeControllable::not_equal(Self, Self) -> Bool
 pub fn AVInterfaceVolumeControllable::on_has_audio(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
@@ -1974,6 +1982,7 @@ pub fn AVLegibleMediaOptionsMenuControllerDelegate::equal(Self, Self) -> Bool
 pub fn AVLegibleMediaOptionsMenuControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn AVLegibleMediaOptionsMenuControllerDelegate::hash(Self) -> Int32
 pub fn AVLegibleMediaOptionsMenuControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn AVLegibleMediaOptionsMenuControllerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn AVLegibleMediaOptionsMenuControllerDelegate::legible_menu_controller_did_change_menu_state(Self, AVLegibleMediaOptionsMenuController, (Bool, AVLegibleMediaOptionsMenuStateChangeReason)) -> Unit raise @Objc2Runtime.CocoaError
 pub fn AVLegibleMediaOptionsMenuControllerDelegate::legible_menu_controller_did_change_menu_state_available() -> Bool
 pub fn[S : @Foundation.ToNSString] AVLegibleMediaOptionsMenuControllerDelegate::legible_menu_controller_did_request_caption_preview_for_profile_id(Self, AVLegibleMediaOptionsMenuController, S) -> Unit raise @Objc2Runtime.CocoaError
@@ -2208,6 +2217,7 @@ pub fn AVPictureInPictureControllerDelegate::equal(Self, Self) -> Bool
 pub fn AVPictureInPictureControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn AVPictureInPictureControllerDelegate::hash(Self) -> Int32
 pub fn AVPictureInPictureControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn AVPictureInPictureControllerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn AVPictureInPictureControllerDelegate::not_equal(Self, Self) -> Bool
 pub fn AVPictureInPictureControllerDelegate::on_failed_to_start_picture_in_picture_with_error(@Objc2Runtime.ClassDecl, (Self, AVPictureInPictureController, @Foundation.NSError) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn AVPictureInPictureControllerDelegate::on_picture_in_picture_controller_did_start_picture_in_picture(@Objc2Runtime.ClassDecl, (Self, AVPictureInPictureController) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -2242,6 +2252,7 @@ pub fn AVPictureInPictureSampleBufferPlaybackDelegate::equal(Self, Self) -> Bool
 pub fn AVPictureInPictureSampleBufferPlaybackDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn AVPictureInPictureSampleBufferPlaybackDelegate::hash(Self) -> Int32
 pub fn AVPictureInPictureSampleBufferPlaybackDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn AVPictureInPictureSampleBufferPlaybackDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn AVPictureInPictureSampleBufferPlaybackDelegate::not_equal(Self, Self) -> Bool
 pub fn AVPictureInPictureSampleBufferPlaybackDelegate::on_picture_in_picture_controller_is_playback_paused(@Objc2Runtime.ClassDecl, (Self, AVPictureInPictureController) -> Bool) -> @Objc2Runtime.ClassDecl
 pub fn AVPictureInPictureSampleBufferPlaybackDelegate::on_picture_in_picture_controller_should_prohibit_background_audio_playback(@Objc2Runtime.ClassDecl, (Self, AVPictureInPictureController) -> Bool) -> @Objc2Runtime.ClassDecl
@@ -2815,6 +2826,7 @@ pub fn AVPlaybackUserInterfaceMediaSelectionControllable::equal(Self, Self) -> B
 pub fn AVPlaybackUserInterfaceMediaSelectionControllable::from_object(@Objc2Runtime.Object) -> Self
 pub fn AVPlaybackUserInterfaceMediaSelectionControllable::hash(Self) -> Int32
 pub fn AVPlaybackUserInterfaceMediaSelectionControllable::hash_combine(Self, Hasher) -> Unit
+pub fn AVPlaybackUserInterfaceMediaSelectionControllable::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn AVPlaybackUserInterfaceMediaSelectionControllable::legible_options(Self) -> @Foundation.NSArrayOf[AVPlaybackUserInterfaceMediaSelectionOption] raise @Objc2Runtime.CocoaError
 pub fn AVPlaybackUserInterfaceMediaSelectionControllable::legible_options_available() -> Bool
 pub fn AVPlaybackUserInterfaceMediaSelectionControllable::not_equal(Self, Self) -> Bool
@@ -2936,6 +2948,7 @@ pub fn AVPlaybackUserInterfaceMetadataProviding::equal(Self, Self) -> Bool
 pub fn AVPlaybackUserInterfaceMetadataProviding::from_object(@Objc2Runtime.Object) -> Self
 pub fn AVPlaybackUserInterfaceMetadataProviding::hash(Self) -> Int32
 pub fn AVPlaybackUserInterfaceMetadataProviding::hash_combine(Self, Hasher) -> Unit
+pub fn AVPlaybackUserInterfaceMetadataProviding::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn AVPlaybackUserInterfaceMetadataProviding::metadata(Self) -> AVPlaybackUserInterfaceContentMetadata raise @Objc2Runtime.CocoaError
 pub fn AVPlaybackUserInterfaceMetadataProviding::metadata_available() -> Bool
 pub fn AVPlaybackUserInterfaceMetadataProviding::not_equal(Self, Self) -> Bool
@@ -2963,6 +2976,7 @@ pub fn AVPlaybackUserInterfacePlaybackControllable::error_available() -> Bool
 pub fn AVPlaybackUserInterfacePlaybackControllable::from_object(@Objc2Runtime.Object) -> Self
 pub fn AVPlaybackUserInterfacePlaybackControllable::hash(Self) -> Int32
 pub fn AVPlaybackUserInterfacePlaybackControllable::hash_combine(Self, Hasher) -> Unit
+pub fn AVPlaybackUserInterfacePlaybackControllable::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn AVPlaybackUserInterfacePlaybackControllable::is_buffering(Self) -> Bool raise @Objc2Runtime.CocoaError
 pub fn AVPlaybackUserInterfacePlaybackControllable::is_buffering_available() -> Bool
 pub fn AVPlaybackUserInterfacePlaybackControllable::is_playing(Self) -> Bool raise @Objc2Runtime.CocoaError
@@ -3131,6 +3145,7 @@ pub fn AVPlaybackUserInterfaceTimeControllable::equal(Self, Self) -> Bool
 pub fn AVPlaybackUserInterfaceTimeControllable::from_object(@Objc2Runtime.Object) -> Self
 pub fn AVPlaybackUserInterfaceTimeControllable::hash(Self) -> Int32
 pub fn AVPlaybackUserInterfaceTimeControllable::hash_combine(Self, Hasher) -> Unit
+pub fn AVPlaybackUserInterfaceTimeControllable::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn AVPlaybackUserInterfaceTimeControllable::not_equal(Self, Self) -> Bool
 pub fn AVPlaybackUserInterfaceTimeControllable::on_current_segment(@Objc2Runtime.ClassDecl, (Self) -> AVPlaybackUserInterfaceTimelineSegment?) -> @Objc2Runtime.ClassDecl
 pub fn AVPlaybackUserInterfaceTimeControllable::on_playback_position(@Objc2Runtime.ClassDecl, (Self) -> AVPlaybackUserInterfacePlaybackPosition?) -> @Objc2Runtime.ClassDecl
@@ -3280,6 +3295,7 @@ pub fn AVPlaybackUserInterfaceVolumeControllable::has_audio(Self) -> Bool raise 
 pub fn AVPlaybackUserInterfaceVolumeControllable::has_audio_available() -> Bool
 pub fn AVPlaybackUserInterfaceVolumeControllable::hash(Self) -> Int32
 pub fn AVPlaybackUserInterfaceVolumeControllable::hash_combine(Self, Hasher) -> Unit
+pub fn AVPlaybackUserInterfaceVolumeControllable::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn AVPlaybackUserInterfaceVolumeControllable::is_muted(Self) -> Bool raise @Objc2Runtime.CocoaError
 pub fn AVPlaybackUserInterfaceVolumeControllable::is_muted_available() -> Bool
 pub fn AVPlaybackUserInterfaceVolumeControllable::not_equal(Self, Self) -> Bool
@@ -3588,6 +3604,7 @@ pub fn AVPlayerViewControllerAnimationCoordinator::equal(Self, Self) -> Bool
 pub fn AVPlayerViewControllerAnimationCoordinator::from_object(@Objc2Runtime.Object) -> Self
 pub fn AVPlayerViewControllerAnimationCoordinator::hash(Self) -> Int32
 pub fn AVPlayerViewControllerAnimationCoordinator::hash_combine(Self, Hasher) -> Unit
+pub fn AVPlayerViewControllerAnimationCoordinator::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn AVPlayerViewControllerAnimationCoordinator::not_equal(Self, Self) -> Bool
 pub fn AVPlayerViewControllerAnimationCoordinator::on_add_coordinated_animations(@Objc2Runtime.ClassDecl, (Self, () -> Unit, (Bool) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn AVPlayerViewControllerAnimationCoordinator::output(Self, &Logger) -> Unit
@@ -3609,6 +3626,7 @@ pub fn AVPlayerViewControllerDelegate::equal(Self, Self) -> Bool
 pub fn AVPlayerViewControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn AVPlayerViewControllerDelegate::hash(Self) -> Int32
 pub fn AVPlayerViewControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn AVPlayerViewControllerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn AVPlayerViewControllerDelegate::next_channel_interstitial_view_controller_for_player_view_controller(Self, AVPlayerViewController) -> @UIKit.UIViewController
 pub fn AVPlayerViewControllerDelegate::not_equal(Self, Self) -> Bool
 pub fn AVPlayerViewControllerDelegate::on_did_accept_content_proposal(@Objc2Runtime.ClassDecl, (Self, AVPlayerViewController, AVContentProposal) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -3738,6 +3756,7 @@ pub fn AVPlayerViewDelegate::equal(Self, Self) -> Bool
 pub fn AVPlayerViewDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn AVPlayerViewDelegate::hash(Self) -> Int32
 pub fn AVPlayerViewDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn AVPlayerViewDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn AVPlayerViewDelegate::not_equal(Self, Self) -> Bool
 pub fn AVPlayerViewDelegate::on_player_view_did_enter_full_screen(@Objc2Runtime.ClassDecl, (Self, AVPlayerView) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn AVPlayerViewDelegate::on_player_view_did_exit_full_screen(@Objc2Runtime.ClassDecl, (Self, AVPlayerView) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -3770,6 +3789,7 @@ pub fn AVPlayerViewPictureInPictureDelegate::equal(Self, Self) -> Bool
 pub fn AVPlayerViewPictureInPictureDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn AVPlayerViewPictureInPictureDelegate::hash(Self) -> Int32
 pub fn AVPlayerViewPictureInPictureDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn AVPlayerViewPictureInPictureDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn AVPlayerViewPictureInPictureDelegate::not_equal(Self, Self) -> Bool
 pub fn AVPlayerViewPictureInPictureDelegate::on_failed_to_start_picture_in_picture_with_error(@Objc2Runtime.ClassDecl, (Self, AVPlayerView, @Foundation.NSError) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn AVPlayerViewPictureInPictureDelegate::on_player_view_did_start_picture_in_picture(@Objc2Runtime.ClassDecl, (Self, AVPlayerView) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -4037,6 +4057,7 @@ pub fn AVRoutePickerViewDelegate::equal(Self, Self) -> Bool
 pub fn AVRoutePickerViewDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn AVRoutePickerViewDelegate::hash(Self) -> Int32
 pub fn AVRoutePickerViewDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn AVRoutePickerViewDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn AVRoutePickerViewDelegate::not_equal(Self, Self) -> Bool
 pub fn AVRoutePickerViewDelegate::on_route_picker_view_did_end_presenting_routes(@Objc2Runtime.ClassDecl, (Self, AVRoutePickerView) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn AVRoutePickerViewDelegate::on_route_picker_view_will_begin_presenting_routes(@Objc2Runtime.ClassDecl, (Self, AVRoutePickerView) -> Unit) -> @Objc2Runtime.ClassDecl

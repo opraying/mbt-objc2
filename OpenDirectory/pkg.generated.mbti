@@ -1916,6 +1916,7 @@ pub fn ODQueryDelegate::equal(Self, Self) -> Bool
 pub fn ODQueryDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn ODQueryDelegate::hash(Self) -> Int32
 pub fn ODQueryDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn ODQueryDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn ODQueryDelegate::not_equal(Self, Self) -> Bool
 pub fn ODQueryDelegate::on_found_results(@Objc2Runtime.ClassDecl, (Self, ODQuery, @Foundation.NSArray, @Foundation.NSError) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn ODQueryDelegate::output(Self, &Logger) -> Unit

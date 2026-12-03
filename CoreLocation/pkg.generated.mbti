@@ -1246,6 +1246,7 @@ pub fn CLLocationManagerDelegate::equal(Self, Self) -> Bool
 pub fn CLLocationManagerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn CLLocationManagerDelegate::hash(Self) -> Int32
 pub fn CLLocationManagerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn CLLocationManagerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn CLLocationManagerDelegate::location_manager_did_change_authorization(Self, CLLocationManager) -> Unit
 pub fn CLLocationManagerDelegate::location_manager_did_change_authorization_status(Self, CLLocationManager, CLAuthorizationStatus) -> Unit
 pub fn CLLocationManagerDelegate::location_manager_did_determine_state(Self, CLLocationManager, CLRegionState, for_region~ : CLRegion) -> Unit
@@ -1333,6 +1334,7 @@ pub fn CLLocationPushServiceExtension::equal(Self, Self) -> Bool
 pub fn CLLocationPushServiceExtension::from_object(@Objc2Runtime.Object) -> Self
 pub fn CLLocationPushServiceExtension::hash(Self) -> Int32
 pub fn CLLocationPushServiceExtension::hash_combine(Self, Hasher) -> Unit
+pub fn CLLocationPushServiceExtension::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn CLLocationPushServiceExtension::not_equal(Self, Self) -> Bool
 pub fn CLLocationPushServiceExtension::on_did_receive_location_push_payload(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSDictionary, () -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn CLLocationPushServiceExtension::on_service_extension_will_terminate(@Objc2Runtime.ClassDecl, (Self) -> Unit) -> @Objc2Runtime.ClassDecl

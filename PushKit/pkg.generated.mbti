@@ -180,6 +180,7 @@ pub fn PKPushRegistryDelegate::equal(Self, Self) -> Bool
 pub fn PKPushRegistryDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn PKPushRegistryDelegate::hash(Self) -> Int32
 pub fn PKPushRegistryDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn PKPushRegistryDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn PKPushRegistryDelegate::not_equal(Self, Self) -> Bool
 pub fn PKPushRegistryDelegate::on_did_invalidate_push_token_for_type(@Objc2Runtime.ClassDecl, (Self, PKPushRegistry, @Foundation.NSString) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn PKPushRegistryDelegate::on_did_receive_incoming_push_with_payload_for_type(@Objc2Runtime.ClassDecl, (Self, PKPushRegistry, PKPushPayload, @Foundation.NSString) -> Unit) -> @Objc2Runtime.ClassDecl

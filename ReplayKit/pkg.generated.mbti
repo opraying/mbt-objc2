@@ -182,6 +182,7 @@ pub fn RPBroadcastActivityControllerDelegate::equal(Self, Self) -> Bool
 pub fn RPBroadcastActivityControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn RPBroadcastActivityControllerDelegate::hash(Self) -> Int32
 pub fn RPBroadcastActivityControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn RPBroadcastActivityControllerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn RPBroadcastActivityControllerDelegate::not_equal(Self, Self) -> Bool
 pub fn RPBroadcastActivityControllerDelegate::on_did_finish_with_broadcast_controller(@Objc2Runtime.ClassDecl, (Self, RPBroadcastActivityController, RPBroadcastController?, @Foundation.NSError?) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn RPBroadcastActivityControllerDelegate::output(Self, &Logger) -> Unit
@@ -272,6 +273,7 @@ pub fn RPBroadcastActivityViewControllerDelegate::equal(Self, Self) -> Bool
 pub fn RPBroadcastActivityViewControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn RPBroadcastActivityViewControllerDelegate::hash(Self) -> Int32
 pub fn RPBroadcastActivityViewControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn RPBroadcastActivityViewControllerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn RPBroadcastActivityViewControllerDelegate::not_equal(Self, Self) -> Bool
 pub fn RPBroadcastActivityViewControllerDelegate::on_did_finish_with_broadcast_controller(@Objc2Runtime.ClassDecl, (Self, RPBroadcastActivityViewController, RPBroadcastController?, @Foundation.NSError?) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn RPBroadcastActivityViewControllerDelegate::output(Self, &Logger) -> Unit
@@ -412,6 +414,7 @@ pub fn RPBroadcastControllerDelegate::equal(Self, Self) -> Bool
 pub fn RPBroadcastControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn RPBroadcastControllerDelegate::hash(Self) -> Int32
 pub fn RPBroadcastControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn RPBroadcastControllerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn RPBroadcastControllerDelegate::not_equal(Self, Self) -> Bool
 pub fn RPBroadcastControllerDelegate::on_did_finish_with_error(@Objc2Runtime.ClassDecl, (Self, RPBroadcastController, @Foundation.NSError?) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn RPBroadcastControllerDelegate::on_did_update_broadcast_url(@Objc2Runtime.ClassDecl, (Self, RPBroadcastController, @Foundation.NSURL) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -686,6 +689,7 @@ pub fn RPPreviewViewControllerDelegate::equal(Self, Self) -> Bool
 pub fn RPPreviewViewControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn RPPreviewViewControllerDelegate::hash(Self) -> Int32
 pub fn RPPreviewViewControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn RPPreviewViewControllerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn RPPreviewViewControllerDelegate::not_equal(Self, Self) -> Bool
 pub fn RPPreviewViewControllerDelegate::on_preview_controller(@Objc2Runtime.ClassDecl, (Self, RPPreviewViewController, @Foundation.NSSet) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn RPPreviewViewControllerDelegate::on_preview_controller_did_finish(@Objc2Runtime.ClassDecl, (Self, RPPreviewViewController) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -895,6 +899,7 @@ pub fn RPScreenRecorderDelegate::equal(Self, Self) -> Bool
 pub fn RPScreenRecorderDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn RPScreenRecorderDelegate::hash(Self) -> Int32
 pub fn RPScreenRecorderDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn RPScreenRecorderDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn RPScreenRecorderDelegate::not_equal(Self, Self) -> Bool
 pub fn RPScreenRecorderDelegate::on_did_stop_recording_with_error(@Objc2Runtime.ClassDecl, (Self, RPScreenRecorder, @Foundation.NSError, RPPreviewViewController?) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn RPScreenRecorderDelegate::on_did_stop_recording_with_preview_view_controller(@Objc2Runtime.ClassDecl, (Self, RPScreenRecorder, RPPreviewViewController?, @Foundation.NSError?) -> Unit) -> @Objc2Runtime.ClassDecl

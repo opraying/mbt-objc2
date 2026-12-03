@@ -223,6 +223,18 @@ fn emit_subclass_fn(owner : String) -> String {
 }
 
 ///|
+/// `C::subclass_anonymous()` for a `class.C.subclassable` class.
+fn emit_subclass_anonymous_fn(owner : String) -> String {
+  "///|\n/// Declare an anonymous MoonBit subclass of `\{owner}`; identical override\n/// sets share one canonical Objective-C class (zero per-instance class leak).\npub fn \{owner}::subclass_anonymous() -> @Objc2Runtime.ClassDecl {\n  @Objc2Runtime.ClassDecl::deriving_anonymous(\{owner}::static_class())\n}"
+}
+
+///|
+/// `P::implement(configure)` for an Objective-C `@protocol`.
+fn emit_protocol_implement_fn(owner : String) -> String {
+  "///|\n/// Create an anonymous `NSObject` conforming to `\{owner}` configured with\n/// `\{owner}::on_*` hooks. Identical hook sets share one canonical Objective-C\n/// class (exact `-respondsToSelector:` with zero per-instance class allocation).\npub fn \{owner}::implement(\n  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,\n) -> \{owner} {\n  let decl = configure(@Objc2Runtime.ClassDecl::anonymous().conform(\"\{owner}\"))\n  \{owner}::from_object(\n    @Objc2Runtime.nonnull_result(decl.instance(), \"\{owner}::implement\"),\n  )\n}"
+}
+
+///|
 /// `@protocol` IR: no superclass and not a root class.
 fn is_protocol_ir(cls : ClassIr, config : TranslationConfig) -> Bool {
   cls.super_name is None &&
@@ -232,8 +244,9 @@ fn is_protocol_ir(cls : ClassIr, config : TranslationConfig) -> Bool {
 }
 
 ///|
-/// `on_*` hooks (and `subclass`) for one emitted class / protocol. Names
-/// are taken after the class's own methods, never shadowing one.
+/// `on_*` hooks (and `subclass` / `subclass_anonymous` / `implement`) for one
+/// emitted class / protocol. Names are taken after the class's own methods,
+/// never shadowing one.
 fn impl_hook_chunks(
   cls : ClassIr,
   pending : Array[(MethodIr, String)],
@@ -250,6 +263,19 @@ fn impl_hook_chunks(
   if subclassable && !used_meth.contains("subclass") {
     used_meth.set("subclass", true)
     out.push(emit_subclass_fn(cls.name))
+  }
+  if subclassable &&
+    !used_meth.contains("subclass_anonymous") &&
+    config.handwritten_methods.get("\{cls.name}\tsubclass_anonymous") !=
+    Some(true) {
+    used_meth.set("subclass_anonymous", true)
+    out.push(emit_subclass_anonymous_fn(cls.name))
+  }
+  if is_protocol &&
+    !used_meth.contains("implement") &&
+    config.handwritten_methods.get("\{cls.name}\timplement") != Some(true) {
+    used_meth.set("implement", true)
+    out.push(emit_protocol_implement_fn(cls.name))
   }
   // Short names first (`on_number_of_rows_in_section`), long form when the
   // short one collides inside this owner.

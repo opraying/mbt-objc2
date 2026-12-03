@@ -163,6 +163,7 @@ pub fn INUIAddVoiceShortcutButtonDelegate::equal(Self, Self) -> Bool
 pub fn INUIAddVoiceShortcutButtonDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn INUIAddVoiceShortcutButtonDelegate::hash(Self) -> Int32
 pub fn INUIAddVoiceShortcutButtonDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn INUIAddVoiceShortcutButtonDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn INUIAddVoiceShortcutButtonDelegate::not_equal(Self, Self) -> Bool
 pub fn INUIAddVoiceShortcutButtonDelegate::on_present_add_voice_shortcut_view_controller(@Objc2Runtime.ClassDecl, (Self, INUIAddVoiceShortcutViewController, INUIAddVoiceShortcutButton) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn INUIAddVoiceShortcutButtonDelegate::on_present_edit_voice_shortcut_view_controller(@Objc2Runtime.ClassDecl, (Self, INUIEditVoiceShortcutViewController, INUIAddVoiceShortcutButton) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -279,6 +280,7 @@ pub fn INUIAddVoiceShortcutViewControllerDelegate::equal(Self, Self) -> Bool
 pub fn INUIAddVoiceShortcutViewControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn INUIAddVoiceShortcutViewControllerDelegate::hash(Self) -> Int32
 pub fn INUIAddVoiceShortcutViewControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn INUIAddVoiceShortcutViewControllerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn INUIAddVoiceShortcutViewControllerDelegate::not_equal(Self, Self) -> Bool
 pub fn INUIAddVoiceShortcutViewControllerDelegate::on_add_voice_shortcut_view_controller_did_cancel(@Objc2Runtime.ClassDecl, (Self, INUIAddVoiceShortcutViewController) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn INUIAddVoiceShortcutViewControllerDelegate::on_did_finish_with_voice_shortcut(@Objc2Runtime.ClassDecl, (Self, INUIAddVoiceShortcutViewController, @Intents.INVoiceShortcut?, @Foundation.NSError?) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -369,6 +371,7 @@ pub fn INUIEditVoiceShortcutViewControllerDelegate::equal(Self, Self) -> Bool
 pub fn INUIEditVoiceShortcutViewControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn INUIEditVoiceShortcutViewControllerDelegate::hash(Self) -> Int32
 pub fn INUIEditVoiceShortcutViewControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn INUIEditVoiceShortcutViewControllerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn INUIEditVoiceShortcutViewControllerDelegate::not_equal(Self, Self) -> Bool
 pub fn INUIEditVoiceShortcutViewControllerDelegate::on_did_delete_voice_shortcut_with_identifier(@Objc2Runtime.ClassDecl, (Self, INUIEditVoiceShortcutViewController, @Foundation.NSUUID) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn INUIEditVoiceShortcutViewControllerDelegate::on_did_update_voice_shortcut(@Objc2Runtime.ClassDecl, (Self, INUIEditVoiceShortcutViewController, @Intents.INVoiceShortcut?, @Foundation.NSError?) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -417,6 +420,7 @@ pub fn INUIHostedViewControlling::equal(Self, Self) -> Bool
 pub fn INUIHostedViewControlling::from_object(@Objc2Runtime.Object) -> Self
 pub fn INUIHostedViewControlling::hash(Self) -> Int32
 pub fn INUIHostedViewControlling::hash_combine(Self, Hasher) -> Unit
+pub fn INUIHostedViewControlling::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn INUIHostedViewControlling::not_equal(Self, Self) -> Bool
 pub fn INUIHostedViewControlling::on_configure_view_for_parameters(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSSet, @Intents.INInteraction, INUIInteractiveBehavior, INUIHostedViewContext, @Objc2Runtime.Block) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn INUIHostedViewControlling::on_configure_with_interaction(@Objc2Runtime.ClassDecl, (Self, @Intents.INInteraction, INUIHostedViewContext, @Objc2Runtime.Block) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -442,6 +446,7 @@ pub fn INUIHostedViewSiriProviding::equal(Self, Self) -> Bool
 pub fn INUIHostedViewSiriProviding::from_object(@Objc2Runtime.Object) -> Self
 pub fn INUIHostedViewSiriProviding::hash(Self) -> Int32
 pub fn INUIHostedViewSiriProviding::hash_combine(Self, Hasher) -> Unit
+pub fn INUIHostedViewSiriProviding::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn INUIHostedViewSiriProviding::not_equal(Self, Self) -> Bool
 pub fn INUIHostedViewSiriProviding::on_displays_map(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
 pub fn INUIHostedViewSiriProviding::on_displays_message(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl

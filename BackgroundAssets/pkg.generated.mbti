@@ -740,6 +740,7 @@ pub fn BADownloadManagerDelegate::equal(Self, Self) -> Bool
 pub fn BADownloadManagerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn BADownloadManagerDelegate::hash(Self) -> Int32
 pub fn BADownloadManagerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn BADownloadManagerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn BADownloadManagerDelegate::not_equal(Self, Self) -> Bool
 pub fn BADownloadManagerDelegate::on_did_receive_challenge(@Objc2Runtime.ClassDecl, (Self, BADownload, @Foundation.NSURLAuthenticationChallenge, (@Foundation.NSURLSessionAuthChallengeDisposition, @Foundation.NSURLCredential?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn BADownloadManagerDelegate::on_did_write_bytes(@Objc2Runtime.ClassDecl, (Self, BADownload, Int64, Int64, Int64) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -800,6 +801,7 @@ pub fn BADownloaderExtension::extension_will_terminate(Self) -> Unit
 pub fn BADownloaderExtension::from_object(@Objc2Runtime.Object) -> Self
 pub fn BADownloaderExtension::hash(Self) -> Int32
 pub fn BADownloaderExtension::hash_combine(Self, Hasher) -> Unit
+pub fn BADownloaderExtension::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn BADownloaderExtension::not_equal(Self, Self) -> Bool
 pub fn BADownloaderExtension::on_background_download_did_receive_challenge(@Objc2Runtime.ClassDecl, (Self, BADownload, @Foundation.NSURLAuthenticationChallenge, (@Foundation.NSURLSessionAuthChallengeDisposition, @Foundation.NSURLCredential?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn BADownloaderExtension::on_background_download_failed_with_error(@Objc2Runtime.ClassDecl, (Self, BADownload, @Foundation.NSError) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -871,6 +873,7 @@ pub fn BAManagedAssetPackDownloadDelegate::equal(Self, Self) -> Bool
 pub fn BAManagedAssetPackDownloadDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn BAManagedAssetPackDownloadDelegate::hash(Self) -> Int32
 pub fn BAManagedAssetPackDownloadDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn BAManagedAssetPackDownloadDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn BAManagedAssetPackDownloadDelegate::not_equal(Self, Self) -> Bool
 pub fn BAManagedAssetPackDownloadDelegate::on_download_of_asset_pack_began(@Objc2Runtime.ClassDecl, (Self, BAAssetPack) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn BAManagedAssetPackDownloadDelegate::on_download_of_asset_pack_failed_with_error(@Objc2Runtime.ClassDecl, (Self, BAAssetPack, @Foundation.NSError) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -897,6 +900,7 @@ pub fn BAManagedDownloaderExtension::equal(Self, Self) -> Bool
 pub fn BAManagedDownloaderExtension::from_object(@Objc2Runtime.Object) -> Self
 pub fn BAManagedDownloaderExtension::hash(Self) -> Int32
 pub fn BAManagedDownloaderExtension::hash_combine(Self, Hasher) -> Unit
+pub fn BAManagedDownloaderExtension::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn BAManagedDownloaderExtension::not_equal(Self, Self) -> Bool
 pub fn BAManagedDownloaderExtension::on_should_download_asset_pack(@Objc2Runtime.ClassDecl, (Self, BAAssetPack) -> Bool) -> @Objc2Runtime.ClassDecl
 pub fn BAManagedDownloaderExtension::output(Self, &Logger) -> Unit

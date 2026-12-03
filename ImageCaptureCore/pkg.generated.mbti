@@ -687,6 +687,7 @@ pub fn ICCameraDeviceDelegate::equal(Self, Self) -> Bool
 pub fn ICCameraDeviceDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn ICCameraDeviceDelegate::hash(Self) -> Int32
 pub fn ICCameraDeviceDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn ICCameraDeviceDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn ICCameraDeviceDelegate::not_equal(Self, Self) -> Bool
 pub fn ICCameraDeviceDelegate::on_camera_device_did_change_capability(@Objc2Runtime.ClassDecl, (Self, ICCameraDevice) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn ICCameraDeviceDelegate::on_camera_device_did_enable_access_restriction(@Objc2Runtime.ClassDecl, (Self, ICDevice) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -726,6 +727,7 @@ pub fn ICCameraDeviceDownloadDelegate::equal(Self, Self) -> Bool
 pub fn ICCameraDeviceDownloadDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn ICCameraDeviceDownloadDelegate::hash(Self) -> Int32
 pub fn ICCameraDeviceDownloadDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn ICCameraDeviceDownloadDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn ICCameraDeviceDownloadDelegate::not_equal(Self, Self) -> Bool
 pub fn ICCameraDeviceDownloadDelegate::on_did_download_file(@Objc2Runtime.ClassDecl, (Self, ICCameraFile, @Foundation.NSError?, @Foundation.NSDictionary, @Objc2Runtime.Ptr) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn ICCameraDeviceDownloadDelegate::on_did_receive_download_progress_for_file(@Objc2Runtime.ClassDecl, (Self, ICCameraFile, Int64, Int64) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -1134,6 +1136,7 @@ pub fn ICDeviceBrowserDelegate::equal(Self, Self) -> Bool
 pub fn ICDeviceBrowserDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn ICDeviceBrowserDelegate::hash(Self) -> Int32
 pub fn ICDeviceBrowserDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn ICDeviceBrowserDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn ICDeviceBrowserDelegate::not_equal(Self, Self) -> Bool
 pub fn ICDeviceBrowserDelegate::on_device_browser_did_cancel_suspend_operations(@Objc2Runtime.ClassDecl, (Self, ICDeviceBrowser) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn ICDeviceBrowserDelegate::on_device_browser_did_enumerate_local_devices(@Objc2Runtime.ClassDecl, (Self, ICDeviceBrowser) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -1173,6 +1176,7 @@ pub fn ICDeviceDelegate::equal(Self, Self) -> Bool
 pub fn ICDeviceDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn ICDeviceDelegate::hash(Self) -> Int32
 pub fn ICDeviceDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn ICDeviceDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn ICDeviceDelegate::not_equal(Self, Self) -> Bool
 pub fn ICDeviceDelegate::on_device_did_become_ready(@Objc2Runtime.ClassDecl, (Self, ICDevice) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn ICDeviceDelegate::on_device_did_change_name(@Objc2Runtime.ClassDecl, (Self, ICDevice) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -1781,6 +1785,7 @@ pub fn ICScannerDeviceDelegate::equal(Self, Self) -> Bool
 pub fn ICScannerDeviceDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn ICScannerDeviceDelegate::hash(Self) -> Int32
 pub fn ICScannerDeviceDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn ICScannerDeviceDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn ICScannerDeviceDelegate::not_equal(Self, Self) -> Bool
 pub fn ICScannerDeviceDelegate::on_did_complete_overview_scan_with_error(@Objc2Runtime.ClassDecl, (Self, ICScannerDevice, @Foundation.NSError?) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn ICScannerDeviceDelegate::on_did_complete_scan_with_error(@Objc2Runtime.ClassDecl, (Self, ICScannerDevice, @Foundation.NSError?) -> Unit) -> @Objc2Runtime.ClassDecl

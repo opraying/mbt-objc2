@@ -3316,6 +3316,7 @@ pub fn AVAssetDownloadDelegate::equal(Self, Self) -> Bool
 pub fn AVAssetDownloadDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn AVAssetDownloadDelegate::hash(Self) -> Int32
 pub fn AVAssetDownloadDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn AVAssetDownloadDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn AVAssetDownloadDelegate::not_equal(Self, Self) -> Bool
 pub fn AVAssetDownloadDelegate::on_aggregate_asset_download_task_did_complete_for_media_selection(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSURLSession, AVAggregateAssetDownloadTask, AVMediaSelection) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn AVAssetDownloadDelegate::on_aggregate_asset_download_task_will_download_to_url(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSURLSession, AVAggregateAssetDownloadTask, @Foundation.NSURL) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -4038,6 +4039,7 @@ pub fn AVAssetReaderCaptionValidationHandling::equal(Self, Self) -> Bool
 pub fn AVAssetReaderCaptionValidationHandling::from_object(@Objc2Runtime.Object) -> Self
 pub fn AVAssetReaderCaptionValidationHandling::hash(Self) -> Int32
 pub fn AVAssetReaderCaptionValidationHandling::hash_combine(Self, Hasher) -> Unit
+pub fn AVAssetReaderCaptionValidationHandling::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn AVAssetReaderCaptionValidationHandling::not_equal(Self, Self) -> Bool
 pub fn AVAssetReaderCaptionValidationHandling::on_did_vend_caption(@Objc2Runtime.ClassDecl, (Self, AVAssetReaderOutputCaptionAdaptor, AVCaption, @Foundation.NSArray) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn AVAssetReaderCaptionValidationHandling::output(Self, &Logger) -> Unit
@@ -4503,6 +4505,7 @@ pub fn AVAssetResourceLoaderDelegate::equal(Self, Self) -> Bool
 pub fn AVAssetResourceLoaderDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn AVAssetResourceLoaderDelegate::hash(Self) -> Int32
 pub fn AVAssetResourceLoaderDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn AVAssetResourceLoaderDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn AVAssetResourceLoaderDelegate::not_equal(Self, Self) -> Bool
 pub fn AVAssetResourceLoaderDelegate::on_did_cancel_authentication_challenge(@Objc2Runtime.ClassDecl, (Self, AVAssetResourceLoader, @Foundation.NSURLAuthenticationChallenge) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn AVAssetResourceLoaderDelegate::on_did_cancel_loading_request(@Objc2Runtime.ClassDecl, (Self, AVAssetResourceLoader, AVAssetResourceLoadingRequest) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -5746,6 +5749,7 @@ pub fn AVAssetWriterDelegate::equal(Self, Self) -> Bool
 pub fn AVAssetWriterDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn AVAssetWriterDelegate::hash(Self) -> Int32
 pub fn AVAssetWriterDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn AVAssetWriterDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn AVAssetWriterDelegate::not_equal(Self, Self) -> Bool
 pub fn AVAssetWriterDelegate::on_did_output_segment_data_segment_type(@Objc2Runtime.ClassDecl, (Self, AVAssetWriter, @Foundation.NSData, AVAssetSegmentType) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn AVAssetWriterDelegate::on_did_output_segment_data_segment_type_segment_report(@Objc2Runtime.ClassDecl, (Self, AVAssetWriter, @Foundation.NSData, AVAssetSegmentType, AVAssetSegmentReport?) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -6454,6 +6458,7 @@ pub fn AVAsynchronousKeyValueLoading::equal(Self, Self) -> Bool
 pub fn AVAsynchronousKeyValueLoading::from_object(@Objc2Runtime.Object) -> Self
 pub fn AVAsynchronousKeyValueLoading::hash(Self) -> Int32
 pub fn AVAsynchronousKeyValueLoading::hash_combine(Self, Hasher) -> Unit
+pub fn AVAsynchronousKeyValueLoading::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn AVAsynchronousKeyValueLoading::load_values_asynchronously_for_keys(Self, @Foundation.NSArrayOf[@Foundation.NSString], () -> Unit) -> Unit
 pub async fn AVAsynchronousKeyValueLoading::load_values_asynchronously_for_keys_async(Self, @Foundation.NSArrayOf[@Foundation.NSString]) -> Unit raise @Objc2Runtime.CocoaError
 pub fn AVAsynchronousKeyValueLoading::load_values_asynchronously_for_keys_raw(Self, @Foundation.NSArrayOf[@Foundation.NSString], @Objc2Runtime.Block) -> Unit
@@ -8234,6 +8239,7 @@ pub fn AVCaptureAudioDataOutputSampleBufferDelegate::equal(Self, Self) -> Bool
 pub fn AVCaptureAudioDataOutputSampleBufferDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn AVCaptureAudioDataOutputSampleBufferDelegate::hash(Self) -> Int32
 pub fn AVCaptureAudioDataOutputSampleBufferDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn AVCaptureAudioDataOutputSampleBufferDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn AVCaptureAudioDataOutputSampleBufferDelegate::not_equal(Self, Self) -> Bool
 pub fn AVCaptureAudioDataOutputSampleBufferDelegate::on_did_output_sample_buffer(@Objc2Runtime.ClassDecl, (Self, AVCaptureOutput, @CoreMedia.CMSampleBuffer, AVCaptureConnection) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn AVCaptureAudioDataOutputSampleBufferDelegate::output(Self, &Logger) -> Unit
@@ -8610,6 +8616,7 @@ pub fn AVCaptureBroadcastVideoOutputDelegate::equal(Self, Self) -> Bool
 pub fn AVCaptureBroadcastVideoOutputDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn AVCaptureBroadcastVideoOutputDelegate::hash(Self) -> Int32
 pub fn AVCaptureBroadcastVideoOutputDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn AVCaptureBroadcastVideoOutputDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn AVCaptureBroadcastVideoOutputDelegate::not_equal(Self, Self) -> Bool
 pub fn AVCaptureBroadcastVideoOutputDelegate::output(Self, &Logger) -> Unit
 pub fn AVCaptureBroadcastVideoOutputDelegate::static_class() -> @Objc2Runtime.Class?
@@ -8976,6 +8983,7 @@ pub fn AVCaptureDataOutputSynchronizerDelegate::equal(Self, Self) -> Bool
 pub fn AVCaptureDataOutputSynchronizerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn AVCaptureDataOutputSynchronizerDelegate::hash(Self) -> Int32
 pub fn AVCaptureDataOutputSynchronizerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn AVCaptureDataOutputSynchronizerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn AVCaptureDataOutputSynchronizerDelegate::not_equal(Self, Self) -> Bool
 pub fn AVCaptureDataOutputSynchronizerDelegate::on_did_output_synchronized_data_collection(@Objc2Runtime.ClassDecl, (Self, AVCaptureDataOutputSynchronizer, AVCaptureSynchronizedDataCollection) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn AVCaptureDataOutputSynchronizerDelegate::output(Self, &Logger) -> Unit
@@ -9104,6 +9112,7 @@ pub fn AVCaptureDepthDataOutputDelegate::equal(Self, Self) -> Bool
 pub fn AVCaptureDepthDataOutputDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn AVCaptureDepthDataOutputDelegate::hash(Self) -> Int32
 pub fn AVCaptureDepthDataOutputDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn AVCaptureDepthDataOutputDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn AVCaptureDepthDataOutputDelegate::not_equal(Self, Self) -> Bool
 pub fn AVCaptureDepthDataOutputDelegate::output(Self, &Logger) -> Unit
 pub fn AVCaptureDepthDataOutputDelegate::static_class() -> @Objc2Runtime.Class?
@@ -10317,6 +10326,7 @@ pub fn AVCaptureFileOutputDelegate::equal(Self, Self) -> Bool
 pub fn AVCaptureFileOutputDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn AVCaptureFileOutputDelegate::hash(Self) -> Int32
 pub fn AVCaptureFileOutputDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn AVCaptureFileOutputDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn AVCaptureFileOutputDelegate::not_equal(Self, Self) -> Bool
 pub fn AVCaptureFileOutputDelegate::on_capture_output(@Objc2Runtime.ClassDecl, (Self, AVCaptureFileOutput, @CoreMedia.CMSampleBuffer, AVCaptureConnection) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn AVCaptureFileOutputDelegate::on_capture_output_should_provide_sample_accurate_recording_start(@Objc2Runtime.ClassDecl, (Self, AVCaptureOutput) -> Bool) -> @Objc2Runtime.ClassDecl
@@ -10348,6 +10358,7 @@ pub fn AVCaptureFileOutputRecordingDelegate::equal(Self, Self) -> Bool
 pub fn AVCaptureFileOutputRecordingDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn AVCaptureFileOutputRecordingDelegate::hash(Self) -> Int32
 pub fn AVCaptureFileOutputRecordingDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn AVCaptureFileOutputRecordingDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn AVCaptureFileOutputRecordingDelegate::not_equal(Self, Self) -> Bool
 pub fn AVCaptureFileOutputRecordingDelegate::on_capture_output_did_finish_recording_to_output_file_at_url(@Objc2Runtime.ClassDecl, (Self, AVCaptureFileOutput, @Foundation.NSURL, @Foundation.NSArray, @Foundation.NSError?) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn AVCaptureFileOutputRecordingDelegate::on_capture_output_did_pause_recording_to_output_file_at_url(@Objc2Runtime.ClassDecl, (Self, AVCaptureFileOutput, @Foundation.NSURL, @Foundation.NSArray) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -10888,6 +10899,7 @@ pub fn AVCaptureMetadataOutputObjectsDelegate::equal(Self, Self) -> Bool
 pub fn AVCaptureMetadataOutputObjectsDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn AVCaptureMetadataOutputObjectsDelegate::hash(Self) -> Int32
 pub fn AVCaptureMetadataOutputObjectsDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn AVCaptureMetadataOutputObjectsDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn AVCaptureMetadataOutputObjectsDelegate::not_equal(Self, Self) -> Bool
 pub fn AVCaptureMetadataOutputObjectsDelegate::on_did_output_metadata_objects(@Objc2Runtime.ClassDecl, (Self, AVCaptureOutput, @Foundation.NSArray, AVCaptureConnection) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn AVCaptureMetadataOutputObjectsDelegate::output(Self, &Logger) -> Unit
@@ -11347,6 +11359,7 @@ pub fn AVCapturePhotoCaptureDelegate::equal(Self, Self) -> Bool
 pub fn AVCapturePhotoCaptureDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn AVCapturePhotoCaptureDelegate::hash(Self) -> Int32
 pub fn AVCapturePhotoCaptureDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn AVCapturePhotoCaptureDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn AVCapturePhotoCaptureDelegate::not_equal(Self, Self) -> Bool
 pub fn AVCapturePhotoCaptureDelegate::on_capture_output_did_capture_photo_for_resolved_settings(@Objc2Runtime.ClassDecl, (Self, AVCapturePhotoOutput, AVCaptureResolvedPhotoSettings) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn AVCapturePhotoCaptureDelegate::on_capture_output_did_finish_capture_for_resolved_settings(@Objc2Runtime.ClassDecl, (Self, AVCapturePhotoOutput, AVCaptureResolvedPhotoSettings, @Foundation.NSError?) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -11376,6 +11389,7 @@ pub fn AVCapturePhotoFileDataRepresentationCustomizer::equal(Self, Self) -> Bool
 pub fn AVCapturePhotoFileDataRepresentationCustomizer::from_object(@Objc2Runtime.Object) -> Self
 pub fn AVCapturePhotoFileDataRepresentationCustomizer::hash(Self) -> Int32
 pub fn AVCapturePhotoFileDataRepresentationCustomizer::hash_combine(Self, Hasher) -> Unit
+pub fn AVCapturePhotoFileDataRepresentationCustomizer::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn AVCapturePhotoFileDataRepresentationCustomizer::not_equal(Self, Self) -> Bool
 pub fn AVCapturePhotoFileDataRepresentationCustomizer::on_replacement_apple_pro_raw_compression_settings_for_photo(@Objc2Runtime.ClassDecl, (Self, AVCapturePhoto, @Foundation.NSDictionary, Int64) -> @Foundation.NSDictionary?) -> @Objc2Runtime.ClassDecl
 pub fn AVCapturePhotoFileDataRepresentationCustomizer::on_replacement_depth_data_for_photo(@Objc2Runtime.ClassDecl, (Self, AVCapturePhoto) -> AVDepthData?) -> @Objc2Runtime.ClassDecl
@@ -11633,6 +11647,7 @@ pub fn AVCapturePhotoOutputReadinessCoordinatorDelegate::equal(Self, Self) -> Bo
 pub fn AVCapturePhotoOutputReadinessCoordinatorDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn AVCapturePhotoOutputReadinessCoordinatorDelegate::hash(Self) -> Int32
 pub fn AVCapturePhotoOutputReadinessCoordinatorDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn AVCapturePhotoOutputReadinessCoordinatorDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn AVCapturePhotoOutputReadinessCoordinatorDelegate::not_equal(Self, Self) -> Bool
 pub fn AVCapturePhotoOutputReadinessCoordinatorDelegate::on_capture_readiness_did_change(@Objc2Runtime.ClassDecl, (Self, AVCapturePhotoOutputReadinessCoordinator, AVCapturePhotoOutputCaptureReadiness) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn AVCapturePhotoOutputReadinessCoordinatorDelegate::output(Self, &Logger) -> Unit
@@ -12145,6 +12160,7 @@ pub fn AVCaptureSessionControlsDelegate::equal(Self, Self) -> Bool
 pub fn AVCaptureSessionControlsDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn AVCaptureSessionControlsDelegate::hash(Self) -> Int32
 pub fn AVCaptureSessionControlsDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn AVCaptureSessionControlsDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn AVCaptureSessionControlsDelegate::not_equal(Self, Self) -> Bool
 pub fn AVCaptureSessionControlsDelegate::on_session_controls_did_become_active(@Objc2Runtime.ClassDecl, (Self, AVCaptureSession) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn AVCaptureSessionControlsDelegate::on_session_controls_did_become_inactive(@Objc2Runtime.ClassDecl, (Self, AVCaptureSession) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -12177,6 +12193,7 @@ pub fn AVCaptureSessionDeferredStartDelegate::equal(Self, Self) -> Bool
 pub fn AVCaptureSessionDeferredStartDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn AVCaptureSessionDeferredStartDelegate::hash(Self) -> Int32
 pub fn AVCaptureSessionDeferredStartDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn AVCaptureSessionDeferredStartDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn AVCaptureSessionDeferredStartDelegate::not_equal(Self, Self) -> Bool
 pub fn AVCaptureSessionDeferredStartDelegate::on_session_did_run_deferred_start(@Objc2Runtime.ClassDecl, (Self, AVCaptureSession) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn AVCaptureSessionDeferredStartDelegate::on_session_will_run_deferred_start(@Objc2Runtime.ClassDecl, (Self, AVCaptureSession) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -13182,6 +13199,7 @@ pub fn AVCaptureTimecodeGeneratorDelegate::equal(Self, Self) -> Bool
 pub fn AVCaptureTimecodeGeneratorDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn AVCaptureTimecodeGeneratorDelegate::hash(Self) -> Int32
 pub fn AVCaptureTimecodeGeneratorDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn AVCaptureTimecodeGeneratorDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn AVCaptureTimecodeGeneratorDelegate::not_equal(Self, Self) -> Bool
 pub fn AVCaptureTimecodeGeneratorDelegate::on_did_update_available_sources(@Objc2Runtime.ClassDecl, (Self, AVCaptureTimecodeGenerator, @Foundation.NSArray) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn AVCaptureTimecodeGeneratorDelegate::on_transitioned_to_synchronization_status(@Objc2Runtime.ClassDecl, (Self, AVCaptureTimecodeGenerator, AVCaptureTimecodeGeneratorSynchronizationStatus, AVCaptureTimecodeSource) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -13445,6 +13463,7 @@ pub fn AVCaptureVideoDataOutputSampleBufferDelegate::equal(Self, Self) -> Bool
 pub fn AVCaptureVideoDataOutputSampleBufferDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn AVCaptureVideoDataOutputSampleBufferDelegate::hash(Self) -> Int32
 pub fn AVCaptureVideoDataOutputSampleBufferDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn AVCaptureVideoDataOutputSampleBufferDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn AVCaptureVideoDataOutputSampleBufferDelegate::not_equal(Self, Self) -> Bool
 pub fn AVCaptureVideoDataOutputSampleBufferDelegate::on_did_drop_sample_buffer(@Objc2Runtime.ClassDecl, (Self, AVCaptureOutput, @CoreMedia.CMSampleBuffer, AVCaptureConnection) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn AVCaptureVideoDataOutputSampleBufferDelegate::on_did_output_sample_buffer(@Objc2Runtime.ClassDecl, (Self, AVCaptureOutput, @CoreMedia.CMSampleBuffer, AVCaptureConnection) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -13951,6 +13970,7 @@ pub fn AVContentKeyRecipient::equal(Self, Self) -> Bool
 pub fn AVContentKeyRecipient::from_object(@Objc2Runtime.Object) -> Self
 pub fn AVContentKeyRecipient::hash(Self) -> Int32
 pub fn AVContentKeyRecipient::hash_combine(Self, Hasher) -> Unit
+pub fn AVContentKeyRecipient::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn AVContentKeyRecipient::may_require_content_keys_for_media_data_processing(Self) -> Bool
 pub fn AVContentKeyRecipient::not_equal(Self, Self) -> Bool
 pub fn AVContentKeyRecipient::on_did_provide_content_key(@Objc2Runtime.ClassDecl, (Self, AVContentKeySession, AVContentKey) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -14211,6 +14231,7 @@ pub fn AVContentKeySessionDelegate::equal(Self, Self) -> Bool
 pub fn AVContentKeySessionDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn AVContentKeySessionDelegate::hash(Self) -> Int32
 pub fn AVContentKeySessionDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn AVContentKeySessionDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn AVContentKeySessionDelegate::not_equal(Self, Self) -> Bool
 pub fn AVContentKeySessionDelegate::on_content_key_request(@Objc2Runtime.ClassDecl, (Self, AVContentKeySession, AVContentKeyRequest, @Foundation.NSError) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn AVContentKeySessionDelegate::on_content_key_request_did_succeed(@Objc2Runtime.ClassDecl, (Self, AVContentKeySession, AVContentKeyRequest) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -15460,6 +15481,7 @@ pub fn AVExternalSyncDeviceDelegate::external_sync_device_status_did_change_avai
 pub fn AVExternalSyncDeviceDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn AVExternalSyncDeviceDelegate::hash(Self) -> Int32
 pub fn AVExternalSyncDeviceDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn AVExternalSyncDeviceDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn AVExternalSyncDeviceDelegate::not_equal(Self, Self) -> Bool
 pub fn AVExternalSyncDeviceDelegate::on_external_sync_device_status_did_change(@Objc2Runtime.ClassDecl, (Self, AVExternalSyncDevice) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn AVExternalSyncDeviceDelegate::on_failed_with_error(@Objc2Runtime.ClassDecl, (Self, AVExternalSyncDevice, @Foundation.NSError?) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -15583,6 +15605,7 @@ pub fn AVFragmentMinding::equal(Self, Self) -> Bool
 pub fn AVFragmentMinding::from_object(@Objc2Runtime.Object) -> Self
 pub fn AVFragmentMinding::hash(Self) -> Int32
 pub fn AVFragmentMinding::hash_combine(Self, Hasher) -> Unit
+pub fn AVFragmentMinding::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn AVFragmentMinding::is_associated_with_fragment_minder(Self) -> Bool
 pub fn AVFragmentMinding::not_equal(Self, Self) -> Bool
 pub fn AVFragmentMinding::on_is_associated_with_fragment_minder(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
@@ -17951,6 +17974,7 @@ pub fn AVMetricEventStreamSubscriber::equal(Self, Self) -> Bool
 pub fn AVMetricEventStreamSubscriber::from_object(@Objc2Runtime.Object) -> Self
 pub fn AVMetricEventStreamSubscriber::hash(Self) -> Int32
 pub fn AVMetricEventStreamSubscriber::hash_combine(Self, Hasher) -> Unit
+pub fn AVMetricEventStreamSubscriber::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn AVMetricEventStreamSubscriber::not_equal(Self, Self) -> Bool
 pub fn AVMetricEventStreamSubscriber::on_publisher(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSObject, AVMetricEvent) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn AVMetricEventStreamSubscriber::output(Self, &Logger) -> Unit
@@ -21144,6 +21168,7 @@ pub fn AVPlaybackCoordinatorPlaybackControlDelegate::equal(Self, Self) -> Bool
 pub fn AVPlaybackCoordinatorPlaybackControlDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn AVPlaybackCoordinatorPlaybackControlDelegate::hash(Self) -> Int32
 pub fn AVPlaybackCoordinatorPlaybackControlDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn AVPlaybackCoordinatorPlaybackControlDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn AVPlaybackCoordinatorPlaybackControlDelegate::not_equal(Self, Self) -> Bool
 pub fn AVPlaybackCoordinatorPlaybackControlDelegate::on_did_issue_buffering_command(@Objc2Runtime.ClassDecl, (Self, AVDelegatingPlaybackCoordinator, AVDelegatingPlaybackCoordinatorBufferingCommand, () -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn AVPlaybackCoordinatorPlaybackControlDelegate::on_did_issue_pause_command(@Objc2Runtime.ClassDecl, (Self, AVDelegatingPlaybackCoordinator, AVDelegatingPlaybackCoordinatorPauseCommand, () -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -22344,6 +22369,7 @@ pub fn AVPlayerItemLegibleOutputPushDelegate::equal(Self, Self) -> Bool
 pub fn AVPlayerItemLegibleOutputPushDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn AVPlayerItemLegibleOutputPushDelegate::hash(Self) -> Int32
 pub fn AVPlayerItemLegibleOutputPushDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn AVPlayerItemLegibleOutputPushDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn AVPlayerItemLegibleOutputPushDelegate::legible_output(Self, AVPlayerItemLegibleOutput, did_output_attributed_strings~ : @Foundation.NSArrayOf[@Foundation.NSAttributedString], native_sample_buffers~ : @Foundation.NSArray, for_item_time~ : @CoreMedia.CMTime) -> Unit
 pub fn AVPlayerItemLegibleOutputPushDelegate::not_equal(Self, Self) -> Bool
 pub fn AVPlayerItemLegibleOutputPushDelegate::output(Self, &Logger) -> Unit
@@ -22468,6 +22494,7 @@ pub fn AVPlayerItemMetadataCollectorPushDelegate::equal(Self, Self) -> Bool
 pub fn AVPlayerItemMetadataCollectorPushDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn AVPlayerItemMetadataCollectorPushDelegate::hash(Self) -> Int32
 pub fn AVPlayerItemMetadataCollectorPushDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn AVPlayerItemMetadataCollectorPushDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn AVPlayerItemMetadataCollectorPushDelegate::metadata_collector(Self, AVPlayerItemMetadataCollector, did_collect_date_range_metadata_groups~ : @Foundation.NSArrayOf[AVDateRangeMetadataGroup], indexes_of_new_groups~ : @Foundation.NSIndexSet, indexes_of_modified_groups~ : @Foundation.NSIndexSet) -> Unit
 pub fn AVPlayerItemMetadataCollectorPushDelegate::not_equal(Self, Self) -> Bool
 pub fn AVPlayerItemMetadataCollectorPushDelegate::on_did_collect_date_range_metadata_groups(@Objc2Runtime.ClassDecl, (Self, AVPlayerItemMetadataCollector, @Foundation.NSArray, @Foundation.NSIndexSet, @Foundation.NSIndexSet) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -22548,6 +22575,7 @@ pub fn AVPlayerItemMetadataOutputPushDelegate::equal(Self, Self) -> Bool
 pub fn AVPlayerItemMetadataOutputPushDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn AVPlayerItemMetadataOutputPushDelegate::hash(Self) -> Int32
 pub fn AVPlayerItemMetadataOutputPushDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn AVPlayerItemMetadataOutputPushDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn AVPlayerItemMetadataOutputPushDelegate::metadata_output(Self, AVPlayerItemMetadataOutput, did_output_timed_metadata_groups~ : @Foundation.NSArrayOf[AVTimedMetadataGroup], from_player_item_track? : AVPlayerItemTrack) -> Unit
 pub fn AVPlayerItemMetadataOutputPushDelegate::not_equal(Self, Self) -> Bool
 pub fn AVPlayerItemMetadataOutputPushDelegate::on_did_output_timed_metadata_groups(@Objc2Runtime.ClassDecl, (Self, AVPlayerItemMetadataOutput, @Foundation.NSArray, AVPlayerItemTrack?) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -22623,6 +22651,7 @@ pub fn AVPlayerItemOutputPullDelegate::equal(Self, Self) -> Bool
 pub fn AVPlayerItemOutputPullDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn AVPlayerItemOutputPullDelegate::hash(Self) -> Int32
 pub fn AVPlayerItemOutputPullDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn AVPlayerItemOutputPullDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn AVPlayerItemOutputPullDelegate::not_equal(Self, Self) -> Bool
 pub fn AVPlayerItemOutputPullDelegate::on_output_media_data_will_change(@Objc2Runtime.ClassDecl, (Self, AVPlayerItemOutput) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn AVPlayerItemOutputPullDelegate::on_output_sequence_was_flushed(@Objc2Runtime.ClassDecl, (Self, AVPlayerItemOutput) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -22647,6 +22676,7 @@ pub fn AVPlayerItemOutputPushDelegate::equal(Self, Self) -> Bool
 pub fn AVPlayerItemOutputPushDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn AVPlayerItemOutputPushDelegate::hash(Self) -> Int32
 pub fn AVPlayerItemOutputPushDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn AVPlayerItemOutputPushDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn AVPlayerItemOutputPushDelegate::not_equal(Self, Self) -> Bool
 pub fn AVPlayerItemOutputPushDelegate::on_output_sequence_was_flushed(@Objc2Runtime.ClassDecl, (Self, AVPlayerItemOutput) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn AVPlayerItemOutputPushDelegate::output(Self, &Logger) -> Unit
@@ -22759,6 +22789,7 @@ pub fn AVPlayerItemRenderedLegibleOutputPushDelegate::equal(Self, Self) -> Bool
 pub fn AVPlayerItemRenderedLegibleOutputPushDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn AVPlayerItemRenderedLegibleOutputPushDelegate::hash(Self) -> Int32
 pub fn AVPlayerItemRenderedLegibleOutputPushDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn AVPlayerItemRenderedLegibleOutputPushDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn AVPlayerItemRenderedLegibleOutputPushDelegate::not_equal(Self, Self) -> Bool
 pub fn AVPlayerItemRenderedLegibleOutputPushDelegate::output(Self, &Logger) -> Unit
 pub fn AVPlayerItemRenderedLegibleOutputPushDelegate::rendered_legible_output(Self, AVPlayerItemRenderedLegibleOutput, did_output_rendered_caption_images~ : @Foundation.NSArrayOf[AVRenderedCaptionImage], for_item_time~ : @CoreMedia.CMTime) -> Unit raise @Objc2Runtime.CocoaError
@@ -23024,6 +23055,7 @@ pub fn AVPlayerItemSampleBufferOutputDelegate::equal(Self, Self) -> Bool
 pub fn AVPlayerItemSampleBufferOutputDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn AVPlayerItemSampleBufferOutputDelegate::hash(Self) -> Int32
 pub fn AVPlayerItemSampleBufferOutputDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn AVPlayerItemSampleBufferOutputDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn AVPlayerItemSampleBufferOutputDelegate::not_equal(Self, Self) -> Bool
 pub fn AVPlayerItemSampleBufferOutputDelegate::on_output_media_data_available(@Objc2Runtime.ClassDecl, (Self, AVPlayerItemSampleBufferOutput) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn AVPlayerItemSampleBufferOutputDelegate::on_output_sequence_was_restarted(@Objc2Runtime.ClassDecl, (Self, AVPlayerItemSampleBufferOutput) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -23594,6 +23626,7 @@ pub fn AVPlayerPlaybackCoordinatorDelegate::equal(Self, Self) -> Bool
 pub fn AVPlayerPlaybackCoordinatorDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn AVPlayerPlaybackCoordinatorDelegate::hash(Self) -> Int32
 pub fn AVPlayerPlaybackCoordinatorDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn AVPlayerPlaybackCoordinatorDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn AVPlayerPlaybackCoordinatorDelegate::not_equal(Self, Self) -> Bool
 pub fn AVPlayerPlaybackCoordinatorDelegate::on_identifier_for_player_item(@Objc2Runtime.ClassDecl, (Self, AVPlayerPlaybackCoordinator, AVPlayerItem) -> @Foundation.NSString?) -> @Objc2Runtime.ClassDecl
 pub fn AVPlayerPlaybackCoordinatorDelegate::on_interstitial_time_ranges_for_player_item(@Objc2Runtime.ClassDecl, (Self, AVPlayerPlaybackCoordinator, AVPlayerItem) -> @Foundation.NSArray?) -> @Objc2Runtime.ClassDecl
@@ -24032,6 +24065,7 @@ pub fn AVQueuedSampleBufferRendering::from_object(@Objc2Runtime.Object) -> Self
 pub fn AVQueuedSampleBufferRendering::has_sufficient_media_data_for_reliable_playback_start(Self) -> Bool
 pub fn AVQueuedSampleBufferRendering::hash(Self) -> Int32
 pub fn AVQueuedSampleBufferRendering::hash_combine(Self, Hasher) -> Unit
+pub fn AVQueuedSampleBufferRendering::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn AVQueuedSampleBufferRendering::is_ready_for_more_media_data(Self) -> Bool
 pub fn AVQueuedSampleBufferRendering::not_equal(Self, Self) -> Bool
 pub fn AVQueuedSampleBufferRendering::on_enqueue_sample_buffer(@Objc2Runtime.ClassDecl, (Self, @CoreMedia.CMSampleBuffer) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -25199,6 +25233,7 @@ pub fn AVVideoCompositing::equal(Self, Self) -> Bool
 pub fn AVVideoCompositing::from_object(@Objc2Runtime.Object) -> Self
 pub fn AVVideoCompositing::hash(Self) -> Int32
 pub fn AVVideoCompositing::hash_combine(Self, Hasher) -> Unit
+pub fn AVVideoCompositing::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn AVVideoCompositing::not_equal(Self, Self) -> Bool
 pub fn AVVideoCompositing::on_anticipate_rendering_using_hint(@Objc2Runtime.ClassDecl, (Self, AVVideoCompositionRenderHint) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn AVVideoCompositing::on_can_conform_color_of_source_frames(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
@@ -25587,6 +25622,7 @@ pub fn AVVideoCompositionValidationHandling::equal(Self, Self) -> Bool
 pub fn AVVideoCompositionValidationHandling::from_object(@Objc2Runtime.Object) -> Self
 pub fn AVVideoCompositionValidationHandling::hash(Self) -> Int32
 pub fn AVVideoCompositionValidationHandling::hash_combine(Self, Hasher) -> Unit
+pub fn AVVideoCompositionValidationHandling::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn AVVideoCompositionValidationHandling::not_equal(Self, Self) -> Bool
 pub fn AVVideoCompositionValidationHandling::on_should_continue_validating_after_finding_invalid_time_range_in_instruction(@Objc2Runtime.ClassDecl, (Self, AVVideoComposition, AVVideoCompositionInstruction) -> Bool) -> @Objc2Runtime.ClassDecl
 pub fn AVVideoCompositionValidationHandling::on_should_continue_validating_after_finding_invalid_track_id_in_instruction(@Objc2Runtime.ClassDecl, (Self, AVVideoComposition, AVVideoCompositionInstruction, AVVideoCompositionLayerInstruction, AVAsset) -> Bool) -> @Objc2Runtime.ClassDecl

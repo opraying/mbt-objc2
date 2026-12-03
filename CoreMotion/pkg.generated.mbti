@@ -726,6 +726,7 @@ pub fn CMFallDetectionDelegate::fall_detection_manager_raw(Self, CMFallDetection
 pub fn CMFallDetectionDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn CMFallDetectionDelegate::hash(Self) -> Int32
 pub fn CMFallDetectionDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn CMFallDetectionDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn CMFallDetectionDelegate::not_equal(Self, Self) -> Bool
 pub fn CMFallDetectionDelegate::on_did_detect_event(@Objc2Runtime.ClassDecl, (Self, CMFallDetectionManager, CMFallDetectionEvent, () -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn CMFallDetectionDelegate::on_fall_detection_manager_did_change_authorization(@Objc2Runtime.ClassDecl, (Self, CMFallDetectionManager) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -1106,6 +1107,7 @@ pub fn CMHeadphoneMotionManagerDelegate::hash(Self) -> Int32
 pub fn CMHeadphoneMotionManagerDelegate::hash_combine(Self, Hasher) -> Unit
 pub fn CMHeadphoneMotionManagerDelegate::headphone_motion_manager_did_connect(Self, CMHeadphoneMotionManager) -> Unit
 pub fn CMHeadphoneMotionManagerDelegate::headphone_motion_manager_did_disconnect(Self, CMHeadphoneMotionManager) -> Unit
+pub fn CMHeadphoneMotionManagerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn CMHeadphoneMotionManagerDelegate::not_equal(Self, Self) -> Bool
 pub fn CMHeadphoneMotionManagerDelegate::on_headphone_motion_manager_did_connect(@Objc2Runtime.ClassDecl, (Self, CMHeadphoneMotionManager) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn CMHeadphoneMotionManagerDelegate::on_headphone_motion_manager_did_disconnect(@Objc2Runtime.ClassDecl, (Self, CMHeadphoneMotionManager) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -2589,6 +2591,7 @@ pub fn CMWaterSubmersionManagerDelegate::equal(Self, Self) -> Bool
 pub fn CMWaterSubmersionManagerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn CMWaterSubmersionManagerDelegate::hash(Self) -> Int32
 pub fn CMWaterSubmersionManagerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn CMWaterSubmersionManagerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn CMWaterSubmersionManagerDelegate::manager_did_update_event(Self, CMWaterSubmersionManager, CMWaterSubmersionEvent) -> Unit
 pub fn CMWaterSubmersionManagerDelegate::manager_did_update_measurement(Self, CMWaterSubmersionManager, CMWaterSubmersionMeasurement) -> Unit
 pub fn CMWaterSubmersionManagerDelegate::manager_did_update_temperature(Self, CMWaterSubmersionManager, CMWaterTemperature) -> Unit

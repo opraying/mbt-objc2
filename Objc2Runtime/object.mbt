@@ -1360,6 +1360,44 @@ extern "C" fn objc2_msg_send_void_block(
 ) -> Unit = "objc2_msg_send_void_block"
 
 ///|
+extern "C" fn objc2_block_noop_void() -> NullableObject = "objc2_block_noop_void"
+
+///|
+extern "C" fn objc2_block_noop_id() -> NullableObject = "objc2_block_noop_id"
+
+///|
+extern "C" fn objc2_block_noop_bool() -> NullableObject = "objc2_block_noop_bool"
+
+///|
+extern "C" fn objc2_block_noop_bool_id() -> NullableObject = "objc2_block_noop_bool_id"
+
+///|
+/// Zero-allocation static `_NSConcreteGlobalBlock` `void (^)(void)` no-op.
+/// Never allocates via `_Block_copy`, never enables multi-threaded GIL mode,
+/// and never acquires the MoonBit GIL on invoke (safe on Mach real-time threads).
+pub fn block_noop_void() -> Block {
+  nonnull_result(adopt_block(objc2_block_noop_void()), "block_noop_void")
+}
+
+///|
+/// Zero-allocation static `_NSConcreteGlobalBlock` `void (^)(id)` no-op.
+pub fn block_noop_id() -> Block {
+  nonnull_result(adopt_block(objc2_block_noop_id()), "block_noop_id")
+}
+
+///|
+/// Zero-allocation static `_NSConcreteGlobalBlock` `void (^)(BOOL)` no-op.
+pub fn block_noop_bool() -> Block {
+  nonnull_result(adopt_block(objc2_block_noop_bool()), "block_noop_bool")
+}
+
+///|
+/// Zero-allocation static `_NSConcreteGlobalBlock` `void (^)(BOOL, id)` no-op.
+pub fn block_noop_bool_id() -> Block {
+  nonnull_result(adopt_block(objc2_block_noop_bool_id()), "block_noop_bool_id")
+}
+
+///|
 /// Heap ObjC Block `void (^)(void)` that calls `f`. The closure is retained for
 /// the Block's lifetime and runs with the MoonBit lock held on whichever
 /// thread invokes the Block. `None` only if the Block cannot be allocated.
@@ -3998,6 +4036,21 @@ pub extern "C" fn object_description_string(a : Object) -> String = "objc2_objec
 /// `[a isKindOfClass:cls]`.
 #borrow(a, cls)
 pub extern "C" fn object_is_kind_of(a : Object, cls : Class) -> Bool = "objc2_object_is_kind_of"
+
+///|
+/// `[a respondsToSelector:sel]` via `objc_opt_respondsToSelector` under leaf GIL.
+#borrow(a, sel)
+pub extern "C" fn object_responds_to_selector(a : Object, sel : Sel) -> Bool = "objc2_object_responds_to"
+
+///|
+#borrow(a)
+extern "C" fn objc2_object_class(a : Object) -> Class = "objc2_object_class"
+
+///|
+/// `[a class]` via `objc_opt_class` under leaf GIL (`None` for nil).
+pub fn object_class(a : Object) -> Class? {
+  adopt_class(objc2_object_class(a))
+}
 
 ///|
 /// Checked dynamic ObjC cast (`isKindOfClass:` when `To::static_class()`

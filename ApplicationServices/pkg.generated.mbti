@@ -5643,6 +5643,7 @@ pub fn PDEPanel::equal(Self, Self) -> Bool
 pub fn PDEPanel::from_object(@Objc2Runtime.Object) -> Self
 pub fn PDEPanel::hash(Self) -> Int32
 pub fn PDEPanel::hash_combine(Self, Hasher) -> Unit
+pub fn PDEPanel::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn PDEPanel::not_equal(Self, Self) -> Bool
 pub fn PDEPanel::on_panel_kind(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSString?) -> @Objc2Runtime.ClassDecl
 pub fn PDEPanel::on_panel_name(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSString?) -> @Objc2Runtime.ClassDecl
@@ -5687,6 +5688,7 @@ pub fn PDEPlugIn::equal(Self, Self) -> Bool
 pub fn PDEPlugIn::from_object(@Objc2Runtime.Object) -> Self
 pub fn PDEPlugIn::hash(Self) -> Int32
 pub fn PDEPlugIn::hash_combine(Self, Hasher) -> Unit
+pub fn PDEPlugIn::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn PDEPlugIn::init_with_bundle(Self, @Foundation.NSBundle) -> Self?
 pub fn PDEPlugIn::not_equal(Self, Self) -> Bool
 pub fn PDEPlugIn::on_pde_panels_for_type(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSString, PDEPlugInCallbackProtocol) -> @Foundation.NSArray?) -> @Objc2Runtime.ClassDecl
@@ -5710,6 +5712,7 @@ pub fn PDEPlugInCallbackProtocol::equal(Self, Self) -> Bool
 pub fn PDEPlugInCallbackProtocol::from_object(@Objc2Runtime.Object) -> Self
 pub fn PDEPlugInCallbackProtocol::hash(Self) -> Int32
 pub fn PDEPlugInCallbackProtocol::hash_combine(Self, Hasher) -> Unit
+pub fn PDEPlugInCallbackProtocol::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn PDEPlugInCallbackProtocol::not_equal(Self, Self) -> Bool
 pub fn PDEPlugInCallbackProtocol::on_page_format(@Objc2Runtime.ClassDecl, (Self) -> PMPageFormat?) -> @Objc2Runtime.ClassDecl
 pub fn PDEPlugInCallbackProtocol::on_pm_printer(@Objc2Runtime.ClassDecl, (Self) -> PMPrinter) -> @Objc2Runtime.ClassDecl

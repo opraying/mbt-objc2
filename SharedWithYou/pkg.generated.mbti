@@ -393,6 +393,7 @@ pub fn SWCollaborationViewDelegate::equal(Self, Self) -> Bool
 pub fn SWCollaborationViewDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn SWCollaborationViewDelegate::hash(Self) -> Int32
 pub fn SWCollaborationViewDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn SWCollaborationViewDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn SWCollaborationViewDelegate::not_equal(Self, Self) -> Bool
 pub fn SWCollaborationViewDelegate::on_collaboration_view_did_dismiss_popover(@Objc2Runtime.ClassDecl, (Self, SWCollaborationView) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn SWCollaborationViewDelegate::on_collaboration_view_should_present_popover(@Objc2Runtime.ClassDecl, (Self, SWCollaborationView) -> Bool) -> @Objc2Runtime.ClassDecl
@@ -532,6 +533,7 @@ pub fn SWHighlightCenterDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn SWHighlightCenterDelegate::hash(Self) -> Int32
 pub fn SWHighlightCenterDelegate::hash_combine(Self, Hasher) -> Unit
 pub fn SWHighlightCenterDelegate::highlight_center_highlights_did_change(Self, SWHighlightCenter) -> Unit
+pub fn SWHighlightCenterDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn SWHighlightCenterDelegate::not_equal(Self, Self) -> Bool
 pub fn SWHighlightCenterDelegate::on_highlight_center_highlights_did_change(@Objc2Runtime.ClassDecl, (Self, SWHighlightCenter) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn SWHighlightCenterDelegate::output(Self, &Logger) -> Unit
@@ -651,6 +653,7 @@ pub fn SWHighlightEvent::from_object(@Objc2Runtime.Object) -> Self
 pub fn SWHighlightEvent::hash(Self) -> Int32
 pub fn SWHighlightEvent::hash_combine(Self, Hasher) -> Unit
 pub fn SWHighlightEvent::highlight_url(Self) -> @Foundation.NSURL
+pub fn SWHighlightEvent::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn SWHighlightEvent::not_equal(Self, Self) -> Bool
 pub fn SWHighlightEvent::on_highlight_url(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSURL?) -> @Objc2Runtime.ClassDecl
 pub fn SWHighlightEvent::output(Self, &Logger) -> Unit

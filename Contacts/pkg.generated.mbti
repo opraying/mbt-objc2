@@ -1187,6 +1187,7 @@ pub fn CNChangeHistoryEventVisitor::equal(Self, Self) -> Bool
 pub fn CNChangeHistoryEventVisitor::from_object(@Objc2Runtime.Object) -> Self
 pub fn CNChangeHistoryEventVisitor::hash(Self) -> Int32
 pub fn CNChangeHistoryEventVisitor::hash_combine(Self, Hasher) -> Unit
+pub fn CNChangeHistoryEventVisitor::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn CNChangeHistoryEventVisitor::not_equal(Self, Self) -> Bool
 pub fn CNChangeHistoryEventVisitor::on_visit_add_contact_event(@Objc2Runtime.ClassDecl, (Self, CNChangeHistoryAddContactEvent) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn CNChangeHistoryEventVisitor::on_visit_add_group_event(@Objc2Runtime.ClassDecl, (Self, CNChangeHistoryAddGroupEvent) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -2446,6 +2447,7 @@ pub fn CNKeyDescriptor::equal(Self, Self) -> Bool
 pub fn CNKeyDescriptor::from_object(@Objc2Runtime.Object) -> Self
 pub fn CNKeyDescriptor::hash(Self) -> Int32
 pub fn CNKeyDescriptor::hash_combine(Self, Hasher) -> Unit
+pub fn CNKeyDescriptor::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn CNKeyDescriptor::not_equal(Self, Self) -> Bool
 pub fn CNKeyDescriptor::output(Self, &Logger) -> Unit
 pub fn CNKeyDescriptor::static_class() -> @Objc2Runtime.Class?

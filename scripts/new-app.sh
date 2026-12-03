@@ -108,4 +108,4 @@ fn main {
 }
 EOF
 
-echo "Created ${DIR}/ (run with: moon run ${DIR} --target native)"
+echo "Created ${DIR}/ (run: ./scripts/objc2-build.sh run ${DIR}; bundle .app: ./scripts/objc2-build.sh bundle ${DIR} --run)"

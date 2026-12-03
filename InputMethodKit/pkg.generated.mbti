@@ -232,6 +232,7 @@ pub fn IMKMouseHandling::equal(Self, Self) -> Bool
 pub fn IMKMouseHandling::from_object(@Objc2Runtime.Object) -> Self
 pub fn IMKMouseHandling::hash(Self) -> Int32
 pub fn IMKMouseHandling::hash_combine(Self, Hasher) -> Unit
+pub fn IMKMouseHandling::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn IMKMouseHandling::mouse_down_on_character_index(Self, UInt64, coordinate~ : @CoreFoundation.CGPoint, with_modifier~ : UInt64, continue_tracking~ : @ref.Ref[Bool], client~ : @Foundation.NSObject) -> Bool
 pub fn IMKMouseHandling::mouse_moved_on_character_index(Self, UInt64, coordinate~ : @CoreFoundation.CGPoint, with_modifier~ : UInt64, client~ : @Foundation.NSObject) -> Bool
 pub fn IMKMouseHandling::mouse_up_on_character_index(Self, UInt64, coordinate~ : @CoreFoundation.CGPoint, with_modifier~ : UInt64, client~ : @Foundation.NSObject) -> Bool
@@ -315,6 +316,7 @@ pub fn IMKStateSetting::equal(Self, Self) -> Bool
 pub fn IMKStateSetting::from_object(@Objc2Runtime.Object) -> Self
 pub fn IMKStateSetting::hash(Self) -> Int32
 pub fn IMKStateSetting::hash_combine(Self, Hasher) -> Unit
+pub fn IMKStateSetting::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn IMKStateSetting::modes(Self, @Foundation.NSObject) -> @Foundation.NSDictionary?
 pub fn IMKStateSetting::not_equal(Self, Self) -> Bool
 pub fn IMKStateSetting::on_activate_server(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSObject) -> Unit) -> @Objc2Runtime.ClassDecl

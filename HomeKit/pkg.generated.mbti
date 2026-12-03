@@ -1398,6 +1398,7 @@ pub fn HMAccessoryBrowserDelegate::equal(Self, Self) -> Bool
 pub fn HMAccessoryBrowserDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn HMAccessoryBrowserDelegate::hash(Self) -> Int32
 pub fn HMAccessoryBrowserDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn HMAccessoryBrowserDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn HMAccessoryBrowserDelegate::not_equal(Self, Self) -> Bool
 pub fn HMAccessoryBrowserDelegate::on_did_find_new_accessory(@Objc2Runtime.ClassDecl, (Self, HMAccessoryBrowser, HMAccessory) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn HMAccessoryBrowserDelegate::on_did_remove_new_accessory(@Objc2Runtime.ClassDecl, (Self, HMAccessoryBrowser, HMAccessory) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -1477,6 +1478,7 @@ pub fn HMAccessoryDelegate::equal(Self, Self) -> Bool
 pub fn HMAccessoryDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn HMAccessoryDelegate::hash(Self) -> Int32
 pub fn HMAccessoryDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn HMAccessoryDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn HMAccessoryDelegate::not_equal(Self, Self) -> Bool
 pub fn HMAccessoryDelegate::on_accessory_did_update_name(@Objc2Runtime.ClassDecl, (Self, HMAccessory) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn HMAccessoryDelegate::on_accessory_did_update_reachability(@Objc2Runtime.ClassDecl, (Self, HMAccessory) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -2492,6 +2494,7 @@ pub fn HMCameraSnapshotControlDelegate::equal(Self, Self) -> Bool
 pub fn HMCameraSnapshotControlDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn HMCameraSnapshotControlDelegate::hash(Self) -> Int32
 pub fn HMCameraSnapshotControlDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn HMCameraSnapshotControlDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn HMCameraSnapshotControlDelegate::not_equal(Self, Self) -> Bool
 pub fn HMCameraSnapshotControlDelegate::on_camera_snapshot_control_did_update_most_recent_snapshot(@Objc2Runtime.ClassDecl, (Self, HMCameraSnapshotControl) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn HMCameraSnapshotControlDelegate::on_did_take_snapshot(@Objc2Runtime.ClassDecl, (Self, HMCameraSnapshotControl, HMCameraSnapshot?, @Foundation.NSError?) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -2673,6 +2676,7 @@ pub fn HMCameraStreamControlDelegate::equal(Self, Self) -> Bool
 pub fn HMCameraStreamControlDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn HMCameraStreamControlDelegate::hash(Self) -> Int32
 pub fn HMCameraStreamControlDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn HMCameraStreamControlDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn HMCameraStreamControlDelegate::not_equal(Self, Self) -> Bool
 pub fn HMCameraStreamControlDelegate::on_camera_stream_control_did_start_stream(@Objc2Runtime.ClassDecl, (Self, HMCameraStreamControl) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn HMCameraStreamControlDelegate::on_did_stop_stream_with_error(@Objc2Runtime.ClassDecl, (Self, HMCameraStreamControl, @Foundation.NSError?) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -5029,6 +5033,7 @@ pub fn HMHomeDelegate::home_did_update_name_for_zone(Self, HMHome, HMZone) -> Un
 pub fn HMHomeDelegate::home_did_update_room(Self, HMHome, HMRoom, for_accessory~ : HMAccessory) -> Unit
 pub fn HMHomeDelegate::home_did_update_supported_features(Self, HMHome) -> Unit
 pub fn HMHomeDelegate::home_did_update_trigger(Self, HMHome, HMTrigger) -> Unit
+pub fn HMHomeDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn HMHomeDelegate::not_equal(Self, Self) -> Bool
 pub fn HMHomeDelegate::on_did_add_accessory(@Objc2Runtime.ClassDecl, (Self, HMHome, HMAccessory) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn HMHomeDelegate::on_did_add_action_set(@Objc2Runtime.ClassDecl, (Self, HMHome, HMActionSet) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -5181,6 +5186,7 @@ pub fn HMHomeManagerDelegate::home_manager_did_remove_home(Self, HMHomeManager, 
 pub fn HMHomeManagerDelegate::home_manager_did_update_authorization_status(Self, HMHomeManager, status? : @Objc2Runtime.Bitflags[HMHomeManagerAuthorizationStatus]) -> Unit
 pub fn HMHomeManagerDelegate::home_manager_did_update_homes(Self, HMHomeManager) -> Unit
 pub fn HMHomeManagerDelegate::home_manager_did_update_primary_home(Self, HMHomeManager) -> Unit
+pub fn HMHomeManagerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn HMHomeManagerDelegate::not_equal(Self, Self) -> Bool
 pub fn HMHomeManagerDelegate::on_did_add_home(@Objc2Runtime.ClassDecl, (Self, HMHomeManager, HMHome) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn HMHomeManagerDelegate::on_did_receive_add_accessory_request(@Objc2Runtime.ClassDecl, (Self, HMHomeManager, HMAddAccessoryRequest) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -5713,6 +5719,7 @@ pub fn HMNetworkConfigurationProfileDelegate::equal(Self, Self) -> Bool
 pub fn HMNetworkConfigurationProfileDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn HMNetworkConfigurationProfileDelegate::hash(Self) -> Int32
 pub fn HMNetworkConfigurationProfileDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn HMNetworkConfigurationProfileDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn HMNetworkConfigurationProfileDelegate::not_equal(Self, Self) -> Bool
 pub fn HMNetworkConfigurationProfileDelegate::on_profile_did_update_network_access_mode(@Objc2Runtime.ClassDecl, (Self, HMNetworkConfigurationProfile) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn HMNetworkConfigurationProfileDelegate::output(Self, &Logger) -> Unit

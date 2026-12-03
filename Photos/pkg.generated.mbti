@@ -3015,6 +3015,7 @@ pub fn PHLivePhotoFrame::from_object(@Objc2Runtime.Object) -> Self
 pub fn PHLivePhotoFrame::hash(Self) -> Int32
 pub fn PHLivePhotoFrame::hash_combine(Self, Hasher) -> Unit
 pub fn PHLivePhotoFrame::image(Self) -> @CoreImage.CIImage
+pub fn PHLivePhotoFrame::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn PHLivePhotoFrame::not_equal(Self, Self) -> Bool
 pub fn PHLivePhotoFrame::on_image(@Objc2Runtime.ClassDecl, (Self) -> @CoreImage.CIImage?) -> @Objc2Runtime.ClassDecl
 pub fn PHLivePhotoFrame::on_render_scale(@Objc2Runtime.ClassDecl, (Self) -> Double) -> @Objc2Runtime.ClassDecl
@@ -3646,6 +3647,7 @@ pub fn PHPhotoLibraryAvailabilityObserver::equal(Self, Self) -> Bool
 pub fn PHPhotoLibraryAvailabilityObserver::from_object(@Objc2Runtime.Object) -> Self
 pub fn PHPhotoLibraryAvailabilityObserver::hash(Self) -> Int32
 pub fn PHPhotoLibraryAvailabilityObserver::hash_combine(Self, Hasher) -> Unit
+pub fn PHPhotoLibraryAvailabilityObserver::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn PHPhotoLibraryAvailabilityObserver::not_equal(Self, Self) -> Bool
 pub fn PHPhotoLibraryAvailabilityObserver::on_photo_library_did_become_unavailable(@Objc2Runtime.ClassDecl, (Self, PHPhotoLibrary) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn PHPhotoLibraryAvailabilityObserver::output(Self, &Logger) -> Unit
@@ -3668,6 +3670,7 @@ pub fn PHPhotoLibraryChangeObserver::equal(Self, Self) -> Bool
 pub fn PHPhotoLibraryChangeObserver::from_object(@Objc2Runtime.Object) -> Self
 pub fn PHPhotoLibraryChangeObserver::hash(Self) -> Int32
 pub fn PHPhotoLibraryChangeObserver::hash_combine(Self, Hasher) -> Unit
+pub fn PHPhotoLibraryChangeObserver::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn PHPhotoLibraryChangeObserver::not_equal(Self, Self) -> Bool
 pub fn PHPhotoLibraryChangeObserver::on_photo_library_did_change(@Objc2Runtime.ClassDecl, (Self, PHChange) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn PHPhotoLibraryChangeObserver::output(Self, &Logger) -> Unit
@@ -3690,6 +3693,7 @@ pub fn PHPhotoLibraryPersistentChangesObserver::equal(Self, Self) -> Bool
 pub fn PHPhotoLibraryPersistentChangesObserver::from_object(@Objc2Runtime.Object) -> Self
 pub fn PHPhotoLibraryPersistentChangesObserver::hash(Self) -> Int32
 pub fn PHPhotoLibraryPersistentChangesObserver::hash_combine(Self, Hasher) -> Unit
+pub fn PHPhotoLibraryPersistentChangesObserver::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn PHPhotoLibraryPersistentChangesObserver::not_equal(Self, Self) -> Bool
 pub fn PHPhotoLibraryPersistentChangesObserver::on_photo_library_persistent_changes_did_update(@Objc2Runtime.ClassDecl, (Self, PHPhotoLibrary) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn PHPhotoLibraryPersistentChangesObserver::output(Self, &Logger) -> Unit

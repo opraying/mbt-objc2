@@ -116,6 +116,7 @@ pub fn EAAccessoryDelegate::equal(Self, Self) -> Bool
 pub fn EAAccessoryDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn EAAccessoryDelegate::hash(Self) -> Int32
 pub fn EAAccessoryDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn EAAccessoryDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn EAAccessoryDelegate::not_equal(Self, Self) -> Bool
 pub fn EAAccessoryDelegate::on_accessory_did_disconnect(@Objc2Runtime.ClassDecl, (Self, EAAccessory) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn EAAccessoryDelegate::output(Self, &Logger) -> Unit
@@ -382,6 +383,7 @@ pub fn EAWiFiUnconfiguredAccessoryBrowserDelegate::equal(Self, Self) -> Bool
 pub fn EAWiFiUnconfiguredAccessoryBrowserDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn EAWiFiUnconfiguredAccessoryBrowserDelegate::hash(Self) -> Int32
 pub fn EAWiFiUnconfiguredAccessoryBrowserDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn EAWiFiUnconfiguredAccessoryBrowserDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn EAWiFiUnconfiguredAccessoryBrowserDelegate::not_equal(Self, Self) -> Bool
 pub fn EAWiFiUnconfiguredAccessoryBrowserDelegate::on_did_find_unconfigured_accessories(@Objc2Runtime.ClassDecl, (Self, EAWiFiUnconfiguredAccessoryBrowser, @Foundation.NSSet) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn EAWiFiUnconfiguredAccessoryBrowserDelegate::on_did_finish_configuring_accessory(@Objc2Runtime.ClassDecl, (Self, EAWiFiUnconfiguredAccessoryBrowser, EAWiFiUnconfiguredAccessory, EAWiFiUnconfiguredAccessoryConfigurationStatus) -> Unit) -> @Objc2Runtime.ClassDecl

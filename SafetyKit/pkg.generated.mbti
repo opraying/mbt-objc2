@@ -72,6 +72,7 @@ pub fn SACrashDetectionDelegate::equal(Self, Self) -> Bool
 pub fn SACrashDetectionDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn SACrashDetectionDelegate::hash(Self) -> Int32
 pub fn SACrashDetectionDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn SACrashDetectionDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn SACrashDetectionDelegate::not_equal(Self, Self) -> Bool
 pub fn SACrashDetectionDelegate::on_did_detect_event(@Objc2Runtime.ClassDecl, (Self, SACrashDetectionManager, SACrashDetectionEvent) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn SACrashDetectionDelegate::output(Self, &Logger) -> Unit
@@ -284,6 +285,7 @@ pub fn SAEmergencyResponseDelegate::equal(Self, Self) -> Bool
 pub fn SAEmergencyResponseDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn SAEmergencyResponseDelegate::hash(Self) -> Int32
 pub fn SAEmergencyResponseDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn SAEmergencyResponseDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn SAEmergencyResponseDelegate::not_equal(Self, Self) -> Bool
 pub fn SAEmergencyResponseDelegate::on_did_update_voice_call_status(@Objc2Runtime.ClassDecl, (Self, SAEmergencyResponseManager, SAEmergencyResponseManagerVoiceCallStatus) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn SAEmergencyResponseDelegate::output(Self, &Logger) -> Unit

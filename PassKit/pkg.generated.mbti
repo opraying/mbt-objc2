@@ -1035,6 +1035,7 @@ pub fn PKAddPassesViewControllerDelegate::equal(Self, Self) -> Bool
 pub fn PKAddPassesViewControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn PKAddPassesViewControllerDelegate::hash(Self) -> Int32
 pub fn PKAddPassesViewControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn PKAddPassesViewControllerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn PKAddPassesViewControllerDelegate::not_equal(Self, Self) -> Bool
 pub fn PKAddPassesViewControllerDelegate::on_add_passes_view_controller_did_finish(@Objc2Runtime.ClassDecl, (Self, PKAddPassesViewController) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn PKAddPassesViewControllerDelegate::output(Self, &Logger) -> Unit
@@ -1295,6 +1296,7 @@ pub fn PKAddPaymentPassViewControllerDelegate::equal(Self, Self) -> Bool
 pub fn PKAddPaymentPassViewControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn PKAddPaymentPassViewControllerDelegate::hash(Self) -> Int32
 pub fn PKAddPaymentPassViewControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn PKAddPaymentPassViewControllerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn PKAddPaymentPassViewControllerDelegate::not_equal(Self, Self) -> Bool
 pub fn PKAddPaymentPassViewControllerDelegate::on_did_finish_adding_payment_pass(@Objc2Runtime.ClassDecl, (Self, PKAddPaymentPassViewController, PKPaymentPass?, @Foundation.NSError?) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn PKAddPaymentPassViewControllerDelegate::on_generate_request_with_certificate_chain(@Objc2Runtime.ClassDecl, (Self, PKAddPaymentPassViewController, @Foundation.NSArray, @Foundation.NSData, @Foundation.NSData, (PKAddPaymentPassRequest?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -1463,6 +1465,7 @@ pub fn PKAddSecureElementPassViewControllerDelegate::equal(Self, Self) -> Bool
 pub fn PKAddSecureElementPassViewControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn PKAddSecureElementPassViewControllerDelegate::hash(Self) -> Int32
 pub fn PKAddSecureElementPassViewControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn PKAddSecureElementPassViewControllerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn PKAddSecureElementPassViewControllerDelegate::not_equal(Self, Self) -> Bool
 pub fn PKAddSecureElementPassViewControllerDelegate::on_did_finish_adding_secure_element_pass(@Objc2Runtime.ClassDecl, (Self, PKAddSecureElementPassViewController, PKSecureElementPass?, @Foundation.NSError?) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn PKAddSecureElementPassViewControllerDelegate::on_did_finish_adding_secure_element_passes(@Objc2Runtime.ClassDecl, (Self, PKAddSecureElementPassViewController, @Foundation.NSArray?, @Foundation.NSError?) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -2824,6 +2827,7 @@ pub fn PKIdentityDocumentDescriptor::equal(Self, Self) -> Bool
 pub fn PKIdentityDocumentDescriptor::from_object(@Objc2Runtime.Object) -> Self
 pub fn PKIdentityDocumentDescriptor::hash(Self) -> Int32
 pub fn PKIdentityDocumentDescriptor::hash_combine(Self, Hasher) -> Unit
+pub fn PKIdentityDocumentDescriptor::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn PKIdentityDocumentDescriptor::intent_to_store_for_element(Self, PKIdentityElement) -> PKIdentityIntentToStore?
 pub fn PKIdentityDocumentDescriptor::issuer_identifiers(Self) -> @Foundation.NSArrayOf[@Foundation.NSData] raise @Objc2Runtime.CocoaError
 pub fn PKIdentityDocumentDescriptor::issuer_identifiers_available() -> Bool
@@ -3447,6 +3451,7 @@ pub fn PKIssuerProvisioningExtensionAuthorizationProviding::equal(Self, Self) ->
 pub fn PKIssuerProvisioningExtensionAuthorizationProviding::from_object(@Objc2Runtime.Object) -> Self
 pub fn PKIssuerProvisioningExtensionAuthorizationProviding::hash(Self) -> Int32
 pub fn PKIssuerProvisioningExtensionAuthorizationProviding::hash_combine(Self, Hasher) -> Unit
+pub fn PKIssuerProvisioningExtensionAuthorizationProviding::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn PKIssuerProvisioningExtensionAuthorizationProviding::not_equal(Self, Self) -> Bool
 pub fn PKIssuerProvisioningExtensionAuthorizationProviding::on_set(@Objc2Runtime.ClassDecl, (Self, (PKIssuerProvisioningExtensionAuthorizationResult) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn PKIssuerProvisioningExtensionAuthorizationProviding::output(Self, &Logger) -> Unit
@@ -4423,6 +4428,7 @@ pub fn PKPayLaterViewDelegate::equal(Self, Self) -> Bool
 pub fn PKPayLaterViewDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn PKPayLaterViewDelegate::hash(Self) -> Int32
 pub fn PKPayLaterViewDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn PKPayLaterViewDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn PKPayLaterViewDelegate::not_equal(Self, Self) -> Bool
 pub fn PKPayLaterViewDelegate::on_pay_later_view_did_update_height(@Objc2Runtime.ClassDecl, (Self, PKPayLaterView) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn PKPayLaterViewDelegate::output(Self, &Logger) -> Unit
@@ -4570,6 +4576,7 @@ pub fn PKPaymentAuthorizationControllerDelegate::equal(Self, Self) -> Bool
 pub fn PKPaymentAuthorizationControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn PKPaymentAuthorizationControllerDelegate::hash(Self) -> Int32
 pub fn PKPaymentAuthorizationControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn PKPaymentAuthorizationControllerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn PKPaymentAuthorizationControllerDelegate::not_equal(Self, Self) -> Bool
 pub fn PKPaymentAuthorizationControllerDelegate::on_did_authorize_payment(@Objc2Runtime.ClassDecl, (Self, PKPaymentAuthorizationController, PKPayment, (PKPaymentAuthorizationStatus) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn PKPaymentAuthorizationControllerDelegate::on_did_authorize_payment_handler(@Objc2Runtime.ClassDecl, (Self, PKPaymentAuthorizationController, PKPayment, (PKPaymentAuthorizationResult?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -4797,6 +4804,7 @@ pub fn PKPaymentAuthorizationViewControllerDelegate::equal(Self, Self) -> Bool
 pub fn PKPaymentAuthorizationViewControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn PKPaymentAuthorizationViewControllerDelegate::hash(Self) -> Int32
 pub fn PKPaymentAuthorizationViewControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn PKPaymentAuthorizationViewControllerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn PKPaymentAuthorizationViewControllerDelegate::not_equal(Self, Self) -> Bool
 pub fn PKPaymentAuthorizationViewControllerDelegate::on_did_authorize_payment(@Objc2Runtime.ClassDecl, (Self, PKPaymentAuthorizationViewController, PKPayment, (PKPaymentAuthorizationStatus) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn PKPaymentAuthorizationViewControllerDelegate::on_did_authorize_payment_handler(@Objc2Runtime.ClassDecl, (Self, PKPaymentAuthorizationViewController, PKPayment, (PKPaymentAuthorizationResult?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -5096,6 +5104,7 @@ pub async fn PKPaymentInformationRequestHandling::handle_signature_request_async
 pub fn PKPaymentInformationRequestHandling::handle_signature_request_raw(Self, PKBarcodeEventSignatureRequest, @Objc2Runtime.Block) -> Unit
 pub fn PKPaymentInformationRequestHandling::hash(Self) -> Int32
 pub fn PKPaymentInformationRequestHandling::hash_combine(Self, Hasher) -> Unit
+pub fn PKPaymentInformationRequestHandling::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn PKPaymentInformationRequestHandling::not_equal(Self, Self) -> Bool
 pub fn PKPaymentInformationRequestHandling::on_handle_configuration_request(@Objc2Runtime.ClassDecl, (Self, PKBarcodeEventConfigurationRequest, () -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn PKPaymentInformationRequestHandling::on_handle_information_request(@Objc2Runtime.ClassDecl, (Self, PKBarcodeEventMetadataRequest, (PKBarcodeEventMetadataResponse?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -6361,6 +6370,7 @@ pub fn PKShareSecureElementPassViewControllerDelegate::equal(Self, Self) -> Bool
 pub fn PKShareSecureElementPassViewControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn PKShareSecureElementPassViewControllerDelegate::hash(Self) -> Int32
 pub fn PKShareSecureElementPassViewControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn PKShareSecureElementPassViewControllerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn PKShareSecureElementPassViewControllerDelegate::not_equal(Self, Self) -> Bool
 pub fn PKShareSecureElementPassViewControllerDelegate::on_did_create_share_url(@Objc2Runtime.ClassDecl, (Self, PKShareSecureElementPassViewController, @Foundation.NSURL?, @Foundation.NSString?) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn PKShareSecureElementPassViewControllerDelegate::on_did_finish_with_result(@Objc2Runtime.ClassDecl, (Self, PKShareSecureElementPassViewController, PKShareSecureElementPassResult) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -6842,6 +6852,7 @@ pub fn PKVehicleConnectionDelegate::equal(Self, Self) -> Bool
 pub fn PKVehicleConnectionDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn PKVehicleConnectionDelegate::hash(Self) -> Int32
 pub fn PKVehicleConnectionDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn PKVehicleConnectionDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn PKVehicleConnectionDelegate::not_equal(Self, Self) -> Bool
 pub fn PKVehicleConnectionDelegate::on_session_did_change_connection_state(@Objc2Runtime.ClassDecl, (Self, PKVehicleConnectionSessionConnectionState) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn PKVehicleConnectionDelegate::on_session_did_receive_data(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSData) -> Unit) -> @Objc2Runtime.ClassDecl

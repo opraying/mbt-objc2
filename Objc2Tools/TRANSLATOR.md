@@ -1146,10 +1146,13 @@ For every protocol (a `ClassIr` without superclass that is not a root
 class) and every `class.X.subclassable = true` class, `impl_hook_chunks`
 emits one `Owner::on_<name>(decl : @Objc2Runtime.ClassDecl, f : (Owner, …) -> R)
 -> ClassDecl` per instance method (not class methods, not `init` / `new` /
-`copy` families), plus `Owner::subclass(name)` for subclassable classes
-(`ClassDecl::deriving(name, Owner::static_class())`: `None` from
-`instance` when the class is absent on the platform). Protocol hooks also
-`conform` the class.
+`copy` families), plus `Owner::subclass(name)` and `Owner::subclass_anonymous()`
+for subclassable classes (`ClassDecl::deriving` / `ClassDecl::deriving_anonymous`),
+and `Owner::implement(configure)` for protocols (`EMIT_SCHEMA` 145: creates an
+anonymous `NSObject` conforming to `Owner` whose canonical Objective-C class is
+keyed by `(superclass, protocols, sorted selector+encoding)` so repeated calls
+with identical hook sets reuse one `Class` with exact `-respondsToSelector:`).
+Protocol hooks also `conform` the class.
 
 - Shapes the runtime has a trampoline for (`@`, `q`, `Q`, `d`, `CGRect`,
   `CGSize` arguments; `void` / `BOOL` / `id` / `NSInteger` / `double`

@@ -579,6 +579,7 @@ pub fn CWEventDelegate::equal(Self, Self) -> Bool
 pub fn CWEventDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn CWEventDelegate::hash(Self) -> Int32
 pub fn CWEventDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn CWEventDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn[S : @Foundation.ToNSString] CWEventDelegate::link_did_change_for_wi_fi_interface_with_name(Self, S) -> Unit
 pub fn[S : @Foundation.ToNSString] CWEventDelegate::link_quality_did_change_for_wi_fi_interface_with_name(Self, S, rssi~ : Int64, transmit_rate~ : Double) -> Unit
 pub fn[S : @Foundation.ToNSString] CWEventDelegate::mode_did_change_for_wi_fi_interface_with_name(Self, S) -> Unit

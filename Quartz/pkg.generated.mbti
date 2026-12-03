@@ -583,6 +583,7 @@ pub fn IKCameraDeviceViewDelegate::equal(Self, Self) -> Bool
 pub fn IKCameraDeviceViewDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn IKCameraDeviceViewDelegate::hash(Self) -> Int32
 pub fn IKCameraDeviceViewDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn IKCameraDeviceViewDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn IKCameraDeviceViewDelegate::not_equal(Self, Self) -> Bool
 pub fn IKCameraDeviceViewDelegate::on_camera_device_view_selection_did_change(@Objc2Runtime.ClassDecl, (Self, IKCameraDeviceView) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn IKCameraDeviceViewDelegate::on_did_download_file(@Objc2Runtime.ClassDecl, (Self, IKCameraDeviceView, @ImageCaptureCore.ICCameraFile, @Foundation.NSURL, @Foundation.NSData, @Foundation.NSError) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -732,6 +733,7 @@ pub fn IKDeviceBrowserViewDelegate::equal(Self, Self) -> Bool
 pub fn IKDeviceBrowserViewDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn IKDeviceBrowserViewDelegate::hash(Self) -> Int32
 pub fn IKDeviceBrowserViewDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn IKDeviceBrowserViewDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn IKDeviceBrowserViewDelegate::not_equal(Self, Self) -> Bool
 pub fn IKDeviceBrowserViewDelegate::on_did_encounter_error(@Objc2Runtime.ClassDecl, (Self, IKDeviceBrowserView, @Foundation.NSError) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn IKDeviceBrowserViewDelegate::on_selection_did_change(@Objc2Runtime.ClassDecl, (Self, IKDeviceBrowserView, @ImageCaptureCore.ICDevice) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -933,6 +935,7 @@ pub fn IKFilterCustomUIProvider::equal(Self, Self) -> Bool
 pub fn IKFilterCustomUIProvider::from_object(@Objc2Runtime.Object) -> Self
 pub fn IKFilterCustomUIProvider::hash(Self) -> Int32
 pub fn IKFilterCustomUIProvider::hash_combine(Self, Hasher) -> Unit
+pub fn IKFilterCustomUIProvider::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn IKFilterCustomUIProvider::not_equal(Self, Self) -> Bool
 pub fn IKFilterCustomUIProvider::on_provide_view_for_ui_configuration(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSDictionary, @Foundation.NSArray) -> IKFilterUIView?) -> @Objc2Runtime.ClassDecl
 pub fn IKFilterCustomUIProvider::output(Self, &Logger) -> Unit
@@ -1345,6 +1348,7 @@ pub fn IKImageEditPanelDataSource::hash(Self) -> Int32
 pub fn IKImageEditPanelDataSource::hash_combine(Self, Hasher) -> Unit
 pub fn IKImageEditPanelDataSource::image(Self) -> @CoreGraphics.CGImage
 pub fn IKImageEditPanelDataSource::image_properties(Self) -> @Foundation.NSDictionary?
+pub fn IKImageEditPanelDataSource::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn IKImageEditPanelDataSource::not_equal(Self, Self) -> Bool
 pub fn IKImageEditPanelDataSource::on_has_adjust_mode(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
 pub fn IKImageEditPanelDataSource::on_has_details_mode(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
@@ -1736,6 +1740,7 @@ pub fn IKScannerDeviceViewDelegate::equal(Self, Self) -> Bool
 pub fn IKScannerDeviceViewDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn IKScannerDeviceViewDelegate::hash(Self) -> Int32
 pub fn IKScannerDeviceViewDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn IKScannerDeviceViewDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn IKScannerDeviceViewDelegate::not_equal(Self, Self) -> Bool
 pub fn IKScannerDeviceViewDelegate::on_did_encounter_error(@Objc2Runtime.ClassDecl, (Self, IKScannerDeviceView, @Foundation.NSError) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn IKScannerDeviceViewDelegate::on_did_scan_to_band_data(@Objc2Runtime.ClassDecl, (Self, IKScannerDeviceView, @ImageCaptureCore.ICScannerBandData, @Foundation.NSDictionary, @Foundation.NSError) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -1866,6 +1871,7 @@ pub fn IKSlideshowDataSource::equal(Self, Self) -> Bool
 pub fn IKSlideshowDataSource::from_object(@Objc2Runtime.Object) -> Self
 pub fn IKSlideshowDataSource::hash(Self) -> Int32
 pub fn IKSlideshowDataSource::hash_combine(Self, Hasher) -> Unit
+pub fn IKSlideshowDataSource::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn IKSlideshowDataSource::name_of_slideshow_item_at_index(Self, UInt64) -> String?
 pub fn IKSlideshowDataSource::not_equal(Self, Self) -> Bool
 pub fn IKSlideshowDataSource::number_of_slideshow_items(Self) -> UInt64
@@ -2278,6 +2284,7 @@ pub fn QCCompositionRenderer::equal(Self, Self) -> Bool
 pub fn QCCompositionRenderer::from_object(@Objc2Runtime.Object) -> Self
 pub fn QCCompositionRenderer::hash(Self) -> Int32
 pub fn QCCompositionRenderer::hash_combine(Self, Hasher) -> Unit
+pub fn QCCompositionRenderer::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn QCCompositionRenderer::input_keys(Self) -> @Foundation.NSArray?
 pub fn QCCompositionRenderer::not_equal(Self, Self) -> Bool
 pub fn QCCompositionRenderer::on_attributes(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSDictionary?) -> @Objc2Runtime.ClassDecl
@@ -2497,6 +2504,7 @@ pub fn QCPlugInContext::equal(Self, Self) -> Bool
 pub fn QCPlugInContext::from_object(@Objc2Runtime.Object) -> Self
 pub fn QCPlugInContext::hash(Self) -> Int32
 pub fn QCPlugInContext::hash_combine(Self, Hasher) -> Unit
+pub fn QCPlugInContext::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn QCPlugInContext::not_equal(Self, Self) -> Bool
 pub fn QCPlugInContext::on_bounds(@Objc2Runtime.ClassDecl, (Self) -> @CoreFoundation.CGRect) -> @Objc2Runtime.ClassDecl
 pub fn QCPlugInContext::on_cgl_context_obj(@Objc2Runtime.ClassDecl, (Self) -> @OpenGL.CGLContextObj) -> @Objc2Runtime.ClassDecl
@@ -2558,6 +2566,7 @@ pub fn QCPlugInInputImageSource::hash(Self) -> Int32
 pub fn QCPlugInInputImageSource::hash_combine(Self, Hasher) -> Unit
 pub fn QCPlugInInputImageSource::image_bounds(Self) -> @CoreFoundation.CGRect
 pub fn QCPlugInInputImageSource::image_color_space(Self) -> @CoreGraphics.CGColorSpace
+pub fn QCPlugInInputImageSource::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn[S : @Foundation.ToNSString] QCPlugInInputImageSource::lock_buffer_representation_with_pixel_format(Self, S, color_space~ : @CoreGraphics.CGColorSpace, for_bounds~ : @CoreFoundation.CGRect) -> Bool
 pub fn QCPlugInInputImageSource::lock_texture_representation_with_color_space(Self, @CoreGraphics.CGColorSpace, for_bounds~ : @CoreFoundation.CGRect) -> Bool
 pub fn QCPlugInInputImageSource::not_equal(Self, Self) -> Bool
@@ -2617,6 +2626,7 @@ pub fn QCPlugInOutputImageProvider::hash(Self) -> Int32
 pub fn QCPlugInOutputImageProvider::hash_combine(Self, Hasher) -> Unit
 pub fn QCPlugInOutputImageProvider::image_bounds(Self) -> @CoreFoundation.CGRect
 pub fn QCPlugInOutputImageProvider::image_color_space(Self) -> @CoreGraphics.CGColorSpace
+pub fn QCPlugInOutputImageProvider::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn QCPlugInOutputImageProvider::not_equal(Self, Self) -> Bool
 pub fn QCPlugInOutputImageProvider::on_can_render_with_cgl_context(@Objc2Runtime.ClassDecl, (Self, @OpenGL.CGLContextObj) -> Bool) -> @Objc2Runtime.ClassDecl
 pub fn QCPlugInOutputImageProvider::on_image_bounds(@Objc2Runtime.ClassDecl, (Self) -> @CoreFoundation.CGRect) -> @Objc2Runtime.ClassDecl

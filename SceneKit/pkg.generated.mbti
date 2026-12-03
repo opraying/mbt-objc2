@@ -769,6 +769,7 @@ pub fn SCNActionable::from_object(@Objc2Runtime.Object) -> Self
 pub fn SCNActionable::has_actions(Self) -> Bool
 pub fn SCNActionable::hash(Self) -> Int32
 pub fn SCNActionable::hash_combine(Self, Hasher) -> Unit
+pub fn SCNActionable::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn SCNActionable::not_equal(Self, Self) -> Bool
 pub fn SCNActionable::on_action_for_key(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSString) -> SCNAction?) -> @Objc2Runtime.ClassDecl
 pub fn SCNActionable::on_action_keys(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSArray?) -> @Objc2Runtime.ClassDecl
@@ -813,6 +814,7 @@ pub fn SCNAnimatable::equal(Self, Self) -> Bool
 pub fn SCNAnimatable::from_object(@Objc2Runtime.Object) -> Self
 pub fn SCNAnimatable::hash(Self) -> Int32
 pub fn SCNAnimatable::hash_combine(Self, Hasher) -> Unit
+pub fn SCNAnimatable::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn[S : @Foundation.ToNSString] SCNAnimatable::is_animation_for_key_paused(Self, S) -> Bool
 pub fn SCNAnimatable::not_equal(Self, Self) -> Bool
 pub fn SCNAnimatable::on_add_animation(@Objc2Runtime.ClassDecl, (Self, SCNAnimation, @Foundation.NSString?) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -1277,6 +1279,7 @@ pub fn SCNAvoidOccluderConstraintDelegate::equal(Self, Self) -> Bool
 pub fn SCNAvoidOccluderConstraintDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn SCNAvoidOccluderConstraintDelegate::hash(Self) -> Int32
 pub fn SCNAvoidOccluderConstraintDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn SCNAvoidOccluderConstraintDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn SCNAvoidOccluderConstraintDelegate::not_equal(Self, Self) -> Bool
 pub fn SCNAvoidOccluderConstraintDelegate::on_did_avoid_occluder(@Objc2Runtime.ClassDecl, (Self, SCNAvoidOccluderConstraint, SCNNode, SCNNode) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn SCNAvoidOccluderConstraintDelegate::on_should_avoid_occluder(@Objc2Runtime.ClassDecl, (Self, SCNAvoidOccluderConstraint, SCNNode, SCNNode) -> Bool) -> @Objc2Runtime.ClassDecl
@@ -1390,6 +1393,7 @@ pub fn SCNBoundingVolume::get_bounding_box_min_max(Self) -> (Bool, (Double, Doub
 pub fn SCNBoundingVolume::get_bounding_sphere_center_radius(Self, @ref.Ref[Double]) -> (Bool, (Double, Double, Double))
 pub fn SCNBoundingVolume::hash(Self) -> Int32
 pub fn SCNBoundingVolume::hash_combine(Self, Hasher) -> Unit
+pub fn SCNBoundingVolume::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn SCNBoundingVolume::not_equal(Self, Self) -> Bool
 pub fn SCNBoundingVolume::on_get_bounding_box_min(@Objc2Runtime.ClassDecl, (Self, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Bool) -> @Objc2Runtime.ClassDecl
 pub fn SCNBoundingVolume::on_get_bounding_sphere_center(@Objc2Runtime.ClassDecl, (Self, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Bool) -> @Objc2Runtime.ClassDecl
@@ -1512,6 +1516,7 @@ pub fn SCNBufferStream::equal(Self, Self) -> Bool
 pub fn SCNBufferStream::from_object(@Objc2Runtime.Object) -> Self
 pub fn SCNBufferStream::hash(Self) -> Int32
 pub fn SCNBufferStream::hash_combine(Self, Hasher) -> Unit
+pub fn SCNBufferStream::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn SCNBufferStream::not_equal(Self, Self) -> Bool
 pub fn SCNBufferStream::on_write_bytes(@Objc2Runtime.ClassDecl, (Self, @Objc2Runtime.Ptr, UInt64) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn SCNBufferStream::output(Self, &Logger) -> Unit
@@ -1700,6 +1705,7 @@ pub fn SCNCameraControlConfiguration::fly_mode_velocity(Self) -> Double
 pub fn SCNCameraControlConfiguration::from_object(@Objc2Runtime.Object) -> Self
 pub fn SCNCameraControlConfiguration::hash(Self) -> Int32
 pub fn SCNCameraControlConfiguration::hash_combine(Self, Hasher) -> Unit
+pub fn SCNCameraControlConfiguration::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn SCNCameraControlConfiguration::not_equal(Self, Self) -> Bool
 pub fn SCNCameraControlConfiguration::on_allows_translation(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
 pub fn SCNCameraControlConfiguration::on_auto_switch_to_free_camera(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
@@ -1828,6 +1834,7 @@ pub fn SCNCameraControllerDelegate::equal(Self, Self) -> Bool
 pub fn SCNCameraControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn SCNCameraControllerDelegate::hash(Self) -> Int32
 pub fn SCNCameraControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn SCNCameraControllerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn SCNCameraControllerDelegate::not_equal(Self, Self) -> Bool
 pub fn SCNCameraControllerDelegate::on_camera_inertia_did_end_for_controller(@Objc2Runtime.ClassDecl, (Self, SCNCameraController) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn SCNCameraControllerDelegate::on_camera_inertia_will_start_for_controller(@Objc2Runtime.ClassDecl, (Self, SCNCameraController) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -3738,6 +3745,7 @@ pub fn SCNNodeRendererDelegate::equal(Self, Self) -> Bool
 pub fn SCNNodeRendererDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn SCNNodeRendererDelegate::hash(Self) -> Int32
 pub fn SCNNodeRendererDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn SCNNodeRendererDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn SCNNodeRendererDelegate::not_equal(Self, Self) -> Bool
 pub fn SCNNodeRendererDelegate::on_render_node(@Objc2Runtime.ClassDecl, (Self, SCNNode, SCNRenderer, @Foundation.NSDictionary) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn SCNNodeRendererDelegate::output(Self, &Logger) -> Unit
@@ -4584,6 +4592,7 @@ pub fn SCNPhysicsContactDelegate::equal(Self, Self) -> Bool
 pub fn SCNPhysicsContactDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn SCNPhysicsContactDelegate::hash(Self) -> Int32
 pub fn SCNPhysicsContactDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn SCNPhysicsContactDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn SCNPhysicsContactDelegate::not_equal(Self, Self) -> Bool
 pub fn SCNPhysicsContactDelegate::on_did_begin_contact(@Objc2Runtime.ClassDecl, (Self, SCNPhysicsWorld, SCNPhysicsContact) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn SCNPhysicsContactDelegate::on_did_end_contact(@Objc2Runtime.ClassDecl, (Self, SCNPhysicsWorld, SCNPhysicsContact) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -5260,6 +5269,7 @@ pub fn SCNProgramDelegate::equal(Self, Self) -> Bool
 pub fn SCNProgramDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn SCNProgramDelegate::hash(Self) -> Int32
 pub fn SCNProgramDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn SCNProgramDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn SCNProgramDelegate::not_equal(Self, Self) -> Bool
 pub fn SCNProgramDelegate::on_bind_value_for_symbol(@Objc2Runtime.ClassDecl, (Self, SCNProgram, @Foundation.NSString, UInt32, UInt32, SCNRenderer) -> Bool) -> @Objc2Runtime.ClassDecl
 pub fn SCNProgramDelegate::on_handle_error(@Objc2Runtime.ClassDecl, (Self, SCNProgram, @Foundation.NSError) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -5692,6 +5702,7 @@ pub fn SCNSceneExportDelegate::equal(Self, Self) -> Bool
 pub fn SCNSceneExportDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn SCNSceneExportDelegate::hash(Self) -> Int32
 pub fn SCNSceneExportDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn SCNSceneExportDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn SCNSceneExportDelegate::not_equal(Self, Self) -> Bool
 pub fn SCNSceneExportDelegate::on_write_image(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSObject, @Foundation.NSURL, @Foundation.NSURL?) -> @Foundation.NSURL?) -> @Objc2Runtime.ClassDecl
 pub fn SCNSceneExportDelegate::output(Self, &Logger) -> Unit
@@ -5730,6 +5741,7 @@ pub fn SCNSceneRenderer::from_object(@Objc2Runtime.Object) -> Self
 pub fn SCNSceneRenderer::hash(Self) -> Int32
 pub fn SCNSceneRenderer::hash_combine(Self, Hasher) -> Unit
 pub fn SCNSceneRenderer::hit_test(Self, @CoreFoundation.CGPoint, options? : @Foundation.NSDictionary) -> @Foundation.NSArrayOf[SCNHitTestResult]
+pub fn SCNSceneRenderer::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn SCNSceneRenderer::is_jittering_enabled(Self) -> Bool
 pub fn SCNSceneRenderer::is_node_inside_frustum(Self, SCNNode, with_point_of_view~ : SCNNode) -> Bool
 pub fn SCNSceneRenderer::is_playing(Self) -> Bool
@@ -5831,6 +5843,7 @@ pub fn SCNSceneRendererDelegate::equal(Self, Self) -> Bool
 pub fn SCNSceneRendererDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn SCNSceneRendererDelegate::hash(Self) -> Int32
 pub fn SCNSceneRendererDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn SCNSceneRendererDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn SCNSceneRendererDelegate::not_equal(Self, Self) -> Bool
 pub fn SCNSceneRendererDelegate::on_renderer_did_apply_animations_at_time(@Objc2Runtime.ClassDecl, (Self, SCNSceneRenderer, Double) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn SCNSceneRendererDelegate::on_renderer_did_apply_constraints_at_time(@Objc2Runtime.ClassDecl, (Self, SCNSceneRenderer, Double) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -5955,6 +5968,7 @@ pub fn[S : @Foundation.ToNSString] SCNShadable::handle_unbinding_of_symbol(Self,
 pub fn[S : @Foundation.ToNSString] SCNShadable::handle_unbinding_of_symbol_raw(Self, S, using_block~ : @Objc2Runtime.Block) -> Unit
 pub fn SCNShadable::hash(Self) -> Int32
 pub fn SCNShadable::hash_combine(Self, Hasher) -> Unit
+pub fn SCNShadable::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn SCNShadable::minimum_language_version(Self) -> @Foundation.NSNumber?
 pub fn SCNShadable::not_equal(Self, Self) -> Bool
 pub fn SCNShadable::on_handle_binding_of_symbol(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSString, @Objc2Runtime.Block) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -6326,6 +6340,7 @@ pub fn SCNTechniqueSupport::equal(Self, Self) -> Bool
 pub fn SCNTechniqueSupport::from_object(@Objc2Runtime.Object) -> Self
 pub fn SCNTechniqueSupport::hash(Self) -> Int32
 pub fn SCNTechniqueSupport::hash_combine(Self, Hasher) -> Unit
+pub fn SCNTechniqueSupport::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn SCNTechniqueSupport::not_equal(Self, Self) -> Bool
 pub fn SCNTechniqueSupport::on_set_technique(@Objc2Runtime.ClassDecl, (Self, SCNTechnique?) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn SCNTechniqueSupport::on_technique(@Objc2Runtime.ClassDecl, (Self) -> SCNTechnique?) -> @Objc2Runtime.ClassDecl

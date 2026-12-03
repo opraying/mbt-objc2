@@ -5098,6 +5098,7 @@ pub fn NSCacheDelegate::equal(Self, Self) -> Bool
 pub fn NSCacheDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSCacheDelegate::hash(Self) -> Int32
 pub fn NSCacheDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn NSCacheDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSCacheDelegate::not_equal(Self, Self) -> Bool
 pub fn NSCacheDelegate::on_will_evict_object(@Objc2Runtime.ClassDecl, (Self, NSCache, NSObject) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn NSCacheDelegate::output(Self, &Logger) -> Unit
@@ -5853,6 +5854,7 @@ pub fn NSCoding::equal(Self, Self) -> Bool
 pub fn NSCoding::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSCoding::hash(Self) -> Int32
 pub fn NSCoding::hash_combine(Self, Hasher) -> Unit
+pub fn NSCoding::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSCoding::init_with_coder(Self, NSCoder) -> Self?
 pub fn NSCoding::not_equal(Self, Self) -> Bool
 pub fn NSCoding::on_encode_with_coder(@Objc2Runtime.ClassDecl, (Self, NSCoder) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -6316,6 +6318,7 @@ pub fn NSConnectionDelegate::equal(Self, Self) -> Bool
 pub fn NSConnectionDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSConnectionDelegate::hash(Self) -> Int32
 pub fn NSConnectionDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn NSConnectionDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSConnectionDelegate::make_new_connection(Self, NSConnection, sender~ : NSConnection) -> Bool
 pub fn NSConnectionDelegate::not_equal(Self, Self) -> Bool
 pub fn NSConnectionDelegate::on_authenticate_components(@Objc2Runtime.ClassDecl, (Self, NSArray, NSData) -> Bool) -> @Objc2Runtime.ClassDecl
@@ -7647,6 +7650,7 @@ pub fn NSDecimalNumberBehaviors::exception_during_operation(Self, @Objc2Runtime.
 pub fn NSDecimalNumberBehaviors::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSDecimalNumberBehaviors::hash(Self) -> Int32
 pub fn NSDecimalNumberBehaviors::hash_combine(Self, Hasher) -> Unit
+pub fn NSDecimalNumberBehaviors::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSDecimalNumberBehaviors::not_equal(Self, Self) -> Bool
 pub fn NSDecimalNumberBehaviors::on_exception_during_operation(@Objc2Runtime.ClassDecl, (Self, @Objc2Runtime.Sel, NSCalculationError, NSDecimalNumber, NSDecimalNumber?) -> NSDecimalNumber?) -> @Objc2Runtime.ClassDecl
 pub fn NSDecimalNumberBehaviors::on_rounding_mode(@Objc2Runtime.ClassDecl, (Self) -> NSRoundingMode) -> @Objc2Runtime.ClassDecl
@@ -8097,6 +8101,7 @@ pub fn NSDiscardableContent::equal(Self, Self) -> Bool
 pub fn NSDiscardableContent::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSDiscardableContent::hash(Self) -> Int32
 pub fn NSDiscardableContent::hash_combine(Self, Hasher) -> Unit
+pub fn NSDiscardableContent::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSDiscardableContent::is_content_discarded(Self) -> Bool
 pub fn NSDiscardableContent::not_equal(Self, Self) -> Bool
 pub fn NSDiscardableContent::on_begin_content_access(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
@@ -8904,6 +8909,7 @@ pub fn NSExtensionRequestHandling::equal(Self, Self) -> Bool
 pub fn NSExtensionRequestHandling::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSExtensionRequestHandling::hash(Self) -> Int32
 pub fn NSExtensionRequestHandling::hash_combine(Self, Hasher) -> Unit
+pub fn NSExtensionRequestHandling::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSExtensionRequestHandling::not_equal(Self, Self) -> Bool
 pub fn NSExtensionRequestHandling::on_begin_request_with_extension_context(@Objc2Runtime.ClassDecl, (Self, NSExtensionContext) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn NSExtensionRequestHandling::output(Self, &Logger) -> Unit
@@ -8925,6 +8931,7 @@ pub fn NSFastEnumeration::equal(Self, Self) -> Bool
 pub fn NSFastEnumeration::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSFastEnumeration::hash(Self) -> Int32
 pub fn NSFastEnumeration::hash_combine(Self, Hasher) -> Unit
+pub fn NSFastEnumeration::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSFastEnumeration::not_equal(Self, Self) -> Bool
 pub fn NSFastEnumeration::on_count_by_enumerating_with_state(@Objc2Runtime.ClassDecl, (Self, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, UInt64) -> UInt64) -> @Objc2Runtime.ClassDecl
 pub fn NSFastEnumeration::output(Self, &Logger) -> Unit
@@ -9344,6 +9351,7 @@ pub fn NSFileManagerDelegate::file_manager_should_remove_item_at_url(Self, NSFil
 pub fn NSFileManagerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSFileManagerDelegate::hash(Self) -> Int32
 pub fn NSFileManagerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn NSFileManagerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSFileManagerDelegate::not_equal(Self, Self) -> Bool
 pub fn NSFileManagerDelegate::on_should_copy_item_at_path(@Objc2Runtime.ClassDecl, (Self, NSFileManager, NSString, NSString) -> Bool) -> @Objc2Runtime.ClassDecl
 pub fn NSFileManagerDelegate::on_should_copy_item_at_url(@Objc2Runtime.ClassDecl, (Self, NSFileManager, NSURL, NSURL) -> Bool) -> @Objc2Runtime.ClassDecl
@@ -9449,6 +9457,7 @@ pub fn NSFilePresenter::equal(Self, Self) -> Bool
 pub fn NSFilePresenter::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSFilePresenter::hash(Self) -> Int32
 pub fn NSFilePresenter::hash_combine(Self, Hasher) -> Unit
+pub fn NSFilePresenter::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSFilePresenter::not_equal(Self, Self) -> Bool
 pub fn NSFilePresenter::observed_presented_item_ubiquity_attributes(Self) -> NSSetOf[NSString]
 pub fn NSFilePresenter::on_accommodate_presented_item_deletion_with(@Objc2Runtime.ClassDecl, (Self, (NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -11310,6 +11319,7 @@ pub fn NSItemProviderReading::equal(Self, Self) -> Bool
 pub fn NSItemProviderReading::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSItemProviderReading::hash(Self) -> Int32
 pub fn NSItemProviderReading::hash_combine(Self, Hasher) -> Unit
+pub fn NSItemProviderReading::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSItemProviderReading::not_equal(Self, Self) -> Bool
 pub fn[S : ToNSString] NSItemProviderReading::object_with_item_provider_data(NSData, type_identifier~ : S) -> Self raise @Objc2Runtime.CocoaError
 pub fn NSItemProviderReading::output(Self, &Logger) -> Unit
@@ -11355,6 +11365,7 @@ pub fn NSItemProviderWriting::equal(Self, Self) -> Bool
 pub fn NSItemProviderWriting::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSItemProviderWriting::hash(Self) -> Int32
 pub fn NSItemProviderWriting::hash_combine(Self, Hasher) -> Unit
+pub fn NSItemProviderWriting::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn[S : ToNSString] NSItemProviderWriting::item_provider_visibility_for_representation_with_type_identifier(Self, S) -> NSItemProviderRepresentationVisibility
 pub fn[S : ToNSString] NSItemProviderWriting::item_provider_visibility_for_representation_with_type_identifier_cls(S) -> NSItemProviderRepresentationVisibility
 pub fn[S : ToNSString] NSItemProviderWriting::load_data_with_type_identifier(Self, S, for_item_provider_completion_handler~ : (NSData?, @Objc2Runtime.CocoaError?) -> Unit) -> NSProgress?
@@ -11737,6 +11748,7 @@ pub fn NSKeyedArchiverDelegate::equal(Self, Self) -> Bool
 pub fn NSKeyedArchiverDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSKeyedArchiverDelegate::hash(Self) -> Int32
 pub fn NSKeyedArchiverDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn NSKeyedArchiverDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSKeyedArchiverDelegate::not_equal(Self, Self) -> Bool
 pub fn NSKeyedArchiverDelegate::on_archiver_did_finish(@Objc2Runtime.ClassDecl, (Self, NSKeyedArchiver) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn NSKeyedArchiverDelegate::on_archiver_will_finish(@Objc2Runtime.ClassDecl, (Self, NSKeyedArchiver) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -11845,6 +11857,7 @@ pub fn NSKeyedUnarchiverDelegate::equal(Self, Self) -> Bool
 pub fn NSKeyedUnarchiverDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSKeyedUnarchiverDelegate::hash(Self) -> Int32
 pub fn NSKeyedUnarchiverDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn NSKeyedUnarchiverDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSKeyedUnarchiverDelegate::not_equal(Self, Self) -> Bool
 pub fn NSKeyedUnarchiverDelegate::on_unarchiver_did_finish(@Objc2Runtime.ClassDecl, (Self, NSKeyedUnarchiver) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn NSKeyedUnarchiverDelegate::on_unarchiver_will_finish(@Objc2Runtime.ClassDecl, (Self, NSKeyedUnarchiver) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -12381,6 +12394,7 @@ pub fn NSLocking::equal(Self, Self) -> Bool
 pub fn NSLocking::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSLocking::hash(Self) -> Int32
 pub fn NSLocking::hash_combine(Self, Hasher) -> Unit
+pub fn NSLocking::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSLocking::lock(Self) -> Unit
 pub fn NSLocking::not_equal(Self, Self) -> Bool
 pub fn NSLocking::on_lock(@Objc2Runtime.ClassDecl, (Self) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -12585,6 +12599,7 @@ pub fn NSMachPortDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSMachPortDelegate::handle_mach_message(Self, Bytes) -> Unit
 pub fn NSMachPortDelegate::hash(Self) -> Int32
 pub fn NSMachPortDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn NSMachPortDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSMachPortDelegate::not_equal(Self, Self) -> Bool
 pub fn NSMachPortDelegate::on_handle_mach_message(@Objc2Runtime.ClassDecl, (Self, @Objc2Runtime.Ptr) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn NSMachPortDelegate::output(Self, &Logger) -> Unit
@@ -13208,6 +13223,7 @@ pub fn NSMetadataQueryDelegate::equal(Self, Self) -> Bool
 pub fn NSMetadataQueryDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSMetadataQueryDelegate::hash(Self) -> Int32
 pub fn NSMetadataQueryDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn NSMetadataQueryDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSMetadataQueryDelegate::metadata_query(Self, NSMetadataQuery, replacement_object_for_result_object~ : NSMetadataItem) -> NSObject
 pub fn[S : ToNSString] NSMetadataQueryDelegate::metadata_query_replacement_value_for_attribute(Self, NSMetadataQuery, S, value~ : NSObject) -> NSObject
 pub fn NSMetadataQueryDelegate::not_equal(Self, Self) -> Bool
@@ -14941,6 +14957,7 @@ pub fn NSNetServiceBrowserDelegate::equal(Self, Self) -> Bool
 pub fn NSNetServiceBrowserDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSNetServiceBrowserDelegate::hash(Self) -> Int32
 pub fn NSNetServiceBrowserDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn NSNetServiceBrowserDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSNetServiceBrowserDelegate::net_service_browser(Self, NSNetServiceBrowser, did_not_search~ : NSDictionaryOf[NSString, NSNumber]) -> Unit
 pub fn[S : ToNSString] NSNetServiceBrowserDelegate::net_service_browser_did_find_domain(Self, NSNetServiceBrowser, S, more_coming~ : Bool) -> Unit
 pub fn NSNetServiceBrowserDelegate::net_service_browser_did_find_service(Self, NSNetServiceBrowser, NSNetService, more_coming~ : Bool) -> Unit
@@ -14975,6 +14992,7 @@ pub fn NSNetServiceDelegate::equal(Self, Self) -> Bool
 pub fn NSNetServiceDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSNetServiceDelegate::hash(Self) -> Int32
 pub fn NSNetServiceDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn NSNetServiceDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSNetServiceDelegate::net_service_did_accept_connection_with_input_stream(Self, NSNetService, NSInputStream, output_stream~ : NSOutputStream) -> Unit
 pub fn NSNetServiceDelegate::net_service_did_not_publish(Self, NSNetService, NSDictionaryOf[NSString, NSNumber]) -> Unit
 pub fn NSNetServiceDelegate::net_service_did_not_resolve(Self, NSNetService, NSDictionaryOf[NSString, NSNumber]) -> Unit
@@ -17024,6 +17042,7 @@ pub fn NSPortDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSPortDelegate::handle_port_message(Self, NSPortMessage) -> Unit
 pub fn NSPortDelegate::hash(Self) -> Int32
 pub fn NSPortDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn NSPortDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSPortDelegate::not_equal(Self, Self) -> Bool
 pub fn NSPortDelegate::on_handle_port_message(@Objc2Runtime.ClassDecl, (Self, NSPortMessage) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn NSPortDelegate::output(Self, &Logger) -> Unit
@@ -17329,6 +17348,7 @@ pub fn NSPredicateValidating::equal(Self, Self) -> Bool
 pub fn NSPredicateValidating::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSPredicateValidating::hash(Self) -> Int32
 pub fn NSPredicateValidating::hash_combine(Self, Hasher) -> Unit
+pub fn NSPredicateValidating::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSPredicateValidating::not_equal(Self, Self) -> Bool
 pub fn NSPredicateValidating::on_visit_expression(@Objc2Runtime.ClassDecl, (Self, NSExpression, @Objc2Runtime.Ptr) -> Bool) -> @Objc2Runtime.ClassDecl
 pub fn NSPredicateValidating::on_visit_expression_key_path(@Objc2Runtime.ClassDecl, (Self, NSExpression, NSString?, NSString?, @Objc2Runtime.Ptr) -> Bool) -> @Objc2Runtime.ClassDecl
@@ -17704,6 +17724,7 @@ pub fn NSProgressReporting::equal(Self, Self) -> Bool
 pub fn NSProgressReporting::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSProgressReporting::hash(Self) -> Int32
 pub fn NSProgressReporting::hash_combine(Self, Hasher) -> Unit
+pub fn NSProgressReporting::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSProgressReporting::not_equal(Self, Self) -> Bool
 pub fn NSProgressReporting::on_progress(@Objc2Runtime.ClassDecl, (Self) -> NSProgress?) -> @Objc2Runtime.ClassDecl
 pub fn NSProgressReporting::output(Self, &Logger) -> Unit
@@ -19351,6 +19372,7 @@ pub fn NSSecureCoding::equal(Self, Self) -> Bool
 pub fn NSSecureCoding::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSSecureCoding::hash(Self) -> Int32
 pub fn NSSecureCoding::hash_combine(Self, Hasher) -> Unit
+pub fn NSSecureCoding::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSSecureCoding::not_equal(Self, Self) -> Bool
 pub fn NSSecureCoding::output(Self, &Logger) -> Unit
 pub fn NSSecureCoding::static_class() -> @Objc2Runtime.Class?
@@ -20047,6 +20069,7 @@ pub fn NSSpellServerDelegate::equal(Self, Self) -> Bool
 pub fn NSSpellServerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSSpellServerDelegate::hash(Self) -> Int32
 pub fn NSSpellServerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn NSSpellServerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSSpellServerDelegate::not_equal(Self, Self) -> Bool
 pub fn NSSpellServerDelegate::on_check_grammar_in_string(@Objc2Runtime.ClassDecl, (Self, NSSpellServer, NSString, NSString?, @Objc2Runtime.Ptr) -> NSRange) -> @Objc2Runtime.ClassDecl
 pub fn NSSpellServerDelegate::on_check_string(@Objc2Runtime.ClassDecl, (Self, NSSpellServer, NSString, UInt64, UInt64, NSDictionary?, NSOrthography?, @Objc2Runtime.Ptr) -> NSArray?) -> @Objc2Runtime.ClassDecl
@@ -20144,6 +20167,7 @@ pub fn NSStreamDelegate::equal(Self, Self) -> Bool
 pub fn NSStreamDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSStreamDelegate::hash(Self) -> Int32
 pub fn NSStreamDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn NSStreamDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSStreamDelegate::not_equal(Self, Self) -> Bool
 pub fn NSStreamDelegate::on_handle_event(@Objc2Runtime.ClassDecl, (Self, NSStream, @Objc2Runtime.Bitflags[NSStreamEvent]) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn NSStreamDelegate::output(Self, &Logger) -> Unit
@@ -21311,6 +21335,7 @@ pub fn NSURLAuthenticationChallengeSender::equal(Self, Self) -> Bool
 pub fn NSURLAuthenticationChallengeSender::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSURLAuthenticationChallengeSender::hash(Self) -> Int32
 pub fn NSURLAuthenticationChallengeSender::hash_combine(Self, Hasher) -> Unit
+pub fn NSURLAuthenticationChallengeSender::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSURLAuthenticationChallengeSender::not_equal(Self, Self) -> Bool
 pub fn NSURLAuthenticationChallengeSender::on_cancel_authentication_challenge(@Objc2Runtime.ClassDecl, (Self, NSURLAuthenticationChallenge) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn NSURLAuthenticationChallengeSender::on_continue_without_credential_for_authentication_challenge(@Objc2Runtime.ClassDecl, (Self, NSURLAuthenticationChallenge) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -21622,6 +21647,7 @@ pub fn NSURLConnectionDataDelegate::equal(Self, Self) -> Bool
 pub fn NSURLConnectionDataDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSURLConnectionDataDelegate::hash(Self) -> Int32
 pub fn NSURLConnectionDataDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn NSURLConnectionDataDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSURLConnectionDataDelegate::not_equal(Self, Self) -> Bool
 pub fn NSURLConnectionDataDelegate::on_connection_did_finish_loading(@Objc2Runtime.ClassDecl, (Self, NSURLConnection) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn NSURLConnectionDataDelegate::on_did_receive_data(@Objc2Runtime.ClassDecl, (Self, NSURLConnection, NSData) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -21655,6 +21681,7 @@ pub fn NSURLConnectionDelegate::equal(Self, Self) -> Bool
 pub fn NSURLConnectionDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSURLConnectionDelegate::hash(Self) -> Int32
 pub fn NSURLConnectionDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn NSURLConnectionDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSURLConnectionDelegate::not_equal(Self, Self) -> Bool
 pub fn NSURLConnectionDelegate::on_can_authenticate_against_protection_space(@Objc2Runtime.ClassDecl, (Self, NSURLConnection, NSURLProtectionSpace) -> Bool) -> @Objc2Runtime.ClassDecl
 pub fn NSURLConnectionDelegate::on_connection_should_use_credential_storage(@Objc2Runtime.ClassDecl, (Self, NSURLConnection) -> Bool) -> @Objc2Runtime.ClassDecl
@@ -21685,6 +21712,7 @@ pub fn NSURLConnectionDownloadDelegate::equal(Self, Self) -> Bool
 pub fn NSURLConnectionDownloadDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSURLConnectionDownloadDelegate::hash(Self) -> Int32
 pub fn NSURLConnectionDownloadDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn NSURLConnectionDownloadDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSURLConnectionDownloadDelegate::not_equal(Self, Self) -> Bool
 pub fn NSURLConnectionDownloadDelegate::on_connection_did_finish_downloading(@Objc2Runtime.ClassDecl, (Self, NSURLConnection, NSURL) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn NSURLConnectionDownloadDelegate::on_connection_did_resume_downloading(@Objc2Runtime.ClassDecl, (Self, NSURLConnection, Int64, Int64) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -21927,6 +21955,7 @@ pub fn NSURLDownloadDelegate::equal(Self, Self) -> Bool
 pub fn NSURLDownloadDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSURLDownloadDelegate::hash(Self) -> Int32
 pub fn NSURLDownloadDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn NSURLDownloadDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSURLDownloadDelegate::not_equal(Self, Self) -> Bool
 pub fn NSURLDownloadDelegate::on_can_authenticate_against_protection_space(@Objc2Runtime.ClassDecl, (Self, NSURLDownload, NSURLProtectionSpace) -> Bool) -> @Objc2Runtime.ClassDecl
 pub fn NSURLDownloadDelegate::on_decide_destination_with_suggested_filename(@Objc2Runtime.ClassDecl, (Self, NSURLDownload, NSString) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -22057,6 +22086,7 @@ pub fn NSURLHandleClient::equal(Self, Self) -> Bool
 pub fn NSURLHandleClient::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSURLHandleClient::hash(Self) -> Int32
 pub fn NSURLHandleClient::hash_combine(Self, Hasher) -> Unit
+pub fn NSURLHandleClient::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSURLHandleClient::not_equal(Self, Self) -> Bool
 pub fn NSURLHandleClient::on_resource_data_did_become_available(@Objc2Runtime.ClassDecl, (Self, NSURLHandle, NSData) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn NSURLHandleClient::on_resource_did_fail_loading_with_reason(@Objc2Runtime.ClassDecl, (Self, NSURLHandle, NSString) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -22240,6 +22270,7 @@ pub fn NSURLProtocolClient::equal(Self, Self) -> Bool
 pub fn NSURLProtocolClient::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSURLProtocolClient::hash(Self) -> Int32
 pub fn NSURLProtocolClient::hash_combine(Self, Hasher) -> Unit
+pub fn NSURLProtocolClient::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSURLProtocolClient::not_equal(Self, Self) -> Bool
 pub fn NSURLProtocolClient::on_cached_response_is_valid(@Objc2Runtime.ClassDecl, (Self, NSURLProtocol, NSCachedURLResponse) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn NSURLProtocolClient::on_did_cancel_authentication_challenge(@Objc2Runtime.ClassDecl, (Self, NSURLProtocol, NSURLAuthenticationChallenge) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -22811,6 +22842,7 @@ pub fn NSURLSessionDataDelegate::equal(Self, Self) -> Bool
 pub fn NSURLSessionDataDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSURLSessionDataDelegate::hash(Self) -> Int32
 pub fn NSURLSessionDataDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn NSURLSessionDataDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSURLSessionDataDelegate::not_equal(Self, Self) -> Bool
 pub fn NSURLSessionDataDelegate::on_data_task_did_become_download_task(@Objc2Runtime.ClassDecl, (Self, NSURLSession, NSURLSessionDataTask, NSURLSessionDownloadTask) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn NSURLSessionDataDelegate::on_data_task_did_become_stream_task(@Objc2Runtime.ClassDecl, (Self, NSURLSession, NSURLSessionDataTask, NSURLSessionStreamTask) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -22918,6 +22950,7 @@ pub fn NSURLSessionDelegate::equal(Self, Self) -> Bool
 pub fn NSURLSessionDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSURLSessionDelegate::hash(Self) -> Int32
 pub fn NSURLSessionDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn NSURLSessionDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSURLSessionDelegate::not_equal(Self, Self) -> Bool
 pub fn NSURLSessionDelegate::on_did_become_invalid_with_error(@Objc2Runtime.ClassDecl, (Self, NSURLSession, NSError?) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn NSURLSessionDelegate::on_did_receive_challenge(@Objc2Runtime.ClassDecl, (Self, NSURLSession, NSURLAuthenticationChallenge, (NSURLSessionAuthChallengeDisposition, NSURLCredential?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -22946,6 +22979,7 @@ pub fn NSURLSessionDownloadDelegate::equal(Self, Self) -> Bool
 pub fn NSURLSessionDownloadDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSURLSessionDownloadDelegate::hash(Self) -> Int32
 pub fn NSURLSessionDownloadDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn NSURLSessionDownloadDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSURLSessionDownloadDelegate::not_equal(Self, Self) -> Bool
 pub fn NSURLSessionDownloadDelegate::on_download_task_did_finish_downloading_to_url(@Objc2Runtime.ClassDecl, (Self, NSURLSession, NSURLSessionDownloadTask, NSURL) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn NSURLSessionDownloadDelegate::on_download_task_did_resume_at_offset(@Objc2Runtime.ClassDecl, (Self, NSURLSession, NSURLSessionDownloadTask, Int64, Int64) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -23073,6 +23107,7 @@ pub fn NSURLSessionStreamDelegate::equal(Self, Self) -> Bool
 pub fn NSURLSessionStreamDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSURLSessionStreamDelegate::hash(Self) -> Int32
 pub fn NSURLSessionStreamDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn NSURLSessionStreamDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSURLSessionStreamDelegate::not_equal(Self, Self) -> Bool
 pub fn NSURLSessionStreamDelegate::on_better_route_discovered_for_stream_task(@Objc2Runtime.ClassDecl, (Self, NSURLSession, NSURLSessionStreamTask) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn NSURLSessionStreamDelegate::on_read_closed_for_stream_task(@Objc2Runtime.ClassDecl, (Self, NSURLSession, NSURLSessionStreamTask) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -23240,6 +23275,7 @@ pub fn NSURLSessionTaskDelegate::equal(Self, Self) -> Bool
 pub fn NSURLSessionTaskDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSURLSessionTaskDelegate::hash(Self) -> Int32
 pub fn NSURLSessionTaskDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn NSURLSessionTaskDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSURLSessionTaskDelegate::not_equal(Self, Self) -> Bool
 pub fn NSURLSessionTaskDelegate::on_did_create_task(@Objc2Runtime.ClassDecl, (Self, NSURLSession, NSURLSessionTask) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn NSURLSessionTaskDelegate::on_task_did_complete_with_error(@Objc2Runtime.ClassDecl, (Self, NSURLSession, NSURLSessionTask, NSError?) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -23582,6 +23618,7 @@ pub fn NSURLSessionWebSocketDelegate::equal(Self, Self) -> Bool
 pub fn NSURLSessionWebSocketDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSURLSessionWebSocketDelegate::hash(Self) -> Int32
 pub fn NSURLSessionWebSocketDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn NSURLSessionWebSocketDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSURLSessionWebSocketDelegate::not_equal(Self, Self) -> Bool
 pub fn NSURLSessionWebSocketDelegate::on_web_socket_task_did_close_with_code(@Objc2Runtime.ClassDecl, (Self, NSURLSession, NSURLSessionWebSocketTask, NSURLSessionWebSocketCloseCode, NSData?) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn NSURLSessionWebSocketDelegate::on_web_socket_task_did_open_with_protocol(@Objc2Runtime.ClassDecl, (Self, NSURLSession, NSURLSessionWebSocketTask, NSString?) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -25848,6 +25885,7 @@ pub fn NSUserActivityDelegate::equal(Self, Self) -> Bool
 pub fn NSUserActivityDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSUserActivityDelegate::hash(Self) -> Int32
 pub fn NSUserActivityDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn NSUserActivityDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSUserActivityDelegate::not_equal(Self, Self) -> Bool
 pub fn NSUserActivityDelegate::on_did_receive_input_stream(@Objc2Runtime.ClassDecl, (Self, NSUserActivity, NSInputStream, NSOutputStream) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn NSUserActivityDelegate::on_user_activity_was_continued(@Objc2Runtime.ClassDecl, (Self, NSUserActivity) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -26300,6 +26338,7 @@ pub fn NSUserNotificationCenterDelegate::equal(Self, Self) -> Bool
 pub fn NSUserNotificationCenterDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSUserNotificationCenterDelegate::hash(Self) -> Int32
 pub fn NSUserNotificationCenterDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn NSUserNotificationCenterDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSUserNotificationCenterDelegate::not_equal(Self, Self) -> Bool
 pub fn NSUserNotificationCenterDelegate::on_did_activate_notification(@Objc2Runtime.ClassDecl, (Self, NSUserNotificationCenter, NSUserNotification) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn NSUserNotificationCenterDelegate::on_did_deliver_notification(@Objc2Runtime.ClassDecl, (Self, NSUserNotificationCenter, NSUserNotification) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -27349,6 +27388,7 @@ pub fn NSXMLParserDelegate::equal(Self, Self) -> Bool
 pub fn NSXMLParserDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSXMLParserDelegate::hash(Self) -> Int32
 pub fn NSXMLParserDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn NSXMLParserDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSXMLParserDelegate::not_equal(Self, Self) -> Bool
 pub fn NSXMLParserDelegate::on_did_end_element(@Objc2Runtime.ClassDecl, (Self, NSXMLParser, NSString, NSString?, NSString?) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn NSXMLParserDelegate::on_did_end_mapping_prefix(@Objc2Runtime.ClassDecl, (Self, NSXMLParser, NSString) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -27801,6 +27841,7 @@ pub fn NSXPCListenerDelegate::equal(Self, Self) -> Bool
 pub fn NSXPCListenerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSXPCListenerDelegate::hash(Self) -> Int32
 pub fn NSXPCListenerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn NSXPCListenerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSXPCListenerDelegate::listener(Self, NSXPCListener, should_accept_new_connection~ : NSXPCConnection) -> Bool
 pub fn NSXPCListenerDelegate::not_equal(Self, Self) -> Bool
 pub fn NSXPCListenerDelegate::on_should_accept_new_connection(@Objc2Runtime.ClassDecl, (Self, NSXPCListener, NSXPCConnection) -> Bool) -> @Objc2Runtime.ClassDecl
@@ -27873,6 +27914,7 @@ pub fn NSXPCProxyCreating::equal(Self, Self) -> Bool
 pub fn NSXPCProxyCreating::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSXPCProxyCreating::hash(Self) -> Int32
 pub fn NSXPCProxyCreating::hash_combine(Self, Hasher) -> Unit
+pub fn NSXPCProxyCreating::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSXPCProxyCreating::not_equal(Self, Self) -> Bool
 pub fn NSXPCProxyCreating::on_remote_object_proxy(@Objc2Runtime.ClassDecl, (Self) -> NSObject?) -> @Objc2Runtime.ClassDecl
 pub fn NSXPCProxyCreating::on_remote_object_proxy_with_error(@Objc2Runtime.ClassDecl, (Self, (NSError?) -> Unit) -> NSObject?) -> @Objc2Runtime.ClassDecl

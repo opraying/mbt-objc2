@@ -499,6 +499,7 @@ pub fn CXCallDirectoryExtensionContextDelegate::equal(Self, Self) -> Bool
 pub fn CXCallDirectoryExtensionContextDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn CXCallDirectoryExtensionContextDelegate::hash(Self) -> Int32
 pub fn CXCallDirectoryExtensionContextDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn CXCallDirectoryExtensionContextDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn CXCallDirectoryExtensionContextDelegate::not_equal(Self, Self) -> Bool
 pub fn CXCallDirectoryExtensionContextDelegate::on_request_failed_for_extension_context(@Objc2Runtime.ClassDecl, (Self, CXCallDirectoryExtensionContext, @Foundation.NSError) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn CXCallDirectoryExtensionContextDelegate::output(Self, &Logger) -> Unit
@@ -704,6 +705,7 @@ pub fn CXCallObserverDelegate::equal(Self, Self) -> Bool
 pub fn CXCallObserverDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn CXCallObserverDelegate::hash(Self) -> Int32
 pub fn CXCallObserverDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn CXCallObserverDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn CXCallObserverDelegate::not_equal(Self, Self) -> Bool
 pub fn CXCallObserverDelegate::on_call_changed(@Objc2Runtime.ClassDecl, (Self, CXCallObserver, CXCall) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn CXCallObserverDelegate::output(Self, &Logger) -> Unit
@@ -1267,6 +1269,7 @@ pub fn CXProviderDelegate::equal(Self, Self) -> Bool
 pub fn CXProviderDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn CXProviderDelegate::hash(Self) -> Int32
 pub fn CXProviderDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn CXProviderDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn CXProviderDelegate::not_equal(Self, Self) -> Bool
 pub fn CXProviderDelegate::on_did_activate_audio_session(@Objc2Runtime.ClassDecl, (Self, CXProvider, @AVFAudio.AVAudioSession) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn CXProviderDelegate::on_did_deactivate_audio_session(@Objc2Runtime.ClassDecl, (Self, CXProvider, @AVFAudio.AVAudioSession) -> Unit) -> @Objc2Runtime.ClassDecl

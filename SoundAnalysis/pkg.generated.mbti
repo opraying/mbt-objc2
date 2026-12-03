@@ -329,6 +329,7 @@ pub fn SNResultsObserving::equal(Self, Self) -> Bool
 pub fn SNResultsObserving::from_object(@Objc2Runtime.Object) -> Self
 pub fn SNResultsObserving::hash(Self) -> Int32
 pub fn SNResultsObserving::hash_combine(Self, Hasher) -> Unit
+pub fn SNResultsObserving::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn SNResultsObserving::not_equal(Self, Self) -> Bool
 pub fn SNResultsObserving::on_request_did_complete(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSObject) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn SNResultsObserving::on_request_did_fail_with_error(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSObject, @Foundation.NSError) -> Unit) -> @Objc2Runtime.ClassDecl

@@ -528,6 +528,7 @@ pub fn CBCentralManagerDelegate::equal(Self, Self) -> Bool
 pub fn CBCentralManagerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn CBCentralManagerDelegate::hash(Self) -> Int32
 pub fn CBCentralManagerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn CBCentralManagerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn CBCentralManagerDelegate::not_equal(Self, Self) -> Bool
 pub fn CBCentralManagerDelegate::on_central_manager_did_update_state(@Objc2Runtime.ClassDecl, (Self, CBCentralManager) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn CBCentralManagerDelegate::on_connection_event_did_occur(@Objc2Runtime.ClassDecl, (Self, CBCentralManager, CBConnectionEvent, CBPeripheral) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -1410,6 +1411,7 @@ pub fn CBPeripheralDelegate::equal(Self, Self) -> Bool
 pub fn CBPeripheralDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn CBPeripheralDelegate::hash(Self) -> Int32
 pub fn CBPeripheralDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn CBPeripheralDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn CBPeripheralDelegate::not_equal(Self, Self) -> Bool
 pub fn CBPeripheralDelegate::on_did_complete_channel_sounding_session(@Objc2Runtime.ClassDecl, (Self, CBPeripheral, @Foundation.NSError?) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn CBPeripheralDelegate::on_did_discover_characteristics_for_service(@Objc2Runtime.ClassDecl, (Self, CBPeripheral, CBService, @Foundation.NSError?) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -1580,6 +1582,7 @@ pub fn CBPeripheralManagerDelegate::equal(Self, Self) -> Bool
 pub fn CBPeripheralManagerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn CBPeripheralManagerDelegate::hash(Self) -> Int32
 pub fn CBPeripheralManagerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn CBPeripheralManagerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn CBPeripheralManagerDelegate::not_equal(Self, Self) -> Bool
 pub fn CBPeripheralManagerDelegate::on_central_did_subscribe_to_characteristic(@Objc2Runtime.ClassDecl, (Self, CBPeripheralManager, CBCentral, CBCharacteristic) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn CBPeripheralManagerDelegate::on_central_did_unsubscribe_from_characteristic(@Objc2Runtime.ClassDecl, (Self, CBPeripheralManager, CBCentral, CBCharacteristic) -> Unit) -> @Objc2Runtime.ClassDecl

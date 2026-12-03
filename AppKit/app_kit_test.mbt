@@ -1716,3 +1716,106 @@ test "Wave 3: NSView::flipped_with_frame, NSClipView::flipped, NSImage::system_s
   clip1.scroll_to_point(@CoreFoundation.CGPoint::new(0.0, 150.0))
   assert_eq(scroll_ys.length(), count_before_cancel)
 }
+
+///|
+test "NSWindowDelegate::implement shares canonical class and preserves exact respondsToSelector" {
+  ignore(@AppKit.ns_app())
+  let sel_should_close = @Objc2Runtime.sel_register(b"windowShouldClose:")
+  let sel_did_resize = @Objc2Runtime.sel_register(b"windowDidResize:")
+  let first = @AppKit.NSWindowDelegate::implement(fn(d) {
+    d
+    |> @AppKit.NSWindowDelegate::on_window_should_close(fn(_me, _sender) {
+      true
+    })
+  })
+  let first_cls = need(
+    @Objc2Runtime.object_class(first.as_object()),
+    "first_cls",
+  )
+  assert_true(
+    @Objc2Runtime.object_responds_to_selector(
+      first.as_object(),
+      sel_should_close,
+    ),
+  )
+  assert_false(
+    @Objc2Runtime.object_responds_to_selector(first.as_object(), sel_did_resize),
+  )
+
+  // 100 identical-shape delegates share one ObjC Class with isolated closures.
+  let win = @AppKit.NSWindow::alloc().init_with_content_rect(
+    @CoreFoundation.CGRect::new(0.0, 0.0, 120.0, 80.0),
+    style_mask=@AppKit.NSWindowStyleMask::titled(),
+    backing=@AppKit.NSBackingStoreType::buffered(),
+    defer_=true,
+  )
+  for i in 0..<100 {
+    let allow = i % 2 == 0
+    let del = @AppKit.NSWindowDelegate::implement(fn(d) {
+      d
+      |> @AppKit.NSWindowDelegate::on_window_should_close(fn(_me, _sender) {
+        allow
+      })
+    })
+    let cls = need(@Objc2Runtime.object_class(del.as_object()), "del_cls")
+    assert_eq(cls.name_str(), first_cls.name_str())
+    assert_eq(
+      @Objc2Runtime.msg_send_bool_id(
+        del.as_object(),
+        sel_should_close,
+        win.as_object(),
+      ),
+      allow,
+    )
+  }
+
+  // Different optional-method subset gets a distinct canonical class.
+  let resized = Ref(0)
+  let second = @AppKit.NSWindowDelegate::implement(fn(d) {
+    d
+    |> @AppKit.NSWindowDelegate::on_window_should_close(fn(_me, _sender) {
+      false
+    })
+    |> @AppKit.NSWindowDelegate::on_window_did_resize(fn(_me, _note) {
+      resized.val = resized.val + 1
+    })
+  })
+  let second_cls = need(
+    @Objc2Runtime.object_class(second.as_object()),
+    "second_cls",
+  )
+  assert_true(second_cls.name_str() != first_cls.name_str())
+  assert_true(
+    @Objc2Runtime.object_responds_to_selector(
+      second.as_object(),
+      sel_should_close,
+    ),
+  )
+  assert_true(
+    @Objc2Runtime.object_responds_to_selector(
+      second.as_object(),
+      sel_did_resize,
+    ),
+  )
+  assert_false(
+    @Objc2Runtime.object_responds_to_selector(first.as_object(), sel_did_resize),
+  )
+
+  // NSView::subclass_anonymous shares one canonical class per override set.
+  let v1 = need(
+    (@AppKit.NSView::subclass_anonymous()
+    |> @AppKit.NSView::on_is_flipped(fn(_me) { true })).instance(),
+    "anon_v1",
+  )
+  let v2 = need(
+    (@AppKit.NSView::subclass_anonymous()
+    |> @AppKit.NSView::on_is_flipped(fn(_me) { false })).instance(),
+    "anon_v2",
+  )
+  assert_eq(
+    need(@Objc2Runtime.object_class(v1), "v1_cls").name_str(),
+    need(@Objc2Runtime.object_class(v2), "v2_cls").name_str(),
+  )
+  assert_true(@AppKit.NSView::from_object(v1).is_flipped())
+  assert_false(@AppKit.NSView::from_object(v2).is_flipped())
+}

@@ -507,6 +507,7 @@ pub fn MTKViewDelegate::equal(Self, Self) -> Bool
 pub fn MTKViewDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn MTKViewDelegate::hash(Self) -> Int32
 pub fn MTKViewDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn MTKViewDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTKViewDelegate::mtk_view(Self, MTKView, drawable_size_will_change~ : @CoreFoundation.CGSize) -> Unit
 pub fn MTKViewDelegate::not_equal(Self, Self) -> Bool
 pub fn MTKViewDelegate::on_draw_in_mtk_view(@Objc2Runtime.ClassDecl, (Self, MTKView) -> Unit) -> @Objc2Runtime.ClassDecl

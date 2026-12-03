@@ -234,6 +234,7 @@ pub fn OSLogEntryFromProcess::equal(Self, Self) -> Bool
 pub fn OSLogEntryFromProcess::from_object(@Objc2Runtime.Object) -> Self
 pub fn OSLogEntryFromProcess::hash(Self) -> Int32
 pub fn OSLogEntryFromProcess::hash_combine(Self, Hasher) -> Unit
+pub fn OSLogEntryFromProcess::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn OSLogEntryFromProcess::not_equal(Self, Self) -> Bool
 pub fn OSLogEntryFromProcess::on_activity_identifier(@Objc2Runtime.ClassDecl, (Self) -> UInt64) -> @Objc2Runtime.ClassDecl
 pub fn OSLogEntryFromProcess::on_process(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSString?) -> @Objc2Runtime.ClassDecl
@@ -454,6 +455,7 @@ pub fn OSLogEntryWithPayload::format_string(Self) -> String
 pub fn OSLogEntryWithPayload::from_object(@Objc2Runtime.Object) -> Self
 pub fn OSLogEntryWithPayload::hash(Self) -> Int32
 pub fn OSLogEntryWithPayload::hash_combine(Self, Hasher) -> Unit
+pub fn OSLogEntryWithPayload::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn OSLogEntryWithPayload::not_equal(Self, Self) -> Bool
 pub fn OSLogEntryWithPayload::on_category(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSString?) -> @Objc2Runtime.ClassDecl
 pub fn OSLogEntryWithPayload::on_components(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSArray?) -> @Objc2Runtime.ClassDecl

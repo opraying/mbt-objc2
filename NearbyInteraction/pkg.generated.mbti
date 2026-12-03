@@ -545,6 +545,7 @@ pub fn NIDeviceCapability::equal(Self, Self) -> Bool
 pub fn NIDeviceCapability::from_object(@Objc2Runtime.Object) -> Self
 pub fn NIDeviceCapability::hash(Self) -> Int32
 pub fn NIDeviceCapability::hash_combine(Self, Hasher) -> Unit
+pub fn NIDeviceCapability::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NIDeviceCapability::not_equal(Self, Self) -> Bool
 pub fn NIDeviceCapability::on_supports_bluetooth_channel_sounding(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
 pub fn NIDeviceCapability::on_supports_camera_assistance(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
@@ -958,6 +959,7 @@ pub fn NISessionDelegate::equal(Self, Self) -> Bool
 pub fn NISessionDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn NISessionDelegate::hash(Self) -> Int32
 pub fn NISessionDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn NISessionDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NISessionDelegate::not_equal(Self, Self) -> Bool
 pub fn NISessionDelegate::on_did_generate_shareable_configuration_data(@Objc2Runtime.ClassDecl, (Self, NISession, @Foundation.NSData, NINearbyObject) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn NISessionDelegate::on_did_invalidate_with_error(@Objc2Runtime.ClassDecl, (Self, NISession, @Foundation.NSError) -> Unit) -> @Objc2Runtime.ClassDecl

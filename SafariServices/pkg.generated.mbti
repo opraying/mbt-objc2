@@ -80,6 +80,7 @@ pub fn SFAddToHomeScreenActivityItem::hash(Self) -> Int32
 pub fn SFAddToHomeScreenActivityItem::hash_combine(Self, Hasher) -> Unit
 pub fn SFAddToHomeScreenActivityItem::icon_item_provider(Self) -> @Foundation.NSItemProvider? raise @Objc2Runtime.CocoaError
 pub fn SFAddToHomeScreenActivityItem::icon_item_provider_available() -> Bool
+pub fn SFAddToHomeScreenActivityItem::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn SFAddToHomeScreenActivityItem::not_equal(Self, Self) -> Bool
 pub fn SFAddToHomeScreenActivityItem::on_get_home_screen_web_app_info_with(@Objc2Runtime.ClassDecl, (Self, (SFAddToHomeScreenInfo?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn SFAddToHomeScreenActivityItem::on_get_web_app_manifest_with(@Objc2Runtime.ClassDecl, (Self, (@Foundation.NSObject?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -582,6 +583,7 @@ pub fn SFSafariExtensionHandling::equal(Self, Self) -> Bool
 pub fn SFSafariExtensionHandling::from_object(@Objc2Runtime.Object) -> Self
 pub fn SFSafariExtensionHandling::hash(Self) -> Int32
 pub fn SFSafariExtensionHandling::hash_combine(Self, Hasher) -> Unit
+pub fn SFSafariExtensionHandling::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn[S : @Foundation.ToNSString] SFSafariExtensionHandling::message_received_from_containing_app_with_name(Self, S, user_info? : @Foundation.NSDictionary) -> Unit
 pub fn[S : @Foundation.ToNSString] SFSafariExtensionHandling::message_received_with_name(Self, S, from_page~ : SFSafariPage, user_info? : @Foundation.NSDictionary) -> Unit
 pub fn SFSafariExtensionHandling::not_equal(Self, Self) -> Bool
@@ -1409,6 +1411,7 @@ pub fn SFSafariViewControllerDelegate::equal(Self, Self) -> Bool
 pub fn SFSafariViewControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn SFSafariViewControllerDelegate::hash(Self) -> Int32
 pub fn SFSafariViewControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn SFSafariViewControllerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn SFSafariViewControllerDelegate::not_equal(Self, Self) -> Bool
 pub fn SFSafariViewControllerDelegate::on_activity_items_for_url(@Objc2Runtime.ClassDecl, (Self, SFSafariViewController, @Foundation.NSURL, @Foundation.NSString?) -> @Foundation.NSArray?) -> @Objc2Runtime.ClassDecl
 pub fn SFSafariViewControllerDelegate::on_did_complete_initial_load(@Objc2Runtime.ClassDecl, (Self, SFSafariViewController, Bool) -> Unit) -> @Objc2Runtime.ClassDecl

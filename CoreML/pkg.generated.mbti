@@ -192,6 +192,7 @@ pub fn MLBatchProvider::features_at_index(Self, Int64) -> MLFeatureProvider
 pub fn MLBatchProvider::from_object(@Objc2Runtime.Object) -> Self
 pub fn MLBatchProvider::hash(Self) -> Int32
 pub fn MLBatchProvider::hash_combine(Self, Hasher) -> Unit
+pub fn MLBatchProvider::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MLBatchProvider::not_equal(Self, Self) -> Bool
 pub fn MLBatchProvider::on_count(@Objc2Runtime.ClassDecl, (Self) -> Int64) -> @Objc2Runtime.ClassDecl
 pub fn MLBatchProvider::on_features_at_index(@Objc2Runtime.ClassDecl, (Self, Int64) -> MLFeatureProvider?) -> @Objc2Runtime.ClassDecl
@@ -522,6 +523,7 @@ pub fn MLCustomLayer::evaluate_on_cpu_with_inputs(Self, @Foundation.NSArrayOf[ML
 pub fn MLCustomLayer::from_object(@Objc2Runtime.Object) -> Self
 pub fn MLCustomLayer::hash(Self) -> Int32
 pub fn MLCustomLayer::hash_combine(Self, Hasher) -> Unit
+pub fn MLCustomLayer::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MLCustomLayer::init_with_parameter_dictionary(Self, @Foundation.NSDictionary) -> Self raise @Objc2Runtime.CocoaError
 pub fn MLCustomLayer::not_equal(Self, Self) -> Bool
 pub fn MLCustomLayer::on_encode_to_command_buffer(@Objc2Runtime.ClassDecl, (Self, @Metal.MTLCommandBuffer, @Foundation.NSArray, @Foundation.NSArray, @Objc2Runtime.Ptr) -> Bool) -> @Objc2Runtime.ClassDecl
@@ -549,6 +551,7 @@ pub fn MLCustomModel::equal(Self, Self) -> Bool
 pub fn MLCustomModel::from_object(@Objc2Runtime.Object) -> Self
 pub fn MLCustomModel::hash(Self) -> Int32
 pub fn MLCustomModel::hash_combine(Self, Hasher) -> Unit
+pub fn MLCustomModel::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MLCustomModel::init_with_model_description(Self, MLModelDescription, parameter_dictionary~ : @Foundation.NSDictionary) -> Self raise @Objc2Runtime.CocoaError
 pub fn MLCustomModel::not_equal(Self, Self) -> Bool
 pub fn MLCustomModel::on_prediction_from_features(@Objc2Runtime.ClassDecl, (Self, MLFeatureProvider, MLPredictionOptions, @Objc2Runtime.Ptr) -> MLFeatureProvider?) -> @Objc2Runtime.ClassDecl
@@ -743,6 +746,7 @@ pub fn[S : @Foundation.ToNSString] MLFeatureProvider::feature_value_for_name(Sel
 pub fn MLFeatureProvider::from_object(@Objc2Runtime.Object) -> Self
 pub fn MLFeatureProvider::hash(Self) -> Int32
 pub fn MLFeatureProvider::hash_combine(Self, Hasher) -> Unit
+pub fn MLFeatureProvider::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MLFeatureProvider::not_equal(Self, Self) -> Bool
 pub fn MLFeatureProvider::on_feature_names(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSSet?) -> @Objc2Runtime.ClassDecl
 pub fn MLFeatureProvider::on_feature_value_for_name(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSString) -> MLFeatureValue?) -> @Objc2Runtime.ClassDecl
@@ -3740,6 +3744,7 @@ pub fn MLWritable::equal(Self, Self) -> Bool
 pub fn MLWritable::from_object(@Objc2Runtime.Object) -> Self
 pub fn MLWritable::hash(Self) -> Int32
 pub fn MLWritable::hash_combine(Self, Hasher) -> Unit
+pub fn MLWritable::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MLWritable::not_equal(Self, Self) -> Bool
 pub fn MLWritable::on_write_to_url(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSURL, @Objc2Runtime.Ptr) -> Bool) -> @Objc2Runtime.ClassDecl
 pub fn MLWritable::output(Self, &Logger) -> Unit

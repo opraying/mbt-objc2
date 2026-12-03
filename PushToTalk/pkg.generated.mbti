@@ -293,6 +293,7 @@ pub fn PTChannelManagerDelegate::equal(Self, Self) -> Bool
 pub fn PTChannelManagerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn PTChannelManagerDelegate::hash(Self) -> Int32
 pub fn PTChannelManagerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn PTChannelManagerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn PTChannelManagerDelegate::incoming_push_result_for_channel_manager(Self, PTChannelManager, channel_uuid~ : @Foundation.NSUUID, push_payload~ : @Foundation.NSDictionary) -> PTPushResult
 pub fn PTChannelManagerDelegate::incoming_service_update_push_for_channel_manager(Self, PTChannelManager, channel_uuid~ : @Foundation.NSUUID, push_payload~ : @Foundation.NSDictionary, is_high_priority~ : Bool, remaining_high_priority_budget~ : Int64, with_completion_handler~ : () -> Unit) -> Unit raise @Objc2Runtime.CocoaError
 pub async fn PTChannelManagerDelegate::incoming_service_update_push_for_channel_manager_async(Self, PTChannelManager, channel_uuid~ : @Foundation.NSUUID, push_payload~ : @Foundation.NSDictionary, is_high_priority~ : Bool, remaining_high_priority_budget~ : Int64) -> Unit raise @Objc2Runtime.CocoaError
@@ -333,6 +334,7 @@ pub fn PTChannelRestorationDelegate::equal(Self, Self) -> Bool
 pub fn PTChannelRestorationDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn PTChannelRestorationDelegate::hash(Self) -> Int32
 pub fn PTChannelRestorationDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn PTChannelRestorationDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn PTChannelRestorationDelegate::not_equal(Self, Self) -> Bool
 pub fn PTChannelRestorationDelegate::on_channel_descriptor_for_restored_channel_uuid(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSUUID) -> PTChannelDescriptor?) -> @Objc2Runtime.ClassDecl
 pub fn PTChannelRestorationDelegate::output(Self, &Logger) -> Unit

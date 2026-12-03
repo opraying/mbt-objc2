@@ -244,6 +244,14 @@ pub fn block_main_id_id_id((Object?, Object?, Object?) -> Unit) -> Block?
 
 pub fn block_main_void(() -> Unit) -> Block?
 
+pub fn block_noop_bool() -> Block
+
+pub fn block_noop_bool_id() -> Block
+
+pub fn block_noop_id() -> Block
+
+pub fn block_noop_void() -> Block
+
 pub fn block_predicate((Object?) -> Bool) -> Block?
 
 pub fn block_ret_bool(() -> Bool) -> Block?
@@ -1086,6 +1094,8 @@ pub fn null_vouchermachmsgstate() -> VoucherMachMsgState
 
 pub fn null_xpctype() -> XpcType
 
+pub fn object_class(Object) -> Class?
+
 pub fn object_description_string(Object) -> String
 
 pub fn object_hash(Object) -> Int32
@@ -1095,6 +1105,8 @@ pub fn object_is_equal(Object, Object) -> Bool
 pub fn object_is_kind_of(Object, Class) -> Bool
 
 pub fn object_or_none(Object?) -> Object
+
+pub fn object_responds_to_selector(Object, Sel) -> Bool
 
 pub fn object_set_class(Object, Class) -> Class?
 
@@ -1736,6 +1748,7 @@ pub struct ClassDecl {
   // private fields
 }
 pub fn ClassDecl::action(Self, String, (Object, Object?) -> Unit) -> Self
+pub fn ClassDecl::anonymous(superclass? : Class) -> Self
 pub fn ClassDecl::call_super(Self, Object, String) -> Unit
 pub fn ClassDecl::call_super_bool(Self, Object, String) -> Bool
 pub fn ClassDecl::call_super_bool_d2_id(Self, Object, String, Double, Double, Object?) -> Bool
@@ -1774,6 +1787,7 @@ pub fn ClassDecl::call_super_void_id_bool(Self, Object, String, Object?, Bool) -
 pub fn ClassDecl::call_super_void_id_id(Self, Object, String, Object?, Object?) -> Unit
 pub fn ClassDecl::conform(Self, String) -> Self
 pub fn ClassDecl::deriving(String, Class?) -> Self
+pub fn ClassDecl::deriving_anonymous(Class?) -> Self
 pub fn ClassDecl::instance(Self) -> Object?
 pub fn ClassDecl::instance_with(Self, (Object) -> Object?) -> Object?
 pub fn ClassDecl::methods(Self) -> Methods
@@ -2145,6 +2159,7 @@ pub fn Methods::host(Self) -> ClassHost
 pub fn Methods::install(Self, Class) -> Bool
 pub fn Methods::new() -> Self
 pub fn Methods::protocol_types(Self, Protocol, String, ImpSig) -> Result[Bytes, String]
+pub fn Methods::signature_key(Self) -> String
 
 #external
 pub type NSAppleEventManagerSuspension

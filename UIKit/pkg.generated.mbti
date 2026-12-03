@@ -5440,6 +5440,7 @@ pub fn NSCollectionLayoutContainer::equal(Self, Self) -> Bool
 pub fn NSCollectionLayoutContainer::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSCollectionLayoutContainer::hash(Self) -> Int32
 pub fn NSCollectionLayoutContainer::hash_combine(Self, Hasher) -> Unit
+pub fn NSCollectionLayoutContainer::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSCollectionLayoutContainer::not_equal(Self, Self) -> Bool
 pub fn NSCollectionLayoutContainer::on_content_size(@Objc2Runtime.ClassDecl, (Self) -> @CoreFoundation.CGSize) -> @Objc2Runtime.ClassDecl
 pub fn NSCollectionLayoutContainer::on_effective_content_size(@Objc2Runtime.ClassDecl, (Self) -> @CoreFoundation.CGSize) -> @Objc2Runtime.ClassDecl
@@ -5622,6 +5623,7 @@ pub fn NSCollectionLayoutEnvironment::equal(Self, Self) -> Bool
 pub fn NSCollectionLayoutEnvironment::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSCollectionLayoutEnvironment::hash(Self) -> Int32
 pub fn NSCollectionLayoutEnvironment::hash_combine(Self, Hasher) -> Unit
+pub fn NSCollectionLayoutEnvironment::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSCollectionLayoutEnvironment::not_equal(Self, Self) -> Bool
 pub fn NSCollectionLayoutEnvironment::on_container(@Objc2Runtime.ClassDecl, (Self) -> NSCollectionLayoutContainer?) -> @Objc2Runtime.ClassDecl
 pub fn NSCollectionLayoutEnvironment::on_trait_collection(@Objc2Runtime.ClassDecl, (Self) -> UITraitCollection?) -> @Objc2Runtime.ClassDecl
@@ -6036,6 +6038,7 @@ pub fn NSCollectionLayoutVisibleItem::frame(Self) -> @CoreFoundation.CGRect
 pub fn NSCollectionLayoutVisibleItem::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSCollectionLayoutVisibleItem::hash(Self) -> Int32
 pub fn NSCollectionLayoutVisibleItem::hash_combine(Self, Hasher) -> Unit
+pub fn NSCollectionLayoutVisibleItem::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSCollectionLayoutVisibleItem::index_path(Self) -> @Foundation.NSIndexPath
 pub fn NSCollectionLayoutVisibleItem::is_hidden(Self) -> Bool
 pub fn NSCollectionLayoutVisibleItem::name(Self) -> String
@@ -6822,6 +6825,7 @@ pub fn NSLayoutManagerDelegate::equal(Self, Self) -> Bool
 pub fn NSLayoutManagerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSLayoutManagerDelegate::hash(Self) -> Int32
 pub fn NSLayoutManagerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn NSLayoutManagerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSLayoutManagerDelegate::layout_manager_bounding_box_for_control_glyph_at_index(Self, NSLayoutManager, UInt64, for_text_container~ : NSTextContainer, proposed_line_fragment~ : @CoreFoundation.CGRect, glyph_position~ : @CoreFoundation.CGPoint, character_index~ : UInt64) -> @CoreFoundation.CGRect
 pub fn NSLayoutManagerDelegate::layout_manager_did_complete_layout_for_text_container(Self, NSLayoutManager, NSTextContainer?, at_end~ : Bool) -> Unit
 pub fn NSLayoutManagerDelegate::layout_manager_did_invalidate_layout(Self, NSLayoutManager) -> Unit
@@ -7438,6 +7442,7 @@ pub fn NSTextAttachmentContainer::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSTextAttachmentContainer::hash(Self) -> Int32
 pub fn NSTextAttachmentContainer::hash_combine(Self, Hasher) -> Unit
 pub fn NSTextAttachmentContainer::image_for_bounds(Self, @CoreFoundation.CGRect, text_container~ : NSTextContainer?, character_index~ : UInt64) -> UIImage?
+pub fn NSTextAttachmentContainer::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSTextAttachmentContainer::not_equal(Self, Self) -> Bool
 pub fn NSTextAttachmentContainer::on_attachment_bounds_for_text_container(@Objc2Runtime.ClassDecl, (Self, NSTextContainer?, @CoreFoundation.CGRect, @CoreFoundation.CGPoint, UInt64) -> @CoreFoundation.CGRect) -> @Objc2Runtime.ClassDecl
 pub fn NSTextAttachmentContainer::on_image_for_bounds(@Objc2Runtime.ClassDecl, (Self, @CoreFoundation.CGRect, NSTextContainer?, UInt64) -> UIImage?) -> @Objc2Runtime.ClassDecl
@@ -7462,6 +7467,7 @@ pub fn NSTextAttachmentLayout::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSTextAttachmentLayout::hash(Self) -> Int32
 pub fn NSTextAttachmentLayout::hash_combine(Self, Hasher) -> Unit
 pub fn NSTextAttachmentLayout::image_for_bounds(Self, @CoreFoundation.CGRect, attributes~ : @Foundation.NSDictionary, location~ : NSTextLocation, text_container? : NSTextContainer) -> UIImage?
+pub fn NSTextAttachmentLayout::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSTextAttachmentLayout::not_equal(Self, Self) -> Bool
 pub fn NSTextAttachmentLayout::on_attachment_bounds_for_attributes(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSDictionary, NSTextLocation, NSTextContainer?, @CoreFoundation.CGRect, @CoreFoundation.CGPoint) -> @CoreFoundation.CGRect) -> @Objc2Runtime.ClassDecl
 pub fn NSTextAttachmentLayout::on_image_for_bounds(@Objc2Runtime.ClassDecl, (Self, @CoreFoundation.CGRect, @Foundation.NSDictionary, NSTextLocation, NSTextContainer?) -> UIImage?) -> @Objc2Runtime.ClassDecl
@@ -7851,6 +7857,7 @@ pub fn NSTextContentManagerDelegate::equal(Self, Self) -> Bool
 pub fn NSTextContentManagerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSTextContentManagerDelegate::hash(Self) -> Int32
 pub fn NSTextContentManagerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn NSTextContentManagerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSTextContentManagerDelegate::not_equal(Self, Self) -> Bool
 pub fn NSTextContentManagerDelegate::on_should_enumerate_text_element(@Objc2Runtime.ClassDecl, (Self, NSTextContentManager, NSTextElement, @Objc2Runtime.Bitflags[NSTextContentManagerEnumerationOptions]) -> Bool) -> @Objc2Runtime.ClassDecl
 pub fn NSTextContentManagerDelegate::on_text_element_at_location(@Objc2Runtime.ClassDecl, (Self, NSTextContentManager, NSTextLocation) -> NSTextElement?) -> @Objc2Runtime.ClassDecl
@@ -7949,6 +7956,7 @@ pub fn NSTextContentStorageDelegate::equal(Self, Self) -> Bool
 pub fn NSTextContentStorageDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSTextContentStorageDelegate::hash(Self) -> Int32
 pub fn NSTextContentStorageDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn NSTextContentStorageDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSTextContentStorageDelegate::not_equal(Self, Self) -> Bool
 pub fn NSTextContentStorageDelegate::on_text_paragraph_with_range(@Objc2Runtime.ClassDecl, (Self, NSTextContentStorage, @Foundation.NSRange) -> NSTextParagraph?) -> @Objc2Runtime.ClassDecl
 pub fn NSTextContentStorageDelegate::output(Self, &Logger) -> Unit
@@ -8031,6 +8039,7 @@ pub fn NSTextElementProvider::equal(Self, Self) -> Bool
 pub fn NSTextElementProvider::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSTextElementProvider::hash(Self) -> Int32
 pub fn NSTextElementProvider::hash_combine(Self, Hasher) -> Unit
+pub fn NSTextElementProvider::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSTextElementProvider::location_from_location(Self, NSTextLocation, with_offset~ : Int64) -> NSTextLocation?
 pub fn NSTextElementProvider::not_equal(Self, Self) -> Bool
 pub fn NSTextElementProvider::offset_from_location(Self, NSTextLocation, to_location~ : NSTextLocation) -> Int64
@@ -8264,6 +8273,7 @@ pub fn NSTextLayoutManagerDelegate::equal(Self, Self) -> Bool
 pub fn NSTextLayoutManagerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSTextLayoutManagerDelegate::hash(Self) -> Int32
 pub fn NSTextLayoutManagerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn NSTextLayoutManagerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSTextLayoutManagerDelegate::not_equal(Self, Self) -> Bool
 pub fn NSTextLayoutManagerDelegate::on_cache_text_attachment_view_provider(@Objc2Runtime.ClassDecl, (Self, NSTextLayoutManager, NSTextAttachmentViewProvider, NSTextAttachment) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn NSTextLayoutManagerDelegate::on_rendering_attributes_for_link(@Objc2Runtime.ClassDecl, (Self, NSTextLayoutManager, @Foundation.NSObject, NSTextLocation, @Foundation.NSDictionary) -> @Foundation.NSDictionary?) -> @Objc2Runtime.ClassDecl
@@ -8348,6 +8358,7 @@ pub fn NSTextLayoutOrientationProvider::equal(Self, Self) -> Bool
 pub fn NSTextLayoutOrientationProvider::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSTextLayoutOrientationProvider::hash(Self) -> Int32
 pub fn NSTextLayoutOrientationProvider::hash_combine(Self, Hasher) -> Unit
+pub fn NSTextLayoutOrientationProvider::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSTextLayoutOrientationProvider::layout_orientation(Self) -> NSTextLayoutOrientation
 pub fn NSTextLayoutOrientationProvider::not_equal(Self, Self) -> Bool
 pub fn NSTextLayoutOrientationProvider::on_layout_orientation(@Objc2Runtime.ClassDecl, (Self) -> NSTextLayoutOrientation) -> @Objc2Runtime.ClassDecl
@@ -8563,6 +8574,7 @@ pub fn NSTextLocation::equal(Self, Self) -> Bool
 pub fn NSTextLocation::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSTextLocation::hash(Self) -> UInt64
 pub fn NSTextLocation::hash_combine(Self, Hasher) -> Unit
+pub fn NSTextLocation::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSTextLocation::is_equal(Self, location? : @Foundation.NSObject) -> Bool
 pub fn NSTextLocation::not_equal(Self, Self) -> Bool
 pub fn NSTextLocation::on_compare(@Objc2Runtime.ClassDecl, (Self, Self) -> @Foundation.NSComparisonResult) -> @Objc2Runtime.ClassDecl
@@ -8822,6 +8834,7 @@ pub fn NSTextSelectionDataSource::equal(Self, Self) -> Bool
 pub fn NSTextSelectionDataSource::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSTextSelectionDataSource::hash(Self) -> Int32
 pub fn NSTextSelectionDataSource::hash_combine(Self, Hasher) -> Unit
+pub fn NSTextSelectionDataSource::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSTextSelectionDataSource::line_fragment_range_for_point(Self, @CoreFoundation.CGPoint, in_container_at_location~ : NSTextLocation) -> NSTextRange?
 pub fn NSTextSelectionDataSource::location_from_location(Self, NSTextLocation, with_offset~ : Int64) -> NSTextLocation?
 pub fn NSTextSelectionDataSource::not_equal(Self, Self) -> Bool
@@ -9124,6 +9137,7 @@ pub fn NSTextStorageDelegate::equal(Self, Self) -> Bool
 pub fn NSTextStorageDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSTextStorageDelegate::hash(Self) -> Int32
 pub fn NSTextStorageDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn NSTextStorageDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSTextStorageDelegate::not_equal(Self, Self) -> Bool
 pub fn NSTextStorageDelegate::on_did_process_editing(@Objc2Runtime.ClassDecl, (Self, NSTextStorage, @Objc2Runtime.Bitflags[NSTextStorageEditActions], @Foundation.NSRange, Int64) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn NSTextStorageDelegate::on_will_process_editing(@Objc2Runtime.ClassDecl, (Self, NSTextStorage, @Objc2Runtime.Bitflags[NSTextStorageEditActions], @Foundation.NSRange, Int64) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -9153,6 +9167,7 @@ pub fn NSTextStorageObserving::equal(Self, Self) -> Bool
 pub fn NSTextStorageObserving::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSTextStorageObserving::hash(Self) -> Int32
 pub fn NSTextStorageObserving::hash_combine(Self, Hasher) -> Unit
+pub fn NSTextStorageObserving::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSTextStorageObserving::not_equal(Self, Self) -> Bool
 pub fn NSTextStorageObserving::on_perform_editing_transaction_for_text_storage(@Objc2Runtime.ClassDecl, (Self, NSTextStorage, () -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn NSTextStorageObserving::on_process_editing_for_text_storage(@Objc2Runtime.ClassDecl, (Self, NSTextStorage, @Objc2Runtime.Bitflags[NSTextStorageEditActions], @Foundation.NSRange, Int64, @Foundation.NSRange) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -9435,6 +9450,7 @@ pub fn NSTextViewportLayoutControllerDelegate::equal(Self, Self) -> Bool
 pub fn NSTextViewportLayoutControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSTextViewportLayoutControllerDelegate::hash(Self) -> Int32
 pub fn NSTextViewportLayoutControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn NSTextViewportLayoutControllerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSTextViewportLayoutControllerDelegate::not_equal(Self, Self) -> Bool
 pub fn NSTextViewportLayoutControllerDelegate::on_cache_rendering_surface(@Objc2Runtime.ClassDecl, (Self, NSTextViewportLayoutController, @Foundation.NSObject, @Foundation.NSObject) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn NSTextViewportLayoutControllerDelegate::on_configure_rendering_surface_for_text_layout_fragment(@Objc2Runtime.ClassDecl, (Self, NSTextViewportLayoutController, NSTextLayoutFragment) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -9650,6 +9666,7 @@ pub fn UIAccelerometerDelegate::equal(Self, Self) -> Bool
 pub fn UIAccelerometerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIAccelerometerDelegate::hash(Self) -> Int32
 pub fn UIAccelerometerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn UIAccelerometerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIAccelerometerDelegate::not_equal(Self, Self) -> Bool
 pub fn UIAccelerometerDelegate::on_did_accelerate(@Objc2Runtime.ClassDecl, (Self, UIAccelerometer, UIAcceleration) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn UIAccelerometerDelegate::output(Self, &Logger) -> Unit
@@ -9676,6 +9693,7 @@ pub fn UIAccessibilityContainerDataTable::equal(Self, Self) -> Bool
 pub fn UIAccessibilityContainerDataTable::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIAccessibilityContainerDataTable::hash(Self) -> Int32
 pub fn UIAccessibilityContainerDataTable::hash_combine(Self, Hasher) -> Unit
+pub fn UIAccessibilityContainerDataTable::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIAccessibilityContainerDataTable::not_equal(Self, Self) -> Bool
 pub fn UIAccessibilityContainerDataTable::on_accessibility_column_count(@Objc2Runtime.ClassDecl, (Self) -> UInt64) -> @Objc2Runtime.ClassDecl
 pub fn UIAccessibilityContainerDataTable::on_accessibility_data_table_cell_element_for_row(@Objc2Runtime.ClassDecl, (Self, UInt64, UInt64) -> UIAccessibilityContainerDataTableCell?) -> @Objc2Runtime.ClassDecl
@@ -9703,6 +9721,7 @@ pub fn UIAccessibilityContainerDataTableCell::equal(Self, Self) -> Bool
 pub fn UIAccessibilityContainerDataTableCell::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIAccessibilityContainerDataTableCell::hash(Self) -> Int32
 pub fn UIAccessibilityContainerDataTableCell::hash_combine(Self, Hasher) -> Unit
+pub fn UIAccessibilityContainerDataTableCell::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIAccessibilityContainerDataTableCell::not_equal(Self, Self) -> Bool
 pub fn UIAccessibilityContainerDataTableCell::on_accessibility_column_range(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSRange) -> @Objc2Runtime.ClassDecl
 pub fn UIAccessibilityContainerDataTableCell::on_accessibility_row_range(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSRange) -> @Objc2Runtime.ClassDecl
@@ -9750,6 +9769,7 @@ pub fn UIAccessibilityContentSizeCategoryImageAdjusting::equal(Self, Self) -> Bo
 pub fn UIAccessibilityContentSizeCategoryImageAdjusting::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIAccessibilityContentSizeCategoryImageAdjusting::hash(Self) -> Int32
 pub fn UIAccessibilityContentSizeCategoryImageAdjusting::hash_combine(Self, Hasher) -> Unit
+pub fn UIAccessibilityContentSizeCategoryImageAdjusting::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIAccessibilityContentSizeCategoryImageAdjusting::not_equal(Self, Self) -> Bool
 pub fn UIAccessibilityContentSizeCategoryImageAdjusting::on_adjusts_image_size_for_accessibility_content_size_category(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
 pub fn UIAccessibilityContentSizeCategoryImageAdjusting::on_set_adjusts_image_size_for_accessibility_content_size_category(@Objc2Runtime.ClassDecl, (Self, Bool) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -10226,6 +10246,7 @@ pub fn UIAccessibilityIdentification::equal(Self, Self) -> Bool
 pub fn UIAccessibilityIdentification::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIAccessibilityIdentification::hash(Self) -> Int32
 pub fn UIAccessibilityIdentification::hash_combine(Self, Hasher) -> Unit
+pub fn UIAccessibilityIdentification::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIAccessibilityIdentification::not_equal(Self, Self) -> Bool
 pub fn UIAccessibilityIdentification::on_accessibility_identifier(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSString?) -> @Objc2Runtime.ClassDecl
 pub fn UIAccessibilityIdentification::on_set_accessibility_identifier(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSString?) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -10332,6 +10353,7 @@ pub fn UIAccessibilityReadingContent::equal(Self, Self) -> Bool
 pub fn UIAccessibilityReadingContent::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIAccessibilityReadingContent::hash(Self) -> Int32
 pub fn UIAccessibilityReadingContent::hash_combine(Self, Hasher) -> Unit
+pub fn UIAccessibilityReadingContent::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIAccessibilityReadingContent::not_equal(Self, Self) -> Bool
 pub fn UIAccessibilityReadingContent::on_accessibility_attributed_content_for_line_number(@Objc2Runtime.ClassDecl, (Self, Int64) -> @Foundation.NSAttributedString?) -> @Objc2Runtime.ClassDecl
 pub fn UIAccessibilityReadingContent::on_accessibility_attributed_page_content(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSAttributedString?) -> @Objc2Runtime.ClassDecl
@@ -10630,6 +10652,7 @@ pub fn UIActionSheetDelegate::equal(Self, Self) -> Bool
 pub fn UIActionSheetDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIActionSheetDelegate::hash(Self) -> Int32
 pub fn UIActionSheetDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn UIActionSheetDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIActionSheetDelegate::not_equal(Self, Self) -> Bool
 pub fn UIActionSheetDelegate::on_action_sheet_cancel(@Objc2Runtime.ClassDecl, (Self, UIActionSheet) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn UIActionSheetDelegate::on_clicked_button_at_index(@Objc2Runtime.ClassDecl, (Self, UIActionSheet, Int64) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -11095,6 +11118,7 @@ pub fn UIActivityItemSource::equal(Self, Self) -> Bool
 pub fn UIActivityItemSource::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIActivityItemSource::hash(Self) -> Int32
 pub fn UIActivityItemSource::hash_combine(Self, Hasher) -> Unit
+pub fn UIActivityItemSource::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIActivityItemSource::not_equal(Self, Self) -> Bool
 pub fn UIActivityItemSource::on_activity_view_controller_placeholder_item(@Objc2Runtime.ClassDecl, (Self, UIActivityViewController) -> @Foundation.NSObject?) -> @Objc2Runtime.ClassDecl
 pub fn UIActivityItemSource::on_data_type_identifier_for_activity_type(@Objc2Runtime.ClassDecl, (Self, UIActivityViewController, @Foundation.NSString?) -> @Foundation.NSString?) -> @Objc2Runtime.ClassDecl
@@ -11189,6 +11213,7 @@ pub fn UIActivityItemsConfigurationProviding::equal(Self, Self) -> Bool
 pub fn UIActivityItemsConfigurationProviding::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIActivityItemsConfigurationProviding::hash(Self) -> Int32
 pub fn UIActivityItemsConfigurationProviding::hash_combine(Self, Hasher) -> Unit
+pub fn UIActivityItemsConfigurationProviding::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIActivityItemsConfigurationProviding::not_equal(Self, Self) -> Bool
 pub fn UIActivityItemsConfigurationProviding::on_activity_items_configuration(@Objc2Runtime.ClassDecl, (Self) -> UIActivityItemsConfigurationReading?) -> @Objc2Runtime.ClassDecl
 pub fn UIActivityItemsConfigurationProviding::output(Self, &Logger) -> Unit
@@ -11215,6 +11240,7 @@ pub fn UIActivityItemsConfigurationReading::equal(Self, Self) -> Bool
 pub fn UIActivityItemsConfigurationReading::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIActivityItemsConfigurationReading::hash(Self) -> Int32
 pub fn UIActivityItemsConfigurationReading::hash_combine(Self, Hasher) -> Unit
+pub fn UIActivityItemsConfigurationReading::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIActivityItemsConfigurationReading::item_providers_for_activity_items_configuration(Self) -> @Foundation.NSArrayOf[@Foundation.NSItemProvider]
 pub fn UIActivityItemsConfigurationReading::not_equal(Self, Self) -> Bool
 pub fn UIActivityItemsConfigurationReading::on_activity_items_configuration_metadata_for_item_at_index(@Objc2Runtime.ClassDecl, (Self, Int64, @Foundation.NSString) -> @Foundation.NSObject?) -> @Objc2Runtime.ClassDecl
@@ -11334,6 +11360,7 @@ pub fn UIAdaptivePresentationControllerDelegate::equal(Self, Self) -> Bool
 pub fn UIAdaptivePresentationControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIAdaptivePresentationControllerDelegate::hash(Self) -> Int32
 pub fn UIAdaptivePresentationControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn UIAdaptivePresentationControllerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIAdaptivePresentationControllerDelegate::not_equal(Self, Self) -> Bool
 pub fn UIAdaptivePresentationControllerDelegate::on_adaptive_presentation_style_for_presentation_controller(@Objc2Runtime.ClassDecl, (Self, UIPresentationController) -> UIModalPresentationStyle) -> @Objc2Runtime.ClassDecl
 pub fn UIAdaptivePresentationControllerDelegate::on_adaptive_presentation_style_for_presentation_controller_trait_collection(@Objc2Runtime.ClassDecl, (Self, UIPresentationController, UITraitCollection) -> UIModalPresentationStyle) -> @Objc2Runtime.ClassDecl
@@ -11731,6 +11758,7 @@ pub fn UIAlertViewDelegate::equal(Self, Self) -> Bool
 pub fn UIAlertViewDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIAlertViewDelegate::hash(Self) -> Int32
 pub fn UIAlertViewDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn UIAlertViewDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIAlertViewDelegate::not_equal(Self, Self) -> Bool
 pub fn UIAlertViewDelegate::on_alert_view_cancel(@Objc2Runtime.ClassDecl, (Self, UIAlertView) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn UIAlertViewDelegate::on_alert_view_should_enable_first_other_button(@Objc2Runtime.ClassDecl, (Self, UIAlertView) -> Bool) -> @Objc2Runtime.ClassDecl
@@ -11786,6 +11814,7 @@ pub fn UIAppearance::equal(Self, Self) -> Bool
 pub fn UIAppearance::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIAppearance::hash(Self) -> Int32
 pub fn UIAppearance::hash_combine(Self, Hasher) -> Unit
+pub fn UIAppearance::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIAppearance::not_equal(Self, Self) -> Bool
 pub fn UIAppearance::output(Self, &Logger) -> Unit
 pub fn UIAppearance::static_class() -> @Objc2Runtime.Class?
@@ -12085,6 +12114,7 @@ pub fn UIApplicationDelegate::equal(Self, Self) -> Bool
 pub fn UIApplicationDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIApplicationDelegate::hash(Self) -> Int32
 pub fn UIApplicationDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn UIApplicationDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIApplicationDelegate::not_equal(Self, Self) -> Bool
 pub fn UIApplicationDelegate::on_application_did_become_active(@Objc2Runtime.ClassDecl, (Self, UIApplication) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn UIApplicationDelegate::on_application_did_enter_background(@Objc2Runtime.ClassDecl, (Self, UIApplication) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -14044,6 +14074,7 @@ pub fn UIBarPositioning::equal(Self, Self) -> Bool
 pub fn UIBarPositioning::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIBarPositioning::hash(Self) -> Int32
 pub fn UIBarPositioning::hash_combine(Self, Hasher) -> Unit
+pub fn UIBarPositioning::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIBarPositioning::not_equal(Self, Self) -> Bool
 pub fn UIBarPositioning::on_bar_position(@Objc2Runtime.ClassDecl, (Self) -> UIBarPosition) -> @Objc2Runtime.ClassDecl
 pub fn UIBarPositioning::output(Self, &Logger) -> Unit
@@ -14065,6 +14096,7 @@ pub fn UIBarPositioningDelegate::equal(Self, Self) -> Bool
 pub fn UIBarPositioningDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIBarPositioningDelegate::hash(Self) -> Int32
 pub fn UIBarPositioningDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn UIBarPositioningDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIBarPositioningDelegate::not_equal(Self, Self) -> Bool
 pub fn UIBarPositioningDelegate::on_position_for_bar(@Objc2Runtime.ClassDecl, (Self, UIBarPositioning) -> UIBarPosition) -> @Objc2Runtime.ClassDecl
 pub fn UIBarPositioningDelegate::output(Self, &Logger) -> Unit
@@ -14860,6 +14892,7 @@ pub fn UICGFloatTraitDefinition::from_object(@Objc2Runtime.Object) -> Self
 pub fn UICGFloatTraitDefinition::hash(Self) -> Int32
 pub fn UICGFloatTraitDefinition::hash_combine(Self, Hasher) -> Unit
 pub fn UICGFloatTraitDefinition::identifier() -> String
+pub fn UICGFloatTraitDefinition::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UICGFloatTraitDefinition::name() -> String
 pub fn UICGFloatTraitDefinition::not_equal(Self, Self) -> Bool
 pub fn UICGFloatTraitDefinition::output(Self, &Logger) -> Unit
@@ -14982,6 +15015,7 @@ pub fn UICalendarSelectionMultiDateDelegate::equal(Self, Self) -> Bool
 pub fn UICalendarSelectionMultiDateDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn UICalendarSelectionMultiDateDelegate::hash(Self) -> Int32
 pub fn UICalendarSelectionMultiDateDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn UICalendarSelectionMultiDateDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UICalendarSelectionMultiDateDelegate::multi_date_selection_can_deselect_date(Self, UICalendarSelectionMultiDate, @Foundation.NSDateComponents) -> Bool
 pub fn UICalendarSelectionMultiDateDelegate::multi_date_selection_can_select_date(Self, UICalendarSelectionMultiDate, @Foundation.NSDateComponents) -> Bool
 pub fn UICalendarSelectionMultiDateDelegate::multi_date_selection_did_deselect_date(Self, UICalendarSelectionMultiDate, @Foundation.NSDateComponents) -> Unit
@@ -15067,6 +15101,7 @@ pub fn UICalendarSelectionSingleDateDelegate::equal(Self, Self) -> Bool
 pub fn UICalendarSelectionSingleDateDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn UICalendarSelectionSingleDateDelegate::hash(Self) -> Int32
 pub fn UICalendarSelectionSingleDateDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn UICalendarSelectionSingleDateDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UICalendarSelectionSingleDateDelegate::not_equal(Self, Self) -> Bool
 pub fn UICalendarSelectionSingleDateDelegate::on_date_selection_can_select_date(@Objc2Runtime.ClassDecl, (Self, UICalendarSelectionSingleDate, @Foundation.NSDateComponents?) -> Bool) -> @Objc2Runtime.ClassDecl
 pub fn UICalendarSelectionSingleDateDelegate::on_date_selection_did_select_date(@Objc2Runtime.ClassDecl, (Self, UICalendarSelectionSingleDate, @Foundation.NSDateComponents?) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -15174,6 +15209,7 @@ pub fn UICalendarSelectionWeekOfYearDelegate::equal(Self, Self) -> Bool
 pub fn UICalendarSelectionWeekOfYearDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn UICalendarSelectionWeekOfYearDelegate::hash(Self) -> Int32
 pub fn UICalendarSelectionWeekOfYearDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn UICalendarSelectionWeekOfYearDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UICalendarSelectionWeekOfYearDelegate::not_equal(Self, Self) -> Bool
 pub fn UICalendarSelectionWeekOfYearDelegate::on_week_of_year_selection_can_select_week_of_year(@Objc2Runtime.ClassDecl, (Self, UICalendarSelectionWeekOfYear, @Foundation.NSDateComponents?) -> Bool) -> @Objc2Runtime.ClassDecl
 pub fn UICalendarSelectionWeekOfYearDelegate::on_week_of_year_selection_did_select_week_of_year(@Objc2Runtime.ClassDecl, (Self, UICalendarSelectionWeekOfYear, @Foundation.NSDateComponents?) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -15433,6 +15469,7 @@ pub fn UICalendarViewDelegate::equal(Self, Self) -> Bool
 pub fn UICalendarViewDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn UICalendarViewDelegate::hash(Self) -> Int32
 pub fn UICalendarViewDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn UICalendarViewDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UICalendarViewDelegate::not_equal(Self, Self) -> Bool
 pub fn UICalendarViewDelegate::on_decoration_for_date_components(@Objc2Runtime.ClassDecl, (Self, UICalendarView, @Foundation.NSDateComponents) -> UICalendarViewDecoration?) -> @Objc2Runtime.ClassDecl
 pub fn UICalendarViewDelegate::on_did_change_visible_date_components_from(@Objc2Runtime.ClassDecl, (Self, UICalendarView, @Foundation.NSDateComponents) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -16474,6 +16511,7 @@ pub fn UICloudSharingControllerDelegate::equal(Self, Self) -> Bool
 pub fn UICloudSharingControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn UICloudSharingControllerDelegate::hash(Self) -> Int32
 pub fn UICloudSharingControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn UICloudSharingControllerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UICloudSharingControllerDelegate::item_thumbnail_data_for_cloud_sharing_controller(Self, UICloudSharingController) -> @Foundation.NSData?
 pub fn UICloudSharingControllerDelegate::item_title_for_cloud_sharing_controller(Self, UICloudSharingController) -> String?
 pub fn UICloudSharingControllerDelegate::item_type_for_cloud_sharing_controller(Self, UICloudSharingController) -> String?
@@ -17616,6 +17654,7 @@ pub fn UICollectionViewDataSource::equal(Self, Self) -> Bool
 pub fn UICollectionViewDataSource::from_object(@Objc2Runtime.Object) -> Self
 pub fn UICollectionViewDataSource::hash(Self) -> Int32
 pub fn UICollectionViewDataSource::hash_combine(Self, Hasher) -> Unit
+pub fn UICollectionViewDataSource::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UICollectionViewDataSource::index_titles_for_collection_view(Self, UICollectionView) -> @Foundation.NSArrayOf[@Foundation.NSString]?
 pub fn UICollectionViewDataSource::not_equal(Self, Self) -> Bool
 pub fn UICollectionViewDataSource::number_of_sections_in_collection_view(Self, UICollectionView) -> Int64
@@ -17648,6 +17687,7 @@ pub fn UICollectionViewDataSourcePrefetching::equal(Self, Self) -> Bool
 pub fn UICollectionViewDataSourcePrefetching::from_object(@Objc2Runtime.Object) -> Self
 pub fn UICollectionViewDataSourcePrefetching::hash(Self) -> Int32
 pub fn UICollectionViewDataSourcePrefetching::hash_combine(Self, Hasher) -> Unit
+pub fn UICollectionViewDataSourcePrefetching::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UICollectionViewDataSourcePrefetching::not_equal(Self, Self) -> Bool
 pub fn UICollectionViewDataSourcePrefetching::on_cancel_prefetching_for_items_at_index_paths(@Objc2Runtime.ClassDecl, (Self, UICollectionView, @Foundation.NSArray) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn UICollectionViewDataSourcePrefetching::on_prefetch_items_at_index_paths(@Objc2Runtime.ClassDecl, (Self, UICollectionView, @Foundation.NSArray) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -17710,6 +17750,7 @@ pub fn UICollectionViewDelegate::equal(Self, Self) -> Bool
 pub fn UICollectionViewDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn UICollectionViewDelegate::hash(Self) -> Int32
 pub fn UICollectionViewDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn UICollectionViewDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UICollectionViewDelegate::index_path_for_preferred_focused_view_in_collection_view(Self, UICollectionView) -> @Foundation.NSIndexPath?
 pub fn UICollectionViewDelegate::not_equal(Self, Self) -> Bool
 pub fn UICollectionViewDelegate::on_can_edit_item_at_index_path(@Objc2Runtime.ClassDecl, (Self, UICollectionView, @Foundation.NSIndexPath) -> Bool) -> @Objc2Runtime.ClassDecl
@@ -17778,6 +17819,7 @@ pub fn UICollectionViewDelegateFlowLayout::equal(Self, Self) -> Bool
 pub fn UICollectionViewDelegateFlowLayout::from_object(@Objc2Runtime.Object) -> Self
 pub fn UICollectionViewDelegateFlowLayout::hash(Self) -> Int32
 pub fn UICollectionViewDelegateFlowLayout::hash_combine(Self, Hasher) -> Unit
+pub fn UICollectionViewDelegateFlowLayout::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UICollectionViewDelegateFlowLayout::not_equal(Self, Self) -> Bool
 pub fn UICollectionViewDelegateFlowLayout::on_layout_minimum_interitem_spacing_for_section_at_index(@Objc2Runtime.ClassDecl, (Self, UICollectionView, UICollectionViewLayout, Int64) -> Double) -> @Objc2Runtime.ClassDecl
 pub fn UICollectionViewDelegateFlowLayout::on_layout_minimum_line_spacing_for_section_at_index(@Objc2Runtime.ClassDecl, (Self, UICollectionView, UICollectionViewLayout, Int64) -> Double) -> @Objc2Runtime.ClassDecl
@@ -18003,6 +18045,7 @@ pub fn UICollectionViewDragDelegate::equal(Self, Self) -> Bool
 pub fn UICollectionViewDragDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn UICollectionViewDragDelegate::hash(Self) -> Int32
 pub fn UICollectionViewDragDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn UICollectionViewDragDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UICollectionViewDragDelegate::not_equal(Self, Self) -> Bool
 pub fn UICollectionViewDragDelegate::on_drag_preview_parameters_for_item_at_index_path(@Objc2Runtime.ClassDecl, (Self, UICollectionView, @Foundation.NSIndexPath) -> UIDragPreviewParameters?) -> @Objc2Runtime.ClassDecl
 pub fn UICollectionViewDragDelegate::on_drag_session_allows_move_operation(@Objc2Runtime.ClassDecl, (Self, UICollectionView, UIDragSession) -> Bool) -> @Objc2Runtime.ClassDecl
@@ -18035,6 +18078,7 @@ pub fn UICollectionViewDropCoordinator::equal(Self, Self) -> Bool
 pub fn UICollectionViewDropCoordinator::from_object(@Objc2Runtime.Object) -> Self
 pub fn UICollectionViewDropCoordinator::hash(Self) -> Int32
 pub fn UICollectionViewDropCoordinator::hash_combine(Self, Hasher) -> Unit
+pub fn UICollectionViewDropCoordinator::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UICollectionViewDropCoordinator::items(Self) -> @Foundation.NSArrayOf[UICollectionViewDropItem]
 pub fn UICollectionViewDropCoordinator::not_equal(Self, Self) -> Bool
 pub fn UICollectionViewDropCoordinator::on_destination_index_path(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSIndexPath?) -> @Objc2Runtime.ClassDecl
@@ -18073,6 +18117,7 @@ pub fn UICollectionViewDropDelegate::equal(Self, Self) -> Bool
 pub fn UICollectionViewDropDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn UICollectionViewDropDelegate::hash(Self) -> Int32
 pub fn UICollectionViewDropDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn UICollectionViewDropDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UICollectionViewDropDelegate::not_equal(Self, Self) -> Bool
 pub fn UICollectionViewDropDelegate::on_can_handle_drop_session(@Objc2Runtime.ClassDecl, (Self, UICollectionView, UIDropSession) -> Bool) -> @Objc2Runtime.ClassDecl
 pub fn UICollectionViewDropDelegate::on_drop_preview_parameters_for_item_at_index_path(@Objc2Runtime.ClassDecl, (Self, UICollectionView, @Foundation.NSIndexPath) -> UIDragPreviewParameters?) -> @Objc2Runtime.ClassDecl
@@ -18123,6 +18168,7 @@ pub fn UICollectionViewDropItem::equal(Self, Self) -> Bool
 pub fn UICollectionViewDropItem::from_object(@Objc2Runtime.Object) -> Self
 pub fn UICollectionViewDropItem::hash(Self) -> Int32
 pub fn UICollectionViewDropItem::hash_combine(Self, Hasher) -> Unit
+pub fn UICollectionViewDropItem::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UICollectionViewDropItem::not_equal(Self, Self) -> Bool
 pub fn UICollectionViewDropItem::on_drag_item(@Objc2Runtime.ClassDecl, (Self) -> UIDragItem?) -> @Objc2Runtime.ClassDecl
 pub fn UICollectionViewDropItem::on_preview_size(@Objc2Runtime.ClassDecl, (Self) -> @CoreFoundation.CGSize) -> @Objc2Runtime.ClassDecl
@@ -18207,6 +18253,7 @@ pub fn UICollectionViewDropPlaceholderContext::equal(Self, Self) -> Bool
 pub fn UICollectionViewDropPlaceholderContext::from_object(@Objc2Runtime.Object) -> Self
 pub fn UICollectionViewDropPlaceholderContext::hash(Self) -> Int32
 pub fn UICollectionViewDropPlaceholderContext::hash_combine(Self, Hasher) -> Unit
+pub fn UICollectionViewDropPlaceholderContext::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UICollectionViewDropPlaceholderContext::not_equal(Self, Self) -> Bool
 pub fn UICollectionViewDropPlaceholderContext::on_commit_insertion_with_data_source_updates(@Objc2Runtime.ClassDecl, (Self, (@Foundation.NSIndexPath?) -> Unit) -> Bool) -> @Objc2Runtime.ClassDecl
 pub fn UICollectionViewDropPlaceholderContext::on_delete_placeholder(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
@@ -19222,6 +19269,7 @@ pub fn UICollisionBehaviorDelegate::equal(Self, Self) -> Bool
 pub fn UICollisionBehaviorDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn UICollisionBehaviorDelegate::hash(Self) -> Int32
 pub fn UICollisionBehaviorDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn UICollisionBehaviorDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UICollisionBehaviorDelegate::not_equal(Self, Self) -> Bool
 pub fn UICollisionBehaviorDelegate::on_began_contact_for_item_with_boundary_identifier(@Objc2Runtime.ClassDecl, (Self, UICollisionBehavior, UIDynamicItem, @Foundation.NSObject?, @CoreFoundation.CGPoint) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn UICollisionBehaviorDelegate::on_began_contact_for_item_with_item(@Objc2Runtime.ClassDecl, (Self, UICollisionBehavior, UIDynamicItem, UIDynamicItem, @CoreFoundation.CGPoint) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -19575,6 +19623,7 @@ pub fn UIColorPickerViewControllerDelegate::equal(Self, Self) -> Bool
 pub fn UIColorPickerViewControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIColorPickerViewControllerDelegate::hash(Self) -> Int32
 pub fn UIColorPickerViewControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn UIColorPickerViewControllerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIColorPickerViewControllerDelegate::not_equal(Self, Self) -> Bool
 pub fn UIColorPickerViewControllerDelegate::on_color_picker_view_controller_did_finish(@Objc2Runtime.ClassDecl, (Self, UIColorPickerViewController) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn UIColorPickerViewControllerDelegate::on_color_picker_view_controller_did_select_color(@Objc2Runtime.ClassDecl, (Self, UIColorPickerViewController) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -19894,6 +19943,7 @@ pub fn UIConfigurationState::equal(Self, Self) -> Bool
 pub fn UIConfigurationState::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIConfigurationState::hash(Self) -> Int32
 pub fn UIConfigurationState::hash_combine(Self, Hasher) -> Unit
+pub fn UIConfigurationState::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIConfigurationState::init_with_trait_collection(Self, UITraitCollection) -> Self
 pub fn UIConfigurationState::not_equal(Self, Self) -> Bool
 pub fn[S : @Foundation.ToNSString] UIConfigurationState::object_for_keyed_subscript(Self, S) -> @Foundation.NSObject?
@@ -19949,6 +19999,7 @@ pub fn UIContentConfiguration::equal(Self, Self) -> Bool
 pub fn UIContentConfiguration::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIContentConfiguration::hash(Self) -> Int32
 pub fn UIContentConfiguration::hash_combine(Self, Hasher) -> Unit
+pub fn UIContentConfiguration::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIContentConfiguration::make_content_view(Self) -> UIView
 pub fn UIContentConfiguration::not_equal(Self, Self) -> Bool
 pub fn UIContentConfiguration::on_make_content_view(@Objc2Runtime.ClassDecl, (Self) -> UIView?) -> @Objc2Runtime.ClassDecl
@@ -19973,6 +20024,7 @@ pub fn UIContentContainer::equal(Self, Self) -> Bool
 pub fn UIContentContainer::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIContentContainer::hash(Self) -> Int32
 pub fn UIContentContainer::hash_combine(Self, Hasher) -> Unit
+pub fn UIContentContainer::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIContentContainer::not_equal(Self, Self) -> Bool
 pub fn UIContentContainer::on_preferred_content_size(@Objc2Runtime.ClassDecl, (Self) -> @CoreFoundation.CGSize) -> @Objc2Runtime.ClassDecl
 pub fn UIContentContainer::on_preferred_content_size_did_change_for_child_content_container(@Objc2Runtime.ClassDecl, (Self, Self) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -20030,6 +20082,7 @@ pub fn UIContentSizeCategoryAdjusting::equal(Self, Self) -> Bool
 pub fn UIContentSizeCategoryAdjusting::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIContentSizeCategoryAdjusting::hash(Self) -> Int32
 pub fn UIContentSizeCategoryAdjusting::hash_combine(Self, Hasher) -> Unit
+pub fn UIContentSizeCategoryAdjusting::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIContentSizeCategoryAdjusting::not_equal(Self, Self) -> Bool
 pub fn UIContentSizeCategoryAdjusting::on_adjusts_font_for_content_size_category(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
 pub fn UIContentSizeCategoryAdjusting::on_set_adjusts_font_for_content_size_category(@Objc2Runtime.ClassDecl, (Self, Bool) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -20529,6 +20582,7 @@ pub fn UIContentView::equal(Self, Self) -> Bool
 pub fn UIContentView::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIContentView::hash(Self) -> Int32
 pub fn UIContentView::hash_combine(Self, Hasher) -> Unit
+pub fn UIContentView::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIContentView::not_equal(Self, Self) -> Bool
 pub fn UIContentView::on_configuration(@Objc2Runtime.ClassDecl, (Self) -> UIContentConfiguration?) -> @Objc2Runtime.ClassDecl
 pub fn UIContentView::on_set_configuration(@Objc2Runtime.ClassDecl, (Self, UIContentConfiguration) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -20695,6 +20749,7 @@ pub fn UIContextMenuInteractionAnimating::equal(Self, Self) -> Bool
 pub fn UIContextMenuInteractionAnimating::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIContextMenuInteractionAnimating::hash(Self) -> Int32
 pub fn UIContextMenuInteractionAnimating::hash_combine(Self, Hasher) -> Unit
+pub fn UIContextMenuInteractionAnimating::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIContextMenuInteractionAnimating::not_equal(Self, Self) -> Bool
 pub fn UIContextMenuInteractionAnimating::on_add(@Objc2Runtime.ClassDecl, (Self, () -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn UIContextMenuInteractionAnimating::on_add_animations(@Objc2Runtime.ClassDecl, (Self, () -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -20742,6 +20797,7 @@ pub fn UIContextMenuInteractionCommitAnimating::equal(Self, Self) -> Bool
 pub fn UIContextMenuInteractionCommitAnimating::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIContextMenuInteractionCommitAnimating::hash(Self) -> Int32
 pub fn UIContextMenuInteractionCommitAnimating::hash_combine(Self, Hasher) -> Unit
+pub fn UIContextMenuInteractionCommitAnimating::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIContextMenuInteractionCommitAnimating::not_equal(Self, Self) -> Bool
 pub fn UIContextMenuInteractionCommitAnimating::on_preferred_commit_style(@Objc2Runtime.ClassDecl, (Self) -> UIContextMenuInteractionCommitStyle) -> @Objc2Runtime.ClassDecl
 pub fn UIContextMenuInteractionCommitAnimating::on_set_preferred_commit_style(@Objc2Runtime.ClassDecl, (Self, UIContextMenuInteractionCommitStyle) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -20795,6 +20851,7 @@ pub fn UIContextMenuInteractionDelegate::equal(Self, Self) -> Bool
 pub fn UIContextMenuInteractionDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIContextMenuInteractionDelegate::hash(Self) -> Int32
 pub fn UIContextMenuInteractionDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn UIContextMenuInteractionDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIContextMenuInteractionDelegate::not_equal(Self, Self) -> Bool
 pub fn UIContextMenuInteractionDelegate::on_configuration_dismissal_preview_for_item_with_identifier(@Objc2Runtime.ClassDecl, (Self, UIContextMenuInteraction, UIContextMenuConfiguration, @Foundation.NSObject) -> UITargetedPreview?) -> @Objc2Runtime.ClassDecl
 pub fn UIContextMenuInteractionDelegate::on_configuration_for_menu_at_location(@Objc2Runtime.ClassDecl, (Self, UIContextMenuInteraction, @CoreFoundation.CGPoint) -> UIContextMenuConfiguration?) -> @Objc2Runtime.ClassDecl
@@ -21174,6 +21231,7 @@ pub fn UIControl::shows_menu_as_primary_action(Self) -> Bool
 pub fn UIControl::state(Self) -> @Objc2Runtime.Bitflags[UIControlState]
 pub fn UIControl::static_class() -> @Objc2Runtime.Class?
 pub fn UIControl::subclass(String) -> @Objc2Runtime.ClassDecl
+pub fn UIControl::subclass_anonymous() -> @Objc2Runtime.ClassDecl
 pub fn UIControl::superclass() -> @Objc2Runtime.Class
 pub fn UIControl::tap(Self, (Self) -> Unit) -> Self
 pub fn UIControl::to_string(Self) -> String
@@ -21739,6 +21797,7 @@ pub fn UIDataSourceModelAssociation::equal(Self, Self) -> Bool
 pub fn UIDataSourceModelAssociation::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIDataSourceModelAssociation::hash(Self) -> Int32
 pub fn UIDataSourceModelAssociation::hash_combine(Self, Hasher) -> Unit
+pub fn UIDataSourceModelAssociation::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn[S : @Foundation.ToNSString] UIDataSourceModelAssociation::index_path_for_element_with_model_identifier(Self, S, in_view~ : UIView) -> @Foundation.NSIndexPath?
 pub fn UIDataSourceModelAssociation::model_identifier_for_element_at_index_path(Self, @Foundation.NSIndexPath, in_view~ : UIView) -> String?
 pub fn UIDataSourceModelAssociation::not_equal(Self, Self) -> Bool
@@ -21765,6 +21824,7 @@ pub fn UIDataSourceTranslating::equal(Self, Self) -> Bool
 pub fn UIDataSourceTranslating::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIDataSourceTranslating::hash(Self) -> Int32
 pub fn UIDataSourceTranslating::hash_combine(Self, Hasher) -> Unit
+pub fn UIDataSourceTranslating::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIDataSourceTranslating::not_equal(Self, Self) -> Bool
 pub fn UIDataSourceTranslating::on_data_source_index_path_for_presentation_index_path(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSIndexPath?) -> @Foundation.NSIndexPath?) -> @Objc2Runtime.ClassDecl
 pub fn UIDataSourceTranslating::on_data_source_section_index_for_presentation_section_index(@Objc2Runtime.ClassDecl, (Self, Int64) -> Int64) -> @Objc2Runtime.ClassDecl
@@ -22738,6 +22798,7 @@ pub fn UIDocumentBrowserViewControllerDelegate::equal(Self, Self) -> Bool
 pub fn UIDocumentBrowserViewControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIDocumentBrowserViewControllerDelegate::hash(Self) -> Int32
 pub fn UIDocumentBrowserViewControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn UIDocumentBrowserViewControllerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIDocumentBrowserViewControllerDelegate::not_equal(Self, Self) -> Bool
 pub fn UIDocumentBrowserViewControllerDelegate::on_document_browser_application_activities_for_document_urls(@Objc2Runtime.ClassDecl, (Self, UIDocumentBrowserViewController, @Foundation.NSArray) -> @Foundation.NSArray?) -> @Objc2Runtime.ClassDecl
 pub fn UIDocumentBrowserViewControllerDelegate::on_document_browser_did_import_document_at_url(@Objc2Runtime.ClassDecl, (Self, UIDocumentBrowserViewController, @Foundation.NSURL, @Foundation.NSURL) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -22873,6 +22934,7 @@ pub fn UIDocumentInteractionControllerDelegate::equal(Self, Self) -> Bool
 pub fn UIDocumentInteractionControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIDocumentInteractionControllerDelegate::hash(Self) -> Int32
 pub fn UIDocumentInteractionControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn UIDocumentInteractionControllerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIDocumentInteractionControllerDelegate::not_equal(Self, Self) -> Bool
 pub fn UIDocumentInteractionControllerDelegate::on_can_perform_action(@Objc2Runtime.ClassDecl, (Self, UIDocumentInteractionController, @Objc2Runtime.Sel) -> Bool) -> @Objc2Runtime.ClassDecl
 pub fn UIDocumentInteractionControllerDelegate::on_did_end_sending_to_application(@Objc2Runtime.ClassDecl, (Self, UIDocumentInteractionController, @Foundation.NSString?) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -22908,6 +22970,7 @@ pub fn UIDocumentMenuDelegate::equal(Self, Self) -> Bool
 pub fn UIDocumentMenuDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIDocumentMenuDelegate::hash(Self) -> Int32
 pub fn UIDocumentMenuDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn UIDocumentMenuDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIDocumentMenuDelegate::not_equal(Self, Self) -> Bool
 pub fn UIDocumentMenuDelegate::on_document_menu(@Objc2Runtime.ClassDecl, (Self, UIDocumentMenuViewController, UIDocumentPickerViewController) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn UIDocumentMenuDelegate::on_document_menu_was_cancelled(@Objc2Runtime.ClassDecl, (Self, UIDocumentMenuViewController) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -23034,6 +23097,7 @@ pub fn UIDocumentPickerDelegate::equal(Self, Self) -> Bool
 pub fn UIDocumentPickerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIDocumentPickerDelegate::hash(Self) -> Int32
 pub fn UIDocumentPickerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn UIDocumentPickerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIDocumentPickerDelegate::not_equal(Self, Self) -> Bool
 pub fn UIDocumentPickerDelegate::on_document_picker_did_pick_document_at_url(@Objc2Runtime.ClassDecl, (Self, UIDocumentPickerViewController, @Foundation.NSURL) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn UIDocumentPickerDelegate::on_document_picker_did_pick_documents_at_urls(@Objc2Runtime.ClassDecl, (Self, UIDocumentPickerViewController, @Foundation.NSArray) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -23541,6 +23605,7 @@ pub fn UIDragAnimating::equal(Self, Self) -> Bool
 pub fn UIDragAnimating::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIDragAnimating::hash(Self) -> Int32
 pub fn UIDragAnimating::hash_combine(Self, Hasher) -> Unit
+pub fn UIDragAnimating::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIDragAnimating::not_equal(Self, Self) -> Bool
 pub fn UIDragAnimating::on_add(@Objc2Runtime.ClassDecl, (Self, (UIViewAnimatingPosition) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn UIDragAnimating::on_add_animations(@Objc2Runtime.ClassDecl, (Self, () -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -23566,6 +23631,7 @@ pub fn UIDragDropSession::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIDragDropSession::has_items_conforming_to_type_identifiers(Self, @Foundation.NSArrayOf[@Foundation.NSString]) -> Bool
 pub fn UIDragDropSession::hash(Self) -> Int32
 pub fn UIDragDropSession::hash_combine(Self, Hasher) -> Unit
+pub fn UIDragDropSession::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIDragDropSession::is_restricted_to_dragging_application(Self) -> Bool
 pub fn UIDragDropSession::items(Self) -> @Foundation.NSArrayOf[UIDragItem]
 pub fn UIDragDropSession::location_in_view(Self, UIView) -> @CoreFoundation.CGPoint
@@ -23672,6 +23738,7 @@ pub fn UIDragInteractionDelegate::equal(Self, Self) -> Bool
 pub fn UIDragInteractionDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIDragInteractionDelegate::hash(Self) -> Int32
 pub fn UIDragInteractionDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn UIDragInteractionDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIDragInteractionDelegate::not_equal(Self, Self) -> Bool
 pub fn UIDragInteractionDelegate::on_item(@Objc2Runtime.ClassDecl, (Self, UIDragInteraction, UIDragItem, UIDragAnimating) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn UIDragInteractionDelegate::on_items_for_adding_to_session(@Objc2Runtime.ClassDecl, (Self, UIDragInteraction, UIDragSession, @CoreFoundation.CGPoint) -> @Foundation.NSArray?) -> @Objc2Runtime.ClassDecl
@@ -23942,6 +24009,7 @@ pub fn UIDragSession::equal(Self, Self) -> Bool
 pub fn UIDragSession::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIDragSession::hash(Self) -> Int32
 pub fn UIDragSession::hash_combine(Self, Hasher) -> Unit
+pub fn UIDragSession::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIDragSession::local_context(Self) -> @Foundation.NSObject?
 pub fn UIDragSession::not_equal(Self, Self) -> Bool
 pub fn UIDragSession::on_local_context(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSObject?) -> @Objc2Runtime.ClassDecl
@@ -24026,6 +24094,7 @@ pub fn UIDropInteractionDelegate::equal(Self, Self) -> Bool
 pub fn UIDropInteractionDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIDropInteractionDelegate::hash(Self) -> Int32
 pub fn UIDropInteractionDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn UIDropInteractionDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIDropInteractionDelegate::not_equal(Self, Self) -> Bool
 pub fn UIDropInteractionDelegate::on_can_handle_session(@Objc2Runtime.ClassDecl, (Self, UIDropInteraction, UIDropSession) -> Bool) -> @Objc2Runtime.ClassDecl
 pub fn UIDropInteractionDelegate::on_conclude_drop(@Objc2Runtime.ClassDecl, (Self, UIDropInteraction, UIDropSession) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -24132,6 +24201,7 @@ pub fn UIDropSession::equal(Self, Self) -> Bool
 pub fn UIDropSession::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIDropSession::hash(Self) -> Int32
 pub fn UIDropSession::hash_combine(Self, Hasher) -> Unit
+pub fn UIDropSession::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIDropSession::load_objects_of_class(Self, @Objc2Runtime.Class, (@Foundation.NSArray) -> Unit) -> @Foundation.NSProgress
 pub async fn UIDropSession::load_objects_of_class_async(Self, @Objc2Runtime.Class) -> @Foundation.NSArray? raise @Objc2Runtime.CocoaError
 pub fn UIDropSession::load_objects_of_class_raw(Self, @Objc2Runtime.Class, @Objc2Runtime.Block) -> @Foundation.NSProgress
@@ -24249,6 +24319,7 @@ pub fn UIDynamicAnimatorDelegate::equal(Self, Self) -> Bool
 pub fn UIDynamicAnimatorDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIDynamicAnimatorDelegate::hash(Self) -> Int32
 pub fn UIDynamicAnimatorDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn UIDynamicAnimatorDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIDynamicAnimatorDelegate::not_equal(Self, Self) -> Bool
 pub fn UIDynamicAnimatorDelegate::on_dynamic_animator_did_pause(@Objc2Runtime.ClassDecl, (Self, UIDynamicAnimator) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn UIDynamicAnimatorDelegate::on_dynamic_animator_will_resume(@Objc2Runtime.ClassDecl, (Self, UIDynamicAnimator) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -24330,6 +24401,7 @@ pub fn UIDynamicItem::equal(Self, Self) -> Bool
 pub fn UIDynamicItem::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIDynamicItem::hash(Self) -> Int32
 pub fn UIDynamicItem::hash_combine(Self, Hasher) -> Unit
+pub fn UIDynamicItem::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIDynamicItem::not_equal(Self, Self) -> Bool
 pub fn UIDynamicItem::on_bounds(@Objc2Runtime.ClassDecl, (Self) -> @CoreFoundation.CGRect) -> @Objc2Runtime.ClassDecl
 pub fn UIDynamicItem::on_center(@Objc2Runtime.ClassDecl, (Self) -> @CoreFoundation.CGPoint) -> @Objc2Runtime.ClassDecl
@@ -24654,6 +24726,7 @@ pub fn UIEditMenuInteractionAnimating::equal(Self, Self) -> Bool
 pub fn UIEditMenuInteractionAnimating::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIEditMenuInteractionAnimating::hash(Self) -> Int32
 pub fn UIEditMenuInteractionAnimating::hash_combine(Self, Hasher) -> Unit
+pub fn UIEditMenuInteractionAnimating::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIEditMenuInteractionAnimating::not_equal(Self, Self) -> Bool
 pub fn UIEditMenuInteractionAnimating::on_add(@Objc2Runtime.ClassDecl, (Self, () -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn UIEditMenuInteractionAnimating::on_add_animations(@Objc2Runtime.ClassDecl, (Self, () -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -24680,6 +24753,7 @@ pub fn UIEditMenuInteractionDelegate::equal(Self, Self) -> Bool
 pub fn UIEditMenuInteractionDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIEditMenuInteractionDelegate::hash(Self) -> Int32
 pub fn UIEditMenuInteractionDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn UIEditMenuInteractionDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIEditMenuInteractionDelegate::not_equal(Self, Self) -> Bool
 pub fn UIEditMenuInteractionDelegate::on_menu_for_configuration(@Objc2Runtime.ClassDecl, (Self, UIEditMenuInteraction, UIEditMenuConfiguration, @Foundation.NSArray) -> UIMenu?) -> @Objc2Runtime.ClassDecl
 pub fn UIEditMenuInteractionDelegate::on_target_rect_for_configuration(@Objc2Runtime.ClassDecl, (Self, UIEditMenuInteraction, UIEditMenuConfiguration) -> @CoreFoundation.CGRect) -> @Objc2Runtime.ClassDecl
@@ -25224,6 +25298,7 @@ pub fn UIFindInteractionDelegate::find_interaction_session_for_view(Self, UIFind
 pub fn UIFindInteractionDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIFindInteractionDelegate::hash(Self) -> Int32
 pub fn UIFindInteractionDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn UIFindInteractionDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIFindInteractionDelegate::not_equal(Self, Self) -> Bool
 pub fn UIFindInteractionDelegate::on_did_begin_find_session(@Objc2Runtime.ClassDecl, (Self, UIFindInteraction, UIFindSession) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn UIFindInteractionDelegate::on_did_end_find_session(@Objc2Runtime.ClassDecl, (Self, UIFindInteraction, UIFindSession) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -25329,6 +25404,7 @@ pub fn UIFocusAnimationContext::equal(Self, Self) -> Bool
 pub fn UIFocusAnimationContext::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIFocusAnimationContext::hash(Self) -> Int32
 pub fn UIFocusAnimationContext::hash_combine(Self, Hasher) -> Unit
+pub fn UIFocusAnimationContext::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIFocusAnimationContext::not_equal(Self, Self) -> Bool
 pub fn UIFocusAnimationContext::on_duration(@Objc2Runtime.ClassDecl, (Self) -> Double) -> @Objc2Runtime.ClassDecl
 pub fn UIFocusAnimationContext::output(Self, &Logger) -> Unit
@@ -25508,6 +25584,7 @@ pub fn UIFocusEnvironment::focus_item_container(Self) -> UIFocusItemContainer?
 pub fn UIFocusEnvironment::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIFocusEnvironment::hash(Self) -> Int32
 pub fn UIFocusEnvironment::hash_combine(Self, Hasher) -> Unit
+pub fn UIFocusEnvironment::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIFocusEnvironment::not_equal(Self, Self) -> Bool
 pub fn UIFocusEnvironment::on_did_update_focus_in_context(@Objc2Runtime.ClassDecl, (Self, UIFocusUpdateContext, UIFocusAnimationCoordinator) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn UIFocusEnvironment::on_focus_group_identifier(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSString?) -> @Objc2Runtime.ClassDecl
@@ -25702,6 +25779,7 @@ pub fn UIFocusItem::frame(Self) -> @CoreFoundation.CGRect
 pub fn UIFocusItem::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIFocusItem::hash(Self) -> Int32
 pub fn UIFocusItem::hash_combine(Self, Hasher) -> Unit
+pub fn UIFocusItem::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIFocusItem::is_transparent_focus_item(Self) -> Bool raise @Objc2Runtime.CocoaError
 pub fn UIFocusItem::is_transparent_focus_item_available() -> Bool
 pub fn UIFocusItem::not_equal(Self, Self) -> Bool
@@ -25733,6 +25811,7 @@ pub fn UIFocusItemContainer::focus_items_in_rect(Self, @CoreFoundation.CGRect) -
 pub fn UIFocusItemContainer::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIFocusItemContainer::hash(Self) -> Int32
 pub fn UIFocusItemContainer::hash_combine(Self, Hasher) -> Unit
+pub fn UIFocusItemContainer::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIFocusItemContainer::not_equal(Self, Self) -> Bool
 pub fn UIFocusItemContainer::on_coordinate_space(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSObject?) -> @Objc2Runtime.ClassDecl
 pub fn UIFocusItemContainer::on_focus_items_in_rect(@Objc2Runtime.ClassDecl, (Self, @CoreFoundation.CGRect) -> @Foundation.NSArray?) -> @Objc2Runtime.ClassDecl
@@ -25780,6 +25859,7 @@ pub fn UIFocusItemScrollableContainer::equal(Self, Self) -> Bool
 pub fn UIFocusItemScrollableContainer::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIFocusItemScrollableContainer::hash(Self) -> Int32
 pub fn UIFocusItemScrollableContainer::hash_combine(Self, Hasher) -> Unit
+pub fn UIFocusItemScrollableContainer::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIFocusItemScrollableContainer::not_equal(Self, Self) -> Bool
 pub fn UIFocusItemScrollableContainer::on_content_offset(@Objc2Runtime.ClassDecl, (Self) -> @CoreFoundation.CGPoint) -> @Objc2Runtime.ClassDecl
 pub fn UIFocusItemScrollableContainer::on_content_size(@Objc2Runtime.ClassDecl, (Self) -> @CoreFoundation.CGSize) -> @Objc2Runtime.ClassDecl
@@ -26329,6 +26409,7 @@ pub fn UIFontPickerViewControllerDelegate::font_picker_view_controller_did_pick_
 pub fn UIFontPickerViewControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIFontPickerViewControllerDelegate::hash(Self) -> Int32
 pub fn UIFontPickerViewControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn UIFontPickerViewControllerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIFontPickerViewControllerDelegate::not_equal(Self, Self) -> Bool
 pub fn UIFontPickerViewControllerDelegate::on_font_picker_view_controller_did_cancel(@Objc2Runtime.ClassDecl, (Self, UIFontPickerViewController) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn UIFontPickerViewControllerDelegate::on_font_picker_view_controller_did_pick_font(@Objc2Runtime.ClassDecl, (Self, UIFontPickerViewController) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -26490,6 +26571,7 @@ pub fn UIGestureRecognizer::should_require_failure_of_gesture_recognizer(Self, S
 pub fn UIGestureRecognizer::state(Self) -> UIGestureRecognizerState
 pub fn UIGestureRecognizer::static_class() -> @Objc2Runtime.Class?
 pub fn UIGestureRecognizer::subclass(String) -> @Objc2Runtime.ClassDecl
+pub fn UIGestureRecognizer::subclass_anonymous() -> @Objc2Runtime.ClassDecl
 pub fn UIGestureRecognizer::superclass() -> @Objc2Runtime.Class
 pub fn UIGestureRecognizer::tap(Self, (Self) -> Unit) -> Self
 pub fn UIGestureRecognizer::to_string(Self) -> String
@@ -26524,6 +26606,7 @@ pub fn UIGestureRecognizerDelegate::gesture_recognizer_should_recognize_simultan
 pub fn UIGestureRecognizerDelegate::gesture_recognizer_should_require_failure_of_gesture_recognizer(Self, UIGestureRecognizer, UIGestureRecognizer) -> Bool
 pub fn UIGestureRecognizerDelegate::hash(Self) -> Int32
 pub fn UIGestureRecognizerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn UIGestureRecognizerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIGestureRecognizerDelegate::not_equal(Self, Self) -> Bool
 pub fn UIGestureRecognizerDelegate::on_gesture_recognizer_should_begin(@Objc2Runtime.ClassDecl, (Self, UIGestureRecognizer) -> Bool) -> @Objc2Runtime.ClassDecl
 pub fn UIGestureRecognizerDelegate::on_should_be_required_to_fail_by_gesture_recognizer(@Objc2Runtime.ClassDecl, (Self, UIGestureRecognizer, UIGestureRecognizer) -> Bool) -> @Objc2Runtime.ClassDecl
@@ -27391,6 +27474,7 @@ pub fn UIGuidedAccessRestrictionDelegate::guided_access_restriction_identifiers(
 pub fn[S : @Foundation.ToNSString] UIGuidedAccessRestrictionDelegate::guided_access_restriction_with_identifier(Self, S, did_change_state~ : UIGuidedAccessRestrictionState) -> Unit
 pub fn UIGuidedAccessRestrictionDelegate::hash(Self) -> Int32
 pub fn UIGuidedAccessRestrictionDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn UIGuidedAccessRestrictionDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIGuidedAccessRestrictionDelegate::not_equal(Self, Self) -> Bool
 pub fn UIGuidedAccessRestrictionDelegate::on_detail_text_for_guided_access_restriction_with_identifier(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSString) -> @Foundation.NSString?) -> @Objc2Runtime.ClassDecl
 pub fn UIGuidedAccessRestrictionDelegate::on_guided_access_restriction_identifiers(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSArray?) -> @Objc2Runtime.ClassDecl
@@ -28512,6 +28596,7 @@ pub fn UIImagePickerControllerDelegate::hash_combine(Self, Hasher) -> Unit
 pub fn UIImagePickerControllerDelegate::image_picker_controller(Self, UIImagePickerController, did_finish_picking_media_with_info~ : @Foundation.NSDictionary) -> Unit
 pub fn UIImagePickerControllerDelegate::image_picker_controller_did_cancel(Self, UIImagePickerController) -> Unit
 pub fn UIImagePickerControllerDelegate::image_picker_controller_did_finish_picking_image(Self, UIImagePickerController, UIImage, editing_info? : @Foundation.NSDictionary) -> Unit
+pub fn UIImagePickerControllerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIImagePickerControllerDelegate::not_equal(Self, Self) -> Bool
 pub fn UIImagePickerControllerDelegate::on_did_finish_picking_image(@Objc2Runtime.ClassDecl, (Self, UIImagePickerController, UIImage, @Foundation.NSDictionary?) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn UIImagePickerControllerDelegate::on_did_finish_picking_media_with_info(@Objc2Runtime.ClassDecl, (Self, UIImagePickerController, @Foundation.NSDictionary) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -29232,6 +29317,7 @@ pub fn UIIndirectScribbleInteractionDelegate::equal(Self, Self) -> Bool
 pub fn UIIndirectScribbleInteractionDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIIndirectScribbleInteractionDelegate::hash(Self) -> Int32
 pub fn UIIndirectScribbleInteractionDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn UIIndirectScribbleInteractionDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIIndirectScribbleInteractionDelegate::indirect_scribble_interaction_did_finish_writing_in_element(Self, UIIndirectScribbleInteraction, @Foundation.NSObject) -> Unit
 pub fn UIIndirectScribbleInteractionDelegate::indirect_scribble_interaction_focus_element_if_needed(Self, UIIndirectScribbleInteraction, @Foundation.NSObject, reference_point~ : @CoreFoundation.CGPoint, completion~ : (UIResponder?) -> Unit) -> Unit
 pub async fn UIIndirectScribbleInteractionDelegate::indirect_scribble_interaction_focus_element_if_needed_async(Self, UIIndirectScribbleInteraction, @Foundation.NSObject, reference_point~ : @CoreFoundation.CGPoint) -> UIResponder? raise @Objc2Runtime.CocoaError
@@ -29480,6 +29566,7 @@ pub fn UIInputViewAudioFeedback::equal(Self, Self) -> Bool
 pub fn UIInputViewAudioFeedback::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIInputViewAudioFeedback::hash(Self) -> Int32
 pub fn UIInputViewAudioFeedback::hash_combine(Self, Hasher) -> Unit
+pub fn UIInputViewAudioFeedback::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIInputViewAudioFeedback::not_equal(Self, Self) -> Bool
 pub fn UIInputViewAudioFeedback::on_enable_input_clicks_when_visible(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
 pub fn UIInputViewAudioFeedback::output(Self, &Logger) -> Unit
@@ -29611,6 +29698,7 @@ pub fn UIInteraction::equal(Self, Self) -> Bool
 pub fn UIInteraction::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIInteraction::hash(Self) -> Int32
 pub fn UIInteraction::hash_combine(Self, Hasher) -> Unit
+pub fn UIInteraction::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIInteraction::not_equal(Self, Self) -> Bool
 pub fn UIInteraction::on_did_move_to_view(@Objc2Runtime.ClassDecl, (Self, UIView?) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn UIInteraction::on_view(@Objc2Runtime.ClassDecl, (Self) -> UIView?) -> @Objc2Runtime.ClassDecl
@@ -29751,6 +29839,7 @@ pub fn UIItemProviderPresentationSizeProviding::equal(Self, Self) -> Bool
 pub fn UIItemProviderPresentationSizeProviding::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIItemProviderPresentationSizeProviding::hash(Self) -> Int32
 pub fn UIItemProviderPresentationSizeProviding::hash_combine(Self, Hasher) -> Unit
+pub fn UIItemProviderPresentationSizeProviding::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIItemProviderPresentationSizeProviding::not_equal(Self, Self) -> Bool
 pub fn UIItemProviderPresentationSizeProviding::on_preferred_presentation_size_for_item_provider(@Objc2Runtime.ClassDecl, (Self) -> @CoreFoundation.CGSize) -> @Objc2Runtime.ClassDecl
 pub fn UIItemProviderPresentationSizeProviding::output(Self, &Logger) -> Unit
@@ -29776,6 +29865,7 @@ pub fn UIItemProviderReadingAugmentationDesignating::equal(Self, Self) -> Bool
 pub fn UIItemProviderReadingAugmentationDesignating::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIItemProviderReadingAugmentationDesignating::hash(Self) -> Int32
 pub fn UIItemProviderReadingAugmentationDesignating::hash_combine(Self, Hasher) -> Unit
+pub fn UIItemProviderReadingAugmentationDesignating::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIItemProviderReadingAugmentationDesignating::not_equal(Self, Self) -> Bool
 pub fn[S : @Foundation.ToNSString] UIItemProviderReadingAugmentationDesignating::object_with_item_provider_data(@Foundation.NSData, type_identifier~ : S) -> Self raise @Objc2Runtime.CocoaError
 pub fn UIItemProviderReadingAugmentationDesignating::object_with_item_provider_data_available() -> Bool
@@ -29804,6 +29894,7 @@ pub fn UIItemProviderReadingAugmentationProviding::equal(Self, Self) -> Bool
 pub fn UIItemProviderReadingAugmentationProviding::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIItemProviderReadingAugmentationProviding::hash(Self) -> Int32
 pub fn UIItemProviderReadingAugmentationProviding::hash_combine(Self, Hasher) -> Unit
+pub fn UIItemProviderReadingAugmentationProviding::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIItemProviderReadingAugmentationProviding::not_equal(Self, Self) -> Bool
 pub fn[S : @Foundation.ToNSString] UIItemProviderReadingAugmentationProviding::object_with_item_provider_data(@Foundation.NSData, type_identifier~ : S, requested_class~ : @Objc2Runtime.Class) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
 pub fn UIItemProviderReadingAugmentationProviding::object_with_item_provider_data_available() -> Bool
@@ -29963,6 +30054,7 @@ pub fn UIKeyInput::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIKeyInput::has_text(Self) -> Bool
 pub fn UIKeyInput::hash(Self) -> Int32
 pub fn UIKeyInput::hash_combine(Self, Hasher) -> Unit
+pub fn UIKeyInput::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn[S : @Foundation.ToNSString] UIKeyInput::insert_text(Self, S) -> Unit
 pub fn UIKeyInput::not_equal(Self, Self) -> Bool
 pub fn UIKeyInput::on_delete_backward(@Objc2Runtime.ClassDecl, (Self) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -30570,6 +30662,7 @@ pub fn UILargeContentViewerInteractionDelegate::equal(Self, Self) -> Bool
 pub fn UILargeContentViewerInteractionDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn UILargeContentViewerInteractionDelegate::hash(Self) -> Int32
 pub fn UILargeContentViewerInteractionDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn UILargeContentViewerInteractionDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UILargeContentViewerInteractionDelegate::large_content_viewer_interaction(Self, UILargeContentViewerInteraction, item_at_point~ : @CoreFoundation.CGPoint) -> UILargeContentViewerItem?
 pub fn UILargeContentViewerInteractionDelegate::large_content_viewer_interaction_did_end_on_item(Self, UILargeContentViewerInteraction, UILargeContentViewerItem?, at_point~ : @CoreFoundation.CGPoint) -> Unit
 pub fn UILargeContentViewerInteractionDelegate::not_equal(Self, Self) -> Bool
@@ -30596,6 +30689,7 @@ pub fn UILargeContentViewerItem::equal(Self, Self) -> Bool
 pub fn UILargeContentViewerItem::from_object(@Objc2Runtime.Object) -> Self
 pub fn UILargeContentViewerItem::hash(Self) -> Int32
 pub fn UILargeContentViewerItem::hash_combine(Self, Hasher) -> Unit
+pub fn UILargeContentViewerItem::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UILargeContentViewerItem::large_content_image(Self) -> UIImage?
 pub fn UILargeContentViewerItem::large_content_image_insets(Self) -> UIEdgeInsets
 pub fn UILargeContentViewerItem::large_content_title(Self) -> String?
@@ -30713,6 +30807,7 @@ pub fn UILayoutGuideAspectFitting::equal(Self, Self) -> Bool
 pub fn UILayoutGuideAspectFitting::from_object(@Objc2Runtime.Object) -> Self
 pub fn UILayoutGuideAspectFitting::hash(Self) -> Int32
 pub fn UILayoutGuideAspectFitting::hash_combine(Self, Hasher) -> Unit
+pub fn UILayoutGuideAspectFitting::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UILayoutGuideAspectFitting::not_equal(Self, Self) -> Bool
 pub fn UILayoutGuideAspectFitting::on_aspect_ratio(@Objc2Runtime.ClassDecl, (Self) -> Double) -> @Objc2Runtime.ClassDecl
 pub fn UILayoutGuideAspectFitting::on_set_aspect_ratio(@Objc2Runtime.ClassDecl, (Self, Double) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -30738,6 +30833,7 @@ pub fn UILayoutSupport::from_object(@Objc2Runtime.Object) -> Self
 pub fn UILayoutSupport::hash(Self) -> Int32
 pub fn UILayoutSupport::hash_combine(Self, Hasher) -> Unit
 pub fn UILayoutSupport::height_anchor(Self) -> NSLayoutDimension
+pub fn UILayoutSupport::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UILayoutSupport::length(Self) -> Double
 pub fn UILayoutSupport::not_equal(Self, Self) -> Bool
 pub fn UILayoutSupport::on_bottom_anchor(@Objc2Runtime.ClassDecl, (Self) -> NSLayoutYAxisAnchor?) -> @Objc2Runtime.ClassDecl
@@ -30786,6 +30882,7 @@ pub fn UILetterformAwareAdjusting::equal(Self, Self) -> Bool
 pub fn UILetterformAwareAdjusting::from_object(@Objc2Runtime.Object) -> Self
 pub fn UILetterformAwareAdjusting::hash(Self) -> Int32
 pub fn UILetterformAwareAdjusting::hash_combine(Self, Hasher) -> Unit
+pub fn UILetterformAwareAdjusting::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UILetterformAwareAdjusting::not_equal(Self, Self) -> Bool
 pub fn UILetterformAwareAdjusting::on_set_sizing_rule(@Objc2Runtime.ClassDecl, (Self, UILetterformAwareSizingRule) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn UILetterformAwareAdjusting::on_sizing_rule(@Objc2Runtime.ClassDecl, (Self) -> UILetterformAwareSizingRule) -> @Objc2Runtime.ClassDecl
@@ -31689,6 +31786,7 @@ pub fn UILookToDictateCapable::equal(Self, Self) -> Bool
 pub fn UILookToDictateCapable::from_object(@Objc2Runtime.Object) -> Self
 pub fn UILookToDictateCapable::hash(Self) -> Int32
 pub fn UILookToDictateCapable::hash_combine(Self, Hasher) -> Unit
+pub fn UILookToDictateCapable::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UILookToDictateCapable::is_look_to_dictate_enabled(Self) -> Bool
 pub fn UILookToDictateCapable::not_equal(Self, Self) -> Bool
 pub fn UILookToDictateCapable::on_is_look_to_dictate_enabled(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
@@ -32363,6 +32461,7 @@ pub fn UIMenuBuilder::equal(Self, Self) -> Bool
 pub fn UIMenuBuilder::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIMenuBuilder::hash(Self) -> Int32
 pub fn UIMenuBuilder::hash_combine(Self, Hasher) -> Unit
+pub fn UIMenuBuilder::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn[S : @Foundation.ToNSString] UIMenuBuilder::insert_child_menu_at_end_of_menu_for_identifier(Self, UIMenu, S) -> Unit
 pub fn[S : @Foundation.ToNSString] UIMenuBuilder::insert_child_menu_at_start_of_menu_for_identifier(Self, UIMenu, S) -> Unit
 pub fn[S : @Foundation.ToNSString] UIMenuBuilder::insert_elements_after_action_for_identifier(Self, @Foundation.NSArrayOf[UIMenuElement], S) -> Unit raise @Objc2Runtime.CocoaError
@@ -32823,6 +32922,7 @@ pub fn UIMenuLeaf::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIMenuLeaf::hash(Self) -> Int32
 pub fn UIMenuLeaf::hash_combine(Self, Hasher) -> Unit
 pub fn UIMenuLeaf::image(Self) -> UIImage?
+pub fn UIMenuLeaf::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIMenuLeaf::not_equal(Self, Self) -> Bool
 pub fn UIMenuLeaf::on_attributes(@Objc2Runtime.ClassDecl, (Self) -> @Objc2Runtime.Bitflags[UIMenuElementAttributes]) -> @Objc2Runtime.ClassDecl
 pub fn UIMenuLeaf::on_discoverability_title(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSString?) -> @Objc2Runtime.ClassDecl
@@ -33472,6 +33572,7 @@ pub fn UIMutableTraits::hash(Self) -> Int32
 pub fn UIMutableTraits::hash_combine(Self, Hasher) -> Unit
 pub fn UIMutableTraits::horizontal_size_class(Self) -> UIUserInterfaceSizeClass
 pub fn UIMutableTraits::image_dynamic_range(Self) -> UIImageDynamicRange
+pub fn UIMutableTraits::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIMutableTraits::layout_direction(Self) -> UITraitEnvironmentLayoutDirection
 pub fn UIMutableTraits::legibility_weight(Self) -> UILegibilityWeight
 pub fn UIMutableTraits::list_environment(Self) -> UIListEnvironment raise @Objc2Runtime.CocoaError
@@ -33716,6 +33817,7 @@ pub fn UINSIntegerTraitDefinition::from_object(@Objc2Runtime.Object) -> Self
 pub fn UINSIntegerTraitDefinition::hash(Self) -> Int32
 pub fn UINSIntegerTraitDefinition::hash_combine(Self, Hasher) -> Unit
 pub fn UINSIntegerTraitDefinition::identifier() -> String
+pub fn UINSIntegerTraitDefinition::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UINSIntegerTraitDefinition::name() -> String
 pub fn UINSIntegerTraitDefinition::not_equal(Self, Self) -> Bool
 pub fn UINSIntegerTraitDefinition::output(Self, &Logger) -> Unit
@@ -34022,6 +34124,7 @@ pub fn UINavigationBarDelegate::equal(Self, Self) -> Bool
 pub fn UINavigationBarDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn UINavigationBarDelegate::hash(Self) -> Int32
 pub fn UINavigationBarDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn UINavigationBarDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UINavigationBarDelegate::navigation_bar_did_pop_item(Self, UINavigationBar, UINavigationItem) -> Unit
 pub fn UINavigationBarDelegate::navigation_bar_did_push_item(Self, UINavigationBar, UINavigationItem) -> Unit
 pub fn UINavigationBarDelegate::navigation_bar_ns_toolbar_section(Self, UINavigationBar) -> UINavigationBarNSToolbarSection
@@ -34189,6 +34292,7 @@ pub fn UINavigationController::set_view_controllers_animated(Self, @Foundation.N
 pub fn UINavigationController::show_view_controller(Self, UIViewController, sender? : @Foundation.NSObject) -> Unit
 pub fn UINavigationController::static_class() -> @Objc2Runtime.Class?
 pub fn UINavigationController::subclass(String) -> @Objc2Runtime.ClassDecl
+pub fn UINavigationController::subclass_anonymous() -> @Objc2Runtime.ClassDecl
 pub fn UINavigationController::superclass() -> @Objc2Runtime.Class
 pub fn UINavigationController::tap(Self, (Self) -> Unit) -> Self
 pub fn UINavigationController::to_string(Self) -> String
@@ -34217,6 +34321,7 @@ pub fn UINavigationControllerDelegate::equal(Self, Self) -> Bool
 pub fn UINavigationControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn UINavigationControllerDelegate::hash(Self) -> Int32
 pub fn UINavigationControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn UINavigationControllerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UINavigationControllerDelegate::navigation_controller(Self, UINavigationController, interaction_controller_for_animation_controller~ : UIViewControllerAnimatedTransitioning) -> UIViewControllerInteractiveTransitioning?
 pub fn UINavigationControllerDelegate::navigation_controller_animation_controller_for_operation(Self, UINavigationController, UINavigationControllerOperation, from_view_controller~ : UIViewController, to_view_controller~ : UIViewController) -> UIViewControllerAnimatedTransitioning?
 pub fn UINavigationControllerDelegate::navigation_controller_did_show_view_controller(Self, UINavigationController, UIViewController, animated~ : Bool) -> Unit
@@ -34492,6 +34597,7 @@ pub fn UINavigationItemRenameDelegate::equal(Self, Self) -> Bool
 pub fn UINavigationItemRenameDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn UINavigationItemRenameDelegate::hash(Self) -> Int32
 pub fn UINavigationItemRenameDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn UINavigationItemRenameDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn[S : @Foundation.ToNSString] UINavigationItemRenameDelegate::navigation_item_did_end_renaming_with_title(Self, UINavigationItem, S) -> Unit
 pub fn UINavigationItemRenameDelegate::navigation_item_should_begin_renaming(Self, UINavigationItem) -> Bool
 pub fn[S : @Foundation.ToNSString] UINavigationItemRenameDelegate::navigation_item_should_end_renaming_with_title(Self, UINavigationItem, S) -> Bool
@@ -34715,6 +34821,7 @@ pub fn UIObjectRestoration::equal(Self, Self) -> Bool
 pub fn UIObjectRestoration::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIObjectRestoration::hash(Self) -> Int32
 pub fn UIObjectRestoration::hash_combine(Self, Hasher) -> Unit
+pub fn UIObjectRestoration::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIObjectRestoration::not_equal(Self, Self) -> Bool
 pub fn UIObjectRestoration::object_with_restoration_identifier_path(@Foundation.NSArrayOf[@Foundation.NSString], coder~ : @Foundation.NSCoder) -> UIStateRestoring?
 pub fn UIObjectRestoration::output(Self, &Logger) -> Unit
@@ -34740,6 +34847,7 @@ pub fn UIObjectTraitDefinition::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIObjectTraitDefinition::hash(Self) -> Int32
 pub fn UIObjectTraitDefinition::hash_combine(Self, Hasher) -> Unit
 pub fn UIObjectTraitDefinition::identifier() -> String
+pub fn UIObjectTraitDefinition::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIObjectTraitDefinition::name() -> String
 pub fn UIObjectTraitDefinition::not_equal(Self, Self) -> Bool
 pub fn UIObjectTraitDefinition::output(Self, &Logger) -> Unit
@@ -35269,6 +35377,7 @@ pub fn UIPageControlProgressDelegate::equal(Self, Self) -> Bool
 pub fn UIPageControlProgressDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIPageControlProgressDelegate::hash(Self) -> Int32
 pub fn UIPageControlProgressDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn UIPageControlProgressDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIPageControlProgressDelegate::not_equal(Self, Self) -> Bool
 pub fn UIPageControlProgressDelegate::on_initial_progress_for_page(@Objc2Runtime.ClassDecl, (Self, UIPageControlProgress, Int64) -> Float) -> @Objc2Runtime.ClassDecl
 pub fn UIPageControlProgressDelegate::on_page_control_progress_visibility_did_change(@Objc2Runtime.ClassDecl, (Self, UIPageControlProgress) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -35354,6 +35463,7 @@ pub fn UIPageControlTimerProgressDelegate::equal(Self, Self) -> Bool
 pub fn UIPageControlTimerProgressDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIPageControlTimerProgressDelegate::hash(Self) -> Int32
 pub fn UIPageControlTimerProgressDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn UIPageControlTimerProgressDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIPageControlTimerProgressDelegate::not_equal(Self, Self) -> Bool
 pub fn UIPageControlTimerProgressDelegate::on_page_control_timer_progress_did_change(@Objc2Runtime.ClassDecl, (Self, UIPageControlTimerProgress) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn UIPageControlTimerProgressDelegate::on_should_advance_to_page(@Objc2Runtime.ClassDecl, (Self, UIPageControlTimerProgress, Int64) -> Bool) -> @Objc2Runtime.ClassDecl
@@ -35466,6 +35576,7 @@ pub fn UIPageViewControllerDataSource::equal(Self, Self) -> Bool
 pub fn UIPageViewControllerDataSource::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIPageViewControllerDataSource::hash(Self) -> Int32
 pub fn UIPageViewControllerDataSource::hash_combine(Self, Hasher) -> Unit
+pub fn UIPageViewControllerDataSource::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIPageViewControllerDataSource::not_equal(Self, Self) -> Bool
 pub fn UIPageViewControllerDataSource::on_presentation_count_for_page_view_controller(@Objc2Runtime.ClassDecl, (Self, UIPageViewController) -> Int64) -> @Objc2Runtime.ClassDecl
 pub fn UIPageViewControllerDataSource::on_presentation_index_for_page_view_controller(@Objc2Runtime.ClassDecl, (Self, UIPageViewController) -> Int64) -> @Objc2Runtime.ClassDecl
@@ -35494,6 +35605,7 @@ pub fn UIPageViewControllerDelegate::equal(Self, Self) -> Bool
 pub fn UIPageViewControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIPageViewControllerDelegate::hash(Self) -> Int32
 pub fn UIPageViewControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn UIPageViewControllerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIPageViewControllerDelegate::not_equal(Self, Self) -> Bool
 pub fn UIPageViewControllerDelegate::on_did_finish_animating(@Objc2Runtime.ClassDecl, (Self, UIPageViewController, Bool, @Foundation.NSArray, Bool) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn UIPageViewControllerDelegate::on_page_view_controller_preferred_interface_orientation_for_presentation(@Objc2Runtime.ClassDecl, (Self, UIPageViewController) -> UIInterfaceOrientation) -> @Objc2Runtime.ClassDecl
@@ -35731,6 +35843,7 @@ pub fn UIPasteConfigurationSupporting::equal(Self, Self) -> Bool
 pub fn UIPasteConfigurationSupporting::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIPasteConfigurationSupporting::hash(Self) -> Int32
 pub fn UIPasteConfigurationSupporting::hash_combine(Self, Hasher) -> Unit
+pub fn UIPasteConfigurationSupporting::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIPasteConfigurationSupporting::not_equal(Self, Self) -> Bool
 pub fn UIPasteConfigurationSupporting::on_can_paste_item_providers(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSArray) -> Bool) -> @Objc2Runtime.ClassDecl
 pub fn UIPasteConfigurationSupporting::on_paste_configuration(@Objc2Runtime.ClassDecl, (Self) -> UIPasteConfiguration?) -> @Objc2Runtime.ClassDecl
@@ -36267,6 +36380,7 @@ pub fn UIPencilInteractionDelegate::equal(Self, Self) -> Bool
 pub fn UIPencilInteractionDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIPencilInteractionDelegate::hash(Self) -> Int32
 pub fn UIPencilInteractionDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn UIPencilInteractionDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIPencilInteractionDelegate::not_equal(Self, Self) -> Bool
 pub fn UIPencilInteractionDelegate::on_did_receive_squeeze(@Objc2Runtime.ClassDecl, (Self, UIPencilInteraction, UIPencilInteractionSqueeze) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn UIPencilInteractionDelegate::on_did_receive_tap(@Objc2Runtime.ClassDecl, (Self, UIPencilInteraction, UIPencilInteractionTap) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -36782,6 +36896,7 @@ pub fn UIPickerViewAccessibilityDelegate::equal(Self, Self) -> Bool
 pub fn UIPickerViewAccessibilityDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIPickerViewAccessibilityDelegate::hash(Self) -> Int32
 pub fn UIPickerViewAccessibilityDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn UIPickerViewAccessibilityDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIPickerViewAccessibilityDelegate::not_equal(Self, Self) -> Bool
 pub fn UIPickerViewAccessibilityDelegate::on_accessibility_attributed_hint_for_component(@Objc2Runtime.ClassDecl, (Self, UIPickerView, Int64) -> @Foundation.NSAttributedString?) -> @Objc2Runtime.ClassDecl
 pub fn UIPickerViewAccessibilityDelegate::on_accessibility_attributed_label_for_component(@Objc2Runtime.ClassDecl, (Self, UIPickerView, Int64) -> @Foundation.NSAttributedString?) -> @Objc2Runtime.ClassDecl
@@ -36814,6 +36929,7 @@ pub fn UIPickerViewDataSource::equal(Self, Self) -> Bool
 pub fn UIPickerViewDataSource::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIPickerViewDataSource::hash(Self) -> Int32
 pub fn UIPickerViewDataSource::hash_combine(Self, Hasher) -> Unit
+pub fn UIPickerViewDataSource::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIPickerViewDataSource::not_equal(Self, Self) -> Bool
 pub fn UIPickerViewDataSource::number_of_components_in_picker_view(Self, UIPickerView) -> Int64
 pub fn UIPickerViewDataSource::on_number_of_components_in_picker_view(@Objc2Runtime.ClassDecl, (Self, UIPickerView) -> Int64) -> @Objc2Runtime.ClassDecl
@@ -36838,6 +36954,7 @@ pub fn UIPickerViewDelegate::equal(Self, Self) -> Bool
 pub fn UIPickerViewDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIPickerViewDelegate::hash(Self) -> Int32
 pub fn UIPickerViewDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn UIPickerViewDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIPickerViewDelegate::not_equal(Self, Self) -> Bool
 pub fn UIPickerViewDelegate::on_attributed_title_for_row(@Objc2Runtime.ClassDecl, (Self, UIPickerView, Int64, Int64) -> @Foundation.NSAttributedString?) -> @Objc2Runtime.ClassDecl
 pub fn UIPickerViewDelegate::on_did_select_row(@Objc2Runtime.ClassDecl, (Self, UIPickerView, Int64, Int64) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -37212,6 +37329,7 @@ pub fn UIPointerInteractionAnimating::equal(Self, Self) -> Bool
 pub fn UIPointerInteractionAnimating::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIPointerInteractionAnimating::hash(Self) -> Int32
 pub fn UIPointerInteractionAnimating::hash_combine(Self, Hasher) -> Unit
+pub fn UIPointerInteractionAnimating::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIPointerInteractionAnimating::not_equal(Self, Self) -> Bool
 pub fn UIPointerInteractionAnimating::on_add(@Objc2Runtime.ClassDecl, (Self, (Bool) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn UIPointerInteractionAnimating::on_add_animations(@Objc2Runtime.ClassDecl, (Self, () -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -37234,6 +37352,7 @@ pub fn UIPointerInteractionDelegate::equal(Self, Self) -> Bool
 pub fn UIPointerInteractionDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIPointerInteractionDelegate::hash(Self) -> Int32
 pub fn UIPointerInteractionDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn UIPointerInteractionDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIPointerInteractionDelegate::not_equal(Self, Self) -> Bool
 pub fn UIPointerInteractionDelegate::on_region_for_request(@Objc2Runtime.ClassDecl, (Self, UIPointerInteraction, UIPointerRegionRequest, UIPointerRegion) -> UIPointerRegion?) -> @Objc2Runtime.ClassDecl
 pub fn UIPointerInteractionDelegate::on_style_for_region(@Objc2Runtime.ClassDecl, (Self, UIPointerInteraction, UIPointerRegion) -> UIPointerStyle?) -> @Objc2Runtime.ClassDecl
@@ -37713,6 +37832,7 @@ pub fn UIPopoverBackgroundViewMethods::equal(Self, Self) -> Bool
 pub fn UIPopoverBackgroundViewMethods::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIPopoverBackgroundViewMethods::hash(Self) -> Int32
 pub fn UIPopoverBackgroundViewMethods::hash_combine(Self, Hasher) -> Unit
+pub fn UIPopoverBackgroundViewMethods::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIPopoverBackgroundViewMethods::not_equal(Self, Self) -> Bool
 pub fn UIPopoverBackgroundViewMethods::output(Self, &Logger) -> Unit
 pub fn UIPopoverBackgroundViewMethods::static_class() -> @Objc2Runtime.Class?
@@ -37803,6 +37923,7 @@ pub fn UIPopoverControllerDelegate::equal(Self, Self) -> Bool
 pub fn UIPopoverControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIPopoverControllerDelegate::hash(Self) -> Int32
 pub fn UIPopoverControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn UIPopoverControllerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIPopoverControllerDelegate::not_equal(Self, Self) -> Bool
 pub fn UIPopoverControllerDelegate::on_popover_controller_did_dismiss_popover(@Objc2Runtime.ClassDecl, (Self, UIPopoverController) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn UIPopoverControllerDelegate::on_popover_controller_should_dismiss_popover(@Objc2Runtime.ClassDecl, (Self, UIPopoverController) -> Bool) -> @Objc2Runtime.ClassDecl
@@ -37913,6 +38034,7 @@ pub fn UIPopoverPresentationControllerDelegate::equal(Self, Self) -> Bool
 pub fn UIPopoverPresentationControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIPopoverPresentationControllerDelegate::hash(Self) -> Int32
 pub fn UIPopoverPresentationControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn UIPopoverPresentationControllerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIPopoverPresentationControllerDelegate::not_equal(Self, Self) -> Bool
 pub fn UIPopoverPresentationControllerDelegate::on_popover_presentation_controller_did_dismiss_popover(@Objc2Runtime.ClassDecl, (Self, UIPopoverPresentationController) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn UIPopoverPresentationControllerDelegate::on_popover_presentation_controller_should_dismiss_popover(@Objc2Runtime.ClassDecl, (Self, UIPopoverPresentationController) -> Bool) -> @Objc2Runtime.ClassDecl
@@ -37942,6 +38064,7 @@ pub fn UIPopoverPresentationControllerSourceItem::frame_in_view(Self, UIView) ->
 pub fn UIPopoverPresentationControllerSourceItem::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIPopoverPresentationControllerSourceItem::hash(Self) -> Int32
 pub fn UIPopoverPresentationControllerSourceItem::hash_combine(Self, Hasher) -> Unit
+pub fn UIPopoverPresentationControllerSourceItem::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIPopoverPresentationControllerSourceItem::not_equal(Self, Self) -> Bool
 pub fn UIPopoverPresentationControllerSourceItem::on_frame_in_view(@Objc2Runtime.ClassDecl, (Self, UIView) -> @CoreFoundation.CGRect) -> @Objc2Runtime.ClassDecl
 pub fn UIPopoverPresentationControllerSourceItem::output(Self, &Logger) -> Unit
@@ -38326,6 +38449,7 @@ pub fn UIPreviewActionItem::equal(Self, Self) -> Bool
 pub fn UIPreviewActionItem::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIPreviewActionItem::hash(Self) -> Int32
 pub fn UIPreviewActionItem::hash_combine(Self, Hasher) -> Unit
+pub fn UIPreviewActionItem::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIPreviewActionItem::not_equal(Self, Self) -> Bool
 pub fn UIPreviewActionItem::on_title(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSString?) -> @Objc2Runtime.ClassDecl
 pub fn UIPreviewActionItem::output(Self, &Logger) -> Unit
@@ -38423,6 +38547,7 @@ pub fn UIPreviewInteractionDelegate::equal(Self, Self) -> Bool
 pub fn UIPreviewInteractionDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIPreviewInteractionDelegate::hash(Self) -> Int32
 pub fn UIPreviewInteractionDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn UIPreviewInteractionDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIPreviewInteractionDelegate::not_equal(Self, Self) -> Bool
 pub fn UIPreviewInteractionDelegate::on_did_update_commit_transition(@Objc2Runtime.ClassDecl, (Self, UIPreviewInteraction, Double, Bool) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn UIPreviewInteractionDelegate::on_did_update_preview_transition(@Objc2Runtime.ClassDecl, (Self, UIPreviewInteraction, Double, Bool) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -38855,6 +38980,7 @@ pub fn UIPrintInteractionControllerDelegate::equal(Self, Self) -> Bool
 pub fn UIPrintInteractionControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIPrintInteractionControllerDelegate::hash(Self) -> Int32
 pub fn UIPrintInteractionControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn UIPrintInteractionControllerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIPrintInteractionControllerDelegate::not_equal(Self, Self) -> Bool
 pub fn UIPrintInteractionControllerDelegate::on_choose_cutter_behavior(@Objc2Runtime.ClassDecl, (Self, UIPrintInteractionController, @Foundation.NSArray) -> UIPrinterCutterBehavior) -> @Objc2Runtime.ClassDecl
 pub fn UIPrintInteractionControllerDelegate::on_choose_paper(@Objc2Runtime.ClassDecl, (Self, UIPrintInteractionController, @Foundation.NSArray) -> UIPrintPaper?) -> @Objc2Runtime.ClassDecl
@@ -39289,6 +39415,7 @@ pub fn UIPrinterPickerControllerDelegate::equal(Self, Self) -> Bool
 pub fn UIPrinterPickerControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIPrinterPickerControllerDelegate::hash(Self) -> Int32
 pub fn UIPrinterPickerControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn UIPrinterPickerControllerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIPrinterPickerControllerDelegate::not_equal(Self, Self) -> Bool
 pub fn UIPrinterPickerControllerDelegate::on_printer_picker_controller_did_dismiss(@Objc2Runtime.ClassDecl, (Self, UIPrinterPickerController) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn UIPrinterPickerControllerDelegate::on_printer_picker_controller_did_present(@Objc2Runtime.ClassDecl, (Self, UIPrinterPickerController) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -40027,6 +40154,7 @@ pub fn UIResponder::set_user_activity(Self, @Foundation.NSUserActivity?) -> Unit
 pub fn UIResponder::set_version(Int64) -> Unit
 pub fn UIResponder::static_class() -> @Objc2Runtime.Class?
 pub fn UIResponder::subclass(String) -> @Objc2Runtime.ClassDecl
+pub fn UIResponder::subclass_anonymous() -> @Objc2Runtime.ClassDecl
 pub fn UIResponder::superclass() -> @Objc2Runtime.Class
 pub fn UIResponder::tap(Self, (Self) -> Unit) -> Self
 pub fn UIResponder::target_for_action(Self, @Objc2Runtime.Sel, with_sender? : @Foundation.NSObject) -> @Foundation.NSObject?
@@ -40079,6 +40207,7 @@ pub fn UIResponderStandardEditActions::find_previous(Self, sender? : @Foundation
 pub fn UIResponderStandardEditActions::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIResponderStandardEditActions::hash(Self) -> Int32
 pub fn UIResponderStandardEditActions::hash_combine(Self, Hasher) -> Unit
+pub fn UIResponderStandardEditActions::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIResponderStandardEditActions::increase_size(Self, sender? : @Foundation.NSObject) -> Unit
 pub fn UIResponderStandardEditActions::make_text_writing_direction_left_to_right(Self, sender? : @Foundation.NSObject) -> Unit
 pub fn UIResponderStandardEditActions::make_text_writing_direction_right_to_left(Self, sender? : @Foundation.NSObject) -> Unit
@@ -40847,6 +40976,7 @@ pub fn UISceneDelegate::equal(Self, Self) -> Bool
 pub fn UISceneDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn UISceneDelegate::hash(Self) -> Int32
 pub fn UISceneDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn UISceneDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UISceneDelegate::not_equal(Self, Self) -> Bool
 pub fn UISceneDelegate::on_continue_user_activity(@Objc2Runtime.ClassDecl, (Self, UIScene, @Foundation.NSUserActivity) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn UISceneDelegate::on_did_fail_to_continue_user_activity_with_type(@Objc2Runtime.ClassDecl, (Self, UIScene, @Foundation.NSString, @Foundation.NSError) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -41773,6 +41903,7 @@ pub fn UIScreenshotServiceDelegate::equal(Self, Self) -> Bool
 pub fn UIScreenshotServiceDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIScreenshotServiceDelegate::hash(Self) -> Int32
 pub fn UIScreenshotServiceDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn UIScreenshotServiceDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIScreenshotServiceDelegate::not_equal(Self, Self) -> Bool
 pub fn UIScreenshotServiceDelegate::on_generate_pdf_representation_with(@Objc2Runtime.ClassDecl, (Self, UIScreenshotService, @Objc2Runtime.Block) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn UIScreenshotServiceDelegate::output(Self, &Logger) -> Unit
@@ -41847,6 +41978,7 @@ pub fn UIScribbleInteractionDelegate::equal(Self, Self) -> Bool
 pub fn UIScribbleInteractionDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIScribbleInteractionDelegate::hash(Self) -> Int32
 pub fn UIScribbleInteractionDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn UIScribbleInteractionDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIScribbleInteractionDelegate::not_equal(Self, Self) -> Bool
 pub fn UIScribbleInteractionDelegate::on_scribble_interaction_did_finish_writing(@Objc2Runtime.ClassDecl, (Self, UIScribbleInteraction) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn UIScribbleInteractionDelegate::on_scribble_interaction_should_delay_focus(@Objc2Runtime.ClassDecl, (Self, UIScribbleInteraction) -> Bool) -> @Objc2Runtime.ClassDecl
@@ -42434,6 +42566,7 @@ pub fn UIScrollView::static_class() -> @Objc2Runtime.Class?
 pub fn UIScrollView::stop_scrolling_and_zooming(Self) -> Unit raise @Objc2Runtime.CocoaError
 pub fn UIScrollView::stop_scrolling_and_zooming_available() -> Bool
 pub fn UIScrollView::subclass(String) -> @Objc2Runtime.ClassDecl
+pub fn UIScrollView::subclass_anonymous() -> @Objc2Runtime.ClassDecl
 pub fn UIScrollView::superclass() -> @Objc2Runtime.Class
 pub fn UIScrollView::tap(Self, (Self) -> Unit) -> Self
 pub fn UIScrollView::to_string(Self) -> String
@@ -42483,6 +42616,7 @@ pub fn UIScrollViewAccessibilityDelegate::equal(Self, Self) -> Bool
 pub fn UIScrollViewAccessibilityDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIScrollViewAccessibilityDelegate::hash(Self) -> Int32
 pub fn UIScrollViewAccessibilityDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn UIScrollViewAccessibilityDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIScrollViewAccessibilityDelegate::not_equal(Self, Self) -> Bool
 pub fn UIScrollViewAccessibilityDelegate::on_accessibility_attributed_scroll_status_for_scroll_view(@Objc2Runtime.ClassDecl, (Self, UIScrollView) -> @Foundation.NSAttributedString?) -> @Objc2Runtime.ClassDecl
 pub fn UIScrollViewAccessibilityDelegate::on_accessibility_scroll_status_for_scroll_view(@Objc2Runtime.ClassDecl, (Self, UIScrollView) -> @Foundation.NSString?) -> @Objc2Runtime.ClassDecl
@@ -42528,6 +42662,7 @@ pub fn UIScrollViewDelegate::equal(Self, Self) -> Bool
 pub fn UIScrollViewDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIScrollViewDelegate::hash(Self) -> Int32
 pub fn UIScrollViewDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn UIScrollViewDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIScrollViewDelegate::not_equal(Self, Self) -> Bool
 pub fn UIScrollViewDelegate::on_scroll_view_did_change_adjusted_content_inset(@Objc2Runtime.ClassDecl, (Self, UIScrollView) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn UIScrollViewDelegate::on_scroll_view_did_end_decelerating(@Objc2Runtime.ClassDecl, (Self, UIScrollView) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -42843,6 +42978,7 @@ pub fn UISearchBarDelegate::equal(Self, Self) -> Bool
 pub fn UISearchBarDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn UISearchBarDelegate::hash(Self) -> Int32
 pub fn UISearchBarDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn UISearchBarDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UISearchBarDelegate::not_equal(Self, Self) -> Bool
 pub fn UISearchBarDelegate::on_search_bar_bookmark_button_clicked(@Objc2Runtime.ClassDecl, (Self, UISearchBar) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn UISearchBarDelegate::on_search_bar_cancel_button_clicked(@Objc2Runtime.ClassDecl, (Self, UISearchBar) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -43117,6 +43253,7 @@ pub fn UISearchControllerDelegate::equal(Self, Self) -> Bool
 pub fn UISearchControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn UISearchControllerDelegate::hash(Self) -> Int32
 pub fn UISearchControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn UISearchControllerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UISearchControllerDelegate::not_equal(Self, Self) -> Bool
 pub fn UISearchControllerDelegate::on_did_change_from_search_bar_placement(@Objc2Runtime.ClassDecl, (Self, UISearchController, UINavigationItemSearchBarPlacement) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn UISearchControllerDelegate::on_did_dismiss_search_controller(@Objc2Runtime.ClassDecl, (Self, UISearchController) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -43238,6 +43375,7 @@ pub fn UISearchDisplayDelegate::equal(Self, Self) -> Bool
 pub fn UISearchDisplayDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn UISearchDisplayDelegate::hash(Self) -> Int32
 pub fn UISearchDisplayDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn UISearchDisplayDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UISearchDisplayDelegate::not_equal(Self, Self) -> Bool
 pub fn UISearchDisplayDelegate::on_did_hide_search_results_table_view(@Objc2Runtime.ClassDecl, (Self, UISearchDisplayController, UITableView) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn UISearchDisplayDelegate::on_did_load_search_results_table_view(@Objc2Runtime.ClassDecl, (Self, UISearchDisplayController, UITableView) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -43282,6 +43420,7 @@ pub fn UISearchResultsUpdating::equal(Self, Self) -> Bool
 pub fn UISearchResultsUpdating::from_object(@Objc2Runtime.Object) -> Self
 pub fn UISearchResultsUpdating::hash(Self) -> Int32
 pub fn UISearchResultsUpdating::hash_combine(Self, Hasher) -> Unit
+pub fn UISearchResultsUpdating::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UISearchResultsUpdating::not_equal(Self, Self) -> Bool
 pub fn UISearchResultsUpdating::on_update_search_results_for_search_controller(@Objc2Runtime.ClassDecl, (Self, UISearchController) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn UISearchResultsUpdating::on_update_search_results_for_search_controller_selecting_search_suggestion(@Objc2Runtime.ClassDecl, (Self, UISearchController, UISearchSuggestion) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -43307,6 +43446,7 @@ pub fn UISearchSuggestion::from_object(@Objc2Runtime.Object) -> Self
 pub fn UISearchSuggestion::hash(Self) -> Int32
 pub fn UISearchSuggestion::hash_combine(Self, Hasher) -> Unit
 pub fn UISearchSuggestion::icon_image(Self) -> UIImage?
+pub fn UISearchSuggestion::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UISearchSuggestion::localized_attributed_suggestion(Self) -> @Foundation.NSAttributedString?
 pub fn UISearchSuggestion::localized_description(Self) -> String?
 pub fn UISearchSuggestion::localized_suggestion(Self) -> String?
@@ -43661,6 +43801,7 @@ pub fn UISearchTextFieldDelegate::equal(Self, Self) -> Bool
 pub fn UISearchTextFieldDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn UISearchTextFieldDelegate::hash(Self) -> Int32
 pub fn UISearchTextFieldDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn UISearchTextFieldDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UISearchTextFieldDelegate::not_equal(Self, Self) -> Bool
 pub fn UISearchTextFieldDelegate::on_did_select_suggestion(@Objc2Runtime.ClassDecl, (Self, UISearchTextField, UISearchSuggestion) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn UISearchTextFieldDelegate::on_item_provider_for_copying_token(@Objc2Runtime.ClassDecl, (Self, UISearchTextField, UISearchToken) -> @Foundation.NSItemProvider?) -> @Objc2Runtime.ClassDecl
@@ -43686,6 +43827,7 @@ pub fn UISearchTextFieldPasteItem::equal(Self, Self) -> Bool
 pub fn UISearchTextFieldPasteItem::from_object(@Objc2Runtime.Object) -> Self
 pub fn UISearchTextFieldPasteItem::hash(Self) -> Int32
 pub fn UISearchTextFieldPasteItem::hash_combine(Self, Hasher) -> Unit
+pub fn UISearchTextFieldPasteItem::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UISearchTextFieldPasteItem::not_equal(Self, Self) -> Bool
 pub fn UISearchTextFieldPasteItem::on_set_search_token_result(@Objc2Runtime.ClassDecl, (Self, UISearchToken) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn UISearchTextFieldPasteItem::output(Self, &Logger) -> Unit
@@ -44215,6 +44357,7 @@ pub fn UIShapeProvider::equal(Self, Self) -> Bool
 pub fn UIShapeProvider::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIShapeProvider::hash(Self) -> Int32
 pub fn UIShapeProvider::hash_combine(Self, Hasher) -> Unit
+pub fn UIShapeProvider::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIShapeProvider::not_equal(Self, Self) -> Bool
 pub fn UIShapeProvider::on_resolved_shape_in_context(@Objc2Runtime.ClassDecl, (Self, UIShapeResolutionContext) -> UIResolvedShape?) -> @Objc2Runtime.ClassDecl
 pub fn UIShapeProvider::output(Self, &Logger) -> Unit
@@ -44372,6 +44515,7 @@ pub fn UISheetPresentationControllerDelegate::equal(Self, Self) -> Bool
 pub fn UISheetPresentationControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn UISheetPresentationControllerDelegate::hash(Self) -> Int32
 pub fn UISheetPresentationControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn UISheetPresentationControllerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UISheetPresentationControllerDelegate::not_equal(Self, Self) -> Bool
 pub fn UISheetPresentationControllerDelegate::on_sheet_presentation_controller_did_change_selected_detent_identifier(@Objc2Runtime.ClassDecl, (Self, UISheetPresentationController) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn UISheetPresentationControllerDelegate::output(Self, &Logger) -> Unit
@@ -44450,6 +44594,7 @@ pub fn UISheetPresentationControllerDetentResolutionContext::equal(Self, Self) -
 pub fn UISheetPresentationControllerDetentResolutionContext::from_object(@Objc2Runtime.Object) -> Self
 pub fn UISheetPresentationControllerDetentResolutionContext::hash(Self) -> Int32
 pub fn UISheetPresentationControllerDetentResolutionContext::hash_combine(Self, Hasher) -> Unit
+pub fn UISheetPresentationControllerDetentResolutionContext::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UISheetPresentationControllerDetentResolutionContext::maximum_detent_value(Self) -> Double
 pub fn UISheetPresentationControllerDetentResolutionContext::not_equal(Self, Self) -> Bool
 pub fn UISheetPresentationControllerDetentResolutionContext::on_container_trait_collection(@Objc2Runtime.ClassDecl, (Self) -> UITraitCollection?) -> @Objc2Runtime.ClassDecl
@@ -45593,6 +45738,7 @@ pub fn UISplitViewControllerDelegate::equal(Self, Self) -> Bool
 pub fn UISplitViewControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn UISplitViewControllerDelegate::hash(Self) -> Int32
 pub fn UISplitViewControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn UISplitViewControllerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UISplitViewControllerDelegate::not_equal(Self, Self) -> Bool
 pub fn UISplitViewControllerDelegate::on_collapse_secondary_view_controller(@Objc2Runtime.ClassDecl, (Self, UISplitViewController, UIViewController, UIViewController) -> Bool) -> @Objc2Runtime.ClassDecl
 pub fn UISplitViewControllerDelegate::on_did_hide_column(@Objc2Runtime.ClassDecl, (Self, UISplitViewController, UISplitViewControllerColumn) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -45858,6 +46004,7 @@ pub fn UISpringLoadedInteractionBehavior::equal(Self, Self) -> Bool
 pub fn UISpringLoadedInteractionBehavior::from_object(@Objc2Runtime.Object) -> Self
 pub fn UISpringLoadedInteractionBehavior::hash(Self) -> Int32
 pub fn UISpringLoadedInteractionBehavior::hash_combine(Self, Hasher) -> Unit
+pub fn UISpringLoadedInteractionBehavior::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UISpringLoadedInteractionBehavior::interaction_did_finish(Self, UISpringLoadedInteraction) -> Unit
 pub fn UISpringLoadedInteractionBehavior::not_equal(Self, Self) -> Bool
 pub fn UISpringLoadedInteractionBehavior::on_interaction_did_finish(@Objc2Runtime.ClassDecl, (Self, UISpringLoadedInteraction) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -45882,6 +46029,7 @@ pub fn UISpringLoadedInteractionContext::equal(Self, Self) -> Bool
 pub fn UISpringLoadedInteractionContext::from_object(@Objc2Runtime.Object) -> Self
 pub fn UISpringLoadedInteractionContext::hash(Self) -> Int32
 pub fn UISpringLoadedInteractionContext::hash_combine(Self, Hasher) -> Unit
+pub fn UISpringLoadedInteractionContext::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UISpringLoadedInteractionContext::location_in_view(Self, UIView?) -> @CoreFoundation.CGPoint
 pub fn UISpringLoadedInteractionContext::not_equal(Self, Self) -> Bool
 pub fn UISpringLoadedInteractionContext::on_location_in_view(@Objc2Runtime.ClassDecl, (Self, UIView?) -> @CoreFoundation.CGPoint) -> @Objc2Runtime.ClassDecl
@@ -45914,6 +46062,7 @@ pub fn UISpringLoadedInteractionEffect::equal(Self, Self) -> Bool
 pub fn UISpringLoadedInteractionEffect::from_object(@Objc2Runtime.Object) -> Self
 pub fn UISpringLoadedInteractionEffect::hash(Self) -> Int32
 pub fn UISpringLoadedInteractionEffect::hash_combine(Self, Hasher) -> Unit
+pub fn UISpringLoadedInteractionEffect::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UISpringLoadedInteractionEffect::interaction(Self, UISpringLoadedInteraction, did_change_with_context~ : UISpringLoadedInteractionContext) -> Unit
 pub fn UISpringLoadedInteractionEffect::not_equal(Self, Self) -> Bool
 pub fn UISpringLoadedInteractionEffect::on_did_change_with_context(@Objc2Runtime.ClassDecl, (Self, UISpringLoadedInteraction, UISpringLoadedInteractionContext) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -45959,6 +46108,7 @@ pub fn UISpringLoadedInteractionSupporting::equal(Self, Self) -> Bool
 pub fn UISpringLoadedInteractionSupporting::from_object(@Objc2Runtime.Object) -> Self
 pub fn UISpringLoadedInteractionSupporting::hash(Self) -> Int32
 pub fn UISpringLoadedInteractionSupporting::hash_combine(Self, Hasher) -> Unit
+pub fn UISpringLoadedInteractionSupporting::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UISpringLoadedInteractionSupporting::is_spring_loaded(Self) -> Bool
 pub fn UISpringLoadedInteractionSupporting::not_equal(Self, Self) -> Bool
 pub fn UISpringLoadedInteractionSupporting::on_is_spring_loaded(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
@@ -46452,6 +46602,7 @@ pub fn UIStateRestoring::equal(Self, Self) -> Bool
 pub fn UIStateRestoring::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIStateRestoring::hash(Self) -> Int32
 pub fn UIStateRestoring::hash_combine(Self, Hasher) -> Unit
+pub fn UIStateRestoring::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIStateRestoring::not_equal(Self, Self) -> Bool
 pub fn UIStateRestoring::object_restoration_class(Self) -> @Objc2Runtime.Class
 pub fn UIStateRestoring::on_application_finished_restoring_state(@Objc2Runtime.ClassDecl, (Self) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -47783,6 +47934,7 @@ pub fn UITabBar::shadow_image(Self) -> UIImage?
 pub fn UITabBar::standard_appearance(Self) -> UITabBarAppearance
 pub fn UITabBar::static_class() -> @Objc2Runtime.Class?
 pub fn UITabBar::subclass(String) -> @Objc2Runtime.ClassDecl
+pub fn UITabBar::subclass_anonymous() -> @Objc2Runtime.ClassDecl
 pub fn UITabBar::superclass() -> @Objc2Runtime.Class
 pub fn UITabBar::tap(Self, (Self) -> Unit) -> Self
 pub fn UITabBar::tint_color(Self) -> UIColor?
@@ -48034,6 +48186,7 @@ pub fn UITabBarControllerDelegate::equal(Self, Self) -> Bool
 pub fn UITabBarControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn UITabBarControllerDelegate::hash(Self) -> Int32
 pub fn UITabBarControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn UITabBarControllerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UITabBarControllerDelegate::not_equal(Self, Self) -> Bool
 pub fn UITabBarControllerDelegate::on_animation_controller_for_transition_from_view_controller(@Objc2Runtime.ClassDecl, (Self, UITabBarController, UIViewController, UIViewController) -> UIViewControllerAnimatedTransitioning?) -> @Objc2Runtime.ClassDecl
 pub fn UITabBarControllerDelegate::on_did_end_customizing_view_controllers(@Objc2Runtime.ClassDecl, (Self, UITabBarController, @Foundation.NSArray, Bool) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -48236,6 +48389,7 @@ pub fn UITabBarControllerSidebarAnimating::equal(Self, Self) -> Bool
 pub fn UITabBarControllerSidebarAnimating::from_object(@Objc2Runtime.Object) -> Self
 pub fn UITabBarControllerSidebarAnimating::hash(Self) -> Int32
 pub fn UITabBarControllerSidebarAnimating::hash_combine(Self, Hasher) -> Unit
+pub fn UITabBarControllerSidebarAnimating::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UITabBarControllerSidebarAnimating::not_equal(Self, Self) -> Bool
 pub fn UITabBarControllerSidebarAnimating::on_add(@Objc2Runtime.ClassDecl, (Self, () -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn UITabBarControllerSidebarAnimating::on_add_animations(@Objc2Runtime.ClassDecl, (Self, () -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -48258,6 +48412,7 @@ pub fn UITabBarControllerSidebarDelegate::equal(Self, Self) -> Bool
 pub fn UITabBarControllerSidebarDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn UITabBarControllerSidebarDelegate::hash(Self) -> Int32
 pub fn UITabBarControllerSidebarDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn UITabBarControllerSidebarDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UITabBarControllerSidebarDelegate::not_equal(Self, Self) -> Bool
 pub fn UITabBarControllerSidebarDelegate::on_sidebar_availability_did_change(@Objc2Runtime.ClassDecl, (Self, UITabBarController, UITabBarControllerSidebar) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn UITabBarControllerSidebarDelegate::on_sidebar_context_menu_configuration_for_tab(@Objc2Runtime.ClassDecl, (Self, UITabBarController, UITabBarControllerSidebar, UITab) -> UIContextMenuConfiguration?) -> @Objc2Runtime.ClassDecl
@@ -48361,6 +48516,7 @@ pub fn UITabBarDelegate::equal(Self, Self) -> Bool
 pub fn UITabBarDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn UITabBarDelegate::hash(Self) -> Int32
 pub fn UITabBarDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn UITabBarDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UITabBarDelegate::not_equal(Self, Self) -> Bool
 pub fn UITabBarDelegate::on_did_begin_customizing_items(@Objc2Runtime.ClassDecl, (Self, UITabBar, @Foundation.NSArray) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn UITabBarDelegate::on_did_end_customizing_items(@Objc2Runtime.ClassDecl, (Self, UITabBar, @Foundation.NSArray, Bool) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -49856,6 +50012,7 @@ pub fn UITableViewDataSource::equal(Self, Self) -> Bool
 pub fn UITableViewDataSource::from_object(@Objc2Runtime.Object) -> Self
 pub fn UITableViewDataSource::hash(Self) -> Int32
 pub fn UITableViewDataSource::hash_combine(Self, Hasher) -> Unit
+pub fn UITableViewDataSource::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UITableViewDataSource::not_equal(Self, Self) -> Bool
 pub fn UITableViewDataSource::number_of_sections_in_table_view(Self, UITableView) -> Int64
 pub fn UITableViewDataSource::on_can_edit_row_at_index_path(@Objc2Runtime.ClassDecl, (Self, UITableView, @Foundation.NSIndexPath) -> Bool) -> @Objc2Runtime.ClassDecl
@@ -49898,6 +50055,7 @@ pub fn UITableViewDataSourcePrefetching::equal(Self, Self) -> Bool
 pub fn UITableViewDataSourcePrefetching::from_object(@Objc2Runtime.Object) -> Self
 pub fn UITableViewDataSourcePrefetching::hash(Self) -> Int32
 pub fn UITableViewDataSourcePrefetching::hash_combine(Self, Hasher) -> Unit
+pub fn UITableViewDataSourcePrefetching::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UITableViewDataSourcePrefetching::not_equal(Self, Self) -> Bool
 pub fn UITableViewDataSourcePrefetching::on_cancel_prefetching_for_rows_at_index_paths(@Objc2Runtime.ClassDecl, (Self, UITableView, @Foundation.NSArray) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn UITableViewDataSourcePrefetching::on_prefetch_rows_at_index_paths(@Objc2Runtime.ClassDecl, (Self, UITableView, @Foundation.NSArray) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -49923,6 +50081,7 @@ pub fn UITableViewDelegate::equal(Self, Self) -> Bool
 pub fn UITableViewDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn UITableViewDelegate::hash(Self) -> Int32
 pub fn UITableViewDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn UITableViewDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UITableViewDelegate::index_path_for_preferred_focused_view_in_table_view(Self, UITableView) -> @Foundation.NSIndexPath?
 pub fn UITableViewDelegate::not_equal(Self, Self) -> Bool
 pub fn UITableViewDelegate::on_accessory_button_tapped_for_row_with_index_path(@Objc2Runtime.ClassDecl, (Self, UITableView, @Foundation.NSIndexPath) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -50114,6 +50273,7 @@ pub fn UITableViewDragDelegate::equal(Self, Self) -> Bool
 pub fn UITableViewDragDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn UITableViewDragDelegate::hash(Self) -> Int32
 pub fn UITableViewDragDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn UITableViewDragDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UITableViewDragDelegate::not_equal(Self, Self) -> Bool
 pub fn UITableViewDragDelegate::on_drag_preview_parameters_for_row_at_index_path(@Objc2Runtime.ClassDecl, (Self, UITableView, @Foundation.NSIndexPath) -> UIDragPreviewParameters?) -> @Objc2Runtime.ClassDecl
 pub fn UITableViewDragDelegate::on_drag_session_allows_move_operation(@Objc2Runtime.ClassDecl, (Self, UITableView, UIDragSession) -> Bool) -> @Objc2Runtime.ClassDecl
@@ -50153,6 +50313,7 @@ pub fn UITableViewDropCoordinator::equal(Self, Self) -> Bool
 pub fn UITableViewDropCoordinator::from_object(@Objc2Runtime.Object) -> Self
 pub fn UITableViewDropCoordinator::hash(Self) -> Int32
 pub fn UITableViewDropCoordinator::hash_combine(Self, Hasher) -> Unit
+pub fn UITableViewDropCoordinator::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UITableViewDropCoordinator::items(Self) -> @Foundation.NSArrayOf[UITableViewDropItem]
 pub fn UITableViewDropCoordinator::not_equal(Self, Self) -> Bool
 pub fn UITableViewDropCoordinator::on_destination_index_path(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSIndexPath?) -> @Objc2Runtime.ClassDecl
@@ -50184,6 +50345,7 @@ pub fn UITableViewDropDelegate::equal(Self, Self) -> Bool
 pub fn UITableViewDropDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn UITableViewDropDelegate::hash(Self) -> Int32
 pub fn UITableViewDropDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn UITableViewDropDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UITableViewDropDelegate::not_equal(Self, Self) -> Bool
 pub fn UITableViewDropDelegate::on_can_handle_drop_session(@Objc2Runtime.ClassDecl, (Self, UITableView, UIDropSession) -> Bool) -> @Objc2Runtime.ClassDecl
 pub fn UITableViewDropDelegate::on_drop_preview_parameters_for_row_at_index_path(@Objc2Runtime.ClassDecl, (Self, UITableView, @Foundation.NSIndexPath) -> UIDragPreviewParameters?) -> @Objc2Runtime.ClassDecl
@@ -50242,6 +50404,7 @@ pub fn UITableViewDropItem::equal(Self, Self) -> Bool
 pub fn UITableViewDropItem::from_object(@Objc2Runtime.Object) -> Self
 pub fn UITableViewDropItem::hash(Self) -> Int32
 pub fn UITableViewDropItem::hash_combine(Self, Hasher) -> Unit
+pub fn UITableViewDropItem::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UITableViewDropItem::not_equal(Self, Self) -> Bool
 pub fn UITableViewDropItem::on_drag_item(@Objc2Runtime.ClassDecl, (Self) -> UIDragItem?) -> @Objc2Runtime.ClassDecl
 pub fn UITableViewDropItem::on_preview_size(@Objc2Runtime.ClassDecl, (Self) -> @CoreFoundation.CGSize) -> @Objc2Runtime.ClassDecl
@@ -50326,6 +50489,7 @@ pub fn UITableViewDropPlaceholderContext::equal(Self, Self) -> Bool
 pub fn UITableViewDropPlaceholderContext::from_object(@Objc2Runtime.Object) -> Self
 pub fn UITableViewDropPlaceholderContext::hash(Self) -> Int32
 pub fn UITableViewDropPlaceholderContext::hash_combine(Self, Hasher) -> Unit
+pub fn UITableViewDropPlaceholderContext::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UITableViewDropPlaceholderContext::not_equal(Self, Self) -> Bool
 pub fn UITableViewDropPlaceholderContext::on_commit_insertion_with_data_source_updates(@Objc2Runtime.ClassDecl, (Self, (@Foundation.NSIndexPath?) -> Unit) -> Bool) -> @Objc2Runtime.ClassDecl
 pub fn UITableViewDropPlaceholderContext::on_delete_placeholder(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
@@ -51293,6 +51457,7 @@ pub fn UITextCursorView::equal(Self, Self) -> Bool
 pub fn UITextCursorView::from_object(@Objc2Runtime.Object) -> Self
 pub fn UITextCursorView::hash(Self) -> Int32
 pub fn UITextCursorView::hash_combine(Self, Hasher) -> Unit
+pub fn UITextCursorView::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UITextCursorView::is_blinking(Self) -> Bool
 pub fn UITextCursorView::not_equal(Self, Self) -> Bool
 pub fn UITextCursorView::on_is_blinking(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
@@ -51325,6 +51490,7 @@ pub fn UITextDocumentProxy::equal(Self, Self) -> Bool
 pub fn UITextDocumentProxy::from_object(@Objc2Runtime.Object) -> Self
 pub fn UITextDocumentProxy::hash(Self) -> Int32
 pub fn UITextDocumentProxy::hash_combine(Self, Hasher) -> Unit
+pub fn UITextDocumentProxy::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UITextDocumentProxy::not_equal(Self, Self) -> Bool
 pub fn UITextDocumentProxy::on_adjust_text_position_by_character_offset(@Objc2Runtime.ClassDecl, (Self, Int64) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn UITextDocumentProxy::on_document_context_after_input(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSString?) -> @Objc2Runtime.ClassDecl
@@ -51356,6 +51522,7 @@ pub fn UITextDragDelegate::equal(Self, Self) -> Bool
 pub fn UITextDragDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn UITextDragDelegate::hash(Self) -> Int32
 pub fn UITextDragDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn UITextDragDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UITextDragDelegate::not_equal(Self, Self) -> Bool
 pub fn UITextDragDelegate::on_text_draggable_view_drag_preview_for_lifting_item(@Objc2Runtime.ClassDecl, (Self, UIView, UIDragItem, UIDragSession) -> UITargetedDragPreview?) -> @Objc2Runtime.ClassDecl
 pub fn UITextDragDelegate::on_text_draggable_view_drag_session_did_end(@Objc2Runtime.ClassDecl, (Self, UIView, UIDragSession, UIDropOperation) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -51449,6 +51616,7 @@ pub fn UITextDragRequest::existing_items(Self) -> @Foundation.NSArrayOf[UIDragIt
 pub fn UITextDragRequest::from_object(@Objc2Runtime.Object) -> Self
 pub fn UITextDragRequest::hash(Self) -> Int32
 pub fn UITextDragRequest::hash_combine(Self, Hasher) -> Unit
+pub fn UITextDragRequest::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UITextDragRequest::is_selected(Self) -> Bool
 pub fn UITextDragRequest::not_equal(Self, Self) -> Bool
 pub fn UITextDragRequest::on_drag_range(@Objc2Runtime.ClassDecl, (Self) -> UITextRange?) -> @Objc2Runtime.ClassDecl
@@ -51477,6 +51645,7 @@ pub fn UITextDraggable::equal(Self, Self) -> Bool
 pub fn UITextDraggable::from_object(@Objc2Runtime.Object) -> Self
 pub fn UITextDraggable::hash(Self) -> Int32
 pub fn UITextDraggable::hash_combine(Self, Hasher) -> Unit
+pub fn UITextDraggable::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UITextDraggable::is_text_drag_active(Self) -> Bool
 pub fn UITextDraggable::not_equal(Self, Self) -> Bool
 pub fn UITextDraggable::on_is_text_drag_active(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
@@ -51531,6 +51700,7 @@ pub fn UITextDropDelegate::equal(Self, Self) -> Bool
 pub fn UITextDropDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn UITextDropDelegate::hash(Self) -> Int32
 pub fn UITextDropDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn UITextDropDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UITextDropDelegate::not_equal(Self, Self) -> Bool
 pub fn UITextDropDelegate::on_text_droppable_view_drop_session_did_end(@Objc2Runtime.ClassDecl, (Self, UIView, UIDropSession) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn UITextDropDelegate::on_text_droppable_view_drop_session_did_enter(@Objc2Runtime.ClassDecl, (Self, UIView, UIDropSession) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -51692,6 +51862,7 @@ pub fn UITextDropRequest::equal(Self, Self) -> Bool
 pub fn UITextDropRequest::from_object(@Objc2Runtime.Object) -> Self
 pub fn UITextDropRequest::hash(Self) -> Int32
 pub fn UITextDropRequest::hash_combine(Self, Hasher) -> Unit
+pub fn UITextDropRequest::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UITextDropRequest::is_same_view(Self) -> Bool
 pub fn UITextDropRequest::not_equal(Self, Self) -> Bool
 pub fn UITextDropRequest::on_drop_position(@Objc2Runtime.ClassDecl, (Self) -> UITextPosition?) -> @Objc2Runtime.ClassDecl
@@ -51720,6 +51891,7 @@ pub fn UITextDroppable::equal(Self, Self) -> Bool
 pub fn UITextDroppable::from_object(@Objc2Runtime.Object) -> Self
 pub fn UITextDroppable::hash(Self) -> Int32
 pub fn UITextDroppable::hash_combine(Self, Hasher) -> Unit
+pub fn UITextDroppable::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UITextDroppable::is_text_drop_active(Self) -> Bool
 pub fn UITextDroppable::not_equal(Self, Self) -> Bool
 pub fn UITextDroppable::on_is_text_drop_active(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
@@ -51983,6 +52155,7 @@ pub fn UITextField::set_typing_attributes(Self, @Foundation.NSDictionary?) -> Un
 pub fn UITextField::set_version(Int64) -> Unit
 pub fn UITextField::static_class() -> @Objc2Runtime.Class?
 pub fn UITextField::subclass(String) -> @Objc2Runtime.ClassDecl
+pub fn UITextField::subclass_anonymous() -> @Objc2Runtime.ClassDecl
 pub fn UITextField::superclass() -> @Objc2Runtime.Class
 pub fn UITextField::tap(Self, (Self) -> Unit) -> Self
 pub fn UITextField::text(Self) -> String?
@@ -52021,6 +52194,7 @@ pub fn UITextFieldDelegate::equal(Self, Self) -> Bool
 pub fn UITextFieldDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn UITextFieldDelegate::hash(Self) -> Int32
 pub fn UITextFieldDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn UITextFieldDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UITextFieldDelegate::not_equal(Self, Self) -> Bool
 pub fn UITextFieldDelegate::on_edit_menu_for_characters_in_range(@Objc2Runtime.ClassDecl, (Self, UITextField, @Foundation.NSRange, @Foundation.NSArray) -> UIMenu?) -> @Objc2Runtime.ClassDecl
 pub fn UITextFieldDelegate::on_edit_menu_for_characters_in_ranges(@Objc2Runtime.ClassDecl, (Self, UITextField, @Foundation.NSArray, @Foundation.NSArray) -> UIMenu?) -> @Objc2Runtime.ClassDecl
@@ -52173,6 +52347,7 @@ pub fn UITextFormattingCoordinatorDelegate::equal(Self, Self) -> Bool
 pub fn UITextFormattingCoordinatorDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn UITextFormattingCoordinatorDelegate::hash(Self) -> Int32
 pub fn UITextFormattingCoordinatorDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn UITextFormattingCoordinatorDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UITextFormattingCoordinatorDelegate::not_equal(Self, Self) -> Bool
 pub fn UITextFormattingCoordinatorDelegate::on_update_text_attributes_with_conversion(@Objc2Runtime.ClassDecl, (Self, @Objc2Runtime.Block) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn UITextFormattingCoordinatorDelegate::output(Self, &Logger) -> Unit
@@ -52661,6 +52836,7 @@ pub fn UITextFormattingViewControllerDelegate::equal(Self, Self) -> Bool
 pub fn UITextFormattingViewControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn UITextFormattingViewControllerDelegate::hash(Self) -> Int32
 pub fn UITextFormattingViewControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn UITextFormattingViewControllerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UITextFormattingViewControllerDelegate::not_equal(Self, Self) -> Bool
 pub fn UITextFormattingViewControllerDelegate::on_did_change_value(@Objc2Runtime.ClassDecl, (Self, UITextFormattingViewController, UITextFormattingViewControllerChangeValue) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn UITextFormattingViewControllerDelegate::on_should_present_color_picker(@Objc2Runtime.ClassDecl, (Self, UITextFormattingViewController, UIColorPickerViewController) -> Bool) -> @Objc2Runtime.ClassDecl
@@ -52985,6 +53161,7 @@ pub fn UITextInput::frame_for_dictation_result_placeholder(Self, @Foundation.NSO
 pub fn UITextInput::from_object(@Objc2Runtime.Object) -> Self
 pub fn UITextInput::hash(Self) -> Int32
 pub fn UITextInput::hash_combine(Self, Hasher) -> Unit
+pub fn UITextInput::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UITextInput::input_delegate(Self) -> UITextInputDelegate?
 pub fn UITextInput::insert_adaptive_image_glyph(Self, NSAdaptiveImageGlyph, replacement_range~ : UITextRange) -> Unit raise @Objc2Runtime.CocoaError
 pub fn UITextInput::insert_adaptive_image_glyph_available() -> Bool
@@ -53256,6 +53433,7 @@ pub fn UITextInputDelegate::equal(Self, Self) -> Bool
 pub fn UITextInputDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn UITextInputDelegate::hash(Self) -> Int32
 pub fn UITextInputDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn UITextInputDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UITextInputDelegate::not_equal(Self, Self) -> Bool
 pub fn UITextInputDelegate::on_did_change(@Objc2Runtime.ClassDecl, (Self, UIConversationContext?, UITextInput?) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn UITextInputDelegate::on_selection_did_change(@Objc2Runtime.ClassDecl, (Self, UITextInput?) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -53436,6 +53614,7 @@ pub fn UITextInputTokenizer::equal(Self, Self) -> Bool
 pub fn UITextInputTokenizer::from_object(@Objc2Runtime.Object) -> Self
 pub fn UITextInputTokenizer::hash(Self) -> Int32
 pub fn UITextInputTokenizer::hash_combine(Self, Hasher) -> Unit
+pub fn UITextInputTokenizer::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UITextInputTokenizer::is_position_at_boundary(Self, UITextPosition, UITextGranularity, in_direction~ : Int64) -> Bool
 pub fn UITextInputTokenizer::is_position_within_text_unit(Self, UITextPosition, UITextGranularity, in_direction~ : Int64) -> Bool
 pub fn UITextInputTokenizer::not_equal(Self, Self) -> Bool
@@ -53475,6 +53654,7 @@ pub fn UITextInputTraits::grammar_checking_type(Self) -> UITextGrammarCheckingTy
 pub fn UITextInputTraits::grammar_checking_type_available() -> Bool
 pub fn UITextInputTraits::hash(Self) -> Int32
 pub fn UITextInputTraits::hash_combine(Self, Hasher) -> Unit
+pub fn UITextInputTraits::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UITextInputTraits::inline_prediction_type(Self) -> UITextInlinePredictionType
 pub fn UITextInputTraits::is_secure_text_entry(Self) -> Bool
 pub fn UITextInputTraits::keyboard_appearance(Self) -> UIKeyboardAppearance
@@ -53631,6 +53811,7 @@ pub fn UITextInteractionDelegate::equal(Self, Self) -> Bool
 pub fn UITextInteractionDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn UITextInteractionDelegate::hash(Self) -> Int32
 pub fn UITextInteractionDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn UITextInteractionDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UITextInteractionDelegate::interaction_did_end(Self, UITextInteraction) -> Unit
 pub fn UITextInteractionDelegate::interaction_should_begin(Self, UITextInteraction, at_point~ : @CoreFoundation.CGPoint) -> Bool
 pub fn UITextInteractionDelegate::interaction_will_begin(Self, UITextInteraction) -> Unit
@@ -53963,6 +54144,7 @@ pub fn UITextPasteConfigurationSupporting::equal(Self, Self) -> Bool
 pub fn UITextPasteConfigurationSupporting::from_object(@Objc2Runtime.Object) -> Self
 pub fn UITextPasteConfigurationSupporting::hash(Self) -> Int32
 pub fn UITextPasteConfigurationSupporting::hash_combine(Self, Hasher) -> Unit
+pub fn UITextPasteConfigurationSupporting::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UITextPasteConfigurationSupporting::not_equal(Self, Self) -> Bool
 pub fn UITextPasteConfigurationSupporting::on_paste_delegate(@Objc2Runtime.ClassDecl, (Self) -> UITextPasteDelegate?) -> @Objc2Runtime.ClassDecl
 pub fn UITextPasteConfigurationSupporting::on_set_paste_delegate(@Objc2Runtime.ClassDecl, (Self, UITextPasteDelegate?) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -53987,6 +54169,7 @@ pub fn UITextPasteDelegate::equal(Self, Self) -> Bool
 pub fn UITextPasteDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn UITextPasteDelegate::hash(Self) -> Int32
 pub fn UITextPasteDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn UITextPasteDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UITextPasteDelegate::not_equal(Self, Self) -> Bool
 pub fn UITextPasteDelegate::on_text_paste_configuration_supporting_combine_item_attributed_strings(@Objc2Runtime.ClassDecl, (Self, UITextPasteConfigurationSupporting, @Foundation.NSArray, UITextRange) -> @Foundation.NSAttributedString?) -> @Objc2Runtime.ClassDecl
 pub fn UITextPasteDelegate::on_text_paste_configuration_supporting_perform_paste_of_attributed_string(@Objc2Runtime.ClassDecl, (Self, UITextPasteConfigurationSupporting, @Foundation.NSAttributedString, UITextRange) -> UITextRange?) -> @Objc2Runtime.ClassDecl
@@ -54016,6 +54199,7 @@ pub fn UITextPasteItem::equal(Self, Self) -> Bool
 pub fn UITextPasteItem::from_object(@Objc2Runtime.Object) -> Self
 pub fn UITextPasteItem::hash(Self) -> Int32
 pub fn UITextPasteItem::hash_combine(Self, Hasher) -> Unit
+pub fn UITextPasteItem::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UITextPasteItem::item_provider(Self) -> @Foundation.NSItemProvider
 pub fn UITextPasteItem::local_object(Self) -> @Foundation.NSObject?
 pub fn UITextPasteItem::not_equal(Self, Self) -> Bool
@@ -54126,6 +54310,7 @@ pub fn UITextPosition::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
 pub fn UITextPosition::set_version(Int64) -> Unit
 pub fn UITextPosition::static_class() -> @Objc2Runtime.Class?
 pub fn UITextPosition::subclass(String) -> @Objc2Runtime.ClassDecl
+pub fn UITextPosition::subclass_anonymous() -> @Objc2Runtime.ClassDecl
 pub fn UITextPosition::superclass() -> @Objc2Runtime.Class
 pub fn UITextPosition::tap(Self, (Self) -> Unit) -> Self
 pub fn UITextPosition::to_string(Self) -> String
@@ -54180,6 +54365,7 @@ pub fn UITextRange::set_version(Int64) -> Unit
 pub fn UITextRange::start(Self) -> UITextPosition
 pub fn UITextRange::static_class() -> @Objc2Runtime.Class?
 pub fn UITextRange::subclass(String) -> @Objc2Runtime.ClassDecl
+pub fn UITextRange::subclass_anonymous() -> @Objc2Runtime.ClassDecl
 pub fn UITextRange::superclass() -> @Objc2Runtime.Class
 pub fn UITextRange::tap(Self, (Self) -> Unit) -> Self
 pub fn UITextRange::to_string(Self) -> String
@@ -54204,6 +54390,7 @@ pub fn[S : @Foundation.ToNSString] UITextSearchAggregator::found_range(Self, UIT
 pub fn UITextSearchAggregator::from_object(@Objc2Runtime.Object) -> Self
 pub fn UITextSearchAggregator::hash(Self) -> Int32
 pub fn UITextSearchAggregator::hash_combine(Self, Hasher) -> Unit
+pub fn UITextSearchAggregator::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UITextSearchAggregator::invalidate(Self) -> Unit
 pub fn UITextSearchAggregator::invalidate_found_range(Self, UITextRange, in_document? : @Foundation.NSObject) -> Unit
 pub fn UITextSearchAggregator::not_equal(Self, Self) -> Bool
@@ -54328,6 +54515,7 @@ pub fn UITextSearching::equal(Self, Self) -> Bool
 pub fn UITextSearching::from_object(@Objc2Runtime.Object) -> Self
 pub fn UITextSearching::hash(Self) -> Int32
 pub fn UITextSearching::hash_combine(Self, Hasher) -> Unit
+pub fn UITextSearching::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UITextSearching::not_equal(Self, Self) -> Bool
 pub fn UITextSearching::on_clear_all_decorated_found_text(@Objc2Runtime.ClassDecl, (Self) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn UITextSearching::on_compare_found_range(@Objc2Runtime.ClassDecl, (Self, UITextRange, UITextRange, @Foundation.NSObject?) -> @Foundation.NSComparisonResult) -> @Objc2Runtime.ClassDecl
@@ -54480,6 +54668,7 @@ pub fn UITextSelectionDisplayInteractionDelegate::equal(Self, Self) -> Bool
 pub fn UITextSelectionDisplayInteractionDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn UITextSelectionDisplayInteractionDelegate::hash(Self) -> Int32
 pub fn UITextSelectionDisplayInteractionDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn UITextSelectionDisplayInteractionDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UITextSelectionDisplayInteractionDelegate::not_equal(Self, Self) -> Bool
 pub fn UITextSelectionDisplayInteractionDelegate::on_selection_container_view_below_text_for_selection_display_interaction(@Objc2Runtime.ClassDecl, (Self, UITextSelectionDisplayInteraction) -> UIView?) -> @Objc2Runtime.ClassDecl
 pub fn UITextSelectionDisplayInteractionDelegate::output(Self, &Logger) -> Unit
@@ -54504,6 +54693,7 @@ pub fn UITextSelectionHandleView::equal(Self, Self) -> Bool
 pub fn UITextSelectionHandleView::from_object(@Objc2Runtime.Object) -> Self
 pub fn UITextSelectionHandleView::hash(Self) -> Int32
 pub fn UITextSelectionHandleView::hash_combine(Self, Hasher) -> Unit
+pub fn UITextSelectionHandleView::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UITextSelectionHandleView::is_vertical(Self) -> Bool
 pub fn UITextSelectionHandleView::not_equal(Self, Self) -> Bool
 pub fn UITextSelectionHandleView::on_custom_shape(@Objc2Runtime.ClassDecl, (Self) -> UIBezierPath?) -> @Objc2Runtime.ClassDecl
@@ -54534,6 +54724,7 @@ pub fn UITextSelectionHighlightView::equal(Self, Self) -> Bool
 pub fn UITextSelectionHighlightView::from_object(@Objc2Runtime.Object) -> Self
 pub fn UITextSelectionHighlightView::hash(Self) -> Int32
 pub fn UITextSelectionHighlightView::hash_combine(Self, Hasher) -> Unit
+pub fn UITextSelectionHighlightView::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UITextSelectionHighlightView::not_equal(Self, Self) -> Bool
 pub fn UITextSelectionHighlightView::on_selection_rects(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSArray?) -> @Objc2Runtime.ClassDecl
 pub fn UITextSelectionHighlightView::on_set_selection_rects(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSArray) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -54962,6 +55153,7 @@ pub fn UITextView::set_writing_tools_behavior(Self, UIWritingToolsBehavior) -> U
 pub fn UITextView::set_writing_tools_behavior_available() -> Bool
 pub fn UITextView::static_class() -> @Objc2Runtime.Class?
 pub fn UITextView::subclass(String) -> @Objc2Runtime.ClassDecl
+pub fn UITextView::subclass_anonymous() -> @Objc2Runtime.ClassDecl
 pub fn UITextView::subclass_for_writing_tools_coordinator(Self) -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
 pub fn UITextView::subclass_for_writing_tools_coordinator_available() -> Bool
 pub fn UITextView::superclass() -> @Objc2Runtime.Class
@@ -55047,6 +55239,7 @@ pub fn UITextViewDelegate::equal(Self, Self) -> Bool
 pub fn UITextViewDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn UITextViewDelegate::hash(Self) -> Int32
 pub fn UITextViewDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn UITextViewDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UITextViewDelegate::not_equal(Self, Self) -> Bool
 pub fn UITextViewDelegate::on_did_begin_formatting_with_view_controller(@Objc2Runtime.ClassDecl, (Self, UITextView, UITextFormattingViewController) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn UITextViewDelegate::on_did_end_formatting_with_view_controller(@Objc2Runtime.ClassDecl, (Self, UITextView, UITextFormattingViewController) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -55135,6 +55328,7 @@ pub fn UITimingCurveProvider::equal(Self, Self) -> Bool
 pub fn UITimingCurveProvider::from_object(@Objc2Runtime.Object) -> Self
 pub fn UITimingCurveProvider::hash(Self) -> Int32
 pub fn UITimingCurveProvider::hash_combine(Self, Hasher) -> Unit
+pub fn UITimingCurveProvider::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UITimingCurveProvider::not_equal(Self, Self) -> Bool
 pub fn UITimingCurveProvider::on_cubic_timing_parameters(@Objc2Runtime.ClassDecl, (Self) -> UICubicTimingParameters?) -> @Objc2Runtime.ClassDecl
 pub fn UITimingCurveProvider::on_spring_timing_parameters(@Objc2Runtime.ClassDecl, (Self) -> UISpringTimingParameters?) -> @Objc2Runtime.ClassDecl
@@ -55292,6 +55486,7 @@ pub fn UIToolTipInteractionDelegate::equal(Self, Self) -> Bool
 pub fn UIToolTipInteractionDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIToolTipInteractionDelegate::hash(Self) -> Int32
 pub fn UIToolTipInteractionDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn UIToolTipInteractionDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIToolTipInteractionDelegate::not_equal(Self, Self) -> Bool
 pub fn UIToolTipInteractionDelegate::on_configuration_at_point(@Objc2Runtime.ClassDecl, (Self, UIToolTipInteraction, @CoreFoundation.CGPoint) -> UIToolTipConfiguration?) -> @Objc2Runtime.ClassDecl
 pub fn UIToolTipInteractionDelegate::output(Self, &Logger) -> Unit
@@ -55833,6 +56028,7 @@ pub fn UITraitChangeObservable::equal(Self, Self) -> Bool
 pub fn UITraitChangeObservable::from_object(@Objc2Runtime.Object) -> Self
 pub fn UITraitChangeObservable::hash(Self) -> Int32
 pub fn UITraitChangeObservable::hash_combine(Self, Hasher) -> Unit
+pub fn UITraitChangeObservable::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UITraitChangeObservable::not_equal(Self, Self) -> Bool
 pub fn UITraitChangeObservable::on_unregister_for_trait_changes(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSObject) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn UITraitChangeObservable::output(Self, &Logger) -> Unit
@@ -55991,6 +56187,7 @@ pub fn UITraitDefinition::from_object(@Objc2Runtime.Object) -> Self
 pub fn UITraitDefinition::hash(Self) -> Int32
 pub fn UITraitDefinition::hash_combine(Self, Hasher) -> Unit
 pub fn UITraitDefinition::identifier() -> String
+pub fn UITraitDefinition::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UITraitDefinition::name() -> String
 pub fn UITraitDefinition::not_equal(Self, Self) -> Bool
 pub fn UITraitDefinition::output(Self, &Logger) -> Unit
@@ -56124,6 +56321,7 @@ pub fn UITraitEnvironment::equal(Self, Self) -> Bool
 pub fn UITraitEnvironment::from_object(@Objc2Runtime.Object) -> Self
 pub fn UITraitEnvironment::hash(Self) -> Int32
 pub fn UITraitEnvironment::hash_combine(Self, Hasher) -> Unit
+pub fn UITraitEnvironment::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UITraitEnvironment::not_equal(Self, Self) -> Bool
 pub fn UITraitEnvironment::on_trait_collection(@Objc2Runtime.ClassDecl, (Self) -> UITraitCollection?) -> @Objc2Runtime.ClassDecl
 pub fn UITraitEnvironment::on_trait_collection_did_change(@Objc2Runtime.ClassDecl, (Self, UITraitCollection?) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -56706,6 +56904,7 @@ pub fn UITraitOverrides::equal(Self, Self) -> Bool
 pub fn UITraitOverrides::from_object(@Objc2Runtime.Object) -> Self
 pub fn UITraitOverrides::hash(Self) -> Int32
 pub fn UITraitOverrides::hash_combine(Self, Hasher) -> Unit
+pub fn UITraitOverrides::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UITraitOverrides::not_equal(Self, Self) -> Bool
 pub fn UITraitOverrides::output(Self, &Logger) -> Unit
 pub fn UITraitOverrides::remove_trait(Self, @Objc2Runtime.Class) -> Unit
@@ -57808,6 +58007,7 @@ pub fn UIUserActivityRestoring::equal(Self, Self) -> Bool
 pub fn UIUserActivityRestoring::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIUserActivityRestoring::hash(Self) -> Int32
 pub fn UIUserActivityRestoring::hash_combine(Self, Hasher) -> Unit
+pub fn UIUserActivityRestoring::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIUserActivityRestoring::not_equal(Self, Self) -> Bool
 pub fn UIUserActivityRestoring::on_restore_user_activity_state(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSUserActivity) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn UIUserActivityRestoring::output(Self, &Logger) -> Unit
@@ -58428,6 +58628,7 @@ pub fn UIVideoEditorControllerDelegate::equal(Self, Self) -> Bool
 pub fn UIVideoEditorControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIVideoEditorControllerDelegate::hash(Self) -> Int32
 pub fn UIVideoEditorControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn UIVideoEditorControllerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIVideoEditorControllerDelegate::not_equal(Self, Self) -> Bool
 pub fn UIVideoEditorControllerDelegate::on_did_fail_with_error(@Objc2Runtime.ClassDecl, (Self, UIVideoEditorController, @Foundation.NSError) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn UIVideoEditorControllerDelegate::on_did_save_edited_video_to_path(@Objc2Runtime.ClassDecl, (Self, UIVideoEditorController, @Foundation.NSString) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -58965,6 +59166,7 @@ pub fn UIView::size_to_fit(Self) -> Unit
 pub fn UIView::snapshot_view_after_screen_updates(Self, Bool) -> Self?
 pub fn UIView::static_class() -> @Objc2Runtime.Class?
 pub fn UIView::subclass(String) -> @Objc2Runtime.ClassDecl
+pub fn UIView::subclass_anonymous() -> @Objc2Runtime.ClassDecl
 pub fn UIView::subview_count(Self) -> Int64
 pub fn UIView::subview_list(Self) -> Array[Self]
 pub fn UIView::subviews(Self) -> @Foundation.NSArrayOf[Self]
@@ -59033,6 +59235,7 @@ pub fn UIViewAnimating::fraction_complete(Self) -> Double
 pub fn UIViewAnimating::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIViewAnimating::hash(Self) -> Int32
 pub fn UIViewAnimating::hash_combine(Self, Hasher) -> Unit
+pub fn UIViewAnimating::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIViewAnimating::is_reversed(Self) -> Bool
 pub fn UIViewAnimating::is_running(Self) -> Bool
 pub fn UIViewAnimating::not_equal(Self, Self) -> Bool
@@ -59722,6 +59925,7 @@ pub fn UIViewController::split_view_controller(Self) -> UISplitViewController?
 pub fn UIViewController::static_class() -> @Objc2Runtime.Class?
 pub fn UIViewController::storyboard(Self) -> UIStoryboard?
 pub fn UIViewController::subclass(String) -> @Objc2Runtime.ClassDecl
+pub fn UIViewController::subclass_anonymous() -> @Objc2Runtime.ClassDecl
 pub fn UIViewController::superclass() -> @Objc2Runtime.Class
 pub fn UIViewController::supported_interface_orientations(Self) -> @Objc2Runtime.Bitflags[UIInterfaceOrientationMask]
 pub fn UIViewController::system_minimum_layout_margins(Self) -> NSDirectionalEdgeInsets
@@ -59797,6 +60001,7 @@ pub fn UIViewControllerAnimatedTransitioning::equal(Self, Self) -> Bool
 pub fn UIViewControllerAnimatedTransitioning::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIViewControllerAnimatedTransitioning::hash(Self) -> Int32
 pub fn UIViewControllerAnimatedTransitioning::hash_combine(Self, Hasher) -> Unit
+pub fn UIViewControllerAnimatedTransitioning::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIViewControllerAnimatedTransitioning::interruptible_animator_for_transition(Self, UIViewControllerContextTransitioning) -> UIViewImplicitlyAnimating
 pub fn UIViewControllerAnimatedTransitioning::not_equal(Self, Self) -> Bool
 pub fn UIViewControllerAnimatedTransitioning::on_animate_transition(@Objc2Runtime.ClassDecl, (Self, UIViewControllerContextTransitioning) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -59828,6 +60033,7 @@ pub fn UIViewControllerContextTransitioning::finish_interactive_transition(Self)
 pub fn UIViewControllerContextTransitioning::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIViewControllerContextTransitioning::hash(Self) -> Int32
 pub fn UIViewControllerContextTransitioning::hash_combine(Self, Hasher) -> Unit
+pub fn UIViewControllerContextTransitioning::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIViewControllerContextTransitioning::initial_frame_for_view_controller(Self, UIViewController) -> @CoreFoundation.CGRect
 pub fn UIViewControllerContextTransitioning::is_animated(Self) -> Bool
 pub fn UIViewControllerContextTransitioning::is_interactive(Self) -> Bool
@@ -59874,6 +60080,7 @@ pub fn UIViewControllerInteractiveTransitioning::equal(Self, Self) -> Bool
 pub fn UIViewControllerInteractiveTransitioning::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIViewControllerInteractiveTransitioning::hash(Self) -> Int32
 pub fn UIViewControllerInteractiveTransitioning::hash_combine(Self, Hasher) -> Unit
+pub fn UIViewControllerInteractiveTransitioning::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIViewControllerInteractiveTransitioning::not_equal(Self, Self) -> Bool
 pub fn UIViewControllerInteractiveTransitioning::on_completion_curve(@Objc2Runtime.ClassDecl, (Self) -> UIViewAnimationCurve) -> @Objc2Runtime.ClassDecl
 pub fn UIViewControllerInteractiveTransitioning::on_completion_speed(@Objc2Runtime.ClassDecl, (Self) -> Double) -> @Objc2Runtime.ClassDecl
@@ -59901,6 +60108,7 @@ pub fn UIViewControllerPreviewing::equal(Self, Self) -> Bool
 pub fn UIViewControllerPreviewing::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIViewControllerPreviewing::hash(Self) -> Int32
 pub fn UIViewControllerPreviewing::hash_combine(Self, Hasher) -> Unit
+pub fn UIViewControllerPreviewing::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIViewControllerPreviewing::not_equal(Self, Self) -> Bool
 pub fn UIViewControllerPreviewing::on_delegate(@Objc2Runtime.ClassDecl, (Self) -> UIViewControllerPreviewingDelegate?) -> @Objc2Runtime.ClassDecl
 pub fn UIViewControllerPreviewing::on_previewing_gesture_recognizer_for_failure_relationship(@Objc2Runtime.ClassDecl, (Self) -> UIGestureRecognizer?) -> @Objc2Runtime.ClassDecl
@@ -59930,6 +60138,7 @@ pub fn UIViewControllerPreviewingDelegate::equal(Self, Self) -> Bool
 pub fn UIViewControllerPreviewingDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIViewControllerPreviewingDelegate::hash(Self) -> Int32
 pub fn UIViewControllerPreviewingDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn UIViewControllerPreviewingDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIViewControllerPreviewingDelegate::not_equal(Self, Self) -> Bool
 pub fn UIViewControllerPreviewingDelegate::on_previewing_context_commit_view_controller(@Objc2Runtime.ClassDecl, (Self, UIViewControllerPreviewing, UIViewController) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn UIViewControllerPreviewingDelegate::on_previewing_context_view_controller_for_location(@Objc2Runtime.ClassDecl, (Self, UIViewControllerPreviewing, @CoreFoundation.CGPoint) -> UIViewController?) -> @Objc2Runtime.ClassDecl
@@ -59954,6 +60163,7 @@ pub fn UIViewControllerRestoration::equal(Self, Self) -> Bool
 pub fn UIViewControllerRestoration::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIViewControllerRestoration::hash(Self) -> Int32
 pub fn UIViewControllerRestoration::hash_combine(Self, Hasher) -> Unit
+pub fn UIViewControllerRestoration::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIViewControllerRestoration::not_equal(Self, Self) -> Bool
 pub fn UIViewControllerRestoration::output(Self, &Logger) -> Unit
 pub fn UIViewControllerRestoration::static_class() -> @Objc2Runtime.Class?
@@ -60063,6 +60273,7 @@ pub fn UIViewControllerTransitionCoordinator::equal(Self, Self) -> Bool
 pub fn UIViewControllerTransitionCoordinator::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIViewControllerTransitionCoordinator::hash(Self) -> Int32
 pub fn UIViewControllerTransitionCoordinator::hash_combine(Self, Hasher) -> Unit
+pub fn UIViewControllerTransitionCoordinator::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIViewControllerTransitionCoordinator::not_equal(Self, Self) -> Bool
 pub fn UIViewControllerTransitionCoordinator::notify_when_interaction_changes_using_block(Self, (UIViewControllerTransitionCoordinatorContext) -> Unit) -> Unit
 pub fn UIViewControllerTransitionCoordinator::notify_when_interaction_changes_using_block_raw(Self, @Objc2Runtime.Block) -> Unit
@@ -60094,6 +60305,7 @@ pub fn UIViewControllerTransitionCoordinatorContext::equal(Self, Self) -> Bool
 pub fn UIViewControllerTransitionCoordinatorContext::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIViewControllerTransitionCoordinatorContext::hash(Self) -> Int32
 pub fn UIViewControllerTransitionCoordinatorContext::hash_combine(Self, Hasher) -> Unit
+pub fn UIViewControllerTransitionCoordinatorContext::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIViewControllerTransitionCoordinatorContext::initially_interactive(Self) -> Bool
 pub fn UIViewControllerTransitionCoordinatorContext::is_animated(Self) -> Bool
 pub fn UIViewControllerTransitionCoordinatorContext::is_cancelled(Self) -> Bool
@@ -60140,6 +60352,7 @@ pub fn UIViewControllerTransitioningDelegate::equal(Self, Self) -> Bool
 pub fn UIViewControllerTransitioningDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIViewControllerTransitioningDelegate::hash(Self) -> Int32
 pub fn UIViewControllerTransitioningDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn UIViewControllerTransitioningDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIViewControllerTransitioningDelegate::interaction_controller_for_dismissal(Self, UIViewControllerAnimatedTransitioning) -> UIViewControllerInteractiveTransitioning?
 pub fn UIViewControllerTransitioningDelegate::interaction_controller_for_presentation(Self, UIViewControllerAnimatedTransitioning) -> UIViewControllerInteractiveTransitioning?
 pub fn UIViewControllerTransitioningDelegate::not_equal(Self, Self) -> Bool
@@ -60177,6 +60390,7 @@ pub fn UIViewImplicitlyAnimating::equal(Self, Self) -> Bool
 pub fn UIViewImplicitlyAnimating::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIViewImplicitlyAnimating::hash(Self) -> Int32
 pub fn UIViewImplicitlyAnimating::hash_combine(Self, Hasher) -> Unit
+pub fn UIViewImplicitlyAnimating::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIViewImplicitlyAnimating::not_equal(Self, Self) -> Bool
 pub fn UIViewImplicitlyAnimating::on_add(@Objc2Runtime.ClassDecl, (Self, (UIViewAnimatingPosition) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn UIViewImplicitlyAnimating::on_add_animations(@Objc2Runtime.ClassDecl, (Self, () -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -61112,6 +61326,7 @@ pub fn UIWebViewDelegate::equal(Self, Self) -> Bool
 pub fn UIWebViewDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIWebViewDelegate::hash(Self) -> Int32
 pub fn UIWebViewDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn UIWebViewDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIWebViewDelegate::not_equal(Self, Self) -> Bool
 pub fn UIWebViewDelegate::on_did_fail_load_with_error(@Objc2Runtime.ClassDecl, (Self, UIWebView, @Foundation.NSError) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn UIWebViewDelegate::on_should_start_load_with_request(@Objc2Runtime.ClassDecl, (Self, UIWebView, @Foundation.NSURLRequest, UIWebViewNavigationType) -> Bool) -> @Objc2Runtime.ClassDecl
@@ -61309,6 +61524,7 @@ pub fn UIWindow::set_window_level(Self, Double) -> Unit
 pub fn UIWindow::set_window_scene(Self, UIWindowScene?) -> Unit
 pub fn UIWindow::static_class() -> @Objc2Runtime.Class?
 pub fn UIWindow::subclass(String) -> @Objc2Runtime.ClassDecl
+pub fn UIWindow::subclass_anonymous() -> @Objc2Runtime.ClassDecl
 pub fn UIWindow::superclass() -> @Objc2Runtime.Class
 pub fn UIWindow::tap(Self, (Self) -> Unit) -> Self
 pub fn UIWindow::to_string(Self) -> String
@@ -61653,6 +61869,7 @@ pub fn UIWindowSceneDelegate::equal(Self, Self) -> Bool
 pub fn UIWindowSceneDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIWindowSceneDelegate::hash(Self) -> Int32
 pub fn UIWindowSceneDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn UIWindowSceneDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIWindowSceneDelegate::not_equal(Self, Self) -> Bool
 pub fn UIWindowSceneDelegate::on_did_update_coordinate_space(@Objc2Runtime.ClassDecl, (Self, UIWindowScene, @Foundation.NSObject, UIInterfaceOrientation, UITraitCollection) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn UIWindowSceneDelegate::on_did_update_effective_geometry(@Objc2Runtime.ClassDecl, (Self, UIWindowScene, UIWindowSceneGeometry) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -62754,6 +62971,7 @@ pub fn UIWritingToolsCoordinatorDelegate::equal(Self, Self) -> Bool
 pub fn UIWritingToolsCoordinatorDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIWritingToolsCoordinatorDelegate::hash(Self) -> Int32
 pub fn UIWritingToolsCoordinatorDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn UIWritingToolsCoordinatorDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn UIWritingToolsCoordinatorDelegate::not_equal(Self, Self) -> Bool
 pub fn UIWritingToolsCoordinatorDelegate::on_finish_text_animation(@Objc2Runtime.ClassDecl, (Self, UIWritingToolsCoordinator, UIWritingToolsCoordinatorTextAnimation, @Foundation.NSRange, UIWritingToolsCoordinatorContext, () -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn UIWritingToolsCoordinatorDelegate::on_prepare_for_text_animation(@Objc2Runtime.ClassDecl, (Self, UIWritingToolsCoordinator, UIWritingToolsCoordinatorTextAnimation, @Foundation.NSRange, UIWritingToolsCoordinatorContext, () -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl

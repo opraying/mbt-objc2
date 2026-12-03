@@ -125,6 +125,7 @@ pub fn EKCalendarChooserDelegate::equal(Self, Self) -> Bool
 pub fn EKCalendarChooserDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn EKCalendarChooserDelegate::hash(Self) -> Int32
 pub fn EKCalendarChooserDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn EKCalendarChooserDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn EKCalendarChooserDelegate::not_equal(Self, Self) -> Bool
 pub fn EKCalendarChooserDelegate::on_calendar_chooser_did_cancel(@Objc2Runtime.ClassDecl, (Self, EKCalendarChooser) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn EKCalendarChooserDelegate::on_calendar_chooser_did_finish(@Objc2Runtime.ClassDecl, (Self, EKCalendarChooser) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -289,6 +290,7 @@ pub fn EKEventEditViewDelegate::event_edit_view_controller_default_calendar_for_
 pub fn EKEventEditViewDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn EKEventEditViewDelegate::hash(Self) -> Int32
 pub fn EKEventEditViewDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn EKEventEditViewDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn EKEventEditViewDelegate::not_equal(Self, Self) -> Bool
 pub fn EKEventEditViewDelegate::on_did_complete_with_action(@Objc2Runtime.ClassDecl, (Self, EKEventEditViewController, EKEventEditViewAction) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn EKEventEditViewDelegate::on_event_edit_view_controller_default_calendar_for_new_events(@Objc2Runtime.ClassDecl, (Self, EKEventEditViewController) -> @EventKit.EKCalendar?) -> @Objc2Runtime.ClassDecl
@@ -403,6 +405,7 @@ pub fn EKEventViewDelegate::event_view_controller(Self, EKEventViewController, d
 pub fn EKEventViewDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn EKEventViewDelegate::hash(Self) -> Int32
 pub fn EKEventViewDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn EKEventViewDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn EKEventViewDelegate::not_equal(Self, Self) -> Bool
 pub fn EKEventViewDelegate::on_did_complete_with_action(@Objc2Runtime.ClassDecl, (Self, EKEventViewController, EKEventViewAction) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn EKEventViewDelegate::output(Self, &Logger) -> Unit

@@ -30,6 +30,7 @@ pub fn MTL4FXFrameInterpolator::equal(Self, Self) -> Bool
 pub fn MTL4FXFrameInterpolator::from_object(@Objc2Runtime.Object) -> Self
 pub fn MTL4FXFrameInterpolator::hash(Self) -> Int32
 pub fn MTL4FXFrameInterpolator::hash_combine(Self, Hasher) -> Unit
+pub fn MTL4FXFrameInterpolator::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTL4FXFrameInterpolator::not_equal(Self, Self) -> Bool
 pub fn MTL4FXFrameInterpolator::on_encode_to_command_buffer(@Objc2Runtime.ClassDecl, (Self, @Metal.MTL4CommandBuffer) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn MTL4FXFrameInterpolator::output(Self, &Logger) -> Unit
@@ -54,6 +55,7 @@ pub fn MTL4FXSpatialScaler::equal(Self, Self) -> Bool
 pub fn MTL4FXSpatialScaler::from_object(@Objc2Runtime.Object) -> Self
 pub fn MTL4FXSpatialScaler::hash(Self) -> Int32
 pub fn MTL4FXSpatialScaler::hash_combine(Self, Hasher) -> Unit
+pub fn MTL4FXSpatialScaler::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTL4FXSpatialScaler::not_equal(Self, Self) -> Bool
 pub fn MTL4FXSpatialScaler::on_encode_to_command_buffer(@Objc2Runtime.ClassDecl, (Self, @Metal.MTL4CommandBuffer) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn MTL4FXSpatialScaler::output(Self, &Logger) -> Unit
@@ -78,6 +80,7 @@ pub fn MTL4FXTemporalDenoisedScaler::equal(Self, Self) -> Bool
 pub fn MTL4FXTemporalDenoisedScaler::from_object(@Objc2Runtime.Object) -> Self
 pub fn MTL4FXTemporalDenoisedScaler::hash(Self) -> Int32
 pub fn MTL4FXTemporalDenoisedScaler::hash_combine(Self, Hasher) -> Unit
+pub fn MTL4FXTemporalDenoisedScaler::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTL4FXTemporalDenoisedScaler::not_equal(Self, Self) -> Bool
 pub fn MTL4FXTemporalDenoisedScaler::on_encode_to_command_buffer(@Objc2Runtime.ClassDecl, (Self, @Metal.MTL4CommandBuffer) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn MTL4FXTemporalDenoisedScaler::output(Self, &Logger) -> Unit
@@ -102,6 +105,7 @@ pub fn MTL4FXTemporalScaler::equal(Self, Self) -> Bool
 pub fn MTL4FXTemporalScaler::from_object(@Objc2Runtime.Object) -> Self
 pub fn MTL4FXTemporalScaler::hash(Self) -> Int32
 pub fn MTL4FXTemporalScaler::hash_combine(Self, Hasher) -> Unit
+pub fn MTL4FXTemporalScaler::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTL4FXTemporalScaler::not_equal(Self, Self) -> Bool
 pub fn MTL4FXTemporalScaler::on_encode_to_command_buffer(@Objc2Runtime.ClassDecl, (Self, @Metal.MTL4CommandBuffer) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn MTL4FXTemporalScaler::output(Self, &Logger) -> Unit
@@ -126,6 +130,7 @@ pub fn MTLFXFrameInterpolator::equal(Self, Self) -> Bool
 pub fn MTLFXFrameInterpolator::from_object(@Objc2Runtime.Object) -> Self
 pub fn MTLFXFrameInterpolator::hash(Self) -> Int32
 pub fn MTLFXFrameInterpolator::hash_combine(Self, Hasher) -> Unit
+pub fn MTLFXFrameInterpolator::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTLFXFrameInterpolator::not_equal(Self, Self) -> Bool
 pub fn MTLFXFrameInterpolator::on_encode_to_command_buffer(@Objc2Runtime.ClassDecl, (Self, @Metal.MTLCommandBuffer) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn MTLFXFrameInterpolator::output(Self, &Logger) -> Unit
@@ -187,6 +192,7 @@ pub fn MTLFXFrameInterpolatorBase::field_of_view_available() -> Bool
 pub fn MTLFXFrameInterpolatorBase::from_object(@Objc2Runtime.Object) -> Self
 pub fn MTLFXFrameInterpolatorBase::hash(Self) -> Int32
 pub fn MTLFXFrameInterpolatorBase::hash_combine(Self, Hasher) -> Unit
+pub fn MTLFXFrameInterpolatorBase::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTLFXFrameInterpolatorBase::input_height(Self) -> UInt64 raise @Objc2Runtime.CocoaError
 pub fn MTLFXFrameInterpolatorBase::input_height_available() -> Bool
 pub fn MTLFXFrameInterpolatorBase::input_width(Self) -> UInt64 raise @Objc2Runtime.CocoaError
@@ -542,6 +548,7 @@ pub fn MTLFXSpatialScaler::equal(Self, Self) -> Bool
 pub fn MTLFXSpatialScaler::from_object(@Objc2Runtime.Object) -> Self
 pub fn MTLFXSpatialScaler::hash(Self) -> Int32
 pub fn MTLFXSpatialScaler::hash_combine(Self, Hasher) -> Unit
+pub fn MTLFXSpatialScaler::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTLFXSpatialScaler::not_equal(Self, Self) -> Bool
 pub fn MTLFXSpatialScaler::on_encode_to_command_buffer(@Objc2Runtime.ClassDecl, (Self, @Metal.MTLCommandBuffer) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn MTLFXSpatialScaler::output(Self, &Logger) -> Unit
@@ -568,6 +575,7 @@ pub fn MTLFXSpatialScalerBase::fence(Self) -> @Metal.MTLFence?
 pub fn MTLFXSpatialScalerBase::from_object(@Objc2Runtime.Object) -> Self
 pub fn MTLFXSpatialScalerBase::hash(Self) -> Int32
 pub fn MTLFXSpatialScalerBase::hash_combine(Self, Hasher) -> Unit
+pub fn MTLFXSpatialScalerBase::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTLFXSpatialScalerBase::input_content_height(Self) -> UInt64
 pub fn MTLFXSpatialScalerBase::input_content_width(Self) -> UInt64
 pub fn MTLFXSpatialScalerBase::input_height(Self) -> UInt64
@@ -714,6 +722,7 @@ pub fn MTLFXTemporalDenoisedScaler::equal(Self, Self) -> Bool
 pub fn MTLFXTemporalDenoisedScaler::from_object(@Objc2Runtime.Object) -> Self
 pub fn MTLFXTemporalDenoisedScaler::hash(Self) -> Int32
 pub fn MTLFXTemporalDenoisedScaler::hash_combine(Self, Hasher) -> Unit
+pub fn MTLFXTemporalDenoisedScaler::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTLFXTemporalDenoisedScaler::not_equal(Self, Self) -> Bool
 pub fn MTLFXTemporalDenoisedScaler::on_encode_to_command_buffer(@Objc2Runtime.ClassDecl, (Self, @Metal.MTLCommandBuffer) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn MTLFXTemporalDenoisedScaler::output(Self, &Logger) -> Unit
@@ -763,6 +772,7 @@ pub fn MTLFXTemporalDenoisedScalerBase::fence_available() -> Bool
 pub fn MTLFXTemporalDenoisedScalerBase::from_object(@Objc2Runtime.Object) -> Self
 pub fn MTLFXTemporalDenoisedScalerBase::hash(Self) -> Int32
 pub fn MTLFXTemporalDenoisedScalerBase::hash_combine(Self, Hasher) -> Unit
+pub fn MTLFXTemporalDenoisedScalerBase::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTLFXTemporalDenoisedScalerBase::input_content_max_scale(Self) -> Double raise @Objc2Runtime.CocoaError
 pub fn MTLFXTemporalDenoisedScalerBase::input_content_max_scale_available() -> Bool
 pub fn MTLFXTemporalDenoisedScalerBase::input_content_min_scale(Self) -> Double raise @Objc2Runtime.CocoaError
@@ -1159,6 +1169,7 @@ pub fn MTLFXTemporalScaler::equal(Self, Self) -> Bool
 pub fn MTLFXTemporalScaler::from_object(@Objc2Runtime.Object) -> Self
 pub fn MTLFXTemporalScaler::hash(Self) -> Int32
 pub fn MTLFXTemporalScaler::hash_combine(Self, Hasher) -> Unit
+pub fn MTLFXTemporalScaler::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTLFXTemporalScaler::not_equal(Self, Self) -> Bool
 pub fn MTLFXTemporalScaler::on_encode_to_command_buffer(@Objc2Runtime.ClassDecl, (Self, @Metal.MTLCommandBuffer) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn MTLFXTemporalScaler::output(Self, &Logger) -> Unit
@@ -1196,6 +1207,7 @@ pub fn MTLFXTemporalScalerBase::fence(Self) -> @Metal.MTLFence?
 pub fn MTLFXTemporalScalerBase::from_object(@Objc2Runtime.Object) -> Self
 pub fn MTLFXTemporalScalerBase::hash(Self) -> Int32
 pub fn MTLFXTemporalScalerBase::hash_combine(Self, Hasher) -> Unit
+pub fn MTLFXTemporalScalerBase::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTLFXTemporalScalerBase::input_content_height(Self) -> UInt64
 pub fn MTLFXTemporalScalerBase::input_content_max_scale(Self) -> Double
 pub fn MTLFXTemporalScalerBase::input_content_min_scale(Self) -> Double

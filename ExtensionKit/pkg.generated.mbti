@@ -222,6 +222,7 @@ pub fn EXHostViewControllerDelegate::host_view_controller_did_activate(Self, EXH
 pub fn EXHostViewControllerDelegate::host_view_controller_did_activate_available() -> Bool
 pub fn EXHostViewControllerDelegate::host_view_controller_will_deactivate(Self, EXHostViewController, error? : @Foundation.NSError) -> Unit raise @Objc2Runtime.CocoaError
 pub fn EXHostViewControllerDelegate::host_view_controller_will_deactivate_available() -> Bool
+pub fn EXHostViewControllerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn EXHostViewControllerDelegate::not_equal(Self, Self) -> Bool
 pub fn EXHostViewControllerDelegate::on_host_view_controller_did_activate(@Objc2Runtime.ClassDecl, (Self, EXHostViewController) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn EXHostViewControllerDelegate::on_host_view_controller_will_deactivate(@Objc2Runtime.ClassDecl, (Self, EXHostViewController, @Foundation.NSError?) -> Unit) -> @Objc2Runtime.ClassDecl

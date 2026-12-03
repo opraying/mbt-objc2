@@ -870,6 +870,7 @@ pub fn GKAchievementViewControllerDelegate::equal(Self, Self) -> Bool
 pub fn GKAchievementViewControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn GKAchievementViewControllerDelegate::hash(Self) -> Int32
 pub fn GKAchievementViewControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn GKAchievementViewControllerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn GKAchievementViewControllerDelegate::not_equal(Self, Self) -> Bool
 pub fn GKAchievementViewControllerDelegate::on_achievement_view_controller_did_finish(@Objc2Runtime.ClassDecl, (Self, GKAchievementViewController) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn GKAchievementViewControllerDelegate::output(Self, &Logger) -> Unit
@@ -1161,6 +1162,7 @@ pub fn GKChallengeEventHandlerDelegate::equal(Self, Self) -> Bool
 pub fn GKChallengeEventHandlerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn GKChallengeEventHandlerDelegate::hash(Self) -> Int32
 pub fn GKChallengeEventHandlerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn GKChallengeEventHandlerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn GKChallengeEventHandlerDelegate::local_player_did_complete_challenge(Self, GKChallenge) -> Unit
 pub fn GKChallengeEventHandlerDelegate::local_player_did_receive_challenge(Self, GKChallenge) -> Unit
 pub fn GKChallengeEventHandlerDelegate::local_player_did_select_challenge(Self, GKChallenge) -> Unit
@@ -1195,6 +1197,7 @@ pub fn GKChallengeListener::equal(Self, Self) -> Bool
 pub fn GKChallengeListener::from_object(@Objc2Runtime.Object) -> Self
 pub fn GKChallengeListener::hash(Self) -> Int32
 pub fn GKChallengeListener::hash_combine(Self, Hasher) -> Unit
+pub fn GKChallengeListener::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn GKChallengeListener::not_equal(Self, Self) -> Bool
 pub fn GKChallengeListener::on_did_complete_challenge(@Objc2Runtime.ClassDecl, (Self, GKPlayer, GKChallenge, GKPlayer) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn GKChallengeListener::on_did_receive_challenge(@Objc2Runtime.ClassDecl, (Self, GKPlayer, GKChallenge) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -1311,6 +1314,7 @@ pub fn GKChallengesViewControllerDelegate::equal(Self, Self) -> Bool
 pub fn GKChallengesViewControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn GKChallengesViewControllerDelegate::hash(Self) -> Int32
 pub fn GKChallengesViewControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn GKChallengesViewControllerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn GKChallengesViewControllerDelegate::not_equal(Self, Self) -> Bool
 pub fn GKChallengesViewControllerDelegate::on_challenges_view_controller_did_finish(@Objc2Runtime.ClassDecl, (Self, GKChallengesViewController) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn GKChallengesViewControllerDelegate::output(Self, &Logger) -> Unit
@@ -1603,6 +1607,7 @@ pub fn GKFriendRequestComposeViewControllerDelegate::friend_request_compose_view
 pub fn GKFriendRequestComposeViewControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn GKFriendRequestComposeViewControllerDelegate::hash(Self) -> Int32
 pub fn GKFriendRequestComposeViewControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn GKFriendRequestComposeViewControllerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn GKFriendRequestComposeViewControllerDelegate::not_equal(Self, Self) -> Bool
 pub fn GKFriendRequestComposeViewControllerDelegate::on_friend_request_compose_view_controller_did_finish(@Objc2Runtime.ClassDecl, (Self, GKFriendRequestComposeViewController) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn GKFriendRequestComposeViewControllerDelegate::output(Self, &Logger) -> Unit
@@ -1921,6 +1926,7 @@ pub fn GKGameActivityListener::equal(Self, Self) -> Bool
 pub fn GKGameActivityListener::from_object(@Objc2Runtime.Object) -> Self
 pub fn GKGameActivityListener::hash(Self) -> Int32
 pub fn GKGameActivityListener::hash_combine(Self, Hasher) -> Unit
+pub fn GKGameActivityListener::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn GKGameActivityListener::not_equal(Self, Self) -> Bool
 pub fn GKGameActivityListener::on_wants_to_play_game_activity(@Objc2Runtime.ClassDecl, (Self, GKPlayer, GKGameActivity, (Bool) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn GKGameActivityListener::output(Self, &Logger) -> Unit
@@ -1993,6 +1999,7 @@ pub fn GKGameCenterControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn GKGameCenterControllerDelegate::game_center_view_controller_did_finish(Self, GKGameCenterViewController) -> Unit
 pub fn GKGameCenterControllerDelegate::hash(Self) -> Int32
 pub fn GKGameCenterControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn GKGameCenterControllerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn GKGameCenterControllerDelegate::not_equal(Self, Self) -> Bool
 pub fn GKGameCenterControllerDelegate::on_game_center_view_controller_did_finish(@Objc2Runtime.ClassDecl, (Self, GKGameCenterViewController) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn GKGameCenterControllerDelegate::output(Self, &Logger) -> Unit
@@ -2258,6 +2265,7 @@ pub fn GKGameSessionEventListener::equal(Self, Self) -> Bool
 pub fn GKGameSessionEventListener::from_object(@Objc2Runtime.Object) -> Self
 pub fn GKGameSessionEventListener::hash(Self) -> Int32
 pub fn GKGameSessionEventListener::hash_combine(Self, Hasher) -> Unit
+pub fn GKGameSessionEventListener::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn GKGameSessionEventListener::not_equal(Self, Self) -> Bool
 pub fn GKGameSessionEventListener::on_did_add_player(@Objc2Runtime.ClassDecl, (Self, GKGameSession, GKCloudPlayer) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn GKGameSessionEventListener::on_did_receive_data(@Objc2Runtime.ClassDecl, (Self, GKGameSession, @Foundation.NSData, GKCloudPlayer) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -2357,6 +2365,7 @@ pub fn GKGameSessionSharingViewControllerDelegate::equal(Self, Self) -> Bool
 pub fn GKGameSessionSharingViewControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn GKGameSessionSharingViewControllerDelegate::hash(Self) -> Int32
 pub fn GKGameSessionSharingViewControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn GKGameSessionSharingViewControllerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn GKGameSessionSharingViewControllerDelegate::not_equal(Self, Self) -> Bool
 pub fn GKGameSessionSharingViewControllerDelegate::on_did_finish_with_error(@Objc2Runtime.ClassDecl, (Self, GKGameSessionSharingViewController, @Foundation.NSError?) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn GKGameSessionSharingViewControllerDelegate::output(Self, &Logger) -> Unit
@@ -2432,6 +2441,7 @@ pub fn GKInviteEventListener::equal(Self, Self) -> Bool
 pub fn GKInviteEventListener::from_object(@Objc2Runtime.Object) -> Self
 pub fn GKInviteEventListener::hash(Self) -> Int32
 pub fn GKInviteEventListener::hash_combine(Self, Hasher) -> Unit
+pub fn GKInviteEventListener::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn GKInviteEventListener::not_equal(Self, Self) -> Bool
 pub fn GKInviteEventListener::on_did_accept_invite(@Objc2Runtime.ClassDecl, (Self, GKPlayer, GKInvite) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn GKInviteEventListener::on_did_request_match_with_players(@Objc2Runtime.ClassDecl, (Self, GKPlayer, @Foundation.NSArray) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -2927,6 +2937,7 @@ pub fn GKLeaderboardViewControllerDelegate::equal(Self, Self) -> Bool
 pub fn GKLeaderboardViewControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn GKLeaderboardViewControllerDelegate::hash(Self) -> Int32
 pub fn GKLeaderboardViewControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn GKLeaderboardViewControllerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn GKLeaderboardViewControllerDelegate::leaderboard_view_controller_did_finish(Self, GKLeaderboardViewController) -> Unit
 pub fn GKLeaderboardViewControllerDelegate::not_equal(Self, Self) -> Bool
 pub fn GKLeaderboardViewControllerDelegate::on_leaderboard_view_controller_did_finish(@Objc2Runtime.ClassDecl, (Self, GKLeaderboardViewController) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -3145,6 +3156,7 @@ pub fn GKMatchDelegate::equal(Self, Self) -> Bool
 pub fn GKMatchDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn GKMatchDelegate::hash(Self) -> Int32
 pub fn GKMatchDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn GKMatchDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn GKMatchDelegate::match__did_receive_data_for_recipient(Self, GKMatch, @Foundation.NSData, GKPlayer, from_remote_player~ : GKPlayer) -> Unit
 pub fn GKMatchDelegate::match_did_fail_with_error(Self, GKMatch, error? : @Foundation.NSError) -> Unit
 pub fn[S : @Foundation.ToNSString] GKMatchDelegate::match_did_receive_data_from_player(Self, GKMatch, @Foundation.NSData, S) -> Unit
@@ -3569,6 +3581,7 @@ pub fn GKMatchmakerViewControllerDelegate::equal(Self, Self) -> Bool
 pub fn GKMatchmakerViewControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn GKMatchmakerViewControllerDelegate::hash(Self) -> Int32
 pub fn GKMatchmakerViewControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn GKMatchmakerViewControllerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn GKMatchmakerViewControllerDelegate::matchmaker_view_controller_did_fail_with_error(Self, GKMatchmakerViewController, @Foundation.NSError) -> Unit
 pub fn GKMatchmakerViewControllerDelegate::matchmaker_view_controller_did_find_hosted_players(Self, GKMatchmakerViewController, @Foundation.NSArrayOf[GKPlayer]) -> Unit
 pub fn GKMatchmakerViewControllerDelegate::matchmaker_view_controller_did_find_match(Self, GKMatchmakerViewController, GKMatch) -> Unit
@@ -3787,6 +3800,7 @@ pub fn GKPeerPickerControllerDelegate::equal(Self, Self) -> Bool
 pub fn GKPeerPickerControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn GKPeerPickerControllerDelegate::hash(Self) -> Int32
 pub fn GKPeerPickerControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn GKPeerPickerControllerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn GKPeerPickerControllerDelegate::not_equal(Self, Self) -> Bool
 pub fn GKPeerPickerControllerDelegate::on_did_connect_peer(@Objc2Runtime.ClassDecl, (Self, GKPeerPickerController, @Foundation.NSString, GKSession) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn GKPeerPickerControllerDelegate::on_did_select_connection_type(@Objc2Runtime.ClassDecl, (Self, GKPeerPickerController, GKPeerPickerConnectionType) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -3984,6 +3998,7 @@ pub fn GKSavedGameListener::equal(Self, Self) -> Bool
 pub fn GKSavedGameListener::from_object(@Objc2Runtime.Object) -> Self
 pub fn GKSavedGameListener::hash(Self) -> Int32
 pub fn GKSavedGameListener::hash_combine(Self, Hasher) -> Unit
+pub fn GKSavedGameListener::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn GKSavedGameListener::not_equal(Self, Self) -> Bool
 pub fn GKSavedGameListener::on_did_modify_saved_game(@Objc2Runtime.ClassDecl, (Self, GKPlayer, GKSavedGame) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn GKSavedGameListener::on_has_conflicting_saved_games(@Objc2Runtime.ClassDecl, (Self, GKPlayer, @Foundation.NSArray) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -4252,6 +4267,7 @@ pub fn GKSessionDelegate::equal(Self, Self) -> Bool
 pub fn GKSessionDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn GKSessionDelegate::hash(Self) -> Int32
 pub fn GKSessionDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn GKSessionDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn GKSessionDelegate::not_equal(Self, Self) -> Bool
 pub fn GKSessionDelegate::on_connection_with_peer_failed(@Objc2Runtime.ClassDecl, (Self, GKSession, @Foundation.NSString, @Foundation.NSError) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn GKSessionDelegate::on_did_fail_with_error(@Objc2Runtime.ClassDecl, (Self, GKSession, @Foundation.NSError) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -4413,6 +4429,7 @@ pub fn GKTurnBasedEventHandlerDelegate::handle_turn_event_for_match(Self, GKTurn
 pub fn GKTurnBasedEventHandlerDelegate::handle_turn_event_for_match_did_become_active(Self, GKTurnBasedMatch, Bool) -> Unit
 pub fn GKTurnBasedEventHandlerDelegate::hash(Self) -> Int32
 pub fn GKTurnBasedEventHandlerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn GKTurnBasedEventHandlerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn GKTurnBasedEventHandlerDelegate::not_equal(Self, Self) -> Bool
 pub fn GKTurnBasedEventHandlerDelegate::on_handle_invite_from_game_center(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSArray) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn GKTurnBasedEventHandlerDelegate::on_handle_match_ended(@Objc2Runtime.ClassDecl, (Self, GKTurnBasedMatch) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -4437,6 +4454,7 @@ pub fn GKTurnBasedEventListener::equal(Self, Self) -> Bool
 pub fn GKTurnBasedEventListener::from_object(@Objc2Runtime.Object) -> Self
 pub fn GKTurnBasedEventListener::hash(Self) -> Int32
 pub fn GKTurnBasedEventListener::hash_combine(Self, Hasher) -> Unit
+pub fn GKTurnBasedEventListener::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn GKTurnBasedEventListener::not_equal(Self, Self) -> Bool
 pub fn GKTurnBasedEventListener::on_did_request_match_with_other_players(@Objc2Runtime.ClassDecl, (Self, GKPlayer, @Foundation.NSArray) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn GKTurnBasedEventListener::on_did_request_match_with_players(@Objc2Runtime.ClassDecl, (Self, GKPlayer, @Foundation.NSArray) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -4838,6 +4856,7 @@ pub fn GKTurnBasedMatchmakerViewControllerDelegate::equal(Self, Self) -> Bool
 pub fn GKTurnBasedMatchmakerViewControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn GKTurnBasedMatchmakerViewControllerDelegate::hash(Self) -> Int32
 pub fn GKTurnBasedMatchmakerViewControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn GKTurnBasedMatchmakerViewControllerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn GKTurnBasedMatchmakerViewControllerDelegate::not_equal(Self, Self) -> Bool
 pub fn GKTurnBasedMatchmakerViewControllerDelegate::on_did_fail_with_error(@Objc2Runtime.ClassDecl, (Self, GKTurnBasedMatchmakerViewController, @Foundation.NSError) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn GKTurnBasedMatchmakerViewControllerDelegate::on_did_find_match(@Objc2Runtime.ClassDecl, (Self, GKTurnBasedMatchmakerViewController, GKTurnBasedMatch) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -5012,6 +5031,7 @@ pub fn GKVoiceChatClient::equal(Self, Self) -> Bool
 pub fn GKVoiceChatClient::from_object(@Objc2Runtime.Object) -> Self
 pub fn GKVoiceChatClient::hash(Self) -> Int32
 pub fn GKVoiceChatClient::hash_combine(Self, Hasher) -> Unit
+pub fn GKVoiceChatClient::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn GKVoiceChatClient::not_equal(Self, Self) -> Bool
 pub fn GKVoiceChatClient::on_did_not_start_with_participant_id(@Objc2Runtime.ClassDecl, (Self, GKVoiceChatService, @Foundation.NSString, @Foundation.NSError?) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn GKVoiceChatClient::on_did_receive_invitation_from_participant_id(@Objc2Runtime.ClassDecl, (Self, GKVoiceChatService, @Foundation.NSString, Int64) -> Unit) -> @Objc2Runtime.ClassDecl

@@ -35,6 +35,7 @@ Commands:
                            With --force: ignore _cache/run.stamp and _cache/emit-stamps/.
   env                      Print the exports for --target (eval "$(... env -t ios-sim)")
   build|run <path>         moon build/run <path> for --target
+  bundle <path> [opts]     Assemble and codesign an Apple .app bundle (see scripts/bundle-app.sh --help)
   check [Pkg ...]          Run ONE `moon check --deny-warn` (whole module or named Pkg ...)
   test [--build-only] [Pkg ...]
                            Build/run package tests on host (macos/maccatalyst) or in a Simulator
@@ -60,6 +61,9 @@ case "${CMD}" in
   -h|--help|help)
     usage
     exit 0
+    ;;
+  bundle)
+    exec "${REPO_ROOT}/scripts/bundle-app.sh" "$@"
     ;;
 esac
 

@@ -629,3 +629,83 @@ test "keep_alive, ptr_write_bytes_view, nsstring_from_string_view, and is_cfbool
   assert_eq(@Objc2Runtime.ptr_read_bytes(ptr, 8), b"\x00\x004567\x00\x00")
   @Objc2Runtime.keep_alive(mdata)
 }
+
+///|
+test "callee IMP objc_autoreleaseReturnValue shakes hands with OBJC2_CLAIM_ARV (zero pool buildup)" {
+  let cls_data = @Objc2Runtime.class_get(b"NSMutableData")
+  let data_sel = @Objc2Runtime.sel_register(b"dataWithLength:")
+  let make_sel = @Objc2Runtime.sel_register(b"makeFreshData")
+  let decl = @Objc2Runtime.ClassDecl::new("Obc2ArvCalleeProbe").with_methods(fn(
+    m,
+  ) {
+    m.add_id("makeFreshData", fn(_me) {
+      @Objc2Runtime.msg_send_id_i64_class(
+        cls_data,
+        data_sel,
+        32L,
+        @Objc2Runtime.Other,
+      )
+    })
+  })
+  let producer = need(decl.instance(), "producer")
+  let mut deallocs = 0
+  @Objc2Runtime.autoreleasepool(() => {
+    for _ in 0..<256 {
+      let d = need(
+        @Objc2Runtime.msg_send_id_object(
+          producer,
+          make_sel,
+          @Objc2Runtime.Other,
+        ),
+        "fresh data",
+      )
+      assert_eq(@Objc2Runtime.retain_count(d), 1L)
+      let obs = @Objc2Runtime.on_dealloc(d, fn() { deallocs = deallocs + 1 })
+      ignore(obs)
+    }
+    assert_eq(deallocs, 256)
+  })
+}
+
+///|
+test "super Other-family send claims autoreleased return without pool buildup" {
+  let cls_data = @Objc2Runtime.class_get(b"NSMutableData")
+  let data_sel = @Objc2Runtime.sel_register(b"dataWithLength:")
+  let make_sel = @Objc2Runtime.sel_register(b"makeSuperData")
+  let base = @Objc2Runtime.ClassDecl::new("Obc2ArvSuperBase").with_methods(fn(
+    m,
+  ) {
+    m.add_id("makeSuperData", fn(_me) {
+      @Objc2Runtime.msg_send_id_i64_class(
+        cls_data,
+        data_sel,
+        16L,
+        @Objc2Runtime.Other,
+      )
+    })
+  })
+  let base_cls = need(base.register(), "base_cls")
+  let child = @Objc2Runtime.ClassDecl::new(
+    "Obc2ArvSuperChild",
+    superclass=base_cls,
+  )
+  let inst = need(child.instance(), "child")
+  let mut deallocs = 0
+  @Objc2Runtime.autoreleasepool(() => {
+    for _ in 0..<128 {
+      let d = need(
+        @Objc2Runtime.msg_send_super_id(
+          inst,
+          base_cls,
+          make_sel,
+          @Objc2Runtime.Other,
+        ),
+        "super data",
+      )
+      assert_eq(@Objc2Runtime.retain_count(d), 1L)
+      let obs = @Objc2Runtime.on_dealloc(d, fn() { deallocs = deallocs + 1 })
+      ignore(obs)
+    }
+    assert_eq(deallocs, 128)
+  })
+}

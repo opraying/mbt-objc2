@@ -211,6 +211,7 @@ pub fn CLKComplicationDataSource::get_timeline_start_date_for_complication_raw(S
 pub fn CLKComplicationDataSource::handle_shared_complication_descriptors(Self, @Foundation.NSArrayOf[CLKComplicationDescriptor]) -> Unit
 pub fn CLKComplicationDataSource::hash(Self) -> Int32
 pub fn CLKComplicationDataSource::hash_combine(Self, Hasher) -> Unit
+pub fn CLKComplicationDataSource::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn CLKComplicationDataSource::not_equal(Self, Self) -> Bool
 pub fn CLKComplicationDataSource::on_get_always_on_template_for_complication(@Objc2Runtime.ClassDecl, (Self, CLKComplication, (CLKComplicationTemplate?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn CLKComplicationDataSource::on_get_complication_descriptors_with(@Objc2Runtime.ClassDecl, (Self, (@Foundation.NSArray?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -4052,6 +4053,7 @@ pub async fn CLKComplicationWidgetMigrator::get_widget_configuration_from_async(
 pub fn CLKComplicationWidgetMigrator::get_widget_configuration_from_raw(Self, CLKComplicationDescriptor, @Objc2Runtime.Block) -> Unit
 pub fn CLKComplicationWidgetMigrator::hash(Self) -> Int32
 pub fn CLKComplicationWidgetMigrator::hash_combine(Self, Hasher) -> Unit
+pub fn CLKComplicationWidgetMigrator::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn CLKComplicationWidgetMigrator::not_equal(Self, Self) -> Bool
 pub fn CLKComplicationWidgetMigrator::on_get_widget_configuration_from(@Objc2Runtime.ClassDecl, (Self, CLKComplicationDescriptor, (CLKComplicationWidgetMigrationConfiguration?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn CLKComplicationWidgetMigrator::output(Self, &Logger) -> Unit

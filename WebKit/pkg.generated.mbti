@@ -2965,6 +2965,7 @@ pub fn DOMEventListener::from_object(@Objc2Runtime.Object) -> Self
 pub fn DOMEventListener::handle_event(Self, DOMEvent) -> Unit
 pub fn DOMEventListener::hash(Self) -> Int32
 pub fn DOMEventListener::hash_combine(Self, Hasher) -> Unit
+pub fn DOMEventListener::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn DOMEventListener::not_equal(Self, Self) -> Bool
 pub fn DOMEventListener::on_handle_event(@Objc2Runtime.ClassDecl, (Self, DOMEvent) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn DOMEventListener::output(Self, &Logger) -> Unit
@@ -2989,6 +2990,7 @@ pub fn DOMEventTarget::equal(Self, Self) -> Bool
 pub fn DOMEventTarget::from_object(@Objc2Runtime.Object) -> Self
 pub fn DOMEventTarget::hash(Self) -> Int32
 pub fn DOMEventTarget::hash_combine(Self, Hasher) -> Unit
+pub fn DOMEventTarget::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn DOMEventTarget::not_equal(Self, Self) -> Bool
 pub fn DOMEventTarget::on_add_event_listener(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSString, DOMEventListener, Bool) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn DOMEventTarget::on_add_event_listener_listener(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSString, DOMEventListener, Bool) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -7729,6 +7731,7 @@ pub fn DOMNodeFilter::equal(Self, Self) -> Bool
 pub fn DOMNodeFilter::from_object(@Objc2Runtime.Object) -> Self
 pub fn DOMNodeFilter::hash(Self) -> Int32
 pub fn DOMNodeFilter::hash_combine(Self, Hasher) -> Unit
+pub fn DOMNodeFilter::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn DOMNodeFilter::not_equal(Self, Self) -> Bool
 pub fn DOMNodeFilter::on_accept_node(@Objc2Runtime.ClassDecl, (Self, DOMNode) -> Int32) -> @Objc2Runtime.ClassDecl
 pub fn DOMNodeFilter::output(Self, &Logger) -> Unit
@@ -8767,6 +8770,7 @@ pub fn DOMXPathNSResolver::equal(Self, Self) -> Bool
 pub fn DOMXPathNSResolver::from_object(@Objc2Runtime.Object) -> Self
 pub fn DOMXPathNSResolver::hash(Self) -> Int32
 pub fn DOMXPathNSResolver::hash_combine(Self, Hasher) -> Unit
+pub fn DOMXPathNSResolver::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn[S : @Foundation.ToNSString] DOMXPathNSResolver::lookup_namespace_uri(Self, S) -> String?
 pub fn DOMXPathNSResolver::not_equal(Self, Self) -> Bool
 pub fn DOMXPathNSResolver::on_lookup_namespace_uri(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSString) -> @Foundation.NSString?) -> @Objc2Runtime.ClassDecl
@@ -9511,6 +9515,7 @@ pub fn WKDownloadDelegate::equal(Self, Self) -> Bool
 pub fn WKDownloadDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn WKDownloadDelegate::hash(Self) -> Int32
 pub fn WKDownloadDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn WKDownloadDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn WKDownloadDelegate::not_equal(Self, Self) -> Bool
 pub fn WKDownloadDelegate::on_decide_destination_using_response(@Objc2Runtime.ClassDecl, (Self, WKDownload, @Foundation.NSURLResponse, @Foundation.NSString, (@Foundation.NSURL?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn WKDownloadDelegate::on_decide_placeholder_policy(@Objc2Runtime.ClassDecl, (Self, WKDownload, (WKDownloadPlaceholderPolicy, @Foundation.NSURL?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -9954,6 +9959,7 @@ pub fn WKHTTPCookieStoreObserver::equal(Self, Self) -> Bool
 pub fn WKHTTPCookieStoreObserver::from_object(@Objc2Runtime.Object) -> Self
 pub fn WKHTTPCookieStoreObserver::hash(Self) -> Int32
 pub fn WKHTTPCookieStoreObserver::hash_combine(Self, Hasher) -> Unit
+pub fn WKHTTPCookieStoreObserver::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn WKHTTPCookieStoreObserver::not_equal(Self, Self) -> Bool
 pub fn WKHTTPCookieStoreObserver::on_cookies_did_change_in_cookie_store(@Objc2Runtime.ClassDecl, (Self, WKHTTPCookieStore) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn WKHTTPCookieStoreObserver::output(Self, &Logger) -> Unit
@@ -10048,6 +10054,7 @@ pub fn WKImmersiveEnvironmentDelegate::equal(Self, Self) -> Bool
 pub fn WKImmersiveEnvironmentDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn WKImmersiveEnvironmentDelegate::hash(Self) -> Int32
 pub fn WKImmersiveEnvironmentDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn WKImmersiveEnvironmentDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn WKImmersiveEnvironmentDelegate::not_equal(Self, Self) -> Bool
 pub fn WKImmersiveEnvironmentDelegate::on_dismiss_immersive_environment(@Objc2Runtime.ClassDecl, (Self, WKWebView, WKImmersiveEnvironment, () -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn WKImmersiveEnvironmentDelegate::on_present_immersive_environment(@Objc2Runtime.ClassDecl, (Self, WKWebView, WKImmersiveEnvironment, (@Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -10387,6 +10394,7 @@ pub fn WKNavigationDelegate::equal(Self, Self) -> Bool
 pub fn WKNavigationDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn WKNavigationDelegate::hash(Self) -> Int32
 pub fn WKNavigationDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn WKNavigationDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn WKNavigationDelegate::not_equal(Self, Self) -> Bool
 pub fn WKNavigationDelegate::on_authentication_challenge(@Objc2Runtime.ClassDecl, (Self, WKWebView, @Foundation.NSURLAuthenticationChallenge, (Bool) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn WKNavigationDelegate::on_decide_policy_for_navigation_action(@Objc2Runtime.ClassDecl, (Self, WKWebView, WKNavigationAction, (WKNavigationActionPolicy) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -10784,6 +10792,7 @@ pub fn WKPreviewActionItem::from_object(@Objc2Runtime.Object) -> Self
 pub fn WKPreviewActionItem::hash(Self) -> Int32
 pub fn WKPreviewActionItem::hash_combine(Self, Hasher) -> Unit
 pub fn WKPreviewActionItem::identifier(Self) -> String?
+pub fn WKPreviewActionItem::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn WKPreviewActionItem::not_equal(Self, Self) -> Bool
 pub fn WKPreviewActionItem::on_identifier(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSString?) -> @Objc2Runtime.ClassDecl
 pub fn WKPreviewActionItem::output(Self, &Logger) -> Unit
@@ -10957,6 +10966,7 @@ pub fn WKScriptMessageHandler::equal(Self, Self) -> Bool
 pub fn WKScriptMessageHandler::from_object(@Objc2Runtime.Object) -> Self
 pub fn WKScriptMessageHandler::hash(Self) -> Int32
 pub fn WKScriptMessageHandler::hash_combine(Self, Hasher) -> Unit
+pub fn WKScriptMessageHandler::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn WKScriptMessageHandler::not_equal(Self, Self) -> Bool
 pub fn WKScriptMessageHandler::on_did_receive_script_message(@Objc2Runtime.ClassDecl, (Self, WKUserContentController, WKScriptMessage) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn WKScriptMessageHandler::output(Self, &Logger) -> Unit
@@ -10979,6 +10989,7 @@ pub fn WKScriptMessageHandlerWithReply::equal(Self, Self) -> Bool
 pub fn WKScriptMessageHandlerWithReply::from_object(@Objc2Runtime.Object) -> Self
 pub fn WKScriptMessageHandlerWithReply::hash(Self) -> Int32
 pub fn WKScriptMessageHandlerWithReply::hash_combine(Self, Hasher) -> Unit
+pub fn WKScriptMessageHandlerWithReply::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn WKScriptMessageHandlerWithReply::not_equal(Self, Self) -> Bool
 pub fn WKScriptMessageHandlerWithReply::on_did_receive_script_message(@Objc2Runtime.ClassDecl, (Self, WKUserContentController, WKScriptMessage, (@Foundation.NSObject?, @Foundation.NSString?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn WKScriptMessageHandlerWithReply::output(Self, &Logger) -> Unit
@@ -11150,6 +11161,7 @@ pub fn WKUIDelegate::equal(Self, Self) -> Bool
 pub fn WKUIDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn WKUIDelegate::hash(Self) -> Int32
 pub fn WKUIDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn WKUIDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn WKUIDelegate::not_equal(Self, Self) -> Bool
 pub fn WKUIDelegate::on_commit_previewing_view_controller(@Objc2Runtime.ClassDecl, (Self, WKWebView, @UIKit.UIViewController) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn WKUIDelegate::on_context_menu_configuration_for_element(@Objc2Runtime.ClassDecl, (Self, WKWebView, WKContextMenuElementInfo, (@UIKit.UIContextMenuConfiguration?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -11226,6 +11238,7 @@ pub fn WKURLSchemeHandler::equal(Self, Self) -> Bool
 pub fn WKURLSchemeHandler::from_object(@Objc2Runtime.Object) -> Self
 pub fn WKURLSchemeHandler::hash(Self) -> Int32
 pub fn WKURLSchemeHandler::hash_combine(Self, Hasher) -> Unit
+pub fn WKURLSchemeHandler::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn WKURLSchemeHandler::not_equal(Self, Self) -> Bool
 pub fn WKURLSchemeHandler::on_start_url_scheme_task(@Objc2Runtime.ClassDecl, (Self, WKWebView, WKURLSchemeTask) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn WKURLSchemeHandler::on_stop_url_scheme_task(@Objc2Runtime.ClassDecl, (Self, WKWebView, WKURLSchemeTask) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -11254,6 +11267,7 @@ pub fn WKURLSchemeTask::equal(Self, Self) -> Bool
 pub fn WKURLSchemeTask::from_object(@Objc2Runtime.Object) -> Self
 pub fn WKURLSchemeTask::hash(Self) -> Int32
 pub fn WKURLSchemeTask::hash_combine(Self, Hasher) -> Unit
+pub fn WKURLSchemeTask::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn WKURLSchemeTask::not_equal(Self, Self) -> Bool
 pub fn WKURLSchemeTask::on_did_fail_with_error(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSError) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn WKURLSchemeTask::on_did_finish(@Objc2Runtime.ClassDecl, (Self) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -12283,6 +12297,7 @@ pub fn WKWebExtensionControllerDelegate::equal(Self, Self) -> Bool
 pub fn WKWebExtensionControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn WKWebExtensionControllerDelegate::hash(Self) -> Int32
 pub fn WKWebExtensionControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn WKWebExtensionControllerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn WKWebExtensionControllerDelegate::not_equal(Self, Self) -> Bool
 pub fn WKWebExtensionControllerDelegate::on_connect_using_message_port(@Objc2Runtime.ClassDecl, (Self, WKWebExtensionController, WKWebExtensionMessagePort, WKWebExtensionContext, (@Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn WKWebExtensionControllerDelegate::on_did_update_action(@Objc2Runtime.ClassDecl, (Self, WKWebExtensionController, WKWebExtensionAction, WKWebExtensionContext) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -12784,6 +12799,7 @@ pub fn WKWebExtensionTab::go_forward_for_web_extension_context_raw(Self, WKWebEx
 pub fn WKWebExtensionTab::go_forward_for_web_extension_context_raw_available() -> Bool
 pub fn WKWebExtensionTab::hash(Self) -> Int32
 pub fn WKWebExtensionTab::hash_combine(Self, Hasher) -> Unit
+pub fn WKWebExtensionTab::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn WKWebExtensionTab::index_in_window_for_web_extension_context(Self, WKWebExtensionContext) -> UInt64 raise @Objc2Runtime.CocoaError
 pub fn WKWebExtensionTab::index_in_window_for_web_extension_context_available() -> Bool
 pub fn WKWebExtensionTab::is_loading_complete_for_web_extension_context(Self, WKWebExtensionContext) -> Bool raise @Objc2Runtime.CocoaError
@@ -13034,6 +13050,7 @@ pub fn WKWebExtensionWindow::frame_for_web_extension_context_available() -> Bool
 pub fn WKWebExtensionWindow::from_object(@Objc2Runtime.Object) -> Self
 pub fn WKWebExtensionWindow::hash(Self) -> Int32
 pub fn WKWebExtensionWindow::hash_combine(Self, Hasher) -> Unit
+pub fn WKWebExtensionWindow::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn WKWebExtensionWindow::is_private_for_web_extension_context(Self, WKWebExtensionContext) -> Bool raise @Objc2Runtime.CocoaError
 pub fn WKWebExtensionWindow::is_private_for_web_extension_context_available() -> Bool
 pub fn WKWebExtensionWindow::not_equal(Self, Self) -> Bool
@@ -14080,6 +14097,7 @@ pub fn WebDocumentRepresentation::finished_loading_with_data_source(Self, WebDat
 pub fn WebDocumentRepresentation::from_object(@Objc2Runtime.Object) -> Self
 pub fn WebDocumentRepresentation::hash(Self) -> Int32
 pub fn WebDocumentRepresentation::hash_combine(Self, Hasher) -> Unit
+pub fn WebDocumentRepresentation::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn WebDocumentRepresentation::not_equal(Self, Self) -> Bool
 pub fn WebDocumentRepresentation::on_can_provide_document_source(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
 pub fn WebDocumentRepresentation::on_document_source(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSString?) -> @Objc2Runtime.ClassDecl
@@ -14111,6 +14129,7 @@ pub fn WebDocumentSearching::equal(Self, Self) -> Bool
 pub fn WebDocumentSearching::from_object(@Objc2Runtime.Object) -> Self
 pub fn WebDocumentSearching::hash(Self) -> Int32
 pub fn WebDocumentSearching::hash_combine(Self, Hasher) -> Unit
+pub fn WebDocumentSearching::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn WebDocumentSearching::not_equal(Self, Self) -> Bool
 pub fn WebDocumentSearching::on_search_for(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSString, Bool, Bool, Bool) -> Bool) -> @Objc2Runtime.ClassDecl
 pub fn WebDocumentSearching::output(Self, &Logger) -> Unit
@@ -14135,6 +14154,7 @@ pub fn WebDocumentText::equal(Self, Self) -> Bool
 pub fn WebDocumentText::from_object(@Objc2Runtime.Object) -> Self
 pub fn WebDocumentText::hash(Self) -> Int32
 pub fn WebDocumentText::hash_combine(Self, Hasher) -> Unit
+pub fn WebDocumentText::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn WebDocumentText::not_equal(Self, Self) -> Bool
 pub fn WebDocumentText::on_attributed_string(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSAttributedString?) -> @Objc2Runtime.ClassDecl
 pub fn WebDocumentText::on_deselect_all(@Objc2Runtime.ClassDecl, (Self) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -14168,6 +14188,7 @@ pub fn WebDocumentView::equal(Self, Self) -> Bool
 pub fn WebDocumentView::from_object(@Objc2Runtime.Object) -> Self
 pub fn WebDocumentView::hash(Self) -> Int32
 pub fn WebDocumentView::hash_combine(Self, Hasher) -> Unit
+pub fn WebDocumentView::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn WebDocumentView::layout(Self) -> Unit
 pub fn WebDocumentView::not_equal(Self, Self) -> Bool
 pub fn WebDocumentView::on_data_source_updated(@Objc2Runtime.ClassDecl, (Self, WebDataSource) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -14256,6 +14277,7 @@ pub fn WebDownloadDelegate::equal(Self, Self) -> Bool
 pub fn WebDownloadDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn WebDownloadDelegate::hash(Self) -> Int32
 pub fn WebDownloadDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn WebDownloadDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn WebDownloadDelegate::not_equal(Self, Self) -> Bool
 pub fn WebDownloadDelegate::on_download_window_for_authentication_sheet(@Objc2Runtime.ClassDecl, (Self, WebDownload) -> @AppKit.NSWindow?) -> @Objc2Runtime.ClassDecl
 pub fn WebDownloadDelegate::output(Self, &Logger) -> Unit
@@ -14294,6 +14316,7 @@ pub fn WebEditingDelegate::equal(Self, Self) -> Bool
 pub fn WebEditingDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn WebEditingDelegate::hash(Self) -> Int32
 pub fn WebEditingDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn WebEditingDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn WebEditingDelegate::not_equal(Self, Self) -> Bool
 pub fn WebEditingDelegate::on_do_command_by_selector(@Objc2Runtime.ClassDecl, (Self, WebView, @Objc2Runtime.Sel) -> Bool) -> @Objc2Runtime.ClassDecl
 pub fn WebEditingDelegate::on_should_apply_style(@Objc2Runtime.ClassDecl, (Self, WebView, DOMCSSStyleDeclaration, DOMRange) -> Bool) -> @Objc2Runtime.ClassDecl
@@ -14415,6 +14438,7 @@ pub fn WebFrameLoadDelegate::equal(Self, Self) -> Bool
 pub fn WebFrameLoadDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn WebFrameLoadDelegate::hash(Self) -> Int32
 pub fn WebFrameLoadDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn WebFrameLoadDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn WebFrameLoadDelegate::not_equal(Self, Self) -> Bool
 pub fn WebFrameLoadDelegate::on_did_cancel_client_redirect_for_frame(@Objc2Runtime.ClassDecl, (Self, WebView, WebFrame) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn WebFrameLoadDelegate::on_did_change_location_within_page_for_frame(@Objc2Runtime.ClassDecl, (Self, WebView, WebFrame) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -14688,6 +14712,7 @@ pub fn WebOpenPanelResultListener::equal(Self, Self) -> Bool
 pub fn WebOpenPanelResultListener::from_object(@Objc2Runtime.Object) -> Self
 pub fn WebOpenPanelResultListener::hash(Self) -> Int32
 pub fn WebOpenPanelResultListener::hash_combine(Self, Hasher) -> Unit
+pub fn WebOpenPanelResultListener::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn WebOpenPanelResultListener::not_equal(Self, Self) -> Bool
 pub fn WebOpenPanelResultListener::on_cancel(@Objc2Runtime.ClassDecl, (Self) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn WebOpenPanelResultListener::on_choose_filename(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSString) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -14711,6 +14736,7 @@ pub fn WebPlugInViewFactory::equal(Self, Self) -> Bool
 pub fn WebPlugInViewFactory::from_object(@Objc2Runtime.Object) -> Self
 pub fn WebPlugInViewFactory::hash(Self) -> Int32
 pub fn WebPlugInViewFactory::hash_combine(Self, Hasher) -> Unit
+pub fn WebPlugInViewFactory::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn WebPlugInViewFactory::not_equal(Self, Self) -> Bool
 pub fn WebPlugInViewFactory::output(Self, &Logger) -> Unit
 pub fn WebPlugInViewFactory::plug_in_view_with_arguments(@Foundation.NSDictionary) -> @AppKit.NSView?
@@ -14734,6 +14760,7 @@ pub fn WebPolicyDecisionListener::from_object(@Objc2Runtime.Object) -> Self
 pub fn WebPolicyDecisionListener::hash(Self) -> Int32
 pub fn WebPolicyDecisionListener::hash_combine(Self, Hasher) -> Unit
 pub fn WebPolicyDecisionListener::ignore(Self) -> Unit
+pub fn WebPolicyDecisionListener::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn WebPolicyDecisionListener::not_equal(Self, Self) -> Bool
 pub fn WebPolicyDecisionListener::on_download(@Objc2Runtime.ClassDecl, (Self) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn WebPolicyDecisionListener::on_ignore(@Objc2Runtime.ClassDecl, (Self) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -14758,6 +14785,7 @@ pub fn WebPolicyDelegate::equal(Self, Self) -> Bool
 pub fn WebPolicyDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn WebPolicyDelegate::hash(Self) -> Int32
 pub fn WebPolicyDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn WebPolicyDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn WebPolicyDelegate::not_equal(Self, Self) -> Bool
 pub fn WebPolicyDelegate::on_decide_policy_for_mime_type(@Objc2Runtime.ClassDecl, (Self, WebView, @Foundation.NSString, @Foundation.NSURLRequest, WebFrame, WebPolicyDecisionListener) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn WebPolicyDelegate::on_decide_policy_for_navigation_action(@Objc2Runtime.ClassDecl, (Self, WebView, @Foundation.NSDictionary, @Foundation.NSURLRequest, WebFrame, WebPolicyDecisionListener) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -14951,6 +14979,7 @@ pub fn WebResourceLoadDelegate::equal(Self, Self) -> Bool
 pub fn WebResourceLoadDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn WebResourceLoadDelegate::hash(Self) -> Int32
 pub fn WebResourceLoadDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn WebResourceLoadDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn WebResourceLoadDelegate::not_equal(Self, Self) -> Bool
 pub fn WebResourceLoadDelegate::on_identifier_for_initial_request(@Objc2Runtime.ClassDecl, (Self, WebView, @Foundation.NSURLRequest, WebDataSource) -> @Foundation.NSObject?) -> @Objc2Runtime.ClassDecl
 pub fn WebResourceLoadDelegate::on_plug_in_failed_with_error(@Objc2Runtime.ClassDecl, (Self, WebView, @Foundation.NSError, WebDataSource) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -15047,6 +15076,7 @@ pub fn WebUIDelegate::equal(Self, Self) -> Bool
 pub fn WebUIDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn WebUIDelegate::hash(Self) -> Int32
 pub fn WebUIDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn WebUIDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn WebUIDelegate::not_equal(Self, Self) -> Bool
 pub fn WebUIDelegate::on_context_menu_items_for_element(@Objc2Runtime.ClassDecl, (Self, WebView, @Foundation.NSDictionary, @Foundation.NSArray) -> @Foundation.NSArray?) -> @Objc2Runtime.ClassDecl
 pub fn WebUIDelegate::on_create_web_view_modal_dialog_with_request(@Objc2Runtime.ClassDecl, (Self, WebView, @Foundation.NSURLRequest) -> WebView?) -> @Objc2Runtime.ClassDecl

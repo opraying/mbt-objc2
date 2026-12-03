@@ -403,6 +403,7 @@ pub fn QLPreviewControllerDataSource::equal(Self, Self) -> Bool
 pub fn QLPreviewControllerDataSource::from_object(@Objc2Runtime.Object) -> Self
 pub fn QLPreviewControllerDataSource::hash(Self) -> Int32
 pub fn QLPreviewControllerDataSource::hash_combine(Self, Hasher) -> Unit
+pub fn QLPreviewControllerDataSource::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn QLPreviewControllerDataSource::not_equal(Self, Self) -> Bool
 pub fn QLPreviewControllerDataSource::number_of_preview_items_in_preview_controller(Self, QLPreviewController) -> Int64
 pub fn QLPreviewControllerDataSource::on_number_of_preview_items_in_preview_controller(@Objc2Runtime.ClassDecl, (Self, QLPreviewController) -> Int64) -> @Objc2Runtime.ClassDecl
@@ -427,6 +428,7 @@ pub fn QLPreviewControllerDelegate::equal(Self, Self) -> Bool
 pub fn QLPreviewControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn QLPreviewControllerDelegate::hash(Self) -> Int32
 pub fn QLPreviewControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn QLPreviewControllerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn QLPreviewControllerDelegate::not_equal(Self, Self) -> Bool
 pub fn QLPreviewControllerDelegate::on_did_save_edited_copy_of_preview_item(@Objc2Runtime.ClassDecl, (Self, QLPreviewController, QLPreviewItem, @Foundation.NSURL) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn QLPreviewControllerDelegate::on_did_update_contents_of_preview_item(@Objc2Runtime.ClassDecl, (Self, QLPreviewController, QLPreviewItem) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -465,6 +467,7 @@ pub fn QLPreviewItem::equal(Self, Self) -> Bool
 pub fn QLPreviewItem::from_object(@Objc2Runtime.Object) -> Self
 pub fn QLPreviewItem::hash(Self) -> Int32
 pub fn QLPreviewItem::hash_combine(Self, Hasher) -> Unit
+pub fn QLPreviewItem::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn QLPreviewItem::not_equal(Self, Self) -> Bool
 pub fn QLPreviewItem::on_preview_item_title(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSString?) -> @Objc2Runtime.ClassDecl
 pub fn QLPreviewItem::on_preview_item_url(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSURL?) -> @Objc2Runtime.ClassDecl
@@ -828,6 +831,7 @@ pub fn QLPreviewingController::equal(Self, Self) -> Bool
 pub fn QLPreviewingController::from_object(@Objc2Runtime.Object) -> Self
 pub fn QLPreviewingController::hash(Self) -> Int32
 pub fn QLPreviewingController::hash_combine(Self, Hasher) -> Unit
+pub fn QLPreviewingController::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn QLPreviewingController::not_equal(Self, Self) -> Bool
 pub fn QLPreviewingController::on_prepare_preview_of_file_at_url(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSURL, (@Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn QLPreviewingController::on_prepare_preview_of_searchable_item_with_identifier(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSString, @Foundation.NSString?, (@Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl

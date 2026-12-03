@@ -226,6 +226,7 @@ pub fn PKCanvasViewDelegate::equal(Self, Self) -> Bool
 pub fn PKCanvasViewDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn PKCanvasViewDelegate::hash(Self) -> Int32
 pub fn PKCanvasViewDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn PKCanvasViewDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn PKCanvasViewDelegate::not_equal(Self, Self) -> Bool
 pub fn PKCanvasViewDelegate::on_canvas_view_did_begin_using_tool(@Objc2Runtime.ClassDecl, (Self, PKCanvasView) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn PKCanvasViewDelegate::on_canvas_view_did_end_using_tool(@Objc2Runtime.ClassDecl, (Self, PKCanvasView) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -1501,6 +1502,7 @@ pub fn PKToolPickerDelegate::equal(Self, Self) -> Bool
 pub fn PKToolPickerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn PKToolPickerDelegate::hash(Self) -> Int32
 pub fn PKToolPickerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn PKToolPickerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn PKToolPickerDelegate::not_equal(Self, Self) -> Bool
 pub fn PKToolPickerDelegate::on_tool_picker_will_dismiss(@Objc2Runtime.ClassDecl, (Self, PKToolPicker) -> Bool) -> @Objc2Runtime.ClassDecl
 pub fn PKToolPickerDelegate::output(Self, &Logger) -> Unit
@@ -1858,6 +1860,7 @@ pub fn PKToolPickerObserver::equal(Self, Self) -> Bool
 pub fn PKToolPickerObserver::from_object(@Objc2Runtime.Object) -> Self
 pub fn PKToolPickerObserver::hash(Self) -> Int32
 pub fn PKToolPickerObserver::hash_combine(Self, Hasher) -> Unit
+pub fn PKToolPickerObserver::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn PKToolPickerObserver::not_equal(Self, Self) -> Bool
 pub fn PKToolPickerObserver::on_tool_picker_frames_obscured_did_change(@Objc2Runtime.ClassDecl, (Self, PKToolPicker) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn PKToolPickerObserver::on_tool_picker_is_ruler_active_did_change(@Objc2Runtime.ClassDecl, (Self, PKToolPicker) -> Unit) -> @Objc2Runtime.ClassDecl

@@ -89,6 +89,7 @@ pub fn AUCustomViewPersistentData::equal(Self, Self) -> Bool
 pub fn AUCustomViewPersistentData::from_object(@Objc2Runtime.Object) -> Self
 pub fn AUCustomViewPersistentData::hash(Self) -> Int32
 pub fn AUCustomViewPersistentData::hash_combine(Self, Hasher) -> Unit
+pub fn AUCustomViewPersistentData::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn AUCustomViewPersistentData::not_equal(Self, Self) -> Bool
 pub fn AUCustomViewPersistentData::on_custom_view_persistent_data(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSDictionary?) -> @Objc2Runtime.ClassDecl
 pub fn AUCustomViewPersistentData::on_set_custom_view_persistent_data(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSDictionary?) -> Unit) -> @Objc2Runtime.ClassDecl

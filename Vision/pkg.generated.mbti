@@ -2716,6 +2716,7 @@ pub fn VNFaceObservationAccepting::equal(Self, Self) -> Bool
 pub fn VNFaceObservationAccepting::from_object(@Objc2Runtime.Object) -> Self
 pub fn VNFaceObservationAccepting::hash(Self) -> Int32
 pub fn VNFaceObservationAccepting::hash_combine(Self, Hasher) -> Unit
+pub fn VNFaceObservationAccepting::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn VNFaceObservationAccepting::input_face_observations(Self) -> @Foundation.NSArrayOf[VNFaceObservation]?
 pub fn VNFaceObservationAccepting::not_equal(Self, Self) -> Bool
 pub fn VNFaceObservationAccepting::on_input_face_observations(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSArray?) -> @Objc2Runtime.ClassDecl
@@ -5450,6 +5451,7 @@ pub fn VNRequestProgressProviding::equal(Self, Self) -> Bool
 pub fn VNRequestProgressProviding::from_object(@Objc2Runtime.Object) -> Self
 pub fn VNRequestProgressProviding::hash(Self) -> Int32
 pub fn VNRequestProgressProviding::hash_combine(Self, Hasher) -> Unit
+pub fn VNRequestProgressProviding::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn VNRequestProgressProviding::indeterminate(Self) -> Bool
 pub fn VNRequestProgressProviding::not_equal(Self, Self) -> Bool
 pub fn VNRequestProgressProviding::on_indeterminate(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
@@ -5476,6 +5478,7 @@ pub fn VNRequestRevisionProviding::equal(Self, Self) -> Bool
 pub fn VNRequestRevisionProviding::from_object(@Objc2Runtime.Object) -> Self
 pub fn VNRequestRevisionProviding::hash(Self) -> Int32
 pub fn VNRequestRevisionProviding::hash_combine(Self, Hasher) -> Unit
+pub fn VNRequestRevisionProviding::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn VNRequestRevisionProviding::not_equal(Self, Self) -> Bool
 pub fn VNRequestRevisionProviding::on_request_revision(@Objc2Runtime.ClassDecl, (Self) -> UInt64) -> @Objc2Runtime.ClassDecl
 pub fn VNRequestRevisionProviding::output(Self, &Logger) -> Unit

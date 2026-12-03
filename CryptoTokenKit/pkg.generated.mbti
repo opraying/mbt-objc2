@@ -945,6 +945,7 @@ pub fn TKSmartCardTokenDriverDelegate::equal(Self, Self) -> Bool
 pub fn TKSmartCardTokenDriverDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn TKSmartCardTokenDriverDelegate::hash(Self) -> Int32
 pub fn TKSmartCardTokenDriverDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn TKSmartCardTokenDriverDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn TKSmartCardTokenDriverDelegate::not_equal(Self, Self) -> Bool
 pub fn TKSmartCardTokenDriverDelegate::on_create_token_for_smart_card(@Objc2Runtime.ClassDecl, (Self, TKSmartCardTokenDriver, TKSmartCard, @Foundation.NSData?, @Objc2Runtime.Ptr) -> TKSmartCardToken?) -> @Objc2Runtime.ClassDecl
 pub fn TKSmartCardTokenDriverDelegate::output(Self, &Logger) -> Unit
@@ -1163,6 +1164,7 @@ pub fn TKSmartCardUserInteractionDelegate::equal(Self, Self) -> Bool
 pub fn TKSmartCardUserInteractionDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn TKSmartCardUserInteractionDelegate::hash(Self) -> Int32
 pub fn TKSmartCardUserInteractionDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn TKSmartCardUserInteractionDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn TKSmartCardUserInteractionDelegate::invalid_character_entered_in_user_interaction(Self, TKSmartCardUserInteraction) -> Unit
 pub fn TKSmartCardUserInteractionDelegate::new_pin_confirmation_requested_in_user_interaction(Self, TKSmartCardUserInteraction) -> Unit
 pub fn TKSmartCardUserInteractionDelegate::new_pin_requested_in_user_interaction(Self, TKSmartCardUserInteraction) -> Unit
@@ -1569,6 +1571,7 @@ pub fn TKTokenDelegate::equal(Self, Self) -> Bool
 pub fn TKTokenDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn TKTokenDelegate::hash(Self) -> Int32
 pub fn TKTokenDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn TKTokenDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn TKTokenDelegate::not_equal(Self, Self) -> Bool
 pub fn TKTokenDelegate::on_create_session_with_error(@Objc2Runtime.ClassDecl, (Self, TKToken, @Objc2Runtime.Ptr) -> TKTokenSession?) -> @Objc2Runtime.ClassDecl
 pub fn TKTokenDelegate::on_terminate_session(@Objc2Runtime.ClassDecl, (Self, TKToken, TKTokenSession) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -1694,6 +1697,7 @@ pub fn TKTokenDriverDelegate::equal(Self, Self) -> Bool
 pub fn TKTokenDriverDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn TKTokenDriverDelegate::hash(Self) -> Int32
 pub fn TKTokenDriverDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn TKTokenDriverDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn TKTokenDriverDelegate::not_equal(Self, Self) -> Bool
 pub fn TKTokenDriverDelegate::on_terminate_token(@Objc2Runtime.ClassDecl, (Self, TKTokenDriver, TKToken) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn TKTokenDriverDelegate::on_token_for_configuration(@Objc2Runtime.ClassDecl, (Self, TKTokenDriver, TKTokenConfiguration, @Objc2Runtime.Ptr) -> TKToken?) -> @Objc2Runtime.ClassDecl
@@ -2175,6 +2179,7 @@ pub fn TKTokenSessionDelegate::equal(Self, Self) -> Bool
 pub fn TKTokenSessionDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn TKTokenSessionDelegate::hash(Self) -> Int32
 pub fn TKTokenSessionDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn TKTokenSessionDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn TKTokenSessionDelegate::not_equal(Self, Self) -> Bool
 pub fn TKTokenSessionDelegate::on_begin_auth_for_operation(@Objc2Runtime.ClassDecl, (Self, TKTokenSession, TKTokenOperation, @Foundation.NSObject, @Objc2Runtime.Ptr) -> TKTokenAuthOperation?) -> @Objc2Runtime.ClassDecl
 pub fn TKTokenSessionDelegate::on_decrypt_data(@Objc2Runtime.ClassDecl, (Self, TKTokenSession, @Foundation.NSData, @Foundation.NSObject, TKTokenKeyAlgorithm, @Objc2Runtime.Ptr) -> @Foundation.NSData?) -> @Objc2Runtime.ClassDecl

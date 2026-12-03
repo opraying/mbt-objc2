@@ -709,3 +709,32 @@ test "CocoaError::posix wraps POSIX errno in NSPOSIXErrorDomain" {
   assert_eq(e_plain.code(), 17L)
   assert_true(e_plain.message().length() > 0)
 }
+
+///|
+test "object_responds_to_selector, object_class, and static global block_noop_*" {
+  let s = @Objc2Runtime.nsstring_from_string("hello")
+  let len_sel = @Objc2Runtime.sel_register(b"length")
+  let missing_sel = @Objc2Runtime.sel_register(b"nonExistentObjc2ProbeSel:")
+  assert_true(@Objc2Runtime.object_responds_to_selector(s, len_sel))
+  assert_false(@Objc2Runtime.object_responds_to_selector(s, missing_sel))
+  let cls = @Objc2Runtime.object_class(s).unwrap()
+  assert_true(cls.name_str().length() > 0)
+  assert_true(@Objc2Runtime.object_is_kind_of(s, cls))
+
+  // Static _NSConcreteGlobalBlock no-op blocks: callable, copyable without heap churn,
+  // and carry valid signatures.
+  let bv = @Objc2Runtime.block_noop_void()
+  let bi = @Objc2Runtime.block_noop_id()
+  let bb = @Objc2Runtime.block_noop_bool()
+  let bbi = @Objc2Runtime.block_noop_bool_id()
+  @Objc2Runtime.block_call_void(bv)
+  @Objc2Runtime.block_call_id(bi, Some(s))
+  @Objc2Runtime.block_call_bool(bb, true)
+  @Objc2Runtime.block_call_bool_id(bbi, true, Some(s))
+  for _ in 0..<1000 {
+    let copied = @Objc2Runtime.block_copy(bv).unwrap()
+    assert_true(
+      @Objc2Runtime.block_as_object(copied) == @Objc2Runtime.block_as_object(bv),
+    )
+  }
+}

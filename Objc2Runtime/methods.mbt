@@ -1190,6 +1190,61 @@ pub fn Methods::install(self : Methods, cls : Class) -> Bool {
 }
 
 ///|
+fn[S] collect_slot_sigs(
+  out : Array[String],
+  slots : Array[S],
+  sel_of : (S) -> Sel,
+  types_of : (S) -> Bytes,
+) -> Unit {
+  for s in slots {
+    let name = encoding_text(sel_of(s).name())
+    let enc = encoding_text(types_of(s))
+    out.push("\{name}=\{enc}")
+  }
+}
+
+///|
+/// Deterministic sorted fingerprint of every selector and `@encode` registered
+/// in this method table (used by `ClassDecl::anonymous` to reuse one canonical
+/// Objective-C class per exact method set).
+pub fn Methods::signature_key(self : Methods) -> String {
+  let parts : Array[String] = []
+  collect_slot_sigs(parts, self.v0, fn(s) { s.sel }, fn(s) { s.types })
+  collect_slot_sigs(parts, self.v_id, fn(s) { s.sel }, fn(s) { s.types })
+  collect_slot_sigs(parts, self.v_id_id, fn(s) { s.sel }, fn(s) { s.types })
+  collect_slot_sigs(parts, self.v_id_id_id, fn(s) { s.sel }, fn(s) { s.types })
+  collect_slot_sigs(parts, self.v_id_i64, fn(s) { s.sel }, fn(s) { s.types })
+  collect_slot_sigs(parts, self.v_id_id_i64, fn(s) { s.sel }, fn(s) { s.types })
+  collect_slot_sigs(parts, self.v_id_id_id_i64, fn(s) { s.sel }, fn(s) {
+    s.types
+  })
+  collect_slot_sigs(parts, self.v_id_f64, fn(s) { s.sel }, fn(s) { s.types })
+  collect_slot_sigs(parts, self.v_rect, fn(s) { s.sel }, fn(s) { s.types })
+  collect_slot_sigs(parts, self.v_id_rect, fn(s) { s.sel }, fn(s) { s.types })
+  collect_slot_sigs(parts, self.b0, fn(s) { s.sel }, fn(s) { s.types })
+  collect_slot_sigs(parts, self.b_id, fn(s) { s.sel }, fn(s) { s.types })
+  collect_slot_sigs(parts, self.b_id_id, fn(s) { s.sel }, fn(s) { s.types })
+  collect_slot_sigs(parts, self.i0, fn(s) { s.sel }, fn(s) { s.types })
+  collect_slot_sigs(parts, self.i_id, fn(s) { s.sel }, fn(s) { s.types })
+  collect_slot_sigs(parts, self.i_id_id, fn(s) { s.sel }, fn(s) { s.types })
+  collect_slot_sigs(parts, self.i_id_i64, fn(s) { s.sel }, fn(s) { s.types })
+  collect_slot_sigs(parts, self.i_id_id_i64, fn(s) { s.sel }, fn(s) { s.types })
+  collect_slot_sigs(parts, self.n0, fn(s) { s.sel }, fn(s) { s.types })
+  collect_slot_sigs(parts, self.n_id, fn(s) { s.sel }, fn(s) { s.types })
+  collect_slot_sigs(parts, self.n_id_i64, fn(s) { s.sel }, fn(s) { s.types })
+  collect_slot_sigs(parts, self.d_id_i64, fn(s) { s.sel }, fn(s) { s.types })
+  collect_slot_sigs(parts, self.v_size, fn(s) { s.sel }, fn(s) { s.types })
+  collect_slot_sigs(parts, self.v_id_size, fn(s) { s.sel }, fn(s) { s.types })
+  for s in self.inv {
+    let name = encoding_text(s.sel.name())
+    let enc = encoding_text(s.types)
+    parts.push("inv:\{name}=\{enc}")
+  }
+  parts.sort()
+  parts.join(";")
+}
+
+///|
 #borrow(cls, sel, types)
 extern "C" fn objc2_class_add_forwarded(
   cls : Class,

@@ -335,6 +335,7 @@ pub fn CAAction::equal(Self, Self) -> Bool
 pub fn CAAction::from_object(@Objc2Runtime.Object) -> Self
 pub fn CAAction::hash(Self) -> Int32
 pub fn CAAction::hash_combine(Self, Hasher) -> Unit
+pub fn CAAction::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn CAAction::not_equal(Self, Self) -> Bool
 pub fn CAAction::on_run_action_for_key(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSString, @Foundation.NSObject, @Foundation.NSDictionary?) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn CAAction::output(Self, &Logger) -> Unit
@@ -422,6 +423,7 @@ pub fn CAAnimationDelegate::equal(Self, Self) -> Bool
 pub fn CAAnimationDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn CAAnimationDelegate::hash(Self) -> Int32
 pub fn CAAnimationDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn CAAnimationDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn CAAnimationDelegate::not_equal(Self, Self) -> Bool
 pub fn CAAnimationDelegate::on_animation_did_start(@Objc2Runtime.ClassDecl, (Self, CAAnimation) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn CAAnimationDelegate::on_animation_did_stop(@Objc2Runtime.ClassDecl, (Self, CAAnimation, Bool) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -1656,6 +1658,7 @@ pub fn CALayer::size(Self) -> (Double, Double)
 pub fn CALayer::static_class() -> @Objc2Runtime.Class?
 pub fn CALayer::style(Self) -> @Foundation.NSDictionary?
 pub fn CALayer::subclass(String) -> @Objc2Runtime.ClassDecl
+pub fn CALayer::subclass_anonymous() -> @Objc2Runtime.ClassDecl
 pub fn CALayer::sublayer_list(Self) -> Array[Self]
 pub fn CALayer::sublayer_transform(Self) -> CATransform3D
 pub fn CALayer::sublayers(Self) -> @Foundation.NSArrayOf[Self]?
@@ -1692,6 +1695,7 @@ pub fn CALayerDelegate::equal(Self, Self) -> Bool
 pub fn CALayerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn CALayerDelegate::hash(Self) -> Int32
 pub fn CALayerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn CALayerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn CALayerDelegate::layer_will_draw(Self, CALayer) -> Unit
 pub fn CALayerDelegate::layout_sublayers_of_layer(Self, CALayer) -> Unit
 pub fn CALayerDelegate::not_equal(Self, Self) -> Bool
@@ -1719,6 +1723,7 @@ pub fn CALayoutManager::equal(Self, Self) -> Bool
 pub fn CALayoutManager::from_object(@Objc2Runtime.Object) -> Self
 pub fn CALayoutManager::hash(Self) -> Int32
 pub fn CALayoutManager::hash_combine(Self, Hasher) -> Unit
+pub fn CALayoutManager::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn CALayoutManager::invalidate_layout_of_layer(Self, CALayer) -> Unit
 pub fn CALayoutManager::layout_sublayers_of_layer(Self, CALayer) -> Unit
 pub fn CALayoutManager::not_equal(Self, Self) -> Bool
@@ -1749,6 +1754,7 @@ pub fn CAMediaTiming::fill_mode(Self) -> String
 pub fn CAMediaTiming::from_object(@Objc2Runtime.Object) -> Self
 pub fn CAMediaTiming::hash(Self) -> Int32
 pub fn CAMediaTiming::hash_combine(Self, Hasher) -> Unit
+pub fn CAMediaTiming::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn CAMediaTiming::not_equal(Self, Self) -> Bool
 pub fn CAMediaTiming::on_autoreverses(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
 pub fn CAMediaTiming::on_begin_time(@Objc2Runtime.ClassDecl, (Self) -> Double) -> @Objc2Runtime.ClassDecl
@@ -1913,6 +1919,7 @@ pub fn CAMetalDisplayLinkDelegate::equal(Self, Self) -> Bool
 pub fn CAMetalDisplayLinkDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn CAMetalDisplayLinkDelegate::hash(Self) -> Int32
 pub fn CAMetalDisplayLinkDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn CAMetalDisplayLinkDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn CAMetalDisplayLinkDelegate::metal_display_link(Self, CAMetalDisplayLink, needs_update~ : CAMetalDisplayLinkUpdate) -> Unit
 pub fn CAMetalDisplayLinkDelegate::not_equal(Self, Self) -> Bool
 pub fn CAMetalDisplayLinkDelegate::on_needs_update(@Objc2Runtime.ClassDecl, (Self, CAMetalDisplayLink, CAMetalDisplayLinkUpdate) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -1987,6 +1994,7 @@ pub fn CAMetalDrawable::equal(Self, Self) -> Bool
 pub fn CAMetalDrawable::from_object(@Objc2Runtime.Object) -> Self
 pub fn CAMetalDrawable::hash(Self) -> Int32
 pub fn CAMetalDrawable::hash_combine(Self, Hasher) -> Unit
+pub fn CAMetalDrawable::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn CAMetalDrawable::layer(Self) -> CAMetalLayer
 pub fn CAMetalDrawable::not_equal(Self, Self) -> Bool
 pub fn CAMetalDrawable::on_layer(@Objc2Runtime.ClassDecl, (Self) -> CAMetalLayer?) -> @Objc2Runtime.ClassDecl

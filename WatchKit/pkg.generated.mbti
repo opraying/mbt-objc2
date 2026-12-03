@@ -636,6 +636,7 @@ pub fn WKApplicationDelegate::handle_user_activity(Self, user_info? : @Foundatio
 pub fn WKApplicationDelegate::handle_workout_configuration(Self, @HealthKit.HKWorkoutConfiguration) -> Unit
 pub fn WKApplicationDelegate::hash(Self) -> Int32
 pub fn WKApplicationDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn WKApplicationDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn WKApplicationDelegate::not_equal(Self, Self) -> Bool
 pub fn WKApplicationDelegate::on_application_did_become_active(@Objc2Runtime.ClassDecl, (Self) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn WKApplicationDelegate::on_application_did_enter_background(@Objc2Runtime.ClassDecl, (Self) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -1102,6 +1103,7 @@ pub fn WKCrownDelegate::equal(Self, Self) -> Bool
 pub fn WKCrownDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn WKCrownDelegate::hash(Self) -> Int32
 pub fn WKCrownDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn WKCrownDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn WKCrownDelegate::not_equal(Self, Self) -> Bool
 pub fn WKCrownDelegate::on_crown_did_become_idle(@Objc2Runtime.ClassDecl, (Self, WKCrownSequencer?) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn WKCrownDelegate::on_crown_did_rotate(@Objc2Runtime.ClassDecl, (Self, WKCrownSequencer?, Double) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -1263,6 +1265,7 @@ pub fn WKExtendedRuntimeSessionDelegate::extended_runtime_session_will_expire(Se
 pub fn WKExtendedRuntimeSessionDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn WKExtendedRuntimeSessionDelegate::hash(Self) -> Int32
 pub fn WKExtendedRuntimeSessionDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn WKExtendedRuntimeSessionDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn WKExtendedRuntimeSessionDelegate::not_equal(Self, Self) -> Bool
 pub fn WKExtendedRuntimeSessionDelegate::on_did_invalidate_with_reason(@Objc2Runtime.ClassDecl, (Self, WKExtendedRuntimeSession, WKExtendedRuntimeSessionInvalidationReason, @Foundation.NSError?) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn WKExtendedRuntimeSessionDelegate::on_extended_runtime_session_did_start(@Objc2Runtime.ClassDecl, (Self, WKExtendedRuntimeSession) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -1458,6 +1461,7 @@ pub fn WKExtensionDelegate::handle_user_activity(Self, user_info? : @Foundation.
 pub fn WKExtensionDelegate::handle_workout_configuration(Self, @HealthKit.HKWorkoutConfiguration) -> Unit
 pub fn WKExtensionDelegate::hash(Self) -> Int32
 pub fn WKExtensionDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn WKExtensionDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn WKExtensionDelegate::not_equal(Self, Self) -> Bool
 pub fn WKExtensionDelegate::on_application_did_become_active(@Objc2Runtime.ClassDecl, (Self) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn WKExtensionDelegate::on_application_did_enter_background(@Objc2Runtime.ClassDecl, (Self) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -1668,6 +1672,7 @@ pub fn WKImageAnimatable::equal(Self, Self) -> Bool
 pub fn WKImageAnimatable::from_object(@Objc2Runtime.Object) -> Self
 pub fn WKImageAnimatable::hash(Self) -> Int32
 pub fn WKImageAnimatable::hash_combine(Self, Hasher) -> Unit
+pub fn WKImageAnimatable::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn WKImageAnimatable::not_equal(Self, Self) -> Bool
 pub fn WKImageAnimatable::on_start_animating(@Objc2Runtime.ClassDecl, (Self) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn WKImageAnimatable::on_start_animating_with_images_in_range(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSRange, Double, Int64) -> Unit) -> @Objc2Runtime.ClassDecl

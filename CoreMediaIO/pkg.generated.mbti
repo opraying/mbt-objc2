@@ -988,6 +988,7 @@ pub fn CMIOExtensionDeviceSource::equal(Self, Self) -> Bool
 pub fn CMIOExtensionDeviceSource::from_object(@Objc2Runtime.Object) -> Self
 pub fn CMIOExtensionDeviceSource::hash(Self) -> Int32
 pub fn CMIOExtensionDeviceSource::hash_combine(Self, Hasher) -> Unit
+pub fn CMIOExtensionDeviceSource::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn CMIOExtensionDeviceSource::not_equal(Self, Self) -> Bool
 pub fn CMIOExtensionDeviceSource::on_available_properties(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSSet?) -> @Objc2Runtime.ClassDecl
 pub fn CMIOExtensionDeviceSource::on_device_properties_for_properties(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSSet, @Objc2Runtime.Ptr) -> CMIOExtensionDeviceProperties?) -> @Objc2Runtime.ClassDecl
@@ -1243,6 +1244,7 @@ pub fn CMIOExtensionProviderSource::equal(Self, Self) -> Bool
 pub fn CMIOExtensionProviderSource::from_object(@Objc2Runtime.Object) -> Self
 pub fn CMIOExtensionProviderSource::hash(Self) -> Int32
 pub fn CMIOExtensionProviderSource::hash_combine(Self, Hasher) -> Unit
+pub fn CMIOExtensionProviderSource::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn CMIOExtensionProviderSource::not_equal(Self, Self) -> Bool
 pub fn CMIOExtensionProviderSource::on_available_properties(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSSet?) -> @Objc2Runtime.ClassDecl
 pub fn CMIOExtensionProviderSource::on_connect_client(@Objc2Runtime.ClassDecl, (Self, CMIOExtensionClient, @Objc2Runtime.Ptr) -> Bool) -> @Objc2Runtime.ClassDecl
@@ -1617,6 +1619,7 @@ pub fn CMIOExtensionStreamSource::formats(Self) -> @Foundation.NSArrayOf[CMIOExt
 pub fn CMIOExtensionStreamSource::from_object(@Objc2Runtime.Object) -> Self
 pub fn CMIOExtensionStreamSource::hash(Self) -> Int32
 pub fn CMIOExtensionStreamSource::hash_combine(Self, Hasher) -> Unit
+pub fn CMIOExtensionStreamSource::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn CMIOExtensionStreamSource::not_equal(Self, Self) -> Bool
 pub fn CMIOExtensionStreamSource::on_authorized_to_start_stream_for_client(@Objc2Runtime.ClassDecl, (Self, CMIOExtensionClient) -> Bool) -> @Objc2Runtime.ClassDecl
 pub fn CMIOExtensionStreamSource::on_available_properties(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSSet?) -> @Objc2Runtime.ClassDecl

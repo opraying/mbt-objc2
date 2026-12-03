@@ -5502,6 +5502,7 @@ pub fn AUAudioUnitFactory::equal(Self, Self) -> Bool
 pub fn AUAudioUnitFactory::from_object(@Objc2Runtime.Object) -> Self
 pub fn AUAudioUnitFactory::hash(Self) -> Int32
 pub fn AUAudioUnitFactory::hash_combine(Self, Hasher) -> Unit
+pub fn AUAudioUnitFactory::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn AUAudioUnitFactory::not_equal(Self, Self) -> Bool
 pub fn AUAudioUnitFactory::output(Self, &Logger) -> Unit
 pub fn AUAudioUnitFactory::static_class() -> @Objc2Runtime.Class?
@@ -5790,6 +5791,7 @@ pub fn AUMessageChannel::equal(Self, Self) -> Bool
 pub fn AUMessageChannel::from_object(@Objc2Runtime.Object) -> Self
 pub fn AUMessageChannel::hash(Self) -> Int32
 pub fn AUMessageChannel::hash_combine(Self, Hasher) -> Unit
+pub fn AUMessageChannel::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn AUMessageChannel::not_equal(Self, Self) -> Bool
 pub fn AUMessageChannel::on_call_audio_unit(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSDictionary) -> @Foundation.NSDictionary?) -> @Objc2Runtime.ClassDecl
 pub fn AUMessageChannel::on_set_call_host_block(@Objc2Runtime.ClassDecl, (Self, @Objc2Runtime.Block) -> Unit) -> @Objc2Runtime.ClassDecl

@@ -301,6 +301,7 @@ pub fn SCClipBufferingOutputDelegate::equal(Self, Self) -> Bool
 pub fn SCClipBufferingOutputDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn SCClipBufferingOutputDelegate::hash(Self) -> Int32
 pub fn SCClipBufferingOutputDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn SCClipBufferingOutputDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn SCClipBufferingOutputDelegate::not_equal(Self, Self) -> Bool
 pub fn SCClipBufferingOutputDelegate::on_clip_buffering_output_did_start_buffering(@Objc2Runtime.ClassDecl, (Self, SCClipBufferingOutput) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn SCClipBufferingOutputDelegate::on_clip_buffering_output_did_stop_buffering(@Objc2Runtime.ClassDecl, (Self, SCClipBufferingOutput) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -635,6 +636,7 @@ pub fn SCContentSharingPickerObserver::equal(Self, Self) -> Bool
 pub fn SCContentSharingPickerObserver::from_object(@Objc2Runtime.Object) -> Self
 pub fn SCContentSharingPickerObserver::hash(Self) -> Int32
 pub fn SCContentSharingPickerObserver::hash_combine(Self, Hasher) -> Unit
+pub fn SCContentSharingPickerObserver::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn SCContentSharingPickerObserver::not_equal(Self, Self) -> Bool
 pub fn SCContentSharingPickerObserver::on_content_sharing_picker_start_did_fail_with_error(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSError) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn SCContentSharingPickerObserver::on_did_cancel_for_stream(@Objc2Runtime.ClassDecl, (Self, SCContentSharingPicker, SCStream?) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -866,6 +868,7 @@ pub fn SCRecordingEditorDelegate::equal(Self, Self) -> Bool
 pub fn SCRecordingEditorDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn SCRecordingEditorDelegate::hash(Self) -> Int32
 pub fn SCRecordingEditorDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn SCRecordingEditorDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn SCRecordingEditorDelegate::not_equal(Self, Self) -> Bool
 pub fn SCRecordingEditorDelegate::on_did_fail_with_error(@Objc2Runtime.ClassDecl, (Self, SCRecordingEditor, @Foundation.NSError) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn SCRecordingEditorDelegate::on_recording_editor_did_dismiss(@Objc2Runtime.ClassDecl, (Self, SCRecordingEditor) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -1089,6 +1092,7 @@ pub fn SCRecordingOutputDelegate::equal(Self, Self) -> Bool
 pub fn SCRecordingOutputDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn SCRecordingOutputDelegate::hash(Self) -> Int32
 pub fn SCRecordingOutputDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn SCRecordingOutputDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn SCRecordingOutputDelegate::not_equal(Self, Self) -> Bool
 pub fn SCRecordingOutputDelegate::on_did_fail_with_error(@Objc2Runtime.ClassDecl, (Self, SCRecordingOutput, @Foundation.NSError) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn SCRecordingOutputDelegate::on_recording_output_did_finish_recording(@Objc2Runtime.ClassDecl, (Self, SCRecordingOutput) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -2084,6 +2088,7 @@ pub fn SCStreamDelegate::equal(Self, Self) -> Bool
 pub fn SCStreamDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn SCStreamDelegate::hash(Self) -> Int32
 pub fn SCStreamDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn SCStreamDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn SCStreamDelegate::not_equal(Self, Self) -> Bool
 pub fn SCStreamDelegate::on_did_stop_with_error(@Objc2Runtime.ClassDecl, (Self, SCStream, @Foundation.NSError) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn SCStreamDelegate::on_output_video_effect_did_start_for_stream(@Objc2Runtime.ClassDecl, (Self, SCStream) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -2162,6 +2167,7 @@ pub fn SCStreamOutput::equal(Self, Self) -> Bool
 pub fn SCStreamOutput::from_object(@Objc2Runtime.Object) -> Self
 pub fn SCStreamOutput::hash(Self) -> Int32
 pub fn SCStreamOutput::hash_combine(Self, Hasher) -> Unit
+pub fn SCStreamOutput::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn SCStreamOutput::not_equal(Self, Self) -> Bool
 pub fn SCStreamOutput::on_did_output_sample_buffer(@Objc2Runtime.ClassDecl, (Self, SCStream, @CoreMedia.CMSampleBuffer, SCStreamOutputType) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn SCStreamOutput::output(Self, &Logger) -> Unit

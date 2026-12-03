@@ -126,3 +126,52 @@ test "AsyncBox::cancel_with: a cancelled wait sends -cancel, a completed one doe
     }
   })
 }
+
+///|
+test "ClassDecl::anonymous shares canonical ObjC class per exact method shape" {
+  let s_a = sel_of("anonScore")
+  let s_b = sel_of("anonBonus")
+  let first = @Objc2Runtime.ClassDecl::anonymous()
+    .conform("NSCopying")
+    .with_methods(fn(m) { m.add_i64("anonScore", fn(_me) { 10L }) })
+    .instance()
+    .unwrap()
+  let first_cls = @Objc2Runtime.object_class(first).unwrap()
+  assert_true(@Objc2Runtime.object_responds_to_selector(first, s_a))
+  assert_false(@Objc2Runtime.object_responds_to_selector(first, s_b))
+  assert_eq(@Objc2Runtime.msg_send_i64(first, s_a), 10L)
+
+  // 100 identical-shape delegates must reuse the exact same ObjC Class while
+  // keeping per-instance captured state completely isolated.
+  let mut sum = 0L
+  for i in 0..<100 {
+    let val = i.to_int64()
+    let inst = @Objc2Runtime.ClassDecl::anonymous()
+      .conform("NSCopying")
+      .with_methods(fn(m) { m.add_i64("anonScore", fn(_me) { val }) })
+      .instance()
+      .unwrap()
+    let cls = @Objc2Runtime.object_class(inst).unwrap()
+    assert_eq(cls.name_str(), first_cls.name_str())
+    sum = sum + @Objc2Runtime.msg_send_i64(inst, s_a)
+  }
+  assert_eq(sum, 4950L)
+  assert_eq(@Objc2Runtime.msg_send_i64(first, s_a), 10L)
+
+  // Adding a second optional selector produces a distinct canonical ObjC class
+  // so `first` does NOT falsely claim to respond to `anonBonus`.
+  let extended = @Objc2Runtime.ClassDecl::anonymous()
+    .conform("NSCopying")
+    .with_methods(fn(m) {
+      m
+      .add_i64("anonScore", fn(_me) { 1L })
+      .add_i64("anonBonus", fn(_me) { 2L })
+    })
+    .instance()
+    .unwrap()
+  let ext_cls = @Objc2Runtime.object_class(extended).unwrap()
+  assert_true(ext_cls.name_str() != first_cls.name_str())
+  assert_true(@Objc2Runtime.object_responds_to_selector(extended, s_a))
+  assert_true(@Objc2Runtime.object_responds_to_selector(extended, s_b))
+  assert_false(@Objc2Runtime.object_responds_to_selector(first, s_b))
+}

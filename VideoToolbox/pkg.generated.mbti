@@ -1498,6 +1498,7 @@ pub fn VTFrameProcessorConfiguration::frame_supported_pixel_formats_available() 
 pub fn VTFrameProcessorConfiguration::from_object(@Objc2Runtime.Object) -> Self
 pub fn VTFrameProcessorConfiguration::hash(Self) -> Int32
 pub fn VTFrameProcessorConfiguration::hash_combine(Self, Hasher) -> Unit
+pub fn VTFrameProcessorConfiguration::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn VTFrameProcessorConfiguration::is_supported() -> Bool raise @Objc2Runtime.CocoaError
 pub fn VTFrameProcessorConfiguration::is_supported_available() -> Bool
 pub fn VTFrameProcessorConfiguration::maximum_dimensions() -> (Int32, Int32) raise @Objc2Runtime.CocoaError
@@ -1726,6 +1727,7 @@ pub fn VTFrameProcessorParameters::equal(Self, Self) -> Bool
 pub fn VTFrameProcessorParameters::from_object(@Objc2Runtime.Object) -> Self
 pub fn VTFrameProcessorParameters::hash(Self) -> Int32
 pub fn VTFrameProcessorParameters::hash_combine(Self, Hasher) -> Unit
+pub fn VTFrameProcessorParameters::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn VTFrameProcessorParameters::not_equal(Self, Self) -> Bool
 pub fn VTFrameProcessorParameters::on_destination_frame(@Objc2Runtime.ClassDecl, (Self) -> VTFrameProcessorFrame?) -> @Objc2Runtime.ClassDecl
 pub fn VTFrameProcessorParameters::on_destination_frames(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSArray?) -> @Objc2Runtime.ClassDecl

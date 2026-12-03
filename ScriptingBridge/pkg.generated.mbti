@@ -99,6 +99,7 @@ pub fn SBApplicationDelegate::event_did_fail(Self, @Objc2Runtime.Ptr, with_error
 pub fn SBApplicationDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn SBApplicationDelegate::hash(Self) -> Int32
 pub fn SBApplicationDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn SBApplicationDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn SBApplicationDelegate::not_equal(Self, Self) -> Bool
 pub fn SBApplicationDelegate::on_event_did_fail(@Objc2Runtime.ClassDecl, (Self, @Objc2Runtime.Ptr, @Foundation.NSError) -> @Foundation.NSObject?) -> @Objc2Runtime.ClassDecl
 pub fn SBApplicationDelegate::output(Self, &Logger) -> Unit

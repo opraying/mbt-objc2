@@ -926,6 +926,7 @@ pub fn GLKNamedEffect::equal(Self, Self) -> Bool
 pub fn GLKNamedEffect::from_object(@Objc2Runtime.Object) -> Self
 pub fn GLKNamedEffect::hash(Self) -> Int32
 pub fn GLKNamedEffect::hash_combine(Self, Hasher) -> Unit
+pub fn GLKNamedEffect::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn GLKNamedEffect::not_equal(Self, Self) -> Bool
 pub fn GLKNamedEffect::on_prepare_to_draw(@Objc2Runtime.ClassDecl, (Self) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn GLKNamedEffect::output(Self, &Logger) -> Unit
@@ -1634,6 +1635,7 @@ pub fn GLKViewControllerDelegate::glk_view_controller(Self, GLKViewController, w
 pub fn GLKViewControllerDelegate::glk_view_controller_update(Self, GLKViewController) -> Unit
 pub fn GLKViewControllerDelegate::hash(Self) -> Int32
 pub fn GLKViewControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn GLKViewControllerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn GLKViewControllerDelegate::not_equal(Self, Self) -> Bool
 pub fn GLKViewControllerDelegate::on_glk_view_controller_update(@Objc2Runtime.ClassDecl, (Self, GLKViewController) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn GLKViewControllerDelegate::on_will_pause(@Objc2Runtime.ClassDecl, (Self, GLKViewController, Bool) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -1657,6 +1659,7 @@ pub fn GLKViewDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn GLKViewDelegate::glk_view(Self, GLKView, draw_in_rect~ : @CoreFoundation.CGRect) -> Unit
 pub fn GLKViewDelegate::hash(Self) -> Int32
 pub fn GLKViewDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn GLKViewDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn GLKViewDelegate::not_equal(Self, Self) -> Bool
 pub fn GLKViewDelegate::on_draw_in_rect(@Objc2Runtime.ClassDecl, (Self, GLKView, @CoreFoundation.CGRect) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn GLKViewDelegate::output(Self, &Logger) -> Unit

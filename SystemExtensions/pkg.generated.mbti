@@ -385,6 +385,7 @@ pub fn OSSystemExtensionRequestDelegate::equal(Self, Self) -> Bool
 pub fn OSSystemExtensionRequestDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn OSSystemExtensionRequestDelegate::hash(Self) -> Int32
 pub fn OSSystemExtensionRequestDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn OSSystemExtensionRequestDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn OSSystemExtensionRequestDelegate::not_equal(Self, Self) -> Bool
 pub fn OSSystemExtensionRequestDelegate::on_action_for_replacing_extension(@Objc2Runtime.ClassDecl, (Self, OSSystemExtensionRequest, OSSystemExtensionProperties, OSSystemExtensionProperties) -> OSSystemExtensionReplacementAction) -> @Objc2Runtime.ClassDecl
 pub fn OSSystemExtensionRequestDelegate::on_did_fail_with_error(@Objc2Runtime.ClassDecl, (Self, OSSystemExtensionRequest, @Foundation.NSError) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -519,6 +520,7 @@ pub fn OSSystemExtensionsWorkspaceObserver::equal(Self, Self) -> Bool
 pub fn OSSystemExtensionsWorkspaceObserver::from_object(@Objc2Runtime.Object) -> Self
 pub fn OSSystemExtensionsWorkspaceObserver::hash(Self) -> Int32
 pub fn OSSystemExtensionsWorkspaceObserver::hash_combine(Self, Hasher) -> Unit
+pub fn OSSystemExtensionsWorkspaceObserver::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn OSSystemExtensionsWorkspaceObserver::not_equal(Self, Self) -> Bool
 pub fn OSSystemExtensionsWorkspaceObserver::on_system_extension_will_become_disabled(@Objc2Runtime.ClassDecl, (Self, OSSystemExtensionInfo) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn OSSystemExtensionsWorkspaceObserver::on_system_extension_will_become_enabled(@Objc2Runtime.ClassDecl, (Self, OSSystemExtensionInfo) -> Unit) -> @Objc2Runtime.ClassDecl

@@ -307,6 +307,7 @@ pub fn TCControl::hash(Self) -> Int32
 pub fn TCControl::hash_combine(Self, Hasher) -> Unit
 pub fn TCControl::highlight_duration(Self) -> Double raise @Objc2Runtime.CocoaError
 pub fn TCControl::highlight_duration_available() -> Bool
+pub fn TCControl::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn TCControl::is_enabled(Self) -> Bool raise @Objc2Runtime.CocoaError
 pub fn TCControl::is_enabled_available() -> Bool
 pub fn TCControl::is_pressed(Self) -> Bool raise @Objc2Runtime.CocoaError
@@ -732,6 +733,7 @@ pub fn TCControlLayout::equal(Self, Self) -> Bool
 pub fn TCControlLayout::from_object(@Objc2Runtime.Object) -> Self
 pub fn TCControlLayout::hash(Self) -> Int32
 pub fn TCControlLayout::hash_combine(Self, Hasher) -> Unit
+pub fn TCControlLayout::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn TCControlLayout::not_equal(Self, Self) -> Bool
 pub fn TCControlLayout::offset(Self) -> @CoreFoundation.CGPoint raise @Objc2Runtime.CocoaError
 pub fn TCControlLayout::offset_available() -> Bool

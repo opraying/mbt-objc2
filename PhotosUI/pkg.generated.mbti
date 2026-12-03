@@ -127,6 +127,7 @@ pub fn PHContentEditingController::finish_content_editing_raw(Self, @Objc2Runtim
 pub fn PHContentEditingController::from_object(@Objc2Runtime.Object) -> Self
 pub fn PHContentEditingController::hash(Self) -> Int32
 pub fn PHContentEditingController::hash_combine(Self, Hasher) -> Unit
+pub fn PHContentEditingController::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn PHContentEditingController::not_equal(Self, Self) -> Bool
 pub fn PHContentEditingController::on_can_handle_adjustment_data(@Objc2Runtime.ClassDecl, (Self, @Photos.PHAdjustmentData) -> Bool) -> @Objc2Runtime.ClassDecl
 pub fn PHContentEditingController::on_cancel_content_editing(@Objc2Runtime.ClassDecl, (Self) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -268,6 +269,7 @@ pub fn PHLivePhotoViewDelegate::equal(Self, Self) -> Bool
 pub fn PHLivePhotoViewDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn PHLivePhotoViewDelegate::hash(Self) -> Int32
 pub fn PHLivePhotoViewDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn PHLivePhotoViewDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn PHLivePhotoViewDelegate::live_photo_view_can_begin_playback_with_style(Self, PHLivePhotoView, PHLivePhotoViewPlaybackStyle) -> Bool
 pub fn PHLivePhotoViewDelegate::live_photo_view_did_end_playback_with_style(Self, PHLivePhotoView, PHLivePhotoViewPlaybackStyle) -> Unit
 pub fn PHLivePhotoViewDelegate::live_photo_view_extra_minimum_touch_duration_for_touch(Self, PHLivePhotoView, @UIKit.UITouch, with_style~ : PHLivePhotoViewPlaybackStyle) -> Double
@@ -789,6 +791,7 @@ pub fn PHPickerViewControllerDelegate::equal(Self, Self) -> Bool
 pub fn PHPickerViewControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn PHPickerViewControllerDelegate::hash(Self) -> Int32
 pub fn PHPickerViewControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn PHPickerViewControllerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn PHPickerViewControllerDelegate::not_equal(Self, Self) -> Bool
 pub fn PHPickerViewControllerDelegate::on_picker(@Objc2Runtime.ClassDecl, (Self, PHPickerViewController, @Foundation.NSArray) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn PHPickerViewControllerDelegate::output(Self, &Logger) -> Unit
@@ -1012,6 +1015,7 @@ pub fn PHProjectExtensionController::finish_project_raw(Self, @Objc2Runtime.Bloc
 pub fn PHProjectExtensionController::from_object(@Objc2Runtime.Object) -> Self
 pub fn PHProjectExtensionController::hash(Self) -> Int32
 pub fn PHProjectExtensionController::hash_combine(Self, Hasher) -> Unit
+pub fn PHProjectExtensionController::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn PHProjectExtensionController::not_equal(Self, Self) -> Bool
 pub fn PHProjectExtensionController::on_begin_project_with_extension_context(@Objc2Runtime.ClassDecl, (Self, PHProjectExtensionContext, PHProjectInfo, (@Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn PHProjectExtensionController::on_finish_project_with(@Objc2Runtime.ClassDecl, (Self, () -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -1533,6 +1537,7 @@ pub fn[S : @Foundation.ToNSString] PHProjectTypeDescriptionDataSource::footer_te
 pub fn PHProjectTypeDescriptionDataSource::from_object(@Objc2Runtime.Object) -> Self
 pub fn PHProjectTypeDescriptionDataSource::hash(Self) -> Int32
 pub fn PHProjectTypeDescriptionDataSource::hash_combine(Self, Hasher) -> Unit
+pub fn PHProjectTypeDescriptionDataSource::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn PHProjectTypeDescriptionDataSource::not_equal(Self, Self) -> Bool
 pub fn PHProjectTypeDescriptionDataSource::on_extension_will_discard_data_source(@Objc2Runtime.ClassDecl, (Self) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn PHProjectTypeDescriptionDataSource::on_footer_text_for_subtypes_of_project_type(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSString) -> @Foundation.NSAttributedString?) -> @Objc2Runtime.ClassDecl
@@ -1559,6 +1564,7 @@ pub fn PHProjectTypeDescriptionInvalidator::equal(Self, Self) -> Bool
 pub fn PHProjectTypeDescriptionInvalidator::from_object(@Objc2Runtime.Object) -> Self
 pub fn PHProjectTypeDescriptionInvalidator::hash(Self) -> Int32
 pub fn PHProjectTypeDescriptionInvalidator::hash_combine(Self, Hasher) -> Unit
+pub fn PHProjectTypeDescriptionInvalidator::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn[S : @Foundation.ToNSString] PHProjectTypeDescriptionInvalidator::invalidate_footer_text_for_subtypes_of_project_type(Self, S) -> Unit
 pub fn[S : @Foundation.ToNSString] PHProjectTypeDescriptionInvalidator::invalidate_type_description_for_project_type(Self, S) -> Unit
 pub fn PHProjectTypeDescriptionInvalidator::not_equal(Self, Self) -> Bool
@@ -1861,6 +1867,7 @@ pub fn PHSharedAlbumCreationViewControllerDelegate::equal(Self, Self) -> Bool
 pub fn PHSharedAlbumCreationViewControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn PHSharedAlbumCreationViewControllerDelegate::hash(Self) -> Int32
 pub fn PHSharedAlbumCreationViewControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn PHSharedAlbumCreationViewControllerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn PHSharedAlbumCreationViewControllerDelegate::not_equal(Self, Self) -> Bool
 pub fn PHSharedAlbumCreationViewControllerDelegate::on_did_complete_with_error(@Objc2Runtime.ClassDecl, (Self, PHSharedAlbumCreationViewController, @Foundation.NSError?) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn PHSharedAlbumCreationViewControllerDelegate::output(Self, &Logger) -> Unit
@@ -1979,6 +1986,7 @@ pub fn PHSharedAlbumCustomizationViewControllerDelegate::equal(Self, Self) -> Bo
 pub fn PHSharedAlbumCustomizationViewControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn PHSharedAlbumCustomizationViewControllerDelegate::hash(Self) -> Int32
 pub fn PHSharedAlbumCustomizationViewControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn PHSharedAlbumCustomizationViewControllerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn PHSharedAlbumCustomizationViewControllerDelegate::not_equal(Self, Self) -> Bool
 pub fn PHSharedAlbumCustomizationViewControllerDelegate::on_did_complete_with_error(@Objc2Runtime.ClassDecl, (Self, PHSharedAlbumCustomizationViewController, @Foundation.NSError?) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn PHSharedAlbumCustomizationViewControllerDelegate::output(Self, &Logger) -> Unit
@@ -2097,6 +2105,7 @@ pub fn PHSharedAlbumPostingViewControllerDelegate::equal(Self, Self) -> Bool
 pub fn PHSharedAlbumPostingViewControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn PHSharedAlbumPostingViewControllerDelegate::hash(Self) -> Int32
 pub fn PHSharedAlbumPostingViewControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn PHSharedAlbumPostingViewControllerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn PHSharedAlbumPostingViewControllerDelegate::not_equal(Self, Self) -> Bool
 pub fn PHSharedAlbumPostingViewControllerDelegate::on_did_complete_with_error(@Objc2Runtime.ClassDecl, (Self, PHSharedAlbumPostingViewController, @Foundation.NSError?) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn PHSharedAlbumPostingViewControllerDelegate::output(Self, &Logger) -> Unit

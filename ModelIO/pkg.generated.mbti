@@ -1214,6 +1214,7 @@ pub fn MDLAssetResolver::equal(Self, Self) -> Bool
 pub fn MDLAssetResolver::from_object(@Objc2Runtime.Object) -> Self
 pub fn MDLAssetResolver::hash(Self) -> Int32
 pub fn MDLAssetResolver::hash_combine(Self, Hasher) -> Unit
+pub fn MDLAssetResolver::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MDLAssetResolver::not_equal(Self, Self) -> Bool
 pub fn MDLAssetResolver::on_can_resolve_asset_named(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSString) -> Bool) -> @Objc2Runtime.ClassDecl
 pub fn MDLAssetResolver::on_resolve_asset_named(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSString) -> @Foundation.NSURL?) -> @Objc2Runtime.ClassDecl
@@ -1736,6 +1737,7 @@ pub fn MDLLightProbeIrradianceDataSource::equal(Self, Self) -> Bool
 pub fn MDLLightProbeIrradianceDataSource::from_object(@Objc2Runtime.Object) -> Self
 pub fn MDLLightProbeIrradianceDataSource::hash(Self) -> Int32
 pub fn MDLLightProbeIrradianceDataSource::hash_combine(Self, Hasher) -> Unit
+pub fn MDLLightProbeIrradianceDataSource::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MDLLightProbeIrradianceDataSource::not_equal(Self, Self) -> Bool
 pub fn MDLLightProbeIrradianceDataSource::on_set_spherical_harmonics_level(@Objc2Runtime.ClassDecl, (Self, UInt64) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn MDLLightProbeIrradianceDataSource::on_spherical_harmonics_level(@Objc2Runtime.ClassDecl, (Self) -> UInt64) -> @Objc2Runtime.ClassDecl
@@ -2464,6 +2466,7 @@ pub fn MDLMeshBuffer::fill_data(Self, @Foundation.NSData, offset~ : UInt64) -> U
 pub fn MDLMeshBuffer::from_object(@Objc2Runtime.Object) -> Self
 pub fn MDLMeshBuffer::hash(Self) -> Int32
 pub fn MDLMeshBuffer::hash_combine(Self, Hasher) -> Unit
+pub fn MDLMeshBuffer::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MDLMeshBuffer::length(Self) -> UInt64
 pub fn MDLMeshBuffer::map(Self) -> MDLMeshBufferMap
 pub fn MDLMeshBuffer::not_equal(Self, Self) -> Bool
@@ -2494,6 +2497,7 @@ pub fn MDLMeshBufferAllocator::equal(Self, Self) -> Bool
 pub fn MDLMeshBufferAllocator::from_object(@Objc2Runtime.Object) -> Self
 pub fn MDLMeshBufferAllocator::hash(Self) -> Int32
 pub fn MDLMeshBufferAllocator::hash_combine(Self, Hasher) -> Unit
+pub fn MDLMeshBufferAllocator::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MDLMeshBufferAllocator::new_buffer(Self, UInt64, type_~ : MDLMeshBufferType) -> MDLMeshBuffer
 pub fn MDLMeshBufferAllocator::new_buffer_from_zone_data(Self, MDLMeshBufferZone?, @Foundation.NSData, type_~ : MDLMeshBufferType) -> MDLMeshBuffer?
 pub fn MDLMeshBufferAllocator::new_buffer_from_zone_length(Self, MDLMeshBufferZone?, UInt64, type_~ : MDLMeshBufferType) -> MDLMeshBuffer?
@@ -2700,6 +2704,7 @@ pub fn MDLMeshBufferZone::equal(Self, Self) -> Bool
 pub fn MDLMeshBufferZone::from_object(@Objc2Runtime.Object) -> Self
 pub fn MDLMeshBufferZone::hash(Self) -> Int32
 pub fn MDLMeshBufferZone::hash_combine(Self, Hasher) -> Unit
+pub fn MDLMeshBufferZone::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MDLMeshBufferZone::not_equal(Self, Self) -> Bool
 pub fn MDLMeshBufferZone::on_allocator(@Objc2Runtime.ClassDecl, (Self) -> MDLMeshBufferAllocator?) -> @Objc2Runtime.ClassDecl
 pub fn MDLMeshBufferZone::on_capacity(@Objc2Runtime.ClassDecl, (Self) -> UInt64) -> @Objc2Runtime.ClassDecl
@@ -2773,6 +2778,7 @@ pub fn MDLNamed::equal(Self, Self) -> Bool
 pub fn MDLNamed::from_object(@Objc2Runtime.Object) -> Self
 pub fn MDLNamed::hash(Self) -> Int32
 pub fn MDLNamed::hash_combine(Self, Hasher) -> Unit
+pub fn MDLNamed::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MDLNamed::name(Self) -> String
 pub fn MDLNamed::not_equal(Self, Self) -> Bool
 pub fn MDLNamed::on_name(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSString?) -> @Objc2Runtime.ClassDecl
@@ -3047,6 +3053,7 @@ pub fn MDLObjectContainerComponent::equal(Self, Self) -> Bool
 pub fn MDLObjectContainerComponent::from_object(@Objc2Runtime.Object) -> Self
 pub fn MDLObjectContainerComponent::hash(Self) -> Int32
 pub fn MDLObjectContainerComponent::hash_combine(Self, Hasher) -> Unit
+pub fn MDLObjectContainerComponent::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MDLObjectContainerComponent::not_equal(Self, Self) -> Bool
 pub fn MDLObjectContainerComponent::object_at_indexed_subscript(Self, UInt64) -> MDLObject
 pub fn MDLObjectContainerComponent::objects(Self) -> @Foundation.NSArrayOf[MDLObject]
@@ -4160,6 +4167,7 @@ pub fn MDLTransformComponent::from_object(@Objc2Runtime.Object) -> Self
 pub fn MDLTransformComponent::global_transform_with_object(MDLObject, at_time~ : Double) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double)
 pub fn MDLTransformComponent::hash(Self) -> Int32
 pub fn MDLTransformComponent::hash_combine(Self, Hasher) -> Unit
+pub fn MDLTransformComponent::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MDLTransformComponent::key_times(Self) -> @Foundation.NSArrayOf[@Foundation.NSNumber]
 pub fn MDLTransformComponent::local_transform_at_time(Self, Double) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double)
 pub fn MDLTransformComponent::matrix(Self) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double)
@@ -4248,6 +4256,7 @@ pub fn MDLTransformOp::float4x4_at_time(Self, Double) -> (Double, Double, Double
 pub fn MDLTransformOp::from_object(@Objc2Runtime.Object) -> Self
 pub fn MDLTransformOp::hash(Self) -> Int32
 pub fn MDLTransformOp::hash_combine(Self, Hasher) -> Unit
+pub fn MDLTransformOp::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MDLTransformOp::is_inverse_op(Self) -> Bool
 pub fn MDLTransformOp::name(Self) -> String
 pub fn MDLTransformOp::not_equal(Self, Self) -> Bool

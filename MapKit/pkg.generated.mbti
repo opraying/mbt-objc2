@@ -701,6 +701,7 @@ pub fn MKAnnotation::equal(Self, Self) -> Bool
 pub fn MKAnnotation::from_object(@Objc2Runtime.Object) -> Self
 pub fn MKAnnotation::hash(Self) -> Int32
 pub fn MKAnnotation::hash_combine(Self, Hasher) -> Unit
+pub fn MKAnnotation::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MKAnnotation::not_equal(Self, Self) -> Bool
 pub fn MKAnnotation::on_subtitle(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSString?) -> @Objc2Runtime.ClassDecl
 pub fn MKAnnotation::on_title(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSString?) -> @Objc2Runtime.ClassDecl
@@ -2337,6 +2338,7 @@ pub fn MKLocalSearchCompleterDelegate::equal(Self, Self) -> Bool
 pub fn MKLocalSearchCompleterDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn MKLocalSearchCompleterDelegate::hash(Self) -> Int32
 pub fn MKLocalSearchCompleterDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn MKLocalSearchCompleterDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MKLocalSearchCompleterDelegate::not_equal(Self, Self) -> Bool
 pub fn MKLocalSearchCompleterDelegate::on_completer_did_update_results(@Objc2Runtime.ClassDecl, (Self, MKLocalSearchCompleter) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn MKLocalSearchCompleterDelegate::on_did_fail_with_error(@Objc2Runtime.ClassDecl, (Self, MKLocalSearchCompleter, @Foundation.NSError) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -2928,6 +2930,7 @@ pub fn MKLookAroundViewControllerDelegate::equal(Self, Self) -> Bool
 pub fn MKLookAroundViewControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn MKLookAroundViewControllerDelegate::hash(Self) -> Int32
 pub fn MKLookAroundViewControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn MKLookAroundViewControllerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MKLookAroundViewControllerDelegate::look_around_view_controller_did_dismiss_full_screen(Self, MKLookAroundViewController) -> Unit
 pub fn MKLookAroundViewControllerDelegate::look_around_view_controller_did_present_full_screen(Self, MKLookAroundViewController) -> Unit
 pub fn MKLookAroundViewControllerDelegate::look_around_view_controller_did_update_scene(Self, MKLookAroundViewController) -> Unit
@@ -3676,6 +3679,7 @@ pub fn MKMapItemDetailViewControllerDelegate::equal(Self, Self) -> Bool
 pub fn MKMapItemDetailViewControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn MKMapItemDetailViewControllerDelegate::hash(Self) -> Int32
 pub fn MKMapItemDetailViewControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn MKMapItemDetailViewControllerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MKMapItemDetailViewControllerDelegate::map_item_detail_view_controller_did_finish(Self, MKMapItemDetailViewController) -> Unit raise @Objc2Runtime.CocoaError
 pub fn MKMapItemDetailViewControllerDelegate::map_item_detail_view_controller_did_finish_available() -> Bool
 pub fn MKMapItemDetailViewControllerDelegate::not_equal(Self, Self) -> Bool
@@ -4242,6 +4246,7 @@ pub fn MKMapViewDelegate::equal(Self, Self) -> Bool
 pub fn MKMapViewDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn MKMapViewDelegate::hash(Self) -> Int32
 pub fn MKMapViewDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn MKMapViewDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MKMapViewDelegate::map_view_annotation_view(Self, MKMapView, MKAnnotationView, callout_accessory_control_tapped~ : @UIKit.UIControl) -> Unit
 pub fn MKMapViewDelegate::map_view_annotation_view_did_change_drag_state(Self, MKMapView, MKAnnotationView, MKAnnotationViewDragState, from_old_state~ : MKAnnotationViewDragState) -> Unit
 pub fn MKMapViewDelegate::map_view_cluster_annotation_for_member_annotations(Self, MKMapView, @Foundation.NSArrayOf[MKAnnotation]) -> MKClusterAnnotation
@@ -4689,6 +4694,7 @@ pub fn MKOverlay::equal(Self, Self) -> Bool
 pub fn MKOverlay::from_object(@Objc2Runtime.Object) -> Self
 pub fn MKOverlay::hash(Self) -> Int32
 pub fn MKOverlay::hash_combine(Self, Hasher) -> Unit
+pub fn MKOverlay::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MKOverlay::intersects_map_rect(Self, (Double, Double, Double, Double)) -> Bool
 pub fn MKOverlay::not_equal(Self, Self) -> Bool
 pub fn MKOverlay::on_can_replace_map_content(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
@@ -6046,6 +6052,7 @@ pub fn MKReverseGeocoderDelegate::equal(Self, Self) -> Bool
 pub fn MKReverseGeocoderDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn MKReverseGeocoderDelegate::hash(Self) -> Int32
 pub fn MKReverseGeocoderDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn MKReverseGeocoderDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MKReverseGeocoderDelegate::not_equal(Self, Self) -> Bool
 pub fn MKReverseGeocoderDelegate::on_did_fail_with_error(@Objc2Runtime.ClassDecl, (Self, MKReverseGeocoder, @Foundation.NSError) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn MKReverseGeocoderDelegate::on_did_find_placemark(@Objc2Runtime.ClassDecl, (Self, MKReverseGeocoder, MKPlacemark) -> Unit) -> @Objc2Runtime.ClassDecl

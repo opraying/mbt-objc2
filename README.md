@@ -4,7 +4,7 @@ Apple platforms for MoonBit: macOS, iOS, tvOS, watchOS, visionOS, and Mac Cataly
 
 ## Scripts
 
-`./scripts/objc2-build.sh` is the entry point: `generate`, `check`, and `test`. `./scripts/ci.sh` is the full gate. `./scripts/new-app.sh` scaffolds an example. Commands and invariants are in `AGENTS.md`.
+`./scripts/objc2-build.sh` is the entry point: `generate`, `check`, `test`, `build`, `run`, `bundle`, and `pack`. `./scripts/ci.sh` is the full gate. `./scripts/new-app.sh` scaffolds an example. Commands and invariants are in `AGENTS.md`.
 
 ## Design
 

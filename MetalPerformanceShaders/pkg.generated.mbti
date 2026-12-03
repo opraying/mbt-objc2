@@ -1217,6 +1217,7 @@ pub fn MPSCNNBatchNormalizationDataSource::from_object(@Objc2Runtime.Object) -> 
 pub fn MPSCNNBatchNormalizationDataSource::gamma(Self) -> @Objc2Runtime.Ptr
 pub fn MPSCNNBatchNormalizationDataSource::hash(Self) -> Int32
 pub fn MPSCNNBatchNormalizationDataSource::hash_combine(Self, Hasher) -> Unit
+pub fn MPSCNNBatchNormalizationDataSource::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MPSCNNBatchNormalizationDataSource::init_with_coder(Self, @Foundation.NSCoder) -> Self?
 pub fn MPSCNNBatchNormalizationDataSource::label(Self) -> String?
 pub fn MPSCNNBatchNormalizationDataSource::load(Self) -> Bool
@@ -2148,6 +2149,7 @@ pub fn MPSCNNConvolutionDataSource::equal(Self, Self) -> Bool
 pub fn MPSCNNConvolutionDataSource::from_object(@Objc2Runtime.Object) -> Self
 pub fn MPSCNNConvolutionDataSource::hash(Self) -> Int32
 pub fn MPSCNNConvolutionDataSource::hash_combine(Self, Hasher) -> Unit
+pub fn MPSCNNConvolutionDataSource::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MPSCNNConvolutionDataSource::kernel_weights_data_type(Self) -> MPSDataType
 pub fn MPSCNNConvolutionDataSource::label(Self) -> String?
 pub fn MPSCNNConvolutionDataSource::load(Self) -> Bool
@@ -4437,6 +4439,7 @@ pub fn MPSCNNGroupNormalizationDataSource::from_object(@Objc2Runtime.Object) -> 
 pub fn MPSCNNGroupNormalizationDataSource::gamma(Self) -> @Objc2Runtime.Ptr
 pub fn MPSCNNGroupNormalizationDataSource::hash(Self) -> Int32
 pub fn MPSCNNGroupNormalizationDataSource::hash_combine(Self, Hasher) -> Unit
+pub fn MPSCNNGroupNormalizationDataSource::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MPSCNNGroupNormalizationDataSource::init_with_coder(Self, @Foundation.NSCoder) -> Self?
 pub fn MPSCNNGroupNormalizationDataSource::label(Self) -> String?
 pub fn MPSCNNGroupNormalizationDataSource::not_equal(Self, Self) -> Bool
@@ -4783,6 +4786,7 @@ pub fn MPSCNNInstanceNormalizationDataSource::from_object(@Objc2Runtime.Object) 
 pub fn MPSCNNInstanceNormalizationDataSource::gamma(Self) -> @Objc2Runtime.Ptr
 pub fn MPSCNNInstanceNormalizationDataSource::hash(Self) -> Int32
 pub fn MPSCNNInstanceNormalizationDataSource::hash_combine(Self, Hasher) -> Unit
+pub fn MPSCNNInstanceNormalizationDataSource::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MPSCNNInstanceNormalizationDataSource::init_with_coder(Self, @Foundation.NSCoder) -> Self?
 pub fn MPSCNNInstanceNormalizationDataSource::label(Self) -> String?
 pub fn MPSCNNInstanceNormalizationDataSource::load(Self) -> Bool
@@ -11245,6 +11249,7 @@ pub fn MPSDeviceProvider::equal(Self, Self) -> Bool
 pub fn MPSDeviceProvider::from_object(@Objc2Runtime.Object) -> Self
 pub fn MPSDeviceProvider::hash(Self) -> Int32
 pub fn MPSDeviceProvider::hash_combine(Self, Hasher) -> Unit
+pub fn MPSDeviceProvider::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MPSDeviceProvider::mps_mtl_device(Self) -> @Metal.MTLDevice?
 pub fn MPSDeviceProvider::not_equal(Self, Self) -> Bool
 pub fn MPSDeviceProvider::on_mps_mtl_device(@Objc2Runtime.ClassDecl, (Self) -> @Metal.MTLDevice?) -> @Objc2Runtime.ClassDecl
@@ -11589,6 +11594,7 @@ pub fn MPSHandle::equal(Self, Self) -> Bool
 pub fn MPSHandle::from_object(@Objc2Runtime.Object) -> Self
 pub fn MPSHandle::hash(Self) -> Int32
 pub fn MPSHandle::hash_combine(Self, Hasher) -> Unit
+pub fn MPSHandle::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MPSHandle::label(Self) -> String?
 pub fn MPSHandle::not_equal(Self, Self) -> Bool
 pub fn MPSHandle::on_label(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSString?) -> @Objc2Runtime.ClassDecl
@@ -11612,6 +11618,7 @@ pub fn MPSHeapProvider::equal(Self, Self) -> Bool
 pub fn MPSHeapProvider::from_object(@Objc2Runtime.Object) -> Self
 pub fn MPSHeapProvider::hash(Self) -> Int32
 pub fn MPSHeapProvider::hash_combine(Self, Hasher) -> Unit
+pub fn MPSHeapProvider::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MPSHeapProvider::new_heap_with_descriptor(Self, @Metal.MTLHeapDescriptor) -> @Metal.MTLHeap?
 pub fn MPSHeapProvider::not_equal(Self, Self) -> Bool
 pub fn MPSHeapProvider::on_retire_heap(@Objc2Runtime.ClassDecl, (Self, @Metal.MTLHeap, Double) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -11782,6 +11789,7 @@ pub fn MPSImageAllocator::hash(Self) -> Int32
 pub fn MPSImageAllocator::hash_combine(Self, Hasher) -> Unit
 pub fn MPSImageAllocator::image_batch_for_command_buffer(Self, @Metal.MTLCommandBuffer, image_descriptor~ : MPSImageDescriptor, kernel~ : MPSKernel, count~ : UInt64) -> @Foundation.NSObject
 pub fn MPSImageAllocator::image_for_command_buffer(Self, @Metal.MTLCommandBuffer, image_descriptor~ : MPSImageDescriptor, kernel~ : MPSKernel) -> MPSImage
+pub fn MPSImageAllocator::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MPSImageAllocator::not_equal(Self, Self) -> Bool
 pub fn MPSImageAllocator::on_image_batch_for_command_buffer(@Objc2Runtime.ClassDecl, (Self, @Metal.MTLCommandBuffer, MPSImageDescriptor, MPSKernel, UInt64) -> @Foundation.NSObject?) -> @Objc2Runtime.ClassDecl
 pub fn MPSImageAllocator::on_image_for_command_buffer(@Objc2Runtime.ClassDecl, (Self, @Metal.MTLCommandBuffer, MPSImageDescriptor, MPSKernel) -> MPSImage?) -> @Objc2Runtime.ClassDecl
@@ -14616,6 +14624,7 @@ pub fn MPSImageSizeEncodingState::equal(Self, Self) -> Bool
 pub fn MPSImageSizeEncodingState::from_object(@Objc2Runtime.Object) -> Self
 pub fn MPSImageSizeEncodingState::hash(Self) -> Int32
 pub fn MPSImageSizeEncodingState::hash_combine(Self, Hasher) -> Unit
+pub fn MPSImageSizeEncodingState::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MPSImageSizeEncodingState::not_equal(Self, Self) -> Bool
 pub fn MPSImageSizeEncodingState::on_source_height(@Objc2Runtime.ClassDecl, (Self) -> UInt64) -> @Objc2Runtime.ClassDecl
 pub fn MPSImageSizeEncodingState::on_source_width(@Objc2Runtime.ClassDecl, (Self) -> UInt64) -> @Objc2Runtime.ClassDecl
@@ -15328,6 +15337,7 @@ pub fn MPSImageTransformProvider::equal(Self, Self) -> Bool
 pub fn MPSImageTransformProvider::from_object(@Objc2Runtime.Object) -> Self
 pub fn MPSImageTransformProvider::hash(Self) -> Int32
 pub fn MPSImageTransformProvider::hash_combine(Self, Hasher) -> Unit
+pub fn MPSImageTransformProvider::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MPSImageTransformProvider::not_equal(Self, Self) -> Bool
 pub fn MPSImageTransformProvider::output(Self, &Logger) -> Unit
 pub fn MPSImageTransformProvider::static_class() -> @Objc2Runtime.Class?
@@ -18077,6 +18087,7 @@ pub fn MPSNDArrayAllocator::equal(Self, Self) -> Bool
 pub fn MPSNDArrayAllocator::from_object(@Objc2Runtime.Object) -> Self
 pub fn MPSNDArrayAllocator::hash(Self) -> Int32
 pub fn MPSNDArrayAllocator::hash_combine(Self, Hasher) -> Unit
+pub fn MPSNDArrayAllocator::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MPSNDArrayAllocator::not_equal(Self, Self) -> Bool
 pub fn MPSNDArrayAllocator::on_array_for_command_buffer(@Objc2Runtime.ClassDecl, (Self, @Metal.MTLCommandBuffer, MPSNDArrayDescriptor, MPSKernel) -> MPSNDArray?) -> @Objc2Runtime.ClassDecl
 pub fn MPSNDArrayAllocator::output(Self, &Logger) -> Unit
@@ -21280,6 +21291,7 @@ pub fn MPSNNGramMatrixCallback::equal(Self, Self) -> Bool
 pub fn MPSNNGramMatrixCallback::from_object(@Objc2Runtime.Object) -> Self
 pub fn MPSNNGramMatrixCallback::hash(Self) -> Int32
 pub fn MPSNNGramMatrixCallback::hash_combine(Self, Hasher) -> Unit
+pub fn MPSNNGramMatrixCallback::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MPSNNGramMatrixCallback::not_equal(Self, Self) -> Bool
 pub fn MPSNNGramMatrixCallback::on_alpha_for_source_image(@Objc2Runtime.ClassDecl, (Self, MPSImage, MPSImage) -> Float) -> @Objc2Runtime.ClassDecl
 pub fn MPSNNGramMatrixCallback::output(Self, &Logger) -> Unit
@@ -21806,6 +21818,7 @@ pub fn MPSNNLossCallback::equal(Self, Self) -> Bool
 pub fn MPSNNLossCallback::from_object(@Objc2Runtime.Object) -> Self
 pub fn MPSNNLossCallback::hash(Self) -> Int32
 pub fn MPSNNLossCallback::hash_combine(Self, Hasher) -> Unit
+pub fn MPSNNLossCallback::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MPSNNLossCallback::not_equal(Self, Self) -> Bool
 pub fn MPSNNLossCallback::on_scalar_weight_for_source_image(@Objc2Runtime.ClassDecl, (Self, MPSImage, MPSImage) -> Float) -> @Objc2Runtime.ClassDecl
 pub fn MPSNNLossCallback::output(Self, &Logger) -> Unit
@@ -22867,6 +22880,7 @@ pub fn MPSNNPadding::equal(Self, Self) -> Bool
 pub fn MPSNNPadding::from_object(@Objc2Runtime.Object) -> Self
 pub fn MPSNNPadding::hash(Self) -> Int32
 pub fn MPSNNPadding::hash_combine(Self, Hasher) -> Unit
+pub fn MPSNNPadding::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MPSNNPadding::inverse(Self) -> Self?
 pub fn MPSNNPadding::label(Self) -> String
 pub fn MPSNNPadding::not_equal(Self, Self) -> Bool
@@ -25529,6 +25543,7 @@ pub fn MPSNNTrainableNode::equal(Self, Self) -> Bool
 pub fn MPSNNTrainableNode::from_object(@Objc2Runtime.Object) -> Self
 pub fn MPSNNTrainableNode::hash(Self) -> Int32
 pub fn MPSNNTrainableNode::hash_combine(Self, Hasher) -> Unit
+pub fn MPSNNTrainableNode::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MPSNNTrainableNode::not_equal(Self, Self) -> Bool
 pub fn MPSNNTrainableNode::on_set_training_style(@Objc2Runtime.ClassDecl, (Self, @Objc2Runtime.Bitflags[MPSNNTrainingStyle]) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn MPSNNTrainableNode::on_training_style(@Objc2Runtime.ClassDecl, (Self) -> @Objc2Runtime.Bitflags[MPSNNTrainingStyle]) -> @Objc2Runtime.ClassDecl
@@ -26916,6 +26931,7 @@ pub fn MPSSVGFTextureAllocator::equal(Self, Self) -> Bool
 pub fn MPSSVGFTextureAllocator::from_object(@Objc2Runtime.Object) -> Self
 pub fn MPSSVGFTextureAllocator::hash(Self) -> Int32
 pub fn MPSSVGFTextureAllocator::hash_combine(Self, Hasher) -> Unit
+pub fn MPSSVGFTextureAllocator::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MPSSVGFTextureAllocator::not_equal(Self, Self) -> Bool
 pub fn MPSSVGFTextureAllocator::on_return_texture(@Objc2Runtime.ClassDecl, (Self, @Metal.MTLTexture) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn MPSSVGFTextureAllocator::on_texture_with_pixel_format(@Objc2Runtime.ClassDecl, (Self, @Metal.MTLPixelFormat, UInt64, UInt64) -> @Metal.MTLTexture?) -> @Objc2Runtime.ClassDecl

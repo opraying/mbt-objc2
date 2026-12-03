@@ -307,6 +307,7 @@ pub fn GKAgentDelegate::equal(Self, Self) -> Bool
 pub fn GKAgentDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn GKAgentDelegate::hash(Self) -> Int32
 pub fn GKAgentDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn GKAgentDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn GKAgentDelegate::not_equal(Self, Self) -> Bool
 pub fn GKAgentDelegate::on_agent_did_update(@Objc2Runtime.ClassDecl, (Self, GKAgent) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn GKAgentDelegate::on_agent_will_update(@Objc2Runtime.ClassDecl, (Self, GKAgent) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -1077,6 +1078,7 @@ pub fn GKGameModel::from_object(@Objc2Runtime.Object) -> Self
 pub fn GKGameModel::game_model_updates_for_player(Self, GKGameModelPlayer) -> @Foundation.NSArrayOf[GKGameModelUpdate]?
 pub fn GKGameModel::hash(Self) -> Int32
 pub fn GKGameModel::hash_combine(Self, Hasher) -> Unit
+pub fn GKGameModel::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn GKGameModel::is_loss_for_player(Self, GKGameModelPlayer) -> Bool
 pub fn GKGameModel::is_win_for_player(Self, GKGameModelPlayer) -> Bool
 pub fn GKGameModel::not_equal(Self, Self) -> Bool
@@ -1112,6 +1114,7 @@ pub fn GKGameModelPlayer::equal(Self, Self) -> Bool
 pub fn GKGameModelPlayer::from_object(@Objc2Runtime.Object) -> Self
 pub fn GKGameModelPlayer::hash(Self) -> Int32
 pub fn GKGameModelPlayer::hash_combine(Self, Hasher) -> Unit
+pub fn GKGameModelPlayer::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn GKGameModelPlayer::not_equal(Self, Self) -> Bool
 pub fn GKGameModelPlayer::on_player_id(@Objc2Runtime.ClassDecl, (Self) -> Int64) -> @Objc2Runtime.ClassDecl
 pub fn GKGameModelPlayer::output(Self, &Logger) -> Unit
@@ -1134,6 +1137,7 @@ pub fn GKGameModelUpdate::equal(Self, Self) -> Bool
 pub fn GKGameModelUpdate::from_object(@Objc2Runtime.Object) -> Self
 pub fn GKGameModelUpdate::hash(Self) -> Int32
 pub fn GKGameModelUpdate::hash_combine(Self, Hasher) -> Unit
+pub fn GKGameModelUpdate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn GKGameModelUpdate::not_equal(Self, Self) -> Bool
 pub fn GKGameModelUpdate::on_set_value(@Objc2Runtime.ClassDecl, (Self, Int64) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn GKGameModelUpdate::on_value(@Objc2Runtime.ClassDecl, (Self) -> Int64) -> @Objc2Runtime.ClassDecl
@@ -2770,6 +2774,7 @@ pub fn GKRandom::equal(Self, Self) -> Bool
 pub fn GKRandom::from_object(@Objc2Runtime.Object) -> Self
 pub fn GKRandom::hash(Self) -> Int32
 pub fn GKRandom::hash_combine(Self, Hasher) -> Unit
+pub fn GKRandom::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn GKRandom::next_bool(Self) -> Bool
 pub fn GKRandom::next_int(Self) -> Int64
 pub fn GKRandom::next_int_with_upper_bound(Self, UInt64) -> UInt64
@@ -3547,6 +3552,7 @@ pub fn GKStrategist::from_object(@Objc2Runtime.Object) -> Self
 pub fn GKStrategist::game_model(Self) -> GKGameModel?
 pub fn GKStrategist::hash(Self) -> Int32
 pub fn GKStrategist::hash_combine(Self, Hasher) -> Unit
+pub fn GKStrategist::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn GKStrategist::not_equal(Self, Self) -> Bool
 pub fn GKStrategist::on_best_move_for_active_player(@Objc2Runtime.ClassDecl, (Self) -> GKGameModelUpdate?) -> @Objc2Runtime.ClassDecl
 pub fn GKStrategist::on_game_model(@Objc2Runtime.ClassDecl, (Self) -> GKGameModel?) -> @Objc2Runtime.ClassDecl

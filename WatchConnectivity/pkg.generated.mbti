@@ -199,6 +199,7 @@ pub fn WCSessionDelegate::equal(Self, Self) -> Bool
 pub fn WCSessionDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn WCSessionDelegate::hash(Self) -> Int32
 pub fn WCSessionDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn WCSessionDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn WCSessionDelegate::not_equal(Self, Self) -> Bool
 pub fn WCSessionDelegate::on_activation_did_complete_with_state(@Objc2Runtime.ClassDecl, (Self, WCSession, WCSessionActivationState, @Foundation.NSError?) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn WCSessionDelegate::on_did_finish_file_transfer(@Objc2Runtime.ClassDecl, (Self, WCSession, WCSessionFileTransfer, @Foundation.NSError?) -> Unit) -> @Objc2Runtime.ClassDecl

@@ -898,6 +898,7 @@ pub fn GCAxis2DInput::equal(Self, Self) -> Bool
 pub fn GCAxis2DInput::from_object(@Objc2Runtime.Object) -> Self
 pub fn GCAxis2DInput::hash(Self) -> Int32
 pub fn GCAxis2DInput::hash_combine(Self, Hasher) -> Unit
+pub fn GCAxis2DInput::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn GCAxis2DInput::is_analog(Self) -> Bool raise @Objc2Runtime.CocoaError
 pub fn GCAxis2DInput::is_analog_available() -> Bool
 pub fn GCAxis2DInput::last_value_latency(Self) -> Double raise @Objc2Runtime.CocoaError
@@ -941,6 +942,7 @@ pub fn GCAxisElement::equal(Self, Self) -> Bool
 pub fn GCAxisElement::from_object(@Objc2Runtime.Object) -> Self
 pub fn GCAxisElement::hash(Self) -> Int32
 pub fn GCAxisElement::hash_combine(Self, Hasher) -> Unit
+pub fn GCAxisElement::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn GCAxisElement::not_equal(Self, Self) -> Bool
 pub fn GCAxisElement::on_absolute_input(@Objc2Runtime.ClassDecl, (Self) -> GCAxisInput?) -> @Objc2Runtime.ClassDecl
 pub fn GCAxisElement::on_relative_input(@Objc2Runtime.ClassDecl, (Self) -> GCRelativeInput?) -> @Objc2Runtime.ClassDecl
@@ -965,6 +967,7 @@ pub fn GCAxisInput::equal(Self, Self) -> Bool
 pub fn GCAxisInput::from_object(@Objc2Runtime.Object) -> Self
 pub fn GCAxisInput::hash(Self) -> Int32
 pub fn GCAxisInput::hash_combine(Self, Hasher) -> Unit
+pub fn GCAxisInput::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn GCAxisInput::is_analog(Self) -> Bool
 pub fn GCAxisInput::last_value_latency(Self) -> Double
 pub fn GCAxisInput::last_value_timestamp(Self) -> Double
@@ -1003,6 +1006,7 @@ pub fn GCButtonElement::force_input_available() -> Bool
 pub fn GCButtonElement::from_object(@Objc2Runtime.Object) -> Self
 pub fn GCButtonElement::hash(Self) -> Int32
 pub fn GCButtonElement::hash_combine(Self, Hasher) -> Unit
+pub fn GCButtonElement::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn GCButtonElement::not_equal(Self, Self) -> Bool
 pub fn GCButtonElement::on_force_input(@Objc2Runtime.ClassDecl, (Self) -> GCLinearInput?) -> @Objc2Runtime.ClassDecl
 pub fn GCButtonElement::on_pressed_input(@Objc2Runtime.ClassDecl, (Self) -> GCPressedStateInput?) -> @Objc2Runtime.ClassDecl
@@ -1772,6 +1776,7 @@ pub fn GCDevice::from_object(@Objc2Runtime.Object) -> Self
 pub fn GCDevice::handler_queue(Self) -> @Dispatch.DispatchQueue
 pub fn GCDevice::hash(Self) -> Int32
 pub fn GCDevice::hash_combine(Self, Hasher) -> Unit
+pub fn GCDevice::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn GCDevice::not_equal(Self, Self) -> Bool
 pub fn GCDevice::on_handler_queue(@Objc2Runtime.ClassDecl, (Self) -> @Dispatch.DispatchQueue?) -> @Objc2Runtime.ClassDecl
 pub fn GCDevice::on_physical_input_profile(@Objc2Runtime.ClassDecl, (Self) -> GCPhysicalInputProfile?) -> @Objc2Runtime.ClassDecl
@@ -2028,6 +2033,7 @@ pub fn GCDevicePhysicalInput::equal(Self, Self) -> Bool
 pub fn GCDevicePhysicalInput::from_object(@Objc2Runtime.Object) -> Self
 pub fn GCDevicePhysicalInput::hash(Self) -> Int32
 pub fn GCDevicePhysicalInput::hash_combine(Self, Hasher) -> Unit
+pub fn GCDevicePhysicalInput::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn GCDevicePhysicalInput::input_state_available_handler(Self) -> @Objc2Runtime.Block?
 pub fn GCDevicePhysicalInput::input_state_for_spatial_accessory_anchor_timestamp(Self, Double) -> GCDevicePhysicalInputState? raise @Objc2Runtime.CocoaError
 pub fn GCDevicePhysicalInput::input_state_for_spatial_accessory_anchor_timestamp_available() -> Bool
@@ -2097,6 +2103,7 @@ pub fn GCDevicePhysicalInputState::equal(Self, Self) -> Bool
 pub fn GCDevicePhysicalInputState::from_object(@Objc2Runtime.Object) -> Self
 pub fn GCDevicePhysicalInputState::hash(Self) -> Int32
 pub fn GCDevicePhysicalInputState::hash_combine(Self, Hasher) -> Unit
+pub fn GCDevicePhysicalInputState::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn GCDevicePhysicalInputState::last_event_latency(Self) -> Double
 pub fn GCDevicePhysicalInputState::last_event_timestamp(Self) -> Double
 pub fn GCDevicePhysicalInputState::not_equal(Self, Self) -> Bool
@@ -2132,6 +2139,7 @@ pub fn GCDevicePhysicalInputStateDiff::equal(Self, Self) -> Bool
 pub fn GCDevicePhysicalInputStateDiff::from_object(@Objc2Runtime.Object) -> Self
 pub fn GCDevicePhysicalInputStateDiff::hash(Self) -> Int32
 pub fn GCDevicePhysicalInputStateDiff::hash_combine(Self, Hasher) -> Unit
+pub fn GCDevicePhysicalInputStateDiff::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn GCDevicePhysicalInputStateDiff::not_equal(Self, Self) -> Bool
 pub fn GCDevicePhysicalInputStateDiff::on_change_for_element(@Objc2Runtime.ClassDecl, (Self, GCPhysicalInputElement) -> GCDevicePhysicalInputElementChange) -> @Objc2Runtime.ClassDecl
 pub fn GCDevicePhysicalInputStateDiff::on_changed_elements(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSEnumerator?) -> @Objc2Runtime.ClassDecl
@@ -2235,6 +2243,7 @@ pub fn GCDirectionPadElement::equal(Self, Self) -> Bool
 pub fn GCDirectionPadElement::from_object(@Objc2Runtime.Object) -> Self
 pub fn GCDirectionPadElement::hash(Self) -> Int32
 pub fn GCDirectionPadElement::hash_combine(Self, Hasher) -> Unit
+pub fn GCDirectionPadElement::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn GCDirectionPadElement::left(Self) -> GCLinearInput
 pub fn GCDirectionPadElement::not_equal(Self, Self) -> Bool
 pub fn GCDirectionPadElement::on_down(@Objc2Runtime.ClassDecl, (Self) -> GCLinearInput?) -> @Objc2Runtime.ClassDecl
@@ -2923,6 +2932,7 @@ pub fn GCGameControllerSceneDelegate::equal(Self, Self) -> Bool
 pub fn GCGameControllerSceneDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn GCGameControllerSceneDelegate::hash(Self) -> Int32
 pub fn GCGameControllerSceneDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn GCGameControllerSceneDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn GCGameControllerSceneDelegate::not_equal(Self, Self) -> Bool
 pub fn GCGameControllerSceneDelegate::on_did_activate_game_controller_with_context(@Objc2Runtime.ClassDecl, (Self, @UIKit.UIScene, GCGameControllerActivationContext) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn GCGameControllerSceneDelegate::output(Self, &Logger) -> Unit
@@ -3224,6 +3234,7 @@ pub fn GCLinearInput::equal(Self, Self) -> Bool
 pub fn GCLinearInput::from_object(@Objc2Runtime.Object) -> Self
 pub fn GCLinearInput::hash(Self) -> Int32
 pub fn GCLinearInput::hash_combine(Self, Hasher) -> Unit
+pub fn GCLinearInput::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn GCLinearInput::is_analog(Self) -> Bool
 pub fn GCLinearInput::last_value_latency(Self) -> Double
 pub fn GCLinearInput::last_value_timestamp(Self) -> Double
@@ -3585,6 +3596,7 @@ pub fn GCPhysicalInputElement::equal(Self, Self) -> Bool
 pub fn GCPhysicalInputElement::from_object(@Objc2Runtime.Object) -> Self
 pub fn GCPhysicalInputElement::hash(Self) -> Int32
 pub fn GCPhysicalInputElement::hash_combine(Self, Hasher) -> Unit
+pub fn GCPhysicalInputElement::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn GCPhysicalInputElement::localized_name(Self) -> String?
 pub fn GCPhysicalInputElement::not_equal(Self, Self) -> Bool
 pub fn GCPhysicalInputElement::on_aliases(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSSet?) -> @Objc2Runtime.ClassDecl
@@ -3661,6 +3673,7 @@ pub fn GCPhysicalInputExtents::equal(Self, Self) -> Bool
 pub fn GCPhysicalInputExtents::from_object(@Objc2Runtime.Object) -> Self
 pub fn GCPhysicalInputExtents::hash(Self) -> Int32
 pub fn GCPhysicalInputExtents::hash_combine(Self, Hasher) -> Unit
+pub fn GCPhysicalInputExtents::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn GCPhysicalInputExtents::maximum_value(Self) -> Double raise @Objc2Runtime.CocoaError
 pub fn GCPhysicalInputExtents::maximum_value_available() -> Bool
 pub fn GCPhysicalInputExtents::minimum_value(Self) -> Double raise @Objc2Runtime.CocoaError
@@ -3762,6 +3775,7 @@ pub fn GCPhysicalInputSource::equal(Self, Self) -> Bool
 pub fn GCPhysicalInputSource::from_object(@Objc2Runtime.Object) -> Self
 pub fn GCPhysicalInputSource::hash(Self) -> Int32
 pub fn GCPhysicalInputSource::hash_combine(Self, Hasher) -> Unit
+pub fn GCPhysicalInputSource::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn GCPhysicalInputSource::not_equal(Self, Self) -> Bool
 pub fn GCPhysicalInputSource::on_direction(@Objc2Runtime.ClassDecl, (Self) -> @Objc2Runtime.Bitflags[GCPhysicalInputSourceDirection]) -> @Objc2Runtime.ClassDecl
 pub fn GCPhysicalInputSource::on_element_aliases(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSSet?) -> @Objc2Runtime.ClassDecl
@@ -3795,6 +3809,7 @@ pub fn GCPressedStateInput::equal(Self, Self) -> Bool
 pub fn GCPressedStateInput::from_object(@Objc2Runtime.Object) -> Self
 pub fn GCPressedStateInput::hash(Self) -> Int32
 pub fn GCPressedStateInput::hash_combine(Self, Hasher) -> Unit
+pub fn GCPressedStateInput::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn GCPressedStateInput::is_pressed(Self) -> Bool
 pub fn GCPressedStateInput::last_pressed_state_latency(Self) -> Double
 pub fn GCPressedStateInput::last_pressed_state_timestamp(Self) -> Double
@@ -3992,6 +4007,7 @@ pub fn GCRelativeInput::equal(Self, Self) -> Bool
 pub fn GCRelativeInput::from_object(@Objc2Runtime.Object) -> Self
 pub fn GCRelativeInput::hash(Self) -> Int32
 pub fn GCRelativeInput::hash_combine(Self, Hasher) -> Unit
+pub fn GCRelativeInput::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn GCRelativeInput::is_analog(Self) -> Bool
 pub fn GCRelativeInput::last_delta_latency(Self) -> Double
 pub fn GCRelativeInput::last_delta_timestamp(Self) -> Double
@@ -4240,6 +4256,7 @@ pub fn GCSwitchElement::equal(Self, Self) -> Bool
 pub fn GCSwitchElement::from_object(@Objc2Runtime.Object) -> Self
 pub fn GCSwitchElement::hash(Self) -> Int32
 pub fn GCSwitchElement::hash_combine(Self, Hasher) -> Unit
+pub fn GCSwitchElement::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn GCSwitchElement::not_equal(Self, Self) -> Bool
 pub fn GCSwitchElement::on_position_input(@Objc2Runtime.ClassDecl, (Self) -> GCSwitchPositionInput?) -> @Objc2Runtime.ClassDecl
 pub fn GCSwitchElement::output(Self, &Logger) -> Unit
@@ -4263,6 +4280,7 @@ pub fn GCSwitchPositionInput::equal(Self, Self) -> Bool
 pub fn GCSwitchPositionInput::from_object(@Objc2Runtime.Object) -> Self
 pub fn GCSwitchPositionInput::hash(Self) -> Int32
 pub fn GCSwitchPositionInput::hash_combine(Self, Hasher) -> Unit
+pub fn GCSwitchPositionInput::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn GCSwitchPositionInput::is_sequential(Self) -> Bool
 pub fn GCSwitchPositionInput::last_position_latency(Self) -> Double
 pub fn GCSwitchPositionInput::last_position_timestamp(Self) -> Double
@@ -4344,6 +4362,7 @@ pub fn GCTouchedStateInput::equal(Self, Self) -> Bool
 pub fn GCTouchedStateInput::from_object(@Objc2Runtime.Object) -> Self
 pub fn GCTouchedStateInput::hash(Self) -> Int32
 pub fn GCTouchedStateInput::hash_combine(Self, Hasher) -> Unit
+pub fn GCTouchedStateInput::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn GCTouchedStateInput::is_touched(Self) -> Bool
 pub fn GCTouchedStateInput::last_touched_state_latency(Self) -> Double
 pub fn GCTouchedStateInput::last_touched_state_timestamp(Self) -> Double

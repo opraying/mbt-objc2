@@ -82,6 +82,7 @@ pub fn PGDevice::finish_suspend(Self) -> @Foundation.NSData?
 pub fn PGDevice::from_object(@Objc2Runtime.Object) -> Self
 pub fn PGDevice::hash(Self) -> Int32
 pub fn PGDevice::hash_combine(Self, Hasher) -> Unit
+pub fn PGDevice::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn PGDevice::mmio_read_at_offset(Self, UInt64) -> UInt32
 pub fn PGDevice::mmio_write_at_offset(Self, UInt64, value~ : UInt32) -> Unit
 pub fn PGDevice::new_display_with_descriptor(Self, PGDisplayDescriptor, port~ : UInt64, serial_num~ : UInt32) -> PGDisplay?
@@ -185,6 +186,7 @@ pub fn PGDisplay::guest_present_count(Self) -> UInt64
 pub fn PGDisplay::hash(Self) -> Int32
 pub fn PGDisplay::hash_combine(Self, Hasher) -> Unit
 pub fn PGDisplay::host_present_count(Self) -> UInt64
+pub fn PGDisplay::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn PGDisplay::minimum_texture_usage(Self) -> @Objc2Runtime.Bitflags[@Metal.MTLTextureUsage]
 pub fn PGDisplay::mode_change_handler(Self) -> @Objc2Runtime.Block?
 pub fn PGDisplay::mode_list(Self) -> @Foundation.NSArrayOf[PGDisplayMode]

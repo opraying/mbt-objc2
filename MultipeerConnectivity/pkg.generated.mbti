@@ -117,6 +117,7 @@ pub fn MCAdvertiserAssistantDelegate::equal(Self, Self) -> Bool
 pub fn MCAdvertiserAssistantDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn MCAdvertiserAssistantDelegate::hash(Self) -> Int32
 pub fn MCAdvertiserAssistantDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn MCAdvertiserAssistantDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MCAdvertiserAssistantDelegate::not_equal(Self, Self) -> Bool
 pub fn MCAdvertiserAssistantDelegate::on_advertiser_assistant_did_dismiss_invitation(@Objc2Runtime.ClassDecl, (Self, MCAdvertiserAssistant) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn MCAdvertiserAssistantDelegate::on_advertiser_assistant_will_present_invitation(@Objc2Runtime.ClassDecl, (Self, MCAdvertiserAssistant) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -219,6 +220,7 @@ pub fn MCBrowserViewControllerDelegate::equal(Self, Self) -> Bool
 pub fn MCBrowserViewControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn MCBrowserViewControllerDelegate::hash(Self) -> Int32
 pub fn MCBrowserViewControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn MCBrowserViewControllerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MCBrowserViewControllerDelegate::not_equal(Self, Self) -> Bool
 pub fn MCBrowserViewControllerDelegate::on_browser_view_controller_did_finish(@Objc2Runtime.ClassDecl, (Self, MCBrowserViewController) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn MCBrowserViewControllerDelegate::on_browser_view_controller_was_cancelled(@Objc2Runtime.ClassDecl, (Self, MCBrowserViewController) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -350,6 +352,7 @@ pub fn MCNearbyServiceAdvertiserDelegate::equal(Self, Self) -> Bool
 pub fn MCNearbyServiceAdvertiserDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn MCNearbyServiceAdvertiserDelegate::hash(Self) -> Int32
 pub fn MCNearbyServiceAdvertiserDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn MCNearbyServiceAdvertiserDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MCNearbyServiceAdvertiserDelegate::not_equal(Self, Self) -> Bool
 pub fn MCNearbyServiceAdvertiserDelegate::on_did_not_start_advertising_peer(@Objc2Runtime.ClassDecl, (Self, MCNearbyServiceAdvertiser, @Foundation.NSError) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn MCNearbyServiceAdvertiserDelegate::on_did_receive_invitation_from_peer(@Objc2Runtime.ClassDecl, (Self, MCNearbyServiceAdvertiser, MCPeerID, @Foundation.NSData?, (Bool, MCSession?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -432,6 +435,7 @@ pub fn MCNearbyServiceBrowserDelegate::equal(Self, Self) -> Bool
 pub fn MCNearbyServiceBrowserDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn MCNearbyServiceBrowserDelegate::hash(Self) -> Int32
 pub fn MCNearbyServiceBrowserDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn MCNearbyServiceBrowserDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MCNearbyServiceBrowserDelegate::not_equal(Self, Self) -> Bool
 pub fn MCNearbyServiceBrowserDelegate::on_did_not_start_browsing_for_peers(@Objc2Runtime.ClassDecl, (Self, MCNearbyServiceBrowser, @Foundation.NSError) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn MCNearbyServiceBrowserDelegate::on_found_peer(@Objc2Runtime.ClassDecl, (Self, MCNearbyServiceBrowser, MCPeerID, @Foundation.NSDictionary?) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -577,6 +581,7 @@ pub fn MCSessionDelegate::equal(Self, Self) -> Bool
 pub fn MCSessionDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn MCSessionDelegate::hash(Self) -> Int32
 pub fn MCSessionDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn MCSessionDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MCSessionDelegate::not_equal(Self, Self) -> Bool
 pub fn MCSessionDelegate::on_did_finish_receiving_resource_with_name(@Objc2Runtime.ClassDecl, (Self, MCSession, @Foundation.NSString, MCPeerID, @Foundation.NSURL?, @Foundation.NSError?) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn MCSessionDelegate::on_did_receive_certificate(@Objc2Runtime.ClassDecl, (Self, MCSession, @Foundation.NSArray?, MCPeerID, (Bool) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl

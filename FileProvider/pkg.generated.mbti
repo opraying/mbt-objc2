@@ -149,6 +149,7 @@ pub fn NSFileProviderChangeObserver::finish_enumerating_with_error(Self, @Founda
 pub fn NSFileProviderChangeObserver::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSFileProviderChangeObserver::hash(Self) -> Int32
 pub fn NSFileProviderChangeObserver::hash_combine(Self, Hasher) -> Unit
+pub fn NSFileProviderChangeObserver::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSFileProviderChangeObserver::not_equal(Self, Self) -> Bool
 pub fn NSFileProviderChangeObserver::on_did_delete_items_with_identifiers(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSArray) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn NSFileProviderChangeObserver::on_did_update_items(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSArray) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -203,6 +204,7 @@ pub fn NSFileProviderCustomAction::equal(Self, Self) -> Bool
 pub fn NSFileProviderCustomAction::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSFileProviderCustomAction::hash(Self) -> Int32
 pub fn NSFileProviderCustomAction::hash_combine(Self, Hasher) -> Unit
+pub fn NSFileProviderCustomAction::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSFileProviderCustomAction::not_equal(Self, Self) -> Bool
 pub fn NSFileProviderCustomAction::on_perform_action_with_identifier(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSString, @Foundation.NSArray, (@Foundation.NSError?) -> Unit) -> @Foundation.NSProgress?) -> @Objc2Runtime.ClassDecl
 pub fn NSFileProviderCustomAction::output(Self, &Logger) -> Unit
@@ -341,6 +343,7 @@ pub fn NSFileProviderDomainState::equal(Self, Self) -> Bool
 pub fn NSFileProviderDomainState::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSFileProviderDomainState::hash(Self) -> Int32
 pub fn NSFileProviderDomainState::hash_combine(Self, Hasher) -> Unit
+pub fn NSFileProviderDomainState::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSFileProviderDomainState::not_equal(Self, Self) -> Bool
 pub fn NSFileProviderDomainState::on_domain_version(@Objc2Runtime.ClassDecl, (Self) -> NSFileProviderDomainVersion?) -> @Objc2Runtime.ClassDecl
 pub fn NSFileProviderDomainState::on_user_info(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSDictionary?) -> @Objc2Runtime.ClassDecl
@@ -422,6 +425,7 @@ pub fn NSFileProviderEnumerating::equal(Self, Self) -> Bool
 pub fn NSFileProviderEnumerating::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSFileProviderEnumerating::hash(Self) -> Int32
 pub fn NSFileProviderEnumerating::hash_combine(Self, Hasher) -> Unit
+pub fn NSFileProviderEnumerating::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSFileProviderEnumerating::not_equal(Self, Self) -> Bool
 pub fn NSFileProviderEnumerating::on_enumerator_for_container_item_identifier(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSString, NSFileProviderRequest, @Objc2Runtime.Ptr) -> NSFileProviderEnumerator?) -> @Objc2Runtime.ClassDecl
 pub fn NSFileProviderEnumerating::output(Self, &Logger) -> Unit
@@ -446,6 +450,7 @@ pub fn NSFileProviderEnumerationObserver::finish_enumerating_with_error(Self, @F
 pub fn NSFileProviderEnumerationObserver::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSFileProviderEnumerationObserver::hash(Self) -> Int32
 pub fn NSFileProviderEnumerationObserver::hash_combine(Self, Hasher) -> Unit
+pub fn NSFileProviderEnumerationObserver::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSFileProviderEnumerationObserver::not_equal(Self, Self) -> Bool
 pub fn NSFileProviderEnumerationObserver::on_did_enumerate_items(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSArray) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn NSFileProviderEnumerationObserver::on_finish_enumerating_up_to_page(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSData?) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -476,6 +481,7 @@ pub fn NSFileProviderEnumerator::equal(Self, Self) -> Bool
 pub fn NSFileProviderEnumerator::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSFileProviderEnumerator::hash(Self) -> Int32
 pub fn NSFileProviderEnumerator::hash_combine(Self, Hasher) -> Unit
+pub fn NSFileProviderEnumerator::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSFileProviderEnumerator::invalidate(Self) -> Unit
 pub fn NSFileProviderEnumerator::not_equal(Self, Self) -> Bool
 pub fn NSFileProviderEnumerator::on_current_sync_anchor_with(@Objc2Runtime.ClassDecl, (Self, (@Foundation.NSObject?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -643,6 +649,7 @@ pub fn NSFileProviderExternalVolumeHandling::equal(Self, Self) -> Bool
 pub fn NSFileProviderExternalVolumeHandling::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSFileProviderExternalVolumeHandling::hash(Self) -> Int32
 pub fn NSFileProviderExternalVolumeHandling::hash_combine(Self, Hasher) -> Unit
+pub fn NSFileProviderExternalVolumeHandling::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSFileProviderExternalVolumeHandling::not_equal(Self, Self) -> Bool
 pub fn NSFileProviderExternalVolumeHandling::on_should_connect_external_domain_with(@Objc2Runtime.ClassDecl, (Self, (@Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn NSFileProviderExternalVolumeHandling::output(Self, &Logger) -> Unit
@@ -684,6 +691,7 @@ pub fn[S : @Foundation.ToNSString] NSFileProviderIncrementalContentFetching::fet
 pub fn NSFileProviderIncrementalContentFetching::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSFileProviderIncrementalContentFetching::hash(Self) -> Int32
 pub fn NSFileProviderIncrementalContentFetching::hash_combine(Self, Hasher) -> Unit
+pub fn NSFileProviderIncrementalContentFetching::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSFileProviderIncrementalContentFetching::not_equal(Self, Self) -> Bool
 pub fn NSFileProviderIncrementalContentFetching::on_fetch_contents_for_item_with_identifier(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSString, NSFileProviderItemVersion?, @Foundation.NSURL, NSFileProviderItemVersion, NSFileProviderRequest, (@Foundation.NSURL?, NSFileProviderItem?, @Foundation.NSError?) -> Unit) -> @Foundation.NSProgress?) -> @Objc2Runtime.ClassDecl
 pub fn NSFileProviderIncrementalContentFetching::output(Self, &Logger) -> Unit
@@ -717,6 +725,7 @@ pub fn NSFileProviderItem::filename(Self) -> String
 pub fn NSFileProviderItem::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSFileProviderItem::hash(Self) -> Int32
 pub fn NSFileProviderItem::hash_combine(Self, Hasher) -> Unit
+pub fn NSFileProviderItem::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSFileProviderItem::is_downloaded(Self) -> Bool
 pub fn NSFileProviderItem::is_downloading(Self) -> Bool
 pub fn NSFileProviderItem::is_most_recent_version_downloaded(Self) -> Bool
@@ -809,6 +818,7 @@ pub fn NSFileProviderItemDecorating::equal(Self, Self) -> Bool
 pub fn NSFileProviderItemDecorating::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSFileProviderItemDecorating::hash(Self) -> Int32
 pub fn NSFileProviderItemDecorating::hash_combine(Self, Hasher) -> Unit
+pub fn NSFileProviderItemDecorating::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSFileProviderItemDecorating::not_equal(Self, Self) -> Bool
 pub fn NSFileProviderItemDecorating::on_decorations(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSArray?) -> @Objc2Runtime.ClassDecl
 pub fn NSFileProviderItemDecorating::output(Self, &Logger) -> Unit
@@ -1068,6 +1078,7 @@ pub fn NSFileProviderKnownFolderSupporting::get_known_folder_locations_raw(Self,
 pub fn NSFileProviderKnownFolderSupporting::get_known_folder_locations_raw_available() -> Bool
 pub fn NSFileProviderKnownFolderSupporting::hash(Self) -> Int32
 pub fn NSFileProviderKnownFolderSupporting::hash_combine(Self, Hasher) -> Unit
+pub fn NSFileProviderKnownFolderSupporting::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSFileProviderKnownFolderSupporting::not_equal(Self, Self) -> Bool
 pub fn NSFileProviderKnownFolderSupporting::on_get_known_folder_locations(@Objc2Runtime.ClassDecl, (Self, @Objc2Runtime.Bitflags[NSFileProviderKnownFolders], (NSFileProviderKnownFolderLocations?, @Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn NSFileProviderKnownFolderSupporting::output(Self, &Logger) -> Unit
@@ -1270,6 +1281,7 @@ pub fn[S : @Foundation.ToNSString] NSFileProviderPartialContentFetching::fetch_p
 pub fn NSFileProviderPartialContentFetching::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSFileProviderPartialContentFetching::hash(Self) -> Int32
 pub fn NSFileProviderPartialContentFetching::hash_combine(Self, Hasher) -> Unit
+pub fn NSFileProviderPartialContentFetching::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSFileProviderPartialContentFetching::not_equal(Self, Self) -> Bool
 pub fn NSFileProviderPartialContentFetching::on_fetch_partial_contents_for_item_with_identifier(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSString, NSFileProviderItemVersion, NSFileProviderRequest, @Foundation.NSRange, UInt64, @Objc2Runtime.Bitflags[NSFileProviderFetchContentsOptions], @Objc2Runtime.Block) -> @Foundation.NSProgress?) -> @Objc2Runtime.ClassDecl
 pub fn NSFileProviderPartialContentFetching::output(Self, &Logger) -> Unit
@@ -1293,6 +1305,7 @@ pub fn NSFileProviderPendingSetEnumerator::equal(Self, Self) -> Bool
 pub fn NSFileProviderPendingSetEnumerator::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSFileProviderPendingSetEnumerator::hash(Self) -> Int32
 pub fn NSFileProviderPendingSetEnumerator::hash_combine(Self, Hasher) -> Unit
+pub fn NSFileProviderPendingSetEnumerator::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSFileProviderPendingSetEnumerator::is_maximum_size_reached(Self) -> Bool
 pub fn NSFileProviderPendingSetEnumerator::not_equal(Self, Self) -> Bool
 pub fn NSFileProviderPendingSetEnumerator::on_domain_version(@Objc2Runtime.ClassDecl, (Self) -> NSFileProviderDomainVersion?) -> @Objc2Runtime.ClassDecl
@@ -1327,6 +1340,7 @@ pub fn[S : @Foundation.ToNSString] NSFileProviderReplicatedExtension::fetch_cont
 pub fn NSFileProviderReplicatedExtension::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSFileProviderReplicatedExtension::hash(Self) -> Int32
 pub fn NSFileProviderReplicatedExtension::hash_combine(Self, Hasher) -> Unit
+pub fn NSFileProviderReplicatedExtension::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSFileProviderReplicatedExtension::import_did_finish(Self, () -> Unit) -> Unit
 pub async fn NSFileProviderReplicatedExtension::import_did_finish_async(Self) -> Unit raise @Objc2Runtime.CocoaError
 pub fn NSFileProviderReplicatedExtension::import_did_finish_raw(Self, @Objc2Runtime.Block) -> Unit
@@ -1430,6 +1444,7 @@ pub fn NSFileProviderSearchEnumerationObserver::finish_enumerating_with_error_av
 pub fn NSFileProviderSearchEnumerationObserver::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSFileProviderSearchEnumerationObserver::hash(Self) -> Int32
 pub fn NSFileProviderSearchEnumerationObserver::hash_combine(Self, Hasher) -> Unit
+pub fn NSFileProviderSearchEnumerationObserver::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSFileProviderSearchEnumerationObserver::maximum_number_of_results_per_page(Self) -> Int64 raise @Objc2Runtime.CocoaError
 pub fn NSFileProviderSearchEnumerationObserver::maximum_number_of_results_per_page_available() -> Bool
 pub fn NSFileProviderSearchEnumerationObserver::not_equal(Self, Self) -> Bool
@@ -1458,6 +1473,7 @@ pub fn NSFileProviderSearchEnumerator::equal(Self, Self) -> Bool
 pub fn NSFileProviderSearchEnumerator::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSFileProviderSearchEnumerator::hash(Self) -> Int32
 pub fn NSFileProviderSearchEnumerator::hash_combine(Self, Hasher) -> Unit
+pub fn NSFileProviderSearchEnumerator::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSFileProviderSearchEnumerator::invalidate(Self) -> Unit raise @Objc2Runtime.CocoaError
 pub fn NSFileProviderSearchEnumerator::invalidate_available() -> Bool
 pub fn NSFileProviderSearchEnumerator::not_equal(Self, Self) -> Bool
@@ -1492,6 +1508,7 @@ pub fn NSFileProviderSearchResult::filename_available() -> Bool
 pub fn NSFileProviderSearchResult::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSFileProviderSearchResult::hash(Self) -> Int32
 pub fn NSFileProviderSearchResult::hash_combine(Self, Hasher) -> Unit
+pub fn NSFileProviderSearchResult::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSFileProviderSearchResult::item_identifier(Self) -> String raise @Objc2Runtime.CocoaError
 pub fn NSFileProviderSearchResult::item_identifier_available() -> Bool
 pub fn NSFileProviderSearchResult::last_used_date(Self) -> @Foundation.NSDate? raise @Objc2Runtime.CocoaError
@@ -1523,6 +1540,7 @@ pub fn NSFileProviderSearching::equal(Self, Self) -> Bool
 pub fn NSFileProviderSearching::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSFileProviderSearching::hash(Self) -> Int32
 pub fn NSFileProviderSearching::hash_combine(Self, Hasher) -> Unit
+pub fn NSFileProviderSearching::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSFileProviderSearching::not_equal(Self, Self) -> Bool
 pub fn NSFileProviderSearching::on_search_enumerator_for_string_search_request(@Objc2Runtime.ClassDecl, (Self, NSFileProviderStringSearchRequest) -> NSFileProviderSearchEnumerator?) -> @Objc2Runtime.ClassDecl
 pub fn NSFileProviderSearching::output(Self, &Logger) -> Unit
@@ -1546,6 +1564,7 @@ pub fn NSFileProviderServiceSource::equal(Self, Self) -> Bool
 pub fn NSFileProviderServiceSource::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSFileProviderServiceSource::hash(Self) -> Int32
 pub fn NSFileProviderServiceSource::hash_combine(Self, Hasher) -> Unit
+pub fn NSFileProviderServiceSource::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSFileProviderServiceSource::is_restricted(Self) -> Bool
 pub fn NSFileProviderServiceSource::make_listener_endpoint(Self) -> @Foundation.NSXPCListenerEndpoint raise @Objc2Runtime.CocoaError
 pub fn NSFileProviderServiceSource::not_equal(Self, Self) -> Bool
@@ -1572,6 +1591,7 @@ pub fn NSFileProviderServicing::equal(Self, Self) -> Bool
 pub fn NSFileProviderServicing::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSFileProviderServicing::hash(Self) -> Int32
 pub fn NSFileProviderServicing::hash_combine(Self, Hasher) -> Unit
+pub fn NSFileProviderServicing::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSFileProviderServicing::not_equal(Self, Self) -> Bool
 pub fn NSFileProviderServicing::on_supported_service_sources_for_item_identifier(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSString, (@Foundation.NSArray?, @Foundation.NSError?) -> Unit) -> @Foundation.NSProgress?) -> @Objc2Runtime.ClassDecl
 pub fn NSFileProviderServicing::output(Self, &Logger) -> Unit
@@ -1676,6 +1696,7 @@ pub fn NSFileProviderTestingChildrenEnumeration::equal(Self, Self) -> Bool
 pub fn NSFileProviderTestingChildrenEnumeration::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSFileProviderTestingChildrenEnumeration::hash(Self) -> Int32
 pub fn NSFileProviderTestingChildrenEnumeration::hash_combine(Self, Hasher) -> Unit
+pub fn NSFileProviderTestingChildrenEnumeration::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSFileProviderTestingChildrenEnumeration::item_identifier(Self) -> String
 pub fn NSFileProviderTestingChildrenEnumeration::not_equal(Self, Self) -> Bool
 pub fn NSFileProviderTestingChildrenEnumeration::on_item_identifier(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSString?) -> @Objc2Runtime.ClassDecl
@@ -1701,6 +1722,7 @@ pub fn NSFileProviderTestingCollisionResolution::equal(Self, Self) -> Bool
 pub fn NSFileProviderTestingCollisionResolution::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSFileProviderTestingCollisionResolution::hash(Self) -> Int32
 pub fn NSFileProviderTestingCollisionResolution::hash_combine(Self, Hasher) -> Unit
+pub fn NSFileProviderTestingCollisionResolution::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSFileProviderTestingCollisionResolution::not_equal(Self, Self) -> Bool
 pub fn NSFileProviderTestingCollisionResolution::on_renamed_item(@Objc2Runtime.ClassDecl, (Self) -> NSFileProviderItem?) -> @Objc2Runtime.ClassDecl
 pub fn NSFileProviderTestingCollisionResolution::on_side(@Objc2Runtime.ClassDecl, (Self) -> NSFileProviderTestingOperationSide) -> @Objc2Runtime.ClassDecl
@@ -1726,6 +1748,7 @@ pub fn NSFileProviderTestingContentFetch::equal(Self, Self) -> Bool
 pub fn NSFileProviderTestingContentFetch::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSFileProviderTestingContentFetch::hash(Self) -> Int32
 pub fn NSFileProviderTestingContentFetch::hash_combine(Self, Hasher) -> Unit
+pub fn NSFileProviderTestingContentFetch::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSFileProviderTestingContentFetch::item_identifier(Self) -> String
 pub fn NSFileProviderTestingContentFetch::not_equal(Self, Self) -> Bool
 pub fn NSFileProviderTestingContentFetch::on_item_identifier(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSString?) -> @Objc2Runtime.ClassDecl
@@ -1752,6 +1775,7 @@ pub fn NSFileProviderTestingCreation::equal(Self, Self) -> Bool
 pub fn NSFileProviderTestingCreation::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSFileProviderTestingCreation::hash(Self) -> Int32
 pub fn NSFileProviderTestingCreation::hash_combine(Self, Hasher) -> Unit
+pub fn NSFileProviderTestingCreation::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSFileProviderTestingCreation::not_equal(Self, Self) -> Bool
 pub fn NSFileProviderTestingCreation::on_domain_version(@Objc2Runtime.ClassDecl, (Self) -> NSFileProviderDomainVersion?) -> @Objc2Runtime.ClassDecl
 pub fn NSFileProviderTestingCreation::on_source_item(@Objc2Runtime.ClassDecl, (Self) -> NSFileProviderItem?) -> @Objc2Runtime.ClassDecl
@@ -1779,6 +1803,7 @@ pub fn NSFileProviderTestingDeletion::equal(Self, Self) -> Bool
 pub fn NSFileProviderTestingDeletion::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSFileProviderTestingDeletion::hash(Self) -> Int32
 pub fn NSFileProviderTestingDeletion::hash_combine(Self, Hasher) -> Unit
+pub fn NSFileProviderTestingDeletion::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSFileProviderTestingDeletion::not_equal(Self, Self) -> Bool
 pub fn NSFileProviderTestingDeletion::on_domain_version(@Objc2Runtime.ClassDecl, (Self) -> NSFileProviderDomainVersion?) -> @Objc2Runtime.ClassDecl
 pub fn NSFileProviderTestingDeletion::on_source_item_identifier(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSString?) -> @Objc2Runtime.ClassDecl
@@ -1809,6 +1834,7 @@ pub fn NSFileProviderTestingIngestion::equal(Self, Self) -> Bool
 pub fn NSFileProviderTestingIngestion::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSFileProviderTestingIngestion::hash(Self) -> Int32
 pub fn NSFileProviderTestingIngestion::hash_combine(Self, Hasher) -> Unit
+pub fn NSFileProviderTestingIngestion::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSFileProviderTestingIngestion::item(Self) -> NSFileProviderItem?
 pub fn NSFileProviderTestingIngestion::item_identifier(Self) -> String
 pub fn NSFileProviderTestingIngestion::not_equal(Self, Self) -> Bool
@@ -1836,6 +1862,7 @@ pub fn NSFileProviderTestingLookup::equal(Self, Self) -> Bool
 pub fn NSFileProviderTestingLookup::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSFileProviderTestingLookup::hash(Self) -> Int32
 pub fn NSFileProviderTestingLookup::hash_combine(Self, Hasher) -> Unit
+pub fn NSFileProviderTestingLookup::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSFileProviderTestingLookup::item_identifier(Self) -> String
 pub fn NSFileProviderTestingLookup::not_equal(Self, Self) -> Bool
 pub fn NSFileProviderTestingLookup::on_item_identifier(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSString?) -> @Objc2Runtime.ClassDecl
@@ -1863,6 +1890,7 @@ pub fn NSFileProviderTestingModification::equal(Self, Self) -> Bool
 pub fn NSFileProviderTestingModification::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSFileProviderTestingModification::hash(Self) -> Int32
 pub fn NSFileProviderTestingModification::hash_combine(Self, Hasher) -> Unit
+pub fn NSFileProviderTestingModification::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSFileProviderTestingModification::not_equal(Self, Self) -> Bool
 pub fn NSFileProviderTestingModification::on_changed_fields(@Objc2Runtime.ClassDecl, (Self) -> @Objc2Runtime.Bitflags[NSFileProviderItemFields]) -> @Objc2Runtime.ClassDecl
 pub fn NSFileProviderTestingModification::on_domain_version(@Objc2Runtime.ClassDecl, (Self) -> NSFileProviderDomainVersion?) -> @Objc2Runtime.ClassDecl
@@ -1901,6 +1929,7 @@ pub fn NSFileProviderTestingOperation::equal(Self, Self) -> Bool
 pub fn NSFileProviderTestingOperation::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSFileProviderTestingOperation::hash(Self) -> Int32
 pub fn NSFileProviderTestingOperation::hash_combine(Self, Hasher) -> Unit
+pub fn NSFileProviderTestingOperation::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSFileProviderTestingOperation::not_equal(Self, Self) -> Bool
 pub fn NSFileProviderTestingOperation::on_as_children_enumeration(@Objc2Runtime.ClassDecl, (Self) -> NSFileProviderTestingChildrenEnumeration?) -> @Objc2Runtime.ClassDecl
 pub fn NSFileProviderTestingOperation::on_as_collision_resolution(@Objc2Runtime.ClassDecl, (Self) -> NSFileProviderTestingCollisionResolution?) -> @Objc2Runtime.ClassDecl
@@ -1982,6 +2011,7 @@ pub fn NSFileProviderThumbnailing::fetch_thumbnails_for_item_identifiers_raw(Sel
 pub fn NSFileProviderThumbnailing::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSFileProviderThumbnailing::hash(Self) -> Int32
 pub fn NSFileProviderThumbnailing::hash_combine(Self, Hasher) -> Unit
+pub fn NSFileProviderThumbnailing::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NSFileProviderThumbnailing::not_equal(Self, Self) -> Bool
 pub fn NSFileProviderThumbnailing::on_fetch_thumbnails_for_item_identifiers(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSArray, @CoreFoundation.CGSize, (@Foundation.NSObject?, @Foundation.NSData?, @Foundation.NSError?) -> Unit, (@Foundation.NSError?) -> Unit) -> @Foundation.NSProgress?) -> @Objc2Runtime.ClassDecl
 pub fn NSFileProviderThumbnailing::output(Self, &Logger) -> Unit
@@ -2003,6 +2033,7 @@ pub fn NSFileProviderUserInteractionSuppressing::equal(Self, Self) -> Bool
 pub fn NSFileProviderUserInteractionSuppressing::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSFileProviderUserInteractionSuppressing::hash(Self) -> Int32
 pub fn NSFileProviderUserInteractionSuppressing::hash_combine(Self, Hasher) -> Unit
+pub fn NSFileProviderUserInteractionSuppressing::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn[S : @Foundation.ToNSString] NSFileProviderUserInteractionSuppressing::is_interaction_suppressed_for_identifier(Self, S) -> Bool
 pub fn NSFileProviderUserInteractionSuppressing::not_equal(Self, Self) -> Bool
 pub fn NSFileProviderUserInteractionSuppressing::on_is_interaction_suppressed_for_identifier(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSString) -> Bool) -> @Objc2Runtime.ClassDecl

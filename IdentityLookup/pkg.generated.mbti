@@ -496,6 +496,7 @@ pub async fn ILMessageFilterCapabilitiesQueryHandling::handle_capabilities_query
 pub fn ILMessageFilterCapabilitiesQueryHandling::handle_capabilities_query_request_raw(Self, ILMessageFilterCapabilitiesQueryRequest, context~ : ILMessageFilterExtensionContext, completion~ : @Objc2Runtime.Block) -> Unit
 pub fn ILMessageFilterCapabilitiesQueryHandling::hash(Self) -> Int32
 pub fn ILMessageFilterCapabilitiesQueryHandling::hash_combine(Self, Hasher) -> Unit
+pub fn ILMessageFilterCapabilitiesQueryHandling::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn ILMessageFilterCapabilitiesQueryHandling::not_equal(Self, Self) -> Bool
 pub fn ILMessageFilterCapabilitiesQueryHandling::on_handle_capabilities_query_request(@Objc2Runtime.ClassDecl, (Self, ILMessageFilterCapabilitiesQueryRequest, ILMessageFilterExtensionContext, (ILMessageFilterCapabilitiesQueryResponse?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn ILMessageFilterCapabilitiesQueryHandling::output(Self, &Logger) -> Unit
@@ -748,6 +749,7 @@ pub async fn ILMessageFilterQueryHandling::handle_query_request_async(Self, ILMe
 pub fn ILMessageFilterQueryHandling::handle_query_request_raw(Self, ILMessageFilterQueryRequest, context~ : ILMessageFilterExtensionContext, completion~ : @Objc2Runtime.Block) -> Unit
 pub fn ILMessageFilterQueryHandling::hash(Self) -> Int32
 pub fn ILMessageFilterQueryHandling::hash_combine(Self, Hasher) -> Unit
+pub fn ILMessageFilterQueryHandling::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn ILMessageFilterQueryHandling::not_equal(Self, Self) -> Bool
 pub fn ILMessageFilterQueryHandling::on_handle_query_request(@Objc2Runtime.ClassDecl, (Self, ILMessageFilterQueryRequest, ILMessageFilterExtensionContext, (ILMessageFilterQueryResponse?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn ILMessageFilterQueryHandling::output(Self, &Logger) -> Unit

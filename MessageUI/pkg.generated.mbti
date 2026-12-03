@@ -120,6 +120,7 @@ pub fn MFComposeAssistantViewControllerDelegate::equal(Self, Self) -> Bool
 pub fn MFComposeAssistantViewControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn MFComposeAssistantViewControllerDelegate::hash(Self) -> Int32
 pub fn MFComposeAssistantViewControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn MFComposeAssistantViewControllerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MFComposeAssistantViewControllerDelegate::not_equal(Self, Self) -> Bool
 pub fn MFComposeAssistantViewControllerDelegate::on_did_compose_draft(@Objc2Runtime.ClassDecl, (Self, MFComposeAssistantViewController, MFMailDraft) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn MFComposeAssistantViewControllerDelegate::output(Self, &Logger) -> Unit
@@ -289,6 +290,7 @@ pub fn MFMailComposeViewControllerDelegate::equal(Self, Self) -> Bool
 pub fn MFMailComposeViewControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn MFMailComposeViewControllerDelegate::hash(Self) -> Int32
 pub fn MFMailComposeViewControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn MFMailComposeViewControllerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MFMailComposeViewControllerDelegate::mail_compose_controller(Self, MFMailComposeViewController, did_finish_with_result~ : MFMailComposeResult, error? : @Foundation.NSError) -> Unit
 pub fn MFMailComposeViewControllerDelegate::not_equal(Self, Self) -> Bool
 pub fn MFMailComposeViewControllerDelegate::on_mail_compose_controller(@Objc2Runtime.ClassDecl, (Self, MFMailComposeViewController, MFMailComposeResult, @Foundation.NSError?) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -451,6 +453,7 @@ pub fn MFMessageComposeViewControllerDelegate::equal(Self, Self) -> Bool
 pub fn MFMessageComposeViewControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn MFMessageComposeViewControllerDelegate::hash(Self) -> Int32
 pub fn MFMessageComposeViewControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn MFMessageComposeViewControllerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MFMessageComposeViewControllerDelegate::message_compose_view_controller(Self, MFMessageComposeViewController, did_finish_with_result~ : MessageComposeResult) -> Unit
 pub fn MFMessageComposeViewControllerDelegate::not_equal(Self, Self) -> Bool
 pub fn MFMessageComposeViewControllerDelegate::on_did_finish_with_result(@Objc2Runtime.ClassDecl, (Self, MFMessageComposeViewController, MessageComposeResult) -> Unit) -> @Objc2Runtime.ClassDecl

@@ -3165,6 +3165,7 @@ pub fn CKRecordKeyValueSetting::equal(Self, Self) -> Bool
 pub fn CKRecordKeyValueSetting::from_object(@Objc2Runtime.Object) -> Self
 pub fn CKRecordKeyValueSetting::hash(Self) -> Int32
 pub fn CKRecordKeyValueSetting::hash_combine(Self, Hasher) -> Unit
+pub fn CKRecordKeyValueSetting::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn CKRecordKeyValueSetting::not_equal(Self, Self) -> Bool
 pub fn[S : @Foundation.ToNSString] CKRecordKeyValueSetting::object_for_key(Self, S) -> @Foundation.NSObject?
 pub fn[S : @Foundation.ToNSString] CKRecordKeyValueSetting::object_for_keyed_subscript(Self, S) -> @Foundation.NSObject?
@@ -4429,6 +4430,7 @@ pub fn CKSyncEngineDelegate::equal(Self, Self) -> Bool
 pub fn CKSyncEngineDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn CKSyncEngineDelegate::hash(Self) -> Int32
 pub fn CKSyncEngineDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn CKSyncEngineDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn CKSyncEngineDelegate::not_equal(Self, Self) -> Bool
 pub fn CKSyncEngineDelegate::on_handle_event(@Objc2Runtime.ClassDecl, (Self, CKSyncEngine, CKSyncEngineEvent) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn CKSyncEngineDelegate::on_next_fetch_changes_options_for_context(@Objc2Runtime.ClassDecl, (Self, CKSyncEngine, CKSyncEngineFetchChangesContext) -> CKSyncEngineFetchChangesOptions?) -> @Objc2Runtime.ClassDecl

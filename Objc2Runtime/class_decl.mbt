@@ -28,6 +28,35 @@ pub struct ClassDecl {
   priv protocols : Array[String]
   priv super_missing : Bool
   priv factory : ((Object) -> Methods)?
+  priv anon : Bool
+}
+
+///|
+let anon_class_cache : Map[String, Class] = Map([])
+
+///|
+let anon_class_seq : Ref[Int32] = { val: 0, }
+
+///|
+fn anon_fnv1a64_hex(s : String) -> String {
+  let mut h : UInt64 = 0xcbf29ce484222325UL
+  for c in s {
+    let cp = c.to_int().to_uint64()
+    h = (h ^ (cp & 0xffUL)) * 0x100000001b3UL
+    if cp > 0xffUL {
+      h = (h ^ ((cp >> 8) & 0xffUL)) * 0x100000001b3UL
+    }
+  }
+  let hex_digits = b"0123456789abcdef"
+  let buf = StringBuilder()
+  for shift = 60; shift >= 0; shift = shift - 4 {
+    let nib = ((h >> shift) & 0xfUL).to_int()
+    match hex_digits[nib].to_int().to_char() {
+      Some(ch) => buf.write_char(ch)
+      None => buf.write_char('0')
+    }
+  }
+  buf.to_string()
 }
 
 ///|
@@ -40,6 +69,24 @@ pub fn ClassDecl::new(name : String, superclass? : Class) -> ClassDecl {
     protocols: [],
     super_missing: false,
     factory: None,
+    anon: false,
+  }
+}
+
+///|
+/// An anonymous class deriving from `superclass` (`NSObject` by default).
+/// Identical `(superclass, protocols, selector+encoding)` shapes reuse a single
+/// canonical Objective-C class, giving exact `-respondsToSelector:` per optional
+/// method subset with zero per-instance class metadata leaks.
+pub fn ClassDecl::anonymous(superclass? : Class) -> ClassDecl {
+  {
+    name: "",
+    superclass,
+    methods: Methods::new(),
+    protocols: [],
+    super_missing: false,
+    factory: None,
+    anon: true,
   }
 }
 
@@ -56,6 +103,23 @@ pub fn ClassDecl::deriving(name : String, superclass : Class?) -> ClassDecl {
     protocols: [],
     super_missing: superclass is None,
     factory: None,
+    anon: false,
+  }
+}
+
+///|
+/// An anonymous class deriving from an optional `superclass` (`None` if the
+/// superclass is absent on this platform). The generated
+/// `C::subclass_anonymous()` calls this.
+pub fn ClassDecl::deriving_anonymous(superclass : Class?) -> ClassDecl {
+  {
+    name: "",
+    superclass,
+    methods: Methods::new(),
+    protocols: [],
+    super_missing: superclass is None,
+    factory: None,
+    anon: true,
   }
 }
 
@@ -126,10 +190,61 @@ fn ClassDecl::install_class_hooks(self : ClassDecl, cls : Class) -> Unit {
 ///|
 /// The Objective-C class: created and registered on first use, else the
 /// existing one with this declaration's missing methods and protocols added.
-/// Also stores `self.methods` as the class's default host when none is set yet.
+/// Also stores `self.methods` as the class's default host when none is set yet
+/// (anonymous classes never register a class-level default host unless
+/// `register_default` is explicitly called).
 pub fn ClassDecl::register(self : ClassDecl) -> Class? {
   if self.super_missing {
     return None
+  }
+  if self.anon {
+    let sup = self.superclass()
+    let sorted_protos = self.protocols.copy()
+    sorted_protos.sort()
+    let proto_key = sorted_protos.join(",")
+    let meth_key = self.methods.signature_key()
+    let key = "\{sup.name_str()}|\{proto_key}|\{meth_key}"
+    match anon_class_cache.get(key) {
+      Some(existing) => {
+        bind_class_imps()
+        match self.factory {
+          Some(f) =>
+            objc2_class_set_factory(existing, { call: fn(o) { f(o).host() }, })
+          None => ()
+        }
+        return Some(existing)
+      }
+      None => ()
+    }
+    let hex = anon_fnv1a64_hex(key)
+    let mut seq = anon_class_seq.val
+    let mut candidate = "MbtObjc2Anon_\{hex}_\{seq}"
+    while Class::lookup_str(candidate) is Some(_) {
+      seq = seq + 1
+      candidate = "MbtObjc2Anon_\{hex}_\{seq}"
+    }
+    anon_class_seq.val = seq + 1
+    let c = match define_class(cstring(candidate), sup) {
+      Some(c) => c
+      None => return None
+    }
+    if !self.methods.install(c) {
+      return None
+    }
+    for p in sorted_protos {
+      match protocol_get_str(p) {
+        Some(proto) => ignore(class_add_protocol(c, proto))
+        None => ()
+      }
+    }
+    register_class_pair(c)
+    bind_class_imps()
+    match self.factory {
+      Some(f) => objc2_class_set_factory(c, { call: fn(o) { f(o).host() }, })
+      None => ()
+    }
+    anon_class_cache.set(key, c)
+    return Some(c)
   }
   let cls = match Class::lookup_str(self.name) {
     Some(existing) => {

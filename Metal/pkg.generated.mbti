@@ -2710,6 +2710,7 @@ pub fn MTL4Archive::equal(Self, Self) -> Bool
 pub fn MTL4Archive::from_object(@Objc2Runtime.Object) -> Self
 pub fn MTL4Archive::hash(Self) -> Int32
 pub fn MTL4Archive::hash_combine(Self, Hasher) -> Unit
+pub fn MTL4Archive::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTL4Archive::label(Self) -> String? raise @Objc2Runtime.CocoaError
 pub fn MTL4Archive::label_available() -> Bool
 pub fn MTL4Archive::new_binary_function_with_descriptor(Self, MTL4BinaryFunctionDescriptor) -> MTL4BinaryFunction raise @Objc2Runtime.CocoaError
@@ -2748,6 +2749,7 @@ pub fn MTL4ArgumentTable::equal(Self, Self) -> Bool
 pub fn MTL4ArgumentTable::from_object(@Objc2Runtime.Object) -> Self
 pub fn MTL4ArgumentTable::hash(Self) -> Int32
 pub fn MTL4ArgumentTable::hash_combine(Self, Hasher) -> Unit
+pub fn MTL4ArgumentTable::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTL4ArgumentTable::label(Self) -> String? raise @Objc2Runtime.CocoaError
 pub fn MTL4ArgumentTable::label_available() -> Bool
 pub fn MTL4ArgumentTable::not_equal(Self, Self) -> Bool
@@ -2885,6 +2887,7 @@ pub fn MTL4BinaryFunction::function_type(Self) -> MTLFunctionType raise @Objc2Ru
 pub fn MTL4BinaryFunction::function_type_available() -> Bool
 pub fn MTL4BinaryFunction::hash(Self) -> Int32
 pub fn MTL4BinaryFunction::hash_combine(Self, Hasher) -> Unit
+pub fn MTL4BinaryFunction::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTL4BinaryFunction::name(Self) -> String? raise @Objc2Runtime.CocoaError
 pub fn MTL4BinaryFunction::name_available() -> Bool
 pub fn MTL4BinaryFunction::not_equal(Self, Self) -> Bool
@@ -3027,6 +3030,7 @@ pub fn MTL4CommandAllocator::equal(Self, Self) -> Bool
 pub fn MTL4CommandAllocator::from_object(@Objc2Runtime.Object) -> Self
 pub fn MTL4CommandAllocator::hash(Self) -> Int32
 pub fn MTL4CommandAllocator::hash_combine(Self, Hasher) -> Unit
+pub fn MTL4CommandAllocator::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTL4CommandAllocator::label(Self) -> String? raise @Objc2Runtime.CocoaError
 pub fn MTL4CommandAllocator::label_available() -> Bool
 pub fn MTL4CommandAllocator::not_equal(Self, Self) -> Bool
@@ -3144,6 +3148,7 @@ pub fn MTL4CommandBuffer::equal(Self, Self) -> Bool
 pub fn MTL4CommandBuffer::from_object(@Objc2Runtime.Object) -> Self
 pub fn MTL4CommandBuffer::hash(Self) -> Int32
 pub fn MTL4CommandBuffer::hash_combine(Self, Hasher) -> Unit
+pub fn MTL4CommandBuffer::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTL4CommandBuffer::label(Self) -> String? raise @Objc2Runtime.CocoaError
 pub fn MTL4CommandBuffer::label_available() -> Bool
 pub fn MTL4CommandBuffer::machine_learning_command_encoder(Self) -> MTL4MachineLearningCommandEncoder? raise @Objc2Runtime.CocoaError
@@ -3290,6 +3295,7 @@ pub fn MTL4CommandEncoder::equal(Self, Self) -> Bool
 pub fn MTL4CommandEncoder::from_object(@Objc2Runtime.Object) -> Self
 pub fn MTL4CommandEncoder::hash(Self) -> Int32
 pub fn MTL4CommandEncoder::hash_combine(Self, Hasher) -> Unit
+pub fn MTL4CommandEncoder::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn[S : @Foundation.ToNSString] MTL4CommandEncoder::insert_debug_signpost(Self, S) -> Unit raise @Objc2Runtime.CocoaError
 pub fn MTL4CommandEncoder::insert_debug_signpost_available() -> Bool
 pub fn MTL4CommandEncoder::label(Self) -> String? raise @Objc2Runtime.CocoaError
@@ -3350,6 +3356,7 @@ pub fn MTL4CommandQueue::equal(Self, Self) -> Bool
 pub fn MTL4CommandQueue::from_object(@Objc2Runtime.Object) -> Self
 pub fn MTL4CommandQueue::hash(Self) -> Int32
 pub fn MTL4CommandQueue::hash_combine(Self, Hasher) -> Unit
+pub fn MTL4CommandQueue::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTL4CommandQueue::label(Self) -> String? raise @Objc2Runtime.CocoaError
 pub fn MTL4CommandQueue::label_available() -> Bool
 pub fn MTL4CommandQueue::not_equal(Self, Self) -> Bool
@@ -3517,6 +3524,7 @@ pub fn MTL4CommitFeedback::gpu_start_time(Self) -> Double raise @Objc2Runtime.Co
 pub fn MTL4CommitFeedback::gpu_start_time_available() -> Bool
 pub fn MTL4CommitFeedback::hash(Self) -> Int32
 pub fn MTL4CommitFeedback::hash_combine(Self, Hasher) -> Unit
+pub fn MTL4CommitFeedback::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTL4CommitFeedback::not_equal(Self, Self) -> Bool
 pub fn MTL4CommitFeedback::on_error(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSError?) -> @Objc2Runtime.ClassDecl
 pub fn MTL4CommitFeedback::on_gpu_end_time(@Objc2Runtime.ClassDecl, (Self) -> Double) -> @Objc2Runtime.ClassDecl
@@ -3620,6 +3628,7 @@ pub fn MTL4Compiler::equal(Self, Self) -> Bool
 pub fn MTL4Compiler::from_object(@Objc2Runtime.Object) -> Self
 pub fn MTL4Compiler::hash(Self) -> Int32
 pub fn MTL4Compiler::hash_combine(Self, Hasher) -> Unit
+pub fn MTL4Compiler::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTL4Compiler::label(Self) -> String? raise @Objc2Runtime.CocoaError
 pub fn MTL4Compiler::label_available() -> Bool
 pub fn MTL4Compiler::new_binary_function_with_descriptor(Self, MTL4BinaryFunctionDescriptor, compiler_task_options? : MTL4CompilerTaskOptions) -> MTL4BinaryFunction raise @Objc2Runtime.CocoaError
@@ -3782,6 +3791,7 @@ pub fn MTL4CompilerTask::equal(Self, Self) -> Bool
 pub fn MTL4CompilerTask::from_object(@Objc2Runtime.Object) -> Self
 pub fn MTL4CompilerTask::hash(Self) -> Int32
 pub fn MTL4CompilerTask::hash_combine(Self, Hasher) -> Unit
+pub fn MTL4CompilerTask::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTL4CompilerTask::not_equal(Self, Self) -> Bool
 pub fn MTL4CompilerTask::on_compiler(@Objc2Runtime.ClassDecl, (Self) -> MTL4Compiler?) -> @Objc2Runtime.ClassDecl
 pub fn MTL4CompilerTask::on_status(@Objc2Runtime.ClassDecl, (Self) -> MTL4CompilerTaskStatus) -> @Objc2Runtime.ClassDecl
@@ -3956,6 +3966,7 @@ pub fn MTL4ComputeCommandEncoder::generate_mipmaps_for_texture(Self, MTLTexture)
 pub fn MTL4ComputeCommandEncoder::generate_mipmaps_for_texture_available() -> Bool
 pub fn MTL4ComputeCommandEncoder::hash(Self) -> Int32
 pub fn MTL4ComputeCommandEncoder::hash_combine(Self, Hasher) -> Unit
+pub fn MTL4ComputeCommandEncoder::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTL4ComputeCommandEncoder::not_equal(Self, Self) -> Bool
 pub fn MTL4ComputeCommandEncoder::on_dispatch_threads_with_indirect_buffer(@Objc2Runtime.ClassDecl, (Self, UInt64) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn MTL4ComputeCommandEncoder::on_execute_commands_in_buffer_indirect_buffer(@Objc2Runtime.ClassDecl, (Self, MTLIndirectCommandBuffer, UInt64) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -4144,6 +4155,7 @@ pub fn MTL4CounterHeap::equal(Self, Self) -> Bool
 pub fn MTL4CounterHeap::from_object(@Objc2Runtime.Object) -> Self
 pub fn MTL4CounterHeap::hash(Self) -> Int32
 pub fn MTL4CounterHeap::hash_combine(Self, Hasher) -> Unit
+pub fn MTL4CounterHeap::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTL4CounterHeap::invalidate_counter_range(Self, @Foundation.NSRange) -> Unit raise @Objc2Runtime.CocoaError
 pub fn MTL4CounterHeap::invalidate_counter_range_available() -> Bool
 pub fn MTL4CounterHeap::label(Self) -> String? raise @Objc2Runtime.CocoaError
@@ -4814,6 +4826,7 @@ pub fn MTL4MachineLearningCommandEncoder::equal(Self, Self) -> Bool
 pub fn MTL4MachineLearningCommandEncoder::from_object(@Objc2Runtime.Object) -> Self
 pub fn MTL4MachineLearningCommandEncoder::hash(Self) -> Int32
 pub fn MTL4MachineLearningCommandEncoder::hash_combine(Self, Hasher) -> Unit
+pub fn MTL4MachineLearningCommandEncoder::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTL4MachineLearningCommandEncoder::not_equal(Self, Self) -> Bool
 pub fn MTL4MachineLearningCommandEncoder::on_dispatch_network_with_intermediates_heap(@Objc2Runtime.ClassDecl, (Self, MTLHeap) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn MTL4MachineLearningCommandEncoder::on_set_argument_table(@Objc2Runtime.ClassDecl, (Self, MTL4ArgumentTable?) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -5014,6 +5027,7 @@ pub fn MTL4MachineLearningPipelineState::equal(Self, Self) -> Bool
 pub fn MTL4MachineLearningPipelineState::from_object(@Objc2Runtime.Object) -> Self
 pub fn MTL4MachineLearningPipelineState::hash(Self) -> Int32
 pub fn MTL4MachineLearningPipelineState::hash_combine(Self, Hasher) -> Unit
+pub fn MTL4MachineLearningPipelineState::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTL4MachineLearningPipelineState::intermediates_heap_size(Self) -> UInt64 raise @Objc2Runtime.CocoaError
 pub fn MTL4MachineLearningPipelineState::intermediates_heap_size_available() -> Bool
 pub fn MTL4MachineLearningPipelineState::label(Self) -> String? raise @Objc2Runtime.CocoaError
@@ -5221,6 +5235,7 @@ pub fn MTL4PipelineDataSetSerializer::equal(Self, Self) -> Bool
 pub fn MTL4PipelineDataSetSerializer::from_object(@Objc2Runtime.Object) -> Self
 pub fn MTL4PipelineDataSetSerializer::hash(Self) -> Int32
 pub fn MTL4PipelineDataSetSerializer::hash_combine(Self, Hasher) -> Unit
+pub fn MTL4PipelineDataSetSerializer::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTL4PipelineDataSetSerializer::not_equal(Self, Self) -> Bool
 pub fn MTL4PipelineDataSetSerializer::on_serialize_as_archive_and_flush_to_url(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSURL, @Objc2Runtime.Ptr) -> Bool) -> @Objc2Runtime.ClassDecl
 pub fn MTL4PipelineDataSetSerializer::on_serialize_as_pipelines_script_with_error(@Objc2Runtime.ClassDecl, (Self, @Objc2Runtime.Ptr) -> @Foundation.NSData?) -> @Objc2Runtime.ClassDecl
@@ -5716,6 +5731,7 @@ pub fn MTL4RenderCommandEncoder::execute_commands_in_buffer_with_range_available
 pub fn MTL4RenderCommandEncoder::from_object(@Objc2Runtime.Object) -> Self
 pub fn MTL4RenderCommandEncoder::hash(Self) -> Int32
 pub fn MTL4RenderCommandEncoder::hash_combine(Self, Hasher) -> Unit
+pub fn MTL4RenderCommandEncoder::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTL4RenderCommandEncoder::not_equal(Self, Self) -> Bool
 pub fn MTL4RenderCommandEncoder::on_draw_indexed_primitives_index_count_index_type_index_buffer_index_buffer_length(@Objc2Runtime.ClassDecl, (Self, MTLPrimitiveType, UInt64, MTLIndexType, UInt64, UInt64) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn MTL4RenderCommandEncoder::on_draw_indexed_primitives_index_count_index_type_index_buffer_index_buffer_length_instance_count(@Objc2Runtime.ClassDecl, (Self, MTLPrimitiveType, UInt64, MTLIndexType, UInt64, UInt64, UInt64) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -6890,6 +6906,7 @@ pub fn MTLAccelerationStructure::from_object(@Objc2Runtime.Object) -> Self
 pub fn MTLAccelerationStructure::gpu_resource_id_f0(Self) -> UInt64
 pub fn MTLAccelerationStructure::hash(Self) -> Int32
 pub fn MTLAccelerationStructure::hash_combine(Self, Hasher) -> Unit
+pub fn MTLAccelerationStructure::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTLAccelerationStructure::not_equal(Self, Self) -> Bool
 pub fn MTLAccelerationStructure::on_size(@Objc2Runtime.ClassDecl, (Self) -> UInt64) -> @Objc2Runtime.ClassDecl
 pub fn MTLAccelerationStructure::output(Self, &Logger) -> Unit
@@ -6975,6 +6992,7 @@ pub fn MTLAccelerationStructureCommandEncoder::equal(Self, Self) -> Bool
 pub fn MTLAccelerationStructureCommandEncoder::from_object(@Objc2Runtime.Object) -> Self
 pub fn MTLAccelerationStructureCommandEncoder::hash(Self) -> Int32
 pub fn MTLAccelerationStructureCommandEncoder::hash_combine(Self, Hasher) -> Unit
+pub fn MTLAccelerationStructureCommandEncoder::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTLAccelerationStructureCommandEncoder::not_equal(Self, Self) -> Bool
 pub fn MTLAccelerationStructureCommandEncoder::on_build_acceleration_structure(@Objc2Runtime.ClassDecl, (Self, MTLAccelerationStructure, MTLAccelerationStructureDescriptor, MTLBuffer, UInt64) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn MTLAccelerationStructureCommandEncoder::on_refit_acceleration_structure_descriptor_destination_scratch_buffer_scratch_buffer_offset(@Objc2Runtime.ClassDecl, (Self, MTLAccelerationStructure, MTLAccelerationStructureDescriptor, MTLAccelerationStructure?, MTLBuffer?, UInt64) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -7705,6 +7723,7 @@ pub fn MTLAllocation::equal(Self, Self) -> Bool
 pub fn MTLAllocation::from_object(@Objc2Runtime.Object) -> Self
 pub fn MTLAllocation::hash(Self) -> Int32
 pub fn MTLAllocation::hash_combine(Self, Hasher) -> Unit
+pub fn MTLAllocation::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTLAllocation::not_equal(Self, Self) -> Bool
 pub fn MTLAllocation::on_allocated_size(@Objc2Runtime.ClassDecl, (Self) -> UInt64) -> @Objc2Runtime.ClassDecl
 pub fn MTLAllocation::output(Self, &Logger) -> Unit
@@ -7925,6 +7944,7 @@ pub fn MTLArgumentEncoder::equal(Self, Self) -> Bool
 pub fn MTLArgumentEncoder::from_object(@Objc2Runtime.Object) -> Self
 pub fn MTLArgumentEncoder::hash(Self) -> Int32
 pub fn MTLArgumentEncoder::hash_combine(Self, Hasher) -> Unit
+pub fn MTLArgumentEncoder::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTLArgumentEncoder::label(Self) -> String?
 pub fn MTLArgumentEncoder::new_argument_encoder_for_buffer_at_index(Self, UInt64) -> Self?
 pub fn MTLArgumentEncoder::not_equal(Self, Self) -> Bool
@@ -8333,6 +8353,7 @@ pub fn MTLBinaryArchive::equal(Self, Self) -> Bool
 pub fn MTLBinaryArchive::from_object(@Objc2Runtime.Object) -> Self
 pub fn MTLBinaryArchive::hash(Self) -> Int32
 pub fn MTLBinaryArchive::hash_combine(Self, Hasher) -> Unit
+pub fn MTLBinaryArchive::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTLBinaryArchive::label(Self) -> String?
 pub fn MTLBinaryArchive::not_equal(Self, Self) -> Bool
 pub fn MTLBinaryArchive::on_add_compute_pipeline_functions_with_descriptor(@Objc2Runtime.ClassDecl, (Self, MTLComputePipelineDescriptor, @Objc2Runtime.Ptr) -> Bool) -> @Objc2Runtime.ClassDecl
@@ -8441,6 +8462,7 @@ pub fn MTLBinding::equal(Self, Self) -> Bool
 pub fn MTLBinding::from_object(@Objc2Runtime.Object) -> Self
 pub fn MTLBinding::hash(Self) -> Int32
 pub fn MTLBinding::hash_combine(Self, Hasher) -> Unit
+pub fn MTLBinding::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTLBinding::index(Self) -> UInt64
 pub fn MTLBinding::is_argument(Self) -> Bool
 pub fn MTLBinding::is_used(Self) -> Bool
@@ -8609,6 +8631,7 @@ pub fn MTLBlitCommandEncoder::generate_mipmaps_for_texture(Self, MTLTexture) -> 
 pub fn MTLBlitCommandEncoder::get_texture_access_counters(Self, MTLTexture, region~ : MTLRegion, mip_level~ : UInt64, slice~ : UInt64, reset_counters~ : Bool, counters_buffer~ : MTLBuffer, counters_buffer_offset~ : UInt64) -> Unit
 pub fn MTLBlitCommandEncoder::hash(Self) -> Int32
 pub fn MTLBlitCommandEncoder::hash_combine(Self, Hasher) -> Unit
+pub fn MTLBlitCommandEncoder::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTLBlitCommandEncoder::not_equal(Self, Self) -> Bool
 pub fn MTLBlitCommandEncoder::on_fill_buffer(@Objc2Runtime.ClassDecl, (Self, MTLBuffer, @Foundation.NSRange, Int32) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn MTLBlitCommandEncoder::on_generate_mipmaps_for_texture(@Objc2Runtime.ClassDecl, (Self, MTLTexture) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -8822,6 +8845,7 @@ pub fn MTLBuffer::from_object(@Objc2Runtime.Object) -> Self
 pub fn MTLBuffer::gpu_address(Self) -> UInt64
 pub fn MTLBuffer::hash(Self) -> Int32
 pub fn MTLBuffer::hash_combine(Self, Hasher) -> Unit
+pub fn MTLBuffer::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTLBuffer::length(Self) -> UInt64
 pub fn MTLBuffer::new_remote_buffer_view_for_device(Self, MTLDevice) -> Self?
 pub fn MTLBuffer::new_tensor_with_descriptor(Self, MTLTensorDescriptor, offset~ : UInt64) -> MTLTensor raise @Objc2Runtime.CocoaError
@@ -8868,6 +8892,7 @@ pub fn MTLBufferBinding::equal(Self, Self) -> Bool
 pub fn MTLBufferBinding::from_object(@Objc2Runtime.Object) -> Self
 pub fn MTLBufferBinding::hash(Self) -> Int32
 pub fn MTLBufferBinding::hash_combine(Self, Hasher) -> Unit
+pub fn MTLBufferBinding::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTLBufferBinding::not_equal(Self, Self) -> Bool
 pub fn MTLBufferBinding::on_buffer_alignment(@Objc2Runtime.ClassDecl, (Self) -> UInt64) -> @Objc2Runtime.ClassDecl
 pub fn MTLBufferBinding::on_buffer_data_size(@Objc2Runtime.ClassDecl, (Self) -> UInt64) -> @Objc2Runtime.ClassDecl
@@ -9201,6 +9226,7 @@ pub fn MTLCaptureScope::equal(Self, Self) -> Bool
 pub fn MTLCaptureScope::from_object(@Objc2Runtime.Object) -> Self
 pub fn MTLCaptureScope::hash(Self) -> Int32
 pub fn MTLCaptureScope::hash_combine(Self, Hasher) -> Unit
+pub fn MTLCaptureScope::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTLCaptureScope::label(Self) -> String?
 pub fn MTLCaptureScope::mtl4_command_queue(Self) -> MTL4CommandQueue?
 pub fn MTLCaptureScope::not_equal(Self, Self) -> Bool
@@ -9280,6 +9306,7 @@ pub fn MTLCommandBuffer::gpu_end_time(Self) -> Double
 pub fn MTLCommandBuffer::gpu_start_time(Self) -> Double
 pub fn MTLCommandBuffer::hash(Self) -> Int32
 pub fn MTLCommandBuffer::hash_combine(Self, Hasher) -> Unit
+pub fn MTLCommandBuffer::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTLCommandBuffer::kernel_end_time(Self) -> Double
 pub fn MTLCommandBuffer::kernel_start_time(Self) -> Double
 pub fn MTLCommandBuffer::label(Self) -> String?
@@ -9419,6 +9446,7 @@ pub fn MTLCommandBufferEncoderInfo::error_state(Self) -> MTLCommandEncoderErrorS
 pub fn MTLCommandBufferEncoderInfo::from_object(@Objc2Runtime.Object) -> Self
 pub fn MTLCommandBufferEncoderInfo::hash(Self) -> Int32
 pub fn MTLCommandBufferEncoderInfo::hash_combine(Self, Hasher) -> Unit
+pub fn MTLCommandBufferEncoderInfo::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTLCommandBufferEncoderInfo::label(Self) -> String
 pub fn MTLCommandBufferEncoderInfo::not_equal(Self, Self) -> Bool
 pub fn MTLCommandBufferEncoderInfo::on_debug_signposts(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSArray?) -> @Objc2Runtime.ClassDecl
@@ -9508,6 +9536,7 @@ pub fn MTLCommandEncoder::equal(Self, Self) -> Bool
 pub fn MTLCommandEncoder::from_object(@Objc2Runtime.Object) -> Self
 pub fn MTLCommandEncoder::hash(Self) -> Int32
 pub fn MTLCommandEncoder::hash_combine(Self, Hasher) -> Unit
+pub fn MTLCommandEncoder::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn[S : @Foundation.ToNSString] MTLCommandEncoder::insert_debug_signpost(Self, S) -> Unit
 pub fn MTLCommandEncoder::label(Self) -> String?
 pub fn MTLCommandEncoder::not_equal(Self, Self) -> Bool
@@ -9573,6 +9602,7 @@ pub fn MTLCommandQueue::equal(Self, Self) -> Bool
 pub fn MTLCommandQueue::from_object(@Objc2Runtime.Object) -> Self
 pub fn MTLCommandQueue::hash(Self) -> Int32
 pub fn MTLCommandQueue::hash_combine(Self, Hasher) -> Unit
+pub fn MTLCommandQueue::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTLCommandQueue::insert_debug_capture_boundary(Self) -> Unit
 pub fn MTLCommandQueue::label(Self) -> String?
 pub fn MTLCommandQueue::not_equal(Self, Self) -> Bool
@@ -9839,6 +9869,7 @@ pub fn MTLComputeCommandEncoder::execute_commands_in_buffer_indirect_buffer(Self
 pub fn MTLComputeCommandEncoder::from_object(@Objc2Runtime.Object) -> Self
 pub fn MTLComputeCommandEncoder::hash(Self) -> Int32
 pub fn MTLComputeCommandEncoder::hash_combine(Self, Hasher) -> Unit
+pub fn MTLComputeCommandEncoder::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTLComputeCommandEncoder::memory_barrier_with_resources_count(Self, ArrayView[MTLResource]) -> Unit
 pub fn MTLComputeCommandEncoder::memory_barrier_with_scope(Self, @Objc2Runtime.Bitflags[MTLBarrierScope]) -> Unit
 pub fn MTLComputeCommandEncoder::not_equal(Self, Self) -> Bool
@@ -10238,6 +10269,7 @@ pub fn MTLComputePipelineState::gpu_resource_id_f0(Self) -> UInt64
 pub fn MTLComputePipelineState::hash(Self) -> Int32
 pub fn MTLComputePipelineState::hash_combine(Self, Hasher) -> Unit
 pub fn MTLComputePipelineState::imageblock_memory_length_for_dimensions(Self, MTLSize) -> UInt64
+pub fn MTLComputePipelineState::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTLComputePipelineState::label(Self) -> String?
 pub fn MTLComputePipelineState::max_total_threads_per_threadgroup(Self) -> UInt64
 pub fn MTLComputePipelineState::new_compute_pipeline_state_with_additional_binary_functions(Self, @Foundation.NSArrayOf[MTLFunction]) -> Self raise @Objc2Runtime.CocoaError
@@ -10309,6 +10341,7 @@ pub fn MTLCounter::equal(Self, Self) -> Bool
 pub fn MTLCounter::from_object(@Objc2Runtime.Object) -> Self
 pub fn MTLCounter::hash(Self) -> Int32
 pub fn MTLCounter::hash_combine(Self, Hasher) -> Unit
+pub fn MTLCounter::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTLCounter::name(Self) -> String
 pub fn MTLCounter::not_equal(Self, Self) -> Bool
 pub fn MTLCounter::on_name(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSString?) -> @Objc2Runtime.ClassDecl
@@ -10332,6 +10365,7 @@ pub fn MTLCounterSampleBuffer::equal(Self, Self) -> Bool
 pub fn MTLCounterSampleBuffer::from_object(@Objc2Runtime.Object) -> Self
 pub fn MTLCounterSampleBuffer::hash(Self) -> Int32
 pub fn MTLCounterSampleBuffer::hash_combine(Self, Hasher) -> Unit
+pub fn MTLCounterSampleBuffer::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTLCounterSampleBuffer::label(Self) -> String
 pub fn MTLCounterSampleBuffer::not_equal(Self, Self) -> Bool
 pub fn MTLCounterSampleBuffer::on_device(@Objc2Runtime.ClassDecl, (Self) -> MTLDevice?) -> @Objc2Runtime.ClassDecl
@@ -10462,6 +10496,7 @@ pub fn MTLCounterSet::equal(Self, Self) -> Bool
 pub fn MTLCounterSet::from_object(@Objc2Runtime.Object) -> Self
 pub fn MTLCounterSet::hash(Self) -> Int32
 pub fn MTLCounterSet::hash_combine(Self, Hasher) -> Unit
+pub fn MTLCounterSet::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTLCounterSet::name(Self) -> String
 pub fn MTLCounterSet::not_equal(Self, Self) -> Bool
 pub fn MTLCounterSet::on_counters(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSArray?) -> @Objc2Runtime.ClassDecl
@@ -10771,6 +10806,7 @@ pub fn MTLDepthStencilState::gpu_resource_id_f0(Self) -> UInt64 raise @Objc2Runt
 pub fn MTLDepthStencilState::gpu_resource_id_f0_available() -> Bool
 pub fn MTLDepthStencilState::hash(Self) -> Int32
 pub fn MTLDepthStencilState::hash_combine(Self, Hasher) -> Unit
+pub fn MTLDepthStencilState::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTLDepthStencilState::label(Self) -> String?
 pub fn MTLDepthStencilState::not_equal(Self, Self) -> Bool
 pub fn MTLDepthStencilState::on_device(@Objc2Runtime.ClassDecl, (Self) -> MTLDevice?) -> @Objc2Runtime.ClassDecl
@@ -10814,6 +10850,7 @@ pub fn MTLDevice::heap_acceleration_structure_size_and_align_with_descriptor(Sel
 pub fn MTLDevice::heap_acceleration_structure_size_and_align_with_size(Self, UInt64) -> (UInt64, UInt64)
 pub fn MTLDevice::heap_buffer_size_and_align_with_length(Self, UInt64, options? : @Objc2Runtime.Bitflags[MTLResourceOptions]) -> (UInt64, UInt64)
 pub fn MTLDevice::heap_texture_size_and_align_with_descriptor(Self, MTLTextureDescriptor) -> (UInt64, UInt64)
+pub fn MTLDevice::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTLDevice::is_depth24_stencil8_pixel_format_supported(Self) -> Bool
 pub fn MTLDevice::is_headless(Self) -> Bool
 pub fn MTLDevice::is_low_power(Self) -> Bool
@@ -11123,6 +11160,7 @@ pub fn MTLDrawable::equal(Self, Self) -> Bool
 pub fn MTLDrawable::from_object(@Objc2Runtime.Object) -> Self
 pub fn MTLDrawable::hash(Self) -> Int32
 pub fn MTLDrawable::hash_combine(Self, Hasher) -> Unit
+pub fn MTLDrawable::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTLDrawable::not_equal(Self, Self) -> Bool
 pub fn MTLDrawable::on_add_presented(@Objc2Runtime.ClassDecl, (Self, (Self?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn MTLDrawable::on_drawable_id(@Objc2Runtime.ClassDecl, (Self) -> UInt64) -> @Objc2Runtime.ClassDecl
@@ -11154,6 +11192,7 @@ pub fn MTLDynamicLibrary::equal(Self, Self) -> Bool
 pub fn MTLDynamicLibrary::from_object(@Objc2Runtime.Object) -> Self
 pub fn MTLDynamicLibrary::hash(Self) -> Int32
 pub fn MTLDynamicLibrary::hash_combine(Self, Hasher) -> Unit
+pub fn MTLDynamicLibrary::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTLDynamicLibrary::install_name(Self) -> String
 pub fn MTLDynamicLibrary::label(Self) -> String?
 pub fn MTLDynamicLibrary::not_equal(Self, Self) -> Bool
@@ -11209,6 +11248,7 @@ pub fn MTLEvent::equal(Self, Self) -> Bool
 pub fn MTLEvent::from_object(@Objc2Runtime.Object) -> Self
 pub fn MTLEvent::hash(Self) -> Int32
 pub fn MTLEvent::hash_combine(Self, Hasher) -> Unit
+pub fn MTLEvent::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTLEvent::label(Self) -> String?
 pub fn MTLEvent::not_equal(Self, Self) -> Bool
 pub fn MTLEvent::on_device(@Objc2Runtime.ClassDecl, (Self) -> MTLDevice?) -> @Objc2Runtime.ClassDecl
@@ -11287,6 +11327,7 @@ pub fn MTLFence::equal(Self, Self) -> Bool
 pub fn MTLFence::from_object(@Objc2Runtime.Object) -> Self
 pub fn MTLFence::hash(Self) -> Int32
 pub fn MTLFence::hash_combine(Self, Hasher) -> Unit
+pub fn MTLFence::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTLFence::label(Self) -> String?
 pub fn MTLFence::not_equal(Self, Self) -> Bool
 pub fn MTLFence::on_device(@Objc2Runtime.ClassDecl, (Self) -> MTLDevice?) -> @Objc2Runtime.ClassDecl
@@ -11358,6 +11399,7 @@ pub fn MTLFunction::function_constants_dictionary(Self) -> @Foundation.NSDiction
 pub fn MTLFunction::function_type(Self) -> MTLFunctionType
 pub fn MTLFunction::hash(Self) -> Int32
 pub fn MTLFunction::hash_combine(Self, Hasher) -> Unit
+pub fn MTLFunction::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTLFunction::label(Self) -> String?
 pub fn MTLFunction::name(Self) -> String
 pub fn MTLFunction::new_argument_encoder_with_buffer_index(Self, UInt64) -> MTLArgumentEncoder
@@ -11566,6 +11608,7 @@ pub fn MTLFunctionHandle::gpu_resource_id_f0(Self) -> UInt64 raise @Objc2Runtime
 pub fn MTLFunctionHandle::gpu_resource_id_f0_available() -> Bool
 pub fn MTLFunctionHandle::hash(Self) -> Int32
 pub fn MTLFunctionHandle::hash_combine(Self, Hasher) -> Unit
+pub fn MTLFunctionHandle::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTLFunctionHandle::name(Self) -> String
 pub fn MTLFunctionHandle::not_equal(Self, Self) -> Bool
 pub fn MTLFunctionHandle::on_device(@Objc2Runtime.ClassDecl, (Self) -> MTLDevice?) -> @Objc2Runtime.ClassDecl
@@ -11593,6 +11636,7 @@ pub fn MTLFunctionLog::from_object(@Objc2Runtime.Object) -> Self
 pub fn MTLFunctionLog::function(Self) -> MTLFunction?
 pub fn MTLFunctionLog::hash(Self) -> Int32
 pub fn MTLFunctionLog::hash_combine(Self, Hasher) -> Unit
+pub fn MTLFunctionLog::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTLFunctionLog::not_equal(Self, Self) -> Bool
 pub fn MTLFunctionLog::on_debug_location(@Objc2Runtime.ClassDecl, (Self) -> MTLFunctionLogDebugLocation?) -> @Objc2Runtime.ClassDecl
 pub fn MTLFunctionLog::on_encoder_label(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSString?) -> @Objc2Runtime.ClassDecl
@@ -11620,6 +11664,7 @@ pub fn MTLFunctionLogDebugLocation::from_object(@Objc2Runtime.Object) -> Self
 pub fn MTLFunctionLogDebugLocation::function_name(Self) -> String?
 pub fn MTLFunctionLogDebugLocation::hash(Self) -> Int32
 pub fn MTLFunctionLogDebugLocation::hash_combine(Self, Hasher) -> Unit
+pub fn MTLFunctionLogDebugLocation::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTLFunctionLogDebugLocation::line(Self) -> UInt64
 pub fn MTLFunctionLogDebugLocation::not_equal(Self, Self) -> Bool
 pub fn MTLFunctionLogDebugLocation::on_column(@Objc2Runtime.ClassDecl, (Self) -> UInt64) -> @Objc2Runtime.ClassDecl
@@ -12060,6 +12105,7 @@ pub fn MTLHeap::from_object(@Objc2Runtime.Object) -> Self
 pub fn MTLHeap::hash(Self) -> Int32
 pub fn MTLHeap::hash_combine(Self, Hasher) -> Unit
 pub fn MTLHeap::hazard_tracking_mode(Self) -> MTLHazardTrackingMode
+pub fn MTLHeap::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTLHeap::label(Self) -> String?
 pub fn MTLHeap::max_available_size_with_alignment(Self, UInt64) -> UInt64
 pub fn MTLHeap::new_acceleration_structure_with_descriptor(Self, MTLAccelerationStructureDescriptor) -> MTLAccelerationStructure?
@@ -12205,6 +12251,7 @@ pub fn MTLIOCommandBuffer::error(Self) -> @Foundation.NSError?
 pub fn MTLIOCommandBuffer::from_object(@Objc2Runtime.Object) -> Self
 pub fn MTLIOCommandBuffer::hash(Self) -> Int32
 pub fn MTLIOCommandBuffer::hash_combine(Self, Hasher) -> Unit
+pub fn MTLIOCommandBuffer::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTLIOCommandBuffer::label(Self) -> String?
 pub fn MTLIOCommandBuffer::load_buffer(Self, MTLBuffer, offset~ : UInt64, size~ : UInt64, source_handle~ : MTLIOFileHandle, source_handle_offset~ : UInt64) -> Unit
 pub fn MTLIOCommandBuffer::load_bytes(Self, Bytes, size~ : UInt64, source_handle~ : MTLIOFileHandle, source_handle_offset~ : UInt64) -> Unit
@@ -12256,6 +12303,7 @@ pub fn MTLIOCommandQueue::equal(Self, Self) -> Bool
 pub fn MTLIOCommandQueue::from_object(@Objc2Runtime.Object) -> Self
 pub fn MTLIOCommandQueue::hash(Self) -> Int32
 pub fn MTLIOCommandQueue::hash_combine(Self, Hasher) -> Unit
+pub fn MTLIOCommandQueue::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTLIOCommandQueue::label(Self) -> String?
 pub fn MTLIOCommandQueue::not_equal(Self, Self) -> Bool
 pub fn MTLIOCommandQueue::on_command_buffer(@Objc2Runtime.ClassDecl, (Self) -> MTLIOCommandBuffer?) -> @Objc2Runtime.ClassDecl
@@ -12428,6 +12476,7 @@ pub fn MTLIOFileHandle::equal(Self, Self) -> Bool
 pub fn MTLIOFileHandle::from_object(@Objc2Runtime.Object) -> Self
 pub fn MTLIOFileHandle::hash(Self) -> Int32
 pub fn MTLIOFileHandle::hash_combine(Self, Hasher) -> Unit
+pub fn MTLIOFileHandle::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTLIOFileHandle::label(Self) -> String?
 pub fn MTLIOFileHandle::not_equal(Self, Self) -> Bool
 pub fn MTLIOFileHandle::on_label(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSString?) -> @Objc2Runtime.ClassDecl
@@ -12475,6 +12524,7 @@ pub fn MTLIOScratchBuffer::equal(Self, Self) -> Bool
 pub fn MTLIOScratchBuffer::from_object(@Objc2Runtime.Object) -> Self
 pub fn MTLIOScratchBuffer::hash(Self) -> Int32
 pub fn MTLIOScratchBuffer::hash_combine(Self, Hasher) -> Unit
+pub fn MTLIOScratchBuffer::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTLIOScratchBuffer::not_equal(Self, Self) -> Bool
 pub fn MTLIOScratchBuffer::on_buffer(@Objc2Runtime.ClassDecl, (Self) -> MTLBuffer?) -> @Objc2Runtime.ClassDecl
 pub fn MTLIOScratchBuffer::output(Self, &Logger) -> Unit
@@ -12496,6 +12546,7 @@ pub fn MTLIOScratchBufferAllocator::equal(Self, Self) -> Bool
 pub fn MTLIOScratchBufferAllocator::from_object(@Objc2Runtime.Object) -> Self
 pub fn MTLIOScratchBufferAllocator::hash(Self) -> Int32
 pub fn MTLIOScratchBufferAllocator::hash_combine(Self, Hasher) -> Unit
+pub fn MTLIOScratchBufferAllocator::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTLIOScratchBufferAllocator::new_scratch_buffer_with_minimum_size(Self, UInt64) -> MTLIOScratchBuffer?
 pub fn MTLIOScratchBufferAllocator::not_equal(Self, Self) -> Bool
 pub fn MTLIOScratchBufferAllocator::output(Self, &Logger) -> Unit
@@ -12563,6 +12614,7 @@ pub fn MTLIndirectCommandBuffer::from_object(@Objc2Runtime.Object) -> Self
 pub fn MTLIndirectCommandBuffer::gpu_resource_id_f0(Self) -> UInt64
 pub fn MTLIndirectCommandBuffer::hash(Self) -> Int32
 pub fn MTLIndirectCommandBuffer::hash_combine(Self, Hasher) -> Unit
+pub fn MTLIndirectCommandBuffer::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTLIndirectCommandBuffer::indirect_compute_command_at_index(Self, UInt64) -> MTLIndirectComputeCommand
 pub fn MTLIndirectCommandBuffer::indirect_render_command_at_index(Self, UInt64) -> MTLIndirectRenderCommand
 pub fn MTLIndirectCommandBuffer::not_equal(Self, Self) -> Bool
@@ -12711,6 +12763,7 @@ pub fn MTLIndirectComputeCommand::equal(Self, Self) -> Bool
 pub fn MTLIndirectComputeCommand::from_object(@Objc2Runtime.Object) -> Self
 pub fn MTLIndirectComputeCommand::hash(Self) -> Int32
 pub fn MTLIndirectComputeCommand::hash_combine(Self, Hasher) -> Unit
+pub fn MTLIndirectComputeCommand::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTLIndirectComputeCommand::not_equal(Self, Self) -> Bool
 pub fn MTLIndirectComputeCommand::on_clear_barrier(@Objc2Runtime.ClassDecl, (Self) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn MTLIndirectComputeCommand::on_reset(@Objc2Runtime.ClassDecl, (Self) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -12844,6 +12897,7 @@ pub fn MTLIndirectRenderCommand::equal(Self, Self) -> Bool
 pub fn MTLIndirectRenderCommand::from_object(@Objc2Runtime.Object) -> Self
 pub fn MTLIndirectRenderCommand::hash(Self) -> Int32
 pub fn MTLIndirectRenderCommand::hash_combine(Self, Hasher) -> Unit
+pub fn MTLIndirectRenderCommand::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTLIndirectRenderCommand::not_equal(Self, Self) -> Bool
 pub fn MTLIndirectRenderCommand::on_clear_barrier(@Objc2Runtime.ClassDecl, (Self) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn MTLIndirectRenderCommand::on_draw_indexed_patches(@Objc2Runtime.ClassDecl, (Self, UInt64, UInt64, UInt64, MTLBuffer?, UInt64, MTLBuffer, UInt64, UInt64, UInt64, MTLBuffer, UInt64, UInt64) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -13057,6 +13111,7 @@ pub fn MTLIntersectionFunctionTable::from_object(@Objc2Runtime.Object) -> Self
 pub fn MTLIntersectionFunctionTable::gpu_resource_id_f0(Self) -> UInt64
 pub fn MTLIntersectionFunctionTable::hash(Self) -> Int32
 pub fn MTLIntersectionFunctionTable::hash_combine(Self, Hasher) -> Unit
+pub fn MTLIntersectionFunctionTable::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTLIntersectionFunctionTable::not_equal(Self, Self) -> Bool
 pub fn MTLIntersectionFunctionTable::on_set_buffer(@Objc2Runtime.ClassDecl, (Self, MTLBuffer?, UInt64, UInt64) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn MTLIntersectionFunctionTable::on_set_buffers(@Objc2Runtime.ClassDecl, (Self, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Foundation.NSRange) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -13182,6 +13237,7 @@ pub fn MTLLibrary::from_object(@Objc2Runtime.Object) -> Self
 pub fn MTLLibrary::function_names(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]
 pub fn MTLLibrary::hash(Self) -> Int32
 pub fn MTLLibrary::hash_combine(Self, Hasher) -> Unit
+pub fn MTLLibrary::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTLLibrary::install_name(Self) -> String?
 pub fn MTLLibrary::label(Self) -> String?
 pub fn MTLLibrary::new_function_with_descriptor(Self, MTLFunctionDescriptor) -> MTLFunction raise @Objc2Runtime.CocoaError
@@ -13402,6 +13458,7 @@ pub fn MTLLogState::equal(Self, Self) -> Bool
 pub fn MTLLogState::from_object(@Objc2Runtime.Object) -> Self
 pub fn MTLLogState::hash(Self) -> Int32
 pub fn MTLLogState::hash_combine(Self, Hasher) -> Unit
+pub fn MTLLogState::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTLLogState::not_equal(Self, Self) -> Bool
 pub fn MTLLogState::on_add_log(@Objc2Runtime.ClassDecl, (Self, @Objc2Runtime.Block) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn MTLLogState::output(Self, &Logger) -> Unit
@@ -13925,6 +13982,7 @@ pub fn MTLObjectPayloadBinding::equal(Self, Self) -> Bool
 pub fn MTLObjectPayloadBinding::from_object(@Objc2Runtime.Object) -> Self
 pub fn MTLObjectPayloadBinding::hash(Self) -> Int32
 pub fn MTLObjectPayloadBinding::hash_combine(Self, Hasher) -> Unit
+pub fn MTLObjectPayloadBinding::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTLObjectPayloadBinding::not_equal(Self, Self) -> Bool
 pub fn MTLObjectPayloadBinding::object_payload_alignment(Self) -> UInt64
 pub fn MTLObjectPayloadBinding::object_payload_data_size(Self) -> UInt64
@@ -13964,6 +14022,7 @@ pub fn MTLParallelRenderCommandEncoder::equal(Self, Self) -> Bool
 pub fn MTLParallelRenderCommandEncoder::from_object(@Objc2Runtime.Object) -> Self
 pub fn MTLParallelRenderCommandEncoder::hash(Self) -> Int32
 pub fn MTLParallelRenderCommandEncoder::hash_combine(Self, Hasher) -> Unit
+pub fn MTLParallelRenderCommandEncoder::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTLParallelRenderCommandEncoder::not_equal(Self, Self) -> Bool
 pub fn MTLParallelRenderCommandEncoder::on_render_command_encoder(@Objc2Runtime.ClassDecl, (Self) -> MTLRenderCommandEncoder?) -> @Objc2Runtime.ClassDecl
 pub fn MTLParallelRenderCommandEncoder::on_set_color_store_action(@Objc2Runtime.ClassDecl, (Self, MTLStoreAction, UInt64) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -14599,6 +14658,7 @@ pub fn MTLRasterizationRateMap::equal(Self, Self) -> Bool
 pub fn MTLRasterizationRateMap::from_object(@Objc2Runtime.Object) -> Self
 pub fn MTLRasterizationRateMap::hash(Self) -> Int32
 pub fn MTLRasterizationRateMap::hash_combine(Self, Hasher) -> Unit
+pub fn MTLRasterizationRateMap::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTLRasterizationRateMap::label(Self) -> String?
 pub fn MTLRasterizationRateMap::layer_count(Self) -> UInt64
 pub fn MTLRasterizationRateMap::map_physical_to_screen_coordinates(Self, (Double, Double), for_layer~ : UInt64) -> (Double, Double)
@@ -14794,6 +14854,7 @@ pub fn MTLRenderCommandEncoder::execute_commands_in_buffer_indirect_buffer(Self,
 pub fn MTLRenderCommandEncoder::from_object(@Objc2Runtime.Object) -> Self
 pub fn MTLRenderCommandEncoder::hash(Self) -> Int32
 pub fn MTLRenderCommandEncoder::hash_combine(Self, Hasher) -> Unit
+pub fn MTLRenderCommandEncoder::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTLRenderCommandEncoder::memory_barrier_with_resources_count_after_stages_before_stages(Self, ArrayView[MTLResource], after? : @Objc2Runtime.Bitflags[MTLRenderStages], before? : @Objc2Runtime.Bitflags[MTLRenderStages]) -> Unit
 pub fn MTLRenderCommandEncoder::memory_barrier_with_scope(Self, scope? : @Objc2Runtime.Bitflags[MTLBarrierScope], after_stages? : @Objc2Runtime.Bitflags[MTLRenderStages], before_stages? : @Objc2Runtime.Bitflags[MTLRenderStages]) -> Unit
 pub fn MTLRenderCommandEncoder::not_equal(Self, Self) -> Bool
@@ -15881,6 +15942,7 @@ pub fn MTLRenderPipelineState::hash(Self) -> Int32
 pub fn MTLRenderPipelineState::hash_combine(Self, Hasher) -> Unit
 pub fn MTLRenderPipelineState::imageblock_memory_length_for_dimensions(Self, MTLSize) -> UInt64
 pub fn MTLRenderPipelineState::imageblock_sample_length(Self) -> UInt64
+pub fn MTLRenderPipelineState::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTLRenderPipelineState::label(Self) -> String?
 pub fn MTLRenderPipelineState::max_total_threadgroups_per_mesh_grid(Self) -> UInt64
 pub fn MTLRenderPipelineState::max_total_threads_per_mesh_threadgroup(Self) -> UInt64
@@ -15969,6 +16031,7 @@ pub fn MTLResidencySet::equal(Self, Self) -> Bool
 pub fn MTLResidencySet::from_object(@Objc2Runtime.Object) -> Self
 pub fn MTLResidencySet::hash(Self) -> Int32
 pub fn MTLResidencySet::hash_combine(Self, Hasher) -> Unit
+pub fn MTLResidencySet::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTLResidencySet::label(Self) -> String? raise @Objc2Runtime.CocoaError
 pub fn MTLResidencySet::label_available() -> Bool
 pub fn MTLResidencySet::not_equal(Self, Self) -> Bool
@@ -16103,6 +16166,7 @@ pub fn MTLResource::hash_combine(Self, Hasher) -> Unit
 pub fn MTLResource::hazard_tracking_mode(Self) -> MTLHazardTrackingMode
 pub fn MTLResource::heap(Self) -> MTLHeap?
 pub fn MTLResource::heap_offset(Self) -> UInt64
+pub fn MTLResource::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTLResource::is_aliasable(Self) -> Bool
 pub fn MTLResource::label(Self) -> String?
 pub fn MTLResource::make_aliasable(Self) -> Unit
@@ -16167,6 +16231,7 @@ pub fn MTLResourceStateCommandEncoder::equal(Self, Self) -> Bool
 pub fn MTLResourceStateCommandEncoder::from_object(@Objc2Runtime.Object) -> Self
 pub fn MTLResourceStateCommandEncoder::hash(Self) -> Int32
 pub fn MTLResourceStateCommandEncoder::hash_combine(Self, Hasher) -> Unit
+pub fn MTLResourceStateCommandEncoder::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTLResourceStateCommandEncoder::move_texture_mappings_from_texture(Self, MTLTexture, source_slice~ : UInt64, source_level~ : UInt64, source_origin~ : MTLOrigin, source_size~ : MTLSize, to_texture~ : MTLTexture, destination_slice~ : UInt64, destination_level~ : UInt64, destination_origin~ : MTLOrigin) -> Unit
 pub fn MTLResourceStateCommandEncoder::not_equal(Self, Self) -> Bool
 pub fn MTLResourceStateCommandEncoder::on_update_fence(@Objc2Runtime.ClassDecl, (Self, MTLFence) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -16361,6 +16426,7 @@ pub fn MTLResourceViewPool::equal(Self, Self) -> Bool
 pub fn MTLResourceViewPool::from_object(@Objc2Runtime.Object) -> Self
 pub fn MTLResourceViewPool::hash(Self) -> Int32
 pub fn MTLResourceViewPool::hash_combine(Self, Hasher) -> Unit
+pub fn MTLResourceViewPool::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTLResourceViewPool::label(Self) -> String? raise @Objc2Runtime.CocoaError
 pub fn MTLResourceViewPool::label_available() -> Bool
 pub fn MTLResourceViewPool::not_equal(Self, Self) -> Bool
@@ -16671,6 +16737,7 @@ pub fn MTLSamplerState::from_object(@Objc2Runtime.Object) -> Self
 pub fn MTLSamplerState::gpu_resource_id_f0(Self) -> UInt64
 pub fn MTLSamplerState::hash(Self) -> Int32
 pub fn MTLSamplerState::hash_combine(Self, Hasher) -> Unit
+pub fn MTLSamplerState::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTLSamplerState::label(Self) -> String?
 pub fn MTLSamplerState::not_equal(Self, Self) -> Bool
 pub fn MTLSamplerState::on_device(@Objc2Runtime.ClassDecl, (Self) -> MTLDevice?) -> @Objc2Runtime.ClassDecl
@@ -16735,6 +16802,7 @@ pub fn MTLSharedEvent::equal(Self, Self) -> Bool
 pub fn MTLSharedEvent::from_object(@Objc2Runtime.Object) -> Self
 pub fn MTLSharedEvent::hash(Self) -> Int32
 pub fn MTLSharedEvent::hash_combine(Self, Hasher) -> Unit
+pub fn MTLSharedEvent::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTLSharedEvent::new_shared_event_handle(Self) -> MTLSharedEventHandle
 pub fn MTLSharedEvent::not_equal(Self, Self) -> Bool
 pub fn MTLSharedEvent::notify_listener(Self, MTLSharedEventListener, at_value~ : UInt64, block~ : (Self, UInt64) -> Unit) -> Unit
@@ -17430,6 +17498,7 @@ pub fn MTLTensor::gpu_resource_id_f0(Self) -> UInt64 raise @Objc2Runtime.CocoaEr
 pub fn MTLTensor::gpu_resource_id_f0_available() -> Bool
 pub fn MTLTensor::hash(Self) -> Int32
 pub fn MTLTensor::hash_combine(Self, Hasher) -> Unit
+pub fn MTLTensor::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTLTensor::not_equal(Self, Self) -> Bool
 pub fn MTLTensor::on_auxiliary_planes(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSArray?) -> @Objc2Runtime.ClassDecl
 pub fn MTLTensor::on_buffer(@Objc2Runtime.ClassDecl, (Self) -> MTLBuffer?) -> @Objc2Runtime.ClassDecl
@@ -17477,6 +17546,7 @@ pub fn MTLTensorAuxiliaryPlane::equal(Self, Self) -> Bool
 pub fn MTLTensorAuxiliaryPlane::from_object(@Objc2Runtime.Object) -> Self
 pub fn MTLTensorAuxiliaryPlane::hash(Self) -> Int32
 pub fn MTLTensorAuxiliaryPlane::hash_combine(Self, Hasher) -> Unit
+pub fn MTLTensorAuxiliaryPlane::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTLTensorAuxiliaryPlane::not_equal(Self, Self) -> Bool
 pub fn MTLTensorAuxiliaryPlane::on_block_factors(@Objc2Runtime.ClassDecl, (Self) -> MTLTensorExtents?) -> @Objc2Runtime.ClassDecl
 pub fn MTLTensorAuxiliaryPlane::on_buffer(@Objc2Runtime.ClassDecl, (Self) -> MTLBuffer?) -> @Objc2Runtime.ClassDecl
@@ -17754,6 +17824,7 @@ pub fn MTLTensorBinding::equal(Self, Self) -> Bool
 pub fn MTLTensorBinding::from_object(@Objc2Runtime.Object) -> Self
 pub fn MTLTensorBinding::hash(Self) -> Int32
 pub fn MTLTensorBinding::hash_combine(Self, Hasher) -> Unit
+pub fn MTLTensorBinding::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTLTensorBinding::index_type(Self) -> MTLDataType raise @Objc2Runtime.CocoaError
 pub fn MTLTensorBinding::index_type_available() -> Bool
 pub fn MTLTensorBinding::not_equal(Self, Self) -> Bool
@@ -18331,6 +18402,7 @@ pub fn MTLTexture::gpu_resource_id_f0(Self) -> UInt64
 pub fn MTLTexture::hash(Self) -> Int32
 pub fn MTLTexture::hash_combine(Self, Hasher) -> Unit
 pub fn MTLTexture::height(Self) -> UInt64
+pub fn MTLTexture::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTLTexture::iosurface(Self) -> @IOSurface.IOSurface
 pub fn MTLTexture::iosurface_plane(Self) -> UInt64
 pub fn MTLTexture::is_framebuffer_only(Self) -> Bool
@@ -18412,6 +18484,7 @@ pub fn MTLTextureBinding::equal(Self, Self) -> Bool
 pub fn MTLTextureBinding::from_object(@Objc2Runtime.Object) -> Self
 pub fn MTLTextureBinding::hash(Self) -> Int32
 pub fn MTLTextureBinding::hash_combine(Self, Hasher) -> Unit
+pub fn MTLTextureBinding::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTLTextureBinding::is_depth_texture(Self) -> Bool
 pub fn MTLTextureBinding::not_equal(Self, Self) -> Bool
 pub fn MTLTextureBinding::on_array_length(@Objc2Runtime.ClassDecl, (Self) -> UInt64) -> @Objc2Runtime.ClassDecl
@@ -18761,6 +18834,7 @@ pub fn MTLTextureViewPool::equal(Self, Self) -> Bool
 pub fn MTLTextureViewPool::from_object(@Objc2Runtime.Object) -> Self
 pub fn MTLTextureViewPool::hash(Self) -> Int32
 pub fn MTLTextureViewPool::hash_combine(Self, Hasher) -> Unit
+pub fn MTLTextureViewPool::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTLTextureViewPool::not_equal(Self, Self) -> Bool
 pub fn MTLTextureViewPool::output(Self, &Logger) -> Unit
 pub fn MTLTextureViewPool::static_class() -> @Objc2Runtime.Class?
@@ -18782,6 +18856,7 @@ pub fn MTLThreadgroupBinding::equal(Self, Self) -> Bool
 pub fn MTLThreadgroupBinding::from_object(@Objc2Runtime.Object) -> Self
 pub fn MTLThreadgroupBinding::hash(Self) -> Int32
 pub fn MTLThreadgroupBinding::hash_combine(Self, Hasher) -> Unit
+pub fn MTLThreadgroupBinding::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTLThreadgroupBinding::not_equal(Self, Self) -> Bool
 pub fn MTLThreadgroupBinding::on_threadgroup_memory_alignment(@Objc2Runtime.ClassDecl, (Self) -> UInt64) -> @Objc2Runtime.ClassDecl
 pub fn MTLThreadgroupBinding::on_threadgroup_memory_data_size(@Objc2Runtime.ClassDecl, (Self) -> UInt64) -> @Objc2Runtime.ClassDecl
@@ -19552,6 +19627,7 @@ pub fn MTLVisibleFunctionTable::from_object(@Objc2Runtime.Object) -> Self
 pub fn MTLVisibleFunctionTable::gpu_resource_id_f0(Self) -> UInt64
 pub fn MTLVisibleFunctionTable::hash(Self) -> Int32
 pub fn MTLVisibleFunctionTable::hash_combine(Self, Hasher) -> Unit
+pub fn MTLVisibleFunctionTable::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTLVisibleFunctionTable::not_equal(Self, Self) -> Bool
 pub fn MTLVisibleFunctionTable::on_set_function(@Objc2Runtime.ClassDecl, (Self, MTLFunctionHandle?, UInt64) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn MTLVisibleFunctionTable::on_set_functions(@Objc2Runtime.ClassDecl, (Self, @Objc2Runtime.Ptr, @Foundation.NSRange) -> Unit) -> @Objc2Runtime.ClassDecl

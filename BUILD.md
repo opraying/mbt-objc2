@@ -147,6 +147,19 @@ Packed artifact (`objc2-0.1.0.tar.gz`): **~17MB compressed / ~240MB unpacked**. 
 | Full generate | `generate -j 8` (workers use `--skip-moon-pkg`) |
 | Gate | `publish-check` [Pkg…] (default = CI tier) |
 | Consumer artifact | `pack [--generate] [--check]` |
+| Apple `.app` bundle | `bundle <pkg-path> [--target macos\|ios-sim\|...] [--lsuielement] [--run -- args...]` |
+
+### Apple `.app` bundles
+
+Bare `moon run` executables have no `Info.plist` or `CFBundleIdentifier` (so APIs such as `UNUserNotificationCenter` reject them). Assemble, validate (`plutil -lint`), and ad-hoc sign a macOS or Simulator `.app` bundle with:
+
+```bash
+./scripts/objc2-build.sh bundle examples/counter --run -- --smoke
+./scripts/objc2-build.sh bundle examples/menubar --lsuielement --run -- --smoke
+./scripts/objc2-build.sh bundle examples/hello --target ios-sim
+```
+
+See `./scripts/bundle-app.sh --help` for `--bin`, `--bundle-id`, `--icon`, `--resource`, `--entitlements`, and `--sign` flags.
 
 ### Registry metadata (written vs remaining)
 

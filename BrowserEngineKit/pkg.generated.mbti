@@ -639,6 +639,7 @@ pub fn BEAccessibilityTextMarkerSupport::equal(Self, Self) -> Bool
 pub fn BEAccessibilityTextMarkerSupport::from_object(@Objc2Runtime.Object) -> Self
 pub fn BEAccessibilityTextMarkerSupport::hash(Self) -> Int32
 pub fn BEAccessibilityTextMarkerSupport::hash_combine(Self, Hasher) -> Unit
+pub fn BEAccessibilityTextMarkerSupport::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn BEAccessibilityTextMarkerSupport::not_equal(Self, Self) -> Bool
 pub fn BEAccessibilityTextMarkerSupport::on_accessibility_bounds_for_text_marker_range(@Objc2Runtime.ClassDecl, (Self, BEAccessibilityTextMarkerRange) -> @CoreFoundation.CGRect) -> @Objc2Runtime.ClassDecl
 pub fn BEAccessibilityTextMarkerSupport::on_accessibility_content_for_text_marker_range(@Objc2Runtime.ClassDecl, (Self, BEAccessibilityTextMarkerRange) -> @Foundation.NSString?) -> @Objc2Runtime.ClassDecl
@@ -1086,6 +1087,7 @@ pub fn BEDragInteractionDelegate::equal(Self, Self) -> Bool
 pub fn BEDragInteractionDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn BEDragInteractionDelegate::hash(Self) -> Int32
 pub fn BEDragInteractionDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn BEDragInteractionDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn BEDragInteractionDelegate::not_equal(Self, Self) -> Bool
 pub fn BEDragInteractionDelegate::on_items_for_adding_to_session(@Objc2Runtime.ClassDecl, (Self, BEDragInteraction, @UIKit.UIDragSession, @CoreFoundation.CGPoint, @Objc2Runtime.Block) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn BEDragInteractionDelegate::on_prepare_drag_session(@Objc2Runtime.ClassDecl, (Self, BEDragInteraction, @UIKit.UIDragSession, @Objc2Runtime.Block) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -1109,6 +1111,7 @@ pub fn BEExtendedTextInputTraits::equal(Self, Self) -> Bool
 pub fn BEExtendedTextInputTraits::from_object(@Objc2Runtime.Object) -> Self
 pub fn BEExtendedTextInputTraits::hash(Self) -> Int32
 pub fn BEExtendedTextInputTraits::hash_combine(Self, Hasher) -> Unit
+pub fn BEExtendedTextInputTraits::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn BEExtendedTextInputTraits::insertion_point_color(Self) -> @UIKit.UIColor? raise @Objc2Runtime.CocoaError
 pub fn BEExtendedTextInputTraits::insertion_point_color_available() -> Bool
 pub fn BEExtendedTextInputTraits::is_single_line_document(Self) -> Bool raise @Objc2Runtime.CocoaError
@@ -1144,6 +1147,7 @@ pub fn BEExtensionProcess::equal(Self, Self) -> Bool
 pub fn BEExtensionProcess::from_object(@Objc2Runtime.Object) -> Self
 pub fn BEExtensionProcess::hash(Self) -> Int32
 pub fn BEExtensionProcess::hash_combine(Self, Hasher) -> Unit
+pub fn BEExtensionProcess::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn BEExtensionProcess::invalidate(Self) -> Unit raise @Objc2Runtime.CocoaError
 pub fn BEExtensionProcess::invalidate_available() -> Bool
 pub fn BEExtensionProcess::not_equal(Self, Self) -> Bool
@@ -2104,6 +2108,7 @@ pub fn BEProcessCapabilityGrant::equal(Self, Self) -> Bool
 pub fn BEProcessCapabilityGrant::from_object(@Objc2Runtime.Object) -> Self
 pub fn BEProcessCapabilityGrant::hash(Self) -> Int32
 pub fn BEProcessCapabilityGrant::hash_combine(Self, Hasher) -> Unit
+pub fn BEProcessCapabilityGrant::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn BEProcessCapabilityGrant::invalidate(Self) -> Bool raise @Objc2Runtime.CocoaError
 pub fn BEProcessCapabilityGrant::invalidate_available() -> Bool
 pub fn BEProcessCapabilityGrant::is_valid(Self) -> Bool raise @Objc2Runtime.CocoaError
@@ -2226,6 +2231,7 @@ pub fn BEResponderEditActions::find_selected_available() -> Bool
 pub fn BEResponderEditActions::from_object(@Objc2Runtime.Object) -> Self
 pub fn BEResponderEditActions::hash(Self) -> Int32
 pub fn BEResponderEditActions::hash_combine(Self, Hasher) -> Unit
+pub fn BEResponderEditActions::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn BEResponderEditActions::lookup(Self, sender? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
 pub fn BEResponderEditActions::lookup_available() -> Bool
 pub fn BEResponderEditActions::not_equal(Self, Self) -> Bool
@@ -2462,6 +2468,7 @@ pub fn BEScrollViewDelegate::equal(Self, Self) -> Bool
 pub fn BEScrollViewDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn BEScrollViewDelegate::hash(Self) -> Int32
 pub fn BEScrollViewDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn BEScrollViewDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn BEScrollViewDelegate::not_equal(Self, Self) -> Bool
 pub fn BEScrollViewDelegate::on_handle_scroll_update(@Objc2Runtime.ClassDecl, (Self, BEScrollView, BEScrollViewScrollUpdate, (Bool) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn BEScrollViewDelegate::on_parent_scroll_view_for_scroll_view(@Objc2Runtime.ClassDecl, (Self, BEScrollView) -> BEScrollView?) -> @Objc2Runtime.ClassDecl
@@ -2914,6 +2921,7 @@ pub fn BETextInput::has_marked_text(Self) -> Bool raise @Objc2Runtime.CocoaError
 pub fn BETextInput::has_marked_text_available() -> Bool
 pub fn BETextInput::hash(Self) -> Int32
 pub fn BETextInput::hash_combine(Self, Hasher) -> Unit
+pub fn BETextInput::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn BETextInput::insert_text_alternatives(Self, BETextAlternatives) -> Unit raise @Objc2Runtime.CocoaError
 pub fn BETextInput::insert_text_alternatives_available() -> Bool
 pub fn BETextInput::insert_text_placeholder_with_size(Self, @CoreFoundation.CGSize, (@UIKit.UITextPlaceholder) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
@@ -3151,6 +3159,7 @@ pub fn BETextInputDelegate::equal(Self, Self) -> Bool
 pub fn BETextInputDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn BETextInputDelegate::hash(Self) -> Int32
 pub fn BETextInputDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn BETextInputDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn BETextInputDelegate::invalidate_text_entry_context_for_text_input(Self, BETextInput) -> Unit raise @Objc2Runtime.CocoaError
 pub fn BETextInputDelegate::invalidate_text_entry_context_for_text_input_available() -> Bool
 pub fn BETextInputDelegate::not_equal(Self, Self) -> Bool
@@ -3305,6 +3314,7 @@ pub fn BETextInteractionDelegate::equal(Self, Self) -> Bool
 pub fn BETextInteractionDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn BETextInteractionDelegate::hash(Self) -> Int32
 pub fn BETextInteractionDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn BETextInteractionDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn BETextInteractionDelegate::not_equal(Self, Self) -> Bool
 pub fn BETextInteractionDelegate::on_system_did_change_selection_for_interaction(@Objc2Runtime.ClassDecl, (Self, BETextInteraction) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn BETextInteractionDelegate::on_system_will_change_selection_for_interaction(@Objc2Runtime.ClassDecl, (Self, BETextInteraction) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -3340,6 +3350,7 @@ pub fn BETextSelectionDirectionNavigation::extend_in_storage_direction_available
 pub fn BETextSelectionDirectionNavigation::from_object(@Objc2Runtime.Object) -> Self
 pub fn BETextSelectionDirectionNavigation::hash(Self) -> Int32
 pub fn BETextSelectionDirectionNavigation::hash_combine(Self, Hasher) -> Unit
+pub fn BETextSelectionDirectionNavigation::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn BETextSelectionDirectionNavigation::move_in_layout_direction(Self, @UIKit.UITextLayoutDirection) -> Unit raise @Objc2Runtime.CocoaError
 pub fn BETextSelectionDirectionNavigation::move_in_layout_direction_available() -> Bool
 pub fn BETextSelectionDirectionNavigation::move_in_storage_direction(Self, @UIKit.UITextStorageDirection, by_granularity~ : @UIKit.UITextGranularity) -> Unit raise @Objc2Runtime.CocoaError

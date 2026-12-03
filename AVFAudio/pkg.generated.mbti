@@ -951,6 +951,7 @@ pub fn AVAudio3DMixing::equal(Self, Self) -> Bool
 pub fn AVAudio3DMixing::from_object(@Objc2Runtime.Object) -> Self
 pub fn AVAudio3DMixing::hash(Self) -> Int32
 pub fn AVAudio3DMixing::hash_combine(Self, Hasher) -> Unit
+pub fn AVAudio3DMixing::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn AVAudio3DMixing::not_equal(Self, Self) -> Bool
 pub fn AVAudio3DMixing::obstruction(Self) -> Double
 pub fn AVAudio3DMixing::occlusion(Self) -> Double
@@ -2379,6 +2380,7 @@ pub fn AVAudioMixing::equal(Self, Self) -> Bool
 pub fn AVAudioMixing::from_object(@Objc2Runtime.Object) -> Self
 pub fn AVAudioMixing::hash(Self) -> Int32
 pub fn AVAudioMixing::hash_combine(Self, Hasher) -> Unit
+pub fn AVAudioMixing::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn AVAudioMixing::not_equal(Self, Self) -> Bool
 pub fn AVAudioMixing::on_destination_for_mixer(@Objc2Runtime.ClassDecl, (Self, AVAudioNode, UInt64) -> AVAudioMixingDestination?) -> @Objc2Runtime.ClassDecl
 pub fn AVAudioMixing::on_set_volume(@Objc2Runtime.ClassDecl, (Self, Float) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -2733,6 +2735,7 @@ pub fn AVAudioPlayerDelegate::equal(Self, Self) -> Bool
 pub fn AVAudioPlayerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn AVAudioPlayerDelegate::hash(Self) -> Int32
 pub fn AVAudioPlayerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn AVAudioPlayerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn AVAudioPlayerDelegate::not_equal(Self, Self) -> Bool
 pub fn AVAudioPlayerDelegate::on_audio_player_begin_interruption(@Objc2Runtime.ClassDecl, (Self, AVAudioPlayer) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn AVAudioPlayerDelegate::on_audio_player_decode_error_did_occur(@Objc2Runtime.ClassDecl, (Self, AVAudioPlayer, @Foundation.NSError?) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -2979,6 +2982,7 @@ pub fn AVAudioRecorderDelegate::equal(Self, Self) -> Bool
 pub fn AVAudioRecorderDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn AVAudioRecorderDelegate::hash(Self) -> Int32
 pub fn AVAudioRecorderDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn AVAudioRecorderDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn AVAudioRecorderDelegate::not_equal(Self, Self) -> Bool
 pub fn AVAudioRecorderDelegate::on_audio_recorder_begin_interruption(@Objc2Runtime.ClassDecl, (Self, AVAudioRecorder) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn AVAudioRecorderDelegate::on_audio_recorder_did_finish_recording(@Objc2Runtime.ClassDecl, (Self, AVAudioRecorder, Bool) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -3639,6 +3643,7 @@ pub fn AVAudioSessionDelegate::equal(Self, Self) -> Bool
 pub fn AVAudioSessionDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn AVAudioSessionDelegate::hash(Self) -> Int32
 pub fn AVAudioSessionDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn AVAudioSessionDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn AVAudioSessionDelegate::input_is_available_changed(Self, Bool) -> Unit
 pub fn AVAudioSessionDelegate::not_equal(Self, Self) -> Bool
 pub fn AVAudioSessionDelegate::on_begin_interruption(@Objc2Runtime.ClassDecl, (Self) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -4444,6 +4449,7 @@ pub fn AVAudioStereoMixing::equal(Self, Self) -> Bool
 pub fn AVAudioStereoMixing::from_object(@Objc2Runtime.Object) -> Self
 pub fn AVAudioStereoMixing::hash(Self) -> Int32
 pub fn AVAudioStereoMixing::hash_combine(Self, Hasher) -> Unit
+pub fn AVAudioStereoMixing::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn AVAudioStereoMixing::not_equal(Self, Self) -> Bool
 pub fn AVAudioStereoMixing::on_pan(@Objc2Runtime.ClassDecl, (Self) -> Float) -> @Objc2Runtime.ClassDecl
 pub fn AVAudioStereoMixing::on_set_pan(@Objc2Runtime.ClassDecl, (Self, Float) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -7184,6 +7190,7 @@ pub fn AVSpeechSynthesizerDelegate::equal(Self, Self) -> Bool
 pub fn AVSpeechSynthesizerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn AVSpeechSynthesizerDelegate::hash(Self) -> Int32
 pub fn AVSpeechSynthesizerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn AVSpeechSynthesizerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn AVSpeechSynthesizerDelegate::not_equal(Self, Self) -> Bool
 pub fn AVSpeechSynthesizerDelegate::on_did_cancel_speech_utterance(@Objc2Runtime.ClassDecl, (Self, AVSpeechSynthesizer, AVSpeechUtterance) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn AVSpeechSynthesizerDelegate::on_did_continue_speech_utterance(@Objc2Runtime.ClassDecl, (Self, AVSpeechSynthesizer, AVSpeechUtterance) -> Unit) -> @Objc2Runtime.ClassDecl

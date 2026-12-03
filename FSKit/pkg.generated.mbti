@@ -1928,6 +1928,7 @@ pub fn FSFileSystemBase::equal(Self, Self) -> Bool
 pub fn FSFileSystemBase::from_object(@Objc2Runtime.Object) -> Self
 pub fn FSFileSystemBase::hash(Self) -> Int32
 pub fn FSFileSystemBase::hash_combine(Self, Hasher) -> Unit
+pub fn FSFileSystemBase::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn FSFileSystemBase::not_equal(Self, Self) -> Bool
 pub fn FSFileSystemBase::on_container_status(@Objc2Runtime.ClassDecl, (Self) -> FSContainerStatus?) -> @Objc2Runtime.ClassDecl
 pub fn FSFileSystemBase::on_set_container_status(@Objc2Runtime.ClassDecl, (Self, FSContainerStatus) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -3020,6 +3021,7 @@ pub fn FSManageableResourceMaintenanceOperations::equal(Self, Self) -> Bool
 pub fn FSManageableResourceMaintenanceOperations::from_object(@Objc2Runtime.Object) -> Self
 pub fn FSManageableResourceMaintenanceOperations::hash(Self) -> Int32
 pub fn FSManageableResourceMaintenanceOperations::hash_combine(Self, Hasher) -> Unit
+pub fn FSManageableResourceMaintenanceOperations::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn FSManageableResourceMaintenanceOperations::not_equal(Self, Self) -> Bool
 pub fn FSManageableResourceMaintenanceOperations::on_start_check_with_task(@Objc2Runtime.ClassDecl, (Self, FSTask, FSTaskOptions, @Objc2Runtime.Ptr) -> @Foundation.NSProgress?) -> @Objc2Runtime.ClassDecl
 pub fn FSManageableResourceMaintenanceOperations::on_start_format_with_task(@Objc2Runtime.ClassDecl, (Self, FSTask, FSTaskOptions, @Objc2Runtime.Ptr) -> @Foundation.NSProgress?) -> @Objc2Runtime.ClassDecl
@@ -4780,6 +4782,7 @@ pub fn FSUnaryFileSystemOperations::equal(Self, Self) -> Bool
 pub fn FSUnaryFileSystemOperations::from_object(@Objc2Runtime.Object) -> Self
 pub fn FSUnaryFileSystemOperations::hash(Self) -> Int32
 pub fn FSUnaryFileSystemOperations::hash_combine(Self, Hasher) -> Unit
+pub fn FSUnaryFileSystemOperations::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn FSUnaryFileSystemOperations::load_resource(Self, FSResource, options~ : FSTaskOptions, reply_handler~ : (FSVolume?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
 pub async fn FSUnaryFileSystemOperations::load_resource_async(Self, FSResource, options~ : FSTaskOptions) -> FSVolume? raise @Objc2Runtime.CocoaError
 pub fn FSUnaryFileSystemOperations::load_resource_async_available() -> Bool
@@ -4986,6 +4989,7 @@ pub fn FSVolumeAccessCheckHandler::equal(Self, Self) -> Bool
 pub fn FSVolumeAccessCheckHandler::from_object(@Objc2Runtime.Object) -> Self
 pub fn FSVolumeAccessCheckHandler::hash(Self) -> Int32
 pub fn FSVolumeAccessCheckHandler::hash_combine(Self, Hasher) -> Unit
+pub fn FSVolumeAccessCheckHandler::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn FSVolumeAccessCheckHandler::is_access_check_inhibited(Self) -> Bool raise @Objc2Runtime.CocoaError
 pub fn FSVolumeAccessCheckHandler::is_access_check_inhibited_available() -> Bool
 pub fn FSVolumeAccessCheckHandler::not_equal(Self, Self) -> Bool
@@ -5015,6 +5019,7 @@ pub fn FSVolumeAccessCheckOperations::equal(Self, Self) -> Bool
 pub fn FSVolumeAccessCheckOperations::from_object(@Objc2Runtime.Object) -> Self
 pub fn FSVolumeAccessCheckOperations::hash(Self) -> Int32
 pub fn FSVolumeAccessCheckOperations::hash_combine(Self, Hasher) -> Unit
+pub fn FSVolumeAccessCheckOperations::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn FSVolumeAccessCheckOperations::is_access_check_inhibited(Self) -> Bool raise @Objc2Runtime.CocoaError
 pub fn FSVolumeAccessCheckOperations::is_access_check_inhibited_available() -> Bool
 pub fn FSVolumeAccessCheckOperations::not_equal(Self, Self) -> Bool
@@ -5066,6 +5071,7 @@ pub fn FSVolumeCommonOperations::equal(Self, Self) -> Bool
 pub fn FSVolumeCommonOperations::from_object(@Objc2Runtime.Object) -> Self
 pub fn FSVolumeCommonOperations::hash(Self) -> Int32
 pub fn FSVolumeCommonOperations::hash_combine(Self, Hasher) -> Unit
+pub fn FSVolumeCommonOperations::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn FSVolumeCommonOperations::mount_with_options(Self, FSTaskOptions, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
 pub async fn FSVolumeCommonOperations::mount_with_options_async(Self, FSTaskOptions) -> Unit raise @Objc2Runtime.CocoaError
 pub fn FSVolumeCommonOperations::mount_with_options_async_available() -> Bool
@@ -5125,6 +5131,7 @@ pub fn FSVolumeDataCacheHandler::equal(Self, Self) -> Bool
 pub fn FSVolumeDataCacheHandler::from_object(@Objc2Runtime.Object) -> Self
 pub fn FSVolumeDataCacheHandler::hash(Self) -> Int32
 pub fn FSVolumeDataCacheHandler::hash_combine(Self, Hasher) -> Unit
+pub fn FSVolumeDataCacheHandler::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn FSVolumeDataCacheHandler::is_data_cache_inhibited(Self) -> Bool raise @Objc2Runtime.CocoaError
 pub fn FSVolumeDataCacheHandler::is_data_cache_inhibited_available() -> Bool
 pub fn FSVolumeDataCacheHandler::not_equal(Self, Self) -> Bool
@@ -5198,6 +5205,7 @@ pub fn FSVolumeHandler::get_attributes_raw(Self, FSItemGetAttributesRequest, of_
 pub fn FSVolumeHandler::get_attributes_raw_available() -> Bool
 pub fn FSVolumeHandler::hash(Self) -> Int32
 pub fn FSVolumeHandler::hash_combine(Self, Hasher) -> Unit
+pub fn FSVolumeHandler::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn FSVolumeHandler::lookup_item_named(Self, FSFileName, in_directory~ : FSItem, context~ : FSContext, reply_handler~ : (FSLookupItemResult?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
 pub async fn FSVolumeHandler::lookup_item_named_async(Self, FSFileName, in_directory~ : FSItem, context~ : FSContext) -> FSLookupItemResult? raise @Objc2Runtime.CocoaError
 pub fn FSVolumeHandler::lookup_item_named_async_available() -> Bool
@@ -5455,6 +5463,7 @@ pub fn FSVolumeItemDeactivation::equal(Self, Self) -> Bool
 pub fn FSVolumeItemDeactivation::from_object(@Objc2Runtime.Object) -> Self
 pub fn FSVolumeItemDeactivation::hash(Self) -> Int32
 pub fn FSVolumeItemDeactivation::hash_combine(Self, Hasher) -> Unit
+pub fn FSVolumeItemDeactivation::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn FSVolumeItemDeactivation::item_deactivation_policy(Self) -> @Objc2Runtime.Bitflags[FSItemDeactivationOptions] raise @Objc2Runtime.CocoaError
 pub fn FSVolumeItemDeactivation::item_deactivation_policy_available() -> Bool
 pub fn FSVolumeItemDeactivation::not_equal(Self, Self) -> Bool
@@ -5484,6 +5493,7 @@ pub fn FSVolumeItemDeactivationHandler::equal(Self, Self) -> Bool
 pub fn FSVolumeItemDeactivationHandler::from_object(@Objc2Runtime.Object) -> Self
 pub fn FSVolumeItemDeactivationHandler::hash(Self) -> Int32
 pub fn FSVolumeItemDeactivationHandler::hash_combine(Self, Hasher) -> Unit
+pub fn FSVolumeItemDeactivationHandler::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn FSVolumeItemDeactivationHandler::item_deactivation_policy(Self) -> @Objc2Runtime.Bitflags[FSItemDeactivationOptions] raise @Objc2Runtime.CocoaError
 pub fn FSVolumeItemDeactivationHandler::item_deactivation_policy_available() -> Bool
 pub fn FSVolumeItemDeactivationHandler::not_equal(Self, Self) -> Bool
@@ -5523,6 +5533,7 @@ pub fn FSVolumeKernelOffloadedIOHandler::equal(Self, Self) -> Bool
 pub fn FSVolumeKernelOffloadedIOHandler::from_object(@Objc2Runtime.Object) -> Self
 pub fn FSVolumeKernelOffloadedIOHandler::hash(Self) -> Int32
 pub fn FSVolumeKernelOffloadedIOHandler::hash_combine(Self, Hasher) -> Unit
+pub fn FSVolumeKernelOffloadedIOHandler::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn FSVolumeKernelOffloadedIOHandler::lookup_item_named(Self, FSFileName, in_directory~ : FSItem, packer~ : FSExtentPacker, context~ : FSContext, reply_handler~ : (FSLookupItemKOIOResult?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
 pub async fn FSVolumeKernelOffloadedIOHandler::lookup_item_named_async(Self, FSFileName, in_directory~ : FSItem, packer~ : FSExtentPacker, context~ : FSContext) -> FSLookupItemKOIOResult? raise @Objc2Runtime.CocoaError
 pub fn FSVolumeKernelOffloadedIOHandler::lookup_item_named_async_available() -> Bool
@@ -5573,6 +5584,7 @@ pub fn FSVolumeKernelOffloadedIOOperations::equal(Self, Self) -> Bool
 pub fn FSVolumeKernelOffloadedIOOperations::from_object(@Objc2Runtime.Object) -> Self
 pub fn FSVolumeKernelOffloadedIOOperations::hash(Self) -> Int32
 pub fn FSVolumeKernelOffloadedIOOperations::hash_combine(Self, Hasher) -> Unit
+pub fn FSVolumeKernelOffloadedIOOperations::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn FSVolumeKernelOffloadedIOOperations::lookup_item_named(Self, FSFileName, in_directory~ : FSItem, packer~ : FSExtentPacker, reply_handler~ : (FSItem?, FSFileName?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
 pub async fn FSVolumeKernelOffloadedIOOperations::lookup_item_named_async(Self, FSFileName, in_directory~ : FSItem, packer~ : FSExtentPacker) -> (FSItem?, FSFileName?) raise @Objc2Runtime.CocoaError
 pub fn FSVolumeKernelOffloadedIOOperations::lookup_item_named_async_available() -> Bool
@@ -5613,6 +5625,7 @@ pub fn FSVolumeOpenCloseHandler::equal(Self, Self) -> Bool
 pub fn FSVolumeOpenCloseHandler::from_object(@Objc2Runtime.Object) -> Self
 pub fn FSVolumeOpenCloseHandler::hash(Self) -> Int32
 pub fn FSVolumeOpenCloseHandler::hash_combine(Self, Hasher) -> Unit
+pub fn FSVolumeOpenCloseHandler::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn FSVolumeOpenCloseHandler::is_open_close_inhibited(Self) -> Bool raise @Objc2Runtime.CocoaError
 pub fn FSVolumeOpenCloseHandler::is_open_close_inhibited_available() -> Bool
 pub fn FSVolumeOpenCloseHandler::not_equal(Self, Self) -> Bool
@@ -5648,6 +5661,7 @@ pub fn FSVolumeOpenCloseOperations::equal(Self, Self) -> Bool
 pub fn FSVolumeOpenCloseOperations::from_object(@Objc2Runtime.Object) -> Self
 pub fn FSVolumeOpenCloseOperations::hash(Self) -> Int32
 pub fn FSVolumeOpenCloseOperations::hash_combine(Self, Hasher) -> Unit
+pub fn FSVolumeOpenCloseOperations::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn FSVolumeOpenCloseOperations::is_open_close_inhibited(Self) -> Bool raise @Objc2Runtime.CocoaError
 pub fn FSVolumeOpenCloseOperations::is_open_close_inhibited_available() -> Bool
 pub fn FSVolumeOpenCloseOperations::not_equal(Self, Self) -> Bool
@@ -5723,6 +5737,7 @@ pub fn FSVolumeOperations::get_attributes_raw(Self, FSItemGetAttributesRequest, 
 pub fn FSVolumeOperations::get_attributes_raw_available() -> Bool
 pub fn FSVolumeOperations::hash(Self) -> Int32
 pub fn FSVolumeOperations::hash_combine(Self, Hasher) -> Unit
+pub fn FSVolumeOperations::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn FSVolumeOperations::lookup_item_named(Self, FSFileName, in_directory~ : FSItem, reply_handler~ : (FSItem?, FSFileName?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
 pub async fn FSVolumeOperations::lookup_item_named_async(Self, FSFileName, in_directory~ : FSItem) -> (FSItem?, FSFileName?) raise @Objc2Runtime.CocoaError
 pub fn FSVolumeOperations::lookup_item_named_async_available() -> Bool
@@ -5780,6 +5795,7 @@ pub fn FSVolumePathConfOperations::equal(Self, Self) -> Bool
 pub fn FSVolumePathConfOperations::from_object(@Objc2Runtime.Object) -> Self
 pub fn FSVolumePathConfOperations::hash(Self) -> Int32
 pub fn FSVolumePathConfOperations::hash_combine(Self, Hasher) -> Unit
+pub fn FSVolumePathConfOperations::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn FSVolumePathConfOperations::maximum_file_size(Self) -> UInt64 raise @Objc2Runtime.CocoaError
 pub fn FSVolumePathConfOperations::maximum_file_size_available() -> Bool
 pub fn FSVolumePathConfOperations::maximum_file_size_in_bits(Self) -> Int64 raise @Objc2Runtime.CocoaError
@@ -5824,6 +5840,7 @@ pub fn FSVolumePreallocateHandler::equal(Self, Self) -> Bool
 pub fn FSVolumePreallocateHandler::from_object(@Objc2Runtime.Object) -> Self
 pub fn FSVolumePreallocateHandler::hash(Self) -> Int32
 pub fn FSVolumePreallocateHandler::hash_combine(Self, Hasher) -> Unit
+pub fn FSVolumePreallocateHandler::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn FSVolumePreallocateHandler::is_preallocate_inhibited(Self) -> Bool raise @Objc2Runtime.CocoaError
 pub fn FSVolumePreallocateHandler::is_preallocate_inhibited_available() -> Bool
 pub fn FSVolumePreallocateHandler::not_equal(Self, Self) -> Bool
@@ -5853,6 +5870,7 @@ pub fn FSVolumePreallocateOperations::equal(Self, Self) -> Bool
 pub fn FSVolumePreallocateOperations::from_object(@Objc2Runtime.Object) -> Self
 pub fn FSVolumePreallocateOperations::hash(Self) -> Int32
 pub fn FSVolumePreallocateOperations::hash_combine(Self, Hasher) -> Unit
+pub fn FSVolumePreallocateOperations::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn FSVolumePreallocateOperations::is_preallocate_inhibited(Self) -> Bool raise @Objc2Runtime.CocoaError
 pub fn FSVolumePreallocateOperations::is_preallocate_inhibited_available() -> Bool
 pub fn FSVolumePreallocateOperations::not_equal(Self, Self) -> Bool
@@ -5885,6 +5903,7 @@ pub fn FSVolumeReadWriteHandler::equal(Self, Self) -> Bool
 pub fn FSVolumeReadWriteHandler::from_object(@Objc2Runtime.Object) -> Self
 pub fn FSVolumeReadWriteHandler::hash(Self) -> Int32
 pub fn FSVolumeReadWriteHandler::hash_combine(Self, Hasher) -> Unit
+pub fn FSVolumeReadWriteHandler::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn FSVolumeReadWriteHandler::not_equal(Self, Self) -> Bool
 pub fn FSVolumeReadWriteHandler::on_read_from_file(@Objc2Runtime.ClassDecl, (Self, FSItem, Int64, UInt64, FSMutableFileDataBuffer, (FSReadFileResult?, @Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn FSVolumeReadWriteHandler::on_write_contents(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSData, FSItem, Int64, (FSWriteFileResult?, @Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -5917,6 +5936,7 @@ pub fn FSVolumeReadWriteOperations::equal(Self, Self) -> Bool
 pub fn FSVolumeReadWriteOperations::from_object(@Objc2Runtime.Object) -> Self
 pub fn FSVolumeReadWriteOperations::hash(Self) -> Int32
 pub fn FSVolumeReadWriteOperations::hash_combine(Self, Hasher) -> Unit
+pub fn FSVolumeReadWriteOperations::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn FSVolumeReadWriteOperations::not_equal(Self, Self) -> Bool
 pub fn FSVolumeReadWriteOperations::on_read_from_file(@Objc2Runtime.ClassDecl, (Self, FSItem, Int64, UInt64, FSMutableFileDataBuffer, (UInt64, @Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn FSVolumeReadWriteOperations::on_write_contents(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSData, FSItem, Int64, (UInt64, @Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -5949,6 +5969,7 @@ pub fn FSVolumeRenameHandler::equal(Self, Self) -> Bool
 pub fn FSVolumeRenameHandler::from_object(@Objc2Runtime.Object) -> Self
 pub fn FSVolumeRenameHandler::hash(Self) -> Int32
 pub fn FSVolumeRenameHandler::hash_combine(Self, Hasher) -> Unit
+pub fn FSVolumeRenameHandler::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn FSVolumeRenameHandler::is_volume_rename_inhibited(Self) -> Bool raise @Objc2Runtime.CocoaError
 pub fn FSVolumeRenameHandler::is_volume_rename_inhibited_available() -> Bool
 pub fn FSVolumeRenameHandler::not_equal(Self, Self) -> Bool
@@ -5978,6 +5999,7 @@ pub fn FSVolumeRenameOperations::equal(Self, Self) -> Bool
 pub fn FSVolumeRenameOperations::from_object(@Objc2Runtime.Object) -> Self
 pub fn FSVolumeRenameOperations::hash(Self) -> Int32
 pub fn FSVolumeRenameOperations::hash_combine(Self, Hasher) -> Unit
+pub fn FSVolumeRenameOperations::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn FSVolumeRenameOperations::is_volume_rename_inhibited(Self) -> Bool raise @Objc2Runtime.CocoaError
 pub fn FSVolumeRenameOperations::is_volume_rename_inhibited_available() -> Bool
 pub fn FSVolumeRenameOperations::not_equal(Self, Self) -> Bool
@@ -6089,6 +6111,7 @@ pub fn FSVolumeSeekRegionHandler::equal(Self, Self) -> Bool
 pub fn FSVolumeSeekRegionHandler::from_object(@Objc2Runtime.Object) -> Self
 pub fn FSVolumeSeekRegionHandler::hash(Self) -> Int32
 pub fn FSVolumeSeekRegionHandler::hash_combine(Self, Hasher) -> Unit
+pub fn FSVolumeSeekRegionHandler::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn FSVolumeSeekRegionHandler::is_seek_region_inhibited(Self) -> Bool raise @Objc2Runtime.CocoaError
 pub fn FSVolumeSeekRegionHandler::is_seek_region_inhibited_available() -> Bool
 pub fn FSVolumeSeekRegionHandler::not_equal(Self, Self) -> Bool
@@ -6281,6 +6304,7 @@ pub fn FSVolumeXattrHandler::get_xattr_named_raw(Self, FSFileName, of_item~ : FS
 pub fn FSVolumeXattrHandler::get_xattr_named_raw_available() -> Bool
 pub fn FSVolumeXattrHandler::hash(Self) -> Int32
 pub fn FSVolumeXattrHandler::hash_combine(Self, Hasher) -> Unit
+pub fn FSVolumeXattrHandler::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn FSVolumeXattrHandler::list_xattrs_of_item(Self, FSItem, context~ : FSContext, reply_handler~ : (FSListXattrsResult?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
 pub async fn FSVolumeXattrHandler::list_xattrs_of_item_async(Self, FSItem, context~ : FSContext) -> FSListXattrsResult? raise @Objc2Runtime.CocoaError
 pub fn FSVolumeXattrHandler::list_xattrs_of_item_async_available() -> Bool
@@ -6325,6 +6349,7 @@ pub fn FSVolumeXattrOperations::get_xattr_named_raw(Self, FSFileName, of_item~ :
 pub fn FSVolumeXattrOperations::get_xattr_named_raw_available() -> Bool
 pub fn FSVolumeXattrOperations::hash(Self) -> Int32
 pub fn FSVolumeXattrOperations::hash_combine(Self, Hasher) -> Unit
+pub fn FSVolumeXattrOperations::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn FSVolumeXattrOperations::list_xattrs_of_item(Self, FSItem, (@Foundation.NSArray?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
 pub async fn FSVolumeXattrOperations::list_xattrs_of_item_async(Self, FSItem) -> @Foundation.NSArray? raise @Objc2Runtime.CocoaError
 pub fn FSVolumeXattrOperations::list_xattrs_of_item_async_available() -> Bool

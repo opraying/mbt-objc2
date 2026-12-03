@@ -282,6 +282,7 @@ pub fn NFCFeliCaTag::equal(Self, Self) -> Bool
 pub fn NFCFeliCaTag::from_object(@Objc2Runtime.Object) -> Self
 pub fn NFCFeliCaTag::hash(Self) -> Int32
 pub fn NFCFeliCaTag::hash_combine(Self, Hasher) -> Unit
+pub fn NFCFeliCaTag::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NFCFeliCaTag::not_equal(Self, Self) -> Bool
 pub fn NFCFeliCaTag::on_current_i_dm(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSData?) -> @Objc2Runtime.ClassDecl
 pub fn NFCFeliCaTag::on_current_system_code(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSData?) -> @Objc2Runtime.ClassDecl
@@ -578,6 +579,7 @@ pub fn NFCISO15693Tag::hash_combine(Self, Hasher) -> Unit
 pub fn NFCISO15693Tag::ic_manufacturer_code(Self) -> UInt64
 pub fn NFCISO15693Tag::ic_serial_number(Self) -> @Foundation.NSData
 pub fn NFCISO15693Tag::identifier(Self) -> @Foundation.NSData
+pub fn NFCISO15693Tag::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NFCISO15693Tag::key_update_with_request_flags(Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], key_identifier~ : Int64, message~ : @Foundation.NSData, completion_handler~ : (Byte, @Foundation.NSData, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
 pub fn NFCISO15693Tag::key_update_with_request_flags_raw(Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], key_identifier~ : Int64, message~ : @Foundation.NSData, completion_handler~ : @Objc2Runtime.Block) -> Unit
 pub fn NFCISO15693Tag::lock_afi_with_request_flag(Self, @Objc2Runtime.Bitflags[NFCISO15693RequestFlag], (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
@@ -746,6 +748,7 @@ pub fn NFCISO7816Tag::hash(Self) -> Int32
 pub fn NFCISO7816Tag::hash_combine(Self, Hasher) -> Unit
 pub fn NFCISO7816Tag::historical_bytes(Self) -> @Foundation.NSData?
 pub fn NFCISO7816Tag::identifier(Self) -> @Foundation.NSData
+pub fn NFCISO7816Tag::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NFCISO7816Tag::initial_selected_aid(Self) -> String
 pub fn NFCISO7816Tag::not_equal(Self, Self) -> Bool
 pub fn NFCISO7816Tag::on_application_data(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSData?) -> @Objc2Runtime.ClassDecl
@@ -807,6 +810,7 @@ pub fn NFCMiFareTag::hash(Self) -> Int32
 pub fn NFCMiFareTag::hash_combine(Self, Hasher) -> Unit
 pub fn NFCMiFareTag::historical_bytes(Self) -> @Foundation.NSData?
 pub fn NFCMiFareTag::identifier(Self) -> @Foundation.NSData
+pub fn NFCMiFareTag::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NFCMiFareTag::mifare_family(Self) -> NFCMiFareFamily
 pub fn NFCMiFareTag::not_equal(Self, Self) -> Bool
 pub fn NFCMiFareTag::on_historical_bytes(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSData?) -> @Objc2Runtime.ClassDecl
@@ -1014,6 +1018,7 @@ pub fn NFCNDEFReaderSessionDelegate::equal(Self, Self) -> Bool
 pub fn NFCNDEFReaderSessionDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn NFCNDEFReaderSessionDelegate::hash(Self) -> Int32
 pub fn NFCNDEFReaderSessionDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn NFCNDEFReaderSessionDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NFCNDEFReaderSessionDelegate::not_equal(Self, Self) -> Bool
 pub fn NFCNDEFReaderSessionDelegate::on_did_detect_ndefs(@Objc2Runtime.ClassDecl, (Self, NFCNDEFReaderSession, @Foundation.NSArray) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn NFCNDEFReaderSessionDelegate::on_did_detect_tags(@Objc2Runtime.ClassDecl, (Self, NFCNDEFReaderSession, @Foundation.NSArray) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -1065,6 +1070,7 @@ pub fn NFCNDEFTag::equal(Self, Self) -> Bool
 pub fn NFCNDEFTag::from_object(@Objc2Runtime.Object) -> Self
 pub fn NFCNDEFTag::hash(Self) -> Int32
 pub fn NFCNDEFTag::hash_combine(Self, Hasher) -> Unit
+pub fn NFCNDEFTag::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NFCNDEFTag::is_available(Self) -> Bool
 pub fn NFCNDEFTag::not_equal(Self, Self) -> Bool
 pub fn NFCNDEFTag::on_is_available(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
@@ -1296,6 +1302,7 @@ pub fn NFCReaderSessionDelegate::equal(Self, Self) -> Bool
 pub fn NFCReaderSessionDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn NFCReaderSessionDelegate::hash(Self) -> Int32
 pub fn NFCReaderSessionDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn NFCReaderSessionDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NFCReaderSessionDelegate::not_equal(Self, Self) -> Bool
 pub fn NFCReaderSessionDelegate::on_did_detect_tags(@Objc2Runtime.ClassDecl, (Self, NFCReaderSession, @Foundation.NSArray) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn NFCReaderSessionDelegate::on_did_invalidate_with_error(@Objc2Runtime.ClassDecl, (Self, NFCReaderSession, @Foundation.NSError) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -1327,6 +1334,7 @@ pub fn NFCTag::equal(Self, Self) -> Bool
 pub fn NFCTag::from_object(@Objc2Runtime.Object) -> Self
 pub fn NFCTag::hash(Self) -> Int32
 pub fn NFCTag::hash_combine(Self, Hasher) -> Unit
+pub fn NFCTag::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NFCTag::is_available(Self) -> Bool
 pub fn NFCTag::not_equal(Self, Self) -> Bool
 pub fn NFCTag::on_as_nfc_feli_ca_tag(@Objc2Runtime.ClassDecl, (Self) -> NFCFeliCaTag?) -> @Objc2Runtime.ClassDecl
@@ -1558,6 +1566,7 @@ pub fn NFCTagReaderSessionDelegate::equal(Self, Self) -> Bool
 pub fn NFCTagReaderSessionDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn NFCTagReaderSessionDelegate::hash(Self) -> Int32
 pub fn NFCTagReaderSessionDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn NFCTagReaderSessionDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NFCTagReaderSessionDelegate::not_equal(Self, Self) -> Bool
 pub fn NFCTagReaderSessionDelegate::on_did_detect_tags(@Objc2Runtime.ClassDecl, (Self, NFCTagReaderSession, @Foundation.NSArray) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn NFCTagReaderSessionDelegate::on_did_invalidate_with_error(@Objc2Runtime.ClassDecl, (Self, NFCTagReaderSession, @Foundation.NSError) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -1771,6 +1780,7 @@ pub fn NFCVASReaderSessionDelegate::equal(Self, Self) -> Bool
 pub fn NFCVASReaderSessionDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn NFCVASReaderSessionDelegate::hash(Self) -> Int32
 pub fn NFCVASReaderSessionDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn NFCVASReaderSessionDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn NFCVASReaderSessionDelegate::not_equal(Self, Self) -> Bool
 pub fn NFCVASReaderSessionDelegate::on_did_invalidate_with_error(@Objc2Runtime.ClassDecl, (Self, NFCVASReaderSession, @Foundation.NSError) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn NFCVASReaderSessionDelegate::on_did_receive_vas_responses(@Objc2Runtime.ClassDecl, (Self, NFCVASReaderSession, @Foundation.NSArray) -> Unit) -> @Objc2Runtime.ClassDecl

@@ -1723,6 +1723,7 @@ pub fn MPMediaPickerControllerDelegate::equal(Self, Self) -> Bool
 pub fn MPMediaPickerControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn MPMediaPickerControllerDelegate::hash(Self) -> Int32
 pub fn MPMediaPickerControllerDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn MPMediaPickerControllerDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MPMediaPickerControllerDelegate::media_picker(Self, MPMediaPickerController, did_pick_media_items~ : MPMediaItemCollection) -> Unit
 pub fn MPMediaPickerControllerDelegate::media_picker_did_cancel(Self, MPMediaPickerController) -> Unit
 pub fn MPMediaPickerControllerDelegate::not_equal(Self, Self) -> Bool
@@ -1752,6 +1753,7 @@ pub fn MPMediaPlayback::equal(Self, Self) -> Bool
 pub fn MPMediaPlayback::from_object(@Objc2Runtime.Object) -> Self
 pub fn MPMediaPlayback::hash(Self) -> Int32
 pub fn MPMediaPlayback::hash_combine(Self, Hasher) -> Unit
+pub fn MPMediaPlayback::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MPMediaPlayback::is_prepared_to_play(Self) -> Bool
 pub fn MPMediaPlayback::not_equal(Self, Self) -> Bool
 pub fn MPMediaPlayback::on_begin_seeking_backward(@Objc2Runtime.ClassDecl, (Self) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -3601,6 +3603,7 @@ pub fn MPNowPlayingSessionDelegate::equal(Self, Self) -> Bool
 pub fn MPNowPlayingSessionDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn MPNowPlayingSessionDelegate::hash(Self) -> Int32
 pub fn MPNowPlayingSessionDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn MPNowPlayingSessionDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MPNowPlayingSessionDelegate::not_equal(Self, Self) -> Bool
 pub fn MPNowPlayingSessionDelegate::now_playing_session_did_change_active(Self, MPNowPlayingSession) -> Unit
 pub fn MPNowPlayingSessionDelegate::now_playing_session_did_change_can_become_active(Self, MPNowPlayingSession) -> Unit
@@ -3633,6 +3636,7 @@ pub fn MPPlayableContentDataSource::equal(Self, Self) -> Bool
 pub fn MPPlayableContentDataSource::from_object(@Objc2Runtime.Object) -> Self
 pub fn MPPlayableContentDataSource::hash(Self) -> Int32
 pub fn MPPlayableContentDataSource::hash_combine(Self, Hasher) -> Unit
+pub fn MPPlayableContentDataSource::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MPPlayableContentDataSource::not_equal(Self, Self) -> Bool
 pub fn MPPlayableContentDataSource::number_of_child_items_at_index_path(Self, @Foundation.NSIndexPath) -> Int64
 pub fn MPPlayableContentDataSource::on_begin_loading_child_items_at_index_path(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSIndexPath, (@Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -3659,6 +3663,7 @@ pub fn MPPlayableContentDelegate::equal(Self, Self) -> Bool
 pub fn MPPlayableContentDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn MPPlayableContentDelegate::hash(Self) -> Int32
 pub fn MPPlayableContentDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn MPPlayableContentDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MPPlayableContentDelegate::not_equal(Self, Self) -> Bool
 pub fn MPPlayableContentDelegate::on_did_update_context(@Objc2Runtime.ClassDecl, (Self, MPPlayableContentManager, MPPlayableContentManagerContext) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn MPPlayableContentDelegate::on_initialize_playback_queue_with(@Objc2Runtime.ClassDecl, (Self, MPPlayableContentManager, (@Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -4323,6 +4328,7 @@ pub fn MPSystemMusicPlayerController::equal(Self, Self) -> Bool
 pub fn MPSystemMusicPlayerController::from_object(@Objc2Runtime.Object) -> Self
 pub fn MPSystemMusicPlayerController::hash(Self) -> Int32
 pub fn MPSystemMusicPlayerController::hash_combine(Self, Hasher) -> Unit
+pub fn MPSystemMusicPlayerController::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MPSystemMusicPlayerController::not_equal(Self, Self) -> Bool
 pub fn MPSystemMusicPlayerController::on_open_to_play_queue_descriptor(@Objc2Runtime.ClassDecl, (Self, MPMusicPlayerQueueDescriptor) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn MPSystemMusicPlayerController::open_to_play_queue_descriptor(Self, MPMusicPlayerQueueDescriptor) -> Unit

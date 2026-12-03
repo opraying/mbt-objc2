@@ -216,4 +216,58 @@ test "invocation hooks support CGContextRef / Ptr args and NSRange / CGRect / Pt
     content="true",
   )
   inspect(out.contains("inv.set_return_ptr(r)"), content="true")
+  inspect(
+    out.contains(
+      "pub fn MyLayerDelegate::implement(\n  configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,\n) -> MyLayerDelegate",
+    ),
+    content="true",
+  )
+}
+
+///|
+test "subclassable class emits subclass_anonymous alongside subclass" {
+  let ir : HeaderIr = {
+    classes: [
+      {
+        name: "MyCustomView",
+        super_name: Some("NSObject"),
+        framework: "AppKit",
+        methods: [
+          {
+            class_method: false,
+            selector: "isFlipped",
+            return_ty: { encode: "B", spelling: "BOOL", nullability: None, },
+            args: [],
+          },
+        ],
+      },
+    ],
+    functions: [],
+    constants: [],
+    docs: Map([]),
+  }
+  let config = parse_config(
+    "framework = \"AppKit\"\nclass.MyCustomView.subclassable = true\n",
+  ).unwrap()
+  let out = emit_with_config(ir, "view.generated.m", config).unwrap().mbt
+  inspect(
+    out.contains(
+      "pub fn MyCustomView::subclass(name : String) -> @Objc2Runtime.ClassDecl",
+    ),
+    content="true",
+  )
+  inspect(
+    out.contains(
+      "pub fn MyCustomView::subclass_anonymous() -> @Objc2Runtime.ClassDecl",
+    ),
+    content="true",
+  )
+  inspect(
+    out.contains(
+      "@Objc2Runtime.ClassDecl::deriving_anonymous(MyCustomView::static_class())",
+    ),
+    content="true",
+  )
+  // Concrete classes must NOT get `Proto::implement`.
+  inspect(out.contains("MyCustomView::implement("), content="false")
 }

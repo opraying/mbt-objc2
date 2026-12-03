@@ -112,6 +112,7 @@ pub fn XCTActivity::equal(Self, Self) -> Bool
 pub fn XCTActivity::from_object(@Objc2Runtime.Object) -> Self
 pub fn XCTActivity::hash(Self) -> Int32
 pub fn XCTActivity::hash_combine(Self, Hasher) -> Unit
+pub fn XCTActivity::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn XCTActivity::name(Self) -> String
 pub fn XCTActivity::not_equal(Self, Self) -> Bool
 pub fn XCTActivity::on_add_attachment(@Objc2Runtime.ClassDecl, (Self, XCTAttachment) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -968,6 +969,7 @@ pub fn XCTMetric::equal(Self, Self) -> Bool
 pub fn XCTMetric::from_object(@Objc2Runtime.Object) -> Self
 pub fn XCTMetric::hash(Self) -> Int32
 pub fn XCTMetric::hash_combine(Self, Hasher) -> Unit
+pub fn XCTMetric::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn XCTMetric::not_equal(Self, Self) -> Bool
 pub fn XCTMetric::on_did_stop_measuring(@Objc2Runtime.ClassDecl, (Self) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn XCTMetric::on_report_measurements_from_start_time(@Objc2Runtime.ClassDecl, (Self, XCTPerformanceMeasurementTimestamp, XCTPerformanceMeasurementTimestamp, @Objc2Runtime.Ptr) -> @Foundation.NSArray?) -> @Objc2Runtime.ClassDecl
@@ -1706,6 +1708,7 @@ pub fn XCTWaiterDelegate::equal(Self, Self) -> Bool
 pub fn XCTWaiterDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn XCTWaiterDelegate::hash(Self) -> Int32
 pub fn XCTWaiterDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn XCTWaiterDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn XCTWaiterDelegate::nested_waiter(Self, XCTWaiter, was_interrupted_by_timed_out_waiter~ : XCTWaiter) -> Unit
 pub fn XCTWaiterDelegate::not_equal(Self, Self) -> Bool
 pub fn XCTWaiterDelegate::on_did_fulfill_inverted_expectation(@Objc2Runtime.ClassDecl, (Self, XCTWaiter, XCTestExpectation) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -2115,6 +2118,7 @@ pub fn XCTestObservation::equal(Self, Self) -> Bool
 pub fn XCTestObservation::from_object(@Objc2Runtime.Object) -> Self
 pub fn XCTestObservation::hash(Self) -> Int32
 pub fn XCTestObservation::hash_combine(Self, Hasher) -> Unit
+pub fn XCTestObservation::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn XCTestObservation::not_equal(Self, Self) -> Bool
 pub fn XCTestObservation::on_test_bundle_did_finish(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSBundle) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn XCTestObservation::on_test_bundle_will_start(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSBundle) -> Unit) -> @Objc2Runtime.ClassDecl

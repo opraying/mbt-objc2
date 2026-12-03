@@ -175,6 +175,7 @@ pub fn CHHapticAdvancedPatternPlayer::equal(Self, Self) -> Bool
 pub fn CHHapticAdvancedPatternPlayer::from_object(@Objc2Runtime.Object) -> Self
 pub fn CHHapticAdvancedPatternPlayer::hash(Self) -> Int32
 pub fn CHHapticAdvancedPatternPlayer::hash_combine(Self, Hasher) -> Unit
+pub fn CHHapticAdvancedPatternPlayer::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn CHHapticAdvancedPatternPlayer::is_muted(Self) -> Bool
 pub fn CHHapticAdvancedPatternPlayer::loop_enabled(Self) -> Bool
 pub fn CHHapticAdvancedPatternPlayer::loop_end(Self) -> Double
@@ -222,6 +223,7 @@ pub fn CHHapticDeviceCapability::equal(Self, Self) -> Bool
 pub fn CHHapticDeviceCapability::from_object(@Objc2Runtime.Object) -> Self
 pub fn CHHapticDeviceCapability::hash(Self) -> Int32
 pub fn CHHapticDeviceCapability::hash_combine(Self, Hasher) -> Unit
+pub fn CHHapticDeviceCapability::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn CHHapticDeviceCapability::not_equal(Self, Self) -> Bool
 pub fn CHHapticDeviceCapability::on_attributes_for_dynamic_parameter(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSString, @Objc2Runtime.Ptr) -> CHHapticParameterAttributes?) -> @Objc2Runtime.ClassDecl
 pub fn CHHapticDeviceCapability::on_attributes_for_event_parameter(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSString, @Foundation.NSString, @Objc2Runtime.Ptr) -> CHHapticParameterAttributes?) -> @Objc2Runtime.ClassDecl
@@ -589,6 +591,7 @@ pub fn CHHapticParameterAttributes::equal(Self, Self) -> Bool
 pub fn CHHapticParameterAttributes::from_object(@Objc2Runtime.Object) -> Self
 pub fn CHHapticParameterAttributes::hash(Self) -> Int32
 pub fn CHHapticParameterAttributes::hash_combine(Self, Hasher) -> Unit
+pub fn CHHapticParameterAttributes::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn CHHapticParameterAttributes::max_value(Self) -> Double
 pub fn CHHapticParameterAttributes::min_value(Self) -> Double
 pub fn CHHapticParameterAttributes::not_equal(Self, Self) -> Bool
@@ -778,6 +781,7 @@ pub fn CHHapticPatternPlayer::equal(Self, Self) -> Bool
 pub fn CHHapticPatternPlayer::from_object(@Objc2Runtime.Object) -> Self
 pub fn CHHapticPatternPlayer::hash(Self) -> Int32
 pub fn CHHapticPatternPlayer::hash_combine(Self, Hasher) -> Unit
+pub fn CHHapticPatternPlayer::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn CHHapticPatternPlayer::is_muted(Self) -> Bool
 pub fn CHHapticPatternPlayer::not_equal(Self, Self) -> Bool
 pub fn CHHapticPatternPlayer::on_cancel_and_return_error(@Objc2Runtime.ClassDecl, (Self, @Objc2Runtime.Ptr) -> Bool) -> @Objc2Runtime.ClassDecl

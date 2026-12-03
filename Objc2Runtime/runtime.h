@@ -265,6 +265,12 @@ void *objc2_autorelease_ptr(void *obj);
 void objc2_block_closure_incref(void *closure);
 void objc2_block_closure_decref(void *closure);
 
+/* Zero-allocation static `_NSConcreteGlobalBlock` no-op completion blocks. */
+void *objc2_block_noop_void(void);
+void *objc2_block_noop_id(void);
+void *objc2_block_noop_bool(void);
+void *objc2_block_noop_bool_id(void);
+
 /*
  * Invoke typed Blocks. Used by runtime tests and callers holding returned
  * Blocks; generated facades send Blocks as arguments via `id`/Block slots.
@@ -412,11 +418,13 @@ int64_t objc2_msg_send_super_q2_pack(void *obj, void *superclass, void *sel);
 int64_t objc2_msg_send_super_q2_id_pack(void *obj, void *superclass, void *sel,
                                         void *arg);
 
-/* Universal NSObject traits (`isEqual:`, `hash`, `description`, `isKindOfClass:`). */
+/* Universal NSObject traits (`isEqual:`, `hash`, `description`, `isKindOfClass:`, `respondsToSelector:`, `class`). */
 int32_t objc2_object_is_equal(void *a, void *b);
 int32_t objc2_object_hash(void *a);
 void *objc2_object_description_str(void *a);
 int32_t objc2_object_is_kind_of(void *a, void *cls);
+int32_t objc2_object_responds_to(void *a, void *sel);
+void *objc2_object_class(void *a);
 int32_t objc2_is_cfboolean(void *a);
 
 /* Zero-transcode UTF-16 MoonBit `String` (`uint16_t *`) ↔ `NSString` / `CFString`. */

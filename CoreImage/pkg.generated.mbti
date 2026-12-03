@@ -1406,6 +1406,7 @@ pub fn[S : @Foundation.ToNSString] CIFilterConstructor::filter_with_name(Self, S
 pub fn CIFilterConstructor::from_object(@Objc2Runtime.Object) -> Self
 pub fn CIFilterConstructor::hash(Self) -> Int32
 pub fn CIFilterConstructor::hash_combine(Self, Hasher) -> Unit
+pub fn CIFilterConstructor::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn CIFilterConstructor::not_equal(Self, Self) -> Bool
 pub fn CIFilterConstructor::on_filter_with_name(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSString) -> CIFilter?) -> @Objc2Runtime.ClassDecl
 pub fn CIFilterConstructor::output(Self, &Logger) -> Unit
@@ -1814,6 +1815,7 @@ pub fn CIImageProcessorInput::format(Self) -> Int32
 pub fn CIImageProcessorInput::from_object(@Objc2Runtime.Object) -> Self
 pub fn CIImageProcessorInput::hash(Self) -> Int32
 pub fn CIImageProcessorInput::hash_combine(Self, Hasher) -> Unit
+pub fn CIImageProcessorInput::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn CIImageProcessorInput::metal_texture(Self) -> @Metal.MTLTexture?
 pub fn CIImageProcessorInput::not_equal(Self, Self) -> Bool
 pub fn CIImageProcessorInput::on_base_address(@Objc2Runtime.ClassDecl, (Self) -> @Objc2Runtime.Ptr) -> @Objc2Runtime.ClassDecl
@@ -1918,6 +1920,7 @@ pub fn CIImageProcessorOutput::format(Self) -> Int32
 pub fn CIImageProcessorOutput::from_object(@Objc2Runtime.Object) -> Self
 pub fn CIImageProcessorOutput::hash(Self) -> Int32
 pub fn CIImageProcessorOutput::hash_combine(Self, Hasher) -> Unit
+pub fn CIImageProcessorOutput::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn CIImageProcessorOutput::metal_command_buffer(Self) -> @Metal.MTLCommandBuffer?
 pub fn CIImageProcessorOutput::metal_texture(Self) -> @Metal.MTLTexture?
 pub fn CIImageProcessorOutput::not_equal(Self, Self) -> Bool
@@ -2128,6 +2131,7 @@ pub fn CIPlugInRegistration::equal(Self, Self) -> Bool
 pub fn CIPlugInRegistration::from_object(@Objc2Runtime.Object) -> Self
 pub fn CIPlugInRegistration::hash(Self) -> Int32
 pub fn CIPlugInRegistration::hash_combine(Self, Hasher) -> Unit
+pub fn CIPlugInRegistration::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn CIPlugInRegistration::load(Self, Bytes) -> Bool
 pub fn CIPlugInRegistration::not_equal(Self, Self) -> Bool
 pub fn CIPlugInRegistration::on_load(@Objc2Runtime.ClassDecl, (Self, @Objc2Runtime.Ptr) -> Bool) -> @Objc2Runtime.ClassDecl

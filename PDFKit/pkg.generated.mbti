@@ -2303,6 +2303,7 @@ pub fn PDFDocumentDelegate::equal(Self, Self) -> Bool
 pub fn PDFDocumentDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn PDFDocumentDelegate::hash(Self) -> Int32
 pub fn PDFDocumentDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn PDFDocumentDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn PDFDocumentDelegate::not_equal(Self, Self) -> Bool
 pub fn PDFDocumentDelegate::on_did_match_string(@Objc2Runtime.ClassDecl, (Self, PDFSelection) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn PDFDocumentDelegate::on_document_did_begin_document_find(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSNotification) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -2568,6 +2569,7 @@ pub fn PDFPageOverlayViewProvider::equal(Self, Self) -> Bool
 pub fn PDFPageOverlayViewProvider::from_object(@Objc2Runtime.Object) -> Self
 pub fn PDFPageOverlayViewProvider::hash(Self) -> Int32
 pub fn PDFPageOverlayViewProvider::hash_combine(Self, Hasher) -> Unit
+pub fn PDFPageOverlayViewProvider::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn PDFPageOverlayViewProvider::not_equal(Self, Self) -> Bool
 pub fn PDFPageOverlayViewProvider::on_overlay_view_for_page(@Objc2Runtime.ClassDecl, (Self, PDFView, PDFPage) -> @Foundation.NSObject?) -> @Objc2Runtime.ClassDecl
 pub fn PDFPageOverlayViewProvider::on_will_display_overlay_view(@Objc2Runtime.ClassDecl, (Self, PDFView, @Foundation.NSObject, PDFPage) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -3021,6 +3023,7 @@ pub fn PDFViewDelegate::equal(Self, Self) -> Bool
 pub fn PDFViewDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn PDFViewDelegate::hash(Self) -> Int32
 pub fn PDFViewDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn PDFViewDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn PDFViewDelegate::not_equal(Self, Self) -> Bool
 pub fn PDFViewDelegate::on_pdf_view_open_pdf(@Objc2Runtime.ClassDecl, (Self, PDFView, PDFActionRemoteGoTo) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn PDFViewDelegate::on_pdf_view_parent_view_controller(@Objc2Runtime.ClassDecl, (Self) -> @UIKit.UIViewController?) -> @Objc2Runtime.ClassDecl

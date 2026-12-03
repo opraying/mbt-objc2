@@ -56,25 +56,13 @@ Smoke-mode details:
 `dispatch_once` when the process has no bundle identifier, which kills the
 process. `moon run` builds a bare executable, so the app
 uses `UNUserNotificationCenter::current_checked()` (`None` there) and only
-logs them. To exercise them, wrap the
-binary in a minimal bundle:
+logs them. To exercise them inside a signed `.app` bundle:
 
 ```bash
-exe=_build/native/debug/build/opraying/objc2/examples/menubar/menubar.exe
-app=/tmp/ObjC2Menubar.app
-mkdir -p $app/Contents/MacOS && cp $exe $app/Contents/MacOS/menubar
-cat > $app/Contents/Info.plist <<'EOF'
-<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<plist version="1.0"><dict>
-<key>CFBundleIdentifier</key><string>dev.objc2.menubar</string>
-<key>CFBundleExecutable</key><string>menubar</string>
-<key>CFBundlePackageType</key><string>APPL</string>
-<key>LSUIElement</key><true/>
-</dict></plist>
-EOF
-codesign -s - --force $app
-$app/Contents/MacOS/menubar --smoke
+./scripts/objc2-build.sh bundle examples/menubar \
+  --bundle-id dev.objc2.menubar \
+  --lsuielement \
+  --run -- --smoke
 ```
 
 An ad-hoc-signed bundle is refused (`UNErrorDomain(1): Notifications are not
