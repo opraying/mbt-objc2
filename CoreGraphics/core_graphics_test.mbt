@@ -928,3 +928,47 @@ test "CGContext::with_gstate restores CTM on return and error; CG::make builders
   assert_eq(@CoreGraphics.cg_context_get_ctm(Some(ctx.raw())).ty, 0.0)
   ctx.release()
 }
+
+///|
+test "CGImage::create_rgba8_zero_copy does not raise objc2_gil_sources and handles rodata + dynamic Bytes" {
+  let gil_before = @Objc2Runtime.gil_source_count()
+  let rodata_px = b"\xFF\x00\x00\xFF\x00\xFF\x00\xFF\x00\x00\xFF\xFF\xFF\xFF\xFF\xFF"
+  let dyn_px = Bytes::makei(16, fn(i) { rodata_px[i] })
+
+  let img_ro = need(
+    @CoreGraphics.CGImage::create_rgba8_zero_copy(
+      2,
+      2,
+      rodata_px,
+      premultiplied=true,
+      srgb=false,
+    ),
+    "rodata zero copy",
+  )
+  let img_dyn = need(
+    @CoreGraphics.CGImage::create_rgba8_zero_copy(
+      2,
+      2,
+      dyn_px,
+      premultiplied=true,
+      srgb=false,
+    ),
+    "dynamic zero copy",
+  )
+  assert_eq(@Objc2Runtime.gil_source_count(), gil_before)
+
+  let (_, _, got_ro) = need(
+    img_ro.raw().to_rgba_bytes(premultiplied=true, srgb=false),
+    "read rodata",
+  )
+  let (_, _, got_dyn) = need(
+    img_dyn.raw().to_rgba_bytes(premultiplied=true, srgb=false),
+    "read dynamic",
+  )
+  assert_eq(got_ro, rodata_px)
+  assert_eq(got_dyn, rodata_px)
+
+  img_ro.release()
+  img_dyn.release()
+  assert_eq(@Objc2Runtime.gil_source_count(), gil_before)
+}

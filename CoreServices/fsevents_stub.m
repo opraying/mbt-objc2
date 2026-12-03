@@ -288,8 +288,11 @@ moonbit_string_t objc2_fsevents_batch_path(void *batch, int32_t i) {
   NSArray *item = objc2_fsevents_batch_item(batch, i);
   NSString *p = item != nil ? item[0] : nil;
   NSUInteger len = p != nil ? p.length : 0;
-  moonbit_string_t out = moonbit_make_string((int32_t)len, 0);
-  if (len > 0) {
+  if (len > (NSUInteger)INT32_MAX) {
+    len = (NSUInteger)INT32_MAX;
+  }
+  moonbit_string_t out = moonbit_make_string_raw((int32_t)len);
+  if (len > 0 && out != NULL) {
     [p getCharacters:(unichar *)out range:NSMakeRange(0, len)];
   }
   return out;

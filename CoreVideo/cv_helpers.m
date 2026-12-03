@@ -244,7 +244,7 @@ static void objc2_cv_release_mbt_bytes(void *releaseRefCon,
                                        const void *baseAddress) {
   (void)baseAddress;
   if (releaseRefCon != NULL) {
-    objc2_callback_box_release(releaseRefCon);
+    objc2_release_mbt_ptr(releaseRefCon);
   }
 }
 
@@ -305,14 +305,52 @@ void *objc2_cv_pixel_buffer_create_from_bytes_zero_copy(
   if ((int64_t)offset > total_len || needed > total_len - (int64_t)offset) {
     return NULL;
   }
-  objc2_callback_box_acquire((void *)bytes);
+  int32_t rc = Moonbit_rc_count(Moonbit_object_header(bytes));
+  if (rc < 0 || rc > 1) {
+    /*
+     * Static `.rodata` (`rc < 0`, e.g., `b"..."` literals) is read-only and
+     * would SIGBUS if locked for mutable pixel access; shared `Bytes` (`rc > 1`)
+     * must not be aliased mutably. Fall back to a fresh owned CVPixelBuffer copy.
+     */
+    CVPixelBufferRef pb = NULL;
+    CVReturn status = CVPixelBufferCreate(
+        kCFAllocatorDefault, (size_t)width, (size_t)height,
+        (OSType)pixel_format, NULL, &pb);
+    if (status != kCVReturnSuccess || pb == NULL) {
+      return NULL;
+    }
+    if (CVPixelBufferLockBaseAddress(pb, 0) != kCVReturnSuccess) {
+      CVPixelBufferRelease(pb);
+      return NULL;
+    }
+    uint8_t *dst = (uint8_t *)CVPixelBufferGetBaseAddress(pb);
+    size_t dst_bpr = CVPixelBufferGetBytesPerRow(pb);
+    size_t row_bytes = (size_t)width * 4u;
+    if (dst == NULL || dst_bpr < row_bytes) {
+      CVPixelBufferUnlockBaseAddress(pb, 0);
+      CVPixelBufferRelease(pb);
+      return NULL;
+    }
+    const uint8_t *src = (const uint8_t *)bytes + offset;
+    if (dst_bpr == (size_t)bpr && (size_t)bpr == row_bytes) {
+      memcpy(dst, src, (size_t)height * row_bytes);
+    } else {
+      for (int32_t y = 0; y < height; y++) {
+        memcpy(dst + (size_t)y * dst_bpr, src + (size_t)y * (size_t)bpr,
+               row_bytes);
+      }
+    }
+    CVPixelBufferUnlockBaseAddress(pb, 0);
+    return (void *)pb;
+  }
+  moonbit_incref((void *)bytes);
   CVPixelBufferRef pb = NULL;
   CVReturn status = CVPixelBufferCreateWithBytes(
       kCFAllocatorDefault, (size_t)width, (size_t)height, (OSType)pixel_format,
       (uint8_t *)bytes + offset, (size_t)bpr, objc2_cv_release_mbt_bytes,
       (void *)bytes, NULL, &pb);
   if (status != kCVReturnSuccess || pb == NULL) {
-    objc2_callback_box_release((void *)bytes);
+    objc2_release_mbt_ptr((void *)bytes);
     return NULL;
   }
   return (void *)pb;

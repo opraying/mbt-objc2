@@ -24,14 +24,14 @@
 
 static moonbit_bytes_t objc2_darwin_copy_bytes(const void *data, size_t len) {
   if (data == NULL || len == 0) {
-    return moonbit_make_bytes(0, 0);
+    return moonbit_make_bytes_raw(0);
   }
   if (len > (size_t)INT32_MAX) {
     len = (size_t)INT32_MAX;
   }
-  moonbit_bytes_t out = moonbit_make_bytes((int32_t)len, 0);
+  moonbit_bytes_t out = moonbit_make_bytes_raw((int32_t)len);
   if (out == NULL) {
-    return moonbit_make_bytes(0, 0);
+    return moonbit_make_bytes_raw(0);
   }
   memcpy(out, data, len);
   return out;

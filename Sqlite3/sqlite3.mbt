@@ -204,6 +204,9 @@ extern "C" fn objc2_sqlite3_column_blob_ffi(
 
 ///|
 fn string_to_utf8(s : String, nul_terminate~ : Bool) -> Bytes {
+  if nul_terminate {
+    return @Objc2Runtime.cstring(s)
+  }
   let buf : Array[Byte] = []
   for ch in s {
     let cp = ch.to_int()

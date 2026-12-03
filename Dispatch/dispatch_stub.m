@@ -383,6 +383,36 @@ int64_t objc2_dispatch_data_size(void *wrapper) {
 }
 
 MOONBIT_FFI_EXPORT
+moonbit_bytes_t objc2_dispatch_data_to_bytes(void *wrapper) {
+  dispatch_data_t d = (dispatch_data_t)objc2_unwrap(wrapper);
+  if (d == NULL) {
+    return moonbit_make_bytes_raw(0);
+  }
+  size_t total = dispatch_data_get_size(d);
+  if (total == 0) {
+    return moonbit_make_bytes_raw(0);
+  }
+  if (total > (size_t)INT32_MAX) {
+    total = (size_t)INT32_MAX;
+  }
+  moonbit_bytes_t out = moonbit_make_bytes_raw((int32_t)total);
+  if (out == NULL) {
+    return moonbit_make_bytes_raw(0);
+  }
+  dispatch_data_apply(d, ^bool(dispatch_data_t region, size_t offset,
+                               const void *buf, size_t size) {
+    (void)region;
+    if (offset >= total) {
+      return false;
+    }
+    size_t n = offset + size > total ? total - offset : size;
+    memcpy(out + offset, buf, n);
+    return true;
+  });
+  return out;
+}
+
+MOONBIT_FFI_EXPORT
 void objc2_dispatch_data_copy(void *wrapper, moonbit_bytes_t out) {
   dispatch_data_t d = (dispatch_data_t)objc2_unwrap(wrapper);
   size_t cap = out != NULL ? (size_t)Moonbit_array_length(out) : 0;

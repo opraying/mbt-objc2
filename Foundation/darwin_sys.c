@@ -21,13 +21,17 @@
 #endif
 
 static moonbit_bytes_t objc2_foundation_copy_bytes(const void *data, size_t n) {
-  moonbit_bytes_t out = moonbit_make_bytes((int32_t)n, 0);
+  if (data == NULL || n == 0) {
+    return moonbit_make_bytes_raw(0);
+  }
+  if (n > (size_t)INT32_MAX) {
+    n = (size_t)INT32_MAX;
+  }
+  moonbit_bytes_t out = moonbit_make_bytes_raw((int32_t)n);
   if (out == NULL) {
-    return moonbit_make_bytes(0, 0);
+    return moonbit_make_bytes_raw(0);
   }
-  if (n > 0 && data != NULL) {
-    memcpy(out, data, n);
-  }
+  memcpy(out, data, n);
   return out;
 }
 

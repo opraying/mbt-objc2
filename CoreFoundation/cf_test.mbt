@@ -390,3 +390,16 @@ test "CFStreamCreateBoundPair: two out-params as a tuple, bytes round-trip" {
   rd.release()
   wr.release()
 }
+
+///|
+test "cf_data_to_bytes single-copy helper handles empty, binary, and large payloads" {
+  let empty = need(@CoreFoundation.cf_data_from_bytes(b""), "empty cf_data")
+  assert_eq(@CoreFoundation.cf_data_to_bytes(empty.raw()), b"")
+  empty.release()
+
+  let payload = Bytes::makei(4096, fn(i) { ((i * 17 + 3) & 0xFF).to_byte() })
+  let data = need(@CoreFoundation.cf_data_from_bytes(payload), "large cf_data")
+  let copied = @CoreFoundation.cf_data_to_bytes(data.raw())
+  data.release()
+  assert_eq(copied, payload)
+}

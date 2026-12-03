@@ -196,4 +196,19 @@ test "NSData::with_bytes_raw, NSMutableData::with_mutable_bytes_raw, read_bytes,
   assert_eq(m.as_nsdata().read_bytes(6, offset=0), b"012345")
 }
 
+///|
+test "NSData::to_bytes single-copy helper handles empty, binary, and large payloads" {
+  assert_eq(@Foundation.NSData::new().to_bytes(), b"")
+  assert_eq(@Foundation.NSData::from_bytes(b"").to_bytes(), b"")
+  let large = Bytes::makei(8192, fn(i) { ((i * 31 + 7) & 0xFF).to_byte() })
+  let d = @Foundation.NSData::from_bytes(large)
+  assert_eq(d.to_bytes(), large)
+  let m = @Foundation.NSMutableData::from_bytes(large)
+  m.append_bytes(b"\xDE\xAD\xBE\xEF", length=4UL)
+  let out = m.to_bytes()
+  assert_eq(out.length(), 8196)
+  assert_eq(out[0:8192].to_owned(), large)
+  assert_eq(out[8192:8196].to_owned(), b"\xDE\xAD\xBE\xEF")
+}
+
 // ----------------------------------------------------- attributed_string.rs

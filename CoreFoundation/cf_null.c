@@ -1,5 +1,7 @@
 #include <CoreFoundation/CoreFoundation.h>
+#include <moonbit.h>
 #include <stdint.h>
+#include <string.h>
 
 #ifndef MOONBIT_FFI_EXPORT
 #define MOONBIT_FFI_EXPORT
@@ -62,4 +64,25 @@ void *objc2_cf_type_dictionary_value_callbacks(void) {
 MOONBIT_FFI_EXPORT
 void *objc2_cf_boolean(int32_t v) {
   return (void *)(v ? kCFBooleanTrue : kCFBooleanFalse);
+}
+
+MOONBIT_FFI_EXPORT
+moonbit_bytes_t objc2_cf_data_to_bytes(void *data) {
+  if (data == NULL) {
+    return moonbit_make_bytes_raw(0);
+  }
+  CFDataRef d = (CFDataRef)data;
+  CFIndex len = CFDataGetLength(d);
+  if (len <= 0) {
+    return moonbit_make_bytes_raw(0);
+  }
+  if (len > (CFIndex)INT32_MAX) {
+    len = (CFIndex)INT32_MAX;
+  }
+  moonbit_bytes_t out = moonbit_make_bytes_raw((int32_t)len);
+  if (out == NULL) {
+    return moonbit_make_bytes_raw(0);
+  }
+  CFDataGetBytes(d, CFRangeMake(0, len), (UInt8 *)out);
+  return out;
 }

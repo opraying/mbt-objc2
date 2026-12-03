@@ -442,6 +442,7 @@ void *objc2_cfstring_to_mbt_string(void *cf);
 void *objc2_cf_box_adopt(void *cf);
 void *objc2_cf_box_retain(void *cf);
 void *objc2_cf_box_raw(void *box);
+void *objc2_cf_retained_raw(void *outer, void *box);
 void *objc2_cf_box_peek(void *box);
 void objc2_cf_box_release_now(void *box);
 void objc2_keep_alive(void *p);
@@ -629,8 +630,10 @@ void objc2_ptr_write_f16(void *p, int64_t offset, double val);
 void objc2_ptr_copy_bytes_from(void *dst, int64_t offset, void *src, int32_t len);
 
 /* Native C-callback closure lifetime + Scoped GIL source helpers. */
+void objc2_release_mbt_ptr(void *p);
 void objc2_callback_box_acquire(void *box);
 void objc2_callback_box_release(void *box);
+void *objc2_nsdata_to_bytes(void *data_obj);
 
 void *objc2_weak_new(void *wrapped);
 void *objc2_weak_load(void *wp);

@@ -5,6 +5,7 @@
 #include <CoreFoundation/CoreFoundation.h>
 #include <Security/Security.h>
 #include <moonbit.h>
+#include "../Objc2Runtime/runtime.h"
 #include <stdint.h>
 #include <string.h>
 
@@ -164,7 +165,11 @@ int32_t objc2_sec_keychain_set(moonbit_bytes_t service_cstr,
     return errSecAllocate;
   }
   CFDictionarySetValue(query, kSecValueData, value_data);
-  OSStatus status = SecItemAdd(query, NULL);
+  OSStatus status;
+  {
+    OBJC2_GIL_RELEASE_SCOPE;
+    status = SecItemAdd(query, NULL);
+  }
   if (status == errSecDuplicateItem) {
     CFDictionaryRemoveValue(query, kSecValueData);
     CFMutableDictionaryRef update_attrs = CFDictionaryCreateMutable(
@@ -176,7 +181,10 @@ int32_t objc2_sec_keychain_set(moonbit_bytes_t service_cstr,
       return errSecAllocate;
     }
     CFDictionarySetValue(update_attrs, kSecValueData, value_data);
-    status = SecItemUpdate(query, update_attrs);
+    {
+      OBJC2_GIL_RELEASE_SCOPE;
+      status = SecItemUpdate(query, update_attrs);
+    }
     CFRelease(update_attrs);
   }
   CFRelease(value_data);
@@ -199,30 +207,46 @@ moonbit_bytes_t objc2_sec_keychain_get(moonbit_bytes_t service_cstr,
   CFDictionarySetValue(query, kSecReturnData, kCFBooleanTrue);
   CFDictionarySetValue(query, kSecMatchLimit, kSecMatchLimitOne);
   CFTypeRef found = NULL;
-  OSStatus status = SecItemCopyMatching(query, &found);
+  OSStatus status;
+  {
+    OBJC2_GIL_RELEASE_SCOPE;
+    status = SecItemCopyMatching(query, &found);
+  }
   CFRelease(query);
   if (out_status != NULL) {
     *out_status = (int32_t)status;
   }
   if (status != errSecSuccess || found == NULL) {
     if (found != NULL) CFRelease(found);
-    return moonbit_make_bytes(0, 0);
+    return moonbit_make_bytes_raw(0);
   }
   if (CFGetTypeID(found) != CFDataGetTypeID()) {
     CFRelease(found);
     if (out_status != NULL) {
       *out_status = errSecDecode;
     }
-    return moonbit_make_bytes(0, 0);
+    return moonbit_make_bytes_raw(0);
   }
   CFDataRef d = (CFDataRef)found;
   CFIndex len = CFDataGetLength(d);
-  moonbit_bytes_t out = moonbit_make_bytes((int32_t)len, 0);
-  if (len > 0) {
-    memcpy(out, CFDataGetBytePtr(d), (size_t)len);
+  if (len <= 0) {
+    CFRelease(found);
+    return moonbit_make_bytes_raw(0);
+  }
+  if (len > (CFIndex)INT32_MAX) {
+    len = (CFIndex)INT32_MAX;
+  }
+  moonbit_bytes_t out = moonbit_make_bytes_raw((int32_t)len);
+  if (out != NULL) {
+    const UInt8 *ptr = CFDataGetBytePtr(d);
+    if (ptr != NULL) {
+      memcpy(out, ptr, (size_t)len);
+    } else {
+      CFDataGetBytes(d, CFRangeMake(0, len), (UInt8 *)out);
+    }
   }
   CFRelease(found);
-  return out;
+  return out != NULL ? out : moonbit_make_bytes_raw(0);
 }
 
 MOONBIT_FFI_EXPORT
@@ -233,7 +257,11 @@ int32_t objc2_sec_keychain_delete(moonbit_bytes_t service_cstr,
   if (query == NULL) {
     return errSecParam;
   }
-  OSStatus status = SecItemDelete(query);
+  OSStatus status;
+  {
+    OBJC2_GIL_RELEASE_SCOPE;
+    status = SecItemDelete(query);
+  }
   CFRelease(query);
   return (int32_t)status;
 }

@@ -42,7 +42,7 @@ pub fn NSString::len_utf16(self : NSString) -> Int64 {
 ///|
 /// `true` for the empty string.
 pub fn NSString::is_empty(self : NSString) -> Bool {
-  self.len() == 0L
+  self.length() == 0UL
 }
 
 ///|

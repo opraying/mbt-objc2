@@ -761,3 +761,74 @@ test "Wave 3: typed IOSurface->CVPixelBuffer->CVMetalTextureCache (BGRA8 + bi-pl
   looked.release()
   surf.release()
 }
+
+///|
+test "CVPixelBuffer::create_from_bytes_zero_copy preserves gil_source_count and protects rodata/shared Bytes" {
+  let gil_before = @Objc2Runtime.gil_source_count()
+
+  // 1. Static .rodata literal (rc < 0): must copy into writable CVPixelBuffer
+  //    rather than aliasing read-only memory (which would SIGBUS on write).
+  let rodata_bgra = b"\x00\x00\xFF\xFF\x00\xFF\x00\xFF\xFF\x00\x00\xFF\xFF\xFF\xFF\xFF"
+  let pb_ro = need(
+    @CoreVideo.CVPixelBuffer::create_from_bytes_zero_copy(2, 2, rodata_bgra),
+    "rodata pb",
+  )
+  assert_eq(@Objc2Runtime.gil_source_count(), gil_before)
+  @CoreVideo.cv_pixel_buffer_lock_base_address(
+    pb_ro.raw(),
+    @Objc2Runtime.Bitflags::new(0L),
+  )
+  let base_ro = @CoreVideo.cv_pixel_buffer_get_base_address(pb_ro.raw())
+  assert_false(@Objc2Runtime.ptr_is_null(base_ro))
+  @Objc2Runtime.ptr_write_bytes(base_ro, b"\x11\x22\x33\x44")
+  assert_eq(@Objc2Runtime.ptr_read_bytes(base_ro, 4), b"\x11\x22\x33\x44")
+  @CoreVideo.cv_pixel_buffer_unlock_base_address(
+    pb_ro.raw(),
+    @Objc2Runtime.Bitflags::new(0L),
+  )
+  // Static literal remains completely untouched.
+  assert_eq(rodata_bgra[0], b'\x00')
+  assert_eq(rodata_bgra[2], b'\xFF')
+  pb_ro.release()
+  assert_eq(@Objc2Runtime.gil_source_count(), gil_before)
+
+  // 2. Shared dynamic Bytes (rc > 1): must copy so mutating the CVPixelBuffer
+  //    never mutates immutable MoonBit Bytes observed elsewhere.
+  let shared_bgra = Bytes::makei(16, fn(i) { rodata_bgra[i] })
+  let shared_keep : Array[Bytes] = [shared_bgra]
+  let pb_shared = need(
+    @CoreVideo.CVPixelBuffer::create_from_bytes_zero_copy(2, 2, shared_bgra),
+    "shared pb",
+  )
+  assert_eq(@Objc2Runtime.gil_source_count(), gil_before)
+  @CoreVideo.cv_pixel_buffer_lock_base_address(
+    pb_shared.raw(),
+    @Objc2Runtime.Bitflags::new(0L),
+  )
+  let base_shared = @CoreVideo.cv_pixel_buffer_get_base_address(pb_shared.raw())
+  @Objc2Runtime.ptr_write_bytes(base_shared, b"\x55\x66\x77\x88")
+  @CoreVideo.cv_pixel_buffer_unlock_base_address(
+    pb_shared.raw(),
+    @Objc2Runtime.Bitflags::new(0L),
+  )
+  assert_eq(shared_keep[0], rodata_bgra)
+  pb_shared.release()
+  assert_eq(@Objc2Runtime.gil_source_count(), gil_before)
+
+  // 3. Unique dynamic Bytes (rc == 1): zero-copy path, never bumps gil_sources.
+  let pb_unique = need(
+    @CoreVideo.CVPixelBuffer::create_from_bytes_zero_copy(
+      2,
+      2,
+      Bytes::makei(16, fn(i) { rodata_bgra[i] }),
+    ),
+    "unique pb",
+  )
+  assert_eq(@Objc2Runtime.gil_source_count(), gil_before)
+  let (_, _, rgba_out) = need(pb_unique.raw().read_rgba8(), "unique read_rgba8")
+  assert_eq(
+    rgba_out, b"\xFF\x00\x00\xFF\x00\xFF\x00\xFF\x00\x00\xFF\xFF\xFF\xFF\xFF\xFF",
+  )
+  pb_unique.release()
+  assert_eq(@Objc2Runtime.gil_source_count(), gil_before)
+}

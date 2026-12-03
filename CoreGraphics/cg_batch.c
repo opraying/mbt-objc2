@@ -45,7 +45,7 @@ static void objc2_cg_release_mbt_bytes(void *info, const void *data,
   (void)data;
   (void)size;
   if (info != NULL) {
-    objc2_callback_box_release(info);
+    objc2_release_mbt_ptr(info);
   }
 }
 
@@ -84,12 +84,12 @@ void *objc2_cg_image_create_rgba8_zero_copy(int32_t width, int32_t height,
   if (space == NULL) {
     return NULL;
   }
-  objc2_callback_box_acquire((void *)bytes);
+  moonbit_incref((void *)bytes);
   CGDataProviderRef dp = CGDataProviderCreateWithData(
       (void *)bytes, (const uint8_t *)bytes + offset, (size_t)needed,
       objc2_cg_release_mbt_bytes);
   if (dp == NULL) {
-    objc2_callback_box_release((void *)bytes);
+    objc2_release_mbt_ptr((void *)bytes);
     return NULL;
   }
   CGBitmapInfo info = (CGBitmapInfo)(
@@ -611,12 +611,12 @@ int32_t objc2_cg_replay_batch(CGContextRef ctx, moonbit_bytes_t commands,
       }
       CGColorSpaceRef space = objc2_cg_color_space((flags & 2u) != 0u);
       if (space != NULL) {
-        objc2_callback_box_acquire((void *)commands);
+        moonbit_incref((void *)commands);
         CGDataProviderRef dp = CGDataProviderCreateWithData(
             (void *)commands, buf + pos, (size_t)byte_len,
             objc2_cg_release_mbt_bytes);
         if (dp == NULL) {
-          objc2_callback_box_release((void *)commands);
+          objc2_release_mbt_ptr((void *)commands);
         } else {
           CGBitmapInfo info = (CGBitmapInfo)(
               ((flags & 1u) ? kCGImageAlphaPremultipliedLast

@@ -765,8 +765,14 @@ extern "C" fn objc2_cf_box_adopt(cf : CFType) -> NullableCFBox = "objc2_cf_box_a
 extern "C" fn objc2_cf_box_retain(cf : CFType) -> NullableCFBox = "objc2_cf_box_retain"
 
 ///|
-#borrow(box)
-extern "C" fn objc2_cf_box_raw(box : CFBox) -> CFType = "objc2_cf_box_raw"
+fn[T] cf_retained_erase(r : CFRetained[T]) -> CFRetained[CFType] = "%identity"
+
+///|
+#borrow(outer, box)
+extern "C" fn objc2_cf_retained_raw(
+  outer : CFRetained[CFType],
+  box : CFBox,
+) -> CFType = "objc2_cf_retained_raw"
 
 ///|
 /// Inner pointer without the autorelease lifetime extension of
@@ -821,7 +827,7 @@ pub fn[T : IsCFType] CFRetained::retain(raw : T) -> CFRetained[T]? {
 /// was already called). Safe even at the last syntactic use of `self`.
 pub fn[T : IsCFType] CFRetained::raw(self : CFRetained[T]) -> T {
   ignore(self.raw_ty)
-  T::from_cftype(objc2_cf_box_raw(self.box))
+  T::from_cftype(objc2_cf_retained_raw(cf_retained_erase(self), self.box))
 }
 
 ///|
@@ -840,7 +846,7 @@ pub fn[T : IsCFType, R] CFRetained::with_raw(
 /// Borrow the underlying raw `CFType` handle (`NULL` if `release_now` was
 /// already called).
 pub fn[T] CFRetained::as_cftype(self : CFRetained[T]) -> CFType {
-  objc2_cf_box_raw(self.box)
+  objc2_cf_retained_raw(cf_retained_erase(self), self.box)
 }
 
 ///|

@@ -161,6 +161,10 @@ extern "C" fn objc2_cf_number_from_f64(v : Double) -> CFType = "objc2_cf_number_
 extern "C" fn objc2_cf_number_as_f64(n : CFType) -> Double = "objc2_cf_number_as_f64"
 
 ///|
+#borrow(data)
+extern "C" fn objc2_cf_data_to_bytes(data : CFType) -> Bytes = "objc2_cf_data_to_bytes"
+
+///|
 extern "C" fn objc2_cf_type_array_callbacks() -> @Objc2Runtime.Ptr = "objc2_cf_type_array_callbacks"
 
 ///|
@@ -342,15 +346,7 @@ pub fn[D : AsCFData] cf_data_length(data : D) -> Int64 {
 /// Copy the contents of a `CFData` into MoonBit `Bytes` (`CFDataGetBytes`,
 /// objc2 `CFData::to_vec`).
 pub fn[D : AsCFData] cf_data_to_bytes(data : D) -> Bytes {
-  let data = data.as_cfdata()
-  let n = cf_data_get_length(data)
-  if n <= 0L {
-    b""
-  } else {
-    let buf = Bytes::make(n.to_int(), b'\x00')
-    cf_data_get_bytes(data, { location: 0L, length: n, }, buf)
-    buf
-  }
+  objc2_cf_data_to_bytes(data.as_cfdata().as_cftype())
 }
 
 ///|

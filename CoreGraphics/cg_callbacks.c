@@ -400,9 +400,9 @@ moonbit_bytes_t objc2_cg_image_to_rgba_bytes(CGImageRef image,
   if (total > (size_t)INT32_MAX) {
     return moonbit_make_bytes(0, 0);
   }
-  moonbit_bytes_t out = moonbit_make_bytes((int32_t)total, 0);
+  moonbit_bytes_t out = moonbit_make_bytes_raw((int32_t)total);
   if (out == NULL) {
-    return moonbit_make_bytes(0, 0);
+    return moonbit_make_bytes_raw(0);
   }
   if (w == src_w && h == src_h &&
       objc2_cg_copy_rgba8_fast(image, w, h, premultiplied, use_srgb,

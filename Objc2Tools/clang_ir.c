@@ -3031,14 +3031,17 @@ moonbit_bytes_t objc2_read_bytes_file(moonbit_string_t path) {
   buf = read_file(fname, &n);
   free(fname);
   if (buf == NULL) {
-    return moonbit_make_bytes(0, 0);
+    return moonbit_make_bytes_raw(0);
   }
-  result = moonbit_make_bytes((int32_t)n, 0);
+  if (n > (size_t)INT32_MAX) {
+    n = (size_t)INT32_MAX;
+  }
+  result = moonbit_make_bytes_raw((int32_t)n);
   if (n > 0 && result != NULL) {
     memcpy(result, buf, n);
   }
   free(buf);
-  return result;
+  return result != NULL ? result : moonbit_make_bytes_raw(0);
 }
 
 int32_t objc2_write_bytes_file(moonbit_string_t path, moonbit_bytes_t contents) {

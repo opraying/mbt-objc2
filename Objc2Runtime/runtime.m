@@ -315,7 +315,7 @@ static inline void objc2_maybe_drain_deferred(void) {
   }
 }
 
-static void objc2_release_mbt_ptr(void *p) {
+void objc2_release_mbt_ptr(void *p) {
   if (p == NULL) {
     return;
   }
@@ -1111,13 +1111,13 @@ void *objc2_bytes_or_null(void *b) {
 void *objc2_cstr_to_bytes(const char *utf8) {
   OBJC2_GIL_HOLD_SCOPE;
   if (utf8 == NULL) {
-    return moonbit_make_bytes(0, 0);
+    return moonbit_make_bytes_raw(0);
   }
   size_t n = strlen(utf8);
   if (n > (size_t)INT32_MAX) {
     n = (size_t)INT32_MAX;
   }
-  moonbit_bytes_t b = moonbit_make_bytes((int32_t)n, 0);
+  moonbit_bytes_t b = moonbit_make_bytes_raw((int32_t)n);
   if (n > 0 && b != NULL) {
     memcpy(b, utf8, n);
   }
@@ -1149,17 +1149,26 @@ void *objc2_mbt_string_to_cstring(void *s) {
   if (need > INT32_MAX) {
     need = INT32_MAX;
   }
-  moonbit_bytes_t out = moonbit_make_bytes((int32_t)need, 0);
+  moonbit_bytes_t out = moonbit_make_bytes_raw((int32_t)need);
+  if (out == NULL) {
+    return moonbit_make_bytes_raw(0);
+  }
   int64_t k = 0;
   for (int32_t i = 0; i < n && k < need - 1; i++) {
     uint32_t c = u[i];
     if (c < 0x80) {
       out[k++] = (uint8_t)c;
     } else if (c < 0x800) {
+      if (k + 2 > need - 1) {
+        break;
+      }
       out[k++] = (uint8_t)(0xC0 | (c >> 6));
       out[k++] = (uint8_t)(0x80 | (c & 0x3F));
     } else if (c >= 0xD800 && c <= 0xDBFF && i + 1 < n && u[i + 1] >= 0xDC00 &&
                u[i + 1] <= 0xDFFF) {
+      if (k + 4 > need - 1) {
+        break;
+      }
       uint32_t cp = 0x10000 + ((c - 0xD800) << 10) + (u[i + 1] - 0xDC00);
       i++;
       out[k++] = (uint8_t)(0xF0 | (cp >> 18));
@@ -1167,12 +1176,20 @@ void *objc2_mbt_string_to_cstring(void *s) {
       out[k++] = (uint8_t)(0x80 | ((cp >> 6) & 0x3F));
       out[k++] = (uint8_t)(0x80 | (cp & 0x3F));
     } else {
+      if (k + 3 > need - 1) {
+        break;
+      }
       out[k++] = (uint8_t)(0xE0 | (c >> 12));
       out[k++] = (uint8_t)(0x80 | ((c >> 6) & 0x3F));
       out[k++] = (uint8_t)(0x80 | (c & 0x3F));
     }
   }
-  /* moonbit_make_bytes zero-filled the buffer: out[need - 1] is the NUL. */
+  /* Explicitly NUL-terminate (and zero any clamped tail). */
+  if (k < need - 1) {
+    memset(out + k, 0, (size_t)(need - k));
+  } else {
+    out[k] = 0;
+  }
   return out;
 }
 
@@ -5200,9 +5217,17 @@ static moonbit_string_t objc2_copy_nsstring_utf16_held(NSString *ns) {
   if (n <= 0) {
     return moonbit_make_string_raw(0);
   }
+  if (n > (CFIndex)INT32_MAX) {
+    n = (CFIndex)INT32_MAX;
+  }
   moonbit_string_t out = moonbit_make_string_raw((int32_t)n);
   if (out != NULL) {
-    CFStringGetCharacters((CFStringRef)ns, CFRangeMake(0, n), (UniChar *)out);
+    const UniChar *ptr = CFStringGetCharactersPtr((CFStringRef)ns);
+    if (ptr != NULL) {
+      memcpy(out, ptr, (size_t)n * sizeof(UniChar));
+    } else {
+      CFStringGetCharacters((CFStringRef)ns, CFRangeMake(0, n), (UniChar *)out);
+    }
   }
   return out;
 }
@@ -5597,16 +5622,24 @@ void *objc2_cf_box_retain(void *cf) {
 }
 
 void *objc2_cf_box_raw(void *box) {
+  return objc2_cf_retained_raw(NULL, box);
+}
+
+void *objc2_cf_retained_raw(void *outer, void *box) {
   if (box == NULL) {
     return NULL;
   }
   const void *cf = ((objc2_cf_box_t *)box)->cf;
-  if (cf != NULL && Moonbit_rc_count(Moonbit_object_header(box)) <= 1) {
+  if (cf != NULL &&
+      (outer == NULL || Moonbit_rc_count(Moonbit_object_header(outer)) <= 1) &&
+      Moonbit_rc_count(Moonbit_object_header(box)) <= 1) {
     /*
      * MoonBit's Perceus RC consumes `self` at its last syntactic use (`x.raw()`),
-     * dropping `box` as soon as `raw` returns — BEFORE the outer C FFI call
-     * receives the raw pointer! Extend lifetime through the current autorelease
-     * pool when `box` is uniquely owned here.
+     * dropping `outer` and `box` as soon as `raw` returns — BEFORE the outer C
+     * FFI call receives the raw pointer! Extend lifetime through the current
+     * autorelease pool only when BOTH `outer` and `box` are uniquely owned here.
+     * When `outer` has rc >= 2 (non-last-use) or `box` is shared (`cast_unchecked`),
+     * the caller keeps `cf` alive without touching the autorelease pool.
      */
     const void *kept = objc2_do_cf_retain(cf);
     objc2_cf_autorelease_fn ar = objc2_get_cf_autorelease();
@@ -5825,6 +5858,40 @@ void objc2_nsmutabledata_append_bytes_slice(void *target, moonbit_bytes_t bytes,
     return;
   }
   [dst appendBytes:(const uint8_t *)bytes + offset length:(NSUInteger)len];
+}
+
+MOONBIT_FFI_EXPORT
+void *objc2_nsdata_to_bytes(void *data_obj) {
+  OBJC2_GIL_HOLD_SCOPE;
+  NSData *d = (NSData *)objc2_unwrap(data_obj);
+  if (d == nil) {
+    return moonbit_make_bytes_raw(0);
+  }
+  NSUInteger len = 0;
+  @try {
+    len = [d length];
+  } @catch (id e) {
+    (void)e;
+    return moonbit_make_bytes_raw(0);
+  }
+  if (len == 0) {
+    return moonbit_make_bytes_raw(0);
+  }
+  if (len > (NSUInteger)INT32_MAX) {
+    len = (NSUInteger)INT32_MAX;
+  }
+  moonbit_bytes_t out = moonbit_make_bytes_raw((int32_t)len);
+  if (out == NULL) {
+    return moonbit_make_bytes_raw(0);
+  }
+  @try {
+    [d getBytes:out length:len];
+  } @catch (id e) {
+    (void)e;
+    moonbit_decref(out);
+    return moonbit_make_bytes_raw(0);
+  }
+  return out;
 }
 
 /* The raw pointer with no lifetime extension. For callers that keep the box

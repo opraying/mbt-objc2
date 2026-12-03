@@ -59,16 +59,13 @@ pub fn NSData::is_empty(self : NSData) -> Bool {
 }
 
 ///|
+#borrow(data)
+extern "C" fn objc2_nsdata_to_bytes_ffi(data : @Objc2Runtime.Object) -> Bytes = "objc2_nsdata_to_bytes"
+
+///|
 /// Copy of the buffer (`getBytes:length:`). Empty data → empty `Bytes`.
 pub fn NSData::to_bytes(self : NSData) -> Bytes {
-  let n = self.len()
-  if n == 0L {
-    b""
-  } else {
-    let buf = Bytes::make(n.to_int(), b'\x00')
-    self.get_bytes_length(buf, n.reinterpret_as_uint64())
-    buf
-  }
+  objc2_nsdata_to_bytes_ffi(self.as_object())
 }
 
 ///|

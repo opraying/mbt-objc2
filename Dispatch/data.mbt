@@ -29,11 +29,10 @@ extern "C" fn objc2_dispatch_data_size_ffi(
 ) -> Int64 = "objc2_dispatch_data_size"
 
 ///|
-#borrow(data, out)
-extern "C" fn objc2_dispatch_data_copy_ffi(
+#borrow(data)
+extern "C" fn objc2_dispatch_data_to_bytes_ffi(
   data : @Objc2Runtime.Object,
-  out : FixedArray[Byte],
-) -> Unit = "objc2_dispatch_data_copy"
+) -> Bytes = "objc2_dispatch_data_to_bytes"
 
 ///|
 #borrow(a, b)
@@ -154,13 +153,7 @@ pub fn DispatchData::size(self : DispatchData) -> Int64 {
 ///|
 /// A copy of all regions as one `Bytes` (`dispatch_data_apply`).
 pub fn DispatchData::to_bytes(self : DispatchData) -> Bytes {
-  let n = objc2_dispatch_data_size_ffi(self.0).to_int()
-  if n <= 0 {
-    return b""
-  }
-  let buf = FixedArray::make(n, b'\x00')
-  objc2_dispatch_data_copy_ffi(self.0, buf)
-  Bytes::from_array(buf[:])
+  objc2_dispatch_data_to_bytes_ffi(self.0)
 }
 
 ///|

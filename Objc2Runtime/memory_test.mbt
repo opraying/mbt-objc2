@@ -709,3 +709,47 @@ test "super Other-family send claims autoreleased return without pool buildup" {
     assert_eq(deallocs, 128)
   })
 }
+
+///|
+test "memory: CFRetained::raw and as_cftype RC fast path skips autorelease when outer rc >= 2" {
+  // No autoreleasepool on purpose: when outer `CFRetained[T]` has rc >= 2
+  // (shared handle even though inner `CFBox` has rc == 1), `raw()` and
+  // `as_cftype()` must NOT call CFRetain + CFAutorelease.
+  let s = need(
+    @Objc2Runtime.cfstring_from_string(
+      "objc2 CFRetained::raw RC fast path test string \u{2713} 日本語 🚀",
+    ),
+    "cfstring",
+  )
+  let holder : Array[@Objc2Runtime.CFRetained[@Objc2Runtime.CFType]] = [s]
+  let before = s.with_raw(fn(r) { @Objc2Runtime.cf_retain_count(r) })
+  for _ in 0..<1000 {
+    let r1 = s.raw()
+    let r2 = s.as_cftype()
+    assert_eq(
+      @Objc2Runtime.cfstring_to_string(r1),
+      "objc2 CFRetained::raw RC fast path test string \u{2713} 日本語 🚀",
+    )
+    assert_false(@Objc2Runtime.cftype_is_null(r2))
+  }
+  let after = s.with_raw(fn(r) { @Objc2Runtime.cf_retain_count(r) })
+  assert_eq(after, before)
+  assert_eq(holder.length(), 1)
+  s.release()
+  assert_true(holder[0].is_released())
+
+  // Last syntactic use (`outer rc == 1 && box rc == 1`) still extends lifetime
+  // safely through the autorelease pool so the raw pointer stays valid.
+  @Objc2Runtime.autoreleasepool(fn() raise {
+    let raw = need(
+      @Objc2Runtime.cfstring_from_string(
+        "objc2 CFRetained::raw last-use pool extension \u{2713}",
+      ),
+      "last-use cfstring",
+    ).raw()
+    assert_eq(
+      @Objc2Runtime.cfstring_to_string(raw),
+      "objc2 CFRetained::raw last-use pool extension \u{2713}",
+    )
+  })
+}

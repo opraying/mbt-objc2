@@ -1,4 +1,5 @@
 #include <moonbit.h>
+#include "../Objc2Runtime/runtime.h"
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
@@ -9,11 +10,11 @@
 
 static moonbit_bytes_t objc2_sqlite_copy_bytes(const void *data, int32_t len) {
   if (data == NULL || len <= 0) {
-    return moonbit_make_bytes(0, 0);
+    return moonbit_make_bytes_raw(0);
   }
-  moonbit_bytes_t out = moonbit_make_bytes(len, 0);
+  moonbit_bytes_t out = moonbit_make_bytes_raw(len);
   if (out == NULL) {
-    return moonbit_make_bytes(0, 0);
+    return moonbit_make_bytes_raw(0);
   }
   memcpy(out, data, (size_t)len);
   return out;
@@ -106,13 +107,20 @@ void *objc2_sqlite3_open(moonbit_bytes_t path_cstr, int32_t readonly,
                   ? SQLITE_OPEN_READONLY
                   : (SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE);
   sqlite3 *db = NULL;
-  int rc = sqlite3_open_v2(path, &db, flags, NULL);
-  if (rc != SQLITE_OK) {
-    const char *msg = db != NULL ? sqlite3_errmsg(db) : sqlite3_errstr(rc);
-    objc2_sqlite_db_set_error(box, msg);
-    if (db != NULL) {
-      sqlite3_close_v2(db);
+  int rc;
+  {
+    OBJC2_GIL_RELEASE_SCOPE;
+    rc = sqlite3_open_v2(path, &db, flags, NULL);
+    if (rc != SQLITE_OK) {
+      const char *msg = db != NULL ? sqlite3_errmsg(db) : sqlite3_errstr(rc);
+      objc2_sqlite_db_set_error(box, msg);
+      if (db != NULL) {
+        sqlite3_close_v2(db);
+        db = NULL;
+      }
     }
+  }
+  if (rc != SQLITE_OK) {
     if (out_rc != NULL) *out_rc = (int32_t)rc;
     return box;
   }
@@ -128,8 +136,10 @@ void objc2_sqlite3_close(void *raw_db) {
     return;
   }
   if (box->db != NULL) {
-    sqlite3_close_v2(box->db);
+    sqlite3 *db = box->db;
     box->db = NULL;
+    OBJC2_GIL_RELEASE_SCOPE;
+    sqlite3_close_v2(db);
   }
   objc2_sqlite_db_set_error(box, NULL);
 }
@@ -144,7 +154,11 @@ int32_t objc2_sqlite3_exec(void *raw_db, moonbit_bytes_t sql_cstr) {
   objc2_sqlite_db_set_error(box, NULL);
   const char *sql = sql_cstr != NULL ? (const char *)sql_cstr : "";
   char *errmsg = NULL;
-  int rc = sqlite3_exec(box->db, sql, NULL, NULL, &errmsg);
+  int rc;
+  {
+    OBJC2_GIL_RELEASE_SCOPE;
+    rc = sqlite3_exec(box->db, sql, NULL, NULL, &errmsg);
+  }
   if (rc != SQLITE_OK) {
     if (errmsg != NULL) {
       objc2_sqlite_db_set_error(box, errmsg);
@@ -184,12 +198,19 @@ void *objc2_sqlite3_prepare(void *raw_db, moonbit_bytes_t sql_cstr,
       sql_cstr != NULL ? (int32_t)Moonbit_array_length(sql_cstr) : 0;
   int n_byte = raw_len > 0 ? (int)(raw_len - 1) : 0;
   sqlite3_stmt *stmt = NULL;
-  int rc = sqlite3_prepare_v2(box->db, sql, n_byte, &stmt, NULL);
-  if (rc != SQLITE_OK) {
-    objc2_sqlite_db_set_error(box, sqlite3_errmsg(box->db));
-    if (stmt != NULL) {
-      sqlite3_finalize(stmt);
+  int rc;
+  {
+    OBJC2_GIL_RELEASE_SCOPE;
+    rc = sqlite3_prepare_v2(box->db, sql, n_byte, &stmt, NULL);
+    if (rc != SQLITE_OK) {
+      objc2_sqlite_db_set_error(box, sqlite3_errmsg(box->db));
+      if (stmt != NULL) {
+        sqlite3_finalize(stmt);
+        stmt = NULL;
+      }
     }
+  }
+  if (rc != SQLITE_OK) {
     if (out_rc != NULL) *out_rc = (int32_t)rc;
     return sbox;
   }
@@ -308,7 +329,12 @@ int32_t objc2_sqlite3_step(void *raw_stmt) {
   if (box == NULL || box->stmt == NULL) {
     return SQLITE_MISUSE;
   }
-  return (int32_t)sqlite3_step(box->stmt);
+  int rc;
+  {
+    OBJC2_GIL_RELEASE_SCOPE;
+    rc = sqlite3_step(box->stmt);
+  }
+  return (int32_t)rc;
 }
 
 MOONBIT_FFI_EXPORT
@@ -317,7 +343,12 @@ int32_t objc2_sqlite3_reset(void *raw_stmt) {
   if (box == NULL || box->stmt == NULL) {
     return SQLITE_MISUSE;
   }
-  return (int32_t)sqlite3_reset(box->stmt);
+  int rc;
+  {
+    OBJC2_GIL_RELEASE_SCOPE;
+    rc = sqlite3_reset(box->stmt);
+  }
+  return (int32_t)rc;
 }
 
 MOONBIT_FFI_EXPORT
@@ -327,8 +358,10 @@ void objc2_sqlite3_finalize(void *raw_stmt) {
     return;
   }
   if (box->stmt != NULL) {
-    sqlite3_finalize(box->stmt);
+    sqlite3_stmt *stmt = box->stmt;
     box->stmt = NULL;
+    OBJC2_GIL_RELEASE_SCOPE;
+    sqlite3_finalize(stmt);
   }
 }
 

@@ -441,3 +441,41 @@ test "ToNSString: generated NSString parameters take String, NSString, NSMutable
   let s : &@Foundation.ToNSString = "dyn"
   assert_eq(s.to_nsstring().to_string(), "dyn")
 }
+
+///|
+test "NSString::is_empty checks UTF-16 length (handles lone surrogates)" {
+  assert_true(@Foundation.NSString::new().is_empty())
+  assert_true(@Foundation.NSString::of("").is_empty())
+  assert_false(@Foundation.NSString::of("a").is_empty())
+  assert_false(@Foundation.NSString::of("\u{0000}").is_empty())
+
+  // Lone UTF-16 high surrogate U+D800: UTF-8 lengthOfBytesUsingEncoding: returns 0,
+  // but the NSString has 1 UTF-16 code unit and is NOT empty.
+  let lone_high = need(
+    @Foundation.NSString::alloc().init_with_bytes(
+      b"\x00\xD8",
+      length=2UL,
+      encoding=@Foundation.NSStringEncoding(
+        @Foundation.NSUTF16LittleEndianStringEncoding,
+      ),
+    ),
+    "lone high surrogate",
+  )
+  assert_eq(lone_high.len_utf16(), 1L)
+  assert_eq(lone_high.len(), 0L)
+  assert_false(lone_high.is_empty())
+
+  // Lone UTF-16 low surrogate U+DC00.
+  let lone_low = need(
+    @Foundation.NSString::alloc().init_with_bytes(
+      b"\x00\xDC",
+      length=2UL,
+      encoding=@Foundation.NSStringEncoding(
+        @Foundation.NSUTF16LittleEndianStringEncoding,
+      ),
+    ),
+    "lone low surrogate",
+  )
+  assert_eq(lone_low.len_utf16(), 1L)
+  assert_false(lone_low.is_empty())
+}
