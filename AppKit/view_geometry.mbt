@@ -148,6 +148,29 @@ pub fn NSView::set_corner_radius(
 }
 
 ///|
+/// Set layer-backed border color `(r, g, b, a)` and `width` in points on `self`.
+/// When `width <= 0.0` or `a <= 0.0`, clears the border width and color.
+pub fn NSView::set_border_rgba(
+  self : NSView,
+  r : Double,
+  g : Double,
+  b : Double,
+  a : Double,
+  width~ : Double = 1.0,
+) -> Unit {
+  match self.ensure_layer() {
+    Some(layer) =>
+      if width > 0.0 && a > 0.0 {
+        layer.set_border_rgba(r, g, b, a, width~)
+      } else {
+        layer.set_border_width(0.0)
+        layer.set_border_color(None)
+      }
+    None => ()
+  }
+}
+
+///|
 /// Resize `self` to match `superview.bounds()` and enable width/height
 /// autoresizing. No-op when `self` has no superview.
 pub fn NSView::fill_superview(self : NSView) -> Unit {

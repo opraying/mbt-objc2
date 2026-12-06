@@ -238,6 +238,119 @@ pub fn UIFont::point_size_value(self : UIFont) -> Double {
 }
 
 ///|
+/// Resolve a styled `UIFont` using `UIFontDescriptor` symbolic traits,
+/// supporting `"mono"` / `"monospace"`, `"serif"`, `"system"` / `"sans"`, and
+/// custom font family or PostScript names with `weight` (`UIFontWeight`, e.g.
+/// `0.0` regular, `0.40` bold) and `italic`. Returns `None` on macOS without
+/// `UIKit.framework`.
+pub fn UIFont::resolve_styled(
+  size~ : Double,
+  weight~ : Double = 0.0,
+  family? : String,
+  italic~ : Bool = false,
+) -> UIFont? {
+  guard is_uikit_available() else { return None }
+  let pt_size = if size > 0.0 { size } else { UIFont::system_font_size() }
+  let sys_base = fn() {
+    if weight == 0.0 {
+      UIFont::system_font_of_size(pt_size)
+    } else {
+      UIFont::system_font_of_size_weight(pt_size, weight)
+    }
+  }
+  let mut is_mono = false
+  let mut is_system = false
+  let base = match family {
+    None
+    | Some("")
+    | Some("system")
+    | Some("sans")
+    | Some("sans-serif")
+    | Some("ui-sans-serif")
+    | Some("-apple-system") => {
+      is_system = true
+      sys_base()
+    }
+    Some("mono") | Some("monospace") | Some("ui-monospace") => {
+      is_mono = true
+      UIFont::monospaced_system_font_of_size(pt_size, weight~)
+    }
+    Some("serif") | Some("ui-serif") => {
+      let s = sys_base()
+      match
+        s
+        .font_descriptor()
+        .font_descriptor_with_design("NSCTFontUIFontDesignSerif") {
+        Some(d) => UIFont::font_with_descriptor(d, size=pt_size)
+        None => UIFont::font_with_name("Georgia", size=pt_size).unwrap_or(s)
+      }
+    }
+    Some(fam) => {
+      let custom_opt = match UIFont::font_with_name(fam, size=pt_size) {
+        Some(f) => Some(f)
+        None => {
+          let names = UIFont::font_names_for_family_name(fam)
+          if names.len() > 0 {
+            let first : @Foundation.NSString? = names.get_as(0)
+            match first {
+              Some(n) => UIFont::font_with_name(n, size=pt_size)
+              None => None
+            }
+          } else {
+            None
+          }
+        }
+      }
+      match custom_opt {
+        Some(f) =>
+          if weight >= 0.30 {
+            let desc = f.font_descriptor()
+            match
+              desc.font_descriptor_with_symbolic_traits(
+                desc.symbolic_traits() |
+                UIFontDescriptorSymbolicTraits::trait_bold(),
+              ) {
+              Some(bd) => UIFont::font_with_descriptor(bd, size=pt_size)
+              None => f
+            }
+          } else {
+            f
+          }
+        None => {
+          is_system = true
+          sys_base()
+        }
+      }
+    }
+  }
+  if !italic {
+    return Some(base)
+  }
+  let desc = base.font_descriptor()
+  match
+    desc.font_descriptor_with_symbolic_traits(
+      desc.symbolic_traits() | UIFontDescriptorSymbolicTraits::trait_italic(),
+    ) {
+    Some(it_desc) => Some(UIFont::font_with_descriptor(it_desc, size=pt_size))
+    None =>
+      if is_mono {
+        let fallback_name = if weight >= 0.30 {
+          "Menlo-BoldItalic"
+        } else {
+          "Menlo-Italic"
+        }
+        Some(
+          UIFont::font_with_name(fallback_name, size=pt_size).unwrap_or(base),
+        )
+      } else if is_system && weight == 0.0 {
+        Some(UIFont::italic_system_font_of_size(pt_size))
+      } else {
+        Some(base)
+      }
+  }
+}
+
+///|
 /// `-[UIFont fontName]` as a MoonBit `String`.
 pub fn UIFont::font_name_string(self : UIFont) -> String {
   match

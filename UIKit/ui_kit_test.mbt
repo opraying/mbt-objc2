@@ -638,3 +638,80 @@ test "UIKIT-P1-4 & UIKIT-P2-3: on_display_frame dealloc cleanup, ProMotion range
     assert_false(gsub.is_active())
   }
 }
+
+///|
+test "OBJC2-API-2: UIFont::resolve_styled supports system italic, mono, custom family, and macOS nil-safe fallback" {
+  if @UIKit.is_uikit_available() {
+    let sys_it = @UIKit.UIFont::resolve_styled(
+      size=15.0,
+      weight=0.0,
+      italic=true,
+    ).unwrap()
+    assert_eq(sys_it.point_size_value(), 15.0)
+    assert_true(
+      sys_it
+      .font_descriptor()
+      .symbolic_traits()
+      .contains(@UIKit.UIFontDescriptorSymbolicTraits::trait_italic()),
+    )
+
+    let mono_bold = @UIKit.UIFont::resolve_styled(
+      size=13.0,
+      weight=0.40,
+      family="mono",
+      italic=false,
+    ).unwrap()
+    assert_eq(mono_bold.point_size_value(), 13.0)
+    assert_false(mono_bold.font_name_string().is_empty())
+
+    let mono_it = @UIKit.UIFont::resolve_styled(
+      size=13.0,
+      weight=0.0,
+      family="monospace",
+      italic=true,
+    ).unwrap()
+    assert_eq(mono_it.point_size_value(), 13.0)
+    assert_true(
+      mono_it
+      .font_descriptor()
+      .symbolic_traits()
+      .contains(@UIKit.UIFontDescriptorSymbolicTraits::trait_italic()),
+    )
+
+    let custom_it = @UIKit.UIFont::resolve_styled(
+      size=16.0,
+      weight=0.0,
+      family="Menlo",
+      italic=true,
+    ).unwrap()
+    assert_eq(custom_it.point_size_value(), 16.0)
+    assert_true(custom_it.font_name_string().contains("Menlo"))
+    assert_true(
+      custom_it
+      .font_descriptor()
+      .symbolic_traits()
+      .contains(@UIKit.UIFontDescriptorSymbolicTraits::trait_italic()),
+    )
+
+    let fallback = @UIKit.UIFont::resolve_styled(
+      size=14.0,
+      weight=0.30,
+      family="NonExistentFontFamilyXYZ123",
+      italic=false,
+    ).unwrap()
+    assert_eq(fallback.point_size_value(), 14.0)
+  } else {
+    assert_true(
+      @UIKit.UIFont::resolve_styled(size=15.0, weight=0.0, italic=true) is None,
+    )
+    assert_true(
+      @UIKit.UIFont::resolve_styled(
+        size=13.0,
+        weight=0.40,
+        family="mono",
+        italic=true,
+      )
+      is None,
+    )
+  }
+}

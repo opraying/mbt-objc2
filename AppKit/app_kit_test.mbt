@@ -1950,3 +1950,154 @@ test "NSScreen display_id / screen_for_mouse, NSPanel::create_overlay, NSGraphic
   timer.fire()
   assert_eq(fired.val, 1)
 }
+
+///|
+fn drop_display_link_subscription_on_view(view : @AppKit.NSView) -> Unit {
+  let _sub = view.on_display_frame(
+    fn(_ts_ms) { () },
+    preferred_frame_rate_range=@QuartzCore.CAFrameRateRange::new(
+      60.0, 120.0, 120.0,
+    ),
+  )
+}
+
+///|
+fn attach_appearance_change_on_ephemeral_view() -> @Objc2Runtime.Subscription {
+  let v = @AppKit.NSView::with_frame(
+    @CoreFoundation.CGRect::new(0.0, 0.0, 40.0, 40.0),
+  )
+  v.on_effective_appearance_change(fn(_view, _is_dark) { () })
+}
+
+///|
+test "OBJC2-API-1 & OBJC2-API-2: NSView on_display_frame, on_effective_appearance_change, set_border_rgba, and NSFont::resolve_styled" {
+  ignore(@AppKit.ns_app())
+
+  // 1. NSView::on_display_frame with ProMotion range + cancel + dropped Subscription cleanup
+  let dl_view = @AppKit.NSView::with_frame(
+    @CoreFoundation.CGRect::new(0.0, 0.0, 80.0, 40.0),
+  )
+  let dl_sub = dl_view.on_display_frame(
+    fn(_ts_ms) { () },
+    preferred_frame_rate_range=@QuartzCore.CAFrameRateRange::new(
+      60.0, 120.0, 120.0,
+    ),
+  )
+  assert_true(dl_sub.is_active())
+  dl_sub.cancel()
+  assert_false(dl_sub.is_active())
+  @Objc2Runtime.autoreleasepool(fn() {
+    drop_display_link_subscription_on_view(dl_view)
+  })
+  @Objc2Runtime.drain_deferred_releases()
+
+  // 2. NSView::on_effective_appearance_change fires on Dark <-> Light transitions & cleans up
+  let style = @AppKit.NSWindowStyleMask::titled() |
+    @AppKit.NSWindowStyleMask::closable()
+  let win = @AppKit.NSWindow::buffered_rect(
+    @CoreFoundation.CGRect::new(0.0, 0.0, 240.0, 160.0),
+    style,
+  )
+  let content = need(win.content_view(), "contentView")
+  let child = @AppKit.NSView::with_frame(
+    @CoreFoundation.CGRect::new(0.0, 0.0, 100.0, 60.0),
+  )
+  content.add_subview(child)
+  let aqua = need(
+    @AppKit.NSAppearance::appearance_named("NSAppearanceNameAqua"),
+    "Aqua",
+  )
+  let dark_aqua = need(
+    @AppKit.NSAppearance::appearance_named("NSAppearanceNameDarkAqua"),
+    "DarkAqua",
+  )
+  win.as_nsappearancecustomization().set_appearance(Some(aqua))
+  assert_false(child.is_dark_mode())
+
+  let seen : Array[Bool] = []
+  let ap_sub = child.on_effective_appearance_change(fn(_v, is_dark) {
+    seen.push(is_dark)
+  })
+  assert_true(ap_sub.is_active())
+  win.as_nsappearancecustomization().set_appearance(Some(dark_aqua))
+  assert_true(child.is_dark_mode())
+  win.as_nsappearancecustomization().set_appearance(Some(aqua))
+  assert_false(child.is_dark_mode())
+  assert_eq(seen, [true, false])
+
+  ap_sub.cancel()
+  assert_false(ap_sub.is_active())
+  win.as_nsappearancecustomization().set_appearance(Some(dark_aqua))
+  assert_eq(seen, [true, false])
+  win.as_nsappearancecustomization().set_appearance(None)
+  win.close()
+
+  // Auto-deactivation when observed NSView deallocates
+  let eph_sub = @Objc2Runtime.autoreleasepool(fn() {
+    attach_appearance_change_on_ephemeral_view()
+  })
+  @Objc2Runtime.drain_deferred_releases()
+  assert_false(eph_sub.is_active())
+  eph_sub.cancel()
+
+  // 3. NSView::set_border_rgba
+  child.set_border_rgba(0.2, 0.4, 0.8, 1.0, width=2.0)
+  let layer = need(child.layer(), "layer")
+  assert_eq(layer.border_width(), 2.0)
+  child.set_border_rgba(0.0, 0.0, 0.0, 0.0, width=0.0)
+  assert_eq(layer.border_width(), 0.0)
+
+  // 4. NSFont::resolve_styled (system italic, mono bold italic, custom family, fallback)
+  let sys_it = @AppKit.NSFont::resolve_styled(
+    size=15.0,
+    weight=0.0,
+    italic=true,
+  )
+  assert_eq(sys_it.point_size(), 15.0)
+  assert_true(
+    sys_it
+    .font_descriptor()
+    .symbolic_traits()
+    .contains(@AppKit.NSFontDescriptorSymbolicTraits::trait_italic()) ||
+    sys_it.italic_angle() != 0.0,
+  )
+
+  let mono_it = @AppKit.NSFont::resolve_styled(
+    size=13.0,
+    weight=0.40,
+    family="mono",
+    italic=true,
+  )
+  assert_eq(mono_it.point_size(), 13.0)
+  assert_true(
+    mono_it
+    .font_descriptor()
+    .symbolic_traits()
+    .contains(@AppKit.NSFontDescriptorSymbolicTraits::trait_italic()) ||
+    mono_it.italic_angle() != 0.0,
+  )
+
+  let custom_it = @AppKit.NSFont::resolve_styled(
+    size=16.0,
+    weight=0.0,
+    family="Menlo",
+    italic=true,
+  )
+  assert_eq(custom_it.point_size(), 16.0)
+  assert_true(custom_it.font_name().contains("Menlo"))
+  assert_true(
+    custom_it
+    .font_descriptor()
+    .symbolic_traits()
+    .contains(@AppKit.NSFontDescriptorSymbolicTraits::trait_italic()) ||
+    custom_it.italic_angle() != 0.0,
+  )
+
+  let fallback = @AppKit.NSFont::resolve_styled(
+    size=14.0,
+    weight=0.30,
+    family="NonExistentFontFamilyXYZ123",
+    italic=false,
+  )
+  assert_eq(fallback.point_size(), 14.0)
+}

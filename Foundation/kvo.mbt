@@ -133,10 +133,13 @@ pub fn[S : ToNSString] NSObject::observe_key_path(
     target_dealloc_sub.cancel()
     cleanup()
   })
-  @Objc2Runtime.Subscription::new(fn() {
-    ignore(guard_obj)
-    guard_dealloc_sub.cancel()
-    target_dealloc_sub.cancel()
-    cleanup()
-  })
+  @Objc2Runtime.Subscription::with_active(
+    fn() {
+      @Objc2Runtime.keep_alive(guard_obj)
+      guard_dealloc_sub.cancel()
+      target_dealloc_sub.cancel()
+      cleanup()
+    },
+    fn() { !removed.val },
+  )
 }

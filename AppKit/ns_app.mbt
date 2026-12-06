@@ -380,6 +380,43 @@ pub fn NSWindow::is_dark_mode(self : NSWindow) -> Bool {
 }
 
 ///|
+/// `true` when `NSView.effectiveAppearance.name` indicates a Dark appearance.
+pub fn NSView::is_dark_mode(self : NSView) -> Bool {
+  self
+  .as_nsappearancecustomization()
+  .effective_appearance()
+  .name()
+  .contains("Dark")
+}
+
+///|
+/// Observe `"effectiveAppearance"` changes on `self` via safe KVO
+/// (`@Foundation.NSObject::observe_key_path` with `WeakRef` + `on_dealloc`
+/// auto-cleanup), invoking `handler(view, is_dark)` whenever `self`'s effective
+/// appearance changes until `Subscription::cancel()` is called, `self`
+/// deallocates, or the `Subscription` is dropped.
+pub fn NSView::on_effective_appearance_change(
+  self : NSView,
+  handler : (NSView, Bool) -> Unit,
+) -> @Objc2Runtime.Subscription {
+  let weak_view = @Objc2Runtime.WeakRef::new(self)
+  self
+  .as_nsobject()
+  .observe_key_path("effectiveAppearance", fn(new_val) {
+    guard weak_view.get() is Some(view) else { return }
+    let is_dark = match new_val {
+      Some(obj) =>
+        match NSAppearance::cast(obj) {
+          Some(ap) => ap.name().contains("Dark")
+          None => view.is_dark_mode()
+        }
+      None => view.is_dark_mode()
+    }
+    handler(view, is_dark)
+  })
+}
+
+///|
 /// Observe `NSApplication.effectiveAppearance` changes via KVO, invoking
 /// `f(is_dark_mode)` on changes until `Subscription::cancel()` is called.
 pub fn NSApplication::on_appearance_change(
@@ -500,12 +537,18 @@ pub fn is_reduce_motion_enabled() -> Bool {
 }
 
 ///|
-/// Schedule a `CADisplayLink` bound to `self` on `NSRunLoop.mainRunLoop` in
-/// `NSRunLoopCommonModes`, invoking `handler(timestamp_ms)` on each frame until
-/// `Subscription::cancel()` calls `invalidate()`.
+/// Schedule a `CADisplayLink` bound to `self` (`-[NSView displayLinkWithTarget:selector:]`,
+/// macOS 14+) on `NSRunLoop.mainRunLoop` in `NSRunLoopCommonModes`, invoking
+/// `handler(timestamp_ms)` on each frame until `Subscription::cancel()` calls
+/// `invalidate()`, `self` is deallocated, or the returned `Subscription` is dropped.
+///
+/// Pass `preferred_frame_rate_range` (e.g.
+/// `@QuartzCore.CAFrameRateRange::new(60.0, 120.0, 120.0)`) to opt into
+/// ProMotion high-refresh-rate pacing.
 pub fn NSView::on_display_frame(
   self : NSView,
   handler : (Double) -> Unit,
+  preferred_frame_rate_range? : @QuartzCore.CAFrameRateRange,
 ) -> @Objc2Runtime.Subscription {
   let target_opt = @Objc2Runtime.ClassDecl::new(
       "Obc2AppKitDisplayLinkTarget_\{@Objc2Runtime.image_id()}",
@@ -526,6 +569,10 @@ pub fn NSView::on_display_frame(
         @Foundation.NSObject::from_object(target_obj),
         selector=@Objc2Runtime.sel_register(b"onDisplayLink:"),
       )
+      match preferred_frame_rate_range {
+        Some(range) => link.set_preferred_frame_rate_range_struct(range)
+        None => ()
+      }
       let mode = @Foundation.NSRunLoop::common_modes().unwrap_or(
         @Foundation.NSString::of("kCFRunLoopCommonModes"),
       )
@@ -534,7 +581,9 @@ pub fn NSView::on_display_frame(
         for_mode=mode,
       )
       let link_slot : Ref[@QuartzCore.CADisplayLink?] = { val: Some(link), }
-      @Objc2Runtime.Subscription::new(fn() {
+      let dealloc_slot : Ref[@Objc2Runtime.Subscription?] = { val: None, }
+      let guard_dealloc_slot : Ref[@Objc2Runtime.Subscription?] = { val: None, }
+      let teardown = fn() {
         match link_slot.val {
           Some(l) => {
             link_slot.val = None
@@ -542,7 +591,158 @@ pub fn NSView::on_display_frame(
           }
           None => ()
         }
-      })
+        match dealloc_slot.val {
+          Some(d) => {
+            dealloc_slot.val = None
+            d.cancel()
+          }
+          None => ()
+        }
+        match guard_dealloc_slot.val {
+          Some(gd) => {
+            guard_dealloc_slot.val = None
+            gd.cancel()
+          }
+          None => ()
+        }
+      }
+      dealloc_slot.val = Some(
+        @Objc2Runtime.on_dealloc(self.as_object(), fn() { teardown() }),
+      )
+      let guard_obj = @Foundation.NSObject::new().as_object()
+      guard_dealloc_slot.val = Some(
+        @Objc2Runtime.on_dealloc(guard_obj, fn() { teardown() }),
+      )
+      @Objc2Runtime.Subscription::with_active(
+        fn() {
+          @Objc2Runtime.keep_alive(guard_obj)
+          teardown()
+        },
+        fn() { !(link_slot.val is None) },
+      )
     }
   }
+}
+
+///|
+fn ns_font_has_italic(font : NSFont) -> Bool {
+  font
+  .font_descriptor()
+  .symbolic_traits()
+  .contains(NSFontDescriptorSymbolicTraits::trait_italic()) ||
+  font.italic_angle() != 0.0
+}
+
+///|
+/// Resolve a styled `NSFont` using `NSFontDescriptor` symbolic traits and
+/// `NSFontManager` fallback, supporting `"mono"` / `"monospace"`, `"serif"`,
+/// `"system"` / `"sans"`, and custom font family or PostScript names with
+/// `weight` (`NSFontWeight`, e.g. `0.0` regular, `0.40` bold) and `italic`.
+pub fn NSFont::resolve_styled(
+  size~ : Double,
+  weight~ : Double = 0.0,
+  family? : String,
+  italic~ : Bool = false,
+) -> NSFont {
+  let pt_size = if size > 0.0 { size } else { NSFont::system_font_size() }
+  let sys_base = fn() {
+    if weight == 0.0 {
+      NSFont::system_font_of_size(pt_size)
+    } else {
+      NSFont::system_font_of_size_weight(pt_size, weight)
+    }
+  }
+  let mut is_mono = false
+  let base = match family {
+    None
+    | Some("")
+    | Some("system")
+    | Some("sans")
+    | Some("sans-serif")
+    | Some("ui-sans-serif")
+    | Some("-apple-system") => sys_base()
+    Some("mono") | Some("monospace") | Some("ui-monospace") => {
+      is_mono = true
+      NSFont::monospaced_system_font_of_size(pt_size, weight~)
+    }
+    Some("serif") | Some("ui-serif") => {
+      let s = sys_base()
+      match
+        s
+        .font_descriptor()
+        .font_descriptor_with_design("NSCTFontUIFontDesignSerif") {
+        Some(d) =>
+          match NSFont::font_with_descriptor_size(d, pt_size) {
+            Some(f) => f
+            None => NSFont::font_with_name_size("Georgia", pt_size).unwrap_or(s)
+          }
+        None => NSFont::font_with_name_size("Georgia", pt_size).unwrap_or(s)
+      }
+    }
+    Some(fam) => {
+      let custom_opt = match NSFont::font_with_name_size(fam, pt_size) {
+        Some(f) => Some(f)
+        None => {
+          let fam_desc = NSFontDescriptor::font_descriptor_with_font_attributes(
+            None,
+          ).font_descriptor_with_family(fam)
+          match fam_desc.matching_font_descriptor_with_mandatory_keys(None) {
+            Some(matched) => NSFont::font_with_descriptor_size(matched, pt_size)
+            None => None
+          }
+        }
+      }
+      match custom_opt {
+        Some(f) =>
+          if weight >= 0.30 {
+            let desc = f.font_descriptor()
+            let bold_desc = desc.font_descriptor_with_symbolic_traits(
+              desc.symbolic_traits() |
+              NSFontDescriptorSymbolicTraits::trait_bold(),
+            )
+            match NSFont::font_with_descriptor_size(bold_desc, pt_size) {
+              Some(bf) => bf
+              None =>
+                NSFontManager::shared_font_manager().convert_font_to_have_trait(
+                  f,
+                  trait_=NSFontTraitMask::bold_font_mask(),
+                )
+            }
+          } else {
+            f
+          }
+        None => sys_base()
+      }
+    }
+  }
+  if !italic {
+    return base
+  }
+  let desc = base.font_descriptor()
+  let it_desc = desc.font_descriptor_with_symbolic_traits(
+    desc.symbolic_traits() | NSFontDescriptorSymbolicTraits::trait_italic(),
+  )
+  match NSFont::font_with_descriptor_size(it_desc, pt_size) {
+    Some(f) if ns_font_has_italic(f) => return f
+    _ => ()
+  }
+  let converted = NSFontManager::shared_font_manager().convert_font_to_have_trait(
+    base,
+    trait_=NSFontTraitMask::italic_font_mask(),
+  )
+  if ns_font_has_italic(converted) {
+    return converted
+  }
+  if is_mono {
+    let fallback_name = if weight >= 0.30 {
+      "Menlo-BoldItalic"
+    } else {
+      "Menlo-Italic"
+    }
+    match NSFont::font_with_name_size(fallback_name, pt_size) {
+      Some(f) => return f
+      None => ()
+    }
+  }
+  base
 }
