@@ -211,12 +211,15 @@ static OSStatus objc2_pcm_in_input_cb(
   (void)inBusNumber;
   (void)ioData;
   objc2_pcm_in_inner_t *s = (objc2_pcm_in_inner_t *)inRefCon;
-  if (s == NULL || s->scratch == NULL || s->au == NULL ||
-      inNumberFrames == 0u) {
+  if (s == NULL || inNumberFrames == 0u) {
     return noErr;
   }
   if (atomic_load_explicit(&s->state, memory_order_acquire) !=
       OBJC2_PCM_IN_RUNNING) {
+    return noErr;
+  }
+  AudioComponentInstance au = s->au;
+  if (s->scratch == NULL || au == NULL) {
     return noErr;
   }
   uint32_t cap_frames = s->scratch_frames;
@@ -234,7 +237,7 @@ static OSStatus objc2_pcm_in_input_cb(
   abl.mBuffers[0].mDataByteSize =
       render_frames * s->channels * (UInt32)sizeof(float);
 
-  OSStatus err = AudioUnitRender(s->au, ioActionFlags, inTimeStamp, 1u,
+  OSStatus err = AudioUnitRender(au, ioActionFlags, inTimeStamp, 1u,
                                  render_frames, &abl);
   if (err == noErr && abl.mBuffers[0].mData != NULL) {
     size_t frame_bytes = (size_t)s->channels * sizeof(float);
@@ -435,12 +438,14 @@ static void objc2_pcm_in_async_dispose(void *raw) {
   pthread_mutex_lock(&s->ctrl_mu);
   AudioComponentInstance au = s->au;
   void *obs = s->session_obs;
-  s->au = NULL;
   s->session_obs = NULL;
   if (au != NULL) {
     (void)AudioOutputUnitStop(au);
+    s->au = NULL;
     AudioUnitUninitialize(au);
     AudioComponentInstanceDispose(au);
+  } else {
+    s->au = NULL;
   }
   pthread_mutex_unlock(&s->ctrl_mu);
   if (obs != NULL) {
@@ -465,12 +470,14 @@ static void objc2_pcm_in_cleanup(objc2_pcm_in_inner_t *s) {
     pthread_mutex_lock(&s->ctrl_mu);
     AudioComponentInstance au = s->au;
     void *obs = s->session_obs;
-    s->au = NULL;
     s->session_obs = NULL;
     if (au != NULL) {
       (void)AudioOutputUnitStop(au);
+      s->au = NULL;
       AudioUnitUninitialize(au);
       AudioComponentInstanceDispose(au);
+    } else {
+      s->au = NULL;
     }
     pthread_mutex_unlock(&s->ctrl_mu);
     if (obs != NULL) {
