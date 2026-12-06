@@ -480,6 +480,10 @@ pub fn ct_paragraph_style_get_type_id() -> UInt64
 
 pub fn ct_paragraph_style_get_value_for_specifier(CTParagraphStyle, CTParagraphStyleSpecifier, UInt64, Bytes) -> Bool
 
+pub fn ct_register_font_file(String, scope? : CTFontManagerScope) -> Bool
+
+pub fn ct_register_fonts_in_dir(String, scope? : CTFontManagerScope) -> Int32
+
 pub fn[S : @CoreFoundation.AsCFString] ct_ruby_annotation_create(Int32, Int32, Double, S) -> @Objc2Runtime.CFRetained[CTRubyAnnotation]?
 
 pub fn ct_ruby_annotation_create_copy(CTRubyAnnotation) -> @Objc2Runtime.CFRetained[CTRubyAnnotation]?

@@ -4,10 +4,14 @@
 #include <dispatch/dispatch.h>
 #include <moonbit.h>
 #include "../Objc2Runtime/runtime.h"
+#include <dirent.h>
 #include <math.h>
 #include <stdatomic.h>
 #include <stdint.h>
+#include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
+#include <strings.h>
 #include <unistd.h>
 
 #include <pthread.h>
@@ -597,4 +601,131 @@ int32_t objc2_ct_measure_frames_parallel(CTFontRef font,
     free(slices);
   }
   return atomic_load_explicit(&ctx.done, memory_order_acquire);
+}
+
+static int objc2_ct_has_font_ext(const char *name) {
+  const char *dot = strrchr(name, '.');
+  if (dot == NULL) {
+    return 0;
+  }
+  return strcasecmp(dot, ".ttf") == 0 || strcasecmp(dot, ".otf") == 0 ||
+         strcasecmp(dot, ".ttc") == 0 || strcasecmp(dot, ".woff2") == 0;
+}
+
+static int32_t objc2_ct_register_font_utf8(const char *path, uint32_t scope) {
+  if (path == NULL || path[0] == '\0') {
+    return 0;
+  }
+  CFURLRef url = CFURLCreateFromFileSystemRepresentation(
+      kCFAllocatorDefault, (const UInt8 *)path, (CFIndex)strlen(path), false);
+  if (url == NULL) {
+    return 0;
+  }
+  CFErrorRef err = NULL;
+  bool ok = CTFontManagerRegisterFontsForURL(url, (CTFontManagerScope)scope,
+                                             &err);
+  CFRelease(url);
+  if (!ok && err != NULL) {
+    /* Already-registered font in this process counts as available. */
+    if (CFErrorGetCode(err) == kCTFontManagerErrorAlreadyRegistered) {
+      ok = true;
+    }
+    CFRelease(err);
+  } else if (err != NULL) {
+    CFRelease(err);
+  }
+  return ok ? 1 : 0;
+}
+
+MOONBIT_FFI_EXPORT
+int32_t objc2_ct_register_font_file(moonbit_string_t path, uint32_t scope) {
+  CFStringRef cf_path = objc2_ct_wrap_mbt_string(path);
+  if (cf_path == NULL) {
+    return 0;
+  }
+  CFIndex len = CFStringGetLength(cf_path);
+  if (len <= 0) {
+    CFRelease(cf_path);
+    return 0;
+  }
+  CFURLRef url = CFURLCreateWithFileSystemPath(
+      kCFAllocatorDefault, cf_path, kCFURLPOSIXPathStyle, false);
+  /* Release no-copy CFString before dropping the MoonBit GIL. */
+  CFRelease(cf_path);
+  if (url == NULL) {
+    return 0;
+  }
+  int32_t res = 0;
+  {
+    OBJC2_GIL_RELEASE_SCOPE;
+    CFErrorRef err = NULL;
+    bool ok = CTFontManagerRegisterFontsForURL(
+        url, (CTFontManagerScope)scope, &err);
+    if (!ok && err != NULL) {
+      if (CFErrorGetCode(err) == kCTFontManagerErrorAlreadyRegistered) {
+        ok = true;
+      }
+      CFRelease(err);
+    } else if (err != NULL) {
+      CFRelease(err);
+    }
+    res = ok ? 1 : 0;
+  }
+  CFRelease(url);
+  return res;
+}
+
+MOONBIT_FFI_EXPORT
+int32_t objc2_ct_register_fonts_in_dir(moonbit_string_t dir_path,
+                                       uint32_t scope) {
+  CFStringRef cf_dir = objc2_ct_wrap_mbt_string(dir_path);
+  if (cf_dir == NULL) {
+    return 0;
+  }
+  CFIndex len = CFStringGetLength(cf_dir);
+  if (len <= 0) {
+    CFRelease(cf_dir);
+    return 0;
+  }
+  CFIndex max_sz =
+      CFStringGetMaximumSizeForEncoding(len, kCFStringEncodingUTF8) + 1;
+  char *dir_buf = (char *)malloc((size_t)max_sz);
+  if (dir_buf == NULL) {
+    CFRelease(cf_dir);
+    return 0;
+  }
+  bool got = CFStringGetCString(cf_dir, dir_buf, max_sz, kCFStringEncodingUTF8);
+  CFRelease(cf_dir);
+  if (!got) {
+    free(dir_buf);
+    return 0;
+  }
+  int32_t registered = 0;
+  {
+    OBJC2_GIL_RELEASE_SCOPE;
+    DIR *d = opendir(dir_buf);
+    if (d != NULL) {
+      size_t dir_len = strlen(dir_buf);
+      struct dirent *ent = NULL;
+      while ((ent = readdir(d)) != NULL) {
+        if (ent->d_name[0] == '.' || !objc2_ct_has_font_ext(ent->d_name)) {
+          continue;
+        }
+        size_t name_len = strlen(ent->d_name);
+        size_t full_sz = dir_len + 1 + name_len + 1;
+        char *full = (char *)malloc(full_sz);
+        if (full == NULL) {
+          continue;
+        }
+        snprintf(full, full_sz, "%s/%s", dir_buf, ent->d_name);
+        if (objc2_ct_register_font_utf8(full, scope)) {
+          registered++;
+        }
+        free(full);
+      }
+      closedir(d);
+    }
+  }
+  free(dir_buf);
+  return registered;
 }

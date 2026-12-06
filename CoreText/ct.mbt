@@ -1,4 +1,6 @@
 ///|
+/// - **Overlay**: c-procedural
+///
 /// Handwritten CoreText entry points. objc2 extra rust is only
 /// `thread_safety.rs` (Send/Sync assertions). Owned (Create / Copy) results
 /// are `CFRetained`.
@@ -123,4 +125,42 @@ pub fn[S : @CoreFoundation.AsCFAttributedString] CTFramesetter::create_with_attr
   attr_str : S,
 ) -> @Objc2Runtime.CFRetained[CTFramesetter]? {
   ct_framesetter_create_with_attributed_string(attr_str)
+}
+
+///|
+#borrow(path)
+extern "C" fn objc2_ct_register_font_file(
+  path : String,
+  scope : UInt32,
+) -> Int32 = "objc2_ct_register_font_file"
+
+///|
+#borrow(dir_path)
+extern "C" fn objc2_ct_register_fonts_in_dir(
+  dir_path : String,
+  scope : UInt32,
+) -> Int32 = "objc2_ct_register_fonts_in_dir"
+
+///|
+/// Register a single font file (`.ttf` / `.otf` / `.ttc` / `.woff2`) with
+/// CoreText at `scope` (default `CTFontManagerScope::process()`).
+/// Returns `true` if registered or already registered in this process.
+pub fn ct_register_font_file(
+  path : String,
+  scope~ : CTFontManagerScope = CTFontManagerScope::process(),
+) -> Bool {
+  objc2_ct_register_font_file(path, scope.0) != 0
+}
+
+///|
+/// Scan `dir_path` for font files (`.ttf` / `.otf` / `.ttc` / `.woff2`) and
+/// register each with CoreText at `scope` (default
+/// `CTFontManagerScope::process()`). Returns the number of font files
+/// registered (or already registered). Returns `0` if `dir_path` does not
+/// exist.
+pub fn ct_register_fonts_in_dir(
+  dir_path : String,
+  scope~ : CTFontManagerScope = CTFontManagerScope::process(),
+) -> Int32 {
+  objc2_ct_register_fonts_in_dir(dir_path, scope.0)
 }

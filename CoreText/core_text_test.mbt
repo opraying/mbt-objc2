@@ -633,3 +633,9 @@ test "CoreText: Scoped-GIL parallel line and frame shaping match serial batch" {
   assert_true(out_frames_into[7 + 5] >= 1.0)
   font.release()
 }
+
+///|
+test "CTFontManager file and directory registration helpers" {
+  assert_false(@CoreText.ct_register_font_file("/nonexistent/path/font.ttf"))
+  assert_eq(@CoreText.ct_register_fonts_in_dir("/nonexistent/fonts/dir"), 0)
+}
