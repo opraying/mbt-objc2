@@ -4,7 +4,7 @@
 set -uo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 pkgs=("$@")
-[[ ${#pkgs[@]} -eq 0 ]] && pkgs=(Objc2Runtime CoreFoundation Foundation Dispatch Sqlite3 CoreGraphics QuartzCore CoreText CoreVideo IOSurface Metal)
+[[ ${#pkgs[@]} -eq 0 ]] && pkgs=(Objc2Runtime CoreFoundation Foundation Dispatch Sqlite3 CoreGraphics QuartzCore CoreText CoreVideo IOSurface Metal AppKit CoreAudio AudioToolbox CoreServices ScreenCaptureKit Network Security ApplicationServices CoreLocation Darwin IOKit)
 # Bound each run: a test waiting on a callback that never comes must fail,
 # not hang the gate (OBJC2_SANITIZE_TIMEOUT seconds, default 900).
 limit=()
@@ -21,7 +21,7 @@ for san in address thread; do
     reports="$(echo "$out" | grep -cE 'WARNING: ThreadSanitizer|ERROR: AddressSanitizer')"
     echo "$san $p: ${total:-ERROR} reports=${reports}"
     if [[ -z "$total" || "$total" != *"failed: 0."* || "$reports" != 0 ]]; then
-      echo "$out" | grep -E -A25 'WARNING: ThreadSanitizer|ERROR: AddressSanitizer|timed out after' | head -60
+      echo "$out" | grep -E -A25 'WARNING: ThreadSanitizer|ERROR: AddressSanitizer|timed out after|Failure\(|Error:|FAILED' | head -60
       fail=1
     fi
   done

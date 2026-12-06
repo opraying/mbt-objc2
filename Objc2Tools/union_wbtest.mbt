@@ -543,6 +543,11 @@ test "union widens Block object params, NSInteger/NSUInteger, scalar unions" {
 test "blocking C functions get a stub that releases the MoonBit lock" {
   inspect(fn_releases_gil("CFRunLoopRunInMode"), content="true")
   inspect(fn_releases_gil("UIApplicationMain"), content="true")
+  inspect(fn_releases_gil("SecItemCopyMatching"), content="true")
+  inspect(fn_releases_gil("AudioObjectGetPropertyData"), content="true")
+  inspect(fn_releases_gil("FSEventStreamStart"), content="true")
+  inspect(fn_releases_gil("IOConnectCallMethod"), content="true")
+  inspect(fn_releases_gil("AXUIElementCopyAttributeValue"), content="true")
   inspect(fn_releases_gil("CGRectGetWidth"), content="false")
   let f : FnIr = {
     name: "CFRunLoopRun",
@@ -556,6 +561,14 @@ test "blocking C functions get a stub that releases the MoonBit lock" {
   let c = emit_c_free_fn(f, TranslationConfig::empty()).unwrap()
   inspect(
     c.contains("= objc2_gil_release();\n  CFRunLoopRun();"),
+    content="true",
+  )
+  let plain_c = with_runtime_decls(
+    "#ifndef MOONBIT_FFI_EXPORT\n#define MOONBIT_FFI_EXPORT\n#endif\n" + c,
+  )
+  inspect(plain_c.contains("int32_t objc2_gil_release(void);"), content="true")
+  inspect(
+    plain_c.contains("void objc2_gil_restore_ptr(int32_t *token);"),
     content="true",
   )
 }

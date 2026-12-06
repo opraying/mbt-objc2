@@ -832,3 +832,116 @@ test "CVPixelBuffer::create_from_bytes_zero_copy preserves gil_source_count and 
   pb_unique.release()
   assert_eq(@Objc2Runtime.gil_source_count(), gil_before)
 }
+
+///|
+test "MTLDevice::new_texture_from_iosurface bi-planar NV12 Y and CbCr planes" {
+  if @Objc2Runtime.target_os() is @Objc2Runtime.WatchOS {
+    return
+  }
+  let device = @Metal.MTLDevice::from_object(
+    need(@Metal.mtl_system_default_device(), "Metal device"),
+  )
+  let nv12 = need(@CoreVideo.CVPixelBuffer::create_nv12(32, 16), "create_nv12")
+  let surf = need(nv12.raw().iosurface(), "nv12 iosurface")
+  assert_eq(surf.plane_count(), 2UL)
+  let y_tex = need(
+    device.new_texture_from_iosurface(surf, plane=0),
+    "NV12 Y plane",
+  )
+  assert_eq(y_tex.width(), 32UL)
+  assert_eq(y_tex.height(), 16UL)
+  assert_eq(y_tex.pixel_format(), @Metal.MTLPixelFormat::r8_unorm())
+  assert_eq(y_tex.iosurface_plane(), 0UL)
+  assert_eq(y_tex.iosurface().id(), surf.id())
+
+  let uv_tex = need(
+    device.new_texture_from_iosurface(surf, plane=1),
+    "NV12 CbCr plane",
+  )
+  assert_eq(uv_tex.width(), 16UL)
+  assert_eq(uv_tex.height(), 8UL)
+  assert_eq(uv_tex.pixel_format(), @Metal.MTLPixelFormat::rg8_unorm())
+  // iOS Simulator's MTLSimTexture returns 0 for iosurfacePlane on plane 1.
+  if @Objc2Runtime.target_os() is @Objc2Runtime.MacOS {
+    assert_eq(uv_tex.iosurface_plane(), 1UL)
+  }
+  assert_eq(uv_tex.iosurface().id(), surf.id())
+
+  assert_true(device.new_texture_from_iosurface(surf, plane=2) is None)
+  nv12.release()
+}
+
+///|
+test "P0-2: CVPixelBuffer::upload_rgba8 fast path does not over-read last row padding" {
+  // Prefer kCVPixelFormatType_32RGBA (direct !swizzle fast path) where supported,
+  // falling back to kCVPixelFormatType_32BGRA on macOS where CoreVideo restricts 32RGBA.
+  let pb = match @CoreVideo.cv_pixel_buffer_rgba8(3, 2) {
+    Some(p) => p
+    None =>
+      match
+        @CoreVideo.CVPixelBuffer::create_from_bytes_zero_copy(
+          3,
+          2,
+          Bytes::make(32, b'\x00'),
+          pixel_format=@CoreVideo.kCVPixelFormatType_32RGBA,
+          bytes_per_row=16,
+        ) {
+        Some(p) => p
+        None => need(@CoreVideo.cv_pixel_buffer_bgra8(3, 2), "cvpb bgra8 3x2")
+      }
+  }
+  let bpr = @CoreVideo.cv_pixel_buffer_get_bytes_per_row(pb.raw()).to_int()
+  assert_true(bpr > 12)
+  let exact_len = bpr + 12
+  let src = FixedArray::make(exact_len, b'\x00')
+  for i in 0..<12 {
+    src[i] = (0x30 + i).to_byte()
+    src[bpr + i] = (0x90 + i).to_byte()
+  }
+  let tight = src.unsafe_reinterpret_as_bytes()
+  assert_true(pb.raw().upload_rgba8(3, 2, tight, bytes_per_row=bpr))
+  let (w, h, out) = need(pb.raw().read_rgba8(), "read_rgba8 3x2")
+  assert_eq((w, h), (3, 2))
+  assert_eq(out[0:12].to_owned(), tight[0:12].to_owned())
+  assert_eq(out[12:24].to_owned(), tight[bpr:bpr + 12].to_owned())
+  pb.release()
+}
+
+///|
+test "P1-17/P0-13: cv_display_link_bind_waker attaches lock-free waker and stops cleanly" {
+  let waker = @Objc2Runtime.MainLoopWaker::new(fn() { () })
+  defer waker.close()
+  if !(@Objc2Runtime.target_os() is @Objc2Runtime.MacOS) {
+    assert_eq(
+      @CoreVideo.cv_display_link_bind_waker(
+        @CoreVideo.null_cvdisplaylink(),
+        waker,
+      ),
+      @CoreVideo.CV_RETURN_UNSUPPORTED,
+    )
+    return
+  }
+  let maybe_link = @CoreVideo.cv_display_link_create_with_active_cg_displays() catch {
+    _ => None
+  }
+  match maybe_link {
+    None => ()
+    Some(link) => {
+      defer link.release()
+      let st = @CoreVideo.cv_display_link_bind_waker(link.raw(), waker)
+      assert_eq(st, @CoreVideo.CV_RETURN_SUCCESS)
+      // Start and stop must never deadlock with the MoonBit GIL.
+      let started = try {
+        @CoreVideo.cv_display_link_start(link.raw())
+        true
+      } catch {
+        _ => false
+      }
+      if started {
+        @CoreVideo.cv_display_link_stop(link.raw()) catch {
+          _ => ()
+        }
+      }
+    }
+  }
+}

@@ -10,6 +10,8 @@
 
 #if TARGET_OS_OSX
 #include <IOKit/IOKitLib.h>
+#include <stdlib.h>
+#include <string.h>
 
 MOONBIT_FFI_EXPORT
 uint32_t objc2_iokit_main_port_default(void) {
@@ -21,7 +23,37 @@ void *objc2_iokit_service_matching(void *name_cstr) {
   if (name_cstr == NULL) {
     return NULL;
   }
-  return (void *)IOServiceMatching((const char *)name_cstr);
+  int32_t len = Moonbit_array_length((moonbit_bytes_t)name_cstr);
+  if (len <= 0) {
+    return NULL;
+  }
+  size_t n = (size_t)len;
+  const char *raw = (const char *)name_cstr;
+  if (raw[n - 1] == '\0') {
+    n--;
+  }
+  if (n == 0 || raw[0] == '\0') {
+    return NULL;
+  }
+  char stack_buf[256];
+  char *heap_buf = NULL;
+  const char *cname = NULL;
+  if (n + 1 <= sizeof(stack_buf)) {
+    memcpy(stack_buf, raw, n);
+    stack_buf[n] = '\0';
+    cname = stack_buf;
+  } else {
+    heap_buf = (char *)malloc(n + 1);
+    if (heap_buf == NULL) {
+      return NULL;
+    }
+    memcpy(heap_buf, raw, n);
+    heap_buf[n] = '\0';
+    cname = heap_buf;
+  }
+  void *res = (void *)IOServiceMatching(cname);
+  free(heap_buf);
+  return res;
 }
 
 MOONBIT_FFI_EXPORT

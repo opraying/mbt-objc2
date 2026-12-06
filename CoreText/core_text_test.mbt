@@ -639,3 +639,44 @@ test "CTFontManager file and directory registration helpers" {
   assert_false(@CoreText.ct_register_font_file("/nonexistent/path/font.ttf"))
   assert_eq(@CoreText.ct_register_fonts_in_dir("/nonexistent/fonts/dir"), 0)
 }
+
+///|
+test "P2-10: ct_measure_frames_batch and parallel tolerate NaN and +Inf constraints" {
+  let font = need(
+    @CoreText.ct_font_with_name("Helvetica", 14.0),
+    "Helvetica 14",
+  )
+  let nan = 0.0 / 0.0
+  let pos_inf = 1.0 / 0.0
+  let neg_inf = -1.0 / 0.0
+  let texts = ["Hello world", "Second line", "Third"]
+  let widths = [nan, pos_inf, neg_inf]
+
+  let serial = @CoreText.ct_measure_frames_batch(
+    font.raw(),
+    texts,
+    widths,
+    max_height=nan,
+  )
+  assert_eq(serial.length(), 3)
+  for m in serial {
+    assert_true(m.width > 0.0 && !m.width.is_nan() && !m.width.is_inf())
+    assert_true(m.height > 0.0 && !m.height.is_nan() && !m.height.is_inf())
+    assert_true(m.line_count >= 1)
+  }
+
+  let par = @CoreText.ct_measure_frames_parallel(
+    font.raw(),
+    texts,
+    widths,
+    max_height=pos_inf,
+    max_threads=2,
+  )
+  assert_eq(par.length(), 3)
+  for i in 0..<3 {
+    assert_eq(par[i].line_count, serial[i].line_count)
+    assert_true((par[i].width - serial[i].width).abs() < 1.0e-6)
+    assert_true((par[i].height - serial[i].height).abs() < 1.0e-6)
+  }
+  font.release()
+}

@@ -379,6 +379,37 @@ test "ed25519_verify RFC 8032 vectors, tamper rejection, and canonical bounds" {
     "edffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f",
   )
   assert_false(@Security.ed25519_verify(non_canon_y, b"", sig1))
+
+  // SEC-2: Small-order public keys (order 1, 2, 4, 8) must be rejected even when
+  // R and S=0 would otherwise satisfy [S]B == R + [k]A.
+  let ord1 = hex_to_bytes(
+    "0100000000000000000000000000000000000000000000000000000000000000",
+  )
+  let ord2 = hex_to_bytes(
+    "ecffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f",
+  )
+  let ord4_a = hex_to_bytes(
+    "0000000000000000000000000000000000000000000000000000000000000000",
+  )
+  let ord4_b = hex_to_bytes(
+    "0000000000000000000000000000000000000000000000000000000000000080",
+  )
+  let ord8 = hex_to_bytes(
+    "c7176a703d4dd84fba3c0b760d10670f2a2053fa2c39ccc64ec7fd7792ac037a",
+  )
+  let zero32 = Bytes::make(32, b'\x00')
+  let sig_ord1_zero = ord1 + zero32
+  let sig_ord2_zero = ord2 + zero32
+  assert_false(@Security.ed25519_verify(ord1, b"small-order", sig_ord1_zero))
+  assert_false(@Security.ed25519_verify(ord2, b"small-order", sig_ord1_zero))
+  assert_false(@Security.ed25519_verify(ord2, b"small-order", sig_ord2_zero))
+  assert_false(@Security.ed25519_verify(ord4_a, b"small-order", sig_ord1_zero))
+  assert_false(@Security.ed25519_verify(ord4_b, b"small-order", sig_ord1_zero))
+  // Sweep 32 single-byte messages so k % 8 == 0 is hit for the order-8 point.
+  for i in 0..<32 {
+    let m = Bytes::make(1, i.to_byte())
+    assert_false(@Security.ed25519_verify(ord8, m, sig_ord1_zero))
+  }
 }
 
 ///|

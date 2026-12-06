@@ -154,8 +154,7 @@ int32_t objc2_cg_bitmap_context_upload_rgba8(
   }
   const uint8_t *src = (const uint8_t *)bytes + offset;
   if (dst_x == 0 && (size_t)width == ctx_w && (size_t)src_bpr == ctx_bpr) {
-    memcpy(dst_base + (size_t)dst_y * ctx_bpr, src,
-           (size_t)height * ctx_bpr);
+    memcpy(dst_base + (size_t)dst_y * ctx_bpr, src, (size_t)needed);
     return 1;
   }
   size_t row_bytes = (size_t)width * 4u;
@@ -598,7 +597,8 @@ int32_t objc2_cg_replay_batch(CGContextRef ctx, moonbit_bytes_t commands,
       uint32_t flags = objc2_cg_read_u32(buf + pos + 28);
       uint32_t byte_len = objc2_cg_read_u32(buf + pos + 32);
       pos += 36u;
-      if (img_w == 0u || img_h == 0u || bpr < img_w * 4u ||
+      if (img_w == 0u || img_h == 0u ||
+          (uint64_t)bpr < (uint64_t)img_w * 4u ||
           (size_t)byte_len > len - pos) {
         status = -1;
         goto done;
@@ -716,6 +716,11 @@ void *objc2_cg_image_from_iosurface(void *surf_ptr, int32_t premultiplied,
   }
   CFDataSetLength(data, (CFIndex)total);
   uint8_t *dst = CFDataGetMutableBytePtr(data);
+  if (dst == NULL || CFDataGetLength(data) < (CFIndex)total) {
+    CFRelease(data);
+    IOSurfaceUnlock(surf, kIOSurfaceLockReadOnly, NULL);
+    return NULL;
+  }
   if (src_bpr == tight_bpr) {
     memcpy(dst, src, total);
   } else {
@@ -771,10 +776,25 @@ int32_t objc2_cg_context_copy_to_iosurface(CGContextRef ctx, void *surf_ptr) {
     return 0;
   }
   CGBitmapInfo ctx_info = CGBitmapContextGetBitmapInfo(ctx);
-  int ctx_is_big_rgba =
-      (ctx_info & kCGBitmapByteOrderMask) == kCGBitmapByteOrder32Big;
+  uint32_t order = (uint32_t)(ctx_info & kCGBitmapByteOrderMask);
+  uint32_t alpha = (uint32_t)(ctx_info & kCGBitmapAlphaInfoMask);
+  int alpha_last = (alpha == kCGImageAlphaPremultipliedLast ||
+                    alpha == kCGImageAlphaLast ||
+                    alpha == kCGImageAlphaNoneSkipLast);
+  int alpha_first = (alpha == kCGImageAlphaPremultipliedFirst ||
+                     alpha == kCGImageAlphaFirst ||
+                     alpha == kCGImageAlphaNoneSkipFirst);
+  int ctx_is_rgba = ((order == kCGBitmapByteOrderDefault ||
+                      order == kCGBitmapByteOrder32Big) &&
+                     alpha_last)
+                        ? 1
+                        : 0;
+  int ctx_is_bgra =
+      (order == kCGBitmapByteOrder32Little && alpha_first) ? 1 : 0;
   OSType surf_fmt = IOSurfaceGetPixelFormat(surf);
-  int swizzle_rb = (ctx_is_big_rgba && surf_fmt != 0x52474241u) ? 1 : 0;
+  int surf_is_rgba = (surf_fmt == 0x52474241u) ? 1 : 0; /* 'RGBA' */
+  int swizzle_rb =
+      ((ctx_is_rgba && !surf_is_rgba) || (ctx_is_bgra && surf_is_rgba)) ? 1 : 0;
 
   if (IOSurfaceLock(surf, 0, NULL) != 0) {
     return 0;

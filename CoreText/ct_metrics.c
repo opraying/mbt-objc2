@@ -185,7 +185,9 @@ int32_t objc2_ct_measure_frames_batch(CTFontRef font, moonbit_string_t *texts,
   double font_ascent = (double)CTFontGetAscent(font);
   double font_descent = (double)CTFontGetDescent(font);
   double font_leading = (double)CTFontGetLeading(font);
-  CGFloat ch = max_height > 0.0 ? (CGFloat)max_height : (CGFloat)1.0e7;
+  CGFloat ch = (isfinite(max_height) && max_height > 0.0)
+                   ? (CGFloat)max_height
+                   : (CGFloat)1.0e7;
 
   int32_t done = 0;
   for (int32_t i = 0; i < count; i++) {
@@ -205,18 +207,19 @@ int32_t objc2_ct_measure_frames_batch(CTFontRef font, moonbit_string_t *texts,
       break;
     }
     double mw = max_widths[i];
-    CGFloat cw = mw > 0.0 ? (CGFloat)mw : (CGFloat)1.0e7;
+    int mw_valid = isfinite(mw) && mw > 0.0;
+    CGFloat cw = mw_valid ? (CGFloat)mw : (CGFloat)1.0e7;
     CFRange fit_range = CFRangeMake(0, 0);
     CGSize suggested = CTFramesetterSuggestFrameSizeWithConstraints(
         fs, CFRangeMake(0, 0), NULL, CGSizeMake(cw, ch), &fit_range);
 
     CGFloat path_w =
-        mw > 0.0 ? cw : (CGFloat)ceil((double)suggested.width) + 2.0;
+        mw_valid ? cw : (CGFloat)ceil((double)suggested.width) + 2.0;
     CGFloat path_h = (CGFloat)ceil((double)suggested.height) + 4.0;
-    if (path_w < 1.0) {
+    if (!isfinite((double)path_w) || path_w < 1.0) {
       path_w = 1.0;
     }
-    if (path_h < 1.0) {
+    if (!isfinite((double)path_h) || path_h < 1.0) {
       path_h = 1.0;
     }
     CGPathRef path =
@@ -446,7 +449,9 @@ static void objc2_ct_frames_worker(void *raw_ctx, size_t chunk_idx) {
   if (attrs == NULL) {
     return;
   }
-  CGFloat ch = ctx->max_height > 0.0 ? (CGFloat)ctx->max_height : (CGFloat)1.0e7;
+  CGFloat ch = (isfinite(ctx->max_height) && ctx->max_height > 0.0)
+                   ? (CGFloat)ctx->max_height
+                   : (CGFloat)1.0e7;
   int32_t max_lines = ctx->max_lines;
   int32_t local_done = 0;
 
@@ -467,18 +472,19 @@ static void objc2_ct_frames_worker(void *raw_ctx, size_t chunk_idx) {
       break;
     }
     double mw = ctx->max_widths[i];
-    CGFloat cw = mw > 0.0 ? (CGFloat)mw : (CGFloat)1.0e7;
+    int mw_valid = isfinite(mw) && mw > 0.0;
+    CGFloat cw = mw_valid ? (CGFloat)mw : (CGFloat)1.0e7;
     CFRange fit_range = CFRangeMake(0, 0);
     CGSize suggested = CTFramesetterSuggestFrameSizeWithConstraints(
         fs, CFRangeMake(0, 0), NULL, CGSizeMake(cw, ch), &fit_range);
 
     CGFloat path_w =
-        mw > 0.0 ? cw : (CGFloat)ceil((double)suggested.width) + 2.0;
+        mw_valid ? cw : (CGFloat)ceil((double)suggested.width) + 2.0;
     CGFloat path_h = (CGFloat)ceil((double)suggested.height) + 4.0;
-    if (path_w < 1.0) {
+    if (!isfinite((double)path_w) || path_w < 1.0) {
       path_w = 1.0;
     }
-    if (path_h < 1.0) {
+    if (!isfinite((double)path_h) || path_h < 1.0) {
       path_h = 1.0;
     }
     CGPathRef path =

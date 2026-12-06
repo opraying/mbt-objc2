@@ -10,11 +10,12 @@ import {
   "opraying/objc2/CoreGraphics",
   "opraying/objc2/CoreFoundation",
   "opraying/objc2/UniformTypeIdentifiers",
+  "opraying/objc2/IOSurface",
   "moonbitlang/core/debug",
 }
 
 supported_targets = "native"
 
 options(
-  "native-stub": [ "screen-capture-kit.generated.m" ],
+  "native-stub": [ "screen-capture-kit.generated.m", "sc_frame_slot.m" ],
 )

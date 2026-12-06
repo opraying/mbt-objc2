@@ -10970,6 +10970,7 @@ pub fn MTLDevice::new_tensor_with_descriptor(Self, MTLTensorDescriptor) -> MTLTe
 pub fn MTLDevice::new_tensor_with_descriptor_attachments(Self, MTLTensorDescriptor, MTLTensorBufferAttachments) -> MTLTensor raise @Objc2Runtime.CocoaError
 pub fn MTLDevice::new_tensor_with_descriptor_attachments_available() -> Bool
 pub fn MTLDevice::new_tensor_with_descriptor_available() -> Bool
+pub fn MTLDevice::new_texture_from_iosurface(Self, @IOSurface.IOSurface, pixel_format? : MTLPixelFormat, usage? : @Objc2Runtime.Bitflags[MTLTextureUsage], storage_mode? : MTLStorageMode, plane? : Int32) -> MTLTexture?
 pub fn MTLDevice::new_texture_view_pool_with_descriptor(Self, MTLResourceViewPoolDescriptor) -> MTLTextureViewPool raise @Objc2Runtime.CocoaError
 pub fn MTLDevice::new_texture_view_pool_with_descriptor_available() -> Bool
 pub fn MTLDevice::new_texture_with_descriptor(Self, MTLTextureDescriptor) -> MTLTexture?

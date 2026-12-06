@@ -631,6 +631,7 @@ void objc2_ptr_copy_bytes_from(void *dst, int64_t offset, void *src, int32_t len
 
 /* Native C-callback closure lifetime + Scoped GIL source helpers. */
 void objc2_release_mbt_ptr(void *p);
+void objc2_drain_deferred_releases(void);
 void objc2_callback_box_acquire(void *box);
 void objc2_callback_box_release(void *box);
 void *objc2_nsdata_to_bytes(void *data_obj);
@@ -666,9 +667,16 @@ void *objc2_on_timeout(int32_t ms, int32_t once, void *box,
 void objc2_timer_cancel(void *wrap_ptr);
 int32_t objc2_timer_is_active(void *wrap_ptr);
 void *objc2_main_loop_waker_new(void *box, void (*invoke)(void *));
+void *objc2_main_loop_waker_raw_handle(void *wrap_ptr);
+void *objc2_main_loop_waker_retain(void *raw_waker);
+void objc2_main_loop_waker_release(void *raw_waker);
+void objc2_main_loop_waker_wake_raw(void *raw_waker);
 void objc2_main_loop_waker_wake(void *wrap_ptr);
 int32_t objc2_main_loop_waker_is_active(void *wrap_ptr);
 void objc2_main_loop_waker_close(void *wrap_ptr);
+void *objc2_pty_fd_wrap(int32_t fd);
+int32_t objc2_pty_fd_get(void *handle);
+void objc2_pty_fd_close(void *handle);
 
 /* Invocation pointer and packed-struct extensions. */
 void *objc2_inv_arg_ptr(void *w, int32_t i);
@@ -692,5 +700,9 @@ void *objc2_mtq_retain(void *raw_q);
 void objc2_mtq_release(void *raw_q);
 int32_t objc2_mtq_push(void *raw_q, int32_t kind, int32_t arg1, int32_t arg2,
                        const char *utf8_or_null);
+
+/* Heap fallback helpers for generated `const id *` array stubs (> 64 elems). */
+void *objc2_id_array_alloc(int64_t n);
+void objc2_id_array_free_ptr(void ***p);
 
 #endif

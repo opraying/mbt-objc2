@@ -40,7 +40,9 @@ fn kvo_trampoline_observer() -> NSObject {
   match kvo_shared_observer.val {
     Some(obs) => obs
     None => {
-      let decl = @Objc2Runtime.ClassDecl::new("Obc2FoundationSharedKvoObserver")
+      let decl = @Objc2Runtime.ClassDecl::new(
+          "Obc2FoundationSharedKvoObserver_\{@Objc2Runtime.image_id()}",
+        )
         |> NSObject::on_observe_value_for_key_path(fn(
           _me,
           _key_path,
@@ -81,6 +83,11 @@ fn kvo_trampoline_observer() -> NSObject {
 /// `@Objc2Runtime.Subscription` whose `cancel()` calls
 /// `removeObserver:forKeyPath:context:` and releases the handler.
 ///
+/// The subscription holds `self` weakly (preventing retain cycles) and
+/// automatically unregisters the observer and frees the handler if dropped
+/// without an explicit `cancel()`. Keep the returned `Subscription` alive for
+/// as long as notifications are desired.
+///
 /// The handler receives the new value (`NSKeyValueChangeNewKey`), with `NSNull`
 /// mapped to `None`. Set `initial=true` to fire once immediately with the
 /// current value.
@@ -102,8 +109,34 @@ pub fn[S : ToNSString] NSObject::observe_key_path(
     NSKeyValueObservingOptions::new()
   }
   self.add_observer(observer, for_key_path=kp, options=opts, context=ctx)
-  @Objc2Runtime.Subscription::new(fn() {
+  let weak_self = @Objc2Runtime.WeakRef::new(self.as_object())
+  let removed = Ref(false)
+  let cleanup = fn() {
+    if !removed.val {
+      removed.val = true
+      kvo_handlers.remove(id)
+      match weak_self.get() {
+        Some(obj) =>
+          NSObject::from_object(obj).remove_observer_for_key_path_context(
+            observer, kp, ctx,
+          )
+        None => ()
+      }
+    }
+  }
+  let target_dealloc_sub = @Objc2Runtime.on_dealloc(self.as_object(), fn() {
+    removed.val = true
     kvo_handlers.remove(id)
-    self.remove_observer_for_key_path_context(observer, kp, ctx)
+  })
+  let guard_obj = NSObject::new().as_object()
+  let guard_dealloc_sub = @Objc2Runtime.on_dealloc(guard_obj, fn() {
+    target_dealloc_sub.cancel()
+    cleanup()
+  })
+  @Objc2Runtime.Subscription::new(fn() {
+    ignore(guard_obj)
+    guard_dealloc_sub.cancel()
+    target_dealloc_sub.cancel()
+    cleanup()
   })
 }

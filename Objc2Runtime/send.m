@@ -3507,6 +3507,7 @@ int32_t objc2_msg_send_bool_error(
   id r;
   SEL op;
   if (!recv_obj(obj, sel, &r, &op)) {
+    objc2_stash_nserror_failed(0, 1);
     return 0;
   }
   void *slot = 0;
@@ -3527,6 +3528,7 @@ int32_t objc2_msg_send_bool_id_error(
   id r;
   SEL op;
   if (!recv_obj(obj, sel, &r, &op)) {
+    objc2_stash_nserror_failed(0, 1);
     return 0;
   }
   void *slot = 0;
@@ -3548,6 +3550,7 @@ int32_t objc2_msg_send_bool_id_id_error(
   id r;
   SEL op;
   if (!recv_obj(obj, sel, &r, &op)) {
+    objc2_stash_nserror_failed(0, 1);
     return 0;
   }
   void *slot = 0;
@@ -3570,6 +3573,7 @@ int32_t objc2_msg_send_bool_id_id_id_error(
   id r;
   SEL op;
   if (!recv_obj(obj, sel, &r, &op)) {
+    objc2_stash_nserror_failed(0, 1);
     return 0;
   }
   void *slot = 0;
@@ -3591,6 +3595,7 @@ int32_t objc2_msg_send_bool_id_i64_error(
   id r;
   SEL op;
   if (!recv_obj(obj, sel, &r, &op)) {
+    objc2_stash_nserror_failed(0, 1);
     return 0;
   }
   void *slot = 0;
@@ -3612,6 +3617,7 @@ int32_t objc2_msg_send_bool_id_bool_error(
   id r;
   SEL op;
   if (!recv_obj(obj, sel, &r, &op)) {
+    objc2_stash_nserror_failed(0, 1);
     return 0;
   }
   void *slot = 0;
@@ -3632,6 +3638,7 @@ int32_t objc2_msg_send_bool_i64_error(
   id r;
   SEL op;
   if (!recv_obj(obj, sel, &r, &op)) {
+    objc2_stash_nserror_failed(0, 1);
     return 0;
   }
   void *slot = 0;
@@ -3652,6 +3659,7 @@ int32_t objc2_msg_send_bool_bool_error(
   id r;
   SEL op;
   if (!recv_obj(obj, sel, &r, &op)) {
+    objc2_stash_nserror_failed(0, 1);
     return 0;
   }
   void *slot = 0;
@@ -3674,6 +3682,7 @@ int32_t objc2_msg_send_bool_id_bool_id_error(
   id r;
   SEL op;
   if (!recv_obj(obj, sel, &r, &op)) {
+    objc2_stash_nserror_failed(0, 1);
     return 0;
   }
   void *slot = 0;
@@ -3696,6 +3705,7 @@ int32_t objc2_msg_send_bool_id_id_i64_error(
   id r;
   SEL op;
   if (!recv_obj(obj, sel, &r, &op)) {
+    objc2_stash_nserror_failed(0, 1);
     return 0;
   }
   void *slot = 0;
@@ -3718,6 +3728,7 @@ int32_t objc2_msg_send_bool_id_bool_i64_error(
   id r;
   SEL op;
   if (!recv_obj(obj, sel, &r, &op)) {
+    objc2_stash_nserror_failed(0, 1);
     return 0;
   }
   void *slot = 0;
@@ -3737,6 +3748,7 @@ int32_t objc2_msg_send_bool_error_class(
   id r;
   SEL op;
   if (!recv_cls(cls, sel, &r, &op)) {
+    objc2_stash_nserror_failed(0, 1);
     return 0;
   }
   void *slot = 0;
@@ -3757,6 +3769,7 @@ int32_t objc2_msg_send_bool_id_error_class(
   id r;
   SEL op;
   if (!recv_cls(cls, sel, &r, &op)) {
+    objc2_stash_nserror_failed(0, 1);
     return 0;
   }
   void *slot = 0;
@@ -3778,6 +3791,7 @@ int32_t objc2_msg_send_bool_id_id_error_class(
   id r;
   SEL op;
   if (!recv_cls(cls, sel, &r, &op)) {
+    objc2_stash_nserror_failed(0, 1);
     return 0;
   }
   void *slot = 0;
@@ -3798,6 +3812,7 @@ void * objc2_msg_send_id_object_error(
   id r;
   SEL op;
   if (!recv_obj_family(obj, sel, family, &r, &op)) {
+    objc2_stash_nserror_failed(0, 1);
     return NULL;
   }
   void *slot = 0;
@@ -3817,6 +3832,7 @@ void * objc2_msg_send_id_id_error(
   id r;
   SEL op;
   if (!recv_obj_family(obj, sel, family, &r, &op)) {
+    objc2_stash_nserror_failed(0, 1);
     return NULL;
   }
   void *slot = 0;
@@ -3837,6 +3853,7 @@ void * objc2_msg_send_id_id_id_error(
   id r;
   SEL op;
   if (!recv_obj_family(obj, sel, family, &r, &op)) {
+    objc2_stash_nserror_failed(0, 1);
     return NULL;
   }
   void *slot = 0;
@@ -3858,6 +3875,7 @@ void * objc2_msg_send_id_id_id_id_error(
   id r;
   SEL op;
   if (!recv_obj_family(obj, sel, family, &r, &op)) {
+    objc2_stash_nserror_failed(0, 1);
     return NULL;
   }
   void *slot = 0;
@@ -3878,6 +3896,7 @@ void * objc2_msg_send_id_id_i64_error(
   id r;
   SEL op;
   if (!recv_obj_family(obj, sel, family, &r, &op)) {
+    objc2_stash_nserror_failed(0, 1);
     return NULL;
   }
   void *slot = 0;
@@ -3897,6 +3916,7 @@ void * objc2_msg_send_id_i64_error(
   id r;
   SEL op;
   if (!recv_obj_family(obj, sel, family, &r, &op)) {
+    objc2_stash_nserror_failed(0, 1);
     return NULL;
   }
   void *slot = 0;
@@ -3917,6 +3937,7 @@ void * objc2_msg_send_id_cls_id_error(
   id r;
   SEL op;
   if (!recv_obj_family(obj, sel, family, &r, &op)) {
+    objc2_stash_nserror_failed(0, 1);
     return NULL;
   }
   void *slot = 0;
@@ -3938,6 +3959,7 @@ void * objc2_msg_send_id_id_id_i64_error(
   id r;
   SEL op;
   if (!recv_obj_family(obj, sel, family, &r, &op)) {
+    objc2_stash_nserror_failed(0, 1);
     return NULL;
   }
   void *slot = 0;
@@ -3956,6 +3978,7 @@ void * objc2_msg_send_id_object_error_class(
   id r;
   SEL op;
   if (!recv_cls(cls, sel, &r, &op)) {
+    objc2_stash_nserror_failed(0, 1);
     return NULL;
   }
   void *slot = 0;
@@ -3975,6 +3998,7 @@ void * objc2_msg_send_id_id_error_class(
   id r;
   SEL op;
   if (!recv_cls(cls, sel, &r, &op)) {
+    objc2_stash_nserror_failed(0, 1);
     return NULL;
   }
   void *slot = 0;
@@ -3995,6 +4019,7 @@ void * objc2_msg_send_id_id_id_error_class(
   id r;
   SEL op;
   if (!recv_cls(cls, sel, &r, &op)) {
+    objc2_stash_nserror_failed(0, 1);
     return NULL;
   }
   void *slot = 0;
@@ -4015,6 +4040,7 @@ void * objc2_msg_send_id_id_i64_error_class(
   id r;
   SEL op;
   if (!recv_cls(cls, sel, &r, &op)) {
+    objc2_stash_nserror_failed(0, 1);
     return NULL;
   }
   void *slot = 0;
@@ -4036,6 +4062,7 @@ void * objc2_msg_send_id_i64_id_id_error(
   id r;
   SEL op;
   if (!recv_obj_family(obj, sel, family, &r, &op)) {
+    objc2_stash_nserror_failed(0, 1);
     return NULL;
   }
   void *slot = 0;
@@ -4061,6 +4088,7 @@ void * objc2_msg_send_id_i64_i64_id_bool_error(
   id r;
   SEL op;
   if (!recv_obj_family(obj, sel, family, &r, &op)) {
+    objc2_stash_nserror_failed(0, 1);
     return NULL;
   }
   void *slot = 0;
@@ -4084,6 +4112,7 @@ void * objc2_msg_send_id_i64_f64_error(
   id r;
   SEL op;
   if (!recv_obj_family(obj, sel, family, &r, &op)) {
+    objc2_stash_nserror_failed(0, 1);
     return NULL;
   }
   void *slot = 0;
@@ -4107,6 +4136,7 @@ int32_t objc2_msg_send_bool_bool_id_id_error(
   id r;
   SEL op;
   if (!recv_obj(obj, sel, &r, &op)) {
+    objc2_stash_nserror_failed(0, 1);
     return 0;
   }
   void *slot = 0;
@@ -4130,6 +4160,7 @@ int32_t objc2_msg_send_bool_id_i64_id_error(
   id r;
   SEL op;
   if (!recv_obj(obj, sel, &r, &op)) {
+    objc2_stash_nserror_failed(0, 1);
     return 0;
   }
   void *slot = 0;
@@ -4153,6 +4184,7 @@ int32_t objc2_msg_send_bool_id_id_i64_error_class(
   id r;
   SEL op;
   if (!recv_cls(cls, sel, &r, &op)) {
+    objc2_stash_nserror_failed(0, 1);
     return 0;
   }
   void *slot = 0;
@@ -4177,6 +4209,7 @@ void * objc2_msg_send_id_id_i64_i64_error_class(
   id r;
   SEL op;
   if (!recv_cls(cls, sel, &r, &op)) {
+    objc2_stash_nserror_failed(0, 1);
     return NULL;
   }
   void *slot = 0;
@@ -4200,6 +4233,7 @@ void * objc2_msg_send_id_id_bool_error_class(
   id r;
   SEL op;
   if (!recv_cls(cls, sel, &r, &op)) {
+    objc2_stash_nserror_failed(0, 1);
     return NULL;
   }
   void *slot = 0;
@@ -4223,6 +4257,7 @@ void * objc2_msg_send_id_cls_id_error_class(
   id r;
   SEL op;
   if (!recv_cls(cls, sel, &r, &op)) {
+    objc2_stash_nserror_failed(0, 1);
     return NULL;
   }
   void *slot = 0;
@@ -4247,6 +4282,7 @@ void * objc2_msg_send_id_cls_cls_id_error_class(
   id r;
   SEL op;
   if (!recv_cls(cls, sel, &r, &op)) {
+    objc2_stash_nserror_failed(0, 1);
     return NULL;
   }
   void *slot = 0;
@@ -4271,6 +4307,7 @@ void * objc2_msg_send_id_id_id_id_error_class(
   id r;
   SEL op;
   if (!recv_cls(cls, sel, &r, &op)) {
+    objc2_stash_nserror_failed(0, 1);
     return NULL;
   }
   void *slot = 0;
@@ -4293,6 +4330,7 @@ void * objc2_msg_send_id_i64_error_class(
   id r;
   SEL op;
   if (!recv_cls(cls, sel, &r, &op)) {
+    objc2_stash_nserror_failed(0, 1);
     return NULL;
   }
   void *slot = 0;
@@ -4314,6 +4352,7 @@ void * objc2_msg_send_id_id_id_i64_error_class(
   id r;
   SEL op;
   if (!recv_cls(cls, sel, &r, &op)) {
+    objc2_stash_nserror_failed(0, 1);
     return NULL;
   }
   void *slot = 0;

@@ -124,3 +124,33 @@ test "MainLoopWaker coalesces 100 wakes into 1 callback, re-arms, and closes" {
   @Objc2Runtime.pump_main_run_loop_ms(15)
   assert_eq(hits.val, 2)
 }
+
+///|
+fn drop_uncancelled_timer_and_waker(
+  timer_hits : Ref[Int32],
+  waker_hits : Ref[Int32],
+) -> Unit raise {
+  let _t = @Objc2Runtime.on_timeout(
+    5,
+    fn() { timer_hits.val = timer_hits.val + 1 },
+    once=false,
+  )
+  let w = @Objc2Runtime.MainLoopWaker::new(fn() {
+    waker_hits.val = waker_hits.val + 1
+  })
+  assert_false(w.raw_handle().is_null())
+  w.wake()
+  // Drop both `_t` and `w` without explicit cancel()/close().
+}
+
+///|
+test "Dropped repeating Timer and MainLoopWaker auto-invalidate without leaking" {
+  let timer_hits = Ref(0)
+  let waker_hits = Ref(0)
+  drop_uncancelled_timer_and_waker(timer_hits, waker_hits)
+  // Pump main run loop so async finalizer teardown runs cleanly.
+  @Objc2Runtime.pump_main_run_loop_ms(30)
+  @Objc2Runtime.pump_main_run_loop_ms(30)
+  assert_eq(timer_hits.val, 0)
+  assert_eq(waker_hits.val, 0)
+}

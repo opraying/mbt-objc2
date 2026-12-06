@@ -25,11 +25,19 @@ fn is_count_after_array(args : Array[ArgIr], i : Int32) -> Bool {
 
 ///|
 /// C side of one `r^@` argument: parameters and the unwrap loop.
+/// Uses a 64-element stack buffer on the fast path and heap-allocates with
+/// `cleanup(objc2_id_array_free_ptr)` above 64 elements to avoid VLA stack
+/// overflow on large arrays.
 fn id_array_c_param(name : String) -> (Array[String], String, String) {
   let n = "\{name}_n"
   let ids = "\{name}_ids"
+  let stack = "\{name}_stack"
+  let heap = "\{name}_heap"
   let pack =
-    $|  void *\{ids}[\{n} > 0 ? \{n} : 1];
+    $|  void *\{stack}[64];
+    $|  void **\{heap} __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (\{n} > 64) ? (void **)objc2_id_array_alloc(\{n}) : (void **)0;
+    $|  void **\{ids} = (\{n} > 64) ? \{heap} : \{stack};
+    $|  if (\{n} > 64 && !\{heap}) { \{ids} = \{stack}; \{n} = 0; }
     $|  for (int64_t \{name}_k = 0; \{name}_k < \{n}; \{name}_k++) {
     $|    \{ids}[\{name}_k] = objc2_unwrap(\{name}[\{name}_k]);
     $|  }

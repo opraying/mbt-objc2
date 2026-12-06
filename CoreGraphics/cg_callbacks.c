@@ -117,58 +117,135 @@ void *objc2_cg_data_provider_sequential(
 }
 
 #if TARGET_OS_OSX
-typedef struct {
-  _Atomic int32_t active;
-  CFMachPortRef port;
-  void *box;
-  void *(*invoke)(void *box, void *proxy, uint32_t type, void *event);
-} objc2_cg_event_tap_t;
+#include <dispatch/dispatch.h>
+#include <pthread.h>
 
-static void objc2_cg_event_tap_cleanup(objc2_cg_event_tap_t *t) {
-  if (t == NULL) {
+typedef struct {
+  _Atomic int32_t refs;
+  _Atomic int32_t active;
+  pthread_mutex_t port_mu;
+  CFMachPortRef port;
+  CFMachPortRef teardown_port;
+  void *teardown_box;
+  _Atomic(void *) box;
+  void *(*invoke)(void *box, void *proxy, uint32_t type, void *event);
+} objc2_cg_event_tap_inner_t;
+
+typedef struct {
+  objc2_cg_event_tap_inner_t *inner;
+} objc2_cg_event_tap_handle_t;
+
+static int objc2_cg_event_tap_inner_try_retain(
+    objc2_cg_event_tap_inner_t *inner) {
+  if (inner == NULL) {
+    return 0;
+  }
+  int32_t cur = atomic_load_explicit(&inner->refs, memory_order_acquire);
+  while (cur > 0) {
+    if (atomic_compare_exchange_weak_explicit(
+            &inner->refs, &cur, cur + 1, memory_order_acq_rel,
+            memory_order_acquire)) {
+      return 1;
+    }
+  }
+  return 0;
+}
+
+static void objc2_cg_event_tap_inner_release(
+    objc2_cg_event_tap_inner_t *inner) {
+  if (inner == NULL) {
     return;
   }
-  if (atomic_exchange_explicit(&t->active, 0, memory_order_acq_rel) == 0) {
+  if (atomic_fetch_sub_explicit(&inner->refs, 1, memory_order_acq_rel) == 1) {
+    pthread_mutex_destroy(&inner->port_mu);
+    free(inner);
+  }
+}
+
+static void objc2_cg_event_tap_async_teardown(void *raw) {
+  objc2_cg_event_tap_inner_t *inner = (objc2_cg_event_tap_inner_t *)raw;
+  if (inner == NULL) {
     return;
   }
-  CFMachPortRef port = t->port;
-  t->port = NULL;
+  CFMachPortRef port = inner->teardown_port;
+  inner->teardown_port = NULL;
+  void *box = inner->teardown_box;
+  inner->teardown_box = NULL;
+  if (port != NULL) {
+    CGEventTapEnable(port, false);
+    CFMachPortInvalidate(port);
+    CFRelease(port);
+  }
+  if (box != NULL) {
+    objc2_callback_box_release(box);
+  }
+  objc2_cg_event_tap_inner_release(inner);
+}
+
+static void objc2_cg_event_tap_cleanup(objc2_cg_event_tap_inner_t *inner,
+                                       int from_finalizer) {
+  if (inner == NULL) {
+    return;
+  }
+  if (atomic_exchange_explicit(&inner->active, 0, memory_order_acq_rel) == 0) {
+    return;
+  }
+  pthread_mutex_lock(&inner->port_mu);
+  CFMachPortRef port = inner->port;
+  inner->port = NULL;
+  pthread_mutex_unlock(&inner->port_mu);
+  void *box = atomic_exchange_explicit(&inner->box, NULL, memory_order_acq_rel);
+  if (from_finalizer) {
+    inner->teardown_port = port;
+    inner->teardown_box = box;
+    dispatch_async_f(dispatch_get_global_queue(QOS_CLASS_UTILITY, 0), inner,
+                     objc2_cg_event_tap_async_teardown);
+    return;
+  }
   if (port != NULL) {
     OBJC2_GIL_RELEASE_SCOPE;
     CGEventTapEnable(port, false);
     CFMachPortInvalidate(port);
     CFRelease(port);
   }
-  void *box = __atomic_exchange_n(&t->box, NULL, __ATOMIC_ACQ_REL);
   if (box != NULL) {
     objc2_callback_box_release(box);
   }
+  objc2_cg_event_tap_inner_release(inner);
 }
 
 static void objc2_cg_event_tap_finalize(void *p) {
-  objc2_cg_event_tap_cleanup((objc2_cg_event_tap_t *)p);
+  objc2_cg_event_tap_handle_t *h = (objc2_cg_event_tap_handle_t *)p;
+  if (h != NULL && h->inner != NULL) {
+    objc2_cg_event_tap_inner_t *inner = h->inner;
+    h->inner = NULL;
+    objc2_cg_event_tap_cleanup(inner, 1);
+    objc2_cg_event_tap_inner_release(inner);
+  }
 }
 
 static CGEventRef objc2_cg_event_tap_cb(CGEventTapProxy proxy,
                                         CGEventType type, CGEventRef event,
                                         void *userInfo) {
-  objc2_cg_event_tap_t *t = (objc2_cg_event_tap_t *)userInfo;
-  if (t == NULL ||
-      atomic_load_explicit(&t->active, memory_order_acquire) == 0) {
+  objc2_cg_event_tap_inner_t *inner = (objc2_cg_event_tap_inner_t *)userInfo;
+  if (!objc2_cg_event_tap_inner_try_retain(inner)) {
     return event;
   }
-  OBJC2_GIL_HOLD_SCOPE;
-  if (atomic_load_explicit(&t->active, memory_order_acquire) == 0) {
-    return event;
+  CGEventRef ret = event;
+  if (atomic_load_explicit(&inner->active, memory_order_acquire) != 0) {
+    OBJC2_GIL_HOLD_SCOPE;
+    if (atomic_load_explicit(&inner->active, memory_order_acquire) != 0) {
+      void *box = atomic_load_explicit(&inner->box, memory_order_acquire);
+      if (box != NULL && inner->invoke != NULL) {
+        moonbit_incref(box);
+        ret = (CGEventRef)inner->invoke(box, (void *)proxy, (uint32_t)type,
+                                        (void *)event);
+        moonbit_decref(box);
+      }
+    }
   }
-  void *box = __atomic_load_n(&t->box, __ATOMIC_ACQUIRE);
-  if (box == NULL || t->invoke == NULL) {
-    return event;
-  }
-  moonbit_incref(box);
-  void *ret = t->invoke(box, (void *)proxy, (uint32_t)type, (void *)event);
-  moonbit_decref(box);
-  return (CGEventRef)ret;
+  objc2_cg_event_tap_inner_release(inner);
+  return ret;
 }
 
 MOONBIT_FFI_EXPORT
@@ -178,15 +255,26 @@ void *objc2_cg_event_tap_create_with_handler(
   if (box == NULL || invoke == NULL) {
     return NULL;
   }
-  objc2_cg_event_tap_t *t = (objc2_cg_event_tap_t *)moonbit_make_external_object(
-      objc2_cg_event_tap_finalize, sizeof(objc2_cg_event_tap_t));
-  if (t == NULL) {
+  objc2_cg_event_tap_handle_t *h =
+      (objc2_cg_event_tap_handle_t *)moonbit_make_external_object(
+          objc2_cg_event_tap_finalize, sizeof(objc2_cg_event_tap_handle_t));
+  if (h == NULL) {
     return NULL;
   }
-  atomic_init(&t->active, 1);
-  t->port = NULL;
-  t->box = box;
-  t->invoke = invoke;
+  h->inner = NULL;
+
+  objc2_cg_event_tap_inner_t *inner = (objc2_cg_event_tap_inner_t *)calloc(
+      1, sizeof(objc2_cg_event_tap_inner_t));
+  if (inner == NULL) {
+    moonbit_decref(h);
+    return NULL;
+  }
+  pthread_mutex_init(&inner->port_mu, NULL);
+  /* 1 ref for GC handle + 1 ref for active tap registration. */
+  atomic_init(&inner->refs, 2);
+  atomic_init(&inner->active, 1);
+  atomic_init(&inner->box, box);
+  inner->invoke = invoke;
   objc2_callback_box_acquire(box);
 
   CFMachPortRef port = NULL;
@@ -196,34 +284,45 @@ void *objc2_cg_event_tap_create_with_handler(
                             (CGEventTapPlacement)place,
                             (CGEventTapOptions)options,
                             (CGEventMask)events_of_interest,
-                            objc2_cg_event_tap_cb, t);
+                            objc2_cg_event_tap_cb, inner);
   }
   if (port == NULL) {
-    atomic_store_explicit(&t->active, 0, memory_order_release);
-    void *b = __atomic_exchange_n(&t->box, NULL, __ATOMIC_ACQ_REL);
+    atomic_store_explicit(&inner->active, 0, memory_order_release);
+    void *b = atomic_exchange_explicit(&inner->box, NULL, memory_order_acq_rel);
     if (b != NULL) {
       objc2_callback_box_release(b);
     }
-    moonbit_decref(t);
+    objc2_cg_event_tap_inner_release(inner);
+    objc2_cg_event_tap_inner_release(inner);
+    moonbit_decref(h);
     return NULL;
   }
-  CFRetain(port);
-  t->port = port;
-  return (void *)t;
+  pthread_mutex_lock(&inner->port_mu);
+  inner->port = port;
+  pthread_mutex_unlock(&inner->port_mu);
+  h->inner = inner;
+  return (void *)h;
 }
 
 MOONBIT_FFI_EXPORT
 void *objc2_cg_event_tap_port(void *handle) {
-  objc2_cg_event_tap_t *t = (objc2_cg_event_tap_t *)handle;
-  if (t == NULL || t->port == NULL) {
+  objc2_cg_event_tap_handle_t *h = (objc2_cg_event_tap_handle_t *)handle;
+  if (h == NULL || h->inner == NULL) {
     return NULL;
   }
-  return (void *)CFRetain(t->port);
+  objc2_cg_event_tap_inner_t *inner = h->inner;
+  pthread_mutex_lock(&inner->port_mu);
+  void *ret = inner->port != NULL ? (void *)CFRetain(inner->port) : NULL;
+  pthread_mutex_unlock(&inner->port_mu);
+  return ret;
 }
 
 MOONBIT_FFI_EXPORT
 void objc2_cg_event_tap_cancel(void *handle) {
-  objc2_cg_event_tap_cleanup((objc2_cg_event_tap_t *)handle);
+  objc2_cg_event_tap_handle_t *h = (objc2_cg_event_tap_handle_t *)handle;
+  if (h != NULL && h->inner != NULL) {
+    objc2_cg_event_tap_cleanup(h->inner, 0);
+  }
 }
 #else
 MOONBIT_FFI_EXPORT
@@ -321,6 +420,10 @@ static int objc2_cg_copy_rgba8_fast(CGImageRef image, size_t width,
     return 0;
   }
   const uint8_t *base = CFDataGetBytePtr(data);
+  if (base == NULL) {
+    CFRelease(data);
+    return 0;
+  }
   for (size_t y = 0; y < height; y++) {
     const uint8_t *s = base + y * stride;
     uint8_t *d = dst + y * width * 4;
@@ -373,9 +476,12 @@ static void objc2_cg_unpremultiply_rgba8(uint8_t *pixels, size_t count) {
       p[1] = 0;
       p[2] = 0;
     } else if (a < 255) {
-      p[0] = (uint8_t)((p[0] * 255 + a / 2) / a);
-      p[1] = (uint8_t)((p[1] * 255 + a / 2) / a);
-      p[2] = (uint8_t)((p[2] * 255 + a / 2) / a);
+      uint32_t r = ((uint32_t)p[0] * 255u + (uint32_t)(a / 2u)) / (uint32_t)a;
+      uint32_t g = ((uint32_t)p[1] * 255u + (uint32_t)(a / 2u)) / (uint32_t)a;
+      uint32_t b = ((uint32_t)p[2] * 255u + (uint32_t)(a / 2u)) / (uint32_t)a;
+      p[0] = (uint8_t)(r > 255u ? 255u : r);
+      p[1] = (uint8_t)(g > 255u ? 255u : g);
+      p[2] = (uint8_t)(b > 255u ? 255u : b);
     }
   }
 }
@@ -404,34 +510,45 @@ moonbit_bytes_t objc2_cg_image_to_rgba_bytes(CGImageRef image,
   if (out == NULL) {
     return moonbit_make_bytes_raw(0);
   }
-  if (w == src_w && h == src_h &&
-      objc2_cg_copy_rgba8_fast(image, w, h, premultiplied, use_srgb,
-                               (uint8_t *)out)) {
-    return out;
+  uint8_t *out_ptr = (uint8_t *)out;
+  int ok = 0;
+  {
+    OBJC2_GIL_RELEASE_SCOPE;
+    if (w == src_w && h == src_h &&
+        objc2_cg_copy_rgba8_fast(image, w, h, premultiplied, use_srgb,
+                                 out_ptr)) {
+      ok = 1;
+    } else {
+      CGColorSpaceRef space =
+          use_srgb ? CGColorSpaceCreateWithName(kCGColorSpaceSRGB) : NULL;
+      if (space == NULL) {
+        space = CGColorSpaceCreateDeviceRGB();
+      }
+      if (space != NULL) {
+        CGBitmapInfo info = (CGBitmapInfo)(kCGImageAlphaPremultipliedLast |
+                                           kCGBitmapByteOrder32Big);
+        CGContextRef ctx =
+            CGBitmapContextCreate(out_ptr, w, h, 8, w * 4u, space, info);
+        CGColorSpaceRelease(space);
+        if (ctx != NULL) {
+          CGContextSetBlendMode(ctx, kCGBlendModeCopy);
+          CGContextSetInterpolationQuality(
+              ctx, (w == src_w && h == src_h) ? kCGInterpolationNone
+                                              : kCGInterpolationHigh);
+          CGContextDrawImage(ctx, CGRectMake(0, 0, (CGFloat)w, (CGFloat)h),
+                             image);
+          CGContextRelease(ctx);
+          if (!premultiplied) {
+            objc2_cg_unpremultiply_rgba8(out_ptr, w * h);
+          }
+          ok = 1;
+        }
+      }
+    }
   }
-  CGColorSpaceRef space = use_srgb ? CGColorSpaceCreateWithName(kCGColorSpaceSRGB) : NULL;
-  if (space == NULL) {
-    space = CGColorSpaceCreateDeviceRGB();
-  }
-  if (space == NULL) {
+  if (!ok) {
     moonbit_decref(out);
     return moonbit_make_bytes(0, 0);
-  }
-  CGBitmapInfo info =
-      (CGBitmapInfo)(kCGImageAlphaPremultipliedLast | kCGBitmapByteOrder32Big);
-  CGContextRef ctx = CGBitmapContextCreate(out, w, h, 8, w * 4u, space, info);
-  CGColorSpaceRelease(space);
-  if (ctx == NULL) {
-    moonbit_decref(out);
-    return moonbit_make_bytes(0, 0);
-  }
-  CGContextSetBlendMode(ctx, kCGBlendModeCopy);
-  CGContextSetInterpolationQuality(
-      ctx, (w == src_w && h == src_h) ? kCGInterpolationNone : kCGInterpolationHigh);
-  CGContextDrawImage(ctx, CGRectMake(0, 0, (CGFloat)w, (CGFloat)h), image);
-  CGContextRelease(ctx);
-  if (!premultiplied) {
-    objc2_cg_unpremultiply_rgba8((uint8_t *)out, w * h);
   }
   return out;
 }

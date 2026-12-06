@@ -4669,6 +4669,13 @@ test "ABI/perf codegen: STRET, no FPRET, OBJC2_CLAIM_ARV, OBJC2_SEL, objc2_BOOL"
     out.c.contains("OBJC2_SEND_STRUCT(objc2_struct_MyRect, Send,"),
     content="true",
   )
+  // P0-6: ARM64 OBJC2_SEND_STRUCT also nil-checks & zeroes sret buffer.
+  inspect(
+    out.c.contains(
+      "#else\n#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })\n#endif",
+    ),
+    content="true",
+  )
   // P0-2: OBJC2_MSGSEND_FPRET is completely removed
   inspect(out.c.contains("OBJC2_MSGSEND_FPRET"), content="false")
   inspect(out.c.contains("objc_msgSend_fpret"), content="false")

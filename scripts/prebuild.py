@@ -117,6 +117,7 @@ PROVIDED_BY_RUNTIME = {"Foundation"}
 # Extra frameworks a package's own stubs touch (beyond its own framework).
 EXTRA = {
     "CoreVideo": ["Metal", "IOSurface"],
+    "ScreenCaptureKit": ["CoreVideo", "IOSurface"],
 }
 
 

@@ -9,7 +9,7 @@
 /// (`JSObjectMakeDeferredPromise`) is the tuple's first element: the stub
 /// returns it and parks every slot in lanes 1.. (`multi_out_primary_ty`).
 fn multi_out_ok(f : FnIr, outs : Array[ArgIr]) -> Result[Unit, String] {
-  if outs.length() < 2 || outs.length() > 16 {
+  if outs.length() < 2 || multi_out_lane_end(f, outs) > 16 {
     return Err("multiple out-params on \{f.name}")
   }
   if !is_out_slot_return(f.return_ty.encode) &&
@@ -90,6 +90,7 @@ fn emit_c_multi_out(
   buf.write_string("MOONBIT_FFI_EXPORT\n")
   buf.write_string("void *\{c_fn_symbol(f.name)}(\{params}) {\n")
   buf.write_string(flattened_apple_pack_stmts(ins, config))
+  buf.write_string(gil_release_stmt(f))
   for s in slots {
     buf.write_string("  void *\{s} = 0;\n")
   }

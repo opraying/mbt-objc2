@@ -115,11 +115,24 @@ PY
 fi
 
 if [[ "${CHECK_MIN_OS_BINARY:-1}" == 1 ]] && command -v otool >/dev/null; then
-  exe=_build/native/debug/build/opraying/objc2/examples/hello/hello.exe
-  if ./scripts/objc2-build.sh build examples/hello >/dev/null 2>&1 && [[ -f "$exe" ]]; then
-    minos="$(otool -l "$exe" | awk '/LC_BUILD_VERSION/{f=1} f&&/minos/{print $2; exit}')"
-    echo "min-os binary: examples/hello minos ${minos} (floor ${OBJC2_MIN_MACOS})"
-    [[ "$minos" == "${OBJC2_MIN_MACOS}" ]] || fail=1
+  if ./scripts/objc2-build.sh build examples/hello >/dev/null 2>&1; then
+    exe=""
+    for cand in \
+      _build/native/debug/build/examples/hello/hello.exe \
+      _build/native/debug/build/opraying/objc2/examples/hello/hello.exe; do
+      if [[ -f "$cand" ]]; then
+        exe="$cand"
+        break
+      fi
+    done
+    if [[ -n "$exe" ]]; then
+      minos="$(otool -l "$exe" | awk '/LC_BUILD_VERSION/{f=1} f&&/minos/{print $2; exit}')"
+      echo "min-os binary: examples/hello minos ${minos} (floor ${OBJC2_MIN_MACOS})"
+      [[ "$minos" == "${OBJC2_MIN_MACOS}" ]] || fail=1
+    else
+      echo "min-os binary: examples/hello executable not found" >&2
+      fail=1
+    fi
   else
     echo "min-os binary: examples/hello failed to build" >&2
     fail=1

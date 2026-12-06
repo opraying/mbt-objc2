@@ -142,13 +142,16 @@ pub fn IOSurface::lookup_from_mach_port(
 
 ///|
 /// Lock `self` for CPU access, pass `(base_address, width, height, bytes_per_row)`
-/// to `f`, and guarantee `io_surface_unlock` + `keep_alive(self)` on return.
-/// Returns `None` if locking fails.
+/// to `f`, and guarantee `io_surface_unlock` via `defer` even if `f` raises.
+/// Returns `None` if `self` is null or locking fails.
 pub fn[T] IOSurface::with_locked_bytes(
   self : IOSurface,
   read_only~ : Bool = false,
-  f : (@Objc2Runtime.Ptr, Int32, Int32, Int32) -> T,
-) -> T? {
+  f : (@Objc2Runtime.Ptr, Int32, Int32, Int32) -> T raise?,
+) -> T? raise? {
+  if @Objc2Runtime.ptr_is_null(self.as_ptr()) {
+    return None
+  }
   let opts = if read_only {
     IOSurfaceLockOptions::read_only()
   } else {
@@ -169,15 +172,15 @@ pub fn[T] IOSurface::with_locked_bytes(
 /// Lock `self` for CPU access on `plane` (0 for single-plane surfaces or
 /// `0 ..< self.plane_count()` for multi-plane surfaces such as NV12), pass
 /// `(base_address, width, height, bytes_per_row)` to `f`, and guarantee
-/// `io_surface_unlock` + `keep_alive(self)` via `defer` even if `f` raises.
-/// Returns `None` when `plane` is out of range or locking fails.
+/// `io_surface_unlock` via `defer` even if `f` raises.
+/// Returns `None` when `self` is null, `plane` is out of range, or locking fails.
 pub fn[T] IOSurface::with_locked_plane_raw(
   self : IOSurface,
   plane~ : Int32 = 0,
   read_only~ : Bool = false,
   f : (@Objc2Runtime.Ptr, Int32, Int32, Int32) -> T raise?,
 ) -> T? raise? {
-  if plane < 0 {
+  if @Objc2Runtime.ptr_is_null(self.as_ptr()) || plane < 0 {
     return None
   }
   let planes = self.plane_count()

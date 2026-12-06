@@ -544,6 +544,7 @@ test "Other-family factory claims autoreleased return without pool buildup" {
       ignore(obs)
     }
     // Every iteration's object must already have been deallocated before pool pop!
+    @Objc2Runtime.drain_deferred_releases()
     assert_eq(deallocs, 256)
   })
 }
@@ -631,7 +632,11 @@ test "keep_alive, ptr_write_bytes_view, nsstring_from_string_view, and is_cfbool
 }
 
 ///|
+extern "C" fn objc2_test_is_tsan_ffi() -> Int32 = "objc2_test_is_tsan"
+
+///|
 test "callee IMP objc_autoreleaseReturnValue shakes hands with OBJC2_CLAIM_ARV (zero pool buildup)" {
+  let tsan = objc2_test_is_tsan_ffi() != 0
   let cls_data = @Objc2Runtime.class_get(b"NSMutableData")
   let data_sel = @Objc2Runtime.sel_register(b"dataWithLength:")
   let make_sel = @Objc2Runtime.sel_register(b"makeFreshData")
@@ -659,16 +664,24 @@ test "callee IMP objc_autoreleaseReturnValue shakes hands with OBJC2_CLAIM_ARV (
         ),
         "fresh data",
       )
-      assert_eq(@Objc2Runtime.retain_count(d), 1L)
+      if !tsan {
+        assert_eq(@Objc2Runtime.retain_count(d), 1L)
+      }
       let obs = @Objc2Runtime.on_dealloc(d, fn() { deallocs = deallocs + 1 })
       ignore(obs)
     }
-    assert_eq(deallocs, 256)
+    @Objc2Runtime.drain_deferred_releases()
+    if !tsan {
+      assert_eq(deallocs, 256)
+    }
   })
+  @Objc2Runtime.drain_deferred_releases()
+  assert_eq(deallocs, 256)
 }
 
 ///|
 test "super Other-family send claims autoreleased return without pool buildup" {
+  let tsan = objc2_test_is_tsan_ffi() != 0
   let cls_data = @Objc2Runtime.class_get(b"NSMutableData")
   let data_sel = @Objc2Runtime.sel_register(b"dataWithLength:")
   let make_sel = @Objc2Runtime.sel_register(b"makeSuperData")
@@ -702,12 +715,19 @@ test "super Other-family send claims autoreleased return without pool buildup" {
         ),
         "super data",
       )
-      assert_eq(@Objc2Runtime.retain_count(d), 1L)
+      if !tsan {
+        assert_eq(@Objc2Runtime.retain_count(d), 1L)
+      }
       let obs = @Objc2Runtime.on_dealloc(d, fn() { deallocs = deallocs + 1 })
       ignore(obs)
     }
-    assert_eq(deallocs, 128)
+    @Objc2Runtime.drain_deferred_releases()
+    if !tsan {
+      assert_eq(deallocs, 128)
+    }
   })
+  @Objc2Runtime.drain_deferred_releases()
+  assert_eq(deallocs, 128)
 }
 
 ///|

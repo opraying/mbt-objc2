@@ -107,9 +107,10 @@ pub fn ax_focused_selection_line_rects(
   if max_rects <= 0 {
     return []
   }
-  let buf = FixedArray::make(max_rects * 4, 0.0)
-  let n = objc2_ax_focused_selection_line_rects(pid, timeout_sec, buf, max_rects)
-  let clamped = if n < 0 { 0 } else if n > max_rects { max_rects } else { n }
+  let limit = if max_rects > 4096 { 4096 } else { max_rects }
+  let buf = FixedArray::make(limit * 4, 0.0)
+  let n = objc2_ax_focused_selection_line_rects(pid, timeout_sec, buf, limit)
+  let clamped = if n < 0 { 0 } else if n > limit { limit } else { n }
   let out : Array[@CoreFoundation.CGRect] = Array(capacity=clamped)
   for i in 0..<clamped {
     out.push(

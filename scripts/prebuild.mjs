@@ -103,6 +103,7 @@ const PROVIDED_BY_RUNTIME = new Set(["Foundation"])
 // Extra frameworks a package's own stubs touch (beyond its own framework).
 const EXTRA = {
   CoreVideo: ["Metal", "IOSurface"],
+  ScreenCaptureKit: ["CoreVideo", "IOSurface"],
 }
 
 function log(msg) {

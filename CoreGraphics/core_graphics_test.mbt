@@ -583,8 +583,10 @@ test "OC-08: cg_data_provider_from_bytes, cg_data_provider_sequential, cg_main_d
   seq_dp.release()
 
   // cg_main_display_id compiles across all slices and returns display ID on macOS.
-  let did = @CoreGraphics.cg_main_display_id()
-  ignore(did)
+  if @Objc2Runtime.target_os() is @Objc2Runtime.MacOS {
+    let did = @CoreGraphics.cg_main_display_id()
+    ignore(did)
+  }
 
   // Event tap bridge: may return None without Accessibility permission, or Some + Subscription.
   let tap_res = @CoreGraphics.cg_event_tap_create_with_handler(
@@ -1051,4 +1053,146 @@ test "cg_held_modifiers and CGImage::scaled_to_max_width" {
   )
   assert_false(@CoreGraphics.cg_path_is_empty(Some(nan_radius.raw())))
   nan_radius.release()
+}
+
+///|
+test "P0-2/P1-2/P2-3: CG tight strided upload, Default/Little copy_to_iosurface swizzle, BLIT_RGBA8 wrap guard" {
+  // 1. P0-2: Tight strided upload matching CGBitmapContext bytes_per_row without last-row padding.
+  let ctx = need(
+    @CoreGraphics.cg_bitmap_context_rgba8_srgb(3, 2, premultiplied=true),
+    "3x2 bitmap ctx",
+  )
+  let ctx_bpr = @CoreGraphics.cg_bitmap_context_get_bytes_per_row(
+    Some(ctx.raw()),
+  ).to_int()
+  assert_true(ctx_bpr >= 12)
+  let exact_len = ctx_bpr + 12
+  let src = FixedArray::make(exact_len, b'\x00')
+  for i in 0..<12 {
+    src[i] = (0x20 + i).to_byte()
+    src[ctx_bpr + i] = (0xA0 + i).to_byte()
+  }
+  let tight = src.unsafe_reinterpret_as_bytes()
+  assert_true(ctx.raw().upload_rgba8(3, 2, tight, bytes_per_row=ctx_bpr))
+  let (_, _, read_ctx) = need(ctx.raw().read_rgba8(), "read 3x2 ctx")
+  assert_eq(read_ctx[0:12].to_owned(), tight[0:12].to_owned())
+  assert_eq(read_ctx[12:24].to_owned(), tight[ctx_bpr:ctx_bpr + 12].to_owned())
+
+  // 2. P2-3: BLIT_RGBA8 (opcode 17) with img_w = 0x4000_0001 wraps in 32-bit `img_w * 4u`; must fail with -1.
+  let bad_blit = FixedArray::make(37, b'\x00')
+  bad_blit[0] = b'\x11' // OBJC2_CG_OP_BLIT_RGBA8 = 17
+  // img_w at byte offset 1 + 16 = 17: little-endian 0x4000_0001
+  bad_blit[17] = b'\x01'
+  bad_blit[20] = b'\x40'
+  // img_h = 1 at offset 21
+  bad_blit[21] = b'\x01'
+  // bpr = 4 at offset 25
+  bad_blit[25] = b'\x04'
+  // byte_len = 0 at offset 33
+  assert_eq(ctx.raw().replay_batch(bad_blit.unsafe_reinterpret_as_bytes()), -1)
+  ctx.release()
+
+  // 3. P1-2: copy_to_iosurface swizzle for kCGBitmapByteOrderDefault RGBA -> 'BGRA'
+  //    AND kCGBitmapByteOrder32Little BGRA -> 'RGBA'.
+  if !(@Objc2Runtime.target_os() is @Objc2Runtime.WatchOS) {
+    let space = need(@CoreGraphics.cg_color_space_device_rgb(), "rgb")
+    // Default byte order (0) + kCGImageAlphaPremultipliedLast (1) => RGBA in memory.
+    let buf_default = Bytes::make(32, b'\x00')
+    let ctx_default = need(
+      @CoreGraphics.cg_bitmap_context_create(
+        buf_default,
+        2UL,
+        2UL,
+        8UL,
+        16UL,
+        Some(space.raw()),
+        @Objc2Runtime.Bitflags::new(1L),
+      ),
+      "default byte order RGBA ctx",
+    )
+    // Pure red pixel (R=0xFF, G=0x00, B=0x00, A=0xFF)
+    let red_rgba = b"\xFF\x00\x00\xFF\x00\xFF\x00\xFF" +
+      b"\x00\x00\xFF\xFF\x11\x22\x33\xFF"
+    assert_true(ctx_default.raw().upload_rgba8(2, 2, red_rgba))
+    let bgra_surf = need(@IOSurface.IOSurface::create_bgra8(2, 2), "bgra surf")
+    assert_true(ctx_default.raw().copy_to_iosurface(bgra_surf.raw()))
+    let (_, _, back_rgba) = need(
+      bgra_surf.raw().read_pixels(swizzle_rb=true),
+      "read bgra surf",
+    )
+    assert_eq(back_rgba, red_rgba)
+    bgra_surf.release()
+    ctx_default.release()
+    @Objc2Runtime.keep_alive_bytes(buf_default)
+
+    // 32Little (0x2000) + kCGImageAlphaPremultipliedFirst (2) => BGRA in memory.
+    let buf_little = Bytes::make(32, b'\x00')
+    let ctx_bgra = need(
+      @CoreGraphics.cg_bitmap_context_create(
+        buf_little,
+        2UL,
+        2UL,
+        8UL,
+        16UL,
+        Some(space.raw()),
+        @Objc2Runtime.Bitflags::new(0x2002L),
+      ),
+      "32Little BGRA ctx",
+    )
+    // Put BGRA bytes for (R=0xFF, G=0x10, B=0x20, A=0xFF) => [0x20, 0x10, 0xFF, 0xFF]
+    let raw_bgra = b"\x20\x10\xFF\xFF\x40\x30\xEE\xFF" +
+      b"\x60\x50\xDD\xFF\x80\x70\xCC\xFF"
+    assert_true(ctx_bgra.raw().upload_rgba8(2, 2, raw_bgra))
+    let rgba_surf = need(@IOSurface.IOSurface::create_rgba8(2, 2), "rgba surf")
+    assert_true(ctx_bgra.raw().copy_to_iosurface(rgba_surf.raw()))
+    let (_, _, rgba_out) = need(
+      rgba_surf.raw().read_pixels(swizzle_rb=false),
+      "read rgba surf",
+    )
+    assert_eq(
+      rgba_out, b"\xFF\x10\x20\xFF\xEE\x30\x40\xFF\xDD\x50\x60\xFF\xCC\x70\x80\xFF",
+    )
+    rgba_surf.release()
+    ctx_bgra.release()
+    @Objc2Runtime.keep_alive_bytes(buf_little)
+  }
+}
+
+///|
+test "P0-11/P1-16: CGImage::to_rgba_bytes clamps out-of-gamut unpremultiply channels to 255" {
+  // Pixel 0: premultiplied with R/G/B > A (200, 180, 150, 100) — would wrap modulo 256 without clamp.
+  // Pixel 1: zero alpha with non-zero RGB (255, 128, 64, 0) -> (0, 0, 0, 0).
+  // Pixel 2: valid premultiplied (64, 32, 16, 128) -> (128, 64, 32, 128).
+  // Pixel 3: opaque (10, 20, 30, 255) -> (10, 20, 30, 255).
+  let raw = b"\xC8\xB4\x96\x64\xFF\x80\x40\x00\x40\x20\x10\x80\x0A\x14\x1E\xFF"
+  let img = need(
+    @CoreGraphics.CGImage::create_rgba8(4, 1, raw, premultiplied=true),
+    "create out-of-gamut premul image",
+  )
+  let (w, h, straight) = need(
+    img.raw().to_rgba_bytes(premultiplied=false, srgb=false),
+    "to_rgba_bytes unpremultiply",
+  )
+  assert_eq((w, h), (4, 1))
+  // Pixel 0 clamped to 255 (no 8-bit wraparound)
+  assert_eq(straight[0].to_int(), 255)
+  assert_eq(straight[1].to_int(), 255)
+  assert_eq(straight[2].to_int(), 255)
+  assert_eq(straight[3].to_int(), 100)
+  // Pixel 1 zero alpha cleared
+  assert_eq(straight[4].to_int(), 0)
+  assert_eq(straight[5].to_int(), 0)
+  assert_eq(straight[6].to_int(), 0)
+  assert_eq(straight[7].to_int(), 0)
+  // Pixel 2 normal unpremultiply
+  assert_eq(straight[8].to_int(), 128)
+  assert_eq(straight[9].to_int(), 64)
+  assert_eq(straight[10].to_int(), 32)
+  assert_eq(straight[11].to_int(), 128)
+  // Pixel 3 opaque pass-through
+  assert_eq(straight[12].to_int(), 10)
+  assert_eq(straight[13].to_int(), 20)
+  assert_eq(straight[14].to_int(), 30)
+  assert_eq(straight[15].to_int(), 255)
+  img.release()
 }

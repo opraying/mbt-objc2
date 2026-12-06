@@ -187,6 +187,143 @@ test "MTLBuffer::write_bytes, read_bytes, and with_contents_raw Perceus-safe bor
     Ok(_) => fail("expected Stop")
   }
 }
+
+///|
+test "MTLDevice::new_texture_from_iosurface zero-copy GPU<->CPU round-trip and validation" {
+  let device = system_device()
+  // Null surface rejected safely.
+  let null_surf = @IOSurface.IOSurface::from_ptr(@Objc2Runtime.Ptr::null())
+  assert_true(device.new_texture_from_iosurface(null_surf) is None)
+
+  let surf = need(@IOSurface.IOSurface::create_bgra8(16, 8), "create_bgra8")
+  // Plane and invalid-format bounds checks.
+  surf.with_raw(raw => {
+    assert_true(device.new_texture_from_iosurface(raw, plane=-1) is None)
+    assert_true(device.new_texture_from_iosurface(raw, plane=1) is None)
+    assert_true(
+      device.new_texture_from_iosurface(
+        raw,
+        pixel_format=@Metal.MTLPixelFormat::invalid(),
+      )
+      is None,
+    )
+  })
+
+  // Auto-inferred BGRA8Unorm with shader_read | render_target.
+  let usage = @Metal.MTLTextureUsage::shader_read() |
+    @Metal.MTLTextureUsage::render_target()
+  let tex = need(
+    surf.with_raw(fn(raw) { device.new_texture_from_iosurface(raw, usage~) }),
+    "new_texture_from_iosurface BGRA8",
+  )
+  assert_eq(tex.width(), 16UL)
+  assert_eq(tex.height(), 8UL)
+  assert_eq(tex.pixel_format(), @Metal.MTLPixelFormat::bgra8_unorm())
+  assert_eq(tex.iosurface_plane(), 0UL)
+  if device.has_unified_memory() {
+    assert_eq(
+      tex.as_mtlresource().storage_mode(),
+      @Metal.MTLStorageMode::shared(),
+    )
+  }
+  surf.with_raw(raw => {
+    assert_true(tex.iosurface().as_ptr() == raw.as_ptr())
+    assert_eq(tex.iosurface().id(), raw.id())
+  })
+
+  // 1) GPU render pass clears IOSurface-backed MTLTexture to solid green (0,1,0,1).
+  let queue = need(device.new_command_queue(), "queue")
+  let pass = @Metal.MTLRenderPassDescriptor::render_pass_descriptor()
+  let color = pass.color_attachments().object_at_indexed_subscript(0UL)
+  let att = color.as_mtlrenderpassattachmentdescriptor()
+  att.set_texture(Some(tex))
+  att.set_load_action(@Metal.MTLLoadActionClear)
+  att.set_store_action(@Metal.MTLStoreActionStore)
+  color.set_clear_color((0.0, 1.0, 0.0, 1.0))
+  let cmd = need(queue.command_buffer(), "cmd")
+  let enc = need(cmd.render_command_encoder_with_descriptor(pass), "enc")
+  enc.as_mtlcommandencoder().end_encoding()
+  cmd.commit()
+  cmd.wait_until_completed()
+
+  // Read directly from IOSurface memory (no getBytes / blit copy): BGRA green = 0xFF00FF00.
+  let gpu_px = need(
+    surf.with_raw(raw => {
+      raw.with_locked_plane_raw(read_only=true, (ptr, w, h, bpr) => {
+        assert_eq(w, 16)
+        assert_eq(h, 8)
+        assert_true(bpr >= 64)
+        ptr.read_u32(offset=0L)
+      })
+    }),
+    "read GPU output via IOSurface",
+  )
+  assert_eq(gpu_px, 0xFF00FF00U)
+
+  // 2) CPU writes directly into IOSurface -> GPU blit from MTLTexture sees it immediately.
+  ignore(
+    need(
+      surf.with_raw(fn(raw) {
+        raw.with_locked_plane_raw(read_only=false, fn(ptr, _w, _h, _bpr) {
+          ptr.write_bytes_view(b"\x33\x22\x11\xFF"[:])
+          true
+        })
+      }),
+      "write CPU pixel via IOSurface",
+    ),
+  )
+  let readback = @Metal.MTLBuffer::from_object(
+    need(
+      device.new_buffer_with_length(
+        64UL,
+        options=@Objc2Runtime.Bitflags::new(
+          @Metal.MTL_RESOURCE_STORAGE_MODE_SHARED.reinterpret_as_int64(),
+        ),
+      ),
+      "readback MTLBuffer",
+    ).as_object(),
+  )
+  let cmd2 = need(queue.command_buffer(), "cmd2")
+  let blit = need(cmd2.blit_command_encoder(), "blit")
+  blit.copy_from_texture_source_slice_source_level_source_origin_source_size_to_buffer_destination_offset_destination_bytes_per_row_destination_bytes_per_image(
+    tex,
+    0UL,
+    0UL,
+    @Metal.MTLOrigin::new(0UL, 0UL, 0UL),
+    @Metal.MTLSize::new(1UL, 1UL, 1UL),
+    readback,
+    0UL,
+    64UL,
+    64UL,
+  )
+  blit.as_mtlcommandencoder().end_encoding()
+  cmd2.commit()
+  cmd2.wait_until_completed()
+  assert_eq(readback.read_bytes(4), b"\x33\x22\x11\xFF")
+
+  // Explicit sRGB format override + RGBA8 auto-inference.
+  let srgb_tex = need(
+    surf.with_raw(fn(raw) {
+      device.new_texture_from_iosurface(
+        raw,
+        pixel_format=@Metal.MTLPixelFormat::bgra8_unorms_rgb(),
+      )
+    }),
+    "sRGB override",
+  )
+  assert_eq(srgb_tex.pixel_format(), @Metal.MTLPixelFormat::bgra8_unorms_rgb())
+
+  let rgba_surf = need(@IOSurface.IOSurface::create_rgba8(8, 4), "create_rgba8")
+  let rgba_tex = need(
+    rgba_surf.with_raw(fn(raw) { device.new_texture_from_iosurface(raw) }),
+    "RGBA8 auto-infer",
+  )
+  assert_eq(rgba_tex.width(), 8UL)
+  assert_eq(rgba_tex.height(), 4UL)
+  assert_eq(rgba_tex.pixel_format(), @Metal.MTLPixelFormat::rgba8_unorm())
+  rgba_surf.release()
+  surf.release()
+}
 // objc2 test map
 // acceleration_structure_types::test_packed_float -> Objc2Encode "objc2 Metal encodings (...)" (encoding round trip)
 // types::encoding -> Objc2Encode "objc2 Metal encodings (...)" + Objc2Tools union widening (`{MTLResourceID=(?=QQ)}` -> `Q`) + "MTLDevice buffer and texture" (gpu_resource_id)

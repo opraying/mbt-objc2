@@ -5,6 +5,8 @@
  * so the callback below never touches the MoonBit heap. */
 
 #import <Foundation/Foundation.h>
+#import <objc/message.h>
+#import <objc/runtime.h>
 #include <Block.h>
 #include <TargetConditionals.h>
 #if TARGET_OS_OSX
@@ -12,7 +14,10 @@
 #endif
 #include <dispatch/dispatch.h>
 #include <moonbit.h>
+#include <stddef.h>
 #include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
 
 #include "../Objc2Runtime/runtime.h"
 
@@ -22,44 +27,93 @@
 
 #if TARGET_OS_OSX
 
-/* Owns one FSEventStreamRef (scheduled on queue). A MoonBit-managed ObjC
- * object, so the GC tears the stream down when the last reference goes. */
-@interface Objc2FSEventWatcherBox : NSObject {
-@public
+/* Owns one FSEventStreamRef (scheduled on queue). Uses a dynamically registered
+ * NSObject subclass suffixed with `objc2_image_id()` so multiple MoonBit
+ * dylibs/.node addons in the same process never collide on the ObjC class name. */
+typedef struct {
   FSEventStreamRef stream;
   dispatch_queue_t queue;
   int started;
-}
-@end
+} objc2_fsevents_state_t;
 
-@implementation Objc2FSEventWatcherBox
-- (void)dealloc {
-  FSEventStreamRef s = stream;
-  dispatch_queue_t q = queue;
-  int was_started = started;
-  stream = NULL;
-  queue = NULL;
-  started = 0;
-  if (s != NULL && q != NULL) {
-    /* Tear down on the stream's own queue: this may run in a MoonBit
-     * finalizer holding the MoonBit lock, and Stop/Invalidate can wait for
-     * an in-flight callback that is itself waiting for that lock. */
-    dispatch_async(q, ^{
-      if (was_started) {
-        FSEventStreamStop(s);
-      }
-      FSEventStreamInvalidate(s);
+static Class objc2_fsevents_box_cls = Nil;
+static ptrdiff_t objc2_fsevents_state_off = 0;
+
+static void objc2_fsevents_box_dealloc(id self, SEL _cmd) {
+  (void)_cmd;
+  objc2_fsevents_state_t **slot =
+      (objc2_fsevents_state_t **)((char *)(void *)self +
+                                  objc2_fsevents_state_off);
+  objc2_fsevents_state_t *st = *slot;
+  *slot = NULL;
+  if (st != NULL) {
+    FSEventStreamRef s = st->stream;
+    dispatch_queue_t q = st->queue;
+    int was_started = st->started;
+    st->stream = NULL;
+    st->queue = NULL;
+    st->started = 0;
+    free(st);
+    if (s != NULL && q != NULL) {
+      /* Tear down on the stream's own queue: this may run in a MoonBit
+       * finalizer holding the MoonBit lock, and Stop/Invalidate can wait for
+       * an in-flight callback that is itself waiting for that lock. */
+      dispatch_async(q, ^{
+        if (was_started) {
+          FSEventStreamStop(s);
+        }
+        FSEventStreamInvalidate(s);
+        FSEventStreamRelease(s);
+      });
+    } else if (s != NULL) {
       FSEventStreamRelease(s);
-    });
-  } else if (s != NULL) {
-    FSEventStreamRelease(s);
+    }
+    if (q != NULL) {
+      dispatch_release(q);
+    }
   }
-  if (q != NULL) {
-    dispatch_release(q);
-  }
-  [super dealloc];
+  struct objc_super sup = {self, [NSObject class]};
+  ((void (*)(struct objc_super *, SEL))objc_msgSendSuper)(
+      &sup, sel_registerName("dealloc"));
 }
-@end
+
+static Class objc2_fsevents_ensure_box_class(void) {
+  static dispatch_once_t once;
+  dispatch_once(&once, ^{
+    char name[96];
+    snprintf(name, sizeof(name), "Objc2FSEventWatcherBox_%llx",
+             (unsigned long long)objc2_image_id());
+    Class cls = objc_getClass(name);
+    if (cls == Nil) {
+      cls = objc_allocateClassPair([NSObject class], name, 0);
+      if (cls != Nil) {
+        class_addIvar(cls, "_state", sizeof(void *),
+                      (uint8_t)__builtin_ctzl(sizeof(void *)), "^v");
+        class_addMethod(cls, sel_registerName("dealloc"),
+                        (IMP)objc2_fsevents_box_dealloc, "v@:");
+        objc_registerClassPair(cls);
+      }
+    }
+    if (cls != Nil) {
+      Ivar iv = class_getInstanceVariable(cls, "_state");
+      if (iv != NULL) {
+        objc2_fsevents_state_off = ivar_getOffset(iv);
+        objc2_fsevents_box_cls = cls;
+      }
+    }
+  });
+  return objc2_fsevents_box_cls;
+}
+
+static inline objc2_fsevents_state_t *objc2_fsevents_box_state(void *w) {
+  id box = (id)objc2_unwrap(w);
+  if (box == nil || objc2_fsevents_box_cls == Nil ||
+      ![box isKindOfClass:objc2_fsevents_box_cls]) {
+    return NULL;
+  }
+  return *(objc2_fsevents_state_t **)((char *)(void *)box +
+                                      objc2_fsevents_state_off);
+}
 
 static const void *objc2_fsevents_info_retain(const void *info) {
   return info != NULL ? _Block_copy(info) : NULL;
@@ -148,24 +202,41 @@ void *objc2_fsevents_watcher_create(void *paths, uint64_t since,
   if (s == NULL) {
     return NULL;
   }
+  Class box_cls = objc2_fsevents_ensure_box_class();
+  if (box_cls == Nil) {
+    FSEventStreamInvalidate(s);
+    FSEventStreamRelease(s);
+    return NULL;
+  }
+  objc2_fsevents_state_t *st =
+      (objc2_fsevents_state_t *)calloc(1, sizeof(objc2_fsevents_state_t));
+  if (st == NULL) {
+    FSEventStreamInvalidate(s);
+    FSEventStreamRelease(s);
+    return NULL;
+  }
+  id box = [[box_cls alloc] init];
+  if (box == nil) {
+    free(st);
+    FSEventStreamInvalidate(s);
+    FSEventStreamRelease(s);
+    return NULL;
+  }
   FSEventStreamSetDispatchQueue(s, q);
-  Objc2FSEventWatcherBox *box = [[Objc2FSEventWatcherBox alloc] init];
-  box->stream = s;
-  box->queue = q;
+  st->stream = s;
+  st->queue = q;
   dispatch_retain(q);
-  box->started = 0;
+  st->started = 0;
+  *(objc2_fsevents_state_t **)((char *)(void *)box + objc2_fsevents_state_off) =
+      st;
   return objc2_wrap_returned(box, OBJC2_FAMILY_ALLOC);
-}
-
-static Objc2FSEventWatcherBox *objc2_fsevents_box(void *w) {
-  return (Objc2FSEventWatcherBox *)objc2_unwrap(w);
 }
 
 /* 1 = running (or already running), 0 = failed / invalidated. */
 MOONBIT_FFI_EXPORT
 int32_t objc2_fsevents_watcher_start(void *w) {
-  Objc2FSEventWatcherBox *box = objc2_fsevents_box(w);
-  if (box == nil || box->stream == NULL) {
+  objc2_fsevents_state_t *box = objc2_fsevents_box_state(w);
+  if (box == NULL || box->stream == NULL) {
     return 0;
   }
   if (box->started) {
@@ -178,6 +249,15 @@ int32_t objc2_fsevents_watcher_start(void *w) {
     OBJC2_GIL_RELEASE_SCOPE;
     ok = FSEventStreamStart(s);
   }
+  /* Re-check after restoring GIL in case invalidate() ran concurrently. */
+  if (box->stream != s) {
+    if (ok) {
+      OBJC2_GIL_RELEASE_SCOPE;
+      FSEventStreamStop(s);
+    }
+    FSEventStreamRelease(s);
+    return 0;
+  }
   FSEventStreamRelease(s);
   if (ok) {
     box->started = 1;
@@ -187,8 +267,8 @@ int32_t objc2_fsevents_watcher_start(void *w) {
 
 MOONBIT_FFI_EXPORT
 void objc2_fsevents_watcher_stop(void *w) {
-  Objc2FSEventWatcherBox *box = objc2_fsevents_box(w);
-  if (box == nil || box->stream == NULL || !box->started) {
+  objc2_fsevents_state_t *box = objc2_fsevents_box_state(w);
+  if (box == NULL || box->stream == NULL || !box->started) {
     return;
   }
   box->started = 0;
@@ -203,8 +283,8 @@ void objc2_fsevents_watcher_stop(void *w) {
 
 MOONBIT_FFI_EXPORT
 void objc2_fsevents_watcher_invalidate(void *w) {
-  Objc2FSEventWatcherBox *box = objc2_fsevents_box(w);
-  if (box == nil || box->stream == NULL) {
+  objc2_fsevents_state_t *box = objc2_fsevents_box_state(w);
+  if (box == NULL || box->stream == NULL) {
     return;
   }
   FSEventStreamRef s = box->stream;
@@ -224,8 +304,8 @@ void objc2_fsevents_watcher_invalidate(void *w) {
 
 MOONBIT_FFI_EXPORT
 void objc2_fsevents_watcher_flush_sync(void *w) {
-  Objc2FSEventWatcherBox *box = objc2_fsevents_box(w);
-  if (box == nil || box->stream == NULL || !box->started) {
+  objc2_fsevents_state_t *box = objc2_fsevents_box_state(w);
+  if (box == NULL || box->stream == NULL || !box->started) {
     return;
   }
   FSEventStreamRef s = box->stream;
@@ -239,8 +319,8 @@ void objc2_fsevents_watcher_flush_sync(void *w) {
 
 MOONBIT_FFI_EXPORT
 uint64_t objc2_fsevents_watcher_flush_async(void *w) {
-  Objc2FSEventWatcherBox *box = objc2_fsevents_box(w);
-  if (box == nil || box->stream == NULL || !box->started) {
+  objc2_fsevents_state_t *box = objc2_fsevents_box_state(w);
+  if (box == NULL || box->stream == NULL || !box->started) {
     return 0;
   }
   return (uint64_t)FSEventStreamFlushAsync(box->stream);
@@ -248,8 +328,8 @@ uint64_t objc2_fsevents_watcher_flush_async(void *w) {
 
 MOONBIT_FFI_EXPORT
 uint64_t objc2_fsevents_watcher_latest_event_id(void *w) {
-  Objc2FSEventWatcherBox *box = objc2_fsevents_box(w);
-  if (box == nil || box->stream == NULL) {
+  objc2_fsevents_state_t *box = objc2_fsevents_box_state(w);
+  if (box == NULL || box->stream == NULL) {
     return 0;
   }
   return (uint64_t)FSEventStreamGetLatestEventId(box->stream);
@@ -257,14 +337,14 @@ uint64_t objc2_fsevents_watcher_latest_event_id(void *w) {
 
 MOONBIT_FFI_EXPORT
 int32_t objc2_fsevents_watcher_is_valid(void *w) {
-  Objc2FSEventWatcherBox *box = objc2_fsevents_box(w);
-  return (box != nil && box->stream != NULL) ? 1 : 0;
+  objc2_fsevents_state_t *box = objc2_fsevents_box_state(w);
+  return (box != NULL && box->stream != NULL) ? 1 : 0;
 }
 
 MOONBIT_FFI_EXPORT
 int32_t objc2_fsevents_watcher_is_started(void *w) {
-  Objc2FSEventWatcherBox *box = objc2_fsevents_box(w);
-  return (box != nil && box->stream != NULL && box->started) ? 1 : 0;
+  objc2_fsevents_state_t *box = objc2_fsevents_box_state(w);
+  return (box != NULL && box->stream != NULL && box->started) ? 1 : 0;
 }
 
 /* Batch accessors (called from MoonBit inside the handler, lock held). */

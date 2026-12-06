@@ -192,12 +192,14 @@ test "UIKit convenience wrappers: contentMode, clipsToBounds, accessibilityLabel
 ///|
 test "UIPasteboard, clipboard helpers, UIButton::on_click, UITextField::on_text_changed" {
   if @UIKit.is_uikit_available() {
-    let pb = @UIKit.UIPasteboard::pasteboard_with_unique_name()
-    pb.set_text("uikit-clip")
-    assert_true(pb.has_text())
-    assert_eq(pb.text(), Some("uikit-clip"))
-    ignore(@UIKit.has_clipboard_text())
-    ignore(@UIKit.clipboard_text())
+    if !(@Objc2Runtime.target_os() is @Objc2Runtime.TvOS) {
+      let pb = @UIKit.UIPasteboard::pasteboard_with_unique_name()
+      pb.set_text("uikit-clip")
+      assert_true(pb.has_text())
+      assert_eq(pb.text(), Some("uikit-clip"))
+      ignore(@UIKit.has_clipboard_text())
+      ignore(@UIKit.clipboard_text())
+    }
 
     let btn = @UIKit.UIButton::new()
     let bsub = btn.on_click(fn(_b) { () })

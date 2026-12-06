@@ -4,6 +4,7 @@
 #include <mach-o/dyld.h>
 #include <mach/mach.h>
 #include <moonbit.h>
+#include "../Objc2Runtime/runtime.h"
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -35,31 +36,69 @@ static moonbit_bytes_t objc2_foundation_copy_bytes(const void *data, size_t n) {
   return out;
 }
 
+static const char *objc2_foundation_cstr_copy(moonbit_bytes_t b,
+                                              char *stack_buf, size_t stack_cap,
+                                              char **heap_out) {
+  *heap_out = NULL;
+  if (b == NULL) {
+    return NULL;
+  }
+  int32_t len = Moonbit_array_length(b);
+  if (len <= 0) {
+    return NULL;
+  }
+  size_t n = (size_t)len;
+  const char *raw = (const char *)b;
+  if (raw[n - 1] == '\0') {
+    n--;
+  }
+  if (n == 0 || raw[0] == '\0') {
+    return NULL;
+  }
+  if (n + 1 <= stack_cap) {
+    memcpy(stack_buf, raw, n);
+    stack_buf[n] = '\0';
+    return stack_buf;
+  }
+  char *copy = (char *)malloc(n + 1);
+  if (copy == NULL) {
+    return NULL;
+  }
+  memcpy(copy, raw, n);
+  copy[n] = '\0';
+  *heap_out = copy;
+  return copy;
+}
+
 MOONBIT_FFI_EXPORT
 moonbit_bytes_t objc2_foundation_sysctl_string(moonbit_bytes_t name_cstr,
                                                int32_t *out_ok) {
   if (out_ok != NULL) {
     *out_ok = 0;
   }
-  if (name_cstr == NULL) {
-    return moonbit_make_bytes(0, 0);
-  }
-  const char *name = (const char *)name_cstr;
-  if (name[0] == '\0') {
+  char name_stack[256];
+  char *name_heap = NULL;
+  const char *name = objc2_foundation_cstr_copy(name_cstr, name_stack,
+                                                sizeof(name_stack), &name_heap);
+  if (name == NULL) {
     return moonbit_make_bytes(0, 0);
   }
   size_t len = 0;
   if (sysctlbyname(name, NULL, &len, NULL, 0) != 0 || len == 0) {
+    free(name_heap);
     return moonbit_make_bytes(0, 0);
   }
   char *buf = (char *)malloc(len + 1);
   if (buf == NULL) {
+    free(name_heap);
     return moonbit_make_bytes(0, 0);
   }
   if (sysctlbyname(name, buf, &len, NULL, 0) != 0) {
     free(buf);
+    free(name_heap);
     return moonbit_make_bytes(0, 0);
   }
+  free(name_heap);
   buf[len] = '\0';
   size_t str_len = strnlen(buf, len);
   moonbit_bytes_t out = objc2_foundation_copy_bytes(buf, str_len);
@@ -76,20 +115,26 @@ int32_t objc2_foundation_sysctl_int64(moonbit_bytes_t name_cstr,
   if (out_val != NULL) {
     *out_val = 0;
   }
-  if (name_cstr == NULL || out_val == NULL) {
+  if (out_val == NULL) {
     return 0;
   }
-  const char *name = (const char *)name_cstr;
-  if (name[0] == '\0') {
+  char name_stack[256];
+  char *name_heap = NULL;
+  const char *name = objc2_foundation_cstr_copy(name_cstr, name_stack,
+                                                sizeof(name_stack), &name_heap);
+  if (name == NULL) {
     return 0;
   }
   size_t len = 0;
   if (sysctlbyname(name, NULL, &len, NULL, 0) != 0) {
+    free(name_heap);
     return 0;
   }
   if (len == sizeof(int64_t)) {
     int64_t v = 0;
-    if (sysctlbyname(name, &v, &len, NULL, 0) != 0) {
+    int rc = sysctlbyname(name, &v, &len, NULL, 0);
+    free(name_heap);
+    if (rc != 0) {
       return 0;
     }
     *out_val = v;
@@ -97,12 +142,15 @@ int32_t objc2_foundation_sysctl_int64(moonbit_bytes_t name_cstr,
   }
   if (len == sizeof(int32_t)) {
     int32_t v = 0;
-    if (sysctlbyname(name, &v, &len, NULL, 0) != 0) {
+    int rc = sysctlbyname(name, &v, &len, NULL, 0);
+    free(name_heap);
+    if (rc != 0) {
       return 0;
     }
     *out_val = (int64_t)v;
     return 1;
   }
+  free(name_heap);
   return 0;
 }
 
@@ -114,7 +162,12 @@ moonbit_bytes_t objc2_foundation_host_uuid(int32_t *out_ok) {
 #if TARGET_OS_OSX
   uuid_t id;
   struct timespec wait = {1, 0};
-  if (gethostuuid(id, &wait) != 0) {
+  int rc;
+  {
+    OBJC2_GIL_RELEASE_SCOPE;
+    rc = gethostuuid(id, &wait);
+  }
+  if (rc != 0) {
     return moonbit_make_bytes(0, 0);
   }
   if (out_ok != NULL) {
@@ -183,18 +236,30 @@ uint64_t objc2_foundation_monotonic_nanos(void) {
 MOONBIT_FFI_EXPORT
 int32_t objc2_foundation_atomic_swap_files(moonbit_bytes_t path_a_cstr,
                                            moonbit_bytes_t path_b_cstr) {
-  if (path_a_cstr == NULL || path_b_cstr == NULL) {
+  char a_stack[512];
+  char b_stack[512];
+  char *a_heap = NULL;
+  char *b_heap = NULL;
+  const char *a = objc2_foundation_cstr_copy(path_a_cstr, a_stack,
+                                             sizeof(a_stack), &a_heap);
+  const char *b = objc2_foundation_cstr_copy(path_b_cstr, b_stack,
+                                             sizeof(b_stack), &b_heap);
+  if (a == NULL || b == NULL) {
+    free(a_heap);
+    free(b_heap);
     return EINVAL;
   }
-  const char *a = (const char *)path_a_cstr;
-  const char *b = (const char *)path_b_cstr;
-  if (a[0] == '\0' || b[0] == '\0') {
-    return EINVAL;
+  int err = 0;
+  {
+    OBJC2_GIL_RELEASE_SCOPE;
+    errno = 0;
+    if (renameatx_np(AT_FDCWD, a, AT_FDCWD, b, RENAME_SWAP) != 0) {
+      err = errno != 0 ? errno : EIO;
+    }
   }
-  if (renameatx_np(AT_FDCWD, a, AT_FDCWD, b, RENAME_SWAP) != 0) {
-    return errno != 0 ? errno : EIO;
-  }
-  return 0;
+  free(a_heap);
+  free(b_heap);
+  return (int32_t)err;
 }
 
 MOONBIT_FFI_EXPORT

@@ -209,3 +209,99 @@ pub fn MTLBuffer::read_bytes(
     )
   })
 }
+
+///|
+/// Create a zero-copy 2D `MTLTexture` backed directly by `surface` (or one of
+/// its planes on multi-plane surfaces such as NV12) via
+/// `-[MTLDevice newTextureWithDescriptor:iosurface:plane:]`.
+///
+/// Validates that `surface` is non-null, `plane` is in bounds (`0` for
+/// single-plane surfaces where `surface.plane_count() == 0`, or
+/// `0 ..< surface.plane_count()` for planar surfaces), and the resolved plane
+/// dimensions are positive.
+///
+/// - `pixel_format`: Metal pixel format for the texture. When omitted, inferred
+///   for common surface formats (`'BGRA'` -> `BGRA8Unorm`, `'RGBA'` ->
+///   `RGBA8Unorm`, NV12 `'420v'`/`'420f'` plane 0 -> `R8Unorm`, plane 1 ->
+///   `RG8Unorm`); returns `None` if unrecognized.
+/// - `usage`: Texture usage bitflags (defaults to `MTLTextureUsage::shader_read()`).
+/// - `storage_mode`: Storage mode (defaults to `MTLStorageMode::shared()` on
+///   unified-memory GPUs such as Apple Silicon, or `MTLStorageMode::managed()`
+///   on discrete GPUs).
+/// - `plane`: Zero-based plane index (defaults to `0`).
+pub fn MTLDevice::new_texture_from_iosurface(
+  self : MTLDevice,
+  surface : @IOSurface.IOSurface,
+  pixel_format? : MTLPixelFormat,
+  usage~ : @Objc2Runtime.Bitflags[MTLTextureUsage] = MTLTextureUsage::shader_read(),
+  storage_mode? : MTLStorageMode,
+  plane~ : Int32 = 0,
+) -> MTLTexture? {
+  if @Objc2Runtime.ptr_is_null(surface.as_ptr()) || plane < 0 {
+    return None
+  }
+  let planes = surface.plane_count()
+  let (w, h) = if planes > 0UL {
+    let idx = plane.to_uint64()
+    if idx >= planes {
+      return None
+    }
+    (surface.width_of_plane(idx), surface.height_of_plane(idx))
+  } else {
+    if plane != 0 {
+      return None
+    }
+    (surface.width(), surface.height())
+  }
+  if w == 0UL || h == 0UL {
+    return None
+  }
+  let fmt = match pixel_format {
+    Some(f) => f
+    None => {
+      let fourcc = surface.pixel_format()
+      if fourcc == @IOSurface.IO_SURFACE_PIXEL_FORMAT_BGRA && plane == 0 {
+        MTLPixelFormat::bgra8_unorm()
+      } else if fourcc == @IOSurface.IO_SURFACE_PIXEL_FORMAT_RGBA && plane == 0 {
+        MTLPixelFormat::rgba8_unorm()
+      } else if fourcc == 0x34323076U || fourcc == 0x34323066U {
+        // Bi-planar NV12 ('420v' video range / '420f' full range).
+        if plane == 0 {
+          MTLPixelFormat::r8_unorm()
+        } else if plane == 1 {
+          MTLPixelFormat::rg8_unorm()
+        } else {
+          return None
+        }
+      } else {
+        return None
+      }
+    }
+  }
+  if fmt.0 == MTL_PIXEL_FORMAT_INVALID {
+    return None
+  }
+  let desc = MTLTextureDescriptor::texture2_d_descriptor_with_pixel_format(
+    fmt,
+    width=w,
+    height=h,
+    mipmapped=false,
+  )
+  desc.set_usage(usage)
+  let mode = match storage_mode {
+    Some(m) => m
+    None =>
+      if self.has_unified_memory() ||
+        !(@Objc2Runtime.target_os() is @Objc2Runtime.MacOS) {
+        MTLStorageMode::shared()
+      } else {
+        MTLStorageMode::managed()
+      }
+  }
+  desc.set_storage_mode(mode)
+  self.new_texture_with_descriptor_iosurface(
+    desc,
+    surface,
+    plane=plane.to_uint64(),
+  )
+}

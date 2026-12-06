@@ -93,7 +93,7 @@ const C_PRELUDE : String =
   #|#if defined(__x86_64__)
   #|#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else if (sizeof(RetTy) > 16) { _objc2_out_ = ((SendFnTy)objc_msgSend_stret)(_objc2_r_, __VA_ARGS__); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
   #|#else
-  #|#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ((SendFnTy)objc_msgSend)((recv), __VA_ARGS__)
+  #|#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
   #|#endif
   #|#if defined(__arm64__)
   #|void *objc_claimAutoreleasedReturnValue(void *val);
@@ -183,6 +183,8 @@ let runtime_c_decls : Array[(String, String)] = [
   ("objc2_set_lane_i64", "void objc2_set_lane_i64(int32_t idx, int64_t v);"),
   ("objc2_gil_release", "int32_t objc2_gil_release(void);"),
   ("objc2_gil_restore_ptr", "void objc2_gil_restore_ptr(int32_t *token);"),
+  ("objc2_id_array_alloc", "void *objc2_id_array_alloc(int64_t n);"),
+  ("objc2_id_array_free_ptr", "void objc2_id_array_free_ptr(void ***p);"),
   (
     "objc2_weak_symbol", "void *objc2_weak_symbol(void **cache, const char *name, void *fallback);",
   ),
@@ -196,9 +198,11 @@ fn with_runtime_decls(c : String) -> String {
   let missing : Array[String] = []
   for e in runtime_c_decls {
     let (name, decl) = e
-    if c.contains("\{name}(") && !c.contains(decl) {
+    let used = c.contains("\{name}(") || c.contains("cleanup(\{name})")
+    if used && !c.contains(decl) {
       // `objc2_unwrap(` must not be satisfied by `objc2_unwrap_init(`:
-      // the `(` right after the name already rules that out.
+      // the `(` right after the name already rules that out; `cleanup(name)`
+      // catches `__attribute__((cleanup(objc2_gil_restore_ptr)))`.
       missing.push(decl)
     }
   }
@@ -3579,10 +3583,7 @@ fn emit_c_free_fn(
   f : FnIr,
   config : TranslationConfig,
 ) -> Result[String, String] {
-  match emit_c_free_fn_inner(f, config) {
-    Ok(c) if fn_releases_gil(f.name) => Ok(release_gil_in_stubs(c))
-    other => other
-  }
+  emit_c_free_fn_inner(f, config)
 }
 
 ///|
@@ -3653,6 +3654,7 @@ fn emit_c_free_fn_inner(
     config,
     use_slot_status || use_slot_ignore,
   )
+  let gil_stmt = gil_release_stmt(f)
   if use_slot_status {
     let out = outs[0]
     let slot = arg_ident(out, 0)
@@ -3662,6 +3664,7 @@ fn emit_c_free_fn_inner(
     buf.write_string("MOONBIT_FFI_EXPORT\n")
     buf.write_string("void *\{c_fn_symbol(f.name)}(\{params}) {\n")
     buf.write_string(flattened_apple_pack_stmts(ins, config))
+    buf.write_string(gil_stmt)
     buf.write_string("  void *\{slot} = 0;\n")
     if ret_k == "v" {
       buf.write_string("  \{call};\n")
@@ -3698,6 +3701,7 @@ fn emit_c_free_fn_inner(
     buf.write_string("MOONBIT_FFI_EXPORT\n")
     buf.write_string("void *\{c_fn_symbol(f.name)}(\{params}) {\n")
     buf.write_string(flattened_apple_pack_stmts(ins, config))
+    buf.write_string(gil_stmt)
     buf.write_string("  void *\{slot} = 0;\n")
     buf.write_string("  (void)\{call};\n")
     buf.write_string(sp_lanes)
@@ -3725,6 +3729,7 @@ fn emit_c_free_fn_inner(
           "\{field.c_ty} \{c_fn_symbol(f.name)}_\{field.name}(\{params}) {\n",
         )
         buf.write_string(packs)
+        buf.write_string(gil_stmt)
         buf.write_string("  return \{field.from_c}\{call}.\{field.access};\n")
         buf.write_string("}\n")
         i = i + 1
@@ -3736,6 +3741,7 @@ fn emit_c_free_fn_inner(
           "\{field0_c_ret(f0)} \{c_fn_symbol(f.name)}_pack(\{params}) {\n",
         )
         buf.write_string(packs)
+        buf.write_string(gil_stmt)
         let mut k = 1
         while k < sp.fields.length() {
           buf.write_string(field_lane_clear_c(sp.fields[k], k))
@@ -3766,6 +3772,7 @@ fn emit_c_free_fn_inner(
   buf.write_string("MOONBIT_FFI_EXPORT\n")
   buf.write_string("\{c_ret}\{ty_space}\{c_fn_symbol(f.name)}(\{params}) {\n")
   buf.write_string(flattened_apple_pack_stmts(ins, config))
+  buf.write_string(gil_stmt)
   if !sp_lanes.is_empty() {
     // Struct out-params: keep the result, publish the outs to TLS lanes.
     let (raw_ty, ret_expr) = if encode == "v" {

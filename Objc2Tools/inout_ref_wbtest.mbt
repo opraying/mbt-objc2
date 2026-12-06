@@ -53,3 +53,78 @@ test "io scalar pointers are Ref[T]; buffers stay Bytes" {
     content="x : Ref[UInt]",
   )
 }
+
+///|
+test "P0-14: LP64 ^l and ^L inout pointers map to 64-bit Int64/UInt64" {
+  let slong = inout_arg("ioCount", "^l", "long *")
+  let ulong = inout_arg("ioSize", "^L", "unsigned long *")
+  assert_eq(inout_ref_kind(slong.ty), Some(("i64", "Int64")))
+  assert_eq(inout_ref_kind(ulong.ty), Some(("u64", "UInt64")))
+  inspect(
+    inout_ref_param([slong], 0, "io_count", true)
+    .map(fn(t) { t.0 })
+    .unwrap_or("-"),
+    content="io_count : Ref[Int64]",
+  )
+  inspect(
+    inout_ref_param([ulong], 0, "io_size", true)
+    .map(fn(t) { t.0 })
+    .unwrap_or("-"),
+    content="io_size : Ref[UInt64]",
+  )
+}
+
+///|
+test "P1-19: id_array_c_param uses 64-slot stack fast path + heap cleanup fallback" {
+  let (_, pack, ids) = id_array_c_param("objects")
+  inspect(ids, content="objects_ids")
+  inspect(pack.contains("void *objects_stack[64];"), content="true")
+  inspect(pack.contains("objc2_id_array_alloc(objects_n)"), content="true")
+  inspect(pack.contains("cleanup(objc2_id_array_free_ptr)"), content="true")
+  let with_decls = with_runtime_decls(
+    "#ifndef MOONBIT_FFI_EXPORT\n#define MOONBIT_FFI_EXPORT\n#endif\n" + pack,
+  )
+  inspect(
+    with_decls.contains("void *objc2_id_array_alloc(int64_t n);"),
+    content="true",
+  )
+  inspect(
+    with_decls.contains("void objc2_id_array_free_ptr(void ***p);"),
+    content="true",
+  )
+}
+
+///|
+test "P2-12: multi_out_ok enforces 15-slot cap when primary non-status return is present" {
+  let outs15 : Array[ArgIr] = []
+  let outs16 : Array[ArgIr] = []
+  for i in 0..<16 {
+    let a : ArgIr = {
+      name: "out\{i}",
+      ty: { encode: "^^v", spelling: "void **", nullability: None, },
+    }
+    if i < 15 {
+      outs15.push(a)
+    }
+    outs16.push(a)
+  }
+  let f_primary : FnIr = {
+    name: "MakeDeferred",
+    framework: "",
+    return_ty: { encode: "^v", spelling: "void *", nullability: None, },
+    args: outs16,
+    returns_retained: false,
+    returns_not_retained: false,
+  }
+  let f_status : FnIr = {
+    name: "MakeStatus",
+    framework: "",
+    return_ty: { encode: "i", spelling: "OSStatus", nullability: None, },
+    args: outs16,
+    returns_retained: false,
+    returns_not_retained: false,
+  }
+  assert_true(multi_out_ok(f_primary, outs15) is Ok(_))
+  assert_true(multi_out_ok(f_primary, outs16) is Err(_))
+  assert_true(multi_out_ok(f_status, outs16) is Ok(_))
+}

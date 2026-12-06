@@ -346,6 +346,8 @@ pub fn dlopen(String) -> Ptr?
 
 pub fn dlsym(Ptr, String) -> Ptr?
 
+pub fn drain_deferred_releases() -> Unit
+
 pub fn[T : CEnum] enum_from_i32(Int32) -> T
 
 pub fn[T : CEnum] enum_from_i64(Int64) -> T
@@ -1304,6 +1306,7 @@ pub fn[R] with_c_argv(Array[String], (Int32, Ptr) -> R raise?) -> R raise?
 
 pub fn[R] with_gil_acquired(() -> R raise?) -> R raise?
 
+#deprecated
 pub fn[R] with_gil_released(() -> R raise?) -> R raise?
 
 pub async fn[X] with_timeout(Int32, async () -> X raise CocoaError) -> X raise CocoaError
@@ -2077,6 +2080,7 @@ pub type MainLoopWaker
 pub fn MainLoopWaker::close(Self) -> Unit
 pub fn MainLoopWaker::is_active(Self) -> Bool
 pub fn MainLoopWaker::new(() -> Unit) -> Self
+pub fn MainLoopWaker::raw_handle(Self) -> Ptr
 pub fn MainLoopWaker::to_subscription(Self) -> Subscription
 pub fn MainLoopWaker::wake(Self) -> Unit
 

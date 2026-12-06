@@ -401,7 +401,7 @@ int32_t objc2_cv_pixel_buffer_upload_rgba8(CVPixelBufferRef pb, int32_t width,
   size_t row_bytes = (size_t)width * 4u;
   if (!swizzle) {
     if (dst_x == 0 && (size_t)width == pb_w && (size_t)src_bpr == dst_bpr) {
-      memcpy(dst_base + (size_t)dst_y * dst_bpr, src, (size_t)height * dst_bpr);
+      memcpy(dst_base + (size_t)dst_y * dst_bpr, src, (size_t)needed);
     } else {
       for (int32_t y = 0; y < height; y++) {
         memcpy(dst_base + ((size_t)dst_y + (size_t)y) * dst_bpr +
@@ -523,6 +523,11 @@ void *objc2_cv_pixel_buffer_to_cgimage(CVPixelBufferRef pb, int32_t use_srgb) {
   }
   CFDataSetLength(data, (CFIndex)total);
   uint8_t *dst = CFDataGetMutableBytePtr(data);
+  if (dst == NULL || CFDataGetLength(data) < (CFIndex)total) {
+    CFRelease(data);
+    CVPixelBufferUnlockBaseAddress(pb, kCVPixelBufferLock_ReadOnly);
+    return NULL;
+  }
   if (src_bpr == tight_bpr) {
     memcpy(dst, src, total);
   } else {
@@ -586,3 +591,106 @@ void *objc2_cv_pixel_buffer_create_nv12(int32_t width, int32_t height,
                           : kCVPixelFormatType_420YpCbCr8BiPlanarVideoRange;
   return objc2_cv_pixel_buffer_create_fmt(width, height, (uint32_t)fmt);
 }
+
+#include <Block.h>
+#include <TargetConditionals.h>
+
+#if TARGET_OS_OSX
+extern void *_NSConcreteStackBlock[];
+
+struct objc2_cv_waker_block_desc {
+  unsigned long reserved;
+  unsigned long size;
+  void (*copy)(void *dst, void *src);
+  void (*dispose)(void *src);
+};
+
+struct objc2_cv_waker_block {
+  void *isa;
+  int flags;
+  int reserved;
+  CVReturn (*invoke)(void *blk, CVDisplayLinkRef dl, const CVTimeStamp *now,
+                     const CVTimeStamp *out_time, CVOptionFlags flags_in,
+                     CVOptionFlags *flags_out);
+  struct objc2_cv_waker_block_desc *descriptor;
+  void *raw_waker;
+};
+
+static void objc2_cv_waker_block_copy(void *dst, void *src) {
+  struct objc2_cv_waker_block *d = (struct objc2_cv_waker_block *)dst;
+  struct objc2_cv_waker_block *s = (struct objc2_cv_waker_block *)src;
+  d->raw_waker = objc2_main_loop_waker_retain(s->raw_waker);
+}
+
+static void objc2_cv_waker_block_dispose(void *src) {
+  struct objc2_cv_waker_block *s = (struct objc2_cv_waker_block *)src;
+  if (s->raw_waker != NULL) {
+    objc2_main_loop_waker_release(s->raw_waker);
+    s->raw_waker = NULL;
+  }
+}
+
+static CVReturn objc2_cv_waker_block_invoke(
+    void *blk, CVDisplayLinkRef dl, const CVTimeStamp *now,
+    const CVTimeStamp *out_time, CVOptionFlags flags_in,
+    CVOptionFlags *flags_out) {
+  (void)dl;
+  (void)now;
+  (void)out_time;
+  (void)flags_in;
+  (void)flags_out;
+  struct objc2_cv_waker_block *b = (struct objc2_cv_waker_block *)blk;
+  if (b != NULL && b->raw_waker != NULL) {
+    objc2_main_loop_waker_wake_raw(b->raw_waker);
+  }
+  return kCVReturnSuccess;
+}
+
+static struct objc2_cv_waker_block_desc objc2_cv_waker_block_descriptor = {
+    0, sizeof(struct objc2_cv_waker_block), objc2_cv_waker_block_copy,
+    objc2_cv_waker_block_dispose};
+
+MOONBIT_FFI_EXPORT
+int32_t objc2_cv_display_link_bind_waker(void *link_ptr, void *waker_ptr) {
+  CVDisplayLinkRef link = (CVDisplayLinkRef)link_ptr;
+  if (link == NULL || waker_ptr == NULL) {
+    return (int32_t)kCVReturnInvalidArgument;
+  }
+  void *raw = objc2_main_loop_waker_retain(
+      objc2_main_loop_waker_raw_handle(waker_ptr));
+  if (raw == NULL) {
+    return (int32_t)kCVReturnInvalidArgument;
+  }
+  struct objc2_cv_waker_block stack_blk = {
+      _NSConcreteStackBlock,
+      (1 << 25), /* BLOCK_HAS_COPY_DISPOSE */
+      0,
+      objc2_cv_waker_block_invoke,
+      &objc2_cv_waker_block_descriptor,
+      raw,
+  };
+  CVDisplayLinkOutputHandler heap_blk =
+      (CVDisplayLinkOutputHandler)_Block_copy(&stack_blk);
+  objc2_main_loop_waker_release(raw);
+  if (heap_blk == NULL) {
+    return (int32_t)kCVReturnAllocationFailed;
+  }
+  CVReturn st;
+  {
+    OBJC2_GIL_RELEASE_SCOPE;
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated-declarations"
+    st = CVDisplayLinkSetOutputHandler(link, heap_blk);
+#pragma clang diagnostic pop
+  }
+  _Block_release(heap_blk);
+  return (int32_t)st;
+}
+#else
+MOONBIT_FFI_EXPORT
+int32_t objc2_cv_display_link_bind_waker(void *link_ptr, void *waker_ptr) {
+  (void)link_ptr;
+  (void)waker_ptr;
+  return -6663; /* kCVReturnUnsupported */
+}
+#endif

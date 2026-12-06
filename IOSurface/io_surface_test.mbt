@@ -287,5 +287,65 @@ test "Wave 3: IOSurface::lookup (+1 CFRetained) and with_locked_plane_raw defer 
     "read after raise",
   )
   assert_eq(read_back, b"\x12\x34\x56\x78")
+
+  // with_locked_bytes also propagates raise? while unlocking via defer, and
+  // rejects NULL IOSurface handles safely.
+  let null_surf = @IOSurface.IOSurface::from_ptr(@Objc2Runtime.Ptr::null())
+  assert_true(
+    null_surf.with_locked_bytes(read_only=true, (_, _, _, _) => 1) is None,
+  )
+  assert_true(
+    null_surf.with_locked_plane_raw(plane=0, read_only=true, (_, _, _, _) => 1)
+    is None,
+  )
+  let mut raised_bytes = false
+  try {
+    let _ : Int32? = surf
+      .raw()
+      .with_locked_bytes(read_only=true, (_ptr, _w, _h, _bpr) => {
+        raise TestAbortLock::AbortLock
+      })
+    ()
+  } catch {
+    TestAbortLock::AbortLock => raised_bytes = true
+  }
+  assert_true(raised_bytes)
+  let read_after_bytes = need(
+    surf
+    .raw()
+    .with_locked_bytes(read_only=true, (ptr, _w, _h, _bpr) => ptr.read_bytes(4)),
+    "read after with_locked_bytes raise",
+  )
+  assert_eq(read_after_bytes, b"\x12\x34\x56\x78")
+  surf.release()
+}
+
+///|
+test "P0-2: IOSurface::upload_pixels fast path does not over-read last row padding" {
+  // 3x2 RGBA8 has row_bytes = 12, while hardware IOSurface bytes_per_row >= 16.
+  // Passing bytes_per_row == surf_bpr with exact length (height - 1) * bpr + width * 4
+  // (strictly smaller than height * bpr) must succeed without over-reading trailing padding.
+  let surf = need(@IOSurface.IOSurface::create_rgba8(3, 2), "create_rgba8 3x2")
+  let bpr = surf.raw().bytes_per_row().to_int()
+  assert_true(bpr > 12)
+  let exact_len = bpr + 12
+  let src = FixedArray::make(exact_len, b'\x00')
+  // Row 0: 3 pixels (12 bytes)
+  for i in 0..<12 {
+    src[i] = (0x10 + i).to_byte()
+  }
+  // Row 1 at offset `bpr`: 3 pixels (12 bytes), NO trailing padding bytes!
+  for i in 0..<12 {
+    src[bpr + i] = (0x80 + i).to_byte()
+  }
+  let tight = src.unsafe_reinterpret_as_bytes()
+  assert_eq(tight.length(), exact_len)
+  assert_true(
+    surf.raw().upload_pixels(3, 2, tight, bytes_per_row=bpr, swizzle_rb=false),
+  )
+  let (w, h, out) = need(surf.raw().read_pixels(), "read_pixels 3x2")
+  assert_eq((w, h), (3, 2))
+  assert_eq(out[0:12].to_owned(), tight[0:12].to_owned())
+  assert_eq(out[12:24].to_owned(), tight[bpr:bpr + 12].to_owned())
   surf.release()
 }

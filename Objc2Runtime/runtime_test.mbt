@@ -1954,6 +1954,7 @@ suberror GilTestBoom {
 }
 
 ///|
+#warnings("-deprecated")
 test "with_gil_released returns value, restores on error, and Bitflags::without/^" {
   let v = @Objc2Runtime.with_gil_released(fn() { 21 * 2 })
   assert_eq(v, 42)

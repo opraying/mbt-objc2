@@ -1,9 +1,10 @@
 ///|
-/// C functions that can park the calling thread until other threads run:
-/// app mains, run loops, waits, sync dispatch, blocking stream I/O. They go
-/// through a stub that releases the MoonBit lock for the call (like every
-/// ObjC send), so background Block / IMP callbacks into MoonBit can run while
-/// the main thread is parked here instead of deadlocking.
+/// C functions that can park the calling thread until other threads run or
+/// perform synchronous IPC / I/O: app mains, run loops, waits, sync dispatch,
+/// blocking stream I/O, Keychain/Trust/Audio/FSEvents/IOKit/AX calls. They go
+/// through a stub that emits a GIL-release scope directly during codegen (like
+/// every ObjC send), so background Block / IMP callbacks into MoonBit can run
+/// while the main thread is parked here instead of deadlocking.
 fn fn_releases_gil(name : String) -> Bool {
   name == "UIApplicationMain" ||
   name == "NSApplicationMain" ||
@@ -16,32 +17,52 @@ fn fn_releases_gil(name : String) -> Bool {
   name.contains("_apply") ||
   name == "CFReadStreamRead" ||
   name == "CFWriteStreamWrite" ||
-  name == "CFMessagePortSendRequest"
+  name == "CFMessagePortSendRequest" ||
+  name == "CFHostStartInfoResolution" ||
+  name == "CFNetServiceResolveWithTimeout" ||
+  name == "SecItemAdd" ||
+  name == "SecItemCopyMatching" ||
+  name == "SecItemUpdate" ||
+  name == "SecItemDelete" ||
+  name == "SecTrustEvaluateWithError" ||
+  name == "SecKeyCreateSignature" ||
+  name == "SecKeyVerifySignature" ||
+  name == "AudioObjectGetPropertyData" ||
+  name == "AudioObjectSetPropertyData" ||
+  name == "AudioObjectGetPropertyDataSize" ||
+  name == "AudioObjectAddPropertyListener" ||
+  name == "AudioObjectRemovePropertyListener" ||
+  name == "AudioOutputUnitStart" ||
+  name == "AudioOutputUnitStop" ||
+  name == "AudioUnitInitialize" ||
+  name == "AudioUnitUninitialize" ||
+  name == "AudioComponentInstanceDispose" ||
+  name == "CVDisplayLinkStop" ||
+  name == "CVDisplayLinkRelease" ||
+  name == "FSEventStreamStart" ||
+  name == "FSEventStreamStop" ||
+  name == "FSEventStreamFlushSync" ||
+  name == "IOConnectCallMethod" ||
+  name == "IOConnectCallStructMethod" ||
+  name == "IOConnectCallScalarMethod" ||
+  name == "IOConnectCallAsyncMethod" ||
+  name == "AXUIElementCopyAttributeValue" ||
+  name == "AXUIElementCopyParameterizedAttributeValue" ||
+  name == "AXUIElementSetAttributeValue" ||
+  name == "AXUIElementPerformAction"
 }
 
 ///|
-/// Insert the lock-release scope at the top of every exported function body.
-fn release_gil_in_stubs(c : String) -> String {
-  let scope = "  int32_t objc2_gil_tok_ __attribute__((cleanup(objc2_gil_restore_ptr), unused)) = objc2_gil_release();\n"
-  let parts = c
-    .split("MOONBIT_FFI_EXPORT\n")
-    .map(fn(v) { v.to_owned() })
-    .collect()
-  let out = StringBuilder()
-  for i, p in parts {
-    if i > 0 {
-      out.write_string("MOONBIT_FFI_EXPORT\n")
-      match p.find(") {\n") {
-        Some(k) => {
-          out.write_string(p[:k + 4].to_owned())
-          out.write_string(scope)
-          out.write_string(p[k + 4:].to_owned())
-        }
-        None => out.write_string(p)
-      }
-    } else {
-      out.write_string(p)
-    }
+/// C statement releasing the MoonBit GIL for the enclosing stub scope.
+const GIL_RELEASE_STMT : String = "  int32_t objc2_gil_tok_ __attribute__((cleanup(objc2_gil_restore_ptr), unused)) = objc2_gil_release();\n"
+
+///|
+/// Emit the GIL-release scope directly during C stub emission for blocking C
+/// functions (replacing post-hoc string splicing).
+fn gil_release_stmt(f : FnIr) -> String {
+  if fn_releases_gil(f.name) {
+    GIL_RELEASE_STMT
+  } else {
+    ""
   }
-  out.to_string()
 }

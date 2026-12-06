@@ -63,7 +63,22 @@ extern "C" fn objc2_pty_set_winsize_ffi(
 ) -> Int32 = "objc2_pty_set_winsize"
 
 ///|
-extern "C" fn objc2_pty_close_ffi(fd : Int32) -> Unit = "objc2_pty_close"
+priv type PtyFd
+
+///|
+extern "C" fn objc2_pty_fd_wrap_ffi(fd : Int32) -> PtyFd = "objc2_pty_fd_wrap"
+
+///|
+#borrow(h)
+extern "C" fn objc2_pty_fd_get_ffi(h : PtyFd) -> Int32 = "objc2_pty_fd_get"
+
+///|
+#borrow(h)
+extern "C" fn objc2_pty_fd_close_ffi(h : PtyFd) -> Unit = "objc2_pty_fd_close"
+
+///|
+#borrow(h)
+extern "C" fn objc2_pty_fd_keep_alive_ffi(h : PtyFd) -> Unit = "objc2_keep_alive"
 
 ///|
 fn pty_utf8_to_string(bytes : Bytes) -> String {
@@ -79,8 +94,10 @@ fn last_pty_error() -> PtyError {
 
 ///|
 /// Owned master side of a POSIX pseudo-terminal (`/dev/ptmx` + `/dev/ttys*`).
+/// Automatically closes the underlying file descriptor when garbage-collected
+/// if `close()` was not called explicitly.
 pub struct PtyMaster {
-  priv mut fd_val : Int32
+  priv handle : PtyFd
   priv pts : String
 }
 
@@ -92,14 +109,15 @@ pub fn PtyMaster::open() -> PtyMaster raise PtyError {
   if fd < 0 {
     raise last_pty_error()
   }
+  let handle = objc2_pty_fd_wrap_ffi(fd)
   let name = pty_utf8_to_string(objc2_pty_pts_name_ffi(fd))
-  { fd_val: fd, pts: name, }
+  { handle, pts: name, }
 }
 
 ///|
 /// Underlying master file descriptor (`-1` after `close()`).
 pub fn PtyMaster::fd(self : PtyMaster) -> Int32 {
-  self.fd_val
+  objc2_pty_fd_get_ffi(self.handle)
 }
 
 ///|
@@ -114,10 +132,12 @@ pub fn PtyMaster::read(
   self : PtyMaster,
   buf : FixedArray[Byte],
 ) -> Int32 raise PtyError {
-  if self.fd_val < 0 {
+  let fd = objc2_pty_fd_get_ffi(self.handle)
+  if fd < 0 {
     raise PtyError(errno=9, message="Bad file descriptor")
   }
-  let n = objc2_pty_read_ffi(self.fd_val, buf, buf.length())
+  defer objc2_pty_fd_keep_alive_ffi(self.handle)
+  let n = objc2_pty_read_ffi(fd, buf, buf.length())
   if n < 0 {
     raise last_pty_error()
   }
@@ -130,17 +150,14 @@ pub fn PtyMaster::write(
   self : PtyMaster,
   data : BytesView,
 ) -> Int32 raise PtyError {
-  if self.fd_val < 0 {
+  let fd = objc2_pty_fd_get_ffi(self.handle)
+  if fd < 0 {
     raise PtyError(errno=9, message="Bad file descriptor")
   }
+  defer objc2_pty_fd_keep_alive_ffi(self.handle)
   let raw = data.data()
   defer keep_alive_bytes(raw)
-  let n = objc2_pty_write_slice_ffi(
-    self.fd_val,
-    raw,
-    data.start_offset(),
-    data.length(),
-  )
+  let n = objc2_pty_write_slice_ffi(fd, raw, data.start_offset(), data.length())
   if n < 0 {
     raise last_pty_error()
   }
@@ -154,10 +171,12 @@ pub fn PtyMaster::set_winsize(
   cols~ : Int32,
   rows~ : Int32,
 ) -> Unit raise PtyError {
-  if self.fd_val < 0 {
+  let fd = objc2_pty_fd_get_ffi(self.handle)
+  if fd < 0 {
     raise PtyError(errno=9, message="Bad file descriptor")
   }
-  if objc2_pty_set_winsize_ffi(self.fd_val, cols, rows) != 0 {
+  defer objc2_pty_fd_keep_alive_ffi(self.handle)
+  if objc2_pty_set_winsize_ffi(fd, cols, rows) != 0 {
     raise last_pty_error()
   }
 }
@@ -165,8 +184,5 @@ pub fn PtyMaster::set_winsize(
 ///|
 /// Close the PTY master fd. Safe and idempotent when called multiple times.
 pub fn PtyMaster::close(self : PtyMaster) -> Unit {
-  if self.fd_val >= 0 {
-    objc2_pty_close_ffi(self.fd_val)
-    self.fd_val = -1
-  }
+  objc2_pty_fd_close_ffi(self.handle)
 }

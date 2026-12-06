@@ -430,6 +430,17 @@ pub fn[T : ObjCObject] remove_associated_objects(obj : T) -> Unit {
 extern "C" fn objc2_image_id_ffi() -> UInt64 = "objc2_image_id"
 
 ///|
+extern "C" fn objc2_drain_deferred_releases_ffi() -> Unit = "objc2_drain_deferred_releases"
+
+///|
+/// Flush any Objective-C releases deferred from GC finalizers on the current
+/// thread (outside the MoonBit GIL) as well as any pending cross-thread
+/// MoonBit decrefs on the main thread.
+pub fn drain_deferred_releases() -> Unit {
+  objc2_drain_deferred_releases_ffi()
+}
+
+///|
 /// Per-image identifier (`&objc2_gil_enter` address) for isolating Objective-C
 /// runtime class names across multiple loaded MoonBit images (e.g. `.node` addons).
 pub fn image_id() -> UInt64 {
@@ -642,9 +653,13 @@ pub fn[R] with_gil_acquired(f : () -> R raise?) -> R raise? {
 }
 
 ///|
-/// Release the MoonBit GIL across `f()` and always restore it via `defer`
-/// (including when `f` raises), so concurrent GCD / worker blocks can enter
-/// MoonBit without deadlocking.
+/// **UNSAFE / DEPRECATED**: Release the MoonBit GIL across `f()` and restore it
+/// via `defer`. Running arbitrary MoonBit code (RC updates, allocations,
+/// `try`/`catch`) while `objc2_gil` is released violates MoonBit's
+/// single-threaded Perceus heap invariant if any foreign thread enters
+/// `objc2_gil_enter()`. Blocking C/ObjC calls must instead release the GIL
+/// inside their C stub (`OBJC2_GIL_RELEASE_SCOPE` / `emit_gil.mbt`).
+#deprecated("Unsafe: executes MoonBit code without objc2_gil; release the GIL inside C stubs instead.")
 pub fn[R] with_gil_released(f : () -> R raise?) -> R raise? {
   let tok = objc2_gil_release_ffi()
   defer objc2_gil_restore_ffi(tok)

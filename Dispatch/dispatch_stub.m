@@ -435,6 +435,9 @@ MOONBIT_FFI_EXPORT
 void *objc2_dispatch_data_concat(void *a, void *b) {
   dispatch_data_t x = (dispatch_data_t)objc2_unwrap(a);
   dispatch_data_t y = (dispatch_data_t)objc2_unwrap(b);
+  if (x == NULL || y == NULL) {
+    return objc2_wrap_returned((id)dispatch_data_empty, OBJC2_FAMILY_OTHER);
+  }
   dispatch_data_t d = dispatch_data_create_concat(x, y);
   return objc2_wrap_returned((id)d, OBJC2_FAMILY_ALLOC);
 }
@@ -442,6 +445,9 @@ void *objc2_dispatch_data_concat(void *a, void *b) {
 MOONBIT_FFI_EXPORT
 void *objc2_dispatch_data_subrange(void *a, int64_t offset, int64_t length) {
   dispatch_data_t x = (dispatch_data_t)objc2_unwrap(a);
+  if (x == NULL) {
+    return objc2_wrap_returned((id)dispatch_data_empty, OBJC2_FAMILY_OTHER);
+  }
   size_t n = dispatch_data_get_size(x);
   size_t off = offset < 0 ? 0 : (size_t)offset;
   if (off > n) {
@@ -529,9 +535,13 @@ void *objc2_dispatch_io_create(int32_t kind, int32_t fd, void *queue,
   }
   dispatch_io_t ch = NULL;
   @autoreleasepool {
-    ch = dispatch_io_create(kind == 1 ? DISPATCH_IO_RANDOM : DISPATCH_IO_STREAM,
-                            (dispatch_fd_t)fd, q,
-                            objc2_dispatch_io_cleanup(cleanup));
+    void (^cleanup_blk)(int) = objc2_dispatch_io_cleanup(cleanup);
+    {
+      OBJC2_GIL_RELEASE_SCOPE;
+      ch = dispatch_io_create(
+          kind == 1 ? DISPATCH_IO_RANDOM : DISPATCH_IO_STREAM,
+          (dispatch_fd_t)fd, q, cleanup_blk);
+    }
   }
   return ch == NULL ? NULL : objc2_wrap_returned((id)ch, OBJC2_FAMILY_ALLOC);
 }
@@ -548,9 +558,13 @@ void *objc2_dispatch_io_create_with_path(int32_t kind, moonbit_bytes_t path,
   }
   dispatch_io_t ch = NULL;
   @autoreleasepool {
-    ch = dispatch_io_create_with_path(
-        kind == 1 ? DISPATCH_IO_RANDOM : DISPATCH_IO_STREAM, cpath, (int)oflag,
-        (mode_t)mode, q, objc2_dispatch_io_cleanup(cleanup));
+    void (^cleanup_blk)(int) = objc2_dispatch_io_cleanup(cleanup);
+    {
+      OBJC2_GIL_RELEASE_SCOPE;
+      ch = dispatch_io_create_with_path(
+          kind == 1 ? DISPATCH_IO_RANDOM : DISPATCH_IO_STREAM, cpath,
+          (int)oflag, (mode_t)mode, q, cleanup_blk);
+    }
   }
   free(cpath);
   return ch == NULL ? NULL : objc2_wrap_returned((id)ch, OBJC2_FAMILY_ALLOC);
@@ -623,7 +637,7 @@ void objc2_dispatch_read(int32_t fd, int64_t length, void *queue,
                          void *handler) {
   dispatch_queue_t q = (dispatch_queue_t)objc2_unwrap(queue);
   void (^user)(int64_t, id) = (void (^)(int64_t, id))objc2_unwrap(handler);
-  if (q == nil || user == nil) {
+  if (fd < 0 || q == nil || user == nil) {
     return;
   }
   dispatch_read((dispatch_fd_t)fd, length < 0 ? SIZE_MAX : (size_t)length, q,
@@ -660,7 +674,7 @@ void objc2_dispatch_write(int32_t fd, void *data, void *queue, void *handler) {
   dispatch_queue_t q = (dispatch_queue_t)objc2_unwrap(queue);
   dispatch_data_t d = (dispatch_data_t)objc2_unwrap(data);
   void (^user)(int64_t, id) = (void (^)(int64_t, id))objc2_unwrap(handler);
-  if (q == nil || d == nil || user == nil) {
+  if (fd < 0 || q == nil || d == nil || user == nil) {
     return;
   }
   dispatch_write((dispatch_fd_t)fd, d, q, ^(dispatch_data_t rest, int error) {

@@ -118,6 +118,8 @@ pub fn cv_color_primaries_get_string_for_integer_code_point(Int32) -> @CoreFound
 
 pub fn cv_default_metal_device() -> @Metal.MTLDevice?
 
+pub fn cv_display_link_bind_waker(CVDisplayLink, @Objc2Runtime.MainLoopWaker) -> Int32
+
 pub fn cv_display_link_create_with_active_cg_displays() -> @Objc2Runtime.CFRetained[CVDisplayLink]? raise
 
 pub fn cv_display_link_create_with_active_cg_displays_available() -> Bool

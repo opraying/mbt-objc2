@@ -6,23 +6,26 @@
 
 ///|
 /// Execute `f()` inside a `CATransaction` with implicit CoreAnimation actions
-/// disabled (`[CATransaction setDisableActions:YES]`).
-pub fn[T] CATransaction::without_actions(f : () -> T) -> T {
+/// disabled (`[CATransaction setDisableActions:YES]`). Guarantees
+/// `CATransaction::commit()` via `defer` even if `f` raises.
+pub fn[T] CATransaction::without_actions(f : () -> T raise?) -> T raise? {
   CATransaction::begin()
+  defer CATransaction::commit()
   CATransaction::set_disable_actions(true)
-  let res = f()
-  CATransaction::commit()
-  res
+  f()
 }
 
 ///|
 /// Execute `f()` inside a `CATransaction` configured with `duration` seconds.
-pub fn[T] CATransaction::with_duration(duration : Double, f : () -> T) -> T {
+/// Guarantees `CATransaction::commit()` via `defer` even if `f` raises.
+pub fn[T] CATransaction::with_duration(
+  duration : Double,
+  f : () -> T raise?,
+) -> T raise? {
   CATransaction::begin()
+  defer CATransaction::commit()
   CATransaction::set_animation_duration(duration)
-  let res = f()
-  CATransaction::commit()
-  res
+  f()
 }
 
 ///|
@@ -186,6 +189,23 @@ pub fn CALayer::set_contents_cgimage(
   match img {
     Some(cg) => {
       let obj : @Foundation.NSObject? = @Objc2Runtime.bridge_from_cf(cg)
+      self.set_contents(obj)
+    }
+    None => self.set_contents(None)
+  }
+}
+
+///|
+/// Set `CALayer.contents` directly to a toll-free bridged `IOSurface` (or
+/// `None` to clear), skipping any `CGImage` wrapper or pixel copy so the
+/// WindowServer / Render Server samples the backing surface directly.
+pub fn CALayer::set_contents_iosurface(
+  self : CALayer,
+  surface : @IOSurface.IOSurface?,
+) -> Unit {
+  match surface {
+    Some(surf) => {
+      let obj : @Foundation.NSObject? = @Objc2Runtime.bridge_from_cf(surf)
       self.set_contents(obj)
     }
     None => self.set_contents(None)

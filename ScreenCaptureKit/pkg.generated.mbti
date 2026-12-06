@@ -10,6 +10,7 @@ import {
   "opraying/objc2/CoreMedia",
   "opraying/objc2/Dispatch",
   "opraying/objc2/Foundation",
+  "opraying/objc2/IOSurface",
   "opraying/objc2/Objc2Runtime",
   "opraying/objc2/UniformTypeIdentifiers",
 }
@@ -137,7 +138,13 @@ pub const SCStreamTypeWindow : Int64 = 0
 
 pub fn sc_capture_display_image(display_id? : UInt32, width? : Int32, height? : Int32, exclude_current_process? : Bool, exclude_pids? : ArrayView[Int32], shows_cursor? : Bool, (@Objc2Runtime.CFRetained[@CoreGraphics.CGImage]?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
 
+pub fn sc_capture_display_iosurface(display_id? : UInt32, width? : Int32, height? : Int32, exclude_current_process? : Bool, exclude_pids? : ArrayView[Int32], shows_cursor? : Bool, (@Objc2Runtime.CFRetained[@IOSurface.IOSurface]?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+
 pub fn sc_display_capture_config(Int32, Int32, shows_cursor? : Bool, best_resolution? : Bool) -> SCStreamConfiguration raise @Objc2Runtime.CocoaError
+
+pub fn sc_display_stream_config(Int32, Int32, fps? : Double, queue_depth? : Int32, shows_cursor? : Bool, best_resolution? : Bool, pixel_format? : UInt32) -> SCStreamConfiguration raise @Objc2Runtime.CocoaError
+
+pub fn sc_sample_buffer_retain_iosurface(@CoreMedia.CMSampleBuffer) -> @Objc2Runtime.CFRetained[@IOSurface.IOSurface]?
 
 pub fn sc_stream_error_domain() -> String?
 
@@ -733,6 +740,32 @@ pub impl Show for SCDisplay
 pub impl @Foundation.IsNSObject for SCDisplay
 pub impl @Objc2Runtime.ObjCObject for SCDisplay
 pub impl IsSCDisplay for SCDisplay
+
+pub struct SCDisplayStream {
+  // private fields
+}
+pub fn SCDisplayStream::is_running(Self) -> Bool
+pub fn SCDisplayStream::is_stopped(Self) -> Bool
+pub fn SCDisplayStream::serial(Self) -> UInt64
+pub fn SCDisplayStream::slot(Self) -> SCFrameSlot
+pub fn SCDisplayStream::start(display_id? : UInt32, width? : Int32, height? : Int32, fps? : Double, queue_depth? : Int32, exclude_current_process? : Bool, exclude_pids? : ArrayView[Int32], shows_cursor? : Bool, best_resolution? : Bool, on_ready? : ((@Objc2Runtime.CocoaError?) -> Unit)?) -> Self
+pub fn SCDisplayStream::stop(Self) -> Unit
+pub fn SCDisplayStream::take_if_newer(Self, UInt64) -> (UInt64, @Objc2Runtime.CFRetained[@IOSurface.IOSurface])?
+pub fn SCDisplayStream::take_latest(Self) -> (UInt64, @Objc2Runtime.CFRetained[@IOSurface.IOSurface])?
+
+pub type SCFrameSlot
+pub fn SCFrameSlot::clear(Self) -> Unit
+pub fn SCFrameSlot::invalidate(Self) -> Unit
+pub fn SCFrameSlot::last_taken_timestamp(Self) -> Double
+pub fn SCFrameSlot::make_stream_delegate(Self) -> SCStreamDelegate?
+pub fn SCFrameSlot::make_stream_output(Self) -> SCStreamOutput?
+pub fn SCFrameSlot::new() -> Self
+pub fn SCFrameSlot::push_iosurface(Self, @IOSurface.IOSurface, timestamp? : Double) -> UInt64
+pub fn SCFrameSlot::serial(Self) -> UInt64
+pub fn SCFrameSlot::stop_error_code(Self) -> Int64
+pub fn SCFrameSlot::stopped(Self) -> Bool
+pub fn SCFrameSlot::take_if_newer(Self, UInt64) -> (UInt64, @Objc2Runtime.CFRetained[@IOSurface.IOSurface])?
+pub fn SCFrameSlot::take_latest(Self) -> (UInt64, @Objc2Runtime.CFRetained[@IOSurface.IOSurface])?
 
 #derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) struct SCFrameStatus(Int64)

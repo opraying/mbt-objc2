@@ -1,4 +1,5 @@
 #include <moonbit.h>
+#include "../Objc2Runtime/runtime.h"
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
@@ -51,6 +52,39 @@ static const char *objc2_darwin_cstr_buf(moonbit_bytes_t b, char *stack_buf,
   const char *raw = (const char *)b;
   if (raw[n - 1] == '\0') {
     return raw;
+  }
+  if (n + 1 <= stack_cap) {
+    memcpy(stack_buf, raw, n);
+    stack_buf[n] = '\0';
+    return stack_buf;
+  }
+  char *copy = (char *)malloc(n + 1);
+  if (copy == NULL) {
+    return NULL;
+  }
+  memcpy(copy, raw, n);
+  copy[n] = '\0';
+  *heap_out = copy;
+  return copy;
+}
+
+static const char *objc2_darwin_cstr_copy(moonbit_bytes_t b, char *stack_buf,
+                                          size_t stack_cap, char **heap_out) {
+  *heap_out = NULL;
+  if (b == NULL) {
+    return NULL;
+  }
+  int32_t len = Moonbit_array_length(b);
+  if (len <= 0) {
+    return NULL;
+  }
+  size_t n = (size_t)len;
+  const char *raw = (const char *)b;
+  if (raw[n - 1] == '\0') {
+    n--;
+  }
+  if (n == 0 || raw[0] == '\0') {
+    return NULL;
   }
   if (n + 1 <= stack_cap) {
     memcpy(stack_buf, raw, n);
@@ -301,7 +335,7 @@ uint64_t objc2_darwin_uptime_ns(void) {
 
 MOONBIT_FFI_EXPORT
 int32_t objc2_darwin_cpu_load_ticks(uint64_t *out4) {
-  if (out4 == NULL) {
+  if (out4 == NULL || Moonbit_array_length(out4) < 4) {
     return 0;
   }
 #if defined(__APPLE__)
@@ -324,7 +358,7 @@ int32_t objc2_darwin_cpu_load_ticks(uint64_t *out4) {
 
 MOONBIT_FFI_EXPORT
 int32_t objc2_darwin_task_memory_bytes(uint64_t *out2) {
-  if (out2 == NULL) {
+  if (out2 == NULL || Moonbit_array_length(out2) < 2) {
     return 0;
   }
 #if defined(__APPLE__)
@@ -361,17 +395,21 @@ static int32_t objc2_darwin_renameatx_impl(moonbit_bytes_t from_b,
   char *from_heap = NULL;
   char *to_heap = NULL;
   const char *c_from =
-      objc2_darwin_cstr_buf(from_b, from_stack, sizeof(from_stack), &from_heap);
+      objc2_darwin_cstr_copy(from_b, from_stack, sizeof(from_stack), &from_heap);
   const char *c_to =
-      objc2_darwin_cstr_buf(to_b, to_stack, sizeof(to_stack), &to_heap);
+      objc2_darwin_cstr_copy(to_b, to_stack, sizeof(to_stack), &to_heap);
   if (c_from == NULL || c_to == NULL) {
     free(from_heap);
     free(to_heap);
     return EINVAL;
   }
-  errno = 0;
-  int rc = renameatx_np(AT_FDCWD, c_from, AT_FDCWD, c_to, flags);
-  int err = rc == 0 ? 0 : (errno != 0 ? errno : EIO);
+  int err = 0;
+  {
+    OBJC2_GIL_RELEASE_SCOPE;
+    errno = 0;
+    int rc = renameatx_np(AT_FDCWD, c_from, AT_FDCWD, c_to, flags);
+    err = rc == 0 ? 0 : (errno != 0 ? errno : EIO);
+  }
   free(from_heap);
   free(to_heap);
   return (int32_t)err;

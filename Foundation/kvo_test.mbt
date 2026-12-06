@@ -112,3 +112,33 @@ test "KVO: 1-line NSObject::observe_key_path with initial and Subscription::canc
 
   assert_eq(seen, ["idle", "running", "<none>", "done"])
 }
+
+///|
+fn kvo_observe_and_drop_subscription(
+  target : @Foundation.NSObject,
+  hits : Ref[Int32],
+) -> Unit {
+  let _sub = target.observe_key_path("status", fn(_val) {
+    hits.val = hits.val + 1
+  })
+  // Intentionally drop `_sub` without calling `cancel()`.
+}
+
+///|
+test "P1-8: KVO Subscription auto-removes observer when dropped and holds target weakly" {
+  let weak_box : Ref[@Objc2Runtime.WeakRef[@Objc2Runtime.Object]?] = Ref(None)
+  let hits = Ref(0)
+  @Objc2Runtime.autoreleasepool(() => {
+    let dict = @Foundation.NSMutableDictionary::dictionary()
+    let target = dict.as_nsobject()
+    weak_box.val = Some(@Objc2Runtime.WeakRef::new(target.as_object()))
+    // 1. Drop Subscription while target is still alive -> auto-removes observer.
+    kvo_observe_and_drop_subscription(target, hits)
+    @Objc2Runtime.drain_deferred_releases()
+    dict.put_str("status", @Foundation.NSString::of("after-drop"))
+    assert_eq(hits.val, 0)
+    // 2. Target now deallocates cleanly with zero KVO NSInternalInconsistencyException.
+  })
+  @Objc2Runtime.drain_deferred_releases()
+  assert_true(weak_box.val.unwrap().get() is None)
+}

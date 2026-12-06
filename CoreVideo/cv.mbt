@@ -159,3 +159,22 @@ pub fn cv_iosurface_plane_size(
     objc2_cv_iosurface_height_of_plane(buffer, plane),
   )
 }
+
+///|
+#borrow(waker)
+extern "C" fn objc2_cv_display_link_bind_waker(
+  link : CVDisplayLink,
+  waker : @Objc2Runtime.MainLoopWaker,
+) -> Int32 = "objc2_cv_display_link_bind_waker"
+
+///|
+/// Bind `link` to signal `waker` directly from CoreVideo's VSync thread without
+/// acquiring the MoonBit GIL or touching MoonBit RC (safe on real-time threads
+/// and under `OBJC2_ABORT_ON_RT_GIL=1`). Returns `CV_RETURN_SUCCESS` (`0`) on
+/// macOS or `CV_RETURN_UNSUPPORTED` on platforms without `CVDisplayLink`.
+pub fn cv_display_link_bind_waker(
+  link : CVDisplayLink,
+  waker : @Objc2Runtime.MainLoopWaker,
+) -> Int32 {
+  objc2_cv_display_link_bind_waker(link, waker)
+}

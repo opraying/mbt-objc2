@@ -6,6 +6,7 @@ import {
   "opraying/objc2/CoreFoundation",
   "opraying/objc2/CoreGraphics",
   "opraying/objc2/Foundation",
+  "opraying/objc2/IOSurface",
   "opraying/objc2/Metal",
   "opraying/objc2/Objc2Runtime",
   "opraying/objc2/OpenGL",
@@ -1595,6 +1596,7 @@ pub fn[S : @Foundation.ToNSString] CALayer::set_contents_format(Self, S) -> Unit
 pub fn[S : @Foundation.ToNSString] CALayer::set_contents_gravity(Self, S) -> Unit
 pub fn CALayer::set_contents_headroom(Self, Double) -> Unit raise @Objc2Runtime.CocoaError
 pub fn CALayer::set_contents_headroom_available() -> Bool
+pub fn CALayer::set_contents_iosurface(Self, @IOSurface.IOSurface?) -> Unit
 pub fn CALayer::set_contents_rect(Self, @CoreFoundation.CGRect) -> Unit
 pub fn CALayer::set_contents_rgba8(Self, Int32, Int32, Bytes, premultiplied? : Bool, srgb? : Bool) -> Bool
 pub fn CALayer::set_contents_scale(Self, Double) -> Unit
@@ -2911,8 +2913,8 @@ pub fn CATransaction::unlock() -> Unit
 pub fn CATransaction::use_stored_accessor() -> Bool
 pub fn[S : @Foundation.ToNSString] CATransaction::value_for_key(S) -> @Foundation.NSObject?
 pub fn CATransaction::version() -> Int64
-pub fn[T] CATransaction::with_duration(Double, () -> T) -> T
-pub fn[T] CATransaction::without_actions(() -> T) -> T
+pub fn[T] CATransaction::with_duration(Double, () -> T raise?) -> T raise?
+pub fn[T] CATransaction::without_actions(() -> T raise?) -> T raise?
 pub impl Eq for CATransaction
 pub impl Hash for CATransaction
 pub impl Show for CATransaction

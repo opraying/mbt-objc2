@@ -140,3 +140,9 @@ test "CoreVideo generated C/.mbt/native-stub goldens" {
 test "core-video translation-config.toml lives next to moon.pkg" {
   inspect(cv_cfg().unit.get("framework").unwrap(), content="CoreVideo")
 }
+
+///|
+test "P0-13: fn_releases_gil marks CVDisplayLinkStop and CVDisplayLinkRelease" {
+  assert_true(fn_releases_gil("CVDisplayLinkStop"))
+  assert_true(fn_releases_gil("CVDisplayLinkRelease"))
+}

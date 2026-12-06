@@ -22,6 +22,7 @@
 extern void *objc2_cstr_to_bytes(const char *s);
 
 #define OBJC2_MTQ_INIT_CAP 64
+#define OBJC2_MTQ_MAX_CAP 65536u
 
 typedef struct {
   int32_t kind;
@@ -72,7 +73,24 @@ static void objc2_mtq_inner_release(objc2_mtq_inner_t *q) {
 }
 
 static bool objc2_mtq_grow_locked(objc2_mtq_inner_t *q) {
-  size_t new_cap = q->cap == 0 ? OBJC2_MTQ_INIT_CAP : q->cap * 2;
+  if (q->cap >= OBJC2_MTQ_MAX_CAP) {
+    return false;
+  }
+  size_t new_cap;
+  if (q->cap == 0) {
+    new_cap = OBJC2_MTQ_INIT_CAP;
+  } else {
+    if (q->cap > SIZE_MAX / 2) {
+      return false;
+    }
+    new_cap = q->cap * 2;
+    if (new_cap > OBJC2_MTQ_MAX_CAP) {
+      new_cap = OBJC2_MTQ_MAX_CAP;
+    }
+  }
+  if (new_cap > SIZE_MAX / sizeof(objc2_mtq_evt_t)) {
+    return false;
+  }
   objc2_mtq_evt_t *new_buf =
       (objc2_mtq_evt_t *)calloc(new_cap, sizeof(objc2_mtq_evt_t));
   if (new_buf == NULL) {

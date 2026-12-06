@@ -217,4 +217,10 @@ test "Accessibility trust, selected text, and editable focus helpers" {
     timeout_sec=0.05,
   )
   assert_true(rects.length() <= 16)
+  // P2-2: oversized max_rects must clamp cleanly without 32-bit `max_rects * 4` overflow.
+  let clamped_rects = @ApplicationServices.ax_focused_selection_line_rects(
+    max_rects=0x4000_0000,
+    timeout_sec=0.01,
+  )
+  assert_true(clamped_rects.length() <= 4096)
 }

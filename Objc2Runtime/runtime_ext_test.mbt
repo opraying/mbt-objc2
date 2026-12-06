@@ -595,6 +595,7 @@ test "on_dealloc fires on target release and cancel() disarms cleanly" {
   let nsobj = @Objc2Runtime.Class::lookup(b"NSObject").unwrap()
   let fired = Ref(0)
   let sub1 = attach_on_dealloc_scoped(nsobj, fired)
+  @Objc2Runtime.drain_deferred_releases()
   assert_eq(fired.val, 1)
   assert_true(sub1.is_active())
   sub1.cancel()
@@ -763,4 +764,273 @@ test "Object::raw_ptr and MainThreadEventQueue push/drain/close lifecycle" {
   assert_false(q.is_active())
   assert_false(q.push(3, text="after-close"))
   assert_eq(q.drain(), 0)
+}
+
+///|
+test "ClassDecl throwing -init cleans up host and gil_sources" {
+  // 1. Native ObjC throwing -init (NSKeyedUnarchiver throws NSInvalidArgumentException on -init).
+  let inv_cls = @Objc2Runtime.Class::lookup(b"NSKeyedUnarchiver").unwrap()
+  let throwing_decl = @Objc2Runtime.ClassDecl::new(
+    "Obc2ThrowingInitProbe",
+    superclass=inv_cls,
+  )
+  assert_true(throwing_decl.register() is Some(_))
+  // 2. MoonBit ClassDecl -init returning None (also leaves allocated alive until objc2_class_new cleans it).
+  let nil_decl = @Objc2Runtime.ClassDecl::new("Obc2NilInitProbe").with_methods(fn(
+    m,
+  ) {
+    m.add_id("init", fn(_me) { None })
+  })
+  assert_true(nil_decl.register() is Some(_))
+
+  // First call installs default host if needed; subsequent failing creations must not leak gil_sources.
+  let _ = throwing_decl.instance()
+  let _ = @Objc2Runtime.take_exception()
+  let _ = nil_decl.instance()
+  @Objc2Runtime.drain_deferred_releases()
+  let before = @Objc2Runtime.gil_source_count()
+  for _ in 0..<8 {
+    assert_true(throwing_decl.instance() is None)
+    assert_true(@Objc2Runtime.take_exception() is Some(_))
+    assert_true(nil_decl.instance() is None)
+  }
+  @Objc2Runtime.drain_deferred_releases()
+  assert_eq(@Objc2Runtime.gil_source_count(), before)
+}
+
+///|
+test "P1-18: Invocation set_return_object respects owning selector families (new/copy)" {
+  let decl = @Objc2Runtime.ClassDecl::new("Obc2InvOwningRetProbe").with_methods(fn(
+      m,
+    ) {
+      m
+      .add_invocation("newOwnedText", b"@@:", fn(_me, inv) {
+        let s = @Objc2Runtime.nsstring_from_string("inv-new-owned")
+        inv.set_return_object(Some(s))
+      })
+      .add_invocation("copyOwnedText", b"@@:", fn(_me, inv) {
+        let s = @Objc2Runtime.nsstring_from_string("inv-copy-owned")
+        inv.set_return_object(Some(s))
+      })
+      .add_invocation("borrowedText", b"@@:", fn(_me, inv) {
+        let s = @Objc2Runtime.nsstring_from_string("inv-borrowed")
+        inv.set_return_object(Some(s))
+      })
+    },
+  )
+  let obj = decl.instance().unwrap()
+  // Escape returned objects out of an inner autoreleasepool: owning families
+  // (+1) must survive pool drain without over-release or UAF.
+  let mut new_out : @Objc2Runtime.Object? = None
+  let mut copy_out : @Objc2Runtime.Object? = None
+  let mut other_out : @Objc2Runtime.Object? = None
+  @Objc2Runtime.autoreleasepool(fn() {
+    new_out = @Objc2Runtime.msg_send_id_object(
+      obj,
+      ext_sel("newOwnedText"),
+      @Objc2Runtime.New,
+    )
+    copy_out = @Objc2Runtime.msg_send_id_object(
+      obj,
+      ext_sel("copyOwnedText"),
+      @Objc2Runtime.Copy,
+    )
+    other_out = @Objc2Runtime.msg_send_id_object(
+      obj,
+      ext_sel("borrowedText"),
+      @Objc2Runtime.Other,
+    )
+  })
+  assert_eq(@Objc2Runtime.nsstring_to_string(new_out.unwrap()), "inv-new-owned")
+  assert_eq(
+    @Objc2Runtime.nsstring_to_string(copy_out.unwrap()),
+    "inv-copy-owned",
+  )
+  assert_eq(
+    @Objc2Runtime.nsstring_to_string(other_out.unwrap()),
+    "inv-borrowed",
+  )
+}
+
+///|
+test "P0-15..P2-11: bg block pin, NSData zero-pool + catch, super null cls, _error early stash, async deferred release" {
+  // P0-15: background-thread invocation of comparator/predicate/id_bool/id_id_stop/bool/i64/id_id_id
+  // where closures perform ObjC sends (releasing GIL) must keep closures pinned.
+  let bg_hits = Ref(0)
+  let probe_str = @Objc2Runtime.nsstring_from_string("pin-probe")
+  let blk_bool = @Objc2Runtime.block_bool(fn(flag) {
+    if flag {
+      ignore(@Objc2Runtime.nsstring_to_string(probe_str))
+      bg_hits.val = bg_hits.val + 1
+    }
+  }).unwrap()
+  let blk_i64 = @Objc2Runtime.block_i64(fn(v) {
+    if v == 7L {
+      ignore(@Objc2Runtime.nsstring_to_string(probe_str))
+      bg_hits.val = bg_hits.val + 1
+    }
+  }).unwrap()
+  let blk_cmp = @Objc2Runtime.block_comparator(fn(a, b) {
+    ignore(a)
+    ignore(b)
+    ignore(@Objc2Runtime.nsstring_to_string(probe_str))
+    bg_hits.val = bg_hits.val + 1
+    0L
+  }).unwrap()
+  let blk_pred = @Objc2Runtime.block_predicate(fn(a) {
+    ignore(a)
+    ignore(@Objc2Runtime.nsstring_to_string(probe_str))
+    bg_hits.val = bg_hits.val + 1
+    true
+  }).unwrap()
+  let blk_id_bool = @Objc2Runtime.block_id_bool(fn(a, f) {
+    ignore(a)
+    if f {
+      ignore(@Objc2Runtime.nsstring_to_string(probe_str))
+      bg_hits.val = bg_hits.val + 1
+    }
+  }).unwrap()
+  let blk_stop = @Objc2Runtime.block_id_id_stop(fn(k, v) {
+    ignore(k)
+    ignore(v)
+    ignore(@Objc2Runtime.nsstring_to_string(probe_str))
+    bg_hits.val = bg_hits.val + 1
+    true
+  }).unwrap()
+  let driver = @Objc2Runtime.block_void(fn() {
+    @Objc2Runtime.block_call_bool(blk_bool, true)
+    @Objc2Runtime.block_call_i64(blk_i64, 7L)
+    ignore(
+      @Objc2Runtime.block_call_comparator(
+        blk_cmp,
+        Some(probe_str),
+        Some(probe_str),
+      ),
+    )
+    ignore(@Objc2Runtime.block_call_predicate(blk_pred, Some(probe_str)))
+    @Objc2Runtime.block_call_id_bool(blk_id_bool, Some(probe_str), true)
+    ignore(
+      @Objc2Runtime.block_call_id_id_stop(
+        blk_stop,
+        Some(probe_str),
+        Some(probe_str),
+      ),
+    )
+  }).unwrap()
+  let grp = @Objc2Runtime.stress_dispatch_start(driver, 2, 2)
+  @Objc2Runtime.stress_dispatch_wait(grp)
+  assert_eq(bg_hits.val, 24)
+
+  // P1-21: nsdata_from_bytes_slice (+1 alloc/init, no root autoreleasepool buildup),
+  // nsmutabledata_append_bytes_slice catches NSException on immutable NSData,
+  // and cfstring_from_string handles empty string safely.
+  @Objc2Runtime.autoreleasepool(fn() raise {
+    let immut = @Objc2Runtime.nsdata_from_bytes_slice(b"abcdef", 1, 4)
+    assert_eq(@Objc2Runtime.retain_count(immut), 1L)
+    @Objc2Runtime.nsmutabledata_append_bytes_slice(immut, b"xyz", 0, 3)
+    assert_true(@Objc2Runtime.take_exception() is Some(_))
+  })
+  let empty_cf = @Objc2Runtime.cfstring_from_string("").unwrap()
+  assert_eq(@Objc2Runtime.cfstring_to_string(empty_cf.raw()), "")
+  empty_cf.release()
+
+  // P1-22: msg_send_super_id with null superclass + Init family must not leak receiver retain.
+  let raw_obj = @Objc2Runtime.msg_send_id(
+    @Objc2Runtime.class_get(b"NSObject"),
+    ext_sel("new"),
+    @Objc2Runtime.New,
+  ).unwrap()
+  let rc_before = @Objc2Runtime.retain_count(raw_obj)
+  let null_cls = @Objc2Runtime.class_get(b"NoSuchClassObjc2SuperNullProbe")
+  assert_true(
+    @Objc2Runtime.msg_send_super_id(
+      raw_obj,
+      null_cls,
+      ext_sel("init"),
+      @Objc2Runtime.Init,
+    )
+    is None,
+  )
+  assert_eq(@Objc2Runtime.retain_count(raw_obj), rc_before)
+
+  // P1-23: *_error trampolines stash missingError on early return (null sel / null cls).
+  assert_false(
+    @Objc2Runtime.msg_send_bool_error(raw_obj, @Objc2Runtime.Sel::null()),
+  )
+  let bool_err_raised = try {
+    @Objc2Runtime.check_nserror()
+    false
+  } catch {
+    @Objc2Runtime.Failed(_) => true
+    _ => false
+  }
+  assert_true(bool_err_raised)
+
+  assert_true(
+    @Objc2Runtime.msg_send_id_object_error(
+      raw_obj,
+      @Objc2Runtime.Sel::null(),
+      @Objc2Runtime.Other,
+    )
+    is None,
+  )
+  let id_err_raised = try {
+    @Objc2Runtime.check_nserror()
+    false
+  } catch {
+    @Objc2Runtime.Failed(_) => true
+    _ => false
+  }
+  assert_true(id_err_raised)
+
+  // P1-20: AsyncBox and AsyncStream holding ObjC objects defer release under GIL safely.
+  let async_deallocs = Ref(0)
+  let drop_async_holders = fn() {
+    let bx = @Objc2Runtime.AsyncBox::new()
+    let t1 = @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"NSObject"),
+      ext_sel("new"),
+      @Objc2Runtime.New,
+    ).unwrap()
+    let o1 = @Objc2Runtime.on_dealloc(t1, fn() {
+      async_deallocs.val = async_deallocs.val + 1
+    })
+    bx.cancel_with(t1)
+    ignore(o1)
+    let st = @Objc2Runtime.AsyncStream::new()
+    let t2 = @Objc2Runtime.msg_send_id(
+      @Objc2Runtime.class_get(b"NSObject"),
+      ext_sel("new"),
+      @Objc2Runtime.New,
+    ).unwrap()
+    let o2 = @Objc2Runtime.on_dealloc(t2, fn() {
+      async_deallocs.val = async_deallocs.val + 1
+    })
+    @Objc2Runtime.block_call_id(st.block_id(), Some(t2))
+    ignore(o2)
+  }
+  drop_async_holders()
+  @Objc2Runtime.drain_deferred_releases()
+  assert_eq(async_deallocs.val, 2)
+
+  // P2-11: Overwriting register_default / with_factory releases previous host/factory cleanly.
+  let ow_cls_name = "Obc2OverwriteHostFactoryProbe"
+  let d1 = @Objc2Runtime.ClassDecl::new(ow_cls_name)
+    .with_methods(fn(m) { m.add_i64("ver", fn(_me) { 1L }) })
+    .with_factory(fn(_me) {
+      @Objc2Runtime.Methods::new().add_i64("ver", fn(_me) { 10L })
+    })
+  let ow_cls = d1.register_default().unwrap()
+  let d2 = @Objc2Runtime.ClassDecl::new(ow_cls_name)
+    .with_methods(fn(m) { m.add_i64("ver", fn(_me) { 2L }) })
+    .with_factory(fn(_me) {
+      @Objc2Runtime.Methods::new().add_i64("ver", fn(_me) { 20L })
+    })
+  ignore(d2.register_default())
+  let inst = @Objc2Runtime.msg_send_id(
+    ow_cls,
+    ext_sel("new"),
+    @Objc2Runtime.New,
+  ).unwrap()
+  assert_eq(@Objc2Runtime.msg_send_i64(inst, ext_sel("ver")), 20L)
 }

@@ -110,7 +110,7 @@ test "Block shapes without a runtime builder get a generated per-package builder
   // C invoke: real argument types, MoonBit lock, pool, id wrap, BOOL widen.
   inspect(
     c.contains(
-      "static void objc2_blkgen_blk_v_of_id_bool_id_invoke(void *objc2_blk, void * a0, signed char a1, void * a2) {\n  int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();",
+      "static void objc2_blkgen_blk_v_of_id_bool_id_invoke(void *objc2_blk, void * a0, objc2_BOOL a1, void * a2) {\n  int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();",
     ),
     content="true",
   )
@@ -200,7 +200,7 @@ test "Block shapes without a runtime builder get a generated per-package builder
   )
   inspect(
     c.contains(
-      "  if ((objc2_r & 2) != 0 && objc2_stop != 0) {\n    *objc2_stop = 1;\n  }\n  return (signed char)((objc2_r & 1) != 0);",
+      "  if ((objc2_r & 2) != 0 && objc2_stop != 0) {\n    *objc2_stop = 1;\n  }\n  return (objc2_BOOL)((objc2_r & 1) != 0);",
     ),
     content="true",
   )

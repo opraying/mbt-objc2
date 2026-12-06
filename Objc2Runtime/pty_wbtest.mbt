@@ -6,6 +6,9 @@ extern "C" fn objc2_pty_open_rw_test_ffi(path : Bytes) -> Int32 = "objc2_pty_ope
 extern "C" fn objc2_pty_get_winsize_test_ffi(fd : Int32) -> Int64 = "objc2_pty_get_winsize"
 
 ///|
+extern "C" fn objc2_pty_close_test_ffi(fd : Int32) -> Unit = "objc2_pty_close"
+
+///|
 test "PtyMaster: open, pts_name, set_winsize, read/write across PTY pair, idempotent close" {
   let master = PtyMaster::open()
   defer master.close()
@@ -14,7 +17,7 @@ test "PtyMaster: open, pts_name, set_winsize, read/write across PTY pair, idempo
 
   let slave_fd = objc2_pty_open_rw_test_ffi(cstring(master.pts_name()))
   assert_true(slave_fd >= 0)
-  defer objc2_pty_close_ffi(slave_fd)
+  defer objc2_pty_close_test_ffi(slave_fd)
 
   master.set_winsize(cols=120, rows=42)
   let ws = objc2_pty_get_winsize_test_ffi(master.fd())
@@ -76,4 +79,18 @@ test "runtime_utf8_to_string and pty_utf8_to_string decode non-ASCII and invalid
   assert_eq(pty_utf8_to_string(b""), "")
   assert_eq(pty_utf8_to_string(b"caf\xc3\xa9"), "caf\u{e9}")
   assert_eq(pty_utf8_to_string(b"\xffok"), "\u{FFFD}ok")
+}
+
+///|
+fn open_and_drop_pty() -> Int32 raise PtyError {
+  let m = PtyMaster::open()
+  m.fd()
+}
+
+///|
+test "PtyMaster GC finalizer closes fd automatically when dropped without close()" {
+  let leaked_fd = open_and_drop_pty()
+  assert_true(leaked_fd >= 0)
+  // Once dropped, the finalizer must have closed `leaked_fd` so TIOCGWINSZ fails.
+  assert_eq(objc2_pty_get_winsize_test_ffi(leaked_fd), -1L)
 }

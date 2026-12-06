@@ -6,8 +6,8 @@
 // NSTableViewDataSource / NSTableViewDelegate / NSWindowDelegate /
 // NSApplicationDelegate `on_*` hooks). The
 // right-hand view's layer is a CAMetalLayer. `NSApplication.run` owns the
-// event loop; the display timer is armed from the main queue once that
-// loop is running, then draws a fullscreen triangle.
+// event loop; a VSync-locked `CADisplayLink` (`NSView::display_link_with_target`)
+// is armed once the window is live, then draws a fullscreen triangle.
 
 ///|
 fn[T] expect(value : T?, what : String) -> T {
@@ -26,8 +26,8 @@ fn ns(text : String) -> @Foundation.NSString {
 }
 
 ///|
-fn uptime() -> Double {
-  @Foundation.NSProcessInfo::process_info().system_uptime()
+fn media_time() -> Double {
+  @QuartzCore.ca_current_media_time()
 }
 
 ///|
@@ -70,15 +70,13 @@ fn speed_text(speed : Double) -> String {
 }
 
 ///|
-fn f32_bytes(xs : Array[Float]) -> Bytes {
-  let buf = FixedArray::make(xs.length() * 4, b'\x00')
-  for i, x in xs {
-    let u = x.reinterpret_as_uint()
-    for k in 0..<4 {
-      buf[i * 4 + k] = ((u >> (8 * k)) & 0xFF).to_byte()
-    }
-  }
-  Bytes::from_array(buf)
+fn pack_f32_4(a : Float, b : Float, c : Float, d : Float) -> Bytes {
+  let buf = FixedArray::make(16, b'\x00')
+  buf.unsafe_write_uint32_le(0, a.reinterpret_as_uint())
+  buf.unsafe_write_uint32_le(4, b.reinterpret_as_uint())
+  buf.unsafe_write_uint32_le(8, c.reinterpret_as_uint())
+  buf.unsafe_write_uint32_le(12, d.reinterpret_as_uint())
+  buf.unsafe_reinterpret_as_bytes()
 }
 
 ///|
@@ -245,8 +243,11 @@ struct Demo {
   fps : Ref[Double]
   ticks : Ref[Int32]
   drew : Ref[Bool]
+  last_px_w : Ref[Double]
+  last_px_h : Ref[Double]
+  last_scale : Ref[Double]
   budget : Int32
-  timer : Ref[@Foundation.NSTimer?]
+  display_link : Ref[@QuartzCore.CADisplayLink?]
   status : @AppKit.NSTextField
   table : @AppKit.NSTableView
   window : @AppKit.NSWindow
@@ -274,7 +275,19 @@ fn refresh_status(demo : Demo) -> Unit {
 }
 
 ///|
-fn stop_app() -> Unit {
+fn invalidate_display_link(demo : Demo) -> Unit {
+  match demo.display_link.val {
+    Some(link) => {
+      demo.display_link.val = None
+      link.invalidate()
+    }
+    None => ()
+  }
+}
+
+///|
+fn stop_app(demo : Demo) -> Unit {
+  invalidate_display_link(demo)
   let app = @AppKit.ns_app()
   app.stop()
   // `stop:` returns from `run` only after another event is dequeued.
@@ -296,16 +309,15 @@ fn stop_app() -> Unit {
 }
 
 ///|
-fn draw(demo : Demo) -> Unit {
+fn draw(demo : Demo, now : Double) -> Unit {
   demo.ticks.val = demo.ticks.val + 1
   if demo.budget > 0 && demo.ticks.val >= demo.budget {
-    stop_app()
+    stop_app(demo)
     return
   }
   if !demo.window.is_visible() {
     return
   }
-  let now = uptime()
   let dt = now - demo.last.val
   demo.last.val = now
   if demo.animate.val && dt > 0.0 && dt < 0.5 {
@@ -335,62 +347,77 @@ fn draw(demo : Demo) -> Unit {
   if px_w < 1.0 || px_h < 1.0 {
     return
   }
-  demo.gpu.layer.as_calayer().set_contents_scale(scale)
-  demo.gpu.layer.set_drawable_size(@CoreGraphics.CGSize::new(px_w, px_h))
-  let drawable = match demo.gpu.layer.next_drawable() {
-    Some(d) => d
-    None => return
+  if scale != demo.last_scale.val ||
+    px_w != demo.last_px_w.val ||
+    px_h != demo.last_px_h.val {
+    @QuartzCore.CATransaction::without_actions(fn() {
+      if scale != demo.last_scale.val {
+        demo.gpu.layer.as_calayer().set_contents_scale(scale)
+        demo.last_scale.val = scale
+      }
+      if px_w != demo.last_px_w.val || px_h != demo.last_px_h.val {
+        demo.gpu.layer.set_drawable_size(@CoreGraphics.CGSize::new(px_w, px_h))
+        demo.last_px_w.val = px_w
+        demo.last_px_h.val = px_h
+      }
+    })
   }
-  let texture = drawable.texture()
-  let pass = @Metal.MTLRenderPassDescriptor::render_pass_descriptor()
-  let colors = pass.color_attachments()
-  let color = colors.object_at_indexed_subscript(0UL)
-  let attachment = color.as_mtlrenderpassattachmentdescriptor()
-  attachment.set_texture(Some(texture))
-  attachment.set_load_action(@Metal.MTLLoadActionClear)
-  attachment.set_store_action(@Metal.MTLStoreActionStore)
-  color.set_clear_color((0.04, 0.05, 0.08, 1.0))
-  let cmd = match demo.gpu.queue.command_buffer() {
-    Some(c) => c
-    None => return
-  }
-  let enc = match cmd.render_command_encoder_with_descriptor(pass) {
-    Some(e) => e
-    None => return
-  }
-  let idx = demo.mode.val
-  let pipe = if idx >= 0 && idx < demo.gpu.pipelines.length() {
-    demo.gpu.pipelines[idx]
-  } else {
-    demo.gpu.pipelines[0]
-  }
-  enc.set_render_pipeline_state(pipe)
-  let aspect = if bounds.size.height > 0.0 {
-    bounds.size.width / bounds.size.height
-  } else {
-    1.0
-  }
-  let uniforms = f32_bytes([
-    Float::from_double(demo.time.val * demo.speed.val),
-    Float::from_double(demo.speed.val),
-    Float::from_double(demo.mode.val.to_double()),
-    Float::from_double(aspect),
-  ])
-  enc.set_fragment_bytes(uniforms, length=16UL, at_index=0UL)
-  enc.draw_primitives_vertex_start(
-    @Metal.MTLPrimitiveTypeTriangle,
-    0UL,
-    vertex_count=3UL,
-  )
-  enc.as_mtlcommandencoder().end_encoding()
-  cmd.present_drawable(drawable.as_mtldrawable())
-  cmd.commit()
-  if !demo.drew.val {
-    demo.drew.val = true
-    println(
-      "metal drawable \{px_w.to_int()}x\{px_h.to_int()} on \{demo.gpu.device_name}",
+  @Objc2Runtime.autoreleasepool(fn() {
+    let drawable = match demo.gpu.layer.next_drawable() {
+      Some(d) => d
+      None => return
+    }
+    let texture = drawable.texture()
+    let pass = @Metal.MTLRenderPassDescriptor::render_pass_descriptor()
+    let colors = pass.color_attachments()
+    let color = colors.object_at_indexed_subscript(0UL)
+    let attachment = color.as_mtlrenderpassattachmentdescriptor()
+    attachment.set_texture(Some(texture))
+    attachment.set_load_action(@Metal.MTLLoadActionClear)
+    attachment.set_store_action(@Metal.MTLStoreActionStore)
+    color.set_clear_color((0.04, 0.05, 0.08, 1.0))
+    let cmd = match demo.gpu.queue.command_buffer() {
+      Some(c) => c
+      None => return
+    }
+    let enc = match cmd.render_command_encoder_with_descriptor(pass) {
+      Some(e) => e
+      None => return
+    }
+    let idx = demo.mode.val
+    let pipe = if idx >= 0 && idx < demo.gpu.pipelines.length() {
+      demo.gpu.pipelines[idx]
+    } else {
+      demo.gpu.pipelines[0]
+    }
+    enc.set_render_pipeline_state(pipe)
+    let aspect = if bounds.size.height > 0.0 {
+      bounds.size.width / bounds.size.height
+    } else {
+      1.0
+    }
+    let uniforms = pack_f32_4(
+      Float::from_double(demo.time.val * demo.speed.val),
+      Float::from_double(demo.speed.val),
+      Float::from_double(demo.mode.val.to_double()),
+      Float::from_double(aspect),
     )
-  }
+    enc.set_fragment_bytes(uniforms, length=16UL, at_index=0UL)
+    enc.draw_primitives_vertex_start(
+      @Metal.MTLPrimitiveTypeTriangle,
+      0UL,
+      vertex_count=3UL,
+    )
+    enc.as_mtlcommandencoder().end_encoding()
+    cmd.present_drawable(drawable.as_mtldrawable())
+    cmd.commit()
+    if !demo.drew.val {
+      demo.drew.val = true
+      println(
+        "metal drawable \{px_w.to_int()}x\{px_h.to_int()} on \{demo.gpu.device_name}",
+      )
+    }
+  })
 }
 
 ///|
@@ -482,7 +509,21 @@ fn on_animate(demo : Demo, sender : @Objc2Runtime.Object?) -> Unit {
 fn make_controller(demo : Demo) -> @Foundation.NSObject {
   let names = demo.names
   let decl = @Objc2Runtime.ClassDecl::new("Obc2ShowcaseController")
-    .action("tick:", fn(_me, _sender) { draw(demo) })
+    .action("tick:", fn(_me, sender) {
+      let ts = match sender {
+        Some(obj) => {
+          let link = @QuartzCore.CADisplayLink::from_object(obj)
+          let target = link.target_timestamp()
+          if target > 0.0 {
+            target
+          } else {
+            media_time()
+          }
+        }
+        None => media_time()
+      }
+      draw(demo, ts)
+    })
     .action("resetTime:", fn(_me, _sender) {
       demo.time.val = 0.0
       refresh_status(demo)
@@ -510,7 +551,7 @@ fn make_controller(demo : Demo) -> @Foundation.NSObject {
       on_selection(demo)
     })
     |> @AppKit.NSWindowDelegate::on_window_will_close(fn(_me, _note) {
-      stop_app()
+      stop_app(demo)
     })
     |> @AppKit.NSApplicationDelegate::on_application_did_finish_launching(fn(
       _me,
@@ -748,7 +789,7 @@ fn open_window(gpu : Gpu, budget : Int32) -> Chrome {
   content.add_subview(sidebar)
   content.add_subview(rule)
   content.add_subview(metal)
-  let now = uptime()
+  let now = media_time()
   let demo = {
     names,
     mode: Ref(0),
@@ -761,8 +802,11 @@ fn open_window(gpu : Gpu, budget : Int32) -> Chrome {
     fps: Ref(0.0),
     ticks: Ref(0),
     drew: Ref(false),
+    last_px_w: Ref(0.0),
+    last_px_h: Ref(0.0),
+    last_scale: Ref(0.0),
     budget,
-    timer: Ref(None),
+    display_link: Ref(None),
     status,
     table,
     window: win,
@@ -821,22 +865,32 @@ fn wake_app() -> Unit {
 }
 
 ///|
-fn schedule_tick(controller : @Objc2Runtime.Object) -> @Foundation.NSTimer {
-  let timer = @Foundation.NSTimer::scheduled_timer_with_time_interval_target(
-    1.0 / 60.0,
-    @Foundation.NSObject::from_object(controller),
+fn schedule_display_link(
+  demo : Demo,
+  controller : @Foundation.NSObject,
+) -> @QuartzCore.CADisplayLink {
+  let link = demo.metal_view.display_link_with_target(
+    controller,
     selector=@Objc2Runtime.sel_register(b"tick:"),
-    user_info=None,
-    repeats=true,
   )
+  match demo.window.screen() {
+    Some(screen) => {
+      let max_fps = screen.maximum_frames_per_second()
+      if max_fps > 60L {
+        let max_f = max_fps.to_double()
+        link.set_preferred_frame_rate_range((30.0, max_f, max_f))
+      }
+    }
+    None => ()
+  }
   let rl = @Foundation.NSRunLoop::main_run_loop()
   match @Foundation.NSRunLoop::common_modes() {
-    Some(mode) => rl.add_timer(timer, for_mode=mode)
+    Some(mode) => link.add_to_run_loop(rl, for_mode=mode)
     None => abort("NSRunLoop common modes")
   }
-  // The in-flight `nextEvent` wait started before this timer existed.
+  // Wake the run loop so the newly registered display link is serviced promptly.
   wake_app()
-  timer
+  link
 }
 
 ///|
@@ -857,7 +911,7 @@ fn main {
       Some(chrome.demo.table.as_nsresponder()),
     ),
   )
-  let now = uptime()
+  let now = media_time()
   chrome.demo.last.val = now
   chrome.demo.fps_stamp.val = now
   println("objc2 showcase — \{chrome.demo.gpu.device_name}")
@@ -866,15 +920,13 @@ fn main {
   } else {
     println("close the window to quit")
   }
-  // `dispatch_async` onto the main queue runs only after `run` is spinning,
-  // which is when an NSTimer is actually serviced.
+  // Arm the view-bound `CADisplayLink` once `NSApplication.run` is spinning.
   @Dispatch.DispatchQueue::async_main(fn() {
-    chrome.demo.timer.val = Some(schedule_tick(controller.as_object()))
+    chrome.demo.display_link.val = Some(
+      schedule_display_link(chrome.demo, controller),
+    )
   })
   app.run()
-  match chrome.demo.timer.val {
-    Some(timer) => timer.invalidate()
-    None => ()
-  }
+  invalidate_display_link(chrome.demo)
   println("objc2 showcase: closed")
 }

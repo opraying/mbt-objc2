@@ -32,9 +32,11 @@ static AXUIElementRef objc2_ax_copy_focused_element(int32_t pid, float timeout,
     if (enable_manual_ax &&
         atomic_load_explicit(&g_objc2_ax_manual_pid, memory_order_relaxed) !=
             pid) {
-      AXUIElementSetAttributeValue(app, CFSTR("AXManualAccessibility"),
-                                   kCFBooleanTrue);
-      atomic_store_explicit(&g_objc2_ax_manual_pid, pid, memory_order_relaxed);
+      if (AXUIElementSetAttributeValue(app, CFSTR("AXManualAccessibility"),
+                                       kCFBooleanTrue) == kAXErrorSuccess) {
+        atomic_store_explicit(&g_objc2_ax_manual_pid, pid,
+                              memory_order_relaxed);
+      }
     }
     AXError err = AXUIElementCopyAttributeValue(
         app, kAXFocusedUIElementAttribute, &focused_ref);
@@ -380,8 +382,8 @@ MOONBIT_FFI_EXPORT
 int32_t objc2_ax_focused_selection_line_rects(int32_t pid, double timeout_sec,
                                               double *out_quads,
                                               int32_t max_rects) {
-  if (out_quads == NULL || max_rects <= 0 ||
-      Moonbit_array_length(out_quads) < max_rects * 4) {
+  if (out_quads == NULL || max_rects <= 0 || max_rects > 4096 ||
+      (int64_t)Moonbit_array_length(out_quads) < (int64_t)max_rects * 4) {
     return 0;
   }
   int32_t n = 0;

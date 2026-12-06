@@ -1599,6 +1599,10 @@ extern "C" fn objc2_main_loop_waker_new(
 
 ///|
 #borrow(w)
+extern "C" fn objc2_main_loop_waker_raw_handle(w : MainLoopWaker) -> Ptr = "objc2_main_loop_waker_raw_handle"
+
+///|
+#borrow(w)
 extern "C" fn objc2_main_loop_waker_wake(w : MainLoopWaker) -> Unit = "objc2_main_loop_waker_wake"
 
 ///|
@@ -1616,8 +1620,20 @@ pub fn MainLoopWaker::new(on_wake : () -> Unit) -> MainLoopWaker {
 }
 
 ///|
-/// Signal the main run loop to invoke `on_wake()`. Safe to call from any thread
-/// without acquiring the MoonBit GIL; coalesces multiple wakes while pending.
+/// Borrow the raw C handle (`objc2_waker_state_t *`) for external worker
+/// threads calling `objc2_main_loop_waker_wake_raw` without touching MoonBit
+/// GC or the GIL. Workers that may outlive this `MainLoopWaker` must retain
+/// the handle with `objc2_main_loop_waker_retain` and release it with
+/// `objc2_main_loop_waker_release`.
+pub fn MainLoopWaker::raw_handle(self : MainLoopWaker) -> Ptr {
+  objc2_main_loop_waker_raw_handle(self)
+}
+
+///|
+/// Signal the main run loop to invoke `on_wake()`. Safe to call while `self`
+/// is kept alive; coalesces multiple wakes while pending. For detached C/Rust
+/// worker threads, pass `raw_handle()` retained with
+/// `objc2_main_loop_waker_retain` to `objc2_main_loop_waker_wake_raw`.
 pub fn MainLoopWaker::wake(self : MainLoopWaker) -> Unit {
   objc2_main_loop_waker_wake(self)
 }

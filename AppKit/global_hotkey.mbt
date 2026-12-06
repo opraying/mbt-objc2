@@ -243,12 +243,11 @@ pub fn GlobalHotKey::register(
     Some(_) => 1
     None => 0
   }
-  let raw = objc2_appkit_hotkey_register(
-    keycode,
-    modifiers,
-    has_release,
-    box,
-    fn(b, _id, is_release) {
+  let raw = objc2_appkit_hotkey_register(keycode, modifiers, has_release, box, fn(
+    b,
+    _id,
+    is_release,
+  ) {
     if is_release != 0U {
       match b.on_release {
         Some(f) => f()

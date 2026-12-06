@@ -113,7 +113,7 @@ test "completion handlers with generated shapes hop to the main queue" {
   // Off the main thread: retain the ids into a packet, hop, release there.
   inspect(
     c.contains(
-      "static void objc2_host_kit_blk_main_v_of_id_bool_id_invoke(void *objc2_blk, void * a0, signed char a1, void * a2) {\n  if (objc2_is_main_thread() != 0) {\n    objc2_host_kit_blk_main_v_of_id_bool_id_call(objc2_blk, a0, a1, a2);\n    return;\n  }",
+      "static void objc2_host_kit_blk_main_v_of_id_bool_id_invoke(void *objc2_blk, void * a0, objc2_BOOL a1, void * a2) {\n  if (objc2_is_main_thread() != 0) {\n    objc2_host_kit_blk_main_v_of_id_bool_id_call(objc2_blk, a0, a1, a2);\n    return;\n  }",
     ),
     content="true",
   )
@@ -132,7 +132,7 @@ test "completion handlers with generated shapes hop to the main queue" {
   // The `_call` half holds the MoonBit lock, like the inline invoke.
   inspect(
     c.contains(
-      "static void objc2_host_kit_blk_main_v_of_id_bool_id_call(void *objc2_blk, void * a0, signed char a1, void * a2) {\n  int32_t objc2_gil_acq_",
+      "static void objc2_host_kit_blk_main_v_of_id_bool_id_call(void *objc2_blk, void * a0, objc2_BOOL a1, void * a2) {\n  int32_t objc2_gil_acq_",
     ),
     content="true",
   )
@@ -237,7 +237,7 @@ test "struct and opaque Block results, inner BOOL *stop, NSError ** closures" {
   )
   inspect(
     c.contains(
-      "static void objc2_host_kit_blk_v_of_f64_stop_id_invoke(void *objc2_blk, double a0, signed char *objc2_stop, void * a2) {",
+      "static void objc2_host_kit_blk_v_of_f64_stop_id_invoke(void *objc2_blk, double a0, objc2_BOOL *objc2_stop, void * a2) {",
     ),
     content="true",
   )

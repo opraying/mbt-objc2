@@ -577,3 +577,73 @@ test "CAGradientLayer::set_colors_rgba and set_location_stops" {
   let mid : @Foundation.NSNumber = need(locs.get_as(1), "mid loc")
   assert_true((mid.double_value() - 0.5).abs() < 1.0e-6)
 }
+
+///|
+suberror TestTxAbort {
+  AbortTx
+}
+
+///|
+test "CATransaction::without_actions and with_duration defer commit on raise" {
+  assert_false(@QuartzCore.CATransaction::disable_actions())
+  let mut inside_disabled = false
+  let mut caught_without = false
+  try {
+    let _ : Int32 = @QuartzCore.CATransaction::without_actions(fn() raise TestTxAbort {
+      inside_disabled = @QuartzCore.CATransaction::disable_actions()
+      raise AbortTx
+    })
+    ()
+  } catch {
+    AbortTx => caught_without = true
+  }
+  assert_true(inside_disabled)
+  assert_true(caught_without)
+  assert_false(@QuartzCore.CATransaction::disable_actions())
+
+  let mut inside_duration = 0.0
+  let mut caught_duration = false
+  try {
+    let _ : Int32 = @QuartzCore.CATransaction::with_duration(0.85, fn() raise TestTxAbort {
+      inside_duration = @QuartzCore.CATransaction::animation_duration()
+      raise AbortTx
+    })
+    ()
+  } catch {
+    AbortTx => caught_duration = true
+  }
+  assert_eq(inside_duration, 0.85)
+  assert_true(caught_duration)
+  assert_eq(@QuartzCore.CATransaction::animation_duration(), 0.25)
+}
+
+///|
+test "CALayer::set_contents_iosurface binds IOSurfaceRef zero-copy and balances retain count" {
+  let surf = need(@IOSurface.IOSurface::create_bgra8(16, 8), "create_bgra8")
+  let layer = @QuartzCore.CALayer::new()
+  let rc0 = surf.with_raw(fn(raw) { @Objc2Runtime.cf_retain_count(raw) })
+  @Objc2Runtime.autoreleasepool(() => {
+    surf.with_raw(fn(raw) { layer.set_contents_iosurface(Some(raw)) })
+    let obj = need(layer.contents(), "layer contents IOSurface")
+    let bridged = @Objc2Runtime.bridge_to_cf(obj)
+    bridged.with_raw(got_cf => {
+      surf.with_raw(orig => {
+        assert_true(got_cf.as_ptr() == orig.as_ptr())
+        assert_eq(@IOSurface.IOSurface::from_cftype(got_cf).id(), orig.id())
+      })
+    })
+    bridged.release()
+    let rc_bound = surf.with_raw(fn(raw) { @Objc2Runtime.cf_retain_count(raw) })
+    assert_true(rc_bound > rc0)
+    layer.set_contents_iosurface(None)
+    assert_true(layer.contents() is None)
+    // NULL IOSurface handle clears contents safely.
+    layer.set_contents_iosurface(
+      Some(@IOSurface.IOSurface::from_ptr(@Objc2Runtime.Ptr::null())),
+    )
+    assert_true(layer.contents() is None)
+  })
+  let rc_after = surf.with_raw(fn(raw) { @Objc2Runtime.cf_retain_count(raw) })
+  assert_eq(rc_after, rc0)
+  surf.release()
+}

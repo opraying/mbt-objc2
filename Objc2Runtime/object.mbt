@@ -825,6 +825,11 @@ pub fn[T : IsCFType] CFRetained::retain(raw : T) -> CFRetained[T]? {
 ///|
 /// Borrow the underlying raw CoreFoundation handle (`NULL` if `release_now`
 /// was already called). Safe even at the last syntactic use of `self`.
+///
+/// **Autorelease note**: When called at the last syntactic use of a uniquely
+/// owned `CFRetained[T]`, lifetime extension uses `CFAutorelease`. Prefer
+/// `CFRetained::with_raw` inside tight loops or background threads without an
+/// active `@autoreleasepool` to avoid autorelease-pool accumulation.
 pub fn[T : IsCFType] CFRetained::raw(self : CFRetained[T]) -> T {
   ignore(self.raw_ty)
   T::from_cftype(objc2_cf_retained_raw(cf_retained_erase(self), self.box))
@@ -844,7 +849,8 @@ pub fn[T : IsCFType, R] CFRetained::with_raw(
 
 ///|
 /// Borrow the underlying raw `CFType` handle (`NULL` if `release_now` was
-/// already called).
+/// already called). Prefer `CFRetained::with_raw` in loops or threads without
+/// an active `@autoreleasepool`.
 pub fn[T] CFRetained::as_cftype(self : CFRetained[T]) -> CFType {
   objc2_cf_retained_raw(cf_retained_erase(self), self.box)
 }

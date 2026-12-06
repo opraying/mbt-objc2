@@ -17,6 +17,7 @@
 
 enum {
   NW_STUB_FAMILY_NEW = 1,
+  NW_STUB_FAMILY_OTHER = 5,
 };
 
 #define NW_STUB_BLOCK_HAS_COPY_DISPOSE (1 << 25)
@@ -565,5 +566,5 @@ void *objc2_nw_cover_context(int32_t which) {
   nw_content_context_t c = which == 0   ? NW_CONNECTION_DEFAULT_MESSAGE_CONTEXT
                            : which == 1 ? NW_CONNECTION_FINAL_MESSAGE_CONTEXT
                                         : NW_CONNECTION_DEFAULT_STREAM_CONTEXT;
-  return objc2_wrap_returned((void *)c, 0);
+  return objc2_wrap_returned((void *)c, NW_STUB_FAMILY_OTHER);
 }

@@ -183,7 +183,27 @@ static int objc2_hk_ensure_handler(void) {
   return 1;
 }
 
-static void objc2_hotkey_release_entry(objc2_hotkey_entry_t *entry) {
+static void objc2_hotkey_async_teardown(void *raw) {
+  objc2_hotkey_entry_t *entry = (objc2_hotkey_entry_t *)raw;
+  if (entry == NULL) {
+    return;
+  }
+  EventHotKeyRef hk_ref = entry->ref;
+  entry->ref = NULL;
+  void *box = entry->box;
+  entry->box = NULL;
+  entry->invoke = NULL;
+  free(entry);
+  if (hk_ref != NULL && fn_UnregisterEventHotKey != NULL) {
+    fn_UnregisterEventHotKey(hk_ref);
+  }
+  if (box != NULL) {
+    objc2_callback_box_release(box);
+  }
+}
+
+static void objc2_hotkey_release_entry(objc2_hotkey_entry_t *entry,
+                                       int from_finalizer) {
   if (entry == NULL) {
     return;
   }
@@ -201,6 +221,14 @@ static void objc2_hotkey_release_entry(objc2_hotkey_entry_t *entry) {
     pp = &(*pp)->next;
   }
   pthread_mutex_unlock(&objc2_hk_mu);
+
+  if (from_finalizer) {
+    /* Never release the MoonBit GIL inside a GC finalizer; hand Carbon
+     * unregistration and callback-box release to the main queue. */
+    dispatch_async_f(dispatch_get_main_queue(), entry,
+                     objc2_hotkey_async_teardown);
+    return;
+  }
 
   EventHotKeyRef hk_ref = entry->ref;
   entry->ref = NULL;
@@ -222,7 +250,7 @@ static void objc2_hotkey_finalize(void *p) {
   if (h != NULL && h->entry != NULL) {
     objc2_hotkey_entry_t *entry = h->entry;
     h->entry = NULL;
-    objc2_hotkey_release_entry(entry);
+    objc2_hotkey_release_entry(entry, 1);
   }
 }
 
@@ -320,7 +348,7 @@ void objc2_appkit_hotkey_unregister(void *handle) {
   if (h != NULL && h->entry != NULL) {
     objc2_hotkey_entry_t *entry = h->entry;
     h->entry = NULL;
-    objc2_hotkey_release_entry(entry);
+    objc2_hotkey_release_entry(entry, 0);
   }
 }
 

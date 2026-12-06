@@ -109,8 +109,7 @@ int32_t objc2_iosurface_upload_pixels(IOSurfaceRef surf, int32_t width,
   size_t row_bytes = (size_t)width * 4u;
   if (!swizzle_rb) {
     if (dst_x == 0 && (size_t)width == surf_w && (size_t)src_bpr == dst_bpr) {
-      memcpy(dst_base + (size_t)dst_y * dst_bpr, src,
-             (size_t)height * dst_bpr);
+      memcpy(dst_base + (size_t)dst_y * dst_bpr, src, (size_t)needed);
     } else {
       for (int32_t y = 0; y < height; y++) {
         memcpy(dst_base + ((size_t)dst_y + (size_t)y) * dst_bpr +

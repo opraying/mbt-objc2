@@ -1,3 +1,4 @@
+#define __STDC_WANT_LIB_EXT1__ 1
 #include <CommonCrypto/CommonCryptor.h>
 #include <CommonCrypto/CommonDigest.h>
 #include <CommonCrypto/CommonHMAC.h>
@@ -7,7 +8,11 @@
 #include <moonbit.h>
 #include "../Objc2Runtime/runtime.h"
 #include <stdint.h>
+#include <stdlib.h>
 #include <string.h>
+#if defined(__ARM_FEATURE_CRYPTO)
+#include <arm_neon.h>
+#endif
 
 #ifndef MOONBIT_FFI_EXPORT
 #define MOONBIT_FFI_EXPORT
@@ -91,6 +96,53 @@ void objc2_sec_hmac_sha512(moonbit_bytes_t key, moonbit_bytes_t data,
   objc2_sec_hmac(kCCHmacAlgSHA512, key, data, out, CC_SHA512_DIGEST_LENGTH);
 }
 
+static void objc2_sec_zero(void *buf, size_t n) {
+  if (buf == NULL || n == 0) {
+    return;
+  }
+#if defined(__APPLE__)
+  (void)memset_s(buf, n, 0, n);
+#else
+  volatile uint8_t *p = (volatile uint8_t *)buf;
+  for (size_t i = 0; i < n; i++) {
+    p[i] = 0;
+  }
+#endif
+}
+
+static const char *objc2_sec_cstr_copy(moonbit_bytes_t b, char *stack_buf,
+                                       size_t stack_cap, char **heap_out) {
+  *heap_out = NULL;
+  if (b == NULL) {
+    return NULL;
+  }
+  int32_t len = (int32_t)Moonbit_array_length(b);
+  if (len <= 0) {
+    return NULL;
+  }
+  size_t n = (size_t)len;
+  const char *raw = (const char *)b;
+  if (raw[n - 1] == '\0') {
+    n--;
+  }
+  if (n == 0 || raw[0] == '\0') {
+    return NULL;
+  }
+  if (n + 1 <= stack_cap) {
+    memcpy(stack_buf, raw, n);
+    stack_buf[n] = '\0';
+    return stack_buf;
+  }
+  char *copy = (char *)malloc(n + 1);
+  if (copy == NULL) {
+    return NULL;
+  }
+  memcpy(copy, raw, n);
+  copy[n] = '\0';
+  *heap_out = copy;
+  return copy;
+}
+
 MOONBIT_FFI_EXPORT
 int32_t objc2_sec_pbkdf2_hmac_sha256(moonbit_bytes_t password,
                                      moonbit_bytes_t salt, int32_t iterations,
@@ -104,29 +156,108 @@ int32_t objc2_sec_pbkdf2_hmac_sha256(moonbit_bytes_t password,
   }
   int32_t pw_len = password != NULL ? (int32_t)Moonbit_array_length(password) : 0;
   int32_t salt_len = salt != NULL ? (int32_t)Moonbit_array_length(salt) : 0;
-  const char *pw_ptr = pw_len > 0 ? (const char *)password : "";
-  const uint8_t *salt_ptr =
-      salt_len > 0 ? (const uint8_t *)salt : (const uint8_t *)"";
-  return (int32_t)CCKeyDerivationPBKDF(
-      kCCPBKDF2, pw_ptr, (size_t)pw_len, salt_ptr, (size_t)salt_len,
-      kCCPRFHmacAlgSHA256, (unsigned int)iterations, (uint8_t *)out,
-      (size_t)out_len);
+
+  char pw_stack[128];
+  uint8_t salt_stack[128];
+  uint8_t out_stack[128];
+  char *pw_heap = NULL;
+  uint8_t *salt_heap = NULL;
+  uint8_t *out_heap = NULL;
+
+  const char *pw_ptr = "";
+  if (pw_len > 0) {
+    if ((size_t)pw_len <= sizeof(pw_stack)) {
+      memcpy(pw_stack, password, (size_t)pw_len);
+      pw_ptr = pw_stack;
+    } else {
+      pw_heap = (char *)malloc((size_t)pw_len);
+      if (pw_heap == NULL) {
+        return -4304; /* kCCMemoryFailure */
+      }
+      memcpy(pw_heap, password, (size_t)pw_len);
+      pw_ptr = pw_heap;
+    }
+  }
+  const uint8_t *salt_ptr = (const uint8_t *)"";
+  if (salt_len > 0) {
+    if ((size_t)salt_len <= sizeof(salt_stack)) {
+      memcpy(salt_stack, salt, (size_t)salt_len);
+      salt_ptr = salt_stack;
+    } else {
+      salt_heap = (uint8_t *)malloc((size_t)salt_len);
+      if (salt_heap == NULL) {
+        if (pw_heap != NULL) {
+          objc2_sec_zero(pw_heap, (size_t)pw_len);
+          free(pw_heap);
+        } else if (pw_len > 0) {
+          objc2_sec_zero(pw_stack, (size_t)pw_len);
+        }
+        return -4304;
+      }
+      memcpy(salt_heap, salt, (size_t)salt_len);
+      salt_ptr = salt_heap;
+    }
+  }
+  uint8_t *out_buf = out_stack;
+  if ((size_t)out_len > sizeof(out_stack)) {
+    out_heap = (uint8_t *)malloc((size_t)out_len);
+    if (out_heap == NULL) {
+      if (pw_heap != NULL) {
+        objc2_sec_zero(pw_heap, (size_t)pw_len);
+        free(pw_heap);
+      } else if (pw_len > 0) {
+        objc2_sec_zero(pw_stack, (size_t)pw_len);
+      }
+      free(salt_heap);
+      return -4304;
+    }
+    out_buf = out_heap;
+  }
+
+  int32_t rc;
+  {
+    OBJC2_GIL_RELEASE_SCOPE;
+    rc = (int32_t)CCKeyDerivationPBKDF(
+        kCCPBKDF2, pw_ptr, (size_t)pw_len, salt_ptr, (size_t)salt_len,
+        kCCPRFHmacAlgSHA256, (unsigned int)iterations, out_buf,
+        (size_t)out_len);
+  }
+  if (rc == 0) {
+    memcpy(out, out_buf, (size_t)out_len);
+  }
+  objc2_sec_zero(out_buf, (size_t)out_len);
+  if (pw_heap != NULL) {
+    objc2_sec_zero(pw_heap, (size_t)pw_len);
+    free(pw_heap);
+  } else if (pw_len > 0) {
+    objc2_sec_zero(pw_stack, (size_t)pw_len);
+  }
+  free(salt_heap);
+  free(out_heap);
+  return rc;
 }
 
 static CFMutableDictionaryRef objc2_sec_keychain_query(
     moonbit_bytes_t service_cstr, moonbit_bytes_t account_cstr) {
-  if (service_cstr == NULL || account_cstr == NULL) {
-    return NULL;
-  }
-  const char *svc_ptr = (const char *)service_cstr;
-  const char *acct_ptr = (const char *)account_cstr;
-  if (svc_ptr[0] == '\0' || acct_ptr[0] == '\0') {
+  char svc_stack[256];
+  char acct_stack[256];
+  char *svc_heap = NULL;
+  char *acct_heap = NULL;
+  const char *svc_ptr = objc2_sec_cstr_copy(service_cstr, svc_stack,
+                                            sizeof(svc_stack), &svc_heap);
+  const char *acct_ptr = objc2_sec_cstr_copy(account_cstr, acct_stack,
+                                             sizeof(acct_stack), &acct_heap);
+  if (svc_ptr == NULL || acct_ptr == NULL) {
+    free(svc_heap);
+    free(acct_heap);
     return NULL;
   }
   CFStringRef svc = CFStringCreateWithCString(kCFAllocatorDefault, svc_ptr,
                                               kCFStringEncodingUTF8);
   CFStringRef acct = CFStringCreateWithCString(kCFAllocatorDefault, acct_ptr,
                                                kCFStringEncodingUTF8);
+  free(svc_heap);
+  free(acct_heap);
   if (svc == NULL || acct == NULL) {
     if (svc != NULL) CFRelease(svc);
     if (acct != NULL) CFRelease(acct);
@@ -280,28 +411,58 @@ static void objc2_gcm_write_be64(uint8_t *dst, uint64_t v) {
 }
 
 static void objc2_gcm_gf_mul(uint8_t x[16], const uint8_t y[16]) {
+#if defined(__ARM_FEATURE_CRYPTO)
+  /* Hardware PMULL GF(2^128) multiplication modulo x^128 + x^7 + x^2 + x + 1.
+   * GHASH bit ordering maps directly via per-byte bit reflection (`vrbitq_u8`)
+   * to standard little-endian polynomial bit order where x^128 == 0x87. */
+  uint64x2_t a = vreinterpretq_u64_u8(vrbitq_u8(vld1q_u8(x)));
+  uint64x2_t b = vreinterpretq_u64_u8(vrbitq_u8(vld1q_u8(y)));
+  poly64_t a0 = (poly64_t)vgetq_lane_u64(a, 0);
+  poly64_t a1 = (poly64_t)vgetq_lane_u64(a, 1);
+  poly64_t b0 = (poly64_t)vgetq_lane_u64(b, 0);
+  poly64_t b1 = (poly64_t)vgetq_lane_u64(b, 1);
+
+  uint64x2_t p0 = vreinterpretq_u64_p128(vmull_p64(a0, b0));
+  uint64x2_t p2 = vreinterpretq_u64_p128(vmull_p64(a1, b1));
+  uint64x2_t pm = vreinterpretq_u64_p128(vmull_p64(a0 ^ a1, b0 ^ b1));
+  pm = veorq_u64(pm, veorq_u64(p0, p2));
+
+  uint64_t c0 = vgetq_lane_u64(p0, 0);
+  uint64_t c1 = vgetq_lane_u64(p0, 1) ^ vgetq_lane_u64(pm, 0);
+  uint64_t c2 = vgetq_lane_u64(p2, 0) ^ vgetq_lane_u64(pm, 1);
+  uint64_t c3 = vgetq_lane_u64(p2, 1);
+
+  uint64x2_t r1 = vreinterpretq_u64_p128(vmull_p64((poly64_t)c3, (poly64_t)0x87u));
+  c1 ^= vgetq_lane_u64(r1, 0);
+  c2 ^= vgetq_lane_u64(r1, 1);
+  uint64x2_t r2 = vreinterpretq_u64_p128(vmull_p64((poly64_t)c2, (poly64_t)0x87u));
+  c0 ^= vgetq_lane_u64(r2, 0);
+  c1 ^= vgetq_lane_u64(r2, 1);
+
+  uint64x2_t out = vcombine_u64(vcreate_u64(c0), vcreate_u64(c1));
+  vst1q_u8(x, vrbitq_u8(vreinterpretq_u8_u64(out)));
+#else
   uint8_t z[16] = {0};
   uint8_t v[16];
   memcpy(v, y, 16);
   for (int i = 0; i < 16; i++) {
     uint8_t xi = x[i];
     for (int bit = 7; bit >= 0; bit--) {
-      if ((xi >> bit) & 1) {
-        for (int j = 0; j < 16; j++) {
-          z[j] ^= v[j];
-        }
+      uint8_t bit_mask = (uint8_t)(0u - (uint8_t)((xi >> bit) & 1u));
+      for (int j = 0; j < 16; j++) {
+        z[j] ^= (uint8_t)(v[j] & bit_mask);
       }
-      uint8_t lsb = v[15] & 1;
+      uint8_t lsb_mask = (uint8_t)(0u - (uint8_t)(v[15] & 1u));
       for (int j = 15; j > 0; j--) {
-        v[j] = (uint8_t)((v[j] >> 1) | ((v[j - 1] & 1) << 7));
+        v[j] = (uint8_t)((v[j] >> 1) | ((v[j - 1] & 1u) << 7));
       }
-      v[0] >>= 1;
-      if (lsb) {
-        v[0] ^= 0xe1;
-      }
+      v[0] = (uint8_t)((v[0] >> 1) ^ (0xe1u & lsb_mask));
     }
   }
   memcpy(x, z, 16);
+  objc2_sec_zero(z, sizeof(z));
+  objc2_sec_zero(v, sizeof(v));
+#endif
 }
 
 static void objc2_gcm_ghash_blocks(uint8_t acc[16], const uint8_t h[16],
@@ -401,6 +562,9 @@ static int32_t objc2_gcm_gctr(CCCryptorRef cryptor, const uint8_t icb[16],
     CCCryptorStatus st = CCCryptorUpdate(cryptor, ctr_batch, batch_bytes,
                                          ks_batch, batch_bytes, &moved);
     if (st != kCCSuccess || moved != batch_bytes) {
+      objc2_sec_zero(cb, sizeof(cb));
+      objc2_sec_zero(ctr_batch, sizeof(ctr_batch));
+      objc2_sec_zero(ks_batch, sizeof(ks_batch));
       return st != kCCSuccess ? (int32_t)st : -4300;
     }
     size_t take = rem < batch_bytes ? rem : batch_bytes;
@@ -409,6 +573,9 @@ static int32_t objc2_gcm_gctr(CCCryptorRef cryptor, const uint8_t icb[16],
     }
     pos += take;
   }
+  objc2_sec_zero(cb, sizeof(cb));
+  objc2_sec_zero(ctr_batch, sizeof(ctr_batch));
+  objc2_sec_zero(ks_batch, sizeof(ks_batch));
   return 0;
 }
 
@@ -426,48 +593,60 @@ int32_t objc2_sec_aes_gcm_encrypt(moonbit_bytes_t key, moonbit_bytes_t iv,
   if ((key_len != 16 && key_len != 24 && key_len != 32) || iv_len <= 0) {
     return -4300;
   }
-  if ((int32_t)Moonbit_array_length(out) < pt_len + 16) {
+  if ((int64_t)Moonbit_array_length(out) < (int64_t)pt_len + 16) {
     return -4301; /* kCCBufferTooSmall */
   }
-  CCCryptorRef cryptor = NULL;
-  CCCryptorStatus st = CCCryptorCreate(kCCEncrypt, kCCAlgorithmAES,
-                                       kCCOptionECBMode, key, (size_t)key_len,
-                                       NULL, &cryptor);
-  if (st != kCCSuccess || cryptor == NULL) {
-    return st != kCCSuccess ? (int32_t)st : -4300;
-  }
-  uint8_t zero[16] = {0};
-  uint8_t h[16];
-  int32_t rc = objc2_aes_ecb_block(cryptor, zero, h);
-  if (rc != 0) {
-    CCCryptorRelease(cryptor);
-    return rc;
-  }
-  uint8_t j0[16];
-  objc2_gcm_compute_j0(cryptor, h, (const uint8_t *)iv, (size_t)iv_len, j0);
-  uint8_t icb[16];
-  memcpy(icb, j0, 16);
-  objc2_gcm_inc32(icb);
-  const uint8_t *pt_ptr = pt_len > 0 ? (const uint8_t *)pt : zero;
-  rc = objc2_gcm_gctr(cryptor, icb, pt_ptr, (size_t)pt_len, (uint8_t *)out);
-  if (rc != 0) {
-    CCCryptorRelease(cryptor);
-    return rc;
-  }
-  uint8_t tag_mask[16];
-  rc = objc2_aes_ecb_block(cryptor, j0, tag_mask);
-  CCCryptorRelease(cryptor);
-  if (rc != 0) {
-    return rc;
-  }
-  uint8_t s[16];
+  uint8_t key_copy[32];
+  memcpy(key_copy, key, (size_t)key_len);
+  const uint8_t *iv_ptr = (const uint8_t *)iv;
+  const uint8_t *pt_ptr = pt_len > 0 ? (const uint8_t *)pt : NULL;
   const uint8_t *aad_ptr = aad_len > 0 ? (const uint8_t *)aad : NULL;
-  objc2_gcm_ghash(h, aad_ptr, (size_t)aad_len, (const uint8_t *)out,
-                  (size_t)pt_len, s);
-  for (int i = 0; i < 16; i++) {
-    ((uint8_t *)out)[pt_len + i] = s[i] ^ tag_mask[i];
+  uint8_t *out_ptr = (uint8_t *)out;
+
+  int32_t rc = 0;
+  {
+    OBJC2_GIL_RELEASE_SCOPE;
+    CCCryptorRef cryptor = NULL;
+    CCCryptorStatus st = CCCryptorCreate(kCCEncrypt, kCCAlgorithmAES,
+                                         kCCOptionECBMode, key_copy,
+                                         (size_t)key_len, NULL, &cryptor);
+    if (st != kCCSuccess || cryptor == NULL) {
+      rc = st != kCCSuccess ? (int32_t)st : -4300;
+    } else {
+      uint8_t zero[16] = {0};
+      uint8_t h[16] = {0};
+      uint8_t j0[16] = {0};
+      uint8_t icb[16] = {0};
+      uint8_t tag_mask[16] = {0};
+      uint8_t s[16] = {0};
+      rc = objc2_aes_ecb_block(cryptor, zero, h);
+      if (rc == 0) {
+        objc2_gcm_compute_j0(cryptor, h, iv_ptr, (size_t)iv_len, j0);
+        memcpy(icb, j0, 16);
+        objc2_gcm_inc32(icb);
+        rc = objc2_gcm_gctr(cryptor, icb, pt_ptr != NULL ? pt_ptr : zero,
+                            (size_t)pt_len, out_ptr);
+        if (rc == 0) {
+          rc = objc2_aes_ecb_block(cryptor, j0, tag_mask);
+          if (rc == 0) {
+            objc2_gcm_ghash(h, aad_ptr, (size_t)aad_len, out_ptr,
+                            (size_t)pt_len, s);
+            for (int i = 0; i < 16; i++) {
+              out_ptr[pt_len + i] = s[i] ^ tag_mask[i];
+            }
+          }
+        }
+      }
+      objc2_sec_zero(h, sizeof(h));
+      objc2_sec_zero(j0, sizeof(j0));
+      objc2_sec_zero(icb, sizeof(icb));
+      objc2_sec_zero(tag_mask, sizeof(tag_mask));
+      objc2_sec_zero(s, sizeof(s));
+      CCCryptorRelease(cryptor);
+    }
   }
-  return 0;
+  objc2_sec_zero(key_copy, sizeof(key_copy));
+  return rc;
 }
 
 MOONBIT_FFI_EXPORT
@@ -491,50 +670,63 @@ int32_t objc2_sec_aes_gcm_decrypt(moonbit_bytes_t key, moonbit_bytes_t iv,
   if ((int32_t)Moonbit_array_length(out) < ct_len) {
     return -4301;
   }
-  CCCryptorRef cryptor = NULL;
-  CCCryptorStatus st = CCCryptorCreate(kCCEncrypt, kCCAlgorithmAES,
-                                       kCCOptionECBMode, key, (size_t)key_len,
-                                       NULL, &cryptor);
-  if (st != kCCSuccess || cryptor == NULL) {
-    return st != kCCSuccess ? (int32_t)st : -4300;
-  }
-  uint8_t zero[16] = {0};
-  uint8_t h[16];
-  int32_t rc = objc2_aes_ecb_block(cryptor, zero, h);
-  if (rc != 0) {
-    CCCryptorRelease(cryptor);
-    return rc;
-  }
-  uint8_t j0[16];
-  objc2_gcm_compute_j0(cryptor, h, (const uint8_t *)iv, (size_t)iv_len, j0);
-  uint8_t tag_mask[16];
-  rc = objc2_aes_ecb_block(cryptor, j0, tag_mask);
-  if (rc != 0) {
-    CCCryptorRelease(cryptor);
-    return rc;
-  }
+  uint8_t key_copy[32];
+  memcpy(key_copy, key, (size_t)key_len);
+  const uint8_t *iv_ptr = (const uint8_t *)iv;
   const uint8_t *ct_ptr = ct_len > 0 ? (const uint8_t *)ct_and_tag : NULL;
-  const uint8_t *aad_ptr = aad_len > 0 ? (const uint8_t *)aad : NULL;
-  uint8_t s[16];
-  objc2_gcm_ghash(h, aad_ptr, (size_t)aad_len, ct_ptr, (size_t)ct_len, s);
   const uint8_t *in_tag = (const uint8_t *)ct_and_tag + ct_len;
-  uint8_t diff = 0;
-  for (int i = 0; i < 16; i++) {
-    diff |= (uint8_t)((s[i] ^ tag_mask[i]) ^ in_tag[i]);
-  }
-  if (diff != 0) {
-    CCCryptorRelease(cryptor);
-    if (ct_len > 0) {
-      memset(out, 0, (size_t)ct_len);
+  const uint8_t *aad_ptr = aad_len > 0 ? (const uint8_t *)aad : NULL;
+  uint8_t *out_ptr = (uint8_t *)out;
+
+  int32_t rc = 0;
+  {
+    OBJC2_GIL_RELEASE_SCOPE;
+    CCCryptorRef cryptor = NULL;
+    CCCryptorStatus st = CCCryptorCreate(kCCEncrypt, kCCAlgorithmAES,
+                                         kCCOptionECBMode, key_copy,
+                                         (size_t)key_len, NULL, &cryptor);
+    if (st != kCCSuccess || cryptor == NULL) {
+      rc = st != kCCSuccess ? (int32_t)st : -4300;
+    } else {
+      uint8_t zero[16] = {0};
+      uint8_t h[16] = {0};
+      uint8_t j0[16] = {0};
+      uint8_t icb[16] = {0};
+      uint8_t tag_mask[16] = {0};
+      uint8_t s[16] = {0};
+      rc = objc2_aes_ecb_block(cryptor, zero, h);
+      if (rc == 0) {
+        objc2_gcm_compute_j0(cryptor, h, iv_ptr, (size_t)iv_len, j0);
+        rc = objc2_aes_ecb_block(cryptor, j0, tag_mask);
+        if (rc == 0) {
+          objc2_gcm_ghash(h, aad_ptr, (size_t)aad_len, ct_ptr, (size_t)ct_len,
+                          s);
+          uint8_t diff = 0;
+          for (int i = 0; i < 16; i++) {
+            diff |= (uint8_t)((s[i] ^ tag_mask[i]) ^ in_tag[i]);
+          }
+          if (diff != 0) {
+            if (ct_len > 0) {
+              memset(out_ptr, 0, (size_t)ct_len);
+            }
+            rc = -4305; /* authentication failure */
+          } else {
+            memcpy(icb, j0, 16);
+            objc2_gcm_inc32(icb);
+            rc = objc2_gcm_gctr(cryptor, icb, ct_ptr != NULL ? ct_ptr : zero,
+                                (size_t)ct_len, out_ptr);
+          }
+        }
+      }
+      objc2_sec_zero(h, sizeof(h));
+      objc2_sec_zero(j0, sizeof(j0));
+      objc2_sec_zero(icb, sizeof(icb));
+      objc2_sec_zero(tag_mask, sizeof(tag_mask));
+      objc2_sec_zero(s, sizeof(s));
+      CCCryptorRelease(cryptor);
     }
-    return -4305; /* authentication failure */
   }
-  uint8_t icb[16];
-  memcpy(icb, j0, 16);
-  objc2_gcm_inc32(icb);
-  rc = objc2_gcm_gctr(cryptor, icb, ct_ptr != NULL ? ct_ptr : zero,
-                      (size_t)ct_len, (uint8_t *)out);
-  CCCryptorRelease(cryptor);
+  objc2_sec_zero(key_copy, sizeof(key_copy));
   return rc;
 }
 
@@ -843,6 +1035,23 @@ static void objc2_ed_mod_l(uint8_t r[32], int64_t x[64]) {
   }
 }
 
+static int objc2_ed_is_small_order(const objc2_fe pt[4]) {
+  /* A curve point A has small order (1, 2, 4, or 8) iff [8]A is the identity
+   * (0, 1), i.e. projective X == 0 mod p after three doublings. */
+  objc2_fe t[4];
+  for (int i = 0; i < 4; i++) objc2_fe_copy(t[i], pt[i]);
+  objc2_ed_add(t, t);
+  objc2_ed_add(t, t);
+  objc2_ed_add(t, t);
+  uint8_t xb[32];
+  objc2_fe_pack(xb, t[0]);
+  uint8_t acc = 0;
+  for (int i = 0; i < 32; i++) {
+    acc |= xb[i];
+  }
+  return acc == 0 ? 1 : 0;
+}
+
 MOONBIT_FFI_EXPORT
 int32_t objc2_sec_ed25519_verify(moonbit_bytes_t pubkey, moonbit_bytes_t msg,
                                  moonbit_bytes_t sig) {
@@ -854,48 +1063,52 @@ int32_t objc2_sec_ed25519_verify(moonbit_bytes_t pubkey, moonbit_bytes_t msg,
   }
   const uint8_t *pk = (const uint8_t *)pubkey;
   const uint8_t *sg = (const uint8_t *)sig;
-  if (!objc2_ed_is_canonical_s(sg + 32)) {
-    return 0;
-  }
-  objc2_fe a_pt[4], r_pt[4];
-  if (objc2_ed_unpack_strict(a_pt, pk) != 0) {
-    return 0;
-  }
-  if (objc2_ed_unpack_strict(r_pt, sg) != 0) {
-    return 0;
-  }
-  /* Negate A: (-X, Y, Z, -T) so we check [S]B + [k](-A) == R */
-  objc2_fe_sub(a_pt[0], OBJC2_FE_ZERO, a_pt[0]);
-  objc2_fe_sub(a_pt[3], OBJC2_FE_ZERO, a_pt[3]);
-
-  CC_SHA512_CTX ctx;
-  uint8_t digest[CC_SHA512_DIGEST_LENGTH];
-  CC_SHA512_Init(&ctx);
-  CC_SHA512_Update(&ctx, sg, 32);
-  CC_SHA512_Update(&ctx, pk, 32);
   int32_t msg_len = msg != NULL ? (int32_t)Moonbit_array_length(msg) : 0;
-  if (msg_len > 0) {
-    CC_SHA512_Update(&ctx, msg, (CC_LONG)msg_len);
-  }
-  CC_SHA512_Final(digest, &ctx);
+  const uint8_t *msg_ptr = (msg != NULL && msg_len > 0) ? (const uint8_t *)msg : NULL;
 
-  int64_t x[64];
-  for (int i = 0; i < 64; i++) {
-    x[i] = (int64_t)digest[i];
-  }
-  uint8_t k[32];
-  objc2_ed_mod_l(k, x);
+  int32_t ok = 0;
+  {
+    OBJC2_GIL_RELEASE_SCOPE;
+    if (objc2_ed_is_canonical_s(sg + 32)) {
+      objc2_fe a_pt[4], r_pt[4];
+      if (objc2_ed_unpack_strict(a_pt, pk) == 0 &&
+          !objc2_ed_is_small_order(a_pt) &&
+          objc2_ed_unpack_strict(r_pt, sg) == 0) {
+        /* Negate A: (-X, Y, Z, -T) so we check [S]B + [k](-A) == R */
+        objc2_fe_sub(a_pt[0], OBJC2_FE_ZERO, a_pt[0]);
+        objc2_fe_sub(a_pt[3], OBJC2_FE_ZERO, a_pt[3]);
 
-  objc2_fe p_pt[4], q_pt[4];
-  objc2_ed_scalarmult(p_pt, a_pt, k);
-  objc2_ed_scalarbase(q_pt, sg + 32);
-  objc2_ed_add(p_pt, q_pt);
+        CC_SHA512_CTX ctx;
+        uint8_t digest[CC_SHA512_DIGEST_LENGTH];
+        CC_SHA512_Init(&ctx);
+        CC_SHA512_Update(&ctx, sg, 32);
+        CC_SHA512_Update(&ctx, pk, 32);
+        if (msg_ptr != NULL && msg_len > 0) {
+          CC_SHA512_Update(&ctx, msg_ptr, (CC_LONG)msg_len);
+        }
+        CC_SHA512_Final(digest, &ctx);
 
-  uint8_t check[32];
-  objc2_ed_pack(check, p_pt);
-  uint8_t diff = 0;
-  for (int i = 0; i < 32; i++) {
-    diff |= check[i] ^ sg[i];
+        int64_t x[64];
+        for (int i = 0; i < 64; i++) {
+          x[i] = (int64_t)digest[i];
+        }
+        uint8_t k[32];
+        objc2_ed_mod_l(k, x);
+
+        objc2_fe p_pt[4], q_pt[4];
+        objc2_ed_scalarmult(p_pt, a_pt, k);
+        objc2_ed_scalarbase(q_pt, sg + 32);
+        objc2_ed_add(p_pt, q_pt);
+
+        uint8_t check[32];
+        objc2_ed_pack(check, p_pt);
+        uint8_t diff = 0;
+        for (int i = 0; i < 32; i++) {
+          diff |= check[i] ^ sg[i];
+        }
+        ok = (diff == 0) ? 1 : 0;
+      }
+    }
   }
-  return diff == 0 ? 1 : 0;
+  return ok;
 }

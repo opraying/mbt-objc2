@@ -14,6 +14,8 @@
 #if __has_include(<AudioToolbox/AudioUnit.h>)
 #define OBJC2_HAS_AUDIO_UNIT 1
 #include <AudioToolbox/AudioToolbox.h>
+#include <dispatch/dispatch.h>
+#include <pthread.h>
 #else
 #define OBJC2_HAS_AUDIO_UNIT 0
 #endif
@@ -42,9 +44,22 @@ typedef struct {
   _Atomic int32_t state;
   int32_t offline;
 #if OBJC2_HAS_AUDIO_UNIT
+  /* Control-plane mutex serializing start/suspend/close/latency on `au`.
+   * NEVER locked inside the real-time `objc2_pcm_render_cb`. */
+  pthread_mutex_t ctrl_mu;
   AudioComponentInstance au;
+  int32_t teardown_was_running;
 #endif
-} objc2_pcm_output_t;
+} objc2_pcm_inner_t;
+
+typedef struct {
+  objc2_pcm_inner_t *inner;
+} objc2_pcm_handle_t;
+
+static inline objc2_pcm_inner_t *objc2_pcm_get(void *handle) {
+  objc2_pcm_handle_t *h = (objc2_pcm_handle_t *)handle;
+  return h != NULL ? h->inner : NULL;
+}
 
 static uint32_t objc2_pcm_next_pow2(uint32_t v) {
   if (v <= 1u) {
@@ -59,7 +74,7 @@ static uint32_t objc2_pcm_next_pow2(uint32_t v) {
   return v + 1u;
 }
 
-static uint32_t objc2_pcm_ring_drain(objc2_pcm_output_t *s, float *dst,
+static uint32_t objc2_pcm_ring_drain(objc2_pcm_inner_t *s, float *dst,
                                      uint32_t nframes) {
   if (s == NULL || dst == NULL || nframes == 0u || s->ring == NULL) {
     return 0u;
@@ -109,30 +124,63 @@ static OSStatus objc2_pcm_render_cb(void *inRefCon,
   (void)ioActionFlags;
   (void)inTimeStamp;
   (void)inBusNumber;
-  objc2_pcm_output_t *s = (objc2_pcm_output_t *)inRefCon;
+  objc2_pcm_inner_t *s = (objc2_pcm_inner_t *)inRefCon;
   if (s == NULL || ioData == NULL || ioData->mNumberBuffers == 0u) {
     return noErr;
   }
   int32_t st = atomic_load_explicit(&s->state, memory_order_acquire);
+  size_t frame_bytes = (size_t)s->channels * sizeof(float);
+  size_t requested_bytes = (size_t)inNumberFrames * frame_bytes;
   for (UInt32 b = 0; b < ioData->mNumberBuffers; b++) {
     AudioBuffer *buf = &ioData->mBuffers[b];
     if (buf->mData == NULL) {
       continue;
     }
-    if (b == 0u && st == OBJC2_PCM_RUNNING) {
-      objc2_pcm_ring_drain(s, (float *)buf->mData, (uint32_t)inNumberFrames);
-    } else {
-      memset(buf->mData, 0,
-             (size_t)inNumberFrames * s->channels * sizeof(float));
+    size_t cap_bytes = (size_t)buf->mDataByteSize;
+    size_t write_bytes =
+        requested_bytes <= cap_bytes ? requested_bytes : cap_bytes;
+    if (b == 0u && st == OBJC2_PCM_RUNNING && frame_bytes > 0u) {
+      uint32_t max_frames = (uint32_t)(write_bytes / frame_bytes);
+      if (max_frames > 0u) {
+        objc2_pcm_ring_drain(s, (float *)buf->mData, max_frames);
+      }
+      size_t drained_bytes = (size_t)max_frames * frame_bytes;
+      if (write_bytes > drained_bytes) {
+        memset((uint8_t *)buf->mData + drained_bytes, 0,
+               write_bytes - drained_bytes);
+      }
+    } else if (write_bytes > 0u) {
+      memset(buf->mData, 0, write_bytes);
     }
-    buf->mDataByteSize =
-        (UInt32)((size_t)inNumberFrames * s->channels * sizeof(float));
+    buf->mDataByteSize = (UInt32)write_bytes;
   }
   return noErr;
 }
+
+static void objc2_pcm_async_dispose(void *raw) {
+  objc2_pcm_inner_t *s = (objc2_pcm_inner_t *)raw;
+  if (s == NULL) {
+    return;
+  }
+  pthread_mutex_lock(&s->ctrl_mu);
+  AudioComponentInstance au = s->au;
+  s->au = NULL;
+  if (au != NULL) {
+    if (s->teardown_was_running) {
+      AudioOutputUnitStop(au);
+    }
+    AudioUnitUninitialize(au);
+    AudioComponentInstanceDispose(au);
+  }
+  pthread_mutex_unlock(&s->ctrl_mu);
+  pthread_mutex_destroy(&s->ctrl_mu);
+  free(s->ring);
+  s->ring = NULL;
+  free(s);
+}
 #endif
 
-static void objc2_pcm_cleanup(objc2_pcm_output_t *s) {
+static void objc2_pcm_cleanup(objc2_pcm_inner_t *s) {
   if (s == NULL) {
     return;
   }
@@ -142,15 +190,20 @@ static void objc2_pcm_cleanup(objc2_pcm_output_t *s) {
     return;
   }
 #if OBJC2_HAS_AUDIO_UNIT
-  AudioComponentInstance au = s->au;
-  s->au = NULL;
-  if (au != NULL) {
+  {
+    /* Release GIL BEFORE acquiring ctrl_mu to keep lock order consistent. */
     OBJC2_GIL_RELEASE_SCOPE;
-    if (prev == OBJC2_PCM_RUNNING) {
-      AudioOutputUnitStop(au);
+    pthread_mutex_lock(&s->ctrl_mu);
+    AudioComponentInstance au = s->au;
+    s->au = NULL;
+    if (au != NULL) {
+      if (prev == OBJC2_PCM_RUNNING) {
+        AudioOutputUnitStop(au);
+      }
+      AudioUnitUninitialize(au);
+      AudioComponentInstanceDispose(au);
     }
-    AudioUnitUninitialize(au);
-    AudioComponentInstanceDispose(au);
+    pthread_mutex_unlock(&s->ctrl_mu);
   }
 #endif
   float *ring = s->ring;
@@ -159,7 +212,30 @@ static void objc2_pcm_cleanup(objc2_pcm_output_t *s) {
 }
 
 static void objc2_pcm_finalize(void *p) {
-  objc2_pcm_cleanup((objc2_pcm_output_t *)p);
+  objc2_pcm_handle_t *h = (objc2_pcm_handle_t *)p;
+  if (h == NULL || h->inner == NULL) {
+    return;
+  }
+  objc2_pcm_inner_t *s = h->inner;
+  h->inner = NULL;
+  int32_t prev = atomic_exchange_explicit(&s->state, OBJC2_PCM_CLOSED,
+                                          memory_order_acq_rel);
+#if OBJC2_HAS_AUDIO_UNIT
+  if (prev != OBJC2_PCM_CLOSED && s->au != NULL) {
+    /* Never release the MoonBit GIL inside a GC finalizer; stop and dispose
+     * the AudioUnit asynchronously on a utility queue, then free ring & s. */
+    s->teardown_was_running = (prev == OBJC2_PCM_RUNNING) ? 1 : 0;
+    dispatch_async_f(dispatch_get_global_queue(QOS_CLASS_UTILITY, 0), s,
+                     objc2_pcm_async_dispose);
+    return;
+  }
+  pthread_mutex_destroy(&s->ctrl_mu);
+#else
+  (void)prev;
+#endif
+  free(s->ring);
+  s->ring = NULL;
+  free(s);
 }
 
 MOONBIT_FFI_EXPORT
@@ -196,15 +272,25 @@ void *objc2_pcm_create(double sample_rate, int32_t channels,
     return NULL;
   }
 
-  objc2_pcm_output_t *s = (objc2_pcm_output_t *)moonbit_make_external_object(
-      objc2_pcm_finalize, sizeof(objc2_pcm_output_t));
-  if (s == NULL) {
+  objc2_pcm_handle_t *h = (objc2_pcm_handle_t *)moonbit_make_external_object(
+      objc2_pcm_finalize, sizeof(objc2_pcm_handle_t));
+  if (h == NULL) {
     if (out_status != NULL) {
       *out_status = -108; /* memFullErr */
     }
     return NULL;
   }
-  memset(s, 0, sizeof(*s));
+  h->inner = NULL;
+
+  objc2_pcm_inner_t *s =
+      (objc2_pcm_inner_t *)calloc(1, sizeof(objc2_pcm_inner_t));
+  if (s == NULL) {
+    moonbit_decref(h);
+    if (out_status != NULL) {
+      *out_status = -108; /* memFullErr */
+    }
+    return NULL;
+  }
   s->sample_rate = sample_rate;
   s->channels = (uint32_t)channels;
   s->frames_per_buffer = (uint32_t)frames_per_buffer;
@@ -216,11 +302,17 @@ void *objc2_pcm_create(double sample_rate, int32_t channels,
   atomic_init(&s->frames_rendered, 0ull);
   atomic_init(&s->underrun_frames, 0ull);
   atomic_init(&s->state, OBJC2_PCM_IDLE);
+#if OBJC2_HAS_AUDIO_UNIT
+  pthread_mutex_init(&s->ctrl_mu, NULL);
+#endif
 
   s->ring = (float *)calloc((size_t)ring_frames * (size_t)channels, sizeof(float));
   if (s->ring == NULL) {
-    atomic_store_explicit(&s->state, OBJC2_PCM_CLOSED, memory_order_release);
-    moonbit_decref(s);
+#if OBJC2_HAS_AUDIO_UNIT
+    pthread_mutex_destroy(&s->ctrl_mu);
+#endif
+    free(s);
+    moonbit_decref(h);
     if (out_status != NULL) {
       *out_status = -108;
     }
@@ -266,9 +358,11 @@ void *objc2_pcm_create(double sample_rate, int32_t channels,
                                    kAudioUnitScope_Input, 0, &asbd,
                                    sizeof(asbd));
         if (err == noErr) {
+          /* Floor at 4096 frames so Bluetooth (AirPods) / HDMI / wake buffer
+           * switches never fail with kAudioUnitErr_TooManyFramesToProcess. */
           UInt32 max_frames = (UInt32)frames_per_buffer;
-          if (max_frames < 64u) {
-            max_frames = 64u;
+          if (max_frames < 4096u) {
+            max_frames = 4096u;
           }
           (void)AudioUnitSetProperty(
               au, kAudioUnitProperty_MaximumFramesPerSlice,
@@ -288,10 +382,11 @@ void *objc2_pcm_create(double sample_rate, int32_t channels,
       }
     }
     if (err != noErr || au == NULL) {
+      pthread_mutex_destroy(&s->ctrl_mu);
       free(s->ring);
       s->ring = NULL;
-      atomic_store_explicit(&s->state, OBJC2_PCM_CLOSED, memory_order_release);
-      moonbit_decref(s);
+      free(s);
+      moonbit_decref(h);
       if (out_status != NULL) {
         *out_status = (int32_t)err;
       }
@@ -301,8 +396,8 @@ void *objc2_pcm_create(double sample_rate, int32_t channels,
 #else
     free(s->ring);
     s->ring = NULL;
-    atomic_store_explicit(&s->state, OBJC2_PCM_CLOSED, memory_order_release);
-    moonbit_decref(s);
+    free(s);
+    moonbit_decref(h);
     if (out_status != NULL) {
       *out_status = -4; /* unimpErr on watchOS */
     }
@@ -310,12 +405,13 @@ void *objc2_pcm_create(double sample_rate, int32_t channels,
 #endif
   }
 
-  return (void *)s;
+  h->inner = s;
+  return (void *)h;
 }
 
 MOONBIT_FFI_EXPORT
 int32_t objc2_pcm_start(void *handle) {
-  objc2_pcm_output_t *s = (objc2_pcm_output_t *)handle;
+  objc2_pcm_inner_t *s = objc2_pcm_get(handle);
   if (s == NULL) {
     return -50;
   }
@@ -326,26 +422,35 @@ int32_t objc2_pcm_start(void *handle) {
   if (st == OBJC2_PCM_RUNNING) {
     return 0;
   }
-  atomic_store_explicit(&s->state, OBJC2_PCM_RUNNING, memory_order_release);
 #if OBJC2_HAS_AUDIO_UNIT
-  if (!s->offline && s->au != NULL) {
+  if (!s->offline) {
     OSStatus err = noErr;
     {
       OBJC2_GIL_RELEASE_SCOPE;
-      err = AudioOutputUnitStart(s->au);
+      pthread_mutex_lock(&s->ctrl_mu);
+      int32_t cur = atomic_load_explicit(&s->state, memory_order_acquire);
+      if (cur == OBJC2_PCM_CLOSED || s->au == NULL) {
+        err = -50;
+      } else if (cur != OBJC2_PCM_RUNNING) {
+        atomic_store_explicit(&s->state, OBJC2_PCM_RUNNING,
+                              memory_order_release);
+        err = AudioOutputUnitStart(s->au);
+        if (err != noErr) {
+          atomic_store_explicit(&s->state, cur, memory_order_release);
+        }
+      }
+      pthread_mutex_unlock(&s->ctrl_mu);
     }
-    if (err != noErr) {
-      atomic_store_explicit(&s->state, st, memory_order_release);
-      return (int32_t)err;
-    }
+    return (int32_t)err;
   }
 #endif
+  atomic_store_explicit(&s->state, OBJC2_PCM_RUNNING, memory_order_release);
   return 0;
 }
 
 MOONBIT_FFI_EXPORT
 int32_t objc2_pcm_suspend(void *handle) {
-  objc2_pcm_output_t *s = (objc2_pcm_output_t *)handle;
+  objc2_pcm_inner_t *s = objc2_pcm_get(handle);
   if (s == NULL) {
     return -50;
   }
@@ -357,15 +462,24 @@ int32_t objc2_pcm_suspend(void *handle) {
     return 0;
   }
 #if OBJC2_HAS_AUDIO_UNIT
-  if (!s->offline && s->au != NULL) {
+  if (!s->offline) {
     OSStatus err = noErr;
     {
       OBJC2_GIL_RELEASE_SCOPE;
-      err = AudioOutputUnitStop(s->au);
+      pthread_mutex_lock(&s->ctrl_mu);
+      int32_t cur = atomic_load_explicit(&s->state, memory_order_acquire);
+      if (cur == OBJC2_PCM_CLOSED || s->au == NULL) {
+        err = -50;
+      } else if (cur == OBJC2_PCM_RUNNING) {
+        err = AudioOutputUnitStop(s->au);
+        if (err == noErr) {
+          atomic_store_explicit(&s->state, OBJC2_PCM_SUSPENDED,
+                                memory_order_release);
+        }
+      }
+      pthread_mutex_unlock(&s->ctrl_mu);
     }
-    if (err != noErr) {
-      return (int32_t)err;
-    }
+    return (int32_t)err;
   }
 #endif
   atomic_store_explicit(&s->state, OBJC2_PCM_SUSPENDED, memory_order_release);
@@ -374,7 +488,7 @@ int32_t objc2_pcm_suspend(void *handle) {
 
 MOONBIT_FFI_EXPORT
 int32_t objc2_pcm_resume(void *handle) {
-  objc2_pcm_output_t *s = (objc2_pcm_output_t *)handle;
+  objc2_pcm_inner_t *s = objc2_pcm_get(handle);
   if (s == NULL) {
     return -50;
   }
@@ -390,12 +504,12 @@ int32_t objc2_pcm_resume(void *handle) {
 
 MOONBIT_FFI_EXPORT
 void objc2_pcm_close(void *handle) {
-  objc2_pcm_cleanup((objc2_pcm_output_t *)handle);
+  objc2_pcm_cleanup(objc2_pcm_get(handle));
 }
 
 MOONBIT_FFI_EXPORT
 void objc2_pcm_clear_buffer(void *handle) {
-  objc2_pcm_output_t *s = (objc2_pcm_output_t *)handle;
+  objc2_pcm_inner_t *s = objc2_pcm_get(handle);
   if (s == NULL || s->ring == NULL) {
     return;
   }
@@ -407,7 +521,7 @@ void objc2_pcm_clear_buffer(void *handle) {
   atomic_store_explicit(&s->read_frame, wr, memory_order_release);
 }
 
-static int32_t objc2_pcm_push_raw(objc2_pcm_output_t *s, const float *src,
+static int32_t objc2_pcm_push_raw(objc2_pcm_inner_t *s, const float *src,
                                   int32_t frame_count) {
   if (s == NULL || src == NULL || frame_count <= 0 || s->ring == NULL) {
     return 0;
@@ -448,7 +562,7 @@ static int32_t objc2_pcm_push_raw(objc2_pcm_output_t *s, const float *src,
 MOONBIT_FFI_EXPORT
 int32_t objc2_pcm_push_f32_samples(void *handle, float *samples,
                                    int32_t frame_count) {
-  objc2_pcm_output_t *s = (objc2_pcm_output_t *)handle;
+  objc2_pcm_inner_t *s = objc2_pcm_get(handle);
   if (s == NULL || samples == NULL || frame_count <= 0) {
     return 0;
   }
@@ -461,7 +575,7 @@ int32_t objc2_pcm_push_f32_samples(void *handle, float *samples,
 MOONBIT_FFI_EXPORT
 int32_t objc2_pcm_push_f32_bytes(void *handle, moonbit_bytes_t bytes,
                                  int32_t offset, int32_t frame_count) {
-  objc2_pcm_output_t *s = (objc2_pcm_output_t *)handle;
+  objc2_pcm_inner_t *s = objc2_pcm_get(handle);
   if (s == NULL || bytes == NULL || offset < 0 || frame_count <= 0) {
     return 0;
   }
@@ -504,7 +618,7 @@ int32_t objc2_pcm_push_f32_bytes(void *handle, moonbit_bytes_t bytes,
 MOONBIT_FFI_EXPORT
 int32_t objc2_pcm_render_offline_f32(void *handle, float *out,
                                      int32_t frame_count) {
-  objc2_pcm_output_t *s = (objc2_pcm_output_t *)handle;
+  objc2_pcm_inner_t *s = objc2_pcm_get(handle);
   if (s == NULL || out == NULL || frame_count <= 0) {
     return 0;
   }
@@ -523,31 +637,31 @@ int32_t objc2_pcm_render_offline_f32(void *handle, float *out,
 
 MOONBIT_FFI_EXPORT
 double objc2_pcm_sample_rate(void *handle) {
-  objc2_pcm_output_t *s = (objc2_pcm_output_t *)handle;
+  objc2_pcm_inner_t *s = objc2_pcm_get(handle);
   return s != NULL ? s->sample_rate : 0.0;
 }
 
 MOONBIT_FFI_EXPORT
 int32_t objc2_pcm_channels(void *handle) {
-  objc2_pcm_output_t *s = (objc2_pcm_output_t *)handle;
+  objc2_pcm_inner_t *s = objc2_pcm_get(handle);
   return s != NULL ? (int32_t)s->channels : 0;
 }
 
 MOONBIT_FFI_EXPORT
 int32_t objc2_pcm_frames_per_buffer(void *handle) {
-  objc2_pcm_output_t *s = (objc2_pcm_output_t *)handle;
+  objc2_pcm_inner_t *s = objc2_pcm_get(handle);
   return s != NULL ? (int32_t)s->frames_per_buffer : 0;
 }
 
 MOONBIT_FFI_EXPORT
 int32_t objc2_pcm_ring_capacity_frames(void *handle) {
-  objc2_pcm_output_t *s = (objc2_pcm_output_t *)handle;
+  objc2_pcm_inner_t *s = objc2_pcm_get(handle);
   return s != NULL ? (int32_t)s->ring_frames : 0;
 }
 
 MOONBIT_FFI_EXPORT
 int32_t objc2_pcm_buffered_frames(void *handle) {
-  objc2_pcm_output_t *s = (objc2_pcm_output_t *)handle;
+  objc2_pcm_inner_t *s = objc2_pcm_get(handle);
   if (s == NULL) {
     return 0;
   }
@@ -558,7 +672,7 @@ int32_t objc2_pcm_buffered_frames(void *handle) {
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_pcm_frames_rendered(void *handle) {
-  objc2_pcm_output_t *s = (objc2_pcm_output_t *)handle;
+  objc2_pcm_inner_t *s = objc2_pcm_get(handle);
   if (s == NULL) {
     return 0;
   }
@@ -568,7 +682,7 @@ int64_t objc2_pcm_frames_rendered(void *handle) {
 
 MOONBIT_FFI_EXPORT
 int64_t objc2_pcm_underrun_frames(void *handle) {
-  objc2_pcm_output_t *s = (objc2_pcm_output_t *)handle;
+  objc2_pcm_inner_t *s = objc2_pcm_get(handle);
   if (s == NULL) {
     return 0;
   }
@@ -578,27 +692,35 @@ int64_t objc2_pcm_underrun_frames(void *handle) {
 
 MOONBIT_FFI_EXPORT
 double objc2_pcm_output_latency_seconds(void *handle) {
-  objc2_pcm_output_t *s = (objc2_pcm_output_t *)handle;
+  objc2_pcm_inner_t *s = objc2_pcm_get(handle);
   if (s == NULL || s->offline) {
     return 0.0;
   }
 #if OBJC2_HAS_AUDIO_UNIT
-  if (s->au != NULL) {
-    Float64 latency = 0.0;
-    UInt32 size = sizeof(latency);
-    if (AudioUnitGetProperty(s->au, kAudioUnitProperty_Latency,
-                             kAudioUnitScope_Global, 0, &latency,
-                             &size) == noErr) {
-      return (double)latency;
+  double out = 0.0;
+  {
+    OBJC2_GIL_RELEASE_SCOPE;
+    pthread_mutex_lock(&s->ctrl_mu);
+    if (s->au != NULL) {
+      Float64 latency = 0.0;
+      UInt32 size = sizeof(latency);
+      if (AudioUnitGetProperty(s->au, kAudioUnitProperty_Latency,
+                               kAudioUnitScope_Global, 0, &latency,
+                               &size) == noErr) {
+        out = (double)latency;
+      }
     }
+    pthread_mutex_unlock(&s->ctrl_mu);
   }
-#endif
+  return out;
+#else
   return 0.0;
+#endif
 }
 
 MOONBIT_FFI_EXPORT
 int32_t objc2_pcm_state(void *handle) {
-  objc2_pcm_output_t *s = (objc2_pcm_output_t *)handle;
+  objc2_pcm_inner_t *s = objc2_pcm_get(handle);
   if (s == NULL) {
     return OBJC2_PCM_CLOSED;
   }

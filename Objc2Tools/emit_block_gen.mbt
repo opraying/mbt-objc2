@@ -157,7 +157,7 @@ fn gen_lane(slot : String, ty : TypeIr, config : TranslationConfig) -> GenLane? 
       })
     "bool" =>
       Some({
-        c_ty: "signed char",
+        c_ty: "objc2_BOOL",
         sig: "\u{1}",
         sig_size: 1,
         ffi: [("int32_t", "Int", fn(a) { "(int32_t)(\{a} != 0)" })],
@@ -199,7 +199,7 @@ fn gen_lane(slot : String, ty : TypeIr, config : TranslationConfig) -> GenLane? 
       })
     "stop" =>
       Some({
-        c_ty: "signed char *",
+        c_ty: "objc2_BOOL *",
         sig: "^\u{1}",
         sig_size: 8,
         ffi: [],
@@ -379,13 +379,13 @@ fn gen_ret(lane : String, ty : TypeIr, config : TranslationConfig) -> GenRet? {
       })
     "bool" =>
       Some({
-        c_ty: "signed char",
+        c_ty: "objc2_BOOL",
         sig: "\u{1}",
         ffi_c: "int32_t",
         ffi_mbt: "Int",
         lane_ty: "Bool",
         to_ffi: fn(e) { "if \{e} { 1 } else { 0 }" },
-        c_ret: "(signed char)(objc2_r != 0)",
+        c_ret: "(objc2_BOOL)(objc2_r != 0)",
         split: None,
       })
     "i64" =>
@@ -679,7 +679,7 @@ fn gen_block_c(sh : GenShape, sym : String) -> String {
         if a.sig == "^@" {
           "void **objc2_err"
         } else {
-          "signed char *objc2_stop"
+          "objc2_BOOL *objc2_stop"
         },
       )
       continue
@@ -749,7 +749,7 @@ fn gen_block_c(sh : GenShape, sym : String) -> String {
   }
   if stop_ref {
     buf.write_string(
-      "  if ((objc2_r & 2) != 0 && objc2_stop != 0) {\n    *objc2_stop = 1;\n  }\n  return (signed char)((objc2_r & 1) != 0);\n",
+      "  if ((objc2_r & 2) != 0 && objc2_stop != 0) {\n    *objc2_stop = 1;\n  }\n  return (objc2_BOOL)((objc2_r & 1) != 0);\n",
     )
   } else if sh.stop {
     buf.write_string(

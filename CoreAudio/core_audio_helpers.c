@@ -16,41 +16,70 @@
 #include <string.h>
 
 typedef struct {
+  _Atomic int32_t refs;
   _Atomic int32_t active;
   int32_t on_main;
   AudioObjectID object_id;
   AudioObjectPropertyAddress addr;
-  void *box;
+  _Atomic(void *) box;
+  void *teardown_box;
   void (*invoke)(void *box, void *addrs, int32_t count);
-} objc2_ca_listener_t;
+} objc2_ca_listener_inner_t;
 
 typedef struct {
-  objc2_ca_listener_t *listener;
+  objc2_ca_listener_inner_t *inner;
+} objc2_ca_listener_handle_t;
+
+typedef struct {
+  objc2_ca_listener_inner_t *inner;
   uint32_t count;
   AudioObjectPropertyAddress addrs[];
 } objc2_ca_main_ctx_t;
+
+static int objc2_ca_listener_inner_try_retain(
+    objc2_ca_listener_inner_t *inner) {
+  if (inner == NULL) {
+    return 0;
+  }
+  int32_t cur = atomic_load_explicit(&inner->refs, memory_order_acquire);
+  while (cur > 0) {
+    if (atomic_compare_exchange_weak_explicit(
+            &inner->refs, &cur, cur + 1, memory_order_acq_rel,
+            memory_order_acquire)) {
+      return 1;
+    }
+  }
+  return 0;
+}
+
+static void objc2_ca_listener_inner_release(objc2_ca_listener_inner_t *inner) {
+  if (inner == NULL) {
+    return;
+  }
+  if (atomic_fetch_sub_explicit(&inner->refs, 1, memory_order_acq_rel) == 1) {
+    free(inner);
+  }
+}
 
 static void objc2_ca_main_trampoline(void *raw_ctx) {
   objc2_ca_main_ctx_t *ctx = (objc2_ca_main_ctx_t *)raw_ctx;
   if (ctx == NULL) {
     return;
   }
-  objc2_ca_listener_t *l = ctx->listener;
-  {
+  objc2_ca_listener_inner_t *inner = ctx->inner;
+  if (inner != NULL &&
+      atomic_load_explicit(&inner->active, memory_order_acquire) != 0) {
     OBJC2_GIL_HOLD_SCOPE;
-    if (l != NULL &&
-        atomic_load_explicit(&l->active, memory_order_acquire) != 0) {
-      void *box = __atomic_load_n(&l->box, __ATOMIC_ACQUIRE);
-      if (box != NULL && l->invoke != NULL) {
+    if (atomic_load_explicit(&inner->active, memory_order_acquire) != 0) {
+      void *box = atomic_load_explicit(&inner->box, memory_order_acquire);
+      if (box != NULL && inner->invoke != NULL) {
         moonbit_incref(box);
-        l->invoke(box, (void *)ctx->addrs, (int32_t)ctx->count);
+        inner->invoke(box, (void *)ctx->addrs, (int32_t)ctx->count);
         moonbit_decref(box);
       }
     }
-    if (l != NULL) {
-      moonbit_decref(l);
-    }
   }
+  objc2_ca_listener_inner_release(inner);
   free(ctx);
 }
 
@@ -58,24 +87,24 @@ static OSStatus objc2_ca_prop_listener(
     AudioObjectID inObjectID, UInt32 inNumberAddresses,
     const AudioObjectPropertyAddress *inAddresses, void *inClientData) {
   (void)inObjectID;
-  objc2_ca_listener_t *l = (objc2_ca_listener_t *)inClientData;
-  if (l == NULL ||
-      atomic_load_explicit(&l->active, memory_order_acquire) == 0) {
+  objc2_ca_listener_inner_t *inner = (objc2_ca_listener_inner_t *)inClientData;
+  if (!objc2_ca_listener_inner_try_retain(inner)) {
     return noErr;
   }
-  OBJC2_GIL_HOLD_SCOPE;
-  if (atomic_load_explicit(&l->active, memory_order_acquire) == 0) {
+  if (atomic_load_explicit(&inner->active, memory_order_acquire) == 0) {
+    objc2_ca_listener_inner_release(inner);
     return noErr;
   }
-  if (l->on_main) {
+  if (inner->on_main) {
     size_t n = (size_t)inNumberAddresses;
     objc2_ca_main_ctx_t *ctx = (objc2_ca_main_ctx_t *)malloc(
         sizeof(objc2_ca_main_ctx_t) + n * sizeof(AudioObjectPropertyAddress));
     if (ctx == NULL) {
+      objc2_ca_listener_inner_release(inner);
       return noErr;
     }
-    moonbit_incref(l);
-    ctx->listener = l;
+    /* Transfer our retained ref on inner to ctx; never touch MoonBit GC here. */
+    ctx->inner = inner;
     ctx->count = (uint32_t)n;
     if (n > 0 && inAddresses != NULL) {
       memcpy(ctx->addrs, inAddresses, n * sizeof(AudioObjectPropertyAddress));
@@ -83,36 +112,71 @@ static OSStatus objc2_ca_prop_listener(
     dispatch_async_f(dispatch_get_main_queue(), ctx, objc2_ca_main_trampoline);
     return noErr;
   }
-  void *box = __atomic_load_n(&l->box, __ATOMIC_ACQUIRE);
-  if (box == NULL || l->invoke == NULL) {
-    return noErr;
+  {
+    OBJC2_GIL_HOLD_SCOPE;
+    if (atomic_load_explicit(&inner->active, memory_order_acquire) != 0) {
+      void *box = atomic_load_explicit(&inner->box, memory_order_acquire);
+      if (box != NULL && inner->invoke != NULL) {
+        moonbit_incref(box);
+        inner->invoke(box, (void *)inAddresses, (int32_t)inNumberAddresses);
+        moonbit_decref(box);
+      }
+    }
   }
-  moonbit_incref(box);
-  l->invoke(box, (void *)inAddresses, (int32_t)inNumberAddresses);
-  moonbit_decref(box);
+  objc2_ca_listener_inner_release(inner);
   return noErr;
 }
 
-static void objc2_ca_listener_cleanup(objc2_ca_listener_t *l) {
-  if (l == NULL) {
+static void objc2_ca_listener_async_teardown(void *raw) {
+  objc2_ca_listener_inner_t *inner = (objc2_ca_listener_inner_t *)raw;
+  if (inner == NULL) {
     return;
   }
-  if (atomic_exchange_explicit(&l->active, 0, memory_order_acq_rel) == 0) {
+  void *box = inner->teardown_box;
+  inner->teardown_box = NULL;
+  AudioObjectRemovePropertyListener(inner->object_id, &inner->addr,
+                                    objc2_ca_prop_listener, inner);
+  if (box != NULL) {
+    objc2_callback_box_release(box);
+  }
+  objc2_ca_listener_inner_release(inner);
+}
+
+static void objc2_ca_listener_cleanup(objc2_ca_listener_inner_t *inner,
+                                      int from_finalizer) {
+  if (inner == NULL) {
+    return;
+  }
+  if (atomic_exchange_explicit(&inner->active, 0, memory_order_acq_rel) == 0) {
+    return;
+  }
+  void *box = atomic_exchange_explicit(&inner->box, NULL, memory_order_acq_rel);
+  if (from_finalizer) {
+    /* Never release the MoonBit GIL inside a GC finalizer. */
+    inner->teardown_box = box;
+    dispatch_async_f(dispatch_get_global_queue(QOS_CLASS_UTILITY, 0), inner,
+                     objc2_ca_listener_async_teardown);
     return;
   }
   {
     OBJC2_GIL_RELEASE_SCOPE;
-    AudioObjectRemovePropertyListener(l->object_id, &l->addr,
-                                      objc2_ca_prop_listener, l);
+    AudioObjectRemovePropertyListener(inner->object_id, &inner->addr,
+                                      objc2_ca_prop_listener, inner);
   }
-  void *box = __atomic_exchange_n(&l->box, NULL, __ATOMIC_ACQ_REL);
   if (box != NULL) {
     objc2_callback_box_release(box);
   }
+  objc2_ca_listener_inner_release(inner);
 }
 
 static void objc2_ca_listener_finalize(void *p) {
-  objc2_ca_listener_cleanup((objc2_ca_listener_t *)p);
+  objc2_ca_listener_handle_t *h = (objc2_ca_listener_handle_t *)p;
+  if (h != NULL && h->inner != NULL) {
+    objc2_ca_listener_inner_t *inner = h->inner;
+    h->inner = NULL;
+    objc2_ca_listener_cleanup(inner, 1);
+    objc2_ca_listener_inner_release(inner);
+  }
 }
 
 MOONBIT_FFI_EXPORT
@@ -123,42 +187,59 @@ void *objc2_ca_add_property_listener(uint32_t object_id, uint32_t selector,
   if (box == NULL || invoke == NULL) {
     return NULL;
   }
-  objc2_ca_listener_t *l = (objc2_ca_listener_t *)moonbit_make_external_object(
-      objc2_ca_listener_finalize, sizeof(objc2_ca_listener_t));
-  if (l == NULL) {
+  objc2_ca_listener_handle_t *h =
+      (objc2_ca_listener_handle_t *)moonbit_make_external_object(
+          objc2_ca_listener_finalize, sizeof(objc2_ca_listener_handle_t));
+  if (h == NULL) {
     return NULL;
   }
-  atomic_init(&l->active, 1);
-  l->on_main = on_main ? 1 : 0;
-  l->object_id = (AudioObjectID)object_id;
-  l->addr.mSelector = (AudioObjectPropertySelector)selector;
-  l->addr.mScope = (AudioObjectPropertyScope)scope;
-  l->addr.mElement = (AudioObjectPropertyElement)element;
-  l->box = box;
-  l->invoke = invoke;
+  h->inner = NULL;
+
+  objc2_ca_listener_inner_t *inner = (objc2_ca_listener_inner_t *)calloc(
+      1, sizeof(objc2_ca_listener_inner_t));
+  if (inner == NULL) {
+    moonbit_decref(h);
+    return NULL;
+  }
+  /* 1 ref for GC handle + 1 ref for CoreAudio listener registration. */
+  atomic_init(&inner->refs, 2);
+  atomic_init(&inner->active, 1);
+  inner->on_main = on_main ? 1 : 0;
+  inner->object_id = (AudioObjectID)object_id;
+  inner->addr.mSelector = (AudioObjectPropertySelector)selector;
+  inner->addr.mScope = (AudioObjectPropertyScope)scope;
+  inner->addr.mElement = (AudioObjectPropertyElement)element;
+  atomic_init(&inner->box, box);
+  inner->invoke = invoke;
   objc2_callback_box_acquire(box);
 
   OSStatus st = noErr;
   {
     OBJC2_GIL_RELEASE_SCOPE;
-    st = AudioObjectAddPropertyListener(l->object_id, &l->addr,
-                                        objc2_ca_prop_listener, l);
+    st = AudioObjectAddPropertyListener(inner->object_id, &inner->addr,
+                                        objc2_ca_prop_listener, inner);
   }
   if (st != noErr) {
-    atomic_store_explicit(&l->active, 0, memory_order_release);
-    void *b = __atomic_exchange_n(&l->box, NULL, __ATOMIC_ACQ_REL);
+    atomic_store_explicit(&inner->active, 0, memory_order_release);
+    void *b = atomic_exchange_explicit(&inner->box, NULL, memory_order_acq_rel);
     if (b != NULL) {
       objc2_callback_box_release(b);
     }
-    moonbit_decref(l);
+    objc2_ca_listener_inner_release(inner);
+    objc2_ca_listener_inner_release(inner);
+    moonbit_decref(h);
     return NULL;
   }
-  return (void *)l;
+  h->inner = inner;
+  return (void *)h;
 }
 
 MOONBIT_FFI_EXPORT
 void objc2_ca_remove_property_listener(void *handle) {
-  objc2_ca_listener_cleanup((objc2_ca_listener_t *)handle);
+  objc2_ca_listener_handle_t *h = (objc2_ca_listener_handle_t *)handle;
+  if (h != NULL && h->inner != NULL) {
+    objc2_ca_listener_cleanup(h->inner, 0);
+  }
 }
 
 MOONBIT_FFI_EXPORT

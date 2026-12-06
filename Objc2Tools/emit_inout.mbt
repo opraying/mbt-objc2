@@ -17,12 +17,12 @@ fn inout_ref_kind(ty : TypeIr) -> (String, String)? {
     return None
   }
   match e[1:].to_owned() {
-    "i" | "l" => Some(("i32", "Int"))
-    "I" | "L" => Some(("u32", "UInt"))
+    "i" => Some(("i32", "Int"))
+    "I" => Some(("u32", "UInt"))
     "s" => Some(("i16", "Int"))
     "S" => Some(("u16", "UInt16"))
-    "q" => Some(("i64", "Int64"))
-    "Q" => Some(("u64", "UInt64"))
+    "l" | "q" => Some(("i64", "Int64"))
+    "L" | "Q" => Some(("u64", "UInt64"))
     "d" => Some(("f64", "Double"))
     "f" => Some(("f32", "Double"))
     "B" => Some(("bool", "Bool"))

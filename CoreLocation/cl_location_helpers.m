@@ -60,9 +60,12 @@ void *objc2_CLLocation_initWithCoordinate5(
     double v_accuracy,
     void *timestamp) {
   OBJC2_TRY
-  id r = objc2_unwrap_init(obj);
   NSDate *ts = (NSDate *)objc2_unwrap(timestamp);
-  if (r == nil || ts == nil) {
+  if (ts == nil) {
+    return NULL;
+  }
+  id r = objc2_unwrap_init(obj);
+  if (r == nil) {
     return NULL;
   }
   CLLocationCoordinate2D coord = CLLocationCoordinate2DMake(lat, lon);
@@ -87,9 +90,12 @@ void *objc2_CLLocation_initWithCoordinate7(
     double speed,
     void *timestamp) {
   OBJC2_TRY
-  id r = objc2_unwrap_init(obj);
   NSDate *ts = (NSDate *)objc2_unwrap(timestamp);
-  if (r == nil || ts == nil) {
+  if (ts == nil) {
+    return NULL;
+  }
+  id r = objc2_unwrap_init(obj);
+  if (r == nil) {
     return NULL;
   }
   CLLocationCoordinate2D coord = CLLocationCoordinate2DMake(lat, lon);
@@ -118,9 +124,12 @@ void *objc2_CLLocation_initWithCoordinate9(
     double speed_accuracy,
     void *timestamp) {
   OBJC2_TRY
-  id r = objc2_unwrap_init(obj);
   NSDate *ts = (NSDate *)objc2_unwrap(timestamp);
-  if (r == nil || ts == nil) {
+  if (ts == nil) {
+    return NULL;
+  }
+  id r = objc2_unwrap_init(obj);
+  if (r == nil) {
     return NULL;
   }
   CLLocationCoordinate2D coord = CLLocationCoordinate2DMake(lat, lon);
@@ -152,11 +161,14 @@ void *objc2_CLLocation_initWithCoordinate10(
     void *timestamp,
     void *source_info) {
   OBJC2_TRY
-  id r = objc2_unwrap_init(obj);
   NSDate *ts = (NSDate *)objc2_unwrap(timestamp);
   CLLocationSourceInformation *si =
       (CLLocationSourceInformation *)objc2_unwrap(source_info);
-  if (r == nil || ts == nil || si == nil) {
+  if (ts == nil || si == nil) {
+    return NULL;
+  }
+  id r = objc2_unwrap_init(obj);
+  if (r == nil) {
     return NULL;
   }
   CLLocationCoordinate2D coord = CLLocationCoordinate2DMake(lat, lon);

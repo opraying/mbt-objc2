@@ -409,7 +409,7 @@ pub fn IOSurface::upload_pixels(Self, Int32, Int32, Bytes, offset? : Int32, byte
 pub fn IOSurface::use_count(Self) -> Int32
 pub fn IOSurface::width(Self) -> UInt64
 pub fn IOSurface::width_of_plane(Self, UInt64) -> UInt64
-pub fn[T] IOSurface::with_locked_bytes(Self, read_only? : Bool, (@Objc2Runtime.Ptr, Int32, Int32, Int32) -> T) -> T?
+pub fn[T] IOSurface::with_locked_bytes(Self, read_only? : Bool, (@Objc2Runtime.Ptr, Int32, Int32, Int32) -> T raise?) -> T? raise?
 pub fn[T] IOSurface::with_locked_plane_raw(Self, plane? : Int32, read_only? : Bool, (@Objc2Runtime.Ptr, Int32, Int32, Int32) -> T raise?) -> T? raise?
 pub impl Eq for IOSurface
 pub impl @Objc2Runtime.IsCFType for IOSurface
