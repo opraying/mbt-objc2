@@ -390,6 +390,12 @@ pub fn ats_get_generation() -> UInt32 raise @Objc2Runtime.CocoaError
 
 pub fn ats_get_generation_available() -> Bool
 
+pub fn ax_check_process_trusted(prompt? : Bool) -> Bool
+
+pub fn ax_focused_element_is_editable(timeout_sec? : Double) -> Bool
+
+pub fn ax_focused_selected_text(timeout_sec? : Double) -> String?
+
 pub fn ax_is_process_trusted() -> Bool
 
 pub fn ax_is_process_trusted_with_options(@CoreFoundation.CFDictionary?) -> Bool raise @Objc2Runtime.CocoaError

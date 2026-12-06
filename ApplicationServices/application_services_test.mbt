@@ -204,3 +204,11 @@ test "HIServices constants" {
   assert_eq(@ApplicationServices.kAXValueTypeCFRange, 4U)
   assert_eq(@ApplicationServices.kPMLandscape, 2U)
 }
+
+///|
+test "Accessibility trust, selected text, and editable focus helpers" {
+  // Never prompt in automated tests; just verify GIL-safe calls do not crash.
+  let _ = @ApplicationServices.ax_check_process_trusted(prompt=false)
+  let _ = @ApplicationServices.ax_focused_selected_text(timeout_sec=0.05)
+  let _ = @ApplicationServices.ax_focused_element_is_editable(timeout_sec=0.05)
+}
