@@ -3949,6 +3949,7 @@ pub fn define_class(name : Bytes, superclass : Class) -> Class? {
 /// `v@:dd` / `v@:{CGSize=dd}`, `v@:@dd` / `v@:@{CGSize=dd}`, `B@:`, `B@:@`,
 /// `B@:@@`, `@@:`, `@@:@`, `@@:@@`, `@@:@q`, `@@:@@q`, `@@:^v` /
 /// `@@:^{_NSZone=}`, `q@:`, `q@:@`, `q@:@q`, `d@:@q`.
+#inline(never)
 pub fn class_add_method(cls : Class, sel : Sel, types : Bytes) -> Bool {
   bind_class_imps()
   objc2_class_add_method(cls, sel, types)

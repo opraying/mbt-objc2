@@ -78,7 +78,6 @@ const C_PRELUDE : String =
   #|#if defined(__x86_64__)
   #|void objc_msgSend_stret(void);
   #|#endif
-  #|#define OBJC2_SEL(lit, tok) ({ SEL _objc2_s_ = @selector(tok); (void *)_objc2_s_; })
   #|#else
   #|void *objc_getClass(const char *name);
   #|void *sel_registerName(const char *name);
@@ -86,8 +85,11 @@ const C_PRELUDE : String =
   #|#if defined(__x86_64__)
   #|void objc_msgSend_stret(void);
   #|#endif
-  #|#define OBJC2_SEL(lit, tok) ({ static void *_objc2_sel_ = 0; void *_objc2_s_ = __atomic_load_n(&_objc2_sel_, __ATOMIC_RELAXED); if (!_objc2_s_) { _objc2_s_ = (void *)sel_registerName(lit); __atomic_store_n(&_objc2_sel_, _objc2_s_, __ATOMIC_RELAXED); } _objc2_s_; })
   #|#endif
+  #|/* Use cached sel_registerName rather than @selector(tok): Mach-O __objc_selrefs
+  #| * carries S_ATTR_NO_DEAD_STRIP, which pins every selector from an entire
+  #| * framework .o even when ld64 -dead_strip discards unused stub functions. */
+  #|#define OBJC2_SEL(lit, tok) ({ static void *_objc2_sel_ = 0; void *_objc2_s_ = __atomic_load_n(&_objc2_sel_, __ATOMIC_RELAXED); if (!_objc2_s_) { _objc2_s_ = (void *)sel_registerName(lit); __atomic_store_n(&_objc2_sel_, _objc2_s_, __ATOMIC_RELAXED); } _objc2_s_; })
   #|#if defined(__x86_64__)
   #|#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else if (sizeof(RetTy) > 16) { _objc2_out_ = ((SendFnTy)objc_msgSend_stret)(_objc2_r_, __VA_ARGS__); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
   #|#else
