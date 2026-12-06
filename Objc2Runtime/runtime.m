@@ -3268,6 +3268,14 @@ int32_t objc2_block_call_id_id_stop(void *block, void *k, void *v) {
  */
 #define OBJC2_IVAR_MBT "_mbt"
 
+/* Non-NULL sentinel written into `_mbt` at the start of `objc2_imp_dealloc`
+ * before chaining to `[super dealloc]`. Prevents overridden IMPs called during
+ * superclass teardown (e.g. `-[NSClipView dealloc]` calling `[self isFlipped]`)
+ * from falling back to `default_host`/`factory` and calling `[self retain]` on
+ * a deallocating object (which would defer `[self release]` after `free(self)`). */
+static char objc2_mbt_deallocating_sentinel = 0;
+#define OBJC2_MBT_DEALLOCATING ((void *)&objc2_mbt_deallocating_sentinel)
+
 static void (*objc2_mbt_imp_void_fn)(void *, void *, void *) = NULL;
 static void (*objc2_mbt_imp_void_id_fn)(void *, void *, void *, void *) = NULL;
 static void (*objc2_mbt_imp_void_id_id_fn)(void *, void *, void *, void *,
@@ -3674,6 +3682,11 @@ static void *objc2_class_host_ptr_cmd(id self, SEL _cmd, id first_arg) {
   if (self == nil) {
     return NULL;
   }
+  /* Never dispatch into MoonBit or retain `self` once `-dealloc` has begun. */
+  void *inst_h = objc2_class_host_ptr(self);
+  if (inst_h == OBJC2_MBT_DEALLOCATING) {
+    return NULL;
+  }
   Class dyn_cls = object_getClass(self);
   SEL lookup_sel = _cmd;
   static _Atomic(SEL) cached_fwd_sel = NULL;
@@ -3735,7 +3748,6 @@ static void *objc2_class_host_ptr_cmd(id self, SEL _cmd, id first_arg) {
     }
   }
   /* 3. Normal instance `_mbt` slot, then class default / lazy factory. */
-  void *inst_h = objc2_class_host_ptr(self);
   if (inst_h != NULL) {
     return inst_h;
   }
@@ -4272,8 +4284,8 @@ static void objc2_imp_dealloc(id self, SEL _cmd) {
     Ivar ivar = class_getInstanceVariable(cls, OBJC2_IVAR_MBT);
     if (ivar != NULL) {
       void *host = object_getIvar(self, ivar);
-      if (host != NULL) {
-        object_setIvar(self, ivar, NULL);
+      object_setIvar(self, ivar, (id)OBJC2_MBT_DEALLOCATING);
+      if (host != NULL && host != OBJC2_MBT_DEALLOCATING) {
         objc2_release_mbt_ptr(host);
         objc2_gil_source_release();
       }

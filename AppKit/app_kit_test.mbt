@@ -2101,3 +2101,50 @@ test "OBJC2-API-1 & OBJC2-API-2: NSView on_display_frame, on_effective_appearanc
   )
   assert_eq(fallback.point_size(), 14.0)
 }
+
+///|
+test "NSClipView::flipped deallocates without over-releasing during super dealloc" {
+  let _ = @AppKit.ns_app()
+  let win = @AppKit.NSWindow::alloc().init_with_content_rect(
+    @CoreFoundation.CGRect::new(0.0, 0.0, 320.0, 240.0),
+    style_mask=@AppKit.NSWindowStyleMask::borderless(),
+    backing=@AppKit.NSBackingStoreType::buffered(),
+    defer_=false,
+  )
+  win.set_released_when_closed(false)
+  let root = @AppKit.NSView::flipped_with_frame(
+    @CoreFoundation.CGRect::new(0.0, 0.0, 320.0, 240.0),
+  )
+  win.set_view(view=root)
+  // Exercise repeated mount/scroll/teardown of NSScrollView + NSClipView::flipped()
+  // so AppKit invokes `[self isFlipped]` during `-[NSClipView dealloc]`.
+  for _ in 0..<8 {
+    @Objc2Runtime.autoreleasepool(fn() {
+      let sv = @AppKit.NSScrollView::new()
+      sv
+      .as_nsview()
+      .set_frame(@CoreFoundation.CGRect::new(0.0, 0.0, 300.0, 180.0))
+      let clip = @AppKit.NSClipView::flipped()
+      sv.set_content_view(clip)
+      let doc = @AppKit.NSView::flipped_with_frame(
+        @CoreFoundation.CGRect::new(0.0, 0.0, 300.0, 600.0),
+      )
+      let tf = @AppKit.NSTextField::new_with_frame(
+        @CoreFoundation.CGRect::new(0.0, 0.0, 260.0, 24.0),
+      )
+      doc.add_subview(tf.as_nsview())
+      sv.set_document_view(Some(doc))
+      clip.as_nsview().set_wants_layer(true)
+      doc.set_wants_layer(true)
+      root.add_subview(sv.as_nsview())
+      root.layout_subtree_if_needed()
+      sv.as_nsview().remove_from_superview()
+    })
+    @Objc2Runtime.drain_deferred_releases()
+    @Foundation.NSRunLoop::main_run_loop().run_until_date(
+      @Foundation.NSDate::date_with_time_interval_since_now(0.01),
+    )
+  }
+  win.close()
+  @Objc2Runtime.drain_deferred_releases()
+}
