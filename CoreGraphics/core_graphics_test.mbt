@@ -972,3 +972,21 @@ test "CGImage::create_rgba8_zero_copy does not raise objc2_gil_sources and handl
   img_dyn.release()
   assert_eq(@Objc2Runtime.gil_source_count(), gil_before)
 }
+
+///|
+test "cg_held_modifiers and CGImage::scaled_to_max_width" {
+  let _ = @CoreGraphics.cg_held_modifiers()
+  let px = Bytes::make(8 * 4 * 4, b'\xFF')
+  let img = need(
+    @CoreGraphics.CGImage::create_rgba8(8, 4, px),
+    "create 8x4 image",
+  )
+  let scaled = need(
+    img.raw().scaled_to_max_width(4),
+    "scaled_to_max_width(4)",
+  )
+  assert_eq(@CoreGraphics.cg_image_get_width(Some(scaled.raw())), 4UL)
+  assert_eq(@CoreGraphics.cg_image_get_height(Some(scaled.raw())), 2UL)
+  scaled.release()
+  img.release()
+}

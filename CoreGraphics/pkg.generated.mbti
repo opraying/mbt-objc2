@@ -1674,6 +1674,8 @@ pub fn cg_gradient_release(CGGradient?) -> Unit
 
 pub fn cg_gradient_retain(CGGradient?) -> CGGradient
 
+pub fn cg_held_modifiers() -> @Objc2Runtime.Bitflags[CGEventFlags]
+
 pub fn cg_image_calculate_content_average_light_level(CGImage?) -> Double raise @Objc2Runtime.CocoaError
 
 pub fn cg_image_calculate_content_average_light_level_available() -> Bool
@@ -1911,6 +1913,8 @@ pub fn cg_point_create_dictionary_representation(@CoreFoundation.CGPoint) -> @Ob
 pub fn cg_point_equal_to_point(@CoreFoundation.CGPoint, @CoreFoundation.CGPoint) -> Bool
 
 pub fn cg_point_make_with_dictionary_representation(@CoreFoundation.CFDictionary?) -> (Bool, @CoreFoundation.CGPoint)
+
+pub fn cg_post_key_combo(UInt16, @Objc2Runtime.Bitflags[CGEventFlags]) -> Bool
 
 pub fn cg_post_keyboard_event(UInt16, UInt16, Int32) -> Unit raise
 
@@ -4660,6 +4664,7 @@ pub fn CGImage::is_mask(Self) -> Bool
 pub fn CGImage::not_equal(Self, Self) -> Bool
 pub fn CGImage::pixel_format_info(Self) -> CGImagePixelFormatInfo
 pub fn CGImage::rendering_intent(Self) -> CGColorRenderingIntent
+pub fn CGImage::scaled_to_max_width(Self, Int32) -> @Objc2Runtime.CFRetained[Self]?
 pub fn CGImage::should_interpolate(Self) -> Bool
 pub fn CGImage::should_tone_map(Self) -> Bool raise @Objc2Runtime.CocoaError
 pub fn CGImage::to_rgba_bytes(Self, premultiplied? : Bool, srgb? : Bool) -> (Int32, Int32, Bytes)?

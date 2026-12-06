@@ -210,5 +210,11 @@ test "Accessibility trust, selected text, and editable focus helpers" {
   // Never prompt in automated tests; just verify GIL-safe calls do not crash.
   let _ = @ApplicationServices.ax_check_process_trusted(prompt=false)
   let _ = @ApplicationServices.ax_focused_selected_text(timeout_sec=0.05)
+  let _ = @ApplicationServices.ax_focused_selection_or_empty(timeout_sec=0.05)
   let _ = @ApplicationServices.ax_focused_element_is_editable(timeout_sec=0.05)
+  let rects = @ApplicationServices.ax_focused_selection_line_rects(
+    max_rects=16,
+    timeout_sec=0.05,
+  )
+  assert_true(rects.length() <= 16)
 }

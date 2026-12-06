@@ -392,9 +392,13 @@ pub fn ats_get_generation_available() -> Bool
 
 pub fn ax_check_process_trusted(prompt? : Bool) -> Bool
 
-pub fn ax_focused_element_is_editable(timeout_sec? : Double) -> Bool
+pub fn ax_focused_element_is_editable(pid? : Int32, timeout_sec? : Double) -> Bool
 
-pub fn ax_focused_selected_text(timeout_sec? : Double) -> String?
+pub fn ax_focused_selected_text(pid? : Int32, timeout_sec? : Double) -> String?
+
+pub fn ax_focused_selection_line_rects(pid? : Int32, max_rects? : Int32, timeout_sec? : Double) -> Array[@CoreFoundation.CGRect]
+
+pub fn ax_focused_selection_or_empty(pid? : Int32, timeout_sec? : Double) -> String?
 
 pub fn ax_is_process_trusted() -> Bool
 

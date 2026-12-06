@@ -452,3 +452,102 @@ pub fn CGImage::to_rgba_bytes_sized(
   }
   Some(bytes)
 }
+
+///|
+/// Read the combined session keyboard modifier flags
+/// (`CGEventSourceFlagsState(kCGEventSourceStateCombinedSessionState)`).
+pub fn cg_held_modifiers() -> @Objc2Runtime.Bitflags[CGEventFlags] {
+  let raw : UInt64 = try
+    cg_event_source_flags_state(CGEventSourceStateID::combined_session_state())
+  catch {
+    _ => 0UL
+  }
+  @Objc2Runtime.Bitflags::from_bits(raw.reinterpret_as_int64())
+}
+
+///|
+/// Synthesize a key-down followed by key-up `CGEvent` for `keycode` with
+/// modifier `flags` on `kCGAnnotatedSessionEventTap`. Returns `true` if both
+/// events were created and posted.
+pub fn cg_post_key_combo(
+  keycode : UInt16,
+  flags : @Objc2Runtime.Bitflags[CGEventFlags],
+) -> Bool {
+  let src_opt = try
+    cg_event_source_create(CGEventSourceStateID::combined_session_state())
+  catch {
+    _ => None
+  }
+  let raw_src : CGEventSource? = match src_opt {
+    Some(s) => Some(s.raw())
+    None => None
+  }
+  let mut posted = 0
+  for key_down in [true, false] {
+    let ev_opt = try
+      cg_event_create_keyboard_event(raw_src, keycode, key_down)
+    catch {
+      _ => None
+    }
+    match ev_opt {
+      Some(ev) => {
+        try {
+          cg_event_set_flags(Some(ev.raw()), flags)
+          cg_event_post(
+            CGEventTapLocation::annotated_session_event_tap(),
+            Some(ev.raw()),
+          )
+          posted += 1
+        } catch {
+          _ => ()
+        }
+        ev.release()
+      }
+      None => ()
+    }
+  }
+  match src_opt {
+    Some(s) => s.release()
+    None => ()
+  }
+  posted == 2
+}
+
+///|
+/// Downscale `self` with high-quality interpolation so its width does not
+/// exceed `max_width` pixels while preserving aspect ratio. Returns `None` if
+/// `max_width <= 0` or the image has zero dimensions.
+pub fn CGImage::scaled_to_max_width(
+  self : CGImage,
+  max_width : Int32,
+) -> @Objc2Runtime.CFRetained[CGImage]? {
+  let w = cg_image_get_width(Some(self)).to_int()
+  let h = cg_image_get_height(Some(self)).to_int()
+  if w <= 0 || h <= 0 || max_width <= 0 {
+    return None
+  }
+  let (tw, th) = if w <= max_width {
+    (w, h)
+  } else {
+    let nh = (h.to_double() * max_width.to_double() / w.to_double())
+      .round()
+      .to_int()
+    (max_width, if nh < 1 { 1 } else { nh })
+  }
+  match cg_bitmap_context_rgba8(tw, th) {
+    None => None
+    Some(ctx) =>
+      ctx.with_raw(fn(c) {
+        cg_context_set_interpolation_quality(
+          Some(c),
+          CGInterpolationQuality::high(),
+        )
+        cg_context_draw_image(
+          Some(c),
+          CGRect::new(0.0, 0.0, tw.to_double(), th.to_double()),
+          Some(self),
+        )
+        cg_bitmap_to_image(c)
+      })
+  }
+}
