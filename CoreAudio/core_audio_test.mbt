@@ -132,4 +132,50 @@ test "OC-08: AudioObjectPropertyAddress and on_audio_property_changed Subscripti
   sub.cancel()
   sub.cancel()
   assert_false(sub.is_active())
+
+  let main_sub = @CoreAudio.on_audio_property_changed(
+    @CoreAudio.K_AUDIO_OBJECT_SYSTEM_OBJECT,
+    addr,
+    fn(_addrs) { () },
+    on_main=true,
+  )
+  if @Objc2Runtime.target_os() is MacOS {
+    assert_true(main_sub.is_active())
+  }
+  main_sub.cancel()
+  assert_false(main_sub.is_active())
+}
+
+///|
+test "CoreAudio typed device enumeration and property queries" {
+  let ids = @CoreAudio.audio_device_ids()
+  // Even on headless runners ids may be empty, but queries on existing devices must succeed cleanly.
+  for id in ids {
+    assert_true(id != @CoreAudio.kAudioObjectUnknown)
+    let _ = @CoreAudio.audio_device_name(id)
+    let _ = @CoreAudio.audio_device_uid(id)
+    let _ = @CoreAudio.audio_device_transport_type(id)
+    assert_true(@CoreAudio.audio_device_channel_count(id, input=true) >= 0)
+    assert_true(@CoreAudio.audio_device_channel_count(id, input=false) >= 0)
+    let _ = @CoreAudio.audio_device_can_be_default(id, input=true)
+    let _ = @CoreAudio.audio_device_can_be_default(id, input=false)
+  }
+  // Invalid device ID must fail cleanly without crashing.
+  assert_eq(@CoreAudio.audio_device_name(@CoreAudio.kAudioObjectUnknown), None)
+  assert_eq(@CoreAudio.audio_device_uid(@CoreAudio.kAudioObjectUnknown), None)
+  assert_eq(
+    @CoreAudio.audio_device_channel_count(
+      @CoreAudio.kAudioObjectUnknown,
+      input=true,
+    ),
+    0,
+  )
+  assert_false(
+    @CoreAudio.audio_device_can_be_default(
+      @CoreAudio.kAudioObjectUnknown,
+      input=false,
+    ),
+  )
+  let _ = @CoreAudio.audio_default_input_device()
+  let _ = @CoreAudio.audio_default_output_device()
 }
