@@ -358,6 +358,8 @@ pub fn audio_set_default_output_device(UInt32) -> Bool
 
 pub fn audio_set_property_u32(UInt32, AudioObjectPropertyAddress, UInt32) -> Int32
 
+pub fn audio_set_property_u32_async(UInt32, AudioObjectPropertyAddress, UInt32) -> Unit
+
 pub fn audio_stream_add_property_listener(UInt32, UInt32, UInt32, @Objc2Runtime.Ptr, Bytes) -> Unit raise
 
 pub fn audio_stream_add_property_listener_available() -> Bool

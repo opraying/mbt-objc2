@@ -125,6 +125,15 @@ extern "C" fn objc2_ca_set_property_u32(
 ) -> Int32 = "objc2_ca_set_property_u32"
 
 ///|
+extern "C" fn objc2_ca_set_property_u32_async(
+  object_id : UInt32,
+  selector : UInt32,
+  scope : UInt32,
+  element : UInt32,
+  val : UInt32,
+) -> Unit = "objc2_ca_set_property_u32_async"
+
+///|
 extern "C" fn objc2_ca_get_property_u32_array(
   object_id : UInt32,
   selector : UInt32,
@@ -233,6 +242,25 @@ pub fn audio_set_property_u32(
   value : UInt32,
 ) -> Int32 {
   objc2_ca_set_property_u32(
+    object_id,
+    address.selector,
+    address.scope,
+    address.element,
+    value,
+  )
+}
+
+///|
+/// Enqueue a coalesced background `UInt32` CoreAudio HAL property write
+/// (`AudioObjectSetPropertyData`) on a dedicated serial GCD queue so slow USB
+/// hardware control transfers never block the main UI thread. Repeated writes
+/// to the same `(object_id, address)` coalesce in place to the latest value.
+pub fn audio_set_property_u32_async(
+  object_id : UInt32,
+  address : AudioObjectPropertyAddress,
+  value : UInt32,
+) -> Unit {
+  objc2_ca_set_property_u32_async(
     object_id,
     address.selector,
     address.scope,

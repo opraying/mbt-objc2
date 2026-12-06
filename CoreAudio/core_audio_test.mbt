@@ -179,3 +179,19 @@ test "CoreAudio typed device enumeration and property queries" {
   let _ = @CoreAudio.audio_default_input_device()
   let _ = @CoreAudio.audio_default_output_device()
 }
+
+///|
+test "CoreAudio coalesced async property write handles rapid bursts safely" {
+  let addr = @CoreAudio.AudioObjectPropertyAddress::new(
+    @CoreAudio.kAudioDevicePropertyVolumeScalar,
+    scope=@CoreAudio.kAudioObjectPropertyScopeInput,
+    element=1U,
+  )
+  for i in 0..<64 {
+    @CoreAudio.audio_set_property_u32_async(
+      @CoreAudio.kAudioObjectUnknown,
+      addr,
+      i.reinterpret_as_uint(),
+    )
+  }
+}

@@ -12,6 +12,7 @@
 #include <CoreAudio/CoreAudio.h>
 #include <CoreFoundation/CoreFoundation.h>
 #include <dispatch/dispatch.h>
+#include <os/lock.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -284,6 +285,102 @@ int32_t objc2_ca_set_property_u32(uint32_t object_id, uint32_t selector,
   return (int32_t)st;
 }
 
+#define OBJC2_CA_ASYNC_SLOTS 32
+
+typedef struct {
+  uint32_t object_id;
+  uint32_t selector;
+  uint32_t scope;
+  uint32_t element;
+  uint32_t val;
+  int occupied;
+} objc2_ca_async_slot_t;
+
+static os_unfair_lock g_ca_async_lock = OS_UNFAIR_LOCK_INIT;
+static objc2_ca_async_slot_t g_ca_async_slots[OBJC2_CA_ASYNC_SLOTS];
+static int g_ca_async_scheduled = 0;
+static dispatch_queue_t g_ca_async_queue = NULL;
+static dispatch_once_t g_ca_async_once = 0;
+
+static void objc2_ca_async_init_queue(void *ctx) {
+  (void)ctx;
+  dispatch_queue_attr_t attr = dispatch_queue_attr_make_with_qos_class(
+      DISPATCH_QUEUE_SERIAL, QOS_CLASS_USER_INTERACTIVE, 0);
+  g_ca_async_queue =
+      dispatch_queue_create("opraying.objc2.coreaudio.propwrite", attr);
+}
+
+static void objc2_ca_async_drain(void *ctx) {
+  (void)ctx;
+  for (;;) {
+    objc2_ca_async_slot_t job;
+    int found = 0;
+    os_unfair_lock_lock(&g_ca_async_lock);
+    for (int i = 0; i < OBJC2_CA_ASYNC_SLOTS; i++) {
+      if (g_ca_async_slots[i].occupied) {
+        job = g_ca_async_slots[i];
+        g_ca_async_slots[i].occupied = 0;
+        found = 1;
+        break;
+      }
+    }
+    if (!found) {
+      g_ca_async_scheduled = 0;
+      os_unfair_lock_unlock(&g_ca_async_lock);
+      return;
+    }
+    os_unfair_lock_unlock(&g_ca_async_lock);
+
+    AudioObjectPropertyAddress addr = {
+        .mSelector = (AudioObjectPropertySelector)job.selector,
+        .mScope = (AudioObjectPropertyScope)job.scope,
+        .mElement = (AudioObjectPropertyElement)job.element,
+    };
+    UInt32 v = (UInt32)job.val;
+    (void)AudioObjectSetPropertyData((AudioObjectID)job.object_id, &addr, 0,
+                                     NULL, (UInt32)sizeof(UInt32), &v);
+  }
+}
+
+MOONBIT_FFI_EXPORT
+void objc2_ca_set_property_u32_async(uint32_t object_id, uint32_t selector,
+                                     uint32_t scope, uint32_t element,
+                                     uint32_t val) {
+  dispatch_once_f(&g_ca_async_once, NULL, objc2_ca_async_init_queue);
+  int should_dispatch = 0;
+  os_unfair_lock_lock(&g_ca_async_lock);
+  int free_idx = -1;
+  int match_idx = -1;
+  for (int i = 0; i < OBJC2_CA_ASYNC_SLOTS; i++) {
+    if (g_ca_async_slots[i].occupied) {
+      if (g_ca_async_slots[i].object_id == object_id &&
+          g_ca_async_slots[i].selector == selector &&
+          g_ca_async_slots[i].scope == scope &&
+          g_ca_async_slots[i].element == element) {
+        match_idx = i;
+        break;
+      }
+    } else if (free_idx < 0) {
+      free_idx = i;
+    }
+  }
+  int idx = match_idx >= 0 ? match_idx : (free_idx >= 0 ? free_idx : 0);
+  g_ca_async_slots[idx].object_id = object_id;
+  g_ca_async_slots[idx].selector = selector;
+  g_ca_async_slots[idx].scope = scope;
+  g_ca_async_slots[idx].element = element;
+  g_ca_async_slots[idx].val = val;
+  g_ca_async_slots[idx].occupied = 1;
+  if (!g_ca_async_scheduled) {
+    g_ca_async_scheduled = 1;
+    should_dispatch = 1;
+  }
+  os_unfair_lock_unlock(&g_ca_async_lock);
+  if (should_dispatch && g_ca_async_queue != NULL) {
+    dispatch_async_f(g_ca_async_queue, NULL, objc2_ca_async_drain);
+  }
+}
+
 MOONBIT_FFI_EXPORT
 int32_t *objc2_ca_get_property_u32_array(uint32_t object_id,
                                                       uint32_t selector,
@@ -437,6 +534,17 @@ int32_t objc2_ca_set_property_u32(uint32_t object_id, uint32_t selector,
   (void)element;
   (void)val;
   return -1;
+}
+
+MOONBIT_FFI_EXPORT
+void objc2_ca_set_property_u32_async(uint32_t object_id, uint32_t selector,
+                                     uint32_t scope, uint32_t element,
+                                     uint32_t val) {
+  (void)object_id;
+  (void)selector;
+  (void)scope;
+  (void)element;
+  (void)val;
 }
 
 MOONBIT_FFI_EXPORT
