@@ -809,12 +809,29 @@ test "NSCursor helpers, CursorStyle, and NSView::set_cursor / clear_cursor" {
     @AppKit.NSCursor::from_style(style) == @AppKit.NSCursor::pointing_hand(),
   )
   assert_true(@AppKit.CursorStyle::IBeam != style)
+  assert_eq(@AppKit.CursorStyle::ZoomIn.to_string(), "ZoomIn")
+  assert_true(
+    @AppKit.NSCursor::from_style(@AppKit.CursorStyle::ZoomIn) ==
+    @AppKit.NSCursor::zoom_in(),
+  )
+  assert_eq(@AppKit.CursorStyle::ZoomOut.to_string(), "ZoomOut")
+  assert_true(
+    @AppKit.NSCursor::from_style(@AppKit.CursorStyle::ZoomOut) ==
+    @AppKit.NSCursor::zoom_out(),
+  )
+  assert_eq(@AppKit.CursorStyle::Invisible.to_string(), "Invisible")
+  assert_true(
+    @AppKit.NSCursor::from_style(@AppKit.CursorStyle::Invisible) ==
+    @AppKit.NSCursor::invisible(),
+  )
 
   let view = @AppKit.NSView::with_frame(
     @CoreFoundation.CGRect::new(0.0, 0.0, 120.0, 40.0),
   )
   view.set_cursor(@AppKit.NSCursor::pointing_hand())
   view.set_cursor_style(@AppKit.CursorStyle::IBeam)
+  view.set_cursor_style(@AppKit.CursorStyle::ZoomIn)
+  view.set_cursor_style(@AppKit.CursorStyle::Invisible)
   view.clear_cursor()
 }
 

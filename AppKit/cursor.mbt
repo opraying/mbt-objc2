@@ -16,6 +16,9 @@ pub(all) enum CursorStyle {
   OpenHand
   ClosedHand
   OperationNotAllowed
+  ZoomIn
+  ZoomOut
+  Invisible
 }
 
 ///|
@@ -36,6 +39,9 @@ pub impl Show for CursorStyle with fn output(self, logger) {
     OpenHand => "OpenHand"
     ClosedHand => "ClosedHand"
     OperationNotAllowed => "OperationNotAllowed"
+    ZoomIn => "ZoomIn"
+    ZoomOut => "ZoomOut"
+    Invisible => "Invisible"
   }
   logger.write_string(name)
 }
@@ -56,6 +62,9 @@ pub fn CursorStyle::to_nscursor(self : CursorStyle) -> NSCursor {
     OpenHand => NSCursor::open_hand_cursor()
     ClosedHand => NSCursor::closed_hand_cursor()
     OperationNotAllowed => NSCursor::operation_not_allowed_cursor()
+    ZoomIn => NSCursor::zoom_in()
+    ZoomOut => NSCursor::zoom_out()
+    Invisible => NSCursor::invisible()
   }
 }
 
