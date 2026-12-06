@@ -1,4 +1,6 @@
 ///|
+/// - **Overlay**: c-procedural
+///
 /// Handwritten ImageIO entry points. objc2 has no extra `src/*.rs`.
 /// Create / Copy functions follow CoreFoundation +1 ownership (`CFRetained`).
 
@@ -114,6 +116,58 @@ pub fn cg_image_encode_to_bytes(image : CGImage, uti : String) -> Bytes? {
       None
     }
   })
+}
+
+///|
+/// Encode `image` directly to `path` on disk using `CGImageDestinationCreateWithURL`
+/// for the given Uniform Type Identifier (default `"public.png"`).
+/// Returns `true` when the destination finalized successfully.
+pub fn cg_image_write_to_file(
+  image : CGImage,
+  path : String,
+  uti~ : String = "public.png",
+) -> Bool {
+  if @Objc2Runtime.cftype_is_null(image.as_cftype()) || path == "" || uti == "" {
+    return false
+  }
+  let path_cf = match @CoreFoundation.cfstring_from_string(path) {
+    Some(s) => s
+    None => return false
+  }
+  let uti_cf = match @CoreFoundation.cfstring_from_string(uti) {
+    Some(s) => s
+    None => return false
+  }
+  let url = match
+    path_cf.with_raw(fn(p) {
+      @CoreFoundation.cfurl_create_with_file_system_path(
+        p,
+        @CoreFoundation.CFURLPathStyle::k_cfurlposix_path_style(),
+        false,
+      )
+    }) {
+    Some(u) => u
+    None => return false
+  }
+  url.with_raw(fn(u) {
+    let dest = match
+      uti_cf.with_raw(fn(t) {
+        cg_image_destination_create_with_url(u, t, 1UL, None)
+      }) {
+      Some(d) => d
+      None => return false
+    }
+    dest.with_raw(fn(d) {
+      cg_image_destination_add_image(d, image, None)
+      cg_image_destination_finalize(d)
+    })
+  })
+}
+
+///|
+/// Write `image` to `path` as PNG (`"public.png"`).
+pub fn cg_image_write_png(image : CGImage, path : String) -> Bool {
+  cg_image_write_to_file(image, path, uti="public.png")
 }
 
 ///|

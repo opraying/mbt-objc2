@@ -269,6 +269,33 @@ pub fn NSEvent::on_local_events(
 }
 
 ///|
+/// Install a global `NSEvent` monitor (`+[NSEvent addGlobalMonitorForEventsMatchingMask:handler:]`)
+/// and return an idempotent `@Objc2Runtime.Subscription` whose `cancel()` calls `removeMonitor:`.
+pub fn NSEvent::on_global_events(
+  mask : @Objc2Runtime.Bitflags[NSEventMask],
+  handler : (NSEvent) -> Unit,
+) -> @Objc2Runtime.Subscription {
+  match NSEvent::add_global_monitor_for_events_matching_mask(mask, handler~) {
+    None => @Objc2Runtime.Subscription::empty()
+    Some(tok) => {
+      let slot : Ref[@Foundation.NSObject?] = { val: Some(tok), }
+      @Objc2Runtime.Subscription::with_active(
+        fn() {
+          match slot.val {
+            Some(t) => {
+              slot.val = None
+              NSEvent::remove_monitor(t)
+            }
+            None => ()
+          }
+        },
+        fn() { slot.val is Some(_) },
+      )
+    }
+  }
+}
+
+///|
 /// Attach an `NSTrackingArea` to `self` with a MoonBit-owned owner object
 /// handling `mouseMoved:`, `mouseEntered:`, `mouseExited:`, and `cursorUpdate:`.
 ///

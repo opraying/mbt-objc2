@@ -1850,3 +1850,103 @@ test "NSWindowDelegate::implement shares canonical class and preserves exact res
   assert_true(@AppKit.NSView::from_object(v1).is_flipped())
   assert_false(@AppKit.NSView::from_object(v2).is_flipped())
 }
+
+///|
+test "NSScreen display_id / screen_for_mouse, NSPanel::create_overlay, NSGraphicsContext::with_cg_context, NSEvent::on_global_events" {
+  ignore(@AppKit.ns_app())
+  assert_eq(@AppKit.NS_WINDOW_LEVEL_SCREEN_SAVER, 1000L)
+  match @AppKit.NSScreen::primary_screen() {
+    Some(scr) => {
+      assert_true(scr.display_id() is Some(_))
+      let f = scr.frame()
+      let mid = @CoreFoundation.CGPoint::new(
+        f.origin.x + f.size.width * 0.5,
+        f.origin.y + f.size.height * 0.5,
+      )
+      assert_true(@AppKit.NSScreen::screen_at_point(mid) is Some(_))
+      assert_true(@AppKit.NSScreen::screen_for_mouse() is Some(_))
+    }
+    None => ()
+  }
+
+  let frame = @CoreFoundation.CGRect::new(0.0, 0.0, 200.0, 100.0)
+  let overlay = @AppKit.NSPanel::create_overlay(
+    frame,
+    level=@AppKit.NS_WINDOW_LEVEL_SCREEN_SAVER,
+    key_behavior=@AppKit.OverlayKeyBehavior::KeyWhenInteractive,
+    ignores_mouse_events=true,
+  )
+  let win = overlay.as_nswindow()
+  assert_eq(win.level(), @AppKit.NS_WINDOW_LEVEL_SCREEN_SAVER)
+  assert_false(win.is_opaque())
+  assert_true(win.ignores_mouse_events())
+  assert_false(win.can_become_key_window())
+  assert_false(win.can_become_main_window())
+  win.set_ignores_mouse_events(false)
+  assert_true(win.can_become_key_window())
+  win.close()
+
+  let hud = @AppKit.NSPanel::create_overlay(
+    frame,
+    level=@AppKit.NS_WINDOW_LEVEL_SCREEN_SAVER + 1L,
+    key_behavior=@AppKit.OverlayKeyBehavior::NeverKey,
+    movable_by_background=true,
+  )
+  let hud_win = hud.as_nswindow()
+  assert_false(hud_win.can_become_key_window())
+  assert_false(hud_win.can_become_main_window())
+  assert_true(hud_win.is_movable_by_window_background())
+  let hud2 = @AppKit.NSPanel::create_overlay(
+    frame,
+    level=@AppKit.NS_WINDOW_LEVEL_SCREEN_SAVER + 1L,
+    key_behavior=@AppKit.OverlayKeyBehavior::NeverKey,
+  )
+  assert_eq(
+    need(@Objc2Runtime.object_class(hud.as_object()), "hud_cls").name_str(),
+    need(@Objc2Runtime.object_class(hud2.as_object()), "hud2_cls").name_str(),
+  )
+  hud2.as_nswindow().close()
+  hud_win.close()
+
+  let prev_ctx = @AppKit.NSGraphicsContext::current_context()
+  let bm = need(@CoreGraphics.cg_bitmap_context_rgba8(16, 16), "bitmap ctx")
+  let had_ctx = bm.with_raw(fn(raw_ctx) {
+    @AppKit.NSGraphicsContext::with_cg_context(raw_ctx, fn() {
+      @AppKit.NSGraphicsContext::current_context() is Some(_)
+    })
+  })
+  assert_true(had_ctx)
+  assert_true(@AppKit.NSGraphicsContext::current_context() == prev_ctx)
+  let caught = Ref(false)
+  let _ = bm.with_raw(fn(raw_ctx) {
+    @AppKit.NSGraphicsContext::with_cg_context(raw_ctx, fn() raise {
+      raise Failure::Failure("boom")
+    }) catch {
+      _ => caught.val = true
+    }
+  })
+  assert_true(caught.val)
+  assert_true(@AppKit.NSGraphicsContext::current_context() == prev_ctx)
+  bm.release()
+
+  let global_sub = @AppKit.NSEvent::on_global_events(
+    @AppKit.NSEventMask::flags_changed(),
+    fn(_ev) { () },
+  )
+  global_sub.cancel()
+  assert_false(global_sub.is_active())
+
+  // Regression test: self-disposing a Block inside its own invocation (e.g.
+  // NSTimer::invalidate inside the timer block) must not UAF/SIGSEGV on return.
+  let fired = Ref(0)
+  let timer = @Foundation.NSTimer::scheduled_timer_with_time_interval_repeats(
+    0.001,
+    false,
+    block=fn(t) {
+      fired.val = fired.val + 1
+      t.invalidate()
+    },
+  )
+  timer.fire()
+  assert_eq(fired.val, 1)
+}

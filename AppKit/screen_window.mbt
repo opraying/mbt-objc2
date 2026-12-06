@@ -29,6 +29,10 @@ pub const NS_WINDOW_LEVEL_STATUS : Int64 = 25L
 pub const NS_WINDOW_LEVEL_POP_UP_MENU : Int64 = 101L
 
 ///|
+/// `NSScreenSaverWindowLevel` (1000).
+pub const NS_WINDOW_LEVEL_SCREEN_SAVER : Int64 = 1000L
+
+///|
 /// Snapshot of an `NSScreen`'s bounds, work area, scale factor, and identity.
 #derive(Eq)
 pub(all) struct ScreenInfo {
@@ -75,6 +79,49 @@ pub fn NSScreen::all_screens() -> Array[NSScreen] {
 /// Return the primary display (`NSScreen.screens[0]`), if any display exists.
 pub fn NSScreen::primary_screen() -> NSScreen? {
   NSScreen::screens().get_as(0)
+}
+
+///|
+/// Return the `CGDirectDisplayID` (`NSScreenNumber`) backing `self`, if present
+/// in `self.device_description()`.
+pub fn NSScreen::display_id(self : NSScreen) -> UInt32? {
+  match self.device_description().get_str("NSScreenNumber") {
+    Some(obj) =>
+      match @Foundation.NSNumber::cast(obj) {
+        Some(num) => Some(num.unsigned_int_value())
+        None => None
+      }
+    None => None
+  }
+}
+
+///|
+/// Return the `NSScreen` whose global screen `frame` contains `point`.
+pub fn NSScreen::screen_at_point(point : @CoreFoundation.CGPoint) -> NSScreen? {
+  for sc in NSScreen::all_screens() {
+    let f = sc.frame()
+    if point.x >= f.origin.x &&
+      point.x < f.origin.x + f.size.width &&
+      point.y >= f.origin.y &&
+      point.y < f.origin.y + f.size.height {
+      return Some(sc)
+    }
+  }
+  None
+}
+
+///|
+/// Return the `NSScreen` containing the current mouse cursor (`NSEvent::mouse_location`),
+/// falling back to `NSScreen::main_screen()` and then `NSScreen::primary_screen()`.
+pub fn NSScreen::screen_for_mouse() -> NSScreen? {
+  match NSScreen::screen_at_point(NSEvent::mouse_location()) {
+    Some(sc) => Some(sc)
+    None =>
+      match NSScreen::main_screen() {
+        Some(sc) => Some(sc)
+        None => NSScreen::primary_screen()
+      }
+  }
 }
 
 ///|
@@ -376,4 +423,129 @@ pub fn NSApplication::all_windows(self : NSApplication) -> Array[NSWindow] {
     }
   }
   out
+}
+
+///|
+/// Controls whether a borderless overlay `NSPanel` created by
+/// `NSPanel::create_overlay` can become the key window.
+#derive(Eq, @debug.Debug)
+pub(all) enum OverlayKeyBehavior {
+  /// Never becomes key (`canBecomeKeyWindow == false`), ideal for HUDs & pills.
+  NeverKey
+  /// Becomes key only while accepting mouse events (`!ignoresMouseEvents`),
+  /// ideal for click-through screen overlays with interactive draw modes.
+  KeyWhenInteractive
+  /// Always accepts key focus (`canBecomeKeyWindow == true`), ideal for
+  /// borderless floating palettes and launchers.
+  AlwaysKey
+}
+
+///|
+pub extend OverlayKeyBehavior with Eq::{equal, not_equal}
+
+///|
+pub impl Show for OverlayKeyBehavior with fn output(self, logger) {
+  let name = match self {
+    NeverKey => "NeverKey"
+    KeyWhenInteractive => "KeyWhenInteractive"
+    AlwaysKey => "AlwaysKey"
+  }
+  logger.write_string(name)
+}
+
+///|
+pub extend OverlayKeyBehavior with Show::{output, to_string}
+
+///|
+fn overlay_panel_decl(behavior : OverlayKeyBehavior) -> @Objc2Runtime.ClassDecl {
+  let base = @Objc2Runtime.ClassDecl::deriving_anonymous(
+      NSPanel::static_class(),
+    )
+    |> NSWindow::on_can_become_main_window(fn(_me) { false })
+  match behavior {
+    NeverKey => base |> NSWindow::on_can_become_key_window(fn(_me) { false })
+    KeyWhenInteractive =>
+      base
+      |> NSWindow::on_can_become_key_window(fn(me) {
+        !me.ignores_mouse_events()
+      })
+    AlwaysKey => base |> NSWindow::on_can_become_key_window(fn(_me) { true })
+  }
+}
+
+///|
+/// Create a transparent, borderless, non-activating overlay `NSPanel` with
+/// GC-safe lifecycle (`releasedWhenClosed = false`, `hidesOnDeactivate = false`,
+/// `animationBehavior = None`), suitable for click-through overlays, HUD pills,
+/// and floating palettes across all Spaces and full-screen apps.
+pub fn NSPanel::create_overlay(
+  frame : @CoreFoundation.CGRect,
+  level~ : Int64 = NS_WINDOW_LEVEL_FLOATING,
+  key_behavior~ : OverlayKeyBehavior = KeyWhenInteractive,
+  ignores_mouse_events~ : Bool = false,
+  movable_by_background~ : Bool = false,
+  all_spaces~ : Bool = true,
+  has_shadow~ : Bool = false,
+) -> NSPanel {
+  let style_mask = NSWindowStyleMask::borderless() |
+    NSWindowStyleMask::nonactivating_panel()
+  let decl = overlay_panel_decl(key_behavior)
+  let panel = match
+    decl.instance_with(fn(o) {
+      Some(
+        NSPanel::from_object(o)
+        .init_with_content_rect_style_mask_backing_defer(
+          frame,
+          style_mask,
+          NSBackingStoreType::buffered(),
+          false,
+        )
+        .as_object(),
+      )
+    }) {
+    Some(obj) => NSPanel::from_object(obj)
+    None =>
+      NSPanel::alloc().init_with_content_rect_style_mask_backing_defer(
+        frame,
+        style_mask,
+        NSBackingStoreType::buffered(),
+        false,
+      )
+  }
+  let win = panel.as_nswindow()
+  win.set_level(level)
+  if all_spaces {
+    win.set_collection_behavior(
+      NSWindowCollectionBehavior::can_join_all_spaces() |
+      NSWindowCollectionBehavior::full_screen_auxiliary(),
+    )
+  }
+  win.set_opaque(false)
+  win.set_background_color(NSColor::clear_color())
+  win.set_has_shadow(has_shadow)
+  win.set_hides_on_deactivate(false)
+  win.set_released_when_closed(false)
+  win.set_animation_behavior(NSWindowAnimationBehavior::none())
+  win.set_ignores_mouse_events(ignores_mouse_events)
+  win.set_movable_by_window_background(movable_by_background)
+  panel
+}
+
+///|
+/// Execute `f()` with `ctx` installed as the current `NSGraphicsContext`
+/// (for offscreen `NSString`/`NSBezierPath` drawing into a `CGBitmapContext`),
+/// always restoring the previous graphics state via `defer`.
+pub fn[R] NSGraphicsContext::with_cg_context(
+  ctx : @CoreGraphics.CGContext,
+  flipped~ : Bool = false,
+  f : () -> R raise?,
+) -> R raise? {
+  let ns_ctx = NSGraphicsContext::graphics_context_with_cg_context(
+    ctx,
+    flipped~,
+  )
+  NSGraphicsContext::save_graphics_state_cls()
+  defer NSGraphicsContext::restore_graphics_state_cls()
+  NSGraphicsContext::set_current_context(Some(ns_ctx))
+  f()
 }

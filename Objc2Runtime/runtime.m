@@ -2160,31 +2160,33 @@ static inline void objc2_bg_leave(int on_main) { (void)on_main; }
 
 static void objc2_block_invoke_void(struct objc2_mbt_block *block) {
   OBJC2_GIL_HOLD_SCOPE;
-  if (block == NULL || block->call == NULL || objc2_blk_closure(block) == NULL) {
+  void *closure = block != NULL ? objc2_blk_closure(block) : NULL;
+  if (block == NULL || block->call == NULL || closure == NULL) {
     return;
   }
   @autoreleasepool {
     int on_main = (pthread_main_np() != 0);
     objc2_bg_enter(on_main);
-    moonbit_incref(objc2_blk_closure(block));
-    ((void (*)(void *))block->call)(objc2_blk_closure(block));
-    moonbit_decref(objc2_blk_closure(block));
+    moonbit_incref(closure);
+    ((void (*)(void *))block->call)(closure);
+    moonbit_decref(closure);
     objc2_bg_leave(on_main);
   }
 }
 
 static void objc2_block_invoke_id(struct objc2_mbt_block *block, id arg) {
   OBJC2_GIL_HOLD_SCOPE;
-  if (block == NULL || block->call == NULL || objc2_blk_closure(block) == NULL) {
+  void *closure = block != NULL ? objc2_blk_closure(block) : NULL;
+  if (block == NULL || block->call == NULL || closure == NULL) {
     return;
   }
   @autoreleasepool {
     int on_main = (pthread_main_np() != 0);
     objc2_bg_enter(on_main);
     void *wrapped = objc2_wrap_returned(arg, OBJC2_FAMILY_OTHER);
-    moonbit_incref(objc2_blk_closure(block));
-    ((void (*)(void *, void *))block->call)(objc2_blk_closure(block), wrapped);
-    moonbit_decref(objc2_blk_closure(block));
+    moonbit_incref(closure);
+    ((void (*)(void *, void *))block->call)(closure, wrapped);
+    moonbit_decref(closure);
     objc2_bg_leave(on_main);
   }
 }
@@ -2222,17 +2224,18 @@ static void objc2_block_invoke_id_idx_stop(struct objc2_mbt_block *block,
   OBJC2_GIL_HOLD_SCOPE;
   int32_t should_stop;
   void *wrapped;
-  if (block == NULL || block->call == NULL || objc2_blk_closure(block) == NULL) {
+  void *closure = block != NULL ? objc2_blk_closure(block) : NULL;
+  if (block == NULL || block->call == NULL || closure == NULL) {
     return;
   }
   @autoreleasepool {
     int on_main = (pthread_main_np() != 0);
     objc2_bg_enter(on_main);
     wrapped = objc2_wrap_returned(arg, OBJC2_FAMILY_OTHER);
-    moonbit_incref(objc2_blk_closure(block));
+    moonbit_incref(closure);
     should_stop = ((int32_t (*)(void *, void *, int64_t))block->call)(
-        objc2_blk_closure(block), wrapped, (int64_t)idx);
-    moonbit_decref(objc2_blk_closure(block));
+        closure, wrapped, (int64_t)idx);
+    moonbit_decref(closure);
     objc2_bg_leave(on_main);
     if (should_stop && stop != NULL) {
       *stop = 1;
@@ -2250,7 +2253,8 @@ void *objc2_block_id_idx_stop(int32_t (*invoke)(void *, void *, int64_t),
 static void objc2_block_invoke_id_id(struct objc2_mbt_block *block, id a,
                                      id b) {
   OBJC2_GIL_HOLD_SCOPE;
-  if (block == NULL || block->call == NULL || objc2_blk_closure(block) == NULL) {
+  void *closure = block != NULL ? objc2_blk_closure(block) : NULL;
+  if (block == NULL || block->call == NULL || closure == NULL) {
     return;
   }
   @autoreleasepool {
@@ -2258,9 +2262,9 @@ static void objc2_block_invoke_id_id(struct objc2_mbt_block *block, id a,
     objc2_bg_enter(on_main);
     void *wa = objc2_wrap_returned(a, OBJC2_FAMILY_OTHER);
     void *wb = objc2_wrap_returned(b, OBJC2_FAMILY_OTHER);
-    moonbit_incref(objc2_blk_closure(block));
-    ((void (*)(void *, void *, void *))block->call)(objc2_blk_closure(block), wa, wb);
-    moonbit_decref(objc2_blk_closure(block));
+    moonbit_incref(closure);
+    ((void (*)(void *, void *, void *))block->call)(closure, wa, wb);
+    moonbit_decref(closure);
     objc2_bg_leave(on_main);
   }
 }
@@ -2273,17 +2277,17 @@ void *objc2_block_id_id(void (*invoke)(void *, void *, void *), void *closure) {
 static void objc2_block_invoke_bool_id(struct objc2_mbt_block *block, BOOL ok,
                                        id err) {
   OBJC2_GIL_HOLD_SCOPE;
-  if (block == NULL || block->call == NULL || objc2_blk_closure(block) == NULL) {
+  void *closure = block != NULL ? objc2_blk_closure(block) : NULL;
+  if (block == NULL || block->call == NULL || closure == NULL) {
     return;
   }
   @autoreleasepool {
     int on_main = (pthread_main_np() != 0);
     objc2_bg_enter(on_main);
     void *werr = objc2_wrap_returned(err, OBJC2_FAMILY_OTHER);
-    moonbit_incref(objc2_blk_closure(block));
-    ((void (*)(void *, int32_t, void *))block->call)(objc2_blk_closure(block), ok ? 1 : 0,
-                                                     werr);
-    moonbit_decref(objc2_blk_closure(block));
+    moonbit_incref(closure);
+    ((void (*)(void *, int32_t, void *))block->call)(closure, ok ? 1 : 0, werr);
+    moonbit_decref(closure);
     objc2_bg_leave(on_main);
   }
 }
@@ -2300,17 +2304,17 @@ void *objc2_block_bool_id(void (*invoke)(void *, int32_t, void *),
 static void objc2_block_invoke_i64_id(struct objc2_mbt_block *block,
                                       NSInteger v, id obj) {
   OBJC2_GIL_HOLD_SCOPE;
-  if (block == NULL || block->call == NULL || objc2_blk_closure(block) == NULL) {
+  void *closure = block != NULL ? objc2_blk_closure(block) : NULL;
+  if (block == NULL || block->call == NULL || closure == NULL) {
     return;
   }
   @autoreleasepool {
     int on_main = (pthread_main_np() != 0);
     objc2_bg_enter(on_main);
     void *wobj = objc2_wrap_returned(obj, OBJC2_FAMILY_OTHER);
-    moonbit_incref(objc2_blk_closure(block));
-    ((void (*)(void *, int64_t, void *))block->call)(objc2_blk_closure(block),
-                                                     (int64_t)v, wobj);
-    moonbit_decref(objc2_blk_closure(block));
+    moonbit_incref(closure);
+    ((void (*)(void *, int64_t, void *))block->call)(closure, (int64_t)v, wobj);
+    moonbit_decref(closure);
     objc2_bg_leave(on_main);
   }
 }
@@ -2533,9 +2537,10 @@ void *objc2_block_id_id_stop(int32_t (*invoke)(void *, void *, void *),
  * (any thread). Object returns follow Block convention (+0): the result is
  * retained inside the pool and autoreleased into the caller's pool. */
 
-#define OBJC2_MBT_INVOKE_PROLOGUE(zero)                                       \
+#define OBJC2_MBT_INVOKE_PROLOGUE(zero)                                        \
   OBJC2_GIL_HOLD_SCOPE;                                                        \
-  if (block == NULL || block->call == NULL || objc2_blk_closure(block) == NULL) {        \
+  void *objc2_closure = block != NULL ? objc2_blk_closure(block) : NULL;       \
+  if (block == NULL || block->call == NULL || objc2_closure == NULL) {         \
     return zero;                                                               \
   }
 
@@ -2567,27 +2572,27 @@ void objc2_block_closure_decref(void *closure) { moonbit_decref(closure); }
 static void objc2_block_invoke_f64(struct objc2_mbt_block *block, double v) {
   OBJC2_MBT_INVOKE_PROLOGUE()
   @autoreleasepool {
-    moonbit_incref(objc2_blk_closure(block));
-    ((void (*)(void *, double))block->call)(objc2_blk_closure(block), v);
-    moonbit_decref(objc2_blk_closure(block));
+    moonbit_incref(objc2_closure);
+    ((void (*)(void *, double))block->call)(objc2_closure, v);
+    moonbit_decref(objc2_closure);
   }
 }
 
 static void objc2_block_invoke_i32(struct objc2_mbt_block *block, int32_t v) {
   OBJC2_MBT_INVOKE_PROLOGUE()
   @autoreleasepool {
-    moonbit_incref(objc2_blk_closure(block));
-    ((void (*)(void *, int32_t))block->call)(objc2_blk_closure(block), v);
-    moonbit_decref(objc2_blk_closure(block));
+    moonbit_incref(objc2_closure);
+    ((void (*)(void *, int32_t))block->call)(objc2_closure, v);
+    moonbit_decref(objc2_closure);
   }
 }
 
 static void objc2_block_invoke_u32(struct objc2_mbt_block *block, uint32_t v) {
   OBJC2_MBT_INVOKE_PROLOGUE()
   @autoreleasepool {
-    moonbit_incref(objc2_blk_closure(block));
-    ((void (*)(void *, uint32_t))block->call)(objc2_blk_closure(block), v);
-    moonbit_decref(objc2_blk_closure(block));
+    moonbit_incref(objc2_closure);
+    ((void (*)(void *, uint32_t))block->call)(objc2_closure, v);
+    moonbit_decref(objc2_closure);
   }
 }
 
@@ -2596,9 +2601,9 @@ static void objc2_block_invoke_id_f64(struct objc2_mbt_block *block, id arg,
   OBJC2_MBT_INVOKE_PROLOGUE()
   @autoreleasepool {
     void *w = objc2_wrap_returned(arg, OBJC2_FAMILY_OTHER);
-    moonbit_incref(objc2_blk_closure(block));
-    ((void (*)(void *, void *, double))block->call)(objc2_blk_closure(block), w, v);
-    moonbit_decref(objc2_blk_closure(block));
+    moonbit_incref(objc2_closure);
+    ((void (*)(void *, void *, double))block->call)(objc2_closure, w, v);
+    moonbit_decref(objc2_closure);
   }
 }
 
@@ -2606,9 +2611,9 @@ static id objc2_block_invoke_ret_id(struct objc2_mbt_block *block) {
   OBJC2_MBT_INVOKE_PROLOGUE(nil)
   id result = nil;
   @autoreleasepool {
-    moonbit_incref(objc2_blk_closure(block));
-    void *r = ((void *(*)(void *))block->call)(objc2_blk_closure(block));
-    moonbit_decref(objc2_blk_closure(block));
+    moonbit_incref(objc2_closure);
+    void *r = ((void *(*)(void *))block->call)(objc2_closure);
+    moonbit_decref(objc2_closure);
     result = objc2_block_take_mbt_result(r);
   }
   return [result autorelease];
@@ -2619,9 +2624,9 @@ static id objc2_block_invoke_id_ret_id(struct objc2_mbt_block *block, id arg) {
   id result = nil;
   @autoreleasepool {
     void *w = objc2_wrap_returned(arg, OBJC2_FAMILY_OTHER);
-    moonbit_incref(objc2_blk_closure(block));
-    void *r = ((void *(*)(void *, void *))block->call)(objc2_blk_closure(block), w);
-    moonbit_decref(objc2_blk_closure(block));
+    moonbit_incref(objc2_closure);
+    void *r = ((void *(*)(void *, void *))block->call)(objc2_closure, w);
+    moonbit_decref(objc2_closure);
     result = objc2_block_take_mbt_result(r);
   }
   return [result autorelease];
@@ -2632,9 +2637,9 @@ static id objc2_block_invoke_f64_ret_id(struct objc2_mbt_block *block,
   OBJC2_MBT_INVOKE_PROLOGUE(nil)
   id result = nil;
   @autoreleasepool {
-    moonbit_incref(objc2_blk_closure(block));
-    void *r = ((void *(*)(void *, double))block->call)(objc2_blk_closure(block), v);
-    moonbit_decref(objc2_blk_closure(block));
+    moonbit_incref(objc2_closure);
+    void *r = ((void *(*)(void *, double))block->call)(objc2_closure, v);
+    moonbit_decref(objc2_closure);
     result = objc2_block_take_mbt_result(r);
   }
   return [result autorelease];
@@ -2645,10 +2650,10 @@ static id objc2_block_invoke_i64_ret_id(struct objc2_mbt_block *block,
   OBJC2_MBT_INVOKE_PROLOGUE(nil)
   id result = nil;
   @autoreleasepool {
-    moonbit_incref(objc2_blk_closure(block));
-    void *r = ((void *(*)(void *, int64_t))block->call)(objc2_blk_closure(block),
+    moonbit_incref(objc2_closure);
+    void *r = ((void *(*)(void *, int64_t))block->call)(objc2_closure,
                                                         (int64_t)v);
-    moonbit_decref(objc2_blk_closure(block));
+    moonbit_decref(objc2_closure);
     result = objc2_block_take_mbt_result(r);
   }
   return [result autorelease];
@@ -2658,9 +2663,9 @@ static BOOL objc2_block_invoke_ret_bool(struct objc2_mbt_block *block) {
   OBJC2_MBT_INVOKE_PROLOGUE(NO)
   int32_t r;
   @autoreleasepool {
-    moonbit_incref(objc2_blk_closure(block));
-    r = ((int32_t (*)(void *))block->call)(objc2_blk_closure(block));
-    moonbit_decref(objc2_blk_closure(block));
+    moonbit_incref(objc2_closure);
+    r = ((int32_t (*)(void *))block->call)(objc2_closure);
+    moonbit_decref(objc2_closure);
   }
   return r ? YES : NO;
 }
@@ -2669,9 +2674,9 @@ static NSInteger objc2_block_invoke_ret_i64(struct objc2_mbt_block *block) {
   OBJC2_MBT_INVOKE_PROLOGUE(0)
   int64_t r;
   @autoreleasepool {
-    moonbit_incref(objc2_blk_closure(block));
-    r = ((int64_t (*)(void *))block->call)(objc2_blk_closure(block));
-    moonbit_decref(objc2_blk_closure(block));
+    moonbit_incref(objc2_closure);
+    r = ((int64_t (*)(void *))block->call)(objc2_closure);
+    moonbit_decref(objc2_closure);
   }
   return (NSInteger)r;
 }
@@ -2682,9 +2687,9 @@ static NSInteger objc2_block_invoke_id_ret_i64(struct objc2_mbt_block *block,
   int64_t r;
   @autoreleasepool {
     void *w = objc2_wrap_returned(arg, OBJC2_FAMILY_OTHER);
-    moonbit_incref(objc2_blk_closure(block));
-    r = ((int64_t (*)(void *, void *))block->call)(objc2_blk_closure(block), w);
-    moonbit_decref(objc2_blk_closure(block));
+    moonbit_incref(objc2_closure);
+    r = ((int64_t (*)(void *, void *))block->call)(objc2_closure, w);
+    moonbit_decref(objc2_closure);
   }
   return (NSInteger)r;
 }
@@ -2693,9 +2698,9 @@ static double objc2_block_invoke_ret_f64(struct objc2_mbt_block *block) {
   OBJC2_MBT_INVOKE_PROLOGUE(0.0)
   double r;
   @autoreleasepool {
-    moonbit_incref(objc2_blk_closure(block));
-    r = ((double (*)(void *))block->call)(objc2_blk_closure(block));
-    moonbit_decref(objc2_blk_closure(block));
+    moonbit_incref(objc2_closure);
+    r = ((double (*)(void *))block->call)(objc2_closure);
+    moonbit_decref(objc2_closure);
   }
   return r;
 }
@@ -2706,9 +2711,9 @@ static double objc2_block_invoke_id_ret_f64(struct objc2_mbt_block *block,
   double r;
   @autoreleasepool {
     void *w = objc2_wrap_returned(arg, OBJC2_FAMILY_OTHER);
-    moonbit_incref(objc2_blk_closure(block));
-    r = ((double (*)(void *, void *))block->call)(objc2_blk_closure(block), w);
-    moonbit_decref(objc2_blk_closure(block));
+    moonbit_incref(objc2_closure);
+    r = ((double (*)(void *, void *))block->call)(objc2_closure, w);
+    moonbit_decref(objc2_closure);
   }
   return r;
 }
@@ -2718,9 +2723,9 @@ static double objc2_block_invoke_f64_ret_f64(struct objc2_mbt_block *block,
   OBJC2_MBT_INVOKE_PROLOGUE(0.0)
   double r;
   @autoreleasepool {
-    moonbit_incref(objc2_blk_closure(block));
-    r = ((double (*)(void *, double))block->call)(objc2_blk_closure(block), v);
-    moonbit_decref(objc2_blk_closure(block));
+    moonbit_incref(objc2_closure);
+    r = ((double (*)(void *, double))block->call)(objc2_closure, v);
+    moonbit_decref(objc2_closure);
   }
   return r;
 }

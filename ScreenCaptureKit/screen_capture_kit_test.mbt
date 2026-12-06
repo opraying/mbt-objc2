@@ -139,3 +139,35 @@ test "ScreenCaptureKit constants" {
     8L,
   )
 }
+
+///|
+test "sc_display_capture_config sets dimensions, cursor, and resolution" {
+  let cfg = @ScreenCaptureKit.sc_display_capture_config(
+    1920,
+    1080,
+    shows_cursor=true,
+    best_resolution=true,
+  )
+  assert_eq(cfg.width(), 1920UL)
+  assert_eq(cfg.height(), 1080UL)
+  assert_true(cfg.shows_cursor())
+  if @ScreenCaptureKit.SCStreamConfiguration::set_capture_resolution_available() {
+    assert_eq(
+      cfg.capture_resolution(),
+      @ScreenCaptureKit.SCCaptureResolutionType::best(),
+    )
+  }
+  let auto_cfg = @ScreenCaptureKit.sc_display_capture_config(
+    0,
+    -1,
+    shows_cursor=false,
+    best_resolution=false,
+  )
+  assert_false(auto_cfg.shows_cursor())
+  if @ScreenCaptureKit.SCStreamConfiguration::set_capture_resolution_available() {
+    assert_eq(
+      auto_cfg.capture_resolution(),
+      @ScreenCaptureKit.SCCaptureResolutionType::automatic(),
+    )
+  }
+}

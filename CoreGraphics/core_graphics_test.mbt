@@ -981,12 +981,74 @@ test "cg_held_modifiers and CGImage::scaled_to_max_width" {
     @CoreGraphics.CGImage::create_rgba8(8, 4, px),
     "create 8x4 image",
   )
-  let scaled = need(
-    img.raw().scaled_to_max_width(4),
-    "scaled_to_max_width(4)",
-  )
+  let scaled = need(img.raw().scaled_to_max_width(4), "scaled_to_max_width(4)")
   assert_eq(@CoreGraphics.cg_image_get_width(Some(scaled.raw())), 4UL)
   assert_eq(@CoreGraphics.cg_image_get_height(Some(scaled.raw())), 2UL)
+  assert_eq(img.raw().size(), (8, 4))
+  assert_eq(scaled.raw().size(), (4, 2))
   scaled.release()
   img.release()
+
+  let pill = need(
+    @CoreGraphics.cg_path_with_rounded_rect(
+      @CoreGraphics.CGRect::new(0.0, 0.0, 100.0, 40.0),
+      20.0,
+      20.0,
+    ),
+    "rounded rect path",
+  )
+  assert_false(@CoreGraphics.cg_path_is_empty(Some(pill.raw())))
+  let bbox = @CoreGraphics.cg_path_get_bounding_box(Some(pill.raw()))
+  assert_eq(bbox.size.width, 100.0)
+  assert_eq(bbox.size.height, 40.0)
+  pill.release()
+
+  // Oversized radii must clamp cleanly rather than aborting inside CoreGraphics.
+  let clamped = need(
+    @CoreGraphics.cg_path_with_rounded_rect(
+      @CoreGraphics.CGRect::new(0.0, 0.0, 20.0, 10.0),
+      999.0,
+      999.0,
+    ),
+    "clamped rounded rect",
+  )
+  assert_false(@CoreGraphics.cg_path_is_empty(Some(clamped.raw())))
+  clamped.release()
+
+  assert_true(
+    @CoreGraphics.cg_path_with_rounded_rect(
+      @CoreGraphics.CGRect::new(0.0, 0.0, -5.0, 10.0),
+      2.0,
+      2.0,
+    )
+    is None,
+  )
+  let nan = 0.0 / 0.0
+  let inf = 1.0 / 0.0
+  assert_true(
+    @CoreGraphics.cg_path_with_rounded_rect(
+      @CoreGraphics.CGRect::new(0.0, 0.0, nan, 10.0),
+      2.0,
+      2.0,
+    )
+    is None,
+  )
+  assert_true(
+    @CoreGraphics.cg_path_with_rounded_rect(
+      @CoreGraphics.CGRect::new(0.0, 0.0, inf, 10.0),
+      2.0,
+      2.0,
+    )
+    is None,
+  )
+  let nan_radius = need(
+    @CoreGraphics.cg_path_with_rounded_rect(
+      @CoreGraphics.CGRect::new(0.0, 0.0, 20.0, 10.0),
+      nan,
+      inf,
+    ),
+    "nan/inf radii clamp safely",
+  )
+  assert_false(@CoreGraphics.cg_path_is_empty(Some(nan_radius.raw())))
+  nan_radius.release()
 }

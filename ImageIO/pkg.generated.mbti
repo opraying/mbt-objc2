@@ -199,6 +199,10 @@ pub fn[S : @CoreFoundation.AsCFData] cg_image_source_update_data(CGImageSource, 
 
 pub fn cg_image_source_update_data_provider(CGImageSource, @CoreGraphics.CGDataProvider, Bool) -> Unit
 
+pub fn cg_image_write_png(@CoreGraphics.CGImage, String) -> Bool
+
+pub fn cg_image_write_to_file(@CoreGraphics.CGImage, String, uti? : String) -> Bool
+
 pub let kCGImageAnimationStatus_AllocationFailure : Int32
 
 pub let kCGImageAnimationStatus_CorruptInputImage : Int32

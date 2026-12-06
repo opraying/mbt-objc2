@@ -252,3 +252,39 @@ pub fn CALayer::remove_all_sublayers(self : CALayer) -> Unit {
 pub fn CALayer::hit_test_xy(self : CALayer, x : Double, y : Double) -> CALayer? {
   self.hit_test(@CoreFoundation.CGPoint::new(x, y))
 }
+
+///|
+/// Set `self.colors` from sRGB `(r, g, b, a)` stops in `[0.0, 1.0]`, bridging
+/// each `CGColor` safely into an `NSArray`.
+pub fn CAGradientLayer::set_colors_rgba(
+  self : CAGradientLayer,
+  stops : ArrayView[(Double, Double, Double, Double)],
+) -> Unit {
+  let objs : Array[@Foundation.NSObject] = Array(capacity=stops.length())
+  for stop in stops {
+    let (r, g, b, a) = stop
+    match @CoreGraphics.cg_color_srgb(r, g, b, a) {
+      Some(c) =>
+        match c.with_raw(fn(raw) { @Objc2Runtime.bridge_from_cf(raw) }) {
+          Some(obj) => objs.push(obj)
+          None => ()
+        }
+      None => ()
+    }
+  }
+  let arr = @Foundation.NSArrayOf::from_array(objs[:])
+  self.set_colors(Some(arr.as_nsarray()))
+}
+
+///|
+/// Set `self.locations` from floating-point stop positions (`ArrayView[Double]`).
+pub fn CAGradientLayer::set_location_stops(
+  self : CAGradientLayer,
+  locations : ArrayView[Double],
+) -> Unit {
+  let nums : Array[@Foundation.NSNumber] = Array(capacity=locations.length())
+  for loc in locations {
+    nums.push(@Foundation.NSNumber::number_with_double(loc))
+  }
+  self.set_locations(Some(@Foundation.NSArrayOf::from_array(nums[:])))
+}

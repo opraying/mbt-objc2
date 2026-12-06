@@ -208,3 +208,51 @@ test "cg_image_source_create_thumbnail, decode_rgba, orientation, and frame_dela
   assert_true(@ImageIO.cg_image_source_decode_rgba(b"") is None)
   assert_true(@ImageIO.cg_image_source_decode_rgba(b"not-an-image") is None)
 }
+
+///|
+#borrow(path)
+extern "C" fn test_unlink(path : Bytes) -> Int32 = "unlink"
+
+///|
+test "cg_image_write_png and cg_image_write_to_file round-trip" {
+  let src = need(@ImageIO.cg_image_source_from_bytes(png_1x1()), "src")
+  let img = need(@ImageIO.cg_image_source_image_at(src.raw(), 0UL), "img")
+  assert_false(@ImageIO.cg_image_write_png(img.raw(), ""))
+  assert_false(@ImageIO.cg_image_write_to_file(img.raw(), "/tmp/a.png", uti=""))
+
+  let out_path = "/tmp/objc2_imageio_write_test.png"
+  assert_true(@ImageIO.cg_image_write_png(img.raw(), out_path))
+  defer ignore(test_unlink(b"/tmp/objc2_imageio_write_test.png\x00"))
+
+  let path_cf = need(@CoreFoundation.cfstring_from_string(out_path), "path cf")
+  let url = need(
+    path_cf.with_raw(fn(p) {
+      @CoreFoundation.cfurl_create_with_file_system_path(
+        p,
+        @CoreFoundation.CFURLPathStyle::k_cfurlposix_path_style(),
+        false,
+      )
+    }),
+    "file url",
+  )
+  let read_src = need(
+    url.with_raw(fn(u) { @ImageIO.cg_image_source_create_with_url(u, None) }),
+    "read back source",
+  )
+  assert_eq(
+    need(@ImageIO.cg_image_source_type_str(read_src.raw()), "uti"),
+    "public.png",
+  )
+  assert_eq(
+    need(
+      @ImageIO.cg_image_source_pixel_dimensions_at(read_src.raw(), 0UL),
+      "dims",
+    ),
+    (1L, 1L),
+  )
+  read_src.release()
+  url.release()
+  path_cf.release()
+  img.release()
+  src.release()
+}

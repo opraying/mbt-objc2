@@ -135,6 +135,10 @@ pub const SCStreamTypeDisplay : Int64 = 1
 
 pub const SCStreamTypeWindow : Int64 = 0
 
+pub fn sc_capture_display_image(display_id? : UInt32, width? : Int32, height? : Int32, exclude_current_process? : Bool, exclude_pids? : ArrayView[Int32], shows_cursor? : Bool, (@Objc2Runtime.CFRetained[@CoreGraphics.CGImage]?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+
+pub fn sc_display_capture_config(Int32, Int32, shows_cursor? : Bool, best_resolution? : Bool) -> SCStreamConfiguration raise @Objc2Runtime.CocoaError
+
 pub fn sc_stream_error_domain() -> String?
 
 pub fn sc_stream_frame_info_bounding_rect() -> String?

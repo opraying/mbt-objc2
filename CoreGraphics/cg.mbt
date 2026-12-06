@@ -117,6 +117,53 @@ pub fn cg_path_with_rect(rect : CGRect) -> @Objc2Runtime.CFRetained[CGPath]? {
 }
 
 ///|
+/// GC-managed `CFRetained[CGPath]` for a rounded rectangle
+/// (`CGPathCreateWithRoundedRect`, `transform` NULL).
+///
+/// Clamps `corner_width` and `corner_height` into `[0.0, rect.size / 2.0]` so
+/// oversized radii never trigger CoreGraphics's abort assertion. Returns `None`
+/// for negative rectangle dimensions.
+pub fn cg_path_with_rounded_rect(
+  rect : CGRect,
+  corner_width : Double,
+  corner_height : Double,
+) -> @Objc2Runtime.CFRetained[CGPath]? {
+  let x = rect.origin.x
+  let y = rect.origin.y
+  let w = rect.size.width
+  let h = rect.size.height
+  if x.is_nan() ||
+    x.is_inf() ||
+    y.is_nan() ||
+    y.is_inf() ||
+    w.is_nan() ||
+    w.is_inf() ||
+    h.is_nan() ||
+    h.is_inf() ||
+    w < 0.0 ||
+    h < 0.0 {
+    return None
+  }
+  let max_cw = w * 0.5
+  let max_ch = h * 0.5
+  let cw = if !(corner_width > 0.0) {
+    0.0
+  } else if corner_width > max_cw {
+    max_cw
+  } else {
+    corner_width
+  }
+  let ch = if !(corner_height > 0.0) {
+    0.0
+  } else if corner_height > max_ch {
+    max_ch
+  } else {
+    corner_height
+  }
+  cg_path_create_with_rounded_rect(rect, cw, ch, None)
+}
+
+///|
 /// Offscreen 8-bpc RGBA premultiplied `CGBitmapContext` managed by MoonBit GC.
 pub fn cg_bitmap_context_rgba8(
   width : Int32,
@@ -457,9 +504,9 @@ pub fn CGImage::to_rgba_bytes_sized(
 /// Read the combined session keyboard modifier flags
 /// (`CGEventSourceFlagsState(kCGEventSourceStateCombinedSessionState)`).
 pub fn cg_held_modifiers() -> @Objc2Runtime.Bitflags[CGEventFlags] {
-  let raw : UInt64 = try
-    cg_event_source_flags_state(CGEventSourceStateID::combined_session_state())
-  catch {
+  let raw : UInt64 = cg_event_source_flags_state(
+    CGEventSourceStateID::combined_session_state(),
+  ) catch {
     _ => 0UL
   }
   @Objc2Runtime.Bitflags::from_bits(raw.reinterpret_as_int64())
@@ -473,9 +520,9 @@ pub fn cg_post_key_combo(
   keycode : UInt16,
   flags : @Objc2Runtime.Bitflags[CGEventFlags],
 ) -> Bool {
-  let src_opt = try
-    cg_event_source_create(CGEventSourceStateID::combined_session_state())
-  catch {
+  let src_opt = cg_event_source_create(
+    CGEventSourceStateID::combined_session_state(),
+  ) catch {
     _ => None
   }
   let raw_src : CGEventSource? = match src_opt {
@@ -484,9 +531,7 @@ pub fn cg_post_key_combo(
   }
   let mut posted = 0
   for key_down in [true, false] {
-    let ev_opt = try
-      cg_event_create_keyboard_event(raw_src, keycode, key_down)
-    catch {
+    let ev_opt = cg_event_create_keyboard_event(raw_src, keycode, key_down) catch {
       _ => None
     }
     match ev_opt {
@@ -511,6 +556,15 @@ pub fn cg_post_key_combo(
     None => ()
   }
   posted == 2
+}
+
+///|
+/// Return pixel dimensions `(width, height)` of `self`.
+pub fn CGImage::size(self : CGImage) -> (Int32, Int32) {
+  (
+    cg_image_get_width(Some(self)).to_int(),
+    cg_image_get_height(Some(self)).to_int(),
+  )
 }
 
 ///|

@@ -1898,6 +1898,8 @@ pub fn cg_path_retain(CGPath?) -> CGPath
 
 pub fn cg_path_with_rect(@CoreFoundation.CGRect) -> @Objc2Runtime.CFRetained[CGPath]?
 
+pub fn cg_path_with_rounded_rect(@CoreFoundation.CGRect, Double, Double) -> @Objc2Runtime.CFRetained[CGPath]?
+
 pub fn cg_pattern_create(@Objc2Runtime.Ptr, @CoreFoundation.CGRect, @CoreFoundation.CGAffineTransform, Double, Double, CGPatternTiling, Bool, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[CGPattern]?
 
 pub fn cg_pattern_get_type_id() -> UInt64
@@ -4667,6 +4669,7 @@ pub fn CGImage::rendering_intent(Self) -> CGColorRenderingIntent
 pub fn CGImage::scaled_to_max_width(Self, Int32) -> @Objc2Runtime.CFRetained[Self]?
 pub fn CGImage::should_interpolate(Self) -> Bool
 pub fn CGImage::should_tone_map(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CGImage::size(Self) -> (Int32, Int32)
 pub fn CGImage::to_rgba_bytes(Self, premultiplied? : Bool, srgb? : Bool) -> (Int32, Int32, Bytes)?
 pub fn CGImage::to_rgba_bytes_sized(Self, Int32, Int32, premultiplied? : Bool, srgb? : Bool) -> Bytes?
 pub fn CGImage::try_from_cftype(@Objc2Runtime.CFType) -> Self?

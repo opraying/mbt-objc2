@@ -560,3 +560,20 @@ test "Wave 22: CATransaction::without_actions/with_duration and CALayer geometry
   root.remove_all_sublayers()
   assert_eq(root.sublayer_list().length(), 0)
 }
+
+///|
+test "CAGradientLayer::set_colors_rgba and set_location_stops" {
+  let grad = @QuartzCore.CAGradientLayer::layer()
+  grad.set_colors_rgba([
+    (1.0, 0.4, 0.2, 1.0),
+    (0.2, 0.8, 0.6, 1.0),
+    (0.1, 0.5, 0.9, 1.0),
+  ])
+  grad.set_location_stops([0.0, 0.5, 1.0])
+  let colors = need(grad.colors(), "gradient colors")
+  assert_eq(colors.count(), 3UL)
+  let locs = need(grad.locations(), "gradient locations")
+  assert_eq(locs.count(), 3UL)
+  let mid : @Foundation.NSNumber = need(locs.get_as(1), "mid loc")
+  assert_true((mid.double_value() - 0.5).abs() < 1.0e-6)
+}
