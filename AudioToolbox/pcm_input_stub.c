@@ -352,6 +352,18 @@ static OSStatus objc2_pcm_in_build_audio_unit(objc2_pcm_in_inner_t *s,
   return noErr;
 }
 
+static inline void objc2_pcm_in_store_state_if_open(objc2_pcm_in_inner_t *s,
+                                                    int32_t next) {
+  int32_t cur = atomic_load_explicit(&s->state, memory_order_acquire);
+  while (cur != OBJC2_PCM_IN_CLOSED) {
+    if (atomic_compare_exchange_weak_explicit(&s->state, &cur, next,
+                                              memory_order_acq_rel,
+                                              memory_order_acquire)) {
+      return;
+    }
+  }
+}
+
 static void objc2_pcm_in_on_interruption(void *raw, int32_t began,
                                          int32_t should_resume) {
   objc2_pcm_in_inner_t *s = (objc2_pcm_in_inner_t *)raw;
@@ -367,18 +379,15 @@ static void objc2_pcm_in_on_interruption(void *raw, int32_t began,
       if (cur == OBJC2_PCM_IN_RUNNING) {
         s->interrupted_was_running = 1;
         (void)AudioOutputUnitStop(s->au);
-        atomic_store_explicit(&s->state, OBJC2_PCM_IN_SUSPENDED,
-                              memory_order_release);
+        objc2_pcm_in_store_state_if_open(s, OBJC2_PCM_IN_SUSPENDED);
       }
     } else if (should_resume != 0 && s->interrupted_was_running != 0 &&
                cur == OBJC2_PCM_IN_SUSPENDED) {
       s->interrupted_was_running = 0;
       (void)objc2_pcm_audio_session_ensure_active();
-      atomic_store_explicit(&s->state, OBJC2_PCM_IN_RUNNING,
-                            memory_order_release);
+      objc2_pcm_in_store_state_if_open(s, OBJC2_PCM_IN_RUNNING);
       if (AudioOutputUnitStart(s->au) != noErr) {
-        atomic_store_explicit(&s->state, OBJC2_PCM_IN_SUSPENDED,
-                              memory_order_release);
+        objc2_pcm_in_store_state_if_open(s, OBJC2_PCM_IN_SUSPENDED);
       }
     } else {
       s->interrupted_was_running = 0;
@@ -412,19 +421,15 @@ static void objc2_pcm_in_on_media_reset(void *raw) {
       s->au = fresh;
       if (was_running != 0) {
         (void)objc2_pcm_audio_session_ensure_active();
-        atomic_store_explicit(&s->state, OBJC2_PCM_IN_RUNNING,
-                              memory_order_release);
+        objc2_pcm_in_store_state_if_open(s, OBJC2_PCM_IN_RUNNING);
         if (AudioOutputUnitStart(s->au) != noErr) {
-          atomic_store_explicit(&s->state, OBJC2_PCM_IN_SUSPENDED,
-                                memory_order_release);
+          objc2_pcm_in_store_state_if_open(s, OBJC2_PCM_IN_SUSPENDED);
         }
       } else if (cur == OBJC2_PCM_IN_RUNNING) {
-        atomic_store_explicit(&s->state, OBJC2_PCM_IN_SUSPENDED,
-                              memory_order_release);
+        objc2_pcm_in_store_state_if_open(s, OBJC2_PCM_IN_SUSPENDED);
       }
     } else {
-      atomic_store_explicit(&s->state, OBJC2_PCM_IN_SUSPENDED,
-                            memory_order_release);
+      objc2_pcm_in_store_state_if_open(s, OBJC2_PCM_IN_SUSPENDED);
     }
   }
   pthread_mutex_unlock(&s->ctrl_mu);
@@ -436,6 +441,7 @@ static void objc2_pcm_in_async_dispose(void *raw) {
     return;
   }
   pthread_mutex_lock(&s->ctrl_mu);
+  atomic_store_explicit(&s->state, OBJC2_PCM_IN_CLOSED, memory_order_release);
   AudioComponentInstance au = s->au;
   void *obs = s->session_obs;
   s->session_obs = NULL;
@@ -468,6 +474,7 @@ static void objc2_pcm_in_cleanup(objc2_pcm_in_inner_t *s) {
   {
     OBJC2_GIL_RELEASE_SCOPE;
     pthread_mutex_lock(&s->ctrl_mu);
+    atomic_store_explicit(&s->state, OBJC2_PCM_IN_CLOSED, memory_order_release);
     AudioComponentInstance au = s->au;
     void *obs = s->session_obs;
     s->session_obs = NULL;

@@ -178,9 +178,7 @@ pub async fn open_http_stream(
   let user_paused = Ref(false)
   let closed = Ref(false)
 
-  let decl = @Objc2Runtime.ClassDecl::new(
-      "Objc2FoundationHttpStreamDelegate_\{@Objc2Runtime.image_id()}",
-    )
+  let decl = @Objc2Runtime.ClassDecl::anonymous()
     .conform("NSURLSessionDataDelegate")
     .conform("NSURLSessionTaskDelegate")
     |> NSURLSessionDataDelegate::on_data_task_did_receive_response((

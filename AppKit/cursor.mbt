@@ -310,9 +310,7 @@ pub fn NSView::on_mouse_tracking(
   options? : @Objc2Runtime.Bitflags[NSTrackingAreaOptions],
 ) -> @Objc2Runtime.Subscription {
   let active = Ref(true)
-  let mut decl = @Objc2Runtime.ClassDecl::new(
-    "Obc2AppKitTrackingOwner_\{@Objc2Runtime.image_id()}",
-  )
+  let mut decl = @Objc2Runtime.ClassDecl::anonymous()
   match on_moved {
     Some(cb) =>
       decl = decl.with_methods(fn(m) {

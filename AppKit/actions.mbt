@@ -15,9 +15,7 @@ pub fn NSControl::on_action(
   handler : (NSControl) -> Unit,
 ) -> @Objc2Runtime.Subscription {
   let weak_self = @Objc2Runtime.WeakRef::new(self)
-  let target = @Objc2Runtime.ClassDecl::new(
-      "Obc2AppKitActionTarget_\{@Objc2Runtime.image_id()}",
-    )
+  let target = @Objc2Runtime.ClassDecl::anonymous()
     .action("invokeAction:", fn(_me, sender) {
       match sender {
         Some(obj) => handler(NSControl::from_object(obj))
@@ -68,9 +66,7 @@ pub fn NSMenuItem::on_action(
   handler : (NSMenuItem) -> Unit,
 ) -> @Objc2Runtime.Subscription {
   let weak_self = @Objc2Runtime.WeakRef::new(self)
-  let target = @Objc2Runtime.ClassDecl::new(
-      "Obc2AppKitActionTarget_\{@Objc2Runtime.image_id()}",
-    )
+  let target = @Objc2Runtime.ClassDecl::anonymous()
     .action("invokeAction:", fn(_me, sender) {
       match sender {
         Some(obj) => handler(NSMenuItem::from_object(obj))
@@ -310,9 +306,7 @@ pub fn NSGestureRecognizer::on_action(
   handler : (NSGestureRecognizer) -> Unit,
 ) -> @Objc2Runtime.Subscription {
   let weak_self = @Objc2Runtime.WeakRef::new(self)
-  let target = @Objc2Runtime.ClassDecl::new(
-      "Obc2AppKitActionTarget_\{@Objc2Runtime.image_id()}",
-    )
+  let target = @Objc2Runtime.ClassDecl::anonymous()
     .action("invokeAction:", fn(_me, sender) {
       match sender {
         Some(obj) => handler(NSGestureRecognizer::from_object(obj))

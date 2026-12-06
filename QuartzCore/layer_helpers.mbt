@@ -448,12 +448,12 @@ pub fn CAMetalLayer::on_metal_display_link(
   })
   @Objc2Runtime.Subscription::with_active(
     fn() {
-      ignore(guard_obj)
+      @Objc2Runtime.keep_alive(guard_obj)
       guard_dealloc_sub.cancel()
       teardown_raw()
     },
     fn() {
-      ignore(guard_obj)
+      @Objc2Runtime.keep_alive(guard_obj)
       !(link_slot.val is None)
     },
   )

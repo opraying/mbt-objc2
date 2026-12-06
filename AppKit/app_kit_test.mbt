@@ -2148,3 +2148,77 @@ test "NSClipView::flipped deallocates without over-releasing during super deallo
   win.close()
   @Objc2Runtime.drain_deferred_releases()
 }
+
+///|
+test "dropped NSApplication::on_appearance_change and anonymous targets do not UAF or leak first closure" {
+  let app = @AppKit.ns_app()
+  // 1. Dropped NSApplication::on_appearance_change Subscription auto-unregisters
+  //    KVO via guard_obj instead of leaving a dangling observer pointer.
+  let fired = Ref(0)
+  @Objc2Runtime.autoreleasepool(() => {
+    let sub = app.on_appearance_change(fn(_) { fired.val += 1 })
+    assert_true(sub.is_active())
+    // Intentionally drop `sub` without calling `sub.cancel()`.
+  })
+  @Objc2Runtime.drain_deferred_releases()
+  let prev_ap = app.as_nsappearancecustomization().appearance()
+  app
+  .as_nsappearancecustomization()
+  .set_appearance(
+    @AppKit.NSAppearance::appearance_named("NSAppearanceNameDarkAqua"),
+  )
+  app
+  .as_nsappearancecustomization()
+  .set_appearance(
+    @AppKit.NSAppearance::appearance_named("NSAppearanceNameAqua"),
+  )
+  app.as_nsappearancecustomization().set_appearance(prev_ap)
+  assert_eq(fired.val, 0)
+
+  // 2. NSControl::on_action uses ClassDecl::anonymous() so the first instance's
+  //    captured ObjC object is released instead of pinned forever in default_host.
+  let captured_weak : Ref[@Objc2Runtime.WeakRef[@Foundation.NSObject]?] = {
+    val: None,
+  }
+  @Objc2Runtime.autoreleasepool(fn() {
+    let sentinel = @Foundation.NSObject::new()
+    captured_weak.val = Some(@Objc2Runtime.WeakRef::new(sentinel))
+    let btn = @AppKit.NSButton::button_with_title("t")
+    let sub = btn
+      .as_nscontrol()
+      .on_action(fn(_) { @Objc2Runtime.keep_alive(sentinel) })
+    sub.cancel()
+  })
+  @Objc2Runtime.drain_deferred_releases()
+  match captured_weak.val {
+    Some(w) => assert_true(w.get() is None)
+    None => fail("missing weak ref")
+  }
+
+  // 3. NSView::on_mouse_tracking uses ClassDecl::anonymous() so different
+  //    callback subsets do not pollute each other's tracking-area selectors.
+  let v1 = @AppKit.NSView::with_frame(
+    @CoreFoundation.CGRect::new(0.0, 0.0, 40.0, 40.0),
+  )
+  let s1 = v1.on_mouse_tracking(on_moved=fn(_) { () })
+  let v2 = @AppKit.NSView::with_frame(
+    @CoreFoundation.CGRect::new(0.0, 0.0, 40.0, 40.0),
+  )
+  let s2 = v2.on_mouse_tracking(on_entered=fn(_) { () })
+  let areas2 = v2.tracking_areas()
+  assert_true(areas2.count() >= 1UL)
+  let a2 = areas2.object_at_index(0UL).unwrap()
+  let owner2 = a2.owner().unwrap()
+  assert_true(
+    owner2
+    .as_nsobject()
+    .responds_to_selector(@Objc2Runtime.sel_register(b"mouseEntered:")),
+  )
+  assert_false(
+    owner2
+    .as_nsobject()
+    .responds_to_selector(@Objc2Runtime.sel_register(b"mouseMoved:")),
+  )
+  s1.cancel()
+  s2.cancel()
+}

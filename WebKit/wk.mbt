@@ -236,9 +236,7 @@ pub fn WKUserContentController::on_script_message(
   name : String,
   handler : (WKScriptMessage) -> Unit,
 ) -> @Objc2Runtime.Subscription {
-  let decl = @Objc2Runtime.ClassDecl::new(
-      "Obc2WKScriptMessageHandler_\{@Objc2Runtime.image_id()}",
-    )
+  let decl = @Objc2Runtime.ClassDecl::anonymous()
     |> WKScriptMessageHandler::on_did_receive_script_message(fn(
       _me,
       _controller,

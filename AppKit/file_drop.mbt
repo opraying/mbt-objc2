@@ -63,9 +63,7 @@ fn install_file_drop_view(
       info.dragging_location(),
     )
   }
-  let decl = NSView::subclass(
-      "Obc2AppKitFileDropView_\{@Objc2Runtime.image_id()}",
-    ).conform("NSDraggingDestination")
+  let decl = NSView::subclass_anonymous().conform("NSDraggingDestination")
     |> NSDraggingDestination::on_wants_periodic_dragging_updates(fn(_me) {
       false
     })
@@ -296,9 +294,7 @@ pub fn NSView::begin_file_drag(
   if items.is_empty() {
     return false
   }
-  let decl = @Objc2Runtime.ClassDecl::new(
-      "Obc2AppKitFileDragSource_\{@Objc2Runtime.image_id()}",
-    ).conform("NSDraggingSource")
+  let decl = @Objc2Runtime.ClassDecl::anonymous().conform("NSDraggingSource")
     |> NSDraggingSource::on_source_operation_mask_for_dragging_context(fn(
       _me,
       _session,

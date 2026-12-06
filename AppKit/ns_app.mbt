@@ -417,62 +417,29 @@ pub fn NSView::on_effective_appearance_change(
 }
 
 ///|
-/// Observe `NSApplication.effectiveAppearance` changes via KVO, invoking
-/// `f(is_dark_mode)` on changes until `Subscription::cancel()` is called.
+/// Observe `NSApplication.effectiveAppearance` changes via safe KVO
+/// (`@Foundation.NSObject::observe_key_path` with `WeakRef` + `guard_obj`
+/// auto-cleanup), invoking `f(is_dark_mode)` on changes until
+/// `Subscription::cancel()` is called or the `Subscription` is dropped.
 pub fn NSApplication::on_appearance_change(
   self : NSApplication,
   f : (Bool) -> Unit,
 ) -> @Objc2Runtime.Subscription {
   let weak_self = @Objc2Runtime.WeakRef::new(self)
-  let observer_decl = @Objc2Runtime.ClassDecl::new(
-      "Obc2AppKitAppearanceObserver_\{@Objc2Runtime.image_id()}",
-    )
-    |> @Foundation.NSObject::on_observe_value_for_key_path(fn(
-      _me,
-      _key_path,
-      _obj,
-      _change,
-      _ctx,
-    ) {
-      match weak_self.get() {
-        Some(app) => f(app.is_dark_mode())
-        None => ()
-      }
-    })
-  match observer_decl.instance() {
-    None => @Objc2Runtime.Subscription::empty()
-    Some(obs_obj) => {
-      let observer = @Foundation.NSObject::from_object(obs_obj)
-      let ctx = @Objc2Runtime.Ptr::from_addr(0x4F42324150504101L)
-      let opts = @Foundation.NSKeyValueObservingOptions::new()
-      self
-      .as_nsobject()
-      .add_observer(
-        observer,
-        for_key_path="effectiveAppearance",
-        options=opts,
-        context=ctx,
-      )
-      let obs_slot : Ref[@Foundation.NSObject?] = { val: Some(observer), }
-      @Objc2Runtime.Subscription::new(fn() {
-        match obs_slot.val {
-          Some(obs) => {
-            obs_slot.val = None
-            match weak_self.get() {
-              Some(app) =>
-                app
-                .as_nsobject()
-                .remove_observer_for_key_path_context(
-                  obs, "effectiveAppearance", ctx,
-                )
-              None => ()
-            }
-          }
-          None => ()
+  self
+  .as_nsobject()
+  .observe_key_path("effectiveAppearance", fn(new_val) {
+    guard weak_self.get() is Some(app) else { return }
+    let is_dark = match new_val {
+      Some(obj) =>
+        match NSAppearance::cast(obj) {
+          Some(ap) => ap.name().contains("Dark")
+          None => app.is_dark_mode()
         }
-      })
+      None => app.is_dark_mode()
     }
-  }
+    f(is_dark)
+  })
 }
 
 ///|
@@ -550,9 +517,7 @@ pub fn NSView::on_display_frame(
   handler : (Double) -> Unit,
   preferred_frame_rate_range? : @QuartzCore.CAFrameRateRange,
 ) -> @Objc2Runtime.Subscription {
-  let target_opt = @Objc2Runtime.ClassDecl::new(
-      "Obc2AppKitDisplayLinkTarget_\{@Objc2Runtime.image_id()}",
-    )
+  let target_opt = @Objc2Runtime.ClassDecl::anonymous()
     .action("onDisplayLink:", fn(_me, sender) {
       let ts_ms = match sender {
         Some(obj) =>

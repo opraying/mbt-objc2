@@ -1039,9 +1039,7 @@ pub fn UIView::on_display_frame(
   preferred_frame_rate_range? : @QuartzCore.CAFrameRateRange,
 ) -> @Objc2Runtime.Subscription {
   guard is_uikit_available() else { return @Objc2Runtime.Subscription::empty() }
-  let target_opt = @Objc2Runtime.ClassDecl::new(
-      "Obc2UIKitDisplayLinkTarget_\{@Objc2Runtime.image_id()}",
-    )
+  let target_opt = @Objc2Runtime.ClassDecl::anonymous()
     .action("onDisplayLink:", fn(_me, sender) {
       let ts_ms = match sender {
         Some(obj) =>
@@ -1071,6 +1069,7 @@ pub fn UIView::on_display_frame(
       )
       let link_slot : Ref[@QuartzCore.CADisplayLink?] = { val: Some(link), }
       let dealloc_slot : Ref[@Objc2Runtime.Subscription?] = { val: None, }
+      let guard_dealloc_slot : Ref[@Objc2Runtime.Subscription?] = { val: None, }
       let teardown = fn() {
         match link_slot.val {
           Some(l) => {
@@ -1086,13 +1085,28 @@ pub fn UIView::on_display_frame(
           }
           None => ()
         }
+        match guard_dealloc_slot.val {
+          Some(gd) => {
+            guard_dealloc_slot.val = None
+            gd.cancel()
+          }
+          None => ()
+        }
       }
       dealloc_slot.val = Some(
         @Objc2Runtime.on_dealloc(self.as_object(), fn() { teardown() }),
       )
-      @Objc2Runtime.Subscription::with_active(teardown, fn() {
-        !(link_slot.val is None)
-      })
+      let guard_obj = @Foundation.NSObject::new().as_object()
+      guard_dealloc_slot.val = Some(
+        @Objc2Runtime.on_dealloc(guard_obj, fn() { teardown() }),
+      )
+      @Objc2Runtime.Subscription::with_active(
+        fn() {
+          @Objc2Runtime.keep_alive(guard_obj)
+          teardown()
+        },
+        fn() { !(link_slot.val is None) },
+      )
     }
   }
 }
@@ -1351,9 +1365,7 @@ pub fn UIGestureRecognizer::on_action(
 ) -> @Objc2Runtime.Subscription {
   guard is_uikit_available() else { return @Objc2Runtime.Subscription::empty() }
   let weak_self = @Objc2Runtime.WeakRef::new(self)
-  let target_opt = @Objc2Runtime.ClassDecl::new(
-      "Obc2UIKitGestureTarget_\{@Objc2Runtime.image_id()}",
-    )
+  let target_opt = @Objc2Runtime.ClassDecl::anonymous()
     .action("onGesture:", fn(_me, sender) {
       match sender {
         Some(obj) => handler(UIGestureRecognizer::from_object(obj))
@@ -1465,9 +1477,7 @@ pub fn UIScrollView::on_did_scroll(
 ) -> @Objc2Runtime.Subscription {
   guard is_uikit_available() else { return @Objc2Runtime.Subscription::empty() }
   let weak_self = @Objc2Runtime.WeakRef::new(self)
-  let del_opt = @Objc2Runtime.ClassDecl::new(
-      "Obc2UIKitScrollDelegate_\{@Objc2Runtime.image_id()}",
-    )
+  let del_opt = @Objc2Runtime.ClassDecl::anonymous()
     |> UIScrollViewDelegate::on_scroll_view_did_scroll(fn(_me, sv) {
       handler(sv)
     })

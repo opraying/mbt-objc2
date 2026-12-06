@@ -14,7 +14,7 @@ pub struct SystemTrayItem {
   priv mut menu : NSMenu?
   priv menu_subs : Array[@Objc2Runtime.Subscription]
   priv mut click_sub : @Objc2Runtime.Subscription?
-  priv mut removed : Bool
+  priv removed : Ref[Bool]
 }
 
 ///|
@@ -35,7 +35,7 @@ pub fn SystemTrayItem::new(
     menu: None,
     menu_subs: [],
     click_sub: None,
-    removed: false,
+    removed: { val: false, },
   }
   match title {
     Some(t) => tray.set_title(t)
@@ -77,7 +77,7 @@ pub fn SystemTrayItem::menu(self : SystemTrayItem) -> NSMenu? {
 ///|
 /// Set the status item button's title text.
 pub fn SystemTrayItem::set_title(self : SystemTrayItem, title : String) -> Unit {
-  if self.removed {
+  if self.removed.val {
     return
   }
   match self.item.button() {
@@ -101,7 +101,7 @@ pub fn SystemTrayItem::set_tooltip(
   self : SystemTrayItem,
   tooltip : String?,
 ) -> Unit {
-  if self.removed {
+  if self.removed.val {
     return
   }
   match self.item.button() {
@@ -125,7 +125,7 @@ pub fn SystemTrayItem::set_sf_symbol(
   accessibility_description? : String,
   template~ : Bool = true,
 ) -> Bool {
-  if self.removed {
+  if self.removed.val {
     return false
   }
   let img_opt = match accessibility_description {
@@ -153,7 +153,7 @@ pub fn SystemTrayItem::set_icon(
   image : NSImage?,
   template~ : Bool = true,
 ) -> Unit {
-  if self.removed {
+  if self.removed.val {
     return
   }
   match image {
@@ -183,7 +183,7 @@ pub fn SystemTrayItem::set_icon_rgba8(
   point_size~ : Double = 18.0,
   template~ : Bool = true,
 ) -> Bool {
-  if self.removed || point_size <= 0.0 {
+  if self.removed.val || point_size <= 0.0 {
     return false
   }
   match @CoreGraphics.CGImage::create_rgba8(width, height, rgba) {
@@ -210,7 +210,7 @@ pub fn SystemTrayItem::ensure_menu(self : SystemTrayItem) -> NSMenu {
     None => {
       let m = NSMenu::new_popup()
       self.menu = Some(m)
-      if !self.removed {
+      if !self.removed.val {
         self.item.set_menu(Some(m))
       }
       m
@@ -229,7 +229,7 @@ pub fn SystemTrayItem::set_menu(self : SystemTrayItem, menu : NSMenu?) -> Unit {
     self.menu_subs.clear()
   }
   self.menu = menu
-  if !self.removed {
+  if !self.removed.val {
     self.item.set_menu(menu)
   }
 }
@@ -298,7 +298,7 @@ pub fn SystemTrayItem::set_appears_disabled(
   self : SystemTrayItem,
   disabled : Bool,
 ) -> Unit {
-  if self.removed {
+  if self.removed.val {
     return
   }
   match self.item.button() {
@@ -313,7 +313,7 @@ pub fn SystemTrayItem::set_appears_disabled(
 pub fn SystemTrayItem::anchor_rect(
   self : SystemTrayItem,
 ) -> @CoreFoundation.CGRect? {
-  if self.removed {
+  if self.removed.val {
     return None
   }
   match self.item.button() {
@@ -347,7 +347,7 @@ pub fn SystemTrayItem::on_click_event(
     Some(prev) => prev.cancel()
     None => ()
   }
-  if self.removed {
+  if self.removed.val {
     return @Objc2Runtime.Subscription::empty()
   }
   match self.item.button() {
@@ -386,13 +386,19 @@ pub fn SystemTrayItem::on_click_event(
         }
         handler(ev)
       })
+      let removed = self.removed
+      let weak_ctrl = @Objc2Runtime.WeakRef::new(ctrl)
       let sub = @Objc2Runtime.Subscription::with_active(
         fn() {
           raw_sub.cancel()
-          if !self.removed {
-            ignore(
-              ctrl.send_action_on(@Objc2Runtime.Bitflags::from_bits(prev_mask)),
-            )
+          if !removed.val {
+            match weak_ctrl.get() {
+              Some(c) =>
+                ignore(
+                  c.send_action_on(@Objc2Runtime.Bitflags::from_bits(prev_mask)),
+                )
+              None => ()
+            }
           }
         },
         fn() { raw_sub.is_active() },
@@ -408,7 +414,7 @@ pub fn SystemTrayItem::on_click_event(
 /// restore the previous menu attachment (typically `None` for popover-driven
 /// tray icons that show a context menu on right-click).
 pub fn SystemTrayItem::popup_menu(self : SystemTrayItem, menu : NSMenu) -> Unit {
-  if self.removed {
+  if self.removed.val {
     return
   }
   match self.item.button() {
@@ -432,7 +438,7 @@ pub fn SystemTrayItem::on_click(
     Some(prev) => prev.cancel()
     None => ()
   }
-  if self.removed {
+  if self.removed.val {
     return @Objc2Runtime.Subscription::empty()
   }
   match self.item.button() {
@@ -448,7 +454,7 @@ pub fn SystemTrayItem::on_click(
 ///|
 /// Show the status item in the menu bar (`isVisible = true`).
 pub fn SystemTrayItem::show(self : SystemTrayItem) -> Unit {
-  if !self.removed {
+  if !self.removed.val {
     self.item.set_visible(true)
   }
 }
@@ -457,7 +463,7 @@ pub fn SystemTrayItem::show(self : SystemTrayItem) -> Unit {
 /// Hide the status item from the menu bar without removing it
 /// (`isVisible = false`).
 pub fn SystemTrayItem::hide(self : SystemTrayItem) -> Unit {
-  if !self.removed {
+  if !self.removed.val {
     self.item.set_visible(false)
   }
 }
@@ -465,23 +471,23 @@ pub fn SystemTrayItem::hide(self : SystemTrayItem) -> Unit {
 ///|
 /// Whether the status item is currently visible and not removed.
 pub fn SystemTrayItem::is_visible(self : SystemTrayItem) -> Bool {
-  !self.removed && self.item.is_visible()
+  !self.removed.val && self.item.is_visible()
 }
 
 ///|
 /// Whether `remove()` has already been called.
 pub fn SystemTrayItem::is_removed(self : SystemTrayItem) -> Bool {
-  self.removed
+  self.removed.val
 }
 
 ///|
 /// Remove the status item from `NSStatusBar` and cancel all attached action
 /// subscriptions. Idempotent.
 pub fn SystemTrayItem::remove(self : SystemTrayItem) -> Unit {
-  if self.removed {
+  if self.removed.val {
     return
   }
-  self.removed = true
+  self.removed.val = true
   match self.click_sub {
     Some(sub) => {
       sub.cancel()
