@@ -56,6 +56,48 @@ pub const HOTKEY_KEY_C : UInt32 = 0x08U
 pub const HOTKEY_KEY_V : UInt32 = 0x09U
 
 ///|
+pub const HOTKEY_KEY_B : UInt32 = 0x0BU
+
+///|
+pub const HOTKEY_KEY_Q : UInt32 = 0x0CU
+
+///|
+pub const HOTKEY_KEY_W : UInt32 = 0x0DU
+
+///|
+pub const HOTKEY_KEY_E : UInt32 = 0x0EU
+
+///|
+pub const HOTKEY_KEY_R : UInt32 = 0x0FU
+
+///|
+pub const HOTKEY_KEY_Y : UInt32 = 0x10U
+
+///|
+pub const HOTKEY_KEY_T : UInt32 = 0x11U
+
+///|
+pub const HOTKEY_KEY_O : UInt32 = 0x1FU
+
+///|
+pub const HOTKEY_KEY_U : UInt32 = 0x20U
+
+///|
+pub const HOTKEY_KEY_I : UInt32 = 0x22U
+
+///|
+pub const HOTKEY_KEY_L : UInt32 = 0x25U
+
+///|
+pub const HOTKEY_KEY_J : UInt32 = 0x26U
+
+///|
+pub const HOTKEY_KEY_N : UInt32 = 0x2DU
+
+///|
+pub const HOTKEY_KEY_M : UInt32 = 0x2EU
+
+///|
 pub const HOTKEY_KEY_K : UInt32 = 0x28U
 
 ///|
@@ -142,6 +184,7 @@ priv type RawHotKeyHandle
 ///|
 priv struct HotKeyBox {
   on_press : () -> Unit
+  on_release : (() -> Unit)?
 }
 
 ///|
@@ -157,8 +200,9 @@ extern "C" fn objc2_assume_hotkey(h : NullableObject) -> RawHotKeyHandle = "objc
 extern "C" fn objc2_appkit_hotkey_register(
   keycode : UInt32,
   modifiers : UInt32,
+  has_release : Int32,
   box : HotKeyBox,
-  invoke : FuncRef[(HotKeyBox, UInt32) -> Unit],
+  invoke : FuncRef[(HotKeyBox, UInt32, UInt32) -> Unit],
 ) -> NullableObject = "objc2_appkit_hotkey_register"
 
 ///|
@@ -185,16 +229,34 @@ pub struct GlobalHotKey {
 
 ///|
 /// Register a system-wide global hotkey for `(keycode, modifiers)` invoking
-/// `on_press` whenever pressed. Returns `None` if registration fails or on
-/// non-macOS platforms.
+/// `on_press` whenever pressed and optionally `on_release` whenever released
+/// (`kEventHotKeyReleased`, e.g. for push-to-talk). Returns `None` if
+/// registration fails or on non-macOS platforms.
 pub fn GlobalHotKey::register(
   keycode : UInt32,
   modifiers : UInt32,
   on_press : () -> Unit,
+  on_release? : () -> Unit,
 ) -> GlobalHotKey? {
-  let box : HotKeyBox = { on_press, }
-  let raw = objc2_appkit_hotkey_register(keycode, modifiers, box, fn(b, _id) {
-    (b.on_press)()
+  let box : HotKeyBox = { on_press, on_release, }
+  let has_release : Int32 = match on_release {
+    Some(_) => 1
+    None => 0
+  }
+  let raw = objc2_appkit_hotkey_register(
+    keycode,
+    modifiers,
+    has_release,
+    box,
+    fn(b, _id, is_release) {
+    if is_release != 0U {
+      match b.on_release {
+        Some(f) => f()
+        None => ()
+      }
+    } else {
+      (b.on_press)()
+    }
   })
   if objc2_appkit_hotkey_is_null(raw) {
     None
@@ -257,8 +319,9 @@ pub fn register_global_hotkey(
   keycode : UInt32,
   modifiers : UInt32,
   on_press : () -> Unit,
+  on_release? : () -> Unit,
 ) -> @Objc2Runtime.Subscription? {
-  GlobalHotKey::register(keycode, modifiers, on_press).map(fn(hk) {
+  GlobalHotKey::register(keycode, modifiers, on_press, on_release?).map(fn(hk) {
     hk.as_subscription()
   })
 }

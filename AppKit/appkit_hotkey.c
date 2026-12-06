@@ -25,6 +25,7 @@ typedef OSStatus (*objc2_hk_install_handler_fn)(EventTargetRef, EventHandlerUPP,
 typedef OSStatus (*objc2_hk_get_param_fn)(EventRef, EventParamName,
                                           EventParamType, EventParamType *,
                                           ByteCount, ByteCount *, void *);
+typedef UInt32 (*objc2_hk_get_kind_fn)(EventRef);
 typedef OSStatus (*objc2_hk_register_fn)(UInt32, UInt32, EventHotKeyID,
                                          EventTargetRef, OptionBits,
                                          EventHotKeyRef *);
@@ -33,6 +34,7 @@ typedef OSStatus (*objc2_hk_unregister_fn)(EventHotKeyRef);
 static objc2_hk_get_app_target_fn fn_GetApplicationEventTarget = NULL;
 static objc2_hk_install_handler_fn fn_InstallEventHandler = NULL;
 static objc2_hk_get_param_fn fn_GetEventParameter = NULL;
+static objc2_hk_get_kind_fn fn_GetEventKind = NULL;
 static objc2_hk_register_fn fn_RegisterEventHotKey = NULL;
 static objc2_hk_unregister_fn fn_UnregisterEventHotKey = NULL;
 
@@ -56,13 +58,14 @@ static int objc2_hk_symbols_ready(void) {
         (objc2_hk_install_handler_fn)dlsym(h, "InstallEventHandler");
     fn_GetEventParameter =
         (objc2_hk_get_param_fn)dlsym(h, "GetEventParameter");
+    fn_GetEventKind = (objc2_hk_get_kind_fn)dlsym(h, "GetEventKind");
     fn_RegisterEventHotKey =
         (objc2_hk_register_fn)dlsym(h, "RegisterEventHotKey");
     fn_UnregisterEventHotKey =
         (objc2_hk_unregister_fn)dlsym(h, "UnregisterEventHotKey");
     ready = (fn_GetApplicationEventTarget != NULL &&
              fn_InstallEventHandler != NULL && fn_GetEventParameter != NULL &&
-             fn_RegisterEventHotKey != NULL &&
+             fn_GetEventKind != NULL && fn_RegisterEventHotKey != NULL &&
              fn_UnregisterEventHotKey != NULL)
                 ? 1
                 : 0;
@@ -74,7 +77,8 @@ typedef struct objc2_hotkey_entry {
   uint32_t id;
   EventHotKeyRef ref;
   void *box;
-  void (*invoke)(void *box, uint32_t id);
+  void (*invoke)(void *box, uint32_t id, uint32_t is_release);
+  int32_t has_release;
   _Atomic int32_t active;
   struct objc2_hotkey_entry *next;
 } objc2_hotkey_entry_t;
@@ -103,14 +107,39 @@ static OSStatus objc2_appkit_hotkey_cb(EventHandlerCallRef next_handler,
     return eventNotHandledErr;
   }
 
+  uint32_t is_release =
+      (fn_GetEventKind(event) == kEventHotKeyReleased) ? 1u : 0u;
+  uint32_t id = hk_id.id;
+
+  /* Fast-path skip release events when this hotkey has no release callback so
+   * we neither take the MoonBit GIL nor swallow the release event. */
+  if (is_release != 0u) {
+    int32_t wants_release = 0;
+    pthread_mutex_lock(&objc2_hk_mu);
+    for (objc2_hotkey_entry_t *cur = objc2_hk_head; cur != NULL;
+         cur = cur->next) {
+      if (cur->id == id &&
+          atomic_load_explicit(&cur->active, memory_order_acquire) != 0) {
+        wants_release = cur->has_release;
+        break;
+      }
+    }
+    pthread_mutex_unlock(&objc2_hk_mu);
+    if (!wants_release) {
+      return eventNotHandledErr;
+    }
+  }
+
   OBJC2_GIL_HOLD_SCOPE;
   void *box = NULL;
-  void (*invoke)(void *, uint32_t) = NULL;
-  uint32_t id = hk_id.id;
+  void (*invoke)(void *, uint32_t, uint32_t) = NULL;
   pthread_mutex_lock(&objc2_hk_mu);
   for (objc2_hotkey_entry_t *cur = objc2_hk_head; cur != NULL; cur = cur->next) {
     if (cur->id == id &&
         atomic_load_explicit(&cur->active, memory_order_acquire) != 0) {
+      if (is_release != 0u && !cur->has_release) {
+        break;
+      }
       box = cur->box;
       invoke = cur->invoke;
       if (box != NULL) {
@@ -122,7 +151,7 @@ static OSStatus objc2_appkit_hotkey_cb(EventHandlerCallRef next_handler,
   pthread_mutex_unlock(&objc2_hk_mu);
 
   if (box != NULL && invoke != NULL) {
-    invoke(box, id);
+    invoke(box, id, is_release);
     moonbit_decref(box);
     return noErr;
   }
@@ -136,14 +165,17 @@ static int objc2_hk_ensure_handler(void) {
   if (objc2_hk_handler_ref != NULL) {
     return 1;
   }
-  EventTypeSpec spec = {kEventClassKeyboard, kEventHotKeyPressed};
+  EventTypeSpec specs[2] = {
+      {kEventClassKeyboard, kEventHotKeyPressed},
+      {kEventClassKeyboard, kEventHotKeyReleased},
+  };
   EventTargetRef target = fn_GetApplicationEventTarget();
   if (target == NULL) {
     return 0;
   }
   EventHandlerRef ref = NULL;
   OSStatus err = fn_InstallEventHandler(
-      target, (EventHandlerUPP)objc2_appkit_hotkey_cb, 1, &spec, NULL, &ref);
+      target, (EventHandlerUPP)objc2_appkit_hotkey_cb, 2, specs, NULL, &ref);
   if (err != noErr || ref == NULL) {
     return 0;
   }
@@ -195,9 +227,9 @@ static void objc2_hotkey_finalize(void *p) {
 }
 
 MOONBIT_FFI_EXPORT
-void *objc2_appkit_hotkey_register(uint32_t keycode, uint32_t modifiers,
-                                   void *box,
-                                   void (*invoke)(void *, uint32_t)) {
+void *objc2_appkit_hotkey_register(
+    uint32_t keycode, uint32_t modifiers, int32_t has_release, void *box,
+    void (*invoke)(void *, uint32_t, uint32_t)) {
   if (box == NULL || invoke == NULL || !objc2_hk_symbols_ready()) {
     return NULL;
   }
@@ -250,6 +282,7 @@ void *objc2_appkit_hotkey_register(uint32_t keycode, uint32_t modifiers,
   entry->ref = hk_ref;
   entry->box = box;
   entry->invoke = invoke;
+  entry->has_release = has_release ? 1 : 0;
   atomic_init(&entry->active, 1);
   objc2_callback_box_acquire(box);
 
@@ -294,11 +327,12 @@ void objc2_appkit_hotkey_unregister(void *handle) {
 #else
 
 MOONBIT_FFI_EXPORT
-void *objc2_appkit_hotkey_register(uint32_t keycode, uint32_t modifiers,
-                                   void *box,
-                                   void (*invoke)(void *, uint32_t)) {
+void *objc2_appkit_hotkey_register(
+    uint32_t keycode, uint32_t modifiers, int32_t has_release, void *box,
+    void (*invoke)(void *, uint32_t, uint32_t)) {
   (void)keycode;
   (void)modifiers;
+  (void)has_release;
   (void)box;
   (void)invoke;
   return NULL;

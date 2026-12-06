@@ -1476,9 +1476,21 @@ test "Wave 21: SystemTrayItem status bar item, SF symbol, RGBA8 icon, NSMenu act
   menu.perform_action_for_item_at_index(0L)
   assert_eq(hits.val, 11)
 
+  tray.set_appears_disabled(true)
+  tray.set_appears_disabled(false)
+  let _ = tray.anchor_rect()
+  let click_hits = Ref(0)
+  let click_sub = tray.on_click_event(fn(ev) {
+    if !ev.is_right_click {
+      click_hits.val = click_hits.val + 1
+    }
+  })
+  click_sub.cancel()
+
   tray.remove()
   assert_true(tray.is_removed())
   assert_false(tray.is_visible())
+  assert_eq(tray.anchor_rect(), None)
   tray.remove() // idempotent
 }
 
@@ -1513,9 +1525,11 @@ test "Wave 21: GlobalHotKey registration, modifiers, and idempotent unregister" 
   assert_eq(hk.id(), 0U)
   hk.unregister() // idempotent
 
-  // Subscription wrapper
+  // Subscription wrapper with on_release
   let sub = need(
-    @AppKit.register_global_hotkey(0x4FU, mods, fn() { () }),
+    @AppKit.register_global_hotkey(0x4FU, mods, fn() { () }, on_release=fn() {
+      ()
+    }),
     "register_global_hotkey",
   )
   assert_true(sub.is_active())

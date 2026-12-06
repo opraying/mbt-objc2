@@ -281,6 +281,147 @@ pub fn SystemTrayItem::add_separator(self : SystemTrayItem) -> Unit {
 }
 
 ///|
+/// Click details delivered by `SystemTrayItem::on_click_event`.
+#derive(Eq, Debug)
+pub(all) struct SystemTrayClickEvent {
+  is_right_click : Bool
+  option_pressed : Bool
+  control_pressed : Bool
+  shift_pressed : Bool
+  command_pressed : Bool
+}
+
+///|
+/// Set whether the status item button appears dimmed/disabled
+/// (`NSStatusBarButton.appearsDisabled`).
+pub fn SystemTrayItem::set_appears_disabled(
+  self : SystemTrayItem,
+  disabled : Bool,
+) -> Unit {
+  if self.removed {
+    return
+  }
+  match self.item.button() {
+    Some(btn) => btn.set_appears_disabled(disabled)
+    None => ()
+  }
+}
+
+///|
+/// Exact screen-space rectangle of the status bar button, used to anchor a
+/// floating popover directly below the menu-bar icon.
+pub fn SystemTrayItem::anchor_rect(
+  self : SystemTrayItem,
+) -> @CoreFoundation.CGRect? {
+  if self.removed {
+    return None
+  }
+  match self.item.button() {
+    Some(btn) => {
+      let view = btn.as_nsview()
+      match view.window() {
+        Some(win) => {
+          let win_rect = view.convert_rect_to_view(view.bounds())
+          Some(win.convert_rect_to_screen(win_rect))
+        }
+        None => None
+      }
+    }
+    None => None
+  }
+}
+
+///|
+/// Register a direct click handler on the tray button (used when no `NSMenu`
+/// is attached) that receives left-click, right-click / Control-click, and
+/// modifier state (`Option`, `Control`, `Shift`, `Command`).
+///
+/// Automatically configures `sendActionOn(leftMouseUp | rightMouseUp)` so
+/// right-clicks reach the handler instead of being swallowed. Replaces any
+/// previously registered `on_click` / `on_click_event` handler.
+pub fn SystemTrayItem::on_click_event(
+  self : SystemTrayItem,
+  handler : (SystemTrayClickEvent) -> Unit,
+) -> @Objc2Runtime.Subscription {
+  match self.click_sub {
+    Some(prev) => prev.cancel()
+    None => ()
+  }
+  if self.removed {
+    return @Objc2Runtime.Subscription::empty()
+  }
+  match self.item.button() {
+    None => @Objc2Runtime.Subscription::empty()
+    Some(btn) => {
+      let ctrl = btn.as_nscontrol()
+      let prev_mask = ctrl.send_action_on(
+        NSEventMask::left_mouse_up() | NSEventMask::right_mouse_up(),
+      )
+      let raw_sub = ctrl.on_action(fn(_c) {
+        let ev : SystemTrayClickEvent = match
+          NSApplication::shared_application().current_event() {
+          Some(cur) => {
+            let flags = cur.modifier_flags()
+            let control_pressed = flags.contains(
+              NSEventModifierFlags::control(),
+            )
+            let is_right_click = cur.type_() == NSEventType::right_mouse_up() ||
+              control_pressed
+            {
+              is_right_click,
+              option_pressed: flags.contains(NSEventModifierFlags::option()),
+              control_pressed,
+              shift_pressed: flags.contains(NSEventModifierFlags::shift()),
+              command_pressed: flags.contains(NSEventModifierFlags::command()),
+            }
+          }
+          None =>
+            {
+              is_right_click: false,
+              option_pressed: false,
+              control_pressed: false,
+              shift_pressed: false,
+              command_pressed: false,
+            }
+        }
+        handler(ev)
+      })
+      let sub = @Objc2Runtime.Subscription::with_active(
+        fn() {
+          raw_sub.cancel()
+          if !self.removed {
+            ignore(
+              ctrl.send_action_on(@Objc2Runtime.Bitflags::from_bits(prev_mask)),
+            )
+          }
+        },
+        fn() { raw_sub.is_active() },
+      )
+      self.click_sub = Some(sub)
+      sub
+    }
+  }
+}
+
+///|
+/// Temporarily attach `menu`, pop it up from the status item button, and
+/// restore the previous menu attachment (typically `None` for popover-driven
+/// tray icons that show a context menu on right-click).
+pub fn SystemTrayItem::popup_menu(self : SystemTrayItem, menu : NSMenu) -> Unit {
+  if self.removed {
+    return
+  }
+  match self.item.button() {
+    None => ()
+    Some(btn) => {
+      self.item.set_menu(Some(menu))
+      btn.as_nscontrol().perform_click()
+      self.item.set_menu(self.menu)
+    }
+  }
+}
+
+///|
 /// Register a direct click handler on the tray button (used when no `NSMenu`
 /// is attached). Replaces any previously registered `on_click` handler.
 pub fn SystemTrayItem::on_click(

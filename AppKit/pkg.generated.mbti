@@ -21,11 +21,15 @@ import {
 // Values
 pub const HOTKEY_KEY_A : UInt32 = 0x00
 
+pub const HOTKEY_KEY_B : UInt32 = 0x0B
+
 pub const HOTKEY_KEY_C : UInt32 = 0x08
 
 pub const HOTKEY_KEY_D : UInt32 = 0x02
 
 pub const HOTKEY_KEY_DELETE : UInt32 = 0x33
+
+pub const HOTKEY_KEY_E : UInt32 = 0x0E
 
 pub const HOTKEY_KEY_ESCAPE : UInt32 = 0x35
 
@@ -59,9 +63,25 @@ pub const HOTKEY_KEY_G : UInt32 = 0x05
 
 pub const HOTKEY_KEY_H : UInt32 = 0x04
 
+pub const HOTKEY_KEY_I : UInt32 = 0x22
+
+pub const HOTKEY_KEY_J : UInt32 = 0x26
+
 pub const HOTKEY_KEY_K : UInt32 = 0x28
 
+pub const HOTKEY_KEY_L : UInt32 = 0x25
+
+pub const HOTKEY_KEY_M : UInt32 = 0x2E
+
+pub const HOTKEY_KEY_N : UInt32 = 0x2D
+
+pub const HOTKEY_KEY_O : UInt32 = 0x1F
+
 pub const HOTKEY_KEY_P : UInt32 = 0x23
+
+pub const HOTKEY_KEY_Q : UInt32 = 0x0C
+
+pub const HOTKEY_KEY_R : UInt32 = 0x0F
 
 pub const HOTKEY_KEY_RETURN : UInt32 = 0x24
 
@@ -69,11 +89,19 @@ pub const HOTKEY_KEY_S : UInt32 = 0x01
 
 pub const HOTKEY_KEY_SPACE : UInt32 = 0x31
 
+pub const HOTKEY_KEY_T : UInt32 = 0x11
+
 pub const HOTKEY_KEY_TAB : UInt32 = 0x30
+
+pub const HOTKEY_KEY_U : UInt32 = 0x20
 
 pub const HOTKEY_KEY_V : UInt32 = 0x09
 
+pub const HOTKEY_KEY_W : UInt32 = 0x0D
+
 pub const HOTKEY_KEY_X : UInt32 = 0x07
+
+pub const HOTKEY_KEY_Y : UInt32 = 0x10
 
 pub const HOTKEY_KEY_Z : UInt32 = 0x06
 
@@ -6623,7 +6651,7 @@ pub fn perform_haptic(String) -> Bool
 
 pub fn pump_main_run_loop_once() -> Unit
 
-pub fn register_global_hotkey(UInt32, UInt32, () -> Unit) -> @Objc2Runtime.Subscription?
+pub fn register_global_hotkey(UInt32, UInt32, () -> Unit, on_release? : () -> Unit) -> @Objc2Runtime.Subscription?
 
 pub fn run_app(on_launch~ : (@Objc2Runtime.MainThreadMarker) -> Unit, on_terminate? : () -> Unit, activation_policy? : NSApplicationActivationPolicy) -> Unit
 
@@ -6667,7 +6695,7 @@ pub fn GlobalHotKey::id(Self) -> UInt32
 pub fn GlobalHotKey::is_active(Self) -> Bool
 pub fn GlobalHotKey::keycode(Self) -> UInt32
 pub fn GlobalHotKey::modifiers(Self) -> UInt32
-pub fn GlobalHotKey::register(UInt32, UInt32, () -> Unit) -> Self?
+pub fn GlobalHotKey::register(UInt32, UInt32, () -> Unit, on_release? : () -> Unit) -> Self?
 pub fn GlobalHotKey::unregister(Self) -> Unit
 
 pub struct NSATSTypesetter(@Objc2Runtime.Object)
@@ -48230,11 +48258,21 @@ pub fn ScreenInfo::output(Self, &Logger) -> Unit
 pub fn ScreenInfo::to_string(Self) -> String
 pub impl Show for ScreenInfo
 
+#derive(Eq, @debug.Debug)
+pub(all) struct SystemTrayClickEvent {
+  is_right_click : Bool
+  option_pressed : Bool
+  control_pressed : Bool
+  shift_pressed : Bool
+  command_pressed : Bool
+}
+
 pub struct SystemTrayItem {
   // private fields
 }
 pub fn SystemTrayItem::add_menu_item(Self, String, (NSMenuItem) -> Unit, enabled? : Bool, key_equivalent? : String, checked? : Bool) -> NSMenuItem
 pub fn SystemTrayItem::add_separator(Self) -> Unit
+pub fn SystemTrayItem::anchor_rect(Self) -> @CoreFoundation.CGRect?
 pub fn SystemTrayItem::button(Self) -> NSStatusBarButton?
 pub fn SystemTrayItem::clear_menu(Self) -> Unit
 pub fn SystemTrayItem::ensure_menu(Self) -> NSMenu
@@ -48244,7 +48282,10 @@ pub fn SystemTrayItem::is_visible(Self) -> Bool
 pub fn SystemTrayItem::menu(Self) -> NSMenu?
 pub fn SystemTrayItem::new(title? : String, sf_symbol? : String, icon? : NSImage, template? : Bool, tooltip? : String, length? : Double) -> Self
 pub fn SystemTrayItem::on_click(Self, () -> Unit) -> @Objc2Runtime.Subscription
+pub fn SystemTrayItem::on_click_event(Self, (SystemTrayClickEvent) -> Unit) -> @Objc2Runtime.Subscription
+pub fn SystemTrayItem::popup_menu(Self, NSMenu) -> Unit
 pub fn SystemTrayItem::remove(Self) -> Unit
+pub fn SystemTrayItem::set_appears_disabled(Self, Bool) -> Unit
 pub fn SystemTrayItem::set_icon(Self, NSImage?, template? : Bool) -> Unit
 pub fn SystemTrayItem::set_icon_rgba8(Self, Int32, Int32, Bytes, point_size? : Double, template? : Bool) -> Bool
 pub fn SystemTrayItem::set_menu(Self, NSMenu?) -> Unit
