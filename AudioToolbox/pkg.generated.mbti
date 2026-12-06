@@ -1420,6 +1420,8 @@ pub fn ca_show(@Objc2Runtime.Ptr) -> Unit
 
 pub fn ca_show_file(@Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit
 
+pub fn configure_audio_session(category? : AudioSessionCategory, mode? : AudioSessionMode, mix_with_others? : Bool, allow_bluetooth? : Bool, default_to_speaker? : Bool, duck_others? : Bool, active? : Bool) -> Unit raise @Objc2Runtime.StatusError
+
 pub fn copy_instrument_info_from_sound_bank(@CoreFoundation.CFURL) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.StatusError
 
 pub fn copy_instrument_info_from_sound_bank_status(@CoreFoundation.CFURL) -> (Int32, @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]?)
@@ -1427,6 +1429,8 @@ pub fn copy_instrument_info_from_sound_bank_status(@CoreFoundation.CFURL) -> (In
 pub fn copy_name_from_sound_bank(@CoreFoundation.CFURL) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.StatusError
 
 pub fn copy_name_from_sound_bank_status(@CoreFoundation.CFURL) -> (Int32, @Objc2Runtime.CFRetained[@CoreFoundation.CFString]?)
+
+pub fn deactivate_audio_session(notify_others? : Bool) -> Unit raise @Objc2Runtime.StatusError
 
 pub fn dispose_au_graph(AUGraph) -> Unit raise @Objc2Runtime.StatusError
 
@@ -6627,6 +6631,40 @@ pub fn AudioQueueTimeline::from_ptr(@Objc2Runtime.Ptr) -> Self
 pub fn AudioQueueTimeline::not_equal(Self, Self) -> Bool
 pub impl Eq for AudioQueueTimeline
 
+#derive(Eq, @debug.Debug)
+pub(all) enum AudioSessionCategory {
+  Ambient
+  SoloAmbient
+  Playback
+  Record
+  PlayAndRecord
+  MultiRoute
+}
+pub fn AudioSessionCategory::equal(Self, Self) -> Bool
+pub fn AudioSessionCategory::not_equal(Self, Self) -> Bool
+pub fn AudioSessionCategory::output(Self, &Logger) -> Unit
+pub fn AudioSessionCategory::to_repr(Self) -> @debug.Repr
+pub fn AudioSessionCategory::to_string(Self) -> String
+pub impl Show for AudioSessionCategory
+
+#derive(Eq, @debug.Debug)
+pub(all) enum AudioSessionMode {
+  Default
+  VoiceChat
+  VideoChat
+  GameChat
+  Measurement
+  MoviePlayback
+  VideoRecording
+  SpokenAudio
+}
+pub fn AudioSessionMode::equal(Self, Self) -> Bool
+pub fn AudioSessionMode::not_equal(Self, Self) -> Bool
+pub fn AudioSessionMode::output(Self, &Logger) -> Unit
+pub fn AudioSessionMode::to_repr(Self) -> @debug.Repr
+pub fn AudioSessionMode::to_string(Self) -> String
+pub impl Show for AudioSessionMode
+
 pub enum AudioSettingsFlags {
 }
 pub fn AudioSettingsFlags::expert_parameter() -> @Objc2Runtime.Bitflags[Self]
@@ -7915,6 +7953,29 @@ pub fn MusicTrack::set_dest_node(Self, Int32) -> Unit raise @Objc2Runtime.Status
 pub fn MusicTrack::set_property(Self, UInt32, Bytes, UInt32) -> Unit raise @Objc2Runtime.StatusError
 pub impl Eq for MusicTrack
 
+pub struct PcmInputStream {
+  // private fields
+}
+pub fn PcmInputStream::available_frames(Self) -> Int32
+pub fn PcmInputStream::channels(Self) -> Int32
+pub fn PcmInputStream::clear_buffer(Self) -> Unit
+pub fn PcmInputStream::close(Self) -> Unit
+pub fn PcmInputStream::frames_captured(Self) -> UInt64
+pub fn PcmInputStream::frames_per_buffer(Self) -> Int32
+pub fn PcmInputStream::interruption_count(Self) -> UInt64
+pub fn PcmInputStream::is_running(Self) -> Bool
+pub fn PcmInputStream::media_reset_count(Self) -> UInt64
+pub fn PcmInputStream::open(sample_rate? : Double, channels? : Int32, frames_per_buffer? : Int32, ring_capacity_frames? : Int32, offline? : Bool) -> Self raise @Objc2Runtime.StatusError
+pub fn PcmInputStream::overrun_frames(Self) -> UInt64
+pub fn PcmInputStream::pull_f32_samples(Self, FixedArray[Float], max_frames? : Int32) -> Int32
+pub fn PcmInputStream::push_offline_f32(Self, FixedArray[Float], frame_count? : Int32) -> Int32
+pub fn PcmInputStream::resume_(Self) -> Unit raise @Objc2Runtime.StatusError
+pub fn PcmInputStream::ring_capacity_frames(Self) -> Int32
+pub fn PcmInputStream::sample_rate(Self) -> Double
+pub fn PcmInputStream::start(Self) -> Unit raise @Objc2Runtime.StatusError
+pub fn PcmInputStream::state(Self) -> PcmOutputState
+pub fn PcmInputStream::suspend(Self) -> Unit raise @Objc2Runtime.StatusError
+
 #derive(Eq, @debug.Debug)
 pub(all) enum PcmOutputState {
   Idle
@@ -7940,7 +8001,9 @@ pub fn PcmOutputStream::close(Self) -> Unit
 pub fn PcmOutputStream::current_time_seconds(Self) -> Double
 pub fn PcmOutputStream::frames_per_buffer(Self) -> Int32
 pub fn PcmOutputStream::frames_rendered(Self) -> UInt64
+pub fn PcmOutputStream::interruption_count(Self) -> UInt64
 pub fn PcmOutputStream::is_running(Self) -> Bool
+pub fn PcmOutputStream::media_reset_count(Self) -> UInt64
 pub fn PcmOutputStream::new(sample_rate? : Double, channels? : Int32, frames_per_buffer? : Int32, ring_capacity_frames? : Int32) -> Self raise @Objc2Runtime.StatusError
 pub fn PcmOutputStream::new_offline(sample_rate? : Double, channels? : Int32, frames_per_buffer? : Int32, ring_capacity_frames? : Int32) -> Self raise @Objc2Runtime.StatusError
 pub fn PcmOutputStream::output_latency_seconds(Self) -> Double

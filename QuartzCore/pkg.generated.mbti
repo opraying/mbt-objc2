@@ -2065,6 +2065,7 @@ pub fn CAMetalLayer::new() -> Self
 pub fn CAMetalLayer::new_with_layer(@Foundation.NSObject) -> Self
 pub fn CAMetalLayer::next_drawable(Self) -> CAMetalDrawable?
 pub fn CAMetalLayer::not_equal(Self, Self) -> Bool
+pub fn CAMetalLayer::on_metal_display_link(Self, (CAMetalDisplayLink, CAMetalDisplayLinkUpdate) -> Unit, preferred_frame_rate_range? : CAFrameRateRange, preferred_frame_latency? : Double) -> @Objc2Runtime.Subscription
 pub fn CAMetalLayer::output(Self, &Logger) -> Unit
 pub fn CAMetalLayer::pixel_format(Self) -> @Metal.MTLPixelFormat
 pub fn CAMetalLayer::preferred_device(Self) -> @Metal.MTLDevice?
@@ -2092,9 +2093,11 @@ pub fn CAMetalLayer::superclass() -> @Objc2Runtime.Class
 pub fn CAMetalLayer::supports_secure_coding() -> Bool
 pub fn CAMetalLayer::tap(Self, (Self) -> Unit) -> Self
 pub fn CAMetalLayer::to_string(Self) -> String
+pub fn CAMetalLayer::update_drawable_size_if_changed(Self, Double, Double, Double, DrawableSizeCache) -> Bool
 pub fn CAMetalLayer::use_stored_accessor() -> Bool
 pub fn CAMetalLayer::version() -> Int64
 pub fn CAMetalLayer::wants_extended_dynamic_range_content(Self) -> Bool
+pub fn[R] CAMetalLayer::with_live_resize_transaction(Self, () -> R raise?) -> R raise?
 pub impl Eq for CAMetalLayer
 pub impl Hash for CAMetalLayer
 pub impl Show for CAMetalLayer
@@ -3128,6 +3131,13 @@ pub impl Show for CAValueFunction
 pub impl @Foundation.IsNSObject for CAValueFunction
 pub impl @Objc2Runtime.ObjCObject for CAValueFunction
 pub impl IsCAValueFunction for CAValueFunction
+
+pub struct DrawableSizeCache {
+  mut width_px : Double
+  mut height_px : Double
+  mut scale : Double
+}
+pub fn DrawableSizeCache::new() -> Self
 
 // Type aliases
 pub using @Objc2Runtime {type Class}

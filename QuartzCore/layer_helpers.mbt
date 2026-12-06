@@ -308,3 +308,153 @@ pub fn CAGradientLayer::set_location_stops(
   }
   self.set_locations(Some(@Foundation.NSArrayOf::from_array(nums[:])))
 }
+
+///|
+/// Cached pixel dimensions and backing scale factor used with
+/// `CAMetalLayer::update_drawable_size_if_changed` to avoid redundant
+/// swapchain reallocations on frames where window size and DPI did not change.
+pub struct DrawableSizeCache {
+  mut width_px : Double
+  mut height_px : Double
+  mut scale : Double
+}
+
+///|
+/// Create an empty `DrawableSizeCache` (zero dimensions and scale).
+pub fn DrawableSizeCache::new() -> DrawableSizeCache {
+  { width_px: 0.0, height_px: 0.0, scale: 0.0, }
+}
+
+///|
+/// Update `self`'s `contentsScale` and `drawableSize` (`width_pt * scale`,
+/// `height_pt * scale`) inside a `CATransaction::without_actions` block only
+/// when the resolved pixel size or scale differs from `cache`.
+///
+/// Automatically skips zero or negative dimensions (`width_pt <= 0`,
+/// `height_pt <= 0`, `scale <= 0`) to prevent invalid zero-sized Metal drawable
+/// allocations during minimize/collapse transitions. Returns `true` when the
+/// layer's drawable size or scale was updated.
+pub fn CAMetalLayer::update_drawable_size_if_changed(
+  self : CAMetalLayer,
+  width_pt : Double,
+  height_pt : Double,
+  scale : Double,
+  cache : DrawableSizeCache,
+) -> Bool {
+  if width_pt <= 0.0 || height_pt <= 0.0 || scale <= 0.0 {
+    return false
+  }
+  let px_w = (width_pt * scale).round()
+  let px_h = (height_pt * scale).round()
+  if px_w <= 0.0 || px_h <= 0.0 {
+    return false
+  }
+  if (px_w - cache.width_px).abs() < 0.5 &&
+    (px_h - cache.height_px).abs() < 0.5 &&
+    (scale - cache.scale).abs() < 1.0e-4 {
+    return false
+  }
+  cache.width_px = px_w
+  cache.height_px = px_h
+  cache.scale = scale
+  CATransaction::without_actions(fn() {
+    self.as_calayer().set_contents_scale(scale)
+    self.set_drawable_size(@CoreFoundation.CGSize::new(px_w, px_h))
+  })
+  true
+}
+
+///|
+/// Execute a tear-free live-resize render pass on `self` by enabling
+/// `presentsWithTransaction` and wrapping `f` in `CATransaction::without_actions`.
+///
+/// Restores `self`'s previous `presentsWithTransaction` value via `defer` even
+/// if `f` raises. Inside `f`, encode the frame, call `cmd.commit()`,
+/// `cmd.wait_until_scheduled()`, and then `drawable.present()` so CoreAnimation
+/// commits the resized window frame and Metal drawable atomically without
+/// black-border flashes or stretched content.
+pub fn[R] CAMetalLayer::with_live_resize_transaction(
+  self : CAMetalLayer,
+  f : () -> R raise?,
+) -> R raise? {
+  let prev = self.presents_with_transaction()
+  self.set_presents_with_transaction(true)
+  defer self.set_presents_with_transaction(prev)
+  CATransaction::without_actions(f)
+}
+
+///|
+/// Attach a `CAMetalDisplayLink` (macOS 14+ / iOS 17+ / tvOS 17+ / visionOS 1+)
+/// to `self` on `NSRunLoop.mainRunLoop` in `NSRunLoopCommonModes`, invoking
+/// `handler(link, update)` for each scheduled drawable frame.
+///
+/// Pass `preferred_frame_rate_range` (e.g.
+/// `CAFrameRateRange::new(60.0, 120.0, 120.0)`) for ProMotion displays and
+/// `preferred_frame_latency` (in frames, e.g. `1.0` or `2.0`) to tune input
+/// latency.
+///
+/// Because `CAMetalDisplayLink` strongly retains `self` while scheduled on the
+/// run loop, the returned `Subscription` owns an internal `on_dealloc` guard
+/// object: dropping the `Subscription` without calling `cancel()` automatically
+/// invalidates the display link and releases both the delegate and `self`. Keep
+/// the returned `Subscription` alive for as long as frame callbacks are desired.
+/// Returns `Subscription::empty()` if `CAMetalDisplayLink` is unavailable.
+pub fn CAMetalLayer::on_metal_display_link(
+  self : CAMetalLayer,
+  handler : (CAMetalDisplayLink, CAMetalDisplayLinkUpdate) -> Unit,
+  preferred_frame_rate_range? : CAFrameRateRange,
+  preferred_frame_latency? : Double,
+) -> @Objc2Runtime.Subscription {
+  guard CAMetalDisplayLink::static_class() is Some(_) else {
+    return @Objc2Runtime.Subscription::empty()
+  }
+  let del = CAMetalDisplayLinkDelegate::implement(fn(decl) {
+    decl
+    |> CAMetalDisplayLinkDelegate::on_needs_update(fn(_me, link, update) {
+      handler(link, update)
+    })
+  })
+  let link = CAMetalDisplayLink::new_with_metal_layer(self)
+  link.set_delegate(Some(del))
+  match preferred_frame_rate_range {
+    Some(r) =>
+      link.set_preferred_frame_rate_range((r.minimum, r.maximum, r.preferred))
+    None => ()
+  }
+  match preferred_frame_latency {
+    Some(lat) if lat > 0.0 => link.set_preferred_frame_latency(lat)
+    _ => ()
+  }
+  let mode = @Foundation.NSRunLoop::common_modes().unwrap_or(
+    @Foundation.NSString::of("kCFRunLoopCommonModes"),
+  )
+  link.add_to_run_loop(@Foundation.NSRunLoop::main_run_loop(), for_mode=mode)
+  let link_slot : Ref[CAMetalDisplayLink?] = { val: Some(link), }
+  let del_slot : Ref[CAMetalDisplayLinkDelegate?] = { val: Some(del), }
+  let teardown_raw = fn() {
+    match link_slot.val {
+      Some(l) => {
+        link_slot.val = None
+        l.set_delegate(None)
+        l.invalidate()
+      }
+      None => ()
+    }
+    del_slot.val = None
+  }
+  let guard_obj = @Foundation.NSObject::new().as_object()
+  let guard_dealloc_sub = @Objc2Runtime.on_dealloc(guard_obj, fn() {
+    teardown_raw()
+  })
+  @Objc2Runtime.Subscription::with_active(
+    fn() {
+      ignore(guard_obj)
+      guard_dealloc_sub.cancel()
+      teardown_raw()
+    },
+    fn() {
+      ignore(guard_obj)
+      !(link_slot.val is None)
+    },
+  )
+}

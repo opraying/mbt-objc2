@@ -16,8 +16,7 @@ fn[T] need(value : T?, what : String) -> T {
 
 ///|
 fn system_device() -> @Metal.MTLDevice {
-  let obj = need(@Metal.mtl_system_default_device(), "no Metal device")
-  @Metal.MTLDevice::from_object(obj)
+  need(@Metal.mtl_create_system_default_device(), "no Metal device")
 }
 
 ///|

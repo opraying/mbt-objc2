@@ -37,11 +37,13 @@ extern "C" fn objc2_nw_connection_create_endpoint(
 ) -> NullableObject = "objc2_nw_connection_create_endpoint"
 
 ///|
-#borrow(conn, ready_box)
-extern "C" fn objc2_nw_connection_start_async(
+#borrow(conn, ready_box, waiting_stream)
+extern "C" fn objc2_nw_connection_start_async_ex(
   conn : Object,
   ready_box : @Objc2Runtime.AsyncBox,
-) -> Unit = "objc2_nw_connection_start_async"
+  fail_on_waiting : Int32,
+  waiting_stream : @Objc2Runtime.AsyncStream,
+) -> Unit = "objc2_nw_connection_start_async_ex"
 
 ///|
 #borrow(conn, data, done_box)
@@ -224,6 +226,7 @@ pub async fn NWAsyncListener::accept_async(
       Some(Some(conn_obj)) =>
         return Some({
           raw: conn_obj,
+          waiting_stream: @Objc2Runtime.AsyncStream::new(),
           is_datagram: self.is_datagram,
           started: false,
           start_result: None,
@@ -247,6 +250,7 @@ pub fn NWAsyncListener::cancel(self : NWAsyncListener) -> Unit {
 /// Asynchronous TCP/UDP network connection wrapping `nw_connection_t`.
 pub struct NWAsyncConnection {
   priv raw : Object
+  priv waiting_stream : @Objc2Runtime.AsyncStream
   priv is_datagram : Bool
   priv mut started : Bool
   priv mut start_result : Result[Unit, Int32]?
@@ -267,6 +271,7 @@ pub fn NWAsyncConnection::connect_tcp(
     Some(raw) =>
       Some({
         raw,
+        waiting_stream: @Objc2Runtime.AsyncStream::new(),
         is_datagram: false,
         started: false,
         start_result: None,
@@ -290,6 +295,7 @@ pub fn NWAsyncConnection::connect_udp(
     Some(raw) =>
       Some({
         raw,
+        waiting_stream: @Objc2Runtime.AsyncStream::new(),
         is_datagram: true,
         started: false,
         start_result: None,
@@ -309,6 +315,7 @@ pub fn NWAsyncConnection::from_endpoint(
   let raw = nw_connection_create(endpoint, parameters).as_object()
   Some({
     raw,
+    waiting_stream: @Objc2Runtime.AsyncStream::new(),
     is_datagram,
     started: false,
     start_result: None,
@@ -325,8 +332,16 @@ pub fn NWAsyncConnection::as_object(self : NWAsyncConnection) -> Object {
 ///|
 /// Start the connection on a serial GCD queue and suspend until it reaches
 /// `nw_connection_state_ready`, returning `Ok(())` or `Err(error_code)`.
+///
+/// Pass `fail_on_waiting = true` on iOS/mobile targets to fail fast (and cancel
+/// the connection) if the path enters `nw_connection_state_waiting` (e.g.
+/// airplane mode, network handoff, or denied Local Network permission) instead
+/// of suspending indefinitely. When `fail_on_waiting = false` (default),
+/// waiting error codes can be observed asynchronously via
+/// `next_waiting_error_async()`.
 pub async fn NWAsyncConnection::start_async(
   self : NWAsyncConnection,
+  fail_on_waiting~ : Bool = false,
 ) -> Result[Unit, Int32] {
   if self.started {
     return match self.start_result {
@@ -343,11 +358,34 @@ pub async fn NWAsyncConnection::start_async(
     self.started = false
     self.cancel()
   }
-  objc2_nw_connection_start_async(self.raw, ready_box)
+  objc2_nw_connection_start_async_ex(
+    self.raw,
+    ready_box,
+    if fail_on_waiting {
+      1
+    } else {
+      0
+    },
+    self.waiting_stream,
+  )
   let code = ready_box.wait_i64().to_int()
   let res = if code == 0 { Ok(()) } else { Err(code) }
   self.start_result = Some(res)
   res
+}
+
+///|
+/// Suspend until the connection emits a `nw_connection_state_waiting` error
+/// code (POSIX / DNS / TLS), or return `None` once the connection is failed or
+/// cancelled. Useful for surfacing offline / Local Network permission UI while
+/// `start_async()` waits for connectivity.
+pub async fn NWAsyncConnection::next_waiting_error_async(
+  self : NWAsyncConnection,
+) -> Int32? {
+  match self.waiting_stream.next_i64() {
+    Some(code) => Some(code.to_int())
+    None => None
+  }
 }
 
 ///|
@@ -451,6 +489,7 @@ pub async fn NWAsyncConnection::receive_message_async(
 /// Cancel the connection and release its network resources.
 pub fn NWAsyncConnection::cancel(self : NWAsyncConnection) -> Unit {
   self.cancelled = true
+  self.waiting_stream.close()
   objc2_nw_connection_cancel_sync(self.raw)
 }
 

@@ -314,7 +314,11 @@ case "${TARGET}" in
   tvos|tvos-sim) MIN_OS="${OBJC2_MIN_TVOS}" ;;
   watchos|watchos-sim) MIN_OS="${OBJC2_MIN_WATCHOS}" ;;
   visionos|visionos-sim) MIN_OS="${OBJC2_MIN_VISIONOS}" ;;
-  maccatalyst) MIN_OS="${OBJC2_MIN_MACCATALYST}" ;;
+  maccatalyst)
+    # LaunchServices validates LSMinimumSystemVersion against macOS version
+    # (iOS/Catalyst major N maps to macOS major N - 3, e.g. 17.0 -> 14.0).
+    MIN_OS="$(python3 -c 'import sys; p=sys.argv[1].split("."); maj=max(11, int(p[0])-3); print(f"{maj}.{p[1]}" if len(p)>1 else f"{maj}.0")' "${OBJC2_MIN_MACCATALYST}")"
+    ;;
 esac
 
 python3 - "${PLIST_PATH}" "${TARGET}" "${EXEC_NAME}" "${BUNDLE_ID}" "${APP_NAME}" \
@@ -372,10 +376,33 @@ else:
         data["LSRequiresIPhoneOS"] = True
         data["UIDeviceFamily"] = [1, 2]
         data["UILaunchScreen"] = {}
+        data["UIApplicationSceneManifest"] = {
+            "UIApplicationSupportsMultipleScenes": False,
+            "UISceneConfigurations": {},
+        }
+        data["UISupportedInterfaceOrientations"] = [
+            "UIInterfaceOrientationPortrait",
+            "UIInterfaceOrientationLandscapeLeft",
+            "UIInterfaceOrientationLandscapeRight",
+        ]
+        data["UISupportedInterfaceOrientations~ipad"] = [
+            "UIInterfaceOrientationPortrait",
+            "UIInterfaceOrientationPortraitUpsideDown",
+            "UIInterfaceOrientationLandscapeLeft",
+            "UIInterfaceOrientationLandscapeRight",
+        ]
     elif target in ("tvos", "tvos-sim"):
         data["UIDeviceFamily"] = [3]
     elif target in ("visionos", "visionos-sim"):
         data["UIDeviceFamily"] = [7]
+        data["UIApplicationSceneManifest"] = {
+            "UIApplicationPreferredDefaultSceneSessionRole": "UIWindowSceneSessionRoleApplication",
+            "UIApplicationSupportsMultipleScenes": True,
+            "UISceneConfigurations": {},
+        }
+    elif target in ("watchos", "watchos-sim"):
+        data["UIDeviceFamily"] = [4]
+        data["WKApplication"] = True
 
 with open(plist_path, "wb") as f:
     plistlib.dump(data, f, fmt=plistlib.FMT_XML, sort_keys=True)
@@ -402,10 +429,17 @@ echo "==> Bundled ${OUT_APP} (target=${TARGET}, id=${BUNDLE_ID}, sign=${SIGN_ID}
 
 if [[ "${RUN_AFTER}" -eq 1 ]]; then
   case "${TARGET}" in
-    macos|maccatalyst)
+    macos)
       exec "${EXEC_DIR}/${EXEC_NAME}" ${RUN_ARGS[@]+"${RUN_ARGS[@]}"}
       ;;
-    ios-sim|tvos-sim|visionos-sim)
+    maccatalyst)
+      if [[ ${#RUN_ARGS[@]} -gt 0 ]]; then
+        exec open -W -n "${OUT_APP}" --args "${RUN_ARGS[@]}"
+      else
+        exec open -W -n "${OUT_APP}"
+      fi
+      ;;
+    ios-sim|tvos-sim|visionos-sim|watchos-sim)
       xcrun simctl install booted "${OUT_APP}"
       exec xcrun simctl launch --console-pty booted "${BUNDLE_ID}" ${RUN_ARGS[@]+"${RUN_ARGS[@]}"}
       ;;

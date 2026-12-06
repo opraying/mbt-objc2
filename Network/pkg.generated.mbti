@@ -1414,10 +1414,11 @@ pub fn NWAsyncConnection::cancel(Self) -> Unit
 pub fn NWAsyncConnection::connect_tcp(String, Int32) -> Self?
 pub fn NWAsyncConnection::connect_udp(String, Int32) -> Self?
 pub fn NWAsyncConnection::from_endpoint(@Objc2Runtime.Object, @Objc2Runtime.Object, is_datagram? : Bool) -> Self?
+pub async fn NWAsyncConnection::next_waiting_error_async(Self) -> Int32?
 pub async fn NWAsyncConnection::receive_async(Self, min_len? : Int32, max_len? : Int32) -> Result[(Bytes, Bool), Int32]
 pub async fn NWAsyncConnection::receive_message_async(Self) -> Result[(Bytes, Bool), Int32]
 pub async fn NWAsyncConnection::send_async(Self, Bytes, is_complete? : Bool) -> Result[Unit, Int32]
-pub async fn NWAsyncConnection::start_async(Self) -> Result[Unit, Int32]
+pub async fn NWAsyncConnection::start_async(Self, fail_on_waiting? : Bool) -> Result[Unit, Int32]
 pub fn NWAsyncConnection::stream(Self) -> NWConnectionStream
 
 pub struct NWAsyncListener {

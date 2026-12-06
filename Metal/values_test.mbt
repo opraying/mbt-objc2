@@ -25,10 +25,9 @@ test "OC-10: MTLClearColor, MTLViewport, MTLScissorRect structs" {
   assert_eq(@Metal.MTLScissorRect::from_tuple((10UL, 20UL, 100UL, 200UL)), sr)
   assert_true(sr.to_string().contains("MTLScissorRect"))
 
-  match @Metal.mtl_system_default_device() {
+  match @Metal.mtl_create_system_default_device() {
     None => ()
-    Some(dev_obj) => {
-      let dev = @Metal.MTLDevice::from_object(dev_obj)
+    Some(dev) => {
       let queue = dev.new_command_queue().unwrap()
       let tex_desc = @Metal.MTLTextureDescriptor::texture2_d_descriptor_with_pixel_format(
         @Metal.MTL_PIXEL_FORMAT_RGBA8_UNORM,

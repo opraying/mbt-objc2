@@ -284,16 +284,19 @@ test "Wave 18: UIImage::from_bytes, UITextField::on_submit, UITextView::on_text_
     assert_eq(submitted, ["hello submit"])
 
     // selection_range / set_selection_range inside a window when editing
-    let win = @UIKit.UIWindow::new_with_frame(
-      @CoreFoundation.CGRect::new(0.0, 0.0, 320.0, 200.0),
-    )
-    win.as_uiview().add_subview(tf.as_uiview())
-    tf.as_uiview().set_frame_rect(10.0, 10.0, 200.0, 36.0)
-    win.make_key_and_visible()
-    ignore(tf.as_uiresponder().become_first_responder())
-    tf.set_selection_range(2, 4)
-    assert_eq(tf.selection_range(), Some((2, 4)))
-    ignore(tf.as_uiresponder().resign_first_responder())
+    // (headless Mac Catalyst CLI test binaries have no NSApplication yet).
+    if !(@Objc2Runtime.target_os() is @Objc2Runtime.MacCatalyst) {
+      let win = @UIKit.UIWindow::new_with_frame(
+        @CoreFoundation.CGRect::new(0.0, 0.0, 320.0, 200.0),
+      )
+      win.as_uiview().add_subview(tf.as_uiview())
+      tf.as_uiview().set_frame_rect(10.0, 10.0, 200.0, 36.0)
+      win.make_key_and_visible()
+      ignore(tf.as_uiresponder().become_first_responder())
+      tf.set_selection_range(2, 4)
+      assert_eq(tf.selection_range(), Some((2, 4)))
+      ignore(tf.as_uiresponder().resign_first_responder())
+    }
 
     let tv = @UIKit.UITextView::new()
     let other_tv = @UIKit.UITextView::new()
@@ -348,16 +351,18 @@ test "Wave 19: UITextView::selection_range and set_selection_range" {
     tv.set_selection_range(50, 4)
     assert_eq(tv.selection_range(), Some((11, 0)))
 
-    let win = @UIKit.UIWindow::new_with_frame(
-      @CoreFoundation.CGRect::new(0.0, 0.0, 320.0, 200.0),
-    )
-    win.as_uiview().add_subview(tv.as_uiview())
-    tv.as_uiview().set_frame_rect(10.0, 10.0, 280.0, 100.0)
-    win.make_key_and_visible()
-    ignore(tv.as_uiresponder().become_first_responder())
-    tv.set_selection_range(6, 5)
-    assert_eq(tv.selection_range(), Some((6, 5)))
-    ignore(tv.as_uiresponder().resign_first_responder())
+    if !(@Objc2Runtime.target_os() is @Objc2Runtime.MacCatalyst) {
+      let win = @UIKit.UIWindow::new_with_frame(
+        @CoreFoundation.CGRect::new(0.0, 0.0, 320.0, 200.0),
+      )
+      win.as_uiview().add_subview(tv.as_uiview())
+      tv.as_uiview().set_frame_rect(10.0, 10.0, 280.0, 100.0)
+      win.make_key_and_visible()
+      ignore(tv.as_uiresponder().become_first_responder())
+      tv.set_selection_range(6, 5)
+      assert_eq(tv.selection_range(), Some((6, 5)))
+      ignore(tv.as_uiresponder().resign_first_responder())
+    }
   } else {
     let tv_stub = @UIKit.UITextView::from_object(
       @Foundation.NSObject::new().as_object(),
@@ -520,5 +525,116 @@ test "Wave 3: UIGestureRecognizer::state/on_action, UIImage::system_symbol, UISc
     )
     let ssub = sv_stub.on_did_scroll(fn(_s) { () })
     assert_false(ssub.is_active())
+  }
+}
+
+///|
+fn attach_display_frame_on_ephemeral_view() -> @Objc2Runtime.Subscription {
+  let v = @UIKit.UIView::new()
+  v.on_display_frame(
+    fn(_ts) { () },
+    preferred_frame_rate_range=@QuartzCore.CAFrameRateRange::new(
+      60.0, 120.0, 120.0,
+    ),
+  )
+}
+
+///|
+fn attach_trait_change_on_ephemeral_view() -> @Objc2Runtime.Subscription {
+  let v = @UIKit.UIView::new()
+  v.on_user_interface_style_change(fn(_v) { () })
+}
+
+///|
+test "UIKIT-P1-4 & UIKIT-P2-3: on_display_frame dealloc cleanup, ProMotion range, safeAreaInsets, keyboard, trait_change" {
+  if @UIKit.is_uikit_available() {
+    // on_display_frame auto-invalidates when owning UIView deallocates
+    let sub = @Objc2Runtime.autoreleasepool(fn() {
+      attach_display_frame_on_ephemeral_view()
+    })
+    assert_false(sub.is_active())
+    sub.cancel()
+
+    // trait_change auto-cleans when owning UIView deallocates
+    let tsub = @Objc2Runtime.autoreleasepool(fn() {
+      attach_trait_change_on_ephemeral_view()
+    })
+    assert_false(tsub.is_active())
+    tsub.cancel()
+
+    // safeAreaInsets helpers
+    let v = @UIKit.UIView::new_with_frame(
+      @CoreFoundation.CGRect::new(0.0, 0.0, 390.0, 844.0),
+    )
+    defer @Objc2Runtime.keep_alive(v)
+    let win_opt : @UIKit.UIWindow? = if !(@Objc2Runtime.target_os()
+      is @Objc2Runtime.MacCatalyst) {
+      let w = @UIKit.UIWindow::new_with_frame(
+        @CoreFoundation.CGRect::new(0.0, 0.0, 390.0, 844.0),
+      )
+      w.as_uiview().add_subview(v)
+      Some(w)
+    } else {
+      None
+    }
+    defer ignore(win_opt)
+    let (top, left, bottom, right) = v.safe_area_insets_tuple()
+    assert_true(top >= 0.0 && left >= 0.0 && bottom >= 0.0 && right >= 0.0)
+    let insets = v.safe_area_insets_or_zero()
+    assert_eq(insets.top, top)
+    assert_eq(insets.bottom, bottom)
+
+    // Keyboard frame change notification decoding & overlap calculation
+    let events : Array[@UIKit.KeyboardFrameEvent] = []
+    let ksub = v.on_keyboard_frame_change(fn(ev) { events.push(ev) })
+    assert_true(ksub.is_active())
+    let name = @UIKit.ui_keyboard_will_change_frame_notification().unwrap_or(
+      "UIKeyboardWillChangeFrameNotification",
+    )
+    let end_key = @UIKit.ui_keyboard_frame_end_user_info_key().unwrap_or(
+      "UIKeyboardFrameEndUserInfoKey",
+    )
+    let dur_key = @UIKit.ui_keyboard_animation_duration_user_info_key().unwrap_or(
+      "UIKeyboardAnimationDurationUserInfoKey",
+    )
+    let curve_key = @UIKit.ui_keyboard_animation_curve_user_info_key().unwrap_or(
+      "UIKeyboardAnimationCurveUserInfoKey",
+    )
+    let info = @Foundation.NSMutableDictionary::new()
+    let kb_rect = @CoreFoundation.CGRect::new(0.0, 544.0, 390.0, 300.0)
+    let rect_val = @UIKit.ns_value_value_with_cg_rect(kb_rect)
+    info.set_object_for_key(
+      rect_val.as_nsobject(),
+      @Foundation.NSString::of(end_key).as_nsobject(),
+    )
+    info.set_object_for_key(
+      @Foundation.NSNumber::number_with_double(0.25).as_nsobject(),
+      @Foundation.NSString::of(dur_key).as_nsobject(),
+    )
+    info.set_object_for_key(
+      @Foundation.NSNumber::number_with_integer(7L).as_nsobject(),
+      @Foundation.NSString::of(curve_key).as_nsobject(),
+    )
+    let center = @Foundation.NSNotificationCenter::default_center()
+    center.post_notification_name(
+      @Foundation.NSString::of(name),
+      user_info=info.as_nsdictionary(),
+    )
+    assert_eq(events.length(), 1)
+    assert_eq(events[0].end_frame.size.height, 300.0)
+    assert_eq(events[0].duration, 0.25)
+    assert_eq(events[0].animation_curve, 7L)
+    assert_eq(events[0].height, 300.0)
+    ksub.cancel()
+    assert_false(ksub.is_active())
+  } else {
+    let v_stub = @UIKit.UIView::from_object(
+      @Foundation.NSObject::new().as_object(),
+    )
+    assert_eq(v_stub.safe_area_insets_tuple(), (0.0, 0.0, 0.0, 0.0))
+    let ksub = v_stub.on_keyboard_frame_change(fn(_ev) { () })
+    assert_false(ksub.is_active())
+    let gsub = @UIKit.on_keyboard_frame_change(fn(_ev) { () })
+    assert_false(gsub.is_active())
   }
 }

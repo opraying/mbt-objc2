@@ -18,7 +18,15 @@ source scripts/min-os.env
 
 targets=("$@")
 [[ ${#targets[@]} -eq 0 ]] && targets=(macos ios-sim tvos-sim visionos-sim watchos-sim maccatalyst)
-MOON_INC="$(cd "$(dirname "$(command -v moon)")/../include" && pwd)"
+MOON_BIN_DIR="$(dirname "$(command -v moon)")"
+if [[ -d "${MOON_BIN_DIR}/../include" ]]; then
+  MOON_INC="$(cd "${MOON_BIN_DIR}/../include" && pwd)"
+elif [[ -d "${MOON_HOME:-$HOME/.moon}/include" ]]; then
+  MOON_INC="$(cd "${MOON_HOME:-$HOME/.moon}/include" && pwd)"
+else
+  echo "error: cannot locate moon include directory" >&2
+  exit 1
+fi
 
 stubs=()
 while IFS= read -r f; do stubs+=("$f"); done < <(python3 - <<'PY'

@@ -86,7 +86,6 @@ APPLE_MBT_TARGETS = {
     "appletvsimulator": "tvos-sim",
     "tvos-simulator": "tvos-sim",
     "watchos": "watchos",
-    "watchos-arm64_32": "watchos",
     "watchos-arm64": "watchos",
     "watchos-sim": "watchos-sim",
     "watchos-sim-arm64": "watchos-sim",
@@ -116,6 +115,9 @@ STATIC = {
 PROVIDED_BY_RUNTIME = {"Foundation"}
 # Extra frameworks a package's own stubs touch (beyond its own framework).
 EXTRA = {
+    "AVFoundation": ["CoreMedia", "CoreVideo", "IOSurface"],
+    "AudioToolbox": ["AVFAudio", "CoreAudio"],
+    "CoreGraphics": ["IOSurface"],
     "CoreVideo": ["Metal", "IOSurface"],
     "ScreenCaptureKit": ["CoreVideo", "IOSurface"],
 }

@@ -647,3 +647,100 @@ test "CALayer::set_contents_iosurface binds IOSurfaceRef zero-copy and balances 
   assert_eq(rc_after, rc0)
   surf.release()
 }
+
+///|
+fn drop_metal_display_link_subscription_without_cancel(
+  layer_dealloced : Ref[Bool],
+) -> Unit {
+  let layer = @QuartzCore.CAMetalLayer::new()
+  let dealloc_obs = @Objc2Runtime.on_dealloc(layer.as_object(), fn() {
+    layer_dealloced.val = true
+  })
+  let sub = layer.on_metal_display_link(
+    fn(_link, _update) { () },
+    preferred_frame_rate_range=@QuartzCore.CAFrameRateRange::new(
+      60.0, 120.0, 120.0,
+    ),
+    preferred_frame_latency=2.0,
+  )
+  ignore(dealloc_obs)
+  ignore(sub)
+}
+
+///|
+test "RENDER-3: CAMetalLayer update_drawable_size_if_changed, with_live_resize_transaction, and on_metal_display_link" {
+  let layer = @QuartzCore.CAMetalLayer::new()
+  let cache = @QuartzCore.DrawableSizeCache::new()
+
+  // Zero / negative dimensions are skipped safely
+  assert_false(layer.update_drawable_size_if_changed(0.0, 100.0, 2.0, cache))
+  assert_false(layer.update_drawable_size_if_changed(100.0, -1.0, 2.0, cache))
+  assert_false(layer.update_drawable_size_if_changed(100.0, 100.0, 0.0, cache))
+
+  // First valid update applies size and scale
+  assert_true(layer.update_drawable_size_if_changed(320.0, 240.0, 2.0, cache))
+  assert_eq(layer.drawable_size(), @CoreFoundation.CGSize::new(640.0, 480.0))
+  assert_eq(layer.as_calayer().contents_scale(), 2.0)
+
+  // Identical size/scale short-circuits
+  assert_false(layer.update_drawable_size_if_changed(320.0, 240.0, 2.0, cache))
+
+  // Scale change triggers update
+  assert_true(layer.update_drawable_size_if_changed(320.0, 240.0, 3.0, cache))
+  assert_eq(layer.drawable_size(), @CoreFoundation.CGSize::new(960.0, 720.0))
+  assert_eq(layer.as_calayer().contents_scale(), 3.0)
+
+  // with_live_resize_transaction enables presentsWithTransaction and restores even on raise
+  layer.set_presents_with_transaction(false)
+  let mut inside_presents = false
+  let mut inside_disabled = false
+  let res = layer.with_live_resize_transaction(fn() {
+    inside_presents = layer.presents_with_transaction()
+    inside_disabled = @QuartzCore.CATransaction::disable_actions()
+    42
+  })
+  assert_eq(res, 42)
+  assert_true(inside_presents)
+  assert_true(inside_disabled)
+  assert_false(layer.presents_with_transaction())
+
+  let mut raised = false
+  let mut inside_raised_presents = false
+  try {
+    let _ : Int32 = layer.with_live_resize_transaction(fn() raise TestTxAbort {
+      inside_raised_presents = layer.presents_with_transaction()
+      raise AbortTx
+    })
+    ()
+  } catch {
+    AbortTx => raised = true
+  }
+  assert_true(inside_raised_presents)
+  assert_true(raised)
+  assert_false(layer.presents_with_transaction())
+
+  // on_metal_display_link explicit cancel + automatic guard_obj teardown when
+  // Subscription is dropped without cancel (breaking CAMetalDisplayLink -> CAMetalLayer cycle).
+  let sub = layer.on_metal_display_link(
+    fn(_link, _update) { () },
+    preferred_frame_rate_range=@QuartzCore.CAFrameRateRange::new(
+      60.0, 120.0, 120.0,
+    ),
+  )
+  if @QuartzCore.CAMetalDisplayLink::static_class() is Some(_) {
+    assert_true(sub.is_active())
+    sub.cancel()
+    assert_false(sub.is_active())
+
+    let layer_dealloced : Ref[Bool] = { val: false, }
+    @Objc2Runtime.autoreleasepool(fn() {
+      drop_metal_display_link_subscription_without_cancel(layer_dealloced)
+    })
+    @Objc2Runtime.drain_deferred_releases()
+    @Objc2Runtime.pump_main_run_loop_ms(10)
+    @Objc2Runtime.drain_deferred_releases()
+    assert_true(layer_dealloced.val)
+  } else {
+    assert_false(sub.is_active())
+  }
+}

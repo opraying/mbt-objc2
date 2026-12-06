@@ -543,6 +543,14 @@ test "union widens Block object params, NSInteger/NSUInteger, scalar unions" {
 test "blocking C functions get a stub that releases the MoonBit lock" {
   inspect(fn_releases_gil("CFRunLoopRunInMode"), content="true")
   inspect(fn_releases_gil("UIApplicationMain"), content="true")
+  inspect(fn_releases_gil("WKApplicationMain"), content="true")
+  inspect(fn_releases_gil("VTCompressionSessionCompleteFrames"), content="true")
+  inspect(fn_releases_gil("VTCompressionSessionInvalidate"), content="true")
+  inspect(
+    fn_releases_gil("VTDecompressionSessionWaitForAsynchronousFrames"),
+    content="true",
+  )
+  inspect(fn_releases_gil("VTDecompressionSessionInvalidate"), content="true")
   inspect(fn_releases_gil("SecItemCopyMatching"), content="true")
   inspect(fn_releases_gil("AudioObjectGetPropertyData"), content="true")
   inspect(fn_releases_gil("FSEventStreamStart"), content="true")

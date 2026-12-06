@@ -3888,6 +3888,8 @@ pub fn nsrtf_text_document_type() -> String?
 
 pub fn nsrtfd_text_document_type() -> String?
 
+pub fn on_keyboard_frame_change((KeyboardFrameEvent) -> Unit) -> @Objc2Runtime.Subscription
+
 pub fn run_app(args? : Array[String], principal_class? : String?, delegate_class? : String?) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn run_application_main(args? : Array[String], principal_class? : String?, delegate_class? : String?) -> Int32 raise @Objc2Runtime.CocoaError
@@ -5227,6 +5229,20 @@ pub fn un_notification_response_target_scene(@UserNotifications.UNNotificationRe
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct KeyboardFrameEvent {
+  end_frame : @CoreFoundation.CGRect
+  duration : Double
+  animation_curve : Int64
+  height : Double
+}
+pub fn KeyboardFrameEvent::equal(Self, Self) -> Bool
+pub fn KeyboardFrameEvent::not_equal(Self, Self) -> Bool
+pub fn KeyboardFrameEvent::output(Self, &Logger) -> Unit
+pub fn KeyboardFrameEvent::to_repr(Self) -> @debug.Repr
+pub fn KeyboardFrameEvent::to_string(Self) -> String
+pub impl Show for KeyboardFrameEvent
+
 pub struct NSAdaptiveImageGlyph(@Objc2Runtime.Object)
 pub fn NSAdaptiveImageGlyph::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
 pub fn NSAdaptiveImageGlyph::access_instance_variables_directly_available() -> Bool
@@ -58886,7 +58902,7 @@ pub fn UIView::on_decode_restorable_state_with_coder(@Objc2Runtime.ClassDecl, (S
 pub fn UIView::on_did_add_subview(@Objc2Runtime.ClassDecl, (Self, Self) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn UIView::on_did_move_to_superview(@Objc2Runtime.ClassDecl, (Self) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn UIView::on_did_move_to_window(@Objc2Runtime.ClassDecl, (Self) -> Unit) -> @Objc2Runtime.ClassDecl
-pub fn UIView::on_display_frame(Self, (Double) -> Unit) -> @Objc2Runtime.Subscription
+pub fn UIView::on_display_frame(Self, (Double) -> Unit, preferred_frame_rate_range? : @QuartzCore.CAFrameRateRange) -> @Objc2Runtime.Subscription
 pub fn UIView::on_draw_rect(@Objc2Runtime.ClassDecl, (Self, @CoreFoundation.CGRect) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn UIView::on_draw_rect_for_view_print_formatter(@Objc2Runtime.ClassDecl, (Self, @CoreFoundation.CGRect, UIViewPrintFormatter) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn UIView::on_draw_view_hierarchy_in_rect(@Objc2Runtime.ClassDecl, (Self, @CoreFoundation.CGRect, Bool) -> Bool) -> @Objc2Runtime.ClassDecl
@@ -58922,6 +58938,7 @@ pub fn UIView::on_is_hidden(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Ru
 pub fn UIView::on_is_multiple_touch_enabled(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
 pub fn UIView::on_is_opaque(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
 pub fn UIView::on_is_user_interaction_enabled(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn UIView::on_keyboard_frame_change(Self, (KeyboardFrameEvent) -> Unit) -> @Objc2Runtime.Subscription
 pub fn UIView::on_keyboard_layout_guide(@Objc2Runtime.ClassDecl, (Self) -> UIKeyboardLayoutGuide?) -> @Objc2Runtime.ClassDecl
 pub fn UIView::on_large_content_image(@Objc2Runtime.ClassDecl, (Self) -> UIImage?) -> @Objc2Runtime.ClassDecl
 pub fn UIView::on_large_content_title(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSString?) -> @Objc2Runtime.ClassDecl
@@ -59073,6 +59090,8 @@ pub fn UIView::restoration_identifier(Self) -> String?
 pub fn UIView::right_anchor(Self) -> NSLayoutXAxisAnchor
 pub fn UIView::safe_area_insets(Self) -> UIEdgeInsets
 pub fn UIView::safe_area_insets_did_change(Self) -> Unit
+pub fn UIView::safe_area_insets_or_zero(Self) -> UIEdgeInsets
+pub fn UIView::safe_area_insets_tuple(Self) -> (Double, Double, Double, Double)
 pub fn UIView::safe_area_layout_guide(Self) -> UILayoutGuide
 pub fn UIView::scales_large_content_image(Self) -> Bool
 pub fn UIView::semantic_content_attribute(Self) -> UISemanticContentAttribute

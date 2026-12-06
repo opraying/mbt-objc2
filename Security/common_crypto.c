@@ -237,30 +237,70 @@ int32_t objc2_sec_pbkdf2_hmac_sha256(moonbit_bytes_t password,
   return rc;
 }
 
-static CFMutableDictionaryRef objc2_sec_keychain_query(
-    moonbit_bytes_t service_cstr, moonbit_bytes_t account_cstr) {
+static CFTypeRef objc2_sec_keychain_accessibility_ref(int32_t code) {
+  switch (code) {
+    case 1:
+      return kSecAttrAccessibleWhenUnlocked;
+    case 2:
+      return kSecAttrAccessibleAfterFirstUnlock;
+    case 3:
+      return kSecAttrAccessibleWhenPasscodeSetThisDeviceOnly;
+    case 4:
+      return kSecAttrAccessibleWhenUnlockedThisDeviceOnly;
+    case 5:
+      return kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly;
+    default:
+      return NULL;
+  }
+}
+
+static CFMutableDictionaryRef objc2_sec_keychain_query_ex(
+    moonbit_bytes_t service_cstr, moonbit_bytes_t account_cstr,
+    moonbit_bytes_t access_group_cstr, int32_t use_data_protection) {
   char svc_stack[256];
   char acct_stack[256];
+  char grp_stack[256];
   char *svc_heap = NULL;
   char *acct_heap = NULL;
+  char *grp_heap = NULL;
   const char *svc_ptr = objc2_sec_cstr_copy(service_cstr, svc_stack,
                                             sizeof(svc_stack), &svc_heap);
   const char *acct_ptr = objc2_sec_cstr_copy(account_cstr, acct_stack,
                                              sizeof(acct_stack), &acct_heap);
+  const char *grp_ptr = NULL;
+  if (access_group_cstr != NULL &&
+      Moonbit_array_length(access_group_cstr) > 0) {
+    grp_ptr = objc2_sec_cstr_copy(access_group_cstr, grp_stack,
+                                  sizeof(grp_stack), &grp_heap);
+    if (grp_ptr == NULL) {
+      free(svc_heap);
+      free(acct_heap);
+      return NULL;
+    }
+  }
   if (svc_ptr == NULL || acct_ptr == NULL) {
     free(svc_heap);
     free(acct_heap);
+    free(grp_heap);
     return NULL;
   }
   CFStringRef svc = CFStringCreateWithCString(kCFAllocatorDefault, svc_ptr,
                                               kCFStringEncodingUTF8);
   CFStringRef acct = CFStringCreateWithCString(kCFAllocatorDefault, acct_ptr,
                                                kCFStringEncodingUTF8);
+  CFStringRef grp = NULL;
+  if (grp_ptr != NULL && grp_ptr[0] != '\0') {
+    grp = CFStringCreateWithCString(kCFAllocatorDefault, grp_ptr,
+                                    kCFStringEncodingUTF8);
+  }
   free(svc_heap);
   free(acct_heap);
-  if (svc == NULL || acct == NULL) {
+  free(grp_heap);
+  if (svc == NULL || acct == NULL ||
+      (grp_ptr != NULL && grp_ptr[0] != '\0' && grp == NULL)) {
     if (svc != NULL) CFRelease(svc);
     if (acct != NULL) CFRelease(acct);
+    if (grp != NULL) CFRelease(grp);
     return NULL;
   }
   CFMutableDictionaryRef query = CFDictionaryCreateMutable(
@@ -271,18 +311,32 @@ static CFMutableDictionaryRef objc2_sec_keychain_query(
     CFDictionarySetValue(query, kSecAttrService, svc);
     CFDictionarySetValue(query, kSecAttrAccount, acct);
     CFDictionarySetValue(query, kSecAttrSynchronizable, kCFBooleanFalse);
+    if (grp != NULL) {
+      CFDictionarySetValue(query, kSecAttrAccessGroup, grp);
+    }
+    if (use_data_protection != 0) {
+      CFDictionarySetValue(query, kSecUseDataProtectionKeychain,
+                           kCFBooleanTrue);
+    }
   }
   CFRelease(svc);
   CFRelease(acct);
+  if (grp != NULL) CFRelease(grp);
   return query;
 }
 
 MOONBIT_FFI_EXPORT
-int32_t objc2_sec_keychain_set(moonbit_bytes_t service_cstr,
-                               moonbit_bytes_t account_cstr,
-                               moonbit_bytes_t data) {
-  CFMutableDictionaryRef query =
-      objc2_sec_keychain_query(service_cstr, account_cstr);
+int32_t objc2_sec_keychain_set_ex(moonbit_bytes_t service_cstr,
+                                  moonbit_bytes_t account_cstr,
+                                  moonbit_bytes_t data,
+                                  int32_t accessibility_code,
+                                  moonbit_bytes_t access_group_cstr,
+                                  int32_t use_data_protection) {
+  if (accessibility_code < 0 || accessibility_code > 5) {
+    return errSecParam;
+  }
+  CFMutableDictionaryRef query = objc2_sec_keychain_query_ex(
+      service_cstr, account_cstr, access_group_cstr, use_data_protection);
   if (query == NULL) {
     return errSecParam;
   }
@@ -295,7 +349,12 @@ int32_t objc2_sec_keychain_set(moonbit_bytes_t service_cstr,
     CFRelease(query);
     return errSecAllocate;
   }
+  CFTypeRef accessible_ref =
+      objc2_sec_keychain_accessibility_ref(accessibility_code);
   CFDictionarySetValue(query, kSecValueData, value_data);
+  if (accessible_ref != NULL) {
+    CFDictionarySetValue(query, kSecAttrAccessible, accessible_ref);
+  }
   OSStatus status;
   {
     OBJC2_GIL_RELEASE_SCOPE;
@@ -303,8 +362,11 @@ int32_t objc2_sec_keychain_set(moonbit_bytes_t service_cstr,
   }
   if (status == errSecDuplicateItem) {
     CFDictionaryRemoveValue(query, kSecValueData);
+    if (accessible_ref != NULL) {
+      CFDictionaryRemoveValue(query, kSecAttrAccessible);
+    }
     CFMutableDictionaryRef update_attrs = CFDictionaryCreateMutable(
-        kCFAllocatorDefault, 1, &kCFTypeDictionaryKeyCallBacks,
+        kCFAllocatorDefault, 2, &kCFTypeDictionaryKeyCallBacks,
         &kCFTypeDictionaryValueCallBacks);
     if (update_attrs == NULL) {
       CFRelease(value_data);
@@ -312,6 +374,9 @@ int32_t objc2_sec_keychain_set(moonbit_bytes_t service_cstr,
       return errSecAllocate;
     }
     CFDictionarySetValue(update_attrs, kSecValueData, value_data);
+    if (accessible_ref != NULL) {
+      CFDictionarySetValue(update_attrs, kSecAttrAccessible, accessible_ref);
+    }
     {
       OBJC2_GIL_RELEASE_SCOPE;
       status = SecItemUpdate(query, update_attrs);
@@ -324,14 +389,24 @@ int32_t objc2_sec_keychain_set(moonbit_bytes_t service_cstr,
 }
 
 MOONBIT_FFI_EXPORT
-moonbit_bytes_t objc2_sec_keychain_get(moonbit_bytes_t service_cstr,
-                                       moonbit_bytes_t account_cstr,
-                                       int32_t *out_status) {
+int32_t objc2_sec_keychain_set(moonbit_bytes_t service_cstr,
+                               moonbit_bytes_t account_cstr,
+                               moonbit_bytes_t data) {
+  return objc2_sec_keychain_set_ex(service_cstr, account_cstr, data, 0, NULL,
+                                   0);
+}
+
+MOONBIT_FFI_EXPORT
+moonbit_bytes_t objc2_sec_keychain_get_ex(moonbit_bytes_t service_cstr,
+                                          moonbit_bytes_t account_cstr,
+                                          moonbit_bytes_t access_group_cstr,
+                                          int32_t use_data_protection,
+                                          int32_t *out_status) {
   if (out_status != NULL) {
     *out_status = errSecParam;
   }
-  CFMutableDictionaryRef query =
-      objc2_sec_keychain_query(service_cstr, account_cstr);
+  CFMutableDictionaryRef query = objc2_sec_keychain_query_ex(
+      service_cstr, account_cstr, access_group_cstr, use_data_protection);
   if (query == NULL) {
     return moonbit_make_bytes(0, 0);
   }
@@ -381,10 +456,20 @@ moonbit_bytes_t objc2_sec_keychain_get(moonbit_bytes_t service_cstr,
 }
 
 MOONBIT_FFI_EXPORT
-int32_t objc2_sec_keychain_delete(moonbit_bytes_t service_cstr,
-                                  moonbit_bytes_t account_cstr) {
-  CFMutableDictionaryRef query =
-      objc2_sec_keychain_query(service_cstr, account_cstr);
+moonbit_bytes_t objc2_sec_keychain_get(moonbit_bytes_t service_cstr,
+                                       moonbit_bytes_t account_cstr,
+                                       int32_t *out_status) {
+  return objc2_sec_keychain_get_ex(service_cstr, account_cstr, NULL, 0,
+                                   out_status);
+}
+
+MOONBIT_FFI_EXPORT
+int32_t objc2_sec_keychain_delete_ex(moonbit_bytes_t service_cstr,
+                                     moonbit_bytes_t account_cstr,
+                                     moonbit_bytes_t access_group_cstr,
+                                     int32_t use_data_protection) {
+  CFMutableDictionaryRef query = objc2_sec_keychain_query_ex(
+      service_cstr, account_cstr, access_group_cstr, use_data_protection);
   if (query == NULL) {
     return errSecParam;
   }
@@ -395,6 +480,12 @@ int32_t objc2_sec_keychain_delete(moonbit_bytes_t service_cstr,
   }
   CFRelease(query);
   return (int32_t)status;
+}
+
+MOONBIT_FFI_EXPORT
+int32_t objc2_sec_keychain_delete(moonbit_bytes_t service_cstr,
+                                  moonbit_bytes_t account_cstr) {
+  return objc2_sec_keychain_delete_ex(service_cstr, account_cstr, NULL, 0);
 }
 
 /* --- Public CommonCrypto AES-ECB + GF(2^128) GHASH (NIST SP 800-38D) --- */

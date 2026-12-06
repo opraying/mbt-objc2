@@ -1519,7 +1519,7 @@ moon build examples/hello --target native --target-dir _build/ios-sim
 | `ios-sim` | `iphonesimulator` | `<arch>-apple-ios17.0-simulator` | `ios` |
 | `visionos` / `visionos-sim` | `xros` / `xrsimulator` | `…-apple-xros2.0[-simulator]` | `visionos` |
 | `tvos` / `tvos-sim` | `appletvos` / `appletvsimulator` | `…-apple-tvos17.0[-simulator]` | `tvos` |
-| `watchos` / `watchos-sim` | `watchos` / `watchsimulator` | `arm64_32-apple-watchos10.0` / `…-apple-watchos10.0-simulator` | `watchos` |
+| `watchos` / `watchos-sim` | `watchos` / `watchsimulator` | `arm64-apple-watchos10.0` / `…-apple-watchos10.0-simulator` (64-bit LP64 only) | `watchos` |
 | `maccatalyst` | `macosx` (`System/iOSSupport`) | `<arch>-apple-ios17.0-macabi` | `maccatalyst` |
 
 `scripts/test-ios-sim.sh` builds test executables into `_build/ios-sim` and

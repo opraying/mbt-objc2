@@ -112,3 +112,71 @@ test "AVAssetImageGenerator generate_cg_image_async propagates background NSErro
     }
   })
 }
+
+///|
+test "AV-2: AVFrameSlot push_pixel_buffer, zero-copy IOSurface extraction, MainLoopWaker wake, and invalidate" {
+  if @Objc2Runtime.target_os() is @Objc2Runtime.WatchOS {
+    return
+  }
+  let slot = @AVFoundation.AVFrameSlot::new()
+  assert_eq(slot.serial(), 0UL)
+  assert_eq(slot.dropped_frames(), 0UL)
+  assert_true(slot.take_latest_pixel_buffer() is None)
+  assert_true(slot.take_latest_iosurface() is None)
+
+  // Dynamic multi-image safe delegate creation
+  let del = slot.make_sample_buffer_delegate()
+  assert_true(del is Some(_))
+
+  // Bind MainLoopWaker and verify zero-GIL wake delivery on frame push
+  let wakes : Ref[Int32] = { val: 0, }
+  let waker = @Objc2Runtime.MainLoopWaker::new(fn() { wakes.val += 1 })
+  defer waker.close()
+  slot.bind_waker(Some(waker))
+
+  let surf1 = @IOSurface.IOSurface::create_bgra8(16, 16).unwrap()
+  defer surf1.release()
+  let pb1 = @CoreVideo.CVPixelBuffer::create_from_iosurface(surf1.raw()).unwrap()
+  defer pb1.release()
+
+  let s1 = slot.push_pixel_buffer(pb1.raw(), pts_sec=1.25)
+  assert_eq(s1, 1UL)
+  assert_eq(slot.serial(), 1UL)
+  assert_true((slot.last_pts_sec() - 1.25).abs() < 1.0e-9)
+
+  @Objc2Runtime.pump_main_run_loop_ms(20)
+  assert_true(wakes.val >= 1)
+
+  // take_if_newer_pixel_buffer + take_if_newer_iosurface
+  let taken_pb = slot.take_if_newer_pixel_buffer(0UL).unwrap()
+  assert_eq(slot.taken_serial(), 1UL)
+  assert_true((slot.taken_pts_sec() - 1.25).abs() < 1.0e-9)
+  taken_pb.release()
+  assert_true(slot.take_if_newer_pixel_buffer(1UL) is None)
+
+  let taken_surf = slot.take_if_newer_iosurface(0UL).unwrap()
+  assert_eq(taken_surf.raw().width(), 16UL)
+  assert_eq(taken_surf.raw().height(), 16UL)
+  taken_surf.release()
+  assert_true(slot.take_if_newer_iosurface(1UL) is None)
+
+  // Push second frame supersedes first cleanly
+  let surf2 = @IOSurface.IOSurface::create_bgra8(32, 24).unwrap()
+  defer surf2.release()
+  let pb2 = @CoreVideo.CVPixelBuffer::create_from_iosurface(surf2.raw()).unwrap()
+  defer pb2.release()
+  let s2 = slot.push_pixel_buffer(pb2.raw(), pts_sec=2.5)
+  assert_eq(s2, 2UL)
+  let taken_surf2 = slot.take_if_newer_iosurface(1UL).unwrap()
+  assert_eq(taken_surf2.raw().width(), 32UL)
+  assert_eq(taken_surf2.raw().height(), 24UL)
+  taken_surf2.release()
+
+  // Clear and invalidate
+  slot.clear()
+  assert_true(slot.take_latest_pixel_buffer() is None)
+  slot.invalidate()
+  assert_eq(slot.push_pixel_buffer(pb2.raw(), pts_sec=3.0), 0UL)
+  assert_true(slot.make_sample_buffer_delegate() is None)
+  ignore(del)
+}

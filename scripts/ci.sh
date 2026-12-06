@@ -39,13 +39,13 @@ for arg in "$@"; do
 done
 
 MAC_PKGS=(Objc2Encode Objc2Tools Objc2Runtime Foundation CoreFoundation Dispatch Sqlite3 AppKit UIKit WebKit
-  QuartzCore Metal SceneKit SpriteKit GameKit AudioToolbox MapKit IntentsUI PassKit
-  GameplayKit ModelIO CoreMIDI CoreGraphics CoreText CoreVideo IOSurface)
+  QuartzCore Metal SceneKit SpriteKit GameKit AudioToolbox AVFoundation MapKit IntentsUI PassKit
+  GameplayKit ModelIO CoreMIDI CoreGraphics CoreText CoreVideo IOSurface Security Network)
 SIM_PKGS=(Objc2Runtime Foundation CoreFoundation Dispatch Sqlite3 CoreGraphics CoreText CoreVideo IOSurface UIKit WebKit QuartzCore Metal SceneKit SpriteKit
-  GameKit AudioToolbox MapKit GameplayKit ModelIO CoreMIDI)
-TV_SIM_PKGS=(Foundation Sqlite3 UIKit TVServices TVUIKit TVMLKit DeviceDiscoveryUI)
-WATCH_SIM_PKGS=(Foundation Sqlite3 WatchKit)
-VISION_SIM_PKGS=(Objc2Runtime Foundation CoreFoundation Dispatch Sqlite3 UIKit)
+  GameKit AudioToolbox AVFoundation Security Network MapKit GameplayKit ModelIO CoreMIDI)
+TV_SIM_PKGS=(Objc2Runtime Foundation Sqlite3 AudioToolbox Security Network UIKit TVServices TVUIKit TVMLKit DeviceDiscoveryUI)
+WATCH_SIM_PKGS=(Objc2Runtime Foundation Sqlite3 Security Network WatchKit)
+VISION_SIM_PKGS=(Objc2Runtime Foundation CoreFoundation Dispatch Sqlite3 AudioToolbox AVFoundation Security Network UIKit)
 
 fail=0
 
@@ -89,8 +89,8 @@ if [[ "${RUN_SANITIZE}" -eq 1 ]]; then
 fi
 
 if [[ "${RUN_APPLE}" -eq 1 ]]; then
-  echo "==> native stubs compile (macOS, iOS/tvOS/visionOS Simulator, Mac Catalyst)"
-  ./scripts/check-stubs.sh macos ios-sim tvos-sim visionos-sim maccatalyst || fail=1
+  echo "==> native stubs compile (macOS, iOS, iOS/tvOS/visionOS/watchOS Simulator, Mac Catalyst)"
+  ./scripts/check-stubs.sh macos ios ios-sim tvos-sim visionos-sim watchos-sim maccatalyst || fail=1
 
   echo "==> deployment floor (scripts/min-os.env): unguarded APIs, guards, binary minos"
   ./scripts/check-min-os.sh || fail=1
@@ -100,8 +100,8 @@ if [[ "${RUN_APPLE}" -eq 1 ]]; then
 
   # Mac Catalyst binaries run on the host; tvOS / visionOS Simulator are link-only
   # (no simulator runtime required).
-  CAT_PKGS=(Objc2Runtime Foundation CoreFoundation Dispatch Sqlite3)
-  LINK_PKGS=(Objc2Runtime Foundation CoreFoundation Dispatch Sqlite3 CoreGraphics QuartzCore Metal UIKit)
+  CAT_PKGS=(Objc2Runtime Foundation CoreFoundation Dispatch Sqlite3 AudioToolbox AVFoundation Security Network UIKit)
+  LINK_PKGS=(Objc2Runtime Foundation CoreFoundation Dispatch Sqlite3 CoreGraphics QuartzCore Metal AudioToolbox AVFoundation Security Network UIKit)
   echo "==> Mac Catalyst tests"
   ./scripts/objc2-build.sh test --target maccatalyst "${CAT_PKGS[@]}" || fail=1
 

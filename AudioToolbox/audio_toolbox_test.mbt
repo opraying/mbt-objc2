@@ -386,3 +386,122 @@ test "Wave 21: PcmOutputStream live AudioUnit lifecycle (macOS/iOS)" {
     Err(_) => ()
   }
 }
+
+///|
+test "IOS-P1-1: AVAudioSession configure/deactivate and stream interruption counters" {
+  // On macOS/Catalyst/watchOS these succeed as no-ops; on iOS/tvOS/visionOS
+  // Simulator they exercise AVAudioSession setCategory:mode:options:error:
+  // and setActive:error:.
+  let cfg_res : Result[Unit, @Objc2Runtime.StatusError] = Ok(
+    @AudioToolbox.configure_audio_session(
+      category=@AudioToolbox.AudioSessionCategory::Playback,
+      mode=@AudioToolbox.AudioSessionMode::Default,
+      mix_with_others=true,
+      allow_bluetooth=true,
+      default_to_speaker=true,
+      active=true,
+    ),
+  ) catch {
+    e => Err(e)
+  }
+  assert_true(cfg_res is Ok(_))
+  let stream = @AudioToolbox.PcmOutputStream::new_offline(
+    sample_rate=48000.0,
+    channels=2,
+    frames_per_buffer=256,
+  )
+  assert_eq(stream.interruption_count(), 0UL)
+  assert_eq(stream.media_reset_count(), 0UL)
+  stream.close()
+  let deact_res : Result[Unit, @Objc2Runtime.StatusError] = Ok(
+    @AudioToolbox.deactivate_audio_session(notify_others=true),
+  ) catch {
+    e => Err(e)
+  }
+  assert_true(deact_res is Ok(_))
+}
+
+///|
+test "AV-1: PcmInputStream offline SPSC ring buffer, overrun accounting, bounds clamp, and lifecycle" {
+  // Invalid parameter rejection
+  let bad = Ok(
+    @AudioToolbox.PcmInputStream::open(sample_rate=0.0, offline=true),
+  ) catch {
+    e => Err(e)
+  }
+  assert_true(bad is Err(_))
+
+  let inp = @AudioToolbox.PcmInputStream::open(
+    sample_rate=48000.0,
+    channels=2,
+    frames_per_buffer=64,
+    ring_capacity_frames=128,
+    offline=true,
+  )
+  assert_eq(inp.sample_rate(), 48000.0)
+  assert_eq(inp.channels(), 2)
+  assert_eq(inp.frames_per_buffer(), 64)
+  assert_eq(inp.ring_capacity_frames(), 128)
+  assert_eq(inp.state(), @AudioToolbox.PcmOutputState::Idle)
+  assert_eq(inp.interruption_count(), 0UL)
+  assert_eq(inp.media_reset_count(), 0UL)
+
+  inp.start()
+  assert_true(inp.is_running())
+
+  // Push 160 stereo frames into a 128-frame ring -> 128 captured, 32 overrun
+  let src = FixedArray::makei(160 * 2, fn(i) {
+    Float::from_double((i % 256).to_double() * 0.01)
+  })
+  assert_eq(inp.push_offline_f32(src), 128)
+  assert_eq(inp.available_frames(), 128)
+  assert_eq(inp.frames_captured(), 128UL)
+  assert_eq(inp.overrun_frames(), 32UL)
+
+  // Pull 80 frames with wrap-around test; verify bounds clamp on smaller dst
+  let small_dst = FixedArray::make(10 * 2, Float::from_double(0.0))
+  assert_eq(inp.pull_f32_samples(small_dst, max_frames=999), 10)
+  assert_true((small_dst[0].to_double() - 0.0).abs() < 1.0e-5)
+  assert_true((small_dst[1].to_double() - 0.01).abs() < 1.0e-5)
+  assert_eq(inp.available_frames(), 118)
+
+  // Push 10 more frames to wrap around the ring boundary
+  let tail = FixedArray::make(10 * 2, Float::from_double(0.75))
+  assert_eq(inp.push_offline_f32(tail), 10)
+  assert_eq(inp.available_frames(), 128)
+  assert_eq(inp.frames_captured(), 138UL)
+
+  // Drain all 128 frames and verify wrapped tail samples
+  let full_dst = FixedArray::make(128 * 2, Float::from_double(0.0))
+  assert_eq(inp.pull_f32_samples(full_dst), 128)
+  assert_eq(inp.available_frames(), 0)
+  assert_true((full_dst[118 * 2].to_double() - 0.75).abs() < 1.0e-5)
+  assert_true((full_dst[127 * 2 + 1].to_double() - 0.75).abs() < 1.0e-5)
+
+  // Suspend / clear_buffer / resume / close lifecycle + GC finalizer safety
+  inp.suspend()
+  assert_eq(inp.state(), @AudioToolbox.PcmOutputState::Suspended)
+  assert_eq(inp.push_offline_f32(tail), 10)
+  inp.clear_buffer()
+  assert_eq(inp.available_frames(), 0)
+  inp.resume_()
+  assert_true(inp.is_running())
+  inp.close()
+  assert_eq(inp.state(), @AudioToolbox.PcmOutputState::Closed)
+  assert_eq(inp.pull_f32_samples(full_dst), 0)
+  inp.close()
+
+  // Unclosed offline streams dropped to GC finalizer under ASan/TSan
+  for _ in 0..<16 {
+    let ephem = @AudioToolbox.PcmInputStream::open(
+      sample_rate=44100.0,
+      channels=1,
+      frames_per_buffer=64,
+      offline=true,
+    )
+    ephem.start()
+    ignore(
+      ephem.push_offline_f32(FixedArray::make(32, Float::from_double(0.5))),
+    )
+  }
+}

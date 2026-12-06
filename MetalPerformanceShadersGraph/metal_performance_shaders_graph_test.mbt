@@ -19,8 +19,8 @@ fn[T] need(value : T?, what : String) -> T {
 
 ///|
 fn system_ns_device() -> @Foundation.NSObject {
-  let obj = need(@Metal.mtl_system_default_device(), "no Metal device")
-  @Foundation.NSObject::from_object(obj)
+  let dev = need(@Metal.mtl_create_system_default_device(), "no Metal device")
+  @Foundation.NSObject::from_object(dev.as_object())
 }
 
 ///|

@@ -43,7 +43,10 @@
 #include <time.h>
 #include <unistd.h>
 #ifndef _WIN32
+#include <TargetConditionals.h>
+#if TARGET_OS_OSX
 #include <sys/ioctl.h>
+#endif
 #endif
 
 #import <Block.h>
@@ -91,23 +94,35 @@ static _Thread_local objc2_gil_tls_t objc2_gil_tls = {0, 0, 0, 0};
 static _Atomic int64_t objc2_gil_sources = 0;
 static _Atomic int32_t objc2_gil_waiters = 0;
 
-/* Per-thread deferred ObjC `[obj release]` queue so `objc2_object_finalize`
- * never invokes arbitrary `-dealloc` synchronously while `objc2_gil` is held
- * (avoiding AB-BA deadlock when `-dealloc` joins a background thread that
- * enters `objc2_gil_enter`), while preserving thread affinity (e.g. AppKit/
- * UIKit objects dropped on the main thread are released on the main thread). */
+/* Per-thread deferred native release queue so GC finalizers
+ * (`objc2_object_finalize`, `objc2_block_finalize`, `objc2_cf_box_finalize`,
+ * `objc2_fast_enum_finalize`) never invoke arbitrary `-dealloc` / Block dispose
+ * / CF finalizers synchronously while `objc2_gil` is held (avoiding AB-BA
+ * deadlock when teardown joins a background thread that enters
+ * `objc2_gil_enter`), while preserving thread affinity (e.g. AppKit/UIKit
+ * objects dropped on the main thread are released on the main thread). */
 #define OBJC2_DEFERRED_OBJC_INLINE 64
+enum {
+  OBJC2_DEFER_REL_OBJC = 0,
+  OBJC2_DEFER_REL_BLOCK = 1,
+  OBJC2_DEFER_REL_CF = 2,
+};
 typedef struct {
-  id inline_buf[OBJC2_DEFERRED_OBJC_INLINE];
-  id *heap_buf;
+  void *ptr;
+  uint8_t kind;
+} objc2_deferred_rel_item_t;
+typedef struct {
+  objc2_deferred_rel_item_t inline_buf[OBJC2_DEFERRED_OBJC_INLINE];
+  objc2_deferred_rel_item_t *heap_buf;
   size_t heap_cap;
   size_t len;
   int32_t draining;
 } objc2_deferred_objc_tls_t;
 static _Thread_local objc2_deferred_objc_tls_t objc2_deferred_objc_tls = {
-    {nil}, NULL, 0, 0, 0};
+    {{NULL, 0}}, NULL, 0, 0, 0};
 static _Atomic int32_t objc2_main_deferred_objc_scheduled = 0;
 
+static void objc2_do_cf_release(const void *cf);
 static void objc2_drain_deferred_objc_releases(void);
 
 static dispatch_once_t objc2_rt_guard_once;
@@ -395,6 +410,27 @@ typedef struct {
   id obj;
 } objc2_object_t;
 
+static void objc2_exec_deferred_rel_item(objc2_deferred_rel_item_t item) {
+  if (item.ptr == NULL) {
+    return;
+  }
+  @try {
+    switch (item.kind) {
+      case OBJC2_DEFER_REL_BLOCK:
+        _Block_release(item.ptr);
+        break;
+      case OBJC2_DEFER_REL_CF:
+        objc2_do_cf_release(item.ptr);
+        break;
+      default:
+        [(id)item.ptr release];
+        break;
+    }
+  } @catch (id objc2_ignored) {
+    (void)objc2_ignored;
+  }
+}
+
 static void objc2_drain_deferred_objc_releases(void) {
   objc2_deferred_objc_tls_t *q = &objc2_deferred_objc_tls;
   if (__builtin_expect(q->len == 0 || q->draining != 0, 1)) {
@@ -409,8 +445,8 @@ static void objc2_drain_deferred_objc_releases(void) {
     if (n == 0) {
       break;
     }
-    id stack_batch[OBJC2_DEFERRED_OBJC_INLINE];
-    id *batch = stack_batch;
+    objc2_deferred_rel_item_t stack_batch[OBJC2_DEFERRED_OBJC_INLINE];
+    objc2_deferred_rel_item_t *batch = stack_batch;
     int heap_owned = 0;
     if (q->heap_buf != NULL) {
       batch = q->heap_buf;
@@ -418,15 +454,12 @@ static void objc2_drain_deferred_objc_releases(void) {
       q->heap_cap = 0;
       heap_owned = 1;
     } else {
-      memcpy(stack_batch, q->inline_buf, n * sizeof(id));
+      memcpy(stack_batch, q->inline_buf,
+             n * sizeof(objc2_deferred_rel_item_t));
     }
     q->len = 0;
     for (size_t i = 0; i < n; i++) {
-      @try {
-        [batch[i] release];
-      } @catch (id objc2_ignored) {
-        (void)objc2_ignored;
-      }
+      objc2_exec_deferred_rel_item(batch[i]);
     }
     if (heap_owned) {
       free(batch);
@@ -448,32 +481,35 @@ static void objc2_drain_deferred_objc_async(void *ctx) {
   objc2_drain_deferred_objc_releases();
 }
 
-static void objc2_defer_objc_release(id obj) {
+static void objc2_defer_release_kind(void *ptr, uint8_t kind) {
+  objc2_deferred_rel_item_t item = {ptr, kind};
   objc2_deferred_objc_tls_t *q = &objc2_deferred_objc_tls;
   if (q->heap_buf == NULL && q->len < OBJC2_DEFERRED_OBJC_INLINE) {
-    q->inline_buf[q->len++] = obj;
+    q->inline_buf[q->len++] = item;
   } else {
     if (q->heap_buf == NULL) {
       size_t cap = OBJC2_DEFERRED_OBJC_INLINE * 2;
-      id *buf = (id *)malloc(cap * sizeof(id));
+      objc2_deferred_rel_item_t *buf = (objc2_deferred_rel_item_t *)malloc(
+          cap * sizeof(objc2_deferred_rel_item_t));
       if (buf == NULL) {
-        [obj release];
+        objc2_exec_deferred_rel_item(item);
         return;
       }
-      memcpy(buf, q->inline_buf, q->len * sizeof(id));
+      memcpy(buf, q->inline_buf, q->len * sizeof(objc2_deferred_rel_item_t));
       q->heap_buf = buf;
       q->heap_cap = cap;
     } else if (q->len == q->heap_cap) {
       size_t next_cap = q->heap_cap * 2;
-      id *next = (id *)realloc(q->heap_buf, next_cap * sizeof(id));
+      objc2_deferred_rel_item_t *next = (objc2_deferred_rel_item_t *)realloc(
+          q->heap_buf, next_cap * sizeof(objc2_deferred_rel_item_t));
       if (next == NULL) {
-        [obj release];
+        objc2_exec_deferred_rel_item(item);
         return;
       }
       q->heap_buf = next;
       q->heap_cap = next_cap;
     }
-    q->heap_buf[q->len++] = obj;
+    q->heap_buf[q->len++] = item;
   }
   if (objc2_is_main_thread_fast(&objc2_gil_tls) &&
       atomic_exchange_explicit(&objc2_main_deferred_objc_scheduled, 1,
@@ -496,9 +532,31 @@ static void objc2_release_id_gil_safe(id obj) {
     return;
   }
   if (OBJC2_GIL_HELD()) {
-    objc2_defer_objc_release(obj);
+    objc2_defer_release_kind((void *)obj, OBJC2_DEFER_REL_OBJC);
   } else {
     [obj release];
+  }
+}
+
+static void objc2_release_block_gil_safe(void *block) {
+  if (block == NULL) {
+    return;
+  }
+  if (OBJC2_GIL_HELD()) {
+    objc2_defer_release_kind(block, OBJC2_DEFER_REL_BLOCK);
+  } else {
+    _Block_release(block);
+  }
+}
+
+static void objc2_release_cf_gil_safe(const void *cf) {
+  if (cf == NULL) {
+    return;
+  }
+  if (OBJC2_GIL_HELD()) {
+    objc2_defer_release_kind((void *)cf, OBJC2_DEFER_REL_CF);
+  } else {
+    objc2_do_cf_release(cf);
   }
 }
 
@@ -2194,8 +2252,9 @@ OBJC2_MBT_DESC(i64_id, "v24@?0q8@16");
 static void objc2_block_finalize(void *p) {
   objc2_object_t *o = (objc2_object_t *)p;
   if (o->obj != nil) {
-    _Block_release(o->obj);
+    void *blk = (void *)o->obj;
     o->obj = nil;
+    objc2_release_block_gil_safe(blk);
   }
 }
 
@@ -5359,7 +5418,7 @@ int32_t objc2_object_hash(void *a) {
     return 0;
   }
   OBJC2_GIL_RELEASE_SCOPE; @try {
-    NSUInteger h = [ia hash];
+    uint64_t h = (uint64_t)[ia hash];
     return (int32_t)(h ^ (h >> 32));
   }
   OBJC2_CATCH_RET(0)
@@ -5773,7 +5832,7 @@ static void objc2_cf_box_finalize(void *p) {
   if (b->cf != NULL) {
     const void *cf = b->cf;
     b->cf = NULL;
-    objc2_do_cf_release(cf);
+    objc2_release_cf_gil_safe(cf);
   }
 }
 
@@ -5830,8 +5889,12 @@ void objc2_keep_alive(void *p) { (void)p; }
 
 void mbt_objc2_exit_process(int32_t code) { exit((int)code); }
 
+#if defined(_WIN32) || !TARGET_OS_OSX
 #ifdef _WIN32
 static int32_t objc2_pty_errno_tls = 0;
+#else
+static _Thread_local int32_t objc2_pty_errno_tls = 0;
+#endif
 int32_t objc2_pty_last_errno(void) { return objc2_pty_errno_tls; }
 moonbit_bytes_t objc2_pty_strerror(int32_t err) {
   const char *msg = strerror((int)err);
@@ -5928,11 +5991,18 @@ int32_t objc2_pty_read(int32_t fd, moonbit_bytes_t buf, int32_t cap) {
   int32_t avail = (int32_t)Moonbit_array_length(buf);
   int32_t max_len = cap < avail ? cap : avail;
   ssize_t n;
-  do {
-    n = read((int)fd, buf, (size_t)max_len);
-  } while (n < 0 && errno == EINTR);
+  int saved_errno = 0;
+  {
+    OBJC2_GIL_RELEASE_SCOPE;
+    do {
+      n = read((int)fd, buf, (size_t)max_len);
+    } while (n < 0 && errno == EINTR);
+    if (n < 0) {
+      saved_errno = errno;
+    }
+  }
   if (n < 0) {
-    objc2_pty_errno_tls = errno;
+    objc2_pty_errno_tls = saved_errno;
     return -1;
   }
   objc2_pty_errno_tls = 0;
@@ -5954,12 +6024,20 @@ int32_t objc2_pty_write_slice(int32_t fd, moonbit_bytes_t bytes, int32_t offset,
     objc2_pty_errno_tls = EINVAL;
     return -1;
   }
+  const uint8_t *src = (const uint8_t *)bytes + offset;
   ssize_t n;
-  do {
-    n = write((int)fd, (const uint8_t *)bytes + offset, (size_t)len);
-  } while (n < 0 && errno == EINTR);
+  int saved_errno = 0;
+  {
+    OBJC2_GIL_RELEASE_SCOPE;
+    do {
+      n = write((int)fd, src, (size_t)len);
+    } while (n < 0 && errno == EINTR);
+    if (n < 0) {
+      saved_errno = errno;
+    }
+  }
   if (n < 0) {
-    objc2_pty_errno_tls = errno;
+    objc2_pty_errno_tls = saved_errno;
     return -1;
   }
   objc2_pty_errno_tls = 0;
@@ -5993,7 +6071,15 @@ int32_t objc2_pty_open_rw(moonbit_bytes_t path) {
   if (path == NULL) {
     return -1;
   }
-  int fd = open((const char *)path, O_RDWR | O_NOCTTY | O_CLOEXEC);
+  int32_t len = (int32_t)Moonbit_array_length(path);
+  if (len <= 0) {
+    return -1;
+  }
+  int fd = -1;
+  OBJC2_WITH_CSTR(path, cpath, {
+    OBJC2_GIL_RELEASE_SCOPE;
+    fd = open(cpath, O_RDWR | O_NOCTTY | O_CLOEXEC);
+  });
   return (int32_t)fd;
 }
 
@@ -7002,7 +7088,7 @@ static void objc2_async_box_release_raw(struct objc2_async_box_raw *raw) {
     objc2_release_id_gil_safe(raw->obj1);
     objc2_release_id_gil_safe(raw->err);
     if (raw->cf0 != NULL) {
-      objc2_do_cf_release(raw->cf0);
+      objc2_release_cf_gil_safe(raw->cf0);
     }
     objc2_release_id_gil_safe(raw->cancel_target);
     pthread_mutex_destroy(&raw->mu);
@@ -8156,8 +8242,9 @@ typedef struct {
 static void objc2_fast_enum_finalize(void *p) {
   objc2_fast_enum_t *e = (objc2_fast_enum_t *)p;
   if (e->collection != nil) {
-    [e->collection release];
+    id col = e->collection;
     e->collection = nil;
+    objc2_release_id_gil_safe(col);
   }
 }
 

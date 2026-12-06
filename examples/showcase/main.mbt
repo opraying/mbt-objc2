@@ -195,8 +195,8 @@ fn make_pipeline(
 
 ///|
 fn make_gpu() -> Gpu {
-  let device = match @Metal.mtl_system_default_device() {
-    Some(obj) => @Metal.MTLDevice::from_object(obj)
+  let device = match @Metal.mtl_create_system_default_device() {
+    Some(d) => d
     None => abort("this Mac has no Metal device")
   }
   let device_name = device.name()

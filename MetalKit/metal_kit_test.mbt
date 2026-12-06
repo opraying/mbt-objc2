@@ -29,10 +29,9 @@ fn[T] need(value : T?, what : String) -> T {
 
 ///|
 test "MTKView configuration with default Metal device" {
-  match @Metal.mtl_system_default_device() {
+  match @Metal.mtl_create_system_default_device() {
     None => ()
-    Some(dev_obj) => {
-      let dev_ns = @Metal.MTLDevice::from_object(dev_obj)
+    Some(dev_ns) => {
       let raw_view = @MetalKit.MTKView::alloc()
       let view = raw_view.init_with_frame_device(
         @CoreFoundation.CGRect::new(0.0, 0.0, 256.0, 128.0),
@@ -64,11 +63,11 @@ test "MTKView configuration with default Metal device" {
 
 ///|
 test "MTKMeshBufferAllocator vertex buffer allocation" {
-  match @Metal.mtl_system_default_device() {
+  match @Metal.mtl_create_system_default_device() {
     None => ()
-    Some(dev_obj) => {
+    Some(dev) => {
       let alloc = need(
-        @MetalKit.MTKMeshBufferAllocator::with_device(dev_obj),
+        @MetalKit.MTKMeshBufferAllocator::with_device(dev.as_object()),
         "MTKMeshBufferAllocator",
       )
       let vbuf = need(

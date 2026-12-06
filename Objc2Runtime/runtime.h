@@ -3,6 +3,10 @@
 
 #include <stdint.h>
 
+#if !defined(__LP64__)
+#error "opraying/objc2 requires a 64-bit LP64 Apple target (arm64_32/ILP32 is unsupported)"
+#endif
+
 enum {
   OBJC2_FAMILY_ALLOC = 0,
   OBJC2_FAMILY_NEW = 1,

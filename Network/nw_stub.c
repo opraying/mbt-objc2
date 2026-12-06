@@ -130,6 +130,7 @@ typedef struct {
   _Atomic int32_t refs;
   void *box_raw;
   void *stream_raw;
+  int32_t fail_on_waiting;
 } nw_async_ctx_t;
 
 struct nw_stub_block_descriptor {
@@ -408,7 +409,9 @@ void *objc2_nw_connection_create_endpoint(moonbit_bytes_t host, int32_t port,
 }
 
 MOONBIT_FFI_EXPORT
-void objc2_nw_connection_start_async(void *conn_wrapper, void *ready_box) {
+void objc2_nw_connection_start_async_ex(void *conn_wrapper, void *ready_box,
+                                        int32_t fail_on_waiting,
+                                        void *waiting_stream) {
   nw_connection_t conn = (nw_connection_t)objc2_unwrap(conn_wrapper);
   if (conn == NULL) {
     void *box_raw =
@@ -416,6 +419,13 @@ void objc2_nw_connection_start_async(void *conn_wrapper, void *ready_box) {
     if (box_raw != NULL) {
       objc2_async_box_complete_handle(box_raw, -1, 0, NULL, NULL, NULL);
       objc2_async_box_release_handle(box_raw);
+    }
+    void *stream_raw = waiting_stream != NULL
+                           ? objc2_async_stream_retain_handle(waiting_stream)
+                           : NULL;
+    if (stream_raw != NULL) {
+      objc2_async_stream_close_handle(stream_raw);
+      objc2_async_stream_release_handle(stream_raw);
     }
     return;
   }
@@ -425,7 +435,8 @@ void objc2_nw_connection_start_async(void *conn_wrapper, void *ready_box) {
   nw_connection_set_queue(conn, q);
   dispatch_release(q);
 
-  nw_async_ctx_t *state_ctx = nw_async_ctx_new(ready_box, NULL);
+  nw_async_ctx_t *state_ctx = nw_async_ctx_new(ready_box, waiting_stream);
+  state_ctx->fail_on_waiting = fail_on_waiting != 0 ? 1 : 0;
   dispatch_block_t state_guard = nw_ctx_guard_create(state_ctx);
   nw_connection_set_state_changed_handler(
       conn, ^(nw_connection_state_t state, nw_error_t error) {
@@ -433,19 +444,44 @@ void objc2_nw_connection_start_async(void *conn_wrapper, void *ready_box) {
         if (state == nw_connection_state_ready) {
           objc2_async_box_complete_handle(state_ctx->box_raw, 0, 0, NULL, NULL,
                                           NULL);
+        } else if (state == nw_connection_state_waiting) {
+          int32_t code = nw_stub_error_code(error, ENETUNREACH);
+          if (state_ctx->stream_raw != NULL) {
+            objc2_async_stream_push_handle(state_ctx->stream_raw, (int64_t)code,
+                                           0, NULL, NULL, NULL);
+          }
+          if (state_ctx->fail_on_waiting != 0) {
+            objc2_async_box_complete_handle(state_ctx->box_raw, (int64_t)code,
+                                            0, NULL, NULL, NULL);
+            if (state_ctx->stream_raw != NULL) {
+              objc2_async_stream_close_handle(state_ctx->stream_raw);
+            }
+            nw_connection_cancel(conn);
+          }
         } else if (state == nw_connection_state_failed) {
           int32_t code = nw_stub_error_code(error, -1);
           objc2_async_box_complete_handle(state_ctx->box_raw, (int64_t)code, 0,
                                           NULL, NULL, NULL);
+          if (state_ctx->stream_raw != NULL) {
+            objc2_async_stream_close_handle(state_ctx->stream_raw);
+          }
         } else if (state == nw_connection_state_cancelled) {
           int32_t code = nw_stub_error_code(error, ECANCELED);
           objc2_async_box_complete_handle(state_ctx->box_raw, (int64_t)code, 0,
                                           NULL, NULL, NULL);
+          if (state_ctx->stream_raw != NULL) {
+            objc2_async_stream_close_handle(state_ctx->stream_raw);
+          }
         }
       });
   Block_release(state_guard);
 
   nw_connection_start(conn);
+}
+
+MOONBIT_FFI_EXPORT
+void objc2_nw_connection_start_async(void *conn_wrapper, void *ready_box) {
+  objc2_nw_connection_start_async_ex(conn_wrapper, ready_box, 0, NULL);
 }
 
 MOONBIT_FFI_EXPORT

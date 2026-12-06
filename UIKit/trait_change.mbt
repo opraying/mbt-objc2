@@ -19,8 +19,10 @@ extern "C" fn objc2_uikit_unregister_trait_changes(
 /// Observe `UITraitUserInterfaceStyle` trait changes on `self`
 /// (`registerForTraitChanges:withHandler:` on iOS 17+ / tvOS 17+ / visionOS 1+).
 /// Returns an idempotent `@Objc2Runtime.Subscription` whose `cancel()` calls
-/// `unregisterForTraitChanges:`. On macOS or unsupported OS versions, returns
-/// an inactive subscription.
+/// `unregisterForTraitChanges:`. Automatically binds to `self` via `on_dealloc`
+/// so discarding the `Subscription` cleans up the registration state when
+/// `self` deallocates. On macOS or unsupported OS versions, returns an inactive
+/// subscription.
 pub fn UIView::on_user_interface_style_change(
   self : UIView,
   handler : (UIView) -> Unit,
@@ -33,11 +35,7 @@ pub fn UIView::on_user_interface_style_change(
       }
     }) {
     Some(b) => b
-    None => {
-      let sub = @Objc2Runtime.Subscription::new(fn() { () })
-      sub.cancel()
-      return sub
-    }
+    None => return @Objc2Runtime.Subscription::empty()
   }
   match
     @Objc2Runtime.adopt_object(
@@ -45,17 +43,34 @@ pub fn UIView::on_user_interface_style_change(
     ) {
     Some(reg) => {
       let view_ref = @Objc2Runtime.WeakRef::new(self)
-      @Objc2Runtime.Subscription::new(fn() {
-        match view_ref.get() {
-          Some(v) => objc2_uikit_unregister_trait_changes(v.as_object(), reg)
+      let reg_slot : Ref[Object?] = { val: Some(reg), }
+      let dealloc_slot : Ref[@Objc2Runtime.Subscription?] = { val: None, }
+      let teardown = fn() {
+        match reg_slot.val {
+          Some(r) => {
+            reg_slot.val = None
+            match view_ref.get() {
+              Some(v) => objc2_uikit_unregister_trait_changes(v.as_object(), r)
+              None => ()
+            }
+          }
           None => ()
         }
+        match dealloc_slot.val {
+          Some(d) => {
+            dealloc_slot.val = None
+            d.cancel()
+          }
+          None => ()
+        }
+      }
+      dealloc_slot.val = Some(
+        @Objc2Runtime.on_dealloc(self.as_object(), fn() { teardown() }),
+      )
+      @Objc2Runtime.Subscription::with_active(teardown, fn() {
+        !(reg_slot.val is None)
       })
     }
-    None => {
-      let sub = @Objc2Runtime.Subscription::new(fn() { () })
-      sub.cancel()
-      sub
-    }
+    None => @Objc2Runtime.Subscription::empty()
   }
 }

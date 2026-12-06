@@ -36,7 +36,10 @@ if [[ -n "${MBT_TARGET:-}" ]]; then
     tvos-sim-arm64) MBT_PARSED_TARGET="tvos-sim"; MBT_PARSED_ARCH="arm64" ;;
     tvos-sim-x86_64) MBT_PARSED_TARGET="tvos-sim"; MBT_PARSED_ARCH="x86_64" ;;
     tvos-sim|appletvsimulator|tvos-simulator) MBT_PARSED_TARGET="tvos-sim" ;;
-    watchos-arm64_32) MBT_PARSED_TARGET="watchos"; MBT_PARSED_ARCH="arm64_32" ;;
+    watchos-arm64_32)
+      echo "apple-cc: unsupported 32-bit ILP32 target '${MBT_TARGET}' (opraying/objc2 requires 64-bit LP64 arm64)" >&2
+      exit 1
+      ;;
     watchos-arm64) MBT_PARSED_TARGET="watchos"; MBT_PARSED_ARCH="arm64" ;;
     watchos) MBT_PARSED_TARGET="watchos" ;;
     watchos-sim-arm64) MBT_PARSED_TARGET="watchos-sim"; MBT_PARSED_ARCH="arm64" ;;
@@ -51,6 +54,10 @@ fi
 
 TARGET="${OBJC2_TARGET:-${OBJC2_CC_TARGET:-${MBT_PARSED_TARGET:-macos}}}"
 EXPLICIT_ARCH="${OBJC2_CC_ARCH:-${MBT_PARSED_ARCH:-}}"
+if [[ "${EXPLICIT_ARCH}" == "arm64_32" ]]; then
+  echo "apple-cc: unsupported 32-bit ILP32 arch 'arm64_32' (opraying/objc2 requires 64-bit LP64)" >&2
+  exit 1
+fi
 HOST_ARCH="${EXPLICIT_ARCH:-$(uname -m)}"
 
 # Deployment floor per platform: scripts/min-os.env (env vars override).
@@ -96,7 +103,7 @@ case "${TARGET}" in
     ;;
   watchos)
     SDK_NAME="watchos"
-    TRIPLE="${EXPLICIT_ARCH:-arm64_32}-apple-watchos${OBJC2_MIN_WATCHOS}"
+    TRIPLE="${EXPLICIT_ARCH:-arm64}-apple-watchos${OBJC2_MIN_WATCHOS}"
     EXTRA_FLAGS+=("-isystem" "${SHIMS_DIR}")
     ;;
   watchos-sim|watchsimulator|watchos-simulator)
@@ -164,11 +171,11 @@ for ((i = 1; i <= $#; i++)); do
     continue
   fi
   arg="${!i}"
-  if [[ "${arg}" == "-framework" && $((i + 1)) -le $# ]]; then
+  if [[ ( "${arg}" == "-framework" || "${arg}" == "-weak_framework" ) && $((i + 1)) -le $# ]]; then
     next_idx=$((i + 1))
     fw_name="${!next_idx}"
     if framework_exists_in_sdk "${fw_name}"; then
-      FILTERED_ARGS+=("-framework" "${fw_name}")
+      FILTERED_ARGS+=("${arg}" "${fw_name}")
     fi
     skip_next=1
     continue

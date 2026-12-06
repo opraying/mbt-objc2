@@ -786,8 +786,35 @@ double objc2_msg_send_f32_class(void *cls, void *sel) {
   OBJC2_CATCH_RET(0.0)
 }
 
+static void objc2_send_free_heap_cstr(char **p) {
+  if (*p != NULL) {
+    free(*p);
+  }
+}
+
 MOONBIT_FFI_EXPORT
 int32_t objc2_msg_send_bool_bytes_class(void *cls, void *sel, void *bytes) {
+  char stack_buf[128];
+  char *heap_buf __attribute__((cleanup(objc2_send_free_heap_cstr))) = NULL;
+  const char *cstr = NULL;
+  if (bytes != NULL) {
+    int32_t n = (int32_t)Moonbit_array_length((moonbit_bytes_t)bytes);
+    if (n < (int32_t)sizeof(stack_buf)) {
+      if (n > 0) {
+        memcpy(stack_buf, bytes, (size_t)n);
+      }
+      stack_buf[n] = '\0';
+      cstr = stack_buf;
+    } else {
+      heap_buf = (char *)malloc((size_t)n + 1);
+      if (heap_buf == NULL) {
+        return 0;
+      }
+      memcpy(heap_buf, bytes, (size_t)n);
+      heap_buf[n] = '\0';
+      cstr = heap_buf;
+    }
+  }
   OBJC2_GIL_RELEASE_SCOPE; @try {
   id r;
   SEL op;
@@ -795,7 +822,7 @@ int32_t objc2_msg_send_bool_bytes_class(void *cls, void *sel, void *bytes) {
     return 0;
   }
   BOOL result =
-      ((BOOL (*)(id, SEL, const char *))objc_msgSend)(r, op, (const char *)bytes);
+      ((BOOL (*)(id, SEL, const char *))objc_msgSend)(r, op, cstr);
   return result ? 1 : 0;
   }
   OBJC2_CATCH_RET(0)

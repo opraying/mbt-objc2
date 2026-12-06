@@ -86,10 +86,9 @@ fn smoke_layer() -> Unit {
 
 ///|
 fn smoke_metal_cv() -> Unit {
-  match @Metal.mtl_system_default_device() {
+  match @Metal.mtl_create_system_default_device() {
     None => println("Metal device none")
     Some(device) => {
-      let device = @Metal.MTLDevice::from_object(device)
       let name = device.name()
       println("MTLDevice name length=\{name.length()}")
       match device.new_command_queue() {

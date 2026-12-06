@@ -37,8 +37,63 @@ pub const ERR_SEC_DUPLICATE_ITEM : Int32 = -25299
 pub const ERR_SEC_ITEM_NOT_FOUND : Int32 = -25300
 
 ///|
+/// `errSecInteractionNotAllowed` (`-25308`): Keychain item cannot be read while
+/// the device is locked or user interaction is disallowed. On iOS/tvOS/visionOS
+/// background tasks, store items with
+/// `KeychainAccessibility::AfterFirstUnlockThisDeviceOnly` (or
+/// `AfterFirstUnlock`).
+pub const ERR_SEC_INTERACTION_NOT_ALLOWED : Int32 = -25308
+
+///|
 /// `errSecDecode` (`-26275`).
 pub const ERR_SEC_DECODE : Int32 = -26275
+
+///|
+/// `errSecMissingEntitlement` (`-34018`): required Keychain sharing / code-signing
+/// entitlement is missing (commonly seen on unsigned iOS/tvOS/visionOS Simulator
+/// builds, mismatched `access_group`, or `use_data_protection = true` without a
+/// signed app identifier / keychain-access-groups entitlement).
+pub const ERR_SEC_MISSING_ENTITLEMENT : Int32 = -34018
+
+///|
+/// Keychain item accessibility policy (`kSecAttrAccessible*`).
+#derive(Eq, Debug)
+pub(all) enum KeychainAccessibility {
+  /// Accessible only while the device is unlocked (`kSecAttrAccessibleWhenUnlocked`).
+  WhenUnlocked
+  /// Accessible after first unlock until restart (`kSecAttrAccessibleAfterFirstUnlock`).
+  AfterFirstUnlock
+  /// Accessible only when a passcode is set and unlocked, non-migrating
+  /// (`kSecAttrAccessibleWhenPasscodeSetThisDeviceOnly`).
+  WhenPasscodeSetThisDeviceOnly
+  /// Accessible while unlocked, non-migrating
+  /// (`kSecAttrAccessibleWhenUnlockedThisDeviceOnly`).
+  WhenUnlockedThisDeviceOnly
+  /// Accessible after first unlock for background tasks/extensions, non-migrating
+  /// (`kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly`).
+  AfterFirstUnlockThisDeviceOnly
+}
+
+///|
+pub extend KeychainAccessibility with Eq::{equal, not_equal}
+
+///|
+pub extend KeychainAccessibility with @debug.Debug::{to_repr}
+
+///|
+pub impl Show for KeychainAccessibility with fn output(self, logger) {
+  let name = match self {
+    WhenUnlocked => "WhenUnlocked"
+    AfterFirstUnlock => "AfterFirstUnlock"
+    WhenPasscodeSetThisDeviceOnly => "WhenPasscodeSetThisDeviceOnly"
+    WhenUnlockedThisDeviceOnly => "WhenUnlockedThisDeviceOnly"
+    AfterFirstUnlockThisDeviceOnly => "AfterFirstUnlockThisDeviceOnly"
+  }
+  logger.write_string(name)
+}
+
+///|
+pub extend KeychainAccessibility with Show::{output, to_string}
 
 ///|
 #borrow(rnd, bytes)
@@ -288,8 +343,46 @@ pub fn pbkdf2_hmac_sha256(
 }
 
 ///|
+fn sec_status_hint(status : Int32) -> String? {
+  if status == ERR_SEC_INTERACTION_NOT_ALLOWED {
+    Some(
+      "errSecInteractionNotAllowed (-25308): Keychain item is inaccessible while locked/backgrounded; set accessibility=AfterFirstUnlockThisDeviceOnly when storing.",
+    )
+  } else if status == ERR_SEC_MISSING_ENTITLEMENT {
+    Some(
+      "errSecMissingEntitlement (-34018): missing Keychain entitlement (unsigned Simulator build, mismatched access_group, or data-protection keychain without code-signing entitlement).",
+    )
+  } else if status == ERR_SEC_ITEM_NOT_FOUND {
+    Some("errSecItemNotFound (-25300): item not found in Keychain.")
+  } else if status == ERR_SEC_DUPLICATE_ITEM {
+    Some("errSecDuplicateItem (-25299): duplicate Keychain item.")
+  } else if status == ERR_SEC_AUTH_FAILED {
+    Some("errSecAuthFailed (-25293): Keychain authorization failed.")
+  } else if status == ERR_SEC_PARAM {
+    Some("errSecParam (-50): invalid parameter.")
+  } else if status == ERR_SEC_USER_CANCELED {
+    Some("errSecUserCanceled (-128): user canceled Keychain prompt.")
+  } else {
+    None
+  }
+}
+
+///|
 fn sec_cocoa_error(status : Int32) -> @Objc2Runtime.CocoaError {
-  let user_info = match sec_error_message(status) {
+  let desc : String? = match
+    (sec_error_message(status), sec_status_hint(status)) {
+    (Some(sys_msg), Some(hint)) =>
+      if status == ERR_SEC_INTERACTION_NOT_ALLOWED ||
+        status == ERR_SEC_MISSING_ENTITLEMENT {
+        Some("\{sys_msg} (\{hint})")
+      } else {
+        Some(sys_msg)
+      }
+    (Some(sys_msg), None) => Some(sys_msg)
+    (None, Some(hint)) => Some(hint)
+    (None, None) => None
+  }
+  let user_info = match desc {
     Some(msg) =>
       @Objc2Runtime.object_or_none(
         @Objc2Runtime.msg_send_id_id_id_class(
@@ -314,45 +407,94 @@ fn sec_cocoa_error(status : Int32) -> @Objc2Runtime.CocoaError {
 }
 
 ///|
-#borrow(service, account, data)
-extern "C" fn objc2_sec_keychain_set(
+#borrow(service, account, data, access_group)
+extern "C" fn objc2_sec_keychain_set_ex(
   service : Bytes,
   account : Bytes,
   data : Bytes,
-) -> Int32 = "objc2_sec_keychain_set"
+  accessibility : Int32,
+  access_group : Bytes,
+  use_data_protection : Int32,
+) -> Int32 = "objc2_sec_keychain_set_ex"
 
 ///|
-#borrow(service, account, status)
-extern "C" fn objc2_sec_keychain_get(
+#borrow(service, account, access_group, status)
+extern "C" fn objc2_sec_keychain_get_ex(
   service : Bytes,
   account : Bytes,
+  access_group : Bytes,
+  use_data_protection : Int32,
   status : FixedArray[Int32],
-) -> Bytes = "objc2_sec_keychain_get"
+) -> Bytes = "objc2_sec_keychain_get_ex"
 
 ///|
-#borrow(service, account)
-extern "C" fn objc2_sec_keychain_delete(
+#borrow(service, account, access_group)
+extern "C" fn objc2_sec_keychain_delete_ex(
   service : Bytes,
   account : Bytes,
-) -> Int32 = "objc2_sec_keychain_delete"
+  access_group : Bytes,
+  use_data_protection : Int32,
+) -> Int32 = "objc2_sec_keychain_delete_ex"
+
+///|
+fn accessibility_code(accessibility : KeychainAccessibility?) -> Int32 {
+  match accessibility {
+    None => 0
+    Some(WhenUnlocked) => 1
+    Some(AfterFirstUnlock) => 2
+    Some(WhenPasscodeSetThisDeviceOnly) => 3
+    Some(WhenUnlockedThisDeviceOnly) => 4
+    Some(AfterFirstUnlockThisDeviceOnly) => 5
+  }
+}
+
+///|
+fn optional_access_group_cstr(access_group : String) -> Bytes {
+  if access_group == "" {
+    b""
+  } else {
+    @Objc2Runtime.cstring(access_group)
+  }
+}
 
 ///|
 /// Store or update a generic-password item (`kSecClassGenericPassword`) in
 /// the Keychain for `(service, account)`.
+///
+/// - `accessibility`: optional `kSecAttrAccessible` policy (e.g.
+///   `AfterFirstUnlockThisDeviceOnly` for iOS background refresh/extensions,
+///   avoiding `ERR_SEC_INTERACTION_NOT_ALLOWED` / `-25308`).
+/// - `access_group`: optional Keychain sharing `kSecAttrAccessGroup` (App Group
+///   / team-prefixed sharing group).
+/// - `use_data_protection`: set `kSecUseDataProtectionKeychain = true` (macOS /
+///   Mac Catalyst data-protection keychain; requires signing entitlement or
+///   raises `ERR_SEC_MISSING_ENTITLEMENT` / `-34018`).
+///
 /// Raises `@Objc2Runtime.CocoaError` (`NSOSStatusErrorDomain`) on invalid
-/// parameters or Keychain refusal.
+/// parameters or Keychain refusal (including `-25308` when locked and `-34018`
+/// on unsigned Simulator builds or missing entitlements).
 pub fn keychain_set(
   service : String,
   account : String,
   data : Bytes,
+  accessibility? : KeychainAccessibility,
+  access_group~ : String = "",
+  use_data_protection~ : Bool = false,
 ) -> Unit raise @Objc2Runtime.CocoaError {
   if service == "" || account == "" {
     raise sec_cocoa_error(ERR_SEC_PARAM)
   }
-  let status = objc2_sec_keychain_set(
+  let status = objc2_sec_keychain_set_ex(
     @Objc2Runtime.cstring(service),
     @Objc2Runtime.cstring(account),
     data,
+    accessibility_code(accessibility),
+    optional_access_group_cstr(access_group),
+    if use_data_protection {
+      1
+    } else {
+      0
+    },
   )
   if status != ERR_SEC_SUCCESS {
     raise sec_cocoa_error(status)
@@ -362,19 +504,30 @@ pub fn keychain_set(
 ///|
 /// Look up a generic-password item (`kSecClassGenericPassword`) in the
 /// Keychain for `(service, account)`.
-/// Returns `None` on `errSecItemNotFound`, or raises `@Objc2Runtime.CocoaError`
-/// on other errors.
+///
+/// Pass the same `access_group` and `use_data_protection` used with
+/// `keychain_set`. Returns `None` on `errSecItemNotFound`, or raises
+/// `@Objc2Runtime.CocoaError` on other errors (such as `-25308` when locked or
+/// `-34018` on missing entitlements).
 pub fn keychain_get(
   service : String,
   account : String,
+  access_group~ : String = "",
+  use_data_protection~ : Bool = false,
 ) -> Bytes? raise @Objc2Runtime.CocoaError {
   if service == "" || account == "" {
     raise sec_cocoa_error(ERR_SEC_PARAM)
   }
   let status = FixedArray::make(1, 0)
-  let bytes = objc2_sec_keychain_get(
+  let bytes = objc2_sec_keychain_get_ex(
     @Objc2Runtime.cstring(service),
     @Objc2Runtime.cstring(account),
+    optional_access_group_cstr(access_group),
+    if use_data_protection {
+      1
+    } else {
+      0
+    },
     status,
   )
   if status[0] == ERR_SEC_SUCCESS {
@@ -389,18 +542,28 @@ pub fn keychain_get(
 ///|
 /// Delete a generic-password item (`kSecClassGenericPassword`) from the
 /// Keychain for `(service, account)`.
-/// Returns `true` if deleted, `false` if not found (`errSecItemNotFound`),
-/// or raises `@Objc2Runtime.CocoaError` on other errors.
+///
+/// Pass the same `access_group` and `use_data_protection` used with
+/// `keychain_set`. Returns `true` if deleted, `false` if not found
+/// (`errSecItemNotFound`), or raises `@Objc2Runtime.CocoaError` on other errors.
 pub fn keychain_delete(
   service : String,
   account : String,
+  access_group~ : String = "",
+  use_data_protection~ : Bool = false,
 ) -> Bool raise @Objc2Runtime.CocoaError {
   if service == "" || account == "" {
     raise sec_cocoa_error(ERR_SEC_PARAM)
   }
-  let status = objc2_sec_keychain_delete(
+  let status = objc2_sec_keychain_delete_ex(
     @Objc2Runtime.cstring(service),
     @Objc2Runtime.cstring(account),
+    optional_access_group_cstr(access_group),
+    if use_data_protection {
+      1
+    } else {
+      0
+    },
   )
   if status == ERR_SEC_SUCCESS {
     true

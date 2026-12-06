@@ -66,6 +66,11 @@ test "PlatformTarget parse, triples, SDK names, and config keys" {
     TvOSSim.clang_target("arm64"),
     content="arm64-apple-tvos17.0-simulator",
   )
+  inspect(WatchOS.clang_target("arm64"), content="arm64-apple-watchos10.0")
+  inspect(
+    WatchOSSim.clang_target("arm64"),
+    content="arm64-apple-watchos10.0-simulator",
+  )
   inspect(
     MacCatalyst.clang_target("arm64"),
     content="arm64-apple-ios17.0-macabi",

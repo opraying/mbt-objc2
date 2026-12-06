@@ -838,9 +838,7 @@ test "MTLDevice::new_texture_from_iosurface bi-planar NV12 Y and CbCr planes" {
   if @Objc2Runtime.target_os() is @Objc2Runtime.WatchOS {
     return
   }
-  let device = @Metal.MTLDevice::from_object(
-    need(@Metal.mtl_system_default_device(), "Metal device"),
-  )
+  let device = need(@Metal.mtl_create_system_default_device(), "Metal device")
   let nv12 = need(@CoreVideo.CVPixelBuffer::create_nv12(32, 16), "create_nv12")
   let surf = need(nv12.raw().iosurface(), "nv12 iosurface")
   assert_eq(surf.plane_count(), 2UL)

@@ -47,9 +47,7 @@ test "MPSImageSobel type-id" {
 
 ///|
 fn mps_device() -> @Metal.MTLDevice {
-  @Metal.MTLDevice::from_object(
-    need(@Metal.mtl_system_default_device(), "no Metal device"),
-  )
+  need(@Metal.mtl_create_system_default_device(), "no Metal device")
 }
 
 ///|

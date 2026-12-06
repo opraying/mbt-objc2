@@ -122,6 +122,7 @@ pub const MTL_PIXEL_FORMAT_BGRA8_UNORM_SRGB : UInt64 = 81UL
 /// `MTLCreateSystemDefaultDevice` via generated stub.
 /// NS_RETURNS_RETAINED: +1 wrap. Nil → None.
 /// macOS check: result is non-nil on Macs with Metal.
+#deprecated("Use mtl_create_system_default_device() returning MTLDevice? instead.")
 pub fn mtl_system_default_device() -> Object? {
   match mtl_create_system_default_device() {
     None => None
@@ -131,12 +132,14 @@ pub fn mtl_system_default_device() -> Object? {
 
 ///|
 /// `-[MTLDevice name]`.
+#deprecated("Use MTLDevice::name() instead.")
 pub fn mtl_device_name(device : Object) -> Object {
   @Foundation.NSString::of(MTLDevice::from_object(device).name()).as_object()
 }
 
 ///|
 /// `-[MTLDevice newCommandQueue]`. Family New (+1). Nil → None.
+#deprecated("Use MTLDevice::new_command_queue() instead.")
 pub fn mtl_device_new_command_queue(device : Object) -> Object? {
   match MTLDevice::from_object(device).new_command_queue() {
     None => None

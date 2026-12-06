@@ -12,6 +12,7 @@ import {
   "opraying/objc2/CoreVideo",
   "opraying/objc2/Dispatch",
   "opraying/objc2/Foundation",
+  "opraying/objc2/IOSurface",
   "opraying/objc2/ImageIO",
   "opraying/objc2/MediaToolbox",
   "opraying/objc2/Objc2Runtime",
@@ -16047,6 +16048,23 @@ pub impl Show for AVFrameRateRange
 pub impl IsAVFrameRateRange for AVFrameRateRange
 pub impl @Foundation.IsNSObject for AVFrameRateRange
 pub impl @Objc2Runtime.ObjCObject for AVFrameRateRange
+
+pub type AVFrameSlot
+pub fn AVFrameSlot::bind_waker(Self, @Objc2Runtime.MainLoopWaker?) -> Unit
+pub fn AVFrameSlot::clear(Self) -> Unit
+pub fn AVFrameSlot::dropped_frames(Self) -> UInt64
+pub fn AVFrameSlot::invalidate(Self) -> Unit
+pub fn AVFrameSlot::last_pts_sec(Self) -> Double
+pub fn AVFrameSlot::make_sample_buffer_delegate(Self) -> AVCaptureVideoDataOutputSampleBufferDelegate?
+pub fn AVFrameSlot::new() -> Self
+pub fn AVFrameSlot::push_pixel_buffer(Self, @CoreVideo.CVPixelBuffer, pts_sec? : Double) -> UInt64
+pub fn AVFrameSlot::serial(Self) -> UInt64
+pub fn AVFrameSlot::take_if_newer_iosurface(Self, UInt64) -> @Objc2Runtime.CFRetained[@IOSurface.IOSurface]?
+pub fn AVFrameSlot::take_if_newer_pixel_buffer(Self, UInt64) -> @Objc2Runtime.CFRetained[@CoreVideo.CVPixelBuffer]?
+pub fn AVFrameSlot::take_latest_iosurface(Self) -> @Objc2Runtime.CFRetained[@IOSurface.IOSurface]?
+pub fn AVFrameSlot::take_latest_pixel_buffer(Self) -> @Objc2Runtime.CFRetained[@CoreVideo.CVPixelBuffer]?
+pub fn AVFrameSlot::taken_pts_sec(Self) -> Double
+pub fn AVFrameSlot::taken_serial(Self) -> UInt64
 
 #derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) struct AVKeyValueStatus(Int64)

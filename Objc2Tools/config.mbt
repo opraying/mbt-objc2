@@ -110,7 +110,7 @@ pub fn PlatformTarget::clang_target(
     VisionOSSim => "\{a}-apple-xros\{f[4]}-simulator"
     TvOS => "arm64-apple-tvos\{f[2]}"
     TvOSSim => "\{a}-apple-tvos\{f[2]}-simulator"
-    WatchOS => "arm64_32-apple-watchos\{f[3]}"
+    WatchOS => "arm64-apple-watchos\{f[3]}"
     WatchOSSim => "\{a}-apple-watchos\{f[3]}-simulator"
     MacCatalyst => "\{a}-apple-ios\{f[5]}-macabi"
   }

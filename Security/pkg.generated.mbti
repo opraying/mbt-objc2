@@ -3507,7 +3507,11 @@ pub const ERR_SEC_DECODE : Int32 = -26275
 
 pub const ERR_SEC_DUPLICATE_ITEM : Int32 = -25299
 
+pub const ERR_SEC_INTERACTION_NOT_ALLOWED : Int32 = -25308
+
 pub const ERR_SEC_ITEM_NOT_FOUND : Int32 = -25300
+
+pub const ERR_SEC_MISSING_ENTITLEMENT : Int32 = -34018
 
 pub const ERR_SEC_PARAM : Int32 = -50
 
@@ -8283,11 +8287,11 @@ pub fn k_ssl_session_config_tl_sv1_fallback() -> @CoreFoundation.CFString?
 
 pub fn k_ssl_session_config_tl_sv1_rc4_fallback() -> @CoreFoundation.CFString?
 
-pub fn keychain_delete(String, String) -> Bool raise @Objc2Runtime.CocoaError
+pub fn keychain_delete(String, String, access_group? : String, use_data_protection? : Bool) -> Bool raise @Objc2Runtime.CocoaError
 
-pub fn keychain_get(String, String) -> Bytes? raise @Objc2Runtime.CocoaError
+pub fn keychain_get(String, String, access_group? : String, use_data_protection? : Bool) -> Bytes? raise @Objc2Runtime.CocoaError
 
-pub fn keychain_set(String, String, Bytes) -> Unit raise @Objc2Runtime.CocoaError
+pub fn keychain_set(String, String, Bytes, accessibility? : KeychainAccessibility, access_group? : String, use_data_protection? : Bool) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn mds_initialize(Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, Bytes) -> Int32
 
@@ -11184,6 +11188,21 @@ pub fn CSSM_TP_FORM_TYPE::to_repr(Self) -> @debug.Repr
 pub fn CSSM_TP_FORM_TYPE::to_string(Self) -> String
 pub impl Show for CSSM_TP_FORM_TYPE
 pub impl @Objc2Runtime.CEnum for CSSM_TP_FORM_TYPE
+
+#derive(Eq, @debug.Debug)
+pub(all) enum KeychainAccessibility {
+  WhenUnlocked
+  AfterFirstUnlock
+  WhenPasscodeSetThisDeviceOnly
+  WhenUnlockedThisDeviceOnly
+  AfterFirstUnlockThisDeviceOnly
+}
+pub fn KeychainAccessibility::equal(Self, Self) -> Bool
+pub fn KeychainAccessibility::not_equal(Self, Self) -> Bool
+pub fn KeychainAccessibility::output(Self, &Logger) -> Unit
+pub fn KeychainAccessibility::to_repr(Self) -> @debug.Repr
+pub fn KeychainAccessibility::to_string(Self) -> String
+pub impl Show for KeychainAccessibility
 
 #derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) struct SSLAuthenticate(Int32)

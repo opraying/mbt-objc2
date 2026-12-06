@@ -492,3 +492,63 @@ test "aes_gcm_encrypt and aes_gcm_decrypt NIST SP 800-38D vectors and tamper rej
   }
   assert_true(empty_iv is Err(_))
 }
+
+///|
+test "IOS-P1-2: Keychain accessibility enum, error constants, and entitlement diagnostics" {
+  assert_eq(@Security.ERR_SEC_INTERACTION_NOT_ALLOWED, -25308)
+  assert_eq(@Security.ERR_SEC_MISSING_ENTITLEMENT, -34018)
+  assert_eq(
+    @Security.KeychainAccessibility::AfterFirstUnlockThisDeviceOnly.to_string(),
+    "AfterFirstUnlockThisDeviceOnly",
+  )
+  assert_true(
+    @Security.KeychainAccessibility::WhenUnlocked !=
+    @Security.KeychainAccessibility::AfterFirstUnlock,
+  )
+  // Empty service/account raises ERR_SEC_PARAM (-50) regardless of options
+  let bad_set : Result[Unit, @Objc2Runtime.CocoaError] = Ok(
+    @Security.keychain_set(
+      "",
+      "acct",
+      b"secret",
+      accessibility=@Security.KeychainAccessibility::AfterFirstUnlockThisDeviceOnly,
+      access_group="",
+      use_data_protection=true,
+    ),
+  ) catch {
+    e => Err(e)
+  }
+  match bad_set {
+    Err(e) => assert_eq(e.code(), -50L)
+    Ok(_) => abort("expected ERR_SEC_PARAM for empty service")
+  }
+  // Data-protection keychain without entitlement on unsigned test runner either
+  // returns ERR_SEC_MISSING_ENTITLEMENT (-34018) with diagnostic hint or succeeds
+  // (in which case we clean it up immediately).
+  let svc = "opraying.objc2.test.dpk"
+  let acct = "probe"
+  let dp_res : Result[Unit, @Objc2Runtime.CocoaError] = Ok(
+    @Security.keychain_set(
+      svc,
+      acct,
+      b"probe-val",
+      accessibility=@Security.KeychainAccessibility::AfterFirstUnlockThisDeviceOnly,
+      use_data_protection=true,
+    ),
+  ) catch {
+    e => Err(e)
+  }
+  match dp_res {
+    Ok(_) =>
+      ignore(
+        @Security.keychain_delete(svc, acct, use_data_protection=true) catch {
+          _ => false
+        },
+      )
+    Err(e) =>
+      if e.code() == -34018L {
+        let msg = e.to_string()
+        assert_true(msg.contains("34018") || msg.contains("entitlement"))
+      }
+  }
+}

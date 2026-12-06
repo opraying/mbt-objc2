@@ -169,3 +169,23 @@ pub fn UIView::add_view(self : UIView, subview : &IsUIView) -> Unit {
   guard is_uikit_available() else { return () }
   self.add_subview(subview.as_uiview())
 }
+
+///|
+/// Return `self.safe_area_insets()` safely across all platforms (zero insets on
+/// macOS without UIKit).
+pub fn UIView::safe_area_insets_or_zero(self : UIView) -> UIEdgeInsets {
+  guard is_uikit_available() else {
+    return UIEdgeInsets::new(0.0, 0.0, 0.0, 0.0)
+  }
+  self.safe_area_insets()
+}
+
+///|
+/// Return `self.safeAreaInsets` as scalar `(top, left, bottom, right)` in
+/// points (all `0.0` when UIKit is unavailable).
+pub fn UIView::safe_area_insets_tuple(
+  self : UIView,
+) -> (Double, Double, Double, Double) {
+  let insets = self.safe_area_insets_or_zero()
+  (insets.top, insets.left, insets.bottom, insets.right)
+}

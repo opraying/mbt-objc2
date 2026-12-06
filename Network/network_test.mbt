@@ -458,8 +458,9 @@ test "NWAsyncListener and NWAsyncConnection cancellation resets started state an
       Err(code) => abort("listener start failed: \{code}")
     }
 
+    // Use TEST-NET-1 (RFC 5737) so TCP handshake never completes before cancellation
     let cancelled_conn = need(
-      @Network.NWAsyncConnection::connect_tcp("127.0.0.1", port),
+      @Network.NWAsyncConnection::connect_tcp("192.0.2.1", 9),
       "connect_tcp",
     )
     let race_c = @Objc2Runtime.any_async([
@@ -557,5 +558,27 @@ test "NWConnectionStream implements @io.BinaryReader and @io.BinaryWriter over T
     )
     assert_eq(results[0], b"helloworld!")
     assert_eq(results[1], b"hello:world!")
+  })
+}
+
+///|
+test "IOS-P2-2: NWAsyncConnection start_async(fail_on_waiting=true) and next_waiting_error_async lifecycle" {
+  @Objc2Runtime.run_async(() => {
+    let listener = need(
+      @Network.NWAsyncListener::tcp_loopback(),
+      "NWAsyncListener::tcp_loopback",
+    )
+    defer listener.cancel()
+    let port = match listener.start_async() {
+      Ok(p) => p
+      Err(code) => abort("listener start_async failed: \{code}")
+    }
+    let client = need(
+      @Network.NWAsyncConnection::connect_tcp("127.0.0.1", port),
+      "connect_tcp",
+    )
+    assert_eq(client.start_async(fail_on_waiting=true), Ok(()))
+    client.cancel()
+    assert_eq(client.next_waiting_error_async(), None)
   })
 }

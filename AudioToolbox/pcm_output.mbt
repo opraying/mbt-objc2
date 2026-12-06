@@ -6,6 +6,189 @@
 /// backend for `AudioContext`.
 
 ///|
+/// `AVAudioSession` category used on iOS / tvOS / visionOS when configuring
+/// hardware audio output via `configure_audio_session`.
+#derive(Eq, Debug)
+pub(all) enum AudioSessionCategory {
+  Ambient
+  SoloAmbient
+  Playback
+  Record
+  PlayAndRecord
+  MultiRoute
+}
+
+///|
+pub extend AudioSessionCategory with Eq::{equal, not_equal}
+
+///|
+pub extend AudioSessionCategory with @debug.Debug::{to_repr}
+
+///|
+pub impl Show for AudioSessionCategory with fn output(self, logger) {
+  let name = match self {
+    Ambient => "Ambient"
+    SoloAmbient => "SoloAmbient"
+    Playback => "Playback"
+    Record => "Record"
+    PlayAndRecord => "PlayAndRecord"
+    MultiRoute => "MultiRoute"
+  }
+  logger.write_string(name)
+}
+
+///|
+pub extend AudioSessionCategory with Show::{output, to_string}
+
+///|
+/// `AVAudioSession` mode paired with `AudioSessionCategory`.
+#derive(Eq, Debug)
+pub(all) enum AudioSessionMode {
+  Default
+  VoiceChat
+  VideoChat
+  GameChat
+  Measurement
+  MoviePlayback
+  VideoRecording
+  SpokenAudio
+}
+
+///|
+pub extend AudioSessionMode with Eq::{equal, not_equal}
+
+///|
+pub extend AudioSessionMode with @debug.Debug::{to_repr}
+
+///|
+pub impl Show for AudioSessionMode with fn output(self, logger) {
+  let name = match self {
+    Default => "Default"
+    VoiceChat => "VoiceChat"
+    VideoChat => "VideoChat"
+    GameChat => "GameChat"
+    Measurement => "Measurement"
+    MoviePlayback => "MoviePlayback"
+    VideoRecording => "VideoRecording"
+    SpokenAudio => "SpokenAudio"
+  }
+  logger.write_string(name)
+}
+
+///|
+pub extend AudioSessionMode with Show::{output, to_string}
+
+///|
+extern "C" fn objc2_pcm_audio_session_configure_ffi(
+  category : Int32,
+  mode : Int32,
+  options_mask : Int32,
+  activate : Int32,
+) -> Int32 = "objc2_pcm_audio_session_configure"
+
+///|
+extern "C" fn objc2_pcm_audio_session_deactivate_ffi(
+  notify_others : Int32,
+) -> Int32 = "objc2_pcm_audio_session_deactivate"
+
+///|
+#borrow(raw)
+extern "C" fn objc2_pcm_interruption_count_ffi(raw : RawPcmStream) -> UInt64 = "objc2_pcm_interruption_count"
+
+///|
+#borrow(raw)
+extern "C" fn objc2_pcm_media_reset_count_ffi(raw : RawPcmStream) -> UInt64 = "objc2_pcm_media_reset_count"
+
+///|
+/// Configure and optionally activate the shared `AVAudioSession` on iOS, tvOS,
+/// and visionOS (no-op returning `()` on macOS, Mac Catalyst, and watchOS).
+///
+/// Defaults to `Playback` + `Default` mode with `active = true` so hardware
+/// `RemoteIO` streams continue playing regardless of the hardware Silent switch.
+pub fn configure_audio_session(
+  category~ : AudioSessionCategory = Playback,
+  mode~ : AudioSessionMode = Default,
+  mix_with_others~ : Bool = false,
+  allow_bluetooth~ : Bool = false,
+  default_to_speaker~ : Bool = false,
+  duck_others~ : Bool = false,
+  active~ : Bool = true,
+) -> Unit raise @Objc2Runtime.StatusError {
+  let cat_code = match category {
+    Ambient => 0
+    SoloAmbient => 1
+    Playback => 2
+    Record => 3
+    PlayAndRecord => 4
+    MultiRoute => 5
+  }
+  let mode_code = match mode {
+    Default => 0
+    VoiceChat => 1
+    VideoChat => 2
+    GameChat => 3
+    Measurement => 4
+    MoviePlayback => 5
+    VideoRecording => 6
+    SpokenAudio => 7
+  }
+  let mut mask = 0
+  if mix_with_others {
+    mask = mask | 1
+  }
+  if allow_bluetooth {
+    mask = mask | 2
+  }
+  if default_to_speaker {
+    mask = mask | 4
+  }
+  if duck_others {
+    mask = mask | 8
+  }
+  let st = objc2_pcm_audio_session_configure_ffi(
+    cat_code,
+    mode_code,
+    mask,
+    if active {
+      1
+    } else {
+      0
+    },
+  )
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, st)
+}
+
+///|
+/// Deactivate the shared `AVAudioSession` on iOS, tvOS, and visionOS (no-op on
+/// macOS, Mac Catalyst, and watchOS).
+pub fn deactivate_audio_session(
+  notify_others~ : Bool = true,
+) -> Unit raise @Objc2Runtime.StatusError {
+  let st = objc2_pcm_audio_session_deactivate_ffi(
+    if notify_others {
+      1
+    } else {
+      0
+    },
+  )
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, st)
+}
+
+///|
+/// Number of `AVAudioSessionInterruptionNotification` (Began) events handled by
+/// this stream.
+pub fn PcmOutputStream::interruption_count(self : PcmOutputStream) -> UInt64 {
+  objc2_pcm_interruption_count_ffi(self.raw)
+}
+
+///|
+/// Number of `AVAudioSessionMediaServicesWereResetNotification` rebuilds
+/// handled by this stream.
+pub fn PcmOutputStream::media_reset_count(self : PcmOutputStream) -> UInt64 {
+  objc2_pcm_media_reset_count_ffi(self.raw)
+}
+
+///|
 /// Lifecycle state of a `PcmOutputStream`.
 #derive(Eq, Debug)
 pub(all) enum PcmOutputState {

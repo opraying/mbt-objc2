@@ -1034,3 +1034,41 @@ test "P0-15..P2-11: bg block pin, NSData zero-pool + catch, super null cls, _err
   ).unwrap()
   assert_eq(@Objc2Runtime.msg_send_i64(inst, ext_sel("ver")), 20L)
 }
+
+///|
+test "RT-P1-2 & RT-P2-1 & GATE-4: deferred block/CF/fast_enum finalizers, C-string bytes send, and Waker stress" {
+  // RT-P2-1: msg_send_bool_bytes_class handles non-NUL-terminated raw Bytes safely
+  let cls = @Objc2Runtime.class_get(b"NSObject")
+  let ok = @Objc2Runtime.msg_send_bool_bytes_class(
+    cls,
+    ext_sel("respondsToSelector:"),
+    b"description",
+  )
+  ignore(ok)
+
+  // RT-P1-2: Blocks, CF boxes, and fast-enum iterators dropped while GIL is held
+  // defer release safely and complete cleanly upon drain_deferred_releases().
+  let block_drops : Ref[Int32] = { val: 0, }
+  let waker_fires : Ref[Int32] = { val: 0, }
+  let waker = @Objc2Runtime.MainLoopWaker::new(fn() { waker_fires.val += 1 })
+  defer waker.close()
+  let arr_cls = @Objc2Runtime.class_get(b"NSArray")
+  let empty_arr = @Objc2Runtime.msg_send_id(
+    arr_cls,
+    ext_sel("array"),
+    @Objc2Runtime.Other,
+  ).unwrap()
+  for _ in 0..<32 {
+    let blk = @Objc2Runtime.block_void(fn() { block_drops.val += 1 }).unwrap()
+    @Objc2Runtime.block_call_void(blk)
+    let cf = @Objc2Runtime.bridge_to_cf(empty_arr)
+    ignore(cf.is_released())
+    let it = @Objc2Runtime.FastEnumerator::new(empty_arr)
+    ignore(it.next())
+    waker.wake()
+  }
+  @Objc2Runtime.drain_deferred_releases()
+  @Objc2Runtime.pump_main_run_loop_ms(20)
+  assert_eq(block_drops.val, 32)
+  assert_true(waker_fires.val >= 1)
+}

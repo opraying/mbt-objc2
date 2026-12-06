@@ -912,13 +912,19 @@ pub fn is_reduce_motion_enabled() -> Bool {
 ///|
 /// Schedule a `CADisplayLink` on `NSRunLoop.mainRunLoop` in
 /// `NSRunLoopCommonModes`, invoking `handler(timestamp_ms)` on each frame until
-/// `Subscription::cancel()` calls `invalidate()`. On macOS without UIKit,
-/// returns `Subscription::empty()`.
+/// `Subscription::cancel()` calls `invalidate()` or `self` is deallocated.
+///
+/// Pass `preferred_frame_rate_range` (e.g.
+/// `@QuartzCore.CAFrameRateRange::new(60.0, 120.0, 120.0)`) to opt into
+/// ProMotion high-refresh-rate pacing. Automatically attaches an `on_dealloc`
+/// hook on `self` so dropping the `Subscription` without calling `cancel()`
+/// does not leave a leaked `CADisplayLink` spinning on the main RunLoop.
+/// On macOS without UIKit, returns `Subscription::empty()`.
 pub fn UIView::on_display_frame(
   self : UIView,
   handler : (Double) -> Unit,
+  preferred_frame_rate_range? : @QuartzCore.CAFrameRateRange,
 ) -> @Objc2Runtime.Subscription {
-  ignore(self)
   guard is_uikit_available() else { return @Objc2Runtime.Subscription::empty() }
   let target_opt = @Objc2Runtime.ClassDecl::new(
       "Obc2UIKitDisplayLinkTarget_\{@Objc2Runtime.image_id()}",
@@ -939,6 +945,10 @@ pub fn UIView::on_display_frame(
         @Foundation.NSObject::from_object(target_obj),
         selector=@Objc2Runtime.sel_register(b"onDisplayLink:"),
       )
+      match preferred_frame_rate_range {
+        Some(range) => link.set_preferred_frame_rate_range_struct(range)
+        None => ()
+      }
       let mode = @Foundation.NSRunLoop::common_modes().unwrap_or(
         @Foundation.NSString::of("kCFRunLoopCommonModes"),
       )
@@ -947,7 +957,8 @@ pub fn UIView::on_display_frame(
         for_mode=mode,
       )
       let link_slot : Ref[@QuartzCore.CADisplayLink?] = { val: Some(link), }
-      @Objc2Runtime.Subscription::new(fn() {
+      let dealloc_slot : Ref[@Objc2Runtime.Subscription?] = { val: None, }
+      let teardown = fn() {
         match link_slot.val {
           Some(l) => {
             link_slot.val = None
@@ -955,9 +966,199 @@ pub fn UIView::on_display_frame(
           }
           None => ()
         }
+        match dealloc_slot.val {
+          Some(d) => {
+            dealloc_slot.val = None
+            d.cancel()
+          }
+          None => ()
+        }
+      }
+      dealloc_slot.val = Some(
+        @Objc2Runtime.on_dealloc(self.as_object(), fn() { teardown() }),
+      )
+      @Objc2Runtime.Subscription::with_active(teardown, fn() {
+        !(link_slot.val is None)
       })
     }
   }
+}
+
+///|
+/// Payload decoded from `UIKeyboardWillChangeFrameNotification`.
+#derive(Eq, Debug)
+pub(all) struct KeyboardFrameEvent {
+  /// Target keyboard frame in screen coordinates (`UIKeyboardFrameEndUserInfoKey`).
+  end_frame : @CoreFoundation.CGRect
+  /// Animation duration in seconds (`UIKeyboardAnimationDurationUserInfoKey`).
+  duration : Double
+  /// UIKit animation curve raw value (`UIKeyboardAnimationCurveUserInfoKey`).
+  animation_curve : Int64
+  /// Effective keyboard height in points (`end_frame.size.height` for global
+  /// observers, or view-overlap height when observed on a `UIView`).
+  height : Double
+}
+
+///|
+pub extend KeyboardFrameEvent with Eq::{equal, not_equal}
+
+///|
+pub extend KeyboardFrameEvent with @debug.Debug::{to_repr}
+
+///|
+pub impl Show for KeyboardFrameEvent with fn output(self, logger) {
+  logger.write_string(
+    "KeyboardFrameEvent(height=\{self.height}, duration=\{self.duration}, curve=\{self.animation_curve})",
+  )
+}
+
+///|
+pub extend KeyboardFrameEvent with Show::{output, to_string}
+
+///|
+fn decode_keyboard_frame_event(
+  note : @Foundation.NSNotification,
+  view_opt : UIView?,
+) -> KeyboardFrameEvent {
+  let mut end_frame = @CoreFoundation.CGRect::new(0.0, 0.0, 0.0, 0.0)
+  let mut duration = 0.0
+  let mut animation_curve = 0L
+  match note.user_info() {
+    Some(info) => {
+      let end_key = ui_keyboard_frame_end_user_info_key().unwrap_or(
+        "UIKeyboardFrameEndUserInfoKey",
+      )
+      match
+        info.object_for_key(@Foundation.NSString::of(end_key).as_nsobject()) {
+        Some(obj) =>
+          match @Foundation.NSValue::cast(obj) {
+            Some(v) => end_frame = ns_value_cg_rect_value(v)
+            None => ()
+          }
+        None => ()
+      }
+      let dur_key = ui_keyboard_animation_duration_user_info_key().unwrap_or(
+        "UIKeyboardAnimationDurationUserInfoKey",
+      )
+      match
+        info.object_for_key(@Foundation.NSString::of(dur_key).as_nsobject()) {
+        Some(obj) =>
+          match @Foundation.NSNumber::cast(obj) {
+            Some(n) => duration = n.double_value()
+            None => ()
+          }
+        None => ()
+      }
+      let curve_key = ui_keyboard_animation_curve_user_info_key().unwrap_or(
+        "UIKeyboardAnimationCurveUserInfoKey",
+      )
+      match
+        info.object_for_key(@Foundation.NSString::of(curve_key).as_nsobject()) {
+        Some(obj) =>
+          match @Foundation.NSNumber::cast(obj) {
+            Some(n) => animation_curve = n.integer_value()
+            None => ()
+          }
+        None => ()
+      }
+    }
+    None => ()
+  }
+  let raw_height = if end_frame.size.height > 0.0 {
+    end_frame.size.height
+  } else {
+    0.0
+  }
+  let height = match view_opt {
+    Some(view) =>
+      match view.window() {
+        Some(win) => {
+          let win_rect = win.convert_rect_from_window(end_frame)
+          let local_rect = view.convert_rect_from_view(win_rect)
+          let bounds = view.bounds()
+          let bottom = bounds.origin.y + bounds.size.height
+          let overlap = bottom - local_rect.origin.y
+          if overlap <= 0.0 || local_rect.size.height <= 0.0 {
+            0.0
+          } else if overlap > bounds.size.height {
+            bounds.size.height
+          } else {
+            overlap
+          }
+        }
+        None => raw_height
+      }
+    None => raw_height
+  }
+  { end_frame, duration, animation_curve, height, }
+}
+
+///|
+/// Observe `UIKeyboardWillChangeFrameNotification` globally on
+/// `NSNotificationCenter.defaultCenter`.
+/// On macOS without UIKit, returns `Subscription::empty()`.
+pub fn on_keyboard_frame_change(
+  handler : (KeyboardFrameEvent) -> Unit,
+) -> @Objc2Runtime.Subscription {
+  guard is_uikit_available() else { return @Objc2Runtime.Subscription::empty() }
+  let name = ui_keyboard_will_change_frame_notification().unwrap_or(
+    "UIKeyboardWillChangeFrameNotification",
+  )
+  @Foundation.NSNotificationCenter::default_center().on_notification(name, fn(
+    note,
+  ) {
+    handler(decode_keyboard_frame_event(note, None))
+  })
+}
+
+///|
+/// Observe `UIKeyboardWillChangeFrameNotification` for `self`, computing the
+/// keyboard overlap `height` in `self`'s coordinate space (converting through
+/// `self.window()` when attached). Automatically unsubscribes when `self` is
+/// deallocated via `on_dealloc`.
+/// On macOS without UIKit, returns `Subscription::empty()`.
+pub fn UIView::on_keyboard_frame_change(
+  self : UIView,
+  handler : (KeyboardFrameEvent) -> Unit,
+) -> @Objc2Runtime.Subscription {
+  guard is_uikit_available() else { return @Objc2Runtime.Subscription::empty() }
+  let name = ui_keyboard_will_change_frame_notification().unwrap_or(
+    "UIKeyboardWillChangeFrameNotification",
+  )
+  let view_ref = @Objc2Runtime.WeakRef::new(self)
+  let notif_sub = @Foundation.NSNotificationCenter::default_center().on_notification(
+    name,
+    fn(note) {
+      match view_ref.get() {
+        Some(v) => handler(decode_keyboard_frame_event(note, Some(v)))
+        None => ()
+      }
+    },
+  )
+  let notif_slot : Ref[@Objc2Runtime.Subscription?] = { val: Some(notif_sub), }
+  let dealloc_slot : Ref[@Objc2Runtime.Subscription?] = { val: None, }
+  let teardown = fn() {
+    match notif_slot.val {
+      Some(s) => {
+        notif_slot.val = None
+        s.cancel()
+      }
+      None => ()
+    }
+    match dealloc_slot.val {
+      Some(d) => {
+        dealloc_slot.val = None
+        d.cancel()
+      }
+      None => ()
+    }
+  }
+  dealloc_slot.val = Some(
+    @Objc2Runtime.on_dealloc(self.as_object(), fn() { teardown() }),
+  )
+  @Objc2Runtime.Subscription::with_active(teardown, fn() {
+    !(notif_slot.val is None)
+  })
 }
 
 ///|

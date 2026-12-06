@@ -10,6 +10,13 @@ extern "C" fn objc2_pty_close_test_ffi(fd : Int32) -> Unit = "objc2_pty_close"
 
 ///|
 test "PtyMaster: open, pts_name, set_winsize, read/write across PTY pair, idempotent close" {
+  if !(target_os() is MacOS) {
+    let res : Result[PtyMaster, PtyError] = Ok(PtyMaster::open()) catch {
+      e => Err(e)
+    }
+    assert_true(res is Err(_))
+    return
+  }
   let master = PtyMaster::open()
   defer master.close()
   assert_true(master.fd() >= 0)
@@ -89,6 +96,9 @@ fn open_and_drop_pty() -> Int32 raise PtyError {
 
 ///|
 test "PtyMaster GC finalizer closes fd automatically when dropped without close()" {
+  if !(target_os() is MacOS) {
+    return
+  }
   let leaked_fd = open_and_drop_pty()
   assert_true(leaked_fd >= 0)
   // Once dropped, the finalizer must have closed `leaked_fd` so TIOCGWINSZ fails.

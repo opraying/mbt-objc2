@@ -8,6 +8,7 @@
 fn fn_releases_gil(name : String) -> Bool {
   name == "UIApplicationMain" ||
   name == "NSApplicationMain" ||
+  name == "WKApplicationMain" ||
   name == "dispatch_main" ||
   name.contains("RunLoopRun") ||
   name.contains("Wait") ||
@@ -39,6 +40,10 @@ fn fn_releases_gil(name : String) -> Bool {
   name == "AudioComponentInstanceDispose" ||
   name == "CVDisplayLinkStop" ||
   name == "CVDisplayLinkRelease" ||
+  name == "VTCompressionSessionCompleteFrames" ||
+  name == "VTCompressionSessionInvalidate" ||
+  name == "VTDecompressionSessionWaitForAsynchronousFrames" ||
+  name == "VTDecompressionSessionInvalidate" ||
   name == "FSEventStreamStart" ||
   name == "FSEventStreamStop" ||
   name == "FSEventStreamFlushSync" ||

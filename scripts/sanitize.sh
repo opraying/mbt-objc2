@@ -4,7 +4,7 @@
 set -uo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 pkgs=("$@")
-[[ ${#pkgs[@]} -eq 0 ]] && pkgs=(Objc2Runtime CoreFoundation Foundation Dispatch Sqlite3 CoreGraphics QuartzCore CoreText CoreVideo IOSurface Metal AppKit CoreAudio AudioToolbox CoreServices ScreenCaptureKit Network Security ApplicationServices CoreLocation Darwin IOKit)
+[[ ${#pkgs[@]} -eq 0 ]] && pkgs=(Objc2Runtime CoreFoundation Foundation Dispatch Sqlite3 CoreGraphics QuartzCore CoreText CoreVideo IOSurface Metal AppKit UIKit CoreAudio AudioToolbox AVFoundation CoreServices ScreenCaptureKit Network Security ApplicationServices CoreLocation Darwin IOKit)
 # Bound each run: a test waiting on a callback that never comes must fail,
 # not hang the gate (OBJC2_SANITIZE_TIMEOUT seconds, default 900).
 limit=()
