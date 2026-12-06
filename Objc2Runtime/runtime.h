@@ -684,4 +684,13 @@ uint64_t objc2_uptime_ns(void);
 void *objc2_posix_nserror(int32_t errnum, void *ctx_bytes);
 int32_t objc2_test_realtime_thread_probe(void);
 
+/* Main-thread MPSC event queue public C ABI (callable from any thread without
+ * holding the MoonBit GIL). External workers that outlive a call must retain
+ * the raw handle with `objc2_mtq_retain` and release it with
+ * `objc2_mtq_release` when done. */
+void *objc2_mtq_retain(void *raw_q);
+void objc2_mtq_release(void *raw_q);
+int32_t objc2_mtq_push(void *raw_q, int32_t kind, int32_t arg1, int32_t arg2,
+                       const char *utf8_or_null);
+
 #endif

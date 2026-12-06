@@ -582,6 +582,26 @@ extern "C" fn objc2_keep_alive_string(s : String) -> Unit = "objc2_keep_alive"
 extern "C" fn objc2_is_cfboolean_ffi(o : Object) -> Int32 = "objc2_is_cfboolean"
 
 ///|
+#borrow(o)
+extern "C" fn objc2_object_raw_ptr_ffi(o : Object) -> Ptr = "objc2_unwrap"
+
+///|
+/// Return the underlying raw Objective-C `id` pointer for C/Rust FFI
+/// interoperability (zero-copy borrow). Always pair with
+/// `defer @Objc2Runtime.keep_alive(owner)` when passing the returned `Ptr` to
+/// C/Rust so Perceus RC does not release `self` while the pointer is in use.
+pub fn Object::raw_ptr(self : Object) -> Ptr {
+  objc2_object_raw_ptr_ffi(self)
+}
+
+///|
+/// Return the underlying raw Objective-C `id` pointer for any `ObjCObject`.
+/// Pair with `defer @Objc2Runtime.keep_alive(obj)` when passing to C/Rust FFI.
+pub fn[T : ObjCObject] object_raw_ptr(obj : T) -> Ptr {
+  objc2_object_raw_ptr_ffi(obj.as_object())
+}
+
+///|
 /// Ensure GC keeps `b`'s backing buffer alive until after the enclosing scope.
 pub fn keep_alive_bytes(b : Bytes) -> Unit {
   objc2_keep_alive_bytes(b)

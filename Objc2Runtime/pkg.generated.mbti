@@ -1106,6 +1106,8 @@ pub fn object_is_kind_of(Object, Class) -> Bool
 
 pub fn object_or_none(Object?) -> Object
 
+pub fn[T : ObjCObject] object_raw_ptr(T) -> Ptr
+
 pub fn object_responds_to_selector(Object, Sel) -> Bool
 
 pub fn object_set_class(Object, Class) -> Class?
@@ -2078,6 +2080,16 @@ pub fn MainLoopWaker::new(() -> Unit) -> Self
 pub fn MainLoopWaker::to_subscription(Self) -> Subscription
 pub fn MainLoopWaker::wake(Self) -> Unit
 
+pub struct MainThreadEventQueue {
+  // private fields
+}
+pub fn MainThreadEventQueue::close(Self) -> Unit
+pub fn MainThreadEventQueue::drain(Self) -> Int32
+pub fn MainThreadEventQueue::is_active(Self) -> Bool
+pub fn MainThreadEventQueue::new((Int32, Int32, Int32, String) -> Unit) -> Self
+pub fn MainThreadEventQueue::push(Self, Int32, arg1? : Int32, arg2? : Int32, text? : String) -> Bool
+pub fn MainThreadEventQueue::raw_handle(Self) -> Ptr
+
 pub struct MainThreadMarker {
   // private fields
 }
@@ -2195,6 +2207,7 @@ pub fn Object::hash(Self) -> Int32
 pub fn Object::hash_combine(Self, Hasher) -> Unit
 pub fn Object::not_equal(Self, Self) -> Bool
 pub fn Object::output(Self, &Logger) -> Unit
+pub fn Object::raw_ptr(Self) -> Ptr
 pub fn Object::static_class() -> Class?
 pub fn Object::tap(Self, (Self) -> Unit) -> Self
 pub fn Object::to_string(Self) -> String

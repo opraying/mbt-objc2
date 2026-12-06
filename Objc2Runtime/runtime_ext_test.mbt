@@ -738,3 +738,29 @@ test "object_responds_to_selector, object_class, and static global block_noop_*"
     )
   }
 }
+
+///|
+test "Object::raw_ptr and MainThreadEventQueue push/drain/close lifecycle" {
+  let s = @Objc2Runtime.nsstring_from_string("raw-ptr-probe")
+  let p = s.raw_ptr()
+  defer @Objc2Runtime.keep_alive(s)
+  assert_false(p.is_null())
+  assert_true(p == @Objc2Runtime.object_raw_ptr(s))
+
+  let received : Array[(Int32, Int32, Int32, String)] = []
+  let q = @Objc2Runtime.MainThreadEventQueue::new(fn(k, a1, a2, txt) {
+    received.push((k, a1, a2, txt))
+  })
+  assert_true(q.is_active())
+  assert_false(q.raw_handle().is_null())
+  assert_true(q.push(1, arg1=10, arg2=20, text="hello"))
+  assert_true(q.push(2, arg1=30, arg2=40))
+  assert_eq(q.drain(), 2)
+  assert_eq(received, [(1, 10, 20, "hello"), (2, 30, 40, "")])
+
+  q.close()
+  q.close() // idempotent
+  assert_false(q.is_active())
+  assert_false(q.push(3, text="after-close"))
+  assert_eq(q.drain(), 0)
+}
